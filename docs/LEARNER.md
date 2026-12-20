@@ -20,6 +20,7 @@ These are current instructions from the learner. A newer explicit correction win
 ## World and sound
 
 - Keep the home compact, playful and immersive. Favor rounded, stylized 3D, bold Colombian street colors, nature, surreal touches and restrained motion behind a legible lesson. Use the reference images for creative decisions. The learner ruled out dominant tropical green and photorealism.
+- Use warm cream surfaces, plum ink, sunny yellow, berry and teal across routes. Avoid blue backgrounds, page margins and navigation bars. Keep blue in details like water and flag stripes. Show a recognizable landmark per city. Reuse 3D parts and cheap repeatable rendering for new locations.
 - The desired next world is an inland city street with visibly different venues. Reuse modular shapes, recolorable assets, cameras, characters and animations. Preserve the ability to add regions and customize characters. Wait for specific art direction before committing to large asset batches.
 - Prefer expressive, licensed local voices for translated cheers. Use salsa, bachata, merengue and adventure music selectively. Keep controls, a quiet lesson option, layered performers in appropriate modes and stronger celebrations at milestones.
 

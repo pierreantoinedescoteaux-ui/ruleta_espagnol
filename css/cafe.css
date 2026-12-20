@@ -8,13 +8,13 @@
   color: var(--ink);
   overscroll-behavior: contain;
 }
-.cafe-lesson::backdrop { background: #061332b8 }
+.cafe-lesson::backdrop { background: #38152ab8 }
 .cafe-lesson header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 8px 14px 8px 20px;
-  background: #123d88;
+  background: var(--plum);
   border-bottom: 5px solid var(--y);
   color: white;
   font-weight: 800;
@@ -62,7 +62,7 @@
 .cafe-word .save-word::before { content: "☆"; font-size: 24px }
 .cafe-word .save-word[aria-pressed="true"]::before { content: "★" }
 .cafe-word .save-word:not(.go) { margin:0; color:var(--ink) }
-.cafe-word .save-word[aria-pressed=true]:not(.go) { color:#162445; background:var(--y) }
+.cafe-word .save-word[aria-pressed=true]:not(.go) { color:var(--plum); background:var(--y) }
 .cafe-reference { display: flex; align-items: center; gap: 10px; justify-content: space-between; margin-bottom: 10px }
 .cafe-hint { margin: 8px 0 12px; color: var(--mute); font-size: 15px }
 .cafe-lesson .challenge { margin: 4px 4px 4px 0 }

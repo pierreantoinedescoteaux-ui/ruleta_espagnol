@@ -239,6 +239,50 @@ def dialogue_lookup(page, url):
     assert '3/4' in page.inner_text('.dialogue h2')
 
 
+def relief_map(page, url):
+    page.goto(url + '#carte')
+    page.wait_for_selector('.city-label')
+    page.evaluate('Promise.all([...document.querySelectorAll("#v-map img")].map(img=>img.decode()))')
+    assert page.locator('[data-city]').count() == 6
+    assert page.locator('[data-step]').count() == 24
+    page.evaluate('navigator.serviceWorker.register("sw.js").then(()=>true)')
+    page.wait_for_function('navigator.serviceWorker.controller !== null')
+    page.context.set_offline(True)
+    page.reload()
+    page.wait_for_selector('.city-label')
+    for w, scheme in [(320,'light'),(412,'dark')]:
+        page.set_viewport_size({'width':w,'height':850})
+        page.emulate_media(color_scheme=scheme)
+        page.evaluate('Promise.all([...document.querySelectorAll("#v-map img")].map(img=>img.decode()))')
+        assert page.evaluate('document.body.scrollWidth <= innerWidth')
+        for i in range(6):
+            city = page.locator(f'[data-city="{i}"]')
+            box = city.bounding_box()
+            assert box['width'] >= 44 and box['height'] >= 44
+            assert city.locator('img').get_attribute('src') == page.get_attribute(f'[data-unit="{i}"] img','src')
+            assert page.locator(f'[data-pin="{i}"] .pin-hit').evaluate("""hit => {
+              const r=hit.getBoundingClientRect();
+              return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2).closest('[data-pin]')===hit.parentElement
+            }""")
+            city.locator('img' if scheme=='dark' else 'span').click()
+            page.wait_for_function(f"document.activeElement.closest('[data-unit]')?.dataset.unit==='{i}'")
+            page.click('#map-top')
+    page.click('.atlas a[href="#plaza"]')
+    page.wait_for_selector('.streets img')
+    page.evaluate('Promise.all([...document.querySelectorAll(".streets img")].map(img=>img.decode()))')
+    for slug in ['gym','salsa','bus','cafe']:
+        page.click(f'.streets a[href="#situations/{slug}"]')
+        page.wait_for_selector(f'[data-place="{slug}"] .ctx-prompt')
+        page.evaluate("""async slug => {
+            const img = new Image()
+            img.src = 'assets/'+slug+'.webp'
+            await img.decode()
+        }""",slug)
+        page.click('.contexts header a')
+    page.click('#tabs [data-v=home]')
+    page.wait_for_selector('#place-open img[src="assets/cities/cafe.webp"]')
+
+
 def minimal_settings(page, url):
     page.goto(url)
     page.wait_for_selector('#tabs [aria-current=page]')
@@ -508,7 +552,7 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

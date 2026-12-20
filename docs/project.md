@@ -121,3 +121,9 @@ Moved search into the header and shortened routine controls. Kept explanations f
 ## Carnet · 1.11.2 candidate · feature/minimal
 
 Switched to icon-only navigation and grouped settings while keeping the same local preferences. A simulated learner changed the round length and sound, found Lexique and flagged the clock as ambiguous for errors. Replaced the clock hands with an exclamation mark inside a retry arrow. Mobile checks cover all five links, setting types, reload and keeping at least one tense selected.
+
+## Relieve · 1.12.0 candidate · feature/relieve
+
+Replaced old navy page styling with shared cream, plum, berry, yellow and teal colors. Added a Blender relief, six regional miniatures, four venue tiles and matching practice backgrounds. Source meshes stay outside the offline cache. [Rendering and reuse](IMAGES.md).
+
+A simulated phone session reached Bogotá, previewed a locked round and opened Salsa through the plaza. Changed locked trophies to locks after the mixed signal was reproduced. Verified mobile layouts, six city jumps, visible pins and offline venue loading. The interactive plaza and progress format are unchanged.

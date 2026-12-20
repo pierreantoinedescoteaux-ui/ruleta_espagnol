@@ -8,21 +8,24 @@ Reserve screen space for practice. Use a top-right magnifier, a plus for new car
 
 Main navigation uses five Phosphor icons with French accessible names. Mark the current page with a yellow background and `aria-current`. Keep touch areas at least 48 px tall. In settings, use a switch for a single on/off choice, a native picker for one value and visible pressed states for multiple tenses. Check active states and keyboard focus in light and dark mode. Reference [mobile interaction guidance](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/ux-guidelines.csv).
 
-## Vibe
-Travelling through Colombia: **coffee-region nature** (green hills, wax palms, coffee cherries) + **vibrant cultural
-colours** (flag yellow/blue/red, Caribbean turquoise, fuchsia) + **Cali salsa** energy. Playful, chunky, bright. Never cringe.
+## World and interface
 
-## Tokens
+Use rounded miniatures, bold façades, Colombian landscapes and restrained motion. A city keeps its landmark across the map, unit header and home. A venue keeps its sign across the plaza, search, home and practice. See [the render guide](IMAGES.md). Keep the sky, water and flag recognizable. Remove blue framing from UI backgrounds, headers, tabs, controls, shadows and desktop gutters.
+
+## Shared palette
+
+Use the variables in `css/style.css`. Check light and dark modes, narrow screens and a wide browser. Preview a real exercise, its feedback and a dialog alongside the main pages.
+
 | Token | Value | Use |
 |---|---|---|
-| `--y` | `#FFCD00` | flag yellow: main buttons, the "chiva" reel housing |
-| `--b` | `#0A3A8C` | flag blue: header, secondary buttons, reel frames |
-| `--r` | `#D7193A` | flag red: streak, "Raté", pretérito |
-| `--t` | `#00A3A1` | Caribbean turquoise: "Bon mais à revoir", ir a + inf |
-| `--m` | `#E6007E` | fuchsia: combo toasts |
-| `--g` | `#1F8A5B` | coffee leaf green: correct answer, "Facile" |
+| `--bg`, `--card` | Cream and white, deep plum in dark mode | Page and raised surfaces |
+| `--cream` | `#FFF8E9` | Paper and pale contrast |
+| `--plum` | `#392039` | Outlines, text on light colors |
+| `--sun` | `#FFCB42` | Primary actions, current tab |
+| `--berry` | `#AE1646` or `#FF98AC` | High contrast emphasis |
+| `--teal-ink` | `#00695C` or `#80EAD5` | Progress, links and success |
 
-Fonts: **Baloo 2** (titles, numbers, big buttons) + **Nunito** (text). Light by default, dark follows the phone.
+Use **Baloo 2** for titles and numbers and **Nunito** for body text. Keep readable labels above illustrations.
 
 ## Sounds (WebAudio, no files)
 clave = correct · two claves = ok · low conga = miss · cowbell + arpeggio = combo up · brass arpeggio + cowbell = round done.

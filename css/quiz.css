@@ -1,21 +1,20 @@
 .lex-quiz {
-  --navy: #102f48;
   --teal: #00685f;
   color-scheme: light;
-  color: var(--navy);
-  background: #fff9ec;
+  color: var(--plum);
+  background: var(--cream);
   width: min(94vw, 460px);
   max-height: 92dvh;
   padding: 0;
   border: 0;
   border-radius: 24px;
-  box-shadow: 0 20px 70px #061e3959;
+  box-shadow: 0 20px 70px #38152a59;
   overscroll-behavior: contain;
   overflow-wrap: anywhere;
 }
-.lex-quiz::backdrop { background: #071f35b8 }
+.lex-quiz::backdrop { background: #38152ab8 }
 .lex-quiz header {
-  background: var(--navy);
+  background: var(--plum);
   color: white;
   display: flex;
   align-items: center;
@@ -52,7 +51,7 @@
 .lex-quiz .quiz-choices button {
   background: white;
   border: 1px solid #c7d3d3;
-  color: var(--navy);
+  color: var(--plum);
   text-align: left;
 }
 .lex-quiz button:disabled { opacity: 1; cursor: default }
@@ -67,5 +66,5 @@
 }
 .lex-quiz .quiz-panel p { margin: 6px 0 }
 .lex-quiz .quiz-panel strong { display: block; margin-top: 10px; color: var(--teal) }
-.lex-quiz .quiz-next { width: 100%; margin-top: 16px; background: #ffce12; color: var(--navy) }
-.lex-quiz .quiz-back { width: 100%; background: transparent; color: var(--navy) }
+.lex-quiz .quiz-next { width: 100%; margin-top: 16px; background: var(--sun); color: var(--plum) }
+.lex-quiz .quiz-back { width: 100%; background: transparent; color: var(--plum) }

@@ -1,4 +1,39 @@
-# Images (Phase 4: collectible tokens)
+# Reusable 3D art
+
+## Relieve · 1.12
+
+The map uses a transparent relief with separate clickable illustrations. Geographic pins keep the Natural Earth coordinates. Bigger buttons sit in open space around the pins. The terrain, trees, streams and city buildings are stylized. The scenery is illustrative and unsuitable for navigation.
+
+The map and practice screens use WebP renders of Blender models. The plaza still uses live Three.js. Static exports keep the additional views available offline and avoid competing for WebGL resources. All runtime images are committed. Blender is optional for development.
+
+| Destination | Reusable visual cue |
+|---|---|
+| Cartagena | Torre del Reloj and palm trees |
+| Medellín | Metrocable above a hillside neighborhood |
+| Salento | Wax palms and a colorful coffee house |
+| Cali | Congas and musical notes |
+| Bogotá | Monserrate above the city |
+| Leticia | Riverfront shelter, palms and canoe |
+| Café, Gym, Salsa, Transports | Cup and awning, dumbbell, music club, yellow bus |
+
+### Regenerate
+
+Use Blender 4.3 with Cycles on CPU, from the project root. The first command exports all landmarks and venues. The second shows how to rebuild just one venue. Each venue produces both a tile and a portrait practice scene. Keep the model and its color choices in one builder. The GLB parts are in [scripts/kit](../scripts/kit/README.md).
+
+```sh
+blender -b -t 2 --factory-startup --python-exit-code 1 -P scripts/render-cities.py
+blender -b -t 2 --factory-startup --python-exit-code 1 -P scripts/render-cities.py -- gym
+blender -b -t 2 --factory-startup --python-exit-code 1 -P scripts/render-terrain.py
+```
+
+- Reuse `block(style, x, y, width, color)` for Kenney buildings A–D. The recipe also provides palms, pitched roofs, doors and flower beds. For a new venue, match the builder name to the catalog slug, register it with the exporter and specify its neighbors and camera in `street`. Update `css/contexts.css` for the scene and `sw.js` for both files. Check labels and the crop behind a practice card.
+- A city uses its own slug in `js/map.js`. Put its render under `assets/cities/`. Keep the true pin separate from the illustration center. Update the course, progress limits, cache manifest and tests together when changing the number of cities.
+- The terrain source is the simplified public-domain [Natural Earth outline](../assets/colombia.svg). The Blender script smooths the coastline and compensates for camera inclination. A different country needs a new projection and art layout.
+- Use `python3 scripts/render-plaza.py` for the interactive plaza fallback only. Run `python3 scripts/checkpoint.py --mobile` after asset changes.
+
+## Historical ideas
+
+### Collectible tokens
 
 Not used yet. When generating, save files here and wire them in Phase 4.
 

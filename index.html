@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ruleta · conjugaison espagnole</title>
 <meta name="claude:search" content="A gamified Spanish verb conjugation trainer with a Colombian theme. You spin three reels for a verb, a tense and a subject, say or type the conjugation, reveal the answer with a rule and an example sentence, then grade yourself. Spaced repetition brings back mistakes, with XP, combo multipliers, streaks and salsa sounds. Similar to Duolingo-style drills.">
-<meta name="theme-color" content="#0A3A8C">
+<meta name="theme-color" content="#281724" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fff8e9">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -66,7 +67,7 @@
     <div class="today"><span id="score"><i>★</i> <b id="st-xp"></b> XP</span><span id="rank-line"></span><span><b id="st-streak"></b> j de suite</span><span>Record · <b id="st-best"></b></span></div>
     <div class="boarding">
       <button id="route-open">
-        <img alt="" src="assets/compass.png">
+        <img alt="" src="assets/cities/cartagena.webp">
         <span><small id="stage"></small><strong id="stop"></strong></span>
         <span>Carte ›</span>
       </button>
@@ -78,8 +79,7 @@
       </div>
     </div>
     <div class="boarding situations">
-      <a href="#plaza" id="place-open"><img alt="" src="assets/cup.png">
-        <svg hidden aria-hidden="true"><use id="place-icon" href="assets/symbols.svg#coffee"/></svg>
+      <a href="#plaza" id="place-open"><img alt="" src="assets/cities/cafe.webp">
         <span><small>Situations</small><strong id="place-title"></strong></span><span>Lieux ›</span>
       </a>
       <div class="track" id="place-track" aria-hidden="true"></div>
@@ -105,12 +105,7 @@
   <div class="ticket">
     <a class="home-link" href="#accueil">‹ Accueil</a>
     <h2>La plaza</h2>
-    <div class="streets">
-      <a href="#situations/cafe"><b>Au café</b> Commander à boire</a>
-      <a href="#situations/gym"><b>Au gym</b> Parler de sport</a>
-      <a href="#situations/salsa"><b>Soirée salsa</b> Inviter à danser</a>
-      <a href="#situations/bus"><b>Dans le bus</b> Trouver son chemin</a>
-    </div>
+    <div class="streets"></div>
     <button id="btn-cafe" aria-haspopup="dialog"><span><small>CARTAGENA · 5 PHRASES</small><strong>Commande guidée</strong></span><span id="cafe-status"></span></button>
     <button id="stories" class="big alt" aria-haspopup="dialog">Dialogues</button>
   </div>
@@ -269,7 +264,7 @@
       <label class="chip file">Importer<input id="imp" type="file" accept=".json,application/json"></label>
     </div>
     <p id="save-msg" role="status" class="sub"></p>
-    <p class="release">Ruleta · Carnet · 1.11.2</p>
+    <p class="release">Ruleta · Relieve · 1.12.0</p>
   </div>
 </section>
 

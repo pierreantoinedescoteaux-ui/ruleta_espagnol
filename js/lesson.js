@@ -4,6 +4,7 @@ import { places } from './catalog.js';
 import { VERBS } from './verbs.js';
 import { family, conjugate, regular } from './conjugate.js';
 
+export const venueArt = slug => `assets/cities/${slug}.webp`;
 export const slugs = places.map(place => place.slug);
 // On replay, vary the target using a reviewed bilingual example. Only
 // mask a whole headword, including its article, when the spelling fits.

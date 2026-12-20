@@ -1,20 +1,18 @@
 #journey {
-  --ocean: #102f48;
-  --sun: #ffce12;
-  --muted: #496072;
+  --muted: #695160;
   padding: 0;
   width: min(94vw, 475px);
   max-height: 93dvh;
-  background: #fff9ec;
-  color: var(--ocean);
-  box-shadow: 0 16px 40px #061e3959;
+  background: var(--cream);
+  color: var(--plum);
+  box-shadow: 0 16px 40px #38152a59;
   overscroll-behavior: contain;
 }
 #journey header {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: var(--ocean);
+  background: var(--plum);
   color: white;
   padding: 17px 20px 15px;
 }
@@ -27,12 +25,12 @@
 #journey header::before {
   content: "";
   z-index: 0;
-  background: linear-gradient(90deg, #09293cec, #09293c38);
+  background: linear-gradient(90deg, #38152aec, #38152a38);
 }
 #journey header :is(.country, button, h2) { position: relative }
 #journey header button {
   float: right;
-  background: var(--ocean);
+  background: var(--plum);
   border: 1px solid #ffffff55;
   height: 44px;
   width: 44px;
@@ -63,14 +61,14 @@
   line-height: 32px;
   font-size: 13px;
   font-weight: 800;
-  background: var(--ocean);
+  background: var(--plum);
   color: white;
   border-radius: 50%;
 }
 .itinerary details[open] .stop-number {
   background: var(--sun);
-  color: var(--ocean);
-  box-shadow: 0 0 0 4px #ffce123d;
+  color: var(--plum);
+  box-shadow: 0 0 0 4px #ffcb423d;
 }
 .itinerary .locked { color: var(--muted) }
 .itinerary .locked .stop-number { background: #e5e4d8; color: var(--muted) }
@@ -111,7 +109,7 @@
 .itinerary button small { color: var(--muted); display: block; margin-bottom: 3px; white-space: normal }
 .itinerary button b { font-weight: 800 }
 .itinerary .challenge { background: var(--sun); border-color: transparent; box-shadow: 0 3px #d99011 }
-.itinerary .challenge small { color: var(--ocean) }
+.itinerary .challenge small { color: var(--plum) }
 .itinerary .earned { background: #dbf1e5; border-color: #b3dac8; color: #035a50; box-shadow: none }
 .itinerary p { color: var(--muted); font-size: 14px; padding-top: 5px }
 #journey footer { border-top: 1px dashed #cac4ae; margin: 0 18px; padding: 13px 0 17px }

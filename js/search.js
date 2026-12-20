@@ -1,8 +1,8 @@
 import { personalResults } from './notebook.js';
 import { suggestions } from './search-index.js';
-import { readPlace } from './lesson.js';
+import { readPlace, venueArt } from './lesson.js';
 import { verbButton } from './verb-sheet.js';
-import { openGate } from './map.js';
+import { openGate, landmark } from './map.js';
 import { openDrill } from './drill.js';
 
 const icons = {
@@ -116,6 +116,12 @@ export function setupSearch({st,route,startCourse,startDrill,startFree}) {
       btn.dataset.kind=hit.kind;
       const icon = hit.icon || icons[hit.kind];
       btn.innerHTML='<span><svg aria-hidden="true"><use href="assets/symbols.svg#'+icon+'"/></svg></span><span><b></b><small></small></span><span aria-hidden="true">›</span>';
+      if (hit.kind==='venue' || hit.kind==='unit') {
+        const image = new Image(46,46);
+        image.alt = '';
+        image.src = hit.kind==='unit' ? landmark(hit.unit) : venueArt(hit.slug);
+        btn.firstElementChild.replaceChildren(image);
+      }
       btn.querySelector('b').textContent=hit.title;
       btn.querySelector('small').textContent=hit.subtitle;
       if (layers.includes(hit.kind)) btn.setAttribute('aria-haspopup','dialog');

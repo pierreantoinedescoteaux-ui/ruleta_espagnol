@@ -1,7 +1,7 @@
 .notebook-editor {
-  --ink: #182e73;
-  --muted: #495e83;
-  --page: #fff9ea;
+  --ink: var(--plum);
+  --muted: #695160;
+  --page: var(--cream);
   color-scheme: light;
   color: var(--ink);
   background: var(--page);
@@ -10,10 +10,10 @@
   padding: 0;
   border: 0;
   border-radius: 24px;
-  box-shadow: 0 18px 54px #061d454d;
+  box-shadow: 0 18px 54px #38152a4d;
   overflow-wrap: anywhere;
 }
-.notebook-editor::backdrop { background: #0d1f4cbc }
+.notebook-editor::backdrop { background: #38152abc }
 .notebook-editor form {
   display: flex;
   flex-direction: column;
@@ -56,7 +56,7 @@
   font: 800 24px/1.25 "Baloo 2", Nunito, system-ui;
 }
 .notebook-modes {
-  background: #e8edfa;
+  background: #ffdfce;
   padding: 4px;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -64,7 +64,7 @@
 }
 .notebook-modes button[aria-pressed=true] {
   background: white;
-  box-shadow: 0 2px 5px #10246126;
+  box-shadow: 0 2px 5px #38152a26;
 }
 .notebook-editor label {
   display: block;
@@ -76,16 +76,16 @@
   display: block;
   appearance: auto;
   border-radius: 13px;
-  border: 1.5px solid #b7c7dd;
+  border: 1.5px solid #e3cfc6;
   background: white;
-  color: #172956;
+  color: var(--plum);
   margin-top: 4px;
   min-height: 46px;
   width: 100%;
   padding: 9px 11px;
   font: 700 16px/1.4 Nunito, system-ui, sans-serif;
 }
-.notebook-editor :is(input, textarea)::placeholder { color: #60708b; opacity: 1; font-weight: 500 }
+.notebook-editor :is(input, textarea)::placeholder { color: #695160; opacity: 1; font-weight: 500 }
 .notebook-editor textarea { resize: vertical }
 .notebook-editor select { padding-inline: 7px }
 .notebook-editor :is(input, textarea, select):focus { outline: 2px solid #087467; outline-offset: 1px }
@@ -123,13 +123,13 @@
   display: grid;
   grid-template-columns: 1fr auto;
   text-align: left;
-  border: 1px solid #d5dfef;
+  border: 1px solid #f6e9db;
   padding: 10px 13px;
   background: white;
   gap: 2px 8px;
 }
 .notebook-results b { font-size: 18px; font-weight: 900; color: #00695c }
-.notebook-results span { grid-column: 1/-1; font-weight: 600; color: #253859 }
+.notebook-results span { grid-column: 1/-1; font-weight: 600; color: var(--plum) }
 .notebook-results small { grid-area: 1 / 2; align-self: center; color: var(--muted) }
 .notebook-results button:active { background: #d6f4ef }
 .notebook-editor footer { flex: none; padding: 8px 18px 18px }
@@ -137,7 +137,7 @@
 .notebook-editor [role=alert]:empty { display: none }
 .notebook-editor .notebook-save {
   display: block;
-  background: #ffce39;
+  background: var(--sun);
   color: var(--ink);
   box-shadow: 0 4px #df8b18;
   min-height: 50px;
@@ -157,7 +157,7 @@
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  color: #16559c;
+  color: var(--mulberry);
   font-weight: 800;
   font-size: 14px;
   text-decoration: underline;

@@ -1,15 +1,16 @@
 /* Two independent paths with a single place to search. */
 #v-search form label {
   display:flex; align-items:center; gap:11px; min-height:48px;
-  color:#455b83; background:white; border:2px solid #d9dff0; border-radius:16px;
+  color:#695160; background:white; border:2px solid #f6e9db; border-radius:16px;
   text-decoration:none; font-weight:700; font-size:clamp(14px,3.9vw,17px); padding:0 14px;
 }
-#app-search svg, #v-search label svg {width:24px;height:24px;flex:none;color:#172f79}
+#app-search svg, #v-search label svg {width:24px;height:24px;flex:none}
+#v-search label svg {color:var(--ink)}
 #v-home .today {margin:0 4px 9px}
 #v-home .boarding {padding:10px 15px 13px}
-#v-home .situations {background:#a51d50;box-shadow:0 4px #701339;margin-top:15px}
+#v-home .situations {background:#b52450;box-shadow:0 3px #881739;margin-top:15px}
 #place-open,#route-open {display:flex;align-items:center;gap:10px;width:100%;text-align:left;color:white;text-decoration:none}
-#place-open :is(img,svg),#route-open img {width:54px;height:56px;object-fit:contain;margin-left:-4px;flex:none}
+#place-open img,#route-open img {width:54px;height:56px;object-fit:contain;margin-left:-4px;flex:none}
 #place-open span:last-child,#route-open span:last-child {flex:none; margin-left:auto; border:1px solid #fff8;
   border-radius:18px;padding:5px 11px;line-height:1.4;font:800 14px Nunito,sans-serif}
 #place-open small,#route-open small {font-size:12px;line-height:1;letter-spacing:.12em;color:#ffdf74;text-transform:uppercase;font-weight:900}
@@ -23,19 +24,19 @@
 #v-home .quick button {font-size:14px}
 @media(max-width:360px){
   #place-open,#route-open{gap:5px}
-  #place-open :is(img,svg),#route-open img{width:43px}
+  #place-open img,#route-open img{width:43px}
   #place-open span:last-child,#route-open span:last-child {padding:4px 7px}
   #v-home #distance,#place-distance {font-size:13px}
 }
-#app-search {z-index:1; padding:0; flex:none; --symbol-fill:#ffcc45}
+#app-search {z-index:1; padding:0; flex:none; --symbol-fill:var(--sun)}
 #app-search::after {content:none}
-#app-search:focus-visible, .lex-toggle:focus-visible {outline:3px solid #ffbd25;outline-offset:3px}
+#app-search:focus-visible, .lex-toggle:focus-visible {outline:3px solid var(--sun);outline-offset:3px}
 .view-heading {display:flex;align-items:center;justify-content:space-between}
 .view-heading h2 {margin:0}
 .atlas > div {gap:10px}
 .atlas h1, .contexts header h1 {margin-right:auto}
 .contexts header h1 {margin-left:4px;font-size:clamp(25px,7vw,36px)}
-.dialogue header .dialogue-find {display:grid;place-items:center;padding:0;--symbol-fill:#ffcc45}
+.dialogue header .dialogue-find {display:grid;place-items:center;padding:0;--symbol-fill:var(--sun)}
 .today {gap:6px;flex-wrap:wrap}
 .today > span {white-space:nowrap}
 #drill .advice:empty {display:none}
@@ -43,35 +44,33 @@
   .today {font-size:12px}
   .contexts header {gap:5px}
 }
-body:has(#v-search:not([hidden])) {background:#162450}
-#v-search {width:min(540px,100%);margin:auto;min-height:calc(100dvh - var(--nav-height));color:#182e73;background:#fffaec;color-scheme:light}
+#v-search {width:min(540px,100%);margin:auto;min-height:calc(100dvh - var(--nav-height));color:var(--ink);background:var(--bg)}
 #v-search header {position:sticky;top:0;z-index:2;padding:max(env(safe-area-inset-top),15px) 5% 15px;
-  background:#1c3988;box-shadow:0 4px 0 #102765}
+  background:var(--bg);box-shadow:0 1px var(--line)}
 #v-search form {display:flex;align-items:center;gap:10px}
-#search-back,#results-back {border:none;color:#173066;background:#ffcf48;border-radius:15px;font-weight:800;min-height:44px}
+#search-back,#results-back {border:none;color:var(--plum);background:var(--sun);border-radius:15px;font-weight:800;min-height:44px}
 #search-back {font:700 32px/1 system-ui;width:44px;flex:none;padding:0 0 5px}
-#v-search form label {flex:1;border:none;gap:8px;padding:0 11px}
-#v-search input {font:700 16px Nunito,sans-serif;flex:1;width:100%;min-height:44px;background:transparent;color:#182e73;border:0;padding:0}
+#v-search form label {flex:1;background:var(--card);border:1px solid var(--line);gap:8px;padding:0 11px}
+#v-search input {font:700 16px Nunito,sans-serif;flex:1;width:100%;min-height:44px;background:transparent;color:var(--ink);border:0;padding:0}
 #v-search input:focus {outline:none}
-#v-search label:focus-within {box-shadow:0 0 0 3px #8ce8ff}
-#v-search input::placeholder {font-weight:600;opacity:1;color:#455b83}
+#v-search label:focus-within {box-shadow:0 0 0 3px #009581}
+#v-search input::placeholder {font-weight:600;opacity:1;color:var(--mute)}
 #search-content {padding:17px 5% 26px}
 #search-content h1 {margin:3px 0 10px;font:800 26px/1.15 "Baloo 2",sans-serif}
-.find-result {display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:#132f74;padding:11px 12px 11px 0;
-  min-height:68px;border:0;border-bottom:1px solid #e3dcca;background:none;scroll-margin-top:95px}
-.find-result:hover {background:#f6efd7}
-.find-result span:first-child {display:grid;place-items:center;width:48px;height:48px;flex:none;background:#d7edff;border-radius:15px;--symbol-fill:#93c4ff}
+.find-result {display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:var(--ink);padding:11px 12px 11px 0;
+  min-height:68px;border:0;border-bottom:1px solid var(--line);background:none;scroll-margin-top:95px}
+.find-result:hover {background:#ffcb4220}
+.find-result span:first-child {display:grid;place-items:center;width:48px;height:48px;flex:none;color:var(--plum);background:#ffdfce;border-radius:15px;--symbol-fill:#ffbaa0}
 .find-result svg {width:30px;height:30px}
 .find-result:is([data-kind=venue],[data-kind=mode]) span:first-child {background:#ffd6e6;--symbol-fill:#ff6a94}
 .find-result:is([data-kind=section],[data-kind=topic],[data-kind=collection]) span:first-child {background:#bdf3e5;--symbol-fill:#45c6ac}
-.find-result:is([data-kind=drill],[data-kind=verb],[data-kind=unit]) span:first-child {background:#ffebac;--symbol-fill:#ffbd15}
+.find-result:is([data-kind=drill],[data-kind=verb],[data-kind=unit]) span:first-child {background:#ffebac;--symbol-fill:var(--sun)}
 .find-result b {display:block;font:800 20px/1.12 "Baloo 2",sans-serif;overflow-wrap:anywhere}
-.find-result small {display:block;line-height:1.3;font:650 14px/1.35 Nunito,sans-serif;color:#4b5d7e}
+.find-result small {display:block;line-height:1.3;font:650 14px/1.35 Nunito,sans-serif;color:var(--mute)}
 .find-result span:last-child {margin-left:auto;font:700 22px/1 system-ui}
-.find-lexicon {margin:18px auto;display:block;padding:10px 20px;border:0;border-radius:14px;background:#173675;color:white;font-weight:800;min-height:46px}
+.find-lexicon {margin:18px auto;display:block;padding:10px 20px;border:0;border-radius:14px;background:var(--plum);color:white;font-weight:800;min-height:46px}
 #results-back {display:block;margin:8px auto;padding:0 21px}
 
-#place-open svg {--symbol-fill:#ffcb43}
 #route-open small {font-size:10px;letter-spacing:.08em}
 @media(max-width:360px) {
  #v-home #world {height:clamp(166px,27svh,206px)}

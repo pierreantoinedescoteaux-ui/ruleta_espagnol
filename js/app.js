@@ -1,7 +1,7 @@
 import { setupSearch } from './search.js';
-import { goals } from './route-plan.js';
+import { goals, route as venueOrder } from './route-plan.js';
 import { verbButton } from './verb-sheet.js';
-import { readPlace, guidance } from './lesson.js';
+import { readPlace, guidance, venueArt } from './lesson.js';
 import { openDrill, practiceDeck, focus } from './drill.js';
 import { cheer } from './rewards.js';
 import { stopVoice } from './voice-input.js';
@@ -13,7 +13,7 @@ import { setupStars, normalizeSaved } from './stars.js';
 import { openCafe } from './cafe.js';
 import { renderLexicon } from './lexicon.js';
 import { units, courseSession } from './course.js';
-import { renderMap, openGate, cities as stops } from './map.js';
+import { renderMap, openGate, landmark, cities as stops } from './map.js';
 import { setupMic } from './mic.js';
 import { matchesSpeech } from './spoken.js';
 import { chapters } from './chapters.js';
@@ -166,11 +166,24 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   $('route-open').onclick = () => { location.hash = '#carte'; };
   $('stories').onclick = () => openJourney(st, startTrip);
   const cities = stops.map(([name]) => name);
+  for (const slug of venueOrder) {
+    const {place} = readPlace(st.settings, slug);
+    const link = document.createElement('a');
+    link.href = '#situations/' + slug;
+    const image = new Image();
+    image.src = venueArt(slug);
+    image.alt = '';
+    const label = document.createElement('b');
+    label.textContent = place.label;
+    link.append(image, label);
+    document.querySelector('.streets').append(link);
+  }
   function renderJourney() {
     const n = Math.min(st.course, units.length * 4 - 1);
     const i = Math.floor(n / 4), j = n % 4;
     const unit = units[i];
     document.body.dataset.stop = currentStop();
+    document.querySelector('#route-open img').src = landmark(i);
     $('stage').textContent = 'Grammaire · '+cities[i];
     $('stop').textContent = unit.title;
     $('distance').textContent = st.course === units.length * 4 ? '¡Bravo ! Parcours terminé' :
@@ -183,9 +196,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const order=goals(place);
     const rank=order.indexOf(round);
     $('place-title').textContent = place.rounds[round].title;
-    document.querySelector('#place-open img').hidden=slug!=='cafe';
-    document.querySelector('#place-open svg').toggleAttribute('hidden',slug==='cafe');
-    $('place-icon').setAttribute('href','assets/symbols.svg#'+place.icon);
+    document.querySelector('#place-open img').src = venueArt(slug);
     $('place-distance').textContent = place.label+' · '+(rank+1)+'/'+order.length;
     $('quick-place').textContent = 'Pratiquer →';
     $('place-track').replaceChildren(...order.map((_,k)=>{

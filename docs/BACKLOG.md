@@ -6,7 +6,7 @@
 
 - Keep the progression map rooted in Colombia. Lead from country to city to street to venue. Retain direct access through search and the open Situations path.
 - Prototype one walkable or swipeable block with different façades, roofs, heights and signs. Include a gym, café, dance venue, transit stop and lush local scenery. Aim for a colorful, rounded, slightly surreal world. Carry over the learner’s reference palette and apply the upcoming design notes before producing a full set of art.
-- The current plaza uses Three.js and custom geometry in `js/plaza.js`. Compare modular building assets from Quaternius and Kenney with the existing generator. Check individual redistribution terms, visual fit, recoloring, download size, phone performance and fallback imagery. Keep assets and lighting reusable between cities. Nothing in this item has been imported yet.
+- The plaza uses interactive Three.js geometry in `js/plaza.js`. The map and four practice venues now use [Blender renders](IMAGES.md) with Kenney buildings. Prototype a continuous street with the same shapes. Compare a small live scene against the existing stills on a phone before adding more packs. Keep the static fallback and avoid a second active WebGL renderer.
 - Acceptance check: a learner recognizes three destinations without reading a menu, opens one exercise, then returns to the same street. Reduced motion and the offline fallback remain usable.
 
 ## 2. Topic practice and talking to people

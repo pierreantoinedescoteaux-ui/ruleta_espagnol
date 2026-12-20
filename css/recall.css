@@ -1,23 +1,23 @@
 #word-review, #v-lexicon #lex-review, #v-lexicon .recall-launch {
   display:block;width:100%;padding:12px 10px;min-height:48px;
-  border:0;border-radius:14px;background:#b2f0e9;color:#142f66;
+  border:0;border-radius:14px;background:#b2f0e9;color:var(--plum);
   font:900 16px/1.35 Nunito,sans-serif;margin-top:12px;box-shadow:0 3px #57b6c1;
 }
 #v-lexicon #lex-review,#v-lexicon .recall-launch{margin-bottom:6px}
-.recall header{background:#203e95}
+.recall header{background:var(--mulberry)}
 .recall progress {display:block;width:100%;border:none;height:7px;accent-color:#bd174e}
 .recall progress::-webkit-progress-bar {background:#efe3cf}
 .recall progress::-webkit-progress-value{background:#bd174e}
-.recall input{width:100%;padding:12px;font:700 18px Nunito,sans-serif;border-radius:12px;color:#162c63;background:white;border:2px solid #b6c9d5}
+.recall input{width:100%;padding:12px;font:700 18px Nunito,sans-serif;border-radius:12px;color:var(--plum);background:white;border:2px solid #e3cfc6}
 .recall .recall-hint:not(:empty){margin:10px 0 0;font-weight:900;color:#a40e4a;letter-spacing:.06em}
 .recall .recall-actions{display:flex;gap:8px;margin-top:12px}
-.recall .recall-actions button,.recall .quiz-panel button{background:white;color:#203e95;border:1px solid #bdc9e3}
+.recall .recall-actions button,.recall .quiz-panel button{background:white;color:var(--mulberry);border:1px solid #e3cfc6}
 .recall .recall-actions button{flex:1}
-.recall .recall-actions button:disabled{color:#58658b;background:#e4e8f2}
-.recall .quiz-panel .target{font:800 26px/1.2 "Baloo 2",sans-serif;color:#19347e}
+.recall .recall-actions button:disabled{color:#695160;background:#f6e9db}
+.recall .quiz-panel .target{font:800 26px/1.2 "Baloo 2",sans-serif;color:var(--plum)}
 .recall .quiz-panel.revise{background:#ffe2c8}
 .recall .recall-date,.recall .recall-tip {font-size:14px;font-weight:700}
 .recall .recall-date{text-align:center;margin:12px 0 0}
 .recall .recap{padding:8px 0;border-top:1px solid #e1d7c0;font-weight:700}
 .recall .quiz-panel .save-word[aria-pressed=true]{background:#ffe286}
-.recall .article-note {margin:-9px 0 14px;color:#344c69;font-weight:700;font-size:15px}
+.recall .article-note {margin:-9px 0 14px;color:var(--plum);font-weight:700;font-size:15px}

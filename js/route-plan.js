@@ -3,7 +3,7 @@ import { slugs } from './lesson.js';
 
 // A suggested order only. Existing round IDs and bookmarks stay valid.
 const suggested = ['cafe','gym','salsa','bus'];
-const route = [...new Set([...suggested, ...slugs])];
+export const route = [...new Set([...suggested, ...slugs])];
 export function goals(place) {
   const start = place.defaultRound || 0;
   return place.rounds.map((_,i) => (start+i)%place.rounds.length);

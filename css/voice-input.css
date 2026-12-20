@@ -8,7 +8,7 @@
   overflow-wrap: anywhere;
 }
 .voice-input button[type="button"] {
-  background: #163b91;
+  background: var(--plum);
   color: #fff;
   border: 0;
   border-radius: 14px;

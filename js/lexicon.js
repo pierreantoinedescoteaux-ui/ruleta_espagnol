@@ -258,7 +258,7 @@ export function renderLexicon(st, persist) {
         <div class="lex-practice"></div>` :
         section ? `<h1>${section[0]}</h1>` :
         `<div class="lex-title"><h1>Lexique</h1>
-          <button id="lex-saved" aria-label="Favoris · ${favorites.length}" title="Favoris"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ffca36" stroke="#182e73"
+          <button id="lex-saved" aria-label="Favoris · ${favorites.length}" title="Favoris"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ffca36" stroke="var(--plum)"
             stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 6.5 7 1-5 5 1 7-6-3.4-6 3.4 1-7-5-5 7-1Z"/></svg>
             <span>${favorites.length}</span></button></div>
         <button id="lex-review" hidden></button>`}

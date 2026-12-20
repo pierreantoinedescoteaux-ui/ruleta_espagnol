@@ -14,69 +14,20 @@ const icon = name => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none
   stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${symbols[name]}</svg>`;
 const roundTitle = (unit, j) => j === 3 ? 'Défi final' : unit.rounds[j].title;
 
-// Coordinates use the same equirectangular projection as assets/colombia.svg.
-// Offset the tappable names from the pins so even the closest cities have 44px targets.
+// Keep geographic pins exact. The last two coordinates position the larger
+// landmark labels in open space around them (400 × 426 Natural Earth frame).
 export const cities = [
-  // name, longitude, latitude, label edge x/y in the 400 × 426 viewBox
-  ['Cartagena', -75.48, 10.39, 203, 67],
-  ['Medellín', -75.58, 6.24, 100, 120],
-  ['Salento', -75.57, 4.64, 101, 190],
-  ['Cali', -76.53, 3.45, 81, 262],
-  ['Bogotá', -74.07, 4.71, 256, 188],
-  ['Leticia', -69.94, -4.21, 198, 382],
+  ['Cartagena', -75.48, 10.39, 219, 61, 'cartagena'],
+  ['Medellín', -75.58, 6.24, 57, 97, 'medellin'],
+  ['Salento', -75.57, 4.64, 58, 213, 'salento'],
+  ['Cali', -76.53, 3.45, 72, 333, 'cali'],
+  ['Bogotá', -74.07, 4.71, 291, 183, 'bogota'],
+  ['Leticia', -69.94, -4.21, 192, 385, 'leticia'],
 ];
 
-// A single illustrated stamp for each stop, reused on the atlas and the chapter heading.
-const stamps = [
-  // Cartagena · Torre del Reloj
-  `<path fill="#ffc848" d="M8 84V58H36V31H64V58H92V84Z"/>
-   <path fill="#e57624" d="M29 33L50 5 71 33ZM55 33H64V58H55ZM8 58H92V64H8Z"/>
-   <path fill="#fff5d5" d="M32 30H68V35H32ZM33 54H67V59H33Z"/>
-   <path fill="#182e73" d="M15 84V74a8 8 0 0 1 16 0V84ZM39 84V72a11 11 0 0 1 22 0V84ZM69 84V74a8 8 0 0 1 16 0V84Z"/>
-   <circle cx="50" cy="45" r="8" fill="white"/><path d="M50 39V45L55 46" fill="none"/> `,
-  // Medellín · hillside cable car
-  `<path d="M2 33L96 6M36 20L44 32V43H58" fill="none" stroke-width="5"/>
-   <path d="M30 19L51 13" stroke-width="9" stroke="#182e73"/>
-   <rect x="17" y="36" width="67" height="49" rx="15" fill="#da2158"/>
-   <path fill="#6ee5ee" d="M26 61V50Q26 43 33 43H68Q75 43 75 51V61Z"/>
-   <path d="M43 43V60M59 43V60M18 69H83" stroke-width="4"/>
-   <path d="M22 75H80" stroke-width="4" stroke="#ffbb2f"/> `,
-  // Salento · wax palms
-  `<path fill="#4cb664" d="M4 83Q29 36 61 65Q76 62 91 84Z"/>
-   <path d="M34 81Q45 40 36 22M70 82Q62 42 73 36" fill="none" stroke="#944326" stroke-width="5"/>
-   <path fill="#129668" d="M36 23Q16 17 8 37Q9 18 26 15Q14 12 8 17Q19 2 34 14Q39 5 56 7L44 17Q64 18 64 36Q54 22 36 23Z"/>
-   <path fill="#c7de38" d="M72 37Q58 34 51 49Q50 34 64 31L56 25Q68 22 73 30Q85 18 93 28L81 31Q95 32 96 48Z"/> `,
-  // Cali · salsa drums
-  `<g transform="rotate(-11 30 60)">
-     <path d="M11 27Q6 64 23 86H43Q54 49 49 27Z" fill="#f45247"/>
-     <path d="M15 56H47M18 63H46" stroke="#ffd02e" stroke-width="5"/>
-     <ellipse cx="30" cy="27" rx="20" ry="8" fill="#fff4c6"/>
-    </g>
-    <path d="M51 45Q46 65 61 85H78Q89 65 86 45Z" fill="#057e8a"/>
-    <ellipse cx="68" cy="45" rx="19" ry="7" fill="#fff4c6"/>
-    <path d="M64 23V11L83 5V19" stroke-width="4" fill="none"/>
-    <g fill="#182e73"><ellipse cx="59" cy="23" rx="6" ry="4"/><ellipse cx="78" cy="19" rx="6" ry="4"/></g>`,
-  // Bogotá · Monserrate
-  `<path d="M3 85L41 33 60 35 97 85Z" fill="#19a378"/>
-    <path d="M16 85L48 49H61L35 85" fill="#9fd753"/>
-    <path fill="#fff7df" d="M27 48V17L36 9 45 17V27H69V48Z"/>
-    <path fill="#c92259" d="M42 29L57 16 76 29ZM25 17L36 7 48 17Z"/>
-    <path d="M32 27H39M48 48V40a6 6 0 0 1 12 0V48Z" fill="#182e73"/>
-    <path d="M49 57L68 65 45 74 65 85" fill="none" stroke="#ffe68e" stroke-width="5"/>`,
-  // Leticia · macaw
-  `<path d="M42 49L3 88 45 74" fill="#166cb5"/>
-    <path d="M34 75Q19 67 33 36Q42 2 68 12Q84 18 75 47Q70 79 34 75Z" fill="#ee3752"/>
-    <ellipse cx="62" cy="31" rx="13" ry="15" fill="#fffae4"/>
-    <path d="M75 25Q99 28 85 52Q81 40 70 42Z" fill="#ffb829"/>
-    <circle cx="64" cy="28" r="3" fill="#182e73"/>
-    <path d="M12 74Q34 23 54 51Q64 70 12 74Z" fill="#ffca28"/>
-    <path d="M11 75Q26 53 52 58Q47 73 11 75Z" fill="#007ea9"/>
-    <path d="M30 84H86M53 75V83M62 73V83" stroke-width="5"/>`,
-];
+export const landmark = i => `assets/cities/${cities[i][5]}.webp`;
 function stamp(i, className) {
-  return `<svg class="${className}" viewBox="0 0 100 100" aria-hidden="true">
-    <g stroke="#182e73" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${stamps[i]}</g>
-  </svg>`;
+  return `<img class="${className}" src="${landmark(i)}" width="320" height="320" alt="">`;
 }
 
 function overview(progress) {
@@ -90,19 +41,20 @@ function overview(progress) {
       <circle class="pin-hit" cx="${x}" cy="${y}" r="16"/>
       <circle cx="${x}" cy="${y}" r="10"/>${state === 'here' ?
         `<g transform="translate(${x} ${y})">
-          <circle fill="#ffa761" r="9"/><path d="M-7-5Q-6-18 0-15Q7-17 7-5Z" fill="#ffbb2f" stroke="#182e73" stroke-width="2"/>
-          <path d="M-13-7Q0-3 13-7" fill="none" stroke="#182e73" stroke-width="4" stroke-linecap="round"/>
-          <path d="M-3-1v2M3-1v2M-2 4Q0 6 2 4" stroke="#182e73" fill="none" stroke-width="2" stroke-linecap="round"/>
+          <circle fill="#ffa761" r="9"/><path d="M-7-5Q-6-18 0-15Q7-17 7-5Z" fill="#ffbb2f" stroke="#392039" stroke-width="2"/>
+          <path d="M-13-7Q0-3 13-7" fill="none" stroke="#392039" stroke-width="4" stroke-linecap="round"/>
+          <path d="M-3-1v2M3-1v2M-2 4Q0 6 2 4" stroke="#392039" fill="none" stroke-width="2" stroke-linecap="round"/>
         </g>` : `<text x="${x}" y="${y + 4}">${i+1}</text>`}
     </g>`;
   }).join('');
   const labels = cities.map(([name, , , x, y], i) => `
-    <button class="city-label ${x < pins[i][0] ? 'west' : ''}" data-city="${i}"
+    <button class="city-label" data-city="${i}"
       aria-label="Étape ${i + 1} · ${name} · ${units[i].title}" ${i === current ? 'aria-current="location"' : ''}
       style="left:${100 * x / 400}%;top:${100 * y / 426}%">${stamp(i, "city-stamp")}<span>${name}</span></button>`).join('');
   return `<header class="atlas" id="atlas">
     <div><h1>Colombie</h1><a href="#plaza">Plaza</a></div>
     <nav class="geography" aria-label="Colombie continentale · choisir une ville">
+      <img class="relief" width="1000" height="1065" src="assets/terrain.webp" alt="">
       <svg viewBox="0 0 400 426" aria-hidden="true">
         <polyline points="${pins.join(' ')}"/>${route}
       </svg>
@@ -130,7 +82,7 @@ function trail(unit, i, progress) {
     const cue = { pass: j === 3 ? 'Réussi' : 'Réussie', play: 'À toi', lock: 'Aperçu' }[state];
     buttons += `<div class="map-row"><button type="button" class="map-stop ${state} ${x > 50 ? 'on-right' : ''}"
         style="--x:${x}%" data-step="${step}" ${state==='lock'?'aria-haspopup="dialog"':''} ${state === 'play' ? 'aria-current="step"' : ''}>
-      <span class="map-dot">${icon(j === 3 ? 'cup' : state)}</span>
+      <span class="map-dot">${icon(j === 3 && state !== 'lock' ? 'cup' : state)}</span>
       <span class="map-caption"><small>${j === 3 ? 'Défi' : `Ronde ${j + 1}`} · ${cue}</small>
         <b>${j === 3 ? unit.title : roundTitle(unit, j)}</b></span>
     </button>
