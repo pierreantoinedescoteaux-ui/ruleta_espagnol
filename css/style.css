@@ -160,3 +160,232 @@ body.playing{padding-bottom:24px}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .done .alt{background:#fff;color:var(--b)}
+
+/* Practice: keep the landscape behind a single, legible travel card. */
+#v-play {
+  --navy: #102f48;
+  --gold: #ffce12;
+  --paper: light-dark(#fff9ec, #112f43);
+  --ink: light-dark(var(--navy), #fff9ec);
+  --mute: light-dark(#496071, #c6d6df);
+  --card: light-dark(#fff, #1c4055);
+  --line: light-dark(#dfdccc, #3a5c70);
+  --action: light-dark(#104880, #a4d9ff);
+  --lift: 0 10px 28px #061e3930, 0 2px 4px #12293829;
+  color: var(--ink);
+  max-width: 540px;
+  margin: auto;
+  padding: max(12px, env(safe-area-inset-top)) clamp(10px, 3.5vw, 18px) var(--safe-b);
+}
+#v-play .playbar {
+  top: max(6px, env(safe-area-inset-top));
+  padding: 5px 9px 5px 4px;
+  background: #102f48f5;
+  box-shadow: var(--lift), inset 0 1px #ffffff38;
+  border-radius: 20px;
+  color: #fff;
+}
+#v-play .icon svg { stroke: #fff; stroke-width: 2 }
+#v-play .dots { gap: clamp(2px, .65vw, 4px); margin-right: 4px }
+#v-play .dots i { height: 8px }
+#v-play .dots i:not(.ok,.mid,.bad,.cur) { background: #ffffff40 }
+#v-play .dots i.cur { background: var(--gold); box-shadow: 0 0 7px #ffcd0059 }
+#v-play .dots i.ok { background: #5bd6af }
+#v-play .dots i.mid { background: #ff9f54 }
+#v-play .dots i.bad { background: #ff6871 }
+#v-play .combo:not(.l2,.l3,.l4,.l5) { background: #ffffff12; color: var(--gold); border-color: transparent }
+#v-play .pips i:not(.on) { background: #ffffff61 }
+#v-play .pips i.on { background: currentColor }
+
+#v-play .play {
+  padding: 0;
+  background: var(--paper);
+  border-radius: 24px;
+  box-shadow: var(--lift);
+  margin-top: clamp(20px, 21svh, 210px);
+}
+#v-play .play:has(#type-ask:not([hidden])),
+#v-play .play:has(#reveal:not([hidden])) { margin-top: 18px }
+#v-play .chiva {
+  padding: 0 10px 10px;
+  background: var(--navy);
+  border-radius: 24px 24px 0 0;
+  box-shadow: none;
+}
+#v-play .stripes, #v-done .done::before {
+  height: 7px;
+  background: linear-gradient(90deg,var(--gold) 50%,#2167c5 50% 75%,#e63b42 75%);
+}
+#v-play .reels { grid-template-columns: 1.2fr 1.06fr 1fr }
+#v-play .reel {
+  padding: 9px 3px 7px;
+  min-height: 100px;
+  background: linear-gradient(#ede7d9, #fffdf6 16% 84%, #f1e8d5);
+  border: 0;
+  border-radius: 13px;
+  justify-content: flex-start;
+  gap: 4px;
+  color: var(--navy);
+}
+#v-play .reel small { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #5a6773 }
+#v-play .reel b { font-size: clamp(15px,4.6vw,22px); color: var(--navy); letter-spacing: -.025em; overflow-wrap: anywhere }
+#v-play .reel b.long { font-size: clamp(14px,4.1vw,20px) }
+#v-play .reel em { color: #465a6b; line-height: 1.18; overflow-wrap: anywhere; text-wrap: balance }
+#v-play #r-tense.t-pret b { color: #bb293e }
+#v-play #r-tense.t-pres b { color: #875300 }
+#v-play #r-tense.t-irA b { color: #006c67 }
+#v-play #r-tense.t-fut b { color: #194b97 }
+
+#v-play #ask, #v-play #reveal { padding: 14px clamp(10px,4vw,22px) 18px; margin: 0; overflow-wrap: anywhere }
+#v-play .practice-tools { display: flex; justify-content: space-between; align-items: center; gap: 8px }
+#v-play .chip { border-width: 1px; color: var(--action); background: transparent; font-size: 15px }
+#v-play #btn-guide { display: inline-flex; align-items: center; gap: 9px; border: none; padding-left: 0 }
+#v-play #btn-guide::before {
+  content: ""; width: 34px; height: 20px; border-radius: 20px;
+  background: radial-gradient(circle at 10px, #fff 6px, transparent 7px), #667782;
+}
+#v-play #btn-guide[aria-pressed=true]::before {
+  background: radial-gradient(circle at 24px, #fff 6px, transparent 7px), #087869;
+}
+#v-play #btn-hint { margin: 0; border-color: currentColor; padding-inline: 19px }
+#v-play .guide { text-align: center; padding: 21px 0 8px; text-wrap: balance }
+#v-play #guide-fr { margin: 0; font-size: clamp(18px,4.8vw,22px); font-weight: 700 }
+#v-play #guide-es {
+  font-size: clamp(23px,6.6vw,32px);
+  font-weight: 800;
+  line-height: 1.25;
+  color: light-dark(#00675d, #80ead5);
+  margin: 16px 0 0;
+}
+#v-play .blank {
+  display: inline-block;
+  min-width: 3.25em;
+  color: transparent;
+  border-radius: 7px;
+  background: light-dark(#ffedaf, #365668);
+  box-shadow: 0 3px #e4ac26;
+}
+#v-play .hint { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--gold); line-height: 1.35 }
+#v-play .prompt { font-size: 16px; color: var(--mute); margin: 18px auto 14px; text-wrap: balance }
+#v-play .big.go {
+  color: var(--navy);
+  background: var(--gold);
+  border-radius: 16px;
+  box-shadow: 0 4px #cb8b17, inset 0 2px #ffe994;
+  font-size: 21px;
+  margin-bottom: 5px;
+}
+#v-play .big.go:active { box-shadow: 0 1px #cb8b17 }
+#v-play #answer { border: 2px solid var(--action); font: inherit; font-size: 18px; padding: 12px }
+#v-play #answer::placeholder { color: var(--mute); opacity: 1 }
+#v-play .accents { justify-content: space-between; gap: 4px }
+#v-play .accents button { border-width: 1px; flex: 1 }
+#v-play .link { font-weight: 700; text-underline-offset: .2em }
+
+#v-play #reveal { scroll-margin-top: calc(68px + max(6px,env(safe-area-inset-top))) }
+#v-play .answer { background: transparent; border: none; padding: 0 }
+#v-play .answer b { color: light-dark(#00675d,#80ead5); font-size: clamp(29px,8.6vw,42px); text-wrap: balance }
+#v-play .speak .chip { background: var(--card); flex: 1; padding: 6px }
+#v-play .example { background: var(--navy); padding: 13px 16px; border-radius: 14px; line-height: 1.3 }
+#v-play .example strong, #v-play .example small { display: block }
+#v-play .example small { margin-top: 4px; color: #d4e7ef; font-size: 16px; font-weight: 500 }
+#v-play .example svg { fill: var(--gold); stroke: var(--gold) }
+#v-play .rule { border-width: 4px; line-height: 1.3 }
+#v-play .rule p:last-child { margin-bottom: 0 }
+#v-play .table { background: transparent; padding: 0; margin: 3px 0 0; color: var(--action) }
+#v-play .table summary { justify-content: space-between; padding-inline: 5px }
+#v-play .table summary::after { content: "+"; font-size: 22px }
+#v-play .table[open] summary::after { content: "−" }
+#v-play .table td { color: var(--ink) }
+#v-play .gq { margin: 0 0 10px; padding-top: 10px; border-top: 1px dashed var(--line) }
+#v-play .grades { gap: 12px }
+#v-play .grades button { min-height: 50px; border-radius: 13px; font-size: 16px; line-height: 1.15; box-shadow: inset 0 -3px #0002 }
+#v-play .grades .g0 { background: #b93642 }
+#v-play .grades .g1 { background: #ffe2a3; color: #6c4000 }
+#v-play .grades .g2 { background: #c7e4f9; color: #134c72 }
+#v-play .grades .g3 { background: #087467 }
+#v-play .grades button.sug { outline: 3px solid var(--ink); outline-offset: 2px }
+
+@media (max-width: 360px) {
+  #v-play .reel em { font-size: 12px }
+  #v-play .reels { gap: 4px }
+  #v-play .chiva { padding-inline: 6px }
+  #v-play .stripes { margin-inline: -6px }
+  #v-play .accents { gap: 1px }
+  #v-play .dots { gap: 2px }
+}
+@media (max-height: 740px) {
+  #v-play .play { margin-top: 16px }
+  #v-play .guide { padding-block: 10px }
+}
+
+/* End-of-round postcard */
+#v-done {
+  --gold: #ffce12;
+  background: transparent;
+  display: grid;
+  place-items: end center;
+  min-height: calc(100svh - 24px);
+  padding: 24px clamp(12px, 4vw, 20px) max(10svh, var(--safe-b));
+}
+#v-done .done {
+  width: min(100%, 500px);
+  background: #102f48f5;
+  border-radius: 26px;
+  box-shadow: 0 12px 35px #061e3966;
+  padding: 0 18px 16px;
+  overflow: hidden;
+}
+#v-done .done::before { content: ""; display: block; margin: 0 -18px }
+#v-done h2 { font-size: clamp(30px, 9vw, 42px); color: #fff9ec; margin-top: 26px }
+#v-done .bigxp { color: var(--gold); margin-bottom: 20px }
+#v-done .stats { gap: 0; border-block: 1px dashed #ffffff50; padding: 16px 0 }
+#v-done .stat { background: transparent; border: none; border-radius: 0; padding: 0 4px }
+#v-done .stat + .stat { border-left: 1px solid #ffffff42 }
+#v-done .stat b { font-size: 25px }
+#v-done .stat span { font-size: 13px }
+#v-done .due { text-wrap: balance; margin-bottom: 18px }
+#v-done .big { font-size: 21px; border-radius: 16px }
+#v-done .go { background: var(--gold); color: #102f48; box-shadow: 0 4px #d99011 }
+#v-done .alt { color: #fff9ec; background: transparent; box-shadow: none; margin: 12px 0 0; min-height: 44px; font-size: 18px }
+
+/* Carnet de voyage */
+body.playing,body:has(#v-home:not([hidden])){
+  background:linear-gradient(#09293c66,#09293cbd),url(../assets/cocora.webp) center/cover fixed,#102f48;
+}
+#v-home{max-width:540px;margin:auto;background:#fff9ec;color:#102f48;min-height:calc(100dvh - 68px)}
+.hero{height:min(57svh,124vw,660px);min-height:300px;background:url(../assets/cocora.webp) center 62%/cover}
+.hero-txt{padding:clamp(18px,4vh,40px) 6%;background:linear-gradient(#073c5580,transparent)}
+.country{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:3px}
+.country i{display:inline-block;width:26px;height:17px;border-radius:3px;background:linear-gradient(#ffce00 50%,#09479c 50% 75%,#ea2536 75%)}
+.hero h1{font-size:clamp(62px,18vw,88px);letter-spacing:-3px;line-height:1.05;text-shadow:0 4px #103953}
+.hero p{display:inline-block;background:#102f48e6;padding:3px 13px;border-radius:30px;font-size:14px;margin:0}
+.ticket{position:relative;margin:-32px auto 0;background:#fff9ec;border-radius:30px 30px 0 0;padding:20px 6% 8px;box-shadow:0 -6px 20px #102f4822}
+#route-open{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;border:none;background:none;padding:0}
+#route-open small{font-weight:800;font-size:11px;letter-spacing:2px;color:#ab3529}
+#route-open strong{display:block;font:800 clamp(24px,6.7vw,32px)/1.2 "Baloo 2",system-ui}
+#route-open span+span{font-size:14px;color:#125676;font-weight:800}
+.track{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#dbd7c5,#dbd7c5) center/100% 3px no-repeat;margin:12px 2px 5px}
+.track i{width:12px;height:12px;border:2px solid #a3aaab;border-radius:50%;background:#fff9ec}
+.track i.reached{background:#ffcf12;border-color:#123953;box-shadow:0 0 0 3px #ffcf1255}
+#distance{font-weight:700;font-size:14px;color:#456174}
+.ticket .big{margin:16px 0;border-radius:17px;color:#102f48;background:#ffce12;box-shadow:0 5px #d99011}
+.ticket .big span{font-size:16px;margin-left:6px}
+.ticket .alt{background:#123953;color:white;font-size:18px;min-height:46px;box-shadow:none}
+.ticket .goal,.ticket .stat{border:none;padding:0;background:none;margin:0}
+.ticket .goal{margin:22px 0 15px;font-size:14px}
+.ticket .bar{height:8px;background:#e6e1d3}
+.ticket .bar i{background:#098571}
+.ticket .stats{gap:0;padding:12px 0 0;border-top:1px dashed #cac4ae}
+.ticket .stat b{font-size:22px}
+.ticket .stat span,.ticket .due{color:#455865;font-size:13px}
+.ticket .stat+.stat{border-left:1px solid #ddd6c3;border-radius:0}
+#journey{border:none;border-radius:24px;padding:22px;width:min(92%,420px);color:var(--ink);background:var(--bg)}
+#journey::backdrop{background:#102f48aa}
+#journey form button{float:right;border:none;border-radius:50%;background:var(--line);width:44px;height:44px;font-size:26px}
+#places li{padding:8px;color:var(--mute)}
+#places .reached{font-weight:800;color:var(--ink)}
+.tabs{background:#102f48;border:none;justify-content:center}
+.tabs a{max-width:180px;display:grid;justify-items:center;gap:3px;padding:10px 0;color:#d0dfe2;font-size:13px}
+#tabs a.on{color:#ffcf12;box-shadow:none}
+@media(max-height:780px){.hero{height:48svh}.ticket{padding-top:12px}.ticket .goal{margin:16px 0 10px}.hero-txt{padding-top:14px}}

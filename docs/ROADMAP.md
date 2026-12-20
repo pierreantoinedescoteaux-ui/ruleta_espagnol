@@ -1,3 +1,7 @@
+# Ruleta 1.1 · Guided travel practice
+
+Shipped guided bilingual prompts with optional free recall, a matching translated reveal, review restricted to missed items, and a five-stop itinerary based on existing XP. Next, test learner comprehension and pacing before expanding each stop into a chapter. The route below is the original proposal.
+
 # Roadmap
 
 Small waves. Each phase is usable on its own. Stop after any phase if it's enough.

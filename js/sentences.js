@@ -1,20 +1,163 @@
-// Example sentences from templates: subject + verb form + complement + time word.
-// Changes every time, no AI. Questions appear for tú / usted (to practise "¿Comiste arepas ayer?").
-import { TIME } from './verbs.js';
+// Each cue is a pair: the learner sees the same situation before and after recall.
+// A second pair adds variety without combining unrelated times and places.
+const cues = {
+  ser: ['faire', 'parte del grupo', 'partie du groupe', 'parte del equipo', 'partie de l’équipe'],
+  estar: ['être', 'en Medellín', 'à Medellín', 'en la playa', 'à la plage'],
+  tener: ['avoir', 'hambre', 'faim', 'tiempo libre', 'du temps libre'],
+  hacer: ['faire', 'ejercicio', 'du sport', 'planes', 'des projets'],
+  ir: ['aller', 'a Cartagena', 'à Carthagène', 'a la playa', 'à la plage'],
+  poder: ['pouvoir', 'venir', 'venir', 'pagar con tarjeta', 'payer par carte'],
+  decir: ['dire', 'la verdad', 'la vérité', 'que sí', 'oui'],
+  querer: ['vouloir', 'bailar', 'danser', 'probar el café', 'goûter le café'],
+  saber: ['savoir', 'la respuesta', 'la réponse', 'dónde está el hotel', 'où se trouve l’hôtel'],
+  venir: ['venir', 'a la fiesta', 'à la fête', 'con amigos', 'avec des amis'],
+  dar: ['donner', 'un regalo', 'un cadeau', 'una propina', 'un pourboire'],
+  ver: ['voir', 'el mar', 'la mer', 'una película', 'un film'],
+  poner: ['mettre', 'música', 'de la musique', 'la mesa', 'la table'],
+  salir: ['sortir', 'a bailar esta noche', 'danser ce soir', 'con amigos', 'avec des amis'],
+  llegar: ['arriver', 'a Bogotá', 'à Bogotá', 'al hotel', 'à l’hôtel'],
+  pasar: ['passer', 'la noche en Cali', 'la nuit à Cali', 'el día en la playa', 'la journée à la plage'],
+  deber: ['devoir', 'pagar la cuenta', 'payer l’addition', 'salir temprano', 'partir tôt'],
+  llevar: ['apporter', 'un regalo', 'un cadeau', 'el pasaporte', 'le passeport'],
+  dejar: ['laisser', 'una propina', 'un pourboire', 'la maleta aquí', 'la valise ici'],
+  hablar: ['parler', 'español', 'espagnol', 'con la gente', 'avec les gens'],
+  comer: ['manger', 'arepas', 'des arepas', 'en casa', 'à la maison'],
+  vivir: ['vivre', 'en Medellín', 'à Medellín', 'cerca del mar', 'près de la mer'],
+  tomar: ['prendre', 'un tinto', 'un café noir', 'el bus', 'le bus'],
+  trabajar: ['travailler', 'en un café', 'dans un café', 'en Cali', 'à Cali'],
+  estudiar: ['étudier', 'español', 'l’espagnol', 'gramática', 'la grammaire'],
+  bailar: ['danser', 'salsa', 'la salsa', 'bachata', 'la bachata'],
+  cantar: ['chanter', 'una canción', 'une chanson', 'en la ducha', 'sous la douche'],
+  comprar: ['acheter', 'fruta', 'des fruits', 'café', 'du café'],
+  pagar: ['payer', 'la cuenta', 'l’addition', 'en efectivo', 'en espèces'],
+  pedir: ['demander', 'la cuenta', 'l’addition', 'ayuda', 'de l’aide'],
+  buscar: ['chercher', 'un hostal', 'une auberge', 'el baño', 'les toilettes'],
+  encontrar: ['trouver', 'las llaves', 'les clés', 'un taxi', 'un taxi'],
+  pensar: ['penser', 'en el viaje', 'au voyage', 'en la familia', 'à la famille'],
+  volver: ['revenir', 'al hotel', 'à l’hôtel', 'a Colombia', 'en Colombie'],
+  empezar: ['commencer', 'el viaje', 'le voyage', 'a entender', 'à comprendre'],
+  dormir: ['dormir', 'en la hamaca', 'dans le hamac', 'en un hostal', 'dans une auberge'],
+  sentir: ['sentir', 'el calor', 'la chaleur', 'el viento', 'le vent'],
+  conocer: ['découvrir', 'Cartagena', 'Carthagène', 'la ciudad', 'la ville'],
+  entender: ['comprendre', 'la pregunta', 'la question', 'el mensaje', 'le message'],
+  jugar: ['jouer', 'fútbol', 'au foot', 'cartas', 'aux cartes'],
+  viajar: ['voyager', 'por Colombia', 'en Colombie', 'en bus', 'en bus'],
+  llamar: ['appeler', 'un taxi', 'un taxi', 'al hotel', 'l’hôtel'],
+  escuchar: ['écouter', 'música', 'de la musique', 'la radio', 'la radio'],
+  mirar: ['regarder', 'el mapa', 'la carte', 'las montañas', 'les montagnes'],
+  esperar: ['attendre', 'el bus', 'le bus', 'un momento', 'un instant'],
+  abrir: ['ouvrir', 'la puerta', 'la porte', 'la ventana', 'la fenêtre'],
+  escribir: ['écrire', 'un mensaje', 'un message', 'una carta', 'une lettre'],
+  leer: ['lire', 'el menú', 'le menu', 'las noticias', 'les nouvelles'],
+  aprender: ['apprendre', 'español', 'l’espagnol', 'a bailar', 'à danser'],
+  necesitar: ['avoir', 'ayuda', 'besoin d’aide', 'un taxi', 'besoin d’un taxi'],
+  traer: ['apporter', 'la cuenta', 'l’addition', 'café', 'du café'],
+  oír: ['entendre', 'un ruido', 'un bruit', 'las olas', 'les vagues'],
+  caminar: ['marcher', 'por el centro', 'dans le centre', 'hasta la playa', 'jusqu’à la plage'],
+  cocinar: ['cuisiner', 'arroz', 'du riz', 'un sancocho', 'un sancocho'],
+  usar: ['utiliser', 'el metro', 'le métro', 'la aplicación', 'l’application'],
+  ayudar: ['aider', 'a un amigo', 'un ami', 'en la cocina', 'en cuisine'],
+  preguntar: ['demander', 'el precio', 'le prix', 'la dirección', 'l’adresse'],
+  creer: ['croire', 'esa historia', 'cette histoire', 'en la suerte', 'à la chance'],
+  perder: ['perdre', 'las llaves', 'les clés', 'el partido', 'le match'],
+  seguir: ['suivre', 'las instrucciones', 'les instructions', 'el camino', 'le chemin'],
+  preferir: ['préférer', 'el café', 'le café', 'caminar', 'marcher'],
+  recordar: ['se rappeler', 'el camino', 'le chemin', 'la dirección', 'l’adresse'],
+  manejar: ['conduire', 'por la ciudad', 'en ville', 'con cuidado', 'prudemment'],
+  visitar: ['visiter', 'el museo', 'le musée', 'Medellín', 'Medellín'],
+  nadar: ['nager', 'en el mar', 'dans la mer', 'en la piscina', 'dans la piscine'],
+  descansar: ['se reposer', 'en la hamaca', 'dans le hamac', 'en casa', 'à la maison'],
+  almorzar: ['dîner', 'con amigos', 'avec des amis', 'en el centro', 'dans le centre'],
+};
 
-const rnd = (a) => a[Math.floor(Math.random() * a.length)];
-const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// French uses “vous” for both usted and ustedes. Keep number for agreement.
+const people = {
+  yo: ['je', 0], tú: ['tu', 1], él: ['il', 2], ella: ['elle', 2],
+  usted: ['vous', 4], nosotros: ['nous', 3], ellos: ['ils', 5],
+  ellas: ['elles', 5], ustedes: ['vous', 4],
+};
 
-export function example(v, tense, subject, form) {
-  const cx = rnd(v.cx);
-  const time = rnd(TIME[tense]);
-  const ask = (subject.s === 'tú' || subject.s === 'usted' || subject.s === 'ustedes') && Math.random() < 0.5;
-  // Spanish drops "yo/tú/nosotros" most of the time; keep él/ella/usted/ellos for clarity.
-  const showSubj = !['yo', 'tú', 'nosotros'].includes(subject.s) || Math.random() < 0.3;
-  if (ask) {
-    const tail = subject.s === 'tú' ? '' : ` ${subject.s}`;
-    return `¿${cap(form)}${tail} ${cx} ${time}?`;
+// Present, past participle, future stem. Regular -er forms are derived below.
+const verbs = {
+  être: ['suis es est sommes êtes sont', 'été', 'ser'],
+  avoir: ['ai as a avons avez ont', 'eu', 'aur'],
+  faire: ['fais fais fait faisons faites font', 'fait', 'fer'],
+  aller: ['vais vas va allons allez vont', 'allé', 'ir'],
+  pouvoir: ['peux peux peut pouvons pouvez peuvent', 'pu', 'pourr'],
+  dire: ['dis dis dit disons dites disent', 'dit', 'dir'],
+  vouloir: ['veux veux veut voulons voulez veulent', 'voulu', 'voudr'],
+  savoir: ['sais sais sait savons savez savent', 'su', 'saur'],
+  venir: ['viens viens vient venons venez viennent', 'venu', 'viendr'],
+  voir: ['vois vois voit voyons voyez voient', 'vu', 'verr'],
+  mettre: ['mets mets met mettons mettez mettent', 'mis', 'mettr'],
+  sortir: ['sors sors sort sortons sortez sortent', 'sorti', 'sortir'],
+  devoir: ['dois dois doit devons devez doivent', 'dû', 'devr'],
+  manger: ['mange manges mange mangeons mangez mangent'],
+  vivre: ['vis vis vit vivons vivez vivent', 'vécu', 'vivr'],
+  prendre: ['prends prends prend prenons prenez prennent', 'pris', 'prendr'],
+  acheter: ['achète achètes achète achetons achetez achètent', 'acheté', 'achèter'],
+  revenir: ['reviens reviens revient revenons revenez reviennent', 'revenu', 'reviendr'],
+  commencer: ['commence commences commence commençons commencez commencent'],
+  dormir: ['dors dors dort dormons dormez dorment', 'dormi', 'dormir'],
+  sentir: ['sens sens sent sentons sentez sentent', 'senti', 'sentir'],
+  découvrir: ['découvre découvres découvre découvrons découvrez découvrent', 'découvert', 'découvrir'],
+  comprendre: ['comprends comprends comprend comprenons comprenez comprennent', 'compris', 'comprendr'],
+  voyager: ['voyage voyages voyage voyageons voyagez voyagent'],
+  appeler: ['appelle appelles appelle appelons appelez appellent', 'appelé', 'appeller'],
+  attendre: ['attends attends attend attendons attendez attendent', 'attendu', 'attendr'],
+  ouvrir: ['ouvre ouvres ouvre ouvrons ouvrez ouvrent', 'ouvert', 'ouvrir'],
+  écrire: ['écris écris écrit écrivons écrivez écrivent', 'écrit', 'écrir'],
+  lire: ['lis lis lit lisons lisez lisent', 'lu', 'lir'],
+  apprendre: ['apprends apprends apprend apprenons apprenez apprennent', 'appris', 'apprendr'],
+  entendre: ['entends entends entend entendons entendez entendent', 'entendu', 'entendr'],
+  croire: ['crois crois croit croyons croyez croient', 'cru', 'croir'],
+  perdre: ['perds perds perd perdons perdez perdent', 'perdu', 'perdr'],
+  suivre: ['suis suis suit suivons suivez suivent', 'suivi', 'suivr'],
+  préférer: ['préfère préfères préfère préférons préférez préfèrent'],
+  rappeler: ['rappelle rappelles rappelle rappelons rappelez rappellent', 'rappelé', 'rappeller'],
+  conduire: ['conduis conduis conduit conduisons conduisez conduisent', 'conduit', 'conduir'],
+  nager: ['nage nages nage nageons nagez nagent'],
+};
+
+function french(inf, tense, subject) {
+  const [pronoun, i] = people[subject];
+  const verb = inf.replace(/^se /, '');
+  const reflexive = inf !== verb ? ['me ', 'te ', 'se ', 'nous ', 'vous ', 'se '][i] : '';
+  const stem = verb.slice(0, -2);
+  const [present, part = stem + 'é', future = verb] = verbs[verb] || [];
+  let form;
+  if (tense === 'irA') {
+    form = verbs.aller[0].split(' ')[i] + ' ' + reflexive + verb;
+  } else if (tense === 'pret') {
+    const etre = reflexive || ['aller', 'venir', 'revenir', 'sortir', 'arriver'].includes(verb);
+    const aux = verbs[etre ? 'être' : 'avoir'][0].split(' ')[i];
+    const feminine = ['ella', 'ellas'].includes(subject) ? 'e' : '';
+    const plural = ['nosotros', 'ellos', 'ellas', 'ustedes'].includes(subject) ? 's' : '';
+    // In “se rappeler le chemin”, the direct object follows the verb.
+    const agreement = etre && verb !== 'rappeler' ? feminine + plural : '';
+    form = reflexive + aux + ' ' + part + agreement;
+  } else if (tense === 'fut') {
+    form = reflexive + future + ['ai', 'as', 'a', 'ons', 'ez', 'ont'][i];
+  } else {
+    form = reflexive + (present ? present.split(' ')[i] : stem + ['e', 'es', 'e', 'ons', 'ez', 'ent'][i]);
   }
-  const body = `${showSubj ? subject.s + ' ' : ''}${form} ${cx} ${time}.`;
-  return cap(body);
+  return (pronoun + ' ' + form).replace(/\b(je|me|te|se) (?=[aeiouéê])/g, (_, word) => word[0] + '’');
+}
+
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+export function example(v, tense, { s }, form, variant = Math.floor(Math.random() * 2)) {
+  const cue = cues[v.inf];
+  let esTail = cue[1 + variant * 2];
+  let frTail = cue[2 + variant * 2];
+  if (v.inf === 'salir' && !variant && tense === 'pret') {
+    esTail = 'a bailar anoche';
+    frTail = 'danser hier soir';
+  }
+  const ask = ['tú', 'usted', 'ustedes'].includes(s);
+  const before = ask ? '¿' : ['yo', 'nosotros'].includes(s) ? '' : cap(s) + ' ';
+  const after = (ask && s !== 'tú' ? ' ' + s : '') + ' ' + esTail + (ask ? '?' : '.');
+  const answer = before === '' || ask ? cap(form) : form;
+  const fr = cap(french(cue[0], tense, s)) + ' ' + frTail + (ask ? ' ?' : '.');
+  return { before, after, es: before + answer + after, fr, vocabulary: esTail + ' = ' + frTail };
 }

@@ -9,6 +9,6 @@ Reviewed origin/main a66e427. Read CONTEXT.md for the original brief. The user w
 3. Reproduced with one missed salir|irA|4 item in makeSession with review enabled. The second draw returned an unrelated saber item. Keep review within the chosen errors or end it when exhausted. Add a regression test.
 4. Proposed art direction for approval — generate a single Valle de Cocora scene with mist, wax palms, coffee foliage and a painted chiva. Carry the same setting into play. Use yellow for the main action, deep blue for structure and red for accents. Keep text in HTML. Let a completed session advance the journey.
 
-Existing conjugation suite passed 21 checks. No gameplay changes yet.
+Existing conjugation suite passed 21 checks. Implemented in v1.1. The route uses existing XP with one shared landscape. The original findings below and above describe v1.0.
 
 At 412×915 the home illustration cropped out the palms. Oral play showed “Vamos a comprar frutas mañana.” followed by a grammar note about eating. Use the actual example in the explanation — “On va acheter des fruits demain.” Keep the subject and action consistent.

@@ -37,8 +37,32 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
   addEventListener('hashchange', route);
 
   // ---------- home ----------
+  const stops = [
+    ['Valle de Cocora', 0], ['Salento', 150], ['Cali', 400],
+    ['Medellín', 800], ['Cartagena', 1500],
+  ];
+  $('route-open').onclick = () => $('journey').showModal();
+  function renderJourney() {
+    const i = stops.findLastIndex(([, xp]) => st.xp >= xp);
+    const next = stops[i + 1];
+    $('stage').textContent = `ÉTAPE 0${i+1} / 05`;
+    $('stop').textContent = stops[i][0];
+    $('distance').textContent = next ? `${next[1]-st.xp} XP avant ${next[0]}` : '¡Bravo ! Voyage terminé';
+    $('btn-play').firstChild.textContent = `Jouer · ${st.settings.spins} tours `;
+    $('track').replaceChildren();
+    $('places').replaceChildren();
+    stops.forEach(([name, xp], j) => {
+      const dot = document.createElement('i');
+      const place = document.createElement('li');
+      dot.className = place.className = j <= i ? 'reached' : '';
+      place.textContent = `${name} · ${xp} XP${j === i ? '  ← ici' : ''}`;
+      $('track').append(dot);
+      $('places').append(place);
+    });
+  }
   function renderHome() {
     store.rollDay(st);
+    renderJourney();
     const r = store.rank(st.xp);
     $('st-streak').textContent = st.streak;
     $('st-xp').textContent = st.xp;
@@ -63,9 +87,10 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
   let busy = false;
 
   function startGame(review = false) {
+    if (review && !store.weakItems(st).length) return;
     unlock();
     finished = false;
-    game = { session: store.makeSession(st, { review }), n: 0, len: review ? Math.min(st.settings.spins, Math.max(store.weakItems(st).length, 3)) : st.settings.spins, combo: 0, best: 0, xp: 0, res: [] };
+    game = { session: store.makeSession(st, { review }), n: 0, len: review ? Math.min(st.settings.spins, store.weakItems(st).length) : st.settings.spins, combo: 0, best: 0, xp: 0, res: [] };
     location.hash = '#jouer';
     show('play');
     renderCombo(false);
@@ -97,11 +122,31 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
     r.querySelector('em').textContent = sub || '';
   }
 
+  function renderGuide() {
+    const guided = st.settings.guided !== false;
+    $('btn-guide').setAttribute('aria-pressed', String(guided));
+    $('btn-guide').textContent = guided ? 'Guidé' : 'Libre';
+    $('guide').hidden = !guided;
+    $('prompt').textContent = guided
+      ? 'Complète la phrase à voix haute, puis vérifie.'
+      : 'Invente une phrase à voix haute, puis vérifie le verbe.';
+    $('answer').placeholder = guided ? 'Écris le verbe manquant…' : 'Écris la forme du verbe…';
+  }
+
   function spin() {
     busy = true;
     cur = game.session.next();
     cur.forms = conjugate(cur.v, cur.tense);
     cur.form = cur.forms[cur.subject.f];
+    const cue = example(cur.v, cur.tense, cur.subject, cur.form);
+    cur.cue = cue;
+    $('guide-fr').textContent = cue.fr;
+    const blank = document.createElement('span');
+    blank.className = 'blank';
+    blank.textContent = '___';
+    blank.setAttribute('aria-label', 'verbe à compléter');
+    $('guide-es').replaceChildren(cue.before, blank, cue.after);
+    renderGuide();
     renderDots();
     $('reveal').hidden = true;
     $('ask').hidden = false;
@@ -126,6 +171,7 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
     reels.forEach(([id]) => { $(id).classList.add('spin'); $(id).classList.remove('land'); });
     const done = new Set();
     function frame(t) {
+      if (!game || cur.cue !== cue) return;
       const el = t - start;
       if (t - lastTick > 70) {
         lastTick = t;
@@ -156,7 +202,10 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
     box.innerHTML = '';
     const a = document.createElement('div'); a.textContent = `${cur.v.inf} = ${h.fr}`;
     const b = document.createElement('div'); b.textContent = h.base;
-    box.append(a, b);
+    const vocab = document.createElement('div');
+    vocab.textContent = cur.cue.vocabulary;
+    if (cur.tense === 'irA') b.textContent = 'ir (voy, vas, va, vamos, van) + a + infinitif';
+    box.append(a, vocab, b);
     if (h.extra) { const c = document.createElement('span'); c.textContent = h.extra; box.append(c); }
     box.hidden = false;
     $('btn-hint').hidden = true;
@@ -164,7 +213,12 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
   }
 
   function check(text) {
-    let t = lower(text).replace(PRON, '');
+    const input = lower(text);
+    const pronoun = input.match(PRON)?.[1];
+    if (pronoun && norm(pronoun.replace('nosotras', 'nosotros')) !== norm(cur.subject.s)) {
+      return { ok: false, typed: input, wrongSubject: true };
+    }
+    const t = input.replace(PRON, '');
     const want = lower(cur.form);
     if (!t) return { ok: false, typed: '' };
     if (t === want) return { ok: true, acc: true };
@@ -180,12 +234,14 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
     const subj = cur.subject.s;
     $('ans-subj').textContent = subj + (subj === 'usted' ? ' (se conjugue comme él)' : subj === 'ustedes' ? ' (se conjugue comme ellos)' : '');
     $('ans-form').textContent = cur.form;
-    cur.example = example(cur.v, cur.tense, cur.subject, cur.form);
-    $('ex-txt').textContent = cur.example;
+    $('ex-fr').textContent = cur.cue.fr;
+    $('ex-txt').textContent = cur.cue.es;
     const e = explain(cur.v, cur.tense, cur.subject.f);
     $('rule-title').textContent = e.title;
     $('rule-line').textContent = e.rule;
-    $('rule-why').textContent = e.why;
+    $('rule-why').textContent = cur.tense === 'irA'
+      ? `Avec « ${subj} », ir devient « ${cur.form.split(' ')[0]} ». Ajoute « a », puis « ${cur.v.inf} » sans le conjuguer.`
+      : e.why;
     $('full').innerHTML = cur.forms.map((f, i) => `<tr class="${i === cur.subject.f ? 'cur' : ''}"><td>${PERSONS[i]}</td><td>${f}</td></tr>`).join('');
     document.querySelector('.table').open = false;
 
@@ -195,11 +251,12 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
       v.hidden = false;
       if (result.ok && result.acc) { v.className = 'verdict ok'; v.textContent = '¡Perfecto! Exactement ça.'; }
       else if (result.ok) { v.className = 'verdict acc'; v.textContent = `Bonne forme ! Juste l’accent : ${cur.form} (tu as écrit ${result.typed}).`; }
+      else if (result.wrongSubject) { v.className = 'verdict bad'; v.textContent = `Tu as écrit « ${result.typed} ». Le sujet demandé est « ${subj} ».`; }
       else { v.className = 'verdict bad'; v.textContent = result.typed ? `Pas tout à fait : tu as écrit « ${result.typed} ».` : 'Pas de souci, regarde bien la forme.'; }
       const sug = result.ok ? (cur.hinted ? 2 : 3) : 0;
       document.querySelector(`.grades [data-g="${sug}"]`).classList.add('sug');
     }
-    if (st.settings.autoplay) speak([cur.form, cur.example], st.settings.rate);
+    if (st.settings.autoplay) speak([cur.form, cur.cue.es], st.settings.rate);
     $('reveal').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -366,6 +423,11 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
   $('btn-again').onclick = () => startGame(false);
   $('btn-home').onclick = () => { location.hash = '#accueil'; };
   $('btn-quit').onclick = () => { game = null; speechSynthesis?.cancel?.(); location.hash = '#accueil'; };
+  $('btn-guide').onclick = () => {
+    st.settings.guided = st.settings.guided === false;
+    renderGuide();
+    persist();
+  };
   $('btn-hint').onclick = showHint;
   $('btn-show').onclick = () => reveal(null);
   $('btn-giveup').onclick = () => reveal({ ok: false, typed: '' });
@@ -379,7 +441,7 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
     i.focus(); i.setSelectionRange(p + 1, p + 1);
   };
   document.querySelectorAll('.sp').forEach((b) => { b.onclick = () => speak(cur.form, b.dataset.rate); });
-  $('ex').onclick = () => speak(cur.example, st.settings.rate);
+  $('ex').onclick = () => speak(cur.cue.es, st.settings.rate);
   document.querySelectorAll('.grades button').forEach((b) => { b.onclick = () => gradeIt(+b.dataset.g); });
 
   // Offline + installable when hosted (GitHub Pages). Ignored where not allowed.

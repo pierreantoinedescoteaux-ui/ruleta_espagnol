@@ -15,3 +15,4 @@ Tokens (slug: animal):
 `condor`: Andean condor · `colibri`: hummingbird · `tucan`: toucan · `rana`: golden poison frog ·
 `oso`: spectacled bear · `delfin`: pink river dolphin · `jaguar`: jaguar · `guacamaya`: scarlet macaw ·
 `tortuga`: sea turtle · `perezoso`: sloth · `capibara`: capybara · `ballena`: humpback whale
+Generated Cocora Valley landscape with a painted chiva, exported as assets/cocora.webp for home and practice. Keep text and controls separate.

@@ -19,46 +19,42 @@
 <!-- HOME -->
 <section id="v-home" class="view">
   <header class="hero">
-    <svg class="hills" viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <circle cx="318" cy="58" r="34" fill="#FFCD00"/>
-      <path d="M0 120 Q60 70 130 105 T260 95 T400 100 V190 H0Z" fill="#1F8A5B"/>
-      <path d="M0 150 Q80 110 170 140 T330 128 T400 135 V190 H0Z" fill="#14683F"/>
-      <g stroke="#0E4F30" stroke-width="3" stroke-linecap="round" opacity=".55">
-        <path d="M20 160 q40 -14 80 -6 M120 168 q50 -16 100 -4 M240 162 q50 -14 110 -2"/>
-      </g>
-      <g fill="#E6007E"><circle cx="64" cy="152" r="3.5"/><circle cx="150" cy="160" r="3.5"/><circle cx="270" cy="152" r="3.5"/><circle cx="350" cy="158" r="3.5"/></g>
-      <g fill="#D7193A"><circle cx="90" cy="157" r="3"/><circle cx="205" cy="163" r="3"/><circle cx="310" cy="156" r="3"/></g>
-      <!-- wax palms (palma de cera) -->
-      <g stroke="#3B2A1A" stroke-width="3"><path d="M352 128 V56"/><path d="M60 118 V44"/></g>
-      <g fill="#2E7D4F"><path d="M352 56 q-22 -4 -30 10 q16 -12 30 -10 q-10 -18 -26 -16 q18 4 26 16 q8 -20 26 -18 q-16 6 -26 18 q22 -2 30 12 q-16 -10 -30 -12z"/><path d="M60 44 q-22 -4 -30 10 q16 -12 30 -10 q-10 -18 -26 -16 q18 4 26 16 q8 -20 26 -18 q-16 6 -26 18 q22 -2 30 12 q-16 -10 -30 -12z"/></g>
-    </svg>
     <div class="hero-txt">
+      <div class="country"><i></i> COLOMBIA</div>
       <h1>Ruleta</h1>
       <p id="rank-line">Turista</p>
     </div>
   </header>
-
-  <div class="wrap">
-    <div class="stats">
-      <div class="stat"><b id="st-streak">0</b><span>jours de suite</span></div>
-      <div class="stat"><b id="st-xp">0</b><span>XP</span></div>
-      <div class="stat"><b id="st-best">0</b><span>meilleur combo</span></div>
-    </div>
-
+  <div class="ticket">
+    <button id="route-open" aria-haspopup="dialog">
+      <span><small id="stage"></small><strong id="stop"></strong></span>
+      <span>Itinéraire ›</span>
+    </button>
+    <div class="track" id="track" aria-hidden="true"></div>
+    <div id="distance"></div>
+    <button id="btn-play" class="big go">Jouer <span aria-hidden="true">▶︎</span></button>
+    <button id="btn-review" class="big alt">Réviser mes erreurs <span id="weak-n" class="pill">0</span></button>
     <div class="goal">
-      <div class="goal-top"><span>Objectif du jour</span><b id="goal-txt">0 / 20</b></div>
+      <div class="goal-top"><span>Objectif du jour</span><b id="goal-txt"></b></div>
       <div class="bar"><i id="goal-bar"></i></div>
     </div>
-
-    <button id="btn-play" class="big go">¡A jugar!</button>
-    <button id="btn-review" class="big alt">Réviser mes erreurs <span id="weak-n" class="pill">0</span></button>
+    <div class="stats">
+      <div class="stat"><b id="st-streak"></b><span>jours de suite</span></div>
+      <div class="stat"><b id="st-xp"></b><span>XP</span></div>
+      <div class="stat"><b id="st-best"></b><span>meilleur combo</span></div>
+    </div>
     <p class="due" id="due-line"></p>
-
+  </div>
+  <dialog id="journey">
+    <form method="dialog"><button aria-label="Fermer">×</button></form>
+    <h2>Mon itinéraire</h2>
+    <p>Gagne des XP en jouant pour rejoindre chaque étape.</p>
+    <ol id="places"></ol>
     <div class="rankbox">
-      <div class="goal-top"><span id="rank-now">Turista</span><span id="rank-next"></span></div>
+      <div class="goal-top"><span id="rank-now"></span><span id="rank-next"></span></div>
       <div class="bar rank"><i id="rank-bar"></i></div>
     </div>
-  </div>
+  </dialog>
 </section>
 
 <!-- PLAY -->
@@ -80,11 +76,18 @@
     </div>
 
     <div id="ask">
-      <button id="btn-hint" class="chip">Indice</button>
+      <div class="practice-tools">
+        <button id="btn-guide" class="chip" aria-label="Mode guidé" aria-pressed="true" aria-controls="guide">Guidé</button>
+        <button id="btn-hint" class="chip">Indice</button>
+      </div>
+      <div id="guide" class="guide" aria-live="polite">
+        <p id="guide-fr"></p>
+        <p id="guide-es" lang="es"></p>
+      </div>
       <div id="hint" class="hint" hidden></div>
 
       <div id="voice-ask">
-        <p class="prompt">Dis une phrase complète <b>à voix haute</b>, puis regarde la réponse.</p>
+        <p class="prompt" id="prompt"></p>
         <button id="btn-show" class="big go">Voir la réponse</button>
       </div>
 
@@ -107,7 +110,7 @@
           <button data-rate="natif" class="chip sp">Natif</button>
         </div>
       </div>
-      <button id="ex" class="example"><span id="ex-txt"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg></button>
+      <button id="ex" class="example"><span><strong id="ex-txt" lang="es"></strong><small id="ex-fr"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg></button>
       <div class="rule">
         <b id="rule-title"></b>
         <p id="rule-line"></p>
@@ -185,9 +188,9 @@
 </section>
 
 <nav class="tabs" id="tabs">
-  <a href="#accueil" data-v="home">Accueil</a>
-  <a href="#erreurs" data-v="errors">Erreurs</a>
-  <a href="#reglages" data-v="settings">Réglages</a>
+  <a href="#accueil" data-v="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg>Accueil</a>
+  <a href="#erreurs" data-v="errors"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5V11H9 M3 11A9 9 0 1 1 5 18 M12 7V12L15 14"/></svg>Erreurs</a>
+  <a href="#reglages" data-v="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6H8M12 6H21M3 18H12M16 18H21M8 3V9H12V3ZM12 15V21H16V15Z"/></svg>Réglages</a>
 </nav>
 
 <script type="module" src="js/app.js"></script>

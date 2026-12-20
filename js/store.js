@@ -83,6 +83,9 @@ export function makeSession(st, { review = false } = {}) {
   if (!tenses.length) tenses.push('pres');
   const verbs = VERBS.slice(0, S.pool);
   const okVerb = (inf) => verbs.some((v) => v.inf === inf);
+  // Snapshot the errors so grading a form never turns review into free play.
+  const reviewKeys = review ? weakItems(st).map((w) => w.key) : [];
+  const pending = [];
   const relearn = [];
   let last = '';
   let n = 0;
@@ -94,17 +97,23 @@ export function makeSession(st, { review = false } = {}) {
   }
 
   return {
-    requeue(key, g) { if (g <= 1) relearn.push({ key, at: n + (g === 0 ? 3 : 6) }); },
+    requeue(key, g) { if (!review && g <= 1) relearn.push({ key, at: n + (g === 0 ? 3 : 6) }); },
     next() {
+      if (review) {
+        if (!reviewKeys.length) return null;
+        if (!pending.length) pending.push(...reviewKeys);
+        const index = pending.findIndex((k) => !k.startsWith(last + '|'));
+        const [key] = pending.splice(Math.max(0, index), 1);
+        last = key.split('|')[0];
+        return fromKey(key);
+      }
       n++;
       const r = relearn.findIndex((x) => x.at <= n && !x.key.startsWith(last + '|'));
       if (r >= 0) { const k = relearn.splice(r, 1)[0].key; last = k.split('|')[0]; return fromKey(k); }
       const now = Date.now();
-      const pool = review
-        ? weakItems(st).map((w) => w.key)
-        : Object.entries(st.items).filter(([k, it]) => it.d <= now && tenses.includes(k.split('|')[1]) && okVerb(k.split('|')[0])).sort((a, b) => a[1].d - b[1].d).map(([k]) => k);
+      const pool = Object.entries(st.items).filter(([k, it]) => it.d <= now && tenses.includes(k.split('|')[1]) && okVerb(k.split('|')[0])).sort((a, b) => a[1].d - b[1].d).map(([k]) => k);
       const cand = pool.filter((k) => !k.startsWith(last + '|'));
-      if (cand.length && (review || Math.random() < 0.6)) {
+      if (cand.length && Math.random() < 0.6) {
         const k = cand[Math.floor(Math.random() * Math.min(5, cand.length))];
         last = k.split('|')[0];
         return fromKey(k);
