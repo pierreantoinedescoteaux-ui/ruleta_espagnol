@@ -1,3 +1,4 @@
+import { playAnswer } from './playback.js';
 import { guidance } from './lesson.js';
 import { verbButton } from './verb-sheet.js';
 import { voiceInput, choiceIndex, pauseVoice } from './voice-input.js';
@@ -113,6 +114,7 @@ export function openCafe(st, persist) {
         <div class="cafe-reference"><span lang="es">${subject} → tom<b>${form.slice(3)}</b></span></div>`,
         last ? 'Voir le bilan' : 'Phrase suivante', last ? finish : () => question(person + 1));
       find('.cafe-reference').append(verbButton('tomar', { tense: 'pres', person }));
+      playAnswer(sentence);
       listen(find('.listen'), sentence);
       if (right) {
         sfx.good();
@@ -139,6 +141,7 @@ export function openCafe(st, persist) {
         <p>Tu prends un jus avec des glaçons ?</p>
         <p class="cafe-heard"></p><button class="listen">Écouter la phrase</button>`, 'Terminer', () => dialog.close());
       find('.cafe-heard').textContent = transcript;
+      playAnswer('¿Tomas un jugo con hielo?');
       listen(find('.listen'), '¿Tomas un jugo con hielo?');
     });
     const heard = find('[role="status"]');

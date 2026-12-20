@@ -1,24 +1,53 @@
 #mic {
-  color: var(--mute);
-  text-align: center;
-  font-size: 14px;
-  line-height: 1.35;
-  margin: 10px auto;
+  color:var(--mute);
+  text-align:center;
+  font-size:14px;
+  line-height:1.35;
+  margin:10px auto;
 }
-#mic button {
-  min-height: 46px;
-  width: 100%;
-  border: 0;
-  border-radius: 16px;
-  background: var(--b);
-  color: white;
-  font-size: 17px;
-  font-weight: 800;
-  margin-bottom: 7px;
-}
-#mic button:disabled { opacity: .6; cursor: default }
+#mic button {margin-bottom:8px}
+#mic button:disabled {opacity:.6;cursor:default}
 #mic [role=status]:not(:empty) {
-  color: var(--ink);
-  font-weight: 700;
-  margin-top: 6px;
+  color:var(--ink);
+  font-weight:800;
+  margin-top:6px;
+}
+
+/* Shared single-utterance controls. The stop square and label also work without motion. */
+#v-play #mic button, .voice-input button[type="button"][aria-pressed] {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  min-height:50px;
+  padding:7px 12px;
+  color:#fff;
+  background:#00695c;
+  box-shadow:0 3px #00483e;
+  border:0;
+  border-radius:16px;
+  font:900 16px/1.15 Nunito,system-ui,sans-serif;
+}
+#mic button svg,.voice-input button svg {
+  display:block;
+  flex:none;
+  width:32px;
+  height:32px;
+  padding:4px;
+  color:var(--plum);
+  background:var(--y);
+  border-radius:50%;
+}
+#v-play #mic button[aria-pressed=true], .voice-input button[type="button"][aria-pressed=true] {
+  background:#b61948;
+  box-shadow:0 3px #831337;
+}
+:is(#mic,.voice-input) button[aria-pressed=true] svg {
+  background:white;
+  color:#b61948;
+}
+@keyframes mic-live {from{box-shadow:0 0 0 0 #fff9} to{box-shadow:0 0 0 7px #fff0}}
+@media(prefers-reduced-motion:no-preference) {
+  :is(#mic,.voice-input) button[aria-pressed=true] svg {animation:mic-live 1.4s ease-out infinite}
 }

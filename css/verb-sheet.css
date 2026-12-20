@@ -39,8 +39,8 @@ section.verb-sheet { touch-action:pan-y pinch-zoom }
   width: 100%; margin: 14px 0 10px; border-spacing: 0; border: 1px solid #eadcbf;
   background: #fffefa; border-radius: 15px; overflow: hidden; table-layout: fixed;
 }
-.verb-sheet th, .verb-sheet td { padding: 10px; text-align: left; overflow-wrap: anywhere }
-.verb-sheet th { width: 43%; color: #695160; font-size: 14px; font-weight: 700 }
+.verb-sheet th, .verb-sheet td { padding: 5px 10px; text-align: left; overflow-wrap: anywhere }
+.verb-sheet th { width: 43%; padding:0; color: #695160; font-size: 14px; font-weight: 700 }
 .verb-sheet td { font-size: clamp(16px, 4.6vw, 20px); font-weight: 800 }
 .verb-sheet tr + tr > * { border-top: 1px solid #ede4cf }
 .verb-sheet tr[aria-current] { background: #fff0c1 }
@@ -52,8 +52,19 @@ section.verb-sheet { touch-action:pan-y pinch-zoom }
   font-weight: 800; font-size: 13px;
 }
 .verb-sheet .verb-rule { margin-top: 16px; border-radius: 14px; background: #f2e7ca; padding: 12px; font-weight: 700 }
-.verb-sheet .verb-swipe { margin-top: 10px; font-size: 13px; text-align: center; color: #695160 }
+.verb-sheet tr { cursor:pointer }
+.verb-sheet .verb-person {
+  width:100%; height:auto; min-height:44px; background:none; border-radius:0;
+  color:inherit; font:inherit; text-align:left; display:block; padding:5px 10px;
+}
+.verb-sheet .verb-person:focus-visible {outline-offset:-3px}
+.verb-sheet .verb-sample {
+  display:flex; gap:8px; align-items:center; justify-content:space-between; padding:9px 12px;
+  margin-bottom:12px; border-radius:15px; color:#392039; background:#ffedc2;
+}
+.verb-sample b {display:block; font-size:17px; line-height:1.25}
+.verb-sample span {display:block; color:#604252; font-size:15px; margin-top:3px}
 @media (max-width: 360px) {
-  .verb-sheet td, .verb-sheet th { padding: 9px 6px }
+  .verb-sheet td, .verb-sheet .verb-person {padding:5px 6px}
   .verb-sheet th { width: 40%; font-size: 13px }
 }

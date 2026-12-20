@@ -54,3 +54,19 @@
   .free-round .quiz-choices {gap:5px}
   .free-round .quiz-choices button{min-height:44px;padding:6px 10px}
 }
+.free-heading{grid-column:1/-1;font:800 20px/1.1 "Baloo 2",sans-serif;color:var(--plum);margin-top:4px}
+.free-round .free-modes{margin-bottom:10px}
+.free-switch{display:flex;background:#eedfce;border-radius:16px;padding:3px;gap:2px;margin-bottom:16px}
+.free-switch[hidden],.free-line[hidden]{display:none}
+.free-round .free-switch button{flex:1;background:none;color:var(--plum);box-shadow:none;min-height:44px;padding:6px;font:900 15px Nunito,sans-serif;border-radius:13px}
+.free-round .free-switch button[aria-pressed=true]{background:var(--plum);color:white}
+.free-say input{width:100%;font-size:18px;color:var(--plum);background:white;border:2px solid var(--teal);border-radius:14px;padding:12px}
+#v-play #ex{display:grid;place-items:center;background:transparent;min-height:44px;min-width:44px;padding:4px}
+body .lex-quiz .save-word,#v-lexicon .save-word,body .save-word:not(.go){font:700 26px/1 Nunito,sans-serif;padding:4px;width:44px;min-width:44px;min-height:44px;border-radius:50%;vertical-align:middle}
+.cafe-word .save-word::before,.cafe-word .save-word[aria-pressed=true]::before{content:none}
+.lex-quiz .quiz-panel button.save-word, .free-round .quiz-panel .free-replay {
+  display:inline-grid;place-items:center;vertical-align:middle;margin:8px 6px 0 0;
+  width:44px;min-height:44px;padding:0;border-radius:50%;color:var(--plum)
+}
+.free-round .quiz-panel .free-replay{background:white}
+.free-book details small {display:block;color:var(--berry);font-weight:900;margin:4px 0}

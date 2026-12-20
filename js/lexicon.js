@@ -1,3 +1,4 @@
+import { playAnswer } from './playback.js';
 import { createCard, personalGroups } from './notebook.js';
 import { collections, sections, facets, metadata, wordClass } from './taxonomy.js';
 import { cafe } from './cafe-data.js';
@@ -190,6 +191,7 @@ function entry(item, expanded, rule) {
     }
     known.onclick=()=>{observe(progress,item,'known');saveProgress();draw()};
     details.addEventListener('toggle',()=>{
+      if(details.open) playAnswer(item.es);
       if(details.open && !evidenceFor(progress,item).shown){observe(progress,item,'shown');saveProgress();draw()}
     });
     details.updateWord=draw;
@@ -383,7 +385,7 @@ export function renderLexicon(st, persist) {
       launch.after(recall);
     }
     if(group.pack && !state.pos && !wordClass(clean(input.value))) {
-      const phrases=el('button','Phrases','lex-launch free-launch');
+      const phrases=el('button','Phrases libres','lex-launch free-launch');
       phrases.onclick=()=>openFree(group.pack,progress,saveProgress);
       launch.after(phrases);
     }

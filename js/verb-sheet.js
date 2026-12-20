@@ -1,5 +1,9 @@
 import { TENSES, VERBS, SUBJECTS } from './verbs.js';
 import { conjugate, regular, family } from './conjugate.js';
+import { example } from './sentences.js';
+import { hasVoice, speak } from './audio.js';
+import { playAnswer } from './playback.js';
+import { load } from './store.js';
 import { pauseVoice } from './voice-input.js';
 
 const verbs = new Map(VERBS.map(v => [v.inf, v]));
@@ -19,7 +23,10 @@ function ruleFor(v, tense, forms, variants) {
       : v.fut ? `Utilise le radical « ${v.fut}- » au futur comme au conditionnel.` : 'Garde l’infinitif entier.';
     return base + (tense === 'cond' ? ' Chaque terminaison porte un í.' : ' Seul « nosotros » ne prend pas d’accent écrit.');
   }
-  if (!variants) return `Retire -${family(v)} de « ${v.inf} » et ajoute la terminaison qui correspond au sujet.`;
+  if (!variants) {
+    const endings = forms.map(form => '-' + form.slice(v.inf.length - 2));
+    return `Remplace -${family(v)} par ${endings.join(', ')} selon le sujet.`;
+  }
   if (tense === 'pres') {
     if (v.sc) return `Compare « ${forms[1]} » et « ${forms[3]} ». Avec « nosotros », la voyelle du radical reste celle de l’infinitif.`;
     if (variants === 1) return `Seule la forme « yo ${forms[0]} » change. Les autres suivent le modèle en -${family(v)}.`;
@@ -67,7 +74,6 @@ export function verbButton(inf, { tense = 'pres', person, onOpen, onClose, label
   button.onclick = event => {
     event.stopPropagation();
     const parent = button.closest('dialog');
-    const current = typeof person === 'number' ? person : person?.f ?? SUBJECTS.find(p => p.s === person)?.f;
     const dialog = document.createElement('dialog');
     dialog.className = 'verb-sheet';
     dialog.setAttribute('aria-label', `Conjugaison de ${inf}`);
@@ -76,7 +82,7 @@ export function verbButton(inf, { tense = 'pres', person, onOpen, onClose, label
       <section></section>`;
     const close = () => dialog.close();
     dialog.querySelector('.verb-close').onclick = close;
-    showTable(dialog.querySelector('section'), inf, tense, current);
+    showTable(dialog.querySelector('section'), inf, tense, person);
     dialog.onkeydown = event => {
       if (event.target.closest('section')) return;
       if (event.key==='ArrowRight' || event.key==='ArrowLeft') {
@@ -88,6 +94,7 @@ export function verbButton(inf, { tense = 'pres', person, onOpen, onClose, label
     window.addEventListener('hashchange', close);
     parent?.addEventListener('close', close);
     dialog.onclose = () => {
+      window.speechSynthesis?.cancel();
       window.removeEventListener('hashchange', close);
       parent?.removeEventListener('close', close);
       dialog.remove();
@@ -104,34 +111,98 @@ export function verbButton(inf, { tense = 'pres', person, onOpen, onClose, label
   return button;
 }
 
-export function showTable(panel, inf, tense, current) {
+function subjectFor(person) {
+  const pronoun = typeof person === 'string' ? person : person?.s;
+  const index = typeof person === 'number' ? person : person?.f;
+  return SUBJECTS.find(p => p.s === pronoun) || SUBJECTS.find(p => p.f === index) || SUBJECTS[0];
+}
+
+// Keep the context stable across tenses. Distinguish identical present and
+// past forms such as hablamos without implying that the endings differ.
+export function tableExample(inf, tense, person) {
+  const verb = verbs.get(inf);
+  if (!verb || !tenses.includes(tense)) throw new RangeError('Verbe ou temps inconnu');
+  const subject = subjectFor(person);
+  const form = conjugate(verb, tense)[subject.f];
+  const { es, fr } = example(verb, tense, subject, form, 0);
+  if (tense === 'pret' && subject.f === 3 && inf !== 'salir' && form === conjugate(verb,'pres')[3]) {
+    return { es: 'Ayer ' + es[0].toLowerCase() + es.slice(1), fr: 'Hier, ' + fr[0].toLowerCase() + fr.slice(1) };
+  }
+  return { es, fr };
+}
+
+export function showTable(panel, inf, tense, person) {
+  const dialog = panel.closest('dialog');
+  const preferred = subjectFor(person);
+  let selected = preferred;
+  let index = Math.max(0, tenses.indexOf(tense));
   panel.innerHTML = `
       <div class="verb-nav">
         <button type="button" class="verb-prev" aria-label="Temps précédent">‹</button>
         <div aria-live="polite" aria-atomic="true"></div>
         <button type="button" class="verb-next" aria-label="Temps suivant">›</button>
       </div>
-      <table lang="es"><tbody></tbody></table>
+      <table lang="es"><tbody>${subjects.map(subject =>
+        `<tr><th scope="row"><button type="button" class="verb-person">${subject}</button></th><td></td></tr>`
+      ).join('')}</tbody></table>
+      <div class="verb-sample">
+        <div aria-live="polite" aria-atomic="true"><b lang="es"></b><span lang="fr"></span></div>
+        <button type="button" aria-label="Écouter la phrase" class="verb-listen">
+          <svg width="24" height="24" aria-hidden="true"><use href="assets/symbols.svg#speaker-high"/></svg>
+        </button>
+      </div>
       <div class="verb-key"></div>
       <p class="verb-rule"></p>
-      <p class="verb-swipe">Glisse ou utilise les flèches pour changer de temps.</p>
   `;
   const get = selector => panel.querySelector(selector);
-  let index = Math.max(0, tenses.indexOf(tense));
+  const lines = [...panel.querySelectorAll('tr')];
+  const listen = get('.verb-listen');
+  listen.hidden = !hasVoice();
+  listen.onclick = () => {
+    pauseVoice();
+    speak(get('.verb-sample b').textContent, load().settings.rate);
+  };
+
+  function select(subject,read=true) {
+    window.speechSynthesis?.cancel();
+    selected = subject;
+    for (const [i,row] of lines.entries()) {
+      const active = selected.f === i;
+      if (active) row.setAttribute('aria-current','true');
+      else row.removeAttribute('aria-current');
+      row.querySelector('button').setAttribute('aria-pressed', String(active));
+    }
+    const { es, fr } = tableExample(inf, tenses[index], selected);
+    get('.verb-sample b').textContent = es;
+    get('.verb-sample span').textContent = fr;
+    if(read) playAnswer(es);
+  }
+  let swiped = false;
+  for (const [i,line] of lines.entries()) {
+    line.onclick = event => {
+      if (swiped && event.detail) return;
+      const options = SUBJECTS.filter(p => p.f === i);
+      const next = selected.f === i ? options[(options.indexOf(selected)+1) % options.length]
+        : i === preferred.f ? preferred : options[0];
+      select(next);
+    };
+  }
+
   function draw(delta) {
     index = (index + delta + tenses.length) % tenses.length;
     const key = tenses[index];
     const { rows, rule } = verbPage(inf, key);
     const { name, fr } = TENSES[key];
-    panel.closest('dialog').dataset.tense = key;
+    dialog.dataset.tense = key;
     get('.verb-nav div').innerHTML = `<b lang="es">${name}</b><span>${fr} · ${index + 1}/${tenses.length}</span>`;
     get('table').setAttribute('aria-label', inf + ' · ' + name);
-    get('tbody').innerHTML = rows.map(({ subject, kind, prefix, mark, suffix }, i) =>
-      `<tr${current === i ? ' aria-current="true"' : ''}><th scope="row">${subject}</th>
-        <td>${prefix}<span class="verb-${kind}">${mark}</span>${suffix}</td></tr>`).join('');
+    rows.forEach(({ kind, prefix, mark, suffix }, i) => {
+      lines[i].cells[1].innerHTML = `${prefix}<span class="verb-${kind}">${mark}</span>${suffix}`;
+    });
     get('.verb-key').innerHTML = [...new Set(rows.map(row => row.kind))].map(kind =>
       `<span class="verb-${kind}">${descriptions[kind]}</span>`).join('');
     get('.verb-rule').textContent = rule;
+    select(selected,delta!==0);
   }
   get('.verb-prev').onclick = () => draw(-1);
   get('.verb-next').onclick = () => draw(1);
@@ -144,9 +215,11 @@ export function showTable(panel, inf, tense, current) {
   };
   let start;
   panel.onpointerdown = event => {
-    if (!event.isPrimary || event.target.closest('button')) return;
+    if (!event.isPrimary) return;
+    swiped = false;
+    if (event.target.closest('button:not(.verb-person)')) return;
     start = event;
-    panel.setPointerCapture(event.pointerId);
+    event.target.setPointerCapture(event.pointerId);
   };
   panel.onpointercancel = () => { start = null; };
   panel.onpointerup = event => {
@@ -154,7 +227,8 @@ export function showTable(panel, inf, tense, current) {
     const dx = event.clientX - start.clientX;
     const dy = event.clientY - start.clientY;
     start = null;
-    if (Math.abs(dx) >= 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) draw(dx < 0 ? 1 : -1);
+    swiped = Math.abs(dx) >= 45 && Math.abs(dx) > 1.5 * Math.abs(dy);
+    if (swiped) draw(dx < 0 ? 1 : -1);
   };
   draw(0);
 }

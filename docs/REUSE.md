@@ -2,6 +2,10 @@
 
 Companion to [the proposed first playable session](NEXT.md). Counts below measure candidate supply in retrieved snapshots. They do not represent approved curriculum. The analysis used temporary files outside the repository. No external data or media was added to Ruleta.
 
+## Speech recognition in Voz
+
+[whisper.cpp](https://github.com/ggml-org/whisper.cpp#memory-usage) supports WebAssembly. The tiny model alone requires 75 MiB of storage and about 273 MB of memory according to the upstream table. Keep browser speech for now. Benchmark latency, mobile memory and Colombian Spanish on real examples before offering any optional download. Neither tool measures pronunciation from a text match.
+
 ## 1. What to automate
 
 **Start with a list of real situations.** For the café pilot, the research list was agua, café, tinto, leche, azúcar, hielo, vaso, taza, jugo, cuenta, mesa, propina, baño, carta, efectivo, tarjeta, cambio, precio, desayuno, arepa, pan, fruta, pollo, arroz, sal. This is a deliberately small diagnostic set, not a general vocabulary benchmark.

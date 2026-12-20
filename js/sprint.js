@@ -1,3 +1,4 @@
+import { playAnswer } from './playback.js';
 import { reportChoice, sprintReady } from './review.js';
 import { voiceChoices } from './voice-input.js';
 import { startSprintMusic, stopSprintMusic, sfx } from './audio.js';
@@ -82,6 +83,7 @@ export function openSprint(group, st = load(), persist = () => save(st)) {
     }, 80);
   }
   function stop() {
+    window.speechSynthesis?.cancel();
     clearVoice?.();
     freeze();
     stopSprintMusic();
@@ -186,6 +188,7 @@ export function openSprint(group, st = load(), persist = () => save(st)) {
     add(body, 'button', 'Terminer', 'quiz-back').onclick = () => modal.close();
   }
   function next() {
+    window.speechSynthesis?.cancel();
     const repaired = question?.repair;
     question = quiz.next();
     if (!question) return finish(repaired);
@@ -221,7 +224,8 @@ export function openSprint(group, st = load(), persist = () => save(st)) {
         }
         const panel = add(body, 'div', right ? 'Bravo ! ' : 'Réponse attendue · ', 'quiz-panel');
         panel.setAttribute('role', 'status');
-        add(panel, 'b', item.es).lang = group.to || 'es';
+        playAnswer(item.source?.es || item.es);
+        if (!right) add(panel, 'b', item.es).lang = group.to || 'es';
         if (item.example) add(panel, 'strong', item.example).lang = 'es';
         if (item.translation) add(panel, 'div', item.translation);
         const go = add(body, 'button', number === total ? 'Voir mon score' : 'Continuer', 'quiz-next');

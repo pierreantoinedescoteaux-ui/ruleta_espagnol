@@ -1,0 +1,39 @@
+/* Keep the familiar gear and a separate 44 px close target. */
+button.quick-gear, #quick-settings header button {
+  display:grid; place-items:center; border:0; background:#ffffff1f;
+  width:44px; height:44px; flex:none; padding:0; border-radius:50%; color:white;
+}
+button.quick-gear svg {width:24px; height:24px; pointer-events:none}
+#v-done > .quick-gear {
+  position:absolute; top:max(12px,env(safe-area-inset-top)); right:14px;
+  z-index:3; color:var(--plum); background:var(--cream);
+}
+dialog header:has(.quick-gear) {gap:6px; overflow-wrap:anywhere}
+dialog header:has(.quick-gear) > button:not(.quick-gear,.dialogue-find) {order:1; flex:none; width:44px}
+dialog header:has(.quick-gear) > :first-child:not(button) {margin-right:auto}
+dialog header button.quick-gear {padding:0; flex:none; display:grid; place-items:center}
+#drill form button.quick-gear {padding:0; color:var(--plum); margin-right:5px}
+#journey header button.quick-gear {margin-right:5px}
+.quick-gear:focus-visible, #quick-settings header button:focus-visible {outline-color:var(--sun)}
+
+#quick-settings {
+  width:min(94vw,460px); max-width:none; max-height:92dvh;
+  padding:0; background:var(--bg); color:var(--ink); border:0; border-radius:23px;
+  overscroll-behavior:contain; box-shadow:0 14px 56px #38152a55;
+}
+#quick-settings[open] {display:flex; flex-direction:column}
+#quick-settings::backdrop {background:#38152ab0}
+#quick-settings header {
+  background:var(--plum); color:white; padding:8px 12px 8px 18px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+#quick-settings h2 {font-size:26px; margin:0}
+#quick-settings header button {font-size:25px}
+.quick-body {overflow-y:auto; overscroll-behavior:contain; padding:12px 14px 20px}
+.quick-body h3 {margin:18px 0 6px; line-height:1.2}
+.quick-body h3:first-child {margin-top:0}
+.prefs.settings-highlight {outline:3px solid var(--sun); outline-offset:1px}
+@media(max-width:360px) {
+  .quick-body .prefs {padding-inline:11px}
+  .quick-body .prefs label {font-size:15px}
+}

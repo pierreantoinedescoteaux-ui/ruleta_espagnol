@@ -1,3 +1,5 @@
+import { targetLabel, choicePool } from './target-kind.js';
+import { playAnswer } from './playback.js';
 import { openRecall } from './recall.js';
 import { introduce } from './introduce.js';
 import { reportChoice } from './review.js';
@@ -19,6 +21,7 @@ function shuffle(values) {
 export function makeQuiz(items) {
   const unique = [...new Set(items.map(item => item.es))];
   if (unique.length < 4) throw new RangeError('Il faut au moins quatre réponses.');
+  const pool = choicePool(items);
   const cards = shuffle(items).slice(0, 5);
   if (cards.length === 4) cards.push(shuffle(cards.slice(0, 3))[0]);
   let index = 0;
@@ -31,7 +34,8 @@ export function makeQuiz(items) {
       const item = cards[index];
       if (!item) return null;
       const number = ++index;
-      const options = shuffle([item.es, ...shuffle(unique.filter(es => es !== item.es)).slice(0, 3)]);
+      const candidates = [...new Set(pool(item).map(card=>card.es))];
+      const options = shuffle([item.es, ...shuffle(candidates.filter(es => es !== item.es)).slice(0, 3)]);
       let answered = false;
       return {
         item, number, options,
@@ -71,7 +75,7 @@ export function openQuiz(group,st,save) {
   const close = add(header, 'button', '×');
   close.setAttribute('aria-label', 'Fermer le quiz');
   close.onclick = () => modal.close();
-  modal.onclose = () => modal.remove();
+  modal.onclose = () => { window.speechSynthesis?.cancel(); modal.remove(); };
   const body = add(modal, 'div', '', 'quiz-body');
   let quiz;
 
@@ -107,14 +111,16 @@ export function openQuiz(group,st,save) {
     add(body, 'button', 'Terminer', 'quiz-back').onclick = () => modal.close();
   }
   function advance() {
+    window.speechSynthesis?.cancel();
     body.replaceChildren();
     const question = quiz.next();
     if (!question) return finish();
     const { item, options, number } = question;
     const label = number <= 5 ? 'Question ' + number + ' / 5' : 'Deuxième essai ' + (number - 5) + ' / ' + (5 - quiz.summary().score);
-    heading(label + ' · En ' + names[group.to || 'es'], item.fr);
+    heading(label + ' · ' + targetLabel(item) + ' en ' + names[group.to || 'es'], item.fr);
     body.querySelector('h2').lang = group.from || 'fr';
     const assisted=st && number<=5 && introduce(body,item,st,save);
+    if(!assisted && group.from==='es') playAnswer(item.fr);
     const list = add(body, 'div', '', 'quiz-choices');
     const feedback = add(body, 'div', '');
     feedback.setAttribute('role', 'status');
@@ -138,9 +144,10 @@ export function openQuiz(group,st,save) {
         }
         feedback.className = 'quiz-panel';
         const verdict = add(feedback, 'div', right ? 'Bravo ! ' : 'La bonne réponse est ');
-        add(verdict, 'b', item.es).lang = group.to || 'es';
+        playAnswer(item.source?.es || item.es);
+        if (!right) add(verdict, 'b', item.es).lang = group.to || 'es';
         if (item.tip) add(feedback, 'p', item.tip);
-        example(feedback, item);
+        if (!right || item.example && item.example !== item.es) example(feedback, item);
         feedback.append(starButton(item.source || item));
 
         const next = add(body, 'button', quiz.done() ? 'Voir mon score' : 'Continuer', 'quiz-next');

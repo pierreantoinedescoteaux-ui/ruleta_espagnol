@@ -7,6 +7,7 @@
 Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are topic references.
 
 - **Practice depth.** Extend the first three packs with linked turns where plausible answers lead to different replies. Keep coverage and licensing reports. Test hint timing on a second visit and calibrate grammar support from repeated independent production.
+- **Speech quality.** Try Spanish dictation on a real phone in silence and over music. Verify permission, auto-start, interruption, corrections and opt-out across saved previews. Revisit local ASR only after measuring the gap. Intonation would need separate evidence.
 - **Real phone.** Check warm-up comprehension, Sprint mix, motion, and returning from speech. Verify that a missed word should leave the next Sprint until recalled again.
 - **Pictures.** Test a small licensed set for concrete meanings. See [candidate IDs and budget](LEARNING-GRID.md#evidence). Keep a text-only fallback and check whether a picture actually improves recognition before expanding.
 

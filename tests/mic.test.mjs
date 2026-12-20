@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { setupMic } from '../js/mic.js';
+import { setupMic, transcripts } from '../js/mic.js';
 
 function mount(t, browser) {
   const root = { replaceChildren(...children) { this.children = children; } };
@@ -76,4 +76,52 @@ test('unsupported browsers offer self-assessment without a mic button', t => {
   mic.reset();
   assert.equal(parts.length, 1);
   assert.match(parts[0].textContent, /toi-même/);
+});
+
+test('automatic recognition waits for interaction and playback, then cancels on departure', t => {
+  t.mock.timers.enable({apis:['setTimeout','setInterval']});
+  const browser = Object.assign(new EventTarget(), {
+    SpeechRecognition: Recognition, speechSynthesis:{pending:true},
+    navigator:{userActivation:{hasBeenActive:false}}, location:{href:'https://example.test/#jouer'},
+  });
+  const {mic,parts:[button],results}=mount(t,browser);
+  mic.ready(true);
+  mic.autoStart();
+  browser.navigator.userActivation.hasBeenActive=true;
+  t.mock.timers.tick(800);
+  assert.equal(button['aria-pressed'],'false');
+  mic.autoStart();
+  browser.dispatchEvent(new Event('hashchange'));
+  t.mock.timers.tick(500);
+  assert.equal(button['aria-pressed'],'false');
+  browser.speechSynthesis.pending=false;
+  t.mock.timers.tick(220);
+  assert.equal(button['aria-pressed'],'true');
+  assert.equal(Recognition.last.maxAlternatives,3);
+  browser.location.href='https://example.test/#accueil';
+  browser.dispatchEvent(new Event('hashchange'));
+  assert.equal(button['aria-pressed'],'false');
+  Recognition.last.speak('ignored');
+  assert.deepEqual(results,[]);
+});
+
+test('manual playback and hidden screens cannot start or accept recognition', t => {
+  const browser={SpeechRecognition:Recognition, speechSynthesis:{speaking:true}};
+  const {mic,parts:[button],results}=mount(t,browser);
+  mic.ready(true);
+  button.onclick();
+  assert.equal(button['aria-pressed'],'false');
+  browser.speechSynthesis.speaking=false;
+  button.onclick();
+  document.hidden=true;
+  Recognition.last.speak('hola');
+  assert.equal(button['aria-pressed'],'false');
+  assert.deepEqual(results,[]);
+});
+
+test('ignore speech hesitation without losing a negative, an accent or the leading hypothesis',()=>{
+  const hear=(...texts)=>transcripts({results:[texts.map(transcript=>({transcript}))]});
+  assert.deepEqual(hear('Euh… no quiero.', 'Eh, quiero.'),['no quiero.','quiero.']);
+  assert.deepEqual(hear('¿Tú tomas café?'),['¿Tú tomas café?']);
+  assert.deepEqual(hear('','Sí'),[]);
 });

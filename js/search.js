@@ -6,7 +6,7 @@ import { openGate, landmark } from './map.js';
 import { openDrill } from './drill.js';
 
 const icons = {
-  venue:'path', section:'books', topic:'notebook', collection:'heart',
+  free:'chats',venue:'path', section:'books', topic:'notebook', collection:'heart',
   unit:'compass', page:'map-trifold', verb:'clock-countdown', drill:'pencil', mode:'chats', roulette:'shuffle',
 };
 const suggested = ['émotions','gym','conjugaison','corps'].map(q=>suggestions(q)[0]);
@@ -14,7 +14,7 @@ const layers = ['verb','unit','drill'];
 
 // Store navigation only in session history. The search does not send a query
 // to a server or include it in the URL, progress record or backup.
-export function setupSearch({st,route,startCourse,startDrill,startFree}) {
+export function setupSearch({st,route,startCourse,startDrill,startFree,startPhrases}) {
   const root = document.getElementById('v-search');
   const input = document.getElementById('global-query');
   const content = document.getElementById('search-content');
@@ -76,6 +76,7 @@ export function setupSearch({st,route,startCourse,startDrill,startFree}) {
         const {slug}=readPlace(st.settings,st.settings.lastPlace);
         return page('#situations/'+(hit.slug || slug),{...state,mode:hit.mode});
       }
+      case 'free': return startPhrases(hit.pack);
       case 'roulette': return startFree();
       case 'section': case 'topic': case 'collection': {
         const {section,group,item,collection,pos,cardId}=hit;

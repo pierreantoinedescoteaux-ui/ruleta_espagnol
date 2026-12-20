@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { packs } from '../js/free-data.js';
-import { makeRound, examples } from '../js/free-engine.js';
+import { makeRound, examples, sentenceTarget } from '../js/free-engine.js';
 import { conjugate } from '../js/conjugate.js';
 import { VERBS } from '../js/verbs.js';
 import { keyFor } from '../js/stars.js';
@@ -93,4 +93,15 @@ test('Natural social turns, temporal cues, agreement and French elision',()=>{
   assert.equal(translation('¿Hace mucho que vives en Montreal?'),'Ça fait longtemps que tu habites à Montréal ?');
   assert.deepEqual(new Set(all.filter(r=>r.inf).map(r=>r.tense)),new Set(['pres','pret','irA','cond','fut']));
   assert.throws(()=>makeRound('invalid'),RangeError);
+});
+
+test('allow a spoken subject or an omitted pronoun within an identified frame',()=>{
+  const yo={inf:'preferir',person:0,es:'Yo prefiero el café sin azúcar.'};
+  assert.equal(sentenceTarget(yo,'Prefiero el café sin azúcar'),'Prefiero el café sin azúcar.');
+  assert.equal(sentenceTarget(yo,'Yo prefiero el café sin azúcar'),yo.es);
+  const tu={inf:'poder',person:1,es:'¿Me puedes mostrar el ritmo?'};
+  assert.equal(sentenceTarget(tu,'Tú me puedes mostrar el ritmo'),'¿Tú me puedes mostrar el ritmo?');
+  assert.equal(sentenceTarget(tu,'Yo me puedes mostrar el ritmo'),tu.es);
+  const ana={inf:'estar',person:2,es:'Hoy Ana está feliz.'};
+  assert.equal(sentenceTarget(ana,'Hoy está feliz'),ana.es);
 });

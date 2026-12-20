@@ -147,26 +147,30 @@ export function renderMap(st, start) {
 function fillTable(gate, unit, j) {
   const tabs = gate.querySelector('.gate-verbs');
   const table = gate.querySelector('.verb-sheet');
+  const families = unit.rounds.every(round => round.family);
+  if (families) tabs.setAttribute('aria-label', 'Familles régulières');
   function show(inf) {
     const verb = VERBS.find(v => v.inf === inf);
-    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.textContent === inf));
-    gate.querySelector('.gate-meaning').textContent = verb.fr;
+    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.model === inf));
+    gate.querySelector('.gate-meaning').textContent = families ? inf + ' · ' + verb.fr : verb.fr;
     showTable(table, inf, unit.tense);
   }
-  unit.models.forEach(inf => {
+  unit.models.forEach((inf, index) => {
     const button = document.createElement('button');
-    button.textContent = inf;
+    button.dataset.model = inf;
+    button.textContent = families ? unit.rounds[index].family : inf;
     button.onclick = () => show(inf);
     tabs.append(button);
   });
   show(unit.models.find(inf => unit.rounds[j]?.verbs.includes(inf)) || unit.models[0]);
 }
 
+// The active table already derives regular endings for the selected family and tense.
 const patterns = [
-  ['-ar → -o, -as, -a, -amos, -an', '-er → -o, -es, -e, -emos, -en', '-ir → -o, -es, -e, -imos, -en'],
+  [],
   ['Ser indique une identité, estar une situation ou un lieu. Ir signifie aller.', 'À la première personne, retiens notamment hago, pongo, salgo et conozco.', 'Compare puedo et podemos, quiero et queremos.'],
   ['Voy a viajar → Je vais voyager.', '¿Qué vas a pedir? → Tu vas commander quoi ?', 'Vamos a bailar → Nous allons danser.'],
-  ['-ar → -é, -aste, -ó, -amos, -aron', '-er → -í, -iste, -ió, -imos, -ieron', '-ir → -í, -iste, -ió, -imos, -ieron'],
+  [],
   ['Ser et ir ont les mêmes formes au passé. Dar et ver donnent di et vi.', 'Tener → tuve, estar → estuve, hacer → hice. Ces formes ne prennent pas d’accent écrit.', 'Distingue dormí de durmió, pedí de pidió et leí de leyó.'],
   ['Infinitif + terminaison → viajaré, comerás, vivirá.', 'Tener → tendré, salir → saldré, poner → pondré.', 'Hacer → haré, decir → diré, poder → podré.'],
 ];
@@ -188,7 +192,7 @@ export function openGate(st, start, i, j) {
     </header>
     <div class="gate-body">
       <p>${unit.tip}</p>
-      ${j < 3 ? `<p class="gate-pattern">${patterns[i][j]}</p>` : ''}
+      ${patterns[i][j] ? `<p class="gate-pattern">${patterns[i][j]}</p>` : ''}
       <div class="gate-verbs" lang="es" role="group" aria-label="Verbes modèles"></div>
       <h3 class="gate-meaning"></h3>
       <section class="verb-sheet"></section>
@@ -202,6 +206,7 @@ export function openGate(st, start, i, j) {
   const dismiss = () => gate.close();
   window.addEventListener('hashchange', dismiss, { once: true });
   gate.onclose = () => {
+    window.speechSynthesis?.cancel();
     window.removeEventListener('hashchange', dismiss);
     gate.remove();
   };

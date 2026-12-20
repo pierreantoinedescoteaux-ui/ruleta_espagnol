@@ -26,6 +26,7 @@ const cues = {
   tomar: ['prendre', 'un tinto', 'un café noir', 'el bus', 'le bus'],
   trabajar: ['travailler', 'en un café', 'dans un café', 'en Cali', 'à Cali'],
   estudiar: ['étudier', 'español', 'l’espagnol', 'gramática', 'la grammaire'],
+  entrenar: ['s’entraîner', 'en el parque', 'au parc', 'con amigos', 'avec des amis'],
   bailar: ['danser', 'salsa', 'la salsa', 'bachata', 'la bachata'],
   cantar: ['chanter', 'una canción', 'une chanson', 'en la ducha', 'sous la douche'],
   comprar: ['acheter', 'fruta', 'des fruits', 'café', 'du café'],
@@ -122,7 +123,7 @@ const verbs = {
 
 function french(inf, tense, subject) {
   const [pronoun, i] = people[subject];
-  const verb = inf.replace(/^se /, '');
+  const verb = inf.replace(/^s(?:e |’)/, '');
   const reflexive = inf !== verb ? ['me ', 'te ', 'se ', 'nous ', 'vous ', 'se '][i] : '';
   const stem = verb.slice(0, -2);
   const [present, part = stem + 'é', future = verb] = verbs[verb] || [];

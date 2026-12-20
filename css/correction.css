@@ -1,0 +1,20 @@
+.correction {
+  overflow-wrap:anywhere;
+  color:var(--plum);
+  line-height:1.35;
+}
+.correction .target {display:block; margin-top:6px; font:800 22px/1.2 "Baloo 2",sans-serif}
+.correction-attempt {margin-top:6px}
+.correction mark {
+  color:inherit; background:#ffc4cf; border-radius:4px;
+  text-decoration:underline solid #b82450 2px;
+  text-underline-offset:.12em;
+}
+.correction .correction-attempt mark {text-decoration-line:line-through}
+.correction[data-status="close"] > b {color:#794303}
+.correction[data-status="close"] mark {
+  background:#ffd367; text-decoration-color:#a55600; color:#512b00;
+}
+.correction[data-status="wrong"] > b {color:#8f193a}
+.quiz-panel:has(.correction[data-status="close"]) {background:#fff0c4}
+.quiz-panel:has(.correction[data-status="wrong"]) {background:#ffeaef}

@@ -1,14 +1,17 @@
+import { targetLabel } from './target-kind.js';
+import { compareAnswer, renderCorrection } from './correction.js';
+import { playAnswer } from './playback.js';
 import { grade, itemKey } from './store.js';
 import { packs } from './free-data.js';
-import { makeRound } from './free-engine.js';
+import { makeRound, sentenceTarget } from './free-engine.js';
 import { verbButton, verbPage } from './verb-sheet.js';
 import { guidance } from './lesson.js';
 import { hint, explain } from './conjugate.js';
 import { VERBS, TENSES } from './verbs.js';
 import { openQuiz } from './quiz.js';
-import { openRecall } from './recall.js';
+import { openRecall, openRepairs } from './recall.js';
 import { openSprint } from './sprint.js';
-import { pauseVoice, voiceChoices, voiceInput } from './voice-input.js';
+import { pauseVoice, choiceIndex, voiceInput } from './voice-input.js';
 import { practiceWords, observe, reportChoice, sprintReady, evidenceFor } from './review.js';
 import { introduce } from './introduce.js';
 import { sfx, speak, hasVoice } from './audio.js';
@@ -42,12 +45,13 @@ function shell(title,cls) {
   add(header,'strong',title);
   button(header,'×',()=>dialog.close()).setAttribute('aria-label','Fermer');
   const body=add(dialog,'div','','quiz-body');
-  dialog.onclose=()=>dialog.remove();
+  dialog.onclose=()=>{window.speechSynthesis?.cancel();dialog.remove()};
   return {dialog,body};
 }
 
 export function freeTiles(parent,st,save) {
   parent.classList.add('free-tiles');
+  add(parent,'strong','Phrases libres','free-heading');
   for(const {id} of packs){
     const b=button(parent,'',()=>openFree(id,st,save));
     b.dataset.free=id;
@@ -67,6 +71,7 @@ function miniLesson(row,st,save,consulted) {
   let index=0,dispose;
   const panel=add(body,'section','');
   function ask(){
+    window.speechSynthesis?.cancel();
     panel.replaceChildren();
     const form=page.rows[order[index]];
     const answer=form.prefix+form.mark+form.suffix;
@@ -79,7 +84,7 @@ function miniLesson(row,st,save,consulted) {
     input.autocomplete='off';
     input.spellcheck=false;
     function check(value,spoken=false) {
-      const ok=value.trim().normalize().toLowerCase()===answer.toLowerCase();
+      const ok=compareAnswer(value,answer).exact;
       if (!ok && spoken) { input.value=value; return false; }
       // Skip forms the learner just looked up, the target shown among the
       // choices, and blank reveals. Only independent retrieval informs hints.
@@ -90,15 +95,17 @@ function miniLesson(row,st,save,consulted) {
       dispose?.();
       panel.replaceChildren();
       const feedback=add(panel,'div',ok?'¡Eso!':'À retenir','quiz-panel');
-      add(feedback,'strong',form.subject+' · '+answer).lang='es';
+      playAnswer(answer);
+      if(value && !ok) renderCorrection(feedback,value,answer);
+      else add(feedback,'strong',form.subject+' · '+answer).lang='es';
       add(feedback,'p',explain(verb,tense,order[index]).rule);
       ++index;
       button(panel,index===3?'Revenir à la phrase':'Continuer',index===3?()=>dialog.close():ask,'quiz-next').focus();
     }
     button(panel,'Vérifier',()=>check(input.value),'quiz-next');
     input.onkeydown=e=>{if(e.key==='Enter')check(input.value)};
-    dispose=voiceInput(panel,text=>check(text,true),'es',false);
-    input.focus();
+    dispose=voiceInput(panel,text=>check(text,true));
+    if(!st.settings.autoMic)input.focus();
   }
   dialog.addEventListener('close',()=>dispose?.());
   dialog.showModal();
@@ -112,20 +119,21 @@ function book(pack,st,save){
     const summary=add(entry,'summary','');
     add(summary,'b',item.es).lang='es';
     add(summary,'span',item.fr);
+    add(entry,'small',targetLabel(item)+' · '+item.tags.slice(1).join(' · '));
     add(entry,'strong',item.example).lang='es';
     add(entry,'p',item.translation);
     entry.append(starButton(item));
     const table=verbButton(item.es);
     if(!table.disabled) entry.append(table);
     if(hasVoice()) button(entry,'Écouter',()=>speak(item.example,st.settings.rate));
-    entry.ontoggle=()=>{if(entry.open){observe(st,item,'shown');save()}};
+    entry.ontoggle=()=>{if(entry.open){playAnswer(item.es);observe(st,item,'shown');save()}};
   }
   dialog.showModal();
 }
 
 export function openFree(id,st,save) {
   const pack=packs.find(p=>p.id===id);
-  const {dialog,body}=shell(labels[id],'free-round');
+  const {dialog,body}=shell('Phrases · '+labels[id],'free-round');
   const nav=add(body,'div','','free-modes');
   let dispose,questions,index,correct,bind;
   const cards=new Map(pack.items.map(c=>[c.es,c]));
@@ -140,6 +148,17 @@ export function openFree(id,st,save) {
   const browse=button(nav,'',interrupt(()=>book(pack,st,save)));
   browse.setAttribute('aria-label','Voir le vocabulaire');
   browse.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></svg>';
+  const modes=add(body,'div','','free-switch');
+  modes.setAttribute('role','group');
+  modes.setAttribute('aria-label','Format de la phrase');
+  let whole=false;
+  for(const [i,label] of ['À trous','Phrase entière'].entries()) {
+    button(modes,label,()=>{
+      if(whole===!!i)return;
+      whole=!!i;
+      ask();
+    });
+  }
   const panel=add(body,'section','');
   function start(){
     const last=questions?.at(-1);
@@ -157,6 +176,10 @@ export function openFree(id,st,save) {
     ask();
   }
   function ask(){
+    dispose?.();
+    window.speechSynthesis?.cancel();
+    modes.hidden=!questions[index];
+    [...modes.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(whole===!!i)));
     panel.replaceChildren();
     dialog.scrollTop=0;
     const row=questions[index];
@@ -166,6 +189,7 @@ export function openFree(id,st,save) {
       const n=pack.items.filter(item=>sprintReady(st,item)).length;
       add(panel,'p',n+' / '+pack.items.length+' mots prêts pour le Sprint');
       button(panel,'Nouvelles phrases',start,'quiz-next').focus();
+      if(st.repairs.length)button(panel,'Mots à reprendre · '+st.repairs.length,()=>openRepairs(st,save),'quiz-back');
       button(panel,'Terminer',()=>dialog.close(),'quiz-back');
       return;
     }
@@ -176,6 +200,7 @@ export function openFree(id,st,save) {
     const prompt=add(panel,'h2',row.fr);
     const sentence=add(panel,'p',row.before+'___'+row.after,'free-line');
     sentence.lang='es';
+    sentence.hidden=whole;
     const helped=target && introduce(panel,target,st,save,false);
     if(row.inf){
       const {inf,tense,person}=row;
@@ -189,39 +214,90 @@ export function openFree(id,st,save) {
         });
       }
     }
-    const list=add(panel,'div','','quiz-choices');
-    const choices=row.options.map(option=>button(list,option,()=>{
-      if(list.dataset.done)return;
-      list.dataset.done='1';
+    let answered=false;
+    const work=add(panel,'div','');
+    function finish(right,text=''){
+      if(answered)return;
+      answered=true;
       bind=null;
       dispose?.();
-      const right=option===row.answer;
+      modes.hidden=true;
       if(right) correct++;
-      if(target && !row.inf) reportChoice(target,right,1,helped);
+      // A sentence may be wrong even when its target word is correct.
+      // Only the cloze choice isolates the vocabulary being assessed.
+      if(!whole && target && !row.inf) reportChoice(target,right,1,helped);
       if(right){
         sfx.ok();
         window.dispatchEvent(new CustomEvent('answer-feedback',{detail:{right:true}}));
       } else sfx.miss();
-      list.remove();
+      work.remove();
       panel.querySelector('.new-cue')?.remove();
       panel.querySelector('.free-grammar')?.remove();
       prompt.className='answered';
-      sentence.textContent=row.es;
-      sentence.classList.add(right?'correct':'corrected');
+      if(whole && text && !right) {
+        const expected=sentenceTarget(row,text);
+        const result=renderCorrection(panel,text,expected);
+        document.dispatchEvent(new CustomEvent('word-repair',{detail:{expected,result}}));
+      } else {
+        sentence.hidden=false;
+        sentence.textContent=row.es;
+        sentence.classList.add(right?'correct':'corrected');
+      }
       const feedback=add(panel,'div','','quiz-panel');
       feedback.setAttribute('role','status');
-      if(!right)add(feedback,'b','Réponse · '+row.answer);
+      if(!right && !whole)add(feedback,'b','Réponse · '+row.answer);
       if(row.reply){
         add(feedback,'strong',row.reply).lang='es';
         add(feedback,'div',row.replyFr);
       }
-      if(hasVoice()) button(feedback,'Écouter',()=>speak([row.es,row.reply].filter(Boolean),st.settings.rate));
+      const lines=[row.es,row.reply].filter(Boolean);
+      playAnswer(lines);
+      if(hasVoice()) {
+        const replay=button(feedback,'',()=>speak(lines,st.settings.rate),'free-replay');
+        replay.setAttribute('aria-label','Réécouter');
+        replay.innerHTML='<svg width="23" height="23" aria-hidden="true"><use href="assets/symbols.svg#speaker-high"/></svg>';
+      }
       if(target)feedback.append(starButton(target));
       ++index;
       button(panel,index===questions.length?'Voir le bilan':'Continuer',ask,'quiz-next').focus();
-    }));
-    choices.forEach(c=>c.lang='es');
-    bind=auto=>{dispose=voiceChoices(panel,choices,'es',auto)};
+    }
+    if(whole){
+      const form=add(work,'form','','free-say');
+      const field=add(form,'input','');
+      field.lang='es';
+      field.spellcheck=false;
+      field.autocomplete='off';
+      field.autocapitalize='off';
+      field.setAttribute('autocorrect','off');
+      field.placeholder='Ta phrase en espagnol';
+      field.setAttribute('aria-label',field.placeholder);
+      const check=(text,spoken=false)=>{
+        if(!text.trim())return false;
+        const {exact}=compareAnswer(text,sentenceTarget(row,text));
+        if(spoken && !exact){field.value=text;return false}
+        finish(exact,text);
+        return true;
+      };
+      form.onsubmit=e=>{e.preventDefault();check(field.value)};
+      const mic=add(form,'div','');
+      const submit=add(form,'button','Vérifier','quiz-next');
+      submit.type='submit';
+      button(form,'Voir la réponse',()=>finish(false),'quiz-back');
+      bind=auto=>{dispose=voiceInput(mic,text=>check(text,true),'es',auto)};
+    } else {
+      const list=add(work,'div','','quiz-choices');
+      const choices=row.options.map(option=>button(list,option,()=>finish(option===row.answer)));
+      choices.forEach(c=>c.lang='es');
+      bind=auto=>{dispose=voiceInput(work,(text,candidates)=>{
+        const labels=row.options.map(option=>{
+          const variant={...row,es:row.before+option+row.after};
+          return option+' / '+sentenceTarget(variant,text);
+        });
+        const i=choiceIndex(text,labels,candidates);
+        if(i<0)return false;
+        choices[i].click();
+      },'es',auto)};
+    }
     bind(true);
   }
   dialog.addEventListener('close',()=>{document.removeEventListener('close',restore,true);dispose?.();window.speechSynthesis?.cancel()});

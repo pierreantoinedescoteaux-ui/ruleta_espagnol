@@ -1,3 +1,6 @@
+import { targetLabel } from './target-kind.js';
+import { playAnswer } from './playback.js';
+import { renderCorrection } from './correction.js';
 import { openFree } from './free.js';
 import { introduce } from './introduce.js';
 import { activities } from './catalog.js';
@@ -68,6 +71,7 @@ function book(place,st,setIndex) {
     add(content,'h3',set.title);
     for (const item of set.items) {
       const card=add(content,'details','','book-word');
+      card.ontoggle=()=>{if(card.open) playAnswer(item.es)};
       const summary=add(card,'summary','');
       add(summary,'b',item.es).lang='es';
       add(summary,'span',item.fr);
@@ -189,7 +193,7 @@ export function renderContexts(root, requested, st, persist) {
     work.innerHTML=`<div class="ctx-top"><select class="set-pick" aria-label="Objectif de la série"></select>
         <b>${retry ? 'Reprise' : number+' / 6'}</b></div>
       <div class="ctx-track" aria-hidden="true"></div>
-      <div class="ctx-prompt"><small>${task ? 'En situation' : retry ? 'Encore une fois' : 'Comment dit-on…'}</small>
+      <div class="ctx-prompt"><small>${task ? 'En situation' : retry ? 'Encore une fois' : targetLabel(item)+' en espagnol'}</small>
         <h2 tabindex="-1"></h2></div>
       <div class="ctx-choices"></div><div class="ctx-response" role="status"></div>`;
     const picker=get('.set-pick');
@@ -217,6 +221,7 @@ export function renderContexts(root, requested, st, persist) {
         get('.new-cue')?.remove();
         if (!task) reportChoice(item,right,turn.number,assisted);
         feedback(right);
+        playAnswer(task ? item.example : item.es);
         for(const c of choices.children) {
           c.disabled=true;
           if(c.textContent===item.es)c.className='correct';
@@ -334,9 +339,17 @@ export function renderContexts(root, requested, st, persist) {
       const ok=grade==='exact';
       feedback(ok);
       celebrate(result,ok);
-      add(result,'b',ok?'¡Muy bien! · Très bien !':grade==='accent'?'Attention à l’accent':text?'Modèle':'Le modèle');
-      add(result,'p',row.es,'answer-model').lang='es';
-      if(!ok && text) add(result,'p','Ta réponse · '+text);
+      playAnswer(row.es);
+      if(full && !ok && text) {
+        // Subjects in these venue frames are optional in Spanish.
+        const expected=/^[¿¡]?(?:yo|tú|nosotros|nosotras)(?:\s|$)/iu.test(text.trim().normalize()) ? row.es : row.es.slice(row.es.indexOf(' ')+1);
+        const correction=renderCorrection(result,text,expected);
+        document.dispatchEvent(new CustomEvent('word-repair',{detail:{expected,result:correction}}));
+      } else {
+        add(result,'b',ok?'¡Muy bien! · Très bien !':grade==='accent'?'Attention à l’accent':'Le modèle');
+        add(result,'p',row.es,'answer-model').lang='es';
+        if(!ok && text) add(result,'p','Ta réponse · '+text);
+      }
       if(!ok && support!=='known'){
         const hint=verbPage(row.inf,time).rule;
         add(result,'p',hint,'ctx-note');

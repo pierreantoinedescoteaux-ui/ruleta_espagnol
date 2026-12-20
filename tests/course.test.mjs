@@ -80,3 +80,14 @@ test('invalid unit and lesson numbers are rejected', () => {
     assert.throws(() => courseSession(i, j), RangeError);
   }
 });
+
+test('regular rounds lead with a family and each example illustrates that family', () => {
+  for (const unit of [units[0], units[3]]) {
+    assert.deepEqual(unit.rounds.map(r => r.family), ['-AR', '-ER', '-IR']);
+    unit.rounds.forEach(({ title, family, verbs }, index) => {
+      assert.ok(title.startsWith('Famille ' + family));
+      assert.ok(verbs.includes(unit.models[index]));
+      assert.ok(verbs.every(v => v.endsWith(family.slice(1).toLowerCase())));
+    });
+  }
+});

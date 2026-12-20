@@ -8,9 +8,9 @@ export const units = [
     tense: 'pres',
     models: ['hablar', 'comer', 'vivir'],
     rounds: [
-      { title: 'Parler · -ar', verbs: ['hablar', 'bailar', 'estudiar', 'trabajar', 'comprar'] },
-      { title: 'Manger · -er', verbs: ['comer', 'deber', 'aprender', 'leer', 'creer'] },
-      { title: 'Vivre · -ir', verbs: ['vivir', 'abrir', 'escribir'] },
+      { title: 'Famille -AR', family: '-AR', verbs: ['hablar', 'bailar', 'estudiar', 'trabajar', 'comprar'] },
+      { title: 'Famille -ER', family: '-ER', verbs: ['comer', 'deber', 'aprender', 'leer', 'creer'] },
+      { title: 'Famille -IR', family: '-IR', verbs: ['vivir', 'abrir', 'escribir'] },
     ],
   },
   {
@@ -41,9 +41,9 @@ export const units = [
     tense: 'pret',
     models: ['hablar', 'comer', 'vivir'],
     rounds: [
-      { title: 'Hier · -ar', verbs: ['hablar', 'pasar', 'caminar', 'mirar', 'esperar', 'usar', 'ayudar'] },
-      { title: 'Hier · -er', verbs: ['comer', 'aprender', 'entender', 'volver', 'perder'] },
-      { title: 'Hier · -ir', verbs: ['vivir', 'abrir', 'escribir', 'salir'] },
+      { title: 'Famille -AR au passé', family: '-AR', verbs: ['hablar', 'pasar', 'caminar', 'mirar', 'esperar', 'usar', 'ayudar'] },
+      { title: 'Famille -ER au passé', family: '-ER', verbs: ['comer', 'aprender', 'entender', 'volver', 'perder'] },
+      { title: 'Famille -IR au passé', family: '-IR', verbs: ['vivir', 'abrir', 'escribir', 'salir'] },
     ],
   },
   {

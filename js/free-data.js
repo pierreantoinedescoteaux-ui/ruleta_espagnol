@@ -45,10 +45,10 @@ const running = [
     ['les chaussures de course','los tenis de correr'],['la casquette','la gorra'],
     ['la montre','el reloj'],['la gourde','la botella de agua'],
   ], line('¿Dónde dejaste @?', 'Où as-tu laissé @ ?', 'En la mochila.', 'Dans le sac à dos.'),
-     line('Hoy no # @.', 'Aujourd’hui, je n’ai pas apporté @.', 'No pasa nada, vamos igual.', 'Pas grave, on y va quand même.', 'traer','pret',0)),
+     line('Hoy no # @.', 'Aujourd’hui, je n’ai pas apporté @.', '¿Y ahora qué hacemos?', 'Et maintenant, on fait quoi ?', 'traer','pret',0)),
   group('Récupération','Verbe',[
     ['marcher','caminar'],['ralentir','desacelerar'],['m’arrêter','parar','parar','s’arrêter'],['me reposer','descansar','descansar','se reposer'],
-  ], line('Me falta el aire. Prefiero @.', 'Je manque de souffle. Je préfère @.', 'Claro, bajemos el ritmo.', 'Bien sûr, ralentissons.'),
+  ], line('Me falta el aire. Prefiero @.', 'Je manque de souffle. Je préfère @.', 'Claro, ¿qué necesitas?', 'Bien sûr, de quoi as-tu besoin ?'),
      line('Después de esa subida, # @.', 'Après cette montée, j’ai besoin de @.', 'Claro, vamos sin afán.', 'Bien sûr, on ne se presse pas.', 'necesitar','pres',0)),
   group('Préparation','Verbe',[
     ['courir','correr'],['trottiner','trotar'],['faire des étirements','estirar'],['t’échauffer','calentar','calentar','s’échauffer'],

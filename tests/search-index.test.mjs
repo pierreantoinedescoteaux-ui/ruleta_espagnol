@@ -176,3 +176,9 @@ test('a precise verb points to its card and retains the direct conjugation short
   }
   assert.ok(suggestions('fui').every(hit => hit.item === undefined));
 });
+
+test('the sentence generator is searchable without displacing venue phrases',()=>{
+  for(const term of ['phrases libres','générateur','phrase entière','freeform']) {
+    assert.deepEqual(suggestions(term).map(hit=>hit.pack),['run','feel','coffee']);
+  }
+});

@@ -1,4 +1,9 @@
-import { freeTiles } from './free.js';
+import { queueRepair } from './repairs.js';
+import { setupGloss } from './gloss.js';
+import { setupQuickSettings } from './quick-settings.js';
+import { compareAnswer, renderCorrection } from './correction.js';
+import { setupPlayback } from './playback.js';
+import { freeTiles, openFree } from './free.js';
 import { setupSearch } from './search.js';
 import { goals, route as venueOrder } from './route-plan.js';
 import { verbButton } from './verb-sheet.js';
@@ -9,7 +14,7 @@ import { stopVoice } from './voice-input.js';
 import { renderContexts } from './contexts.js';
 import { uniqueCards } from './catalog.js';
 import { dueWords, recordWord } from './review.js';
-import { openRecall } from './recall.js';
+import { openRecall, openRepairs } from './recall.js';
 import { setupStars, normalizeSaved } from './stars.js';
 import { openCafe } from './cafe.js';
 import { renderLexicon } from './lexicon.js';
@@ -33,9 +38,14 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   configureAudio(st.settings);
   const persist = () => { if (store.save(st)) return true; $('save-msg').textContent = 'Attention : ce navigateur ne peut pas sauvegarder. Exporte ta progression.'; return false; };
   setupStars(st, persist);
+  setupPlayback(st);
   freeTiles($('free-topics'),st,persist);
 
   function refreshReview() {
+    const repair = document.getElementById('repair-review');
+    repair.hidden = !st.repairs.length;
+    repair.textContent = 'Mots à reprendre · ' + st.repairs.length;
+    repair.onclick = () => openRepairs(st,persist);
     const count = dueWords(st,uniqueCards.concat(st.notebook.cards)).length;
     for (const id of ['word-review','lex-review']) {
       const button = $(id);
@@ -49,6 +59,9 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     recordWord(st,detail.item,detail.right ? (detail.assisted ? 'guided' : 'seen') : 'miss');
     persist();
     refreshReview();
+  });
+  document.addEventListener('word-repair', ({detail}) => {
+    if (queueRepair(st,detail.expected,detail.result)) { persist(); refreshReview(); }
   });
   document.addEventListener('reviewchange',refreshReview);
   document.addEventListener('wordschange',refreshReview);
@@ -88,7 +101,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   new MutationObserver(worldSound).observe(document.body, {attributes:true,subtree:true,attributeFilter:['open']});
   $('choose').onclick = () => openDrill(st, plan => startGame(false,null,null,plan));
   const updateSearch = setupSearch({
-    st,route,startCourse,startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
+    st,route,startCourse,startPhrases:id=>openFree(id,st,persist),startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
   });
 
   // Re-tapping the active Lexique tab returns to the category shelf.
@@ -236,7 +249,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   let game = null;
   let finished = false;
   let cur = null;
-  let busy = false;
+  let busy = false, pauseSpinMic = false;
 
   const mic = setupMic(transcript => {
     if (busy || !game || $('v-play').hidden || $('ask').hidden) return;
@@ -334,6 +347,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     mic.reset();
     $('heard').hidden = true;
     busy = true;
+    pauseSpinMic = false;
     cur = game.session.next();
     cur.forms = conjugate(cur.v, cur.tense);
     const table = verbButton(cur.v.inf,{
@@ -402,7 +416,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
         table.disabled = false;
         if (game.mode === 'voice' && !$('v-play').hidden) {
           mic.ready(true);
-          if (st.settings.autoMic === true) mic.autoStart?.();
+          if (!pauseSpinMic && st.settings.autoMic === true && !document.querySelector('dialog[open]')) mic.autoStart?.();
         }
         if (game.mode === 'type') setTimeout(() => $('answer').focus(), 50);
       }
@@ -435,9 +449,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const t = input.replace(PRON, '');
     const want = lower(cur.form);
     if (!t) return { ok: false, typed: '' };
-    if (t === want) return { ok: true, acc: true };
-    if (norm(t) === norm(want)) return { ok: !(game.course || game.drill), acc: false, typed: t };
-    return { ok: false, typed: t };
+    const result = compareAnswer(t, want);
+    return { ok: result.exact, close: result.status === 'close', typed: t };
   }
 
   function reveal(result) {
@@ -474,10 +487,13 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const v = $('verdict');
     if (result) {
       v.hidden = false;
-      if (result.spoken) { v.className = 'verdict ok'; v.textContent = `¡Bien! J’ai entendu « ${result.spoken} ».`; }
-      else if (result.ok && result.acc) { v.className = 'verdict ok'; v.textContent = '¡Perfecto! Exactement ça.'; }
-      else if (result.ok) { v.className = 'verdict acc'; v.textContent = `Bonne forme ! Juste l’accent : ${cur.form} (tu as écrit ${result.typed}).`; }
-      else if (result.acc === false) { v.className = 'verdict acc'; v.textContent = `Attention à l’accent. On attend « ${cur.form} ». Tu as écrit « ${result.typed} ».`; }
+      if (result.spoken) { v.className = 'verdict ok'; v.textContent = '¡Bien!'; }
+      else if (result.ok) { v.className = 'verdict ok'; v.textContent = '¡Perfecto!'; }
+      else if (result.close) {
+        v.className = 'verdict acc';
+        v.replaceChildren();
+        renderCorrection(v,result.typed,cur.form);
+      }
       else if (result.wrongSubject) { v.className = 'verdict bad'; v.textContent = `Tu as écrit « ${result.typed} ». Le sujet demandé est « ${subj} ».`; }
       else { v.className = 'verdict bad'; v.textContent = result.typed ? `Pas tout à fait : tu as écrit « ${result.typed} ».` : 'Pas de souci, regarde bien la forme.'; }
       const sug = result.ok ? (cur.hinted ? 2 : 3) : 0;
@@ -759,6 +775,12 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 
+  setupGloss(st);
+  setupQuickSettings(st, persist, {renderSettings, renderHome, pauseMic() {
+    pauseSpinMic = true;
+    mic.reset();
+    mic.ready(!busy && game?.mode === 'voice' && !$('ask').hidden && !$('v-play').hidden);
+  }});
   route();
   import('./plaza.js').then(module => module.mount($('plaza'))).catch(() => {
     $('plaza').hidden = true;

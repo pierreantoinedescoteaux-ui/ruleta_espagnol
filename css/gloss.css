@@ -1,0 +1,35 @@
+.word-gloss {
+  position: fixed;
+  inset: auto;
+  z-index: 10000;
+  margin: 0;
+  padding: 5px 13px 12px;
+  width: min(315px, calc(100vw - 16px));
+  max-height: 42dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  border-radius: 18px;
+  border: 1px solid #e5c9aa;
+  background: var(--cream, #fff8e9);
+  color: var(--plum, #371533);
+  color-scheme: light;
+  box-shadow: 0 7px 28px #37153342;
+  font: 650 16px/1.35 Nunito, system-ui, sans-serif;
+  text-align: left;
+}
+.word-gloss > div:first-child { display:flex; align-items:center; gap:6px }
+.word-gloss b { flex:1; color:#006459; font-size:20px }
+.word-gloss p { margin:5px 0 }
+.word-gloss button {
+  min-width:44px;
+  min-height:44px;
+  border:none;
+  border-radius:14px;
+  padding:6px;
+  background:#ffe4a0;
+  color:#371533;
+  font:800 15px Nunito, system-ui, sans-serif;
+}
+.word-gloss button:last-child { background:transparent; font-size:23px }
+.word-gloss a { color:#8b1746; text-decoration:underline }

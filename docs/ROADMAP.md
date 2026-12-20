@@ -1,6 +1,6 @@
 # Ruleta roadmap
 
-**Current test build • Ritmo 1.13.0 • `feature/ritmo`**
+**Current test build • Voz 1.14.0 • `feature/voz`**
 [Learning grid](LEARNING-GRID.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
@@ -13,6 +13,9 @@
 | Ready to test | **Chercher** inside a dialogue keeps the turn and feedback. Direct search shortcuts cover all 16 combinations of activity and place. | Try *dialogue gym*, choose a run, then look up *genou* on turn two. Return twice. The microphone stays off. |
 | Ready to test | Search *feet* or *yo hago*, open the topic and find the matching card highlighted. **Lexique → ＋** supports manual entry and [offline import](DICTIONARY.md). | Try *parche*, choose a meaning, give it a category and practise. Add a note with bullets to a built-in card. Export a backup under the gear in Réglages. |
 | Ready to test | **Carte** shows a raised Colombia and six city miniatures. **Lieux** shows four venue models. | Try a city, preview a round and find the same venue through search or the plaza. See [asset sources and recipe](IMAGES.md). |
+| Ready to test | Say the missing part or the full line. Choose **Phrase entière** for production. Search *générateur* to find all three topics. | Check automatic listening after playback, corrections and saved preferences on a phone. Open the gear during a question. |
+| Ready to test | **Mots à reprendre** drills a single missed word in its sentence. Tap Spanish reading text for a French gloss. | A verified miss still counts. Speech uncertainty alone never schedules a retry. The shared table changes examples with tense and person. |
+| Editor tool | [Draft a unit](UNIT-DRAFTS.md) from existing catalog and dictionary matches. | Review the senses, bilingual frames and partner replies. Check every combination before release. |
 | Ready to test | [Pratique libre](TOPIC-PRACTICE.md) via home tiles or Lexique. Course à pied, Émotions and Au café each offer Mots, Phrases, De mémoire, Sprint and a book. | 391 distinct cards. 66 patterns produce 264 bilingual exchanges. Choose a tense detour and return to the original question. |
 | Ready to test | Guided first encounters, separate recall history, reversible Je connais and early warnings for duplicate entries. | Try Mots → Ces mots de mémoire. Four recalled answers enable Sprint in that set. Check a favorite, new card and imported alternative sense. |
 | Ready to test | Sprint lasts 30 prompts or five. The music holds through errors. Musicians join at 5, 11, 18 and 26. Gym celebrates five successes. | A pair joins the longer Sprint in stages and turns at full-band completion. Test timing, voice and volume on a physical phone. |
@@ -23,7 +26,7 @@
 
 ## Current planning decision
 
-Prioritize vocabulary depth, more natural exchanges and reliable practice before the full curriculum. Keep the grammar map in Ritmo. Later, selecting a city on the Colombia map should open its own street map with a sequence of venues and lessons. Keep direct practice open. Move the 24 verb steps to a separate path when a general course is playable, preserving progress and badges.
+Prioritize vocabulary depth, more natural exchanges and reliable practice before the full curriculum. Keep the grammar map in Voz. Later, selecting a city on the Colombia map should open its own street map with a sequence of venues and lessons. Keep direct practice open. Move the 24 verb steps to a separate path when a general course is playable, preserving progress and badges.
 
 ## Working agreement
 

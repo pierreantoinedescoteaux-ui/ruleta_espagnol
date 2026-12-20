@@ -1,3 +1,4 @@
+import { packs } from './free-data.js';
 import { topics, places, activities, uniqueCards } from './catalog.js';
 import { goals } from './route-plan.js';
 import { collections, metadata, sections, facets, wordClass } from './taxonomy.js';
@@ -21,6 +22,14 @@ function add(hit, aliases = '', details = '', boost = 0, forms = []) {
   destinations.push(hit);
   index.push({ hit, names, keys, boost, forms,
     body: words(clean(hit.subtitle + ' ' + details)) });
+}
+
+// Show all available subjects when the learner asks for the generator.
+for (const {id,title} of packs) {
+  const aliases = ['phrases libres','pratique libre','générateur','générateur de phrases',
+    'phrase entière','freeform','free practice','sentence generator'];
+  add({kind:'free', pack:id, title:'Phrases libres · '+title, subtitle:'À trous ou phrase entière'},
+    [...aliases,'phrases '+title,'phrases '+id].join('|'),'',4);
 }
 
 const modeTerms = new Map();
@@ -150,6 +159,8 @@ function ranked(query) {
   const predicate = text.slice(text.indexOf(' ') + 1);
   const results = [];
   for (const {hit, names, keys, body, boost, forms} of index) {
+    if (hit.kind==='free' && !names.includes(text) &&
+        !terms.some(t=>['libre','generateur','freeform','generator','phrase'].includes(t))) continue;
     // Keep plain venue searches focused even as more activities are added.
     if (hit.kind === 'mode' && hit.slug) {
       const modes = modeTerms.get(hit.mode);

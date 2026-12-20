@@ -133,3 +133,7 @@ A simulated phone session reached Bogotá, previewed a locked round and opened S
 ## Ritmo 1.13 • feature/ritmo
 
 The three free-practice packs share recognition, recall and review. 391 distinct cards now support 25 topics. The 264 exchange variants use 66 reviewed patterns. The offline source audit checks CEFR and vocabulary leads before adoption. The long Sprint and Gym use animated plaza performers. Read [current priorities](ROADMAP.md) before acting on earlier entries. Colombia is reserved for the mixed curriculum when ready. No Pages release in this pass.
+
+## Voz 1.14 • feature/voz
+
+Home and search now identify Phrases libres. Speak the blank or a whole model sentence. Unknown speech stays editable. Confirmed single-word misses can become focused cloze retries. Verb tables change the translated example with the person and tense. Shared playback, mic controls, settings and French glosses work across practice. The offline editor [drafts a unit](UNIT-DRAFTS.md) and checks combinations against the same target classification used for answer choices. Two running replies were revised while preserving card keys. The curriculum map stays deferred. Private test build only.

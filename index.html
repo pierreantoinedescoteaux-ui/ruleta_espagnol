@@ -23,6 +23,9 @@
 <link rel="stylesheet" href="css/sprint.css">
 <link rel="stylesheet" href="css/plaza.css">
 <link rel="stylesheet" href="css/voice-input.css">
+<link rel="stylesheet" href="css/correction.css">
+<link rel="stylesheet" href="css/gloss.css">
+<link rel="stylesheet" href="css/quick-settings.css">
 <link rel="stylesheet" href="css/aventura.css">
 <link rel="stylesheet" href="css/recall.css">
 <link rel="stylesheet" href="css/verb-sheet.css">
@@ -93,6 +96,7 @@
       <button id="btn-play">Roulette libre</button>
       <button id="choose" aria-haspopup="dialog">Conjugaison</button>
     </div>
+    <button id="repair-review" hidden></button>
     <button id="word-review" hidden></button>
     <button id="btn-review" class="big alt">Erreurs <span id="weak-n" class="pill">0</span></button>
     <div class="goal">
@@ -169,15 +173,15 @@
     <div id="reveal" hidden>
       <div id="verdict" class="verdict" hidden></div>
       <div class="answer">
-        <span id="ans-subj"></span>
-        <b id="ans-form"></b>
+        <span id="ans-subj" lang="es"></span>
+        <b id="ans-form" lang="es"></b>
         <div class="speak">
           <button data-rate="lent" class="chip sp">Lent</button>
           <button data-rate="normal" class="chip sp">Normal</button>
           <button data-rate="natif" class="chip sp">Natif</button>
         </div>
       </div>
-      <button id="ex" class="example"><span><strong id="ex-txt" lang="es"></strong><small id="ex-fr"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg></button>
+      <div class="example"><span><strong id="ex-txt" lang="es"></strong><small id="ex-fr"></small></span><button id="ex" aria-label="Écouter l’exemple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg></button></div>
       <div class="rule">
         <b id="rule-title"></b>
         <p id="rule-line"></p>
@@ -267,7 +271,7 @@
       <label class="chip file">Importer<input id="imp" type="file" accept=".json,application/json"></label>
     </div>
     <p id="save-msg" role="status" class="sub"></p>
-    <p class="release">Ruleta · Ritmo · 1.13.0</p>
+    <p class="release">Ruleta · Voz · 1.14.0</p>
   </div>
 </section>
 

@@ -1,3 +1,5 @@
+import { pauseVoice } from './voice-input.js';
+import { playAnswer } from './playback.js';
 import { hasVoice, speak } from './audio.js';
 import { needsIntro, observe } from './review.js';
 
@@ -15,17 +17,21 @@ export function introduce(parent, card, st, save, example=true) {
   cue.append(text);
   if (example && item.example && item.translation) {
     const sample=document.createElement('small');
-    sample.textContent=item.example+' · '+item.translation;
+    const spanish=document.createElement('span');
+    spanish.textContent=item.example;
+    spanish.lang='es';
+    sample.append(spanish,' · '+item.translation);
     text.append(sample);
   }
   if (hasVoice()) {
     const button=document.createElement('button');
     button.type='button';
     button.textContent='Écouter';
-    button.onclick=()=>speak(item.es, st.settings.rate);
+    button.onclick=()=>{pauseVoice();speak(item.es, st.settings.rate)};
     cue.append(button);
   }
   parent.append(cue);
+  playAnswer(item.es);
   observe(st,item,'shown');
   save();
   return true;

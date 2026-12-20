@@ -1,6 +1,8 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.13.0';
+const VERSION = 'ruleta-v1.14.0';
 const FILES = [
+  'js/target-kind.js','js/playback.js','js/repairs.js','js/correction.js','js/gloss.js','js/quick-settings.js',
+  'css/correction.css','css/gloss.css','css/quick-settings.css',
   'assets/pair.webp','assets/lift.webp','css/lift.css',
   'js/introduce.js','js/free.js','js/free-data.js','js/free-engine.js','js/sprint-plan.js','css/free.css',
   'assets/topics/run.webp','assets/topics/feel.webp','assets/topics/coffee.webp','assets/terrain.webp',

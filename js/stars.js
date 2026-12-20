@@ -28,7 +28,7 @@ export function starButton(item) {
   function paint(node) {
     const active = saved(item);
     node.setAttribute('aria-pressed', String(active));
-    node.textContent = active ? '★ Dans les favoris' : '☆ Ajouter aux favoris';
+    node.textContent = active ? '★' : '☆';
   }
   paint(button);
   button.onclick = () => {

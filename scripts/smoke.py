@@ -184,7 +184,7 @@ def recall(page, url):
     assert page.locator('.lex-results details').count() == 1
     page.click('.recall-launch')
     assert page.inner_text('.recall h2') == 'la salle de sport'
-    page.click('.recall .voice-input button')
+    page.wait_for_function('!!window.rec')
     page.evaluate("rec.onresult({results:[[{transcript:'no sé'}]]})")
     assert page.input_value('.recall input') == 'no sé'
     assert page.evaluate('Object.keys(JSON.parse(localStorage.getItem("ruleta.v1")).wordReview).length') == 0
@@ -200,7 +200,7 @@ def recall(page, url):
         localStorage.setItem("ruleta.v1",JSON.stringify(st))""")
     page.reload()
     page.click('#word-review')
-    page.click('.recall .voice-input button')
+    page.wait_for_function('!!window.rec')
     page.evaluate("rec.onresult({results:[[{transcript:'El gimnasio.'}]]})")
     page.click('.recall .quiz-next')
     assert '1 / 1' in page.inner_text('.recall h2')
@@ -324,7 +324,7 @@ def minimal_settings(page, url):
     page.reload()
     page.wait_for_selector('.prefs')
     assert page.get_attribute('.prefs [data-tense=fut]', 'aria-pressed') == 'true'
-    assert page.get_by_role('switch', name='Micro automatique').is_checked()
+    assert not page.get_by_role('switch', name='Micro automatique').is_checked()
     assert not page.get_by_role('switch',name='Effets sonores').is_checked()
     settings = page.evaluate("JSON.parse(localStorage.getItem('ruleta.v1')).settings")
     assert settings['spins']==15 and settings['goal']==50 and settings['mode']=='type'
@@ -627,11 +627,75 @@ def free_practice(page,url):
     page.wait_for_selector('.gym-lift')
 
 
+def voice_phrases(page, url):
+    # Model transcription and playback without using the host microphone.
+    page.add_init_script("""window.said=[];
+        speechSynthesis.speak = u=>said.push(u.text);
+        window.SpeechRecognition=class {
+            start(){window.rec=this}
+            abort(){window.rec=null}
+        }""")
+    page.goto(url)
+    page.click('#app-search')
+    page.fill('#global-query','générateur')
+    page.click('.find-result[data-kind=free]')
+    page.wait_for_selector('.free-round .free-line')
+    def current():
+        return page.evaluate("""async()=> (await import('./js/free-engine.js')).examples('run')
+          .find(x=>x.fr===document.querySelector('.free-round h2').textContent &&
+            x.before+'___'+x.after===document.querySelector('.free-round .free-line').textContent)""")
+    row=current()
+    page.wait_for_function('!!window.rec')
+    page.evaluate("a=>rec.onresult({results:[[{transcript:'Euh… '+a}]]})",row['es'])
+    page.wait_for_selector('.free-round .free-line.correct')
+    assert page.evaluate('said.slice(-2)')==[row['es'],row['reply']]
+    page.click('.free-round .quiz-next')
+    row=current()
+    page.get_by_text('Phrase entière',exact=True).click()
+    page.wait_for_function('!!window.rec')
+    page.click('.free-round .quick-gear')
+    assert not page.evaluate('!!window.rec')
+    page.wait_for_selector('#quick-settings .settings-highlight[data-group=voice]')
+    page.click('#quick-settings header button')
+    page.wait_for_selector('#quick-settings',state='detached')
+    assert page.inner_text('.free-round h2')==row['fr']
+    page.click('.free-say .voice-input button')
+    # A doubled letter is highlighted and saved only after confirmation.
+    attempt=row['before']+row['answer'][0]+row['answer']+row['after']
+    page.evaluate("a=>rec.onresult({results:[[{transcript:a}]]})",attempt)
+    assert page.input_value('.free-say input')==attempt
+    assert page.is_hidden('#repair-review')
+    page.click('.free-say [type=submit]')
+    page.wait_for_selector('.free-round .correction[data-status=close]')
+    assert page.inner_text('.free-round .correction .target')==row['es']
+    page.click('.free-round header button:not(.quick-gear)')
+    page.click('#search-back')
+    page.wait_for_selector('#repair-review')
+    page.reload()
+    page.click('#repair-review')
+    page.wait_for_function('!!window.rec')
+    assert '___' in page.inner_text('.recall h2')
+    target=page.evaluate("JSON.parse(localStorage.getItem('ruleta.v1')).repairs[0].target")
+    assert target==row['answer'].split()[0]
+    page.evaluate("a=>rec.onresult({results:[[{transcript:a}]]})",target)
+    page.wait_for_selector('.recall .quiz-panel')
+    page.click('.recall header button:not(.quick-gear)')
+    page.wait_for_selector('#repair-review',state='hidden')
+    page.click('#course-book')
+    previous=page.inner_text('.verb-sample span')
+    page.click('.verb-next')
+    assert previous!=page.inner_text('.verb-sample span')
+    assert page.evaluate('said.at(-1)')==page.inner_text('.verb-sample b')
+    page.locator('.verb-sample b').tap(position={'x':5,'y':9})
+    page.wait_for_selector('.word-gloss')
+    assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
+
+
 def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [free_practice, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [voice_phrases, free_practice, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

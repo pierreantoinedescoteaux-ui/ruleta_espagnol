@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { VERBS, TENSES } from '../js/verbs.js';
+import { VERBS, TENSES, SUBJECTS } from '../js/verbs.js';
 import { conjugate, regular } from '../js/conjugate.js';
-import { verbPage } from '../js/verb-sheet.js';
+import { verbPage, tableExample } from '../js/verb-sheet.js';
 
 test('the sheet preserves all conjugated spellings for roulette and gym', () => {
   for (const v of [...VERBS, { inf: 'entrenar', fr: 's’entraîner' }]) {
@@ -37,4 +37,30 @@ test('changes are specific to person and tense', () => {
   assert.equal(verbPage('oír', 'fut').rows[0].prefix, 'oir');
   assert.throws(() => verbPage('inventado'), RangeError);
   assert.throws(() => verbPage('hablar', 'invalid'), RangeError);
+});
+
+test('every table example uses the selected Spanish form, with a French translation', () => {
+  for (const v of [...VERBS, { inf: 'entrenar' }]) {
+    for (const tense of Object.keys(TENSES)) {
+      const forms = conjugate(v, tense);
+      for (const person of SUBJECTS) {
+        const { es, fr } = tableExample(v.inf, tense, person);
+        assert.ok(es.toLowerCase().includes(forms[person.f]), es);
+        assert.ok(fr.length > 4);
+        assert.doesNotMatch(es + fr, /undefined|null/);
+      }
+    }
+  }
+  assert.throws(() => tableExample('inventado', 'pres'), RangeError);
+  assert.throws(() => tableExample('hablar', 'invalid'), RangeError);
+});
+
+test('table examples distinguish shared forms and preserve pronouns and reflexives', () => {
+  assert.deepEqual(tableExample('hablar', 'pret', 3), { es: 'Ayer hablamos español.', fr: 'Hier, nous avons parlé espagnol.' });
+  assert.deepEqual(tableExample('entrenar', 'pres'), { es: 'Entreno en el parque.', fr: 'Je m’entraîne au parc.' });
+  assert.equal(tableExample('entrenar', 'irA', 3).fr, 'Nous allons nous entraîner au parc.');
+  assert.equal(tableExample('entrenar', 'pret', 'ellas').fr, 'Elles se sont entraînées au parc.');
+  assert.equal(tableExample('entender', 'pres', 'ellas').es, 'Ellas entienden la pregunta.');
+  assert.equal(tableExample('tomar', 'pres', 'ustedes').es, '¿Toman ustedes un tinto?');
+  assert.equal(tableExample('salir', 'pret', 3).es, 'Salimos a bailar anoche.');
 });

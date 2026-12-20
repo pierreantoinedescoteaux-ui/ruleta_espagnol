@@ -31,7 +31,11 @@ js/chapters.js holds story prompts. js/trip.js builds fixed sessions using the s
 ## Grammar path and speech
 The course field on ruleta.v1 counts consecutive rounds passed, from 0 through 24. Legacy saves start at 0 without changing XP, item history or badges. course.js builds five-card sessions. map.js renders previews from the same units. store.advanceCourse checks the current index and score. Version 1.3 uses three rounds and a challenge per unit.
 
-mic.js uses browser SpeechRecognition on tap. The browser may process audio remotely. Ruleta stores neither transcripts nor audio. spoken.js compares words to the answer or guided example. A mismatch allows retry. Speech recognition itself is optional and may need a network connection.
+mic.js and voice-input.js use browser SpeechRecognition. Automatic start defaults on after interaction and waits for playback. Saved opt-outs persist. Importing a backup disables automatic recording. Closing help does not resume recording. The browser may process audio remotely and need a connection. Ruleta persists neither audio nor transcripts. spoken.js compares words to a conjugation or guided example. Free practice also recognizes the whole line when completing a blank. A mismatch permits retry. Playback uses the current autoplay and rate settings. Quick settings reuse the same controls and event handlers as Réglages.
+
+correction.js identifies an isolated edit between a shared prefix and suffix. repairs.js keeps at most 40 distinct target and cue pairs in repairs on ruleta.v1. A cue comes from the model with one word replaced by a blank. Legacy saves start empty. Validate imported rows. Five at a time appear under Mots à reprendre. Only independent exact recall removes a pair. The exercise awards no mastery for the original phrase. Never infer a new card sense from spelling alone. Full sentence attempts do not penalize all their component words.
+
+target-kind.js supplies the same word, expression and phrase heuristics to the editor and practice tools. Quiz and Sprint prefer three distractors of matching shape when available. The editor must review homonyms. gloss.js combines local word forms, conjugations, notebook entries and exact Spanish dictionary matches. Lookups exclude controls and assessed answer buttons.
 
 ## Search and navigation
 

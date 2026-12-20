@@ -70,3 +70,20 @@ function weighted(items,weight,random) {
   let draw=random()*scores.reduce((a,b)=>a+b,0);
   return items.find((item,i)=>(draw-=scores[i])<0) || items.at(-1);
 }
+
+// Only vary pronouns when the frame identifies the subject independently.
+// Avoid dropping names (Ana), objects (me/te/nos), or a contrastive tú también.
+export function sentenceTarget(row, input) {
+  if (!row.inf) return row.es;
+  const subject = ['yo','tú',null,'nosotros'][row.person];
+  if (!subject) return row.es;
+  const starts = (s,word) => s.replace(/^[¿¡\s]+/,'').toLowerCase().startsWith(word+' ');
+  if (starts(row.es,subject)) {
+    if (starts(row.es,subject+' también') || starts(input,subject)) return row.es;
+    return row.es.replace(/^([¿¡]?)(?:Yo|Tú|Nosotros) (.)/u,(_,sign,c)=>sign+c.toUpperCase());
+  }
+  if (starts(input,subject) && /^(?:[¿¡]?(?:Hoy|Ayer|Mañana|Me |Te |Nos |Ahora mismo ))/u.test(row.es)) {
+    return row.es.replace(/^([¿¡]?)(.)/u,(_,sign,c)=>sign+subject[0].toUpperCase()+subject.slice(1)+' '+c.toLowerCase());
+  }
+  return row.es;
+}

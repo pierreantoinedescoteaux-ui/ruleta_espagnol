@@ -1,16 +1,29 @@
+import { targetLabel } from './target-kind.js';
+import { renderCorrection } from './correction.js';
+import { playAnswer } from './playback.js';
 import { checkWord, needsArticle, recordWord } from './review.js';
 import { keyFor, starButton } from './stars.js';
 import { voiceInput } from './voice-input.js';
 import { hasVoice, speak, sfx } from './audio.js';
 
-export function openRecall(st, persist, cards) {
+// This short queue drills one word in context. It cannot award recall for
+// the full sentence or feed another repair into the same queue.
+export function openRepairs(st,persist) {
+  const cards = st.repairs.slice(0,5).map(({target,cue})=>({
+    es:target, cue, example:cue.replace('___',()=>target),
+  }));
+  openRecall(st,persist,cards,true);
+}
+
+export function openRecall(st, persist, cards, repair = false) {
   const queue = cards.slice(0,5);
   if (!queue.length) return;
   const modal = document.createElement('dialog');
   modal.className = 'lex-quiz recall';
-  modal.setAttribute('aria-label','Rappel de vocabulaire');
+  modal.setAttribute('aria-label',repair ? 'Mots à reprendre' : 'Rappel de vocabulaire');
   modal.innerHTML = `<header><strong>De mémoire</strong><button aria-label="Fermer">×</button></header>
     <progress aria-label="Fiches terminées"></progress><div class="quiz-body"></div>`;
+  if (repair) modal.querySelector('header strong').textContent = 'Mots à reprendre';
   const body = modal.querySelector('.quiz-body');
   const bar = modal.querySelector('progress');
   bar.max = queue.length;
@@ -47,16 +60,20 @@ export function openRecall(st, persist, cards) {
     if (!card) {
       heading('Sans indice',correct+' / '+queue.length);
       if (again.length) {
-        add(body,'p','À reprendre dans 10 minutes');
-        for (const item of again) add(body,'div',item.es+' · '+item.fr,'recap');
+        add(body,'p',repair ? 'Encore à revoir' : 'À reprendre dans 10 minutes');
+        for (const item of again) {
+          const recap = add(body,'div',repair ? item.example : item.es+' · '+item.fr,'recap');
+          if (repair) recap.lang='es';
+        }
       } else {
-        add(body,'p','Bravo ! Les mots réussis reviendront à intervalles espacés.');
+        add(body,'p',repair ? '¡Bravo! · Série réussie' : 'Bravo ! Les mots réussis reviendront à intervalles espacés.');
         sfx.fanfare();
       }
       add(body,'button','Terminer','quiz-next').onclick = () => modal.close();
       return;
     }
-    heading('Fiche '+(bar.value+1)+' / '+queue.length+' · En espagnol',card.fr);
+    heading('Fiche '+(bar.value+1)+' / '+queue.length+(repair ? ' · Mot manquant' : ' · '+targetLabel(card)+' en espagnol'),repair ? card.cue : card.fr);
+    if (repair) body.querySelector('h2').lang='es';
     const form = add(body,'form','');
     if (needsArticle(card)) add(form,'p','Donne le nom avec son article.','article-note');
     const field = add(form,'input','');
@@ -81,29 +98,37 @@ export function openRecall(st, persist, cards) {
       const unaided = exact && !helped;
       if (unaided) correct++;
       else again.push(card);
-      recordWord(st,card,unaided ? 'recalled' : 'help');
-      persist();
+      if (!repair) {
+        recordWord(st,card,unaided ? 'recalled' : 'help');
+        persist();
+      } else if (unaided) {
+        st.repairs = st.repairs.filter(row=>row.target!==card.es || row.cue!==card.cue);
+        persist();
+      }
       bar.value++;
       form.remove();
-      const msg = exact ? (helped ? 'Trouvé avec un indice' : '¡Muy bien! · Très bien !')
-        : rating === 'article' ? 'Pense à l’article du modèle.'
-        : rating === 'accent' ? 'Regarde où tombe l’accent.'
-        : text ? 'Compare avec la fiche.' : 'À retenir';
       const feedback = add(body,'section','','quiz-panel'+(unaided ? '' : ' revise'));
       feedback.setAttribute('role','status');
-      add(feedback,'b',msg);
-      if (!exact && text) add(feedback,'p','Ta réponse · '+text);
-      add(feedback,'strong',card.es,'target').lang = 'es';
+      if (text && !exact) {
+        const result = renderCorrection(feedback,text,card.es);
+        if (!repair) document.dispatchEvent(new CustomEvent('word-repair',{detail:{expected:card.es,result}}));
+      } else {
+        add(feedback,'b',exact ? (helped ? 'Trouvé avec un indice' : '¡Muy bien! · Très bien !') : 'À retenir');
+        add(feedback,'strong',card.es,'target').lang = 'es';
+      }
+      playAnswer(card.es);
       if (card.example) add(feedback,'p',card.example).lang = 'es';
       if (card.translation) add(feedback,'p',card.translation);
       if (card.tip && !exact) add(feedback,'p',card.tip,'recall-tip');
       if (hasVoice()) add(feedback,'button','Écouter').onclick = () => speak([card.es,card.example].filter(Boolean),st.settings.rate);
-      feedback.append(starButton(card));
-      const due = st.wordReview[keyFor(card)].due;
-      const date = new Date(due).toDateString() === new Date().toDateString()
-        ? new Date(due).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})
-        : new Date(due).toLocaleDateString('fr-CA',{day:'numeric',month:'short'});
-      add(body,'p',unaided ? 'Prochain rappel · '+date : 'À reprendre dans 10 minutes','recall-date');
+      if (!repair) {
+        feedback.append(starButton(card));
+        const due = st.wordReview[keyFor(card)].due;
+        const date = new Date(due).toDateString() === new Date().toDateString()
+          ? new Date(due).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})
+          : new Date(due).toLocaleDateString('fr-CA',{day:'numeric',month:'short'});
+        add(body,'p',unaided ? 'Prochain rappel · '+date : 'À reprendre dans 10 minutes','recall-date');
+      }
       const go = add(body,'button',bar.value===queue.length ? 'Voir le bilan' : 'Continuer','quiz-next');
       go.onclick = next;
       go.focus({preventScroll:true});

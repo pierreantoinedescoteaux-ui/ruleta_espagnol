@@ -20,10 +20,10 @@ function fixture(t, autoMic) {
     abort() { this.stopped = true; this.onend(); }
     say(transcript) { this.onresult({ results: [[{ transcript }]] }); }
   }
-  globalThis.window = Object.assign(new EventTarget(), { SpeechRecognition: Recognition, speechSynthesis: {} });
+  globalThis.window = Object.assign(new EventTarget(), { SpeechRecognition: Recognition, speechSynthesis: {}, navigator:{userActivation:{hasBeenActive:true}} });
   globalThis.document = Object.assign(new EventTarget(), {
     createElement: () => ({
-      isConnected: true, children: [{}, {}], closest: () => null,
+      isConnected: true, classList: { add() {} }, children: [{ setAttribute(k,v) { this[k] = v; } }, {}, {}], closest: () => null,
       remove() { this.isConnected = false; },
     }),
     querySelector: () => null,
@@ -81,6 +81,40 @@ test('automatic mode waits for TTS, cancels on replacement, typing and navigatio
   window.dispatchEvent(new Event('hashchange'));
   assert.ok(sessions[2].stopped);
   sessions[2].say('ignored');
+});
+
+test('alternate candidates can veto a collision but cannot supply an answer', () => {
+  assert.equal(choiceIndex('¡SI!', ['sí','si'], ['¡SI!', 'sí']),-1);
+  assert.equal(choiceIndex('el', ['ella','él'], ['el','él']),-1);
+  assert.equal(choiceIndex('aquí', ['aquí/acá','allí'], ['aquí','acá']),0);
+  assert.equal(choiceIndex('dónde', ['¿Dónde?', 'Cómo'], ['dónde', 'dónde está']),0);
+});
+
+test('a fresh deep link cannot record, even if the user interacts later', t => {
+  const {host,sessions} = fixture(t,true);
+  t.mock.timers.enable({apis:['setTimeout','setInterval']});
+  window.navigator.userActivation.hasBeenActive = false;
+  voiceInput(host, () => assert.fail());
+  window.navigator.userActivation.hasBeenActive = true;
+  t.mock.timers.tick(1000);
+  assert.equal(sessions.length,0);
+  voiceInput(host, () => assert.fail());
+  t.mock.timers.tick(500);
+  assert.equal(sessions.length,1);
+  assert.equal(host.child.children[0]['aria-pressed'],'true');
+  host.child.children[0].onclick();
+  assert.ok(sessions[0].stopped);
+  assert.equal(host.child.children[0]['aria-pressed'],'false');
+});
+
+test('unsupported browser keeps a usable fallback without a live listener', t => {
+  const {host,sessions} = fixture(t,true);
+  delete window.SpeechRecognition;
+  const stop=voiceInput(host, () => assert.fail());
+  assert.match(host.child.textContent,/indisponible/);
+  stop();
+  assert.equal(sessions.length,0);
+  assert.equal(host.child.isConnected,false);
 });
 
 test('denial suppresses future automatic attempts', t => {

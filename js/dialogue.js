@@ -1,3 +1,4 @@
+import { playAnswer } from './playback.js';
 import { places } from './catalog.js';
 import { voiceChoices, pauseVoice } from './voice-input.js';
 import { load } from './store.js';
@@ -114,7 +115,7 @@ export async function openDialogue(place, lookup) {
   const { speak, hasVoice, sfx } = await import('./audio.js');
   const modal = document.createElement('dialog');
   modal.className = 'dialogue';
-  const { rate, autoplay } = load().settings;
+
   document.body.append(modal);
   const add = (parent, type, text, cls) => {
     const el = document.createElement(type);
@@ -165,7 +166,7 @@ export async function openDialogue(place, lookup) {
   function phrase(es, fr) {
     add(body, 'p', es, 'line').lang = 'es';
     add(body, 'p', fr, 'meaning');
-    if (hasVoice()) add(body, 'button', 'Écouter', 'listen').onclick = () => { pauseVoice(); speak(es, rate); };
+    if (hasVoice()) add(body, 'button', 'Écouter', 'listen').onclick = () => { pauseVoice(); speak(es, load().settings.rate); };
   }
   function screen(text) {
     window.speechSynthesis?.cancel();
@@ -181,7 +182,7 @@ export async function openDialogue(place, lookup) {
     if (!q) return finish();
     screen(game.name + ' · ' + (game.turns.length + 1) + '/4');
     phrase(q.es, q.fr);
-    if (autoplay) speak(q.es, rate);
+    playAnswer(q.es);
     add(body, 'p', q.target ? 'Dis en espagnol « ' + q.target[1] + ' »' : 'À toi de choisir la suite.', 'goal');
     q.answers.forEach(([es, fr], i) => {
       const button = add(body, 'button', es, 'reply');
@@ -192,6 +193,7 @@ export async function openDialogue(place, lookup) {
         const { answer, correct, target } = game.reply(i);
         screen(!target ? 'Ta réponse' : correct ? '¡Eso! Bien vu !' : 'Tu as dit autre chose');
         phrase(answer[0], answer[1]);
+        playAnswer((correct || !target ? answer : target)[0]);
         if (!correct) {
           add(body, 'p', 'Pour exprimer ton intention', 'goal');
           phrase(target[0], target[1]);

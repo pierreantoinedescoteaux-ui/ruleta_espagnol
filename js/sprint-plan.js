@@ -1,3 +1,5 @@
+import { choicePool } from './target-kind.js';
+
 export const players = [
   {name:'Conga', at:5}, {name:'Basse', at:11}, {name:'Maracas', at:18}, {name:'Bongó', at:26},
 ];
@@ -31,6 +33,7 @@ function shuffle(cards) {
 export function makeSprint(items, length = 30) {
   const pool = sprintPool(items);
   if (pool.length < 4) throw new RangeError('Quatre mots distincts sont nécessaires.');
+  const peers = choicePool(pool);
   const cards = [];
   while (cards.length < length) {
     const cycle = shuffle(pool);
@@ -51,7 +54,7 @@ export function makeSprint(items, length = 30) {
       const item = queue[index];
       if (!item) return null;
       const number = ++index;
-      const others = shuffle(pool.filter(c => c !== item)).slice(0,3);
+      const others = shuffle(peers(item).filter(c => c !== item)).slice(0,3);
       const options = shuffle([item, ...others]).map(c => c.es);
       let answered = false;
       return {

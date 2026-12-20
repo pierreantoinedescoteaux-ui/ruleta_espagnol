@@ -1,6 +1,6 @@
 # Ruleta • Learning paths
 
-Relieve 1.12.0 is the baseline. Ritmo 1.13 is a working build on feature/ritmo. The Colombia map will host the general course. That migration is pending. [Roadmap](ROADMAP.md) · [Sources](#evidence)
+Relieve 1.12.0 is the baseline. Voz 1.14 is the test build on feature/voz. The Colombia map will host the general course. That migration is pending. [Roadmap](ROADMAP.md) · [Sources](#evidence)
 
 ## Grid
 
@@ -12,7 +12,7 @@ The map still teaches conjugation in both builds. The future Général path take
 | Mots · choose | → | ✓ | ✓ | ✓ | → | Answer + example |
 | Picture choice | + | — | + | + | — | Reveal label |
 | De mémoire | → | ✓ | ✓ | ✓ | ✓ | Speak or type |
-| Complete a sentence | → | ✓ | ◐ | ✓ | → | Reveal full line |
+| Complete a sentence | → | ✓ | ◐ | ✓ | ◐ | Reveal full line |
 | Phrases · vary forms | → | → | ◐ | ✓ | — | Tense table |
 | Pratique libre | → | → | ◐ | ◐ | — | Vary each turn |
 | Dialogue · take turns | → | — | — | ✓ | — | Reply + translation |
@@ -23,16 +23,16 @@ The map still teaches conjugation in both builds. The future Général path take
 | Sprint · timed | → | → | ◐ | ✓ | → | Build the band |
 | Défi · checkpoint | + | ✓ | — | ✓ | — | Milestone finale |
 
-✓ Relieve · ◐ Ritmo preview · → Proposed reuse · + New design · — Omit. A check means the tool exists somewhere on that path. For instance, Relieve has a targeted café exercise. Sprint stays optional. Révision spans all paths.
+✓ Relieve · ◐ Voz preview · → Proposed reuse · + New design · — Omit. A check means the tool exists somewhere on that path. For instance, Relieve has a targeted café exercise. Sprint stays optional. Révision spans all paths.
 
 ## Paths
 
 At a glance. The two middle columns describe the product and current work. The right-hand columns are proposals. Use a single cue per moment and a still pose for reduced motion.
 
-| Path | Relieve 1.12 | Ritmo 1.13 preview | Proposed visuals and motion | Proposed sound and milestone |
+| Path | Relieve 1.12 | Voz 1.14 preview | Proposed visuals and motion | Proposed sound and milestone |
 |---|---|---|---|---|
 | Général | No mixed course. The Colombia map serves grammar. | Map still serves grammar. | Choose a city, then follow a path between buildings across several unit sections. | A regional motif on arrival. A salsa or bachata pair dance and a full band after the unit. |
-| Verbes | Six cities, 24 grammar stops, spinning reels and swipeable verb tables. | Reuse the table and a three-form detour in free practice. | One simple family and tense path. Consider a Medellín workshop with changing tools and a cable car. | One beat per reel. A short flourish on passing a tense challenge. |
+| Verbes | Six cities, 24 grammar stops, spinning reels and swipeable verb tables. | Family-first tables, translated examples by tense and person, optional three-form drill. | One simple family and tense path. Consider a Medellín workshop with changing tools and a cable car. | One beat per reel. A short flourish on passing a tense challenge. |
 | Vocabulaire | Illustrated categories, a notebook, choice and recall. | Three 3D tiles, new-word cue, Sprint band and partner dance. | A shoe, heart or cup reacts to a streak. Keep answer choices still. | Layer instruments in Sprint. A small translated cheer follows a streak. |
 | Situations | 3D plaza, rendered venues and dialogues. | Au café free play. Intro in Mots. Gym lifts after five successful answers. | Extend the Gym approach to other venues. | Match the action to a short rhythm. A local voice says ¡Eso! with Voilà ! beneath. |
 | Révision | Due words and verb errors. | Evidence separates exposure, help and recall. | Bring back the original card or scene. Mark a recovery discreetly. | Optional soft confirmation. Skip long celebrations during correction. |
@@ -75,15 +75,15 @@ Pilot gate proposal. Require one unassisted production and one appropriate follo
 
 What happens in each exercise. Open a row in Grid for the same comparison. The final two columns are design ideas.
 
-| Exercise | Relieve 1.12 | Ritmo 1.13 preview | Proposed motion and sound | Proposed help and pop-up |
+| Exercise | Relieve 1.12 | Voz 1.14 preview | Proposed motion and sound | Proposed help and pop-up |
 |---|---|---|---|---|
 | First encounter | Book and examples on demand | In-place cue with meaning, available example and optional audio | Reveal one card and play Spanish | Skip if familiar |
 | Mots · choose | Choice feedback | Cue on first exposure | One tile settles on a beat | Brief correction |
 | Picture choice | No image exercise | 3D art identifies topics only | Show the picture, then say the noun | Reveal article and meaning |
-| De mémoire | Speak or type, graded reply | Independent recall unlocks eligibility for Sprint | Flip the card after a try | Offer the model and retry |
-| Complete a sentence | Goal prompts and drills | New free rounds with vocabulary or verb blanks | Fill the gap, then play the line | Keep translation visible |
+| De mémoire | Speak or type, graded reply | Voice or keyboard. Independent recall unlocks Sprint. A single gap gets a focused retry. | Flip the card after a try | Offer the model and retry |
+| Complete a sentence | Goal prompts and drills | Speak the word or the whole line. The model plays back. | Fill the gap, then play the line | Keep translation visible |
 | Phrases · vary forms | Place and verb prompts | Free rounds vary reviewed slots | Still venue, duck music during speech | Conjugation icon on the target |
-| Pratique libre | No cross-topic generator | Five prompts. Course à pied, Émotions, Au café. 3D topic tiles and translated replies. | Move the topic object at completion | Return to the same task after any lookup |
+| Pratique libre | No cross-topic generator | Phrases libres in three topics. À trous and Phrase entière. Tap Spanish for French. | Move the topic object at completion | Return to the same task after any lookup |
 | Dialogue · take turns | Branching replies and lookup | Existing dialogue flow | Character reacts to a turn. Quiet during speech. | Suggest an appropriate follow-up |
 | Roulette | Reels and model line | Existing reels | Match each stop to percussion | Carry the selected tense into drills |
 | Targeted conjugation | Table and corrections | Three forms then return to the free prompt | Accent the changed ending | Show the exception or pattern once |
@@ -92,7 +92,7 @@ What happens in each exercise. Open a row in Grid for the same comparison. The f
 | Sprint · timed | Five prompts, animated band | 30 or 5 prompts. Four layers, solo at 11, duet at 18 and a full-band spin finale. | Venue-specific performers | Translated cheer on each unlock |
 | Défi · checkpoint | City and story challenges | Existing gates | A pair dances in the city to a band finale | Show what unlocked |
 
-Keep corrections clear. Never cover choices or run a timer behind help. Respect audio settings. After lookup, wait for a tap before resuming the microphone.
+Voz adds amber spelling and omission feedback, a shared mic with stop state and a contextual gear. Keep corrections clear. Never cover choices or run a timer behind help. Respect audio settings. After lookup, wait for a tap before resuming the microphone.
 
 ## Word learning
 
@@ -114,7 +114,7 @@ Store evidence by stable sense and direction. Reuse the existing review schedule
 
 Relieve has five scored choices and interrupts the music during feedback. Ritmo separates scoring, music and the timer. Use these checks in playtests.
 
-| Rule | Ritmo preview | Test case |
+| Rule | Voz preview | Test case |
 |---|---|---|
 | Length | 30 scored prompts or 5 for a short round. At 6 seconds continue untimed without penalty. | A learner can finish all 30 without rushing corrections. |
 | Music | Start with a quiet pulse. Add conga at 5, bass at 11, maracas at 18 and bongó at 26 correct first attempts. | Each unlock costs 5, 6, 7 then 8 more successes. At 10 plus a miss, the next success still unlocks bass. |
