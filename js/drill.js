@@ -17,19 +17,24 @@ export function focusPool(tense, irregular) {
   });
 }
 
-export function practiceDeck(tense, irregular) {
+export function practiceDeck(tense, irregular, target) {
   const pool=focusPool(tense,irregular);
   if(!pool.length) throw new RangeError('No matching verbs');
   const take = list => list.splice(Math.floor(Math.random()*list.length),1)[0];
-  const people=[0,1,2,3,4];
-  return {
-    len:5, requeue(){},
-    next(){
-      if(!people.length)return null;
-      const v=take(pool), f=take(people);
-      return {v,tense,subject:take(SUBJECTS.filter(p=>p.f===f)),key:itemKey(v.inf,tense,f)};
-    }
-  };
+  // Assign the most constrained subjects first. Only three present-tense
+  // verbs have irregular nosotros forms in the current inventory.
+  const slots=[0,1,2,3,4].map(f=>({
+    f, choices:pool.filter(v=>!irregular || conjugate(v,tense)[f]!==regular(v,tense)[f])
+  })).sort((a,b)=>a.choices.length-b.choices.length);
+  const used=new Set();
+  const planned=slots.find(s=>s.f===target?.f && s.choices.some(v=>v.inf===target.inf));
+  if(planned) slots.unshift(...slots.splice(slots.indexOf(planned),1));
+  const cards=slots.map(({f,choices},i)=>{
+    const v=(!i && planned) ? choices.find(v=>v.inf===target.inf) : take(choices.filter(v=>!used.has(v)));
+    used.add(v);
+    return {v,tense,subject:take(SUBJECTS.filter(p=>p.f===f)),key:itemKey(v.inf,tense,f)};
+  });
+  return {len:cards.length, requeue(){}, next:()=>cards.length ? take(cards) : null};
 }
 
 export function openDrill(st, start) {
@@ -66,7 +71,7 @@ export function openDrill(st, start) {
       <p>${cue}</p><details><summary>Les cinq formes</summary>
       ${['yo','tú','él / usted','nosotros','ellos / ustedes'].map((p,i)=>'<div lang="es">'+p+' · <b>'+forms[i]+'</b></div>').join('')}</details>`;
   }
-  get('.go').onclick=()=>{dialog.close();start({tense,irregular})};
+  get('.go').onclick=()=>{dialog.close();start({tense,irregular,target:weak?.tense===tense ? weak : undefined})};
   draw();
   dialog.showModal();
 }

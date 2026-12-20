@@ -1,6 +1,10 @@
 # Ruleta · Spanish conjugation roulette
 
-**Next build** · [Cartagena pilot](docs/NEXT.md) · [Sources and reuse checks](docs/REUSE.md) · [Fiches de langue](docs/WORD-BUILDING.md)
+**v1.7 preview** · `feature/aventura` includes a six-city grammar map and an open 3D plaza. Open **Réglages** to check the version and turn on world music, quiet lesson music or automatic speech input. Browser speech recognition may transmit audio to the browser provider.
+
+Read [the handoff](docs/project.md) and [test priorities](docs/ROADMAP.md). Use `python3 -m http.server 8000` to serve the repository locally. No build step is required. Run `node --test tests/*.test.mjs` and `python3 scripts/import-cafe.py --check` before release.
+
+**Design history** · [Cartagena pilot](docs/NEXT.md) · [Sources and reuse checks](docs/REUSE.md) · [Fiches de langue](docs/WORD-BUILDING.md)
 
 **v1.4** · [Lexique](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/#lexique) includes French and Spanish lookup and optional selection quizzes. See [using Ruleta alongside Speak](docs/SPEAK.md).
 

@@ -1,3 +1,4 @@
+import {voiceChoices} from './voice-input.js';
 import { startSprintMusic, stopSprintMusic, sfx } from './audio.js';
 import { makeQuiz } from './quiz.js';
 import { names } from './directions.js';
@@ -32,10 +33,24 @@ export function openSprint(group) {
   const progress = add(modal, 'progress', '');
   progress.max = progress.value = seconds;
   progress.setAttribute('aria-label', 'Secondes restantes');
+  const band=add(modal,'div','','sprint-band');
+  const caption=add(band,'span','');
+  const players=['Conga','Basse','Maracas','Bongó'].map(name=>{
+    const player=add(band,'i','');
+    player.title=name;
+    player.setAttribute('aria-hidden','true');
+    return player;
+  });
+  function conduct(score) {
+    band.hidden=false;
+    caption.textContent=['Ton groupe','+ Conga','+ Basse','+ Maracas','+ Bongó','¡Fiesta!'][score];
+    players.forEach((player,i)=>player.classList.toggle('on',score>i));
+  }
+  band.hidden=true;
   const body = add(modal, 'div', '', 'quiz-body');
   const resume = add(modal, 'button', 'Reprendre', 'sprint-resume');
   resume.hidden = true;
-  let quiz, deadline, ticker, left = seconds;
+  let listen, clearVoice, quiz, deadline, ticker, left = seconds;
 
   function remaining() {
     return deadline == null ? left : Math.max(0, (deadline - performance.now()) / 1000);
@@ -70,13 +85,15 @@ export function openSprint(group) {
   pause.onclick = () => {
     if (deadline == null) return;
     stop();
-    body.hidden = true;
+    clearVoice?.();
+    band.hidden=body.hidden=true;
     resume.hidden = false;
     resume.focus();
   };
   resume.onclick = () => {
     resume.hidden = true;
-    body.hidden = false;
+    band.hidden=body.hidden=false;
+    listen();
     beginTimer();
     body.querySelector('h2').focus();
   };
@@ -85,6 +102,7 @@ export function openSprint(group) {
   }
   document.addEventListener('visibilitychange', onVisibility);
   modal.onclose = () => {
+    clearVoice?.();
     stop();
     document.removeEventListener('visibilitychange', onVisibility);
     modal.remove();
@@ -100,6 +118,7 @@ export function openSprint(group) {
   }
   function begin() {
     quiz = makeQuiz(group.items);
+    conduct(0);
     left = seconds;
     next();
   }
@@ -124,6 +143,8 @@ export function openSprint(group) {
       choice.onclick = () => {
         const right = question.answer(answer);
         if (right === undefined) return;
+        clearVoice?.();
+        conduct(quiz.summary().score);
         stop();
         if (number <= 5) update();
         if (right) {
@@ -148,6 +169,8 @@ export function openSprint(group) {
         go.focus();
       };
     }
+    listen=()=>{clearVoice=voiceChoices(body,list.children,group.to || 'es')};
+    listen();
     progress.hidden = number > 5;
     if (number <= 5) beginTimer();
     else counter.textContent = 'Sans chrono';
@@ -155,7 +178,7 @@ export function openSprint(group) {
   document.body.append(modal);
   modal.showModal();
   heading('Révision express', '5 questions en 30 secondes');
-  if (!mute.hidden) add(body, 'p', 'Chaque bonne réponse enrichit le rythme.');
+  if (!mute.hidden) add(body, 'p', 'Tes bonnes réponses font entrer les musiciens un à un. Le rythme baisse pendant l’écoute au micro.');
   add(body, 'p', 'Le chrono s’arrête pendant les corrections. À zéro, continue à ton rythme, sans pénalité.');
   add(body, 'button', 'Démarrer', 'quiz-next').onclick = begin;
 }

@@ -42,3 +42,7 @@
 #v-done .sky-bar{display:none}
 #v-done #world{height:clamp(221px,33vh,335px)}
 #world[data-gate=true]::before{filter:hue-rotate(45deg)}
+#v-home #world {height:clamp(268px,36svh,366px)}
+#v-done #world[data-gate=true] {background:linear-gradient(#6942ab,#ff7c84 29%,#ffcf82 44%,#20afcc 44%)}
+#v-done #world[data-gate=true]::after {background:linear-gradient(#57ced2,#5554bd)}
+#done-world{width:100%}

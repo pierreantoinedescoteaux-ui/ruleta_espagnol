@@ -74,6 +74,7 @@ test('speech and the microphone immediately silence effects and the session bed'
   assert.equal(audio.startSessionMusic(), false);
   audio.configureAudio({sessionMusic: true, musicVolume: 50});
   audio.startSessionMusic();
+  await new Promise(resolve => setImmediate(resolve));
   audio.sfx.good();
   assert.equal(buses[0].gain.value, 0.2);
   audio.speak('¡Vamos!');
@@ -115,6 +116,7 @@ test('sprint layers use real samples, without starting multiple clocks', async t
   hits.length = 0;
   audio.sfx.gate();
   assert.ok(hits.includes('bongo.wav') && hits.includes('conga.wav'));
+  assert.ok(hits.includes('nylon67.wav') && !hits.includes('pluck'));
   audio.setSound(false);
   hits.length = 0;
   audio.sfx.fanfare();

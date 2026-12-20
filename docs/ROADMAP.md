@@ -1,3 +1,13 @@
+# Aventura · 1.7 candidate
+
+The current checkpoint is on `feature/aventura`. [Shared decisions and verification](project.md) take precedence over the historical briefs below. The two independent routes, adaptive sprint, instrument recordings and conditional drills are available for testing.
+
+## Next playtest
+
+1. Try a lesson, a free irregular round and a plaza conversation. Compare which produces a phrase the learner can recall tomorrow.
+2. Test automatic listening and musical balance on a phone. Keep the world and exercise tracks independently switchable. Source expressive Colombian cheers with explicit redistribution permission.
+3. Use missed items and learner feedback to prioritize the next context. Review French translations and natural Colombian usage before importing more topics. Add new landmarks and stage variations after feedback on this version.
+
 # Plaza · 1.6 candidate
 
 Test the four locations before extending the world. See [context reuse and practice experiments](CONTEXT-SOURCES.md) and [shared notes](project.md).

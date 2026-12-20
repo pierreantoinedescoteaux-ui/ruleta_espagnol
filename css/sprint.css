@@ -15,3 +15,12 @@
 .sprint progress::-webkit-progress-bar { background: #f9edda }
 .sprint progress::-webkit-progress-value { background: #d53d60 }
 .sprint .sprint-resume { display: block; width: calc(100% - 40px); margin: 30px auto; background: #ffce12; color: var(--navy) }
+.sprint-band{display:flex;justify-content:center;align-items:center;gap:3px;background:linear-gradient(135deg,#fff2ce,#a6efe4);padding:3px 8px}
+.sprint-band span{font:800 17px/1.1 'Baloo 2',sans-serif;margin-right:6px;color:#192d75}
+.sprint-band i{flex:0 0 min(13vw,55px);aspect-ratio:1;background:url('../assets/band.png') no-repeat 0 0 /400% 800%;opacity:.25;filter:grayscale(1)}
+.sprint-band i:nth-child(3){background-position-x:33.333%}
+.sprint-band i:nth-child(4){background-position-x:66.666%}
+.sprint-band i:nth-child(5){background-position-x:100%}
+.sprint-band i.on{filter:none;opacity:1}
+@keyframes tocar{to{background-position-y:114.285714%}}
+@media(prefers-reduced-motion:no-preference){.sprint-band i.on{animation:tocar .65s steps(8) infinite}}

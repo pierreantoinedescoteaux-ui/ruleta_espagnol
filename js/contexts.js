@@ -9,7 +9,7 @@ import { groups } from './lexicon-data.js';
 
 import { openQuiz } from './quiz.js';
 import { starButton } from './stars.js';
-import { speak, hasVoice } from './audio.js';
+import { speak, hasVoice, sfx } from './audio.js';
 import { load } from './store.js';
 
 const topic = title => vocabGroups.find(group => group.title === title);
@@ -60,11 +60,12 @@ const times = [
 const subjects = ['yo', 'tú', 'él / ella / usted', 'nosotros', 'ellos / ellas / ustedes'];
 
 export function renderContexts(root, slug) {
+  root.dataset.place = slugs.includes(slug) ? slug : slugs[0];
   root.innerHTML = `<div class="contexts">
     <header><a href="#plaza">← La plaza</a><small>Colombie · Pratique libre</small><h1>Situations</h1></header>
     <div class="context-place" role="group" aria-label="Situation"></div>
     <article>
-      <h2></h2><span class="context-inf" lang="es"></span>
+      <h2></h2><button class="find-words">Les mots ↓</button><span class="context-inf" lang="es"></span>
       <div class="context-time" role="group" aria-label="Temps"></div>
       <div aria-live="polite">
         <p class="context-es" lang="es"><mark></mark> <span></span></p>
@@ -96,6 +97,13 @@ export function renderContexts(root, slug) {
   let current = places[0];
   let time = 0;
   const listen = get('.context-listen');
+  get('.find-words').onclick=()=>{
+    if(!drillForm.hidden) showTime(time);
+    const target=get('.context-extra');
+    target.tabIndex=-1;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start'});
+  };
   const speed = get('.context-audio select');
   speed.value = load().settings.rate || 'normal';
   listen.onclick = () => speak(get('.context-es').textContent.trim(), speed.value);
@@ -177,17 +185,17 @@ export function renderContexts(root, slug) {
     function verify(text, spoken = false) {
       if (field.disabled || drillForm.hidden) return false;
       const grade = checkPhrase(text, row, full);
-      const right = grade !== 'miss';
+      const right = grade === 'exact';
       field.value = text;
-      if (spoken && !right) {
+      if (spoken && grade==='miss') {
         result.textContent = '';
         return false;
       }
       field.disabled = true;
       drillForm.hidden = true;
       clearVoice();
-      result.textContent = !right ? (text ? 'Ta réponse « ' + text + ' » diffère du modèle.' : 'Répète le modèle à voix haute.') :
-        grade === 'accent' ? 'Bonne réponse ! Regarde les accents dans le modèle.' : '¡Eso! Bien joué !';
+      result.textContent = grade === 'accent' ? 'Presque ! Regarde l’accent dans le modèle. Il peut changer le temps du verbe.' : !right ? (text ? 'Ta réponse « ' + text + ' » diffère du modèle.' : 'Répète le modèle à voix haute.') :
+        '¡Eso! Bien joué !';
       result.classList.toggle('right', right);
       get('mark').textContent = row.es;
       grammar(row);
@@ -197,7 +205,8 @@ export function renderContexts(root, slug) {
       drill.focus({preventScroll:true});
       get('.context-es').scrollIntoView({block:'nearest'});
       if (right) window.dispatchEvent(new CustomEvent('answer-feedback', {detail:{right:true}}));
-      return right;
+      if(right)sfx.ok();
+      return grade !== 'miss';
     }
     drillForm.onsubmit = e => { e.preventDefault(); verify(field.value); };
     skip.onclick = () => verify('');

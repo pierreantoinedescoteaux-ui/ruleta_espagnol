@@ -1,4 +1,5 @@
 import { voiceChoices } from './voice-input.js';
+import { sfx } from './audio.js';
 import { names } from './directions.js';
 import { starButton } from './stars.js';
 
@@ -117,6 +118,7 @@ export function openQuiz(group) {
         const right = question.answer(es);
         if (right === undefined) return;
         clearVoice();
+        if (right) sfx.ok(); else sfx.miss();
         if (right) window.dispatchEvent(new CustomEvent('answer-feedback', { detail: { right: true } }));
         for (const choice of list.children) {
           choice.disabled = true;

@@ -12,7 +12,11 @@
 
 FFmpeg converted each selected recording to 24 kHz mono. The samples were peak-normalized, trimmed, faded over the last 420 frames and stored as 16-bit PCM WAV.
 
-The original eight-bar arrangement in js/audio.js uses a 3–2 son clave, syncopated bass and synthesized plucked notes at 104 BPM. Playback starts on request. Music and effects have separate gain paths. Hiding the app silences both. Verify balance on phone speakers and headphones before expanding the arrangement.
+The original eight-bar arrangement in js/audio.js uses a 3–2 son clave, syncopated bass and sampled guitar at 104 BPM. Playback starts on request. Music and effects have separate gain paths. Hiding the app silences both. Verify balance on phone speakers and headphones before expanding the arrangement.
+
+## Nylon-string guitar
+
+Version 1.7 uses [FreePats Spanish classical guitar](https://freepats.zenvoid.org/Guitar/acoustic-guitar.html), [2019-06-18 SFZ + FLAC bank](https://freepats.zenvoid.org/Guitar/SpanishClassicalGuitar/SpanishClassicalGuitar-SFZ+FLAC-20190618.7z). Roberto recorded the guitar in 2008 for FreePats and released the bank under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), confirmed in the archive readme. The 11 local WAV files use the original SFZ MIDI key numbers 36, 40, 45, 48, 53, 60, 64, 67, 72, 76 and 79. They are peak-normalized, trimmed to at most 1.4 seconds with a short tail fade and converted to 24 kHz mono 16-bit PCM. The nearest string is transposed for in-between notes. Each phrase, celebration and chord is sequenced locally. No vocals or commercial music recordings are bundled.
 
 ## Musique adaptative
 

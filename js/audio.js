@@ -6,6 +6,7 @@ const hidden = () => typeof document !== 'undefined' && document.hidden;
 const voicing = () => browser.speechSynthesis?.speaking || browser.speechSynthesis?.pending;
 const muted = () => hidden() || mic || voicing();
 const samples = new Map();
+const notes = [36,40,45,48,53,60,64,67,72,76,79];
 
 function clearEffects() {
   effects?.disconnect();
@@ -39,7 +40,7 @@ export function unlock() {
   try {
     if (!ctx) {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
-      for (const name of ['conga', 'bongo', 'clave', 'muted', 'maracas']) {
+      for (const name of ['conga', 'bongo', 'clave', 'muted', 'maracas', ...notes.map(n => 'nylon'+n)]) {
         fetch(new URL('../assets/sounds/' + name + '.wav', import.meta.url))
           .then(response => response.arrayBuffer())
           .then(bytes => ctx.decodeAudioData(bytes))
@@ -51,29 +52,25 @@ export function unlock() {
   } catch { /* Speech and the lesson work without Web Audio. */ }
 }
 
-// Named notes trigger recordings. MIDI pitches play a rounded two-part pluck.
+// MIDI pitches use the closest recorded string. Percussion keeps its native pitch.
 function play(output, time, note, volume, length = 0.42, speed = 1) {
-  if (typeof note === 'string') {
-    if (!samples.has(note)) return;
-    const source = ctx.createBufferSource(), gain = ctx.createGain();
-    source.buffer = samples.get(note);
-    source.playbackRate.value = speed;
-    gain.gain.value = volume;
-    source.connect(gain).connect(output);
-    source.start(time);
-    return;
-  }
-  for (const harmonic of [1, 2]) {
-    const osc = ctx.createOscillator(), gain = ctx.createGain();
-    osc.frequency.value = 440 * 2 ** ((note - 69) / 12) * harmonic;
-    const end = time + length / harmonic;
-    gain.gain.setValueAtTime(0, time);
-    gain.gain.linearRampToValueAtTime(volume / harmonic ** 2, time + 0.009);
-    gain.gain.exponentialRampToValueAtTime(0.0001, end);
-    osc.connect(gain).connect(output);
-    osc.start(time);
-    osc.stop(end + 0.01);
-  }
+  const pitched = typeof note === 'number';
+  const base = pitched && notes.reduce((a,b) => Math.abs(note-a) <= Math.abs(note-b) ? a : b);
+  const buffer = samples.get(pitched ? 'nylon'+base : note);
+  if (!buffer) return;
+  const source = ctx.createBufferSource(), gain = ctx.createGain();
+  source.buffer = buffer;
+  source.playbackRate.value = pitched ? 2 ** ((note - base) / 12) : speed;
+  if (pitched) {
+    const level = volume * 1.55;
+    gain.gain.setValueAtTime(level,time);
+    gain.gain.setValueAtTime(level,time + length * .55);
+    gain.gain.exponentialRampToValueAtTime(.0001,time + length);
+
+  } else gain.gain.value = volume;
+  source.connect(gain).connect(output);
+  source.start(time);
+  if(pitched) source.stop(time + length + .01);
 }
 
 function cue(...notes) {

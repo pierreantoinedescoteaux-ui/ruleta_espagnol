@@ -6,7 +6,7 @@ import { setupStars } from './stars.js';
 import { openCafe } from './cafe.js';
 import { renderLexicon } from './lexicon.js';
 import { units, courseSession } from './course.js';
-import { renderMap, openGate } from './map.js';
+import { renderMap, openGate, cities as stops } from './map.js';
 import { setupMic } from './mic.js';
 import { matchesSpeech } from './spoken.js';
 import { chapters } from './chapters.js';
@@ -68,6 +68,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
     document.body.classList.toggle('playing', v === 'play' || v === 'done');
     if (v === 'home') renderHome();
+    if (v === 'town') { cafeStatus(); $('st-xp').textContent = st.xp; }
     if (v === 'contexts') renderContexts($('v-contexts'), location.hash.split('/')[1]);
     if (v === 'errors') renderErrors();
     if (v === 'settings') renderSettings();
@@ -79,7 +80,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   }
   function route() {
     stopVoice();
-    document.querySelector('dialog.lex-quiz[open]')?.close();
+    document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+    window.speechSynthesis?.cancel();
     if (location.hash.split('/')[0] === '#situations') return show('contexts');
     const v = VIEWS[location.hash.slice(1)] || 'home';
     if ((v === 'play' && !game) || (v === 'done' && !finished)) { location.replace('#accueil'); return show('home'); }
@@ -91,7 +93,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   const currentStop = () => chapters.findLastIndex((_, i) => isUnlocked(st, i));
   $('route-open').onclick = () => { location.hash = '#carte'; };
   $('stories').onclick = () => openJourney(st, startTrip);
-  const cities = ['Cartagena', 'Medellín', 'Salento', 'Cali', 'Bogotá', 'Leticia'];
+  const cities = stops.map(([name]) => name);
   function renderJourney() {
     const n = Math.min(st.course, units.length * 4 - 1);
     const i = Math.floor(n / 4), j = n % 4;
@@ -163,14 +165,14 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     quiet();
     startSessionMusic(0);
     finished = false;
-    const session = drill ? practiceDeck(drill.tense, drill.irregular) : course ? courseSession(course.i, course.j) : trip ? tripSession(chapters[trip.i], trip.j) : store.makeSession(st, { review });
+    const session = drill ? practiceDeck(drill.tense, drill.irregular, drill.target) : course ? courseSession(course.i, course.j) : trip ? tripSession(chapters[trip.i], trip.j) : store.makeSession(st, { review });
     const len = course || trip || drill ? session.len : review ? Math.min(st.settings.spins, store.weakItems(st).length) : st.settings.spins;
     game = { session, len, trip, course, drill, mode: st.settings.mode, n: 0, combo: 0, best: 0, xp: 0, res: [] };
     document.body.dataset.stop = trip?.i ?? currentStop();
     $('mission').hidden = !trip && !course && !drill;
     if (drill) {
       $('mission-name').textContent = focus[drill.tense][0] + (drill.irregular ? ' · Irréguliers' : '');
-      $('mission-tip').textContent = focus[drill.tense][1];
+      $('mission-tip').textContent = drill.irregular ? 'Vérifie le radical et la terminaison. Chaque tour travaille une forme irrégulière.' : focus[drill.tense][1];
     }
     if (course) {
       const unit = units[course.i];
@@ -325,7 +327,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const want = lower(cur.form);
     if (!t) return { ok: false, typed: '' };
     if (t === want) return { ok: true, acc: true };
-    if (norm(t) === norm(want)) return { ok: true, acc: false, typed: t };
+    if (norm(t) === norm(want)) return { ok: !(game.course || game.drill), acc: false, typed: t };
     return { ok: false, typed: t };
   }
 
@@ -339,6 +341,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       cur.cheered = true;
     }
     document.querySelector('.grades').hidden = autoGrade;
+    document.querySelector('.gq').hidden = autoGrade;
     $('continue').hidden = !autoGrade;
     if (autoGrade) $('continue').onclick = () => gradeIt(result.ok ? (cur.hinted ? 2 : 3) : 0);
     $('ask').hidden = true;
@@ -364,6 +367,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       if (result.spoken) { v.className = 'verdict ok'; v.textContent = `¡Bien! J’ai entendu « ${result.spoken} ».`; }
       else if (result.ok && result.acc) { v.className = 'verdict ok'; v.textContent = '¡Perfecto! Exactement ça.'; }
       else if (result.ok) { v.className = 'verdict acc'; v.textContent = `Bonne forme ! Juste l’accent : ${cur.form} (tu as écrit ${result.typed}).`; }
+      else if (result.acc === false) { v.className = 'verdict acc'; v.textContent = `Attention à l’accent. On attend « ${cur.form} ». Tu as écrit « ${result.typed} ».`; }
       else if (result.wrongSubject) { v.className = 'verdict bad'; v.textContent = `Tu as écrit « ${result.typed} ». Le sujet demandé est « ${subj} ».`; }
       else { v.className = 'verdict bad'; v.textContent = result.typed ? `Pas tout à fait : tu as écrit « ${result.typed} ».` : 'Pas de souci, regarde bien la forme.'; }
       const sug = result.ok ? (cur.hinted ? 2 : 3) : 0;
@@ -387,6 +391,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
 
   function gradeIt(g) {
     if (busy || !game || $('reveal').hidden) return;
+    window.speechSynthesis?.cancel();
     const before = mult();
     store.grade(st, cur.key, g);
     game.session.requeue(cur.key, g);
@@ -476,6 +481,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const gate = good >= 4 && (game.course?.j === 3 || game.trip?.j === 2);
     const place = game.course?.i ?? game.trip?.i ?? 0;
     world.dataset.city = place;
+    world.dataset.points = good;
     world.dataset.gate = String(gate);
     $('done-title').textContent = gate ? '¡Lo lograste!' : acc >= 90 ? '¡Qué nota!' : acc >= 70 ? '¡Bien hecho!' : acc >= 40 ? '¡Vamos bien!' : '¡Ánimo!';
     $('done-gloss').textContent = gate ? 'Défi réussi · ' + (game.course ? cities[place] : chapters[place].name)
