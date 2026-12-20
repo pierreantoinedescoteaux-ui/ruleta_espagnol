@@ -1,44 +1,81 @@
+import { places } from './catalog.js';
 import { VERBS } from './verbs.js';
 import { conjugate } from './conjugate.js';
 
-// A complement belongs to a meaning of the verb. Keep translations and articles together.
-const patterns = [
-  ['tomar', ['prends','prends','prenons'], 'pris', 'prendre', [
-    ['un tinto','un café noir'], ['un café con leche','un café au lait'], ['un jugo de mango','un jus de mangue'], ['un vaso de agua','un verre d’eau']]],
-  ['llegar', ['arrive','arrives','arrivons'], 'arrivé', 'arriver', [
-    ['a la terminal','à la gare routière'], ['al paradero','à l’arrêt de bus'], ['al centro','au centre-ville'], ['al aeropuerto','à l’aéroport']]],
-  ['bailar', ['danse','danses','dansons'], 'dansé', 'danser', [
-    ['salsa','la salsa'], ['bachata','la bachata'], ['al son de la orquesta','au son de l’orchestre'], ['en la pista','sur la piste']]],
-  ['entrenar', ['m’entraîne','t’entraînes','nous entraînons'], 'entraîné', 's’entraîner', [
-    ['en el gimnasio','à la salle de sport'], ['con pesas','avec des poids'], ['por la mañana','le matin'], ['en el parque','au parc']]],
+// Keep each venue’s French morphology next to its bilingual complements.
+// The Spanish infinitive lives on the venue in the shared catalog.
+const patterns = {
+  cafe: {
+    infinitive: 'prendre', present: { Yo: 'prends', Tú: 'prends', Nosotros: 'prenons' },
+    auxiliary: 'avoir', participle: 'pris', futureStem: 'prendr',
+    objects: [
+      ['un tinto', 'un café noir'], ['un café con leche', 'un café au lait'],
+      ['un jugo de mango', 'un jus de mangue'], ['un vaso de agua', 'un verre d’eau'],
+    ],
+  },
+  bus: {
+    infinitive: 'arriver', present: { Yo: 'arrive', Tú: 'arrives', Nosotros: 'arrivons' },
+    auxiliary: 'être', participle: 'arrivé', futureStem: 'arriver',
+    objects: [
+      ['a la terminal', 'à la gare routière'], ['al paradero', 'à l’arrêt de bus'],
+      ['al centro', 'au centre-ville'], ['al aeropuerto', 'à l’aéroport'],
+    ],
+  },
+  salsa: {
+    infinitive: 'danser', present: { Yo: 'danse', Tú: 'danses', Nosotros: 'dansons' },
+    auxiliary: 'avoir', participle: 'dansé', futureStem: 'danser',
+    objects: [
+      ['salsa', 'la salsa'], ['bachata', 'la bachata'],
+      ['al son de la orquesta', 'au son de l’orchestre'], ['en la pista', 'sur la piste'],
+    ],
+  },
+  gym: {
+    infinitive: 'entraîner', present: { Yo: 'entraîne', Tú: 'entraînes', Nosotros: 'entraînons' },
+    auxiliary: 'être', participle: 'entraîné', futureStem: 'entraîner', reflexive: true,
+    objects: [
+      ['en el gimnasio', 'à la salle de sport'], ['con pesas', 'avec des poids'],
+      ['por la mañana', 'le matin'], ['en el parque', 'au parc'],
+    ],
+  },
+};
+
+const subjects = [
+  { es: 'Yo', person: 0, fr: 'Je', reflexive: 'me', avoir: 'ai', être: 'suis', irA: 'vais', fut: 'ai', cond: 'ais' },
+  { es: 'Tú', person: 1, fr: 'Tu', reflexive: 'te', avoir: 'as', être: 'es', irA: 'vas', fut: 'as', cond: 'ais' },
+  { es: 'Nosotros', person: 3, fr: 'Nous', reflexive: 'nous', avoir: 'avons', être: 'sommes', irA: 'allons', fut: 'ons', cond: 'ions', plural: true },
 ];
-const pronouns = ['Yo','Tú','Nosotros'];
-// Only these four regular conditional stems are taught in Situations.
+
 export function formsFor(inf, tense) {
   return conjugate(VERBS.find(v => v.inf === inf) || {inf}, tense);
 }
 
-// The simple future and conditional share a stem, including prendre → prendr-.
-const futureStems = ['prendr', 'arriver', 'danser', 'entraîner'];
-const endings = { fut: ['ai','as','ons'], cond: ['ais','ais','ions'] };
+function french(pattern, subject, tense) {
+  const reflexive = pattern.reflexive ? subject.reflexive + ' ' : '';
+  let verb;
+  if (tense === 'pres') verb = reflexive + pattern.present[subject.es];
+  else if (tense === 'pret') {
+    const plural = pattern.auxiliary === 'être' && subject.plural ? 's' : '';
+    verb = reflexive + subject[pattern.auxiliary] + ' ' + pattern.participle + plural;
+  } else if (tense === 'irA') verb = subject.irA + ' ' + reflexive + pattern.infinitive;
+  else if (tense === 'fut' || tense === 'cond') verb = reflexive + pattern.futureStem + subject[tense];
+  else throw new RangeError('Temps indisponible');
+  return (subject.fr + ' ' + verb).replace(/\b(Je|me|te) (?=[aeiouéê])/g, (_, word) => word[0] + '’');
+}
 
 export function phrases(place, tense) {
-  const [inf,present,pp,frInf,objects]=patterns[place];
-  const forms=formsFor(inf,tense);
-  const reflexive=place===3, motion=place===1;
-  const subject=reflexive ? ['Je m’','Tu t’','Nous nous '] :
-    [motion ? 'J’' : 'Je ','Tu ','Nous '];
-  const past=reflexive ? ['Je me suis','Tu t’es','Nous nous sommes'] :
-    motion ? ['Je suis','Tu es','Nous sommes'] : ['J’ai','Tu as','Nous avons'];
-  return objects.flatMap(([es,fr])=>[0,1,3].map((person,i)=>{
-    const form=forms[person];
-    const future=reflexive ? ['m’entraîner','t’entraîner','nous entraîner'][i] : frInf;
-    const start = tense==='pres' ? (motion && !i ? 'J’' : ['Je ','Tu ','Nous '][i])+present[i] :
-      tense==='pret' ? past[i]+' '+pp+((motion||reflexive) && i===2?'s':'') :
-      endings[tense] ? subject[i]+futureStems[place]+endings[tense][i] :
-      ['Je vais','Tu vas','Nous allons'][i]+' '+future;
-    return {es:pronouns[i]+' '+form+' '+es+'.', fr:start+' '+fr+'.', form, inf, person,
-      cue:pronouns[i]+' ___ '+es+'.'};
+  const venue = typeof place === 'number' ? places[place] : places.find(p => p.slug === place);
+  if (!venue || !Object.hasOwn(patterns, venue.slug)) throw new RangeError('Phrases indisponibles pour ce lieu');
+  const { verb: inf } = venue;
+  const pattern = patterns[venue.slug];
+  const forms = formsFor(inf, tense);
+  return pattern.objects.flatMap(([es, fr]) => subjects.map(subject => {
+    const { person } = subject;
+    const form = forms[person];
+    return {
+      es: subject.es + ' ' + form + ' ' + es + '.',
+      fr: french(pattern, subject, tense) + ' ' + fr + '.',
+      form, inf, person, cue: subject.es + ' ___ ' + es + '.',
+    };
   }));
 }
 

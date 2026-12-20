@@ -1,0 +1,70 @@
+"""Read-only handoff summary. Optionally run integration checks. Never commit or push."""
+import argparse
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tomllib
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def run(*command):
+    result = subprocess.run(command, cwd=ROOT, text=True, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT)
+    if result.returncode:
+        print(result.stdout, file=sys.stderr)
+        raise SystemExit(result.returncode)
+    return result.stdout.strip()
+
+
+def verify():
+    # Both tools should send specialists the same brief.
+    codex = {p.stem: p for p in (ROOT/'.codex/agents').glob('*.toml')}
+    claude = {p.stem: p for p in (ROOT/'.claude/agents').glob('*.md')}
+    if not codex or codex.keys() != claude.keys():
+        raise SystemExit(f'Check paired roles: {codex.keys() ^ claude.keys()}')
+    for name, path in codex.items():
+        spec = tomllib.loads(path.read_text())
+        text = claude[name].read_text()
+        instructions = text.split('---',2)[-1].strip()
+        if (spec['name'] != name or f'name: {name}\n' not in text or
+                spec['developer_instructions'] != instructions):
+            raise SystemExit(f'Agent instructions disagree for {name}')
+    print(f'{len(codex)} paired roles OK')
+    worker = (ROOT/'sw.js').read_text()
+    paths = set(re.findall(r"'((?:js|css|assets|vendor)/[^']+)'",worker))
+    files = {p.relative_to(ROOT).as_posix() for folder in ['js','css','assets','vendor']
+             for p in (ROOT/folder).rglob('*') if p.is_file() and not p.name.startswith('.')}
+    if files != paths:
+        raise SystemExit(f'Offline file mismatch: {sorted(files ^ paths)}')
+    version = re.search(r"VERSION = 'ruleta-v([^']+)'",worker)
+    if not version or version[1] not in (ROOT/'index.html').read_text():
+        raise SystemExit('Check release version in sw.js and Réglages')
+    print(f'{len(files)} offline files and version {version[1]} OK')
+    run('git','diff','--check','HEAD')
+    run(sys.executable,'scripts/import-cafe.py','--check')
+    print('Diff and café source OK')
+    tests = sorted(str(p.relative_to(ROOT)) for p in (ROOT/'tests').glob('*.test.mjs'))
+    if not tests:
+        raise SystemExit('No test files found')
+    run('node','--test',*tests)
+    print(f'{len(tests)} Node test files passed')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check',action='store_true',help='verify agents, offline files, data and tests')
+    parser.add_argument('--mobile',action='store_true',help='also run the local Playwright flows')
+    args = parser.parse_args()
+    print(run('git','status','--short','--branch'))
+    print(run('git','log','-2','--oneline'))
+    print((ROOT/'docs/RESUME.md').read_text().strip(), flush=True)
+    if args.check or args.mobile:
+        verify()
+    if args.mobile:
+        print(run(sys.executable,'-u','scripts/smoke.py'))
+
+
+if __name__ == '__main__':
+    main()

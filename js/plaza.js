@@ -185,8 +185,11 @@ export function mount(canvas) {
   scene.add(boat);
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let angle=.38,start,visible=false,frame,last=0;
-  const pins = [...document.querySelectorAll('#places a')];
-  const coords = [[0,5.9,-1.35],[-1.75,.3,4.12],[-3,4,-1],[3.18,4,-.88]].map(v=>new T.Vector3(...v));
+  const coords = {cafe:[0,5.9,-1.35], bus:[-1.75,.3,4.12], salsa:[-3,4,-1], gym:[3.18,4,-.88]};
+  const pins = [...document.querySelectorAll('#places a')].map(link => {
+    const slug = link.hash.split('/')[1];
+    return {link, at:new T.Vector3(...coords[slug])};
+  });
   function draw(time=0){
     const ratio=canvas.clientHeight/canvas.clientWidth || 1;
     const finale=world.parentElement.id==='done-world';
@@ -205,10 +208,10 @@ export function mount(canvas) {
     boat.rotation.set(0,.58,.08*Math.sin(time*3));
     dance.forEach(({move})=>move(time,party,finale ? Number(world.dataset.points) : 0));
     renderer.render(scene,camera);
-    if(town)coords.forEach((v,i)=>{
-      const point=v.clone().project(camera);
-      pins[i].style.left = Math.max(11,Math.min(89,50+50*point.x))+'%';
-      pins[i].style.top = Math.min(84,Math.max(25,50-50*point.y))+'%';
+    if(town)pins.forEach(({at,link})=>{
+      const point=at.clone().project(camera);
+      link.style.left = Math.max(11,Math.min(89,50+50*point.x))+'%';
+      link.style.top = Math.min(84,Math.max(25,50-50*point.y))+'%';
     });
   }
   function loop(t){

@@ -6,7 +6,7 @@ The learner should know what they are trying to do, be able to try it now, and b
 
 **Aventure** teaches a reusable grammatical operation. A regular round introduces one family in one tense. A later challenge can mix operations already practised. Start the unlocked round directly. A book opens the explanation. Future stops offer a preview.
 
-**La plaza** teaches a practical action. All locations are open from day one. Start with one question. In social venues, prioritize talking to people. The gym opens with asking about training, then proposing a run. Equipment stays available. Preserve the selected goal when the learner leaves and put the most recent goal on Accueil. Within a visit, keep each question and draft when the learner switches between Mots and Phrases or looks something up. Reload starts a fresh round for the saved goal.
+**La plaza** teaches a practical action. All locations are open from day one. Start with one question. In social venues, prioritize talking to people. The gym opens with asking about training, then proposing a run. Equipment stays available. Preserve the selected goal when the learner leaves and put the most recent goal on Accueil. Within a visit, keep each question and draft when the learner switches between Mots and Phrases or looks something up. The dialogue offers a lookup on every turn. Returning restores the question or feedback without automatic listening. Show translations for the ungraded branches so learners can choose what to talk about. Keep the scored choices in Spanish until feedback. Reload starts a fresh round for the saved goal.
 
 ## The repeatable unit
 
@@ -31,6 +31,6 @@ The [LibreLingo Spanish course](https://github.com/LibreLingo/LibreLingo-ES-from
 
 ## Adding a goal
 
-Use existing cards in `js/catalog.js`, grouped by headword under the correct place. Add the matching French intention, Spanish sentence with one blank and exact answer in `js/lesson.js`. Keep arrays aligned and append new goals so saved indices remain stable. For café changes, edit `data/cafe.csv` and run `python3 scripts/import-cafe.py`. Ensure at least one different card's example contains its exact target for replay. Review each potential blank for meaning, agreement, register and plausible alternatives. A mechanical match alone cannot establish those.
+Use existing cards in `js/catalog.js`, grouped by headword under the correct place. Each goal contains its title, five headwords, a task (French intention, Spanish sentence with one blank, exact answer) and optional search aliases. Append new goals so saved indices remain stable. Set the starting point with `defaultRound`. The replay logic in `js/lesson.js` reads the task from that same goal. For café changes, edit `data/cafe.csv` and run `python3 scripts/import-cafe.py`. Ensure at least one different card's example contains its exact target for replay. Review each potential blank for meaning, agreement, register and plausible alternatives. A mechanical match alone cannot establish those.
 
 Run `node --test tests/*.test.mjs`, `python3 scripts/import-cafe.py --check` and `python3 scripts/smoke.py`. Try the first round with no course history and again after passing the corresponding family. Verify that looking up the answer never silently changes a draft, starts recording or switches the exercise tense.

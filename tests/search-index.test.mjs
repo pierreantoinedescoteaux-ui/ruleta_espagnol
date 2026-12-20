@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { destinations, search } from '../js/search-index.js';
-import { places, topics, uniqueCards } from '../js/catalog.js';
+import { readFileSync } from 'node:fs';
+import { activities, places, topics, uniqueCards } from '../js/catalog.js';
 import { collections } from '../js/taxonomy.js';
 import { units } from '../js/course.js';
 import { VERBS } from '../js/verbs.js';
@@ -91,4 +92,25 @@ test('every generated vocabulary group and section has a search destination',()=
   assert.equal(search('dialogue gym')[0].mode,'talk');
   assert.equal(search('gym equipment')[0].round,0);
   assert.equal(search('yo hago')[0].person,0);
+});
+
+test('each place has a unique route, icon and direct shortcuts to every activity', () => {
+  const sprite = readFileSync(new URL('../assets/symbols.svg', import.meta.url),'utf8');
+  assert.equal(new Set(slugs).size, places.length);
+  assert.equal(new Set(activities.map(a=>a.id)).size, activities.length);
+  for (const {slug, icon, label} of places) {
+    assert.match(slug, /^[a-z0-9-]+$/);
+    assert.ok(sprite.includes('id="'+icon+'"'),slug);
+    for (const activity of activities) {
+      const query = activity.label + ' ' + label;
+      const [hit] = search(query);
+      assert.equal(hit.slug,slug,query);
+      assert.equal(hit.mode,activity.id,query);
+    }
+  }
+  for (const q of ['gym','jim','café','transports','salsa','phrases']) {
+    assert.ok(!search(q).some(h=>h.kind==='mode' && h.slug),q);
+  }
+  assert.equal(search('parler de course')[0].mode,'talk');
+  assert.equal(search('chrono danse')[0].slug,'salsa');
 });

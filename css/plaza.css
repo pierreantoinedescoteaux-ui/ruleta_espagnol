@@ -34,10 +34,10 @@
 #places a {pointer-events:auto;position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);background:#fff9eb;color:#172e69;font-weight:900;text-decoration:none;border:2px solid white;border-radius:20px;padding:5px 13px;box-shadow:0 3px 0 #132c752c,0 4px 13px #1526594d;font-size:15px}
 #places a::before{content:'';position:absolute;inset:-7px 0}
 #places a::after{content:'';position:absolute;top:100%;left:calc(50% - 7px);border-top:8px solid #fff9eb;border-inline:7px solid transparent}
-#places a:first-child{top:30%;background:#ffda46}
-#places a:nth-child(2){top:72%}
-#places a:nth-child(3){left:21%}
-#places a:nth-child(4){left:79%}
+#places a[href="#situations/cafe"]{top:30%;background:#ffda46}
+#places a[href="#situations/bus"]{top:72%}
+#places a[href="#situations/salsa"]{left:21%}
+#places a[href="#situations/gym"]{left:79%}
 #places a:active {background:#ffdb44}
 #v-done .sky-bar{display:none}
 #v-done #world{height:clamp(221px,33vh,335px)}

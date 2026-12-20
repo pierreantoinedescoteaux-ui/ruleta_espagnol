@@ -1,6 +1,6 @@
 dialog.dialogue { width:min(94vw,450px); max-height:91dvh; padding:0; border:0; border-radius:22px; color:#17284f; background:#fff7e5; overscroll-behavior:contain }
 .dialogue::backdrop { background:#07142fba }
-.dialogue header { display:flex; align-items:center; justify-content:space-between; background:#193fa0; color:white; padding:10px 18px; border-bottom:5px solid #ffbf32 }
+.dialogue header { position:sticky; top:0; z-index:1; gap:8px; display:flex; align-items:center; justify-content:space-between; background:#193fa0; color:white; padding:10px 18px; border-bottom:5px solid #ffbf32 }
 .dialogue section { padding:18px }
 .dialogue h2 { margin:0 0 12px; font-size:25px }
 .dialogue button { min-width:44px; min-height:44px; padding:8px 12px; background:#fff; border-radius:14px; border:none; font-weight:800; color:#163479 }
@@ -13,3 +13,5 @@ dialog.dialogue { width:min(94vw,450px); max-height:91dvh; padding:0; border:0; 
 .dialogue .next { background:#ffbf32; border-color:#ffbf32; color:#152850 }
 .dialogue .prompt { padding-top:12px; border-top:1px solid #dbcca7 }
 .dialogue .answer-line { color:#a40e4a; font-weight:800 }
+.dialogue header .dialogue-find { margin-left:auto; font-size:15px }
+.dialogue .reply small { display:block; margin-top:4px; font-size:15px; font-weight:500; color:#51586e }

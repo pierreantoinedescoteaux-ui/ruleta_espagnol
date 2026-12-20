@@ -1,5 +1,7 @@
 # Design
 
+> Historical brief. Follow [current learner decisions](LEARNER.md) and [roadmap](ROADMAP.md) when guidance differs.
+
 ## Vibe
 Travelling through Colombia: **coffee-region nature** (green hills, wax palms, coffee cherries) + **vibrant cultural
 colours** (flag yellow/blue/red, Caribbean turquoise, fuchsia) + **Cali salsa** energy. Playful, chunky, bright. Never cringe.

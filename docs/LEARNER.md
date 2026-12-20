@@ -1,0 +1,25 @@
+# Learner decisions
+
+These are current instructions from the learner. A newer explicit correction wins. Keep unresolved ideas and tester impressions separate. Update the relevant line when a preference changes and retain the reason when it affects implementation. Use [early interviews](CONTEXT.md) for background.
+
+## Practising
+
+- French is the teaching language. Target conversational Latin American Spanish, especially Colombia. Keep familiar English search terms and preserve English glosses when available. Speak already covers free-form conversation. Ruleta should close vocabulary and grammar gaps.
+- Start on a useful question. Keep the book and reusable swipeable conjugation table close. Show translations. Allow fast review of the explanation before a try when needed. Avoid interrupting a vocabulary round with a grammar lecture.
+- Provide clear independent paths. Gate the structured grammar path and let learners start any situation directly. Retain the roulette. Keep navigation searchable, with Back to the learner's prior work.
+- Teach a productive rule once per family and tense. Cover useful regular patterns early, then practise exceptions. Show French bridges, word building in both directions and their limits. Vary the examples while keeping one objective per short round.
+- Allow both recognition and production. Offer optional timed practice for familiar words and delayed recall for weak or saved items. Keep typing and tapping available alongside optional voice. An uncertain transcript should be correctable.
+- Prioritize talking **with people**. For example, ask someone about their routine and suggest running together. Preserve the practical equipment lesson as an option. Keep core and extra vocabulary accessible. See [the backlog](BACKLOG.md) for interests and future venues.
+
+## World and sound
+
+- Keep the home compact, playful and immersive. Favor rounded, stylized 3D, bold Colombian street colors, nature, surreal touches and restrained motion behind a legible lesson. Use the reference images for creative decisions. The learner ruled out dominant tropical green and photorealism.
+- The desired next world is an inland city street with visibly different venues. Reuse modular shapes, recolorable assets, cameras, characters and animations. Preserve the ability to add regions and customize characters. Wait for specific art direction before committing to large asset batches.
+- Prefer expressive, licensed local voices for translated cheers. Use salsa, bachata, merengue and adventure music selectively. Keep controls, a quiet lesson option, layered performers in appropriate modes and stronger celebrations at milestones.
+
+## Working together
+
+- One coordinator handles parallel work and reviews conflicts. Keep valuable existing work. Reuse scripts, well-licensed data, libraries and assets first. Save effort where the result is equivalent.
+- Scale the variety of content, exercises, places and scenes. Keep it useful for one learner with local progress. No need to build multi-user infrastructure.
+- Work autonomously through related changes and verification. Save rollback points. Ask only for meaningful product or creative decisions, required permission or a genuine blocker. Keep a test build stable while feedback comes in.
+- Simulated learner feedback can surface unanswered questions. It has no authority to reverse these decisions or define a new preference.

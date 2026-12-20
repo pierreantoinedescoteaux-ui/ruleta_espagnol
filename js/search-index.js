@@ -1,5 +1,4 @@
-import { topics, places, uniqueCards } from './catalog.js';
-import { slugs } from './lesson.js';
+import { topics, places, activities, uniqueCards } from './catalog.js';
 import { goals } from './route-plan.js';
 import { collections, metadata, sections, facets } from './taxonomy.js';
 import { units } from './course.js';
@@ -23,27 +22,23 @@ function add(hit, aliases = '', details = '', boost = 0, forms = []) {
     body: words(clean(hit.subtitle + ' ' + details)) });
 }
 
-const venueNames = [
-  'café|cafetería|coffee|coffee shop|boisson|prendre un café',
-  'bus|autobus|transport|gare routière|terminal|directions|prendre le bus',
-  'danse|danser|baile|dance|dancing|salsa|bachata',
-  'gym|jim|gimnasio|salle de sport|sport|musculation|workout|fitness|exercise',
-];
-const gymGoals = {
-  0: 'gym equipment|machines|matériel de sport',
-  1: 'workout routine|reps|séries',
-  2: 'gym conversation|gym conversations|conversation gym|conversation à la salle|parler à la salle|gym talk',
-  3: 'running|jogging|courir|course à pied|footing|correr|run',
-};
-places.forEach((place, i) => {
-  const slug = slugs[i];
-  add({kind:'venue', slug, title:place.label, subtitle:place.title}, venueNames[i], place.note, 15);
-  const talkNames = (venueNames[i] || slug).split('|').flatMap(name=>['dialogue '+name,'conversation '+name,'parler au '+name]);
-  if (slug==='gym') talkNames.push('parler de course','running conversation','dialogue sport','discuter au gym');
-  add({kind:'mode', mode:'talk',slug,title:'Dialogue · '+place.label, subtitle:'Discuter en espagnol'},talkNames.join('|'),'',6);
-  place.rounds.forEach(({title, items}, round) => {
-    add({kind:'venue', slug, round, title, subtitle:place.label + ' · Objectif ' + (goals(place).indexOf(round) + 1)},
-      slug === 'gym' ? gymGoals[round] : '', items.map(x => x.es + ' ' + x.fr).join(' '), 8);
+const modeTerms = new Map();
+for (const {id, label, aliases} of activities) {
+  modeTerms.set(id, words(clean(label + ' ' + aliases)));
+  add({kind:'mode', mode:id, title:label, subtitle:'Dernier lieu visité'}, aliases, '', 7);
+}
+places.forEach(place => {
+  const {slug, icon, aliases, label} = place;
+  add({kind:'venue', slug, icon, title:label, subtitle:place.title}, aliases, place.note, 15);
+  for (const activity of activities) {
+    const names = aliases.split('|').map(name => activity.label + ' ' + name);
+    if (activity.id === 'talk' && place.talkAliases) names.push(place.talkAliases);
+    add({kind:'mode', mode:activity.id, slug, icon, title:activity.label+' · '+label, subtitle:activity.hint},
+      names.join('|')+'|'+activity.aliases, '', 6);
+  }
+  place.rounds.forEach(({title, items, aliases}, round) => {
+    add({kind:'venue', slug, icon, round, title, subtitle:label + ' · Objectif ' + (goals(place).indexOf(round) + 1)},
+      aliases, items.map(x => x.es + ' ' + x.fr).join(' '), 8);
   });
 });
 
@@ -54,11 +49,6 @@ for (const [hash, title, aliases] of [
   ['#erreurs','Mes erreurs','erreurs|mistakes|errors|fautes'],
   ['#reglages','Réglages','paramètres|settings|son|musique|audio|micro|options'],
 ]) add({kind:'page', hash, title, subtitle:'Navigation'}, aliases, '', 13);
-for (const [mode, title, aliases] of [
-  ['talk','Conversation','dialogue|parler|talk|speaking'],
-  ['sprint','Sprint','chrono|speed|rapidité'],
-  ['phrases','Phrases','phrase|traduction|sentence|production'],
-]) add({kind:'mode', mode, title, subtitle:'Dernier lieu visité'}, aliases, '', 7);
 add({kind:'roulette', title:'Roulette libre', subtitle:'Conjugaison au hasard'}, 'roulette|ruleta|free play|jeu libre|exercices|practice|pratiquer', '', 10);
 
 for (const [section,[title,icon,aliases]] of sections) {
@@ -152,6 +142,12 @@ export function search(query) {
   const predicate = text.slice(text.indexOf(' ') + 1);
   const results = [];
   for (const {hit, names, keys, body, boost, forms} of index) {
+    // Keep plain venue searches focused even as more activities are added.
+    if (hit.kind === 'mode' && hit.slug) {
+      const modes = modeTerms.get(hit.mode);
+      if (terms.every(term => modes.includes(term))) continue;
+      if (!names.includes(text) && !terms.some(term => modes.includes(term))) continue;
+    }
     const match = terms.every(term => keys.includes(term));
     let score = names.includes(text) ? 100 : match ? 80 :
       terms.every(term => keys.some(k => k.startsWith(term))) ? 65 :

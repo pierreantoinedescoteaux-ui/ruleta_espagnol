@@ -1,5 +1,7 @@
 # Vision
 
+> Historical brief. Follow [current learner decisions](LEARNER.md) and [roadmap](ROADMAP.md) when guidance differs.
+
 ## Who it's for
 One learner: a native **French** speaker (fluent in English) heading to **Colombia and Latin America**. Did Duolingo
 for a while, is rusty, knows a decent amount of vocabulary. Weakest point: **conjugating in the past and future** and

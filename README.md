@@ -1,5 +1,9 @@
 # Ruleta · Spanish conjugation roulette
 
+**v1.10.1 candidate** · `feature/reprise` keeps your place when looking up words in a conversation. Try **Chercher → dialogue gym** or **phrases salsa**.
+
+**For Codex and Claude** · [Resume](docs/RESUME.md) · [Learner decisions](docs/LEARNER.md) · [Simulated learner checks](docs/PLAYTEST.md). Run `python3 scripts/checkpoint.py` for the branch and handoff, `--check` for integration checks or `--mobile` for the full pass. The helper uses Python 3.11+, Git and Node. Mobile tests also use Python Playwright and Chromium.
+
 **v1.10 candidate** · `feature/boussole` adds global search, two independent learning paths, illustrated vocabulary categories and social gym practice. [Current roadmap](docs/ROADMAP.md) · [Prioritized backlog](docs/BACKLOG.md) · [Adding searchable content](docs/ARCHITECTURE.md#search-and-navigation)
 
 **v1.9 candidate** · `feature/pratique` starts practice from Accueil, unlocked map stops or any plaza location. The book opens the reference. Swipe the verb table to change tense. See [lesson design and source notes](docs/LESSONS.md).

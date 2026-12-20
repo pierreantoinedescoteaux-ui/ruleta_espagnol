@@ -64,49 +64,83 @@ const salsa = topic('Une soirée salsa à Cali');
 // Resolve by Spanish headword so reordering a theme never changes a lesson.
 function rounds(group, sets) {
   const cards = new Map(group.items.map(item => [item.es, item]));
-  return sets.map(([title, ...words]) => ({ title, items: words.map(word => cards.get(word)) }));
+  return sets.map(([title, words, task, aliases = '']) => ({ title, task, aliases, items: words.map(word => cards.get(word)) }));
 }
+
+// Shared by the practice tabs and search, including place-specific shortcuts.
+export const activities = [
+  {id:'words', label:'Mots', aliases:'words|palabras', hint:'Réviser le vocabulaire'},
+  {id:'phrases', label:'Phrases', aliases:'phrase|traduction|sentence|production', hint:'Construire une phrase'},
+  {id:'talk', label:'Dialogue', aliases:'conversation|parler|talk|speaking', hint:'Discuter en espagnol'},
+  {id:'sprint', label:'Sprint', aliases:'chrono|speed|rapidité', hint:'Jouer contre la montre'},
+];
 
 export const places = [
   {
+    slug: 'cafe', icon: 'coffee',
+    aliases: 'café|cafetería|coffee|coffee shop|boisson|prendre un café',
     label: 'Au café', title: 'Un café à Cartagena', group: cafe,
     verb: 'tomar', verbFr: 'prendre une boisson',
     rounds: rounds(cafe, [
-      ['Commander un café', 'un tinto', 'con', 'sin', 'el azúcar', 'la leche'],
-      ['Choisir un jus frais', 'el jugo', 'el agua', 'la leche', 'el hielo', 'el vaso'],
-      ['Prendre un petit déjeuner', 'una arepa', 'el pan', 'la taza', 'un tinto', 'con'],
-      ['Régler l’addition', 'la cuenta', 'la tarjeta', 'el efectivo', 'la propina', 'sin'],
+      ['Commander un café', ['un tinto', 'con', 'sin', 'el azúcar', 'la leche'],
+        ['Un café noir sans sucre, s’il vous plaît.', 'Un tinto ___ azúcar, por favor.', 'sin']],
+      ['Choisir un jus frais', ['el jugo', 'el agua', 'la leche', 'el hielo', 'el vaso'],
+        ['Vous me passez les glaçons, s’il vous plaît ?', '¿Me pasa ___, por favor?', 'el hielo']],
+      ['Prendre un petit déjeuner', ['una arepa', 'el pan', 'la taza', 'un tinto', 'con'],
+        ['Une galette de maïs, s’il vous plaît.', '___, por favor.', 'una arepa']],
+      ['Régler l’addition', ['la cuenta', 'la tarjeta', 'el efectivo', 'la propina', 'sin'],
+        ['Vous m’apportez l’addition, s’il vous plaît ?', '¿Me trae ___, por favor?', 'la cuenta']],
     ]),
     note: 'En Colombie, un tinto est un café noir. Pour demander du lait, commande un café con leche.',
   },
   {
+    slug: 'bus', icon: 'bus',
+    aliases: 'bus|autobus|transport|gare routière|terminal|directions|prendre le bus',
     label: 'Transports', title: 'Trouver son chemin',
     group: bus, verb: 'llegar', verbFr: 'arriver à destination',
     rounds: rounds(bus, [
-      ['Trouver son bus', 'dónde', 'cómo', 'la terminal de transporte', 'el paradero', 'el bus'],
-      ['Acheter un billet', 'adónde', 'la taquilla', 'el pasaje', 'la tarifa', 'el asiento'],
-      ['Gérer une correspondance', 'el transbordo', 'el equipaje', 'el trancón', 'el bus', 'dónde'],
+      ['Trouver son bus', ['dónde', 'cómo', 'la terminal de transporte', 'el paradero', 'el bus'],
+        ['Où est l’arrêt de bus ?', '¿___ está el paradero?', 'dónde']],
+      ['Acheter un billet', ['adónde', 'la taquilla', 'el pasaje', 'la tarifa', 'el asiento'],
+        ['Je cherche le guichet.', 'Busco ___.', 'la taquilla']],
+      ['Gérer une correspondance', ['el transbordo', 'el equipaje', 'el trancón', 'el bus', 'dónde'],
+        ['Où dois-je changer de bus ?', '¿Dónde hago ___?', 'el transbordo']],
     ]),
     note: 'Pour demander le chemin, ajoute « cómo » devant le verbe. ¿Cómo llego a la terminal?',
   },
   {
+    slug: 'salsa', icon: 'music-notes',
+    aliases: 'danse|danser|baile|dance|dancing|salsa|bachata',
     label: 'Salsa', title: 'Une soirée à Cali', group: salsa,
     verb: 'bailar', verbFr: 'danser',
     rounds: rounds(salsa, [
-      ['Danser à deux', 'la pista de baile', 'la pareja de baile', 'el paso básico', 'la vuelta', 'el ritmo'],
-      ['Passer la soirée au club', 'la fila', 'el cover', 'la orquesta', 'la canción', 'el descanso'],
+      ['Danser à deux', ['la pista de baile', 'la pareja de baile', 'el paso básico', 'la vuelta', 'el ritmo'],
+        ['On va sur la piste de danse ?', '¿Vamos a ___?', 'la pista de baile']],
+      ['Passer la soirée au club', ['la fila', 'el cover', 'la orquesta', 'la canción', 'el descanso'],
+        ['Comment s’appelle la chanson ?', '¿Cómo se llama ___?', 'la canción']],
     ]),
     note: 'Pour inviter quelqu’un, passe de « je » à « nous ». ¿Bailamos? signifie « On danse ? ».',
   },
   {
-    label:'Gym', title:'À la salle de sport', verb: 'entrenar',
+    slug: 'gym', icon: 'barbell',
+    aliases: 'gym|jim|gimnasio|salle de sport|sport|musculation|workout|fitness|exercise',
+    talkAliases: 'parler de course|running conversation|dialogue sport|discuter au gym',
+    label: 'Gym', title:'À la salle de sport', verb: 'entrenar',
     note:'Pour partager une machine, demande « ¿Nos turnamos? » (On alterne ?).',
     group: gym, verbFr: 's’entraîner', defaultRound: 2,
     rounds: rounds(gym, [
-      ['Repérer le matériel', 'el gimnasio', 'la máquina', 'la caminadora', 'las pesas', 'la mancuerna'],
-      ['Organiser sa séance', 'entrenar', 'la serie', 'la repetición', 'el descanso', 'la toalla'],
-      ['Parler de sport', '¿Entrenas aquí?', '¿Qué entrenas hoy?', 'entreno piernas', 'tres veces por semana', '¿y tú?'],
-      ['Courir ensemble', '¿Salimos a correr?', '¿Te animas?', 'a paso suave', '¿A qué hora nos vemos?', 'en la entrada del parque'],
+      ['Repérer le matériel', ['el gimnasio', 'la máquina', 'la caminadora', 'las pesas', 'la mancuerna'],
+        ['Les poids sont libres ?', '¿Están libres ___?', 'las pesas'],
+        'gym equipment|machines|matériel de sport'],
+      ['Organiser sa séance', ['entrenar', 'la serie', 'la repetición', 'el descanso', 'la toalla'],
+        ['Où ai-je laissé la serviette ?', '¿Dónde dejé ___?', 'la toalla'],
+        'workout routine|reps|séries'],
+      ['Parler de sport', ['¿Entrenas aquí?', '¿Qué entrenas hoy?', 'entreno piernas', 'tres veces por semana', '¿y tú?'],
+        ['Je m’entraîne trois fois par semaine.', 'Entreno ___.', 'tres veces por semana'],
+        'gym conversation|gym conversations|conversation gym|conversation à la salle|parler à la salle|gym talk'],
+      ['Courir ensemble', ['¿Salimos a correr?', '¿Te animas?', 'a paso suave', '¿A qué hora nos vemos?', 'en la entrada del parque'],
+        ['On se retrouve à l’entrée du parc.', 'Nos vemos ___.', 'en la entrada del parque'],
+        'running|jogging|courir|course à pied|footing|correr|run'],
     ]),
   },
 ];

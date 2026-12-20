@@ -1,10 +1,11 @@
+import { places } from './catalog.js';
 import { voiceChoices, pauseVoice } from './voice-input.js';
 import { load } from './store.js';
 
 // Each choice carries the next line in both languages. At a goal turn all
 // replies are grammatical, but only one matches the learner's intention.
-const scenes = [
-  {
+const scenes = {
+  cafe: {
     title: 'Au café', name: 'Ana',
     greet: ['¿Qué te preparo?', 'Qu’est-ce que je te prépare ?'],
     paths: [
@@ -17,7 +18,7 @@ const scenes = [
       ['Sí, para llevar.', 'Oui, à emporter.'], ['No, me quedo aquí.', 'Non, je reste ici.']],
     tip: 'En Colombie, « un tinto » désigne un café noir. « Para llevar » est utile pour toute commande à emporter.',
   },
-  {
+  bus: {
     title: 'À la gare routière', name: 'Felipe',
     greet: ['¿Para dónde vas?', 'Tu vas où ?'],
     paths: [
@@ -30,7 +31,7 @@ const scenes = [
       ['Junto a la ventana.', 'Côté fenêtre.'], ['Al pasillo, gracias.', 'Côté couloir, merci.']],
     tip: '« El de las dos » reprend « el bus » sans répéter le nom. Pour un départ à une heure, dis « el de la una ».',
   },
-  {
+  salsa: {
     title: 'Soirée salsa', name: 'Dani',
     greet: ['¿Qué te provoca bailar?', 'Tu as envie de danser quoi ?'],
     paths: [
@@ -43,7 +44,7 @@ const scenes = [
       ['Tomemos algo.', 'Prenons un verre.'], ['Sigamos bailando.', 'Continuons à danser.']],
     tip: 'En Colombie, « ¿Qué te provoca? » sert à demander ce qui ferait plaisir à quelqu’un.',
   },
-  {
+  gym: {
     title: 'À la salle', name: 'Camila',
     greet: ['Hola, ¿qué entrenas hoy?', 'Salut, tu travailles quoi aujourd’hui ?'],
     paths: [
@@ -56,7 +57,7 @@ const scenes = [
       ['¡De una! ¿A qué hora nos vemos?', 'Carrément ! On se retrouve à quelle heure ?'], ['El sábado no puedo. ¿Salimos a correr el domingo?', 'Samedi, je ne peux pas. On va courir dimanche ?']],
     tip: '« ¿Te animas? » veut dire « Ça te dit ? ». En Colombie, « ¡De una! » est une façon familière d’accepter avec enthousiasme.',
   },
-];
+};
 
 const sideTrips = [
   ['Por cierto, ¿eres de aquí?', 'Au fait, tu es du coin ?',
@@ -70,8 +71,14 @@ const sideTrips = [
     ['No, el mío está en mi bolsillo.', 'Non, le mien est dans ma poche.', 'Voy a preguntar de quién es.', 'Je vais demander à qui il appartient.']],
 ];
 
-export function makeDialogue(index, variant = 0) {
-  const scene = scenes[index];
+function sceneFor(place) {
+  const slug = typeof place === 'number' ? places[place]?.slug : place;
+  if (!Object.hasOwn(scenes, slug)) throw new RangeError('Dialogue indisponible pour ce lieu');
+  return scenes[slug];
+}
+
+export function makeDialogue(place, variant = 0) {
+  const scene = sceneFor(place);
   const side = sideTrips[variant % sideTrips.length];
   const turns = [];
   let current;
@@ -102,7 +109,8 @@ export function makeDialogue(index, variant = 0) {
 }
 
 let nextVariant = Math.floor(Math.random() * 12);
-export async function openDialogue(index) {
+export async function openDialogue(place, lookup) {
+  sceneFor(place); // Validate before adding a modal or listeners.
   const { speak, hasVoice, sfx } = await import('./audio.js');
   const modal = document.createElement('dialog');
   modal.className = 'dialogue';
@@ -117,18 +125,38 @@ export async function openDialogue(index) {
   };
   const header = add(modal, 'header', '');
   const heading = add(header, 'strong', '');
+  if (lookup) add(header, 'button', 'Chercher', 'dialogue-find').onclick = search;
   const exit = add(header, 'button', '×');
   exit.setAttribute('aria-label', 'Quitter le dialogue');
   const close = () => modal.close();
   exit.onclick = close;
   window.addEventListener('hashchange', close);
   modal.onclose = () => {
+    if (modal.open) return;
     window.removeEventListener('hashchange', close);
     window.speechSynthesis?.cancel();
     modal.remove();
   };
   const body = add(modal, 'section', '');
   let game, clearVoice;
+  // The venue owns this one in-memory draft. Retain the exact turn, even
+  // between an answer and Continuer. Never replay speech or start recording.
+  function search() {
+    const top = modal.scrollTop;
+    clearVoice?.();
+    window.speechSynthesis?.cancel();
+    window.removeEventListener('hashchange', close);
+    modal.close();
+    modal.remove();
+    lookup(() => {
+      document.body.append(modal);
+      window.addEventListener('hashchange', close);
+      modal.showModal();
+      const answers = body.querySelectorAll('.reply[data-answer]');
+      if (answers.length) clearVoice = voiceChoices(body, answers, 'es', false);
+      modal.scrollTop = top;
+    });
+  }
   function phrase(es, fr) {
     add(body, 'p', es, 'line').lang = 'es';
     add(body, 'p', fr, 'meaning');
@@ -150,9 +178,11 @@ export async function openDialogue(index) {
     phrase(q.es, q.fr);
     if (autoplay) speak(q.es, rate);
     add(body, 'p', q.target ? 'Dis en espagnol « ' + q.target[1] + ' »' : 'À toi de choisir la suite.', 'goal');
-    q.answers.forEach(([es], i) => {
+    q.answers.forEach(([es, fr], i) => {
       const button = add(body, 'button', es, 'reply');
       button.lang = 'es';
+      button.dataset.answer = es;
+      if (!q.target) add(button, 'small', fr).lang = 'fr';
       button.onclick = () => {
         const { answer, correct, target } = game.reply(i);
         screen(!target ? 'Ta réponse' : correct ? '¡Eso! Bien vu !' : 'Tu as dit autre chose');
@@ -182,7 +212,7 @@ export async function openDialogue(index) {
     add(body, 'button', 'Terminer', 'reply').onclick = close;
   }
   function begin() {
-    game = makeDialogue(index, nextVariant++ % 12);
+    game = makeDialogue(place, nextVariant++ % 12);
     heading.textContent = game.title;
     modal.setAttribute('aria-label', game.title);
     play();

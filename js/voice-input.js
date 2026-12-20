@@ -29,7 +29,7 @@ export function choiceIndex(text, labels) {
 export function voiceChoices(container, buttons, lang = 'es', auto = true) {
   const options = [...buttons];
   return voiceInput(container, text => {
-    const index = choiceIndex(text, options.map(b => b.textContent));
+    const index = choiceIndex(text, options.map(b => b.dataset?.answer ?? b.textContent));
     const target = options[index];
     if (!target?.isConnected || target.disabled) return false;
     target.click();

@@ -58,7 +58,7 @@ def adventure(page, url):
     page.context.set_offline(True)
     page.reload()
     page.click('a[href="#plaza"]')
-    page.click('#places a:last-child')
+    page.click('#places a[href="#situations/gym"]')
     page.click('[data-mode=phrases]')
     page.select_option('.level-pick',index=1)
     page.fill('#variant','test')
@@ -196,6 +196,48 @@ def recall(page, url):
     assert page.evaluate('Object.values(JSON.parse(localStorage.getItem("ruleta.v1")).wordReview)[0].level') == 1
 
 
+def dialogue_lookup(page, url):
+    page.add_init_script("""window.calls=0;
+        localStorage.setItem('ruleta.v1', JSON.stringify({settings:{autoMic:true,autoplay:false}}));
+        window.SpeechRecognition=class {
+            start(){window.rec=this;calls++}
+            abort(){window.rec=null}
+        }""")
+    page.goto(url+'#situations/gym')
+    page.click('[data-mode=talk]')
+    page.wait_for_function('!!window.rec')
+    assert 'vais courir' in page.inner_text('.dialogue section')
+    page.evaluate("rec.onresult({results:[[{transcript:'Hoy voy a correr.'}]]})")
+    page.click('.dialogue .next')
+    page.wait_for_function('!!window.rec')
+    assert '2/4' in page.inner_text('.dialogue h2')
+    assert page.locator('.dialogue .reply small').count()==0
+    turn = page.inner_text('.dialogue section')
+    assert 'caminadora' in turn
+    calls = page.evaluate('calls')
+    page.click('.dialogue-find')
+    page.fill('#global-query','genou')
+    assert page.evaluate('!window.rec')
+    page.locator('.find-result').first.click()
+    assert 'la rodilla' in page.inner_text('.lex-results details[open]')
+    page.click('.lex-back')
+    page.click('#search-back')
+    page.wait_for_selector('.dialogue[open]')
+    page.wait_for_timeout(650)
+    assert page.evaluate('calls')==calls
+    assert turn.split('Arrêter le micro')[0].strip() in page.inner_text('.dialogue section')
+    page.click('.dialogue .voice-input button')
+    assert page.evaluate('calls')==calls+1
+    page.locator('.dialogue .reply').first.click()
+    feedback = page.inner_text('.dialogue section')
+    page.click('.dialogue-find')
+    page.wait_for_selector('#global-query')
+    page.go_back()
+    assert feedback==page.inner_text('.dialogue section')
+    page.click('.dialogue .next')
+    assert '3/4' in page.inner_text('.dialogue h2')
+
+
 def search_navigation(page,url):
     page.goto(url)
     page.click('.search-home')
@@ -219,9 +261,14 @@ def search_navigation(page,url):
     assert page.get_attribute('#drill .families button:last-child','aria-pressed')=='true'
     page.click('#drill form button')
     page.wait_for_function('history.state.layer===undefined')
+    first('phrases salsa')
+    page.wait_for_selector('#variant')
+    assert page.get_attribute('#v-contexts','data-place')=='salsa'
+    page.click('a[aria-label="Retour aux résultats"]')
+    page.wait_for_selector('#global-query')
     first('dialogue gym')
     assert 'Camila' in page.inner_text('.dialogue h2')
-    page.click('.dialogue header button')
+    page.click('.dialogue [aria-label="Quitter le dialogue"]')
     page.click('a[aria-label="Retour aux résultats"]')
     page.wait_for_selector('#global-query')
     first('expression')
@@ -262,7 +309,7 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [search_navigation, practice, adventure, sprint, recall]:
+        for check in [dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

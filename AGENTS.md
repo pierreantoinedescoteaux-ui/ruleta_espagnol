@@ -1,7 +1,27 @@
 # Instructions for AI assistants working on this repo
 
-You are continuing **Ruleta**, a Spanish conjugation trainer for one French-speaking learner preparing for a trip to
-Colombia. Read `docs/VISION.md`, `docs/CONTEXT.md`, `docs/ROADMAP.md` and `docs/DESIGN.md` before changing anything.
+Ruleta is a French-first Spanish practice app for Colombia. Claude Code imports these instructions through CLAUDE.md. On resume, read [the current checkpoint](docs/RESUME.md), [learner decisions](docs/LEARNER.md) and [the short roadmap](docs/ROADMAP.md). Run `python3 scripts/checkpoint.py` to see branch, local changes and commits. Preserve concurrent work. Reopen only the relevant references below.
+
+## Route each message
+
+Separate independent requests before acting. Answer questions directly. Respect corrections, cancellations, relative priority and whether the learner asked for implementation or just an idea. Continue active work unless direction changes. For each durable point, update the smallest relevant entry instead of copying the transcript or recording the same detail everywhere.
+
+| Signal | Destination and action |
+|---|---|
+| Explicit preference, constraint, correction or working habit | Update [LEARNER](docs/LEARNER.md) or this workflow. Replace obsolete guidance and keep the reason. |
+| Defect or failed test | Record build, reproduction and impact. Reproduce and fix with a regression test when in scope. Track unresolved defects in [BACKLOG](docs/BACKLOG.md). |
+| Change to an existing feature | Amend its acceptance criteria or lesson rule. Check saved progress and dependent surfaces before editing. |
+| New feature, interest or creative reference | Merge into the related backlog entry. Promote to [ROADMAP](docs/ROADMAP.md) if it changes priorities or becomes active. Preserve open questions and the source of important references. |
+| Question, speculation or simulated observation | Answer or test it. Label uncertainty. Never silently promote it to an approved preference. |
+
+Before an interruption, handoff or long context transition, refresh RESUME with outstanding requirements, dependencies, evidence, next safe action and any unfinished files. Keep private credentials, raw voice transcripts and unrelated personal details out of the repository.
+
+## Read on demand
+
+- Curriculum or grammar → [LESSONS](docs/LESSONS.md), [VISION](docs/VISION.md), [word formation](docs/WORD-BUILDING.md). Early [CONTEXT](docs/CONTEXT.md) describes the original roulette.
+- Data, routes, exercises, scenes or progress → [ARCHITECTURE](docs/ARCHITECTURE.md). Check [REUSE](docs/REUSE.md) for new sources.
+- Visuals and audio → [DESIGN](docs/DESIGN.md), [SOUND](docs/SOUND.md), [IMAGES](docs/IMAGES.md). Check the latest creative decisions before generating assets.
+- Simulated learner review → [PLAYTEST](docs/PLAYTEST.md). History and rationale → relevant heading of [project.md](docs/project.md). Historical briefs are context, superseded by current decisions.
 
 ## Hard rules
 1. **No paid AI, no backend, no accounts.** Everything is computed by rules + data tables in the browser.
@@ -11,7 +31,7 @@ Colombia. Read `docs/VISION.md`, `docs/CONTEXT.md`, `docs/ROADMAP.md` and `docs/
 4. **Interface text in French**, Spanish content in Latin American Spanish (no vosotros). Short sentences.
 5. **Mobile first**: test at 412×915 (Pixel 9 Pro). Tap targets ≥ 44px. Respect `prefers-reduced-motion`.
 6. **Bump `VERSION` in `sw.js`** on every release, and add any new file to its `FILES` list, or phones keep the old app.
-7. **Ship in small waves.** Do one roadmap item at a time; avoid scope creep. Update `docs/ROADMAP.md` when done.
+7. **Bundle related work.** Plan around learner outcomes and dependencies. Use reversible checkpoints within a larger delivery.
 8. Check conjugations against a trusted reference (e.g. SpanishDict / RAE) when adding verbs; complements in
    `cx` must not contain adjectives that need gender/number agreement (they are used with every subject).
 
@@ -29,17 +49,11 @@ Run `node tests/conjugate.test.mjs`. It checks known forms for every tense; add 
 
 ## Coordination
 
-For the next build, read [the pilot plan](docs/NEXT.md) and [source audit](docs/REUSE.md). The latest entry in [the handoff](docs/project.md) supersedes earlier art directions. Claude Code imports these instructions through CLAUDE.md.
-
-Prefer existing project code, suitable maintained libraries and reusable scripts when they meet the need. Automate repetitive work to save tokens. Check compatibility and licensing before adopting new dependencies or assets.
-
-1. Read `docs/project.md`, relevant repository instructions and the current diff. Preserve work in progress, including changes from other tools.
-2. Define the learner outcome and acceptance criteria. Delegate detailed work to the relevant specialists. Run independent tasks in parallel with distinct file ownership. Agree on shared interfaces before dependent work begins.
-3. Give each specialist the scope, constraints, expected evidence and files they may edit. Specialists report changes, checks and unresolved concerns to the lead. If delegation is unavailable, perform the same reviews directly.
-4. Review the combined diff, reconcile conflicts against accepted decisions and verify the affected learner journey. Report what changed, what passed and what remains unverified.
-5. The lead updates `docs/project.md` with durable decisions, rationale, verification and next steps. Re-read it before editing to preserve concurrent updates. Distinguish proposals from approved choices.
-
-Keep [the roadmap](docs/ROADMAP.md) short and move new ideas to [the backlog](docs/BACKLOG.md). Before extending navigation or vocabulary, follow [the search checklist](docs/ARCHITECTURE.md#search-and-navigation). Confirm that the new content is findable and Back returns to the learner’s previous task.
+1. Check the branch, outstanding edits, current test version and user feedback. Define a coherent batch with measurable outcomes. For each outcome identify prerequisites, consumers, acceptance checks and the rollback point. Keep independent tasks moving if another is blocked.
+2. Prioritize the learner's explicit choices and data safety. Reuse suitable libraries, assets, scripts and reviewed content. Check terms and offline compatibility. Delegate independent tasks where useful with distinct file ownership and an agreed interface. Prefer focused context and script summaries over repeated long prompts.
+3. Start with shared data or interfaces, then implement dependent experiences and search. Keep identifiers stable across ordering changes. Review the merged diff, resolve disagreements and run targeted checks during implementation.
+4. Run `python3 scripts/checkpoint.py --check` at an integration boundary. Use `--mobile` for a full pass with Chromium. Pair relevant learner-facing changes with a simulated learner review. Reproduce issues independently, fix, retest, then continue to the next ready item within scope. Keep user preferences authoritative.
+5. Save a coherent, verified branch checkpoint at a useful stopping point. Push authorized work and documentation together. Keep live versions stable unless release is intended. Batch expensive checks and uploads. Update changed roadmap rows only, overwrite RESUME with current state, and append a short project history entry for consequential decisions. Report verification limits and remaining blockers.
 
 ## Specialists
 
@@ -49,3 +63,4 @@ Keep [the roadmap](docs/ROADMAP.md) short and move new ideas to [the backlog](do
 - `pedagogue` reviews Spanish accuracy, regional variation, progression, valid answers and feedback.
 - `researcher` checks assumptions against sources and flags uncertainty.
 - `qa` independently checks acceptance criteria, regressions and edge cases with reproducible evidence.
+- `learner` tests an unprompted goal in an isolated profile and labels observations and hypotheses.

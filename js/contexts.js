@@ -1,3 +1,4 @@
+import { activities } from './catalog.js';
 import { goals, nextGoal } from './route-plan.js';
 import { voiceInput, voiceChoices, stopVoice, pauseVoice } from './voice-input.js';
 import { phrases, checkPhrase } from './situations.js';
@@ -85,7 +86,7 @@ export function renderContexts(root, requested, st, persist) {
   const {place,index,slug,round}=readPlace(st.settings,requested);
   const preset=history.state?.round;
   let set=Number.isInteger(preset) && place.rounds[preset] ? preset : round, mode='words', time='pres', full=false, last, deck=[];
-  let quiz, turn, bindVoice;
+  let quiz, turn, bindVoice, resumeDialogue;
   const attempts=place.rounds.map(()=>0);
   root.dataset.place=slug;
   root.innerHTML=`<div class="contexts">
@@ -94,8 +95,7 @@ export function renderContexts(root, requested, st, persist) {
       <button class="find-words" aria-label="Ouvrir le carnet de vocabulaire" aria-haspopup="dialog">${icon('book')}</button>
     </header>
     <nav class="ctx-modes" aria-label="Pratique">
-      <button data-mode="words">Mots</button><button data-mode="phrases">Phrases</button>
-      <button data-mode="talk">Dialogue</button><button data-mode="sprint">Sprint</button>
+      ${activities.map(({id,label})=>`<button data-mode="${id}">${label}</button>`).join('')}
     </nav>
     <article class="work"></article>
   </div>`;
@@ -120,13 +120,20 @@ export function renderContexts(root, requested, st, persist) {
     bindVoice=null;
   }
   const modes={};
+  const overlays = {
+    talk: () => openDialogue(slug, resume => {
+      resumeDialogue=resume;
+      document.querySelector('#tabs [data-v=search]').click();
+    }),
+    sprint: () => openSprint(place.group)
+  };
+  const panels = {words:()=>startWords(set), phrases:startPhrases};
   function selectMode(next) {
-    if (next==='talk' || next==='sprint') {
+    if (Object.hasOwn(overlays,next)) {
       // Preserve the question underneath. A closed dialog never restarts a microphone.
       pauseVoice();
       window.speechSynthesis?.cancel();
-      if (next==='talk') openDialogue(index);
-      else openSprint(place.group);
+      overlays[next]();
       return;
     }
     if (next===mode && work.childElementCount) return;
@@ -135,16 +142,16 @@ export function renderContexts(root, requested, st, persist) {
     clear();
     if(work.childElementCount) modes[mode]={nodes:[...work.childNodes],listen};
     mode=next;
-    get('[data-mode="words"]').setAttribute('aria-pressed',String(mode==='words'));
-    get('[data-mode="phrases"]').setAttribute('aria-pressed',String(mode==='phrases'));
+    for (const id of Object.keys(panels)) {
+      get('[data-mode="'+id+'"]').setAttribute('aria-pressed',String(mode===id));
+    }
     work.replaceChildren();
     if (modes[mode]) {
       work.append(...modes[mode].nodes);
       bindVoice=modes[mode].listen;
       delete modes[mode];
       bindVoice?.(false);
-    } else if (mode==='words') startWords(set);
-    else startPhrases();
+    } else panels[mode]();
   }
   root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));
   // The other exercise dialogs borrow the shared voice control.
@@ -252,7 +259,7 @@ export function renderContexts(root, requested, st, persist) {
       clearMicForModal();
       openRecall(st,persist,practiceWords(st,place.rounds[set].items));
     };
-    if(index===0) add(more,'button','Commande guidée','ctx-link').onclick=()=>{
+    if(slug==='cafe') add(more,'button','Commande guidée','ctx-link').onclick=()=>{
       clearMicForModal();
       document.getElementById('btn-cafe').click();
     };
@@ -277,7 +284,7 @@ export function renderContexts(root, requested, st, persist) {
   }
   function prompt() {
     clear();
-    if(!deck.length) deck=phrases(index,time);
+    if(!deck.length) deck=phrases(slug,time);
     let n=Math.floor(Math.random()*deck.length);
     if(deck[n].es===last && deck.length>1) n=(n+1)%deck.length;
     const [row]=deck.splice(n,1);
@@ -334,14 +341,18 @@ export function renderContexts(root, requested, st, persist) {
     bindVoice();
   }
   const initial=history.state?.mode;
-  selectMode(initial==='phrases' ? 'phrases' : 'words');
-  if (initial==='talk' || initial==='sprint') selectMode(initial);
+  selectMode(Object.hasOwn(panels,initial) ? initial : 'words');
+  if (Object.hasOwn(overlays,initial)) selectMode(initial);
   return {
     slug,
     leave(){document.removeEventListener('close',restore,true)},
     resume(){
       document.addEventListener('close',restore,true);
-      bindVoice?.(false);
+      if (resumeDialogue) {
+        const restore = resumeDialogue;
+        resumeDialogue = null;
+        restore();
+      } else bindVoice?.(false);
     }
   };
 }

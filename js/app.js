@@ -171,7 +171,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     $('place-title').textContent = place.rounds[round].title;
     document.querySelector('#place-open img').hidden=slug!=='cafe';
     document.querySelector('#place-open svg').toggleAttribute('hidden',slug==='cafe');
-    $('place-icon').setAttribute('href','assets/symbols.svg#'+({gym:'barbell',salsa:'music-notes',bus:'bus'}[slug] || 'coffee'));
+    $('place-icon').setAttribute('href','assets/symbols.svg#'+place.icon);
     $('place-distance').textContent = place.label+' · Objectif '+(rank+1)+' sur '+order.length;
     $('quick-place').textContent = 'Pratiquer →';
     $('place-track').replaceChildren(...order.map((_,k)=>{

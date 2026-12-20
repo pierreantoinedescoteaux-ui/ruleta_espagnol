@@ -1,6 +1,8 @@
 # Full context from the learner (captured 2026-12-20)
 
-Everything the learner said while designing the app, kept with its nuance so any AI can continue without asking again.
+> Historical brief. Follow [current learner decisions](LEARNER.md) and [roadmap](ROADMAP.md) when guidance differs.
+
+Initial interviews about the conjugation roulette.
 VISION.md is the short version; this file is the detail. Ideas not yet built are tagged with their roadmap phase.
 
 ## The learner and the goal

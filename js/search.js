@@ -8,7 +8,6 @@ const icons = {
   venue:'path', section:'books', topic:'notebook', collection:'heart', card:'translate',
   unit:'compass', page:'map-trifold', verb:'clock-countdown', drill:'pencil', mode:'chats', roulette:'shuffle',
 };
-const venues = { cafe:'coffee', bus:'bus', gym:'barbell', salsa:'music-notes' };
 const suggested = ['gym','expressions','conjugaison','body parts','café','running','irréguliers','salsa'];
 const batch = 12;
 const layers = ['verb','unit','drill'];
@@ -102,7 +101,7 @@ export function setupSearch({st,route,startCourse,startDrill,startFree}) {
       btn.type = 'button';
       btn.className='find-result';
       btn.dataset.kind=hit.kind;
-      const icon = hit.icon || (hit.kind==='venue' && venues[hit.slug]) || icons[hit.kind];
+      const icon = hit.icon || icons[hit.kind];
       btn.innerHTML='<span><svg aria-hidden="true"><use href="assets/symbols.svg#'+icon+'"/></svg></span><span><b></b><small></small></span><span aria-hidden="true">›</span>';
       btn.querySelector('b').textContent=hit.title;
       btn.querySelector('small').textContent=hit.subtitle;

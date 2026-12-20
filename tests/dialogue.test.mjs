@@ -1,11 +1,16 @@
 import assert from 'node:assert/strict';
 import { makeDialogue } from '../js/dialogue.js';
 
-for (let place = 0; place < 4; place++) {
+import { places } from '../js/catalog.js';
+
+for (const [index, { slug }] of places.entries()) {
   const variants = new Set();
   for (let n = 0; n < 12; n++) {
     for (let mask = 0; mask < 16; mask++) {
-      const game = makeDialogue(place, n);
+      const game = makeDialogue(slug, n);
+      const byIndex = makeDialogue(index, n);
+      assert.equal(game.title, byIndex.title);
+      assert.equal(game.name, byIndex.name);
       for (let i = 0; i < 4; i++) {
         const q = game.question;
         assert.ok(q.es && q.fr);
@@ -16,6 +21,7 @@ for (let place = 0; place < 4; place++) {
         if (i === 2) variants.add(q.es);
         const choice = (mask >> i) & 1;
         const turn = game.reply(choice);
+        assert.deepEqual(turn, byIndex.reply(choice));
         assert.equal(turn.correct, !q.target || q.answers[choice] === q.target);
         assert.ok(turn.answer[0] && turn.answer[1]);
         if (i % 2 === 0) {
@@ -31,8 +37,12 @@ for (let place = 0; place < 4; place++) {
   assert.equal(variants.size, 3);
 }
 
+for (const unknown of ['unknown', 'constructor', places.length]) {
+  assert.throws(() => makeDialogue(unknown), RangeError);
+}
+
 for (const choice of [0, 1]) {
-  const game = makeDialogue(3);
+  const game = makeDialogue('gym');
   const first = game.reply(choice);
   assert.match(first.es, /qué entrenas hoy/);
   assert.match(game.question.es, first.answer[0].includes('piernas') ? /piernas/ : /aire libre/);

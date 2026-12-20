@@ -4,36 +4,12 @@ import { places } from './catalog.js';
 import { VERBS } from './verbs.js';
 import { family, conjugate, regular } from './conjugate.js';
 
-export const slugs = ['cafe','bus','salsa','gym'];
-const tasks = [
-  [
-    ['Un café noir sans sucre, s’il vous plaît.', 'Un tinto ___ azúcar, por favor.', 'sin'],
-    ['Vous me passez les glaçons, s’il vous plaît ?', '¿Me pasa ___, por favor?', 'el hielo'],
-    ['Une galette de maïs, s’il vous plaît.', '___, por favor.', 'una arepa'],
-    ['Vous m’apportez l’addition, s’il vous plaît ?', '¿Me trae ___, por favor?', 'la cuenta'],
-  ],
-  [
-    ['Où est l’arrêt de bus ?', '¿___ está el paradero?', 'dónde'],
-    ['Je cherche le guichet.', 'Busco ___.', 'la taquilla'],
-    ['Où dois-je changer de bus ?', '¿Dónde hago ___?', 'el transbordo'],
-  ],
-  [
-    ['On va sur la piste de danse ?', '¿Vamos a ___?', 'la pista de baile'],
-    ['Comment s’appelle la chanson ?', '¿Cómo se llama ___?', 'la canción'],
-  ],
-  [
-    ['Les poids sont libres ?', '¿Están libres ___?', 'las pesas'],
-    ['Où ai-je laissé la serviette ?', '¿Dónde dejé ___?', 'la toalla'],
-    ['Je m’entraîne trois fois par semaine.', 'Entreno ___.', 'tres veces por semana'],
-    ['On se retrouve à l’entrée du parc.', 'Nos vemos ___.', 'en la entrada del parque'],
-  ],
-];
+export const slugs = places.map(place => place.slug);
 // On replay, vary the target using a reviewed bilingual example. Only
 // mask a whole headword, including its article, when the spelling fits.
 export function application(place, round, attempt = 0) {
-  const [fr, sentence, es] = tasks[place][round];
+  const {items, task:[fr, sentence, es]} = places[place].rounds[round];
   const completed = sentence.replace('___',es).replace(/^(¿?)(\p{L})/u,(_,q,c)=>q+c.toUpperCase());
-  const items = places[place].rounds[round].items;
   const choices = [{fr, es, example:completed, cue:sentence}];
   for (const card of items) {
     if (card.es === es) continue;
@@ -48,7 +24,7 @@ export function application(place, round, attempt = 0) {
 }
 
 export function readPlace(settings, slug) {
-  const index = Math.max(0, slugs.indexOf(slug));
+  const index = slugs.indexOf(slugs.includes(slug) ? slug : 'cafe');
   const place = places[index];
   const cursor = settings['round.' + slugs[index]];
   const round = Number.isInteger(cursor) && place.rounds[cursor] ? cursor : (place.defaultRound ?? 0);
