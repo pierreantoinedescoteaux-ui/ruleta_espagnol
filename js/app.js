@@ -1,0 +1,391 @@
+import { VERBS, TENSES } from './verbs.js';
+import { conjugate, explain, hint } from './conjugate.js';
+import { example } from './sentences.js';
+import * as store from './store.js';
+import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './audio.js';
+
+{
+  const $ = (id) => document.getElementById(id);
+  const st = store.load();
+  store.rollDay(st);
+  setSound(st.settings.sound);
+  const persist = () => { if (!store.save(st)) $('save-msg').textContent = 'Attention : ce navigateur ne peut pas sauvegarder. Exporte ta progression.'; };
+  try { navigator.storage?.persist?.(); } catch (e) { /* optional */ }
+
+  const PERSONS = ['yo', 'tú', 'él / ella / usted', 'nosotros', 'ellos / ellas / ustedes'];
+  const COMBO = { 2: '¡Sabroso!', 3: '¡Qué chimba!', 4: '¡Candela!', 5: '¡Azúcar!' };
+  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+  const lower = (s) => s.toLowerCase().replace(/\s+/g, ' ').trim();
+  const PRON = /^(yo|tu|tú|el|él|ella|usted|nosotros|nosotras|ellos|ellas|ustedes)\s+/i;
+
+  // ---------- routing ----------
+  const VIEWS = { accueil: 'home', jouer: 'play', fin: 'done', erreurs: 'errors', reglages: 'settings' };
+  function show(v) {
+    document.querySelectorAll('.view').forEach((s) => { s.hidden = s.id !== 'v-' + v; });
+    document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
+    document.body.classList.toggle('playing', v === 'play' || v === 'done');
+    if (v === 'home') renderHome();
+    if (v === 'errors') renderErrors();
+    if (v === 'settings') renderSettings();
+    window.scrollTo(0, 0);
+  }
+  function route() {
+    const v = VIEWS[location.hash.slice(1)] || 'home';
+    if ((v === 'play' && !game) || (v === 'done' && !finished)) { location.replace('#accueil'); return show('home'); }
+    show(v);
+  }
+  addEventListener('hashchange', route);
+
+  // ---------- home ----------
+  function renderHome() {
+    store.rollDay(st);
+    const r = store.rank(st.xp);
+    $('st-streak').textContent = st.streak;
+    $('st-xp').textContent = st.xp;
+    $('st-best').textContent = st.bestCombo;
+    $('goal-txt').textContent = `${Math.min(st.dayCount, st.settings.goal)} / ${st.settings.goal}`;
+    $('goal-bar').style.width = Math.min(100, (st.dayCount / st.settings.goal) * 100) + '%';
+    $('rank-line').textContent = r.name;
+    $('rank-now').textContent = r.name;
+    $('rank-next').textContent = r.next ? `${r.toNext} XP avant ${r.next}` : 'Rang maximum';
+    $('rank-bar').style.width = r.pct * 100 + '%';
+    const weak = store.weakItems(st).length;
+    $('weak-n').textContent = weak;
+    $('btn-review').hidden = weak === 0;
+    const due = store.dueCount(st);
+    $('due-line').textContent = due ? `${due} carte${due > 1 ? 's' : ''} à revoir aujourd’hui (elles arrivent toutes seules dans la roulette).` : '';
+  }
+
+  // ---------- game ----------
+  let game = null;
+  let finished = false;
+  let cur = null;
+  let busy = false;
+
+  function startGame(review = false) {
+    unlock();
+    finished = false;
+    game = { session: store.makeSession(st, { review }), n: 0, len: review ? Math.min(st.settings.spins, Math.max(store.weakItems(st).length, 3)) : st.settings.spins, combo: 0, best: 0, xp: 0, res: [] };
+    location.hash = '#jouer';
+    show('play');
+    renderCombo(false);
+    spin();
+  }
+
+  function renderDots() {
+    $('dots').innerHTML = Array.from({ length: game.len }, (_, i) => {
+      const g = game.res[i];
+      return `<i class="${g === undefined ? (i === game.n ? 'cur' : '') : g >= 2 ? 'ok' : g === 1 ? 'mid' : 'bad'}"></i>`;
+    }).join('');
+  }
+
+  const mult = () => Math.min(5, 1 + Math.floor(game.combo / 3));
+  function renderCombo(pop) {
+    const m = mult();
+    $('mult').textContent = 'x' + m;
+    const c = $('combo');
+    c.className = 'combo' + (m > 1 ? ' l' + m : '') + (pop ? ' pop' : '');
+    const k = m >= 5 ? 3 : game.combo % 3;
+    c.querySelectorAll('.pips i').forEach((p, i) => p.classList.toggle('on', i < k));
+  }
+
+  function setReel(id, main, sub) {
+    const r = $(id);
+    const b = r.querySelector('b');
+    b.textContent = main;
+    b.classList.toggle('long', main.length > 8);
+    r.querySelector('em').textContent = sub || '';
+  }
+
+  function spin() {
+    busy = true;
+    cur = game.session.next();
+    cur.forms = conjugate(cur.v, cur.tense);
+    cur.form = cur.forms[cur.subject.f];
+    renderDots();
+    $('reveal').hidden = true;
+    $('ask').hidden = false;
+    $('hint').hidden = true;
+    $('btn-hint').hidden = false;
+    $('verdict').hidden = true;
+    const typing = st.settings.mode === 'type';
+    $('voice-ask').hidden = typing;
+    $('type-ask').hidden = !typing;
+    $('answer').value = '';
+    $('r-tense').className = 'reel t-' + cur.tense;
+
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reels = [
+      ['r-verb', () => { const v = VERBS[Math.floor(Math.random() * VERBS.length)]; return [v.inf, '']; }, [cur.v.inf, cur.v.fr]],
+      ['r-tense', () => { const k = Object.keys(TENSES); const t = TENSES[k[Math.floor(Math.random() * k.length)]]; return [t.name, '']; }, [TENSES[cur.tense].name, TENSES[cur.tense].fr]],
+      ['r-subj', () => [['yo', 'tú', 'él', 'ella', 'usted', 'nosotros', 'ellos', 'ustedes'][Math.floor(Math.random() * 8)], ''], [cur.subject.s, '']],
+    ];
+    const stops = reduce ? [0, 0, 0] : [650, 950, 1250];
+    const start = performance.now();
+    let lastTick = 0;
+    reels.forEach(([id]) => { $(id).classList.add('spin'); $(id).classList.remove('land'); });
+    const done = new Set();
+    function frame(t) {
+      const el = t - start;
+      if (t - lastTick > 70) {
+        lastTick = t;
+        let any = false;
+        reels.forEach(([id, rand, fin], i) => {
+          if (done.has(i)) return;
+          if (el >= stops[i]) {
+            done.add(i);
+            setReel(id, ...fin);
+            $(id).classList.remove('spin'); $(id).classList.add('land');
+            sfx.land();
+          } else { setReel(id, ...rand()); any = true; }
+        });
+        if (any) sfx.tick();
+      }
+      if (done.size < 3) requestAnimationFrame(frame);
+      else {
+        busy = false;
+        if (st.settings.mode === 'type') setTimeout(() => $('answer').focus(), 50);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function showHint() {
+    const h = hint(cur.v, cur.tense, cur.subject.f);
+    const box = $('hint');
+    box.innerHTML = '';
+    const a = document.createElement('div'); a.textContent = `${cur.v.inf} = ${h.fr}`;
+    const b = document.createElement('div'); b.textContent = h.base;
+    box.append(a, b);
+    if (h.extra) { const c = document.createElement('span'); c.textContent = h.extra; box.append(c); }
+    box.hidden = false;
+    $('btn-hint').hidden = true;
+    cur.hinted = true;
+  }
+
+  function check(text) {
+    let t = lower(text).replace(PRON, '');
+    const want = lower(cur.form);
+    if (!t) return { ok: false, typed: '' };
+    if (t === want) return { ok: true, acc: true };
+    if (norm(t) === norm(want)) return { ok: true, acc: false, typed: t };
+    return { ok: false, typed: t };
+  }
+
+  function reveal(result) {
+    if (busy) return;
+    sfx.reveal();
+    $('ask').hidden = true;
+    $('reveal').hidden = false;
+    const subj = cur.subject.s;
+    $('ans-subj').textContent = subj + (subj === 'usted' ? ' (se conjugue comme él)' : subj === 'ustedes' ? ' (se conjugue comme ellos)' : '');
+    $('ans-form').textContent = cur.form;
+    cur.example = example(cur.v, cur.tense, cur.subject, cur.form);
+    $('ex-txt').textContent = cur.example;
+    const e = explain(cur.v, cur.tense, cur.subject.f);
+    $('rule-title').textContent = e.title;
+    $('rule-line').textContent = e.rule;
+    $('rule-why').textContent = e.why;
+    $('full').innerHTML = cur.forms.map((f, i) => `<tr class="${i === cur.subject.f ? 'cur' : ''}"><td>${PERSONS[i]}</td><td>${f}</td></tr>`).join('');
+    document.querySelector('.table').open = false;
+
+    document.querySelectorAll('.grades button').forEach((b) => b.classList.remove('sug'));
+    const v = $('verdict');
+    if (result) {
+      v.hidden = false;
+      if (result.ok && result.acc) { v.className = 'verdict ok'; v.textContent = '¡Perfecto! Exactement ça.'; }
+      else if (result.ok) { v.className = 'verdict acc'; v.textContent = `Bonne forme ! Juste l’accent : ${cur.form} (tu as écrit ${result.typed}).`; }
+      else { v.className = 'verdict bad'; v.textContent = result.typed ? `Pas tout à fait : tu as écrit « ${result.typed} ».` : 'Pas de souci, regarde bien la forme.'; }
+      const sug = result.ok ? (cur.hinted ? 2 : 3) : 0;
+      document.querySelector(`.grades [data-g="${sug}"]`).classList.add('sug');
+    }
+    if (st.settings.autoplay) speak([cur.form, cur.example], st.settings.rate);
+    $('reveal').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function toast(main, sub) {
+    const t = $('toast');
+    t.hidden = true;
+    t.innerHTML = '';
+    t.append(main);
+    if (sub) { const s = document.createElement('small'); s.textContent = sub; t.append(s); }
+    void t.offsetWidth;
+    t.hidden = false;
+    clearTimeout(toast.h);
+    toast.h = setTimeout(() => { t.hidden = true; }, 1400);
+  }
+
+  function gradeIt(g) {
+    const before = mult();
+    store.grade(st, cur.key, g);
+    game.session.requeue(cur.key, g);
+    if (g === 0) game.combo = 0;
+    else if (g >= 2) game.combo++;
+    game.best = Math.max(game.best, game.combo);
+    st.bestCombo = Math.max(st.bestCombo, game.combo);
+    const gain = [0, 4, 8, 10][g] * mult();
+    game.xp += gain;
+    st.xp += gain;
+    game.res[game.n] = g;
+    // daily goal + streak
+    if (st.dayCount === st.settings.goal && st.lastGoalDay !== st.day) {
+      const y = store.today(new Date(Date.now() - 86400000));
+      st.streak = st.lastGoalDay === y ? st.streak + 1 : 1;
+      st.lastGoalDay = st.day;
+      setTimeout(() => toast('¡Meta cumplida!', `${st.streak} jour${st.streak > 1 ? 's' : ''} de suite`), 900);
+    }
+    persist();
+
+    const after = mult();
+    if (after > before) { sfx.combo(after); toast('x' + after, COMBO[after]); }
+    else if (g === 3) sfx.good();
+    else if (g >= 1) sfx.ok();
+    else sfx.miss();
+    renderCombo(after > before);
+
+    game.n++;
+    if (game.n >= game.len) return finish();
+    spin();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function finish() {
+    renderDots();
+    const good = game.res.filter((g) => g >= 2).length;
+    const acc = Math.round((good / game.len) * 100);
+    $('done-title').textContent = acc >= 90 ? '¡Qué chimba!' : acc >= 70 ? '¡Bien hecho!' : acc >= 40 ? '¡Vamos bien!' : '¡Ánimo, parcero!';
+    $('done-xp').textContent = game.xp;
+    $('done-acc').textContent = acc + '%';
+    $('done-combo').textContent = game.best;
+    $('done-miss').textContent = game.res.filter((g) => g <= 1).length;
+    const left = st.settings.goal - st.dayCount;
+    $('done-goal').textContent = left > 0 ? `Encore ${left} tours pour l’objectif du jour.` : `Objectif du jour atteint. Série : ${st.streak} jour${st.streak > 1 ? 's' : ''}.`;
+    game = null;
+    finished = true;
+    location.hash = '#fin';
+    show('done');
+    sfx.fanfare();
+    confetti();
+  }
+
+  // ---------- confetti ----------
+  function confetti() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const c = $('confetti'), x = c.getContext('2d');
+    const W = (c.width = innerWidth * devicePixelRatio), H = (c.height = innerHeight * devicePixelRatio);
+    const cols = ['#FFCD00', '#D7193A', '#00A3A1', '#E6007E', '#FFFFFF', '#1F8A5B'];
+    const ps = Array.from({ length: 160 }, () => ({ x: Math.random() * W, y: -Math.random() * H * 0.6, vx: (Math.random() - 0.5) * 4, vy: 3 + Math.random() * 5, r: Math.random() * 6, s: (6 + Math.random() * 8) * devicePixelRatio, c: cols[Math.floor(Math.random() * cols.length)] }));
+    const t0 = performance.now();
+    (function f(t) {
+      x.clearRect(0, 0, W, H);
+      ps.forEach((p) => { p.x += p.vx; p.y += p.vy * devicePixelRatio; p.r += 0.1; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); });
+      if (t - t0 < 4000) requestAnimationFrame(f); else x.clearRect(0, 0, W, H);
+    })(t0);
+  }
+
+  // ---------- errors ----------
+  const TN = { pres: 'Presente', pret: 'Pretérito', irA: 'Ir a', fut: 'Futuro' };
+  function renderErrors() {
+    const w = store.weakItems(st);
+    $('btn-review2').hidden = !w.length;
+    const ul = $('weak');
+    ul.innerHTML = '';
+    if (!w.length) { const li = document.createElement('li'); li.textContent = 'Rien ici pour l’instant. Les combinaisons ratées apparaîtront ici.'; ul.append(li); return; }
+    w.slice(0, 60).forEach((it) => {
+      const v = VERBS.find((x) => x.inf === it.inf);
+      if (!v) return;
+      const form = conjugate(v, it.tense)[it.f];
+      const li = document.createElement('li');
+      const d = document.createElement('div');
+      const b = document.createElement('b'); b.textContent = form;
+      const s = document.createElement('small'); s.textContent = `${it.inf} · ${TN[it.tense]} · ${PERSONS[it.f]}`;
+      d.append(b, s);
+      const n = document.createElement('span'); n.className = 'n'; n.textContent = `${it.l}×`;
+      li.append(d, n);
+      ul.append(li);
+    });
+  }
+
+  // ---------- settings ----------
+  function renderSettings() {
+    document.querySelectorAll('.seg').forEach((seg) => {
+      const k = seg.dataset.k, vals = seg.dataset.v.split(','), labels = (seg.dataset.l || seg.dataset.v).split(',');
+      seg.innerHTML = vals.map((v, i) => `<button type="button" data-val="${v}">${labels[i]}</button>`).join('');
+      seg.querySelectorAll('button').forEach((b) => {
+        const v = b.dataset.val;
+        const on = seg.classList.contains('multi') ? st.settings.tenses[v] : String(st.settings[k]) === v;
+        b.classList.toggle('on', !!on);
+        b.setAttribute('aria-pressed', !!on);
+        b.onclick = () => {
+          if (seg.classList.contains('multi')) {
+            st.settings.tenses[v] = !st.settings.tenses[v];
+            if (!Object.values(st.settings.tenses).some(Boolean)) st.settings.tenses[v] = true;
+          } else {
+            st.settings[k] = /^\d+$/.test(v) ? +v : v === 'true' ? true : v === 'false' ? false : v;
+          }
+          setSound(st.settings.sound);
+          persist();
+          renderSettings();
+        };
+      });
+    });
+    pickVoice();
+    $('voice-info').textContent = hasVoice() ? `Voix : ${voiceName()}. Pour une voix colombienne, installe « Espagnol (Colombie) » ou « Espagnol (États-Unis) » dans Paramètres Android › Synthèse vocale de Google.` : 'Ce navigateur ne peut pas lire à voix haute.';
+  }
+
+  // ---------- backup ----------
+  $('btn-export').onclick = () => {
+    const blob = new Blob([store.exportData(st)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `ruleta-sauvegarde-${store.today()}.json`;
+    document.body.append(a); a.click(); a.remove();
+    $('save-msg').textContent = 'Fichier exporté. Si rien ne se télécharge, utilise « Copier ».';
+  };
+  $('btn-copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(store.exportData(st)); $('save-msg').textContent = 'Copié ! Colle-le dans une note pour le garder.'; }
+    catch (e) { $('save-msg').textContent = 'Impossible de copier ici.'; }
+  };
+  $('imp').onchange = async (ev) => {
+    const f = ev.target.files[0];
+    if (!f) return;
+    try {
+      const d = store.importData(await f.text());
+      Object.assign(st, store.load(), d, { settings: { ...st.settings, ...(d.settings || {}) } });
+      persist();
+      $('save-msg').textContent = `Progression importée : ${Object.keys(st.items).length} cartes, ${st.xp} XP.`;
+    } catch (e) { $('save-msg').textContent = 'Ce fichier n’est pas une sauvegarde Ruleta.'; }
+    ev.target.value = '';
+  };
+  $('btn-test-voice').onclick = () => speak('Hola parce, ¿qué más? ¿Bailamos salsa esta noche?', st.settings.rate);
+
+  // ---------- events ----------
+  $('btn-play').onclick = () => startGame(false);
+  $('btn-review').onclick = () => startGame(true);
+  $('btn-review2').onclick = () => startGame(true);
+  $('btn-again').onclick = () => startGame(false);
+  $('btn-home').onclick = () => { location.hash = '#accueil'; };
+  $('btn-quit').onclick = () => { game = null; speechSynthesis?.cancel?.(); location.hash = '#accueil'; };
+  $('btn-hint').onclick = showHint;
+  $('btn-show').onclick = () => reveal(null);
+  $('btn-giveup').onclick = () => reveal({ ok: false, typed: '' });
+  $('type-ask').onsubmit = (e) => { e.preventDefault(); reveal(check($('answer').value)); };
+  $('accents').innerHTML = ['á', 'é', 'í', 'ó', 'ú', 'ñ'].map((c) => `<button type="button">${c}</button>`).join('');
+  $('accents').onclick = (e) => {
+    if (e.target.tagName !== 'BUTTON') return;
+    const i = $('answer');
+    const p = i.selectionStart ?? i.value.length;
+    i.value = i.value.slice(0, p) + e.target.textContent + i.value.slice(i.selectionEnd ?? p);
+    i.focus(); i.setSelectionRange(p + 1, p + 1);
+  };
+  document.querySelectorAll('.sp').forEach((b) => { b.onclick = () => speak(cur.form, b.dataset.rate); });
+  $('ex').onclick = () => speak(cur.example, st.settings.rate);
+  document.querySelectorAll('.grades button').forEach((b) => { b.onclick = () => gradeIt(+b.dataset.g); });
+
+  // Offline + installable when hosted (GitHub Pages). Ignored where not allowed.
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+
+  route();
+}

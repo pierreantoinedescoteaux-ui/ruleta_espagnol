@@ -1,1 +1,29 @@
-# ruleta_espagnol
+# Ruleta · Spanish conjugation roulette
+
+A small, gamified, mobile-first web app for drilling Spanish verb conjugations, with a Colombian / salsa theme.
+Spin three reels (verb · tense · subject), say a full sentence out loud (or type the form), reveal the answer with
+the rule behind it and an example sentence, then grade yourself. Mistakes come back more often (spaced repetition).
+
+**Play it:** https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/
+On Android Chrome: open the link, menu ⋮ → *Add to home screen* / *Install app*. Works offline after the first visit.
+
+- No account, no server, no AI, no build step. Plain HTML + CSS + JavaScript modules.
+- Progress is stored in the browser's `localStorage` on the device. Export/import a backup file in *Réglages*.
+- Interface language: French. Content: Latin American Spanish (no *vosotros*; *usted/ustedes* included).
+
+## Run locally
+
+```bash
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+## Docs
+
+| File | What it is |
+|---|---|
+| [AGENTS.md](AGENTS.md) | **Start here if you are an AI assistant** (ChatGPT, Codex, Claude…) continuing this project |
+| [docs/VISION.md](docs/VISION.md) | Who it's for, goals, learning principles |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Phases 1 to 5, what's done and what's next |
+| [docs/DESIGN.md](docs/DESIGN.md) | Look & feel, colours, sounds, UX rules |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Files, data model, conjugation engine, spaced repetition |
+| [docs/IMAGES.md](docs/IMAGES.md) | Image prompt pack + where generated images go |

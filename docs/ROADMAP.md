@@ -1,0 +1,32 @@
+# Roadmap
+
+Small waves. Each phase is usable on its own. Stop after any phase if it's enough.
+
+## Phase 1: Roulette core ✅ (v1.0, 2026-12-20)
+- Spin verb + tense + subject (yo, tú, él, ella, usted, nosotros, ellos, ellas, ustedes; no vosotros).
+- Tenses: presente, pretérito, ir a + infinitivo, futuro simple. 67 common verbs.
+- Answer out loud or by typing (accent-tolerant). Hint button (meaning, -ar/-er/-ir family, regular or not, rule type).
+- Reveal: answer, rule + plain explanation, template example sentence (questions for tú/usted), full conjugation table.
+- 4 self-grades feeding spaced repetition; misses come back 3 spins later and on later days. "Mes erreurs" + review mode.
+- XP, combo multiplier (x2 ¡Sabroso! · x3 ¡Qué chimba! · x4 ¡Candela! · x5 ¡Azúcar!), daily goal, streak, ranks.
+- Salsa sounds (clave, conga, cowbell) made in code; phone voice with 3 speeds (lent / normal / natif), autoplay toggle.
+- Settings, backup export/import, offline PWA on GitHub Pages.
+
+## Phase 2: Journey across Colombia
+- Small map: Bogotá → Medellín → Eje Cafetero → Cali → Cartagena. Each city = a chapter with mini-levels + a boss round.
+- New verbs and tenses unlock along the way (imperfecto, condicional, more irregulars).
+- "Skip test" to jump ahead if the learner already knows a chapter. Review rounds mixed into the climb.
+
+## Phase 3: Lexique (reference)
+- Scrollable, collapsible reference: every verb, every tense explained simply with examples ("What is the pretérito?").
+- Everyday question forms: ¿Qué hiciste? ¿Cómo estuvo…? ¿Qué vas a hacer? ¿Cómo te sentiste?
+- Tip bubbles: how Colombians say it; how to sound casual and smooth.
+
+## Phase 4: Collection + speech check
+- Spend XP on Colombian animal / character tokens (images per docs/IMAGES.md).
+- Speech check with the Web Speech API (works in Chrome on Android): the app listens and checks the form.
+
+## Phase 5: Beyond verbs
+- French → Spanish word-ending patterns (e.g. -té → -dad), not word-by-word pairs. Source: a video the learner will share.
+- Grouped lists (question words, prepositions) and scenes (restaurant, meeting people).
+- Vocabulary + import of the learner's Anki deck (plain-text export). English/French interface toggle.

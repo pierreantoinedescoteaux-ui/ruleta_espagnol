@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruleta · conjugaison espagnole</title>
+<meta name="claude:search" content="A gamified Spanish verb conjugation trainer with a Colombian theme. You spin three reels for a verb, a tense and a subject, say or type the conjugation, reveal the answer with a rule and an example sentence, then grade yourself. Spaced repetition brings back mistakes, with XP, combo multipliers, streaks and salsa sounds. Similar to Duolingo-style drills.">
+<meta name="theme-color" content="#0A3A8C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- HOME -->
+<section id="v-home" class="view">
+  <header class="hero">
+    <svg class="hills" viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="318" cy="58" r="34" fill="#FFCD00"/>
+      <path d="M0 120 Q60 70 130 105 T260 95 T400 100 V190 H0Z" fill="#1F8A5B"/>
+      <path d="M0 150 Q80 110 170 140 T330 128 T400 135 V190 H0Z" fill="#14683F"/>
+      <g stroke="#0E4F30" stroke-width="3" stroke-linecap="round" opacity=".55">
+        <path d="M20 160 q40 -14 80 -6 M120 168 q50 -16 100 -4 M240 162 q50 -14 110 -2"/>
+      </g>
+      <g fill="#E6007E"><circle cx="64" cy="152" r="3.5"/><circle cx="150" cy="160" r="3.5"/><circle cx="270" cy="152" r="3.5"/><circle cx="350" cy="158" r="3.5"/></g>
+      <g fill="#D7193A"><circle cx="90" cy="157" r="3"/><circle cx="205" cy="163" r="3"/><circle cx="310" cy="156" r="3"/></g>
+      <!-- wax palms (palma de cera) -->
+      <g stroke="#3B2A1A" stroke-width="3"><path d="M352 128 V56"/><path d="M60 118 V44"/></g>
+      <g fill="#2E7D4F"><path d="M352 56 q-22 -4 -30 10 q16 -12 30 -10 q-10 -18 -26 -16 q18 4 26 16 q8 -20 26 -18 q-16 6 -26 18 q22 -2 30 12 q-16 -10 -30 -12z"/><path d="M60 44 q-22 -4 -30 10 q16 -12 30 -10 q-10 -18 -26 -16 q18 4 26 16 q8 -20 26 -18 q-16 6 -26 18 q22 -2 30 12 q-16 -10 -30 -12z"/></g>
+    </svg>
+    <div class="hero-txt">
+      <h1>Ruleta</h1>
+      <p id="rank-line">Turista</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b id="st-streak">0</b><span>jours de suite</span></div>
+      <div class="stat"><b id="st-xp">0</b><span>XP</span></div>
+      <div class="stat"><b id="st-best">0</b><span>meilleur combo</span></div>
+    </div>
+
+    <div class="goal">
+      <div class="goal-top"><span>Objectif du jour</span><b id="goal-txt">0 / 20</b></div>
+      <div class="bar"><i id="goal-bar"></i></div>
+    </div>
+
+    <button id="btn-play" class="big go">¡A jugar!</button>
+    <button id="btn-review" class="big alt">Réviser mes erreurs <span id="weak-n" class="pill">0</span></button>
+    <p class="due" id="due-line"></p>
+
+    <div class="rankbox">
+      <div class="goal-top"><span id="rank-now">Turista</span><span id="rank-next"></span></div>
+      <div class="bar rank"><i id="rank-bar"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAY -->
+<section id="v-play" class="view" hidden>
+  <div class="playbar">
+    <button id="btn-quit" class="icon" aria-label="Quitter"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="dots" id="dots"></div>
+    <div class="combo" id="combo"><b id="mult">x1</b><span class="pips"><i></i><i></i><i></i></span></div>
+  </div>
+
+  <div class="wrap play">
+    <div class="chiva">
+      <div class="stripes"></div>
+      <div class="reels">
+        <div class="reel" id="r-verb"><small>Verbe</small><b>…</b><em></em></div>
+        <div class="reel" id="r-tense"><small>Temps</small><b>…</b><em></em></div>
+        <div class="reel" id="r-subj"><small>Sujet</small><b>…</b><em></em></div>
+      </div>
+    </div>
+
+    <div id="ask">
+      <button id="btn-hint" class="chip">Indice</button>
+      <div id="hint" class="hint" hidden></div>
+
+      <div id="voice-ask">
+        <p class="prompt">Dis une phrase complète <b>à voix haute</b>, puis regarde la réponse.</p>
+        <button id="btn-show" class="big go">Voir la réponse</button>
+      </div>
+
+      <form id="type-ask" hidden autocomplete="off">
+        <input id="answer" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Écris la forme du verbe…" aria-label="Ta réponse">
+        <div class="accents" id="accents"></div>
+        <button class="big go" type="submit">Vérifier</button>
+        <button class="link" type="button" id="btn-giveup">Je ne sais pas</button>
+      </form>
+    </div>
+
+    <div id="reveal" hidden>
+      <div id="verdict" class="verdict" hidden></div>
+      <div class="answer">
+        <span id="ans-subj"></span>
+        <b id="ans-form"></b>
+        <div class="speak">
+          <button data-rate="lent" class="chip sp">Lent</button>
+          <button data-rate="normal" class="chip sp">Normal</button>
+          <button data-rate="natif" class="chip sp">Natif</button>
+        </div>
+      </div>
+      <button id="ex" class="example"><span id="ex-txt"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8a5 5 0 0 1 0 8"/></svg></button>
+      <div class="rule">
+        <b id="rule-title"></b>
+        <p id="rule-line"></p>
+        <p id="rule-why" class="why"></p>
+      </div>
+      <details class="table">
+        <summary>Tableau complet</summary>
+        <table id="full"></table>
+      </details>
+      <p class="gq">Comment c’était ?</p>
+      <div class="grades">
+        <button data-g="0" class="g0">Raté</button>
+        <button data-g="1" class="g1">Hésitant</button>
+        <button data-g="2" class="g2">Bon, mais à revoir</button>
+        <button data-g="3" class="g3">Facile</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+</section>
+
+<!-- RESULTS -->
+<section id="v-done" class="view" hidden>
+  <canvas id="confetti"></canvas>
+  <div class="wrap done">
+    <h2 id="done-title">¡Qué chimba!</h2>
+    <div class="bigxp">+<b id="done-xp">0</b> XP</div>
+    <div class="stats">
+      <div class="stat"><b id="done-acc">0%</b><span>réussi</span></div>
+      <div class="stat"><b id="done-combo">0</b><span>meilleur combo</span></div>
+      <div class="stat"><b id="done-miss">0</b><span>à retravailler</span></div>
+    </div>
+    <p id="done-goal" class="due"></p>
+    <button id="btn-again" class="big go">Encore une ronde</button>
+    <button id="btn-home" class="big alt">Accueil</button>
+  </div>
+</section>
+
+<!-- ERRORS -->
+<section id="v-errors" class="view" hidden>
+  <div class="wrap">
+    <h2>Mes erreurs</h2>
+    <p class="sub">Les combinaisons que tu as ratées. Elles reviennent plus souvent jusqu’à ce que tu les maîtrises.</p>
+    <button id="btn-review2" class="big go">Réviser ces verbes</button>
+    <ul id="weak" class="weak"></ul>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="v-settings" class="view" hidden>
+  <div class="wrap">
+    <h2>Réglages</h2>
+    <div class="set">
+      <label>Tours par ronde</label><div class="seg" data-k="spins" data-v="5,10,15,20,30"></div>
+      <label>Objectif du jour (tours)</label><div class="seg" data-k="goal" data-v="10,20,30,50"></div>
+      <label>Façon de répondre</label><div class="seg" data-k="mode" data-v="voice,type" data-l="À voix haute,Au clavier"></div>
+      <label>Temps dans la roulette</label><div class="seg multi" data-k="tenses" data-v="pres,pret,irA,fut" data-l="Présent,Pretérito,Ir a + inf.,Futur"></div>
+      <label>Verbes</label><div class="seg" data-k="pool" data-v="20,40,67" data-l="20 plus courants,40,Tous (67)"></div>
+      <label>Vitesse de la voix</label><div class="seg" data-k="rate" data-v="lent,normal,natif" data-l="Lent,Normal,Natif"></div>
+      <label>Lire la réponse automatiquement</label><div class="seg" data-k="autoplay" data-v="true,false" data-l="Oui,Non"></div>
+      <label>Sons du jeu</label><div class="seg" data-k="sound" data-v="true,false" data-l="Oui,Non"></div>
+    </div>
+    <p class="sub" id="voice-info"></p>
+    <button id="btn-test-voice" class="chip">Tester la voix</button>
+
+    <h3>Sauvegarde</h3>
+    <p class="sub">Ta progression reste sur ce téléphone. Exporte une copie de temps en temps (ou avant de changer d’appareil).</p>
+    <div class="row">
+      <button id="btn-export" class="chip">Exporter</button>
+      <button id="btn-copy" class="chip">Copier</button>
+      <label class="chip file">Importer<input id="imp" type="file" accept=".json,application/json" hidden></label>
+    </div>
+    <p id="save-msg" class="sub"></p>
+  </div>
+</section>
+
+<nav class="tabs" id="tabs">
+  <a href="#accueil" data-v="home">Accueil</a>
+  <a href="#erreurs" data-v="errors">Erreurs</a>
+  <a href="#reglages" data-v="settings">Réglages</a>
+</nav>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

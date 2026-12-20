@@ -1,0 +1,142 @@
+// Progress, spaced repetition and session picking. Saved in localStorage on the device.
+// No account, no server: export/import a backup file from Réglages.
+import { VERBS, SUBJECTS } from './verbs.js';
+
+const KEY = 'ruleta.v1';
+const DAY = 86400000;
+
+export const DEFAULT_SETTINGS = {
+  spins: 10, goal: 20, mode: 'voice', autoplay: true, rate: 'normal', sound: true,
+  tenses: { pres: true, pret: true, irA: true, fut: true }, pool: 67,
+};
+
+export function today(d = new Date()) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+export function load() {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* no storage */ }
+  s = s || {};
+  return {
+    xp: s.xp || 0, streak: s.streak || 0, lastGoalDay: s.lastGoalDay || '', day: s.day || today(),
+    dayCount: s.dayCount || 0, bestCombo: s.bestCombo || 0, total: s.total || 0,
+    settings: { ...DEFAULT_SETTINGS, ...(s.settings || {}), tenses: { ...DEFAULT_SETTINGS.tenses, ...((s.settings || {}).tenses || {}) } },
+    items: s.items || {},
+  };
+}
+
+export function save(st) {
+  try { localStorage.setItem(KEY, JSON.stringify(st)); return true; } catch (e) { return false; }
+}
+
+export function rollDay(st) {
+  const t = today();
+  if (st.day !== t) { st.day = t; st.dayCount = 0; }
+  // Streak breaks if the goal was missed yesterday (and the day before was not today).
+  const y = today(new Date(Date.now() - DAY));
+  if (st.lastGoalDay && st.lastGoalDay !== t && st.lastGoalDay !== y) st.streak = 0;
+}
+
+export const itemKey = (inf, tense, f) => `${inf}|${tense}|${f}`;
+
+// Grades: 0 Raté, 1 Hésitant, 2 Ok à revoir, 3 Facile
+export function grade(st, key, g) {
+  const now = Date.now();
+  const it = st.items[key] || { i: 0, e: 2.5, n: 0, l: 0 };
+  it.n++; it.g = g; it.s = now;
+  if (g === 0) { it.l++; it.i = 0; it.e = Math.max(1.3, it.e - 0.2); it.d = now + 10 * 60000; }
+  else if (g === 1) { it.i = 1; it.e = Math.max(1.3, it.e - 0.15); it.d = now + DAY; }
+  else if (g === 2) { it.i = Math.min(Math.max(it.i, 1) * 1.5, 2); it.d = now + 2 * DAY; }
+  else { it.i = it.i ? Math.min(it.i * it.e, 120) : 4; it.e = Math.min(3, it.e + 0.05); it.d = now + it.i * DAY; }
+  st.items[key] = it;
+  st.total++;
+  st.dayCount++;
+  return it;
+}
+
+// Weak list for "Mes erreurs": missed at least once and not yet solid again.
+export function weakItems(st) {
+  return Object.entries(st.items)
+    .filter(([, it]) => it.l > 0 && (it.g <= 1 || it.i < 4))
+    .sort((a, b) => (b[1].l - a[1].l) || (a[1].g - b[1].g))
+    .map(([k, it]) => { const [inf, tense, f] = k.split('|'); return { key: k, inf, tense, f: +f, ...it }; });
+}
+
+export function dueCount(st) {
+  const now = Date.now();
+  return Object.values(st.items).filter((it) => it.d <= now).length;
+}
+
+function wpick(list) {
+  const sum = list.reduce((a, x) => a + x.w, 0);
+  let r = Math.random() * sum;
+  for (const x of list) { if ((r -= x.w) <= 0) return x; }
+  return list[list.length - 1];
+}
+const subjectFor = (f) => wpick(SUBJECTS.filter((s) => s.f === f));
+
+// A session = a queue picker. Missed items come back 3 spins later, "Hésitant" ones 6 spins later.
+export function makeSession(st, { review = false } = {}) {
+  const S = st.settings;
+  const tenses = Object.keys(S.tenses).filter((t) => S.tenses[t]);
+  if (!tenses.length) tenses.push('pres');
+  const verbs = VERBS.slice(0, S.pool);
+  const okVerb = (inf) => verbs.some((v) => v.inf === inf);
+  const relearn = [];
+  let last = '';
+  let n = 0;
+
+  function fromKey(k) {
+    const [inf, tense, f] = k.split('|');
+    const v = VERBS.find((x) => x.inf === inf);
+    return { v, tense, subject: subjectFor(+f), key: k };
+  }
+
+  return {
+    requeue(key, g) { if (g <= 1) relearn.push({ key, at: n + (g === 0 ? 3 : 6) }); },
+    next() {
+      n++;
+      const r = relearn.findIndex((x) => x.at <= n && !x.key.startsWith(last + '|'));
+      if (r >= 0) { const k = relearn.splice(r, 1)[0].key; last = k.split('|')[0]; return fromKey(k); }
+      const now = Date.now();
+      const pool = review
+        ? weakItems(st).map((w) => w.key)
+        : Object.entries(st.items).filter(([k, it]) => it.d <= now && tenses.includes(k.split('|')[1]) && okVerb(k.split('|')[0])).sort((a, b) => a[1].d - b[1].d).map(([k]) => k);
+      const cand = pool.filter((k) => !k.startsWith(last + '|'));
+      if (cand.length && (review || Math.random() < 0.6)) {
+        const k = cand[Math.floor(Math.random() * Math.min(5, cand.length))];
+        last = k.split('|')[0];
+        return fromKey(k);
+      }
+      // Something new (or random) from the active pool.
+      let v, tense, subject, key, tries = 0;
+      do {
+        v = verbs[Math.floor(Math.random() * verbs.length)];
+        tense = tenses[Math.floor(Math.random() * tenses.length)];
+        subject = wpick(SUBJECTS);
+        key = itemKey(v.inf, tense, subject.f);
+        tries++;
+      } while ((v.inf === last || (st.items[key] && st.items[key].d > now && tries < 15)) && tries < 30);
+      last = v.inf;
+      return { v, tense, subject, key };
+    },
+  };
+}
+
+export const RANKS = [
+  [0, 'Turista'], [200, 'Mochilero'], [600, 'Parcero'], [1500, 'Rumbero'], [3000, 'Salsero'], [6000, 'Caleño de corazón'], [12000, 'Leyenda de la salsa'],
+];
+export function rank(xp) {
+  let i = 0;
+  while (i + 1 < RANKS.length && xp >= RANKS[i + 1][0]) i++;
+  const next = RANKS[i + 1];
+  return { name: RANKS[i][1], next: next ? next[1] : null, pct: next ? (xp - RANKS[i][0]) / (next[0] - RANKS[i][0]) : 1, toNext: next ? next[0] - xp : 0 };
+}
+
+export function exportData(st) { return JSON.stringify({ app: 'ruleta', v: 1, at: new Date().toISOString(), data: st }); }
+export function importData(text) {
+  const o = JSON.parse(text);
+  if (!o || o.app !== 'ruleta' || !o.data || typeof o.data.items !== 'object') throw new Error('Fichier invalide');
+  return o.data;
+}
