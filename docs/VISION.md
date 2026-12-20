@@ -10,7 +10,7 @@ Get the learner speaking verbs correctly, fast, with enough fun that a 5-minute 
 even on low-energy days.
 
 ## Learning principles (why it's built this way)
-- **Recall, not recognition.** No multiple choice. The learner says or types the answer before seeing it.
+- **Recall, not recognition.** No multiple choice in the conjugation path. Lexique has an independent recognition quiz. The learner says or types the answer before seeing it.
   A hint button exists for when they are stuck.
 - **Say it out loud in a full sentence.** Speaking is the goal; the reels give the ingredients.
 - **Rules over rote.** Every answer shows the rule (+ one plain-language sentence explaining it). The learner

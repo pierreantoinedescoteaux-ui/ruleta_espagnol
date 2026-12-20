@@ -1,0 +1,101 @@
+// Keep each pair specific enough to identify one answer in its own group.
+function entry(es, fr, example, translation, tip) {
+  return { es, fr, example, translation, tip };
+}
+
+export const groups = [
+  {
+    title: 'Poser des questions',
+    intro: 'Choisis le mot selon l’information qui te manque. À l’écrit, garde son accent même dans une question indirecte.',
+    items: [
+      entry('qué', 'quoi / que', '¿Qué hiciste anoche?', 'Qu’est-ce que tu as fait hier soir ?', 'Devant un nom, « qué » peut aussi vouloir dire « quel » : ¿Qué hora es?'),
+      entry('quién', 'qui', '¿Quién viene a la fiesta?', 'Qui vient à la fête ?', 'Si tu attends plusieurs noms, demande « ¿Quiénes vienen? ».'),
+      entry('cuál', 'lequel / laquelle', '¿Cuál de estos buses va al centro?', 'Lequel de ces bus va au centre-ville ?', 'Pour choisir plusieurs éléments, utilise « cuáles ».'),
+      entry('dónde', 'où (lieu)', '¿Dónde queda la estación?', 'Où se trouve la station ?', 'En Colombie, « ¿Dónde queda…? » est très courant pour demander une adresse.'),
+      entry('de dónde', 'd’où (origine)', '¿De dónde eres?', 'Tu viens d’où ?', 'Pour répondre, commence par « Soy de… ».'),
+      entry('adónde', 'vers où (destination)', '¿Adónde van después de la clase?', 'Où allez-vous après le cours ?', 'On peut aussi écrire « a dónde » en deux mots.'),
+      entry('cuándo', 'quand', '¿Cuándo vuelves a Cali?', 'Quand reviens-tu à Cali ?', 'Pour demander une heure précise, dis « ¿A qué hora…? ».'),
+      entry('cómo', 'comment', '¿Cómo estuvo tu fin de semana?', 'Comment s’est passé ton week-end ?', 'Pour demander un ressenti, essaie « ¿Cómo te sentiste? ».'),
+      entry('cuánto', 'combien (prix)', '¿Cuánto cuesta el pasaje?', 'Combien coûte le billet ?', 'Devant un nom, accorde-le : « ¿Cuántas personas? ».'),
+      entry('por qué', 'pourquoi', '¿Por qué llegaste tarde?', 'Pourquoi es-tu arrivé en retard ?', 'La réponse commence souvent par « porque » en un seul mot, sans accent.'),
+    ],
+  },
+  {
+    title: 'Would, could et should',
+    intro: 'Pars de ton intention. Une demande polie, un conseil et une possibilité passée appellent des formes différentes.',
+    items: [
+      entry('me gustaría', 'j’aimerais', 'Me gustaría aprender a bailar salsa.', 'J’aimerais apprendre à danser la salsa.', '« I would like » exprime un souhait. Ajoute directement un infinitif.'),
+      entry('haría', 'je ferais', 'Yo haría el viaje en bus.', 'Moi, je ferais le voyage en bus.', '« I would do » devient « haría ». Le radical de hacer se raccourcit.'),
+      entry('iríamos', 'nous irions', 'Si tuviéramos tiempo, iríamos a la playa.', 'Si nous avions le temps, nous irions à la plage.', 'Dans « we would go », le conditionnel exprime le résultat de l’hypothèse.'),
+      entry('¿podrías…?', 'pourrais-tu… ?', '¿Podrías hablar más despacio?', 'Pourrais-tu parler plus lentement ?', '« Could you…? » avec une personne que tu tutoies. Garde le -s final.'),
+      entry('¿podría usted…?', 'pourriez-vous… ? (politesse)', '¿Podría usted repetir la dirección?', 'Pourriez-vous répéter l’adresse ?', '« Could you…? » avec une personne que tu vouvoies. « Usted » peut rester sous-entendu.'),
+      entry('podía', 'je pouvais (autrefois)', 'De niño, podía nadar durante horas.', 'Enfant, je pouvais nager pendant des heures.', '« I could » décrit ici une capacité passée. Utilise l’imparfait.'),
+      entry('pude', 'j’ai réussi à', 'Por fin pude comprar el pasaje.', 'J’ai enfin réussi à acheter le billet.', '« I could » au sens de « I managed to » évoque ici une réussite ponctuelle.'),
+      entry('deberías', 'tu devrais', 'Deberías probar esta sopa.', 'Tu devrais goûter cette soupe.', '« You should » donne un conseil. « Tienes que » exprime une obligation plus forte.'),
+      entry('deberíamos', 'nous devrions', 'Deberíamos salir temprano.', 'Nous devrions partir tôt.', '« We should » inclut la personne qui parle. Repère la fin en -íamos.'),
+      entry('debí haber', 'j’aurais dû', 'Debí haber reservado antes.', 'J’aurais dû réserver plus tôt.', '« I should have » exprime ici un regret. Après « haber », ajoute un participe passé.'),
+    ],
+  },
+  {
+    title: 'Du français à l’espagnol',
+    intro: 'Repère les familles de mots pour faire une première hypothèse. Vérifie ensuite le sens, le genre et l’accent.',
+    items: [
+      entry('la información', 'l’information', 'Necesito más información sobre el viaje.', 'J’ai besoin de plus d’informations sur le voyage.', 'Souvent, -tion devient -ción. Exception utile : « la question » se dit « la pregunta ».'),
+      entry('la libertad', 'la liberté', 'Me gusta la libertad de viajar solo.', 'J’aime la liberté de voyager seul.', 'La fin -té devient parfois -tad. Compare « la volonté » et « la voluntad ».'),
+      entry('la universidad', 'l’université', 'La universidad queda cerca de aquí.', 'L’université se trouve près d’ici.', 'La fin -ité devient souvent -idad. Compare « la curiosité » et « la curiosidad ».'),
+      entry('el viaje', 'le voyage', 'El viaje dura dos horas.', 'Le voyage dure deux heures.', 'On retrouve souvent -age sous la forme -aje. Le « j » espagnol se prononce dans la gorge.'),
+      entry('la panadería', 'la boulangerie', 'Hay una panadería en la esquina.', 'Il y a une boulangerie au coin de la rue.', 'Les commerces en -erie finissent souvent en -ería. Ici, la racine est « pan », le pain.'),
+      entry('rápidamente', 'rapidement', 'Llegamos rápidamente al hotel.', 'Nous sommes arrivés rapidement à l’hôtel.', 'Pour un adverbe en -ment, essaie le féminin + -mente. « Rápida » garde son accent écrit.'),
+      entry('posible', 'possible', '¿Es posible pagar con tarjeta?', 'Est-il possible de payer par carte ?', 'La fin -ible se conserve souvent. Un seul « s » suffit en espagnol.'),
+      entry('la música', 'la musique', 'Me encanta la música de Cali.', 'J’adore la musique de Cali.', 'La fin -ique peut devenir -ica ou -ico. Vérifie l’accent écrit : música, público.'),
+      entry('organizar', 'organiser', 'Vamos a organizar una salida.', 'Nous allons organiser une sortie.', 'Beaucoup de verbes en -iser donnent -izar. Pour « utiliser », tu peux aussi dire « usar ».'),
+    ],
+  },
+  {
+    title: 'Les faux amis',
+    intro: 'Ces mots ressemblent à des mots français ou anglais. Le contexte te dit quel sens retenir.',
+    items: [
+      entry('embarazada', 'enceinte', 'Mi hermana está embarazada.', 'Ma sœur est enceinte.', 'Pour dire que tu es gêné, essaie « Me da pena », très courant en Colombie.'),
+      entry('la carpeta', 'le dossier (documents)', 'Guardé los documentos en la carpeta.', 'J’ai rangé les documents dans le dossier.', 'Le tapis, « carpet » en anglais, se dit « la alfombra ».'),
+      entry('el éxito', 'le succès', 'La fiesta fue un éxito.', 'La fête a été un succès.', 'Pour trouver la sortie, cherche le panneau « Salida ».'),
+      entry('asistir a', 'être présent à', 'Quiero asistir a la clase de salsa.', 'Je veux assister au cours de salsa.', 'Attention à l’anglais « assist ». Pour aider quelqu’un, dis « ayudar ».'),
+      entry('actualmente', 'en ce moment', 'Actualmente vivo en Medellín.', 'En ce moment, j’habite à Medellín.', 'L’anglais « actually » au sens de « en fait » se traduit plutôt par « en realidad ».'),
+      entry('largo', 'long', 'El camino es largo.', 'Le chemin est long.', 'Pour dire « large », utilise « ancho » : una calle ancha.'),
+      entry('el vaso', 'le verre (récipient)', '¿Me trae un vaso de agua?', 'Vous m’apportez un verre d’eau ?', 'Un vase pour les fleurs se dit « un florero ».'),
+      entry('la librería', 'la librairie', 'Compré una guía en la librería.', 'J’ai acheté un guide à la librairie.', 'Une « library » en anglais, où on emprunte des livres, est une « biblioteca ».'),
+      entry('atender', 'servir un client', '¿Me puede atender, por favor?', 'Pouvez-vous vous occuper de moi, s’il vous plaît ?', 'Pour « attendre », utilise « esperar » : estoy esperando el bus.'),
+    ],
+  },
+  {
+    title: 'Au quotidien en Colombie',
+    intro: 'Ces expressions varient selon la région et le degré de familiarité. Écoute comment les gens autour de toi les emploient.',
+    items: [
+      entry('un tinto', 'un café noir', '¿Me regala un tinto, por favor?', 'Un café noir, s’il vous plaît ?', 'En Colombie, « ¿Me regala…? » est une demande polie, même quand tu paies.'),
+      entry('una aromática', 'une tisane', 'Voy a pedir una aromática de frutas.', 'Je vais commander une infusion aux fruits.', 'On peut te proposer des herbes ou des fruits infusés dans l’eau chaude.'),
+      entry('el almuerzo', 'le repas du midi', '¿Qué incluye el almuerzo?', 'Qu’est-ce qui est compris dans le repas du midi ?', 'Le verbe « almorzar » donne « almuerzo » avec yo au présent.'),
+      entry('la cuenta', 'l’addition', '¿Nos trae la cuenta, por favor?', 'Vous nous apportez l’addition, s’il vous plaît ?', 'Au restaurant, « La cuenta, por favor » suffit.'),
+      entry('la plata', 'l’argent (familier)', 'No tengo plata en efectivo.', 'Je n’ai pas d’argent liquide.', 'Dans un contexte plus formel, utilise « el dinero ».'),
+      entry('la cuadra', 'le pâté de maisons', 'El hotel queda a dos cuadras.', 'L’hôtel est à deux pâtés de maisons.', 'Quand on t’indique le chemin, compte les rues à traverser.'),
+      entry('el parcero', 'le pote', 'Voy a salir con un parcero.', 'Je vais sortir avec un pote.', 'Entre amis, tu entendras aussi « parce », surtout à Medellín.'),
+      entry('¡Qué chévere!', 'Comme c’est cool !', '¡Qué chévere verte otra vez!', 'C’est super de te revoir !', '« Chévere » exprime l’enthousiasme dans un registre détendu.'),
+      entry('¡De una!', 'Oui, carrément !', '¡De una, vamos a bailar!', 'Carrément, allons danser !', 'Réponse familière pour accepter une proposition sans hésiter.'),
+      entry('¿Qué más?', 'Ça va ? (salutation)', 'Hola, ¿qué más?', 'Salut, ça va ?', 'Comme salutation, réponds simplement « Bien, ¿y tú? ».'),
+    ],
+  },
+  {
+    title: 'Relier les idées',
+    intro: 'Regarde le rôle du mot dans la phrase. Distingue la cause, le but et la destination.',
+    items: [
+      entry('por', 'à cause de', 'Llegamos tarde por el tráfico.', 'Nous sommes arrivés en retard à cause de la circulation.', 'Ici, « por » introduit la cause avec un nom.'),
+      entry('para', 'afin de', 'Vine a Cali para aprender salsa.', 'Je suis venu à Cali pour apprendre la salsa.', '« Para » + infinitif exprime le but de l’action.'),
+      entry('a', 'à (destination après ir)', 'Voy a Bogotá mañana.', 'Je vais à Bogotá demain.', 'Avec « el », la préposition « a » devient « al » : voy al centro.'),
+      entry('en', 'à (lieu après estar)', 'Estoy en Bogotá.', 'Je suis à Bogotá.', 'Pour situer une personne ou un objet, pense à « estar en ».'),
+      entry('desde', 'depuis (point de départ)', 'Trabajo aquí desde enero.', 'Je travaille ici depuis janvier.', 'Avec une durée, dis « desde hace dos meses » pour « depuis deux mois ».'),
+      entry('hasta', 'jusqu’à', 'Caminamos hasta la plaza.', 'Nous avons marché jusqu’à la place.', '« Hasta » marque une limite dans l’espace ou dans le temps.'),
+      entry('porque', 'parce que', 'Me quedo porque está lloviendo.', 'Je reste parce qu’il pleut.', 'Après « porque », donne la raison avec une phrase contenant un verbe.'),
+      entry('aunque', 'même si', 'Voy a salir aunque llueva.', 'Je vais sortir même s’il pleut.', 'Si la pluie reste hypothétique, emploie le subjonctif « llueva ».'),
+      entry('pero', 'mais (contraste)', 'Quiero ir, pero no tengo tiempo.', 'Je veux y aller, mais je n’ai pas le temps.', '« Pero » oppose deux idées sans remplacer la première.'),
+      entry('sino', 'mais plutôt (correction)', 'No pedí té, sino café.', 'Je n’ai pas commandé du thé, mais du café.', 'Après une négation, « sino » remplace un élément par un autre.'),
+    ],
+  },
+];

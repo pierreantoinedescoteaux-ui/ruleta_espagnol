@@ -24,3 +24,9 @@ Checked all 40 forms and legacy saves with node --test tests/*.test.mjs. Chromiu
 Supersedes the geography-first preview. The learner wants coherent tense families, teaching before recall, visible future material, and speech feedback. Keep the path independent of XP. Travel dialogue challenges are optional. Existing artwork is provisional. The next art pass should explore bold vintage graphic art. Avoid generic painterly scenery. Assess the style on one screen before generating a set.
 
 Verified eight Node suites, the map at two mobile sizes, typed failure and retry into irregular present, simulated speech mismatch and success, and offline progress. Real es-CO speech recognition still needs physical phone testing.
+
+## Companion to Speak
+
+The learner uses Speak for AI conversation. Keep Ruleta useful for lookup, French grammar comparisons, quick pattern recognition and active recall. The learner explicitly requested multiple choice as an independent mode. Quizzes under Lexique do not update XP, the map or the error schedule. No Speak account or data exchange is involved.
+
+Verified the eight themes on narrow screens, accent-insensitive search, scoring, correction rounds and offline reopening. See docs/SPEAK.md for the product research and sources.

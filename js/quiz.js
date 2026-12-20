@@ -1,0 +1,133 @@
+function shuffle(values) {
+  const copy = [...values];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Five scored questions followed by one unscored retry per missed question.
+export function makeQuiz(items) {
+  const unique = [...new Set(items.map(item => item.es))];
+  if (unique.length < 4) throw new RangeError('Il faut au moins quatre réponses.');
+  const cards = shuffle(items).slice(0, 5);
+  if (cards.length === 4) cards.push(shuffle(cards.slice(0, 3))[0]);
+  let index = 0;
+  let score = 0;
+  let recovered = 0;
+
+  return {
+    next() {
+      const item = cards[index];
+      if (!item) return null;
+      const number = ++index;
+      const options = shuffle([item.es, ...shuffle(unique.filter(es => es !== item.es)).slice(0, 3)]);
+      let answered = false;
+      return {
+        item, number, options,
+        answer(es) {
+          if (answered || !options.includes(es)) return;
+          answered = true;
+          const right = es === item.es;
+          if (number <= 5) {
+            if (right) score++;
+            else cards.push(item);
+          } else if (right) recovered++;
+          return right;
+        },
+      };
+    },
+    done() { return index === cards.length; },
+    summary() {
+      return { score, recovered, practice: cards[5] || cards[0] };
+    },
+  };
+}
+
+export function openQuiz(group) {
+  const modal = document.createElement('dialog');
+  modal.className = 'lex-quiz';
+  modal.setAttribute('aria-label', 'Quiz · ' + group.title);
+  function add(parent, tag, text, className) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (tag === 'button') el.type = 'button';
+    el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+  const header = add(modal, 'header', '');
+  add(header, 'strong', group.title);
+  const close = add(header, 'button', '×');
+  close.setAttribute('aria-label', 'Fermer le quiz');
+  close.onclick = () => modal.close();
+  modal.onclose = () => modal.remove();
+  const body = add(modal, 'div', '', 'quiz-body');
+  let quiz;
+
+  function begin() {
+    quiz = makeQuiz(group.items);
+    advance();
+  }
+  function heading(label, title) {
+    add(body, 'div', label, 'quiz-label');
+    const h = add(body, 'h2', title);
+    h.tabIndex = -1;
+    h.focus({ preventScroll: true });
+    modal.scrollTop = 0;
+  }
+  function example(parent, item) {
+    add(parent, 'strong', item.example).lang = 'es';
+    add(parent, 'div', item.translation);
+  }
+  function finish() {
+    const { score, recovered, practice } = quiz.summary();
+    heading('Au premier essai', score + ' / 5');
+    if (score < 5) add(body, 'p', 'Réponses corrigées au deuxième essai · ' + recovered + ' / ' + (5 - score));
+    const panel = add(body, 'div', '', 'quiz-panel');
+    add(panel, 'div', 'À toi dans Speak', 'quiz-label');
+    add(panel, 'p', 'Dis cette phrase à voix haute, puis essaie de la reformuler sans regarder.');
+    example(panel, practice);
+    add(body, 'button', 'Rejouer', 'quiz-next').onclick = begin;
+    add(body, 'button', 'Retour au lexique', 'quiz-back').onclick = () => modal.close();
+  }
+  function advance() {
+    body.replaceChildren();
+    const question = quiz.next();
+    if (!question) return finish();
+    const { item, options, number } = question;
+    const label = number <= 5 ? 'Question ' + number + ' / 5' : 'Deuxième essai ' + (number - 5) + ' / ' + (5 - quiz.summary().score);
+    heading(label + ' · En espagnol', item.fr);
+    const list = add(body, 'div', '', 'quiz-choices');
+    const feedback = add(body, 'div', '');
+    feedback.setAttribute('role', 'status');
+    feedback.setAttribute('aria-atomic', 'true');
+    for (const es of options) {
+      const button = add(list, 'button', es);
+      button.lang = 'es';
+      button.onclick = () => {
+        const right = question.answer(es);
+        if (right === undefined) return;
+        for (const choice of list.children) {
+          choice.disabled = true;
+          if (choice.textContent === item.es) choice.className = 'quiz-right';
+          else if (choice === button) choice.className = 'quiz-wrong';
+        }
+        feedback.className = 'quiz-panel';
+        const verdict = add(feedback, 'div', right ? 'Bravo ! ' : 'La bonne réponse est ');
+        add(verdict, 'b', item.es).lang = 'es';
+        if (item.tip) add(feedback, 'p', item.tip);
+        example(feedback, item);
+
+        const next = add(body, 'button', quiz.done() ? 'Voir mon score' : 'Continuer', 'quiz-next');
+        next.onclick = advance;
+        next.focus({ preventScroll: true });
+        next.scrollIntoView({ block: 'nearest' });
+      };
+    }
+  }
+  document.body.append(modal);
+  modal.showModal();
+  begin();
+}

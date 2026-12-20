@@ -1,3 +1,7 @@
+# Ruleta 1.4 · Lexique
+
+Eight searchable themes with bilingual examples, optional five-question recognition quizzes, missed-answer retries and a phrase for conversation practice. See [Speak research](SPEAK.md). Next, evaluate which themes are useful after a conversation and whether the learner can recall new phrases without choices.
+
 # Ruleta 1.3 · Grammar path
 
 The primary route is now Carte. Six grammar units each have three five-question rounds and a mixed challenge. Open any node for a preview. Passing requires four correct answers. Travel dialogues and free roulette are optional practice. Next, user-test pacing, microphone reliability on Android, and a bold vintage graphic art direction.

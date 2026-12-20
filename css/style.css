@@ -415,3 +415,4 @@ body.playing.learning,body:has(#v-home:not([hidden])){background:#123950}
 #v-play .practice-tools:has(#btn-guide[hidden]){justify-content:end}
 #v-play #voice-ask:has(#mic button) #btn-show{background:transparent;color:var(--ink);box-shadow:none;border:1px solid var(--line);font-size:17px;min-height:46px}
 #v-play #continue{margin-top:16px}
+@media(max-width:375px){#tabs a{font-size:11px;padding-inline:1px}}

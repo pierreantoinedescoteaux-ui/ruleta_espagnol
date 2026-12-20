@@ -1,3 +1,4 @@
+import { renderLexicon } from './lexicon.js';
 import { units, courseSession } from './course.js';
 import { renderMap, openGate } from './map.js';
 import { setupMic } from './mic.js';
@@ -26,7 +27,7 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
   const PRON = /^(yo|tu|tú|el|él|ella|usted|nosotros|nosotras|ellos|ellas|ustedes)\s+/i;
 
   // ---------- routing ----------
-  const VIEWS = { carte: 'map', accueil: 'home', jouer: 'play', fin: 'done', erreurs: 'errors', reglages: 'settings' };
+  const VIEWS = { lexique: 'lexicon', carte: 'map', accueil: 'home', jouer: 'play', fin: 'done', erreurs: 'errors', reglages: 'settings' };
   function show(v) {
     document.querySelectorAll('.view').forEach((s) => { s.hidden = s.id !== 'v-' + v; });
     document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
@@ -37,6 +38,7 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
     window.scrollTo(0, 0);
     if (v !== 'play') mic.reset();
     else if (!busy && !$('ask').hidden && st.settings.mode === 'voice') mic.ready(true);
+    if (v === 'lexicon') renderLexicon();
     if (v === 'map') renderMap(st, startCourse);
   }
   function route() {
