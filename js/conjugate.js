@@ -5,6 +5,7 @@ const END = {
   pres: { ar: ['o', 'as', 'a', 'amos', 'an'], er: ['o', 'es', 'e', 'emos', 'en'], ir: ['o', 'es', 'e', 'imos', 'en'] },
   pret: { ar: ['é', 'aste', 'ó', 'amos', 'aron'], er: ['í', 'iste', 'ió', 'imos', 'ieron'], ir: ['í', 'iste', 'ió', 'imos', 'ieron'] },
   fut: ['é', 'ás', 'á', 'emos', 'án'],
+  cond: ['ía', 'ías', 'ía', 'íamos', 'ían'],
   strong: ['e', 'iste', 'o', 'imos', 'ieron'],
 };
 const IR_PRES = ['voy', 'vas', 'va', 'vamos', 'van'];
@@ -30,14 +31,14 @@ export function regular(v, tense) {
   const fam = family(v), st = stem(v);
   if (tense === 'pres') return END.pres[fam].map((e) => st + e);
   if (tense === 'pret') return END.pret[fam].map((e) => st + e);
-  if (tense === 'fut') return END.fut.map((e) => v.inf.replace('í', 'i') + e);
+  if (tense === 'fut' || tense === 'cond') return END[tense].map((e) => v.inf.replace('í', 'i') + e);
   if (tense === 'irA') return IR_PRES.map((f) => `${f} a ${v.inf}`);
 }
 
 export function conjugate(v, tense) {
   const fam = family(v), st = stem(v);
   if (tense === 'irA') return regular(v, 'irA');
-  if (tense === 'fut') return v.fut ? END.fut.map((e) => v.fut + e) : regular(v, 'fut');
+  if (tense === 'fut' || tense === 'cond') return v.fut ? END[tense].map((e) => v.fut + e) : regular(v, tense);
   if (tense === 'pres') {
     if (v.pres) return v.pres.slice();
     const boot = bootStem(v);
@@ -87,6 +88,20 @@ export function explain(v, tense, f) {
       title: 'Futur proche',
       rule: 'ir (voy, vas, va, vamos, van) + a + infinitif',
       why: 'Comme « je vais manger ». C’est la façon la plus courante de parler du futur en Colombie.',
+    };
+  }
+  if (tense === 'cond') {
+    const root = v.fut || v.inf;
+    return {
+      regular: allSame,
+      title: allSame ? 'Conditionnel régulier' : 'Conditionnel à radical irrégulier',
+      rule: `${root} + -${END.cond[f]} → ${forms[f]}`,
+      why: {
+        oír: 'L’accent passe du í de oír au í de la terminaison. Le premier i reste sans accent.',
+        poder: 'Pour adoucir une demande, passe de « tu peux » à « tu pourrais ». En espagnol, le radical est podr-, comme au futur.',
+        querer: 'Pour exprimer un souhait, pense à « je voudrais ». Garde les deux r de querr-, comme au futur.',
+        deber: 'Pour donner un conseil, passe de « tu dois » à « tu devrais ». Garde deber en entier.',
+      }[v.inf] ?? 'Comme en français, on reprend le radical du futur pour imaginer une situation. Chaque terminaison porte un í.',
     };
   }
   if (tense === 'fut') {
@@ -158,6 +173,13 @@ export function explain(v, tense, f) {
 export function hint(v, tense, f) {
   const e = explain(v, tense, f);
   const fam = family(v);
+  if (tense === 'cond') {
+    return {
+      fr: v.fr,
+      base: e.regular ? 'Garde l’infinitif comme au futur.' : 'Reprends le radical irrégulier du futur.',
+      extra: v.inf === 'oír' ? 'Déplace l’accent sur le i de la terminaison.' : `Choisis la terminaison selon le sujet : -${END.cond.join(', -')}.`,
+    };
+  }
   const base = tense === 'irA' ? 'Structure : ir + a + infinitif' : `Famille -${fam} · ${e.regular ? 'régulier ici' : 'irrégulier ici'}`;
   const extra = e.regular || tense === 'irA' ? '' : e.title.split(':')[0].trim();
   return { base, extra, fr: v.fr };

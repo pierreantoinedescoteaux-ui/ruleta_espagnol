@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 426">
+  <title>Colombie continentale</title>
+  <!-- Natural Earth, 1:50m Admin 0 Countries, public domain. Colombia geometry simplified with a 0.85-unit tolerance.
+       https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson
+       Equirectangular projection x = 23 * (longitude + 81.5), y = 23 * (13.2 - latitude). -->
+  <defs>
+    <path id="land" d="M234.1,30.8 219.5,35.3 212.8,46.1 208.2,48.0 202.6,54.4 198.5,62.3 195.3,78.4 187.1,92.1 194.2,90.6 196.4,93.5 200.2,94.1 203.2,105.2 208.9,110.8 209.5,113.0 210.3,117.6 208.2,120.4 207.6,130.5 209.4,133.1 213.7,134.1 218.3,141.8 238.5,142.9 247.5,140.5 255.6,143.2 261.5,143.7 277.7,162.7 281.3,163.3 288.9,161.0 299.6,162.0 313.7,158.9 322.4,161.5 323.4,165.0 322.6,167.2 320.3,169.4 318.7,175.7 314.5,182.4 313.8,199.9 318.3,214.7 326.3,225.0 314.3,237.1 313.7,239.3 315.9,238.4 319.3,239.3 320.4,241.7 328.7,248.6 330.5,257.6 336.2,272.4 336.4,275.5 331.6,276.3 330.8,264.4 324.3,254.9 320.7,255.9 314.8,262.4 312.0,263.4 306.0,257.9 304.6,261.2 306.4,264.0 280.1,264.0 275.0,262.8 268.0,264.3 267.9,279.2 280.3,279.4 283.7,283.7 284.0,288.4 281.0,289.2 276.6,286.8 263.3,290.3 262.9,306.8 266.3,310.9 272.9,315.3 273.4,321.1 277.2,326.6 278.3,331.1 265.3,401.0 256.7,391.3 252.3,392.5 247.6,390.6 262.8,366.9 262.3,364.7 242.2,354.4 237.0,356.8 232.4,357.3 224.2,353.1 218.9,357.1 213.5,358.8 209.4,359.5 204.1,357.7 196.9,358.7 191.9,356.0 192.6,351.5 191.0,345.7 184.1,342.5 183.5,336.9 180.2,332.3 175.6,331.1 171.2,327.3 166.8,325.9 162.9,317.0 155.1,310.5 154.1,308.2 150.8,307.9 146.3,304.8 144.3,304.6 143.0,306.1 131.6,301.5 124.9,295.7 120.3,293.5 117.6,294.3 116.7,297.6 115.1,298.2 107.4,297.9 94.4,294.5 92.7,289.0 88.6,287.0 87.3,284.3 84.4,284.6 73.3,279.5 64.8,274.1 56.9,266.3 58.5,263.3 62.3,261.1 67.2,262.8 67.8,259.4 66.0,256.3 66.9,249.4 70.9,246.5 79.0,245.9 83.4,240.9 84.8,241.1 88.1,237.4 87.5,233.7 90.6,232.9 93.9,226.7 95.3,226.6 101.7,213.6 99.7,214.8 97.4,214.1 97.1,210.3 95.3,212.9 93.7,210.2 94.1,205.9 91.5,206.7 95.4,202.4 96.9,195.0 94.9,181.1 91.2,176.2 97.8,170.7 92.7,161.5 92.6,159.0 94.3,159.3 95.0,152.4 93.4,149.7 91.4,149.7 82.8,137.3 86.4,130.2 86.0,126.5 90.0,130.1 91.1,129.6 95.4,126.4 95.6,123.4 99.0,120.2 92.5,108.1 94.5,104.8 106.9,117.5 105.5,118.8 105.9,121.0 108.4,121.2 109.4,119.6 108.7,112.5 105.3,106.4 120.1,96.9 125.9,88.2 128.7,86.7 134.8,86.2 135.6,84.2 133.9,79.8 137.1,68.9 133.2,70.3 136.8,66.1 139.2,59.5 153.1,48.1 164.9,50.7 161.2,52.1 160.6,53.8 163.3,56.0 169.2,43.2 188.3,43.8 201.9,34.2 212.2,30.1 215.4,23.3 225.1,17.9 230.1,17.7 235.5,19.9 238.3,26.5ZM77.9,245.1 76.1,244.7 76.4,242.7Z"/>
+    <clipPath id="bounds"><use href="#land"/></clipPath>
+    <linearGradient id="water" x2=".18" y2="1">
+      <stop stop-color="#9af1df"/><stop offset=".55" stop-color="#3bd2d0"/><stop offset="1" stop-color="#22aad2"/>
+    </linearGradient>
+    <linearGradient id="grass" x2=".1" y2="1">
+      <stop stop-color="#ffe075"/><stop offset=".26" stop-color="#b8df61"/><stop offset=".52" stop-color="#9bd854"/><stop offset=".78" stop-color="#51be78"/><stop offset="1" stop-color="#2c996b"/>
+    </linearGradient>
+    <g id="wave" stroke="#e8fff5" opacity=".62" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M0 0q4 3 8 0q4 3 8 0M10 6h6"/>
+    </g>
+    <g id="peak">
+      <path d="M-17 3L0-18 26 3 7 8Z" fill="#388557" opacity=".65"/>
+      <path d="M-17 3L0-24 17 2 3 7Z" fill="#339570"/>
+      <path d="M-17 3L0-24 3 7Z" fill="#95c958"/>
+      <path d="M-17 3L0-24-5 1Z" fill="#e5e77b"/>
+      <path d="M-7-13L0-24 8-11 1-15-2-12-3-15Z" fill="#fff9e3"/>
+    </g>
+    <g id="tree">
+      <ellipse cx="3" cy="0" rx="7" ry="2.5" fill="#167765" opacity=".55"/>
+      <path d="M0 0v-7" stroke="#763f39" stroke-width="2"/>
+      <path d="M-6-10L-2-16 3-15 7-8 3-3-3-4Z" fill="#09855d"/>
+      <path d="M-6-10L-2-16 3-15 1-9-3-4Z" fill="#7bc943"/>
+      <path d="M-6-10L-2-16 3-15-2-11Z" fill="#cde54e"/>
+    </g>
+    <g id="grove">
+      <use href="#tree" transform="translate(0 -5) scale(1.1)"/>
+      <use href="#tree" transform="translate(9 0) scale(.76)"/>
+      <use href="#tree" transform="translate(-7 2) scale(.85)"/>
+    </g>
+    <g id="rivers" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M128 245Q125 232 141 219T157 178Q148 161 161 140T157 100Q143 91 159 69L157 42"/>
+      <path d="M188 205Q197 199 209 211T237 212Q249 201 265 209T290 207L332 218"/>
+      <path d="M116 266Q124 262 141 282T167 290Q174 280 184 299T211 313Q224 306 234 317T275 327"/>
+      <path d="M217 155Q241 171 257 158L292 175 327 168"/>
+    </g>
+  </defs>
+  <rect width="400" height="426" fill="url(#water)"/>
+  <g>
+    <use href="#wave" x="28" y="24"/><use href="#wave" x="85" y="74"/><use href="#wave" x="12" y="143"/>
+    <use href="#wave" x="46" y="218"/><use href="#wave" x="13" y="300"/><use href="#wave" x="47" y="334"/>
+    <use href="#wave" x="349" y="42"/><use href="#wave" x="288" y="17"/>
+  </g>
+  <!-- Muted surrounding land is schematic. -->
+  <path d="M0 61L24 56 40 71 70 77 101 113 102 145 75 132 55 97 27 94 0 85Z
+    M0 310L32 288 67 257 120 200 204 65 237 30 252 38 259 29 264 34 257 57 274 70 279 57 272 40 302 42 322 64 344 66 371 81 400 76V426H0Z"
+    fill="#b0dec5" stroke="#e5ffdc" stroke-width="3"/>
+  <path d="M275 331L320 330 400 308M112 291L114 312 76 337 69 365 0 381M313 230L359 253 400 234" fill="none" stroke="#82c5b4" stroke-width="2"/>
+  <g stroke-linejoin="round">
+    <use href="#land" y="13" stroke="#337e74" stroke-width="9" fill="#337e74" opacity=".35"/>
+    <use href="#land" y="9" fill="#08715b" stroke="#08715b" stroke-width="5"/>
+    <use href="#land" y="5" fill="#269e64" stroke="#269e64" stroke-width="5"/>
+    <use href="#land" fill="url(#grass)" stroke="#fff2ad" stroke-width="4"/>
+  </g>
+  <g clip-path="url(#bounds)">
+    <path fill="#e7e777" d="M180 139L218 168 225 151 244 159 294 145 336 185 293 196 260 185 219 194Z"/>
+    <path fill="#79cc68" d="M129 289Q170 247 211 267T279 245L337 249 357 339 232 337Z"/>
+    <use href="#rivers" stroke="#f8f6ae" stroke-width="6"/>
+    <use href="#rivers" stroke="#4ecbd5" stroke-width="3.5"/>
+    <use href="#peak" transform="translate(175 79) scale(.72)"/>
+    <use href="#peak" transform="translate(125 127) scale(.85)"/>
+    <use href="#peak" transform="translate(111 159) scale(.67)"/>
+    <use href="#peak" transform="translate(182 124) scale(1.1)"/>
+    <use href="#peak" transform="translate(197 143) scale(.8)"/>
+    <use href="#peak" transform="translate(170 157) scale(.9)"/>
+    <use href="#peak" transform="translate(153 180) scale(.75)"/>
+    <use href="#peak" transform="translate(108 240) scale(.85)"/>
+    <use href="#peak" transform="translate(117 256) scale(1.12)"/>
+    <use href="#peak" transform="translate(91 264) scale(.85)"/>
+    <use href="#peak" transform="translate(151 251) scale(.8)"/>
+    <use href="#grove" x="145" y="97"/><use href="#grove" x="234" y="187"/>
+    <use href="#grove" x="267" y="196"/><use href="#grove" x="303" y="182"/>
+    <use href="#grove" x="220" y="248"/><use href="#grove" x="242" y="253"/>
+    <use href="#grove" x="269" y="238"/><use href="#grove" x="290" y="249"/>
+    <use href="#grove" x="164" y="271"/><use href="#grove" x="190" y="285"/>
+    <use href="#grove" x="216" y="274"/><use href="#grove" x="252" y="281"/>
+    <use href="#grove" x="230" y="298"/><use href="#grove" x="179" y="322"/>
+    <use href="#grove" x="211" y="336"/><use href="#grove" x="238" y="342"/>
+  </g>
+  <!-- Small sailboat in the Caribbean -->
+  <g transform="translate(67 52) rotate(-8)">
+    <ellipse cy="4" rx="18" ry="3" fill="#028fa7" opacity=".35"/>
+    <path d="M0-31V0" stroke="#182e73" stroke-width="2"/>
+    <path d="M-2-30L-19-6H-2Z" fill="#fff6d8"/><path d="M2-23L14-6H2Z" fill="#ffbb2f"/>
+    <path d="M-20-3H19L11 3H-12Z" fill="#cc2457"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke="#182e73" stroke-width="2"><path d="M28 72q6-3 9 2q3-6 8-5M39 85q3-2 6 1q1-4 5-4M302 29q7-2 9 4q3-7 10-5"/></g>
+</svg>

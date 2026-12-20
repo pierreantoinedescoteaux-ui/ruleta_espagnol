@@ -97,6 +97,7 @@ export const TENSES = {
   pret: { name: 'Pretérito', fr: 'passé (action finie)', color: 'red' },
   irA: { name: 'Ir a + inf.', fr: 'futur proche', color: 'teal' },
   fut: { name: 'Futuro', fr: 'futur simple', color: 'blue' },
+  cond: { name: 'Condicional', fr: 'conditionnel', color: 'teal' },
 };
 
 export const TIME = {
@@ -104,4 +105,5 @@ export const TIME = {
   pret: ['ayer', 'anoche', 'el sábado pasado', 'la semana pasada', 'en diciembre'],
   irA: ['mañana', 'esta noche', 'el fin de semana', 'pronto'],
   fut: ['el próximo año', 'algún día', 'en febrero', 'después'],
+  cond: ['en ese caso', 'en otras circunstancias'],
 };

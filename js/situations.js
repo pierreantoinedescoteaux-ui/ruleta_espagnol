@@ -13,10 +13,21 @@ const patterns = [
     ['en el gimnasio','à la salle de sport'], ['con pesas','avec des poids'], ['por la mañana','le matin'], ['en el parque','au parc']]],
 ];
 const pronouns = ['Yo','Tú','Nosotros'];
+// Only these four regular conditional stems are taught in Situations.
+export function formsFor(inf, tense) {
+  return conjugate(VERBS.find(v => v.inf === inf) || {inf}, tense);
+}
+
+const frenchCond = [
+  ['Je prendrais','Tu prendrais','Nous prendrions'],
+  ['J’arriverais','Tu arriverais','Nous arriverions'],
+  ['Je danserais','Tu danserais','Nous danserions'],
+  ['Je m’entraînerais','Tu t’entraînerais','Nous nous entraînerions'],
+];
+
 export function phrases(place, tense) {
   const [inf,present,pp,frInf,objects]=patterns[place];
-  const verb=VERBS.find(v=>v.inf===inf) || {inf};
-  const forms=conjugate(verb,tense);
+  const forms=formsFor(inf,tense);
   const reflexive=place===3, motion=place===1;
   const past=reflexive ? ['Je me suis','Tu t’es','Nous nous sommes'] :
     motion ? ['Je suis','Tu es','Nous sommes'] : ['J’ai','Tu as','Nous avons'];
@@ -25,8 +36,23 @@ export function phrases(place, tense) {
     const future=reflexive ? ['m’entraîner','t’entraîner','nous entraîner'][i] : frInf;
     const start = tense==='pres' ? (motion && !i ? 'J’' : ['Je ','Tu ','Nous '][i])+present[i] :
       tense==='pret' ? past[i]+' '+pp+((motion||reflexive) && i===2?'s':'') :
+      tense==='cond' ? frenchCond[place][i] :
       ['Je vais','Tu vas','Nous allons'][i]+' '+future;
-    return {es:pronouns[i]+' '+form+' '+es+'.', fr:start+' '+fr+'.', form, inf,
+    return {es:pronouns[i]+' '+form+' '+es+'.', fr:start+' '+fr+'.', form, inf, person,
       cue:pronouns[i]+' ___ '+es+'.'};
   }));
+}
+
+function clean(text) {
+  return text.normalize().toLowerCase().replace(/[¿?¡!.,:;]/g,' ').trim().replace(/\s+/g,' ');
+}
+const accents = text => text.normalize('NFD').replace(/\u0301/g,'');
+
+export function checkPhrase(text, row, full) {
+  const sentence = clean(row.es);
+  const accepted = [sentence, sentence.slice(sentence.indexOf(' ') + 1)];
+  if (!full) accepted.push(row.form);
+  const answer = clean(text);
+  if (accepted.includes(answer)) return 'exact';
+  return accepted.some(a => accents(a) === accents(answer)) ? 'accent' : 'miss';
 }

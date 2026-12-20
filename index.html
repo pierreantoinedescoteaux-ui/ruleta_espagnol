@@ -9,9 +9,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/itinerary.css">
 <link rel="stylesheet" href="css/map.css">
@@ -23,49 +20,71 @@
 <link rel="stylesheet" href="css/dialogue.css">
 <link rel="stylesheet" href="css/sprint.css">
 <link rel="stylesheet" href="css/plaza.css">
+<link rel="stylesheet" href="css/voice-input.css">
+<link rel="stylesheet" href="css/aventura.css">
 </head>
 <body>
 
 <!-- HOME -->
 <section id="v-home" class="view">
-  <header class="hero">
-    <button id="plaza-music" aria-pressed="false">♫ Musique</button>
-    <canvas id="plaza" aria-hidden="true"></canvas>
-    <nav id="places" aria-label="Situations de la place">
-      <a href="#situations/cafe">Café</a>
-      <a href="#situations/bus">Bus</a>
-      <a href="#situations/salsa">Salsa</a>
-      <a href="#situations/gym">Gym</a>
-    </nav>
-    <div class="hero-txt">
-      <div class="country"><i></i> COLOMBIA</div>
-      <h1>Ruleta</h1>
-      <p id="rank-line">Turista</p>
-    </div>
-  </header>
+  <div id="home-world">
+    <header class="hero" id="world">
+      <canvas id="plaza" aria-hidden="true"></canvas>
+      <div class="sky-bar">
+        <button id="plaza-music" aria-label="Musique dans le monde" aria-pressed="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4l13-2v14a4 3 0 1 1-2-2.6V7l-9 1.5V18a4 3 0 1 1-2-2.6z"/><path class="slash" d="M2 2l20 20" stroke="#b11b55" stroke-width="2.5"/></svg>
+        </button>
+        <div class="logo"><h1>Ruleta</h1><span>COLOMBIA</span></div>
+        <span id="score"><i>★</i> <b id="st-xp"></b> XP</span>
+      </div>
+      <nav id="places" aria-label="Situations de la place">
+        <a href="#situations/cafe">Café</a><a href="#situations/bus">Bus</a>
+        <a href="#situations/salsa">Salsa</a><a href="#situations/gym">Gym</a>
+      </nav>
+    </header>
+  </div>
   <div class="ticket">
-    <a class="plaza-link" href="#situations/cafe"><span><small>LA PLAZA · 4 LIEUX</small>Parler en situation</span><b>→</b></a>
-    <button id="route-open">
-      <span><small id="stage"></small><strong id="stop"></strong></span>
-      <span>Carte ›</span>
-    </button>
-    <div class="track" id="track" aria-hidden="true"></div>
-    <div id="distance"></div>
-    <button id="btn-cafe" aria-haspopup="dialog"><span><small>CARTAGENA · 5 MIN</small><strong>Commander au café</strong></span><span id="cafe-status"></span></button>
-    <button id="btn-course" class="big go"></button>
-    <button id="stories" class="big alt" aria-haspopup="dialog">Dialogues de voyage</button>
-    <button id="btn-play" class="big alt">Jouer <span aria-hidden="true">▶︎</span></button>
+    <div class="today"><span id="rank-line"></span><span><b id="st-streak"></b> j de suite</span><span>Record ×<b id="st-best"></b></span></div>
+    <div class="boarding">
+      <button id="route-open">
+        <span><small id="stage"></small><strong id="stop"></strong></span>
+        <span>Carte ›</span>
+      </button>
+      <div class="track" id="track" aria-hidden="true"></div>
+      <div id="distance"></div>
+      <button id="btn-course" class="big go"></button>
+    </div>
+    <div class="paths">
+      <a href="#carte"><img alt="" src="assets/compass.png"><b>Aventure</b><span>Carte et grammaire</span></a>
+      <a href="#plaza"><img alt="" src="assets/cup.png"><b>La plaza</b><span>Parler par thème</span></a>
+    </div>
+    <div class="quick">
+      <button id="btn-play">Roulette libre</button>
+      <button id="choose" aria-haspopup="dialog">Choisir un temps</button>
+    </div>
     <button id="btn-review" class="big alt">Réviser mes erreurs <span id="weak-n" class="pill">0</span></button>
     <div class="goal">
       <div class="goal-top"><span>Objectif du jour</span><b id="goal-txt"></b></div>
       <div class="bar"><i id="goal-bar"></i></div>
     </div>
-    <div class="stats">
-      <div class="stat"><b id="st-streak"></b><span>jours de suite</span></div>
-      <div class="stat"><b id="st-xp"></b><span>XP</span></div>
-      <div class="stat"><b id="st-best"></b><span>meilleur combo</span></div>
-    </div>
     <p class="due" id="due-line"></p>
+  </div>
+  <dialog id="drill"></dialog>
+</section>
+<section id="v-town" class="view" hidden>
+  <div id="town-world"></div>
+  <div class="ticket">
+    <a class="home-link" href="#accueil">‹ Accueil</a>
+    <h2>La plaza</h2>
+    <p>Touche un lieu ou fais tourner la place du doigt.</p>
+    <div class="streets">
+      <a href="#situations/cafe"><b>Au café</b> Commander à boire</a>
+      <a href="#situations/bus"><b>Dans le bus</b> Trouver son chemin</a>
+      <a href="#situations/salsa"><b>Soirée salsa</b> Inviter à danser</a>
+      <a href="#situations/gym"><b>Au gym</b> S’entraîner ensemble</a>
+    </div>
+    <button id="btn-cafe" aria-haspopup="dialog"><span><small>CARTAGENA · 5 MIN</small><strong>Leçon guidée au café</strong></span><span id="cafe-status"></span></button>
+    <button id="stories" class="big alt" aria-haspopup="dialog">Dialogues de voyage</button>
   </div>
   <dialog id="journey"></dialog>
 </section>
@@ -95,6 +114,7 @@
     <div id="ask">
       <div class="practice-tools">
         <button id="btn-guide" class="chip" aria-label="Mode guidé" aria-pressed="true" aria-controls="guide">Guidé</button>
+        <button id="input-swap" class="chip">Clavier</button>
         <button id="btn-hint" class="chip">Indice</button>
       </div>
       <div id="guide" class="guide" aria-live="polite">
@@ -155,9 +175,11 @@
 
 <!-- RESULTS -->
 <section id="v-done" class="view" hidden>
+  <div id="done-world"></div>
   <canvas id="confetti"></canvas>
   <div class="wrap done">
-    <h2 id="done-title">¡Qué chimba!</h2>
+    <h2 id="done-title">¡Qué bien!</h2>
+    <p id="done-gloss"></p>
     <div class="bigxp">+<b id="done-xp">0</b> XP</div>
     <div class="stats">
       <div class="stat"><b id="done-acc">0%</b><span>réussi</span></div>
@@ -189,10 +211,16 @@
       <label>Tours par ronde</label><div class="seg" data-k="spins" data-v="5,10,15,20,30"></div>
       <label>Objectif du jour (tours)</label><div class="seg" data-k="goal" data-v="10,20,30,50"></div>
       <label>Façon de répondre</label><div class="seg" data-k="mode" data-v="voice,type" data-l="À voix haute,Au clavier"></div>
-      <label>Temps dans la roulette</label><div class="seg multi" data-k="tenses" data-v="pres,pret,irA,fut" data-l="Présent,Pretérito,Ir a + inf.,Futur"></div>
+      <label>Micro automatique</label>
+      <p class="sub">Écoute après les questions compatibles. Ton navigateur peut envoyer ta voix à un service de transcription. Tu peux arrêter l’écoute à chaque tour.</p>
+      <div class="seg" data-k="autoMic" data-v="false,true" data-l="À la demande,Automatique"></div>
+      <label>Temps dans la roulette</label><div class="seg multi" data-k="tenses" data-v="pres,pret,irA,fut,cond" data-l="Présent,Passé,Ir a + inf.,Futur,Conditionnel"></div>
       <label>Verbes</label><div class="seg" data-k="pool" data-v="20,40,67" data-l="20 plus courants,40,Tous (67)"></div>
       <label>Vitesse de la voix</label><div class="seg" data-k="rate" data-v="lent,normal,natif" data-l="Lent,Normal,Natif"></div>
       <label>Lire la réponse automatiquement</label><div class="seg" data-k="autoplay" data-v="true,false" data-l="Oui,Non"></div>
+      <label>Musique du monde</label><div class="seg" data-k="worldMusic" data-v="false,true" data-l="Sans,Avec"></div>
+      <label>Accompagnement discret dans la roulette</label><div class="seg" data-k="sessionMusic" data-v="false,true" data-l="Sans,Avec"></div>
+      <label>Volume musical</label><div class="seg" data-k="musicVolume" data-v="25,60,100" data-l="Doux,Moyen,Fort"></div>
       <label>Sons du jeu</label><div class="seg" data-k="sound" data-v="true,false" data-l="Oui,Non"></div>
     </div>
     <p class="sub" id="voice-info"></p>

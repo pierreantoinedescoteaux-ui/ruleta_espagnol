@@ -1,3 +1,4 @@
+import { voiceChoices } from './voice-input.js';
 import { names } from './directions.js';
 import { starButton } from './stars.js';
 
@@ -108,12 +109,15 @@ export function openQuiz(group) {
     const feedback = add(body, 'div', '');
     feedback.setAttribute('role', 'status');
     feedback.setAttribute('aria-atomic', 'true');
+    let clearVoice;
     for (const es of options) {
       const button = add(list, 'button', es);
       button.lang = group.to || 'es';
       button.onclick = () => {
         const right = question.answer(es);
         if (right === undefined) return;
+        clearVoice();
+        if (right) window.dispatchEvent(new CustomEvent('answer-feedback', { detail: { right: true } }));
         for (const choice of list.children) {
           choice.disabled = true;
           if (choice.textContent === item.es) choice.className = 'quiz-right';
@@ -132,6 +136,7 @@ export function openQuiz(group) {
         next.scrollIntoView({ block: 'nearest' });
       };
     }
+    clearVoice = voiceChoices(body, list.children, group.to || 'es');
   }
   document.body.append(modal);
   modal.showModal();

@@ -1,3 +1,4 @@
+import { voiceInput, voiceChoices, choiceIndex, pauseVoice } from './voice-input.js';
 import { cafe } from './cafe-data.js';
 import { starButton } from './stars.js';
 import { VERBS } from './verbs.js';
@@ -31,11 +32,13 @@ export function openCafe(st, persist) {
   dialog.setAttribute('aria-labelledby', 'cafe-title');
   document.body.append(dialog);
   const find = selector => dialog.querySelector(selector);
+  let clearVoice;
   let score = 0;
   const review = [];
 
   function screen(step, title, content, next, action) {
     window.speechSynthesis?.cancel();
+    clearVoice?.();
     dialog.innerHTML = `<header><span>Cartagena · ${step}</span>
       <button aria-label="Quitter la leçon">×</button></header>
       <section><h2 id="cafe-title" tabindex="-1">${title}</h2>
@@ -48,7 +51,7 @@ export function openCafe(st, persist) {
   }
 
   function listen(el, text) {
-    if (hasVoice()) el.onclick = () => speak(text, st.settings.rate);
+    if (hasVoice()) el.onclick = () => { pauseVoice(); speak(text, st.settings.rate); };
     else el.hidden = true;
   }
 
@@ -84,12 +87,16 @@ export function openCafe(st, persist) {
       const button = document.createElement('button');
       button.textContent = item.fr;
       button.onclick = () => {
-        if (item === target) sfx.ok();
         screen('Vocabulaire', item === target ? '¡Eso! Bien vu !' : 'À retenir', '<p class="cafe-line"></p>', 'Découvrir la règle', rule);
         find('.cafe-line').textContent = target.es + ' · ' + target.fr;
+        if (item === target) {
+          sfx.ok();
+          window.dispatchEvent(new CustomEvent('answer-feedback', { detail: { right: true } }));
+        }
       };
       find('.cafe-options').append(button);
     }
+    clearVoice = voiceChoices(find('section'), find('.cafe-options').children, 'fr');
   }
 
   function rule() {
@@ -102,7 +109,7 @@ export function openCafe(st, persist) {
     const sentence = cue.replace('___', form[0].toUpperCase() + form.slice(1));
     const step = `Tomar · ${index + 1}/5`;
     screen(step, fr, `<p class="cafe-line" lang="es">${cue}</p>
-      <form><label for="cafe-answer">Écris seulement la forme de <b lang="es">tomar</b>.</label>
+      <form><label for="cafe-answer">Dis ou écris la forme de <b lang="es">tomar</b>.</label>
       <input id="cafe-answer" lang="es" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" required>
       <button class="big go">Vérifier</button></form>
       <details><summary>Aide · vocabulaire</summary><div class="cafe-words"></div></details>
@@ -117,12 +124,19 @@ export function openCafe(st, persist) {
       if (answer) correct(answer === form);
     };
     find('.skip').onclick = () => correct(false);
+    clearVoice = voiceInput(find('form'), text => {
+      if (choiceIndex(text, [form, sentence]) !== -1) return correct(true);
+      // Let learners edit a recognised alternative rather than treating
+      // uncertainty from the browser as a conjugation mistake.
+      const heard = choiceIndex(text, forms);
+      if (heard !== -1) find('input').value = forms[heard];
+      return false;
+    });
 
     function correct(right) {
       const independent = right && !assisted && !find('.cafe-rule').open;
       if (independent) score++;
       else review.push(person);
-      if (right) sfx.good();
       screen(step, right ? (independent ? '¡Muy bien! Très bien !' : 'Bien joué avec la règle !') : 'La forme à retenir',
         `<p class="cafe-line" lang="es">${sentence}</p><p>${fr}</p>
         <button class="listen">Écouter la phrase</button>
@@ -130,6 +144,10 @@ export function openCafe(st, persist) {
         <details><summary>Revoir la règle</summary>${tomarSheet()}</details>`,
         index < 4 ? 'Phrase suivante' : 'À toi de parler', () => index < 4 ? question(index + 1) : transfer());
       listen(find('.listen'), sentence);
+      if (right) {
+        sfx.good();
+        window.dispatchEvent(new CustomEvent('answer-feedback', { detail: { right: true } }));
+      }
     }
   }
 
@@ -139,6 +157,12 @@ export function openCafe(st, persist) {
     screen('Défi oral', 'À toi de poser la question', `<p>Demande à un ami ce qu’il boit sans lait. Dis toute la phrase à voix haute.</p>
       <details><summary>Un indice</summary><p>Commence par <b lang="es">¿Qué…?</b> et tutoie ton ami.</p></details>`,
       'Comparer ma phrase', finish);
+    const heard = document.createElement('p');
+    heard.setAttribute('role', 'status');
+    find('.go').before(heard);
+    clearVoice = voiceInput(find('section'), text => {
+      heard.textContent = 'Transcription · ' + text;
+    });
   }
 
   function finish() {

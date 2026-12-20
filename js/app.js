@@ -1,3 +1,6 @@
+import { openDrill, practiceDeck, focus } from './drill.js';
+import { cheer } from './rewards.js';
+import { stopVoice } from './voice-input.js';
 import { renderContexts } from './contexts.js';
 import { setupStars } from './stars.js';
 import { openCafe } from './cafe.js';
@@ -13,13 +16,13 @@ import { VERBS, TENSES } from './verbs.js';
 import { conjugate, explain, hint } from './conjugate.js';
 import { example } from './sentences.js';
 import * as store from './store.js';
-import { togglePlazaMusic, stopPlazaMusic, sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './audio.js';
+import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, stopSessionMusic, setMicActive, sfx, speak, unlock, voiceName, pickVoice, hasVoice } from './audio.js';
 
 {
   const $ = (id) => document.getElementById(id);
   const st = store.load();
   store.rollDay(st);
-  setSound(st.settings.sound);
+  configureAudio(st.settings);
   const persist = () => { if (!store.save(st)) $('save-msg').textContent = 'Attention : ce navigateur ne peut pas sauvegarder. Exporte ta progression.'; };
   setupStars(st, persist);
   function cafeStatus() {
@@ -29,23 +32,38 @@ import { togglePlazaMusic, stopPlazaMusic, sfx, speak, unlock, setSound, voiceNa
   try { navigator.storage?.persist?.(); } catch (e) { /* optional */ }
 
   const PERSONS = ['yo', 'tú', 'él / ella / usted', 'nosotros', 'ellos / ellas / ustedes'];
-  const COMBO = { 2: '¡Sabroso!', 3: '¡Qué chimba!', 4: '¡Candela!', 5: '¡Azúcar!' };
+
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
   const lower = (s) => s.toLowerCase().replace(/\s+/g, ' ').trim();
   const PRON = /^(yo|tu|tú|el|él|ella|usted|nosotros|nosotras|ellos|ellas|ustedes)\s+/i;
 
   // ---------- routing ----------
-  const VIEWS = { lexique: 'lexicon', carte: 'map', accueil: 'home', jouer: 'play', fin: 'done', erreurs: 'errors', reglages: 'settings' };
+  const VIEWS = { plaza: 'town', lexique: 'lexicon', carte: 'map', accueil: 'home', jouer: 'play', fin: 'done', erreurs: 'errors', reglages: 'settings' };
   const music = $('plaza-music');
-  music.onclick = () => music.setAttribute('aria-pressed',String(togglePlazaMusic()));
+  const world = $('world');
+  let sceneView;
   function quiet() {
     stopPlazaMusic();
     music.setAttribute('aria-pressed','false');
   }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) quiet(); });
-  $('v-home').addEventListener('click', e => { if (e.target.closest('button') && !music.contains(e.target)) quiet(); });
+  function worldSound() {
+    if (!['town','home'].includes(sceneView) || document.hidden || document.querySelector('dialog[open]') || st.settings.worldMusic !== true) return quiet();
+    music.setAttribute('aria-pressed', String(startPlazaMusic()));
+  }
+  music.onclick = () => {
+    st.settings.worldMusic = music.getAttribute('aria-pressed') !== 'true';
+    persist();
+    worldSound();
+  };
+  document.addEventListener('visibilitychange', worldSound);
+  new MutationObserver(worldSound).observe(document.body, {attributes:true,subtree:true,attributeFilter:['open']});
+  $('choose').onclick = () => openDrill(st, plan => startGame(false,null,null,plan));
   function show(v) {
-    if (v !== 'home') quiet();
+    sceneView = v;
+    if (v !== 'play') stopSessionMusic();
+    const dock = $(v + '-world');
+    if (dock && world.parentElement !== dock) dock.append(world);
+    worldSound();
     document.querySelectorAll('.view').forEach((s) => { s.hidden = s.id !== 'v-' + v; });
     document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
     document.body.classList.toggle('playing', v === 'play' || v === 'done');
@@ -55,11 +73,12 @@ import { togglePlazaMusic, stopPlazaMusic, sfx, speak, unlock, setSound, voiceNa
     if (v === 'settings') renderSettings();
     window.scrollTo(0, 0);
     if (v !== 'play') mic.reset();
-    else if (!busy && !$('ask').hidden && st.settings.mode === 'voice') mic.ready(true);
+    else if (!busy && !$('ask').hidden && game.mode === 'voice') mic.ready(true);
     if (v === 'lexicon') renderLexicon(st, persist);
     if (v === 'map') renderMap(st, startCourse);
   }
   function route() {
+    stopVoice();
     document.querySelector('dialog.lex-quiz[open]')?.close();
     if (location.hash.split('/')[0] === '#situations') return show('contexts');
     const v = VIEWS[location.hash.slice(1)] || 'home';
@@ -72,18 +91,19 @@ import { togglePlazaMusic, stopPlazaMusic, sfx, speak, unlock, setSound, voiceNa
   const currentStop = () => chapters.findLastIndex((_, i) => isUnlocked(st, i));
   $('route-open').onclick = () => { location.hash = '#carte'; };
   $('stories').onclick = () => openJourney(st, startTrip);
+  const cities = ['Cartagena', 'Medellín', 'Salento', 'Cali', 'Bogotá', 'Leticia'];
   function renderJourney() {
     const n = Math.min(st.course, units.length * 4 - 1);
     const i = Math.floor(n / 4), j = n % 4;
     const unit = units[i];
     document.body.dataset.stop = currentStop();
-    $('stage').textContent = `PARCOURS · ${st.course} / ${units.length * 4}`;
+    $('stage').textContent = `${cities[i]} · ${st.course} / ${units.length * 4}`;
     $('stop').textContent = unit.title;
     $('distance').textContent = st.course === units.length * 4 ? '¡Bravo ! Parcours terminé' :
       j === 3 ? 'Défi final · 4 bonnes réponses sur 5' : `Leçon ${j+1} sur 3 · ${unit.rounds[j].title}`;
-    $('btn-course').textContent = st.course === units.length*4 ? 'Rejouer le défi' : j === 3 ? 'Passer le défi' : 'Étudier et jouer';
+    $('btn-course').textContent = st.course === units.length*4 ? 'Rejouer le défi' : j === 3 ? 'Passer le défi' : st.course ? 'Continuer →' : 'Commencer →';
     $('btn-course').onclick = () => openGate(st, startCourse, i, j);
-    $('btn-play').firstChild.textContent = `Roulette libre · ${st.settings.spins} tours `;
+    $('btn-play').textContent = `Roulette · ${st.settings.spins} tours`;
     $('track').replaceChildren();
     for (let k = 0; k < 4; k++) {
       const dot = document.createElement('i');
@@ -126,7 +146,7 @@ import { togglePlazaMusic, stopPlazaMusic, sfx, speak, unlock, setSound, voiceNa
       return;
     }
     reveal({ok, spoken: transcript});
-  });
+  }, setMicActive);
 
   function startCourse(i,j) {
     if (i*4+j <= st.course) startGame(false, null, {i,j});
@@ -137,15 +157,21 @@ import { togglePlazaMusic, stopPlazaMusic, sfx, speak, unlock, setSound, voiceNa
     startGame(false, { i, j });
   }
 
-  function startGame(review = false, trip = null, course = null) {
+  function startGame(review = false, trip = null, course = null, drill = null) {
     if (review && !store.weakItems(st).length) return;
     unlock();
+    quiet();
+    startSessionMusic(0);
     finished = false;
-    const session = course ? courseSession(course.i, course.j) : trip ? tripSession(chapters[trip.i], trip.j) : store.makeSession(st, { review });
-    const len = course || trip ? session.len : review ? Math.min(st.settings.spins, store.weakItems(st).length) : st.settings.spins;
-    game = { session, len, trip, course, n: 0, combo: 0, best: 0, xp: 0, res: [] };
+    const session = drill ? practiceDeck(drill.tense, drill.irregular) : course ? courseSession(course.i, course.j) : trip ? tripSession(chapters[trip.i], trip.j) : store.makeSession(st, { review });
+    const len = course || trip || drill ? session.len : review ? Math.min(st.settings.spins, store.weakItems(st).length) : st.settings.spins;
+    game = { session, len, trip, course, drill, mode: st.settings.mode, n: 0, combo: 0, best: 0, xp: 0, res: [] };
     document.body.dataset.stop = trip?.i ?? currentStop();
-    $('mission').hidden = !trip && !course;
+    $('mission').hidden = !trip && !course && !drill;
+    if (drill) {
+      $('mission-name').textContent = focus[drill.tense][0] + (drill.irregular ? ' · Irréguliers' : '');
+      $('mission-tip').textContent = focus[drill.tense][1];
+    }
     if (course) {
       const unit = units[course.i];
       $('mission-name').textContent = unit.title + ' · ' + (unit.rounds[course.j]?.title ?? 'Défi');
@@ -225,7 +251,8 @@ import { togglePlazaMusic, stopPlazaMusic, sfx, speak, unlock, setSound, voiceNa
     $('hint').hidden = true;
     $('btn-hint').hidden = false;
     $('verdict').hidden = true;
-    const typing = st.settings.mode === 'type';
+    const typing = game.mode === 'type';
+    $('input-swap').textContent = typing ? 'Micro' : 'Clavier';
     $('voice-ask').hidden = typing;
     $('type-ask').hidden = !typing;
     $('answer').value = '';
@@ -262,8 +289,11 @@ import { togglePlazaMusic, stopPlazaMusic, sfx, speak, unlock, setSound, voiceNa
       if (done.size < 3) requestAnimationFrame(frame);
       else {
         busy = false;
-        if (st.settings.mode === 'voice' && !$('v-play').hidden) mic.ready(true);
-        if (st.settings.mode === 'type') setTimeout(() => $('answer').focus(), 50);
+        if (game.mode === 'voice' && !$('v-play').hidden) {
+          mic.ready(true);
+          if (st.settings.autoMic === true) mic.autoStart?.();
+        }
+        if (game.mode === 'type') setTimeout(() => $('answer').focus(), 50);
       }
     }
     requestAnimationFrame(frame);
@@ -303,7 +333,11 @@ import { togglePlazaMusic, stopPlazaMusic, sfx, speak, unlock, setSound, voiceNa
     if (busy || !game || $('ask').hidden) return;
     mic.reset();
     sfx.reveal();
-    const autoGrade = !!game.course && !!result;
+    const autoGrade = !!(game.course || game.drill) && !!result;
+    if (result?.ok) {
+      cheer(game.combo + 1, mult());
+      cur.cheered = true;
+    }
     document.querySelector('.grades').hidden = autoGrade;
     $('continue').hidden = !autoGrade;
     if (autoGrade) $('continue').onclick = () => gradeIt(result.ok ? (cur.hinted ? 2 : 3) : 0);
@@ -374,7 +408,11 @@ import { togglePlazaMusic, stopPlazaMusic, sfx, speak, unlock, setSound, voiceNa
     persist();
 
     const after = mult();
-    if (after > before) { sfx.combo(after); toast('x' + after, COMBO[after]); }
+    if (g >= 2) {
+      startSessionMusic(game.res.filter(x => x >= 2).length);
+      if (!cur.cheered) cheer(game.combo,after);
+    }
+    if (after > before) sfx.combo(after);
     else if (g === 3) sfx.good();
     else if (g >= 1) sfx.ok();
     else sfx.miss();
@@ -431,10 +469,17 @@ import { togglePlazaMusic, stopPlazaMusic, sfx, speak, unlock, setSound, voiceNa
     else if (game.trip) tripResult(good);
     else {
       $('btn-again').textContent = 'Encore une ronde';
-      $('btn-again').onclick = () => startGame();
+      const plan = game.drill;
+      $('btn-again').onclick = () => startGame(false,null,null,plan);
     }
     const acc = Math.round((good / game.len) * 100);
-    $('done-title').textContent = acc >= 90 ? '¡Qué chimba!' : acc >= 70 ? '¡Bien hecho!' : acc >= 40 ? '¡Vamos bien!' : '¡Ánimo, parcero!';
+    const gate = good >= 4 && (game.course?.j === 3 || game.trip?.j === 2);
+    const place = game.course?.i ?? game.trip?.i ?? 0;
+    world.dataset.city = place;
+    world.dataset.gate = String(gate);
+    $('done-title').textContent = gate ? '¡Lo lograste!' : acc >= 90 ? '¡Qué nota!' : acc >= 70 ? '¡Bien hecho!' : acc >= 40 ? '¡Vamos bien!' : '¡Ánimo!';
+    $('done-gloss').textContent = gate ? 'Défi réussi · ' + (game.course ? cities[place] : chapters[place].name)
+      : acc >= 90 ? 'Génial !' : acc >= 70 ? 'Bravo !' : acc >= 40 ? 'En bonne voie !' : 'Courage !';
     $('done-xp').textContent = game.xp;
     $('done-acc').textContent = acc + '%';
     $('done-combo').textContent = game.best;
@@ -445,8 +490,8 @@ import { togglePlazaMusic, stopPlazaMusic, sfx, speak, unlock, setSound, voiceNa
     finished = true;
     location.hash = '#fin';
     show('done');
-    sfx.fanfare();
-    confetti();
+    if(gate) sfx.gate(); else if(good) sfx.fanfare();
+    if(acc>=70 && !matchMedia('(prefers-reduced-motion: reduce)').matches) confetti();
   }
 
   // ---------- confetti ----------
@@ -465,7 +510,7 @@ import { togglePlazaMusic, stopPlazaMusic, sfx, speak, unlock, setSound, voiceNa
   }
 
   // ---------- errors ----------
-  const TN = { pres: 'Presente', pret: 'Pretérito', irA: 'Ir a', fut: 'Futuro' };
+  const TN = { pres: 'Presente', pret: 'Pretérito', irA: 'Ir a', fut: 'Futuro', cond: 'Condicional' };
   function renderErrors() {
     const w = store.weakItems(st);
     $('btn-review2').hidden = !w.length;
@@ -504,7 +549,7 @@ import { togglePlazaMusic, stopPlazaMusic, sfx, speak, unlock, setSound, voiceNa
           } else {
             st.settings[k] = /^\d+$/.test(v) ? +v : v === 'true' ? true : v === 'false' ? false : v;
           }
-          setSound(st.settings.sound);
+          configureAudio(st.settings);
           persist();
           renderSettings();
         };
@@ -533,8 +578,11 @@ import { togglePlazaMusic, stopPlazaMusic, sfx, speak, unlock, setSound, voiceNa
     try {
       const d = store.importData(await f.text());
       Object.assign(st, store.load(), d, { settings: { ...st.settings, ...(d.settings || {}) } });
+      st.settings.autoMic = false;
+      configureAudio(st.settings);
+      renderSettings();
       persist();
-      $('save-msg').textContent = `Progression importée : ${Object.keys(st.items).length} cartes, ${st.xp} XP.`;
+      $('save-msg').textContent = `Progression importée : ${Object.keys(st.items).length} cartes, ${st.xp} XP. Micro automatique désactivé après import.`;
     } catch (e) { $('save-msg').textContent = 'Ce fichier n’est pas une sauvegarde Ruleta.'; }
     ev.target.value = '';
   };
@@ -549,6 +597,15 @@ import { togglePlazaMusic, stopPlazaMusic, sfx, speak, unlock, setSound, voiceNa
     st.settings.guided = st.settings.guided === false;
     renderGuide();
     persist();
+  };
+  $('input-swap').onclick = () => {
+    const typing = game.mode !== 'type';
+    game.mode = typing ? 'type' : 'voice';
+    $('input-swap').textContent = typing ? 'Micro' : 'Clavier';
+    $('voice-ask').hidden = typing;
+    $('type-ask').hidden = !typing;
+    mic.ready(!typing && !busy);
+    if(typing) $('answer').focus();
   };
   $('btn-hint').onclick = showHint;
   $('btn-show').onclick = () => reveal(null);

@@ -1,3 +1,4 @@
+import { voiceChoices, pauseVoice } from './voice-input.js';
 import { load } from './store.js';
 
 // Each choice carries the next line in both languages. At a goal turn all
@@ -127,14 +128,15 @@ export async function openDialogue(index) {
     modal.remove();
   };
   const body = add(modal, 'section', '');
-  let game;
+  let game, clearVoice;
   function phrase(es, fr) {
     add(body, 'p', es, 'line').lang = 'es';
     add(body, 'p', fr, 'meaning');
-    if (hasVoice()) add(body, 'button', 'Écouter', 'listen').onclick = () => speak(es, rate);
+    if (hasVoice()) add(body, 'button', 'Écouter', 'listen').onclick = () => { pauseVoice(); speak(es, rate); };
   }
   function screen(text) {
     window.speechSynthesis?.cancel();
+    clearVoice?.();
     body.replaceChildren();
     const label = add(body, 'h2', text);
     label.tabIndex = -1;
@@ -158,10 +160,14 @@ export async function openDialogue(index) {
         if (!correct) {
           add(body, 'p', 'Pour exprimer ton intention', 'goal');
           phrase(target[0], target[1]);
-        } else if (target) sfx.ok();
+        } else if (target) {
+          sfx.ok();
+          window.dispatchEvent(new CustomEvent('answer-feedback', { detail: { right: true } }));
+        }
         add(body, 'button', game.question ? 'Continuer' : 'Voir le bilan', 'next').onclick = play;
       };
     });
+    clearVoice = voiceChoices(body, body.querySelectorAll('.reply'));
   }
   function finish() {
     const scored = game.turns.filter(t => t.target);

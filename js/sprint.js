@@ -1,47 +1,9 @@
+import { startSprintMusic, stopSprintMusic, sfx } from './audio.js';
 import { makeQuiz } from './quiz.js';
 import { names } from './directions.js';
 import { load } from './store.js';
 
 const seconds = 30;
-
-// Two bars of son clave, with a low drum joining in the last 15 seconds.
-function percussion() {
-  let ctx, timer, beat = 0;
-  function stop() {
-    clearInterval(timer);
-    ctx?.close().catch(() => {});
-    ctx = null;
-  }
-  function start(remaining) {
-    if (ctx || !load().settings.sound) return;
-    try {
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
-      ctx.resume().catch(() => {});
-    } catch { return; }
-    let time = ctx.currentTime + 0.02;
-    timer = setInterval(() => {
-      if (time < ctx.currentTime) time = ctx.currentTime;
-      while (time <= ctx.currentTime + 0.08) {
-        const left = remaining();
-        const clave = [0, 3, 6, 10, 12].includes(beat);
-        if (clave || (left < 15 && [4, 7, 11, 15].includes(beat))) {
-          const osc = ctx.createOscillator(), gain = ctx.createGain();
-          osc.frequency.setValueAtTime(clave ? 1450 : 260, time);
-          if (!clave) osc.frequency.exponentialRampToValueAtTime(145, time + 0.1);
-          gain.gain.setValueAtTime(0.0001, time);
-          gain.gain.exponentialRampToValueAtTime(clave ? 0.08 : 0.15, time + 0.003);
-          gain.gain.exponentialRampToValueAtTime(0.0001, time + (clave ? 0.05 : 0.13));
-          osc.connect(gain).connect(ctx.destination);
-          osc.start(time);
-          osc.stop(time + 0.14);
-        }
-        beat = (beat + 1) % 16;
-        time += 30 / (96 + (seconds - left) * 1.6);
-      }
-    }, 30);
-  }
-  return { start, stop };
-}
 
 export function openSprint(group) {
   const modal = document.createElement('dialog');
@@ -62,7 +24,6 @@ export function openSprint(group) {
   const bar = add(modal, 'div', '', 'sprint-bar');
   const counter = add(bar, 'strong', '30 s');
   counter.setAttribute('role', 'timer');
-  const pulse = percussion();
   const mute = add(bar, 'button', 'Rythme');
   mute.hidden = !load().settings.sound || !(window.AudioContext || window.webkitAudioContext);
   mute.setAttribute('aria-pressed', String(!mute.hidden));
@@ -89,22 +50,22 @@ export function openSprint(group) {
     left = remaining();
     deadline = null;
     clearInterval(ticker);
-    pulse.stop();
+    stopSprintMusic();
     pause.hidden = true;
   }
   function beginTimer() {
     if (!left) return;
     deadline = performance.now() + left * 1000;
     pause.hidden = false;
-    if (mute.getAttribute('aria-pressed') === 'true') pulse.start(remaining);
+    if (mute.getAttribute('aria-pressed') === 'true') startSprintMusic(quiz.summary().score, remaining);
     ticker = setInterval(update, 80);
     update();
   }
   mute.onclick = () => {
     const active = mute.getAttribute('aria-pressed') !== 'true';
     mute.setAttribute('aria-pressed', String(active));
-    if (active && deadline != null) pulse.start(remaining);
-    else pulse.stop();
+    if (active && deadline != null) startSprintMusic(quiz.summary().score, remaining);
+    else stopSprintMusic();
   };
   pause.onclick = () => {
     if (deadline == null) return;
@@ -165,6 +126,13 @@ export function openSprint(group) {
         if (right === undefined) return;
         stop();
         if (number <= 5) update();
+        if (right) {
+          window.dispatchEvent(new CustomEvent('answer-feedback', { detail: { right: true } }));
+          if (mute.getAttribute('aria-pressed') === 'true') {
+            if (quiz.done()) sfx.fanfare();
+            else sfx.ok();
+          }
+        }
         for (const option of list.children) {
           option.disabled = true;
           if (option.textContent === item.es) option.className = 'quiz-right';
@@ -187,6 +155,7 @@ export function openSprint(group) {
   document.body.append(modal);
   modal.showModal();
   heading('Révision express', '5 questions en 30 secondes');
+  if (!mute.hidden) add(body, 'p', 'Chaque bonne réponse enrichit le rythme.');
   add(body, 'p', 'Le chrono s’arrête pendant les corrections. À zéro, continue à ton rythme, sans pénalité.');
   add(body, 'button', 'Démarrer', 'quiz-next').onclick = begin;
 }

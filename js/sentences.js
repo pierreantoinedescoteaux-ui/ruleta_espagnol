@@ -136,8 +136,9 @@ function french(inf, tense, subject) {
     // In “se rappeler le chemin”, the direct object follows the verb.
     const agreement = etre && verb !== 'rappeler' ? feminine + plural : '';
     form = reflexive + aux + ' ' + part + agreement;
-  } else if (tense === 'fut') {
-    form = reflexive + future + ['ai', 'as', 'a', 'ons', 'ez', 'ont'][i];
+  } else if (tense === 'fut' || tense === 'cond') {
+    const endings = tense === 'cond' ? ['ais', 'ais', 'ait', 'ions', 'iez', 'aient'] : ['ai', 'as', 'a', 'ons', 'ez', 'ont'];
+    form = reflexive + future + endings[i];
   } else {
     form = reflexive + (present ? present.split(' ')[i] : stem + ['e', 'es', 'e', 'ons', 'ez', 'ent'][i]);
   }

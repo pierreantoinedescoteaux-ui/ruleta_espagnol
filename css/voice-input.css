@@ -1,0 +1,21 @@
+.voice-input {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  margin: 12px 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.voice-input button[type="button"] {
+  background: #163b91;
+  color: #fff;
+  border: 0;
+  border-radius: 14px;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 800;
+  padding: 8px 12px;
+}
+.voice-input [role=status] { flex: 1 1 110px; font-size: 14px }
+.voice-input small { flex-basis: 100%; font-size: 13px }

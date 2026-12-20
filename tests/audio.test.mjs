@@ -1,0 +1,124 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+let version = 0;
+async function fixture(t) {
+  const hits = [], buses = [], timers = new Set();
+  const browser = new EventTarget();
+  const page = new EventTarget();
+  const speech = {
+    getVoices: () => [{lang:'es-CO', name: 'Colombia'}],
+    cancel() { this.speaking = false; },
+    speak(utterance) { this.last = utterance; this.speaking = true; },
+  };
+  browser.speechSynthesis = speech;
+  browser.navigator = { userActivation: {hasBeenActive: true} };
+  const gain = () => ({
+    gain: {value: 1, setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {}},
+    disconnect() { this.off = true; },
+    connect(out) { if (out === ctx.destination) buses.push(this); return out; },
+  });
+  const node = () => ({
+    playbackRate: {}, frequency: {}, connect(out) { return out; }, stop() {},
+    start() { hits.push(this.buffer || 'pluck'); },
+  });
+  const ctx = {destination: {}, currentTime: 0, createGain: gain,
+    createBufferSource: node, createOscillator: node, decodeAudioData: value => value};
+  browser.AudioContext = class { constructor() { return ctx; } };
+  Object.assign(globalThis, {
+    window: browser, document: page,
+    SpeechSynthesisUtterance: class { constructor(text) { this.text = text; } },
+  });
+  t.mock.method(globalThis, 'fetch', async url => ({arrayBuffer: () => url.pathname.split('/').pop()}));
+  t.mock.method(globalThis, 'setInterval', fn => { timers.add(fn); return fn; });
+  t.mock.method(globalThis, 'clearInterval', fn => timers.delete(fn));
+  t.after(() => {
+    delete globalThis.window;
+    delete globalThis.document;
+    delete globalThis.SpeechSynthesisUtterance;
+  });
+  function run(seconds = 6) {
+    for (let i = 0; i < seconds * 10; i++) {
+      ctx.currentTime += 0.1;
+      for (const fn of timers) fn();
+    }
+  }
+  const audio = await import('../js/audio.js?test=' + (++version));
+  return { audio, hits, buses, browser, page, speech, timers, run };
+}
+
+test('the world waits for interaction, disarms on navigation and stops on hide', async t => {
+  const {audio, browser, page, timers, buses} = await fixture(t);
+  browser.navigator.userActivation.hasBeenActive = false;
+  assert.equal(audio.startPlazaMusic(), true);
+  assert.equal(timers.size, 0);
+  audio.stopPlazaMusic();
+  browser.dispatchEvent(new Event('click'));
+  assert.equal(timers.size, 0);
+  audio.startPlazaMusic();
+  browser.dispatchEvent(new Event('keydown'));
+  assert.equal(timers.size, 1);
+  audio.startPlazaMusic();
+  assert.equal(timers.size, 1);
+  audio.configureAudio({musicVolume: 25});
+  assert.equal(buses[0].gain.value, 0.25);
+  page.hidden = true;
+  page.dispatchEvent(new Event('visibilitychange'));
+  assert.equal(timers.size, 0);
+  assert.ok(buses[0].off);
+});
+
+test('speech and the microphone immediately silence effects and the session bed', async t => {
+  const {audio, buses, timers, run, speech, hits} = await fixture(t);
+  assert.equal(audio.startSessionMusic(), false);
+  audio.configureAudio({sessionMusic: true, musicVolume: 50});
+  audio.startSessionMusic();
+  audio.sfx.good();
+  assert.equal(buses[0].gain.value, 0.2);
+  audio.speak('¡Vamos!');
+  assert.equal(speech.last.lang, 'es-CO');
+  assert.equal(buses[0].gain.value, 0);
+  assert.ok(buses[1].off);
+  hits.length = 0;
+  run();
+  audio.sfx.good();
+  assert.equal(hits.length, 0);
+  audio.setMicActive(true);
+  audio.speak('Silencio');
+  assert.equal(speech.speaking, false);
+  run();
+  assert.equal(hits.length, 0);
+  audio.setMicActive(false);
+  run();
+  assert.ok(hits.length > 0);
+  audio.configureAudio({sessionMusic:false});
+  assert.equal(timers.size, 0);
+});
+
+test('sprint layers use real samples, without starting multiple clocks', async t => {
+  const {audio, timers, hits, run} = await fixture(t);
+  audio.unlock();
+  await new Promise(resolve => setImmediate(resolve));
+  audio.startSprintMusic(0, () => 30);
+  run();
+  assert.deepEqual([...new Set(hits)], ['clave.wav']);
+  audio.startSprintMusic(4, () => 15);
+  assert.equal(timers.size, 1);
+  run();
+  for (const name of ['clave', 'conga', 'maracas', 'muted', 'bongo']) {
+    assert.ok(hits.includes(name + '.wav'));
+    const wav = await readFile(new URL('../assets/sounds/' + name + '.wav', import.meta.url));
+    assert.equal(wav.toString('ascii', 0, 4), 'RIFF');
+  }
+  audio.stopSprintMusic();
+  hits.length = 0;
+  audio.sfx.gate();
+  assert.ok(hits.includes('bongo.wav') && hits.includes('conga.wav'));
+  audio.setSound(false);
+  hits.length = 0;
+  audio.sfx.fanfare();
+  audio.startSprintMusic(1, () => 15);
+  assert.equal(hits.length, 0);
+  assert.equal(timers.size, 0);
+});

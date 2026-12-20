@@ -1,8 +1,8 @@
 #v-map, #course-gate {
-  --navy: #102f48;
+  --navy: #182e73;
   --mint: #087466;
-  --gold: #ffcd23;
-  --paper: #fffaf0;
+  --gold: #ffbb2f;
+  --paper: #fff6e0;
   --slate: #486073;
   --edge: #dfded3;
   background: var(--paper);
@@ -10,41 +10,153 @@
   color-scheme: light;
 }
 #v-map {
+  --green: #00685d;
+  --coral: #bc2056;
+  --paper: #fff5d9;
   width: min(100%, 540px);
   margin: auto;
-  padding: 0 clamp(14px, 4.5vw, 24px) 24px;
+  padding-bottom: 24px;
+  color: var(--navy);
 }
-.map-head, .map-unit header {
+.atlas {
+  background: linear-gradient(#fff6e0, #9af1df 85px);
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+.atlas > div { display: flex; align-items: center; justify-content: space-between; margin: 0 5% }
+.atlas h1 { font-size: clamp(31px, 9.2vw, 48px); font-weight: 800; margin: 0; line-height: 1.1; letter-spacing: -.045em }
+.atlas p { margin: 4px 5% 0; font-size: clamp(13px, 3.65vw, 17px); font-weight: 700 }
+.atlas a {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+  gap: 8px;
+  place-items: center;
+  padding: 0 15px;
+  min-height: 44px;
+  font-size: 15px;
+  background: var(--navy);
+  color: var(--paper);
+  font-weight: 800;
+  text-decoration: none;
+  border-radius: 24px;
 }
+.atlas a::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  transform: rotate(-45deg);
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+}
+.geography {
+  position: relative;
+  aspect-ratio: 400 / 426;
+  background: url(../assets/colombia.svg) center/contain no-repeat;
+}
+.geography > svg { position: absolute; width: 100%; height: 100%; inset: 0 }
+.geography polyline {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 3.5;
+  stroke-dasharray: 3 7;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px #fff7c9);
+}
+.geography [data-pin] { cursor: pointer }
+.geography line { stroke: var(--navy); stroke-width: 2; filter: drop-shadow(0 1px var(--paper)) }
+.geography [data-pin] > circle { fill: var(--paper); stroke: var(--navy); stroke-width: 2.5 }
+.geography text { fill: var(--navy); font: 900 12px system-ui; text-anchor: middle }
+.geography .here > circle { fill: var(--gold); stroke-width: 7 }
+.geography .visited > circle { fill: var(--navy); stroke: var(--paper) }
+.geography .visited text { fill: var(--paper) }
+.geography [data-pin] .pin-hit { fill: transparent; stroke: none }
+.city-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  translate: 0 -50%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  min-height: 44px;
+  font-size: clamp(13px, 4vw, 20px);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.city-label.west { translate: -100% -50% }
+.city-label span {
+  display: block;
+  min-width: 50px;
+  background: var(--paper);
+  border: 2px solid var(--navy);
+  color: var(--navy);
+  padding: .36em .5em;
+  border-radius: 99px;
+  box-shadow: 0 3px var(--navy);
+}
+.city-label[aria-current] span { background: var(--gold); box-shadow: 0 3px var(--coral) }
+.city-label:active span { transform: translateY(2px) }
+.city-stamp {
+  position: absolute;
+  width: clamp(36px, 12vw, 61px);
+  left: -49%;
+  filter: drop-shadow(0 2px 0 #fff5db);
+}
+.west .city-stamp { left: 5%; bottom: 74%; width: clamp(26px, 8.3vw, 44px) }
+[data-city="4"] .city-stamp { left: -70% }
+[data-city="5"] .city-stamp { left: 106% }
+.map-head, .map-unit header { display: flex; justify-content: space-between; align-items: center }
 .map-head {
   position: sticky;
   top: 0;
   z-index: 2;
-  background: var(--paper);
-  padding: max(18px, env(safe-area-inset-top)) 0 14px;
-}
-.map-head h1 { font-size: 30px; line-height: 1.15; margin: 0; letter-spacing: -.025em }
-.map-head strong { font-size: 14px; color: var(--mint); font-weight: 800 }
-.map-unit header {
-  border-radius: 20px;
   background: var(--navy);
   color: white;
-  padding: 13px 20px;
+  padding: 5px 5%;
+}
+.map-head button {
+  background: transparent;
+  color: white;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  font-weight: 800;
+}
+.map-head strong { font-size: 15px; color: var(--gold) }
+.map-unit { --banner: #ffc828 }
+.map-unit[data-unit="1"] { --banner: #80d3b1 }
+.map-unit[data-unit="2"] { --banner: #ff9563 }
+.map-unit[data-unit="3"] { --banner: #ffb6bc }
+.map-unit[data-unit="4"] { --banner: #83ccea }
+.map-unit[data-unit="5"] { --banner: #bad959 }
+.map-unit header {
+  background: var(--banner);
+  padding-left: 6%;
+  scroll-margin-top: 55px;
+  border-block: 2px solid var(--navy);
+}
+.map-unit header div { padding: 14px 0 }
+.map-unit header .unit-stamp {
+  object-fit: contain;
+  width: 33%;
+  margin-right: 4%;
+  filter: drop-shadow(0 4px 0 #ffffffa6);
+  height: auto;
+  aspect-ratio: 1;
+  padding: 4px;
 }
 .map-unit header small, #course-gate header small {
   font-size: 12px;
   letter-spacing: .12em;
   font-weight: 800;
   text-transform: uppercase;
-  color: var(--gold);
 }
-.map-unit header h2 { margin: 2px 0 0; font-size: clamp(22px, 6.5vw, 28px) }
-.map-unit header span { color: #e2f0f4; font-weight: 800; font-size: 15px }
-.map-trail { position: relative; padding: 0 }
+#course-gate header small { color: var(--gold) }
+.map-unit h2 {
+  font: 800 clamp(31px, 9.3vw, 50px)/1 "Baloo 2", system-ui;
+  letter-spacing: -.055em;
+  margin: 5px 0 7px;
+}
+.map-unit header b { font-size: clamp(15px,4vw,20px); font-weight: 800 }
+.map-trail { position: relative; margin-inline: 5% }
 .map-trail > svg {
   position: absolute;
   inset: 0;
@@ -52,7 +164,7 @@
   height: 100%;
   pointer-events: none;
   fill: none;
-  stroke: #d4dcd8;
+  stroke: #d7cfae;
   stroke-width: 6;
   stroke-linecap: round;
 }
@@ -61,7 +173,7 @@
   display: block;
   position: relative;
   width: 100%;
-  height: 7rem;
+  height: 6.6rem;
   scroll-margin-block: 80px;
   border: none;
   border-radius: 16px;
@@ -91,7 +203,7 @@
 .map-stop.pass .map-dot { --face: #078475; --rim: #056658; color: white }
 .map-stop.play .map-dot {
   --face: var(--gold);
-  --rim: #d59111;
+  --rim: var(--coral);
   width: 70px;
   height: 70px;
   color: var(--navy);
@@ -99,7 +211,8 @@
   box-shadow: 0 5px var(--rim), 0 0 0 5px var(--paper), 0 0 0 8px #f8dc81;
 }
 .map-stop.play svg, .map-stop:last-child svg { width: 29px; height: 29px }
-.map-stop:last-child .map-dot { border-radius: 20px }
+.map-stop:last-child .map-dot { border-radius: 20px; background: var(--banner); color: var(--navy); border-color: var(--navy); --rim: var(--navy) }
+.map-stop.pass:last-child .map-dot { background: var(--mint); color: white }
 .map-caption {
   position: absolute;
   top: 50%;

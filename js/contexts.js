@@ -1,12 +1,12 @@
-import { phrases } from './situations.js';
+import { voiceInput, stopVoice } from './voice-input.js';
+import { phrases, formsFor, checkPhrase } from './situations.js';
 import { openDialogue } from './dialogue.js';
 import { openSprint } from './sprint.js';
 const slugs = ['cafe','bus','salsa','gym'];
 import { cafe } from './cafe-data.js';
 import { vocabGroups } from './vocab.js';
 import { groups } from './lexicon-data.js';
-import { VERBS } from './verbs.js';
-import { conjugate } from './conjugate.js';
+
 import { openQuiz } from './quiz.js';
 import { starButton } from './stars.js';
 import { speak, hasVoice } from './audio.js';
@@ -17,7 +17,7 @@ const questions = groups.find(group => group.title === 'Poser des questions');
 const places = [
   {
     label: 'Au café', title: 'Un café à Cartagena', group: cafe,
-    verb: 'tomar', object: 'un tinto', fr: ['Je prends', 'J’ai pris', 'Je vais prendre'], end: 'un café noir.',
+    verb: 'tomar',
     note: 'En Colombie, un tinto est un café noir. Pour demander du lait, commande un café con leche.',
   },
   {
@@ -26,17 +26,16 @@ const places = [
       ...questions.items.filter(item => ['dónde', 'adónde', 'cómo'].includes(item.es)),
       ...topic('Dans les transports').items,
     ] },
-    verb: 'llegar', object: 'a la terminal', fr: ['J’arrive', 'Je suis arrivé(e)', 'Je vais arriver'], end: 'à la gare routière.',
+    verb: 'llegar',
     note: 'Pour demander le chemin, ajoute « cómo » devant le verbe. ¿Cómo llego a la terminal?',
   },
   {
     label: 'Salsa', title: 'Une soirée à Cali', group: topic('Une soirée salsa à Cali'),
-    verb: 'bailar', object: 'salsa', fr: ['Je danse', 'J’ai dansé', 'Je vais danser'], end: 'la salsa.',
+    verb: 'bailar',
     note: 'Pour inviter quelqu’un, passe de « je » à « nous ». ¿Bailamos? signifie « On danse ? ».',
   },
   {
-    label:'Gym', title:'À la salle de sport', verb:'entrenar', object:'en el gimnasio',
-    fr:['Je m’entraîne','Je me suis entraîné(e)','Je vais m’entraîner'], end:'à la salle de sport.',
+    label:'Gym', title:'À la salle de sport', verb: 'entrenar',
     note:'Pour partager une machine, demande « ¿Nos turnamos? » (On alterne ?).',
     group:{title:'À la salle de sport',items:[
       ['el gimnasio','la salle de sport','¿Dónde está el gimnasio?','Où est la salle de sport ?'],
@@ -53,14 +52,16 @@ const places = [
   },
 ];
 const times = [
-  ['pres', 'Présent', 'Pour dire ce que tu fais, remplace -ar par -o avec yo.'],
-  ['pret', 'Passé', 'Pour une action terminée, remplace -ar par -é avec yo. Pense à l’accent.'],
-  ['irA', 'Futur proche', 'Pour parler de ton projet, garde le verbe à l’infinitif après voy a.'],
+  ['pres', 'Présent', 'Une action actuelle ou une habitude. Avec les verbes en -ar, utilise -o avec yo, -as avec tú et -amos avec nosotros.'],
+  ['pret', 'Passé', 'Une action terminée. Pour les verbes en -ar, utilise -é avec yo, -aste avec tú et -amos avec nosotros.'],
+  ['irA', 'Futur proche', 'Un projet ? Conjugue ir, puis ajoute a et l’infinitif. Par exemple, « vamos a » signifie « nous allons ».'],
+  ['cond', 'Conditionnel', 'Pour imaginer une possibilité, garde l’infinitif et ajoute -ía, -ías ou -íamos avec yo, tú ou nosotros. Comme « je ferais », pas « je ferai ».'],
 ];
+const subjects = ['yo', 'tú', 'él / ella / usted', 'nosotros', 'ellos / ellas / ustedes'];
 
 export function renderContexts(root, slug) {
   root.innerHTML = `<div class="contexts">
-    <header><a href="#accueil">← La plaza</a><small>Colombie · Pratique libre</small><h1>Situations</h1></header>
+    <header><a href="#plaza">← La plaza</a><small>Colombie · Pratique libre</small><h1>Situations</h1></header>
     <div class="context-place" role="group" aria-label="Situation"></div>
     <article>
       <h2></h2><span class="context-inf" lang="es"></span>
@@ -68,29 +69,38 @@ export function renderContexts(root, slug) {
       <div aria-live="polite">
         <p class="context-es" lang="es"><mark></mark> <span></span></p>
         <p class="context-fr"></p>
+        <p role="status" class="context-result"></p>
         <p class="context-rule"></p>
       </div>
-      <button class="context-listen">Écouter la phrase</button>
+      <details class="context-table"><summary>Voir la conjugaison</summary><table></table></details>
+      <div class="context-audio"><button class="context-listen">Écouter</button>
+      <select aria-label="Vitesse d’écoute"><option value="lent">Lent</option><option value="normal">Normal</option><option value="natif">Rapide</option></select></div>
+      <div class="context-level" role="group" aria-label="Difficulté"></div>
       <button class="context-drill">Varier la phrase →</button>
       <form class="context-form" hidden>
         <label for="variant"></label>
         <input id="variant" lang="es" placeholder="Forme espagnole" required autocomplete="off" spellcheck="false">
         <button>Vérifier</button>
-        <span role="status"></span>
+        <div class="context-voice"></div>
+        <button type="button" class="context-skip">Voir la réponse</button>
+
       </form>
     </article>
-    <p class="context-note"></p>
+    <section class="context-extra"><p class="context-note"></p>
     <button class="context-cafe">Leçon guidée · Au café →</button>
     <div class="context-modes"><button>Conversation</button><button>Sprint · 30 s</button></div>
     <div class="context-head"><h3></h3><button>Quiz · 5 questions</button></div>
-    <div class="context-words"></div>
+    <div class="context-words"></div></section>
   </div>`;
   const get = q => root.querySelector(q);
   let current = places[0];
   let time = 0;
   const listen = get('.context-listen');
-  listen.hidden = !hasVoice();
-  listen.onclick = () => speak(get('.context-es').textContent, load().settings.rate);
+  const speed = get('.context-audio select');
+  speed.value = load().settings.rate || 'normal';
+  listen.onclick = () => speak(get('.context-es').textContent.trim(), speed.value);
+  window.addEventListener('hashchange', () => { stopVoice(); window.speechSynthesis?.cancel(); }, {once:true});
+  get('.context-extra').addEventListener('click', e => { if (e.target.closest('button:not(.save-word)')) showTime(time); }, true);
   get('.context-modes button').onclick = () => openDialogue(places.indexOf(current));
   get('.context-modes button + button').onclick = () => openSprint(current.group);
   get('.context-head button').onclick = () => openQuiz(current.group);
@@ -112,55 +122,106 @@ export function renderContexts(root, slug) {
   }
 
   const drillForm = get('.context-form');
+  const voice = get('.context-voice');
+  const field = get('#variant');
+  const drill = get('.context-drill');
+  const audio = get('.context-audio');
+  const table = get('.context-table');
+  const result = get('.context-result');
+  let full = false;
+  let deck = [];
   let last;
-  get('.context-drill').onclick = () => {
-    const pool = phrases(places.indexOf(current), times[time][0]).filter(row => row.es !== last);
-    const row = pool[Math.floor(Math.random()*pool.length)];
+  function clearVoice() {
+    stopVoice();
+    voice.replaceChildren();
+    window.speechSynthesis?.cancel();
+  }
+  function grammar(row) {
+    const [key, label, rule] = times[time];
+    get('.context-rule').textContent = key === 'pret' && row.form === 'llegué'
+      ? 'Action terminée. Pour garder le son de « g » devant -é, llegar prend un u. On écrit llegué.'
+      : rule;
+    get('.context-rule').hidden = false;
+    get('.context-inf').textContent = subjects[row.person] + ' · ' + row.inf;
+    get('.context-table summary').textContent = row.inf + ' · ' + label + ' · 5 formes';
+    get('.context-table table').innerHTML = formsFor(row.inf,key).map((form,i) =>
+      `<tr class="${row.person === i ? 'selected' : ''}" lang="es"><th scope="row">${subjects[i]}</th><td>${form}</td></tr>`).join('');
+    table.open = false;
+    table.hidden = false;
+    audio.hidden = !hasVoice();
+  }
+  function prompt() {
+    clearVoice();
+    if (!deck.length) deck = phrases(places.indexOf(current), times[time][0]);
+    let i = Math.floor(Math.random()*deck.length);
+    if (deck[i].es === last && deck.length > 1) i = (i+1)%deck.length;
+    const [row] = deck.splice(i,1);
     last = row.es;
     drillForm.hidden = false;
-    get('mark').textContent = row.cue;
+    drill.hidden = true;
+    get('mark').textContent = full ? '' : row.cue;
     get('.context-es span').textContent = '';
     get('.context-fr').textContent = row.fr;
     get('.context-inf').textContent = row.inf;
-    get('.context-rule').hidden = true;
-    listen.hidden = true;
-    const field = get('input');
-    const result = get('[role=status]');
+    get('.context-rule').hidden = table.hidden = audio.hidden = true;
     result.textContent = '';
     field.value = '';
     field.disabled = false;
-    get('form button').hidden = false;
-    get('label').textContent = 'Complète avec '+row.inf+' au '+times[time][1].toLowerCase()+'.';
-    field.focus();
-    drillForm.onsubmit = e => {
-      e.preventDefault();
-      const answer = field.value.toLowerCase().trim().replace(/ +/g,' ').normalize();
-      result.textContent = answer === row.form ? '¡Eso! Bien joué !' : 'À retenir · '+row.form;
-      get('mark').textContent = row.es;
-      get('.context-rule').textContent = 'Forme à retenir · ' + row.inf + ' → ' + row.form;
-      get('.context-rule').hidden = false;
+    field.placeholder = full ? 'Ta phrase en espagnol' : 'Le verbe conjugué';
+    const check = get('.context-form button');
+    const skip = get('.context-skip');
+    skip.hidden = check.hidden = false;
+    get('.context-form label').textContent = full
+      ? 'Traduis la phrase avec ' + row.inf + '. Le pronom est facultatif.'
+      : 'Complète avec ' + row.inf + ' au ' + times[time][1].toLowerCase() + '.';
+    function verify(text, spoken = false) {
+      if (field.disabled || drillForm.hidden) return false;
+      const grade = checkPhrase(text, row, full);
+      const right = grade !== 'miss';
+      field.value = text;
+      if (spoken && !right) {
+        result.textContent = '';
+        return false;
+      }
       field.disabled = true;
-      get('form button').hidden = true;
-      listen.hidden = !hasVoice();
-      get('.context-drill').focus();
-    };
-  };
-  function showTime(i) {
-    drillForm.hidden = true;
-    get('.context-inf').textContent = 'yo · ' + current.verb;
-    get('.context-rule').hidden = false;
-    listen.hidden = !hasVoice();
-    time = i;
-    const verb = VERBS.find(v => v.inf === current.verb) || {inf: current.verb};
-    const [key, , rule] = times[i];
-    const form = conjugate(verb, key)[0];
-    get('mark').textContent = form[0].toUpperCase() + form.slice(1);
-    get('.context-es span').textContent = current.object + '.';
-    get('.context-fr').textContent = current.fr[i] + ' ' + current.end;
-    get('.context-rule').textContent = key === 'pret' && verb.inf === 'llegar'
-      ? 'Pour garder le son de « g » devant -é, llegar prend un u. On écrit llegué.'
-      : rule;
+      drillForm.hidden = true;
+      clearVoice();
+      result.textContent = !right ? (text ? 'Ta réponse « ' + text + ' » diffère du modèle.' : 'Répète le modèle à voix haute.') :
+        grade === 'accent' ? 'Bonne réponse ! Regarde les accents dans le modèle.' : '¡Eso! Bien joué !';
+      result.classList.toggle('right', right);
+      get('mark').textContent = row.es;
+      grammar(row);
+      skip.hidden = check.hidden = true;
+      drill.hidden = false;
+      drill.textContent = 'Phrase suivante →';
+      drill.focus({preventScroll:true});
+      get('.context-es').scrollIntoView({block:'nearest'});
+      if (right) window.dispatchEvent(new CustomEvent('answer-feedback', {detail:{right:true}}));
+      return right;
+    }
+    drillForm.onsubmit = e => { e.preventDefault(); verify(field.value); };
+    skip.onclick = () => verify('');
+    voiceInput(voice, text => verify(text,true));
   }
+  drill.onclick = prompt;
+  function showTime(i) {
+    clearVoice();
+    time = i;
+    result.textContent = "";
+    deck = [];
+    drillForm.hidden = true;
+    drill.hidden = false;
+    drill.textContent = full ? 'Traduire une phrase →' : 'Varier la phrase →';
+    const row = phrases(places.indexOf(current), times[i][0])[0];
+    get('mark').textContent = row.form[0].toUpperCase() + row.form.slice(1);
+    get('.context-es span').textContent = row.cue.split('___ ')[1];
+    get('.context-fr').textContent = row.fr;
+    grammar(row);
+  }
+  selector(get('.context-level'), ['Verbe seul', 'Phrase entière'], i => {
+    full = i === 1;
+    showTime(time);
+  });
 
   function showPlace(i) {
     current = places[i];
