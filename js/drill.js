@@ -1,3 +1,4 @@
+import { verbButton } from './verb-sheet.js';
 import { VERBS, SUBJECTS } from './verbs.js';
 import { conjugate, regular } from './conjugate.js';
 import { weakItems, itemKey } from './store.js';
@@ -68,8 +69,8 @@ export function openDrill(st, start) {
     const forms=conjugate(v,tense);
     const cue=irregular ? 'Observe les formes de '+v.inf+' ('+v.fr+'). Compare la première personne avec les autres.' : tip;
     get('article').innerHTML=`<strong>${v.inf} → ${forms[0]}</strong> ${irregular?'':'· '+meaning}
-      <p>${cue}</p><details><summary>Les cinq formes</summary>
-      ${['yo','tú','él / usted','nosotros','ellos / ustedes'].map((p,i)=>'<div lang="es">'+p+' · <b>'+forms[i]+'</b></div>').join('')}</details>`;
+      <p>${cue}</p>`;
+    get('article').append(verbButton(v.inf,{tense,label:'Conjugaison'}));
   }
   get('.go').onclick=()=>{dialog.close();start({tense,irregular,target:weak?.tense===tense ? weak : undefined})};
   draw();

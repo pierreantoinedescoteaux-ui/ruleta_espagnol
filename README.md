@@ -1,5 +1,7 @@
 # Ruleta · Spanish conjugation roulette
 
+**v1.9 candidate** · `feature/pratique` starts practice from Accueil, unlocked map stops or any plaza location. The book opens the reference. Swipe the verb table to change tense. See [lesson design and source notes](docs/LESSONS.md).
+
 **v1.8 candidate** · `feature/repaso` adds spoken or typed vocabulary recall. Open **Lexique → Mes mots → De mémoire** with even one saved word. See [the review schedule and migration notes](docs/project.md).
 
 **v1.7 preview** · `feature/aventura` includes a six-city grammar map and an open 3D plaza. Open **Réglages** to check the version and turn on world music, quiet lesson music or automatic speech input. Browser speech recognition may transmit audio to the browser provider.

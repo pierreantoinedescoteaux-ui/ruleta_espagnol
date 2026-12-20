@@ -1,9 +1,9 @@
 import { units } from './course.js';
-import { conjugate } from './conjugate.js';
-import { TENSES, VERBS } from './verbs.js';
+import { showTable } from './verb-sheet.js';
+import { VERBS } from './verbs.js';
 
-const subjects = ['yo', 'tú', 'él / ella / usted', 'nosotros / nosotras', 'ellos / ellas / ustedes'];
 const symbols = {
+  book: '<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/>',
   lock: '<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/>',
   play: '<path fill="currentColor" d="M7 4 20 12 7 20Z"/>',
   pass: '<path d="m4 12 5 5L20 6"/>',
@@ -129,12 +129,15 @@ function trail(unit, i, progress) {
     if (j === 4) break;
     const state = step < progress ? 'pass' : step === progress ? 'play' : 'lock';
     const cue = { pass: j === 3 ? 'Réussi' : 'Réussie', play: 'À toi', lock: 'Aperçu' }[state];
-    buttons += `<button type="button" class="map-stop ${state} ${x > 50 ? 'on-right' : ''}"
-        style="--x:${x}%" data-step="${step}" aria-haspopup="dialog" ${state === 'play' ? 'aria-current="step"' : ''}>
+    buttons += `<div class="map-row"><button type="button" class="map-stop ${state} ${x > 50 ? 'on-right' : ''}"
+        style="--x:${x}%" data-step="${step}" ${state==='lock'?'aria-haspopup="dialog"':''} ${state === 'play' ? 'aria-current="step"' : ''}>
       <span class="map-dot">${icon(j === 3 ? 'cup' : state)}</span>
       <span class="map-caption"><small>${j === 3 ? 'Défi' : `Ronde ${j + 1}`} · ${cue}</small>
         <b>${j === 3 ? unit.title : roundTitle(unit, j)}</b></span>
-    </button>`;
+    </button>
+    ${state==='lock'?'':`<button class="map-book" data-book="${step}" aria-haspopup="dialog"
+      aria-label="Fiche · ${roundTitle(unit,j)}">${icon('book')}</button>`}
+    </div>`;
   }
   return `<section class="map-unit" data-unit="${i}">
     <header tabindex="-1">
@@ -176,7 +179,15 @@ export function renderMap(st, start) {
   });
   map.querySelectorAll('[data-step]').forEach(button => {
     const step = Number(button.dataset.step);
-    button.onclick = () => openGate(st, start, Math.floor(step / 4), step % 4);
+    const preview = () => openGate(st, start, Math.floor(step / 4), step % 4);
+    if (step > progress) button.onclick = preview;
+    else {
+      button.onclick = () => {
+        returningFromRound = true;
+        start(Math.floor(step / 4), step % 4);
+      };
+      map.querySelector(`[data-book="${step}"]`).onclick = preview;
+    }
   });
   if (returningFromRound) jump(target, 'center');
   returningFromRound = false;
@@ -184,13 +195,12 @@ export function renderMap(st, start) {
 
 function fillTable(gate, unit, j) {
   const tabs = gate.querySelector('.gate-verbs');
-  const table = gate.querySelector('table');
+  const table = gate.querySelector('.verb-sheet');
   function show(inf) {
     const verb = VERBS.find(v => v.inf === inf);
     tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.textContent === inf));
-    table.innerHTML = `<caption><b lang="es">${inf}</b> · ${verb.fr}</caption>
-      <tbody lang="es">${conjugate(verb, unit.tense).map((form, i) =>
-        `<tr><th scope="row">${subjects[i]}</th><td>${form}</td></tr>`).join('')}</tbody>`;
+    gate.querySelector('.gate-meaning').textContent = verb.fr;
+    showTable(table, inf, unit.tense);
   }
   unit.models.forEach(inf => {
     const button = document.createElement('button');
@@ -228,9 +238,9 @@ export function openGate(st, start, i, j) {
     <div class="gate-body">
       <p>${unit.tip}</p>
       ${j < 3 ? `<p class="gate-pattern">${patterns[i][j]}</p>` : ''}
-      <h3>${TENSES[unit.tense].name} · ${TENSES[unit.tense].fr}</h3>
       <div class="gate-verbs" lang="es" role="group" aria-label="Verbes modèles"></div>
-      <table aria-live="polite"></table>
+      <h3 class="gate-meaning"></h3>
+      <section class="verb-sheet"></section>
     </div>
     <footer>
       <p>${j === 3 ? 'Défi sur les trois rondes.' : '5 conjugaisons.'} Réussis au moins 4 tours sur 5 pour avancer.</p>

@@ -1,228 +1,316 @@
-import { voiceInput, stopVoice } from './voice-input.js';
-import { phrases, formsFor, checkPhrase } from './situations.js';
+import { voiceInput, voiceChoices, stopVoice, pauseVoice } from './voice-input.js';
+import { phrases, checkPhrase } from './situations.js';
 import { openDialogue } from './dialogue.js';
 import { openSprint } from './sprint.js';
-const slugs = ['cafe','bus','salsa','gym'];
-import { cafe } from './cafe-data.js';
-import { places } from './catalog.js';
-
-import { openQuiz } from './quiz.js';
+import { makeQuiz } from './quiz.js';
 import { starButton } from './stars.js';
 import { speak, hasVoice, sfx } from './audio.js';
-import { load } from './store.js';
+import { verbButton, verbPage } from './verb-sheet.js';
+import { reportChoice, practiceWords } from './review.js';
+import { openRecall } from './recall.js';
+import { application, guidance, readPlace } from './lesson.js';
 
-const times = [
-  ['pres', 'Présent', 'Une action actuelle ou une habitude. Avec les verbes en -ar, utilise -o avec yo, -as avec tú et -amos avec nosotros.'],
-  ['pret', 'Passé', 'Une action terminée. Pour les verbes en -ar, utilise -é avec yo, -aste avec tú et -amos avec nosotros.'],
-  ['irA', 'Futur proche', 'Un projet ? Conjugue ir, puis ajoute a et l’infinitif. Par exemple, « vamos a » signifie « nous allons ».'],
-  ['fut', 'Futur simple', 'Pour parler de l’avenir, garde ici l’infinitif et ajoute -é, -ás ou -emos avec yo, tú ou nosotros. Compare tomaré (je prendrai) et tomaría (je prendrais).'],
-  ['cond', 'Conditionnel', 'Pour imaginer une possibilité, garde l’infinitif et ajoute -ía, -ías ou -íamos avec yo, tú ou nosotros. Comme « je ferais », pas « je ferai ».'],
-];
-const subjects = ['yo', 'tú', 'él / ella / usted', 'nosotros', 'ellos / ellas / ustedes'];
+const tenses = {pres:'Présent', pret:'Passé terminé', irA:'Futur proche', fut:'Futur simple', cond:'Conditionnel'};
+const icons = {
+  back:'<path d="M19 12H5m7-7-7 7 7 7"/>',
+  book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/>',
+  sound:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
+  close:'<path d="M6 6l12 12M6 18 18 6"/>',
+};
+const icon = name => '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+icons[name]+'</svg>';
 
-export function renderContexts(root, slug) {
-  root.dataset.place = slugs.includes(slug) ? slug : slugs[0];
-  root.innerHTML = `<div class="contexts">
-    <header><a href="#plaza">← La plaza</a><small>Colombie · Pratique libre</small><h1>Situations</h1></header>
-    <div class="context-place" role="group" aria-label="Situation"></div>
-    <article>
-      <h2></h2><button class="find-words">Les mots ↓</button><span class="context-inf" lang="es"></span>
-      <div class="context-time" role="group" aria-label="Temps"></div>
-      <div aria-live="polite">
-        <p class="context-es" lang="es"><mark></mark> <span></span></p>
-        <p class="context-fr"></p>
-        <p role="status" class="context-result"></p>
-        <p class="context-rule"></p>
-      </div>
-      <details class="context-table"><summary>Voir la conjugaison</summary><table></table></details>
-      <div class="context-audio"><button class="context-listen">Écouter</button>
-      <select aria-label="Vitesse d’écoute"><option value="lent">Lent</option><option value="normal">Normal</option><option value="natif">Rapide</option></select></div>
-      <div class="context-level" role="group" aria-label="Difficulté"></div>
-      <button class="context-drill">Varier la phrase →</button>
-      <form class="context-form" hidden>
-        <label for="variant"></label>
-        <input id="variant" lang="es" placeholder="Forme espagnole" required autocomplete="off" spellcheck="false">
-        <button>Vérifier</button>
-        <div class="context-voice"></div>
-        <button type="button" class="context-skip">Voir la réponse</button>
+function add(parent, tag, text, cls) {
+  const el=document.createElement(tag);
+  if(cls) el.className=cls;
+  if(tag==='button') el.type='button';
+  el.textContent=text;
+  parent.append(el);
+  return el;
+}
 
-      </form>
-    </article>
-    <section class="context-extra"><p class="context-note"></p>
-    <button class="context-cafe">Leçon guidée · Au café →</button>
-    <div class="context-modes"><button>Conversation</button><button>Sprint · 30 s</button></div>
-    <div class="context-head"><h3></h3><button>Quiz · 5 questions</button></div>
-    <div class="context-words"></div></section>
+function feedback(right) {
+  if (!right) return sfx.miss();
+  sfx.ok();
+  window.dispatchEvent(new CustomEvent('answer-feedback',{detail:{right:true}}));
+}
+
+function listen(parent,text,speed) {
+  if (!hasVoice()) return;
+  const play=add(parent,'button','','ctx-sound');
+  play.setAttribute('aria-label','Écouter en espagnol');
+  play.innerHTML=icon('sound');
+  play.onclick=()=>{pauseVoice();speak(text,speed())};
+}
+
+function book(place,st,setIndex) {
+  pauseVoice();
+  const modal=document.createElement('dialog');
+  modal.className='place-book';
+  modal.setAttribute('aria-label','Carnet · '+place.label);
+  const header=add(modal,'header','');
+  add(header,'strong',place.label+' · Carnet');
+  const close=add(header,'button','');
+  close.innerHTML=icon('close');
+  close.setAttribute('aria-label','Fermer le carnet');
+  close.onclick=()=>modal.close();
+  const content=add(modal,'div','','book-body');
+  const line=add(content,'div','','verb-line');
+  add(line,'b',place.verb).lang='es';
+  add(line,'span',place.verbFr);
+  line.append(verbButton(place.verb));
+  add(content,'p',place.note);
+  const active=place.rounds[setIndex];
+  for (const set of [active,...place.rounds.filter(r=>r!==active)]) {
+    add(content,'h3',set.title);
+    for (const item of set.items) {
+      const card=add(content,'details','','book-word');
+      const summary=add(card,'summary','');
+      add(summary,'b',item.es).lang='es';
+      add(summary,'span',item.fr);
+      add(card,'p',item.example).lang='es';
+      add(card,'p',item.translation);
+      if(item.tip) add(card,'p',item.tip,'book-tip');
+      const tools=add(card,'div','','book-actions');
+      listen(tools,item.example,()=>st.settings.rate);
+      tools.append(starButton(item));
+    }
+  }
+  modal.onclose=()=>{window.speechSynthesis?.cancel(); modal.remove()};
+  document.body.append(modal);
+  modal.showModal();
+}
+
+export function renderContexts(root, requested, st, persist) {
+  const {place,index,slug,round}=readPlace(st.settings,requested);
+  let set=round, mode='words', time='pres', full=false, last, deck=[];
+  let quiz, turn, bindVoice;
+  const attempts=place.rounds.map(()=>0);
+  root.dataset.place=slug;
+  root.innerHTML=`<div class="contexts">
+    <header><a href="#plaza" aria-label="Retour à la plaza">${icon('back')}</a>
+      <h1>${place.label}</h1>
+      <button class="find-words" aria-label="Ouvrir le carnet de vocabulaire" aria-haspopup="dialog">${icon('book')}</button>
+    </header>
+    <nav class="ctx-modes" aria-label="Pratique">
+      <button data-mode="words">Mots</button><button data-mode="phrases">Phrases</button>
+      <button data-mode="talk">Dialogue</button><button data-mode="sprint">Sprint</button>
+    </nav>
+    <article class="work"></article>
   </div>`;
-  const get = q => root.querySelector(q);
-  let current = places[0];
-  let time = 0;
-  const listen = get('.context-listen');
-  get('.find-words').onclick=()=>{
-    if(!drillForm.hidden) showTime(time);
-    const target=get('.context-extra');
-    target.tabIndex=-1;
-    target.focus({preventScroll:true});
-    target.scrollIntoView({block:'start'});
-  };
-  const speed = get('.context-audio select');
-  speed.value = load().settings.rate || 'normal';
-  listen.onclick = () => speak(get('.context-es').textContent.trim(), speed.value);
-  window.addEventListener('hashchange', () => { stopVoice(); window.speechSynthesis?.cancel(); }, {once:true});
-  get('.context-extra').addEventListener('click', e => { if (e.target.closest('button:not(.save-word)')) showTime(time); }, true);
-  get('.context-modes button').onclick = () => openDialogue(places.indexOf(current));
-  get('.context-modes button + button').onclick = () => openSprint(current.group);
-  get('.context-head button').onclick = () => openQuiz(current.group);
-  get('.context-cafe').onclick = () => document.getElementById('btn-cafe').click();
+  const get=q=>root.querySelector(q);
+  const work=get('.work');
+  function remember(next) {
+    st.settings.lastPlace=slug;
+    st.settings['round.'+slug]=next;
+    persist();
+  }
+  remember(set);
+  get('.find-words').onclick=()=>book(place,st,set);
 
-  function selector(container, labels, select) {
-    const buttons = labels.map((label, i) => {
-      const button = document.createElement('button');
-      button.textContent = label;
-      button.onclick = () => {
-        window.speechSynthesis?.cancel();
-        buttons.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
-        select(i);
-      };
-      container.append(button);
-      return button;
-    });
-    buttons.forEach((b, n) => b.setAttribute('aria-pressed', String(n === 0)));
+  function clear() {
+    stopVoice();
+    window.speechSynthesis?.cancel();
+    bindVoice=null;
+  }
+  const modes={};
+  function selectMode(next) {
+    if (next==='talk' || next==='sprint') {
+      // Preserve the question underneath. A closed dialog never restarts a microphone.
+      pauseVoice();
+      window.speechSynthesis?.cancel();
+      if (next==='talk') openDialogue(index);
+      else openSprint(place.group);
+      return;
+    }
+    if (next===mode && work.childElementCount) return;
+    // Keep the live question, draft and listeners when changing tabs.
+    const listen=bindVoice;
+    clear();
+    if(work.childElementCount) modes[mode]={nodes:[...work.childNodes],listen};
+    mode=next;
+    get('[data-mode="words"]').setAttribute('aria-pressed',String(mode==='words'));
+    get('[data-mode="phrases"]').setAttribute('aria-pressed',String(mode==='phrases'));
+    work.replaceChildren();
+    if (modes[mode]) {
+      work.append(...modes[mode].nodes);
+      bindVoice=modes[mode].listen;
+      delete modes[mode];
+      bindVoice?.(false);
+    } else if (mode==='words') startWords(set);
+    else startPhrases();
+  }
+  root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));
+  // The other exercise dialogs borrow the shared voice control.
+  const restore = event => {
+    if (!event.target.matches('dialog.dialogue, dialog.sprint, dialog.recall, dialog.cafe-lesson')) return;
+    if (!root.hidden && bindVoice && !document.querySelector('dialog[open]')) bindVoice(false);
+  };
+  document.addEventListener('close',restore,true);
+  window.addEventListener('hashchange',()=>document.removeEventListener('close',restore,true),{once:true});
+
+  function startWords(next) {
+    clear();
+    set=next;
+    remember(set);
+    quiz=makeQuiz(place.rounds[set].items);
+    turn=quiz.next();
+    ask();
   }
 
-  const drillForm = get('.context-form');
-  const voice = get('.context-voice');
-  const field = get('#variant');
-  const drill = get('.context-drill');
-  const audio = get('.context-audio');
-  const table = get('.context-table');
-  const result = get('.context-result');
-  let full = false;
-  let deck = [];
-  let last;
-  function clearVoice() {
-    stopVoice();
-    voice.replaceChildren();
+  function ask() {
+    clear();
+    const task=!turn;
+    const item=task ? application(index,set,attempts[set]) : turn.item;
+    const retry=turn?.number>5;
+    const number=task ? 6 : Math.min(turn.number,5);
+    work.innerHTML=`<div class="ctx-top"><select class="set-pick" aria-label="Objectif de la série"></select>
+        <b>${retry ? 'Reprise' : number+' / 6'}</b></div>
+      <div class="ctx-track" aria-hidden="true"></div>
+      <div class="ctx-prompt"><small>${task ? 'En situation' : retry ? 'Encore une fois' : 'Comment dit-on…'}</small>
+        <h2 tabindex="-1"></h2></div>
+      <div class="ctx-choices"></div><div class="ctx-response" role="status"></div>`;
+    const picker=get('.set-pick');
+    place.rounds.forEach((r,i)=>picker.add(new Option(r.title,i)));
+    picker.value=set;
+    picker.onchange=()=>startWords(+picker.value);
+    for(let i=1;i<=6;i++) add(get('.ctx-track'),'i','',i===number?'now':i<number?'past':'');
+    const q=get('.ctx-prompt h2');
+    q.textContent=item.fr;
+    if(task) {
+      add(get('.ctx-prompt'),'p',item.cue,'ctx-cue').lang='es';
+    }
+    const choices=get('.ctx-choices');
+    const response=get('.ctx-response');
+    const options=task ? item.options : turn.options;
+    for(const option of options) {
+      const btn=add(choices,'button',option);
+      btn.lang='es';
+      btn.onclick=()=>{
+        if(btn.disabled) return;
+        const right=task ? option===item.es : turn.answer(option);
+        if(right===undefined)return;
+        clear();
+        if (!task) reportChoice(item,right,turn.number);
+        feedback(right);
+        for(const c of choices.children) {
+          c.disabled=true;
+          if(c.textContent===item.es)c.className='correct';
+          else if(c===btn)c.className='missed';
+          else c.hidden=true;
+        }
+        response.classList.toggle('mistake',!right);
+        const line=add(response,'div','','answer-line');
+        add(line,'b',right ? '¡Eso! · Bien joué' : 'Réponse · '+item.es);
+        listen(line,item.example,()=>st.settings.rate);
+        add(response,'p',item.example,'answer-model').lang='es';
+        add(response,'p',task ? item.fr : item.translation);
+        if(!task) {
+          const go=add(response,'button',quiz.done()?'En situation →':'Continuer →','ctx-go');
+          go.onclick=()=>{turn=quiz.next();ask();get('.ctx-prompt h2').focus({preventScroll:true})};
+          go.focus({preventScroll:true});
+        } else {
+          if (right) attempts[set]++;
+          else reportChoice(place.rounds[set].items.find(card=>card.es===item.es),false);
+          const score=quiz.summary().score;
+          add(response,'p',score+' / 5 au premier essai · '+(right?'Phrase réussie':'Phrase à revoir'),'ctx-score');
+          const next=(set+1)%place.rounds.length;
+          const repeat=!right || score<4;
+          remember(repeat?set:next);
+          const go=add(response,'button',repeat?'Rejouer cette série':'Suite · '+place.rounds[next].title+' →','ctx-go');
+          go.onclick=()=>startWords(repeat?set:next);
+          add(response,'button',repeat?'Suite · '+place.rounds[next].title:'Rejouer cette série','ctx-link').onclick=()=>startWords(repeat?next:set);
+          go.focus({preventScroll:true});
+        }
+        response.scrollIntoView({block:'nearest'});
+      };
+    }
+    bindVoice=(auto=true)=>voiceChoices(work,choices.children,'es',auto);
+    bindVoice();
+    const more=add(work,'div','','ctx-more');
+    add(more,'button','De mémoire','ctx-link').onclick=()=>{
+      clearMicForModal();
+      openRecall(st,persist,practiceWords(st,place.rounds[set].items));
+    };
+    if(index===0) add(more,'button','Commande guidée','ctx-link').onclick=()=>{
+      clearMicForModal();
+      document.getElementById('btn-cafe').click();
+    };
+  }
+  function clearMicForModal(){
+    pauseVoice();
     window.speechSynthesis?.cancel();
   }
-  function grammar(row) {
-    const [key, label, rule] = times[time];
-    get('.context-rule').textContent = key === 'pret' && row.form === 'llegué'
-      ? 'Action terminée. Pour garder le son de « g » devant -é, llegar prend un u. On écrit llegué.'
-      : rule;
-    get('.context-rule').hidden = false;
-    get('.context-inf').textContent = subjects[row.person] + ' · ' + row.inf;
-    get('.context-table summary').textContent = row.inf + ' · ' + label + ' · 5 formes';
-    get('.context-table table').innerHTML = formsFor(row.inf,key).map((form,i) =>
-      `<tr class="${row.person === i ? 'selected' : ''}" lang="es"><th scope="row">${subjects[i]}</th><td>${form}</td></tr>`).join('');
-    table.open = false;
-    table.hidden = false;
-    audio.hidden = !hasVoice();
+
+  function startPhrases() {
+    work.innerHTML=`<div class="ctx-top"><select class="tense-pick" aria-label="Temps du verbe"></select>
+      <select class="level-pick" aria-label="Difficulté"><option>Verbe seul</option><option>Phrase entière</option></select></div>
+      <div class="verb-line"><b lang="es">${place.verb}</b><span>${place.verbFr}</span></div>
+      <div class="ctx-phrase"></div>`;
+    const picker=get('.tense-pick');
+    for(const [key,name] of Object.entries(tenses))picker.add(new Option(name,key));
+    picker.value=time;
+    picker.onchange=()=>{time=picker.value; deck=[];prompt()};
+    get('.level-pick').selectedIndex=Number(full);
+    get('.level-pick').onchange=e=>{full=!!e.target.selectedIndex;prompt()};
+    prompt();
   }
   function prompt() {
-    clearVoice();
-    if (!deck.length) deck = phrases(places.indexOf(current), times[time][0]);
-    let i = Math.floor(Math.random()*deck.length);
-    if (deck[i].es === last && deck.length > 1) i = (i+1)%deck.length;
-    const [row] = deck.splice(i,1);
-    last = row.es;
-    drillForm.hidden = false;
-    drill.hidden = true;
-    get('mark').textContent = full ? '' : row.cue;
-    get('.context-es span').textContent = '';
-    get('.context-fr').textContent = row.fr;
-    get('.context-inf').textContent = row.inf;
-    get('.context-rule').hidden = table.hidden = audio.hidden = true;
-    result.textContent = '';
-    field.value = '';
-    field.disabled = false;
-    field.placeholder = full ? 'Ta phrase en espagnol' : 'Le verbe conjugué';
-    const check = get('.context-form button');
-    const skip = get('.context-skip');
-    skip.hidden = check.hidden = false;
-    get('.context-form label').textContent = full
-      ? 'Traduis la phrase avec ' + row.inf + '. Le pronom est facultatif.'
-      : 'Complète avec ' + row.inf + ' au ' + times[time][1].toLowerCase() + '.';
-    function verify(text, spoken = false) {
-      if (field.disabled || drillForm.hidden) return false;
-      const grade = checkPhrase(text, row, full);
-      const right = grade === 'exact';
-      field.value = text;
-      if (spoken && grade==='miss') {
-        result.textContent = '';
-        return false;
+    clear();
+    if(!deck.length) deck=phrases(index,time);
+    let n=Math.floor(Math.random()*deck.length);
+    if(deck[n].es===last && deck.length>1) n=(n+1)%deck.length;
+    const [row]=deck.splice(n,1);
+    last=row.es;
+    const support=guidance(st,row.inf,time,row.person);
+    const line=get('.verb-line');
+    line.querySelector('button')?.remove();
+    const panel=get('.ctx-phrase');
+    panel.innerHTML=`<h2 class="context-fr" tabindex="-1"></h2>
+      <p class="ctx-cue" lang="es" ${full?'hidden':''}></p>
+      <form class="context-form">
+        <input aria-label="Réponse en espagnol" id="variant" lang="es" autocomplete="off" autocorrect="off" autocapitalize="none" required spellcheck="false">
+        <button type="submit" class="ctx-go">Vérifier</button>
+        <div class="context-voice"></div>
+        <button type="button" class="ctx-link context-skip">Voir la réponse</button>
+      </form><div class="context-result" role="status"></div>`;
+    get('.context-fr').textContent=row.fr;
+    get('.ctx-cue').textContent=row.cue;
+    const field=get('#variant');
+    field.placeholder=full?'Ta phrase en espagnol':'Le verbe conjugué';
+    const form=get('.context-form');
+    const result=get('.context-result');
+    line.append(verbButton(row.inf,{tense:time,person:row.person}));
+    function verify(text,spoken=false){
+      if(form.hidden) return;
+      const grade=checkPhrase(text,row,full);
+      if (spoken && grade!=='exact') {field.value=text;return false}
+      clear();
+      form.hidden=true;
+      get('.ctx-cue').hidden=true;
+      const ok=grade==='exact';
+      feedback(ok);
+      add(result,'b',ok?'¡Muy bien! · Très bien !':grade==='accent'?'Attention à l’accent':text?'Compare ta réponse au modèle.':'Le modèle');
+      add(result,'p',row.es,'answer-model').lang='es';
+      if(!ok && text) add(result,'p','Ta réponse · '+text);
+      if(!ok && support!=='known'){
+        const hint=verbPage(row.inf,time).rule;
+        add(result,'p',hint,'ctx-note');
       }
-      field.disabled = true;
-      drillForm.hidden = true;
-      clearVoice();
-      result.textContent = grade === 'accent' ? 'Presque ! Regarde l’accent dans le modèle. Il peut changer le temps du verbe.' : !right ? (text ? 'Ta réponse « ' + text + ' » diffère du modèle.' : 'Répète le modèle à voix haute.') :
-        '¡Eso! Bien joué !';
-      result.classList.toggle('right', right);
-      get('mark').textContent = row.es;
-      grammar(row);
-      skip.hidden = check.hidden = true;
-      drill.hidden = false;
-      drill.textContent = 'Phrase suivante →';
-      drill.focus({preventScroll:true});
-      get('.context-es').scrollIntoView({block:'nearest'});
-      if (right) window.dispatchEvent(new CustomEvent('answer-feedback', {detail:{right:true}}));
-      if(right)sfx.ok();
-      return grade !== 'miss';
+      const tools=add(result,'div','','book-actions');
+      const speed=add(tools,'select','');
+      speed.setAttribute('aria-label','Vitesse d’écoute');
+      for(const [k,name] of Object.entries({lent:'Lent',normal:'Normal',natif:'Rapide'}))speed.add(new Option(name,k));
+      speed.value=st.settings.rate;
+      tools.hidden=!hasVoice();
+      listen(tools,row.es,()=>speed.value);
+      const next=add(result,'button','Phrase suivante →','ctx-go');
+      next.onclick=()=>{prompt();get('.context-fr').focus({preventScroll:true})};
+      next.focus({preventScroll:true});
     }
-    drillForm.onsubmit = e => { e.preventDefault(); verify(field.value); };
-    skip.onclick = () => verify('');
-    voiceInput(voice, text => verify(text,true));
+    form.onsubmit=e=>{e.preventDefault();if(field.value.trim())verify(field.value.trim())};
+    get('.context-skip').onclick=()=>verify('');
+    bindVoice=(auto=true)=>voiceInput(get('.context-voice'),text=>verify(text,true),'es',auto);
+    bindVoice();
   }
-  drill.onclick = prompt;
-  function showTime(i) {
-    clearVoice();
-    time = i;
-    result.textContent = "";
-    deck = [];
-    drillForm.hidden = true;
-    drill.hidden = false;
-    drill.textContent = full ? 'Traduire une phrase →' : 'Varier la phrase →';
-    const row = phrases(places.indexOf(current), times[i][0])[0];
-    get('mark').textContent = row.form[0].toUpperCase() + row.form.slice(1);
-    get('.context-es span').textContent = row.cue.split('___ ')[1];
-    get('.context-fr').textContent = row.fr;
-    grammar(row);
-  }
-  selector(get('.context-level'), ['Verbe seul', 'Phrase entière'], i => {
-    full = i === 1;
-    showTime(time);
-  });
-
-  function showPlace(i) {
-    current = places[i];
-    get('h2').textContent = current.title;
-    get('.context-inf').textContent = 'yo · ' + current.verb;
-    get('.context-note').textContent = current.note;
-    get('.context-cafe').hidden = current.group !== cafe;
-    showTime(time);
-    get('h3').textContent = current.group.items.length + ' mots';
-    const list = get('.context-words');
-    list.replaceChildren();
-    current.group.items.forEach((item, n) => {
-      if (n === 0 || n === 5) {
-        const label = document.createElement('h3');
-        label.textContent = n === 0 ? 'Les essentiels' : 'Pour aller plus loin';
-        list.append(label);
-      }
-      const card = document.createElement('details');
-      card.innerHTML = `<summary><b lang="es"></b><span></span></summary>
-        <p lang="es"></p><p></p>`;
-      card.querySelector('b').textContent = item.es;
-      card.querySelector('span').textContent = item.fr;
-      card.querySelector('p').textContent = item.example;
-      card.querySelector('p + p').textContent = item.translation;
-      card.append(starButton(item));
-      list.append(card);
-    });
-  }
-  selector(get('.context-place'), places.map(p => p.label), i => { location.hash = '#situations/' + slugs[i]; });
-  selector(get('.context-time'), times.map(t => t[1]), showTime);
-  const index = Math.max(0, slugs.indexOf(slug));
-  root.querySelectorAll('.context-place button').forEach((b,n)=>b.setAttribute('aria-pressed',String(index === n)));
-  showPlace(index);
+  selectMode('words');
 }

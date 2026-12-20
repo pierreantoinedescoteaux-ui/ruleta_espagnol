@@ -1,5 +1,6 @@
 import { cafe } from './cafe-data.js';
-import { tomarSheet } from './cafe.js';
+import { verbButton } from './verb-sheet.js';
+import { VERBS } from './verbs.js';
 import { saved, starButton } from './stars.js';
 import { names, directions, translateQuiz } from './directions.js';
 import { wordGroups } from './word-building.js';
@@ -35,6 +36,14 @@ function entry(item, expanded, rule) {
     </div>`;
   details.open = expanded;
   const listen = details.querySelector('button');
+  const verb = item.es==='entrenar' || VERBS.some(v=>v.inf===item.es);
+  if (verb) {
+    const summary=details.querySelector('summary');
+    const table=verbButton(item.es);
+    table.addEventListener('click',e=>e.preventDefault());
+    summary.append(table);
+    if (item.tip?.startsWith('Avec « yo » · présent')) details.querySelector('.lex-tip')?.remove();
+  }
   if (listen) listen.onclick = () => speak(item.example, load().settings.rate);
   const box = details.querySelector('.lex-example');
   if (item.en) {
@@ -96,7 +105,6 @@ export function renderLexicon(st, persist) {
     <header>
       ${selected ? `<button class="lex-back">${arrow} Tous les thèmes</button>
         <h1>${selected.title}</h1><p>${selected.intro}</p>
-        ${selected === cafe ? '<details class="lex-sheet"><summary>La règle · Tomar au présent</summary>' + tomarSheet() + '</details>' : ''}
         <button class="lex-launch">Quiz à choix ${arrow}</button>` :
         `<div class="lex-edition"><span>Espagnol · Français</span><span>${count} fiches</span></div>
         <h1>Lexique</h1>

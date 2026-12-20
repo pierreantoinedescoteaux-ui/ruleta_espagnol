@@ -73,3 +73,13 @@ body.playing.learning,body.playing{background:linear-gradient(#17204e75,#17204ed
 #v-home .track i{border:0}
 #v-home .quick button{font-weight:900}
 .cheer.streak{border-radius:25px 25px 5px 25px}
+.course-actions{display:flex;align-items:flex-end;gap:9px}
+#course-book{display:grid;place-items:center;flex:0 0 46px;min-height:44px;margin-bottom:2px;border-radius:14px;background:#fff9ed;color:#142e74;border:none;box-shadow:0 4px #b0bcd9}
+#quick-place{display:flex;align-items:center;justify-content:center;min-height:46px;background:#ffd251;color:#102b61;box-shadow:0 3px #e69b29;border-radius:15px;font-size:16px;font-weight:900;text-align:center;text-decoration:none;margin:16px auto 0;padding:6px}
+#v-home .quick{margin-top:12px}
+#v-home .paths{margin-top:16px}
+#v-home #world{height:clamp(242px,33svh,340px)}
+#answer-verb{margin:9px 0}
+#v-play #ask-verb button{padding:5px}
+#v-lexicon summary .verb-button{min-width:44px;flex-shrink:0;margin-left:auto;background:#f4ead5;border-radius:13px;color:#192f6c}
+#v-lexicon .lex-results summary>span{min-width:0}

@@ -46,7 +46,6 @@
 .cafe-word small { color: var(--mute) }
 .cafe-word b { font-size: 19px }
 .cafe-word button { font-size: 14px }
-.cafe-options { display: grid; gap: 8px; margin-top: 20px }
 .cafe-line { background: var(--bg); border-left: 5px solid var(--t); padding: 14px; font-size: 22px; font-weight: 800 }
 .cafe-lesson input {
   width: 100%;
@@ -59,11 +58,12 @@
   padding: 10px;
   border-radius: 14px;
 }
-.tomar-sheet table { border-collapse: collapse; width: 100%; text-align: left }
-.tomar-sheet td, .tomar-sheet th { border-bottom: 1px solid var(--line); padding: 6px }
-.tomar-sheet td b { background: var(--y); color: #15223c; padding: 2px; border-radius: 4px }
 .cafe-word .save-word:not(.go) { flex: 0 0 44px; width: 44px; height: 44px; font-size: 0; padding: 0 }
 .cafe-word .save-word::before { content: "☆"; font-size: 24px }
 .cafe-word .save-word[aria-pressed="true"]::before { content: "★" }
 .cafe-word .save-word:not(.go) { margin:0; color:var(--ink) }
 .cafe-word .save-word[aria-pressed=true]:not(.go) { color:#162445; background:var(--y) }
+.cafe-reference { display: flex; align-items: center; gap: 10px; justify-content: space-between; margin-bottom: 10px }
+.cafe-hint { margin: 8px 0 12px; color: var(--mute); font-size: 15px }
+.cafe-lesson .challenge { margin: 4px 4px 4px 0 }
+.cafe-heard { overflow-wrap: anywhere }

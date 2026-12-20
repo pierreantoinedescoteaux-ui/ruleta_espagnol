@@ -1,87 +1,71 @@
-.contexts {
-  --paper: #fff7e5;
-  --cobalt: #182e73;
-  --berry: #a40e4a;
-  --mango: #ffbf32;
-  color: #192f54;
-  color-scheme: light;
-  width: min(100%, 560px);
-  margin: auto;
-  padding: 20px 16px 36px;
-  overflow-wrap: anywhere;
-}
-.contexts button, .contexts a, .contexts summary { min-height: 44px; cursor: pointer; font-weight: 800 }
-.contexts button { border: none; border-radius: 13px; padding: 6px 12px; color: inherit }
-.contexts header small { font-weight: 800; color: var(--mango); text-transform: uppercase; letter-spacing: .08em }
-.contexts header a { float: right; display: grid; align-items: center; color: white }
-.contexts h1 { margin: 0; color:white; font-size: 40px; line-height: 1.15 }
-.context-place, .context-time, .context-level { display: flex; gap: 5px; margin: 15px 0 }
-.context-place button, .context-time button, .context-level button { flex: 1; padding: 6px 2px; font-size: clamp(13px, 3.8vw, 16px) }
-.context-place button { background: #f6e6c7 }
-.context-place button[aria-pressed=true] { background: var(--berry); color: white }
-.contexts article { padding: 18px; background: var(--paper); border-radius: 22px; box-shadow: 0 5px #13276148 }
-.contexts h2 { margin: 0; font-size: 28px }
-.context-time button { background: #f6e6c7 }
-.context-time button[aria-pressed=true], .contexts .context-head button { background: var(--mango); color: #192f54 }
-.contexts p { margin: 6px 0 }
-.context-es { font-size: 23px; font-weight: 800 }
-.context-es mark { background: none; color: var(--berry) }
-.context-fr { font-size: 18px }
-.context-rule { border-top: 1px solid #d4c9ae; padding-top: 12px; font-size: 15px }
-.contexts .context-listen { background: #f6e6c7; margin-top: 6px }
-.contexts .context-note { margin: 16px 0; padding-left: 12px; border-left: 4px solid var(--berry) }
-.contexts .context-cafe { width: 100%; background: var(--berry); color: white }
-.context-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 22px 0 8px }
-.context-head h3 { margin: 0 }
-.context-words details { border-bottom: 1px solid #d4c9ae; padding: 6px 0 }
-.context-words summary { padding: 10px 0 }
-.context-words summary b { color: var(--cobalt); padding-right: 12px }
-.context-words summary span { font-weight: 500 }
-.context-words .save-word { background: #f6e6c7; margin-bottom: 8px }
-.context-words .save-word[aria-pressed=true] { background: var(--mango) }
-.context-modes {display:flex;gap:8px;margin-top:12px}
-.context-modes button {flex:1;background:#173faf;color:white}
-.context-modes button+button {background:#ffce34;color:#192f54}
-.context-place button:nth-child(2){flex:1.45}
-.context-words h3 {font-size:17px;color:var(--berry);margin-top:12px}
-.contexts .context-drill {background:#ffcf3c;margin-top:8px}
-.context-form label {display:block;margin:12px 0;font-weight:800}
-.context-form input {padding:10px;width:100%;margin-bottom:8px;font:inherit;border-radius:10px;border:1px solid #b8a987;min-height:44px;color:#12113c;background:#fff}
-.context-form button {background:#ffce34}
-#v-contexts {
-  min-height: 100dvh;
-  background: linear-gradient(#182e73dc,#182e7396),var(--location-scene,url('../assets/plaza.png')) center / cover fixed;
-}
-.contexts { padding-bottom: calc(100px + env(safe-area-inset-bottom)) }
-.context-extra { margin: 17px 0; padding: 4px 16px 20px; background: var(--paper); border-radius: 22px }
-.context-time { display:grid; grid-template-columns: repeat(6,1fr); margin:12px 0 }
-.context-time button {grid-column:span 2}
-.context-time button:nth-child(n+4) {grid-column:span 3}
-.context-level button { background: #f6e6c7 }
-.context-level button[aria-pressed=true] { background: var(--cobalt); color:white }
-.context-level { margin: 12px 0 2px }
-.contexts .context-drill { width:100%; box-shadow:0 3px #dc8a1c; font-size:18px }
-.context-inf { color:var(--berry); font-weight:800 }
-.context-table summary { padding:10px 0; color:var(--cobalt) }
-.context-table table { width:100%; text-align:left; font-size:15px; border-collapse:collapse }
-.context-table td,.context-table th { padding:5px }
-.context-table .selected { background:#ffdf91 }
-.context-audio { display:flex; gap:6px }
-.context-audio select,.contexts .context-listen { margin:0; flex:1; min-height:44px; border:none; font:inherit; font-weight:800; border-radius:12px; padding:6px 12px; color:var(--cobalt); background:#efe5cc }
-.context-form > button { width:100% }
-.context-form .context-skip { color:var(--berry); background:none }
-.context-result { color:var(--berry); font-weight:800 }
-.context-result.right { color:#006453 }
-.context-result:empty { display:none }
-.contexts .context-fr { font-weight:650 }
-.contexts .context-rule { line-height:1.35 }
-
-.contexts .find-words {float:right;color:var(--cobalt);background:transparent;min-height:44px;margin:-10px 0 0;padding:0 4px;text-decoration:underline;font-size:14px}
-.contexts .context-time {clear:both}
-#v-contexts[data-place="cafe"]{--location-scene:url('../assets/cafe.webp')}
-#v-contexts[data-place="bus"]{--location-scene:url('../assets/bus.webp')}
-#v-contexts[data-place="salsa"]{--location-scene:url('../assets/salsa.webp')}
-#v-contexts[data-place="gym"]{--location-scene:url('../assets/gym.webp')}
-#v-contexts {background-image:linear-gradient(#182e7399,#182e7366 48%,#182e73c9),var(--location-scene)}
-.contexts header{text-shadow:0 2px 4px #182e73}
-.contexts header small{color:#ffe684}
+#v-contexts[data-place=cafe]{--location-scene:url('../assets/cafe.webp')}
+#v-contexts[data-place=bus]{--location-scene:url('../assets/bus.webp')}
+#v-contexts[data-place=salsa]{--location-scene:url('../assets/salsa.webp')}
+#v-contexts[data-place=gym]{--location-scene:url('../assets/gym.webp')}
+#v-contexts{min-height:100dvh;background:linear-gradient(#10285e77,#10285e36 36%,#11256185),var(--location-scene) center/cover fixed}
+.contexts,.place-book {color:#162e69;--pool:#1b3990;--peach:#ffcb40;--petal:#aa1849;--sheet:#fff9ec;color-scheme:light}
+.contexts{max-width:540px;margin:auto;padding:max(14px,env(safe-area-inset-top)) clamp(12px,4vw,20px) calc(90px + env(safe-area-inset-bottom));overflow-wrap:anywhere}
+.contexts button,.place-book button,.contexts select,.place-book select{border:0;font-weight:800;min-height:44px;cursor:pointer;border-radius:14px;color:inherit}
+.contexts header,.place-book header {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.contexts header{margin:0 0 clamp(18px,6.5svh,65px)}
+.contexts header h1{color:#fffbed;font:800 clamp(30px,8vw,38px)/1.05 'Baloo 2',sans-serif;letter-spacing:-.04em;margin:0;text-shadow:0 3px #122758;-webkit-text-stroke:4px #142962;paint-order:stroke fill}
+.contexts header :is(a,button),.place-book header button,.ctx-sound {border-radius:50%;background:var(--sheet);width:44px;height:44px;color:#1c377c;box-shadow:0 3px 0 #0b24534a;display:grid;place-items:center;flex-shrink:0}
+.contexts .find-words {background:#ffdb5e}
+.ctx-modes {background:#112965f5;display:flex;gap:3px;padding:5px;border-radius:20px;box-shadow:0 3px #0b1d45aa;margin:0 0 14px}
+.ctx-modes button {flex:1 1 auto;padding:6px 2px;background:transparent;color:#fff9ec;font-size:clamp(13px,3.8vw,16px)}
+.ctx-modes button[aria-pressed=true]{background:#ffcf45;color:#172e68}
+.contexts .work{background:var(--sheet);padding:14px clamp(14px,4.7vw,24px) 10px;border-radius:26px;box-shadow:0 5px #0c214780,0 15px 40px #12244644;overflow:hidden}
+.ctx-top,.verb-line,.book-actions,.ctx-more,.contexts .answer-line{display:flex;align-items:center;gap:8px}
+.ctx-top{justify-content:space-between}
+.ctx-top b{font-size:14px;color:var(--petal);white-space:nowrap}
+.contexts select{background:#f4ead5;padding:5px 9px;font:800 clamp(13px,3.8vw,16px) Nunito,sans-serif;min-width:0}
+.contexts .set-pick {max-width:calc(100% - 60px);text-overflow:ellipsis}
+.ctx-track{display:flex;gap:5px;margin-top:12px}
+.ctx-track i{flex:1;height:6px;background:#e7dfcc;border-radius:8px}
+.ctx-track .past{background:#008373}
+.ctx-track .now{background:#ffb528}
+.ctx-prompt{text-align:center;padding:clamp(14px,3svh,27px) 0 16px}
+.ctx-prompt small{color:var(--petal);text-transform:uppercase;font-size:12px;letter-spacing:.125em;font-weight:900}
+.contexts h2{margin:4px 0;font:800 clamp(24px,7vw,32px)/1.13 'Baloo 2',sans-serif;text-wrap:balance;letter-spacing:-.025em;outline:none}
+.ctx-choices{display:grid;gap:10px;margin-bottom:12px}
+.ctx-choices button{background:white;box-shadow:0 3px #ddd4c1;border:2px solid #e2dbc9;text-align:left;padding:11px 16px;min-height:52px;font-size:18px;line-height:1.24}
+.ctx-choices button:active:not(:disabled){transform:translateY(2px)}
+.ctx-choices button:disabled{opacity:1;cursor:default}
+.ctx-choices .correct{background:#ccf4e6;border-color:#198274;color:#074a4b;box-shadow:0 2px #198274}
+.ctx-choices .missed{background:#ffdee0;border-color:#db5166;color:#911832;box-shadow:none}
+.ctx-more{justify-content:space-evenly;border-top:1px solid #ded6c5;margin:14px 0 0}
+.ctx-link{background:transparent;color:var(--pool);padding:6px;font-size:14px}
+.contexts .voice-input{margin:14px 0 8px}
+.contexts .voice-input small{font-size:12px}
+.ctx-response p,.context-result p{margin:4px 0}
+.contexts .answer-line{justify-content:space-between;font-size:17px}
+.contexts .answer-model,.ctx-cue{font-size:21px;font-weight:900;color:#163d9c;margin:10px 0 0}
+.ctx-cue{color:var(--petal)}
+.contexts .ctx-go {background:var(--peach);box-shadow:0 4px #df8b10;color:#162c62;width:100%;padding:11px 9px;margin:14px 0 9px;min-height:48px;font-size:18px;font-weight:900}
+.ctx-response .ctx-score{color:var(--petal);font-weight:800;margin-top:12px}
+.contexts .ctx-sound,.place-book .ctx-sound {border-radius:50%;background:#e3edff;color:var(--pool);box-shadow:none}
+.verb-line{border-bottom:1px solid #dccdaf;padding:10px 0;margin-bottom:16px}
+.verb-line b{font-size:21px;color:var(--petal)}
+.verb-line span{font-size:15px;font-weight:700}
+.verb-line button{margin-left:auto}
+.ctx-phrase{padding-bottom:6px}
+.ctx-phrase form{margin-top:18px}
+.ctx-phrase input{display:block;width:100%;background:#fff;border:2px solid #c2cfe5;min-height:50px;border-radius:12px;color:#142450;padding:10px;font:700 17px Nunito,sans-serif}
+.context-result:not(:empty){padding-top:14px}
+.context-result .ctx-note{background:#ffedbe;border-radius:13px;padding:10px}
+.context-result .book-actions{margin-top:12px}
+.place-book {width:min(94vw,440px);max-height:90dvh;background:var(--sheet);border:none;border-radius:24px;padding:0;overscroll-behavior:contain}
+.place-book::backdrop{background:#0c1e49ad}
+.place-book header{position:sticky;top:0;padding:10px 17px;background:var(--pool);color:white;font:800 22px 'Baloo 2',sans-serif}
+.place-book header button{background:var(--peach);color:#1b3370}
+.book-body{padding:8px 18px 20px}
+.book-body h3{font-size:18px;color:var(--petal);margin:18px 0 4px}
+.book-word{border-bottom:1px solid #ded7bf;scroll-margin-top:72px}
+.book-word summary{min-height:48px;display:flex;gap:8px;align-items:center;cursor:pointer;list-style:none}
+.book-word summary::-webkit-details-marker{display:none}
+.book-word summary::after{content:'+';color:var(--pool);font-size:20px;margin-left:auto}
+.book-word[open] summary::after{content:'−'}
+.book-word p{margin:4px 0}
+.book-word p[lang=es]{font-weight:800}
+.book-tip{font-size:14px;color:#394f6f}
+@media(max-height:730px){.contexts header{margin-bottom:12px}.ctx-choices button{min-height:46px;padding-block:7px}.ctx-modes{margin-bottom:10px}}

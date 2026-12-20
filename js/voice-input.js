@@ -26,19 +26,19 @@ export function choiceIndex(text, labels) {
   return hits.length === 1 ? hits[0] : -1;
 }
 
-export function voiceChoices(container, buttons, lang = 'es') {
+export function voiceChoices(container, buttons, lang = 'es', auto = true) {
   const options = [...buttons];
   return voiceInput(container, text => {
     const index = choiceIndex(text, options.map(b => b.textContent));
     const target = options[index];
     if (!target?.isConnected || target.disabled) return false;
     target.click();
-  }, lang);
+  }, lang, auto);
 }
 
 // Only one optional, single-utterance session can own a question. A returned
 // cleanup function belongs to this turn and cannot cancel its successor.
-export function voiceInput(container, onTranscript, lang = 'es') {
+export function voiceInput(container, onTranscript, lang = 'es', auto = true) {
   stopVoice();
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!Recognition || !locales[lang]) return noop;
@@ -126,7 +126,7 @@ export function voiceInput(container, onTranscript, lang = 'es') {
   dialog?.addEventListener('close', cleanup, { signal });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); }, { signal });
   (root.closest('form') || container).addEventListener('input', () => pause(), { signal });
-  if (load().settings.autoMic === true && !denied && !document.hidden) {
+  if (auto && load().settings.autoMic === true && !denied && !document.hidden) {
     let polls = 0;
     function whenQuiet() {
       if (denied || !usable()) return;

@@ -1,5 +1,6 @@
-import { reportChoice } from './review.js';
-import { voiceInput, voiceChoices, choiceIndex, pauseVoice } from './voice-input.js';
+import { guidance } from './lesson.js';
+import { verbButton } from './verb-sheet.js';
+import { voiceInput, choiceIndex, pauseVoice } from './voice-input.js';
 import { cafe } from './cafe-data.js';
 import { starButton } from './stars.js';
 import { VERBS } from './verbs.js';
@@ -7,24 +8,16 @@ import { conjugate } from './conjugate.js';
 import { speak, hasVoice, sfx } from './audio.js';
 
 const forms = conjugate(VERBS.find(v => v.inf === 'tomar'), 'pres');
-const subjects = ['yo', 'tú', 'él / ella / usted', 'nosotros / nosotras', 'ellos / ellas / ustedes'];
-const words = cafe.items.slice(0, 5);
+const words = cafe.items.filter(item =>
+  ['tinto', 'con', 'sin', 'azucar', 'jugo', 'agua', 'hielo'].includes(item.id.split('.')[1]));
 
-export function tomarSheet() {
-  return `<div class="tomar-sheet">
-    <p>Pour dire « prendre » ou « boire », utilise <b lang="es">tomar</b>. Au présent, enlève <b>-ar</b> et ajoute la terminaison qui correspond à la personne.</p>
-    <table lang="es"><caption>Tomar · presente</caption>
-    <tbody>${forms.map((form, i) => `<tr><th scope="row">${subjects[i]}</th><td>tom<b>${form.slice(3)}</b></td></tr>`).join('')}</tbody></table>
-    <p><b lang="es">Tomo un tinto.</b> Je prends un café noir. Tu peux omettre <i lang="es">yo</i> car la terminaison <b>-o</b> indique déjà « je ».</p>
-  </div>`;
-}
-
+// One round covers each Latin American present-tense ending once.
 const prompts = [
-  [0, 'Je prends un café noir.', '___ un tinto.'],
-  [1, 'Tu prends un café noir ?', '¿___ un tinto?'],
-  [2, 'Vous prenez un café noir ? (à une personne)', '¿___ usted un tinto?'],
-  [2, 'Vous buvez du lait ? (à une personne)', '¿___ usted leche?'],
-  [3, 'Nous buvons du lait.', '___ leche.'],
+  ['yo', 'Je prends un café noir.', '___ un tinto.'],
+  ['tú', 'Tu prends un café noir sans sucre ?', '¿___ un tinto sin azúcar?'],
+  ['usted', 'Vous prenez un jus ? (une personne)', '¿___ usted un jugo?'],
+  ['nosotros', 'Nous prenons deux jus.', '___ dos jugos.'],
+  ['ustedes', 'Vous prenez de l’eau avec des glaçons ? (plusieurs personnes)', '¿___ ustedes agua con hielo?'],
 ];
 
 export function openCafe(st, persist) {
@@ -71,59 +64,30 @@ export function openCafe(st, persist) {
     }
   }
 
-  function intro() {
-    screen('Au café', 'Commander à boire', `<p>Écoute et répète. Garde tes mots préférés dans le Lexique avec l’étoile.</p>
-      <div class="cafe-words"></div>`, 'Essayer sans la liste', recognize);
-    glossary(find('.cafe-words'));
-  }
-
-  function recognize() {
-    const target = words[Math.floor(Math.random() * 3)];
-    screen('Vocabulaire', 'Que dit le serveur ?', `<p class="cafe-line" lang="es"></p>
-      <button class="listen">Réécouter</button><div class="cafe-options"></div>`);
-    find('.cafe-line').textContent = target.es;
-    listen(find('.listen'), target.es);
-    if (st.settings.autoplay) speak(target.es, st.settings.rate);
-    for (const item of words.slice(0, 3)) {
-      const button = document.createElement('button');
-      button.textContent = item.fr;
-      button.onclick = () => {
-        reportChoice(target, item === target);
-        screen('Vocabulaire', item === target ? '¡Eso! Bien vu !' : 'À retenir', '<p class="cafe-line"></p>', 'Découvrir la règle', rule);
-        find('.cafe-line').textContent = target.es + ' · ' + target.fr;
-        if (item === target) {
-          sfx.ok();
-          window.dispatchEvent(new CustomEvent('answer-feedback', { detail: { right: true } }));
-        }
-      };
-      find('.cafe-options').append(button);
-    }
-    clearVoice = voiceChoices(find('section'), find('.cafe-options').children, 'fr');
-  }
-
-  function rule() {
-    screen('Le présent', 'Un verbe, cinq formes', tomarSheet(), 'Pratiquer · 5 phrases', () => question(0));
-  }
-
-  function question(index) {
-    const [person, fr, cue] = prompts[index];
+  function question(person) {
+    const [subject, fr, cue] = prompts[person];
     const form = forms[person];
     const sentence = cue.replace('___', form[0].toUpperCase() + form.slice(1));
-    const step = `Tomar · ${index + 1}/5`;
+    const step = `Au café · ${person + 1}/${prompts.length}`;
+    const firstTry = person === 0 && st.cafeBest == null && guidance(st,'tomar','pres',0)==='new';
+    const last = person === prompts.length - 1;
+    let assisted = false;
     screen(step, fr, `<p class="cafe-line" lang="es">${cue}</p>
-      <form><label for="cafe-answer">Dis ou écris la forme de <b lang="es">tomar</b>.</label>
+      <div class="cafe-reference"><span><b lang="es">Tomar</b> · Présent · <b lang="es">${subject}</b></span></div>
+      ${firstTry ? '<p class="cafe-hint">Pour « prendre » ou « boire », garde <b lang="es">tom-</b> et change la fin. Le tableau peut t’aider.</p>' : ''}
+      <form><label for="cafe-answer">Dis ou écris le verbe manquant.</label>
       <input id="cafe-answer" lang="es" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" required>
       <button class="big go">Vérifier</button></form>
-      <details><summary>Aide · vocabulaire</summary><div class="cafe-words"></div></details>
-      <details class="cafe-rule"><summary>Voir la règle (avec aide)</summary>${tomarSheet()}</details>
+      <details><summary>Les mots du café</summary><div class="cafe-words"></div></details>
       <button class="skip">Voir la réponse</button>`);
+    find('.cafe-reference').append(verbButton('tomar', {
+      tense: 'pres', person, onOpen() { pauseVoice(); assisted = true; },
+    }));
     glossary(find('.cafe-words'));
-    let assisted = false;
-    find('.cafe-rule').ontoggle = () => { assisted = true; };
     find('form').onsubmit = event => {
       event.preventDefault();
-      const answer = find('input').value.trim().toLowerCase();
-      if (answer) correct(answer === form);
+      const answer = find('input').value.trim();
+      if (answer) correct(choiceIndex(answer, [form, sentence]) !== -1);
     };
     find('.skip').onclick = () => correct(false);
     clearVoice = voiceInput(find('form'), text => {
@@ -136,15 +100,19 @@ export function openCafe(st, persist) {
     });
 
     function correct(right) {
-      const independent = right && !assisted && !find('.cafe-rule').open;
+      const independent = right && !assisted;
       if (independent) score++;
       else review.push(person);
-      screen(step, right ? (independent ? '¡Muy bien! Très bien !' : 'Bien joué avec la règle !') : 'La forme à retenir',
+      if (last) {
+        st.cafeBest = Math.max(st.cafeBest || 0, score);
+        persist();
+      }
+      screen(step, right ? (independent ? '¡Muy bien! Très bien !' : 'Bien joué avec le tableau !') : 'La forme à retenir',
         `<p class="cafe-line" lang="es">${sentence}</p><p>${fr}</p>
         <button class="listen">Écouter la phrase</button>
-        <p lang="es">${subjects[person]} → tom<b>${form.slice(3)}</b></p>
-        <details><summary>Revoir la règle</summary>${tomarSheet()}</details>`,
-        index < 4 ? 'Phrase suivante' : 'À toi de parler', () => index < 4 ? question(index + 1) : transfer());
+        <div class="cafe-reference"><span lang="es">${subject} → tom<b>${form.slice(3)}</b></span></div>`,
+        last ? 'Voir le bilan' : 'Phrase suivante', last ? finish : () => question(person + 1));
+      find('.cafe-reference').append(verbButton('tomar', { tense: 'pres', person }));
       listen(find('.listen'), sentence);
       if (right) {
         sfx.good();
@@ -153,29 +121,30 @@ export function openCafe(st, persist) {
     }
   }
 
+  function finish() {
+    screen('Bilan', '¡Listo! C’est fait !', `<p><b>${score}/5</b> sans consulter le tableau · Record ${st.cafeBest}/5</p>
+      ${review.length ? `<p>À revoir · <span lang="es">${review.map(i => forms[i]).join(' · ')}</span></p>` : ''}
+      <button class="challenge">Défi oral facultatif</button>
+      <button class="again">Rejouer</button>`, 'Terminer', () => dialog.close());
+    find('.challenge').onclick = transfer;
+    find('.again').onclick = () => { score = 0; review.length = 0; question(0); };
+  }
+
   function transfer() {
-    st.cafeBest = Math.max(st.cafeBest || 0, score);
-    persist();
-    screen('Défi oral', 'À toi de poser la question', `<p>Demande à un ami ce qu’il boit sans lait. Dis toute la phrase à voix haute.</p>
-      <details><summary>Un indice</summary><p>Commence par <b lang="es">¿Qué…?</b> et tutoie ton ami.</p></details>`,
-      'Comparer ma phrase', finish);
-    const heard = document.createElement('p');
-    heard.setAttribute('role', 'status');
-    find('.go').before(heard);
+    screen('Défi oral', 'À toi de poser la question', `<p>Demande à un ami s’il prend un jus avec des glaçons.</p>
+      <details><summary>Un indice</summary><p>Tutoie ton ami. Pour « avec des glaçons », dis <b lang="es">con hielo</b>.</p></details>
+      <p role="status"></p>`, 'Comparer ma phrase', () => {
+      const transcript = find('[role="status"]').textContent;
+      screen('Défi oral', 'Une réponse possible', `<p class="cafe-line" lang="es">¿Tomas un jugo con hielo?</p>
+        <p>Tu prends un jus avec des glaçons ?</p>
+        <p class="cafe-heard"></p><button class="listen">Écouter la phrase</button>`, 'Terminer', () => dialog.close());
+      find('.cafe-heard').textContent = transcript;
+      listen(find('.listen'), '¿Tomas un jugo con hielo?');
+    });
+    const heard = find('[role="status"]');
     clearVoice = voiceInput(find('section'), text => {
       heard.textContent = 'Transcription · ' + text;
     });
-  }
-
-  function finish() {
-    screen('Bilan', '¡Listo! C’est fait !', `<p class="cafe-line" lang="es">¿Qué tomas sin leche?</p>
-      <p>Qu’est-ce que tu bois sans lait ?</p><button class="listen">Écouter la question</button>
-      <p><b>${score}/5</b> formes trouvées sans consulter la règle.</p>
-      ${review.length ? `<p>À revoir · <span lang="es">${[...new Set(review)].map(i => forms[i]).join(' · ')}</span></p>` : ''}
-      <p>Dans Speak, joue la scène au café et demande aussi l’addition.</p>
-      <button class="again">Rejouer</button>`, 'Terminer', () => dialog.close());
-    listen(find('.listen'), '¿Qué tomas sin leche?');
-    find('.again').onclick = () => { score = 0; review.length = 0; intro(); };
   }
 
   const close = () => dialog.close();
@@ -185,5 +154,5 @@ export function openCafe(st, persist) {
     dialog.remove();
   };
   window.addEventListener('hashchange', close);
-  intro();
+  question(0);
 }

@@ -22,8 +22,11 @@ def adventure(page, url):
         xp:237,course:3,saved:["hola"],cafeBest:4,
         settings:{autoplay:false,sessionMusic:true,autoMic:true}}))""")
     page.reload()
+    page.click('#course-book')
+    page.click('#course-gate .verb-next')
+    assert page.get_attribute('#course-gate', 'data-tense') == 'pret'
+    page.click('#course-gate header button')
     page.click('#btn-course')
-    page.click('#course-gate footer button')
     page.wait_for_function('document.querySelector("#mic").innerText.includes("refusé")')
     page.click('#input-swap')
     for turn in range(5):
@@ -56,11 +59,68 @@ def adventure(page, url):
     page.reload()
     page.click('a[href="#plaza"]')
     page.click('#places a:last-child')
-    page.click('.context-level button:last-child')
-    page.click('.context-drill')
+    page.click('[data-mode=phrases]')
+    page.select_option('.level-pick',index=1)
     page.fill('#variant','test')
     page.click('.context-form button')
     page.wait_for_selector('.context-result')
+
+
+def practice(page, url):
+    page.goto(url)
+    page.click('#quick-place')
+    page.wait_for_selector('.ctx-choices button')
+    assert page.locator('.ctx-choices button').count() == 4
+    word = page.inner_text('.ctx-prompt h2')
+    page.click('.find-words')
+    page.click('.place-book .verb-button')
+    assert page.inner_text('dialog.verb-sheet h2') == 'tomar'
+    page.click('.verb-next')
+    assert page.get_attribute('dialog.verb-sheet','data-tense') == 'pret'
+    page.click('.verb-close')
+    page.click('.place-book header button')
+    page.click('[data-mode=phrases]')
+    page.fill('#variant','tom')
+    page.click('.work .verb-button')
+    box = page.locator('dialog.verb-sheet table').bounding_box()
+    touch = page.context.new_cdp_session(page)
+    for kind, offset in [('touchStart',200), ('touchMove',100), ('touchEnd',0)]:
+        touch.send('Input.dispatchTouchEvent',dict(type=kind,touchPoints=[
+            dict(x=box['x']+offset,y=box['y']+60)] if offset else []))
+    page.wait_for_selector('dialog.verb-sheet[data-tense=pret]')
+    page.click('.verb-close')
+    page.click('[data-mode=words]')
+    assert page.inner_text('.ctx-prompt h2') == word
+    page.click('[data-mode=phrases]')
+    assert page.input_value('#variant') == 'tom'
+    assert page.input_value('.tense-pick') == 'pres'
+    page.click('[data-mode=words]')
+    for _ in range(5):
+        answer = page.evaluate("""async()=> (await import('./js/catalog.js')).places[0].rounds[0]
+            .items.find(i=>i.fr===document.querySelector('.ctx-prompt h2').textContent).es""")
+        page.locator('.ctx-choices').get_by_text(answer, exact=True).click()
+        page.click('.ctx-response .ctx-go')
+    assert 'Un tinto ___ azúcar' in page.inner_text('.ctx-cue')
+    page.locator('.ctx-choices').get_by_text('sin',exact=True).click()
+    assert '5 / 5' in page.inner_text('.ctx-score')
+    page.click('.ctx-response .ctx-go')
+    page.reload()
+    assert page.input_value('.set-pick') == '1'
+    page.locator('.ctx-more').get_by_text('Commande guidée',exact=True).click()
+    page.wait_for_selector('.cafe-lesson form')
+    page.click('.cafe-lesson header button')
+    page.click('a[data-v=lexicon]')
+    page.fill('#lex-query','tomar')
+    page.locator('.lex-results .verb-button[aria-label="Conjugaison de tomar"]').first.click()
+    page.click('.verb-close')
+    page.click('a[data-v=map]')
+    page.click('[data-step="1"]')
+    assert not page.locator('#course-gate footer button').count()
+    page.click('#course-gate header button')
+    page.click('[data-book="0"]')
+    page.click('#course-gate header button')
+    page.click('[data-step="0"]')
+    page.wait_for_selector('#r-subj.land')
 
 
 def sprint(page, url):
@@ -68,7 +128,7 @@ def sprint(page, url):
         start(){window.rec=this} abort(){window.rec=null}
     }""")
     page.goto(url+'#situations/cafe')
-    page.click('.context-modes button:last-child')
+    page.click('[data-mode=sprint]')
     page.click('.sprint .quiz-next')
     page.click('.sprint-bar button:last-child')
     page.click('.sprint-resume')
@@ -93,11 +153,12 @@ def recall(page, url):
         start(){window.rec=this} abort(){window.rec=null}
     }""")
     page.goto(url+'#situations/gym')
-    page.click('.context-time button:nth-child(4)')
-    assert 'Je m’entraînerai' in page.inner_text('.context-fr')
+    page.click('[data-mode=phrases]')
+    page.select_option('.tense-pick','fut')
+    assert page.inner_text('.context-fr').startswith(('Je m’entraînerai ', 'Tu t’entraîneras ', 'Nous nous entraînerons '))
     page.click('.find-words')
-    page.locator('.context-words summary').first.click()
-    page.locator('.context-words .save-word').first.click()
+    page.locator('.book-word summary').first.click()
+    page.locator('.book-word .save-word').first.click()
     page.reload()
     page.click('a[data-v=lexicon]')
     page.click('#lex-saved')
@@ -133,9 +194,10 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [adventure, sprint, recall]:
+        for check in [practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
+            page.set_default_timeout(11000)
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
             check(page, f'http://127.0.0.1:{server.server_port}/')

@@ -1,3 +1,13 @@
+# Práctica · 1.9 candidate
+
+Built on Repaso. [Lesson rules](LESSONS.md) now cover all four locations. Practice starts immediately, with optional reference sheets and one practical goal per set. See [the handoff](project.md).
+
+Next playtest priorities
+
+1. Can a first-time learner order a drink and find the word list without help?
+2. After learning present -ar, does a new regular verb feel like one new word? Check that *llegué* still gets a correction.
+3. Test recognition and retries on a physical phone. Use the results to tune the hint threshold and progression before expanding the catalog.
+
 # Repaso · 1.8 candidate
 
 The review branch `feature/repaso` adds saved-word recovery, spaced review, spoken or typed recall and bilingual corrections. See [the shared handoff](project.md). The active 1.7 preview remains stable during testing.

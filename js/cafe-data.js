@@ -88,9 +88,9 @@ export const cafe = {
       "es": "el jugo",
       "fr": "le jus",
       "en": "juice",
-      "example": "¿Qué jugos tienen?",
-      "translation": "Quels jus avez-vous ?",
-      "englishExample": "What juices do you have?",
+      "example": "¿Me prepara el jugo en agua?",
+      "translation": "Vous pouvez préparer le jus avec de l’eau ?",
+      "englishExample": "Can you make the juice with water?",
       "tip": "En Colombie tu peux demander un jugo en agua ou en leche."
     },
     {

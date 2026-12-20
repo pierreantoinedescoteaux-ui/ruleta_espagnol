@@ -34,30 +34,57 @@ const gym = {
 
 const topic = title => vocabGroups.find(group => group.title === title);
 const questions = groups.find(group => group.title === 'Poser des questions');
+const bus = { title: 'Se déplacer', items: [
+  ...questions.items.filter(item => ['dónde', 'adónde', 'cómo'].includes(item.es)),
+  ...topic('Dans les transports').items,
+] };
+const salsa = topic('Une soirée salsa à Cali');
+
+// Resolve by Spanish headword so reordering a theme never changes a lesson.
+function rounds(group, sets) {
+  const cards = new Map(group.items.map(item => [item.es, item]));
+  return sets.map(([title, ...words]) => ({ title, items: words.map(word => cards.get(word)) }));
+}
+
 export const places = [
   {
     label: 'Au café', title: 'Un café à Cartagena', group: cafe,
-    verb: 'tomar',
+    verb: 'tomar', verbFr: 'prendre une boisson',
+    rounds: rounds(cafe, [
+      ['Commander un café', 'un tinto', 'con', 'sin', 'el azúcar', 'la leche'],
+      ['Choisir un jus frais', 'el jugo', 'el agua', 'la leche', 'el hielo', 'el vaso'],
+      ['Prendre un petit déjeuner', 'una arepa', 'el pan', 'la taza', 'un tinto', 'con'],
+      ['Régler l’addition', 'la cuenta', 'la tarjeta', 'el efectivo', 'la propina', 'sin'],
+    ]),
     note: 'En Colombie, un tinto est un café noir. Pour demander du lait, commande un café con leche.',
   },
   {
     label: 'Transports', title: 'Trouver son chemin',
-    group: { title: 'Se déplacer', items: [
-      ...questions.items.filter(item => ['dónde', 'adónde', 'cómo'].includes(item.es)),
-      ...topic('Dans les transports').items,
-    ] },
-    verb: 'llegar',
+    group: bus, verb: 'llegar', verbFr: 'arriver à destination',
+    rounds: rounds(bus, [
+      ['Trouver son bus', 'dónde', 'cómo', 'la terminal de transporte', 'el paradero', 'el bus'],
+      ['Acheter un billet', 'adónde', 'la taquilla', 'el pasaje', 'la tarifa', 'el asiento'],
+      ['Gérer une correspondance', 'el transbordo', 'el equipaje', 'el trancón', 'el bus', 'dónde'],
+    ]),
     note: 'Pour demander le chemin, ajoute « cómo » devant le verbe. ¿Cómo llego a la terminal?',
   },
   {
-    label: 'Salsa', title: 'Une soirée à Cali', group: topic('Une soirée salsa à Cali'),
-    verb: 'bailar',
+    label: 'Salsa', title: 'Une soirée à Cali', group: salsa,
+    verb: 'bailar', verbFr: 'danser',
+    rounds: rounds(salsa, [
+      ['Danser à deux', 'la pista de baile', 'la pareja de baile', 'el paso básico', 'la vuelta', 'el ritmo'],
+      ['Passer la soirée au club', 'la fila', 'el cover', 'la orquesta', 'la canción', 'el descanso'],
+    ]),
     note: 'Pour inviter quelqu’un, passe de « je » à « nous ». ¿Bailamos? signifie « On danse ? ».',
   },
   {
     label:'Gym', title:'À la salle de sport', verb: 'entrenar',
     note:'Pour partager une machine, demande « ¿Nos turnamos? » (On alterne ?).',
-    group: gym,
+    group: gym, verbFr: 's’entraîner',
+    rounds: rounds(gym, [
+      ['Repérer le matériel', 'el gimnasio', 'la máquina', 'la caminadora', 'las pesas', 'la mancuerna'],
+      ['Organiser sa séance', 'entrenar', 'la serie', 'la repetición', 'el descanso', 'la toalla'],
+    ]),
   },
 ];
 

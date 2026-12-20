@@ -54,3 +54,23 @@ test('café and vocabulary stars share canonical IDs before and after import', (
     assert.deepEqual(normalizeSaved(state.saved), [id]);
   }
 });
+
+test('venue mini-lessons cover each original group with minimal repetition', () => {
+  assert.deepEqual(places.map(place => place.rounds.length), [4, 3, 2, 2]);
+  for (const { group, verbFr, rounds } of places) {
+    assert.ok(verbFr.trim());
+    assert.equal(rounds.length, Math.ceil(group.items.length / 5));
+    assert.equal(new Set(rounds.map(round => round.title)).size, rounds.length);
+    for (const { title, items } of rounds) {
+      assert.ok(title.trim());
+      assert.equal(items.length, 5);
+      assert.equal(new Set(items.map(keyFor)).size, 5);
+      for (const item of items) assert.ok(group.items.includes(item));
+    }
+    const cards = rounds.flatMap(round => round.items);
+    for (const item of group.items) {
+      const count = cards.filter(card => card === item).length;
+      assert.ok(count === 1 || count === 2, item.es);
+    }
+  }
+});

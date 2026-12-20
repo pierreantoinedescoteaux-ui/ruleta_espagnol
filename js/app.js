@@ -1,3 +1,5 @@
+import { verbButton } from './verb-sheet.js';
+import { readPlace, guidance } from './lesson.js';
 import { openDrill, practiceDeck, focus } from './drill.js';
 import { cheer } from './rewards.js';
 import { stopVoice } from './voice-input.js';
@@ -92,7 +94,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     document.body.classList.toggle('playing', v === 'play' || v === 'done');
     if (v === 'home') { renderHome(); refreshReview(); }
     if (v === 'town') { cafeStatus(); $('st-xp').textContent = st.xp; }
-    if (v === 'contexts') renderContexts($('v-contexts'), location.hash.split('/')[1]);
+    if (v === 'contexts') renderContexts($('v-contexts'), location.hash.split('/')[1],st,persist);
     if (v === 'errors') renderErrors();
     if (v === 'settings') renderSettings();
     window.scrollTo(0, 0);
@@ -127,7 +129,11 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     $('distance').textContent = st.course === units.length * 4 ? '¡Bravo ! Parcours terminé' :
       j === 3 ? 'Défi final · 4 bonnes réponses sur 5' : `Leçon ${j+1} sur 3 · ${unit.rounds[j].title}`;
     $('btn-course').textContent = st.course === units.length*4 ? 'Rejouer le défi' : j === 3 ? 'Passer le défi' : st.course ? 'Continuer →' : 'Commencer →';
-    $('btn-course').onclick = () => openGate(st, startCourse, i, j);
+    $('btn-course').onclick = () => startCourse(i,j);
+    $('course-book').onclick = () => openGate(st,startCourse,i,j);
+    const {place,slug,round} = readPlace(st.settings,st.settings.lastPlace);
+    $('quick-place').href = '#situations/'+slug;
+    $('quick-place').textContent = 'Pratiquer · '+place.rounds[round].title+' →';
     $('btn-play').textContent = `Roulette · ${st.settings.spins} tours`;
     $('track').replaceChildren();
     for (let k = 0; k < 4; k++) {
@@ -258,6 +264,13 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     busy = true;
     cur = game.session.next();
     cur.forms = conjugate(cur.v, cur.tense);
+    const table = verbButton(cur.v.inf,{
+      tense:cur.tense,person:cur.subject,
+      onOpen(){cur.hinted=true;mic.reset();window.speechSynthesis?.cancel()},
+      onClose(){if(game?.mode==='voice' && !$('ask').hidden && !busy)mic.ready(true)}
+    });
+    table.disabled=true;
+    $('ask-verb').replaceChildren(table);
     cur.form = cur.forms[cur.subject.f];
     const cue = cur.cue ?? example(cur.v, cur.tense, cur.subject, cur.form);
     cur.cue = cue;
@@ -314,6 +327,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       if (done.size < 3) requestAnimationFrame(frame);
       else {
         busy = false;
+        table.disabled = false;
         if (game.mode === 'voice' && !$('v-play').hidden) {
           mic.ready(true);
           if (st.settings.autoMic === true) mic.autoStart?.();
@@ -380,8 +394,9 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     $('rule-why').textContent = cur.tense === 'irA'
       ? `Avec « ${subj} », ir devient « ${cur.form.split(' ')[0]} ». Ajoute « a », puis « ${cur.v.inf} » sans le conjuguer.`
       : e.why;
-    $('full').innerHTML = cur.forms.map((f, i) => `<tr class="${i === cur.subject.f ? 'cur' : ''}"><td>${PERSONS[i]}</td><td>${f}</td></tr>`).join('');
-    document.querySelector('.table').open = false;
+    const help = guidance(st,cur.v.inf,cur.tense,cur.subject.f);
+    document.querySelector('#reveal .rule').hidden = help==='known' || (help!=='exception' && !!result?.ok && !cur.hinted);
+    $('answer-verb').replaceChildren(verbButton(cur.v.inf,{tense:cur.tense,person:cur.subject,label:cur.v.inf+' · '+cur.v.fr}));
 
     document.querySelectorAll('.grades button').forEach((b) => b.classList.remove('sug'));
     const v = $('verdict');
@@ -482,7 +497,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     $('btn-again').textContent = good < 4 ? 'Réviser et réessayer' : done ? 'Voir la carte' : j === 2 ? 'Passer le défi' : 'Étape suivante';
     $('btn-again').onclick = () => {
       if (done) location.hash = '#carte';
-      else openGate(st,startCourse,Math.floor(next/4),next%4);
+      else startCourse(Math.floor(next/4),next%4);
     };
   }
 
