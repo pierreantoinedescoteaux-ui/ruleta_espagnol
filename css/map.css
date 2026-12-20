@@ -1,0 +1,192 @@
+#v-map, #course-gate {
+  --navy: #102f48;
+  --mint: #087466;
+  --gold: #ffcd23;
+  --paper: #fffaf0;
+  --slate: #486073;
+  --edge: #dfded3;
+  background: var(--paper);
+  color: var(--navy);
+  color-scheme: light;
+}
+#v-map {
+  width: min(100%, 540px);
+  margin: auto;
+  padding: 0 clamp(14px, 4.5vw, 24px) 24px;
+}
+.map-head, .map-unit header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.map-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--paper);
+  padding: max(18px, env(safe-area-inset-top)) 0 14px;
+}
+.map-head h1 { font-size: 30px; line-height: 1.15; margin: 0; letter-spacing: -.025em }
+.map-head strong { font-size: 14px; color: var(--mint); font-weight: 800 }
+.map-unit header {
+  border-radius: 20px;
+  background: var(--navy);
+  color: white;
+  padding: 13px 20px;
+}
+.map-unit header small, #course-gate header small {
+  font-size: 12px;
+  letter-spacing: .12em;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.map-unit header h2 { margin: 2px 0 0; font-size: clamp(22px, 6.5vw, 28px) }
+.map-unit header span { color: #e2f0f4; font-weight: 800; font-size: 15px }
+.map-trail { position: relative; padding: 0 }
+.map-trail > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: #d4dcd8;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.map-trail .traced { stroke: var(--mint) }
+.map-stop {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 7rem;
+  scroll-margin-block: 80px;
+  border: none;
+  border-radius: 16px;
+  background: none;
+  text-align: left;
+  padding: 0;
+}
+.map-dot {
+  --face: #f1f3ec;
+  --rim: #c4d0ce;
+  position: absolute;
+  top: 50%;
+  left: var(--x);
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--face);
+  color: #637885;
+  border: 2px solid var(--rim);
+  width: 60px;
+  height: 60px;
+  box-shadow: 0 5px var(--rim), 0 0 0 5px var(--paper);
+  transition: transform .12s;
+}
+.map-stop:active .map-dot { transform: translateY(3px) }
+.map-stop.pass .map-dot { --face: #078475; --rim: #056658; color: white }
+.map-stop.play .map-dot {
+  --face: var(--gold);
+  --rim: #d59111;
+  width: 70px;
+  height: 70px;
+  color: var(--navy);
+  border: 0;
+  box-shadow: 0 5px var(--rim), 0 0 0 5px var(--paper), 0 0 0 8px #f8dc81;
+}
+.map-stop.play svg, .map-stop:last-child svg { width: 29px; height: 29px }
+.map-stop:last-child .map-dot { border-radius: 20px }
+.map-caption {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--x) + 54px);
+  right: 0;
+  translate: 0 -50%;
+  line-height: 1.2;
+}
+.on-right .map-caption { left: 0; right: calc(100% - var(--x) + 54px); text-align: right }
+.map-caption small { color: var(--mint); font-size: 13px; font-weight: 800 }
+.map-caption b { display: block; font-weight: 800; font-size: 17px; margin-top: 4px; text-wrap: balance }
+.map-stop.lock .map-caption, .map-stop.lock small { color: var(--slate) }
+.map-finish { margin: 0; text-align: center; font-weight: 800; color: var(--mint) }
+
+#course-gate {
+  border: 0;
+  padding: 0;
+  width: min(94vw, 465px);
+  border-radius: 25px;
+  box-shadow: 0 16px 44px #001e3a40;
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+}
+#course-gate::backdrop { background: #092337b8 }
+#course-gate header { background: var(--navy); color: white; padding: 18px 20px }
+#course-gate h2 { font-size: 28px; margin: 5px 0 0 }
+#course-gate header button {
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #ffffff16;
+  border: none;
+  border-radius: 50%;
+  margin-left: 8px;
+}
+@media (min-height: 500px) {
+  #course-gate header { position: sticky; z-index: 1; top: 0 }
+  .gate-verbs button { scroll-margin-top: 140px }
+}
+.gate-body { padding: 18px 20px 0 }
+#course-gate p { margin: 0; line-height: 1.42 }
+.gate-body h3 { font-size: 18px; margin: 16px 0 8px; line-height: 1.3 }
+.gate-verbs { display: flex; gap: 5px }
+.gate-verbs button {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 800;
+  min-height: 44px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--mint);
+}
+.gate-verbs button[aria-pressed=true] { background: var(--mint); color: #fff; border-color: transparent }
+.gate-body table { width: 100%; border-collapse: collapse }
+.gate-body caption { padding: 12px 0 6px; text-align: left; font-weight: 700 }
+.gate-body th, .gate-body td {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--edge);
+  line-height: 1.35;
+}
+.gate-body th { text-align: left; color: var(--slate); font-size: 14px; font-weight: 700 }
+.gate-body td { padding-left: 10px; text-align: right; color: var(--mint); font-size: 17px; font-weight: 800 }
+#course-gate footer { padding: 14px 20px 20px }
+#course-gate footer p { font-size: 15px; color: var(--slate); text-wrap: balance }
+#course-gate footer button, #course-gate footer strong {
+  margin-top: 14px;
+  width: 100%;
+  background: var(--gold);
+  box-shadow: 0 4px #ce8b11;
+  border-radius: 16px;
+  border: 0;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: 800 21px/1.3 "Baloo 2", system-ui, sans-serif;
+}
+#course-gate footer svg { flex: none; width: 20px }
+#course-gate footer strong { background: #e6eee8; box-shadow: none; font: 800 15px/1.4 Nunito, system-ui; padding: 10px 14px }
+@media (max-width: 360px) {
+  .map-caption b { font-size: 15px }
+  .map-caption small { font-size: 12px }
+  .gate-body, #course-gate footer, #course-gate header { padding-inline: 14px }
+  .gate-verbs button { padding-inline: 3px; font-size: 14px }
+}
+.gate-body .gate-pattern{color:var(--mint);font-weight:800;margin-top:8px}

@@ -395,9 +395,23 @@ body.playing,body:has(#v-home:not([hidden])){
 [data-stop="2"]{--scene:url(../assets/stop2.webp)}
 [data-stop="3"]{--scene:url(../assets/stop3.webp)}
 [data-stop="4"]{--scene:url(../assets/stop4.webp)}
-#btn-trip{font-size:clamp(18px,5vw,23px);line-height:1.1;padding:8px}
+#btn-course{font-size:clamp(18px,5vw,23px);line-height:1.1;padding:8px}
 #btn-play{margin:10px 0;background:transparent;color:#164e71;border:1px solid #b6c6c6}
 #mission{margin-top:14px;background:#102f48ed;color:white;padding:14px 18px;border-radius:18px;font-size:15px}
 #mission strong{display:block;color:#ffda48;font-size:17px;margin-bottom:4px}
 #v-play #mission:not([hidden])+.play{margin-top:14px}
 #outcome{color:#ffda48;font-weight:800}
+
+/* Keep study screens quiet and reserve destination art for the travel dialogues. */
+body.playing.learning,body:has(#v-home:not([hidden])){background:#123950}
+#v-home .hero{height:clamp(218px,31svh,338px);min-height:0;background-position:center 56%}
+#v-home .hero-txt{padding-top:20px;background:linear-gradient(110deg,#062b46cf,transparent 80%);height:100%}
+#v-home h1{font-size:64px}
+#v-home .ticket{margin-top:-22px}
+#v-home #stories{margin-bottom:8px}
+#gloss{font-size:15px;color:var(--mute);margin:6px 0 2px}
+#heard{font-weight:700;color:var(--ink)}
+#v-play #mic button{background:#0b527c;color:white}
+#v-play .practice-tools:has(#btn-guide[hidden]){justify-content:end}
+#v-play #voice-ask:has(#mic button) #btn-show{background:transparent;color:var(--ink);box-shadow:none;border:1px solid var(--line);font-size:17px;min-height:46px}
+#v-play #continue{margin-top:16px}

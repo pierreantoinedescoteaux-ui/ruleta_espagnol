@@ -18,3 +18,9 @@ At 412×915 the home illustration cropped out the palms. Oral play showed “Vam
 Version 1.2 is a private preview on feature/journey-chapters. The public release is 1.1. Keep the original five XP thresholds for returning players. Each challenge can unlock the next stop early. Lessons count completion and challenges use the learner’s self-grades. Guided prompts stay on for story cards without changing the free roulette preference.
 
 Checked all 40 forms and legacy saves with node --test tests/*.test.mjs. Chromium at 412×915 covered two lessons, failed and passed challenges, all five stops and offline reload. Physical phone audio and real learner pacing remain unverified.
+
+## Grammar path release 1.3
+
+Supersedes the geography-first preview. The learner wants coherent tense families, teaching before recall, visible future material, and speech feedback. Keep the path independent of XP. Travel dialogue challenges are optional. Existing artwork is provisional. The next art pass should explore bold vintage graphic art. Avoid generic painterly scenery. Assess the style on one screen before generating a set.
+
+Verified eight Node suites, the map at two mobile sizes, typed failure and retry into irregular present, simulated speech mismatch and success, and offline progress. Real es-CO speech recognition still needs physical phone testing.

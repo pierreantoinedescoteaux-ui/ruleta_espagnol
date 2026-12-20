@@ -1,3 +1,7 @@
+import { units, courseSession } from './course.js';
+import { renderMap, openGate } from './map.js';
+import { setupMic } from './mic.js';
+import { matchesSpeech } from './spoken.js';
 import { chapters } from './chapters.js';
 import { tripSession } from './trip.js';
 import { isUnlocked, openJourney } from './itinerary.js';
@@ -22,7 +26,7 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
   const PRON = /^(yo|tu|tú|el|él|ella|usted|nosotros|nosotras|ellos|ellas|ustedes)\s+/i;
 
   // ---------- routing ----------
-  const VIEWS = { accueil: 'home', jouer: 'play', fin: 'done', erreurs: 'errors', reglages: 'settings' };
+  const VIEWS = { carte: 'map', accueil: 'home', jouer: 'play', fin: 'done', erreurs: 'errors', reglages: 'settings' };
   function show(v) {
     document.querySelectorAll('.view').forEach((s) => { s.hidden = s.id !== 'v-' + v; });
     document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
@@ -31,6 +35,9 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
     if (v === 'errors') renderErrors();
     if (v === 'settings') renderSettings();
     window.scrollTo(0, 0);
+    if (v !== 'play') mic.reset();
+    else if (!busy && !$('ask').hidden && st.settings.mode === 'voice') mic.ready(true);
+    if (v === 'map') renderMap(st, startCourse);
   }
   function route() {
     const v = VIEWS[location.hash.slice(1)] || 'home';
@@ -41,26 +48,26 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
 
   // ---------- home ----------
   const currentStop = () => chapters.findLastIndex((_, i) => isUnlocked(st, i));
-  $('route-open').onclick = () => openJourney(st, startTrip);
+  $('route-open').onclick = () => { location.hash = '#carte'; };
+  $('stories').onclick = () => openJourney(st, startTrip);
   function renderJourney() {
-    const i = currentStop();
-    const stop = chapters[i];
-    const next = chapters[i + 1];
-    document.body.dataset.stop = i;
-    $('stage').textContent = `ÉTAPE 0${i+1} / 05`;
-    $('stop').textContent = stop.name;
-    $('distance').textContent = next ? `Pour ${next.name} · Réussis le défi ou gagne ${next.xp-st.xp} XP`
-      : st.badges.includes('4-2') ? '¡Bravo ! Voyage terminé' : 'Dernière étape · Cap sur le défi final';
-    const j = [0, 1, 2].find(n => !st.badges.includes(`${i}-${n}`)) ?? 2;
-    $('btn-trip').textContent = j === 2 ? 'Défi · 5 tours' : stop.lessons[j].title + ' ›';
-    $('btn-trip').onclick = () => startTrip(i, j);
+    const n = Math.min(st.course, units.length * 4 - 1);
+    const i = Math.floor(n / 4), j = n % 4;
+    const unit = units[i];
+    document.body.dataset.stop = currentStop();
+    $('stage').textContent = `PARCOURS · ${st.course} / ${units.length * 4}`;
+    $('stop').textContent = unit.title;
+    $('distance').textContent = st.course === units.length * 4 ? '¡Bravo ! Parcours terminé' :
+      j === 3 ? 'Défi final · 4 bonnes réponses sur 5' : `Leçon ${j+1} sur 3 · ${unit.rounds[j].title}`;
+    $('btn-course').textContent = st.course === units.length*4 ? 'Rejouer le défi' : j === 3 ? 'Passer le défi' : 'Étudier et jouer';
+    $('btn-course').onclick = () => openGate(st, startCourse, i, j);
     $('btn-play').firstChild.textContent = `Roulette libre · ${st.settings.spins} tours `;
     $('track').replaceChildren();
-    chapters.forEach((_, j) => {
+    for (let k = 0; k < 4; k++) {
       const dot = document.createElement('i');
-      dot.classList.toggle('reached', isUnlocked(st, j));
+      dot.classList.toggle('reached', i*4+k < st.course);
       $('track').append(dot);
-    });
+    }
   }
   function renderHome() {
     store.rollDay(st);
@@ -85,20 +92,43 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
   let cur = null;
   let busy = false;
 
+  const mic = setupMic(transcript => {
+    if (busy || !game || $('v-play').hidden || $('ask').hidden) return;
+    const ok = matchesSpeech(transcript, cur, !$('guide').hidden);
+    const heard = $('heard');
+    if (!ok) {
+      mic.ready(true);
+      heard.hidden = false;
+      heard.textContent = `J’ai entendu « ${transcript} ». Ça ne correspond pas au modèle. Réessaie avec le verbe seul ou vérifie la réponse.`;
+      return;
+    }
+    reveal({ok, spoken: transcript});
+  });
+
+  function startCourse(i,j) {
+    if (i*4+j <= st.course) startGame(false, null, {i,j});
+  }
+
   function startTrip(i, j) {
     if (!isUnlocked(st, i)) return;
     startGame(false, { i, j });
   }
 
-  function startGame(review = false, trip = null) {
+  function startGame(review = false, trip = null, course = null) {
     if (review && !store.weakItems(st).length) return;
     unlock();
     finished = false;
-    const session = trip ? tripSession(chapters[trip.i], trip.j) : store.makeSession(st, { review });
-    const len = trip ? session.len : review ? Math.min(st.settings.spins, store.weakItems(st).length) : st.settings.spins;
-    game = { session, len, trip, n: 0, combo: 0, best: 0, xp: 0, res: [] };
+    const session = course ? courseSession(course.i, course.j) : trip ? tripSession(chapters[trip.i], trip.j) : store.makeSession(st, { review });
+    const len = course || trip ? session.len : review ? Math.min(st.settings.spins, store.weakItems(st).length) : st.settings.spins;
+    game = { session, len, trip, course, n: 0, combo: 0, best: 0, xp: 0, res: [] };
     document.body.dataset.stop = trip?.i ?? currentStop();
-    $('mission').hidden = !trip;
+    $('mission').hidden = !trip && !course;
+    if (course) {
+      const unit = units[course.i];
+      $('mission-name').textContent = unit.title + ' · ' + (unit.rounds[course.j]?.title ?? 'Défi');
+      $('mission-tip').textContent = 'Objectif · 4 bonnes réponses sur 5';
+    }
+    document.body.classList.toggle('learning', !!course);
     if (trip) {
       const chapter = chapters[trip.i];
       const lesson = chapter.lessons[trip.j];
@@ -137,24 +167,28 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
   }
 
   function renderGuide() {
-    const guided = !!game.trip || st.settings.guided !== false;
-    $('btn-guide').hidden = !!game.trip;
+    const guided = !!(game.trip || game.course) || st.settings.guided !== false;
+    $('btn-guide').hidden = !!(game.trip || game.course);
     $('btn-guide').setAttribute('aria-pressed', String(guided));
     $('btn-guide').textContent = guided ? 'Guidé' : 'Libre';
     $('guide').hidden = !guided;
     $('prompt').textContent = guided
-      ? 'Complète la phrase à voix haute, puis vérifie.'
-      : 'Invente une phrase à voix haute, puis vérifie le verbe.';
+      ? 'Dis le verbe ou la phrase complète.'
+      : 'Dis seulement le verbe conjugué au micro.';
     $('answer').placeholder = guided ? 'Écris le verbe manquant…' : 'Écris la forme du verbe…';
   }
 
   function spin() {
+    mic.reset();
+    $('heard').hidden = true;
     busy = true;
     cur = game.session.next();
     cur.forms = conjugate(cur.v, cur.tense);
     cur.form = cur.forms[cur.subject.f];
     const cue = cur.cue ?? example(cur.v, cur.tense, cur.subject, cur.form);
     cur.cue = cue;
+    $('gloss').hidden = !game.course;
+    $('gloss').textContent = cue.vocabulary;
     $('guide-fr').textContent = cue.fr;
     const blank = document.createElement('span');
     blank.className = 'blank';
@@ -205,6 +239,7 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
       if (done.size < 3) requestAnimationFrame(frame);
       else {
         busy = false;
+        if (st.settings.mode === 'voice' && !$('v-play').hidden) mic.ready(true);
         if (st.settings.mode === 'type') setTimeout(() => $('answer').focus(), 50);
       }
     }
@@ -242,8 +277,13 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
   }
 
   function reveal(result) {
-    if (busy) return;
+    if (busy || !game || $('ask').hidden) return;
+    mic.reset();
     sfx.reveal();
+    const autoGrade = !!game.course && !!result;
+    document.querySelector('.grades').hidden = autoGrade;
+    $('continue').hidden = !autoGrade;
+    if (autoGrade) $('continue').onclick = () => gradeIt(result.ok ? (cur.hinted ? 2 : 3) : 0);
     $('ask').hidden = true;
     $('reveal').hidden = false;
     const subj = cur.subject.s;
@@ -264,7 +304,8 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
     const v = $('verdict');
     if (result) {
       v.hidden = false;
-      if (result.ok && result.acc) { v.className = 'verdict ok'; v.textContent = '¡Perfecto! Exactement ça.'; }
+      if (result.spoken) { v.className = 'verdict ok'; v.textContent = `¡Bien! J’ai entendu « ${result.spoken} ».`; }
+      else if (result.ok && result.acc) { v.className = 'verdict ok'; v.textContent = '¡Perfecto! Exactement ça.'; }
       else if (result.ok) { v.className = 'verdict acc'; v.textContent = `Bonne forme ! Juste l’accent : ${cur.form} (tu as écrit ${result.typed}).`; }
       else if (result.wrongSubject) { v.className = 'verdict bad'; v.textContent = `Tu as écrit « ${result.typed} ». Le sujet demandé est « ${subj} ».`; }
       else { v.className = 'verdict bad'; v.textContent = result.typed ? `Pas tout à fait : tu as écrit « ${result.typed} ».` : 'Pas de souci, regarde bien la forme.'; }
@@ -341,11 +382,30 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
     $('btn-again').onclick = () => advance ? startTrip(i+1, 0) : startTrip(i, Math.min(j+1, 2));
   }
 
+  function courseResult(good) {
+    const {i,j} = game.course;
+    store.advanceCourse(st,i,j,good);
+    persist();
+    const next = 4*i+j + (good >= 4 ? 1 : 0);
+    const done = next === units.length*4;
+    $('outcome').textContent = good < 4 ? `${good}/5 · Vise 4 bonnes réponses pour passer.`
+      : done ? '¡Bravo! Parcours terminé.' : j === 3 ? 'Défi réussi · ' + units[i+1].title : 'Leçon réussie · ' + good + '/5';
+    $('btn-again').textContent = good < 4 ? 'Réviser et réessayer' : done ? 'Voir la carte' : j === 2 ? 'Passer le défi' : 'Étape suivante';
+    $('btn-again').onclick = () => {
+      if (done) location.hash = '#carte';
+      else openGate(st,startCourse,Math.floor(next/4),next%4);
+    };
+  }
+
   function finish() {
     renderDots();
     const good = game.res.filter((g) => g >= 2).length;
-    $('outcome').hidden = !game.trip;
-    if (game.trip) tripResult(good);
+    $('outcome').hidden = !game.trip && !game.course;
+    $('btn-home').textContent = game.course ? 'Retour à la carte' : 'Accueil';
+    const exit = game.course ? '#carte' : '#accueil';
+    $('btn-home').onclick = () => { location.hash = exit; };
+    if (game.course) courseResult(good);
+    else if (game.trip) tripResult(good);
     else {
       $('btn-again').textContent = 'Encore une ronde';
       $('btn-again').onclick = () => startGame();
@@ -461,8 +521,7 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
   $('btn-play').onclick = () => startGame(false);
   $('btn-review').onclick = () => startGame(true);
   $('btn-review2').onclick = () => startGame(true);
-  $('btn-home').onclick = () => { location.hash = '#accueil'; };
-  $('btn-quit').onclick = () => { game = null; speechSynthesis?.cancel?.(); location.hash = '#accueil'; };
+  $('btn-quit').onclick = () => { location.hash = game?.course ? '#carte' : '#accueil'; game = null; window.speechSynthesis?.cancel?.(); };
   $('btn-guide').onclick = () => {
     st.settings.guided = st.settings.guided === false;
     renderGuide();

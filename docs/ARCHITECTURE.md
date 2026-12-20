@@ -27,3 +27,8 @@ Session picker: missed items first when their turn comes, then ~60% due items, e
 
 ## Chapters
 js/chapters.js holds story prompts. js/trip.js builds fixed sessions using the same item keys and conjugator as free roulette. Errors feed normal review. js/itinerary.js presents the route. The optional badges array in ruleta.v1 stores zero-based "stop-lesson" IDs, with lesson 2 denoting the mixed challenge. Old saves default to an empty list. No XP is reset.
+
+## Grammar path and speech
+The course field on ruleta.v1 counts consecutive rounds passed, from 0 through 24. Legacy saves start at 0 without changing XP, item history or badges. course.js builds five-card sessions. map.js renders previews from the same units. store.advanceCourse checks the current index and score. Version 1.3 uses three rounds and a challenge per unit.
+
+mic.js uses browser SpeechRecognition on tap. The browser may process audio remotely. Ruleta stores neither transcripts nor audio. spoken.js compares words to the answer or guided example. A mismatch allows retry. Speech recognition itself is optional and may need a network connection.

@@ -1,7 +1,7 @@
 // Run: node tests/trip.test.mjs
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { exportData, importData, load, save } from '../js/store.js';
+import { advanceCourse, exportData, importData, load, save } from '../js/store.js';
 import { tripSession } from '../js/trip.js';
 import { chapters } from '../js/chapters.js';
 
@@ -47,7 +47,31 @@ test('challenge shuffles five distinct cards across both lessons without modifyi
   assert.deepEqual(chapter, original);
 });
 
-test('legacy saves retain XP and gain empty badges, new badges round-trip on device and in backups', (t) => {
+test('only passing the next round advances the course, up to 24 rounds', () => {
+  const st = { course: 0 };
+  for (let n = 0; n < 24; n++) {
+    const i = Math.floor(n / 4), j = n % 4;
+    assert.equal(advanceCourse(st, i, j, 3), false);
+    assert.equal(advanceCourse(st, i, j, j % 2 ? 4 : 5), true);
+    assert.equal(advanceCourse(st, i, j, 5), false);
+    assert.equal(st.course, n + 1);
+  }
+  assert.equal(advanceCourse(st, 6, 0, 5), false);
+  assert.equal(st.course, 24);
+});
+
+test('invalid indices, skipped rounds and non-passing scores leave progress unchanged', () => {
+  const st = { course: 4 };
+  for (const [i, j] of [[0, 4], [2, -4], [0.5, 2], [1, 1], [1, 0.5], ['1', 0]]) {
+    assert.equal(advanceCourse(st, i, j, 5), false);
+  }
+  for (const score of [-1, 0, 3, 4.5, 6, '4', null, NaN]) {
+    assert.equal(advanceCourse(st, 1, 0, score), false);
+  }
+  assert.equal(st.course, 4);
+});
+
+test('legacy saves retain XP, new badges and course progress round-trip on device and in backups', (t) => {
   const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
   const storage = new Map();
   Object.defineProperty(globalThis, 'localStorage', {
@@ -63,8 +87,20 @@ test('legacy saves retain XP and gain empty badges, new badges round-trip on dev
   const st = load();
   assert.equal(st.xp, 380);
   assert.deepEqual(st.badges, []);
-  assert.deepEqual(importData(exportData(legacy)), { ...legacy, badges: [] });
+  assert.equal(st.course, 0);
+  assert.deepEqual(importData(exportData(legacy)), { ...legacy, badges: [], course: 0 });
+  st.course = 24;
   st.badges.push('cali-1', 'cali-2');
+  assert.equal(save(st), true);
+  assert.equal(load().course, 24);
+  assert.equal(importData(exportData(st)).course, 24);
+  for (const course of [null, -1, 25, 4.5, '1']) {
+    const invalid = { ...legacy, course };
+    assert.throws(() => importData(exportData(invalid)), /Fichier invalide/);
+    storage.set('ruleta.v1', JSON.stringify(invalid));
+    assert.equal(load().course, 0);
+    assert.equal(load().xp, 380);
+  }
   assert.equal(save(st), true);
   assert.deepEqual(load().badges, st.badges);
   assert.deepEqual(importData(exportData(st)).badges, st.badges);

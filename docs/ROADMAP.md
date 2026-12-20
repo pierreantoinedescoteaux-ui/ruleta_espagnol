@@ -1,3 +1,7 @@
+# Ruleta 1.3 · Grammar path
+
+The primary route is now Carte. Six grammar units each have three five-question rounds and a mixed challenge. Open any node for a preview. Passing requires four correct answers. Travel dialogues and free roulette are optional practice. Next, user-test pacing, microphone reliability on Android, and a bold vintage graphic art direction.
+
 # Ruleta 1.2 · Journey preview
 
 Five illustrated stops now offer two four-turn lessons each and a five-turn mixed challenge. Passing the challenge with four self-rated successes opens the next stop early. Existing XP thresholds still work. Free roulette and error review remain available.
