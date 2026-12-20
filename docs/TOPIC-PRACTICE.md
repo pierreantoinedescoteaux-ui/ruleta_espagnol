@@ -96,6 +96,40 @@ Use **Course à pied** as a pilot. The following is one possible exchange. Chang
 - Match semantic roles, verb complements, prepositions, gender, number, person and temporal cues before filling slots. Validate the French and Spanish together. For instance, *Ayer sentí miedo* and *Mañana hablaré con mi amiga* illustrate different time cues. Never apply a tense mechanically to a fixed expression.
 - Rotate recently used frames and words, vary difficulty and include fresh vocabulary throughout. Keep a mix of weak, familiar and unseen words. Do not restrict generation to known items. If a filter is sparse, use a reviewed translated example or a supported single-word exercise and report the gap. Avoid fabricated distractors or silently dropping the filter.
 
+## Progressive practice and local Spanish
+
+**Learner direction, pending implementation.** Use one generator for a category like Émotions, a subject like Course à pied and a venue like Au café. Start by teaching a small core with variety in familiar surroundings. Gradually increase the range of vocabulary, grammar, sentence structures and decisions. Keep free practice continuous, direct modes open and weak words in rotation. An incidental difficulty can affect review without blocking completion of the chosen topic.
+
+**Current boundary.** Flujo 1.15 has three packs, Mix, spaced retries and independent word recall. Its milestones count activity during an open session. It has no durable topic stages. A few casual expressions appear as model replies or alternatives, e.g. *¡De una!* in running. There is no systematic progression for learning to produce them. See the [coverage audit](GENERATOR-AUDIT.md).
+
+### What counts as progress
+
+- Put core or extra on the relationship between a topic and a meaning. Keep independent evidence for the meaning itself across the whole app. A color can be core in Couleurs and background in Course à pied. A sense can be core in more than one topic. A new topic or a larger optional pool should not erase existing accomplishments.
+- Separate the success of the whole utterance, the skill being practised, and errors in supporting words or grammar. Count only demonstrated skills. An assisted answer can move the introduction along without proving independent recall. Avoid awarding two successes from a single attempt. A model reply shown to the learner is exposure only.
+- **Reproduced in memory using the Flujo scorer.** Augment the running shoe prompt with *rojos*, answer *azules*. The repair correctly targets *rojos* but the full-sentence miss also lands on *los tenis de correr*. The modified prompt is a test fixture, outside the shipped catalog. Add coverage for the following distinctions before expanding production.
+
+| For a prompt asking for the red shoes | Evidence to keep |
+|---|---|
+| *los tenis azules* | Credit independent retrieval of the shoe term when clearly demonstrated. Correct the color and revisit *rojo* elsewhere. Do not block the running award. |
+| *los tenis rojo* | Correct the plural agreement. Preserve recognition of the color. |
+| *los tenis rojos* after seeing the model | Supported production. No independent recall or Sprint unlock. |
+| Ambiguous transcript, paraphrase or changed meaning | Allow comparison before attributing a miss. Never infer correctness from an isolated matching word. |
+| *rojo* tested directly in Couleurs | A confirmed color error counts toward that skill and the current practice target. |
+
+### How new content should scale
+
+Reuse stable meaning keys. The topic supplies an ordered core, optional extras and communicative goals. A bilingual pattern identifies the primary target, mapped supporting senses, compatible grammatical features and the sentence's purpose. A script can propose matches and enumerate legal combinations. Validate agreement, prepositions, sense ambiguity, translation, alternative answers and follow-up consistency before publishing. Keep a sparse topic usable with simpler activities. Avoid creating an independent engine, modal or new navigation path per subject. Review novel idioms and genuinely new social situations by hand.
+
+Treat fixed expressions as units, including their meaning in context. Tag by function, register, geography and suitable speaker relationship. Keep regional scope separate from informality. Use *¡De una!* for enthusiastic acceptance, *¡Qué chévere!* for a positive reaction and *¿Qué más?* as an informal greeting in appropriate company. Keep the French meaning and a neutral Spanish equivalent one tap away. Use adjective variants only with compatible nouns, inflection and sense. Introduce a phrase in a partner turn, later invite the learner to use it with a different person or activity. Accept a natural neutral alternative in ordinary conversation. Reserve strict production for an explicitly targeted expression.
+
+### Proposed defaults to settle with the learner
+
+1. Begin with 8–12 useful meanings in groups of 3–4 where the pool permits. Use a quick retrieval opportunity to let demonstrated prior knowledge shorten the introduction. Keep broader free play directly accessible.
+2. Three durable ring segments for first supported use, independent recall of most core meanings and transfer into a different situation. Reward breadth of demonstrated core skills. Replaying the same prompt alone cannot finish the ring.
+3. Let every suitable mode contribute evidence. A new context can demonstrate transfer in the same session. No mandatory separate exam or overnight wait. Passive exposure alone cannot certify production.
+4. Keep earned segments. Show a separate subtle review cue when recall weakens. Reuse prior word evidence across topics while checking application in the new situation.
+5. Introduce informal language in partner lines from the start, at most one unfamiliar expression in a short block. Later ask for production and increase variety. Begin with everyday Colombian usage, label narrower regional use and avoid forcing slang. Keep it optional for a topic award unless the activity explicitly teaches it.
+
 ## What to remember on the device
 
 | Evidence | Meaning and behavior |

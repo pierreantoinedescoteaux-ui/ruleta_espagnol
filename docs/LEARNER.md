@@ -26,6 +26,9 @@ These are current instructions from the learner. A newer explicit correction win
 - Prioritize deep free practice across categories, subjects and situations. A new subject should require reviewed content and tags, with scripts doing the repetitive mining. Vary social intentions, responses and grammatical combinations. Running is the first test of the approach. Offer the relevant tense lesson or help in place.
 - Default to continuous practice with optional exits at celebrations. Let the learner choose a dedicated mode or Mix. Vary details across connected turns, alternate who initiates and remember agreements. Allow reviewed equivalent responses and self-validation when uncertain. Keep personalization occasional and session configuration optional. See the [generator decisions](TOPIC-PRACTICE.md#generator-decisions).
 
+- Start a new theme with useful core meanings before widening the range of free practice. Track secondary vocabulary and grammar independently. A missed supporting color cannot prevent a running award. See [progressive practice](TOPIC-PRACTICE.md#progressive-practice-and-local-spanish) for open design choices.
+- Include casual Colombian words, adjectives and whole expressions periodically in meaningful exchanges. Give the learner a chance to use them. Respect relationship, region and register.
+
 ## World and sound
 
 - Keep the home compact, playful and immersive. Favor rounded, stylized 3D, bold Colombian street colors, nature, surreal touches and restrained motion behind a legible lesson. Use the reference images for creative decisions. The learner ruled out dominant tropical green and photorealism.
