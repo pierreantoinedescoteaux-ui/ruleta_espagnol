@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/itinerary.css">
 </head>
 <body>
 
@@ -32,7 +33,8 @@
     </button>
     <div class="track" id="track" aria-hidden="true"></div>
     <div id="distance"></div>
-    <button id="btn-play" class="big go">Jouer <span aria-hidden="true">▶︎</span></button>
+    <button id="btn-trip" class="big go"></button>
+    <button id="btn-play" class="big alt">Jouer <span aria-hidden="true">▶︎</span></button>
     <button id="btn-review" class="big alt">Réviser mes erreurs <span id="weak-n" class="pill">0</span></button>
     <div class="goal">
       <div class="goal-top"><span>Objectif du jour</span><b id="goal-txt"></b></div>
@@ -45,16 +47,7 @@
     </div>
     <p class="due" id="due-line"></p>
   </div>
-  <dialog id="journey">
-    <form method="dialog"><button aria-label="Fermer">×</button></form>
-    <h2>Mon itinéraire</h2>
-    <p>Gagne des XP en jouant pour rejoindre chaque étape.</p>
-    <ol id="places"></ol>
-    <div class="rankbox">
-      <div class="goal-top"><span id="rank-now"></span><span id="rank-next"></span></div>
-      <div class="bar rank"><i id="rank-bar"></i></div>
-    </div>
-  </dialog>
+  <dialog id="journey"></dialog>
 </section>
 
 <!-- PLAY -->
@@ -65,6 +58,7 @@
     <div class="combo" id="combo"><b id="mult">x1</b><span class="pips"><i></i><i></i><i></i></span></div>
   </div>
 
+  <aside id="mission" hidden><strong id="mission-name"></strong><span id="mission-tip"></span></aside>
   <div class="wrap play">
     <div class="chiva">
       <div class="stripes"></div>
@@ -143,6 +137,7 @@
       <div class="stat"><b id="done-combo">0</b><span>meilleur combo</span></div>
       <div class="stat"><b id="done-miss">0</b><span>à retravailler</span></div>
     </div>
+    <p id="outcome" hidden></p>
     <p id="done-goal" class="due"></p>
     <button id="btn-again" class="big go">Encore une ronde</button>
     <button id="btn-home" class="big alt">Accueil</button>

@@ -24,3 +24,6 @@ Session picker: missed items first when their turn comes, then ~60% due items, e
 ## Storage
 `localStorage["ruleta.v1"]` = `{xp, streak, lastGoalDay, day, dayCount, bestCombo, total, settings, items}`.
 `navigator.storage.persist()` is requested. Backup = JSON `{app:"ruleta", v:1, data}`.
+
+## Chapters
+js/chapters.js holds story prompts. js/trip.js builds fixed sessions using the same item keys and conjugator as free roulette. Errors feed normal review. js/itinerary.js presents the route. The optional badges array in ruleta.v1 stores zero-based "stop-lesson" IDs, with lesson 2 denoting the mixed challenge. Old saves default to an empty list. No XP is reset.

@@ -16,3 +16,4 @@ Tokens (slug: animal):
 `oso`: spectacled bear · `delfin`: pink river dolphin · `jaguar`: jaguar · `guacamaya`: scarlet macaw ·
 `tortuga`: sea turtle · `perezoso`: sloth · `capibara`: capybara · `ballena`: humpback whale
 Generated Cocora Valley landscape with a painted chiva, exported as assets/cocora.webp for home and practice. Keep text and controls separate.
+Generated stop1–4 WebP scenes in route order for Salento, Cali, Medellín and Cartagena. CSS selects the art via data-stop. Cache each file offline.

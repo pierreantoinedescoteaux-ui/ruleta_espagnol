@@ -14,6 +14,8 @@ export function today(d = new Date()) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
+const validBadges = (badges) => Array.isArray(badges) && badges.every((id) => typeof id === 'string');
+
 export function load() {
   let s = null;
   try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* no storage */ }
@@ -23,6 +25,7 @@ export function load() {
     dayCount: s.dayCount || 0, bestCombo: s.bestCombo || 0, total: s.total || 0,
     settings: { ...DEFAULT_SETTINGS, ...(s.settings || {}), tenses: { ...DEFAULT_SETTINGS.tenses, ...((s.settings || {}).tenses || {}) } },
     items: s.items || {},
+    badges: validBadges(s.badges) ? s.badges : [],
   };
 }
 
@@ -147,5 +150,7 @@ export function exportData(st) { return JSON.stringify({ app: 'ruleta', v: 1, at
 export function importData(text) {
   const o = JSON.parse(text);
   if (!o || o.app !== 'ruleta' || !o.data || typeof o.data.items !== 'object') throw new Error('Fichier invalide');
+  if (o.data.badges === undefined) o.data.badges = [];
+  if (!validBadges(o.data.badges)) throw new Error('Fichier invalide');
   return o.data;
 }

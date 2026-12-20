@@ -1,3 +1,9 @@
+# Ruleta 1.2 · Journey preview
+
+Five illustrated stops now offer two four-turn lessons each and a five-turn mixed challenge. Passing the challenge with four self-rated successes opens the next stop early. Existing XP thresholds still work. Free roulette and error review remain available.
+
+Next, check the pacing and value of the French tips with the learner. Remaining Phase 2 work includes targeted review between chapters, more verbs and the imperfect and conditional.
+
 # Ruleta 1.1 · Guided travel practice
 
 Shipped guided bilingual prompts with optional free recall, a matching translated reveal, review restricted to missed items, and a five-stop itinerary based on existing XP. Next, test learner comprehension and pacing before expanding each stop into a chapter. The route below is the original proposal.

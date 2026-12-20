@@ -1,0 +1,127 @@
+#journey {
+  --ocean: #102f48;
+  --sun: #ffce12;
+  --muted: #496072;
+  padding: 0;
+  width: min(94vw, 475px);
+  max-height: 93dvh;
+  background: #fff9ec;
+  color: var(--ocean);
+  box-shadow: 0 16px 40px #061e3959;
+  overscroll-behavior: contain;
+}
+#journey header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--ocean);
+  color: white;
+  padding: 17px 20px 15px;
+}
+#journey header .scene, #journey header::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+#journey header .scene { background: var(--scene, url(../assets/cocora.webp)) center 56%/cover }
+#journey header::before {
+  content: "";
+  z-index: 0;
+  background: linear-gradient(90deg, #09293cec, #09293c38);
+}
+#journey header :is(.country, button, h2) { position: relative }
+#journey header button {
+  float: right;
+  background: var(--ocean);
+  border: 1px solid #ffffff55;
+  height: 44px;
+  width: 44px;
+  border-radius: 50%;
+  font-size: 25px;
+}
+#journey h2 { font-size: clamp(26px, 7.5vw, 34px); margin: 6px 0 0 }
+#journey .country { font-size: 10px; letter-spacing: .15em }
+#journey .country i { width: 22px; height: 14px }
+#journey .itinerary {
+  list-style: none;
+  padding: 0 18px;
+  margin: 12px 0;
+  background: linear-gradient(#dbd6c5,#dbd6c5) 33px center / 2px calc(100% - 56px) no-repeat;
+}
+.itinerary summary, .itinerary .locked {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  min-height: 54px;
+}
+.itinerary summary { cursor: pointer; scroll-margin-top: 100px }
+.itinerary summary::-webkit-details-marker { display: none }
+.itinerary .stop-number {
+  text-align: center;
+  flex: 0 0 32px;
+  line-height: 32px;
+  font-size: 13px;
+  font-weight: 800;
+  background: var(--ocean);
+  color: white;
+  border-radius: 50%;
+}
+.itinerary details[open] .stop-number {
+  background: var(--sun);
+  color: var(--ocean);
+  box-shadow: 0 0 0 4px #ffce123d;
+}
+.itinerary .locked { color: var(--muted) }
+.itinerary .locked .stop-number { background: #e5e4d8; color: var(--muted) }
+.itinerary strong { font: 800 20px/1.1 "Baloo 2", system-ui }
+.itinerary small { font-weight: 700; font-size: 13px; margin-left: auto; white-space: nowrap }
+.itinerary summary small { color: #056c60 }
+.itinerary summary::after, .itinerary button::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-right: 4px;
+}
+.itinerary details[open] summary::after { transform: rotate(225deg) }
+.itinerary button, .itinerary p {
+  margin: 0 0 8px 42px;
+  width: calc(100% - 42px);
+  text-align: left;
+  line-height: 1.3;
+}
+.itinerary button {
+  border-radius: 15px;
+  border: 1px solid #dedbc9;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 60px;
+  padding: 9px 14px;
+  scroll-margin-top: 100px;
+}
+.itinerary button::after { transform: rotate(-45deg) }
+.itinerary button:active { transform: translateY(2px) }
+.itinerary button small { color: var(--muted); display: block; margin-bottom: 3px; white-space: normal }
+.itinerary button b { font-weight: 800 }
+.itinerary .challenge { background: var(--sun); border-color: transparent; box-shadow: 0 3px #d99011 }
+.itinerary .challenge small { color: var(--ocean) }
+.itinerary .earned { background: #dbf1e5; border-color: #b3dac8; color: #035a50; box-shadow: none }
+.itinerary p { color: var(--muted); font-size: 14px; padding-top: 5px }
+#journey footer { border-top: 1px dashed #cac4ae; margin: 0 18px; padding: 13px 0 17px }
+#journey footer > div:first-child { display: flex; justify-content: space-between; font-weight: 800 }
+#journey footer .bar { height: 7px; background: #e6e1d3; margin: 5px 0 3px }
+#journey footer i { background: #098571 }
+#journey footer small { color: var(--muted) }
+@media (max-width: 360px) {
+  #journey .itinerary { padding-inline: 10px; background-position-x: 25px }
+  .itinerary strong { font-size: 17px }
+  .itinerary summary, .itinerary .locked { gap: 7px }
+  .itinerary button, .itinerary p { margin-left: 36px; width: calc(100% - 36px) }
+}

@@ -12,3 +12,9 @@ Reviewed origin/main a66e427. Read CONTEXT.md for the original brief. The user w
 Existing conjugation suite passed 21 checks. Implemented in v1.1. The route uses existing XP with one shared landscape. The original findings below and above describe v1.0.
 
 At 412×915 the home illustration cropped out the palms. Oral play showed “Vamos a comprar frutas mañana.” followed by a grammar note about eating. Use the actual example in the explanation — “On va acheter des fruits demain.” Keep the subject and action consistent.
+
+## Journey branch
+
+Version 1.2 is a private preview on feature/journey-chapters. The public release is 1.1. Keep the original five XP thresholds for returning players. Each challenge can unlock the next stop early. Lessons count completion and challenges use the learner’s self-grades. Guided prompts stay on for story cards without changing the free roulette preference.
+
+Checked all 40 forms and legacy saves with node --test tests/*.test.mjs. Chromium at 412×915 covered two lessons, failed and passed challenges, all five stops and offline reload. Physical phone audio and real learner pacing remain unverified.

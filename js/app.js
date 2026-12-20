@@ -1,3 +1,6 @@
+import { chapters } from './chapters.js';
+import { tripSession } from './trip.js';
+import { isUnlocked, openJourney } from './itinerary.js';
 import { VERBS, TENSES } from './verbs.js';
 import { conjugate, explain, hint } from './conjugate.js';
 import { example } from './sentences.js';
@@ -37,27 +40,26 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
   addEventListener('hashchange', route);
 
   // ---------- home ----------
-  const stops = [
-    ['Valle de Cocora', 0], ['Salento', 150], ['Cali', 400],
-    ['Medellín', 800], ['Cartagena', 1500],
-  ];
-  $('route-open').onclick = () => $('journey').showModal();
+  const currentStop = () => chapters.findLastIndex((_, i) => isUnlocked(st, i));
+  $('route-open').onclick = () => openJourney(st, startTrip);
   function renderJourney() {
-    const i = stops.findLastIndex(([, xp]) => st.xp >= xp);
-    const next = stops[i + 1];
+    const i = currentStop();
+    const stop = chapters[i];
+    const next = chapters[i + 1];
+    document.body.dataset.stop = i;
     $('stage').textContent = `ÉTAPE 0${i+1} / 05`;
-    $('stop').textContent = stops[i][0];
-    $('distance').textContent = next ? `${next[1]-st.xp} XP avant ${next[0]}` : '¡Bravo ! Voyage terminé';
-    $('btn-play').firstChild.textContent = `Jouer · ${st.settings.spins} tours `;
+    $('stop').textContent = stop.name;
+    $('distance').textContent = next ? `Pour ${next.name} · Réussis le défi ou gagne ${next.xp-st.xp} XP`
+      : st.badges.includes('4-2') ? '¡Bravo ! Voyage terminé' : 'Dernière étape · Cap sur le défi final';
+    const j = [0, 1, 2].find(n => !st.badges.includes(`${i}-${n}`)) ?? 2;
+    $('btn-trip').textContent = j === 2 ? 'Défi · 5 tours' : stop.lessons[j].title + ' ›';
+    $('btn-trip').onclick = () => startTrip(i, j);
+    $('btn-play').firstChild.textContent = `Roulette libre · ${st.settings.spins} tours `;
     $('track').replaceChildren();
-    $('places').replaceChildren();
-    stops.forEach(([name, xp], j) => {
+    chapters.forEach((_, j) => {
       const dot = document.createElement('i');
-      const place = document.createElement('li');
-      dot.className = place.className = j <= i ? 'reached' : '';
-      place.textContent = `${name} · ${xp} XP${j === i ? '  ← ici' : ''}`;
+      dot.classList.toggle('reached', isUnlocked(st, j));
       $('track').append(dot);
-      $('places').append(place);
     });
   }
   function renderHome() {
@@ -70,9 +72,6 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
     $('goal-txt').textContent = `${Math.min(st.dayCount, st.settings.goal)} / ${st.settings.goal}`;
     $('goal-bar').style.width = Math.min(100, (st.dayCount / st.settings.goal) * 100) + '%';
     $('rank-line').textContent = r.name;
-    $('rank-now').textContent = r.name;
-    $('rank-next').textContent = r.next ? `${r.toNext} XP avant ${r.next}` : 'Rang maximum';
-    $('rank-bar').style.width = r.pct * 100 + '%';
     const weak = store.weakItems(st).length;
     $('weak-n').textContent = weak;
     $('btn-review').hidden = weak === 0;
@@ -86,11 +85,26 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
   let cur = null;
   let busy = false;
 
-  function startGame(review = false) {
+  function startTrip(i, j) {
+    if (!isUnlocked(st, i)) return;
+    startGame(false, { i, j });
+  }
+
+  function startGame(review = false, trip = null) {
     if (review && !store.weakItems(st).length) return;
     unlock();
     finished = false;
-    game = { session: store.makeSession(st, { review }), n: 0, len: review ? Math.min(st.settings.spins, store.weakItems(st).length) : st.settings.spins, combo: 0, best: 0, xp: 0, res: [] };
+    const session = trip ? tripSession(chapters[trip.i], trip.j) : store.makeSession(st, { review });
+    const len = trip ? session.len : review ? Math.min(st.settings.spins, store.weakItems(st).length) : st.settings.spins;
+    game = { session, len, trip, n: 0, combo: 0, best: 0, xp: 0, res: [] };
+    document.body.dataset.stop = trip?.i ?? currentStop();
+    $('mission').hidden = !trip;
+    if (trip) {
+      const chapter = chapters[trip.i];
+      const lesson = chapter.lessons[trip.j];
+      $('mission-name').textContent = chapter.name + ' · ' + (lesson?.title ?? 'Défi');
+      $('mission-tip').textContent = lesson?.tip ?? 'Réussis au moins 4 phrases sur 5. Évalue chaque réponse après avoir vérifié le verbe.';
+    }
     location.hash = '#jouer';
     show('play');
     renderCombo(false);
@@ -123,7 +137,8 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
   }
 
   function renderGuide() {
-    const guided = st.settings.guided !== false;
+    const guided = !!game.trip || st.settings.guided !== false;
+    $('btn-guide').hidden = !!game.trip;
     $('btn-guide').setAttribute('aria-pressed', String(guided));
     $('btn-guide').textContent = guided ? 'Guidé' : 'Libre';
     $('guide').hidden = !guided;
@@ -138,7 +153,7 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
     cur = game.session.next();
     cur.forms = conjugate(cur.v, cur.tense);
     cur.form = cur.forms[cur.subject.f];
-    const cue = example(cur.v, cur.tense, cur.subject, cur.form);
+    const cue = cur.cue ?? example(cur.v, cur.tense, cur.subject, cur.form);
     cur.cue = cue;
     $('guide-fr').textContent = cue.fr;
     const blank = document.createElement('span');
@@ -273,6 +288,7 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
   }
 
   function gradeIt(g) {
+    if (busy || !game || $('reveal').hidden) return;
     const before = mult();
     store.grade(st, cur.key, g);
     game.session.requeue(cur.key, g);
@@ -306,9 +322,34 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function tripResult(good) {
+    const { i, j } = game.trip;
+    const key = `${i}-${j}`;
+    const passed = j < 2 || good >= 4;
+    if (passed && !st.badges.includes(key)) {
+      st.badges.push(key);
+      persist();
+    }
+    const next = chapters[i + 1];
+    $('outcome').textContent = j < 2
+      ? `Leçon terminée · ${good}/4 réponses réussies`
+      : !passed ? `${good}/5 · Il faut 4 bonnes réponses pour réussir ce défi.`
+      : next ? `Défi réussi · Direction ${next.name} !` : '¡Lo lograste! Voyage terminé.';
+    const advance = passed && j === 2 && next;
+    $('btn-again').textContent = j === 0 ? 'Leçon suivante' : j === 1 ? 'Passer le défi'
+      : advance ? 'Partir à ' + next.name : 'Rejouer le défi';
+    $('btn-again').onclick = () => advance ? startTrip(i+1, 0) : startTrip(i, Math.min(j+1, 2));
+  }
+
   function finish() {
     renderDots();
     const good = game.res.filter((g) => g >= 2).length;
+    $('outcome').hidden = !game.trip;
+    if (game.trip) tripResult(good);
+    else {
+      $('btn-again').textContent = 'Encore une ronde';
+      $('btn-again').onclick = () => startGame();
+    }
     const acc = Math.round((good / game.len) * 100);
     $('done-title').textContent = acc >= 90 ? '¡Qué chimba!' : acc >= 70 ? '¡Bien hecho!' : acc >= 40 ? '¡Vamos bien!' : '¡Ánimo, parcero!';
     $('done-xp').textContent = game.xp;
@@ -420,7 +461,6 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
   $('btn-play').onclick = () => startGame(false);
   $('btn-review').onclick = () => startGame(true);
   $('btn-review2').onclick = () => startGame(true);
-  $('btn-again').onclick = () => startGame(false);
   $('btn-home').onclick = () => { location.hash = '#accueil'; };
   $('btn-quit').onclick = () => { game = null; speechSynthesis?.cancel?.(); location.hash = '#accueil'; };
   $('btn-guide').onclick = () => {

@@ -351,10 +351,10 @@ body.playing{padding-bottom:24px}
 
 /* Carnet de voyage */
 body.playing,body:has(#v-home:not([hidden])){
-  background:linear-gradient(#09293c66,#09293cbd),url(../assets/cocora.webp) center/cover fixed,#102f48;
+  background:linear-gradient(#09293c66,#09293cbd),var(--scene) center/cover fixed,#102f48;
 }
 #v-home{max-width:540px;margin:auto;background:#fff9ec;color:#102f48;min-height:calc(100dvh - 68px)}
-.hero{height:min(57svh,124vw,660px);min-height:300px;background:url(../assets/cocora.webp) center 62%/cover}
+.hero{height:min(57svh,124vw,660px);min-height:300px;background:var(--scene) center 62%/cover}
 .hero-txt{padding:clamp(18px,4vh,40px) 6%;background:linear-gradient(#073c5580,transparent)}
 .country{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:3px}
 .country i{display:inline-block;width:26px;height:17px;border-radius:3px;background:linear-gradient(#ffce00 50%,#09479c 50% 75%,#ea2536 75%)}
@@ -389,3 +389,15 @@ body.playing,body:has(#v-home:not([hidden])){
 .tabs a{max-width:180px;display:grid;justify-items:center;gap:3px;padding:10px 0;color:#d0dfe2;font-size:13px}
 #tabs a.on{color:#ffcf12;box-shadow:none}
 @media(max-height:780px){.hero{height:48svh}.ticket{padding-top:12px}.ticket .goal{margin:16px 0 10px}.hero-txt{padding-top:14px}}
+
+:root,[data-stop="0"]{--scene:url(../assets/cocora.webp)}
+[data-stop="1"]{--scene:url(../assets/stop1.webp)}
+[data-stop="2"]{--scene:url(../assets/stop2.webp)}
+[data-stop="3"]{--scene:url(../assets/stop3.webp)}
+[data-stop="4"]{--scene:url(../assets/stop4.webp)}
+#btn-trip{font-size:clamp(18px,5vw,23px);line-height:1.1;padding:8px}
+#btn-play{margin:10px 0;background:transparent;color:#164e71;border:1px solid #b6c6c6}
+#mission{margin-top:14px;background:#102f48ed;color:white;padding:14px 18px;border-radius:18px;font-size:15px}
+#mission strong{display:block;color:#ffda48;font-size:17px;margin-bottom:4px}
+#v-play #mission:not([hidden])+.play{margin-top:14px}
+#outcome{color:#ffda48;font-weight:800}
