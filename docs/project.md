@@ -1,0 +1,14 @@
+# Ruleta handoff
+
+Reviewed origin/main a66e427. Read CONTEXT.md for the original brief. The user wants a beginner-friendly first round and a more immersive Colombian setting. Preserve the existing French UI, offline support, local progress and active recall. Reuse suitable code and libraries. Prefer generated art for scenes.
+
+## First playtest and proposed priorities
+
+1. Speaking asks for a complete sentence before supplying the words. All 67 verbs and four tenses are active initially. Offer a guided first round alongside free play. Show a French intention, a Spanish sentence with the verb missing, and optional vocabulary help. Keep the same sentence through the reveal with a natural French translation. Keep typing scoped to the missing words.
+2. Pair reviewed sentences with translations. Avoid arbitrary time and verb combinations such as “Soy de Canadá todos los días.” Example for salir, ustedes, near future — “Vous allez sortir danser ce soir ?” → “¿___ a bailar esta noche?” → “¿Van a salir a bailar esta noche?” Explain that salir a bailar means sortir danser. Fade support on repeat attempts.
+3. Reproduced with one missed salir|irA|4 item in makeSession with review enabled. The second draw returned an unrelated saber item. Keep review within the chosen errors or end it when exhausted. Add a regression test.
+4. Proposed art direction for approval — generate a single Valle de Cocora scene with mist, wax palms, coffee foliage and a painted chiva. Carry the same setting into play. Use yellow for the main action, deep blue for structure and red for accents. Keep text in HTML. Let a completed session advance the journey.
+
+Existing conjugation suite passed 21 checks. No gameplay changes yet.
+
+At 412×915 the home illustration cropped out the palms. Oral play showed “Vamos a comprar frutas mañana.” followed by a grammar note about eating. Use the actual example in the explanation — “On va acheter des fruits demain.” Keep the subject and action consistent.

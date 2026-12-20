@@ -26,3 +26,22 @@ Colombia. Read `docs/VISION.md`, `docs/CONTEXT.md`, `docs/ROADMAP.md` and `docs/
 
 ## Quick self-test
 Run `node tests/conjugate.test.mjs`. It checks known forms for every tense; add a line for every verb you add.
+
+## Coordination
+
+Prefer existing project code, suitable maintained libraries and reusable scripts when they meet the need. Automate repetitive work to save tokens. Check compatibility and licensing before adopting new dependencies or assets.
+
+1. Read `docs/project.md`, relevant repository instructions and the current diff. Preserve work in progress, including changes from other tools.
+2. Define the learner outcome and acceptance criteria. Delegate detailed work to the relevant specialists. Run independent tasks in parallel with distinct file ownership. Agree on shared interfaces before dependent work begins.
+3. Give each specialist the scope, constraints, expected evidence and files they may edit. Specialists report changes, checks and unresolved concerns to the lead. If delegation is unavailable, perform the same reviews directly.
+4. Review the combined diff, reconcile conflicts against accepted decisions and verify the affected learner journey. Report what changed, what passed and what remains unverified.
+5. The lead updates `docs/project.md` with durable decisions, rationale, verification and next steps. Re-read it before editing to preserve concurrent updates. Distinguish proposals from approved choices.
+
+## Specialists
+
+- `engineer` implements features and tests using repository conventions.
+- `designer` owns interaction flows, interface states, accessibility and responsive layouts.
+- `artist` directs and generates images, checks consistency and records asset provenance.
+- `pedagogue` reviews Spanish accuracy, regional variation, progression, valid answers and feedback.
+- `researcher` checks assumptions against sources and flags uncertainty.
+- `qa` independently checks acceptance criteria, regressions and edge cases with reproducible evidence.
