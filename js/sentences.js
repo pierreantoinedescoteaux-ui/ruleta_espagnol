@@ -38,7 +38,7 @@ const cues = {
   empezar: ['commencer', 'el viaje', 'le voyage', 'a entender', 'à comprendre'],
   dormir: ['dormir', 'en la hamaca', 'dans le hamac', 'en un hostal', 'dans une auberge'],
   sentir: ['sentir', 'el calor', 'la chaleur', 'el viento', 'le vent'],
-  conocer: ['découvrir', 'Cartagena', 'Carthagène', 'la ciudad', 'la ville'],
+  conocer: ['connaître', 'Cartagena', 'Carthagène', 'la ciudad', 'la ville'],
   entender: ['comprendre', 'la pregunta', 'la question', 'el mensaje', 'le message'],
   jugar: ['jouer', 'fútbol', 'au foot', 'cartas', 'aux cartes'],
   viajar: ['voyager', 'por Colombia', 'en Colombie', 'en bus', 'en bus'],
@@ -100,6 +100,7 @@ const verbs = {
   commencer: ['commence commences commence commençons commencez commencent'],
   dormir: ['dors dors dort dormons dormez dorment', 'dormi', 'dormir'],
   sentir: ['sens sens sent sentons sentez sentent', 'senti', 'sentir'],
+  connaître: ['connais connais connaît connaissons connaissez connaissent', 'connu', 'connaîtr'],
   découvrir: ['découvre découvres découvre découvrons découvrez découvrent', 'découvert', 'découvrir'],
   comprendre: ['comprends comprends comprend comprenons comprenez comprennent', 'compris', 'comprendr'],
   voyager: ['voyage voyages voyage voyageons voyagez voyagent'],
@@ -148,7 +149,12 @@ function french(inf, tense, subject) {
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
 export function example(v, tense, { s }, form, variant = Math.floor(Math.random() * 2)) {
-  const cue = cues[v.inf];
+  // A completed event can mean finding out or discovering a place, whereas
+  // the present expresses knowledge or familiarity with it.
+  const cue = tense === 'pret' && v.inf === 'saber'
+    ? ['apprendre', 'la verdad', 'la vérité', 'lo que pasó', 'ce qui s’est passé']
+    : cues[v.inf];
+  const frVerb = v.inf === 'conocer' && tense !== 'pres' ? 'découvrir' : cue[0];
   let esTail = cue[1 + variant * 2];
   let frTail = cue[2 + variant * 2];
   if (v.inf === 'salir' && !variant && tense === 'pret') {
@@ -159,6 +165,6 @@ export function example(v, tense, { s }, form, variant = Math.floor(Math.random(
   const before = ask ? '¿' : ['yo', 'nosotros'].includes(s) ? '' : cap(s) + ' ';
   const after = (ask && s !== 'tú' ? ' ' + s : '') + ' ' + esTail + (ask ? '?' : '.');
   const answer = before === '' || ask ? cap(form) : form;
-  const fr = cap(french(cue[0], tense, s)) + ' ' + frTail + (ask ? ' ?' : '.');
+  const fr = cap(french(frVerb, tense, s)) + ' ' + frTail + (ask ? ' ?' : '.');
   return { before, after, es: before + answer + after, fr, vocabulary: esTail + ' = ' + frTail };
 }

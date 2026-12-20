@@ -42,4 +42,15 @@ assert.equal(cue('recordar', 'pret', 'ella').fr, 'Elle s’est rappelé le chemi
 assert.equal(cue('descansar', 'pret', 'ellas').fr, 'Elles se sont reposées dans le hamac.');
 assert.equal(cue('aprender', 'fut', 'tú').fr, 'Tu apprendras l’espagnol ?');
 
+assert.equal(cue('conocer', 'pres', 'yo').fr, 'Je connais Carthagène.');
+assert.equal(cue('conocer', 'pres', 'usted', 1).fr, 'Vous connaissez la ville ?');
+assert.equal(cue('conocer', 'pret', 'yo').fr, 'J’ai découvert Carthagène.');
+assert.equal(cue('saber', 'pres', 'tú').fr, 'Tu sais la réponse ?');
+assert.equal(cue('saber', 'pret', 'yo').es, 'Supe la verdad.');
+assert.equal(cue('saber', 'pret', 'yo').fr, 'J’ai appris la vérité.');
+assert.equal(cue('saber', 'pret', 'tú', 1).es, '¿Supiste lo que pasó?');
+assert.equal(cue('saber', 'pret', 'tú', 1).fr, 'Tu as appris ce qui s’est passé ?');
+assert.equal(cue('saber', 'cond', 'usted', 1).fr, 'Vous sauriez où se trouve l’hôtel ?');
+assert.equal(cue('saber', 'fut', 'yo').fr, 'Je saurai la réponse.');
+
 console.log('Bilingual sentence checks passed for ' + count + ' combinations.');

@@ -1,10 +1,23 @@
+import { cafe } from './cafe-data.js';
+
+const pairKey = item => JSON.stringify([item.es, item.fr]);
+const aliases = new Map(cafe.items
+  .filter(item => ['cafe.tinto', 'cafe.cuenta', 'cafe.propina'].includes(item.id))
+  .map(item => [pairKey(item), item.id]));
+const canonical = key => aliases.get(key) ?? key;
+export const keyFor = item => canonical(item.id || pairKey(item));
+export const normalizeSaved = keys => [...new Set(keys.map(canonical))];
+
 let state, persist;
 export function setupStars(st, save) {
   state = st;
+  state.saved = normalizeSaved(state.saved);
   persist = save;
 }
-export const keyFor = item => item.id || JSON.stringify([item.es, item.fr]);
-export const saved = item => state.saved.includes(keyFor(item));
+export function saved(item) {
+  const key = keyFor(item);
+  return state.saved.some(value => canonical(value) === key);
+}
 export function starButton(item) {
   const button = document.createElement('button');
   button.type = 'button';
@@ -19,7 +32,7 @@ export function starButton(item) {
   }
   paint(button);
   button.onclick = () => {
-    if (saved(item)) state.saved = state.saved.filter(id => id !== key);
+    if (saved(item)) state.saved = state.saved.filter(id => canonical(id) !== key);
     else state.saved.push(key);
     persist();
     for (const node of document.querySelectorAll('[data-star]')) {

@@ -3,14 +3,13 @@ import { tomarSheet } from './cafe.js';
 import { saved, starButton } from './stars.js';
 import { names, directions, translateQuiz } from './directions.js';
 import { wordGroups } from './word-building.js';
-import { vocabGroups } from './vocab.js';
-import { groups } from './lexicon-data.js';
-import { grammarGroups } from './grammar-groups.js';
+import { topics, uniqueCards } from './catalog.js';
+import { practiceWords } from './review.js';
+import { openRecall } from './recall.js';
 import { openQuiz } from './quiz.js';
 import { hasVoice, speak } from './audio.js';
 import { load } from './store.js';
 
-const topics = [...groups, ...grammarGroups, ...wordGroups, ...vocabGroups, cafe];
 const sections = new Map([[0,'Expressions et repères'],[6,'Temps et verbes'],[8,'Règles et astuces'],[11,'Pronoms et adjectifs'],[14,'Noms en situation']]);
 let progress, saveProgress;
 
@@ -88,19 +87,20 @@ export function renderLexicon(st, persist) {
   if (st) { progress = st; saveProgress = persist; }
   const root = document.getElementById('v-lexicon');
   const state = history.state?.lexicon || {};
-  const favorites = topics.flatMap(group => group.items.filter(saved));
+  const favorites = uniqueCards.filter(saved);
   const selected = state.group === 'saved'
     ? { title: 'Mes mots', intro: 'Retrouve ici tes favoris de tous les thèmes.', items: favorites }
     : topics[state.group];
-  const count = topics.reduce((sum, group) => sum + group.items.length, 0);
+  const count = uniqueCards.length;
   root.innerHTML = `
     <header>
       ${selected ? `<button class="lex-back">${arrow} Tous les thèmes</button>
         <h1>${selected.title}</h1><p>${selected.intro}</p>
         ${selected === cafe ? '<details class="lex-sheet"><summary>La règle · Tomar au présent</summary>' + tomarSheet() + '</details>' : ''}
-        <button class="lex-launch">Pratiquer ce thème ${arrow}</button>` :
+        <button class="lex-launch">Quiz à choix ${arrow}</button>` :
         `<div class="lex-edition"><span>Espagnol · Français</span><span>${count} fiches</span></div>
         <h1>Lexique</h1>
+        <button id="lex-review" hidden></button>
         <button class="lex-tool" id="lex-cafe">Au café · FR / ES / EN →</button>
         <button class="lex-tool" id="lex-saved">★ Mes mots · ${favorites.length}</button>`}
     </header>
@@ -120,6 +120,13 @@ export function renderLexicon(st, persist) {
   if (selected) {
     root.querySelector('.lex-back').onclick = () => history.back();
     const launch = root.querySelector('.lex-launch');
+    if (selected.items.length) {
+      const recall = document.createElement('button');
+      recall.className = 'recall-launch';
+      recall.textContent = 'De mémoire · dire ou écrire';
+      recall.onclick = () => openRecall(progress,saveProgress,practiceWords(progress,selected.items));
+      launch.after(recall);
+    }
     const choices = directions(selected.items);
     const reverse = wordGroups.slice(0, 2).includes(selected);
     if (reverse) {
@@ -129,7 +136,7 @@ export function renderLexicon(st, persist) {
     if (selected.items.length < 4 || !choices.length) {
       launch.remove();
       const note = document.createElement('p');
-      note.textContent = 'Pour un quiz, ajoute au moins quatre fiches avec des réponses distinctes.';
+      note.textContent = 'Le quiz à choix demande au moins quatre fiches avec des réponses distinctes.';
       root.querySelector('header').append(note);
     } else {
       const menu = document.createElement('select');
@@ -206,6 +213,7 @@ export function renderLexicon(st, persist) {
     input.focus({ preventScroll: true });
   };
   update();
+  document.dispatchEvent(new Event('reviewchange'));
   window.scrollTo(0, state.scroll || 0);
 }
 
@@ -218,7 +226,7 @@ window.addEventListener('popstate', () => {
 document.addEventListener('wordschange', () => {
   if (location.hash !== '#lexique') return;
   const count = document.getElementById('lex-saved');
-  if (count) count.textContent = '★ Mes mots · ' + progress.saved.length;
+  if (count) count.textContent = '★ Mes mots · ' + uniqueCards.filter(saved).length;
   if (history.state?.lexicon?.group === 'saved') {
     history.replaceState({ lexicon: {group:'saved', query:document.getElementById('lex-query').value, scroll:window.scrollY} }, '');
     renderLexicon();

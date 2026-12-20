@@ -2,7 +2,10 @@ import { openDrill, practiceDeck, focus } from './drill.js';
 import { cheer } from './rewards.js';
 import { stopVoice } from './voice-input.js';
 import { renderContexts } from './contexts.js';
-import { setupStars } from './stars.js';
+import { uniqueCards } from './catalog.js';
+import { dueWords, recordWord } from './review.js';
+import { openRecall } from './recall.js';
+import { setupStars, normalizeSaved } from './stars.js';
 import { openCafe } from './cafe.js';
 import { renderLexicon } from './lexicon.js';
 import { units, courseSession } from './course.js';
@@ -25,6 +28,26 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   configureAudio(st.settings);
   const persist = () => { if (!store.save(st)) $('save-msg').textContent = 'Attention : ce navigateur ne peut pas sauvegarder. Exporte ta progression.'; };
   setupStars(st, persist);
+
+  function refreshReview() {
+    const count = dueWords(st,uniqueCards).length;
+    for (const id of ['word-review','lex-review']) {
+      const button = $(id);
+      if (!button) continue;
+      button.hidden = count === 0;
+      button.textContent = 'De mémoire · ' + count + (count === 1 ? ' mot à revoir' : ' mots à revoir');
+      button.onclick = () => openRecall(st,persist,dueWords(st,uniqueCards));
+    }
+  }
+  window.addEventListener('word-choice', ({detail})=>{
+    recordWord(st,detail.item,detail.right ? 'seen' : 'miss');
+    persist();
+    refreshReview();
+  });
+  document.addEventListener('reviewchange',refreshReview);
+  document.addEventListener('wordschange',refreshReview);
+  document.addEventListener('visibilitychange',()=>{if (!document.hidden) refreshReview()});
+  setInterval(()=>{if (!document.hidden && ['home','lexicon'].includes(sceneView)) refreshReview()},60000);
   function cafeStatus() {
     $('cafe-status').textContent = st.cafeBest == null ? 'Essayer ›' : 'Record ' + st.cafeBest + '/5 ›';
   }
@@ -67,7 +90,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     document.querySelectorAll('.view').forEach((s) => { s.hidden = s.id !== 'v-' + v; });
     document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
     document.body.classList.toggle('playing', v === 'play' || v === 'done');
-    if (v === 'home') renderHome();
+    if (v === 'home') { renderHome(); refreshReview(); }
     if (v === 'town') { cafeStatus(); $('st-xp').textContent = st.xp; }
     if (v === 'contexts') renderContexts($('v-contexts'), location.hash.split('/')[1]);
     if (v === 'errors') renderErrors();
@@ -584,6 +607,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     try {
       const d = store.importData(await f.text());
       Object.assign(st, store.load(), d, { settings: { ...st.settings, ...(d.settings || {}) } });
+      st.saved = normalizeSaved(st.saved);
       st.settings.autoMic = false;
       configureAudio(st.settings);
       renderSettings();

@@ -54,7 +54,9 @@
 }
 .contexts { padding-bottom: calc(100px + env(safe-area-inset-bottom)) }
 .context-extra { margin: 17px 0; padding: 4px 16px 20px; background: var(--paper); border-radius: 22px }
-.context-time { display:grid; grid-template-columns: repeat(2,1fr); margin:12px 0 }
+.context-time { display:grid; grid-template-columns: repeat(6,1fr); margin:12px 0 }
+.context-time button {grid-column:span 2}
+.context-time button:nth-child(n+4) {grid-column:span 3}
 .context-level button { background: #f6e6c7 }
 .context-level button[aria-pressed=true] { background: var(--cobalt); color:white }
 .context-level { margin: 12px 0 2px }

@@ -1,0 +1,141 @@
+import { checkWord, needsArticle, recordWord } from './review.js';
+import { keyFor, starButton } from './stars.js';
+import { voiceInput } from './voice-input.js';
+import { hasVoice, speak, sfx } from './audio.js';
+
+export function openRecall(st, persist, cards) {
+  const queue = cards.slice(0,5);
+  if (!queue.length) return;
+  const modal = document.createElement('dialog');
+  modal.className = 'lex-quiz recall';
+  modal.setAttribute('aria-label','Rappel de vocabulaire');
+  modal.innerHTML = `<header><strong>De mémoire</strong><button aria-label="Fermer">×</button></header>
+    <progress aria-label="Fiches terminées"></progress><div class="quiz-body"></div>`;
+  const body = modal.querySelector('.quiz-body');
+  const bar = modal.querySelector('progress');
+  bar.max = queue.length;
+  bar.value = 0;
+  let stop, correct = 0;
+  const again = [];
+  modal.querySelector('header button').onclick = () => modal.close();
+  modal.onclose = () => {
+    stop?.();
+    window.speechSynthesis?.cancel();
+    modal.remove();
+    document.dispatchEvent(new Event('reviewchange'));
+  };
+
+  function add(parent,tag,text,cls) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    if (cls) el.className = cls;
+    if (tag === 'button') el.type = 'button';
+    parent.append(el);
+    return el;
+  }
+  function heading(label,title) {
+    body.replaceChildren();
+    add(body,'div',label,'quiz-label');
+    const h = add(body,'h2',title);
+    h.tabIndex = -1;
+    h.focus({preventScroll:true});
+    modal.scrollTop = 0;
+  }
+  function next() {
+    window.speechSynthesis?.cancel();
+    const card = queue[bar.value];
+    if (!card) {
+      heading('Sans indice',correct+' / '+queue.length);
+      if (again.length) {
+        add(body,'p','À reprendre dans 10 minutes');
+        for (const item of again) add(body,'div',item.es+' · '+item.fr,'recap');
+      } else {
+        add(body,'p','Bravo ! Les mots réussis reviendront à intervalles espacés.');
+        sfx.fanfare();
+      }
+      add(body,'button','Terminer','quiz-next').onclick = () => modal.close();
+      return;
+    }
+    heading('Fiche '+(bar.value+1)+' / '+queue.length+' · En espagnol',card.fr);
+    const form = add(body,'form','');
+    if (needsArticle(card)) add(form,'p','Donne le nom avec son article.','article-note');
+    const field = add(form,'input','');
+    field.lang = 'es';
+    field.autocomplete = 'off';
+    field.autocapitalize = 'off';
+    field.spellcheck = false;
+    field.setAttribute('autocorrect','off');
+    field.setAttribute('aria-label','Ta réponse en espagnol');
+    field.placeholder = 'Ta réponse en espagnol';
+    field.required = true;
+    const clue = add(form,'div','','recall-hint');
+    clue.setAttribute('role','status');
+    const submit = add(form,'button','Vérifier','quiz-next');
+    submit.type = 'submit';
+    let helped = false, answered = false;
+    const reveal = (text, rating) => {
+      if (answered) return;
+      answered = true;
+      stop();
+      const exact = rating === 'exact';
+      const unaided = exact && !helped;
+      if (unaided) correct++;
+      else again.push(card);
+      recordWord(st,card,unaided ? 'recalled' : 'help');
+      persist();
+      bar.value++;
+      form.remove();
+      const msg = exact ? (helped ? 'Trouvé avec un indice' : '¡Muy bien! · Très bien !')
+        : rating === 'article' ? 'Pense à l’article du modèle.'
+        : rating === 'accent' ? 'Regarde où tombe l’accent.'
+        : text ? 'Compare avec la fiche.' : 'À retenir';
+      const feedback = add(body,'section','','quiz-panel'+(unaided ? '' : ' revise'));
+      feedback.setAttribute('role','status');
+      add(feedback,'b',msg);
+      if (!exact && text) add(feedback,'p','Ta réponse · '+text);
+      add(feedback,'strong',card.es,'target').lang = 'es';
+      add(feedback,'p',card.example).lang = 'es';
+      add(feedback,'p',card.translation);
+      if (card.tip && !exact) add(feedback,'p',card.tip,'recall-tip');
+      if (hasVoice()) add(feedback,'button','Écouter').onclick = () => speak([card.es,card.example],st.settings.rate);
+      feedback.append(starButton(card));
+      const due = st.wordReview[keyFor(card)].due;
+      const date = new Date(due).toDateString() === new Date().toDateString()
+        ? new Date(due).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})
+        : new Date(due).toLocaleDateString('fr-CA',{day:'numeric',month:'short'});
+      add(body,'p',unaided ? 'Prochain rappel · '+date : 'À reprendre dans 10 minutes','recall-date');
+      const go = add(body,'button',bar.value===queue.length ? 'Voir le bilan' : 'Continuer','quiz-next');
+      go.onclick = next;
+      go.focus({preventScroll:true});
+      modal.scrollTop = 0;
+      if (exact) {
+        sfx.ok();
+        window.dispatchEvent(new CustomEvent('answer-feedback',{detail:{right:true}}));
+      } else sfx.miss();
+    };
+    form.onsubmit = e => {
+      e.preventDefault();
+      const text = field.value.trim();
+      if (text) reveal(text,checkWord(text,card));
+    };
+    stop = voiceInput(form, text => {
+      field.value = text;
+      const rating = checkWord(text,card);
+      // An uncertain transcript remains editable without recording a miss.
+      if (rating !== 'exact') return false;
+      reveal(text,rating);
+      return true;
+    });
+    const actions = add(form,'div','','recall-actions');
+    const hint = add(actions,'button','Un indice');
+    hint.onclick = () => {
+      helped = true;
+      hint.disabled = true;
+      clue.textContent = card.es.replace(/\p{L}+/gu,w=>w.length===1 ? '•' : w[0]+'•'.repeat(w.length-1));
+    };
+    add(actions,'button','Voir la réponse').onclick = () => reveal('','miss');
+  }
+  document.body.append(modal);
+  modal.showModal();
+  next();
+}

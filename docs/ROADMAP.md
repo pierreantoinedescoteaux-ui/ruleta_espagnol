@@ -1,6 +1,12 @@
+# Repaso · 1.8 candidate
+
+The review branch `feature/repaso` adds saved-word recovery, spaced review, spoken or typed recall and bilingual corrections. See [the shared handoff](project.md). The active 1.7 preview remains stable during testing.
+
+After the playtest, prioritize observed blockers. For Repaso, check whether the learner can produce a word the next day after recognizing it in a quiz. Look for unhelpful French cues, valid Spanish variants and overly frequent reminders before expanding the catalog.
+
 # Aventura · 1.7 candidate
 
-The current checkpoint is on `feature/aventura`. [Shared decisions and verification](project.md) take precedence over the historical briefs below. The two independent routes, adaptive sprint, instrument recordings and conditional drills are available for testing.
+The active playtest is on `feature/aventura`. [Shared decisions and verification](project.md) take precedence over the historical briefs below. The two independent routes, adaptive sprint, instrument recordings and conditional drills are available for testing.
 
 ## Next playtest
 

@@ -1,5 +1,6 @@
 // Progress, spaced repetition and session picking. Saved in localStorage on the device.
 // No account, no server: export/import a backup file from Réglages.
+import { validReviews } from './review.js';
 import { VERBS, SUBJECTS } from './verbs.js';
 
 const KEY = 'ruleta.v1';
@@ -36,6 +37,7 @@ export function load() {
     xp: s.xp || 0, streak: s.streak || 0, lastGoalDay: s.lastGoalDay || '', day: s.day || today(),
     dayCount: s.dayCount || 0, bestCombo: s.bestCombo || 0, total: s.total || 0,
     settings: { ...DEFAULT_SETTINGS, ...(s.settings || {}), tenses: { ...DEFAULT_SETTINGS.tenses, ...((s.settings || {}).tenses || {}) } },
+    wordReview: validReviews(s.wordReview) ? s.wordReview : {},
     saved: validBadges(s.saved) ? [...new Set(s.saved)] : [],
     cafeBest: validBest(s.cafeBest) ? s.cafeBest : null,
     items: s.items || {},
@@ -165,6 +167,8 @@ export function exportData(st) { return JSON.stringify({ app: 'ruleta', v: 1, at
 export function importData(text) {
   const o = JSON.parse(text);
   if (!o || o.app !== 'ruleta' || !o.data || typeof o.data.items !== 'object') throw new Error('Fichier invalide');
+  o.data.wordReview ??= {};
+  if (!validReviews(o.data.wordReview)) throw new Error('Révision de vocabulaire invalide');
   o.data.saved ??= [];
   o.data.cafeBest ??= null;
   if (!validBadges(o.data.saved) || (o.data.cafeBest !== null && !validBest(o.data.cafeBest))) throw new Error('Fichier invalide');

@@ -4,57 +4,18 @@ import { openDialogue } from './dialogue.js';
 import { openSprint } from './sprint.js';
 const slugs = ['cafe','bus','salsa','gym'];
 import { cafe } from './cafe-data.js';
-import { vocabGroups } from './vocab.js';
-import { groups } from './lexicon-data.js';
+import { places } from './catalog.js';
 
 import { openQuiz } from './quiz.js';
 import { starButton } from './stars.js';
 import { speak, hasVoice, sfx } from './audio.js';
 import { load } from './store.js';
 
-const topic = title => vocabGroups.find(group => group.title === title);
-const questions = groups.find(group => group.title === 'Poser des questions');
-const places = [
-  {
-    label: 'Au café', title: 'Un café à Cartagena', group: cafe,
-    verb: 'tomar',
-    note: 'En Colombie, un tinto est un café noir. Pour demander du lait, commande un café con leche.',
-  },
-  {
-    label: 'Transports', title: 'Trouver son chemin',
-    group: { title: 'Se déplacer', items: [
-      ...questions.items.filter(item => ['dónde', 'adónde', 'cómo'].includes(item.es)),
-      ...topic('Dans les transports').items,
-    ] },
-    verb: 'llegar',
-    note: 'Pour demander le chemin, ajoute « cómo » devant le verbe. ¿Cómo llego a la terminal?',
-  },
-  {
-    label: 'Salsa', title: 'Une soirée à Cali', group: topic('Une soirée salsa à Cali'),
-    verb: 'bailar',
-    note: 'Pour inviter quelqu’un, passe de « je » à « nous ». ¿Bailamos? signifie « On danse ? ».',
-  },
-  {
-    label:'Gym', title:'À la salle de sport', verb: 'entrenar',
-    note:'Pour partager une machine, demande « ¿Nos turnamos? » (On alterne ?).',
-    group:{title:'À la salle de sport',items:[
-      ['el gimnasio','la salle de sport','¿Dónde está el gimnasio?','Où est la salle de sport ?'],
-      ['entrenar','s’entraîner','Voy a entrenar hoy.','Je vais m’entraîner aujourd’hui.'],
-      ['la máquina','la machine','¿Está libre esta máquina?','Cette machine est libre ?'],
-      ['la serie','la série','Me queda una serie.','Il me reste une série.'],
-      ['las pesas','les poids','¿Dónde están las pesas?','Où sont les poids ?'],
-      ['la caminadora','le tapis de course','Corro en la caminadora.','Je cours sur le tapis.'],
-      ['la mancuerna','l’haltère','¿Me pasas la mancuerna?','Tu me passes l’haltère ?'],
-      ['la repetición','la répétition','Hago diez repeticiones.','Je fais dix répétitions.'],
-      ['el descanso','le repos','Necesito un descanso.','J’ai besoin de repos.'],
-      ['la toalla','la serviette','Traje mi toalla.','J’ai apporté ma serviette.'],
-    ].map(([es,fr,example,translation])=>({es,fr,example,translation}))},
-  },
-];
 const times = [
   ['pres', 'Présent', 'Une action actuelle ou une habitude. Avec les verbes en -ar, utilise -o avec yo, -as avec tú et -amos avec nosotros.'],
   ['pret', 'Passé', 'Une action terminée. Pour les verbes en -ar, utilise -é avec yo, -aste avec tú et -amos avec nosotros.'],
   ['irA', 'Futur proche', 'Un projet ? Conjugue ir, puis ajoute a et l’infinitif. Par exemple, « vamos a » signifie « nous allons ».'],
+  ['fut', 'Futur simple', 'Pour parler de l’avenir, garde ici l’infinitif et ajoute -é, -ás ou -emos avec yo, tú ou nosotros. Compare tomaré (je prendrai) et tomaría (je prendrais).'],
   ['cond', 'Conditionnel', 'Pour imaginer une possibilité, garde l’infinitif et ajoute -ía, -ías ou -íamos avec yo, tú ou nosotros. Comme « je ferais », pas « je ferai ».'],
 ];
 const subjects = ['yo', 'tú', 'él / ella / usted', 'nosotros', 'ellos / ellas / ustedes'];

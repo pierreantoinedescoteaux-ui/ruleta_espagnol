@@ -1,3 +1,4 @@
+import { reportChoice } from './review.js';
 import {voiceChoices} from './voice-input.js';
 import { startSprintMusic, stopSprintMusic, sfx } from './audio.js';
 import { makeQuiz } from './quiz.js';
@@ -143,6 +144,7 @@ export function openSprint(group) {
       choice.onclick = () => {
         const right = question.answer(answer);
         if (right === undefined) return;
+        reportChoice(item, right, number);
         clearVoice?.();
         conduct(quiz.summary().score);
         stop();

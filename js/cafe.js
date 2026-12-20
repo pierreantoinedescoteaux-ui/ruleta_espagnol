@@ -1,3 +1,4 @@
+import { reportChoice } from './review.js';
 import { voiceInput, voiceChoices, choiceIndex, pauseVoice } from './voice-input.js';
 import { cafe } from './cafe-data.js';
 import { starButton } from './stars.js';
@@ -87,6 +88,7 @@ export function openCafe(st, persist) {
       const button = document.createElement('button');
       button.textContent = item.fr;
       button.onclick = () => {
+        reportChoice(target, item === target);
         screen('Vocabulaire', item === target ? '¡Eso! Bien vu !' : 'À retenir', '<p class="cafe-line"></p>', 'Découvrir la règle', rule);
         find('.cafe-line').textContent = target.es + ' · ' + target.fr;
         if (item === target) {

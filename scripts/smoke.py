@@ -84,13 +84,56 @@ def sprint(page, url):
         assert page.locator('.sprint-band .on').count() == min(turn+1,4)
         page.click('.sprint .quiz-next')
     assert '5 / 5' in page.inner_text('.sprint h2')
+    rows = page.evaluate('Object.values(JSON.parse(localStorage.getItem("ruleta.v1")).wordReview)')
+    assert len(rows) == 5 and all(row['level'] == 0 and not row['missed'] for row in rows)
+
+
+def recall(page, url):
+    page.add_init_script("""window.SpeechRecognition=class {
+        start(){window.rec=this} abort(){window.rec=null}
+    }""")
+    page.goto(url+'#situations/gym')
+    page.click('.context-time button:nth-child(4)')
+    assert 'Je m’entraînerai' in page.inner_text('.context-fr')
+    page.click('.find-words')
+    page.locator('.context-words summary').first.click()
+    page.locator('.context-words .save-word').first.click()
+    page.reload()
+    page.click('a[data-v=lexicon]')
+    page.click('#lex-saved')
+    assert page.locator('.lex-results details').count() == 1
+    page.click('.recall-launch')
+    assert page.inner_text('.recall h2') == 'la salle de sport'
+    page.click('.recall .voice-input button')
+    page.evaluate("rec.onresult({results:[[{transcript:'no sé'}]]})")
+    assert page.input_value('.recall input') == 'no sé'
+    assert page.evaluate('Object.keys(JSON.parse(localStorage.getItem("ruleta.v1")).wordReview).length') == 0
+    page.fill('.recall input','gimnasio')
+    page.click('.recall [type=submit]')
+    assert 'article' in page.inner_text('.recall .quiz-panel')
+    page.click('.recall .quiz-next')
+    page.click('.recall .quiz-next')
+    page.click('a[data-v=home]')
+    assert page.is_hidden('#word-review')
+    page.evaluate("""const st=JSON.parse(localStorage.getItem("ruleta.v1"));
+        Object.values(st.wordReview)[0].due=1;
+        localStorage.setItem("ruleta.v1",JSON.stringify(st))""")
+    page.reload()
+    page.click('#word-review')
+    page.click('.recall .voice-input button')
+    page.evaluate("rec.onresult({results:[[{transcript:'El gimnasio.'}]]})")
+    page.click('.recall .quiz-next')
+    assert '1 / 1' in page.inner_text('.recall h2')
+    page.click('.recall .quiz-next')
+    page.wait_for_selector('#word-review',state='hidden')
+    assert page.evaluate('Object.values(JSON.parse(localStorage.getItem("ruleta.v1")).wordReview)[0].level') == 1
 
 
 def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [adventure, sprint]:
+        for check in [adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             errors = []

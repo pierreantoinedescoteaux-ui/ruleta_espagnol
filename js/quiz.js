@@ -1,3 +1,4 @@
+import { reportChoice } from './review.js';
 import { voiceChoices } from './voice-input.js';
 import { sfx } from './audio.js';
 import { names } from './directions.js';
@@ -117,6 +118,7 @@ export function openQuiz(group) {
       button.onclick = () => {
         const right = question.answer(es);
         if (right === undefined) return;
+        reportChoice(item, right, number);
         clearVoice();
         if (right) sfx.ok(); else sfx.miss();
         if (right) window.dispatchEvent(new CustomEvent('answer-feedback', { detail: { right: true } }));

@@ -1,5 +1,7 @@
 # Ruleta · Spanish conjugation roulette
 
+**v1.8 candidate** · `feature/repaso` adds spoken or typed vocabulary recall. Open **Lexique → Mes mots → De mémoire** with even one saved word. See [the review schedule and migration notes](docs/project.md).
+
 **v1.7 preview** · `feature/aventura` includes a six-city grammar map and an open 3D plaza. Open **Réglages** to check the version and turn on world music, quiet lesson music or automatic speech input. Browser speech recognition may transmit audio to the browser provider.
 
 Read [the handoff](docs/project.md) and [test priorities](docs/ROADMAP.md). Use `python3 -m http.server 8000` to serve the repository locally. No build step is required. Run `node --test tests/*.test.mjs` and `python3 scripts/import-cafe.py --check` before release.

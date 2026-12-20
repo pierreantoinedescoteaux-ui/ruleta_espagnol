@@ -1,0 +1,71 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { checkWord, dueWords, practiceWords, recordWord } from '../js/review.js';
+import { uniqueCards } from '../js/catalog.js';
+import { load, exportData, importData } from '../js/store.js';
+import { keyFor } from '../js/stars.js';
+import { translateQuiz } from '../js/directions.js';
+import { cafe } from '../js/cafe-data.js';
+
+const now = new Date(2026,2,7,18).getTime();
+const midnight = days => new Date(2026,2,7+days).getTime();
+const [a,b,c] = uniqueCards;
+
+test('misses, stars and scheduled words can be studied even with fewer than four cards',()=>{
+  const st=load();
+  st.saved.push(keyFor(b));
+  recordWord(st,c,'seen',now);
+  recordWord(st,b,'seen',now);
+  recordWord(st,a,'miss',now);
+  recordWord(st,a,'seen',now);
+  assert.deepEqual(dueWords(st,uniqueCards,now),[a,b]);
+  assert.deepEqual(dueWords(st,uniqueCards,midnight(1)),[a,b,c]);
+  assert.deepEqual(practiceWords(st,[b],now),[b]);
+  assert.deepEqual(practiceWords(st,uniqueCards,now).slice(0,2),[a,b]);
+  assert.equal(practiceWords(st,uniqueCards,now).length,5);
+  assert.equal(st.course,0);
+  assert.deepEqual(st.items,{});
+});
+
+test('only a due, independent recall lengthens an interval and a second attempt cannot bury a miss',()=>{
+  const st=load();
+  const due=()=>st.wordReview[keyFor(a)].due;
+  recordWord(st,a,'seen',now);
+  assert.equal(due(),midnight(1));
+  recordWord(st,a,'recalled',now+5);
+  assert.equal(due(),midnight(1));
+  for (const [day,next] of [[1,2],[2,5],[5,12],[12,26],[26,56],[56,86]]) {
+    recordWord(st,a,'recalled',midnight(day));
+    assert.equal(due(),midnight(next));
+  }
+  recordWord(st,a,'help',midnight(58));
+  assert.equal(due(),midnight(58)+600000);
+  recordWord(st,a,'recalled',midnight(58)+600001);
+  assert.equal(due(),midnight(59));
+});
+
+test('original key stays consistent across languages, including backup migration',()=>{
+  const st=load();
+  for(const [from,to] of [['en','es'],['es','fr'],['es','en']]){
+    const translated=translateQuiz(cafe,from,to).items[0];
+    recordWord(st,translated,'miss',now);
+  }
+  assert.deepEqual(Object.keys(st.wordReview),['cafe.tinto']);
+  assert.deepEqual(dueWords(st,uniqueCards,now),[cafe.items[0]]);
+  assert.deepEqual(importData(exportData(st)),st);
+  assert.deepEqual(importData(exportData({items:{}})).wordReview,{});
+  for(const bad of [[],1,{x:null},{x:{due:-1,level:1,missed:false}}]){
+    assert.throws(()=>importData(exportData({...st,wordReview:bad})));
+  }
+});
+
+test('all cards can be answered and learners get distinct article and accent feedback',()=>{
+  for (const card of uniqueCards) assert.equal(checkWord(card.es,card),'exact',card.es);
+  assert.equal(checkWord('  QUE\u0301? ',{es:'qué'}),'exact');
+  assert.equal(checkWord('a dónde',{es:'adónde'}),'exact');
+  assert.equal(checkWord('tu',{es:'tú'}),'accent');
+  assert.equal(checkWord('ano',{es:'año'}),'miss');
+  assert.equal(checkWord('la agua',{es:'el agua'}),'article');
+  assert.equal(checkWord('máquina',{es:'la máquina'}),'article');
+  assert.equal(checkWord('tinto y pan',{es:'un tinto'}),'miss');
+});

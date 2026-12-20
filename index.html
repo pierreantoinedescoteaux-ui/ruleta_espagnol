@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="css/plaza.css">
 <link rel="stylesheet" href="css/voice-input.css">
 <link rel="stylesheet" href="css/aventura.css">
+<link rel="stylesheet" href="css/recall.css">
 </head>
 <body>
 
@@ -62,6 +63,7 @@
       <button id="btn-play">Roulette libre</button>
       <button id="choose" aria-haspopup="dialog">Choisir un temps</button>
     </div>
+    <button id="word-review" hidden></button>
     <button id="btn-review" class="big alt">Réviser mes erreurs <span id="weak-n" class="pill">0</span></button>
     <div class="goal">
       <div class="goal-top"><span>Objectif du jour</span><b id="goal-txt"></b></div>
@@ -207,7 +209,7 @@
 <section id="v-settings" class="view" hidden>
   <div class="wrap">
     <h2>Réglages</h2>
-    <p class="sub">Ruleta · Aventura · 1.7.0</p>
+    <p class="sub">Ruleta · Repaso · 1.8.0</p>
     <div class="set">
       <label>Tours par ronde</label><div class="seg" data-k="spins" data-v="5,10,15,20,30"></div>
       <label>Objectif du jour (tours)</label><div class="seg" data-k="goal" data-v="10,20,30,50"></div>
