@@ -29,22 +29,25 @@ export function setupSearch({st,route,startCourse,startDrill,startFree}) {
     if (history.state?.origin) back();
     else location.hash = '#accueil';
   };
-  for (const link of document.querySelectorAll('a[href="#recherche"]')) {
-    link.onclick = e => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault();
-      if (root.hidden) {
-        const state = {origin:location.hash || '#accueil'};
-        if (state.origin.startsWith('#situations/')) state.originId=history.state?.venueId;
-        const lex = document.getElementById('lex-query');
-        const lexicon = state.origin==='#lexique' && lex ? {...history.state?.lexicon,query:lex.value,scroll:scrollY} : undefined;
-        if (lexicon) state.query=lexicon.query;
-        patch({returnScroll:scrollY,draft:state.originId,lexicon});
-        page('#recherche',state);
-      }
-      input.focus({preventScroll:true});
-    };
-  }
+  // Keep one shortcut and one history handler as views replace their headers.
+  const link = document.getElementById('app-search');
+  const worldBar = link.parentElement;
+  const docks = {contexts:'.contexts header', map:'.atlas > div',
+    settings:'#v-settings .view-heading', errors:'#v-errors .view-heading'};
+  link.onclick = e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    if (root.hidden) {
+      const state = {origin:location.hash || '#accueil'};
+      if (state.origin.startsWith('#situations/')) state.originId=history.state?.venueId;
+      const lex = document.getElementById('lex-query');
+      const lexicon = state.origin==='#lexique' && lex ? {...history.state?.lexicon,query:lex.value,scroll:scrollY} : undefined;
+      if (lexicon) state.query=lexicon.query;
+      patch({returnScroll:scrollY,draft:state.originId,lexicon});
+      page('#recherche',state);
+    }
+    input.focus({preventScroll:true});
+  };
 
   function showLayer(hit) {
     if (hit.kind==='verb') verbButton(hit.inf,{tense:hit.tense,person:hit.person}).click();
@@ -92,14 +95,14 @@ export function setupSearch({st,route,startCourse,startDrill,startFree}) {
     content.append(title);
     if (!hits.length) {
       const hint = document.createElement('p');
-      hint.textContent='Essaie un thème comme « émotions », « corps » ou « danse ». Pour un mot précis, ouvre le Lexique.';
+      hint.textContent='Essaie « émotions », « corps » ou « danse ».';
       const link = document.createElement('button');
       link.className='find-lexicon';
-      link.textContent='Chercher dans le Lexique';
+      link.textContent='Lexique';
       link.onclick=()=>page('#lexique',{fromSearch:true,lexicon:{query:input.value}});
       const add = document.createElement('button');
       add.className='find-lexicon';
-      add.textContent='＋ Ajouter une fiche';
+      add.textContent='＋ Fiche';
       add.onclick=()=>{
         page('#lexique',{fromSearch:true,lexicon:{query:input.value}});
         document.querySelector('#v-lexicon .add-word').click();
@@ -153,6 +156,8 @@ export function setupSearch({st,route,startCourse,startDrill,startFree}) {
     restore();
   });
   return view=>{
+    const dock = docks[view] ? document.querySelector(docks[view]) : worldBar;
+    if (link.parentElement !== dock) dock.append(link);
     resultsBack.hidden = !history.state?.fromSearch || ['contexts','lexicon'].includes(view);
     if (view==='search') restore();
     else if (history.state?.returnScroll!=null) window.scrollTo(0,history.state.returnScroll);

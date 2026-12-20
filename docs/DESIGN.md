@@ -2,6 +2,10 @@
 
 > Historical brief. Follow [current learner decisions](LEARNER.md) and [roadmap](ROADMAP.md) when guidance differs.
 
+## Everyday controls
+
+Reserve screen space for practice. Use a top-right magnifier, a plus for new cards and a book for reference. Give icon buttons French accessible names, visible focus and at least 44 × 44 px touch targets. Use a short label where an icon alone could be ambiguous. Show search fields on demand. Avoid a second shortcut for the same action on the same screen. Check 320 px with long labels.
+
 ## Vibe
 Travelling through Colombia: **coffee-region nature** (green hills, wax palms, coffee cherries) + **vibrant cultural
 colours** (flag yellow/blue/red, Caribbean turquoise, fuchsia) + **Cali salsa** energy. Playful, chunky, bright. Never cringe.

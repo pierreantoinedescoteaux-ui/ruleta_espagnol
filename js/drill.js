@@ -47,9 +47,9 @@ export function openDrill(st, start, preset) {
     <small>ROULETTE · 5 TOURS</small><h2>Choisir un temps</h2>
     <p class="advice"></p><div class="time-picks"></div>
     <div class="families"><button>Réguliers</button><button>Irréguliers</button></div>
-    <article aria-live="polite"></article><button class="big go">Lancer la ronde</button>`;
+    <article aria-live="polite"></article><button class="big go">Pratiquer</button>`;
   const get = sel=>dialog.querySelector(sel);
-  get('.advice').textContent=!preset && weak ? 'À revoir selon tes erreurs · '+focus[tense][0]+' avec '+weak.inf : 'Essaie un nouveau temps sans attendre de débloquer une étape.';
+  get('.advice').textContent=!preset && weak ? 'À revoir selon tes erreurs · '+focus[tense][0]+' avec '+weak.inf : '';
   for(const [key,[label]] of Object.entries(focus)) {
     const button=document.createElement('button');
     button.textContent=label;

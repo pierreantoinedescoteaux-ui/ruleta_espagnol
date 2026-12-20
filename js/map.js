@@ -101,8 +101,7 @@ function overview(progress) {
       aria-label="Étape ${i + 1} · ${name} · ${units[i].title}" ${i === current ? 'aria-current="location"' : ''}
       style="left:${100 * x / 400}%;top:${100 * y / 426}%">${stamp(i, "city-stamp")}<span>${name}</span></button>`).join('');
   return `<header class="atlas" id="atlas">
-    <div><h1>Mon voyage</h1><a href="#plaza">La plaza</a></div>
-    <p>Choisis une ville pour découvrir ses leçons.</p>
+    <div><h1>Colombie</h1><a href="#plaza">Plaza</a></div>
     <nav class="geography" aria-label="Colombie continentale · choisir une ville">
       <svg viewBox="0 0 400 426" aria-hidden="true">
         <polyline points="${pins.join(' ')}"/>${route}

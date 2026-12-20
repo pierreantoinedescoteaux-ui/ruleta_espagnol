@@ -39,7 +39,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       const button = $(id);
       if (!button) continue;
       button.hidden = count === 0;
-      button.textContent = 'De mémoire · ' + count + (count === 1 ? ' mot à revoir' : ' mots à revoir');
+      button.textContent = 'Révision · ' + count + (count === 1 ? ' mot' : ' mots');
       button.onclick = () => openRecall(st,persist,dueWords(st,uniqueCards.concat(st.notebook.cards)));
     }
   }
@@ -171,7 +171,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     $('stage').textContent = 'Grammaire · '+cities[i];
     $('stop').textContent = unit.title;
     $('distance').textContent = st.course === units.length * 4 ? '¡Bravo ! Parcours terminé' :
-      j === 3 ? 'Défi final · 4 bonnes réponses sur 5' : `Leçon ${j+1} sur 3 · ${unit.rounds[j].title}`;
+      j === 3 ? 'Défi · 4/5' : `Leçon ${j+1}/3 · ${unit.rounds[j].title}`;
     $('btn-course').textContent = st.course === units.length*4 ? 'Rejouer le défi' : j === 3 ? 'Passer le défi' : st.course ? 'Continuer →' : 'Commencer →';
     $('btn-course').onclick = () => startCourse(i,j);
     $('course-book').onclick = () => openGate(st,startCourse,i,j);
@@ -183,14 +183,14 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     document.querySelector('#place-open img').hidden=slug!=='cafe';
     document.querySelector('#place-open svg').toggleAttribute('hidden',slug==='cafe');
     $('place-icon').setAttribute('href','assets/symbols.svg#'+place.icon);
-    $('place-distance').textContent = place.label+' · Objectif '+(rank+1)+' sur '+order.length;
+    $('place-distance').textContent = place.label+' · '+(rank+1)+'/'+order.length;
     $('quick-place').textContent = 'Pratiquer →';
     $('place-track').replaceChildren(...order.map((_,k)=>{
       const mark=document.createElement('i');
       mark.classList.toggle('reached',k<=rank);
       return mark;
     }));
-    $('btn-play').textContent = `Roulette · ${st.settings.spins} tours`;
+    $('btn-play').textContent = `Roulette · ${st.settings.spins}`;
     $('track').replaceChildren();
     for (let k = 0; k < 4; k++) {
       const dot = document.createElement('i');
@@ -213,7 +213,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     $('weak-n').textContent = weak;
     $('btn-review').hidden = weak === 0;
     const due = store.dueCount(st);
-    $('due-line').textContent = due ? `${due} carte${due > 1 ? 's' : ''} à revoir aujourd’hui (elles arrivent toutes seules dans la roulette).` : '';
+    $('due-line').textContent = due ? `${due} carte${due > 1 ? 's' : ''} à revoir aujourd’hui.` : '';
   }
 
   // ---------- game ----------
@@ -550,7 +550,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const done = next === units.length*4;
     $('outcome').textContent = good < 4 ? `${good}/5 · Vise 4 bonnes réponses pour passer.`
       : done ? '¡Bravo! Parcours terminé.' : j === 3 ? 'Défi réussi · ' + units[i+1].title : 'Leçon réussie · ' + good + '/5';
-    $('btn-again').textContent = good < 4 ? 'Réviser et réessayer' : done ? 'Voir la carte' : j === 2 ? 'Passer le défi' : 'Étape suivante';
+    $('btn-again').textContent = good < 4 ? 'Réessayer' : done ? 'Voir la carte' : j === 2 ? 'Passer le défi' : 'Étape suivante';
     $('btn-again').onclick = () => {
       if (done) location.hash = '#carte';
       else startCourse(Math.floor(next/4),next%4);
@@ -561,13 +561,13 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     renderDots();
     const good = game.res.filter((g) => g >= 2).length;
     $('outcome').hidden = !game.trip && !game.course;
-    $('btn-home').textContent = game.course ? 'Retour à la carte' : 'Accueil';
+    $('btn-home').textContent = game.course ? 'Carte' : 'Accueil';
     const exit = game.course ? '#carte' : '#accueil';
     $('btn-home').onclick = () => { location.hash = exit; };
     if (game.course) courseResult(good);
     else if (game.trip) tripResult(good);
     else {
-      $('btn-again').textContent = 'Encore une ronde';
+      $('btn-again').textContent = 'Rejouer';
       const plan = game.drill;
       $('btn-again').onclick = () => startGame(false,null,null,plan);
     }
@@ -616,7 +616,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     $('btn-review2').hidden = !w.length;
     const ul = $('weak');
     ul.innerHTML = '';
-    if (!w.length) { const li = document.createElement('li'); li.textContent = 'Rien ici pour l’instant. Les combinaisons ratées apparaîtront ici.'; ul.append(li); return; }
+    if (!w.length) { const li = document.createElement('li'); li.textContent = 'Aucune erreur à revoir.'; ul.append(li); return; }
     w.slice(0, 60).forEach((it) => {
       const v = VERBS.find((x) => x.inf === it.inf);
       if (!v) return;
@@ -656,7 +656,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       });
     });
     pickVoice();
-    $('voice-info').textContent = hasVoice() ? `Voix : ${voiceName()}. Pour une voix colombienne, installe « Espagnol (Colombie) » ou « Espagnol (États-Unis) » dans Paramètres Android › Synthèse vocale de Google.` : 'Ce navigateur ne peut pas lire à voix haute.';
+    $('voice-info').textContent = hasVoice() ? `Voix · ${voiceName()}` : 'Lecture vocale indisponible.';
   }
 
   // ---------- backup ----------

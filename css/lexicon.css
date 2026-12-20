@@ -17,23 +17,28 @@
 }
 #v-lexicon button { border: 0; padding: 0; background: none; min-height: 44px }
 #v-lexicon svg { flex: none }
-#v-lexicon header { padding-top: max(18px,env(safe-area-inset-top)) }
+#v-lexicon header { margin-bottom: 12px; padding-top: max(18px,env(safe-area-inset-top)) }
 #v-lexicon .lex-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0 8px;
   background: var(--paper);
   position: sticky;
   top: 0;
   z-index: 3;
 }
 #v-lexicon .lex-nav + header { padding-top: 6px }
-.lex-nav ~ .lex-search { top: 44px }
-.lex-title { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+#v-lexicon .lex-nav ~ .lex-search { top: 57px }
+.lex-title { display: flex; align-items: center; justify-content: space-between; gap: 7px }
 #v-lexicon h1 {
   margin: 0;
   font: 800 clamp(31px,8.5vw,40px)/1.05 "Baloo 2", Nunito, system-ui;
   letter-spacing: -.03em;
   text-wrap: balance;
 }
-#v-lexicon .lex-title h1 { font-size: clamp(34px,10vw,46px) }
+#v-lexicon .lex-title h1 { margin-right: auto; font-size: clamp(29px,8vw,40px) }
 #v-lexicon #lex-saved {
   display: inline-flex;
   align-items: center;
@@ -41,8 +46,8 @@
   font-weight: 900;
   font-size: 15px;
   color: var(--navy);
-  gap: 6px;
-  padding: 5px 13px;
+  gap: 3px;
+  padding: 4px 9px;
   background: #fff;
   border: 1px solid var(--rule);
   border-radius: 24px;
@@ -69,7 +74,7 @@
   margin-bottom: 6px;
 }
 .lex-search {
-  display: flex;
+  display: flex; gap:8px;
   position: sticky;
   z-index: 1;
   top: 0;
@@ -78,9 +83,9 @@
   background: var(--paper);
 }
 .lex-search svg { position: absolute; left: 13px; pointer-events: none }
-#v-lexicon .lex-search button {
+#v-lexicon .lex-search button:not(.lex-global) {
   position: absolute;
-  right: 4px;
+  right: 86px;
   width: 44px;
   color: var(--navy);
   font-size: 24px;
@@ -93,7 +98,7 @@
   font: inherit;
   font-size: 17px;
   color: var(--navy);
-  padding: 11px 46px;
+  padding: 11px 40px; min-width:0;
   width: 100%;
   min-height: 50px;
   appearance: none;
@@ -227,7 +232,7 @@
 .lex-sheet summary {cursor:pointer; font-weight:800; min-height:44px; padding:10px}
 .lex-sheet table {width:100%; text-align:left}
 
-#v-lexicon .lex-global {width:100%; min-height:44px; padding:8px 10px; border:0; border-radius:14px; background:#d9ecff; color:#173478; font-weight:800}
+#v-lexicon .lex-global {width:74px;flex:none; min-height:44px; padding:8px 2px;white-space:nowrap;font-size:14px; border:0; border-radius:14px; background:#d9ecff; color:#173478; font-weight:800}
 
 #v-lexicon .lex-filter {
   background:#ffda60; color:#182e73; padding:8px 14px; min-height:44px;
@@ -235,11 +240,18 @@
 }
 
 /* Personal words use the same paper, bold type and colors as the topic tiles. */
-#v-lexicon .lex-nav {display:flex; align-items:center; justify-content:space-between; gap:8px}
-#v-lexicon .add-word {color:#142b6c; background:#ffcf49; border-radius:14px; padding:8px 14px;
-  font:900 15px/1.15 Nunito,sans-serif; box-shadow:0 3px #d59a29}
-#v-lexicon header > .add-word {margin:13px 0 5px}
-#v-lexicon .lex-nav .add-word {background:transparent; color:var(--teal); box-shadow:none; padding-inline:5px}
+#v-lexicon .add-word, #v-lexicon .lex-toggle {
+  width:44px; height:44px; flex:none; border-radius:50%; display:grid; place-items:center;
+  color:var(--navy); background:white; box-shadow:0 2px #ded5bd; --symbol-fill:#ffcb42;
+}
+#v-lexicon .add-word {background:#ffce46; font:700 24px/1 Nunito,sans-serif; box-shadow:0 2px #dc9b30}
+#v-lexicon .lex-toggle[aria-expanded=true] {background:#bce8fa}
+#v-lexicon .lex-nav .lex-back {margin-right:auto}
+#v-lexicon .lex-practice {display:flex; gap:10px; flex-wrap:wrap;margin:10px 0}
+#v-lexicon .lex-practice button {flex:1; margin:0; font-size:16px; min-height:46px; padding:6px}
+#v-lexicon .lex-practice select {margin:0}
+#v-lexicon .lex-practice:empty {display:none}
+#v-lexicon .lex-categories {padding-top:8px}
 .lex-target[open] > summary {background:#ffedaf; border-radius:13px; padding-inline:11px}
 .personal-shelf {grid-column:1/-1; min-width:0}
 .personal-shelf h3 {font:800 23px/1 "Baloo 2",sans-serif; margin:0 0 7px}

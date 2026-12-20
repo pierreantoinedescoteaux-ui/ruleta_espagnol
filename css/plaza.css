@@ -22,10 +22,10 @@
 #world .logo {position:absolute;left:50%;top:-6px;transform:translateX(-50%) rotate(-4deg);text-align:center;color:#153175}
 #world .logo h1 {font:800 46px/.99 'Baloo 2',sans-serif;letter-spacing:-2.6px;color:#fff9eb;-webkit-text-stroke:5px #1b367c;paint-order:stroke fill;text-shadow:0 5px #182d66;margin:0}
 #world .logo span {display:inline-block;font-size:10px;letter-spacing:.19em;padding:0 7px 0 10px;background:#ffd348;border-radius:5px;font-weight:1000;transform:translateY(-3px);box-shadow:0 2px #153175}
-#score, #plaza-music {color:#182e73;background:#fff9ebf5;display:flex;gap:4px;align-items:center;justify-content:center;border:0;border-radius:80px;font-size:13px;font-weight:900;box-shadow:0 3px 0 #15509b40}
-#score {padding:3px 10px 3px 7px}
+#app-search, #plaza-music {color:#182e73;background:#fff9ebf5;display:flex;gap:4px;align-items:center;justify-content:center;border:0;border-radius:80px;font-size:13px;font-weight:900;box-shadow:0 3px 0 #15509b40}
+#score {display:flex;align-items:center;gap:3px;color:#182e73;white-space:nowrap}
 #score i {font-style:normal;color:#ffb208;font-size:21px;text-shadow:0 1px #ce6a00}
-#plaza-music {pointer-events:auto;width:44px;height:44px}
+#app-search, #plaza-music {pointer-events:auto;width:44px;height:44px}
 #plaza-music[aria-pressed=true] {background:#ffdb44}
 #plaza-music[aria-pressed=true] .slash {display:none}
 #places{display:none}

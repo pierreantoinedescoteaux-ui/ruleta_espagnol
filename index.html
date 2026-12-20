@@ -52,7 +52,9 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4l13-2v14a4 3 0 1 1-2-2.6V7l-9 1.5V18a4 3 0 1 1-2-2.6z"/><path class="slash" d="M2 2l20 20" stroke="#b11b55" stroke-width="2.5"/></svg>
         </button>
         <div class="logo"><h1>Ruleta</h1><span>COLOMBIA</span></div>
-        <span id="score"><i>★</i> <b id="st-xp"></b> XP</span>
+        <a id="app-search" class="search-home" href="#recherche" data-v="search" aria-label="Chercher" title="Chercher">
+          <svg width="24" height="24" aria-hidden="true"><use href="assets/symbols.svg#magnifying-glass"/></svg>
+        </a>
       </div>
       <nav id="places" aria-label="Situations de la place">
         <a href="#situations/cafe">Café</a><a href="#situations/bus">Bus</a>
@@ -61,11 +63,7 @@
     </header>
   </div>
   <div class="ticket">
-    <a class="search-home" href="#recherche">
-      <svg aria-hidden="true"><use href="assets/symbols.svg#magnifying-glass"/></svg>
-      Thème, lieu ou verbe…
-    </a>
-    <div class="today"><span id="rank-line"></span><span><b id="st-streak"></b> j de suite</span><span>Record · <b id="st-best"></b></span></div>
+    <div class="today"><span id="score"><i>★</i> <b id="st-xp"></b> XP</span><span id="rank-line"></span><span><b id="st-streak"></b> j de suite</span><span>Record · <b id="st-best"></b></span></div>
     <div class="boarding">
       <button id="route-open">
         <img alt="" src="assets/compass.png">
@@ -90,12 +88,12 @@
     </div>
     <div class="quick">
       <button id="btn-play">Roulette libre</button>
-      <button id="choose" aria-haspopup="dialog">Choisir un temps</button>
+      <button id="choose" aria-haspopup="dialog">Conjugaison</button>
     </div>
     <button id="word-review" hidden></button>
-    <button id="btn-review" class="big alt">Réviser mes erreurs <span id="weak-n" class="pill">0</span></button>
+    <button id="btn-review" class="big alt">Erreurs <span id="weak-n" class="pill">0</span></button>
     <div class="goal">
-      <div class="goal-top"><span>Objectif du jour</span><b id="goal-txt"></b></div>
+      <div class="goal-top"><span>Aujourd’hui</span><b id="goal-txt"></b></div>
       <div class="bar"><i id="goal-bar"></i></div>
     </div>
     <p class="due" id="due-line"></p>
@@ -107,7 +105,6 @@
   <div class="ticket">
     <a class="home-link" href="#accueil">‹ Accueil</a>
     <h2>La plaza</h2>
-    <p>Touche un lieu ou fais tourner la place du doigt.</p>
     <div class="streets">
       <a href="#situations/cafe"><b>Au café</b> Commander à boire</a>
       <a href="#situations/gym"><b>Au gym</b> Parler de sport</a>
@@ -115,7 +112,7 @@
       <a href="#situations/bus"><b>Dans le bus</b> Trouver son chemin</a>
     </div>
     <button id="btn-cafe" aria-haspopup="dialog"><span><small>CARTAGENA · 5 PHRASES</small><strong>Commande guidée</strong></span><span id="cafe-status"></span></button>
-    <button id="stories" class="big alt" aria-haspopup="dialog">Dialogues de voyage</button>
+    <button id="stories" class="big alt" aria-haspopup="dialog">Dialogues</button>
   </div>
   <dialog id="journey"></dialog>
 </section>
@@ -217,7 +214,7 @@
     </div>
     <p id="outcome" hidden></p>
     <p id="done-goal" class="due"></p>
-    <button id="btn-again" class="big go">Encore une ronde</button>
+    <button id="btn-again" class="big go">Rejouer</button>
     <button id="btn-home" class="big alt">Accueil</button>
   </div>
 </section>
@@ -225,9 +222,8 @@
 <!-- ERRORS -->
 <section id="v-errors" class="view" hidden>
   <div class="wrap">
-    <h2>Mes erreurs</h2>
-    <p class="sub">Les combinaisons que tu as ratées. Elles reviennent plus souvent jusqu’à ce que tu les maîtrises.</p>
-    <button id="btn-review2" class="big go">Réviser ces verbes</button>
+    <div class="view-heading"><h2>Mes erreurs</h2></div>
+    <button id="btn-review2" class="big go">Réviser</button>
     <ul id="weak" class="weak"></ul>
   </div>
 </section>
@@ -235,29 +231,29 @@
 <!-- SETTINGS -->
 <section id="v-settings" class="view" hidden>
   <div class="wrap">
-    <h2>Réglages</h2>
-    <p class="sub">Ruleta · Carnet · 1.11.0</p>
+    <div class="view-heading"><h2>Réglages</h2></div>
+    <p class="sub">Ruleta · Carnet · 1.11.1</p>
     <div class="set">
-      <label>Tours par ronde</label><div class="seg" data-k="spins" data-v="5,10,15,20,30"></div>
-      <label>Objectif du jour (tours)</label><div class="seg" data-k="goal" data-v="10,20,30,50"></div>
-      <label>Façon de répondre</label><div class="seg" data-k="mode" data-v="voice,type" data-l="À voix haute,Au clavier"></div>
+      <label>Tours</label><div class="seg" data-k="spins" data-v="5,10,15,20,30"></div>
+      <label>Objectif quotidien</label><div class="seg" data-k="goal" data-v="10,20,30,50"></div>
+      <label>Réponse</label><div class="seg" data-k="mode" data-v="voice,type" data-l="Voix,Clavier"></div>
       <label>Micro automatique</label>
-      <p class="sub">Écoute après les questions compatibles. Ton navigateur peut envoyer ta voix à un service de transcription. Tu peux arrêter l’écoute à chaque tour.</p>
+      <p class="sub">Ton navigateur peut transmettre ta voix au service de transcription.</p>
       <div class="seg" data-k="autoMic" data-v="false,true" data-l="À la demande,Automatique"></div>
-      <label>Temps dans la roulette</label><div class="seg multi" data-k="tenses" data-v="pres,pret,irA,fut,cond" data-l="Présent,Passé,Ir a + inf.,Futur,Conditionnel"></div>
+      <label>Temps</label><div class="seg multi" data-k="tenses" data-v="pres,pret,irA,fut,cond" data-l="Présent,Passé,Ir a + inf.,Futur,Conditionnel"></div>
       <label>Verbes</label><div class="seg" data-k="pool" data-v="20,40,67" data-l="20 plus courants,40,Tous (67)"></div>
-      <label>Vitesse de la voix</label><div class="seg" data-k="rate" data-v="lent,normal,natif" data-l="Lent,Normal,Natif"></div>
-      <label>Lire la réponse automatiquement</label><div class="seg" data-k="autoplay" data-v="true,false" data-l="Oui,Non"></div>
-      <label>Musique du monde</label><div class="seg" data-k="worldMusic" data-v="false,true" data-l="Sans,Avec"></div>
-      <label>Accompagnement discret dans la roulette</label><div class="seg" data-k="sessionMusic" data-v="false,true" data-l="Sans,Avec"></div>
+      <label>Débit</label><div class="seg" data-k="rate" data-v="lent,normal,natif" data-l="Lent,Normal,Natif"></div>
+      <label>Lecture automatique</label><div class="seg" data-k="autoplay" data-v="true,false" data-l="Oui,Non"></div>
+      <label>Musique · Monde</label><div class="seg" data-k="worldMusic" data-v="false,true" data-l="Sans,Avec"></div>
+      <label>Musique · Roulette</label><div class="seg" data-k="sessionMusic" data-v="false,true" data-l="Sans,Avec"></div>
       <label>Volume musical</label><div class="seg" data-k="musicVolume" data-v="25,60,100" data-l="Doux,Moyen,Fort"></div>
-      <label>Sons du jeu</label><div class="seg" data-k="sound" data-v="true,false" data-l="Oui,Non"></div>
+      <label>Effets sonores</label><div class="seg" data-k="sound" data-v="true,false" data-l="Oui,Non"></div>
     </div>
     <p class="sub" id="voice-info"></p>
-    <button id="btn-test-voice" class="chip">Tester la voix</button>
+    <button id="btn-test-voice" class="chip">Écouter</button>
 
     <h3>Sauvegarde</h3>
-    <p class="sub">Ta progression reste sur ce téléphone. Exporte une copie de temps en temps (ou avant de changer d’appareil).</p>
+    <p class="sub">Sauvegarde locale. Exporte avant de changer d’appareil.</p>
     <div class="row">
       <button id="btn-export" class="chip">Exporter</button>
       <button id="btn-copy" class="chip">Copier</button>
@@ -270,7 +266,6 @@
 <nav class="tabs" id="tabs">
   <a href="#accueil" data-v="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg>Accueil</a>
   <a href="#carte" data-v="map"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 5 9 2 15 5 22 2V19L15 22 9 19 2 22ZM9 2V19M15 5V22"/></svg>Carte</a>
-  <a href="#recherche" data-v="search"><svg width="22" height="22" aria-hidden="true"><use href="assets/symbols.svg#magnifying-glass"/></svg>Chercher</a>
   <a href="#lexique" data-v="lexicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>Lexique</a>
   <a href="#erreurs" data-v="errors"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5V11H9 M3 11A9 9 0 1 1 5 18 M12 7V12L15 14"/></svg>Erreurs</a>
   <a href="#reglages" data-v="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6H8M12 6H21M3 18H12M16 18H21M8 3V9H12V3ZM12 15V21H16V15Z"/></svg>Réglages</a>

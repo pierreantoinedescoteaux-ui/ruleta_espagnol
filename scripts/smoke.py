@@ -115,6 +115,7 @@ def practice(page, url):
     page.wait_for_selector('.cafe-lesson form')
     page.click('.cafe-lesson header button')
     page.click('a[data-v=lexicon]')
+    page.click('.lex-toggle')
     page.fill('#lex-query','tomar')
     page.locator('.lex-results .verb-button[aria-label="Conjugaison de tomar"]').first.click()
     page.click('.verb-close')
@@ -238,6 +239,44 @@ def dialogue_lookup(page, url):
     assert '3/4' in page.inner_text('.dialogue h2')
 
 
+def compact_navigation(page, url):
+    page.set_viewport_size({'width':320, 'height':640})
+    page.goto(url)
+    page.wait_for_selector('#quick-place')
+    assert page.locator('#tabs a').count() == 5
+
+    def check_icon(selector):
+        icon = page.locator(selector)
+        box = icon.bounding_box()
+        assert box and box['width'] >= 44 and box['height'] >= 44, (selector, box, page.url)
+        assert box['x'] + box['width'] >= 288 and box['y'] < 80, (selector, box, page.url)
+        assert icon.get_attribute('aria-label')
+        assert page.evaluate('document.body.scrollWidth <= innerWidth')
+
+    for target in [None, '#place-open', '#places a[href="#situations/gym"]',
+                   '#tabs [data-v=map]', '#tabs [data-v=errors]', '#tabs [data-v=settings]']:
+        if target:
+            page.click(target)
+        page.wait_for_selector('#app-search')
+        check_icon('#app-search')
+        origin = page.url
+        page.click('#app-search')
+        page.wait_for_function("document.activeElement.id === 'global-query'")
+        page.click('#search-back')
+        page.wait_for_url(origin)
+    page.click('#tabs [data-v=lexicon]')
+    page.wait_for_selector('.lex-toggle')
+    check_icon('.lex-toggle')
+    assert page.is_hidden('#lex-query')
+    page.click('.lex-toggle')
+    page.fill('#lex-query','gym')
+    assert page.evaluate('document.body.scrollWidth <= innerWidth')
+    page.press('#lex-query','Escape')
+    assert page.is_hidden('#lex-query') and page.input_value('#lex-query') == ''
+    assert page.evaluate("document.activeElement.classList.contains('lex-toggle')")
+    assert page.get_attribute('.add-word','aria-label') == 'Ajouter un mot'
+
+
 def notebook(page, url):
     page.goto(url)
     page.click('.search-home')
@@ -287,7 +326,8 @@ def notebook(page, url):
     page.fill('[name=category]','Mes voyages')
     page.click('.notebook-save')
     assert 'mochila' in page.inner_text('.lex-target .note-credit')
-    page.click('a[data-v=search]')
+    page.click('.lex-toggle')
+    page.click('.lex-global')
     page.fill('#global-query','de una')
     page.locator('.find-result').first.click()
     assert page.inner_text('.lex-target summary b')=='¡De una!'
@@ -298,6 +338,7 @@ def notebook(page, url):
     assert page.inner_text('.lex-target .personal-note')=='• pie\n• pies'
     page.click('a[data-v=lexicon]')
     assert page.locator('.personal-tile').count()==2
+    page.click('.lex-toggle')
     page.fill('#lex-query','Cali')
     assert '¡De una!' in page.inner_text('.lex-results')
     page.fill('#lex-query','')
@@ -317,6 +358,7 @@ def category_search(page, url):
     assert page.locator('.find-result').count()==2
     assert not page.locator('.find-result[data-kind=card], .find-more').count()
     page.locator('.find-result[data-kind=collection]').click()
+    page.click('.lex-toggle')
     page.fill('#lex-query','espalda')
     assert 'la espalda' in page.inner_text('.lex-results')
     page.click('.lex-back')
@@ -332,6 +374,7 @@ def category_search(page, url):
     page.click('.recall header button')
     page.click('.lex-filter')
     assert page.locator('.lex-results details').count()==8
+    page.click('.lex-toggle')
     page.fill('#lex-query','verbes')
     assert page.locator('.lex-results details').count()==3
     page.click('.recall-launch')
@@ -408,6 +451,7 @@ def search_navigation(page,url):
     page.click('a[data-v=lexicon]')
     page.wait_for_selector('.lex-categories')
     assert page.locator('.lex-section').count()==6
+    page.click('.lex-toggle')
     page.fill('#lex-query','Jim')
     page.click('.lex-global')
     page.wait_for_selector('#global-query')
@@ -425,7 +469,7 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

@@ -123,7 +123,7 @@ export function renderContexts(root, requested, st, persist) {
   const overlays = {
     talk: () => openDialogue(slug, resume => {
       resumeDialogue=resume;
-      document.querySelector('#tabs [data-v=search]').click();
+      document.getElementById('app-search').click();
     }),
     sprint: () => openSprint(place.group)
   };
@@ -271,7 +271,7 @@ export function renderContexts(root, requested, st, persist) {
 
   function startPhrases() {
     work.innerHTML=`<div class="ctx-top"><select class="tense-pick" aria-label="Temps du verbe"></select>
-      <select class="level-pick" aria-label="Difficulté"><option>Verbe seul</option><option>Phrase entière</option></select></div>
+      <select class="level-pick" aria-label="Difficulté"><option>Verbe</option><option>Phrase</option></select></div>
       <div class="verb-line"><b lang="es">${place.verb}</b><span>${place.verbFr}</span></div>
       <div class="ctx-phrase"></div>`;
     const picker=get('.tense-pick');
@@ -299,7 +299,7 @@ export function renderContexts(root, requested, st, persist) {
         <input aria-label="Réponse en espagnol" id="variant" lang="es" autocomplete="off" autocorrect="off" autocapitalize="none" required spellcheck="false">
         <button type="submit" class="ctx-go">Vérifier</button>
         <div class="context-voice"></div>
-        <button type="button" class="ctx-link context-skip">Voir la réponse</button>
+        <button type="button" class="ctx-link context-skip">Réponse</button>
       </form><div class="context-result" role="status"></div>`;
     get('.context-fr').textContent=row.fr;
     get('.ctx-cue').textContent=row.cue;
@@ -317,7 +317,7 @@ export function renderContexts(root, requested, st, persist) {
       get('.ctx-cue').hidden=true;
       const ok=grade==='exact';
       feedback(ok);
-      add(result,'b',ok?'¡Muy bien! · Très bien !':grade==='accent'?'Attention à l’accent':text?'Compare ta réponse au modèle.':'Le modèle');
+      add(result,'b',ok?'¡Muy bien! · Très bien !':grade==='accent'?'Attention à l’accent':text?'Modèle':'Le modèle');
       add(result,'p',row.es,'answer-model').lang='es';
       if(!ok && text) add(result,'p','Ta réponse · '+text);
       if(!ok && support!=='known'){

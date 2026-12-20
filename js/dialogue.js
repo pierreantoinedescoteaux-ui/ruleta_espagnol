@@ -125,7 +125,12 @@ export async function openDialogue(place, lookup) {
   };
   const header = add(modal, 'header', '');
   const heading = add(header, 'strong', '');
-  if (lookup) add(header, 'button', 'Chercher', 'dialogue-find').onclick = search;
+  if (lookup) {
+    const find = add(header, 'button', '', 'dialogue-find');
+    find.setAttribute('aria-label','Chercher');
+    find.append(document.querySelector('#app-search svg').cloneNode(true));
+    find.onclick = search;
+  }
   const exit = add(header, 'button', '×');
   exit.setAttribute('aria-label', 'Quitter le dialogue');
   const close = () => modal.close();

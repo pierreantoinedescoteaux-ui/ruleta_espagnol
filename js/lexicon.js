@@ -71,7 +71,7 @@ function annotations(box, item) {
   const getNote = () => mine ? item.note : progress.notebook.notes[key] || '';
   const note = el('p',getNote(),'personal-note');
   note.hidden = !getNote();
-  const edit = el('button',mine ? 'Modifier la fiche' : getNote() ? 'Modifier ma note' : '+ Note personnelle','note-edit');
+  const edit = el('button',mine ? 'Modifier' : getNote() ? 'Modifier la note' : '＋ Note','note-edit');
   box.append(note,edit);
   edit.onclick = async () => {
     if (mine) return wordEditor(item);
@@ -87,7 +87,7 @@ function annotations(box, item) {
       if (error) return error;
       note.textContent = message;
       note.hidden = !message;
-      edit.textContent = message ? 'Modifier ma note' : '+ Note personnelle';
+      edit.textContent = message ? 'Modifier la note' : '＋ Note';
     }});
   };
   if (!mine) return;
@@ -236,7 +236,7 @@ export function renderLexicon(st, persist) {
   const mine = groups.find(group=>group.id===state.collection);
   const collection = mine || collections.find(group => group.id === state.collection) || facets.find(group => group.id === state.collection);
   const base = state.group === 'saved'
-    ? { title: 'Favoris', intro: 'Retrouve ici tes favoris de tous les thèmes.', items: favorites }
+    ? { title: 'Favoris', items: favorites }
     : collection || topics[state.group];
   // An existing category also includes its new cards, after the stable built-in indices.
   const added = base && !mine && state.group!=='saved' && !wordGroups.includes(base)
@@ -258,32 +258,66 @@ export function renderLexicon(st, persist) {
         <div class="lex-practice"></div>` :
         section ? `<h1>${section[0]}</h1>` :
         `<div class="lex-title"><h1>Lexique</h1>
-          <button id="lex-saved"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ffca36" stroke="#182e73"
+          <button id="lex-saved" aria-label="Favoris · ${favorites.length}" title="Favoris"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ffca36" stroke="#182e73"
             stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 6.5 7 1-5 5 1 7-6-3.4-6 3.4 1-7-5-5 7-1Z"/></svg>
-            Favoris <span>${favorites.length}</span></button></div>
+            <span>${favorites.length}</span></button></div>
         <button id="lex-review" hidden></button>`}
     </header>
-    <div class="lex-search" role="search">
+    <div class="lex-search" id="lex-search" role="search" hidden>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
       <input type="search" id="lex-query" aria-label="Rechercher en français, espagnol ou anglais"
         placeholder="${selected ? 'Dans ce thème…' : section ? 'Dans cette catégorie…' : 'Mot ou expression…'}" autocomplete="off" autocapitalize="off" spellcheck="false">
       <button type="button" hidden aria-label="Effacer la recherche">×</button>
+      <button type="button" class="lex-global" aria-label="Chercher dans toute l’application">Partout</button>
     </div>
     <h2 aria-live="polite"></h2>
     <div class="lex-results"></div>`;
   const input = root.querySelector('input');
   if (selected) {
     root.querySelector('header h1').textContent=selected.title;
-    root.querySelector('header p').textContent=selected.intro;
+    const intro=root.querySelector('header p');
+    if (collection || state.group==='saved') intro.remove();
+    else intro.textContent=selected.intro;
   }
-  const addWord = el('button','＋ Ajouter un mot','add-word');
+  const addWord = el('button','＋','add-word');
+  addWord.setAttribute('aria-label','Ajouter un mot');
+  addWord.title='Ajouter un mot';
   addWord.onclick = () => wordEditor(null,{
     category:selected && state.group!=='saved' ? selected.title : '',
     es:wordClass(clean(input.value)) ? '' : input.value.trim()
   });
-  if (back) root.querySelector('.lex-nav').append(addWord);
-  else root.querySelector('header').append(addWord);
+  const bar = root.querySelector('.lex-search');
+  const toggle = el('button','','lex-toggle');
+  toggle.append(document.querySelector('#app-search svg').cloneNode(true));
+  toggle.setAttribute('aria-controls','lex-search');
+  const tools = back ? root.querySelector('.lex-nav') : root.querySelector('.lex-title');
+  tools.append(addWord,toggle);
+  function setSearch(open) {
+    bar.hidden=!open;
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.title=open ? 'Fermer la recherche' : 'Chercher dans le lexique';
+    toggle.setAttribute('aria-label',toggle.title);
+  }
+  function hideSearch() {
+    input.value='';
+    setSearch(false);
+    update();
+    toggle.focus({preventScroll:true});
+  }
+  toggle.onclick=()=>{
+    if (!bar.hidden) return hideSearch();
+    setSearch(true);
+    input.focus();
+  };
+  input.onkeydown=e=>{
+    if (e.key==='Escape') {
+      e.preventDefault();
+      hideSearch();
+    }
+  };
+  setSearch(!!state.query);
+  root.querySelector('.lex-global').onclick=()=>document.getElementById('app-search').click();
   const clear = root.querySelector('.lex-search button');
   const heading = root.querySelector('h2');
   const results = root.querySelector('.lex-results');
@@ -296,18 +330,18 @@ export function renderLexicon(st, persist) {
     chip.onclick = () => {
       history.replaceState({...history.state,lexicon:{...state,pos:undefined,query:input.value,scroll:0}},'');
       renderLexicon();
-      root.querySelector('#lex-query').focus({preventScroll:true});
+      root.querySelector('.lex-toggle').focus({preventScroll:true});
     };
     root.querySelector('header h1').after(chip);
   }
   function practiceControls(group) {
     const controls = root.querySelector('.lex-practice');
-    controls.innerHTML = `<button class="lex-launch">Quiz à choix ${arrow}</button>`;
+    controls.innerHTML = `<button class="lex-launch">Quiz</button>`;
     const launch = controls.firstElementChild;
     if (group.items.length) {
       const recall = document.createElement('button');
       recall.className = 'recall-launch';
-      recall.textContent = 'De mémoire · dire ou écrire';
+      recall.textContent = 'De mémoire';
       recall.onclick = () => openRecall(progress,saveProgress,practiceWords(progress,group.items));
       launch.after(recall);
     }
@@ -411,18 +445,7 @@ export function renderLexicon(st, persist) {
       });
     });
     heading.textContent = hits ? `${hits} fiche${hits > 1 ? 's' : ''}` : 'Aucun résultat';
-    if (search && !pos) {
-      const global = document.createElement('button');
-      global.className='lex-global';
-      global.textContent='Chercher un thème dans Ruleta →';
-      global.onclick=()=>document.querySelector('#tabs a[data-v=search]').click();
-      results.prepend(global);
-    }
-    if (!hits) {
-      const note = document.createElement('p');
-      note.textContent = !favorites.length && state.group === 'saved' ? 'Ouvre une fiche et touche ☆ Ajouter aux favoris.' : selected ? 'Essaie un autre mot ou reviens à tous les thèmes.' : 'Essaie un mot plus court, en français, espagnol ou anglais.';
-      results.append(note);
-    }
+    if (!hits && state.group === 'saved' && !search) heading.textContent='Aucun favori';
   }
   input.value = state.query || '';
   input.oninput = () => {
