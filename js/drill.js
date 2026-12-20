@@ -38,18 +38,18 @@ export function practiceDeck(tense, irregular, target) {
   return {len:cards.length, requeue(){}, next:()=>cards.length ? take(cards) : null};
 }
 
-export function openDrill(st, start) {
+export function openDrill(st, start, preset) {
   const dialog=document.getElementById('drill');
   const weak=weakItems(st).find(item=>Object.hasOwn(focus,item.tense));
-  let tense=weak?.tense || 'pres';
-  let irregular=!!weak && focusPool(tense,true).some(v=>v.inf===weak.inf);
+  let tense=preset ? preset.tense || 'pres' : weak?.tense || 'pres';
+  let irregular=preset ? preset.irregular : !!weak && focusPool(tense,true).some(v=>v.inf===weak.inf);
   dialog.innerHTML = `<form method="dialog"><button aria-label="Fermer">×</button></form>
     <small>ROULETTE · 5 TOURS</small><h2>Choisir un temps</h2>
     <p class="advice"></p><div class="time-picks"></div>
     <div class="families"><button>Réguliers</button><button>Irréguliers</button></div>
     <article aria-live="polite"></article><button class="big go">Lancer la ronde</button>`;
   const get = sel=>dialog.querySelector(sel);
-  get('.advice').textContent=weak ? 'À revoir selon tes erreurs · '+focus[tense][0]+' avec '+weak.inf : 'Essaie un nouveau temps sans attendre de débloquer une étape.';
+  get('.advice').textContent=!preset && weak ? 'À revoir selon tes erreurs · '+focus[tense][0]+' avec '+weak.inf : 'Essaie un nouveau temps sans attendre de débloquer une étape.';
   for(const [key,[label]] of Object.entries(focus)) {
     const button=document.createElement('button');
     button.textContent=label;

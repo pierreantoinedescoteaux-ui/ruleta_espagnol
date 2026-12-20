@@ -1,0 +1,211 @@
+import { topics, uniqueCards, places } from './catalog.js';
+import { keyFor } from './stars.js';
+import { VERBS } from './verbs.js';
+
+// Keep grammar, meaning and situations independent. These sets use the exact
+// Spanish label (including article and accents), never the order of the cards.
+const words = list => list.split('|');
+const parts = new Map();
+function part(pos, list) {
+  for (const es of words(list)) parts.set(es, pos);
+}
+for (const { inf } of VERBS) parts.set(inf, 'Verbe');
+part('Verbe', 'entrenar|organizar|asistir a|atender');
+part('Verbe conjugué', 'haría|iríamos|podía|pude|deberías|deberíamos|viajo|estoy viajando|viajé|viajaba|voy a viajar|viajaré|viajaría');
+part('Pronom', 'qué|quién|cuál|yo|tú|usted|él|ella|nosotros|nosotras|ustedes|ellos|ellas|me|te|lo|la|nos|los|las|le|les|se');
+part('Adverbe', 'dónde|adónde|cuándo|cómo|cuánto|bien');
+part('Préposition', 'por|para|a|en|desde|hasta|con|sin');
+part('Conjonction', 'porque|aunque|pero|sino');
+part('Adjectif', 'posible|embarazada|largo|barato|cara|abiertos|cerradas|lleno|libre|grandes|cansada|ricos|fácil');
+
+function partOfSpeech(es) {
+  if (parts.has(es)) return parts.get(es);
+  if (/^(el|la|los|las|un|una) /.test(es)) return 'Nom';
+  if (es.endsWith('mente')) return 'Adverbe';
+  return 'Expression';
+}
+
+const meanings = new Map();
+function family(name, categories) {
+  for (const [category, list] of Object.entries(categories)) {
+    for (const es of words(list)) meanings.set(es, { family: name, category });
+  }
+}
+family('Conversation', {
+  'Questions': 'qué|quién|cuál|dónde|de dónde|adónde|cuándo|cómo|cuánto|por qué',
+  'S’exprimer': 'decir|escribir|hablar|llamar|preguntar|la información',
+  'Demandes polies': '¿podrías…?|¿podría usted…?|pedir',
+  'Rencontres': 'el parcero|¡Qué chévere!|¡De una!|¿Qué más?|ayudar|¿y tú?',
+  'Invitations': '¿Salimos a correr?|¿Te animas?|¿A qué hora nos vemos?|asistir a',
+});
+family('Grammaire', {
+  'Sujets': 'yo|tú|usted|él|ella|nosotros|nosotras|ustedes|ellos|ellas',
+  'Compléments': 'me|te|lo|la|nos|los|las|le|les|se',
+  'Relations': 'por|para|a|en|desde|hasta|con|sin',
+  'Liens logiques': 'porque|aunque|pero|sino',
+  'Temps du verbe': 'viajo|estoy viajando|viajé|viajaba|voy a viajar|viajaré|viajaría',
+  'Hypothèses et conseils': 'haría|iríamos|deberías|deberíamos|debí haber',
+  'Capacité et obligation': 'poder|deber|podía|pude',
+});
+family('Vie quotidienne', {
+  'Besoins et envies': 'me gustaría|preferir|querer|necesitar',
+  'État et identité': 'estar|ser|tener|vivir',
+  'Actions courantes': 'hacer|dar|usar|poner|dejar|abrir|buscar|encontrar|perder|llevar|traer',
+  'Travail et études': 'trabajar|estudiar|aprender|leer|la universidad|la carpeta|el éxito|la librería',
+  'Organisation': 'organizar|la organización|la organizadora|la repartición|empezar|esperar',
+  'Équipement': 'el cargador|la lavadora|la grabadora|la grabación',
+});
+family('Pensées et sensations', {
+  'Sentiments': 'sentir|el sentimiento',
+  'Perception': 'mirar|ver|oír|escuchar',
+  'Savoir et opinions': 'creer|conocer|entender|pensar|recordar|saber|el conocimiento|la libertad',
+});
+family('Descriptions', {
+  'Manière': 'lentamente|rápidamente|tranquilamente|fácilmente|amablemente|bien',
+  'Temps et fréquence': 'actualmente|últimamente|normalmente|tres veces por semana',
+  'Possibilité': 'posible|posiblemente|seguramente',
+  'Taille et difficulté': 'largo|grandes|fácil',
+  'Disponibilité': 'abiertos|cerradas|lleno|libre',
+});
+family('Voyage', {
+  'Déplacements': 'caminar|ir|llegar|manejar|pasar|salir|seguir|venir|viajar|visitar|volver|el viaje',
+  'Repères en ville': 'la cuadra|el estacionamiento|el guía|en la entrada del parque',
+  'Hébergement': 'la confirmación|el alojamiento|la reserva',
+  'Billets et tarifs': 'la taquilla|el pasaje|la tarifa',
+  'Trajet': 'el bus|la terminal de transporte|el paradero|el asiento|el equipaje|el transbordo|el trancón|el aterrizaje|la llegada|la salida',
+});
+family('Repas et boissons', {
+  'Boissons': 'un tinto|una aromática|el jugo|el agua|tomar',
+  'Ingrédients': 'la leche|el azúcar|el hielo|el ají',
+  'À table': 'la servilleta|el vaso|la taza|el comedor',
+  'Cuisine': 'cocinar|comer|almorzar|el almuerzo|la panadería|el pan|una arepa|ricos',
+  'Menu': 'la carta|el menú del día|la entrada|el plato fuerte|la guarnición|el postre',
+});
+family('Achats et services', {
+  'Paiement': 'la cuenta|la propina|la plata|la tarjeta|el efectivo|pagar',
+  'Prix et commerce': 'barato|cara|comprar|el comprador|la vendedora|el repartidor|atender',
+});
+family('Musique et danse', {
+  'Musique': 'la música|cantar|el ritmo|la canción|la orquesta',
+  'Danse': 'bailar|la pista de baile|la pareja de baile|el paso básico|la vuelta',
+  'Sorties': 'la fila|el cover',
+});
+family('Sport et santé', {
+  'Jambes et pieds': 'la rodilla|la pierna|el pie|el tobillo',
+  'Haut du corps': 'la espalda|el hombro|el brazo|la mano',
+  'État physique': 'embarazada|cansada',
+  'Repos': 'descansar|dormir|el descanso',
+  'Activités': 'jugar|nadar|entrenar|a paso suave',
+  'Entraînement': 'el gimnasio|la serie|la repetición|¿Entrenas aquí?|¿Qué entrenas hoy?|entreno piernas',
+  'Matériel': 'la máquina|las pesas|la caminadora|la mancuerna|la toalla',
+});
+family('Nature', {
+  'Randonnée': 'el sendero|la subida|la bajada|el mirador',
+  'Paysages': 'la montaña|el bosque|el río|la cascada|el valle',
+  'Oiseaux': 'el colibrí|el tucán|el loro|el cóndor',
+  'Mammifères': 'el mono|el perezoso|el jaguar',
+  'Insectes': 'la mariposa',
+});
+
+const sets = [
+  {
+    id: 'emotions', title: 'Goûts et émotions', tag: 'Émotions',
+    intro: 'Dis ce que tu ressens, ce que tu préfères et ce qui te ferait plaisir.',
+    aliases: ['sentiments', 'ressentir', 'feelings', 'emotions', 'sentimientos', 'emociones'],
+    words: 'sentir|el sentimiento|preferir|querer|me gustaría|¡Qué chévere!|cansada|¿Te animas?',
+  },
+  {
+    id: 'plein-air', title: 'En plein air', tag: 'Plein air',
+    intro: 'Prépare une randonnée, décris le paysage et propose une pause.',
+    aliases: ['randonnée', 'nature', 'outdoors', 'hiking', 'senderismo', 'al aire libre'],
+    words: 'caminar|el sendero|la subida|el mirador|el río|nadar|el bosque|el colibrí|el agua|descansar',
+  },
+  {
+    id: 'mouvement', title: 'Verbes de mouvement', tag: 'Mouvement',
+    intro: 'Choisis un verbe pour dire comment tu te déplaces, où tu vas et quand tu reviens.',
+    aliases: ['déplacement', 'mouvement', 'movement verbs', 'motion', 'verbos de movimiento'],
+    words: 'ir|venir|salir|llegar|volver|pasar|caminar|viajar|nadar|bailar',
+  },
+  {
+    id: 'course', title: 'Courir ensemble', tag: 'Course à pied',
+    intro: 'Invite quelqu’un à courir et précise le rendez-vous, l’allure et les sensations.',
+    aliases: ['course à pied', 'jogging', 'running', 'correr', 'salir a correr'],
+    words: '¿Salimos a correr?|¿Te animas?|¿A qué hora nos vemos?|en la entrada del parque|a paso suave|la pierna|la rodilla|el pie|cansada|descansar',
+  },
+];
+
+// One source card per choice. Spanish homonyms with different senses retain
+// separate save keys, so do not infer venue membership by Spanish text alone.
+const byKey = new Map();
+const byWord = new Map();
+for (const topic of topics) {
+  for (const item of topic.items) {
+    const key = keyFor(item);
+    const meaning = meanings.get(item.es) ?? { family: 'Vocabulaire', category: topic.title };
+    if (!byKey.has(key)) byKey.set(key, { pos: partOfSpeech(item.es), ...meaning, tags: new Set() });
+    byKey.get(key).tags.add(topic.title);
+  }
+}
+for (const item of uniqueCards) {
+  if (!byWord.has(item.es)) byWord.set(item.es, item);
+}
+for (const place of places) {
+  const tag = place.label === 'Au café' ? 'Café' : place.label;
+  for (const item of place.group.items) byKey.get(keyFor(item)).tags.add(tag);
+}
+
+function tagWords(tag, list) {
+  for (const es of words(list)) {
+    const item = byWord.get(es);
+    if (item) byKey.get(keyFor(item)).tags.add(tag);
+  }
+}
+tagWords('Gym', 'entrenar|la pierna|la espalda|el hombro|el brazo|descansar|el agua|cansada');
+tagWords('Café', 'tomar|pedir|pagar|atender|una aromática|la servilleta');
+tagWords('Transports', 'viajar|llegar|ir|manejar|la llegada|la salida|el aterrizaje|el viaje');
+tagWords('Danse', 'bailar|la música|cantar|escuchar|la pista de baile|el paso básico|la vuelta|el ritmo');
+tagWords('Course à pied', 'la caminadora|el tobillo|entrenar|rápidamente|lentamente');
+tagWords('Plein air', 'la montaña|el valle|la cascada|el tucán|el loro|el cóndor|el mono|el perezoso|el jaguar|la mariposa');
+
+export const collections = sets.map(({ tag, words: list, ...group }) => {
+  tagWords(tag, list);
+  return { ...group, items: words(list).map(es => byWord.get(es)).filter(Boolean) };
+});
+
+export function metadata(item) {
+  const data = byKey.get(keyFor(item));
+  if (!data) return { pos: partOfSpeech(item.es), family: 'Vocabulaire', category: 'Autres mots', tags: [] };
+  return { ...data, tags: [...data.tags] };
+}
+
+// Stable section keys are the first topic in each group. The lexicon and
+// global search share these labels, symbols and group boundaries.
+export const sections = new Map([
+  [0, ['Expressions', 'chats', 'expression|expressions|idiomes|idioms']],
+  [6, ['Temps et verbes', 'clock-countdown', 'verbes|temps|verbs|tenses|verbos']],
+  [8, ['Règles et astuces', 'lightbulb', 'règles|astuces|tips|trucs|hacks']],
+  [11, ['Pronoms et adjectifs', 'users', 'pronoms|adjectifs|pronouns|adjectives']],
+  [14, ['En situation', 'map-trifold', 'noms|nouns|noms en situation']],
+  [19, ['Corps et nature', 'mountains', 'corps et nature|body and nature']],
+]);
+
+// These lists are discoverable through search without putting dozens of
+// additional tiles on the main lexicon page.
+const lists = new Map();
+const topicNames = new Set(topics.map(topic=>topic.title));
+function collect(field, title, item) {
+  const id=field+'-'+title;
+  if (!lists.has(id)) lists.set(id,{id,title,items:[],field});
+  lists.get(id).items.push(item);
+}
+for (const item of uniqueCards) {
+  const {pos,family,category,tags}=metadata(item);
+  collect('type',pos,item);
+  collect('family',family,item);
+  collect('category',category,item);
+  for (const tag of tags) if(!topicNames.has(tag)) collect('tag',tag,item);
+}
+const labels = {type:'Classe de mots',family:'Famille',category:'Thème',tag:'Contexte'};
+export const facets = [...lists.values()].map(group=>({
+  ...group, intro:labels[group.field]+' · '+group.items.length+(group.items.length===1?' fiche':' fiches')
+}));

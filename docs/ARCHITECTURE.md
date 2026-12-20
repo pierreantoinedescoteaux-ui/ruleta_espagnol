@@ -32,3 +32,18 @@ js/chapters.js holds story prompts. js/trip.js builds fixed sessions using the s
 The course field on ruleta.v1 counts consecutive rounds passed, from 0 through 24. Legacy saves start at 0 without changing XP, item history or badges. course.js builds five-card sessions. map.js renders previews from the same units. store.advanceCourse checks the current index and score. Version 1.3 uses three rounds and a challenge per unit.
 
 mic.js uses browser SpeechRecognition on tap. The browser may process audio remotely. Ruleta stores neither transcripts nor audio. spoken.js compares words to the answer or guided example. A mismatch allows retry. Speech recognition itself is optional and may need a network connection.
+
+## Search and navigation
+
+The offline index in `js/search-index.js` builds from the catalog, course units, tense forms and metadata. The search controller in `js/search.js` opens the existing screens and dialogs. Query and scroll state live in browser history. A single active venue draft can be held in memory across a lookup. Reloading starts a fresh question.
+
+When extending Ruleta:
+
+1. Append topics and goals so saved IDs keep their meaning. Use the stable source card key from `js/stars.js`. Keep display order independent of storage order. Add new place slugs in `js/lesson.js`, then check `js/route-plan.js` and [lesson rules](LESSONS.md).
+2. Assign a grammatical type, semantic family and subcategory in `js/taxonomy.js`. Add relevant situation tags. For example, *la rodilla* is a noun under *Sport et santé → Jambes et pieds*, also tagged for running. Lists for these properties are generated from the same cards. Curate only a few mixed collections on the opening screen. The section map supplies the tile, title and search entry together.
+3. Catalog cards, groups, verb forms and course stops are indexed automatically. Add aliases for common ways a learner might ask. For a new mode or page, register a destination and connect its action to the existing controller. Add an icon and preserve access restrictions. Use the search controller’s Back behavior and test queries with accents, phonetic aliases and ambiguous forms. Search uses local matches and selected aliases. It does not translate arbitrary input.
+4. Run `node --test tests/*.test.mjs`, `python3 scripts/import-cafe.py --check` and `python3 scripts/smoke.py`. Check offline navigation, old saves, locked previews and microphone state after a lookup. Bump the cache version and include new modules and assets in `sw.js`.
+
+### Reusable icons
+
+The offline sprite uses a selected subset of [Phosphor Icons](https://github.com/phosphor-icons/core) 2.1.1 under the [MIT license](../vendor/phosphor.LICENSE). The generator maps the secondary fill to a CSS variable. To refresh it, run `npm pack @phosphor-icons/core@2.1.1 --ignore-scripts` in a temporary directory, then `python3 scripts/icons.py /path/to/phosphor-icons-core-2.1.1.tgz` from the repo. No runtime package or image generation is required.

@@ -30,3 +30,15 @@ for (let place = 0; place < 4; place++) {
   }
   assert.equal(variants.size, 3);
 }
+
+for (const choice of [0, 1]) {
+  const game = makeDialogue(3);
+  const first = game.reply(choice);
+  assert.match(first.es, /qué entrenas hoy/);
+  assert.match(game.question.es, first.answer[0].includes('piernas') ? /piernas/ : /aire libre/);
+  game.reply(0);
+  game.reply(0);
+  assert.match(game.question.es, /correr al parque\. ¿Te animas\?/);
+  assert.ok(game.question.answers.some(([answer]) => answer.includes('¿A qué hora nos vemos?')));
+  assert.ok(game.question.answers.some(([answer]) => answer.includes('el domingo')));
+}

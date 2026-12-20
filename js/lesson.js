@@ -1,4 +1,4 @@
-// One short application for each vocabulary set. Every answer is a word
+// One short application for each vocabulary set. Every answer is a word or phrase
 // from the same set. Keep the full French intention visible throughout.
 import { places } from './catalog.js';
 import { VERBS } from './verbs.js';
@@ -24,6 +24,8 @@ const tasks = [
   [
     ['Les poids sont libres ?', '¿Están libres ___?', 'las pesas'],
     ['Où ai-je laissé la serviette ?', '¿Dónde dejé ___?', 'la toalla'],
+    ['Je m’entraîne trois fois par semaine.', 'Entreno ___.', 'tres veces por semana'],
+    ['On se retrouve à l’entrée du parc.', 'Nos vemos ___.', 'en la entrada del parque'],
   ],
 ];
 // On replay, vary the target using a reviewed bilingual example. Only
@@ -35,7 +37,7 @@ export function application(place, round, attempt = 0) {
   const choices = [{fr, es, example:completed, cue:sentence}];
   for (const card of items) {
     if (card.es === es) continue;
-    const index = card.example.toLowerCase().indexOf(card.es);
+    const index = card.example.toLowerCase().indexOf(card.es.toLowerCase());
     if (index < 0) continue;
     const before = card.example.slice(0,index);
     const after = card.example.slice(index+card.es.length);
@@ -49,7 +51,7 @@ export function readPlace(settings, slug) {
   const index = Math.max(0, slugs.indexOf(slug));
   const place = places[index];
   const cursor = settings['round.' + slugs[index]];
-  const round = Number.isInteger(cursor) && place.rounds[cursor] ? cursor : 0;
+  const round = Number.isInteger(cursor) && place.rounds[cursor] ? cursor : (place.defaultRound ?? 0);
   return {place,index,slug:slugs[index],round};
 }
 

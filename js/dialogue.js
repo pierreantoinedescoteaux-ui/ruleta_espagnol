@@ -45,16 +45,16 @@ const scenes = [
   },
   {
     title: 'À la salle', name: 'Camila',
-    greet: ['¿Qué vas a hacer hoy?', 'Tu vas faire quoi aujourd’hui ?'],
+    greet: ['Hola, ¿qué entrenas hoy?', 'Salut, tu travailles quoi aujourd’hui ?'],
     paths: [
-      ['Voy a levantar pesas.', 'Je vais soulever des poids.', '¿Necesitas las mancuernas o la barra?', 'Tu as besoin des haltères ou de la barre ?',
-        ['Las mancuernas, gracias.', 'Les haltères, merci.'], ['La barra, por favor.', 'La barre, s’il te plaît.']],
-      ['Voy a hacer cardio.', 'Je vais faire du cardio.', '¿Prefieres la bicicleta o la caminadora?', 'Tu préfères le vélo ou le tapis de course ?',
-        ['La bicicleta.', 'Le vélo.'], ['La caminadora.', 'Le tapis de course.']],
+      ['Hoy entreno piernas.', 'Aujourd’hui, je travaille les jambes.', '¿Cuántas veces por semana entrenas piernas?', 'Combien de fois par semaine travailles-tu les jambes ?',
+        ['Una vez por semana.', 'Une fois par semaine.'], ['Dos veces por semana.', 'Deux fois par semaine.']],
+      ['Hoy voy a correr.', 'Aujourd’hui, je vais courir.', '¿Corres en la caminadora o al aire libre?', 'Tu cours sur le tapis ou en plein air ?',
+        ['En la caminadora.', 'Sur le tapis de course.'], ['Prefiero correr al aire libre.', 'Je préfère courir en plein air.']],
     ],
-    close: ['¿Volvemos a entrenar mañana o el sábado?', 'On revient s’entraîner demain ou samedi ?',
-      ['Mañana me queda bien.', 'Demain me convient.'], ['Mejor el sábado.', 'Samedi, de préférence.']],
-    tip: '« Me queda bien » peut indiquer qu’un horaire te convient. Pour une tenue, cette expression peut aussi signifier « ça me va bien ».',
+    close: ['El sábado voy a correr al parque. ¿Te animas?', 'Samedi, je vais courir au parc. Ça te dit ?',
+      ['¡De una! ¿A qué hora nos vemos?', 'Carrément ! On se retrouve à quelle heure ?'], ['El sábado no puedo. ¿Salimos a correr el domingo?', 'Samedi, je ne peux pas. On va courir dimanche ?']],
+    tip: '« ¿Te animas? » veut dire « Ça te dit ? ». En Colombie, « ¡De una! » est une façon familière d’accepter avec enthousiasme.',
   },
 ];
 

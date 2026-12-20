@@ -3,11 +3,12 @@ import { vocabGroups } from './vocab.js';
 import { groups } from './lexicon-data.js';
 import { wordGroups } from './word-building.js';
 import { grammarGroups } from './grammar-groups.js';
+import { natureGroups } from './nature.js';
 import { keyFor } from './stars.js';
 
 const gym = {
   title: 'À la salle de sport',
-  intro: 'Repère le matériel, demande si une machine est libre et compte tes répétitions.',
+  intro: 'Fais connaissance à la salle, parle de ta routine et propose une sortie pour courir ensemble.',
   items: [
     ['el gimnasio','la salle de sport','¿Dónde está el gimnasio?','Où est la salle de sport ?',
       'Pour localiser un lieu, demande « ¿Dónde está…? ».'],
@@ -29,6 +30,26 @@ const gym = {
       'Pour proposer une pause, demande « ¿Descansamos? ».'],
     ['la toalla','la serviette','Traje mi toalla.','J’ai apporté ma serviette.',
       '« Traje » est le passé de « traer » avec yo. Pour parler du présent, dis « traigo ».'],
+    ['¿Entrenas aquí?', 'Tu t’entraînes ici ?', 'Hola, ¿entrenas aquí?', 'Salut, tu t’entraînes ici ?',
+      'Avec « tú », le présent des verbes réguliers en -ar se termine par -as.'],
+    ['¿Qué entrenas hoy?', 'Tu travailles quoi aujourd’hui ?', 'Y tú, ¿qué entrenas hoy?', 'Et toi, tu travailles quoi aujourd’hui ?',
+      'À la salle, « qué » permet de demander quel groupe musculaire tu travailles.'],
+    ['entreno piernas', 'je travaille les jambes', 'Hoy entreno piernas.', 'Aujourd’hui, je travaille les jambes.',
+      'Essaie aussi « entreno brazos » pour parler des bras.'],
+    ['tres veces por semana', 'trois fois par semaine', 'Corro tres veces por semana.', 'Je cours trois fois par semaine.',
+      'Pour dire une seule fois, remplace « tres veces » par « una vez ».'],
+    ['¿y tú?', 'et toi ?', 'Yo corro por la mañana, ¿y tú?', 'Moi, je cours le matin, et toi ?',
+      '« ¿Y tú? » renvoie la question. Si tu vouvoies ton interlocuteur, dis « ¿Y usted? ».'],
+    ['¿Salimos a correr?', 'On va courir ?', 'Mañana, ¿salimos a correr?', 'Demain, on va courir ?',
+      'Pour proposer une activité, utilise « ¿Salimos a…? » avec un infinitif.'],
+    ['¿Te animas?', 'Ça te dit ?', 'Voy a correr al parque. ¿Te animas?', 'Je vais courir au parc. Ça te dit ?',
+      'Pour accepter, tu peux répondre « ¡De una! » (Carrément !), une expression familière en Colombie.'],
+    ['a paso suave', 'à une allure tranquille', 'Empezamos a paso suave.', 'On commence à une allure tranquille.',
+      'Pour proposer de ralentir en chemin, demande « ¿Vamos más despacio? ».'],
+    ['¿A qué hora nos vemos?', 'On se retrouve à quelle heure ?', 'Perfecto. ¿A qué hora nos vemos?', 'Parfait. On se retrouve à quelle heure ?',
+      'Propose « a la una » pour une heure, puis « a las dos » pour deux heures.'],
+    ['en la entrada del parque', 'à l’entrée du parc', 'Te espero en la entrada del parque.', 'Je t’attends à l’entrée du parc.',
+      '« Del » réunit « de » et « el ». Avec « la », garde les deux mots, comme dans « de la casa ».'],
   ].map(([es, fr, example, translation, tip]) => ({ es, fr, example, translation, tip })),
 };
 
@@ -80,16 +101,18 @@ export const places = [
   {
     label:'Gym', title:'À la salle de sport', verb: 'entrenar',
     note:'Pour partager une machine, demande « ¿Nos turnamos? » (On alterne ?).',
-    group: gym, verbFr: 's’entraîner',
+    group: gym, verbFr: 's’entraîner', defaultRound: 2,
     rounds: rounds(gym, [
       ['Repérer le matériel', 'el gimnasio', 'la máquina', 'la caminadora', 'las pesas', 'la mancuerna'],
       ['Organiser sa séance', 'entrenar', 'la serie', 'la repetición', 'el descanso', 'la toalla'],
+      ['Parler de sport', '¿Entrenas aquí?', '¿Qué entrenas hoy?', 'entreno piernas', 'tres veces por semana', '¿y tú?'],
+      ['Courir ensemble', '¿Salimos a correr?', '¿Te animas?', 'a paso suave', '¿A qué hora nos vemos?', 'en la entrada del parque'],
     ]),
   },
 ];
 
 // Keep existing topic positions stable for browser history.
-export const topics = [...groups, ...grammarGroups, ...wordGroups, ...vocabGroups, cafe, gym];
+export const topics = [...groups, ...grammarGroups, ...wordGroups, ...vocabGroups, cafe, gym, ...natureGroups];
 
 // A shared card can appear in several themes. Keep its original save key and metadata.
 const byKey = new Map();

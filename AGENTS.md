@@ -39,6 +39,8 @@ Prefer existing project code, suitable maintained libraries and reusable scripts
 4. Review the combined diff, reconcile conflicts against accepted decisions and verify the affected learner journey. Report what changed, what passed and what remains unverified.
 5. The lead updates `docs/project.md` with durable decisions, rationale, verification and next steps. Re-read it before editing to preserve concurrent updates. Distinguish proposals from approved choices.
 
+Keep [the roadmap](docs/ROADMAP.md) short and move new ideas to [the backlog](docs/BACKLOG.md). Before extending navigation or vocabulary, follow [the search checklist](docs/ARCHITECTURE.md#search-and-navigation). Confirm that the new content is findable and Back returns to the learner’s previous task.
+
 ## Specialists
 
 - `engineer` implements features and tests using repository conventions.

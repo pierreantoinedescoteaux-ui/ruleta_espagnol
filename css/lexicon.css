@@ -1,11 +1,11 @@
 /* Bilingual field guide */
 #v-lexicon {
-  --paper: #fff9e9;
-  --navy: #102f48;
-  --red: #b53528;
+  --paper: #fff9ea;
+  --navy: #182e73;
+  --red: #9c2857;
   --teal: #00695c;
-  --rule: #c9c6b6;
-  --quiet: #455b66;
+  --rule: #e4dccb;
+  --quiet: #4a5c7c;
   color-scheme: light;
   background: var(--paper);
   color: var(--navy);
@@ -17,32 +17,38 @@
 }
 #v-lexicon button { border: 0; padding: 0; background: none; min-height: 44px }
 #v-lexicon svg { flex: none }
-#v-lexicon header { padding-top: max(19px,env(safe-area-inset-top)) }
-.lex-edition, #v-lexicon h2 {
-  font: 800 12px/1.3 Nunito, system-ui, sans-serif;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--red);
+#v-lexicon header { padding-top: max(18px,env(safe-area-inset-top)) }
+#v-lexicon .lex-nav {
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 3;
 }
-.lex-edition {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-top: 4px solid var(--navy);
-  padding-top: 9px;
-}
+#v-lexicon .lex-nav + header { padding-top: 6px }
+.lex-nav ~ .lex-search { top: 44px }
+.lex-title { display: flex; align-items: center; justify-content: space-between; gap: 8px }
 #v-lexicon h1 {
-  margin: 12px 0 3px;
-  font: 800 clamp(36px,10vw,48px)/1 Georgia, "Times New Roman", serif;
-  letter-spacing: -.045em;
+  margin: 0;
+  font: 800 clamp(31px,8.5vw,40px)/1.05 "Baloo 2", Nunito, system-ui;
+  letter-spacing: -.03em;
   text-wrap: balance;
 }
-#v-lexicon .lex-edition + h1 {
-  font-size: clamp(58px,17vw,86px);
-  letter-spacing: -.055em;
-  font-style: italic;
-  margin: 8px 0 0;
+#v-lexicon .lex-title h1 { font-size: clamp(34px,10vw,46px) }
+#v-lexicon #lex-saved {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 15px;
+  color: var(--navy);
+  gap: 6px;
+  padding: 5px 13px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 24px;
+  box-shadow: 0 2px #e5dcc9;
 }
+#lex-saved span { color: var(--quiet); font-weight: 700 }
 #v-lexicon header p { margin: 10px 0 15px; line-height: 1.45 }
 #v-lexicon .lex-launch, #v-lexicon .lex-back, #v-lexicon .lex-example button {
   display: flex;
@@ -54,7 +60,7 @@
 #v-lexicon .lex-back svg { transform: rotate(180deg) }
 #v-lexicon .lex-launch {
   min-height: 48px;
-  background: #ffcd23;
+  background: #ffcb42;
   color: var(--navy);
   border-radius: 12px;
   box-shadow: 0 3px #cb8d13;
@@ -81,9 +87,9 @@
   font-weight: 700;
 }
 #lex-query {
-  background: #fffef9;
-  border: 1.5px solid var(--navy);
-  border-radius: 11px;
+  background: white;
+  border: 2px solid #d8dfec;
+  border-radius: 16px;
   font: inherit;
   font-size: 17px;
   color: var(--navy);
@@ -96,38 +102,78 @@
 #lex-query::placeholder { color: var(--quiet); opacity: 1 }
 #v-lexicon h2 {
   color: var(--quiet);
-  border-bottom: 2px solid var(--navy);
-  padding: 4px 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
   margin: 0;
 }
-#v-lexicon .lex-topic {
+.lex-categories {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px 12px;
+  padding-top: 4px;
+}
+#v-lexicon .lex-section {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: clamp(106px, 14.5svh, 143px);
+  gap: 4px;
+  background: var(--tile);
+  box-shadow: 0 4px var(--shade);
+  border-radius: 22px;
+  padding: 12px 6px;
+  font: 800 clamp(17px, 4.65vw, 21px)/1.05 "Baloo 2", Nunito, system-ui;
+  text-wrap: balance;
+}
+.lex-section b { font-weight: 800; display: grid; align-items: center; min-height: 2.1em }
+.lex-section svg {
+  height: clamp(42px, 6.4svh, 56px);
+  width: auto;
+  filter: drop-shadow(0 2px 0 #ffffffc9);
+}
+.lex-section[data-section="0"] { --tile: #bbf2e3; --shade: #73c9b6; --symbol-fill: #31c8b1 }
+.lex-section[data-section="6"] { --tile: #cee7ff; --shade: #8bb9eb; --symbol-fill: #72b8ff }
+.lex-section[data-section="8"] { --tile: #ffedac; --shade: #f7ca62; --symbol-fill: #ffbd19 }
+.lex-section[data-section="11"] { --tile: #ffd2e2; --shade: #eb94b6; --symbol-fill: #fc779f }
+.lex-section[data-section="14"] { --tile: #e3d8ff; --shade: #b6a0ef; --symbol-fill: #b998fc }
+.lex-section[data-section="19"] { --tile: #dcf1b5; --shade: #a4d270; --symbol-fill: #88cf55 }
+#v-lexicon .lex-section:active { transform: translateY(3px); box-shadow: 0 1px var(--shade) }
+.lex-explore { grid-column: 1/-1; margin-top: 10px }
+#v-lexicon .lex-explore h3 { margin: 0 0 8px; font-size: 22px; line-height: 1.2 }
+.lex-explore div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px }
+#v-lexicon .lex-explore button {
+  background: white;
+  border: 1px solid var(--rule);
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 8px;
+  padding: 9px;
+  border-radius: 14px;
+  font: 800 14px/1.2 Nunito, system-ui;
+}
+.lex-explore [data-collection="emotions"] { --symbol-fill: #f66d9a }
+.lex-explore [data-collection="plein-air"] { --symbol-fill: #88cf55 }
+.lex-explore [data-collection="mouvement"] { --symbol-fill: #b998fc }
+.lex-explore [data-collection="course"] { --symbol-fill: #72b8ff }
+#v-lexicon .lex-topic {
+  display: flex;
+  justify-content: space-between;
   text-align: left;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
-  padding: 11px 0;
+  padding: 17px 2px;
   border-bottom: 1px solid var(--rule);
 }
-.lex-num { font: italic bold 22px Georgia, serif; color: var(--red) }
-.lex-topic b {
-  display: block;
-  letter-spacing: -.02em;
-  font: 700 21px/1.15 Georgia, "Times New Roman", serif;
-}
-.lex-topic [lang=es] {
-  display: block;
-  margin-top: 5px;
-  font-size: 14px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: var(--quiet);
-}
+.lex-topic b { font: 900 18px/1.2 Nunito, system-ui }
+.lex-topic svg { color: var(--teal) }
 #v-lexicon .lex-topic:active, #v-lexicon summary:active { background: #ffdc6644 }
 .lex-results details { border-bottom: 1px solid var(--rule) }
-.lex-results summary, .lex-results button { scroll-margin-block: 84px }
+.lex-results details, .lex-results summary, .lex-results button { scroll-margin-block: 128px 84px }
 .lex-results summary {
   display: flex;
   justify-content: space-between;
@@ -146,7 +192,7 @@
 .lex-example {
   padding: 13px 15px 6px;
   background: #f4eedc;
-  border-left: 4px solid #ffcd23;
+  border-left: 4px solid #ffcb42;
   margin-bottom: 14px;
 }
 .lex-example p { margin: 0 0 5px; line-height: 1.4 }
@@ -156,10 +202,9 @@
 #v-lexicon details + .lex-topic { border-top: 2px solid var(--navy); margin-top: 19px }
 @media(max-width: 360px) {
   #v-lexicon .lex-topic { gap: 10px }
-  .lex-topic b { font-size: 19px }
-  .lex-edition { font-size: 11px; letter-spacing: .08em }
+  .lex-topic b { font-size: 17px }
+  #v-lexicon #lex-saved { padding-inline: 9px; font-size: 14px }
 }
-#v-lexicon .lex-results h3{font:800 13px/1.3 system-ui;text-transform:uppercase;letter-spacing:.09em;margin:22px 0 4px;color:#a53225}
 #v-lexicon .known b::before{content:'✓ ';color:#007551}
 #v-lexicon .lex-example button[aria-pressed=true]{background:#005340;color:white}
 
@@ -171,13 +216,15 @@
 #btn-cafe small {font-size:11px; letter-spacing:.12em; color:#ffdc55; font-weight:800}
 #btn-cafe strong {display:block; font-size:19px}
 #cafe-status {font-weight:800; flex:none}
-#v-lexicon .save-word, .save-word, #v-lexicon .lex-tool, #lex-direction {
+#v-lexicon .save-word, .save-word, #lex-direction {
   display:block; min-height:44px; padding:9px 13px; margin:8px 0;
   border-radius:13px; border:1px solid #baab8a; background:#fff; color:#123977;
   font:800 15px/1.4 Nunito,system-ui,sans-serif;
 }
-#v-lexicon .save-word[aria-pressed=true], .save-word[aria-pressed=true], #v-lexicon .lex-tool[aria-pressed=true] {background:#ffdb54; color:#132947}
-#v-lexicon .lex-tool, #lex-direction {width:100%}
+#v-lexicon .save-word[aria-pressed=true], .save-word[aria-pressed=true] {background:#ffdb54; color:#132947}
+#lex-direction {width:100%}
 #v-lexicon .lex-sheet {background:white; padding:12px; border-radius:14px; margin:12px 0}
 .lex-sheet summary {cursor:pointer; font-weight:800; min-height:44px; padding:10px}
 .lex-sheet table {width:100%; text-align:left}
+
+#v-lexicon .lex-global {width:100%; min-height:44px; padding:8px 10px; border:0; border-radius:14px; background:#d9ecff; color:#173478; font-weight:800}

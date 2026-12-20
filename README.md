@@ -1,5 +1,7 @@
 # Ruleta · Spanish conjugation roulette
 
+**v1.10 candidate** · `feature/boussole` adds global search, two independent learning paths, illustrated vocabulary categories and social gym practice. [Current roadmap](docs/ROADMAP.md) · [Prioritized backlog](docs/BACKLOG.md) · [Adding searchable content](docs/ARCHITECTURE.md#search-and-navigation)
+
 **v1.9 candidate** · `feature/pratique` starts practice from Accueil, unlocked map stops or any plaza location. The book opens the reference. Swipe the verb table to change tense. See [lesson design and source notes](docs/LESSONS.md).
 
 **v1.8 candidate** · `feature/repaso` adds spoken or typed vocabulary recall. Open **Lexique → Mes mots → De mémoire** with even one saved word. See [the review schedule and migration notes](docs/project.md).

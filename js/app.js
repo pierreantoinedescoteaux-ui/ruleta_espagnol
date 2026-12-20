@@ -1,3 +1,5 @@
+import { setupSearch } from './search.js';
+import { goals } from './route-plan.js';
 import { verbButton } from './verb-sheet.js';
 import { readPlace, guidance } from './lesson.js';
 import { openDrill, practiceDeck, focus } from './drill.js';
@@ -63,7 +65,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   const PRON = /^(yo|tu|tú|el|él|ella|usted|nosotros|nosotras|ellos|ellas|ustedes)\s+/i;
 
   // ---------- routing ----------
-  const VIEWS = { plaza: 'town', lexique: 'lexicon', carte: 'map', accueil: 'home', jouer: 'play', fin: 'done', erreurs: 'errors', reglages: 'settings' };
+  const VIEWS = { recherche:'search', plaza: 'town', lexique: 'lexicon', carte: 'map', accueil: 'home', jouer: 'play', fin: 'done', erreurs: 'errors', reglages: 'settings' };
   const music = $('plaza-music');
   const world = $('world');
   let sceneView;
@@ -83,6 +85,36 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   document.addEventListener('visibilitychange', worldSound);
   new MutationObserver(worldSound).observe(document.body, {attributes:true,subtree:true,attributeFilter:['open']});
   $('choose').onclick = () => openDrill(st, plan => startGame(false,null,null,plan));
+  const updateSearch = setupSearch({
+    st,route,startCourse,startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
+  });
+
+  // Suspend a venue while looking something up, including its draft and quiz.
+  // Keep at most one suspended lesson and never resume recording automatically.
+  let activeVenue, suspended;
+  function switchVenue(v) {
+    const container = $('v-contexts');
+    if (activeVenue) {
+      activeVenue.leave();
+      if (v==='search' && history.state?.originId && activeVenue.origin===history.state.originId) {
+        suspended={...activeVenue,id:history.state.originId,nodes:[...container.childNodes]};
+        container.replaceChildren();
+      }
+      activeVenue=null;
+    }
+    if (v!=='contexts') return;
+    if (suspended && suspended.id===history.state?.draft) {
+      activeVenue=suspended;
+      suspended=null;
+      container.dataset.place=activeVenue.slug;
+      container.replaceChildren(...activeVenue.nodes);
+      activeVenue.resume();
+    } else {
+      activeVenue=renderContexts(container,location.hash.split('/')[1],st,persist);
+      activeVenue.origin=Date.now();
+      history.replaceState({...history.state,venueId:activeVenue.origin},'');
+    }
+  }
   function show(v) {
     sceneView = v;
     if (v !== 'play') stopSessionMusic();
@@ -94,7 +126,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     document.body.classList.toggle('playing', v === 'play' || v === 'done');
     if (v === 'home') { renderHome(); refreshReview(); }
     if (v === 'town') { cafeStatus(); $('st-xp').textContent = st.xp; }
-    if (v === 'contexts') renderContexts($('v-contexts'), location.hash.split('/')[1],st,persist);
+    switchVenue(v);
     if (v === 'errors') renderErrors();
     if (v === 'settings') renderSettings();
     window.scrollTo(0, 0);
@@ -102,6 +134,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     else if (!busy && !$('ask').hidden && game.mode === 'voice') mic.ready(true);
     if (v === 'lexicon') renderLexicon(st, persist);
     if (v === 'map') renderMap(st, startCourse);
+    updateSearch(v);
   }
   function route() {
     stopVoice();
@@ -124,7 +157,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const i = Math.floor(n / 4), j = n % 4;
     const unit = units[i];
     document.body.dataset.stop = currentStop();
-    $('stage').textContent = `${cities[i]} · ${st.course} / ${units.length * 4}`;
+    $('stage').textContent = 'Grammaire · '+cities[i];
     $('stop').textContent = unit.title;
     $('distance').textContent = st.course === units.length * 4 ? '¡Bravo ! Parcours terminé' :
       j === 3 ? 'Défi final · 4 bonnes réponses sur 5' : `Leçon ${j+1} sur 3 · ${unit.rounds[j].title}`;
@@ -133,7 +166,19 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     $('course-book').onclick = () => openGate(st,startCourse,i,j);
     const {place,slug,round} = readPlace(st.settings,st.settings.lastPlace);
     $('quick-place').href = '#situations/'+slug;
-    $('quick-place').textContent = 'Pratiquer · '+place.rounds[round].title+' →';
+    const order=goals(place);
+    const rank=order.indexOf(round);
+    $('place-title').textContent = place.rounds[round].title;
+    document.querySelector('#place-open img').hidden=slug!=='cafe';
+    document.querySelector('#place-open svg').toggleAttribute('hidden',slug==='cafe');
+    $('place-icon').setAttribute('href','assets/symbols.svg#'+({gym:'barbell',salsa:'music-notes',bus:'bus'}[slug] || 'coffee'));
+    $('place-distance').textContent = place.label+' · Objectif '+(rank+1)+' sur '+order.length;
+    $('quick-place').textContent = 'Pratiquer →';
+    $('place-track').replaceChildren(...order.map((_,k)=>{
+      const mark=document.createElement('i');
+      mark.classList.toggle('reached',k<=rank);
+      return mark;
+    }));
     $('btn-play').textContent = `Roulette · ${st.settings.spins} tours`;
     $('track').replaceChildren();
     for (let k = 0; k < 4; k++) {
@@ -196,7 +241,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     finished = false;
     const session = drill ? practiceDeck(drill.tense, drill.irregular, drill.target) : course ? courseSession(course.i, course.j) : trip ? tripSession(chapters[trip.i], trip.j) : store.makeSession(st, { review });
     const len = course || trip || drill ? session.len : review ? Math.min(st.settings.spins, store.weakItems(st).length) : st.settings.spins;
-    game = { session, len, trip, course, drill, mode: st.settings.mode, n: 0, combo: 0, best: 0, xp: 0, res: [] };
+    game = { fromSearch:sceneView==='search', session, len, trip, course, drill, mode: st.settings.mode, n: 0, combo: 0, best: 0, xp: 0, res: [] };
     document.body.dataset.stop = trip?.i ?? currentStop();
     $('mission').hidden = !trip && !course && !drill;
     if (drill) {
@@ -637,7 +682,12 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   $('btn-play').onclick = () => startGame(false);
   $('btn-review').onclick = () => startGame(true);
   $('btn-review2').onclick = () => startGame(true);
-  $('btn-quit').onclick = () => { location.hash = game?.course ? '#carte' : '#accueil'; game = null; window.speechSynthesis?.cancel?.(); };
+  $('btn-quit').onclick = () => {
+    if (game?.fromSearch) history.back();
+    else location.hash = game?.course ? '#carte' : '#accueil';
+    game=null;
+    window.speechSynthesis?.cancel?.();
+  };
   $('btn-guide').onclick = () => {
     st.settings.guided = st.settings.guided === false;
     renderGuide();

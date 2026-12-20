@@ -64,6 +64,11 @@ def adventure(page, url):
     page.fill('#variant','test')
     page.click('.context-form button')
     page.wait_for_selector('.context-result')
+    page.click('a[data-v=search]')
+    page.fill('#global-query','body parts')
+    page.locator('.find-result').first.click()
+    page.wait_for_selector('.lex-results details')
+    assert page.locator('.lex-results details').count()==8
 
 
 def practice(page, url):
@@ -157,8 +162,9 @@ def recall(page, url):
     page.select_option('.tense-pick','fut')
     assert page.inner_text('.context-fr').startswith(('Je m’entraînerai ', 'Tu t’entraîneras ', 'Nous nous entraînerons '))
     page.click('.find-words')
-    page.locator('.book-word summary').first.click()
-    page.locator('.book-word .save-word').first.click()
+    gym = page.locator('.book-word').filter(has_text='el gimnasio').filter(has=page.get_by_text('el gimnasio',exact=True))
+    gym.locator('summary').click()
+    gym.locator('.save-word').click()
     page.reload()
     page.click('a[data-v=lexicon]')
     page.click('#lex-saved')
@@ -190,11 +196,73 @@ def recall(page, url):
     assert page.evaluate('Object.values(JSON.parse(localStorage.getItem("ruleta.v1")).wordReview)[0].level') == 1
 
 
+def search_navigation(page,url):
+    page.goto(url)
+    page.click('.search-home')
+    def first(query):
+        page.fill('#global-query',query)
+        page.locator('.find-result').first.click()
+    first('jim')
+    assert page.input_value('.set-pick')=='2'
+    page.click('[data-mode=phrases]')
+    page.fill('#variant','entren')
+    page.click('a[data-v=search]')
+    first('yo hago')
+    assert page.inner_text('.verb-sheet tr[aria-current] td') == 'hago'
+    page.go_back()
+    page.wait_for_selector('.verb-sheet',state='hidden')
+    page.click('#search-back')
+    assert page.input_value('#variant')=='entren'
+    page.click('a[aria-label="Retour aux résultats"]')
+    assert page.input_value('#global-query') == 'jim'
+    first('irregular verbs')
+    assert page.get_attribute('#drill .families button:last-child','aria-pressed')=='true'
+    page.click('#drill form button')
+    page.wait_for_function('history.state.layer===undefined')
+    first('dialogue gym')
+    assert 'Camila' in page.inner_text('.dialogue h2')
+    page.click('.dialogue header button')
+    page.click('a[aria-label="Retour aux résultats"]')
+    page.wait_for_selector('#global-query')
+    first('expression')
+    assert page.locator('.lex-topic').count()==6
+    page.click('.lex-back')
+    page.wait_for_selector('#global-query')
+    first('body parts')
+    assert page.locator('.lex-results details').count()==8
+    page.click('.lex-back')
+    page.wait_for_selector('#global-query')
+    first('el jaguar')
+    assert 'jaguar' in page.inner_text('.lex-results details[open]')
+    page.click('.lex-back')
+    page.wait_for_selector('#global-query')
+    first('birds')
+    assert page.locator('.lex-results details').count()==4
+    page.click('.lex-back')
+    page.wait_for_selector('#global-query')
+    first('running')
+    assert page.input_value('.set-pick')=='3'
+    page.click('a[data-v=lexicon]')
+    page.wait_for_selector('.lex-categories')
+    assert page.locator('.lex-section').count()==6
+    page.fill('#lex-query','Jim')
+    page.click('.lex-global')
+    page.wait_for_selector('#global-query')
+    assert page.input_value('#global-query')=='Jim'
+    page.click('#search-back')
+    page.wait_for_selector('#lex-query')
+    assert page.input_value('#lex-query')=='Jim'
+    page.fill('#lex-query','')
+    page.click('[data-collection=course]')
+    page.click('.lex-launch')
+    page.wait_for_selector('.lex-quiz[open]')
+
+
 def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [practice, adventure, sprint, recall]:
+        for check in [search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

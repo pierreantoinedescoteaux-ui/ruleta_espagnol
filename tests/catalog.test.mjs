@@ -1,3 +1,6 @@
+import { application, readPlace } from '../js/lesson.js';
+import { natureGroups } from '../js/nature.js';
+import { directions } from '../js/directions.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { topics, places, uniqueCards } from '../js/catalog.js';
@@ -56,7 +59,7 @@ test('café and vocabulary stars share canonical IDs before and after import', (
 });
 
 test('venue mini-lessons cover each original group with minimal repetition', () => {
-  assert.deepEqual(places.map(place => place.rounds.length), [4, 3, 2, 2]);
+  assert.deepEqual(places.map(place => place.rounds.length), [4, 3, 2, 4]);
   for (const { group, verbFr, rounds } of places) {
     assert.ok(verbFr.trim());
     assert.equal(rounds.length, Math.ceil(group.items.length / 5));
@@ -71,6 +74,35 @@ test('venue mini-lessons cover each original group with minimal repetition', () 
     for (const item of group.items) {
       const count = cards.filter(card => card === item).length;
       assert.ok(count === 1 || count === 2, item.es);
+    }
+  }
+});
+
+test('new gym visits open social practice, saved equipment and social rounds still resume', () => {
+  assert.equal(readPlace({}, 'gym').round, 2);
+  assert.equal(readPlace({'round.gym': 99}, 'gym').round, 2);
+  for (const cursor of [0,1,2,3]) {
+    assert.equal(readPlace({'round.gym': cursor}, 'gym').round, cursor);
+  }
+  assert.deepEqual(places[3].rounds.map(r => r.title), [
+    'Repérer le matériel', 'Organiser sa séance', 'Parler de sport', 'Courir ensemble',
+  ]);
+  for (const index of [2,3]) {
+    const targets = Array.from({length:5}, (_, n) => application(3, index, n).es);
+    assert.deepEqual(new Set(targets), new Set(places[3].rounds[index].items.map(c => c.es)));
+  }
+});
+
+test('new nature topics support all six quiz directions and bilingual examples', () => {
+  assert.deepEqual(topics.slice(19), natureGroups);
+  assert.equal(natureGroups.length, 3);
+  for (const group of natureGroups) {
+    assert.equal(group.items.length, 8);
+    assert.equal(directions(group.items).length, 6);
+    for (const item of group.items) {
+      assert.ok(item.example && item.translation && item.tip);
+      assert.doesNotMatch(item.example, /\s[?!]/);
+      assert.ok(uniqueCards.includes(item));
     }
   }
 });

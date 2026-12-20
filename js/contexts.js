@@ -1,3 +1,4 @@
+import { goals, nextGoal } from './route-plan.js';
 import { voiceInput, voiceChoices, stopVoice, pauseVoice } from './voice-input.js';
 import { phrases, checkPhrase } from './situations.js';
 import { openDialogue } from './dialogue.js';
@@ -82,7 +83,8 @@ function book(place,st,setIndex) {
 
 export function renderContexts(root, requested, st, persist) {
   const {place,index,slug,round}=readPlace(st.settings,requested);
-  let set=round, mode='words', time='pres', full=false, last, deck=[];
+  const preset=history.state?.round;
+  let set=Number.isInteger(preset) && place.rounds[preset] ? preset : round, mode='words', time='pres', full=false, last, deck=[];
   let quiz, turn, bindVoice;
   const attempts=place.rounds.map(()=>0);
   root.dataset.place=slug;
@@ -99,6 +101,11 @@ export function renderContexts(root, requested, st, persist) {
   </div>`;
   const get=q=>root.querySelector(q);
   const work=get('.work');
+  if(history.state?.fromSearch) {
+    const back=get('header a');
+    back.setAttribute('aria-label','Retour aux résultats');
+    back.onclick=e=>{e.preventDefault();history.back()};
+  }
   function remember(next) {
     st.settings.lastPlace=slug;
     st.settings['round.'+slug]=next;
@@ -146,7 +153,7 @@ export function renderContexts(root, requested, st, persist) {
     if (!root.hidden && bindVoice && !document.querySelector('dialog[open]')) bindVoice(false);
   };
   document.addEventListener('close',restore,true);
-  window.addEventListener('hashchange',()=>document.removeEventListener('close',restore,true),{once:true});
+
 
   function startWords(next) {
     clear();
@@ -170,7 +177,7 @@ export function renderContexts(root, requested, st, persist) {
         <h2 tabindex="-1"></h2></div>
       <div class="ctx-choices"></div><div class="ctx-response" role="status"></div>`;
     const picker=get('.set-pick');
-    place.rounds.forEach((r,i)=>picker.add(new Option(r.title,i)));
+    goals(place).forEach(i=>picker.add(new Option(place.rounds[i].title,i)));
     picker.value=set;
     picker.onchange=()=>startWords(+picker.value);
     for(let i=1;i<=6;i++) add(get('.ctx-track'),'i','',i===number?'now':i<number?'past':'');
@@ -213,12 +220,26 @@ export function renderContexts(root, requested, st, persist) {
           else reportChoice(place.rounds[set].items.find(card=>card.es===item.es),false);
           const score=quiz.summary().score;
           add(response,'p',score+' / 5 au premier essai · '+(right?'Phrase réussie':'Phrase à revoir'),'ctx-score');
-          const next=(set+1)%place.rounds.length;
+          const next=nextGoal(slug,set);
           const repeat=!right || score<4;
-          remember(repeat?set:next);
-          const go=add(response,'button',repeat?'Rejouer cette série':'Suite · '+place.rounds[next].title+' →','ctx-go');
-          go.onclick=()=>startWords(repeat?set:next);
-          add(response,'button',repeat?'Suite · '+place.rounds[next].title:'Rejouer cette série','ctx-link').onclick=()=>startWords(repeat?next:set);
+          const changePlace=next.slug!==slug;
+          const label='Suite · '+(changePlace ? next.place.label : next.title);
+          if (repeat) remember(set);
+          else if (!changePlace) remember(next.round);
+          else {
+            // Keep the next venue's own cursor, including a goal chosen by search.
+            st.settings['round.'+slug]=goals(place)[0];
+            st.settings.lastPlace=next.slug;
+            persist();
+          }
+          const advance=()=>{
+            if (!changePlace) return startWords(next.round);
+            location.hash='#situations/'+next.slug;
+          };
+          const replay=()=>startWords(set);
+          const go=add(response,'button',repeat?'Rejouer cette série':label+' →','ctx-go');
+          go.onclick=repeat?replay:advance;
+          add(response,'button',repeat?label:'Rejouer cette série','ctx-link').onclick=repeat?advance:replay;
           go.focus({preventScroll:true});
         }
         response.scrollIntoView({block:'nearest'});
@@ -312,5 +333,15 @@ export function renderContexts(root, requested, st, persist) {
     bindVoice=(auto=true)=>voiceInput(get('.context-voice'),text=>verify(text,true),'es',auto);
     bindVoice();
   }
-  selectMode('words');
+  const initial=history.state?.mode;
+  selectMode(initial==='phrases' ? 'phrases' : 'words');
+  if (initial==='talk' || initial==='sprint') selectMode(initial);
+  return {
+    slug,
+    leave(){document.removeEventListener('close',restore,true)},
+    resume(){
+      document.addEventListener('close',restore,true);
+      bindVoice?.(false);
+    }
+  };
 }

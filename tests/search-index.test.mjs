@@ -1,0 +1,94 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { destinations, search } from '../js/search-index.js';
+import { places, topics, uniqueCards } from '../js/catalog.js';
+import { collections } from '../js/taxonomy.js';
+import { units } from '../js/course.js';
+import { VERBS } from '../js/verbs.js';
+
+test('common requests lead with the matching destination', () => {
+  for (const [q,kind,field,value] of [
+    ['expression','section','section',0], ['expressions','section','section',0],
+    ['Jim','venue','slug','gym'], ['GYM','venue','slug','gym'],
+    ['cafe','venue','slug','cafe'], ['conjugaison','drill','irregular',false],
+    ['irréguliers','drill','irregular',true], ['irregular verbs','drill','irregular',true],
+    ['tomar','verb','inf','tomar'], ['tinto','card','title','un tinto'],
+    ['favorites','topic','group','saved'], ['micro','page','hash','#reglages'],
+    ['workout','venue','slug','gym'], ['conjugai','drill','irregular',false],
+    ['autobus','venue','slug','bus'], ['sentence','mode','mode','phrases'],
+  ]) {
+    const [first] = search(q);
+    assert.equal(first.kind,kind,q);
+    assert.equal(first[field],value,q);
+  }
+});
+
+test('conjugated forms open the relevant tense and preserve ambiguous verbs', () => {
+  for (const [query,inf,tense] of [
+    ['tomó','tomar','pret'],['tendria','tener','cond'],['voy a bailar','bailar','irA'],
+    ['vendrás','venir','fut'],['vengo','venir','pres'],
+  ]) {
+    const [hit] = search(query);
+    assert.equal(hit.inf,inf,query);
+    assert.equal(hit.tense,tense,query);
+  }
+  for (const inf of ['ser','ir']) assert.ok(search('fui').some(h=>h.inf===inf && h.tense==='pret'));
+  assert.equal(search('tomar')[0].tense,'pres');
+});
+
+test('destinations preserve original card, venue, course and verb indices', () => {
+  const ofKind = kind => destinations.filter(hit => hit.kind === kind);
+  assert.deepEqual(new Set(ofKind('card').map(h=>topics[h.group].items[h.item])), new Set(uniqueCards));
+  assert.equal(ofKind('verb').length,new Set([...VERBS.map(v=>v.inf),...places.map(p=>p.verb)]).size);
+  assert.equal(ofKind('venue').length,places.reduce((n,p)=>n+1+p.rounds.length,0));
+  assert.equal(ofKind('unit').length,units.length*5);
+  assert.ok(ofKind('unit').some(h=>h.unit===units.length-1 && h.round===3));
+  assert.ok(destinations.every(h=>h.title && h.subtitle));
+  for (const q of ['','  ','¿?!','xyzxyzxyz']) assert.deepEqual(search(q),[]);
+});
+
+test('venue goals and themed vocabulary outrank incidental metadata', () => {
+  for (const [group, names] of [
+    [19,['body parts','body part','body','parties du corps','corps']],
+    [20,['landscapes','paysage','nature']],
+    [21,['animals','animaux']],
+  ]) for (const q of names) assert.equal(search(q)[0].group,group,q);
+  for (const [q,round] of [['running',3],['gym conversations',2]]) {
+    const [hit] = search(q);
+    assert.equal(hit.slug,'gym');
+    assert.equal(hit.round,round);
+  }
+  assert.equal(search('entrenamos')[0].inf,'entrenar');
+  assert.ok(search('gym').some(hit=>hit.kind==='card'));
+  for (const c of collections) {
+    for (const q of [c.title,...c.aliases]) assert.ok(search(q).some(hit=>hit.collection===c.id),q);
+  }
+});
+
+import { facets, sections } from '../js/taxonomy.js';
+import { goals, nextGoal, path } from '../js/route-plan.js';
+import { slugs } from '../js/lesson.js';
+
+test('the suggested route and search share the 13 independent goals in display order',()=>{
+  assert.equal(path.length,places.reduce((sum,p)=>sum+p.rounds.length,0));
+  assert.deepEqual(goals(places[3]), [2,3,0,1]);
+  assert.deepEqual([...new Set(path.map(row=>row.slug))],['cafe','gym','salsa','bus']);
+  for (const [i,row] of path.entries()) {
+    assert.equal(nextGoal(row.slug,row.round),path[(i+1)%path.length]);
+    assert.equal(slugs[places.indexOf(row.place)],row.slug);
+    const hit=search(row.title).find(hit=>hit.slug===row.slug && hit.round===row.round);
+    assert.equal(hit.subtitle,row.place.label+' · Objectif '+(goals(row.place).indexOf(row.round)+1));
+  }
+});
+
+test('every generated vocabulary group and section has a search destination',()=>{
+  for (const {title,id,items} of facets) {
+    assert.ok(items.length);
+    assert.ok(search(title).some(h=>h.collection===id),title);
+  }
+  for (const [section,[title]] of sections) assert.ok(search(title).some(h=>h.section===section));
+  assert.equal(search('birds')[0].collection,'category-Oiseaux');
+  assert.equal(search('dialogue gym')[0].mode,'talk');
+  assert.equal(search('gym equipment')[0].round,0);
+  assert.equal(search('yo hago')[0].person,0);
+});
