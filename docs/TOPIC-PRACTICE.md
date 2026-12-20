@@ -45,6 +45,44 @@ For every variable verb, check evidence for that family and tense and the specif
 
 Categories, subjects and venues supply a pool of eligible senses and an optional context. Keep the same selection, feedback, history and return behavior across all entries. No paid or live AI dependency.
 
+### Generator decisions for the next build
+
+All twelve learner decisions are recorded here. This is the plan for the next build. Voz still runs five-prompt sentence rounds.
+
+- Open a subject directly in continuous practice with a compact mode selector. Give each mode its own pace. Celebrate at natural breaks with an easy exit and automatic continuation. Keep quitting available throughout. Use 10–20 answers as an initial reference, with dialogue breaks between exchanges.
+- Offer Mix alongside dedicated modes. Bridge a meaning across tasks. For example, recognize *el ritmo*, recall it, complete a sentence and negotiate a pace with a partner. Revisit missed vocabulary in new contexts. Keep roughly three quarters of practice on topic and allow related tangents. Apply this across a session, never force a tangent into an exchange.
+- Vary time, subject, verb, tense, activity, location and qualifiers independently where compatible. Spread variation across turns. Retain agreed details until someone renegotiates them. A runner suggests going out this week, the partner mentions fatigue, they agree on an easier pace, then choose a meeting spot by the water. The first turn can vary the invitation while the last draws on shared landscape and directions vocabulary. Changing the location must preserve the agreed pace. Fatigue should affect which responses fit. Six minutes per kilometre is one possible agreement, never a universal definition of easy.
+- Allow natural unfamiliar grammar when the situation calls for it. Keep progression by adjusting support. Gently suggest the matching foundation lesson, offer a single translated example in place, and preserve the exchange on return. If grammar help repeatedly interrupts practice, bias toward familiar patterns.
+
+- Have the learner initiate, answer and ask follow-up questions within a continuous situation. Keep track of who proposed what, which details are tentative and which were accepted. A new scene starts with a clean slate.
+- Accept reviewed equivalents for the requested intent. For a request to express interest, *Quiero correr mañana* and *Me gustaría correr mañana* can both work. If the objective is producing the conditional, only the second demonstrates it. Offer comparison and self-validation for an unrecognized answer. Keep the learner moving without treating uncertainty as a mistake or self-validation as independent mastery. If the answer could change the plan, let the learner select what they meant before advancing it.
+- Occasionally draw on an optional editable local profile. Use a generic scene when empty. Keep optional topic, tense, verb and input preferences behind the gear. Default practice must work without visiting settings or completing a profile.
+- Combine evidence for the word sense, the grammar skill and the exercise type. A learner who recognizes *ritmo* but struggles to say it should practise recalling it in a new exchange. If only the verb is unfamiliar, offer targeted grammar help and preserve the vocabulary judgement. Keep each signal separately inspectable.
+
+### First playable test
+
+Use **Course à pied** as a pilot. The following is one possible exchange. Change the speakers on replay. The learner should sometimes invite the partner and sometimes respond to the invitation.
+
+| Speaker | Spanish | French | What carries forward |
+|---|---|---|---|
+| Learner | ¿Salimos a correr este sábado? | On va courir ce samedi ? | Saturday proposed |
+| Partner | Sí, pero estoy cansada. ¿Podemos ir más despacio? | Oui, mais je suis fatiguée. On peut ralentir un peu ? | Saturday agreed, gentler pace requested |
+| Learner | Claro. ¿Qué tal a seis minutos por kilómetro? | Bien sûr. Ça te va, six minutes au kilomètre ? | Pace proposed |
+| Partner | Me parece bien. ¿Dónde nos vemos? | Ça me va. On se retrouve où ? | Pace agreed, meeting place open |
+| Learner | ¿Nos vemos junto al río? | On se retrouve au bord de la rivière ? | Riverside proposed |
+| Partner | ¡Listo! Nos vemos el sábado junto al río. | Ça marche ! On se retrouve samedi au bord de la rivière. | Confirm the agreed day and place |
+
+**Acceptance checks.** Change Saturday to Sunday and confirm the final line changes. Replace the river with a park and keep the agreed day and pace. Decline Saturday and ensure the partner asks for an alternative before confirming anything. Interrupt a turn for grammar help, return to the same draft and keep the mic paused. Reuse a missed word in a different frame later. Never interrupt an unfinished conversation with a milestone.
+
+### Implementation order
+
+1. **Unify selection and validation.** All 66 current templates have one vocabulary slot. Of these, 26 also specify a verb, tense and person. Preserve the 264 existing variants and their card keys as regression fixtures. Extend the [unit drafter](UNIT-DRAFTS.md) and runtime together to share named compatible slots, speaker roles, tense constraints, bilingual text and reviewed variants. Add a running frame where time, place and pace can vary separately. Sample from valid combinations as needed. Track recent prompts and rotate before repeating. A continuous session can eventually revisit a finite combination.
+2. **Connect practice modes.** Replace the five-question stop in free play with a shared next-question selector. Retain each mode's own scoring and controls. Link recognition, unaided recall, gap filling and full production in Mix. Keep Sprint optional and restricted to recalled items. Demonstrate a long session with a voluntary exit at each milestone. Preserve the existing structured grammar checkpoints.
+3. **Connect turns.** Reuse the dialogue controls. Replace turn-number branching in the pilot with decisions based on the shared plan. Attach approved responses to intentions and update only agreed facts. Test alternative answers, declines, role reversal, a new location and a completely new conversation. Keep unrelated venue dialogues working.
+4. **Check reuse before adding breadth.** Run the same machinery with Émotions and Au café by changing data. Verify that suggestions, voice, interruption, backup, offline play and sparse pools remain usable. Add the optional profile and advanced filters after the defaults work. Keep the city curriculum deferred.
+
+### Mode behavior
+
 **Mots.** Start unfamiliar words with support, such as multiple choice. Allow a spoken Spanish answer even when choices are visible, alongside tapping. As recall improves, hide the answer and ask for speech or typing. Allow reveal, retry and a return to choices. Keep voice optional. A failed transcript alone should never count as a language error. Keep timed drills optional for familiar words.
 
 **Phrases.** Generate varied, meaningful Spanish sentences with French prompts and translations using reviewed bilingual frames and compatible vocabulary. Vary person, tense, complements and conversational follow-ups. Show a short gloss for a new supporting word so one unknown does not obscure the target skill. If the word is the target, teach it first or offer help and distinguish assisted attempts.

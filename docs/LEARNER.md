@@ -24,6 +24,7 @@ These are current instructions from the learner. A newer explicit correction win
 - Prioritize talking **with people**. For example, ask someone about their routine and suggest running together. Preserve the practical equipment lesson as an option. Keep core and extra vocabulary accessible. See [the backlog](BACKLOG.md) for interests and future venues.
 
 - Prioritize deep free practice across categories, subjects and situations. A new subject should require reviewed content and tags, with scripts doing the repetitive mining. Vary social intentions, responses and grammatical combinations. Running is the first test of the approach. Offer the relevant tense lesson or help in place.
+- Default to continuous practice with optional exits at celebrations. Let the learner choose a dedicated mode or Mix. Vary details across connected turns, alternate who initiates and remember agreements. Allow reviewed equivalent responses and self-validation when uncertain. Keep personalization occasional and session configuration optional. See the [generator decisions](TOPIC-PRACTICE.md#generator-decisions-for-the-next-build).
 
 ## World and sound
 
