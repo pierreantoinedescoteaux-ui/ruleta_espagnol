@@ -23,6 +23,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 |---|---|
 | [AGENTS.md](AGENTS.md) | **Start here if you are an AI assistant** (ChatGPT, Codex, Claude…) continuing this project |
 | [docs/VISION.md](docs/VISION.md) | Who it's for, goals, learning principles |
+| [docs/CONTEXT.md](docs/CONTEXT.md) | Everything the learner said, in detail, incl. ideas not built yet |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Phases 1 to 5, what's done and what's next |
 | [docs/DESIGN.md](docs/DESIGN.md) | Look & feel, colours, sounds, UX rules |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Files, data model, conjugation engine, spaced repetition |

@@ -1,7 +1,7 @@
 # Instructions for AI assistants working on this repo
 
 You are continuing **Ruleta**, a Spanish conjugation trainer for one French-speaking learner preparing for a trip to
-Colombia. Read `docs/VISION.md`, `docs/ROADMAP.md` and `docs/DESIGN.md` before changing anything.
+Colombia. Read `docs/VISION.md`, `docs/CONTEXT.md`, `docs/ROADMAP.md` and `docs/DESIGN.md` before changing anything.
 
 ## Hard rules
 1. **No paid AI, no backend, no accounts.** Everything is computed by rules + data tables in the browser.
