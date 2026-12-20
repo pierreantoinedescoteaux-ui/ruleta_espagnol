@@ -35,7 +35,7 @@ mic.js uses browser SpeechRecognition on tap. The browser may process audio remo
 
 ## Search and navigation
 
-The offline index in `js/search-index.js` builds from the catalog, course units, tense forms and metadata. The search controller in `js/search.js` opens the existing screens and dialogs. Query and scroll state live in browser history. A single active venue draft can be held in memory across a lookup. The dialogue returns through the same in-memory draft. Close and detach it before lookup, then reopen the same turn with manual voice input. A second suspended venue replaces the earlier one. Reloading starts a fresh question.
+The offline index in `js/search-index.js` builds from the catalog, course units, tense forms and metadata. The search controller in `js/search.js` uses `suggestions()` to show up to four destinations. Use `search()` only to inspect full index coverage. Keep individual words within Lexique. Exact verbs and inflected forms may open the shared table. An exact word can highlight a card after its topic is opened. Compound queries such as *verbes émotions* store a word class and group ID in history, then filter the same source cards for browsing and practice. Test broad and exact queries through the compact list when adding content. Query and scroll state live in browser history. A single active venue draft can be held in memory across a lookup. The dialogue returns through the same in-memory draft. Close and detach it before lookup, then reopen the same turn with manual voice input. A second suspended venue replaces the earlier one. Reloading starts a fresh question.
 
 When extending Ruleta:
 

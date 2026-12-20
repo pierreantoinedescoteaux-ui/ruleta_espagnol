@@ -1,4 +1,4 @@
-import { collections, sections, facets } from './taxonomy.js';
+import { collections, sections, facets, metadata, wordClass } from './taxonomy.js';
 import { cafe } from './cafe-data.js';
 import { verbButton } from './verb-sheet.js';
 import { VERBS } from './verbs.js';
@@ -132,10 +132,12 @@ export function renderLexicon(st, persist) {
   const state = history.state?.lexicon || {};
   const favorites = uniqueCards.filter(saved);
   const collection = collections.find(group => group.id === state.collection) || facets.find(group => group.id === state.collection);
-  const selected = state.group === 'saved'
+  const original = state.group === 'saved'
     ? { title: 'Mes mots', intro: 'Retrouve ici tes favoris de tous les thèmes.', items: favorites }
     : collection || topics[state.group];
-  const special = collection || state.group === 'saved';
+  const matches = original && state.pos && original.items.filter(item=>metadata(item).pos===state.pos);
+  const selected = matches?.length ? {...original, items:matches} : original;
+  const special = selected !== original || collection || state.group === 'saved';
   const specialIndex = special && searchIndex(selected);
   const section = !selected && sections.get(state.section);
   const end = section && ([...sections.keys()].find(i => i > state.section) ?? topics.length);
@@ -144,7 +146,7 @@ export function renderLexicon(st, persist) {
     ${back ? `<div class="lex-nav"><button class="lex-back">${arrow} Retour</button></div>` : ''}
     <header>
       ${selected ? `<h1>${selected.title}</h1><p>${selected.intro}</p>
-        <button class="lex-launch">Quiz à choix ${arrow}</button>` :
+        <div class="lex-practice"></div>` :
         section ? `<h1>${section[0]}</h1>` :
         `<div class="lex-title"><h1>Lexique</h1>
           <button id="lex-saved"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ffca36" stroke="#182e73"
@@ -166,22 +168,36 @@ export function renderLexicon(st, persist) {
   const heading = root.querySelector('h2');
   const results = root.querySelector('.lex-results');
   if (back) root.querySelector('.lex-back').onclick = () => history.back();
-  if (selected) {
-    const launch = root.querySelector('.lex-launch');
-    if (selected.items.length) {
+  if (selected !== original) {
+    const chip = document.createElement('button');
+    chip.className = 'lex-filter';
+    chip.textContent = state.pos + ' ×';
+    chip.setAttribute('aria-label','Retirer le filtre '+state.pos);
+    chip.onclick = () => {
+      history.replaceState({...history.state,lexicon:{...state,pos:undefined,query:input.value,scroll:0}},'');
+      renderLexicon();
+      root.querySelector('#lex-query').focus({preventScroll:true});
+    };
+    root.querySelector('header h1').after(chip);
+  }
+  function practiceControls(group) {
+    const controls = root.querySelector('.lex-practice');
+    controls.innerHTML = `<button class="lex-launch">Quiz à choix ${arrow}</button>`;
+    const launch = controls.firstElementChild;
+    if (group.items.length) {
       const recall = document.createElement('button');
       recall.className = 'recall-launch';
       recall.textContent = 'De mémoire · dire ou écrire';
-      recall.onclick = () => openRecall(progress,saveProgress,practiceWords(progress,selected.items));
+      recall.onclick = () => openRecall(progress,saveProgress,practiceWords(progress,group.items));
       launch.after(recall);
     }
-    const choices = directions(selected.items);
-    const reverse = wordGroups.slice(0, 2).includes(selected);
+    const choices = directions(group.items);
+    const reverse = wordGroups.slice(0, 2).includes(group);
     if (reverse) {
       choices.length = 1;
       choices.push(['noun', 'verb']);
     }
-    if (selected.items.length < 4 || !choices.length) {
+    if (group.items.length < 4 || !choices.length) {
       launch.remove();
     } else {
       const menu = document.createElement('select');
@@ -195,13 +211,14 @@ export function renderLexicon(st, persist) {
       launch.onclick = () => {
         const [from, to] = choices[menu.selectedIndex];
         if (from === 'noun') {
-          openQuiz({ title: 'Retrouve le verbe', items: selected.items.map(source => ({
+          openQuiz({ title: 'Retrouve le verbe', items: group.items.map(source => ({
             ...source, source, fr: source.es + ' · ' + source.target, es: source.base,
           })), from: 'es' });
-        } else openQuiz(translateQuiz(selected, from, to));
+        } else openQuiz(translateQuiz(group, from, to));
       };
     }
-  } else if (!section) {
+  }
+  if (!selected && !section) {
     root.querySelector('#lex-saved').onclick = () => open({ group: 'saved' });
   }
 
@@ -213,8 +230,14 @@ export function renderLexicon(st, persist) {
     root.querySelector('.lex-back').focus({ preventScroll: true });
   }
 
+  let activeClass = null;
   function update() {
     const search = clean(input.value);
+    const pos = selected && wordClass(search);
+    if (selected && pos !== activeClass) {
+      activeClass = pos;
+      practiceControls(pos ? {...selected,items:selected.items.filter(item=>metadata(item).pos===pos)} : selected);
+    }
     const terms = search.split(' ');
     const browse = !selected && !search;
     clear.hidden = !input.value;
@@ -238,7 +261,7 @@ export function renderLexicon(st, persist) {
       let showTitle = !selected;
       group.items.forEach((item, j) => {
         const haystack = special ? specialIndex[j] : index[i][j];
-        if (!terms.every(term => haystack.includes(term))) return;
+        if (pos ? metadata(item).pos!==pos : !terms.every(term => haystack.includes(term))) return;
         if (showTitle) {
           results.append(topicLink(group, i, open));
           showTitle = false;
@@ -246,16 +269,16 @@ export function renderLexicon(st, persist) {
         hits++;
         const label = clean([group.title, item.es, item.fr].join(' '));
         const direct = selected && state.item === j && !search;
-        const card = entry(item, direct || terms.some(term => !label.includes(term)), wordGroups.includes(group));
+        const card = entry(item, direct || (!pos && terms.some(term => !label.includes(term))), wordGroups.includes(group));
         card.dataset.item = j;
         results.append(card);
       });
     });
     heading.textContent = hits ? `${hits} fiche${hits > 1 ? 's' : ''}` : 'Aucun résultat';
-    if (search) {
+    if (search && !pos) {
       const global = document.createElement('button');
       global.className='lex-global';
-      global.textContent='Chercher dans toute l’application →';
+      global.textContent='Chercher un thème dans Ruleta →';
       global.onclick=()=>document.querySelector('#tabs a[data-v=search]').click();
       results.prepend(global);
     }

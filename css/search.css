@@ -56,7 +56,7 @@ body:has(#v-search:not([hidden])) {background:#162450}
 .find-result b {display:block;font:800 20px/1.12 "Baloo 2",sans-serif;overflow-wrap:anywhere}
 .find-result small {display:block;line-height:1.3;font:650 14px/1.35 Nunito,sans-serif;color:#4b5d7e}
 .find-result span:last-child {margin-left:auto;font:700 22px/1 system-ui}
-.find-more {margin:18px auto;display:block;padding:10px 20px;border:0;border-radius:14px;background:#173675;color:white;font-weight:800;min-height:46px}
+.find-lexicon {margin:18px auto;display:block;padding:10px 20px;border:0;border-radius:14px;background:#173675;color:white;font-weight:800;min-height:46px}
 #results-back {display:block;margin:8px auto;padding:0 21px}
 
 #place-open svg {--symbol-fill:#ffcb43}

@@ -228,3 +228,8 @@
 .lex-sheet table {width:100%; text-align:left}
 
 #v-lexicon .lex-global {width:100%; min-height:44px; padding:8px 10px; border:0; border-radius:14px; background:#d9ecff; color:#173478; font-weight:800}
+
+#v-lexicon .lex-filter {
+  background:#ffda60; color:#182e73; padding:8px 14px; min-height:44px;
+  border:0; border-radius:18px; font:800 16px Nunito,sans-serif; margin-top:8px;
+}

@@ -114,3 +114,39 @@ test('each place has a unique route, icon and direct shortcuts to every activity
   assert.equal(search('parler de course')[0].mode,'talk');
   assert.equal(search('chrono danse')[0].slug,'salsa');
 });
+
+import { suggestions } from '../js/search-index.js';
+test('global suggestions are short, category-first and free of individual vocabulary rows', () => {
+  for (const q of ['a','verbes','émo','cours','boissons','gym','musique','salsa','animaux','futur',
+    'genou','café noir','tinto','el jaguar','tom','pays','abcxyz','',...facets.map(f=>f.title)]) {
+    const rows = suggestions(q);
+    assert.ok(rows.length<=4,q);
+    assert.ok(rows.every(row=>row.kind!=='card'),q);
+    assert.equal(rows.length,new Set(rows.map(row=>row.title)).size,q);
+  }
+  assert.deepEqual(suggestions('emotions').map(h=>h.collection),['emotions']);
+  assert.deepEqual(suggestions('gym').map(h=>h.kind),['venue','collection']);
+  assert.equal(suggestions('food')[0].collection,'family-Repas et boissons');
+  assert.equal(suggestions('genou')[0].group,19);
+  assert.equal(suggestions('genou')[0].item,0);
+  assert.equal(suggestions('el jaguar')[0].group,21);
+  assert.equal(suggestions('tinto')[0].kind,'topic');
+  assert.equal(suggestions('tom').some(h=>h.kind==='verb'),false);
+  assert.deepEqual(suggestions('pays'),[]);
+});
+
+test('exact verbs, activities and word class filters survive the compact list', () => {
+  for (const verb of VERBS) assert.ok(suggestions(verb.inf).some(h=>h.inf===verb.inf),verb.inf);
+  for (const {label,slug} of places) for (const activity of activities) {
+    const [first]=suggestions(activity.label+' '+label);
+    assert.equal(first.slug,slug);
+    assert.equal(first.mode,activity.id);
+  }
+  assert.equal(suggestions('yo hago')[0].inf,'hacer');
+  assert.deepEqual(suggestions('fui').map(h=>h.inf).sort(),['ir','ser']);
+  for (const q of ['verbes émotions','emotions verbs','nom émotions']) {
+    const [hit] = suggestions(q);
+    assert.equal(hit.collection,'emotions');
+    assert.equal(hit.pos,q.startsWith('nom')?'Nom':'Verbe');
+  }
+});

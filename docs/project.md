@@ -102,3 +102,8 @@ Built on 1ae9d11. [Roadmap](ROADMAP.md) and [backlog](BACKLOG.md) are the shared
 - A simulated phone session on 1.10 found that Gym → Dialogue → Hoy voy a correr → Continuer → exit to find *genou* lost Camila’s second turn. Typed phrases survived. Added Chercher inside the dialogue and tested both the question and feedback on return. French subtitles support free choices. Only Spanish labels count for speech matching.
 - Consolidated place, goal and activity data. Stable venue keys connect phrase patterns, scenes, exercise links, icons and pins. All 16 activity and venue shortcuts are indexed. Existing saved goal indices stay unchanged. See [extension notes](ARCHITECTURE.md#search-and-navigation).
 - Verified the integration with `python3 scripts/checkpoint.py --mobile`. Private preview checks cover 320px and 412px screens, offline navigation and separate progress seeded from the previous preview. No real speech service was exercised.
+
+## Brújula · 1.10.2 candidate · feature/themes
+
+- The learner wants a few topic and practice suggestions, with detailed word lookup inside the group. The UI uses a reversible four-result cap. Exact verbs still open tables. An exact word can highlight its card after opening its topic. Lexique remains available for full-text lookup.
+- A simulated mobile learner successfully practised three emotion verbs and returned to the filtered list. The first pass missed French elisions in *l’haltère* and a word-class query typed inside the topic. Added regression checks for both. The next work on content coverage and generated topic sentences stays in [the brief](TOPIC-PRACTICE.md).

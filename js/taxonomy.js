@@ -185,7 +185,7 @@ export const sections = new Map([
   [6, ['Temps et verbes', 'clock-countdown', 'verbes|temps|verbs|tenses|verbos']],
   [8, ['Règles et astuces', 'lightbulb', 'règles|astuces|tips|trucs|hacks']],
   [11, ['Pronoms et adjectifs', 'users', 'pronoms|adjectifs|pronouns|adjectives']],
-  [14, ['En situation', 'map-trifold', 'noms|nouns|noms en situation']],
+  [14, ['En situation', 'map-trifold', 'noms en situation|en contexte']],
   [19, ['Corps et nature', 'mountains', 'corps et nature|body and nature']],
 ]);
 
@@ -209,3 +209,12 @@ const labels = {type:'Classe de mots',family:'Famille',category:'Thème',tag:'Co
 export const facets = [...lists.values()].map(group=>({
   ...group, intro:labels[group.field]+' · '+group.items.length+(group.items.length===1?' fiche':' fiches')
 }));
+
+// Both search fields pass a normalized label, e.g. "verbes" or "verbs".
+const types = new Map(facets.filter(f=>f.field==='type').map(f=>[f.title.toLowerCase().normalize('NFD').replace(/\p{M}/gu,''), f.title]));
+const termTypes = new Map([['verb','Verbe'], ['verbo','Verbe'], ['noun','Nom'],
+  ['adjective','Adjectif'], ['adverb','Adverbe']]);
+export function wordClass(label) {
+  const key = label.replace(/s$/, '');
+  return types.get(key) || termTypes.get(key);
+}

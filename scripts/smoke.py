@@ -238,6 +238,50 @@ def dialogue_lookup(page, url):
     assert '3/4' in page.inner_text('.dialogue h2')
 
 
+def category_search(page, url):
+    page.goto(url)
+    page.click('.search-home')
+    assert page.locator('.find-result').count()==4
+    page.fill('#global-query','gym')
+    assert page.locator('.find-result').count()==2
+    assert not page.locator('.find-result[data-kind=card], .find-more').count()
+    page.locator('.find-result[data-kind=collection]').click()
+    page.fill('#lex-query','espalda')
+    assert 'la espalda' in page.inner_text('.lex-results')
+    page.click('.lex-back')
+    page.wait_for_selector('#global-query')
+    assert page.input_value('#global-query')=='gym'
+    page.fill('#global-query','verbes émotions')
+    assert page.locator('.find-result').count()==1
+    page.click('.find-result')
+    page.wait_for_selector('.lex-filter')
+    assert page.locator('.lex-results details').count()==3
+    page.click('.recall-launch')
+    assert page.get_attribute('.recall progress','max')=='3'
+    page.click('.recall header button')
+    page.click('.lex-filter')
+    assert page.locator('.lex-results details').count()==8
+    page.fill('#lex-query','verbes')
+    assert page.locator('.lex-results details').count()==3
+    page.click('.recall-launch')
+    assert page.get_attribute('.recall progress','max')=='3'
+    page.click('.recall header button')
+    page.fill('#lex-query','')
+    assert page.locator('.lex-results details').count()==8
+    page.click('.lex-back')
+    page.wait_for_selector('#global-query')
+    assert page.input_value('#global-query')=='verbes émotions'
+    page.fill('#global-query','haltère')
+    page.click('.find-result')
+    assert 'la mancuerna' in page.inner_text('.lex-results details[open]')
+    page.click('.lex-back')
+    page.wait_for_selector('#global-query')
+    page.fill('#global-query','je voudrais')
+    page.click('.find-lexicon')
+    assert page.input_value('#lex-query')=='je voudrais'
+    assert page.locator('.lex-results details').count()>0
+
+
 def search_navigation(page,url):
     page.goto(url)
     page.click('.search-home')
@@ -309,7 +353,7 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

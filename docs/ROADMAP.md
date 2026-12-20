@@ -1,6 +1,6 @@
 # Ruleta roadmap
 
-**Current test build • Brújula 1.10.1 • `feature/reprise`**
+**Current test build • Brújula 1.10.2 • `feature/themes`**
 [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
@@ -8,7 +8,7 @@
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
 | Ready to test | **Grammaire** progresses through 24 stops in six cities. **Situations** suggests 13 goals across four places. | Both start on Accueil. Places stay open regardless of grammar progress. |
-| Ready to test | **Chercher** goes to practice, groups of words, verb tables and individual examples. **Lexique** opens with six illustrated categories. | Try *gym*, *dialogue gym*, *tomé*, *body parts* and *oiseaux*. Back restores results. |
+| Ready to test | **Chercher** suggests up to four topics, activities or exact verbs. Look up words inside the group or Lexique. | Try *gym*, *émotions*, *verbes émotions* and *tomé*. Remove the filter or return to the original query. |
 | Ready to test | The gym starts with a conversation about training and an invitation to run. | Existing learners keep their selected goal. Open *Parler de sport* from the goal menu to switch. |
 | Ready to test | **Chercher** inside a dialogue keeps the turn and feedback. Direct search shortcuts cover all 16 combinations of activity and place. | Try *dialogue gym*, choose a run, then look up *genou* on turn two. Return twice. The microphone stays off. |
 | Next design sprint | **One inland street** with several distinctive buildings. | Combine the learner’s design notes with the existing palette. Test one city on mobile before expanding. |

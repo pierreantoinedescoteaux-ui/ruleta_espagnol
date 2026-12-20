@@ -1,13 +1,14 @@
 import { topics, places, activities, uniqueCards } from './catalog.js';
 import { goals } from './route-plan.js';
-import { collections, metadata, sections, facets } from './taxonomy.js';
+import { collections, metadata, sections, facets, wordClass } from './taxonomy.js';
 import { units } from './course.js';
 import { VERBS, TENSES } from './verbs.js';
 import { conjugate } from './conjugate.js';
 
 const clean = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
   .replace(/[^a-z0-9]+/g, ' ').trim();
-const singular = s => s.length > 3 ? s.replace(/s$/, '') : s;
+const singular = s => s.length > 3 && s !== 'pays' ? s.replace(/s$/, '') : s;
+const prefix = (word, term) => term === 'pays' ? word === term : word.startsWith(term);
 const words = s => s.split(' ').map(singular);
 const subjects = [['yo'], ['tú'], ['él','ella','usted'], ['nosotros','nosotras'], ['ellos','ellas','ustedes']];
 const index = [];
@@ -47,7 +48,7 @@ for (const [hash, title, aliases] of [
   ['#plaza','La plaza','plaza|situations|lieux|places'],
   ['#lexique','Lexique','vocabulaire|vocabulary|dictionary|dictionnaire|lexicon'],
   ['#erreurs','Mes erreurs','erreurs|mistakes|errors|fautes'],
-  ['#reglages','Réglages','paramètres|settings|son|musique|audio|micro|options'],
+  ['#reglages','Réglages','paramètres|settings|son|musique de fond|audio|micro|options'],
 ]) add({kind:'page', hash, title, subtitle:'Navigation'}, aliases, '', 13);
 add({kind:'roulette', title:'Roulette libre', subtitle:'Conjugaison au hasard'}, 'roulette|ruleta|free play|jeu libre|exercices|practice|pratiquer', '', 10);
 
@@ -55,6 +56,12 @@ for (const [section,[title,icon,aliases]] of sections) {
   add({kind:'section', section, icon, title, subtitle:'Lexique'}, aliases, '', 12);
 }
 const facetAliases = {
+  Nom:'noms|nouns|noun|sustantivos', Verbe:'verb|verbs|verbos',
+  Adjectif:'adjectifs|adjective|adjectives', Pronom:'pronouns|pronombres',
+  'Repas et boissons':'food|food and drink|alimentation|nourriture|comida',
+  'Sport et santé':'sport|health|santé|salud',
+  'Musique et danse':'music and dance|musique|music|música',
+  Musique:'música|music', Danse:'baile|dance',
   Oiseaux:'birds|pájaros|aves', Mammifères:'mammals|mamíferos', Insectes:'insects|insectos',
   Invitations:'invite|inviter|invitaciones', 'Haut du corps':'upper body',
   'Jambes et pieds':'legs|feet', Boissons:'drinks|bebidas', 'État physique':'forme physique',
@@ -82,7 +89,7 @@ topics.forEach((topic, group) => {
     const {es, fr, en, example, translation, englishExample, tip} = card;
     const {pos, family, category, tags} = metadata(card);
     add({kind:'card', group, item, title:es, subtitle:fr + ' · ' + topic.title},
-      [es.replace(/^(el|la|los|las|un|una) /i,''),fr,en].join('|'),
+      [es.replace(/^(el|la|los|las|un|una) /i,''),fr,fr.replace(/^(?:(?:le|la|les|un|une|des) |l[’'])/i,''),en].join('|'),
       [example,translation,englishExample,tip,pos,family,category,...tags].join(' '), 5);
   });
 });
@@ -133,7 +140,7 @@ for (const v of verbs.values()) {
     [v.fr.split(' (')[0],verbAliases[v.inf]].join('|'), 'verbe verb', 13, forms);
 }
 
-export function search(query) {
+function ranked(query) {
   const text = clean(query || '');
   if (!text) return [];
   const terms = words(text);
@@ -150,12 +157,12 @@ export function search(query) {
     }
     const match = terms.every(term => keys.includes(term));
     let score = names.includes(text) ? 100 : match ? 80 :
-      terms.every(term => keys.some(k => k.startsWith(term))) ? 65 :
-      terms.every(term => keys.some(k => k.startsWith(term)) || body.some(k => k.startsWith(term))) ? 25 : 0;
+      terms.every(term => keys.some(k => prefix(k,term))) ? 65 :
+      terms.every(term => keys.some(k => prefix(k,term)) || body.some(k => prefix(k,term))) ? 25 : 0;
     if (forms.length && score < 100) {
       const exact = forms.find(f => f.original === original) || forms.find(f => f.text === text)
         || forms.find(f => f.person === subject && f.text === predicate);
-      const form = exact || (text.length >= 3 && forms.find(f => f.text.startsWith(text)));
+      const form = exact || (text.length >= 3 && forms.find(f => prefix(f.text,text)));
       if (form && (exact || score < 60)) {
         results.push({score:exact ? 109 : 60, hit:{...hit, tense:form.tense, person:form.person,
           subtitle:form.original + ' · ' + TENSES[form.tense].fr + ' · ' + hit.subtitle}});
@@ -164,5 +171,81 @@ export function search(query) {
     }
     if (score) results.push({score:score + boost, hit});
   }
-  return results.sort((a,b) => b.score - a.score).map(result => result.hit);
+  return results.sort((a,b) => b.score - a.score);
+}
+
+// Keep full matches available to catalog checks. Only suggestions reach global search.
+export function search(query) {
+  return ranked(query).map(result => result.hit);
+}
+
+const groups = new Map([...collections, ...facets].map(group => [group.id, group]));
+const topicHits = new Map(destinations.filter(h=>h.kind==='topic').map(h=>[h.group,h]));
+const cardsFor = hit => groups.get(hit.collection)?.items || topics[hit.group]?.items;
+const sameCards = (a,b) => a && b && a.length===b.length && a.every(item=>b.includes(item));
+
+// Resolve a grammatical filter against an existing theme. Keep just the IDs
+// in history so the same subset drives browsing and practice after Back.
+function typedTopic(text) {
+  const parts = text.split(' ');
+  if (parts.length < 2) return;
+  for (const i of [0,parts.length-1]) {
+    const pos = wordClass(parts[i]);
+    if (!pos) continue;
+    const theme = parts.filter((_,j)=>j!==i).join(' ');
+    for (const {hit,score} of ranked(theme)) {
+      if (score < 100) break;
+      if (!['topic','collection'].includes(hit.kind)) continue;
+      const items = cardsFor(hit)?.filter(item=>metadata(item).pos===pos);
+      if (!items?.length) continue;
+      return {...hit, pos, subtitle:pos+' · '+items.length+(items.length===1?' fiche':' fiches')};
+    }
+  }
+}
+
+export function suggestions(query) {
+  const text = clean(query || '');
+  if (!text) return [];
+  const filtered = typedTopic(text);
+  if (filtered) return [filtered];
+  const results = ranked(query);
+  const shortlist = [];
+  const add = hit => {
+    if (shortlist.length >= 4) return;
+    if (shortlist.some(row=>row.title===hit.title && row.kind===hit.kind ||
+        sameCards(cardsFor(row),cardsFor(hit)))) return;
+    shortlist.push(hit);
+  };
+  // An exact destination should not compete with a long tail of prefix hits.
+  const best = results[0]?.score || 0;
+  const threshold = best>=100 ? 100 : best>=80 ? 80 : 65;
+  // Prioritize named themes and actions. Exact verb forms can open their
+  // table, but fragments and examples should never flood the list.
+  for (const {hit,score} of results) {
+    if (score < threshold) break;
+    if (hit.kind==='card') continue;
+    if (hit.kind==='verb' && score<100) continue;
+    if (hit.kind==='drill' && hit.tense && score<100 &&
+        shortlist.some(row=>row.kind==='drill' && row.irregular===hit.irregular && !row.tense)) continue;
+    if (hit.kind==='unit' && hit.round!=null && score<100) continue;
+    if (hit.kind==='venue' && hit.round!=null && score<100 &&
+        shortlist.some(row=>row.kind==='venue' && hit.slug===row.slug)) continue;
+    add(hit);
+  }
+  // A specific word points to its parent topic. Highlight a precise match
+  // inside the book, never put a stack of individual words in global results.
+  if (!shortlist.length) {
+    for (const {hit,score} of results) {
+      if (score < threshold) break;
+      if (hit.kind!=='card') continue;
+      const topic = topicHits.get(hit.group);
+      add(score>=100 ? {...topic, item:hit.item} : topic);
+    }
+  }
+  return shortlist.map(hit => {
+    if (hit.kind==='collection' && shortlist.some(row=>row.kind==='venue' && row.title===hit.title)) {
+      return {...hit, title:'Vocabulaire · '+hit.title};
+    }
+    return hit;
+  });
 }

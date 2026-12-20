@@ -2,11 +2,13 @@
 
 **Feature brief for future work • baseline 1.10.1.** The learner wants to practise a concept wherever it comes up. Examples illustrate the pattern. They do not define the limits of the catalog. The first pilot, controls, thresholds and labels below are proposals unless explicitly settled. Keep the existing grammar path, venue foundations and roulette.
 
+**Search update in 1.10.2.** Global suggestions are capped at four. A query like *verbes émotions* opens one topic with a removable word-class filter. Typing *verbes* inside the topic also narrows the list. Existing recall and quiz modes use that subset where available. Individual words belong in the topic or Lexique. Direct topic sentence practice, exposure tracking and adaptive hints below are still planned.
+
 ## What the learner should be able to do
 
 | Starting point | Experience |
 |---|---|
-| Search *émotions* | See one recognizable topic card with an illustration, a short title and the available word types. Start **Phrases** or **Mots** directly. Open the book to browse the whole group. Keep individual matches available below. |
+| Search *émotions* | See one recognizable topic card with an illustration, a short title and the available word types. Start **Phrases** or **Mots** directly. Open the book to browse the whole group. Keep the list of individual words inside the topic. Global search shows a few destinations and allows direct verb tables. |
 | Search *verbes émotions* or narrow the topic to verbs | Open the same topic with the filter applied. Keep active filters visible and easy to clear. Practise the selected subset. Return to the same filter, query and scroll position. |
 | Browse a topic | Scroll a visual list, see what has been encountered, mark or unmark a word as already known, save it for later, hear it or open its translated example. Keep verb tables one tap away. |
 | Finish a venue foundation such as Gym | Offer **Continuer en pratique libre** as a natural next step. Mix core and extra vocabulary in varied sentences and short exchanges. Preserve replay and open access, even before completing the foundation. |

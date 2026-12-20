@@ -12,7 +12,7 @@
 ## 2. Topic practice and talking to people
 
 - Follow [the shared feature brief](TOPIC-PRACTICE.md) for search, browsing, recognition, recall, sentence variation and grammar support. Keep topic practice available without building a progression for every group.
-- Search gaps in 1.10.1 include *verbes émotions* returning individual cards, *pays* leading with *pagar*, and no results for *langues* or *food*. Check category coverage, aliases and ranking independently.
+- Add reviewed vocabulary for countries and languages. Keep *pays* distinct from *paysages*. Version 1.10.2 routes *food* to Repas et boissons and *verbes émotions* to filtered practice. Validate discovery of word-class filters.
 
 - Make small talk a peer of task-based lessons. Extend dancing, practicing a sport, meeting up, feelings, opinions and invitations. Include a natural follow-up beyond the original topic. Reuse reviewed phrase templates and a few acceptable answer variants.
 - Prioritize running, hiking, music, culture, introductions, family and respectful dating. Later cover Montréal and bagels, Bogotá and city planning, technology, affordable community housing and local history.

@@ -1,5 +1,7 @@
 # Ruleta · Spanish conjugation roulette
 
+**v1.10.2 candidate** · `feature/themes` keeps global search focused on a few topics and activities. Try **Chercher → verbes émotions** for a filtered round or **gym** for practice and vocabulary.
+
 **v1.10.1 candidate** · `feature/reprise` keeps your place when looking up words in a conversation. Try **Chercher → dialogue gym** or **phrases salsa**.
 
 **For Codex and Claude** · [Resume](docs/RESUME.md) · [Learner decisions](docs/LEARNER.md) · [Simulated learner checks](docs/PLAYTEST.md). Run `python3 scripts/checkpoint.py` for the branch and handoff, `--check` for integration checks or `--mobile` for the full pass. The helper uses Python 3.11+, Git and Node. Mobile tests also use Python Playwright and Chromium.

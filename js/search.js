@@ -1,15 +1,14 @@
-import { search } from './search-index.js';
+import { suggestions } from './search-index.js';
 import { readPlace } from './lesson.js';
 import { verbButton } from './verb-sheet.js';
 import { openGate } from './map.js';
 import { openDrill } from './drill.js';
 
 const icons = {
-  venue:'path', section:'books', topic:'notebook', collection:'heart', card:'translate',
+  venue:'path', section:'books', topic:'notebook', collection:'heart',
   unit:'compass', page:'map-trifold', verb:'clock-countdown', drill:'pencil', mode:'chats', roulette:'shuffle',
 };
-const suggested = ['gym','expressions','conjugaison','body parts','café','running','irréguliers','salsa'];
-const batch = 12;
+const suggested = ['émotions','gym','conjugaison','corps'].map(q=>suggestions(q)[0]);
 const layers = ['verb','unit','drill'];
 
 // Store navigation only in session history. The search does not send a query
@@ -22,7 +21,7 @@ export function setupSearch({st,route,startCourse,startDrill,startFree}) {
   const back = () => history.back();
   const patch = data => history.replaceState({...history.state,...data},'');
   const page = (hash, state) => {history.pushState(state,'',hash); route()};
-  const rows = () => input.value.trim() ? search(input.value) : suggested.map(q=>search(q)[0]);
+  const rows = () => input.value.trim() ? suggestions(input.value) : suggested;
   let modal;
   resultsBack.onclick = back;
   document.getElementById('search-back').onclick = () => {
@@ -74,9 +73,9 @@ export function setupSearch({st,route,startCourse,startDrill,startFree}) {
         return page('#situations/'+(hit.slug || slug),{...state,mode:hit.mode});
       }
       case 'roulette': return startFree();
-      case 'section': case 'topic': case 'card': case 'collection': {
-        const {section,group,item,collection}=hit;
-        return page('#lexique',{...state,lexicon:{section,group,item,collection}});
+      case 'section': case 'topic': case 'collection': {
+        const {section,group,item,collection,pos}=hit;
+        return page('#lexique',{...state,lexicon:{section,group,item,collection,pos}});
       }
       default: throw new Error('Destination inconnue');
     }
@@ -85,7 +84,6 @@ export function setupSearch({st,route,startCourse,startDrill,startFree}) {
   function draw() {
     const hits = rows();
     const browsing = !input.value.trim();
-    const limit = history.state?.limit || batch;
     content.replaceChildren();
     const title = document.createElement('h1');
     title.textContent = browsing ? 'À explorer' : hits.length ? hits.length+' résultat'+(hits.length>1?'s':'') : 'Aucun résultat';
@@ -93,10 +91,14 @@ export function setupSearch({st,route,startCourse,startDrill,startFree}) {
     content.append(title);
     if (!hits.length) {
       const hint = document.createElement('p');
-      hint.textContent='Essaie un mot plus court ou un autre terme. Par exemple « gym », « cuerpo » ou « je voudrais ».';
-      content.append(hint);
+      hint.textContent='Essaie un thème comme « émotions », « corps » ou « danse ». Pour un mot précis, ouvre le Lexique.';
+      const link = document.createElement('button');
+      link.className='find-lexicon';
+      link.textContent='Chercher dans le Lexique';
+      link.onclick=()=>page('#lexique',{fromSearch:true,lexicon:{query:input.value}});
+      content.append(hint,link);
     }
-    hits.slice(0,limit).forEach((hit,i)=>{
+    hits.forEach((hit,i)=>{
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className='find-result';
@@ -109,20 +111,9 @@ export function setupSearch({st,route,startCourse,startDrill,startFree}) {
       btn.onclick=()=>choose(hit,i);
       content.append(btn);
     });
-    if (hits.length>limit) {
-      const more = document.createElement('button');
-      more.textContent='Voir plus';
-      more.className='find-more';
-      more.onclick=()=>{
-        patch({limit:limit+batch});
-        draw();
-        content.querySelectorAll('.find-result')[limit].focus({preventScroll:true});
-      };
-      content.append(more);
-    }
   }
   input.oninput=()=>{
-    patch({query:input.value,limit:batch,resultScroll:0,selected:null});
+    patch({query:input.value,resultScroll:0,selected:null});
     draw();
     window.scrollTo(0,0);
   };
