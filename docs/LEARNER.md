@@ -21,6 +21,8 @@ These are current instructions from the learner. A newer explicit correction win
 - Keep introducing unseen words in meaningful sentences. Track exposure, known-by-choice, saved favorites and demonstrated recall separately. Adjust grammar help by family and tense across paths. Offer immediate help or an optional drill with a way back. Never force a detour.
 - Prioritize talking **with people**. For example, ask someone about their routine and suggest running together. Preserve the practical equipment lesson as an option. Keep core and extra vocabulary accessible. See [the backlog](BACKLOG.md) for interests and future venues.
 
+- Prioritize deep free practice across categories, subjects and situations. A new subject should require reviewed content and tags, with scripts doing the repetitive mining. Vary social intentions, responses and grammatical combinations. Running is the first test of the approach. Offer the relevant tense lesson or help in place.
+
 ## World and sound
 
 - Keep the home compact, playful and immersive. Favor rounded, stylized 3D, bold Colombian street colors, nature, surreal touches and restrained motion behind a legible lesson. Use the reference images for creative decisions. The learner ruled out dominant tropical green and photorealism.

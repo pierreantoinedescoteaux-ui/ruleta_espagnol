@@ -29,6 +29,9 @@ Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are t
 
 ### Personal vocabulary follow-ups
 
+- In Relieve, saving checks the Spanish and French pair against built-in and personal cards. Show likely matches earlier in import and manual entry. Mark an exact existing pair, link to the card and distinguish other meanings of the same word. Keep a different sense importable.
+- Later, suggest missing metadata for existing personal cards as well as new imports. Show the proposed changes, leave uncertain fields blank and preserve all supplied values, notes and progress.
+
 - Prioritize reviewed regional coverage. Check missing Colombian words such as *parcero*, evaluate licensed sources by meaning and regional context, and keep provenance. Imported entries should stay editable. Explore optional suggestions for topic, register, region and gender when there is evidence. Word count alone cannot classify expressions.
 - Later, let a learner dictate several fields into one box using their keyboard or an optional mic. Parse explicit cues for the word, meaning, word class, situation, category, tags and notes locally. Preview a normal editable draft with uncertainty left blank. Never save from speech alone. Keep typing available and avoid storing the recording.
 - Consider personal category management and optional icon selection after testing the typographic tiles. Keep personal words out of automatic sentence generation until their usage and grammatical constraints can be verified.
@@ -37,6 +40,7 @@ Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are t
 
 - Test real microphone recognition on the learner’s phone, especially short replies, opt-in automatic listening and returning from search. Preserve manual input.
 - Trial licensed expressive Colombian voices with French captions. Expand adaptive salsa, bachata and merengue arrangements. Use a small movement during practice and a larger dance finale at a unit gate. Always support quiet play.
+- During longer final tests, unlock a dancer and then a partner as answers accumulate. They dance together in time with the band, turn and hold a sparkling final pose for about one second. Keep the same outcome with reduced motion.
 - Explore interchangeable characters, city-specific props and additional countries once one city works well.
 
 ## Ongoing

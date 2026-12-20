@@ -1,6 +1,6 @@
 # Topic practice and venue free play
 
-**Feature brief for future work • baseline 1.10.1.** The learner wants to practise a concept wherever it comes up. Examples illustrate the pattern. They do not define the limits of the catalog. The first pilot, controls, thresholds and labels below are proposals unless explicitly settled. Keep the existing grammar path, venue foundations and roulette.
+**Feature brief for future work • baseline 1.12.0.** The learner wants to practise a concept wherever it comes up. Examples illustrate the pattern. They do not define the limits of the catalog. The first pilot, controls, thresholds and labels below are proposals unless explicitly settled. Keep the existing grammar path, venue foundations and roulette.
 
 **Search update in 1.10.2.** Global suggestions are capped at four. A query like *verbes émotions* opens one topic with a removable word-class filter. Typing *verbes* inside the topic also narrows the list. Existing recall and quiz modes use that subset where available. Individual words belong in the topic or Lexique. Direct topic sentence practice, exposure tracking and adaptive hints below are still planned.
 
@@ -24,9 +24,21 @@ Use the existing visual vocabulary of bold Colombian colors, reusable symbols an
 - Expand systematically across everyday life. Candidate families include people and relationships, feelings and opinions, body and health, food and cooking, countries and languages, travel and transport, housing and neighborhoods, time and routines, work and money, clothing, weather, nature and wildlife, arts and music, movement and sport. Grow from gaps in useful conversation and reviewed data. Do not hardcode one screen per example or publish empty groups.
 - Prefer licensed, already categorized data. Audit Spanish sense coverage, Colombian usage, French glosses and reuse terms. Use scripts to propose mappings, identify duplicates, report sparse categories and flag uncertain senses. Keep source, license and attribution with imported data. Reuse [source research](REUSE.md) and [context candidates](CONTEXT-SOURCES.md). Check proper names separately because the earlier dictionary filter excluded them. Keep English when available.
 
+## Repeatable subject workflow
+
+Relieve varies the person, tense and a few complements around one verb per place. The running dialogue and goal use authored lines. The following is the next build priority, still unimplemented.
+
+1. **Describe the scope.** A category such as Émotions groups meanings. A subject such as Course à pied links several categories and actions across places. A situation such as a café conversation draws on several subjects, social aims and roles. Overlap is intentional. Keep this as metadata behind existing search and practice routes.
+2. **Mine and tag.** Give a script the subject, ES/FR aliases, optional English aliases and conversational aims. Reuse the catalog, dictionary and reviewed candidates from scripts/mine-contexts.py. Propose related words, multiword chunks, actions, typical questions, replies and collocations. Deduplicate by meaning and preserve sources. Flag gaps for bilingual review. Produce a core set and a substantial extension set that feed the book, search, Mots and Phrases together.
+3. **Compose.** Define bilingual frames with typed slots. For running combine an invitation with a pace, distance, route, time or partner. For example, “¿Corremos a un ritmo suave?” pairs with “On court à une allure tranquille ?” Vary compatible pace descriptions as data. Count this as one pattern. Reuse planning, feelings, duration and preference language from earlier lessons.
+4. **Converse.** Cover arranging a run, talking mid-run, changing pace, discussing habits and reconnecting afterwards. Include natural questions such as “¿Desde cuándo corres?” and “¿Cómo te encuentro en Strava?” Follow a reply about fatigue with a slower pace or a break. Rotate intentions as well as vocabulary. Keep free practice directly accessible beside the guided goal.
+5. **Check coverage.** Report distinct senses by word class, conversational aims, compatible frames and follow-ups per aim, unsupported words and repeats across seeded sessions. Substituting adjectives alone cannot establish depth. Check that a new subject only needs reviewed data. Test the same generator for an emotion and a café chat beyond ordering.
+
+For every variable verb, check evidence for that family and tense and the specific irregular form. Recommend the matching lesson if weak or unseen. Allow learning it inline instead. Resume the same exchange after a detour. Apply the support rule below without blocking new language.
+
 ## Shared practice engine
 
-Both a topic and a venue supply a pool of eligible senses and an optional context. Keep the same selection, feedback, history and return behavior across both entries. No paid or live AI dependency.
+Categories, subjects and venues supply a pool of eligible senses and an optional context. Keep the same selection, feedback, history and return behavior across all entries. No paid or live AI dependency.
 
 **Mots.** Start unfamiliar words with support, such as multiple choice. Allow a spoken Spanish answer even when choices are visible, alongside tapping. As recall improves, hide the answer and ask for speech or typing. Allow reveal, retry and a return to choices. Keep voice optional. A failed transcript alone should never count as a language error. Keep timed drills optional for familiar words.
 
@@ -55,7 +67,7 @@ Use small optional records keyed to stable IDs in the existing local save. Keep 
 
 ## Implementation order and checks
 
-1. **Audit and connect data.** In 1.10.1, `js/taxonomy.js` derives 82 overlapping groups from 281 cards. The Émotions tag has eight cards across four word types. The narrower Sentiments category has two. `verbes émotions` returns individual words. Build the topic and filtered search contract before adding large batches. Test accents, synonyms, mixed types, sparse filters and navigation back.
+1. **Audit and connect data.** In the 1.10.1 audit, `js/taxonomy.js` derives 82 overlapping groups from 281 cards. The Émotions tag has eight cards across four word types. The narrower Sentiments category has two. `verbes émotions` returns individual words. Reuse the filtered search available since 1.10.2. Test accents, synonyms, mixed types, sparse filters and navigation back.
 2. **Separate learning signals.** Reuse `js/stars.js` identities and `js/review.js` scheduling. Its “seen” event schedules recall and cannot represent all exposure. `js/store.js` holds self-grades per form. `js/lesson.js` already fades help using course progress or ratings. Keep recent objective evidence distinct. Test legacy saves, restored backups, marking an unseen word and undoing the mark.
-3. **Exercise both routes with one generator.** Proposed pilot combines Émotions with Gym. Extend `js/situations.js` beyond one anchor verb per venue. Reuse the existing conjugator, quiz, recall, voice and dialogue controls. Check that changing the topic changes the targets, repeat rounds vary, and every generated combination makes sense. Review Spanish and French manually alongside deterministic tests.
+3. **Exercise all three scopes with one generator.** Pilot Course à pied, then Émotions and a café conversation. Extend `js/situations.js` beyond one anchor verb per venue. Reuse the existing conjugator, quiz, recall, voice and dialogue controls. Check that changing the topic changes the targets, repeat rounds vary, and every generated combination makes sense. Review Spanish and French manually alongside deterministic tests.
 4. **Test transfer and interruptions.** Start with an unfamiliar future form in a situation. Try the help and drill routes, then resume without losing the question or reopening the mic. Demonstrate a regular pattern across verbs, verify that help recedes in both routes, then try an exception and a different tense. Confirm unseen words still appear. Test offline and run a [simulated learner review](PLAYTEST.md) before broadening coverage.
