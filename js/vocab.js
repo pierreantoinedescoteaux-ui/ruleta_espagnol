@@ -1,0 +1,103 @@
+// The quiz shows the French label on its own, so include context when forms overlap.
+function entry(es, fr, example, translation, tip) {
+  return { es, fr, example, translation, tip };
+}
+
+export const vocabGroups = [
+  {
+    title: 'Les pronoms sujets',
+    intro: 'Qui fait l’action ? En espagnol, la terminaison du verbe suffit souvent. Ajoute le pronom pour insister ou lever un doute.',
+    items: [
+      entry('yo', 'je', 'Yo prefiero ir a pie.', 'Moi, je préfère y aller à pied.', '« Prefiero » suffit pour dire « je préfère ». Ici, tu donnes ton avis à toi.'),
+      entry('tú', 'tu (tutoiement)', '¿Tú también bailas salsa?', 'Toi aussi, tu danses la salsa ?', 'Avec l’accent, « tú » désigne la personne. Sans accent, « tu » indique la possession dans « tu maleta ».'),
+      entry('usted', 'vous (une personne, vouvoiement)', '¿Usted conoce este barrio?', 'Vous connaissez ce quartier ?', 'Le verbe se conjugue comme avec « él ». En Colombie, tu peux aussi entendre « usted » entre proches.'),
+      entry('él', 'il', 'Él vive en Bogotá.', 'Il habite à Bogotá.', 'L’accent distingue « él » du petit mot « el » dans « el hotel ».'),
+      entry('ella', 'elle', 'Ella sabe dónde queda el museo.', 'Elle sait où se trouve le musée.', '« Ella » précise qui sait, car « sabe » peut aussi aller avec « él » ou « usted ».'),
+      entry('nosotros', 'nous (groupe masculin ou mixte)', 'Nosotros vamos en bus.', 'Nous, on prend le bus.', 'Le « on » du français parlé correspond souvent à « nosotros » quand tu fais partie du groupe.'),
+      entry('nosotras', 'nous (groupe féminin)', 'Nosotras llegamos ayer.', 'Nous sommes arrivées hier.', 'La terminaison du verbe reste la même qu’avec « nosotros ».'),
+      entry('ustedes', 'vous (plusieurs personnes)', '¿Ustedes van a salir esta noche?', 'Vous allez sortir ce soir ?', 'En Colombie, utilise « ustedes » pour parler à plusieurs personnes, même entre amis.'),
+      entry('ellos', 'ils', 'Ellos salen a las ocho.', 'Ils partent à huit heures.', '« Ellos » peut désigner un groupe mixte dont tu parles.'),
+      entry('ellas', 'elles', 'Ellas trabajan en la finca.', 'Elles travaillent à la ferme.', 'Quand tu parles à ces mêmes personnes, passe à « ustedes ».'),
+    ],
+  },
+  {
+    title: 'Les pronoms compléments',
+    intro: 'Tu vois la valise ou tu écris à Ana ? Pour la chose que tu vois, pense à « la ». Pour la personne à qui tu écris, pense à « le ». Place ces petits mots avant le verbe conjugué.',
+    items: [
+      entry('me', 'me, dans « tu me vois »', '¿Me ves junto a la puerta?', 'Tu me vois près de la porte ?', '« Me » peut aussi signifier « à moi » dans « me escribes ».'),
+      entry('te', 'te, dans « je te retrouve »', 'Te encuentro en la entrada.', 'Je te retrouve à l’entrée.', '« Te » s’utilise avec une personne que tu tutoies.'),
+      entry('lo', 'le, pour remplacer le passeport', '¿El pasaporte? Lo tengo aquí.', 'Le passeport ? Je l’ai ici.', '« El pasaporte » est masculin singulier. Devant une voyelle, « lo » reste entier.'),
+      entry('la', 'la, pour remplacer la valise', '¿La maleta? La dejé en el hotel.', 'La valise ? Je l’ai laissée à l’hôtel.', 'Le français « l’ » cache le genre. Retrouve-le en pensant à « la maleta ».'),
+      entry('nos', 'nous, dans « elle nous attend »', 'Nos espera en la plaza.', 'Elle nous attend sur la place.', 'Compare « nosotros esperamos » (nous attendons) et « nos espera » (elle nous attend).'),
+      entry('los', 'les, pour remplacer les billets', '¿Los pasajes? Los compré ayer.', 'Les billets ? Je les ai achetés hier.', 'Pour un objet direct masculin pluriel, ajoute un s à « lo ».'),
+      entry('las', 'les, pour remplacer les clés', '¿Las llaves? Las dejé en recepción.', 'Les clés ? Je les ai laissées à la réception.', '« Las llaves » est féminin pluriel, donc « las » reprend les clés.'),
+      entry('le', 'lui, dans « j’écris à Ana »', 'Le escribo a Ana.', 'J’écris à Ana.', '« Le » reprend la personne à qui tu écris, quel que soit son genre.'),
+      entry('les', 'leur, dans « je parle à mes amis »', 'Les hablo a mis amigos en español.', 'Je parle à mes amis en espagnol.', '« Les » indique ici à qui tu parles. En français, « leur » reste sans s devant le verbe.'),
+      entry('se', 'lui, devant « lo » dans « je le lui donne »', '¿El libro? Se lo doy a Ana.', 'Le livre ? Je le donne à Ana.', 'Devant « lo », « la », « los » ou « las », « le » et « les » deviennent « se ». Ici, « lo » reprend « el libro ».'),
+    ],
+  },
+  {
+    title: 'Les adjectifs et les accords',
+    intro: 'Cherche le nom espagnol auquel se rapporte l’adjectif. « Barato » devient « barata » au féminin. « Grande » garde sa terminaison. Au pluriel, pense au s.',
+    items: [
+      entry('barato', 'bon marché (masculin singulier)', 'El menú del día es barato.', 'Le menu du jour est bon marché.', 'Avec « la comida », dis « barata ».'),
+      entry('cara', 'chère (prix, féminin singulier)', 'Esa habitación es muy cara.', 'Cette chambre coûte très cher.', 'Pour le billet, dis « el pasaje es caro ».'),
+      entry('abiertos', 'ouverts (masculin pluriel)', '¿Qué cafés están abiertos hoy?', 'Quels cafés sont ouverts aujourd’hui ?', 'Pour un état comme ouvert ou fermé, emploie « estar ».'),
+      entry('cerradas', 'fermées (féminin pluriel)', 'Las tiendas están cerradas.', 'Les boutiques sont fermées.', 'Une seule boutique donne « la tienda está cerrada ».'),
+      entry('lleno', 'plein (masculin singulier)', 'El bus está lleno.', 'Le bus est plein.', 'Si la salle est pleine, dis « la sala está llena ».'),
+      entry('libre', 'libre, disponible (singulier)', '¿Está libre esta mesa?', 'Cette table est libre ?', 'Même forme pour « un asiento libre » et « una mesa libre ».'),
+      entry('grandes', 'grands ou grandes (taille, pluriel)', 'Llevamos dos maletas grandes.', 'On a deux grandes valises.', 'Après le nom, « grande » indique souvent la taille. Au pluriel, ajoute un s.'),
+      entry('cansada', 'fatiguée (féminin singulier)', 'Estoy cansada después de la caminata.', 'Je suis fatiguée après la randonnée.', 'Un homme dirait « estoy cansado ».'),
+      entry('ricos', 'délicieux (masculin pluriel)', 'Estos buñuelos están muy ricos.', 'Ces beignets sont délicieux.', 'Pour complimenter un plat, « ¡Qué rico! » est très courant en Colombie.'),
+      entry('fácil', 'facile (singulier)', 'La ruta es fácil.', 'Le trajet est facile.', 'Au pluriel, ajoute « es » et garde l’accent dans « rutas fáciles ».'),
+    ],
+  },
+  {
+    title: 'Au restaurant',
+    intro: 'Apprends le nom avec son article. Pour commander en Colombie, essaie « ¿Me regala…? ». C’est une façon polie de demander quelque chose que tu vas payer.',
+    items: [
+      entry('la carta', 'la carte des plats', '¿Me trae la carta, por favor?', 'Vous m’apportez la carte, s’il vous plaît ?', 'La carte des plats se dit « la carta ». Une carte géographique se dit « el mapa ».'),
+      entry('el menú del día', 'le menu du jour', '¿Qué incluye el menú del día?', 'Qu’est-ce qui est compris dans le menu du jour ?', 'Pour vérifier si la boisson est comprise, demande « ¿Incluye bebida? ».'),
+      entry('la entrada', 'l’entrée (premier plat)', 'De entrada, quiero una sopa.', 'En entrée, je voudrais une soupe.', 'Le même mot désigne aussi l’entrée d’un bâtiment.'),
+      entry('el plato fuerte', 'le plat principal', '¿Cuál es el plato fuerte de hoy?', 'Quel est le plat principal aujourd’hui ?', '« Fuerte » signifie ici « principal ». Pour « épicé », dis « picante ».'),
+      entry('la guarnición', 'l’accompagnement du plat', '¿Puedo cambiar la guarnición por ensalada?', 'Je peux remplacer l’accompagnement par de la salade ?', 'Tu peux aussi entendre « el acompañamiento ».'),
+      entry('el jugo', 'le jus de fruits', '¿Me regala un jugo de lulo en agua?', 'Je pourrais avoir un jus de lulo à l’eau ?', 'On te demandera parfois « ¿En agua o en leche? » pour choisir entre eau et lait.'),
+      entry('el ají', 'la sauce piquante au piment', '¿Me trae el ají aparte?', 'Vous m’apportez la sauce piquante à part ?', '« Aparte » te permet de doser toi-même le piquant. « Ají » désigne aussi le piment.'),
+      entry('la servilleta', 'la serviette de table', '¿Me da otra servilleta?', 'Vous me donnez une autre serviette ?', 'Pour une serviette de bain, dis « una toalla ».'),
+      entry('el postre', 'le dessert', '¿Qué hay de postre?', 'Qu’est-ce qu’il y a comme dessert ?', '« De postre » introduit ce que tu prends pour finir le repas.'),
+      entry('la propina', 'le pourboire', '¿La propina está incluida?', 'Le pourboire est compris ?', 'Si on te demande « ¿Desea incluir el servicio? », on te propose d’ajouter le pourboire.'),
+    ],
+  },
+  {
+    title: 'Dans les transports',
+    intro: 'Du guichet au dernier arrêt, repère les mots qui te permettent d’acheter un billet, de trouver ta place et de savoir où descendre.',
+    items: [
+      entry('la terminal de transporte', 'la gare routière', '¿Cómo llego a la terminal de transporte?', 'Comment aller à la gare routière ?', 'Pour les bus entre villes, on dit souvent simplement « la terminal ».'),
+      entry('la taquilla', 'le guichet de vente', '¿Dónde queda la taquilla?', 'Où se trouve le guichet ?', '« Taquilla » s’utilise aussi pour la billetterie d’un spectacle.'),
+      entry('el pasaje', 'le billet de transport', 'Quiero un pasaje para Salento.', 'Je voudrais un billet pour Salento.', 'Précise « solo ida » pour un aller simple ou « ida y vuelta » pour un aller-retour.'),
+      entry('el bus', 'le bus', '¿Este bus pasa por el centro?', 'Ce bus passe par le centre-ville ?', 'En Colombie, le pluriel courant est « los buses ».'),
+      entry('el paradero', 'l’arrêt de bus', '¿Dónde está el paradero más cercano?', 'Où est l’arrêt de bus le plus proche ?', '« Paradero » désigne l’endroit où tu attends le bus.'),
+      entry('el asiento', 'le siège', '¿Este asiento está ocupado?', 'Cette place est prise ?', 'Pour préciser ton choix, dis « un asiento junto a la ventana ».'),
+      entry('el equipaje', 'les bagages', '¿Dónde puedo dejar el equipaje?', 'Où puis-je déposer mes bagages ?', 'L’espagnol emploie ici un collectif singulier. Une valise se dit « una maleta ».'),
+      entry('el transbordo', 'la correspondance entre deux lignes', '¿Tengo que hacer transbordo en San Antonio?', 'Je dois changer de ligne à San Antonio ?', '« Hacer transbordo » veut dire changer de véhicule ou de ligne en chemin.'),
+      entry('el trancón', 'le bouchon sur la route', 'Hay un trancón en la autopista.', 'Il y a un bouchon sur l’autoroute.', 'Mot courant en Colombie. Au pluriel, « trancones » perd l’accent écrit.'),
+      entry('la tarifa', 'le tarif de la course', '¿Cuál es la tarifa hasta el aeropuerto?', 'Quel est le tarif jusqu’à l’aéroport ?', 'Pour demander simplement le prix, essaie « ¿Cuánto vale? ».'),
+    ],
+  },
+  {
+    title: 'Une soirée salsa à Cali',
+    intro: 'De la file d’attente à la piste de danse, garde deux phrases en tête. « ¿Bailamos? » pour inviter quelqu’un et « Voy a descansar un poco » pour passer ton tour.',
+    items: [
+      entry('la fila', 'la file d’attente', '¿Esta es la fila para entrar?', 'C’est la file pour entrer ?', '« Hacer fila » signifie faire la queue.'),
+      entry('el cover', 'le droit d’entrée en boîte', '¿Cuánto cuesta el cover esta noche?', 'C’est combien l’entrée ce soir ?', 'En Colombie, demande « ¿Incluye una bebida? » pour savoir si une consommation est comprise.'),
+      entry('la pista de baile', 'la piste de danse', '¿Vamos a la pista de baile?', 'On va sur la piste de danse ?', 'Quand le contexte est clair, « la pista » suffit.'),
+      entry('la pareja de baile', 'le ou la partenaire de danse', 'Busco pareja de baile para la clase.', 'Je cherche un ou une partenaire pour le cours.', 'Le nom « pareja » reste féminin, même si ton partenaire est un homme.'),
+      entry('el paso básico', 'le pas de base', '¿Me enseñas el paso básico?', 'Tu me montres le pas de base ?', 'Au pluriel, les deux mots prennent un s dans « los pasos básicos ».'),
+      entry('la vuelta', 'le tour sur soi-même', '¿Cómo hago esa vuelta?', 'Comment je fais ce tour ?', '« Dar una vuelta » peut aussi vouloir dire aller faire un tour en ville.'),
+      entry('el ritmo', 'le rythme', 'Me cuesta seguir el ritmo.', 'J’ai du mal à suivre le rythme.', '« Me cuesta » suivi d’un infinitif exprime une difficulté.'),
+      entry('la canción', 'la chanson', '¿Cómo se llama esta canción?', 'Comment s’appelle cette chanson ?', 'Au pluriel, « canciones » perd l’accent écrit.'),
+      entry('la orquesta', 'l’orchestre', 'La orquesta toca en vivo los viernes.', 'L’orchestre joue en direct le vendredi.', '« Tocar » s’emploie pour jouer de la musique. « En vivo » indique que les musiciens jouent sur place.'),
+      entry('el descanso', 'la pause', 'Necesito un descanso antes de la próxima canción.', 'J’ai besoin d’une pause avant la prochaine chanson.', 'Pour refuser une danse avec le sourire, essaie « Gracias, voy a descansar un poco ».'),
+    ],
+  },
+];

@@ -1,3 +1,6 @@
+import { names } from './directions.js';
+import { starButton } from './stars.js';
+
 function shuffle(values) {
   const copy = [...values];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -80,6 +83,7 @@ export function openQuiz(group) {
   function example(parent, item) {
     add(parent, 'strong', item.example).lang = 'es';
     add(parent, 'div', item.translation);
+    if (item.englishExample) add(parent, 'div', item.englishExample).lang = 'en';
   }
   function finish() {
     const { score, recovered, practice } = quiz.summary();
@@ -98,14 +102,15 @@ export function openQuiz(group) {
     if (!question) return finish();
     const { item, options, number } = question;
     const label = number <= 5 ? 'Question ' + number + ' / 5' : 'Deuxième essai ' + (number - 5) + ' / ' + (5 - quiz.summary().score);
-    heading(label + ' · En espagnol', item.fr);
+    heading(label + ' · En ' + names[group.to || 'es'], item.fr);
+    body.querySelector('h2').lang = group.from || 'fr';
     const list = add(body, 'div', '', 'quiz-choices');
     const feedback = add(body, 'div', '');
     feedback.setAttribute('role', 'status');
     feedback.setAttribute('aria-atomic', 'true');
     for (const es of options) {
       const button = add(list, 'button', es);
-      button.lang = 'es';
+      button.lang = group.to || 'es';
       button.onclick = () => {
         const right = question.answer(es);
         if (right === undefined) return;
@@ -116,9 +121,10 @@ export function openQuiz(group) {
         }
         feedback.className = 'quiz-panel';
         const verdict = add(feedback, 'div', right ? 'Bravo ! ' : 'La bonne réponse est ');
-        add(verdict, 'b', item.es).lang = 'es';
+        add(verdict, 'b', item.es).lang = group.to || 'es';
         if (item.tip) add(feedback, 'p', item.tip);
         example(feedback, item);
+        feedback.append(starButton(item.source || item));
 
         const next = add(body, 'button', quiz.done() ? 'Voir mon score' : 'Continuer', 'quiz-next');
         next.onclick = advance;

@@ -1,9 +1,11 @@
+import { wordGroups } from '../js/word-building.js';
+import { vocabGroups } from '../js/vocab.js';
 import assert from 'node:assert/strict';
 import { groups } from '../js/lexicon-data.js';
 import { grammarGroups } from '../js/grammar-groups.js';
 import { VERBS } from '../js/verbs.js';
 
-const topics = [...groups, ...grammarGroups];
+const topics = [...groups, ...grammarGroups, ...wordGroups, ...vocabGroups];
 for (const group of topics) {
   assert.ok(group.title && group.intro && group.items.length >= 5, group.title);
   for (const field of ['es','fr']) {

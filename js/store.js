@@ -16,6 +16,7 @@ export function today(d = new Date()) {
 
 const validBadges = (badges) => Array.isArray(badges) && badges.every((id) => typeof id === 'string');
 
+const validBest = n => Number.isInteger(n) && n >= 0 && n <= 5;
 const validCourse = (course) => Number.isInteger(course) && course >= 0 && course <= 24;
 
 // Six units of four rounds. Replays and out-of-order rounds cannot unlock a new round.
@@ -34,6 +35,8 @@ export function load() {
     xp: s.xp || 0, streak: s.streak || 0, lastGoalDay: s.lastGoalDay || '', day: s.day || today(),
     dayCount: s.dayCount || 0, bestCombo: s.bestCombo || 0, total: s.total || 0,
     settings: { ...DEFAULT_SETTINGS, ...(s.settings || {}), tenses: { ...DEFAULT_SETTINGS.tenses, ...((s.settings || {}).tenses || {}) } },
+    saved: validBadges(s.saved) ? [...new Set(s.saved)] : [],
+    cafeBest: validBest(s.cafeBest) ? s.cafeBest : null,
     items: s.items || {},
     badges: validBadges(s.badges) ? s.badges : [],
     course: validCourse(s.course) ? s.course : 0,
@@ -161,6 +164,9 @@ export function exportData(st) { return JSON.stringify({ app: 'ruleta', v: 1, at
 export function importData(text) {
   const o = JSON.parse(text);
   if (!o || o.app !== 'ruleta' || !o.data || typeof o.data.items !== 'object') throw new Error('Fichier invalide');
+  o.data.saved ??= [];
+  o.data.cafeBest ??= null;
+  if (!validBadges(o.data.saved) || (o.data.cafeBest !== null && !validBest(o.data.cafeBest))) throw new Error('Fichier invalide');
   if (o.data.badges === undefined) o.data.badges = [];
   if (o.data.course === undefined) o.data.course = 0;
   if (!validBadges(o.data.badges) || !validCourse(o.data.course)) throw new Error('Fichier invalide');

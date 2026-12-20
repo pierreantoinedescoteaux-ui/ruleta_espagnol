@@ -88,7 +88,7 @@ test('legacy saves retain XP, new badges and course progress round-trip on devic
   assert.equal(st.xp, 380);
   assert.deepEqual(st.badges, []);
   assert.equal(st.course, 0);
-  assert.deepEqual(importData(exportData(legacy)), { ...legacy, badges: [], course: 0 });
+  assert.deepEqual(importData(exportData(legacy)), { ...legacy, badges: [], course: 0, saved: [], cafeBest: null });
   st.course = 24;
   st.badges.push('cali-1', 'cali-2');
   assert.equal(save(st), true);

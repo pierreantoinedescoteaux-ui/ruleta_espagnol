@@ -1,0 +1,17 @@
+id,es,fr,en,example,translation,englishExample,tip
+cafe.tinto,un tinto,un café noir,a black coffee,"Un tinto, por favor.","Un café noir, s’il vous plaît.","A black coffee, please.",En Colombie on commande un tinto pour un café noir. Ailleurs ce mot peut désigner un vin rouge.
+cafe.leche,la leche,le lait,milk,¿Tiene leche?,Vous avez du lait ?,Do you have milk?,Leche est féminin. Pour commander un café au lait dis « un café con leche ».
+cafe.cuenta,la cuenta,l’addition,the bill,"¿Me trae la cuenta, por favor?","Vous m’apportez l’addition, s’il vous plaît ?","Could you bring me the bill, please?","À table tu peux simplement dire « La cuenta, por favor »."
+cafe.con,con,avec,with,Tomo café con leche.,Je prends du café avec du lait.,I have coffee with milk.,Mets con devant l’ingrédient que tu veux ajouter.
+cafe.sin,sin,sans,without,Tomo café sin azúcar.,Je prends du café sans sucre.,I have coffee without sugar.,Passe de con à sin pour retirer un ingrédient.
+cafe.azucar,el azúcar,le sucre,sugar,¿Dónde está el azúcar?,Où est le sucre ?,Where is the sugar?,Dans azúcar le u porte un accent écrit.
+cafe.agua,el agua,l’eau,water,"Agua fría, por favor.","De l’eau froide, s’il vous plaît.","Cold water, please.",Agua est féminin. On dit el agua au singulier car le premier a est accentué à l’oral.
+cafe.hielo,el hielo,les glaçons,ice,¿Lo quiere con hielo?,Vous le voulez avec des glaçons ?,Would you like it with ice?,Le h de hielo ne se prononce pas.
+cafe.jugo,el jugo,le jus,juice,¿Qué jugos tienen?,Quels jus avez-vous ?,What juices do you have?,En Colombie tu peux demander un jugo en agua ou en leche.
+cafe.taza,la taza,la tasse,the cup,¿Quiere otra taza?,Vous voulez une autre tasse ?,Would you like another cup?,Pour une tasse de café dis « una taza de café ».
+cafe.vaso,el vaso,le verre,the drinking glass,"Un vaso de agua, por favor.","Un verre d’eau, s’il vous plaît.","A glass of water, please.",Le récipient est un vaso. Un vase pour les fleurs est un florero.
+cafe.arepa,una arepa,une galette de maïs,a corn cake,Quiero una arepa con queso.,Je voudrais une galette de maïs au fromage.,I’d like a corn cake with cheese.,En Colombie les recettes d’arepas varient selon les régions.
+cafe.pan,el pan,le pain,bread,¿Hay pan fresco?,Il y a du pain frais ?,Is there fresh bread?,Pour demander si un produit est disponible commence par « ¿Hay…? ».
+cafe.tarjeta,la tarjeta,la carte de paiement,the payment card,¿Puedo pagar con tarjeta?,Je peux payer par carte ?,Can I pay by card?,Avec pagar on dit con tarjeta sans article.
+cafe.efectivo,el efectivo,l’argent liquide,cash,Pago en efectivo.,Je paie en espèces.,I pay in cash.,Compare « en efectivo » et « con tarjeta ».
+cafe.propina,la propina,le pourboire,the tip,¿La propina está incluida?,Le pourboire est inclus ?,Is the tip included?,Incluida prend la terminaison féminine de propina.

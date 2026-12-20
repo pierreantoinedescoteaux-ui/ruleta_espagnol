@@ -159,3 +159,25 @@
   .lex-topic b { font-size: 19px }
   .lex-edition { font-size: 11px; letter-spacing: .08em }
 }
+#v-lexicon .lex-results h3{font:800 13px/1.3 system-ui;text-transform:uppercase;letter-spacing:.09em;margin:22px 0 4px;color:#a53225}
+#v-lexicon .known b::before{content:'✓ ';color:#007551}
+#v-lexicon .lex-example button[aria-pressed=true]{background:#005340;color:white}
+
+#btn-cafe {
+  display:flex; width:100%; justify-content:space-between; align-items:center;
+  gap:10px; text-align:left; margin:12px 0; padding:13px 16px; border:0;
+  border-radius:18px; background:#123f92; color:white; box-shadow:0 4px #08245c;
+}
+#btn-cafe small {font-size:11px; letter-spacing:.12em; color:#ffdc55; font-weight:800}
+#btn-cafe strong {display:block; font-size:19px}
+#cafe-status {font-weight:800; flex:none}
+#v-lexicon .save-word, .save-word, #v-lexicon .lex-tool, #lex-direction {
+  display:block; min-height:44px; padding:9px 13px; margin:8px 0;
+  border-radius:13px; border:1px solid #baab8a; background:#fff; color:#123977;
+  font:800 15px/1.4 Nunito,system-ui,sans-serif;
+}
+#v-lexicon .save-word[aria-pressed=true], .save-word[aria-pressed=true], #v-lexicon .lex-tool[aria-pressed=true] {background:#ffdb54; color:#132947}
+#v-lexicon .lex-tool, #lex-direction {width:100%}
+#v-lexicon .lex-sheet {background:white; padding:12px; border-radius:14px; margin:12px 0}
+.lex-sheet summary {cursor:pointer; font-weight:800; min-height:44px; padding:10px}
+.lex-sheet table {width:100%; text-align:left}

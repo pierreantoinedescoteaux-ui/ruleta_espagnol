@@ -1,3 +1,5 @@
+import { setupStars } from './stars.js';
+import { openCafe } from './cafe.js';
 import { renderLexicon } from './lexicon.js';
 import { units, courseSession } from './course.js';
 import { renderMap, openGate } from './map.js';
@@ -18,6 +20,11 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
   store.rollDay(st);
   setSound(st.settings.sound);
   const persist = () => { if (!store.save(st)) $('save-msg').textContent = 'Attention : ce navigateur ne peut pas sauvegarder. Exporte ta progression.'; };
+  setupStars(st, persist);
+  function cafeStatus() {
+    $('cafe-status').textContent = st.cafeBest == null ? 'Essayer ›' : 'Record ' + st.cafeBest + '/5 ›';
+  }
+  $('btn-cafe').onclick = () => openCafe(st, () => { persist(); cafeStatus(); });
   try { navigator.storage?.persist?.(); } catch (e) { /* optional */ }
 
   const PERSONS = ['yo', 'tú', 'él / ella / usted', 'nosotros', 'ellos / ellas / ustedes'];
@@ -38,7 +45,7 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
     window.scrollTo(0, 0);
     if (v !== 'play') mic.reset();
     else if (!busy && !$('ask').hidden && st.settings.mode === 'voice') mic.ready(true);
-    if (v === 'lexicon') renderLexicon();
+    if (v === 'lexicon') renderLexicon(st, persist);
     if (v === 'map') renderMap(st, startCourse);
   }
   function route() {
@@ -72,6 +79,7 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
     }
   }
   function renderHome() {
+    cafeStatus();
     store.rollDay(st);
     renderJourney();
     const r = store.rank(st.xp);

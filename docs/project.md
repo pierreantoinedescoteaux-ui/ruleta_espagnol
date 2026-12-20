@@ -40,3 +40,11 @@ The first change should let a learner understand a pattern, save a useful word, 
 A separate local branch contains vocabulary work (3d8fb67, 224 entries in 17 topics, including 32 word-building prompts) and an unapproved map and sprite experiment (e5a39b4). Neither commit is required to use these docs. If the vocabulary work is available, review it independently and check the service worker file list. Otherwise work against the 132 entries in main. Avoid duplicating later contributions by checking the current branch first.
 
 The direction is a colorful miniature Colombian world with nature, movement, dance and an exploration theme. Confirm one phone composition before making final assets. No new art batch, dependency, data import or voice license is approved by this brief. Record the next verified work and remaining questions here.
+
+## Café pilot · feature/cafe
+
+The branch includes 240 Lexique cards across 18 topics. The 92 additional bilingual cards were recovered independently of the art experiment. The 16 original, trilingual café entries live in data/cafe.csv. Run `python3 scripts/import-cafe.py` when editing them and add `--check` to verify the generated module. English fields are optional. A quiz direction requires complete, distinct labels throughout a set. No third-party dictionaries are bundled.
+
+Test **Commander au café** on Accueil. Five words lead into recognition, the shared tomar explanation, five typed forms and an oral comparison. The score measures unaided forms only. The oral question uses self-comparison. The existing microphone is still available in roulette. Saved items and the best score travel in the standard backup, separate from verb scheduling and course unlocks. Older entries use the Spanish and French labels as a composite save key, so migrate these keys before rewriting labels.
+
+Verified all Node suites, CSV freshness and a 390 × 844 Chromium run with bookmark, reverse word formation, English quiz, perfect café result and offline search. Offline testing registered the service worker explicitly on localhost. Check real phone audio, delayed recall and lesson pacing next. Keep the art checkpoint separate.

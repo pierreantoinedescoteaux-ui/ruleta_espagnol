@@ -1,3 +1,7 @@
+# Café pilot · 1.5 candidate
+
+Available on feature/cafe for testing. Try the guided café round, Mes mots, six café quiz directions and reverse word formation. See [handoff](project.md).
+
 # Next · Cartagena café pilot
 
 Start with vocabulary, reusable explanations and a short roulette round. See [the pilot and acceptance checks](NEXT.md), [reuse decisions](REUSE.md) and [French teaching examples](WORD-BUILDING.md). Entries below record earlier releases and ideas.
