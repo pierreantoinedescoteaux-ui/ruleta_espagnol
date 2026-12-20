@@ -8,6 +8,10 @@ The learner should know what they are trying to do, be able to try it now, and b
 
 **La plaza** teaches a practical action. All locations are open from day one. Start with one question. In social venues, prioritize talking to people. The gym opens with asking about training, then proposing a run. Equipment stays available. Preserve the selected goal when the learner leaves and put the most recent goal on Accueil. Within a visit, keep each question and draft when the learner switches between Mots and Phrases or looks something up. The dialogue offers a lookup on every turn. Returning restores the question or feedback without automatic listening. Show translations for the ungraded branches so learners can choose what to talk about. Keep the scored choices in Spanish until feedback. Reload starts a fresh round for the saved goal.
 
+## Free practice beyond the foundation
+
+For planned topic and venue free play, follow the [shared practice brief](TOPIC-PRACTICE.md). The fixed sequence below applies to foundation goals. A searchable topic can support open practice without a mandatory sequence.
+
 ## The repeatable unit
 
 1. Name one action, such as *Commander un café* or *Régler l’addition*. A place is a collection of goals. Split out unrelated tasks.

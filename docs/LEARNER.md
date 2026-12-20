@@ -9,6 +9,8 @@ These are current instructions from the learner. A newer explicit correction win
 - Provide clear independent paths. Gate the structured grammar path and let learners start any situation directly. Retain the roulette. Keep navigation searchable, with Back to the learner's prior work.
 - Teach a productive rule once per family and tense. Cover useful regular patterns early, then practise exceptions. Show French bridges, word building in both directions and their limits. Vary the examples while keeping one objective per short round.
 - Allow both recognition and production. Offer optional timed practice for familiar words and delayed recall for weak or saved items. Keep typing and tapping available alongside optional voice. An uncertain transcript should be correctable.
+- Extrapolate examples into reusable categories. Let one topic span multiple word classes. Offer vocabulary and sentence practice from search, plus the same free play beyond venue foundations. A book opens browsing. See [topic practice](TOPIC-PRACTICE.md).
+- Keep introducing unseen words in meaningful sentences. Track exposure, known-by-choice, saved favorites and demonstrated recall separately. Adjust grammar help by family and tense across paths. Offer immediate help or an optional drill with a way back. Never force a detour.
 - Prioritize talking **with people**. For example, ask someone about their routine and suggest running together. Preserve the practical equipment lesson as an option. Keep core and extra vocabulary accessible. See [the backlog](BACKLOG.md) for interests and future venues.
 
 ## World and sound

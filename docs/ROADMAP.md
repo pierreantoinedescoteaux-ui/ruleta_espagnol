@@ -12,7 +12,7 @@
 | Ready to test | The gym starts with a conversation about training and an invitation to run. | Existing learners keep their selected goal. Open *Parler de sport* from the goal menu to switch. |
 | Ready to test | **Chercher** inside a dialogue keeps the turn and feedback. Direct search shortcuts cover all 16 combinations of activity and place. | Try *dialogue gym*, choose a run, then look up *genou* on turn two. Return twice. The microphone stays off. |
 | Next design sprint | **One inland street** with several distinctive buildings. | Combine the learner’s design notes with the existing palette. Test one city on mobile before expanding. |
-| Next learning sprint | Conversations about people and interests in familiar venues. | Reuse existing tags and expressions. Choose the next topic based on what the learner tried to say. |
+| Next learning sprint | [Topic practice and venue free play](TOPIC-PRACTICE.md) from the same vocabulary and sentence generator. | Connect filtered search and learning signals first. Pilot Émotions and Gym together, including social conversation and optional tense help. |
 | Later | More regions, a customisable dancer and evolving musical celebrations. | Expand after the street and conversation tests. |
 
 ## Next decision

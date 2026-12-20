@@ -4,7 +4,7 @@ Ruleta is a French-first Spanish practice app for Colombia. Claude Code imports 
 
 ## Route each message
 
-Separate independent requests before acting. Answer questions directly. Respect corrections, cancellations, relative priority and whether the learner asked for implementation or just an idea. Continue active work unless direction changes. For each durable point, update the smallest relevant entry instead of copying the transcript or recording the same detail everywhere.
+Separate independent requests before acting. Treat examples as illustrations of a reusable need unless the learner explicitly restricts the scope. Record the principle, key examples and any rejected suggestions separately. Answer questions directly. Respect corrections, cancellations, relative priority and whether the learner asked for implementation or just an idea. Continue active work unless direction changes. For each durable point, update the smallest relevant entry instead of copying the transcript or recording the same detail everywhere.
 
 | Signal | Destination and action |
 |---|---|
@@ -18,6 +18,7 @@ Before an interruption, handoff or long context transition, refresh RESUME with 
 
 ## Read on demand
 
+- Search filters, semantic groups, word familiarity, adaptive hints, sentence generation or venue free play → [topic practice brief](docs/TOPIC-PRACTICE.md). Distinguish proposals from shipped behavior.
 - Curriculum or grammar → [LESSONS](docs/LESSONS.md), [VISION](docs/VISION.md), [word formation](docs/WORD-BUILDING.md). Early [CONTEXT](docs/CONTEXT.md) describes the original roulette.
 - Data, routes, exercises, scenes or progress → [ARCHITECTURE](docs/ARCHITECTURE.md). Check [REUSE](docs/REUSE.md) for new sources.
 - Visuals and audio → [DESIGN](docs/DESIGN.md), [SOUND](docs/SOUND.md), [IMAGES](docs/IMAGES.md). Check the latest creative decisions before generating assets.

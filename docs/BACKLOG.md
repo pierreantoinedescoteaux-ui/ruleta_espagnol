@@ -9,7 +9,10 @@
 - The current plaza uses Three.js and custom geometry in `js/plaza.js`. Compare modular building assets from Quaternius and Kenney with the existing generator. Check individual redistribution terms, visual fit, recoloring, download size, phone performance and fallback imagery. Keep assets and lighting reusable between cities. Nothing in this item has been imported yet.
 - Acceptance check: a learner recognizes three destinations without reading a menu, opens one exercise, then returns to the same street. Reduced motion and the offline fallback remain usable.
 
-## 2. Talking to people
+## 2. Topic practice and talking to people
+
+- Follow [the shared feature brief](TOPIC-PRACTICE.md) for search, browsing, recognition, recall, sentence variation and grammar support. Keep topic practice available without building a progression for every group.
+- Search gaps in 1.10.1 include *verbes émotions* returning individual cards, *pays* leading with *pagar*, and no results for *langues* or *food*. Check category coverage, aliases and ranking independently.
 
 - Make small talk a peer of task-based lessons. Extend dancing, practicing a sport, meeting up, feelings, opinions and invitations. Include a natural follow-up beyond the original topic. Reuse reviewed phrase templates and a few acceptable answer variants.
 - Prioritize running, hiking, music, culture, introductions, family and respectful dating. Later cover Montréal and bagels, Bogotá and city planning, technology, affordable community housing and local history.
