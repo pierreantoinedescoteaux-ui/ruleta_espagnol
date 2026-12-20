@@ -6,9 +6,9 @@
 
 Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are topic references.
 
-- **First contact.** A new scored word gets pronunciation, a French gloss and a natural example before the first attempt. Keep new incidental words available. Validate skips, hints, due dates, shared sense IDs and old backups against the [word policy](LEARNING-GRID.md#word-learning).
-- **Sprint.** Reproduce on Relieve by starting Gym → Sprint and choosing any answer. The music cuts out on feedback and the session has just five scored prompts. Follow the [long-round tests](LEARNING-GRID.md#sprint). Preserve musicians after mistakes. Test quiet mode, phone interruption and voice.
-- **Course and navigation.** Prototype [units 1–2](LEARNING-GRID.md#course). Teach beyond four locations and reuse the same verb sheet across modes. Rename the legacy travel route Histoires, align its presentation with the current theme and preserve search, deep links, XP and badges. Confirm that a returning learner can distinguish all four entry points and resume directly.
+- **Course and navigation.** Prototype [units 1–2](LEARNING-GRID.md#course) on the map, separate the existing grammar path and preserve progress and links. Histoires now has an unambiguous name. Test whether learners find all four entry points.
+- **Practice depth.** Extend the first three packs with linked turns where plausible answers lead to different replies. Keep coverage and licensing reports. Test hint timing on a second visit and calibrate grammar support from repeated independent production.
+- **Real phone.** Check warm-up comprehension, Sprint mix, motion, and returning from speech. Verify that a missed word should leave the next Sprint until recalled again.
 - **Pictures.** Test a small licensed set for concrete meanings. See [candidate IDs and budget](LEARNING-GRID.md#evidence). Keep a text-only fallback and check whether a picture actually improves recognition before expanding.
 
 ## 1. Inland city prototype
@@ -29,7 +29,6 @@ Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are t
 
 ### Personal vocabulary follow-ups
 
-- In Relieve, saving checks the Spanish and French pair against built-in and personal cards. Show likely matches earlier in import and manual entry. Mark an exact existing pair, link to the card and distinguish other meanings of the same word. Keep a different sense importable.
 - Later, suggest missing metadata for existing personal cards as well as new imports. Show the proposed changes, leave uncertain fields blank and preserve all supplied values, notes and progress.
 
 - Prioritize reviewed regional coverage. Check missing Colombian words such as *parcero*, evaluate licensed sources by meaning and regional context, and keep provenance. Imported entries should stay editable. Explore optional suggestions for topic, register, region and gender when there is evidence. Word count alone cannot classify expressions.
@@ -40,7 +39,7 @@ Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are t
 
 - Test real microphone recognition on the learner’s phone, especially short replies, opt-in automatic listening and returning from search. Preserve manual input.
 - Trial licensed expressive Colombian voices with French captions. Expand adaptive salsa, bachata and merengue arrangements. Use a small movement during practice and a larger dance finale at a unit gate. Always support quiet play.
-- During longer final tests, unlock a dancer and then a partner as answers accumulate. They dance together in time with the band, turn and hold a sparkling final pose for about one second. Keep the same outcome with reduced motion.
+- Reuse the Ritmo Sprint dancers in general unit finales. Unlock a dancer and then a partner as answers accumulate. They dance together in time with the band, turn and hold a sparkling final pose for about one second. Keep the same outcome with reduced motion.
 - Explore interchangeable characters, city-specific props and additional countries once one city works well.
 
 ## Ongoing

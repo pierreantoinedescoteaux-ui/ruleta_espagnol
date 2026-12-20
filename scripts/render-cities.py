@@ -324,7 +324,7 @@ def street(venue, scene, camera):
     bpy.ops.render.render(write_still=True)
 
 
-def render(builder):
+def render(builder, destination=out, quality=94):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     materials.clear()
     scene=bpy.context.scene
@@ -337,7 +337,7 @@ def render(builder):
     scene.render.resolution_percentage=100
     scene.render.image_settings.file_format='WEBP'
     scene.render.image_settings.color_mode='RGBA'
-    scene.render.image_settings.quality=94
+    scene.render.image_settings.quality=quality
     scene.view_settings.view_transform='Khronos PBR Neutral'
     scene.world=bpy.data.worlds.new('Day')
     scene.world.color=(.73,.7,.84)
@@ -353,11 +353,12 @@ def render(builder):
     cam.data.type='ORTHO'
     cam.data.ortho_scale=5.42
     builder()
-    scene.render.filepath=str(out/(builder.__name__+'.webp'))
+    scene.render.filepath=str(destination/(builder.__name__+'.webp'))
     bpy.ops.render.render(write_still=True)
     if builder in (cafe,gym,salsa,bus):
         street(builder,scene,cam)
 
-for builder in [cartagena,medellin,salento,cali,bogota,leticia,cafe,gym,salsa,bus]:
-    if not args or builder.__name__ in args:
-        render(builder)
+if __name__ == "__main__":
+    for builder in [cartagena,medellin,salento,cali,bogota,leticia,cafe,gym,salsa,bus]:
+        if not args or builder.__name__ in args:
+            render(builder)

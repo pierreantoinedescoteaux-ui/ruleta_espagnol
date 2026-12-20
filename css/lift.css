@@ -1,0 +1,12 @@
+/* 16 frames of the plaza athlete, held at full extension after two reps. */
+.gym-lift {
+  width:clamp(96px,27vw,128px);
+  aspect-ratio:11/9;
+  margin:2px auto;
+  background:url('../assets/lift.webp') no-repeat center top / 100% 1600%;
+  pointer-events:none;
+}
+@keyframes gym-press { to { background-position-y:106.666667% } }
+@media(prefers-reduced-motion:no-preference) {
+  .gym-lift { animation:gym-press 1.12s steps(16) 2 }
+}

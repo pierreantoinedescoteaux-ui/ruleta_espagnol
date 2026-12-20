@@ -94,7 +94,7 @@ test('new gym visits open social practice, saved equipment and social rounds sti
 });
 
 test('new nature topics support all six quiz directions and bilingual examples', () => {
-  assert.deepEqual(topics.slice(19), natureGroups);
+  assert.deepEqual(topics.slice(19,22), natureGroups);
   assert.equal(natureGroups.length, 3);
   for (const group of natureGroups) {
     assert.equal(group.items.length, 8);

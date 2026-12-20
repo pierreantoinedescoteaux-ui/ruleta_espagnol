@@ -1,13 +1,15 @@
-import { reportChoice } from './review.js';
-import {voiceChoices} from './voice-input.js';
+import { reportChoice, sprintReady } from './review.js';
+import { voiceChoices } from './voice-input.js';
 import { startSprintMusic, stopSprintMusic, sfx } from './audio.js';
-import { makeQuiz } from './quiz.js';
+import { openQuiz } from './quiz.js';
+import { openRecall } from './recall.js';
 import { names } from './directions.js';
-import { load } from './store.js';
+import { load, save } from './store.js';
+import { makeSprint, sprintPool, players, layersAt } from './sprint-plan.js';
 
-const seconds = 30;
+const seconds = 6;
 
-export function openSprint(group) {
+export function openSprint(group, st = load(), persist = () => save(st)) {
   const modal = document.createElement('dialog');
   modal.className = 'lex-quiz sprint';
   modal.setAttribute('aria-label', 'Sprint · ' + group.title);
@@ -23,87 +25,95 @@ export function openSprint(group) {
   const close = add(header, 'button', '×');
   close.setAttribute('aria-label', 'Fermer le sprint');
   close.onclick = () => modal.close();
+
   const bar = add(modal, 'div', '', 'sprint-bar');
-  const counter = add(bar, 'strong', '30 s');
+  const counter = add(bar, 'strong', '');
   counter.setAttribute('role', 'timer');
   const mute = add(bar, 'button', 'Rythme');
-  mute.hidden = !load().settings.sound || !(window.AudioContext || window.webkitAudioContext);
+  mute.hidden = !st.settings.sound || !(window.AudioContext || window.webkitAudioContext);
   mute.setAttribute('aria-pressed', String(!mute.hidden));
   const pause = add(bar, 'button', 'Pause');
-  pause.hidden = true;
   const progress = add(modal, 'progress', '');
-  progress.max = progress.value = seconds;
+  progress.max = seconds;
   progress.setAttribute('aria-label', 'Secondes restantes');
-  const band=add(modal,'div','','sprint-band');
-  const caption=add(band,'span','');
-  const players=['Conga','Basse','Maracas','Bongó'].map(name=>{
-    const player=add(band,'i','');
-    player.title=name;
-    player.setAttribute('aria-hidden','true');
+  const band = add(modal, 'div', '', 'sprint-band');
+  const caption = add(band, 'span', '');
+  caption.setAttribute('role', 'status');
+  const musicians = players.map(({name}) => {
+    const player = add(band, 'i', '');
+    player.title = name;
+    player.setAttribute('aria-hidden', 'true');
     return player;
   });
-  function conduct(score) {
-    band.hidden=false;
-    caption.textContent=['Ton groupe','+ Conga','+ Basse','+ Maracas','+ Bongó','¡Fiesta!'][score];
-    players.forEach((player,i)=>player.classList.toggle('on',score>i));
-  }
-  band.hidden=true;
+  const pair = add(band, 'div', '', 'sprint-pair');
+  pair.setAttribute('aria-hidden','true');
   const body = add(modal, 'div', '', 'quiz-body');
   const resume = add(modal, 'button', 'Reprendre', 'sprint-resume');
-  resume.hidden = true;
-  let listen, clearVoice, quiz, deadline, ticker, left = seconds;
+  let quiz, question, clearVoice, deadline, ticker, left = 0, paused, feedback;
+  const audible = () => mute.getAttribute('aria-pressed') === 'true';
 
-  function remaining() {
-    return deadline == null ? left : Math.max(0, (deadline - performance.now()) / 1000);
+  function conduct(score) {
+    const layers = layersAt(score);
+    const upcoming = players[layers];
+    band.classList.remove('encore');
+    band.dataset.dance = layers < 2 ? 'none' : layers === 2 ? 'solo' : 'duet';
+    caption.textContent = upcoming ? upcoming.name + ' dans ' + (upcoming.at - score) : '¡Fiesta!';
+    musicians.forEach((player,i) => player.classList.toggle('on', i < layers));
+    if (audible()) startSprintMusic(layers);
   }
-  function update() {
-    const value = remaining();
-    progress.value = value;
-    counter.textContent = value ? Math.ceil(value) + ' s' : 'Sans chrono';
-    if (!value) stop();
-  }
-  function stop() {
-    left = remaining();
-    deadline = null;
+  function freeze() {
     clearInterval(ticker);
-    stopSprintMusic();
-    pause.hidden = true;
+    if (deadline != null) {
+      left = Math.max(0, (deadline - performance.now()) / 1000);
+      deadline = null;
+    }
+    progress.value = left;
+    counter.textContent = left ? Math.ceil(left) + ' s' : 'Sans chrono';
   }
-  function beginTimer() {
+  function listen(auto) {
+    clearVoice = voiceChoices(body, body.querySelectorAll('.quiz-choices button'), group.to || 'es', auto);
     if (!left) return;
     deadline = performance.now() + left * 1000;
-    pause.hidden = false;
-    if (mute.getAttribute('aria-pressed') === 'true') startSprintMusic(quiz.summary().score, remaining);
-    ticker = setInterval(update, 80);
-    update();
+    ticker = setInterval(() => {
+      const remaining = (deadline - performance.now()) / 1000;
+      if (remaining <= 0) return freeze();
+      progress.value = remaining;
+      counter.textContent = Math.ceil(remaining) + ' s';
+    }, 80);
+  }
+  function stop() {
+    clearVoice?.();
+    freeze();
+    stopSprintMusic();
+    bar.hidden = progress.hidden = resume.hidden = true;
   }
   mute.onclick = () => {
-    const active = mute.getAttribute('aria-pressed') !== 'true';
-    mute.setAttribute('aria-pressed', String(active));
-    if (active && deadline != null) startSprintMusic(quiz.summary().score, remaining);
-    else stopSprintMusic();
+    mute.setAttribute('aria-pressed', String(!audible()));
+    if (!audible()) stopSprintMusic();
+    else if (question && !paused) conduct(quiz.summary().score);
   };
   pause.onclick = () => {
-    if (deadline == null) return;
+    if (!question || paused) return;
+    paused = true;
     stop();
-    clearVoice?.();
-    band.hidden=body.hidden=true;
+    band.hidden = body.hidden = true;
     resume.hidden = false;
     resume.focus();
   };
   resume.onclick = () => {
+    paused = false;
     resume.hidden = true;
-    band.hidden=body.hidden=false;
-    listen();
-    beginTimer();
-    body.querySelector('h2').focus();
+    band.hidden = body.hidden = bar.hidden = false;
+    progress.hidden = question.repair;
+    conduct(quiz.summary().score);
+    if (!feedback) listen(false);
+    body.querySelector(feedback ? '.quiz-next' : 'h2').focus();
   };
   function onVisibility() {
     if (document.hidden) pause.onclick();
   }
   document.addEventListener('visibilitychange', onVisibility);
   modal.onclose = () => {
-    clearVoice?.();
     stop();
     document.removeEventListener('visibilitychange', onVisibility);
     modal.remove();
@@ -114,73 +124,114 @@ export function openSprint(group) {
     const h = add(body, 'h2', text);
     h.lang = lang;
     h.tabIndex = -1;
-    h.focus({ preventScroll: true });
+    h.focus({ preventScroll:true });
     modal.scrollTop = 0;
   }
-  function begin() {
-    quiz = makeQuiz(group.items);
-    conduct(0);
-    left = seconds;
-    next();
-  }
-  function next() {
-    const question = quiz.next();
-    if (!question) {
-      const {score, recovered} = quiz.summary();
-      heading('Au premier essai', score + ' / 5');
-      add(body, 'p', left ? 'Temps de réponse cumulé · ' + Math.ceil(seconds - left) + ' s' : 'Série terminée à ton rythme.');
-      if (score < 5) add(body, 'p', 'Réponses corrigées · ' + recovered + ' / ' + (5 - score));
-      add(body, 'button', 'Rejouer', 'quiz-next').onclick = begin;
-      add(body, 'button', 'Terminer', 'quiz-back').onclick = () => modal.close();
+
+  function intro() {
+    bar.hidden = progress.hidden = band.hidden = resume.hidden = true;
+    const pool = sprintPool(group.items.filter(item => sprintReady(st, item.source || item)));
+    if (pool.length < 4) {
+      heading('Échauffement · Sans chrono', 'Prépare ton sprint');
+      add(body, 'p', 'Il te faut 4 mots familiers. Tu en as ' + pool.length + ' pour le moment.');
+      const cards = sprintPool(group.items);
+      if (cards.length >= 4) {
+        add(body, 'button', 'Découvrir les mots', 'quiz-next').onclick = () => {
+          modal.close();
+          openQuiz({...group, items:cards}, st, persist);
+        };
+      }
+      if (group.items.length) {
+        const originals = group.items.map(item => item.source || item);
+        const practice = originals.filter(item => !sprintReady(st, item));
+        add(body, 'button', 'De mémoire', 'sprint-warmup').onclick = () => {
+          modal.close();
+          openRecall(st, persist, practice.length ? practice : originals);
+        };
+      }
       return;
     }
-    const {item, options, number} = question;
-    const label = number <= 5 ? number + ' / 5' : 'Deuxième essai';
+    heading('Révision · ' + pool.length + ' mots familiers', 'Fais entrer les musiciens');
+    add(body, 'p', 'Chaque bonne réponse au premier essai compte. Une erreur ne retire aucun musicien.');
+    add(body, 'p', '6 secondes par question. À zéro, continue sans chrono, sans pénalité.');
+    add(body, 'button', 'Démarrer · 30 questions', 'quiz-next').onclick = () => begin(pool,30);
+    add(body, 'button', 'Sprint court · 5 questions', 'sprint-short').onclick = () => begin(pool,5);
+    if (!mute.hidden) bar.hidden = false;
+    pause.hidden = true;
+    counter.textContent = 'Musique';
+  }
+  function begin(pool, length) {
+    quiz = makeSprint(pool, length);
+    pause.hidden = bar.hidden = band.hidden = false;
+    next();
+  }
+  function finish(repair) {
+    stop();
+    const {score, recovered, unique, missed, length} = quiz.summary();
+    const count = layersAt(score);
+    band.classList.toggle('encore', count === 4);
+    caption.textContent = count === 4 ? '¡Fiesta!' : count + ' / 4';
+    if (!repair && audible() && count === 4) sfx.fanfare();
+    heading('Au premier essai', score + ' / ' + length);
+    add(body, 'p', unique + ' mots différents · ' + count + (count === 1 ? ' musicien' : ' musiciens'));
+    if (repair) add(body, 'p', 'Mots corrigés · ' + recovered + ' / ' + missed.length);
+    if (!repair && missed.length) {
+      add(body, 'button', 'Reprendre mes erreurs · ' + missed.length, 'quiz-next').onclick = () => {
+        quiz.repair();
+        bar.hidden = false;
+        next();
+      };
+    }
+    add(body, 'button', 'Rejouer', missed.length && !repair ? 'sprint-short' : 'quiz-next').onclick = intro;
+    add(body, 'button', 'Terminer', 'quiz-back').onclick = () => modal.close();
+  }
+  function next() {
+    const repaired = question?.repair;
+    question = quiz.next();
+    if (!question) return finish(repaired);
+    const current = question;
+    const {item, options, number, repair, total} = current;
+    feedback = false;
+    left = repair ? 0 : seconds;
+    progress.hidden = repair;
+    freeze();
+    conduct(quiz.summary().score);
+    const label = (repair ? 'Correction · ' : '') + number + ' / ' + total;
     heading(label + ' · En ' + names[group.to || 'es'], item.fr, group.from || 'fr');
     const list = add(body, 'div', '', 'quiz-choices');
     for (const answer of options) {
       const choice = add(list, 'button', answer);
       choice.lang = group.to || 'es';
       choice.onclick = () => {
-        const right = question.answer(answer);
+        if (paused || question !== current || !modal.open) return;
+        const right = current.answer(answer);
         if (right === undefined) return;
-        reportChoice(item, right, number);
+        feedback = true;
+        freeze();
         clearVoice?.();
-        conduct(quiz.summary().score);
-        stop();
-        if (number <= 5) update();
-        if (right) {
-          window.dispatchEvent(new CustomEvent('answer-feedback', { detail: { right: true } }));
-          if (mute.getAttribute('aria-pressed') === 'true') {
-            if (quiz.done()) sfx.fanfare();
-            else sfx.ok();
-          }
+        if (!repair) reportChoice(item, right);
+        if (right && !repair) {
+          conduct(quiz.summary().score);
+          window.dispatchEvent(new CustomEvent('answer-feedback', {detail:{right:true}}));
         }
         for (const option of list.children) {
           option.disabled = true;
           if (option.textContent === item.es) option.className = 'quiz-right';
           else if (option === choice) option.className = 'quiz-wrong';
         }
-        const feedback = add(body, 'div', right ? 'Bravo ! ' : 'Réponse attendue · ', 'quiz-panel');
-        feedback.setAttribute('role', 'status');
-        add(feedback, 'b', item.es).lang = group.to || 'es';
-        add(feedback, 'strong', item.example).lang = 'es';
-        add(feedback, 'div', item.translation);
-        const go = add(body, 'button', quiz.done() ? 'Voir mon score' : 'Continuer', 'quiz-next');
-        go.onclick = next;
+        const panel = add(body, 'div', right ? 'Bravo ! ' : 'Réponse attendue · ', 'quiz-panel');
+        panel.setAttribute('role', 'status');
+        add(panel, 'b', item.es).lang = group.to || 'es';
+        if (item.example) add(panel, 'strong', item.example).lang = 'es';
+        if (item.translation) add(panel, 'div', item.translation);
+        const go = add(body, 'button', number === total ? 'Voir mon score' : 'Continuer', 'quiz-next');
+        go.onclick = () => { if (question === current && !paused) next(); };
         go.focus();
       };
     }
-    listen=()=>{clearVoice=voiceChoices(body,list.children,group.to || 'es')};
-    listen();
-    progress.hidden = number > 5;
-    if (number <= 5) beginTimer();
-    else counter.textContent = 'Sans chrono';
+    listen(true);
   }
   document.body.append(modal);
   modal.showModal();
-  heading('Révision express', '5 questions en 30 secondes');
-  if (!mute.hidden) add(body, 'p', 'Tes bonnes réponses font entrer les musiciens un à un. Le rythme baisse pendant l’écoute au micro.');
-  add(body, 'p', 'Le chrono s’arrête pendant les corrections. À zéro, continue à ton rythme, sans pénalité.');
-  add(body, 'button', 'Démarrer', 'quiz-next').onclick = begin;
+  intro();
 }

@@ -1,6 +1,6 @@
 # Ruleta roadmap
 
-**Current test build • Relieve 1.12.0 • `feature/relieve`**
+**Current test build • Ritmo 1.13.0 • `feature/ritmo`**
 [Learning grid](LEARNING-GRID.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
@@ -13,17 +13,18 @@
 | Ready to test | **Chercher** inside a dialogue keeps the turn and feedback. Direct search shortcuts cover all 16 combinations of activity and place. | Try *dialogue gym*, choose a run, then look up *genou* on turn two. Return twice. The microphone stays off. |
 | Ready to test | Search *feet* or *yo hago*, open the topic and find the matching card highlighted. **Lexique → ＋** supports manual entry and [offline import](DICTIONARY.md). | Try *parche*, choose a meaning, give it a category and practise. Add a note with bullets to a built-in card. Export a backup under the gear in Réglages. |
 | Ready to test | **Carte** shows a raised Colombia and six city miniatures. **Lieux** shows four venue models. | Try a city, preview a round and find the same venue through search or the plaza. See [asset sources and recipe](IMAGES.md). |
-| First • free practice | [One engine for categories, subjects and situations](TOPIC-PRACTICE.md#repeatable-subject-workflow). Start with Course à pied. | Mine and tag vocabulary, actions and exchanges. Test varied conversations, word practice and optional tense coaching. Verify reuse with Émotions and a café conversation before scaling. |
-| Alongside • foundations | Teach a new target before testing it. Keep a single history across practice modes. | Pilot with running and a cross-topic word. Preserve existing due dates. Track exposure, recognition, help and recall separately. |
-| Next • Sprint | Longer musical rounds with continuous audio. | Develop playback and scoring independently. Use shared familiarity before enabling timed targets. Verify a miss between musician unlocks, a pool under four and answers after question five. |
-| Next • paths | Try the [home layout](LEARNING-GRID.md#home) with two mixed units beyond the four venues. | Keep Carte for Verbes, separate Histoires from Dialogue and restore all existing bookmarks. Only surface Parcours once playable. Verify a new exchange without help. |
+| Ready to test | [Pratique libre](TOPIC-PRACTICE.md) via home tiles or Lexique. Course à pied, Émotions and Au café each offer Mots, Phrases, De mémoire, Sprint and a book. | 391 distinct cards. 66 patterns produce 264 bilingual exchanges. Choose a tense detour and return to the original question. |
+| Ready to test | Guided first encounters, separate recall history, reversible Je connais and early warnings for duplicate entries. | Try Mots → Ces mots de mémoire. Four recalled answers enable Sprint in that set. Check a favorite, new card and imported alternative sense. |
+| Ready to test | Sprint lasts 30 prompts or five. The music holds through errors. Musicians join at 5, 11, 18 and 26. Gym celebrates five successes. | A pair joins the longer Sprint in stages and turns at full-band completion. Test timing, voice and volume on a physical phone. |
+| Next • course | Pilot [Faire connaissance and Parler de ses goûts](LEARNING-GRID.md#course) on the Colombia map. | Separate the 24 existing verb steps into a compact path with optional direct drills. Preserve the numerical cursor and every earned badge. Run both on a migrated backup. |
+| Next • coverage | [Audit new topics](DATA-ENRICHMENT.md), starting with people and family. Test more than one valid reply to a partner. | Review French, register, CEFR evidence and attribution. Reuse sense keys. Add new practice through data. |
 | Then | Broaden topic and venue free play, plus a small picture pilot. | Reuse the same tools in Gym and additional subjects. Expand reviewed coverage before adding more venues. Check meaning, offline size and licensing. |
 | Then • world | One inland street with several distinctive buildings. | Connect to the same venue IDs. Test recognition, speed on mobile, still fallback and Back. |
 | Later | More regions, a customisable dancer and evolving musical celebrations. | Expand after the street and conversation tests. |
 
 ## Current planning decision
 
-The [grid](LEARNING-GRID.md#grid) proposes one general course and three independently accessible practice areas. The general course is missing from Relieve. Keep the grammar route intact. Test transfer between introductions and personal interests before investing in a full curriculum. The outline, scoring thresholds and layout are proposals. Keep the current playtest URL stable during changes.
+The learner chose Colombia for the general course. Ritmo keeps the grammar route there until the mixed course is playable. Recommended migration uses a simple family and tense list for Verbes with a Medellín workshop as an optional visual theme. A general unit should require transfer to another exchange. Keep Sprint optional and separate from unit credit.
 
 ## Working agreement
 

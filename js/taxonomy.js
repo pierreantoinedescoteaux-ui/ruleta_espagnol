@@ -141,9 +141,13 @@ const byWord = new Map();
 for (const topic of topics) {
   for (const item of topic.items) {
     const key = keyFor(item);
-    const meaning = meanings.get(item.es) ?? { family: 'Vocabulaire', category: topic.title };
-    if (!byKey.has(key)) byKey.set(key, { pos: partOfSpeech(item.es), ...meaning, tags: new Set() });
+    const meaning = topic.pack ? {
+      family: {run:'Sport et santé',feel:'Vie intérieure',coffee:'Vie sociale'}[topic.pack],
+      category: item.tags[1] || topic.title
+    } : meanings.get(item.es) ?? { family: 'Vocabulaire', category: topic.title };
+    if (!byKey.has(key)) byKey.set(key, { pos: item.pos || partOfSpeech(item.es), ...meaning, tags: new Set() });
     byKey.get(key).tags.add(topic.title);
+    if(topic.pack) for(const tag of item.tags) byKey.get(key).tags.add(tag);
   }
 }
 for (const item of uniqueCards) {
@@ -169,7 +173,13 @@ tagWords('Plein air', 'la montaña|el valle|la cascada|el tucán|el loro|el cón
 
 export const collections = sets.map(({ tag, words: list, ...group }) => {
   tagWords(tag, list);
-  return { ...group, items: words(list).map(es => byWord.get(es)).filter(Boolean) };
+  const items=words(list).map(es=>byWord.get(es)).filter(Boolean);
+  const pack={course:'run',emotions:'feel'}[group.id];
+  if(pack) for(const candidate of topics.find(topic=>topic.pack===pack).items) {
+    const card=uniqueCards.find(item=>keyFor(item)===keyFor(candidate));
+    if(card && !items.some(c=>c.es===card.es || c.fr===card.fr))items.push(card);
+  }
+  return {...group,pack,items};
 });
 
 export function metadata(item) {
@@ -189,6 +199,7 @@ export const sections = new Map([
   [11, ['Pronoms et adjectifs', 'users', 'pronoms|adjectifs|pronouns|adjectives']],
   [14, ['En situation', 'map-trifold', 'noms en situation|en contexte']],
   [19, ['Corps et nature', 'mountains', 'corps et nature|body and nature']],
+  [22, ['Pratique libre', 'chats', 'pratique libre|sujets|thèmes|free practice']],
 ]);
 
 // These lists are discoverable through search without putting dozens of

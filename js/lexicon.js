@@ -7,7 +7,9 @@ import { keyFor, saved, starButton } from './stars.js';
 import { names, directions, translateQuiz } from './directions.js';
 import { wordGroups } from './word-building.js';
 import { topics, uniqueCards } from './catalog.js';
-import { practiceWords } from './review.js';
+import { openFree, freeTiles } from './free.js';
+import { openSprint } from './sprint.js';
+import { evidenceFor, observe, sprintReady, practiceWords } from './review.js';
 import { openRecall } from './recall.js';
 import { openQuiz } from './quiz.js';
 import { hasVoice, speak } from './audio.js';
@@ -31,7 +33,7 @@ function el(tag, text, cls) {
 }
 
 function saveChanges(changes) {
-  const old = {notebook:progress.notebook, saved:progress.saved, wordReview:progress.wordReview};
+  const old = {notebook:progress.notebook, saved:progress.saved, wordReview:progress.wordReview, evidence:progress.evidence};
   Object.assign(progress,changes);
   if (saveProgress() === false) {
     Object.assign(progress,old);
@@ -54,12 +56,25 @@ async function wordEditor(card, initial={}) {
   const book = progress.notebook;
   const categories = [...new Set([...book.cards.map(c=>c.category), ...collections.map(c=>c.title),
     ...facets.filter(f=>f.field!=='type').map(f=>f.title), ...topics.map(t=>t.title)])];
-  editWord({card, categories, initial, save(draft) {
+  editWord({card, categories, initial, cards:book.cards.concat(uniqueCards), openExisting(item) {
+    if (item.id?.startsWith('mine-')) return showWord(item);
+    const group = topics.findIndex(topic=>topic.items.includes(item));
+    if (group<0) return;
+    history.pushState({...history.state,lexicon:{group,item:topics[group].items.indexOf(item)}},'');
+    renderLexicon();
+  }, save(draft) {
     let next;
     try { next = createCard(draft,card,book.cards.concat(uniqueCards)); }
     catch (error) { return error.message; }
     const cards = card ? book.cards.map(c=>c.id===card.id ? next : c) : [...book.cards,next];
-    const error = saveChanges({notebook:{...book,cards}});
+    const changes = {notebook:{...book,cards}};
+    if (card && (card.es!==next.es || card.fr!==next.fr)) {
+      changes.wordReview={...progress.wordReview};
+      changes.evidence={...progress.evidence};
+      delete changes.wordReview[card.id];
+      delete changes.evidence[card.id];
+    }
+    const error = saveChanges(changes);
     if (error) return error;
     showWord(next,card);
   }});
@@ -97,8 +112,10 @@ function annotations(box, item) {
     const book = progress.notebook;
     const wordReview = {...progress.wordReview};
     delete wordReview[key];
+    const evidence={...progress.evidence};
+    delete evidence[key];
     const error = saveChanges({notebook:{...book,cards:book.cards.filter(c=>c.id!==key)},
-      saved:progress.saved.filter(id=>id!==key),wordReview});
+      saved:progress.saved.filter(id=>id!==key),wordReview,evidence});
     if (error) return alert(error);
     history.replaceState({...history.state,lexicon:{}},'');
     renderLexicon();
@@ -158,6 +175,26 @@ function entry(item, expanded, rule) {
   }
   box.append(starButton(item));
   annotations(box,item);
+  if (!rule) {
+    const status=el('small','','word-status');
+    const known=el('button','','word-known');
+    details.querySelector('summary > span').append(status);
+    box.append(known);
+    function draw(){
+      const row=evidenceFor(progress,item);
+      known.textContent=row.known?'✓ Je connais':'Je connais';
+      known.setAttribute('aria-pressed',String(!!row.known));
+      const reviewed=progress.wordReview[keyFor(item)];
+      status.textContent=sprintReady(progress,item)?'✓ Sprint':row.missed || reviewed?.missed?'À revoir':
+        row.known?'Déjà connu':row.recognized?'Reconnu':row.shown || reviewed?'Vu':'';
+    }
+    known.onclick=()=>{observe(progress,item,'known');saveProgress();draw()};
+    details.addEventListener('toggle',()=>{
+      if(details.open && !evidenceFor(progress,item).shown){observe(progress,item,'shown');saveProgress();draw()}
+    });
+    details.updateWord=draw;
+    draw();
+  }
   if (rule) {
     const mark = document.createElement('button');
     mark.type = 'button';
@@ -345,7 +382,17 @@ export function renderLexicon(st, persist) {
       recall.onclick = () => openRecall(progress,saveProgress,practiceWords(progress,group.items));
       launch.after(recall);
     }
+    if(group.pack && !state.pos && !wordClass(clean(input.value))) {
+      const phrases=el('button','Phrases','lex-launch free-launch');
+      phrases.onclick=()=>openFree(group.pack,progress,saveProgress);
+      launch.after(phrases);
+    }
     const choices = directions(group.items);
+    if (group.items.length >= 4 && choices.length) {
+      const sprint=el('button','Sprint','recall-launch');
+      sprint.onclick=()=>openSprint(group,progress,saveProgress);
+      controls.append(sprint);
+    }
     const reverse = wordGroups.slice(0, 2).includes(group);
     if (reverse) {
       choices.length = 1;
@@ -367,8 +414,8 @@ export function renderLexicon(st, persist) {
         if (from === 'noun') {
           openQuiz({ title: 'Retrouve le verbe', items: group.items.map(source => ({
             ...source, source, fr: source.es + ' · ' + source.target, es: source.base,
-          })), from: 'es' });
-        } else openQuiz(translateQuiz(group, from, to));
+          })), from: 'es' },progress,saveProgress);
+        } else openQuiz(translateQuiz(group, from, to),progress,saveProgress);
       };
     }
   }
@@ -402,6 +449,9 @@ export function renderLexicon(st, persist) {
       if (section) {
         for (let i = state.section; i < end; i++) results.append(topicLink(topics[i], i, open));
       } else {
+        const tiles=el('div','');
+        freeTiles(tiles,progress,saveProgress);
+        results.append(tiles);
         if (groups.length) {
           const shelf = el('section','','personal-shelf');
           shelf.append(el('h3','Mon carnet'));
@@ -484,3 +534,8 @@ document.addEventListener('wordschange', () => {
     renderLexicon();
   }
 });
+document.addEventListener('close',event=>{
+  if(event.target.matches?.('dialog.lex-quiz')) {
+    document.querySelectorAll('#v-lexicon details').forEach(d=>d.updateWord?.());
+  }
+},true);

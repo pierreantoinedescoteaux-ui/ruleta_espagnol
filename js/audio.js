@@ -158,15 +158,19 @@ export function setMicActive(active) {
 function schedule() {
   if (!track) return;
   // Query the browser so external speech cancellation also releases the mute.
-  if (muted()) { silence(); return; }
-  track.output.gain.value = volume * track.mix;
+  const silent = muted();
+  if (silent) {
+    silence();
+    // Advance the Sprint beat silently during dictation so it stays in time.
+    if (track.mode !== 'sprint' || hidden()) return;
+  } else track.output.gain.value = volume * track.mix;
   const now = ctx.currentTime;
   if (track.next < now) track.next = now;
   while (track.next < now + 0.12) {
-    arrange(track, track.next);
+    if (!silent) arrange(track, track.next);
     track.index = (track.index + 1) % 64;
     const bpm = track.mode === 'world' ? 104 : track.mode === 'session' ? 90
-      : 96 + Math.max(0, 30 - track.remaining()) * 1.4;
+      : 96 + 4 * track.points;
     track.next += 30 / bpm;
   }
 }
@@ -178,7 +182,7 @@ function stopTrack(mode) {
   track = null;
 }
 
-function startTrack(mode, points, remaining) {
+function startTrack(mode, points) {
   if (hidden()) return false;
   if (track?.mode === mode) {
     track.points = Math.max(track.points, points);
@@ -188,7 +192,7 @@ function startTrack(mode, points, remaining) {
   unlock();
   if (!ctx) return false;
   const mix = {world: 1, session: 0.4, sprint: 0.82}[mode];
-  track = { mode, mix, points, remaining, output: bus(), next: ctx.currentTime + 0.055, index: 0 };
+  track = { mode, mix, points, output: bus(), next: ctx.currentTime + 0.055, index: 0 };
   schedule();
   timer = setInterval(schedule, 40);
   return true;
@@ -228,9 +232,10 @@ export function startSessionMusic(points = 0) {
   return sessionEnabled && startTrack('session', points);
 }
 export function stopSessionMusic() { stopTrack('session'); }
-export function startSprintMusic(points, remaining) {
+// A layer change updates the running arrangement without resetting the beat.
+export function startSprintMusic(layers) {
   disarm();
-  return on && startTrack('sprint', points, remaining);
+  return on && startTrack('sprint', layers);
 }
 export function stopSprintMusic() { stopTrack('sprint'); }
 

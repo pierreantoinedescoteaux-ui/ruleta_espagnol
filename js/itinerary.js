@@ -17,7 +17,7 @@ export function openJourney(st, start) {
     <div class="scene" data-stop="${current}" aria-hidden="true"></div>
     <button type="button" aria-label="Fermer">×</button>
     <div class="country"><i></i> <span>COLOMBIA · ÉTAPE ${current + 1}/${chapters.length}</span></div>
-    <h2 id="itinerary-title">Mon itinéraire</h2>`;
+    <h2 id="itinerary-title">Histoires de voyage</h2>`;
   header.querySelector('button').onclick = () => dialog.close();
   dialog.append(header);
 

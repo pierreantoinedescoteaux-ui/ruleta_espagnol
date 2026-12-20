@@ -1,3 +1,5 @@
+import { openFree } from './free.js';
+import { introduce } from './introduce.js';
 import { activities } from './catalog.js';
 import { goals, nextGoal } from './route-plan.js';
 import { voiceInput, voiceChoices, stopVoice, pauseVoice } from './voice-input.js';
@@ -88,6 +90,13 @@ export function renderContexts(root, requested, st, persist) {
   let set=Number.isInteger(preset) && place.rounds[preset] ? preset : round, mode='words', time='pres', full=false, last, deck=[];
   let quiz, turn, bindVoice, resumeDialogue;
   const attempts=place.rounds.map(()=>0);
+  let reps=0;
+  function celebrate(target,earned) {
+    if(slug==='gym' && earned && ++reps%5===0) {
+      const lift=add(target,'div','','gym-lift');
+      lift.setAttribute('aria-hidden','true');
+    }
+  }
   root.dataset.place=slug;
   root.innerHTML=`<div class="contexts">
     <header><a href="#plaza" aria-label="Retour à la plaza">${icon('back')}</a>
@@ -125,7 +134,7 @@ export function renderContexts(root, requested, st, persist) {
       resumeDialogue=resume;
       document.getElementById('app-search').click();
     }),
-    sprint: () => openSprint(place.group)
+    sprint: () => openSprint(place.group,st,persist)
   };
   const panels = {words:()=>startWords(set), phrases:startPhrases};
   function selectMode(next) {
@@ -156,7 +165,7 @@ export function renderContexts(root, requested, st, persist) {
   root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));
   // The other exercise dialogs borrow the shared voice control.
   const restore = event => {
-    if (!event.target.matches('dialog.dialogue, dialog.sprint, dialog.recall, dialog.cafe-lesson')) return;
+    if (!event.target.matches('dialog.dialogue, dialog.sprint, dialog.recall, dialog.free-round, dialog.cafe-lesson')) return;
     if (!root.hidden && bindVoice && !document.querySelector('dialog[open]')) bindVoice(false);
   };
   document.addEventListener('close',restore,true);
@@ -193,6 +202,7 @@ export function renderContexts(root, requested, st, persist) {
     if(task) {
       add(get('.ctx-prompt'),'p',item.cue,'ctx-cue').lang='es';
     }
+    const assisted=!task && !retry && introduce(get('.ctx-prompt'),item,st,persist);
     const choices=get('.ctx-choices');
     const response=get('.ctx-response');
     const options=task ? item.options : turn.options;
@@ -204,7 +214,8 @@ export function renderContexts(root, requested, st, persist) {
         const right=task ? option===item.es : turn.answer(option);
         if(right===undefined)return;
         clear();
-        if (!task) reportChoice(item,right,turn.number);
+        get('.new-cue')?.remove();
+        if (!task) reportChoice(item,right,turn.number,assisted);
         feedback(right);
         for(const c of choices.children) {
           c.disabled=true;
@@ -213,6 +224,7 @@ export function renderContexts(root, requested, st, persist) {
           else c.hidden=true;
         }
         response.classList.toggle('mistake',!right);
+        celebrate(response,right && !retry);
         const line=add(response,'div','','answer-line');
         add(line,'b',right ? '¡Eso! · Bien joué' : 'Réponse · '+item.es);
         listen(line,item.example,()=>st.settings.rate);
@@ -258,6 +270,10 @@ export function renderContexts(root, requested, st, persist) {
     add(more,'button','De mémoire','ctx-link').onclick=()=>{
       clearMicForModal();
       openRecall(st,persist,practiceWords(st,place.rounds[set].items));
+    };
+    if(slug==='cafe'||slug==='gym') add(more,'button',slug==='gym'?'Course libre':'Café libre','ctx-link').onclick=()=>{
+      clearMicForModal();
+      openFree(slug==='gym'?'run':'coffee',st,persist);
     };
     if(slug==='cafe') add(more,'button','Commande guidée','ctx-link').onclick=()=>{
       clearMicForModal();
@@ -317,6 +333,7 @@ export function renderContexts(root, requested, st, persist) {
       get('.ctx-cue').hidden=true;
       const ok=grade==='exact';
       feedback(ok);
+      celebrate(result,ok);
       add(result,'b',ok?'¡Muy bien! · Très bien !':grade==='accent'?'Attention à l’accent':text?'Modèle':'Le modèle');
       add(result,'p',row.es,'answer-model').lang='es';
       if(!ok && text) add(result,'p','Ta réponse · '+text);

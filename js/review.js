@@ -19,8 +19,9 @@ function nextDay(time, n) {
 
 export function recordWord(st, item, result, now = Date.now()) {
   const key = keyFor(item.source || item);
+  observe(st,item,result);
   const prev = st.wordReview[key];
-  if (result === 'seen') {
+  if (result === 'seen' || result === 'guided') {
     // Having seen the choices is not evidence of independent production.
     if (prev || st.saved.includes(key)) return;
     st.wordReview[key] = { level:0, due:nextDay(now,1), missed:false };
@@ -51,8 +52,9 @@ export function practiceWords(st, items, now = Date.now()) {
   const due = dueWords(st, items, now);
   const picked = new Set(due);
   const more = items.filter(card=>!picked.has(card)).map(item=>({
-    item, due:st.wordReview[keyFor(item)]?.due || 0, tie:Math.random()
-  })).sort((a,b)=>a.due-b.due || a.tie-b.tie);
+    item, due:st.wordReview[keyFor(item)]?.due || 0, tie:Math.random(),
+    priority:sprintReady(st,item)?2:evidenceFor(st,item).shown?0:1
+  })).sort((a,b)=>a.priority-b.priority || a.due-b.due || a.tie-b.tie);
   return due.concat(more.map(x=>x.item)).slice(0,5);
 }
 
@@ -71,7 +73,43 @@ export function checkWord(text, item) {
   return 'miss';
 }
 
-export function reportChoice(item, right, number = 1) {
+export function reportChoice(item, right, number = 1, assisted=false) {
   if (number > 5) return;
-  window.dispatchEvent(new CustomEvent('word-choice', {detail:{item, right}}));
+  window.dispatchEvent(new CustomEvent('word-choice', {detail:{item, right, assisted}}));
+}
+
+// Keep exposure and independent production separate from the due-date schedule.
+// A correct early recall may unlock speed practice without moving a due date.
+export function validEvidence(records) {
+  return !!records && typeof records === 'object' && !Array.isArray(records) &&
+    Object.values(records).every(row => row && typeof row === 'object' && !Array.isArray(row) &&
+      Object.entries(row).every(([key,value]) => ['shown','recognized','assisted','recalled','known','missed'].includes(key)
+        && typeof value === 'boolean'));
+}
+export function evidenceFor(st, item) {
+  const key = keyFor(item.source || item);
+  return st.evidence?.[key] || {};
+}
+export function sprintReady(st, item) {
+  const key = keyFor(item.source || item);
+  return evidenceFor(st,item).recalled ?? (st.wordReview[key]?.level > 0);
+}
+export function needsIntro(st,item) {
+  const row = evidenceFor(st,item);
+  return !row.shown && !row.known && !st.wordReview[keyFor(item.source || item)];
+}
+export function observe(st,item,result) {
+  const key = keyFor(item.source || item);
+  const evidence = st.evidence ??= {};
+  const row = evidence[key] ??= {};
+  if (result === 'known') { row.known = !row.known; return; }
+  row.shown = true;
+  if (result === 'guided') row.assisted=true;
+  if (result === 'seen') row.recognized = true;
+  if (result === 'recalled') { row.recalled = true; row.missed = false; }
+  if (result === 'help' || result === 'miss') {
+    row.recalled = false;
+    row.missed = true;
+    if (result === 'help') row.assisted = true;
+  }
 }

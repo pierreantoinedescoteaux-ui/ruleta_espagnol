@@ -19,9 +19,10 @@ button:hover,header a:hover{box-shadow:inset 0 0 0 2px var(--ink)}
 nav{display:flex;gap:4px;overflow:auto;margin:18px 0 0;padding:3px 2px 9px;border-bottom:1px solid var(--rule)}
 nav button{white-space:nowrap}
 p{max-width:90ch;margin:13px 0;font-size:15px}
-.legend{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:14px;font-weight:600}
 .mark{display:inline-grid;place-items:center;border-radius:9px;font:800 18px/1 system-ui;width:31px;height:25px}
 .live{background:#cbf2e5;color:#05544a}
+.working{background:#e9dfff;color:#502970}
 .reuse{background:#ffe493;color:#70420c}
 .new{background:#ffd5dd;color:#9f194c}
 .skip{color:#b6a7ac}
@@ -60,7 +61,7 @@ p{font-size:14px}
 .matrix{table-layout:fixed}
 .matrix th:first-child{width:35%}
 .matrix tr.item td:last-child,.matrix thead th:last-child{display:none}
-.matrix thead th{font-size:11px;padding:11px 0;letter-spacing:-.03em}
+.matrix thead th{font-size:clamp(10px,2.95vw,12px);padding:11px 0;letter-spacing:-.03em}
 .matrix th:first-child{padding-left:7px}
 .matrix td,.matrix th{padding:1px}
 .matrix th button{font-size:12px}
@@ -77,13 +78,13 @@ table:not(.matrix) td:before{content:attr(data-label);display:block;font-weight:
 <nav aria-label="Sections"></nav>
 <p id="intro"></p>
 <div id="controls" class="controls">
-<div class="legend"><span><i class="mark live">✓</i> Playable</span><span><i class="mark reuse">→</i> Reuse</span><span><i class="mark new">+</i> New</span></div>
-<div id="mode"><button id="both" aria-pressed="true">Plan + today</button><button id="today" aria-pressed="false">Today only</button></div>
+<div class="legend"><span><i class="mark live">✓</i> 1.12</span><span><i class="mark working">◐</i> 1.13 preview</span><span><i class="mark reuse">→</i> Reuse</span><span><i class="mark new">+</i> New</span></div>
+<div id="mode"><button data-mode="plan" aria-pressed="true">All + ideas</button><button data-mode="ritmo" aria-pressed="false">1.13 preview</button><button data-mode="relieve" aria-pressed="false">1.12</button></div>
 </div>
 <small id="hint">Tap an exercise for motion, sound and help.</small>
 <section aria-label="Comparison"></section>
 <p id="foot"></p>
-<footer><span>Relieve 1.12.0 · Working proposal</span><a href="SOURCE_URL">GitHub notes &amp; sources →</a></footer>
+<footer><span>Relieve 1.12 · Ritmo 1.13 preview</span><a href="SOURCE_URL">GitHub notes &amp; sources →</a></footer>
 </main>
 <script>
 const data=/*DATA*/;
@@ -96,9 +97,9 @@ function add(parent,tag,text,cls){
   return el;
 }
 const narrow=matchMedia('(max-width:760px)');
-let tab='Grid',today=false;
-const classes={'✓':'live','→':'reuse','+':'new','—':'skip'};
-const status={'✓':'Playable','→':'Reuse proposed','+':'New design','—':'Unused'};
+let tab='Grid',mode='plan';
+const classes={'◐':'working','✓':'live','→':'reuse','+':'new','—':'skip'};
+const status={'◐':'Ritmo preview','✓':'Playable in Relieve','→':'Reuse proposed','+':'New design','—':'Unused'};
 for(const name of Object.keys(data)){
   const b=add(find('nav'),'button',name);
   b.onclick=()=>{tab=name;show();b.scrollIntoView({block:'nearest',inline:'nearest'})};
@@ -109,15 +110,17 @@ function show(){
   find('#intro').textContent=info.intro;
   find('#controls').hidden=find('#hint').hidden=!grid;
   find('#foot').textContent=info.foot;
-  find('#both').setAttribute('aria-pressed',!today);
-  find('#today').setAttribute('aria-pressed',today);
-  find('.legend').hidden=today;
-  find('#hint').textContent=(today?'✓ Playable in Relieve. ':'')+(today?'Tap a row for existing feedback.':'Tap a row for motion, sound and help.')+(grid&&narrow.matches?' Parc. = course, Lieux = situations, Rév. = review.':'');
+  for(const b of document.querySelectorAll('#mode button')) b.setAttribute('aria-pressed',b.dataset.mode===mode);
+  const baseline=mode==='relieve',plan=mode==='plan';
+  for(const span of document.querySelectorAll('.legend span')){
+    span.hidden=!plan && (baseline?!span.querySelector('.live'):!span.querySelector('.live,.working'));
+  }
+  find('#hint').textContent='Tap a row for details.'+(grid&&narrow.matches?' Gén. = Général, Lieux = Situations, Rév. = Révision.':'');
   const panel=find('section');
   panel.replaceChildren();
   const table=add(panel,'table',null,grid?'matrix':'');
   const head=add(add(table,'thead'),'tr'),body=add(table,'tbody');
-  const short=['Exercise','Parc.','Verbes','Mots','Lieux','Rév.',''];
+  const short=['Exercise','Gén.','Verbes','Mots','Lieux','Rév.',''];
   info.header.forEach((h,i)=>{
     const th=add(head,'th',grid&&narrow.matches?short[i]:h);
     th.scope='col';th.setAttribute('aria-label',h);
@@ -134,9 +137,9 @@ function show(){
       const content=add(details,'td');
       content.colSpan=narrow.matches?6:7;
       data.Feedback.rows[i].slice(1).forEach((v,j)=>{
-        if(today&&j>0)return;
+        if((baseline&&j>0)||(!plan&&j>1))return;
         const line=add(content,'div');
-        add(line,'b',(j?'Proposed · ':'')+data.Feedback.header[j+1]+'   ');
+        add(line,'b',data.Feedback.header[j+1]);
         line.append(' — '+v);
       });
       tr.onclick=()=>{
@@ -149,16 +152,15 @@ function show(){
       const td=add(tr,'td');
       td.dataset.label=info.header[j+1];
       if(grid&&classes[v]){
-        const mark=today&&v!=='✓'?'—':v;
+        const mark=plan||v==='✓'||(!baseline&&v==='◐')?v:'—';
         const tag=add(td,'span',mark,'mark '+classes[mark]);
-        tag.setAttribute('aria-label',status[mark]);
-      }else td.textContent=grid&&today?data.Feedback.rows[i][1]:v;
+        tag.setAttribute('aria-label',status[mark]);tag.title=status[mark];
+      }else td.textContent=grid&&!plan?data.Feedback.rows[i][baseline?1:2]:v;
     });
   });
-  if(grid&&today)head.lastChild.textContent='Current feedback';
+  if(grid&&!plan)head.lastChild.textContent=baseline?'Relieve 1.12':'Ritmo 1.13 preview';
 }
-find('#both').onclick=()=>{today=false;show()};
-find('#today').onclick=()=>{today=true;show()};
+for(const b of document.querySelectorAll('#mode button')) b.onclick=()=>{mode=b.dataset.mode;show()};
 narrow.addEventListener('change',show);
 show();
 </script>

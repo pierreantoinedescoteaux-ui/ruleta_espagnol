@@ -163,3 +163,34 @@
   text-decoration: underline;
 }
 .notebook-results a { margin-left: 14px }
+.notebook-match:not(:empty) {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 15px;
+  background: #fff0c2;
+}
+.notebook-match[data-exact=true], .notebook-results .notebook-badge[data-exact=true] {
+  color: #00584c;
+  background: #dbf5ec;
+}
+.notebook-match > div { margin-top: 4px }
+.notebook-match button {
+  display: block;
+  text-decoration: underline;
+  padding: 0;
+  color: inherit;
+}
+.notebook-results .notebook-badge {
+  background: #fff0c2;
+  border-radius: 8px;
+  padding: 4px 8px;
+  margin-top: 4px;
+  font-size: 14px;
+}
+.notebook-editor .notebook-save:disabled {
+  box-shadow: none;
+  background: #eddfd3;
+  color: #67545d;
+  cursor: default;
+}

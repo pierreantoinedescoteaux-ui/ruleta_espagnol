@@ -217,6 +217,14 @@ function wordJump(results, text) {
   if (!card) {
     const candidates = (exact.length ? exact : results.filter(row => row.score >= 65))
       .filter(row => row.hit.kind === 'card');
+    if (!exact.length && text.length >= 3 && candidates.length > 1) {
+      // A specific headword prefix outranks incidental text inside a longer chunk.
+      const heads=candidates.filter(({hit})=>{
+        const {es,fr}=topics[hit.group].items[hit.item];
+        return [es,fr].some(label=>clean(label).replace(/^(el|la|los|las|le|les|un|une|des|l) /,'').startsWith(text));
+      });
+      if(heads.length===1)return {...topicHits.get(heads[0].hit.group),item:heads[0].hit.item};
+    }
     if (candidates.length !== 1 || (!exact.length && text.length < 3)) return;
     card = candidates[0].hit;
   }
@@ -235,10 +243,16 @@ export function suggestions(query) {
   const filtered = typedTopic(text);
   if (filtered) return [filtered];
   const results = ranked(query);
+  if (['running','jogging','course a pied','correr'].includes(text)) {
+    results.sort((a,b)=>Number(b.hit.collection==='course')-Number(a.hit.collection==='course'));
+  }
   const jump = wordJump(results, text);
   const shortlist = [];
   const add = hit => {
     if (shortlist.length >= 4) return;
+    if (hit.kind==='topic' && hit.item==null && topics[hit.group]?.pack &&
+        shortlist.some(other=>cardsFor(other)?.length && collections.some(c=>
+          c.id===other.collection && c.pack===topics[hit.group].pack))) return;
     if (shortlist.some(row=>row.title===hit.title && row.kind===hit.kind ||
         sameCards(cardsFor(row),cardsFor(hit)))) return;
     shortlist.push(hit);
@@ -272,6 +286,9 @@ export function suggestions(query) {
     }
   }
   return shortlist.map(hit => {
+    if (hit.kind==='topic' && topics[hit.group]?.pack && shortlist.some(row=>row.kind==='venue' && row.title===hit.title)) {
+      return {...hit,title:'Conversation · '+hit.title};
+    }
     if (hit.kind==='collection' && shortlist.some(row=>row.kind==='venue' && row.title===hit.title)) {
       return {...hit, title:'Vocabulaire · '+hit.title};
     }

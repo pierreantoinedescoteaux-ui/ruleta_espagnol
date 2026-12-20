@@ -1,6 +1,6 @@
 import { lookup, credits, licenseURL, sourceURL, historyURL } from './dictionary.js';
 
-import { classes } from './notebook.js';
+import { classes, wordMatches } from './notebook.js';
 let sequence = 0;
 
 function editor(title) {
@@ -101,7 +101,7 @@ export function editNote({ title, note, save }) {
   show();
 }
 
-export function editWord({ card, categories = [], initial = {}, save }) {
+export function editWord({ card, categories = [], initial = {}, cards = [], openExisting, save }) {
   const { form, body, alert, submit, show } = editor(card ? 'Modifier la fiche' : 'Nouvelle fiche');
   const values = card || initial;
   let source = card?.sourceWord || '';
@@ -122,6 +122,43 @@ export function editWord({ card, categories = [], initial = {}, save }) {
   const fields = body.querySelector('.notebook-fields');
   const es = field(fields, 'es', 'Espagnol', values.es, { required: true, limit: 140, lang: 'es', placeholder: 'la mochila' });
   const fr = field(fields, 'fr', 'Français', values.fr, { required: true, limit: 140, placeholder: 'le sac à dos' });
+  const notice = document.createElement('div');
+  notice.className = 'notebook-match';
+  notice.setAttribute('role','status');
+  fields.append(notice);
+  const saveButton = form.querySelector('.notebook-save');
+  const origin = item => item.id?.startsWith('mine-') ? 'Mon carnet' : 'Lexique';
+  function checkWord() {
+    const matches = wordMatches({es:es.value, fr:fr.value}, card, cards);
+    const exact = matches[0]?.exact === true;
+    saveButton.disabled = exact;
+    notice.replaceChildren();
+    notice.dataset.exact = String(exact);
+    if (!matches.length) return;
+    const heading = document.createElement('strong');
+    heading.textContent = exact ? 'Cette fiche existe déjà.' :
+      matches[0].same ? 'Autre sens ? Tu peux ajouter une traduction différente.' :
+      'Fiche proche avec ou sans article.';
+    notice.append(heading);
+    for (const {item} of exact ? matches.slice(0,1) : matches) {
+      const row = document.createElement('div');
+      row.textContent = origin(item) + ' · ' + item.es + ' — ' + item.fr;
+      notice.append(row);
+      if (openExisting) {
+        const open = document.createElement('button');
+        open.type = 'button';
+        open.textContent = 'Ouvrir la fiche';
+        open.setAttribute('aria-label', 'Ouvrir la fiche · ' + item.es + ' — ' + item.fr);
+        open.onclick = () => {
+          submit();
+          openExisting(item);
+        };
+        row.append(open);
+      }
+    }
+  }
+  es.oninput = fr.oninput = checkWord;
+  checkWord();
   const pair = document.createElement('div');
   pair.className = 'notebook-pair';
   pair.innerHTML = '<label>Nature<select name="pos"></select></label>';
@@ -174,7 +211,7 @@ export function editWord({ card, categories = [], initial = {}, save }) {
       if (!query.value) query.value = es.value;
       search();
       query.focus();
-    } else es.focus();
+    } else { checkWord(); es.focus(); }
   }
   function search() {
     results.replaceChildren();
@@ -194,6 +231,15 @@ export function editWord({ card, categories = [], initial = {}, save }) {
       const type = document.createElement('small');
       type.textContent = match.pos;
       choice.append(head, meaning, type);
+      const found = wordMatches(match, card, cards)[0];
+      if (found) {
+        const badge = document.createElement('span');
+        badge.className = 'notebook-badge';
+        badge.dataset.exact = String(found.exact);
+        badge.textContent = origin(found.item) + ' · ' + (found.exact ? 'Déjà enregistré' :
+          (found.same ? 'Autre traduction' : 'Fiche proche') + ' · ' + found.item.fr);
+        choice.append(badge);
+      }
       choice.onclick = () => {
         source = match.es;
         es.value = match.es;

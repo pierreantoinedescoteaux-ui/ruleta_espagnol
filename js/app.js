@@ -1,3 +1,4 @@
+import { freeTiles } from './free.js';
 import { setupSearch } from './search.js';
 import { goals, route as venueOrder } from './route-plan.js';
 import { verbButton } from './verb-sheet.js';
@@ -32,6 +33,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   configureAudio(st.settings);
   const persist = () => { if (store.save(st)) return true; $('save-msg').textContent = 'Attention : ce navigateur ne peut pas sauvegarder. Exporte ta progression.'; return false; };
   setupStars(st, persist);
+  freeTiles($('free-topics'),st,persist);
 
   function refreshReview() {
     const count = dueWords(st,uniqueCards.concat(st.notebook.cards)).length;
@@ -44,7 +46,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     }
   }
   window.addEventListener('word-choice', ({detail})=>{
-    recordWord(st,detail.item,detail.right ? 'seen' : 'miss');
+    recordWord(st,detail.item,detail.right ? (detail.assisted ? 'guided' : 'seen') : 'miss');
     persist();
     refreshReview();
   });

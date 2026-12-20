@@ -135,10 +135,21 @@ def sprint(page, url):
     }""")
     page.goto(url+'#situations/cafe')
     page.click('[data-mode=sprint]')
+    page.wait_for_selector('.sprint-warmup')
+    page.click('.sprint header button')
+    page.evaluate('''async()=> {
+      const store=await import('./js/store.js');
+      const {recordWord}=await import('./js/review.js');
+      const st=store.load();
+      for (const item of (await import('./js/cafe-data.js')).cafe.items) recordWord(st,item,'recalled');
+      store.save(st);
+    }''')
+    page.reload()
+    page.click('[data-mode=sprint]')
     page.click('.sprint .quiz-next')
     page.click('.sprint-bar button:last-child')
     page.click('.sprint-resume')
-    for turn in range(5):
+    for turn in range(30):
         answer = page.evaluate("""async()=> (await import('./js/cafe-data.js'))
             .cafe.items.find(c=>c.fr===document.querySelector('.sprint h2').textContent).es""")
         if turn == 0:
@@ -147,11 +158,12 @@ def sprint(page, url):
         else:
             page.locator('.sprint .quiz-choices').get_by_text(answer, exact=True).click()
         page.wait_for_selector('.sprint .quiz-panel')
-        assert page.locator('.sprint-band .on').count() == min(turn+1,4)
+        assert page.locator('.sprint-band .on').count() == sum(turn+1>=n for n in [5,11,18,26])
         page.click('.sprint .quiz-next')
-    assert '5 / 5' in page.inner_text('.sprint h2')
+    assert '30 / 30' in page.inner_text('.sprint h2')
+    assert page.is_visible('.sprint-band.encore .sprint-pair')
     rows = page.evaluate('Object.values(JSON.parse(localStorage.getItem("ruleta.v1")).wordReview)')
-    assert len(rows) == 5 and all(row['level'] == 0 and not row['missed'] for row in rows)
+    assert len(rows) == 16 and all(row['level'] == 1 and not row['missed'] for row in rows)
 
 
 def recall(page, url):
@@ -451,20 +463,22 @@ def category_search(page, url):
     assert page.locator('.find-result').count()==1
     page.click('.find-result')
     page.wait_for_selector('.lex-filter')
-    assert page.locator('.lex-results details').count()==3
+    assert page.locator('.lex-results details').count()>=3
+    count=page.locator('.lex-results details').count()
     page.click('.recall-launch')
-    assert page.get_attribute('.recall progress','max')=='3'
+    assert page.get_attribute('.recall progress','max')==str(min(count,5))
     page.click('.recall header button')
     page.click('.lex-filter')
-    assert page.locator('.lex-results details').count()==8
+    assert page.locator('.lex-results details').count()>=28
     page.click('.lex-toggle')
     page.fill('#lex-query','verbes')
-    assert page.locator('.lex-results details').count()==3
+    assert page.locator('.lex-results details').count()>=3
+    count=page.locator('.lex-results details').count()
     page.click('.recall-launch')
-    assert page.get_attribute('.recall progress','max')=='3'
+    assert page.get_attribute('.recall progress','max')==str(min(count,5))
     page.click('.recall header button')
     page.fill('#lex-query','')
-    assert page.locator('.lex-results details').count()==8
+    assert page.locator('.lex-results details').count()>=28
     page.click('.lex-back')
     page.wait_for_selector('#global-query')
     assert page.input_value('#global-query')=='verbes émotions'
@@ -530,10 +544,11 @@ def search_navigation(page,url):
     page.click('.lex-back')
     page.wait_for_selector('#global-query')
     first('running')
-    assert page.input_value('.set-pick')=='3'
+    page.wait_for_selector('.free-launch')
+    assert page.locator('.lex-results details').count() >= 59
     page.click('a[data-v=lexicon]')
     page.wait_for_selector('.lex-categories')
-    assert page.locator('.lex-section').count()==6
+    assert page.locator('.lex-section').count()==7
     page.click('.lex-toggle')
     page.fill('#lex-query','Jim')
     page.click('.lex-global')
@@ -548,11 +563,75 @@ def search_navigation(page,url):
     page.wait_for_selector('.lex-quiz[open]')
 
 
+def free_practice(page,url):
+    page.goto(url)
+    page.evaluate('navigator.serviceWorker.register("sw.js").then(()=>true)')
+    page.wait_for_function('navigator.serviceWorker.controller !== null')
+    page.context.set_offline(True)
+    page.reload()
+    for pack in ['run','feel','coffee']:
+        page.click(f'#free-topics [data-free="{pack}"]')
+        page.wait_for_selector('.free-round .free-line')
+        initial=page.inner_text('.free-line')
+        page.click('.free-modes button:last-child')
+        assert page.locator('.free-book details').count() >= (59 if pack=='run' else 30)
+        page.click('.free-book header button')
+        assert page.inner_text('.free-line')==initial
+        for i in range(5):
+            if i==1:
+                current=page.inner_text('.free-line')
+                page.click('.free-grammar .verb-button')
+                page.click('.verb-next')
+                page.click('.verb-close')
+                page.click('.free-grammar button:last-child')
+                for _ in range(3):
+                    page.fill('.mini-lesson input','test')
+                    page.click('.mini-lesson .quiz-next')
+                    page.click('.mini-lesson .quiz-next')
+                assert page.inner_text('.free-line')==current
+            page.locator('.free-round .quiz-choices button').first.click()
+            page.wait_for_selector('.free-round .quiz-panel strong')
+            page.click('.free-round .quiz-next')
+        assert '/ 5' in page.inner_text('.free-round h2')
+        page.click('.free-round .quiz-next')
+        assert page.locator('.free-round .quiz-choices button').count()==4
+        assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
+        page.click('.free-round header button')
+    page.click('#free-topics [data-free=run]')
+    page.click('.free-modes button:first-child')
+    for n in range(5):
+        choices=page.locator('dialog.lex-quiz:not(.free-round) .quiz-choices')
+        fr=page.inner_text('dialog.lex-quiz:not(.free-round) h2')
+        answer=page.evaluate("""async fr=>(await import('./js/free-data.js')).packs[0].items.find(x=>x.fr===fr).es""",fr)
+        choices.get_by_text(answer,exact=True).click()
+        page.click('dialog.lex-quiz:not(.free-round) .quiz-next')
+    page.get_by_text('Ces mots de mémoire',exact=True).click()
+    for n in range(5):
+        fr=page.inner_text('.recall h2')
+        answer=page.evaluate("""async fr=>(await import('./js/free-data.js')).packs[0].items.find(x=>x.fr===fr).es""",fr)
+        page.fill('.recall input',answer)
+        page.click('.recall [type=submit]')
+        page.click('.recall .quiz-next')
+    page.click('.recall .quiz-next')
+    page.locator('.free-modes').get_by_text('Sprint',exact=True).click()
+    page.wait_for_selector('.sprint-short')
+    page.click('.sprint header button')
+    page.click('.free-round header button')
+    page.goto(url+'#situations/gym')
+    for turn in range(5):
+        answer=page.evaluate("""async()=> (await import('./js/catalog.js')).places[3]
+            .rounds[document.querySelector('.set-pick').value].items
+            .find(i=>i.fr===document.querySelector('.ctx-prompt h2').textContent).es""")
+        page.locator('.ctx-choices').get_by_text(answer,exact=True).click()
+        if turn<4: page.click('.ctx-go')
+    page.wait_for_selector('.gym-lift')
+
+
 def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [free_practice, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

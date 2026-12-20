@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {createCard, personalGroups, personalResults, validNotebook} from '../js/notebook.js';
+import {createCard, wordMatches, personalGroups, personalResults, validNotebook} from '../js/notebook.js';
 import {load, exportData, importData} from '../js/store.js';
 import {metadata} from '../js/taxonomy.js';
 import {recordWord, dueWords} from '../js/review.js';
@@ -48,4 +48,27 @@ test('custom category names, terms and tags route to the group within four sugge
   assert.equal(results[0].cardId,item.id);
   for (const q of ['mes soirees','salsa','GYM']) assert.equal(personalResults(cards,q,[])[0].collection,group.id);
   assert.equal(personalResults(cards,'Cali',[]).length,0);
+});
+
+test('early matches distinguish an exact pair, another sense and the current edited card',()=>{
+  const old=createCard(draft,null,[]);
+  const other=createCard({...draft,fr:'le patch'},null,[old]);
+  const pair={es:'  EL   PARCHE  ',fr:'Le PATCH'};
+  assert.deepEqual(wordMatches(pair,null,[old,other]),[
+    {item:other,exact:true,same:true},{item:old,exact:false,same:true},
+  ]);
+  assert.deepEqual(wordMatches(pair,{...other},[other]),[]);
+  assert.throws(()=>createCard({...draft,...pair},old,[old,other]),/existe déjà/);
+  assert.equal(wordMatches({...draft,fr:''},null,[old])[0].exact,false);
+  assert.deepEqual(wordMatches({es:' ',fr:''},null,[old]),[]);
+});
+
+test('built-in words without IDs are included and omitted articles only suggest a match',()=>{
+  const foot={es:'el pie',fr:'le pied'};
+  assert.equal(wordMatches(foot,null,[foot])[0].exact,true);
+  assert.throws(()=>createCard({...draft,...foot},null,[foot]),/existe déjà/);
+  assert.deepEqual(wordMatches({es:'pie',fr:'Pied'},null,[foot]),[{item:foot,exact:false,same:false}]);
+  for(const [es,other] of [['sí','si'],['año','ano'],['habló','hablo']]) {
+    assert.deepEqual(wordMatches({es,fr:'mot'},null,[{es:other,fr:'mot'}]),[]);
+  }
 });

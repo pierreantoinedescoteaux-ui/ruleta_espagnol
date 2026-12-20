@@ -24,3 +24,44 @@
 .sprint-band i.on{filter:none;opacity:1}
 @keyframes tocar{to{background-position-y:114.285714%}}
 @media(prefers-reduced-motion:no-preference){.sprint-band i.on{animation:tocar .65s steps(8) infinite}}
+.sprint :is(.sprint-short,.sprint-warmup) {
+  display:block; width:100%; margin-top:10px; color:var(--teal);
+  background:#e1f4ec; border:1px solid #b4dbce;
+}
+.sprint-band span {flex:1; text-align:center; font-size:clamp(14px,4.2vw,18px)}
+.sprint .sprint-bar {position:sticky;top:0;z-index:1}
+
+/* Keep the dancers in the existing strip while the clock runs. */
+.sprint-pair {display:none; aspect-ratio:3/2; position:relative; pointer-events:none}
+.sprint-band:is([data-dance=solo],[data-dance=duet]) {gap:0}
+.sprint-band:is([data-dance=solo],[data-dance=duet]) i {flex-basis:12%}
+.sprint-band:is([data-dance=solo],[data-dance=duet]) .sprint-pair {
+  display:block; flex:0 0 27%;
+  background:url('../assets/pair.webp') no-repeat 0 0 / 300% 1600%;
+}
+.sprint-band[data-dance=duet] .sprint-pair {background-position-x:50%}
+.sprint-band.encore {
+  display:grid; grid-template-columns:1fr 1fr 3.4fr 1fr 1fr;
+  align-items:end; padding:12px 6px 3px;
+}
+.sprint-band.encore span {grid-column:1/-1; margin:0; font-size:21px; color:#a1174d}
+.sprint-band.encore .sprint-pair {
+  grid-area:2/3;
+  background-position:100% 100%;
+}
+.sprint-band.encore .sprint-pair::before,
+.sprint-band.encore .sprint-pair::after {
+  content:""; position:absolute; width:15%; aspect-ratio:1;
+  background:#ed8b00; top:13%; left:-12%;
+  clip-path:polygon(50% 0,64% 35%,100% 50%,64% 65%,50% 100%,36% 65%,0 50%,36% 35%);
+}
+.sprint-band.encore .sprint-pair::after {left:97%; top:2%; background:#e03065}
+@keyframes bailar {from{background-position-y:0%} to{background-position-y:100%}}
+@keyframes destello {from{scale:0;rotate:-60deg} 65%{scale:1.35} to{scale:1;rotate:0deg}}
+@media(prefers-reduced-motion:no-preference) {
+  .sprint-band:not(.encore) .sprint-pair {animation:bailar 1.12s steps(16,jump-none) infinite}
+  /* Hold the salute until the learner moves on. The controls stay active. */
+  .sprint-band.encore .sprint-pair {animation:bailar 1s steps(16,jump-none) both}
+  .sprint-band.encore .sprint-pair::before,
+  .sprint-band.encore .sprint-pair::after {animation:destello .42s .87s both}
+}

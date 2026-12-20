@@ -27,6 +27,8 @@
 <link rel="stylesheet" href="css/recall.css">
 <link rel="stylesheet" href="css/verb-sheet.css">
 <link rel="stylesheet" href="css/search.css">
+<link rel="stylesheet" href="css/free.css">
+<link rel="stylesheet" href="css/lift.css">
 </head>
 <body>
 
@@ -65,6 +67,7 @@
   </div>
   <div class="ticket">
     <div class="today"><span id="score"><i>★</i> <b id="st-xp"></b> XP</span><span id="rank-line"></span><span><b id="st-streak"></b> j de suite</span><span>Record · <b id="st-best"></b></span></div>
+    <div id="free-topics" role="group" aria-label="Pratique libre"></div>
     <div class="boarding">
       <button id="route-open">
         <img alt="" src="assets/cities/cartagena.webp">
@@ -107,7 +110,7 @@
     <h2>La plaza</h2>
     <div class="streets"></div>
     <button id="btn-cafe" aria-haspopup="dialog"><span><small>CARTAGENA · 5 PHRASES</small><strong>Commande guidée</strong></span><span id="cafe-status"></span></button>
-    <button id="stories" class="big alt" aria-haspopup="dialog">Dialogues</button>
+    <button id="stories" class="big alt" aria-haspopup="dialog">Histoires</button>
   </div>
   <dialog id="journey"></dialog>
 </section>
@@ -264,7 +267,7 @@
       <label class="chip file">Importer<input id="imp" type="file" accept=".json,application/json"></label>
     </div>
     <p id="save-msg" role="status" class="sub"></p>
-    <p class="release">Ruleta · Relieve · 1.12.0</p>
+    <p class="release">Ruleta · Ritmo · 1.13.0</p>
   </div>
 </section>
 

@@ -129,3 +129,7 @@ Switched to icon-only navigation and grouped settings while keeping the same loc
 Replaced old navy page styling with shared cream, plum, berry, yellow and teal colors. Added a Blender relief, six regional miniatures, four venue tiles and matching practice backgrounds. Source meshes stay outside the offline cache. [Rendering and reuse](IMAGES.md).
 
 A simulated phone session reached Bogotá, previewed a locked round and opened Salsa through the plaza. Changed locked trophies to locks after the mixed signal was reproduced. Verified mobile layouts, six city jumps, visible pins and offline venue loading. The interactive plaza and progress format are unchanged.
+
+## Ritmo 1.13 • feature/ritmo
+
+The three free-practice packs share recognition, recall and review. 391 distinct cards now support 25 topics. The 264 exchange variants use 66 reviewed patterns. The offline source audit checks CEFR and vocabulary leads before adoption. The long Sprint and Gym use animated plaza performers. Read [current priorities](ROADMAP.md) before acting on earlier entries. Colombia is reserved for the mixed curriculum when ready. No Pages release in this pass.

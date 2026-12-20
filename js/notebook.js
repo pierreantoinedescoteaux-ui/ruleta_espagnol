@@ -19,6 +19,24 @@ export function validNotebook(book) {
     Object.values(book.notes).every(n=>text(n,2000));
 }
 
+// Preserve accents (sí/si, hablo/habló) and ñ. The dictionary usually omits
+// articles, so suggest nearby entries without blocking a different wording.
+const headword = value => identity(value).replace(/^(?:el|la|los|las|un|una|unos|unas) /, '');
+export function wordMatches(draft, existing, cards) {
+  const es = identity(draft.es);
+  if (!hasWord(es)) return [];
+  const fr = identity(draft.fr);
+  const bare = headword(es);
+  const matches = [];
+  for (const item of cards) {
+    if (existing && (item === existing || (existing.id && item.id === existing.id))) continue;
+    const same = identity(item.es) === es;
+    if (!same && headword(item.es) !== bare) continue;
+    matches.push({ item, exact: same && identity(item.fr) === fr, same });
+  }
+  return matches.sort((a,b) => Number(b.exact) - Number(a.exact) || Number(b.same) - Number(a.same));
+}
+
 export function createCard(draft, existing, cards) {
   const id = existing?.id || 'mine-'+(globalThis.crypto?.randomUUID?.() ||
     Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
@@ -28,7 +46,7 @@ export function createCard(draft, existing, cards) {
   card.category ||= 'À classer';
   card.category = cards.find(c=>c.category && fold(c.category)===fold(card.category))?.category || card.category;
   if (!validCard(card)) throw new Error('Vérifie le mot, sa traduction et la longueur des champs.');
-  if (cards.some(c=>c.id!==id && identity(c.es)===identity(card.es) && identity(c.fr)===identity(card.fr))) {
+  if (wordMatches(card,existing,cards)[0]?.exact) {
     throw new Error('Cette fiche existe déjà. Ouvre-la pour y ajouter une note.');
   }
   return card;

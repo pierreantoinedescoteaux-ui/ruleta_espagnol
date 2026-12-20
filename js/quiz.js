@@ -1,3 +1,5 @@
+import { openRecall } from './recall.js';
+import { introduce } from './introduce.js';
 import { reportChoice } from './review.js';
 import { voiceChoices } from './voice-input.js';
 import { sfx } from './audio.js';
@@ -24,6 +26,7 @@ export function makeQuiz(items) {
   let recovered = 0;
 
   return {
+    studied: () => [...new Set(cards.slice(0,5).map(card=>card.source || card))],
     next() {
       const item = cards[index];
       if (!item) return null;
@@ -51,7 +54,7 @@ export function makeQuiz(items) {
   };
 }
 
-export function openQuiz(group) {
+export function openQuiz(group,st,save) {
   const modal = document.createElement('dialog');
   modal.className = 'lex-quiz';
   modal.setAttribute('aria-label', 'Quiz · ' + group.title);
@@ -96,7 +99,11 @@ export function openQuiz(group) {
     add(panel, 'div', 'À toi dans Speak', 'quiz-label');
     add(panel, 'p', !practice.example ? 'Utilise ce mot dans une phrase à voix haute.' : 'Dis cette phrase à voix haute, puis essaie de la reformuler sans regarder.');
     example(panel, practice);
-    add(body, 'button', 'Rejouer', 'quiz-next').onclick = begin;
+    if(st) add(body, 'button', 'Ces mots de mémoire', 'quiz-next').onclick = () => {
+      modal.close();
+      openRecall(st,save,quiz.studied());
+    };
+    add(body, 'button', 'Rejouer', st?'quiz-back':'quiz-next').onclick = begin;
     add(body, 'button', 'Terminer', 'quiz-back').onclick = () => modal.close();
   }
   function advance() {
@@ -107,6 +114,7 @@ export function openQuiz(group) {
     const label = number <= 5 ? 'Question ' + number + ' / 5' : 'Deuxième essai ' + (number - 5) + ' / ' + (5 - quiz.summary().score);
     heading(label + ' · En ' + names[group.to || 'es'], item.fr);
     body.querySelector('h2').lang = group.from || 'fr';
+    const assisted=st && number<=5 && introduce(body,item,st,save);
     const list = add(body, 'div', '', 'quiz-choices');
     const feedback = add(body, 'div', '');
     feedback.setAttribute('role', 'status');
@@ -118,7 +126,8 @@ export function openQuiz(group) {
       button.onclick = () => {
         const right = question.answer(es);
         if (right === undefined) return;
-        reportChoice(item, right, number);
+        reportChoice(item, right, number, assisted);
+        body.querySelector('.new-cue')?.remove();
         clearVoice();
         if (right) sfx.ok(); else sfx.miss();
         if (right) window.dispatchEvent(new CustomEvent('answer-feedback', { detail: { right: true } }));

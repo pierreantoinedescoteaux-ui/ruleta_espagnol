@@ -26,3 +26,9 @@ Version 1.7 uses [FreePats Spanish classical guitar](https://freepats.zenvoid.or
 - **Priorité à la parole** — Le micro interrompt la synthèse. Le micro et la synthèse rendent l’accompagnement et les effets silencieux. Passer à un autre onglet arrête la lecture. Le volume musical `musicVolume` va de 0 à 100, avec 60 par défaut. Le réglage `sound` contrôle les effets et le rythme du sprint.
 
 Lancer `node --test tests/audio.test.mjs` pour vérifier les transitions, les échantillons et les coupures avec une horloge simulée. Sur téléphone, vérifier aussi la clarté des exemples parlés, la reprise après une autorisation refusée et le silence immédiat en arrière-plan.
+
+## Ritmo playtest
+
+Sprint keeps one transport through answers. The band advances at 5, 11, 18 and 26 first-try successes. Slow or missed responses keep the current layers. Microphone input ducks the mix. Test this on a real phone before changing the balance.
+
+A voice search turned up [Bogotá street audio](https://freesound.org/people/proyectosonidosias/sounds/447168/) and [VamosPorEl](https://freesound.org/people/Envywolf/sounds/392806/). The first preview narrates directions with a quiet vamos at the end. The second is a chuckle. Neither is used. Seek short expressive recordings with creator permission and clear redistribution terms. Keep pronunciation separate from celebrations.

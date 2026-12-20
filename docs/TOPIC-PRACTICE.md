@@ -1,8 +1,13 @@
 # Topic practice and venue free play
 
-**Feature brief for future work • baseline 1.12.0.** The learner wants to practise a concept wherever it comes up. Examples illustrate the pattern. They do not define the limits of the catalog. The first pilot, controls, thresholds and labels below are proposals unless explicitly settled. Keep the existing grammar path, venue foundations and roulette.
+**Ritmo 1.13.** The first three packs work offline. Home tiles open a five-prompt round. Mots, De mémoire, Sprint and the book are adjacent. Lexique and search include the sets. The remainder describes the broader target. Arbitrary filters currently support word practice where available. They do not generate arbitrary sentences.
 
-**Search update in 1.10.2.** Global suggestions are capped at four. A query like *verbes émotions* opens one topic with a removable word-class filter. Typing *verbes* inside the topic also narrows the list. Existing recall and quiz modes use that subset where available. Individual words belong in the topic or Lexique. Direct topic sentence practice, exposure tracking and adaptive hints below are still planned.
+## Production recipe
+
+1. Run `node scripts/subject.mjs "Course à pied" courir footing rythme carrera` or supply a new bilingual seed list. Inspect matched cards, target meanings, verbs, frames and dictionary leads separately. The local report includes dictionary provenance. Keep raw outputs outside the app. Use [context mining](CONTEXT-SOURCES.md) and the [level and topic audit](DATA-ENRICHMENT.md) to fill gaps.
+2. Write reviewed French and Spanish slot pairs, aims, frame pairs and compatible replies in js/free-data.js. Each group needs at least four distinct choices. Use @ for a meaning and # for a conjugation. Supply the matching infinitive, tense and person. Include a non-conjugation model per group and at least two distinct supported verbs per pack. Check every variant for agreement, elision, temporal cues and plausible response.
+3. Register the pack with a stable ID. Add the semantic family in js/taxonomy.js, reuse existing cards with their exact sense keys and add aliases where useful. Include a [topic object](IMAGES.md) in the offline list. Check global search, word-class filtering and existing history. Keep the home shortlist compact as the library grows.
+4. Run `node tests/free-engine.test.mjs`, inspect examples(id) and run the mobile suite. Ritmo has 59 running cards across 12 aims, 36 emotion cards across eight aims and 39 café cards across eight aims. Some verbs overlap. Rotation weights the previous round, misses, new material and demonstrated recall. Each reply is a model response. Branching conversations remain a separate venue exercise.
 
 ## What the learner should be able to do
 
@@ -26,7 +31,7 @@ Use the existing visual vocabulary of bold Colombian colors, reusable symbols an
 
 ## Repeatable subject workflow
 
-Relieve varies the person, tense and a few complements around one verb per place. The running dialogue and goal use authored lines. The following is the next build priority, still unimplemented.
+Relieve varies the person, tense and a few complements around one verb per place. The running dialogue and goal use authored lines. Ritmo adds the following subject workflow alongside those lessons.
 
 1. **Describe the scope.** A category such as Émotions groups meanings. A subject such as Course à pied links several categories and actions across places. A situation such as a café conversation draws on several subjects, social aims and roles. Overlap is intentional. Keep this as metadata behind existing search and practice routes.
 2. **Mine and tag.** Give a script the subject, ES/FR aliases, optional English aliases and conversational aims. Reuse the catalog, dictionary and reviewed candidates from scripts/mine-contexts.py. Propose related words, multiword chunks, actions, typical questions, replies and collocations. Deduplicate by meaning and preserve sources. Flag gaps for bilingual review. Produce a core set and a substantial extension set that feed the book, search, Mots and Phrases together.
@@ -65,7 +70,7 @@ Use small optional records keyed to stable IDs in the existing local save. Keep 
 
 **Still to calibrate.** The learner's 30% and 70% examples illustrate different support levels. They are not cutoffs. Decide how much evidence is sufficient, how to weight recent results, whether to show a percentage and how to handle optional confidence levels after testing. Avoid a misleading score from a single answer. Preserve manual help at every level.
 
-## Implementation order and checks
+## Regression checks and further coverage
 
 1. **Audit and connect data.** In the 1.10.1 audit, `js/taxonomy.js` derives 82 overlapping groups from 281 cards. The Émotions tag has eight cards across four word types. The narrower Sentiments category has two. `verbes émotions` returns individual words. Reuse the filtered search available since 1.10.2. Test accents, synonyms, mixed types, sparse filters and navigation back.
 2. **Separate learning signals.** Reuse `js/stars.js` identities and `js/review.js` scheduling. Its “seen” event schedules recall and cannot represent all exposure. `js/store.js` holds self-grades per form. `js/lesson.js` already fades help using course progress or ratings. Keep recent objective evidence distinct. Test legacy saves, restored backups, marking an unseen word and undoing the mark.

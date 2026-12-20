@@ -1,43 +1,58 @@
 # Ruleta • Learning paths
 
-Compare Relieve 1.12.0 (45eb358) with the proposed next version. This is a working plan. Edit the tables here when a feature ships. The [roadmap](ROADMAP.md) sets delivery order.
+Relieve 1.12.0 is the baseline. Ritmo 1.13 is a working build on feature/ritmo. The Colombia map will host the general course. That migration is pending. [Roadmap](ROADMAP.md) · [Sources](#evidence)
 
 ## Grid
 
-One guided course, three ways to practise freely. Révision follows the learner everywhere. Checks include tools currently buried in menus.
+The map still teaches conjugation in both builds. The future Général path takes learners across Colombia. Verbes, Vocabulaire and Situations stay independently accessible.
 
-| Exercise | Parcours | Verbes | Vocabulaire | Situations | Révision | Shared feedback |
+| Exercise | Général | Verbes | Vocabulaire | Situations | Révision | Shared cue |
 |---|---|---|---|---|---|---|
-| First encounter | + | → | → | → | — | Hear it · French meaning |
+| First encounter | → | → | ◐ | ◐ | — | Hear it · meaning |
 | Mots · choose | → | ✓ | ✓ | ✓ | → | Answer + example |
 | Picture choice | + | — | + | + | — | Reveal label |
 | De mémoire | → | ✓ | ✓ | ✓ | ✓ | Speak or type |
-| Complete a sentence | → | ✓ | → | ✓ | → | Reveal full line |
-| Phrases · vary forms | → | → | → | ✓ | — | Tense table |
+| Complete a sentence | → | ✓ | ◐ | ✓ | → | Reveal full line |
+| Phrases · vary forms | → | → | ◐ | ✓ | — | Tense table |
+| Pratique libre | → | → | ◐ | ◐ | — | Vary each turn |
 | Dialogue · take turns | → | — | — | ✓ | — | Reply + translation |
 | Roulette | — | ✓ | — | — | ✓ | Spin + model line |
-| Targeted conjugation | → | ✓ | — | ✓ | ✓ | Highlight ending |
+| Targeted conjugation | → | ✓ | ◐ | ✓ | ✓ | Highlight ending |
 | Règles · word families | → | — | ✓ | — | → | Show pattern |
 | Histoires · travel | → | — | — | ✓ | — | Scene change |
-| Sprint · timed | → | → | → | ✓ | → | Build the band |
+| Sprint · timed | → | → | ◐ | ✓ | → | Build the band |
 | Défi · checkpoint | + | ✓ | — | ✓ | — | Milestone finale |
 
-✓ Playable · → Reuse a working tool in a new place · + New design needed · — Leave out. Révision covers due items and past errors. Sprint always stays optional. The existing targeted exercise in Situations is café only. Histoires is the proposed label for Mon itinéraire.
+✓ Relieve · ◐ Ritmo preview · → Proposed reuse · + New design · — Omit. A check means the tool exists somewhere on that path. For instance, Relieve has a targeted café exercise. Sprint stays optional. Révision spans all paths.
+
+## Paths
+
+At a glance. The two middle columns describe the product and current work. The right-hand columns are proposals. Use a single cue per moment and a still pose for reduced motion.
+
+| Path | Relieve 1.12 | Ritmo 1.13 preview | Proposed visuals and motion | Proposed sound and milestone |
+|---|---|---|---|---|
+| Général | No mixed course. The Colombia map serves grammar. | Map still serves grammar. | Travel across the 3D map. New city props and a partner join at each gate. | A regional motif on arrival. A salsa or bachata pair dance and a full band after the unit. |
+| Verbes | Six cities, 24 grammar stops, spinning reels and swipeable verb tables. | Reuse the table and a three-form detour in free practice. | One simple family and tense path. Consider a Medellín workshop with changing tools and a cable car. | One beat per reel. A short flourish on passing a tense challenge. |
+| Vocabulaire | Illustrated categories, a notebook, choice and recall. | Three 3D tiles, new-word cue, Sprint band and partner dance. | A shoe, heart or cup reacts to a streak. Keep answer choices still. | Layer instruments in Sprint. A small translated cheer follows a streak. |
+| Situations | 3D plaza, rendered venues and dialogues. | Au café free play. Intro in Mots. Gym lifts after five successful answers. | Extend the Gym approach to other venues. | Match the action to a short rhythm. A local voice says ¡Eso! with Voilà ! beneath. |
+| Révision | Due words and verb errors. | Evidence separates exposure, help and recall. | Bring back the original card or scene. Mark a recovery discreetly. | Optional soft confirmation. Skip long celebrations during correction. |
+
+Recorded local cheers and location-specific finales remain design targets. Existing Spanish pop-ups include French glosses. Device speech can read examples.
 
 ## Home
 
-One primary action resumes Parcours. Below it, three compact destinations open independent practice. Keep the magnifier and settings as icons. Surface Révision only when useful. Going directly to Gym never requires finishing a grammar gate.
+One main action resumes Général once it is playable. Three compact entries open independent practice. Search and settings stay icons. Show Révision only when useful.
 
-| Entry | Where it lives today | First tap in the proposal | What progress means |
+| Entry | Current access | Proposed first tap | Preserve |
 |---|---|---|---|
-| Parcours | Missing | Start or resume one practical objective. Small list icon previews upcoming units. | Can use the skill in a new exchange. One course bookmark. |
-| Verbes | Grammaire, Carte, Roulette, Conjugaison and the A–Z list in Lexique | Resume the Colombia map. Keep Roulette, drill and verb meanings reachable directly. | Keep the six-city route, its gates and separate tense history. |
-| Vocabulaire | Lexique and search | Open visual topics, saved cards and personal sets. Pick a category to practise. | Recall by meaning across categories. No compulsory topic order. |
-| Situations | Lieux, Plaza and four places | Scroll a street of places. Choose a venue to resume its goal. Keep the book secondary. | Each place remembers its goal. After the core, offer varied free play. |
-| Histoires | Lieux → Plaza → Dialogues → Mon itinéraire | Put Histoires inside Situations. Reserve Dialogue for conversations. Keep old links working. | Preserve the five travel badges, XP and unlocks. |
-| Révision | Due words and errors | Resume a short mixed review. Return to the original activity afterward. | Follow due dates and errors. Never advance a course gate from tapping a choice. |
+| Général | No mixed course yet | Resume a practical objective. The map previews cities and skills. | A separate course bookmark and evidence of transfer. |
+| Verbes | Grammaire, Carte, Roulette, Conjugaison and Lexique | Resume the simple verb sequence or choose a tense directly. | Migrate each completed grammar stop, gate and tense record. |
+| Vocabulaire | Lexique and search | Choose a topic, saved card or personal set. | Recall by meaning, with no required topic order. |
+| Situations | Lieux, Plaza and four venues | Choose a place or continue its goal. Keep the book secondary. | Each place remembers its goal. Offer free play beyond the core. |
+| Histoires | Plaza → Histoires | Put Histoires in Situations. Reserve Dialogue for conversation. | Keep travel links, five badges, XP and unlocks. |
+| Révision | Due words and errors | Resume a short review and return afterward. | Due dates and retries. A choice alone cannot advance a gate. |
 
-A topic groups meanings such as feelings. A situation combines several topics, people and actions. A unit teaches an ability like inviting someone out. The same card can serve all three. Only the course and grammar map need a required sequence. Keep one shared set of learning evidence and separate bookmarks.
+A topic groups meanings. A situation combines several topics, people and actions. A unit teaches an ability. Share cards and learning evidence while keeping bookmarks separate. Anyone can go straight to Gym.
 
 ## Course
 
@@ -58,29 +73,30 @@ Pilot gate proposal. Require one unassisted production and one appropriate follo
 
 ## Feedback
 
-Each row pairs a teaching moment with a visual or sound. Today describes the existing baseline. The other columns are design targets. Only the active cue should compete for attention.
+What happens in each exercise. Open a row in Grid for the same comparison. The final two columns are design ideas.
 
-| Moment | Today | Motion or world | Sound | Help or pop-up |
+| Exercise | Relieve 1.12 | Ritmo 1.13 preview | Proposed motion and sound | Proposed help and pop-up |
 |---|---|---|---|---|
-| First encounter | Book and examples on demand | One small card in place | Play Spanish | Meaning + translated line |
-| Mots | Choice feedback | One tile settles | Soft beat | Brief correction |
-| Picture choice | No teaching images | Still image, label on reveal | Say the noun | Article + meaning |
-| De mémoire | Recall and grading | Turn over the card | Listen after trying | Model answer and retry |
-| Complete a sentence | Goal application, drills | Fill the missing span | Play full sentence | Translation below |
-| Phrases | Place and verb prompts | Quiet venue behind text | Lower music for speech | Verb icon on target |
-| Dialogue | Branches and lookup | Speaker reacts on turn | Quiet while listening | Search and return |
-| Roulette | Spinning reels | Reels settle in sequence | Short rhythmic stop | Swipe tense table |
-| Targeted conjugation | Table and corrections | Animate changed ending | Single accent | Exception or pattern |
-| Règles | Selected pairs and examples | Align roots and suffixes | Optional pronunciation | Rule, limits and counterexample |
-| Histoires | Travel cloze rounds | Pan between scenes | Short local motif | Bilingual scene recap |
-| Sprint | Four players, brief loop | Musician joins on threshold | Continuous layered groove | Count to next player |
-| Défi | City and story challenges | Larger dance in current city | Band finale | Outcome and next goal |
+| First encounter | Book and examples on demand | In-place cue with meaning, available example and optional audio | Reveal one card and play Spanish | Skip if familiar |
+| Mots · choose | Choice feedback | Cue on first exposure | One tile settles on a beat | Brief correction |
+| Picture choice | No image exercise | 3D art identifies topics only | Show the picture, then say the noun | Reveal article and meaning |
+| De mémoire | Speak or type, graded reply | Independent recall unlocks eligibility for Sprint | Flip the card after a try | Offer the model and retry |
+| Complete a sentence | Goal prompts and drills | New free rounds with vocabulary or verb blanks | Fill the gap, then play the line | Keep translation visible |
+| Phrases · vary forms | Place and verb prompts | Free rounds vary reviewed slots | Still venue, duck music during speech | Conjugation icon on the target |
+| Pratique libre | No cross-topic generator | Five prompts. Course à pied, Émotions, Au café. 3D topic tiles and translated replies. | Move the topic object at completion | Return to the same task after any lookup |
+| Dialogue · take turns | Branching replies and lookup | Existing dialogue flow | Character reacts to a turn. Quiet during speech. | Suggest an appropriate follow-up |
+| Roulette | Reels and model line | Existing reels | Match each stop to percussion | Carry the selected tense into drills |
+| Targeted conjugation | Table and corrections | Three forms then return to the free prompt | Accent the changed ending | Show the exception or pattern once |
+| Règles · word families | Selected pairs and examples | Existing practice | Align stems, then pronounce the forms | Include limits and a counterexample |
+| Histoires · travel | Mon itinéraire fill-in rounds | Existing travel chapters | Pan between scenes with a short motif | Bilingual recap |
+| Sprint · timed | Five prompts, animated band | 30 or 5 prompts. Four layers, solo at 11, duet at 18 and a full-band spin finale. | Venue-specific performers | Translated cheer on each unlock |
+| Défi · checkpoint | City and story challenges | Existing gates | A pair dances in the city to a band finale | Show what unlocked |
 
-Reuse existing Spanish cheers with French underneath at streaks and milestones. Keep corrections clear. Respect sound settings and reduced motion. Offer still poses and text cues. Never cover answer choices, run a timer behind help or resume recording after lookup without an explicit action.
+Keep corrections clear. Never cover choices or run a timer behind help. Respect audio settings. After lookup, wait for a tap before resuming the microphone.
 
 ## Word learning
 
-Proposed shared policy for scored targets. New background words can always appear with optional glosses. A learner can skip a familiar introduction. Keep saving a word independent of knowing it.
+Ritmo records exposure, recognition and recall. These are the wider teaching targets. New background words can always appear with optional glosses. A learner can skip a familiar introduction. Keep saving a word independent of knowing it.
 
 | State | What appears | What counts | Next use |
 |---|---|---|---|
@@ -96,14 +112,14 @@ Store evidence by stable sense and direction. Reuse the existing review schedule
 
 ## Sprint
 
-Keep the band. The values below are tunable for a playtest. Relieve runs five scored choices in 30 seconds, then allows untimed completion. The score survives misses, but the audio stops during feedback on every answer.
+Relieve has five scored choices and interrupts the music during feedback. Ritmo separates scoring, music and the timer. Use these checks in playtests.
 
-| Rule | Proposed playtest | Test case |
+| Rule | Ritmo preview | Test case |
 |---|---|---|
-| Length | 30 scored prompts. Keep a short option. Try 6 seconds per prompt with an untimed fallback. | A learner can finish all 30 without rushing corrections. |
+| Length | 30 scored prompts or 5 for a short round. At 6 seconds continue untimed without penalty. | A learner can finish all 30 without rushing corrections. |
 | Music | Start with a quiet pulse. Add conga at 5, bass at 11, maracas at 18 and bongó at 26 correct first attempts. | Each unlock costs 5, 6, 7 then 8 more successes. At 10 plus a miss, the next success still unlocks bass. |
 | Miss | Keep time in the music. Freeze the answer timer during feedback. Add no points and remove no players. | Hear the same lineup before and after a correction. |
-| Pool | Use familiar targets. Rotate through the eligible pool before repeating. Vary distractors and avoid adjacent repeats. | Ten salsa cards can support 30 prompts. Show unique words separately from attempts. |
+| Pool | Require four distinct prompts recalled independently. Rotate through the eligible pool before repeating. Vary distractors and avoid adjacent repeats. | Ten eligible cards can support 30 prompts. Show unique words separately from attempts. |
 | Small set | With fewer than four unambiguous choices offer untimed discovery or recall. | Fresh install can learn immediately without a timed guessing game. |
 | Retries | Separate repairs from scored attempts. A retry cannot add a musician or duplicate a review event. | Correct answers 6 through 30 count. A double tap counts once. |
 | Finish | Celebrate the band reached, then offer missed words. No gate depends on speed. | A perfect round gets four players plus a finale. A quiet round has the same scoring. |
@@ -118,15 +134,15 @@ Keep exercise behavior shared. Let the caller supply the selected words, task, t
 | Verb sheet | verb-sheet.js, map, Lexique, drill, roulette, Phrases, café, exact search | Pass the target infinitive, tense and person from course, dialogue, choice and recall. Use feedback in Sprint. | For tengo open tener in present. For tuve open past. Swipe or arrows change the sheet only. Keep drafts and mark revealing help. |
 | Word evidence | stars.js, review.js, recall.js, store.js | Resolve a shared sense ID across topics, places, course and notebook. Record exposure, assistance and first attempts. | Test ambiguous senses, backup and restore. Keep personal data local. |
 | Grammar hints | lesson.js and conjugate.js | Use the same family × tense evidence in every prompt. Show infinitive + icon when familiar. | A regular -ar success never hides an irregular form or another tense. Help stays optional. |
-| Course runner | course.js and store.advanceCourse for verbs, route-plan.js for places | Give mixed units stable IDs, objectives, skill links and references to existing exercises. Separate completion from cursor. | No replay of earned cities or badges. No invented mixed-course credit. |
-| Quiz and music | quiz.js, sprint.js, review.js, audio.js | Give Sprint its own length and first-attempt flag. Separate music playback from timer and feedback. | Remove the five-item review cutoff for Sprint. Keep five-card lessons unchanged. |
+| Course runner | course.js and store.advanceCourse for verbs, route-plan.js for places | Reserve the map for Général after migrating existing grammar progress to Verbes. Give mixed units stable IDs. | No replay of earned cities or badges. No invented mixed-course credit. |
+| Quiz and music | quiz.js, sprint.js, review.js, audio.js | Ritmo separates the Sprint loop, score and repairs. | Keep checks for question 30, retries and five-card lessons. |
 | Conversation | situations.js, existing dialogues and travel cues | Recombine reviewed slots with meaning, agreement, tense and allowed replies. | No arbitrary noun swaps. Offer word practice when sentence coverage is thin. |
 | World and rewards | map.js, rendered venues, rewards.js, existing band | Reuse city, camera, musician and cheer cues across exercises. Vary scale by milestone. | Keep search shortcuts, still fallback and offline play. |
 | Book and return | Existing category search, filters, place book and dialogue lookup | Use a book icon on every practice screen. Keep the active target in view. | Back restores the exact turn, input and feedback. No auto-listening. |
 
 ## Inventory
 
-Audit of Relieve. The four places are a small playable subset. Coverage matters more than a raw word count.
+Relieve baseline and Ritmo additions. The dictionary is for lookups. Card counts include phrases and rules.
 
 | Area | Available | Boundary |
 |---|---|---|
@@ -134,7 +150,10 @@ Audit of Relieve. The four places are a small playable subset. Coverage matters 
 | Verbes | 67 infinitives, five tenses including conditional, guided and free Roulette, targeted drills, A–Z quiz. | Conditional is outside the map. A tense skill does not measure general proficiency. |
 | Mon itinéraire | Five XP or badge chapters, ten travel lessons, 40 fill-in cues and five challenges. | Cocora, Salento, Cali, Medellín and Cartagena. Verb practice in stories. Not a mixed course. |
 | Situations | Café 4 goals, Gym 4, Salsa 2, Transports 3. 59 cards across 13 goals. | Goal selection is a bookmark. Four focal verbs for place phrases. |
-| Lexique | 281 distinct practice cards in 22 topics, including expressions, rules and verb meanings. 222 cards outside the four places. | 82 overlapping filters. Some sets are too small for choice rounds. 40 cards have English glosses. |
+| Lexique · Relieve | 281 distinct practice cards in 22 topics, including expressions, rules and verb meanings. 222 cards outside the four places. | 82 overlapping filters. Some sets are too small for choice rounds. 40 cards have English glosses. |
+| Lexique · Ritmo | 391 distinct cards in 25 topics. 135 overlapping filters. | 110 additional sense keys. Avoid counting the same verb multiple times. |
+| Free practice · Ritmo | 59 running, 36 feelings, 39 coffee. 66 patterns, 264 variants. | Model replies. These are five-question rounds, separate from open-ended conversation. |
+| Source matching | ELELex matched 228 cards by form and class. Apera matched 143 forms or lemmas. | Review candidates only. No automatic CEFR grades. |
 | Notebook | Wiktionnaire via Kaikki. 29,887 senses for 23,487 Spanish strings. | Offline lookup and personal import. These entries have no automatic lesson sequence or checked practice context. |
 | LibreLingo | Three modules with 13 skills in the Spanish-from-English course. Grouping by skill is useful. | No imported curriculum. Different teaching language and conflicting license notices. |
 | Tatoeba and MorphyNet | Earlier scripts identified 5,801 candidate sentence links and 919 French-linked verb–noun pairs. | Review meaning, regional usage, translation and credits before shipping. Candidates are not lessons. |
@@ -142,9 +161,9 @@ Audit of Relieve. The four places are a small playable subset. Coverage matters 
 
 ## Evidence
 
-Export the interactive grid and editable workbook with `python3 scripts/learning-grid.py /path/outside/repo` and openpyxl. Changes in a downloaded workbook remain local. Update this file to share decisions. Keep Grid and Feedback rows in the same order.
+Export the interactive grid and editable workbook with `python3 scripts/learning-grid.py /path/outside/repo` and openpyxl. Changes in a downloaded workbook remain local. Update this file to share decisions. Use identical exercise names in Grid and Feedback.
 
-- App files under [js](../js/) include catalog.js, taxonomy.js, course.js, chapters.js, itinerary.js, trip.js, quiz.js, sprint.js and review.js. Count cards by the shared key in stars.js, never by summing overlapping filters.
+- App files under [js](../js/) include free-data.js, free-engine.js, free.js, introduce.js, sprint-plan.js, catalog.js, taxonomy.js, course.js, chapters.js, itinerary.js, trip.js, quiz.js, sprint.js and review.js. Count cards by the shared key in stars.js, never by summing overlapping filters.
 - [Lesson rules](LESSONS.md) · [Topic practice](TOPIC-PRACTICE.md) · [Dictionary](DICTIONARY.md) · [Reuse audit](REUSE.md) · [Candidate mining](CONTEXT-SOURCES.md)
 - [LibreLingo course manifest](https://github.com/LibreLingo/LibreLingo-ES-from-EN/blob/main/course/course.yaml) · [OpenMoji SVG source](https://github.com/hfg-gmuend/openmoji/tree/master/color/svg) · [OpenMoji licensing](https://openmoji.org/faq/)
 - Optional image experiment. Script an allowlist by sense ID using 1F9B6, 1F9B5, 270B, 1F412, 1F98B, 1F99C and 1F9A5. Include creator, license, attribution and modification details for CC BY-SA 4.0. Keep the offline pilot under 50 KB. Give text alternatives and keep scored recall free of visual hints.
