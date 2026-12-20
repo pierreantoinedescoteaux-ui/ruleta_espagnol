@@ -1,5 +1,11 @@
 import { pauseVoice } from './voice-input.js';
 
+// A nested exercise only contributes preferences while its own gear is open.
+const localPanels = new WeakMap();
+export function localSettings(owner, build) {
+  localPanels.set(owner, build);
+}
+
 // These are the same controls as the full Réglages page. Moving the nodes
 // keeps their IDs, accessible descriptions, save handlers and audio hooks.
 export function setupQuickSettings(st, _persist, { pauseMic, renderSettings, renderHome }) {
@@ -21,7 +27,7 @@ export function setupQuickSettings(st, _persist, { pauseMic, renderSettings, ren
     <div class="quick-body"></div>`;
   modal.querySelector('button').onclick = () => modal.close();
   const body = modal.querySelector('.quick-body');
-  let highlighted, timer;
+  let highlighted, timer, local;
   function highlight(group) {
     clearTimeout(timer);
     highlighted?.classList.remove('settings-highlight');
@@ -38,6 +44,8 @@ export function setupQuickSettings(st, _persist, { pauseMic, renderSettings, ren
     window.speechSynthesis?.cancel();
     owner.querySelector('.sprint-bar:not([hidden]) button:last-child:not([hidden])')?.click();
     renderSettings();
+    local = localPanels.get(owner)?.();
+    if (local) body.append(local);
     const first = groups.find(group => group.key === key);
     for (const group of [first,...groups.filter(g => g !== first)]) {
       body.append(group.heading,group.panel);
@@ -51,6 +59,8 @@ export function setupQuickSettings(st, _persist, { pauseMic, renderSettings, ren
   modal.onclose = () => {
     if (modal.open) return;
     window.speechSynthesis?.cancel();
+    local?.remove();
+    local = null;
     for (const {heading,panel} of groups) after.before(heading,panel);
     modal.remove();
     // Keep Sprint's local rhythm switch in sync if sound was just toggled.

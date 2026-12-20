@@ -48,10 +48,22 @@ test('all built-in example words have a local entry or an exact dictionary headw
 
 test('generated lines, partner replies and table examples are covered too', async () => {
   const { packs } = await import('../js/free-data.js');
-  const { examples } = await import('../js/free-engine.js');
+  const { examples, variations } = await import('../js/free-engine.js');
   const { VERBS, TENSES, SUBJECTS } = await import('../js/verbs.js');
   const { tableExample } = await import('../js/verb-sheet.js');
-  const lines = packs.flatMap(p => examples(p.id).flatMap(e=>[e.es,e.reply]));
+  const { createExchange } = await import('../js/exchange.js');
+  const lines = packs.flatMap(p => [...examples(p.id), ...variations(p.id)]
+    .flatMap(e=>[e.es,e.reply,...(e.alternatives||[])]));
+  for(const {id} of packs) for(const initiator of [true,false]) for(let i=0;i<20;i++) {
+    const scene=createExchange(id,{initiator,random:()=>i/20});
+    while(scene.turn){
+      const {prompt,options,target}=scene.turn;
+      if(prompt)lines.push(prompt.es);
+      for(const option of options)lines.push(option.es,...(option.alternatives||[]));
+      const {reply}=scene.choose(target??(i%options.length));
+      if(reply)lines.push(reply.es);
+    }
+  }
   for(const verb of [...VERBS,{inf:'entrenar'}]) for(const tense of Object.keys(TENSES)) {
     for(const person of SUBJECTS) lines.push(tableExample(verb.inf,tense,person).es);
   }

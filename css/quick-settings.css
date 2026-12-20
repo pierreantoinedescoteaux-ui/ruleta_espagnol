@@ -37,3 +37,19 @@ dialog header button.quick-gear {padding:0; flex:none; display:grid; place-items
   .quick-body .prefs {padding-inline:11px}
   .quick-body .prefs label {font-size:15px}
 }
+
+/* Per-topic choices stay inside the same settings sheet as the microphone. */
+.flow-settings .prefs select {max-width:64%; font-size:16px}
+.flow-settings p {font-size:14px; line-height:1.35; color:var(--mute); margin:8px 2px 10px}
+.flow-profile {background:var(--card); padding:0 14px; border-radius:17px; margin-top:10px}
+.flow-profile summary {cursor:pointer; line-height:46px; font-weight:800}
+.flow-profile p {margin-top:0}
+.flow-profile label {
+  display:grid; grid-template-columns:30% 1fr; align-items:center; gap:6px;
+  padding-bottom:10px; font-weight:800;
+}
+.flow-profile input {
+  font:inherit; font-size:16px; font-weight:650; min-height:44px;
+  padding:6px 10px; background:var(--bg); color:var(--ink);
+  border:1px solid var(--line); border-radius:12px;
+}

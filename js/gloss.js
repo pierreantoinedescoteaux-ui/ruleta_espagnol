@@ -42,6 +42,9 @@ const common = {
   duelen:'doler · faire mal (au pluriel)', torcí:'torcer · j’ai tordu', estiro:'estirar · j’étire',
   brazos:'bras', tardamos:'tardar · mettre du temps · nosotros', loros:'perroquets',
   cóndores:'condors', cuántos:'combien de', monos:'singes', huellas:'traces / empreintes',
+  salgamos:'salir · sortons', sirve:'servir · convient / sert', parece:'parecer · semble',
+  cuentas:'contar · tu racontes / tu comptes', compartamos:'compartir · partageons',
+  seis:'six', kilómetro:'kilomètre', cada:'chaque', vez:'fois',
   kilómetros:'kilomètres', metros:'mètres', corredores:'coureurs', años:'ans / années', consejos:'conseils',
   equivocarme:'equivocarse · me tromper', torta:'gâteau', limonada:'citronnade',
   salento:'Salento · ville de Colombie', san:'saint', antonio:'Antonio · nom propre',
@@ -58,6 +61,7 @@ const common = {
   daba:'dar · donnait · me daba miedo = ça me faisait peur', apenas:'à peine / tout juste',
   meses:'mois', mudarme:'mudarse · déménager', trabajabas:'trabajar · tu travaillais',
   buen:'bon · devant un nom masculin', invito:'invitar · j’invite / c’est moi qui paie',
+  quisiera:'querer · je voudrais (demande polie)', gustó:'gustar · a plu (passé)',
   agua:'eau', bien:'bien', gracias:'merci', más:'plus', hay:'il y a',
 };
 const entries = new Map();

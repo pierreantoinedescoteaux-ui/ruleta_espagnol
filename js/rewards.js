@@ -6,7 +6,7 @@ const lines = [
 ];
 let next = 0, previous;
 export function cheer(streak = 1, multiplier = 1) {
-  const host = document.querySelector('dialog[open]') || document.body;
+  const host = [...document.querySelectorAll('dialog[open]')].at(-1) || document.body;
   previous?.remove();
   const node = document.createElement('div');
   node.className = 'cheer';

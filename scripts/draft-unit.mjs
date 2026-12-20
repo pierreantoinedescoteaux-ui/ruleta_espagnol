@@ -1,6 +1,7 @@
 // Offline editor. No access to browser saves. See docs/UNIT-DRAFTS.md.
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { expandFrame } from '../js/frames.js';
 import { packs, inFrench } from '../js/free-data.js';
 import { uniqueCards } from '../js/catalog.js';
 import { keyFor } from '../js/stars.js';
@@ -124,10 +125,38 @@ export function audit(unit) {
     if (duplicates.has(norm(c.es))) errors.push('Deux sens sous la même clé de livre · ' + c.es);
     duplicates.add(norm(c.es));
   }
+  // Validate the same product as the app, against cards from this draft.
+  // Retain the original fixtures as a separate list for regression checks.
+  const named = [], dimensions = [], items = [...targets.values()];
+  if (unit.frames !== undefined && !Array.isArray(unit.frames)) errors.push('Liste de modèles attendue');
+  const ids = new Set();
+  for (const frame of Array.isArray(unit.frames) ? unit.frames : []) {
+    try {
+      if (ids.has(frame.id)) throw Error('Identifiant de modèle en double · ' + frame.id);
+      ids.add(frame.id);
+      const rows = [...expandFrame({groups, items}, frame)];
+      const slots = Object.fromEntries(Object.keys(frame.slots).map(name =>
+        [name, distinct(rows.map(r => r.slots[name].es)).length]));
+      dimensions.push({id:frame.id, role:frame.role, aim:frame.aim, target:frame.target, slots,
+        variants:rows.length, targets:distinct(rows.map(r => r.headword)), tenses:distinct(rows.map(r=>r.tense).filter(Boolean))});
+      for (const row of rows) {
+        for (const es of [row.es, ...row.alternatives || []]) {
+          if (prompts.has(es)) errors.push('Réponse en double · ' + es);
+          prompts.add(es);
+        }
+        if (translations.has(row.fr)) errors.push('Traduction en double · ' + row.fr);
+        translations.add(row.fr);
+        if (/\b(de le |à le |de [aeiouéèê])/i.test(row.fr)) warnings.push('Élision à vérifier · ' + row.fr);
+        named.push(row);
+      }
+    } catch (error) { errors.push(error.message); }
+  }
   return { summary: { targets: targets.size, forms, classes: Object.fromEntries(classes),
     aims: groups.length, frames: byAim.reduce((n,g) => n + g.frames, 0), variants: variants.length,
+    namedFrames: dimensions.length, namedVariants: named.length,
+    alternatives: named.reduce((n,r)=>n+(r.alternatives?.length || 0),0),
     verbs: [...skills], errors: distinct(errors), warnings: distinct(warnings) },
-    byAim, cards: [...targets.values()], variants };
+    byAim, cards: items, variants, dimensions, named };
 }
 
 // New subjects consume the JSON produced by subject.mjs. Keep dictionary
@@ -136,7 +165,8 @@ export function draft(id, discovery) {
   const pack = packs.find(p => p.id === id);
   if (pack && discovery) throw Error('Identifiant déjà utilisé');
   if (!pack && !discovery?.subject) throw Error('Sujet inconnu · ' + id);
-  const unit = { id, title: pack?.title || discovery.subject, groups: structuredClone(pack?.groups || []) };
+  const unit = { id, title: pack?.title || discovery.subject, groups: structuredClone(pack?.groups || []),
+    frames: structuredClone(pack?.frames || []) };
   if (!pack) {
     const pools = new Map();
     for (const card of discovery.cards) {

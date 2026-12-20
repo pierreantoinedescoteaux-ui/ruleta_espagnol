@@ -1,3 +1,5 @@
+import { expandFrame } from './frames.js';
+import { checkWord } from './review.js';
 import { packs, inFrench } from './free-data.js';
 import { VERBS } from './verbs.js';
 import { conjugate } from './conjugate.js';
@@ -31,6 +33,12 @@ function exercise(group,pattern,word,random) {
 export function examples(id) {
   return subject(id).groups.flatMap(group =>
     group.lines.flatMap(pattern => group.words.map(word => exercise(group,pattern,word,()=>0))));
+}
+
+// The original one-slot fixtures stay independent from the newer products.
+export function variations(id) {
+  const pack = subject(id);
+  return (pack.frames || []).flatMap(frame => [...expandFrame(pack, frame)]);
 }
 
 function subject(id) {
@@ -74,7 +82,7 @@ function weighted(items,weight,random) {
 // Only vary pronouns when the frame identifies the subject independently.
 // Avoid dropping names (Ana), objects (me/te/nos), or a contrastive tú también.
 export function sentenceTarget(row, input) {
-  if (!row.inf) return row.es;
+  if (!row.inf) return row.alternatives?.find(es => checkWord(input, {es}) === 'exact') || row.es;
   const subject = ['yo','tú',null,'nosotros'][row.person];
   if (!subject) return row.es;
   const starts = (s,word) => s.replace(/^[¿¡\s]+/,'').toLowerCase().startsWith(word+' ');

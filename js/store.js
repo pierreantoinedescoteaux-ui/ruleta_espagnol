@@ -1,3 +1,4 @@
+import { validSkills } from './flow.js';
 import { validRepairs } from './repairs.js';
 import { validNotebook } from './notebook.js';
 // Progress, spaced repetition and session picking. Saved in localStorage on the device.
@@ -40,6 +41,7 @@ export function load() {
     dayCount: s.dayCount || 0, bestCombo: s.bestCombo || 0, total: s.total || 0,
     settings: { ...DEFAULT_SETTINGS, ...(s.settings || {}), tenses: { ...DEFAULT_SETTINGS.tenses, ...((s.settings || {}).tenses || {}) } },
     notebook: validNotebook(s.notebook) ? s.notebook : {cards:[],notes:{}},
+    flowSkills: validSkills(s.flowSkills) ? s.flowSkills : {},
     repairs: validRepairs(s.repairs) ? s.repairs : [],
     evidence: validEvidence(s.evidence) ? s.evidence : {},
     wordReview: validReviews(s.wordReview) ? s.wordReview : {},
@@ -173,6 +175,8 @@ export function importData(text) {
   const o = JSON.parse(text);
   if (!o || o.app !== 'ruleta' || !o.data || typeof o.data.items !== 'object') throw new Error('Fichier invalide');
   if (o.data.notebook !== undefined && !validNotebook(o.data.notebook)) throw new Error('Carnet invalide');
+  o.data.flowSkills ??= {};
+  if (!validSkills(o.data.flowSkills)) throw new Error('Progression de pratique invalide');
   o.data.repairs ??= [];
   if (!validRepairs(o.data.repairs)) throw new Error('Mots à reprendre invalides');
   o.data.evidence ??= {};

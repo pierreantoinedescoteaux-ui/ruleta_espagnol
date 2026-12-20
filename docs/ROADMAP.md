@@ -1,6 +1,6 @@
 # Ruleta roadmap
 
-**Current test build • Voz 1.14.0 • `feature/voz`**
+**Current test build • Flujo 1.15.0 • `feature/flujo`**
 [Learning grid](LEARNING-GRID.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
@@ -16,10 +16,11 @@
 | Ready to test | Say the missing part or the full line. Choose **Phrase entière** for production. Search *générateur* to find all three topics. | Check automatic listening after playback, corrections and saved preferences on a phone. Open the gear during a question. |
 | Ready to test | **Mots à reprendre** drills a single missed word in its sentence. Tap Spanish reading text for a French gloss. | A verified miss still counts. Speech uncertainty alone never schedules a retry. The shared table changes examples with tense and person. |
 | Editor tool | [Draft a unit](UNIT-DRAFTS.md) from existing catalog and dictionary matches. | Review the senses, bilingual frames and partner replies. Check every combination before release. |
-| Ready to test | [Pratique libre](TOPIC-PRACTICE.md) via home tiles or Lexique. Course à pied, Émotions and Au café each offer Mots, Phrases, De mémoire, Sprint and a book. | 391 distinct cards. 66 patterns produce 264 bilingual exchanges. Choose a tense detour and return to the original question. |
+| Ready to test | [Pratique libre](TOPIC-PRACTICE.md) via home tiles or Lexique. Course à pied, Émotions and Au café each offer Mix, focused practice, Sprint and a book. | 391 distinct cards. 79 patterns produce 622 bilingual lines. Choose a tense detour and return to the original question. |
 | Ready to test | Guided first encounters, separate recall history, reversible Je connais and early warnings for duplicate entries. | Try Mots → Ces mots de mémoire. Four recalled answers enable Sprint in that set. Check a favorite, new card and imported alternative sense. |
-| Ready to test | Sprint lasts 30 prompts or five. The music holds through errors. Musicians join at 5, 11, 18 and 26. Gym celebrates five successes. | A pair joins the longer Sprint in stages and turns at full-band completion. Test timing, voice and volume on a physical phone. |
-| Next • generator | [Continuous practice and connected dialogue](TOPIC-PRACTICE.md#generator-decisions-for-the-next-build). Start with Course à pied, then reuse in Émotions and Au café. | Vary independent details, preserve agreements across turns, bridge exercise modes and offer contextual grammar help. Test both roles and alternative replies. |
+| Ready to test | Sprint offers 5, 30 or continuous play. The music holds through errors. Musicians join at 5, 11, 18 and 26. Gym celebrates five successes. | A pair joins the longer Sprint in stages and turns at full-band completion. Test timing, voice and volume on a physical phone. |
+| Ready to test | [Continuous practice and dialogue](TOPIC-PRACTICE.md#generator-decisions) in three topics. Choose Dialogue to start a conversation. | Renegotiate one detail without losing the others. Try a new formulation, compare and self-validate. Check the pacing of Mix and the usefulness of grammar help. |
+| Next • depth | Expand conversational situations within successful topics and improve recall from observed difficulties. | Use tester feedback on repetition, pacing and natural replies. Check word and form signals separately before tuning. |
 | Following • coverage | [Audit new topics](DATA-ENRICHMENT.md), starting with people and family. | Review French, register, CEFR evidence and attribution. Reuse sense keys. Add new practice through data. |
 | Then | Broaden topic and venue free play, plus a small picture pilot. | Reuse the same tools in Gym and additional subjects. Expand reviewed coverage before adding more venues. Check meaning, offline size and licensing. |
 | Later • city pilot | [One city with several locations](BACKLOG.md#1-inland-city-prototype). Connect existing practice to sections of longer units. | First check whether a compatible course can be adapted or scripts can sequence reviewed activities. Test a single neighbourhood on mobile before expanding. |
@@ -27,7 +28,7 @@
 
 ## Current planning decision
 
-Prioritize vocabulary depth, more natural exchanges and reliable practice before the full curriculum. Keep the grammar map in Voz. Later, selecting a city on the Colombia map should open its own street map with a sequence of venues and lessons. Keep direct practice open. Move the 24 verb steps to a separate path when a general course is playable, preserving progress and badges.
+Prioritize vocabulary depth, more natural exchanges and reliable practice before the full curriculum. Keep the grammar map in Flujo. Later, selecting a city on the Colombia map should open its own street map with a sequence of venues and lessons. Keep direct practice open. Move the 24 verb steps to a separate path when a general course is playable, preserving progress and badges.
 
 ## Working agreement
 

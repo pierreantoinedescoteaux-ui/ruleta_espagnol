@@ -385,7 +385,7 @@ export function renderLexicon(st, persist) {
       launch.after(recall);
     }
     if(group.pack && !state.pos && !wordClass(clean(input.value))) {
-      const phrases=el('button','Phrases libres','lex-launch free-launch');
+      const phrases=el('button','Pratique libre','lex-launch free-launch');
       phrases.onclick=()=>openFree(group.pack,progress,saveProgress);
       launch.after(phrases);
     }

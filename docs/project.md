@@ -1,6 +1,6 @@
 # Ruleta handoff
 
-**Planning after Relieve**. Consult the [learning grid](LEARNING-GRID.md), [roadmap](ROADMAP.md) and [resume notes](RESUME.md) first. The mixed course, expanded Sprint and adaptive introductions are proposals. The entries below describe earlier versions.
+**Flujo 1.15.0 • feature/flujo.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
 
 Reviewed origin/main a66e427. Read CONTEXT.md for the original brief. The user wants a beginner-friendly first round and a more immersive Colombian setting. Preserve the existing French UI, offline support, local progress and active recall. Reuse suitable code and libraries. Prefer generated art for scenes.
 
@@ -137,3 +137,7 @@ The three free-practice packs share recognition, recall and review. 391 distinct
 ## Voz 1.14 • feature/voz
 
 Home and search now identify Phrases libres. Speak the blank or a whole model sentence. Unknown speech stays editable. Confirmed single-word misses can become focused cloze retries. Verb tables change the translated example with the person and tense. Shared playback, mic controls, settings and French glosses work across practice. The offline editor [drafts a unit](UNIT-DRAFTS.md) and checks combinations against the same target classification used for answer choices. Two running replies were revised while preserving card keys. The curriculum map stays deferred. Private test build only.
+
+## Flujo • continuous topic practice
+
+The learner approved a shared practice flow after settling twelve questions. [The brief](TOPIC-PRACTICE.md) records the decisions and the limits of the first three scenarios. Reuse the authoring checks and stable sense IDs for the next topic. Keep complex decisions in a single numbered proposal, allow multi-part voice answers and proceed autonomously once settled. Skip the questionnaire for routine changes. Voz at 8d8107f is the rollback point. GitHub Pages remains separate.

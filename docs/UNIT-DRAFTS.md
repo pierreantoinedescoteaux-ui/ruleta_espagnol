@@ -47,3 +47,45 @@ La colonne `kind` est une hypothèse indépendante de la classe grammaticale. Un
 - En course, les quatre réponses de *Faire une pause* peuvent servir à produire une proposition entière. Enseigner aussi les noms *la sed*, *la rodilla*, *el costado* et *el calambre* séparément si nécessaire.
 - Corrections dans Voz. *Prefiero parar* reçoit désormais *Claro, ¿qué necesitas?*. En cas d’oubli de matériel, *¿Y ahora qué hacemos?* laisse le choix de la suite.
 - Essai de découverte avec `Famille padre madre hermana hermano` sur le catalogue initial. Six cartes mentionnent un terme, mais aucune ne donne directement l’une de ces quatre relations. Les pistes du dictionnaire incluent des sens religieux. Une sélection automatique aurait pu enseigner le mauvais sens de *padre*.
+
+## Faire varier plusieurs détails d’un échange
+
+Le jeu et l’audit utilisent [expandFrame](../js/frames.js). La liste `unit.frames` complète les groupes existants. Pour travailler sur une copie et relire le résultat après chaque modification, exécuter ces commandes.
+
+```sh
+node scripts/draft-unit.mjs --pack run > /tmp/run.json
+node scripts/draft-unit.mjs --check /tmp/run.json --summary
+node scripts/draft-unit.mjs --check /tmp/run.json > /tmp/run-review.json
+node --test tests/draft-unit.test.mjs tests/frames.test.mjs
+```
+
+Extrait de `run.invite` avec deux jours pour commencer.
+
+```json
+{
+  "id":"run.invite", "aim":"Proposer une sortie", "role":"invite", "target":"pace",
+  "slots":{
+    "time":[["demain","mañana"],["dimanche","el domingo"]],
+    "location":"Choisir un itinéraire",
+    "pace":"Choisir une allure"
+  },
+  "es":"¿Corremos {time} {location} {pace}?",
+  "fr":"On court {time} {location} {pace} ?",
+  "alternatives":["¿Qué tal si corremos {time} {location} {pace}?"],
+  "reply":"¡De una! ¿Dónde nos vemos?",
+  "replyFr":"Carrément ! On se retrouve où ?"
+}
+```
+
+- Chaque nom entre accolades apparaît une fois par langue et par alternative. Un emplacement accepte le nom d’un groupe de l’unité ou des paires comme celles de `words`. Le rôle décrit l’action du locuteur parmi `invite`, `ask`, `answer` et `tell`.
+- Placer une amorce espagnole avant la cible. Ses quatre choix au minimum doivent renvoyer aux cartes du livre. Si la cible est `verb`, indiquer des tuples comme `["caminar","irA",0,"je vais marcher"]`. Le conjugueur fournit la forme espagnole et les distracteurs. Écrire les formes françaises avec le sujet.
+- Vérifier dans `report.dimensions` le nombre de combinaisons puis dans `report.named` les phrases, traductions, répliques et alternatives. Toutes les valeurs se combinent entre elles. Séparer les cadres si un accord ou un contexte ne fonctionne que pour certains choix. Les alternatives servent aux réponses entières en vocabulaire. La conjugaison et le mot manquant gardent leur cible stricte.
+- Dans [free-data.js](../js/free-data.js), le cadre complet de l’invitation produit 48 questions à partir de trois jours, quatre parcours et quatre allures. Le cadre `run.future` produit 64 phrases avec deux jours, quatre parcours, deux verbes, deux personnes et deux formes de futur.
+
+| Sujet | Modèles nommés | Phrases supplémentaires | Autres réponses acceptées |
+|---|---:|---:|---:|
+| Course à pied | 5 | 192 | 60 |
+| Émotions | 4 | 46 | 24 |
+| Au café | 4 | 120 | 32 |
+
+Les 358 phrases de `variations(id)` complètent les 264 exemples de `examples(id)`. Les 116 autres réponses sont des reformulations des mêmes consignes.

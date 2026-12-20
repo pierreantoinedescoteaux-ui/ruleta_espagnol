@@ -60,3 +60,19 @@ test('small or ambiguous sets require warmup, four eligible cards allow a brief 
   assert.equal(sprint.summary().unique,4);
   assert.equal(layersAt(sprint.summary().score),1);
 });
+
+test('continuous sprint keeps a shuffled deck and the band across checkpoints',()=>{
+  const game=makeSprint(deck,Infinity);
+  let last;
+  for(let n=1;n<=105;n++){
+    const q=game.next();
+    assert.notEqual(q.item,last);
+    last=q.item;
+    assert.equal(q.number,n);
+    assert.equal(q.total,Infinity);
+    q.answer(n===31 ? q.options.find(a=>a!==q.item.es) : q.item.es);
+    if(n>=26)assert.equal(layersAt(game.summary().score),4);
+  }
+  assert.equal(game.summary().score,104);
+  assert.equal(game.summary().missed.length,1);
+});

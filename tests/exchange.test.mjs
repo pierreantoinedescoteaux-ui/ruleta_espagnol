@@ -1,0 +1,127 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {createExchange, talkWords} from '../js/exchange.js';
+import {packs} from '../js/free-data.js';
+import {VERBS} from '../js/verbs.js';
+import {conjugate} from '../js/conjugate.js';
+
+const zero = () => 0;
+function play(id, decisions, options={}) {
+  const scene = createExchange(id,{random:zero,...options});
+  let last;
+  const turns = [];
+  while (scene.turn) {
+    const t = scene.turn;
+    turns.push(t);
+    assert.ok(turns.length<=7);
+    last = scene.choose(t.target ?? decisions.shift() ?? 0);
+    assert.ok(last);
+  }
+  return {turns,reply:last.reply};
+}
+
+test('running rejects a date before arranging a replacement and keeps pace when changing place',()=>{
+  const scene=createExchange('run',{random:zero,initiator:false,focus:'a un ritmo suave'});
+  assert.match(scene.turn.prompt.es,/sábado/);
+  assert.deepEqual(scene.choose(1),{});
+  assert.match(scene.turn.prompt.es,/Qué día/);
+  assert.ok(scene.turn.options.every(o=>!o.es.includes('sábado')));
+  scene.choose(0);
+  const before=scene.turn;
+  assert.match(before.prompt.es,/cansada/);
+  assert.equal(scene.choose(1),null);
+  assert.equal(scene.choose(-1),null);
+  assert.equal(scene.choose(2.5),null);
+  assert.equal(scene.turn,before);
+  scene.choose(before.target);
+  scene.choose(0);
+  assert.match(scene.turn.prompt.es,/domingo frente al estadio/);
+  const {reply}=scene.choose(1);
+  assert.match(reply.es,/domingo cerca del puente y vamos a un ritmo suave/);
+  assert.match(reply.fr,/dimanche près du pont/);
+  assert.equal(scene.turn,null);
+  assert.equal(scene.choose(0),null);
+});
+
+test('choices affect only the intended plan detail and each new scene starts fresh',()=>{
+  const result=choices=>play('run',choices).reply.es;
+  assert.match(result([0,0,0]),/sábado frente al estadio/);
+  assert.match(result([1,0,0]),/domingo frente al estadio/);
+  assert.match(result([0,0,2]),/domingo frente al estadio/);
+  assert.match(result([0,1,0]),/sábado cerca del puente/);
+  const focus='a tu ritmo';
+  assert.match(play('run',[],{focus}).reply.es,/a mi ritmo/);
+});
+
+test('café respects the seat, exact order, declining food and rescheduling',()=>{
+  const {turns,reply}=play('coffee',[1,1,1],{focus:'un café con leche'});
+  assert.match(turns[1].prompt.es,/junto a la ventana/);
+  assert.match(reply.es,/mañana.*un café con leche/);
+  assert.doesNotMatch(reply.es,/compartir/);
+  assert.match(play('coffee',[0,0,2]).reply.es,/No hay problema.*para compartir/);
+});
+
+test('emotional support changes with the feeling and respects postponed conversation',()=>{
+  const {turns,reply}=play('feel',[0,1,1,0],{focus:'el miedo'});
+  assert.doesNotMatch(turns[1].prompt.es,/alegría/);
+  assert.match(turns[3].prompt.es,/caminar/);
+  assert.match(reply.es,/domingo/);
+  assert.match(play('feel',[0,0,1]).reply.es,/para mí/);
+});
+
+test('personalization is optional and never stored in another conversation',()=>{
+  const profile={name:'Léa',city:'Cali'};
+  const {turns}=play('run',[],{profile,initiator:false});
+  assert.match(turns[0].prompt.es,/Léa/);
+  assert.match(turns[2].prompt.es,/Cali/);
+  assert.doesNotMatch(JSON.stringify(play('run',[])),/Léa|Cali/);
+});
+
+test('every supported Mix focus maps to an available answer from its own pack',()=>{
+  for (const {id,items,groups} of packs) {
+    for(const focus of talkWords(id)) {
+      assert.ok(items.some(item=>item.es===focus),focus);
+      const word=groups.flatMap(g=>g.words).find(([,es,key])=>(key||es)===focus)[1];
+      const {turns}=play(id,[],{focus,random:()=>0.9});
+      assert.ok(turns.some(t=>t.options.some((o,i)=>(t.target==null || t.target===i) && o.es.includes(word))),focus);
+    }
+  }
+});
+
+test('all decision paths terminate with bilingual text, matching grammar and varied roles',()=>{
+  function walk(id,initiator,random,choices=[]) {
+    const scene=createExchange(id,{initiator,random});
+    assert.equal(!scene.turn.prompt,initiator);
+    let result;
+    for(const i of choices) result=scene.choose(i);
+    const t=scene.turn;
+    if (!t) {
+      assert.ok(result.reply.es && result.reply.fr);
+      assert.doesNotMatch(JSON.stringify(result),/undefined|@|#/);
+      return;
+    }
+    assert.ok(choices.length<7);
+    assert.ok(t.aim && t.instruction);
+    if (choices.length) assert.ok(t.prompt.es && t.prompt.fr);
+    assert.doesNotMatch(JSON.stringify(t),/undefined|@|#/);
+    assert.equal(new Set(t.options.map(o=>o.es)).size,t.options.length);
+    assert.ok(t.options.every(o=>o.es && o.fr));
+    const valid=t.target==null ? t.options.map((_,i)=>i) : [t.target];
+    if (t.grammar) {
+      const {inf,tense,person}=t.grammar;
+      const form=conjugate(VERBS.find(v=>v.inf===inf),tense)[person];
+      assert.ok(valid.some(i=>t.options[i].es.toLowerCase().split(/[^a-záéíóúñ]+/).includes(form)),form);
+    }
+    for (const i of valid) walk(id,initiator,random,[...choices,i]);
+  }
+  for (const {id} of packs) for(const start of [true,false]) {
+    for(const r of [0,.3,.55,.8,.999]) walk(id,start,()=>r);
+  }
+});
+
+test('a numerical pace is negotiated explicitly and survives a change of meeting point',()=>{
+  const {turns,reply}=play('run',[0,0,1],{random:()=>0.99});
+  assert.match(turns[1].prompt.es,/seis minutos/);
+  assert.match(reply.es,/a seis minutos por kilómetro/);
+  assert.match(reply.fr,/six minutes au kilomètre/);
+});

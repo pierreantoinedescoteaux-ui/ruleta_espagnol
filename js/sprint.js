@@ -158,6 +158,7 @@ export function openSprint(group, st = load(), persist = () => save(st)) {
     add(body, 'p', '6 secondes par question. À zéro, continue sans chrono, sans pénalité.');
     add(body, 'button', 'Démarrer · 30 questions', 'quiz-next').onclick = () => begin(pool,30);
     add(body, 'button', 'Sprint court · 5 questions', 'sprint-short').onclick = () => begin(pool,5);
+    add(body, 'button', 'Sprint continu', 'sprint-short sprint-continuous').onclick = () => begin(pool,Infinity);
     if (!mute.hidden) bar.hidden = false;
     pause.hidden = true;
     counter.textContent = 'Musique';
@@ -199,7 +200,7 @@ export function openSprint(group, st = load(), persist = () => save(st)) {
     progress.hidden = repair;
     freeze();
     conduct(quiz.summary().score);
-    const label = (repair ? 'Correction · ' : '') + number + ' / ' + total;
+    const label = total === Infinity ? 'Sprint · ' + number : (repair ? 'Correction · ' : '') + number + ' / ' + total;
     heading(label + ' · En ' + names[group.to || 'es'], item.fr, group.from || 'fr');
     const list = add(body, 'div', '', 'quiz-choices');
     for (const answer of options) {
@@ -228,6 +229,10 @@ export function openSprint(group, st = load(), persist = () => save(st)) {
         if (!right) add(panel, 'b', item.es).lang = group.to || 'es';
         if (item.example) add(panel, 'strong', item.example).lang = 'es';
         if (item.translation) add(panel, 'div', item.translation);
+        if (total === Infinity && number % 15 === 0) {
+          add(panel, 'strong', '¡Sigue así! · ' + quiz.summary().score + ' / ' + number);
+          add(panel, 'button', 'Terminer', 'quiz-back').onclick = () => modal.close();
+        }
         const go = add(body, 'button', number === total ? 'Voir mon score' : 'Continuer', 'quiz-next');
         go.onclick = () => { if (question === current && !paused) next(); };
         go.focus();

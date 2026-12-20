@@ -1,13 +1,17 @@
 # Topic practice and venue free play
 
-**Voz 1.14.** The first three packs work offline. Home tiles under Phrases libres open a five-prompt round. Search *générateur* to jump to one. À trous accepts a spoken blank or sentence. Phrase entière hides the model. It checks reviewed forms and limited subject variants. Mots, De mémoire, Sprint and the book are adjacent. Lexique and search include the sets. The remainder describes the broader target. Arbitrary filters currently support word practice where available. They do not generate arbitrary sentences.
+**Flujo 1.15 preview.** Open Accueil → Pratique libre → Course à pied, Émotions or Au café. Search *générateur* to reach all three. *Dialogue libre*, *à trous* and *phrase entière* open a specific mode. Choose Mix or any dedicated mode from the yellow selector. The book shows the whole set. Gear filters upcoming sentence prompts by supported verb or tense and offers optional profile fields. Search filters elsewhere in Lexique still support word practice only.
+
+Mix links recognition, recall, gaps, full production and dialogue. New meanings get a cue. The scheduler shortens familiar sequences and delays harder prompts after misses. Breaks come every 10 Mix prompts, 15 words, 10 recalls or gaps, 8 full sentences or 3 complete conversations. Continue or leave. Sprint requires four independently recalled words and offers 5, 30 or continuous play with breaks every 15. Music stays through mistakes.
+
+The 66 original patterns make 264 lines. Another 13 generate 358 using compatible slots, plus 116 alternative answers. Conversations use separate decisions and carry details across turns. Each theme has one branching scenario. A session can continue indefinitely and will eventually repeat material. Reviewed equivalents and comparison support useful variation. Arbitrary speech understanding, an exact 75/25 topic ratio and a general generator for every category remain outside this preview.
 
 ## Production recipe
 
 1. Run `node scripts/subject.mjs "Course à pied" courir footing rythme carrera` or supply a new bilingual seed list. Inspect matched cards, target meanings, verbs, frames and dictionary leads separately. The local report includes dictionary provenance. Keep raw outputs outside the app. Use [context mining](CONTEXT-SOURCES.md) and the [level and topic audit](DATA-ENRICHMENT.md) to fill gaps.
 2. Use the [draft and validation script](UNIT-DRAFTS.md) to prefill candidate groups and check coverage. Write reviewed French and Spanish slot pairs, aims, frame pairs and compatible replies in js/free-data.js. Each group needs at least four distinct choices. Use @ for a meaning and # for a conjugation. Supply the matching infinitive, tense and person. Include a non-conjugation model per group and at least two distinct supported verbs per pack. Check every variant for agreement, elision, temporal cues and plausible response.
 3. Register the pack with a stable ID. Add the semantic family in js/taxonomy.js, reuse existing cards with their exact sense keys and add aliases where useful. Include a [topic object](IMAGES.md) in the offline list. Check global search, word-class filtering and existing history. Keep the home shortlist compact as the library grows.
-4. Run `node tests/free-engine.test.mjs`, inspect examples(id) and run the mobile suite. Ritmo has 59 running cards across 12 aims, 36 emotion cards across eight aims and 39 café cards across eight aims. Some verbs overlap. Rotation weights the previous round, misses, new material and demonstrated recall. Each reply is a model response. Branching conversations remain a separate venue exercise.
+4. Inspect examples(id) and variations(id), then run the checkpoint and mobile suite. Course à pied has 59 cards, Émotions 36 and Au café 39. Some verbs overlap. Connect a topic's dialogue decisions and focus words in js/exchange.js. Test the final agreement, interruptions, conflicting speech alternatives and each valid decision in both roles.
 
 ## What the learner should be able to do
 
@@ -45,9 +49,9 @@ For every variable verb, check evidence for that family and tense and the specif
 
 Categories, subjects and venues supply a pool of eligible senses and an optional context. Keep the same selection, feedback, history and return behavior across all entries. No paid or live AI dependency.
 
-### Generator decisions for the next build
+### Generator decisions
 
-All twelve learner decisions are recorded here. This is the plan for the next build. Voz still runs five-prompt sentence rounds.
+These are the agreed product goals. See the preview summary above for the implemented scope.
 
 - Open a subject directly in continuous practice with a compact mode selector. Give each mode its own pace. Celebrate at natural breaks with an easy exit and automatic continuation. Keep quitting available throughout. Use 10–20 answers as an initial reference, with dialogue breaks between exchanges.
 - Offer Mix alongside dedicated modes. Bridge a meaning across tasks. For example, recognize *el ritmo*, recall it, complete a sentence and negotiate a pace with a partner. Revisit missed vocabulary in new contexts. Keep roughly three quarters of practice on topic and allow related tangents. Apply this across a session, never force a tangent into an exchange.
@@ -59,7 +63,7 @@ All twelve learner decisions are recorded here. This is the plan for the next bu
 - Occasionally draw on an optional editable local profile. Use a generic scene when empty. Keep optional topic, tense, verb and input preferences behind the gear. Default practice must work without visiting settings or completing a profile.
 - Combine evidence for the word sense, the grammar skill and the exercise type. A learner who recognizes *ritmo* but struggles to say it should practise recalling it in a new exchange. If only the verb is unfamiliar, offer targeted grammar help and preserve the vocabulary judgement. Keep each signal separately inspectable.
 
-### First playable test
+### Example scenario
 
 Use **Course à pied** as a pilot. The following is one possible exchange. Change the speakers on replay. The learner should sometimes invite the partner and sometimes respond to the invitation.
 
@@ -74,12 +78,12 @@ Use **Course à pied** as a pilot. The following is one possible exchange. Chang
 
 **Acceptance checks.** Change Saturday to Sunday and confirm the final line changes. Replace the river with a park and keep the agreed day and pace. Decline Saturday and ensure the partner asks for an alternative before confirming anything. Interrupt a turn for grammar help, return to the same draft and keep the mic paused. Reuse a missed word in a different frame later. Never interrupt an unfinished conversation with a milestone.
 
-### Implementation order
+### Implementation order for the next topic
 
-1. **Unify selection and validation.** All 66 current templates have one vocabulary slot. Of these, 26 also specify a verb, tense and person. Preserve the 264 existing variants and their card keys as regression fixtures. Extend the [unit drafter](UNIT-DRAFTS.md) and runtime together to share named compatible slots, speaker roles, tense constraints, bilingual text and reviewed variants. Add a running frame where time, place and pace can vary separately. Sample from valid combinations as needed. Track recent prompts and rotate before repeating. A continuous session can eventually revisit a finite combination.
-2. **Connect practice modes.** Replace the five-question stop in free play with a shared next-question selector. Retain each mode's own scoring and controls. Link recognition, unaided recall, gap filling and full production in Mix. Keep Sprint optional and restricted to recalled items. Demonstrate a long session with a voluntary exit at each milestone. Preserve the existing structured grammar checkpoints.
-3. **Connect turns.** Reuse the dialogue controls. Replace turn-number branching in the pilot with decisions based on the shared plan. Attach approved responses to intentions and update only agreed facts. Test alternative answers, declines, role reversal, a new location and a completely new conversation. Keep unrelated venue dialogues working.
-4. **Check reuse before adding breadth.** Run the same machinery with Émotions and Au café by changing data. Verify that suggestions, voice, interruption, backup, offline play and sparse pools remain usable. Add the optional profile and advanced filters after the defaults work. Keep the city curriculum deferred.
+1. Validate the bilingual data with the [unit drafter](UNIT-DRAFTS.md). Retain stable meaning keys, word class, speaker, tense, agreement and reviewed equivalents.
+2. Check the target can appear in Mix, Mots, De mémoire, À trous and Phrase entière. Provide enough different frames to revisit mistakes. Use the shared scheduler and existing Sprint controls.
+3. Add decisions to a new scene only where the learner can affect a meaningful outcome. Test rejection, acceptance and changed plans in both roles. Never infer a decision from an unknown reply.
+4. Run the same checks across all packs. Verify voice interruption, backup, glossary, sparse filters and offline operation. Review actual generated samples for naturalness.
 
 ### Mode behavior
 

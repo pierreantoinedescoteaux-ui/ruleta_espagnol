@@ -1,0 +1,217 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createFlow, flowChoices, activeFilters, validSkills } from '../js/flow.js';
+import { packs } from '../js/free-data.js';
+import { examples, variations } from '../js/free-engine.js';
+import { talkWords } from '../js/exchange.js';
+import { keyFor } from '../js/stars.js';
+import { load } from '../js/store.js';
+
+const seeded = seed => () => (seed = (Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
+function checkOptions(list,answer) {
+  assert.equal(list.length,4);
+  assert.equal(new Set(list).size,4);
+  assert.ok(list.includes(answer));
+}
+
+for (const {id,items} of packs) {
+  const rows=[...examples(id),...variations(id)];
+  test(id+' · continuous modes stay inside the catalog with reviewed prompts and four choices',()=>{
+    const st=load();
+    const flow=createFlow(id,st,{random:seeded(11)});
+    for (const mode of ['words','recall','gap','full','talk']) {
+      const prompts=new Set(), targets=new Set();
+      let previous;
+      for (let i=0;i<120;i++) {
+        const task=flow.next(mode);
+        assert.equal(task.type,mode);
+        const {card,row}=task;
+        if (mode==='talk') {
+          assert.ok(talkWords(id).includes(task.focus));
+          targets.add(task.focus);
+        } else {
+          assert.ok(items.includes(card));
+          targets.add(card.es);
+          if (mode==='words') checkOptions(task.options,card.es);
+          if (mode==='full'||mode==='gap') {
+            assert.equal(card.es,row.headword);
+            assert.ok(rows.some(r=>r.es===row.es && r.fr===row.fr));
+            checkOptions(row.options,row.answer);
+            assert.notEqual(row.es,previous);
+            previous=row.es;
+            prompts.add(row.es);
+          }
+        }
+        assert.ok(flow.record(task,'right'));
+      }
+      assert.ok(targets.size>=(mode==='talk' ? 4 : 20));
+      if (prompts.size) assert.ok(prompts.size>45);
+    }
+    assert.deepEqual(st.evidence,{});
+    assert.deepEqual(st.wordReview,{});
+    assert.equal(st.course,0);
+    assert.ok(validSkills(st.flowSkills));
+    assert.equal(st.flowSkills['talk|'+id].right,120);
+  });
+
+  test(id+' · Mix starts with one meaning, changes the sentence and brings it into a conversation',()=>{
+    const flow=createFlow(id,load(),{random:seeded(20)});
+    const tasks=[];
+    while (tasks.length<10 && tasks.at(-1)?.type!=='talk') {
+      const task=flow.next('mix');
+      flow.record(task,'right');
+      tasks.push(task);
+    }
+    assert.deepEqual(tasks.slice(0,4).map(t=>t.type),['words','recall','gap','full']);
+    assert.ok(tasks.slice(0,4).every(t=>t.card===tasks[0].card));
+    assert.notEqual(tasks[2].row.es,tasks[3].row.es);
+    assert.equal(tasks.at(-1).type,'talk');
+    assert.equal(tasks.at(-1).focus,tasks.at(-2).card.es);
+    assert.ok(talkWords(id).includes(tasks.at(-1).focus));
+  });
+
+  test(id+' · recalled vocabulary skips recognition in Mix, and exchanges continue indefinitely',()=>{
+    const st=load();
+    for (const card of items) st.evidence[keyFor(card)]={recalled:true};
+    const flow=createFlow(id,st,{random:seeded(18)});
+    const modes=new Set();
+    for(let i=0;i<80;i++) {
+      const task=flow.next();
+      modes.add(task.type);
+      flow.record(task,'right');
+    }
+    assert.deepEqual(modes,new Set(['gap','full','talk']));
+  });
+
+  test(id+' · each exposed filter is playable and restrictive, including changes mid-chain',()=>{
+    const flow=createFlow(id,load(),{random:seeded(19)});
+    flow.next('mix');
+    for (const {inf,tense} of flowChoices(id)) {
+      assert.deepEqual(activeFilters(id,{flowInf:inf,flowTense:tense}),{inf,tense});
+      flow.configure({inf,tense});
+      const word=flow.next('mix');
+      assert.equal(word.card.es,inf);
+      let previous;
+      for (let i=0;i<15;i++) {
+        const task=flow.next(i%2 ? 'gap' : 'full');
+        assert.equal(task.row.inf,inf);
+        assert.equal(task.row.tense,tense);
+        assert.notEqual(task.row.es,previous);
+        assert.ok(!task.fallback);
+        previous=task.row.es;
+        flow.record(task,'right');
+      }
+    }
+    flow.configure({inf:'inconnu',tense:'inconnu'});
+    assert.ok(flow.next('gap').fallback);
+    assert.deepEqual(activeFilters(id,{flowInf:'inconnu',flowTense:'inconnu'}),{inf:'',tense:''});
+  });
+}
+
+test('revisit a missed or assisted prompt after two other tasks in a different sentence',()=>{
+  for(const outcome of ['miss','help']) {
+    const flow=createFlow('run',load(),{random:seeded(32),inf:'hacer'});
+    const first=flow.next('gap');
+    assert.ok(flow.record(first,outcome));
+    for(let i=0;i<2;i++) flow.record(flow.next('gap'),'right');
+    const repeat=flow.next('gap');
+    assert.equal(repeat.card,first.card);
+    assert.notEqual(repeat.row.es,first.row.es);
+  }
+  const flow=createFlow('coffee',load(),{random:seeded(4)});
+  const word=flow.next();
+  flow.record(word,'miss');
+  for(let i=0;i<2;i++) {
+    const task=flow.next();
+    assert.notEqual(task.card,word.card);
+    flow.record(task,'right');
+  }
+  assert.equal(flow.next().card,word.card);
+});
+
+test('explicit recall, same-sentence switches, isolated errors and self-assessment keep independent evidence',()=>{
+  const st=load();
+  const flow=createFlow('run',st,{random:seeded(32),inf:'hacer',tense:'pret'});
+  const task=flow.next('gap');
+  task.type='full';
+  task.skipForm=true;
+  assert.ok(flow.record(task,'miss'));
+  assert.equal(flow.record(task,'right'),false);
+  assert.deepEqual(Object.keys(st.flowSkills),['full|'+keyFor(task.card)]);
+  const recall=flow.next('recall',task.card);
+  assert.equal(recall.card,task.card);
+  flow.record(recall,'self');
+  assert.deepEqual(st.flowSkills['recall|'+keyFor(task.card)],{self:1,right:0,miss:0,help:0});
+  const grammar=flow.next('gap');
+  flow.record(grammar,'help');
+  assert.equal(st.flowSkills['form|hacer|pret|0'].help,1);
+  assert.deepEqual(st.items,{});
+});
+
+test('unknown modes, topics and malformed skills are rejected',()=>{
+  assert.throws(()=>createFlow('xyz',{}),RangeError);
+  assert.throws(()=>createFlow('feel',{}).next('xyz'),RangeError);
+  for (const x of [null,[],true,{'form|x':[]},{'talk|run':{right:1}}, {invalid:{right:1,miss:0,help:0,self:0}},
+    {'words|test':{right:-1,miss:0,help:0,self:0}}]) assert.equal(validSkills(x),false);
+  assert.equal(validSkills({}),true);
+});
+
+test('50 consecutive misses cannot trap the learner in a retry cycle',()=>{
+  for (const {id} of packs) for(const mode of ['words','recall','gap','full','mix']) {
+    const flow=createFlow(id,load(),{random:seeded(77)});
+    const targets=[];
+    for(let i=0;i<50;i++) {
+      const task=flow.next(mode);
+      targets.push(task.focus || task.card.es);
+      flow.record(task,'miss');
+    }
+    assert.ok(new Set(targets).size>=10,id+' '+mode);
+    assert.ok(new Set(targets.slice(-12)).size>=5,id+' '+mode);
+  }
+});
+
+test('generated frames and grammar remain in rotation, repeated help eases the grammar load',()=>{
+  for(const {id} of packs) {
+    function practice(outcome) {
+      const flow=createFlow(id,load(),{random:seeded(60)});
+      let generated=0,forms=0;
+      for(let i=0;i<200;i++) {
+        const task=flow.next('gap');
+        if (task.row.frameId) generated++;
+        if (task.row.inf) forms++;
+        flow.record(task,outcome);
+      }
+      return {generated,forms};
+    }
+    const {generated,forms}=practice('right');
+    assert.ok(generated>15 && generated<170,id+' generated '+generated);
+    assert.ok(forms>50 && forms<120,id+' grammar '+forms);
+    assert.ok(practice('help').forms<forms,id);
+  }
+});
+
+test('changes to filters during a live exercise preserve credit without leaking a stale retry',()=>{
+  const st=load(),flow=createFlow('run',st,{inf:'hacer',random:seeded(0)});
+  const old=flow.next('gap');
+  flow.configure({inf:'esperar',tense:'fut'});
+  flow.record(old,'miss');
+  assert.equal(st.flowSkills['gap|'+keyFor(old.card)].miss,1);
+  for(let i=0;i<10;i++) assert.equal(flow.next('gap').row.inf,'esperar');
+});
+
+test('intro-assisted recognition leads to independent recall instead of a new introductory card',()=>{
+  const st=load();
+  const flow=createFlow('coffee',st,{random:seeded(53)});
+  const word=flow.next();
+  assert.equal(word.type,'words');
+  flow.record(word,'help');
+  const recall=flow.next();
+  assert.equal(recall.type,'recall');
+  assert.equal(recall.card,word.card);
+  flow.record(recall,'right');
+  const gap=flow.next();
+  assert.equal(gap.type,'gap');
+  flow.record(gap,'right');
+  assert.equal(flow.next().type,'full');
+  assert.equal(st.flowSkills['words|'+keyFor(word.card)].right,0);
+});

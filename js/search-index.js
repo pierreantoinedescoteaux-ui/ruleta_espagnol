@@ -26,9 +26,9 @@ function add(hit, aliases = '', details = '', boost = 0, forms = []) {
 
 // Show all available subjects when the learner asks for the generator.
 for (const {id,title} of packs) {
-  const aliases = ['phrases libres','pratique libre','générateur','générateur de phrases',
-    'phrase entière','freeform','free practice','sentence generator'];
-  add({kind:'free', pack:id, title:'Phrases libres · '+title, subtitle:'À trous ou phrase entière'},
+  const aliases = ['phrases libres','pratique libre','mix','dialogue libre','pratique continue','générateur','générateur de phrases',
+    'phrase entière','à trous','freeform','free practice','sentence generator'];
+  add({kind:'free', pack:id, title:'Pratique libre · '+title, subtitle:'Mix, mots, phrases et dialogue'},
     [...aliases,'phrases '+title,'phrases '+id].join('|'),'',4);
 }
 
@@ -181,7 +181,11 @@ function ranked(query) {
         continue;
       }
     }
-    if (score) results.push({score:score + boost, hit});
+    if (score && hit.kind==='free') {
+      const mode = text.includes('dialogue') ? 'talk' : text.includes('entiere') ? 'full' :
+        text.includes('trous') ? 'gap' : 'mix';
+      results.push({score:score + boost, hit:{...hit,mode}});
+    } else if (score) results.push({score:score + boost, hit});
   }
   return results.sort((a,b) => b.score - a.score);
 }

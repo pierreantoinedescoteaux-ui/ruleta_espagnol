@@ -35,30 +35,39 @@ export function makeSprint(items, length = 30) {
   if (pool.length < 4) throw new RangeError('Quatre mots distincts sont nécessaires.');
   const peers = choicePool(pool);
   const cards = [];
-  while (cards.length < length) {
+  const continuous = length === Infinity;
+  const batch = continuous ? pool.length : length;
+  while (cards.length < batch) {
     const cycle = shuffle(pool);
     if (cycle[0] === cards.at(-1)) [cycle[0], cycle[1]] = [cycle[1], cycle[0]];
-    cards.push(...cycle.slice(0, length - cards.length));
+    cards.push(...cycle.slice(0, batch - cards.length));
   }
   const missed = new Set();
-  let score = 0, recovered = 0, index = 0, queue = cards, repair = false;
+  let completed = 0, score = 0, recovered = 0, index = 0, queue = cards, repair = false;
   return {
     summary: () => ({score, recovered, length, unique:new Set(cards).size, missed:[...missed]}),
     repair() {
-      if (repair || index !== cards.length) return;
+      if (continuous || repair || index !== cards.length) return;
       queue = shuffle(missed);
       repair = true;
       index = 0;
     },
     next() {
+      if (continuous && index === queue.length) {
+        const last = queue.at(-1);
+        queue = shuffle(pool);
+        if (queue[0] === last) [queue[0], queue[1]] = [queue[1], queue[0]];
+        completed += index;
+        index = 0;
+      }
       const item = queue[index];
       if (!item) return null;
-      const number = ++index;
+      const number = completed + ++index;
       const others = shuffle(peers(item).filter(c => c !== item)).slice(0,3);
       const options = shuffle([item, ...others]).map(c => c.es);
       let answered = false;
       return {
-        item, number, options, repair, total:queue.length,
+        item, number, options, repair, total:continuous ? Infinity : queue.length,
         answer(value) {
           if (answered || !options.includes(value)) return;
           answered = true;

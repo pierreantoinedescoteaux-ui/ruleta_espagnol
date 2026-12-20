@@ -24,7 +24,7 @@ These are current instructions from the learner. A newer explicit correction win
 - Prioritize talking **with people**. For example, ask someone about their routine and suggest running together. Preserve the practical equipment lesson as an option. Keep core and extra vocabulary accessible. See [the backlog](BACKLOG.md) for interests and future venues.
 
 - Prioritize deep free practice across categories, subjects and situations. A new subject should require reviewed content and tags, with scripts doing the repetitive mining. Vary social intentions, responses and grammatical combinations. Running is the first test of the approach. Offer the relevant tense lesson or help in place.
-- Default to continuous practice with optional exits at celebrations. Let the learner choose a dedicated mode or Mix. Vary details across connected turns, alternate who initiates and remember agreements. Allow reviewed equivalent responses and self-validation when uncertain. Keep personalization occasional and session configuration optional. See the [generator decisions](TOPIC-PRACTICE.md#generator-decisions-for-the-next-build).
+- Default to continuous practice with optional exits at celebrations. Let the learner choose a dedicated mode or Mix. Vary details across connected turns, alternate who initiates and remember agreements. Allow reviewed equivalent responses and self-validation when uncertain. Keep personalization occasional and session configuration optional. See the [generator decisions](TOPIC-PRACTICE.md#generator-decisions).
 
 ## World and sound
 
@@ -34,6 +34,8 @@ These are current instructions from the learner. A newer explicit correction win
 - Use small reusable 3D objects for category identity when economical. Consider open illustrations for individual concrete words. Celebrate progress with location-specific actions such as lifting weights every five correct answers. Prefer expressive, licensed local voices for translated cheers. Use salsa, bachata, merengue and adventure music selectively. Keep controls, a quiet lesson option, layered performers in appropriate modes and stronger celebrations at milestones.
 
 ## Working together
+
+- For complex features, propose a direction and batch meaningful questions with recommended answers in numbered chat text. Let the learner finish replying across messages. Follow the [shared planning habit](../AGENTS.md#before-a-complex-feature-or-sprint). Handle routine work directly.
 
 - One coordinator handles parallel work and reviews conflicts. Keep valuable existing work. Reuse scripts, well-licensed data, libraries and assets first. Save effort where the result is equivalent.
 - Scale the variety of content, exercises, places and scenes. Keep it useful for one learner with local progress. No need to build multi-user infrastructure.

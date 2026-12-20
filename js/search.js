@@ -76,7 +76,7 @@ export function setupSearch({st,route,startCourse,startDrill,startFree,startPhra
         const {slug}=readPlace(st.settings,st.settings.lastPlace);
         return page('#situations/'+(hit.slug || slug),{...state,mode:hit.mode});
       }
-      case 'free': return startPhrases(hit.pack);
+      case 'free': return startPhrases(hit.pack,hit.mode);
       case 'roulette': return startFree();
       case 'section': case 'topic': case 'collection': {
         const {section,group,item,collection,pos,cardId}=hit;

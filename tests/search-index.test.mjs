@@ -182,3 +182,11 @@ test('the sentence generator is searchable without displacing venue phrases',()=
     assert.deepEqual(suggestions(term).map(hit=>hit.pack),['run','feel','coffee']);
   }
 });
+
+test('explicit generator modes open directly without changing other topic shortcuts',()=>{
+  for(const [query,mode] of [['phrase entière','full'],['dialogue libre','talk'],['à trous','gap'],['générateur','mix']]){
+    const topics=suggestions(query).filter(h=>h.kind==='free');
+    assert.equal(topics.length,3,query);
+    assert.ok(topics.every(h=>h.mode===mode));
+  }
+});

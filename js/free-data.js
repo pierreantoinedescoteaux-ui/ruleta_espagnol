@@ -160,6 +160,121 @@ const coffee = [
      line('¿Nos # ver aquí @?', 'On pourrait se retrouver ici @ ?', 'Claro, te escribo más tarde.', 'Bien sûr, je t’écris plus tard.', 'poder','cond',3)),
 ];
 
+// A string reuses a slot group in this pack. Inline pairs are [French, Spanish].
+// Keep tense, person and the French conjugation together in the verb slot.
+const days = [['demain','mañana'], ['ce samedi','este sábado'], ['dimanche','el domingo']];
+const plans = {
+  run: [
+    {
+      id:'run.invite', aim:'Proposer une sortie', role:'invite', target:'pace',
+      slots:{ time:days, location:'Choisir un itinéraire', pace:'Choisir une allure' },
+      es:'¿Corremos {time} {location} {pace}?', fr:'On court {time} {location} {pace} ?',
+      alternatives:['¿Qué tal si corremos {time} {location} {pace}?'],
+      reply:'¡De una! ¿Dónde nos vemos?', replyFr:'Carrément ! On se retrouve où ?',
+    },
+    {
+      id:'run.interest', aim:'Dire ce qui te tente', role:'answer', target:'activity',
+      slots:{ time:days, activity:[
+        ['courir','correr'], ['trottiner','trotar'], ['faire des étirements','estirar'], ['m’échauffer','calentar'],
+      ] },
+      es:'Quiero {activity} {time}.', fr:'Je veux {activity} {time}.',
+      alternatives:['Me gustaría {activity} {time}.'],
+      reply:'¿Vamos juntos?', replyFr:'On y va ensemble ?',
+    },
+    {
+      id:'run.route', aim:'Raconter une sortie', role:'tell', target:'verb',
+      slots:{ location:'Choisir un itinéraire', partner:[['avec Ana','con Ana'],['avec ma sœur','con mi hermana']],
+        verb:[['caminar','pret',0,'j’ai marché'],['caminar','pret',3,'on a marché'],
+          ['pasar','pret',0,'je suis passé'],['pasar','pret',3,'on est passés']] },
+      es:'Ayer {verb} {location} {partner}.', fr:'Hier, {verb} {location} {partner}.',
+      reply:'¿Y qué tal el recorrido?', replyFr:'Et le parcours, c’était comment ?',
+    },
+    {
+      id:'run.future', aim:'Annoncer son trajet', role:'tell', target:'verb',
+      slots:{ time:[['demain','mañana'], ['samedi','el sábado']], location:'Choisir un itinéraire',
+        verb:[['caminar','irA',0,'je vais marcher'], ['caminar','irA',3,'on va marcher'],
+          ['caminar','fut',0,'je marcherai'], ['caminar','fut',3,'on marchera'],
+          ['pasar','irA',0,'je vais passer'], ['pasar','irA',3,'on va passer'],
+          ['pasar','fut',0,'je passerai'], ['pasar','fut',3,'on passera']] },
+      es:'{time} {verb} {location}.', fr:'{time}, {verb} {location}.',
+      reply:'¿A qué hora?', replyFr:'À quelle heure ?',
+    },
+    {
+      id:'run.schedule', aim:'Vérifier les disponibilités', role:'ask', target:'verb',
+      slots:{ time:days, activity:[['courir','correr'],['trottiner','trotar']],
+        location:[['dans le parc','en el parque'],['sur la piste','en la pista']],
+        verb:[['querer','pres',1,'tu veux'],['poder','pres',1,'tu peux'],['poder','cond',1,'tu pourrais']] },
+      es:'¿{time} {verb} {activity} {location}?', fr:'{time}, {verb} {activity} {location} ?',
+      reply:'Sí, ¿a qué hora?', replyFr:'Oui, à quelle heure ?',
+    },
+  ],
+  feel: [
+    {
+      id:'feel.trigger', aim:'Expliquer une émotion', role:'tell', target:'feeling',
+      slots:{ feeling:'Nommer une émotion', event:[['je parle de ma famille','hablo de mi familia'],
+        ['j’écoute cette chanson','escucho esta canción'],['je repense à ce jour-là','recuerdo ese día']] },
+      es:'Cuando {event}, siento {feeling}.', fr:'Quand {event}, je ressens {feeling}.',
+      alternatives:['Siento {feeling} cuando {event}.'],
+      reply:'Gracias por contármelo.', replyFr:'Merci de me le raconter.',
+    },
+    {
+      id:'feel.unwind', aim:'Partager une habitude', role:'answer', target:'activity',
+      slots:{ activity:'Apaiser le stress', time:[['après le travail','después del trabajo'],
+        ['le dimanche','los domingos'],['le soir','por la noche']] },
+      es:'Para relajarme, me gusta {activity} {time}.', fr:'Pour me détendre, j’aime {activity} {time}.',
+      alternatives:['Me gusta {activity} {time} para relajarme.'],
+      reply:'¿Y te funciona?', replyFr:'Et ça marche pour toi ?',
+    },
+    {
+      id:'feel.memory', aim:'Raconter une réaction', role:'tell', target:'verb',
+      slots:{ feeling:'Nommer une émotion', event:[['en apprenant la nouvelle','al escuchar la noticia'],
+        ['en parlant avec Ana','al hablar con Ana']],
+        verb:[['sentir','pret',0,'j’ai ressenti'],['sentir','pret',3,'on a ressenti']] },
+      es:'Ayer {verb} {feeling} {event}.', fr:'Hier, {verb} {feeling} {event}.',
+      reply:'¿Quieres hablar de eso?', replyFr:'Tu veux en parler ?',
+    },
+    {
+      id:'feel.offer', aim:'Offrir du soutien', role:'ask', target:'verb',
+      slots:{ support:[['un câlin','un abrazo'],['un peu de calme','un poco de calma']],
+        verb:[['querer','pres',1,'tu veux'],['preferir','pres',1,'tu préfères'],['preferir','cond',1,'tu préférerais']] },
+      es:'¿Ahora mismo {verb} {support}?', fr:'Là, {verb} {support} ?',
+      reply:'Sí, gracias por preguntar.', replyFr:'Oui, merci de demander.',
+    },
+  ],
+  coffee: [
+    {
+      id:'coffee.share', aim:'Proposer un goûter', role:'invite', target:'food',
+      slots:{ food:'Partager', location:'Choisir une table' },
+      es:'¿Compartimos {food} {location}?', fr:'On partage {food} {location} ?',
+      alternatives:['¿Qué tal si compartimos {food} {location}?'],
+      reply:'¡De una! Tengo hambre.', replyFr:'Carrément ! J’ai faim.',
+    },
+    {
+      id:'coffee.order', aim:'Commander un goûter', role:'answer', target:'drink',
+      slots:{ drink:'Commander ensemble', food:'Partager' },
+      es:'Para mí, {drink} y {food}, por favor.', fr:'Pour moi, {drink} et {food}, s’il vous plaît.',
+      alternatives:['Quisiera {drink} y {food}, por favor.'],
+      reply:'¿Algo más?', replyFr:'Autre chose ?',
+    },
+    {
+      id:'coffee.outing', aim:'Proposer une activité', role:'invite', target:'verb',
+      slots:{ time:[['samedi','el sábado'],['la semaine prochaine','la próxima semana']],
+        activity:'Parler de ses projets', verb:[['querer','pres',1,'tu veux'],
+          ['poder','pres',1,'tu peux'],['poder','cond',1,'tu pourrais']] },
+      es:'¿{time} {verb} {activity} conmigo?', fr:'{time}, {verb} {activity} avec moi ?',
+      reply:'Sí, ¿a qué hora salimos?', replyFr:'Oui, on part à quelle heure ?',
+    },
+    {
+      id:'coffee.yesterday', aim:'Parler de sa commande', role:'tell', target:'verb',
+      slots:{ drink:'Commander ensemble', location:'Choisir une table',
+        verb:[['tomar','pret',0,'j’ai bu'],['tomar','pret',3,'on a bu'],
+          ['pedir','pret',0,'j’ai commandé'],['pedir','pret',3,'on a commandé']] },
+      es:'Ayer {verb} {drink} {location}.', fr:'Hier, {verb} {drink} {location}.',
+      reply:'¿Te gustó?', replyFr:'Ça t’a plu ?',
+    },
+  ],
+};
+
 export function inFrench(template, value) {
   // Only add the elision across a slot boundary, never inside a supplied phrase.
   return template.replace(/de @/g, /^[aeéèêiou]/i.test(value) ? 'd’@' : 'de @').replace('@',value);
@@ -187,7 +302,7 @@ function pack(id,title,groups) {
       if (!card.tags.includes(aim)) card.tags.push(aim);
     }
   }
-  return {id,title,items:[...items.values()],groups};
+  return {id,title,items:[...items.values()],groups,frames:plans[id] || []};
 }
 
 export const packs = [

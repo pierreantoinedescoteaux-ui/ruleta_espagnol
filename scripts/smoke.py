@@ -164,6 +164,18 @@ def sprint(page, url):
     assert page.is_visible('.sprint-band.encore .sprint-pair')
     rows = page.evaluate('Object.values(JSON.parse(localStorage.getItem("ruleta.v1")).wordReview)')
     assert len(rows) == 16 and all(row['level'] == 1 and not row['missed'] for row in rows)
+    page.locator('.sprint').get_by_text('Rejouer',exact=True).click()
+    page.click('.sprint-continuous')
+    for turn in range(31):
+        answer = page.evaluate("""async()=> (await import('./js/cafe-data.js'))
+            .cafe.items.find(c=>c.fr===document.querySelector('.sprint h2').textContent).es""")
+        page.locator('.sprint .quiz-choices').get_by_text(answer, exact=True).click()
+        assert page.is_visible('.sprint .quiz-panel .quiz-back') == ((turn+1)%15==0)
+        if turn>=25:
+            assert page.locator('.sprint-band .on').count()==4
+        page.click('.sprint .quiz-next')
+    assert 'Sprint · 32' in page.text_content('.sprint .quiz-label')
+
 
 
 def recall(page, url):
@@ -563,60 +575,107 @@ def search_navigation(page,url):
     page.wait_for_selector('.lex-quiz[open]')
 
 
-def free_practice(page,url):
+def flow_mode(page, mode):
+    page.select_option('.free-round select[data-flow-mode]', mode)
+    page.wait_for_selector(f'.free-round section[data-task="{mode}"]')
+
+
+def flow_phrase(page, pack='run'):
+    # Match both halves of the blank, even when the model is hidden in full mode.
+    row = page.evaluate("""async id => {
+        const {examples, variations} = await import('./js/free-engine.js');
+        const panel = document.querySelector('.free-round section[data-task]');
+        const fr = panel.querySelector('h2').textContent;
+        const line = panel.querySelector('.free-line').textContent;
+        return examples(id).concat(variations(id)).find(x =>
+            x.fr===fr && x.before+'___'+x.after===line);
+    }""", pack)
+    assert row, (pack, page.inner_text('.free-round h2'))
+    return row
+
+
+def free_practice(page, url):
+    mock_speech(page)
     page.goto(url)
     page.evaluate('navigator.serviceWorker.register("sw.js").then(()=>true)')
     page.wait_for_function('navigator.serviceWorker.controller !== null')
     page.context.set_offline(True)
     page.reload()
-    for pack in ['run','feel','coffee']:
+    for pack, verb in [('run','buscar'), ('feel','sentir'), ('coffee','pedir')]:
         page.click(f'#free-topics [data-free="{pack}"]')
-        page.wait_for_selector('.free-round .free-line')
-        initial=page.inner_text('.free-line')
-        page.click('.free-modes button:last-child')
+        flow_mode(page, 'gap')
+        initial = flow_phrase(page, pack)
+        page.click('.free-round .flow-book')
         assert page.locator('.free-book details').count() >= (59 if pack=='run' else 30)
-        page.click('.free-book header button')
-        assert page.inner_text('.free-line')==initial
-        for i in range(5):
-            if i==1:
-                current=page.inner_text('.free-line')
+        page.click('.free-book header button:not(.quick-gear)')
+        assert flow_phrase(page, pack)['es'] == initial['es']
+
+        # The filter should affect the next question, never the in-progress one.
+        page.click('.free-round .quick-gear')
+        page.select_option('#quick-settings [name=flowTense]', 'pret')
+        page.select_option('#quick-settings [name=flowInf]', verb)
+        page.click('#quick-settings header button')
+        assert flow_phrase(page, pack)['es'] == initial['es']
+        for turn in range(10 if pack=='run' else 5):
+            row = flow_phrase(page, pack)
+            if turn==1:
+                assert (row['tense'], row['inf']) == ('pret', verb)
                 page.click('.free-grammar .verb-button')
                 page.click('.verb-next')
                 page.click('.verb-close')
                 page.click('.free-grammar button:last-child')
                 for _ in range(3):
-                    page.fill('.mini-lesson input','test')
+                    page.fill('.mini-lesson input', 'test')
                     page.click('.mini-lesson .quiz-next')
                     page.click('.mini-lesson .quiz-next')
-                assert page.inner_text('.free-line')==current
-            page.locator('.free-round .quiz-choices button').first.click()
+                assert flow_phrase(page, pack)['es'] == row['es']
+                page.click('.free-round .flow-clear')
+            choices = page.locator('.free-round .quiz-choices button')
+            assert choices.count() == 4
+            page.locator('.free-round .quiz-choices').get_by_text(row['answer'], exact=True).click()
             page.wait_for_selector('.free-round .quiz-panel strong')
+            assert row['reply'] in page.inner_text('.free-round .quiz-panel')
+            assert page.is_visible('.flow-celebration') == (turn==9)
+            if turn==9:
+                assert page.is_visible('.flow-celebration .flow-exit')
             page.click('.free-round .quiz-next')
-        assert '/ 5' in page.inner_text('.free-round h2')
-        page.click('.free-round .quiz-next')
-        assert page.locator('.free-round .quiz-choices button').count()==4
+            # Both the old five-question boundary and the milestone lead directly on.
+            page.wait_for_selector('.free-round .quiz-choices button')
+            assert page.is_hidden('.flow-celebration')
         assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
-        page.click('.free-round header button')
+        page.click('.free-round header button:not(.quick-gear)')
+
+    # Only the five unaided recalls should make these exact cards Sprint-ready.
     page.click('#free-topics [data-free=run]')
-    page.click('.free-modes button:first-child')
-    for n in range(5):
-        choices=page.locator('dialog.lex-quiz:not(.free-round) .quiz-choices')
-        fr=page.inner_text('dialog.lex-quiz:not(.free-round) h2')
-        answer=page.evaluate("""async fr=>(await import('./js/free-data.js')).packs[0].items.find(x=>x.fr===fr).es""",fr)
-        choices.get_by_text(answer,exact=True).click()
-        page.click('dialog.lex-quiz:not(.free-round) .quiz-next')
-    page.get_by_text('Ces mots de mémoire',exact=True).click()
-    for n in range(5):
-        fr=page.inner_text('.recall h2')
-        answer=page.evaluate("""async fr=>(await import('./js/free-data.js')).packs[0].items.find(x=>x.fr===fr).es""",fr)
-        page.fill('.recall input',answer)
-        page.click('.recall [type=submit]')
-        page.click('.recall .quiz-next')
-    page.click('.recall .quiz-next')
-    page.locator('.free-modes').get_by_text('Sprint',exact=True).click()
+    flow_mode(page, 'words')
+    answers = page.evaluate("""async()=>Object.fromEntries(
+        (await import('./js/free-data.js')).packs.find(p=>p.id==='run').items.map(x=>[x.fr,x.es]))""")
+    studied = set()
+    # Assisted choices can be repeated before the fifth distinct card.
+    for _ in range(10):
+        fr = page.inner_text('.free-round h2')
+        studied.add(fr)
+        page.locator('.free-round .quiz-choices').get_by_text(answers[fr], exact=True).click()
+        if len(studied) == 5:
+            break
+        page.click('.free-round .quiz-next')
+    assert len(studied)==5
+    page.click('.free-round .flow-sprint')
+    page.wait_for_selector('.sprint-warmup')
+    page.click('.sprint header button:not(.quick-gear)')
+    page.click('.free-round .flow-memory')
+    for _ in range(5):
+        page.wait_for_selector('.free-round section[data-task=recall] .free-say input')
+        fr = page.inner_text('.free-round h2')
+        studied.remove(fr)
+        page.fill('.free-say input', answers[fr])
+        page.click('.free-say [type=submit]')
+        page.wait_for_selector('.free-round .quiz-panel')
+        page.click('.free-round .quiz-next')
+    page.click('.free-round .flow-sprint')
     page.wait_for_selector('.sprint-short')
-    page.click('.sprint header button')
-    page.click('.free-round header button')
+    page.click('.sprint header button:not(.quick-gear)')
+    page.click('.free-round header button:not(.quick-gear)')
     page.goto(url+'#situations/gym')
     for turn in range(5):
         answer=page.evaluate("""async()=> (await import('./js/catalog.js')).places[3]
@@ -627,7 +686,7 @@ def free_practice(page,url):
     page.wait_for_selector('.gym-lift')
 
 
-def voice_phrases(page, url):
+def mock_speech(page):
     # Model transcription and playback without using the host microphone.
     page.add_init_script("""window.said=[];
         speechSynthesis.speak = u=>said.push(u.text);
@@ -635,29 +694,128 @@ def voice_phrases(page, url):
             start(){window.rec=this}
             abort(){window.rec=null}
         }""")
+
+
+def continuous_modes(page, url):
+    mock_speech(page)
+    page.set_viewport_size({'width':320, 'height':640})
+    page.goto(url)
+    page.click('#free-topics [data-free=run]')
+    assert page.input_value('.free-round select[data-flow-mode]') == 'mix'
+    page.wait_for_selector('.free-round section[data-task=words] .new-cue')
+    for control in ['select[data-flow-mode]', '.flow-book', '.flow-sprint']:
+        box = page.locator('.free-round ' + control).bounding_box()
+        assert min(box['width'], box['height']) >= 44, (control, box)
+    # Mix should carry one meaning from recognition to a different full sentence.
+    fr = page.inner_text('.free-round h2')
+    word = page.inner_text('.free-round .new-cue strong')
+    page.locator('.free-round .quiz-choices').get_by_text(word, exact=True).click()
+    page.click('.free-round .quiz-next')
+    page.wait_for_selector('.free-round section[data-task=recall] .free-say input')
+    assert page.inner_text('.free-round h2') == fr
+    page.fill('.free-say input', word)
+    page.click('.free-say [type=submit]')
+    page.wait_for_selector('.free-round .quiz-panel')
+    page.click('.free-round .quiz-next')
+    page.wait_for_selector('.free-round section[data-task=gap] .free-line')
+    gap = flow_phrase(page)
+    assert gap['headword'] == word
+    page.locator('.free-round .quiz-choices').get_by_text(gap['answer'], exact=True).click()
+    page.click('.free-round .quiz-next')
+    page.wait_for_selector('.free-round section[data-task=full] .free-say input')
+    full = flow_phrase(page)
+    assert full['headword'] == word and full['es'] != gap['es']
+    page.fill('.free-say input', full['es'])
+    page.click('.free-say [type=submit]')
+    page.wait_for_selector('.free-round .free-line.correct')
+    assert page.input_value('.free-round select[data-flow-mode]') == 'mix'
+
+    # Optional profile fields are local and survive reopening the practice sheet.
+    page.click('.free-round .quick-gear')
+    page.click('#quick-settings .flow-profile summary')
+    page.fill('#quick-settings [name=flowName]', 'Léa')
+    page.fill('#quick-settings [name=flowCity]', 'Cali')
+    page.click('#quick-settings header button')
+    page.wait_for_selector('#quick-settings',state='detached')
+    page.reload()
+    page.click('#free-topics [data-free=run]')
+    page.click('.free-round .quick-gear')
+    assert page.input_value('#quick-settings [name=flowName]') == 'Léa'
+    assert page.input_value('#quick-settings [name=flowCity]') == 'Cali'
+    page.click('#quick-settings header button')
+    page.wait_for_selector('#quick-settings',state='detached')
+    flow_mode(page, 'talk')
+
+    # Grammar lookup preserves the current draft without reopening the mic.
+    prompt = '.exchange-current .exchange-prompt'
+    assert page.is_hidden(prompt)
+    draft = 'Tengo una idea'
+    page.fill('.exchange-input', draft)
+    page.click('.exchange-grammar button')
+    page.click('.verb-sheet .verb-close')
+    assert page.input_value('.exchange-input') == draft
+    assert not page.evaluate('!!window.rec')
+    assert page.locator('.free-round').evaluate('el=>el.scrollWidth<=el.clientWidth')
+
+    def choose_line(fragment):
+        page.click('.exchange-choices-toggle')
+        option = page.locator('.exchange-options button span', has_text=fragment).first
+        es = option.inner_text()
+        option.click()
+        return es
+
+    page.fill('.exchange-input', '¿Te animas a correr el domingo?')
+    page.click('.exchange-submit')
+    assert any(text in page.inner_text(prompt) for text in ('cansada', 'seis minutos'))
+    # An unrecognized phrase has no effect on the plan until the learner chooses.
+    page.fill('.exchange-input', 'Vale, corramos sin prisa.')
+    page.click('.exchange-submit')
+    page.click('.exchange-self')
+    assert any(text in page.inner_text(prompt) for text in ('cansada', 'seis minutos'))
+    pace = page.inner_text('.exchange-intents button span').split('vamos ')[-1].rstrip('.')
+    page.click('.exchange-intents button')
+    choose_line('¿Nos vemos')
+    assert 'el domingo' in page.inner_text(prompt)
+    place = choose_line('Mejor nos vemos').removeprefix('Mejor nos vemos ').rstrip('.')
+    reply = page.inner_text('.exchange-current .exchange-reply')
+    assert 'el domingo' in reply and place in reply and pace.replace('tu ritmo','mi ritmo') in reply
+    assert page.is_hidden('.flow-celebration')
+    page.click('.exchange-next')
+    page.wait_for_selector('.exchange[data-turn="1"] .exchange-input')
+    assert page.is_visible(prompt)
+    assert page.is_hidden('.exchange-earlier')
+    assert page.evaluate("JSON.parse(localStorage.getItem('ruleta.v1')).flowSkills['talk|run'].self") == 1
+    choose_line('Ese día no puedo')
+    assert 'Qué día' in page.inner_text(prompt)
+    page.click('.free-round header button:not(.quick-gear)')
+
+
+def voice_phrases(page, url):
+    mock_speech(page)
     page.goto(url)
     page.click('#app-search')
     page.fill('#global-query','générateur')
     page.click('.find-result[data-kind=free]')
-    page.wait_for_selector('.free-round .free-line')
-    def current():
-        return page.evaluate("""async()=> (await import('./js/free-engine.js')).examples('run')
-          .find(x=>x.fr===document.querySelector('.free-round h2').textContent &&
-            x.before+'___'+x.after===document.querySelector('.free-round .free-line').textContent)""")
-    row=current()
+    assert page.input_value('.free-round select[data-flow-mode]') == 'mix'
+    flow_mode(page, 'gap')
+    row = flow_phrase(page)
     page.wait_for_function('!!window.rec')
     page.evaluate("a=>rec.onresult({results:[[{transcript:'Euh… '+a}]]})",row['es'])
     page.wait_for_selector('.free-round .free-line.correct')
     assert page.evaluate('said.slice(-2)')==[row['es'],row['reply']]
     page.click('.free-round .quiz-next')
-    row=current()
-    page.get_by_text('Phrase entière',exact=True).click()
+    row = flow_phrase(page)
+    for mode in ('full', 'gap', 'full'):
+        flow_mode(page, mode)
+        assert flow_phrase(page)['es'] == row['es']
+        assert page.is_hidden('.free-round .free-line') == (mode=='full')
     page.wait_for_function('!!window.rec')
     page.click('.free-round .quick-gear')
     assert not page.evaluate('!!window.rec')
     page.wait_for_selector('#quick-settings .settings-highlight[data-group=voice]')
     page.click('#quick-settings header button')
     page.wait_for_selector('#quick-settings',state='detached')
+    assert not page.evaluate('!!window.rec')
     assert page.inner_text('.free-round h2')==row['fr']
     page.click('.free-say .voice-input button')
     # A doubled letter is highlighted and saved only after confirmation.
@@ -695,7 +853,7 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [voice_phrases, free_practice, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

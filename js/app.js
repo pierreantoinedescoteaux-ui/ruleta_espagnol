@@ -63,7 +63,10 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   document.addEventListener('word-repair', ({detail}) => {
     if (queueRepair(st,detail.expected,detail.result)) { persist(); refreshReview(); }
   });
-  document.addEventListener('reviewchange',refreshReview);
+  document.addEventListener('reviewchange',()=>{
+    refreshReview();
+    if (sceneView==='home') renderHome();
+  });
   document.addEventListener('wordschange',refreshReview);
   document.addEventListener('visibilitychange',()=>{if (!document.hidden) refreshReview()});
   setInterval(()=>{if (!document.hidden && ['home','lexicon'].includes(sceneView)) refreshReview()},60000);
@@ -101,7 +104,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   new MutationObserver(worldSound).observe(document.body, {attributes:true,subtree:true,attributeFilter:['open']});
   $('choose').onclick = () => openDrill(st, plan => startGame(false,null,null,plan));
   const updateSearch = setupSearch({
-    st,route,startCourse,startPhrases:id=>openFree(id,st,persist),startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
+    st,route,startCourse,startPhrases:(id,mode)=>openFree(id,st,persist,mode),startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
   });
 
   // Re-tapping the active Lexique tab returns to the category shelf.

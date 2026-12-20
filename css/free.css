@@ -12,13 +12,11 @@
 #v-lexicon .free-tiles button[data-free=coffee],#v-home .free-tiles button[data-free=coffee]{background:#a3e6db}
 .free-tiles img {width:72px; height:66px; object-fit:contain; margin:-4px 0 -2px;filter:drop-shadow(0 4px 3px #55273828)}
 .free-tiles button:active {transform:translateY(2px)}
-.free-modes,.free-grammar {display:flex;gap:6px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
-.free-round .free-modes button,.free-round .free-grammar button,.free-book button:not(header button) {
+.free-grammar {display:flex;gap:6px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.free-round .free-grammar button,.free-book button:not(header button) {
   font-size:14px;background:#fff;box-shadow:0 2px #e9d7cb;min-height:44px;
   color:var(--plum);padding:7px 10px;display:inline-flex;align-items:center;justify-content:center;
 }
-.free-round .free-modes button {flex:1 0 auto}
-.free-round .free-modes button:last-child{color:var(--teal)}
 .free-round .free-grammar {margin:10px 0}
 .free-round .free-grammar button{color:var(--teal);gap:4px;width:auto}
 .free-line{font:800 22px/1.25 "Baloo 2",sans-serif;margin:8px 0 16px;color:var(--berry)}
@@ -46,8 +44,6 @@
 .free-round .free-grammar button {min-height:44px}
 @media(max-width:360px),(max-height:740px){
   .free-round .quiz-body{padding:12px}
-  .free-round .free-modes button{font-size:13px;padding:6px}
-  .free-round .free-modes {margin-bottom:10px;gap:4px}
   .free-round h2{font-size:21px;margin:6px 0}
   .free-round .free-line{font-size:19px;margin:5px 0}
   .new-cue{margin:6px 0;padding:4px 8px}
@@ -55,11 +51,7 @@
   .free-round .quiz-choices button{min-height:44px;padding:6px 10px}
 }
 .free-heading{grid-column:1/-1;font:800 20px/1.1 "Baloo 2",sans-serif;color:var(--plum);margin-top:4px}
-.free-round .free-modes{margin-bottom:10px}
-.free-switch{display:flex;background:#eedfce;border-radius:16px;padding:3px;gap:2px;margin-bottom:16px}
-.free-switch[hidden],.free-line[hidden]{display:none}
-.free-round .free-switch button{flex:1;background:none;color:var(--plum);box-shadow:none;min-height:44px;padding:6px;font:900 15px Nunito,sans-serif;border-radius:13px}
-.free-round .free-switch button[aria-pressed=true]{background:var(--plum);color:white}
+.free-line[hidden]{display:none}
 .free-say input{width:100%;font-size:18px;color:var(--plum);background:white;border:2px solid var(--teal);border-radius:14px;padding:12px}
 #v-play #ex{display:grid;place-items:center;background:transparent;min-height:44px;min-width:44px;padding:4px}
 body .lex-quiz .save-word,#v-lexicon .save-word,body .save-word:not(.go){font:700 26px/1 Nunito,sans-serif;padding:4px;width:44px;min-width:44px;min-height:44px;border-radius:50%;vertical-align:middle}
@@ -70,3 +62,11 @@ body .lex-quiz .save-word,#v-lexicon .save-word,body .save-word:not(.go){font:70
 }
 .free-round .quiz-panel .free-replay{background:white}
 .free-book details small {display:block;color:var(--berry);font-weight:900;margin:4px 0}
+.free-say .flow-help,.free-round .flow-decide{display:flex;gap:6px;align-items:center;margin-top:8px}
+.free-say .flow-help button,.flow-decide button.quiz-back,.flow-decide button.quiz-next{flex:1;margin:0;padding:7px;font-size:15px}
+.free-round .flow-memory{font-weight:900;color:var(--teal)}
+.free-round .article-note{margin:-8px 0 10px;font-size:14px}
+.free-round .recall-hint{margin-bottom:8px;overflow-wrap:anywhere;font-weight:900;color:var(--berry)}
+.free-attempt{color:var(--plum);margin:3px 0 10px}
+.free-round .quiz-panel>.verb-button{margin:8px 0 0 auto;vertical-align:middle}
+.free-round .quiz-panel>strong:first-child{margin-top:0}

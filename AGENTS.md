@@ -2,6 +2,12 @@
 
 Ruleta is a French-first Spanish practice app for Colombia. Claude Code imports these instructions through CLAUDE.md. On resume, read [the current checkpoint](docs/RESUME.md), [learner decisions](docs/LEARNER.md) and [the short roadmap](docs/ROADMAP.md). Run `python3 scripts/checkpoint.py` to see branch, local changes and commits. Preserve concurrent work. Reopen only the relevant references below.
 
+## Before a complex feature or sprint
+
+- Read the relevant learner decisions and inspect the current behavior. Show what exists, where to try it and the proposed changes using a concrete example. For a complex feature, always identify the few decisions that could materially change the experience or the design of the system.
+- Recommend defaults and explain important tradeoffs. Batch the open product, learning and creative questions in one numbered chat message, including options where useful. The learner often replies by voice in several messages. Leave the questions visible, retain partial answers and wait for unfinished decisions before committing to the affected design. Ask only about real ambiguities. Skip the questionnaire for straightforward fixes and routine implementation choices.
+- Record agreed decisions in the relevant feature brief. Keep proposals and shipped behavior separate. Convert the decisions into acceptance checks, prioritize dependencies and work autonomously once authorized. Reopen a settled choice only when new evidence or learner feedback changes it. See [the continuous practice example](docs/TOPIC-PRACTICE.md#generator-decisions).
+
 ## Route each message
 
 Separate independent requests before acting. Treat examples as illustrations of a reusable need unless the learner explicitly restricts the scope. Record the principle, key examples and any rejected suggestions separately. Answer questions directly. Respect corrections, cancellations, relative priority and whether the learner asked for implementation or just an idea. Continue active work unless direction changes. For each durable point, update the smallest relevant entry instead of copying the transcript or recording the same detail everywhere.
