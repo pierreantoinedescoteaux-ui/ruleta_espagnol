@@ -1,0 +1,46 @@
+# Where continuous practice can grow
+
+Audit of Flujo 1.15.0 at `51453eb`. The findings below describe the current build. The proposed changes are pending. [Practice decisions](TOPIC-PRACTICE.md#generator-decisions) · [Roadmap](ROADMAP.md)
+
+## How much actually changes?
+
+Run `node scripts/audit-generator.mjs --details` from the project root. It reads built-in data only. It measures what the selector can target, including every compatible combination, and replays dialogue choices in both roles at five fixed draws. This is a content and code audit. It does not measure human learning or session frequency.
+
+| Topic | Cards | Different Spanish prompts | Cards with a single target prompt | Cards with only one sentence pattern | Eligible dialogue targets | Observed sequences of goals | Verb and tense filters with only one pattern |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Course à pied | 59 | 308 | 23 | 30 | 6 | 2 | 15 of 18 |
+| Émotions | 36 | 118 | 8 | 8 | 8 | 3 | 4 of 7 |
+| Au café | 39 | 196 | 12 | 15 | 8 | 1 | 7 of 10 |
+
+Across all three topics, 128 distinct senses out of 391 catalog cards have a target prompt. Overlapping cards count once. **43 of those 128 senses have only one target prompt.** A word can also appear incidentally. For instance, *¿Cómo te encuentro en Strava?* targets *en Strava*, while *Ayer te busqué en Strava* targets *buscar*. A retry for the first expression can repeat the same question. A different place, person or day can yield many prompts with the same pattern.
+
+**22 senses can steer a dialogue directly.** Other words appear in turns without driving the choice of scene. [Mix](../js/flow.js) can switch to a different focus when a target lacks dialogue support. [Conversation](../js/exchange.js) stores real decisions about orders, dates and meeting points. However, the café always moves from seating to ordering to sharing food to making plans. The second running sequence adds a rescheduling step. Goal sequence counts ignore who starts, wording, different answers and different final plans.
+
+## Confirmed grading problem
+
+In Phrase entière, submit *¿Regresamos el sábado?* for *On revient samedi ?* when the target is *el sábado*. The authored model is *¿Volvemos el sábado?*. Reproduced with the actual [assessment and scoring functions](../js/flow-feedback.js) and an empty synthetic save. A single substituted verb bypasses comparison, records a miss and queues *Volvemos* for repair. The same happens with *¿Cómo te busco en Strava?* in place of *¿Cómo te encuentro en Strava?*.
+
+**Proposed fix.** Accept reviewed equivalents when practicing meaning. Keep the required verb strict in a conjugation exercise. For unrecognized substitutions outside the target, offer comparison before updating scores or scheduling a repair. Preserve a real omission, typo or wrong agreement as a specific correction. Self-validation never awards independent recall. This requires knowing which span is being tested and which supporting alternatives are allowed. Accepting any sentence containing the target would miss changes of meaning, including negation.
+
+## Recommended next increment
+
+1. **Protect the learning signal.** Add both grading cases above as regression tests. After a mistake in a known slot, retry the same sense with a new purpose or speaker. An error in a supporting word should not automatically lower the target's score. Preserve the existing hint, mic, self-validation and Sprint rules.
+2. **Give each practice session a different reason to talk.** Begin with running before, during and after a run. For example, negotiate distance, revise it after knee pain, then compare the result and exchange Strava details. Keep the agreed time and place across changes. Allow learners to initiate questions, ask for clarification, decline and suggest alternatives. A learner can stop at each normal milestone.
+3. **Reuse those conversations across sections.** Move reusable moves such as invitations, declining, rescheduling, expressing a preference and asking back into reviewed bilingual blocks. Each declares the facts it needs and the facts an accepted answer changes. Keep situation-specific constraints in the content. Use the current selector and controls. Avoid a new home tile for each move.
+
+| Suggested rollout | Material already in the app | What the next experience could do |
+|---|---|---|
+| Running × Gym × body | 20 gym cards, 8 body cards, existing gym introduction and run invitation | Talk about habits, agree on a workout, adapt a plan when a knee hurts, follow up after the run. |
+| Café × Salsa × opinions | 10 dance cards, a branching dance invitation, café music and plans | Ask about a song, explain a preference, suggest a night out, decline or change dances. |
+| Émotions × everyday conversation | 8 emotion aims, questions, connectors and modal expressions | Tell a friend what happened, ask how they feel, respond to good news or offer support. |
+| Transport × trails | 10 transport and 8 landscape cards, bus dialogue | Ask directions, miss a connection, renegotiate a meeting point and describe the hike. |
+| Introductions × family × Montréal | Existing small talk and the [earlier bilingual source audit](CONTEXT-SOURCES.md) | Practise where you live, your relatives and comparing cities. Review local details separately. The earlier search found 1,492 family leads and no Montréal matches. |
+
+The venue scenes live in [dialogue.js](../js/dialogue.js), separate from continuous dialogue. Reuse their bilingual content and preserve the short venue lessons. Existing cards and source hits still require compatibility checks. For a new topic, [subject discovery](../scripts/subject.mjs) currently indexes only the original single-slot examples when reporting sentence aims. Include named-slot variations before using its output to estimate coverage.
+
+## Proposed acceptance checks
+
+- Reach three different conversation goals in running without changing menus. Changing a location must leave an agreed distance intact. Reject a conflicting transcript without changing the plan.
+- Give each of the 23 single-prompt running targets a second meaningfully different use. Verify a retry changes purpose or speaker, not just the day.
+- Reuse an invitation and a counterproposal in Gym and Salsa without adding mode-specific UI. Expose them through the current venue and topic entries.
+- Re-run the audit, inspect actual French and Spanish pairs, and test one new learner and one returning learner. Leave unsupported categories in word practice until their example pairs and conversational roles have been checked.
