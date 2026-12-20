@@ -1,3 +1,4 @@
+import { renderContexts } from './contexts.js';
 import { setupStars } from './stars.js';
 import { openCafe } from './cafe.js';
 import { renderLexicon } from './lexicon.js';
@@ -12,7 +13,7 @@ import { VERBS, TENSES } from './verbs.js';
 import { conjugate, explain, hint } from './conjugate.js';
 import { example } from './sentences.js';
 import * as store from './store.js';
-import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './audio.js';
+import { togglePlazaMusic, stopPlazaMusic, sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './audio.js';
 
 {
   const $ = (id) => document.getElementById(id);
@@ -35,11 +36,21 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
 
   // ---------- routing ----------
   const VIEWS = { lexique: 'lexicon', carte: 'map', accueil: 'home', jouer: 'play', fin: 'done', erreurs: 'errors', reglages: 'settings' };
+  const music = $('plaza-music');
+  music.onclick = () => music.setAttribute('aria-pressed',String(togglePlazaMusic()));
+  function quiet() {
+    stopPlazaMusic();
+    music.setAttribute('aria-pressed','false');
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) quiet(); });
+  $('v-home').addEventListener('click', e => { if (e.target.closest('button') && !music.contains(e.target)) quiet(); });
   function show(v) {
+    if (v !== 'home') quiet();
     document.querySelectorAll('.view').forEach((s) => { s.hidden = s.id !== 'v-' + v; });
     document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
     document.body.classList.toggle('playing', v === 'play' || v === 'done');
     if (v === 'home') renderHome();
+    if (v === 'contexts') renderContexts($('v-contexts'), location.hash.split('/')[1]);
     if (v === 'errors') renderErrors();
     if (v === 'settings') renderSettings();
     window.scrollTo(0, 0);
@@ -49,6 +60,8 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
     if (v === 'map') renderMap(st, startCourse);
   }
   function route() {
+    document.querySelector('dialog.lex-quiz[open]')?.close();
+    if (location.hash.split('/')[0] === '#situations') return show('contexts');
     const v = VIEWS[location.hash.slice(1)] || 'home';
     if ((v === 'play' && !game) || (v === 'done' && !finished)) { location.replace('#accueil'); return show('home'); }
     show(v);
@@ -559,4 +572,7 @@ import { sfx, speak, unlock, setSound, voiceName, pickVoice, hasVoice } from './
   }
 
   route();
+  import('./plaza.js').then(module => module.mount($('plaza'))).catch(() => {
+    $('plaza').hidden = true;
+  });
 }

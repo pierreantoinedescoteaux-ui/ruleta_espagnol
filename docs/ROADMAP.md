@@ -1,3 +1,7 @@
+# Plaza · 1.6 candidate
+
+Test the four locations before extending the world. See [context reuse and practice experiments](CONTEXT-SOURCES.md) and [shared notes](project.md).
+
 # Café pilot · 1.5 candidate
 
 Available on feature/cafe for testing. Try the guided café round, Mes mots, six café quiz directions and reverse word formation. See [handoff](project.md).

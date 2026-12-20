@@ -1,0 +1,186 @@
+import { load } from './store.js';
+
+// Each choice carries the next line in both languages. At a goal turn all
+// replies are grammatical, but only one matches the learner's intention.
+const scenes = [
+  {
+    title: 'Au café', name: 'Ana',
+    greet: ['¿Qué te preparo?', 'Qu’est-ce que je te prépare ?'],
+    paths: [
+      ['Un tinto, por favor.', 'Un café noir, s’il te plaît.', '¿El tinto con azúcar o sin azúcar?', 'Le café noir avec ou sans sucre ?',
+        ['Sin azúcar, gracias.', 'Sans sucre, merci.'], ['Con azúcar, por favor.', 'Avec du sucre, s’il te plaît.']],
+      ['Un jugo de mango, por favor.', 'Un jus de mangue, s’il te plaît.', '¿El jugo de mango en agua o en leche?', 'Le jus de mangue à l’eau ou au lait ?',
+        ['En agua, gracias.', 'À l’eau, merci.'], ['En leche, por favor.', 'Au lait, s’il te plaît.']],
+    ],
+    close: ['Ya casi está tu pedido. ¿Es para llevar?', 'Ta commande est presque prête. C’est à emporter ?',
+      ['Sí, para llevar.', 'Oui, à emporter.'], ['No, me quedo aquí.', 'Non, je reste ici.']],
+    tip: 'En Colombie, « un tinto » désigne un café noir. « Para llevar » est utile pour toute commande à emporter.',
+  },
+  {
+    title: 'À la gare routière', name: 'Felipe',
+    greet: ['¿Para dónde vas?', 'Tu vas où ?'],
+    paths: [
+      ['Voy a Cali.', 'Je vais à Cali.', 'Para Cali hay un bus a las dos y otro a las cuatro. ¿Cuál te sirve?', 'Pour Cali, il y a un bus à deux heures et un autre à quatre heures. Lequel te convient ?',
+        ['El de las dos.', 'Celui de deux heures.'], ['El de las cuatro.', 'Celui de quatre heures.']],
+      ['Voy a Bogotá.', 'Je vais à Bogotá.', 'Para Bogotá hay un bus directo y otro con paradas. ¿Cuál prefieres?', 'Pour Bogotá, il y a un bus direct et un autre avec des arrêts. Lequel préfères-tu ?',
+        ['El directo, por favor.', 'Le direct, s’il te plaît.'], ['El que hace paradas.', 'Celui qui fait des arrêts.']],
+    ],
+    close: ['¿Quieres un asiento junto a la ventana o al pasillo?', 'Tu veux une place côté fenêtre ou côté couloir ?',
+      ['Junto a la ventana.', 'Côté fenêtre.'], ['Al pasillo, gracias.', 'Côté couloir, merci.']],
+    tip: '« El de las dos » reprend « el bus » sans répéter le nom. Pour un départ à une heure, dis « el de la una ».',
+  },
+  {
+    title: 'Soirée salsa', name: 'Dani',
+    greet: ['¿Qué te provoca bailar?', 'Tu as envie de danser quoi ?'],
+    paths: [
+      ['Me provoca bailar salsa.', 'J’ai envie de danser la salsa.', '¡Salsa! ¿Empezamos con el paso básico o con una vuelta?', 'De la salsa ! On commence par le pas de base ou par un tour ?',
+        ['Con el paso básico.', 'Par le pas de base.'], ['Con una vuelta.', 'Par un tour.']],
+      ['Prefiero bailar bachata.', 'Je préfère danser la bachata.', '¡Bachata! ¿Bailamos esta canción o la siguiente?', 'De la bachata ! On danse sur cette chanson ou sur la suivante ?',
+        ['Esta canción.', 'Cette chanson.'], ['La siguiente.', 'La suivante.']],
+    ],
+    close: ['Después de bailar, ¿tomamos algo o seguimos en la pista?', 'Après la danse, on prend un verre ou on reste sur la piste ?',
+      ['Tomemos algo.', 'Prenons un verre.'], ['Sigamos bailando.', 'Continuons à danser.']],
+    tip: 'En Colombie, « ¿Qué te provoca? » sert à demander ce qui ferait plaisir à quelqu’un.',
+  },
+  {
+    title: 'À la salle', name: 'Camila',
+    greet: ['¿Qué vas a hacer hoy?', 'Tu vas faire quoi aujourd’hui ?'],
+    paths: [
+      ['Voy a levantar pesas.', 'Je vais soulever des poids.', '¿Necesitas las mancuernas o la barra?', 'Tu as besoin des haltères ou de la barre ?',
+        ['Las mancuernas, gracias.', 'Les haltères, merci.'], ['La barra, por favor.', 'La barre, s’il te plaît.']],
+      ['Voy a hacer cardio.', 'Je vais faire du cardio.', '¿Prefieres la bicicleta o la caminadora?', 'Tu préfères le vélo ou le tapis de course ?',
+        ['La bicicleta.', 'Le vélo.'], ['La caminadora.', 'Le tapis de course.']],
+    ],
+    close: ['¿Volvemos a entrenar mañana o el sábado?', 'On revient s’entraîner demain ou samedi ?',
+      ['Mañana me queda bien.', 'Demain me convient.'], ['Mejor el sábado.', 'Samedi, de préférence.']],
+    tip: '« Me queda bien » peut indiquer qu’un horaire te convient. Pour une tenue, cette expression peut aussi signifier « ça me va bien ».',
+  },
+];
+
+const sideTrips = [
+  ['Por cierto, ¿eres de aquí?', 'Au fait, tu es du coin ?',
+    ['No, estoy de visita.', 'Non, je suis de passage.', '¡Qué bueno! Disfruta mucho.', 'Super ! Profite bien.'],
+    ['Sí, vivo cerca.', 'Oui, j’habite près d’ici.', '¡Qué bien! Yo también vivo cerca.', 'Génial ! Moi aussi, j’habite tout près.']],
+  ['Oye, ¿te gusta la música que está sonando?', 'Dis, tu aimes la musique qui passe ?',
+    ['¡Me encanta! ¿Cómo se llama la canción?', 'J’adore ! Comment s’appelle la chanson ?', 'No me acuerdo del nombre.', 'Je ne me souviens plus du titre.'],
+    ['Está un poco fuerte.', 'Le volume est un peu fort.', 'Sí, casi no te oigo.', 'Oui, je t’entends à peine.']],
+  ['Una pregunta, ¿ese celular es tuyo?', 'Petite question, ce téléphone est à toi ?',
+    ['¡Sí! Muchas gracias.', 'Oui ! Merci beaucoup.', '¡Con gusto!', 'Avec plaisir !'],
+    ['No, el mío está en mi bolsillo.', 'Non, le mien est dans ma poche.', 'Voy a preguntar de quién es.', 'Je vais demander à qui il appartient.']],
+];
+
+export function makeDialogue(index, variant = 0) {
+  const scene = scenes[index];
+  const side = sideTrips[variant % sideTrips.length];
+  const turns = [];
+  let current;
+  function ask([es, fr, ...answers], goal) {
+    const target = answers[goal];
+    if ((Math.floor(variant / 3) + turns.length) % 2) answers.reverse();
+    current = { es, fr, answers, target };
+  }
+  ask([...scene.greet, ...scene.paths]);
+  return {
+    title: scene.title, name: scene.name, tip: scene.tip, turns,
+    get question() { return current; },
+    reply(choice) {
+      const answer = current?.answers[choice];
+      if (!answer) return;
+      const correct = !current.target || answer === current.target;
+      const turn = { ...current, answer, correct };
+      turns.push(turn);
+      if (turns.length === 1) ask(answer.slice(2), variant % 2);
+      else if (turns.length === 2) ask(side);
+      else if (turns.length === 3) {
+        const [es, fr, ...options] = scene.close;
+        ask([answer[2] + ' ' + es, answer[3] + ' ' + fr, ...options], Math.floor(variant / 2) % 2);
+      } else current = null;
+      return turn;
+    },
+  };
+}
+
+let nextVariant = Math.floor(Math.random() * 12);
+export async function openDialogue(index) {
+  const { speak, hasVoice, sfx } = await import('./audio.js');
+  const modal = document.createElement('dialog');
+  modal.className = 'dialogue';
+  const { rate, autoplay } = load().settings;
+  document.body.append(modal);
+  const add = (parent, type, text, cls) => {
+    const el = document.createElement(type);
+    el.textContent = text;
+    if (cls) el.className = cls;
+    parent.append(el);
+    return el;
+  };
+  const header = add(modal, 'header', '');
+  const heading = add(header, 'strong', '');
+  const exit = add(header, 'button', '×');
+  exit.setAttribute('aria-label', 'Quitter le dialogue');
+  const close = () => modal.close();
+  exit.onclick = close;
+  window.addEventListener('hashchange', close);
+  modal.onclose = () => {
+    window.removeEventListener('hashchange', close);
+    window.speechSynthesis?.cancel();
+    modal.remove();
+  };
+  const body = add(modal, 'section', '');
+  let game;
+  function phrase(es, fr) {
+    add(body, 'p', es, 'line').lang = 'es';
+    add(body, 'p', fr, 'meaning');
+    if (hasVoice()) add(body, 'button', 'Écouter', 'listen').onclick = () => speak(es, rate);
+  }
+  function screen(text) {
+    window.speechSynthesis?.cancel();
+    body.replaceChildren();
+    const label = add(body, 'h2', text);
+    label.tabIndex = -1;
+    label.focus({ preventScroll: true });
+    modal.scrollTop = 0;
+  }
+  function play() {
+    const q = game.question;
+    if (!q) return finish();
+    screen(game.name + ' · ' + (game.turns.length + 1) + '/4');
+    phrase(q.es, q.fr);
+    if (autoplay) speak(q.es, rate);
+    add(body, 'p', q.target ? 'Dis en espagnol « ' + q.target[1] + ' »' : 'À toi de choisir la suite.', 'goal');
+    q.answers.forEach(([es], i) => {
+      const button = add(body, 'button', es, 'reply');
+      button.lang = 'es';
+      button.onclick = () => {
+        const { answer, correct, target } = game.reply(i);
+        screen(!target ? 'Ta réponse' : correct ? '¡Eso! Bien vu !' : 'Tu as dit autre chose');
+        phrase(answer[0], answer[1]);
+        if (!correct) {
+          add(body, 'p', 'Pour exprimer ton intention', 'goal');
+          phrase(target[0], target[1]);
+        } else if (target) sfx.ok();
+        add(body, 'button', game.question ? 'Continuer' : 'Voir le bilan', 'next').onclick = play;
+      };
+    });
+  }
+  function finish() {
+    const scored = game.turns.filter(t => t.target);
+    screen(scored.filter(t => t.correct).length + ' / ' + scored.length + ' intentions réussies');
+    add(body, 'p', game.tip, 'goal');
+    for (const t of game.turns) {
+      add(body, 'p', t.es, 'prompt').lang = 'es';
+      add(body, 'p', t.answer[0], 'answer-line').lang = 'es';
+      add(body, 'p', t.answer[1], 'meaning');
+    }
+    add(body, 'button', 'Changer de scénario', 'next').onclick = begin;
+    add(body, 'button', 'Terminer', 'reply').onclick = close;
+  }
+  function begin() {
+    game = makeDialogue(index, nextVariant++ % 12);
+    heading.textContent = game.title;
+    modal.setAttribute('aria-label', game.title);
+    play();
+  }
+  modal.showModal();
+  begin();
+}

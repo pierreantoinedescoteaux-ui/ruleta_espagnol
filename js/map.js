@@ -51,6 +51,7 @@ export function renderMap(st, start) {
   const total = units.length * 4;
   map.innerHTML = `<header class="map-head"><h1>Mon parcours</h1>
       <strong>${progress} / ${total}</strong></header>
+    <a class="plaza-link" href="#accueil">Explorer la plaza →</a>
     ${units.map((unit, i) => trail(unit, i, progress)).join('')}
     <p class="map-finish">${progress === total ? '¡Bravo! Parcours terminé.' : 'Fin du parcours'}</p>`;
   map.querySelectorAll('[data-step]').forEach(button => {

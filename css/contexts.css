@@ -1,0 +1,50 @@
+.contexts {
+  --paper: #fff7e5;
+  --cobalt: #183fa2;
+  --berry: #a40e4a;
+  --mango: #ffbf32;
+  color: #192f54;
+  background: var(--paper);
+  width: min(100%, 560px);
+  margin: auto;
+  padding: 20px 16px 36px;
+  overflow-wrap: anywhere;
+}
+.contexts button, .contexts a, .contexts summary { min-height: 44px; cursor: pointer; font-weight: 800 }
+.contexts button { border: none; border-radius: 13px; padding: 6px 12px; color: inherit }
+.contexts header small { font-weight: 800; color: var(--berry); text-transform: uppercase; letter-spacing: .08em }
+.contexts header a { float: right; display: grid; align-items: center; color: var(--cobalt) }
+.contexts h1 { margin: 0; font-size: 40px; line-height: 1.15 }
+.context-place, .context-time { display: flex; gap: 5px; margin: 15px 0 }
+.context-place button, .context-time button { flex: 1; padding: 6px 2px; font-size: clamp(13px, 3.8vw, 16px) }
+.context-place button { background: #f6e6c7 }
+.context-place button[aria-pressed=true] { background: var(--berry); color: white }
+.contexts article { padding: 18px; background: var(--cobalt); color: white; border-radius: 22px }
+.contexts h2 { margin: 0; font-size: 28px }
+.context-time button { background: #ffffff21 }
+.context-time button[aria-pressed=true], .contexts .context-head button { background: var(--mango); color: #192f54 }
+.contexts p { margin: 6px 0 }
+.context-es { font-size: 23px; font-weight: 800 }
+.context-es mark { background: none; color: #ffe287 }
+.context-fr { font-size: 18px }
+.context-rule { border-top: 1px solid #ffffff60; padding-top: 12px; font-size: 15px }
+.contexts .context-listen { background: #ffffff21; margin-top: 6px }
+.contexts .context-note { margin: 16px 0; padding-left: 12px; border-left: 4px solid var(--berry) }
+.contexts .context-cafe { width: 100%; background: var(--berry); color: white }
+.context-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 22px 0 8px }
+.context-head h3 { margin: 0 }
+.context-words details { border-bottom: 1px solid #d4c9ae; padding: 6px 0 }
+.context-words summary { padding: 10px 0 }
+.context-words summary b { color: var(--cobalt); padding-right: 12px }
+.context-words summary span { font-weight: 500 }
+.context-words .save-word { background: #f6e6c7; margin-bottom: 8px }
+.context-words .save-word[aria-pressed=true] { background: var(--mango) }
+.context-modes {display:flex;gap:8px;margin-top:12px}
+.context-modes button {flex:1;background:#173faf;color:white}
+.context-modes button+button {background:#ffce34;color:#192f54}
+.context-place button:nth-child(2){flex:1.45}
+.context-words h3 {font-size:17px;color:var(--berry);margin-top:12px}
+.contexts .context-drill {background:#ffcf3c;margin-top:8px}
+.context-form label,.context-form span {display:block;margin:12px 0;font-weight:800}
+.context-form input {padding:10px;width:63%;font:inherit;border-radius:10px;border:0;min-height:44px;color:#12113c;background:#fff}
+.context-form button {background:#ffce34}

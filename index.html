@@ -19,12 +19,24 @@
 <link rel="stylesheet" href="css/lexicon.css">
 <link rel="stylesheet" href="css/quiz.css">
 <link rel="stylesheet" href="css/cafe.css">
+<link rel="stylesheet" href="css/contexts.css">
+<link rel="stylesheet" href="css/dialogue.css">
+<link rel="stylesheet" href="css/sprint.css">
+<link rel="stylesheet" href="css/plaza.css">
 </head>
 <body>
 
 <!-- HOME -->
 <section id="v-home" class="view">
   <header class="hero">
+    <button id="plaza-music" aria-pressed="false">♫ Musique</button>
+    <canvas id="plaza" aria-hidden="true"></canvas>
+    <nav id="places" aria-label="Situations de la place">
+      <a href="#situations/cafe">Café</a>
+      <a href="#situations/bus">Bus</a>
+      <a href="#situations/salsa">Salsa</a>
+      <a href="#situations/gym">Gym</a>
+    </nav>
     <div class="hero-txt">
       <div class="country"><i></i> COLOMBIA</div>
       <h1>Ruleta</h1>
@@ -32,6 +44,7 @@
     </div>
   </header>
   <div class="ticket">
+    <a class="plaza-link" href="#situations/cafe"><span><small>LA PLAZA · 4 LIEUX</small>Parler en situation</span><b>→</b></a>
     <button id="route-open">
       <span><small id="stage"></small><strong id="stop"></strong></span>
       <span>Carte ›</span>
@@ -57,6 +70,7 @@
   <dialog id="journey"></dialog>
 </section>
 
+<section id="v-contexts" class="view" hidden></section>
 <section id="v-map" class="view" hidden></section>
 <section id="v-lexicon" class="view" hidden></section>
 <!-- PLAY -->

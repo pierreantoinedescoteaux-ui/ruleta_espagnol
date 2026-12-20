@@ -1,0 +1,23 @@
+body:has(#v-home:not([hidden])){background:#182860}
+#v-home .hero{height:clamp(340px,103vw,550px);isolation:isolate;background:linear-gradient(166deg,#ffe497 0%,#ffbd93 12%,#80e8eb 43%,#17bddd 82%,#1175c6)}
+#plaza {position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#plaza.ready {background:linear-gradient(162deg,#ffe39a 0%,#ffb187 11%,#82e7e9 39%,#2bcbdc 72%,#038ecc)}
+#v-home .hero-txt{position:relative;pointer-events:none;padding:14px 22px;background:none;height:auto;color:#162967;display:grid;grid-template-columns:1fr auto;align-items:center}
+#v-home .country{letter-spacing:.18em;font-size:10px;color:#162967;grid-column:1/-1}
+#v-home h1{font-size:40px;text-shadow:none;font-weight:900;letter-spacing:-2px}
+#v-home #rank-line{background:#172960;color:#ffdf78;align-self:start}
+#places {position:absolute;inset:0;pointer-events:none}
+#places a {pointer-events:auto;position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);background:#fff8e5;color:#141d53;font-weight:900;text-decoration:none;border:2px solid #222565;border-radius:20px;padding:5px 13px;box-shadow:0 3px #20225f;font-size:15px}
+#places a::before{content:'';position:absolute;inset:-7px 0}
+#places a:first-child{top:30%;background:#ffda46}
+#places a:nth-child(2){top:72%}
+#places a:nth-child(3){left:21%}
+#places a:nth-child(4){left:79%}
+#places a:active {box-shadow:none}
+#v-home .ticket {padding-top:16px}
+.plaza-link{display:flex;justify-content:space-between;align-items:center;background:#a41251;color:white;text-decoration:none;padding:11px 18px;border-radius:19px;box-shadow:0 4px #681238;margin-bottom:20px;font-size:21px;font-weight:900}
+.plaza-link small{display:block;color:#ffe7a4;font-size:10px;letter-spacing:.17em}
+.plaza-link b {font-size:28px}
+#plaza-music {position:absolute;z-index:2;bottom:9%;right:4%;border:0;border-radius:22px;background:#16286a;color:white;min-height:44px;padding:0 13px;font-weight:800;font-size:14px}
+#plaza-music[aria-pressed=true] {background:#ffdb44;color:#17215b}
+#v-home .hero:has(#plaza:not(.ready)){background:url('../assets/plaza.png') center/100% 100%}

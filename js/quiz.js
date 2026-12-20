@@ -94,7 +94,7 @@ export function openQuiz(group) {
     add(panel, 'p', 'Dis cette phrase à voix haute, puis essaie de la reformuler sans regarder.');
     example(panel, practice);
     add(body, 'button', 'Rejouer', 'quiz-next').onclick = begin;
-    add(body, 'button', 'Retour au lexique', 'quiz-back').onclick = () => modal.close();
+    add(body, 'button', 'Terminer', 'quiz-back').onclick = () => modal.close();
   }
   function advance() {
     body.replaceChildren();

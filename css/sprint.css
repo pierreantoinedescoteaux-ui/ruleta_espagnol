@@ -1,0 +1,17 @@
+.sprint-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: #f9edda;
+  font-variant-numeric: tabular-nums;
+}
+.sprint-bar strong { margin-right: auto }
+.sprint .sprint-bar button { min-height: 44px; padding: 6px 10px; background: white; color: var(--navy) }
+.sprint .sprint-bar button[aria-pressed=true] { color: white; background: var(--navy) }
+.sprint-bar button[aria-pressed=false] { text-decoration: line-through }
+.sprint progress { display: block; width: 100%; height: 8px; border: none; background: #f9edda }
+.sprint progress::-moz-progress-bar { background: #d53d60 }
+.sprint progress::-webkit-progress-bar { background: #f9edda }
+.sprint progress::-webkit-progress-value { background: #d53d60 }
+.sprint .sprint-resume { display: block; width: calc(100% - 40px); margin: 30px auto; background: #ffce12; color: var(--navy) }
