@@ -16,15 +16,14 @@
 | Ready to test | [Pratique libre](TOPIC-PRACTICE.md) via home tiles or Lexique. Course à pied, Émotions and Au café each offer Mots, Phrases, De mémoire, Sprint and a book. | 391 distinct cards. 66 patterns produce 264 bilingual exchanges. Choose a tense detour and return to the original question. |
 | Ready to test | Guided first encounters, separate recall history, reversible Je connais and early warnings for duplicate entries. | Try Mots → Ces mots de mémoire. Four recalled answers enable Sprint in that set. Check a favorite, new card and imported alternative sense. |
 | Ready to test | Sprint lasts 30 prompts or five. The music holds through errors. Musicians join at 5, 11, 18 and 26. Gym celebrates five successes. | A pair joins the longer Sprint in stages and turns at full-band completion. Test timing, voice and volume on a physical phone. |
-| Next • course | Pilot [Faire connaissance and Parler de ses goûts](LEARNING-GRID.md#course) on the Colombia map. | Separate the 24 existing verb steps into a compact path with optional direct drills. Preserve the numerical cursor and every earned badge. Run both on a migrated backup. |
 | Next • coverage | [Audit new topics](DATA-ENRICHMENT.md), starting with people and family. Test more than one valid reply to a partner. | Review French, register, CEFR evidence and attribution. Reuse sense keys. Add new practice through data. |
 | Then | Broaden topic and venue free play, plus a small picture pilot. | Reuse the same tools in Gym and additional subjects. Expand reviewed coverage before adding more venues. Check meaning, offline size and licensing. |
-| Then • world | One inland street with several distinctive buildings. | Connect to the same venue IDs. Test recognition, speed on mobile, still fallback and Back. |
+| Later • city pilot | [One city with several locations](BACKLOG.md#1-inland-city-prototype). Connect existing practice to sections of longer units. | First check whether a compatible course can be adapted or scripts can sequence reviewed activities. Test a single neighbourhood on mobile before expanding. |
 | Later | More regions, a customisable dancer and evolving musical celebrations. | Expand after the street and conversation tests. |
 
 ## Current planning decision
 
-The learner chose Colombia for the general course. Ritmo keeps the grammar route there until the mixed course is playable. Recommended migration uses a simple family and tense list for Verbes with a Medellín workshop as an optional visual theme. A general unit should require transfer to another exchange. Keep Sprint optional and separate from unit credit.
+Prioritize vocabulary depth, more natural exchanges and reliable practice before the full curriculum. Keep the grammar map in Ritmo. Later, selecting a city on the Colombia map should open its own street map with a sequence of venues and lessons. Keep direct practice open. Move the 24 verb steps to a separate path when a general course is playable, preserving progress and badges.
 
 ## Working agreement
 

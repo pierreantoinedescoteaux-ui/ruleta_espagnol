@@ -6,12 +6,17 @@
 
 Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are topic references.
 
-- **Course and navigation.** Prototype [units 1–2](LEARNING-GRID.md#course) on the map, separate the existing grammar path and preserve progress and links. Histoires now has an unambiguous name. Test whether learners find all four entry points.
 - **Practice depth.** Extend the first three packs with linked turns where plausible answers lead to different replies. Keep coverage and licensing reports. Test hint timing on a second visit and calibrate grammar support from repeated independent production.
 - **Real phone.** Check warm-up comprehension, Sprint mix, motion, and returning from speech. Verify that a missed word should leave the next Sprint until recalled again.
 - **Pictures.** Test a small licensed set for concrete meanings. See [candidate IDs and budget](LEARNING-GRID.md#evidence). Keep a text-only fallback and check whether a picture actually improves recognition before expanding.
 
 ## 1. Inland city prototype
+
+**Deferred until practice is strong.** No complete French-to-Spanish curriculum has been imported. Compare compatible licensed course sequences with a script that orders reviewed exercises using prerequisites, difficulty, speaking goals and spaced returns. Flag missing content and have a human review the proposed order.
+
+- Select a city in Colombia to enter a local map. A city should support many sessions, with several units and multiple sections per unit. Try a modular path with stepping stones and recognizable buildings. Numbering and visual treatment remain open.
+- Example sequence within one city. Meet a running partner at the gym, agree on pace in the park, then talk about how the run went at a café. Each stop can contain several rounds. Use the same venue IDs and vocabulary history in direct practice and in the course. Store course completion separately so visiting a building never passes a gate.
+- Test [two connected objectives](LEARNING-GRID.md#course) before expanding the city. Preserve deep links, saved progress and badges when the existing 24 grammar steps move to Verbes. Keep direct access to drills, Roulette and venues.
 
 - Keep the progression map rooted in Colombia. Lead from country to city to street to venue. Retain direct access through search and the open Situations path.
 - Prototype one walkable or swipeable block with different façades, roofs, heights and signs. Include a gym, café, dance venue, transit stop and lush local scenery. Aim for a colorful, rounded, slightly surreal world. Carry over the learner’s reference palette and apply the upcoming design notes before producing a full set of art.

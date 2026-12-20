@@ -31,7 +31,7 @@ At a glance. The two middle columns describe the product and current work. The r
 
 | Path | Relieve 1.12 | Ritmo 1.13 preview | Proposed visuals and motion | Proposed sound and milestone |
 |---|---|---|---|---|
-| Général | No mixed course. The Colombia map serves grammar. | Map still serves grammar. | Travel across the 3D map. New city props and a partner join at each gate. | A regional motif on arrival. A salsa or bachata pair dance and a full band after the unit. |
+| Général | No mixed course. The Colombia map serves grammar. | Map still serves grammar. | Choose a city, then follow a path between buildings across several unit sections. | A regional motif on arrival. A salsa or bachata pair dance and a full band after the unit. |
 | Verbes | Six cities, 24 grammar stops, spinning reels and swipeable verb tables. | Reuse the table and a three-form detour in free practice. | One simple family and tense path. Consider a Medellín workshop with changing tools and a cable car. | One beat per reel. A short flourish on passing a tense challenge. |
 | Vocabulaire | Illustrated categories, a notebook, choice and recall. | Three 3D tiles, new-word cue, Sprint band and partner dance. | A shoe, heart or cup reacts to a streak. Keep answer choices still. | Layer instruments in Sprint. A small translated cheer follows a streak. |
 | Situations | 3D plaza, rendered venues and dialogues. | Au café free play. Intro in Mots. Gym lifts after five successful answers. | Extend the Gym approach to other venues. | Match the action to a short rhythm. A local voice says ¡Eso! with Voilà ! beneath. |
@@ -56,7 +56,7 @@ A topic groups meanings. A situation combines several topics, people and actions
 
 ## Course
 
-Proposed sequence. Pilot the first two units together to test transfer beyond the four venues. Start each unit with one useful exchange. Teach a few target chunks, practise one pattern, then change the speaker or setting. Offer a short detour to Verbes with a direct return.
+Deferred outline. Prioritize vocabulary and free practice first. Later, a city opens into a local map with multiple units. A path connects sections to venues such as the gym, park and café. Reuse the same words in a new exchange before progressing. The first two objectives could both fit inside one city.
 
 | Goal | Useful language | Tool sequence | New use at the gate |
 |---|---|---|---|
