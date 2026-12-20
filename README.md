@@ -1,6 +1,6 @@
 # Ruleta · Spanish conjugation roulette
 
-**v1.11.1 candidate** · `feature/compact` moves search to the upper right. In Lexique use **Partout** to search across Ruleta. The build includes a personal vocabulary notebook, editable [dictionary suggestions](docs/DICTIONARY.md), bullet notes and category jumps. Open **Lexique → ＋**. Save a backup through **Réglages** before switching devices. The adapted dictionary data is separately licensed under CC BY-SA 4.0.
+**v1.11.2 candidate** · `feature/minimal` uses icon-only navigation with a gear for settings and a magnifier for search. In Lexique use **Partout** to search across Ruleta. The build includes a personal vocabulary notebook, editable [dictionary suggestions](docs/DICTIONARY.md), bullet notes and category jumps. Open **Lexique → ＋**. Save a backup through **Réglages** before switching devices. The adapted dictionary data is separately licensed under CC BY-SA 4.0.
 
 **v1.10.2 candidate** · `feature/themes` keeps global search focused on a few topics and activities. Try **Chercher → verbes émotions** for a filtered round or **gym** for practice and vocabulary.
 

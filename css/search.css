@@ -27,7 +27,6 @@
   #place-open span:last-child,#route-open span:last-child {padding:4px 7px}
   #v-home #distance,#place-distance {font-size:13px}
 }
-#tabs a {font-size:clamp(11px,3.05vw,13px);min-width:44px}
 #app-search {z-index:1; padding:0; flex:none; --symbol-fill:#ffcc45}
 #app-search::after {content:none}
 #app-search:focus-visible, .lex-toggle:focus-visible {outline:3px solid #ffbd25;outline-offset:3px}
@@ -45,7 +44,7 @@
   .contexts header {gap:5px}
 }
 body:has(#v-search:not([hidden])) {background:#162450}
-#v-search {width:min(540px,100%);margin:auto;min-height:calc(100dvh - 68px);color:#182e73;background:#fffaec;color-scheme:light}
+#v-search {width:min(540px,100%);margin:auto;min-height:calc(100dvh - var(--nav-height));color:#182e73;background:#fffaec;color-scheme:light}
 #v-search header {position:sticky;top:0;z-index:2;padding:max(env(safe-area-inset-top),15px) 5% 15px;
   background:#1c3988;box-shadow:0 4px 0 #102765}
 #v-search form {display:flex;align-items:center;gap:10px}

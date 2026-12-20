@@ -6,6 +6,8 @@
 
 Reserve screen space for practice. Use a top-right magnifier, a plus for new cards and a book for reference. Give icon buttons French accessible names, visible focus and at least 44 × 44 px touch targets. Use a short label where an icon alone could be ambiguous. Show search fields on demand. Avoid a second shortcut for the same action on the same screen. Check 320 px with long labels.
 
+Main navigation uses five Phosphor icons with French accessible names. Mark the current page with a yellow background and `aria-current`. Keep touch areas at least 48 px tall. In settings, use a switch for a single on/off choice, a native picker for one value and visible pressed states for multiple tenses. Check active states and keyboard focus in light and dark mode. Reference [mobile interaction guidance](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/ux-guidelines.csv).
+
 ## Vibe
 Travelling through Colombia: **coffee-region nature** (green hills, wax palms, coffee cherries) + **vibrant cultural
 colours** (flag yellow/blue/red, Caribbean turquoise, fuchsia) + **Cali salsa** energy. Playful, chunky, bright. Never cringe.

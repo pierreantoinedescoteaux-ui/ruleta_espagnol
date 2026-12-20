@@ -232,43 +232,53 @@
 <section id="v-settings" class="view" hidden>
   <div class="wrap">
     <div class="view-heading"><h2>Réglages</h2></div>
-    <p class="sub">Ruleta · Carnet · 1.11.1</p>
-    <div class="set">
-      <label>Tours</label><div class="seg" data-k="spins" data-v="5,10,15,20,30"></div>
-      <label>Objectif quotidien</label><div class="seg" data-k="goal" data-v="10,20,30,50"></div>
-      <label>Réponse</label><div class="seg" data-k="mode" data-v="voice,type" data-l="Voix,Clavier"></div>
-      <label>Micro automatique</label>
-      <p class="sub">Ton navigateur peut transmettre ta voix au service de transcription.</p>
-      <div class="seg" data-k="autoMic" data-v="false,true" data-l="À la demande,Automatique"></div>
-      <label>Temps</label><div class="seg multi" data-k="tenses" data-v="pres,pret,irA,fut,cond" data-l="Présent,Passé,Ir a + inf.,Futur,Conditionnel"></div>
-      <label>Verbes</label><div class="seg" data-k="pool" data-v="20,40,67" data-l="20 plus courants,40,Tous (67)"></div>
-      <label>Débit</label><div class="seg" data-k="rate" data-v="lent,normal,natif" data-l="Lent,Normal,Natif"></div>
-      <label>Lecture automatique</label><div class="seg" data-k="autoplay" data-v="true,false" data-l="Oui,Non"></div>
-      <label>Musique · Monde</label><div class="seg" data-k="worldMusic" data-v="false,true" data-l="Sans,Avec"></div>
-      <label>Musique · Roulette</label><div class="seg" data-k="sessionMusic" data-v="false,true" data-l="Sans,Avec"></div>
-      <label>Volume musical</label><div class="seg" data-k="musicVolume" data-v="25,60,100" data-l="Doux,Moyen,Fort"></div>
-      <label>Effets sonores</label><div class="seg" data-k="sound" data-v="true,false" data-l="Oui,Non"></div>
+    <h3>Pratique</h3>
+    <div class="prefs">
+      <label>Tours<select data-k="spins"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select></label>
+      <label>Objectif quotidien<select data-k="goal"><option>10</option><option>20</option><option>30</option><option>50</option></select></label>
+      <label>Verbes<select data-k="pool"><option value="20">20 courants</option><option value="40">40 courants</option><option value="67">Tous (67)</option></select></label>
+      <div class="tenses" role="group" aria-label="Temps">
+        <button data-tense="pres">Présent</button><button data-tense="pret">Passé</button>
+        <button data-tense="irA">Ir a + inf.</button><button data-tense="fut">Futur</button><button data-tense="cond">Conditionnel</button>
+      </div>
     </div>
-    <p class="sub" id="voice-info"></p>
-    <button id="btn-test-voice" class="chip">Écouter</button>
-
+    <h3>Voix</h3>
+    <div class="prefs">
+      <label>Réponse<select data-k="mode"><option value="voice">Voix</option><option value="type">Clavier</option></select></label>
+      <label>Micro automatique<input type="checkbox" role="switch" data-k="autoMic" aria-describedby="mic-privacy"></label>
+      <p id="mic-privacy">Ton navigateur peut transmettre ta voix au service de transcription.</p>
+      <label>Lecture automatique<input type="checkbox" role="switch" data-k="autoplay"></label>
+      <label>Débit<select data-k="rate"><option value="lent">Lent</option><option value="normal">Normal</option><option value="natif">Natif</option></select></label>
+      <button id="btn-test-voice" aria-label="Écouter la voix" title="Écouter la voix">
+        <svg width="24" height="24" aria-hidden="true"><use href="assets/symbols.svg#speaker-high"/></svg>
+        <span id="voice-info"></span>
+      </button>
+    </div>
+    <h3>Audio</h3>
+    <div class="prefs">
+      <label>Musique · Monde<input type="checkbox" role="switch" data-k="worldMusic"></label>
+      <label>Musique · Roulette<input type="checkbox" role="switch" data-k="sessionMusic"></label>
+      <label>Volume musical<select data-k="musicVolume"><option value="25">Doux</option><option value="60">Moyen</option><option value="100">Fort</option></select></label>
+      <label>Effets sonores<input type="checkbox" role="switch" data-k="sound"></label>
+    </div>
     <h3>Sauvegarde</h3>
     <p class="sub">Sauvegarde locale. Exporte avant de changer d’appareil.</p>
     <div class="row">
       <button id="btn-export" class="chip">Exporter</button>
       <button id="btn-copy" class="chip">Copier</button>
-      <label class="chip file">Importer<input id="imp" type="file" accept=".json,application/json" hidden></label>
+      <label class="chip file">Importer<input id="imp" type="file" accept=".json,application/json"></label>
     </div>
-    <p id="save-msg" class="sub"></p>
+    <p id="save-msg" role="status" class="sub"></p>
+    <p class="release">Ruleta · Carnet · 1.11.2</p>
   </div>
 </section>
 
-<nav class="tabs" id="tabs">
-  <a href="#accueil" data-v="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/></svg>Accueil</a>
-  <a href="#carte" data-v="map"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 5 9 2 15 5 22 2V19L15 22 9 19 2 22ZM9 2V19M15 5V22"/></svg>Carte</a>
-  <a href="#lexique" data-v="lexicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>Lexique</a>
-  <a href="#erreurs" data-v="errors"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5V11H9 M3 11A9 9 0 1 1 5 18 M12 7V12L15 14"/></svg>Erreurs</a>
-  <a href="#reglages" data-v="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6H8M12 6H21M3 18H12M16 18H21M8 3V9H12V3ZM12 15V21H16V15Z"/></svg>Réglages</a>
+<nav class="tabs" id="tabs" aria-label="Navigation principale">
+  <a href="#accueil" data-v="home" aria-label="Accueil" title="Accueil"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#house"/></svg></a>
+  <a href="#carte" data-v="map" aria-label="Carte" title="Carte"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#map-trifold"/></svg></a>
+  <a href="#lexique" data-v="lexicon" aria-label="Lexique" title="Lexique"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#book-open"/></svg></a>
+  <a href="#erreurs" data-v="errors" aria-label="Erreurs" title="Erreurs"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#arrow-counter-clockwise"/><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M14 9v5"/><circle cx="14" cy="18" r="1.35" fill="currentColor"/></svg></a>
+  <a href="#reglages" data-v="settings" aria-label="Réglages" title="Réglages"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#gear-six"/></svg></a>
 </nav>
 
 <script type="module" src="js/app.js"></script>

@@ -117,3 +117,7 @@ A simulated learner saved a greeting, reopened it, practised and returned to res
 ## Carnet · 1.11.1 candidate · feature/compact
 
 Moved search into the header and shortened routine controls. Kept explanations for learning, microphone privacy and backups. Lexique opens local filtering on demand. A simulated learner found three emotion verbs and saved a new word. Reproduced a broken arrow and wrapping in the wider search shortcut at 320 px and verified the new label **Partout** on one line. Added checks for header placement, touch size, focus, dismissal and return across views.
+
+## Carnet · 1.11.2 candidate · feature/minimal
+
+Switched to icon-only navigation and grouped settings while keeping the same local preferences. A simulated learner changed the round length and sound, found Lexique and flagged the clock as ambiguous for errors. Replaced the clock hands with an exclamation mark inside a retry arrow. Mobile checks cover all five links, setting types, reload and keeping at least one tense selected.

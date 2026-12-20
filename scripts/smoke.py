@@ -239,6 +239,45 @@ def dialogue_lookup(page, url):
     assert '3/4' in page.inner_text('.dialogue h2')
 
 
+def minimal_settings(page, url):
+    page.goto(url)
+    page.wait_for_selector('#tabs [aria-current=page]')
+    for width in [412, 320]:
+        page.set_viewport_size({'width':width,'height':760})
+        for name in ['Accueil','Carte','Lexique','Erreurs','Réglages']:
+            tab = page.get_by_role('navigation',name='Navigation principale').get_by_role('link',name=name,exact=True)
+            box = tab.bounding_box()
+            assert min(box['width'],box['height']) >= 48
+            assert not tab.inner_text().strip()
+            tab.click()
+            page.wait_for_selector(f'#tabs [aria-label="{name}"][aria-current=page]')
+            assert page.locator('#tabs [aria-current]').count() == 1
+            assert tab.locator('svg use').evaluate("el => el.getBBox().width > 0")
+        assert page.evaluate('document.body.scrollWidth <= innerWidth')
+    for key,value in [('spins','15'), ('goal','50'), ('mode','type'), ('pool','40'), ('musicVolume','25'), ('rate','lent')]:
+        page.select_option(f'.prefs [data-k="{key}"]',value)
+    switches = page.get_by_role('switch')
+    assert switches.count() == 5
+    for switch in switches.all():
+        state = switch.is_checked()
+        switch.click()
+        assert switch.is_checked() != state
+    for key in ['pres','pret','irA','fut']:
+        page.click(f'.prefs [data-tense="{key}"]')
+    assert page.locator('.prefs [aria-pressed=true]').count() == 1
+    page.reload()
+    page.wait_for_selector('.prefs')
+    assert page.get_attribute('.prefs [data-tense=fut]', 'aria-pressed') == 'true'
+    assert page.get_by_role('switch', name='Micro automatique').is_checked()
+    assert not page.get_by_role('switch',name='Effets sonores').is_checked()
+    settings = page.evaluate("JSON.parse(localStorage.getItem('ruleta.v1')).settings")
+    assert settings['spins']==15 and settings['goal']==50 and settings['mode']=='type'
+    assert settings['pool']==40 and settings['musicVolume']==25 and settings['rate']=='lent'
+    page.click('#tabs [data-v=home]')
+    page.wait_for_selector('#btn-play')
+    assert '15' in page.inner_text('#btn-play') and '50' in page.inner_text('#goal-txt')
+
+
 def compact_navigation(page, url):
     page.set_viewport_size({'width':320, 'height':640})
     page.goto(url)
@@ -469,7 +508,7 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

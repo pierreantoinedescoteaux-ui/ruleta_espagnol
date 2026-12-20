@@ -6,7 +6,7 @@ from xml.etree import ElementTree as ET
 
 names = '''chats clock-countdown lightbulb users map-trifold mountains heart footprints
 person-simple-run magnifying-glass coffee barbell bus music-notes books translate
-shuffle notebook path pencil compass'''.split()
+shuffle notebook path pencil compass house book-open arrow-counter-clockwise gear-six speaker-high'''.split()
 root = Path(__file__).resolve().parents[1]
 ET.register_namespace('', 'http://www.w3.org/2000/svg')
 sprite = ET.Element('svg', xmlns='http://www.w3.org/2000/svg')

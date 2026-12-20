@@ -5,7 +5,7 @@ These are current instructions from the learner. A newer explicit correction win
 ## Practising
 
 - French is the teaching language. Target conversational Latin American Spanish, especially Colombia. Keep familiar English search terms and preserve English glosses when available. Speak already covers free-form conversation. Ruleta should close vocabulary and grammar gaps.
-- Design for daily personal use. Prefer a familiar icon or one clear keyword for routine controls. Put search in the upper right. Skip onboarding copy and repeated instructions. Keep useful language explanations, translations and safety notices.
+- Design for daily personal use. Prefer a familiar icon or one clear keyword for routine controls. Use icon-only main navigation, including a gear for settings. Put search in the upper right. Skip onboarding copy and repeated instructions. Keep useful language explanations, translations and safety notices.
 - Start on a useful question. Keep the book and reusable swipeable conjugation table close. Show translations. Allow fast review of the explanation before a try when needed. Avoid interrupting a vocabulary round with a grammar lecture.
 - Provide clear independent paths. Gate the structured grammar path and let learners start any situation directly. Retain the roulette. Keep navigation searchable, with Back to the learner's prior work.
 - Use global search to choose among a few categories or practice destinations. Search individual words inside the chosen group or Lexique. Allow direct lookup for exact verbs and conjugated forms. Keep this choice easy to revisit. The current four-result cap is an implementation decision.

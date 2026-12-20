@@ -2,7 +2,7 @@
 @font-face {font-family:Nunito;src:url(../vendor/nunito.woff2);font-weight:200 1000;font-display:swap}
 :root {--ocean:#182e73;--sun:#ffca36;--paper:#fff9ea}
 body:has(:is(#v-home,#v-town,#v-map,#v-contexts,#v-lexicon):not([hidden])) {background:#162450}
-#v-home,#v-town {max-width:540px;margin:auto;background:var(--paper);color:#182d64;min-height:calc(100svh - 68px)}
+#v-home,#v-town {max-width:540px;margin:auto;background:var(--paper);color:#182d64;min-height:calc(100dvh - var(--nav-height))}
 #v-home .ticket,#v-town .ticket {margin-top:-24px;padding:14px 5% 25px;background:var(--paper);border-radius:28px 28px 0 0;box-shadow:0 -5px 0 #fff9ea70}
 .today {display:flex;align-items:center;justify-content:space-between;margin:0 3px 12px;font-size:13px;color:#41537a;font-weight:800}
 #rank-line {color:#a52d46;font-weight:1000}
@@ -26,9 +26,6 @@ body:has(:is(#v-home,#v-town,#v-map,#v-contexts,#v-lexicon):not([hidden])) {back
 #v-home #btn-review{margin-top:12px}
 #v-home .goal{margin:18px 0 0}
 #v-home .goal .bar i{background:#de3464}
-#tabs {background:#172966;box-shadow:0 -3px 14px #1919551a}
-#tabs a {font-weight:800;color:#d7e7ff}
-#tabs a.on {color:var(--sun)}
 .home-link {float:right;line-height:44px;font-weight:900;text-decoration:none;color:#2a4f99}
 #v-town h2 {margin:4px 0}
 #v-town p {margin:5px 0}

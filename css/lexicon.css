@@ -11,7 +11,7 @@
   color: var(--navy);
   margin: auto;
   max-width: 540px;
-  min-height: calc(100svh - 72px);
+  min-height: calc(100dvh - var(--nav-height));
   padding: 0 clamp(15px,5vw,28px) 35px;
   overflow-wrap: anywhere;
 }

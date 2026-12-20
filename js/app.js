@@ -133,7 +133,10 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     if (dock && world.parentElement !== dock) dock.append(world);
     worldSound();
     document.querySelectorAll('.view').forEach((s) => { s.hidden = s.id !== 'v-' + v; });
-    document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
+    document.querySelectorAll('.tabs a').forEach((a) => {
+      if (a.dataset.v === v) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
     document.body.classList.toggle('playing', v === 'play' || v === 'done');
     if (v === 'home') { renderHome(); refreshReview(); }
     if (v === 'town') { cafeStatus(); $('st-xp').textContent = st.xp; }
@@ -633,30 +636,39 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   }
 
   // ---------- settings ----------
+  const prefs = document.querySelectorAll('#v-settings [data-k]');
+  const tenseButtons = document.querySelectorAll('#v-settings [data-tense]');
+  for (const field of prefs) {
+    field.onchange = () => {
+      const value = field.type === 'checkbox' ? field.checked :
+        /^\d+$/.test(field.value) ? Number(field.value) : field.value;
+      st.settings[field.dataset.k] = value;
+      configureAudio(st.settings);
+      persist();
+    };
+  }
+  for (const button of tenseButtons) {
+    button.onclick = () => {
+      const key = button.dataset.tense;
+      const tenses = st.settings.tenses;
+      if (tenses[key] && Object.values(tenses).filter(Boolean).length === 1) return;
+      tenses[key] = !tenses[key];
+      button.setAttribute('aria-pressed', String(tenses[key]));
+      persist();
+    };
+  }
   function renderSettings() {
-    document.querySelectorAll('.seg').forEach((seg) => {
-      const k = seg.dataset.k, vals = seg.dataset.v.split(','), labels = (seg.dataset.l || seg.dataset.v).split(',');
-      seg.innerHTML = vals.map((v, i) => `<button type="button" data-val="${v}">${labels[i]}</button>`).join('');
-      seg.querySelectorAll('button').forEach((b) => {
-        const v = b.dataset.val;
-        const on = seg.classList.contains('multi') ? st.settings.tenses[v] : String(st.settings[k]) === v;
-        b.classList.toggle('on', !!on);
-        b.setAttribute('aria-pressed', !!on);
-        b.onclick = () => {
-          if (seg.classList.contains('multi')) {
-            st.settings.tenses[v] = !st.settings.tenses[v];
-            if (!Object.values(st.settings.tenses).some(Boolean)) st.settings.tenses[v] = true;
-          } else {
-            st.settings[k] = /^\d+$/.test(v) ? +v : v === 'true' ? true : v === 'false' ? false : v;
-          }
-          configureAudio(st.settings);
-          persist();
-          renderSettings();
-        };
-      });
-    });
+    for (const field of prefs) {
+      const value = st.settings[field.dataset.k];
+      if (field.type === 'checkbox') field.checked = !!value;
+      else field.value = String(value);
+    }
+    for (const button of tenseButtons) {
+      button.setAttribute('aria-pressed', String(!!st.settings.tenses[button.dataset.tense]));
+    }
     pickVoice();
-    $('voice-info').textContent = hasVoice() ? `Voix · ${voiceName()}` : 'Lecture vocale indisponible.';
+    $('voice-info').textContent = hasVoice() ? voiceName() : 'Lecture vocale indisponible.';
+    $('btn-test-voice').disabled = !hasVoice();
   }
 
   // ---------- backup ----------
