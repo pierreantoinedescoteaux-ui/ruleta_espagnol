@@ -107,3 +107,9 @@ Built on 1ae9d11. [Roadmap](ROADMAP.md) and [backlog](BACKLOG.md) are the shared
 
 - The learner wants a few topic and practice suggestions, with detailed word lookup inside the group. The UI uses a reversible four-result cap. Exact verbs still open tables. An exact word can highlight its card after opening its topic. Lexique remains available for full-text lookup.
 - A simulated mobile learner successfully practised three emotion verbs and returned to the filtered list. The first pass missed French elisions in *l’haltère* and a word-class query typed inside the topic. Added regression checks for both. The next work on content coverage and generated topic sentences stays in [the brief](TOPIC-PRACTICE.md).
+
+## Carnet · 1.11.0 candidate · feature/carnet
+
+The learner wants a short global category list that leads straight to a specific card. Added singular and plural foot aliases and precise verb links while retaining the table shortcut. Ambiguous forms keep their alternatives. Added personal categories, manual entry, editable [offline dictionary suggestions](DICTIONARY.md), notes, review and backup validation. Used the existing Baloo 2, Nunito and Colombian color palette for custom category labels.
+
+A simulated learner saved a greeting, reopened it, practised and returned to results. The review surfaced confusion between the favorite count and notebook size and a missing local note match. Updated the favorite labels and included notes in Lexique search. Verified the eight mobile journeys, offline import and save isolation. Broader regional coverage and optional dictated field parsing remain in [the backlog](BACKLOG.md).

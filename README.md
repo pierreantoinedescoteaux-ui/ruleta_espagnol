@@ -1,5 +1,7 @@
 # Ruleta · Spanish conjugation roulette
 
+**v1.11.0 candidate** · `feature/carnet` adds a personal vocabulary notebook, editable [dictionary suggestions](docs/DICTIONARY.md), bullet notes and category jumps. Open **Lexique → Ajouter un mot**. Save a backup through **Réglages** before switching devices. The adapted dictionary data is separately licensed under CC BY-SA 4.0.
+
 **v1.10.2 candidate** · `feature/themes` keeps global search focused on a few topics and activities. Try **Chercher → verbes émotions** for a filtered round or **gym** for practice and vocabulary.
 
 **v1.10.1 candidate** · `feature/reprise` keeps your place when looking up words in a conversation. Try **Chercher → dialogue gym** or **phrases salsa**.

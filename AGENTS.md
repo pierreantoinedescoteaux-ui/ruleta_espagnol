@@ -20,6 +20,7 @@ Before an interruption, handoff or long context transition, refresh RESUME with 
 
 - Search filters, semantic groups, word familiarity, adaptive hints, sentence generation or venue free play → [topic practice brief](docs/TOPIC-PRACTICE.md). Distinguish proposals from shipped behavior.
 - Curriculum or grammar → [LESSONS](docs/LESSONS.md), [VISION](docs/VISION.md), [word formation](docs/WORD-BUILDING.md). Early [CONTEXT](docs/CONTEXT.md) describes the original roulette.
+- Personal vocabulary, notes and dictionary imports → [notebook storage](docs/ARCHITECTURE.md#personal-vocabulary) and [data license](docs/DICTIONARY.md). Never put learner-created content in the public catalog.
 - Data, routes, exercises, scenes or progress → [ARCHITECTURE](docs/ARCHITECTURE.md). Check [REUSE](docs/REUSE.md) for new sources.
 - Visuals and audio → [DESIGN](docs/DESIGN.md), [SOUND](docs/SOUND.md), [IMAGES](docs/IMAGES.md). Check the latest creative decisions before generating assets.
 - Simulated learner review → [PLAYTEST](docs/PLAYTEST.md). History and rationale → relevant heading of [project.md](docs/project.md). Historical briefs are context, superseded by current decisions.

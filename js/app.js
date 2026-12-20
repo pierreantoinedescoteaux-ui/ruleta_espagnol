@@ -30,17 +30,17 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   const st = store.load();
   store.rollDay(st);
   configureAudio(st.settings);
-  const persist = () => { if (!store.save(st)) $('save-msg').textContent = 'Attention : ce navigateur ne peut pas sauvegarder. Exporte ta progression.'; };
+  const persist = () => { if (store.save(st)) return true; $('save-msg').textContent = 'Attention : ce navigateur ne peut pas sauvegarder. Exporte ta progression.'; return false; };
   setupStars(st, persist);
 
   function refreshReview() {
-    const count = dueWords(st,uniqueCards).length;
+    const count = dueWords(st,uniqueCards.concat(st.notebook.cards)).length;
     for (const id of ['word-review','lex-review']) {
       const button = $(id);
       if (!button) continue;
       button.hidden = count === 0;
       button.textContent = 'De mémoire · ' + count + (count === 1 ? ' mot à revoir' : ' mots à revoir');
-      button.onclick = () => openRecall(st,persist,dueWords(st,uniqueCards));
+      button.onclick = () => openRecall(st,persist,dueWords(st,uniqueCards.concat(st.notebook.cards)));
     }
   }
   window.addEventListener('word-choice', ({detail})=>{
@@ -88,6 +88,17 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   const updateSearch = setupSearch({
     st,route,startCourse,startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
   });
+
+  // Re-tapping the active Lexique tab returns to the category shelf.
+  document.querySelector('#tabs a[data-v=lexicon]').onclick = event => {
+    if (sceneView !== 'lexicon' || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    if (history.state?.lexicon || $('lex-query').value) {
+      history.pushState({},'', '#lexique');
+      renderLexicon(st,persist);
+    }
+    window.scrollTo(0,0);
+  };
 
   // Suspend a venue while looking something up, including its draft and quiz.
   // Keep at most one suspended lesson and never resume recording automatically.

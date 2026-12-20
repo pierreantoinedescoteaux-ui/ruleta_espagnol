@@ -71,7 +71,7 @@ const facetAliases = {
 for (const {id,title,intro} of facets) {
   add({kind:'collection',collection:id,title,subtitle:intro},facetAliases[title], '', 1);
 }
-add({kind:'topic', group:'saved', title:'Mes mots', subtitle:'Lexique · Favoris'}, 'favoris|favorites|saved|étoiles|bookmarks', '', 12);
+add({kind:'topic', group:'saved', title:'Favoris', subtitle:'Lexique · Mots enregistrés'}, 'mes mots|favorites|saved|étoiles|bookmarks', '', 12);
 const topicNames = {
   19: 'body parts|body part|body|corps|parties du corps|partie du corps|cuerpo|partes del cuerpo',
   20: 'paysage|paysages|landscape|landscapes|nature|naturaleza|paisaje|paisajes',
@@ -80,6 +80,7 @@ const topicNames = {
 for (const {id,title,intro,aliases} of collections) {
   add({kind:'collection', collection:id, title, subtitle:'Lexique · '+intro},aliases.join('|'), '', 7);
 }
+const cardAliases = new Map([['el pie', 'feet|pies|pieds|los pies|les pieds']]);
 const cards = new Set(uniqueCards);
 topics.forEach((topic, group) => {
   add({kind:'topic', group, title:topic.title, subtitle:'Lexique · ' + topic.items.length + ' fiches'},
@@ -89,7 +90,7 @@ topics.forEach((topic, group) => {
     const {es, fr, en, example, translation, englishExample, tip} = card;
     const {pos, family, category, tags} = metadata(card);
     add({kind:'card', group, item, title:es, subtitle:fr + ' · ' + topic.title},
-      [es.replace(/^(el|la|los|las|un|una) /i,''),fr,fr.replace(/^(?:(?:le|la|les|un|une|des) |l[’'])/i,''),en].join('|'),
+      [es.replace(/^(el|la|los|las|un|una) /i,''),fr,fr.replace(/^(?:(?:le|la|les|un|une|des) |l[’'])/i,''),en,cardAliases.get(es)].join('|'),
       [example,translation,englishExample,tip,pos,family,category,...tags].join(' '), 5);
   });
 });
@@ -203,12 +204,38 @@ function typedTopic(text) {
   }
 }
 
+const verbCards = new Map(destinations.filter(hit => hit.kind==='card' && verbs.has(hit.title))
+  .map(hit => [hit.title, hit]));
+
+// An item index is local to its destination. Recompute it when a matching
+// facet is more specific than the source topic. Never pick a verb for fui.
+function wordJump(results, text) {
+  const exact = results.filter(row => row.score >= 100);
+  const verbsFound = exact.filter(row => row.hit.kind === 'verb');
+  if (verbsFound.length > 1) return;
+  let card = verbCards.get(verbsFound[0]?.hit.inf);
+  if (!card) {
+    const candidates = (exact.length ? exact : results.filter(row => row.score >= 65))
+      .filter(row => row.hit.kind === 'card');
+    if (candidates.length !== 1 || (!exact.length && text.length < 3)) return;
+    card = candidates[0].hit;
+  }
+  const item = topics[card.group].items[card.item];
+  for (const {hit} of exact) {
+    if (hit.kind !== 'topic' && hit.kind !== 'collection') continue;
+    const i = cardsFor(hit)?.indexOf(item);
+    if (i >= 0) return {...hit, item:i};
+  }
+  return {...topicHits.get(card.group), item:card.item};
+}
+
 export function suggestions(query) {
   const text = clean(query || '');
   if (!text) return [];
   const filtered = typedTopic(text);
   if (filtered) return [filtered];
   const results = ranked(query);
+  const jump = wordJump(results, text);
   const shortlist = [];
   const add = hit => {
     if (shortlist.length >= 4) return;
@@ -224,6 +251,7 @@ export function suggestions(query) {
   for (const {hit,score} of results) {
     if (score < threshold) break;
     if (hit.kind==='card') continue;
+    if (jump && ['topic','collection','verb'].includes(hit.kind)) add(jump);
     if (hit.kind==='verb' && score<100) continue;
     if (hit.kind==='drill' && hit.tense && score<100 &&
         shortlist.some(row=>row.kind==='drill' && row.irregular===hit.irregular && !row.tense)) continue;
@@ -232,6 +260,7 @@ export function suggestions(query) {
         shortlist.some(row=>row.kind==='venue' && hit.slug===row.slug)) continue;
     add(hit);
   }
+  if (jump) add(jump);
   // A specific word points to its parent topic. Highlight a precise match
   // inside the book, never put a stack of individual words in global results.
   if (!shortlist.length) {

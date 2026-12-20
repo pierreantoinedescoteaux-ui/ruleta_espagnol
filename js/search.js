@@ -1,3 +1,4 @@
+import { personalResults } from './notebook.js';
 import { suggestions } from './search-index.js';
 import { readPlace } from './lesson.js';
 import { verbButton } from './verb-sheet.js';
@@ -21,7 +22,7 @@ export function setupSearch({st,route,startCourse,startDrill,startFree}) {
   const back = () => history.back();
   const patch = data => history.replaceState({...history.state,...data},'');
   const page = (hash, state) => {history.pushState(state,'',hash); route()};
-  const rows = () => input.value.trim() ? suggestions(input.value) : suggested;
+  const rows = () => input.value.trim() ? personalResults(st.notebook.cards,input.value,suggestions(input.value)) : suggested;
   let modal;
   resultsBack.onclick = back;
   document.getElementById('search-back').onclick = () => {
@@ -74,8 +75,8 @@ export function setupSearch({st,route,startCourse,startDrill,startFree}) {
       }
       case 'roulette': return startFree();
       case 'section': case 'topic': case 'collection': {
-        const {section,group,item,collection,pos}=hit;
-        return page('#lexique',{...state,lexicon:{section,group,item,collection,pos}});
+        const {section,group,item,collection,pos,cardId}=hit;
+        return page('#lexique',{...state,lexicon:{section,group,item,collection,pos,cardId}});
       }
       default: throw new Error('Destination inconnue');
     }
@@ -96,7 +97,14 @@ export function setupSearch({st,route,startCourse,startDrill,startFree}) {
       link.className='find-lexicon';
       link.textContent='Chercher dans le Lexique';
       link.onclick=()=>page('#lexique',{fromSearch:true,lexicon:{query:input.value}});
-      content.append(hint,link);
+      const add = document.createElement('button');
+      add.className='find-lexicon';
+      add.textContent='＋ Ajouter une fiche';
+      add.onclick=()=>{
+        page('#lexique',{fromSearch:true,lexicon:{query:input.value}});
+        document.querySelector('#v-lexicon .add-word').click();
+      };
+      content.append(hint,link,add);
     }
     hits.forEach((hit,i)=>{
       const btn = document.createElement('button');

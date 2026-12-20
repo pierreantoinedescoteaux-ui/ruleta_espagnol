@@ -233,3 +233,25 @@
   background:#ffda60; color:#182e73; padding:8px 14px; min-height:44px;
   border:0; border-radius:18px; font:800 16px Nunito,sans-serif; margin-top:8px;
 }
+
+/* Personal words use the same paper, bold type and colors as the topic tiles. */
+#v-lexicon .lex-nav {display:flex; align-items:center; justify-content:space-between; gap:8px}
+#v-lexicon .add-word {color:#142b6c; background:#ffcf49; border-radius:14px; padding:8px 14px;
+  font:900 15px/1.15 Nunito,sans-serif; box-shadow:0 3px #d59a29}
+#v-lexicon header > .add-word {margin:13px 0 5px}
+#v-lexicon .lex-nav .add-word {background:transparent; color:var(--teal); box-shadow:none; padding-inline:5px}
+.lex-target[open] > summary {background:#ffedaf; border-radius:13px; padding-inline:11px}
+.personal-shelf {grid-column:1/-1; min-width:0}
+.personal-shelf h3 {font:800 23px/1 "Baloo 2",sans-serif; margin:0 0 7px}
+.personal-shelf > div {display:flex; overflow:auto; gap:11px; padding-bottom:6px; scroll-snap-type:x proximity}
+#v-lexicon .personal-tile {display:flex; flex-direction:column; justify-content:space-between; scroll-snap-align:start;
+  background:#ffccdf; color:#331853; text-align:left; padding:15px 14px 12px;
+  border-radius:18px 18px 18px 5px; flex:0 0 46%; min-width:0; box-shadow:0 3px #cd7da3}
+#v-lexicon .personal-tile:nth-child(3n+2) {background:#ffdb64; box-shadow:0 3px #e4ae3a}
+#v-lexicon .personal-tile:nth-child(3n) {background:#bee9ff; box-shadow:0 3px #87b2ec}
+.personal-tile b {font:800 26px/1.02 "Baloo 2",Nunito,sans-serif; letter-spacing:-.03em; overflow-wrap:anywhere}
+.personal-tile small {margin-top:10px; font:800 14px Nunito,sans-serif}
+.lex-example .personal-note {white-space:pre-wrap; padding:11px 13px; background:#fffdf7; border-radius:12px; margin-top:12px}
+.note-meta {color:var(--quiet); font-size:14px}
+#v-lexicon .lex-example .note-remove {font-size:14px; color:var(--red)}
+.note-credit {display:flex; align-items:center; min-height:44px; color:var(--navy); font-size:13px}

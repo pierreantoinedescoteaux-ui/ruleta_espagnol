@@ -24,11 +24,11 @@ export function starButton(item) {
   button.className = 'save-word';
   const key = keyFor(item);
   button.dataset.star = key;
-  button.setAttribute('aria-label', 'Mes mots · ' + item.es);
+  button.setAttribute('aria-label', 'Favoris · ' + item.es);
   function paint(node) {
     const active = saved(item);
     node.setAttribute('aria-pressed', String(active));
-    node.textContent = active ? '★ Dans mes mots' : '☆ Ajouter à mes mots';
+    node.textContent = active ? '★ Dans les favoris' : '☆ Ajouter aux favoris';
   }
   paint(button);
   button.onclick = () => {

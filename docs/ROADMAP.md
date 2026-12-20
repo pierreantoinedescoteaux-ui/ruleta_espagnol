@@ -1,6 +1,6 @@
 # Ruleta roadmap
 
-**Current test build • Brújula 1.10.2 • `feature/themes`**
+**Current test build • Carnet 1.11.0 • `feature/carnet`**
 [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
@@ -11,6 +11,7 @@
 | Ready to test | **Chercher** suggests up to four topics, activities or exact verbs. Look up words inside the group or Lexique. | Try *gym*, *émotions*, *verbes émotions* and *tomé*. Remove the filter or return to the original query. |
 | Ready to test | The gym starts with a conversation about training and an invitation to run. | Existing learners keep their selected goal. Open *Parler de sport* from the goal menu to switch. |
 | Ready to test | **Chercher** inside a dialogue keeps the turn and feedback. Direct search shortcuts cover all 16 combinations of activity and place. | Try *dialogue gym*, choose a run, then look up *genou* on turn two. Return twice. The microphone stays off. |
+| Ready to test | Search *feet* or *yo hago*, open the topic and find the matching card highlighted. **Lexique → Ajouter un mot** supports manual entry and [offline import](DICTIONARY.md). | Try *parche*, choose a meaning, give it a category and practise. Add a note with bullets to a built-in card. Export a backup in Réglages. |
 | Next design sprint | **One inland street** with several distinctive buildings. | Combine the learner’s design notes with the existing palette. Test one city on mobile before expanding. |
 | Next learning sprint | [Topic practice and venue free play](TOPIC-PRACTICE.md) from the same vocabulary and sentence generator. | Connect filtered search and learning signals first. Pilot Émotions and Gym together, including social conversation and optional tense help. |
 | Later | More regions, a customisable dancer and evolving musical celebrations. | Expand after the street and conversation tests. |

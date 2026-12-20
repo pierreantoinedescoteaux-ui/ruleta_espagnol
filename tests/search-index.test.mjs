@@ -142,11 +142,37 @@ test('exact verbs, activities and word class filters survive the compact list', 
     assert.equal(first.slug,slug);
     assert.equal(first.mode,activity.id);
   }
-  assert.equal(suggestions('yo hago')[0].inf,'hacer');
+  assert.equal(suggestions('yo hago').find(h=>h.kind==='verb').inf,'hacer');
   assert.deepEqual(suggestions('fui').map(h=>h.inf).sort(),['ir','ser']);
   for (const q of ['verbes émotions','emotions verbs','nom émotions']) {
     const [hit] = suggestions(q);
     assert.equal(hit.collection,'emotions');
     assert.equal(hit.pos,q.startsWith('nom')?'Nom':'Verbe');
   }
+});
+
+function selectedWord(hit) {
+  const group = hit.collection
+    ? [...collections, ...facets].find(group => group.id === hit.collection)
+    : topics[hit.group];
+  return group.items[hit.item]?.es;
+}
+
+test('singular and plural foot aliases open the exact card within the suggested group', () => {
+  for (const query of ['feet','foot','pie','pies','pied','pieds','los pies','les pieds']) {
+    const [first] = suggestions(query);
+    assert.ok(['Jambes et pieds','Le corps en mouvement'].includes(first.title),query);
+    assert.equal(selectedWord(first),'el pie',query);
+  }
+  assert.equal(selectedWord(suggestions('geno')[0]),'la rodilla');
+  assert.ok(suggestions('pa').every(hit => hit.item === undefined));
+});
+
+test('a precise verb points to its card and retains the direct conjugation shortcut', () => {
+  for (const [query,inf] of [['yo hago','hacer'],['vendrás','venir'],['tomar','tomar'],['entreno','entrenar'],['payer','pagar']]) {
+    const hits = suggestions(query);
+    assert.equal(selectedWord(hits[0]),inf,query);
+    assert.ok(hits.some(hit => hit.kind === 'verb' && hit.inf === inf),query);
+  }
+  assert.ok(suggestions('fui').every(hit => hit.item === undefined));
 });

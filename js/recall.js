@@ -94,10 +94,10 @@ export function openRecall(st, persist, cards) {
       add(feedback,'b',msg);
       if (!exact && text) add(feedback,'p','Ta réponse · '+text);
       add(feedback,'strong',card.es,'target').lang = 'es';
-      add(feedback,'p',card.example).lang = 'es';
-      add(feedback,'p',card.translation);
+      if (card.example) add(feedback,'p',card.example).lang = 'es';
+      if (card.translation) add(feedback,'p',card.translation);
       if (card.tip && !exact) add(feedback,'p',card.tip,'recall-tip');
-      if (hasVoice()) add(feedback,'button','Écouter').onclick = () => speak([card.es,card.example],st.settings.rate);
+      if (hasVoice()) add(feedback,'button','Écouter').onclick = () => speak([card.es,card.example].filter(Boolean),st.settings.rate);
       feedback.append(starButton(card));
       const due = st.wordReview[keyFor(card)].due;
       const date = new Date(due).toDateString() === new Date().toDateString()

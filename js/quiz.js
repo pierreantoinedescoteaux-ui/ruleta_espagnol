@@ -84,8 +84,8 @@ export function openQuiz(group) {
     modal.scrollTop = 0;
   }
   function example(parent, item) {
-    add(parent, 'strong', item.example).lang = 'es';
-    add(parent, 'div', item.translation);
+    add(parent, 'strong', item.example || item.source?.es || item.es).lang = 'es';
+    add(parent, 'div', item.translation || item.source?.fr || item.fr);
     if (item.englishExample) add(parent, 'div', item.englishExample).lang = 'en';
   }
   function finish() {
@@ -94,7 +94,7 @@ export function openQuiz(group) {
     if (score < 5) add(body, 'p', 'Réponses corrigées au deuxième essai · ' + recovered + ' / ' + (5 - score));
     const panel = add(body, 'div', '', 'quiz-panel');
     add(panel, 'div', 'À toi dans Speak', 'quiz-label');
-    add(panel, 'p', 'Dis cette phrase à voix haute, puis essaie de la reformuler sans regarder.');
+    add(panel, 'p', !practice.example ? 'Utilise ce mot dans une phrase à voix haute.' : 'Dis cette phrase à voix haute, puis essaie de la reformuler sans regarder.');
     example(panel, practice);
     add(body, 'button', 'Rejouer', 'quiz-next').onclick = begin;
     add(body, 'button', 'Terminer', 'quiz-back').onclick = () => modal.close();

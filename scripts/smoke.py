@@ -238,6 +238,77 @@ def dialogue_lookup(page, url):
     assert '3/4' in page.inner_text('.dialogue h2')
 
 
+def notebook(page, url):
+    page.goto(url)
+    page.click('.search-home')
+    for term,word in [('feet','el pie'),('yo hago','hacer')]:
+        page.fill('#global-query',term)
+        page.locator('.find-result').first.click()
+        assert page.inner_text('.lex-target summary b')==word
+        assert page.locator('.lex-target summary').evaluate('(e)=>e.getBoundingClientRect().top >= 100 && e.getBoundingClientRect().top < innerHeight')
+        if term=='feet':
+            page.click('.lex-target .note-edit')
+            page.fill('[name=note]','pie\npies')
+            page.locator('[name=note]').select_text()
+            page.click('.notebook-bullet')
+            page.click('.notebook-save')
+            assert page.inner_text('.lex-target .personal-note')=='• pie\n• pies'
+        page.click('.lex-back')
+        page.wait_for_selector('#global-query')
+    page.click('a[data-v=lexicon]')
+    page.click('.add-word')
+    page.fill('[name=es]', '¡De una!')
+    page.fill('[name=fr]', 'Carrément !')
+    page.select_option('[name=pos]',label='Expression')
+    page.fill('[name=category]', 'Entre amis')
+    page.click('.notebook-fields summary')
+    page.fill('[name=tags]', 'Gym, invitations')
+    page.fill('[name=note]', 'Cali <b>sí</b>')
+    page.click('.notebook-save')
+    assert page.inner_text('.lex-target summary b')=='¡De una!'
+    assert page.inner_text('.lex-target .personal-note')=='Cali <b>sí</b>'
+    page.click('.lex-target .save-word')
+    page.click('.recall-launch')
+    assert page.inner_text('.recall h2')=='Carrément !'
+    page.click('.recall header button')
+    page.reload()
+    page.wait_for_selector('.lex-target[open]')
+    page.click('.lex-target .note-edit')
+    page.fill('[name=fr]','Bien sûr !')
+    page.click('.notebook-save')
+    assert 'Bien sûr !' in page.inner_text('.lex-target summary')
+    assert page.get_attribute('.lex-target .save-word','aria-pressed')=='true'
+    page.click('.add-word')
+    page.click('.notebook-import')
+    page.fill('.notebook-dictionary input','mochila')
+    page.locator('.notebook-results button').first.click()
+    assert page.input_value('[name=fr]').lower()=='sac à dos'
+    assert page.input_value('[name=category]')=='Entre amis'
+    page.fill('[name=category]','Mes voyages')
+    page.click('.notebook-save')
+    assert 'mochila' in page.inner_text('.lex-target .note-credit')
+    page.click('a[data-v=search]')
+    page.fill('#global-query','de una')
+    page.locator('.find-result').first.click()
+    assert page.inner_text('.lex-target summary b')=='¡De una!'
+    page.click('.lex-back')
+    page.wait_for_selector('#global-query')
+    page.fill('#global-query','pieds')
+    page.locator('.find-result').first.click()
+    assert page.inner_text('.lex-target .personal-note')=='• pie\n• pies'
+    page.click('a[data-v=lexicon]')
+    assert page.locator('.personal-tile').count()==2
+    page.fill('#lex-query','Cali')
+    assert '¡De una!' in page.inner_text('.lex-results')
+    page.fill('#lex-query','')
+    page.locator('.personal-tile').last.click()
+    page.click('.lex-results summary')
+    page.once('dialog',lambda dialog: dialog.accept())
+    page.click('.note-remove')
+    assert page.locator('.personal-tile').count()==1
+    assert page.evaluate('document.body.scrollWidth <= innerWidth')
+
+
 def category_search(page, url):
     page.goto(url)
     page.click('.search-home')
@@ -293,7 +364,8 @@ def search_navigation(page,url):
     page.click('[data-mode=phrases]')
     page.fill('#variant','entren')
     page.click('a[data-v=search]')
-    first('yo hago')
+    page.fill('#global-query','yo hago')
+    page.click('.find-result[data-kind=verb]')
     assert page.inner_text('.verb-sheet tr[aria-current] td') == 'hago'
     page.go_back()
     page.wait_for_selector('.verb-sheet',state='hidden')
@@ -353,7 +425,7 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

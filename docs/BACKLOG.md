@@ -18,6 +18,12 @@
 - Prioritize running, hiking, music, culture, introductions, family and respectful dating. Later cover Montréal and bagels, Bogotá and city planning, technology, affordable community housing and local history.
 - Use tags to draw relevant cards into several contexts. Keep core words short and optional vocabulary available in the book. Add words based on missing conversational needs. Expand French–Spanish pattern practice and the reverse word-building exercises.
 
+### Personal vocabulary follow-ups
+
+- Prioritize reviewed regional coverage. Check missing Colombian words such as *parcero*, evaluate licensed sources by meaning and regional context, and keep provenance. Imported entries should stay editable. Explore optional suggestions for topic, register, region and gender when there is evidence. Word count alone cannot classify expressions.
+- Later, let a learner dictate several fields into one box using their keyboard or an optional mic. Parse explicit cues for the word, meaning, word class, situation, category, tags and notes locally. Preview a normal editable draft with uncertainty left blank. Never save from speech alone. Keep typing available and avoid storing the recording.
+- Consider personal category management and optional icon selection after testing the typographic tiles. Keep personal words out of automatic sentence generation until their usage and grammatical constraints can be verified.
+
 ## 3. Interaction and rewards
 
 - Test real microphone recognition on the learner’s phone, especially short replies, opt-in automatic listening and returning from search. Preserve manual input.
