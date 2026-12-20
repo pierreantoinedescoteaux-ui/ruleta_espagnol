@@ -1,7 +1,7 @@
 # Ruleta roadmap
 
 **Current test build • Relieve 1.12.0 • `feature/relieve`**
-[Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
+[Learning grid](LEARNING-GRID.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
@@ -13,13 +13,16 @@
 | Ready to test | **Chercher** inside a dialogue keeps the turn and feedback. Direct search shortcuts cover all 16 combinations of activity and place. | Try *dialogue gym*, choose a run, then look up *genou* on turn two. Return twice. The microphone stays off. |
 | Ready to test | Search *feet* or *yo hago*, open the topic and find the matching card highlighted. **Lexique → ＋** supports manual entry and [offline import](DICTIONARY.md). | Try *parche*, choose a meaning, give it a category and practise. Add a note with bullets to a built-in card. Export a backup under the gear in Réglages. |
 | Ready to test | **Carte** shows a raised Colombia and six city miniatures. **Lieux** shows four venue models. | Try a city, preview a round and find the same venue through search or the plaza. See [asset sources and recipe](IMAGES.md). |
-| Next design sprint | **One inland street** with several distinctive buildings. | Combine the learner’s design notes with the existing palette. Test one city on mobile before expanding. |
-| Next learning sprint | [Topic practice and venue free play](TOPIC-PRACTICE.md) from the same vocabulary and sentence generator. | Connect filtered search and learning signals first. Pilot Émotions and Gym together, including social conversation and optional tense help. |
+| Next • foundations | Teach a new target before testing it. Keep a single history across practice modes. | Pilot on a fresh Gym goal and a non-venue topic. Preserve existing due dates. Track exposure, recognition, help and recall separately. |
+| Next • Sprint | Longer musical rounds with continuous audio. | Develop playback and scoring independently. Use shared familiarity before enabling timed targets. Verify a miss between musician unlocks, a pool under four and answers after question five. |
+| Next • paths | Try the [home layout](LEARNING-GRID.md#home) with two mixed units beyond the four venues. | Keep Carte for Verbes, separate Histoires from Dialogue and restore all existing bookmarks. Only surface Parcours once playable. Verify a new exchange without help. |
+| Then | [Topic practice and venue free play](TOPIC-PRACTICE.md), plus a small picture pilot. | Reuse one generator for Émotions and Gym. Expand reviewed coverage before adding more venues. Check meaning, offline size and licensing. |
+| Then • world | One inland street with several distinctive buildings. | Connect to the same venue IDs. Test recognition, speed on mobile, still fallback and Back. |
 | Later | More regions, a customisable dancer and evolving musical celebrations. | Expand after the street and conversation tests. |
 
-## Next decision
+## Current planning decision
 
-The mobile interruption test now passes. Collect feedback on clarity and real voice while preparing one street. Use the Kenney kit to compare a live street against the existing static renders. Check phone cost, destination recognition and return navigation before expanding. Keep the current playtest URL stable during changes. A branch or preview does not change GitHub Pages.
+The [grid](LEARNING-GRID.md#grid) proposes one general course and three independently accessible practice areas. The general course is missing from Relieve. Keep the grammar route intact. Test transfer between introductions and personal interests before investing in a full curriculum. The outline, scoring thresholds and layout are proposals. Keep the current playtest URL stable during changes.
 
 ## Working agreement
 

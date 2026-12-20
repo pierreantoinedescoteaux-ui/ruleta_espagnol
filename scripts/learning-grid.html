@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning paths · Ruleta</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#392039;--honey:#ffcb42;--teal:#00675f;--berry:#a31649;--rule:#e8dccf}
+body{margin:0;background:#fff8ed;color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:26px 24px}
+header,.controls,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+b.brand{font-weight:900;letter-spacing:.16em;color:var(--berry);font-size:13px}
+h1{font-size:clamp(26px,4vw,42px);margin:0;letter-spacing:-.05em;line-height:1.18}
+a{color:var(--teal);font-weight:700}
+header a,button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:14px;font-weight:700;padding:9px 14px;min-height:44px;border:0;border-radius:14px;text-decoration:none;color:inherit;background:transparent}
+header a{background:var(--honey)}
+button[aria-pressed=true]{background:var(--ink);color:white}
+button:hover,header a:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+nav{display:flex;gap:4px;overflow:auto;margin:18px 0 0;padding:3px 2px 9px;border-bottom:1px solid var(--rule)}
+nav button{white-space:nowrap}
+p{max-width:90ch;margin:13px 0;font-size:15px}
+.legend{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:600}
+.mark{display:inline-grid;place-items:center;border-radius:9px;font:800 18px/1 system-ui;width:31px;height:25px}
+.live{background:#cbf2e5;color:#05544a}
+.reuse{background:#ffe493;color:#70420c}
+.new{background:#ffd5dd;color:#9f194c}
+.skip{color:#b6a7ac}
+#mode{display:flex;border:1px solid var(--rule);border-radius:15px}
+table{border-spacing:0;width:100%;border-radius:16px;background:#fffefb;overflow:hidden;border:1px solid var(--rule);font-size:14px;margin:10px 0}
+th,td{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid #f0e7df}
+tbody th{width:20%}
+thead th{color:white;background:var(--teal)}
+tbody tr:last-child>*{border:0}
+.matrix th,.matrix td{vertical-align:middle;padding:2px 6px;text-align:center}
+.matrix thead th{padding:11px 4px}
+.matrix th:first-child,.matrix td:last-child,.matrix th:last-child{text-align:left;padding-left:14px}
+.matrix td:last-child{width:21%;font-size:13px}
+.matrix tr.item{cursor:pointer}
+.matrix tr.item:hover,.matrix tr.active{background:#fff2d0}
+.matrix th button{padding:0;text-align:left;font-size:14px;justify-content:flex-start;width:100%;border-radius:4px;line-height:1.14}
+.matrix th button:after{content:'›';font-size:18px;margin-left:auto;color:var(--teal);padding:0 4px}
+.matrix th button[aria-expanded=true]:after{content:'−'}
+.matrix .details td{padding:12px 16px;background:#fff5dc;line-height:1.6}
+label,small{font-size:13px}
+.details b{color:var(--teal)}
+footer{margin:24px 0;font-size:13px}
+#foot{color:#675264;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:760px){
+main{padding:14px 10px}
+header a{font-size:13px;padding:6px 10px}
+nav{margin-top:10px;flex-wrap:wrap;justify-content:space-between;gap:0}
+nav button{padding:6px 8px;font-size:13px}
+b.brand{font-size:10px}
+p{font-size:14px}
+.legend{gap:8px;font-size:12px}
+.mark{width:25px;height:24px;font-size:16px}
+#mode{margin-left:auto}
+#mode button{font-size:13px;padding:6px 12px}
+.matrix{table-layout:fixed}
+.matrix th:first-child{width:35%}
+.matrix tr.item td:last-child,.matrix thead th:last-child{display:none}
+.matrix thead th{font-size:11px;padding:11px 0;letter-spacing:-.03em}
+.matrix th:first-child{padding-left:7px}
+.matrix td,.matrix th{padding:1px}
+.matrix th button{font-size:12px}
+table:not(.matrix),table:not(.matrix) :is(tbody,tr,th,td){display:block}
+table:not(.matrix){border:0;background:none;overflow:visible}
+table:not(.matrix) thead{display:none}
+table:not(.matrix) tr{background:white;border-radius:16px;overflow:hidden;margin-bottom:12px;border:1px solid var(--rule)}
+table:not(.matrix) th{width:100%;background:var(--teal);color:white}
+table:not(.matrix) td:before{content:attr(data-label);display:block;font-weight:700;color:var(--berry);font-size:12px}
+}
+</style>
+<main>
+<header><div><b class="brand">RULETA · PLANNING</b><h1>Learning paths</h1></div><a href="Ruleta.xlsx" download>Excel ↓</a></header>
+<nav aria-label="Sections"></nav>
+<p id="intro"></p>
+<div id="controls" class="controls">
+<div class="legend"><span><i class="mark live">✓</i> Playable</span><span><i class="mark reuse">→</i> Reuse</span><span><i class="mark new">+</i> New</span></div>
+<div id="mode"><button id="both" aria-pressed="true">Plan + today</button><button id="today" aria-pressed="false">Today only</button></div>
+</div>
+<small id="hint">Tap an exercise for motion, sound and help.</small>
+<section aria-label="Comparison"></section>
+<p id="foot"></p>
+<footer><span>Relieve 1.12.0 · Working proposal</span><a href="SOURCE_URL">GitHub notes &amp; sources →</a></footer>
+</main>
+<script>
+const data=/*DATA*/;
+const find=s=>document.querySelector(s);
+function add(parent,tag,text,cls){
+  const el=document.createElement(tag);
+  if(text)el.textContent=text;
+  if(cls)el.className=cls;
+  parent.append(el);
+  return el;
+}
+const narrow=matchMedia('(max-width:760px)');
+let tab='Grid',today=false;
+const classes={'✓':'live','→':'reuse','+':'new','—':'skip'};
+const status={'✓':'Playable','→':'Reuse proposed','+':'New design','—':'Unused'};
+for(const name of Object.keys(data)){
+  const b=add(find('nav'),'button',name);
+  b.onclick=()=>{tab=name;show();b.scrollIntoView({block:'nearest',inline:'nearest'})};
+}
+function show(){
+  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.textContent===tab);
+  const grid=tab==='Grid',info=data[tab];
+  find('#intro').textContent=info.intro;
+  find('#controls').hidden=find('#hint').hidden=!grid;
+  find('#foot').textContent=info.foot;
+  find('#both').setAttribute('aria-pressed',!today);
+  find('#today').setAttribute('aria-pressed',today);
+  find('.legend').hidden=today;
+  find('#hint').textContent=(today?'✓ Playable in Relieve. ':'')+(today?'Tap a row for existing feedback.':'Tap a row for motion, sound and help.')+(grid&&narrow.matches?' Parc. = course, Lieux = situations, Rév. = review.':'');
+  const panel=find('section');
+  panel.replaceChildren();
+  const table=add(panel,'table',null,grid?'matrix':'');
+  const head=add(add(table,'thead'),'tr'),body=add(table,'tbody');
+  const short=['Exercise','Parc.','Verbes','Mots','Lieux','Rév.',''];
+  info.header.forEach((h,i)=>{
+    const th=add(head,'th',grid&&narrow.matches?short[i]:h);
+    th.scope='col';th.setAttribute('aria-label',h);
+  });
+  info.rows.forEach((row,i)=>{
+    const tr=add(body,'tr',null,'item');
+    const name=add(tr,'th',grid?'':row[0]);
+    name.scope='row';
+    if(grid){
+      const b=add(name,'button',row[0]);
+      const details=add(body,'tr',null,'details');
+      details.hidden=true;
+      b.setAttribute('aria-expanded','false');
+      const content=add(details,'td');
+      content.colSpan=narrow.matches?6:7;
+      data.Feedback.rows[i].slice(1).forEach((v,j)=>{
+        if(today&&j>0)return;
+        const line=add(content,'div');
+        add(line,'b',(j?'Proposed · ':'')+data.Feedback.header[j+1]+'   ');
+        line.append(' — '+v);
+      });
+      tr.onclick=()=>{
+        details.hidden=!details.hidden;
+        b.setAttribute('aria-expanded',!details.hidden);
+        tr.classList.toggle('active',!details.hidden);
+      };
+    }
+    row.slice(1).forEach((v,j)=>{
+      const td=add(tr,'td');
+      td.dataset.label=info.header[j+1];
+      if(grid&&classes[v]){
+        const mark=today&&v!=='✓'?'—':v;
+        const tag=add(td,'span',mark,'mark '+classes[mark]);
+        tag.setAttribute('aria-label',status[mark]);
+      }else td.textContent=grid&&today?data.Feedback.rows[i][1]:v;
+    });
+  });
+  if(grid&&today)head.lastChild.textContent='Current feedback';
+}
+find('#both').onclick=()=>{today=false;show()};
+find('#today').onclick=()=>{today=true;show()};
+narrow.addEventListener('change',show);
+show();
+</script>
+</html>

@@ -2,6 +2,15 @@
 
 [Current roadmap](ROADMAP.md) · [Design history](DESIGN.md) · [Source audit](REUSE.md)
 
+## Current priorities
+
+Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are topic references.
+
+- **First contact.** A new scored word gets pronunciation, a French gloss and a natural example before the first attempt. Keep new incidental words available. Validate skips, hints, due dates, shared sense IDs and old backups against the [word policy](LEARNING-GRID.md#word-learning).
+- **Sprint.** Reproduce on Relieve by starting Gym → Sprint and choosing any answer. The music cuts out on feedback and the session has just five scored prompts. Follow the [long-round tests](LEARNING-GRID.md#sprint). Preserve musicians after mistakes. Test quiet mode, phone interruption and voice.
+- **Course and navigation.** Prototype [units 1–2](LEARNING-GRID.md#course). Teach beyond four locations and reuse the same verb sheet across modes. Rename the legacy travel route Histoires, align its presentation with the current theme and preserve search, deep links, XP and badges. Confirm that a returning learner can distinguish all four entry points and resume directly.
+- **Pictures.** Test a small licensed set for concrete meanings. See [candidate IDs and budget](LEARNING-GRID.md#evidence). Keep a text-only fallback and check whether a picture actually improves recognition before expanding.
+
 ## 1. Inland city prototype
 
 - Keep the progression map rooted in Colombia. Lead from country to city to street to venue. Retain direct access through search and the open Situations path.

@@ -1,5 +1,7 @@
 # Ruleta handoff
 
+**Planning after Relieve**. Consult the [learning grid](LEARNING-GRID.md), [roadmap](ROADMAP.md) and [resume notes](RESUME.md) first. The mixed course, expanded Sprint and adaptive introductions are proposals. The entries below describe earlier versions.
+
 Reviewed origin/main a66e427. Read CONTEXT.md for the original brief. The user wants a beginner-friendly first round and a more immersive Colombian setting. Preserve the existing French UI, offline support, local progress and active recall. Reuse suitable code and libraries. Prefer generated art for scenes.
 
 ## First playtest and proposed priorities
