@@ -1,3 +1,7 @@
+# Next · Cartagena café pilot
+
+Start with vocabulary, reusable explanations and a short roulette round. See [the pilot and acceptance checks](NEXT.md), [reuse decisions](REUSE.md) and [French teaching examples](WORD-BUILDING.md). Entries below record earlier releases and ideas.
+
 # Ruleta 1.4 · Lexique
 
 Eight searchable themes with bilingual examples, optional five-question recognition quizzes, missed-answer retries and a phrase for conversation practice. See [Speak research](SPEAK.md). Next, evaluate which themes are useful after a conversation and whether the learner can recall new phrases without choices.

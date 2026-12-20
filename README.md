@@ -1,5 +1,7 @@
 # Ruleta · Spanish conjugation roulette
 
+**Next build** · [Cartagena pilot](docs/NEXT.md) · [Sources and reuse checks](docs/REUSE.md) · [Fiches de langue](docs/WORD-BUILDING.md)
+
 **v1.4** · [Lexique](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/#lexique) includes French and Spanish lookup and optional selection quizzes. See [using Ruleta alongside Speak](docs/SPEAK.md).
 
 **v1.3** · Open [Carte](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/#carte) for a six-unit grammar path. Tap any stop to preview its tables. Optional browser speech recognition checks transcripts and may send audio to a transcription service. Manual practice and keyboard checks work offline.

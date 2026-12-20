@@ -29,6 +29,8 @@ Run `node tests/conjugate.test.mjs`. It checks known forms for every tense; add 
 
 ## Coordination
 
+For the next build, read [the pilot plan](docs/NEXT.md) and [source audit](docs/REUSE.md). The latest entry in [the handoff](docs/project.md) supersedes earlier art directions. Claude Code imports these instructions through CLAUDE.md.
+
 Prefer existing project code, suitable maintained libraries and reusable scripts when they meet the need. Automate repetitive work to save tokens. Check compatibility and licensing before adopting new dependencies or assets.
 
 1. Read `docs/project.md`, relevant repository instructions and the current diff. Preserve work in progress, including changes from other tools.

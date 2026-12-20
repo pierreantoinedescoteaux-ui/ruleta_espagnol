@@ -30,3 +30,13 @@ Verified eight Node suites, the map at two mobile sizes, typed failure and retry
 The learner uses Speak for AI conversation. Keep Ruleta useful for lookup, French grammar comparisons, quick pattern recognition and active recall. The learner explicitly requested multiple choice as an independent mode. Quizzes under Lexique do not update XP, the map or the error schedule. No Speak account or data exchange is involved.
 
 Verified the eight themes on narrow screens, accent-insensitive search, scoring, correction rounds and offline reopening. See docs/SPEAK.md for the product research and sources.
+
+## Next build after 1.4 · shared handoff for Claude Code and Codex
+
+Start from the published v1.4 baseline (f587d34). Follow [NEXT.md](NEXT.md) for priorities and creative direction, [REUSE.md](REUSE.md) for evidence and licensing, and [WORD-BUILDING.md](WORD-BUILDING.md) for French explanations. These notes supersede earlier scenery proposals. This is a documentation update only.
+
+The first change should let a learner understand a pattern, save a useful word, practise it with familiar vocabulary in the roulette and return to the same explanation from Lexique. Test the café lesson, existing saves, backup and offline use before expanding. Keep review, mic and free play available.
+
+A separate local branch contains vocabulary work (3d8fb67, 224 entries in 17 topics, including 32 word-building prompts) and an unapproved map and sprite experiment (e5a39b4). Neither commit is required to use these docs. If the vocabulary work is available, review it independently and check the service worker file list. Otherwise work against the 132 entries in main. Avoid duplicating later contributions by checking the current branch first.
+
+The direction is a colorful miniature Colombian world with nature, movement, dance and an exploration theme. Confirm one phone composition before making final assets. No new art batch, dependency, data import or voice license is approved by this brief. Record the next verified work and remaining questions here.
