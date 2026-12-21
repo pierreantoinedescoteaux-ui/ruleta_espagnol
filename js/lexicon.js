@@ -1,3 +1,4 @@
+import { wordCue } from './word-cue.js';
 import { libraryItems, verbList } from './library.js';
 import { soundLink } from './pronunciation.js';
 import { wordHints } from './word-hints.js';
@@ -150,7 +151,7 @@ function entry(item, expanded, rule, tense) {
         ${item.example ? 'Écouter l’exemple' : 'Écouter'}</button>` : ''}
     </div>`;
   details.querySelector('summary b').textContent = item.es;
-  details.querySelector('summary span span').textContent = item.fr;
+  details.querySelector('summary span span').textContent = wordCue(item).prompt;
   const gender=wordHints(item,{compact:true});
   if(gender)details.querySelector('summary b').append(gender);
   const explanation=wordHints(item)?.querySelector('.word-origin');

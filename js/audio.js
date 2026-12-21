@@ -5,11 +5,22 @@ const browser = typeof window !== 'undefined' ? window : {};
 const hidden = () => typeof document !== 'undefined' && document.hidden;
 export const voicing = () => browser.speechSynthesis?.speaking || browser.speechSynthesis?.pending;
 const muted = () => hidden() || mic || voicing();
-// Recognition ducks an already enabled backing track. Actual recordings and
-// model speech need a quiet channel. No speech or effects play under a mic.
-function musicLevel() {
-  if (hidden() || voicing() || recording) return 0;
-  return volume * track.mix * (mic ? 0.5 : 1);
+// Keep Sprint's pulse behind narration and recognition. A deliberate
+// recording (pronunciation comparison) still needs a quiet room.
+function musicLevel(speaking=voicing()) {
+  if (hidden() || recording || (speaking && track.mode!=='sprint')) return 0;
+  return volume * track.mix * (speaking ? .36 : mic ? .5 : 1);
+}
+function setLevel(level) {
+  if(track.level===level)return;
+  const gain=track.output.gain;
+  if(level && track.level!=null && gain.setTargetAtTime){
+    gain.setTargetAtTime(level,ctx.currentTime,.035);
+  }else{
+    gain.cancelScheduledValues?.(ctx.currentTime);
+    gain.value=level;
+  }
+  track.level=level;
 }
 
 // Some mobile browsers interrupt Web Audio when they change input routes.
@@ -70,14 +81,14 @@ export function configureAudio(settings) {
   sessionEnabled = settings.sessionMusic === true;
   if (!sessionEnabled) stopSessionMusic();
   volume = Number.isFinite(settings.musicVolume) ? Math.max(0, Math.min(100, settings.musicVolume)) / 100 : 0.6;
-  if (track) track.output.gain.value = musicLevel();
+  if (track) setLevel(musicLevel());
 }
 
 export function setSound(enabled) {
   on = enabled;
   if (!enabled) {
     clearEffects();
-    stopSprintMusic();
+    pauseSprintMusic();
   }
 }
 
@@ -263,9 +274,9 @@ function arrange({ output, mode, points, index }, time) {
   }
 }
 
-function silence() {
+function prepareSpeech() {
   clearEffects();
-  if (track) track.output.gain.value = 0;
+  if (track) setLevel(musicLevel(true));
 }
 
 export function setMicActive(active, {recording: capture=false}={}) {
@@ -277,7 +288,7 @@ export function setMicActive(active, {recording: capture=false}={}) {
   }
   if (track) {
     const level = musicLevel();
-    track.output.gain.value = level;
+    setLevel(level);
     if (level) resumeAudio(true);
   }
 }
@@ -288,12 +299,12 @@ function schedule() {
   const level = musicLevel();
   const silent = level === 0;
   if (silent) {
-    track.output.gain.value = 0;
+    setLevel(0);
     if (muted()) clearEffects();
-    // Keep the beat aligned while model speech takes priority.
+    // Keep the beat aligned even if the learner muted the volume.
     if (track.mode !== 'sprint' || hidden()) return;
   } else {
-    track.output.gain.value = level;
+    setLevel(level);
     resumeAudio();
   }
   const now = ctx.currentTime;
@@ -314,6 +325,9 @@ function stopTrack(mode) {
   track = null;
 }
 
+// Preserve the next beat across an explicit pause or OS visibility change.
+// Only leaving Sprint or deliberately replaying it clears this position.
+let sprintBeat=0;
 function startTrack(mode, points) {
   if (hidden()) return false;
   if (track?.mode === mode) {
@@ -324,7 +338,7 @@ function startTrack(mode, points) {
   unlock();
   if (!ctx) return false;
   const mix = {world: 1, session: 0.4, sprint: 0.82}[mode];
-  track = { mode, mix, points, output: bus(), next: ctx.currentTime + 0.055, index: 0 };
+  track = { mode, mix, points, output: bus(), next: ctx.currentTime + 0.055, index: mode==='sprint'?sprintBeat:0 };
   schedule();
   timer = setInterval(schedule, 40);
   return true;
@@ -369,12 +383,20 @@ export function startSprintMusic(layers) {
   disarm();
   return on && startTrack('sprint', layers);
 }
-export function stopSprintMusic() { stopTrack('sprint'); }
+export function pauseSprintMusic() {
+  if(track?.mode==='sprint')sprintBeat=track.index;
+  stopTrack('sprint');
+}
+export function stopSprintMusic() {
+  stopTrack('sprint');
+  sprintBeat=0;
+}
 
 if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => {
   if (hidden()) {
     disarm();
-    stopTrack();
+    if(track?.mode==='sprint')pauseSprintMusic();
+    else stopTrack();
     clearEffects();
     browser.speechSynthesis?.cancel();
   }
@@ -399,7 +421,7 @@ export function voiceName() { return voice ? `${voice.name} (${voice.lang})` : '
 
 export function speak(texts, rate = 'normal') {
   if (!hasVoice() || mic || hidden()) return;
-  silence();
+  prepareSpeech();
   browser.speechSynthesis.cancel();
   [].concat(texts).forEach((t) => {
     const u = new SpeechSynthesisUtterance(t);

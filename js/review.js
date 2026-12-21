@@ -1,3 +1,4 @@
+import { wordCue } from './word-cue.js';
 // Recognition schedules a first recall. Only successful, unassisted recall
 // when due can lengthen the interval. A retry never erases the first miss.
 import { keyFor } from './stars.js';
@@ -69,6 +70,7 @@ export const needsArticle = item => article.test(clean(item.es));
 // from an expression, a full sentence, or an exercise testing a preposition.
 export function recallText(text,item) {
   const target=clean(item.es),said=clean(text);
+  if(item.example && said===clean(item.example) && wordCue(item).full)return item.es;
   if(!article.test(target) || said===target || item.base || item.contextOnly)return text;
   const candidates=new Set(item.recallPrefixes || []);
   for(const line of [item.example,...(item.moreExamples||[]).map(e=>e[0])]){

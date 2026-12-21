@@ -1,6 +1,10 @@
 # Ruleta handoff
 
-**Puentes 1.31.0 • feature/puentes.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Cadencia 1.32.0 • feature/cadencia.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+
+## Cadencia 1.32.0
+
+Shared word cues keep a short target and its original progress key while showing the whole situation. Adaptive review and Sprint offer five or ten fresh words. The Sprint clock continues under speech, across score screens and through study breaks. Stage names stay off category headings. See [remaining checks](BACKLOG.md#current-priorities).
 
 ## Puentes • vocabulary inside grammar
 

@@ -1,3 +1,4 @@
+export const levelNames=['Libre','Niveau 1','Niveau 2','Niveau 3'];
 // Membership is local to a topic. Recall history and review stay global.
 import { keyFor } from './stars.js';
 import { evidenceFor } from './review.js';
@@ -64,14 +65,19 @@ export function progression(pack,st) {
   // A cross-topic session updates the shared history of each target.
   // Its temporary selection is never a new course with its own awards.
   if(pack.reviewOnly){
-    const pace=()=>validPace(st.settings.memoryPace)?st.settings.memoryPace:defaultPace;
+    let batchPace=pack.batchSize;
+    const pace=()=>batchPace ?? (validPace(st.settings.memoryPace)?st.settings.memoryPace:defaultPace);
     function startConversation(){
       const n=st.settings.memorySequence;
       const sequence=Number.isSafeInteger(n) && n>=0 && n<Number.MAX_SAFE_INTEGER ? n : 0;
       st.settings.memorySequence=sequence+1;
       return sequence;
     }
-    return {pace,startConversation,setPace:n=>{if(validPace(n))st.settings.memoryPace=n},
+    return {pace,startConversation,setPace:n=>{
+      if(!validPace(n))return;
+      if(batchPace)batchPace=n;
+      else st.settings.memoryPace=n;
+    },
       record:()=>false,info:()=>({level:0}),scope:()=>({level:0,cards:pack.items,pace:pace()})};
   }
   const p=st.topicProgress?.[pack.id] || fresh(pack);

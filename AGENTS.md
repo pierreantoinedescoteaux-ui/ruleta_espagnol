@@ -67,6 +67,8 @@ Run `node tests/conjugate.test.mjs`. It checks known forms for every tense; add 
 
 ## Coordination
 
+At each checkpoint reconcile the latest feedback with the roadmap. Preserve every unfinished outcome in BACKLOG with the affected surface, dependency or blocker, and a way to verify it. Put the first ready item in RESUME. On resuming authorized work, pick up that item without asking the learner to repeat or reprioritize it. Keep checks that need a physical phone separate so they do not block independent fixes. Include a quick pass for repeated state labels and redundant headings in every UI review.
+
 1. **Bundle by learner outcome.** Check the branch, feedback and in-flight work. Group related fixes, data, interface and tests into one delivery. Identify dependencies, shared consumers, acceptance checks and a rollback point. Fold compatible feedback into the current batch. Queue unrelated work without restarting the plan.
 2. **Plan once at the boundary.** For substantial work, update the existing plan with what changed and group unresolved questions before execution. Once authorized, run through the agreed rounds autonomously. Pause only for a consequential unresolved decision, required permission or a real blocker.
 3. **Minimize duplicate work.** One coordinator owns integration. Reuse licensed data, code and existing audits. Script bulk scans and report deltas. Delegate independent work only when it saves effort or improves quality. Send narrow briefs with distinct ownership and interfaces. Review ambiguous findings centrally. Avoid parallel rewrites, repeated full-context prompts and duplicate test runs.

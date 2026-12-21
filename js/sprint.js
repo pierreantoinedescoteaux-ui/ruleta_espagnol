@@ -1,8 +1,9 @@
+import { wordCue, showGap } from './word-cue.js';
 import { playAnswer } from './playback.js';
-import { introduce } from './introduce.js';
+import { batchButtons, introduce } from './introduce.js';
 import { needsIntro, reportChoice } from './review.js';
 import { voiceChoices } from './voice-input.js';
-import { startSprintMusic, stopSprintMusic, sfx } from './audio.js';
+import { startSprintMusic, pauseSprintMusic, stopSprintMusic, sfx } from './audio.js';
 import { openQuiz } from './quiz.js';
 import { openRecall } from './recall.js';
 import { names } from './directions.js';
@@ -75,7 +76,7 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
     counter.textContent = left ? Math.ceil(left) + ' s' : 'Sans chrono';
   }
   function listen(auto) {
-    clearVoice = voiceChoices(body, body.querySelectorAll('.quiz-choices button'), group.to || 'es', auto, true);
+    clearVoice = voiceChoices(body, body.querySelectorAll('.quiz-choices button'), group.to || 'es', auto, true, wordCue(question.item));
     if (!left) return;
     deadline = performance.now() + left * 1000;
     ticker = setInterval(() => {
@@ -85,30 +86,32 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
       counter.textContent = Math.ceil(remaining) + ' s';
     }, 80);
   }
-  function stop() {
+  function endTurn() {
     window.speechSynthesis?.cancel();
     clearVoice?.();
     freeze();
-    stopSprintMusic();
-    bar.hidden = progress.hidden = resume.hidden = true;
+    progress.hidden = resume.hidden = pause.hidden = true;
+    bar.hidden=mute.hidden;
+    counter.textContent='Musique';
   }
   mute.onclick = () => {
     mute.setAttribute('aria-pressed', String(!audible()));
-    if (!audible()) stopSprintMusic();
-    else if (question && !paused) conduct(quiz.summary().score);
+    if (!audible()) pauseSprintMusic();
+    else if (quiz && !paused) startSprintMusic(layersAt(quiz.summary().score));
   };
   pause.onclick = () => {
     if (!question || paused) return;
     paused = true;
-    stop();
-    band.hidden = body.hidden = true;
+    endTurn();
+    pauseSprintMusic();
+    bar.hidden = band.hidden = body.hidden = true;
     resume.hidden = false;
     resume.focus();
   };
   resume.onclick = () => {
     paused = false;
     resume.hidden = true;
-    band.hidden = body.hidden = bar.hidden = false;
+    pause.hidden = band.hidden = body.hidden = bar.hidden = false;
     progress.hidden = question.repair;
     conduct(quiz.summary().score);
     if (!feedback) listen(false);
@@ -116,10 +119,12 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
   };
   function onVisibility() {
     if (document.hidden) pause.onclick();
+    else if (!paused && quiz && audible()) startSprintMusic(layersAt(quiz.summary().score));
   }
   document.addEventListener('visibilitychange', onVisibility);
   modal.onclose = () => {
-    stop();
+    endTurn();
+    stopSprintMusic();
     document.removeEventListener('visibilitychange', onVisibility);
     modal.remove();
   };
@@ -136,7 +141,7 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
   // Show every unseen meaning before opening the shared recall check. A
   // cancellation or a hint never unlocks that card. No Sprint timer runs here.
   function study(cards, done) {
-    stop();
+    endTurn();
     question = null;
     const originals = cards.map(item => item.source || item);
     const unseen = originals.filter(item => needsIntro(st,item));
@@ -150,7 +155,7 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
         return;
       }
       heading('Sans chrono', 'De mémoire');
-      const recall = openRecall(st, persist, originals, false, onStudyAttempt);
+      const recall = openRecall(st, persist, originals, false, onStudyAttempt, originals.length);
       recall.addEventListener('close', () => {
         if (modal.open) done();
       }, {once:true});
@@ -159,24 +164,28 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
   }
 
   function offerStudy(continueSprint) {
-    const cards = quiz.study(st, group.items);
+    // Only explicitly global sessions offer fresh catalog cards. A
+    // filtered topic or collection always stays inside its selected scope.
+    const cards = quiz.study(st, group.items.concat(group.studyPool || []),10);
     if (!cards.length) return false;
-    const label = cards.length === 1 ? '+ 1 mot' : '+ 2 mots';
-    const button = add(body, 'button', label+' · sans chrono', 'sprint-study');
-    button.onclick = () => {
-      if (paused || !button.isConnected) return;
-      study(cards, () => {
-        const added = quiz.unlock(st, cards);
-        heading('Sans chrono', added === 0 ? 'Aucun mot ajouté' : added === 1 ? 'Un mot ajouté' : 'Deux mots ajoutés');
+    const row=batchButtons(body,cards.length,n=>{
+      if (paused || !row.isConnected) return;
+      const batch=cards.slice(0,n);
+      study(batch, () => {
+        const added = quiz.unlock(st, batch);
+        heading('Sans chrono', added+' / '+n+(added===1?' mot ajouté':' mots ajoutés'));
         if (!added) add(body, 'p', 'Retrouve un mot sans indice pour l’ajouter au sprint.');
         add(body, 'button', 'Reprendre le sprint', 'quiz-next').onclick = continueSprint;
         add(body, 'button', 'Terminer', 'quiz-back').onclick = () => modal.close();
       });
-    };
+    });
+    row.classList.add('sprint-study');
     return true;
   }
 
   function intro() {
+    quiz=null;
+    stopSprintMusic();
     bar.hidden = progress.hidden = band.hidden = resume.hidden = true;
     const {ready:pool, pool:cards, available, timed} = sprintAvailability(group.items, st);
     if (!timed) {
@@ -211,7 +220,8 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
     next();
   }
   function finish(repair) {
-    stop();
+    endTurn();
+    question=null;
     const {score, recovered, unique, missed, length} = quiz.summary();
     const count = layersAt(score);
     band.classList.toggle('encore', count === 4);
@@ -238,6 +248,7 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
     add(body, 'button', 'Terminer', 'quiz-back').onclick = () => modal.close();
   }
   function next() {
+    pause.hidden=false;
     window.speechSynthesis?.cancel();
     const repaired = question?.repair;
     question = quiz.next();
@@ -250,7 +261,9 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
     freeze();
     conduct(quiz.summary().score);
     const label = total === Infinity ? 'Sprint · ' + number : (repair ? 'Correction · ' : '') + number + ' / ' + total;
-    heading(label + ' · En ' + names[group.to || 'es'], item.fr, group.from || 'fr');
+    const cue=wordCue(item);
+    heading(label + ' · En ' + names[group.to || 'es'], cue.prompt, group.from || 'fr');
+    showGap(body,cue);
     const list = add(body, 'div', '', 'quiz-choices');
     for (const answer of options) {
       const choice = add(list, 'button', answer);
@@ -277,10 +290,13 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
         }
         const panel = add(body, 'div', right ? 'Bravo ! ' : 'Réponse attendue · ', 'quiz-panel');
         panel.setAttribute('role', 'status');
-        playAnswer(item.source?.es || item.es);
+        playAnswer(cue.full || item.source?.es || item.es);
         if (!right) add(panel, 'b', item.es).lang = group.to || 'es';
-        if (item.example) add(panel, 'strong', item.example).lang = 'es';
-        if (item.translation) add(panel, 'div', item.translation);
+        if(cue.full)body.querySelector('.word-gap').textContent=cue.full;
+        else{
+          if (item.example) add(panel, 'strong', item.example).lang = 'es';
+          if (item.translation) add(panel, 'div', item.translation);
+        }
         if (total === Infinity && number % 15 === 0) {
           add(panel, 'strong', '¡Sigue así! · ' + quiz.summary().score + ' / ' + number);
           add(panel, 'button', 'Terminer', 'quiz-back').onclick = () => modal.close();

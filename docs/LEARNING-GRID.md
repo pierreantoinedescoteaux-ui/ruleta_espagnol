@@ -1,6 +1,6 @@
 # Ruleta • Learning paths
 
-Puentes 1.31.0 is the current test build. Relieve 1.12.0 is the baseline. The general course on the Colombia map is planned.
+Cadencia 1.32.0 is the current test build. Relieve 1.12.0 is the baseline. The general course on the Colombia map is planned.
 
 ## Grid
 
@@ -31,7 +31,7 @@ The map still teaches conjugation. The future Général path takes learners acro
 
 At a glance. The two middle columns describe the product and current work. The right-hand columns are proposals. Use a single cue per moment and a still pose for reduced motion.
 
-| Path | Relieve 1.12 | Puentes 1.31 preview | Proposed visuals and motion | Proposed sound and milestone |
+| Path | Relieve 1.12 | Cadencia 1.32 preview | Proposed visuals and motion | Proposed sound and milestone |
 |---|---|---|---|---|
 | Général | No mixed course. The Colombia map serves grammar. | Map still serves grammar. | Choose a city, then follow a path between buildings across several unit sections. | A regional motif on arrival. A salsa or bachata pair dance and a full band after the unit. |
 | Verbes | Six cities, 24 grammar stops, spinning reels and swipeable verb tables. | Filter by ending, regularity and tense. Open a translated table or drill a family. | One simple family and tense path. Consider a Medellín workshop with changing tools and a cable car. | One beat per reel. A short flourish on passing a tense challenge. |
@@ -77,7 +77,7 @@ Pilot gate proposal. Require one unassisted production and one appropriate follo
 
 What happens in each exercise. Open a row in Grid for the same comparison. The final two columns are design ideas.
 
-| Exercise | Relieve 1.12 | Puentes 1.31 preview | Proposed motion and sound | Proposed help and pop-up |
+| Exercise | Relieve 1.12 | Cadencia 1.32 preview | Proposed motion and sound | Proposed help and pop-up |
 |---|---|---|---|---|
 | First encounter | Book and examples on demand | In-place cue with meaning, available example and optional audio | Reveal one card and play Spanish | Skip if familiar |
 | Mots · choose | Choice feedback | Cue on first exposure. Pause the 3 s countdown. | One tile settles on a beat | Brief correction |
@@ -118,16 +118,16 @@ Store evidence by stable sense and direction. Reuse the existing review schedule
 
 Relieve has five scored choices and interrupts the music during feedback. Ritmo separates scoring, music and the timer. Use these checks in playtests.
 
-| Rule | Puentes preview | Test case |
+| Rule | Cadencia preview | Test case |
 |---|---|---|
 | Length | 30 scored prompts, 5 short or continuous with 15-answer milestones. At 6 seconds continue untimed without penalty. | A learner can finish all 30 without rushing corrections. |
 | Music | Start with a quiet pulse. Add conga at 5, bass at 11, maracas at 18 and bongó at 26 correct first attempts. | Each unlock costs 5, 6, 7 then 8 more successes. At 10 plus a miss, the next success still unlocks bass. |
 | Miss | Keep time in the music. Freeze the answer timer during feedback. Add no points and remove no players. | Hear the same lineup before and after a correction. |
 | Pool | Require four distinct prompts recalled independently. Rotate through the eligible pool before repeating. Vary distractors and avoid adjacent repeats. | Ten eligible cards can support 30 prompts. Show unique words separately from attempts. |
-| Small set | Offer untimed learning before Sprint and two extra words every five prompts. Require unaided recall. | Fresh install can learn immediately without a timed guessing game. |
+| Small set | Offer untimed learning before Sprint and 5 or 10 words every five prompts and at the score. Require unaided recall. | Fresh install can learn immediately without a timed guessing game. |
 | Retries | Separate repairs from scored attempts. A retry cannot add a musician or duplicate a review event. | Correct answers 6 through 30 count. A double tap counts once. |
 | Finish | Continue with the same band and cumulative score after 5 or 30. Offer missed words. | A perfect round gets four players plus a finale. A quiet round has the same scoring. |
-| Interruptions | Keep active music at half volume under recognition. Silence during pronunciation recording and spoken models. Explicit pause, background, mute and exit control the sound. | Resume in sync without surprise recording or stacked loops. |
+| Interruptions | Keep active music at half volume under recognition. Lower Sprint to 36% under read-aloud. Mute during pronunciation recording. Explicit pause, background, mute and exit control the sound. | Resume in sync without surprise recording or stacked loops. |
 
 ## Reuse
 
@@ -139,7 +139,7 @@ Keep exercise behavior shared. Let the caller supply the selected words, task, t
 | Word evidence | stars.js, review.js, recall.js, store.js | Resolve a shared sense ID across topics, places, course and notebook. Record exposure, assistance and first attempts. | Test ambiguous senses, backup and restore. Keep personal data local. |
 | Grammar hints | lesson.js and conjugate.js | Use the same family × tense evidence in every prompt. Show infinitive + icon when familiar. | A regular -ar success never hides an irregular form or another tense. Help stays optional. |
 | Course runner | course.js and store.advanceCourse for verbs, route-plan.js for places | Reserve the map for Général after migrating existing grammar progress to Verbes. Give mixed units stable IDs. | No replay of earned cities or badges. No invented mixed-course credit. |
-| Quiz and music | quiz.js, sprint.js, review.js, audio.js | Ritmo separates the Sprint loop, score and repairs. | Keep checks for question 30, retries and five-card lessons. |
+| Quiz and music | quiz.js, sprint.js, review.js, audio.js | Keep the same Sprint loop through score, repairs and study breaks. | Keep checks for question 30, retries and five-card lessons. |
 | Conversation | situations.js, existing dialogues and travel cues | Recombine reviewed slots with meaning, agreement, tense and allowed replies. | No arbitrary noun swaps. Offer word practice when sentence coverage is thin. |
 | World and rewards | map.js, rendered venues, rewards.js, existing band | Reuse city, camera, musician and cheer cues across exercises. Vary scale by milestone. | Keep search shortcuts, still fallback and offline play. |
 | Book and return | Existing category search, filters, place book and dialogue lookup | Use a book icon on every practice screen. Keep the active target in view. | Back restores the exact turn, input and feedback. No auto-listening. |
@@ -154,7 +154,7 @@ Relieve baseline and subsequent additions. The dictionary is for lookups. Card c
 | Verbes | 67 infinitives, five tenses including conditional, guided and free Roulette, targeted drills, A–Z quiz. | Conditional is outside the map. A tense skill does not measure general proficiency. |
 | Mon itinéraire | Five XP or badge chapters, ten travel lessons, 40 fill-in cues and five challenges. | Cocora, Salento, Cali, Medellín and Cartagena. Verb practice in stories. Not a mixed course. |
 | Situations | Café 4 goals, Gym 5, Salsa 2, Transports 3. 64 cards across 14 goals. | Goal selection is a bookmark. Four focal verbs for place phrases. |
-| Lexique · Puentes | 627 meanings, 35 groups and 162 search lists. Shared modes and 16 lists with conversations. | The 170 everyday checks cover a sample. They do not establish a CEFR level. |
+| Lexique · Cadencia | 627 meanings, 35 groups and 162 search lists. Shared modes and 16 lists with conversations. | The 170 everyday checks cover a sample. They do not establish a CEFR level. |
 | Lexique · Relieve | 281 distinct practice cards in 22 topics, including expressions, rules and verb meanings. 222 cards outside the four places. | 82 overlapping filters. Some sets are too small for choice rounds. 40 cards have English glosses. |
 | Lexique · Ritmo | 391 distinct cards in 25 topics. 135 overlapping filters. | 110 additional sense keys. Avoid counting the same verb multiple times. |
 | Practice · Brújula | 417 shared cards. 22 time cards include 6 durations that support 24 prompts and a route exchange. | Search birds or conversation durée. Compare la caminadora with caminar using the toucan. |

@@ -129,6 +129,15 @@ def practice(page, url):
     page.wait_for_selector('#r-subj.land')
 
 
+def sprint_answer(page, cards):
+    return page.evaluate("""async()=> {
+        const items = """ + cards + """;
+        const title = document.querySelector('.sprint h2').textContent;
+        const contextual = document.querySelector('.sprint .word-gap');
+        return items.find(c=>(contextual ? c.translation : c.fr) === title).es;
+    }""")
+
+
 def sprint(page, url):
     page.add_init_script("""window.SpeechRecognition=class {
         start(){window.rec=this} abort(){window.rec=null}
@@ -150,9 +159,8 @@ def sprint(page, url):
     page.click('.sprint-bar button:last-child')
     page.click('.sprint-resume')
     for turn in range(30):
-        answer = page.evaluate("""async()=> (await import('./js/cafe-data.js'))
-            .cafe.items.find(c=>c.fr===document.querySelector('.sprint h2').textContent).es""")
-        if turn == 0:
+        answer = sprint_answer(page, "(await import('./js/cafe-data.js')).cafe.items")
+        if turn == 0 and not page.locator('.sprint .word-gap').count():
             page.click('.sprint .voice-input button')
             page.evaluate("a=>rec.onresult({results:[[{transcript:a}]]})",answer)
             page.wait_for_function("document.querySelector('.sprint .quiz-label').textContent.startsWith('2 / 30')", timeout=2600)
@@ -169,8 +177,7 @@ def sprint(page, url):
     page.locator('.sprint').get_by_text('Rejouer',exact=True).click()
     page.click('.sprint-continuous')
     for turn in range(31):
-        answer = page.evaluate("""async()=> (await import('./js/cafe-data.js'))
-            .cafe.items.find(c=>c.fr===document.querySelector('.sprint h2').textContent).es""")
+        answer = sprint_answer(page, "(await import('./js/cafe-data.js')).cafe.items")
         page.locator('.sprint .quiz-choices').get_by_text(answer, exact=True).click()
         assert page.is_visible('.sprint .quiz-panel .quiz-back') == ((turn+1)%15==0)
         if turn>=25:
@@ -899,7 +906,7 @@ def progression(page, url):
     assert page.input_value('.flow-level')=='2'
     page.click('.free-round header button:not(.quick-gear)')
     page.wait_for_selector('.free-round',state='detached')
-    assert 'Pratique' in page.get_attribute(home,'aria-description')
+    assert 'Niveau 2' in page.get_attribute(home,'aria-description')
     assert not page.locator('.topic-level').count()
     page.reload()
     page.click(home)
@@ -911,8 +918,7 @@ def progression(page, url):
     page.click('.flow-detail summary')
     page.click('.flow-sprint')
     page.click('.sprint-short:not(.sprint-continuous)')
-    correct = page.evaluate("""async()=> (await import('./js/free-data.js')).packs[0]
-        .items.find(c=>c.fr===document.querySelector('.sprint h2').textContent).es""")
+    correct = sprint_answer(page, "(await import('./js/free-data.js')).packs[0].items")
     options = page.locator('.sprint .quiz-choices button')
     next(b for b in options.all() if b.inner_text()!=correct).click()
     page.click('.sprint header button:not(.quick-gear)')
@@ -1658,6 +1664,79 @@ def familias(page, url):
     assert 'hervir' in page.inner_text('.lex-results') and 'beber' not in page.inner_text('.lex-results')
 
 
+def cadencia(page,url):
+    page.set_viewport_size({'width':360,'height':785})
+    page.goto(url)
+    page.evaluate("""async()=>{
+        const {load,save}=await import('./js/store.js');
+        const {recordWord}=await import('./js/review.js');
+        const {uniqueCards}=await import('./js/catalog.js');
+        const st=load();
+        Object.assign(st.settings,{autoMic:false,autoplay:false,advanceSeconds:0,sound:true});
+        for(const es of ['feliz','el agua','el pie','correr'])
+            recordWord(st,uniqueCards.find(c=>c.es===es && !c.base),'recalled');
+        save(st)
+    }""")
+    page.reload()
+    page.wait_for_selector('#memory-open')
+    page.evaluate("""async()=>{
+        const {load,save}=await import('./js/store.js');
+        const {uniqueCards}=await import('./js/catalog.js');
+        const {openPlacement}=await import('./js/free.js');
+        const st=load(),card=uniqueCards.find(c=>c.es==='te');
+        openPlacement({items:[card],title:'Mes mots'},st,()=>save(st),{},()=>{});
+    }""")
+    assert page.inner_text('.placement h2')=='Je te retrouve à l’entrée.'
+    assert page.inner_text('.placement .word-gap')=='___ encuentro en la entrada.'
+    page.fill('.placement input','Te encuentro en la entrada')
+    page.press('.placement input','Enter')
+    assert 'Sans aide' in page.inner_text('.placement .quiz-panel')
+    page.click('.placement header [aria-label=Fermer]')
+    page.click('#memory-open')
+    assert page.locator('.memory-discover button').all_text_contents()==['+ 5 mots','+ 10 mots']
+    page.click('.memory-discover button:first-child')
+    page.wait_for_selector('.free-round .new-cue')
+    assert page.locator('.free-round .flow-compose').get_attribute('aria-pressed')=='true'
+    page.click('.free-round header [aria-label=Fermer]')
+    page.click('#memory-open')
+    page.locator('.memory-modes button').filter(has_text='Sprint').click()
+    page.evaluate("""()=>{
+      const interval=window.setInterval, clear=window.clearInterval;
+      window.musicStarts=0;
+      window.setInterval=(fn,delay,...args)=>{
+        const id=interval(fn,delay,...args);
+        if(fn.name==='schedule' && delay===40){window.musicStarts++;window.musicClock=id}
+        return id
+      };
+      window.clearInterval=(id)=>{
+        if(id===window.musicClock)window.musicClock=null;
+        clear(id)
+      }
+    }""")
+    page.click('.sprint-short:not(.sprint-continuous)')
+    for _ in range(5):
+        page.locator('.sprint .quiz-choices button').first.click()
+        page.click('.sprint .quiz-next')
+    assert page.evaluate('musicStarts===1 && !!musicClock')
+    page.click('.sprint-more')
+    for n in range(5):
+        page.locator('.sprint .quiz-choices button').first.click()
+        page.click('.sprint .quiz-next')
+    assert page.evaluate('musicStarts===1 && !!musicClock')
+    page.click('.sprint-study button:last-child')
+    for _ in range(10):
+        page.wait_for_selector('.sprint .new-cue')
+        page.click('.sprint .quiz-next')
+    assert page.locator('.recall progress').get_attribute('max')=='10'
+    page.click('.recall header [aria-label=Fermer]')
+    page.click('.sprint .quiz-next')
+    page.wait_for_selector('.sprint .quiz-choices')
+    assert page.evaluate('musicStarts===1 && !!musicClock')
+    page.click('.sprint header [aria-label="Fermer le sprint"]')
+    page.wait_for_selector('.sprint',state='detached')
+    assert page.evaluate('musicClock===null')
+
+
 def puentes(page,url):
     page.set_viewport_size({"width":320,"height":780})
     page.goto(url)
@@ -1791,7 +1870,7 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [claves, puentes, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [claves, puentes, cadencia, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

@@ -1,5 +1,5 @@
+import { wordCue, showGap, progressiveHint } from './word-cue.js';
 import { repairModel } from './repairs.js';
-import { targetLabel } from './target-kind.js';
 import { renderCorrection } from './correction.js';
 import { playAnswer } from './playback.js';
 import { checkRecall, checkWord, needsArticle, recordWord } from './review.js';
@@ -16,8 +16,8 @@ export function openRepairs(st,persist,rows=st.repairs) {
   return openRecall(st,persist,cards,true);
 }
 
-export function openRecall(st, persist, cards, repair = false, onAttempt) {
-  const queue = cards.slice(0,5);
+export function openRecall(st, persist, cards, repair = false, onAttempt, limit = 5) {
+  const queue = cards.slice(0,limit);
   if (!queue.length) return;
   const modal = document.createElement('dialog');
   modal.className = 'lex-quiz recall';
@@ -67,8 +67,9 @@ export function openRecall(st, persist, cards, repair = false, onAttempt) {
           if (repair) recap.lang='es';
           else {
             recap.replaceChildren();
-            add(recap,'span',item.es).lang='es';
-            recap.append(' · '+item.fr);
+            const cue=wordCue(item);
+            add(recap,'span',cue.full || item.es).lang='es';
+            recap.append(' · '+cue.prompt);
           }
         }
       } else {
@@ -87,7 +88,9 @@ export function openRecall(st, persist, cards, repair = false, onAttempt) {
       add(body,'button','Masquer et compléter','quiz-next').onclick=()=>next(true);
       return;
     }
-    heading('Fiche '+(bar.value+1)+' / '+queue.length+(repair ? ' · Mot manquant' : ' · '+targetLabel(card)+' en espagnol'),repair ? card.cue : card.fr);
+    const cue=repair ? null : wordCue(card);
+    heading((bar.value+1)+' / '+queue.length+(repair ? ' · Mot manquant' : ''),repair ? card.cue : cue.prompt);
+    if(cue)showGap(body,cue);
     if (repair) {
       const title=body.querySelector('h2');
       title.lang='es';
@@ -107,7 +110,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt) {
     field.spellcheck = false;
     field.setAttribute('autocorrect','off');
     field.setAttribute('aria-label','Ta réponse en espagnol');
-    if(repair)field.setAttribute('aria-label','Mot ou phrase entière');
+    if(repair || cue.gap)field.setAttribute('aria-label','Mot ou phrase entière');
     field.placeholder = field.getAttribute('aria-label');
     field.required = true;
     const clue = add(form,'div','','recall-hint');
@@ -140,13 +143,16 @@ export function openRecall(st, persist, cards, repair = false, onAttempt) {
         renderCorrection(feedback,text,model);
       } else {
         add(feedback,'b',exact ? (helped ? 'Trouvé avec un indice' : '¡Muy bien! · Très bien !') : 'À retenir');
-        add(feedback,'strong',card.es,'target').lang = 'es';
+        if(!cue?.gap)add(feedback,'strong',card.es,'target').lang = 'es';
       }
-      playAnswer(repair ? card.example : card.es);
-      if (card.example) add(feedback,'p',card.example).lang = 'es';
-      if (!repair && card.translation) add(feedback,'p',card.translation);
+      playAnswer(repair || cue.full ? card.example : card.es);
+      if(cue?.full)body.querySelector('.word-gap').textContent=cue.full;
+      else{
+        if (card.example) add(feedback,'p',card.example).lang = 'es';
+        if (!repair && card.translation) add(feedback,'p',card.translation);
+      }
       if (card.tip && !exact) add(feedback,'p',card.tip,'recall-tip');
-      if (hasVoice()) add(feedback,'button','Écouter').onclick = () => speak([card.es,card.example].filter(Boolean),st.settings.rate);
+      if (hasVoice()) add(feedback,'button','Écouter').onclick = () => speak(cue?.full || [card.es,card.example].filter(Boolean),st.settings.rate);
       if (!repair) {
         if(!card.contextOnly) feedback.append(starButton(card));
         const due = st.wordReview[keyFor(card)].due;
@@ -179,14 +185,10 @@ export function openRecall(st, persist, cards, repair = false, onAttempt) {
       if (rating !== 'exact') return false;
       reveal(text,rating,immediate);
       return true;
-    },'es',true,{quick:repair ? undefined : quickWord(card.es),targets:repair?[card.es,card.example]:[card.es]});
+    },'es',true,{quick:repair || cue.gap ? undefined : quickWord(card.es),targets:repair?[card.es,card.example]:cue.targets});
     const actions = add(form,'div','','recall-actions');
     const hint = add(actions,'button','Un indice');
-    hint.onclick = () => {
-      helped = true;
-      hint.disabled = true;
-      clue.textContent = card.es.replace(/\p{L}+/gu,w=>w.length===1 ? '•' : w[0]+'•'.repeat(w.length-1));
-    };
+    progressiveHint(hint,clue,card.es,()=>{helped=true});
     add(actions,'button','Voir la réponse').onclick = () => reveal('','miss');
   }
   document.body.append(modal);

@@ -1,3 +1,4 @@
+import { batchButtons } from './introduce.js';
 import { shuffle } from './flow.js';
 import { allows, flowModes } from './group-practice.js';
 import { wordHints } from './word-hints.js';
@@ -36,12 +37,14 @@ export function setupMemory(st,save,conjugate){
   function start(pack,mode='words'){
     openFree(pack.id,st,save,mode,pack);
   }
-  function discover(fresh){
-    start(memoryPack(st,shuffle(fresh).slice(0,10),'Découverte'));
+  function discover(fresh,size=10){
+    const batch=shuffle(fresh).slice(0,size);
+    start({...memoryPack(st,batch,'Nouveaux mots'),batchSize:batch.length,
+      selectedModes:['words','recall']},'mix');
   }
   play.onclick=()=>{
     const {items,fresh}=memorySnapshot(st);
-    if(items.length)start(memoryPack(st,items));
+    if(items.length)start({...memoryPack(st,items),studyPool:fresh});
     else discover(fresh);
   };
   function openWords(){
@@ -137,9 +140,11 @@ export function setupMemory(st,save,conjugate){
       total.textContent=rows.length+' mot'+(rows.length>1?'s':'');
       const items=rows.map(row=>row.card);
       practise.hidden=!items.length;
-      practise.onclick=()=>{dialog.close();start(memoryPack(st,items,'Mes mots'))};
+      const studyPool=scope.value==='owned' && !band.value && !pos.value && !theme.value && !search.value.trim()
+        ? fresh.map(row=>row.card) : [];
+      practise.onclick=()=>{dialog.close();start({...memoryPack(st,items,'Mes mots'),studyPool})};
       sprint.hidden=!sprintAvailability(items,st).available;
-      sprint.onclick=()=>{dialog.close();openSprint({title:'Mes mots',items},st,save)};
+      sprint.onclick=()=>{dialog.close();openSprint({title:'Mes mots',items,studyPool},st,save)};
       list.replaceChildren();
       if(!rows.length){
         if(!inventory.some(row=>row.owned) && scope.value==='owned' && !search.value && !pos.value && !theme.value && !band.value){
@@ -199,7 +204,7 @@ export function setupMemory(st,save,conjugate){
   function open(){
     pauseVoice();
     const {items,verbs,fresh,groups}=memorySnapshot(st);
-    const pack=memoryPack(st,items);
+    const pack={...memoryPack(st,items),studyPool:fresh};
     book(pack,st,save,null,null,(dialog,body)=>{
       dialog.classList.add('memory-sheet');
       dialog.addEventListener('close',refresh);
@@ -228,10 +233,13 @@ export function setupMemory(st,save,conjugate){
         for(const mode of ['words','recall','full','talk']){
           if(allows(pack,items,mode))button(modes,mode==='full'?'Phrases':flowModes[mode].label,()=>start(pack,mode));
         }
-        if(sprintAvailability(items,st).available)button(modes,'♫ Sprint',()=>openSprint({title:'Mémoire',items},st,save));
+        if(sprintAvailability(items,st).available)button(modes,'♫ Sprint',()=>openSprint({title:'Mémoire',items,studyPool:fresh},st,save));
         if(verbs.length)button(modes,'Conjuguer',()=>conjugate(verbs));
       }
-      if(fresh.length)button(modes,'+ '+Math.min(10,fresh.length)+' nouveaux mots',()=>discover(fresh)).className='memory-discover';
+      if(fresh.length)batchButtons(modes,fresh.length,n=>{
+        dialog.close();
+        discover(fresh,n);
+      }).classList.add('memory-discover');
     });
   }
   document.getElementById('memory-open').onclick=open;

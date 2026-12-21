@@ -1,10 +1,11 @@
+import { wordCue, showGap, progressiveHint } from './word-cue.js';
 import { placementPlan, placementFocus } from './placement-plan.js';
 import { allows } from './group-practice.js';
 import { needsArticle } from './review.js';
 import { targetLabel } from './target-kind.js';
 import { playAnswer } from './playback.js';
 import { renderCorrection } from './correction.js';
-import { quickWord, voiceInput } from './voice-input.js';
+import { quickWord, voiceChoices, voiceInput } from './voice-input.js';
 
 function add(parent,tag,text,cls=''){
   const node=document.createElement(tag);
@@ -47,19 +48,20 @@ export function mountPlacement({dialog,body},pack,st,save,progress,onPractice,sh
   function question(){
     const card=plan.current;
     if(!card)return recap();
-    const total=plan.size<plan.cards.length ? ' · Échantillon sur '+plan.cards.length : '';
-    heading(pack.title+' · '+(plan.completed+1)+' / '+plan.size+total,card.fr);
+    const cue=wordCue(card);
+    heading(pack.title+' · '+(plan.completed+1)+' / '+plan.size,cue.prompt);
+    showGap(body,cue);
     const form=add(body,'form','');
     assisted=shown===card;
-    const instruction=targetLabel(card)+' en espagnol'+(needsArticle(card)?' avec l’article':'');
-    add(form,'p',instruction+' · Sans chrono','article-note');
+    const instruction=cue.gap?'Mot ou phrase entière':targetLabel(card)+' en espagnol'+(needsArticle(card)?' avec l’article':'');
+    if(needsArticle(card))add(form,'p','Avec l’article','article-note');
     const field=add(form,'input','');
     field.lang='es';
     field.autocomplete='off';
     field.autocapitalize='off';
     field.spellcheck=false;
     field.setAttribute('autocorrect','off');
-    field.placeholder='Dis ou écris ta réponse';
+    field.placeholder=cue.gap?instruction:'Dis ou écris en espagnol';
     field.setAttribute('aria-label',instruction);
     const clue=add(form,'div',assisted?'Réponse déjà montrée en pratique.':'','recall-hint');
     clue.setAttribute('role','status');
@@ -70,26 +72,21 @@ export function mountPlacement({dialog,body},pack,st,save,progress,onPractice,sh
       if(field.value.trim())finish(field.value.trim());
     };
     stop=voiceInput(form,text=>finish(text,{spoken:true}),'es',true,
-      {quick:quickWord(card.es),targets:[card.es]});
+      {quick:cue.gap?undefined:quickWord(card.es),targets:cue.targets});
     const tools=add(form,'div','','recall-actions');
-    const hint=button(tools,'Indice',()=>{
-      assisted=true;
-      clue.textContent=card.es.replace(/\p{L}+/gu,w=>w.length===1?'•':w[0]+'•'.repeat(w.length-1));
-      const options=plan.choices();
-      if(!options.length){hint.disabled=true;return}
-      hint.textContent='Voir les choix';
-      hint.onclick=()=>{
-        stop();
-        form.replaceChildren();
-        add(form,'p','Reconnaissance · Avec aide','article-note');
-        const choices=add(form,'div','','quiz-choices');
-        for(const option of options){
-          button(choices,option,()=>finish(option,{choice:true}),'').lang='es';
-        }
-        button(form,'Je ne sais pas',()=>finish(''));
-        choices.firstChild.focus({preventScroll:true});
-      };
-    },'');
+    const hint=button(tools,'Indice',null,'');
+    const options=plan.choices();
+    progressiveHint(hint,clue,card.es,()=>{assisted=true},options.length?()=>{
+      stop();
+      form.replaceChildren();
+      const choices=add(form,'div','','quiz-choices');
+      for(const option of options){
+        button(choices,option,()=>finish(option,{choice:true}),'').lang='es';
+      }
+      stop=voiceChoices(form,choices.children,'es',true,card.es,cue);
+      button(form,'Je ne sais pas',()=>finish(''));
+      choices.firstChild.focus({preventScroll:true});
+    }:null);
     button(tools,'Je ne sais pas',()=>finish(''),'');
     const nav=add(body,'div','','placement-nav');
     button(nav,'Passer',()=>{plan.skip();question()});
@@ -113,12 +110,14 @@ export function mountPlacement({dialog,body},pack,st,save,progress,onPractice,sh
       feedback.setAttribute('role','status');
       add(feedback,'b',labels[result]);
       if(result==='miss' && text)renderCorrection(feedback,text,card.es);
-      else add(feedback,'strong',card.es,'target').lang='es';
-      if(card.example && card.translation){
+      else if(!cue.gap)add(feedback,'strong',card.es,'target').lang='es';
+      if(cue.full){
+        body.querySelector('.word-gap').textContent=cue.full;
+      }else if(card.example && card.translation){
         add(feedback,'p',card.example).lang='es';
         add(feedback,'p',card.translation);
       }
-      playAnswer(card.es);
+      playAnswer(cue.full || card.es);
       const go=button(body,plan.current?'Continuer':'Voir le bilan',question,'quiz-next');
       go.dataset.advance='off';
       go.focus({preventScroll:true});
@@ -137,9 +136,9 @@ export function mountPlacement({dialog,body},pack,st,save,progress,onPractice,sh
       const block=add(body,'details','','placement-list '+key);
       add(block,'summary',title+' · '+items.length);
       for(const card of items){
-        const row=add(block,'div',card.fr,'recap');
+        const row=add(block,'div',wordCue(card).prompt,'recap');
         if(results.has(card)){
-          add(row,'b',card.es).lang='es';
+          add(row,'b',wordCue(card).full || card.es).lang='es';
           if(key==='weak')add(row,'small',labels[results.get(card)]);
         }
       }

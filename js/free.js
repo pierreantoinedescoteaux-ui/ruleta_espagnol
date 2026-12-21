@@ -1,3 +1,4 @@
+import { wordCue, showGap, progressiveHint } from './word-cue.js';
 import { memoryGroups } from './memory.js';
 import { withLibrary } from './library.js';
 import { topics as catalogTopics } from './catalog.js';
@@ -9,7 +10,7 @@ import { eyeButton, studyEntry } from './known.js';
 import { relatedCard } from './rule-links.js';
 import { createFlow, activeFilters } from './flow.js';
 import { sentenceTarget } from './free-engine.js';
-import { progression } from './levels.js';
+import { progression, levelNames } from './levels.js';
 import { flowControls } from './flow-controls.js';
 import { createExchange } from './exchange.js';
 import { mountExchange } from './exchange-ui.js';
@@ -122,9 +123,8 @@ export function book(pack,st,save,progress,practice,tools){
     practice.close();
     pack.openParent();
   },'quiz-back book-parent');
-  const groupNames=['Libre','1 · Découverte','2 · Pratique','3 · Maîtrise'];
   const groups=pack.reviewOnly ? memoryGroups(st,all) : [1,2,3,0].map(level=>({
-    title:groupNames[level], cards:all.filter(c=>progress.rankOf(c)===level)
+    title:levelNames[level], cards:all.filter(c=>progress.rankOf(c)===level)
   }));
   // Read supporting cards directly from compatible slots, including new
   // packs. They have their own review keys and never inflate the level goal.
@@ -180,7 +180,7 @@ export function bookEntry(body,item,st,save,{title,tense='pres',weak=false,draw}
     entry.dataset.weak='';
     add(copy,'small','À revoir','book-weak');
   }
-  add(copy,'span',item.fr);
+  add(copy,'span',wordCue(item).prompt);
   add(entry,'small',targetLabel(item)+' · '+((Array.isArray(item.tags) ? item.tags.slice(1).join(' · ') : item.tags) || title));
   add(entry,'strong',item.example).lang='es';
   add(entry,'p',item.translation);
@@ -422,13 +422,18 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
     const {type,card,row}=task;
     const whole=type==='full',production=whole || type==='recall' || (type==='gap' && row.options.length===1);
     const context=row?.aim || targetLabel(card);
-    const eyebrow=mode==='mix'?flowModes[type].label+' · '+context:context;
+    const eyebrow=row?.aim || (mode==='mix'?flowModes[type].label:context);
     const title=add(panel,'div',eyebrow,'quiz-label');
     title.tabIndex=-1;
     title.focus({preventScroll:true});
     if(task.fallback)add(panel,'small',task.fallback);
-    const prompt=add(panel,'h2',row?.fr || card.fr);
+    const cue=wordCue(card);
+    const prompt=add(panel,'h2',row?.fr || cue.prompt);
     let line;
+    if(!row && cue.gap){
+      showGap(panel,cue);
+      line=panel.querySelector('.word-gap');
+    }
     if(row){
       line=add(panel,'p',row.before+'___'+row.after,'free-line');
       line.lang='es';
@@ -467,7 +472,7 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
         field.autocomplete='off';
         field.autocapitalize='off';
         field.setAttribute('autocorrect','off');
-        field.placeholder=whole?'Ta phrase en espagnol':'Ta réponse en espagnol';
+        field.placeholder=whole?'Ta phrase en espagnol':!row && cue.gap?'Mot ou phrase entière':'Ta réponse en espagnol';
         field.setAttribute('aria-label',field.placeholder);
         const check=(text,spoken=false,immediate=false)=>{
           if(!text.trim())return false;
@@ -481,24 +486,21 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
         const submit=add(form,'button','Vérifier','quiz-next');
         submit.type='submit';
         const actions=add(form,'div','','flow-help');
-        button(actions,'Indice',()=>{
-          assisted=true;
-          const example=row?.es || card.es;
-          const clue=example.replace(/\p{L}+/gu,w=>w.length===1?'•':w[0]+'•'.repeat(w.length-1));
-          const hint=add(form,'div',clue,'recall-hint');
-          field.before(hint);
-          actions.firstChild.disabled=true;
-        },'quiz-back');
+        const hint=add(form,'div','','recall-hint');
+        hint.setAttribute('role','status');
+        field.before(hint);
+        const more=button(actions,'Indice',null,'quiz-back');
+        progressiveHint(more,hint,row?.es || card.es,()=>{assisted=true});
         button(actions,'Je ne sais pas',()=>finish(assessTurn(task,'')),'quiz-back');
         bind=auto=>{dispose=voiceInput(mic,(text,candidates,immediate)=>check(text,true,immediate),
-          'es',auto,{quick:type==='recall' ? quickWord(card.es) : undefined,targets:[whole ? row.es : row?.answer || card.es]})};
+          'es',auto,{quick:type==='recall' && !cue.gap ? quickWord(card.es) : undefined,targets:row?[whole ? row.es : row.answer]:cue.targets})};
       } else {
         const options=row?.options || task.options;
         const list=add(work,'div','','quiz-choices');
         const choices=options.map(option=>button(list,option,event=>
           finish(assessTurn(task,option),!!event.currentTarget.dataset.spoken)));
         choices.forEach(c=>c.lang='es');
-        if(!row)bind=auto=>{dispose=voiceChoices(work,choices,'es',auto,card.es)};
+        if(!row)bind=auto=>{dispose=voiceChoices(work,choices,'es',auto,card.es,cue)};
         else bind=auto=>{dispose=voiceInput(work,(text,candidates)=>{
           const answers=options.map(option=>{
             const variant={...row,alternatives:[],es:row.before+option+row.after};
@@ -523,7 +525,8 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
       prompt.className='answered';
       const {right,text,expected}=result;
       const compare=whole && result.uncertain;
-      const model=whole?expected:row?.es || card.es;
+      const model=whole?expected:row?.es || cue.full || card.es;
+      if(!row && cue.full)line.textContent=cue.full;
       if(production && text && !right && !compare){
         renderCorrection(panel,text,expected);
         if(result.supportError){

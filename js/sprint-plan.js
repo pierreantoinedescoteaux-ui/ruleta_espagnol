@@ -59,7 +59,7 @@ export function makeSprint(items, length = 30) {
   let completed = 0, score = 0, recovered = 0, queue = [], last, repairs, fixed = 0, current;
   return {
     summary: () => ({score, recovered, length, unique:seen.size, missed:[...missed]}),
-    study: (st, items) => studyCards(st, items, pool),
+    study: (st, items, count) => studyCards(st, items, pool, count),
     unlock(st, candidates) {
       const ready = candidates.filter(item => sprintReady(st, item));
       const added = sprintPool([...pool, ...ready]).slice(pool.length);

@@ -2,7 +2,7 @@ import { sprintAvailability } from './sprint-plan.js';
 import { allows, flowModes } from './group-practice.js';
 import { miniature } from './topic-art.js';
 import { flowChoices, activeFilters } from './flow.js';
-import { fastMin, paces } from './levels.js';
+import { fastMin, paces, levelNames } from './levels.js';
 import { TENSES } from './verbs.js';
 import { localSettings } from './quick-settings.js';
 import { pauseVoice } from './voice-input.js';
@@ -38,7 +38,6 @@ function action(parent, cls, label, run, icon) {
   return button;
 }
 
-const levelNames = ['Libre','1 · Découverte','2 · Pratique','3 · Maîtrise'];
 const criteria = {words:'Mots', phrases:'Phrases', talk:'Dialogue', sprint:'Sprint'};
 const target = stage => Math.ceil(stage.total * (stage.level === 1 ? .8 : .85));
 
@@ -100,7 +99,7 @@ function renderStage(panel,info,vocabularyOnly) {
     : 'Réussis sans aide sur 3 jours différents ou relève le défi des quatre modes.';
   if (!info.level && info.recommended) add(panel,'p','', 'En libre, seuls les mots du prochain niveau comptent pour le valider.');
   if (info.review && !earned) add(panel,'p','level-review','Le point rose signale des mots à revoir.');
-  add(panel,'strong','',levelNames[level]);
+  if(!info.level)add(panel,'strong','',levelNames[level]);
   add(panel,'p','level-tip',message);
   const counts = add(panel,'dl','level-counts');
   function metric(label,value) {

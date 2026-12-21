@@ -1,3 +1,4 @@
+import { wordCue, showGap } from './word-cue.js';
 import { targetLabel, choicePool } from './target-kind.js';
 import { playAnswer } from './playback.js';
 import { openRecall } from './recall.js';
@@ -117,7 +118,9 @@ export function openQuiz(group,st,save,onAttempt) {
     if (!question) return finish();
     const { item, options, number } = question;
     const label = number <= 5 ? 'Question ' + number + ' / 5' : 'Deuxième essai ' + (number - 5) + ' / ' + (5 - quiz.summary().score);
-    heading(label + ' · ' + targetLabel(item) + ' en ' + names[group.to || 'es'], item.fr);
+    const cue=wordCue(item);
+    heading(label + ' · ' + targetLabel(item) + ' en ' + names[group.to || 'es'], cue.prompt);
+    showGap(body,cue);
     body.querySelector('h2').lang = group.from || 'fr';
     const assisted=st && number<=5 && introduce(body,item,st,save);
     if(!assisted && group.from==='es') playAnswer(item.fr);
@@ -145,10 +148,11 @@ export function openQuiz(group,st,save,onAttempt) {
         }
         feedback.className = 'quiz-panel';
         const verdict = add(feedback, 'div', right ? 'Bravo ! ' : 'La bonne réponse est ');
-        playAnswer(item.source?.es || item.es);
+        playAnswer(cue.full || item.source?.es || item.es);
         if (!right) add(verdict, 'b', item.es).lang = group.to || 'es';
         if (item.tip) add(feedback, 'p', item.tip);
-        if (!right || item.example && item.example !== item.es) example(feedback, item);
+        if(cue.full)body.querySelector('.word-gap').textContent=cue.full;
+        else if (!right || item.example && item.example !== item.es) example(feedback, item);
         feedback.append(starButton(item.source || item));
 
         const next = add(body, 'button', quiz.done() ? 'Voir mon score' : 'Continuer', 'quiz-next');
@@ -158,7 +162,7 @@ export function openQuiz(group,st,save,onAttempt) {
         next.scrollIntoView({ block: 'nearest' });
       };
     }
-    clearVoice = voiceChoices(body, list.children, group.to || 'es', true, item.es);
+    clearVoice = voiceChoices(body, list.children, group.to || 'es', true, item.es, cue);
   }
   document.body.append(modal);
   modal.showModal();

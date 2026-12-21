@@ -1,12 +1,16 @@
 # Ruleta roadmap
 
-**Current test build • Puentes 1.31.0 • `feature/puentes`**
+**Current test build • Cadencia 1.32.0 • `feature/cadencia`**
 [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
+| Ready to test | **Tester mes acquis** and [word practice](MEMORY.md) show whole sentences for 22 context-dependent targets. | Try *te* or *Te encuentro en la entrada.* Ask for more letters on a longer word. |
+| Ready to test | **Mémoire** and **Sprint** offer +5 and +10. Category headings stay short. | Check the progress arcs, recognition → recall and the size of a filtered pool. |
+| Next | Distinguish unfamiliar vocabulary from a rule error, including mistakes outside a gap. | [Follow-through checks](BACKLOG.md#current-priorities) cover scoring, lookup, hints, pace and wording. |
+| Then | Check thin categories and expand reviewed rule families. | Audit contextual coverage before adding ambiguous examples. Reuse the same prompt logic in new modes. |
 | Ready to test | [Règles](RULE-LESSONS.md) → Astuces or Choisir en contexte. Five lessons in the book. | Tap words, finish the same exercise, then try the suggested vocabulary. |
 | Ready to test | [Mémoire](MEMORY.md) → Mots + rappel or ＋ in practice. | Weak words start with choices. The gauge controls new words when available. |
 | Ready to test | [Tester mes acquis and vocabulary pace](PACE-AND-RULES.md) | Check known colors, practise what remains, adjust intake in time and duration. |
@@ -16,7 +20,7 @@
 | Ready to test | **Dialogue** adapts the next question across compatible roles. | Compare hot and cold orders, gym sets and running breaks. New roles still need [reviewed pairings](GENERATOR-AUDIT.md). |
 | Ready to test | **Tri express** in Mes mots marks familiar words or introduces new ones in a few taps. The dictionary uses the same eye. | Filter type, theme, collection and progress. Skip or undo, then launch recall. |
 | Ready to test | [Pasarla bien](VERB-DATA.md) links a familiar exchange to the actual verb form. | Search *pasaste*, switch from the question to the reply and try the preterite. |
-| Phone check | Enabled background music stays at half volume while the app listens and attempts to recover from interruptions. | Verify on Android. Spoken models and local recording still take priority. |
+| Phone check | Sprint retains its beat at checkpoints and under read-aloud and speech recognition. | Test Android keyboard dictation, Bluetooth and background recovery. The phone can override browser audio. |
 | Ready to test | [Mémoire and Mes mots](MEMORY.md) · one-tap mixed review and personal inventory with progress colors. | Filter by state, practice a selection or launch musical Sprint. Grey imports need exposure. Only unaided recall unlocks timed play. |
 | Ready to test | **Personal words** enter Libre Mix, Mots and De mémoire. Add a matching example pair for sentence practice. | Save an expression and search *expressions*. Confirm the new entry leaves graded levels intact. |
 | Ready to test | **Verbs** · 104 A–Z entries, 103 supported in open practice including 88 with authored examples, [offline conjugations](VERB-DATA.md) for eligible imports. | Import *hervir*, inspect *hiervo*, then choose Mon carnet in settings. |

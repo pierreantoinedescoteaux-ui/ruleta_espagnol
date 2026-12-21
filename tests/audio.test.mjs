@@ -132,7 +132,7 @@ test('sprint layers use real samples, without starting multiple clocks', async t
   assert.equal(timers.size, 0);
 });
 
-test('Sprint keeps a quiet instrumental pulse while listening and mutes completely for speech', async t=>{
+test('Sprint keeps a quiet instrumental pulse while listening and reading aloud', async t=>{
   const {audio,hits,buses,speech,timers,run}=await fixture(t);
   audio.configureAudio({musicVolume:50});
   audio.startSprintMusic(4);
@@ -158,9 +158,10 @@ test('Sprint keeps a quiet instrumental pulse while listening and mutes complete
   assert.equal(track.gain.value,full);
   audio.speak('Tu turno');
   hits.length=0;
-  run();
-  assert.equal(track.gain.value,0);
-  assert.deepEqual(hits,[]);
+  for(let i=0;i<10;i++)run(.1);
+  assert.equal(track.gain.value,full*.36);
+  assert.ok(hits.length>0);
+  assert.equal(timers.size,1);
   speech.cancel();
   run();
   assert.equal(track.gain.value,full);
@@ -344,4 +345,25 @@ test('cold reward cannot start after mic opens, speech starts, mute or manual di
   audio.speak('Un café');
   assert.equal(await audio.sfx.praise('great'),false);
   assert.deepEqual(hits,[]);
+});
+
+test('pause resumes the next beat, while closing makes a new Sprint start on the downbeat',async t=>{
+  const {audio,hits,timers,run}=await fixture(t);
+  audio.unlock();
+  await new Promise(resolve=>setImmediate(resolve));
+  audio.startSprintMusic(0);
+  assert.ok(hits.includes('clave.wav'));
+  audio.pauseSprintMusic();
+  hits.length=0;
+  assert.equal(timers.size,0);
+  audio.startSprintMusic(0);
+  assert.ok(!hits.includes('clave.wav'));
+  audio.setMicActive(true,{recording:true});
+  run();
+  assert.equal(hits.length,0);
+  audio.setMicActive(false);
+  audio.stopSprintMusic();
+  audio.startSprintMusic(0);
+  assert.ok(hits.includes('clave.wav'));
+  audio.stopSprintMusic();
 });

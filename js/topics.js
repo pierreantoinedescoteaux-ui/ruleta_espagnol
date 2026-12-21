@@ -1,3 +1,4 @@
+import { wordCue } from './word-cue.js';
 import { withLibrary } from './library.js';
 import { wordHints } from './word-hints.js';
 import { practicePack, relatedLists, allows, scenes } from './group-practice.js';
@@ -10,7 +11,7 @@ import { topics, places } from './catalog.js';
 import { packs } from './free-data.js';
 import { wordGroups } from './word-building.js';
 import { collections, sections, metadata, facets } from './taxonomy.js';
-import { progression } from './levels.js';
+import { progression, levelNames } from './levels.js';
 import { topicRing } from './flow-controls.js';
 import { openFree, openPlacement } from './free.js';
 import { openQuiz } from './quiz.js';
@@ -153,7 +154,7 @@ export function openTopic(group,st,save) {
   mountRelated(body,group,next=>{modal.close();openTopic(next,st,save)});
   const levels=add(body,'select','','flow-level');
   levels.setAttribute('aria-label','Niveau de pratique');
-  for(const [i,title] of ['Libre','1 · Découverte','2 · Pratique','3 · Maîtrise'].entries()) {
+  for(const [i,title] of levelNames.entries()) {
     levels.add(new Option(title,String(i)));
   }
   levels.onchange=()=>{
@@ -184,7 +185,7 @@ export function openTopic(group,st,save) {
     const stage=info.stages[(level || info.recommended || 3)-1];
     const summary=add(panel,'details','','topic-progress');
     summary.hidden=filtered;
-    add(summary,'summary',stage.mastered+' / '+stage.total+' sans aide · Progrès');
+    add(summary,'summary',stage.mastered+' / '+stage.total+' sans aide');
     if (!level) add(summary,'p','En libre, les mots du prochain niveau comptent pour le valider.');
     const goal=Math.ceil(stage.total*(stage.level===1 ? .8 : .85));
     add(summary,'p',stage.earned?'Niveau validé !':'Essaie les '+stage.total+' fiches et retrouve au moins '+goal+' réponses sans indice.');
@@ -265,7 +266,7 @@ export function openTopic(group,st,save) {
       label.lang='es';
       const gender=wordHints(item,{compact:true});
       if(gender)label.append(gender);
-      add(copy,'span',item.fr);
+      add(copy,'span',wordCue(item).prompt);
       if(progress.weak(item))add(copy,'small','À revoir');
       title.append(eyeButton(st,save,item,wordGroups.includes(group)));
       if(item.example) add(row,'p',item.example).lang='es';

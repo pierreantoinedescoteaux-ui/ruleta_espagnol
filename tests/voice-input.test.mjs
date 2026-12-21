@@ -264,3 +264,13 @@ test('only the Spanish microphone maps number transcripts to displayed choices',
   }
   assert.deepEqual(selected,['dos']);
 });
+
+test('contextual choices accept the complete sentence aloud', t=>{
+  const {host,sessions}=fixture(t,false);
+  const selected=[];
+  const options=['te','me'].map(textContent=>({textContent,isConnected:true,click(){selected.push(textContent)}}));
+  voiceChoices(host,options,'es',true,'te',{answer:'te',full:'Te encuentro en la entrada.'});
+  host.child.children[0].onclick();
+  sessions[0].say('te encuentro en la entrada');
+  assert.deepEqual(selected,['te']);
+});

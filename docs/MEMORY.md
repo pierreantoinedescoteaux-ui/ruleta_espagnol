@@ -1,4 +1,4 @@
-# Mémoire et Mes mots · 1.31
+# Mémoire et Mes mots · 1.32
 
 ## Mes erreurs
 
@@ -12,7 +12,7 @@ Loading and importing older saves uses exact matches in the study catalog. Merge
 
 **Scope.** Include words and short expressions the learner has opened, practised or marked familiar, including private entries. A graded verb makes its infinitive eligible without awarding recall of the meaning. Saving a favorite alone puts it in Mes mots, Favorites and scheduled review. Whole scripted replies, venue-only form cues and sentence targets stay in their appropriate review views. A card needs a usable example to enter Phrases. Only a supported verb in the selected history can enter Conjuguer. That session respects enabled tenses, gives priority to due forms and keeps the familiar verb selection on replay.
 
-**Discovery.** With no history, play introduces up to ten new words. Afterward the default stays within encountered meanings. The book offers another ten on request. A tiny group can borrow distractors from other themes. Only actual targets can earn progress. A new personal word can be introduced in its own category or by opening the card first.
+**Discovery.** With no history, play introduces up to ten new words. Afterward the default stays within encountered meanings. The chart beside Mémoire offers five or ten fresh words, capped by availability. The batch size is local to that session. Sprint offers the same sizes every five prompts and at the score. The learner studies without a timer and only unaided recalls join the timed pool. Filtered sets stay scoped. A tiny group can borrow distractors from other themes. Only actual targets can earn progress. A new personal word can be introduced in its own category or by opening the card first.
 
 | Band | What it means |
 |---|---|
@@ -22,6 +22,10 @@ Loading and importing older saves uses exact matches in the study catalog. Merge
 | Ancrés · green | Reached the second or higher spaced interval, with no current miss or due reminder. |
 
 The colors describe today's review state. Repeating a multiple-choice question cannot certify long-term memory. A correct, unassisted recall when due advances the existing 1, 3, 7, 14 and 30 day schedule. An early recall may qualify for Sprint. Selecting a band takes a snapshot for practice. Reopen the book for fresh counts.
+
+## Words in context
+
+For 22 reviewed targets, word-cue.js pairs the full French sentence with a Spanish gap and accepts either the target or the complete example. The stored meaning and its score stay the same. Choices accept the full spoken model too. For example, *Je te retrouve à l’entrée* prompts *___ encuentro en la entrada*. Longer words support a second hint with partial spelling. Neither hints nor repeated recognition can establish independent recall.
 
 ## Personal inventory
 

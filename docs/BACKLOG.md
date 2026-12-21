@@ -4,6 +4,13 @@
 
 ## Current priorities
 
+Carry forward after Cadencia, in dependency order. Continue software work independently of phone checks.
+
+- [ ] **Attribute mistakes.** Compare a correct rule with a wrong supporting word, a wrong rule with known words and a spelling slip. Start with a full sentence that gets the gap right but another word wrong. Record the right difficulty in Mes erreurs. A lookup keeps the same challenge open and carries no penalty. Check French explanations of tense, gerund and idiomatic meaning.
+- [ ] **Extend contextual lookup.** Sample actual generated turns, rule explanations, corrections and answer choices. Preserve taps for choosing answers. Audit beyond the fixed token sample and flag unsupported senses, short forms without bilingual examples, and valid alternative replies for review. Verify which extra prepositions are safe by sense.
+- [ ] **Tune review and pace.** Check whether a learner who knows a shortcut but misses vocabulary gets enough recall of the base words. Verify visibility of the gauge wherever intake changes. Watch for unnecessary headings, duplicate feedback and one-letter dead ends in other modes at 360 px. Keep Sprint separate.
+- [ ] **Phone validation.** On Android try recognition, keyboard dictation, automatic model, Continue, a ten-word break and returning from another app. Distinguish system audio focus from a restarted Sprint. Check optional human cheers with the spoken voice off by default.
+
 - **Practice recommendations.** Puentes offers nouns or adjectives after shortcut transfer. Next evaluate whether repeated misses come from an unfamiliar word, spelling or an unsupported answer. Extend only reviewed contrasts. Keep automatic pronunciation diagnoses out of ordinary speech recognition.
 - **Translation quality.** Expand the sampled coverage check to more regional phrases and imported forms. Test meaning in context separately. Live answer buttons still select a response. Explore a separate definition gesture if needed.
 

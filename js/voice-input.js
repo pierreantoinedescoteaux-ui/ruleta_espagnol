@@ -43,11 +43,15 @@ export function quickWord(expected) {
 
 // Sprint accepts any clear choice immediately. In vocabulary rounds only
 // the expected answer can shorten the feedback timer.
-export function voiceChoices(container, buttons, lang = 'es', auto = true, expected = false) {
+export function voiceChoices(container, buttons, lang = 'es', auto = true, expected = false, cue) {
   const options = [...buttons];
-  const match = (text,candidates) => choiceIndex(text, options.map(b => b.dataset?.answer ?? b.textContent), candidates);
+  const labels=options.map(b=>b.dataset?.answer ?? b.textContent);
+  // A sentence is an alias for one visible option. Hearing the first
+  // pronoun must not cut off the rest of the learner's sentence.
+  const targets=labels.map(label=>cue?.full && label===cue.answer ? label+' / '+cue.full : label);
+  const match=(text,candidates)=>choiceIndex(text,targets,candidates);
   const sprint=expected===true;
-  const complete=sprint ? ()=>true : quickWord(expected);
+  const complete=cue?.full ? null : sprint ? ()=>true : quickWord(expected);
   const quick=complete && (candidates=>complete(candidates) && match(candidates[0],candidates)>=0);
   return voiceInput(container, (text, candidates, immediate) => {
     const index = match(text,candidates);
@@ -56,7 +60,7 @@ export function voiceChoices(container, buttons, lang = 'es', auto = true, expec
     if(immediate && target.dataset && (!sprint || quickWord(target.textContent)?.(candidates)))
       target.dataset.spoken='true';
     target.click();
-  }, lang, auto, {quick,targets:options.map(b=>b.dataset?.answer ?? b.textContent)});
+  }, lang, auto, {quick,targets});
 }
 
 // Only one optional, single-utterance session can own a question. A returned

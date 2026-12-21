@@ -1,9 +1,8 @@
 // The catalog owns cards. Search lists are views over the same bilingual
 // senses, with their own syllabus and no separate generator or saved copies.
 import { topics } from './catalog.js';
-import { resolveVerb } from './verb-roster.js';
-import { conjugate } from './conjugate.js';
-import { facets,metadata } from './taxonomy.js';
+import { facets } from './taxonomy.js';
+import { slot, normalized } from './word-cue.js';
 import { keyFor } from './stars.js';
 import { socialRoles, socialLines } from './social.js';
 import { examples, variations } from './free-engine.js';
@@ -27,39 +26,6 @@ export function relatedLists(group){
   const children=facets.filter(f=>f.field==='category' && parents.get(f)?.group===root &&
     f.items.length<root.items.length && f.title!==root.title);
   return parent || children.length ? [root,...children] : [];
-}
-
-const normalized=text=>text.toLowerCase().normalize('NFC');
-const keys=text=>[...text.matchAll(/[\p{L}\p{M}\p{N}]+/gu)];
-const withoutArticle=text=>text.replace(/^(el|la|las|los|un|una) /u,'');
-const plural=text=>text.endsWith('ón')?text.slice(0,-2)+'ones':text==='cóndor'?'cóndores':
-  text+(/[aeiou]$/u.test(text)?'s':'es');
-function slot(card,index){
-  const {es,example}=card;
-  if(!example || !card.translation)return;
-  const tokens=keys(example);
-  const pos=metadata(card).pos;
-  const verb=pos==='Verbe' && resolveVerb(es,card);
-  const forms=[es,withoutArticle(es)];
-  if(verb)forms.push(conjugate(verb,'pres')[card.examplePersons?.[index] ?? 0]);
-  // Prefer the reviewed inflections when available (e.g. marrón → marrones).
-  if(pos==='Adjectif' && card.agreement)forms.push(...card.agreement.map(([form])=>form));
-  else if(['Nom','Adjectif'].includes(pos))forms.push(plural(withoutArticle(es)));
-  for(const form of new Set(forms)){
-    const target=keys(normalized(form)).map(m=>m[0]);
-    if(!target.length || target.length>=tokens.length)continue;
-    const hits=[];
-    for(let i=0;i<=tokens.length-target.length;i++){
-      if(target.every((w,j)=>normalized(tokens[i+j][0])===w))hits.push(i);
-    }
-    if(!hits.length)continue;
-    // Distinguish the object pronoun in « ¿La maleta? La dejé… ».
-    if(hits.length>1 && !(['la','las','los'].includes(es) && hits.length===2 &&
-      example[tokens[hits[1]].index-2]==='?'))continue;
-    const first=hits.at(-1),last=tokens[first+target.length-1];
-    const start=tokens[first].index,end=last.index+last[0].length;
-    return {before:example.slice(0,start),answer:example.slice(start,end),after:example.slice(end),pos};
-  }
 }
 
 // Cloze only the observed form in its original translated example. Choices

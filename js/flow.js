@@ -541,6 +541,9 @@ export function createFlow(id, st, options={}, customPack=null) {
       // The first Mots prompt shows the meaning. A correct guided response
       // already has its own unaided retry in the next step of this chain.
       if (mode==='mix' && target==='help' && pending.some(t=>t.card===card)) return true;
+      // A taught word will reappear naturally in the selected rotation.
+      // Reserve the early retry queue for errors, not the entire new batch.
+      if(mode==='mix' && selected.includes('words') && type==='words' && target==='help')return true;
       // Do not escalate from a missed word directly to a harder task.
       if (mode==='mix') {
         pending=pending.filter(t=>t.card!==card);

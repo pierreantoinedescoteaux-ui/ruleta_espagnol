@@ -9,7 +9,9 @@ Agreed design for the [four-round delivery](NEXT-CYCLE.md). The audit is availab
 - **7–9 · Rules.** Show a short visual explanation first. Use the two [practice groups](RULE-LESSONS.md) by default and the book for a focused lesson. Connect it to compatible modes and lookup. Moderate proficiency in both a word and its pattern can introduce related words in any reviewed direction within the intake budget. No blanket unlock or automatic credit.
 - **10 · Distinctions.** Prefer three or four plausible alternatives. Use context and explain the distinction in French. Similar verbs, words with different connotations and grammar contrasts all use the same mechanism. See [examples](CONTRASTS.md).
 
-## Puentes controls
+## Cadencia controls
+
+Use the chart next to Mémoire or a Sprint checkpoint to add five or ten words, limited by the available pool. A batch sets the size of this study break. The gauge below controls the ongoing rate of new material.
 
 Use ＋ to combine compatible formats. The checkmark reopens the selection, and Mix complet restores the default schedule. Mots + rappel in Mémoire starts with both formats selected. Sprint stays separate. The gauge appears with fresh targets in Mix, Mots, De mémoire and combinations that include word practice. The gear allows 1–10. Dedicated modes respect the current level. Mix may preview later words. A smaller pool or due repairs can reduce intake. Reaching ten new targets leaves no reserved review slots. Pure review, dialogue, sentence-only formats and Sprint omit the gauge.
 
