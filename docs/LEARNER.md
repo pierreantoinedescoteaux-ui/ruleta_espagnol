@@ -80,6 +80,7 @@ These are current instructions from the learner. A newer explicit correction win
 
 - For complex features, propose a direction and batch meaningful questions with recommended answers in numbered chat text. Let the learner finish replying across messages. Follow the [shared planning habit](../AGENTS.md#before-a-complex-feature-or-sprint). Handle routine work directly.
 
+- Deliver substantial, related batches. Plan at meaningful boundaries, accept feedback during a batch, use targeted checks within it and share an integrated result. Avoid repeating uploads, full test suites and handoffs for each small edit. Follow [coordination](../AGENTS.md#coordination) in Codex and Claude Code.
 - One coordinator handles parallel work and reviews conflicts. Keep valuable existing work. Reuse scripts, well-licensed data, libraries and assets first. Save effort where the result is equivalent.
 - Scale the variety of content, exercises, places and scenes. Keep it useful for one learner with local progress. No need to build multi-user infrastructure.
 - Work autonomously through related changes and verification. Save rollback points. Ask only for meaningful product or creative decisions, required permission or a genuine blocker. Keep a test build stable while feedback comes in.
