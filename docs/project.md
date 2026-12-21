@@ -2,6 +2,10 @@
 
 **Rituales 1.29.0 • feature/rituales.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
 
+## After Rituales • four-round planning checkpoint
+
+Codex and Claude Code share the new batching policy. [Next cycle](NEXT-CYCLE.md) records the ten decisions, research, trial subjects and repeatable coverage checks. The two discovery trials exposed mismatched senses for senderismo and cita. Use the shared sense review before connecting generated responses. No learner-facing changes.
+
 ## After Rituales • design audit
 
 The learner prioritizes transferable rules before mass expansion, an in-round intake control and an option to demonstrate prior knowledge. [Design findings and candidate scan](PACE-AND-RULES.md) distinguish these from current Mix, Sprint and the four-mode fast track. No runtime or save changes.

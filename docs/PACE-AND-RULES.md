@@ -1,6 +1,13 @@
 # Learning speed, placement and rule practice
 
-Design discussion for the next build after Rituales 1.29.0. The audit is available to editors. The controls and exercises below are proposals awaiting learner feedback.
+Agreed design for the [four-round delivery](NEXT-CYCLE.md). The audit is available to editors. The learner-facing changes below are pending implementation.
+
+## Learner decisions
+
+- **1–3 · Tester mes acquis.** Start with untimed spoken or typed recall. Offer help and then recognition, with separate evidence. Cover every item in small groups. In larger ones sample across subgroups and extend uncertain areas. Retesting stays available. Surface known, fragile and untouched items. Fast-forward past demonstrated skills even on partial success, keep weak words active and allow advanced practice. Keep higher retention awards tied to later evidence. A failed attempt never erases earlier progress. No mandatory Dialogue for a words-only check.
+- **4–6 · Intake.** Offer one compact speed icon inside the round, with a speed-style picker and custom targets in settings. Start with 2, 4 or 7 new targets per ten prompts when supply allows. Review uses the balance. Apply at the next available prompt without losing the current answer. Remember the topic preference. When a stage runs out, draw from later stages of the same topic without silently awarding a level. Suggest both faster and slower pacing and wait for consent. A timer or a faster transition alone does not count.
+- **7–9 · Rules.** Show a short visual explanation first. Practice one rule before mixing it with earlier ones. Connect it to compatible modes and lookup. Moderate proficiency in both a word and its pattern can introduce related words in any reviewed direction within the intake budget. No blanket unlock or automatic credit.
+- **10 · Distinctions.** Prefer three or four plausible alternatives. Use context and explain the distinction in French. Similar verbs, words with different connotations and grammar contrasts all use the same mechanism. See [examples](CONTRASTS.md).
 
 ## What the learner found
 
@@ -25,12 +32,12 @@ Reuse [reviewed families](WORD-BUILDING.md) and identifiers. Propose explicit co
 
 ## Same planning round • two different shortcuts
 
-**Placement.** Current [stage rules](TOPIC-PRACTICE.md#progressive-practice-and-local-spanish) require coverage and mastery. Getting 95% in each of four modes can waive the three-day wait at higher stages. This cannot work in groups without all four modes. Offer a direct, untimed French-to-Spanish check with spoken or typed answers. Test all four colors in a small group. Sample across time and duration for the larger group. Save evidence only on tested items. Separate early access, word proficiency and earned stage awards. Confirm scope, evidence and badge policy with the learner.
+**Placement.** Current [stage rules](TOPIC-PRACTICE.md#progressive-practice-and-local-spanish) require coverage and mastery. Getting 95% in each of four modes can waive the three-day wait at higher stages. This cannot work in groups without all four modes. Offer a direct, untimed French-to-Spanish check with spoken or typed answers. Test all four colors in a small group. Sample across time and duration for the larger group. Save evidence only on tested items. Separate early access, word proficiency and earned stage awards. Preserve permanent awards and record only demonstrated evidence.
 
-**New word pace.** Propose a compact control in the round for the desired number of fresh targets per ten prompts. Show remaining supply if a group is small. Protect introductions and weak-word retrieval, keep changes local and offer a slowdown after repeated misses. Confirm how to handle exhausted stages. Never enlarge a selected category or mark an unseen item learned. Preserve existing speed choices, saved records and earned levels.
+**New word pace.** Propose a compact control in the round for the desired number of fresh targets per ten prompts. Show remaining supply if a group is small. Protect introductions and weak-word retrieval, keep changes local and offer a slowdown after repeated misses. Draw from the next stage when needed. Never enlarge a selected category or mark an unseen item learned. Preserve existing speed choices, saved records and earned levels.
 
 **Acceptance.** Check four colors, 22 time cards, a larger situation, a mixed review and a private addition. Verify interruption, skipped and unrecognized answers, retry, stage boundaries, short decks, existing learner history and an exhausted supply. New speed must change actual introductions. A partial test cannot certify untested words. Probe transfer on an unseen base, including a stem that stays unchanged and a tempting false analogy.
 
-## Later • contextual choice
+## Contextual choice
 
 Use the same rule references and feedback with a different answer task. A contrast set needs alternatives, a context that distinguishes them, accepted answers and a short reason. For example, *Gracias ___ venir* uses *por* to give the reason for thanks. *Este regalo es ___ ti* uses *para* for the recipient. A demonstrative question needs clear spatial cues. Link new items only to compatible, reviewed frames. Reject ambiguous prompts or accept every valid answer. No separate generator per contrast.

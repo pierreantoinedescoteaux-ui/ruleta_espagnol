@@ -6,7 +6,7 @@
 
 **Current trials.** C01 counts sets, C02 covers time, and C04 has a first set of people and neighborhood words. X03 introductions could reuse these cards. Keep the remaining proposals open for the learner.
 
-**Decisions so far.** Test the shared generator on Gym first, then Café. New content proposals below await review. ★ marks an extra suggestion. The starting points describe [Mosaico 1.18](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/tree/fd6bae69b60f28787aee20bcda992cdfab501901). A search filter can reuse words from several sets. It does not imply a full lesson.
+**Decisions so far.** Test the shared generator on Gym first, then Café. The learner authorized representative trials. Use S02 and X03 with an X08 branch in the [next cycle](NEXT-CYCLE.md). Remaining proposals await review. ★ marks an extra suggestion. The starting points describe [Mosaico 1.18](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/tree/fd6bae69b60f28787aee20bcda992cdfab501901). A search filter can reuse words from several sets. It does not imply a full lesson.
 
 ## First trials
 

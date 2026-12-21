@@ -6,7 +6,7 @@
 
 Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are topic references.
 
-- **Contextual choice.** Reuse [rule data](PACE-AND-RULES.md) for por/para, este/ese and future contrasts. Give a disambiguating cue and explain the choice. Add reviewed examples by metadata.
+- **Contextual choice.** Included in [round three](NEXT-CYCLE.md). Reuse [rule data](PACE-AND-RULES.md) for por/para, este/ese and future contrasts. Give a disambiguating cue and explain the choice. Add reviewed examples by metadata.
 - **Dictionary and clues.** Improve English coverage through reviewed bilingual senses. Check more ambiguous nouns against their sentence, including plurals. Audit promising suffixes and compounds in batches. Keep private notebook edits separate. Validate which unknown terms warrant another source.
 - **Small groups.** Collect repeat-use feedback on single-example cards. Prioritize additional reusable frames and dialogue roles for thin groups. Measure whether one-card sets need a second path to a fast award without Sprint.
 - **Practice depth.** Expand the shared planner to more social goals and speaker styles. Avoid scheduling a meeting in every exchange. Prioritize new patterns over new venues. Track single-prompt words in the first three packs and prioritize those for variation. Keep coverage and licensing reports. Test hint timing on a second visit and calibrate grammar support from repeated independent production.

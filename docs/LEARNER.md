@@ -11,7 +11,8 @@ These are current instructions from the learner. A newer explicit correction win
 
 ## Practising
 
-- Separate testing familiar material from choosing how many new words to introduce during practice. Favor controls in the round. See [open design choices](PACE-AND-RULES.md).
+- Prioritize learning transferable rules, then natural conversation. A place offers opportunities. Let a new interest become the topic, allow an early exit and reserve a return to the original task for a real open need. Expand branches with proficiency. See [approved pacing and placement](PACE-AND-RULES.md) and [dialogue design](DIALOGUE-DESIGN.md).
+- Separate testing familiar material from choosing how many new words to introduce during practice. Favor controls in the round. See [design decisions](PACE-AND-RULES.md).
 - For productive patterns, teach the rule and let the learner apply it to different words. Keep reusable links between related meanings and a separate contextual choice task for easily confused forms.
 
 - Judge the invitation, chosen action and next response together. Check older exercises that use separate engines. Let learners hear a matching reward between the spoken model and next mic opening.

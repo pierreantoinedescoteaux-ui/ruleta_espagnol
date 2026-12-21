@@ -77,6 +77,8 @@ Check [recording provenance and approvals](VOICE-SOURCES.md) before shipping. Ma
 
 ## 5. Close the loop
 
+Run `node scripts/content-gaps.mjs` and compare changed IDs with the previous inventory. Follow [recurring review](NEXT-CYCLE.md#recurring-editorial-review) for missing inputs. Optional fields can wait while supported exercises remain usable.
+
 Run the [content review](RELATED.md) one group at a time, then `python3 scripts/checkpoint.py --check`. Include mobile flows for learner-facing changes. Note one useful link, one misleading match, the next adjustment and the change in offline size in the handoff. Record any new reusable rule here. Leave the public build unchanged during testing.
 
 ### First trials
