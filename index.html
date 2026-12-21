@@ -42,6 +42,7 @@
 <link rel="stylesheet" href="css/lookup.css">
 <link rel="stylesheet" href="css/word-hints.css">
 <link rel="stylesheet" href="css/pronunciation.css">
+<link rel="stylesheet" href="css/memory.css">
 </head>
 <body>
 
@@ -80,6 +81,16 @@
   </div>
   <div class="ticket">
     <div class="today"><span id="score"><i>★</i> <b id="st-xp"></b> XP</span><span id="rank-line"></span><span><b id="st-streak"></b> j de suite</span><span>Record · <b id="st-best"></b></span></div>
+    <div id="memory" role="group" aria-label="Mémoire">
+      <button id="memory-play" aria-haspopup="dialog">
+        <span class="memory-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.6Q6 2 8.3 3.2L21 10.6Q23 12 21 13.4L8.3 20.8Q6 22 6 19.4Z"/></svg></span>
+        <span class="memory-copy"><span><b>Mémoire</b><small id="memory-size"></small></span>
+          <span id="memory-bar"></span></span>
+      </button>
+      <button id="memory-open" aria-label="Bilan et modes de mémoire" aria-haspopup="dialog">
+        <svg aria-hidden="true" width="26" height="26"><use href="assets/symbols.svg#book-open"/></svg>
+      </button>
+    </div>
     <div id="free-topics" role="group" aria-label="Pratique libre"></div>
     <div class="boarding">
       <button id="route-open">
@@ -284,7 +295,7 @@
       <label class="chip file">Importer<input id="imp" type="file" accept=".json,application/json"></label>
     </div>
     <p id="save-msg" role="status" class="sub"></p>
-    <p class="release">Ruleta · Rotación · 1.24.0</p>
+    <p class="release">Ruleta · Memoria · 1.25.0</p>
   </div>
 </section>
 

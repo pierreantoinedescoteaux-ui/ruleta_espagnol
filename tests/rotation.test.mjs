@@ -6,11 +6,11 @@ import {withLibrary,libraryResults} from '../js/library.js';
 import {createCard} from '../js/notebook.js';
 import {progression} from '../js/levels.js';
 import {load,importData,exportData} from '../js/store.js';
-import {VERBS} from '../js/verbs.js';
+
 import {createFlow} from '../js/flow.js';
 import {practicePack} from '../js/group-practice.js';
 import {suggestions} from '../js/search-index.js';
-import {roster,resolveVerb} from '../js/verb-roster.js';
+import {roster,resolveVerb,catalogVerbs} from '../js/verb-roster.js';
 import {tableExample} from '../js/verb-sheet.js';
 import {makeSession,grade,weakItems,dueCount} from '../js/store.js';
 
@@ -18,7 +18,7 @@ test('saved simple verbs share one table, roulette pool, review and backup',()=>
   const st=load();
   const card=createCard({es:'Hervir',fr:'bouillir',pos:'Verbe'},null,[]);
   st.notebook.cards=[card];
-  assert.equal(roster(st).active.length,VERBS.length+1);
+  assert.equal(roster(st).active.length,catalogVerbs.length+1);
   assert.equal(makeSession(st).next().v.inf,'hervir');
   assert.match(tableExample('hervir','pres',0,card).fr,/bouillir/);
   assert.equal(tableExample('hervir','pret',2,card).es,'él hirvió');

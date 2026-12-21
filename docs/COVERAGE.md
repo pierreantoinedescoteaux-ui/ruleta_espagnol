@@ -11,7 +11,7 @@ The 170 prompts are an editorial checklist for everyday conversations, commuting
 
 ## First pass
 
-Snapshot with 520 catalog senses on the Rotación branch. Rerun for updated figures.
+Snapshot with 520 catalog senses on the Memoria branch. Rerun for updated figures.
 
 | Class | Checks | No standalone target | Of those, dictionary leads |
 |---|---:|---:|---:|
@@ -19,12 +19,24 @@ Snapshot with 520 catalog senses on the Rotación branch. Rerun for updated figu
 | Nouns | 66 | 26 | 24 |
 | Adjectives | 34 | 14 | 13 |
 
-67 of those 70 verbs could open a present tense table. 59 were in the built-in roulette pool. Check dictionary availability, a dedicated teaching card, supported forms and built-in roulette participation separately. An imported word can have a table while remaining outside the built-in pool. A dictionary lead only indicates a matching spelling and class. Check the intended French meaning and Colombian usage before creating a lesson.
+67 of those 70 verbs could open a present tense table. 61 were in the built-in roulette pool. Check dictionary availability, a dedicated teaching card, supported forms and built-in roulette participation separately. An imported word can have a table while remaining outside the built-in pool. A dictionary lead only indicates a matching spelling and class. Check the intended French meaning and Colombian usage before creating a lesson.
 
 1. Start with preferences and plans. Teach *gustar* through *me gusta* and *me gustan*, and *quedar* through arranging a meeting. A conjugation table alone does not teach these constructions.
 2. Reuse the new *amigo*, *familia* and *ciudad* cards across introductions and directions. Reuse *casa* and *barrio* for plans. Follow the [topic workflow](TOPIC-WORKFLOW.md).
 3. Check gender and number variants before adding adjective cards. Contrast *bueno* with *buen* in context. Reuse one meaning where agreement changes the form.
 4. Recheck missing dictionary entries by hand. Avoid silently treating a reflexive such as *llamarse* as *llamar*.
+
+## The 49 checks
+
+These are missing exact headword and part-of-speech combinations on a selected checklist. Some are already inside expressions, occur in examples, or have a different inflected form. Check the actual meaning before creating a new card.
+
+| Class | Missing standalone targets |
+|---|---|
+| Verbs · 9 | llamarse, gustar, costar, quedar, despertar, levantarse, sentarse, doler, probar |
+| Nouns · 26 | hombre, mujer, idioma, estación, baño, llave, mesa, silla, cama, puerta, teléfono, dinero, precio, café, comida, desayuno, cena, minuto, mañana, tarde, noche, tiempo, sol, lluvia, cuerpo, cabeza |
+| Adjectives · 14 | malo, viejo, feo, difícil, rápido, lento, frío, caliente, triste, vacío, alto, bajo, igual, rico |
+
+The import dictionary has 45 spelling and class matches. *Llamarse*, *desayuno*, *tarde* and *malo* require another check. A match does not guarantee a correct contextual translation.
 
 ## Optional reading evidence
 

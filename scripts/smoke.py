@@ -1234,6 +1234,56 @@ def sonidos(page, url):
     assert page.input_value('#global-query')=='prononciation'
 
 
+def memoria(page,url):
+    page.goto(url+'#accueil')
+    page.click('#memory-play')
+    page.wait_for_selector('.free-round .new-cue')
+    page.click('.free-round header [aria-label=Fermer]')
+    # Simulate yesterday's mixed progress, including one error and a verb
+    # encountered only through conjugation. Exercise the real saved profile.
+    page.evaluate("""async()=>{
+        const {load,save,grade}=await import('./js/store.js');
+        const {uniqueCards}=await import('./js/catalog.js');
+        const {observe,recordWord}=await import('./js/review.js');
+        const st=load();
+        st.evidence={}; st.wordReview={};
+        st.settings.autoMic=false; st.settings.advanceSeconds=0;
+        const card=es=>uniqueCards.find(c=>c.es===es);
+        recordWord(st,card('la máquina'),'miss',Date.now()-86400000);
+        recordWord(st,card('feliz'),'recalled');
+        observe(st,card('el pie'),'shown');
+        grade(st,'correr|pres|0',3);
+        save(st);
+    }""")
+    page.reload()
+    page.wait_for_selector('#memory-open')
+    assert page.inner_text('#memory-size')=='4 mots'
+    page.click('#memory-play')
+    assert page.inner_text('.free-round h2')=='la machine'
+    assert page.inner_text('.free-round .quiz-label').lower()=='mot'
+    page.locator('.free-round .quiz-choices').get_by_text('la máquina',exact=True).click()
+    flow_mode(page,'full')
+    page.wait_for_selector('.free-say')
+    page.click('.free-round header [aria-label=Fermer]')
+    page.click('#app-search')
+    page.fill('#global-query','mémoire')
+    page.locator('.find-result').first.click()
+    assert page.locator('.memory-sheet details').count()==4
+    page.click('.memory-groups [data-band="0"]')
+    assert page.locator('.free-round .quiz-choices button').count()==4
+    flow_mode(page,'recall')
+    page.fill('.free-say input','la máquina')
+    page.press('.free-say input','Enter')
+    page.wait_for_selector('.free-round .quiz-panel')
+    page.click('.free-round header [aria-label=Fermer]')
+    page.goto(url+'#accueil')
+    page.click('#memory-open')
+    assert page.locator('.memory-groups [data-band="0"]').is_disabled()
+    assert page.evaluate("""!JSON.parse(localStorage['ruleta.v1']).topicProgress.memory""")
+    page.get_by_role('button',name='Conjuguer',exact=True).click()
+    page.wait_for_function("document.querySelector('#r-verb b').textContent==='correr'")
+
+
 def rotacion(page,url):
     page.goto(url+'#lexique')
     page.click('.add-word')
@@ -1317,7 +1367,7 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

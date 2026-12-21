@@ -3,8 +3,7 @@ import { soundLink } from './pronunciation.js';
 import { wordHints } from './word-hints.js';
 import { miniature } from './topic-art.js';
 import { mountVerbFilters } from './verb-filters.js';
-import { eyeButton } from './known.js';
-import { playAnswer } from './playback.js';
+import { eyeButton, studyEntry } from './known.js';
 import { createCard, personalGroups } from './notebook.js';
 import { collections, sections, facets, metadata, wordClass } from './taxonomy.js';
 import { cafe } from './cafe-data.js';
@@ -16,7 +15,7 @@ import { wordGroups } from './word-building.js';
 import { topics, uniqueCards } from './catalog.js';
 import { mountTopics, openTopic, hasTopic, mountRelated } from './topics.js';
 import { openSprint } from './sprint.js';
-import { evidenceFor, observe, sprintReady, practiceWords } from './review.js';
+import { evidenceFor, memoryBand, sprintReady, practiceWords } from './review.js';
 import { openRecall } from './recall.js';
 import { openQuiz } from './quiz.js';
 import { hasVoice, speak } from './audio.js';
@@ -197,13 +196,11 @@ function entry(item, expanded, rule, tense) {
     function draw(){
       const row=evidenceFor(progress,item);
       const reviewed=progress.wordReview[keyFor(item)];
+      status.dataset.band=row.shown || row.known || reviewed ? memoryBand(progress,item) : '';
       status.textContent=sprintReady(progress,item)?'✓ Sprint':row.missed || reviewed?.missed?'À revoir':
         row.recognized?'Reconnu':row.shown || reviewed?'Vu':'';
     }
-    details.addEventListener('toggle',()=>{
-      if(details.open) playAnswer(item.es);
-      if(details.open && !evidenceFor(progress,item).shown){observe(progress,item,'shown');saveProgress();draw()}
-    });
+    studyEntry(details,progress,saveProgress,item,draw);
     details.updateWord=draw;
     draw();
   }

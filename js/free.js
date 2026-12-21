@@ -1,10 +1,11 @@
+import { memoryGroups } from './memory.js';
 import { withLibrary } from './library.js';
 import { topics as catalogTopics } from './catalog.js';
 import { allows } from './group-practice.js';
 import { wordHints } from './word-hints.js';
 import { socialExchange, socialRoles } from './social.js';
 import { wordGroups } from './word-building.js';
-import { eyeButton } from './known.js';
+import { eyeButton, studyEntry } from './known.js';
 import { createFlow, activeFilters } from './flow.js';
 import { sentenceTarget } from './free-engine.js';
 import { progression } from './levels.js';
@@ -20,10 +21,11 @@ import { packs } from './free-data.js';
 import { verbButton, verbPage } from './verb-sheet.js';
 import { guidance } from './lesson.js';
 import { hint, explain } from './conjugate.js';
-import { VERBS, TENSES } from './verbs.js';
+import { resolveVerb } from './verb-roster.js';
+import { TENSES } from './verbs.js';
 import { openSprint } from './sprint.js';
 import { pauseVoice, choiceIndex, voiceInput, voiceChoices, quickWord } from './voice-input.js';
-import { observe, needsArticle, recordWord } from './review.js';
+import { needsArticle, recordWord } from './review.js';
 import { introduce } from './introduce.js';
 import { sfx, speak, hasVoice } from './audio.js';
 import { openRecall } from './recall.js';
@@ -62,7 +64,7 @@ function miniLesson(row,st,save,consulted) {
   const {inf,tense,person}=row;
   const page=verbPage(inf,tense);
   const {body,dialog}=shell(inf+' · '+TENSES[tense].fr,'mini-lesson');
-  const verb=VERBS.find(v=>v.inf===inf);
+  const verb=resolveVerb(inf);
   const order=[(person+1)%5,(person+3)%5,person];
   let index=0,dispose;
   const panel=add(body,'section','');
@@ -108,16 +110,18 @@ function miniLesson(row,st,save,consulted) {
   ask();
 }
 
-function book(pack,st,save,progress,practice){
+export function book(pack,st,save,progress,practice,tools){
   const all=pack.items.concat(pack.extraWords || []);
-  const {dialog,body}=shell(pack.title+' · '+all.length+' fiches','free-book');
+  const title=pack.reviewOnly ? pack.title : pack.title+' · '+all.length+(all.length===1?' fiche':' fiches');
+  const {dialog,body}=shell(title,'free-book');
+  tools?.(dialog,body);
   if(pack.openParent)button(body,'‹ '+pack.parentTitle,()=>{
     dialog.close();
     practice.close();
     pack.openParent();
   },'quiz-back book-parent');
   const groupNames=['Libre','1 · Découverte','2 · Pratique','3 · Maîtrise'];
-  const groups=[1,2,3,0].map(level=>({
+  const groups=pack.reviewOnly ? memoryGroups(st,all) : [1,2,3,0].map(level=>({
     title:groupNames[level], cards:all.filter(c=>progress.rankOf(c)===level)
   }));
   // Read supporting cards directly from compatible slots, including new
@@ -134,7 +138,7 @@ function book(pack,st,save,progress,practice){
     }
   }
   for(const [label,cards] of extra)groups.push({title:'En plus · '+label,cards,extra:true});
-  const weak=groups.flatMap(g=>g.cards.filter(progress.weak));
+  const weak=pack.reviewOnly ? [] : groups.flatMap(g=>g.cards.filter(progress.weak));
   if(weak.length){
     const filter=button(body,'À revoir · '+weak.length,()=>{
       const active=filter.getAttribute('aria-pressed')!=='true';
@@ -148,7 +152,8 @@ function book(pack,st,save,progress,practice){
     if(!cards.length)continue;
     const head=add(body,group.extra?'h4':'h3',title+' · '+cards.length);
     head.dataset.bookGroup='';
-    if(cards.some(progress.weak))head.dataset.weak='';
+    if(pack.reviewOnly)head.dataset.band=group.band;
+    else if(cards.some(progress.weak))head.dataset.weak='';
     if(group.extra) button(head,'De mémoire',()=>{
       pauseVoice();
       openRecall(st,save,cards);
@@ -162,7 +167,7 @@ function book(pack,st,save,progress,practice){
       label.lang='es';
       const gender=wordHints(item,{compact:true});
       if(gender)label.append(gender);
-      if(progress.weak(item)){
+      if(!pack.reviewOnly && progress.weak(item)){
         entry.dataset.weak='';
         add(copy,'small','À revoir','book-weak');
       }
@@ -174,7 +179,7 @@ function book(pack,st,save,progress,practice){
       const table=verbButton(item.es,{card:item,tense:pack.tableTense || 'pres'});
       if(!table.disabled) entry.append(table);
       if(hasVoice()) button(entry,'Écouter',()=>speak(item.example || item.es,st.settings.rate));
-      entry.ontoggle=()=>{if(entry.open){playAnswer(item.es);observe(st,item,'shown');save()}};
+      studyEntry(entry,st,save,item);
     }
   }
   dialog.showModal();
@@ -525,7 +530,7 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
         replay.innerHTML='<svg width="23" height="23" aria-hidden="true"><use href="assets/symbols.svg#speaker-high"/></svg>';
       }
       feedback.append(starButton(card));
-      if(!row && card.pos==='Verbe'){
+      if(!row && metadata(card).pos==='Verbe'){
         const table=verbButton(card.es,{card});
         if(!table.disabled)feedback.append(table);
       }

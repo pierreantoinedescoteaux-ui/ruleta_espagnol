@@ -1,0 +1,133 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {load,importData,exportData,makeSession,grade} from '../js/store.js';
+import {keyFor} from '../js/stars.js';
+import {observe,recordWord,memoryBand,reviewPriority,dueWords,sprintReady} from '../js/review.js';
+import {createCard} from '../js/notebook.js';
+import {memorySnapshot,memoryPack} from '../js/memory.js';
+import {studyCards} from '../js/study-cards.js';
+import {createFlow} from '../js/flow.js';
+import {uniqueCards} from '../js/catalog.js';
+import {metadata} from '../js/taxonomy.js';
+import {targetLabel} from '../js/target-kind.js';
+import {catalogVerbs,resolveVerb} from '../js/verb-roster.js';
+import {suggestions} from '../js/search-index.js';
+import {progression} from '../js/levels.js';
+import {dialogueTargets} from '../js/dialogue.js';
+import {mistakes} from '../js/mistakes.js';
+import {applyTurn,assessTurn} from '../js/flow-feedback.js';
+import {phrases,venueReview} from '../js/situations.js';
+
+const word=es=>uniqueCards.find(c=>c.es===es);
+const [machine,water,happy,foot,run,home]=['la máquina','el agua','feliz','el pie','correr','la casa'].map(word);
+const now=new Date(2026,1,1,15).getTime(), day=86400000;
+test('different entry points converge without awarding production or silently adding the whole catalog',()=>{
+  const st=load();
+  assert.equal(memorySnapshot(st).items.length,0);
+  observe(st,machine,'shown');
+  observe(st,happy,'known');
+  recordWord(st,water,'guided');
+  st.saved.push(keyFor(home));
+  grade(st,'correr|pret|0',0);
+  const personal=createCard({es:'la colchoneta',fr:'le tapis',pos:'Nom',category:'Gym'},null,[]);
+  st.notebook.cards=[personal];
+  observe(st,personal,'shown');
+  const restored=importData(exportData(st));
+  const m=memorySnapshot(restored);
+  assert.deepEqual(new Set(m.items.map(keyFor)),new Set([machine,happy,water,run,personal].map(keyFor)));
+  assert.deepEqual(m.verbs,['correr']);
+  assert.ok(!sprintReady(st,run));
+  assert.equal(targetLabel(machine),'Mot');
+  assert.equal(m.groups[1].cards.length,5);
+  restored.notebook.cards=[];
+  assert.equal(memorySnapshot(restored).items.length,4);
+  assert.equal(suggestions('mémoire')[0].kind,'memory');
+});
+
+test('the same due registry resolves errors including venue cues and authored replies',()=>{
+  const st=load(),row=phrases('gym','pres')[0];
+  const cards=[dialogueTargets[0],venueReview(row,false),venueReview(row,true),foot];
+  cards.forEach(c=>recordWord(st,c,'miss',now));
+  const due=dueWords(st,studyCards(st).values(),now);
+  assert.deepEqual(new Set(due.map(keyFor)),new Set(cards.map(keyFor)));
+  assert.deepEqual(new Set(mistakes(st).words.map(keyFor)),new Set(due.map(keyFor)));
+  assert.deepEqual(memorySnapshot(st).items,[foot]);
+});
+
+test('multiple choice and same-day repetition never simulate delayed recall',()=>{
+  const st=load();
+  recordWord(st,foot,'seen',now);
+  assert.equal(memoryBand(st,foot,now),1);
+  recordWord(st,foot,'recalled',now+100);
+  assert.equal(memoryBand(st,foot,now+101),2);
+  for(let i=1;i<=2;i++){
+    assert.equal(memoryBand(st,foot,now+i*day),0);
+    recordWord(st,foot,'recalled',now+i*day);
+    assert.equal(memoryBand(st,foot,now+i*day),i===2?3:2);
+  }
+  recordWord(st,foot,'miss',now+2*day+1);
+  assert.equal(memoryBand(st,foot,now+2*day+2),0);
+  assert.ok(!sprintReady(st,foot));
+  const legacy=load();
+  legacy.wordReview[keyFor(foot)]={level:2,due:now+day,missed:false};
+  assert.equal(memoryBand(importData(exportData(legacy)),foot,now),3);
+});
+
+test('global rotation gives a missed gym word the first turn, with no duplicate before full coverage or topic awards',()=>{
+  const st=load();
+  const items=[machine,water,happy,foot,run,home];
+  items.forEach(c=>observe(st,c,'shown'));
+  recordWord(st,machine,'miss',Date.now()-day);
+  recordWord(st,water,'seen',Date.now()-3600000);
+  assert.ok(reviewPriority(st,water)>reviewPriority(st,home));
+  const pack=memoryPack(st,items);
+  const progress=progression(pack,st);
+  for(const mode of ['words','recall','gap','full']){
+    const flow=createFlow(pack.id,st,{},pack);
+    const draws=items.map(()=>flow.next(mode));
+    assert.equal(draws[0].card,machine);
+    assert.equal(new Set(draws.map(t=>t.card)).size,items.length);
+    if(mode==='full')assert.ok(draws.every(t=>t.row.sense===keyFor(t.card)));
+  }
+  const task=createFlow(pack.id,st,{},pack).next('recall');
+  assert.equal(applyTurn(st,task,assessTurn(task,task.card.es)),'right');
+  assert.equal(progress.record({targets:[task.card],outcome:'right',type:'recall'}),false);
+  assert.equal(sprintReady(st,machine),true);
+  assert.equal(mistakes(st).words.length,0);
+  assert.deepEqual(st.topicProgress,{});
+  assert.ok(reviewPriority(st,machine)<reviewPriority(st,water));
+});
+
+test('a one-word band keeps the chosen target and still supports choice and recall',()=>{
+  const st=load();
+  observe(st,foot,'shown');
+  const pack=memoryPack(st,[foot]);
+  const flow=createFlow(pack.id,st,{},pack);
+  const ask=flow.next('words');
+  assert.equal(ask.type,'words');
+  assert.equal(ask.options.length,4);
+  assert.equal(flow.next('recall').card,foot);
+  assert.deepEqual(memorySnapshot(st).items,[foot]);
+});
+
+test('all supported standalone verbs reach search, the open roster and memory conjugation',()=>{
+  const st=load();
+  const supported=uniqueCards.filter(c=>metadata(c).pos==='Verbe' && resolveVerb(c.es,c));
+  assert.equal(supported.length,97);
+  assert.deepEqual(new Set(catalogVerbs.map(v=>v.inf)),new Set(supported.map(c=>c.es)));
+  for(const card of supported)assert.ok(suggestions(card.es).some(h=>h.inf===card.es),card.es);
+  const imported=createCard({es:'hervir',fr:'bouillir',pos:'Verbe'},null,[]);
+  st.notebook.cards=[imported];
+  assert.equal(suggestions('hirvió',st.notebook.cards)[0].card,imported);
+  assert.ok(!suggestions('hirvió').some(h=>h.inf==='hervir'));
+  observe(st,run,'shown');
+  observe(st,imported,'known');
+  const infinitives=memorySnapshot(st).verbs;
+  assert.deepEqual(new Set(infinitives),new Set(['correr','hervir']));
+  grade(st,'hervir|pret|2',0);
+  st.items['hervir|pret|2'].d=1;
+  const session=makeSession(st,{infinitives});
+  assert.equal(session.next().key,'hervir|pret|2');
+  for(let n=0;n<30;n++)assert.ok(infinitives.includes(session.next().v.inf));
+  assert.throws(()=>makeSession(st,{infinitives:[]}),RangeError);
+});

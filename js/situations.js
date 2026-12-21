@@ -1,5 +1,5 @@
 import { places } from './catalog.js';
-import { VERBS } from './verbs.js';
+import { resolveVerb } from './verb-roster.js';
 import { conjugate } from './conjugate.js';
 
 // Keep each venue’s French morphology next to its bilingual complements.
@@ -46,7 +46,7 @@ const subjects = [
 ];
 
 export function formsFor(inf, tense) {
-  return conjugate(VERBS.find(v => v.inf === inf) || {inf}, tense);
+  return conjugate(resolveVerb(inf), tense);
 }
 
 function french(pattern, subject, tense) {

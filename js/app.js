@@ -15,7 +15,8 @@ import { openDrill, practiceDeck, focus } from './drill.js';
 import { cheer } from './rewards.js';
 import { stopVoice } from './voice-input.js';
 import { renderContexts } from './contexts.js';
-import { uniqueCards } from './catalog.js';
+import { studyCards } from './study-cards.js';
+import { setupMemory } from './memory-ui.js';
 import { dueWords, recordWord } from './review.js';
 import { openRecall, openRepairs } from './recall.js';
 import { setupStars, normalizeSaved } from './stars.js';
@@ -46,7 +47,9 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   setupAdvance(st);
   mountTopics($('free-topics'),st,persist);
 
+  const memory=setupMemory(st,persist,verbs=>startGame(false,null,null,null,verbs));
   function refreshReview() {
+    if(sceneView==='home') memory.refresh();
     const snapshot = mistakes(st);
     $('weak-n').textContent = snapshot.total;
     $('btn-review').hidden = !snapshot.total;
@@ -55,13 +58,13 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     repair.hidden = !st.repairs.length;
     repair.textContent = 'Mots à reprendre · ' + st.repairs.length;
     repair.onclick = () => openRepairs(st,persist);
-    const count = dueWords(st,uniqueCards.concat(st.notebook.cards)).length;
+    const count = dueWords(st,studyCards(st).values()).length;
     for (const id of ['word-review','lex-review']) {
       const button = $(id);
       if (!button) continue;
       button.hidden = count === 0;
       button.textContent = 'Révision · ' + count + (count === 1 ? ' mot' : ' mots');
-      button.onclick = () => openRecall(st,persist,dueWords(st,uniqueCards.concat(st.notebook.cards)));
+      button.onclick = () => openRecall(st,persist,dueWords(st,studyCards(st).values()));
     }
   }
   window.addEventListener('word-choice', ({detail})=>{
@@ -114,7 +117,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   new MutationObserver(worldSound).observe(document.body, {attributes:true,subtree:true,attributeFilter:['open']});
   $('choose').onclick = () => openDrill(st, plan => startGame(false,null,null,plan));
   const updateSearch = setupSearch({
-    st,route,startCourse,startPhrases:(id,mode)=>openPractice(id,st,persist,mode),startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
+    st,route,startCourse,startMemory:memory.open,startPhrases:(id,mode)=>openPractice(id,st,persist,mode),startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
   });
 
   // Re-tapping the active Lexique tab returns to the category shelf.
@@ -285,15 +288,15 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     startGame(false, { i, j });
   }
 
-  function startGame(review = false, trip = null, course = null, drill = null) {
+  function startGame(review = false, trip = null, course = null, drill = null, infinitives) {
     if (review && !store.weakItems(st).length) return;
     unlock();
     quiet();
     startSessionMusic(0);
     finished = false;
-    const session = drill ? practiceDeck(drill.tense, drill.irregular, drill.target, drill.ending) : course ? courseSession(course.i, course.j) : trip ? tripSession(chapters[trip.i], trip.j) : store.makeSession(st, { review });
+    const session = drill ? practiceDeck(drill.tense, drill.irregular, drill.target, drill.ending, st) : course ? courseSession(course.i, course.j) : trip ? tripSession(chapters[trip.i], trip.j) : store.makeSession(st, { review, infinitives });
     const len = course || trip || drill ? session.len : review ? Math.min(st.settings.spins, store.weakItems(st).length) : st.settings.spins;
-    game = { fromSearch:sceneView==='search', session, len, trip, course, drill, mode: st.settings.mode, n: 0, combo: 0, best: 0, xp: 0, res: [] };
+    game = { fromSearch:sceneView==='search', session, len, trip, course, drill, infinitives, mode: st.settings.mode, n: 0, combo: 0, best: 0, xp: 0, res: [] };
     document.body.dataset.stop = trip?.i ?? currentStop();
     $('mission').hidden = !trip && !course && !drill;
     if (drill) {
@@ -613,8 +616,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     else if (game.trip) tripResult(good);
     else {
       $('btn-again').textContent = 'Rejouer';
-      const plan = game.drill;
-      $('btn-again').onclick = () => startGame(false,null,null,plan);
+      const {drill:plan,infinitives}=game;
+      $('btn-again').onclick = () => startGame(false,null,null,plan,infinitives);
     }
     const acc = Math.round((good / game.len) * 100);
     const gate = good >= 4 && (game.course?.j === 3 || game.trip?.j === 2);

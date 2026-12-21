@@ -8,7 +8,7 @@ export function validReviews(records) {
   return !!records && typeof records === 'object' && !Array.isArray(records) &&
     Object.values(records).every(row => row && Number.isInteger(row.level) &&
       row.level >= 0 && row.level <= days.length && Number.isSafeInteger(row.due) &&
-      row.due >= 0 && typeof row.missed === 'boolean');
+      row.due >= 0 && (row.last==null || Number.isSafeInteger(row.last) && row.last>=0) && typeof row.missed === 'boolean');
 }
 
 function nextDay(time, n) {
@@ -21,16 +21,18 @@ export function recordWord(st, item, result, now = Date.now()) {
   const key = keyFor(item.source || item);
   observe(st,item,result);
   const prev = st.wordReview[key];
+  // A recent attempt affects order even when it cannot extend an interval.
+  if(prev)prev.last=now;
   if (result === 'seen' || result === 'guided') {
     // Having seen the choices is not evidence of independent production.
     if (prev || st.saved.includes(key)) return;
-    st.wordReview[key] = { level:0, due:nextDay(now,1), missed:false };
+    st.wordReview[key] = { level:0, last:now, due:nextDay(now,1), missed:false };
   } else if (result === 'recalled') {
     if (prev && prev.due > now) return;
     const level = Math.min((prev?.level || 0) + 1, days.length);
-    st.wordReview[key] = {level, due:nextDay(now,days[level-1]), missed:false};
+    st.wordReview[key] = {level, last:now, due:nextDay(now,days[level-1]), missed:false};
   } else if (result === 'miss' || result === 'help') {
-    st.wordReview[key] = {level:0, due:result === 'miss' ? now : now + tenMinutes, missed:true};
+    st.wordReview[key] = {level:0, last:now, due:result === 'miss' ? now : now + tenMinutes, missed:true};
   }
 }
 
@@ -112,4 +114,26 @@ export function observe(st,item,result) {
     row.missed = true;
     if (result === 'help') row.assisted = true;
   }
+}
+
+// The same four bands appear in the book, memory overview and scheduler.
+// A successful multiple choice or a self-mark never counts as delayed recall.
+export const bands=['À revoir','Découverts','Rappelés','Ancrés'];
+export function memoryBand(st,item,now=Date.now()){
+  const row=st.wordReview[keyFor(item.source || item)];
+  const evidence=evidenceFor(st,item);
+  if((evidence.missed ?? row?.missed) || row?.due<=now)return 0;
+  if(!sprintReady(st,item))return 1;
+  return row?.level>=2 ? 3 : 2;
+}
+
+export function reviewPriority(st,item,now=Date.now()){
+  const r=st.wordReview[keyFor(item)];
+  const evidence=evidenceFor(st,item);
+  // A brief cooldown lets untouched words surface on reopening a round.
+  if(r?.last>now-tenMinutes)return (evidence.missed ?? r.missed) ? 6 : 0;
+  const band=memoryBand(st,item,now);
+  if(band===0)return (evidence.missed ?? r?.missed) ? 7 : 6;
+  if(band===1)return r?.last>now-3*86400000 ? 5 : 4;
+  return band===3 ? 1 : 3;
 }

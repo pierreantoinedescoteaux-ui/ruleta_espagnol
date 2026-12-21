@@ -7,7 +7,7 @@ import { openGate, landmark } from './map.js';
 import { openDrill } from './drill.js';
 
 const icons = {
-  sounds:'speaker-high',free:'chats',venue:'path', section:'books', topic:'notebook', collection:'heart',
+  memory:'arrow-counter-clockwise',sounds:'speaker-high',free:'chats',venue:'path', section:'books', topic:'notebook', collection:'heart',
   unit:'compass', page:'map-trifold', verb:'clock-countdown', drill:'pencil', mode:'chats', roulette:'shuffle',
 };
 const suggested = ['émotions','gym','conjugaison','corps'].map(q=>suggestions(q)[0]);
@@ -15,7 +15,7 @@ const layers = ['sounds','verb','unit','drill'];
 
 // Store navigation only in session history. The search does not send a query
 // to a server or include it in the URL, progress record or backup.
-export function setupSearch({st,route,startCourse,startDrill,startFree,startPhrases}) {
+export function setupSearch({st,route,startCourse,startDrill,startFree,startPhrases,startMemory}) {
   const root = document.getElementById('v-search');
   const input = document.getElementById('global-query');
   const content = document.getElementById('search-content');
@@ -23,7 +23,7 @@ export function setupSearch({st,route,startCourse,startDrill,startFree,startPhra
   const back = () => history.back();
   const patch = data => history.replaceState({...history.state,...data},'');
   const page = (hash, state) => {history.pushState(state,'',hash); route()};
-  const rows = () => input.value.trim() ? libraryResults(st.notebook.cards,input.value,suggestions(input.value)) : suggested;
+  const rows = () => input.value.trim() ? libraryResults(st.notebook.cards,input.value,suggestions(input.value,st.notebook.cards)) : suggested;
   let modal;
   resultsBack.onclick = back;
   document.getElementById('search-back').onclick = () => {
@@ -52,7 +52,7 @@ export function setupSearch({st,route,startCourse,startDrill,startFree,startPhra
 
   function showLayer(hit) {
     if (hit.kind==='sounds') openSounds();
-    else if (hit.kind==='verb') verbButton(hit.inf,{tense:hit.tense,person:hit.person}).click();
+    else if (hit.kind==='verb') verbButton(hit.inf,{card:hit.card,tense:hit.tense,person:hit.person}).click();
     else if (hit.kind==='drill') openDrill(st,startDrill,hit);
     else openGate(st,startCourse,hit.unit,hit.round ?? 0);
     const current = modal = document.querySelector('dialog[open]');
@@ -79,6 +79,7 @@ export function setupSearch({st,route,startCourse,startDrill,startFree,startPhra
         return page('#situations/'+(hit.slug || slug),{...state,mode:hit.mode});
       }
       case 'free': return startPhrases(hit.pack,hit.mode);
+      case 'memory': return startMemory();
       case 'roulette': return startFree();
       case 'section': case 'topic': case 'collection': {
         const {section,group,item,collection,pos,cardId}=hit;
@@ -127,7 +128,7 @@ export function setupSearch({st,route,startCourse,startDrill,startFree,startPhra
       }
       btn.querySelector('b').textContent=hit.title;
       btn.querySelector('small').textContent=hit.subtitle;
-      if (layers.includes(hit.kind)) btn.setAttribute('aria-haspopup','dialog');
+      if (layers.includes(hit.kind) || hit.kind==='memory') btn.setAttribute('aria-haspopup','dialog');
       btn.onclick=()=>choose(hit,i);
       content.append(btn);
     });

@@ -11,6 +11,8 @@ These are current instructions from the learner. A newer explicit correction win
 
 ## Practising
 
+- Make cross-topic review quick to start. Prefer a word-first round, spoken recall and optional harder modes. Keep verb meanings and conjugation as separate learning tasks. Show forgotten, new and retained meanings visually. Revisit yesterday’s words even when they were easy in the original session. See [Mémoire](MEMORY.md).
+
 - Treat a category, a conversation subject and a situation as overlapping ways into shared content. Keep stable IDs in the review queue. Allow a narrow category such as birds or the broader set of animals to launch the same practice engine. Never expand the graded targets silently.
 - Give a noun its Spanish gender when known. Prefer the meaning of the tapped occurrence. Show reviewed word-building clues on first contact and at lookup. Preserve an unfinished answer during French or English word searches. Clearly distinguish saved cards from suggestions.
 

@@ -59,6 +59,13 @@ function fresh(pack) {
 // Snapshot the syllabus on the first answer. Additions enter the next
 // unstarted tier, or Libre when all three lists have already been used.
 export function progression(pack,st) {
+  // A cross-topic session updates the shared history of each target.
+  // Its temporary selection is never a new course with its own awards.
+  if(pack.reviewOnly){
+    const pace=()=>paces.includes(st.settings.memoryPace)?st.settings.memoryPace:defaultPace;
+    return {pace,setPace:n=>{if(paces.includes(n))st.settings.memoryPace=n},
+      record:()=>false,info:()=>({level:0}),scope:()=>({level:0,cards:pack.items,pace:pace()})};
+  }
   const p=st.topicProgress?.[pack.id] || fresh(pack);
   const cards=new Map(pack.items.map(c=>[keyFor(c),c]));
   const enrolled=new Set(p.tiers.flat());

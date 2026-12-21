@@ -7,7 +7,7 @@ import { uniqueCards } from '../js/catalog.js';
 import { entries } from '../js/dictionary-data.js';
 import { keyFor } from '../js/stars.js';
 import { metadata } from '../js/taxonomy.js';
-import { VERBS } from '../js/verbs.js';
+import { catalogVerbs } from '../js/verb-roster.js';
 import { verbPage } from '../js/verb-sheet.js';
 
 const root = fileURLToPath(new URL('../',import.meta.url));
@@ -44,7 +44,7 @@ export function audit({source, limit=10}={}) {
     byLabel.get(key).push(card.id);
   }
   const dictionary=new Set(entries.flatMap(([es,,code])=>posByCode[code]?[id(es,posByCode[code])]:[]));
-  const roulette=new Set(VERBS.map(v=>v.inf));
+  const roulette=new Set(catalogVerbs.map(v=>v.inf));
   function check({word,pos,...more}) {
     const key=id(word,pos);
     return {word,pos,...more,catalogIds:byLabel.get(key) || [],dictionary:dictionary.has(key),

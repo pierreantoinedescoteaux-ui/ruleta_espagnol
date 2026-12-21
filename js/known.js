@@ -1,3 +1,4 @@
+import { playAnswer } from './playback.js';
 import { evidenceFor, observe } from './review.js';
 import { keyFor } from './stars.js';
 
@@ -24,4 +25,17 @@ export function eyeButton(st,save,item,rule=false) {
     }
   };
   return button;
+}
+
+// All books use the same definition of exposure. Rendering a list does
+// nothing. Opening a meaning counts once, and always replays the Spanish.
+export function studyEntry(details,st,save,item,draw){
+  details.addEventListener('toggle',()=>{
+    if(!details.open)return;
+    playAnswer(item.es);
+    if(evidenceFor(st,item).shown)return;
+    observe(st,item,'shown');
+    save();
+    draw?.();
+  });
 }

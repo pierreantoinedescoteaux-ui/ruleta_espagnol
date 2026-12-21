@@ -183,7 +183,7 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
   body.prepend(controls);
   const subset=pack.practiceItems;
   const updateLevel = subset ? ()=>{} : levelControls(controls,onLevel,vocabularyOnly && !pack.social?.length);
-  if(subset)add(controls,'small','flow-subset','Filtre · '+subset.length+' verbe'+(subset.length>1?'s':''));
+  if(subset && !pack.reviewOnly)add(controls,'small','flow-subset','Filtre · '+subset.length+' verbe'+(subset.length>1?'s':''));
   const row = add(controls,'div','flow-bar');
   const selector = add(row,'select','flow-mode');
   selector.setAttribute('aria-label','Mode de pratique');

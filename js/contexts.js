@@ -1,11 +1,12 @@
 import { wordHints } from './word-hints.js';
-import { eyeButton } from './known.js';
+import { eyeButton, studyEntry } from './known.js';
 import { targetLabel } from './target-kind.js';
 import { playAnswer } from './playback.js';
 import { renderCorrection } from './correction.js';
 import { openPractice } from './topics.js';
 import { introduce } from './introduce.js';
 import { activities } from './catalog.js';
+import { libraryItems } from './library.js';
 import { goals, nextGoal } from './route-plan.js';
 import { voiceInput, voiceChoices, stopVoice, pauseVoice } from './voice-input.js';
 import { phrases, checkPhrase, venueReview } from './situations.js';
@@ -73,7 +74,7 @@ function book(place,st,setIndex,save) {
     add(content,'h3',set.title);
     for (const item of set.items) {
       const card=add(content,'details','','book-word');
-      card.ontoggle=()=>{if(card.open) playAnswer(item.es)};
+      studyEntry(card,st,save,item);
       const summary=add(card,'summary','');
       const copy=add(summary,'span','','word-copy');
       summary.append(eyeButton(st,save,item));
@@ -145,7 +146,7 @@ export function renderContexts(root, requested, st, persist) {
       resumeDialogue=resume;
       document.getElementById('app-search').click();
     }),
-    sprint: () => openSprint(place.group,st,persist)
+    sprint: () => openSprint({...place.group,items:libraryItems(place.group,st.notebook.cards)},st,persist)
   };
   const panels = {words:()=>startWords(set), phrases:startPhrases};
   function selectMode(next) {

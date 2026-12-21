@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { activities, places, topics, uniqueCards } from '../js/catalog.js';
 import { collections } from '../js/taxonomy.js';
 import { units } from '../js/course.js';
+import { catalogVerbs } from '../js/verb-roster.js';
 import { VERBS } from '../js/verbs.js';
 
 test('common requests lead with the matching destination', () => {
@@ -40,7 +41,7 @@ test('conjugated forms open the relevant tense and preserve ambiguous verbs', ()
 test('destinations preserve original card, venue, course and verb indices', () => {
   const ofKind = kind => destinations.filter(hit => hit.kind === kind);
   assert.deepEqual(new Set(ofKind('card').map(h=>topics[h.group].items[h.item])), new Set(uniqueCards));
-  assert.equal(ofKind('verb').length,new Set([...VERBS.map(v=>v.inf),...places.map(p=>p.verb)]).size);
+  assert.equal(ofKind('verb').length,catalogVerbs.length);
   assert.equal(ofKind('venue').length,places.reduce((n,p)=>n+1+p.rounds.length,0));
   assert.equal(ofKind('unit').length,units.length*5);
   assert.ok(ofKind('unit').some(h=>h.unit===units.length-1 && h.round===3));

@@ -1,10 +1,9 @@
 import { expandFrame } from './frames.js';
 import { checkWord } from './review.js';
 import { packs, inFrench } from './free-data.js';
-import { VERBS } from './verbs.js';
+import { resolveVerb } from './verb-roster.js';
 import { conjugate } from './conjugate.js';
 
-const verbs = new Map(VERBS.map(verb => [verb.inf,verb]));
 const pick = (items,random) => items[Math.floor(random() * items.length)];
 function shuffle(items,random) {
   const copy = items.slice();
@@ -18,7 +17,7 @@ function shuffle(items,random) {
 function exercise(group,pattern,word,random) {
   const [fr,es,lemma=es] = word;
   const {inf,tense,person,reply,replyFr} = pattern;
-  const forms = inf ? conjugate(verbs.get(inf),tense) : group.words.map(w=>w[1]);
+  const forms = inf ? conjugate(resolveVerb(inf),tense) : group.words.map(w=>w[1]);
   const answer = inf ? forms[person] : es;
   const [before,after] = inf ? pattern.es.replace('@',es).split('#') : pattern.es.split('@');
   // Distractors share the target's grammatical role, or its exact verb and

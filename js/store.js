@@ -123,11 +123,13 @@ function wpick(list) {
 const subjectFor = (f) => wpick(SUBJECTS.filter((s) => s.f === f));
 
 // A session = a queue picker. Missed items come back 3 spins later, "Hésitant" ones 6 spins later.
-export function makeSession(st, { review = false } = {}) {
+export function makeSession(st, { review = false, infinitives } = {}) {
   const S = st.settings;
   const tenses = Object.keys(S.tenses).filter((t) => S.tenses[t]);
   if (!tenses.length) tenses.push('pres');
-  const {active:verbs,all,mine}=roster(st);
+  const {active,all,mine}=roster(st);
+  const verbs=infinitives ? [...new Set(infinitives)].map(inf=>all.get(inf)).filter(Boolean) : active;
+  if(!verbs.length)throw new RangeError('Aucun verbe disponible');
   // Reserve one early spin for an untried notebook verb, including
   // after a pool upgrade. Do not displace any scheduled retry or review.
   const seen=new Set(Object.keys(st.items).map(k=>k.split('|')[0]));
@@ -135,6 +137,11 @@ export function makeSession(st, { review = false } = {}) {
   const okVerb = (inf) => verbs.some((v) => v.inf === inf);
   // Snapshot the errors so grading a form never turns review into free play.
   const reviewKeys = review ? weakItems(st).map((w) => w.key) : [];
+  // In Mémoire, serve due forms of familiar verbs before random spins.
+  const dueForms=infinitives ? Object.entries(st.items)
+    .filter(([key,it])=>activeKey(all,key) && okVerb(key.split('|')[0]) &&
+      tenses.includes(key.split('|')[1]) && it.d<=Date.now())
+    .sort(([,a],[,b])=>Number(b.g<=1)-Number(a.g<=1) || a.d-b.d).map(([key])=>key) : [];
   const pending = [];
   const relearn = [];
   let last = '';
@@ -160,6 +167,12 @@ export function makeSession(st, { review = false } = {}) {
       n++;
       const r = relearn.findIndex((x) => x.at <= n && !x.key.startsWith(last + '|'));
       if (r >= 0) { const k = relearn.splice(r, 1)[0].key; last = k.split('|')[0]; return fromKey(k); }
+      if(dueForms.length){
+        const next=dueForms.findIndex(k=>!k.startsWith(last+'|'));
+        const [key]=dueForms.splice(Math.max(0,next),1);
+        last=key.split('|')[0];
+        return fromKey(key);
+      }
       if(n===1 && fresh){
         const tense=tenses[Math.floor(Math.random()*tenses.length)], subject=wpick(SUBJECTS);
         last=fresh.inf;

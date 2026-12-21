@@ -3,7 +3,7 @@ import { wordHints } from './word-hints.js';
 import { practicePack, relatedLists, allows, scenes } from './group-practice.js';
 import { miniature } from './topic-art.js';
 import { mountVerbFilters } from './verb-filters.js';
-import { eyeButton } from './known.js';
+import { eyeButton, studyEntry } from './known.js';
 // One shelf for the vocabulary sets, places and authored conversations.
 // Catalog indices are stable (also used by search and saved navigation).
 import { topics, places } from './catalog.js';
@@ -246,6 +246,7 @@ export function openTopic(group,st,save) {
     add(panel,'h3',cards.length+' fiches');
     for (const item of cards) {
       const row=add(panel,'details','','topic-word');
+      studyEntry(row,st,save,item);
       const title=add(row,'summary');
       const copy=add(title,'span','','word-copy');
       const label=add(copy,'b',item.es);

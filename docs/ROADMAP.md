@@ -1,14 +1,15 @@
 # Ruleta roadmap
 
-**Current test build • Rotación 1.24.0 • `feature/rotacion`**
+**Current test build • Memoria 1.25.0 • `feature/memoria`**
 [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
+| Ready to test | [Mémoire](MEMORY.md) · all seen words and short expressions. Play starts Mots. The book groups words by recall and opens Phrases or Conjuguer. | Try a gym word the next day. A correct choice alone cannot turn it green. |
 | Ready to test | **Personal words** enter Libre Mix, Mots and De mémoire. Add a matching example pair for sentence practice. | Save an expression and search *expressions*. Confirm the new entry leaves graded levels intact. |
-| Ready to test | **Verbs** · 98 A–Z entries, 88 curated roulette verbs, [offline conjugations](VERB-DATA.md) for eligible imports. | Import *hervir*, inspect *hiervo*, then choose Mon carnet in settings. |
+| Ready to test | **Verbs** · 98 A–Z entries, 97 supported in open practice including 88 with authored examples, [offline conjugations](VERB-DATA.md) for eligible imports. | Import *hervir*, inspect *hiervo*, then choose Mon carnet in settings. |
 | Ready to test | [Nombres et quantités](QUANTITIES.md) and [Mon quartier et mes proches](DAILY.md) add 82 words. | Try *conversation nombres* in Libre. Keep or change the number of sets and verify the agreement in the recap. |
 | Ready to test | **Reward milestones** · solo, duet and turn with musical replies at 5, 10 and 15 successes in a free practice session. | Try mute and reduced motion. Spoken Colombian cheers still need cleared recordings. |
 | Ready to test | **Lexique → Prononciation** · [R and RR](PHONETICS.md). Drag or pause the slow diagram. Compare tongue placement, airflow and brief or repeated contact. Record and listen back privately. | Try *pero / perro* and *caro / carro*. Compare the six recorded models with a local take. Défi measures listening only. |
@@ -39,6 +40,7 @@
 | Ready to test | [Three levels and Libre](TOPIC-PRACTICE.md#progressive-practice-and-local-spanish). Open Progrès across 29 topics and four collections. Only reviewed dialogue packs offer the four-mode shortcut. | Check saved rings, the four-mode shortcut, natural alternate answers and the À revoir filter. Verify that a color error leaves the shoe target intact. |
 | Ready to test | Three original conversation stories per pack in Course, Émotions and Café entre amis. Reopening an unfinished conversation advances the scene order. Local expressions appear with register and neutral alternatives. | Try rescheduling, shortening a run after knee pain, comparing results and exchanging contact details. |
 | Ready for editors | [Topic workflow](TOPIC-WORKFLOW.md) reports practice coverage, missing tables, dialogue roles and offline art, then tracks production through release. | Gym, Café, running and quantities tried. All three existing character sheets rebuild identically. |
+| Next • consistency | Align venue phrase feedback with form practice. | Test a correct unaided answer, a wrong inflection and an unrelated noun error before merging grades. |
 | Next • coverage | [49 gaps](COVERAGE.md) on the everyday checklist, 45 with dictionary leads. | Start with *gustar* and *quedar* in preferences and plans. Verify reflexive forms separately. |
 | Next • depth | Build an introductions role using the new neighborhood cards and reuse it in another collection. | Check different speakers, a changed meeting plan and a natural exit. |
 | Following • coverage | Test the next approved [queue IDs](CONTENT-QUEUE.md). C02 has a time pilot. C01 has a quantities pilot. X03 would add introductions. | Review French, register, CEFR evidence and attribution. Reuse sense keys. Add new practice through data. |

@@ -75,6 +75,7 @@ export function createFlow(id, st, options={}, customPack=null) {
   const {items,rows=[]} = customPack || bank(id);
   if (!items?.length) throw new RangeError('Ce thème ne contient aucun mot.');
   const social=customPack?.social || [];
+  const rankReview=customPack?.priority;
   // Personal words join Libre word rounds without entering the shared
   // grammar bank or inheriting lines from a homonymous authored target.
   const allWords=options.extraWords?.length ? items.concat(options.extraWords) : items;
@@ -102,6 +103,7 @@ export function createFlow(id, st, options={}, customPack=null) {
     }
     collect(peers(card));
     if (choices.length<3) collect(items);
+    if (choices.length<3 && customPack?.distractors?.length)collect(customPack.distractors);
     distractors.set(card,choices);
     return choices;
   }
@@ -194,9 +196,9 @@ export function createFlow(id, st, options={}, customPack=null) {
   }
   function draw(cards,mode,narrow) {
     const libreWords=!level && (['words','recall'].includes(mode) ? extra.length : extraRows.length);
-    const remaining=(level || libreWords) && rotation(cards,mode);
+    const remaining=(level || libreWords || rankReview) && rotation(cards,mode);
     if (remaining) {
-      const ranks=new Map([...remaining].map(c=>[c,libreWords ? newPersonal(c) : priority(c)]));
+      const ranks=new Map([...remaining].map(c=>[c,rankReview ? rankReview(c) : libreWords ? newPersonal(c) : priority(c)]));
       const best=Math.max(...ranks.values());
       cards=[...remaining].filter(c=>ranks.get(c)===best);
     }
@@ -263,6 +265,10 @@ export function createFlow(id, st, options={}, customPack=null) {
       cards.sort((a,b)=>ranks.get(b)-ranks.get(a));
     }
     const batch=level ? cards : shuffle(cards,random);
+    if(rankReview){
+      const scores=new Map(batch.map(c=>[c,rankReview(c)]));
+      batch.sort((a,b)=>scores.get(b)-scores.get(a));
+    }
     if (!level && extra.length && uses.size===0) batch.sort((a,b)=>newPersonal(b)-newPersonal(a));
     const group=batch.slice(0,pace);
     for (const card of group) remaining.delete(card);

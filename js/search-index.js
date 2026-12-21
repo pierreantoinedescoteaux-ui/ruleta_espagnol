@@ -3,7 +3,8 @@ import { topics, places, activities, uniqueCards } from './catalog.js';
 import { goals } from './route-plan.js';
 import { facetAliases, subjectAliases, extraLabels, collections, metadata, sections, facets, wordClass } from './taxonomy.js';
 import { units } from './course.js';
-import { VERBS, TENSES } from './verbs.js';
+import { catalogVerbs, resolveVerb } from './verb-roster.js';
+import { TENSES } from './verbs.js';
 import { conjugate } from './conjugate.js';
 
 const clean = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
@@ -16,13 +17,16 @@ const index = [];
 export const destinations = [];
 
 // Keep the UI payload separate from search-only keywords and examples.
-function add(hit, aliases = '', details = '', boost = 0, forms = []) {
+function add(hit, aliases = '', details = '', boost = 0, forms = [], destination=index) {
   const names = [hit.title, ...aliases.split('|')].map(clean).filter(Boolean);
   const keys = words(names.join(' '));
-  destinations.push(hit);
-  index.push({ hit, names, keys, boost, forms,
+  if(destination===index)destinations.push(hit);
+  destination.push({ hit, names, keys, boost, forms,
     body: words(clean(hit.subtitle + ' ' + details)) });
 }
+
+add({kind:'memory',title:'Mémoire',subtitle:'Tous mes mots vus'},
+  'mémoire|mots vus|mes mots vus|révision globale|réviser mes mots|memory|all seen words|repaso global','',7);
 
 add({kind:'sounds',title:'Prononciation · R et RR',subtitle:'Geste, mots et défi d’écoute'},
   'prononciation|pronunciation|phonétique|sons espagnols|r roulé|rr|rouler les r|pero perro|caro carro|trille|pronunciación', '', 7);
@@ -137,19 +141,36 @@ const verbAliases = {
   beber:'to drink|drink', tomar:'to take|to drink', bailar:'to dance', pagar:'to pay', pedir:'to order', viajar:'to travel',
   aprender:'to learn', leer:'to read', dormir:'to sleep', escribir:'to write', trabajar:'to work',
 };
-// The gym sheet also teaches entrenar, outside the free roulette pool.
-const verbs = new Map(VERBS.map(v => [v.inf, v]));
-for (const {verb, verbFr} of places) {
-  if (!verbs.has(verb)) verbs.set(verb, {inf:verb, fr:verbFr});
-}
-for (const v of verbs.values()) {
+const verbs = new Map(catalogVerbs.map(v => [v.inf, v]));
+function addVerb(v,destination=index,card) {
   const forms = Object.keys(TENSES).flatMap(tense => conjugate(v,tense).map((text,i) =>
     ({text:clean(text), original:text, tense, person:i})));
-  add({kind:'verb', inf:v.inf, tense:'pres', title:v.inf, subtitle:v.fr + ' · Conjugaison'},
-    [v.fr.split(' (')[0],verbAliases[v.inf]].join('|'), 'verbe verb', 13, forms);
+  add({kind:'verb', ...(card ? {card} : {}), inf:v.inf, tense:'pres', title:v.inf, subtitle:v.fr + ' · Conjugaison'},
+    [v.fr.split(' (')[0],verbAliases[v.inf]].join('|'), 'verbe verb', 13, forms,destination);
 }
 
-function ranked(query) {
+for(const v of verbs.values())addVerb(v);
+
+// Private additions use the exact same form lookup and ranking. Replacing
+// the notebook array on save or deletion invalidates the local view.
+const privateIndex=new WeakMap();
+function entries(cards){
+  if(!cards?.length)return index;
+  if(privateIndex.has(cards))return privateIndex.get(cards);
+  const joined=index.slice(),known=new Set(verbs.keys());
+  for(const card of cards){
+    if(card.pos!=='Verbe')continue;
+    const v=resolveVerb(card.es,card);
+    if(v && !known.has(v.inf)){
+      known.add(v.inf);
+      addVerb(v,joined,card);
+    }
+  }
+  privateIndex.set(cards,joined);
+  return joined;
+}
+
+function ranked(query,cards) {
   const text = clean(query || '');
   if (!text) return [];
   const terms = words(text);
@@ -157,7 +178,7 @@ function ranked(query) {
   const subject = subjects.findIndex(names => names.some(name => text.startsWith(clean(name) + ' ')));
   const predicate = text.slice(text.indexOf(' ') + 1);
   const results = [];
-  for (const {hit, names, keys, body, boost, forms} of index) {
+  for (const {hit, names, keys, body, boost, forms} of entries(cards)) {
     if(hit.kind==='free' && !packs.some(p=>p.id===hit.pack) && !names.includes(text))continue;
     if (hit.kind==='free' && !names.includes(text) &&
         !terms.some(t=>['libre','generateur','freeform','generator','phrase'].includes(t))) continue;
@@ -252,12 +273,12 @@ function wordJump(results, text) {
   return {...topicHits.get(card.group), item:card.item};
 }
 
-export function suggestions(query) {
+export function suggestions(query,cards) {
   const text = clean(query || '');
   if (!text) return [];
   const filtered = typedTopic(text);
   if (filtered) return [filtered];
-  const results = ranked(query);
+  const results = ranked(query,cards);
   if (['running','jogging','course a pied','correr'].includes(text)) {
     results.sort((a,b)=>Number(b.hit.collection==='course')-Number(a.hit.collection==='course'));
   }

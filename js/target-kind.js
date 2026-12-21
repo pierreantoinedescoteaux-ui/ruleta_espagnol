@@ -1,3 +1,4 @@
+import { metadata } from './taxonomy.js';
 import { VERBS, TENSES } from './verbs.js';
 import { conjugate } from './conjugate.js';
 
@@ -20,7 +21,9 @@ export function classify(es, pos) {
 }
 
 export function targetLabel(card) {
-  const {es,pos}=card.source || card;
+  const target=card.source || card;
+  const {es}=target;
+  const pos=target.pos || metadata(target).pos;
   return {word:'Mot',chunk:'Expression',sentence:'Phrase'}[classify(es,pos)];
 }
 

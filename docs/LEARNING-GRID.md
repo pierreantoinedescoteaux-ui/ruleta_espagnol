@@ -1,29 +1,29 @@
 # Ruleta • Learning paths
 
-Relieve 1.12.0 is the baseline. Brújula 1.20 is the test build on feature/brujula. The Colombia map will host the general course. That migration is pending. [Roadmap](ROADMAP.md) · [Sources](#evidence)
+Memoria 1.25.0 is the current test build. Relieve 1.12.0 is the baseline. The general course on the Colombia map is planned.
 
 ## Grid
 
-The map still teaches conjugation in both builds. The future Général path takes learners across Colombia. Verbes, Vocabulaire and Situations stay independently accessible.
+The map still teaches conjugation. The future Général path takes learners across Colombia. Verbes, Vocabulaire and Situations stay independently accessible.
 
 | Exercise | Général | Verbes | Vocabulaire | Situations | Révision | Shared cue |
 |---|---|---|---|---|---|---|
 | First encounter | → | → | ◐ | ◐ | — | Hear it · meaning |
-| Mots · choose | → | ✓ | ✓ | ✓ | → | Answer + example |
+| Mots · choose | → | ✓ | ✓ | ✓ | ◐ | Answer + example |
 | Picture choice | + | — | + | + | — | Reveal label |
 | De mémoire | → | ✓ | ✓ | ✓ | ✓ | Speak or type |
 | Complete a sentence | → | ✓ | ◐ | ✓ | ◐ | Reveal full line |
-| Phrases · vary forms | → | → | ◐ | ✓ | — | Tense table |
-| Pratique libre | → | → | ◐ | ◐ | — | Vary each turn |
+| Phrases · vary forms | → | → | ◐ | ✓ | ◐ | Tense table |
+| Pratique libre | → | → | ◐ | ◐ | ◐ | Vary each turn |
 | Dialogue · take turns | → | — | ◐ | ✓ | — | Reply + translation |
 | Roulette | — | ✓ | — | — | ✓ | Spin + model line |
 | Targeted conjugation | → | ✓ | ◐ | ✓ | ✓ | Highlight ending |
 | Règles · word families | → | — | ✓ | — | → | Show pattern |
 | Histoires · travel | → | — | — | ✓ | — | Scene change |
-| Sprint · timed | → | → | ◐ | ✓ | → | Build the band |
+| Sprint · timed | → | → | ◐ | ✓ | ◐ | Build the band |
 | Défi · checkpoint | + | ✓ | ◐ | ✓ | — | Stars · XP · manual exit |
 
-✓ Relieve · ◐ Brújula preview · → Proposed reuse · + New design · — Omit. A check means the tool exists somewhere on that path. For instance, Relieve has a targeted café exercise. Sprint stays optional. Révision spans all paths.
+✓ Relieve · ◐ Current preview · → Proposed reuse · + New design · — Omit. A check means the tool exists somewhere on that path. For instance, Relieve has a targeted café exercise. Sprint stays optional. Révision spans all paths.
 
 ## Paths
 
@@ -35,7 +35,7 @@ At a glance. The two middle columns describe the product and current work. The r
 | Verbes | Six cities, 24 grammar stops, spinning reels and swipeable verb tables. | Filter by ending, regularity and tense. Open a translated table or drill a family. | One simple family and tense path. Consider a Medellín workshop with changing tools and a cable car. | One beat per reel. A short flourish on passing a tense challenge. |
 | Vocabulaire | Illustrated categories, a notebook, choice and recall. | 33 miniatures. Switch between parent and child groups, see noun gender and use the toucan dictionary. | A shoe, heart or cup reacts to a streak. Keep answer choices still. | Layer instruments in Sprint. A small translated cheer follows a streak. |
 | Situations | 3D plaza, rendered venues and dialogues. | Shared dialogue roles for Gym, Café and Salsa. Intro in Mots. Gym lifts after five successful answers. | Extend the Gym approach to other venues. | Match the action to a short rhythm. A local voice says ¡Eso! with Voilà ! beneath. |
-| Révision | Due words and verb errors. | Mes erreurs groups missed meanings, repairs and conjugations. | Bring back the original card or scene. Mark a recovery discreetly. | Optional soft confirmation. Skip long celebrations during correction. |
+| Révision | [Mémoire](MEMORY.md) combines seen vocabulary and supports conjugation of familiar verbs. | Home play, four color bands and book. Shared audio, checkpoints and dancers. Mes erreurs still targets mistakes. |
 
 Recorded local cheers and location-specific finales remain design targets. Existing Spanish pop-ups include French glosses. Device speech can read examples.
 

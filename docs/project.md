@@ -1,6 +1,10 @@
 # Ruleta handoff
 
-**Rotación 1.24.0 • feature/rotacion.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Memoria 1.25.0 • feature/memoria.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+
+## Memoria 1.25.0
+
+[Cross-topic practice and shared behavior audit](MEMORY.md) connects activity across books, vocabulary review, Sprint, verb drills, form search and roulette. Nine previously skipped topic verbs now reach the open roster. Previous level awards remain intact. The [everyday checklist](COVERAGE.md#the-49-checks) still has 49 candidates for content review.
 
 ## Rotación 1.24.0
 

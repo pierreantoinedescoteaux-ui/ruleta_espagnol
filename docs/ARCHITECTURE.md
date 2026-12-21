@@ -61,6 +61,10 @@ The offline sprite uses a selected subset of [Phosphor Icons](https://github.com
 - `js/verb-roster.js` supplies the same conjugations for lessons, table, filters, roulette and review. Resolve curated examples first, then the [offline forms](VERB-DATA.md). A supported private verb joins Tous and Mon carnet. The 20/40 subsets remain fixed. Retain inactive review evidence after deletion without scheduling removed personal verbs. Never infer regularity from an ending alone.
 - `js/notebook-ui.js` loads on demand. The service worker caches the editor and [dictionary](DICTIONARY.md) for offline use. Import suggests a spelling, translation and type. The learner chooses a meaning and category before saving. Never replace the reviewed course with generated candidates. Keep the dictionary data license and history links intact.
 
+## Cross-topic review
+
+[The audit](MEMORY.md) identifies shared and independent behavior. `study-cards.js` resolves published and private review keys. `memory.js` projects existing word and verb evidence into a temporary practice set. `review.js` owns the four bands and ordering. `memory-ui.js` launches the regular word flow or passes a verb subset to `makeSession`. Importing or deleting a notebook card replaces the cards array and invalidates both search and membership indexes.
+
 ## Ritmo word evidence
 
 Existing keyFor resolves the Spanish/French pair or a stable explicit ID. Matching headwords do not by themselves identify a meaning. The optional evidence object on ruleta.v1 holds per-key boolean flags for shown, recognized, assisted, recalled, known and missed. Missing records start empty. Legacy positive wordReview levels preserve Sprint eligibility. A successful independent recall can unlock speed practice early without changing the due date. A miss or assisted recall suspends eligibility until a new independent success. A correct supported choice schedules review. It cannot unlock Sprint. Metadata-only notebook edits retain history. Changing the ES/FR pair removes obsolete review evidence for that personal ID.

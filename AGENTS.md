@@ -10,7 +10,7 @@ Keep [the learner’s content queue](docs/CONTENT-QUEUE.md) grouped by category,
 
 For every new or expanded category, subject or situation, follow the [production workflow](docs/TOPIC-WORKFLOW.md). Run `node scripts/topic-brief.mjs` with a title, kind and practical goal before and after the work. Source, build and connect the deliverables for each row. Record what shipped, what was reused, what is missing and why. A visual or audio decision alone does not finish the task.
 
-Maintain one implementation per shared behavior. Improve the common engine, component or resolver and pass data or configuration from each screen. Exercise changes on more than one consumer, including a narrow category and a broader topic where applicable. Verify private additions, existing progress and backward compatibility. Document any remaining independent paths.
+Maintain one implementation per shared behavior. Improve the common engine, component or resolver and pass data or configuration from each screen. Exercise changes on more than one consumer, including a narrow category and a broader topic where applicable. Verify private additions, existing progress and backward compatibility. Document any remaining independent paths. For changes to progress, membership or exercise scheduling, check the [shared behavior audit](docs/MEMORY.md#shared-behavior-audit) and add a cross-screen regression before closing a gap.
 
 ## Before a complex feature or sprint
 

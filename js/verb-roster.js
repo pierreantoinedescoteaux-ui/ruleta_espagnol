@@ -1,5 +1,7 @@
 // One resolver for tables, filters, roulette and review. Only inflect a
 // single supported lemma. Never infer regularity from -ar/-er/-ir alone.
+import {uniqueCards} from './catalog.js';
+import {metadata} from './taxonomy.js';
 import {VERBS,TENSES} from './verbs.js';
 import {extraVerb} from './extra-verbs.js';
 
@@ -10,19 +12,30 @@ export function resolveVerb(value, card) {
   const inf = value?.trim().normalize().toLowerCase();
   if (!inf || (card?.pos && card.pos!=='Verbe')) return null;
   if (base.has(inf)) return base.get(inf);
+  if (!card && builtins.has(inf))return builtins.get(inf);
   if (inf===gym.inf) return gym;
   const extra = extraVerb(inf);
   return extra ? {...extra, imported:true, fr:card?.fr || ''} : null;
 }
 
+// The ordered core supplies the fixed beginner subsets. Every other catalog
+// verb with a verified paradigm participates in the open tools automatically.
+const builtins=new Map(base);
+for(const card of uniqueCards){
+  if(metadata(card).pos!=='Verbe')continue;
+  const v=resolveVerb(card.es,card);
+  if(v && !builtins.has(v.inf))builtins.set(v.inf,v);
+}
+export const catalogVerbs=[...builtins.values()];
+
 export function roster(st) {
-  const all = new Map(base), mine = new Map();
+  const all = new Map(builtins), mine = new Map();
   for (const card of st.notebook?.cards || []) {
     if (card.pos!=='Verbe') continue;
     const v=resolveVerb(card.es, card);
     if (!v || mine.has(v.inf)) continue;
     mine.set(v.inf,v);
-    all.set(v.inf,v);
+    if(!all.has(v.inf))all.set(v.inf,v);
   }
   const mode=st.settings.pool;
   const active=mode==='mine' && mine.size ? [...mine.values()] :

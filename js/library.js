@@ -1,9 +1,9 @@
 // One read-only view of the catalog and the learner's current notebook.
 // Keep course membership, item links and the original review IDs intact.
-import {topics} from './catalog.js';
+import {topics,places} from './catalog.js';
 import {collections,facets,facetAliases,subjectAliases,extraLabels,metadata,wordClass} from './taxonomy.js';
 import {wordGroups} from './word-building.js';
-import {relatedLists,exampleLines} from './group-practice.js';
+import {relatedLists,exampleLines,scenes} from './group-practice.js';
 import {personalResults} from './notebook.js';
 
 const clean=s=>(s || '').trim().toLowerCase().normalize('NFD').replace(/n\u0303/g,'ñ')
@@ -16,10 +16,19 @@ const additionalVerbs=verbCards.filter(c=>!verbList.items.includes(c));
 const groups=[...topics,...collections,...facets];
 const labels=new Map();
 const parents=new Map();
+// A venue may have a composite practice group. Keep its authored cards
+// (e.g. the three bus questions) and share additions with its topic.
+const venueGroups=new Map();
 for (const group of groups) {
   const i=topics.indexOf(group);
   if (wordGroups.includes(group) || group.field==='type' || group===verbList) continue;
   const names=[group.title,...(group.aliases||[]),facetAliases[group.title],subjectAliases[i],extraLabels[i]];
+  const place=places.find(p=>p.slug===scenes[i]);
+  if(place){
+    venueGroups.set(group,place.group);
+    // A broad search hint like "sport" cannot identify a gym card.
+    names.push(place.slug,place.title,place.label,place.group.title);
+  }
   for (const raw of names.filter(Boolean).flatMap(n=>n.split('|'))) {
     const key=clean(raw);
     if(!labels.has(key)) labels.set(key,new Set());
@@ -65,6 +74,7 @@ function membership(card) {
       if(parents.has(group))set.add(parents.get(group));
     }
   }
+  for(const group of set) if(venueGroups.has(group))set.add(venueGroups.get(group));
   return set;
 }
 
