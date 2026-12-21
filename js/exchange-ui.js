@@ -83,6 +83,17 @@ export function farewellIntent(turn,text,candidates=[]) {
   return match;
 }
 
+// Even a recognized reply can be followed by a reason or another clause.
+// Allow a short beat for complete replies and the full pause for fragments.
+export function replyDelay(turn,candidates) {
+  const text=candidates[0];
+  const key=value=>value.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  const said=key(text);
+  const models=turn.options.flatMap(o=>[o.es,...(o.alternatives || [])]);
+  if(!said || said.split(' ').length>5 || models.some(model=>key(model).startsWith(said+' ')))return;
+  if(matchIntent(turn,text,candidates)>=0 || farewellIntent(turn,text,candidates))return 800;
+}
+
 export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
   const dialog=panel.closest('dialog');
   const root=add(panel,'div','exchange');
@@ -396,7 +407,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
         }
         choose(index,false,text);
         return true;
-      },'es',auto);
+      },'es',auto,{settleMs:candidates=>replyDelay(turn,candidates)});
     }
     restoreMic=()=>{if (!mic.childElementCount && form.isConnected) bind(false)};
     bind(true);

@@ -244,6 +244,7 @@ export function renderContexts(root, requested, st, persist) {
         add(response,'p',task ? item.fr : item.translation);
         if(!task) {
           const go=add(response,'button',quiz.done()?'En situation →':'Continuer →','ctx-go');
+          if(right && btn.dataset.spoken)go.dataset.advance='spoken';
           go.onclick=()=>{turn=quiz.next();ask();get('.ctx-prompt h2').focus({preventScroll:true})};
           go.focus({preventScroll:true});
         } else {
@@ -276,7 +277,7 @@ export function renderContexts(root, requested, st, persist) {
         response.scrollIntoView({block:'nearest'});
       };
     }
-    bindVoice=(auto=true)=>voiceChoices(work,choices.children,'es',auto);
+    bindVoice=(auto=true)=>voiceChoices(work,choices.children,'es',auto,task ? false : item.es);
     bindVoice();
     const more=add(work,'div','','ctx-more');
     add(more,'button','De mémoire','ctx-link').onclick=()=>{

@@ -20,7 +20,7 @@ import { guidance } from './lesson.js';
 import { hint, explain } from './conjugate.js';
 import { VERBS, TENSES } from './verbs.js';
 import { openSprint } from './sprint.js';
-import { pauseVoice, choiceIndex, voiceInput } from './voice-input.js';
+import { pauseVoice, choiceIndex, voiceInput, voiceChoices, quickWord } from './voice-input.js';
 import { observe, needsArticle, recordWord } from './review.js';
 import { introduce } from './introduce.js';
 import { sfx, speak, hasVoice } from './audio.js';
@@ -240,6 +240,8 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
   });
   const panel=add(body,'section','');
   const restore=event=>{
+    // A late close from the topic picker must not replace a fresh auto-listener.
+    if(panel.querySelector(".voice-input"))return;
     if(dialog.open && event.target!==dialog && !document.querySelector('dialog[open]:not(.free-round)')) bind?.(false);
   };
   document.addEventListener('close',restore,true);
@@ -428,11 +430,11 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
         field.setAttribute('autocorrect','off');
         field.placeholder=whole?'Ta phrase en espagnol':'Ta réponse en espagnol';
         field.setAttribute('aria-label',field.placeholder);
-        const check=(text,spoken=false)=>{
+        const check=(text,spoken=false,immediate=false)=>{
           if(!text.trim())return false;
           const result=assessTurn(task,text.trim());
           if(spoken && !result.right){field.value=text;return false}
-          finish(result);
+          finish(result,immediate);
           return true;
         };
         form.onsubmit=e=>{e.preventDefault();check(field.value)};
@@ -449,17 +451,20 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
           actions.firstChild.disabled=true;
         },'quiz-back');
         button(actions,'Je ne sais pas',()=>finish(assessTurn(task,'')),'quiz-back');
-        bind=auto=>{dispose=voiceInput(mic,text=>check(text,true),'es',auto)};
+        bind=auto=>{dispose=voiceInput(mic,(text,candidates,immediate)=>check(text,true,immediate),
+          'es',auto,{quick:type==='recall' ? quickWord(card.es) : undefined})};
       } else {
         const options=row?.options || task.options;
         const list=add(work,'div','','quiz-choices');
-        const choices=options.map(option=>button(list,option,()=>finish(assessTurn(task,option))));
+        const choices=options.map(option=>button(list,option,event=>
+          finish(assessTurn(task,option),!!event.currentTarget.dataset.spoken)));
         choices.forEach(c=>c.lang='es');
-        bind=auto=>{dispose=voiceInput(work,(text,candidates)=>{
-          const answers=row?options.map(option=>{
+        if(!row)bind=auto=>{dispose=voiceChoices(work,choices,'es',auto,card.es)};
+        else bind=auto=>{dispose=voiceInput(work,(text,candidates)=>{
+          const answers=options.map(option=>{
             const variant={...row,alternatives:[],es:row.before+option+row.after};
             return option+' / '+sentenceTarget(variant,text);
-          }):options;
+          });
           const i=choiceIndex(text,answers,candidates);
           if(i<0)return false;
           choices[i].click();
@@ -468,7 +473,7 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
       bind(true);
     }
 
-    function finish(result){
+    function finish(result,immediate=false){
       if(marked || !work.isConnected)return;
       bind=null;
       dispose?.();
@@ -549,7 +554,9 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
       } else {
         const gate=commit();
         if(!gate)announce();
-        button(panel,'Continuer',()=>advance(gate),'quiz-next').focus({preventScroll:true});
+        const go=button(panel,'Continuer',()=>advance(gate),'quiz-next');
+        if(right && immediate)go.dataset.advance='spoken';
+        go.focus({preventScroll:true});
         if(!gate && mode==='words' && recentWords.length===5)
           button(panel,'Ces mots de mémoire',()=>changeMode('recall',recentWords.slice()),'quiz-back flow-memory');
       }

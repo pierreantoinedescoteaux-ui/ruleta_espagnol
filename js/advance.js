@@ -14,10 +14,11 @@ export function canAdvance(button) {
 // Restart the delay when its setting changes, including a switch to manual.
 export function advanceClock() {
   let duration, remaining, last;
-  return (now, seconds, held) => {
+  return (now, seconds, held, immediate=false) => {
     const delay = Number.isFinite(seconds) && seconds >= 0 ? seconds * 1000 : 3000;
     if (duration !== delay) remaining = duration = delay;
     else if (last != null && !held) remaining = Math.max(0, remaining - (now-last));
+    if(immediate && duration)remaining=0;
     last = held ? null : now;
     return {fraction: duration ? remaining/duration : 1, due: !!duration && !held && !remaining};
   };
@@ -64,7 +65,7 @@ export function setupAdvance(state) {
       const owner = button.closest('dialog');
       const scope = owner || button.closest('.view') || button.parentElement;
       const hold = blocked || timer.paused || owner!==top || scope?.querySelector('details[open]:not([hidden])');
-      const {due,fraction} = timer.tick(now,seconds,hold);
+      const {due,fraction} = timer.tick(now,seconds,hold,button.dataset.advance==='spoken');
       button.style.setProperty('--remaining',fraction);
       if (due && button.isConnected && canAdvance(button) && button.getClientRects().length) {
         button.click();

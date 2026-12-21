@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createExchange } from '../js/exchange.js';
-import { matchIntent } from '../js/exchange-ui.js';
+import { matchIntent, replyDelay } from '../js/exchange-ui.js';
 
 test('each approved line resolves to a single intent without changing the scene',()=>{
   for (const id of ['coffee','feel','run']) for (const initiator of [true,false]) {
@@ -77,4 +77,13 @@ test('all reviewed alternatives remain unambiguous across the new scenes',()=>{
       scene.choose(turn.target??0);
     }
   }
+});
+
+test('use a medium pause for an understood reply but keep the full pause for fragments and long sentences',()=>{
+  const turn={options:[{es:'Sí, por favor.',alternatives:['Sí']},{es:'No, gracias.'},{es:'Quiero caminar media hora en el parque.'}]};
+  assert.equal(replyDelay(turn,['Sí, por favor.']),800);
+  assert.equal(replyDelay(turn,['Sí']),undefined);
+  assert.equal(replyDelay(turn,['No, gracias.','Sí']),undefined);
+  assert.equal(replyDelay(turn,['Quiero caminar']),undefined);
+  assert.equal(replyDelay(turn,['Quiero caminar media hora en el parque.']),undefined);
 });

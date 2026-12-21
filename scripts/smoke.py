@@ -155,6 +155,8 @@ def sprint(page, url):
         if turn == 0:
             page.click('.sprint .voice-input button')
             page.evaluate("a=>rec.onresult({results:[[{transcript:a}]]})",answer)
+            page.wait_for_function("document.querySelector('.sprint .quiz-label').textContent.startsWith('2 / 30')", timeout=1000)
+            continue
         else:
             page.locator('.sprint .quiz-choices').get_by_text(answer, exact=True).click()
         page.wait_for_selector('.sprint .quiz-panel')
@@ -214,7 +216,7 @@ def recall(page, url):
     page.click('#word-review')
     page.wait_for_function('!!window.rec')
     page.evaluate("rec.onresult({results:[[{transcript:'El gimnasio.'}]]})")
-    page.click('.recall .quiz-next')
+    page.wait_for_function("document.querySelector('.recall h2').innerText.includes('1 / 1')",timeout=750)
     assert '1 / 1' in page.inner_text('.recall h2')
     page.click('.recall .quiz-next')
     page.wait_for_selector('#word-review',state='hidden')
@@ -1125,11 +1127,69 @@ def brujula(page,url):
     assert page.locator('.exchange-options button').count()==2
 
 
+def agil(page,url):
+    mock_speech(page)
+    page.goto(url+'#situations/gym')
+    page.wait_for_selector('.set-pick')
+    # Use a stable reviewed set. The order of its five cards is random.
+    page.select_option('.set-pick',label='Repérer le matériel')
+    page.wait_for_function('!!window.rec')
+    target=page.inner_text('.ctx-prompt .new-cue strong')
+    page.evaluate("""target=>{
+      const part=(text,isFinal)=>Object.assign([{transcript:text}],{isFinal});
+      const [first,...rest]=target.split(' ');
+      window.gymRec=rec;
+      window.firstPart=part(first,true);
+      rec.onresult({results:[firstPart,part(rest.join(' '),false)]});
+    }""",target)
+    page.wait_for_timeout(850)
+    assert page.is_visible('.ctx-prompt .new-cue')
+    assert page.evaluate('rec===gymRec')
+    # The exact final result may advance as soon as automatic playback finishes.
+    page.evaluate("""target=>{
+      Object.defineProperty(speechSynthesis,'speaking',{configurable:true,value:true,writable:true});
+      speechSynthesis.speaking=false;
+      rec.onresult({resultIndex:1,results:[firstPart,Object.assign([{transcript:target.split(' ').slice(1).join(' ')}],{isFinal:true})]});
+      speechSynthesis.speaking=true;
+    }""",target)
+    assert page.is_visible('.ctx-go[data-advance=spoken]')
+    page.wait_for_timeout(170)
+    assert page.is_visible('.ctx-go')
+    page.evaluate("speechSynthesis.speaking=false")
+    page.wait_for_selector('.ctx-prompt .new-cue',timeout=750)
+    assert target!=page.inner_text('.ctx-prompt .new-cue strong')
+    page.wait_for_function('!!window.rec')
+    assert page.evaluate('rec!==gymRec')
+    # A tap still gets the usual time to read the example.
+    page.locator('.ctx-choices').get_by_text(page.inner_text('.ctx-prompt .new-cue strong'),exact=True).click()
+    page.wait_for_selector('.ctx-go.advance-next')
+    assert not page.get_attribute('.ctx-go','data-advance')
+    page.goto(url+'#accueil')
+    page.click('#free-topics [data-free=theme-21]')
+    page.click('.topic-mix')
+    page.wait_for_function('!!window.rec')
+    word=page.inner_text('.free-round .new-cue strong')
+    page.evaluate("w=>rec.onresult({results:[Object.assign([{transcript:w}],{isFinal:true})]})",word)
+    page.wait_for_function("w=>document.querySelector('.free-round .new-cue strong')?.innerText!==w && !!document.querySelector('.free-round .new-cue')",arg=word,timeout=750)
+    page.click('.free-round .quick-gear')
+    page.select_option('#quick-settings [data-k=advanceSeconds]','0')
+    page.click('#quick-settings header button')
+    page.wait_for_selector('#quick-settings',state='detached')
+    if not page.evaluate('!!window.rec'):
+        page.click('.free-round .voice-input button')
+    page.wait_for_function('!!window.rec')
+    word=page.inner_text('.free-round .new-cue strong')
+    page.evaluate("w=>rec.onresult({results:[Object.assign([{transcript:w}],{isFinal:true})]})",word)
+    page.wait_for_selector('.free-round .quiz-next[data-advance=spoken]')
+    assert not page.is_visible('.free-round .advance-pause')
+    assert page.is_visible('.free-round .quiz-panel')
+
+
 def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

@@ -1,6 +1,6 @@
 # Ruleta handoff
 
-**Brújula 1.20.0 • feature/brujula.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Ágil 1.20.1 • feature/agil.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
 
 Reviewed origin/main a66e427. Read CONTEXT.md for the original brief. The user wants a beginner-friendly first round and a more immersive Colombian setting. Preserve the existing French UI, offline support, local progress and active recall. Reuse suitable code and libraries. Prefer generated art for scenes.
 
@@ -157,3 +157,10 @@ All 30 practice sets now have miniatures. Learners can filter verb lists and dri
 ## Encuentro • reviewed conversation patterns
 
 The eight design decisions are recorded in [learner decisions](LEARNER.md) and [practice](TOPIC-PRACTICE.md). The first sequential trials joined Gym to body parts and Café to snacks. The same mechanism covers Salsa, animals and the social coffee pack. Review the [content queue](CONTENT-QUEUE.md) before expanding, then [check the generated examples](RELATED.md). The separate [voice audit](VOICE-SOURCES.md) found a possible crowd layer. No solo cheer has been shipped.
+
+
+## Ágil 1.20.1 • Spoken pacing
+
+The learner found that short vocabulary answers incurred both a pause for more speech and a feedback countdown. In word recognition and recall, a matching final transcript of up to three words can bypass both waits. Answer playback, manual mode and decisions still take priority. Tap, typing, errors and correction rounds retain normal feedback. Sprint respects its study breaks and milestones.
+
+Short recognized replies in the free conversation engine allow 800 ms for a continuation. Unrecognized, incomplete and longer replies keep the 1,250 ms pause. Speech restarts that clock. The initial silence window is unchanged. These are app timers after the browser reports speech. Recognition latency remains device-dependent.

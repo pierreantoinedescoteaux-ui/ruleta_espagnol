@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { choiceIndex, voiceChoices, voiceInput, stopVoice } from '../js/voice-input.js';
+import { quickWord, choiceIndex, voiceChoices, voiceInput, stopVoice } from '../js/voice-input.js';
 
 test('whole answer matching preserves accents and rejects ambiguous alternatives', () => {
   assert.equal(choiceIndex('¡Café!', ['el café', 'café']), 1);
@@ -184,4 +184,69 @@ test('denial suppresses future automatic attempts', t => {
   voiceInput(host, () => {});
   t.mock.timers.tick(500);
   assert.equal(sessions.length, 1);
+});
+
+test('a final short target skips settling, including an article split across two results', t=>{
+  const {host,sessions}=fixture(t,false);
+  t.mock.timers.enable({apis:['Date','setTimeout','setInterval']});
+  const answer=[];
+  const buttons=['la máquina','la caminadora'].map(textContent=>({
+    dataset:{},textContent,isConnected:true,click(){answer.push([textContent,this.dataset.spoken])}
+  }));
+  voiceChoices(host,buttons,'es',false,'la máquina');
+  host.child.children[0].onclick();
+  const first=result(true,'La');
+  const mic=sessions[0];
+  mic.onresult({results:[first]});
+  t.mock.timers.tick(1000);
+  mic.onresult({results:[first,result(false,'máquina')]});
+  t.mock.timers.tick(1400);
+  assert.deepEqual(answer,[]);
+  mic.onresult({results:[first,result(true,'máquina.')]});
+  assert.deepEqual(answer,[['la máquina','true']]);
+  assert.ok(mic.stopped);
+  mic.onend();
+  t.mock.timers.tick(1800);
+  assert.equal(answer.length,1);
+});
+
+test('no shortcut for an incorrect choice, an incomplete label or an ambiguous result',t=>{
+  const {host,sessions}=fixture(t,false);
+  t.mock.timers.enable({apis:['Date','setTimeout','setInterval']});
+  const selected=[];
+  const buttons=['la máquina','la caminadora'].map(textContent=>({
+    dataset:{},textContent,isConnected:true,click(){selected.push([textContent,this.dataset.spoken])}
+  }));
+  voiceChoices(host,buttons,'es',false,'la máquina');
+  const button=host.child.children[0];
+  for(const values of [['la'],['la máquina','la caminadora'],['la caminadora']]){
+    button.onclick();
+    sessions.at(-1).onresult({results:[result(true,...values)]});
+    t.mock.timers.tick(1249);
+    assert.equal(selected.length,0);
+    t.mock.timers.tick(1);
+  }
+  assert.deepEqual(selected,[['la caminadora',undefined]]);
+  assert.equal(quickWord('la máquina')(['maquina','la máquina']),false);
+  assert.equal(quickWord('la máquina')(['la maquina']),false);
+  assert.equal(quickWord('¿Qué entrenas hoy?'),undefined);
+  assert.equal(quickWord('a la salida del metro'),undefined);
+});
+
+test('free replies allow another clause during the shorter pause', t=>{
+  const {host,sessions}=fixture(t,false);
+  t.mock.timers.enable({apis:['Date','setTimeout','setInterval']});
+  const answers=[];
+  voiceInput(host,(text,_,fast)=>answers.push([text,fast]),'es',false,{settleMs:()=>800});
+  host.child.children[0].onclick();
+  const first=result(true,'Sí');
+  sessions[0].onresult({results:[first]});
+  t.mock.timers.tick(790);
+  sessions[0].onspeechstart();
+  t.mock.timers.tick(1000);
+  sessions[0].onresult({results:[first,result(true,'por favor')]});
+  t.mock.timers.tick(799);
+  assert.deepEqual(answers,[]);
+  t.mock.timers.tick(1);
+  assert.deepEqual(answers,[['Sí por favor',false]]);
 });

@@ -152,12 +152,13 @@ export function openQuiz(group,st,save,onAttempt) {
         feedback.append(starButton(item.source || item));
 
         const next = add(body, 'button', quiz.done() ? 'Voir mon score' : 'Continuer', 'quiz-next');
+        if(right && button.dataset.spoken)next.dataset.advance='spoken';
         next.onclick = advance;
         next.focus({ preventScroll: true });
         next.scrollIntoView({ block: 'nearest' });
       };
     }
-    clearVoice = voiceChoices(body, list.children, group.to || 'es');
+    clearVoice = voiceChoices(body, list.children, group.to || 'es', true, item.es);
   }
   document.body.append(modal);
   modal.showModal();

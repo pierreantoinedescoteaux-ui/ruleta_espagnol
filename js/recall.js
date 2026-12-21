@@ -3,7 +3,7 @@ import { renderCorrection } from './correction.js';
 import { playAnswer } from './playback.js';
 import { checkWord, needsArticle, recordWord } from './review.js';
 import { keyFor, starButton } from './stars.js';
-import { voiceInput } from './voice-input.js';
+import { voiceInput, quickWord } from './voice-input.js';
 import { hasVoice, speak, sfx } from './audio.js';
 
 // This short queue drills one word in context. It cannot award recall for
@@ -90,7 +90,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt) {
     const submit = add(form,'button','Vérifier','quiz-next');
     submit.type = 'submit';
     let helped = false, answered = false;
-    const reveal = (text, rating) => {
+    const reveal = (text, rating, immediate=false) => {
       if (answered) return;
       answered = true;
       stop();
@@ -131,6 +131,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt) {
         add(body,'p',unaided ? 'Prochain rappel · '+date : 'À reprendre dans 10 minutes','recall-date');
       }
       const go = add(body,'button',bar.value===queue.length ? 'Voir le bilan' : 'Continuer','quiz-next');
+      if(exact && immediate)go.dataset.advance='spoken';
       go.onclick = next;
       go.focus({preventScroll:true});
       modal.scrollTop = 0;
@@ -144,14 +145,14 @@ export function openRecall(st, persist, cards, repair = false, onAttempt) {
       const text = field.value.trim();
       if (text) reveal(text,checkWord(text,card));
     };
-    stop = voiceInput(form, text => {
+    stop = voiceInput(form, (text,candidates,immediate) => {
       field.value = text;
       const rating = checkWord(text,card);
       // An uncertain transcript remains editable without recording a miss.
       if (rating !== 'exact') return false;
-      reveal(text,rating);
+      reveal(text,rating,immediate);
       return true;
-    });
+    },'es',true,{quick:repair ? undefined : quickWord(card.es)});
     const actions = add(form,'div','','recall-actions');
     const hint = add(actions,'button','Un indice');
     hint.onclick = () => {

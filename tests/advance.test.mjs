@@ -50,3 +50,11 @@ test('feedback can advance but choices, celebrations and other actions require a
     assert.equal(canAdvance(button('Continuer',attrs)),false);
   assert.equal(canAdvance(button('Autre exercice',{advance:''})),true);
 });
+
+test('instant spoken feedback respects holds and manual advance',()=>{
+  const tick=advanceClock();
+  assert.equal(tick(0,3,true,true).due,false);
+  assert.equal(tick(400,3,false,true).due,true);
+  assert.equal(tick(500,0,false,true).due,false);
+  assert.equal(tick(600,3,false,false).due,false);
+});

@@ -292,7 +292,10 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
           bar.hidden = false;
           next();
         });
-        if (!studyBreak && !(total === Infinity && number % 15 === 0)) delete go.dataset.advance;
+        if (!studyBreak && !(total === Infinity && number % 15 === 0)) {
+          if (right && !repair && choice.dataset.spoken) go.dataset.advance='spoken';
+          else delete go.dataset.advance;
+        }
         go.focus();
       };
     }

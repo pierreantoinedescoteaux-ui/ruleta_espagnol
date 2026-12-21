@@ -1,12 +1,13 @@
 # Ruleta roadmap
 
-**Current test build • Brújula 1.20.0 • `feature/brujula`**
+**Current test build • Ágil 1.20.1 • `feature/agil`**
 [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
+| Ready to test | **Micro** skips the extra wait for complete, correct short vocabulary answers. Automatic playback finishes first. | Try *la máquina* in the gym. Verify the article alone keeps listening, then compare a wrong answer and Manuelle. |
 | Ready to test | **Animaux → Oiseaux** narrows both the book and practice. Each built-in list can launch Mix, Mots, De mémoire and sentence work. | Try *birds*, then *Insectes* with a single card. Dialogue needs a compatible role. Sprint needs four independent recalls. |
 | Ready to test | **Heure et durée** connects six durations to a route choice. | Search *conversation durée*. Level 3 can change the time or place. Test before expanding the rest of C02. |
 | Ready to test | **Toucan** finds Spanish and French words, English cues and saved cards. Tap Spanish reading text for meaning. | Try *treadmill* and *a paso suave*. Gender follows the Spanish noun. See [clue review](WORD-BUILDING.md). |

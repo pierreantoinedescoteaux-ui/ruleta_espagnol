@@ -47,7 +47,7 @@ function utterance(parts) {
 
 // One answer can span a short pause, but cannot continue into a different
 // question. A few browsers end before the learner has even begun speaking.
-export function captureAnswer({Recognition, lang, usable, canRetry, submit, fail, quick}) {
+export function captureAnswer({Recognition, lang, usable, canRetry, submit, fail, quick, settleMs}) {
   const parts = [];
   const backoff = [300, 850, 1700, 2400];
   let current, restart, settle, watchdog, idle, stopped = false;
@@ -68,10 +68,10 @@ export function captureAnswer({Recognition, lang, usable, canRetry, submit, fail
     fail('interrupted');
     return false;
   }
-  function finish(candidates) {
+  function finish(candidates, immediate = false) {
     if (!live()) return;
     abort();
-    submit(candidates);
+    submit(candidates, immediate);
   }
   function activity() {
     clearTimeout(settle);
@@ -122,11 +122,12 @@ export function captureAnswer({Recognition, lang, usable, canRetry, submit, fail
         if (!parts.length) return;
         speaking = false;
         const candidates = utterance(parts);
-        // Older engines without a final/interim distinction supply one
-        // completed utterance. Timed play also accepts a clear choice now.
-        if (event.results[event.resultIndex ?? 0]?.isFinal == null || quick?.(candidates))
-          return finish(candidates);
-        settle = setTimeout(() => finish(candidates), 1250);
+        // A caller may identify a complete short answer, never an interim
+        // hypothesis. Otherwise keep listening for the next segment.
+        if (quick?.(candidates)) return finish(candidates,true);
+        if (event.results[event.resultIndex ?? 0]?.isFinal == null) return finish(candidates);
+        const delay=settleMs?.(candidates) ?? 1250;
+        settle = setTimeout(() => finish(candidates), delay);
       };
       function ended(error='no-speech') {
         if (!own() || !live()) return;

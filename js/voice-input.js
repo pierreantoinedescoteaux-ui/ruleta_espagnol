@@ -31,20 +31,36 @@ export function choiceIndex(text, labels, candidates = [text]) {
   return primary && hits.length === 1 ? hits[0] : -1;
 }
 
-export function voiceChoices(container, buttons, lang = 'es', auto = true, quick = false) {
+// A short vocabulary target can include an article or a modifier. Never
+// finish on a stem, a guessed alternative, a question or a longer sentence.
+export function quickWord(expected) {
+  if(!expected || /[¿?¡!…]/u.test(expected))return;
+  const target=canonical(expected);
+  if(!target || target.split(' ').length>3)return;
+  return candidates=>canonical(candidates[0])===target;
+}
+
+// Sprint accepts any clear choice immediately. In vocabulary rounds only
+// the expected answer can shorten the feedback timer.
+export function voiceChoices(container, buttons, lang = 'es', auto = true, expected = false) {
   const options = [...buttons];
   const match = (text,candidates) => choiceIndex(text, options.map(b => b.dataset?.answer ?? b.textContent), candidates);
-  return voiceInput(container, (text, candidates) => {
+  const sprint=expected===true;
+  const complete=sprint ? ()=>true : quickWord(expected);
+  const quick=complete && (candidates=>complete(candidates) && match(candidates[0],candidates)>=0);
+  return voiceInput(container, (text, candidates, immediate) => {
     const index = match(text,candidates);
     const target = options[index];
     if (!target?.isConnected || target.disabled) return false;
+    if(immediate && target.dataset && (!sprint || quickWord(target.textContent)?.(candidates)))
+      target.dataset.spoken='true';
     target.click();
-  }, lang, auto, quick ? candidates => match(candidates[0],candidates)>=0 : undefined);
+  }, lang, auto, {quick});
 }
 
 // Only one optional, single-utterance session can own a question. A returned
 // cleanup function belongs to this turn and cannot cancel its successor.
-export function voiceInput(container, onTranscript, lang = 'es', auto = true, quick) {
+export function voiceInput(container, onTranscript, lang = 'es', auto = true, {quick,settleMs} = {}) {
   stopVoice();
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!locales[lang]) return noop;
@@ -101,11 +117,11 @@ export function voiceInput(container, onTranscript, lang = 'es', auto = true, qu
     if (!usable() || active) return;
     if (playingSpeech()) return pause('Attends la fin de la phrase.');
     active = captureAnswer({
-      Recognition, lang:locales[lang], usable, quick, canRetry:() => !denied,
-      submit(candidates) {
+      Recognition, lang:locales[lang], usable, quick, settleMs, canRetry:() => !denied,
+      submit(candidates,immediate) {
         const text = candidates[0];
         pause();
-        if (onTranscript(text, candidates) === false) {
+        if (onTranscript(text, candidates,immediate) === false) {
           status.textContent = 'Entendu « ' + text + ' ». ' + retry;
         } else cleanup();
       },
