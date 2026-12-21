@@ -128,3 +128,10 @@ test('duration and frequency readings distinguish time expressions from ordinary
   assert.match(read('Suelo ir por el parque.', 'suelo').lines[0],/^soler/);
   assert.deepEqual(read('En el suelo.', 'suelo').lines,['le sol']);
 });
+
+test('an invitation to come closer differs from seeing someone, and passing a number means sharing it',()=>{
+  assert.equal(read('Ven, te doy un abrazo.','ven').hint.es,'venir');
+  assert.match(read('¿Se ven seguido?','ven').lines[0],/^ver ·/);
+  assert.match(read('¿Me pasas tu número?','pasas').lines[0],/tu me donnes/);
+  assert.match(read('Pasas por el parque.','pasas').lines[0],/passer/);
+});

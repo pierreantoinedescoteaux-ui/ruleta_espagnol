@@ -12,7 +12,7 @@ import { goals, route as venueOrder } from './route-plan.js';
 import { verbButton } from './verb-sheet.js';
 import { readPlace, guidance, venueArt } from './lesson.js';
 import { openDrill, practiceDeck, focus } from './drill.js';
-import { cheer } from './rewards.js';
+import { cheer, recordings } from './rewards.js';
 import { stopVoice } from './voice-input.js';
 import { renderContexts } from './contexts.js';
 import { studyCards } from './study-cards.js';
@@ -738,6 +738,31 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   // ---------- settings ----------
   $('pool-all').value=String(VERBS.length);
 
+  // Audition the same samples used by exercises, including in quick settings.
+  const clips=$('cheer-clips');
+  const clipStatus=$('cheer-status');
+  let lastSample=0;
+  function syncSamples(){
+    lastSample++;
+    for(const button of clips.children)button.disabled=!st.settings.sound;
+    clipStatus.textContent=st.settings.sound?'':'Active les effets sonores pour écouter.';
+  }
+  for(const [es,fr,name] of recordings){
+    const button=document.createElement('button');
+    button.type='button';
+    button.innerHTML='<svg width="20" height="20" aria-hidden="true"><use href="assets/symbols.svg#speaker-high"/></svg><span><b lang="es"></b><small></small></span>';
+    button.querySelector('b').textContent=es;
+    button.querySelector('small').textContent=fr;
+    button.setAttribute('aria-label','Écouter '+es);
+    button.onclick=async()=>{
+      const token=++lastSample;
+      clipStatus.textContent='';
+      window.speechSynthesis?.cancel();
+      const started=await sfx.praise(name);
+      if(token===lastSample && !started)clipStatus.textContent='Lecture indisponible. Réessaie dans un instant.';
+    };
+    clips.append(button);
+  }
   const prefs = document.querySelectorAll('#v-settings [data-k]');
   const tenseButtons = document.querySelectorAll('#v-settings [data-tense]');
   for (const field of prefs) {
@@ -745,6 +770,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       const value = field.type === 'checkbox' ? field.checked :
         /^\d+$/.test(field.value) ? Number(field.value) : field.value;
       st.settings[field.dataset.k] = value;
+      if(field.dataset.k==='sound')syncSamples();
       configureAudio(st.settings);
       persist();
     };
@@ -760,6 +786,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     };
   }
   function renderSettings() {
+    syncSamples();
     const {mine,all}=roster(st);
     $('pool-all').textContent='Tous ('+all.size+')';
     $('pool-mine').hidden=!mine.size;

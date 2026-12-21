@@ -1,6 +1,6 @@
 # Ruleta • Learning paths
 
-Selección 1.28.0 is the current test build. Relieve 1.12.0 is the baseline. The general course on the Colombia map is planned.
+Rituales 1.29.0 is the current test build. Relieve 1.12.0 is the baseline. The general course on the Colombia map is planned.
 
 ## Grid
 
@@ -29,7 +29,7 @@ The map still teaches conjugation. The future Général path takes learners acro
 
 At a glance. The two middle columns describe the product and current work. The right-hand columns are proposals. Use a single cue per moment and a still pose for reduced motion.
 
-| Path | Relieve 1.12 | Selección 1.28 preview | Proposed visuals and motion | Proposed sound and milestone |
+| Path | Relieve 1.12 | Rituales 1.29 preview | Proposed visuals and motion | Proposed sound and milestone |
 |---|---|---|---|---|
 | Général | No mixed course. The Colombia map serves grammar. | Map still serves grammar. | Choose a city, then follow a path between buildings across several unit sections. | A regional motif on arrival. A salsa or bachata pair dance and a full band after the unit. |
 | Verbes | Six cities, 24 grammar stops, spinning reels and swipeable verb tables. | Filter by ending, regularity and tense. Open a translated table or drill a family. | One simple family and tense path. Consider a Medellín workshop with changing tools and a cable car. | One beat per reel. A short flourish on passing a tense challenge. |
@@ -37,7 +37,7 @@ At a glance. The two middle columns describe the product and current work. The r
 | Situations | 3D plaza, rendered venues and dialogues. | Shared dialogue roles for Gym, Café and Salsa. Intro in Mots. Gym lifts after five successful answers. | Extend the Gym approach to other venues. | Match the action to a short rhythm. A local voice says ¡Eso! with Voilà ! beneath. |
 | Révision | Scheduled words and missed forms. | Mes mots shows five colors, filters and Tri express. Mémoire plays across topics, with Dialogue for compatible words and Sprint for four distinct recalled pairs. | Keep the progress colors beside each meaning. | Use the shared band, human cheers and dance milestones. |
 
-Four recorded Spanish cheers are available. Colombian recordings and location-specific finales remain design targets. Existing Spanish pop-ups include French glosses. Device speech can read examples.
+Six Spanish recordings are available in Réglages → Audio → Encouragements. Listen for them on successes 1, 3 and every fifth success, and at level unlocks. Colombian recordings and location-specific finales remain design targets. Existing Spanish pop-ups include French glosses. Device speech can read examples.
 
 ## Home
 
@@ -75,7 +75,7 @@ Pilot gate proposal. Require one unassisted production and one appropriate follo
 
 What happens in each exercise. Open a row in Grid for the same comparison. The final two columns are design ideas.
 
-| Exercise | Relieve 1.12 | Selección 1.28 preview | Proposed motion and sound | Proposed help and pop-up |
+| Exercise | Relieve 1.12 | Rituales 1.29 preview | Proposed motion and sound | Proposed help and pop-up |
 |---|---|---|---|---|
 | First encounter | Book and examples on demand | In-place cue with meaning, available example and optional audio | Reveal one card and play Spanish | Skip if familiar |
 | Mots · choose | Choice feedback | Cue on first exposure. Pause the 3 s countdown. | One tile settles on a beat | Brief correction |
@@ -114,7 +114,7 @@ Store evidence by stable sense and direction. Reuse the existing review schedule
 
 Relieve has five scored choices and interrupts the music during feedback. Ritmo separates scoring, music and the timer. Use these checks in playtests.
 
-| Rule | Selección preview | Test case |
+| Rule | Rituales preview | Test case |
 |---|---|---|
 | Length | 30 scored prompts, 5 short or continuous with 15-answer milestones. At 6 seconds continue untimed without penalty. | A learner can finish all 30 without rushing corrections. |
 | Music | Start with a quiet pulse. Add conga at 5, bass at 11, maracas at 18 and bongó at 26 correct first attempts. | Each unlock costs 5, 6, 7 then 8 more successes. At 10 plus a miss, the next success still unlocks bass. |
@@ -150,7 +150,7 @@ Relieve baseline and subsequent additions. The dictionary is for lookups. Card c
 | Verbes | 67 infinitives, five tenses including conditional, guided and free Roulette, targeted drills, A–Z quiz. | Conditional is outside the map. A tense skill does not measure general proficiency. |
 | Mon itinéraire | Five XP or badge chapters, ten travel lessons, 40 fill-in cues and five challenges. | Cocora, Salento, Cali, Medellín and Cartagena. Verb practice in stories. Not a mixed course. |
 | Situations | Café 4 goals, Gym 5, Salsa 2, Transports 3. 64 cards across 14 goals. | Goal selection is a bookmark. Four focal verbs for place phrases. |
-| Lexique · Selección | 571 meanings, 33 groups and 155 search lists. Shared modes and 14 lists with conversations. | The 170 everyday checks cover a sample. They do not establish a CEFR level. |
+| Lexique · Rituales | 571 meanings, 33 groups and 155 search lists. Shared modes and 14 lists with conversations. | The 170 everyday checks cover a sample. They do not establish a CEFR level. |
 | Lexique · Relieve | 281 distinct practice cards in 22 topics, including expressions, rules and verb meanings. 222 cards outside the four places. | 82 overlapping filters. Some sets are too small for choice rounds. 40 cards have English glosses. |
 | Lexique · Ritmo | 391 distinct cards in 25 topics. 135 overlapping filters. | 110 additional sense keys. Avoid counting the same verb multiple times. |
 | Practice · Brújula | 417 shared cards. 22 time cards include 6 durations that support 24 prompts and a route exchange. | Search birds or conversation durée. Compare la caminadora with caminar using the toucan. |

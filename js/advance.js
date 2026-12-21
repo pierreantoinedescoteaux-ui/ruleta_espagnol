@@ -1,3 +1,5 @@
+import { rewardBusy } from './audio.js';
+
 // Only feedback buttons opt in. Never infer an action from focus or position.
 const selector = 'button[data-advance], .lex-quiz button.quiz-next, .dialogue button.next, .cafe-lesson button.go, #v-contexts button.ctx-go';
 const labels = new Set(['Continuer','Continuer →','Phrase suivante','Phrase suivante →','En situation →','Voir le bilan','Voir mon score']);
@@ -60,7 +62,7 @@ export function setupAdvance(state) {
     const dialogs = document.querySelectorAll('dialog[open]');
     const top = dialogs[dialogs.length-1] || null;
     const voice = window.speechSynthesis;
-    const blocked = pressing || document.hidden || voice?.speaking || voice?.pending || document.querySelector('.word-gloss');
+    const blocked = pressing || rewardBusy() || document.hidden || voice?.speaking || voice?.pending || document.querySelector('.word-gloss');
     for (const [button,timer] of timers) {
       const owner = button.closest('dialog');
       const scope = owner || button.closest('.view') || button.parentElement;

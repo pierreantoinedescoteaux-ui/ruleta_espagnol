@@ -36,6 +36,8 @@ The report reads local content and asset sizes. It suggests up to three visual r
 
 ## 2. Check that the exercise teaches the goal
 
+- Run `node --test tests/group-practice.test.mjs tests/social.test.mjs tests/exchange.test.mjs`. Compare French cues across groups. Read the invitation, chosen action and follow-up aloud together. Include both the shared planner and older exchanges in a change that affects both.
+
 - Inspect the [related meanings and dialogue samples](RELATED.md) and [draft a unit](UNIT-DRAFTS.md) when needed. Use existing bilingual keys and check regional usage, alternate answers and French explanations. Record missing terms separately from the import dictionary.
 - Identify core targets and supporting words. Start with an introduction and recognition, then recall. Keep unfamiliar words out of timed tests until independent recall. An error on a supporting colour should leave the target intact.
 - Try two different runs. Change a detail, carry an earlier agreement forward and try leaving the conversation. When a role is missing, test a reusable pattern in a second setting before writing a special scene.
@@ -63,7 +65,7 @@ This runs the local Three.js modules in an isolated page. It checks format, dime
 
 ## 4. Pair the action with appropriate sound
 
-Current pop-ups rotate through eight Spanish phrases with French glosses. Correct-answer effects, music and lesson narration are separate. No recorded cheer ships yet. The following timings are proposals for the next reward pass.
+Current pop-ups rotate through eight Spanish phrases with French glosses. Correct-answer effects, music and lesson narration are separate. Six human recordings accompany milestones. Check one model → cheer → next mic sequence and try the clips in Réglages → Audio. The following timings are proposals for the next reward pass.
 
 | Moment | Suggested treatment |
 |---|---|

@@ -21,7 +21,7 @@ async function fixture(t) {
   });
   const node = () => ({
     playbackRate: {}, frequency: {}, connect(out) { return out; }, stop() {},
-    start() { hits.push(this.buffer || 'pluck'); },
+    start() { ctx.lastSource=this; hits.push(this.buffer || 'pluck'); },
   });
   const ctx = {destination: {}, currentTime: 0, createGain: gain,
     createBufferSource: node, createOscillator: node, decodeAudioData: value => value};
@@ -228,7 +228,8 @@ test('real praise clips preload on a gesture, fall back to percussion, and respe
   const {audio,hits,buses,browser,page,speech}=await fixture(t);
   browser.dispatchEvent(new Event('click'));
   await new Promise(resolve=>setImmediate(resolve));
-  for(const name of ['good','great','super','perfect']){
+  assert.equal(audio.recordings.length,6);
+  for(const [,,name] of audio.recordings){
     const base = new URL('../assets/sounds/cheers/'+name,import.meta.url);
     const wav = await readFile(new URL(base.href+'.wav'));
     const source = await readFile(new URL(base.href+'.ogg'));
@@ -236,7 +237,12 @@ test('real praise clips preload on a gesture, fall back to percussion, and respe
     assert.ok(source.includes('GPL V3+'));
     assert.equal(wav.toString('ascii',0,4),'RIFF');
     assert.equal(wav.readUInt32LE(24),24000);
-    assert.ok(wav.length>35000 && wav.length<52000);
+    assert.ok(wav.length>35000 && wav.length<68000);
+    const offset=wav.indexOf('data',36)+8;
+    assert.ok(offset>36);
+    let energy=0;
+    for(let i=offset;i+1<wav.length;i+=2)energy+=wav.readInt16LE(i)**2;
+    assert.ok(Math.sqrt(2*energy/(wav.length-offset))>700,name+' has audible PCM samples');
     audio.sfx.praise(name);
     assert.equal(hits.at(-1),name+'.wav');
     audio.stopPraise();
@@ -298,4 +304,44 @@ test('mobile audio interruption gets one recovery attempt, then a tap or mic rel
   assert.equal(attempts,4);
   assert.equal(timers.size,0);
   assert.ok(music.off);
+});
+
+
+test('cold human praise loads before playing and holds advancement until the sample ends',async t=>{
+  const {audio,hits,ctx}=await fixture(t);
+  const release=audio.reservePraise();
+  assert.equal(audio.rewardBusy(),true);
+  // A model answer can begin after the reward reservation.
+  audio.speak('La máquina');
+  assert.equal(audio.rewardBusy(),true);
+  window.speechSynthesis.cancel();
+  release();
+  const playing=audio.sfx.praise('super');
+  assert.equal(audio.rewardBusy(),true);
+  assert.equal(await playing,true);
+  assert.deepEqual(hits,['super.wav']);
+  assert.equal(audio.rewardBusy(),true);
+  ctx.lastSource.onended();
+  assert.equal(audio.rewardBusy(),false);
+  assert.equal(await audio.sfx.praise('missing'),false);
+  assert.equal(audio.rewardBusy(),false);
+});
+
+test('cold reward cannot start after mic opens, speech starts, mute or manual dismissal',async t=>{
+  const {audio,hits}=await fixture(t);
+  const play=audio.sfx.praise('good');
+  audio.setMicActive(true);
+  audio.setMicActive(false);
+  assert.equal(await play,false);
+  assert.deepEqual(hits,[]);
+  assert.equal(audio.rewardBusy(),false);
+  const release=audio.reservePraise();
+  audio.setSound(false);
+  assert.equal(audio.rewardBusy(),false);
+  assert.equal(await audio.sfx.praise('great'),false);
+  release();
+  audio.setSound(true);
+  audio.speak('Un café');
+  assert.equal(await audio.sfx.praise('great'),false);
+  assert.deepEqual(hits,[]);
 });

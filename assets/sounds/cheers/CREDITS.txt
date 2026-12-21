@@ -5,20 +5,22 @@ good.ogg     ¡Bien!       Bien !
 great.ogg    ¡Genial!     Génial !
 super.ogg    ¡Bravo!      Bravo !
 perfect.ogg  ¡Perfecto!   Parfait !
+congratulation.ogg  ¡Felicidades!  Félicitations !
+awesome.ogg  ¡Maravilloso!  Merveilleux !
 
 Pour la lecture dans les navigateurs mobiles, Ruleta a converti ces
-quatre enregistrements en WAV mono 24 kHz PCM 16 bits le 21 décembre 2026.
+six enregistrements en WAV mono 24 kHz PCM 16 bits le 21 décembre 2026.
 Aucune modification de hauteur ou de vitesse. Les fichiers sources Ogg
 sont fournis dans ce même dossier. La licence reste identique.
 
-Ces quatre enregistrements conservent les crédits des deux sources du projet.
+Ces six enregistrements conservent les crédits des deux sources du projet.
 Les métadonnées intégrées indiquent Eva Romero, 2015, GPL V3+.
 Le catalogue de GCompris indique Zohra Coudoin, 2001, GPL.
 La région des voix reste à confirmer.
 
 Sources et fichiers de distribution identiques
 https://invent.kde.org/education/gcompris-data/-/tree/b60244df94720d226638ddb9a13a4407d1ccc935/voices/es/misc
-https://invent.kde.org/education/gcompris-data/-/blob/master/voices/LICENSE#L8667
+https://invent.kde.org/education/gcompris-data/-/blob/b60244df94720d226638ddb9a13a4407d1ccc935/voices/LICENSE#L4364
 
 The original GCompris Ogg files and the converted WAV files here are
 free to redistribute and modify under the GNU General Public License as

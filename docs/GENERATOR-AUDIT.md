@@ -2,6 +2,16 @@
 
 Audit of Flujo 1.15.0 at `51453eb`. The tables below preserve the Flujo baseline. Current comparison below. [Practice decisions](TOPIC-PRACTICE.md#generator-decisions) · [Roadmap](ROADMAP.md)
 
+## Rituales
+
+The seven shared roles cover 43 exact senses. All have reviewed follow-ups, eleven in total. Try a longer conversation in *Au café à Cartagena* or *Au café* to choose sugar for a hot drink or ice for a cold one. Try *Animaux de Colombie* to talk about a camera after choosing to photograph an animal, or binoculars after choosing to observe one. An unfamiliar animal takes an indefinite article in both languages. Introductions distinguish meeting a friend from seeing family. Durations lead to pace, sets lead to repetitions. Exercise and dance keep their existing branches. A scene that renegotiates the action skips premature details. Starter rounds stay short.
+
+**Adding a role.** Run `node tests/social.test.mjs`. Use a shared action pair only when every object works in both languages. Review one friendly and one polite scene, a counterproposal, and the full sentence behind each gap. A follow-up question can be a neutral bilingual pair or two pairs in familiar then polite register. Restrict it by term and, when needed, by `afterActions`. For a change of perspective, `sentenceFrames` can override the default questions and replies in alternating pairs. For example, *¿Te puedo presentar a mi hermana?* keeps the learner as the person making the introduction. Keep the original headword for grading.
+
+Checks cover all approved roles, bilingual option collisions, unreachable links, scope, counterproposals, partner register and lookup coverage for Spanish dialogue tokens. The checks cannot judge whether a phrase sounds natural. A human review of each new scenario is still needed. This pass changes the shared social planner. Dedicated scripted conversations have their own content.
+
+Older exchanges in exchange.js have their own replies for pauses on a run, checking in with a friend and café orders. Separately, the translated-example test compares cues across the catalog. The theme-4 check exposed the same French prompt asking for both *dinero* and *plata*. The informal example now asks to borrow bus fare. A passing check cannot tell whether a native speaker would use a phrase in that setting.
+
 ## Pistas
 
 **Trial.** Search *conversation gym* for a session with a partner, *pec deck* or *bench press* for the smaller *Musculation* collection, or *Choisir ses exercices* for the five-word mission. The Gym brief grew from 20 cards and 56 practice prompts to 25 cards and 86 prompts. The app now has 571 meanings and 155 overlapping search lists. All have sentence targets, 42 have one prompt per target and 14 have dialogue. Run `node scripts/audit-generator.mjs` to check.

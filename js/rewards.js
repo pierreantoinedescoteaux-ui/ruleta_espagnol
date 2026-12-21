@@ -1,10 +1,6 @@
-import { sfx, stopPraise, voicing } from './audio.js';
+import { recordings, sfx, reservePraise, stopPraise, voicing } from './audio.js';
 
-// Keep the caption and the recorded phrase paired, even when muted.
-const recordings = [
-  ['¡Genial!', 'Génial !', 'great'], ['¡Bien!', 'Bien !', 'good'],
-  ['¡Bravo!', 'Bravo !', 'super'], ['¡Perfecto!', 'Parfait !', 'perfect']
-];
+export { recordings };
 const lines = [
   ['¡Eso!', 'Voilà !'], ['¡Qué bien!', 'Très bien !'], ['¡Vamos!', 'Allez !'],
   ['¡De una!', 'Carrément !'], ['¡Qué nota!', 'Génial !'], ['¡Así se hace!', 'C’est comme ça !'],
@@ -13,10 +9,12 @@ const lines = [
 // Continue carries the dancers forward. A nested Sprint has its own counter.
 const progress = new WeakMap();
 const active = () => [...document.querySelectorAll('dialog[open]')].at(-1) || document.body;
-let next = 0, spoken = 0, previous, generation = 0;
+let next = 0, spoken = 0, previous, generation = 0, release;
 
-function cancel() {
+function cancel(event) {
+  if (event.type==='hashchange') progress.delete(document.body);
   generation++;
+  release?.();
   stopPraise();
 }
 for (const event of ['click','keydown','hashchange']) window.addEventListener(event,cancel,true);
@@ -29,16 +27,23 @@ export function cheer(streak = 1, multiplier = 1) {
   progress.set(host,count);
   const dance = host.classList.contains('free-round') && count%5===0 &&
     (count === 5 ? 'solo' : count%10===0 ? 'duet' : 'turn');
-  // Some exercises start narration *after* dispatching the answer event.
-  // Let it finish first. Never hold up fast spoken answers or a new turn.
+  // Reserve synchronously, before an immediate spoken answer can advance.
+  // Some exercises begin model speech *after* dispatching answer-feedback.
+  const milestone=count===1 || count===3 || count%5===0;
+  release?.();
+  const done=release=reservePraise();
   function show(wait = 0) {
-    if (document.hidden || active() !== host || generation !== id) return;
-    if (voicing() && !host.querySelector('[data-advance="spoken"]') && wait < 80) {
-      setTimeout(()=>show(wait+1),75);
+    if (document.hidden || active() !== host || generation !== id) {
+      done?.();
       return;
     }
     const level = host.querySelector('.level-won');
-    const voiced = level || count===1 || count%5===0;
+    const voiced = level || milestone;
+    if (voicing() && (voiced || !host.querySelector('[data-advance="spoken"]')) && wait < 80) {
+      setTimeout(()=>show(wait+1),75);
+      return;
+    }
+    done?.();
     const [es,fr,clip] = voiced ? recordings[spoken++ % recordings.length] : lines[next++ % lines.length];
     previous?.remove();
     const node = document.createElement('div');
@@ -54,9 +59,12 @@ export function cheer(streak = 1, multiplier = 1) {
     // A new level has its own fanfare. Skip the dance music, keep the voice.
     if (dance && !level) sfx.dance(dance);
     else if (!clip && (wait || host.classList.contains('sprint'))) sfx.ok();
-    if (clip) sfx.praise(clip);
+    if (clip) {
+      node.style.animationDuration='1.8s';
+      sfx.praise(clip);
+    }
     host.append(node);
-    setTimeout(()=>node.remove(),1250);
+    setTimeout(()=>node.remove(),clip ? 1800 : 1250);
   }
   requestAnimationFrame(()=>show());
 }

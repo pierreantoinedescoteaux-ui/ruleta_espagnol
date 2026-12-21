@@ -7,6 +7,8 @@ const spell=([es,fr],item)=>line(es.replace('@',item.es),fr.replace('@',item.fr)
 const grammar=(inf,person=0,tense='pres')=>({inf,person,tense});
 const days=[line('el viernes','vendredi'),line('el sábado','samedi'),line('el domingo','dimanche')];
 const hours=[line('a las cuatro','à quatre heures'),line('a las cinco','à cinq heures'),line('a las seis','à six heures')];
+// A question can be neutral, or contain separate familiar and polite pairs.
+const questionFor=(row,polite)=>line(...(polite && row.length===4?row.slice(2):row.slice(0,2)));
 const without=(list,item)=>list.filter(x=>x!==item);
 const combine=(a,b)=>({...line(a.es+' '+b.es,a.fr+' '+b.fr),...(a.local?{local:a.local}:{})});
 const sample=(list,random)=>list[Math.floor(random()*list.length)];
@@ -25,27 +27,53 @@ function planFor(role,item,index){
   const [es,fr]=role.surface?.[item.es] || [item.es,item.fr];
   return line(verb+' '+es,frVerb+(frVerb.endsWith('’')?'':' ')+(object || fr));
 }
+// Check what the learner will actually see in each language, including
+// transformed articles, counted objects and elided French prepositions.
+function distinct(rows){
+  return [0,1].every(i=>new Set(rows.map(row=>row[i].trim().toLowerCase().normalize())).size===rows.length);
+}
+const framePair=row=>row.slice(0,2).every(x=>x.split('@').length===2);
+const applies=(follow,es,verb)=>follow.terms.includes(es) && (!follow.afterActions || follow.afterActions.includes(verb));
+function validFollow(role,ids,f){
+  if(!tuple([f?.aim,f?.instruction]) || !(tuple(f.question) || tuple(f.question,4)) ||
+    !list(f.options,4) || f.options.length<2 || !distinct(f.options) ||
+    !Array.isArray(f.terms) || !f.terms.length || !f.terms.every(es=>ids.has(es)))return false;
+  if(!f.afterActions)return true;
+  if(!Array.isArray(f.afterActions) || !f.afterActions.length)return false;
+  // Every declared term and every action must participate in a legal pair.
+  const matches=(es,action)=>actionsFor(role,es).some(([verb])=>verb===action);
+  return f.afterActions.every(action=>f.terms.some(es=>matches(es,action))) &&
+    f.terms.every(es=>f.afterActions.some(action=>matches(es,action)));
+}
 export function validRole(r){
   const side=diversions[r?.side];
   if(!r || !list(r.terms) || !list(r.reason,4) || r.reason.length<2 ||
      !tuple(r.question,4) || ![r.formal,r.outing,r.place,r.alternative,r.blocked,r.conflict].every(row=>tuple(row)))return false;
-  for(const [es] of r.terms){
-    const actions=actionsFor(r,es);
-    if(!Array.isArray(actions) || !actions.length || !actions.every(pair=>tuple(pair) || tuple(pair,3)))return false;
+  if(!distinct(r.reason) || (r.sentenceFrames && (!list(r.sentenceFrames,4) || r.sentenceFrames.length!==4 ||
+    !r.sentenceFrames.every(framePair))))return false;
+  const ids=new Set(r.terms.map(([es])=>es));
+  if(ids.size!==r.terms.length || ids.size<2)return false;
+  for(const table of [r.surface,r.introduce,Array.isArray(r.actions)?null:r.actions]){
+    if(table && Object.keys(table).some(key=>!ids.has(key)))return false;
   }
-  if(r.followUps && (!Array.isArray(r.followUps) || r.followUps.some(f=>
-    !tuple([f?.aim,f?.instruction]) || !tuple(f.question) || !list(f.options,4) || f.options.length<2 ||
-    !Array.isArray(f.terms) || !f.terms.length || !f.terms.every(es=>r.terms.some(term=>term[0]===es)) ||
-    (f.afterActions && (!Array.isArray(f.afterActions) || !f.afterActions.length ||
-      !f.afterActions.every(action=>f.terms.some(es=>actionsFor(r,es).some(([verb])=>action===verb)))))
-  )))return false;
+  if(r.surface && !Object.values(r.surface).every(v=>tuple(v)))return false;
+  if(!distinct(r.terms.map(([es,fr])=>r.surface?.[es] || [es,fr])))return false;
+  const plans=[];
+  for(const [es,fr] of r.terms){
+    const actions=actionsFor(r,es);
+    if(!Array.isArray(actions) || !actions.length || !actions.every(pair=>tuple(pair) || (!Array.isArray(r.actions) && tuple(pair,3))))return false;
+    actions.forEach((_,i)=>{
+      const plan=planFor(r,{es,fr},i);
+      plans.push([plan.es,plan.fr]);
+    });
+  }
+  if(!distinct(plans))return false;
+  if(r.followUps && (!Array.isArray(r.followUps) || !r.followUps.every(f=>validFollow(r,ids,f))))return false;
   if((r.opening || r.advice) && (!tuple(r.opening,4) || !tuple(r.advice,4)))return false;
   if(!side || !tuple(side.formal) || !tuple(side.prompt) || !tuple(side.frame) ||
-     !side.frame.every(x=>x.split('@').length===2) || !list(side.choices,4) || side.choices.length<2)return false;
-  if(r.surface && !Object.values(r.surface).every(v=>tuple(v)))return false;
+     !framePair(side.frame) || !list(side.choices,4) || side.choices.length<2 || !distinct(side.choices))return false;
   if(r.introduce && !r.terms.every(([es])=>tuple(r.introduce[es],4) && tuple(r.surface?.[es])))return false;
-  const keys=r.terms.map(([es])=>r.surface?.[es]?.[0] || es);
-  return keys.length===new Set(keys).size && new Set(r.terms.map(([es])=>es)).size===keys.length;
+  return true;
 }
 export function matchRoles(items,library=roles) {
   return Object.entries(library).flatMap(([key,role])=>{
@@ -125,7 +153,7 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
       :line('¿Qué te gustaría hacer '+place[0]+'?', 'Qu’est-ce que tu aimerais faire '+place[1]+' ?');
     const start=sequence%4===1;
     const question=recommendation?role.advice:role.opening;
-    const lead=question ? line(...question.slice(polite?2:0,polite?4:2)) : recommendation
+    const lead=question ? questionFor(question,polite) : recommendation
       ? polite ? line('¿Qué me recomienda hacer '+place[0]+'?', 'Que me conseillez-vous de faire '+place[1]+' ?')
         : line('¿Qué me recomiendas hacer '+place[0]+'?', 'Que me conseilles-tu de faire '+place[1]+' ?')
       : opening;
@@ -134,7 +162,7 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
     const preference=pair.map(c=>{
       const v=plan(c);
       const option=recommendation && !start ?
-        line('Recomiendo '+v.es+'.', 'Je conseille '+de(v.fr)+'.', (polite?'Le':'Te')+' recomiendo '+v.es+'.') :
+        line((polite?'Le':'Te')+' recomiendo '+v.es+'.', (polite?'Je vous conseille ':'Je te conseille ')+de(v.fr)+'.','Recomiendo '+v.es+'.') :
         start ? line('¿Qué tal si vamos a '+v.es+'?', 'Et si on allait '+v.fr+' ?', '¿Vamos a '+v.es+'?')
         :line('Quiero '+v.es+'.','Je veux '+v.fr+'.','Me gustaría '+v.es+'.','Prefiero '+v.es+'.');
       return {...option,word:c.es};
@@ -156,14 +184,15 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
     let {reaction}=opening;
     let selected=pair[choice];
     let chosen=plan(selected);
-    const follow=role.followUps?.find(f=>{
-      if(!f.terms.includes(selected.es))return false;
-      if(!f.afterActions)return true;
-      const actions=actionsFor(role,selected.es);
-      return f.afterActions.includes(actions[actionIndex%actions.length][0]);
-    });
-    if(!novice && follow && sequence%2===0){
-      const response=yield ask(follow.aim,combine(reaction,line(...follow.question)),follow.instruction,
+    // A counterproposal can change the activity. Avoid asking about
+    // its details until there is a settled choice.
+    const counterproposal=!introducing && !novice && sequence%3===1;
+    const actions=actionsFor(role,selected.es);
+    const verb=actions[actionIndex%actions.length][0];
+    const follows=role.followUps?.filter(f=>applies(f,selected.es,verb));
+    if(!novice && !counterproposal && follows?.length && sequence%2===0){
+      const follow=follows[Math.floor(cycle/2)%follows.length];
+      const response=yield ask(follow.aim,combine(reaction,questionFor(follow.question,polite)),follow.instruction,
         follow.options.map(([es,fr])=>line(es,fr)));
       reaction=line(...follow.options[response].slice(2));
     }else if(!novice){
@@ -192,7 +221,7 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
     }
     // In a live outing the partner may prefer the other choice. Both
     // answers are legitimate. Carry the final choice through the recap.
-    if(!introducing && !novice && sequence%3===1){
+    if(counterproposal){
       const other=pair[1-choice];
       const counter=plan(other);
       const change=yield ask('Comparer les options',combine(reaction,
@@ -359,6 +388,12 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
 // For a newly reviewed role, derive sentence practice from the same
 // grammatical contract as the conversation. Do not invent a slot for
 // unrelated cards in the topic. Keep more specific authored prompts.
+const standardFrames=[
+  ['¿Quieres @?', 'Tu veux @ ?', 'Ahora no. ¿Más tarde?', 'Pas maintenant. Plus tard ?'],
+  ['Me gustaría @.', 'J’aimerais @.', '¡Qué buena idea!', 'Quelle bonne idée !'],
+  ['¿Podemos @?', 'On peut @ ?', 'Sí, hagámoslo.', 'Oui, allons-y.'],
+  ['Quiero @.', 'Je veux @.', '¡Yo también!', 'Moi aussi !'],
+];
 export function socialLines(recipes){
   return recipes.flatMap(role=>role.pool.flatMap(card=>actionsFor(role,card.es).flatMap(([verb,frVerb],index)=>{
     // When an action depends on the object, keep the whole action together
@@ -367,18 +402,14 @@ export function socialLines(recipes){
     const object=c=>paired ? planFor(role,c,index) : role.surface?.[c.es] ? line(...role.surface[c.es]) : c;
     const {es:answer,fr}=object(card);
     const options=[answer,...without(role.pool,card).slice(0,3).map(c=>object(c).es)];
-    const frames=index%2 ? [
-      ['¿Podemos ', 'On peut ', '?', ' ?', 'Sí, hagámoslo.', 'Oui, allons-y.'],
-      ['Quiero ', 'Je veux ', '.', '.', '¡Yo también!', 'Moi aussi !'],
-    ] : [
-      ['¿Quieres ', 'Tu veux ', '?', ' ?', 'Ahora no. ¿Más tarde?', 'Pas maintenant. Plus tard ?'],
-      ['Me gustaría ', 'J’aimerais ', '.', '.', '¡Qué buena idea!', 'Quelle bonne idée !'],
-    ];
-    return frames.map(([start,prefix,after,suffix,reply,replyFr])=>{
+    const offset=(index%2)*2;
+    const frames=(role.sentenceFrames || standardFrames).slice(offset,offset+2);
+    return frames.map(([esFrame,frFrame,reply,replyFr])=>{
+      const [start,after]=esFrame.split('@');
       const before=start+(paired?'':verb+' ');
       return {
         aim:before.startsWith('¿')?'Faire une proposition':'Exprimer une envie',headword:card.es,
-        es:before+answer+after,fr:prefix+(paired?'':frVerb+' ')+fr+suffix,frame:before+'@'+after,
+        es:before+answer+after,fr:frFrame.replace('@',(paired?'':frVerb+' ')+fr),frame:before+'@'+after,
         before,after,answer,options,reply,replyFr,
       };
     });

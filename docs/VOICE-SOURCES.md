@@ -1,5 +1,7 @@
 # Spanish celebration audio review
 
+**Rituales.** Six recordings ship, including ¡Felicidades! and ¡Maravilloso! from the same source. Tap each in Réglages → Audio → Encouragements. The two newer clips expand the selection without establishing a region.
+
 **Palabras.** Four [solo recordings](#solo-reference-recordings) with Spanish praise ship as a starter set. The performer’s region is unconfirmed. Keep searching for distinctly Colombian voices. The Bogotá crowd reaction remains outside the app because the voices overlap. See the [sound library](SOUND.md) for timing and controls.
 
 ## Bogotá crowd candidate
@@ -21,9 +23,19 @@ I listened to eight Spanish [GCompris reward recordings](https://invent.kde.org/
 | [good.ogg](https://invent.kde.org/education/gcompris-data/-/raw/b60244df94720d226638ddb9a13a4407d1ccc935/voices/es/misc/good.ogg) | ¡Bien! | Bien ! | 0.78 s |
 | [perfect.ogg](https://invent.kde.org/education/gcompris-data/-/raw/b60244df94720d226638ddb9a13a4407d1ccc935/voices/es/misc/perfect.ogg) | ¡Perfecto! | Parfait ! | 1.03 s |
 
-**Source and notices.** The original Ogg files credit Eva Romero, 2015, GPL v3 or later in their embedded tags. The project's [voice catalog](https://invent.kde.org/education/gcompris-data/-/blob/master/voices/LICENSE#L8667) lists Zohra Coudoin, 2001, GPL. Keep both notices with the audio. These credits do not establish the speaker’s identity. The four unmodified upstream originals, [credits and change notice](../assets/sounds/cheers/CREDITS.txt), [GPL](../assets/sounds/cheers/COPYING.txt) and corresponding PCM copies are distributed together in `assets/sounds/cheers/`. Preserve this set in offline builds and redistributions. The copy for mobile playback uses a widely supported codec. Reproduce each with `ffmpeg -i great.ogg -ar 24000 -ac 1 -map_metadata -1 -c:a pcm_s16le great.wav` and substitute the corresponding name.
+**Source and notices.** The original Ogg files credit Eva Romero, 2015, GPL v3 or later in their embedded tags. The project's [voice catalog](https://invent.kde.org/education/gcompris-data/-/blob/b60244df94720d226638ddb9a13a4407d1ccc935/voices/LICENSE#L4364) lists Zohra Coudoin, 2001, GPL. Keep both notices with the audio. These credits do not establish the speaker’s identity. The six unmodified upstream originals, [credits and change notice](../assets/sounds/cheers/CREDITS.txt), [GPL](../assets/sounds/cheers/COPYING.txt) and corresponding PCM copies are distributed together in `assets/sounds/cheers/`. Preserve this set in offline builds and redistributions. The copy for mobile playback uses a widely supported codec. Reproduce each with `ffmpeg -i great.ogg -ar 24000 -ac 1 -map_metadata -1 -c:a pcm_s16le great.wav` and substitute the corresponding name.
+
+## Additional solo auditions
+
+Rechecked the other four Spanish GCompris praise files by ear against the [same revision and credits](https://invent.kde.org/education/gcompris-data/-/blob/b60244df94720d226638ddb9a13a4407d1ccc935/voices/LICENSE#L4364). Each has the same embedded 2015 GPL v3+ notice and 2001 catalog credit as the starter set. Preserve both credits, originals and conversion notes for any files used. None establishes Colombian provenance.
+
+- [congratulation.ogg](https://invent.kde.org/education/gcompris-data/-/raw/b60244df94720d226638ddb9a13a4407d1ccc935/voices/es/misc/congratulation.ogg) · **¡Felicidades!** / Félicitations ! · 1.30 s. Brightest delivery, first choice for completing a round.
+- [awesome.ogg](https://invent.kde.org/education/gcompris-data/-/raw/b60244df94720d226638ddb9a13a4407d1ccc935/voices/es/misc/awesome.ogg) · **¡Maravilloso!** / Merveilleux ! · 1.32 s. Warm alternative. [fantastic.ogg](https://invent.kde.org/education/gcompris-data/-/raw/b60244df94720d226638ddb9a13a4407d1ccc935/voices/es/misc/fantastic.ogg) · **¡Fantástico!** / Fantastique ! · 1.57 s. Reserve for longer pauses. Hold captions through playback. Skip *waytogo.ogg* pending confirmation of the exact wording.
 
 ## Rejected matches
+
+- Auditioned four additional Freesound previews. [vamos.wav](https://freesound.org/people/proyectosonidosias/sounds/447168/) ends with a quiet *vamos* after directions. [VamosPorEl.wav](https://freesound.org/people/Envywolf/sounds/392806/) is a chuckle. [sebastian colombiano.MP3](https://freesound.org/people/milton./sounds/136990/) contains a personal holiday message with background noise. [colombian_barcelona.wav](https://freesound.org/people/digarna/sounds/190873/) says a city name.
+- In the Spanish Tatoeba audio export checked for this pass, the 11 clips explicitly marked CC BY 4.0 were unrelated sentences. Empty license fields provide no basis for redistribution.
 
 - [Vamos.wav by eZZin](https://freesound.org/people/eZZin/sounds/585662/) is CC0. The contributor describes Swedish speakers. The brief delivery is flat.
 - [Feedback positivo by o_ultimo](https://freesound.org/people/o_ultimo/sounds/277410/) has the right energy and a CC BY 4.0 license. The spoken language is Brazilian Portuguese.

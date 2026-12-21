@@ -74,7 +74,7 @@ export const groups = [
       entry('una aromática', 'une tisane', 'Voy a pedir una aromática de frutas.', 'Je vais commander une infusion aux fruits.', 'On peut te proposer des herbes ou des fruits infusés dans l’eau chaude.'),
       entry('el almuerzo', 'le repas du midi', '¿Qué incluye el almuerzo?', 'Qu’est-ce qui est compris dans le repas du midi ?', 'Le verbe « almorzar » donne « almuerzo » avec yo au présent.'),
       entry('la cuenta', 'l’addition', '¿Nos trae la cuenta, por favor?', 'Vous nous apportez l’addition, s’il vous plaît ?', 'Au restaurant, « La cuenta, por favor » suffit.'),
-      entry('la plata', 'l’argent (familier)', 'No tengo plata en efectivo.', 'Je n’ai pas d’argent liquide.', 'Dans un contexte plus formel, utilise « el dinero ».'),
+      entry('la plata', 'l’argent (familier)', '¿Me prestas plata para el bus?', 'Tu me prêtes de l’argent pour le bus ? (familier)', 'Dans un contexte plus formel, utilise « el dinero ».'),
       entry('la cuadra', 'le pâté de maisons', 'El hotel queda a dos cuadras.', 'L’hôtel est à deux pâtés de maisons.', 'Quand on t’indique le chemin, compte les rues à traverser.'),
       entry('el parcero', 'le pote', 'Voy a salir con un parcero.', 'Je vais sortir avec un pote.', 'Entre amis, tu entendras aussi « parce », surtout à Medellín.'),
       entry('¡Qué chévere!', 'Comme c’est cool !', '¡Qué chévere verte otra vez!', 'C’est super de te revoir !', '« Chévere » exprime l’enthousiasme dans un registre détendu.'),

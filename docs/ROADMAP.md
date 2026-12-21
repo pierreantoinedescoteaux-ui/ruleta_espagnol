@@ -1,12 +1,14 @@
 # Ruleta roadmap
 
-**Current test build • Selección 1.28.0 • `feature/seleccion`**
+**Current test build • Rituales 1.29.0 • `feature/rituales`**
 [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
+| Ready to test | **Encouragements** in Réglages → Audio. Preview all six. | Let a spoken answer finish in Sprint and Mémoire. Check the model, cheer and mic in order on a phone. |
+| Ready to test | **Dialogue** adapts the next question across seven roles. | Compare hot and cold orders, gym sets and running breaks. New roles still need [reviewed pairings](GENERATOR-AUDIT.md). |
 | Ready to test | **Tri express** in Mes mots marks familiar words or introduces new ones in a few taps. The dictionary uses the same eye. | Filter type, theme, collection and progress. Skip or undo, then launch recall. |
 | Ready to test | [Pasarla bien](VERB-DATA.md) links a familiar exchange to the actual verb form. | Search *pasaste*, switch from the question to the reply and try the preterite. |
 | Phone check | Enabled background music stays at half volume while the app listens and attempts to recover from interruptions. | Verify on Android. Spoken models and local recording still take priority. |
@@ -14,7 +16,7 @@
 | Ready to test | **Personal words** enter Libre Mix, Mots and De mémoire. Add a matching example pair for sentence practice. | Save an expression and search *expressions*. Confirm the new entry leaves graded levels intact. |
 | Ready to test | **Verbs** · 104 A–Z entries, 103 supported in open practice including 88 with authored examples, [offline conjugations](VERB-DATA.md) for eligible imports. | Import *hervir*, inspect *hiervo*, then choose Mon carnet in settings. |
 | Ready to test | [Nombres et quantités](QUANTITIES.md) and [Mon quartier et mes proches](DAILY.md) add 82 words. | Try *conversation nombres* in Libre. Keep or change the number of sets and verify the agreement in the recap. |
-| Ready to test | **Reward milestones** · solo, duet and turn with musical replies at 5, 10 and 15 successes in a free practice session. | Try mute and reduced motion. Four [human Spanish cheers](VOICE-SOURCES.md) now play at milestones. Region unconfirmed. |
+| Ready to test | **Reward milestones** · solo, duet and turn with musical replies at 5, 10 and 15 successes in a free practice session. | Try mute and reduced motion. Six [human Spanish cheers](VOICE-SOURCES.md) now play at milestones. Region unconfirmed. |
 | Ready to test | **Lexique → Prononciation** · [R and RR](PHONETICS.md). Drag or pause the slow diagram. Compare tongue placement, airflow and brief or repeated contact. Record and listen back privately. | Try *pero / perro* and *caro / carro*. Compare the six recorded models with a local take. Défi measures listening only. |
 | Ready to test | **À trous and Phrase entière** · [Matices](GENERATOR-AUDIT.md) gives all 35 verb and tense filters at least two patterns in Course à pied, Émotions and Café entre amis. | Try *preferir* in the café. After a success switch from coffee tastes to choosing where to eat. Easier patterns stay available after a miss. |
 | Ready to test | **Micro** skips the extra wait for complete, correct short vocabulary answers. Automatic playback finishes first. | Try *la máquina* in the gym. Verify the article alone keeps listening, then compare a wrong answer and Manuelle. |

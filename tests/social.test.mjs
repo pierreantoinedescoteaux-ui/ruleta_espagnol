@@ -375,3 +375,91 @@ test('the gym and strength filter reuse exercise roles without changing older fo
   assert.equal(readingGloss({word:'muerto',before:'Quiero hacer peso '}).lines[0],'le soulevé de terre');
   assert.equal(readingGloss({word:'banca',before:'El press de '}).lines[0],'le développé couché');
 });
+
+test('a follow-up fits the item, action and speaker in each shared situation',()=>{
+  const cases=[
+    [17,'un tinto',0,/¿Con azúcar/,/Avec ou sans sucre/],
+    [24,'un jugo de maracuyá',2,/¿Le gustaría con hielo/,/Vous voulez des glaçons/],
+    [21,'la mariposa',2,/¿Con qué va a tomar la foto/,/allez-vous prendre la photo/],
+    [21,'el tucán',6,/¿Llevamos binoculares/,/jumelles/],
+    [26,'media hora',0,/¿A qué ritmo empezamos/,/quelle allure/],
+    [27,'dos',0,/¿Cuántas repeticiones por serie/,/répétitions par série/],
+    [28,'el amigo',0,/¿Dónde se conocieron/,/rencontrés/],
+    [28,'la familia',0,/¿Se ven seguido/,/voyez souvent/],
+  ];
+  for(const [n,focus,sequence,es,fr] of cases){
+    const game=scene(n,{focus,sequence,level:3});
+    const index=game.turn.options.findIndex(o=>o.word===focus);
+    assert.ok(index>=0,focus);
+    assert.deepEqual(game.choose(index).hits,[focus]);
+    assert.match(game.turn.prompt.es,es);
+    assert.match(game.turn.prompt.fr,fr);
+    assert.ok(game.turn.options.every(o=>!o.word));
+  }
+  const change=play(scene(17,{sequence:4,level:3}));
+  assert.ok(change.find('Comparer les options'));
+  assert.ok(!change.find('Préciser la commande') && !change.find('Choisir les glaçons'));
+  const birds=socialLines(available(21));
+  assert.ok(birds.some(r=>r.headword==='el tucán' && r.es==='Quiero observar un tucán.' && r.fr==='Je veux observer un toucan.'));
+  const family=socialLines(available(28));
+  assert.ok(family.some(r=>r.headword==='la hermana' && r.es==='¿Te puedo presentar a mi hermana?' && r.fr==='Je peux te présenter ma sœur ?'));
+});
+
+test('drafts reject duplicate meanings after rendering, stale action links and broken bilingual frames',()=>{
+  const role=roles.wildlife;
+  const follow=role.followUps[0];
+  const duplicate=[...follow.options[1]];
+  duplicate[1]=follow.options[0][1];
+  for(const patch of [
+    {surface:{...role.surface,'el mono':['un mono','un toucan']}},
+    {actions:[['observar','observer'],['mirar','observer']]},
+    {surface:{...role.surface,'un perro':['un perro','un chien']}},
+    {followUps:[{...follow,options:[follow.options[0],duplicate]}]},
+    {followUps:[{...follow,question:follow.question.slice(0,3)}]},
+    {followUps:[{...follow,afterActions:['fotografiar','caminar']}]},
+    {sentenceFrames:roles.introductions.sentenceFrames.map(row=>[row[0].replace('@',''),...row.slice(1)])},
+  ])assert.equal(validRole({...role,...patch}),false);
+  const gym=roles.equipment;
+  // One term can follow this action, but the treadmill cannot.
+  assert.equal(validRole({...gym,followUps:[{...gym.followUps[0],terms:['las pesas','la caminadora']}]}),false);
+});
+
+test('every role renders unique bilingual lines, reachable follow-ups and tappable Spanish across voices',async()=>{
+  const {localGloss,dictionaryGloss}=await import('../js/gloss.js');
+  const tokens=new Set();
+  const collect=es=>es.toLowerCase().match(/\p{L}+/gu).forEach(w=>tokens.add(w));
+  for(const [key,definition] of Object.entries(roles)){
+    const [role]=matchRoles(uniqueCards,{[key]:definition});
+    assert.ok(role,key);
+    assert.equal(role.pool.length,role.terms.length,key);
+    const rows=socialLines([role]);
+    for(const lang of ['es','fr'])assert.equal(new Set(rows.map(r=>r[lang])).size,rows.length,key);
+    for(const row of rows){
+      bilingual(row);
+      assert.equal(row.before+row.answer+row.after,row.es);
+      assert.equal(new Set(row.options).size,row.options.length);
+      collect(row.es);
+      collect(row.reply);
+    }
+    const seen=new Set();
+    for(const {es:focus} of role.pool)for(let sequence=0;sequence<12;sequence++)for(const pick of [0,1]){
+      const game=socialExchange([role],{level:3,sequence,focus,random:()=>pick ? .9 : .1});
+      while(game.turn){
+        const {aim,prompt,options,target}=game.turn;
+        seen.add(aim);
+        if(prompt)collect(prompt.es);
+        for(const o of options){
+          bilingual(o);
+          collect(o.es);
+          o.alternatives.forEach(collect);
+        }
+        const {reply}=game.choose(target??pick);
+        if(reply)collect(reply.es);
+      }
+    }
+    for(const f of role.followUps || [])assert.ok(seen.has(f.aim),key+' '+f.aim);
+  }
+  const missing=[];
+  for(const word of tokens)if(!localGloss(word).length && !await dictionaryGloss(word))missing.push(word);
+  assert.deepEqual(missing,[]);
+});

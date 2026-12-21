@@ -13,7 +13,7 @@ test('free-practice successes carry into the next round, never into nested Sprin
   let host=mount('free-round'), frame;
   doc.querySelectorAll=()=>[host];
   doc.createElement=()=>({
-    dataset:{}, firstChild:{}, lastChild:{}, setAttribute(){}, remove(){},
+    style:{}, dataset:{}, firstChild:{}, lastChild:{}, setAttribute(){}, remove(){},
   });
   globalThis.window=browser;
   globalThis.document=doc;
@@ -64,7 +64,7 @@ test('the spoken cheer and bilingual caption wait for the model answer and never
   };
   doc.querySelectorAll=()=>[host];
   doc.createElement=()=>({
-    dataset:{}, firstChild:{}, lastChild:{}, setAttribute(){}, remove(){},
+    style:{}, dataset:{}, firstChild:{}, lastChild:{}, setAttribute(){}, remove(){},
   });
   let next;
   globalThis.window=browser;
@@ -76,12 +76,13 @@ test('the spoken cheer and bilingual caption wait for the model answer and never
     delete globalThis.document;
     delete globalThis.requestAnimationFrame;
   });
-  const {sfx}=await import('../js/audio.js');
+  const {sfx,rewardBusy}=await import('../js/audio.js');
   const played=[];
   t.mock.method(sfx,'praise',name=>played.push(name));
   const {cheer}=await import('../js/rewards.js?timing');
   cheer();
   assert.equal(host.last,undefined);
+  assert.equal(rewardBusy(),true);
   assert.deepEqual(played,[]);
   speech.speaking=false;
   next();
@@ -89,8 +90,8 @@ test('the spoken cheer and bilingual caption wait for the model answer and never
   assert.equal(host.last.firstChild.textContent,'¡Genial!');
   assert.equal(host.last.lastChild.textContent,'Génial !');
   for(let i=0;i<4;i++)cheer();
-  assert.deepEqual(played,['great','good']);
-  assert.equal(host.last.firstChild.textContent,'¡Bien!');
+  assert.deepEqual(played,['great','good','super']);
+  assert.equal(host.last.firstChild.textContent,'¡Bravo!');
   speech.speaking=true;
   next=null;
   const previous=host.last;
@@ -99,4 +100,26 @@ test('the spoken cheer and bilingual caption wait for the model answer and never
   speech.speaking=false;
   next();
   assert.equal(host.last,previous);
+  // Voice triggers auto-advance on an exact short answer. Only milestones
+  // must hold that path until the model and recorded reward have finished.
+  host.querySelector=selector=>selector.includes('data-advance') ? {} : null;
+  for(let i=0;i<3;i++)cheer();
+  assert.equal(rewardBusy(),false);
+  speech.speaking=true;
+  next=null;
+  cheer();
+  assert.equal(rewardBusy(),true);
+  assert.ok(next);
+  speech.speaking=false;
+  next();
+  assert.equal(host.last.firstChild.textContent,'¡Perfecto!');
+  assert.equal(played.at(-1),'perfect');
+  assert.equal(host.last.style.animationDuration,'1.8s');
+  for(let i=0;i<5;i++)cheer();
+  assert.equal(played.at(-1),'congratulation');
+  assert.equal(host.last.firstChild.textContent,'¡Felicidades!');
+  for(let i=0;i<5;i++)cheer();
+  assert.equal(played.at(-1),'awesome');
+  assert.equal(host.last.firstChild.textContent,'¡Maravilloso!');
+  assert.equal(rewardBusy(),false);
 });

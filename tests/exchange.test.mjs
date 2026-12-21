@@ -210,3 +210,40 @@ test('coffee and feelings rotate three storylines, keeping the latest decision',
   assert.match(music.turns[1].prompt.es,/cumbia/);
   assert.match(music.reply.es,/próxima semana.*tú y yo/);
 });
+
+test('replaying the same running chapter rotates all four reasons and preserves an explicit focus',()=>{
+  const reasons=new Set();
+  for(const sequence of [2,5,8,11]){
+    const {turns}=play('run',[],{sequence});
+    const first=turns[0];
+    const answer=first.options[first.target].es;
+    reasons.add(answer);
+    assert.equal(turns[1].prompt.es.includes('Tengo agua'),answer.includes('tengo sed'));
+  }
+  assert.equal(reasons.size,4);
+  const focused=play('run',[],{sequence:5,focus:'tengo un calambre'}).turns[0];
+  assert.match(focused.options[focused.target].es,/calambre/);
+});
+
+test('race rankings need a way to contact the runner, unlike an existing conversation channel',()=>{
+  const contact=focus=>play('run',[],{focus}).turns.at(-1);
+  const ranking=contact('en la clasificación');
+  assert.match(ranking.prompt.es,/tu número/);
+  assert.match(ranking.options[0].es,/te lo paso/);
+  assert.doesNotMatch(contact('en Instagram').prompt.fr,/liste|numéro/);
+});
+
+test('dialogues use the French slot renderer and respond to a concrete need',()=>{
+  const proposal=play('coffee',[]).turns.at(-1);
+  assert.match(proposal.prompt.fr,/d’aller danser/);
+  const replies=new Set();
+  for(const focus of ['un abrazo','un poco de calma','tu apoyo','tus consejos']) {
+    const {turns}=play('feel',[],{focus});
+    const need=turns[2];
+    assert.doesNotMatch(need.options[need.target].fr,/besoin de un/);
+    if(focus==='un abrazo')assert.match(need.options[need.target].fr,/d’un câlin/);
+    replies.add(turns[3].prompt.es);
+  }
+  assert.equal(replies.size,4);
+  assert.match(play('feel',[0,1]).turns[2].prompt.es,/Hablamos después/);
+});

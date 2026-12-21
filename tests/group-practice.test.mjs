@@ -1,8 +1,9 @@
+import { examples, variations } from '../js/free-engine.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { topics,uniqueCards } from '../js/catalog.js';
 import { facets } from '../js/taxonomy.js';
-import { practicePack, relatedLists, exampleLines, allows } from '../js/group-practice.js';
+import { scenes, practicePack, relatedLists, exampleLines, allows } from '../js/group-practice.js';
 import { createFlow } from '../js/flow.js';
 import { progression, validProgress } from '../js/levels.js';
 import { keyFor } from '../js/stars.js';
@@ -97,4 +98,39 @@ test('narrowing a running category reuses the existing generated frames',()=>{
   const pack=packFor(category('Choisir une allure'));
   assert.ok(pack.rows.length>pack.items.length*2);
   assert.ok(pack.rows.every(row=>pack.items.some(c=>keyFor(c)===row.sense)));
+});
+
+test('one French production prompt cannot silently demand two different Spanish answers across lessons',()=>{
+  // Same-sense aliases are fine when either response will actually be accepted.
+  // Compare the French line even when a tense hint is available.
+  const prompts=new Map();
+  const clean=s=>s.normalize().trim().replace(/\s+/g,' ').toLowerCase();
+  for(const [i,group] of [...topics,...facets].entries()){
+    const id=group.field?'facet-'+group.id:'theme-'+i;
+    const rows=group.pack?[...examples(group.pack),...variations(group.pack)]:practicePack(group,id,scenes[i]).rows;
+    for(const row of rows){
+      const context=group.title+' · '+row.es;
+      assert.ok(row.fr?.trim() && row.answer?.trim(),context);
+      assert.equal(row.es,row.before+row.answer+row.after,context);
+      assert.ok(row.options.includes(row.answer),context);
+      for(const text of [row.es,row.fr,row.reply,row.replyFr,...(row.alternatives || [])].filter(Boolean)){
+        assert.doesNotMatch(text,/@|#|___|undefined|\{\w+\}/u,context);
+      }
+      for(const text of [row.fr,row.replyFr].filter(Boolean)){
+        assert.doesNotMatch(text,/(?:^|\s)(?:de (?:le |les |un |une |[aeioué])|à les |à le )/iu,context);
+      }
+      const prompt=clean(row.fr);
+      const earlier=prompts.get(prompt);
+      if(!earlier)prompts.set(prompt,new Map([[row.es,row]]));
+      else if(!earlier.has(row.es)){
+        for(const previous of earlier.values()){
+          for(const [target,input] of [[row,previous.es],[previous,row.es]]){
+            assert.ok(assessTurn({type:'full',row:target},input).right,
+              row.fr+' · '+input+' / '+target.es+' · distinguish the prompts or review accepted alternatives');
+          }
+        }
+        earlier.set(row.es,row);
+      }
+    }
+  }
 });

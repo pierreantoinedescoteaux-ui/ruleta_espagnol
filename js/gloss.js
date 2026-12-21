@@ -8,6 +8,7 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  avisarte:'avisar · te prévenir', pensemos:'pensar · réfléchissons',
   press:'développé (musculation)', banca:'banc · press de banca = développé couché',
   aperturas:'écartés (musculation)', extensiones:'extensions', pecho:'poitrine / pectoraux',
   dani:'Dani · prénom', martes:'mardi', antoja:'se te antoja · tu as envie de',
@@ -99,6 +100,22 @@ const common = {
   buen:'bon · devant un nom masculin', invito:'invitar · j’invite / c’est moi qui paie',
   quisiera:'querer · je voudrais (demande polie)', gustó:'gustar · a plu (passé)',
   agua:'eau', bien:'bien', gracias:'merci', más:'plus', hay:'il y a',
+  // Dialogue turns, including partner-only lines and polite alternatives.
+  presentarte:'presentar + te · te présenter quelqu’un', presentarle:'presentar + le · lui présenter quelqu’un / vous présenter quelqu’un',
+  encantaría:'encantar · me encantaría = j’aimerais beaucoup', murales:'fresques murales', preciosos:'magnifiques',
+  decidimos:'decidir · on décide / on a décidé', fines:'fins · fines de semana = week-ends',
+  hagámoslo:'hacer + lo · faisons-le', constante:'constant / régulier', íbamos:'ir · nous allions',
+  opinas:'opinar · ¿qué opinas? = qu’en penses-tu ?', prefiriendo:'preferir · sigo prefiriendo = je préfère toujours',
+  acompaño:'acompañar · j’accompagne', ocurre:'ocurrir · ¿qué se te ocurre? = tu as une idée ?',
+  primera:'première', había:'haber · il y avait / auxiliaire au passé', venido:'venir · venu',
+  buenas:'bonnes · buenas tardes = bonjour', tardes:'après-midis · buenas tardes = bonjour (l’après-midi)',
+  recomiendas:'recomendar · tu conseilles', recomiendo:'recomendar · je conseille', recomienda:'recomendar · conseille / vous conseillez',
+  cuéntame:'contar + me · raconte-moi', interesa:'interesar · intéresse', saltos:'sauts', pequeñas:'petites',
+  cuidemos:'cuidar · prenons soin de', sirven:'servir · on sert / ils servent', llena:'pleine',
+  mucha:'beaucoup de · devant un nom féminin', lenta:'lente', perfecta:'parfaite', cerrada:'fermée',
+  quería:'querer · je voulais / il ou elle voulait', flash:'flash (photo)', árboles:'arbres',
+  guiada:'guidée', zoom:'zoom (photo)', míos:'les miens', ponerme:'poner + me · ponerme en forma = me remettre en forme',
+  corta:'courte', muscular:'musculaire', dedicamos:'dedicar · on consacre / on a consacré',
 };
 const entries = new Map();
 function record(key, value) {
@@ -176,6 +193,8 @@ export function readingGloss({word,before='',after=''}, cards=[]) {
   function sense(es,fr,pos='Nom') {
     return {lines:[fr,...personal],hint:{es,fr,pos}};
   }
+  if (key==='ven' && !prev && /^,|^(?:aquí|conmigo|para acá)\b/u.test(normalize(after))) return sense('venir','venir · viens','Verbe');
+  if (key==='pasas' && prev==='me' && /^(?:tu|el) (?:número|contacto|teléfono)\b/u.test(normalize(after))) return sense('pasar','pasar · tu me donnes (un contact)','Verbe');
   if ((key==='peso' && next==='muerto') || (key==='muerto' && prev==='peso')) return sense('el peso muerto','le soulevé de terre');
   if ((key==='press' && /^de banca\b/u.test(normalize(after))) || (key==='banca' && /press de$/u.test(normalize(before)))) return sense('el press de banca','le développé couché');
   if (key==='remo' && next==='con') return sense('el remo','le tirage (musculation)');

@@ -25,11 +25,33 @@ function resumeAudio(retry=false) {
   triedResume = true;
   try { ctx.resume().catch(()=>{}); } catch { /* The OS may own audio focus. */ }
 }
-const samples = new Map();
+// One list powers preload, lesson captions and the audio check in settings.
+export const recordings = [
+  ['¡Genial!', 'Génial !', 'great'], ['¡Bien!', 'Bien !', 'good'],
+  ['¡Bravo!', 'Bravo !', 'super'], ['¡Perfecto!', 'Parfait !', 'perfect'],
+  ['¡Felicidades!', 'Félicitations !', 'congratulation'],
+  ['¡Maravilloso!', 'Merveilleux !', 'awesome'],
+];
+const samples = new Map(), loading = new Map();
 const notes = [36,40,45,48,53,60,64,67,72,76,79];
+
+// A scheduled milestone holds only automatic advancement. Model playback
+// may start later in the answer handler, before the reward is ready to play.
+let reservation, playback = 0, playingUntil = 0;
+export function reservePraise() {
+  const ticket = {until:Date.now()+7500};
+  reservation = ticket;
+  return ()=>{ if (reservation===ticket) reservation=null; };
+}
+export function rewardBusy() {
+  return on && !mic && !hidden() &&
+    (Date.now() < reservation?.until || Date.now() < playingUntil);
+}
 
 // Keep recorded praise independent of the music transport and its cues.
 export function stopPraise() {
+  playback++;
+  playingUntil = 0;
   vocal?.disconnect();
   vocal = null;
 }
@@ -68,13 +90,15 @@ export function unlock() {
     if (!ctx) {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
       const instruments = ['conga', 'bongo', 'clave', 'muted', 'maracas', ...notes.map(n => 'nylon'+n)];
-      const voices = ['good', 'great', 'super', 'perfect'].map(name=>'cheers/'+name);
+      const voices = recordings.map(([,,name])=>'cheers/'+name);
       for (const name of [...voices,...instruments]) {
-        fetch(new URL('../assets/sounds/' + name + '.wav', import.meta.url))
+        const decoded = fetch(new URL('../assets/sounds/' + name + '.wav', import.meta.url))
           .then(response => response.arrayBuffer())
           .then(bytes => ctx.decodeAudioData(bytes))
           .then(buffer => samples.set(name, buffer))
-          .catch(() => {});
+          .catch(() => {})
+          .finally(()=>loading.delete(name));
+        loading.set(name, decoded);
       }
     }
     resumeAudio(true);
@@ -109,6 +133,7 @@ function play(output, time, note, volume, length = 0.42, speed = 1) {
   source.connect(gain).connect(output);
   source.start(time);
   if(pitched) source.stop(time + length + .01);
+  return source;
 }
 
 function cue(...notes) {
@@ -121,18 +146,37 @@ function cue(...notes) {
 }
 
 export const sfx = {
-  praise: name => {
-    if (!on || muted()) return;
+  async praise(name) {
+    if (!on || muted()) return false;
     unlock();
-    const clip='cheers/'+name;
-    if (!samples.has(clip)) {
-      // A missing sample leaves the caption and percussion available.
-      cue([0,'bongo',.14],[0,67,.08],[.12,72,.08],[.24,'clave',.09]);
-      return;
-    }
+    if (!ctx) return false;
     stopPraise();
-    vocal = bus();
-    play(vocal,ctx.currentTime,clip,.48);
+    const id=playback, clip='cheers/'+name;
+    // A first answer or an immediate settings audition can outrun decoding.
+    // Give an interrupted phone a brief chance to restore its audio route.
+    playingUntil=Date.now()+850;
+    if (loading.has(clip)) {
+      let timer;
+      await Promise.race([loading.get(clip),new Promise(resolve=>{timer=setTimeout(resolve,650);})]);
+      clearTimeout(timer);
+    }
+    while (id===playback && ['suspended','interrupted'].includes(ctx.state) && Date.now()<playingUntil) {
+      await new Promise(resolve=>setTimeout(resolve,50));
+    }
+    if (id!==playback) return false;
+    playingUntil=0;
+    if (!on || muted() || (ctx.state && ctx.state!=='running')) return false;
+    if (!samples.has(clip)) {
+      cue([0,'bongo',.14],[0,67,.08],[.12,72,.08],[.24,'clave',.09]);
+      return false;
+    }
+    vocal=bus();
+    const source=play(vocal,ctx.currentTime,clip,.64);
+    // onended normally releases at the exact final frame. A bounded fallback
+    // avoids a stuck lesson if the OS interrupts the context during a clip.
+    playingUntil=Date.now()+(source.buffer.duration || 1.4)*1000+350;
+    source.onended=()=>{ if (id===playback) stopPraise(); };
+    return true;
   },
   tick: () => cue([0, 'maracas', 0.075]),
   land: () => cue([0, 'muted', 0.23]),

@@ -451,3 +451,14 @@ body.playing{padding-bottom:24px}
 #v-play .practice-tools:has(#btn-guide[hidden]){justify-content:end}
 #v-play #voice-ask:has(#mic button) #btn-show{background:transparent;color:var(--ink);box-shadow:none;border:1px solid var(--line);font-size:17px;min-height:46px}
 #v-play #continue{margin-top:16px}
+
+.cheer-samples{padding:12px 0 14px;font-weight:800}
+#cheer-clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+#cheer-clips button{display:flex;align-items:center;gap:7px;text-align:left;padding:8px;border:0;border-radius:14px;min-height:52px;color:var(--plum);background:#ffe7a0;font:800 16px/1.1 Nunito,sans-serif}
+#cheer-clips button:nth-child(4n+2),#cheer-clips button:nth-child(4n+3){background:#b9eee0}
+#cheer-clips svg{flex:none}
+#cheer-clips small{display:block;font-size:13px;margin-top:2px}
+#cheer-clips button:disabled{opacity:.54}
+#cheer-clips button:active:not(:disabled){background:var(--sun)}
+#cheer-status:not(:empty){display:block;margin-top:8px;color:var(--mute)}
+@media(max-width:360px){#cheer-clips button{gap:4px;font-size:14px;padding:6px}}

@@ -1,6 +1,12 @@
 # Ruleta handoff
 
-**Selección 1.28.0 • feature/seleccion.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Rituales 1.29.0 • feature/rituales.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+
+## Rituales 1.29.0
+
+- The learner heard no praise after fast spoken answers. Automatic advance now leaves space for a matching recording after the model and before listening again. Try all six in Réglages → Audio. Check real Android audio routing separately.
+- All seven shared dialogue roles use reviewed actions and follow-ups. Running, feelings and the older café dialogue use a separate exchange engine. Check those directly when changing behavior. See [generator trials](GENERATOR-AUDIT.md).
+- The third source of practice, translated examples, now has a cross-topic check for ambiguous French cues. Keep the meaning attached to each exercise when introducing colloquial variants.
 
 ## Selección 1.28.0
 

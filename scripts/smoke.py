@@ -155,7 +155,7 @@ def sprint(page, url):
         if turn == 0:
             page.click('.sprint .voice-input button')
             page.evaluate("a=>rec.onresult({results:[[{transcript:a}]]})",answer)
-            page.wait_for_function("document.querySelector('.sprint .quiz-label').textContent.startsWith('2 / 30')", timeout=1000)
+            page.wait_for_function("document.querySelector('.sprint .quiz-label').textContent.startsWith('2 / 30')", timeout=2600)
             continue
         else:
             page.locator('.sprint .quiz-choices').get_by_text(answer, exact=True).click()
@@ -216,7 +216,7 @@ def recall(page, url):
     page.click('#word-review')
     page.wait_for_function('!!window.rec')
     page.evaluate("rec.onresult({results:[[{transcript:'El gimnasio.'}]]})")
-    page.wait_for_function("document.querySelector('.recall h2').innerText.includes('1 / 1')",timeout=750)
+    page.wait_for_function("document.querySelector('.recall h2').innerText.includes('1 / 1')",timeout=2600)
     assert '1 / 1' in page.inner_text('.recall h2')
     page.click('.recall .quiz-next')
     page.wait_for_selector('#word-review',state='hidden')
@@ -1159,7 +1159,7 @@ def agil(page,url):
     page.wait_for_timeout(170)
     assert page.is_visible('.ctx-go')
     page.evaluate("speechSynthesis.speaking=false")
-    page.wait_for_selector('.ctx-prompt .new-cue',timeout=750)
+    page.wait_for_selector('.ctx-prompt .new-cue',timeout=2600)
     assert target!=page.inner_text('.ctx-prompt .new-cue strong')
     page.wait_for_function('!!window.rec')
     assert page.evaluate('rec!==gymRec')
@@ -1173,7 +1173,7 @@ def agil(page,url):
     page.wait_for_function('!!window.rec')
     word=page.inner_text('.free-round .new-cue strong')
     page.evaluate("w=>rec.onresult({results:[Object.assign([{transcript:w}],{isFinal:true})]})",word)
-    page.wait_for_function("w=>document.querySelector('.free-round .new-cue strong')?.innerText!==w && !!document.querySelector('.free-round .new-cue')",arg=word,timeout=750)
+    page.wait_for_function("w=>document.querySelector('.free-round .new-cue strong')?.innerText!==w && !!document.querySelector('.free-round .new-cue')",arg=word,timeout=2600)
     page.click('.free-round .quick-gear')
     page.select_option('#quick-settings [data-k=advanceSeconds]','0')
     page.click('#quick-settings header button')
@@ -1234,6 +1234,47 @@ def sonidos(page, url):
     page.go_back()
     page.wait_for_selector('.sound-lab',state='detached')
     assert page.input_value('#global-query')=='prononciation'
+
+
+def rituales(page,url):
+    # Real decoded samples and audio output clock. No device microphone.
+    mock_speech(page)
+    page.add_init_script("""window.voicesPlayed=[];
+      const start=AudioBufferSourceNode.prototype.start;
+      AudioBufferSourceNode.prototype.start=function(...args){
+        if(this.buffer.duration>=.7 && this.playbackRate.value===1)
+          voicesPlayed.push({seconds:this.buffer.duration,active:!!window.rec});
+        return start.apply(this,args);
+      }""")
+    page.goto(url+'#reglages')
+    buttons=page.locator('#cheer-clips button')
+    assert buttons.count()>=6
+    assert page.locator('#cheer-clips').evaluate('el=>el.scrollWidth<=el.clientWidth')
+    for i in range(buttons.count()):
+        page.evaluate('voicesPlayed.length=0')
+        buttons.nth(i).click()
+        page.wait_for_function('voicesPlayed.length>0')
+        assert not page.evaluate('voicesPlayed[0].active')
+    page.click('[data-k=sound]')
+    assert buttons.first.is_disabled()
+    page.click('[data-k=sound]')
+    assert buttons.first.is_enabled()
+    page.click('#tabs [data-v=home]')
+    page.click('#free-topics [data-free=theme-21]')
+    page.click('.topic-mix')
+    page.wait_for_function('!!window.rec')
+    for turn in range(2):
+        word=page.inner_text('.free-round .new-cue strong')
+        page.evaluate("""w=>{
+          voicesPlayed.length=0;
+          rec.onresult({results:[Object.assign([{transcript:w}],{isFinal:true})]});
+        }""",word)
+        if turn==0:
+            page.wait_for_function('voicesPlayed.some(v=>v.seconds>.8 && !v.active)')
+            assert page.is_visible('.free-round .cheer')
+            assert page.is_visible('.free-round .quiz-panel')
+        page.wait_for_function("w=>document.querySelector('.free-round .new-cue strong')?.innerText!==w && !!window.rec",
+                               arg=word,timeout=2600 if turn==0 else 1000)
 
 
 def seleccion(page,url):
@@ -1613,7 +1654,7 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

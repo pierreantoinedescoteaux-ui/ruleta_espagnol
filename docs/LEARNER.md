@@ -11,6 +11,8 @@ These are current instructions from the learner. A newer explicit correction win
 
 ## Practising
 
+- Judge the invitation, chosen action and next response together. Check older exercises that use separate engines. Let learners hear a matching reward between the spoken model and next mic opening.
+
 - Support returning learners with familiar vocabulary from earlier study. Let them scan, mark and practise existing meanings without manual entry. Keep self-assessment distinct from independent recall.
 - Link everyday expressions heard elsewhere to the underlying person and tense. Include the question and a natural answer, as in *¿Cómo la pasaste?* and *La pasé muy bien.*
 

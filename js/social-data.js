@@ -13,12 +13,47 @@ const people = [
   ['la hermana','la sœur','mi hermana','ma sœur','tu hermana','ta sœur','su hermana','votre sœur'],
   ['el hermano','le frère','mi hermano','mon frère','tu hermano','ton frère','su hermano','votre frère'],
 ];
+const wildlife = [
+  ['el colibrí','le colibri','un colibrí','un colibri'],
+  ['el tucán','le toucan','un tucán','un toucan'],
+  ['el loro','le perroquet','un loro','un perroquet'],
+  ['el cóndor','le condor','un cóndor','un condor'],
+  ['el mono','le singe','un mono','un singe'],
+  ['el perezoso','le paresseux','un perezoso','un paresseux'],
+  ['la mariposa','le papillon','una mariposa','un papillon'],
+];
+
 export const roles = {
   introductions:{
     terms:people.map(row=>row.slice(0,2)),
     surface:Object.fromEntries(people.map(row=>[row[0],row.slice(2,4)])),
     introduce:Object.fromEntries(people.map(row=>[row[0],row.slice(4)])),
-    actions:[['invitar a','inviter'],['saludar a','saluer']],
+    actions:[['presentar a','te présenter'],['invitar a','inviter']],
+    // The learner is introducing their own relative, not inviting their
+    // partner to introduce that same person back to them.
+    sentenceFrames:[
+      ['¿Te puedo @?', 'Je peux @ ?', '¡Claro que sí!', 'Bien sûr !'],
+      ['Te quiero @.', 'Je veux @.', '¡Con mucho gusto!', 'Avec grand plaisir !'],
+      ['¿Podemos @ también?', 'On peut aussi @ ?', 'Sí, hay espacio.', 'Oui, il y a de la place.'],
+      ['Me gustaría @.', 'J’aimerais @.', '¡Qué buena idea!', 'Quelle bonne idée !'],
+    ],
+    followUps:[{
+      terms:['el amigo','la amiga'],aim:'Raconter une rencontre',
+      question:['¿Dónde se conocieron?', 'Où est-ce que vous vous êtes rencontrés ?'],
+      instruction:'Raconte comment vous vous êtes connus.',
+      options:[
+        ['Nos conocimos en una clase de salsa.','On s’est rencontrés à un cours de salsa.','¡Qué buena forma de conocer gente!','C’est un bon moyen de faire des rencontres !'],
+        ['En el trabajo, hace años.','Au travail, il y a des années.','¡Ya se conocen bien!','Vous vous connaissez déjà bien !'],
+      ],
+    },{
+      terms:['la familia','la madre','el padre','la hermana','el hermano'],aim:'Parler de ses proches',
+      question:['¿Se ven seguido?', 'Vous vous voyez souvent ?'],
+      instruction:'Dis à quelle fréquence vous vous voyez.',
+      options:[
+        ['Almorzamos juntos los domingos.','On déjeune ensemble le dimanche.','¡Qué buena tradición!','Quelle belle tradition !'],
+        ['No mucho, vivimos lejos.','Pas souvent, on habite loin.','Entonces hay que aprovechar la visita.','Alors, il faut profiter de cette visite.'],
+      ],
+    }],
     outing:['tomar un café','prendre un café'],
     place:['en el parque','au parc'],
     alternative:['en la cafetería del barrio','au café du quartier'],
@@ -32,14 +67,58 @@ export const roles = {
     formal:['¿Es de aquí?', 'Vous êtes du coin ?'],
     question:['¿Eres de aquí?', 'Tu es du coin ?', 'Soy de Cali, pero vivo aquí desde hace años.', 'Je viens de Cali, mais j’habite ici depuis des années.'],
   },
-  duration:timeRole,
-  sets:setsRole,
+  duration:{
+    ...timeRole,
+    opening:['¿Cuánto tiempo quieres entrenar?', 'Tu veux t’entraîner combien de temps ?', '¿Cuánto tiempo quiere entrenar?', 'Combien de temps voulez-vous vous entraîner ?'],
+    advice:['¿Cuánto tiempo me recomiendas entrenar?', 'Tu me conseilles de m’entraîner combien de temps ?', '¿Cuánto tiempo me recomienda entrenar?', 'Combien de temps me conseillez-vous de m’entraîner ?'],
+    followUps:[{
+      terms:timeRole.terms.map(([es])=>es),aim:'Choisir une allure',
+      question:['¿A qué ritmo empezamos?', 'À quelle allure on commence ?'],
+      instruction:'Propose une allure de départ.',
+      options:[
+        ['Suave, para calentar.','Doucement, pour s’échauffer.','Luego podemos acelerar.','Ensuite, on pourra accélérer.'],
+        ['A un ritmo constante.','À une allure régulière.','Bueno, sin cambiar de ritmo.','D’accord, on garde le même rythme.'],
+      ],
+    }],
+  },
+  sets:{
+    ...setsRole,
+    opening:['¿Cuántas series quieres hacer?', 'Tu veux faire combien de séries ?', '¿Cuántas series quiere hacer?', 'Combien de séries voulez-vous faire ?'],
+    advice:['¿Cuántas series me recomiendas?', 'Tu me conseilles combien de séries ?', '¿Cuántas series me recomienda?', 'Combien de séries me conseillez-vous ?'],
+    followUps:[{
+      terms:setsRole.terms.map(([es])=>es),aim:'Doser les répétitions',
+      question:['¿Cuántas repeticiones por serie?', 'Combien de répétitions par série ?'],
+      instruction:'Choisis le nombre de répétitions.',
+      options:[
+        ['Ocho por serie.','Huit par série.','Listo, yo cuento.','D’accord, je compte.'],
+        ['Diez, con poco peso.','Dix, avec une charge légère.','Voy a buscar unas pesas pequeñas.','Je vais chercher de petits poids.'],
+      ],
+    }],
+    alternative:['en el centro deportivo','au centre sportif'],
+  },
   drink:{
     terms:[['un tinto','un café noir'],['el jugo','le jus'],['el agua','l’eau'],
       ['un chocolate caliente','un chocolat chaud'],['un café con leche','un café au lait'],
       ['una limonada de coco','une limonade à la noix de coco'],['un jugo de maracuyá','un jus de fruit de la passion']],
     surface:{'el agua':['un vaso de agua','un verre d’eau'],'el jugo':['un jugo','un jus']},
     actions:[['pedir','commander'],['tomar','prendre']],
+    followUps:[{
+      terms:['un tinto','un café con leche','un chocolate caliente'],aim:'Préciser la commande',
+      question:['¿Con azúcar o sin azúcar?', 'Avec ou sans sucre ?'],
+      instruction:'Précise si tu veux du sucre.',
+      options:[
+        ['Sin azúcar, gracias.','Sans sucre, merci.','A mí también me gusta así.','Moi aussi, j’aime ça comme ça.'],
+        ['Con un poquito de azúcar.','Avec un tout petit peu de sucre.','Hay azúcar en la mesa.','Il y a du sucre sur la table.'],
+      ],
+    },{
+      terms:['el agua','el jugo','una limonada de coco','un jugo de maracuyá'],aim:'Choisir les glaçons',
+      question:['¿Quieres hielo?', 'Tu veux des glaçons ?', '¿Le gustaría con hielo?', 'Vous voulez des glaçons ?'],
+      instruction:'Précise si tu veux des glaçons.',
+      options:[
+        ['Con hielo, por favor.','Avec des glaçons, s’il vous plaît.','Con este calor, ¡qué buena idea!','Avec cette chaleur, quelle bonne idée !'],
+        ['Sin hielo, gracias.','Sans glaçons, merci.','Listo, sin hielo.','D’accord, sans glaçons.'],
+      ],
+    }],
     opening:['¿Qué se te antoja tomar?', 'Tu as envie de boire quoi ?', '¿Qué le gustaría tomar?', 'Que voulez-vous boire ?'],
     advice:['¿Qué me recomiendas tomar?', 'Tu me conseilles de boire quoi ?', '¿Qué me recomienda tomar?', 'Que me conseillez-vous de boire ?'],
     outing:['tomar algo','prendre un verre'],
@@ -85,7 +164,27 @@ export const roles = {
     question:['¿Desde cuándo bailas?', 'Tu danses depuis quand ?', 'Empecé hace dos años.', 'J’ai commencé il y a deux ans.'],
   },
   wildlife:{
-    terms:[['el colibrí','le colibri'],['el tucán','le toucan'],['el loro','le perroquet'],['el cóndor','le condor'],['el mono','le singe'],['el perezoso','le paresseux'],['la mariposa','le papillon']],
+    terms:wildlife.map(row=>row.slice(0,2)),
+    surface:Object.fromEntries(wildlife.map(row=>[row[0],row.slice(2)])),
+    opening:['¿Qué animal te gustaría ver?', 'Quel animal aimerais-tu voir ?', '¿Qué animal le gustaría ver?', 'Quel animal aimeriez-vous voir ?'],
+    advice:['¿Qué animal me recomiendas buscar?', 'Tu me conseilles de chercher quel animal ?', '¿Qué animal me recomienda buscar?', 'Quel animal me conseillez-vous de chercher ?'],
+    followUps:[{
+      terms:wildlife.map(([es])=>es),afterActions:['fotografiar'],aim:'Préparer une photo',
+      question:['¿Con qué vas a tomar la foto?', 'Tu vas prendre la photo avec quoi ?', '¿Con qué va a tomar la foto?', 'Avec quoi allez-vous prendre la photo ?'],
+      instruction:'Choisis ton matériel.',
+      options:[
+        ['Con mi celular.','Avec mon téléphone.','Mejor sin flash.','C’est mieux sans flash.'],
+        ['Con la cámara.','Avec l’appareil photo.','Así podemos usar el zoom.','Comme ça, on peut utiliser le zoom.'],
+      ],
+    },{
+      terms:wildlife.map(([es])=>es),afterActions:['observar'],aim:'Observer à distance',
+      question:['¿Llevamos binoculares?', 'On emporte des jumelles ?'],
+      instruction:'Dis si vous en avez besoin.',
+      options:[
+        ['Sí, para ver mejor.','Oui, pour mieux voir.','Yo llevo los míos.','J’apporte les miennes.'],
+        ['No, podemos mirar desde el sendero.','Non, on peut regarder depuis le sentier.','Sí, con calma y en silencio.','Oui, tranquillement et en silence.'],
+      ],
+    }],
     actions:[['fotografiar','photographier'],['observar','observer']],
     outing:['hacer una visita guiada','faire une visite guidée'],
     place:['en el parque','au parc'],

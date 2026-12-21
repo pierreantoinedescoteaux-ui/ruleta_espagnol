@@ -1,10 +1,12 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.28.0';
+const VERSION = 'ruleta-v1.29.0';
 const FILES = [
   'assets/sounds/cheers/good.wav','assets/sounds/cheers/great.wav',
   'assets/sounds/cheers/super.wav','assets/sounds/cheers/perfect.wav',
   'assets/sounds/cheers/good.ogg','assets/sounds/cheers/great.ogg',
   'assets/sounds/cheers/super.ogg','assets/sounds/cheers/perfect.ogg',
+  'assets/sounds/cheers/congratulation.wav','assets/sounds/cheers/awesome.wav',
+  'assets/sounds/cheers/congratulation.ogg','assets/sounds/cheers/awesome.ogg',
   'assets/sounds/cheers/CREDITS.txt','assets/sounds/cheers/COPYING.txt',
   'js/study-cards.js','js/memory.js','js/memory-ui.js','css/memory.css',
   'js/verb-roster.js','js/extra-verbs.js','js/extra-verb-data.js',
