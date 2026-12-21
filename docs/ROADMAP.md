@@ -1,12 +1,13 @@
 # Ruleta roadmap
 
-**Current test build • Ágil 1.20.1 • `feature/agil`**
+**Current test build • Matices 1.21.0 • `feature/matices`**
 [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
+| Ready to test | **À trous and Phrase entière** · [Matices](GENERATOR-AUDIT.md) gives all 35 verb and tense filters at least two patterns in Course à pied, Émotions and Café entre amis. | Try *preferir* in the café. After a success switch from coffee tastes to choosing where to eat. Easier patterns stay available after a miss. |
 | Ready to test | **Micro** skips the extra wait for complete, correct short vocabulary answers. Automatic playback finishes first. | Try *la máquina* in the gym. Verify the article alone keeps listening, then compare a wrong answer and Manuelle. |
 | Ready to test | **Animaux → Oiseaux** narrows both the book and practice. Each built-in list can launch Mix, Mots, De mémoire and sentence work. | Try *birds*, then *Insectes* with a single card. Dialogue needs a compatible role. Sprint needs four independent recalls. |
 | Ready to test | **Heure et durée** connects six durations to a route choice. | Search *conversation durée*. Level 3 can change the time or place. Test before expanding the rest of C02. |
@@ -32,9 +33,9 @@
 | Ready to test | [Continuous practice and dialogue](TOPIC-PRACTICE.md#generator-decisions) in seven sets. Choose Dialogue to start a conversation. | Renegotiate one detail without losing the others. Try a new formulation, compare and self-validate. Check the pacing of Mix and the usefulness of grammar help. |
 | Ready to test | [Three levels and Libre](TOPIC-PRACTICE.md#progressive-practice-and-local-spanish). Open Progrès across 27 topics and four collections. Only reviewed dialogue packs offer the four-mode shortcut. | Check saved rings, the four-mode shortcut, natural alternate answers and the À revoir filter. Verify that a color error leaves the shoe target intact. |
 | Ready to test | Three original conversation stories per pack in Course, Émotions and Café entre amis. Reopening an unfinished conversation advances the scene order. Local expressions appear with register and neutral alternatives. | Try rescheduling, shortening a run after knee pain, comparing results and exchanging contact details. |
-| Next • depth | [Generator audit](GENERATOR-AUDIT.md) · Use tester feedback to tune pacing. Extend the 20 remaining single-prompt targets in Café and Émotions. | Broaden reusable goals beyond arranging activities. Prioritize introductions, telling a short story and giving opinions before more locations. |
+| Next • depth | Extend reusable conversations from a preference to a reason and a follow-up question. Try the same exchange over coffee and after a run. | Broaden reusable goals beyond arranging activities. Prioritize introductions, telling a short story and giving opinions before more locations. |
 | Following • coverage | Test the next approved [queue IDs](CONTENT-QUEUE.md). C02 has a time pilot. C01 and X03 would add quantities and introductions. | Review French, register, CEFR evidence and attribution. Reuse sense keys. Add new practice through data. |
-| Then | Broaden topic and venue free play, plus a small picture pilot. | Apply the same coverage checks to Transports and Au restaurant. Expand reviewed coverage before adding more venues. Check meaning, offline size and licensing. |
+| Then | Broaden topic and venue free play, plus a small picture pilot. | 42 of 142 search lists offer one example per word. Use the coverage report to prioritize new patterns, starting with Transports and Au restaurant. Expand reviewed coverage before adding more venues. Check meaning, offline size and licensing. |
 | Later • exploration | [Question order and Spanish sounds](BACKLOG.md#questions-and-pronunciation) | Try arranging or speaking a question with several valid answers. Explore listening and imitation before scoring speech. |
 | Later • city pilot | [One city with several locations](BACKLOG.md#1-inland-city-prototype). Connect existing practice to sections of longer units. | First check whether a compatible course can be adapted or scripts can sequence reviewed activities. Test a single neighbourhood on mobile before expanding. |
 | Next reward pass | Use the [voice source audit](VOICE-SOURCES.md) to pair translated pop-ups with expressive Colombian voice clips in the shared reward system. | Verify solo and group cheers, muted play and clean handoff between answer audio, cheers and the mic. |
@@ -42,7 +43,7 @@
 
 ## Current planning decision
 
-Prioritize vocabulary depth, more natural exchanges and reliable practice before the full curriculum. Keep the grammar map in Brújula. Later, selecting a city on the Colombia map should open its own street map with a sequence of venues and lessons. Keep direct practice open. Move the 24 verb steps to a separate path when a general course is playable, preserving progress and badges.
+Prioritize vocabulary depth, more natural exchanges and reliable practice before the full curriculum. Keep the current grammar map during testing. Later, selecting a city on the Colombia map should open its own street map with a sequence of venues and lessons. Keep direct practice open. Move the 24 verb steps to a separate path when a general course is playable, preserving progress and badges.
 
 ## Working agreement
 

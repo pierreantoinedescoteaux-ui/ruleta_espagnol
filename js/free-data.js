@@ -1,6 +1,7 @@
 // Each set contains interchangeable meanings with matching prepositions and
 // agreement in both languages. @ is the vocabulary slot, # the conjugated verb.
 // Replies belong to the frame, so they must work for every word in its set.
+import { frenchSlots } from './frames.js';
 import { natureGroups } from './nature.js';
 import { grammarGroups } from './grammar-groups.js';
 import { VERBS } from './verbs.js';
@@ -196,6 +197,11 @@ const legs = ['la rodilla','la pierna','el pie','el tobillo'].map(es=>{
 // A string reuses a slot group in this pack. Inline pairs are [French, Spanish].
 // Keep tense, person and the French conjugation together in the verb slot.
 const days = [['demain','mañana'], ['ce samedi','este sábado'], ['dimanche','el domingo']];
+// Verb drills reuse the same word sets as vocabulary prompts. Each row
+// fixes the person and tense together with its matching French clause.
+function drill(id, aim, role, verb, slots, es, fr, reply, replyFr) {
+  return {id,aim,role,target:'verb',slots:{verb,...slots},es,fr,reply,replyFr};
+}
 const plans = {
   run: [
     {
@@ -277,6 +283,51 @@ const plans = {
       es:'Ya encontré {runner} {platform}.', fr:'J’ai trouvé {runner} {platform}.',
       reply:'¡Qué bien! ¿Y a mí?', replyFr:'Super ! Et moi ?',
     },
+    drill('run.late','Rassurer un ami','answer',
+      [['esperar','fut',0,'je t’attendrai'],['esperar','fut',3,'on t’attendra']],
+      {place:'Rendez-vous'}, 'No hay afán, te {verb} {place}.', 'Pas de stress, {verb} {place}.',
+      'Gracias, ya casi llego.', 'Merci, j’arrive bientôt.'),
+    drill('run.routine','Comparer les habitudes','tell',
+      [['preferir','pres',0,'je préfère'],['preferir','pres',3,'on préfère']],
+      {time:'Habitudes'}, 'Cuando hace calor, {verb} correr {time}.', 'Quand il fait chaud, {verb} courir {time}.',
+      'Yo también.', 'Moi aussi.'),
+    drill('run.finish','Prévoir la fin de la sortie','tell',
+      [['hacer','irA',0,'je vais faire'],['hacer','irA',3,'on va faire']],
+      {distance:'Distance'}, 'Antes de volver, {verb} {distance}.', 'Avant de rentrer, {verb} {distance}.',
+      '¡Vamos!', 'On y va !'),
+    drill('run.check','Comparer les distances','ask',
+      [['hacer','pret',1,'tu as fait'],['hacer','pret',4,'vous avez fait']],
+      {distance:'Distance'}, '¿Al final {verb} {distance}?', 'Finalement, {verb} {distance} ?',
+      'Sí, pero sin afán.', 'Oui, mais sans se presser.'),
+    drill('run.company','Chercher un partenaire','ask',
+      [['salir','pres',1,'tu sors'],['salir','pres',4,'vous sortez']],
+      {time:'Habitudes'}, '¿Con quién {verb} a correr {time}?', 'Avec qui {verb} courir {time} ?',
+      'Con Ana. ¿Te animas?', 'Avec Ana. Ça te tente ?'),
+    drill('run.pack','Vérifier le sac','ask',
+      [['traer','pret',1,'tu as apporté'],['traer','pret',4,'vous avez apporté']],
+      {gear:'Équipement'}, '¿Esta vez sí {verb} {gear}?', 'Cette fois, {verb} {gear} ?',
+      'Sí, mira.', 'Oui, regarde.'),
+    drill('run.break','Expliquer une pause','tell',
+      [['necesitar','pres',0,'j’ai besoin de'],['deber','pres',0,'je dois']],
+      {reason:'Faire une pause'}, 'Ahora {verb} descansar porque {reason}.', 'Là, {verb} me reposer parce que {reason}.',
+      'Claro, paremos aquí.', 'Bien sûr, arrêtons-nous ici.'),
+    drill('run.results','Retrouver un résultat','tell',
+      [['buscar','pret',0,'j’ai cherché'],['buscar','pret',3,'on a cherché']],
+      {stat:'Après la course'}, 'Después de la carrera {verb} {stat} en Strava.', 'Après la course, {verb} {stat} sur Strava.',
+      '¿Y qué tal?', 'Et alors ?'),
+    drill('run.return','Raconter le retour','tell',
+      [['caminar','pret',0,'j’ai marché'],['caminar','pret',3,'on a marché']],
+      {place:'Choisir un itinéraire'}, 'De regreso {verb} {place} sin parar.', 'Au retour, {verb} {place} sans faire de pause.',
+      '¿Cuánto tiempo?', 'Combien de temps ?'),
+    drill('run.join','Rejoindre le groupe','ask',
+      [['caminar','irA',1,'tu vas marcher'],['caminar','fut',1,'tu marcheras'],
+       ['pasar','irA',1,'tu vas passer'],['pasar','fut',1,'tu passeras']],
+      {place:'Choisir un itinéraire'}, '¿También {verb} {place} con el grupo?', 'Toi aussi, {verb} {place} avec le groupe ?',
+      'Sí, ¿vienes?', 'Oui, tu viens ?'),
+    drill('run.help','Demander un coup de main','ask',
+      [['poder','cond',1,'tu pourrais'],['poder','pres',1,'tu peux']],
+      {gear:'Équipement'}, '¿Me {verb} traer {gear}?', '{verb} m’apporter {gear} ?',
+      'Claro, ¿dónde está todo?', 'Bien sûr, où est tout ça ?'),
   ],
   feel: [
     {
@@ -310,6 +361,34 @@ const plans = {
       es:'¿Ahora mismo {verb} {support}?', fr:'Là, {verb} {support} ?',
       reply:'Sí, gracias por preguntar.', replyFr:'Oui, merci de demander.',
     },
+    drill('feel.share','Reconnaître un sentiment','ask',
+      [['sentir','pres',1,'tu ressens'],['sentir','pres',4,'vous ressentez']],
+      {feeling:'Nommer une émotion'}, '¿También {verb} {feeling} al hablar de eso?', 'Est-ce que {verb} aussi {feeling} en parlant de ça ?',
+      'Sí, a veces.', 'Oui, parfois.'),
+    drill('feel.reason','Comprendre une réaction','ask',
+      [['estar','pret',2,'a été'],['estar','pres',2,'est']],
+      {feeling:'État du moment'}, '¿Sabes por qué Ana {verb} tan {feeling} durante la clase?', 'Tu sais pourquoi Ana {verb} si {feeling} pendant le cours ?',
+      'No sé, voy a preguntarle.', 'Je ne sais pas, je vais lui demander.'),
+    drill('feel.space','Proposer une pause','ask',
+      [['preferir','cond',1,'tu préférerais'],['preferir','pres',1,'tu préfères']],
+      {activity:[['marcher un peu','caminar un poco'],['rester ici','quedarte aquí']]},
+      '¿Antes de hablar, {verb} {activity}?', '{verb} {activity} avant de parler ?',
+      'Sí, gracias.', 'Oui, merci.'),
+    {
+      id:'feel.ask', aim:'Prendre des nouvelles', role:'ask', target:'feeling',
+      slots:{ person:[['Ana','Ana'],['ta sœur','tu hermana']], feeling:'État du moment',
+        time:[['aujourd’hui','hoy'],['ce matin','esta mañana']] },
+      es:'¿Por qué está {person} tan {feeling} {time}?', fr:'Pourquoi {person} est-elle si {feeling} {time} ?',
+      reply:'No sé, voy a hablar con ella.', replyFr:'Je ne sais pas, je vais lui parler.',
+    },
+    {
+      id:'feel.need', aim:'Prévenir un proche', role:'tell', target:'need',
+      slots:{ time:[['après le travail','después del trabajo'],['avant de partir','antes de salir'],
+        ['demain matin','mañana por la mañana']], need:'Demander du soutien' },
+      es:'{time} voy a necesitar {need}.', fr:'{time}, je vais avoir besoin de {need}.',
+      alternatives:['Voy a necesitar {need} {time}.'],
+      reply:'Claro, cuenta conmigo.', replyFr:'Bien sûr, compte sur moi.',
+    },
   ],
   coffee: [
     {
@@ -342,12 +421,55 @@ const plans = {
       es:'Ayer {verb} {drink} {location}.', fr:'Hier, {verb} {drink} {location}.',
       reply:'¿Te gustó?', replyFr:'Ça t’a plu ?',
     },
+    drill('coffee.seat','Trouver une place','tell',
+      [['buscar','pres',0,'je cherche'],['buscar','pres',3,'on cherche']],
+      {place:'Choisir une table'}, 'Para el grupo {verb} una mesa grande {place}.', 'Pour le groupe, {verb} une grande table {place}.',
+      'Hay una libre.', 'Il y en a une de libre.'),
+    drill('coffee.next','Choisir une boisson','tell',
+      [['pedir','irA',0,'je vais commander'],['tomar','fut',0,'je prendrai']],
+      {drink:'Commander ensemble'}, 'Esta vez {verb} {drink}. ¿Y tú?', 'Cette fois, {verb} {drink}. Et toi ?',
+      'Lo mismo que tú.', 'La même chose que toi.'),
+    drill('coffee.choice','Se mettre d’accord','ask',
+      [['preferir','pres',1,'tu préfères'],['preferir','pres',4,'vous préférez']],
+      {place:'Choisir une table'}, '¿Entonces, {verb} comer {place} o en casa?', 'Alors, {verb} manger {place} ou à la maison ?',
+      'Aquí está bien.', 'Ici, c’est bien.'),
+    drill('coffee.office','Parler du travail','ask',
+      [['trabajar','pres',1,'tu travailles'],['trabajar','pres',4,'vous travaillez']],
+      {area:'Faire connaissance'}, '¿Desde cuándo {verb} {area}?', 'Depuis quand {verb} {area} ?',
+      'Desde enero.', 'Depuis janvier.'),
+    drill('coffee.date','Inviter un ami','ask',
+      [['poder','pres',1,'tu peux'],['poder','cond',1,'tu pourrais']],
+      {time:'Se revoir'}, '¿Crees que {verb} venir al café {time}?', 'Tu crois que {verb} venir au café {time} ?',
+      'Sí, ¿a qué hora?', 'Oui, à quelle heure ?'),
+    drill('coffee.recall','Se rappeler une sortie','ask',
+      [['tomar','pret',1,'tu as bu'],['tomar','pret',4,'vous avez bu']],
+      {drink:'Commander ensemble'}, '¿La última vez también {verb} {drink}?', 'La dernière fois aussi, {verb} {drink} ?',
+      'Sí, me encantó.', 'Oui, j’ai adoré.'),
+    {
+      id:'coffee.taste', aim:'Comparer les goûts', role:'ask', target:'taste',
+      slots:{ drink:[['café','café'],['chocolat chaud','chocolate caliente']], taste:'Donner son avis' },
+      es:'¿Te gusta el {drink} tan {taste}?', fr:'Tu aimes le {drink} aussi {taste} ?',
+      reply:'Sí, me encanta así.', replyFr:'Oui, je l’adore comme ça.',
+    },
+    {
+      id:'coffee.company', aim:'Parler de ses amis', role:'ask', target:'activity',
+      slots:{ activity:'Parler de ses projets', time:days },
+      es:'¿Con quién quieres {activity} {time}?', fr:'Avec qui veux-tu {activity} {time} ?',
+      reply:'Con unos amigos. ¿Te animas?', replyFr:'Avec des amis. Ça te tente ?',
+    },
+    {
+      id:'coffee.meet', aim:'Fixer un rendez-vous', role:'invite', target:'time',
+      slots:{ time:'Se revoir', location:[['sur la terrasse','en la terraza'],['près du parc','cerca del parque'],
+        ['au café','en el café']] },
+      es:'¿Nos vemos {time} {location}?', fr:'On se retrouve {time} {location} ?',
+      alternatives:['¿Qué tal si nos vemos {time} {location}?'],
+      reply:'¡Listo! ¿A qué hora?', replyFr:'Ça marche ! À quelle heure ?',
+    },
   ],
 };
 
 export function inFrench(template, value) {
-  // Only add the elision across a slot boundary, never inside a supplied phrase.
-  return template.replace(/de @/g, /^[aeéèêiou]/i.test(value) ? 'd’@' : 'de @').replace('@',value);
+  return frenchSlots(template, ()=>value);
 }
 
 function pack(id,title,groups) {

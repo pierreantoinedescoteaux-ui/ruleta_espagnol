@@ -8,6 +8,8 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  tan:'si / aussi · devant un adjectif', preguntarle:'lui demander', quedarte:'rester (toi)',
+  grande:'grand / grande', última:'dernière', encantó:'encantar · me encantó = j’ai adoré',
   quedan:'quedar · il reste (au pluriel)', tardo:'tardar · je mets du temps', mediodía:'midi',
   quedo:'quedar · me quedo = je reste', corro:'correr · je cours', media:'demie / moitié',
   aprovechar:'profiter de', despejar:'dégager · despejar la mente = se changer les idées',

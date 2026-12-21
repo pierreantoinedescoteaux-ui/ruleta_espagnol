@@ -10,6 +10,15 @@ const text = s => typeof s === 'string' && !!s.trim() && !/[@#]|undefined|  /.te
 const unique = list => new Set(list).size === list.length;
 const capitalize = s => s.replace(/^[¿¡]?\p{Ll}/u, first => first.toUpperCase());
 
+// Elide only at a slot boundary. A word ending in “de” (e.g. “demande”)
+// and the supplied phrases themselves must stay intact.
+export function frenchSlots(pattern, resolve) {
+  return pattern.replace(/(\bde )?(@|\{([a-z]+)\})/gu, (_, de, slot, key) => {
+    const value = resolve(key);
+    return (de && /^[aeéèêiou]/i.test(value) ? 'd’' : de || '') + value;
+  });
+}
+
 function* combine(fields, row = {}, i = 0) {
   if (i === fields.length) { yield row; return; }
   const [name, choices] = fields[i];
@@ -90,7 +99,8 @@ export function* expandFrame(unit, frame) {
       return {surface,card,forms,contrasts:surfaces.map(v=>v.es).filter(es=>es!==surface)};
     });
     const render = (pattern, lang) => {
-      const line = capitalize(pattern.replace(marker, (_, key) => values[key][lang]));
+      const line = capitalize(lang==='fr' ? frenchSlots(pattern, key=>values[key].fr)
+        : pattern.replace(marker, (_, key) => values[key].es));
       check(!/[{}]/.test(line), 'accolades non résolues');
       return line;
     };

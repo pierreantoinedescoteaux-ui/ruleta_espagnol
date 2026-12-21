@@ -100,7 +100,7 @@ export function createFlow(id, st, options={}, customPack=null) {
     return choices;
   }
   const recent = [], frames = [], prompts = new Map();
-  const issued = new WeakMap();
+  const issued = new WeakMap(), solvedFrame = new Map();
   const uses = new Map(), rotations = new Map();
   let level, scope, priority, supported, speaking, pace;
   let offered=false;
@@ -127,6 +127,7 @@ export function createFlow(id, st, options={}, customPack=null) {
     scope=nextScope;
     filters=f;
     rotations.clear();
+    solvedFrame.clear();
     distractors.clear();
     attempts.length=0;
     chain=[];
@@ -201,6 +202,12 @@ export function createFlow(id, st, options={}, customPack=null) {
     const options=byWord.get(targetKey(card));
     const history=(prompts.get(card) || []).filter(es=>options.some(row=>row.es===es));
     let candidates=prefer(options,r=>!history.includes(r.es));
+    // After a success, let the same meaning transfer to a new structure.
+    // Otherwise an entire short template can win before any longer one.
+    // Keep fresh wording first and allow easier repairs after help or a miss.
+    if (grammarHelp<2 && solvedFrame.has(card)) {
+      candidates=prefer(candidates,r=>r.frame!==solvedFrame.get(card));
+    }
     if (level===1 || grammarHelp>=2 || !recalled(card)) {
       const easiest=Math.min(...candidates.map(complexity));
       candidates=prefer(candidates,r=>complexity(r)<=easiest+1);
@@ -343,6 +350,10 @@ export function createFlow(id, st, options={}, customPack=null) {
       counts[result]++;
     }
     increment(type==='talk' ? 'talk|'+id : wordKey(type,card),target);
+    if (row && issuance.filters===filters) {
+      if (target==='right') solvedFrame.set(card,row.frame);
+      else solvedFrame.delete(card);
+    }
     if (row?.inf && !task.skipForm) {
       increment('form|'+formKey(row),outcome);
       if (outcome==='help') grammarHelp=Math.min(3,grammarHelp+1);

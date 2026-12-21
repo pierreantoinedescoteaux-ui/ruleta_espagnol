@@ -1,6 +1,20 @@
 # Where continuous practice can grow
 
-Audit of Flujo 1.15.0 at `51453eb`. The tables below preserve the Flujo baseline. For the newer results see the Compás comparison. [Practice decisions](TOPIC-PRACTICE.md#generator-decisions) · [Roadmap](ROADMAP.md)
+Audit of Flujo 1.15.0 at `51453eb`. The tables below preserve the Flujo baseline. Current comparison below. [Practice decisions](TOPIC-PRACTICE.md#generator-decisions) · [Roadmap](ROADMAP.md)
+
+## Matices 1.21.0
+
+Run `node scripts/audit-generator.mjs --details` to see the target and search-list breakdown. These are distinct Spanish prompts available for practice. Several can share a pattern. Conversation paths are measured separately.
+
+| Free practice | Prompts before → now | Single-prompt targets | Single-pattern verb and tense filters |
+|---|---:|---:|---:|
+| Course à pied | 380 → 476 | 0 → 0 | 15 → 0 |
+| Émotions | 118 → 166 | 8 → 0 | 4 → 0 |
+| Café entre amis | 196 → 276 | 12 → 0 | 7 → 0 |
+
+The 918 prompts cover 128 distinct meanings across the three sets. Each target now has two or more patterns in its own set. All 35 filters have at least two patterns. When a learner succeeds, prefer another structure the next time the same target appears, subject to unseen prompts and grammar help. First encounters still favor short phrases. Test actual consecutive turns in addition to counting available examples.
+
+The wider catalog has 417 cards. All 142 overlapping search lists have prompts for every target. Lists with exactly one prompt per target fell from 48 to 42. Nine have reviewed dialogue roles. These counts describe overlapping views, so adding the counts across views would double-count cards.
 
 ## Compás comparison
 

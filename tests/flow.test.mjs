@@ -102,6 +102,16 @@ for (const {id,items} of packs) {
     assert.deepEqual(modes,new Set(['gap','full','talk']));
   });
 
+  test(id+' · solving a filtered sentence changes the structure on the next turn',()=>{
+    for (const filter of flowChoices(id)) {
+      const flow=createFlow(id,load(),{...filter, random:seeded(20)});
+      const first=flow.next('gap');
+      flow.record(first,'right');
+      const second=flow.next('full');
+      assert.notEqual(second.row.frame,first.row.frame,filter.inf+' '+filter.tense);
+    }
+  });
+
   test(id+' · each exposed filter is playable and restrictive, including changes mid-chain',()=>{
     const flow=createFlow(id,load(),{random:seeded(19)});
     flow.next('mix');
@@ -547,4 +557,13 @@ test('all vocabulary shelf topics can practise Mix, Mots and De mémoire with th
       flow.record(task,'right');
     }
   }
+});
+
+test('a missed short sentence keeps the easier repair available',()=>{
+  const flow=createFlow('coffee',load(),{inf:'preferir',tense:'pres',random:seeded(6)});
+  const first=flow.next('gap');
+  flow.record(first,'miss');
+  const second=flow.next('gap');
+  assert.equal(second.row.frame,first.row.frame);
+  assert.notEqual(second.row.es,first.row.es);
 });

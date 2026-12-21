@@ -1,6 +1,6 @@
 # Ruleta handoff
 
-**Ágil 1.20.1 • feature/agil.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Matices 1.21.0 • feature/matices.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
 
 Reviewed origin/main a66e427. Read CONTEXT.md for the original brief. The user wants a beginner-friendly first round and a more immersive Colombian setting. Preserve the existing French UI, offline support, local progress and active recall. Reuse suitable code and libraries. Prefer generated art for scenes.
 
@@ -164,3 +164,9 @@ The eight design decisions are recorded in [learner decisions](LEARNER.md) and [
 The learner found that short vocabulary answers incurred both a pause for more speech and a feedback countdown. In word recognition and recall, a matching final transcript of up to three words can bypass both waits. Answer playback, manual mode and decisions still take priority. Tap, typing, errors and correction rounds retain normal feedback. Sprint respects its study breaks and milestones.
 
 Short recognized replies in the free conversation engine allow 800 ms for a continuation. Unrecognized, incomplete and longer replies keep the 1,250 ms pause. Speech restarts that clock. The initial silence window is unchanged. These are app timers after the browser reports speech. Recognition latency remains device-dependent.
+
+## Matices 1.21.0 • Variation after a successful answer
+
+Café, Émotions and Course à pied now produce 224 more bilingual prompts from existing cards. A mobile test of preferir produced four identical structures in succession despite the new choices. Favor a new pattern for that target after success, before ranking for simplicity. Preserve easier repairs and avoid exact repeats first. The rotation is local to the session. Card identities, saved progress and dialogue routes are unchanged.
+
+The Café catalog review caught a French elision issue in four drink examples. Only elide the independent preposition de before a vowel at a slot boundary. Keep the verb in « Je te commande un café » intact. The reviewed drink and snack pairings still fit. No new links were published.

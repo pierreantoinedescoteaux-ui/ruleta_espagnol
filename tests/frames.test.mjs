@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { packs } from '../js/free-data.js';
+import { packs, inFrench } from '../js/free-data.js';
 import { examples, variations, sentenceTarget } from '../js/free-engine.js';
+import { flowChoices } from '../js/flow.js';
 import { conjugate } from '../js/conjugate.js';
 import { VERBS } from '../js/verbs.js';
 import { audit, draft } from '../scripts/draft-unit.mjs';
@@ -18,6 +19,14 @@ for (const pack of packs) {
     assert.deepEqual(report.named, rows);
     assert.equal(report.dimensions.length, pack.frames.length);
     const all = [...rows, ...base];
+    for (const card of pack.items) {
+      const prompts = all.filter(row=>row.headword===card.es);
+      assert.ok(new Set(prompts.map(row=>row.frame)).size >= 2, 'One pattern for '+card.es);
+    }
+    for (const {inf,tense} of flowChoices(pack.id)) {
+      const forms = all.filter(row=>row.inf===inf && row.tense===tense);
+      assert.ok(new Set(forms.map(row=>row.frame)).size >= 2, 'One pattern for '+inf+' '+tense);
+    }
     for (const lang of ['es','fr']) assert.equal(new Set(all.map(row => row[lang])).size, all.length);
     assert.ok(rows.some(r=>r.inf) && rows.some(r=>!r.inf));
     for (const row of rows) {
@@ -87,4 +96,15 @@ test('wrong names, unresolved targets and unsupported tense references fail draf
   assert.match(errors,/emplacements bilingues/);
   assert.match(errors,/absente du livre/);
   assert.match(errors,/conjugaison invalide/);
+});
+
+test('French needs elide de before a vowel across both kinds of slot', () => {
+  const needs = variations('feel').filter(row=>row.frameId==='feel.need');
+  assert.equal(needs.length,12);
+  for (const row of needs) {
+    assert.ok(row.fr.endsWith(inFrench('besoin de @.', row.slots.need.fr)));
+  }
+  assert.ok(needs.some(r=>r.fr.endsWith('besoin d’un câlin.')));
+  assert.ok(needs.some(r=>r.fr.endsWith('besoin de tes conseils.')));
+  assert.equal(inFrench('Je demande @.', 'un café'), 'Je demande un café.');
 });

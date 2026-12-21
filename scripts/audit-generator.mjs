@@ -1,5 +1,7 @@
 // Editor-only audit. Read shipped lesson data, never a learner profile.
 // node scripts/audit-generator.mjs [--details]
+import { facets } from '../js/taxonomy.js';
+import { practicePack } from '../js/group-practice.js';
 import { packs } from '../js/free-data.js';
 import { examples, variations } from '../js/free-engine.js';
 import { createExchange, talkWords } from '../js/exchange.js';
@@ -64,4 +66,19 @@ console.table(summary);
 console.log({catalog:uniqueCards.length, distinctSenses:all.size,
   oneLine:[...all.values()].filter(x=>x.lines.size===1).length,
   dialogueFocus:[...all.values()].filter(x=>x.dialogue).length});
+// Search views overlap. Count only prompts the learner can actually get
+// when that specific sense is the target, never incidental slot appearances.
+const views = facets.map(facet => {
+  const pack = practicePack(facet, 'facet-'+facet.id);
+  const lines = new Map(pack.items.map(card=>[keyFor(card), new Set()]));
+  for (const row of pack.rows) lines.get(row.sense).add(row.es);
+  const counts = [...lines.values()].map(set=>set.size);
+  return {id:facet.id, title:facet.title, items:counts.length,
+    missing:counts.filter(n=>!n).length, single:counts.filter(n=>n===1).length,
+    dialogue:Boolean(pack.social?.length)};
+});
+console.log({searchViews:views.length, missingTargets:views.filter(v=>v.missing).length,
+  singleExampleOnly:views.filter(v=>v.items && v.items===v.single).length,
+  withDialogue:views.filter(v=>v.dialogue).length});
+details.views = views;
 if (process.argv.includes('--details')) console.log(JSON.stringify(details,null,2));
