@@ -77,6 +77,7 @@ export const VERBS = [
   { inf: 'nadar', fr: 'nager', cx: ['en el mar', 'en la piscina', 'un poco'] },
   { inf: 'descansar', fr: 'se reposer', cx: ['en la hamaca', 'un poco', 'en casa'] },
   { inf: 'almorzar', fr: 'dîner (midi)', sc: 'ue', cx: ['arroz con pollo', 'en la calle', 'con amigos'] },
+  { inf: 'beber', fr: 'boire', cx: ['agua', 'un jugo de mango', 'un café'] },
 ];
 
 // Subjects. f = form index (0 yo, 1 tú, 2 él/usted, 3 nosotros, 4 ellos/ustedes). w = how often it comes up.

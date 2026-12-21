@@ -1,6 +1,12 @@
 # Ruleta handoff
 
-**Gesto 1.22.1 • feature/gesto.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Familias 1.23.0 • feature/familias.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+
+## Familias 1.23.0
+
+Gesto showed 67 roulette verbs in A–Z. It hid ten lesson verbs and personal verbs filed elsewhere. Literal category matching also missed aliases and parent groups. The new combined library leaves the 418 teaching cards, private IDs and level goals separate. A–Z shows 78 catalog entries plus personal senses. Import lookup is a much larger translation source with no guarantee of teaching examples or inflections.
+
+Reviewed theme-7 first. Added regular *beber* to the -ER lesson and verified forms against [SpanishDict](https://www.spanishdict.com/conjugate/beber) and [RAE](https://dle.rae.es/beber). Contrast [tomar](https://dle.rae.es/tomar) in *tomo agua* and *tomo el bus*. The subject preview found 68 reviewed verb entries. Keep drinking verbs outside noun slots. Applied that rule to theme-17 next. Checked the drinks link, *¿Quieres pedir un tinto?*, twelve lines and 3/6/10/9-turn samples. No new dialogue role or dropped target. Generator audit found zero missing targets across 142 views.
 
 Reviewed origin/main a66e427. Read CONTEXT.md for the original brief. The user wants a beginner-friendly first round and a more immersive Colombian setting. Preserve the existing French UI, offline support, local progress and active recall. Reuse suitable code and libraries. Prefer generated art for scenes.
 

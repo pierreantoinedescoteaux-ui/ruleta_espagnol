@@ -1233,11 +1233,47 @@ def sonidos(page, url):
     assert page.input_value('#global-query')=='prononciation'
 
 
+def familias(page, url):
+    page.goto(url+'#lexique')
+    page.click('.add-word')
+    page.click('.notebook-import')
+    page.fill('.notebook-dictionary input','girafe')
+    page.locator('.notebook-results button').first.click()
+    assert page.input_value('[name=category]')=='Mammifères'
+    page.click('.notebook-save')
+    page.wait_for_selector('.lex-target[open]')
+    page.click('.add-word')
+    page.fill('[name=es]','hervir')
+    page.fill('[name=fr]','bouillir')
+    page.select_option('[name=pos]',label='Verbe')
+    page.fill('[name=category]','Mes recettes')
+    page.click('.notebook-save')
+    page.wait_for_selector('.lex-target[open]')
+    page.reload()
+    page.click('#tabs [data-v=home]')
+    page.click('#app-search')
+    page.fill('#global-query','animaux')
+    page.locator('.find-result').filter(has_text='Animaux de Colombie').first.click()
+    assert 'jirafa' in page.inner_text('.lex-results')
+    page.click('.free-launch')
+    page.select_option('.topic-hub .flow-level','0')
+    assert 'jirafa' in page.inner_text('.topic-hub')
+    page.click('.topic-hub header [aria-label=Fermer]')
+    page.click('.lex-back')
+    page.wait_for_selector('#global-query')
+    page.fill('#global-query','verbes')
+    page.locator('.find-result').filter(has_text='Les verbes de A à Z').first.click()
+    words=page.locator('.lex-results summary b').all_text_contents()
+    assert 'hervir' in words and 'beber' in words and words.index('beber')<words.index('hervir')
+    page.select_option('#v-lexicon [data-verb-filter=ending]','-IR')
+    assert 'hervir' in page.inner_text('.lex-results') and 'beber' not in page.inner_text('.lex-results')
+
+
 def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

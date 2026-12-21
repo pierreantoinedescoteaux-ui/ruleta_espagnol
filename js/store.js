@@ -13,7 +13,7 @@ const DAY = 86400000;
 export const DEFAULT_SETTINGS = {
   advanceSeconds: 3, autoMic: true, worldMusic: false, sessionMusic: false, musicVolume: 60,
   spins: 10, goal: 20, mode: 'voice', autoplay: true, rate: 'normal', sound: true,
-  tenses: { pres: true, pret: true, irA: true, fut: true, cond: false }, pool: 67,
+  tenses: { pres: true, pret: true, irA: true, fut: true, cond: false }, pool: VERBS.length,
 };
 
 export function today(d = new Date()) {
@@ -33,6 +33,15 @@ export function advanceCourse(st, i, j, score) {
   return true;
 }
 
+// 20 and 40 are the two fixed subsets. Older versions saved the current
+// catalog size (originally 67) for “Tous”, which must grow with the catalog.
+function settingsWithCurrentPool(settings) {
+  const pool = settings?.pool;
+  return {...DEFAULT_SETTINGS, ...settings,
+    pool: pool===20 || pool===40 ? pool : VERBS.length,
+    tenses:{...DEFAULT_SETTINGS.tenses,...settings?.tenses}};
+}
+
 export function load() {
   let s = null;
   try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* no storage */ }
@@ -40,7 +49,7 @@ export function load() {
   return {
     xp: s.xp || 0, streak: s.streak || 0, lastGoalDay: s.lastGoalDay || '', day: s.day || today(),
     dayCount: s.dayCount || 0, bestCombo: s.bestCombo || 0, total: s.total || 0,
-    settings: { ...DEFAULT_SETTINGS, ...(s.settings || {}), tenses: { ...DEFAULT_SETTINGS.tenses, ...((s.settings || {}).tenses || {}) } },
+    settings: settingsWithCurrentPool(s.settings),
     notebook: validNotebook(s.notebook) ? s.notebook : {cards:[],notes:{}},
     topicProgress: validProgress(s.topicProgress) ? s.topicProgress : {},
     flowSkills: validSkills(s.flowSkills) ? s.flowSkills : {},
@@ -193,5 +202,6 @@ export function importData(text) {
   if (o.data.badges === undefined) o.data.badges = [];
   if (o.data.course === undefined) o.data.course = 0;
   if (!validBadges(o.data.badges) || !validCourse(o.data.course)) throw new Error('Fichier invalide');
+  if (o.data.settings) o.data.settings=settingsWithCurrentPool(o.data.settings);
   return o.data;
 }

@@ -1,3 +1,4 @@
+import { withLibrary } from './library.js';
 import { wordHints } from './word-hints.js';
 import { practicePack, relatedLists, allows, scenes } from './group-practice.js';
 import { miniature } from './topic-art.js';
@@ -23,7 +24,10 @@ import { verbButton } from './verb-sheet.js';
 import { hasVoice, speak } from './audio.js';
 
 function entryFor(group,st,save){
-  if(catalog.has(group))return catalog.get(group);
+  if(catalog.has(group)){
+    const entry=catalog.get(group);
+    return {...entry,topic:withLibrary(entry.topic,group,st.notebook.cards)};
+  }
   if(facets.includes(group)){
     const topic=practicePack(group,'facet-'+group.id);
     const parent=relatedLists(group)[0];
@@ -31,7 +35,7 @@ function entryFor(group,st,save){
       topic.parentTitle=parent.title;
       topic.openParent=()=>openTopic(parent,st,save);
     }
-    return {topic};
+    return {topic:withLibrary(topic,group,st.notebook.cards)};
   }
   if(group.id?.startsWith('mine:'))return {topic:{...practicePack(group,group.id),artId:'theme-0'}};
 }
@@ -112,7 +116,11 @@ export function mountTopics(parent,st,save) {
 export function openPractice(id,st,save,mode='mix'){
   const facet=facets.find(f=>'facet-'+f.id===id);
   if(facet)return openFree(id,st,save,mode,entryFor(facet,st,save).topic);
-  const venue=[...catalog.values()].find(entry=>(entry.topic.id===id || entry.scene===id) && entry.topic.rows?.length);
+  const group=[...catalog.keys()].find(g=>{
+    const entry=catalog.get(g);
+    return (entry.topic.id===id || entry.scene===id) && entry.topic.rows?.length;
+  });
+  const venue=group && entryFor(group,st,save);
   return venue ? openFree(venue.topic.id,st,save,mode,venue.topic) : openFree(id,st,save,mode);
 }
 
@@ -151,8 +159,9 @@ export function openTopic(group,st,save) {
     refreshTopicRings(st);
     draw();
   };
-  const verbs=topic.items.filter(item=>metadata(item).pos==='Verbe');
-  const filters=mountVerbFilters(verbs.length>=3?body:null,topic.items,()=>draw());
+  const all=topic.items.concat(topic.extraWords || []);
+  const verbs=all.filter(item=>metadata(item).pos==='Verbe');
+  const filters=mountVerbFilters(verbs.length>=3?body:null,all,()=>draw());
   const status=add(body,'p','','topic-status');
   status.setAttribute('role','status');
   const panel=add(body,'div','','topic-panel');
@@ -229,6 +238,10 @@ export function openTopic(group,st,save) {
       const link=add(panel,'a','Phrases et dialogue · '+place.label+' ›','topic-scene');
       link.href='#situations/'+scene;
       link.onclick=()=>modal.close();
+    }
+    if(level && !filtered && topic.extraWords?.length) {
+      const more=add(panel,'button','Libre · +'+topic.extraWords.length+' fiches','topic-recall');
+      more.onclick=()=>{levels.value='0';levels.onchange();};
     }
     add(panel,'h3',cards.length+' fiches');
     for (const item of cards) {

@@ -701,6 +701,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   }
 
   // ---------- settings ----------
+  $('pool-all').value=String(VERBS.length);
+  $('pool-all').textContent='Tous ('+VERBS.length+')';
   const prefs = document.querySelectorAll('#v-settings [data-k]');
   const tenseButtons = document.querySelectorAll('#v-settings [data-tense]');
   for (const field of prefs) {

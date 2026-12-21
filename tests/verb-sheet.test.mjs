@@ -81,3 +81,27 @@ test('family follows the infinitive while the displayed pattern follows the whol
     assert.equal(page.group,group,inf);
   }
 });
+
+test('beber follows the regular -ER model and also inflects boire in the French prompts', async () => {
+  const { grammarGroups } = await import('../js/grammar-groups.js');
+  const { example } = await import('../js/sentences.js');
+  const item = grammarGroups[1].items.find(card => card.es === 'beber');
+  assert.equal(item.fr, 'boire');
+  assert.match(item.tip, /tomo agua.+tomo el bus/);
+  assert.deepEqual([item.example,item.translation], ['Bebo agua.', 'Je bois de l’eau.']);
+  const verb = VERBS.find(v => v.inf === 'beber');
+  for (const [tense,forms] of Object.entries({
+    pres:['bebo','bebes','bebe','bebemos','beben'],
+    pret:['bebí','bebiste','bebió','bebimos','bebieron'],
+    irA:['voy a beber','vas a beber','va a beber','vamos a beber','van a beber'],
+    fut:['beberé','beberás','beberá','beberemos','beberán'],
+    cond:['bebería','beberías','bebería','beberíamos','beberían'],
+  })) {
+    assert.deepEqual(conjugate(verb,tense),forms);
+    assert.equal(verbPage('beber',tense).group,'-ER');
+  }
+  assert.equal(tableExample('beber','pres',3).fr,'Nous buvons de l’eau.');
+  assert.equal(tableExample('beber','pret',0).fr,'J’ai bu de l’eau.');
+  assert.equal(tableExample('beber','cond','ellas').fr,'Elles boiraient de l’eau.');
+  assert.equal(example(verb,'fut',{s:'tú'},'beberás',1).fr, 'Tu boiras un jus de mangue ?');
+});

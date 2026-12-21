@@ -1,3 +1,5 @@
+import { withLibrary } from './library.js';
+import { topics as catalogTopics } from './catalog.js';
 import { allows } from './group-practice.js';
 import { wordHints } from './word-hints.js';
 import { socialExchange, socialRoles } from './social.js';
@@ -107,7 +109,8 @@ function miniLesson(row,st,save,consulted) {
 }
 
 function book(pack,st,save,progress,practice){
-  const {dialog,body}=shell(pack.title+' · '+pack.items.length+' fiches','free-book');
+  const all=pack.items.concat(pack.extraWords || []);
+  const {dialog,body}=shell(pack.title+' · '+all.length+' fiches','free-book');
   if(pack.openParent)button(body,'‹ '+pack.parentTitle,()=>{
     dialog.close();
     practice.close();
@@ -115,12 +118,12 @@ function book(pack,st,save,progress,practice){
   },'quiz-back book-parent');
   const groupNames=['Libre','1 · Découverte','2 · Pratique','3 · Maîtrise'];
   const groups=[1,2,3,0].map(level=>({
-    title:groupNames[level], cards:pack.items.filter(c=>progress.rankOf(c)===level)
+    title:groupNames[level], cards:all.filter(c=>progress.rankOf(c)===level)
   }));
   // Read supporting cards directly from compatible slots, including new
   // packs. They have their own review keys and never inflate the level goal.
   const extra=new Map();
-  const seen=new Set(pack.items.map(keyFor));
+  const seen=new Set(all.map(keyFor));
   for(const frame of pack.frames || [])for(const slot of Object.values(frame.slots)){
     for(const {card} of slot.support || []){
       if(seen.has(keyFor(card)))continue;
@@ -170,7 +173,7 @@ function book(pack,st,save,progress,practice){
       entry.append(starButton(item));
       const table=verbButton(item.es,{tense:pack.tableTense || 'pres'});
       if(!table.disabled) entry.append(table);
-      if(hasVoice()) button(entry,'Écouter',()=>speak(item.example,st.settings.rate));
+      if(hasVoice()) button(entry,'Écouter',()=>speak(item.example || item.es,st.settings.rate));
       entry.ontoggle=()=>{if(entry.open){playAnswer(item.es);observe(st,item,'shown');save()}};
     }
   }
@@ -182,14 +185,14 @@ const labelsByMode={words:'Mots',recall:'De mémoire',gap:'À trous',full:'Phras
 const profileText=value=>typeof value==='string'?value.trim().slice(0,36):'';
 
 export function openFree(id,st,save,initial='mix',customPack=null) {
-  const pack=customPack || packs.find(p=>p.id===id);
+  const pack=customPack || withLibrary(packs.find(p=>p.id===id),catalogTopics.find(t=>t.pack===id),st.notebook.cards);
   const {dialog,body}=shell(pack.title,'free-round');
   const progress=progression(pack,st);
   const filters=()=>pack.practiceItems ? {pace:progress.scope().pace} :
     {...(customPack ? {} : activeFilters(id,st.settings)),...progress.scope()};
   // A temporary filter narrows the session, never the saved level membership.
-  const subset=pack.practiceItems && {...pack,items:pack.practiceItems};
-  const flow=createFlow(id,st,filters(),subset || customPack);
+  const subset=pack.practiceItems && {...pack,items:pack.practiceItems,extraWords:[]};
+  const flow=createFlow(id,st,{...filters(),extraWords:pack.practiceItems?[]:pack.extraWords},subset || customPack);
   let unlocked=0;
   function announce(){
     if(!unlocked)return;

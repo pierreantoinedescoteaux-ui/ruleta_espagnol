@@ -75,7 +75,10 @@ export function createFlow(id, st, options={}, customPack=null) {
   const {items,rows=[]} = customPack || bank(id);
   if (!items?.length) throw new RangeError('Ce thème ne contient aucun mot.');
   const social=customPack?.social || [];
-  const peers = choicePool(items);
+  // Personal words join Libre word rounds without entering the shared
+  // grammar bank or inheriting lines from a homonymous authored target.
+  const allWords=options.extraWords?.length ? items.concat(options.extraWords) : items;
+  const peers = choicePool(allWords);
   const targetKey=customPack?.senseKeys ? keyFor : card=>card.es;
   const label=text=>text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const distractors=new Map();
@@ -292,6 +295,8 @@ export function createFlow(id, st, options={}, customPack=null) {
     return chain.shift();
   }
 
+  const wordScope=()=>level?scope:allWords;
+
   function plan(mode) {
     const due=retries.findIndex(r=>r.due<=turn && r.mode===mode);
     // Reserve at least every other turn for forward progress, even during
@@ -302,7 +307,7 @@ export function createFlow(id, st, options={}, customPack=null) {
     }
     if (mode==='mix') return mix();
     if (mode==='talk') return {type:mode,card:choose(speaking,mode)};
-    if (mode==='words' || mode==='recall') return {type:mode,card:draw(scope,mode)};
+    if (mode==='words' || mode==='recall') return {type:mode,card:draw(wordScope(),mode)};
     return {type:mode,card:draw(pool,mode,cards=>focusPool(cards))};
   }
 
@@ -312,7 +317,7 @@ export function createFlow(id, st, options={}, customPack=null) {
       throw new RangeError('Mode inconnu');
     }
     turn++;
-    const target = mode==='recall' && explicit && scope.find(c=>keyFor(c)===keyFor(explicit));
+    const target = mode==='recall' && explicit && wordScope().find(c=>keyFor(c)===keyFor(explicit));
     const {type,card,due}=target ? {type:'recall',card:target} : plan(mode);
     if (recent.includes(card)) recent.splice(recent.indexOf(card),1);
     recent.push(card);

@@ -1,5 +1,5 @@
 import { openSounds } from './pronunciation.js';
-import { personalResults } from './notebook.js';
+import { libraryResults } from './library.js';
 import { suggestions } from './search-index.js';
 import { readPlace, venueArt } from './lesson.js';
 import { verbButton } from './verb-sheet.js';
@@ -23,7 +23,7 @@ export function setupSearch({st,route,startCourse,startDrill,startFree,startPhra
   const back = () => history.back();
   const patch = data => history.replaceState({...history.state,...data},'');
   const page = (hash, state) => {history.pushState(state,'',hash); route()};
-  const rows = () => input.value.trim() ? personalResults(st.notebook.cards,input.value,suggestions(input.value)) : suggested;
+  const rows = () => input.value.trim() ? libraryResults(st.notebook.cards,input.value,suggestions(input.value)) : suggested;
   let modal;
   resultsBack.onclick = back;
   document.getElementById('search-back').onclick = () => {

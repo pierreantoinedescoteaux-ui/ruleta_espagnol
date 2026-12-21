@@ -1,3 +1,4 @@
+import { categoryHint } from './library.js';
 import { lookup, credits, licenseURL, sourceURL, historyURL } from './dictionary.js';
 
 import { classes, wordMatches } from './notebook.js';
@@ -171,6 +172,15 @@ export function editWord({ card, categories = [], initial = {}, cards = [], open
   categories.forEach(name => list.append(new Option(name, name)));
   category.setAttribute('list', list.id);
   fields.append(pair, list);
+  // Suggest a category only for a reviewed bilingual sense. Never overwrite
+  // a category chosen by the learner or inherited from the open page.
+  let automatic=!category.value;
+  const suggest=()=>{
+    if (automatic) category.value=categoryHint({es:es.value,fr:fr.value,pos:pos.value});
+  };
+  category.addEventListener('input',()=>{automatic=false;});
+  for(const field of [es,fr,pos])field.addEventListener('input',suggest);
+  suggest();
 
   const extra = document.createElement('details');
   extra.innerHTML = '<summary>Exemple, détails et note</summary>';
@@ -245,6 +255,7 @@ export function editWord({ card, categories = [], initial = {}, cards = [], open
         es.value = match.es;
         fr.value = match.fr;
         pos.value = classes.includes(match.pos) ? match.pos : 'Expression';
+        suggest();
         setMode(false);
       };
       const entry = document.createElement('div');

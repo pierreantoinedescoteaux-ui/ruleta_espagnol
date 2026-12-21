@@ -1,3 +1,4 @@
+import { libraryItems, verbList } from './library.js';
 import { soundLink } from './pronunciation.js';
 import { wordHints } from './word-hints.js';
 import { miniature } from './topic-art.js';
@@ -262,15 +263,11 @@ export function renderLexicon(st, persist) {
   const base = state.group === 'saved'
     ? { title: 'Favoris', items: favorites }
     : collection || topics[state.group];
-  // An existing category also includes its new cards, after the stable built-in indices.
-  const added = base && !mine && state.group!=='saved' && !wordGroups.includes(base)
-    ? personal.filter(card=>clean(card.category)===clean(base.title) ||
-      (base.field==='type' && base.title===card.pos) ||
-      card.tags.split(',').some(tag=>clean(tag)===clean(base.title))) : [];
-  const original = added.length ? {...base,items:base.items.concat(added)} : base;
+  const items=base && libraryItems(base,personal);
+  const original=base && items!==base.items ? {...base,items} : base;
   const matches = original && state.pos && original.items.filter(item=>metadata(item).pos===state.pos);
   const selected = matches?.length ? {...original, items:matches} : original;
-  const special = added.length || selected !== original || collection || state.group === 'saved';
+  const special = original!==base || selected !== original || collection || state.group === 'saved';
   const specialIndex = special && searchIndex(selected);
   const section = !selected && sections.get(state.section);
   const end = section && ([...sections.keys()].find(i => i > state.section) ?? topics.length);
@@ -308,7 +305,8 @@ export function renderLexicon(st, persist) {
   addWord.setAttribute('aria-label','Ajouter un mot');
   addWord.title='Ajouter un mot';
   addWord.onclick = () => wordEditor(null,{
-    category:selected && state.group!=='saved' ? selected.title : '',
+    pos:state.pos || (base===verbList?'Verbe':base?.field==='type'?base.title:undefined),
+    category:selected && state.group!=='saved' && base.field!=='type' ? selected.title : '',
     es:wordClass(clean(input.value)) ? '' : input.value.trim()
   });
   const bar = root.querySelector('.lex-search');
@@ -468,12 +466,17 @@ export function renderLexicon(st, persist) {
     }
     let hits = 0;
     const visible = special ? [selected] : topics.concat(groups);
+    const targetItem=selected && !state.cardId && !state.pos ? base.items[state.item] : null;
     visible.forEach((group, i) => {
       if (selected && group !== selected) return;
       if (section && (i < state.section || i >= end)) return;
-      const entries = special ? specialIndex : index[i] || searchIndex(group);
+      const list = section ? libraryItems(group,personal) : group.items;
+      const entries = special ? specialIndex : list===group.items && index[i] || searchIndex({...group,items:list});
       let showTitle = !selected;
-      group.items.forEach((item, j) => {
+      const order=list.map((_,j)=>j);
+      if(base===verbList || group===verbList)order.sort((a,b)=>list[a].es.localeCompare(list[b].es,'es'));
+      order.forEach(j => {
+        const item=list[j];
         if(allowed && !allowed.has(item))return;
         const note = item.note || progress.notebook.notes[keyFor(item)];
         const haystack = note && search ? entries[j] + ' ' + clean(note) : entries[j];
@@ -485,7 +488,7 @@ export function renderLexicon(st, persist) {
         found.push(item);
         hits++;
         const label = clean([group.title, item.es, item.fr].join(' '));
-        const direct = selected && (state.cardId ? state.cardId===item.id : state.item===j) && !search;
+        const direct = selected && (state.cardId ? state.cardId===item.id : targetItem===item || state.item===j) && !search;
         const card = entry(item, direct || (!pos && terms.some(term => !label.includes(term))), wordGroups.includes(base || group),filters && filters.state().tense);
         card.dataset.item = j;
         if (direct) card.classList.add('lex-target');

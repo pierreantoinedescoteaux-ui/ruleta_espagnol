@@ -28,7 +28,9 @@ function verbEntry(v) {
   return {
     es: v.inf, fr: senses[v.inf] ?? v.fr,
     example: cue.es, translation: cue.fr,
-    tip: `Avec « yo » · présent : ${yo('pres')} · passé terminé : ${yo('pret')} · futur : ${yo('fut')}.`,
+    tip: v.inf==='beber'
+      ? '« Tomar » peut aussi vouloir dire « boire ». Compare « tomo agua » (je bois de l’eau) et « tomo el bus » (je prends le bus).'
+      : `Avec « yo » · présent : ${yo('pres')} · passé terminé : ${yo('pret')} · futur : ${yo('fut')}.`,
   };
 }
 

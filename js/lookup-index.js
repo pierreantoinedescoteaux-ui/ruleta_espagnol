@@ -2,7 +2,7 @@
 // These synonyms help retrieve the card. They never become grading variants.
 import { uniqueCards } from './catalog.js';
 const english=new Map(Object.entries({
-  abrir:'open',almorzar:'have lunch',aprender:'learn',ayudar:'help',bailar:'dance',buscar:'look for|search',
+  abrir:'open',almorzar:'have lunch',aprender:'learn',ayudar:'help',bailar:'dance',beber:'drink',buscar:'look for|search',
   caminar:'walk',cantar:'sing',cocinar:'cook',comer:'eat',comprar:'buy',conocer:'meet|know',
   creer:'believe',dar:'give',deber:'have to|must|owe',decir:'say|tell',dejar:'leave',descansar:'rest',
   dormir:'sleep',empezar:'start|begin',encontrar:'find',entender:'understand',escribir:'write',escuchar:'listen',

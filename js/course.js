@@ -9,7 +9,7 @@ export const units = [
     models: ['hablar', 'comer', 'vivir'],
     rounds: [
       { title: 'Famille -AR', family: '-AR', verbs: ['hablar', 'bailar', 'estudiar', 'trabajar', 'comprar'] },
-      { title: 'Famille -ER', family: '-ER', verbs: ['comer', 'deber', 'aprender', 'leer', 'creer'] },
+      { title: 'Famille -ER', family: '-ER', verbs: ['comer', 'beber', 'deber', 'aprender', 'leer', 'creer'] },
       { title: 'Famille -IR', family: '-IR', verbs: ['vivir', 'abrir', 'escribir'] },
     ],
   },

@@ -32,7 +32,12 @@ export function wordMatches(draft, existing, cards) {
     if (existing && (item === existing || (existing.id && item.id === existing.id))) continue;
     const same = identity(item.es) === es;
     if (!same && headword(item.es) !== bare) continue;
-    matches.push({ item, exact: same && identity(item.fr) === fr, same });
+    const exact = same && identity(item.fr) === fr;
+    // If an update added this exact sense, its earlier personal copy must
+    // remain editable. A new duplicate or a changed pair still gets checked.
+    if (exact && existing?.id?.startsWith('mine-') && !item.id?.startsWith('mine-') &&
+        identity(existing.es) === es && identity(existing.fr) === fr) continue;
+    matches.push({ item, exact, same });
   }
   return matches.sort((a,b) => Number(b.exact) - Number(a.exact) || Number(b.same) - Number(a.same));
 }

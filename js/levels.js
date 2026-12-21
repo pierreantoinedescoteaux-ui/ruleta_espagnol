@@ -124,7 +124,8 @@ export function progression(pack,st) {
   }
   function scope() {
     const level=selected();
-    const items=level?pools[level-1].map(k=>cards.get(k)):pack.items;
+    const items=level?pools[level-1].map(k=>cards.get(k)):
+      pack.extraWords ? pack.items.concat(pack.extraWords) : pack.items;
     return {level,cards:items,pace:pace(),priority(card) {
       const record=p.records[keyFor(card)];
       if(record==='weak' || evidenceFor(st,card).missed)return 3;

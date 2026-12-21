@@ -1,7 +1,7 @@
 import { packs } from './free-data.js';
 import { topics, places, activities, uniqueCards } from './catalog.js';
 import { goals } from './route-plan.js';
-import { collections, metadata, sections, facets, wordClass } from './taxonomy.js';
+import { facetAliases, subjectAliases, extraLabels, collections, metadata, sections, facets, wordClass } from './taxonomy.js';
 import { units } from './course.js';
 import { VERBS, TENSES } from './verbs.js';
 import { conjugate } from './conjugate.js';
@@ -81,30 +81,10 @@ add({kind:'roulette', title:'Roulette libre', subtitle:'Conjugaison au hasard'},
 for (const [section,[title,icon,aliases]] of sections) {
   add({kind:'section', section, icon, title, subtitle:'Lexique'}, aliases, '', 12);
 }
-const facetAliases = {
-  Nom:'noms|nouns|noun|sustantivos', Verbe:'verb|verbs|verbos',
-  Adjectif:'adjectifs|adjective|adjectives', Pronom:'pronouns|pronombres',
-  'Repas et boissons':'food|food and drink|alimentation|nourriture|comida',
-  'Sport et santé':'sport|health|santé|salud',
-  'Musique et danse':'music and dance|musique|music|música',
-  Musique:'música|music', Danse:'baile|dance',
-  Durées:'durations|duraciones', Calendrier:'calendar|calendario', Oiseaux:'birds|bird|oiseau|pájaro|pájaros|aves', Mammifères:'mammals|mamíferos', Insectes:'insects|insectos',
-  Invitations:'invite|inviter|invitaciones', 'Haut du corps':'upper body',
-  'Jambes et pieds':'legs|feet', Boissons:'drinks|bebidas', 'État physique':'forme physique',
-  Paiement:'payer|payment', Préposition:'preposition', Adverbe:'adverb|adverbio',
-  Conjonction:'conjunction|conjunción', Questions:'question words|mots interrogatifs',
-};
 for (const {id,title,intro} of facets) {
   add({kind:'collection',collection:id,title,subtitle:intro},facetAliases[title], '', 1);
 }
 add({kind:'topic', group:'saved', title:'Favoris', subtitle:'Lexique · Mots enregistrés'}, 'mes mots|favorites|saved|étoiles|bookmarks', '', 12);
-const topicNames = {
-  [topics.findIndex(t=>t.title==='Les couleurs')]: 'couleurs|couleur|colors|colours|colores',
-  19: 'body parts|body part|body|corps|parties du corps|partie du corps|cuerpo|partes del cuerpo',
-  20: 'paysage|paysages|landscape|landscapes|nature|naturaleza|paisaje|paisajes',
-  26: 'heure|durée|heure et durée|time|time and duration|tiempo|horas|minutos|minutes',
-  21: 'animal|animaux|animals|animales|faune|wildlife',
-};
 for (const {id,title,intro,aliases} of collections) {
   add({kind:'collection', collection:id, title, subtitle:'Lexique · '+intro},aliases.join('|'), '', 7);
 }
@@ -112,7 +92,7 @@ export const cardAliases = new Map([['el pie', 'feet|pies|pieds|los pies|les pie
 const cards = new Set(uniqueCards);
 topics.forEach((topic, group) => {
   add({kind:'topic', group, title:topic.title, subtitle:'Lexique · ' + topic.items.length + ' fiches'},
-    topicNames[group], topic.intro || '', topicNames[group] ? 14 : 4);
+    subjectAliases[group] || (group===7 ? extraLabels[group] : undefined), topic.intro || '', subjectAliases[group] ? 14 : 4);
   topic.items.forEach((card, item) => {
     if (!cards.has(card)) return;
     const {es, fr, en, example, translation, englishExample, tip} = card;
@@ -154,7 +134,7 @@ const verbAliases = {
   ser:'to be', estar:'to be', tener:'to have', hacer:'to do|to make', ir:'to go', poder:'can|to be able',
   decir:'to say', querer:'to want', saber:'to know', venir:'to come', dar:'to give', ver:'to see',
   salir:'to leave|to go out', llegar:'to arrive', hablar:'to speak', comer:'to eat', vivir:'to live',
-  tomar:'to take|to drink', bailar:'to dance', pagar:'to pay', pedir:'to order', viajar:'to travel',
+  beber:'to drink|drink', tomar:'to take|to drink', bailar:'to dance', pagar:'to pay', pedir:'to order', viajar:'to travel',
   aprender:'to learn', leer:'to read', dormir:'to sleep', escribir:'to write', trabajar:'to work',
 };
 // The gym sheet also teaches entrenar, outside the free roulette pool.

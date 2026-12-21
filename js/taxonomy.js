@@ -76,7 +76,7 @@ family('Voyage', {
   'Trajet': 'el bus|la terminal de transporte|el paradero|el asiento|el equipaje|el transbordo|el trancón|el aterrizaje|la llegada|la salida',
 });
 family('Repas et boissons', {
-  'Boissons': 'un tinto|una aromática|el jugo|el agua|tomar',
+  'Boissons': 'un tinto|una aromática|el jugo|el agua|tomar|beber',
   'Ingrédients': 'la leche|el azúcar|el hielo|el ají',
   'À table': 'la servilleta|el vaso|la taza|el comedor',
   'Cuisine': 'cocinar|comer|almorzar|el almuerzo|la panadería|el pan|una arepa|ricos',
@@ -170,7 +170,7 @@ function tagWords(tag, list) {
   }
 }
 tagWords('Gym', 'entrenar|la pierna|la espalda|el hombro|el brazo|descansar|el agua|cansada');
-tagWords('Café', 'tomar|pedir|pagar|atender|una aromática|la servilleta');
+tagWords('Café', 'beber|tomar|pedir|pagar|atender|una aromática|la servilleta');
 tagWords('Transports', 'viajar|llegar|ir|manejar|la llegada|la salida|el aterrizaje|el viaje');
 tagWords('Danse', 'bailar|la música|cantar|escuchar|la pista de baile|el paso básico|la vuelta|el ritmo');
 tagWords('Course à pied', 'la caminadora|el tobillo|entrenar|rápidamente|lentamente');
@@ -236,3 +236,37 @@ export function wordClass(label) {
   const key = label.replace(/s$/, '');
   return types.get(key) || termTypes.get(key);
 }
+
+// Shared labels for finding groups and filing personal vocabulary.
+export const facetAliases = {
+  Nom:'noms|nouns|noun|sustantivos', Verbe:'verb|verbs|verbos|verbes',
+  Adjectif:'adjectifs|adjective|adjectives', Pronom:'pronouns|pronombres',
+  'Repas et boissons':'food|food and drink|alimentation|nourriture|comida',
+  'Sport et santé':'sport|health|santé|salud',
+  'Musique et danse':'music and dance|musique|music|música',
+  Musique:'música|music', Danse:'baile|dance',
+  Durées:'durations|duraciones', Calendrier:'calendar|calendario', Oiseaux:'birds|bird|oiseau|pájaro|pájaros|aves', Mammifères:'mammals|mamíferos', Insectes:'insects|insectos',
+  Invitations:'invite|inviter|invitaciones', 'Haut du corps':'upper body',
+  'Jambes et pieds':'legs|feet', Boissons:'drinks|bebidas', 'État physique':'forme physique',
+  Paiement:'payer|payment', Préposition:'preposition', Adverbe:'adverb|adverbio',
+  Conjonction:'conjunction|conjunción', Questions:'question words|mots interrogatifs',
+};
+export const extraLabels = {
+  7: 'verbes|verbe|verbs|verbos|verbes de a à z|infinitifs',
+  13: 'accord des adjectifs',
+  14: 'restaurant|restaurante',
+  15: 'transports|transportes|bus',
+  16: 'salsa|danse à cali',
+  17: 'café à cartagena',
+  18: 'gym|salle de sport|gimnasio',
+  22: 'running|jogging',
+  23: 'sentiments|feelings|emociones',
+  24: 'café|coffee|café entre amis',
+};
+export const subjectAliases = {
+  [topics.findIndex(t=>t.title==='Les couleurs')]: 'couleurs|couleur|colors|colours|colores',
+  19: 'body parts|body part|body|corps|parties du corps|partie du corps|cuerpo|partes del cuerpo',
+  20: 'paysage|paysages|landscape|landscapes|nature|naturaleza|paisaje|paisajes',
+  26: 'heure|durée|heure et durée|time|time and duration|tiempo|horas|minutos|minutes',
+  21: 'animal|animaux|animals|animales|faune|wildlife',
+};
