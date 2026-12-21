@@ -11,6 +11,9 @@ These are current instructions from the learner. A newer explicit correction win
 
 ## Practising
 
+- Support returning learners with familiar vocabulary from earlier study. Let them scan, mark and practise existing meanings without manual entry. Keep self-assessment distinct from independent recall.
+- Link everyday expressions heard elsewhere to the underlying person and tense. Include the question and a natural answer, as in *¿Cómo la pasaste?* and *La pasé muy bien.*
+
 - Each retry needs enough meaning to know what to say. Keep the original bilingual vocabulary cue. A sentence blank needs a French prompt or a model before recall. Start practice from the group and keep answers behind the book.
 - Prefer activities people actually discuss. A gym conversation can be about bench press, spotting or sets. Match the movement, equipment and follow-up question across topics. Avoid asking for details already given.
 

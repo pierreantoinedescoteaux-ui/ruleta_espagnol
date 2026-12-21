@@ -57,3 +57,5 @@ dialog header:has(.lookup-open) > button.lookup-open {order:0}
 .lookup-list a {color:var(--teal-ink); text-underline-offset:2px}
 .lookup-actions {flex:none; display:flex; gap:4px}
 #word-lookup .lookup-actions button:has(svg) {background:transparent; color:var(--teal-ink)}
+
+#word-lookup .lookup-actions button.word-known[aria-pressed=true]{background:#c1f1e2;color:#00685f}

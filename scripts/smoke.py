@@ -1236,6 +1236,60 @@ def sonidos(page, url):
     assert page.input_value('#global-query')=='prononciation'
 
 
+def seleccion(page,url):
+    page.goto(url+'#accueil')
+    page.click('#my-words')
+    page.click('.my-words .lookup-open')
+    page.fill('#word-lookup input','correr')
+    page.click('#word-lookup button[aria-label="Je connais · correr"]')
+    page.click('#word-lookup .lookup-head button')
+    page.wait_for_function("document.querySelector('.words-total strong').textContent==='1 mot'")
+    assert 'correr' in page.inner_text('.words-list')
+    page.click('.words-list .word-known')
+    page.click('.words-toggle')
+    page.select_option('.words-tools [aria-label=Type]',value='Nom')
+    page.select_option('.words-tools [aria-label=Thème]',value='Musculation')
+    page.click('.words-toggle')
+    assert '5' in page.inner_text('.words-quick')
+    page.click('.words-quick')
+    assert page.locator('.word-sort').evaluate('el=>el.scrollWidth<=el.clientWidth')
+    first=page.locator('.word-sort h2').evaluate('el=>el.firstChild.data')
+    page.click('.sort-known')
+    page.click('.sort-undo')
+    assert page.locator('.word-sort h2').evaluate('el=>el.firstChild.data')==first
+    page.click('.sort-known')
+    page.click('.sort-skip')
+    page.click('.sort-shown')
+    page.click('.sort-footer button:nth-child(2)')
+    page.wait_for_function("document.querySelector('.words-total strong').textContent==='2 mots'")
+    assert page.locator('.my-words').evaluate('el=>el.scrollWidth<=el.clientWidth')
+    page.reload()
+    page.click('#my-words')
+    page.click('.words-toggle')
+    page.select_option('.words-tools [aria-label=Progression]',value='known')
+    assert first in page.inner_text('.words-list')
+    assert page.inner_text('.words-total strong')=='1 mot'
+    page.click('.words-active button')
+    page.select_option('.words-tools [aria-label=Type]',value='Verbe')
+    page.click('.words-quick')
+    for i in range(10):
+        page.click('.sort-known')
+    assert '10 mots ajoutés' in page.inner_text('.word-sort h2')
+    page.click('.sort-next')
+    page.click('.sort-practice')
+    page.wait_for_selector('.free-say input')
+    assert page.inner_text('.free-round .flow-mode option:checked')=='De mémoire'
+    assert not page.evaluate("Object.keys(JSON.parse(localStorage['ruleta.v1']).wordReview).length")
+    page.click('.free-round header [aria-label=Fermer]')
+    page.click('#app-search')
+    page.fill('#global-query','¿Cómo la pasaste?')
+    page.locator('.find-result').first.click()
+    page.wait_for_selector('.verb-exchange')
+    assert '¿Cómo la pasaste?' in page.inner_text('.verb-sample')
+    page.click('.verb-exchange button')
+    assert 'La pasé muy bien.' in page.inner_text('.verb-sample')
+
+
 def pistas(page,url):
     page.goto(url+'#erreurs')
     page.wait_for_selector('#review-empty')
@@ -1397,6 +1451,7 @@ def palabras(page,url):
     assert page.inner_text('.words-total strong')=='7 mots'
     assert page.locator('.words-list [data-band="4"]').count()==2
     assert page.evaluate("document.querySelector('.my-words').scrollWidth<=document.querySelector('.my-words').clientWidth")
+    page.click('.words-toggle')
     page.select_option('.words-tools [aria-label=Progression]',value='0')
     assert 'la máquina' in page.inner_text('.words-list')
     assert not page.is_visible('.words-sprint')
@@ -1404,6 +1459,7 @@ def palabras(page,url):
     assert page.inner_text('.free-round h2')=='la machine'
     page.click('.free-round header [aria-label=Fermer]')
     page.click('#my-words')
+    page.click('.words-toggle')
     page.select_option('.words-tools [aria-label=Collection]',value='personal')
     page.click('.words-list summary b')
     page.wait_for_selector('.words-list [data-band="1"]')
@@ -1557,7 +1613,7 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

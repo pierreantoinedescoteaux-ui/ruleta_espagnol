@@ -180,7 +180,28 @@ function french(inf, tense, subject) {
 
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
+// An expression uses the same five-person conjugations and exercise keys.
+// The two voices also supply the searchable model and reply in the table.
+export const verbExchanges = {
+  pasar:{
+    label:'pasarla bien',fr:'passer un bon moment',region:'Colombie',tense:'pret',
+    note:'En Colombie, « la » fait partie de cette expression. Le pronom se colle à l’infinitif et passe devant au prétérit. Compare « tú pasaste » (-aste) et « yo pasé » (-é).',
+    lines:[
+      {subject:'tú',before:'¿Cómo la ',after:'?',fr:'Comment ça s’est passé pour toi ?',
+        vocabulary:'Cómo = Comment',aliases:['pasarla','la pasaste'],action:'Question'},
+      {subject:'yo',before:'La ',after:' muy bien.',fr:'J’ai passé un très bon moment.',
+        vocabulary:'muy = très',aliases:['la pasé bien'],action:'Réponse'},
+    ],
+  },
+};
+
 export function example(v, tense, { s }, form, variant = Math.floor(Math.random() * 2)) {
+  const exchange=verbExchanges[v.inf];
+  const turn=!variant && exchange?.tense===tense && exchange.lines.find(row=>row.subject===s);
+  if(turn){
+    const {before,after,fr,vocabulary}=turn;
+    return {before,after,fr,vocabulary,es:before+form+after};
+  }
   // A completed event can mean finding out or discovering a place, whereas
   // the present expresses knowledge or familiarity with it.
   const cue = tense === 'pret' && v.inf === 'saber'

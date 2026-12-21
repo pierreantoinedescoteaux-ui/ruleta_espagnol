@@ -40,6 +40,11 @@ const strip = s => s.replace(/^(?:el|los|las|un|una|unos|unas|le|la|les|des|une|
 const fold = s => s.normalize('NFD').replace(/n\u0303/g,'ñ').replace(/\p{M}/gu,'').replaceAll('œ','oe');
 const identity = item => [item.es,item.fr].map(s=>s.toLowerCase().normalize('NFC').trim()).join('\n');
 
+export function lookupLabels(card) {
+  const terms=card.id?.startsWith('mine-') ? null : cardAliases.get(card.es);
+  return [card.es,card.fr,card.en,...(cues.get(card) || []),...(terms?.split('|') || [])].filter(Boolean);
+}
+
 export function lookupWords(query, cards, suggestions = []) {
   const raw = clean(query);
   if (!raw) return [];
@@ -58,8 +63,7 @@ export function lookupWords(query, cards, suggestions = []) {
   const seen = new Set();
   const rows = [];
   for (const card of cards) {
-    const aliases = [...(cues.get(card) || []), ...((card.id?.startsWith('mine-') ? null : cardAliases.get(card.es))?.split('|') || [])];
-    const score = Math.min(rank(card.es),rank(card.fr),card.en ? rank(card.en) : Infinity,...aliases.map(rank));
+    const score = Math.min(...lookupLabels(card).map(rank));
     if (!Number.isFinite(score)) continue;
     const source = card.id?.startsWith('mine-') ? 'personal' : 'lexicon';
     const id = identity(card);

@@ -200,3 +200,19 @@ test('specific venue searches reach sentence practice without promising a dialog
   }
   assert.equal(suggestions('dialogue salsa')[0].kind,'mode');
 });
+
+test('exact expression searches anchor the correct person while preserving the verb list',()=>{
+  for(const [f,queries] of [
+    [1,['pasaste','tú pasaste','¿Cómo la pasaste?','como la pasaste','pasarla','pasarla bien','passer un bon moment']],
+    [0,['la pasé bien','La pasé muy bien.','yo la pase bien']]
+  ]){
+    for(const q of queries){
+      const [hit,book]=suggestions(q);
+      assert.deepEqual([hit.kind,hit.inf,hit.tense,hit.person],['verb','pasar','pret',f],q);
+      assert.equal(hit.model,f?'¿Cómo la pasaste?':'La pasé muy bien.');
+      assert.equal(selectedWord(book),'pasar');
+    }
+  }
+  assert.equal(suggestions('pasar')[0].kind,'topic');
+  assert.equal(suggestions('pasar').find(h=>h.kind==='verb').tense,'pres');
+});

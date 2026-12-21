@@ -105,3 +105,24 @@ test('beber follows the regular -ER model and also inflects boire in the French 
   assert.equal(tableExample('beber','cond','ellas').fr,'Elles boiraient de l’eau.');
   assert.equal(example(verb,'fut',{s:'tú'},'beberás',1).fr, 'Tu boiras un jus de mangue ?');
 });
+
+test('pasarla bien uses the same preterite question and reply in the table and graded verb prompts',async()=>{
+  const {example,verbExchanges}=await import('../js/sentences.js');
+  const verb=VERBS.find(v=>v.inf==='pasar');
+  const lines=[
+    ['tú','¿Cómo la pasaste?','Comment ça s’est passé pour toi ?'],
+    ['yo','La pasé muy bien.','J’ai passé un très bon moment.'],
+  ];
+  for(const [s,es,fr] of lines){
+    const person=SUBJECTS.find(p=>p.s===s);
+    const form=conjugate(verb,'pret')[person.f];
+    assert.deepEqual(tableExample('pasar','pret',s),{es,fr});
+    const cue=example(verb,'pret',person,form,0);
+    assert.equal(cue.before+form+cue.after,es);
+    assert.equal(cue.fr,fr);
+    assert.match(example(verb,'pret',person,form,1).es,/la playa/);
+  }
+  assert.match(verbExchanges.pasar.note,/Colombie.+pasaste.+pasé/);
+  assert.match(tableExample('pasar','pres','tú').es,/Pasas /);
+  assert.match(tableExample('pasar','pret','usted').es,/Pasó usted/);
+});

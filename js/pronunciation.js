@@ -121,7 +121,7 @@ export function openSounds(initial=0) {
     mirror?.dispose();
     mirror=createMirror(({state,hasTake,error})=>{
       mirrorState=state;
-      setMicActive(state==='recording'||state==='requesting');
+      setMicActive(state==='recording'||state==='requesting',{recording:true});
       status.textContent=error;
       const busy=state==='recording'||state==='requesting';
       record.classList.toggle('live',busy);

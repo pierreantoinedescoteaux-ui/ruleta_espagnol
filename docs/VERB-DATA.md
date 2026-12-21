@@ -4,6 +4,10 @@ A card labelled **Verbe** can use a conjugation table as soon as it has a suppor
 
 The index supports 9,896 Spanish infinitives. It stands independently of the changing course roster. Counts overlap. For example, *caminar* is present in both. The dictionary is another source with multiple senses and some expressions. Its headword count should never be added to the number of verb tables.
 
+## A two-person example
+
+Search *pasaste*, *pasarla bien* or *¿Cómo la pasaste?* for the question with *tú*. Tap **Réponse · yo** for *La pasé muy bien*. Both examples are also available in the existing guided *pasar* drill at the preterite, alongside the literal use of *pasar*. The sheet and search reuse the bilingual frames in [sentences.js](../js/sentences.js) and the regular conjugation engine. Looking up a model never earns recall credit. *Pasarla bien* is common in Colombia and elsewhere in Latin America. Other regions also use *pasarlo bien*.
+
 ## Reuse and reliability
 
 - Source [@jirimracek/conjugate-esp 2.3.6](https://www.npmjs.com/package/@jirimracek/conjugate-esp/v/2.3.6), [upstream](https://github.com/jirimracek/conjugate-esp), MIT. Copyright 2020 Jiri Mracek and Automation Controls & Engineering, Colorado LLC. The [generated index](../js/extra-verb-data.js) includes the original license. The package and its comparison dependency are used only by the editor.

@@ -1,15 +1,29 @@
 // FreePats percussion, original plucked-note cues and plaza arrangement. See docs/SOUND.md.
 let ctx, effects, vocal, track, timer, on = true;
-let sessionEnabled = false, volume = 0.6, mic = false, armed = false;
+let sessionEnabled = false, volume = 0.6, mic = false, recording = false, armed = false;
 const browser = typeof window !== 'undefined' ? window : {};
 const hidden = () => typeof document !== 'undefined' && document.hidden;
 export const voicing = () => browser.speechSynthesis?.speaking || browser.speechSynthesis?.pending;
 const muted = () => hidden() || mic || voicing();
-// Keep only the instrumental Sprint arrangement under recognition.
-// Synthesis, other music and feedback cues stay out of the recording.
+// Recognition ducks an already enabled backing track. Actual recordings and
+// model speech need a quiet channel. No speech or effects play under a mic.
 function musicLevel() {
-  if (hidden() || voicing() || (mic && track.mode !== 'sprint')) return 0;
-  return volume * track.mix * (mic ? 0.25 : 1);
+  if (hidden() || voicing() || recording) return 0;
+  return volume * track.mix * (mic ? 0.5 : 1);
+}
+
+// Some mobile browsers interrupt Web Audio when they change input routes.
+// Try once per interruption, then only on a gesture or a mic transition.
+// Keep the same context, clock and band instead of restarting the track.
+let triedResume = false;
+function resumeAudio(retry=false) {
+  if (ctx.state !== 'interrupted' && ctx.state !== 'suspended') {
+    triedResume = false;
+    return;
+  }
+  if (hidden() || (triedResume && !retry)) return;
+  triedResume = true;
+  try { ctx.resume().catch(()=>{}); } catch { /* The OS may own audio focus. */ }
 }
 const samples = new Map();
 const notes = [36,40,45,48,53,60,64,67,72,76,79];
@@ -63,16 +77,16 @@ export function unlock() {
           .catch(() => {});
       }
     }
-    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    resumeAudio(true);
   } catch { /* Speech and the lesson work without Web Audio. */ }
 }
 
 // A lesson may use speech exclusively until the first correct answer.
 // Decode on the opening gesture so that the first cheer is ready on mobile.
 function warm() {
-  if (!on || hidden()) return;
-  unlock();
-  if (ctx) browser.removeEventListener('click', warm, true);
+  if (hidden()) return;
+  if (!ctx && on) unlock();
+  else if (track && musicLevel()) resumeAudio(true);
 }
 browser.addEventListener?.('click', warm, true);
 
@@ -207,13 +221,18 @@ function silence() {
   if (track) track.output.gain.value = 0;
 }
 
-export function setMicActive(active) {
+export function setMicActive(active, {recording: capture=false}={}) {
   mic = active;
+  recording = active && capture;
   if (active) {
     clearEffects();
-    browser.speechSynthesis?.cancel();
+    if (voicing()) browser.speechSynthesis.cancel();
   }
-  if (track) track.output.gain.value = musicLevel();
+  if (track) {
+    const level = musicLevel();
+    track.output.gain.value = level;
+    if (level) resumeAudio(true);
+  }
 }
 
 function schedule() {
@@ -226,7 +245,10 @@ function schedule() {
     if (muted()) clearEffects();
     // Keep the beat aligned while model speech takes priority.
     if (track.mode !== 'sprint' || hidden()) return;
-  } else track.output.gain.value = level;
+  } else {
+    track.output.gain.value = level;
+    resumeAudio();
+  }
   const now = ctx.currentTime;
   if (track.next < now) track.next = now;
   while (track.next < now + 0.12) {

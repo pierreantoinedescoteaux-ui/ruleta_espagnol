@@ -45,7 +45,7 @@ async function fixture(t) {
     }
   }
   const audio = await import('../js/audio.js?test=' + (++version));
-  return { audio, hits, buses, browser, page, speech, timers, run };
+  return { audio, hits, buses, browser, page, speech, timers, run, ctx };
 }
 
 test('the world waits for interaction, disarms on navigation and stops on hide', async t => {
@@ -69,7 +69,7 @@ test('the world waits for interaction, disarms on navigation and stops on hide',
   assert.ok(buses[0].off);
 });
 
-test('speech and the microphone immediately silence effects and the session bed', async t => {
+test('session music ducks for recognition and stops under speech or local recording', async t => {
   const {audio, buses, timers, run, speech, hits} = await fixture(t);
   assert.equal(audio.startSessionMusic(), false);
   audio.configureAudio({sessionMusic: true, musicVolume: 50});
@@ -88,10 +88,17 @@ test('speech and the microphone immediately silence effects and the session bed'
   audio.setMicActive(true);
   audio.speak('Silencio');
   assert.equal(speech.speaking, false);
+  assert.equal(buses[0].gain.value,0.1);
   run();
+  assert.ok(hits.includes('clave.wav'));
+  hits.length=0;
+  audio.setMicActive(true,{recording:true});
+  run();
+  assert.equal(buses[0].gain.value,0);
   assert.equal(hits.length, 0);
   audio.setMicActive(false);
   run();
+  assert.equal(buses[0].gain.value,0.2);
   assert.ok(hits.length > 0);
   audio.configureAudio({sessionMusic:false});
   assert.equal(timers.size, 0);
@@ -135,7 +142,7 @@ test('Sprint keeps a quiet instrumental pulse while listening and mutes complete
   audio.sfx.good();
   audio.setMicActive(true);
   assert.ok(buses[1].off);
-  assert.equal(track.gain.value,full/4);
+  assert.equal(track.gain.value,full/2);
   hits.length=0;
   audio.speak('No se debe oír');
   audio.sfx.good();
@@ -146,7 +153,7 @@ test('Sprint keeps a quiet instrumental pulse while listening and mutes complete
   audio.configureAudio({musicVolume:0});
   assert.equal(track.gain.value,0);
   audio.configureAudio({musicVolume:50});
-  assert.equal(track.gain.value,full/4);
+  assert.equal(track.gain.value,full/2);
   audio.setMicActive(false);
   assert.equal(track.gain.value,full);
   audio.speak('Tu turno');
@@ -253,4 +260,42 @@ test('real praise clips preload on a gesture, fall back to percussion, and respe
   audio.setSound(false);
   audio.sfx.praise('good');
   assert.deepEqual(hits,[]);
+});
+
+
+test('mobile audio interruption gets one recovery attempt, then a tap or mic release retries without resetting Sprint', async t=>{
+  const {audio,ctx,browser,buses,page,timers,run,hits}=await fixture(t);
+  let attempts=0;
+  ctx.state='running';
+  ctx.resume=async()=>{attempts++;};
+  audio.startSprintMusic(4);
+  await new Promise(resolve=>setImmediate(resolve));
+  const [music]=buses;
+  const level=music.gain.value;
+  audio.setMicActive(true);
+  ctx.state='interrupted';
+  run();
+  assert.equal(attempts,1);
+  assert.equal(music.gain.value,level/2);
+  browser.dispatchEvent(new Event('click'));
+  assert.equal(attempts,2);
+  ctx.state='running';
+  hits.length=0;
+  run();
+  assert.ok(hits.includes('bongo.wav'));
+  ctx.state='suspended';
+  run();
+  assert.equal(attempts,3);
+  audio.setMicActive(false);
+  assert.equal(attempts,4);
+  assert.equal(music.gain.value,level);
+  assert.equal(timers.size,1);
+  assert.equal(buses.length,1);
+  page.hidden=true;
+  page.dispatchEvent(new Event('visibilitychange'));
+  browser.dispatchEvent(new Event('click'));
+  run();
+  assert.equal(attempts,4);
+  assert.equal(timers.size,0);
+  assert.ok(music.off);
 });

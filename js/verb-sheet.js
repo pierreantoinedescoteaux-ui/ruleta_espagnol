@@ -1,6 +1,6 @@
 import { TENSES, SUBJECTS } from './verbs.js';
 import { conjugate, regular, family } from './conjugate.js';
-import { example } from './sentences.js';
+import { example, verbExchanges } from './sentences.js';
 import { hasVoice, speak } from './audio.js';
 import { playAnswer } from './playback.js';
 import { load } from './store.js';
@@ -170,6 +170,21 @@ export function showTable(panel, inf, tense, person, card) {
   `;
   const get = selector => panel.querySelector(selector);
   const lines = [...panel.querySelectorAll('tr')];
+  const exchange=verbExchanges[inf];
+  let switchTurn, note;
+  if(exchange){
+    const box=document.createElement('div');
+    box.className='verb-exchange';
+    const title=document.createElement('strong');
+    title.lang='es';
+    title.textContent=exchange.label;
+    switchTurn=document.createElement('button');
+    switchTurn.type='button';
+    note=document.createElement('p');
+    note.textContent=exchange.note;
+    box.append(title,' · '+exchange.fr,switchTurn,note);
+    get('.verb-sample').after(box);
+  }
   const listen = get('.verb-listen');
   listen.hidden = !hasVoice();
   listen.onclick = () => {
@@ -189,6 +204,17 @@ export function showTable(panel, inf, tense, person, card) {
     const { es, fr } = tableExample(inf, tenses[index], selected, card);
     get('.verb-sample b').textContent = es;
     get('.verb-sample span').textContent = fr;
+    if(exchange){
+      const current=tenses[index]===exchange.tense ? exchange.lines.findIndex(row=>row.subject===selected.s) : -1;
+      const next=exchange.lines[(current+1)%exchange.lines.length];
+      note.hidden=current<0;
+      switchTurn.textContent=current<0 ? exchange.region+' · '+TENSES[exchange.tense].name+' →'
+        : next.action+' · '+next.subject+' →';
+      switchTurn.onclick=()=>{
+        selected=subjectFor(next.subject);
+        draw(tenses.indexOf(exchange.tense)-index,true);
+      };
+    }
     if(read) playAnswer(es);
   }
   let swiped = false;
@@ -202,7 +228,7 @@ export function showTable(panel, inf, tense, person, card) {
     };
   }
 
-  function draw(delta) {
+  function draw(delta,read=delta!==0) {
     index = (index + delta + tenses.length) % tenses.length;
     const key = tenses[index];
     const { rows, rule, pattern, group } = verbPage(inf, key);
@@ -217,7 +243,7 @@ export function showTable(panel, inf, tense, person, card) {
     get('.verb-key').innerHTML = [...new Set(rows.map(row => row.kind))].map(kind =>
       `<span class="verb-${kind}">${descriptions[kind]}</span>`).join('');
     get('.verb-rule').textContent = rule;
-    select(selected,delta!==0);
+    select(selected,read);
   }
   get('.verb-prev').onclick = () => draw(-1);
   get('.verb-next').onclick = () => draw(1);

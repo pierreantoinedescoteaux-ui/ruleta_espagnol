@@ -4,7 +4,7 @@ import {load,previewSeed,importData,exportData,makeSession,grade} from '../js/st
 import {keyFor} from '../js/stars.js';
 import {observe,recordWord,memoryBand,reviewPriority,dueWords,sprintReady} from '../js/review.js';
 import {createCard} from '../js/notebook.js';
-import {memorySnapshot,memoryPack,listWords} from '../js/memory.js';
+import {memorySnapshot,memoryPack,listWords,sortDeck} from '../js/memory.js';
 import {studyCards} from '../js/study-cards.js';
 import {createFlow} from '../js/flow.js';
 import {uniqueCards} from '../js/catalog.js';
@@ -195,4 +195,49 @@ test('cross-topic conversations use approved senses only, with no topic progress
   for(const term of ['conversation famille','conversation quartier']){
     assert.equal(suggestions(term)[0].mode,'talk');
   }
+});
+
+test('Mes mots intersects personal category links, grammatical class, progress and bilingual labels',()=>{
+  const st=load();
+  const giraffe=createCard({es:'la jirafa',fr:'la girafe',en:'giraffe',pos:'Nom',category:'Mammifères'},null,[]);
+  st.notebook.cards.push(giraffe);
+  observe(st,giraffe,'known');
+  observe(st,machine,'known');
+  recordWord(st,water,'miss',now);
+  const {inventory}=memorySnapshot(st,now);
+  assert.deepEqual(listWords(inventory,'owned','','known',{pos:'Nom',theme:'Gym'}).map(r=>r.card),[machine]);
+  assert.ok(listWords(inventory,'all','feet').some(r=>r.card===foot));
+  assert.deepEqual(listWords(inventory,'personal','giraffe','known',{theme:'Animaux de Colombie'}).map(r=>r.card),[giraffe]);
+  assert.deepEqual(listWords(inventory,'owned','','0',{theme:'Gym'}).map(r=>r.card),[water]);
+  assert.equal(listWords(inventory,'all','','',{theme:'Musculation',pos:'Nom'}).length,5);
+  assert.equal(listWords(inventory,'owned','','known',{pos:'Adjectif'}).length,0);
+});
+test('Tri express adds existing senses to memory without scores, repeated copies or unlocked Sprint',()=>{
+  const st=load();
+  recordWord(st,foot,'miss',now);
+  observe(st,water,'known');
+  const prior=structuredClone(st);
+  const rows=memorySnapshot(st,now).inventory;
+  const deck=sortDeck(st,rows,()=>0.5);
+  const first=deck.current;
+  deck.choose('known');
+  assert.ok(memorySnapshot(st).items.includes(first));
+  deck.undo();
+  assert.deepEqual(st,prior);
+  deck.choose('known');
+  const second=deck.current;
+  deck.choose('shown');
+  const skipped=deck.current;
+  deck.choose('skip');
+  assert.deepEqual(deck.added,[first,second]);
+  const saved=importData(exportData(st));
+  const {items,inventory}=memorySnapshot(saved,now);
+  assert.deepEqual(new Set(items),new Set([foot,water,first,second]));
+  assert.deepEqual(saved.wordReview,prior.wordReview);
+  for(const card of [first,second])assert.equal(sprintReady(saved,card),false);
+  assert.deepEqual(new Set(listWords(inventory,'owned','','known').map(r=>r.card)),new Set([water,first]));
+  assert.equal(sortDeck(saved,inventory).size,deck.size-2);
+  assert.ok(inventory.find(r=>r.card===skipped).sortable);
+  assert.ok(inventory.filter(r=>r.sortable).every(r=>!r.card.base && targetLabel(r.card)!=='Phrase'));
+  assert.ok(memoryPack(saved,items).practiceItems.includes(first));
 });

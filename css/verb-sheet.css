@@ -74,3 +74,12 @@ section.verb-sheet { touch-action:pan-y pinch-zoom }
 }
 .verb-family[data-pattern="Irrégulier"] {color:#941746; background:#ffdae1}
 .verb-family[data-pattern="Infinitif"] {color:var(--plum); background:#ffe5a6}
+.verb-sheet .verb-exchange {
+  font-size:15px; line-height:1.35; margin-bottom:12px; padding:10px 12px;
+  background:#dbf4e9; border-radius:15px; color:#174c43;
+}
+.verb-sheet .verb-exchange button {
+  width:100%; height:auto; min-height:44px; margin-top:6px; border-radius:12px;
+  background:#00695c; color:white; font:900 15px/1.2 Nunito,sans-serif;
+}
+.verb-sheet .verb-exchange p {margin-top:8px}

@@ -1,12 +1,15 @@
 # Ruleta roadmap
 
-**Current test build • Pistas 1.27.0 • `feature/pistas`**
+**Current test build • Selección 1.28.0 • `feature/seleccion`**
 [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
+| Ready to test | **Tri express** in Mes mots marks familiar words or introduces new ones in a few taps. The dictionary uses the same eye. | Filter type, theme, collection and progress. Skip or undo, then launch recall. |
+| Ready to test | [Pasarla bien](VERB-DATA.md) links a familiar exchange to the actual verb form. | Search *pasaste*, switch from the question to the reply and try the preterite. |
+| Phone check | Enabled background music stays at half volume while the app listens and attempts to recover from interruptions. | Verify on Android. Spoken models and local recording still take priority. |
 | Ready to test | [Mémoire and Mes mots](MEMORY.md) · one-tap mixed review and personal inventory with progress colors. | Filter by state, practice a selection or launch musical Sprint. Grey imports need exposure. Only unaided recall unlocks timed play. |
 | Ready to test | **Personal words** enter Libre Mix, Mots and De mémoire. Add a matching example pair for sentence practice. | Save an expression and search *expressions*. Confirm the new entry leaves graded levels intact. |
 | Ready to test | **Verbs** · 104 A–Z entries, 103 supported in open practice including 88 with authored examples, [offline conjugations](VERB-DATA.md) for eligible imports. | Import *hervir*, inspect *hiervo*, then choose Mon carnet in settings. |

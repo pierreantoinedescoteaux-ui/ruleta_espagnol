@@ -4,6 +4,7 @@ import { pauseVoice } from './voice-input.js';
 import { speak, hasVoice } from './audio.js';
 import { createCard } from './notebook.js';
 import { wordHints } from './word-hints.js';
+import { eyeButton } from './known.js';
 import { lookupWords } from './lookup-index.js';
 
 const toucan = '<img src="assets/topics/animals.webp" alt="" width="44" height="44">';
@@ -45,6 +46,7 @@ export function setupLookup(st,persist,pauseMic) {
     box.remove();
     box.opener=null;
     if (!changed) return;
+    document.dispatchEvent(new Event('inventorychange'));
     changed = false;
     // Refresh the notebook when adding from its own page. Keep any exercise
     // and its draft intact, including a quiz opened over the lexicon.
@@ -114,6 +116,13 @@ export function setupLookup(st,persist,pauseMic) {
       plus.setAttribute('aria-label','Importer '+card.es+' · '+card.fr);
       plus.onclick = () => edit(card);
       actions.append(plus);
+    }else{
+      // Reuse the existing sense and evidence, including a learner's private cards.
+      actions.append(eyeButton(st,()=>{
+        persist();
+        changed=true;
+        document.dispatchEvent(new Event('reviewchange'));
+      },card,!!card.base));
     }
     const origin = source==='personal' ? 'Mon carnet' : source==='lexicon' ? 'Lexique' : 'Dico';
     sourceLine.textContent = origin+' · '+(card.pos || metadata(card).pos);

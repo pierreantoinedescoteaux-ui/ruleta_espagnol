@@ -6,6 +6,7 @@ import { units } from './course.js';
 import { catalogVerbs, resolveVerb } from './verb-roster.js';
 import { TENSES } from './verbs.js';
 import { conjugate } from './conjugate.js';
+import { verbExchanges } from './sentences.js';
 
 const clean = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
   .replace(/[^a-z0-9]+/g, ' ').trim();
@@ -147,6 +148,14 @@ const verbs = new Map(catalogVerbs.map(v => [v.inf, v]));
 function addVerb(v,destination=index,card) {
   const forms = Object.keys(TENSES).flatMap(tense => conjugate(v,tense).map((text,i) =>
     ({text:clean(text), original:text, tense, person:i})));
+  const exchange=verbExchanges[v.inf];
+  exchange?.lines.forEach(({subject,before,after,aliases},i)=>{
+    const person=subjects.findIndex(names=>names.includes(subject));
+    const form=forms.find(f=>f.tense===exchange.tense && f.person===person);
+    const text=before+form.original+after;
+    form.model=text;
+    form.aliases=[text,...aliases,...(i===0?[exchange.label,exchange.fr]:[])].map(clean);
+  });
   add({kind:'verb', ...(card ? {card} : {}), inf:v.inf, tense:'pres', title:v.inf, subtitle:v.fr + ' · Conjugaison'},
     [v.fr.split(' (')[0],verbAliases[v.inf]].join('|'), 'verbe verb', 13, forms,destination);
 }
@@ -195,12 +204,13 @@ function ranked(query,cards) {
       terms.every(term => keys.some(k => prefix(k,term))) ? 65 :
       terms.every(term => keys.some(k => prefix(k,term)) || body.some(k => prefix(k,term))) ? 25 : 0;
     if (forms.length && score < 100) {
-      const exact = forms.find(f => f.original === original) || forms.find(f => f.text === text)
-        || forms.find(f => f.person === subject && f.text === predicate);
+      const exact = forms.find(f => f.aliases?.includes(text)) || forms.find(f => f.original === original) || forms.find(f => f.text === text)
+        || forms.find(f => f.person === subject && (f.text === predicate || f.aliases?.includes(predicate)));
       const form = exact || (text.length >= 3 && forms.find(f => prefix(f.text,text)));
       if (form && (exact || score < 60)) {
         results.push({score:exact ? 109 : 60, hit:{...hit, tense:form.tense, person:form.person,
-          subtitle:form.original + ' · ' + TENSES[form.tense].fr + ' · ' + hit.subtitle}});
+          ...(exact && form.model ? {model:form.model} : {}),
+          subtitle:(form.model || form.original) + ' · ' + TENSES[form.tense].fr + ' · ' + hit.subtitle}});
         continue;
       }
     }
@@ -303,6 +313,8 @@ export function suggestions(query,cards) {
   for (const {hit,score} of results) {
     if (score < threshold) break;
     if (hit.kind==='card') continue;
+    // An exact exchange opens on the requested speaker. Keep the book next.
+    if (hit.kind==='verb' && hit.model) add(hit);
     if (jump && ['topic','collection','verb'].includes(hit.kind)) add(jump);
     if (hit.kind==='verb' && score<100) continue;
     if (hit.kind==='drill' && hit.tense && score<100 &&

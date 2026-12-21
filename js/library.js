@@ -62,7 +62,7 @@ export function categoryHint(card) {
   return hints.get(withoutArticle(card.es)+' '+withoutArticle(card.fr)) || '';
 }
 
-function membership(card) {
+export function membership(card) {
   const set=new Set();
   for(const f of facets) if(f.field==='type' && f.title===card.pos) set.add(f);
   if(card.pos==='Verbe') set.add(verbList);

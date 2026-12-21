@@ -1,4 +1,4 @@
-# Mémoire et Mes mots · 1.27
+# Mémoire et Mes mots · 1.28
 
 ## Mes erreurs
 
@@ -27,7 +27,11 @@ The colors describe today's review state. Repeating a multiple-choice question c
 
 **Accueil → Mes mots** or search *mes mots*. The list combines encountered meanings, self-marks, saved favorites and private cards. Grey **À voir** means untested. The four other colors come from the same review logic as Mémoire. A grey entry appears in the list immediately. Scrolling, searching or starring it gives no credit. Opening a card introduces it. Progress may differ between two meanings of the same Spanish spelling.
 
-Filter by collection, state and French or Spanish spelling. Catalogue also includes unstudied entries. The play and Sprint buttons use the entire filtered result, even past the first 40 rendered rows. Direct home play stays focused on encountered words and short expressions. The list can include saved sentences too.
+Open the sliders to filter by collection, progress (including the independent **Je connais** flag), type and theme. Search also checks available English cues and dictionary aliases. The eye in the toucan uses the same marker as the book. Use + for a new entry or a dictionary suggestion. A saved personal item immediately enters Carnet and its supported groups. A personal example needs its translation to supply sentence practice.
+
+**Tri express** starts from unseen words and short expressions in the catalog, including private additions. Search, theme and type narrow it. Carnet and Favorites restrict it to those collections. The queued practice targets use the same sense IDs as the book. Je connais marks familiarity and À apprendre introduces the word. Neither gives XP, a passing answer or timed eligibility. Passer changes nothing. Undo restores the previous evidence. Save each change immediately. Pause every ten choices to continue or practise everything added during this visit. Existing words remain accessible after closing the sheet.
+
+Catalogue also includes unstudied entries. The play and Sprint buttons use the entire filtered result, even past the first 40 rendered rows. Direct home play stays focused on encountered words and short expressions. The list can include saved sentences too.
 
 Older per-topic records and recorded word exercise attempts count as exposure only. Past views that were never stored are unknowable. On the first visit to a new private preview, the first earlier same-origin save with activity takes precedence over a settings-only save. An existing current save wins. Nothing is merged or written back into earlier profiles. Use Réglages → Exporter and Importer when changing browser or origin.
 

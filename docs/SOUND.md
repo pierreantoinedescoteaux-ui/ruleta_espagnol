@@ -23,13 +23,17 @@ Version 1.7 uses [FreePats Spanish classical guitar](https://freepats.zenvoid.or
 - **Accueil** — Le motif mélodique circule entre deux phrases de quatre mesures. La basse anticipe le prochain accord. Le réglage `worldMusic` est désactivé par défaut. Au premier chargement, une préférence enregistrée attend si besoin un clic ou une touche.
 - **Roulette** — Le réglage `sessionMusic` active un accompagnement plus discret à 90 BPM, sans mélodie principale. Les bonnes réponses ajoutent successivement les congas, la basse, les maracas et le bongó. La fin de la ronde et la victoire au défi ont deux conclusions distinctes.
 - **Sprint** — La même horloge Web Audio accélère de 96 à 112 BPM. Le score du premier essai détermine les instruments. Le son s’arrête pendant les corrections, la pause et les reprises sans chrono. Le bouton « Rythme » permet de couper cet accompagnement.
-- **Priorité à la parole** — Le micro interrompt la synthèse. La synthèse coupe la musique et les effets. Le micro coupe les effets et les autres accompagnements, mais réduit celui du Sprint au quart de son volume. Passer à un autre onglet arrête la lecture. Le volume musical `musicVolume` va de 0 à 100, avec 60 par défaut. Le réglage `sound` contrôle les effets et le rythme du sprint.
+- **Priorité à la parole** — Le micro interrompt la synthèse. La synthèse coupe la musique et les effets. La reconnaissance coupe les effets et les voix de récompense. Elle garde la musique déjà active à la moitié du gain choisi, y compris dans le Sprint. L’enregistrement local de prononciation coupe aussi la musique. Passer à un autre onglet arrête la lecture. Le volume musical `musicVolume` va de 0 à 100, avec 60 par défaut. Le réglage `sound` contrôle les effets et le rythme du sprint.
 
 Lancer `node --test tests/audio.test.mjs` pour vérifier les transitions, les échantillons et les coupures avec une horloge simulée. Sur téléphone, vérifier aussi la clarté des exemples parlés, la reprise après une autorisation refusée et le silence immédiat en arrière-plan.
 
 ## Ritmo playtest
 
-Sprint keeps one transport through answers. The band advances at 5, 11, 18 and 26 first-try successes. Slow or missed responses keep the current layers. Microphone input ducks the mix. Test this on a real phone before changing the balance.
+Sprint keeps one transport through answers. The band advances at 5, 11, 18 and 26 first-try successes. Slow or missed responses keep the current layers. Recognition halves the gain of an existing backing track. It cannot enable a disabled accompaniment. Spoken model answers and actual pronunciation recording still silence the track.
+
+Some mobile systems interrupt Web Audio during microphone changes. For an audible track in the foreground, the scheduler requests a resume once per interruption and can retry on a tap or mic transition. A missing permission or a system that denies simultaneous playback can still silence the music. Keep the band and transport intact. The recovery code never opens the microphone.
+
+Phone check — start a short Sprint, compare the clave with the mic open and closed, then enable model answers. The answer should be clear and the clave should return after playback. Try Pause, Rythme off, volume zero, headphones and a return from another tab. Repeat with the quiet Roulette accompaniment enabled.
 
 A voice search turned up [Bogotá street audio](https://freesound.org/people/proyectosonidosias/sounds/447168/) and [VamosPorEl](https://freesound.org/people/Envywolf/sounds/392806/). The first preview narrates directions with a quiet vamos at the end. The second is a chuckle. Neither is used. Seek short expressive recordings with creator permission and clear redistribution terms. Keep pronunciation separate from celebrations.
 

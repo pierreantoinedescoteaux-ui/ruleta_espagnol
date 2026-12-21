@@ -44,7 +44,7 @@ export function validSkills(x) {
       outcomes.every(k=>Number.isSafeInteger(row[k]) && row[k]>=0));
 }
 
-function shuffle(items, random) {
+export function shuffle(items, random=Math.random) {
   const copy = [...items];
   for (let i=copy.length-1;i>0;i--) {
     const j = Math.floor(random()*(i+1));

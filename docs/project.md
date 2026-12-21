@@ -1,6 +1,10 @@
 # Ruleta handoff
 
-**Pistas 1.27.0 • feature/pistas.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Selección 1.28.0 • feature/seleccion.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+
+## Selección 1.28.0
+
+[Tri express](MEMORY.md) brings existing Spanish knowledge into rotation with no retyping. The same progress is available in filtered lists and the toucan dictionary. [Music](SOUND.md) stays at half volume during recognition and retries interrupted playback. Physical phone testing remains open. Search [pasaste](VERB-DATA.md) for a question and response in the preterite.
 
 ## Pistas 1.27.0
 

@@ -1,5 +1,9 @@
+import { shuffle } from './flow.js';
 import { allows, flowModes } from './group-practice.js';
-import { listWords, wordStates, memoryPack, memorySnapshot } from './memory.js';
+import { wordHints } from './word-hints.js';
+import { playAnswer } from './playback.js';
+import { speak,hasVoice } from './audio.js';
+import { sortDeck, listWords, wordStates, memoryPack, memorySnapshot } from './memory.js';
 import { openSprint } from './sprint.js';
 import { sprintAvailability } from './sprint-plan.js';
 import { book, bookEntry, openFree, shell } from './free.js';
@@ -11,15 +15,6 @@ function add(parent,tag,text='',cls=''){
   el.className=cls;
   parent.append(el);
   return el;
-}
-
-function sample(items){
-  const batch=[...items];
-  for(let i=batch.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [batch[i],batch[j]]=[batch[j],batch[i]];
-  }
-  return batch.slice(0,10);
 }
 
 export function setupMemory(st,save,conjugate){
@@ -42,7 +37,7 @@ export function setupMemory(st,save,conjugate){
     openFree(pack.id,st,save,mode,pack);
   }
   function discover(fresh){
-    start(memoryPack(st,sample(fresh),'Découverte'));
+    start(memoryPack(st,shuffle(fresh).slice(0,10),'Découverte'));
   }
   play.onclick=()=>{
     const {items,fresh}=memorySnapshot(st);
@@ -52,7 +47,24 @@ export function setupMemory(st,save,conjugate){
   function openWords(){
     const {dialog,body}=shell('Mes mots','free-book my-words');
     const tools=add(body,'div','','words-tools');
+    let inventory;
+    const find=add(tools,'div','','words-find');
+    const search=add(find,'input');
+    search.type='search';
+    search.placeholder='Mot · ES, FR, EN';
+    search.setAttribute('aria-label','Chercher un mot');
+    search.oninput=render;
+    const toggle=add(find,'button','','words-toggle');
+    toggle.setAttribute('aria-label','Filtres');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/></svg>';
     const filters=add(tools,'div','','words-filters');
+    filters.hidden=true;
+    toggle.onclick=()=>{
+      filters.hidden=!filters.hidden;
+      toggle.setAttribute('aria-expanded',String(!filters.hidden));
+    };
+    const active=add(tools,'div','','words-active');
     function select(title,options){
       const field=add(filters,'select');
       field.setAttribute('aria-label',title);
@@ -61,24 +73,67 @@ export function setupMemory(st,save,conjugate){
       return field;
     }
     const scope=select('Collection',[['owned','Mes mots'],['favorite','★ Favoris'],['personal','Carnet'],['all','Catalogue']]);
-    const band=select('Progression',[['','Progression'],...wordStates.map((name,i)=>[i,name])]);
-    const search=add(tools,'input');
-    search.type='search';
-    search.placeholder='Espagnol ou français';
-    search.setAttribute('aria-label','Chercher un mot');
-    search.oninput=render;
+    const band=select('Progression',[['','Progression'],['known','Je connais'],...wordStates.map((name,i)=>[i,name])]);
+    const options=values=>[...new Set(values)].filter(Boolean).sort((a,b)=>a.localeCompare(b,'fr')).map(x=>[x,x]);
+    const pos=select('Type',[['','Tous les types']]);
+    const theme=select('Thème',[['','Tous les thèmes']]);
+    function fillOptions(field,values){
+      const selected=field.value;
+      field.replaceChildren(field.options[0]);
+      for(const [value,name] of options(values))add(field,'option',name).value=value;
+      field.value=selected;
+      if(field.selectedIndex<0)field.selectedIndex=0;
+    }
+    function refreshInventory(){
+      inventory=memorySnapshot(st).inventory;
+      fillOptions(pos,inventory.map(r=>r.pos));
+      fillOptions(theme,inventory.flatMap(r=>[...r.themes]));
+      render();
+    }
+    const fields=[scope,band,pos,theme];
+    const quick=add(tools,'button','Tri express','words-quick');
+    quick.innerHTML='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M14 1 3 14h8l-1 9L21 9h-8z"/></svg>Tri express';
+    const source=add(quick,'span');
     const head=add(body,'div','','words-total');
     const total=add(head,'strong');
     total.setAttribute('aria-live','polite');
     const actions=add(head,'div','','words-actions');
-    const practise=add(actions,'button','▶');
+    const practise=add(actions,'button');
+    practise.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3v18l16-9z"/></svg>';
     practise.setAttribute('aria-label','Pratiquer ces mots');
     const sprint=add(actions,'button','♫ Sprint','words-sprint');
     const list=add(body,'div','','words-list');
     const more=add(body,'button','Voir plus','words-more');
-    let inventory=memorySnapshot(st).inventory;
     function render(){
-      const rows=listWords(inventory,scope.value,search.value,band.value);
+      active.replaceChildren();
+      for(const field of fields){
+        if(!field.selectedIndex)continue;
+        const name=field.selectedOptions[0].textContent;
+        const chip=add(active,'button',name+' ×');
+        chip.setAttribute('aria-label','Retirer · '+name);
+        chip.onclick=()=>{field.selectedIndex=0;render()};
+      }
+      const filters={pos:pos.value,theme:theme.value};
+      const rows=listWords(inventory,scope.value,search.value,band.value,filters);
+      // Tri express deliberately reaches beyond the learner's current list.
+      // Preserve explicit notebook, favourite, search, theme and type constraints.
+      const pool=scope.value==='owned'?'all':scope.value;
+      let fresh;
+      function updatePool(){
+        fresh=listWords(inventory,pool,search.value,'4',filters).filter(row=>row.sortable);
+        quick.hidden=!fresh.length || !['','4'].includes(band.value);
+        source.textContent=(pool==='all'?'Catalogue':scope.selectedOptions[0].textContent)+' · '+fresh.length;
+      }
+      updatePool();
+      quick.onclick=()=>{
+        const deck=sortDeck(st,fresh);
+        const view=triage(deck,st,save,items=>{dialog.close();start(memoryPack(st,items,'Mes ajouts'),'recall')});
+        view.addEventListener('close',()=>{
+          inventory=memorySnapshot(st).inventory;
+          if(dialog.open)render();
+          refresh();
+        });
+      };
       total.textContent=rows.length+' mot'+(rows.length>1?'s':'');
       const items=rows.map(row=>row.card);
       practise.hidden=!items.length;
@@ -87,10 +142,14 @@ export function setupMemory(st,save,conjugate){
       sprint.onclick=()=>{dialog.close();openSprint({title:'Mes mots',items},st,save)};
       list.replaceChildren();
       if(!rows.length){
-        if(!inventory.some(row=>row.owned) && scope.value==='owned'){
+        if(!inventory.some(row=>row.owned) && scope.value==='owned' && !search.value && !pos.value && !theme.value && !band.value){
           add(list,'p','Aucun mot enregistré dans ce navigateur.');
           add(list,'button','Voir le catalogue').onclick=()=>{scope.value='all';band.value='';search.value='';render()};
-        }else add(list,'p','Aucun résultat');
+        }else{
+          add(list,'p','Aucun résultat');
+          if(scope.value!=='all' && listWords(inventory,'all',search.value,band.value,filters).length)
+            add(list,'button','Voir le catalogue').onclick=()=>{scope.value='all';render()};
+        }
       }
       let cursor=0;
       function append(){
@@ -105,6 +164,7 @@ export function setupMemory(st,save,conjugate){
             const current=inventory.find(r=>r.card===card);
             if(!current)return;
             Object.assign(row,current);
+            updatePool();
             // Keep an opened card in place even if its old filter no longer matches.
             paint();
           }
@@ -112,7 +172,10 @@ export function setupMemory(st,save,conjugate){
           const eye=summary.querySelector('.word-known');
           const dot=add(summary,'span','','word-status');
           eye.before(dot);
-          eye.addEventListener('click',update);
+          eye.addEventListener('click',()=>{
+            update();
+            if(band.value==='known' || band.value==='4' || (scope.value==='owned' && !row.owned))render();
+          });
           entry.querySelector('.save-word').addEventListener('click',()=>{
             update();
             if(scope.value==='favorite')render();
@@ -125,8 +188,12 @@ export function setupMemory(st,save,conjugate){
       more.onclick=append;
       append();
     }
-    render();
-    dialog.addEventListener('close',refresh);
+    refreshInventory();
+    document.addEventListener('inventorychange',refreshInventory);
+    dialog.addEventListener('close',()=>{
+      document.removeEventListener('inventorychange',refreshInventory);
+      refresh();
+    });
     dialog.showModal();
   }
   function open(){
@@ -169,4 +236,74 @@ export function setupMemory(st,save,conjugate){
   document.getElementById('memory-open').onclick=open;
   document.getElementById('my-words').onclick=openWords;
   return {refresh,open,openWords};
+}
+
+function triage(deck,st,save,practise){
+  const {dialog,body}=shell('Tri express','word-sort');
+  const bar=add(body,'progress');
+  bar.setAttribute('aria-label','Fiches triées');
+  const stage=add(body,'section');
+  const footer=add(body,'div','','sort-footer');
+  const undo=add(footer,'button','↶','sort-undo');
+  undo.setAttribute('aria-label','Annuler le dernier choix');
+  undo.onclick=()=>{deck.undo(); save(); draw()};
+  const done=add(footer,'button','Mes mots');
+  done.onclick=()=>dialog.close();
+  const review=add(footer,'button','','sort-practice');
+  review.onclick=()=>{dialog.close();practise(deck.added)};
+  function draw(checkpoint=false){
+    window.speechSynthesis?.cancel();
+    const {position,current,added,size}=deck;
+    const start=Math.floor((position-(checkpoint?1:0))/10)*10;
+    bar.max=Math.min(10,size-start);
+    bar.value=position-start;
+    undo.disabled=position===0;
+    review.hidden=!added.length;
+    review.textContent='▶ '+added.length;
+    review.setAttribute('aria-label','Pratiquer mes ajouts · '+added.length);
+    stage.replaceChildren();
+    function title(text){
+      const heading=add(stage,'h2',text);
+      heading.tabIndex=-1;
+      heading.focus({preventScroll:true});
+      dialog.scrollTop=0;
+      return heading;
+    }
+    stage.classList.remove('sorting');
+    if(!current || checkpoint){
+      add(stage,'small',position+' / '+size,'sort-index');
+      title(added.length+' mot'+(added.length===1?' ajouté':'s ajoutés'));
+      if(current)add(stage,'button','Continuer →','sort-next').onclick=()=>draw();
+      else if(added.length)add(stage,'button','De mémoire','sort-next').onclick=review.onclick;
+      else add(stage,'button','Terminer','sort-next').onclick=done.onclick;
+      review.hidden=!current || !added.length;
+      return;
+    }
+    stage.classList.add('sorting');
+    add(stage,'small',(bar.value+1)+' / '+bar.max,'sort-index');
+    const word=title(current.es);
+    word.lang='es';
+    const hints=wordHints(current,{compact:true});
+    if(hints)word.append(hints);
+    add(stage,'p',current.fr);
+    if(hasVoice()){
+      const replay=add(stage,'button','','sort-audio');
+      replay.innerHTML='<svg width="23" height="23" aria-hidden="true"><use href="assets/symbols.svg#speaker-high"/></svg>';
+      replay.setAttribute('aria-label','Réécouter');
+      replay.onclick=()=>speak(current.es,st.settings.rate);
+    }
+    const choices=add(stage,'div','','sort-actions');
+    for(const [value,label] of [['shown','À apprendre'],['known','Je connais'],['skip','Passer']]){
+      const action=add(choices,'button',label,'sort-'+value);
+      action.onclick=()=>{
+        deck.choose(value);
+        if(value!=='skip')save();
+        draw(deck.position%10===0 || !deck.current);
+      };
+    }
+    playAnswer(current.es);
+  }
+  dialog.showModal();
+  draw();
+  return dialog;
 }
