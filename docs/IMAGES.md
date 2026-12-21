@@ -57,7 +57,7 @@ Generated stop1–4 WebP scenes in route order for Salento, Cali, Medellín and 
 
 The running shoe, heart and coffee cup are separate transparent 320 px objects. They use the same light, camera, palette and rendering helpers as the city kit. Regenerate with `blender -b -t 2 --factory-startup --python-exit-code 1 -P scripts/topics.py`. Append `-- run` for one object. The three WebPs total about 30 KB. Reuse existing forms where appropriate. Each distinct silhouette still needs art direction, a small-size check and an accessible text label.
 
-The Gym and Sprint performances use the original plaza rig. Serve the repository locally, import scripts/lift.js or scripts/pair.js in the local rendering page, call render() and save the WebP URL as assets/lift.webp or assets/pair.webp. These are offline sprite sheets. They require no extra live WebGL scene. Verify the lifting pose, solo, duet, turn, hold, reduced motion and service worker manifest.
+The Gym and Sprint performances use the original plaza rig. Use the [topic workflow](TOPIC-WORKFLOW.md) and scripts/render-reward.py to preview lift, pair or band outside the checkout. These are offline sprite sheets. They require no extra live WebGL scene. Verify the lifting pose, solo, duet, turn, hold, reduced motion and service worker manifest.
 
 ## Mosaico topic miniatures
 

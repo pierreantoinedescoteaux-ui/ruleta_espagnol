@@ -1,6 +1,6 @@
 # What would you like to talk about?
 
-[Roadmap](ROADMAP.md) · [Practice design](TOPIC-PRACTICE.md) · [How to draft a unit](UNIT-DRAFTS.md)
+[Roadmap](ROADMAP.md) · [Practice design](TOPIC-PRACTICE.md) · [How to draft a unit](UNIT-DRAFTS.md) · [Topic and reward workflow](TOPIC-WORKFLOW.md)
 
 **Review by voice or text.** “Approve C01, C02 and X03. Move hiking up. Defer S08. Add a situation for joining a group run.” You can also approve just one idea in a row. IDs stay fixed as priorities change.
 
