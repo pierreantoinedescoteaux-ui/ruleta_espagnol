@@ -1,3 +1,4 @@
+import { soundLink } from './pronunciation.js';
 import { wordHints } from './word-hints.js';
 import { miniature } from './topic-art.js';
 import { mountVerbFilters } from './verb-filters.js';
@@ -170,6 +171,8 @@ function entry(item, expanded, rule, tense) {
   }
   if (listen) listen.onclick = () => speak(item.example || item.es, load().settings.rate);
   const box = details.querySelector('.lex-example');
+  const practiceSound=soundLink(item);
+  if (practiceSound) box.append(practiceSound);
   if (item.en) {
     const en = document.createElement('span');
     en.lang = 'en';
@@ -444,7 +447,7 @@ export function renderLexicon(st, persist) {
       } else {
         const tiles=el('div','');
         mountTopics(tiles,progress,saveProgress);
-        results.append(tiles);
+        results.append(soundLink(),tiles);
         if (groups.length) {
           const shelf = el('section','','personal-shelf');
           shelf.append(el('h3','Mon carnet'));

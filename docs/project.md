@@ -1,6 +1,6 @@
 # Ruleta handoff
 
-**Matices 1.21.0 • feature/matices.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Sonidos 1.22.0 • feature/sonidos.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
 
 Reviewed origin/main a66e427. Read CONTEXT.md for the original brief. The user wants a beginner-friendly first round and a more immersive Colombian setting. Preserve the existing French UI, offline support, local progress and active recall. Reuse suitable code and libraries. Prefer generated art for scenes.
 
@@ -170,3 +170,7 @@ Short recognized replies in the free conversation engine allow 800 ms for a cont
 Café, Émotions and Course à pied now produce 224 more bilingual prompts from existing cards. A mobile test of preferir produced four identical structures in succession despite the new choices. Favor a new pattern for that target after success, before ranking for simplicity. Preserve easier repairs and avoid exact repeats first. The rotation is local to the session. Card identities, saved progress and dialogue routes are unchanged.
 
 The Café catalog review caught a French elision issue in four drink examples. Only elide the independent preposition de before a vowel at a slot boundary. Keep the verb in « Je te commande un café » intact. The reviewed drink and snack pairings still fit. No new links were published.
+
+## Sonidos 1.22.0 • Pronunciation starter
+
+The learner promoted a small coaching pilot ahead of the next conversation pass. [R and RR](PHONETICS.md) pairs articulatory coaching with recorded contrasts and ephemeral local imitation. Existing recall, microphone defaults and mastery stay independent. A simulated learner could identify the correct choice by color after a miss but wanted explicit feedback. The correction now names the target sound, and the double-R tip explains the active word before introducing the initial R rule.

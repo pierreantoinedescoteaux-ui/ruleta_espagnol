@@ -1185,11 +1185,49 @@ def agil(page,url):
     assert page.is_visible('.free-round .quiz-panel')
 
 
+def sonidos(page, url):
+    # Verify that a real clip ends before an answer can count. No mic access.
+    page.add_init_script("""const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play=function() {
+        if (this.src.includes('/sounds/rr/')) window.lastModel=this.src;
+        return play.call(this);
+      }""")
+    page.goto(url+'#lexique')
+    page.click('.sound-entry')
+    page.locator('.sound-models button').last.click()
+    assert page.evaluate("lastModel.endsWith('/arra.wav')")
+    page.click('.sound-next')
+    assert 'perro' in page.inner_text('.sound-cue')
+    page.locator('.sound-pairs button').last.click()
+    assert 'El carro es caro.' in page.inner_text('.sound-example')
+    page.click('.sound-next')
+    for i in range(4):
+        page.wait_for_selector('.sound-answers button:enabled')
+        correct=int(page.evaluate("lastModel.endsWith('/arra.wav')"))
+        page.locator('.sound-answers button').nth(1-correct if i==0 else correct).click()
+        assert page.locator('.sound-answers button:enabled').count()==0
+        if i==0:
+            assert 'C’était le' in page.inner_text('.sound-result.retry')
+            page.click('.sound-listen')
+            assert page.locator('.sound-answers button:enabled').count()==0
+        page.click('.sound-next')
+    assert '3 / 4' in page.inner_text('.sound-task')
+    page.click('.sound-close')
+    page.click('#tabs [data-v=home]')
+    page.click('#app-search')
+    page.fill('#global-query','prononciation')
+    page.click('[data-kind=sounds]')
+    page.wait_for_selector('.sound-lab[open]')
+    page.go_back()
+    page.wait_for_selector('.sound-lab',state='detached')
+    assert page.input_value('#global-query')=='prononciation'
+
+
 def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

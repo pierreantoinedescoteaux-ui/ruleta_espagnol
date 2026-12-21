@@ -1,10 +1,10 @@
 # Ruleta · Research and reuse audit
 
-Companion to [the proposed first playable session](NEXT.md). Counts below measure candidate supply in retrieved snapshots. They do not represent approved curriculum. The analysis used temporary files outside the repository. No external data or media was added to Ruleta.
+Companion to [the proposed first playable session](NEXT.md). Counts below measure candidate supply in retrieved snapshots. They do not represent approved curriculum. The analysis used temporary files outside the repository. Individual imports are documented with their sources and licenses.
 
 ## Pronunciation candidates
 
-Exploratory references only. Six Wikimedia Commons file pages list CC BY-SA 3.0 audio of one or two seconds each. These demonstrate general phonetic sounds. Check each recording by ear, document creator and license, and source regionally identified word and phrase examples before release. No files have been imported.
+Sonidos uses the first two phonetic recordings below and four word recordings. See [the listening review and exact licenses](PHONETICS.md#recordings-in-sonidos). LL/Y and J/X are research candidates. Source regionally identified word and phrase examples for future releases.
 
 | Practice idea | Isolated examples | Coaching direction to validate |
 |---|---|---|

@@ -24,6 +24,9 @@ function add(hit, aliases = '', details = '', boost = 0, forms = []) {
     body: words(clean(hit.subtitle + ' ' + details)) });
 }
 
+add({kind:'sounds',title:'Prononciation · R et RR',subtitle:'Geste, mots et défi d’écoute'},
+  'prononciation|pronunciation|phonétique|sons espagnols|r roulé|rr|rouler les r|pero perro|caro carro|trille|pronunciación', '', 7);
+
 // Show all available subjects when the learner asks for the generator.
 for (const {id,title} of packs) {
   const aliases = ['phrases libres','pratique libre','mix','dialogue libre','pratique continue','générateur','générateur de phrases',

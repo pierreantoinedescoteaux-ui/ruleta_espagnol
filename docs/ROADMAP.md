@@ -1,12 +1,13 @@
 # Ruleta roadmap
 
-**Current test build • Matices 1.21.0 • `feature/matices`**
+**Current test build • Sonidos 1.22.0 • `feature/sonidos`**
 [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
+| Ready to test | **Lexique → Prononciation** · [R and RR](PHONETICS.md). Slow tongue diagram, listening and private imitation. | Try *pero / perro* and *caro / carro*. Compare the six recorded models with a local take. Défi measures listening only. |
 | Ready to test | **À trous and Phrase entière** · [Matices](GENERATOR-AUDIT.md) gives all 35 verb and tense filters at least two patterns in Course à pied, Émotions and Café entre amis. | Try *preferir* in the café. After a success switch from coffee tastes to choosing where to eat. Easier patterns stay available after a miss. |
 | Ready to test | **Micro** skips the extra wait for complete, correct short vocabulary answers. Automatic playback finishes first. | Try *la máquina* in the gym. Verify the article alone keeps listening, then compare a wrong answer and Manuelle. |
 | Ready to test | **Animaux → Oiseaux** narrows both the book and practice. Each built-in list can launch Mix, Mots, De mémoire and sentence work. | Try *birds*, then *Insectes* with a single card. Dialogue needs a compatible role. Sprint needs four independent recalls. |
@@ -36,7 +37,7 @@
 | Next • depth | Extend reusable conversations from a preference to a reason and a follow-up question. Try the same exchange over coffee and after a run. | Broaden reusable goals beyond arranging activities. Prioritize introductions, telling a short story and giving opinions before more locations. |
 | Following • coverage | Test the next approved [queue IDs](CONTENT-QUEUE.md). C02 has a time pilot. C01 and X03 would add quantities and introductions. | Review French, register, CEFR evidence and attribution. Reuse sense keys. Add new practice through data. |
 | Then | Broaden topic and venue free play, plus a small picture pilot. | 42 of 142 search lists offer one example per word. Use the coverage report to prioritize new patterns, starting with Transports and Au restaurant. Expand reviewed coverage before adding more venues. Check meaning, offline size and licensing. |
-| Later • exploration | [Question order and Spanish sounds](BACKLOG.md#questions-and-pronunciation) | Try arranging or speaking a question with several valid answers. Explore listening and imitation before scoring speech. |
+| Later • exploration | [Question order and Spanish sounds](BACKLOG.md#questions-and-pronunciation) | Try arranging or speaking a question with several valid answers. Review the R pilot before expanding to LL/Y or J/X. Validate any future scoring against human judgments. |
 | Later • city pilot | [One city with several locations](BACKLOG.md#1-inland-city-prototype). Connect existing practice to sections of longer units. | First check whether a compatible course can be adapted or scripts can sequence reviewed activities. Test a single neighbourhood on mobile before expanding. |
 | Next reward pass | Use the [voice source audit](VOICE-SOURCES.md) to pair translated pop-ups with expressive Colombian voice clips in the shared reward system. | Verify solo and group cheers, muted play and clean handoff between answer audio, cheers and the mic. |
 | Later | More regions, a customisable dancer and evolving musical celebrations. | Expand after the street and conversation tests. |

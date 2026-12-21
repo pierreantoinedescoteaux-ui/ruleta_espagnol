@@ -1,0 +1,84 @@
+#v-lexicon .sound-entry,#v-lexicon .sound-word {
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  border-radius:16px; font-weight:900;
+}
+#v-lexicon .sound-entry {
+  grid-column:1/-1; background:var(--plum); color:var(--cream);
+  min-height:56px; padding:6px 16px; border:1px solid var(--mulberry);
+}
+#v-lexicon .sound-entry svg {color:var(--sun)}
+.sound-entry b {margin-left:auto; color:var(--sun); font:800 19px "Baloo 2",sans-serif}
+.sound-entry span {font-size:24px}
+#v-lexicon .sound-word {padding:3px 12px; background:var(--sun); color:var(--plum); margin:6px 0}
+.sound-lab {
+  color:var(--ink); background:var(--bg); padding:0; border:0; border-radius:26px;
+  width:min(94vw,440px); max-width:none; max-height:94dvh; overflow:hidden;
+  box-shadow:0 20px 70px #26092450;
+}
+.sound-lab[open] {display:flex;flex-direction:column}
+.sound-lab::backdrop {background:#2b102bbd}
+.sound-lab header {display:flex;align-items:center;padding:8px 12px 8px 18px;background:var(--plum);color:white}
+.sound-lab header h2 {font-size:26px;color:var(--sun);margin:0 auto 0 0}
+.sound-scroll {overflow-y:auto;overscroll-behavior:contain;padding:14px 18px 6px}
+.sound-lab button {display:flex;align-items:center;justify-content:center;gap:7px;border:0;min-height:46px;
+  border-radius:15px;font-weight:900;background:var(--card);padding:6px 9px;line-height:1.25}
+.sound-lab button:disabled {opacity:.55;cursor:default}
+.sound-lab [hidden] {display:none}
+.sound-lab .sound-close {width:44px;min-height:44px;border-radius:50%;background:#ffffff1f;font-size:25px}
+.sound-nav,.sound-models,.sound-answers,.sound-studio>div,.sound-pairs {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sound-nav {grid-template-columns:repeat(3,1fr);gap:3px;background:var(--line);border-radius:18px;padding:4px;margin-bottom:15px}
+.sound-nav button,.sound-pairs button {background:none;color:var(--mute)}
+.sound-nav button[aria-pressed=true],.sound-lab .sound-next {background:var(--sun);color:var(--plum)}
+.sound-pairs {margin:-6px 0 9px;gap:2px}
+.sound-pairs button {font-size:15px;padding:0}
+.sound-pairs [aria-pressed=true] {background:var(--card);color:var(--teal-ink);box-shadow:inset 0 -3px var(--teal-ink)}
+.sound-models button {display:grid;grid-template-columns:auto auto;gap:0 8px;border:2px solid var(--line);
+  align-content:center;justify-content:center;min-height:88px}
+.sound-models button[aria-pressed=true] {border-color:var(--teal-ink);box-shadow:0 3px var(--teal-ink)}
+.sound-models b {font:800 clamp(29px,8.4vw,38px)/1.2 "Baloo 2",sans-serif}
+.sound-models em {color:var(--berry);font-style:normal}
+.sound-models small {grid-column:1/-1;color:var(--mute);font-size:15px;font-weight:700}
+.sound-models svg {color:var(--teal-ink)}
+.sound-gesture,.sound-example,.sound-question {
+  border-radius:20px;padding:14px 16px;background:var(--plum);color:var(--cream);margin:17px 0 10px;
+}
+.sound-gesture {display:flex;align-items:center;gap:10px;padding:13px 9px}
+.sound-gesture svg {width:40%;flex:none;height:auto}
+.sound-tip {transform-origin:132px 84px}
+.sound-gesture small,.sound-question small {font-size:14px;font-weight:800;color:var(--sun)}
+.sound-lab h3 {font:800 24px/1.05 "Baloo 2",sans-serif;margin:4px 0}
+.sound-gesture .sound-demo,.sound-example button {background:none;padding:0;text-align:left;font-size:15px}
+.sound-lab p {margin:8px 0 0;line-height:1.4}
+.sound-cue {font-weight:650}
+.sound-lab summary {cursor:pointer;line-height:1.3;padding:12px 0;min-height:44px;color:var(--teal-ink);font-weight:900}
+.sound-lab details p {margin:0 0 10px}
+.sound-studio {border-top:1px solid var(--line);padding:14px 0 0}
+.sound-studio button {color:var(--ink);border:2px solid var(--line)}
+.sound-studio .sound-record,.sound-answers button.key:disabled {background:#00695c;border:0;color:white;opacity:1}
+.sound-studio .live {background:#b41340}
+.sound-studio small {display:block;text-align:center;margin-top:8px;font-size:13px;color:var(--mute)}
+.sound-lab .sound-error {font-weight:800;color:var(--berry);margin-bottom:10px}
+.sound-lab p:empty {display:none}
+.sound-check,.sound-result {color:var(--teal-ink);font-weight:800}
+.sound-lab .sound-next {width:100%;margin:15px 0 2px;min-height:50px;box-shadow:0 3px #c58119}
+.sound-credits summary,.sound-credits p {font-size:14px;color:var(--mute)}
+.sound-credits a {color:var(--teal-ink)}
+.sound-example b {display:block;font:800 23px/1.25 "Baloo 2",sans-serif;color:var(--sun)}
+.sound-example button {margin-top:6px}
+.sound-question {text-align:center;padding:26px 12px}
+.sound-question h3 {font-size:30px;margin:12px 0}
+.sound-question .sound-listen {background:var(--sun);color:var(--plum);padding:10px 22px;margin:20px auto 0}
+.sound-answers button {border:2px solid var(--line);min-height:62px}
+@media(max-width:380px) {
+  .sound-scroll {padding:10px 12px 6px}
+  .sound-lab button {font-size:14px;padding:4px}
+  .sound-lab .sound-close {font-size:24px}
+  .sound-lab h3 {font-size:20px}
+  .sound-gesture {gap:6px}
+  .sound-lab .sound-demo {font-size:13px}
+}
+
+.sound-answers button.missed:disabled {opacity:1;border-color:var(--berry);color:var(--berry)}
+.sound-result.retry {color:var(--berry)}
+.sound-lab .sound-cue {margin-bottom:9px}
+@media(prefers-reduced-motion:reduce) {.sound-lab .sound-demo {display:none}}
