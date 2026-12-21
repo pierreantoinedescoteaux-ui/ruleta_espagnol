@@ -14,6 +14,8 @@ These are current instructions from the learner. A newer explicit correction win
 
 ## Practising
 
+- Make sentence production the obvious next step. Keep independent paths available without making the learner pick an exercise type on every visit. Test ideas with multiple simulated learners over several iterations. Their observations are hypotheses, and explicit learner preferences take precedence.
+
 - Separate the learning target from incidental vocabulary. Preserve the score on a correct gap when only a supporting word differs, and let the learner practise the missing word in context. Keep the French meaning and avoid repeating the whole rule for this case.
 
 - Working default for testing, pending learner feedback. Return to the last attempted objective with in-scope due words. Browsing and secondary review should not displace it. Keep direct routes open and the home screen compact.

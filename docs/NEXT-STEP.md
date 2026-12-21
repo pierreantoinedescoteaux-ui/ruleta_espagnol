@@ -1,16 +1,45 @@
-# What comes next in Ruleta
+# A sentence in three turns
+
+## Hilo · private pilot
+
+The yellow card starts a short conversation in Cali. The counter tracks completed stops, including guided ones. A check means completed, a star means at least one sentence produced without help. Neither implies long-term mastery. **Suite** resumes the first unanswered turn. Each stop has its own bookmark. **Reprendre** keeps the last independent activity. Use search for *parcours guidé*. The Colombia map still teaches grammar.
+
+| Goal | First model | Try next |
+|---|---|---|
+| Se présenter | Me llamo Dani y soy de Montreal. | Change the name and city. |
+| Inviter à courir | ¿Quieres correr por el parque el viernes? | Move to the neighbourhood on Saturday. Then try the park on Saturday from memory. |
+| Fixer le rendez-vous | Nos vemos a la una frente al estadio. | Change the time and meeting point. |
+| Au café | ¿Te pido un café con leche y una galleta? | Pair another drink and snack. |
+
+The learner can repeat the model aloud or assemble it, practise changed chunks, then say or type a new combination. All three steps remain available. **Voir les blocs** is a fallback. Guided work enters shared vocabulary as assisted. Independent responses use the existing recall evidence and due dates. A retry keeps the same challenge. The route stores exercise offsets, completion and recall flags only. A typed answer must match the requested wording. Uncertain speech stays editable. No free-form meaning judgment or pronunciation scoring.
+
+The pilot suggests one matching goal after a strong round of words, recall, gaps or mixed practice (at least four correct and 80%, no outstanding repairs). Recognition-to-recall comes first. Skip temporary selections, personal review and goals already produced independently. The threshold is a test default. Learners remain free to continue the original exercise.
+
+## Three rounds of simulated usability testing
+
+Three lightweight agents used fresh, isolated Chromium phone sessions. The same testers returned for each iteration. Their reports can reflect automation or task wording. They cannot measure learning outcomes or replace a real phone test.
+
+| Round | What happened | Change |
+|---|---|---|
+| Foco | New learner found a gap exercise. Runner found useful expressions but no invitation-to-time sequence. Grammar tester missed the keyboard switch after microphone denial. | Put four connected goals on home and start directly. Fall back to typing on a denied mic. |
+| First prototype | Runner found the new task, but “And you?” did not invite a proposal. Others found similarly named legacy destinations. | Align the partner question and the invitation. Give the route a Parler button and persist each stop independently. |
+| Revised prototype | Runner completed the model and saw the changed place and day. Café tester resumed step two after reload. Beginner went back into the old memory menu instead of waiting for the recall turn. | Make Modèle, Blocs and De mémoire visible and individually selectable. Count completed stops instead of showing the selected index as progress. Link free rounds to a relevant goal. |
+
+Separate browser regressions cover every turn through the fourth goal, mobile re-entry, a wrong answer and retry, the free-round suggestion and search. The next check is whether the learner can propose a run in new words tomorrow. Carrying the learner’s choices into a new conversation and accepting freer alternatives remain open.
+
+## Earlier navigation decisions
 
 ## Seguir implementation
 
-The yellow home action resumes the last attempted supported goal, including a topic with its selected formats, a rule or rule group, a venue’s words or phrases, the current grammar path, Roulette or a verb family drill. A new profile starts with introductions in Cali. Older profiles without a pointer can continue the grammar path if underway. Browsing, personal lists, filtered detours, Mémoire, placement and Sprint do not replace the pointer. Rule and topic progress, review dates and learning levels keep their existing storage. A new series starts at the objective, without restoring a half-written answer, timer or round score.
+The secondary Reprendre action resumes the last attempted supported goal, including a topic with its selected formats, a rule or rule group, a venue’s words or phrases, the current grammar path, Roulette or a verb family drill. A new profile starts with introductions in Cali. Older profiles without a pointer can continue the grammar path if underway. Browsing, personal lists, filtered detours, Mémoire, placement and Sprint do not replace the pointer. Rule and topic progress, review dates and learning levels keep their existing storage. A new series starts at the objective, without restoring a half-written answer, timer or round score.
 
-Resumed topic practice can use a review slot at turns one and six of a ten-prompt intake window. Respect the pace, level, available examples and selected format. Dialogue keeps its story. Revisit the tradeoff after learner feedback. This is the working default under autonomous execution. The cross-unit pilot below is still proposed.
+Resumed topic practice can use a review slot at turns one and six of a ten-prompt intake window. Respect the pace, level, available examples and selected format. Dialogue keeps its story. Revisit the tradeoff after learner feedback. This is the working default under autonomous execution. The Hilo pilot above now covers the first sequence.
 
 ## Why the navigation feels busy
 
 The learner currently has to choose both a goal and a tool. Mémoire, Mes mots, Quiz, Roulette and Sprint each answer a different question. A learner trying to plan a run needs one useful action before deciding between any of them.
 
-## Recommended default
+## Original proposal
 
 Give one existing control on Accueil the job of resuming the last meaningful goal. Use the activity the learner actually attempted. Looking something up or opening a sheet should never overwrite that goal. Show a short action and its subject, for example **Reprendre · Course à pied**. Keep the book, search and the direct verb route available. Collapse secondary modes into the current activity selector. Avoid a second shelf of recommendations.
 
@@ -24,7 +53,7 @@ Give one existing control on Accueil the job of resuming the last meaningful goa
 | Repeated form errors across several verbs | Suggest the shared tense and family lesson | Stay with the current conversation |
 | Goal reached | Offer the next linked goal | Repeat with more variation or exit |
 
-## Pilot using existing material
+## Original route requirements
 
 Start with an introduction, then invite someone to run, agree on a time and pace, and arrange a café stop. Reuse existing activities wherever reviewed coverage exists. Route the learner by objective, independent of the map artwork. Reach the same verb table from the route and the direct search. Skip unsupported steps and keep the same memory, rules and verb scores in both directions.
 

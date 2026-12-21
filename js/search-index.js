@@ -29,6 +29,8 @@ function add(hit, aliases = '', details = '', boost = 0, forms = [], destination
 
 add({kind:'mywords',title:'Mes mots',subtitle:'Vocabulaire et progression'},
   'mes mots|tous mes mots|mon vocabulaire|my words|mis palabras|mots appris','',8);
+add({kind:'path',title:'Parler à Cali',subtitle:'Rencontre · course · heure · café'},
+  'parcours guidé|parler à Cali|construire une phrase|former des phrases|guided path|parcours en phrases|parler espagnol|apprendre à parler','',8);
 add({kind:'memory',title:'Mémoire',subtitle:'Tous mes mots vus'},
   'mémoire|mots vus|mes mots vus|révision globale|réviser mes mots|memory|all seen words|repaso global','',7);
 

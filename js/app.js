@@ -1,3 +1,4 @@
+import { showPath, openPath } from './path-ui.js';
 import { topicPlan, rulePlan } from './next-step.js';
 import { topicArt } from './topic-art.js';
 import { openFree } from './free.js';
@@ -120,7 +121,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   new MutationObserver(worldSound).observe(document.body, {attributes:true,subtree:true,attributeFilter:['open']});
   $('choose').onclick = () => openDrill(st, plan => startGame(false,null,null,plan));
   const updateSearch = setupSearch({
-    st,route,startCourse,startRules:id=>openRules(st,persist,id),startMemory:memory.open,startWords:memory.openWords,startPhrases:(id,mode)=>openPractice(id,st,persist,mode),startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
+    st,route,startCourse,startPath:()=>openPath(st,persist),startRules:id=>openRules(st,persist,id),startMemory:memory.open,startWords:memory.openWords,startPhrases:(id,mode)=>openPractice(id,st,persist,mode),startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
   });
 
   // Re-tapping the active Lexique tab returns to the category shelf.
@@ -255,8 +256,10 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     }
   }
   function renderNext(){
+    showPath(st,persist);
     const goal=st.settings.lastGoal;
     const action=$('next-step');
+    action.hidden=false;
     function showGoal(title,image,launch,verb='Reprendre'){
       action.querySelector('small').textContent=verb;
       action.querySelector('b').textContent=title;
@@ -297,8 +300,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       const i=Math.floor(n/4), j=n%4;
       return showGoal(units[i].rounds[j]?.title || units[i].title,landmark(i),()=>startCourse(i,j));
     }
-    const first=topicEntry('theme-30',st,persist).topic;
-    showGoal('Faire connaissance',topicArt(first.id),()=>openFree(first.id,st,persist,'mix',first),'Commencer');
+    action.hidden=true;
   }
   function renderHome() {
     renderNext();
@@ -320,6 +322,14 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
 
   // ---------- game ----------
   let game = null;
+  // Keep the saved preference for the next visit. A denied permission on
+  // this visit should never leave a learner with only a reveal button.
+  let voiceUnavailable=!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  window.addEventListener('mic-denied',()=>{
+    voiceUnavailable=true;
+    if(game?.mode==='voice' && !$('v-play').hidden && !$('ask').hidden && !busy)
+      $('input-swap').click();
+  });
   let finished = false;
   let cur = null;
   let busy = false, pauseSpinMic = false;
@@ -369,7 +379,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     finished = false;
     const session = drill ? practiceDeck(drill.tense, drill.irregular, drill.target, drill.ending, st) : course ? courseSession(course.i, course.j) : trip ? tripSession(chapters[trip.i], trip.j) : store.makeSession(st, { review, infinitives });
     const len = course || trip || drill ? session.len : review ? Math.min(st.settings.spins, reviewing.length) : st.settings.spins;
-    game = { review, fromSearch:sceneView==='search', session, len, trip, course, drill, infinitives, mode: st.settings.mode, n: 0, combo: 0, best: 0, xp: 0, res: [] };
+    game = { review, fromSearch:sceneView==='search', session, len, trip, course, drill, infinitives, mode: voiceUnavailable?'type':st.settings.mode, n: 0, combo: 0, best: 0, xp: 0, res: [] };
     document.body.dataset.stop = trip?.i ?? currentStop();
     $('mission').hidden = !trip && !course && !drill;
     if (drill) {

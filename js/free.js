@@ -1,3 +1,4 @@
+import { pathNudge } from './path.js';
 import { rememberTopic } from './next-step.js';
 import { roundLength } from './rounds.js';
 import { wordCue, showGap, progressiveHint } from './word-cue.js';
@@ -367,7 +368,9 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     const toRecall=[...gate.recognized].filter(c=>!sprintReady(st,c));
     const musical=pack.reviewOnly && !toRecall.length &&
       (mode==='mix' || mode==='recall') && sprintAvailability(pack.items,st).timed;
-    const action=toRecall.length ? 'De mémoire · '+toRecall.length : musical ? '♫ Sprint' : '';
+    const guided=!toRecall.length && pathNudge(st,pack,gate,mode);
+    const action=toRecall.length ? 'De mémoire · '+toRecall.length : musical ? '♫ Sprint' :
+      guided ? 'Parler · '+guided.title : '';
     const next=button(inside,action || 'Continuer',()=>summary.close(action?'step':'more'),'quiz-next');
     repairButton(inside,st,save,gate.repairs);
     if(action)button(inside,'Continuer',()=>summary.close('more'),'quiz-back');
@@ -382,6 +385,12 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
           // The same practice state resumes when the short focused check ends.
           const view=openRecall(st,save,toRecall,false,(type,card,outcome)=>update(type,[card],outcome),toRecall.length);
           view.addEventListener('close',()=>{if(dialog.open)ask()},{once:true});
+        }else if(guided){
+          dialog.addEventListener('close',async()=>{
+            const {openPath}=await import('./path-ui.js');
+            openPath(st,save,guided.index);
+          },{once:true});
+          dialog.close();
         }else{
           dialog.close();
           openSprint(pack,st,save);

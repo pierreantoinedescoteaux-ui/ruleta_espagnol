@@ -27,8 +27,9 @@ def adventure(page, url):
     assert page.get_attribute('#course-gate', 'data-tense') == 'pret'
     page.click('#course-gate header button')
     page.click('#btn-course')
-    page.wait_for_function('document.querySelector("#mic").innerText.includes("refusé")')
-    page.click('#input-swap')
+    page.wait_for_selector('#answer:visible')
+    assert page.inner_text('#input-swap')=='Micro'
+    assert page.evaluate("window.calls")>0
     for turn in range(5):
         page.wait_for_selector('#r-subj.land')
         # The Node suites check linguistic accuracy independently of this UI check.
@@ -651,7 +652,8 @@ def free_practice(page, url):
                 assert 'XP' in page.inner_text('.round-result')
                 assert page.locator('.round-stars span').count()==3
                 assert page.is_hidden('.round-summary .advance-pause')
-                page.click('.round-summary .quiz-next')
+                assert 'Inviter à courir' in page.inner_text('.round-summary .quiz-next')
+                page.locator('.round-summary').get_by_text('Continuer',exact=True).click()
             page.wait_for_selector('.free-round .quiz-choices button')
             assert page.is_hidden('.round-summary')
         assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
@@ -744,7 +746,7 @@ def continuous_modes(page, url):
         if turn==1:
             assert '10 / 10' in page.inner_text('.round-result')
             assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).xp")==38
-            page.click('.round-summary .quiz-next')
+            page.locator('.round-summary').get_by_text('Continuer',exact=True).click()
     assert len(gaps)==4
     page.wait_for_selector('.free-round section[data-task=full] .free-say input')
     full = flow_phrase(page)
@@ -1749,15 +1751,90 @@ def supporting_words(page,url):
             assert page.inner_text('.repair-meaning')
 
 
+def path_bridge(page,url):
+    page.goto(url)
+    page.wait_for_selector('.cali-start')
+    page.evaluate('''async()=>{
+      const {load,save}=await import('./js/store.js');
+      const st=load();
+      Object.assign(st.settings,{spins:5,autoMic:false,autoplay:false,advanceSeconds:0});
+      save(st);
+    }''')
+    page.reload()
+    page.click('[data-free=run]')
+    flow_mode(page,'gap')
+    for _ in range(5):
+        row=flow_phrase(page)
+        page.locator('.free-round .quiz-choices').get_by_text(row['answer'],exact=True).click()
+        page.click('.free-round .quiz-next')
+    assert 'Inviter à courir' in page.inner_text('.round-summary .quiz-next')
+    page.click('.round-summary .quiz-next')
+    page.wait_for_selector('.cali-model')
+    assert 'Courir' in page.inner_text('.cali header')
+    page.locator('.cali-steps').get_by_text('De mémoire').click()
+    page.fill('.cali input','Yo')
+    page.press('.cali input','Enter')
+    page.wait_for_selector('.cali .correction')
+    page.locator('.cali').get_by_text('Réessayer').click()
+    assert page.locator('.cali-tray button').count()==4
+    page.click('.cali header [aria-label=Fermer]')
+    assert 'Course à pied' in page.inner_text('#next-step')
+
+
+def hilo(page,url):
+    page.set_viewport_size({'width':360,'height':780})
+    page.goto(url)
+    page.wait_for_selector('.cali-start')
+    page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const st=load();
+      Object.assign(st.settings,{autoMic:false,advanceSeconds:0,autoplay:false,sound:false});
+      save(st);
+    }""")
+    page.reload()
+    page.click('.cali-start')
+    for pos in range(4):
+        for turn in range(3):
+            item=page.evaluate("""async ([i,t])=>(await import('./js/path.js')).pathTask(i,t)""",[pos,turn])
+            assert page.inner_text('.cali h2')==item['fr']
+            assert page.evaluate("document.querySelector('.cali').scrollWidth<=document.querySelector('.cali').clientWidth")
+            if turn<2:
+                for text in item['bits']:
+                    page.locator('.cali-tray').get_by_text(text,exact=True).click()
+                page.click('.cali-work .quiz-next')
+            else:
+                assert not page.locator('.cali-tray').count()
+                page.fill('.cali input',item['es'])
+                page.press('.cali input','Enter')
+            assert item['es'] in page.inner_text('.cali .quiz-panel')
+            if (pos,turn)==(0,0):
+                page.click('.cali header [aria-label="Fermer"]')
+                page.reload()
+                page.click('.cali-start')
+            elif (pos,turn)!=(3,2):
+                page.click('.cali .quiz-next')
+    assert '4 / 4 sans aide' in page.inner_text('.cali .quiz-panel')
+    page.click('.cali header [aria-label="Fermer"]')
+    page.wait_for_selector('.cali-list i')
+    assert page.locator('.cali-list i').count()==4
+    page.click('#app-search')
+    page.fill('#global-query','parcours guidé')
+    page.locator('#search-content button').first.click()
+    page.wait_for_selector('.cali-model')
+    page.click('.cali header [aria-label="Fermer"]')
+    page.wait_for_selector('#global-query')
+    assert page.input_value('#global-query')=='parcours guidé'
+
+
 def seguir(page,url):
     page.set_viewport_size({'width':360,'height':780})
     page.goto(url+'#accueil')
-    page.wait_for_selector('#next-step img[src]')
-    assert 'Faire connaissance' in page.inner_text('#next-step')
-    page.click('#next-step')
-    page.wait_for_selector('.free-round .new-cue')
-    page.click('.free-round header [aria-label=Fermer]')
-    page.wait_for_selector('.free-round',state='detached')
+    page.wait_for_selector('.cali-start')
+    assert 'Se présenter' in page.inner_text('.cali-start')
+    page.click('.cali-start')
+    page.wait_for_selector('.cali-model')
+    page.click('.cali header [aria-label=Fermer]')
+    page.wait_for_selector('.cali',state='detached')
     page.click('[data-free=run]')
     flow_mode(page,'words')
     page.locator('.free-round .quiz-choices button').first.click()
@@ -1777,7 +1854,10 @@ def seguir(page,url):
         const st=load();
         st.settings.autoMic=false;
         const group=packs.find(p=>p.id==='run');
-        const card=progression(group,st).scope().cards.at(-1);
+        const {keyFor}=await import('./js/stars.js');
+        // Seed an untouched word so the earlier random attempt cannot have
+        // scheduled this fixture for tomorrow or already marked it missed.
+        const card=progression(group,st).scope().cards.find(c=>!st.wordReview[keyFor(c)]);
         recordWord(st,card,'recalled',Date.now()-7*86400000);
         recordWord(st,packs.find(p=>p.id==='feel').items[0],'recalled',Date.now()-14*86400000);
         save(st);
@@ -2074,7 +2154,7 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [claves, puentes, cadencia, rumbo, seguir, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [claves, puentes, cadencia, rumbo, seguir, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

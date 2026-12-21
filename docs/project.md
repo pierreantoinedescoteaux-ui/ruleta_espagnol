@@ -1,6 +1,10 @@
 # Ruleta handoff
 
-**Foco 1.35.0 • feature/foco.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Hilo 1.36.0 • feature/hilo.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+
+## Hilo 1.36.0
+
+[Parcours · Cali](NEXT-STEP.md) uses path.js for bilingual frames, scheduling and shared word evidence, path-ui.js for practice, and settings.caliRoute for validated per-stop offsets. Older profiles default to the first goal. Keep the last free activity under settings.lastGoal. Test both through the hilo, path_bridge and seguir mobile flows.
 
 ## Foco 1.35.0
 

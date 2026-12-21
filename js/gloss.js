@@ -14,6 +14,10 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  hola:'salut, bonjour', plan:'le programme, le projet', propones:'proponer · tu proposes',
+  después:'après, ensuite', frente:'devant (frente a) / le front', estadio:'le stade',
+  cerca:'près', puente:'le pont', lado:'le côté', fuente:'la fontaine / la source',
+  chocolate:'le chocolat', queso:'le fromage', maracuyá:'le fruit de la passion',
   cómoda:'confortable, à l’aise (féminin de cómodo)', dudas:'des doutes · la duda',
   gratuita:'gratuite', hospitalización:'hospitalisation', alguna:'une / quelque',
   ampliamente:'largement', buenamente:'de bon gré / du mieux possible',

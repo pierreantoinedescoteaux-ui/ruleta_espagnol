@@ -1,0 +1,51 @@
+#cali-route{background:var(--sun);margin-bottom:14px;box-shadow:0 4px #cd8733;border-radius:21px;overflow:hidden}
+#cali-route button{border:0;background:none;color:var(--plum);font-weight:900;min-height:44px}
+.cali-start{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:12px 17px 5px;width:100%}
+.cali-start span{display:grid}
+.cali-start b{font:800 24px/1.1 'Baloo 2',sans-serif}
+.cali-start small{font:900 12px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.cali-list{display:grid;grid-template-columns:repeat(4,1fr);padding:0 6px 7px;gap:2px}
+.cali-list button{display:grid;position:relative;justify-items:center;padding:5px 0;font-size:13px}
+.cali-list img{width:44px;height:40px;object-fit:contain}
+#cali-route [aria-current]{background:#fff8e6;border-radius:16px}
+.cali-list i{position:absolute;top:2px;right:7%;border-radius:50%;background:#00685f;color:white;font-style:normal;width:19px}
+#launch #next-step{background:#f6e8d2;box-shadow:none}
+#launch #next-step[hidden]{display:none}
+.cali .partner{background:#d2efe9;padding:12px 16px;border-radius:17px 17px 17px 3px;margin-bottom:18px}
+.cali .partner p{margin:0;font-weight:900;font-size:19px}
+.cali .partner small{font-size:16px}
+.cali h2{font-size:23px;margin-bottom:10px}
+.cali .cali-model,.cali .quiz-panel{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cali .cali-model b{flex:1 0 60%;color:#00685f;font-size:18px}
+.cali .cali-hear{background:#f4e5cc;padding:6px 10px}
+.cali .quiz-panel strong{font-size:21px;width:100%;margin:0}
+.cali-pick,.cali-tray{display:flex;gap:7px;flex-wrap:wrap;padding:9px 0;min-height:64px}
+.cali-pick{border-bottom:2px dashed #c2ac9b;margin-bottom:6px}
+.cali-pick button,.cali-tray button{background:white;box-shadow:0 2px #cfb5a2;font-size:17px}
+.cali-pick button{background:#d2efe9}
+.cali .quiz-next:disabled{background:#f0e5d6;color:#715c65}
+.cali form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+.cali form input{min-width:0;border:2px solid #cab6aa;background:white;border-radius:13px;padding:10px;color:var(--plum);font-size:17px}
+.cali form button{background:var(--sun)}
+.cali form>div{grid-column:1/-1}
+#launch:has(#next-step[hidden]) #rules-open{flex-direction:row;gap:10px;min-height:44px}
+.cali-start i{font:900 15px Nunito,sans-serif;color:white;background:var(--plum);border-radius:24px;padding:9px 14px;white-space:nowrap}
+.cali-start{gap:5px}
+.cali-clue{display:flex;gap:8px;flex-wrap:wrap}
+.cali-clue div{display:grid;padding:6px 9px;background:#ffecbe;border-radius:11px}
+.cali-clue small{font-size:14px}
+.cali-tray button[hidden]{display:block;visibility:hidden}
+.cali-pick button,.cali-tray button{font-size:16px;padding:7px 10px;min-height:44px}
+.cali .quiz-panel small{width:100%}
+
+.cali .quiz-body{padding-top:9px}
+.cali-steps{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:4px;margin-bottom:10px}
+.cali-steps button{background:transparent;font:900 14px Nunito,sans-serif;color:#71485f;padding:4px 0;min-height:44px}
+.cali-steps button[aria-current]{background:var(--plum);color:white}
+.cali .partner{margin-bottom:12px;padding:9px 13px}
+.cali .voice-input small{font-size:12px}
+.cali .cali-work{margin-top:4px}
+.cali-tray:has(button:not([hidden])){min-height:0}
+.cali-tray:not(:has(button:not([hidden]))){display:none}
+.cali .cali-work .quiz-next{margin:8px 0 0}
+.cali .cali-work form>button{color:var(--plum)}

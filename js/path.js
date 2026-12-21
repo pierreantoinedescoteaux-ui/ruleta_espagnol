@@ -1,0 +1,87 @@
+// Curated frames. Each pair of columns can be recombined without changing
+// the other column's agreement, intent or French meaning.
+import { uniqueCards } from './catalog.js';
+import { checkWord, recordWord } from './review.js';
+
+export const stops=[
+  {id:'meet',title:'Se présenter',short:'Rencontre',topic:'theme-30',
+    prompt:['¡Hola! ¿Cómo te llamas? ¿De dónde eres?', 'Salut ! Comment tu t’appelles ? Tu viens d’où ?'],
+    left:['Dani','Ana','Luis'],right:[['Montreal','Montréal'],['Cali','Cali'],['Medellín','Medellín']],
+    build:(name,[city,fr])=>[['Me llamo',name,'y soy de',city],
+      'Je m’appelle '+name+' et je viens de '+fr+'.',['me llamo']]},
+  {id:'invite',title:'Inviter à courir',short:'Courir',topic:'run',
+    prompt:['¿Qué plan propones?', 'Tu proposes quoi ?'],
+    left:['por el parque','por el barrio','por la orilla del río'],right:['el viernes','el sábado','después del trabajo'],
+    build:(place,day,fr)=>[['¿Quieres','correr',place,day+'?'],
+      'Tu veux courir '+fr(place)+' '+fr(day)+' ?',['correr',place,day]]},
+  {id:'time',title:'Fixer le rendez-vous',short:'Heure',topic:'theme-26',
+    prompt:['¡De una! ¿A qué hora y dónde nos vemos?', 'Ça marche ! À quelle heure et où on se retrouve ?'],
+    left:['a la una','a las ocho y cuarto','a las cuatro y media'],right:['frente al estadio','cerca del puente','al lado de la fuente'],
+    build:(time,place,fr)=>[['Nos vemos',time,place],
+      'On se retrouve '+fr(time)+' '+fr(place)+'.',[time,place]]},
+  {id:'cafe',title:'Au café',short:'Café',topic:'coffee',
+    prompt:['¿Qué me recomiendas aquí?', 'Tu me conseilles quoi ici ?'],
+    left:['un café con leche','un chocolate caliente','un jugo de maracuyá'],right:['una galleta','un pan de queso','un cruasán'],
+    build:(drink,food,fr)=>[['¿Te pido',drink,'y',food+'?'],
+      'Je te commande '+fr(drink)+' et '+fr(food)+' ?',[drink,food]]}
+];
+const cards=new Map(uniqueCards.map(c=>[c.es,c]));
+// A grammar or free-mode detour never replaces the guided route. Each
+// stop retains its own first unanswered exercise, even when taken out of order.
+export function progressAt(st,pos){
+  const row=st.settings.caliRoute?.steps?.[stops[pos].id];
+  return {turn:[1,2].includes(row?.turn)?row.turn:0,cycle:[1,2].includes(row?.cycle)?row.cycle:0,
+    done:row?.done===true,solo:row?.solo===true};
+}
+export function pathState(st){
+  const pos=Math.max(0,stops.findIndex(s=>s.id===st.settings.caliRoute?.id));
+  const steps=stops.map((_,i)=>progressAt(st,i));
+  return {pos,steps,...steps[pos]};
+}
+
+export function pathTask(pos,turn,cycle=0){
+  const stop=stops[pos];
+  // The third sentence uses familiar chunks in a combination never shown.
+  const left=stop.left[(cycle+(turn===1?1:0))%stop.left.length];
+  const right=stop.right[(cycle+(turn?1:0))%stop.right.length];
+  const [bits,fr,keys]=stop.build(left,right,key=>cards.get(key).fr);
+  const es=bits.join(' ')+(bits.at(-1).endsWith('?')?'':'.');
+  return {bits,es,fr,cards:keys.map(k=>cards.get(k)),stop};
+}
+
+export function pathMatch(task,text,spoken=false){
+  const grade=checkWord(text,task);
+  return grade==='exact' || (spoken && grade==='accent');
+}
+
+export function advancePath(st,pos,turn,cycle,solo){
+  const {steps}=pathState(st);
+  const task=pathTask(pos,turn,cycle);
+  for(const card of task.cards)recordWord(st,card,solo && turn===2?'recalled':'guided');
+  const row=steps[pos];
+  row.turn=(turn+1)%3;
+  if(turn===2){
+    row.done=true;
+    row.solo ||= solo;
+    row.cycle=(cycle+1)%3;
+  }
+  const complete=steps.every(s=>s.done);
+  let next=pos;
+  if(turn===2){
+    const order=stops.map((_,i)=>(pos+1+i)%stops.length);
+    next=order.find(i=>steps[i].turn || !steps[i].done) ?? order.find(i=>!steps[i].solo) ?? order[0];
+  }
+  const xp=turn===2 && solo?5:2;
+  st.xp+=xp;
+  st.settings.caliRoute={id:stops[next].id,steps:Object.fromEntries(stops.map((s,i)=>[s.id,steps[i]]))};
+  return {next,xp,complete,count:steps.filter(s=>s.solo).length};
+}
+
+// Offer a bridge only after independent practice in the corresponding topic.
+// A personal list, an outstanding repair or a filtered session retains its own scope.
+export function pathNudge(st,pack,gate,mode){
+  if(pack.reviewOnly || pack.practiceItems || gate.repairs.size || gate.right<4 ||
+      gate.right/gate.n<.8 || !['mix','words','recall','gap'].includes(mode))return;
+  const index=stops.findIndex(s=>s.topic===pack.id);
+  if(index>=0 && !progressAt(st,index).solo)return {index,title:stops[index].title};
+}
