@@ -1,6 +1,10 @@
 # Ruleta handoff
 
-**Hilo 1.36.0 • feature/hilo.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Pista 1.37.0 • feature/pista.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+
+## Pista 1.37.0
+
+[Sentence guidance](NEXT-STEP.md) uses coach.js to classify narrow differences and choose one [review](MEMORY.md) from existing evidence. coach-ui.js shares the verb sheet and assembly controls across route, topic and venue surfaces. Set-scoped review uses the ordinary conjugation scheduler. No storage migration. Hilo remains the rollback point.
 
 ## Hilo 1.36.0
 

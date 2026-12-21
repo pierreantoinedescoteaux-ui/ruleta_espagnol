@@ -1,6 +1,8 @@
 import { stops, progressAt, pathState, pathTask, pathMatch, advancePath } from './path.js';
 import { shell } from './free.js';
-import { shuffle } from './flow.js';
+import { mountBlocks } from './blocks.js';
+import { sentenceIssue, retryGap } from './coach.js';
+import { showIssue } from './coach-ui.js';
 import { topicArt } from './topic-art.js';
 import { renderCorrection } from './correction.js';
 import { voiceInput, pauseVoice } from './voice-input.js';
@@ -91,7 +93,14 @@ export function openPath(st,save,index){
         if(turn===2)revealed.add(key);
         result.replaceChildren();
         renderCorrection(result,input,es);
-        button(result,'Réessayer',()=>{result.replaceChildren();assemble()},'quiz-next').focus();
+        const issue=sentenceIssue(task,input);
+        showIssue(result,issue,true);
+        const gap=turn===2 && retryGap(es,issue);
+        button(result,gap?'Compléter la phrase':'Réessayer',()=>{
+          result.replaceChildren();
+          if(gap)produce(gap);
+          else assemble();
+        },'quiz-next').focus();
         work.replaceChildren();
         playAnswer(es);
         return;
@@ -143,56 +152,49 @@ export function openPath(st,save,index){
           add(pair,'small',card.fr);
         }
       }
-      const picked=add(work,'div','','cali-pick');
-      const tray=add(work,'div','','cali-tray');
-      const order=shuffle(bits);
-      if(order.join()===bits.join())order.reverse();
-      for(const piece of order){
-        const b=button(tray,piece,()=>{
-          pauseVoice();
-          if(!b.hidden){
-            b.hidden=true;
-            const undo=button(picked,piece,()=>{
-              undo.remove();
-              b.hidden=false;
-              verify.disabled=true;
-            });
-            undo.lang='es';
-          }
-          verify.disabled=picked.childElementCount!==bits.length;
-        });
-        b.lang='es';
-      }
-      const verify=button(work,'Vérifier',()=>answer([...picked.children].map(n=>n.textContent).join(' ')),'quiz-next');
-      verify.disabled=true;
+      mountBlocks(work,bits,answer);
       listen(work);
     }
-    function listen(container,field){
+    function listen(container,field,gap){
       stop=voiceInput(container,(text,candidates)=>{
-        const match=(candidates || [text]).find(t=>pathMatch(task,t,true));
+        const match=(candidates || [text]).find(t=>pathMatch(task,t,true) || (gap && pathMatch(gap,t,true)));
         if(!match){
           if(field)field.value=text;
           return false;
         }
-        answer(match,true);
+        answer(gap?es:match,true);
         return true;
-      },'es',true,{targets:[es]});
+      },'es',true,{targets:gap?[gap.es,es]:[es]});
     }
-    if(turn<2)assemble();
-    else{
+    function produce(gap){
+      work.replaceChildren();
+      if(gap){
+        label.textContent='Complète en espagnol';
+        add(work,'b',gap.prompt,'cali-gap').lang='es';
+      }
       const form=add(work,'form');
       const input=add(form,'input');
       input.setAttribute('aria-label','Ta phrase en espagnol');
       input.lang='es';
-      input.placeholder='Dis ou écris la phrase';
+      input.placeholder=gap?'Partie manquante ou phrase':'Dis ou écris la phrase';
       input.autocomplete='off';
       input.spellcheck=false;
       const check=add(form,'button','→');
       check.ariaLabel='Vérifier';
-      form.onsubmit=e=>{e.preventDefault();if(input.value.trim())answer(input.value.trim())};
-      listen(form,input);
+      form.onsubmit=e=>{
+        e.preventDefault();
+        const text=input.value.trim();
+        if(!text)return;
+        if(gap && !pathMatch(task,text)){
+          if(pathMatch(gap,text))answer(es);
+          else answer(gap.prompt.replace('___',()=>text));
+        }else answer(text);
+      };
+      listen(form,input,gap);
       button(work,'Voir les blocs',assemble,'quiz-back');
     }
+    if(turn<2)assemble();
+    else produce();
   }
   ask();
   return dialog;

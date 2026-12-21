@@ -1,0 +1,13 @@
+.coach-jump:not([hidden]){display:flex;align-items:center;width:100%;border:none;border-radius:17px;padding:8px 14px 8px 6px;background:#ffd564;color:var(--plum);text-align:left;gap:9px;margin:12px 0 15px;box-shadow:0 3px #d38b30}
+.coach-jump img{width:48px;height:48px;object-fit:contain}
+.coach-jump span{display:grid;overflow-wrap:anywhere}
+.coach-jump small,.coach-issue>span{font:900 13px/1.3 Nunito,sans-serif}
+.coach-jump b{font:800 20px/1.2 'Baloo 2',sans-serif}
+.coach-jump i{margin-left:auto;font:900 30px/1 Nunito,sans-serif}
+.coach-issue{display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap;padding:8px 12px;margin:10px 0;background:#d2efe9;color:#124941;border-radius:15px}
+.coach-issue>span{letter-spacing:.025em}
+.coach-issue .coach-build,.coach-issue .verb-button{border:0;border-radius:13px;background:#fff9ec;color:#005e57;font:900 15px/1.3 Nunito,sans-serif;min-height:44px;padding:8px 12px;white-space:normal}
+.coach-ok{color:#00685f;font-size:21px}
+#v-done .coach-jump{background:#ffe6ae}
+.round-result .coach-reason{display:block;margin-top:8px;font-size:15px}
+.cali-gap{display:block;background:#d2efe9;color:#124941;font-size:20px;padding:12px;border-radius:15px;margin-bottom:10px}

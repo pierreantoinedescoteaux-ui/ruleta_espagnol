@@ -130,7 +130,7 @@ function activeKey(all,key) {
 export function weakItems(st, selection=true) {
   const {all}=roster(st);
   return Object.entries(st.items)
-    .filter(([key, it]) => (selection===true || key===selection) && activeKey(all,key) && it.l > 0 && (it.g <= 1 || it.i < 4))
+    .filter(([key, it]) => (selection===true || key===selection || (selection instanceof Set && selection.has(key))) && activeKey(all,key) && it.l > 0 && (it.g <= 1 || it.i < 4))
     .sort((a, b) => (b[1].l - a[1].l) || (a[1].g - b[1].g))
     .map(([k, it]) => { const [inf, tense, f] = k.split('|'); return { key: k, inf, tense, f: +f, ...it }; });
 }

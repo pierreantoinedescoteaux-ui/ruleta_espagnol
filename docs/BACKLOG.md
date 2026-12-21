@@ -4,10 +4,12 @@
 
 ## Current priorities
 
-Carry forward after Hilo, in dependency order. Continue software work independently of phone checks.
+Carry forward after Pista, in dependency order. Continue software work independently of phone checks.
 
 - [x] **Clarity of the next step.** Test [the proposed routes](NEXT-STEP.md) using one new and one returning learner profile. Check how quickly someone can resume their goal, start a chosen verb, and understand how to advance a word into Sprint. Avoid adding another menu of competing tools.
 - [x] **Linked objectives.** [Cali](NEXT-STEP.md) has four goals, optional jumps, an independent bookmark per goal, search and contextual nudges. Completion and independent production have separate indicators.
+- [x] **Focused support.** [Pista](NEXT-STEP.md) gives targeted retries in Cali, an ungraded word-order exercise, and short drills from unresolved vocabulary and conjugation errors.
+- [ ] **Advice calibration.** Check if the most recent qualifying group is helpful after a mixed series. Compare a later unassisted attempt. Review frequent natural alternative orders before allowing independent credit for any additional variants.
 - [ ] **Delayed transfer.** Retry a running invitation the next day with a changed location and time. Check a different natural word order, missing preposition, and accent-only dictation. Show help for the hard chunk without attributing a grammar failure to the whole sentence. Check if the learner wants the partner reply to carry one of their choices to the next scene.
 - [ ] **Clarity on a real phone.** Compare starting from home with entering through a topic or venue. Verify the model, assembly and independent production tabs are findable, the mic and keyboard stay reachable, and a detour preserves the intended return point.
 - [ ] **Variation coverage.** 371 of 627 catalog meanings change their second feedback example. Review the remainder by reusable frame, prioritize personal high-use groups, attach aligned ES/FR alternatives and rerun the full catalog scan. Check number, gender, meaning and French agreement for every new substitution.

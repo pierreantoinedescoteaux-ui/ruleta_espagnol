@@ -1,3 +1,4 @@
+import { showIssue } from './coach-ui.js';
 import { wordHints } from './word-hints.js';
 import { eyeButton, studyEntry } from './known.js';
 import { targetLabel } from './target-kind.js';
@@ -363,19 +364,20 @@ export function renderContexts(root, requested, st, persist) {
       applyTurn(st,task,answer,{assisted});
       persist();
       document.dispatchEvent(new Event('reviewchange'));
-      feedback(ok);
+      if(answer.issue?.kind!=='order')feedback(ok);
       celebrate(result,ok);
       playAnswer(row.es);
       if(task.type==='full' && !ok && text) {
         renderCorrection(result,text,answer.expected);
-        if(!answer.comparison.expectedWord && answer.scope!=='primary')reportChoice(venueReview(row,true),false);
+        if(answer.issue && answer.issue.kind!=='spelling')showIssue(result,answer.issue);
+        if(!answer.comparison.expectedWord && answer.scope!=='primary' && answer.issue?.kind!=='order')reportChoice(venueReview(row,true),false);
       } else {
         if(!ok && answer.comparison.status==='close')reportChoice(venueReview(row,full),false);
         add(result,'b',ok?'¡Muy bien! · Très bien !':answer.comparison.kind==='accent'?'Attention à l’accent':'Le modèle');
         add(result,'p',row.es,'answer-model').lang='es';
         if(!ok && text) add(result,'p','Ta réponse · '+text);
       }
-      if(!ok && support!=='known'){
+      if(!ok && support!=='known' && (task.type==='gap' || (answer.scope==='primary' && !answer.issue))){
         const hint=verbPage(row.inf,time).rule;
         add(result,'p',hint,'ctx-note');
       }

@@ -1,6 +1,7 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.36.0';
+const VERSION = 'ruleta-v1.37.0';
 const FILES = [
+  'js/coach.js','js/coach-ui.js','js/blocks.js','css/coach.css',
   'js/path.js','js/path-ui.js','css/path.css',
   'js/rule-words.js','js/rules.js','js/rule-engine.js','js/rule-links.js','js/rule-data.js','css/rules.css',
   'js/intent.js','js/intent-data.js','js/word-cue.js','js/example-rotation.js','js/rounds.js','js/next-step.js','js/placement.js','js/placement-plan.js','css/placement.css','css/pace.css',

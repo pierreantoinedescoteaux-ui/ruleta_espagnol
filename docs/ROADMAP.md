@@ -1,12 +1,13 @@
 # Ruleta roadmap
 
-**Current test build • Hilo 1.36.0 • `feature/hilo`**
+**Current test build • Pista 1.37.0 • `feature/pista`**
 [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
+| Ready to test | **Pista** gives [focused help](NEXT-STEP.md) during a sentence and one optional [review](MEMORY.md) after repeated misses. | Compare changing a verb, place and word order. Check that assisted practice stays distinct from independent recall. |
 | Ready to test | **Mémoire** starts adaptive practice. At the score, take the next step or continue. | Check difficult words with choices, then recall those meanings from memory. Try Sprint from the score after recall. |
 | Ready to test | **Réglages → Questions par série**. Reopen Sprint after 15 answers. | With 30 recalled pairs, the next 15 should differ. A small pool offers untimed expansion. [Limits and modes](MEMORY.md). |
 | Ready to test | **Roulette** accepts natural subject variants and offers Corriger. Examples rotate in vocabulary and sentence practice. | Try *Vive en Medellín* for *Él vive en Medellín*. Test speech on Android. Check that a change of tense still matters. |

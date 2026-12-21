@@ -1781,6 +1781,112 @@ def path_bridge(page,url):
     assert 'Course à pied' in page.inner_text('#next-step')
 
 
+def pista(page,url):
+    page.set_viewport_size({'width':360,'height':780})
+    page.goto(url)
+    page.wait_for_selector('.cali-start')
+    page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const st=load();
+      Object.assign(st.settings,{autoMic:false,autoplay:false,advanceSeconds:0,sound:false,mode:'type',spins:5});
+      save(st);
+    }""")
+    page.reload()
+    page.locator('.cali-list button').nth(1).click()
+    for text,hint in [('Quiero correr por el parque el sábado','querer'),('Quieres correr por el barrio el sábado','dans le parc'),('El sábado quieres correr por el parque','ordre du modèle')]:
+        page.locator('.cali-steps').get_by_text('De mémoire').click()
+        page.fill('.cali input',text)
+        page.press('.cali input','Enter')
+        assert hint in page.inner_text('.cali .coach-issue')
+        if hint=='querer':
+            page.click('.coach-issue .verb-button')
+            page.click('.verb-close')
+            page.locator('.cali').get_by_text('Compléter la phrase').click()
+            assert '___ correr' in page.inner_text('.cali-gap')
+            page.fill('.cali input','Quiero')
+            page.press('.cali input','Enter')
+            page.wait_for_selector('.coach-issue .verb-button')
+        assert page.eval_on_selector('.cali','el=>el.scrollWidth<=el.clientWidth')
+        page.locator('.cali-steps').get_by_text('Modèle').click()
+    page.locator('.cali-steps').get_by_text('De mémoire').click()
+    page.fill('.cali input','Quieres correr por el barrio el sábado')
+    page.press('.cali input','Enter')
+    page.locator('.cali').get_by_text('Compléter la phrase').click()
+    page.fill('.cali input','por el parque')
+    page.press('.cali input','Enter')
+    assert 'Sans aide' not in page.inner_text('.cali .quiz-panel')
+    page.click('.cali header [aria-label=Fermer]')
+    page.click('[data-free=run]')
+    flow_mode(page,'full')
+    row=flow_phrase(page)
+    bits=row['es'].split()
+    page.fill('.free-say input',' '.join([bits[0]]+bits[:0:-1]))
+    page.press('.free-say input','Enter')
+    page.click('.coach-build')
+    for bit in bits:
+        page.locator('.rebuild .cali-tray button:visible').get_by_text(bit,exact=True).first.click()
+    page.click('.rebuild .quiz-next')
+    assert page.inner_text('.rebuild .coach-ok')==row['es']
+    page.click('.rebuild .quiz-next')
+    page.wait_for_selector('.coach-build')
+    page.evaluate("""async()=>{
+      const {load,save,itemKey,grade}=await import('./js/store.js');
+      const st=load();
+      for(const verb of ['hablar','tomar','tener'])grade(st,itemKey(verb,'pres',0),0);
+      save(st);
+    }""")
+    page.reload()
+    page.click('#tabs [data-v=errors]')
+    assert '2 formes' in page.inner_text('#focus-review')
+    page.click('#focus-review')
+    for score in (0,3):
+        verbs=[]
+        for _ in range(2):
+            # The reel cycles through random labels until it lands.
+            page.wait_for_selector('#r-subj.land')
+            verbs.append(page.inner_text('#r-verb b'))
+            page.click('#btn-giveup')
+            page.click(f'[data-g="{score}"]')
+        assert sorted(verbs)==['hablar','tomar'],verbs
+        page.wait_for_selector('#btn-again')
+        if not score:
+            page.click('#focus-done')
+    assert page.is_hidden('#focus-done')
+    page.goto(url+'#erreurs')
+    page.wait_for_selector('#v-errors')
+    assert page.is_hidden('#focus-review')
+    page.click('#review-groups section:visible summary')
+    page.wait_for_selector('#review-groups li:has-text("tener")')
+
+
+def advice_round(page,url):
+    page.goto(url)
+    page.wait_for_selector('.cali-start')
+    page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const st=load();
+      Object.assign(st.settings,{autoMic:false,autoplay:false,advanceSeconds:0,sound:false,spins:5});
+      save(st);
+    }""")
+    page.reload()
+    page.click('[data-free=run]')
+    flow_mode(page,'words')
+    for _ in range(5):
+        wrong=page.evaluate("""async()=>{
+          const {packs}=await import('./js/free-data.js');
+          const {wordCue}=await import('./js/word-cue.js');
+          const h=document.querySelector('.free-round h2').textContent;
+          const choices=[...document.querySelectorAll('.free-round .quiz-choices button')];
+          return choices.findIndex(b=>!packs.find(p=>p.id==='run').items.some(c=>wordCue(c).prompt===h && b.textContent===c.es));
+        }""")
+        assert wrong>=0
+        page.locator('.free-round .quiz-choices button').nth(wrong).click()
+        page.click('.free-round .quiz-next')
+    assert 'Vocabulaire' in page.inner_text('.round-summary .quiz-next')
+    page.click('.round-summary .quiz-next')
+    page.wait_for_selector('.recall input')
+
+
 def hilo(page,url):
     page.set_viewport_size({'width':360,'height':780})
     page.goto(url)
@@ -2154,7 +2260,7 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [claves, puentes, cadencia, rumbo, seguir, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [claves, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

@@ -1,3 +1,4 @@
+import { sentenceIssue } from './coach.js';
 import { sentenceTarget } from './free-engine.js';
 import { compareAnswer, supportingError } from './correction.js';
 import { recallText, checkWord, recordWord } from './review.js';
@@ -59,7 +60,13 @@ export function assessTurn({type,row,card},text) {
   const comparison=compareAnswer(type==='recall' ? recallText(text,card) : text,expected);
   const detail=type==='full' && text && !comparison.exact
     ? attribution(row,text,expected,comparison) : {};
-  return {text,expected,comparison,right:comparison.exact,uncertain:false,...detail};
+  const result={text,expected,comparison,right:comparison.exact,uncertain:false,...detail};
+  if(type==='full' && !result.right && text){
+    const issue=sentenceIssue({es:expected,fr:row.fr,forms:row.inf?[row]:[],
+      cards:detail.support?.card?[detail.support.card]:card?[card]:[]},text);
+    if(issue)result.issue=issue;
+  }
+  return result;
 }
 
 // A successful choice, a recalled word and a whole sentence are different
@@ -67,7 +74,7 @@ export function assessTurn({type,row,card},text) {
 export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={}) {
   const {type,card,row}=task;
   const {text,expected,comparison,right,scope,support,supportError}=result;
-  if(self){
+  if(self || result.issue?.kind==='order'){
     task.skipForm=true;
     task.targetOutcome='self';
     return 'self';
@@ -90,7 +97,7 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
   // lookups do not. A miss elsewhere in a sentence cannot penalize the verb.
   if(row?.inf){
     const produced=type==='full' || task.produced || row.options?.length===1;
-    const contrast=result.formContrast || (type==='gap' && row.options?.some(option=>
+    const contrast=result.formContrast || result.issue?.kind==='verb' || (type==='gap' && row.options?.some(option=>
       option!==row.answer && checkWord(text,{es:option})==='exact'));
     wrongForm=!right && (!text || contrast ||
       ((type==='gap' || scope==='primary') && comparison.status!=='close'));

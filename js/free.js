@@ -1,3 +1,6 @@
+import { priority } from './coach.js';
+import { showIssue } from './coach-ui.js';
+import { mistakes } from './mistakes.js';
 import { pathNudge } from './path.js';
 import { rememberTopic } from './next-step.js';
 import { roundLength } from './rounds.js';
@@ -307,7 +310,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
   }
   const seriesSize=()=>mode==='talk' ? flowModes.talk.every : roundLength(st.settings);
   function counter(){
-    if(!counts.has(mode))counts.set(mode,{n:0,right:0,xp:0,recognized:new Set(),repairs:new Set()});
+    if(!counts.has(mode))counts.set(mode,{n:0,right:0,xp:0,focusKeys:new Set(),recognized:new Set(),repairs:new Set()});
     return counts.get(mode);
   }
   function showProgress(){
@@ -327,6 +330,12 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     } else update(task.type,[task.card],task.targetOutcome || outcome,task.retry);
     if(mode==='mix') controls.offerPace(flow.suggestPace());
     const count=counter();
+    if(outcome==='miss' && task.targetOutcome!=='self'){
+      if(task.row?.inf){
+        const {inf,tense,person}=task.row;
+        if(!task.skipForm)count.focusKeys.add(itemKey(inf,tense,person));
+      }else if(task.card)count.focusKeys.add(keyFor(task.card.source || task.card));
+    }
     if(task.type==='words' && solved)count.recognized.add(task.card);
     count.n++;
     if(solved) {
@@ -368,8 +377,11 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     const toRecall=[...gate.recognized].filter(c=>!sprintReady(st,c));
     const musical=pack.reviewOnly && !toRecall.length &&
       (mode==='mix' || mode==='recall') && sprintAvailability(pack.items,st).timed;
-    const guided=!toRecall.length && pathNudge(st,pack,gate,mode);
-    const action=toRecall.length ? 'De mémoire · '+toRecall.length : musical ? '♫ Sprint' :
+    const focus=!gate.repairs.size && gate.focusKeys.size>=2 &&
+      priority(st,mistakes(st),gate.focusKeys);
+    const guided=!focus && !toRecall.length && pathNudge(st,pack,gate,mode);
+    if(focus)add(card,'small',focus.reason,'coach-reason');
+    const action=focus?'Revoir · '+focus.title:toRecall.length ? 'De mémoire · '+toRecall.length : musical ? '♫ Sprint' :
       guided ? 'Parler · '+guided.title : '';
     const next=button(inside,action || 'Continuer',()=>summary.close(action?'step':'more'),'quiz-next');
     repairButton(inside,st,save,gate.repairs);
@@ -381,9 +393,13 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       if(!dialog.open)return;
       if(summary.returnValue==='more')ask();
       else if(summary.returnValue==='step'){
-        if(toRecall.length){
+        if(focus?.kind==='forms'){
+          dialog.close();
+          document.dispatchEvent(new CustomEvent('focusforms',{detail:focus.items.map(it=>it.key)}));
+        }else if(focus || toRecall.length){
           // The same practice state resumes when the short focused check ends.
-          const view=openRecall(st,save,toRecall,false,(type,card,outcome)=>update(type,[card],outcome),toRecall.length);
+          const items=focus?focus.items:toRecall;
+          const view=openRecall(st,save,items,false,(type,card,outcome)=>update(type,[card],outcome),items.length);
           view.addEventListener('close',()=>{if(dialog.open)ask()},{once:true});
         }else if(guided){
           dialog.addEventListener('close',async()=>{
@@ -583,6 +599,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         line.textContent=model;
         line.classList.add(right?'correct':'corrected');
       }
+      if(result.issue && result.issue.kind!=='spelling' && !result.supportError)showIssue(panel,result.issue);
       const feedback=add(panel,'div','','quiz-panel');
       feedback.setAttribute('role','status');
       if(!production && !right) {
@@ -612,12 +629,12 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         const outcome=applyTurn(st,task,result,{assisted,self,repairs:counter().repairs});
         // When the answer can't be aligned, only an explicit learner choice
         // can flag the focus card. Never infer a wrong verb from a rephrase.
-        if(compare && !self && !result.comparison.expectedWord)recordWord(st,card,'miss');
+        if(compare && !self && result.issue?.kind!=='order' && !result.comparison.expectedWord)recordWord(st,card,'miss');
         const gate=record(outcome,right);
         if(right){
           if(!unlocked)sfx.ok();
           window.dispatchEvent(new CustomEvent('answer-feedback',{detail:{right:true}}));
-        } else if(!self)sfx.miss();
+        } else if(!self && result.issue?.kind!=='order')sfx.miss();
         if(mode==='words'){
           const prior=recentWords.indexOf(card);
           if(prior!==-1)recentWords.splice(prior,1);
@@ -634,7 +651,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         const decision=add(panel,'div','','flow-decide');
         button(decision,'Même sens',()=>decide(true),'quiz-next');
         button(decision,'Faute de frappe',()=>decide(true),'quiz-back');
-        button(decision,result.comparison.expectedWord?'À revoir':'Revoir · '+card.es,()=>decide(false),'quiz-back');
+        button(decision,result.issue?.kind==='order'?'Continuer':result.comparison.expectedWord?'À revoir':'Revoir · '+card.es,()=>decide(false),'quiz-back');
       } else {
         const gate=commit();
         if(!gate)announce();

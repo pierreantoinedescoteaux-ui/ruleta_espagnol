@@ -1,3 +1,5 @@
+import { priority } from './coach.js';
+import { suggest } from './coach-ui.js';
 import { showPath, openPath } from './path-ui.js';
 import { topicPlan, rulePlan } from './next-step.js';
 import { topicArt } from './topic-art.js';
@@ -379,7 +381,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     finished = false;
     const session = drill ? practiceDeck(drill.tense, drill.irregular, drill.target, drill.ending, st) : course ? courseSession(course.i, course.j) : trip ? tripSession(chapters[trip.i], trip.j) : store.makeSession(st, { review, infinitives });
     const len = course || trip || drill ? session.len : review ? Math.min(st.settings.spins, reviewing.length) : st.settings.spins;
-    game = { review, fromSearch:sceneView==='search', session, len, trip, course, drill, infinitives, mode: voiceUnavailable?'type':st.settings.mode, n: 0, combo: 0, best: 0, xp: 0, res: [] };
+    game = { focusKeys:new Set(), review, fromSearch:sceneView==='search', session, len, trip, course, drill, infinitives, mode: voiceUnavailable?'type':st.settings.mode, n: 0, combo: 0, best: 0, xp: 0, res: [] };
     document.body.dataset.stop = trip?.i ?? currentStop();
     $('mission').hidden = !trip && !course && !drill;
     if (drill) {
@@ -628,6 +630,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       st.settings.lastGoal={kind:'drill',tense,irregular,ending};
     }else if(!game.review && !game.trip && !game.infinitives)st.settings.lastGoal={kind:'roulette'};
     store.grade(st, cur.key, g);
+    if(g===0)game.focusKeys.add(cur.key);
+    else game.focusKeys.delete(cur.key);
     game.session.requeue(cur.key, g);
     if (g === 0) game.combo = 0;
     else if (g >= 2) game.combo++;
@@ -699,6 +703,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
 
   function finish() {
     renderDots();
+    const plan=game.focusKeys.size>=2 && priority(st,{forms:store.weakItems(st,game.focusKeys)},game.focusKeys);
+    suggest($('focus-done'),plan,startFocus);
     const good = game.res.filter((g) => g >= 2).length;
     $('outcome').hidden = !game.trip && !game.course;
     $('btn-home').textContent = game.course ? 'Carte' : 'Accueil';
@@ -760,7 +766,14 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
 
   // ---------- errors ----------
   $('review-empty').querySelector('button').onclick=memory.openWords;
+  document.addEventListener('focusforms',e=>startGame(new Set(e.detail)));
+  function startFocus(plan){
+    if(plan.kind==='words')return openRecall(st,persist,plan.items);
+    if(plan.kind==='repairs')return openRepairs(st,persist,plan.items);
+    startGame(new Set(plan.items.map(it=>it.key)));
+  }
   function renderErrors({forms,words,repairs,total}=mistakes(st)) {
+    suggest($('focus-review'),priority(st,{forms,words,repairs}),startFocus);
     const host=$('review-groups');
     $('review-empty').hidden=!!total;
     function group(id,label,subtitle,art,items,launch,describe) {

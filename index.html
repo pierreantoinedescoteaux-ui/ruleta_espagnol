@@ -47,6 +47,7 @@
 <link rel="stylesheet" href="css/pace.css">
 <link rel="stylesheet" href="css/placement.css">
 <link rel="stylesheet" href="css/path.css">
+<link rel="stylesheet" href="css/coach.css">
 </head>
 <body>
 
@@ -249,6 +250,7 @@
     </div>
     <p id="outcome" hidden></p>
     <p id="done-goal" class="due"></p>
+    <button type="button" id="focus-done" class="coach-jump" hidden></button>
     <button id="btn-again" class="big go">Rejouer</button>
     <button id="btn-home" class="big alt">Accueil</button>
   </div>
@@ -258,6 +260,7 @@
 <section id="v-errors" class="view" hidden>
   <div class="wrap">
     <div class="view-heading"><h2>Mes erreurs</h2></div>
+    <button type="button" id="focus-review" class="coach-jump" hidden></button>
     <div id="review-groups"></div>
     <div id="review-empty" hidden>
       <img src="assets/topics/agreement.webp" width="112" height="112" alt="">
@@ -330,7 +333,7 @@
       <label class="chip file">Importer<input id="imp" type="file" accept=".json,application/json"></label>
     </div>
     <p id="save-msg" role="status" class="sub"></p>
-    <p class="release">Ruleta · Hilo · 1.36.0</p>
+    <p class="release">Ruleta · Pista · 1.37.0</p>
   </div>
 </section>
 

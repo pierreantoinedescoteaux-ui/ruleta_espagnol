@@ -4,22 +4,22 @@ import { uniqueCards } from './catalog.js';
 import { checkWord, recordWord } from './review.js';
 
 export const stops=[
-  {id:'meet',title:'Se présenter',short:'Rencontre',topic:'theme-30',
+  {id:'meet',forms:[['llamar',0],['ser',0]],title:'Se présenter',short:'Rencontre',topic:'theme-30',
     prompt:['¡Hola! ¿Cómo te llamas? ¿De dónde eres?', 'Salut ! Comment tu t’appelles ? Tu viens d’où ?'],
     left:['Dani','Ana','Luis'],right:[['Montreal','Montréal'],['Cali','Cali'],['Medellín','Medellín']],
     build:(name,[city,fr])=>[['Me llamo',name,'y soy de',city],
       'Je m’appelle '+name+' et je viens de '+fr+'.',['me llamo']]},
-  {id:'invite',title:'Inviter à courir',short:'Courir',topic:'run',
+  {id:'invite',forms:[['querer',1]],title:'Inviter à courir',short:'Courir',topic:'run',
     prompt:['¿Qué plan propones?', 'Tu proposes quoi ?'],
     left:['por el parque','por el barrio','por la orilla del río'],right:['el viernes','el sábado','después del trabajo'],
     build:(place,day,fr)=>[['¿Quieres','correr',place,day+'?'],
       'Tu veux courir '+fr(place)+' '+fr(day)+' ?',['correr',place,day]]},
-  {id:'time',title:'Fixer le rendez-vous',short:'Heure',topic:'theme-26',
+  {id:'time',forms:[['ver',3]],title:'Fixer le rendez-vous',short:'Heure',topic:'theme-26',
     prompt:['¡De una! ¿A qué hora y dónde nos vemos?', 'Ça marche ! À quelle heure et où on se retrouve ?'],
     left:['a la una','a las ocho y cuarto','a las cuatro y media'],right:['frente al estadio','cerca del puente','al lado de la fuente'],
     build:(time,place,fr)=>[['Nos vemos',time,place],
       'On se retrouve '+fr(time)+' '+fr(place)+'.',[time,place]]},
-  {id:'cafe',title:'Au café',short:'Café',topic:'coffee',
+  {id:'cafe',forms:[['pedir',0]],title:'Au café',short:'Café',topic:'coffee',
     prompt:['¿Qué me recomiendas aquí?', 'Tu me conseilles quoi ici ?'],
     left:['un café con leche','un chocolate caliente','un jugo de maracuyá'],right:['una galleta','un pan de queso','un cruasán'],
     build:(drink,food,fr)=>[['¿Te pido',drink,'y',food+'?'],
@@ -46,7 +46,8 @@ export function pathTask(pos,turn,cycle=0){
   const right=stop.right[(cycle+(turn?1:0))%stop.right.length];
   const [bits,fr,keys]=stop.build(left,right,key=>cards.get(key).fr);
   const es=bits.join(' ')+(bits.at(-1).endsWith('?')?'':'.');
-  return {bits,es,fr,cards:keys.map(k=>cards.get(k)),stop};
+  const forms=stop.forms.map(([inf,person])=>({inf,person,tense:'pres'}));
+  return {bits,es,fr,forms,cards:keys.map(k=>cards.get(k)),stop};
 }
 
 export function pathMatch(task,text,spoken=false){

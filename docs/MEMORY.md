@@ -1,6 +1,10 @@
-# Mémoire et Mes mots · 1.35
+# Mémoire et Mes mots · 1.37
 
 ## Mes erreurs
+
+Pista offers one optional **Conseil** above the normal groups. It uses the most recently practised eligible group of unresolved words or forms, with at least two distinct items active in the last 14 days. Regular forms share tense and ending, irregular forms share tense and verb, and *ir a* shares the auxiliary. Review up to five. When neither group qualifies, two or more saved sentence repairs with French cues can lead to **Mots en contexte**. Repairs have no recency field. Correct independent recalls and corrected forms drop out of the suggested set even when still due for ordinary review.
+
+The topic checkpoint filters this advice to attempted misses in that series. Existing sentence repair links take precedence. In verb rounds, the score can reopen just the missed keys in one family. A one-off Cali hint stays local to the prompt. No new transcripts, persistent diagnoses or storage fields.
 
 In Foco, submit a complete sentence for a contextual word or a rule gap. With one identifiable missing or replaced word outside the gap, leave the target’s score unchanged and offer the supporting word in its bilingual sentence. A partial sentence earns no XP. A wrong answer in the gap keeps the usual target grading. Multiple edits, extra words and unrecognized speech are outside this narrow inference. The feedback describes the difference from the exercise model, without judging the validity of a new sentence in conversation.
 

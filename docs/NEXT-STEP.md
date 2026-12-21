@@ -1,5 +1,21 @@
 # A sentence in three turns
 
+## Pista · optional support
+
+Parcours → Courir → De mémoire asks for a new invitation. The learner already sees a translation. Show one additional cue only when the submitted sentence supports it.
+
+| Submitted for the Saturday invitation | What happens |
+|---|---|
+| Quiero correr por el parque el sábado | Open *querer* at present, *tú*. Complete the verb in the sentence. |
+| Quieres correr por el barrio el sábado | Retrieve *por el parque* with the rest of the sentence visible. |
+| El sábado quieres correr por el parque | Practise the model with blocks. Another order can be natural. |
+| Quieres correr por el parque el sabado | Check the accent. |
+| Several unrelated changes | Compare with the model. No guessed weak point. |
+
+An assisted retry accepts the missing chunk or the whole line and can move the learner forward. Independent completion still requires an unassisted combination. Opening the verb table does not interrupt the route. The shared evaluator also helps full-sentence practice in topics and venues. If every token matches in a different order, **Recomposer** offers an ungraded exercise. The comparison is a request to reproduce a model. It cannot judge whether another Spanish sentence is natural.
+
+After a round, suggest a short review only within that round’s scope. Keep the usual Continue action. [Mes erreurs](MEMORY.md) can look across rounds. These defaults are provisional. Test later retrieval of a fresh sentence before expanding to more cities.
+
 ## Hilo · private pilot
 
 The yellow card starts a short conversation in Cali. The counter tracks completed stops, including guided ones. A check means completed, a star means at least one sentence produced without help. Neither implies long-term mastery. **Suite** resumes the first unanswered turn. Each stop has its own bookmark. **Reprendre** keeps the last independent activity. Use search for *parcours guidé*. The Colombia map still teaches grammar.
