@@ -1,6 +1,7 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.16.0';
+const VERSION = 'ruleta-v1.17.0';
 const FILES = [
+  'js/advance.js','css/advance.css','css/impulso.css','js/mistakes.js','js/topics.js',
   'js/levels.js','js/flow-feedback.js','js/flow.js','js/flow-controls.js','js/frames.js','js/exchange.js','js/exchange-ui.js',
   'css/flow.css','css/exchange.css',
   'js/target-kind.js','js/playback.js','js/repairs.js','js/correction.js','js/gloss.js','js/quick-settings.js',

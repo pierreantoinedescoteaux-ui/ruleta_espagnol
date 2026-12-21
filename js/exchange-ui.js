@@ -1,3 +1,4 @@
+import { compareAnswer } from './correction.js';
 import { hasVoice, speak, sfx } from './audio.js';
 import { playAnswer } from './playback.js';
 import { choiceIndex, pauseVoice, voiceInput } from './voice-input.js';
@@ -29,11 +30,32 @@ export function matchIntent(turn,text,candidates=[]) {
   return conflicts ? -1 : index;
 }
 
-export function mountExchange(panel,scene,st,done) {
+// A spelling suggestion can explain a typo. It never resolves a decision.
+// Keep genuinely different requests distinct, even with a simultaneous typo.
+export function exchangeHint(turn,text) {
+  const clean=text.toLowerCase().normalize().replace(/[^\p{L}]+/gu,' ').trim();
+  const spelling=/\bnecessito\b/.test(clean) ? '« Necesito » s’écrit avec un seul s. ' : '';
+  const target=turn.options[turn.target];
+  if (target?.es.includes('tus consejos') && /\btu opini[oó]n\b/.test(clean)) {
+    return {kind:'meaning',message:spelling+'« Tu opinión » signifie « ton avis ». Pour demander des conseils, dis « tus consejos ».'};
+  }
+  const possible=[];
+  turn.options.forEach((option,i)=>{
+    if (turn.target!=null && i!==turn.target) return;
+    const near=[option.es,...(option.alternatives || [])].find(model=>
+      ['typo','accent'].includes(compareAnswer(text,model).kind));
+    if (near) possible.push({kind:'typo',index:i,model:near});
+  });
+  if (possible.length===1) return {...possible[0],message:spelling || 'Vérifie l’orthographe ou l’accent.'};
+  return {kind:'unknown',message:spelling+'Je ne reconnais pas cette formulation.'};
+}
+
+export function mountExchange(panel,scene,st,done,onMiss) {
   const dialog=panel.closest('dialog');
   const root=add(panel,'div','exchange');
   const history=[];
   const hits=new Set();
+  const misses=new Set();
   let stopped=false, stopMic, restoreMic, number=0;
   let missed=false, assisted=false, self=false;
 
@@ -60,6 +82,7 @@ export function mountExchange(panel,scene,st,done) {
     const node=add(parent,'div','exchange-line '+who);
     const words=add(node,'div','exchange-words');
     if (node.classList.contains('exchange-model')) add(words,'b','','Modèle · autoévaluation');
+    if (node.classList.contains('exchange-correction')) add(words,'b','','Modèle · à revoir');
     if (node.classList.contains('exchange-equivalent')) add(words,'b','','Autre façon de le dire');
     add(words,'span','',line.es).lang='es';
     add(words,'small','',line.fr);
@@ -93,7 +116,7 @@ export function mountExchange(panel,scene,st,done) {
     const next=button(root,'exchange-next quiz-next','Continuer',()=>{
       if (stopped) return;
       dispose();
-      done(outcome,[...hits]);
+      done(outcome,[...hits].filter(es=>!misses.has(es)),[...misses]);
     });
     next.focus({preventScroll:true});
   }
@@ -148,10 +171,12 @@ export function mountExchange(panel,scene,st,done) {
     const notice=add(form,'div','exchange-notice');
     notice.setAttribute('role','status');
     const mic=add(form,'div','exchange-mic');
-    const toggle=button(form,'exchange-choices-toggle','Choix',()=>{
+    const tools=add(form,'div','exchange-tools');
+    const toggle=button(tools,'exchange-choices-toggle','Choix',()=>{
       pauseVoice();
       openChoices(list.hidden);
     });
+    button(tools,'exchange-unknown','Je ne sais pas',()=>reveal('miss'));
     const list=add(form,'div','exchange-options');
     list.hidden=true;
     toggle.setAttribute('aria-expanded','false');
@@ -170,24 +195,32 @@ export function mountExchange(panel,scene,st,done) {
     }
     const allowed=i=>turn.target==null || turn.target===i;
     let settled=false;
-    function choose(index,validated=false,text='') {
+    function recordMiss() {
+      missed=true;
+      for (const es of turn.targets || []) {
+        if(!misses.has(es))onMiss?.(es);
+        misses.add(es);
+      }
+    }
+    function choose(index,validated=false,text='',corrected=false) {
       if (settled || stopped || !form.isConnected) return;
       pauseVoice();
       if (!allowed(index)) {
-        missed=true;
+        recordMiss();
         sfx.miss();
-        notice.textContent='Autre intention · réessaie';
+        compare('Cette réponse exprime une autre intention.');
         return;
       }
       const result=scene.choose(index);
       if (!result) return;
       settled=true;
       if (!validated) for(const es of result.hits || [])hits.add(es);
-      if (validated) self=true;
+      if (corrected) recordMiss();
+      else if (validated) self=true;
       else sfx.ok();
       const option=turn.options[index];
       const equivalent=text && choiceIndex(text,[option.es])<0;
-      const label=validated ? ' exchange-model' : equivalent ? ' exchange-equivalent' : '';
+      const label=corrected ? ' exchange-correction' : validated ? ' exchange-model' : equivalent ? ' exchange-equivalent' : '';
       const lines=[[option,'exchange-mine'+label]];
       if (result.reply) lines.push([result.reply,'exchange-reply']);
       show(lines);
@@ -199,23 +232,51 @@ export function mountExchange(panel,scene,st,done) {
       });
     });
 
-    function compare() {
+    function reveal(reason) {
+      pauseVoice();
+      openChoices(false);
+      assisted=true;
       notice.replaceChildren();
-      add(notice,'span','','Formulation non reconnue.');
+      const i=turn.target ?? 0;
+      const model=turn.options[i];
+      if (reason==='miss') recordMiss();
+      add(notice,'b','',turn.target==null?'Une réponse possible':'Modèle');
+      const example=add(notice,'div','exchange-reference');
+      add(example,'span','',model.es).lang='es';
+      add(example,'small','',model.fr);
+      if (hasVoice()) button(example,'exchange-listen','Écouter',()=>play(model.es));
+      const next=button(notice,'exchange-continue','Continuer avec ce modèle',()=>choose(i,true,'',reason==='miss'));
+      button(notice,'exchange-edit','Réessayer',()=>{notice.replaceChildren();field.focus()});
+      next.focus();
+    }
+    function compare(message) {
+      notice.replaceChildren();
+      const hint=exchangeHint(turn,field.value);
+      add(notice,'span','',message || hint.message);
+      if (!message && hint.kind==='typo') {
+        assisted=true;
+        add(notice,'b','exchange-reference',hint.model).lang='es';
+        button(notice,'exchange-typo','Faute de frappe',()=>choose(hint.index,true));
+      }
       const compare=button(notice,'exchange-self','Comparer',()=>{
         pauseVoice();
         assisted=true;
         notice.replaceChildren();
-        add(notice,'b','','Mon intention');
-        add(notice,'small','','Choisis un modèle équivalent pour valider toi-même, ou modifie ta réponse.');
+        add(notice,'b','','Même sens ?');
+        add(notice,'small','','Valide ta formulation avec le modèle correspondant ou modifie ta réponse.');
         const intents=add(notice,'div','exchange-intents');
         turn.options.forEach((option,index)=>{
           if (allowed(index)) optionButton(intents,option,()=>choose(index,true));
         });
+        if (hint.kind!=='meaning' && hint.kind!=='typo' && turn.target!=null) {
+          button(notice,'exchange-typo','Faute de frappe',()=>choose(turn.target,true));
+        }
+        button(notice,'exchange-wrong','Je me suis trompé',()=>reveal('miss'));
         openChoices(false);
         intents.querySelector('button')?.focus();
       });
       compare.setAttribute('aria-label','Comparer et valider moi-même');
+      button(notice,'exchange-wrong','Je me suis trompé',()=>reveal('miss'));
     }
     field.oninput=()=>notice.replaceChildren();
     form.onsubmit=event=>{
@@ -232,7 +293,7 @@ export function mountExchange(panel,scene,st,done) {
         const index=matchIntent(turn,text,candidates);
         if (index<0 || !allowed(index)) {
           field.value=text;
-          notice.replaceChildren();
+          compare();
           return false;
         }
         choose(index,false,text);

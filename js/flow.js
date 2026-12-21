@@ -1,5 +1,6 @@
 // One scheduler per open topic. Only record() writes to learner state.
 // Recognition / recall and conjugation grades still belong to review and store.
+import { paces, defaultPace } from './levels.js';
 import { packs } from './free-data.js';
 import { talkWords } from './exchange.js';
 import { examples, variations } from './free-engine.js';
@@ -67,24 +68,53 @@ function complexity(row) {
     (row.inf && row.tense!=='pres' ? 3 : 0);
 }
 
-export function createFlow(id, st, options={}) {
+// Vocabulary-only topics keep their original cards and review keys. Never put
+// them in the authored frame cache, even when two views share an identifier.
+export function createFlow(id, st, options={}, customPack=null) {
   const {random=Math.random}=options;
-  const {items,rows} = bank(id);
+  const {items,rows=[]} = customPack || bank(id);
+  if (!items?.length) throw new RangeError('Ce thème ne contient aucun mot.');
   const peers = choicePool(items);
+  const label=text=>text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  const distractors=new Map();
+  function alternatives(card) {
+    if (distractors.has(card)) return distractors.get(card);
+    const answers=new Set([label(card.es)]);
+    const cue=label(card.fr);
+    const choices=[];
+    function collect(pool) {
+      for (const item of pool) {
+        const es=label(item.es);
+        if (es && !answers.has(es) && cue!==label(item.fr)) {
+          choices.push(item);
+          answers.add(es);
+        }
+      }
+    }
+    collect(peers(card));
+    if (choices.length<3) collect(items);
+    distractors.set(card,choices);
+    return choices;
+  }
   const recent = [], frames = [], prompts = new Map();
   const issued = new WeakMap();
   const uses = new Map(), rotations = new Map();
-  let level, scope, priority, supported, speaking, batch;
-  let pool, byWord, fallback, chain, retries, previous, filters;
-  let turn=0, chains=0, grammarHelp=0, lastRetry=0;
+  let level, scope, priority, supported, speaking, pace;
+  let offered=false;
+  const attempts=[];
+  let pool, byWord, fallback, chain, retries, filters;
+  let turn=0, grammarHelp=0, lastRetry=0;
 
-  function configure({inf='',tense='',cards,level:stage=1,priority:rank}={}) {
+  function configure({inf='',tense='',cards,level:stage=1,priority:rank,pace:size}={}) {
+    // Pace changes apply to the next group. Never throw away a live answer,
+    // an earned review or an unfinished group on the settings detour.
+    pace=paces.includes(size) ? size : defaultPace;
     const scoped=Array.isArray(cards) && [1,2,3].includes(stage)
       ? [...new Set(cards)].filter(c=>items.includes(c)) : [];
     const nextScope=scoped.length ? scoped : items;
     const nextLevel=scoped.length ? stage : 0;
     priority=card=>level && scope.includes(card) && rank ? rank(card) : 0;
-    const f=activeFilters(id,{flowInf:inf,flowTense:tense});
+    const f=customPack ? {inf:'',tense:''} : activeFilters(id,{flowInf:inf,flowTense:tense});
     fallback = inf!==f.inf || tense!==f.tense ? 'Filtre indisponible pour ce sujet.' : '';
     // The gear can supply a fresh array and callback for the same scope.
     // Keep the unfinished chain in that case, but refresh live priorities.
@@ -94,7 +124,13 @@ export function createFlow(id, st, options={}) {
     scope=nextScope;
     filters=f;
     rotations.clear();
-    batch=[];
+    attempts.length=0;
+    chain=[];
+    retries=[];
+    if (customPack) {
+      pool=scope;
+      return;
+    }
     supported=new Set(talkWords(id,{level}));
     speaking=prefer(items.filter(c=>supported.has(c.es)),c=>scope.includes(c));
     byWord=new Map();
@@ -107,8 +143,6 @@ export function createFlow(id, st, options={}) {
     // fall outside this stage. Other modes remain inside the chosen scope.
     pool=scope.filter(c=>byWord.has(c.es));
     if (!pool.length) pool=items.filter(c=>byWord.has(c.es));
-    chain=[];
-    retries=[];
   }
   configure(options);
 
@@ -130,26 +164,22 @@ export function createFlow(id, st, options={}) {
     return (ranked.find(x=>(draw-=x.weight)<0) || ranked.at(-1)).card;
   }
 
-  // A rotation gives every eligible target a turn even with a constant
-  // random source, repeated misses or a large difference in priority. Repairs
-  // run separately. Mix introduces at most four new targets per group.
+  // First-try rotations stay independent of scheduled repairs. Even after a
+  // long run of mistakes, every eligible target can still come up.
+  function rotation(cards,mode) {
+    let remaining=rotations.get(mode);
+    if (!remaining?.size) rotations.set(mode,remaining=new Set(cards));
+    return remaining;
+  }
   function draw(cards,mode,narrow) {
-    let remaining;
-    if (level) {
-      remaining=rotations.get(mode);
-      if (!remaining?.size) rotations.set(mode,remaining=new Set(cards));
-      cards=mode==='mix' && batch.length ? batch : [...remaining];
-      const ranks=new Map(cards.map(c=>[c,priority(c)]));
-      if (mode==='mix' && !batch.length) {
-        batch=cards.sort((a,b)=>ranks.get(b)-ranks.get(a)).slice(0,4);
-        cards=batch;
-      }
+    const remaining=level && rotation(cards,mode);
+    if (remaining) {
+      const ranks=new Map([...remaining].map(c=>[c,priority(c)]));
       const best=Math.max(...ranks.values());
-      cards=prefer(cards,c=>ranks.get(c)===best);
+      cards=[...remaining].filter(c=>ranks.get(c)===best);
     }
-    const target=choose(narrow ? narrow(cards) : cards,mode==='mix' ? 'recall' : mode);
-    remaining?.delete(target);
-    if (level && mode==='mix') batch=batch.filter(c=>c!==target);
+    const target=choose(narrow ? narrow(cards) : cards,mode);
+    if (remaining) remaining.delete(target);
     return target;
   }
 
@@ -157,7 +187,7 @@ export function createFlow(id, st, options={}) {
     const options=byWord.get(card.es);
     const history=(prompts.get(card) || []).filter(es=>options.some(row=>row.es===es));
     let candidates=prefer(options,r=>!history.includes(r.es));
-    if (level && (level===1 || grammarHelp>=2)) {
+    if (level===1 || grammarHelp>=2 || !recalled(card)) {
       const easiest=Math.min(...candidates.map(complexity));
       candidates=prefer(candidates,r=>complexity(r)<=easiest+1);
     } else if (level===3 && recalled(card)) {
@@ -183,31 +213,56 @@ export function createFlow(id, st, options={}) {
   }
 
   // Keep grammar represented even when a pack has many more lexical senses.
-  // Exchange anchors are mostly lexical, so vary the other Mix chains more.
-  function focusPool(cards, mixed=false) {
-    const grammar=random()<(grammarHelp>=2 ? 0.18 : mixed ? 0.55 : 0.4);
+  function focusPool(cards) {
+    const grammar=random()<(grammarHelp>=2 ? 0.18 : 0.4);
     return prefer(cards,c=>byWord.get(c.es).some(row=>!!row.inf===grammar));
   }
 
+  // Introduce a small group together. Revisit the same meanings after an
+  // interval, first from memory, then in short prompts and fuller sentences.
   function mix() {
     if (chain.length) return chain.shift();
-    const talk = ++chains%2===0;
-    const card=draw(pool,'mix',cards=>{
-      const available=chains===1 ? prefer(cards,c=>byWord.get(c.es).length>1) : cards;
-      return talk ? prefer(available,c=>supported.has(c.es)) : focusPool(available,true);
-    });
-    const evidence=evidenceFor(st,card);
-    const known=recalled(card);
-    if (!known && !evidence.known && !evidence.recognized) chain.push({type:'words',card});
-    if (!known || struggle(st.flowSkills?.[wordKey('recall',card)])) chain.push({type:'recall',card});
-    // With a single reviewed model avoid giving away the same full sentence
-    // immediately after its gap. Revisit it on another pass instead.
-    if (byWord.get(card.es).length>1) {
-      chain.push({type:'gap',card},{type:'full',card});
-    } else {
-      chain.push({type:known || st.flowSkills?.[wordKey('gap',card)]?.right ? 'full':'gap',card});
+    const remaining=rotation(pool,'mix');
+    const cards=[...remaining];
+    if (level) {
+      const ranks=new Map(cards.map(c=>[c,priority(c)]));
+      cards.sort((a,b)=>ranks.get(b)-ranks.get(a));
     }
-    if (talk) chain.push({type:'talk',card:supported.has(card.es) ? card : choose(speaking,'talk')});
+    const group=(level ? cards : shuffle(cards,random)).slice(0,pace);
+    for (const card of group) remaining.delete(card);
+
+    for (const card of group) {
+      const evidence=evidenceFor(st,card);
+      if (!recalled(card) && (!evidence.known && !evidence.recognized || evidence.missed) &&
+          alternatives(card).length) {
+        chain.push({type:'words',card});
+      }
+    }
+    for (const card of group) {
+      if (customPack || !recalled(card) || struggle(st.flowSkills?.[wordKey('recall',card)])) {
+        chain.push({type:'recall',card});
+      }
+    }
+    // A gentler pace includes more retrieval of familiar material between
+    // new words. A first visit can start without any vocabulary history.
+    if (chain.length) {
+      const review=recent.filter(c=>pool.includes(c) && !group.includes(c) && recalled(c));
+      for (const card of review.slice(0,(paces.at(-1)-pace)/2)) chain.push({type:'recall',card});
+    }
+
+    if (customPack) return chain.shift();
+
+    // A singleton has only one sentence. Showing it twice in succession
+    // would give away the production task, so save it for a later pass.
+    const full=[];
+    for (const card of group) {
+      const multiple=byWord.get(card.es).length>1;
+      const ready=recalled(card) || st.flowSkills?.[wordKey('gap',card)]?.right;
+      if (multiple || !ready) chain.push({type:'gap',card});
+      if (multiple || ready) full.push({type:'full',card});
+    }
+    const focus=group.find(c=>supported.has(c.es)) || choose(speaking,'talk');
+    chain.push(...full,{type:'talk',card:focus});
     return chain.shift();
   }
 
@@ -226,9 +281,9 @@ export function createFlow(id, st, options={}) {
   }
 
   function next(mode='mix', explicit) {
-    if (mode!=='mix' && !types.includes(mode)) throw new RangeError('Mode inconnu');
-    if (mode!==previous) chain=[];
-    previous=mode;
+    if (mode!=='mix' && !(customPack ? ['words','recall'] : types).includes(mode)) {
+      throw new RangeError('Mode inconnu');
+    }
     turn++;
     const target = mode==='recall' && explicit && scope.find(c=>keyFor(c)===keyFor(explicit));
     const {type,card,due}=target ? {type:'recall',card:target} : plan(mode);
@@ -238,8 +293,9 @@ export function createFlow(id, st, options={}) {
     uses.set(card,(uses.get(card)||0)+1);
     const task=type==='talk' ? {type,focus:card.es} : {type,card};
     task.retry=due!==undefined;
-    if (type==='words') {
-      const choices=peers(card).filter(c=>c!==card && c.fr!==card.fr);
+    if (type==='words' && !alternatives(card).length) task.type='recall';
+    if (task.type==='words') {
+      const choices=alternatives(card);
       const familiar=level ? choices.filter(c=>scope.includes(c)) : choices;
       const others=shuffle(familiar.length>=3 ? familiar : choices,random);
       task.options=shuffle([card,...others.slice(0,3)],random).map(c=>c.es);
@@ -257,6 +313,10 @@ export function createFlow(id, st, options={}) {
     const target=task?.targetOutcome || outcome;
     if (!outcomes.includes(outcome) || !outcomes.includes(target) || !issued.delete(task)) return false;
     const {type,card,row}=task;
+    if (issuance.mode==='mix' && card && (target==='miss' || target==='right')) {
+      attempts.push(target);
+      if (attempts.length>5) attempts.shift();
+    }
     const skills=st.flowSkills??={};
     function increment(key,result) {
       const counts=skills[key]??={right:0,miss:0,help:0,self:0};
@@ -282,5 +342,10 @@ export function createFlow(id, st, options={}) {
     return true;
   }
 
-  return {next,record,configure};
+  function offerSlowdown() {
+    if (offered || pace===paces[0] || attempts.filter(r=>r==='miss').length<3) return false;
+    offered=true;
+    return true;
+  }
+  return {next,record,configure,offerSlowdown};
 }

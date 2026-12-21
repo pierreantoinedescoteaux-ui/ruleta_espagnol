@@ -125,3 +125,171 @@ test('ignore speech hesitation without losing a negative, an accent or the leadi
   assert.deepEqual(hear('¿Tú tomas café?'),['¿Tú tomas café?']);
   assert.deepEqual(hear('','Sí'),[]);
 });
+
+function segment(isFinal,...texts) {
+  return Object.assign(texts.map(transcript=>({transcript})),{isFinal});
+}
+
+test('roulette combines final segments across pauses and never submits unfinished speech', t=>{
+  t.mock.timers.enable({apis:['Date','setTimeout','setInterval']});
+  const {mic,parts:[button],results}=mount(t,{SpeechRecognition:Recognition});
+  mic.ready(true);
+  button.onclick();
+  const session=Recognition.last;
+  assert.equal(session.continuous,true);
+  assert.equal(session.interimResults,true);
+  session.onstart();
+  t.mock.timers.tick(5900);
+  session.onspeechstart();
+  const start=segment(true,'No quiero');
+  session.onresult({results:[start]});
+  t.mock.timers.tick(950);
+  session.onresult({resultIndex:1,results:[start,segment(false,'un ca')]});
+  t.mock.timers.tick(10000);
+  session.onresult({resultIndex:1,results:[start,segment(false,'un café')]});
+  t.mock.timers.tick(11000);
+  assert.deepEqual(results,[]);
+  session.onresult({resultIndex:1,results:[start,segment(true,'un café.') ]});
+  t.mock.timers.tick(1300);
+  assert.deepEqual(results,['No quiero un café.']);
+  assert.equal(session.aborted,true);
+  session.onend();
+  t.mock.timers.tick(5000);
+  assert.equal(Recognition.last,session);
+});
+
+test('silence retries only within the opening window and stays bounded on repeated early endings',t=>{
+  t.mock.timers.enable({apis:['Date','setTimeout','setInterval']});
+  const {mic,parts:[button],results}=mount(t,{SpeechRecognition:Recognition});
+  mic.ready(true);
+  button.onclick();
+  const old=Recognition.last;
+  old.onstart();
+  t.mock.timers.tick(4400);
+  old.onerror({error:'no-speech'});
+  old.onend();
+  t.mock.timers.tick(800);
+  assert.notEqual(Recognition.last,old);
+  old.speak('stale');
+  Recognition.last.speak('Me gusta bailar.');
+  assert.deepEqual(results,['Me gusta bailar.']);
+
+  mic.ready(true);
+  button.onclick();
+  const normal=Recognition.last;
+  normal.onstart();
+  t.mock.timers.tick(6500);
+  normal.onend();
+  t.mock.timers.tick(1000);
+  assert.equal(Recognition.last,normal);
+  assert.equal(button['aria-pressed'],'false');
+
+  button.onclick();
+  const start=Date.now();
+  for(const delay of [300,850,1700,2400]){
+    Recognition.last.onend();
+    t.mock.timers.tick(delay);
+    assert.equal(button['aria-pressed'],'true');
+  }
+  assert.ok(Date.now()-start>=5000);
+  Recognition.last.onend();
+  assert.equal(button['aria-pressed'],'false');
+});
+
+test('stop, navigation, speech playback or denial cancel pending restarts and deferred results',t=>{
+  t.mock.timers.enable({apis:['Date','setTimeout','setInterval']});
+  const browser=Object.assign(new EventTarget(),{
+    SpeechRecognition:Recognition,location:{href:'#jouer'},speechSynthesis:{}
+  });
+  const {mic,parts:[button],results}=mount(t,browser);
+  for (const stop of [
+    ()=>button.onclick(),
+    ()=>browser.dispatchEvent(new Event('pagehide')),
+    ()=>{browser.speechSynthesis.pending=true},
+    ()=>browser.dispatchEvent(new Event('mic-denied')),
+  ]) {
+    mic.ready(true);
+    button.onclick();
+    const session=Recognition.last;
+    session.onend();
+    stop();
+    t.mock.timers.tick(1000);
+    assert.equal(button['aria-pressed'],'false');
+    assert.equal(Recognition.last,session);
+    browser.speechSynthesis.pending=false;
+  }
+  button.onclick();
+  Recognition.last.onresult({results:[segment(true,'hola')]});
+  mic.reset();
+  t.mock.timers.tick(1500);
+  assert.deepEqual(results,[]);
+});
+
+test('one early restart keeps the prefix when a browser ignores continuous mode',t=>{
+  t.mock.timers.enable({apis:['Date','setTimeout','setInterval']});
+  const {mic,parts:[button],results}=mount(t,{SpeechRecognition:Recognition});
+  mic.ready(true);
+  button.onclick();
+  const first=Recognition.last;
+  first.onresult({results:[segment(true,'¿Podemos')]});
+  first.onend();
+  t.mock.timers.tick(200);
+  const second=Recognition.last;
+  assert.notEqual(second,first);
+  first.speak('stale');
+  second.onstart();
+  second.onspeechstart();
+  t.mock.timers.tick(1500);
+  assert.deepEqual(results,[]);
+  second.onresult({results:[segment(true,'ir más despacio?')]});
+  second.onend();
+  t.mock.timers.tick(1400);
+  assert.equal(Recognition.last,second);
+  assert.deepEqual(results,['¿Podemos ir más despacio?']);
+});
+
+test('a quiet continuation keeps the original deadline and stop can still cancel it',t=>{
+  t.mock.timers.enable({apis:['Date','setTimeout','setInterval']});
+  const {mic,parts:[button],results}=mount(t,{SpeechRecognition:Recognition});
+  mic.ready(true);
+  button.onclick();
+  Recognition.last.onresult({results:[segment(true,'Hablo español.')]});
+  Recognition.last.onend();
+  t.mock.timers.tick(200);
+  Recognition.last.onerror({error:'no-speech'});
+  t.mock.timers.tick(1090);
+  assert.deepEqual(results,['Hablo español.']);
+  mic.ready(true);
+  button.onclick();
+  const initial=Recognition.last;
+  initial.onresult({results:[segment(true,'Bailo salsa.')]});
+  initial.onend();
+  button.onclick();
+  t.mock.timers.tick(2500);
+  assert.equal(Recognition.last,initial);
+  assert.deepEqual(results,['Hablo español.']);
+});
+
+test('a busy engine keeps the final segment while revoked permission cancels it',t=>{
+  t.mock.timers.enable({apis:['Date','setTimeout','setInterval']});
+  const {mic,parts:[button],results}=mount(t,{SpeechRecognition:Recognition});
+  mic.ready(true);
+  button.onclick();
+  const session=Recognition.last;
+  session.onresult({results:[segment(true,'Tengo sed.')]});
+  session.onend();
+  const mock=t.mock.method(Recognition.prototype,'start',()=>{throw new DOMException('busy','InvalidStateError')});
+  t.mock.timers.tick(1500);
+  mock.mock.restore();
+  assert.deepEqual(results,['Tengo sed.']);
+
+  mic.ready(true);
+  button.onclick();
+  Recognition.last.onresult({results:[segment(true,'No quiero.')]});
+  Recognition.last.onend();
+  t.mock.timers.tick(200);
+  Recognition.last.onerror({error:'not-allowed'});
+  t.mock.timers.tick(1500);
+  assert.deepEqual(results,['Tengo sed.']);
+  assert.equal(button['aria-pressed'],'false');
+});

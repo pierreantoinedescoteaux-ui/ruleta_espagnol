@@ -68,3 +68,9 @@ section.verb-sheet { touch-action:pan-y pinch-zoom }
   .verb-sheet td, .verb-sheet .verb-person {padding:5px 6px}
   .verb-sheet th { width: 40%; font-size: 13px }
 }
+.verb-nav .verb-family {
+  display:inline-block; margin-top:5px; padding:4px 11px; border-radius:10px;
+  background:#c9f2df; color:#005a50; font:950 15px/1.2 Nunito,sans-serif;
+}
+.verb-family[data-pattern="Irrégulier"] {color:#941746; background:#ffdae1}
+.verb-family[data-pattern="Infinitif"] {color:var(--plum); background:#ffe5a6}

@@ -19,6 +19,8 @@ const starters = {
     'la salsa','querer','en este barrio','el sábado','mañana por la mañana'],
 };
 const rank = [1,2,3];
+export const paces = [2,4,6];
+export const defaultPace = 4;
 export const fastMin = {words:10,phrases:8,talk:3,sprint:15};
 const modes = Object.keys(fastMin);
 const required = level=>level===1 ? .80 : .85;
@@ -32,7 +34,8 @@ function validStage(row) {
 }
 export function validProgress(data) {
   return plain(data) && Object.entries(data).every(([id,p])=>
-    safe(id) && plain(p) && Number.isSafeInteger(p.sequence) && p.sequence>=0 && [0,1,2,3].includes(p.earned) && [null,0,1,2,3].includes(p.choice) &&
+    safe(id) && plain(p) && (p.pace===undefined || paces.includes(p.pace)) &&
+    Number.isSafeInteger(p.sequence) && p.sequence>=0 && [0,1,2,3].includes(p.earned) && [null,0,1,2,3].includes(p.choice) &&
     Array.isArray(p.stages) && p.stages.length===3 && p.stages.every(validStage) &&
     plain(p.records) && Object.entries(p.records).every(([k,v])=>safe(k) && ['seen','weak','active'].includes(v)) &&
     Array.isArray(p.tiers) && p.tiers.length===3 && p.tiers.every(t=>Array.isArray(t) && t.every(safe)) &&
@@ -76,6 +79,20 @@ export function progression(pack,st) {
     st.topicProgress??={};
     st.topicProgress[pack.id]=p;
   }
+  const pace=()=>p.pace ?? defaultPace;
+  function setPace(size) {
+    if (!paces.includes(size)) return;
+    p.pace=size;
+    persist();
+  }
+  // Commit at scene entry. Leaving after a single turn still advances the
+  // speaker and situation next time, without counting a completed answer.
+  function startConversation() {
+    const sequence=p.sequence;
+    p.sequence=sequence===Number.MAX_SAFE_INTEGER ? 0 : sequence+1;
+    persist();
+    return sequence;
+  }
   const suggested=()=>p.earned===3?0:p.earned+1;
   const selected=()=>p.choice??suggested();
   function status(level) {
@@ -108,7 +125,7 @@ export function progression(pack,st) {
   function scope() {
     const level=selected();
     const items=level?pools[level-1].map(k=>cards.get(k)):pack.items;
-    return {level,cards:items,priority(card) {
+    return {level,cards:items,pace:pace(),priority(card) {
       const record=p.records[keyFor(card)];
       if(record==='weak' || evidenceFor(st,card).missed)return 3;
       return !record?2:record==='active'?0:1;
@@ -124,7 +141,6 @@ export function progression(pack,st) {
   function record({type,targets,outcome,day,retry=false}) {
     const level=selected() || suggested() || 3;
     const stage=p.stages[level-1];
-    if(type==='talk'){p.sequence++;persist()}
     const keys=[...new Set(targets.map(keyFor).filter(k=>pools[level-1].includes(k)))];
     if (!keys.length || outcome==='self') return false;
     const production=['recall','full','talk'].includes(type);
@@ -145,5 +161,5 @@ export function progression(pack,st) {
     if(p.earned>was && p.choice>was && p.choice<=p.earned)p.choice=null;
     return p.earned>was;
   }
-  return {info,scope,choose,record,weak,sequence:()=>p.sequence,rankOf:c=>p.tiers.findIndex(t=>t.includes(keyFor(c)))+1};
+  return {info,scope,choose,record,weak,pace,setPace,startConversation,sequence:()=>p.sequence,rankOf:c=>p.tiers.findIndex(t=>t.includes(keyFor(c)))+1};
 }

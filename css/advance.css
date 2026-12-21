@@ -1,0 +1,56 @@
+/* Keep the original control and focus. The adjacent pause button leaves the
+   entire main action available for instant, manual progression. */
+body button.advance-next:is(.quiz-next, .ctx-go, .go, .next, [data-advance]) {
+  position:relative;
+  display:inline-block;
+  width:calc(100% - 56px);
+  vertical-align:middle;
+  padding-bottom:15px;
+}
+body button.advance-next::before,
+body button.advance-next::after {
+  content:"";
+  position:absolute;
+  bottom:7px;
+  left:8%;
+  width:84%;
+  height:4px;
+  border-radius:4px;
+  background:currentColor;
+  pointer-events:none;
+}
+body button.advance-next::before {opacity:.16}
+body button.advance-next::after {transform:scaleX(var(--remaining,1));transform-origin:left}
+@media (prefers-reduced-motion:no-preference) {
+  body button.advance-next::after {transition:transform 60ms linear}
+}
+body button.advance-next + button.advance-pause {
+  display:inline-grid;
+  vertical-align:middle;
+  place-items:center;
+  width:48px;
+  height:48px;
+  padding:0;
+  margin:12px 0 0 8px;
+  border:1px solid #38152a40;
+  border-radius:14px;
+  background:#fff8e8;
+  color:var(--plum,#38152a);
+}
+.advance-pause::before {
+  content:"";
+  box-sizing:content-box;
+  width:6px;
+  height:16px;
+  border-inline:5px solid currentColor;
+}
+.advance-pause[aria-pressed=true]::before {
+  width:0;
+  height:0;
+  border:9px solid transparent;
+  border-right:0;
+  border-left:15px solid currentColor;
+}
+body .dialogue button.advance-next + button.advance-pause {margin-block:10px}
+body #v-play button.advance-next + button.advance-pause,
+body #v-contexts button.advance-next + button.advance-pause {margin-block:10px 5px}

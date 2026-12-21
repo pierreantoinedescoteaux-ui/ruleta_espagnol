@@ -8,7 +8,7 @@ import { keyFor, saved, starButton } from './stars.js';
 import { names, directions, translateQuiz } from './directions.js';
 import { wordGroups } from './word-building.js';
 import { topics, uniqueCards } from './catalog.js';
-import { openFree, freeTiles } from './free.js';
+import { mountTopics, openTopic, hasTopic } from './topics.js';
 import { openSprint } from './sprint.js';
 import { evidenceFor, observe, sprintReady, practiceWords } from './review.js';
 import { openRecall } from './recall.js';
@@ -384,9 +384,9 @@ export function renderLexicon(st, persist) {
       recall.onclick = () => openRecall(progress,saveProgress,practiceWords(progress,group.items));
       launch.after(recall);
     }
-    if(group.pack && !state.pos && !wordClass(clean(input.value))) {
+    if(hasTopic(base) && !state.pos && !wordClass(clean(input.value))) {
       const phrases=el('button','Pratique libre','lex-launch free-launch');
-      phrases.onclick=()=>openFree(group.pack,progress,saveProgress);
+      phrases.onclick=()=>openTopic(base,progress,saveProgress);
       launch.after(phrases);
     }
     const choices = directions(group.items);
@@ -452,7 +452,7 @@ export function renderLexicon(st, persist) {
         for (let i = state.section; i < end; i++) results.append(topicLink(topics[i], i, open));
       } else {
         const tiles=el('div','');
-        freeTiles(tiles,progress,saveProgress);
+        mountTopics(tiles,progress,saveProgress);
         results.append(tiles);
         if (groups.length) {
           const shelf = el('section','','personal-shelf');

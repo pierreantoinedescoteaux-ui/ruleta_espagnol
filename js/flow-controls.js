@@ -1,5 +1,5 @@
 import { flowChoices, activeFilters } from './flow.js';
-import { fastMin } from './levels.js';
+import { fastMin, paces } from './levels.js';
 import { TENSES } from './verbs.js';
 import { localSettings } from './quick-settings.js';
 import { pauseVoice } from './voice-input.js';
@@ -88,7 +88,7 @@ export function topicRing(button,info) {
   button.setAttribute('aria-description',status);
 }
 
-function renderStage(panel,info) {
+function renderStage(panel,info,vocabularyOnly) {
   panel.replaceChildren();
   const stage = info.stages.find(s=>s.level===(info.level || info.recommended)) || info.stages.at(-1);
   const {level,total,covered,mastered,earned,days,fast} = stage;
@@ -99,6 +99,7 @@ function renderStage(panel,info) {
     : earned ? (info.review ? 'Niveau validé. Revois les mots fragiles.' : 'Niveau validé !')
     : covered<total ? 'Découvre les mots restants en mode Mots.'
     : remaining>0 ? 'Entraîne-toi sans indice en mode De mémoire.'
+    : vocabularyOnly ? 'Réussis sans aide sur 3 jours différents.'
     : 'Réussis sans aide sur 3 jours différents ou relève le défi des quatre modes.';
   if (!info.level && info.recommended) add(panel,'p','', 'En libre, seuls les mots du prochain niveau comptent pour le valider.');
   if (info.review && !earned) add(panel,'p','level-review','Le point rose signale des mots à revoir.');
@@ -115,8 +116,9 @@ function renderStage(panel,info) {
     ' produits sans aide (' + (level===1 ? 80 : 85) + ' %).');
   if (level>1) {
     const checks = Object.keys(criteria).filter(key=>fast[key]).length;
-    add(panel,'strong','level-extra','En plus, au choix');
+    add(panel,'strong','level-extra',vocabularyOnly?'En plus':'En plus, au choix');
     add(panel,'p','',Math.min(days,3) + ' / 3 jours de production sans aide');
+    if(vocabularyOnly)return;
     add(panel,'p','', 'ou 95 % dès le premier essai dans chaque mode (20 réponses récentes au plus).');
     const list = add(panel,'ul','level-challenge');
     for (const [key,name] of Object.entries(criteria)) {
@@ -131,7 +133,7 @@ function renderStage(panel,info) {
   if (info.recommended !== info.level) add(panel,'p','level-suggestion','Conseillé · ' + levelNames[info.recommended]);
 }
 
-function levelControls(controls,onLevel) {
+function levelControls(controls,onLevel,vocabularyOnly) {
   const row = add(controls,'div','flow-level-row');
   row.hidden = true;
   const select = add(row,'select','flow-level');
@@ -156,7 +158,7 @@ function levelControls(controls,onLevel) {
   details.ontoggle = () => {
     if (details.open) {
       quiet();
-      renderStage(panel,current);
+      renderStage(panel,current,vocabularyOnly);
     }
   };
   return info => {
@@ -166,31 +168,34 @@ function levelControls(controls,onLevel) {
     drawRing(ring,info);
     toggle.title = info.review ? 'Révision conseillée' : 'Progression par niveau';
     toggle.setAttribute('aria-description',toggle.title);
-    if (details.open) renderStage(panel,info);
+    if (details.open) renderStage(panel,info,vocabularyOnly);
   };
 }
 
-export function flowControls({dialog,body,pack,st,save,onMode,onBook,onSprint,onSettings,onLevel}) {
+export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMode,onBook,onSprint,onSettings,onLevel}) {
   const title = dialog.querySelector('header strong');
-  const art = document.createElement('img');
-  art.src = 'assets/topics/' + pack.id + '.webp';
-  art.alt = '';
-  title.prepend(art);
+  if(!vocabularyOnly) {
+    const art = document.createElement('img');
+    art.src = 'assets/topics/' + pack.id + '.webp';
+    art.alt = '';
+    title.prepend(art);
+  }
 
   const controls = document.createElement('div');
   controls.className = 'flow-controls';
   body.prepend(controls);
-  const setLevel = levelControls(controls,onLevel);
+  const updateLevel = levelControls(controls,onLevel,vocabularyOnly);
   const row = add(controls,'div','flow-bar');
   const selector = add(row,'select','flow-mode');
   selector.setAttribute('aria-label','Mode de pratique');
   for (const [value,text] of Object.entries(modes)) {
+    if(vocabularyOnly && !['mix','words','recall'].includes(value))continue;
     const option = new Option(text,value);
     selector.add(option);
   }
   const book = action(row,'flow-book','Carnet',onBook,'book-open');
   book.title = 'Carnet du thème';
-  action(row,'flow-sprint','Sprint',onSprint,'music-notes');
+  const sprint=action(row,'flow-sprint','Sprint',onSprint,'music-notes');
 
   const filters = add(controls,'div','flow-filters');
   const summary = add(filters,'span','');
@@ -198,13 +203,33 @@ export function flowControls({dialog,body,pack,st,save,onMode,onBook,onSprint,on
   const track = add(meter,'progress','');
   track.setAttribute('aria-label','Progression vers le prochain palier');
   const tally = add(meter,'b','');
-  const milestone = add(controls,'div','flow-celebration');
-  milestone.hidden = true;
-  const announcement = add(milestone,'strong','');
-  announcement.setAttribute('role','status');
-  action(milestone,'flow-exit','Quitter',()=>dialog.close());
+  function setLevel(info) {
+    updateLevel(info);
+    sprint.hidden=topic.scope().cards.length<4;
+  }
 
-  const pairs = flowChoices(pack.id);
+  const slowdown = add(controls,'div','flow-slowdown');
+  slowdown.hidden = true;
+  slowdown.setAttribute('role','group');
+  const question = add(slowdown,'strong','');
+  question.setAttribute('role','status');
+  function setPace(size) {
+    topic.setPace(size);
+    slowdown.hidden = true;
+    save();
+    onSettings?.();
+  }
+  function offerSlowdown() {
+    const slower = paces[paces.indexOf(topic.pace())-1];
+    if (!slower) return;
+    slowdown.hidden = false;
+    question.textContent = 'Ralentir le Mix ? ' + slower + ' mots par série.';
+    slowdown.setAttribute('aria-label',question.textContent);
+  }
+  action(slowdown,'flow-yes','Oui',()=>setPace(paces[paces.indexOf(topic.pace())-1]));
+  action(slowdown,'flow-no','Non',()=>{slowdown.hidden=true});
+
+  const pairs = vocabularyOnly?[]:flowChoices(pack.id);
   const tenses = Object.keys(TENSES).filter(t => pairs.some(p=>p.tense===t));
   const verbs = tense => [...new Set(pairs.filter(p=>!tense || p.tense===tense).map(p=>p.inf))]
     .sort((a,b)=>a.localeCompare(b,'es'));
@@ -212,6 +237,7 @@ export function flowControls({dialog,body,pack,st,save,onMode,onBook,onSprint,on
     return ['mix','gap','full'].includes(selector.value) && pairs.length>0;
   }
   function showFilters() {
+    if(vocabularyOnly){filters.hidden=true;return}
     const {tense,inf} = activeFilters(pack.id,st.settings);
     filters.hidden = !usesFilters() || !(tense || inf);
     summary.textContent = [tense && tenseName(tense),inf].filter(Boolean).join(' · ');
@@ -228,13 +254,18 @@ export function flowControls({dialog,body,pack,st,save,onMode,onBook,onSprint,on
     const panel = document.createElement('section');
     panel.className = 'flow-settings';
     add(panel,'h3','',pack.title);
+    const fields = add(panel,'div','prefs');
+    function select(label,name) {
+      const el = add(add(fields,'label','',label),'select','');
+      el.name = name;
+      return el;
+    }
+    const pace = select('Mix · rythme','flowPace');
+    const labels = ['Doux','Normal','Rapide'];
+    paces.forEach((size,i)=>pace.add(new Option(labels[i]+' · '+size+' mots',String(size))));
+    pace.value = String(topic.pace());
+    pace.onchange = () => setPace(Number(pace.value));
     if (usesFilters()) {
-      const fields = add(panel,'div','prefs');
-      function select(label,name) {
-        const el = add(add(fields,'label','',label),'select','');
-        el.name = name;
-        return el;
-      }
       const time = select('Temps','flowTense');
       const verb = select('Verbe','flowInf');
       time.add(new Option('Tous',''));
@@ -250,8 +281,9 @@ export function flowControls({dialog,body,pack,st,save,onMode,onBook,onSprint,on
       populate(inf);
       time.onchange = () => { populate(verb.value); apply(time.value,verb.value); };
       verb.onchange = () => apply(time.value,verb.value);
-      add(panel,'p','', 'Ces choix s’appliquent aux prochaines phrases.');
     }
+    add(panel,'p','', 'Le rythme s’applique dès la prochaine série de ce thème.');
+    if(vocabularyOnly)return panel;
     const profile = add(panel,'details','flow-profile');
     add(profile,'summary','','Mon profil · facultatif');
     add(profile,'p','','Ces détails peuvent apparaître dans les dialogues. Tu peux les effacer ici.');
@@ -271,6 +303,7 @@ export function flowControls({dialog,body,pack,st,save,onMode,onBook,onSprint,on
   });
 
   function setMode(mode) {
+    if (mode!=='mix') slowdown.hidden = true;
     selector.value = mode;
     selector.dataset.flowMode = mode;
     showFilters();
@@ -286,12 +319,7 @@ export function flowControls({dialog,body,pack,st,save,onMode,onBook,onSprint,on
     track.max = total;
     track.value = count;
     tally.textContent = count + ' / ' + total;
-    milestone.hidden = true;
     if (Number.isFinite(right)) track.title = right + ' réponses justes';
   }
-  function celebrate(count,right) {
-    milestone.hidden = false;
-    announcement.textContent = right ? '¡Bravo! · ' + right + ' / ' + count : '¡Listo! · ' + count;
-  }
-  return {setMode,setLevel,progress,celebrate};
+  return {setMode,setLevel,progress,offerSlowdown};
 }

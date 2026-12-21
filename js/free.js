@@ -1,7 +1,7 @@
 import { createFlow, activeFilters } from './flow.js';
 import { sentenceTarget } from './free-engine.js';
 import { progression } from './levels.js';
-import { flowControls, topicRing } from './flow-controls.js';
+import { flowControls } from './flow-controls.js';
 import { createExchange } from './exchange.js';
 import { mountExchange } from './exchange-ui.js';
 import { assessTurn, applyTurn } from './flow-feedback.js';
@@ -23,7 +23,6 @@ import { openRecall } from './recall.js';
 import { metadata } from './taxonomy.js';
 import { starButton, keyFor } from './stars.js';
 
-const labels = Object.fromEntries(packs.map(p=>[p.id,p.title]));
 const add = (parent,tag,text,cls) => {
   const node=document.createElement(tag);
   if (cls) node.className=cls;
@@ -37,11 +36,6 @@ function button(parent,text,fn,cls='') {
   b.onclick=fn;
   return b;
 }
-function art(parent,id) {
-  const img=add(parent,'img','');
-  img.alt='';
-  img.src='assets/topics/'+id+'.webp';
-}
 function shell(title,cls) {
   pauseVoice();
   window.speechSynthesis?.cancel();
@@ -53,26 +47,6 @@ function shell(title,cls) {
   const body=add(dialog,'div','','quiz-body');
   dialog.onclose=()=>{window.speechSynthesis?.cancel();dialog.remove()};
   return {dialog,body};
-}
-
-export function refreshRings(st){
-  for(const pack of packs){
-    const info=progression(pack,st).info();
-    for(const button of document.querySelectorAll('[data-free="'+pack.id+'"]'))topicRing(button,info);
-  }
-}
-
-export function freeTiles(parent,st,save) {
-  parent.classList.add('free-tiles');
-  add(parent,'strong','Pratique libre','free-heading');
-  for(const pack of packs){
-    const {id}=pack;
-    const b=button(parent,'',()=>openFree(id,st,save));
-    b.dataset.free=id;
-    art(b,id);
-    add(b,'b',labels[id]);
-    topicRing(b,progression(pack,st).info());
-  }
 }
 
 // The detour is local to the current turn. It cannot move a course gate or
@@ -128,7 +102,7 @@ function miniLesson(row,st,save,consulted) {
 }
 
 function book(pack,st,save,progress){
-  const {dialog,body}=shell(labels[pack.id]+' · '+pack.items.length+' fiches','free-book');
+  const {dialog,body}=shell(pack.title+' · '+pack.items.length+' fiches','free-book');
   const groupNames=['Libre','1 · Découverte','2 · Pratique','3 · Maîtrise'];
   const groups=[1,2,3,0].map(level=>({
     title:groupNames[level], cards:pack.items.filter(c=>progress.rankOf(c)===level)
@@ -137,7 +111,7 @@ function book(pack,st,save,progress){
   // packs. They have their own review keys and never inflate the level goal.
   const extra=new Map();
   const seen=new Set(pack.items.map(keyFor));
-  for(const frame of pack.frames)for(const slot of Object.values(frame.slots)){
+  for(const frame of pack.frames || [])for(const slot of Object.values(frame.slots)){
     for(const {card} of slot.support || []){
       if(seen.has(keyFor(card)))continue;
       seen.add(keyFor(card));
@@ -188,16 +162,16 @@ function book(pack,st,save,progress){
   dialog.showModal();
 }
 
-const intervals={mix:10,words:15,recall:10,gap:10,full:8,talk:3};
+const intervals={mix:10,words:10,recall:10,gap:10,full:10,talk:3};
 const labelsByMode={words:'Mots',recall:'De mémoire',gap:'À trous',full:'Phrase entière'};
 const profileText=value=>typeof value==='string'?value.trim().slice(0,36):'';
 
-export function openFree(id,st,save,initial='mix') {
-  const pack=packs.find(p=>p.id===id);
-  const {dialog,body}=shell(labels[id],'free-round');
+export function openFree(id,st,save,initial='mix',customPack=null) {
+  const pack=customPack || packs.find(p=>p.id===id);
+  const {dialog,body}=shell(pack.title,'free-round');
   const progress=progression(pack,st);
-  const filters=()=>({...activeFilters(id,st.settings),...progress.scope()});
-  const flow=createFlow(id,st,filters());
+  const filters=()=>({...(customPack ? {} : activeFilters(id,st.settings)),...progress.scope()});
+  const flow=createFlow(id,st,filters(),customPack);
   let unlocked=0;
   function announce(){
     if(!unlocked)return;
@@ -218,7 +192,7 @@ export function openFree(id,st,save,initial='mix') {
   const counts=new Map();
   let mode=Object.hasOwn(intervals,initial)?initial:'mix';
   let task,dispose,bind,marked=false,assisted=false,queue=[];
-  const controls=flowControls({dialog,body,pack,st,save,
+  const controls=flowControls({dialog,body,pack,st,save,topic:progress,vocabularyOnly:!!customPack,
     onMode:changeMode,
     onBook:()=>{ if(!marked)assisted=true; book(pack,st,save,progress) },
     onSprint:()=>{
@@ -228,6 +202,8 @@ export function openFree(id,st,save,initial='mix') {
         if(level!==progress.info().level)return;
         update('sprint',[card],right?'right':'miss');
         save();
+      },(type,card,outcome)=>{
+        if(level===progress.info().level)update(type,[card],outcome);
       });
       round.addEventListener('close',announce);
     },
@@ -262,30 +238,71 @@ export function openFree(id,st,save,initial='mix') {
     ask(!!sameLine);
   }
   function counter(){
-    if(!counts.has(mode))counts.set(mode,{n:0,right:0});
+    if(!counts.has(mode))counts.set(mode,{n:0,right:0,xp:0});
     return counts.get(mode);
   }
   function showProgress(){
     const {n,right}=counter();
-    controls.progress(n%intervals[mode],intervals[mode],right);
+    controls.progress(n,intervals[mode],right);
   }
   function record(outcome,solved=outcome==='right'){
     if(marked)return false;
     marked=true;
     flow.record(task,outcome);
     if(task.type==='talk') {
-      const targets=pack.items.filter(c=>task.hits?.includes(c.es));
+      const used=outcome==='miss'?task.misses:task.hits;
+      const targets=pack.items.filter(c=>used?.includes(c.es));
       if(outcome==='right')for(const card of targets)recordWord(st,card,'recalled');
       update('talk',targets,outcome);
     } else update(task.type,[task.card],task.targetOutcome || outcome,task.retry);
-    save();
+    if(flow.offerSlowdown()) controls.offerSlowdown();
     const count=counter();
     count.n++;
-    if(solved)count.right++;
-    const atGate=count.n%intervals[mode]===0;
-    controls.progress(atGate?intervals[mode]:count.n%intervals[mode],intervals[mode],count.right);
-    if(atGate)controls.celebrate(count.n,count.right);
-    return atGate;
+    if(solved) {
+      count.right++;
+      const gain=outcome==='right' ? 5 : 2;
+      count.xp+=gain;
+      st.xp+=gain;
+    }
+    save();
+    controls.progress(count.n,intervals[mode],count.right);
+    // Switching modes while reading feedback starts a fresh series next time.
+    if(count.n!==intervals[mode])return null;
+    counts.delete(mode);
+    return count;
+  }
+  function advance(gate) {
+    if(!gate)return ask();
+    // The final feedback still has its full listening time. Stop on the
+    // checkpoint itself, without loading or exposing the next question.
+    bind=null;
+    dispose?.();
+    dispose=null;
+    const {n,right,xp}=gate;
+    const stars=right===0?0:right/n>=.9?3:right/n>=.6?2:1;
+    const {dialog:summary,body:inside}=shell(pack.title,'round-summary');
+    const card=add(inside,'section','','round-result');
+    const rating=add(card,'div','','round-stars');
+    rating.setAttribute('aria-label',stars+' étoiles sur 3');
+    for(let i=0;i<3;i++)add(rating,'span',i<stars?'★':'☆');
+    add(card,'h2',right===n?'¡Perfecto!':stars>=2?'¡Muy bien!':'¡Ánimo!').lang='es';
+    add(card,'p',mode==='talk'?'Dialogues terminés':'Série terminée');
+    add(card,'strong',right+' / '+n+'   ·   +'+xp+' XP');
+    if(unlocked){
+      add(card,'p','Niveau '+unlocked+' validé');
+      unlocked=0;
+    }
+    const next=button(inside,'Continuer',()=>summary.close('more'),'quiz-next');
+    next.dataset.advance='off';
+    button(inside,'Terminer',()=>summary.close(),'quiz-back');
+    summary.addEventListener('close',()=>{
+      if(!dialog.open)return;
+      if(summary.returnValue==='more')ask();
+      else dialog.close();
+    },{once:true});
+    if(st.settings.sound && right)sfx.fanfare();
+    summary.showModal();
+    next.focus();
   }
   function ask(keep=false){
     bind=null;
@@ -305,15 +322,20 @@ export function openFree(id,st,save,initial='mix') {
     panel.dataset.task=task.type;
     if(task.type==='talk'){
       const {flowName,flowCity}=st.settings;
-      const sequence=progress.sequence();
+      const sequence=progress.startConversation();
+      save();
       const scene=createExchange(id,{initiator:sequence%2===0,focus:mode==='mix'?task.focus:'',
         level:progress.info().level,sequence,
         profile:{name:profileText(flowName),city:profileText(flowCity)}});
-      dispose=mountExchange(panel,scene,st,(outcome,hits)=>{
+      dispose=mountExchange(panel,scene,st,(outcome,hits,misses)=>{
+        task.misses=misses;
         task.hits=hits;
         const gate=record(outcome==='right' && assisted?'help':outcome,outcome==='right');
-        ask();
-        if(gate)controls.celebrate(counter().n,counter().right);
+        advance(gate);
+      },word=>{
+        // Save a known miss immediately, even if the learner closes mid-scene.
+        const card=pack.items.find(c=>c.es===word);
+        if(card){recordWord(st,card,'miss');save()}
       });
       return;
     }
@@ -387,7 +409,7 @@ export function openFree(id,st,save,initial='mix') {
           field.before(hint);
           actions.firstChild.disabled=true;
         },'quiz-back');
-        button(actions,'Voir la réponse',()=>finish(assessTurn(task,'')),'quiz-back');
+        button(actions,'Je ne sais pas',()=>finish(assessTurn(task,'')),'quiz-back');
         bind=auto=>{dispose=voiceInput(mic,text=>check(text,true),'es',auto)};
       } else {
         const options=row?.options || task.options;
@@ -439,6 +461,10 @@ export function openFree(id,st,save,initial='mix') {
       }
       const feedback=add(panel,'div','','quiz-panel');
       feedback.setAttribute('role','status');
+      if(!production && !right) {
+        const note=add(feedback,'div','Ton choix · ','choice-miss');
+        add(note,'s',text).lang='es';
+      }
       const second=row?row.reply:card.example;
       if(second && second!==model){
         add(feedback,'strong',second).lang='es';
@@ -456,6 +482,9 @@ export function openFree(id,st,save,initial='mix') {
       function commit(self=false){
         if(marked)return;
         const outcome=applyTurn(st,task,result,{assisted,self});
+        // When the answer can't be aligned, only an explicit learner choice
+        // can flag the focus card. Never infer a wrong verb from a rephrase.
+        if(compare && !self && !result.comparison.expectedWord)recordWord(st,card,'miss');
         const gate=record(outcome,right);
         if(right){
           if(!unlocked)sfx.ok();
@@ -471,18 +500,18 @@ export function openFree(id,st,save,initial='mix') {
       }
       function decide(self){
         const gate=commit(self);
-        ask();
-        if(gate)controls.celebrate(counter().n,counter().right);
+        advance(gate);
       }
       if(compare){
         const decision=add(panel,'div','','flow-decide');
         button(decision,'Même sens',()=>decide(true),'quiz-next');
-        button(decision,'À revoir',()=>decide(false),'quiz-back');
+        button(decision,'Faute de frappe',()=>decide(true),'quiz-back');
+        button(decision,result.comparison.expectedWord?'À revoir':'Revoir · '+card.es,()=>decide(false),'quiz-back');
       } else {
-        commit();
-        announce();
-        button(panel,'Continuer',()=>ask(),'quiz-next').focus({preventScroll:true});
-        if(mode==='words' && recentWords.length===5)
+        const gate=commit();
+        if(!gate)announce();
+        button(panel,'Continuer',()=>advance(gate),'quiz-next').focus({preventScroll:true});
+        if(!gate && mode==='words' && recentWords.length===5)
           button(panel,'Ces mots de mémoire',()=>changeMode('recall',recentWords.slice()),'quiz-back flow-memory');
       }
       dialog.scrollTop=0;

@@ -5,6 +5,12 @@ const browser = typeof window !== 'undefined' ? window : {};
 const hidden = () => typeof document !== 'undefined' && document.hidden;
 const voicing = () => browser.speechSynthesis?.speaking || browser.speechSynthesis?.pending;
 const muted = () => hidden() || mic || voicing();
+// Keep only the instrumental Sprint arrangement under recognition.
+// Synthesis, other music and feedback cues stay out of the recording.
+function musicLevel() {
+  if (hidden() || voicing() || (mic && track.mode !== 'sprint')) return 0;
+  return volume * track.mix * (mic ? 0.25 : 1);
+}
 const samples = new Map();
 const notes = [36,40,45,48,53,60,64,67,72,76,79];
 
@@ -18,7 +24,7 @@ export function configureAudio(settings) {
   sessionEnabled = settings.sessionMusic === true;
   if (!sessionEnabled) stopSessionMusic();
   volume = Number.isFinite(settings.musicVolume) ? Math.max(0, Math.min(100, settings.musicVolume)) / 100 : 0.6;
-  if (track) track.output.gain.value = muted() ? 0 : volume * track.mix;
+  if (track) track.output.gain.value = musicLevel();
 }
 
 export function setSound(enabled) {
@@ -150,20 +156,23 @@ function silence() {
 export function setMicActive(active) {
   mic = active;
   if (active) {
-    silence();
+    clearEffects();
     browser.speechSynthesis?.cancel();
   }
+  if (track) track.output.gain.value = musicLevel();
 }
 
 function schedule() {
   if (!track) return;
   // Query the browser so external speech cancellation also releases the mute.
-  const silent = muted();
+  const level = musicLevel();
+  const silent = level === 0;
   if (silent) {
-    silence();
-    // Advance the Sprint beat silently during dictation so it stays in time.
+    track.output.gain.value = 0;
+    if (muted()) clearEffects();
+    // Keep the beat aligned while model speech takes priority.
     if (track.mode !== 'sprint' || hidden()) return;
-  } else track.output.gain.value = volume * track.mix;
+  } else track.output.gain.value = level;
   const now = ctx.currentTime;
   if (track.next < now) track.next = now;
   while (track.next < now + 0.12) {

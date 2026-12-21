@@ -1,3 +1,4 @@
+import { needsIntro, sprintReady } from './review.js';
 import { choicePool } from './target-kind.js';
 
 export const players = [
@@ -28,57 +29,85 @@ function shuffle(cards) {
   return result;
 }
 
-// One shuffled pass per cycle. Repairs use the same option generator but
-// have no score, no deadline and no review events.
+// Prefer unseen cards. An overlapping label must never displace a word already
+// in play, even when the same meaning occurs in several source collections.
+export function studyCards(st, items, active, count = 2) {
+  const pending = shuffle(items.filter(item => !sprintReady(st, item)))
+    .sort((a,b) => Number(needsIntro(st,b)) - Number(needsIntro(st,a)));
+  return sprintPool([...active, ...pending]).slice(active.length, active.length + count);
+}
+
+// Keep the unfinished part of each shuffled pass across score screens. Newly
+// recalled words go first, then the rest of the pass. Memory stays bounded in
+// continuous play, regardless of how often the learner extends a round.
 export function makeSprint(items, length = 30) {
   const pool = sprintPool(items);
   if (pool.length < 4) throw new RangeError('Quatre mots distincts sont nécessaires.');
-  const peers = choicePool(pool);
-  const cards = [];
-  const continuous = length === Infinity;
-  const batch = continuous ? pool.length : length;
-  while (cards.length < batch) {
-    const cycle = shuffle(pool);
-    if (cycle[0] === cards.at(-1)) [cycle[0], cycle[1]] = [cycle[1], cycle[0]];
-    cards.push(...cycle.slice(0, batch - cards.length));
-  }
-  const missed = new Set();
-  let completed = 0, score = 0, recovered = 0, index = 0, queue = cards, repair = false;
+  const batch = length;
+  let peers = choicePool(pool);
+  const seen = new Set(), missed = new Set();
+  let completed = 0, score = 0, recovered = 0, queue = [], last, repairs, fixed = 0, current;
   return {
-    summary: () => ({score, recovered, length, unique:new Set(cards).size, missed:[...missed]}),
+    summary: () => ({score, recovered, length, unique:seen.size, missed:[...missed]}),
+    study: (st, items) => studyCards(st, items, pool),
+    unlock(st, candidates) {
+      const ready = candidates.filter(item => sprintReady(st, item));
+      const added = sprintPool([...pool, ...ready]).slice(pool.length);
+      if (added.length) {
+        pool.push(...added);
+        peers = choicePool(pool);
+        queue.unshift(...shuffle(added));
+      }
+      return added.length;
+    },
+    extend() {
+      if (length === Infinity || completed !== length || repairs && fixed < repairs.length) return false;
+      length += batch;
+      if (repairs) {
+        repairs = null;
+        missed.clear();
+        recovered = fixed = 0;
+      }
+      return true;
+    },
     repair() {
-      if (continuous || repair || index !== cards.length) return;
-      queue = shuffle(missed);
-      repair = true;
-      index = 0;
+      if (completed === length && !repairs) repairs = shuffle(missed);
     },
     next() {
-      if (continuous && index === queue.length) {
-        const last = queue.at(-1);
+      if (current) return current;
+      const repair = !!repairs;
+      if (repair ? fixed === repairs.length : completed === length) return null;
+      if (!repair && !queue.length) {
         queue = shuffle(pool);
         if (queue[0] === last) [queue[0], queue[1]] = [queue[1], queue[0]];
-        completed += index;
-        index = 0;
       }
-      const item = queue[index];
-      if (!item) return null;
-      const number = completed + ++index;
+      const item = repair ? repairs[fixed] : queue.shift();
+      const number = repair ? fixed + 1 : completed + 1;
+      if (!repair) {
+        seen.add(item);
+        last = item;
+      }
       const others = shuffle(peers(item).filter(c => c !== item)).slice(0,3);
       const options = shuffle([item, ...others]).map(c => c.es);
-      let answered = false;
-      return {
-        item, number, options, repair, total:continuous ? Infinity : queue.length,
+      const question = {
+        item, number, options, repair, total:repair ? repairs.length : length,
         answer(value) {
-          if (answered || !options.includes(value)) return;
-          answered = true;
+          if (current !== question || !options.includes(value)) return;
+          current = null;
           const right = value === item.es;
           if (repair) {
+            fixed++;
             if (right) recovered++;
-          } else if (right) score++;
-          else missed.add(item);
+          } else {
+            completed++;
+            if (right) score++;
+            else missed.add(item);
+          }
           return right;
         }
       };
+      current = question;
+      return question;
     }
   };
 }

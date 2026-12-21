@@ -153,3 +153,33 @@ test('when a subject grows to 100, started lists stay put and unstarted tiers gr
   future.choose(0);
   assert.equal(future.scope().cards.length,104);
 });
+
+test('Mix pace persists by topic without changing stage or contaminating earlier backups',()=>{
+  const st=load(),p=progression(run,st);
+  assert.equal(p.pace(),4);
+  p.setPace(2);
+  p.setPace(5);
+  assert.equal(p.scope().pace,2);
+  assert.equal(progression(coffee,st).scope().pace,4);
+  const restored=importData(exportData(st));
+  const q=progression(run,restored);
+  assert.equal(q.pace(),2);
+  assert.equal(q.info().level,1);
+  delete restored.topicProgress.run.pace;
+  assert.equal(progression(run,importData(exportData(restored))).pace(),4);
+  restored.topicProgress.run.pace=0;
+  assert.throws(()=>importData(exportData(restored)),/Niveaux/);
+});
+
+test('abandoned scenes advance the conversation once on entry and grant no credit',()=>{
+  const st=load(),p=progression(run,st);
+  assert.equal(p.startConversation(),0);
+  const q=progression(run,importData(exportData(st)));
+  assert.equal(q.info().stages[0].samples.talk,0);
+  assert.equal(q.info().stages[0].covered,0);
+  assert.equal(q.startConversation(),1);
+  respond(q,q.scope().cards[0],1,'talk');
+  assert.equal(q.info().stages[0].samples.talk,1);
+  assert.equal(q.sequence(),2);
+  assert.equal(q.startConversation(),2);
+});

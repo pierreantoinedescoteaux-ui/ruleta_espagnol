@@ -1,22 +1,25 @@
 import { playAnswer } from './playback.js';
-import { reportChoice, sprintReady } from './review.js';
+import { introduce } from './introduce.js';
+import { needsIntro, reportChoice, sprintReady } from './review.js';
 import { voiceChoices } from './voice-input.js';
 import { startSprintMusic, stopSprintMusic, sfx } from './audio.js';
 import { openQuiz } from './quiz.js';
 import { openRecall } from './recall.js';
 import { names } from './directions.js';
 import { load, save } from './store.js';
-import { makeSprint, sprintPool, players, layersAt } from './sprint-plan.js';
+import { makeSprint, sprintPool, players, layersAt, studyCards } from './sprint-plan.js';
 
 const seconds = 6;
 
-export function openSprint(group, st = load(), persist = () => save(st), onAttempt) {
+export function openSprint(group, st = load(), persist = () => save(st), onAttempt, onStudyAttempt) {
   const modal = document.createElement('dialog');
   modal.className = 'lex-quiz sprint';
   modal.setAttribute('aria-label', 'Sprint · ' + group.title);
   function add(parent, tag, text, cls = '') {
     const el = document.createElement(tag);
     el.className = cls;
+    // Only ordinary answer feedback can advance on a timer.
+    if (tag === 'button' && cls.includes('quiz-next')) el.dataset.advance = 'off';
     el.textContent = text;
     parent.append(el);
     return el;
@@ -50,7 +53,7 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
   pair.setAttribute('aria-hidden','true');
   const body = add(modal, 'div', '', 'quiz-body');
   const resume = add(modal, 'button', 'Reprendre', 'sprint-resume');
-  let quiz, question, clearVoice, deadline, ticker, left = 0, paused, feedback;
+  let quiz, batch, question, clearVoice, deadline, ticker, left = 0, paused, feedback;
   const audible = () => mute.getAttribute('aria-pressed') === 'true';
 
   function conduct(score) {
@@ -72,7 +75,7 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
     counter.textContent = left ? Math.ceil(left) + ' s' : 'Sans chrono';
   }
   function listen(auto) {
-    clearVoice = voiceChoices(body, body.querySelectorAll('.quiz-choices button'), group.to || 'es', auto);
+    clearVoice = voiceChoices(body, body.querySelectorAll('.quiz-choices button'), group.to || 'es', auto, true);
     if (!left) return;
     deadline = performance.now() + left * 1000;
     ticker = setInterval(() => {
@@ -130,6 +133,49 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
     modal.scrollTop = 0;
   }
 
+  // Show every unseen meaning before opening the shared recall check. A
+  // cancellation or a hint never unlocks that card. No Sprint timer runs here.
+  function study(cards, done) {
+    stop();
+    question = null;
+    const originals = cards.map(item => item.source || item);
+    const unseen = originals.filter(item => needsIntro(st,item));
+    function present() {
+      if (!modal.open) return;
+      window.speechSynthesis?.cancel();
+      if (unseen.length) {
+        heading('Sans chrono', 'À retenir');
+        introduce(body, unseen.shift(), st, persist);
+        add(body, 'button', unseen.length ? 'Mot suivant' : 'De mémoire', 'quiz-next').onclick = present;
+        return;
+      }
+      heading('Sans chrono', 'De mémoire');
+      const recall = openRecall(st, persist, originals, false, onStudyAttempt);
+      recall.addEventListener('close', () => {
+        if (modal.open) done();
+      }, {once:true});
+    }
+    present();
+  }
+
+  function offerStudy(continueSprint) {
+    const cards = quiz.study(st, group.items);
+    if (!cards.length) return false;
+    const label = cards.length === 1 ? '+ 1 mot' : '+ 2 mots';
+    const button = add(body, 'button', label+' · sans chrono', 'sprint-study');
+    button.onclick = () => {
+      if (paused || !button.isConnected) return;
+      study(cards, () => {
+        const added = quiz.unlock(st, cards);
+        heading('Sans chrono', added === 0 ? 'Aucun mot ajouté' : added === 1 ? 'Un mot ajouté' : 'Deux mots ajoutés');
+        if (!added) add(body, 'p', 'Retrouve un mot sans indice pour l’ajouter au sprint.');
+        add(body, 'button', 'Reprendre le sprint', 'quiz-next').onclick = continueSprint;
+        add(body, 'button', 'Terminer', 'quiz-back').onclick = () => modal.close();
+      });
+    };
+    return true;
+  }
+
   function intro() {
     bar.hidden = progress.hidden = band.hidden = resume.hidden = true;
     const pool = sprintPool(group.items.filter(item => sprintReady(st, item.source || item)));
@@ -140,16 +186,12 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
       if (cards.length >= 4) {
         add(body, 'button', 'Découvrir les mots', 'quiz-next').onclick = () => {
           modal.close();
-          openQuiz({...group, items:cards}, st, persist);
+          openQuiz({...group, items:cards}, st, persist, onStudyAttempt);
         };
       }
-      if (group.items.length) {
-        const originals = group.items.map(item => item.source || item);
-        const practice = originals.filter(item => !sprintReady(st, item));
-        add(body, 'button', 'De mémoire', 'sprint-warmup').onclick = () => {
-          modal.close();
-          openRecall(st, persist, practice.length ? practice : originals);
-        };
+      const practice = studyCards(st, group.items, pool, 4 - pool.length);
+      if (practice.length) {
+        add(body, 'button', 'De mémoire', 'sprint-warmup').onclick = () => study(practice, intro);
       }
       return;
     }
@@ -164,6 +206,7 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
     counter.textContent = 'Musique';
   }
   function begin(pool, length) {
+    batch = length;
     quiz = makeSprint(pool, length);
     pause.hidden = bar.hidden = band.hidden = false;
     next();
@@ -178,14 +221,21 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
     heading('Au premier essai', score + ' / ' + length);
     add(body, 'p', unique + ' mots différents · ' + count + (count === 1 ? ' musicien' : ' musiciens'));
     if (repair) add(body, 'p', 'Mots corrigés · ' + recovered + ' / ' + missed.length);
+    const more = () => {
+      if (!quiz.extend()) return;
+      bar.hidden = false;
+      next();
+    };
+    add(body, 'button', 'Continuer · +'+batch, 'quiz-next sprint-more').onclick = more;
+    offerStudy(more);
     if (!repair && missed.length) {
-      add(body, 'button', 'Reprendre mes erreurs · ' + missed.length, 'quiz-next').onclick = () => {
+      add(body, 'button', 'Reprendre mes erreurs · ' + missed.length, 'sprint-short').onclick = () => {
         quiz.repair();
         bar.hidden = false;
         next();
       };
     }
-    add(body, 'button', 'Rejouer', missed.length && !repair ? 'sprint-short' : 'quiz-next').onclick = intro;
+    add(body, 'button', 'Rejouer', 'sprint-short').onclick = intro;
     add(body, 'button', 'Terminer', 'quiz-back').onclick = () => modal.close();
   }
   function next() {
@@ -238,6 +288,11 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
         }
         const go = add(body, 'button', number === total ? 'Voir mon score' : 'Continuer', 'quiz-next');
         go.onclick = () => { if (question === current && !paused) next(); };
+        const studyBreak = !repair && number % 5 === 0 && number < total && offerStudy(() => {
+          bar.hidden = false;
+          next();
+        });
+        if (!studyBreak && !(total === Infinity && number % 15 === 0)) delete go.dataset.advance;
         go.focus();
       };
     }

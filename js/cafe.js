@@ -1,3 +1,4 @@
+import { grade, itemKey, rollDay } from './store.js';
 import { playAnswer } from './playback.js';
 import { guidance } from './lesson.js';
 import { verbButton } from './verb-sheet.js';
@@ -102,6 +103,12 @@ export function openCafe(st, persist) {
 
     function correct(right) {
       const independent = right && !assisted;
+      if (!right || independent) {
+        rollDay(st);
+        grade(st,itemKey('tomar','pres',person),right ? 3 : 0);
+        persist();
+        document.dispatchEvent(new Event('reviewchange'));
+      }
       if (independent) score++;
       else review.push(person);
       if (last) {

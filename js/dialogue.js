@@ -1,6 +1,7 @@
 import { playAnswer } from './playback.js';
 import { places } from './catalog.js';
 import { voiceChoices, pauseVoice } from './voice-input.js';
+import { reportChoice } from './review.js';
 import { load } from './store.js';
 
 // Each choice carries the next line in both languages. At a goal turn all
@@ -71,6 +72,11 @@ const sideTrips = [
     ['¡Sí! Muchas gracias.', 'Oui ! Merci beaucoup.', '¡Con gusto!', 'Avec plaisir !'],
     ['No, el mío está en mi bolsillo.', 'Non, le mien est dans ma poche.', 'Voy a preguntar de quién es.', 'Je vais demander à qui il appartient.']],
 ];
+
+// Only authored, scored intentions are eligible for later recall.
+const intention = ([es,fr]) => ({es,fr,contextOnly:true});
+export const dialogueTargets = Object.values(scenes).flatMap(scene =>
+  [...scene.paths.flatMap(path => path.slice(4)), ...scene.close.slice(2)].map(intention));
 
 function sceneFor(place) {
   const slug = typeof place === 'number' ? places[place]?.slug : place;
@@ -195,6 +201,7 @@ export async function openDialogue(place, lookup) {
         phrase(answer[0], answer[1]);
         playAnswer((correct || !target ? answer : target)[0]);
         if (!correct) {
+          reportChoice(intention(target),false);
           add(body, 'p', 'Pour exprimer ton intention', 'goal');
           phrase(target[0], target[1]);
         } else if (target) {

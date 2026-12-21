@@ -6,7 +6,7 @@ import { introduce } from './introduce.js';
 import { activities } from './catalog.js';
 import { goals, nextGoal } from './route-plan.js';
 import { voiceInput, voiceChoices, stopVoice, pauseVoice } from './voice-input.js';
-import { phrases, checkPhrase } from './situations.js';
+import { phrases, checkPhrase, venueReview } from './situations.js';
 import { openDialogue } from './dialogue.js';
 import { openSprint } from './sprint.js';
 import { makeQuiz } from './quiz.js';
@@ -344,8 +344,10 @@ export function renderContexts(root, requested, st, persist) {
         // Subjects in these venue frames are optional in Spanish.
         const expected=/^[¿¡]?(?:yo|tú|nosotros|nosotras)(?:\s|$)/iu.test(text.trim().normalize()) ? row.es : row.es.slice(row.es.indexOf(' ')+1);
         const correction=renderCorrection(result,text,expected);
-        document.dispatchEvent(new CustomEvent('word-repair',{detail:{expected,result:correction}}));
+        if(correction.expectedWord) document.dispatchEvent(new CustomEvent('word-repair',{detail:{expected,result:correction}}));
+        else reportChoice(venueReview(row,true),false);
       } else {
+        if(!ok) reportChoice(venueReview(row,full),false);
         add(result,'b',ok?'¡Muy bien! · Très bien !':grade==='accent'?'Attention à l’accent':'Le modèle');
         add(result,'p',row.es,'answer-model').lang='es';
         if(!ok && text) add(result,'p','Ta réponse · '+text);

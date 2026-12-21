@@ -1,4 +1,4 @@
-import { canAutoListen, micButton, playingSpeech, transcripts } from './mic.js';
+import { canAutoListen, captureAnswer, micButton, playingSpeech } from './mic.js';
 import { load } from './store.js';
 import { setMicActive } from './audio.js';
 
@@ -31,19 +31,20 @@ export function choiceIndex(text, labels, candidates = [text]) {
   return primary && hits.length === 1 ? hits[0] : -1;
 }
 
-export function voiceChoices(container, buttons, lang = 'es', auto = true) {
+export function voiceChoices(container, buttons, lang = 'es', auto = true, quick = false) {
   const options = [...buttons];
+  const match = (text,candidates) => choiceIndex(text, options.map(b => b.dataset?.answer ?? b.textContent), candidates);
   return voiceInput(container, (text, candidates) => {
-    const index = choiceIndex(text, options.map(b => b.dataset?.answer ?? b.textContent), candidates);
+    const index = match(text,candidates);
     const target = options[index];
     if (!target?.isConnected || target.disabled) return false;
     target.click();
-  }, lang, auto);
+  }, lang, auto, quick ? candidates => match(candidates[0],candidates)>=0 : undefined);
 }
 
 // Only one optional, single-utterance session can own a question. A returned
 // cleanup function belongs to this turn and cannot cancel its successor.
-export function voiceInput(container, onTranscript, lang = 'es', auto = true) {
+export function voiceInput(container, onTranscript, lang = 'es', auto = true, quick) {
   stopVoice();
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!locales[lang]) return noop;
@@ -72,11 +73,10 @@ export function voiceInput(container, onTranscript, lang = 'es', auto = true) {
     (dialog ? dialog.open && [...document.querySelectorAll('dialog[open]')].at(-1) === dialog
       : !document.querySelector('dialog[open]'));
   const retry = 'Réessaie ou réponds sans le micro.';
-  let active, timer, watchdog;
+  let active, timer;
 
   function pause(message = '') {
     clearTimeout(timer);
-    clearInterval(watchdog);
     const previous = active;
     active = null;
     if (previous) {
@@ -100,40 +100,29 @@ export function voiceInput(container, onTranscript, lang = 'es', auto = true) {
   function start() {
     if (!usable() || active) return;
     if (playingSpeech()) return pause('Attends la fin de la phrase.');
-    const failed = error => {
-      if (['not-allowed', 'service-not-allowed', 'NotAllowedError'].includes(error)) {
-        denied = true;
-        window.dispatchEvent(new Event('mic-denied'));
-        pause('Accès refusé. Réponds sans le micro.');
-      } else pause('Micro indisponible. ' + retry);
-    };
-    try {
-      const session = new Recognition();
-      active = session;
-      session.lang = locales[lang];
-      session.continuous = false;
-      session.interimResults = false;
-      session.maxAlternatives = 3;
-      session.onresult = event => {
-        if (session !== active) return;
-        if (!usable() || playingSpeech()) return pause();
-        const candidates = transcripts(event);
+    active = captureAnswer({
+      Recognition, lang:locales[lang], usable, quick, canRetry:() => !denied,
+      submit(candidates) {
         const text = candidates[0];
         pause();
-        if (!text || onTranscript(text, candidates) === false) {
-          status.textContent = text ? 'Entendu « ' + text + ' ». ' + retry : retry;
+        if (onTranscript(text, candidates) === false) {
+          status.textContent = 'Entendu « ' + text + ' ». ' + retry;
         } else cleanup();
-      };
-      session.onend = () => { if (session === active) pause(retry); };
-      session.onerror = e => { if (session === active) failed(e.error); };
-      micButton(button, true);
-      status.textContent = 'Je t’écoute en ' + languages[lang] + '.';
-      setMicActive(true);
-      watchdog = setInterval(() => {
-        if (!usable() || playingSpeech()) pause();
-      }, 150);
-      session.start();
-    } catch (e) { failed(e.name); }
+      },
+      fail(error) {
+        if (error==='interrupted') return pause();
+        if (error==='no-speech') return pause(retry);
+        if (['not-allowed', 'service-not-allowed', 'NotAllowedError'].includes(error)) {
+          denied = true;
+          window.dispatchEvent(new Event('mic-denied'));
+          pause('Accès refusé. Réponds sans le micro.');
+        } else pause('Micro indisponible. ' + retry);
+      },
+    });
+    micButton(button, true);
+    status.textContent = 'Je t’écoute en ' + languages[lang] + '.';
+    setMicActive(true);
+    active.start();
   }
 
   button.onclick = () => {

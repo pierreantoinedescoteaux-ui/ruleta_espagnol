@@ -192,3 +192,21 @@ test('local expression precedes optional production with a neutral equivalent',(
   assert.ok(one.turns.some(t=>t.prompt?.local));
   assert.ok(!one.turns.some(t=>t.options.some(o=>o.local)));
 });
+
+test('coffee and feelings rotate three storylines, keeping the latest decision',()=>{
+  for (const id of ['coffee','feel']) {
+    const first = Array.from({length:3},(_,sequence)=>play(id,[],{sequence,level:2}).turns[0].aim);
+    assert.equal(new Set(first).size,3);
+  }
+  const stress=play('feel',[0,1],{sequence:1});
+  assert.match(stress.reply.es,/Escríbeme/);
+  const family=play('feel',[1,1,0],{sequence:2});
+  assert.match(family.turns[2].prompt.es,/escribimos/);
+  assert.match(family.reply.es,/escribí/);
+  const snack=play('coffee',[0,1],{sequence:1});
+  assert.match(snack.turns[2].prompt.es,/leche/);
+  assert.match(snack.reply.es,/pan de queso/);
+  const music=play('coffee',[1,1,1],{sequence:2});
+  assert.match(music.turns[1].prompt.es,/cumbia/);
+  assert.match(music.reply.es,/próxima semana.*tú y yo/);
+});

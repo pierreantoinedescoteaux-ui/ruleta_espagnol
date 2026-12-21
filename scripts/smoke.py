@@ -635,13 +635,15 @@ def free_practice(page, url):
             page.locator('.free-round .quiz-choices').get_by_text(row['answer'], exact=True).click()
             page.wait_for_selector('.free-round .quiz-panel strong')
             assert row['reply'] in page.inner_text('.free-round .quiz-panel')
-            assert page.is_visible('.flow-celebration') == (turn==9)
-            if turn==9:
-                assert page.is_visible('.flow-celebration .flow-exit')
             page.click('.free-round .quiz-next')
-            # Both the old five-question boundary and the milestone lead directly on.
+            if turn==9:
+                assert '10 / 10' in page.inner_text('.round-result')
+                assert 'XP' in page.inner_text('.round-result')
+                assert page.locator('.round-stars span').count()==3
+                assert page.is_hidden('.round-summary .advance-pause')
+                page.click('.round-summary .quiz-next')
             page.wait_for_selector('.free-round .quiz-choices button')
-            assert page.is_hidden('.flow-celebration')
+            assert page.is_hidden('.round-summary')
         assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
         page.click('.free-round header button:not(.quick-gear)')
 
@@ -706,25 +708,37 @@ def continuous_modes(page, url):
     for control in ['select[data-flow-mode]', '.flow-book', '.flow-sprint']:
         box = page.locator('.free-round ' + control).bounding_box()
         assert min(box['width'], box['height']) >= 44, (control, box)
-    # Mix should carry one meaning from recognition to a different full sentence.
-    fr = page.inner_text('.free-round h2')
-    word = page.inner_text('.free-round .new-cue strong')
-    page.locator('.free-round .quiz-choices').get_by_text(word, exact=True).click()
-    page.click('.free-round .quiz-next')
-    page.wait_for_selector('.free-round section[data-task=recall] .free-say input')
-    assert page.inner_text('.free-round h2') == fr
-    page.fill('.free-say input', word)
-    page.click('.free-say [type=submit]')
-    page.wait_for_selector('.free-round .quiz-panel')
-    page.click('.free-round .quiz-next')
-    page.wait_for_selector('.free-round section[data-task=gap] .free-line')
-    gap = flow_phrase(page)
-    assert gap['headword'] == word
-    page.locator('.free-round .quiz-choices').get_by_text(gap['answer'], exact=True).click()
-    page.click('.free-round .quiz-next')
+    # Recognize a group, retrieve it, then use it in different sentences.
+    words = {}
+    for _ in range(4):
+        fr = page.inner_text('.free-round h2')
+        word = page.inner_text('.free-round .new-cue strong')
+        words[fr] = word
+        page.locator('.free-round .quiz-choices').get_by_text(word, exact=True).click()
+        page.click('.free-round .quiz-next')
+    assert len(words)==4
+    for _ in range(4):
+        page.wait_for_selector('.free-round section[data-task=recall] .free-say input')
+        page.fill('.free-say input', words[page.inner_text('.free-round h2')])
+        page.click('.free-say [type=submit]')
+        page.wait_for_selector('.free-round .quiz-panel')
+        page.click('.free-round .quiz-next')
+    gaps = {}
+    for turn in range(4):
+        page.wait_for_selector('.free-round section[data-task=gap] .free-line')
+        gap = flow_phrase(page)
+        assert gap['headword'] in words.values()
+        gaps[gap['headword']] = gap['es']
+        page.locator('.free-round .quiz-choices').get_by_text(gap['answer'], exact=True).click()
+        page.click('.free-round .quiz-next')
+        if turn==1:
+            assert '10 / 10' in page.inner_text('.round-result')
+            assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).xp")==38
+            page.click('.round-summary .quiz-next')
+    assert len(gaps)==4
     page.wait_for_selector('.free-round section[data-task=full] .free-say input')
     full = flow_phrase(page)
-    assert full['headword'] == word and full['es'] != gap['es']
+    assert full['es'] != gaps[full['headword']]
     page.fill('.free-say input', full['es'])
     page.click('.free-say [type=submit]')
     page.wait_for_selector('.free-round .free-line.correct')
@@ -779,7 +793,7 @@ def continuous_modes(page, url):
     place = choose_line('Mejor nos vemos').removeprefix('Mejor nos vemos ').rstrip('.')
     reply = page.inner_text('.exchange-current .exchange-reply')
     assert 'el domingo' in reply and place in reply and pace.replace('tu ritmo','mi ritmo') in reply
-    assert page.is_hidden('.flow-celebration')
+    assert page.is_hidden('.round-summary')
     page.click('.exchange-next')
     page.wait_for_selector('.exchange[data-turn="1"] .exchange-input')
     assert page.is_visible(prompt)
@@ -924,11 +938,75 @@ def progression(page, url):
     assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).topicProgress.run.earned")==1
 
 
+def impulso(page, url):
+    mock_speech(page)
+    page.set_viewport_size({'width':360,'height':740})
+    page.goto(url)
+    page.wait_for_selector('#free-topics [data-free=run]')
+    assert page.locator('#free-topics [data-free]').count()>=30
+    page.click('#free-topics [data-free=theme-21]')
+    page.click('.topic-mix')
+    page.wait_for_selector('.free-round .new-cue')
+    assert page.locator('.flow-mode option').count()==3
+    page.click('.free-round .quick-gear')
+    assert page.input_value('#quick-settings [data-k=advanceSeconds]')=='3'
+    page.select_option('#quick-settings [name=flowPace]','2')
+    page.click('#quick-settings header button')
+    page.wait_for_selector('#quick-settings',state='detached')
+    target=page.inner_text('.free-round .new-cue strong')
+    options=page.locator('.free-round .quiz-choices button')
+    wrong=next(c for c in options.all_inner_texts() if c!=target)
+    page.locator('.free-round .quiz-choices').get_by_text(wrong, exact=True).click()
+    assert page.inner_text('.choice-miss s')==wrong
+    page.click('.advance-pause')
+    page.wait_for_timeout(3100)
+    assert page.is_visible('.choice-miss')
+    page.click('.advance-pause')
+    page.wait_for_selector('.free-round .quiz-choices button')
+    page.click('.free-round header button:not(.quick-gear)')
+    page.wait_for_selector('#btn-review')
+    assert page.inner_text('#weak-n')=='1'
+    page.click('#btn-review')
+    page.click('#weak-words summary')
+    assert page.inner_text('#weak-words li b')==target
+    page.click('#weak-words button')
+    page.fill('.recall input',target)
+    page.click('.recall button[type=submit]')
+    page.click('.recall header button:not(.quick-gear)')
+    page.wait_for_selector('#weak-words', state='hidden')
+    assert page.is_hidden('#btn-review2')
+    page.goto(url+'#accueil')
+    page.reload()
+    page.wait_for_selector('#free-topics [data-free=theme-21]')
+    assert page.locator('#free-topics [data-free]').first.get_attribute('data-free')=='theme-21'
+    page.click('#free-topics [data-free=theme-21]')
+    page.click('.topic-mix')
+    page.click('.free-round .quick-gear')
+    assert page.input_value('#quick-settings [name=flowPace]')=='2'
+    page.select_option('#quick-settings [data-k=advanceSeconds]','0')
+    page.click('#quick-settings header button')
+    page.click('.free-round .flow-book')
+    assert page.locator('.free-book summary').count()>=8
+    page.click('.free-book header button:not(.quick-gear)')
+    flow_mode(page,'words')
+    page.locator('.free-round .quiz-choices button').first.click()
+    assert page.is_hidden('.advance-pause')
+    page.click('.free-round header button:not(.quick-gear)')
+    page.goto(url+'#situations/gym')
+    page.click('[data-mode=phrases]')
+    page.select_option('.tense-pick','irA')
+    cue=page.inner_text('.context-fr')
+    page.click('.context-skip')
+    page.click('a[data-v=errors]')
+    page.click('#weak-words summary')
+    assert cue in page.inner_text('#weak-words ul')
+
+
 def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

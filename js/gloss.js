@@ -7,6 +7,10 @@ import { pauseVoice } from './voice-input.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  quede:"quedarse · que je reste", quédate:"quedarse · reste", solas:"a solas · en tête-à-tête / seul",
+  quieras:"querer · quand tu veux (cuando quieras)", llamémosla:"llamar · appelons-la",
+  escribirle:"écrire à quelqu’un / lui écrire", marcando:"marcar · en train de composer un numéro",
+  invitamos:"invitar · on invite", invítalos:"invitar · invite-les", seamos:"ser · que nous soyons",
   bacano:'super / cool · familier en Colombie',
   corrí:'correr · j’ai couru', prestas:'prestar · tu prêtes', rojos:'rouges', azules:'bleus / bleues',
   negros:'noirs', blancos:'blancs', roja:'rouge', negra:'noire', blanca:'blanche',

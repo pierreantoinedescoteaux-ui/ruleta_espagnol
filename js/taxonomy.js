@@ -201,7 +201,7 @@ export const sections = new Map([
   [11, ['Pronoms et adjectifs', 'users', 'pronoms|adjectifs|pronouns|adjectives']],
   [14, ['En situation', 'map-trifold', 'noms en situation|en contexte']],
   [19, ['Corps et nature', 'mountains', 'corps et nature|body and nature']],
-  [22, ['Pratique libre', 'chats', 'pratique libre|sujets|thèmes|free practice']],
+  [22, ['Activités et émotions', 'chats', 'pratique libre|sujets|thèmes|free practice']],
 ]);
 
 // These lists are discoverable through search without putting dozens of

@@ -1,6 +1,6 @@
 # Ruleta handoff
 
-**Compás 1.16.0 • feature/compas.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Impulso 1.17.0 • feature/impulso.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
 
 Reviewed origin/main a66e427. Read CONTEXT.md for the original brief. The user wants a beginner-friendly first round and a more immersive Colombian setting. Preserve the existing French UI, offline support, local progress and active recall. Reuse suitable code and libraries. Prefer generated art for scenes.
 
@@ -145,3 +145,7 @@ The learner approved a shared practice flow after settling twelve questions. [Th
 ## Compás • topic levels and supporting vocabulary
 
 The learner chose a larger proportional foundation, independent evidence, three days per higher level, a four-mode 95% shortcut and permanent awards. [The practice brief](TOPIC-PRACTICE.md#approved-progression-and-initial-calibration) distinguishes the agreed rules from the numerical tuning. Flujo at d70e338 is the rollback point. Simulated mobile review led to three changes. Progrès now avoids implying today cannot count, common alternate date proposals work, and À revoir filters the book. The live site is unchanged.
+
+## Impulso • shared practice and feedback
+
+The learner asked for easier pacing, longer microphone capture, broader review and fewer repeated conversations. The common shelf now covers 26 topics and four collections. Generic Mix uses the same scheduler and level evidence as the three reviewed dialogue packs. See [topic practice](TOPIC-PRACTICE.md) for controls, score semantics, dialogue limits and the rollout boundary. The earlier Compás preview remains a rollback point.

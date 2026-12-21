@@ -79,6 +79,12 @@ export function applyTurn(st,task,result,{assisted=false,self=false}={}) {
     recordWord(st,card,right?(assisted?'guided':'seen'):'miss');
   }
   if(!right && text && (type==='full' || type==='recall')) queueRepair(st,expected,comparison);
+  // A wrong inflection enters conjugation review. Keep spelling slips in
+  // the isolated repair queue, and never blame the verb for unrelated words.
+  if(row?.inf && !right && (type==='gap' || !text || (scope==='primary' && comparison.status!=='close'))){
+    rollDay(st);
+    grade(st,itemKey(row.inf,row.tense,row.person),0);
+  }
   if(type==='full'){
     task.targetOutcome=scope==='other' ? success : scope==='unknown' ? 'self' : outcome;
     if (supportError) recordWord(st,support.card,supportError==='agreement'?'seen':'miss');

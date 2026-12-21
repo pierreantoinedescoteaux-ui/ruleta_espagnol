@@ -64,3 +64,20 @@ test('table examples distinguish shared forms and preserve pronouns and reflexiv
   assert.equal(tableExample('tomar', 'pres', 'ustedes').es, '¿Toman ustedes un tinto?');
   assert.equal(tableExample('salir', 'pret', 3).es, 'Salimos a bailar anoche.');
 });
+
+test('family follows the infinitive while the displayed pattern follows the whole tense', () => {
+  for (const [inf, tense, pattern, group] of [
+    ['hablar','pres','Régulier','-AR'],
+    ['tener','pres','Irrégulier','-ER'],
+    ['salir','pres','Irrégulier','-IR'],
+    ['salir','pret','Régulier','-IR'],
+    ['salir','cond','Irrégulier','-IR'],
+    ['oír','pres','Irrégulier','-IR'],
+    ['llegar','pret','Régulier','-AR'],
+    ['entrenar','irA','Infinitif','-AR'],
+  ]) {
+    const page = verbPage(inf,tense);
+    assert.equal(page.pattern,pattern,inf+' '+tense);
+    assert.equal(page.group,group,inf);
+  }
+});

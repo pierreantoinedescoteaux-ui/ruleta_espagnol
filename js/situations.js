@@ -79,6 +79,14 @@ export function phrases(place, tense) {
   }));
 }
 
+// The model is generated from public, reviewed slots. No learner input is
+// kept. The cue distinguishes the same verb used in different settings.
+export function venueReview(row, full) {
+  return full ? {es:row.es,fr:row.fr,contextOnly:true} : {
+    es:row.form, fr:row.fr+' · '+row.cue, example:row.es, translation:row.fr, contextOnly:true
+  };
+}
+
 function clean(text) {
   return text.normalize().toLowerCase().replace(/[¿?¡!.,:;]/g,' ').trim().replace(/\s+/g,' ');
 }

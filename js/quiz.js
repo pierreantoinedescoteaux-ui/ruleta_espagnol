@@ -58,7 +58,7 @@ export function makeQuiz(items) {
   };
 }
 
-export function openQuiz(group,st,save) {
+export function openQuiz(group,st,save,onAttempt) {
   const modal = document.createElement('dialog');
   modal.className = 'lex-quiz';
   modal.setAttribute('aria-label', 'Quiz · ' + group.title);
@@ -105,7 +105,7 @@ export function openQuiz(group,st,save) {
     example(panel, practice);
     if(st) add(body, 'button', 'Ces mots de mémoire', 'quiz-next').onclick = () => {
       modal.close();
-      openRecall(st,save,quiz.studied());
+      openRecall(st,save,quiz.studied(),false,onAttempt);
     };
     add(body, 'button', 'Rejouer', st?'quiz-back':'quiz-next').onclick = begin;
     add(body, 'button', 'Terminer', 'quiz-back').onclick = () => modal.close();
@@ -133,6 +133,7 @@ export function openQuiz(group,st,save) {
         const right = question.answer(es);
         if (right === undefined) return;
         reportChoice(item, right, number, assisted);
+        if (number <= 5) onAttempt?.('words', item.source || item, !right ? 'miss' : assisted ? 'help' : 'right');
         body.querySelector('.new-cue')?.remove();
         clearVoice();
         if (right) sfx.ok(); else sfx.miss();
@@ -161,4 +162,5 @@ export function openQuiz(group,st,save) {
   document.body.append(modal);
   modal.showModal();
   begin();
+  return modal;
 }

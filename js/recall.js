@@ -15,7 +15,7 @@ export function openRepairs(st,persist) {
   openRecall(st,persist,cards,true);
 }
 
-export function openRecall(st, persist, cards, repair = false) {
+export function openRecall(st, persist, cards, repair = false, onAttempt) {
   const queue = cards.slice(0,5);
   if (!queue.length) return;
   const modal = document.createElement('dialog');
@@ -100,6 +100,7 @@ export function openRecall(st, persist, cards, repair = false) {
       else again.push(card);
       if (!repair) {
         recordWord(st,card,unaided ? 'recalled' : 'help');
+        onAttempt?.('recall', card, unaided ? 'right' : helped || !text ? 'help' : 'miss');
         persist();
       } else if (unaided) {
         st.repairs = st.repairs.filter(row=>row.target!==card.es || row.cue!==card.cue);
@@ -122,7 +123,7 @@ export function openRecall(st, persist, cards, repair = false) {
       if (card.tip && !exact) add(feedback,'p',card.tip,'recall-tip');
       if (hasVoice()) add(feedback,'button','Écouter').onclick = () => speak([card.es,card.example].filter(Boolean),st.settings.rate);
       if (!repair) {
-        feedback.append(starButton(card));
+        if(!card.contextOnly) feedback.append(starButton(card));
         const due = st.wordReview[keyFor(card)].due;
         const date = new Date(due).toDateString() === new Date().toDateString()
           ? new Date(due).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})
@@ -163,4 +164,5 @@ export function openRecall(st, persist, cards, repair = false) {
   document.body.append(modal);
   modal.showModal();
   next();
+  return modal;
 }

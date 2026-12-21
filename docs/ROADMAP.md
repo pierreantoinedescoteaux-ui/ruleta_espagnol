@@ -1,6 +1,6 @@
 # Ruleta roadmap
 
-**Current test build • Compás 1.16.0 • `feature/compas`**
+**Current test build • Impulso 1.17.0 • `feature/impulso`**
 [Learning grid](LEARNING-GRID.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
@@ -16,12 +16,14 @@
 | Ready to test | Say the missing part or the full line. Choose **Phrase entière** for production. Search *générateur* to find all three topics. | Check automatic listening after playback, corrections and saved preferences on a phone. Open the gear during a question. |
 | Ready to test | **Mots à reprendre** drills a single missed word in its sentence. Tap Spanish reading text for a French gloss. | A verified miss still counts. Speech uncertainty alone never schedules a retry. The shared table changes examples with tense and person. |
 | Editor tool | [Draft a unit](UNIT-DRAFTS.md) from existing catalog and dictionary matches. | Review the senses, bilingual frames and partner replies. Check every combination before release. |
+| Ready to test | **Mes erreurs** groups missed words, expressions, context repairs and verbs. | Clear an item by recall. Try a mistake in Gym, Sprint or an unfinished exchange. |
+| Ready to test | **Mix** uses groups of 2, 4 or 6 per topic. The default is 4. Continue manually at a stars and XP checkpoint. | Check the slowdown suggestion and the three-second countdown. Open the gear to change or disable automatic progression. |
 | Ready to test | [Pratique libre](TOPIC-PRACTICE.md) via home tiles or Lexique. Course à pied, Émotions and Au café each offer Mix, focused practice, Sprint and a book. | 395 distinct catalog cards. 85 patterns produce 694 bilingual prompts. Choose a tense detour and return to the original question. |
 | Ready to test | Guided first encounters, separate recall history, reversible Je connais and early warnings for duplicate entries. | Try Mots → Ces mots de mémoire. Four recalled answers enable Sprint in that set. Check a favorite, new card and imported alternative sense. |
-| Ready to test | Sprint offers 5, 30 or continuous play. The music holds through errors. Musicians join at 5, 11, 18 and 26. Gym celebrates five successes. | A pair joins the longer Sprint in stages and turns at full-band completion. Test timing, voice and volume on a physical phone. |
+| Ready to test | Sprint offers 5, 30 or continuous play. Extend rounds or add two words through untimed recall. The music holds through errors. Musicians join at 5, 11, 18 and 26. Gym celebrates five successes. | A pair joins the longer Sprint in stages and turns at full-band completion. Test timing, voice and volume on a physical phone. |
 | Ready to test | [Continuous practice and dialogue](TOPIC-PRACTICE.md#generator-decisions) in three topics. Choose Dialogue to start a conversation. | Renegotiate one detail without losing the others. Try a new formulation, compare and self-validate. Check the pacing of Mix and the usefulness of grammar help. |
-| Ready to test | [Three levels and Libre](TOPIC-PRACTICE.md#progressive-practice-and-local-spanish). Open Progrès in any of the three topics. | Check saved rings, the four-mode shortcut, natural alternate answers and the À revoir filter. Verify that a color error leaves the shoe target intact. |
-| Ready to test | Running conversations before, during and after a run. Local expressions appear with register and neutral alternatives. | Try rescheduling, shortening a run after knee pain, comparing results and exchanging contact details. |
+| Ready to test | [Three levels and Libre](TOPIC-PRACTICE.md#progressive-practice-and-local-spanish). Open Progrès across 26 topics and four collections. Only reviewed dialogue packs offer the four-mode shortcut. | Check saved rings, the four-mode shortcut, natural alternate answers and the À revoir filter. Verify that a color error leaves the shoe target intact. |
+| Ready to test | Three conversation scenarios per pack. Reopening an unfinished conversation advances the scene order. Local expressions appear with register and neutral alternatives. | Try rescheduling, shortening a run after knee pain, comparing results and exchanging contact details. |
 | Next • depth | [Generator audit](GENERATOR-AUDIT.md) · Use tester feedback to tune pacing. Extend the 20 remaining single-prompt targets in Café and Émotions. | Review Gym and Salsa drafts before shipping. Reuse conversational decisions and linked vocabulary. |
 | Following • coverage | [Audit new topics](DATA-ENRICHMENT.md), starting with people and family. | Review French, register, CEFR evidence and attribution. Reuse sense keys. Add new practice through data. |
 | Then | Broaden topic and venue free play, plus a small picture pilot. | Reuse the same tools in Gym and additional subjects. Expand reviewed coverage before adding more venues. Check meaning, offline size and licensing. |
@@ -30,7 +32,7 @@
 
 ## Current planning decision
 
-Prioritize vocabulary depth, more natural exchanges and reliable practice before the full curriculum. Keep the grammar map in Compás. Later, selecting a city on the Colombia map should open its own street map with a sequence of venues and lessons. Keep direct practice open. Move the 24 verb steps to a separate path when a general course is playable, preserving progress and badges.
+Prioritize vocabulary depth, more natural exchanges and reliable practice before the full curriculum. Keep the grammar map in Impulso. Later, selecting a city on the Colombia map should open its own street map with a sequence of venues and lessons. Keep direct practice open. Move the 24 verb steps to a separate path when a general course is playable, preserving progress and badges.
 
 ## Working agreement
 

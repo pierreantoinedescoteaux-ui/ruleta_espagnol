@@ -32,6 +32,8 @@
 <link rel="stylesheet" href="css/search.css">
 <link rel="stylesheet" href="css/free.css">
 <link rel="stylesheet" href="css/flow.css">
+<link rel="stylesheet" href="css/advance.css">
+<link rel="stylesheet" href="css/impulso.css">
 <link rel="stylesheet" href="css/exchange.css">
 <link rel="stylesheet" href="css/lift.css">
 </head>
@@ -191,7 +193,7 @@
       </div>
       <div id="answer-verb"></div>
       <p class="gq">Comment c’était ?</p>
-      <button id="continue" class="big go" hidden>Continuer</button>
+      <button id="continue" data-advance class="big go" hidden>Continuer</button>
       <div class="grades">
         <button data-g="0" class="g0">Raté</button>
         <button data-g="1" class="g1">Hésitant</button>
@@ -227,6 +229,8 @@
 <section id="v-errors" class="view" hidden>
   <div class="wrap">
     <div class="view-heading"><h2>Mes erreurs</h2></div>
+    <div id="weak-words" hidden><button class="big go"></button><details><summary>Voir les mots</summary><ul class="weak"></ul></details></div>
+    <div id="weak-phrases" hidden><button class="big go"></button><details><summary>Voir les phrases</summary><ul class="weak"></ul></details></div>
     <button id="btn-review2" class="big go">Réviser</button>
     <ul id="weak" class="weak"></ul>
   </div>
@@ -251,6 +255,7 @@
       <label>Réponse<select data-k="mode"><option value="voice">Voix</option><option value="type">Clavier</option></select></label>
       <label>Micro automatique<input type="checkbox" role="switch" data-k="autoMic" aria-describedby="mic-privacy"></label>
       <p id="mic-privacy">Ton navigateur peut transmettre ta voix au service de transcription.</p>
+      <label>Suite automatique<select data-k="advanceSeconds"><option value="0">Manuelle</option><option value="2">2 s</option><option value="3">3 s</option><option value="5">5 s</option><option value="8">8 s</option><option value="12">12 s</option></select></label>
       <label>Lecture automatique<input type="checkbox" role="switch" data-k="autoplay"></label>
       <label>Débit<select data-k="rate"><option value="lent">Lent</option><option value="normal">Normal</option><option value="natif">Natif</option></select></label>
       <button id="btn-test-voice" aria-label="Écouter la voix" title="Écouter la voix">
@@ -273,7 +278,7 @@
       <label class="chip file">Importer<input id="imp" type="file" accept=".json,application/json"></label>
     </div>
     <p id="save-msg" role="status" class="sub"></p>
-    <p class="release">Ruleta · Compás · 1.16.0</p>
+    <p class="release">Ruleta · Impulso · 1.17.0</p>
   </div>
 </section>
 

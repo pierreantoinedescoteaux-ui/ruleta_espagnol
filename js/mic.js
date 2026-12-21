@@ -29,6 +29,135 @@ export function micButton(button, active, label) {
     : '<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="1" width="8" height="14" rx="4" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>');
 }
 
+// Web Speech can split a single reply into multiple final segments. Keep the
+// leading hypothesis from each segment together. Secondary hypotheses can
+// veto a choice but are never used in place of the primary transcription.
+function utterance(parts) {
+  const main = parts.map(part => part[0]);
+  const phrases = new Set([main.join(' ')]);
+  parts.forEach((part, i) => {
+    for (const alternative of part.slice(1)) {
+      const variant = main.slice();
+      variant[i] = alternative;
+      phrases.add(variant.join(' '));
+    }
+  });
+  return [...phrases];
+}
+
+// One answer can span a short pause, but cannot continue into a different
+// question. A few browsers end before the learner has even begun speaking.
+export function captureAnswer({Recognition, lang, usable, canRetry, submit, fail, quick}) {
+  const parts = [];
+  const backoff = [300, 850, 1700, 2400];
+  let current, restart, settle, watchdog, idle, stopped = false;
+  let started, retries = 0, speaking = false, resumed = false;
+  function abort() {
+    if (stopped) return;
+    stopped = true;
+    clearInterval(watchdog);
+    clearTimeout(restart);
+    clearTimeout(settle);
+    clearTimeout(idle);
+    try { current?.abort(); } catch { /* Already ended. */ }
+  }
+  function live() {
+    if (stopped) return false;
+    if (usable() && !playingSpeech()) return true;
+    abort();
+    fail('interrupted');
+    return false;
+  }
+  function finish(candidates) {
+    if (!live()) return;
+    abort();
+    submit(candidates);
+  }
+  function activity() {
+    clearTimeout(settle);
+    clearTimeout(idle);
+    speaking = true;
+    // Renew on speech, including interim results. Never turn an unfinished
+    // transcript into a graded answer if the recognizer falls silent.
+    idle = setTimeout(() => { if (live()) fail('no-speech'); }, 20000);
+  }
+  function failed(error) {
+    // A mobile engine may refuse an immediate second start. The original
+    // settled phrase is still usable unless access itself was denied.
+    if (resumed && !speaking && !['not-allowed','service-not-allowed','NotAllowedError'].includes(error)) return;
+    fail(error);
+  }
+  function start() {
+    if (!live()) return;
+    const first = !retries && !resumed;
+    if (!first && !canRetry()) return fail('no-speech');
+    started ??= Date.now();
+    try {
+      const session = current = new Recognition();
+      session.lang = lang;
+      session.continuous = true;
+      session.interimResults = true;
+      session.maxAlternatives = 3;
+      const own = () => !stopped && session === current;
+      let finalized = 0;
+      session.onstart = () => {
+        if (!own()) return;
+        if (first) started = Date.now();
+        if (!resumed) idle = setTimeout(() => {
+          if (own() && live()) fail('no-speech');
+        }, Math.max(0, 9000-(Date.now()-started)));
+      };
+      session.onspeechstart = () => { if (own() && live()) activity(); };
+      session.onresult = event => {
+        if (!own() || !live()) return;
+        if (event.results.length<=finalized) return;
+        activity();
+        // results is cumulative. Only newly finalized segments are durable.
+        for (let i = finalized; i < event.results.length; i++) {
+          if (event.results[i].isFinal === false) return;
+          const options = transcripts({results:event.results, resultIndex:i});
+          if (options.length) parts.push(options);
+          finalized++;
+        }
+        if (!parts.length) return;
+        speaking = false;
+        const candidates = utterance(parts);
+        // Older engines without a final/interim distinction supply one
+        // completed utterance. Timed play also accepts a clear choice now.
+        if (event.results[event.resultIndex ?? 0]?.isFinal == null || quick?.(candidates))
+          return finish(candidates);
+        settle = setTimeout(() => finish(candidates), 1250);
+      };
+      function ended(error='no-speech') {
+        if (!own() || !live()) return;
+        current = null;
+        clearTimeout(idle);
+        if (error !== 'no-speech') return failed(error);
+        // Some mobile engines ignore continuous and close after a single
+        // final segment. Try once to hear the rest within the same pause.
+        // The original settle timer still commits the prefix if quiet.
+        if (parts.length && !speaking) {
+          if (!resumed && canRetry()) {
+            resumed = true;
+            restart = setTimeout(start, 150);
+          }
+          return;
+        }
+        const remaining = 6000-(Date.now()-started);
+        if (speaking || !canRetry() || remaining<=0 || retries>=backoff.length) return fail(error);
+        restart = setTimeout(start, Math.min(remaining,backoff[retries++]));
+      }
+      session.onend = () => ended();
+      session.onerror = event => ended(event.error);
+      session.start();
+    } catch (error) { failed(error.name); }
+  }
+  return {abort, start() {
+    watchdog = setInterval(live, 150);
+    start();
+  }};
+}
+
 // Each tap owns its recognition instance. Late events from an old turn are ignored.
 export function setupMic(onResult, activeChanged = () => {}) {
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -51,7 +180,7 @@ export function setupMic(onResult, activeChanged = () => {}) {
   button.setAttribute('aria-describedby', notice.id);
   root.replaceChildren(button, notice, status);
 
-  let active = null, timer, watchdog, denied = false;
+  let active = null, timer, denied = false;
   const usable = () => !button.disabled && !document.hidden && !root.closest?.('[hidden]') && !document.querySelector?.('dialog[open]');
   window.addEventListener?.('pagehide', () => clear());
   // The first reel can land before the browser dispatches the opening
@@ -78,7 +207,6 @@ export function setupMic(onResult, activeChanged = () => {}) {
   }
   function clear(message = '') {
     clearTimeout(timer);
-    clearInterval(watchdog);
     const previous = active;
     if(previous) activeChanged(false);
     active = null;
@@ -111,49 +239,26 @@ export function setupMic(onResult, activeChanged = () => {}) {
     if (!usable()) return clear();
     if (playingSpeech()) return clear('Attends la fin de la phrase.');
     if (active) return clear('Écoute annulée.');
-    try {
-      const session = new Recognition();
-      session.lang = 'es-CO';
-      session.continuous = false;
-      session.interimResults = false;
-      session.maxAlternatives = 3;
-      session.onresult = event => {
-        if (active !== session) return;
-        if (!usable() || playingSpeech()) return clear();
-        const candidates = transcripts(event);
-        const text = candidates[0];
-        if (!text) return clear(retry);
+    active = captureAnswer({
+      Recognition, lang:'es-CO', usable, canRetry:() => !denied,
+      submit(candidates) {
         reset();
-        onResult(text, candidates);
-      };
-      session.onerror = event => {
-        if (active !== session) return;
-        if (['not-allowed','service-not-allowed'].includes(event.error)) {
+        onResult(candidates[0], candidates);
+      },
+      fail(error) {
+        if (error==='interrupted') return clear();
+        if (error==='NotAllowedError') error='not-allowed';
+        if (['not-allowed','service-not-allowed'].includes(error)) {
           denied = true;
           window.dispatchEvent?.(new Event('mic-denied'));
         }
-        clear(errors[event.error] || retry);
-      };
-      session.onend = () => {
-        if (active === session) {
-          activeChanged(false);
-          active = null;
-          clear(retry);
-        }
-      };
-      active = session;
-      micButton(button, true);
-      watchdog = setInterval(() => { if (!usable() || playingSpeech()) clear(); }, 150);
-      status.textContent = 'Je t’écoute. Parle en espagnol.';
-      activeChanged(true);
-      session.start();
-    } catch (error) {
-      if (error.name === 'NotAllowedError') {
-        denied = true;
-        window.dispatchEvent?.(new Event('mic-denied'));
-        clear(errors['not-allowed']);
-      } else clear(errors['audio-capture']);
-    }
+        clear(errors[error] || (error==='no-speech' ? retry : errors['audio-capture']));
+      },
+    });
+    micButton(button, true);
+    status.textContent = 'Je t’écoute. Parle en espagnol.';
+    activeChanged(true);
+    active.start();
   };
   clear();
   return { reset, ready, autoStart };

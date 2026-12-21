@@ -58,7 +58,12 @@ export function verbPage(inf, tense = 'pres') {
     return { subject, kind: 'ending', prefix: form.slice(0, stemSize), mark: form.slice(stemSize), suffix: '' };
   });
   const variants = rows.filter(r => r.kind === 'variant').length;
-  return { inf, fr: v.fr, rows, rule: ruleFor(v, tense, forms, variants) };
+  // A spelling change that preserves the sound (llegué, busqué, empecé)
+  // need not mark the entire past tense as irregular.
+  const spelling = tense === 'pret' && variants === 1 && /[cgz]ar$/.test(inf);
+  const pattern = tense === 'irA' ? 'Infinitif' : variants && !spelling ? 'Irrégulier' : 'Régulier';
+  const group = '-' + family(v).toUpperCase();
+  return { inf, fr: v.fr, rows, pattern, group, rule: ruleFor(v, tense, forms, variants) };
 }
 
 export function verbButton(inf, { tense = 'pres', person, onOpen, onClose, label } = {}) {
@@ -191,10 +196,11 @@ export function showTable(panel, inf, tense, person) {
   function draw(delta) {
     index = (index + delta + tenses.length) % tenses.length;
     const key = tenses[index];
-    const { rows, rule } = verbPage(inf, key);
+    const { rows, rule, pattern, group } = verbPage(inf, key);
     const { name, fr } = TENSES[key];
     dialog.dataset.tense = key;
-    get('.verb-nav div').innerHTML = `<b lang="es">${name}</b><span>${fr} · ${index + 1}/${tenses.length}</span>`;
+    get('.verb-nav div').innerHTML = `<b lang="es">${name}</b><span>${fr} · ${index + 1}/${tenses.length}</span>
+      <strong class="verb-family" data-pattern="${pattern}">${pattern} · ${group}</strong>`;
     get('table').setAttribute('aria-label', inf + ' · ' + name);
     rows.forEach(({ kind, prefix, mark, suffix }, i) => {
       lines[i].cells[1].innerHTML = `${prefix}<span class="verb-${kind}">${mark}</span>${suffix}`;

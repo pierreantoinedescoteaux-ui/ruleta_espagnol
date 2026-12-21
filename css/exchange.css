@@ -46,3 +46,20 @@
 @media(prefers-reduced-motion:no-preference) {
   .exchange-current .exchange-line {animation:response-in .2s ease-out}
 }
+.exchange-tools { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0 }
+.lex-quiz .exchange-unknown,
+.lex-quiz .exchange-notice button:not(.exchange-option) {
+  padding:8px 10px;
+  font-size:15px;
+  font-weight:800;
+  min-height:44px;
+  color:var(--plum);
+  background:#f4e6d4;
+}
+.lex-quiz .exchange-notice { display:flex; flex-wrap:wrap; gap:6px }
+.lex-quiz .exchange-notice > :is(span,b,small,div) { width:100% }
+.lex-quiz .exchange-notice :is(.exchange-continue,.exchange-self):not(.exchange-option) { background:var(--sun) }
+.exchange-reference { padding:10px 12px; background:white; color:var(--plum); border-radius:14px }
+.exchange-reference [lang=es] { font-size:17px; font-weight:850 }
+.exchange-reference button { margin-top:6px }
+.exchange-correction { background:#fff0e9; border:1px solid #cf8697 }

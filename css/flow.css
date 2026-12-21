@@ -35,28 +35,17 @@
 .flow-progress progress::-webkit-progress-bar {background:#eddfca}
 .flow-progress progress::-webkit-progress-value {background:var(--teal); border-radius:9px}
 .flow-progress progress::-moz-progress-bar {background:var(--teal); border-radius:9px}
-.flow-filters,.flow-celebration {
+.flow-filters {
   display:flex; align-items:center; justify-content:space-between; gap:5px;
   font-weight:800; line-height:1.25; font-size:14px;
 }
 .flow-filters {padding-left:3px; border-bottom:1px solid #e9ddc9}
-.flow-filters .flow-clear,.flow-celebration .flow-exit {
+.flow-filters .flow-clear {
   min-height:44px; padding:5px 10px; flex:none; white-space:nowrap; font-size:14px;
   background:transparent; color:var(--teal); text-decoration:underline; text-underline-offset:3px;
 }
-.flow-celebration {
-  background:#ffecae; margin:8px 0 0; padding:0 4px 0 13px; border-radius:14px;
-}
-.flow-celebration strong {font-weight:900}
-.flow-celebration strong::before {content:'★'; color:#af2356; margin-right:6px; display:inline-block}
-.flow-celebration .flow-exit {color:#821d48}
 @media(prefers-reduced-motion:no-preference) {
-  .flow-celebration strong::before {animation:flow-star .68s ease-out}
   .flow-progress progress::-webkit-progress-value {transition:width .25s}
-}
-@keyframes flow-star {
-  from {transform:scale(.4) rotate(-75deg)}
-  60% {transform:scale(1.6) rotate(12deg)}
 }
 @media(max-width:425px) {
   .flow-bar .flow-book {font-size:0; gap:0; width:44px; padding:0}
@@ -138,3 +127,14 @@
 @media(max-width:360px) {
   .free-tiles .topic-ring + b {display:grid; place-items:center; min-height:2.16em}
 }
+
+.flow-slowdown {
+  display:flex; align-items:center; gap:6px; margin-top:9px; padding:7px 8px 7px 12px;
+  border-radius:16px; background:#ffe6b5; color:var(--plum);
+}
+.flow-slowdown strong {flex:1; font:800 15px/1.2 Nunito,system-ui,sans-serif}
+.flow-slowdown button {
+  min-width:48px; min-height:44px; padding:6px 10px; border-radius:12px;
+  color:var(--plum); background:#fff8e7; font:900 15px Nunito,system-ui,sans-serif;
+}
+.flow-slowdown .flow-yes {background:var(--teal); color:white}

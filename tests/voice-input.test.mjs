@@ -117,6 +117,64 @@ test('unsupported browser keeps a usable fallback without a live listener', t =>
   assert.equal(host.child.isConnected,false);
 });
 
+function result(final,...values) {
+  return Object.assign(values.map(transcript=>({transcript})),{isFinal:final});
+}
+
+test('typed edits and navigation cancel a partial answer and pending restart',t=>{
+  const {host,sessions}=fixture(t,true);
+  t.mock.timers.enable({apis:['Date','setTimeout','setInterval']});
+  voiceInput(host,()=>assert.fail('unfinished answer'));
+  t.mock.timers.tick(450);
+  sessions[0].onresult({results:[result(true,'Mañana')]});
+  host.dispatchEvent(new Event('input'));
+  t.mock.timers.tick(1500);
+  assert.ok(sessions[0].stopped);
+  host.child.children[0].onclick();
+  sessions[1].onend();
+  window.dispatchEvent(new Event('hashchange'));
+  t.mock.timers.tick(5000);
+  assert.equal(sessions.length,2);
+});
+
+test('Sprint submits only a clear final choice immediately, leaving ambiguous ones unscored',t=>{
+  const {host,sessions}=fixture(t,false);
+  t.mock.timers.enable({apis:['Date','setTimeout','setInterval']});
+  const selected=[];
+  const choices=['Sí','Si','El café'].map(textContent=>({
+    textContent,isConnected:true,click(){selected.push(textContent)}
+  }));
+  voiceChoices(host,choices,'es',false,true);
+  const [button]=host.child.children;
+  button.onclick();
+  sessions[0].onresult({results:[result(false,'El café')]});
+  t.mock.timers.tick(1300);
+  assert.deepEqual(selected,[]);
+  sessions[0].onresult({results:[result(true,'Sí','Si')]});
+  t.mock.timers.tick(1300);
+  assert.deepEqual(selected,[]);
+  button.onclick();
+  sessions[1].onresult({results:[result(true,'El café')]});
+  assert.deepEqual(selected,['El café']);
+  sessions[1].onend();
+  t.mock.timers.tick(1000);
+  assert.equal(sessions.length,2);
+});
+
+test('multiple speech segments preserve ambiguity between similar phrases',t=>{
+  const {host,sessions}=fixture(t,false);
+  t.mock.timers.enable({apis:['Date','setTimeout','setInterval']});
+  const answers=[];
+  voiceInput(host,(answer,candidates)=>answers.push([answer,candidates]));
+  host.child.children[0].onclick();
+  const first=result(true,'El','Él');
+  sessions[0].onresult({results:[first]});
+  t.mock.timers.tick(800);
+  sessions[0].onresult({resultIndex:1,results:[first,result(true,'café','cafe')]});
+  t.mock.timers.tick(1300);
+  assert.deepEqual(answers,[['El café',['El café','Él café','El cafe']]]);
+});
+
 test('denial suppresses future automatic attempts', t => {
   const { host, sessions } = fixture(t, true);
   t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });

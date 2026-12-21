@@ -3,7 +3,10 @@ import { setupGloss } from './gloss.js';
 import { setupQuickSettings } from './quick-settings.js';
 import { compareAnswer, renderCorrection } from './correction.js';
 import { setupPlayback } from './playback.js';
-import { freeTiles, openFree, refreshRings } from './free.js';
+import { mountTopics, refreshTopicRings } from './topics.js';
+import { setupAdvance } from './advance.js';
+import { mistakes } from './mistakes.js';
+import { openFree } from './free.js';
 import { setupSearch } from './search.js';
 import { goals, route as venueOrder } from './route-plan.js';
 import { verbButton } from './verb-sheet.js';
@@ -39,9 +42,14 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   const persist = () => { if (store.save(st)) return true; $('save-msg').textContent = 'Attention : ce navigateur ne peut pas sauvegarder. Exporte ta progression.'; return false; };
   setupStars(st, persist);
   setupPlayback(st);
-  freeTiles($('free-topics'),st,persist);
+  setupAdvance(st);
+  mountTopics($('free-topics'),st,persist);
 
   function refreshReview() {
+    const snapshot = mistakes(st);
+    $('weak-n').textContent = snapshot.total;
+    $('btn-review').hidden = !snapshot.total;
+    if (sceneView === 'errors') renderErrors(snapshot);
     const repair = document.getElementById('repair-review');
     repair.hidden = !st.repairs.length;
     repair.textContent = 'Mots à reprendre · ' + st.repairs.length;
@@ -66,7 +74,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   document.addEventListener('reviewchange',()=>{
     refreshReview();
     if (sceneView==='home') renderHome();
-    else refreshRings(st);
+    else refreshTopicRings(st);
   });
   document.addEventListener('wordschange',refreshReview);
   document.addEventListener('visibilitychange',()=>{if (!document.hidden) refreshReview()});
@@ -232,7 +240,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     }
   }
   function renderHome() {
-    refreshRings(st);
+    refreshTopicRings(st);
     cafeStatus();
     store.rollDay(st);
     renderJourney();
@@ -243,9 +251,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     $('goal-txt').textContent = `${Math.min(st.dayCount, st.settings.goal)} / ${st.settings.goal}`;
     $('goal-bar').style.width = Math.min(100, (st.dayCount / st.settings.goal) * 100) + '%';
     $('rank-line').textContent = r.name;
-    const weak = store.weakItems(st).length;
-    $('weak-n').textContent = weak;
-    $('btn-review').hidden = weak === 0;
+
     const due = store.dueCount(st);
     $('due-line').textContent = due ? `${due} carte${due > 1 ? 's' : ''} à revoir aujourd’hui.` : '';
   }
@@ -648,12 +654,36 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
 
   // ---------- errors ----------
   const TN = { pres: 'Presente', pret: 'Pretérito', irA: 'Ir a', fut: 'Futuro', cond: 'Condicional' };
-  function renderErrors() {
-    const w = store.weakItems(st);
+  function renderErrors({forms:w,words,repairs,total}=mistakes(st)) {
+    const renderGroup = (id, items, action, label, describe) => {
+      const group=$(id);
+      group.hidden = !items.length;
+      const btn=group.querySelector('button');
+      btn.textContent = label+' · '+items.length;
+      btn.onclick=action;
+      const list=group.querySelector('ul');
+      list.replaceChildren();
+      for (const item of items) {
+        const [es,detail]=describe(item);
+        const li=document.createElement('li');
+        const box=document.createElement('div');
+        const b=document.createElement('b');
+        b.lang='es';
+        b.textContent=es;
+        const sub=document.createElement('small');
+        sub.textContent=detail;
+        box.append(b,sub);
+        li.append(box);
+        list.append(li);
+      }
+    };
+    renderGroup('weak-words',words,()=>openRecall(st,persist,words),'Mots et expressions',item=>[item.es,item.fr]);
+    renderGroup('weak-phrases',repairs,()=>openRepairs(st,persist),'En contexte',row=>[row.target,row.cue]);
+    $('btn-review2').textContent='Conjugaisons · '+w.length;
     $('btn-review2').hidden = !w.length;
     const ul = $('weak');
     ul.innerHTML = '';
-    if (!w.length) { const li = document.createElement('li'); li.textContent = 'Aucune erreur à revoir.'; ul.append(li); return; }
+    if (!total) { const li = document.createElement('li'); li.textContent = 'Aucune erreur à revoir.'; ul.append(li); return; }
     w.slice(0, 60).forEach((it) => {
       const v = VERBS.find((x) => x.inf === it.inf);
       if (!v) return;
@@ -737,7 +767,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
 
   // ---------- events ----------
   $('btn-play').onclick = () => startGame(false);
-  $('btn-review').onclick = () => startGame(true);
+  $('btn-review').onclick = () => { location.hash='#erreurs'; };
   $('btn-review2').onclick = () => startGame(true);
   $('btn-quit').onclick = () => {
     if (game?.fromSearch) history.back();

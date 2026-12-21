@@ -1,4 +1,4 @@
-import { packs } from './free-data.js';
+import { packs, inFrench } from './free-data.js';
 
 const line = (es,fr,...alternatives) => alternatives.length ? {es,fr,alternatives} : {es,fr};
 const grammar = (inf,person=3,tense='pres') => ({inf,person,tense});
@@ -31,6 +31,11 @@ const practiceAims = {
 };
 const gentle = item => ['a un ritmo suave','a tu ritmo'].includes(item.es);
 const phases = [practiceAims.run, ['Faire une pause','Récupération'], ['Après la course','Garder le contact']];
+const chapters = {
+  run: phases,
+  feel:[practiceAims.feel, ['Retrouver son calme','Apaiser le stress'], ['État du moment']],
+  coffee:[practiceAims.coffee, ['Donner son avis','Partager'], ['Parler de musique','Se revoir']],
+};
 function phaseAt(sequence) {
   // The first two exchanges practise both sides of the invitation.
   return sequence === 0 ? 0 : (sequence-1)%phases.length;
@@ -42,7 +47,7 @@ function supported(pack, aims) {
 export function talkWords(id,{sequence}={}) {
   const pack = packs.find(p=>p.id===id);
   if (!pack) return [];
-  const aims = id !== 'run' ? practiceAims[id] : sequence == null ? phases.flat() : phases[phaseAt(sequence)];
+  const aims = sequence == null ? chapters[id].flat() : chapters[id][id==='run' ? phaseAt(sequence) : sequence%3];
   return supported(pack,aims);
 }
 
@@ -50,6 +55,7 @@ export function talkWords(id,{sequence}={}) {
 // Use whole tokens, keep accents and exclude every partner utterance.
 const surface = text => ' '+text.toLowerCase().normalize().replace(/[^\p{L}]+/gu,' ').trim()+' ';
 const variants = {
+  'tus consejos':['tu consejo'],
   sentir:['sentí','sientes'], salir:['salimos'], poder:['puedo','puedes'], pedir:['pides'],
   hacer:['hacemos','hagamos'], necesitar:['necesito','necesitas'], preferir:['prefiero'],
   querer:['quiero'], parar:['paremos'], descansar:['descansemos'], buscar:['busco'],
@@ -59,7 +65,7 @@ function evidence(pack,option) {
   const hits = [];
   for (const {es} of pack.items) {
     const forms = [es,...(variants[es] || [])];
-    if (['la alegría','la rabia','la tristeza','el miedo'].includes(es)) forms.push(es.split(' ')[1]);
+    if (['la alegría','la rabia','la tristeza','el miedo'].includes(es) && option.es.includes('sentí')) forms.push(es.split(' ')[1]);
     if (lines.every(text=>forms.some(form=>text.includes(surface(form))))) hits.push(es);
   }
   return hits;
@@ -97,6 +103,10 @@ export function createExchange(id,{random=Math.random,initiator=true,focus='',pr
       const i = Math.floor(random()*options.length);
       [options[correct],options[i]] = [options[i],options[correct]];
       turn.target=i;
+      // Only a constrained intention has a target to revisit. Never infer a
+      // missed concept from a partner line or an open decision.
+      const targets=evidence(pack,{es:options[i].es});
+      turn.targets=targets.filter(es=>pack.items.find(item=>item.es===es)?.pos!=='Verbe');
     }
     return turn;
   }
@@ -316,11 +326,13 @@ export function createExchange(id,{random=Math.random,initiator=true,focus='',pr
     const need = prefer(needs);
     const other = pick(rest(needs,need));
     const needPrompt = line('¿Qué necesitas?', 'De quoi as-tu besoin ?');
+    const support = x=>line('Solo necesito '+x.es+'.','J’ai juste besoin de '+x.fr+'.',
+      'Necesito '+x.es+'.','Lo que necesito '+(x.es==='tus consejos'?'son ':'es ')+x.es+'.','Ahora mismo necesito '+x.es+'.',
+      'Necesito '+x.es+', por favor.',...(x.es==='tus consejos'
+        ? ['Me vendrían bien tus consejos.', '¿Me das tus consejos?', 'Quisiera escuchar tus consejos.',
+           'Necesito tu consejo.', 'Solo necesito tu consejo.', '¿Me das tu consejo?', 'Me gustaría escuchar tus consejos.'] : []));
     yield ask('Demander du soutien',regional && initiator ? withExpression(accept,needPrompt) : needPrompt,
-      'Exprime ton besoin · '+need.fr+'.',[
-        line('Solo necesito '+need.es+'.', 'J’ai juste besoin de '+need.fr+'.','Necesito '+need.es+'.'),
-        line('Solo necesito '+other.es+'.', 'J’ai juste besoin de '+other.fr+'.'),
-      ],grammar('necesitar',0),0);
+      'Exprime ton besoin · '+need.fr+'.',[support(need),support(other)],grammar('necesitar',0),0);
     yield* clarify(line('Perdón, no te escuché bien. ¿Dijiste «'+other.es+'»?',
       'Pardon, j’ai mal entendu. Tu as dit « '+other.fr+' » ?'),need,other);
     if (talk===0) {
@@ -336,9 +348,94 @@ export function createExchange(id,{random=Math.random,initiator=true,focus='',pr
     return confirm(day);
   }
 
-  const focusedPhase = id==='run' ? phases.findIndex(aims=>supported(pack,aims).includes(focus)) : -1;
-  const run = [running,during,after][focusedPhase<0 ? phaseAt(sequence) : focusedPhase];
-  const scene = ({run,feel:feelings,coffee})[id]();
+  function pair(aim) {
+    const pool=slots(aim);
+    const first=prefer(pool);
+    return [first,pick(rest(pool,first))];
+  }
+
+  function* stress() {
+    const causes=pair('Retrouver son calme');
+    const issue=causes[yield ask('Parler de ses difficultés',initiator ? undefined :
+      greet('¿Qué te cuesta manejar estos días?', 'Qu’est-ce qui est difficile à gérer ces jours-ci ?'),
+      'Dis ce que tu as du mal à gérer.',causes.map(x=>line('Me cuesta manejar '+x.es+'.',
+        'J’ai du mal à gérer '+x.fr+'.','Me cuesta mucho manejar '+x.es+'.')))];
+    const relief=pair('Apaiser le stress');
+    const answer=x=>line('Me ayuda '+x.es+'.',inFrench('Ça m’aide de @.',x.fr),'Para relajarme prefiero '+x.es+'.');
+    const reply = issue.es==='el cansancio'
+      ? line('¿Y qué te ayuda a descansar?', 'Et qu’est-ce qui t’aide à te reposer ?')
+      : line('¿Qué te ayuda en esos momentos?', 'Qu’est-ce qui t’aide dans ces moments-là ?');
+    yield ask('Se détendre',reply,'Explique ce qui t’aide · '+relief[0].fr+'.',relief.map(answer),undefined,0);
+    const together=yield ask('Accepter une présence',line('¿Quieres que me quede contigo?', 'Tu veux que je reste avec toi ?'),
+      'Accepte ou demande un moment pour toi.',[
+        line('Sí, quédate un rato.', 'Oui, reste un moment.', 'Sí, por favor.'),
+        line('Necesito un poco de calma.', 'J’ai besoin d’un peu de calme.', 'Prefiero estar a solas.'),
+      ]);
+    return together ? line('Claro. Escríbeme cuando quieras.', 'Bien sûr. Écris-moi quand tu veux.')
+      : line('Aquí estoy. No hay afán.', 'Je suis là. On a le temps.');
+  }
+
+  function* family() {
+    const moods=pair('État du moment');
+    const mood=moods[yield ask('Donner des nouvelles',initiator ? undefined :
+      greet('¿Cómo está tu hermana hoy?', 'Comment va ta sœur aujourd’hui ?'),
+      'Décris l’état de ta sœur aujourd’hui.',moods.map(x=>line('Mi hermana está '+x.es+'.',
+        'Ma sœur est '+x.fr+'.','Hoy está '+x.es+'.','Mi hermana se siente '+x.es+'.')),grammar('estar',2))];
+    const calm=['feliz','tranquila'].includes(mood.es);
+    const prompt=calm ? line('¡Qué bueno! ¿La llamamos?', 'Tant mieux ! On l’appelle ?')
+      : line('¿La llamamos para ver si necesita algo?', 'On l’appelle pour voir si elle a besoin de quelque chose ?');
+    const call=yield ask('Prendre contact',prompt,'Propose un appel ou un message.',[
+      line('Sí, llamémosla.', 'Oui, appelons-la.', 'Sí, vamos a llamarla.'),
+      line('Prefiero escribirle.', 'Je préfère lui écrire.', 'Mejor le escribimos.'),
+    ],grammar('preferir',0));
+    const later=yield ask('Choisir le moment',call ? line('¿Le escribimos ahora?', 'On lui écrit maintenant ?')
+      : line('¿La llamamos ahora?', 'On l’appelle maintenant ?'),'Dis si tu es disponible.',[
+        line('Sí, tengo tiempo.', 'Oui, j’ai le temps.', 'Sí, ahora.'),
+        line('Mejor esta noche.', 'Plutôt ce soir.', 'Esta noche.'),
+      ],grammar('tener',0));
+    return later ? line('Listo, esta noche.', 'D’accord, ce soir.') :
+      call ? line('Ya le escribí.', 'Je viens de lui écrire.') : line('Ya estoy marcando.', 'Je compose son numéro.');
+  }
+
+  function* tasting() {
+    const flavors=pair('Donner son avis');
+    const flavor=flavors[yield ask('Goûter le café',initiator ? undefined :
+      greet('¿Qué tal el café?', 'Il est comment, le café ?'),'Décris le goût de ton café.',
+      flavors.map(x=>line('Este café está muy '+x.es+'.','Ce café est très '+x.fr+'.','Está muy '+x.es+'.')),grammar('estar',2))];
+    const change=yield ask('Ajuster sa commande',line('¿Te gusta así de '+flavor.es+'?', 'Tu l’aimes aussi '+flavor.fr+' ?'),
+      'Garde ton café ou demande du lait.',[
+        line('Sí, así me gusta.', 'Oui, je l’aime comme ça.', 'Así está bien.'),
+        line('¿Me traes un poco de leche?', 'Tu m’apportes un peu de lait ?', 'Un poco de leche, por favor.'),
+      ]);
+    const snacks=pair('Partager');
+    const model=x=>line('¿Compartimos '+x.es+'?', 'On partage '+x.fr+' ?', '¿Quieres compartir '+x.es+'?');
+    yield ask('Partager un goûter',change ? line('Ya te traigo la leche. ¿Pedimos algo de comer?', 'Je t’apporte le lait. On commande à manger ?')
+      : line('¿Pedimos algo de comer?', 'On commande à manger ?'),'Propose de partager '+snacks[0].fr+'.',snacks.map(model),undefined,0);
+    return line('¡De una! Voy a pedir '+snacks[0].es+'.', 'Carrément ! Je vais commander '+snacks[0].fr+'.');
+  }
+
+  function* music() {
+    const styles=pair('Parler de musique');
+    const style=styles[yield ask('Parler de musique',initiator ? undefined :
+      greet('¿Qué música te gusta?', 'Quelle musique aimes-tu ?'),'Au café, parle de tes goûts musicaux.',
+      styles.map(x=>line('Me gusta '+x.es+'.','J’aime '+x.fr+'.','Me encanta '+x.es+'.')))];
+    const dates=pair('Se revoir');
+    const invite=line('Aquí ponen '+style.es.split(' ')[1]+' a menudo. ¿Cuándo volvemos?',
+      'Ici, on passe souvent '+style.fr.replace(/^la /,'de la ').replace(/^le /,'du ')+'. On revient quand ?');
+    const date=dates[yield ask('Se revoir',regional ? withExpression(cool,invite) : invite,
+      'Propose un moment pour revenir.',dates.map(x=>line('¿Volvemos '+x.es+'?', 'On revient '+x.fr+' ?', '¿Qué tal '+x.es+'?')),grammar('volver'))];
+    const more=yield ask('Inviter des amis',line('Perfecto. ¿Invitamos a mis amigos?', 'Parfait. On invite mes amis ?'),
+      'Accepte ou propose de rester à deux.',[
+        respond(cool,line('Sí, invítalos.', 'Oui, invite-les.', 'Sí, claro.')),
+        line('Prefiero que seamos solo dos.', 'Je préfère qu’on reste à deux.', 'Mejor solo tú y yo.'),
+      ],grammar('preferir',0));
+    return line('Nos vemos '+date.es+'. '+(more?'Solo tú y yo.':'Les aviso.'),
+      'On se voit '+date.fr+'. '+(more?'Rien que nous deux.':'Je les préviens.'));
+  }
+
+  const focusedPhase=chapters[id].findIndex(aims=>supported(pack,aims).includes(focus));
+  const phase=focusedPhase<0 ? (id==='run' ? phaseAt(sequence) : sequence%3) : focusedPhase;
+  const scene = {run:[running,during,after],feel:[feelings,stress,family],coffee:[coffee,tasting,music]}[id][phase]();
   let current = scene.next();
   return {
     get turn() { return current.done ? null : current.value; },

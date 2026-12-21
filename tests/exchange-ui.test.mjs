@@ -42,3 +42,39 @@ test('an invitation, acceptance or alternative date can be phrased naturally',()
   assert.equal(matchIntent(partner.turn,'¿Nos vemos el lunes?'),1);
   assert.equal(matchIntent(partner.turn,'¿Nos vemos el sábado?'),-1);
 });
+
+import { exchangeHint } from '../js/exchange-ui.js';
+
+test('requesting an opinion differs from asking for advice, even with a spelling error',()=>{
+  const scene=createExchange('feel',{focus:'tus consejos',random:()=>0,level:2});
+  scene.choose(0);
+  scene.choose(0);
+  const turn=scene.turn;
+  assert.deepEqual(turn.targets,['tus consejos']);
+  for(const phrase of ['Necessito tu opinión','Necesito tu opinion']) {
+    assert.equal(matchIntent(turn,phrase),-1);
+    const note=exchangeHint(turn,phrase);
+    assert.equal(note.kind,'meaning');
+    assert.match(note.message,/ton avis/);
+    assert.match(note.message,/tus consejos/);
+  }
+  assert.match(exchangeHint(turn,'necessito tu opinión').message,/un seul s/);
+  assert.equal(exchangeHint(turn,'necessito tus consejos').kind,'typo');
+  for(const phrase of ['Necesito tu consejo','¿Me das tus consejos?', 'Lo que necesito son tus consejos']) {
+    assert.equal(matchIntent(turn,phrase),turn.target,phrase);
+  }
+  assert.ok(scene.choose(turn.target).focusHit);
+});
+
+test('all reviewed alternatives remain unambiguous across the new scenes',()=>{
+  for(const id of ['coffee','feel']) for(const sequence of [0,1,2,3,4,5]) {
+    const scene=createExchange(id,{sequence,level:3,initiator:sequence%2===0,random:()=>0});
+    while(scene.turn) {
+      const turn=scene.turn;
+      turn.options.forEach((option,i)=>{
+        for (const text of [option.es,...option.alternatives || []]) assert.equal(matchIntent(turn,text),i,text);
+      });
+      scene.choose(turn.target??0);
+    }
+  }
+});

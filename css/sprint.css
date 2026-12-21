@@ -65,3 +65,9 @@
   .sprint-band.encore .sprint-pair::before,
   .sprint-band.encore .sprint-pair::after {animation:destello .42s .87s both}
 }
+.sprint .sprint-study {
+  display:block; width:100%; margin-top:8px; background:#fff0cb;
+  color:var(--plum); border:1px solid #ebc25e;
+}
+.sprint .quiz-body:has(.sprint-study) .quiz-next {margin-top:10px}
+.sprint .quiz-body:has(.sprint-more) button {min-height:44px;margin-top:6px}

@@ -267,3 +267,62 @@
 .note-meta {color:var(--quiet); font-size:14px}
 #v-lexicon .lex-example .note-remove {font-size:14px; color:var(--red)}
 .note-credit {display:flex; align-items:center; min-height:44px; color:var(--ink); font-size:13px}
+
+/* Home and Lexique share the same shelf and the same level history. */
+.topic-shelf {grid-column:1/-1; margin:0 auto 16px; width:100%; text-align:left}
+.topic-heading {display:flex; align-items:center; justify-content:space-between; gap:8px}
+.topic-heading strong {font:800 21px/1.15 "Baloo 2",Nunito,sans-serif}
+.topic-heading button {
+  border:0; min-height:44px; background:none; padding:0 3px; font:900 15px Nunito,sans-serif;
+  color:var(--teal-ink); text-decoration:underline; text-underline-offset:3px;
+}
+.topic-strip {
+  --columns:3; display:grid; grid-auto-flow:column;
+  grid-auto-columns:calc((100% - 30px) / var(--columns));
+  gap:8px; overflow-x:auto; padding:3px 0 6px;
+  scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:#92697b55 transparent;
+}
+.topic-strip.expanded {grid-auto-flow:row; grid-template-columns:repeat(var(--columns),minmax(0,1fr)); overflow:visible}
+.topic-strip .topic-card,#v-lexicon .topic-strip .topic-card {
+  display:flex; align-items:center; flex-direction:column; gap:4px;
+  color:var(--plum); background:var(--tile); --tile:#ffdf85; --symbol-fill:#ffbf24;
+  border:0; border-radius:17px; padding:7px 4px 10px; text-align:center;
+  box-shadow:inset 0 -3px #5116381c; scroll-snap-align:start; overflow-wrap:anywhere;
+  font:900 clamp(13px,3.5vw,16px)/1.12 Nunito,sans-serif;
+}
+.topic-strip .topic-card:nth-child(4n+2),#v-lexicon .topic-strip .topic-card:nth-child(4n+2) {--tile:#bcebdd; --symbol-fill:#37c6a6}
+.topic-strip .topic-card:nth-child(4n+3),#v-lexicon .topic-strip .topic-card:nth-child(4n+3) {--tile:#ffd1dd; --symbol-fill:#f17d98}
+.topic-strip .topic-card:nth-child(4n),#v-lexicon .topic-strip .topic-card:nth-child(4n) {--tile:#e2d5ff; --symbol-fill:#b797f4}
+.topic-strip .topic-card:focus-visible {outline-offset:-3px}
+.topic-card b {font-weight:900; text-wrap:balance; margin:auto 0}
+.topic-card .topic-level {font-size:clamp(11px,2.9vw,13px); font-weight:800}
+.topic-art {position:relative; display:grid; place-items:center; width:clamp(50px,14vw,65px); aspect-ratio:1}
+.topic-art .topic-ring {width:100%}
+.topic-art > :is(img,svg) {position:absolute; width:76%; height:76%; object-fit:contain; pointer-events:none}
+.topic-art > svg {width:62%; height:62%}
+.topic-hub header {position:sticky; top:0; z-index:2}
+.topic-hub .flow-level {background:var(--sun); padding:5px 10px}
+.topic-hub .topic-status {margin:0; font-weight:900; color:var(--teal)}
+.topic-hub .topic-status:not(:empty) {margin-top:12px}
+.topic-hub summary {cursor:pointer; min-height:44px; padding:12px 2px; font-weight:800}
+.topic-hub p {margin:4px 0 10px}
+.topic-progress {font-size:15px}
+.topic-progress summary {color:var(--teal)}
+.topic-actions {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px}
+.topic-hub .topic-actions button {padding:5px 2px; overflow-wrap:normal; font-size:clamp(14px,4vw,15px); background:#bbefdf}
+.topic-hub .topic-actions button:first-child {background:var(--teal);color:white}
+.topic-hub .topic-actions .topic-sprint {background:#ffd4db}
+.topic-hub .topic-actions .topic-recall {background:#ffe4a1}
+.topic-panel > small {display:block; margin-top:7px}
+.topic-scene {display:flex; align-items:center; min-height:44px; color:#98234c; font-weight:850; margin-top:10px}
+.topic-hub h3 {margin-top:14px}
+.topic-word {border-top:1px solid #e6d9bd; font-size:15px}
+.topic-word b,.topic-word p[lang=es] {color:var(--teal); font-size:17px; font-weight:850}
+.topic-word summary span {display:block; font-weight:650}
+.topic-word summary small {color:#a01144}
+.topic-word > div {display:flex; gap:6px; flex-wrap:wrap; margin:10px 0}
+.topic-word button {color:var(--plum); background:white}
+@media(max-width:355px) {
+  .topic-strip {grid-auto-columns:calc((100% - 32px) / 2.55)}
+  .topic-strip.expanded {--columns:2}
+}
