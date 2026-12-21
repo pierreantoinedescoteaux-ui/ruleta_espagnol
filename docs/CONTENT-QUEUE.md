@@ -4,6 +4,8 @@
 
 **Review by voice or text.** “Approve C01, C02 and X03. Move hiking up. Defer S08. Add a situation for joining a group run.” You can also approve just one idea in a row. IDs stay fixed as priorities change.
 
+**Current trial.** Brújula uses C02 to test time, duration and calendar words. The exercise includes a running route. This trial leaves the broader proposal open. A category describes the words, a subject describes what to discuss and a situation describes what to do. The same words can serve all three.
+
 **Decisions so far.** Test the shared generator on Gym first, then Café. New content proposals below await review. ★ marks an extra suggestion. The starting points describe [Mosaico 1.18](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/tree/fd6bae69b60f28787aee20bcda992cdfab501901). A search filter can reuse words from several sets. It does not imply a full lesson.
 
 ## First trials
@@ -23,7 +25,7 @@ A category groups useful words and expressions across subjects. Verbs, nouns and
 | ID | Vocabulary | Starting point | Proposed expansion |
 |---|---|---|---|
 | C01 | Nombres et quantités | Distances and prices in other sets | Count people, servings and repetitions. Contrast *un café*, *una serie* and *dos series*. |
-| C02 | Heure, durée et calendrier | Times, days and frequency phrases | Minutes through years, months, dates and elapsed time. Ask when, how long and how often. |
+| C02 | Heure, durée et calendrier | 22 cards, 6 intervals and a route dialogue | Minutes through years, months, dates and elapsed time. Ask when, how long and how often. |
 | C03 | Corps et sensations | Le corps en mouvement · 8 cards | Muscles, soreness, breathing and energy. Describe what hurts and where. |
 | C04 | Famille et proches | Family appears in an Émotions scene | Family members, relationships, ages and terms of affection by familiarity. |
 | C05 | Pays et langues | Place phrases in Faire connaissance | Countries, nationalities, languages and where you grew up. |

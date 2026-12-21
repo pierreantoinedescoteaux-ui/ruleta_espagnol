@@ -1,6 +1,8 @@
+import { timeRole, timeDetour } from './time-data.js';
 // Bilingual content, never branching code. The same roles can serve many
 // subjects. Nouns must fit both infinitives, including articles in both languages.
 export const roles = {
+  duration:timeRole,
   drink:{
     terms:[['un tinto','un café noir'],['el jugo','le jus'],['el agua','l’eau'],
       ['un chocolate caliente','un chocolat chaud'],['un café con leche','un café au lait'],
@@ -67,6 +69,7 @@ export const roles = {
 };
 
 export const diversions = {
+  route:timeDetour,
   snack:{
     prompt:['¿Y qué te gustaría comer?','Et tu aimerais manger quoi ?'],
     formal:['¿Y qué le gustaría comer?','Et que voudriez-vous manger ?'],
@@ -114,6 +117,7 @@ export const diversions = {
 // Pin reviewed matches to a sense, so a homonym in another context can't
 // silently change an exercise. Only the listed bindings are live.
 export const bindings = {
+  'theme-26':['duration'],
   'theme-18':['equipment'],
   'theme-17':['drink'],
   coffee:['drink'],

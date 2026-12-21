@@ -1,3 +1,4 @@
+import { wordHints } from './word-hints.js';
 import { pauseVoice } from './voice-input.js';
 import { playAnswer } from './playback.js';
 import { hasVoice, speak } from './audio.js';
@@ -14,6 +15,12 @@ export function introduce(parent, card, st, save, example=true) {
   title.textContent=item.es;
   const text=document.createElement('div');
   text.append(title,' · '+item.fr);
+  const hints=wordHints(item);
+  if(hints){
+    const origin=hints.querySelector('.word-origin');
+    if(origin)text.append(origin);
+    if(hints.childElementCount)title.append(hints);
+  }
   cue.append(text);
   if (example && item.example && item.translation) {
     const sample=document.createElement('small');

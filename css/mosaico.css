@@ -33,3 +33,15 @@ summary > .word-copy > span {display:block}
 .topic-hub .topic-actions .topic-phrases {background:#e2d5ff}
 .topic-hub .topic-actions button:last-child:nth-child(odd) {grid-column:1/-1}
 .flow-subset {font-weight:800}
+
+.topic-children {
+  display:flex; flex-wrap:nowrap; overflow-x:auto; max-width:100%; gap:5px; margin:0 0 8px;
+}
+#v-lexicon .topic-children button, .topic-hub .topic-children button {
+  width:auto; flex-shrink:0; min-height:44px; font-size:.88rem; padding:6px 12px; margin:0;
+  color:#66324e; border-radius:20px; border:1px solid #ead3c3; background:#fffaf1;
+  box-shadow:none;
+}
+#v-lexicon .topic-children [aria-current], .topic-hub .topic-children [aria-current] {
+  background:#60334e; color:white; border-color:#60334e;
+}

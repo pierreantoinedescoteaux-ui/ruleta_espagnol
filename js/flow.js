@@ -76,6 +76,7 @@ export function createFlow(id, st, options={}, customPack=null) {
   if (!items?.length) throw new RangeError('Ce thème ne contient aucun mot.');
   const social=customPack?.social || [];
   const peers = choicePool(items);
+  const targetKey=customPack?.senseKeys ? keyFor : card=>card.es;
   const label=text=>text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const distractors=new Map();
   function alternatives(card) {
@@ -85,6 +86,7 @@ export function createFlow(id, st, options={}, customPack=null) {
     const choices=[];
     function collect(pool) {
       for (const item of pool) {
+        if(customPack?.field && level && !scope.includes(item))continue;
         const es=label(item.es);
         if (es && !answers.has(es) && cue!==label(item.fr)) {
           choices.push(item);
@@ -125,6 +127,7 @@ export function createFlow(id, st, options={}, customPack=null) {
     scope=nextScope;
     filters=f;
     rotations.clear();
+    distractors.clear();
     attempts.length=0;
     chain=[];
     retries=[];
@@ -140,15 +143,20 @@ export function createFlow(id, st, options={}, customPack=null) {
       speaking=prefer(items.filter(c=>supported.has(c.es)),c=>scope.includes(c));
     }
     byWord=new Map();
+    const active=new Set(scope.map(targetKey));
+    const allowed=customPack?.field && level
+      ? new Set(rows.filter(r=>active.has(r.sense)).map(r=>r.answer)) : null;
     for (const row of rows) {
       if ((f.inf && row.inf!==f.inf) || (f.tense && row.tense!==f.tense)) continue;
-      if (!byWord.has(row.headword)) byWord.set(row.headword,[]);
-      byWord.get(row.headword).push(row);
+      const sense=row.sense || row.headword;
+      if (!byWord.has(sense)) byWord.set(sense,[]);
+      const scoped=allowed && !row.inf ? {...row,options:row.options.filter(answer=>allowed.has(answer))} : row;
+      byWord.get(sense).push(scoped);
     }
     // Respect a deliberate grammar choice even if its only reviewed models
     // fall outside this stage. Other modes remain inside the chosen scope.
-    pool=scope.filter(c=>byWord.has(c.es));
-    if (!pool.length) pool=items.filter(c=>byWord.has(c.es));
+    pool=scope.filter(c=>byWord.has(targetKey(c)));
+    if (!pool.length && !customPack) pool=items.filter(c=>byWord.has(targetKey(c)));
   }
   configure(options);
 
@@ -190,7 +198,7 @@ export function createFlow(id, st, options={}, customPack=null) {
   }
 
   function sentence(card) {
-    const options=byWord.get(card.es);
+    const options=byWord.get(targetKey(card));
     const history=(prompts.get(card) || []).filter(es=>options.some(row=>row.es===es));
     let candidates=prefer(options,r=>!history.includes(r.es));
     if (level===1 || grammarHelp>=2 || !recalled(card)) {
@@ -221,7 +229,7 @@ export function createFlow(id, st, options={}, customPack=null) {
   // Keep grammar represented even when a pack has many more lexical senses.
   function focusPool(cards) {
     const grammar=random()<(grammarHelp>=2 ? 0.18 : 0.4);
-    return prefer(cards,c=>byWord.get(c.es).some(row=>!!row.inf===grammar));
+    return prefer(cards,c=>byWord.get(targetKey(c)).some(row=>!!row.inf===grammar));
   }
 
   // Introduce a small group together. Revisit the same meanings after an
@@ -262,8 +270,8 @@ export function createFlow(id, st, options={}, customPack=null) {
     // would give away the production task, so save it for a later pass.
     const full=[];
     for (const card of group) {
-      if(!byWord.has(card.es))continue;
-      const multiple=byWord.get(card.es).length>1;
+      if(!byWord.has(targetKey(card)))continue;
+      const multiple=byWord.get(targetKey(card)).length>1;
       const ready=recalled(card) || st.flowSkills?.[wordKey('gap',card)]?.right;
       if (multiple || !ready) chain.push({type:'gap',card});
       if (multiple || ready) full.push({type:'full',card});
@@ -293,7 +301,7 @@ export function createFlow(id, st, options={}, customPack=null) {
 
   const available=customPack ? types.slice(0,!rows.length ? 2 : social.length ? 5 : 4) : types;
   function next(mode='mix', explicit) {
-    if (mode!=='mix' && (!available.includes(mode) || (mode==='talk' && !speaking?.length))) {
+    if (mode!=='mix' && (!available.includes(mode) || (['gap','full'].includes(mode) && !pool.length) || (mode==='talk' && !speaking?.length))) {
       throw new RangeError('Mode inconnu');
     }
     turn++;

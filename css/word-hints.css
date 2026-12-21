@@ -1,0 +1,34 @@
+summary .word-hints, .lex-results summary .word-hints {
+  display: inline;
+  margin: 0;
+}
+.word-hints .word-gender {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.45em;
+  height: 1.45em;
+  margin-inline-start: .3em;
+  vertical-align: middle;
+  border-radius: .5em;
+  color: #00594e;
+  background: #c3efe4;
+  font: 900 13px/1 Nunito, system-ui, sans-serif;
+  text-transform: lowercase;
+}
+.word-hints .word-gender::before { content: attr(data-gender); }
+.word-origin {
+  display: block;
+  margin-block: .35em .1em;
+  text-align: start;
+  font: 650 14px/1.5 Nunito, system-ui, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+.word-origin span[lang="es"] { font-size: inherit; font-weight: 850; }
+.word-origin mark {
+  color: #4a1b37;
+  background: #ffe091;
+  padding: 0 .18em;
+  border-radius: .22em;
+}

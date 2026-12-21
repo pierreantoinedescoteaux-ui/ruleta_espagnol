@@ -1,3 +1,4 @@
+import { timeTopic } from './time-data.js';
 import { packs, colorGroup } from './free-data.js';
 import { cafe } from './cafe-data.js';
 import { vocabGroups } from './vocab.js';
@@ -7,6 +8,16 @@ import { grammarGroups } from './grammar-groups.js';
 import { natureGroups } from './nature.js';
 import { keyFor } from './stars.js';
 
+const gymEnglish = {
+  'el gimnasio':'gym', entrenar:'to train', 'la máquina':'machine', 'la serie':'set',
+  'las pesas':'weights', 'la caminadora':'treadmill', 'la mancuerna':'dumbbell',
+  'la repetición':'repetition', 'el descanso':'rest', 'la toalla':'towel',
+  '¿Entrenas aquí?':'Do you work out here?', '¿Qué entrenas hoy?':'What are you training today?',
+  'entreno piernas':'I’m training legs', 'tres veces por semana':'three times a week',
+  '¿y tú?':'And you?', '¿Salimos a correr?':'Shall we go for a run?',
+  '¿Te animas?':'Are you up for it?', 'a paso suave':'at an easy pace',
+  '¿A qué hora nos vemos?':'What time should we meet?', 'en la entrada del parque':'at the park entrance',
+};
 const gym = {
   title: 'À la salle de sport',
   intro: 'Fais connaissance à la salle, parle de ta routine et propose une sortie pour courir ensemble.',
@@ -51,7 +62,7 @@ const gym = {
       'Propose « a la una » pour une heure, puis « a las dos » pour deux heures.'],
     ['en la entrada del parque', 'à l’entrée du parc', 'Te espero en la entrada del parque.', 'Je t’attends à l’entrée du parc.',
       '« Del » réunit « de » et « el ». Avec « la », garde les deux mots, comme dans « de la casa ».'],
-  ].map(([es, fr, example, translation, tip]) => ({ es, fr, example, translation, tip })),
+  ].map(([es, fr, example, translation, tip]) => ({ es, fr, en:gymEnglish[es], example, translation, tip })),
 };
 
 const topic = title => vocabGroups.find(group => group.title === title);
@@ -148,7 +159,7 @@ export const places = [
 
 // Keep existing topic positions stable for browser history.
 export const topics = [...groups, ...grammarGroups, ...wordGroups, ...vocabGroups, cafe, gym, ...natureGroups,
-  ...packs.map(pack=>({...pack,pack:pack.id,intro:'Pratique libre · '+pack.items.length+' fiches'})), colorGroup];
+  ...packs.map(pack=>({...pack,pack:pack.id,intro:'Pratique libre · '+pack.items.length+' fiches'})), colorGroup, timeTopic];
 
 // A shared card can appear in several themes. Keep its original save key and metadata.
 const byKey = new Map();

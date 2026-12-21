@@ -1,5 +1,7 @@
 // Candidate data has its own license. See docs/DICTIONARY.md.
 import { entries } from './dictionary-data.js';
+import { registerDictionary } from './word-hints.js';
+registerDictionary(entries);
 
 export const credits = 'Wiktionnaire et ses contributeurs · extrait et adapté via Kaikki · CC BY-SA 4.0';
 export const licenseURL = 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr';

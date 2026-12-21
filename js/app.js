@@ -1,3 +1,4 @@
+import { setupLookup } from './lookup.js';
 import { queueRepair } from './repairs.js';
 import { setupGloss } from './gloss.js';
 import { setupQuickSettings } from './quick-settings.js';
@@ -811,11 +812,13 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   }
 
   setupGloss(st);
-  setupQuickSettings(st, persist, {renderSettings, renderHome, pauseMic() {
+  function pauseMic() {
     pauseSpinMic = true;
     mic.reset();
     mic.ready(!busy && game?.mode === 'voice' && !$('ask').hidden && !$('v-play').hidden);
-  }});
+  }
+  setupQuickSettings(st, persist, {renderSettings, renderHome, pauseMic});
+  setupLookup(st,persist,pauseMic);
   route();
   import('./plaza.js').then(module => module.mount($('plaza'))).catch(() => {
     $('plaza').hidden = true;

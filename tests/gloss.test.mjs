@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { localGloss, dictionaryGloss, tokenAt } from '../js/gloss.js';
+import { localGloss, dictionaryGloss, readingGloss, tokenAt } from '../js/gloss.js';
 import { VERBS, TENSES } from '../js/verbs.js';
 import { conjugate } from '../js/conjugate.js';
 
@@ -70,4 +70,61 @@ test('generated lines, partner replies and table examples are covered too', asyn
   for(const word of new Set(lines.join(' ').toLowerCase().match(/\p{L}+/gu))) {
     if(!localGloss(word).length) assert.ok(await dictionaryGloss(word),word);
   }
+});
+
+function read(text,word,index=text.toLowerCase().indexOf(word)) {
+  const {start,end} = tokenAt(text,index);
+  return readingGloss({word:text.slice(start,end),before:text.slice(0,start),after:text.slice(end)});
+}
+
+test('the same spelling resolves to a running pace, dance step or conjugation in context', () => {
+  const pace = read('Empezamos a paso suave.', 'paso');
+  assert.deepEqual(pace.lines,['l’allure / le rythme']);
+  assert.equal(pace.hint.es,'el paso');
+  assert.equal(pace.hint.pos,'Nom');
+  assert.match(read('A paso suave','suave').lines[0],/tranquille/);
+  assert.deepEqual(read('Cerca del puente','cerca').lines,['près de']);
+  assert.deepEqual(read('A paso rápido','paso').lines,pace.lines);
+  assert.deepEqual(read('¿Me enseñas el paso básico?', 'paso').lines,['le pas de danse']);
+  assert.match(read('Yo paso por casa.', 'paso').lines[0],/^pasar · /);
+  assert.equal(read('Paso la noche en Cali.', 'paso').hint.pos,'Verbe');
+});
+
+test('catalog nouns and phrase components survive a conjugation collision', () => {
+  for (const [text,word,fr,verb] of [
+    ['El camino es largo.','camino','le chemin','caminar'],
+    ['¿Qué incluye el almuerzo?','almuerzo','le repas du midi','almorzar'],
+    ['Necesito un descanso.','descanso','la pause','descansar'],
+    ['Estoy feliz por la visita.','visita','la visite','visitar'],
+    ['Entiendo la pregunta.','pregunta','la question','preguntar'],
+    ['Salgo después del trabajo.','trabajo','le travail','trabajar'],
+    ['Necesito ayuda.','ayuda','l’aide','ayudar'],
+  ]) {
+    assert.ok(read(text,word).lines.includes(fr),word);
+    assert.ok(localGloss(word).some(line=>line.startsWith(verb+' · ')),word);
+  }
+  assert.match(read('La orquesta toca en vivo.', 'vivo').lines[0],/direct/);
+  assert.match(read('Vivo en Medellín.', 'vivo').lines[0],/^vivir/);
+  assert.match(read('Te espero en la entrada del parque.', 'entrada').lines[0],/lieu/);
+  assert.match(read('De entrada, quiero una sopa.', 'entrada').lines[0],/premier plat/);
+  assert.equal(read('Tengo una reserva.', 'reserva').lines[0],'la réservation (hôtel)');
+});
+
+test('disambiguation uses the tapped occurrence and retains the learner’s own gloss', () => {
+  const text='Mañana por la mañana';
+  assert.deepEqual(read(text,'mañana').lines,['demain']);
+  assert.deepEqual(read(text,'mañana',text.lastIndexOf('mañana')).lines,['le matin']);
+  assert.deepEqual(readingGloss({word:'paso',before:'a '},[{es:'el paso',fr:'mon allure'}]).lines,
+    ['l’allure / le rythme','Mon carnet · mon allure']);
+});
+
+test('duration and frequency readings distinguish time expressions from ordinary verbs', () => {
+  assert.match(read('Hace dos días.', 'hace').lines[0],/il y a/);
+  assert.deepEqual(read('Desde hace un mes.', 'hace').lines,['depuis']);
+  assert.match(read('Hace ejercicio.', 'hace').lines[0],/^hacer/);
+  assert.deepEqual(read('¿Cada cuánto vienes?', 'cuánto').lines,['à quelle fréquence']);
+  assert.deepEqual(read('A la una.', 'una').lines,['à une heure']);
+  assert.deepEqual(read('Una hora.', 'una').lines,['une']);
+  assert.match(read('Suelo ir por el parque.', 'suelo').lines[0],/^soler/);
+  assert.deepEqual(read('En el suelo.', 'suelo').lines,['le sol']);
 });

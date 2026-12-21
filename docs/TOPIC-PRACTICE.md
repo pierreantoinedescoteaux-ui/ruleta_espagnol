@@ -1,5 +1,11 @@
 # Topic practice and venue free play
 
+## Brújula 1.20 • nested categories
+
+Search *birds* or open Animaux de Colombie and select Oiseaux. The same reviewed senses supply all three levels, Libre and the book. Children share the parent's artwork. The child gets its own completion history. Recall of a word follows it everywhere. Search *conversation oiseaux* or *conversation durée* for a direct exchange.
+
+The 142 lists include categories, tags, word classes and families. They overlap. All have sentence practice. 94 have more prompts than cards and nine inherit at least one reviewed dialogue role. A single reviewed example is a useful starting point but will repeat. One-card sets use production when choices would reveal the answer. A three-day route remains available where a timed or four-mode shortcut cannot be offered.
+
 ## Encuentro 1.19 • shared conversations
 
 Search *conversation gym*, *conversation café*, *conversation salsa* or *conversation animaux*. Start **Dialogue** on a practice tile or change the mode during a round. The Café entre amis set alternates shared plans with the existing bespoke stories. The guided Situations exercises keep their own routes.

@@ -19,7 +19,7 @@
   text-align: left;
 }
 .word-gloss > div:first-child { display:flex; align-items:center; gap:6px }
-.word-gloss b { flex:1; color:#006459; font-size:20px }
+.word-gloss > div:first-child b { flex:1; color:#006459; font-size:20px }
 .word-gloss p { margin:5px 0 }
 .word-gloss button {
   min-width:44px;

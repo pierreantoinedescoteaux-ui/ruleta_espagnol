@@ -1,3 +1,4 @@
+import { timeFamilies } from './time-data.js';
 import { topics, uniqueCards, places } from './catalog.js';
 import { keyFor } from './stars.js';
 import { VERBS } from './verbs.js';
@@ -108,6 +109,8 @@ family('Nature', {
 });
 
 family('Description', {'Couleurs':'rojo|azul|blanco|negro'});
+
+family('Repères temporels',timeFamilies);
 
 const sets = [
   {

@@ -1008,7 +1008,7 @@ def mosaico(page,url):
     page.set_viewport_size({'width':360,'height':780})
     page.goto(url)
     page.click('#free-topics .topic-heading button')
-    page.wait_for_function("""() => [...document.querySelectorAll('#free-topics img')].filter(i=>i.naturalWidth>0).length===30""")
+    page.wait_for_function("""() => [...document.querySelectorAll('#free-topics img')].filter(i=>i.naturalWidth>0).length===31""")
     assert page.locator('#free-topics .topic-strip h3').count()==8
     page.click('#free-topics [data-free=theme-7]')
     page.select_option('.topic-hub [data-verb-filter=ending]','-IR')
@@ -1083,11 +1083,53 @@ def encuentro(page, url):
     assert page.locator('.free-round').evaluate('el=>el.scrollWidth<=el.clientWidth')
 
 
+def brujula(page,url):
+    page.goto(url)
+    page.click('#app-search')
+    page.fill('#global-query','birds')
+    page.locator('.find-result').first.click()
+    page.wait_for_selector('.free-launch')
+    assert page.locator('.lex-results summary').count()==4
+    assert page.locator('.lex-results .word-gender[data-gender=m]').count()==4
+    page.click('.free-launch')
+    page.wait_for_selector('.topic-talk')
+    assert page.locator('.topic-hub').evaluate('el=>el.scrollWidth<=el.clientWidth')
+    page.click('.topic-talk')
+    page.fill('.exchange-input','Mi respuesta')
+    page.click('.free-round .lookup-open')
+    page.fill('#word-lookup input','treadmill')
+    page.wait_for_selector('#word-lookup .word-origin')
+    assert 'caminar' in page.inner_text('#word-lookup')
+    page.click('#word-lookup .lookup-head button')
+    assert page.input_value('.exchange-input')=='Mi respuesta'
+    page.select_option('.free-round .flow-mode','words')
+    assert page.locator('.free-round .quiz-choices button').count()==2
+    page.click('.free-round .flow-book')
+    page.click('.free-book .book-parent')
+    page.wait_for_selector('.topic-hub')
+    assert page.locator('.topic-hub .topic-word').count()==6
+    page.click('.topic-hub header [aria-label=Fermer]')
+    page.wait_for_selector('.topic-hub',state='detached')
+    page.locator('.topic-children button').get_by_text('Insectes').click()
+    page.click('.free-launch')
+    page.click('.topic-phrases')
+    page.wait_for_selector('.free-say input')
+    assert 'papillon' in page.inner_text('.free-round')
+    page.click('.free-round header [aria-label^=Fermer]')
+    page.goto(url+'#accueil')
+    page.click('#app-search')
+    page.fill('#global-query','conversation durée')
+    page.locator('.find-result').first.click()
+    page.wait_for_selector('.exchange-input')
+    page.click('.exchange-choices-toggle')
+    assert page.locator('.exchange-options button').count()==2
+
+
 def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

@@ -4,6 +4,9 @@ These are current instructions from the learner. A newer explicit correction win
 
 ## Practising
 
+- Treat a category, a conversation subject and a situation as overlapping ways into shared content. Keep stable IDs in the review queue. Allow a narrow category such as birds or the broader set of animals to launch the same practice engine. Never expand the graded targets silently.
+- Give a noun its Spanish gender when known. Prefer the meaning of the tapped occurrence. Show reviewed word-building clues on first contact and at lookup. Preserve an unfinished answer during French or English word searches. Clearly distinguish saved cards from suggestions.
+
 - French is the teaching language. Target conversational Latin American Spanish, especially Colombia. Keep familiar English search terms and preserve English glosses when available. Speak already covers free-form conversation. Ruleta should close vocabulary and grammar gaps.
 - Design for daily personal use. Prefer a familiar icon or one clear keyword for routine controls. Use icon-only main navigation, including a gear for settings. Put search in the upper right. Skip onboarding copy and repeated instructions. Keep useful language explanations, translations and safety notices.
 - Start on a useful question. Keep the book and reusable swipeable conjugation table close. Show translations. Allow fast review of the explanation before a try when needed. Avoid interrupting a vocabulary round with a grammar lecture.

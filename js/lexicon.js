@@ -1,3 +1,4 @@
+import { wordHints } from './word-hints.js';
 import { miniature } from './topic-art.js';
 import { mountVerbFilters } from './verb-filters.js';
 import { eyeButton } from './known.js';
@@ -11,7 +12,7 @@ import { keyFor, saved, starButton } from './stars.js';
 import { names, directions, translateQuiz } from './directions.js';
 import { wordGroups } from './word-building.js';
 import { topics, uniqueCards } from './catalog.js';
-import { mountTopics, openTopic, hasTopic } from './topics.js';
+import { mountTopics, openTopic, hasTopic, mountRelated } from './topics.js';
 import { openSprint } from './sprint.js';
 import { evidenceFor, observe, sprintReady, practiceWords } from './review.js';
 import { openRecall } from './recall.js';
@@ -146,6 +147,10 @@ function entry(item, expanded, rule, tense) {
     </div>`;
   details.querySelector('summary b').textContent = item.es;
   details.querySelector('summary span span').textContent = item.fr;
+  const gender=wordHints(item,{compact:true});
+  if(gender)details.querySelector('summary b').append(gender);
+  const explanation=wordHints(item)?.querySelector('.word-origin');
+  if(explanation)details.querySelector('.lex-example').prepend(explanation);
   const [example,translation] = details.querySelectorAll('p');
   example.textContent = item.example;
   example.hidden = !item.example;
@@ -356,7 +361,11 @@ export function renderLexicon(st, persist) {
     history.replaceState({...history.state,lexicon:{...state,query:input.value}},'');
     update();
   },hasVerbs?state.verbFilters:null);
-  if(selected)root.querySelector('header').append(root.querySelector('.lex-practice'));
+  if(selected){
+    const header=root.querySelector('header');
+    mountRelated(header,base,group=>open(facets.includes(group)?{collection:group.id}:{group:topics.indexOf(group)}));
+    header.append(root.querySelector('.lex-practice'));
+  }
   function practiceControls(group) {
     const controls = root.querySelector('.lex-practice');
     if(!group.items.length) return controls.replaceChildren();

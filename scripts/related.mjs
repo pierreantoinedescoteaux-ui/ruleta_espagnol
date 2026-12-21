@@ -54,7 +54,7 @@ function report(input,source) {
   // Identify a venue's shared tags without assuming its UI label is unique.
   const shared=venue?metadata(venue.group.items[0]).tags.filter(t=>
     venue.group.items.every(item=>metadata(item).tags.includes(t))):[];
-  const hints=[...strings(input.keywords),...strings(input.tags),
+  const hints=[...strings(source?.relatedCategories),...strings(input.keywords),...strings(input.tags),
     ...(input.items||[]).flatMap(item=>[...strings(item.tags),...strings(item.category)])];
   const venues=places.filter(v=>hints.some(h=>venueNames(v).includes(norm(h))));
   const seed=distinct([title,...hints,...shared,...venues.map(v=>v.group.title)]);

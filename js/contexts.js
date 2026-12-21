@@ -1,3 +1,4 @@
+import { wordHints } from './word-hints.js';
 import { eyeButton } from './known.js';
 import { targetLabel } from './target-kind.js';
 import { playAnswer } from './playback.js';
@@ -76,7 +77,10 @@ function book(place,st,setIndex,save) {
       const summary=add(card,'summary','');
       const copy=add(summary,'span','','word-copy');
       summary.append(eyeButton(st,save,item));
-      add(copy,'b',item.es).lang='es';
+      const label=add(copy,'b',item.es);
+      label.lang='es';
+      const gender=wordHints(item,{compact:true});
+      if(gender)label.append(gender);
       add(copy,'span',item.fr);
       add(card,'p',item.example).lang='es';
       add(card,'p',item.translation);

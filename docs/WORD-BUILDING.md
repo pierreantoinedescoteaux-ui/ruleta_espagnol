@@ -55,3 +55,9 @@ Essaie ces indices sur un mot nouveau, puis vérifie-le en contexte. Dans « La 
 Dans le prototype local, les trois séries proposent une base espagnole et un sens français précis. Avant de lire les choix, essaie de produire le mot, puis vérifie l’article et l’accent. Après la correction, change un détail de la phrase à voix haute. Par exemple, remplace « dos noches » par « tres noches » dans « Tengo una reserva para dos noches ».
 
 Les exemples sont originaux. Les liens renvoient aux ouvrages de la RAE et de l’ASALE. Les séries enregistrent des paires choisies pour leur sens en contexte. Le quiz évalue la reconnaissance parmi quatre réponses, sans prétendre éliminer toutes les variantes régionales possibles.
+
+## Indices au premier contact et dans le dictionnaire
+
+Le toucan affiche par exemple *la caminadora* (f.), le tapis de course. Le rapprochement *camina + dora* renvoie à *caminar* (marcher). Le suffixe peut désigner un appareil ou une personne selon le mot. Les indices incluent aussi des composés et des groupes comme *botella de agua*. Le genre affiché est celui du nom espagnol, y compris pour *el agua* (f.).
+
+Exécuter `node scripts/audit-word-building.mjs` sur le catalogue ou ajouter `--dictionary --json` pour repérer d’autres candidats. Vérifier la famille, le sens et le découpage avant d’ajouter un indice à `js/word-hints.js`. Une ressemblance comme *cascada* et *cascar* ne suffit pas. Cinquante fiches du catalogue ont un indice vérifié.

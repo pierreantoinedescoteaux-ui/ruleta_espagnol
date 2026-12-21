@@ -1,6 +1,6 @@
 # Ruleta • Learning paths
 
-Relieve 1.12.0 is the baseline. Encuentro 1.19 is the test build on feature/encuentro. The Colombia map will host the general course. That migration is pending. [Roadmap](ROADMAP.md) · [Sources](#evidence)
+Relieve 1.12.0 is the baseline. Brújula 1.20 is the test build on feature/brujula. The Colombia map will host the general course. That migration is pending. [Roadmap](ROADMAP.md) · [Sources](#evidence)
 
 ## Grid
 
@@ -23,17 +23,17 @@ The map still teaches conjugation in both builds. The future Général path take
 | Sprint · timed | → | → | ◐ | ✓ | → | Build the band |
 | Défi · checkpoint | + | ✓ | ◐ | ✓ | — | Stars · XP · manual exit |
 
-✓ Relieve · ◐ Encuentro preview · → Proposed reuse · + New design · — Omit. A check means the tool exists somewhere on that path. For instance, Relieve has a targeted café exercise. Sprint stays optional. Révision spans all paths.
+✓ Relieve · ◐ Brújula preview · → Proposed reuse · + New design · — Omit. A check means the tool exists somewhere on that path. For instance, Relieve has a targeted café exercise. Sprint stays optional. Révision spans all paths.
 
 ## Paths
 
 At a glance. The two middle columns describe the product and current work. The right-hand columns are proposals. Use a single cue per moment and a still pose for reduced motion.
 
-| Path | Relieve 1.12 | Encuentro 1.19 preview | Proposed visuals and motion | Proposed sound and milestone |
+| Path | Relieve 1.12 | Brújula 1.20 preview | Proposed visuals and motion | Proposed sound and milestone |
 |---|---|---|---|---|
 | Général | No mixed course. The Colombia map serves grammar. | Map still serves grammar. | Choose a city, then follow a path between buildings across several unit sections. | A regional motif on arrival. A salsa or bachata pair dance and a full band after the unit. |
 | Verbes | Six cities, 24 grammar stops, spinning reels and swipeable verb tables. | Filter by ending, regularity and tense. Open a translated table or drill a family. | One simple family and tense path. Consider a Medellín workshop with changing tools and a cable car. | One beat per reel. A short flourish on passing a tense challenge. |
-| Vocabulaire | Illustrated categories, a notebook, choice and recall. | 30 3D miniatures in eight groups, eye toggle, pace, Sprint band and partner dance. | A shoe, heart or cup reacts to a streak. Keep answer choices still. | Layer instruments in Sprint. A small translated cheer follows a streak. |
+| Vocabulaire | Illustrated categories, a notebook, choice and recall. | 31 miniatures. Switch between parent and child groups, see noun gender and use the toucan dictionary. | A shoe, heart or cup reacts to a streak. Keep answer choices still. | Layer instruments in Sprint. A small translated cheer follows a streak. |
 | Situations | 3D plaza, rendered venues and dialogues. | Shared dialogue roles for Gym, Café and Salsa. Intro in Mots. Gym lifts after five successful answers. | Extend the Gym approach to other venues. | Match the action to a short rhythm. A local voice says ¡Eso! with Voilà ! beneath. |
 | Révision | Due words and verb errors. | Mes erreurs groups missed meanings, repairs and conjugations. | Bring back the original card or scene. Mark a recovery discreetly. | Optional soft confirmation. Skip long celebrations during correction. |
 
@@ -75,7 +75,7 @@ Pilot gate proposal. Require one unassisted production and one appropriate follo
 
 What happens in each exercise. Open a row in Grid for the same comparison. The final two columns are design ideas.
 
-| Exercise | Relieve 1.12 | Encuentro 1.19 preview | Proposed motion and sound | Proposed help and pop-up |
+| Exercise | Relieve 1.12 | Brújula 1.20 preview | Proposed motion and sound | Proposed help and pop-up |
 |---|---|---|---|---|
 | First encounter | Book and examples on demand | In-place cue with meaning, available example and optional audio | Reveal one card and play Spanish | Skip if familiar |
 | Mots · choose | Choice feedback | Cue on first exposure. Pause the 3 s countdown. | One tile settles on a beat | Brief correction |
@@ -83,7 +83,7 @@ What happens in each exercise. Open a row in Grid for the same comparison. The f
 | De mémoire | Speak or type, graded reply | Voice or keyboard. Independent recall unlocks Sprint. A single gap gets a focused retry. | Flip the card after a try | Offer the model and retry |
 | Complete a sentence | Goal prompts and drills | Speak the word or the whole line. The model plays back. | Fill the gap, then play the line | Keep translation visible |
 | Phrases · vary forms | Place and verb prompts | Free rounds vary reviewed slots | Still venue, duck music during speech | Conjugation icon on the target |
-| Pratique libre | No cross-topic generator | Three levels and Libre. Mix groups 2, 4 or 6 meanings. Seven sets have sentence and dialogue modes. Coverage depends on the meaning. | Move the topic object at completion | Return to the same task after any lookup |
+| Pratique libre | No cross-topic generator | Three levels and Libre. Mix groups 2, 4 or 6 meanings. All 142 built-in search lists offer sentence practice. Nine have a dialogue role. Sprint needs four eligible words. | Move the topic object at completion | Return to the same task after any lookup |
 | Dialogue · take turns | Branching replies and lookup | Two reusable goals across five sets, plus nine earlier scenarios. Carry decisions, leave with 👋 or a spoken farewell. | Character reacts to a turn. Quiet during speech. | Suggest an appropriate follow-up |
 | Roulette | Reels and model line | Existing reels | Match each stop to percussion | Carry the selected tense into drills |
 | Targeted conjugation | Table and corrections | Tense-specific family label. Drill three forms and return. | Accent the changed ending | Show the exception or pattern once |
@@ -114,7 +114,7 @@ Store evidence by stable sense and direction. Reuse the existing review schedule
 
 Relieve has five scored choices and interrupts the music during feedback. Ritmo separates scoring, music and the timer. Use these checks in playtests.
 
-| Rule | Encuentro preview | Test case |
+| Rule | Brújula preview | Test case |
 |---|---|---|
 | Length | 30 scored prompts, 5 short or continuous with 15-answer milestones. At 6 seconds continue untimed without penalty. | A learner can finish all 30 without rushing corrections. |
 | Music | Start with a quiet pulse. Add conga at 5, bass at 11, maracas at 18 and bongó at 26 correct first attempts. | Each unlock costs 5, 6, 7 then 8 more successes. At 10 plus a miss, the next success still unlocks bass. |
@@ -152,6 +152,7 @@ Relieve baseline and subsequent additions. The dictionary is for lookups. Card c
 | Situations | Café 4 goals, Gym 4, Salsa 2, Transports 3. 59 cards across 13 goals. | Goal selection is a bookmark. Four focal verbs for place phrases. |
 | Lexique · Relieve | 281 distinct practice cards in 22 topics, including expressions, rules and verb meanings. 222 cards outside the four places. | 82 overlapping filters. Some sets are too small for choice rounds. 40 cards have English glosses. |
 | Lexique · Ritmo | 391 distinct cards in 25 topics. 135 overlapping filters. | 110 additional sense keys. Avoid counting the same verb multiple times. |
+| Practice · Brújula | 417 shared cards. 22 time cards include 6 durations that support 24 prompts and a route exchange. | Search birds or conversation durée. Compare la caminadora with caminar using the toucan. |
 | Practice · Encuentro | 68 additional bilingual prompts across four shelves. Four semantic roles also power conversations on five shelves. | Gym + equipment, Café + drinks, Salsa + steps and Animaux + wildlife. Distinguish a word sense from a generated prompt. |
 | Practice · Mosaico | 30 groups, 23 new renders. Gym and Salsa add 42 frames and 60 prompts over 30 existing meanings. | Choose *gym libre* or *salsa libre*. The guided venue dialogues are separate. |
 | Lexique · Impulso | 395 distinct cards, 26 topics and 137 overlapping filters. | Added colors and linked body parts to running practice. |

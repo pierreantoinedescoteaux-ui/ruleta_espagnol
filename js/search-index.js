@@ -33,7 +33,7 @@ for (const {id,title} of packs) {
 }
 
 // A specific dialogue query must leave the guided venue route available.
-for(const [pack,term] of [['gym','gym'],['salsa','salsa'],['theme-17','café'],['theme-21','animaux']]){
+for(const [pack,term] of [['gym','gym'],['salsa','salsa'],['theme-17','café'],['theme-21','animaux'],['theme-26','durée'],['facet-category-Oiseaux','oiseaux']]){
   add({kind:'free',pack,title:'Dialogue libre · '+term[0].toUpperCase()+term.slice(1),subtitle:'Conversation · Pratique libre'},
     ['dialogue libre','conversation','conversation libre'].map(s=>s+' '+term).join('|'),'',12);
 }
@@ -85,7 +85,7 @@ const facetAliases = {
   'Sport et santé':'sport|health|santé|salud',
   'Musique et danse':'music and dance|musique|music|música',
   Musique:'música|music', Danse:'baile|dance',
-  Oiseaux:'birds|pájaros|aves', Mammifères:'mammals|mamíferos', Insectes:'insects|insectos',
+  Durées:'durations|duraciones', Calendrier:'calendar|calendario', Oiseaux:'birds|bird|oiseau|pájaro|pájaros|aves', Mammifères:'mammals|mamíferos', Insectes:'insects|insectos',
   Invitations:'invite|inviter|invitaciones', 'Haut du corps':'upper body',
   'Jambes et pieds':'legs|feet', Boissons:'drinks|bebidas', 'État physique':'forme physique',
   Paiement:'payer|payment', Préposition:'preposition', Adverbe:'adverb|adverbio',
@@ -99,12 +99,13 @@ const topicNames = {
   [topics.findIndex(t=>t.title==='Les couleurs')]: 'couleurs|couleur|colors|colours|colores',
   19: 'body parts|body part|body|corps|parties du corps|partie du corps|cuerpo|partes del cuerpo',
   20: 'paysage|paysages|landscape|landscapes|nature|naturaleza|paisaje|paisajes',
+  26: 'heure|durée|heure et durée|time|time and duration|tiempo|horas|minutos|minutes',
   21: 'animal|animaux|animals|animales|faune|wildlife',
 };
 for (const {id,title,intro,aliases} of collections) {
   add({kind:'collection', collection:id, title, subtitle:'Lexique · '+intro},aliases.join('|'), '', 7);
 }
-const cardAliases = new Map([['el pie', 'feet|pies|pieds|los pies|les pieds']]);
+export const cardAliases = new Map([['el pie', 'feet|pies|pieds|los pies|les pieds']]);
 const cards = new Set(uniqueCards);
 topics.forEach((topic, group) => {
   add({kind:'topic', group, title:topic.title, subtitle:'Lexique · ' + topic.items.length + ' fiches'},

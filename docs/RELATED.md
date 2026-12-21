@@ -57,3 +57,9 @@ Le format d’entrée est celui de `related.mjs`. Le résultat comprend les lien
 4. Après validation, lier le rôle à la clé stable du groupe dans `bindings`. Vérifier les niveaux, la recherche, les modes, la lisibilité sur mobile et le fonctionnement hors ligne. Un groupe sans rôle compatible garde ses exercices existants. Le bilan des empreintes vérifie les changements du catalogue. Contrôler aussi les dialogues avec les tests dédiés.
 
 **Essai de transfert.** Le titre *Oiseaux* a permis de proposer quatre sens du catalogue et seize phrases sans modifier le moteur. Le restaurant reste sans rôle suffisant. Ce résultat signale une lacune utile à la relecture. Aucun de ces essais ne publie un nouveau thème.
+
+## Essai C02 • Brújula
+
+Les 22 fiches de temps n’indiquaient aucun itinéraire au premier essai. Une durée ne suffit pas à déduire un lieu pertinent. Le champ facultatif `relatedCategories` donne désormais une piste précise à l’outil de revue. Avec *Choisir un itinéraire*, les trois paires bilingues de la bifurcation ont été retrouvées. Le rôle retient six durées compatibles avec marcher et courir. Les heures et les dates restent hors de cette case. Les partenaires peuvent préciser leur trajet habituel puis changer le lieu du rendez-vous.
+
+Une durée se combine avec une activité. Le verbe *pasar*, également proposé par l’outil, ne peut pas remplacer une durée. Garder la vérification du rôle et des prépositions avant de retenir un nouveau lien. Les traductions anglaises des fiches de la salle partagées avec *Courir ensemble* et *Goûts et émotions* ont aussi été vérifiées.

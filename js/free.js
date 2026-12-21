@@ -1,3 +1,5 @@
+import { allows } from './group-practice.js';
+import { wordHints } from './word-hints.js';
 import { socialExchange, socialRoles } from './social.js';
 import { wordGroups } from './word-building.js';
 import { eyeButton } from './known.js';
@@ -104,8 +106,13 @@ function miniLesson(row,st,save,consulted) {
   ask();
 }
 
-function book(pack,st,save,progress){
+function book(pack,st,save,progress,practice){
   const {dialog,body}=shell(pack.title+' · '+pack.items.length+' fiches','free-book');
+  if(pack.openParent)button(body,'‹ '+pack.parentTitle,()=>{
+    dialog.close();
+    practice.close();
+    pack.openParent();
+  },'quiz-back book-parent');
   const groupNames=['Libre','1 · Découverte','2 · Pratique','3 · Maîtrise'];
   const groups=[1,2,3,0].map(level=>({
     title:groupNames[level], cards:pack.items.filter(c=>progress.rankOf(c)===level)
@@ -148,13 +155,16 @@ function book(pack,st,save,progress){
       const summary=add(entry,'summary','');
       const copy=add(summary,'span','','word-copy');
       summary.append(eyeButton(st,save,item,wordGroups.some(group=>group.items.includes(item))));
-      add(copy,'b',item.es).lang='es';
+      const label=add(copy,'b',item.es);
+      label.lang='es';
+      const gender=wordHints(item,{compact:true});
+      if(gender)label.append(gender);
       if(progress.weak(item)){
         entry.dataset.weak='';
         add(copy,'small','À revoir','book-weak');
       }
       add(copy,'span',item.fr);
-      add(entry,'small',targetLabel(item)+' · '+(item.tags?.slice(1).join(' · ') || title));
+      add(entry,'small',targetLabel(item)+' · '+((Array.isArray(item.tags) ? item.tags.slice(1).join(' · ') : item.tags) || title));
       add(entry,'strong',item.example).lang='es';
       add(entry,'p',item.translation);
       entry.append(starButton(item));
@@ -202,9 +212,10 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
   const counts=new Map();
   let mode=Object.hasOwn(intervals,initial)?initial:'mix';
   let task,dispose,bind,marked=false,assisted=false,queue=[];
+  dialog.addEventListener('studyhelp',()=>{if(!marked)assisted=true});
   const controls=flowControls({dialog,body,pack,st,save,topic:progress,vocabularyOnly:!!customPack,
     onMode:changeMode,
-    onBook:()=>{ if(!marked)assisted=true; book(subset || pack,st,save,progress) },
+    onBook:()=>{ if(!marked)assisted=true; book(subset || pack,st,save,progress,dialog) },
     onSprint:()=>{
       const cards=pack.practiceItems || progress.scope().cards;
       const level=progress.info().level;
@@ -304,11 +315,15 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
     }
     const next=button(inside,'Continuer',()=>summary.close('more'),'quiz-next');
     next.dataset.advance='off';
+    if(pack.openParent)button(inside,'‹ '+pack.parentTitle,()=>summary.close('parent'),'quiz-back');
     button(inside,'Terminer',()=>summary.close(),'quiz-back');
     summary.addEventListener('close',()=>{
       if(!dialog.open)return;
       if(summary.returnValue==='more')ask();
-      else dialog.close();
+      else {
+        dialog.close();
+        if(summary.returnValue==='parent')pack.openParent();
+      }
     },{once:true});
     if(st.settings.sound && right)sfx.fanfare();
     summary.showModal();
@@ -321,6 +336,11 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
     window.speechSynthesis?.cancel();
     panel.replaceChildren();
     dialog.scrollTop=0;
+    if(customPack && !allows(pack,progress.scope().cards,mode)){
+      mode='mix';
+      controls.setMode(mode);
+      keep=false;
+    }
     if(!keep){
       task=flow.next(mode,queue.shift());
       assisted=false;
@@ -359,7 +379,7 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
       return;
     }
     const {type,card,row}=task;
-    const whole=type==='full',production=whole || type==='recall';
+    const whole=type==='full',production=whole || type==='recall' || (type==='gap' && row.options.length===1);
     const context=row?.aim || targetLabel(card);
     const eyebrow=mode==='mix'?labelsByMode[type]+' · '+context:context;
     const title=add(panel,'div',eyebrow,'quiz-label');

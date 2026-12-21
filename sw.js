@@ -1,6 +1,9 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.19.0';
+const VERSION = 'ruleta-v1.20.0';
 const FILES = [
+  'js/time-data.js','assets/topics/time.webp','js/group-practice.js',
+  'js/dictionary-gender.js','js/word-hints.js','css/word-hints.css',
+  'js/lookup.js','js/lookup-index.js','css/lookup.css',
   'js/social.js','js/social-data.js',
   'css/drill.css','css/verb-filters.css','css/mosaico.css',
   'js/known.js','js/topic-art.js','js/venue-lines.js',

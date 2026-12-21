@@ -3,10 +3,16 @@ import { VERBS, TENSES } from './verbs.js';
 import { conjugate } from './conjugate.js';
 import { speak, hasVoice } from './audio.js';
 import { pauseVoice } from './voice-input.js';
+import { wordHints } from './word-hints.js';
 
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  quedan:'quedar · il reste (au pluriel)', tardo:'tardar · je mets du temps', mediodía:'midi',
+  quedo:'quedar · me quedo = je reste', corro:'correr · je cours', media:'demie / moitié',
+  aprovechar:'profiter de', despejar:'dégager · despejar la mente = se changer les idées',
+  así:'ainsi / comme ça', contar:'compter / raconter', vueltas:'tours', suelo:'soler · j’ai l’habitude de',
+  sueles:'soler · tu as l’habitude de', suele:'soler · il / elle a l’habitude de',
   quede:"quedarse · que je reste", quédate:"quedarse · reste", solas:"a solas · en tête-à-tête / seul",
   quieras:"querer · quand tu veux (cuando quieras)", llamémosla:"llamar · appelons-la",
   escribirle:"écrire à quelqu’un / lui écrire", marcando:"marcar · en train de composer un numéro",
@@ -95,6 +101,7 @@ for (const v of verbs.values()) {
     });
   }
 }
+const verbForms = new Set(entries.keys());
 for (const [word,fr] of Object.entries(common)) {
   if (!entries.has(word)) record(word,fr);
 }
@@ -104,9 +111,33 @@ function headword(es) {
   return normalize(es).replace(/^(?:el|la|los|las|un|una) /,'');
 }
 const reserved = new Set(entries.keys());
+// Keep noun meanings even when a conjugation has already claimed the spelling.
+// Expression components below are reviewed senses, never machine-split glosses.
+const nouns = new Map();
+function noun(es,fr) {
+  const key = headword(es);
+  if (!nouns.has(key)) nouns.set(key,{es, meanings:new Set()});
+  nouns.get(key).meanings.add(fr);
+}
 for (const card of uniqueCards) {
   const key = headword(card.es);
-  if (!card.base && !reserved.has(key) && /^\p{L}+$/u.test(key)) record(key,card.fr);
+  if (!/^\p{L}+$/u.test(key)) continue;
+  const fr = card.base ? card.target?.replace(/[«»]/g,'').replace(/ +/g,' ').trim() : card.fr;
+  if (!fr) continue;
+  if (key !== normalize(card.es)) noun(card.es,fr);
+  if (!reserved.has(key)) record(key,fr);
+}
+for (const [es,fr] of [
+  ['el paso','le pas / l’allure'],['el camino','le chemin'],['el trabajo','le travail'],
+  ['la pregunta','la question'],['la ayuda','l’aide'],['la cocina','la cuisine'],
+  ['el encuentro','la rencontre'],['el pago','le paiement'],['el juego','le jeu'],
+  ['el recuerdo','le souvenir'],['la mañana','le matin'],['el suelo','le sol'],
+  ['el estudio','l’étude / le studio'],['el uso','l’utilisation'],['la espera','l’attente'],
+  ['la orilla','le bord / la rive'],['el barrio','le quartier'],['la carrera','la course'],
+  ['la pista','la piste'],['el apoyo','le soutien'],['el tiempo','le temps'],['el café','le café'],
+]) {
+  noun(es,fr);
+  if (!reserved.has(headword(es))) record(headword(es),fr);
 }
 
 export function localGloss(word, cards = []) {
@@ -118,6 +149,46 @@ export function localGloss(word, cards = []) {
   return [...values];
 }
 
+// Read the words surrounding this occurrence, including a repeated word with
+// a different sense. Punctuation breaks the link to a preceding determiner.
+export function readingGloss({word,before='',after=''}, cards=[]) {
+  const key = normalize(word);
+  const prev = normalize(before).match(/\p{L}+$/u)?.[0];
+  const next = normalize(after).match(/^\p{L}+/u)?.[0];
+  const lines = localGloss(word,cards);
+  const personal = lines.filter(line=>line.startsWith('Mon carnet · '));
+  function sense(es,fr,pos='Nom') {
+    return {lines:[fr,...personal],hint:{es,fr,pos}};
+  }
+  if (key==='una' && prev==='la') return sense('a la una','à une heure','Expression');
+  if (key==='media' && prev==='y') return sense('y media','et demie','Expression');
+  if (key==='media' && next==='hora') return sense('media hora','une demi-heure','Expression');
+  if (key==='cuánto' && prev==='cada') return sense('cada cuánto','à quelle fréquence','Expression');
+  if (key==='hace' && prev==='desde') return sense('desde hace','depuis','Expression');
+  if (key==='hace' && /^\s*(?:\p{L}+|\d+) (?:minutos?|horas?|días?|semanas?|mes(?:es)?|años?)\b/iu.test(after)) {
+    return sense('hace','il y a (durée écoulée)','Expression');
+  }
+  if (key==='en' && /^\s*(?:\p{L}+|\d+) (?:minutos?|horas?)\b/iu.test(after)) return sense('en','dans / en (durée)','Préposition');
+  if (key==='dentro' && next==='de') return sense('dentro de','dans (délai ou lieu)','Expression');
+  if (key==='cerca' && ['de','del'].includes(next)) return sense('cerca de','près de','Expression');
+  if (key==='suave' && ['paso','ritmo'].includes(prev)) return sense(word,'tranquille / modéré','Adjectif');
+  if (key==='paso' && prev==='a') return sense('el paso','l’allure / le rythme');
+  if (key==='paso' && next==='básico') return sense('el paso','le pas de danse');
+  if (key==='entrada' && (next==='del' || /(?:^| )en la$/u.test(normalize(before)))) {
+    return sense('la entrada','l’entrée (lieu)');
+  }
+  if (key==='vuelta' && next==='más') return sense('la vuelta','le tour (distance)');
+  if (key==='vivo' && prev==='en') return sense('en vivo','en direct / en concert','Expression');
+  if (key==='ayuda' && ['necesito','pedir','pido','sin','con'].includes(prev)) return sense('la ayuda','l’aide');
+  if (key==='mañana' && !['la','esta','una'].includes(prev)) return sense(word,'demain','Adverbe');
+  const entry = nouns.get(key);
+  const verb = verbForms.has(key) || key==='suelo';
+  if (entry && (!verb || /^(?:el|la|los|las|al|del|un|una|unos|unas|mi|tu|su|mis|tus|sus|otra|otro|esta|este)$/u.test(prev))) {
+    return {lines:[...entry.meanings,...personal],hint:{es:entry.es,fr:[...entry.meanings][0],pos:'Nom'}};
+  }
+  return {lines,hint:{es:word,fr:lines[0],pos:verb?'Verbe':undefined}};
+}
+
 // lookup also searches French, prefixes and accent variants. Only exact Spanish
 // headwords can supply a gloss. Keep multiple senses instead of inferring one.
 export async function dictionaryGloss(word) {
@@ -127,6 +198,7 @@ export async function dictionaryGloss(word) {
   if (!senses.length) return null;
   return {
     lines:[...new Set(senses.map(row => row.pos + ' · ' + row.fr))],
+    hint:senses[0],
     credit:dictionary.credits,
     license:dictionary.licenseURL,
     source:dictionary.sourceURL(key),
@@ -143,23 +215,44 @@ export function tokenAt(text,offset) {
 
 // Resolve only a tap inside the word's actual rectangle. Never rewrite lesson
 // nodes, disturb selection, or intercept an answer, quiz heading or control.
-const exclude = 'button,a,input,textarea,select,label,summary,[role=button],[contenteditable],.lex-quiz h2,[data-no-gloss],.word-gloss';
+const exclude = 'button,a,input,textarea,select,label,[role=button],[contenteditable],.lex-quiz h2,[data-no-gloss],.word-gloss';
 function tappedWord(event) {
   const target = event.target;
   if (target.closest(exclude) || !document.getSelection()?.isCollapsed) return;
+  const summary = target.closest('summary');
+  // First tap still opens the card. Its expanded headword can then be studied.
+  if (summary && !target.closest('details[open] > summary b[lang|=es]')) return;
   const host = target.closest('[lang],[data-gloss]');
   if (!host?.matches('[lang|=es],[data-gloss]')) return;
   const {clientX:x,clientY:y} = event;
   const point = document.caretPositionFromPoint?.(x,y) || document.caretRangeFromPoint?.(x,y);
   const node = point?.offsetNode || point?.startContainer;
   if (node?.nodeType !== Node.TEXT_NODE || !host.contains(node)) return;
-  const token = tokenAt(node.data,point.offset ?? point.startOffset);
-  if (!token) return;
+  // Corrections and verb endings are highlighted inside a word. Resolve the
+  // complete token across inline nodes, while keeping table cells separate.
+  const line = target.closest('td') || host;
+  if (!line.contains(node)) return;
   const range = document.createRange();
-  range.setStart(node,token.start);
-  range.setEnd(node,token.end);
+  range.selectNodeContents(line);
+  range.setEnd(node,point.offset ?? point.startOffset);
+  const text = line.textContent;
+  const token = tokenAt(text,range.toString().length);
+  if (!token) return;
+  const nodes = document.createTreeWalker(line,NodeFilter.SHOW_TEXT);
+  let offset = 0;
+  for (let part=nodes.nextNode();part;part=nodes.nextNode()) {
+    const end = offset + part.length;
+    if (offset <= token.start && token.start < end) range.setStart(part,token.start-offset);
+    if (token.end <= end) {
+      range.setEnd(part,token.end-offset);
+      break;
+    }
+    offset = end;
+  }
   const rect = [...range.getClientRects()].find(r=>x>=r.left && x<=r.right && y>=r.top && y<=r.bottom);
-  if (rect) return {word:token.word,rect};
+  if (!rect) return;
+  if (summary) event.preventDefault();
+  return {word:token.word,rect,before:text.slice(0,token.start),after:text.slice(token.end)};
 }
 
 export function setupGloss(st) {
@@ -168,7 +261,9 @@ export function setupGloss(st) {
     box?.remove();
     box = null;
   }
-  function show({word,rect},host) {
+  function show(token,host) {
+    pauseVoice();
+    const {word,rect}=token;
     const panel = document.createElement('aside');
     box = panel;
     panel.className = 'word-gloss';
@@ -187,12 +282,23 @@ export function setupGloss(st) {
       panel.style.left = left + 'px';
       panel.style.top = top + 'px';
     }
-    function render(lines) {
+    function render(lines,hint) {
       result.replaceChildren();
       for (const line of lines) {
         const p = document.createElement('p');
         p.textContent = line;
         result.append(p);
+      }
+      const hints = hint && wordHints(hint);
+      if (hints) {
+        const origin = hints.querySelector('.word-origin');
+        if (origin) {
+          const row = document.createElement('span');
+          row.className = 'word-hints';
+          row.append(origin);
+          result.append(row);
+        }
+        panel.querySelector('b').append(hints);
       }
     }
     function link(label,url) {
@@ -203,16 +309,16 @@ export function setupGloss(st) {
       a.rel = 'noopener noreferrer';
       return a;
     }
-    const lines = localGloss(word,st.notebook?.cards);
+    const {lines,hint} = readingGloss(token,st.notebook?.cards);
     const missing = 'Pas de traduction vérifiée pour ce mot.';
-    render(lines.length ? lines : ['Recherche…']);
+    render(lines.length ? lines : ['Recherche…'],lines.length && hint);
     if (panel.showPopover) panel.popover = 'manual';
     host.append(panel);
     panel.showPopover?.();
     position();
     if (!lines.length) dictionaryGloss(word).catch(()=>null).then(data => {
       if (box !== panel) return;
-      render(data?.lines || [missing]);
+      render(data?.lines || [missing],data?.hint);
       if (data) {
         const footer = document.createElement('small');
         footer.append(link(data.credit,data.license),' · ',link('Source',data.source),' · ',link('Historique',data.history));

@@ -1,4 +1,5 @@
-import { socialRoles, socialLines } from './social.js';
+import { wordHints } from './word-hints.js';
+import { practicePack, relatedLists, allows, scenes } from './group-practice.js';
 import { miniature } from './topic-art.js';
 import { mountVerbFilters } from './verb-filters.js';
 import { eyeButton } from './known.js';
@@ -6,9 +7,8 @@ import { eyeButton } from './known.js';
 // Catalog indices are stable (also used by search and saved navigation).
 import { topics, places } from './catalog.js';
 import { packs } from './free-data.js';
-import { venueLines } from './venue-lines.js';
 import { wordGroups } from './word-building.js';
-import { collections, sections, metadata } from './taxonomy.js';
+import { collections, sections, metadata, facets } from './taxonomy.js';
 import { progression } from './levels.js';
 import { topicRing } from './flow-controls.js';
 import { openFree } from './free.js';
@@ -22,11 +22,18 @@ import { starButton } from './stars.js';
 import { verbButton } from './verb-sheet.js';
 import { hasVoice, speak } from './audio.js';
 
-const scenes = {15:'bus',16:'salsa',17:'cafe',18:'gym'};
-function practicePack(group,id,scene) {
-  const social=socialRoles(id,group.items);
-  const rows=venueLines(scene).concat(socialLines(social));
-  return {...group,id,rows,social};
+function entryFor(group,st,save){
+  if(catalog.has(group))return catalog.get(group);
+  if(facets.includes(group)){
+    const topic=practicePack(group,'facet-'+group.id);
+    const parent=relatedLists(group)[0];
+    if(parent){
+      topic.parentTitle=parent.title;
+      topic.openParent=()=>openTopic(parent,st,save);
+    }
+    return {topic};
+  }
+  if(group.id?.startsWith('mine:'))return {topic:{...practicePack(group,group.id),artId:'theme-0'}};
 }
 const catalog = new Map(topics.map((group,i) => {
   const pack = packs.find(p=>p.id===group.pack);
@@ -103,19 +110,22 @@ export function mountTopics(parent,st,save) {
 
 // Search and a venue's own shortcut start the same reviewed sentence round.
 export function openPractice(id,st,save,mode='mix'){
+  const facet=facets.find(f=>'facet-'+f.id===id);
+  if(facet)return openFree(id,st,save,mode,entryFor(facet,st,save).topic);
   const venue=[...catalog.values()].find(entry=>(entry.topic.id===id || entry.scene===id) && entry.topic.rows?.length);
   return venue ? openFree(venue.topic.id,st,save,mode,venue.topic) : openFree(id,st,save,mode);
 }
 
-export function hasTopic(group) { return catalog.has(group); }
+export function hasTopic(group) { return catalog.has(group) || facets.includes(group) || group?.id?.startsWith('mine:'); }
 
 export function openTopic(group,st,save) {
-  const entry=catalog.get(group);
+  const entry=entryFor(group,st,save);
   const {topic,scene}=entry;
   // Keep the same shelf for everyone. Bring the last three choices within
   // reach next time, with no permanent featured topics.
   const recent=st.settings.recentTopics;
-  st.settings.recentTopics=[topic.id,...(Array.isArray(recent)?recent:[]).filter(id=>id!==topic.id)].slice(0,3);
+  const shelfId=topic.artId || topic.id;
+  if(!topic.id.startsWith('mine:') && (!group.field || topic.openParent))st.settings.recentTopics=[shelfId,...(Array.isArray(recent)?recent:[]).filter(id=>id!==shelfId)].slice(0,3);
   save();
   if(entry.authored) return openFree(topic.id,st,save);
 
@@ -123,11 +133,12 @@ export function openTopic(group,st,save) {
   const modal=add(document.body,'dialog','','lex-quiz topic-hub');
   modal.setAttribute('aria-label',topic.title);
   const header=add(modal,'header');
-  add(header,'strong',topic.title).prepend(miniature(topic.id));
+  add(header,'strong',topic.title).prepend(miniature(topic.artId || topic.id));
   const close=add(header,'button','×');
   close.setAttribute('aria-label','Fermer');
   close.onclick=()=>modal.close();
   const body=add(modal,'div','','quiz-body');
+  mountRelated(body,group,next=>{modal.close();openTopic(next,st,save)});
   const levels=add(body,'select','','flow-level');
   levels.setAttribute('aria-label','Niveau de pratique');
   for(const [i,title] of ['Libre','1 · Découverte','2 · Pratique','3 · Maîtrise'].entries()) {
@@ -191,8 +202,8 @@ export function openTopic(group,st,save) {
       });
     }
     mix.onclick=()=>launch('mix');
-    if(!filtered && topic.social?.some(r=>r.pool.filter(c=>cards.includes(c)).length>=2))add(actions,'button','Dialogue','topic-talk').onclick=()=>launch('talk');
-    if(!filtered && topic.rows?.length) add(actions,'button','Phrases','topic-phrases').onclick=()=>launch('gap');
+    if(!filtered && allows(topic,cards,'talk'))add(actions,'button','Dialogue','topic-talk').onclick=()=>launch('talk');
+    if(!filtered && allows(topic,cards,'gap')) add(actions,'button','Phrases','topic-phrases').onclick=()=>launch('gap');
     const pool=sprintPool(cards);
     if(pool.length>=4) {
       const quiz=add(actions,'button','Quiz','topic-quiz');
@@ -224,7 +235,10 @@ export function openTopic(group,st,save) {
       const row=add(panel,'details','','topic-word');
       const title=add(row,'summary');
       const copy=add(title,'span','','word-copy');
-      add(copy,'b',item.es).lang='es';
+      const label=add(copy,'b',item.es);
+      label.lang='es';
+      const gender=wordHints(item,{compact:true});
+      if(gender)label.append(gender);
       add(copy,'span',item.fr);
       if(progress.weak(item))add(copy,'small','À revoir');
       title.append(eyeButton(st,save,item,wordGroups.includes(group)));
@@ -245,4 +259,21 @@ export function openTopic(group,st,save) {
   draw();
   modal.showModal();
   return modal;
+}
+
+export function mountRelated(parent,group,open){
+  const lists=relatedLists(group);
+  if(lists.length<2)return;
+  const strip=add(parent,'div','','topic-children');
+  strip.setAttribute('role','group');
+  strip.setAttribute('aria-label','Sous-thèmes');
+  // Keep the active child beside its parent even on a narrow screen.
+  const [root,...children]=lists;
+  if(group!==root)children.sort((a,b)=>Number(b===group)-Number(a===group));
+  for(const [i,list] of [root,...children].entries()){
+    const label=i ? list.title : group===list?'Tous':'‹ '+list.title;
+    const chip=add(strip,'button',label);
+    if(group===list)chip.setAttribute('aria-current','true');
+    else chip.onclick=()=>open(list);
+  }
 }

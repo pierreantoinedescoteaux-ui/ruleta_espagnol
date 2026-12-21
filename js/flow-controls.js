@@ -1,3 +1,4 @@
+import { allows } from './group-practice.js';
 import { miniature } from './topic-art.js';
 import { flowChoices, activeFilters } from './flow.js';
 import { fastMin, paces } from './levels.js';
@@ -175,7 +176,7 @@ function levelControls(controls,onLevel,vocabularyOnly) {
 
 export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMode,onBook,onSprint,onSettings,onLevel}) {
   const title = dialog.querySelector('header strong');
-  title.prepend(miniature(pack.id));
+  title.prepend(miniature(pack.artId || pack.id));
 
   const controls = document.createElement('div');
   controls.className = 'flow-controls';
@@ -203,7 +204,9 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
   const tally = add(meter,'b','');
   function setLevel(info) {
     updateLevel(info);
-    sprint.hidden=(subset || topic.scope().cards).length<4;
+    const cards=subset || topic.scope().cards;
+    sprint.hidden=cards.length<4;
+    if(vocabularyOnly)for(const option of selector.options)option.disabled=!allows(pack,cards,option.value);
   }
 
   const slowdown = add(controls,'div','flow-slowdown');

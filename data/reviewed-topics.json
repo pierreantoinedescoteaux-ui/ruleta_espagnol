@@ -92,7 +92,7 @@
   {
     "id": "theme-18",
     "title": "À la salle de sport",
-    "fingerprint": "b36df606ecf83f7ea613b3e8f7e402e76adc24295fbbf6e78a3e964c69cd666e"
+    "fingerprint": "48026d6153e9cd1411ad3f31ccb2992701ecb7a7e7f7cdd4aff7a95bec9954b6"
   },
   {
     "id": "theme-19",
@@ -132,7 +132,7 @@
   {
     "id": "collection-emotions",
     "title": "Goûts et émotions",
-    "fingerprint": "9a6c50ac9cac697039542a22cba935ae61f2e0e15523ef91a66e03b1b58eea34"
+    "fingerprint": "46d6c57e230fbf9818bd9b48f2473672f24d032e83b96de4d065b70b0edd02ef"
   },
   {
     "id": "collection-plein-air",
@@ -147,6 +147,11 @@
   {
     "id": "collection-course",
     "title": "Courir ensemble",
-    "fingerprint": "fa7a248d65ac77fa7116f4dfacbf0ae947418523065f7478eb0a0ac829157c4c"
+    "fingerprint": "c63747b4dea001620bc8e30de489c65e28ffc3b5e6dc71cd894b6f4bbfbfd884"
+  },
+  {
+    "id": "theme-26",
+    "title": "Heure et durée",
+    "fingerprint": "cad033c6ae92a3a61a427b37b6df2c438246c653d69f1853a51c2de7f2e1a759"
   }
 ]
