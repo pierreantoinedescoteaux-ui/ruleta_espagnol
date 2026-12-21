@@ -160,7 +160,7 @@ export function captureAnswer({Recognition, lang, usable, canRetry, submit, fail
 }
 
 // Each tap owns its recognition instance. Late events from an old turn are ignored.
-export function setupMic(onResult, activeChanged = () => {}) {
+export function setupMic(onResult, activeChanged = () => {}, replyDelay) {
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   const root = document.getElementById('mic');
   const status = document.createElement('div');
@@ -242,6 +242,8 @@ export function setupMic(onResult, activeChanged = () => {}) {
     if (active) return clear('Écoute annulée.');
     active = captureAnswer({
       Recognition, lang:'es-CO', usable, canRetry:() => !denied,
+      quick: candidates => replyDelay?.(candidates[0]) === 0,
+      settleMs: candidates => replyDelay?.(candidates[0]),
       submit(candidates) {
         reset();
         onResult(candidates[0], candidates);

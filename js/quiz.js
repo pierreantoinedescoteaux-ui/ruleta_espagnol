@@ -1,3 +1,4 @@
+import { feedbackExample } from './group-practice.js';
 import { wordCue, showGap } from './word-cue.js';
 import { targetLabel, choicePool } from './target-kind.js';
 import { playAnswer } from './playback.js';
@@ -135,6 +136,7 @@ export function openQuiz(group,st,save,onAttempt) {
       button.onclick = () => {
         const right = question.answer(es);
         if (right === undefined) return;
+        const sample=!cue.full && (!right || item.example && item.example!==item.es) && feedbackExample(st,item);
         reportChoice(item, right, number, assisted);
         if (number <= 5) onAttempt?.('words', item.source || item, !right ? 'miss' : assisted ? 'help' : 'right');
         body.querySelector('.new-cue')?.remove();
@@ -152,7 +154,7 @@ export function openQuiz(group,st,save,onAttempt) {
         if (!right) add(verdict, 'b', item.es).lang = group.to || 'es';
         if (item.tip) add(feedback, 'p', item.tip);
         if(cue.full)body.querySelector('.word-gap').textContent=cue.full;
-        else if (!right || item.example && item.example !== item.es) example(feedback, item);
+        else if (sample) example(feedback, sample);
         feedback.append(starButton(item.source || item));
 
         const next = add(body, 'button', quiz.done() ? 'Voir mon score' : 'Continuer', 'quiz-next');

@@ -1,12 +1,16 @@
 # Ruleta roadmap
 
-**Current test build • Cadencia 1.32.0 • `feature/cadencia`**
+**Current test build • Rumbo 1.33.0 • `feature/rumbo`**
 [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
+| Ready to test | **Mémoire** starts adaptive practice. At the score, take the next step or continue. | Check difficult words with choices, then recall those meanings from memory. Try Sprint from the score after recall. |
+| Ready to test | **Réglages → Questions par série**. Reopen Sprint after 15 answers. | With 30 recalled pairs, the next 15 should differ. A small pool offers untimed expansion. [Limits and modes](MEMORY.md). |
+| Ready to test | **Roulette** accepts natural subject variants and offers Corriger. Examples rotate in vocabulary and sentence practice. | Try *Vive en Medellín* for *Él vive en Medellín*. Test speech on Android. Check that a change of tense still matters. |
+| Design next | [One recommended step across the existing units](NEXT-STEP.md) and direct paths to verbs, themes and situations. | Compare returning to the last goal with giving due review priority. Keep the learner in control. |
 | Ready to test | **Tester mes acquis** and [word practice](MEMORY.md) show whole sentences for 22 context-dependent targets. | Try *te* or *Te encuentro en la entrada.* Ask for more letters on a longer word. |
 | Ready to test | **Mémoire** and **Sprint** offer +5 and +10. Category headings stay short. | Check the progress arcs, recognition → recall and the size of a filtered pool. |
 | Next | Distinguish unfamiliar vocabulary from a rule error, including mistakes outside a gap. | [Follow-through checks](BACKLOG.md#current-priorities) cover scoring, lookup, hints, pace and wording. |
@@ -49,7 +53,7 @@
 | Ready to test | **Mix** targets 1–10 fresh words per ten prompts. The default is 4. Continue manually at a stars and XP checkpoint. | Check the slowdown suggestion and the three-second countdown. Open the gear to change or disable automatic progression. |
 | Ready to test | [Pratique libre](TOPIC-PRACTICE.md) via home tiles or Lexique. Course à pied, Émotions and Au café each offer Mix, focused practice, Sprint and a book. | 395 distinct catalog cards. 85 patterns produce 694 bilingual prompts. Choose a tense detour and return to the original question. |
 | Ready to test | Guided first encounters, separate recall history, a reversible eye toggle and early warnings for duplicate entries. | Try Mots → Ces mots de mémoire. Four recalled answers enable Sprint in that set. Check a favorite, new card and imported alternative sense. |
-| Ready to test | Sprint offers 5, 30 or continuous play. Extend rounds or add two words through untimed recall. The music holds through errors. Musicians join at 5, 11, 18 and 26. Gym celebrates five successes. | A pair joins the longer Sprint in stages and turns at full-band completion. Test timing, voice and volume on a physical phone. |
+| Ready to test | Sprint uses the preferred round length and offers short, long or continuous play. Extend rounds or add up to ten words through untimed recall. The music holds through errors. Musicians join at 5, 11, 18 and 26. Gym celebrates five successes. | A pair joins the longer Sprint in stages and turns at full-band completion. Test timing, voice and volume on a physical phone. |
 | Ready to test | [Continuous practice and dialogue](TOPIC-PRACTICE.md#generator-decisions) in compatible sets. Choose Dialogue to start a conversation. | Renegotiate one detail without losing the others. Try a new formulation, compare and self-validate. Check the pacing of Mix and the usefulness of grammar help. |
 | Ready to test | [Three levels and Libre](TOPIC-PRACTICE.md#progressive-practice-and-local-spanish). Open Progrès across 31 topics and four collections. Only reviewed dialogue packs offer the four-mode shortcut. | Check saved rings, the four-mode shortcut, natural alternate answers and the À revoir filter. Verify that a color error leaves the shoe target intact. |
 | Ready to test | Three original conversation stories per pack in Course, Émotions and Café entre amis. Reopening an unfinished conversation advances the scene order. Local expressions appear with register and neutral alternatives. | Try rescheduling, shortening a run after knee pain, comparing results and exchanging contact details. |

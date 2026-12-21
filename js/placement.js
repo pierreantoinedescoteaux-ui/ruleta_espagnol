@@ -1,6 +1,6 @@
 import { wordCue, showGap, progressiveHint } from './word-cue.js';
 import { placementPlan, placementFocus } from './placement-plan.js';
-import { allows } from './group-practice.js';
+import { allows, feedbackExample } from './group-practice.js';
 import { needsArticle } from './review.js';
 import { targetLabel } from './target-kind.js';
 import { playAnswer } from './playback.js';
@@ -101,6 +101,7 @@ export function mountPlacement({dialog,body},pack,st,save,progress,onPractice,sh
         return false;
       }
       stop?.();
+      const sample=!cue.full && feedbackExample(st,card);
       save();
       bar.max=plan.size;
       bar.value=plan.completed;
@@ -114,8 +115,8 @@ export function mountPlacement({dialog,body},pack,st,save,progress,onPractice,sh
       if(cue.full){
         body.querySelector('.word-gap').textContent=cue.full;
       }else if(card.example && card.translation){
-        add(feedback,'p',card.example).lang='es';
-        add(feedback,'p',card.translation);
+        add(feedback,'p',sample.example).lang='es';
+        add(feedback,'p',sample.translation);
       }
       playAnswer(cue.full || card.es);
       const go=button(body,plan.current?'Continuer':'Voir le bilan',question,'quiz-next');

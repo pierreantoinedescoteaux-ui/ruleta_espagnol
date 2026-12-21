@@ -1,6 +1,10 @@
 # Ruleta handoff
 
-**Cadencia 1.32.0 • feature/cadencia.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Rumbo 1.33.0 • feature/rumbo.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+
+## Rumbo 1.33.0
+
+Use rounds.js for question counts and keep the new-word rate independent. The shared Sprint rotation stores up to 2,048 recent meaning keys. The example rotation stores up to 256 reviewed lines and counters. Old saves initialize both histories empty. Only the model text is kept, never the spoken or typed response. The guided home route remains a [design proposal](NEXT-STEP.md).
 
 ## Cadencia 1.32.0
 

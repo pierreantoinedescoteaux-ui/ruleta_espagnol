@@ -1,11 +1,14 @@
+import { roundLength } from './rounds.js';
+import { feedbackExample } from './group-practice.js';
 import { wordCue, showGap } from './word-cue.js';
 import { playAnswer } from './playback.js';
 import { batchButtons, introduce } from './introduce.js';
-import { needsIntro, reportChoice } from './review.js';
+import { needsIntro, reportChoice, sprintReady } from './review.js';
 import { voiceChoices } from './voice-input.js';
 import { startSprintMusic, pauseSprintMusic, stopSprintMusic, sfx } from './audio.js';
 import { openQuiz } from './quiz.js';
 import { openRecall } from './recall.js';
+import { keyFor } from './stars.js';
 import { names } from './directions.js';
 import { load, save } from './store.js';
 import { makeSprint, sprintAvailability, sprintMinimum, players, layersAt, studyCards } from './sprint-plan.js';
@@ -126,6 +129,7 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
     endTurn();
     stopSprintMusic();
     document.removeEventListener('visibilitychange', onVisibility);
+    document.removeEventListener('close',refreshStart,true);
     modal.remove();
   };
   function heading(label, text, lang = 'fr') {
@@ -173,6 +177,7 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
       const batch=cards.slice(0,n);
       study(batch, () => {
         const added = quiz.unlock(st, batch);
+        for(const c of batch)if(sprintReady(st,c))earned.add(c);
         heading('Sans chrono', added+' / '+n+(added===1?' mot ajouté':' mots ajoutés'));
         if (!added) add(body, 'p', 'Retrouve un mot sans indice pour l’ajouter au sprint.');
         add(body, 'button', 'Reprendre le sprint', 'quiz-next').onclick = continueSprint;
@@ -183,11 +188,18 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
     return true;
   }
 
+  // Keep newly earned additions available on Replay without widening the
+  // original selection to unrelated catalog entries.
+  const earned=new Set();
+  const refreshStart=event=>{
+    if(event.target.id==='quick-settings' && modal.open && body.querySelector('.sprint-lengths'))intro();
+  };
+  document.addEventListener('close',refreshStart,true);
   function intro() {
     quiz=null;
     stopSprintMusic();
     bar.hidden = progress.hidden = band.hidden = resume.hidden = true;
-    const {ready:pool, pool:cards, available, timed} = sprintAvailability(group.items, st);
+    const {ready:pool, pool:cards, available, timed} = sprintAvailability([...group.items,...earned], st);
     if (!timed) {
       heading('Échauffement · Sans chrono', 'Prépare ton sprint');
       add(body, 'p', 'Retrouve ' + sprintMinimum + ' mots sans aide · ' + pool.length + ' / ' + sprintMinimum);
@@ -203,19 +215,30 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
       }
       return;
     }
-    heading('Révision · ' + pool.length + ' mots familiers', 'Fais entrer les musiciens');
-    add(body, 'p', 'Chaque bonne réponse au premier essai compte. Une erreur ne retire aucun musicien.');
-    add(body, 'p', '6 secondes par question. À zéro, continue sans chrono, sans pénalité.');
-    add(body, 'button', 'Démarrer · 30 questions', 'quiz-next').onclick = () => begin(pool,30);
-    add(body, 'button', 'Sprint court · 5 questions', 'sprint-short').onclick = () => begin(pool,5);
-    add(body, 'button', 'Sprint continu', 'sprint-short sprint-continuous').onclick = () => begin(pool,Infinity);
+    const size=roundLength(st.settings);
+    const awaiting=cards.filter(c=>!sprintReady(st,c) && !needsIntro(st,c));
+    const remaining=pool.filter(c=>!st.sprintRecent?.includes(keyFor(c.source || c)));
+    heading('6 s par mot', pool.length+' mots prêts');
+    if(pool.length<size)add(body,'p','Les mots reviendront après un tour complet.');
+    else if(remaining.length && remaining.length<pool.length)
+      add(body,'p',remaining.length+' à jouer avant de refaire un tour.');
+    add(body,'button','Démarrer · '+size+' questions','quiz-next').onclick=()=>begin(pool,size);
+    const lengths=add(body,'div','','sprint-lengths');
+    if(size!==5)add(lengths,'button','Court · 5','sprint-short').onclick=()=>begin(pool,5);
+    if(size!==30)add(lengths,'button','Long · 30','sprint-short sprint-long').onclick=()=>begin(pool,30);
+    add(lengths,'button','Continu','sprint-short sprint-continuous').onclick=()=>begin(pool,Infinity);
+    if(awaiting.length){
+      const batch=studyCards(st,awaiting,pool,10);
+      add(body,'p',awaiting.length+' à débloquer de mémoire','sprint-pending');
+      batchButtons(body,batch.length,n=>study(batch.slice(0,n),intro)).classList.add('sprint-study');
+    }
     if (!mute.hidden) bar.hidden = false;
     pause.hidden = true;
     counter.textContent = 'Musique';
   }
   function begin(pool, length) {
     batch = length;
-    quiz = makeSprint(pool, length);
+    quiz = makeSprint(pool, length, st);
     pause.hidden = bar.hidden = band.hidden = false;
     next();
   }
@@ -255,6 +278,7 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
     if (!question) return finish(repaired);
     const current = question;
     const {item, options, number, repair, total} = current;
+    if (!repair) persist();
     feedback = false;
     left = repair ? 0 : seconds;
     progress.hidden = repair;
@@ -275,6 +299,7 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
         feedback = true;
         freeze();
         clearVoice?.();
+        const sample=!cue.full && feedbackExample(st,item);
         if (!repair) {
           reportChoice(item, right);
           onAttempt?.(item.source || item,right);
@@ -294,8 +319,8 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
         if (!right) add(panel, 'b', item.es).lang = group.to || 'es';
         if(cue.full)body.querySelector('.word-gap').textContent=cue.full;
         else{
-          if (item.example) add(panel, 'strong', item.example).lang = 'es';
-          if (item.translation) add(panel, 'div', item.translation);
+          if (sample.example) add(panel, 'strong', sample.example).lang = 'es';
+          if (sample.translation) add(panel, 'div', sample.translation);
         }
         if (total === Infinity && number % 15 === 0) {
           add(panel, 'strong', '¡Sigue así! · ' + quiz.summary().score + ' / ' + number);

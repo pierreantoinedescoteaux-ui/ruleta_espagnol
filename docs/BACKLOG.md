@@ -4,8 +4,11 @@
 
 ## Current priorities
 
-Carry forward after Cadencia, in dependency order. Continue software work independently of phone checks.
+Carry forward after Rumbo, in dependency order. Continue software work independently of phone checks.
 
+- [ ] **Clarity of the next step.** Test [the proposed routes](NEXT-STEP.md) using one new and one returning learner profile. Check how quickly someone can resume their goal, start a chosen verb, and understand how to advance a word into Sprint. Avoid adding another menu of competing tools.
+- [ ] **Variation coverage.** 371 of 627 catalog meanings change their second feedback example. Review the remainder by reusable frame, prioritize personal high-use groups, attach aligned ES/FR alternatives and rerun the full catalog scan. Check number, gender, meaning and French agreement for every new substitution.
+- [ ] **Phone speech.** Compare short verbs, pauses, numbers and optional subjects across Roulette and Mémoire on a real device. Keep the transcript editable before a grade and leave uncertain alternatives ungraded. Check audio focus with and without dictation.
 - [ ] **Attribute mistakes.** Compare a correct rule with a wrong supporting word, a wrong rule with known words and a spelling slip. Start with a full sentence that gets the gap right but another word wrong. Record the right difficulty in Mes erreurs. A lookup keeps the same challenge open and carries no penalty. Check French explanations of tense, gerund and idiomatic meaning.
 - [ ] **Extend contextual lookup.** Sample actual generated turns, rule explanations, corrections and answer choices. Preserve taps for choosing answers. Audit beyond the fixed token sample and flag unsupported senses, short forms without bilingual examples, and valid alternative replies for review. Verify which extra prepositions are safe by sense.
 - [ ] **Tune review and pace.** Check whether a learner who knows a shortcut but misses vocabulary gets enough recall of the base words. Verify visibility of the gauge wherever intake changes. Watch for unnecessary headings, duplicate feedback and one-letter dead ends in other modes at 360 px. Keep Sprint separate.

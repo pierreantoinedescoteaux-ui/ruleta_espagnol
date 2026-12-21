@@ -1,3 +1,4 @@
+import { roundLength } from './rounds.js';
 // A check samples senses across the selected list. Its queue and recap are
 // local to this visit. Only submitted answers enter shared review history.
 import { shuffle } from './flow.js';
@@ -6,11 +7,11 @@ import { metadata } from './taxonomy.js';
 import { choicePool } from './target-kind.js';
 import { checkRecall, checkWord, evidenceFor, memoryBand, observe, recordWord, reviewPriority, sprintReady } from './review.js';
 
-const sampleSize=10, extension=4;
+const extension=4;
 const category=card=>metadata(card).category;
 const clean=text=>text.toLowerCase().normalize('NFC').trim();
 
-function sample(cards,st,random) {
+function sample(cards,st,random,sampleSize) {
   const groups=new Map();
   for(const card of shuffle(cards,random)) {
     const name=category(card);
@@ -35,13 +36,14 @@ function sample(cards,st,random) {
 export function placementPlan(pack,st,progress,random=Math.random) {
   const source=pack.practiceItems || pack.items.concat(pack.extraWords || []);
   const cards=[...new Map(source.filter(c=>c.es?.trim() && c.fr?.trim()).map(c=>[keyFor(c),c])).values()];
+  const sampleSize=roundLength(st.settings);
   const peers=choicePool(cards);
   const results=new Map();
   let queue,groups,index;
 
   function restart(remaining=false){
     if(!remaining)results.clear();
-    ({queue,groups}=sample(cards.filter(c=>!results.has(c)),st,random));
+    ({queue,groups}=sample(cards.filter(c=>!results.has(c)),st,random,sampleSize));
     index=0;
   }
   restart();

@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setupMic, transcripts } from '../js/mic.js';
+import { speechDelay } from '../js/spoken.js';
 
-function mount(t, browser) {
+function mount(t, browser, delay) {
   const root = { replaceChildren(...children) { this.children = children; } };
   globalThis.window = browser;
   globalThis.document = {
@@ -11,7 +12,7 @@ function mount(t, browser) {
   };
   t.after(() => { delete globalThis.window; delete globalThis.document; });
   const results = [];
-  const mic = setupMic(text => results.push(text));
+  const mic = setupMic(text => results.push(text),undefined,delay);
   return { mic, results, parts: root.children };
 }
 
@@ -292,4 +293,22 @@ test('a busy engine keeps the final segment while revoked permission cancels it'
   t.mock.timers.tick(1500);
   assert.deepEqual(results,['Tengo sed.']);
   assert.equal(button['aria-pressed'],'false');
+});
+
+test('roulette retains a partial answer over a longer pause and finishes the complete guided line immediately',t=>{
+  t.mock.timers.enable({apis:['Date','setTimeout','setInterval']});
+  const item={form:'vas a salir', subject:{s:'tú'}, cue:{es:'¿Vas a salir esta noche?'}};
+  const {mic,parts:[button],results}=mount(t,{SpeechRecognition:Recognition},text=>speechDelay(text,item,true));
+  mic.ready(true);
+  button.onclick();
+  const session=Recognition.last;
+  const first=segment(true,'Tú vas');
+  session.onresult({results:[first]});
+  t.mock.timers.tick(1800);
+  assert.deepEqual(results,[]);
+  session.onresult({resultIndex:1,results:[first,segment(false,'a salir esta noche')]});
+  assert.deepEqual(results,[]);
+  session.onresult({resultIndex:1,results:[first,segment(true,'a salir esta noche')]});
+  assert.deepEqual(results,['Tú vas a salir esta noche']);
+  assert.ok(session.aborted);
 });

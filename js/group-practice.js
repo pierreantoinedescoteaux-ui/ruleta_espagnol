@@ -1,5 +1,6 @@
 // The catalog owns cards. Search lists are views over the same bilingual
 // senses, with their own syllabus and no separate generator or saved copies.
+import { lastExample, rememberExample, feedbackPair } from './example-rotation.js';
 import { topics } from './catalog.js';
 import { facets } from './taxonomy.js';
 import { slot, normalized } from './word-cue.js';
@@ -73,6 +74,25 @@ function inheritedRows(items){
     }
   }
   return items.flatMap(item=>bySense.get(keyFor(item)) || []);
+}
+
+// Feedback in word practice draws on the same reviewed sentence bank as
+// the topic and its narrower views. Never attach a line by spelling alone.
+export function feedbackExample(st,item){
+  const card=item.source || item;
+  if(!st || !card.example || !card.translation || card.contextOnly || card.id?.startsWith('mine-'))return card;
+  const [,previous,,count]=lastExample(st,card);
+  const pairs=new Map([[card.example,card.translation],...(card.moreExamples || [])]);
+  for(const row of inheritedRows([card]))if(!pairs.has(row.es))pairs.set(row.es,row.fr);
+  const entries=[...pairs];
+  let index=count%entries.length;
+  if(entries[index][0]===previous)index=(index+1)%entries.length;
+  const [es,fr]=entries[index];
+  const model=feedbackPair(card,es,fr,count);
+  if(entries.length>1 || model.example!==es || feedbackPair(card,es,fr,1).example!==es){
+    rememberExample(st,card,es,true);
+  }
+  return model;
 }
 
 export const scenes={15:'bus',16:'salsa',17:'cafe',18:'gym'};

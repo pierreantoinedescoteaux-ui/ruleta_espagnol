@@ -1,6 +1,6 @@
 # Learning speed, placement and rule practice
 
-Agreed design for the [four-round delivery](NEXT-CYCLE.md). The audit is available to editors. Claves implements [five rule lessons](RULE-LESSONS.md). In a topic open **Tester mes acquis**, also available from the mode list. Up to ten items are checked directly, with up to four follow-ups for uncertain areas of larger decks. Answered items persist, an interrupted queue resets. Practise the rest or enter Libre. Awards stay independent. In Mix, adjust the fresh-word target from 1 to 10 per ten prompts. Supply and necessary repairs can reduce the actual count. Existing pace 6 remains valid. The sections below preserve the original baseline and proposals.
+Agreed design for the [four-round delivery](NEXT-CYCLE.md). The audit is available to editors. Claves implements [five rule lessons](RULE-LESSONS.md). In a topic open **Tester mes acquis**, also available from the mode list. Up to the selected round length is checked directly, with up to four follow-ups for uncertain areas of larger decks. Answered items persist, an interrupted queue resets. Practise the rest or enter Libre. Awards stay independent. In Mix, adjust the fresh-word target from 1 to 10 per ten prompts. Supply and necessary repairs can reduce the actual count. Existing pace 6 remains valid. The sections below preserve the original baseline and proposals.
 
 ## Learner decisions
 
@@ -9,7 +9,7 @@ Agreed design for the [four-round delivery](NEXT-CYCLE.md). The audit is availab
 - **7–9 · Rules.** Show a short visual explanation first. Use the two [practice groups](RULE-LESSONS.md) by default and the book for a focused lesson. Connect it to compatible modes and lookup. Moderate proficiency in both a word and its pattern can introduce related words in any reviewed direction within the intake budget. No blanket unlock or automatic credit.
 - **10 · Distinctions.** Prefer three or four plausible alternatives. Use context and explain the distinction in French. Similar verbs, words with different connotations and grammar contrasts all use the same mechanism. See [examples](CONTRASTS.md).
 
-## Cadencia controls
+## Rumbo controls
 
 Use the chart next to Mémoire or a Sprint checkpoint to add five or ten words, limited by the available pool. A batch sets the size of this study break. The gauge below controls the ongoing rate of new material.
 

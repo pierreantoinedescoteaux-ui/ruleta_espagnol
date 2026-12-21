@@ -69,3 +69,6 @@
 .sprint .sprint-study button{background:#fff0cb;color:var(--plum);border:1px solid #ebc25e}
 .sprint .quiz-body:has(.sprint-study) .quiz-next {margin-top:10px}
 .sprint .quiz-body:has(.sprint-more) button {min-height:44px;margin-top:6px}
+.sprint-lengths {display:flex;gap:6px}
+.sprint .sprint-lengths button {flex:1;min-height:46px;padding:8px 3px;font-size:.94rem}
+.sprint .sprint-pending {font-weight:750;margin:16px 0 8px}

@@ -1,4 +1,5 @@
 import { needsIntro, sprintReady } from './review.js';
+import { keyFor } from './stars.js';
 import { choicePool } from './target-kind.js';
 
 export const sprintMinimum = 4;
@@ -50,10 +51,29 @@ export function studyCards(st, items, active, count = 2) {
 // Keep the unfinished part of each shuffled pass across score screens. Newly
 // recalled words go first, then the rest of the pass. Memory stays bounded in
 // continuous play, regardless of how often the learner extends a round.
-export function makeSprint(items, length = 30) {
+const historyLimit=2048;
+export const validSprintHistory=rows=>Array.isArray(rows) && rows.length<=historyLimit &&
+  rows.every(k=>typeof k==='string' && k.length<=1024);
+
+// Use the shared meaning key across all launchers. Store order, never answers
+// or transcripts. A new pass shuffles ties, then prefers least recent targets.
+const identity=item=>keyFor(item.source || item);
+export function makeSprint(items, length = 30, st) {
   const pool = sprintPool(items);
   if (pool.length < sprintMinimum) throw new RangeError('Quatre mots distincts sont nécessaires.');
   const batch = length;
+  const recent=new Set(st?.sprintRecent || []);
+  function freshPass(){
+    const rank=new Map([...recent].map((k,i)=>[k,i]));
+    const order=shuffle(pool).sort((a,b)=>(rank.get(identity(a)) ?? -1)-(rank.get(identity(b)) ?? -1));
+    // Shuffle in blocks once the pool has been seen, otherwise every pass
+    // would replay the exact chronological order of the previous one.
+    const fresh=order.filter(c=>!rank.has(identity(c))).length;
+    const block=Math.min(batch,Math.floor(pool.length/2));
+    const pass=order.slice(0,fresh);
+    for(let i=fresh;i<order.length;i+=block)pass.push(...shuffle(order.slice(i,i+block)));
+    return pass;
+  }
   let peers = choicePool(pool);
   const seen = new Set(), missed = new Set();
   let completed = 0, score = 0, recovered = 0, queue = [], last, repairs, fixed = 0, current;
@@ -88,13 +108,20 @@ export function makeSprint(items, length = 30) {
       const repair = !!repairs;
       if (repair ? fixed === repairs.length : completed === length) return null;
       if (!repair && !queue.length) {
-        queue = shuffle(pool);
+        queue = freshPass();
         if (queue[0] === last) [queue[0], queue[1]] = [queue[1], queue[0]];
       }
       const item = repair ? repairs[fixed] : queue.shift();
       const number = repair ? fixed + 1 : completed + 1;
       if (!repair) {
         seen.add(item);
+        const k=identity(item);
+        if(st && k.length<=1024){
+          recent.delete(k);
+          recent.add(k);
+          if(recent.size>historyLimit)recent.delete(recent.values().next().value);
+          st.sprintRecent=[...recent];
+        }
         last = item;
       }
       const others = shuffle(peers(item).filter(c => c !== item)).slice(0,3);

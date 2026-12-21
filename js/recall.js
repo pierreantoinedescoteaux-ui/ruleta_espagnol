@@ -1,3 +1,5 @@
+import { roundLength } from './rounds.js';
+import { feedbackExample } from './group-practice.js';
 import { wordCue, showGap, progressiveHint } from './word-cue.js';
 import { repairModel } from './repairs.js';
 import { renderCorrection } from './correction.js';
@@ -16,7 +18,7 @@ export function openRepairs(st,persist,rows=st.repairs) {
   return openRecall(st,persist,cards,true);
 }
 
-export function openRecall(st, persist, cards, repair = false, onAttempt, limit = 5) {
+export function openRecall(st, persist, cards, repair = false, onAttempt, limit = roundLength(st.settings)) {
   const queue = cards.slice(0,limit);
   if (!queue.length) return;
   const modal = document.createElement('dialog');
@@ -123,6 +125,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       answered = true;
       stop();
       const exact = rating === 'exact';
+      const sample=repair || cue.full ? card : feedbackExample(st,card);
       const unaided = exact && !helped;
       if (unaided) correct++;
       else again.push(card);
@@ -148,11 +151,11 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       playAnswer(repair || cue.full ? card.example : card.es);
       if(cue?.full)body.querySelector('.word-gap').textContent=cue.full;
       else{
-        if (card.example) add(feedback,'p',card.example).lang = 'es';
-        if (!repair && card.translation) add(feedback,'p',card.translation);
+        if (sample.example) add(feedback,'p',sample.example).lang = 'es';
+        if (!repair && sample.translation) add(feedback,'p',sample.translation);
       }
       if (card.tip && !exact) add(feedback,'p',card.tip,'recall-tip');
-      if (hasVoice()) add(feedback,'button','Écouter').onclick = () => speak(cue?.full || [card.es,card.example].filter(Boolean),st.settings.rate);
+      if (hasVoice()) add(feedback,'button','Écouter').onclick = () => speak(cue?.full || [card.es,sample.example].filter(Boolean),st.settings.rate);
       if (!repair) {
         if(!card.contextOnly) feedback.append(starButton(card));
         const due = st.wordReview[keyFor(card)].due;

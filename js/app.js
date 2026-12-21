@@ -26,7 +26,7 @@ import { renderLexicon } from './lexicon.js';
 import { units, courseSession } from './course.js';
 import { renderMap, openGate, landmark, cities as stops } from './map.js';
 import { setupMic } from './mic.js';
-import { matchesSpeech } from './spoken.js';
+import { matchesEditedLine, matchesSpeech, speechDelay } from './spoken.js';
 import { chapters } from './chapters.js';
 import { tripSession } from './trip.js';
 import { isUnlocked, openJourney } from './itinerary.js';
@@ -274,6 +274,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   let cur = null;
   let busy = false, pauseSpinMic = false;
 
+  let editingSpeech = false;
   const mic = setupMic(transcript => {
     if (busy || !game || $('v-play').hidden || $('ask').hidden) return;
     const ok = matchesSpeech(transcript, cur, !$('guide').hidden);
@@ -281,11 +282,24 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     if (!ok) {
       mic.ready(true);
       heard.hidden = false;
-      heard.textContent = `J’ai entendu « ${transcript} ». Ça ne correspond pas au modèle. Réessaie avec le verbe seul ou vérifie la réponse.`;
+      heard.textContent = `J’ai entendu « ${transcript} ». `;
+      const edit = document.createElement('button');
+      edit.className = 'chip';
+      edit.type = 'button';
+      edit.textContent = 'Corriger';
+      edit.onclick = () => {
+        $('answer').value = transcript;
+        $('input-swap').click();
+        editingSpeech = true;
+      };
+      heard.append(edit);
       return;
     }
     reveal({ok, spoken: transcript});
-  }, setMicActive);
+  }, active => {
+    setMicActive(active);
+    if (active) $('heard').hidden = true;
+  }, text => speechDelay(text,cur,!$('guide').hidden));
 
   function startCourse(i,j) {
     if (i*4+j <= st.course) startGame(false, null, {i,j});
@@ -369,6 +383,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   }
 
   function spin() {
+    editingSpeech = false;
     mic.reset();
     $('heard').hidden = true;
     busy = true;
@@ -466,6 +481,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   }
 
   function check(text) {
+    // Let the learner edit a misheard sentence without retyping just the verb.
+    if (editingSpeech && !$('guide').hidden && matchesEditedLine(text,cur)) return {ok:true};
     const input = lower(text);
     const pronoun = input.match(PRON)?.[1];
     if (pronoun && norm(pronoun.replace('nosotras', 'nosotros')) !== norm(cur.subject.s)) {
@@ -480,6 +497,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
 
   function reveal(result) {
     if (busy || !game || $('ask').hidden) return;
+    if (editingSpeech) game.mode = 'voice';
     mic.reset();
     sfx.reveal();
     const autoGrade = !!(game.course || game.drill) && !!result;
@@ -861,6 +879,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     persist();
   };
   $('input-swap').onclick = () => {
+    editingSpeech = false;
     const typing = game.mode !== 'type';
     game.mode = typing ? 'type' : 'voice';
     $('input-swap').textContent = typing ? 'Micro' : 'Clavier';

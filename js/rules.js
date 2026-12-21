@@ -1,3 +1,4 @@
+import { varyRule } from './example-rotation.js';
 import { vocabularyFor, ruleWord } from './rule-words.js';
 import { recordWord } from './review.js';
 import { lessons } from './rule-data.js';
@@ -196,7 +197,8 @@ export function openRules(st,save,id){
   function prompt(){
     if(position===round.length)return finish();
     const task=round[position];
-    const {lesson,item,guided}=task;
+    const {lesson,guided}=task;
+    const item=varyRule(task.item,st.ruleProgress?.[lesson.id]?.[task.item.id]?.tries || 0);
     clear((single?'Défi':group?'Série':'Mélange')+' · '+(position+1)+' / '+round.length);
     const meter=add(body,'progress','','rule-progress');
     meter.max=round.length;

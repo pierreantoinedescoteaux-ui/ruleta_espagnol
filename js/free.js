@@ -1,8 +1,9 @@
+import { roundLength } from './rounds.js';
 import { wordCue, showGap, progressiveHint } from './word-cue.js';
 import { memoryGroups } from './memory.js';
 import { withLibrary } from './library.js';
 import { topics as catalogTopics } from './catalog.js';
-import { allows, flowModes } from './group-practice.js';
+import { allows, flowModes, feedbackExample } from './group-practice.js';
 import { wordHints } from './word-hints.js';
 import { socialExchange, socialRoles } from './social.js';
 import { wordGroups } from './word-building.js';
@@ -25,9 +26,10 @@ import { guidance } from './lesson.js';
 import { hint, explain } from './conjugate.js';
 import { resolveVerb } from './verb-roster.js';
 import { TENSES } from './verbs.js';
+import { sprintAvailability } from './sprint-plan.js';
 import { openSprint } from './sprint.js';
 import { pauseVoice, choiceIndex, voiceInput, voiceChoices, quickWord } from './voice-input.js';
-import { needsArticle, recordWord } from './review.js';
+import { needsArticle, recordWord, sprintReady } from './review.js';
 import { introduce } from './introduce.js';
 import { sfx, speak, hasVoice } from './audio.js';
 import { openRecall } from './recall.js';
@@ -278,6 +280,7 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
   });
   const panel=add(body,'section','');
   const restore=event=>{
+    if(event.target.id==='quick-settings' && dialog.open && !marked)showProgress();
     // A late close from the topic picker must not replace a fresh auto-listener.
     if(panel.querySelector(".voice-input"))return;
     if(dialog.open && event.target!==dialog && !document.querySelector('dialog[open]:not(.free-round)')) bind?.(false);
@@ -299,13 +302,14 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
     if(sameLine){ task.type=next; assisted=true; }
     ask(!!sameLine);
   }
+  const seriesSize=()=>mode==='talk' ? flowModes.talk.every : roundLength(st.settings);
   function counter(){
-    if(!counts.has(mode))counts.set(mode,{n:0,right:0,xp:0});
+    if(!counts.has(mode))counts.set(mode,{n:0,right:0,xp:0,recognized:new Set()});
     return counts.get(mode);
   }
   function showProgress(){
     const {n,right}=counter();
-    controls.progress(n,flowModes[mode].every,right);
+    controls.progress(n,Math.max(n+1,seriesSize()),right);
   }
   function record(outcome,solved=outcome==='right'){
     if(marked)return false;
@@ -319,6 +323,7 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
     } else update(task.type,[task.card],task.targetOutcome || outcome,task.retry);
     if(mode==='mix') controls.offerPace(flow.suggestPace());
     const count=counter();
+    if(task.type==='words' && solved)count.recognized.add(task.card);
     count.n++;
     if(solved) {
       count.right++;
@@ -327,9 +332,9 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
       st.xp+=gain;
     }
     save();
-    controls.progress(count.n,flowModes[mode].every,count.right);
+    controls.progress(count.n,Math.max(count.n,seriesSize()),count.right);
     // Switching modes while reading feedback starts a fresh series next time.
-    if(count.n!==flowModes[mode].every)return null;
+    if(count.n<seriesSize())return null;
     counts.delete(mode);
     return count;
   }
@@ -354,14 +359,30 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
       add(card,'p','Niveau '+unlocked+' validé');
       unlocked=0;
     }
-    const next=button(inside,'Continuer',()=>summary.close('more'),'quiz-next');
+    // Give recognition a direct route to production without marking a
+    // correct choice as recall or asking for unrelated words in a filter.
+    const toRecall=[...gate.recognized].filter(c=>!sprintReady(st,c));
+    const musical=pack.reviewOnly && !toRecall.length &&
+      (mode==='mix' || mode==='recall') && sprintAvailability(pack.items,st).timed;
+    const action=toRecall.length ? 'De mémoire · '+toRecall.length : musical ? '♫ Sprint' : '';
+    const next=button(inside,action || 'Continuer',()=>summary.close(action?'step':'more'),'quiz-next');
+    if(action)button(inside,'Continuer',()=>summary.close('more'),'quiz-back');
     next.dataset.advance='off';
     if(pack.openParent)button(inside,'‹ '+pack.parentTitle,()=>summary.close('parent'),'quiz-back');
     button(inside,'Terminer',()=>summary.close(),'quiz-back');
     summary.addEventListener('close',()=>{
       if(!dialog.open)return;
       if(summary.returnValue==='more')ask();
-      else {
+      else if(summary.returnValue==='step'){
+        if(toRecall.length){
+          // The same practice state resumes when the short focused check ends.
+          const view=openRecall(st,save,toRecall,false,(type,card,outcome)=>update(type,[card],outcome),toRecall.length);
+          view.addEventListener('close',()=>{if(dialog.open)ask()},{once:true});
+        }else{
+          dialog.close();
+          openSprint(pack,st,save);
+        }
+      } else {
         dialog.close();
         if(summary.returnValue==='parent')pack.openParent();
       }
@@ -551,10 +572,11 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
         const note=add(feedback,'div','Ton choix · ','choice-miss');
         add(note,'s',text).lang='es';
       }
-      const second=row?row.reply:card.example;
+      const sample=!row && !cue.full && feedbackExample(st,card);
+      const second=row?row.reply:sample.example;
       if(second && second!==model){
         add(feedback,'strong',second).lang='es';
-        add(feedback,'div',row?row.replyFr:card.translation);
+        add(feedback,'div',row?row.replyFr:sample.translation);
       }
       const lines=row?[model,second].filter(Boolean):[model];
       playAnswer(lines);

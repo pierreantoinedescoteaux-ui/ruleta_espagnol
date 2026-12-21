@@ -155,7 +155,7 @@ def sprint(page, url):
     }''')
     page.reload()
     page.click('[data-mode=sprint]')
-    page.click('.sprint .quiz-next')
+    page.click('.sprint .sprint-long')
     page.click('.sprint-bar button:last-child')
     page.click('.sprint-resume')
     for turn in range(30):
@@ -1556,7 +1556,7 @@ def memoria(page,url):
     assert page.inner_text('#memory-size')=='4 mots'
     page.click('#memory-play')
     assert page.inner_text('.free-round h2')=='la machine'
-    assert page.inner_text('.free-round .quiz-label').lower()=='mot'
+    assert page.inner_text('.free-round .quiz-label').lower()=='mots'
     page.locator('.free-round .quiz-choices').get_by_text('la máquina',exact=True).click()
     flow_mode(page,'full')
     page.wait_for_selector('.free-say')
@@ -1662,6 +1662,69 @@ def familias(page, url):
     assert 'hervir' in words and 'beber' in words and words.index('beber')<words.index('hervir')
     page.select_option('#v-lexicon [data-verb-filter=ending]','-IR')
     assert 'hervir' in page.inner_text('.lex-results') and 'beber' not in page.inner_text('.lex-results')
+
+
+def rumbo(page,url):
+    page.set_viewport_size({'width':360,'height':780})
+    page.goto(url+'#reglages')
+    page.select_option('.prefs [data-k="spins"]','15')
+    page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const {uniqueCards}=await import('./js/catalog.js');
+      const {observe,recordWord}=await import('./js/review.js');
+      const {sprintPool}=await import('./js/sprint-plan.js');
+      const st=load();
+      st.settings.advanceSeconds=0;
+      st.settings.autoMic=false;
+      st.settings.autoplay=false;
+      const cards=sprintPool(uniqueCards.filter(c=>!c.base && c.example && c.es.split(' ').length<=2));
+      for(const c of cards.slice(0,40))recordWord(st,c,'recalled');
+      for(const c of cards.slice(40,65))observe(st,c,'shown');
+      save(st);
+    }""")
+    page.goto(url+'#accueil')
+    page.reload()
+    page.click('#memory-play')
+    assert page.inner_text('.free-round .flow-progress b')=='0 / 15'
+    assert page.locator('.flow-compose').get_attribute('aria-pressed')=='true'
+    flow_mode(page,'words')
+    for n in range(15):
+        assert page.inner_text('.free-round .flow-progress b')==str(n)+' / 15'
+        answer=page.evaluate("""async()=>{
+          const {uniqueCards}=await import('./js/catalog.js');
+          const {wordCue}=await import('./js/word-cue.js');
+          const h=document.querySelector('.free-round h2').textContent;
+          const labels=[...document.querySelectorAll('.free-round .quiz-choices button')].map(el=>el.textContent);
+          return uniqueCards.find(c=>wordCue(c).prompt===h && labels.includes(c.es)).es;
+        }""")
+        page.locator('.free-round .quiz-choices').get_by_text(answer,exact=True).click()
+        page.click('.free-round .quiz-next')
+    assert '15 / 15' in page.inner_text('.round-result')
+    assert 'De mémoire' in page.inner_text('.round-summary .quiz-next')
+    page.click('.round-summary .quiz-next')
+    page.wait_for_selector('.recall input')
+    page.click('.recall header [aria-label=Fermer]')
+    page.wait_for_selector('.free-round .quiz-choices')
+    page.click('.free-round header [aria-label=Fermer]')
+    for loop in range(2):
+        page.reload()
+        page.click('#my-words')
+        page.click('.words-sprint')
+        assert page.inner_text('.sprint .quiz-next')=='Démarrer · 15 questions'
+        assert page.locator('.sprint .quiz-body').evaluate('el=>el.scrollWidth<=el.clientWidth')
+        page.click('.sprint .quiz-next')
+        for n in range(15):
+            answer=page.evaluate("""async()=>{
+              const {uniqueCards}=await import('./js/catalog.js');
+              const {keyFor}=await import('./js/stars.js');
+              const latest=JSON.parse(localStorage['ruleta.v1']).sprintRecent.at(-1);
+              return uniqueCards.find(c=>keyFor(c)===latest).es;
+            }""")
+            page.locator('.sprint .quiz-choices').get_by_text(answer,exact=True).click()
+            page.click('.sprint .quiz-next')
+        assert '15 / 15' in page.inner_text('.sprint h2')
+        assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).sprintRecent.length")==15*(loop+1)
+        page.click('.sprint header [aria-label="Fermer le sprint"]')
 
 
 def cadencia(page,url):
@@ -1870,7 +1933,7 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [claves, puentes, cadencia, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [claves, puentes, cadencia, rumbo, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

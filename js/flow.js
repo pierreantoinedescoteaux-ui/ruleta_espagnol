@@ -1,5 +1,6 @@
 // One scheduler per open topic. Only record() writes to learner state.
 // Recognition / recall and conjugation grades still belong to review and store.
+import { lastExample, rememberExample, varySentence } from './example-rotation.js';
 import { paces, defaultPace, validPace } from './levels.js';
 import { packs } from './free-data.js';
 import { talkWords } from './exchange.js';
@@ -221,7 +222,9 @@ export function createFlow(id, st, options={}, customPack=null) {
   function sentence(card) {
     const options=byWord.get(targetKey(card));
     const history=(prompts.get(card) || []).filter(es=>options.some(row=>row.es===es));
+    const [,previous,count]=lastExample(st,card);
     let candidates=prefer(options,r=>!history.includes(r.es));
+    candidates=prefer(candidates,r=>r.es!==previous);
     // After a success, let the same meaning transfer to a new structure.
     // Otherwise an entire short template can win before any longer one.
     // Keep fresh wording first and allow easier repairs after help or a miss.
@@ -250,7 +253,8 @@ export function createFlow(id, st, options={}, customPack=null) {
     if (frames.length>4) frames.shift();
     if (history.length>=options.length) history.shift();
     prompts.set(card,history);
-    return {...row,options:shuffle(row.options,random)};
+    const varied=privateCard(card) ? row : varySentence(row,count);
+    return {...varied,originalLine:row.es,options:shuffle(row.options,random)};
   }
 
   // Keep grammar represented even when a pack has many more lexical senses.
@@ -427,7 +431,10 @@ export function createFlow(id, st, options={}, customPack=null) {
     if(!card){
       const pool=known.length ? known : cards;
       const low=Math.min(...pool.map(c=>uses.get(c)||0));
-      card=choose(ordered(pool.filter(c=>(uses.get(c)||0)===low)).slice(0,6),'recall');
+      const candidates=ordered(pool.filter(c=>(uses.get(c)||0)===low));
+      // Honour a due review before a random easy pick on opening Mémoire.
+      const first=rankReview && !uses.size;
+      card=choose(first ? candidates.slice(0,1) : candidates.slice(0,6),'recall');
     }
     return {card,type:chooseFormat(card)};
   }
@@ -527,6 +534,7 @@ export function createFlow(id, st, options={}, customPack=null) {
       counts[result]++;
     }
     increment(type==='talk' ? 'talk|'+id : wordKey(type,card),target);
+    if (row && !privateCard(card))rememberExample(st,card,row.originalLine);
     if (row && issuance.filters===filters) {
       if (target==='right') solvedFrame.set(card,row.frame);
       else solvedFrame.delete(card);

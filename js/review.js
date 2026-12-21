@@ -1,3 +1,4 @@
+import { roundLength } from './rounds.js';
 import { wordCue } from './word-cue.js';
 // Recognition schedules a first recall. Only successful, unassisted recall
 // when due can lengthen the interval. A retry never erases the first miss.
@@ -58,7 +59,7 @@ export function practiceWords(st, items, now = Date.now()) {
     item, due:st.wordReview[keyFor(item)]?.due || 0, tie:Math.random(),
     priority:sprintReady(st,item)?2:evidenceFor(st,item).shown?0:1
   })).sort((a,b)=>a.priority-b.priority || a.due-b.due || a.tie-b.tie);
-  return due.concat(more.map(x=>x.item)).slice(0,5);
+  return due.concat(more.map(x=>x.item)).slice(0,roundLength(st.settings));
 }
 
 const clean = text => text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();

@@ -14,6 +14,10 @@ These are current instructions from the learner. A newer explicit correction win
 
 ## Practising
 
+- Give me one clear next step after each round. Make all-word practice easy to find and adaptive. Keep direct access by verb, grammar family, vocabulary and situation even once the general course exists.
+- Honor my round length across general practice. Remember recent Sprint words across launches, give me different eligible meanings before repeats and make the untimed route to expand a small pool visible.
+- Change a supporting detail or sentence structure on the next exposure when a reliable paired example exists. Preserve the exact learning target and its score. Treat speech recognition problems as correctable before recording a miss.
+
 - Open Règles with Astuces and Choisir en contexte. Put individual lessons in the book. Group short patterns with light transfer checks. Give contextual distinctions more varied practice. Score each rule separately and steer the next task toward the real obstacle, including unfamiliar vocabulary.
 - Let me tap Spanish in a prompt, formula, example or correction for the meaning in French and finish the same example. Explain a conjugated form with its meaning and infinitive. Recognized confusion about a different word should affect that word. A lookup alone proves neither mastery nor failure.
 - Combine compatible exercise formats in one selection. For Mots + De mémoire, start weaker words with choices and move stronger ones into recall. Keep Sprint separate. Show the speed gauge when new vocabulary can enter. Accept appropriate extra prepositions for isolated nouns while testing prepositions strictly where they are the target.

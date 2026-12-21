@@ -1,3 +1,4 @@
+import { roundLength } from './rounds.js';
 import { batchButtons } from './introduce.js';
 import { shuffle } from './flow.js';
 import { allows, flowModes } from './group-practice.js';
@@ -32,20 +33,21 @@ export function setupMemory(st,save,conjugate){
       fill.dataset.band=band;
       fill.style.flex=String(cards.length);
     }
-    play.setAttribute('aria-label','Mémoire · '+count.textContent+' · Choix multiples');
+    play.setAttribute('aria-label','Mémoire · '+count.textContent+' · Mots et rappel');
   }
-  function start(pack,mode='words'){
+  function start(pack,mode='mix'){
+    if(mode==='mix' && !pack.selectedModes)pack={...pack,selectedModes:['words','recall']};
     openFree(pack.id,st,save,mode,pack);
   }
   function discover(fresh,size=10){
     const batch=shuffle(fresh).slice(0,size);
-    start({...memoryPack(st,batch,'Nouveaux mots'),batchSize:batch.length,
+    start({...memoryPack(st,batch,'Nouveaux mots'),batchSize:Math.min(batch.length,10),
       selectedModes:['words','recall']},'mix');
   }
   play.onclick=()=>{
     const {items,fresh}=memorySnapshot(st);
     if(items.length)start({...memoryPack(st,items),studyPool:fresh});
-    else discover(fresh);
+    else discover(fresh,roundLength(st.settings));
   };
   function openWords(){
     const {dialog,body}=shell('Mes mots','free-book my-words');

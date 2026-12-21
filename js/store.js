@@ -1,3 +1,6 @@
+import { defaultLength, roundLength } from './rounds.js';
+import { validExampleHistory } from './example-rotation.js';
+import { validSprintHistory } from './sprint-plan.js';
 import { validRules } from './rule-engine.js';
 import { validProgress } from './levels.js';
 import { validSkills } from './flow.js';
@@ -34,7 +37,7 @@ const DAY = 86400000;
 
 export const DEFAULT_SETTINGS = {
   advanceSeconds: 3, autoMic: true, worldMusic: false, sessionMusic: false, musicVolume: 60,
-  spins: 10, goal: 20, mode: 'voice', autoplay: true, spokenCheers: false, rate: 'normal', sound: true,
+  spins: defaultLength, goal: 20, mode: 'voice', autoplay: true, spokenCheers: false, rate: 'normal', sound: true,
   tenses: { pres: true, pret: true, irA: true, fut: true, cond: false }, pool: VERBS.length,
 };
 
@@ -59,7 +62,7 @@ export function advanceCourse(st, i, j, score) {
 // catalog size (originally 67) for “Tous”, which must grow with the catalog.
 function settingsWithCurrentPool(settings) {
   const pool = settings?.pool;
-  return {...DEFAULT_SETTINGS, ...settings,
+  return {...DEFAULT_SETTINGS, ...settings, spins:roundLength(settings),
     pool: pool===20 || pool===40 || pool==='mine' ? pool : VERBS.length,
     tenses:{...DEFAULT_SETTINGS.tenses,...settings?.tenses}};
 }
@@ -77,6 +80,8 @@ export function load() {
     ruleProgress: validRules(s.ruleProgress) ? s.ruleProgress : {},
     flowSkills: validSkills(s.flowSkills) ? s.flowSkills : {},
     repairs: validRepairs(s.repairs) ? s.repairs : [],
+    exampleHistory: validExampleHistory(s.exampleHistory) ? s.exampleHistory : [],
+    sprintRecent: validSprintHistory(s.sprintRecent) ? s.sprintRecent : [],
     evidence: validEvidence(s.evidence) ? s.evidence : {},
     wordReview: validReviews(s.wordReview) ? s.wordReview : {},
     saved: validBadges(s.saved) ? [...new Set(s.saved)] : [],
@@ -246,6 +251,10 @@ export function importData(text) {
   if (!validSkills(o.data.flowSkills)) throw new Error('Progression de pratique invalide');
   o.data.repairs ??= [];
   if (!validRepairs(o.data.repairs)) throw new Error('Mots à reprendre invalides');
+  o.data.exampleHistory ??= [];
+  if (!validExampleHistory(o.data.exampleHistory)) throw new Error('Historique des exemples invalide');
+  o.data.sprintRecent ??= [];
+  if (!validSprintHistory(o.data.sprintRecent)) throw new Error('Historique de Sprint invalide');
   o.data.evidence ??= {};
   if (!validEvidence(o.data.evidence)) throw new Error('Historique des mots invalide');
   o.data.wordReview ??= {};

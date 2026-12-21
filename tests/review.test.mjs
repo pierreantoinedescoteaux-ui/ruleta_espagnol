@@ -22,7 +22,9 @@ test('misses, stars and scheduled words can be studied even with fewer than four
   assert.deepEqual(dueWords(st,uniqueCards,midnight(1)),[a,b,c]);
   assert.deepEqual(practiceWords(st,[b],now),[b]);
   assert.deepEqual(practiceWords(st,uniqueCards,now).slice(0,2),[a,b]);
-  assert.equal(practiceWords(st,uniqueCards,now).length,5);
+  assert.equal(practiceWords(st,uniqueCards,now).length,10);
+  st.settings.spins=15;
+  assert.equal(practiceWords(st,uniqueCards,now).length,15);
   assert.equal(st.course,0);
   assert.deepEqual(st.items,{});
 });
