@@ -42,12 +42,9 @@
 .sound-gesture,.sound-example,.sound-question {
   border-radius:20px;padding:14px 16px;background:var(--plum);color:var(--cream);margin:17px 0 10px;
 }
-.sound-gesture {display:flex;align-items:center;gap:10px;padding:13px 9px}
-.sound-gesture svg {width:40%;flex:none;height:auto}
-.sound-tip {transform-origin:132px 84px}
-.sound-gesture small,.sound-question small {font-size:14px;font-weight:800;color:var(--sun)}
+.sound-question small {font-size:14px;font-weight:800;color:var(--sun)}
 .sound-lab h3 {font:800 24px/1.05 "Baloo 2",sans-serif;margin:4px 0}
-.sound-gesture .sound-demo,.sound-example button {background:none;padding:0;text-align:left;font-size:15px}
+.sound-example button {background:none;padding:0;text-align:left;font-size:15px}
 .sound-lab p {margin:8px 0 0;line-height:1.4}
 .sound-cue {font-weight:650}
 .sound-lab summary {cursor:pointer;line-height:1.3;padding:12px 0;min-height:44px;color:var(--teal-ink);font-weight:900}
@@ -74,11 +71,25 @@
   .sound-lab button {font-size:14px;padding:4px}
   .sound-lab .sound-close {font-size:24px}
   .sound-lab h3 {font-size:20px}
-  .sound-gesture {gap:6px}
-  .sound-lab .sound-demo {font-size:13px}
 }
 
 .sound-answers button.missed:disabled {opacity:1;border-color:var(--berry);color:var(--berry)}
 .sound-result.retry {color:var(--berry)}
 .sound-lab .sound-cue {margin-bottom:9px}
-@media(prefers-reduced-motion:reduce) {.sound-lab .sound-demo {display:none}}
+
+
+.sound-gesture {padding:10px 14px 7px}
+.gesture-caption,.gesture-controls {display:flex;align-items:center;gap:10px;justify-content:space-between}
+.gesture-caption strong {font:800 20px/1.15 "Baloo 2",sans-serif}
+.gesture-caption span {font-size:13px;font-weight:900;color:#80ead5}
+.sound-gesture .mouth {display:block;width:100%;margin:3px auto}
+.sound-gesture .sound-demo {min-width:96px;min-height:44px;background:#ffca42;color:var(--plum);font-size:15px}
+.gesture-controls input {accent-color:var(--sun);height:44px;width:100%;margin:0;cursor:ew-resize}
+@media(max-width:380px) {
+  .sound-gesture {padding:10px 9px 7px}
+  .gesture-caption strong {font-size:17px}
+  .gesture-caption span {font-size:12px}
+}
+
+.sound-demo::before {content:"";width:0;height:0;border:6px solid transparent;border-left:9px solid;border-right:0}
+.sound-demo.playing::before {width:4px;height:12px;border:0;border-inline:3px solid}

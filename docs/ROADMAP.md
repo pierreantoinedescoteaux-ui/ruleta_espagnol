@@ -1,13 +1,13 @@
 # Ruleta roadmap
 
-**Current test build • Sonidos 1.22.0 • `feature/sonidos`**
+**Current test build • Gesto 1.22.1 • `feature/gesto`**
 [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
-| Ready to test | **Lexique → Prononciation** · [R and RR](PHONETICS.md). Slow tongue diagram, listening and private imitation. | Try *pero / perro* and *caro / carro*. Compare the six recorded models with a local take. Défi measures listening only. |
+| Ready to test | **Lexique → Prononciation** · [R and RR](PHONETICS.md). Drag or pause the slow diagram. Compare tongue placement, airflow and brief or repeated contact. Record and listen back privately. | Try *pero / perro* and *caro / carro*. Compare the six recorded models with a local take. Défi measures listening only. |
 | Ready to test | **À trous and Phrase entière** · [Matices](GENERATOR-AUDIT.md) gives all 35 verb and tense filters at least two patterns in Course à pied, Émotions and Café entre amis. | Try *preferir* in the café. After a success switch from coffee tastes to choosing where to eat. Easier patterns stay available after a miss. |
 | Ready to test | **Micro** skips the extra wait for complete, correct short vocabulary answers. Automatic playback finishes first. | Try *la máquina* in the gym. Verify the article alone keeps listening, then compare a wrong answer and Manuelle. |
 | Ready to test | **Animaux → Oiseaux** narrows both the book and practice. Each built-in list can launch Mix, Mots, De mémoire and sentence work. | Try *birds*, then *Insectes* with a single card. Dialogue needs a compatible role. Sprint needs four independent recalls. |

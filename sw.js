@@ -1,7 +1,7 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.22.0';
+const VERSION = 'ruleta-v1.22.1';
 const FILES = [
-  'css/pronunciation.css','js/pronunciation.js','js/voice-mirror.js',
+  'css/pronunciation.css','js/pronunciation.js','js/articulation.js','js/voice-mirror.js',
   'assets/sounds/rr/ara.wav','assets/sounds/rr/arra.wav','assets/sounds/rr/pero.wav',
   'assets/sounds/rr/perro.wav','assets/sounds/rr/caro.wav','assets/sounds/rr/carro.wav',
   'js/time-data.js','assets/topics/time.webp','js/group-practice.js',

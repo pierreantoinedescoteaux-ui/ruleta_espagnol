@@ -1,6 +1,6 @@
 # Ruleta handoff
 
-**Sonidos 1.22.0 • feature/sonidos.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Gesto 1.22.1 • feature/gesto.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
 
 Reviewed origin/main a66e427. Read CONTEXT.md for the original brief. The user wants a beginner-friendly first round and a more immersive Colombian setting. Preserve the existing French UI, offline support, local progress and active recall. Reuse suitable code and libraries. Prefer generated art for scenes.
 
@@ -174,3 +174,7 @@ The Café catalog review caught a French elision issue in four drink examples. O
 ## Sonidos 1.22.0 • Pronunciation starter
 
 The learner promoted a small coaching pilot ahead of the next conversation pass. [R and RR](PHONETICS.md) pairs articulatory coaching with recorded contrasts and ephemeral local imitation. Existing recall, microphone defaults and mastery stay independent. A simulated learner could identify the correct choice by color after a miss but wanted explicit feedback. The correction now names the target sound, and the double-R tip explains the active word before introducing the initial R rule.
+
+## Gesto 1.22.1 • Tongue placement
+
+Replaced the rotating tongue illustration with a [scrubbable side view](PHONETICS.md). The tip flexes toward a fixed alveolar ridge and the airflow path changes between contacts. The diagram runs in slow motion. Kept the recordings, recording permissions and learner progress unchanged. On narrow phones the first pass clipped the tongue label. The mobile test now checks all label bounds and the contact positions.

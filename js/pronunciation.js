@@ -1,3 +1,4 @@
+import { diagram, mountGesture } from './articulation.js';
 import { createMirror } from './voice-mirror.js';
 import { hasVoice, speak, setMicActive } from './audio.js';
 import { pauseVoice } from './voice-input.js';
@@ -5,7 +6,7 @@ import { pauseVoice } from './voice-input.js';
 const coaching = [
   {
     title:'Un seul contact', label:'R bref',
-    cue:'Pose la pointe de la langue sur la petite bosse juste derrière les dents du haut. Entre les deux « a », effleure cette bosse une seule fois.',
+    cue:'Glisse la pointe de la langue derrière les dents du haut pour trouver la bosse. Entre les deux « a », effleure-la une seule fois.',
     fix:'Si ton R vient de la gorge, essaie « a-da » en déplaçant la pointe un peu vers l’arrière. Allège le contact jusqu’à frôler la bosse.',
     check:'Entends-tu un seul petit battement entre les voyelles ?',
   },
@@ -67,23 +68,6 @@ export function soundLink(item) {
   return btn;
 }
 
-// The diagram is a schematic side view, slowed down to show the contact.
-// The incisors are on the left. The target stays fixed for both gestures.
-function gesture(rolled) {
-  return `<div class="sound-gesture">
-    <svg width="134" height="104" viewBox="0 0 154 118" aria-hidden="true">
-      <path d="M10 52Q21 7 75 7Q139 3 146 56L138 94Q82 125 21 88Z" fill="#632246"/>
-      <path d="M17 47L25 29L43 33L36 53Q34 59 25 55Z" fill="#fff9ee"/>
-      <path d="M13 39Q35 33 47 37Q60 39 77 26Q103 9 140 40" fill="none" stroke="#ff8a87" stroke-width="9" stroke-linecap="round"/>
-      <path d="M27 79L41 74L49 97L36 95Z" fill="#fff9ee"/>
-      <path class="sound-tip" d="M136 95Q101 68 76 74 Q58 77 48 53Q42 43 54 43Q60 44 68 52Q78 62 99 56Q132 48 144 77L137 95Z" fill="#ff686b"/>
-      <circle cx="51" cy="39" r="6" fill="#ffce41" stroke="#392039" stroke-width="2"/>
-      <path d="M51 29L51 15M42 31L34 21M60 30L68 19" stroke="#ffce41" stroke-linecap="round" stroke-width="3"/>
-    </svg>
-    <div><small>Pointe de la langue</small><h3>${coaching[rolled].title}</h3>
-    <button class="sound-demo" type="button">↻ Revoir le geste</button></div></div>`;
-}
-
 export function openSounds(initial=0) {
   pauseVoice();
   window.speechSynthesis?.cancel();
@@ -102,7 +86,7 @@ export function openSounds(initial=0) {
   const studio=q('.sound-studio'), record=q('.sound-record'), take=q('.sound-take');
   const tabs=[...box.querySelectorAll('.sound-nav button')];
   let mode=0, side=initial, pair=1, mirror, player, mirrorState;
-  let round=[], turn=0, score=0;
+  let gesture, round=[], turn=0, score=0;
 
   function stopModel() {
     window.speechSynthesis?.cancel();
@@ -112,6 +96,7 @@ export function openSounds(initial=0) {
     player=null;
   }
   function silence() {
+    gesture?.pause();
     stopModel();
     mirror?.cancel();
   }
@@ -158,21 +143,15 @@ export function openSounds(initial=0) {
     if(mirrorState==='playing') mirror.cancel();
     else mirror.play();
   };
-  function demo() {
-    const tip=q('.sound-tip');
-    if (!tip || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    tip.getAnimations().forEach(a=>a.cancel());
-    tip.animate([{transform:'rotate(-10deg)'},{transform:'rotate(0deg)'},{transform:'rotate(-10deg)'}],
-      {duration:side?330:650,iterations:side?3:1,easing:'ease-in-out'});
-  }
   function compare() {
+    gesture?.pause();
     const words=pairs[mode===0?0:pair];
     const [word,,phrase,translation]=words[side];
     const help=coaching[side];
     task.innerHTML=(mode===1?`<div class="sound-pairs">${[1,2].map(i=>`<button aria-pressed="${i===pair}">${pairs[i].map(w=>w[0]).join(' / ')}</button>`).join('')}</div>`:'')+
       `<div class="sound-models">${words.map(([word,fr],i)=>`<button aria-pressed="${i===side}">${speaker}
         <b lang="es">${word.replace(/rr?/,'<em>$&</em>')}</b><small>${fr}</small></button>`).join('')}</div>`+
-      (mode===0?gesture(side)+`<p class="sound-cue">${help.cue}</p><details><summary>Si ça bloque</summary><p>${help.fix}</p></details>`:
+      (mode===0?diagram+`<p class="sound-cue">${help.cue}</p><details><summary>Si ça bloque</summary><p>${help.fix}</p></details>`:
       `<div class="sound-example"><b lang="es">${phrase}</b><span>${translation}</span>
         ${hasVoice()?'<button>'+speaker+'Voix de l’appareil</button>':''}</div>
        <p class="sound-cue">Dans « ${word} », ${side?'le double r se roule entre les voyelles.':'le r entre les voyelles se fait en un seul contact.'}
@@ -189,9 +168,9 @@ export function openSounds(initial=0) {
         task.querySelectorAll('.sound-models button')[i].focus({preventScroll:true});
       }
       play(words[i][0]);
-      demo();
+      gesture?.demo();
     });
-    if(mode===0) q('.sound-demo').onclick=demo;
+    if(mode===0) gesture=mountGesture(q('.sound-gesture'),side,help.title);
     else if (q('.sound-example button')) q('.sound-example button').onclick=()=>{
       silence();
       speak(phrase);
@@ -248,6 +227,7 @@ export function openSounds(initial=0) {
     mirror?.dispose();
     mirror=null;
     status.textContent='';
+    gesture=null;
     mode=index;
     tabs.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===mode)));
     studio.hidden=mode===2;
@@ -270,6 +250,7 @@ export function openSounds(initial=0) {
   document.addEventListener('visibilitychange',hide);
   window.addEventListener('pagehide',silence);
   box.onclose=()=>{
+    gesture?.pause();
     document.removeEventListener('visibilitychange',hide);
     window.removeEventListener('pagehide',silence);
     stopModel();

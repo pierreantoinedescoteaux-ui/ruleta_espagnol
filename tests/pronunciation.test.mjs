@@ -39,3 +39,19 @@ test('pronunciation can be found in search without losing the word destination',
   }
   assert.equal(suggestions('pero')[0]?.kind,'topic');
 });
+
+test('the tap and trill touch the same ridge with one or several separated contacts',async()=>{
+  const {tonguePosition}=await import('../js/articulation.js');
+  for (const rolled of [false,true]) {
+    const steps=Array.from({length:101},(_,i)=>tonguePosition(rolled,i));
+    assert.deepEqual(steps[0],steps[100]);
+    assert.equal(steps[0].label,'Voyelle');
+    assert.deepEqual(steps[50],{x:124,y:59,label:'Contact'});
+    const contacts=steps.filter((p,i)=>p.label==='Contact' && steps[i-1].label!=='Contact');
+    assert.equal(contacts.length,rolled?3:1);
+    for (const p of steps) {
+      assert.ok(p.y>=59 && p.y<=113 && p.x>=115 && p.x<=124);
+      if (p.label==='Contact') assert.ok(Math.abs(p.x-124)<1);
+    }
+  }
+});

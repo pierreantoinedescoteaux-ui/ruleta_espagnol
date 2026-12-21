@@ -1196,6 +1196,16 @@ def sonidos(page, url):
     page.click('.sound-entry')
     page.locator('.sound-models button').last.click()
     assert page.evaluate("lastModel.endsWith('/arra.wav')")
+    # Reduced motion still permits deliberately stepping through the gesture.
+    slider=page.locator('.gesture-controls input')
+    assert slider.input_value()=='50'
+    for value,phase in [(0,'Voyelle'),(25,'Contact'),(38,'Vibration'),(50,'Contact')]:
+        slider.fill(str(value))
+        assert page.inner_text('.gesture-caption span')==phase
+    assert page.locator('.mouth').evaluate('''svg=>[...svg.querySelectorAll("text")].every(el=>{
+        const {x,width}=el.getBBox();
+        return x>=0 && x+width<=svg.viewBox.baseVal.width;
+    })''')
     page.click('.sound-next')
     assert 'perro' in page.inner_text('.sound-cue')
     page.locator('.sound-pairs button').last.click()

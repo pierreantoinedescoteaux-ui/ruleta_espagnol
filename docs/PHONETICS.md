@@ -8,6 +8,12 @@
 4. **Sustained air.** « Pour *perro*, garde la pointe souple, tout près de la bosse. Laisse passer un souffle régulier pour la faire vibrer. » If stuck, ease the pressure and try again briefly. Avoid pushing hard or trying to strike the ridge rapidly on purpose. Stop if uncomfortable.
 5. **Transfer.** Keep the stress on the first syllable. Try *caro* (cher) and *carro* (voiture), then *El carro es caro* (La voiture coûte cher). Compare a short recording to the model. Listen for the contrast while keeping the vowels steady. In *rojo* the initial single R also has the strong sound.
 
+## Gesto 1.22.1 · Visual practice
+
+In Geste, start with the contact frame. The front teeth are at left. The yellow mark shows the ridge immediately behind the upper incisors. Find it first, without making a sound. Tap Ralenti or drag the slider. Compare how the tip meets the same place once in *ara* and several times in *arra*. Follow the turquoise arrow out toward the lips as the tongue moves away. With the trill, keep air pressure steady even when contact briefly interrupts oral airflow.
+
+This is a slow teaching schematic. Jaw position, distances and timing are illustrative. The recording plays at normal speed and the diagram runs separately. The three contacts in the trill demonstrate repetition only. Reduced-motion mode starts still and keeps manual playback and scrubbing available. No tongue motion is inferred from the learner's voice.
+
 ## Evidence and limits
 
 - [RAE and ASALE, DPD, r §§2–3](https://www.rae.es/dpd/r) describes the tongue-tip articulation and spelling. Limit the beginner rule to single R between vowels, RR between vowels and single R at the start of a word. IPA uses [ɾ] for a tap and [r] for a trill.
