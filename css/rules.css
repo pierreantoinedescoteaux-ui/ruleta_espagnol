@@ -70,3 +70,17 @@
 .rule-room header .rule-book[hidden]{display:none}
 #rules-open i{margin-left:auto}
 .rule-model+ .rule-work{margin-top:12px}
+
+/* One launch row. Keep the direct rules shortcut next to the active goal. */
+#launch {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-bottom:13px}
+#launch #rules-open {flex-direction:column;gap:0;background:var(--cream);padding:2px 11px 5px;margin:0;box-shadow:0 3px #d9b8a5}
+#launch #rules-open img {width:40px;height:35px}
+#launch #rules-open b {font-size:14px;line-height:1.1}
+#launch #rules-open i {display:none}
+#next-step {display:flex;align-items:center;text-align:left;gap:6px;padding:5px 12px 5px 4px;border:0;background:var(--sun);color:var(--plum);border-radius:17px;box-shadow:0 3px #d39032}
+#next-step img {height:56px;width:56px;object-fit:contain}
+#next-step span {display:grid;min-width:0;gap:2px}
+#next-step small {font:900 12px/1.1 Nunito,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+#next-step b {font:800 20px/1.05 'Baloo 2',sans-serif;overflow-wrap:anywhere}
+#next-step i {margin-left:auto;font:900 30px/1 Nunito,sans-serif}
+@media(max-width:365px){#next-step img{width:42px;height:46px} #next-step b{font-size:17px}}

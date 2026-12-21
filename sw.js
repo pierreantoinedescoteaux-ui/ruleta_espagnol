@@ -1,8 +1,8 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.33.0';
+const VERSION = 'ruleta-v1.34.0';
 const FILES = [
   'js/rule-words.js','js/rules.js','js/rule-engine.js','js/rule-links.js','js/rule-data.js','css/rules.css',
-  'js/intent.js','js/intent-data.js','js/word-cue.js','js/example-rotation.js','js/rounds.js','js/placement.js','js/placement-plan.js','css/placement.css','css/pace.css',
+  'js/intent.js','js/intent-data.js','js/word-cue.js','js/example-rotation.js','js/rounds.js','js/next-step.js','js/placement.js','js/placement-plan.js','css/placement.css','css/pace.css',
   'js/trials.js','assets/topics/hike.webp','assets/topics/meet.webp',
   'assets/sounds/cheers/good.wav','assets/sounds/cheers/great.wav',
   'assets/sounds/cheers/super.wav','assets/sounds/cheers/perfect.wav',

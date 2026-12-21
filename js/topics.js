@@ -1,3 +1,4 @@
+import { rememberTopic } from './next-step.js';
 import { wordCue } from './word-cue.js';
 import { withLibrary } from './library.js';
 import { wordHints } from './word-hints.js';
@@ -25,6 +26,12 @@ import { verbButton } from './verb-sheet.js';
 import { ruleButton } from './rules.js';
 import { topicRule } from './rule-links.js';
 import { hasVoice, speak } from './audio.js';
+
+export function topicEntry(id,st,save){
+  const group=[...catalog.keys()].find(g=>catalog.get(g).topic.id===id) ||
+    facets.find(f=>'facet-'+f.id===id);
+  return group && entryFor(group,st,save);
+}
 
 function entryFor(group,st,save){
   if(catalog.has(group)){
@@ -207,6 +214,7 @@ export function openTopic(group,st,save) {
     const actions=add(panel,'div','','topic-actions');
     function attempt(type,item,outcome) {
       if (progress.info().level!==level) return;
+      if(type==='words' || type==='recall')rememberTopic(st,pack,type,[]);
       if (progress.record({type,targets:[item],outcome,day:today()})) {
         status.textContent='¡Bravo! Niveau '+stage.level+' validé.';
       }

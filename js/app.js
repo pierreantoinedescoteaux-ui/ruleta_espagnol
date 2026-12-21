@@ -1,3 +1,6 @@
+import { topicPlan, rulePlan } from './next-step.js';
+import { topicArt } from './topic-art.js';
+import { openFree } from './free.js';
 import { openRules } from './rules.js';
 import { setupLookup } from './lookup.js';
 import { repairModel } from './repairs.js';
@@ -5,14 +8,14 @@ import { setupGloss } from './gloss.js';
 import { setupQuickSettings } from './quick-settings.js';
 import { compareAnswer, renderCorrection } from './correction.js';
 import { setupPlayback } from './playback.js';
-import { mountTopics, refreshTopicRings, openPractice } from './topics.js';
+import { mountTopics, refreshTopicRings, openPractice, topicEntry } from './topics.js';
 import { setupAdvance } from './advance.js';
 import { mistakes, recoverRepairs } from './mistakes.js';
 import { setupSearch } from './search.js';
 import { goals, route as venueOrder } from './route-plan.js';
 import { verbButton } from './verb-sheet.js';
 import { readPlace, guidance, venueArt } from './lesson.js';
-import { openDrill, practiceDeck, focus } from './drill.js';
+import { openDrill, practiceDeck, focus, focusPool } from './drill.js';
 import { cheer, recordings } from './rewards.js';
 import { stopVoice } from './voice-input.js';
 import { renderContexts } from './contexts.js';
@@ -251,7 +254,54 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       $('track').append(dot);
     }
   }
+  function renderNext(){
+    const goal=st.settings.lastGoal;
+    const action=$('next-step');
+    function showGoal(title,image,launch,verb='Reprendre'){
+      action.querySelector('small').textContent=verb;
+      action.querySelector('b').textContent=title;
+      action.querySelector('img').src=image || 'assets/topics/bridge.webp';
+      action.onclick=launch;
+    }
+    if(goal?.kind==='topic'){
+      const plan=topicPlan(st,topicEntry(goal.id,st,persist),goal);
+      if(plan){
+        const {topic,authored,mode}=plan;
+        return showGoal(topic.title,topicArt(topic.artId || topic.id),
+          ()=>openFree(topic.id,st,persist,mode,authored ? null : topic,plan));
+      }
+    }
+    const rule=rulePlan(goal);
+    if(rule)return showGoal(rule.title,topicArt('theme-2'),()=>openRules(st,persist,null,rule));
+    if(goal?.kind==='place'){
+      const {place,slug}=readPlace(st.settings,goal.slug);
+      if(slug===goal.slug && Number.isInteger(goal.round) && place.rounds[goal.round]){
+        const mode=goal.mode==='phrases'?'phrases':'words';
+        return showGoal(place.rounds[goal.round].title,venueArt(slug),()=>{
+          history.pushState({round:goal.round,mode},'','#situations/'+slug);
+          route();
+        });
+      }
+    }
+    if(goal?.kind==='drill' && Object.hasOwn(focus,goal.tense) &&
+        ['ar','er','ir','all'].includes(goal.ending) &&
+        focusPool(goal.tense,goal.irregular,goal.ending,st).length){
+      const {tense,irregular,ending}=goal;
+      const family=ending==='all'?'':' · -'+ending.toUpperCase();
+      return showGoal(focus[tense][0]+family,topicArt('theme-7'),
+        ()=>startGame(false,null,null,{tense,irregular,ending}));
+    }
+    if(goal?.kind==='roulette')return showGoal('Roulette',topicArt('theme-7'),()=>startGame());
+    if(goal?.kind==='course' || (!goal && st.course>0 && st.course<units.length*4)){
+      const n=Math.min(st.course,units.length*4-1);
+      const i=Math.floor(n/4), j=n%4;
+      return showGoal(units[i].rounds[j]?.title || units[i].title,landmark(i),()=>startCourse(i,j));
+    }
+    const first=topicEntry('theme-30',st,persist).topic;
+    showGoal('Faire connaissance',topicArt(first.id),()=>openFree(first.id,st,persist,'mix',first),'Commencer');
+  }
   function renderHome() {
+    renderNext();
     refreshTopicRings(st);
     cafeStatus();
     store.rollDay(st);
@@ -562,6 +612,11 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     if (busy || !game || $('reveal').hidden) return;
     window.speechSynthesis?.cancel();
     const before = mult();
+    if(game.course)st.settings.lastGoal={kind:'course'};
+    else if(game.drill){
+      const {tense,irregular,ending='all'}=game.drill;
+      st.settings.lastGoal={kind:'drill',tense,irregular,ending};
+    }else if(!game.review && !game.trip && !game.infinitives)st.settings.lastGoal={kind:'roulette'};
     store.grade(st, cur.key, g);
     game.session.requeue(cur.key, g);
     if (g === 0) game.combo = 0;

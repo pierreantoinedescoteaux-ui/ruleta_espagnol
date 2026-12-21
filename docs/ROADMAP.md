@@ -1,6 +1,6 @@
 # Ruleta roadmap
 
-**Current test build • Rumbo 1.33.0 • `feature/rumbo`**
+**Current test build • Seguir 1.34.0 • `feature/seguir`**
 [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
@@ -10,7 +10,7 @@
 | Ready to test | **Mémoire** starts adaptive practice. At the score, take the next step or continue. | Check difficult words with choices, then recall those meanings from memory. Try Sprint from the score after recall. |
 | Ready to test | **Réglages → Questions par série**. Reopen Sprint after 15 answers. | With 30 recalled pairs, the next 15 should differ. A small pool offers untimed expansion. [Limits and modes](MEMORY.md). |
 | Ready to test | **Roulette** accepts natural subject variants and offers Corriger. Examples rotate in vocabulary and sentence practice. | Try *Vive en Medellín* for *Él vive en Medellín*. Test speech on Android. Check that a change of tense still matters. |
-| Design next | [One recommended step across the existing units](NEXT-STEP.md) and direct paths to verbs, themes and situations. | Compare returning to the last goal with giving due review priority. Keep the learner in control. |
+| Ready to test | [Reprendre](NEXT-STEP.md) launches the last attempted goal, with due words in matching topic formats. | Start with introductions, try a running exercise, browse another group and return. Browsing alone keeps the original destination. |
 | Ready to test | **Tester mes acquis** and [word practice](MEMORY.md) show whole sentences for 22 context-dependent targets. | Try *te* or *Te encuentro en la entrada.* Ask for more letters on a longer word. |
 | Ready to test | **Mémoire** and **Sprint** offer +5 and +10. Category headings stay short. | Check the progress arcs, recognition → recall and the size of a filtered pool. |
 | Next | Distinguish unfamiliar vocabulary from a rule error, including mistakes outside a gap. | [Follow-through checks](BACKLOG.md#current-priorities) cover scoring, lookup, hints, pace and wording. |

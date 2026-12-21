@@ -129,6 +129,10 @@ export function renderContexts(root, requested, st, persist) {
     back.setAttribute('aria-label','Retour aux résultats');
     back.onclick=e=>{e.preventDefault();history.back()};
   }
+  function attempted(){
+    st.settings.lastGoal={kind:'place',slug,round:set,mode};
+    persist();
+  }
   function remember(next) {
     st.settings.lastPlace=slug;
     st.settings['round.'+slug]=next;
@@ -231,6 +235,7 @@ export function renderContexts(root, requested, st, persist) {
         if(right===undefined)return;
         clear();
         get('.new-cue')?.remove();
+        attempted();
         if (!task) reportChoice(item,right,turn.number,assisted);
         feedback(right);
         playAnswer(task ? item.example : item.es);
@@ -261,6 +266,8 @@ export function renderContexts(root, requested, st, persist) {
           const repeat=!right || score<4;
           const changePlace=next.slug!==slug;
           const label='Suite · '+(changePlace ? next.place.label : next.title);
+          if(!repeat)st.settings.lastGoal={kind:'place',slug:next.slug,mode:'words',
+            round:changePlace ? readPlace(st.settings,next.slug).round : next.round};
           if (repeat) remember(set);
           else if (!changePlace) remember(next.round);
           else {
@@ -352,6 +359,7 @@ export function renderContexts(root, requested, st, persist) {
       form.hidden=true;
       get('.ctx-cue').hidden=true;
       const ok=answer.right;
+      attempted();
       applyTurn(st,task,answer,{assisted});
       persist();
       document.dispatchEvent(new Event('reviewchange'));

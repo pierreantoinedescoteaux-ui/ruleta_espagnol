@@ -1664,6 +1664,62 @@ def familias(page, url):
     assert 'hervir' in page.inner_text('.lex-results') and 'beber' not in page.inner_text('.lex-results')
 
 
+def seguir(page,url):
+    page.set_viewport_size({'width':360,'height':780})
+    page.goto(url+'#accueil')
+    page.wait_for_selector('#next-step img[src]')
+    assert 'Faire connaissance' in page.inner_text('#next-step')
+    page.click('#next-step')
+    page.wait_for_selector('.free-round .new-cue')
+    page.click('.free-round header [aria-label=Fermer]')
+    page.wait_for_selector('.free-round',state='detached')
+    page.click('[data-free=run]')
+    flow_mode(page,'words')
+    page.locator('.free-round .quiz-choices button').first.click()
+    page.wait_for_selector('.free-round .quiz-panel')
+    page.click('.free-round header [aria-label=Fermer]')
+    page.wait_for_selector('.free-round',state='detached')
+    assert 'Course à pied' in page.inner_text('#next-step')
+    page.click('[data-free=feel]')
+    page.click('.free-round header [aria-label=Fermer]')
+    page.wait_for_selector('.free-round',state='detached')
+    assert 'Course à pied' in page.inner_text('#next-step')
+    target=page.evaluate("""async()=>{
+        const {recordWord}=await import('./js/review.js');
+        const {load,save}=await import('./js/store.js');
+        const {packs}=await import('./js/free-data.js');
+        const {progression}=await import('./js/levels.js');
+        const st=load();
+        st.settings.autoMic=false;
+        const group=packs.find(p=>p.id==='run');
+        const card=progression(group,st).scope().cards.at(-1);
+        recordWord(st,card,'recalled',Date.now()-7*86400000);
+        recordWord(st,packs.find(p=>p.id==='feel').items[0],'recalled',Date.now()-14*86400000);
+        save(st);
+        return card.fr;
+    }""")
+    page.reload()
+    page.wait_for_selector('#next-step img[src]')
+    assert 'Course à pied' in page.inner_text('#next-step')
+    for width in [320,360,412]:
+        page.set_viewport_size({'width':width,'height':780})
+        assert page.evaluate("document.body.scrollWidth<=innerWidth")
+    page.click('#next-step')
+    assert page.inner_text('.free-round h2')==target
+    assert 'rappel' in page.inner_text('.free-round .quiz-label').lower()
+    assert page.input_value('.free-round select[data-flow-mode]')=='words'
+    page.click('.free-round header [aria-label=Fermer]')
+    page.click('#rules-open')
+    page.click('[data-group="context"]')
+    page.locator('.rule-room .quiz-choices button').first.click()
+    page.wait_for_selector('.rule-room .rule-result')
+    page.click('.rule-room header [aria-label=Fermer]')
+    page.wait_for_selector('.rule-room',state='detached')
+    assert 'Choisir en contexte' in page.inner_text('#next-step')
+    page.click('#next-step')
+    page.wait_for_selector('.rule-room .quiz-choices button')
+
+
 def rumbo(page,url):
     page.set_viewport_size({'width':360,'height':780})
     page.goto(url+'#reglages')
@@ -1933,7 +1989,7 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [claves, puentes, cadencia, rumbo, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [claves, puentes, cadencia, rumbo, seguir, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

@@ -1,3 +1,4 @@
+import { rememberTopic } from './next-step.js';
 import { roundLength } from './rounds.js';
 import { wordCue, showGap, progressiveHint } from './word-cue.js';
 import { memoryGroups } from './memory.js';
@@ -200,7 +201,7 @@ export function openPlacement(pack,st,save,progress,onPractice,shown){
   return mountPlacement(shell('Tester mes acquis','recall placement'),pack,st,save,progress,onPractice,shown);
 }
 
-export function openFree(id,st,save,initial='mix',customPack=null) {
+export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
   const pack=customPack || withLibrary(packs.find(p=>p.id===id),catalogTopics.find(t=>t.pack===id),st.notebook.cards);
   const {dialog,body}=shell(pack.title,'free-round');
   const progress=progression(pack,st);
@@ -208,8 +209,9 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
     {...(customPack ? {} : activeFilters(id,st.settings)),...progress.scope()};
   // A temporary filter narrows the session, never the saved level membership.
   const subset=pack.practiceItems && {...pack,items:pack.practiceItems,extraWords:[]};
-  const flow=createFlow(id,st,{...filters(),related:relatedCard,extraWords:pack.practiceItems?[]:pack.extraWords,extraRows:pack.practiceItems?[]:pack.extraRows},subset || customPack);
-  flow.selectModes(pack.selectedModes);
+  const flow=createFlow(id,st,{...filters(),resuming:!!resume,related:relatedCard,extraWords:pack.practiceItems?[]:pack.extraWords,extraRows:pack.practiceItems?[]:pack.extraRows},subset || customPack);
+  const initialSelection=resume?.selected || pack.selectedModes;
+  flow.selectModes(initialSelection);
   let unlocked=0;
   function announce(){
     if(!unlocked)return;
@@ -315,6 +317,7 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
     if(marked)return false;
     marked=true;
     flow.record(task,outcome);
+    rememberTopic(st,pack,mode,controls.selection());
     if(task.type==='talk') {
       const used=outcome==='miss'?task.misses:task.hits;
       const targets=pack.items.filter(c=>used?.includes(c.es));
@@ -443,7 +446,7 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
     const {type,card,row}=task;
     const whole=type==='full',production=whole || type==='recall' || (type==='gap' && row.options.length===1);
     const context=row?.aim || targetLabel(card);
-    const eyebrow=row?.aim || (mode==='mix'?flowModes[type].label:context);
+    const eyebrow=task.scheduled ? 'Rappel · '+flowModes[type].label : row?.aim || (mode==='mix'?flowModes[type].label:context);
     const title=add(panel,'div',eyebrow,'quiz-label');
     title.tabIndex=-1;
     title.focus({preventScroll:true});
@@ -631,7 +634,7 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
     }
   }
   dialog.showModal();
-  controls.setMode(mode);
+  controls.setMode(mode,initialSelection);
   ask();
   return dialog;
 }

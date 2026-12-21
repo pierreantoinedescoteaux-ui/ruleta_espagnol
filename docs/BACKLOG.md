@@ -4,9 +4,10 @@
 
 ## Current priorities
 
-Carry forward after Rumbo, in dependency order. Continue software work independently of phone checks.
+Carry forward after Seguir, in dependency order. Continue software work independently of phone checks.
 
-- [ ] **Clarity of the next step.** Test [the proposed routes](NEXT-STEP.md) using one new and one returning learner profile. Check how quickly someone can resume their goal, start a chosen verb, and understand how to advance a word into Sprint. Avoid adding another menu of competing tools.
+- [x] **Clarity of the next step.** Test [the proposed routes](NEXT-STEP.md) using one new and one returning learner profile. Check how quickly someone can resume their goal, start a chosen verb, and understand how to advance a word into Sprint. Avoid adding another menu of competing tools.
+- [ ] **Linked objectives.** Prototype the optional Cali → running → café route with short transfer checks and no locks. Validate moving between objectives separately from resuming one.
 - [ ] **Variation coverage.** 371 of 627 catalog meanings change their second feedback example. Review the remainder by reusable frame, prioritize personal high-use groups, attach aligned ES/FR alternatives and rerun the full catalog scan. Check number, gender, meaning and French agreement for every new substitution.
 - [ ] **Phone speech.** Compare short verbs, pauses, numbers and optional subjects across Roulette and Mémoire on a real device. Keep the transcript editable before a grade and leave uncertain alternatives ungraded. Check audio focus with and without dictation.
 - [ ] **Attribute mistakes.** Compare a correct rule with a wrong supporting word, a wrong rule with known words and a spelling slip. Start with a full sentence that gets the gap right but another word wrong. Record the right difficulty in Mes erreurs. A lookup keeps the same challenge open and carries no penalty. Check French explanations of tense, gerund and idiomatic meaning.

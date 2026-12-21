@@ -51,7 +51,7 @@ export function ruleButton(st,save,id,label='Règles'){
   b.onclick=()=>openRules(st,save,id);
   return b;
 }
-export function openRules(st,save,id){
+export function openRules(st,save,id,resume){
   pauseVoice();
   window.speechSynthesis?.cancel();
   const modal=add(document.body,'dialog','','lex-quiz rule-room');
@@ -241,6 +241,7 @@ export function openRules(st,save,id){
       const grade=assessRule(item,input,spoken);
       const success=grade==='exact';
       aided ||= help.open;
+      st.settings.lastGoal={kind:'rules',lesson:single?.id,group:group?.id,mixed:!single && !group};
       const xp=registerRule(st,task,grade,{aided,spoken,day:today()});
       st.xp+=xp;
       points+=xp;
@@ -330,6 +331,7 @@ export function openRules(st,save,id){
   }
   modal.showModal();
   const lesson=lessons.find(l=>l.id===id);
-  if(lesson)sheet(lesson);else hub();
+  if(resume)start(resume.lesson,null,resume.group);
+  else if(lesson)sheet(lesson);else hub();
   return modal;
 }

@@ -1,6 +1,10 @@
 # Ruleta handoff
 
-**Rumbo 1.33.0 • feature/rumbo.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Seguir 1.34.0 • feature/seguir.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+
+## Seguir 1.34.0
+
+The home action resolves settings.lastGoal against the catalog. A submitted attempt replaces it. A lookup or temporary filter does not. Review candidates use current membership and due dates. See [scope](NEXT-STEP.md).
 
 ## Rumbo 1.33.0
 

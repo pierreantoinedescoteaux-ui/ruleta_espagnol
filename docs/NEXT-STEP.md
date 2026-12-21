@@ -1,6 +1,10 @@
 # What comes next in Ruleta
 
-Design proposal for the next review. Rumbo ships the in-round changes under [Mémoire](MEMORY.md). The broader home route below remains open.
+## Seguir implementation
+
+The yellow home action resumes the last attempted supported goal, including a topic with its selected formats, a rule or rule group, a venue’s words or phrases, the current grammar path, Roulette or a verb family drill. A new profile starts with introductions in Cali. Older profiles without a pointer can continue the grammar path if underway. Browsing, personal lists, filtered detours, Mémoire, placement and Sprint do not replace the pointer. Rule and topic progress, review dates and learning levels keep their existing storage. A new series starts at the objective, without restoring a half-written answer, timer or round score.
+
+Resumed topic practice can use a review slot at turns one and six of a ten-prompt intake window. Respect the pace, level, available examples and selected format. Dialogue keeps its story. Revisit the tradeoff after learner feedback. This is the working default under autonomous execution. The cross-unit pilot below is still proposed.
 
 ## Why the navigation feels busy
 

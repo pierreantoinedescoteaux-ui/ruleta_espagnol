@@ -14,6 +14,8 @@ These are current instructions from the learner. A newer explicit correction win
 
 ## Practising
 
+- Working default for testing, pending learner feedback. Return to the last attempted objective with in-scope due words. Browsing and secondary review should not displace it. Keep direct routes open and the home screen compact.
+
 - Give me one clear next step after each round. Make all-word practice easy to find and adaptive. Keep direct access by verb, grammar family, vocabulary and situation even once the general course exists.
 - Honor my round length across general practice. Remember recent Sprint words across launches, give me different eligible meanings before repeats and make the untimed route to expand a small pool visible.
 - Change a supporting detail or sentence structure on the next exposure when a reliable paired example exists. Preserve the exact learning target and its score. Treat speech recognition problems as correctable before recording a miss.

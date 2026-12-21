@@ -1,5 +1,6 @@
 // One scheduler per open topic. Only record() writes to learner state.
 // Recognition / recall and conjugation grades still belong to review and store.
+import { dueTarget } from './next-step.js';
 import { lastExample, rememberExample, varySentence } from './example-rotation.js';
 import { paces, defaultPace, validPace } from './levels.js';
 import { packs } from './free-data.js';
@@ -473,6 +474,23 @@ export function createFlow(id, st, options={}, customPack=null) {
         retry.type=chooseFormat(retry.card);
       return retry;
     }
+    // Preserve a deliberate mode and the original pace. Only use review
+    // slots. Retry turns above always have first priority.
+    const position=(turn-1)%windowSize;
+    if(options.resuming && position%5===0 && mode!=='talk' && pace+position/5<windowSize){
+      const pattern=mode==='mix' ? selected : [mode];
+      const type=!pattern.length || pattern.includes('recall')?'recall':
+        pattern.includes('words')?'words':pattern.find(m=>m==='gap'||m==='full');
+      if(type){
+        const sentences=type==='gap'||type==='full';
+        const active=sentences ? pool : mode==='mix'?mixCards():wordScope();
+        const card=dueTarget(st,active,uses);
+        if(card){
+          rotations.get(mode)?.delete(card);
+          return {type,card,review:true};
+        }
+      }
+    }
     if (mode==='mix') return selected.length ? compose() : mix();
     if (mode==='talk') return {type:mode,card:choose(speaking,mode)};
     if (mode==='words' || mode==='recall') return wordTurn(mode);
@@ -487,7 +505,7 @@ export function createFlow(id, st, options={}, customPack=null) {
     }
     turn++;
     const target = mode==='recall' && explicit && wordScope().find(c=>keyFor(c)===keyFor(explicit));
-    const {type,card,due}=target ? {type:'recall',card:target} : plan(mode);
+    const {type,card,due,review}=target ? {type:'recall',card:target} : plan(mode);
     if (mode==='mix') {
       mixTurn=(mixTurn+1)%windowSize;
       if (!mixTurn) {
@@ -501,6 +519,7 @@ export function createFlow(id, st, options={}, customPack=null) {
     if (recent.length>6) recent.shift();
     uses.set(card,(uses.get(card)||0)+1);
     const task=type==='talk' ? {type,focus:card.es} : {type,card};
+    if(review)task.scheduled=true;
     task.retry=due!==undefined;
     if (type==='words' && !alternatives(card).length) task.type='recall';
     if (task.type==='words') {
