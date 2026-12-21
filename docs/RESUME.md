@@ -2,6 +2,7 @@
 
 **Rituales 1.29.0 • feature/rituales.** Private preview in /rituales/#reglages with [queue](CONTENT-QUEUE.md) at /brujula-queue/ and [learning grid](LEARNING-GRID.md) at /rituales-grid/. Selección at 8aa2678 is the rollback point. Keep main and public GitHub Pages stable while testing.
 
+- **Pending design.** Read [pace and rules](PACE-AND-RULES.md). Wait for the learner’s batch answers before changing placement, intake or rule exercises. The editorial scan is ready. App unchanged.
 - **Production.** Run the [inventory](TOPIC-WORKFLOW.md) before and after a change. Check [everyday coverage](COVERAGE.md), [verb support](VERB-DATA.md) and [generator coverage](GENERATOR-AUDIT.md). The shared comparison turn runs on compatible social roles. The original stories have separate scripts.
 - **Try first.** Réglages → Audio → Encouragements. Listen to each voice clip. In Sprint or Mémoire, let the first correct spoken answer finish. Check model → recorded cheer → mic. In Dialogue compare what happens after choosing a hot drink or a cold one.
 - **Previous build.** Mes mots → Tri express. Filter by type or theme first to narrow the deck. Try undo, then practise the additions. From the toucan, mark an existing word with the eye. Search *pasaste* → Réponse · yo. Check music during speech recognition on a real phone.

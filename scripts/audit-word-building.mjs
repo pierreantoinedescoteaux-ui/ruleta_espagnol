@@ -1,5 +1,5 @@
 // Offline editorial review. No generated candidate is published automatically.
-// Run node scripts/audit-word-building.mjs [--dictionary] [--json]
+// Run node scripts/audit-word-building.mjs [--dictionary | --patterns] [--json]
 import { pathToFileURL } from 'node:url';
 import { entries } from '../js/dictionary-data.js';
 import { uniqueCards } from '../js/catalog.js';
@@ -41,9 +41,46 @@ export function auditWordBuilding(dictionary=false) {
   return candidates;
 }
 
+// Only propose pairs attested in the local dictionary. A suffix match says
+// nothing about register, frequency or whether the meanings agree.
+const bridges = [
+  ['ité','idad','n'], ['tion','ción','n'], ['iser','izar','v'], ['age','aje','n']
+];
+export function auditPatterns(rows=entries) {
+  const adjectives = new Set(rows.filter(([, ,pos])=>pos==='a').map(([es])=>es));
+  const candidates = new Map();
+  function add(rule,base,es) {
+    candidates.set(JSON.stringify([rule,base,es]),{rule,base,es});
+  }
+  for (const [es,gloss,pos] of rows) {
+    if (!/^\p{L}+$/u.test(es)) continue;
+    const fr=gloss.toLowerCase();
+    if (/^\p{L}+$/u.test(fr)) {
+      for (const [from,to,kind] of bridges) {
+        if (kind===pos && fr.endsWith(from) && fr.length>from.length &&
+            fr.slice(0,-from.length)+to===es) add(from+' → '+to,fr,es);
+      }
+    }
+    if (pos==='d' && es.endsWith('mente')) {
+      const stem=es.slice(0,-5);
+      const forms=stem.endsWith('a') ? [stem.slice(0,-1)+'o',stem] : [stem];
+      for (const form of forms) if (adjectives.has(form)) add('adjectif → -mente',form,es);
+    }
+  }
+  return [...candidates.values()];
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const candidates = auditWordBuilding(process.argv.includes('--dictionary'));
+  const patterns = process.argv.includes('--patterns');
+  const candidates = patterns ? auditPatterns() : auditWordBuilding(process.argv.includes('--dictionary'));
   if (process.argv.includes('--json')) console.log(JSON.stringify(candidates));
+  else if (patterns) {
+    console.log('Paires candidates à vérifier avant utilisation.');
+    for (const rule of new Set(candidates.map(row=>row.rule))) {
+      const matches=candidates.filter(row=>row.rule===rule);
+      console.log(rule, matches.length, matches.slice(0,3).map(c=>c.base+' → '+c.es).join(', '));
+    }
+  }
   else {
     console.log('À vérifier en contexte avant toute publication. Les ressemblances peuvent tromper.');
     console.log(candidates.length,'pistes dont',candidates.filter(c=>c.reviewed).length,'déjà annotées.');

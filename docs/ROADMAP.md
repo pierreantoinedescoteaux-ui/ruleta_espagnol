@@ -7,6 +7,8 @@
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
+| Next • design | [Rule practice](PACE-AND-RULES.md) before wider imports. Teach a pattern and check transfer on a new word. | First pilots in French cognates and Spanish adverbs. Candidate mining is ready. |
+| Next • design | [Category placement and new-word pace](PACE-AND-RULES.md) | Test familiar vocabulary directly. Choose a faster intake during a round. Waiting for learner decisions. |
 | Ready to test | **Encouragements** in Réglages → Audio. Preview all six. | Let a spoken answer finish in Sprint and Mémoire. Check the model, cheer and mic in order on a phone. |
 | Ready to test | **Dialogue** adapts the next question across seven roles. | Compare hot and cold orders, gym sets and running breaks. New roles still need [reviewed pairings](GENERATOR-AUDIT.md). |
 | Ready to test | **Tri express** in Mes mots marks familiar words or introduces new ones in a few taps. The dictionary uses the same eye. | Filter type, theme, collection and progress. Skip or undo, then launch recall. |

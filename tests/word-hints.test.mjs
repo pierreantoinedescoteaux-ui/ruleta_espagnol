@@ -1,7 +1,7 @@
 import '../js/dictionary.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {auditWordBuilding} from '../scripts/audit-word-building.mjs';
+import {auditWordBuilding,auditPatterns} from '../scripts/audit-word-building.mjs';
 import {entries} from '../js/dictionary-data.js';
 import {genders} from '../js/dictionary-gender.js';
 import {genderFor,wordFamily,wordHints} from '../js/word-hints.js';
@@ -48,4 +48,17 @@ test('candidate scan leaves false friends for review',()=>{
   const rows=auditWordBuilding();
   assert.equal(rows.find(r=>r.es==='la cascada').reviewed,false);
   assert.equal(rows.find(r=>r.es==='la caminadora').reviewed,true);
+});
+
+test('editorial pattern scan checks both forms, parts of speech, accents and duplicates',()=>{
+  const pairs=auditPatterns([
+    ['universidad','Université','n'],['universidad','université','n'],
+    ['pregunta','Question','n'],['antidopaje','Antidopage','a'],
+    ['rápido','Rapide','a'],['rápidamente','Rapidement','d'],
+    ['suave','Doux','a'],['suavemente','Doucement','d'],
+    ['libro','Livre','n'],['libramente','Libre','d'],['lentamente','Lentement','d']
+  ]);
+  assert.deepEqual(pairs.map(p=>[p.base,p.es]),[
+    ['université','universidad'],['rápido','rápidamente'],['suave','suavemente']
+  ]);
 });

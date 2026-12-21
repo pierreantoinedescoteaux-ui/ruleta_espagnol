@@ -11,6 +11,9 @@ These are current instructions from the learner. A newer explicit correction win
 
 ## Practising
 
+- Separate testing familiar material from choosing how many new words to introduce during practice. Favor controls in the round. See [open design choices](PACE-AND-RULES.md).
+- For productive patterns, teach the rule and let the learner apply it to different words. Keep reusable links between related meanings and a separate contextual choice task for easily confused forms.
+
 - Judge the invitation, chosen action and next response together. Check older exercises that use separate engines. Let learners hear a matching reward between the spoken model and next mic opening.
 
 - Support returning learners with familiar vocabulary from earlier study. Let them scan, mark and practise existing meanings without manual entry. Keep self-assessment distinct from independent recall.

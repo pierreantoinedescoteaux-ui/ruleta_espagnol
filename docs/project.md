@@ -2,6 +2,10 @@
 
 **Rituales 1.29.0 • feature/rituales.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
 
+## After Rituales • design audit
+
+The learner prioritizes transferable rules before mass expansion, an in-round intake control and an option to demonstrate prior knowledge. [Design findings and candidate scan](PACE-AND-RULES.md) distinguish these from current Mix, Sprint and the four-mode fast track. No runtime or save changes.
+
 ## Rituales 1.29.0
 
 - The learner heard no praise after fast spoken answers. Automatic advance now leaves space for a matching recording after the model and before listening again. Try all six in Réglages → Audio. Check real Android audio routing separately.

@@ -1,0 +1,36 @@
+# Learning speed, placement and rule practice
+
+Design discussion for the next build after Rituales 1.29.0. The audit is available to editors. The controls and exercises below are proposals awaiting learner feedback.
+
+## What the learner found
+
+- **Already familiar.** Mes mots → Tri express records familiarity. A learner who knows colors or time wants to demonstrate what they know and move past it quickly. The original skip-test idea is in [early notes](CONTEXT.md).
+- **Learning something new.** In practice, ⚙ → Mix · rythme selects groups of 2, 4 or 6 meanings for the next series. Review cards occupy these slots too. Sprint relies on successful recall and does not introduce fresh material. A faster answer timer cannot deliver more new words.
+- **Learning a rule.** Du français à l’espagnol contains nine examples with different tips. De l’adjectif à l’adverbe has ten examples and a useful explanation. Ordinary card questions can reward remembering one translation without demonstrating transfer.
+
+## First priority • reusable transformations
+
+Teach a pattern in French, model it with the changed letters visible, invite the learner to produce a form and check transfer on another base without the rule visible. Keep the rule in the book. Preserve speech, typing, explanations, French examples, review and the option to retry. Keep independent evidence for the pattern, word meaning and spelling. Speech alone cannot demonstrate a written accent.
+
+| Pattern | Model | Transfer | Boundary to teach |
+|---|---|---|---|
+| French -ité → Spanish -idad | activité → actividad | université → universidad | A clue for cognates. Teach liberté → libertad separately. |
+| French -tion → Spanish -ción | information → información | invitation → invitación | For asking a question use hacer una pregunta. |
+| Adjective → adverb | lento → lenta → lentamente | rápida + mente → rápidamente | Keep written accents. Suave has one form for both genders. |
+| Verb ↔ noun | grabar → la grabación | Use the recording as a cue for grabar | The recording and the recorder, la grabadora, are different targets. Specify the intended meaning. |
+
+Reuse [reviewed families](WORD-BUILDING.md) and identifiers. Propose explicit connections between source and target senses, rule, direction, restrictions, common exceptions and reviewed bilingual examples. A new adjective can surface an attested adverb candidate. Confirm meaning and natural usage before admitting a new pair to exercises. A correct transformation should not silently certify every word in its family.
+
+**Repeatable inventory.** Run `node scripts/audit-word-building.mjs --patterns` or add `--json` for pairs. The bundled [dictionary](DICTIONARY.md) yielded 271 -tion, 165 -ité, 73 -iser, 15 -age and 319 adjective/adverb pairs. The bridge scan requires a single-word French gloss and matching Spanish part of speech and spelling. The adverb scan requires an attested Spanish adjective and adverb. No inferred form enters the catalog. Check common usage, accents, gender, regional fit and meaning before adoption. Keep the original nominalization scan available with `--dictionary`.
+
+## Same planning round • two different shortcuts
+
+**Placement.** Current [stage rules](TOPIC-PRACTICE.md#progressive-practice-and-local-spanish) require coverage and mastery. Getting 95% in each of four modes can waive the three-day wait at higher stages. This cannot work in groups without all four modes. Offer a direct, untimed French-to-Spanish check with spoken or typed answers. Test all four colors in a small group. Sample across time and duration for the larger group. Save evidence only on tested items. Separate early access, word proficiency and earned stage awards. Confirm scope, evidence and badge policy with the learner.
+
+**New word pace.** Propose a compact control in the round for the desired number of fresh targets per ten prompts. Show remaining supply if a group is small. Protect introductions and weak-word retrieval, keep changes local and offer a slowdown after repeated misses. Confirm how to handle exhausted stages. Never enlarge a selected category or mark an unseen item learned. Preserve existing speed choices, saved records and earned levels.
+
+**Acceptance.** Check four colors, 22 time cards, a larger situation, a mixed review and a private addition. Verify interruption, skipped and unrecognized answers, retry, stage boundaries, short decks, existing learner history and an exhausted supply. New speed must change actual introductions. A partial test cannot certify untested words. Probe transfer on an unseen base, including a stem that stays unchanged and a tempting false analogy.
+
+## Later • contextual choice
+
+Use the same rule references and feedback with a different answer task. A contrast set needs alternatives, a context that distinguishes them, accepted answers and a short reason. For example, *Gracias ___ venir* uses *por* to give the reason for thanks. *Este regalo es ___ ti* uses *para* for the recipient. A demonstrative question needs clear spatial cues. Link new items only to compatible, reviewed frames. Reject ambiguous prompts or accept every valid answer. No separate generator per contrast.
