@@ -201,7 +201,7 @@ export function metadata(item) {
   if (item.id?.startsWith('mine-')) return {pos:item.pos,family:'Mon carnet',category:item.category,
     tags:item.tags.split(',').map(s=>s.trim()).filter(Boolean)};
   const data = byKey.get(keyFor(item));
-  if (!data) return { pos: partOfSpeech(item.es), family: 'Vocabulaire', category: 'Autres mots', tags: [] };
+  if (!data) return { pos: item.pos || partOfSpeech(item.es), family: 'Vocabulaire', category: item.category || 'Autres mots', tags: [] };
   return { ...data, tags: [...data.tags] };
 }
 

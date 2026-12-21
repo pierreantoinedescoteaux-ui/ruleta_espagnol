@@ -1,7 +1,11 @@
 import { ruleButton } from './rules.js';
 import { wordRule } from './rule-links.js';
 import { uniqueCards, places } from './catalog.js';
-import { VERBS, TENSES } from './verbs.js';
+import { catalogVerbs } from './verb-roster.js';
+import { verbButton } from './verb-sheet.js';
+import { supplemental } from './rule-words.js';
+import { observe, evidenceFor } from './review.js';
+import { TENSES } from './verbs.js';
 import { conjugate } from './conjugate.js';
 import { speak, hasVoice } from './audio.js';
 import { pauseVoice } from './voice-input.js';
@@ -10,6 +14,14 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  cómoda:'confortable, à l’aise (féminin de cómodo)', dudas:'des doutes · la duda',
+  gratuita:'gratuite', hospitalización:'hospitalisation', alguna:'une / quelque',
+  ampliamente:'largement', buenamente:'de bon gré / du mieux possible',
+  sara:'Sara · prénom', pablo:'Pablo · prénom', lucía:'Lucía · prénom',
+  libres:'libres / disponibles', ahorrando:'ahorrar · économiser · gérondif',
+  cancelaron:'cancelar · ils ont annulé', trancones:'embouteillages (Colombie)', tiquetes:'billets (Colombie)',
+  seguramente:'probablement / sans doute', segura:'sûre, certaine', lenta:'lente',
+  último:'dernier', últimamente:'dernièrement',
   alternar:'alterner / se relayer', banco:'banc / banque', gusto:'goût / plaisir',
   usando:'usar · en train d’utiliser', acabé:'acabar · j’ai fini', dale:'vas-y / d’accord',
   buenos:'bons · buenos días = bonjour', sentarme:'sentarse · m’asseoir',
@@ -137,14 +149,33 @@ function record(key, value) {
   if (!entries.has(key)) entries.set(key,new Set());
   entries.get(key).add(value);
 }
-const verbs = new Map(VERBS.map(v => [v.inf,v]));
+const verbs = new Map(catalogVerbs.map(v => [v.inf,v]));
 for (const {verb,verbFr} of places) {
   if (!verbs.has(verb)) verbs.set(verb,{inf:verb,fr:verbFr});
 }
+// Only build forms for the supported roster. Vowel stems and irregular
+// gerunds need explicit treatment (e.g. leer, dormir, decir, poder).
+const irregular={ir:'yendo',poder:'pudiendo',decir:'diciendo',venir:'viniendo',dormir:'durmiendo',
+  sentir:'sintiendo',preferir:'prefiriendo',seguir:'siguiendo',pedir:'pidiendo',oír:'oyendo',
+  leer:'leyendo',creer:'creyendo',traer:'trayendo'};
+const forms=new Map();
+function indexForm(text,inf,tense,person){
+  if(text.includes(' '))return;
+  if(!forms.has(text))forms.set(text,[]);
+  forms.get(text).push({inf,tense,person});
+}
 for (const v of verbs.values()) {
+  if(!v.fr)continue;
+  const stem=v.inf.slice(0,-2);
+  const suffix=v.inf.endsWith('ar')?'ando':'iendo';
+  const gerund=irregular[v.inf] || stem+suffix;
+  indexForm(v.inf,v.inf,'pres');
+  indexForm(gerund,v.inf,'gerund');
+  record(gerund,v.inf+' · '+v.fr+' · gérondif'+(irregular[v.inf]?'':' ('+stem+' + '+suffix+')'));
   record(v.inf, v.fr);
   for (const [tense, {fr}] of Object.entries(TENSES)) {
     conjugate(v,tense).forEach((form,i) => {
+      indexForm(form,v.inf,tense,i);
       record(form,v.inf + ' · ' + v.fr + ' · ' + fr + ' · ' + subjects[i]);
     });
   }
@@ -167,11 +198,16 @@ function noun(es,fr) {
   if (!nouns.has(key)) nouns.set(key,{es, meanings:new Set()});
   nouns.get(key).meanings.add(fr);
 }
-for (const card of uniqueCards) {
+const headwords=new Map();
+for (const card of [...uniqueCards,...supplemental]) {
   const key = headword(card.es);
   if (!/^\p{L}+$/u.test(key)) continue;
   const fr = card.base ? card.target?.replace(/[«»]/g,'').replace(/ +/g,' ').trim() : card.fr;
   if (!fr) continue;
+  if(!card.base){
+    if(!headwords.has(key))headwords.set(key,[]);
+    headwords.get(key).push(card);
+  }
   if (key !== normalize(card.es)) noun(card.es,fr);
   if (!reserved.has(key)) record(key,fr);
   // Reuse the inflections in the translated examples, including accents.
@@ -210,6 +246,20 @@ export function readingGloss({word,before='',after=''}, cards=[]) {
   function sense(es,fr,pos='Nom') {
     return {lines:[fr,...personal],hint:{es,fr,pos}};
   }
+  const form=forms.get(key)?.find(f=>f.inf==='llevar');
+  if(form && key==='llevar' && /^dos horas/.test(normalize(after)))
+    return sense('llevar','avec une durée · ça fait … que / depuis …','Verbe');
+  if(form && /^(?:llevo|llevas|lleva|llevamos|llevan)$/u.test(key) &&
+    (/(?:cuánto tiempo|cuánt[oa]s? (?:horas?|días?|años?|meses|minutos?))$/u.test(normalize(before)) ||
+     /^(?:(?:ya|casi|más de|unos|unas) )?(?:[a-záéíóúñ]+|[0-9]+) (?:minutos?|horas?|días?|semanas?|mes(?:es)?|años?)\b/u.test(normalize(after)))){
+    return sense('llevar','Ça fait … que / depuis … · llevar au présent · '+subjects[form.person],'Verbe');
+  }
+  if(key==='llegó')return sense('llegar','il / elle est arrivé(e) ou vous êtes arrivé(e) · llegar, arriver · passé','Verbe');
+  if(key==='seguro'){
+    if(['el','un','del'].includes(prev))return sense('el seguro','l’assurance');
+    return sense('seguro','sûr, certain','Adjectif');
+  }
+  if(key==='esperando' && /^(?:el|un) bus/u.test(normalize(after)))return sense('esperar','esperar · attendre · gérondif (esper + ando)','Verbe');
   if (key==='ven' && !prev && /^,|^(?:aquí|conmigo|para acá)\b/u.test(normalize(after))) return sense('venir','venir · viens','Verbe');
   if (key==='pasas' && prev==='me' && /^(?:tu|el) (?:número|contacto|teléfono)\b/u.test(normalize(after))) return sense('pasar','pasar · tu me donnes (un contact)','Verbe');
   if ((key==='peso' && next==='muerto') || (key==='muerto' && prev==='peso')) return sense('el peso muerto','le soulevé de terre');
@@ -251,7 +301,8 @@ export function readingGloss({word,before='',after=''}, cards=[]) {
   if (entry && (!verb || /^(?:el|la|los|las|al|del|un|una|unos|unas|mi|tu|su|mis|tus|sus|otra|otro|esta|este)$/u.test(prev))) {
     return {lines:[...entry.meanings,...personal],hint:{es:entry.es,fr:[...entry.meanings][0],pos:'Nom'}};
   }
-  return {lines,hint:{es:word,fr:lines[0],pos:verb?'Verbe':undefined}};
+  const inf=forms.get(key)?.[0]?.inf;
+  return {lines,hint:{es:inf||word,fr:inf ? verbs.get(inf)?.fr : lines[0],pos:verb?'Verbe':undefined}};
 }
 
 // lookup also searches French, prefixes and accent variants. Only exact Spanish
@@ -279,8 +330,8 @@ export function tokenAt(text,offset) {
 }
 
 // Resolve only a tap inside the word's actual rectangle. Never rewrite lesson
-// nodes, disturb selection, or intercept an answer, quiz heading or control.
-const exclude = 'button,a,input,textarea,select,label,[role=button],[contenteditable],.lex-quiz h2,[data-no-gloss],.word-gloss';
+// nodes, disturb selection, or intercept a live answer or control.
+const exclude = 'button:not(:disabled),a,input,textarea,select,label,[role=button],[contenteditable],[data-no-gloss],.word-gloss';
 function tappedWord(event) {
   const target = event.target;
   if (target.closest(exclude) || !document.getSelection()?.isCollapsed) return;
@@ -317,7 +368,9 @@ function tappedWord(event) {
   const rect = [...range.getClientRects()].find(r=>x>=r.left && x<=r.right && y>=r.top && y<=r.bottom);
   if (!rect) return;
   if (summary) event.preventDefault();
-  return {word:token.word,rect,before:text.slice(0,token.start),after:text.slice(token.end)};
+  const prefix=host.dataset.glossBefore || '';
+  const suffix=host.dataset.glossAfter || '';
+  return {word:token.word,rect,before:prefix+text.slice(0,token.start),after:text.slice(token.end)+suffix};
 }
 
 export function setupGloss(st,save) {
@@ -333,7 +386,7 @@ export function setupGloss(st,save) {
     box = panel;
     panel.className = 'word-gloss';
     panel.setAttribute('aria-label','Aide en français');
-    panel.innerHTML = '<div><b lang="es"></b><button type="button">Écouter</button><button type="button" aria-label="Fermer la définition">×</button></div><div role="status"></div>';
+    panel.innerHTML = '<div><b lang="es"></b><button type="button" aria-label="Écouter"><svg width="21" height="21" aria-hidden="true"><use href="assets/symbols.svg#speaker-high"/></svg></button><button type="button" aria-label="Fermer la définition">×</button></div><div role="status"></div>';
     panel.querySelector('b').textContent = word;
     const [play,exit] = panel.querySelectorAll('button');
     play.hidden = !hasVoice();
@@ -381,6 +434,24 @@ export function setupGloss(st,save) {
       return a;
     }
     const {lines,hint} = readingGloss(token,st.notebook?.cards);
+    const key=normalize(word);
+    const form=hint.pos==='Verbe' && forms.get(key)?.find(f=>f.inf===hint.es);
+    if(form){
+      const table=verbButton(form.inf,{tense:form.tense==='gerund'?'pres':form.tense,person:form.person,onOpen:close});
+      exit.before(table);
+    }
+    const matches=headwords.get(headword(hint.es)) || [];
+    const card=matches.length===1 && matches[0];
+    // A lookup is exposure. It cannot confer mastery or contaminate a
+    // different sense (e.g. the duration construction vs carrying a bag).
+    if(card && save && (!form || hint.fr===verbs.get(form.inf)?.fr || form.inf!=='llevar') &&
+        (!hint.pos || hint.pos==='Verbe' || lines.includes(card.fr))){
+      if(!evidenceFor(st,card).shown){
+        observe(st,card,'shown');
+        save();
+        document.dispatchEvent(new Event('wordschange'));
+      }
+    }
     const missing = 'Pas de traduction vérifiée pour ce mot.';
     render(lines.length ? lines : ['Recherche…'],lines.length && hint);
     if (panel.showPopover) panel.popover = 'manual';

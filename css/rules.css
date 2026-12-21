@@ -60,3 +60,13 @@
 }
 
 .rule-solution mark{background:#ffe295;color:var(--plum);border-radius:5px}
+.rule-room .rule-family{width:100%;text-align:left;display:flex;gap:10px;align-items:center;background:#ffdf84;color:var(--plum);border:0;border-radius:20px;padding:14px 12px;margin:3px 0 12px;box-shadow:0 3px #d89b38}
+.rule-family[data-group=context]{background:#bcece0;box-shadow:0 3px #79cabb}
+.rule-family img{width:22%;max-width:80px;aspect-ratio:1;object-fit:contain}
+.rule-family b{display:block;font:800 22px/1.05 'Baloo 2',sans-serif;text-wrap:balance}
+.rule-family small{display:block;margin-top:5px;font:800 14px/1.3 Nunito,sans-serif}
+.rule-family .rule-arrow{margin-left:auto}
+.rule-book{flex:none}
+.rule-room header .rule-book[hidden]{display:none}
+#rules-open i{margin-left:auto}
+.rule-model+ .rule-work{margin-top:12px}

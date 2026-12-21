@@ -76,7 +76,10 @@ test('the spoken cheer and bilingual caption wait for the model answer and never
     delete globalThis.document;
     delete globalThis.requestAnimationFrame;
   });
-  const {sfx,rewardBusy}=await import('../js/audio.js');
+  const {sfx,rewardBusy,configureAudio,spokenCheers}=await import('../js/audio.js');
+  configureAudio({});
+  assert.equal(spokenCheers(),false);
+  configureAudio({spokenCheers:true});
   const played=[];
   t.mock.method(sfx,'praise',name=>played.push(name));
   const {cheer}=await import('../js/rewards.js?timing');

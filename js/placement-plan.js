@@ -4,7 +4,7 @@ import { shuffle } from './flow.js';
 import { keyFor } from './stars.js';
 import { metadata } from './taxonomy.js';
 import { choicePool } from './target-kind.js';
-import { checkWord, evidenceFor, memoryBand, observe, recordWord, reviewPriority, sprintReady } from './review.js';
+import { checkRecall, checkWord, evidenceFor, memoryBand, observe, recordWord, reviewPriority, sprintReady } from './review.js';
 
 const sampleSize=10, extension=4;
 const category=card=>metadata(card).category;
@@ -56,7 +56,7 @@ export function placementPlan(pack,st,progress,random=Math.random) {
 
   function answer(card,text,{assisted=false,choice=false,spoken=false}={}){
     if(!card || queue[index]!==card)return;
-    const right=checkWord(text,card)==='exact';
+    const right=checkRecall(text,card)==='exact';
     // An unconfirmed transcript or another valid translation is ungraded.
     if(!right && (spoken || (text && cards.some(c=>clean(c.fr)===clean(card.fr) && checkWord(text,c)==='exact'))))return;
     const result=!right?'miss':choice?'recognized':assisted?'help':'right';

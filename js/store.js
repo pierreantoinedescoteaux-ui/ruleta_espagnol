@@ -34,7 +34,7 @@ const DAY = 86400000;
 
 export const DEFAULT_SETTINGS = {
   advanceSeconds: 3, autoMic: true, worldMusic: false, sessionMusic: false, musicVolume: 60,
-  spins: 10, goal: 20, mode: 'voice', autoplay: true, rate: 'normal', sound: true,
+  spins: 10, goal: 20, mode: 'voice', autoplay: true, spokenCheers: false, rate: 'normal', sound: true,
   tenses: { pres: true, pret: true, irA: true, fut: true, cond: false }, pool: VERBS.length,
 };
 

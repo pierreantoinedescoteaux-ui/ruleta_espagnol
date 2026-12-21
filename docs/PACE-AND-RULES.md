@@ -6,8 +6,12 @@ Agreed design for the [four-round delivery](NEXT-CYCLE.md). The audit is availab
 
 - **1–3 · Tester mes acquis.** Start with untimed spoken or typed recall. Offer help and then recognition, with separate evidence. Cover every item in small groups. In larger ones sample across subgroups and extend uncertain areas. Retesting stays available. Surface known, fragile and untouched items. Fast-forward past demonstrated skills even on partial success, keep weak words active and allow advanced practice. Keep higher retention awards tied to later evidence. A failed attempt never erases earlier progress. No mandatory Dialogue for a words-only check.
 - **4–6 · Intake.** Offer one compact speed icon inside the round, with a speed-style picker and custom targets in settings. Start with 2, 4 or 7 new targets per ten prompts when supply allows. Review uses the balance. Apply at the next available prompt without losing the current answer. Remember the topic preference. When a stage runs out, draw from later stages of the same topic without silently awarding a level. Suggest both faster and slower pacing and wait for consent. A timer or a faster transition alone does not count.
-- **7–9 · Rules.** Show a short visual explanation first. Practice one rule before mixing it with earlier ones. Connect it to compatible modes and lookup. Moderate proficiency in both a word and its pattern can introduce related words in any reviewed direction within the intake budget. No blanket unlock or automatic credit.
+- **7–9 · Rules.** Show a short visual explanation first. Use the two [practice groups](RULE-LESSONS.md) by default and the book for a focused lesson. Connect it to compatible modes and lookup. Moderate proficiency in both a word and its pattern can introduce related words in any reviewed direction within the intake budget. No blanket unlock or automatic credit.
 - **10 · Distinctions.** Prefer three or four plausible alternatives. Use context and explain the distinction in French. Similar verbs, words with different connotations and grammar contrasts all use the same mechanism. See [examples](CONTRASTS.md).
+
+## Puentes controls
+
+Use ＋ to combine compatible formats. The checkmark reopens the selection, and Mix complet restores the default schedule. Mots + rappel in Mémoire starts with both formats selected. Sprint stays separate. The gauge appears with fresh targets in Mix, Mots, De mémoire and combinations that include word practice. The gear allows 1–10. Dedicated modes respect the current level. Mix may preview later words. A smaller pool or due repairs can reduce intake. Reaching ten new targets leaves no reserved review slots. Pure review, dialogue, sentence-only formats and Sprint omit the gauge.
 
 ## Before Claves
 

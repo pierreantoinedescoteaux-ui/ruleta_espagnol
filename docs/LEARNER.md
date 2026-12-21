@@ -14,6 +14,11 @@ These are current instructions from the learner. A newer explicit correction win
 
 ## Practising
 
+- Open Règles with Astuces and Choisir en contexte. Put individual lessons in the book. Group short patterns with light transfer checks. Give contextual distinctions more varied practice. Score each rule separately and steer the next task toward the real obstacle, including unfamiliar vocabulary.
+- Let me tap Spanish in a prompt, formula, example or correction for the meaning in French and finish the same example. Explain a conjugated form with its meaning and infinitive. Recognized confusion about a different word should affect that word. A lookup alone proves neither mastery nor failure.
+- Combine compatible exercise formats in one selection. For Mots + De mémoire, start weaker words with choices and move stronger ones into recall. Keep Sprint separate. Show the speed gauge when new vocabulary can enter. Accept appropriate extra prepositions for isolated nouns while testing prepositions strictly where they are the target.
+- Use the colored progress arcs on cards. Keep stage names inside the relevant controls and accessible descriptions. Avoid repeating generic labels on every tile.
+
 - Prioritize learning transferable rules, then natural conversation. A place offers opportunities. Let a new interest become the topic, allow an early exit and reserve a return to the original task for a real open need. Expand branches with proficiency. See [approved pacing and placement](PACE-AND-RULES.md) and [dialogue design](DIALOGUE-DESIGN.md).
 - Separate testing familiar material from choosing how many new words to introduce during practice. Favor controls in the round. See [design decisions](PACE-AND-RULES.md).
 - For productive patterns, teach the rule and let the learner apply it to different words. Keep reusable links between related meanings and a separate contextual choice task for easily confused forms.
@@ -78,7 +83,7 @@ These are current instructions from the learner. A newer explicit correction win
 - Give the comprehensive curriculum lower priority than the practice tools. Later, tap a Colombian city to enter its own map. Spend substantial time there across multiple unit sections. Use distinct buildings for real situations and a visible path between them. Stepping stones and a gym are examples. Reuse modular assets and allow for more regions and customizable characters.
 - The learner especially likes the Gym athlete. Consider a short action tied to the activity when expanding a topic. Reuse characters and props through the [topic workflow](TOPIC-WORKFLOW.md). Keep abstract topics quiet when a character adds little.
 - Use small reusable 3D objects for category identity when economical. Consider open illustrations for individual concrete words. Celebrate progress with location-specific actions such as lifting weights every five correct answers. Use salsa, bachata, merengue and adventure music selectively. Keep controls, a quiet lesson option, layered performers in appropriate modes and stronger celebrations at milestones.
-- Treat sound as part of the visual reward across subjects. Pair a Spanish cheer with a matching expressive local recording and a small French translation. Vary the delivery from an individual encouraging you to a group celebrating a milestone. Use a phrase that fits the moment, such as ¡Vamos! for momentum or ¡Suave! to ease the pace. Keep ordinary lesson narration separate.
+- Default to a brief nonverbal reward and the translated cheer bubble. Recorded cheers such as ¡Bien! felt too aggressive. Make voices optional in Audio. Keep ordinary Spanish narration independent.
 
 ## Working together
 

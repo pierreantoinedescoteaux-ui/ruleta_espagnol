@@ -1,6 +1,10 @@
 # Ruleta handoff
 
-**Claves 1.30.0 • feature/claves.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Puentes 1.31.0 • feature/puentes.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+
+## Puentes • vocabulary inside grammar
+
+The [practice groups](RULE-LESSONS.md) keep individual grades while the same scheduler powers word intake and format selection in topics and [Mémoire](MEMORY.md). The bus exercise now distinguishes a known verb substitution from a duration error. The vocabulary shortcut reuses reviewed cards and 12 additional meanings. [Sound settings](SOUND.md) keep the percussive feedback and make recorded praise optional. See [Resume](RESUME.md) for checks and remaining review.
 
 ## Claves • coordinated release
 

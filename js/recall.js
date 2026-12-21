@@ -2,7 +2,7 @@ import { repairModel } from './repairs.js';
 import { targetLabel } from './target-kind.js';
 import { renderCorrection } from './correction.js';
 import { playAnswer } from './playback.js';
-import { checkWord, needsArticle, recordWord } from './review.js';
+import { checkRecall, checkWord, needsArticle, recordWord } from './review.js';
 import { keyFor, starButton } from './stars.js';
 import { voiceInput, quickWord } from './voice-input.js';
 import { hasVoice, speak, sfx } from './audio.js';
@@ -65,6 +65,11 @@ export function openRecall(st, persist, cards, repair = false, onAttempt) {
         for (const item of again) {
           const recap = add(body,'div',repair ? item.example : item.es+' · '+item.fr,'recap');
           if (repair) recap.lang='es';
+          else {
+            recap.replaceChildren();
+            add(recap,'span',item.es).lang='es';
+            recap.append(' · '+item.fr);
+          }
         }
       } else {
         add(body,'p',repair ? '¡Bravo! · Série réussie' : 'Bravo ! Les mots réussis reviendront à intervalles espacés.');
@@ -161,7 +166,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt) {
       } else sfx.miss();
     };
     const rate=text=>repair && checkWord(text,{es:card.example})==='exact'
-      ? 'exact' : checkWord(text,card);
+      ? 'exact' : repair ? checkWord(text,card) : checkRecall(text,card);
     form.onsubmit = e => {
       e.preventDefault();
       const text = field.value.trim();

@@ -4,6 +4,9 @@
 
 ## Current priorities
 
+- **Practice recommendations.** Puentes offers nouns or adjectives after shortcut transfer. Next evaluate whether repeated misses come from an unfamiliar word, spelling or an unsupported answer. Extend only reviewed contrasts. Keep automatic pronunciation diagnoses out of ordinary speech recognition.
+- **Translation quality.** Expand the sampled coverage check to more regional phrases and imported forms. Test meaning in context separately. Live answer buttons still select a response. Explore a separate definition gesture if needed.
+
 Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are topic references.
 
 - **Contextual choice.** Included in [round three](NEXT-CYCLE.md). Reuse [rule data](PACE-AND-RULES.md) for por/para, este/ese and future contrasts. Give a disambiguating cue and explain the choice. Add reviewed examples by metadata.

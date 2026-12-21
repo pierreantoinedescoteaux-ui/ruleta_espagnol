@@ -1,3 +1,4 @@
+import { supplemental } from './rule-words.js';
 // Resolve a stable review key exactly once. Venue answers belong in due review
 // and errors, but a whole scripted reply is not a flashcard for a single word.
 import { uniqueCards, places } from './catalog.js';
@@ -12,6 +13,7 @@ function register(card) {
   if(!catalog.has(key))catalog.set(key,card);
 }
 for(const card of uniqueCards)register(card);
+for(const card of supplemental)register(card);
 for(const place of places)for(const round of place.rounds)round.items.forEach(register);
 dialogueTargets.forEach(register);
 for(const {slug} of places)for(const time of Object.keys(TENSES)){

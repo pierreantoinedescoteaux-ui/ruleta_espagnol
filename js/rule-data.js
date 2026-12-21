@@ -15,7 +15,7 @@ function gap(item) {
 
 export const lessons = [
   {
-    type:'bridge', ending:'idad', topics:['Du français à l’espagnol'], terms:['actividad'],
+    type:'bridge', short:'-ité → -idad', gloss:['actividad','seguridad','seguro'], ending:'idad', topics:['Du français à l’espagnol'], terms:['actividad'],
     id: 'idad', group: 'Ponts avec le français', title: 'De -ité à -idad',
     formula: ['activité', 'activ- + -idad', 'actividad'],
     summary: 'Reconnais un nom espagnol grâce à sa famille française.',
@@ -94,7 +94,7 @@ export const lessons = [
     ],
   },
   {
-    type:'derive', ending:'mente', topics:['De l’adjectif à l’adverbe'], terms:['lentamente'],
+    type:'derive', short:'-mente', gloss:['lenta','lento','lentamente','segura','cómoda','cómodamente'], ending:'mente', topics:['De l’adjectif à l’adverbe'], terms:['lentamente'],
     id: 'mente', group: 'Formation des mots', title: 'Les adverbes en ‑mente',
     formula: ['lento', 'lenta', 'lentamente'],
     summary: 'Pars d’un adjectif pour dire comment se passe une action.',
@@ -173,17 +173,17 @@ export const lessons = [
     ],
   },
   {
-    type:'construction', topics:['Heure et durée'], terms:['llevo','llevar'],
+    type:'construction', short:'Durée', gloss:['llevo','llevas','lleva','llevar','estudiar','estudiando','vivir','viviendo','yo','tú','ella','bailar','sin','un','mes','y'], topics:['Heure et durée'], terms:['llevo','llevar'],
     id: 'llevar', group: 'Constructions', title: 'Llevar et la durée',
     formula: ['llevo', 'dos horas', 'estudiando'],
     summary: 'Dis depuis combien de temps tu fais une activité ou tu t’en passes.',
     steps: [
-      'Conjugue llevar au présent. Pour « je », dis llevo.',
-      'Ajoute la durée, par exemple dos horas.',
-      'Si l’activité continue, ajoute le gérondif. Essaie -ando pour -ar et -iendo pour -er ou -ir.',
+      'Ici, « llevo » ne veut pas dire « je porte ». Llevo + durée signifie « ça fait … que je… ».',
+      'Seul llevar change avec la personne. Yo llevo, tú llevas, ella lleva.',
+      'L’action continue. Estudiar (étudier) perd -ar et prend -ando → estudiando. Pour -er et -ir, essaie -iendo, comme vivir → viviendo.',
     ],
     model: { es: 'Llevo dos horas estudiando.', fr: 'J’étudie depuis deux heures.' },
-    boundary: 'Pour une pause, utilise sin + infinitif. Llevo un mes sin bailar signifie « Ça fait un mois que je n’ai pas dansé ».',
+    boundary: 'Sans activité, utilise sin + infinitif. Llevo un mes sin bailar → Ça fait un mois que je n’ai pas dansé.',
     aliases: ['llevar', 'llevo', 'depuis', 'durée', 'gérondif', 'ando', 'iendo', 'sin', 'infinitif'],
     items: [
       gap({
@@ -261,7 +261,7 @@ export const lessons = [
     ],
   },
   {
-    type:'contrast', terms:['ser','estar','está','hay'],
+    type:'contrast', short:'Ser, estar, hay', gloss:['ser','estar','es','hay','está','una','farmacia','aquí'], terms:['ser','estar','está','hay'],
     id: 'estar', group: 'Contrastes', title: 'Ser, estar ou hay ?',
     formula: ['es', 'hay', 'está'],
     summary: 'Identifie un lieu, signale sa présence ou indique où il se trouve.',
@@ -349,7 +349,7 @@ export const lessons = [
     ],
   },
   {
-    type:'contrast', topics:['Les prépositions'], terms:['por','para'],
+    type:'contrast', short:'Por, para', gloss:['gracias','venir','estudio','aprender','ti','pagar','el','viernes'], topics:['Les prépositions'], terms:['por','para'],
     id: 'para', group: 'Contrastes', title: 'Por ou para ?',
     formula: ['motif', 'por', 'gracias por venir'],
     summary: 'Distingue la raison d’une action du but que tu vises.',

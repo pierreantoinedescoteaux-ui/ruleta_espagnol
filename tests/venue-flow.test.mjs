@@ -35,7 +35,7 @@ for (const [index,slug] of [[18,'gym'],[16,'salsa']]) {
   }
 
   test(slug+' • each dedicated mode reaches every card and records the exact sense once',()=>{
-    const {flow,st}=start({cards:pack.items,level:1});
+    const {flow,st}=start({cards:pack.items,level:1,pace:10});
     assert.throws(()=>flow.next('talk'),RangeError);
     for (const mode of modes) {
       const seen=new Set();

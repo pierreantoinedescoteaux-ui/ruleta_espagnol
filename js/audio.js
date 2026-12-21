@@ -62,7 +62,10 @@ function clearEffects() {
   effects = null;
 }
 
+let voiceRewards=false;
+export const spokenCheers=()=>voiceRewards;
 export function configureAudio(settings) {
+  voiceRewards=settings.spokenCheers===true;
   setSound(settings.sound !== false);
   sessionEnabled = settings.sessionMusic === true;
   if (!sessionEnabled) stopSessionMusic();

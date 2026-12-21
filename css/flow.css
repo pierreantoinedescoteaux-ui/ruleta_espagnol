@@ -78,7 +78,6 @@
 }
 .free-tiles .topic-ring img {width:77%; height:77%; margin:0}
 .free-tiles .topic-ring.needs-review::after {width:16%; right:4%; top:4%}
-.free-tiles .topic-level {font:800 clamp(11px,3vw,13px)/1.2 Nunito,sans-serif; margin-top:3px}
 .flow-level-row {
   display:grid; grid-template-columns:minmax(0,1fr) 114px;
   align-items:start; margin:-6px 0 6px; font-weight:900;

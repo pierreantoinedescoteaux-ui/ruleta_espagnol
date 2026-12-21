@@ -1,17 +1,18 @@
 # Ruleta roadmap
 
-**Current test build • Claves 1.30.0 • `feature/claves`**
+**Current test build • Puentes 1.31.0 • `feature/puentes`**
 [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
-| Ready to test | Home → [Règles](RULE-LESSONS.md). Four groups and five lessons. | Can you apply each pattern to a new example without the choices? Try mixing after two independent rules. |
-| Ready to test | [Tester mes acquis and Mix pace](PACE-AND-RULES.md) | Check known colors, practise what remains, adjust intake in time and duration. |
+| Ready to test | [Règles](RULE-LESSONS.md) → Astuces or Choisir en contexte. Five lessons in the book. | Tap words, finish the same exercise, then try the suggested vocabulary. |
+| Ready to test | [Mémoire](MEMORY.md) → Mots + rappel or ＋ in practice. | Weak words start with choices. The gauge controls new words when available. |
+| Ready to test | [Tester mes acquis and vocabulary pace](PACE-AND-RULES.md) | Check known colors, practise what remains, adjust intake in time and duration. |
 | Ready to test | [Hiking, introductions and an optional date](TRIALS.md) plus [colors and time](TRIAL-COLORS.md) | 56 more meanings. Try a short farewell or switch topics in a café. |
 | Next | Apply feedback to the five pilots and [dialogue moves](DIALOGUE-DESIGN.md) before expanding. | Review -tion → -ción, action nouns and pedir vs preguntar for transfer and exceptions. |
-| Ready to test | **Encouragements** in Réglages → Audio. Preview all six. | Let a spoken answer finish in Sprint and Mémoire. Check the model, cheer and mic in order on a phone. |
+| Ready to test | **Encouragements** in Réglages → Audio. Spoken cheers are opt-in. Preview all six. | Let a spoken answer finish in Sprint and Mémoire. Check the model, cheer and mic in order on a phone. |
 | Ready to test | **Dialogue** adapts the next question across compatible roles. | Compare hot and cold orders, gym sets and running breaks. New roles still need [reviewed pairings](GENERATOR-AUDIT.md). |
 | Ready to test | **Tri express** in Mes mots marks familiar words or introduces new ones in a few taps. The dictionary uses the same eye. | Filter type, theme, collection and progress. Skip or undo, then launch recall. |
 | Ready to test | [Pasarla bien](VERB-DATA.md) links a familiar exchange to the actual verb form. | Search *pasaste*, switch from the question to the reply and try the preterite. |

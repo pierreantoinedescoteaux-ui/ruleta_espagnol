@@ -1,6 +1,6 @@
 import { sentenceTarget } from './free-engine.js';
 import { compareAnswer } from './correction.js';
-import { checkWord, recordWord } from './review.js';
+import { recallText, checkWord, recordWord } from './review.js';
 import { queueRepair } from './repairs.js';
 import { grade, itemKey, rollDay } from './store.js';
 
@@ -54,7 +54,7 @@ function attribution(row,text,expected,comparison) {
 
 export function assessTurn({type,row,card},text) {
   const expected=type==='full' ? sentenceTarget(row,text) : row?.answer ?? card.es;
-  const comparison=compareAnswer(text,expected);
+  const comparison=compareAnswer(type==='recall' ? recallText(text,card) : text,expected);
   const detail=type==='full' && text && !comparison.exact
     ? attribution(row,text,expected,comparison) : {};
   return {text,expected,comparison,right:comparison.exact,uncertain:false,...detail};

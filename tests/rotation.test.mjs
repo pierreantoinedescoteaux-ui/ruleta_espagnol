@@ -54,7 +54,9 @@ test('private expressions rotate in both subject and type, keeping levels and di
     assert.equal(pack.social,base.social);
     assert.equal(pack.extraRows[0]?.sense,card.id);
     p.choose(0);
-    const opts={...p.scope(),extraWords:pack.extraWords,extraRows:pack.extraRows};
+    // This checks a full pass without review slots. Slower intake is
+    // checked separately across multiple checkpoints.
+    const opts={...p.scope(),pace:10,extraWords:pack.extraWords,extraRows:pack.extraRows};
     const start=()=>createFlow(group.pack||pack.id,st,opts,group.pack?null:pack);
     assert.equal(start().next('mix').card,card);
     for(const mode of ['words','recall']){

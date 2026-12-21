@@ -115,3 +115,38 @@ export function suggestedRelative(st,lesson,links,scope){
         !next.shown && !next.known)return target;
   }
 }
+
+// The two entry points are views over individual lesson records. Keep a
+// light transfer check for productive patterns and more turns for contrasts.
+export const ruleGroups=[
+  {id:'tricks',title:'Astuces',types:['bridge','derive'],size:5},
+  {id:'context',title:'Choisir en contexte',types:['construction','contrast'],size:8}
+];
+export function groupRound(st,lessons,group,rand=Math.random){
+  const ranked=shuffled(lessons.filter(l=>group.types.includes(l.type)),rand);
+  const priority=l=>{
+    const s=ruleStats(st,l);
+    return s.weak ? -1 : s.level*10+s.practiced;
+  };
+  ranked.sort((a,b)=>priority(a)-priority(b));
+  const queues=ranked.map(l=>{
+    const deck=ruleRound(st,l,rand);
+    // Introduce each new rule only once in a group, then ask for transfer.
+    const order=ruleStats(st,l).level>=2 ? [0,3,1,2,4] : [0,2,3,4,1];
+    return order.map((index,i)=>({...deck[index],guided:i===0 && deck[index].guided}));
+  });
+  const out=[];
+  while(out.length<group.size && queues.some(q=>q.length)){
+    for(const q of queues)if(q.length && out.length<group.size)out.push(q.shift());
+  }
+  return out;
+}
+
+// A different real verb in the right construction can be a vocabulary
+// confusion. Do not infer proficiency from an incorrect answer.
+export function otherBase(task,input,catalog){
+  const {lesson,item}=task;
+  if(lesson.type!=='construction' || !item.base)return;
+  const text=input.trim().toLowerCase().replace(/[.?!]+$/,'');
+  return catalog.find(c=>c.base && c.base!==item.base && c.kind===item.kind && c.answer===text);
+}

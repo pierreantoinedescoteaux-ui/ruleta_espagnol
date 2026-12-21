@@ -31,3 +31,17 @@
 .flow-pace:focus-visible, .pace-choices button:focus-visible {
   outline:3px solid var(--teal); outline-offset:2px;
 }
+.flow-bar{grid-template-columns:minmax(0,1fr) repeat(3,auto);gap:5px}
+.flow-bar:has(.flow-pace:not([hidden])){grid-template-columns:minmax(0,1fr) repeat(4,auto)}
+.flow-bar .flow-compose{background:#ffdf84;font-size:22px;width:44px;padding:0}
+.flow-compose[aria-pressed=true],.flow-compose[aria-expanded=true]{background:var(--teal);color:white}
+.flow-bar .flow-book,.flow-bar .flow-sprint{font-size:0;gap:0;padding:0;width:44px}
+.flow-bar .flow-sprint svg{display:block}
+.flow-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}
+.flow-options label,.flow-options button{display:flex;align-items:center;gap:5px;background:white;border-radius:12px;min-height:44px;padding:6px 8px;font:800 15px/1.15 Nunito,sans-serif}
+.flow-options label:has(:checked){background:#c5eee4}
+.flow-options input{accent-color:var(--teal);width:18px;height:18px;flex-shrink:0}
+.flow-options .apply-modes{background:var(--teal);color:white;justify-content:center}
+.flow-options button:disabled{opacity:.5}
+.flow-options[hidden],.flow-options [hidden],.flow-bar [hidden]{display:none}
+@media(max-width:360px){.flow-bar:has(.flow-sprint:not([hidden])){grid-template-columns:minmax(0,1fr) repeat(3,auto)}.flow-bar:has(.flow-sprint:not([hidden])) .flow-book{grid-column:1;grid-row:2;width:auto;font-size:14px;gap:4px}.flow-bar:has(.flow-sprint:not([hidden])) .flow-sprint{grid-column:2/-1;grid-row:2;width:auto;font-size:14px;gap:4px}.flow-bar:has(.flow-sprint:not([hidden])) .flow-mode{grid-column:span 2}}

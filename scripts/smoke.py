@@ -327,7 +327,7 @@ def minimal_settings(page, url):
     for key,value in [('spins','15'), ('goal','50'), ('mode','type'), ('pool','40'), ('musicVolume','25'), ('rate','lent')]:
         page.select_option(f'.prefs [data-k="{key}"]',value)
     switches = page.get_by_role('switch')
-    assert switches.count() == 5
+    assert switches.count() == 6
     for switch in switches.all():
         state = switch.is_checked()
         switch.click()
@@ -899,7 +899,8 @@ def progression(page, url):
     assert page.input_value('.flow-level')=='2'
     page.click('.free-round header button:not(.quick-gear)')
     page.wait_for_selector('.free-round',state='detached')
-    assert 'Pratique' in page.inner_text(home+' .topic-level')
+    assert 'Pratique' in page.get_attribute(home,'aria-description')
+    assert not page.locator('.topic-level').count()
     page.reload()
     page.click(home)
     assert page.input_value('.flow-level')=='2'
@@ -1247,6 +1248,8 @@ def rituales(page,url):
         return start.apply(this,args);
       }""")
     page.goto(url+'#reglages')
+    assert not page.is_checked('[data-k=spokenCheers]')
+    page.check('[data-k=spokenCheers]')
     buttons=page.locator('#cheer-clips button')
     assert buttons.count()>=6
     assert page.locator('#cheer-clips').evaluate('el=>el.scrollWidth<=el.clientWidth')
@@ -1565,6 +1568,11 @@ def memoria(page,url):
     page.click('.free-round header [aria-label=Fermer]')
     page.goto(url+'#accueil')
     page.click('#memory-open')
+    page.get_by_role('button',name='Mots + rappel',exact=True).click()
+    page.wait_for_selector('.free-round .flow-compose[aria-pressed=true]')
+    assert page.locator('.flow-pace').is_hidden()
+    page.click('.free-round header [aria-label=Fermer]')
+    page.click('#memory-open')
     assert page.locator('.memory-groups [data-band="0"]').is_disabled()
     assert page.evaluate("""!JSON.parse(localStorage['ruleta.v1']).topicProgress.memory""")
     page.get_by_role('button',name='Conjuguer',exact=True).click()
@@ -1650,6 +1658,81 @@ def familias(page, url):
     assert 'hervir' in page.inner_text('.lex-results') and 'beber' not in page.inner_text('.lex-results')
 
 
+def puentes(page,url):
+    page.set_viewport_size({"width":320,"height":780})
+    page.goto(url)
+    page.evaluate('''localStorage.setItem('ruleta.v1',JSON.stringify({settings:{
+        autoMic:false,autoplay:false,advanceSeconds:0}}))''')
+    page.reload()
+    def tap(selector,n=0):
+        el=page.locator(selector).nth(n)
+        el.scroll_into_view_if_needed()
+        xy=el.evaluate("""el=>{
+        const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT)
+        const text=walker.nextNode()
+        const i=Math.max(0,text.data.toLowerCase().indexOf('llev'))
+        const r=new Range();r.setStart(text,i);r.setEnd(text,i+2)
+        const b=r.getBoundingClientRect()
+        return [b.x+b.width/2,b.y+b.height/2]}""")
+        page.touchscreen.tap(*xy)
+        page.wait_for_selector('.word-gloss')
+        return page.inner_text('.word-gloss')
+
+    page.click('#rules-open')
+    page.click('.rule-family[data-group=context]')
+    assert page.locator('.rule-progress').get_attribute('max')=='8'
+    page.click('.rule-room header [aria-label=Fermer]')
+    page.click('#rules-open')
+    page.click('.rule-book')
+    page.click('[data-lesson=llevar]')
+    assert 'depuis' in tap('.rule-equation b')
+    page.click('.word-gloss button[aria-label="Fermer la définition"]')
+    assert 'étudier' in tap('.rule-equation b',2)
+    page.click('.word-gloss .verb-button')
+    page.click('.verb-close')
+    # Replay a particular bus exercise after two guided questions.
+    page.evaluate('''()=>{
+        const random=Math.random;
+        try { Math.random=()=>.23;document.querySelector('.rule-start').click(); }
+        finally { Math.random=random }
+    }''')
+    for _ in range(2):
+        page.click('.rule-pass')
+        page.click('.rule-room .quiz-next')
+    before=page.inner_text('.rule-question')
+    assert 'el bus' in before
+    assert 'depuis' in tap('.rule-question')
+    page.click('.word-gloss button[aria-label="Fermer la définition"]')
+    assert page.inner_text('.rule-question')==before
+    page.fill('.rule-form input','buscando')
+    page.click('.rule-check')
+    assert 'attendre' in page.inner_text('.rule-work .rule-model')
+    assert page.inner_text('.rule-question')==before
+    page.fill('.rule-form input','esperando')
+    page.click('.rule-check')
+    assert 'attendre' in tap('.rule-solution')
+    assert page.evaluate('''()=>{
+      const row=JSON.parse(localStorage['ruleta.v1']).ruleProgress.llevar['llevar-esperar']
+      return row.guided===1 && !row.misses && !row.solo
+    }''')
+    page.click('.word-gloss button[aria-label="Fermer la définition"]')
+    page.click('.rule-room header [aria-label=Fermer]')
+    page.click('#free-topics [data-free=run]')
+    page.click('.flow-compose')
+    page.check('.flow-options input[value=words]')
+    page.check('.flow-options input[value=recall]')
+    page.click('.apply-modes')
+    page.click('.flow-pace')
+    page.click('[data-pace="7"]')
+    assert page.locator('.flow-pace').get_attribute('aria-label').startswith('Rythme · 7')
+    assert page.locator('.free-round').evaluate('el=>el.scrollWidth<=el.clientWidth')
+    page.click('.flow-compose')
+    page.click('.reset-modes')
+    assert page.locator('.flow-compose').get_attribute('aria-pressed')=='false'
+    page.select_option('.flow-mode','gap')
+    assert page.locator('.flow-pace').is_hidden()
+
+
 def claves(page,url):
     page.goto(url)
     page.evaluate("""localStorage.setItem('ruleta.v1',JSON.stringify({settings:{
@@ -1657,8 +1740,10 @@ def claves(page,url):
     page.reload()
     page.click('#rules-open')
     modal=page.locator('.rule-room')
-    assert modal.locator('[data-lesson]').count()>=5
+    assert modal.locator('.rule-family').count()==2
     for rule in ['mente','estar']:
+        modal.locator('.rule-book').click()
+        assert modal.locator('[data-lesson]').count()>=5
         modal.locator('[data-lesson='+rule+']').click()
         modal.locator('.rule-start').click()
         for question in range(5):
@@ -1688,7 +1773,10 @@ def claves(page,url):
     assert modal.locator('.rule-result.retry').count()==1
     page.reload()
     page.click('#rules-open')
-    assert 'en autonomie' in modal.inner_text()
+    assert modal.locator('.rule-vocab').count()==1
+    modal.locator('.rule-vocab').click()
+    page.wait_for_selector('.free-round .flow-compose[aria-pressed=true]')
+    page.click('.free-round header [aria-label=Fermer]')
     modal.locator('header [aria-label=Fermer]').click()
     page.click('#app-search')
     page.fill('#global-query','por para')
@@ -1703,7 +1791,7 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [claves, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [claves, puentes, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

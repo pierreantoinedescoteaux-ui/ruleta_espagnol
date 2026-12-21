@@ -295,7 +295,6 @@
 .topic-strip .topic-card:nth-child(4n),#v-lexicon .topic-strip .topic-card:nth-child(4n) {--tile:#e2d5ff; --symbol-fill:#b797f4}
 .topic-strip .topic-card:focus-visible {outline-offset:-3px}
 .topic-card b {font-weight:900; text-wrap:balance; margin:auto 0}
-.topic-card .topic-level {font-size:clamp(11px,2.9vw,13px); font-weight:800}
 .topic-art {position:relative; display:grid; place-items:center; width:clamp(50px,14vw,65px); aspect-ratio:1}
 .topic-art .topic-ring {width:100%}
 .topic-art > :is(img,svg) {position:absolute; width:76%; height:76%; object-fit:contain; pointer-events:none}

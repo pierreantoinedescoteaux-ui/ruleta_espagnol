@@ -1,4 +1,4 @@
-# Mémoire et Mes mots · 1.28
+# Mémoire et Mes mots · 1.31
 
 ## Mes erreurs
 
@@ -39,6 +39,8 @@ Older per-topic records and recorded word exercise attempts count as exposure on
 
 | Consumer | Change and check |
 |---|---|
+| Rule vocabulary and lookups | Exact supported senses join studyCards and the same review history. Opening a gloss records exposure only for an unambiguous matching card. Tapping an unrelated sense must not mark the homograph known. |
+| Adaptive selection | Mots + rappel and ＋ share createFlow. Sprint stays separate. Verify default and fast coverage, small decks, personal words and an existing history in tests/puentes.test.mjs and mobile smoke checks. |
 | All four books | Opening a card in the lexicon, venue, topic or free practice calls `studyEntry` for playback and evidence. Simply scrolling past a row adds nothing. Historical opens that a previous release never recorded cannot be reconstructed. |
 | Due review and Mes erreurs | Both use `studyCards` to resolve the same sense IDs, including private items, venue cues and authored replies. Due review also includes scheduled successes. |
 | Mémoire and topic practice | Use `practicePack`, `createFlow`, `applyTurn`, and `recordWord`. A review session has no independent course level. Priority favors mistakes, due cards, recently introduced vocabulary and words without independent recall. A short cooldown prevents recently answered words from dominating on restart. Each mode rotates without replacement apart from deliberate retries. |

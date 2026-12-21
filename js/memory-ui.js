@@ -224,6 +224,7 @@ export function setupMemory(st,save,conjugate){
       }
       const modes=add(body,'div','','memory-modes');
       if(items.length){
+        button(modes,'Mots + rappel',()=>start({...pack,selectedModes:['words','recall']},'mix'));
         for(const mode of ['words','recall','full','talk']){
           if(allows(pack,items,mode))button(modes,mode==='full'?'Phrases':flowModes[mode].label,()=>start(pack,mode));
         }

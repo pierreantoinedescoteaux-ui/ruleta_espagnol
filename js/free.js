@@ -207,6 +207,7 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
   // A temporary filter narrows the session, never the saved level membership.
   const subset=pack.practiceItems && {...pack,items:pack.practiceItems,extraWords:[]};
   const flow=createFlow(id,st,{...filters(),related:relatedCard,extraWords:pack.practiceItems?[]:pack.extraWords,extraRows:pack.practiceItems?[]:pack.extraRows},subset || customPack);
+  flow.selectModes(pack.selectedModes);
   let unlocked=0;
   function announce(){
     if(!unlocked)return;
@@ -264,6 +265,11 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
       progress.choose(level);
       save();
       flow.configure(filters());
+      if(customPack && mode==='mix'){
+        const selection=controls.selection();
+        const valid=selection.filter(m=>allows(pack,progress.scope().cards,m));
+        if(valid.length!==selection.length)return changeMode(valid.length===1?valid[0]:'mix',[],valid.length>1?valid:[]);
+      }
       recentWords.length=0;
       queue=[];
       ask();
@@ -283,11 +289,12 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
     window.speechSynthesis?.cancel();
     document.dispatchEvent(new Event('reviewchange'));
   });
-  function changeMode(next,cards=[]){
+  function changeMode(next,cards=[],selection=[]){
+    flow.selectModes(selection);
     const sameLine=!marked && task.row && ['gap','full'].includes(mode) && ['gap','full'].includes(next);
     mode=next;
     queue=cards;
-    controls.setMode(mode);
+    controls.setMode(mode,selection);
     // Switching from visible choices to production is a scaffold.
     if(sameLine){ task.type=next; assisted=true; }
     ask(!!sameLine);

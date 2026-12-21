@@ -1,4 +1,4 @@
-import { recordings, sfx, reservePraise, stopPraise, voicing } from './audio.js';
+import { spokenCheers, recordings, sfx, reservePraise, stopPraise, voicing } from './audio.js';
 
 export { recordings };
 const lines = [
@@ -31,14 +31,14 @@ export function cheer(streak = 1, multiplier = 1) {
   // Some exercises begin model speech *after* dispatching answer-feedback.
   const milestone=count===1 || count===3 || count%5===0;
   release?.();
-  const done=release=reservePraise();
+  const done=release=spokenCheers()?reservePraise():undefined;
   function show(wait = 0) {
     if (document.hidden || active() !== host || generation !== id) {
       done?.();
       return;
     }
     const level = host.querySelector('.level-won');
-    const voiced = level || milestone;
+    const voiced = spokenCheers() && (level || milestone);
     if (voicing() && (voiced || !host.querySelector('[data-advance="spoken"]')) && wait < 80) {
       setTimeout(()=>show(wait+1),75);
       return;

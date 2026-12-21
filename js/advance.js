@@ -3,7 +3,7 @@ import { rewardBusy } from './audio.js';
 // Only feedback buttons opt in. Never infer an action from focus or position.
 const selector = 'button[data-advance], .lex-quiz button.quiz-next, .dialogue button.next, .cafe-lesson button.go, #v-contexts button.ctx-go';
 const labels = new Set(['Continuer','Continuer →','Phrase suivante','Phrase suivante →','En situation →','Voir le bilan','Voir mon score']);
-const stop = '.flow-slowdown:not([hidden]), .round-result, .sprint-study, .level-won, .sprint .quiz-panel .quiz-back, .flow-decide';
+const stop = '.flow-options:not([hidden]), .pace-picker:not([hidden]), .flow-slowdown:not([hidden]), .round-result, .sprint-study, .level-won, .sprint .quiz-panel .quiz-back, .flow-decide';
 
 export function canAdvance(button) {
   if (button.disabled || button.dataset.advance==='off' || button.closest('[hidden], [inert], dialog:not([open]), .grades, form')) return false;

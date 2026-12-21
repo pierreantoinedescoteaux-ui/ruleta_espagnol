@@ -64,6 +64,31 @@ const clean = text => text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]
 const plain = text => text.normalize('NFD').replace(/\u0301/g,'').normalize('NFC');
 const article = /^(el|la|los|las|un|una|unos|unas) /;
 export const needsArticle = item => article.test(clean(item.es));
+// Word-only recall accepts a well-formed noun phrase attested in this
+// card's examples or explicitly reviewed. Never discard a required prefix
+// from an expression, a full sentence, or an exercise testing a preposition.
+export function recallText(text,item) {
+  const target=clean(item.es),said=clean(text);
+  if(!article.test(target) || said===target || item.base || item.contextOnly)return text;
+  const candidates=new Set(item.recallPrefixes || []);
+  for(const line of [item.example,...(item.moreExamples||[]).map(e=>e[0])]){
+    if(!line)continue;
+    const words=' '+clean(line)+' ';
+    for(const prep of ['en','a','de','con','por','para','sin','sobre','desde','hasta']){
+      const phrase=withPrep(prep,target);
+      if(words.includes(' '+phrase+' '))candidates.add(prep);
+    }
+  }
+  if(['el gimnasio','el parque','el café','el restaurante','el hotel','la casa','la playa','la estación','la universidad','la oficina','el colegio','la escuela'].includes(target))
+    for(const prep of ['en','a','de','hasta','desde'])candidates.add(prep);
+  for(const prep of candidates)if(said===withPrep(prep,target))return item.es;
+  return text;
+}
+function withPrep(prep,noun){
+  if(noun.startsWith('el ') && ['a','de'].includes(prep))return prep+'l '+noun.slice(3);
+  return prep+' '+noun;
+}
+export const checkRecall=(text,card)=>checkWord(recallText(text,card),card);
 export function checkWord(text, item) {
   const said = clean(text);
   const target = clean(item.es);
