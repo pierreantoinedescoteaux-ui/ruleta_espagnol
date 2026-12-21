@@ -1,4 +1,12 @@
-# Mémoire et Mes mots · 1.26
+# Mémoire et Mes mots · 1.27
+
+## Mes erreurs
+
+In Palabras a miss on *la máquina* could schedule both the word and an unexplained *la ___*. Word recall now schedules only the bilingual card. Full-sentence practice can save one missing word with its Spanish frame and the original French cue. The learner may speak or type either the missing word or the complete model. Hints keep the item in review. No transcript is saved.
+
+Loading and importing older saves uses exact matches in the study catalog. Merge duplicate vocabulary retries without moving a due date or reversing a later success. Restore French from an unambiguous example. When a meaning cannot be recovered, let the learner study and hide the model first. The book reveals a list and starts a retry for the selected word, sentence or verb form. The group starts practice directly.
+
+## Cross-topic practice
 
 **Play** on the home screen starts a cross-topic Mots round. The chart icon opens the breakdown. Tap a count to practise that group or pick Mots, De mémoire, Phrases, Dialogue, Sprint or Conjuguer when eligible. Search for *mémoire* or *mots vus* to open the same book. The existing mode selector, voice input, Sprint, XP, ten-question checkpoints and dance milestones still apply to free practice.
 

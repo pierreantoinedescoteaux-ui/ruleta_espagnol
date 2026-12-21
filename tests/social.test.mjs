@@ -299,3 +299,79 @@ test('new introductions require both partner registers and never grade a neighbo
     assert.ok(reply.fr.includes(role.introduce[es][1]));
   }
 });
+
+test('one reviewed action fits the chosen sense in suggestions, corrections and the next meeting',()=>{
+  for(const [word,action] of [['la mancuerna','hacer remo con la mancuerna'],['el press de banca','hacer press de banca'],
+    ['las aperturas en máquina','hacer aperturas en máquina'],['la caminadora','correr en la caminadora']]){
+    const memory={};
+    const game=scene(18,{focus:word,level:3,memory});
+    assert.match(game.turn.prompt.es,/qué ejercicio/);
+    const i=game.turn.options.findIndex(o=>o.word===word);
+    assert.equal(game.turn.options[i].es,'Quiero '+action+'.');
+    assert.ok(game.turn.instruction.includes(game.turn.options[i].fr.slice('Je veux '.length,-1)));
+    const result=play(game,{'Faire un choix':i});
+    assert.ok(result.find(word==='la caminadora'?'Choisir une durée':'Organiser les séries'));
+    const repair=result.find('Corriger un détail');
+    assert.ok(repair.options[repair.target].es.includes(action));
+    assert.ok(result.reply.es.includes(action));
+    game.commit();
+    assert.ok(scene(18,{sequence:3,memory}).turn.prompt.es.includes(action));
+  }
+  const counted=scene(18,{focus:'el press de banca',level:3,sequence:4});
+  const i=counted.turn.options.findIndex(o=>o.word==='el press de banca');
+  assert.match(counted.turn.options[i].es,/tres series/);
+  counted.choose(i);
+  assert.doesNotMatch(counted.turn.prompt.es,/Cuántas series/);
+  const salsa=play(scene(16,{focus:'el ritmo',level:3}));
+  assert.ok(salsa.turns[0].options.some(o=>o.es.includes('marcar el ritmo')));
+  assert.ok(salsa.find('Choisir un accompagnement'));
+  assert.match(scene(17).turn.prompt.es,/antoja tomar/);
+});
+
+test('action-specific gaps offer only complete reviewed combinations and reject incomplete pairings',()=>{
+  for(const i of [16,18]){
+    const [role]=available(i);
+    const rows=socialLines([role]);
+    assert.equal(rows.length,role.pool.length*4);
+    assert.equal(new Set(rows.map(r=>r.fr)).size,rows.length);
+    const actions=new Set(rows.map(row=>row.answer));
+    for(const row of rows){
+      assert.ok(row.options.every(choice=>actions.has(choice)));
+      assert.equal(row.es,row.before+row.answer+row.after);
+      assert.ok(row.answer.includes(role.surface?.[row.headword]?.[0] || row.headword));
+    }
+    assert.ok(!validRole({...role,actions:{...role.actions,[role.pool[0].es]:[]}}));
+    assert.ok(!validRole({...role,followUps:[{...role.followUps[0],terms:['unrelated']}]}));
+  }
+  const gym=socialLines(available(18));
+  assert.ok(gym.some(r=>r.fr==='Je veux faire deux séries d’écartés à la machine.'));
+  assert.ok(gym.some(r=>r.fr==='Je veux faire dix squats.'));
+  assert.ok(gym.every(row=>!/(?:usar|probar) la (?:máquina|mancuerna)/.test(row.es)));
+});
+
+test('the gym and strength filter reuse exercise roles without changing older foundations',async()=>{
+  const {practicePack,relatedLists,allows}=await import('../js/group-practice.js');
+  const {suggestions}=await import('../js/search-index.js');
+  const {readingGloss}=await import('../js/gloss.js');
+  const parent=topics[18],pack=practicePack(parent,'theme-18','gym');
+  const strength=relatedLists(parent).find(group=>group.title==='Musculation');
+  assert.equal(suggestions('pec deck')[0].collection,strength.id);
+  assert.equal(suggestions('bench press')[0].collection,strength.id);
+  const small=practicePack(strength,'facet-'+strength.id);
+  assert.equal(small.social[0].pool.length,5);
+  const cards=progression(pack,{}).scope().cards;
+  assert.ok(strength.items.every(c=>cards.includes(c)));
+  assert.ok(allows(small,progression(small,{}).scope().cards,'talk'));
+  assert.ok(small.rows.every(r=>strength.items.some(c=>c.es===r.headword)));
+  const st={};
+  const earlier=progression({...pack,items:pack.items.slice(0,20),starters:[]},st);
+  const original=earlier.scope().cards;
+  earlier.record({type:'words',outcome:'right',targets:[original[0]]});
+  const updated=progression(pack,st);
+  assert.deepEqual(updated.scope().cards,original);
+  assert.ok(allows(pack,original,'talk'));
+  updated.choose(0);
+  assert.ok(strength.items.every(c=>updated.scope().cards.includes(c)));
+  assert.equal(readingGloss({word:'muerto',before:'Quiero hacer peso '}).lines[0],'le soulevé de terre');
+  assert.equal(readingGloss({word:'banca',before:'El press de '}).lines[0],'le développé couché');
+});

@@ -2,6 +2,18 @@
 
 Audit of Flujo 1.15.0 at `51453eb`. The tables below preserve the Flujo baseline. Current comparison below. [Practice decisions](TOPIC-PRACTICE.md#generator-decisions) · [Roadmap](ROADMAP.md)
 
+## Pistas
+
+**Trial.** Search *conversation gym* for a session with a partner, *pec deck* or *bench press* for the smaller *Musculation* collection, or *Choisir ses exercices* for the five-word mission. The Gym brief grew from 20 cards and 56 practice prompts to 25 cards and 86 prompts. The app now has 571 meanings and 155 overlapping search lists. All have sentence targets, 42 have one prompt per target and 14 have dialogue. Run `node scripts/audit-generator.mjs` to check.
+
+**Delivered.** The five original bilingual cards cover *el press de banca*, *las aperturas en máquina*, *las sentadillas*, *el peso muerto* and *las flexiones*. All five have English cues, examples, word types, articles, translated vocabulary practice and two venue prompts. *Pec deck* is a lookup cue for the fly exercise on the machine. Fresh Gym foundations include all five. Earlier goal IDs and started foundations stay intact. Choose Libre to reach the new material immediately on an older profile.
+
+**Shared planner.** A role can supply one bilingual action list if every combination works. Otherwise give each exact headword its own actions in `js/social-data.js`. An optional third field adjusts the French object after a quantity, as in *des squats* → *dix squats*. The same choice appears in prompts, complete action gaps, corrections, the recap and the next encounter. For example, *¿Con qué ejercicio quieres empezar?* can lead to *hacer remo con la mancuerna* or *hacer press de banca*. In longer exchanges a treadmill invites a duration, while strength exercises invite a number of sets. Salsa now pairs *el ritmo* with *marcar* or *aprender a seguir*, and asks about music. The café asks what the partner feels like drinking. Keep judgments about register and meaning human. Verify a proposed role with `node scripts/preview-subject.mjs Gym --summary` and `node tests/social.test.mjs`.
+
+A follow-up may use `afterActions` to restrict which openers it follows. Asking for sets after agreeing to three sets repeats known information. Rotate actions independently of preference and recommendation turns. Test quantity variants as well as the first option.
+
+**Reused.** The Gym tile, venue, lift, translated rewards, speech and band already apply to this material. The new child list inherits the same art and exercise selection. Independent recall remains necessary for timed practice. Knee, shoulder and back are supporting details, separate from the exercise grade. No new asset or model is needed. The related-sense check matched 25 of 25 cards with zero editorial flags. Additional equipment and personal training advice are outside this trial.
+
 ## Palabras
 
 The [daily expansion](DAILY.md) brings the catalog to 566 senses and 154 overlapping search lists. Every target has a translated example, 42 lists have one prompt per target and 13 have reviewed dialogue roles.

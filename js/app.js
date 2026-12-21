@@ -1,12 +1,12 @@
 import { setupLookup } from './lookup.js';
-import { queueRepair } from './repairs.js';
+import { repairModel } from './repairs.js';
 import { setupGloss } from './gloss.js';
 import { setupQuickSettings } from './quick-settings.js';
 import { compareAnswer, renderCorrection } from './correction.js';
 import { setupPlayback } from './playback.js';
 import { mountTopics, refreshTopicRings, openPractice } from './topics.js';
 import { setupAdvance } from './advance.js';
-import { mistakes } from './mistakes.js';
+import { mistakes, recoverRepairs } from './mistakes.js';
 import { setupSearch } from './search.js';
 import { goals, route as venueOrder } from './route-plan.js';
 import { verbButton } from './verb-sheet.js';
@@ -42,6 +42,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   store.rollDay(st);
   configureAudio(st.settings);
   const persist = () => { if (store.save(st)) return true; $('save-msg').textContent = 'Attention : ce navigateur ne peut pas sauvegarder. Exporte ta progression.'; return false; };
+  if(recoverRepairs(st))persist();
   setupStars(st, persist);
   setupPlayback(st);
   setupAdvance(st);
@@ -56,7 +57,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     if (sceneView === 'errors') renderErrors(snapshot);
     const repair = document.getElementById('repair-review');
     repair.hidden = !st.repairs.length;
-    repair.textContent = 'Mots à reprendre · ' + st.repairs.length;
+    repair.textContent = 'Phrases à compléter · ' + st.repairs.length;
     repair.onclick = () => openRepairs(st,persist);
     const count = dueWords(st,studyCards(st).values()).length;
     for (const id of ['word-review','lex-review']) {
@@ -71,9 +72,6 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     recordWord(st,detail.item,detail.right ? (detail.assisted ? 'guided' : 'seen') : 'miss');
     persist();
     refreshReview();
-  });
-  document.addEventListener('word-repair', ({detail}) => {
-    if (queueRepair(st,detail.expected,detail.result)) { persist(); refreshReview(); }
   });
   document.addEventListener('reviewchange',()=>{
     refreshReview();
@@ -289,14 +287,15 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   }
 
   function startGame(review = false, trip = null, course = null, drill = null, infinitives) {
-    if (review && !store.weakItems(st).length) return;
+    const reviewing=review && store.weakItems(st,review);
+    if (review && !reviewing.length) return;
     unlock();
     quiet();
     startSessionMusic(0);
     finished = false;
     const session = drill ? practiceDeck(drill.tense, drill.irregular, drill.target, drill.ending, st) : course ? courseSession(course.i, course.j) : trip ? tripSession(chapters[trip.i], trip.j) : store.makeSession(st, { review, infinitives });
-    const len = course || trip || drill ? session.len : review ? Math.min(st.settings.spins, store.weakItems(st).length) : st.settings.spins;
-    game = { fromSearch:sceneView==='search', session, len, trip, course, drill, infinitives, mode: st.settings.mode, n: 0, combo: 0, best: 0, xp: 0, res: [] };
+    const len = course || trip || drill ? session.len : review ? Math.min(st.settings.spins, reviewing.length) : st.settings.spins;
+    game = { review, fromSearch:sceneView==='search', session, len, trip, course, drill, infinitives, mode: st.settings.mode, n: 0, combo: 0, best: 0, xp: 0, res: [] };
     document.body.dataset.stop = trip?.i ?? currentStop();
     $('mission').hidden = !trip && !course && !drill;
     if (drill) {
@@ -614,6 +613,15 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     $('btn-home').onclick = () => { location.hash = exit; };
     if (game.course) courseResult(good);
     else if (game.trip) tripResult(good);
+    else if (game.review) {
+      const more=store.weakItems(st).length;
+      $('btn-again').textContent=more?'Réviser · '+more:'Mes erreurs';
+      $('btn-again').onclick=()=>{if(more)startGame(true);else location.hash='#erreurs'};
+      if(more){
+        $('btn-home').textContent='Mes erreurs';
+        $('btn-home').onclick=()=>{location.hash='#erreurs'};
+      }
+    }
     else {
       $('btn-again').textContent = 'Rejouer';
       const {drill:plan,infinitives}=game;
@@ -658,51 +666,73 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   }
 
   // ---------- errors ----------
-  const TN = { pres: 'Presente', pret: 'Pretérito', irA: 'Ir a', fut: 'Futuro', cond: 'Condicional' };
-  function renderErrors({forms:w,words,repairs,total}=mistakes(st)) {
-    const renderGroup = (id, items, action, label, describe) => {
-      const group=$(id);
-      group.hidden = !items.length;
-      const btn=group.querySelector('button');
-      btn.textContent = label+' · '+items.length;
-      btn.onclick=action;
-      const list=group.querySelector('ul');
-      list.replaceChildren();
-      for (const item of items) {
-        const [es,detail]=describe(item);
-        const li=document.createElement('li');
-        const box=document.createElement('div');
-        const b=document.createElement('b');
-        b.lang='es';
-        b.textContent=es;
-        const sub=document.createElement('small');
-        sub.textContent=detail;
-        box.append(b,sub);
-        li.append(box);
-        list.append(li);
+  $('review-empty').querySelector('button').onclick=memory.openWords;
+  function renderErrors({forms,words,repairs,total}=mistakes(st)) {
+    const host=$('review-groups');
+    $('review-empty').hidden=!!total;
+    function group(id,label,subtitle,art,items,launch,describe) {
+      let section=$(id);
+      if(!section){
+        section=$('review-group').content.firstElementChild.cloneNode(true);
+        section.id=id;
+        host.append(section);
       }
-    };
-    renderGroup('weak-words',words,()=>openRecall(st,persist,words),'Mots et expressions',item=>[item.es,item.fr]);
-    renderGroup('weak-phrases',repairs,()=>openRepairs(st,persist),'En contexte',row=>[row.target,row.cue]);
-    $('btn-review2').textContent='Conjugaisons · '+w.length;
-    $('btn-review2').hidden = !w.length;
-    const ul = $('weak');
-    ul.innerHTML = '';
-    if (!total) { const li = document.createElement('li'); li.textContent = 'Aucune erreur à revoir.'; ul.append(li); return; }
+      const play=section.querySelector('.review-play');
+      const list=section.querySelector('ul');
+      if(id==='weak-forms'){
+        play.id='btn-review2';
+        list.id='weak';
+      }
+      section.hidden=play.hidden=!items.length;
+      if(!items.length){
+        section.querySelector('details').open=false;
+        list.replaceChildren();
+        return;
+      }
+      play.querySelector('img').src='assets/topics/'+art+'.webp';
+      play.querySelector('b').textContent=label;
+      play.querySelector('small').textContent=subtitle;
+      play.querySelector('.review-count').textContent=items.length;
+      play.setAttribute('aria-label','Réviser · '+label+' · '+items.length);
+      play.onclick=()=>launch(items);
+      const summary=section.querySelector('summary');
+      summary.setAttribute('aria-label','Voir les réponses · '+label);
+      summary.title='Voir les réponses';
+      const details=section.querySelector('details');
+      function draw(){
+        if(!details.open)return;
+        list.replaceChildren();
+        for(const item of items){
+          const [es,fr]=describe(item);
+          const li=document.createElement('li');
+          const retry=document.createElement('button');
+          retry.type='button';
+          const box=document.createElement('span');
+          const word=document.createElement('b');
+          word.lang='es';
+          word.textContent=es;
+          const meaning=document.createElement('small');
+          meaning.textContent=fr;
+          box.append(word,meaning);
+          retry.append(box,play.querySelector('svg').cloneNode(true));
+          retry.onclick=()=>launch([item]);
+          li.append(retry);
+          list.append(li);
+        }
+      }
+      details.ontoggle=draw;
+      draw();
+    }
+    group('weak-words','Mots et expressions','Traduire en espagnol','writing',words,
+      items=>openRecall(st,persist,items),item=>[item.es,item.fr]);
+    group('weak-phrases','Phrases à compléter','Retrouver le mot manquant','link',repairs,
+      items=>openRepairs(st,persist,items),row=>[repairModel(row),row.fr || 'À mémoriser']);
     const {all}=roster(st);
-    w.slice(0, 60).forEach((it) => {
-      const v = all.get(it.inf);
-      if (!v) return;
-      const form = conjugate(v, it.tense)[it.f];
-      const li = document.createElement('li');
-      const d = document.createElement('div');
-      const b = document.createElement('b'); b.textContent = form;
-      const s = document.createElement('small'); s.textContent = `${it.inf} · ${TN[it.tense]} · ${PERSONS[it.f]}`;
-      d.append(b, s);
-      const n = document.createElement('span'); n.className = 'n'; n.textContent = `${it.l}×`;
-      li.append(d, n);
-      ul.append(li);
-    });
+    group('weak-forms','Conjugaisons','Conjuguer au temps indiqué','verbs',forms,
+      items=>startGame(items.length===1?items[0].key:true),it=>{
+        const v=all.get(it.inf);
+        return [conjugate(v,it.tense)[it.f],it.inf+' · '+TENSES[it.tense].fr+' · '+PERSONS[it.f]];
+      });
   }
 
   // ---------- settings ----------
@@ -768,6 +798,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       const d = store.importData(await f.text());
       Object.assign(st, store.load(), d, { settings: { ...st.settings, ...(d.settings || {}) } });
       st.saved = normalizeSaved(st.saved);
+      recoverRepairs(st);
       st.settings.autoMic = false;
       configureAudio(st.settings);
       renderSettings();
@@ -781,10 +812,9 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   // ---------- events ----------
   $('btn-play').onclick = () => startGame(false);
   $('btn-review').onclick = () => { location.hash='#erreurs'; };
-  $('btn-review2').onclick = () => startGame(true);
   $('btn-quit').onclick = () => {
     if (game?.fromSearch) history.back();
-    else location.hash = game?.course ? '#carte' : '#accueil';
+    else location.hash = game?.course ? '#carte' : game?.review ? '#erreurs' : '#accueil';
     game=null;
     window.speechSynthesis?.cancel?.();
   };

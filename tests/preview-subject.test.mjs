@@ -10,7 +10,7 @@ import { suggestions } from '../js/search-index.js';
 import { load } from '../js/store.js';
 
 test('Review drafts start from verified core meanings or strong suggestions, never unverified guesses',()=>{
-  for(const [query,key,n] of [['Gym','equipment',4],['Café','drink',3],['Oiseaux','wildlife',4]]){
+  for(const [query,key,n] of [['Gym','equipment',9],['Café','drink',3],['Oiseaux','wildlife',4]]){
     const draft=preview(query);
     assert.equal(draft.reviewRequired,true);
     assert.equal(draft.recipes[0].role,key);

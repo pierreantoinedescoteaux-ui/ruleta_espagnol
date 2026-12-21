@@ -1,6 +1,6 @@
 # Ruleta • Learning paths
 
-Palabras 1.26.0 is the current test build. Relieve 1.12.0 is the baseline. The general course on the Colombia map is planned.
+Pistas 1.27.0 is the current test build. Relieve 1.12.0 is the baseline. The general course on the Colombia map is planned.
 
 ## Grid
 
@@ -29,7 +29,7 @@ The map still teaches conjugation. The future Général path takes learners acro
 
 At a glance. The two middle columns describe the product and current work. The right-hand columns are proposals. Use a single cue per moment and a still pose for reduced motion.
 
-| Path | Relieve 1.12 | Palabras 1.26 preview | Proposed visuals and motion | Proposed sound and milestone |
+| Path | Relieve 1.12 | Pistas 1.27 preview | Proposed visuals and motion | Proposed sound and milestone |
 |---|---|---|---|---|
 | Général | No mixed course. The Colombia map serves grammar. | Map still serves grammar. | Choose a city, then follow a path between buildings across several unit sections. | A regional motif on arrival. A salsa or bachata pair dance and a full band after the unit. |
 | Verbes | Six cities, 24 grammar stops, spinning reels and swipeable verb tables. | Filter by ending, regularity and tense. Open a translated table or drill a family. | One simple family and tense path. Consider a Medellín workshop with changing tools and a cable car. | One beat per reel. A short flourish on passing a tense challenge. |
@@ -50,7 +50,7 @@ One main action resumes Général once it is playable. Three compact entries ope
 | Vocabulaire | Pratique libre → Tout voir, Lexique and search | Choose a topic, saved card or personal set. | Recall by meaning, with no required topic order. |
 | Situations | Lieux, Plaza and four venues | Choose a place or continue its goal. Keep the book secondary. | Each place remembers its goal. Offer free play beyond the core. |
 | Histoires | Plaza → Histoires | Put Histoires in Situations. Reserve Dialogue for conversation. | Keep travel links, five badges, XP and unlocks. |
-| Révision | Mes mots, cross-topic Mémoire, due words, cloze repairs and verb errors | Resume a short review and return afterward. | Due dates and retries. A choice alone cannot advance a gate. |
+| Révision | Mes mots, cross-topic Mémoire, due words, translated blanks and exact verb retries | Tap a group to start or open the book to retry one item. | Due dates and retries. A choice alone cannot advance a gate. |
 
 A topic groups meanings. A situation combines several topics, people and actions. A unit teaches an ability. Share cards and learning evidence while keeping bookmarks separate. Anyone can go straight to Gym.
 
@@ -75,7 +75,7 @@ Pilot gate proposal. Require one unassisted production and one appropriate follo
 
 What happens in each exercise. Open a row in Grid for the same comparison. The final two columns are design ideas.
 
-| Exercise | Relieve 1.12 | Palabras 1.26 preview | Proposed motion and sound | Proposed help and pop-up |
+| Exercise | Relieve 1.12 | Pistas 1.27 preview | Proposed motion and sound | Proposed help and pop-up |
 |---|---|---|---|---|
 | First encounter | Book and examples on demand | In-place cue with meaning, available example and optional audio | Reveal one card and play Spanish | Skip if familiar |
 | Mots · choose | Choice feedback | Cue on first exposure. Pause the 3 s countdown. | One tile settles on a beat | Brief correction |
@@ -83,7 +83,7 @@ What happens in each exercise. Open a row in Grid for the same comparison. The f
 | De mémoire | Speak or type, graded reply | Voice or keyboard. Independent recall unlocks Sprint. A single gap gets a focused retry. | Flip the card after a try | Offer the model and retry |
 | Complete a sentence | Goal prompts and drills | Speak the word or the whole line. The model plays back. | Fill the gap, then play the line | Keep translation visible |
 | Phrases · vary forms | Place and verb prompts | Free rounds vary reviewed slots | Still venue, duck music during speech | Conjugation icon on the target |
-| Pratique libre | No cross-topic generator | Three levels and Libre. Mix groups 2, 4 or 6 meanings. All 154 built-in search lists offer sentence practice. Thirteen have a dialogue role. Sprint needs four eligible words. | Solo, duet and turn with musical cues at 5, 10 and 15 successes. Four human cheers with French captions. | Return to the same task after any lookup |
+| Pratique libre | No cross-topic generator | Three levels and Libre. Mix groups 2, 4 or 6 meanings. All 155 built-in search lists offer sentence practice. Fourteen have a dialogue role. Sprint needs four eligible words. | Solo, duet and turn with musical cues at 5, 10 and 15 successes. Four human cheers with French captions. | Return to the same task after any lookup |
 | Dialogue · take turns | Branching replies and lookup | Shared roles can compare two choices, keep the final agreement and use it in a recap. Nine original scenarios also remain available. Carry decisions, leave with 👋 or a spoken farewell. | Character reacts to a turn. Quiet during speech. | Suggest an appropriate follow-up |
 | Roulette | Reels and model line | Tous includes supported saved verbs. Mon carnet isolates them. | Match each stop to percussion | Carry the selected tense into drills |
 | Targeted conjugation | Table and corrections | Tense-specific family label. Drill three forms and return. | Accent the changed ending | Show the exception or pattern once |
@@ -114,7 +114,7 @@ Store evidence by stable sense and direction. Reuse the existing review schedule
 
 Relieve has five scored choices and interrupts the music during feedback. Ritmo separates scoring, music and the timer. Use these checks in playtests.
 
-| Rule | Palabras preview | Test case |
+| Rule | Pistas preview | Test case |
 |---|---|---|
 | Length | 30 scored prompts, 5 short or continuous with 15-answer milestones. At 6 seconds continue untimed without penalty. | A learner can finish all 30 without rushing corrections. |
 | Music | Start with a quiet pulse. Add conga at 5, bass at 11, maracas at 18 and bongó at 26 correct first attempts. | Each unlock costs 5, 6, 7 then 8 more successes. At 10 plus a miss, the next success still unlocks bass. |
@@ -149,8 +149,8 @@ Relieve baseline and subsequent additions. The dictionary is for lookups. Card c
 | Carte | Six cities × three rounds and a challenge. Cartagena, Medellín, Salento, Cali, Bogotá and Leticia. | Regular and irregular present, near future, regular and irregular past, simple future. A 4/5 result can include self-ratings. |
 | Verbes | 67 infinitives, five tenses including conditional, guided and free Roulette, targeted drills, A–Z quiz. | Conditional is outside the map. A tense skill does not measure general proficiency. |
 | Mon itinéraire | Five XP or badge chapters, ten travel lessons, 40 fill-in cues and five challenges. | Cocora, Salento, Cali, Medellín and Cartagena. Verb practice in stories. Not a mixed course. |
-| Situations | Café 4 goals, Gym 4, Salsa 2, Transports 3. 59 cards across 13 goals. | Goal selection is a bookmark. Four focal verbs for place phrases. |
-| Lexique · Palabras | 566 meanings, 33 groups and 154 search lists. Shared modes and 13 lists with conversations. | The 170 everyday checks cover a sample. They do not establish a CEFR level. |
+| Situations | Café 4 goals, Gym 5, Salsa 2, Transports 3. 64 cards across 14 goals. | Goal selection is a bookmark. Four focal verbs for place phrases. |
+| Lexique · Pistas | 571 meanings, 33 groups and 155 search lists. Shared modes and 14 lists with conversations. | The 170 everyday checks cover a sample. They do not establish a CEFR level. |
 | Lexique · Relieve | 281 distinct practice cards in 22 topics, including expressions, rules and verb meanings. 222 cards outside the four places. | 82 overlapping filters. Some sets are too small for choice rounds. 40 cards have English glosses. |
 | Lexique · Ritmo | 391 distinct cards in 25 topics. 135 overlapping filters. | 110 additional sense keys. Avoid counting the same verb multiple times. |
 | Practice · Brújula | 417 shared cards. 22 time cards include 6 durations that support 24 prompts and a route exchange. | Search birds or conversation durée. Compare la caminadora with caminar using the toucan. |

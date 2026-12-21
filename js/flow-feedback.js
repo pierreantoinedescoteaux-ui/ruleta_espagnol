@@ -92,7 +92,9 @@ export function applyTurn(st,task,result,{assisted=false,self=false}={}) {
       grade(st,itemKey(row.inf,row.tense,row.person),right?3:0);
     }
   }
-  if(!right && !wrongForm && text && (type==='full' || type==='recall')) queueRepair(st,expected,comparison);
+  // Word recall already schedules its original bilingual card. Only a
+  // sentence can yield a second, focused prompt. Keep its original meaning.
+  if(!right && !wrongForm && text && type==='full')queueRepair(st,expected,comparison,row.fr);
   if(type==='full'){
     task.targetOutcome=scope==='other' ? success : scope==='unknown' ? 'self' : outcome;
     if (supportError) recordWord(st,support.card,supportError==='agreement'?'seen':'miss');

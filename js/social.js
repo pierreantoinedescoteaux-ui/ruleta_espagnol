@@ -15,10 +15,31 @@ const sample=(list,random)=>list[Math.floor(random()*list.length)];
 // Require an exact bilingual sense, sufficient options and reviewed frames.
 const tuple=(row,n=2)=>Array.isArray(row) && row.length===n && row.every(v=>typeof v==='string' && v.trim());
 const list=(rows,n=2)=>Array.isArray(rows) && rows.length>0 && rows.every(row=>tuple(row,n));
+// Safe verbs can be shared by all terms. Where combinations matter, each
+// bilingual sense must carry its own reviewed actions. The optional French
+// object handles transformations like « des squats » → « dix squats ».
+const actionsFor=(role,es)=>Array.isArray(role.actions) ? role.actions : role.actions?.[es];
+function planFor(role,item,index){
+  const actions=actionsFor(role,item.es);
+  const [verb,frVerb,object]=actions[index%actions.length];
+  const [es,fr]=role.surface?.[item.es] || [item.es,item.fr];
+  return line(verb+' '+es,frVerb+(frVerb.endsWith('’')?'':' ')+(object || fr));
+}
 export function validRole(r){
   const side=diversions[r?.side];
-  if(!r || !list(r.terms) || !list(r.actions) || !list(r.reason,4) || r.reason.length<2 ||
+  if(!r || !list(r.terms) || !list(r.reason,4) || r.reason.length<2 ||
      !tuple(r.question,4) || ![r.formal,r.outing,r.place,r.alternative,r.blocked,r.conflict].every(row=>tuple(row)))return false;
+  for(const [es] of r.terms){
+    const actions=actionsFor(r,es);
+    if(!Array.isArray(actions) || !actions.length || !actions.every(pair=>tuple(pair) || tuple(pair,3)))return false;
+  }
+  if(r.followUps && (!Array.isArray(r.followUps) || r.followUps.some(f=>
+    !tuple([f?.aim,f?.instruction]) || !tuple(f.question) || !list(f.options,4) || f.options.length<2 ||
+    !Array.isArray(f.terms) || !f.terms.length || !f.terms.every(es=>r.terms.some(term=>term[0]===es)) ||
+    (f.afterActions && (!Array.isArray(f.afterActions) || !f.afterActions.length ||
+      !f.afterActions.every(action=>f.terms.some(es=>actionsFor(r,es).some(([verb])=>action===verb)))))
+  )))return false;
+  if((r.opening || r.advice) && (!tuple(r.opening,4) || !tuple(r.advice,4)))return false;
   if(!side || !tuple(side.formal) || !tuple(side.prompt) || !tuple(side.frame) ||
      !side.frame.every(x=>x.split('@').length===2) || !list(side.choices,4) || side.choices.length<2)return false;
   if(r.surface && !Object.values(r.surface).every(v=>tuple(v)))return false;
@@ -48,7 +69,7 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
   const scoped=available.map(r=>({...r,pool:r.pool.filter(c=>!scope || scope.includes(c))})).filter(r=>r.pool.length>=2);
   if(!scoped.length)throw new RangeError('Pas assez de choix dans ce niveau');
   const role=scoped.find(r=>r.pool.some(c=>c.es===focus)) || scoped[sequence%scoped.length];
-  const {pool,actions,outing,place,reason,side}=role;
+  const {pool,outing,place,reason,side}=role;
   const last=memory[role.key];
   const prior=pool.find(c=>c.es===last?.es);
   const first=pool.find(c=>c.es===focus) || pick(without(pool,prior));
@@ -60,7 +81,9 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
   const conflict=random() < (novice ? .09 : advanced ? .68 : .34);
   const switchPlace=conflict && random()<.5;
   const recommendation=sequence%2===1;
-  const action=actions[Math.floor(sequence/Math.max(1,scoped.length))%actions.length];
+  // Rotate action variants across question types as well as across sessions.
+  const cycle=Math.floor(sequence/scoped.length);
+  const actionIndex=cycle+Math.floor(cycle/4);
   function surface(item){
     return role.surface?.[item.es] ? line(...role.surface[item.es]) : item;
   }
@@ -69,16 +92,11 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
     const terms=role.introduce[item.es];
     return line(...(polite?terms.slice(2):terms.slice(0,2)));
   }
-  const plan=item=>{
-    const {es,fr}=surface(item);
-    return line(action[0]+' '+es,action[1]+' '+fr);
-  };
+  const plan=item=>planFor(role,item,actionIndex);
   const de=text=>(/^[aeioué]/i.test(text)?'d’':'de ')+text;
-  const intro=prior && !introducing ? line('La última vez elegiste '+surface(prior).es+'.','La dernière fois, tu as choisi '+surface(prior).fr+'.') : null;
-  if(intro && polite){
-    intro.es='La última vez eligió '+surface(prior).es+'.';
-    intro.fr='La dernière fois, vous avez choisi '+surface(prior).fr+'.';
-  }
+  const previous=prior && !introducing ? planFor(role,prior,last.actionIndex ?? 0) : null;
+  const intro=previous ? line('La última vez hablamos de '+previous.es+'.',
+    'La dernière fois, on a parlé '+de(previous.fr)+'.') : null;
   let agreed;
   function ask(aim,prompt,instruction,options,form){
     return {aim,prompt,instruction,options,grammar:form};
@@ -106,7 +124,8 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
       :brief ? line('¿Qué hacemos '+place[0]+'?', 'On fait quoi '+place[1]+' ?')
       :line('¿Qué te gustaría hacer '+place[0]+'?', 'Qu’est-ce que tu aimerais faire '+place[1]+' ?');
     const start=sequence%4===1;
-    const lead=recommendation
+    const question=recommendation?role.advice:role.opening;
+    const lead=question ? line(...question.slice(polite?2:0,polite?4:2)) : recommendation
       ? polite ? line('¿Qué me recomienda hacer '+place[0]+'?', 'Que me conseillez-vous de faire '+place[1]+' ?')
         : line('¿Qué me recomiendas hacer '+place[0]+'?', 'Que me conseilles-tu de faire '+place[1]+' ?')
       : opening;
@@ -121,7 +140,7 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
       return {...option,word:c.es};
     });
     const choice=yield ask('Faire un choix',start?undefined:brief?openingLine:combine(greeting,openingLine),
-      (start?'Propose une activité':recommendation?'Fais une recommandation':'Dis ce que tu préfères')+' · '+pair.map(c=>surface(c).fr).join(' ou ')+'.',
+      (start?'Propose une activité':recommendation?'Fais une recommandation':'Dis ce que tu préfères')+' · '+pair.map(c=>plan(c).fr).join(' ou ')+'.',
       preference,start?grammar('ir',3):recommendation?undefined:grammar('querer'));
     const chosen=plan(pair[choice]);
     let reaction=line('¡Listo! Vamos a '+chosen.es+'.','D’accord ! On va '+chosen.fr+'.');
@@ -137,7 +156,17 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
     let {reaction}=opening;
     let selected=pair[choice];
     let chosen=plan(selected);
-    if(!novice){
+    const follow=role.followUps?.find(f=>{
+      if(!f.terms.includes(selected.es))return false;
+      if(!f.afterActions)return true;
+      const actions=actionsFor(role,selected.es);
+      return f.afterActions.includes(actions[actionIndex%actions.length][0]);
+    });
+    if(!novice && follow && sequence%2===0){
+      const response=yield ask(follow.aim,combine(reaction,line(...follow.question)),follow.instruction,
+        follow.options.map(([es,fr])=>line(es,fr)));
+      reaction=line(...follow.options[response].slice(2));
+    }else if(!novice){
       const why=yield ask(introducing?'Parler de ses proches':'Expliquer sa motivation',combine(reaction,
         introducing?line('¿Qué les gusta hacer juntos?', 'Qu’aimez-vous faire ensemble ?'):polite?line('¿Por qué le interesa?', 'Pourquoi cela vous intéresse-t-il ?')
         :brief?line('¿Por qué?', 'Pourquoi ?'):line('Cuéntame, ¿por qué te interesa?', 'Dis-moi, pourquoi ça t’intéresse ?')),
@@ -222,7 +251,7 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
           line('Sí, vamos ya.', 'Oui, on y va.', 'Sí, ya estoy aquí.', 'Vamos.'),
           line('Necesito cinco minutos.', 'Il me faut cinq minutes.', 'En cinco minutos.'),
         ]);
-      agreed={...last,es:selected.es,people:who.es,place:spot[0]};
+      agreed={...last,es:selected.es,actionIndex,people:who.es,place:spot[0]};
       const timing=leave?line('En cinco minutos','Dans cinq minutes'):line('Ahora','Maintenant');
       return line(timing.es+' vamos '+who.es+' a '+chosen.es+' '+spot[0]+'.',
         timing.fr+', on va '+chosen.fr+' '+who.fr+' '+spot[1]+'.');
@@ -278,6 +307,10 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
       const wrong=pair[1-choice];
       const correct=pick([0,1]);
       const options=[selected,wrong].map(c=>{
+        if(!Array.isArray(role.actions)){
+          const v=plan(c);
+          return {...line('No, dije que quería '+v.es+'.','Non, j’ai dit que je voulais '+v.fr+'.','Dije que quería '+v.es+'.'),word:c.es};
+        }
         const {es,fr}=surface(c);
         return {...line('No, dije '+es+'.', 'Non, j’ai dit « '+fr+' ».','Dije '+es+'.'),word:c.es};
       });
@@ -291,7 +324,7 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
         'Confirme ou demande un rappel.',[line('Sí, ya está todo listo.', 'Oui, tout est prêt.', 'Todo listo.'),
           line('¿Me recuerda la hora?', 'Vous me rappelez l’heure ?')].map((o,i)=>i && !polite ? line('¿Me recuerdas la hora?', 'Tu me rappelles l’heure ?') : o));
     }
-    agreed={es:selected.es,day:day.es,hour:hour.es,people:people.es,place:venue[0]};
+    agreed={es:selected.es,actionIndex,day:day.es,hour:hour.es,people:people.es,place:venue[0]};
     if(introducing){
       const person=partner(selected);
       return line('¡Listo! Nos vemos '+day.es+' '+hour.es+' '+venue[0]+(people.es?' '+people.es:'')+'. ¡Qué ganas de conocer a '+person.es+'!',
@@ -327,22 +360,27 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
 // grammatical contract as the conversation. Do not invent a slot for
 // unrelated cards in the topic. Keep more specific authored prompts.
 export function socialLines(recipes){
-  return recipes.flatMap(role=>role.actions.flatMap(([verb,frVerb],index)=>{
+  return recipes.flatMap(role=>role.pool.flatMap(card=>actionsFor(role,card.es).flatMap(([verb,frVerb],index)=>{
+    // When an action depends on the object, keep the whole action together
+    // in the gap. A treadmill can never become a distractor after « levantar ».
+    const paired=!Array.isArray(role.actions);
+    const object=c=>paired ? planFor(role,c,index) : role.surface?.[c.es] ? line(...role.surface[c.es]) : c;
+    const {es:answer,fr}=object(card);
+    const options=[answer,...without(role.pool,card).slice(0,3).map(c=>object(c).es)];
     const frames=index%2 ? [
-      ['¿Podemos '+verb+' ', 'On peut '+frVerb+' ', '?', ' ?', 'Sí, vamos juntos.', 'Oui, allons-y ensemble.'],
-      ['Quiero '+verb+' ', 'Je veux '+frVerb+' ', '.', '.', '¡Yo también!', 'Moi aussi !'],
+      ['¿Podemos ', 'On peut ', '?', ' ?', 'Sí, hagámoslo.', 'Oui, allons-y.'],
+      ['Quiero ', 'Je veux ', '.', '.', '¡Yo también!', 'Moi aussi !'],
     ] : [
-      ['¿Quieres '+verb+' ', 'Tu veux '+frVerb+' ', '?', ' ?', 'Ahora no. ¿Más tarde?', 'Pas maintenant. Plus tard ?'],
-      ['Me gustaría '+verb+' ', 'J’aimerais '+frVerb+' ', '.', '.', '¡Qué buena idea!', 'Quelle bonne idée !'],
+      ['¿Quieres ', 'Tu veux ', '?', ' ?', 'Ahora no. ¿Más tarde?', 'Pas maintenant. Plus tard ?'],
+      ['Me gustaría ', 'J’aimerais ', '.', '.', '¡Qué buena idea!', 'Quelle bonne idée !'],
     ];
-    return role.pool.flatMap(card=>{
-      const [answer,fr]=role.surface?.[card.es] || [card.es,card.fr];
-      const options=[answer,...without(role.pool,card).slice(0,3).map(c=>role.surface?.[c.es]?.[0] || c.es)];
-      return frames.map(([before,prefix,after,suffix,reply,replyFr])=>({
+    return frames.map(([start,prefix,after,suffix,reply,replyFr])=>{
+      const before=start+(paired?'':verb+' ');
+      return {
         aim:before.startsWith('¿')?'Faire une proposition':'Exprimer une envie',headword:card.es,
-        es:before+answer+after,fr:prefix+fr+suffix,frame:before+'@'+after,
+        es:before+answer+after,fr:prefix+(paired?'':frVerb+' ')+fr+suffix,frame:before+'@'+after,
         before,after,answer,options,reply,replyFr,
-      }));
+      };
     });
-  }));
+  })));
 }

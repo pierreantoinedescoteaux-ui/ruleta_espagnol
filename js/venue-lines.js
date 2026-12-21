@@ -20,10 +20,15 @@ function expand(items) {
 }
 
 function gym(lines) {
+  const movements = ['el press de banca','las aperturas en máquina','las sentadillas','el peso muerto','las flexiones'];
   const gear = ['la máquina','las pesas','la caminadora','la mancuerna'];
   const units = ['la serie','la repetición','el descanso','el calentamiento'];
   const questions = ['¿Entrenas aquí?', '¿Qué entrenas hoy?', '¿Salimos a correr?', '¿A qué hora nos vemos?'];
   return [
+    ...lines('Choisir ses exercices', movements, movements, [
+      ['¿Empezamos con @?', 'On commence par @ ?', 'Sí, y después hacemos una pausa.', 'Oui, et ensuite on fait une pause.'],
+      ['¿Me ayudas con @?', 'Tu peux m’aider pour @ ?', '¡Claro! Hagamos la primera serie juntos.', 'Bien sûr ! Faisons la première série ensemble.'],
+    ]),
     ...lines('Partager le matériel', gear, gear, [
       ['¿Puedo usar @?', 'Je peux utiliser @ ?', '¡Claro, dale!', 'Bien sûr, vas-y !', '¿Puedo utilizar @?'],
       ['¿Ya terminaste de usar @?', 'Tu as déjà fini d’utiliser @ ?', 'Dame un minuto y termino.', 'Donne-moi une minute et je termine.', '¿Ya acabaste de usar @?'],

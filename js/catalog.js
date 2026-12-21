@@ -11,6 +11,8 @@ import { natureGroups } from './nature.js';
 import { keyFor } from './stars.js';
 
 const gymEnglish = {
+  'el press de banca':'bench press', 'las aperturas en máquina':'pec deck fly',
+  'las sentadillas':'squats', 'el peso muerto':'deadlift', 'las flexiones':'push-ups',
   'el gimnasio':'gym', entrenar:'to train', 'la máquina':'machine', 'la serie':'set',
   'las pesas':'weights', 'la caminadora':'treadmill', 'la mancuerna':'dumbbell',
   'la repetición':'repetition', 'el descanso':'rest', 'la toalla':'towel',
@@ -22,7 +24,10 @@ const gymEnglish = {
 };
 const gym = {
   title: 'À la salle de sport',
-  intro: 'Fais connaissance à la salle, parle de ta routine et propose une sortie pour courir ensemble.',
+  intro: 'Choisis tes exercices, parle de ta routine et propose une séance à deux.',
+  starters:['el gimnasio','entrenar','¿Qué entrenas hoy?','la serie','la repetición','la máquina','las pesas',
+    'la caminadora','la mancuerna','el press de banca','las aperturas en máquina','las sentadillas',
+    'el peso muerto','las flexiones','el descanso','¿Entrenas aquí?','entreno piernas','tres veces por semana','¿y tú?','¿Te animas?'],
   items: [
     ['el gimnasio','la salle de sport','¿Dónde está el gimnasio?','Où est la salle de sport ?',
       'Pour localiser un lieu, demande « ¿Dónde está…? ».'],
@@ -64,6 +69,16 @@ const gym = {
       'Propose « a la una » pour une heure, puis « a las dos » pour deux heures.'],
     ['en la entrada del parque', 'à l’entrée du parc', 'Te espero en la entrada del parque.', 'Je t’attends à l’entrée du parc.',
       '« Del » réunit « de » et « el ». Avec « la », garde les deux mots, comme dans « de la casa ».'],
+    ['el press de banca','le développé couché','¿Me ayudas con el press de banca?','Tu peux m’aider pour le développé couché ?',
+      'Pour demander à quelqu’un de t’assurer, dis « ¿Me ayudas con la barra? » (Tu peux m’aider avec la barre ?).'],
+    ['las aperturas en máquina','les écartés à la machine','Hoy empiezo con las aperturas en máquina.','Aujourd’hui, je commence par les écartés à la machine.',
+      'Sur la machine pec deck, tu rapproches les bras. « Aperturas » désigne les écartés.'],
+    ['las sentadillas','les squats','¿Hacemos las sentadillas con peso?','On fait les squats avec une charge ?',
+      'Pour parler du mouvement en général, dis « hacer sentadillas », sans article.'],
+    ['el peso muerto','le soulevé de terre','El peso muerto me cuesta un poco.','J’ai un peu de mal avec le soulevé de terre.',
+      '« Peso muerto » désigne le mouvement, alors que « las pesas » désigne les poids.'],
+    ['las flexiones','les pompes','Dejo las flexiones para el final.','Je garde les pompes pour la fin.',
+      'En Colombie, tu peux aussi entendre « las flexiones de pecho ».'],
   ].map(([es, fr, example, translation, tip]) => ({ es, fr, en:gymEnglish[es], example, translation, tip })),
 };
 
@@ -155,6 +170,9 @@ export const places = [
       ['Courir ensemble', ['¿Salimos a correr?', '¿Te animas?', 'a paso suave', '¿A qué hora nos vemos?', 'en la entrada del parque'],
         ['On se retrouve à l’entrée du parc.', 'Nos vemos ___.', 'en la entrada del parque'],
         'running|jogging|courir|course à pied|footing|correr|run'],
+      ['Choisir ses exercices', ['el press de banca','las aperturas en máquina','las sentadillas','el peso muerto','las flexiones'],
+        ['On commence par le développé couché ?', '¿Empezamos con ___?', 'el press de banca'],
+        'séance de musculation|exercices en salle|strength workout|rutina de fuerza'],
     ]),
   },
 ];

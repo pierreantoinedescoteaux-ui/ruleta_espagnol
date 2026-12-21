@@ -120,10 +120,10 @@ function activeKey(all,key) {
   return parts.length===3 && all.has(parts[0]) && Object.hasOwn(TENSES,parts[1]) && /^[0-4]$/.test(parts[2]);
 }
 
-export function weakItems(st) {
+export function weakItems(st, selection=true) {
   const {all}=roster(st);
   return Object.entries(st.items)
-    .filter(([key, it]) => activeKey(all,key) && it.l > 0 && (it.g <= 1 || it.i < 4))
+    .filter(([key, it]) => (selection===true || key===selection) && activeKey(all,key) && it.l > 0 && (it.g <= 1 || it.i < 4))
     .sort((a, b) => (b[1].l - a[1].l) || (a[1].g - b[1].g))
     .map(([k, it]) => { const [inf, tense, f] = k.split('|'); return { key: k, inf, tense, f: +f, ...it }; });
 }
@@ -156,7 +156,7 @@ export function makeSession(st, { review = false, infinitives } = {}) {
   const fresh=verbs.filter(v=>mine.has(v.inf) && !seen.has(v.inf)).at(-1);
   const okVerb = (inf) => verbs.some((v) => v.inf === inf);
   // Snapshot the errors so grading a form never turns review into free play.
-  const reviewKeys = review ? weakItems(st).map((w) => w.key) : [];
+  const reviewKeys = review ? weakItems(st,review).map(w=>w.key) : [];
   // In Mémoire, serve due forms of familiar verbs before random spins.
   const dueForms=infinitives ? Object.entries(st.items)
     .filter(([key,it])=>activeKey(all,key) && okVerb(key.split('|')[0]) &&

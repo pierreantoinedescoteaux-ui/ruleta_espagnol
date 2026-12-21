@@ -21,3 +21,47 @@
 .recall .recap{padding:8px 0;border-top:1px solid #e1d7c0;font-weight:700}
 .recall .quiz-panel .save-word[aria-pressed=true]{background:#ffe286}
 .recall .article-note {margin:-9px 0 14px;color:var(--plum);font-weight:700;font-size:15px}
+
+/* Keep recall and answer browsing separate across all three queues. */
+.recall .repair-meaning{margin:12px 0 4px;color:var(--teal);font:800 18px/1.25 Nunito,sans-serif}
+.recall .repair-meaning + h2{margin:6px 0 18px}
+#review-empty{text-align:center;margin:10vh auto;max-width:320px}
+#review-empty h3{margin:6px 0 22px}
+#review-groups{display:grid;gap:14px;margin-top:20px}
+.review-group{
+  --accent:#ffcd47;
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 3px var(--line);overflow:hidden;position:relative;
+}
+#weak-phrases{--accent:#90e5d2}
+#weak-forms{--accent:#ff9fb2}
+.review-play{
+  background:none;border:0;display:flex;align-items:center;gap:10px;
+  text-align:left;padding:14px 3px 14px 12px;width:calc(100% - 55px);
+}
+.review-play>img{width:clamp(42px,14vw,68px);height:auto;flex:none;background:var(--accent);border-radius:18px}
+.review-play>span:first-of-type{flex:1}
+.review-play b{font:800 20px/1.04 'Baloo 2',sans-serif;display:block}
+.review-play small{font:700 13px/1.24 Nunito,sans-serif;display:block;margin-top:4px;color:var(--mute)}
+.review-count{font:800 18px/1 'Baloo 2',sans-serif;min-width:28px;padding:6px 7px 4px;text-align:center;border-radius:10px;background:var(--accent);color:var(--plum)}
+.review-play svg,.weak button svg{flex:none}
+#v-errors .review-group details{margin:0}
+#v-errors .review-group summary{
+  display:grid;place-items:center;position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  border-radius:14px;padding:0;width:44px;height:44px;color:var(--ink);list-style:none;
+}
+#v-errors .review-group summary::-webkit-details-marker{display:none}
+#v-errors .review-group details[open] summary{background:var(--accent);color:var(--plum);transform:none;top:15px}
+#v-errors .weak{margin:0 14px}
+#v-errors .weak li{border:0;border-top:1px solid var(--line);border-radius:0;padding:0;margin:0}
+#v-errors .weak button{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:10px 6px;background:transparent;border:0;width:100%;line-height:1.3}
+#v-errors .weak small{font-size:15px;margin-top:3px}
+#v-errors .weak svg{color:var(--teal-ink)}
+#v-errors .review-group :focus-visible{outline-offset:-3px}
+@media(max-width:370px){
+  .review-play{gap:6px;padding-left:7px;width:calc(100% - 49px)}
+  .review-play b{font-size:17px}
+  .review-play small{font-size:12px}
+  .review-play img{border-radius:13px}
+  .review-play svg{width:12px}
+}

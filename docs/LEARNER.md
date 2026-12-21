@@ -11,6 +11,9 @@ These are current instructions from the learner. A newer explicit correction win
 
 ## Practising
 
+- Each retry needs enough meaning to know what to say. Keep the original bilingual vocabulary cue. A sentence blank needs a French prompt or a model before recall. Start practice from the group and keep answers behind the book.
+- Prefer activities people actually discuss. A gym conversation can be about bench press, spotting or sets. Match the movement, equipment and follow-up question across topics. Avoid asking for details already given.
+
 - Open the entire personal vocabulary list from home in one tap. Keep the list distinct from recent errors and the favorites subset. Give each meaning a color and a brief status. New additions belong here before testing.
 - New exercises should work across compatible groups, situations and cross-topic review by default. Register the shared eligibility rule and test it with a mixed history, a narrow set and a broad set. Timed musical Sprint requires independent recall. Roulette requires supported verbs. Keep a warm-up when there is enough vocabulary but insufficient recall.
 

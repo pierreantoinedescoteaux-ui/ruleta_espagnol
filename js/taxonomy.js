@@ -100,6 +100,7 @@ family('Sport et santé', {
   'Repos': 'descansar|dormir|el descanso',
   'Activités': 'jugar|nadar|entrenar|a paso suave',
   'Entraînement': 'el gimnasio|la serie|la repetición|¿Entrenas aquí?|¿Qué entrenas hoy?|entreno piernas',
+  'Musculation': 'el press de banca|las aperturas en máquina|las sentadillas|el peso muerto|las flexiones',
   'Matériel': 'la máquina|las pesas|la caminadora|la mancuerna|la toalla',
 });
 family('Nature', {
@@ -244,6 +245,7 @@ export function wordClass(label) {
 
 // Shared labels for finding groups and filing personal vocabulary.
 export const facetAliases = {
+  Musculation:'pec deck|pec-deck|bench press|développé couché|écartés|squats|deadlift|push-ups|ejercicios de fuerza|strength training',
   'Famille et amis':'famille|amis|proches|family|friends|familia|amigos',
   'Goûts et sorties':'goûts|préférences|faire des plans|plans|gustos|meet up',
   'Repas entre amis':'repas|petit déjeuner|meals|breakfast|comidas|dîner',

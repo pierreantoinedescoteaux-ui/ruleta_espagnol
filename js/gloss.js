@@ -8,6 +8,10 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  press:'développé (musculation)', banca:'banc · press de banca = développé couché',
+  aperturas:'écartés (musculation)', extensiones:'extensions', pecho:'poitrine / pectoraux',
+  dani:'Dani · prénom', martes:'mardi', antoja:'se te antoja · tu as envie de',
+  afán:'empressement · sin afán = sans se presser',
   gustan:'gustar · plaire au pluriel · me gustan = j’aime', conciertos:'concerts',
   quedamos:'quedar · on se donne rendez-vous', pase:'pasar · passe (subjonctif)',
   cuesta:'costar · coûte', cuestan:'costar · coûtent', probamos:'probar · on goûte / on essaie',
@@ -172,6 +176,10 @@ export function readingGloss({word,before='',after=''}, cards=[]) {
   function sense(es,fr,pos='Nom') {
     return {lines:[fr,...personal],hint:{es,fr,pos}};
   }
+  if ((key==='peso' && next==='muerto') || (key==='muerto' && prev==='peso')) return sense('el peso muerto','le soulevé de terre');
+  if ((key==='press' && /^de banca\b/u.test(normalize(after))) || (key==='banca' && /press de$/u.test(normalize(before)))) return sense('el press de banca','le développé couché');
+  if (key==='remo' && next==='con') return sense('el remo','le tirage (musculation)');
+  if (key==='cuesta' && prev==='me') return sense('me cuesta','j’ai du mal à / ça me coûte','Expression');
   if (key==='una' && prev==='la') return sense('a la una','à une heure','Expression');
   if (key==='media' && prev==='y') return sense('y media','et demie','Expression');
   if (key==='media' && next==='hora') return sense('media hora','une demi-heure','Expression');

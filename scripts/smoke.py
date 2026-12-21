@@ -850,6 +850,7 @@ def voice_phrases(page, url):
     page.click('#repair-review')
     page.wait_for_function('!!window.rec')
     assert '___' in page.inner_text('.recall h2')
+    assert page.inner_text('.recall .repair-meaning')==row['fr']
     target=page.evaluate("JSON.parse(localStorage.getItem('ruleta.v1')).repairs[0].target")
     assert target==row['answer'].split()[0]
     page.evaluate("a=>rec.onresult({results:[[{transcript:a}]]})",target)
@@ -1001,8 +1002,9 @@ def impulso(page, url):
     cue=page.inner_text('.context-fr')
     page.click('.context-skip')
     page.click('a[data-v=errors]')
-    page.click('#weak-words summary')
-    assert cue in page.inner_text('#weak-words ul')
+    page.click('#weak-forms summary')
+    page.wait_for_selector('#weak li')
+    assert 'entrenar' in page.inner_text('#weak') and 'futur proche' in page.inner_text('#weak'),page.inner_text('#weak')
 
 
 
@@ -1232,6 +1234,72 @@ def sonidos(page, url):
     page.go_back()
     page.wait_for_selector('.sound-lab',state='detached')
     assert page.input_value('#global-query')=='prononciation'
+
+
+def pistas(page,url):
+    page.goto(url+'#erreurs')
+    page.wait_for_selector('#review-empty')
+    page.evaluate("""async()=>{
+      const {load,save,grade}=await import('./js/store.js');
+      const {recordWord}=await import('./js/review.js');
+      const {uniqueCards}=await import('./js/catalog.js');
+      const st=load();
+      st.settings.autoMic=false;st.settings.autoplay=false;st.settings.advanceSeconds=0;
+      for(const es of ['la máquina','correr','la casa'])recordWord(st,uniqueCards.find(c=>c.es===es),'miss');
+      grade(st,'seguir|pres|3',0);
+      grade(st,'trabajar|pres|2',0);
+      st.repairs=[{cue:'la ___',target:'máquina'},{cue:'Quiero un ___, por favor.',target:'tinto',fr:'Je voudrais un café noir, s’il vous plaît.'},{cue:'mi ___',target:'sombrerito'}];
+      save(st);
+    }""")
+    page.reload()
+    page.wait_for_selector('#weak-phrases')
+    assert page.locator('#weak-words .review-count').inner_text()=='3'
+    assert page.locator('#weak-phrases .review-count').inner_text()=='2'
+    assert 'seguimos' not in page.inner_text('#v-errors')
+    # capture groups
+    page.click('#weak-phrases .review-play')
+    assert 'café noir' in page.inner_text('.recall .repair-meaning')
+    assert page.inner_text('.recall h2')=='Quiero un ___, por favor.'
+    # capture cue
+    page.fill('.recall input','Quiero un tinto, por favor')
+    page.press('.recall input','Enter')
+    page.click('.recall .quiz-next')
+    assert 'mi sombrerito' in page.inner_text('.recall h2')
+    assert not page.is_visible('.recall input')
+    page.click('.recall .quiz-next')
+    page.fill('.recall input','sombrerito')
+    page.press('.recall input','Enter')
+    page.click('.recall header [aria-label=Fermer]')
+    page.wait_for_selector('#weak-phrases',state='hidden')
+    page.click('#weak-words summary')
+    page.locator('#weak-words li button').filter(has_text='la machine').click()
+    assert page.inner_text('.recall h2')=='la machine'
+    page.fill('.recall input','la maquina')
+    page.press('.recall input','Enter')
+    page.click('.recall header [aria-label=Fermer]')
+    assert not page.evaluate("JSON.parse(localStorage['ruleta.v1']).repairs.length")
+    page.click('#weak-forms summary')
+    page.wait_for_selector('#weak li')
+    page.locator('#weak-forms li button').filter(has_text='trabaja').click()
+    page.wait_for_function("document.querySelector('#r-verb b').textContent==='trabajar'")
+    page.click('#btn-quit')
+    page.wait_for_selector('#weak-words')
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+
+
+def exercise_dialogue(page,url):
+    page.goto(url+'#accueil')
+    page.click('#app-search')
+    page.fill('#global-query','pec deck')
+    page.locator('.find-result').filter(has_text='Musculation').first.click()
+    page.wait_for_selector('.free-launch')
+    page.click('.free-launch')
+    page.click('.topic-talk')
+    page.wait_for_selector('.exchange-input')
+    page.click('.exchange-choices-toggle')
+    choices=page.inner_text('.exchange-options')
+    assert any(term in choices for term in ['press de banca','aperturas en máquina','sentadillas','peso muerto','flexiones']),choices
+    assert page.locator('.free-round').evaluate('el=>el.scrollWidth<=el.clientWidth')
 
 
 def shared_talk(page,url):
@@ -1489,7 +1557,7 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

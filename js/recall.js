@@ -1,3 +1,4 @@
+import { repairModel } from './repairs.js';
 import { targetLabel } from './target-kind.js';
 import { renderCorrection } from './correction.js';
 import { playAnswer } from './playback.js';
@@ -8,11 +9,11 @@ import { hasVoice, speak, sfx } from './audio.js';
 
 // This short queue drills one word in context. It cannot award recall for
 // the full sentence or feed another repair into the same queue.
-export function openRepairs(st,persist) {
-  const cards = st.repairs.slice(0,5).map(({target,cue})=>({
-    es:target, cue, example:cue.replace('___',()=>target),
+export function openRepairs(st,persist,rows=st.repairs) {
+  const cards = rows.slice(0,5).map(row=>({
+    es:row.target, cue:row.cue, example:repairModel(row), translation:row.fr,
   }));
-  openRecall(st,persist,cards,true);
+  return openRecall(st,persist,cards,true);
 }
 
 export function openRecall(st, persist, cards, repair = false, onAttempt) {
@@ -20,10 +21,10 @@ export function openRecall(st, persist, cards, repair = false, onAttempt) {
   if (!queue.length) return;
   const modal = document.createElement('dialog');
   modal.className = 'lex-quiz recall';
-  modal.setAttribute('aria-label',repair ? 'Mots à reprendre' : 'Rappel de vocabulaire');
+  modal.setAttribute('aria-label',repair ? 'Phrases à compléter' : 'Rappel de vocabulaire');
   modal.innerHTML = `<header><strong>De mémoire</strong><button aria-label="Fermer">×</button></header>
     <progress aria-label="Fiches terminées"></progress><div class="quiz-body"></div>`;
-  if (repair) modal.querySelector('header strong').textContent = 'Mots à reprendre';
+  if (repair) modal.querySelector('header strong').textContent = 'Phrases à compléter';
   const body = modal.querySelector('.quiz-body');
   const bar = modal.querySelector('progress');
   bar.max = queue.length;
@@ -54,11 +55,11 @@ export function openRecall(st, persist, cards, repair = false, onAttempt) {
     h.focus({preventScroll:true});
     modal.scrollTop = 0;
   }
-  function next() {
+  function next(studied=false) {
     window.speechSynthesis?.cancel();
     const card = queue[bar.value];
     if (!card) {
-      heading('Sans indice',correct+' / '+queue.length);
+      heading(repair?'Bilan':'Sans indice',correct+' / '+queue.length);
       if (again.length) {
         add(body,'p',repair ? 'Encore à revoir' : 'À reprendre dans 10 minutes');
         for (const item of again) {
@@ -72,8 +73,26 @@ export function openRecall(st, persist, cards, repair = false, onAttempt) {
       add(body,'button','Terminer','quiz-next').onclick = () => modal.close();
       return;
     }
+    // Pre-translation saves can lack a reliable meaning. Teach the
+    // model first. There is no graded guess from an unexplained blank.
+    if(repair && !card.translation && studied!==true){
+      heading('À mémoriser',card.example);
+      body.querySelector('h2').lang='es';
+      playAnswer(card.example);
+      add(body,'button','Masquer et compléter','quiz-next').onclick=()=>next(true);
+      return;
+    }
     heading('Fiche '+(bar.value+1)+' / '+queue.length+(repair ? ' · Mot manquant' : ' · '+targetLabel(card)+' en espagnol'),repair ? card.cue : card.fr);
-    if (repair) body.querySelector('h2').lang='es';
+    if (repair) {
+      const title=body.querySelector('h2');
+      title.lang='es';
+      if(card.translation){
+        const meaning=add(body,'p',card.translation,'repair-meaning');
+        title.before(meaning);
+        title.setAttribute('aria-describedby','repair-meaning');
+        meaning.id='repair-meaning';
+      }
+    }
     const form = add(body,'form','');
     if (needsArticle(card)) add(form,'p','Donne le nom avec son article.','article-note');
     const field = add(form,'input','');
@@ -83,7 +102,8 @@ export function openRecall(st, persist, cards, repair = false, onAttempt) {
     field.spellcheck = false;
     field.setAttribute('autocorrect','off');
     field.setAttribute('aria-label','Ta réponse en espagnol');
-    field.placeholder = 'Ta réponse en espagnol';
+    if(repair)field.setAttribute('aria-label','Mot ou phrase entière');
+    field.placeholder = field.getAttribute('aria-label');
     field.required = true;
     const clue = add(form,'div','','recall-hint');
     clue.setAttribute('role','status');
@@ -111,15 +131,15 @@ export function openRecall(st, persist, cards, repair = false, onAttempt) {
       const feedback = add(body,'section','','quiz-panel'+(unaided ? '' : ' revise'));
       feedback.setAttribute('role','status');
       if (text && !exact) {
-        const result = renderCorrection(feedback,text,card.es);
-        if (!repair) document.dispatchEvent(new CustomEvent('word-repair',{detail:{expected:card.es,result}}));
+        const model=repair && /\s/.test(text.trim()) ? card.example : card.es;
+        renderCorrection(feedback,text,model);
       } else {
         add(feedback,'b',exact ? (helped ? 'Trouvé avec un indice' : '¡Muy bien! · Très bien !') : 'À retenir');
         add(feedback,'strong',card.es,'target').lang = 'es';
       }
-      playAnswer(card.es);
+      playAnswer(repair ? card.example : card.es);
       if (card.example) add(feedback,'p',card.example).lang = 'es';
-      if (card.translation) add(feedback,'p',card.translation);
+      if (!repair && card.translation) add(feedback,'p',card.translation);
       if (card.tip && !exact) add(feedback,'p',card.tip,'recall-tip');
       if (hasVoice()) add(feedback,'button','Écouter').onclick = () => speak([card.es,card.example].filter(Boolean),st.settings.rate);
       if (!repair) {
@@ -132,7 +152,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt) {
       }
       const go = add(body,'button',bar.value===queue.length ? 'Voir le bilan' : 'Continuer','quiz-next');
       if(exact && immediate)go.dataset.advance='spoken';
-      go.onclick = next;
+      go.onclick = ()=>next();
       go.focus({preventScroll:true});
       modal.scrollTop = 0;
       if (exact) {
@@ -140,19 +160,21 @@ export function openRecall(st, persist, cards, repair = false, onAttempt) {
         window.dispatchEvent(new CustomEvent('answer-feedback',{detail:{right:true}}));
       } else sfx.miss();
     };
+    const rate=text=>repair && checkWord(text,{es:card.example})==='exact'
+      ? 'exact' : checkWord(text,card);
     form.onsubmit = e => {
       e.preventDefault();
       const text = field.value.trim();
-      if (text) reveal(text,checkWord(text,card));
+      if (text) reveal(text,rate(text));
     };
     stop = voiceInput(form, (text,candidates,immediate) => {
       field.value = text;
-      const rating = checkWord(text,card);
+      const rating = rate(text);
       // An uncertain transcript remains editable without recording a miss.
       if (rating !== 'exact') return false;
       reveal(text,rating,immediate);
       return true;
-    },'es',true,{quick:repair ? undefined : quickWord(card.es),targets:[card.es]});
+    },'es',true,{quick:repair ? undefined : quickWord(card.es),targets:repair?[card.es,card.example]:[card.es]});
     const actions = add(form,'div','','recall-actions');
     const hint = add(actions,'button','Un indice');
     hint.onclick = () => {

@@ -1,6 +1,10 @@
 # Ruleta handoff
 
-**Palabras 1.26.0 • feature/palabras.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Pistas 1.27.0 • feature/pistas.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+
+## Pistas 1.27.0
+
+A vocabulary miss could appear twice and produce an unanswerable « la ___ ». [Mes erreurs](MEMORY.md) now separates word recall, translated sentence blanks and exact verb retries. Older saves recover matching meanings or teach the model first. [Dialogue](GENERATOR-AUDIT.md) pairs exercises with appropriate actions in Gym and Salsa. Search *pec deck* for Musculation.
 
 ## Palabras 1.26.0
 

@@ -249,10 +249,26 @@
 <section id="v-errors" class="view" hidden>
   <div class="wrap">
     <div class="view-heading"><h2>Mes erreurs</h2></div>
-    <div id="weak-words" hidden><button class="big go"></button><details><summary>Voir les mots</summary><ul class="weak"></ul></details></div>
-    <div id="weak-phrases" hidden><button class="big go"></button><details><summary>Voir les phrases</summary><ul class="weak"></ul></details></div>
-    <button id="btn-review2" class="big go">Réviser</button>
-    <ul id="weak" class="weak"></ul>
+    <div id="review-groups"></div>
+    <div id="review-empty" hidden>
+      <img src="assets/topics/agreement.webp" width="112" height="112" alt="">
+      <h3>Tout est à jour !</h3>
+      <button class="big go" type="button">Mes mots</button>
+    </div>
+    <template id="review-group">
+      <section class="review-group">
+        <button class="review-play" type="button">
+          <img alt="" width="62" height="62">
+          <span><b></b><small></small></span>
+          <span class="review-count"></span>
+          <svg width="16" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5 4Q5 1 8 3L20 10Q23 12 20 14L8 21Q5 23 5 20Z"/></svg>
+        </button>
+        <details>
+          <summary><svg width="23" height="23" aria-hidden="true"><use href="assets/symbols.svg#book-open"/></svg></summary>
+          <ul class="weak"></ul>
+        </details>
+      </section>
+    </template>
   </div>
 </section>
 
@@ -299,7 +315,7 @@
       <label class="chip file">Importer<input id="imp" type="file" accept=".json,application/json"></label>
     </div>
     <p id="save-msg" role="status" class="sub"></p>
-    <p class="release">Ruleta · Palabras · 1.26.0</p>
+    <p class="release">Ruleta · Pistas · 1.27.0</p>
   </div>
 </section>
 

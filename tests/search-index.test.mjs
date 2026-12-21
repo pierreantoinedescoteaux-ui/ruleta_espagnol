@@ -71,9 +71,9 @@ import { facets, sections } from '../js/taxonomy.js';
 import { goals, nextGoal, path } from '../js/route-plan.js';
 import { slugs } from '../js/lesson.js';
 
-test('the suggested route and search share the 13 independent goals in display order',()=>{
+test('the suggested route and search share the 14 independent goals in display order',()=>{
   assert.equal(path.length,places.reduce((sum,p)=>sum+p.rounds.length,0));
-  assert.deepEqual(goals(places[3]), [2,3,0,1]);
+  assert.deepEqual(goals(places[3]), [2,3,4,0,1]);
   assert.deepEqual([...new Set(path.map(row=>row.slug))],['cafe','gym','salsa','bus']);
   for (const [i,row] of path.entries()) {
     assert.equal(nextGoal(row.slug,row.round),path[(i+1)%path.length]);

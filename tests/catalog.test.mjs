@@ -59,7 +59,7 @@ test('café and vocabulary stars share canonical IDs before and after import', (
 });
 
 test('venue mini-lessons cover each original group with minimal repetition', () => {
-  assert.deepEqual(places.map(place => place.rounds.length), [4, 3, 2, 4]);
+  assert.deepEqual(places.map(place => place.rounds.length), [4, 3, 2, 5]);
   for (const { group, verbFr, rounds } of places) {
     assert.ok(verbFr.trim());
     assert.equal(rounds.length, Math.ceil(group.items.length / 5));
@@ -81,13 +81,13 @@ test('venue mini-lessons cover each original group with minimal repetition', () 
 test('new gym visits open social practice, saved equipment and social rounds still resume', () => {
   assert.equal(readPlace({}, 'gym').round, 2);
   assert.equal(readPlace({'round.gym': 99}, 'gym').round, 2);
-  for (const cursor of [0,1,2,3]) {
+  for (const cursor of [0,1,2,3,4]) {
     assert.equal(readPlace({'round.gym': cursor}, 'gym').round, cursor);
   }
   assert.deepEqual(places[3].rounds.map(r => r.title), [
-    'Repérer le matériel', 'Organiser sa séance', 'Parler de sport', 'Courir ensemble',
+    'Repérer le matériel', 'Organiser sa séance', 'Parler de sport', 'Courir ensemble', 'Choisir ses exercices',
   ]);
-  for (const index of [2,3]) {
+  for (const index of [2,3,4]) {
     const targets = Array.from({length:5}, (_, n) => application(3, index, n).es);
     assert.deepEqual(new Set(targets), new Set(places[3].rounds[index].items.map(c => c.es)));
   }
