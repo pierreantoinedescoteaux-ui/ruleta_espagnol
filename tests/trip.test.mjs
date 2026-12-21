@@ -47,7 +47,7 @@ test('challenge shuffles five distinct cards across both lessons without modifyi
   assert.deepEqual(chapter, original);
 });
 
-test('only passing the next round advances the course, up to 24 rounds', () => {
+test('passing the course in order advances one round at a time, up to 24 rounds', () => {
   const st = { course: 0 };
   for (let n = 0; n < 24; n++) {
     const i = Math.floor(n / 4), j = n % 4;
@@ -60,9 +60,9 @@ test('only passing the next round advances the course, up to 24 rounds', () => {
   assert.equal(st.course, 24);
 });
 
-test('invalid indices, skipped rounds and non-passing scores leave progress unchanged', () => {
+test('invalid indices and non-passing scores leave progress unchanged', () => {
   const st = { course: 4 };
-  for (const [i, j] of [[0, 4], [2, -4], [0.5, 2], [1, 1], [1, 0.5], ['1', 0]]) {
+  for (const [i, j] of [[0, 4], [2, -4], [0.5, 2], [6, 1], [1, 0.5], ['1', 0]]) {
     assert.equal(advanceCourse(st, i, j, 5), false);
   }
   for (const score of [-1, 0, 3, 4.5, 6, '4', null, NaN]) {
@@ -88,7 +88,7 @@ test('legacy saves retain XP, new badges and course progress round-trip on devic
   assert.equal(st.xp, 380);
   assert.deepEqual(st.badges, []);
   assert.equal(st.course, 0);
-  assert.deepEqual(importData(exportData(legacy)), { ...legacy, badges: [], course: 0, saved: [], sprintRecent: [], exampleHistory: [], wordReview: {}, evidence: {}, repairs: [], flowSkills: {}, topicProgress: {}, ruleProgress: {}, cafeBest: null });
+  assert.deepEqual(importData(exportData(legacy)), { ...legacy, badges: [], course: 0, coursePassed: [], courseStep: null, saved: [], sprintRecent: [], exampleHistory: [], wordReview: {}, evidence: {}, repairs: [], flowSkills: {}, topicProgress: {}, ruleProgress: {}, cafeBest: null });
   st.course = 24;
   st.badges.push('cali-1', 'cali-2');
   assert.equal(save(st), true);
@@ -104,6 +104,24 @@ test('legacy saves retain XP, new badges and course progress round-trip on devic
   assert.equal(save(st), true);
   assert.deepEqual(load().badges, st.badges);
   assert.deepEqual(importData(exportData(st)).badges, st.badges);
+  const jumped = {...legacy,course:3,coursePassed:[12,19],courseStep:20};
+  save(jumped);
+  for (const restored of [load(),importData(exportData(jumped))]) {
+    assert.equal(restored.course,3);
+    assert.deepEqual(restored.coursePassed,[12,19]);
+    assert.equal(restored.courseStep,20);
+    assert.equal(restored.xp,380);
+  }
+  for (const coursePassed of [null,{},[1],[3],[4,4],[24],['5'],[5.5]]) {
+    assert.throws(() => importData(exportData({...jumped,coursePassed})), /Fichier invalide/);
+  }
+  for (const courseStep of [1,12,24,4.5,'5']) {
+    assert.throws(() => importData(exportData({...jumped,courseStep})), /Fichier invalide/);
+  }
+  save({...jumped,coursePassed:[12,999,12,'5'],courseStep:12});
+  assert.equal(load().course,3);
+  assert.deepEqual(load().coursePassed,[12]);
+  assert.equal(load().courseStep,null);
   for (const badges of [null, 'cali', {}, ['ok', 4]]) {
     const invalid = { ...legacy, badges };
     assert.throws(() => importData(exportData(invalid)), /Fichier invalide/);

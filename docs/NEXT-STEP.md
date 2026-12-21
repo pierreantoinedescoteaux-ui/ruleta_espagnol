@@ -1,6 +1,26 @@
-# A sentence in three turns
+# From a word to a conversation
 
-## Pista · optional support
+## Rumba · current test build
+
+Start with the yellow session. The sliders switch among three themes. Search for *ma séance* to open any of them directly. An infinitive and tense such as *tener au passé* opens the corresponding verb table. The time estimate is provisional. The four shortcuts below open independent tools, with Roulette and Sprint one tap away. The map offers all 24 grammar rounds. The longer mixed Colombia curriculum remains a separate project.
+
+| Session | First scene | Second scene | Third scene |
+|---|---|---|---|
+| Courir entre amis | Propose an activity and a meeting point | Agree on a route and pace | Compare results and stay in touch |
+| Un café à deux | Find a table and order | Compare tastes and share food | Suggest another outing |
+| À cœur ouvert | React to news | Discuss a worry | Ask for support and explain what helps |
+
+Each scene starts with up to two due words from elsewhere. Then four useful terms, four complete phrases and two answers combining the same material follow. New terms appear with their meanings before recall. Direct aux phrases skips the remaining recall prompts without granting XP or changing their grades. The summary separates assisted turns and independent attempts. Each theme can resume after a detour. At the end try the same theme with new details, a Sprint if four meanings are ready, or Terminer to move to another theme.
+
+For example, start with *en la terraza* and *un café con leche*. Practise both in shorter sentences. Later, hear *¿Dónde nos sentamos? Tengo sed.* and answer *¿Nos sentamos en la terraza? ¿Te pido un café con leche?* The next prompt changes both the situation and the wording. This is targeted production with reviewed answers. An improvised conversation may contain other valid Spanish.
+
+To extend a session, choose two compatible, reviewed groups per scene, check the pronouns and agreement in each language, write two distinct situations and responses, and run the pairing tests. Keep the target slot and the supporting word separate. Reuse free practice for review, lookup and grading. Do not fork the exercise engine by topic.
+
+**Parler** opens the four Cali goals and free dialogues. Cali begins each turn with speech or typing. Blocks and the model remain optional. A lookup, an unsuccessful attempt or a hint makes the turn assisted even after reload. Reviewed alternatives include moving a day before the invitation and reversing the order of a drink and snack. See the older design history below.
+
+**Règles** keeps the two practice groups. Astuces has five questions. Choisir en contexte has eight. A fresh rule starts with an example outside the assessed set. Try a word or a full sentence. The optional word drill uses the linked senses in that series, with missed bases first. No credit transfers automatically from applying a pattern to knowing its vocabulary.
+
+## Pista · prior optional support
 
 Parcours → Courir → De mémoire asks for a new invitation. The learner already sees a translation. Show one additional cue only when the submitted sentence supports it.
 
@@ -8,7 +28,7 @@ Parcours → Courir → De mémoire asks for a new invitation. The learner alrea
 |---|---|
 | Quiero correr por el parque el sábado | Open *querer* at present, *tú*. Complete the verb in the sentence. |
 | Quieres correr por el barrio el sábado | Retrieve *por el parque* with the rest of the sentence visible. |
-| El sábado quieres correr por el parque | Practise the model with blocks. Another order can be natural. |
+| El sábado quieres correr por el parque | Rumba accepts this natural order. Other unreviewed orders can be compared with the model. |
 | Quieres correr por el parque el sabado | Check the accent. |
 | Several unrelated changes | Compare with the model. No guessed weak point. |
 

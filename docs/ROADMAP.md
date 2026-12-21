@@ -1,21 +1,24 @@
 # Ruleta roadmap
 
-**Current test build • Pista 1.37.0 • `feature/pista`**
+**Current test build • Rumba 1.38.0 • `feature/rumba`**
 [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
+| Ready to test | **Rumba** gives one [guided session](NEXT-STEP.md) and direct routes to Mots, Verbes, Parler and Règles. | Try Courir entre amis, Un café à deux or À cœur ouvert. Skip to phrases, switch goals and return. Each has its own bookmark. |
+| Ready to test | **Carte** opens all 24 grammar rounds immediately. **Parler** opens Cali and dialogues. | Jump ahead and check that skipped lessons remain unearned. Try a natural change of word order in Cali. |
+| Ready to test | **Astuces** and **Choisir en contexte** teach a model, then ask for production. | Try a word or the whole line. Check a targeted retry and the series’ own vocabulary when available. |
 | Ready to test | **Pista** gives [focused help](NEXT-STEP.md) during a sentence and one optional [review](MEMORY.md) after repeated misses. | Compare changing a verb, place and word order. Check that assisted practice stays distinct from independent recall. |
 | Ready to test | **Mémoire** starts adaptive practice. At the score, take the next step or continue. | Check difficult words with choices, then recall those meanings from memory. Try Sprint from the score after recall. |
 | Ready to test | **Réglages → Questions par série**. Reopen Sprint after 15 answers. | With 30 recalled pairs, the next 15 should differ. A small pool offers untimed expansion. [Limits and modes](MEMORY.md). |
 | Ready to test | **Roulette** accepts natural subject variants and offers Corriger. Examples rotate in vocabulary and sentence practice. | Try *Vive en Medellín* for *Él vive en Medellín*. Test speech on Android. Check that a change of tense still matters. |
-| Ready to test | [Reprendre](NEXT-STEP.md) launches the last attempted goal, with due words in matching topic formats. | Start with introductions, try a running exercise, browse another group and return. Browsing alone keeps the original destination. |
+| Ready to test | [Reprendre](NEXT-STEP.md) launches the last attempted goal, with due words in matching topic formats. | Start a guided session, try a separate running exercise, browse another group and return. Browsing alone keeps the original destination. |
 | Ready to test | **Tester mes acquis** and [word practice](MEMORY.md) show whole sentences for 22 context-dependent targets. | Try *te* or *Te encuentro en la entrada.* Ask for more letters on a longer word. |
 | Ready to test | **Mémoire** and **Sprint** offer +5 and +10. Category headings stay short. | Check the progress arcs, recognition → recall and the size of a filtered pool. |
 | Ready to test | **Phrases à revoir** at the score opens just this series’ sentence repairs. | When the gap is right and one supporting word is off, keep the target’s prior progress. Try *Te encuentro en la salida* for *Te encuentro en la entrada*. |
-| Ready to test | **Parcours · Cali** links four [speaking goals](NEXT-STEP.md). | Build a sentence, change the details, retrieve a new combination. Return after a grammar detour. |
+| Ready to test | **Parcours · Cali** links four [speaking goals](NEXT-STEP.md). | Say a sentence, change the details, retrieve a new combination. Return after a grammar detour. |
 | Next | Check if a phrase learned today can be used in a different exchange tomorrow. | Try changed cues without the model. Prioritize intelligible alternative answers and help for a missed chunk before adding cities. |
 | Then | Check thin categories and expand reviewed rule families. | Audit contextual coverage before adding ambiguous examples. Reuse the same prompt logic in new modes. |
 | Ready to test | [Règles](RULE-LESSONS.md) → Astuces or Choisir en contexte. Five lessons in the book. | Tap words, finish the same exercise, then try the suggested vocabulary. |

@@ -1,6 +1,10 @@
 # Ruleta handoff
 
-**Pista 1.37.0 • feature/pista.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Rumba 1.38.0 • feature/rumba.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+
+## Rumba 1.38.0
+
+[Guided practice](NEXT-STEP.md) links the existing bilingual frame engine to free practice, review and optional Sprint. Cali starts with production and accepts reviewed alternatives. [Rules](LEARNING-GRID.md) keep vocabulary practice scoped to the series. All grammar stops are open. [Storage notes](ARCHITECTURE.md) cover out-of-order wins and per-session bookmarks. Use feature/pista at f0f47ae for rollback. Its independent preview remains at /pista/.
 
 ## Pista 1.37.0
 

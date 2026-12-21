@@ -1,0 +1,66 @@
+#v-home #world{height:clamp(236px,31svh,305px)}
+#v-home .ticket{padding-inline:4.6%}
+.session-hero,.session-option{display:flex;align-items:center;min-height:82px;color:var(--plum);background:var(--sun);border-radius:22px;box-shadow:0 4px #ce842a;padding:5px 11px 5px 4px}
+.session-hero{margin:0 0 20px}
+.session-hero button,.session-option{border:none;color:var(--plum);font-weight:900}
+#session-start{display:flex;align-items:center;text-align:left;flex:1;min-width:0;gap:6px;background:none;padding:0 9px 0 0;min-height:64px}
+.session-hero img,.session-option img{width:clamp(54px,16vw,70px);height:65px;object-fit:contain}
+#session-start span,.session-option span{display:grid;gap:4px;flex:1}
+#session-start small,.session-option small{font:900 13px/1.1 Nunito,sans-serif}
+#session-start b,.session-option b{font:800 clamp(19px,5.4vw,24px)/1.04 'Baloo 2',sans-serif}
+#session-start progress{display:block;width:100%;height:6px;accent-color:var(--plum)}
+#session-start i{display:block;width:0;height:0;border:8px solid transparent;border-left:12px solid currentColor;border-right:0}
+#speaking.in-progress{position:relative}
+#speaking.in-progress:after{content:'↻';position:absolute;right:5px;top:5px;font:900 16px/22px Nunito,sans-serif;color:white;background:#075a52;border-radius:50%;width:22px}
+#session-pick{display:grid;place-items:center;width:44px;height:44px;background:#fff5cf99;border-radius:15px}
+.session-option{width:100%;text-align:left;margin-bottom:14px;gap:9px}
+.session-option:nth-child(2){background:#ffbb9f;box-shadow:0 4px #ce7c72}
+.session-option:nth-child(3){background:#9de5dc;box-shadow:0 4px #499e91}
+.session-option i{font:900 25px Nunito,sans-serif;margin-right:6px}
+#doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+#doors button{border:none;display:flex;align-items:center;color:var(--plum);padding:2px 5px 2px 2px;gap:5px;border-radius:18px;font:800 clamp(17px,5vw,21px)/1.1 'Baloo 2',sans-serif;min-height:64px;background:#ffd1bb;box-shadow:0 3px #e9ac94}
+#doors img{width:clamp(51px,15vw,68px);height:60px;object-fit:contain;transform:rotate(-6deg)}
+#doors #choose{background:#d4c1ff;box-shadow:0 3px #b497da}
+#doors #speaking{background:#9ee4dc;box-shadow:0 3px #6cb5a8}
+#doors #rules-open{background:#ffbdd7;box-shadow:0 3px #e08da7;margin:0}
+#doors b{font-weight:800}
+#v-home :is(.session-hero,#doors,.fast-tools) button:active{transform:translateY(2px)}
+.fast-tools{display:flex;gap:10px;margin:15px 0 12px}
+#v-home .fast-tools button,#v-home .fast-tools #btn-play{padding:5px;flex:1;margin:0;color:var(--plum);background:#f5e8d3;box-shadow:none;border:0;min-height:45px;border-radius:15px;font:800 17px/1.1 'Baloo 2',sans-serif}
+#memory{margin-bottom:14px;gap:6px}
+#memory .memory-copy{flex:1;min-width:0;order:1;padding-inline:6px}
+#memory-open{order:2}
+#next-step{margin:10px 0 14px;min-height:48px;width:100%;background:none;border:1px solid var(--line);box-shadow:none}
+#next-step[hidden],.extra-review button[hidden]{display:none!important}
+#next-step b{font-size:17px}
+#next-step img{width:45px;height:40px}
+#more-paths{margin:10px 0}
+#more-paths summary{font:800 18px/44px 'Baloo 2',sans-serif;cursor:pointer}
+#speech-shelf .cali-start small{font-size:11px;letter-spacing:.01em}
+#speech-shelf h3{font-size:19px;margin:14px 0 8px}
+.talk-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 10px}
+.talk-links button{background:#f5e5cf;border:0;border-radius:14px;padding:6px 0 10px;color:var(--plum);font:900 14px Nunito,sans-serif}
+.talk-links img{display:block;width:64px;max-width:98%;height:55px;object-fit:contain;margin:auto}
+#speech-shelf a{display:block;text-align:center;text-decoration:none;line-height:44px;color:#005f54}
+.guided-session .session-meter{width:100%;display:block;height:9px;accent-color:#00685f;margin:0 0 14px}
+.session-cards{display:grid;gap:7px;margin-bottom:12px}
+.session-cards button,.session-partner{display:grid;position:relative;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:2px 6px;background:#d5f1e9;color:var(--plum);border:0;border-radius:14px;padding:10px 14px;font:700 16px/1.25 Nunito,sans-serif}
+.session-cards b,.session-partner b{font:800 21px/1.1 'Baloo 2',sans-serif;color:#075a52}
+.session-cards i,.session-partner button{grid-column:2;grid-row:1/3;font-size:21px;font-style:normal}
+.session-partner{margin-bottom:12px}
+.session-partner small{font-size:15px}
+.session-partner button{border:0;width:44px;height:44px;border-radius:50%;background:#fff9;color:var(--plum)}
+.session-help{display:flex;justify-content:space-between;gap:8px;align-items:start;margin-top:5px}
+.session-help button,.session-help summary{border:0;background:none;font:900 15px/44px Nunito,sans-serif;color:#655060;min-height:44px;padding:0 5px;cursor:pointer}
+.session-help button:last-child{flex-shrink:0;white-space:nowrap}
+.session-help details{min-width:0}
+.session-help details[open]{background:#ffedbb;border-radius:12px;padding:0 8px 8px}
+.session-help p{margin:4px 0 8px}
+.guided-session h2{text-wrap:pretty}
+.session-help b{color:#075a52}
+.session-score{margin-bottom:15px}
+@media(max-width:355px){
+  #doors button{gap:2px;min-height:54px}
+  #doors img{height:50px}
+  .today>span:last-child{display:none}
+}

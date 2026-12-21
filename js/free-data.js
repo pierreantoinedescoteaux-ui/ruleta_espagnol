@@ -106,8 +106,8 @@ const feelings = [
      line('Ayer hablamos de @.', 'Hier, on a parlé de @.', '¡Qué chévere! ¿Con quién?', 'Génial ! Avec qui ?')),
   group('Réagir à une nouvelle','Expression',[
     ['quel soulagement','qué alivio'],['quelle chance','qué suerte'],['quelle surprise','qué sorpresa'],['quelle joie','qué alegría'],
-  ], line('¡Ay, @!', 'Ah, @ !', 'Sí, no me lo esperaba.', 'Oui, je ne m’y attendais pas.'),
-     line('¡Uy, @! ¿Y qué pasó después?', 'Oh, @ ! Et après, que s’est-il passé ?', 'Ya te cuento.', 'Je te raconte ça tout de suite.')),
+  ], equivalent('¡Ay, @!', 'Ah, @ !', 'Sí, no me lo esperaba.', 'Oui, je ne m’y attendais pas.', '¡@!'),
+     equivalent('¡Uy, @! ¿Y qué pasó después?', 'Oh, @ ! Et après, que s’est-il passé ?', 'Ya te cuento.', 'Je te raconte ça tout de suite.', '¡@! ¿Y qué pasó después?')),
   group('Retrouver son calme','Nom',[
     ['la peur de me tromper','el miedo a equivocarme'],['le stress du travail','el estrés del trabajo'],
     ['la pression','la presión'],['la fatigue','el cansancio'],

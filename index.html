@@ -48,6 +48,7 @@
 <link rel="stylesheet" href="css/placement.css">
 <link rel="stylesheet" href="css/path.css">
 <link rel="stylesheet" href="css/coach.css">
+<link rel="stylesheet" href="css/journey.css">
 </head>
 <body>
 
@@ -86,25 +87,34 @@
   </div>
   <div class="ticket">
     <div class="today"><span id="score"><i>★</i> <b id="st-xp"></b> XP</span><span id="rank-line"></span><span><b id="st-streak"></b> j de suite</span><span>Record · <b id="st-best"></b></span></div>
-    <div id="cali-route" role="group" aria-label="Parcours en phrases"></div>
-    <div id="launch">
-      <button id="next-step"><img alt=""><span><small></small><b></b></span><i aria-hidden="true">›</i></button>
-    <button id="rules-open" aria-haspopup="dialog"><img src="assets/topics/bridge.webp" alt=""><b>Règles</b><i aria-hidden="true">›</i></button>
+    <div class="session-hero">
+      <button id="session-start" aria-haspopup="dialog"></button>
+      <button id="session-pick" aria-label="Choisir ma séance" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h14"/><path stroke-width="5" d="M9 6h.1M15 12h.1M9 18h.1"/></svg>
+      </button>
+    </div>
+    <nav id="doors" aria-label="Pratique au choix">
+      <button id="memory-play" aria-haspopup="dialog"><img alt="" src="assets/topics/writing.webp"><b>Mots</b></button>
+      <button id="choose" aria-haspopup="dialog"><img alt="" src="assets/topics/verbs.webp"><b>Verbes</b></button>
+      <button id="speaking" aria-haspopup="dialog"><img alt="" src="assets/topics/meet.webp"><b>Parler</b></button>
+      <button id="rules-open" aria-haspopup="dialog"><img alt="" src="assets/topics/bridge.webp"><b>Règles</b></button>
+    </nav>
+    <div class="fast-tools">
+      <button id="btn-play">Roulette</button>
+      <button id="music-sprint" aria-haspopup="dialog">♫ Sprint</button>
     </div>
     <div id="memory" role="group" aria-label="Mémoire">
-      <button id="memory-play" aria-haspopup="dialog">
-        <span class="memory-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.6Q6 2 8.3 3.2L21 10.6Q23 12 21 13.4L8.3 20.8Q6 22 6 19.4Z"/></svg></span>
-        <span class="memory-copy"><span><b>Mémoire</b><small id="memory-size"></small></span>
-          <span id="memory-bar"></span></span>
-      </button>
       <button id="my-words" aria-haspopup="dialog">
         <svg aria-hidden="true" width="22" height="22"><use href="assets/symbols.svg#book-open"/></svg>Mes mots
       </button>
       <button id="memory-open" aria-label="Bilan et modes de mémoire" aria-haspopup="dialog">
         <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 19v-5m7 5V5m7 14V9"/></svg>
       </button>
+      <span class="memory-copy"><small id="memory-size"></small><span id="memory-bar"></span></span>
     </div>
+      <button id="next-step"><img alt=""><span><small></small><b></b></span><i aria-hidden="true">›</i></button>
     <div id="free-topics" role="group" aria-label="Pratique libre"></div>
+    <details id="more-paths"><summary>Carte et lieux</summary>
     <div class="boarding">
       <button id="route-open">
         <img alt="" src="assets/cities/cartagena.webp">
@@ -126,13 +136,12 @@
       <div id="place-distance"></div>
       <a id="quick-place" href="#situations/cafe"></a>
     </div>
-    <div class="quick">
-      <button id="btn-play">Roulette libre</button>
-      <button id="choose" aria-haspopup="dialog">Conjugaison</button>
-    </div>
+    </details>
+    <div class="extra-review">
     <button id="repair-review" hidden></button>
     <button id="word-review" hidden></button>
     <button id="btn-review" class="big alt">Erreurs <span id="weak-n" class="pill">0</span></button>
+    </div>
     <div class="goal">
       <div class="goal-top"><span>Aujourd’hui</span><b id="goal-txt"></b></div>
       <div class="bar"><i id="goal-bar"></i></div>
@@ -140,6 +149,19 @@
     <p class="due" id="due-line"></p>
   </div>
 </section>
+<dialog class="lex-quiz" id="speech-shelf" aria-label="Parler">
+  <header><strong>Parler</strong><button aria-label="Fermer">×</button></header>
+  <div class="quiz-body">
+    <div id="cali-route" role="group" aria-label="Parcours en phrases"></div>
+    <h3>Dialogues</h3>
+    <div class="talk-links">
+      <button data-say="coffee"><img alt="" src="assets/topics/coffee.webp">Café</button>
+      <button data-say="run"><img alt="" src="assets/topics/run.webp">Course</button>
+      <button data-say="feel"><img alt="" src="assets/topics/feel.webp">Émotions</button>
+    </div>
+    <a href="#plaza" class="quiz-back">Explorer la plaza ›</a>
+  </div>
+</dialog>
 <dialog id="drill"></dialog>
 <section id="v-town" class="view" hidden>
   <div id="town-world"></div>
@@ -333,7 +355,7 @@
       <label class="chip file">Importer<input id="imp" type="file" accept=".json,application/json"></label>
     </div>
     <p id="save-msg" role="status" class="sub"></p>
-    <p class="release">Ruleta · Pista · 1.37.0</p>
+    <p class="release">Ruleta · Rumba · 1.38.0</p>
   </div>
 </section>
 

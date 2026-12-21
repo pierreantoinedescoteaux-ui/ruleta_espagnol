@@ -1,4 +1,4 @@
-import { itemKey } from './store.js';
+import { itemKey, passedRound } from './store.js';
 import { SUBJECTS, VERBS } from './verbs.js';
 
 export const units = [
@@ -70,6 +70,16 @@ export const units = [
   },
 ];
 
+// One projection for the home cards, map, and score screen. A last-round
+// challenge by itself is one win, regardless of its position on the map.
+export function courseProgress(st) {
+  const total = units.length * 4;
+  const scores = units.map((_, i) => [0,1,2,3].filter(j => passedRound(st,4*i+j)).length);
+  const count = scores.reduce((sum, n) => sum + n, 0);
+  const current = Math.min(st.courseStep ?? st.course ?? 0, total-1);
+  return {total, scores, count, current, done:count === total};
+}
+
 function shuffled(values) {
   const copy = [...values];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -87,7 +97,7 @@ function mixedDeck(rounds) {
 
 export function courseSession(i, j) {
   const unit = units[i];
-  if (!unit || !Number.isInteger(j) || j < 0 || j > 3) throw new RangeError('Unknown course round');
+  if (!Number.isInteger(i) || !unit || !Number.isInteger(j) || j < 0 || j > 3) throw new RangeError('Unknown course round');
   const deck = j === 3 ? mixedDeck(unit.rounds) : shuffled(unit.rounds[j].verbs);
   // Small families repeat a verb with a different subject. Targeted drills
   // instead rotate verbs while keeping the relevant person(s) in focus.

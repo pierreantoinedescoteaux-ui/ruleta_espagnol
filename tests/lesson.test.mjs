@@ -74,3 +74,11 @@ test('independent practice needs three different person forms across multiple ve
   st.items['vivir|pres|3']={g:3};
   assert.equal(check(),'new');
 });
+
+test('jumping to a past tense family fades help only for that family', () => {
+  const st={course:0,coursePassed:[13,23],items:{}};
+  assert.equal(guidance(st,'comer','pret',0),'known');
+  assert.equal(guidance(st,'comer','pres',0),'new');
+  assert.equal(guidance(st,'tomar','pret',0),'new');
+  assert.equal(guidance(st,'tomar','fut',0),'new');
+});

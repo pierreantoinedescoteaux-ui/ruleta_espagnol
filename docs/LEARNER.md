@@ -14,6 +14,9 @@ These are current instructions from the learner. A newer explicit correction win
 
 ## Practising
 
+- A returning learner should be able to produce several real sentences in one coherent visit. Recommend one session and keep shortcuts to specific tools. Preserve the swipeable verb table, Roulette and the musical Sprint. Let the learner go straight to any tense or later lesson without declaring the earlier ones learned.
+- Lead with speech or writing when the goal is producing a sentence. Keep assembly available as support. Contextual contrasts can still use meaningful choices. Treat fatigue as a reason to verify a problem before making an irreversible change. Keep earlier working versions within reach.
+
 - Help identify whether a word, a verb form or arranging the sentence is blocking production. Keep one optional next step and all independent paths open. The Pista group sizes and recency window are working defaults to test.
 
 - Make sentence production the obvious next step. Keep independent paths available without making the learner pick an exercise type on every visit. Test ideas with multiple simulated learners over several iterations. Their observations are hypotheses, and explicit learner preferences take precedence.

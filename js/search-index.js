@@ -1,3 +1,4 @@
+import { journeys } from './journey-data.js';
 import { lessons } from './rule-data.js';
 import { packs } from './free-data.js';
 import { topics, places, activities, uniqueCards } from './catalog.js';
@@ -29,6 +30,10 @@ function add(hit, aliases = '', details = '', boost = 0, forms = [], destination
 
 add({kind:'mywords',title:'Mes mots',subtitle:'Vocabulaire et progression'},
   'mes mots|tous mes mots|mon vocabulaire|my words|mis palabras|mots appris','',8);
+for(const j of journeys){
+  add({kind:'session',id:j.id,title:j.title,subtitle:'Ma séance · '+j.stages.length+' étapes',art:j.art},
+    'ma séance|séance|séance guidée|séance '+j.title+'|'+j.stages.map(s=>s.title).join('|'),'',4);
+}
 add({kind:'path',title:'Parler à Cali',subtitle:'Rencontre · course · heure · café'},
   'parcours guidé|parler à Cali|construire une phrase|former des phrases|guided path|parcours en phrases|parler espagnol|apprendre à parler','',8);
 add({kind:'memory',title:'Mémoire',subtitle:'Tous mes mots vus'},
@@ -135,6 +140,8 @@ const tenseNames = {
   fut:'futur simple|futuro|future|futur', irA:'futur proche|near future|ir a',
   cond:'conditionnel|condicional|conditional',
 };
+const tenseQueries=new Map(Object.entries(tenseNames).flatMap(([id,labels])=>
+  labels.split('|').map(label=>[clean(label),id])));
 for (const irregular of [false,true]) {
   const title = irregular ? 'Verbes irréguliers' : 'Conjugaison';
   add({kind:'drill', irregular, title, subtitle:'Choisir un temps'}, irregular
@@ -151,10 +158,11 @@ for (const irregular of [false,true]) {
 units.forEach((u, unit) => {
   const subtitle = 'Parcours · Unité ' + (unit + 1);
   add({kind:'unit', unit, title:u.title, subtitle}, 'unité ' + (unit+1), u.tip, 6);
-  [...u.rounds, {title:'Défi',verbs:[]}].forEach(({title,verbs}, round) => {
-    add({kind:'unit',unit,round,title,subtitle:u.title + ' · Étape ' + (round+1)},
-      round === 3 ? 'boss|challenge' : '', verbs.join(' '));
+  u.rounds.forEach(({title,verbs}, round) => {
+    add({kind:'unit',unit,round,title,subtitle:u.title + ' · Étape ' + (round+1)}, '', verbs.join(' '));
   });
+  add({kind:'unit',unit,round:3,title:'Défi · ' + u.title,subtitle},
+    ['défi','boss','challenge','défi '+(unit+1),'défi '+u.title.split(' ')[0],'challenge '+u.title].join('|'));
 });
 
 const verbAliases = {
@@ -209,7 +217,19 @@ function ranked(query,cards) {
   const subject = subjects.findIndex(names => names.some(name => text.startsWith(clean(name) + ' ')));
   const predicate = text.slice(text.indexOf(' ') + 1);
   const results = [];
+  // An explicit infinitive with a supported tense goes to its own table.
+  const parts=text.split(' ');
+  const following=tenseQueries.get(parts.slice(1).join(' ').replace(/^(au|en|al) /,''));
+  const preceding=tenseQueries.get(parts.slice(0,-1).join(' ').replace(/ (de|du)$/,''));
   for (const {hit, names, keys, body, boost, forms} of entries(cards)) {
+    if(hit.kind==='session' && !names.includes(text) && !terms.some(t=>'seance'.startsWith(t) && t.length>=3))continue;
+    if(hit.kind==='verb' && (following || preceding)){
+      const tense=parts[0]===clean(hit.inf)?following:parts.at(-1)===clean(hit.inf)?preceding:null;
+      if(tense){
+        results.push({score:118,hit:{...hit,tense,explicitTense:true,subtitle:TENSES[tense].fr+' · '+hit.subtitle}});
+        continue;
+      }
+    }
     if(hit.kind==='free' && !packs.some(p=>p.id===hit.pack) && !names.includes(text))continue;
     if (hit.kind==='free' && !names.includes(text) &&
         !terms.some(t=>['libre','generateur','freeform','generator','phrase'].includes(t))) continue;
@@ -334,7 +354,7 @@ export function suggestions(query,cards) {
     if (score < threshold) break;
     if (hit.kind==='card') continue;
     // An exact exchange opens on the requested speaker. Keep the book next.
-    if (hit.kind==='verb' && hit.model) add(hit);
+    if (hit.kind==='verb' && (hit.model || hit.explicitTense)) add(hit);
     if (jump && ['topic','collection','verb'].includes(hit.kind)) add(jump);
     if (hit.kind==='verb' && score<100) continue;
     if (hit.kind==='drill' && hit.tense && score<100 &&

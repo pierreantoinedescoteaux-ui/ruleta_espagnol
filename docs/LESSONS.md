@@ -4,9 +4,9 @@ The learner should know what they are trying to do, be able to try it now, and b
 
 ## Paths and practice
 
-Relieve has a grammar progression, place goals, separate travel stories and topic practice. The [learning grid](LEARNING-GRID.md) proposes a mixed course using the same exercises. Keep the two existing learning sequences below available independently.
+Rumba links vocabulary to sentence production in [three sessions](NEXT-STEP.md). It also has a grammar progression, place goals, separate travel stories and topic practice. The [learning grid](LEARNING-GRID.md) proposes a mixed course using the same exercises. Keep the two existing learning sequences below available independently.
 
-**Grammaire** teaches a reusable grammatical operation. A regular round introduces one family in one tense. A later challenge can mix operations already practised. Start the unlocked round directly. A book opens the explanation. Future stops offer a preview.
+**Grammaire** teaches a reusable grammatical operation. A regular round introduces one family in one tense. A later challenge can mix operations already practised. Any round can start directly. A book opens the explanation. Only a passing result marks that round complete.
 
 **La plaza** teaches a practical action. All locations are open from day one. Start with one question. In social venues, prioritize talking to people. The gym opens with asking about training, then proposing a run. Equipment stays available. Preserve the selected goal when the learner leaves and put the most recent goal on Accueil. Within a visit, keep each question and draft when the learner switches between Mots and Phrases or looks something up. The dialogue offers a lookup on every turn. Returning restores the question or feedback without automatic listening. Show translations for the ungraded branches so learners can choose what to talk about. Keep the scored choices in Spanish until feedback. Reload starts a fresh round for the saved goal.
 

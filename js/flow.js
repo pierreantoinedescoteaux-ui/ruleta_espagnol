@@ -536,6 +536,15 @@ export function createFlow(id, st, options={}, customPack=null) {
     return task;
   }
 
+  // A curated sequence can supply a reviewed row. It still uses the same
+  // evidence keys and record path, without adding automatic retries.
+  function scheduled(turn){
+    const task={...turn};
+    if(task.row)task.row={...task.row,originalLine:task.row.es};
+    issued.set(task,{mode:'scheduled',filters:null});
+    return task;
+  }
+
   function record(task,outcome) {
     const issuance=issued.get(task);
     const target=task?.targetOutcome || outcome;
@@ -594,5 +603,5 @@ export function createFlow(id, st, options={}, customPack=null) {
     offered.add(suggestion);
     return suggestion;
   }
-  return {next,record,configure,supply,suggestPace,selectModes};
+  return {next,scheduled,record,configure,supply,suggestPace,selectModes};
 }

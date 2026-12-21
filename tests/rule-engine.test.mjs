@@ -1,11 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {lessons} from '../js/rule-data.js';
-import {assessRule,registerRule,ruleRound,ruleStats,mixedRound,validRules} from '../js/rule-engine.js';
+import {assessRule,registerRule,ruleRound,ruleStats,mixedRound,validRules,groupRound,ruleGroups,ruleExercise,ruleVocabulary,otherBase} from '../js/rule-engine.js';
 import {relatedCard,topicRule,wordRule} from '../js/rule-links.js';
 import {suggestions} from '../js/search-index.js';
 import {uniqueCards} from '../js/catalog.js';
-import {observe} from '../js/review.js';
+import {observe,evidenceFor} from '../js/review.js';
+import {ruleWord} from '../js/rule-words.js';
+import {memoryPack} from '../js/memory.js';
+import {createFlow} from '../js/flow.js';
 import {exportData,importData} from '../js/store.js';
 
 const day='2026-01-01',later='2026-01-02';
@@ -16,7 +19,7 @@ test('A guided series transfers to different bases and needs a later unassisted 
   for(const lesson of lessons){
     const st={};
     const round=ruleRound(st,lesson);
-    assert.deepEqual(round.map(t=>t.guided),[true,true,false,false,false]);
+    assert.deepEqual(round.map(t=>t.guided),[true,false,false,false,false]);
     assert.equal(new Set(round.map(t=>t.item.base||t.item.id)).size,5);
     for(const t of round) registerRule(st,t,'exact',{aided:true,day});
     assert.equal(ruleStats(st,lesson).level,1);
@@ -32,6 +35,75 @@ test('A guided series transfers to different bases and needs a later unassisted 
     assert.equal(ruleStats(st,lesson).level,2);
     assert.ok(ruleRound(st,lesson).some(t=>t.item===limit.item&&!t.guided));
   }
+});
+test('The model leads straight to a different base. A new round uses unseen words before repeats',()=>{
+  const st={},seen=new Set(),group=ruleGroups.find(g=>g.id==='tricks');
+  for(let i=0;i<3;i++){
+    const round=groupRound(st,lessons,group,()=>.35);
+    assert.deepEqual(round.map(t=>t.guided),i ? Array(5).fill(false) : [true,false,true,false,false]);
+    for(const index of [0,2])assert.equal(round[index].lesson,round[index+1].lesson);
+    for(const task of round){
+      assert.ok(!seen.has(task.item.id),task.item.id);
+      seen.add(task.item.id);
+      registerRule(st,task,'exact',{aided:task.guided,day});
+    }
+  }
+});
+test('Each contextual pair changes the decision and an ongoing action contrasts with sin + infinitive',()=>{
+  const group=ruleGroups.find(g=>g.id==='context');
+  for(const seed of [.01,.23,.47,.99]){
+    const round=groupRound({},lessons,group,()=>seed);
+    for(const lesson of new Set(round.map(t=>t.lesson))){
+      const [first,second]=round.filter(t=>t.lesson===lesson);
+      assert.equal(first.guided,true);
+      assert.equal(second.guided,false);
+      if(lesson.type==='construction')assert.deepEqual([first.item.kind,second.item.kind],['regular','limit']);
+      else assert.notEqual(first.item.answer.replace('están','está'),second.item.answer.replace('están','está'));
+    }
+  }
+});
+test('A verb mix-up in the complete sentence is distinct from choosing the wrong construction',()=>{
+  const lesson=lessons.find(l=>l.id==='llevar');
+  const item=lesson.items.find(i=>i.base==='esperar');
+  const wrong=otherBase({lesson,item},'Llevo veinte minutos buscando el bus.',lesson.items);
+  assert.equal(wrong.base,'buscar');
+  assert.equal(otherBase({lesson,item},'Llevo veinte minutos sin esperar el bus.',lesson.items),undefined);
+  assert.equal(otherBase({lesson,item},'Llevo diez minutos buscando el bus.',lesson.items),undefined);
+});
+test('Every productive pattern has a bilingual gap, with short and complete answers and no duplicate article',()=>{
+  for(const lesson of lessons.filter(l=>l.ending))for(const original of lesson.items){
+    const item=ruleExercise(original);
+    assert.equal(original.prompt,original.base);
+    assert.equal(item.prompt.replace('___',item.answer).toLowerCase(),item.es.toLowerCase());
+    assert.ok(item.fr && ruleWord(lesson,item)?.fr);
+    for(const text of [item.answer,item.es,...(item.accept||[])])assert.equal(assessRule(item,text),'exact');
+    if(lesson.type==='bridge')assert.equal(assessRule(item,item.prompt.replace('___','la '+item.answer)),'miss');
+  }
+});
+test('A missed transformation prioritizes its exact base in word practice before rule mastery, without grading its meaning',()=>{
+  const st={wordReview:{},evidence:{},saved:[]};
+  const group=ruleGroups.find(g=>g.id==='tricks');
+  const round=groupRound(st,lessons,group,()=>.35);
+  for(const t of round){
+    registerRule(st,t,t.item.base==='tranquilo'?'miss':'exact',{day,aided:t.guided});
+    observe(st,ruleWord(t.lesson,t.item),'shown');
+  }
+  const failed=round.find(t=>t.item.base==='tranquilo');
+  assert.equal(ruleStats(st,failed.lesson).level,1);
+  const {cards,focus,priority}=ruleVocabulary(st,round);
+  assert.deepEqual(new Set(cards),new Set(round.map(t=>ruleWord(t.lesson,t.item))));
+  const word=ruleWord(failed.lesson,failed.item);
+  assert.deepEqual([...focus],[word]);
+  assert.deepEqual(evidenceFor(st,word),{shown:true});
+  assert.deepEqual(st.wordReview,{});
+  const pack=memoryPack(st,cards);
+  const flow=createFlow(pack.id,st,{random:()=>.99},{...pack,priority});
+  flow.selectModes(['words','recall']);
+  assert.equal(flow.next().card,word);
+  observe(st,word,'known');
+  assert.ok(!ruleVocabulary(st,round).cards.includes(word));
+  observe(st,word,'miss');
+  assert.ok(ruleVocabulary(st,round).cards.includes(word));
 });
 test('A mixed round includes only independent lessons and prioritizes weak items',()=>{
   const st={};

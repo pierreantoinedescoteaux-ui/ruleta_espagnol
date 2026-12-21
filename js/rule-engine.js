@@ -1,5 +1,6 @@
 // Evidence belongs to one transfer task, independent of vocabulary and XP.
-import { checkWord, evidenceFor } from './review.js';
+import { checkWord, evidenceFor, reviewPriority } from './review.js';
+import { ruleWord } from './rule-words.js';
 
 const safe = id => /^[a-z0-9][a-z0-9-]{0,63}$/.test(id) && !Object.hasOwn(Object.prototype,id);
 const record = o => !!o && typeof o==='object' && !Array.isArray(o);
@@ -11,9 +12,20 @@ export function validRules(map){
       v.days.every(day=>typeof day==='string' && /^\d{4}-\d{2}-\d{2}$/.test(day))));
 }
 
+// The reviewed sentence supplies the context for a transformation as well.
+// Only blank a unique, exact word. Leave the catalog and progress IDs intact.
+export function ruleExercise(item){
+  if(item.prompt.includes('___'))return item;
+  const hits=[...item.es.matchAll(/\p{L}+/gu)].filter(m=>m[0].toLowerCase()===item.answer);
+  if(hits.length!==1)return item;
+  const {index}=hits[0];
+  return {...item,prompt:item.es.slice(0,index)+'___'+item.es.slice(index+item.answer.length)};
+}
+
 export function assessRule(item,input,spoken=false) {
   const solutions=[item.answer,...(item.accept||[])];
-  if (item.prompt.includes('___')) solutions.push(...solutions.map(x=>item.prompt.replace('___',x)));
+  // Optional articles on an isolated noun must not double the article in a sentence.
+  if(item.prompt.includes('___'))solutions.push(item.es);
   const results=solutions.map(es=>checkWord(input,{es}));
   if(results.includes('exact'))return 'exact';
   if(results.includes('accent'))return spoken?'exact':'accent';
@@ -62,29 +74,42 @@ export function shuffled(values,rand=Math.random){
   return copy;
 }
 
-// Rotate bases, avoid the ones already shown during guidance, reserve a
-// boundary for independent practice and revisit prior errors without hints.
-export function ruleRound(st,lesson,rand=Math.random) {
+// Alternate the *meaning* of a contrast. Singular and plural locations
+// use the same construction. So do two ongoing actions with different verbs.
+function contrast(lesson,item){
+  if(lesson.type==='construction')return item.kind;
+  if(lesson.type==='contrast')return item.answer==='están'?'está':item.answer;
+}
+function prefer(pool,test){
+  const matches=pool.filter(test);
+  return matches.length ? matches : pool;
+}
+
+// Introduce each pattern once. Prefer an untouched example after the model,
+// vary the decision on the next turn and revisit mistakes without the model.
+export function ruleRound(st,lesson,rand=Math.random,size=5) {
   const rows=st.ruleProgress?.[lesson.id]||{};
   const stats=ruleStats(st,lesson);
   const attempts=i=>rows[i.id]?.tries||0;
   const items=shuffled(lesson.items,rand).sort((a,b)=>attempts(a)-attempts(b));
-  const regular=items.filter(i=>i.kind==='regular');
-  const limit=items.filter(i=>i.kind==='limit');
-  const help=stats.level>=2 ? 0 : 2;
   const order=[];
-  function take(group,guided) {
-    const pool=group.filter(i=>!order.some(t=>t.item===i));
-    if(!guided)pool.sort((a,b)=>Number(!!rows[b.id]?.weak)-Number(!!rows[a.id]?.weak));
-    else pool.sort((a,b)=>Number(!!rows[a.id]?.weak)-Number(!!rows[b.id]?.weak));
-    const item=pool.find(i=>!i.base || !order.some(t=>t.item.base===i.base)) || pool[0];
-    if(item)order.push({lesson,item,guided});
+  const boundary=lesson.type==='construction' ? 1 : size===5 ? 3 : 2;
+  while(order.length<size && items.length){
+    const index=order.length;
+    let pool=prefer(items,i=>!i.base || !order.some(t=>t.item.base===i.base));
+    if(!index)pool=prefer(pool,i=>rows[i.id]?.weak);
+    const least=attempts(pool[0]);
+    pool=pool.filter(i=>attempts(i)===least);
+    const kind=index===boundary && !order.some(t=>t.item.kind==='limit')?'limit':'regular';
+    pool=prefer(pool,i=>i.kind===kind);
+    const prior=order.map(t=>contrast(lesson,t.item));
+    pool=prefer(pool,i=>!prior.includes(contrast(lesson,i)));
+    if(index)pool=prefer(pool,i=>contrast(lesson,i)!==prior.at(-1));
+    const item=pool[0];
+    const guided=!index && !stats.active && !rows[item.id]?.weak;
+    items.splice(items.indexOf(item),1);
+    order.push({lesson,item,guided});
   }
-  take(regular,help>0);
-  take(regular,help>1);
-  take(regular,false);
-  take(limit,false);
-  take(regular,false);
   return order;
 }
 
@@ -129,17 +154,29 @@ export function groupRound(st,lessons,group,rand=Math.random){
     return s.weak ? -1 : s.level*10+s.practiced;
   };
   ranked.sort((a,b)=>priority(a)-priority(b));
-  const queues=ranked.map(l=>{
-    const deck=ruleRound(st,l,rand);
-    // Introduce each new rule only once in a group, then ask for transfer.
-    const order=ruleStats(st,l).level>=2 ? [0,3,1,2,4] : [0,2,3,4,1];
-    return order.map((index,i)=>({...deck[index],guided:i===0 && deck[index].guided}));
-  });
-  const out=[];
-  while(out.length<group.size && queues.some(q=>q.length)){
-    for(const q of queues)if(q.length && out.length<group.size)out.push(q.shift());
+  const queues=ranked.map((l,i)=>ruleRound(st,l,rand,
+    Math.floor(group.size/ranked.length)+Number(i<group.size%ranked.length)));
+  // Practise a second example while the pattern is fresh, then revisit it
+  // after a different rule. A focused sheet draws from the same rotation.
+  return queues.flatMap(q=>q.splice(0,2)).concat(queues.flat());
+}
+
+// A failed transformation can guide the next *selection* of words, never
+// its grade. Retain the exact underlying sense and skip proven words.
+export function ruleVocabulary(st,tasks){
+  const cards=[],focus=new Set();
+  for(const {lesson,item} of tasks){
+    const row=st.ruleProgress?.[lesson.id]?.[item.id];
+    const card=ruleWord(lesson,item);
+    if(!card || cards.includes(card))continue;
+    const e=evidenceFor(st,card);
+    if(!e.missed && (e.recalled || e.known))continue;
+    if(row?.weak)focus.add(card);
+    cards.push(card);
   }
-  return out;
+  // Keep the existing review order inside each tier.
+  const priority=card=>reviewPriority(st,card)+(focus.has(card)?10:0);
+  return {cards,focus,priority};
 }
 
 // A different real verb in the right construction can be a vocabulary
@@ -147,6 +184,7 @@ export function groupRound(st,lessons,group,rand=Math.random){
 export function otherBase(task,input,catalog){
   const {lesson,item}=task;
   if(lesson.type!=='construction' || !item.base)return;
-  const text=input.trim().toLowerCase().replace(/[.?!]+$/,'');
-  return catalog.find(c=>c.base && c.base!==item.base && c.kind===item.kind && c.answer===text);
+  return catalog.find(c=>c.base && c.base!==item.base && c.kind===item.kind &&
+    (checkWord(input,{es:c.answer})==='exact' ||
+      checkWord(input,{es:item.prompt.replace('___',c.answer)})==='exact'));
 }

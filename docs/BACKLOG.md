@@ -4,8 +4,13 @@
 
 ## Current priorities
 
-Carry forward after Pista, in dependency order. Continue software work independently of phone checks.
+Carry forward after Rumba, in dependency order. Continue software work independently of phone checks.
 
+- [x] **Return without a forced warm-up.** Three linked sessions, a choice to go straight to sentences, unrestricted grammar rounds, optional blocks, relevant rule vocabulary and one-tap Sprint. Keep [Pista](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/tree/f0f47ae) for comparison.
+- [ ] **Measure transfer before extending.** Try a new invitation and a café exchange after a break. Check if the second detail follows naturally, which French cue caused an unanticipated answer, and whether help or a word lookup was used. The 20-minute estimate needs real timing. Consider a fourth route only after this trial.
+- [x] **Verb discovery.** Combine an infinitive and a supported tense in search. Check *tener au passé* and *futur proche de hablar*.
+- [ ] **Tense coverage.** The imperfect is outside the five available drill families. Verify forms, spoken examples and migration before offering a new tense.
+- [ ] **Further rule practice.** Validate a mixed transfer question after a delay. Review vocabulary mappings for the two contrast lessons before offering a word detour for those lessons alone. Preserve rule and word evidence separately. Expand the catalog only after the individual practice mechanism fits.
 - [x] **Clarity of the next step.** Test [the proposed routes](NEXT-STEP.md) using one new and one returning learner profile. Check how quickly someone can resume their goal, start a chosen verb, and understand how to advance a word into Sprint. Avoid adding another menu of competing tools.
 - [x] **Linked objectives.** [Cali](NEXT-STEP.md) has four goals, optional jumps, an independent bookmark per goal, search and contextual nudges. Completion and independent production have separate indicators.
 - [x] **Focused support.** [Pista](NEXT-STEP.md) gives targeted retries in Cali, an ungraded word-order exercise, and short drills from unresolved vocabulary and conjugation errors.
@@ -20,7 +25,7 @@ Carry forward after Pista, in dependency order. Continue software work independe
 - [ ] **Tune review and pace.** Check whether a learner who knows a shortcut but misses vocabulary gets enough recall of the base words. Verify visibility of the gauge wherever intake changes. Watch for unnecessary headings, duplicate feedback and one-letter dead ends in other modes at 360 px. Keep Sprint separate.
 - [ ] **Phone validation.** On Android try recognition, keyboard dictation, automatic model, Continue, a ten-word break and returning from another app. Distinguish system audio focus from a restarted Sprint. Check optional human cheers with the spoken voice off by default.
 
-- **Practice recommendations.** Puentes offers nouns or adjectives after shortcut transfer. Next evaluate whether repeated misses come from an unfamiliar word, spelling or an unsupported answer. Extend only reviewed contrasts. Keep automatic pronunciation diagnoses out of ordinary speech recognition.
+- **Practice recommendations.** Rumba offers the reviewed base words from the current series, weighted toward missed examples. Next evaluate whether repeated misses come from an unfamiliar word, spelling or an unsupported answer. Extend only reviewed contrasts. Keep automatic pronunciation diagnoses out of ordinary speech recognition.
 - **Translation quality.** Expand the sampled coverage check to more regional phrases and imported forms. Test meaning in context separately. Live answer buttons still select a response. Explore a separate definition gesture if needed.
 
 Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are topic references.

@@ -7,15 +7,15 @@ import { openGate, landmark } from './map.js';
 import { openDrill } from './drill.js';
 
 const icons = {
-  path:'path',rules:'lightbulb',mywords:'book-open',memory:'arrow-counter-clockwise',sounds:'speaker-high',free:'chats',venue:'path', section:'books', topic:'notebook', collection:'heart',
+  session:'path',path:'path',rules:'lightbulb',mywords:'book-open',memory:'arrow-counter-clockwise',sounds:'speaker-high',free:'chats',venue:'path', section:'books', topic:'notebook', collection:'heart',
   unit:'compass', page:'map-trifold', verb:'clock-countdown', drill:'pencil', mode:'chats', roulette:'shuffle',
 };
 const suggested = ['émotions','gym','conjugaison','corps'].map(q=>suggestions(q)[0]);
-const layers = ['path','rules','sounds','verb','unit','drill'];
+const layers = ['session','path','rules','sounds','verb','unit','drill'];
 
 // Store navigation only in session history. The search does not send a query
 // to a server or include it in the URL, progress record or backup.
-export function setupSearch({st,route,startPath,startRules,startCourse,startDrill,startFree,startPhrases,startMemory,startWords}) {
+export function setupSearch({st,route,startSession,startPath,startRules,startCourse,startDrill,startFree,startPhrases,startMemory,startWords}) {
   const root = document.getElementById('v-search');
   const input = document.getElementById('global-query');
   const content = document.getElementById('search-content');
@@ -51,7 +51,8 @@ export function setupSearch({st,route,startPath,startRules,startCourse,startDril
   };
 
   function showLayer(hit) {
-    if(hit.kind==='path') startPath();
+    if(hit.kind==='session') startSession(hit.id);
+    else if(hit.kind==='path') startPath();
     else if (hit.kind==='rules') startRules(hit.lesson);
     else if (hit.kind==='sounds') openSounds();
     else if (hit.kind==='verb') verbButton(hit.inf,{card:hit.card,tense:hit.tense,person:hit.person}).click();
@@ -123,10 +124,10 @@ export function setupSearch({st,route,startPath,startRules,startCourse,startDril
       btn.dataset.kind=hit.kind;
       const icon = hit.icon || icons[hit.kind];
       btn.innerHTML='<span><svg aria-hidden="true"><use href="assets/symbols.svg#'+icon+'"/></svg></span><span><b></b><small></small></span><span aria-hidden="true">›</span>';
-      if (hit.kind==='venue' || hit.kind==='unit') {
+      if (hit.kind==='venue' || hit.kind==='unit' || hit.kind==='session') {
         const image = new Image(46,46);
         image.alt = '';
-        image.src = hit.kind==='unit' ? landmark(hit.unit) : venueArt(hit.slug);
+        image.src = hit.kind==='session' ? 'assets/topics/'+hit.art+'.webp' : hit.kind==='unit' ? landmark(hit.unit) : venueArt(hit.slug);
         btn.firstElementChild.replaceChildren(image);
       }
       btn.querySelector('b').textContent=hit.title;

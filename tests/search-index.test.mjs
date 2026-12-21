@@ -117,6 +117,16 @@ test('each place has a unique route, icon and direct shortcuts to every activity
 });
 
 import { suggestions } from '../js/search-index.js';
+test('all course lessons and mixed challenges are individually reachable from compact search', () => {
+  assert.deepEqual(suggestions('défi passé').map(hit=>hit.unit),[3,4]);
+  units.forEach((u,unit)=>{
+    [...u.rounds.map(r=>r.title),'défi '+u.title].forEach((query,round)=>{
+      const hit=suggestions(query).find(h=>h.kind==='unit');
+      assert.deepEqual([hit?.unit,hit?.round],[unit,round],query);
+    });
+  });
+});
+
 test('global suggestions are short, category-first and free of individual vocabulary rows', () => {
   for (const q of ['a','verbes','émo','cours','boissons','gym','musique','salsa','animaux','futur',
     'genou','café noir','tinto','el jaguar','tom','pays','abcxyz','',...facets.map(f=>f.title)]) {

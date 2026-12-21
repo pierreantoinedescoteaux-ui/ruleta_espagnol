@@ -3,6 +3,7 @@
 import { places } from './catalog.js';
 import { resolveVerb } from './verb-roster.js';
 import { family, conjugate, regular } from './conjugate.js';
+import { passedRound } from './store.js';
 
 export const venueArt = slug => `assets/cities/${slug}.webp`;
 export const slugs = places.map(place => place.slug);
@@ -39,8 +40,8 @@ export function guidance(st, inf, tense, person) {
   if (regular(verb,tense)[person] !== conjugate(verb,tense)[person]) return 'exception';
   const ending = family(verb);
   const round = ['ar','er','ir'].indexOf(ending);
-  const threshold = {pres:1+round,pret:13+round,irA:9,fut:21}[tense];
-  if (st.course >= threshold) return 'known';
+  const step = {pres:round,pret:12+round,irA:8,fut:20}[tense];
+  if (step != null && passedRound(st,step)) return 'known';
   const forms = new Set(), verbs = new Set();
   for(const [key, row] of Object.entries(st.items)){
     const [base,time,f] = key.split('|');

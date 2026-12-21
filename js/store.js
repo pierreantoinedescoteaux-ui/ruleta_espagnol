@@ -26,7 +26,7 @@ export function previewSeed(keys,storage){
     try{data=JSON.parse(raw)}catch{continue}
     if(!data || typeof data!=='object' || Array.isArray(data))continue;
     first??=raw;
-    if(data.xp || data.total || data.course || data.cafeBest!=null ||
+    if(data.xp || data.total || data.course || data.coursePassed?.length || data.cafeBest!=null ||
       data.notebook?.cards?.length || Object.keys(data.notebook?.notes || {}).length ||
       ['items','ruleProgress','evidence','wordReview','saved','flowSkills','badges','repairs'].some(k=>Object.keys(data[k] || {}).length) ||
       Object.values(data.topicProgress || {}).some(topic=>Object.keys(topic?.records || {}).length))return raw;
@@ -48,13 +48,38 @@ export function today(d = new Date()) {
 const validBadges = (badges) => Array.isArray(badges) && badges.every((id) => typeof id === 'string');
 
 const validBest = n => Number.isInteger(n) && n >= 0 && n <= 5;
-const validCourse = (course) => Number.isInteger(course) && course >= 0 && course <= 24;
+const courseLength = 24;
+const validStep = n => Number.isInteger(n) && n >= 0 && n < courseLength;
+export const passedRound = (st, step) => validStep(step) && (step < st.course || !!st.coursePassed?.includes(step));
 
-// Six units of four rounds. Replays and out-of-order rounds cannot unlock a new round.
+// Old saves contain just the consecutive prefix. Keep only additional wins
+// beyond its first gap. The optional resume position never counts as a win.
+function readCourse({course = 0, coursePassed = [], courseStep = null}, strict = false) {
+  if (!validStep(course) && course !== courseLength) {
+    if (strict) throw new Error('Fichier invalide');
+    course = 0;
+  }
+  const extras = Array.isArray(coursePassed) ? coursePassed.filter(n => validStep(n) && n > course) : [];
+  const wins = [...new Set(extras)].sort((a,b) => a-b);
+  const resume = validStep(courseStep) && courseStep >= course && !wins.includes(courseStep) ? courseStep : null;
+  if (strict && (!Array.isArray(coursePassed) || wins.length !== coursePassed.length || resume !== courseStep)) {
+    throw new Error('Fichier invalide');
+  }
+  return {course, coursePassed:wins, courseStep:resume};
+}
+
 export function advanceCourse(st, i, j, score) {
-  if (!Number.isInteger(i) || i < 0 || i > 5 || !Number.isInteger(j) || j < 0 || j > 3) return false;
-  if (st.course !== i * 4 + j || (score !== 4 && score !== 5)) return false;
-  st.course++;
+  if (!Number.isInteger(i) || i < 0 || i >= courseLength/4 || !Number.isInteger(j) || j < 0 || j > 3) return false;
+  const step = i * 4 + j;
+  if (passedRound(st,step) || (score !== 4 && score !== 5)) return false;
+  const wins = new Set(st.coursePassed);
+  wins.add(step);
+  while (wins.delete(st.course)) st.course++;
+  st.coursePassed = [...wins].sort((a,b) => a-b);
+  // Continue from the selected lesson. At the end, return to the first gap.
+  let next = step + 1;
+  while (next < courseLength && passedRound(st,next)) next++;
+  st.courseStep = next < courseLength ? next : null;
   return true;
 }
 
@@ -88,7 +113,7 @@ export function load() {
     cafeBest: validBest(s.cafeBest) ? s.cafeBest : null,
     items: s.items || {},
     badges: validBadges(s.badges) ? s.badges : [],
-    course: validCourse(s.course) ? s.course : 0,
+    ...readCourse(s),
   };
 }
 
@@ -263,8 +288,8 @@ export function importData(text) {
   o.data.cafeBest ??= null;
   if (!validBadges(o.data.saved) || (o.data.cafeBest !== null && !validBest(o.data.cafeBest))) throw new Error('Fichier invalide');
   if (o.data.badges === undefined) o.data.badges = [];
-  if (o.data.course === undefined) o.data.course = 0;
-  if (!validBadges(o.data.badges) || !validCourse(o.data.course)) throw new Error('Fichier invalide');
+  if (!validBadges(o.data.badges)) throw new Error('Fichier invalide');
+  Object.assign(o.data,readCourse(o.data,true));
   if (o.data.settings) o.data.settings=settingsWithCurrentPool(o.data.settings);
   return o.data;
 }

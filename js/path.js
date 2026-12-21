@@ -3,25 +3,57 @@
 import { uniqueCards } from './catalog.js';
 import { checkWord, recordWord } from './review.js';
 
+const capitalize=s=>s[0].toUpperCase()+s.slice(1);
+// Reorder whole, reviewed phrases only. The person, place and time stay
+// tied to the French cue. Preposition alternatives are specific to a place.
+const places=new Map([
+  ['por el parque','en el parque'],['por el barrio','en el barrio'],
+  ['frente al estadio','delante del estadio'],['al lado de la fuente','junto a la fuente']
+]);
+function locations(place){
+  return places.has(place)?[place,places.get(place)]:[place];
+}
+
 export const stops=[
-  {id:'meet',forms:[['llamar',0],['ser',0]],title:'Se présenter',short:'Rencontre',topic:'theme-30',
+  {id:'meet',forms:[['llamar',0],['ser',0]],title:'Se présenter',short:'Dire son nom',topic:'theme-30',
     prompt:['¡Hola! ¿Cómo te llamas? ¿De dónde eres?', 'Salut ! Comment tu t’appelles ? Tu viens d’où ?'],
     left:['Dani','Ana','Luis'],right:[['Montreal','Montréal'],['Cali','Cali'],['Medellín','Medellín']],
+    variants:(name,[city])=>['soy de ','vengo de '].flatMap(origin=>[
+      'Me llamo '+name+' y '+origin+city+'.',
+      'Yo me llamo '+name+' y '+origin+city+'.',
+      capitalize(origin)+city+' y me llamo '+name+'.'
+    ]),
     build:(name,[city,fr])=>[['Me llamo',name,'y soy de',city],
       'Je m’appelle '+name+' et je viens de '+fr+'.',['me llamo']]},
-  {id:'invite',forms:[['querer',1]],title:'Inviter à courir',short:'Courir',topic:'run',
+  {id:'invite',forms:[['querer',1]],title:'Inviter à courir',short:'Inviter',topic:'run',
     prompt:['¿Qué plan propones?', 'Tu proposes quoi ?'],
     left:['por el parque','por el barrio','por la orilla del río'],right:['el viernes','el sábado','después del trabajo'],
+    variants:(place,day)=>locations(place).flatMap(where=>
+      ['quieres correr','quieres ir a correr','tú quieres correr'].flatMap(invite=>[
+        '¿'+capitalize(invite)+' '+where+' '+day+'?',
+        '¿'+capitalize(invite)+' '+day+' '+where+'?',
+        capitalize(day)+', ¿'+invite+' '+where+'?'
+      ])),
     build:(place,day,fr)=>[['¿Quieres','correr',place,day+'?'],
       'Tu veux courir '+fr(place)+' '+fr(day)+' ?',['correr',place,day]]},
-  {id:'time',forms:[['ver',3]],title:'Fixer le rendez-vous',short:'Heure',topic:'theme-26',
+  {id:'time',forms:[['ver',3]],title:'Fixer le rendez-vous',short:'Se retrouver',topic:'theme-26',
     prompt:['¡De una! ¿A qué hora y dónde nos vemos?', 'Ça marche ! À quelle heure et où on se retrouve ?'],
     left:['a la una','a las ocho y cuarto','a las cuatro y media'],right:['frente al estadio','cerca del puente','al lado de la fuente'],
+    variants:(time,place)=>locations(place).flatMap(where=>
+      ['nos vemos','nos encontramos'].flatMap(meet=>[
+        capitalize(meet)+' '+time+' '+where+'.',
+        capitalize(meet)+' '+where+' '+time+'.',
+        capitalize(time)+' '+meet+' '+where+'.',
+        capitalize(where)+' '+meet+' '+time+'.'
+      ])),
     build:(time,place,fr)=>[['Nos vemos',time,place],
       'On se retrouve '+fr(time)+' '+fr(place)+'.',[time,place]]},
-  {id:'cafe',forms:[['pedir',0]],title:'Au café',short:'Café',topic:'coffee',
+  {id:'cafe',forms:[['pedir',0]],title:'Commander au café',short:'Commander',topic:'coffee',
     prompt:['¿Qué me recomiendas aquí?', 'Tu me conseilles quoi ici ?'],
     left:['un café con leche','un chocolate caliente','un jugo de maracuyá'],right:['una galleta','un pan de queso','un cruasán'],
+    variants:(drink,food)=>['¿Te pido ','¿Quieres que te pida '].flatMap(order=>[
+      order+drink+' y '+food+'?',order+food+' y '+drink+'?'
+    ]),
     build:(drink,food,fr)=>[['¿Te pido',drink,'y',food+'?'],
       'Je te commande '+fr(drink)+' et '+fr(food)+' ?',[drink,food]]}
 ];
@@ -31,12 +63,26 @@ const cards=new Map(uniqueCards.map(c=>[c.es,c]));
 export function progressAt(st,pos){
   const row=st.settings.caliRoute?.steps?.[stops[pos].id];
   return {turn:[1,2].includes(row?.turn)?row.turn:0,cycle:[1,2].includes(row?.cycle)?row.cycle:0,
-    done:row?.done===true,solo:row?.solo===true};
+    done:row?.done===true,solo:row?.solo===true,helped:row?.helped===true};
 }
 export function pathState(st){
   const pos=Math.max(0,stops.findIndex(s=>s.id===st.settings.caliRoute?.id));
   const steps=stops.map((_,i)=>progressAt(st,i));
   return {pos,steps,...steps[pos]};
+}
+
+function writePath(st,pos,steps){
+  st.settings.caliRoute={id:stops[pos].id,steps:Object.fromEntries(stops.map((s,i)=>[s.id,steps[i]]))};
+}
+
+// Save the attempted stop, never the reply. Seeing help or a correction
+// still counts as assistance if the learner leaves before trying again.
+export function rememberPathAttempt(st,pos,helped=false){
+  const {steps}=pathState(st);
+  if(st.settings.caliRoute?.id===stops[pos].id && (!helped || steps[pos].helped))return false;
+  steps[pos].helped ||= helped;
+  writePath(st,pos,steps);
+  return true;
 }
 
 export function pathTask(pos,turn,cycle=0){
@@ -47,23 +93,36 @@ export function pathTask(pos,turn,cycle=0){
   const [bits,fr,keys]=stop.build(left,right,key=>cards.get(key).fr);
   const es=bits.join(' ')+(bits.at(-1).endsWith('?')?'':'.');
   const forms=stop.forms.map(([inf,person])=>({inf,person,tense:'pres'}));
-  return {bits,es,fr,forms,cards:keys.map(k=>cards.get(k)),stop};
+  const alternatives=stop.variants(left,right).filter(line=>line!==es);
+  return {bits,es,fr,forms,cards:keys.map(k=>cards.get(k)),stop,alternatives};
 }
 
+export function pathSolution(task,text,spoken=false){
+  return [task.es,...(task.alternatives || [])].find(es=>{
+    const grade=checkWord(text,{es});
+    return grade==='exact' || (spoken && grade==='accent');
+  });
+}
 export function pathMatch(task,text,spoken=false){
-  const grade=checkWord(text,task);
-  return grade==='exact' || (spoken && grade==='accent');
+  return !!pathSolution(task,text,spoken);
 }
 
-export function advancePath(st,pos,turn,cycle,solo){
+export function advancePath(st,pos,turn,cycle,solo,solution){
   const {steps}=pathState(st);
   const task=pathTask(pos,turn,cycle);
-  for(const card of task.cards)recordWord(st,card,solo && turn===2?'recalled':'guided');
   const row=steps[pos];
+  solo=solo && !row.helped;
+  // An acceptable paraphrase can omit a study item. Never award the
+  // original card for saying a different expression, e.g. en el parque.
+  const accepted=(solution || task.es).toLowerCase();
+  for(const card of task.cards){
+    if(accepted.includes(card.es))recordWord(st,card,solo?'recalled':'guided');
+  }
+  row.helped=false;
+  row.solo ||= solo;
   row.turn=(turn+1)%3;
   if(turn===2){
     row.done=true;
-    row.solo ||= solo;
     row.cycle=(cycle+1)%3;
   }
   const complete=steps.every(s=>s.done);
@@ -72,10 +131,10 @@ export function advancePath(st,pos,turn,cycle,solo){
     const order=stops.map((_,i)=>(pos+1+i)%stops.length);
     next=order.find(i=>steps[i].turn || !steps[i].done) ?? order.find(i=>!steps[i].solo) ?? order[0];
   }
-  const xp=turn===2 && solo?5:2;
+  const xp=solo?5:2;
   st.xp+=xp;
-  st.settings.caliRoute={id:stops[next].id,steps:Object.fromEntries(stops.map((s,i)=>[s.id,steps[i]]))};
-  return {next,xp,complete,count:steps.filter(s=>s.solo).length};
+  writePath(st,next,steps);
+  return {next,xp,solo,complete,count:steps.filter(s=>s.solo).length};
 }
 
 // Offer a bridge only after independent practice in the corresponding topic.

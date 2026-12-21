@@ -10,6 +10,23 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def course_turn(page, tense, correct=True):
+    page.wait_for_selector('#r-subj.land')
+    # The Node suites check linguistic accuracy independently of this UI check.
+    answer = page.evaluate("""async tense=>{
+        const {conjugate}=await import('./js/conjugate.js');
+        const {VERBS,SUBJECTS}=await import('./js/verbs.js');
+        const name=sel=>document.querySelector(sel+' b').textContent;
+        const v=VERBS.find(v=>v.inf===name('#r-verb'));
+        return conjugate(v,tense)[SUBJECTS.find(x=>x.s===name('#r-subj')).f]
+    }""", tense)
+    page.fill('#answer', answer if correct else 'oops')
+    page.click('#type-ask [type=submit]')
+    page.wait_for_selector('#continue')
+    assert ('ok' in page.locator('#verdict').get_attribute('class')) == correct
+    page.click('#continue')
+
+
 def adventure(page, url):
     page.add_init_script("""window.calls=0;
         window.SpeechRecognition=class {
@@ -17,11 +34,12 @@ def adventure(page, url):
             abort(){}
         }""")
     page.goto(url)
-    page.wait_for_selector('#btn-course')
+    page.wait_for_selector('#session-start')
     page.evaluate("""localStorage.setItem("ruleta.v1",JSON.stringify({
         xp:237,course:3,saved:["hola"],cafeBest:4,
         settings:{autoplay:false,sessionMusic:true,autoMic:true}}))""")
     page.reload()
+    page.click('#more-paths summary')
     page.click('#course-book')
     page.click('#course-gate .verb-next')
     assert page.get_attribute('#course-gate', 'data-tense') == 'pret'
@@ -31,20 +49,7 @@ def adventure(page, url):
     assert page.inner_text('#input-swap')=='Micro'
     assert page.evaluate("window.calls")>0
     for turn in range(5):
-        page.wait_for_selector('#r-subj.land')
-        # The Node suites check linguistic accuracy independently of this UI check.
-        answer = page.evaluate("""async()=>{
-            const {conjugate}=await import('./js/conjugate.js');
-            const {VERBS,SUBJECTS}=await import('./js/verbs.js');
-            const name=sel=>document.querySelector(sel+' b').textContent;
-            const v=VERBS.find(v=>v.inf===name('#r-verb'));
-            return conjugate(v,'pres')[SUBJECTS.find(x=>x.s===name('#r-subj')).f]
-        }""")
-        page.fill('#answer', answer if turn else 'oops')
-        page.click('#type-ask [type=submit]')
-        page.wait_for_selector('#continue')
-        assert ('ok' in page.locator('#verdict').get_attribute('class')) == (turn > 0)
-        page.click('#continue')
+        course_turn(page, 'pres', turn > 0)
     page.wait_for_selector('#done-world canvas.ready')
     data = page.evaluate('JSON.parse(localStorage.getItem("ruleta.v1"))')
     assert data['course'] == 4 and data['xp'] > 237
@@ -58,7 +63,8 @@ def adventure(page, url):
     page.wait_for_function('navigator.serviceWorker.controller !== null')
     page.context.set_offline(True)
     page.reload()
-    page.click('a[href="#plaza"]')
+    page.click('#more-paths summary')
+    page.click('#place-open')
     page.click('#places a[href="#situations/gym"]')
     page.click('[data-mode=phrases]')
     page.select_option('.level-pick',index=1)
@@ -74,6 +80,7 @@ def adventure(page, url):
 
 def practice(page, url):
     page.goto(url)
+    page.click('#more-paths summary')
     page.click('#quick-place')
     page.wait_for_selector('.ctx-choices button')
     assert page.locator('.ctx-choices button').count() == 4
@@ -121,9 +128,11 @@ def practice(page, url):
     page.locator('.lex-results .verb-button[aria-label="Conjugaison de tomar"]').first.click()
     page.click('.verb-close')
     page.click('a[data-v=map]')
-    page.click('[data-step="1"]')
-    assert not page.locator('#course-gate footer button').count()
-    page.click('#course-gate header button')
+    page.click('[data-book="1"]')
+    page.click('#course-gate footer button')
+    page.wait_for_selector('#r-subj.land')
+    assert 'Famille -ER' in page.inner_text('#mission-name')
+    page.click('#btn-quit')
     page.click('[data-book="0"]')
     page.click('#course-gate header button')
     page.click('[data-step="0"]')
@@ -273,12 +282,67 @@ def dialogue_lookup(page, url):
     assert '3/4' in page.inner_text('.dialogue h2')
 
 
+def course_jumps(page, url):
+    page.goto(url + '#carte')
+    page.evaluate("""localStorage.setItem('ruleta.v1',JSON.stringify({course:2,xp:237,
+        settings:{mode:'type',autoMic:false,autoplay:false,advanceSeconds:0}}))""")
+    page.reload()
+    page.click('[data-city="3"]')
+    page.click('[data-step="13"]')
+    course_turn(page, 'pret')
+    page.click('#btn-quit')
+    page.wait_for_selector('[data-step="13"][aria-current=step]:focus')
+    assert page.inner_text('.map-head strong') == '2 / 24'
+    page.click('#tabs [data-v=home]')
+    page.reload()
+    page.wait_for_selector('#next-step:visible')
+    assert 'Famille -ER au passé' in page.inner_text('#next-step')
+    page.click('#next-step')
+    for _ in range(5):
+        course_turn(page, 'pret')
+    page.click('#btn-again')
+    page.wait_for_selector('#r-subj.land')
+    assert 'Famille -IR au passé' in page.inner_text('#mission-name')
+    page.click('#btn-quit')
+    page.wait_for_selector('[data-step="14"][aria-current=step]:focus')
+    assert page.locator('[data-unit="3"] .pass').count() == 1
+    assert page.locator('[data-step="13"].pass').count() == 1
+    page.click('#tabs [data-v=home]')
+    page.click('#more-paths summary')
+    page.wait_for_selector('#track i.reached:nth-child(2)')
+    assert page.locator('#track i.reached').count() == 1
+    page.click('#route-open')
+    page.click('#map-tense')
+    page.click('#drill [data-tense=cond]')
+    page.click('#drill .go')
+    page.wait_for_selector('#r-tense.t-cond')
+    page.click('#btn-quit')
+    page.wait_for_selector('#v-map:not([hidden])')
+    page.click('#app-search')
+    page.fill('#global-query','défi futur simple')
+    page.click('.find-result[data-kind=unit]')
+    page.click('#course-gate footer button')
+    for _ in range(5):
+        course_turn(page, 'fut')
+    page.wait_for_selector('#outcome:visible')
+    assert '4 / 24' in page.inner_text('#outcome')
+    page.click('#btn-home')
+    page.wait_for_selector('[data-step="23"].pass:focus')
+    assert page.locator('[data-step].pass').count() == 4
+    assert page.locator('[data-pin].visited').count() == 0
+    data = page.evaluate('JSON.parse(localStorage.getItem("ruleta.v1"))')
+    assert data['course'] == 2 and data['coursePassed'] == [13,23]
+    page.click('#map-resume')
+    page.wait_for_selector('[data-step="2"]:focus')
+
+
 def relief_map(page, url):
     page.goto(url + '#carte')
     page.wait_for_selector('.city-label')
     page.evaluate('Promise.all([...document.querySelectorAll("#v-map img")].map(img=>img.decode()))')
     assert page.locator('[data-city]').count() == 6
     assert page.locator('[data-step]').count() == 24
+    assert page.locator('[data-book]').count() == 24
     page.evaluate('navigator.serviceWorker.register("sw.js").then(()=>true)')
     page.wait_for_function('navigator.serviceWorker.controller !== null')
     page.context.set_offline(True)
@@ -293,6 +357,7 @@ def relief_map(page, url):
             city = page.locator(f'[data-city="{i}"]')
             box = city.bounding_box()
             assert box['width'] >= 44 and box['height'] >= 44
+            assert city.locator('small').inner_text() == page.inner_text(f'[data-unit="{i}"] header b')
             assert city.locator('img').get_attribute('src') == page.get_attribute(f'[data-unit="{i}"] img','src')
             assert page.locator(f'[data-pin="{i}"] .pin-hit').evaluate("""hit => {
               const r=hit.getBoundingClientRect();
@@ -314,6 +379,7 @@ def relief_map(page, url):
         }""",slug)
         page.click('.contexts header a')
     page.click('#tabs [data-v=home]')
+    page.click('#more-paths summary')
     page.wait_for_selector('#place-open img[src="assets/cities/cafe.webp"]')
 
 
@@ -359,7 +425,7 @@ def minimal_settings(page, url):
 def compact_navigation(page, url):
     page.set_viewport_size({'width':320, 'height':640})
     page.goto(url)
-    page.wait_for_selector('#quick-place')
+    page.wait_for_selector('#session-start')
     assert page.locator('#tabs a').count() == 5
 
     def check_icon(selector):
@@ -372,6 +438,8 @@ def compact_navigation(page, url):
 
     for target in [None, '#place-open', '#places a[href="#situations/gym"]',
                    '#tabs [data-v=map]', '#tabs [data-v=errors]', '#tabs [data-v=settings]']:
+        if target=='#place-open':
+            page.click('#more-paths summary')
         if target:
             page.click(target)
         page.wait_for_selector('#app-search')
@@ -866,6 +934,7 @@ def voice_phrases(page, url):
     page.wait_for_selector('.recall .quiz-panel')
     page.click('.recall header button:not(.quick-gear)')
     page.wait_for_selector('#repair-review',state='hidden')
+    page.click('#more-paths summary')
     page.click('#course-book')
     previous=page.inner_text('.verb-sample span')
     page.click('.verb-next')
@@ -1753,7 +1822,7 @@ def supporting_words(page,url):
 
 def path_bridge(page,url):
     page.goto(url)
-    page.wait_for_selector('.cali-start')
+    page.wait_for_selector('#session-start')
     page.evaluate('''async()=>{
       const {load,save}=await import('./js/store.js');
       const st=load();
@@ -1769,13 +1838,14 @@ def path_bridge(page,url):
         page.click('.free-round .quiz-next')
     assert 'Inviter à courir' in page.inner_text('.round-summary .quiz-next')
     page.click('.round-summary .quiz-next')
-    page.wait_for_selector('.cali-model')
-    assert 'Courir' in page.inner_text('.cali header')
-    page.locator('.cali-steps').get_by_text('De mémoire').click()
+    page.wait_for_selector('.cali input')
+    assert 'Inviter à courir' in page.inner_text('.cali header')
     page.fill('.cali input','Yo')
     page.press('.cali input','Enter')
     page.wait_for_selector('.cali .correction')
     page.locator('.cali').get_by_text('Réessayer').click()
+    page.wait_for_selector('.cali input')
+    page.locator('.cali-steps').get_by_text('Blocs').click()
     assert page.locator('.cali-tray button').count()==4
     page.click('.cali header [aria-label=Fermer]')
     assert 'Course à pied' in page.inner_text('#next-step')
@@ -1784,7 +1854,7 @@ def path_bridge(page,url):
 def pista(page,url):
     page.set_viewport_size({'width':360,'height':780})
     page.goto(url)
-    page.wait_for_selector('.cali-start')
+    page.wait_for_selector('#session-start')
     page.evaluate("""async()=>{
       const {load,save}=await import('./js/store.js');
       const st=load();
@@ -1792,9 +1862,11 @@ def pista(page,url):
       save(st);
     }""")
     page.reload()
+    page.click('#speaking')
     page.locator('.cali-list button').nth(1).click()
-    for text,hint in [('Quiero correr por el parque el sábado','querer'),('Quieres correr por el barrio el sábado','dans le parc'),('El sábado quieres correr por el parque','ordre du modèle')]:
-        page.locator('.cali-steps').get_by_text('De mémoire').click()
+    for text,hint in [('Quiero correr por el parque el viernes','querer'),('Quieres correr por el barrio el viernes','dans le parc'),('Correr quieres por el parque el viernes','ordre du modèle')]:
+        if page.locator('.cali-steps').get_by_text('De mémoire').is_enabled():
+            page.locator('.cali-steps').get_by_text('De mémoire').click()
         page.fill('.cali input',text)
         page.press('.cali input','Enter')
         assert hint in page.inner_text('.cali .coach-issue')
@@ -1809,13 +1881,14 @@ def pista(page,url):
         assert page.eval_on_selector('.cali','el=>el.scrollWidth<=el.clientWidth')
         page.locator('.cali-steps').get_by_text('Modèle').click()
     page.locator('.cali-steps').get_by_text('De mémoire').click()
-    page.fill('.cali input','Quieres correr por el barrio el sábado')
+    page.fill('.cali input','Quieres correr por el barrio el viernes')
     page.press('.cali input','Enter')
     page.locator('.cali').get_by_text('Compléter la phrase').click()
     page.fill('.cali input','por el parque')
     page.press('.cali input','Enter')
     assert 'Sans aide' not in page.inner_text('.cali .quiz-panel')
     page.click('.cali header [aria-label=Fermer]')
+    page.click('#speech-shelf header [aria-label=Fermer]')
     page.click('[data-free=run]')
     flow_mode(page,'full')
     row=flow_phrase(page)
@@ -1837,6 +1910,7 @@ def pista(page,url):
     }""")
     page.reload()
     page.click('#tabs [data-v=errors]')
+    page.wait_for_selector("#focus-review:visible")
     assert '2 formes' in page.inner_text('#focus-review')
     page.click('#focus-review')
     for score in (0,3):
@@ -1861,7 +1935,7 @@ def pista(page,url):
 
 def advice_round(page,url):
     page.goto(url)
-    page.wait_for_selector('.cali-start')
+    page.wait_for_selector('#session-start')
     page.evaluate("""async()=>{
       const {load,save}=await import('./js/store.js');
       const st=load();
@@ -1890,7 +1964,7 @@ def advice_round(page,url):
 def hilo(page,url):
     page.set_viewport_size({'width':360,'height':780})
     page.goto(url)
-    page.wait_for_selector('.cali-start')
+    page.wait_for_selector('#session-start')
     page.evaluate("""async()=>{
       const {load,save}=await import('./js/store.js');
       const st=load();
@@ -1898,13 +1972,16 @@ def hilo(page,url):
       save(st);
     }""")
     page.reload()
+    page.click('#speaking')
     page.click('.cali-start')
     for pos in range(4):
         for turn in range(3):
             item=page.evaluate("""async ([i,t])=>(await import('./js/path.js')).pathTask(i,t)""",[pos,turn])
             assert page.inner_text('.cali h2')==item['fr']
             assert page.evaluate("document.querySelector('.cali').scrollWidth<=document.querySelector('.cali').clientWidth")
+            page.wait_for_selector('.cali input')
             if turn<2:
+                page.locator('.cali-steps').get_by_text('Blocs').click()
                 for text in item['bits']:
                     page.locator('.cali-tray').get_by_text(text,exact=True).click()
                 page.click('.cali-work .quiz-next')
@@ -1916,6 +1993,7 @@ def hilo(page,url):
             if (pos,turn)==(0,0):
                 page.click('.cali header [aria-label="Fermer"]')
                 page.reload()
+                page.click('#speaking')
                 page.click('.cali-start')
             elif (pos,turn)!=(3,2):
                 page.click('.cali .quiz-next')
@@ -1923,10 +2001,11 @@ def hilo(page,url):
     page.click('.cali header [aria-label="Fermer"]')
     page.wait_for_selector('.cali-list i')
     assert page.locator('.cali-list i').count()==4
+    page.click('#speech-shelf header [aria-label=Fermer]')
     page.click('#app-search')
     page.fill('#global-query','parcours guidé')
     page.locator('#search-content button').first.click()
-    page.wait_for_selector('.cali-model')
+    page.wait_for_selector('.cali input')
     page.click('.cali header [aria-label="Fermer"]')
     page.wait_for_selector('#global-query')
     assert page.input_value('#global-query')=='parcours guidé'
@@ -1935,12 +2014,14 @@ def hilo(page,url):
 def seguir(page,url):
     page.set_viewport_size({'width':360,'height':780})
     page.goto(url+'#accueil')
-    page.wait_for_selector('.cali-start')
+    page.wait_for_selector('#session-start')
+    page.click('#speaking')
     assert 'Se présenter' in page.inner_text('.cali-start')
     page.click('.cali-start')
-    page.wait_for_selector('.cali-model')
+    page.wait_for_selector('.cali input')
     page.click('.cali header [aria-label=Fermer]')
     page.wait_for_selector('.cali',state='detached')
+    page.click('#speech-shelf header [aria-label=Fermer]')
     page.click('[data-free=run]')
     flow_mode(page,'words')
     page.locator('.free-round .quiz-choices button').first.click()
@@ -1982,13 +2063,14 @@ def seguir(page,url):
     page.click('.free-round header [aria-label=Fermer]')
     page.click('#rules-open')
     page.click('[data-group="context"]')
+    page.get_by_role('button',name='Voir les choix',exact=True).click()
     page.locator('.rule-room .quiz-choices button').first.click()
     page.wait_for_selector('.rule-room .rule-result')
     page.click('.rule-room header [aria-label=Fermer]')
     page.wait_for_selector('.rule-room',state='detached')
     assert 'Choisir en contexte' in page.inner_text('#next-step')
     page.click('#next-step')
-    page.wait_for_selector('.rule-room .quiz-choices button')
+    page.wait_for_selector('.rule-room .rule-form input')
 
 
 def rumbo(page,url):
@@ -2159,10 +2241,10 @@ def puentes(page,url):
     assert 'étudier' in tap('.rule-equation b',2)
     page.click('.word-gloss .verb-button')
     page.click('.verb-close')
-    # Replay a particular bus exercise after two guided questions.
+    # Replay a particular bus exercise after the model and a contrasting example.
     page.evaluate('''()=>{
         const random=Math.random;
-        try { Math.random=()=>.23;document.querySelector('.rule-start').click(); }
+        try { Math.random=()=>.25;document.querySelector('.rule-start').click(); }
         finally { Math.random=random }
     }''')
     for _ in range(2):
@@ -2218,12 +2300,18 @@ def claves(page,url):
         for question in range(5):
             answer=page.evaluate("""async id=>{
               const lesson=(await import('./js/rule-data.js')).lessons.find(l=>l.id===id)
-              return lesson.items.find(i=>i.cue.replace(' en -mente','')===document.querySelector('.rule-cue').textContent.replace(' en -mente','')).answer
+              return lesson.items.find(i=>(lesson.ending?i.fr:i.cue)===document.querySelector('.rule-cue').textContent).answer
             }""",rule)
             assert modal.evaluate('el=>el.scrollWidth<=el.clientWidth')
-            if question<2:
+            assert modal.locator('.rule-form input').is_visible()
+            assert modal.locator('.rule-guide:visible').count()==int(question==0)
+            if rule=='estar' and question<2:
+                modal.get_by_role('button',name='Voir les choix').click()
                 modal.get_by_role('button',name=answer,exact=True).click()
             else:
+                if rule=='mente' and question==0:
+                    modal.get_by_role('button',name='Indice').click()
+                    assert '•' in modal.locator('.rule-letters').inner_text()
                 if rule=='mente' and question==2:
                     modal.locator('.lookup-open').click()
                     page.fill('#word-lookup input','rapide')
@@ -2237,7 +2325,7 @@ def claves(page,url):
         assert 'En autonomie' in modal.inner_text()
         modal.get_by_role('button',name='Toutes les règles',exact=True).click()
     modal.locator('.rule-mix').click()
-    modal.get_by_role('button',name='Voir les choix').click()
+    modal.locator('.rule-tools button').first.click()
     modal.locator('.rule-pass').click()
     assert modal.locator('.rule-result.retry').count()==1
     page.reload()
@@ -2256,11 +2344,104 @@ def claves(page,url):
     assert modal.evaluate('el=>el.scrollWidth<=el.clientWidth')
 
 
+def session_search(page,url):
+    page.set_viewport_size({'width':360,'height':780})
+    page.goto(url)
+    page.click('#app-search')
+    page.fill('#global-query','tener au passé')
+    page.locator('.find-result').first.click()
+    page.wait_for_selector('dialog.verb-sheet[data-tense=pret]')
+    assert page.inner_text('dialog.verb-sheet h2')=='tener'
+    page.click('.verb-close')
+    page.wait_for_function("history.state.layer==null")
+    page.fill('#global-query','ma séance')
+    assert page.locator('.find-result[data-kind=session]').count()==3
+    page.locator('.find-result').get_by_text('Un café à deux',exact=True).click()
+    page.click('.fast-forward')
+    assert 'Trouver une table' in page.inner_text('.guided-session header')
+    page.go_back()
+    page.wait_for_selector('.guided-session',state='detached')
+    assert page.input_value('#global-query')=='ma séance'
+    page.click('#search-back')
+    page.wait_for_selector('#session-start progress')
+    assert 'Trouver une table' in page.inner_text('#session-start')
+
+
+def rumba(page,url):
+    page.set_viewport_size({'width':390,'height':844})
+    page.goto(url)
+    page.wait_for_selector('#session-start')
+    page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const st=load();
+      Object.assign(st.settings,{autoMic:false,advanceSeconds:0,autoplay:false,sound:false});
+      save(st);
+    }""")
+    page.reload()
+    page.click('#session-start')
+    def current():
+        return page.evaluate("""async ()=>{
+          const st=(await import('./js/store.js')).load();
+          const plan=(await import('./js/journey.js')).journeyFor(st,st.settings.sessionId);
+          const {stage,cursor,results}=plan.state;
+          const t=plan.stages[stage].tasks[cursor];
+          return {stage,cursor,results,xp:st.xp,es:t?.row?.es || t?.card.es};
+        }""")
+    def close():
+        page.click('.guided-session header [aria-label=Fermer]')
+        page.wait_for_selector('.guided-session',state='detached')
+    for stage in range(3):
+        assert page.locator('.session-cards button').count()==4
+        page.click('.session-begin')
+        for cursor in range(10):
+            state=current()
+            assert (state['stage'],state['cursor'])==(stage,cursor)
+            if (stage,cursor)==(0,4):
+                page.click('.session-help summary')
+                page.wait_for_function("JSON.parse(localStorage.getItem('ruleta.v1')).settings.sessions.run.aided")
+                close()
+                page.reload()
+                page.wait_for_selector('#session-start progress')
+                page.click('#session-start')
+                assert current()==state
+            if cursor>=8:
+                assert page.locator('.session-partner b').is_visible()
+            assert page.eval_on_selector('.guided-session','el=>el.scrollWidth<=el.clientWidth')
+            page.fill('.guided-session input',state['es'])
+            page.press('.guided-session input','Enter')
+            page.click('.guided-session section > .quiz-next')
+        assert current()['cursor']==10
+        if stage<2:
+            page.click('.session-next')
+    assert '17 phrases' in page.inner_text('.session-score')
+    assert '+147 XP' in page.inner_text('.session-score')
+    assert current()['xp']==147
+    page.click('.session-sprint')
+    page.wait_for_selector('.sprint-lengths')
+    page.click('.sprint header [aria-label="Fermer le sprint"]')
+    page.locator('.guided-session').get_by_text('Terminer',exact=True).click()
+    page.wait_for_selector('#session-start:has-text("Un café à deux")')
+    page.click('#session-pick')
+    page.locator('.session-option').nth(2).click()
+    page.click('.fast-forward')
+    assert current()['cursor']==4 and current()['xp']==147
+    page.fill('.guided-session input','¡Qué alivio!')
+    page.press('.guided-session input','Enter')
+    page.wait_for_selector('.guided-session .free-line.correct')
+    assert current()['results']==['ssssr']
+    close()
+    page.click('#session-start')
+    assert current()['cursor']==5
+    close()
+    page.click('#music-sprint')
+    page.wait_for_selector('.sprint-lengths')
+
+
 def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [claves, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [claves, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

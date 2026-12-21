@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { advancePath, pathMatch, pathState, pathTask, progressAt, stops } from '../js/path.js';
+import { advancePath, rememberPathAttempt, pathMatch, pathSolution, pathState, pathTask, progressAt, stops } from '../js/path.js';
 import { exportData, importData, load } from '../js/store.js';
 import { readingGloss } from '../js/gloss.js';
 import { evidenceFor, sprintReady } from '../js/review.js';
@@ -68,6 +68,89 @@ test('assisted completion never promotes a card and a later production uses shar
   assert.equal(pathMatch(entry,'Quieres correr por el parque el sabado',true),true);
   assert.equal(pathMatch(entry,'Quieres correr por el parque el sabado'),false);
   assert.equal(pathMatch(entry,'Quiero correr por el parque el sábado',true),false);
+});
+
+test('every turn can start with independent production, even after a guided turn',()=>{
+  for(const pos of stops.keys()){
+    let st=load();
+    st.settings.lastGoal={kind:'roulette'};
+    const card=pathTask(pos,0).cards[0];
+    const first=advancePath(st,pos,0,0,true);
+    assert.equal(first.xp,5);
+    assert.equal(sprintReady(st,card),true);
+    assert.equal(pathState(st).turn,1);
+    assert.equal(pathState(st).done,false);
+    rememberPathAttempt(st,pos,true);
+    st=importData(exportData(st));
+    assert.equal(pathState(st).helped,true);
+    assert.equal(advancePath(st,pos,1,0,true).xp,2);
+    assert.equal(pathState(st).helped,false);
+    assert.equal(advancePath(st,pos,2,0,true).xp,5);
+    assert.equal(progressAt(st,pos).done,true);
+    assert.equal(progressAt(st,pos).solo,true);
+    assert.deepEqual(st.settings.lastGoal,{kind:'roulette'});
+  }
+});
+
+test('correction or support before the first success bookmarks this prompt alone',()=>{
+  let st=load();
+  advancePath(st,0,0,0,false);
+  rememberPathAttempt(st,1,true);
+  st=importData(exportData(st));
+  assert.equal(pathState(st).pos,1);
+  assert.equal(pathState(st).turn,0);
+  assert.equal(progressAt(st,0).turn,1);
+  assert.equal(progressAt(st,0).helped,false);
+  assert.equal(advancePath(st,1,0,0,true).solo,false);
+  assert.equal(sprintReady(st,pathTask(1,0).cards[0]),false);
+  assert.equal(advancePath(st,1,1,0,true).solo,true);
+  assert.equal(sprintReady(st,pathTask(1,1).cards[0]),true);
+});
+
+test('a partial answer resumes the chosen stop without spending the independent attempt',()=>{
+  const st=load();
+  assert.equal(rememberPathAttempt(st,2),true);
+  assert.equal(rememberPathAttempt(st,2),false);
+  const resumed=importData(exportData(st));
+  assert.equal(pathState(resumed).pos,2);
+  assert.equal(pathState(resumed).turn,0);
+  assert.equal(pathState(resumed).helped,false);
+  assert.equal(advancePath(resumed,2,0,0,true).solo,true);
+});
+
+test('reviewed word orders preserve the requested person, place, day and time',()=>{
+  const invite=pathTask(1,2),time=pathTask(2,2);
+  for(const line of ['¿Quieres correr el sábado por el parque?', 'El sábado, ¿quieres correr por el parque?',
+    '¿Quieres ir a correr por el parque el sábado?', '¿Tú quieres correr el sábado por el parque?']){
+    assert.equal(pathSolution(invite,line.toLowerCase()),line);
+  }
+  for(const line of ['Nos vemos cerca del puente a la una.', 'Nos encontramos a la una cerca del puente.',
+    'A la una nos vemos cerca del puente.', 'Cerca del puente nos vemos a la una.']){
+    assert.equal(pathSolution(time,line),line);
+  }
+  for(const line of ['¿Quiero correr el sábado por el parque?', '¿Quieres correr el viernes por el parque?',
+    '¿Quieres correr el sábado por el barrio?', 'Correr quieres por el parque el sábado',
+    '¿Quieres correr el sábado por parque?', '¿Quieres correr el sábado por el parque mañana?']){
+    assert.equal(pathMatch(invite,line,true),false,line);
+  }
+  assert.equal(pathMatch(invite,'Quieres correr el sabado por el parque'),false);
+  assert.equal(pathMatch(invite,'Quieres correr el sabado por el parque',true),true);
+  assert.equal(pathMatch(time,'Nos vemos cerca del puente a las una.'),false);
+  assert.equal(pathMatch(time,'Nos vemos cerca del puente a las cuatro y media.'),false);
+  assert.equal(pathMatch(pathTask(0,0),'Yo me llamo Dani y vengo de Montreal.'),true);
+  assert.equal(pathMatch(pathTask(0,0),'Soy de Cali y me llamo Dani.'),false);
+  assert.equal(pathMatch(pathTask(3,0),'¿Te pido una galleta y un café con leche?'),true);
+  assert.equal(pathMatch(pathTask(3,0),'¿Te pido una galleta y un chocolate caliente?'),false);
+});
+
+test('a paraphrase never credits a chunk that was not used',()=>{
+  const st=load(),task=pathTask(1,0);
+  const solution=pathSolution(task,'¿Quieres correr el viernes en el parque?');
+  assert.ok(solution);
+  assert.equal(advancePath(st,1,0,0,true,solution).solo,true);
+  assert.equal(sprintReady(st,task.cards[0]),true);
+  assert.deepEqual(evidenceFor(st,task.cards[1]),{});
+  assert.equal(sprintReady(st,task.cards[2]),true);
 });
 
 test('completion prioritizes unfinished stops, then independent recall opportunities',()=>{

@@ -1,3 +1,4 @@
+import { setupJourney } from './journey-ui.js';
 import { priority } from './coach.js';
 import { suggest } from './coach-ui.js';
 import { showPath, openPath } from './path-ui.js';
@@ -29,7 +30,7 @@ import { openRecall, openRepairs } from './recall.js';
 import { setupStars, normalizeSaved } from './stars.js';
 import { openCafe } from './cafe.js';
 import { renderLexicon } from './lexicon.js';
-import { units, courseSession } from './course.js';
+import { units, courseProgress, courseSession } from './course.js';
 import { renderMap, openGate, landmark, cities as stops } from './map.js';
 import { setupMic } from './mic.js';
 import { matchesEditedLine, matchesSpeech, speechDelay } from './spoken.js';
@@ -56,6 +57,14 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   $('rules-open').onclick=()=>openRules(st,persist);
   mountTopics($('free-topics'),st,persist);
 
+  const sessions=setupJourney(st,persist);
+  const shelf=$('speech-shelf');
+  $('speaking').onclick=()=>shelf.showModal();
+  shelf.querySelector('header button').onclick=()=>shelf.close();
+  for(const link of shelf.querySelectorAll('[data-say]'))link.onclick=()=>{
+    shelf.close();
+    openPractice(link.dataset.say,st,persist,'talk');
+  };
   const memory=setupMemory(st,persist,verbs=>startGame(false,null,null,null,verbs));
   function refreshReview() {
     if(sceneView==='home') memory.refresh();
@@ -121,9 +130,11 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   };
   document.addEventListener('visibilitychange', worldSound);
   new MutationObserver(worldSound).observe(document.body, {attributes:true,subtree:true,attributeFilter:['open']});
-  $('choose').onclick = () => openDrill(st, plan => startGame(false,null,null,plan));
+  let mapReturn;
+  const chooseTense = () => openDrill(st, plan => startGame(false,null,null,{...plan,fromMap:sceneView==='map'}));
+  $('choose').onclick = chooseTense;
   const updateSearch = setupSearch({
-    st,route,startCourse,startPath:()=>openPath(st,persist),startRules:id=>openRules(st,persist,id),startMemory:memory.open,startWords:memory.openWords,startPhrases:(id,mode)=>openPractice(id,st,persist,mode),startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
+    st,route,startCourse,startSession:sessions.open,startPath:()=>openPath(st,persist),startRules:id=>openRules(st,persist,id),startMemory:memory.open,startWords:memory.openWords,startPhrases:(id,mode)=>openPractice(id,st,persist,mode),startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
   });
 
   // Re-tapping the active Lexique tab returns to the category shelf.
@@ -184,7 +195,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     if (v !== 'play') mic.reset();
     else if (!busy && !$('ask').hidden && game.mode === 'voice') mic.ready(true);
     if (v === 'lexicon') renderLexicon(st, persist);
-    if (v === 'map') renderMap(st, startCourse);
+    if (v === 'map') renderMap(st, startCourse, chooseTense, mapReturn);
+    if (v !== 'play' && v !== 'done') mapReturn = null;
     updateSearch(v);
   }
   function route() {
@@ -224,16 +236,17 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     document.querySelector('.streets').append(link);
   }
   function renderJourney() {
-    const n = Math.min(st.course, units.length * 4 - 1);
+    const {current:n, count, done} = courseProgress(st);
+    const started = count > 0 || st.courseStep != null;
     const i = Math.floor(n / 4), j = n % 4;
     const unit = units[i];
     document.body.dataset.stop = currentStop();
     document.querySelector('#route-open img').src = landmark(i);
     $('stage').textContent = 'Grammaire · '+cities[i];
     $('stop').textContent = unit.title;
-    $('distance').textContent = st.course === units.length * 4 ? '¡Bravo ! Parcours terminé' :
-      j === 3 ? 'Défi · 4/5' : `Leçon ${j+1}/3 · ${unit.rounds[j].title}`;
-    $('btn-course').textContent = st.course === units.length*4 ? 'Rejouer le défi' : j === 3 ? 'Passer le défi' : st.course ? 'Continuer →' : 'Commencer →';
+    $('distance').textContent = done ? '¡Bravo ! Parcours terminé' :
+      j === 3 ? 'Défi · Objectif 4/5' : `Leçon ${j+1}/3 · ${unit.rounds[j].title}`;
+    $('btn-course').textContent = done ? 'Rejouer le défi' : j === 3 ? 'Passer le défi' : started ? 'Continuer →' : 'Commencer →';
     $('btn-course').onclick = () => startCourse(i,j);
     $('course-book').onclick = () => openGate(st,startCourse,i,j);
     const {place,slug,round} = readPlace(st.settings,st.settings.lastPlace);
@@ -253,7 +266,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     $('track').replaceChildren();
     for (let k = 0; k < 4; k++) {
       const dot = document.createElement('i');
-      dot.classList.toggle('reached', i*4+k < st.course);
+      dot.classList.toggle('reached', store.passedRound(st,i*4+k));
       $('track').append(dot);
     }
   }
@@ -297,14 +310,15 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
         ()=>startGame(false,null,null,{tense,irregular,ending}));
     }
     if(goal?.kind==='roulette')return showGoal('Roulette',topicArt('theme-7'),()=>startGame());
-    if(goal?.kind==='course' || (!goal && st.course>0 && st.course<units.length*4)){
-      const n=Math.min(st.course,units.length*4-1);
+    const {current:n, count, done}=courseProgress(st);
+    if(goal?.kind==='course' || (!goal && count && !done)){
       const i=Math.floor(n/4), j=n%4;
-      return showGoal(units[i].rounds[j]?.title || units[i].title,landmark(i),()=>startCourse(i,j));
+      return showGoal(units[i].rounds[j]?.title || 'Défi · '+units[i].title,landmark(i),()=>startCourse(i,j),done?'Rejouer':'Reprendre');
     }
     action.hidden=true;
   }
   function renderHome() {
+    sessions.refresh();
     renderNext();
     refreshTopicRings(st);
     cafeStatus();
@@ -364,7 +378,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   }, text => speechDelay(text,cur,!$('guide').hidden));
 
   function startCourse(i,j) {
-    if (i*4+j <= st.course) startGame(false, null, {i,j});
+    mapReturn = i*4+j;
+    startGame(false, null, {i,j});
   }
 
   function startTrip(i, j) {
@@ -624,7 +639,11 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     if (busy || !game || $('reveal').hidden) return;
     window.speechSynthesis?.cancel();
     const before = mult();
-    if(game.course)st.settings.lastGoal={kind:'course'};
+    if(game.course){
+      st.settings.lastGoal={kind:'course'};
+      const step=game.course.i*4+game.course.j;
+      if (!store.passedRound(st,step)) st.courseStep=step;
+    }
     else if(game.drill){
       const {tense,irregular,ending='all'}=game.drill;
       st.settings.lastGoal={kind:'drill',tense,irregular,ending};
@@ -688,17 +707,21 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
 
   function courseResult(good) {
     const {i,j} = game.course;
-    store.advanceCourse(st,i,j,good);
+    const earned = store.advanceCourse(st,i,j,good);
     persist();
-    const next = 4*i+j + (good >= 4 ? 1 : 0);
-    const done = next === units.length*4;
-    $('outcome').textContent = good < 4 ? `${good}/5 · Vise 4 bonnes réponses pour passer.`
-      : done ? '¡Bravo! Parcours terminé.' : j === 3 ? 'Défi réussi · ' + units[i+1].title : 'Leçon réussie · ' + good + '/5';
-    $('btn-again').textContent = good < 4 ? 'Réessayer' : done ? 'Voir la carte' : j === 2 ? 'Passer le défi' : 'Étape suivante';
-    $('btn-again').onclick = () => {
-      if (done) location.hash = '#carte';
-      else startCourse(Math.floor(next/4),next%4);
-    };
+    const {current, count, total, done} = courseProgress(st);
+    const step = 4*i+j;
+    const retry = good < 4;
+    const next = retry || done ? step : current;
+    // A jump back to an earlier gap is optional. Carte stays at the round
+    // just played when there is no later unfinished round.
+    mapReturn = earned && done ? total : earned && next > step ? next : step;
+    $('outcome').textContent = retry ? `${good}/5 · Vise 4 bonnes réponses pour passer.`
+      : `${earned && done ? 'Parcours terminé' : 'Progression'} · ${count} / ${total}`;
+    $('btn-again').textContent = retry ? 'Réessayer' : done ? 'Rejouer'
+      : Math.floor(next/4) !== i ? 'Continuer · ' + units[Math.floor(next/4)].title
+      : next%4 === 3 ? 'Passer le défi' : next < step ? 'Reprendre la ronde ' + (next%4+1) : 'Étape suivante';
+    $('btn-again').onclick = () => startCourse(Math.floor(next/4),next%4);
   }
 
   function finish() {
@@ -707,8 +730,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     suggest($('focus-done'),plan,startFocus);
     const good = game.res.filter((g) => g >= 2).length;
     $('outcome').hidden = !game.trip && !game.course;
-    $('btn-home').textContent = game.course ? 'Carte' : 'Accueil';
-    const exit = game.course ? '#carte' : '#accueil';
+    const exit = game.course || game.drill?.fromMap ? '#carte' : '#accueil';
+    $('btn-home').textContent = exit === '#carte' ? 'Carte' : 'Accueil';
     $('btn-home').onclick = () => { location.hash = exit; };
     if (game.course) courseResult(good);
     else if (game.trip) tripResult(good);
@@ -947,7 +970,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   $('btn-review').onclick = () => { location.hash='#erreurs'; };
   $('btn-quit').onclick = () => {
     if (game?.fromSearch) history.back();
-    else location.hash = game?.course ? '#carte' : game?.review ? '#erreurs' : '#accueil';
+    else location.hash = game?.course || game?.drill?.fromMap ? '#carte' : game?.review ? '#erreurs' : '#accueil';
     game=null;
     window.speechSynthesis?.cancel?.();
   };

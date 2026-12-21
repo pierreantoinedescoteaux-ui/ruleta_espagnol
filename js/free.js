@@ -206,6 +206,7 @@ export function openPlacement(pack,st,save,progress,onPractice,shown){
 }
 
 export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
+  const journey=resume?.journey;
   const pack=customPack || withLibrary(packs.find(p=>p.id===id),catalogTopics.find(t=>t.pack===id),st.notebook.cards);
   const {dialog,body}=shell(pack.title,'free-round');
   const progress=progression(pack,st);
@@ -239,7 +240,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
   let mode=Object.hasOwn(flowModes,initial)?initial:'mix';
   let task,dispose,bind,marked=false,assisted=false,queue=[];
   dialog.addEventListener('studyhelp',()=>{if(!marked)assisted=true});
-  const controls=flowControls({dialog,body,pack,st,save,topic:progress,vocabularyOnly:!!customPack,
+  const controls=journey ? journey.mount(dialog,body,ask) : flowControls({dialog,body,pack,st,save,topic:progress,vocabularyOnly:!!customPack,
     onMode:changeMode,getSupply:flow.supply,
     onPlacement:()=>{
       const shown=(marked || assisted || task.type==='words') ? task.card : null;
@@ -321,13 +322,18 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     if(marked)return false;
     marked=true;
     flow.record(task,outcome);
-    rememberTopic(st,pack,mode,controls.selection());
+    if(!journey)rememberTopic(st,pack,mode,controls.selection());
     if(task.type==='talk') {
       const used=outcome==='miss'?task.misses:task.hits;
       const targets=pack.items.filter(c=>used?.includes(c.es));
       if(outcome==='right')for(const card of targets)recordWord(st,card,'recalled');
       update('talk',targets,outcome);
-    } else update(task.type,[task.card],task.targetOutcome || outcome,task.retry);
+    } else if(!journey || !task.scheduled)update(task.type,[task.card],task.targetOutcome || outcome,task.retry);
+    if(journey){
+      if(solved)st.xp+=outcome==='right'?5:2;
+      journey.answer(outcome);
+      return null;
+    }
     if(mode==='mix') controls.offerPace(flow.suggestPace());
     const count=counter();
     if(outcome==='miss' && task.targetOutcome!=='self'){
@@ -432,7 +438,12 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       controls.setMode(mode);
       keep=false;
     }
-    if(!keep){
+    if(journey){
+      const turn=journey.current(panel);
+      if(!turn)return;
+      task=flow.scheduled(turn);
+      assisted=!!journey.state.aided;
+    }else if(!keep){
       task=flow.next(mode,queue.shift());
       assisted=false;
     }
@@ -472,12 +483,13 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     const {type,card,row}=task;
     const whole=type==='full',production=whole || type==='recall' || (type==='gap' && row.options.length===1);
     const context=row?.aim || targetLabel(card);
-    const eyebrow=task.scheduled ? 'Rappel · '+flowModes[type].label : row?.aim || (mode==='mix'?flowModes[type].label:context);
+    const eyebrow=journey ? task.section : task.scheduled ? 'Rappel · '+flowModes[type].label : row?.aim || (mode==='mix'?flowModes[type].label:context);
     const title=add(panel,'div',eyebrow,'quiz-label');
     title.tabIndex=-1;
     title.focus({preventScroll:true});
     if(task.fallback)add(panel,'small',task.fallback);
     const cue=wordCue(card);
+    if(journey)journey.prompt(panel,task);
     const prompt=add(panel,'h2',row?.fr || cue.prompt);
     let line;
     if(!row && cue.gap){
@@ -489,13 +501,13 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       line.lang='es';
       line.hidden=whole;
     }
-    const taught=introduce(panel,card,st,save,false);
+    const taught=journey && row ? false : introduce(panel,card,st,save,false);
     if(taught)assisted=true;
     if(row?.inf){
       const {inf,tense,person}=row;
       const tools=add(panel,'div','','free-grammar');
-      tools.append(verbButton(inf,{tense,person,label:inf,onOpen:()=>{assisted=true}}));
-      if(guidance(st,inf,tense,person)!=='known'){
+      tools.append(verbButton(inf,{tense,person,label:inf,onOpen:()=>{assisted=true;journey?.markHelp()}}));
+      if(!journey && guidance(st,inf,tense,person)!=='known'){
         button(tools,'Réviser · '+TENSES[tense].fr.split(' (')[0],()=>{
           miniLesson(row,st,save,assisted);
           assisted=true;
@@ -503,6 +515,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       }
     }
     const work=add(panel,'div','');
+    if(journey)journey.actions(panel,()=>{assisted=true});
     if(type==='recall' && taught){
       button(work,'De mémoire',()=>{
         window.speechSynthesis?.cancel();
@@ -540,7 +553,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         hint.setAttribute('role','status');
         field.before(hint);
         const more=button(actions,'Indice',null,'quiz-back');
-        progressiveHint(more,hint,row?.es || card.es,()=>{assisted=true});
+        progressiveHint(more,hint,row?.es || card.es,()=>{assisted=true;journey?.markHelp()});
         button(actions,'Je ne sais pas',()=>finish(assessTurn(task,'')),'quiz-back');
         bind=auto=>{dispose=voiceInput(mic,(text,candidates,immediate)=>check(text,true,immediate),
           'es',auto,{quick:type==='recall' && !cue.gap ? quickWord(card.es) : undefined,targets:row?[whole ? row.es : row.answer]:cue.targets})};
@@ -572,6 +585,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       work.remove();
       panel.querySelector('.new-cue')?.remove();
       panel.querySelector('.free-grammar')?.remove();
+      if(journey)journey.feedback(panel);
       prompt.className='answered';
       const {right,text,expected}=result;
       const compare=whole && result.uncertain;
@@ -606,7 +620,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         const note=add(feedback,'div','Ton choix · ','choice-miss');
         add(note,'s',text).lang='es';
       }
-      const sample=!row && !cue.full && feedbackExample(st,card);
+      const sample=!journey && !row && !cue.full && feedbackExample(st,card);
       const second=row?row.reply:sample.example;
       if(second && second!==model){
         add(feedback,'strong',second).lang='es';
@@ -626,7 +640,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       }
       function commit(self=false){
         if(marked)return;
-        const outcome=applyTurn(st,task,result,{assisted,self,repairs:counter().repairs});
+        const outcome=applyTurn(st,task,result,{assisted,self,repairs:journey?.repairs || counter().repairs});
         // When the answer can't be aligned, only an explicit learner choice
         // can flag the focus card. Never infer a wrong verb from a rephrase.
         if(compare && !self && result.issue?.kind!=='order' && !result.comparison.expectedWord)recordWord(st,card,'miss');
@@ -658,7 +672,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         const go=button(panel,'Continuer',()=>advance(gate),'quiz-next');
         if(right && immediate)go.dataset.advance='spoken';
         go.focus({preventScroll:true});
-        if(!gate && mode==='words' && recentWords.length===5)
+        if(!journey && !gate && mode==='words' && recentWords.length===5)
           button(panel,'Ces mots de mémoire',()=>changeMode('recall',recentWords.slice()),'quiz-back flow-memory');
       }
       dialog.scrollTop=0;

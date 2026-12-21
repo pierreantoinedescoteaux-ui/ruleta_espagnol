@@ -66,7 +66,8 @@ def main():
     if check:
         verify()
     if args.mobile:
-        print(run(sys.executable,'-u','scripts/smoke.py'))
+        # Stream completed flows so a long run can be resumed at the failing one.
+        subprocess.run([sys.executable,'-u','scripts/smoke.py'],cwd=ROOT,check=True)
 
 
 if __name__ == '__main__':

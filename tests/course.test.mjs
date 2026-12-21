@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { units, courseSession } from '../js/course.js';
+import { units, courseProgress, courseSession } from '../js/course.js';
 import { VERBS, SUBJECTS } from '../js/verbs.js';
-import { itemKey } from '../js/store.js';
+import { advanceCourse, itemKey, passedRound } from '../js/store.js';
 import { conjugate, regular } from '../js/conjugate.js';
 import { example } from '../js/sentences.js';
 
@@ -76,9 +76,48 @@ test('every round yields five distinct cards, including each lesson in the boss'
 });
 
 test('invalid unit and lesson numbers are rejected', () => {
-  for (const [i, j] of [[-1, 0], [6, 1], [0, -1], [1, 4], [2, 0.5]]) {
+  for (const [i, j] of [[-1, 0], [6, 1], ['1', 2], [0, -1], [1, 4], [2, 0.5]]) {
     assert.throws(() => courseSession(i, j), RangeError);
   }
+});
+
+test('jumps count exact wins, preserve the prefix and skip already completed rounds on return', () => {
+  const st = {course:2};
+  assert.equal(courseProgress(st).current,2);
+  assert.equal(advanceCourse(st,5,3,5),true);
+  assert.deepEqual(courseProgress(st),{count:3,total:24,scores:[2,0,0,0,0,1],current:2,done:false});
+  assert.equal(st.course,2);
+  assert.deepEqual(st.coursePassed,[23]);
+  assert.equal(advanceCourse(st,3,1,4),true);
+  assert.equal(courseProgress(st).current,14);
+  assert.equal(passedRound(st,13),true);
+  assert.equal(passedRound(st,12),false);
+  for (const [i,j,n] of [[3,1,5],[3,1,2],[3,2,3],[0,0,5]]) {
+    assert.equal(advanceCourse(st,i,j,n),false);
+    assert.equal(st.courseStep,14);
+    assert.equal(courseProgress(st).count,4);
+  }
+  assert.equal(advanceCourse(st,3,0,5),true);
+  assert.equal(st.courseStep,14);
+  for (let step=2; step<12; step++) advanceCourse(st, Math.floor(step/4), step%4, 5);
+  assert.equal(st.course,14);
+  assert.deepEqual(st.coursePassed,[23]);
+  assert.equal(courseProgress(st).current,14);
+  assert.deepEqual(courseProgress(st).scores,[4,4,4,2,0,1]);
+});
+
+test('finishing in reverse order awards completion only once the last gap closes', () => {
+  const st={course:0};
+  for (let step=23;step>=0;step--) {
+    assert.equal(advanceCourse(st,Math.floor(step/4),step%4,4),true);
+    const p=courseProgress(st);
+    assert.equal(p.count,24-step);
+    assert.equal(p.done,step===0);
+    assert.equal(st.course,step===0?24:0);
+  }
+  assert.deepEqual(st.coursePassed,[]);
+  assert.equal(courseProgress(st).current,23);
+  assert.equal(advanceCourse(st,5,3,5),false);
 });
 
 test('regular rounds lead with a family and each example illustrates that family', () => {
