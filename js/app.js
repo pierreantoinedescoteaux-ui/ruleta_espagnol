@@ -3,10 +3,9 @@ import { setupGloss } from './gloss.js';
 import { setupQuickSettings } from './quick-settings.js';
 import { compareAnswer, renderCorrection } from './correction.js';
 import { setupPlayback } from './playback.js';
-import { mountTopics, refreshTopicRings } from './topics.js';
+import { mountTopics, refreshTopicRings, openPractice } from './topics.js';
 import { setupAdvance } from './advance.js';
 import { mistakes } from './mistakes.js';
-import { openFree } from './free.js';
 import { setupSearch } from './search.js';
 import { goals, route as venueOrder } from './route-plan.js';
 import { verbButton } from './verb-sheet.js';
@@ -113,7 +112,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   new MutationObserver(worldSound).observe(document.body, {attributes:true,subtree:true,attributeFilter:['open']});
   $('choose').onclick = () => openDrill(st, plan => startGame(false,null,null,plan));
   const updateSearch = setupSearch({
-    st,route,startCourse,startPhrases:(id,mode)=>openFree(id,st,persist,mode),startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
+    st,route,startCourse,startPhrases:(id,mode)=>openPractice(id,st,persist,mode),startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
   });
 
   // Re-tapping the active Lexique tab returns to the category shelf.
@@ -290,13 +289,14 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     quiet();
     startSessionMusic(0);
     finished = false;
-    const session = drill ? practiceDeck(drill.tense, drill.irregular, drill.target) : course ? courseSession(course.i, course.j) : trip ? tripSession(chapters[trip.i], trip.j) : store.makeSession(st, { review });
+    const session = drill ? practiceDeck(drill.tense, drill.irregular, drill.target, drill.ending) : course ? courseSession(course.i, course.j) : trip ? tripSession(chapters[trip.i], trip.j) : store.makeSession(st, { review });
     const len = course || trip || drill ? session.len : review ? Math.min(st.settings.spins, store.weakItems(st).length) : st.settings.spins;
     game = { fromSearch:sceneView==='search', session, len, trip, course, drill, mode: st.settings.mode, n: 0, combo: 0, best: 0, xp: 0, res: [] };
     document.body.dataset.stop = trip?.i ?? currentStop();
     $('mission').hidden = !trip && !course && !drill;
     if (drill) {
-      $('mission-name').textContent = focus[drill.tense][0] + (drill.irregular ? ' · Irréguliers' : '');
+      $('mission-name').textContent = focus[drill.tense][0] + (drill.irregular ? ' · Irréguliers' : '') +
+        (drill.ending && drill.ending!=='all' ? ' · -'+drill.ending.toUpperCase() : '');
       $('mission-tip').textContent = drill.irregular ? 'Vérifie le radical et la terminaison. Chaque tour travaille une forme irrégulière.' : focus[drill.tense][1];
     }
     if (course) {

@@ -32,6 +32,14 @@ for (const {id,title} of packs) {
     [...aliases,'phrases '+title,'phrases '+id].join('|'),'',4);
 }
 
+// Specific queries keep existing generic shortcuts short and leave the venue
+// itself first for a plain search such as "gym".
+for(const [pack,name] of [['gym','Salle de sport'],['salsa','Salsa']]){
+  const aliases=['générateur','pratique libre','à trous','phrase entière','mix','libre']
+    .flatMap(term=>[term+' '+pack,pack+' '+term]);
+  add({kind:'free',pack,title:'Pratique libre · '+name,subtitle:'Mix, mots et phrases'},aliases.join('|'),'',8);
+}
+
 const modeTerms = new Map();
 for (const {id, label, aliases} of activities) {
   modeTerms.set(id, words(clean(label + ' ' + aliases)));
@@ -160,6 +168,7 @@ function ranked(query) {
   const predicate = text.slice(text.indexOf(' ') + 1);
   const results = [];
   for (const {hit, names, keys, body, boost, forms} of index) {
+    if (hit.kind==='free' && ['gym','salsa'].includes(hit.pack) && !names.includes(text)) continue;
     if (hit.kind==='free' && !names.includes(text) &&
         !terms.some(t=>['libre','generateur','freeform','generator','phrase'].includes(t))) continue;
     // Keep plain venue searches focused even as more activities are added.

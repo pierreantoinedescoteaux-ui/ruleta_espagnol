@@ -58,3 +58,15 @@ Generated stop1–4 WebP scenes in route order for Salento, Cali, Medellín and 
 The running shoe, heart and coffee cup are separate transparent 320 px objects. They use the same light, camera, palette and rendering helpers as the city kit. Regenerate with `blender -b -t 2 --factory-startup --python-exit-code 1 -P scripts/topics.py`. Append `-- run` for one object. The three WebPs total about 30 KB. Reuse existing forms where appropriate. Each distinct silhouette still needs art direction, a small-size check and an accessible text label.
 
 The Gym and Sprint performances use the original plaza rig. Serve the repository locally, import scripts/lift.js or scripts/pair.js in the local rendering page, call render() and save the WebP URL as assets/lift.webp or assets/pair.webp. These are offline sprite sheets. They require no extra live WebGL scene. Verify the lifting pose, solo, duet, turn, hold, reduced motion and service worker manifest.
+
+## Mosaico topic miniatures
+
+The 23 new transparent 320 px WebPs are original Blender renders using the shared studio from `scripts/topics.py`. They add 238,460 bytes. Together with three earlier objects and four venue renders they cover the entire 30-tile shelf. Rebuild a set from the repository root with Blender 4.3.
+
+```sh
+blender -b -t 2 --factory-startup --python-exit-code 1 -P scripts/topic-language.py
+blender -b -t 2 --factory-startup --python-exit-code 1 -P scripts/topic-people.py
+blender -b -t 2 --factory-startup --python-exit-code 1 -P scripts/topic-world.py
+```
+
+Check the silhouette at 56 px on plum and cream. Inspect margins inside the level ring. Add the model slug to `js/topic-art.js` and its file to `sw.js`. Keep each render independent of lighting or motion in the live plaza.

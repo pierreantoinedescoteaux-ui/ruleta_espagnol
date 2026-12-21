@@ -1,6 +1,16 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.17.0';
+const VERSION = 'ruleta-v1.18.0';
 const FILES = [
+  'css/drill.css','css/verb-filters.css','css/mosaico.css',
+  'js/known.js','js/topic-art.js','js/venue-lines.js',
+  'js/verb-filters.js','assets/topics/agreement.webp','assets/topics/animals.webp',
+  'assets/topics/body.webp','assets/topics/bridge.webp','assets/topics/clock.webp',
+  'assets/topics/colombia.webp','assets/topics/colors.webp','assets/topics/friends.webp',
+  'assets/topics/group-run.webp','assets/topics/landscape.webp','assets/topics/link.webp',
+  'assets/topics/motion.webp','assets/topics/objects.webp','assets/topics/outdoors.webp',
+  'assets/topics/people.webp','assets/topics/pronouns.webp','assets/topics/questions.webp',
+  'assets/topics/restaurant.webp','assets/topics/speed.webp','assets/topics/tastes.webp',
+  'assets/topics/verbs.webp','assets/topics/wish.webp','assets/topics/writing.webp',
   'js/advance.js','css/advance.css','css/impulso.css','js/mistakes.js','js/topics.js',
   'js/levels.js','js/flow-feedback.js','js/flow.js','js/flow-controls.js','js/frames.js','js/exchange.js','js/exchange-ui.js',
   'css/flow.css','css/exchange.css',

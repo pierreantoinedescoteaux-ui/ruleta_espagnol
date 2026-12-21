@@ -1,8 +1,13 @@
+import { miniature } from './topic-art.js';
+import { mountVerbFilters } from './verb-filters.js';
+import { eyeButton } from './known.js';
 // One shelf for the vocabulary sets, places and authored conversations.
 // Catalog indices are stable (also used by search and saved navigation).
 import { topics, places } from './catalog.js';
 import { packs } from './free-data.js';
-import { collections } from './taxonomy.js';
+import { venueLines } from './venue-lines.js';
+import { wordGroups } from './word-building.js';
+import { collections, sections, metadata } from './taxonomy.js';
 import { progression } from './levels.js';
 import { topicRing } from './flow-controls.js';
 import { openFree } from './free.js';
@@ -16,22 +21,16 @@ import { starButton } from './stars.js';
 import { verbButton } from './verb-sheet.js';
 import { hasVoice, speak } from './audio.js';
 
-const icons = ['chats','lightbulb','translate','users','map-trifold','shuffle',
-  'clock-countdown','books','pencil','users','lightbulb','users','chats','heart',
-  'coffee','bus','music-notes','coffee','barbell','footprints','mountains','compass',
-  'person-simple-run','heart','coffee','pencil'];
 const scenes = {15:'bus',16:'salsa',17:'cafe',18:'gym'};
-const collectionIcons = {emotions:'heart', 'plein-air':'mountains', mouvement:'footprints', course:'person-simple-run'};
 const catalog = new Map(topics.map((group,i) => {
   const pack = packs.find(p=>p.id===group.pack);
   return [group, {
-    topic:pack || {...group,id:'theme-'+i}, scene:scenes[i], icon:icons[i] || 'books',
-    art:pack ? 'assets/topics/'+pack.id+'.webp' : scenes[i] && 'assets/cities/'+scenes[i]+'.webp',
+    topic:pack || {...group,id:'theme-'+i,rows:venueLines(scenes[i])}, scene:scenes[i],
     authored:!!pack,
   }];
 }));
 for (const group of collections) catalog.set(group,{
-  topic:{...group,id:'collection-'+group.id},icon:collectionIcons[group.id] || 'books'
+  topic:{...group,id:'collection-'+group.id}
 });
 
 function add(parent,tag,text,cls) {
@@ -41,22 +40,6 @@ function add(parent,tag,text,cls) {
   if (text) el.textContent = text;
   parent.append(el);
   return el;
-}
-
-function artwork(parent,entry) {
-  if (entry.art) {
-    const img=add(parent,'img');
-    img.alt='';
-    img.src=entry.art;
-  } else {
-    const ns='http://www.w3.org/2000/svg';
-    const icon=document.createElementNS(ns,'svg');
-    const symbol=document.createElementNS(ns,'use');
-    symbol.setAttribute('href','assets/symbols.svg#'+entry.icon);
-    icon.setAttribute('aria-hidden','true');
-    icon.append(symbol);
-    parent.append(icon);
-  }
 }
 
 export function refreshTopicRings(st) {
@@ -76,10 +59,20 @@ export function mountTopics(parent,st,save) {
   const toggle=add(header,'button','Tout voir');
   toggle.setAttribute('aria-expanded','false');
   const strip=add(parent,'div','','topic-strip');
+  const tiles=new Map();
   toggle.onclick=()=>{
     const expanded=strip.classList.toggle('expanded');
     toggle.setAttribute('aria-expanded',String(expanded));
     toggle.textContent=expanded?'Replier':'Tout voir';
+    if(expanded){
+      strip.replaceChildren();
+      for(const [index,group] of topics.entries()){
+        if(sections.has(index))add(strip,'h3',sections.get(index)[0]);
+        strip.append(tiles.get(group));
+      }
+      add(strip,'h3','Thèmes croisés');
+      for(const group of collections)strip.append(tiles.get(group));
+    } else strip.replaceChildren(...tiles.values());
     strip.scrollLeft=0;
   };
   const recent=st.settings.recentTopics;
@@ -94,11 +87,18 @@ export function mountTopics(parent,st,save) {
     tile.setAttribute('aria-haspopup','dialog');
     const badge=add(tile,'span','','topic-art');
     add(badge,'span','','topic-ring');
-    artwork(badge,entry);
+    tiles.set(group,tile);
+    badge.append(miniature(topic.id));
     add(tile,'b',topic.id==='coffee'?'Café entre amis':topic.title);
     topicRing(tile,progression(topic,st).info());
     tile.onclick=()=>openTopic(group,st,save);
   }
+}
+
+// Search and a venue's own shortcut start the same reviewed sentence round.
+export function openPractice(id,st,save,mode='mix'){
+  const venue=[...catalog.values()].find(entry=>entry.scene===id && entry.topic.rows?.length);
+  return venue ? openFree(venue.topic.id,st,save,mode,venue.topic) : openFree(id,st,save,mode);
 }
 
 export function hasTopic(group) { return catalog.has(group); }
@@ -113,11 +113,11 @@ export function openTopic(group,st,save) {
   save();
   if(entry.authored) return openFree(topic.id,st,save);
 
-  const progress=progression(topic,st);
+  let progress=progression(topic,st);
   const modal=add(document.body,'dialog','','lex-quiz topic-hub');
   modal.setAttribute('aria-label',topic.title);
   const header=add(modal,'header');
-  add(header,'strong',topic.title);
+  add(header,'strong',topic.title).prepend(miniature(topic.id));
   const close=add(header,'button','×');
   close.setAttribute('aria-label','Fermer');
   close.onclick=()=>modal.close();
@@ -134,6 +134,8 @@ export function openTopic(group,st,save) {
     refreshTopicRings(st);
     draw();
   };
+  const verbs=topic.items.filter(item=>metadata(item).pos==='Verbe');
+  const filters=mountVerbFilters(verbs.length>=3?body:null,topic.items,()=>draw());
   const status=add(body,'p','','topic-status');
   status.setAttribute('role','status');
   const panel=add(body,'div','','topic-panel');
@@ -141,10 +143,17 @@ export function openTopic(group,st,save) {
   function draw() {
     panel.replaceChildren();
     const info=progress.info();
-    const {cards,level,priority}=progress.scope();
+    const scope=progress.scope();
+    const {level,priority}=scope;
+    const filtered=filters.active();
+    const cards=filtered ? filters.filter() : scope.cards;
+    levels.hidden=filtered;
+    if(filtered)add(panel,'small',cards.length?'Tous niveaux · '+cards.length+' verbe'+(cards.length>1?'s':''):'Aucun verbe avec ces filtres.');
+    if(!cards.length)return;
     levels.value=String(level);
     const stage=info.stages[(level || info.recommended || 3)-1];
     const summary=add(panel,'details','','topic-progress');
+    summary.hidden=filtered;
     add(summary,'summary',stage.mastered+' / '+stage.total+' sans aide · Progrès');
     if (!level) add(summary,'p','En libre, les mots du prochain niveau comptent pour le valider.');
     const goal=Math.ceil(stage.total*(stage.level===1 ? .8 : .85));
@@ -165,10 +174,18 @@ export function openTopic(group,st,save) {
       refreshTopicRings(st);
     }
     const mix=add(actions,'button','Mix','topic-mix');
-    mix.onclick=()=>{
-      modal.close();
-      openFree(topic.id,st,save,'mix',topic);
-    };
+    function launch(mode) {
+      if(!filtered)modal.close();
+      const pack=filtered ? {...topic,practiceItems:cards,tableTense:filters.state().tense} : topic;
+      const round=openFree(topic.id,st,save,mode,pack);
+      if(filtered)round.addEventListener('close',()=>{
+        progress=progression(topic,st);
+        draw();
+        panel.querySelector('.topic-mix')?.focus({preventScroll:true});
+      });
+    }
+    mix.onclick=()=>launch('mix');
+    if(topic.rows?.length) add(actions,'button','Phrases','topic-phrases').onclick=()=>launch('gap');
     const pool=sprintPool(cards);
     if(pool.length>=4) {
       const quiz=add(actions,'button','Quiz','topic-quiz');
@@ -187,9 +204,9 @@ export function openTopic(group,st,save) {
         (item,right)=>attempt('sprint',item,right?'right':'miss'),attempt);
       if(ready.length<4) add(panel,'small','Échauffement Sprint · '+ready.length+' / 4 mots familiers');
     } else {
-      add(panel,'small','Quiz et Sprint dès 4 mots distincts. Essaie le niveau Libre.');
+      add(panel,'small','Quiz et Sprint dès 4 mots distincts.'+(filtered?' Élargis les filtres.':level?' Essaie le niveau Libre.':''));
     }
-    if(scene) {
+    if(scene && !filtered) {
       const place=places.find(p=>p.slug===scene);
       const link=add(panel,'a','Phrases et dialogue · '+place.label+' ›','topic-scene');
       link.href='#situations/'+scene;
@@ -199,15 +216,17 @@ export function openTopic(group,st,save) {
     for (const item of cards) {
       const row=add(panel,'details','','topic-word');
       const title=add(row,'summary');
-      add(title,'b',item.es).lang='es';
-      add(title,'span',item.fr);
-      if(progress.weak(item))add(title,'small','À revoir');
+      const copy=add(title,'span','','word-copy');
+      add(copy,'b',item.es).lang='es';
+      add(copy,'span',item.fr);
+      if(progress.weak(item))add(copy,'small','À revoir');
+      title.append(eyeButton(st,save,item,wordGroups.includes(group)));
       if(item.example) add(row,'p',item.example).lang='es';
       if(item.translation) add(row,'p',item.translation);
       const tools=add(row,'div');
       tools.append(starButton(item));
       if(hasVoice()) add(tools,'button','Écouter').onclick=()=>speak(item.es,st.settings.rate);
-      const table=verbButton(item.es);
+      const table=verbButton(item.es,{tense:filters.state().tense || 'pres'});
       if(!table.disabled) tools.append(table);
     }
   }

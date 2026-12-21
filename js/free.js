@@ -1,3 +1,5 @@
+import { wordGroups } from './word-building.js';
+import { eyeButton } from './known.js';
 import { createFlow, activeFilters } from './flow.js';
 import { sentenceTarget } from './free-engine.js';
 import { progression } from './levels.js';
@@ -143,17 +145,19 @@ function book(pack,st,save,progress){
     for(const item of cards){
       const entry=add(body,'details','');
       const summary=add(entry,'summary','');
-      add(summary,'b',item.es).lang='es';
+      const copy=add(summary,'span','','word-copy');
+      summary.append(eyeButton(st,save,item,wordGroups.some(group=>group.items.includes(item))));
+      add(copy,'b',item.es).lang='es';
       if(progress.weak(item)){
         entry.dataset.weak='';
-        add(summary,'small','À revoir','book-weak');
+        add(copy,'small','À revoir','book-weak');
       }
-      add(summary,'span',item.fr);
+      add(copy,'span',item.fr);
       add(entry,'small',targetLabel(item)+' · '+(item.tags?.slice(1).join(' · ') || title));
       add(entry,'strong',item.example).lang='es';
       add(entry,'p',item.translation);
       entry.append(starButton(item));
-      const table=verbButton(item.es);
+      const table=verbButton(item.es,{tense:pack.tableTense || 'pres'});
       if(!table.disabled) entry.append(table);
       if(hasVoice()) button(entry,'Écouter',()=>speak(item.example,st.settings.rate));
       entry.ontoggle=()=>{if(entry.open){playAnswer(item.es);observe(st,item,'shown');save()}};
@@ -170,8 +174,11 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
   const pack=customPack || packs.find(p=>p.id===id);
   const {dialog,body}=shell(pack.title,'free-round');
   const progress=progression(pack,st);
-  const filters=()=>({...(customPack ? {} : activeFilters(id,st.settings)),...progress.scope()});
-  const flow=createFlow(id,st,filters(),customPack);
+  const filters=()=>pack.practiceItems ? {pace:progress.scope().pace} :
+    {...(customPack ? {} : activeFilters(id,st.settings)),...progress.scope()};
+  // A temporary filter narrows the session, never the saved level membership.
+  const subset=pack.practiceItems && {...pack,items:pack.practiceItems};
+  const flow=createFlow(id,st,filters(),subset || customPack);
   let unlocked=0;
   function announce(){
     if(!unlocked)return;
@@ -194,9 +201,9 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
   let task,dispose,bind,marked=false,assisted=false,queue=[];
   const controls=flowControls({dialog,body,pack,st,save,topic:progress,vocabularyOnly:!!customPack,
     onMode:changeMode,
-    onBook:()=>{ if(!marked)assisted=true; book(pack,st,save,progress) },
+    onBook:()=>{ if(!marked)assisted=true; book(subset || pack,st,save,progress) },
     onSprint:()=>{
-      const {cards}=progress.scope();
+      const cards=pack.practiceItems || progress.scope().cards;
       const level=progress.info().level;
       const round=openSprint({...pack,items:cards},st,save,(card,right)=>{
         if(level!==progress.info().level)return;
@@ -520,4 +527,5 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
   dialog.showModal();
   controls.setMode(mode);
   ask();
+  return dialog;
 }

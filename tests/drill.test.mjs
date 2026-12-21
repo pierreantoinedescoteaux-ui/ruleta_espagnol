@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { conjugate, regular } from '../js/conjugate.js';
-import { focus, practiceDeck } from '../js/drill.js';
+import { conjugate, family, regular } from '../js/conjugate.js';
+import { verbPage } from '../js/verb-sheet.js';
+import { VERBS } from '../js/verbs.js';
+import { focus, focusPool, practiceDeck } from '../js/drill.js';
 import { load } from '../js/store.js';
 
 test('each tense deck varies verbs and subjects, including genuinely irregular forms',()=>{
@@ -21,6 +23,43 @@ test('each tense deck varies verbs and subjects, including genuinely irregular f
 test('recommended missed irregular form occurs in this round',()=>{
   const deck=practiceDeck('pres',true,{inf:'tener',f:0});
   assert.ok(Array.from({length:5},()=>deck.next().key).includes('tener|pres|0'));
+});
+
+test('ending and regularity agree with the verb sheet for every tense and infinitive',()=>{
+  for(const tense of Object.keys(focus)) for(const ending of ['ar','er','ir']) {
+    for(const irregular of [true,false]) {
+      const pool=focusPool(tense,irregular,ending);
+      assert.deepEqual(pool,VERBS.filter(v=>family(v)===ending &&
+        (verbPage(v.inf,tense).pattern==='Irrégulier')===irregular));
+      for(let n=0;n<12;n++){
+        const deck=practiceDeck(tense,irregular,undefined,ending);
+        assert.equal(deck.len,pool.length ? 5 : 0);
+        const cards=Array.from({length:deck.len},()=>deck.next());
+        assert.equal(deck.next(),null);
+        assert.equal(new Set(cards.map(c=>c.key)).size,deck.len);
+        assert.equal(new Set(cards.map(c=>c.v)).size,Math.min(pool.length,5));
+        for(const {v,subject:{f}} of cards) {
+          assert.ok(pool.includes(v));
+          if(irregular)assert.equal(verbPage(v.inf,tense).rows[f].kind,'variant');
+        }
+      }
+    }
+  }
+});
+
+test('narrow families retain compatible misses, including -IR accents and regular -AR spelling changes',()=>{
+  for(const [inf,tense,f,irregular,ending] of [
+    ['llegar','pret',0,false,'ar'], ['buscar','pret',0,false,'all'],
+    ['oír','pres',3,true,'ir'], ['dar','pret',2,true,'ar'], ['salir','pret',4,false,'ir']
+  ]) {
+    const deck=practiceDeck(tense,irregular,{inf,f},ending);
+    const keys=Array.from({length:deck.len},()=>deck.next().key);
+    assert.ok(keys.includes([inf,tense,f].join('|')));
+  }
+  const deck=practiceDeck('pres',true,{inf:'tener',f:0},'ar');
+  const cards=Array.from({length:deck.len},()=>deck.next());
+  assert.ok(cards.every(c=>family(c.v)==='ar' && c.subject.f!==3));
+  assert.equal(new Set(cards.map(c=>c.subject.f)).size,4);
 });
 
 test('a previous save preserves learning data and honours saved microphone preferences',t=>{

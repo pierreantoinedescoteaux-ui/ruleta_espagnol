@@ -190,3 +190,11 @@ test('explicit generator modes open directly without changing other topic shortc
     assert.ok(topics.every(h=>h.mode===mode));
   }
 });
+
+test('specific venue searches reach sentence practice without promising a dialogue pack',()=>{
+  for(const [query,pack,mode] of [['gym libre','gym','mix'],['à trous gym','gym','gap'],['phrase entière salsa','salsa','full']]){
+    const hit=suggestions(query)[0];
+    assert.deepEqual([hit.kind,hit.pack,hit.mode],['free',pack,mode]);
+  }
+  assert.equal(suggestions('dialogue salsa')[0].kind,'mode');
+});

@@ -1,3 +1,4 @@
+import { miniature } from './topic-art.js';
 import { flowChoices, activeFilters } from './flow.js';
 import { fastMin, paces } from './levels.js';
 import { TENSES } from './verbs.js';
@@ -174,22 +175,19 @@ function levelControls(controls,onLevel,vocabularyOnly) {
 
 export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMode,onBook,onSprint,onSettings,onLevel}) {
   const title = dialog.querySelector('header strong');
-  if(!vocabularyOnly) {
-    const art = document.createElement('img');
-    art.src = 'assets/topics/' + pack.id + '.webp';
-    art.alt = '';
-    title.prepend(art);
-  }
+  title.prepend(miniature(pack.id));
 
   const controls = document.createElement('div');
   controls.className = 'flow-controls';
   body.prepend(controls);
-  const updateLevel = levelControls(controls,onLevel,vocabularyOnly);
+  const subset=pack.practiceItems;
+  const updateLevel = subset ? ()=>{} : levelControls(controls,onLevel,vocabularyOnly);
+  if(subset)add(controls,'small','flow-subset','Filtre · '+subset.length+' verbe'+(subset.length>1?'s':''));
   const row = add(controls,'div','flow-bar');
   const selector = add(row,'select','flow-mode');
   selector.setAttribute('aria-label','Mode de pratique');
   for (const [value,text] of Object.entries(modes)) {
-    if(vocabularyOnly && !['mix','words','recall'].includes(value))continue;
+    if(vocabularyOnly && (value==='talk' || (!pack.rows?.length && ['gap','full'].includes(value))))continue;
     const option = new Option(text,value);
     selector.add(option);
   }
@@ -205,7 +203,7 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
   const tally = add(meter,'b','');
   function setLevel(info) {
     updateLevel(info);
-    sprint.hidden=topic.scope().cards.length<4;
+    sprint.hidden=(subset || topic.scope().cards).length<4;
   }
 
   const slowdown = add(controls,'div','flow-slowdown');

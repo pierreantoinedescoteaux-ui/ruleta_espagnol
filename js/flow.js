@@ -127,12 +127,14 @@ export function createFlow(id, st, options={}, customPack=null) {
     attempts.length=0;
     chain=[];
     retries=[];
-    if (customPack) {
+    if (customPack && !rows.length) {
       pool=scope;
       return;
     }
-    supported=new Set(talkWords(id,{level}));
-    speaking=prefer(items.filter(c=>supported.has(c.es)),c=>scope.includes(c));
+    if(!customPack){
+      supported=new Set(talkWords(id,{level}));
+      speaking=prefer(items.filter(c=>supported.has(c.es)),c=>scope.includes(c));
+    }
     byWord=new Map();
     for (const row of rows) {
       if ((f.inf && row.inf!==f.inf) || (f.tense && row.tense!==f.tense)) continue;
@@ -250,7 +252,7 @@ export function createFlow(id, st, options={}, customPack=null) {
       for (const card of review.slice(0,(paces.at(-1)-pace)/2)) chain.push({type:'recall',card});
     }
 
-    if (customPack) return chain.shift();
+    if (customPack && !rows.length) return chain.shift();
 
     // A singleton has only one sentence. Showing it twice in succession
     // would give away the production task, so save it for a later pass.
@@ -261,8 +263,11 @@ export function createFlow(id, st, options={}, customPack=null) {
       if (multiple || !ready) chain.push({type:'gap',card});
       if (multiple || ready) full.push({type:'full',card});
     }
-    const focus=group.find(c=>supported.has(c.es)) || choose(speaking,'talk');
-    chain.push(...full,{type:'talk',card:focus});
+    chain.push(...full);
+    if(!customPack){
+      const focus=group.find(c=>supported.has(c.es)) || choose(speaking,'talk');
+      chain.push({type:'talk',card:focus});
+    }
     return chain.shift();
   }
 
@@ -280,8 +285,9 @@ export function createFlow(id, st, options={}, customPack=null) {
     return {type:mode,card:draw(pool,mode,cards=>focusPool(cards))};
   }
 
+  const available=customPack ? types.slice(0,rows.length ? 4 : 2) : types;
   function next(mode='mix', explicit) {
-    if (mode!=='mix' && !(customPack ? ['words','recall'] : types).includes(mode)) {
+    if (mode!=='mix' && !available.includes(mode)) {
       throw new RangeError('Mode inconnu');
     }
     turn++;

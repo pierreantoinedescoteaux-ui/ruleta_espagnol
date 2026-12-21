@@ -1002,11 +1002,56 @@ def impulso(page, url):
     assert cue in page.inner_text('#weak-words ul')
 
 
+
+def mosaico(page,url):
+    mock_speech(page)
+    page.set_viewport_size({'width':360,'height':780})
+    page.goto(url)
+    page.click('#free-topics .topic-heading button')
+    page.wait_for_function("""() => [...document.querySelectorAll('#free-topics img')].filter(i=>i.naturalWidth>0).length===30""")
+    assert page.locator('#free-topics .topic-strip h3').count()==8
+    page.click('#free-topics [data-free=theme-7]')
+    page.select_option('.topic-hub [data-verb-filter=ending]','-IR')
+    page.select_option('.topic-hub [data-verb-filter=pattern]','irregular')
+    subset=page.locator('.topic-word summary b').all_text_contents()
+    assert 'salir' in subset and 'vivir' not in subset and 'tener' not in subset
+    page.click('.topic-mix')
+    page.click('.flow-book')
+    assert sorted(page.locator('.free-book summary b').all_text_contents())==sorted(subset)
+    page.locator('.free-book .word-known').first.click()
+    assert page.locator('.free-book details[open]').count()==0
+    assert page.locator('.free-book .word-known[aria-pressed=true]').count()==1
+    page.click('.free-book header button:not(.quick-gear)')
+    page.click('.free-round header button:not(.quick-gear)')
+    assert page.input_value('.topic-hub [data-verb-filter=ending]')=='-IR'
+    assert page.locator('.topic-word summary b').all_text_contents()==subset
+    page.reload()
+    page.click('a[data-v=lexicon]')
+    page.click('.lex-section[data-section="6"]')
+    page.click('.lex-topic[data-group="7"]')
+    assert page.locator('.lex-results .word-known[aria-pressed=true]').count()==1
+    page.select_option('#v-lexicon [data-verb-filter=ending]','-ER')
+    page.select_option('#v-lexicon [data-verb-filter=pattern]','irregular')
+    page.select_option('#v-lexicon [data-verb-filter=tense]','fut')
+    verbs=page.locator('.lex-results summary b').all_text_contents()
+    assert 'tener' in verbs and 'comer' not in verbs and all(v.endswith('er') for v in verbs)
+    page.locator('.lex-results summary .verb-button').first.click()
+    page.wait_for_selector('dialog[data-tense=fut]')
+    for index in [16,18]:
+        page.goto(url)
+        page.click(f'#free-topics [data-free=theme-{index}]')
+        page.click('.topic-phrases')
+        page.wait_for_selector('.free-round section[data-task="gap"] .free-line')
+        assert page.locator('.flow-mode option').count()==5
+        flow_mode(page,'full')
+        page.reload()
+
+
 def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

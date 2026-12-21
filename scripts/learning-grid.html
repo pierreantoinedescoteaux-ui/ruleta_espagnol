@@ -78,13 +78,13 @@ table:not(.matrix) td:before{content:attr(data-label);display:block;font-weight:
 <nav aria-label="Sections"></nav>
 <p id="intro"></p>
 <div id="controls" class="controls">
-<div class="legend"><span><i class="mark live">✓</i> 1.12</span><span><i class="mark working">◐</i> 1.17 preview</span><span><i class="mark reuse">→</i> Reuse</span><span><i class="mark new">+</i> New</span></div>
-<div id="mode"><button data-mode="plan" aria-pressed="true">All + ideas</button><button data-mode="ritmo" aria-pressed="false">1.17 preview</button><button data-mode="relieve" aria-pressed="false">1.12</button></div>
+<div class="legend"><span><i class="mark live">✓</i> 1.12</span><span><i class="mark working">◐</i> 1.18 preview</span><span><i class="mark reuse">→</i> Reuse</span><span><i class="mark new">+</i> New</span></div>
+<div id="mode"><button data-mode="plan" aria-pressed="true">All + ideas</button><button data-mode="ritmo" aria-pressed="false">1.18 preview</button><button data-mode="relieve" aria-pressed="false">1.12</button></div>
 </div>
 <small id="hint">Tap an exercise for motion, sound and help.</small>
 <section aria-label="Comparison"></section>
 <p id="foot"></p>
-<footer><span>Relieve 1.12 · Impulso 1.17 preview</span><a href="SOURCE_URL">GitHub notes &amp; sources →</a></footer>
+<footer><span>Relieve 1.12 · Mosaico 1.18 preview</span><a href="SOURCE_URL">GitHub notes &amp; sources →</a></footer>
 </main>
 <script>
 const data=/*DATA*/;
@@ -99,7 +99,7 @@ function add(parent,tag,text,cls){
 const narrow=matchMedia('(max-width:760px)');
 let tab='Grid',mode='plan';
 const classes={'◐':'working','✓':'live','→':'reuse','+':'new','—':'skip'};
-const status={'◐':'Impulso preview','✓':'Playable in Relieve','→':'Reuse proposed','+':'New design','—':'Unused'};
+const status={'◐':'Mosaico preview','✓':'Playable in Relieve','→':'Reuse proposed','+':'New design','—':'Unused'};
 for(const name of Object.keys(data)){
   const b=add(find('nav'),'button',name);
   b.onclick=()=>{tab=name;show();b.scrollIntoView({block:'nearest',inline:'nearest'})};
@@ -158,7 +158,7 @@ function show(){
       }else td.textContent=grid&&!plan?data.Feedback.rows[i][baseline?1:2]:v;
     });
   });
-  if(grid&&!plan)head.lastChild.textContent=baseline?'Relieve 1.12':'Impulso 1.17 preview';
+  if(grid&&!plan)head.lastChild.textContent=baseline?'Relieve 1.12':'Mosaico 1.18 preview';
 }
 for(const b of document.querySelectorAll('#mode button')) b.onclick=()=>{mode=b.dataset.mode;show()};
 narrow.addEventListener('change',show);

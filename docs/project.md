@@ -1,6 +1,6 @@
 # Ruleta handoff
 
-**Impulso 1.17.0 • feature/impulso.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Mosaico 1.18.0 • feature/mosaico.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
 
 Reviewed origin/main a66e427. Read CONTEXT.md for the original brief. The user wants a beginner-friendly first round and a more immersive Colombian setting. Preserve the existing French UI, offline support, local progress and active recall. Reuse suitable code and libraries. Prefer generated art for scenes.
 
@@ -149,3 +149,7 @@ The learner chose a larger proportional foundation, independent evidence, three 
 ## Impulso • shared practice and feedback
 
 The learner asked for easier pacing, longer microphone capture, broader review and fewer repeated conversations. The common shelf now covers 26 topics and four collections. Generic Mix uses the same scheduler and level evidence as the three reviewed dialogue packs. See [topic practice](TOPIC-PRACTICE.md) for controls, score semantics, dialogue limits and the rollout boundary. The earlier Compás preview remains a rollback point.
+
+## Mosaico • grouped practice and verb filters
+
+All 30 practice sets now have miniatures. Learners can filter verb lists and drills and mark familiar words with an eye. Gym and Salsa reuse the shared scheduler with reviewed bilingual sentence rows. Existing progress keys stay in place. The next content pass should use these rows for linked conversations and increase variation for single-prompt targets.

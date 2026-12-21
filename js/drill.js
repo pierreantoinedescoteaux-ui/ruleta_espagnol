@@ -1,6 +1,6 @@
-import { verbButton } from './verb-sheet.js';
+import { verbButton, verbPage } from './verb-sheet.js';
 import { VERBS, SUBJECTS } from './verbs.js';
-import { conjugate, regular } from './conjugate.js';
+import { conjugate, family } from './conjugate.js';
 import { weakItems, itemKey } from './store.js';
 
 export const focus = {
@@ -11,45 +11,87 @@ export const focus = {
   fut:['Futur simple','Garde l’infinitif et ajoute -é, -ás, -á, -emos ou -án.','vivir','je vivrai'],
 };
 
-export function focusPool(tense, irregular) {
-  return VERBS.filter(v => {
-    const basic = regular(v,tense);
-    return conjugate(v,tense).some((x,i)=>x!==basic[i]) === irregular;
-  });
+// Share the tense-specific classification with the table. A spelling like
+// « llegué » still belongs to a regular verb, and can be targeted for review.
+const patterns = new Map();
+function pattern(v, tense) {
+  const key = v.inf+'|'+tense;
+  if (!patterns.has(key)) {
+    const page = verbPage(v.inf,tense);
+    patterns.set(key, {irregular:page.pattern==='Irrégulier', variants:page.rows.map(r=>r.kind==='variant')});
+  }
+  return patterns.get(key);
 }
 
-export function practiceDeck(tense, irregular, target) {
-  const pool=focusPool(tense,irregular);
-  if(!pool.length) throw new RangeError('No matching verbs');
+export function focusPool(tense, irregular, ending='all') {
+  return VERBS.filter(v => (ending==='all' || family(v)===ending) && pattern(v,tense).irregular===irregular);
+}
+
+function available(v, tense, f) {
+  const {irregular,variants} = pattern(v,tense);
+  return !irregular || variants[f];
+}
+
+export function practiceDeck(tense, irregular, target, ending='all') {
+  const pool=focusPool(tense,irregular,ending);
   const take = list => list.splice(Math.floor(Math.random()*list.length),1)[0];
-  // Assign the most constrained subjects first. Only three present-tense
-  // verbs have irregular nosotros forms in the current inventory.
+  // Reserve the requested form first, then the least flexible subjects.
+  // A small family can reuse a verb, but never the same scored form.
   const slots=[0,1,2,3,4].map(f=>({
-    f, choices:pool.filter(v=>!irregular || conjugate(v,tense)[f]!==regular(v,tense)[f])
+    // Keep the unfiltered regular drill on its original model endings.
+    // Spelling changes are included for explicit families or a missed form.
+    f, choices:pool.filter(v=>available(v,tense,f) && (irregular || ending!=='all' ||
+      !pattern(v,tense).variants[f] || (target?.inf===v.inf && target.f===f)))
   })).sort((a,b)=>a.choices.length-b.choices.length);
-  const used=new Set();
   const planned=slots.find(s=>s.f===target?.f && s.choices.some(v=>v.inf===target.inf));
   if(planned) slots.unshift(...slots.splice(slots.indexOf(planned),1));
-  const cards=slots.map(({f,choices},i)=>{
-    const v=(!i && planned) ? choices.find(v=>v.inf===target.inf) : take(choices.filter(v=>!used.has(v)));
+  const cards=[];
+  const used=new Set();
+  function add(v,f) {
     used.add(v);
-    return {v,tense,subject:take(SUBJECTS.filter(p=>p.f===f)),key:itemKey(v.inf,tense,f)};
-  });
+    cards.push({v,tense,subject:take(SUBJECTS.filter(p=>p.f===f)),key:itemKey(v.inf,tense,f)});
+  }
+  for(const slot of slots) {
+    const {f,choices}=slot;
+    if(!choices.length) continue;
+    const fresh=choices.filter(v=>!used.has(v));
+    add(slot===planned ? choices.find(v=>v.inf===target.inf) : take(fresh.length ? fresh : choices),f);
+  }
+  // No irregular « nosotros » in the present -AR pool. Fill any open
+  // places with another genuinely exceptional form from the same family.
+  while(cards.length<5) {
+    const options=slots.flatMap(({f,choices})=>choices
+      .filter(v=>!cards.some(c=>c.v===v && c.subject.f===f)).map(v=>({f,v})));
+    if(!options.length) break;
+    const fresh=options.filter(({v})=>!used.has(v));
+    const {v,f}=take(fresh.length ? fresh : options);
+    add(v,f);
+  }
   return {len:cards.length, requeue(){}, next:()=>cards.length ? take(cards) : null};
 }
+
+const models = {
+  ar:['hablar',{pres:'je parle',pret:'j’ai parlé',irA:'je vais parler',cond:'je parlerais',fut:'je parlerai'}],
+  er:['comer',{pres:'je mange',pret:'j’ai mangé',irA:'je vais manger',cond:'je mangerais',fut:'je mangerai'}],
+  ir:['vivir',{pres:'je vis',pret:'j’ai vécu',irA:'je vais vivre',cond:'je vivrais',fut:'je vivrai'}],
+};
 
 export function openDrill(st, start, preset) {
   const dialog=document.getElementById('drill');
   const weak=weakItems(st).find(item=>Object.hasOwn(focus,item.tense));
   let tense=preset ? preset.tense || 'pres' : weak?.tense || 'pres';
-  let irregular=preset ? preset.irregular : !!weak && focusPool(tense,true).some(v=>v.inf===weak.inf);
+  let ending=preset?.ending || 'all';
+  let irregular=preset ? !!preset.irregular : !!weak && focusPool(tense,true).some(v=>v.inf===weak.inf);
   dialog.innerHTML = `<form method="dialog"><button aria-label="Fermer">×</button></form>
     <small>ROULETTE · 5 TOURS</small><h2>Choisir un temps</h2>
-    <p class="advice"></p><div class="time-picks"></div>
-    <div class="families"><button>Réguliers</button><button>Irréguliers</button></div>
+    <p class="advice"></p><div class="time-picks" role="group" aria-label="Temps"></div>
+    <div class="endings" role="group" aria-label="Terminaison de l’infinitif">
+      <button data-ending="all">Tous</button><button data-ending="ar">-AR</button>
+      <button data-ending="er">-ER</button><button data-ending="ir">-IR</button>
+    </div>
+    <div class="families" role="group" aria-label="Régularité"><button>Réguliers</button><button>Irréguliers</button></div>
     <article aria-live="polite"></article><button class="big go">Pratiquer</button>`;
   const get = sel=>dialog.querySelector(sel);
-  get('.advice').textContent=!preset && weak ? 'À revoir selon tes erreurs · '+focus[tense][0]+' avec '+weak.inf : '';
   for(const [key,[label]] of Object.entries(focus)) {
     const button=document.createElement('button');
     button.textContent=label;
@@ -57,22 +99,43 @@ export function openDrill(st, start, preset) {
     button.dataset.tense=key;
     get('.time-picks').append(button);
   }
-  const family=dialog.querySelectorAll('.families button');
-  family.forEach((b,i)=>b.onclick=()=>{irregular=!!i;draw()});
+  const families=dialog.querySelectorAll('.families button');
+  families.forEach((b,i)=>b.onclick=()=>{irregular=!!i;draw()});
+  const endings=dialog.querySelectorAll('[data-ending]');
+  endings.forEach(b=>b.onclick=()=>{ending=b.dataset.ending;draw()});
+  let target;
   function draw(){
     dialog.querySelectorAll('[data-tense]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tense===tense));
-    family[1].hidden=tense==='irA';
-    family.forEach((b,i)=>b.setAttribute('aria-pressed',!!i===irregular));
+    endings.forEach(b=>{
+      b.disabled=!focusPool(tense,irregular,b.dataset.ending).length;
+      b.setAttribute('aria-pressed',b.dataset.ending===ending);
+    });
+    families[0].textContent=tense==='irA'?'Infinitif':'Réguliers';
+    families[1].hidden=tense==='irA';
+    families.forEach((b,i)=>{
+      b.disabled=!focusPool(tense,!!i,ending).length;
+      b.setAttribute('aria-pressed',!!i===irregular);
+    });
+    const pool=focusPool(tense,irregular,ending);
+    const match=weak?.tense===tense && pool.find(v=>v.inf===weak.inf && available(v,tense,weak.f));
+    target=match ? weak : undefined;
+    get('.advice').textContent=!preset && match ? 'À revoir selon tes erreurs · '+focus[tense][0]+' avec '+weak.inf : '';
+    const article=get('article');
+    get('.go').disabled=!pool.length;
+    if (!pool.length) {
+      article.textContent='Aucun verbe disponible. Choisis une autre terminaison.';
+      return;
+    }
     const [,tip,inf,meaning]=focus[tense];
-    const pool=focusPool(tense,irregular);
-    const v=irregular ? pool.find(x=>weak?.inf===x.inf) || pool[0] : VERBS.find(x=>x.inf===inf);
-    const forms=conjugate(v,tense);
-    const cue=irregular ? 'Observe les formes de '+v.inf+' ('+v.fr+'). Compare la première personne avec les autres.' : tip;
-    get('article').innerHTML=`<strong>${v.inf} → ${forms[0]}</strong> ${irregular?'':'· '+meaning}
-      <p>${cue}</p>`;
-    get('article').append(verbButton(v.inf,{tense,label:'Conjugaison'}));
+    const model=models[ending];
+    const special=irregular || (match && pattern(match,tense).variants[weak.f]);
+    const v=special ? match || pool[0] : pool.find(x=>x.inf===(model?.[0] || inf)) || pool[0];
+    const cue=special || model ? verbPage(v.inf,tense).rule : tip;
+    const gloss=special ? v.fr : model ? model[1][tense] : meaning;
+    article.innerHTML=`<strong lang="es">${v.inf} → ${conjugate(v,tense)[0]}</strong> · ${gloss}<p>${cue}</p>`;
+    article.append(verbButton(v.inf,{tense,label:'Conjugaison'}));
   }
-  get('.go').onclick=()=>{dialog.close();start({tense,irregular,target:weak?.tense===tense ? weak : undefined})};
+  get('.go').onclick=()=>{dialog.close();start({tense,irregular,ending,target})};
   draw();
   dialog.showModal();
 }

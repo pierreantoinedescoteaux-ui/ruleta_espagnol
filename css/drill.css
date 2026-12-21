@@ -1,0 +1,17 @@
+#drill {padding:clamp(13px,4vw,20px)}
+#drill small {font-size:12px;letter-spacing:.045em;line-height:44px}
+#drill h2 {clear:both;font-size:27px;margin-bottom:10px}
+#drill .advice {font-size:14px;margin:6px 0}
+#drill .time-picks,
+#drill .endings {display:grid;gap:5px;margin-bottom:9px}
+#drill .time-picks {grid-template-columns:repeat(6,1fr)}
+#drill .time-picks button {grid-column:span 2}
+#drill .time-picks button:nth-last-child(-n+2) {grid-column:span 3}
+#drill .endings {grid-template-columns:repeat(4,1fr)}
+#drill .families {margin-bottom:9px}
+#drill :is(.time-picks,.families,.endings) button {
+  font-size:clamp(14px,4vw,16px);line-height:1.1;padding:4px;
+}
+#drill button:disabled {opacity:.48;cursor:default}
+#drill article {padding:10px 12px;font-size:15px;line-height:1.3}
+#drill .go {margin:10px 0 4px;min-height:48px}

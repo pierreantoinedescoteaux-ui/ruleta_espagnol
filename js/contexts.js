@@ -1,7 +1,8 @@
+import { eyeButton } from './known.js';
 import { targetLabel } from './target-kind.js';
 import { playAnswer } from './playback.js';
 import { renderCorrection } from './correction.js';
-import { openFree } from './free.js';
+import { openPractice } from './topics.js';
 import { introduce } from './introduce.js';
 import { activities } from './catalog.js';
 import { goals, nextGoal } from './route-plan.js';
@@ -49,7 +50,7 @@ function listen(parent,text,speed) {
   play.onclick=()=>{pauseVoice();speak(text,speed())};
 }
 
-function book(place,st,setIndex) {
+function book(place,st,setIndex,save) {
   pauseVoice();
   const modal=document.createElement('dialog');
   modal.className='place-book';
@@ -73,8 +74,10 @@ function book(place,st,setIndex) {
       const card=add(content,'details','','book-word');
       card.ontoggle=()=>{if(card.open) playAnswer(item.es)};
       const summary=add(card,'summary','');
-      add(summary,'b',item.es).lang='es';
-      add(summary,'span',item.fr);
+      const copy=add(summary,'span','','word-copy');
+      summary.append(eyeButton(st,save,item));
+      add(copy,'b',item.es).lang='es';
+      add(copy,'span',item.fr);
       add(card,'p',item.example).lang='es';
       add(card,'p',item.translation);
       if(item.tip) add(card,'p',item.tip,'book-tip');
@@ -125,7 +128,7 @@ export function renderContexts(root, requested, st, persist) {
     persist();
   }
   remember(set);
-  get('.find-words').onclick=()=>book(place,st,set);
+  get('.find-words').onclick=()=>book(place,st,set,persist);
 
   function clear() {
     stopVoice();
@@ -276,9 +279,10 @@ export function renderContexts(root, requested, st, persist) {
       clearMicForModal();
       openRecall(st,persist,practiceWords(st,place.rounds[set].items));
     };
-    if(slug==='cafe'||slug==='gym') add(more,'button',slug==='gym'?'Course libre':'Café libre','ctx-link').onclick=()=>{
+    const practice={cafe:'coffee',gym:'gym',salsa:'salsa'}[slug];
+    if(practice)add(more,'button','Pratique libre','ctx-link').onclick=()=>{
       clearMicForModal();
-      openFree(slug==='gym'?'run':'coffee',st,persist);
+      openPractice(practice,st,persist);
     };
     if(slug==='cafe') add(more,'button','Commande guidée','ctx-link').onclick=()=>{
       clearMicForModal();

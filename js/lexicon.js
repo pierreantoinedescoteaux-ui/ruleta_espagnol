@@ -1,3 +1,6 @@
+import { miniature } from './topic-art.js';
+import { mountVerbFilters } from './verb-filters.js';
+import { eyeButton } from './known.js';
 import { playAnswer } from './playback.js';
 import { createCard, personalGroups } from './notebook.js';
 import { collections, sections, facets, metadata, wordClass } from './taxonomy.js';
@@ -131,7 +134,7 @@ function annotations(box, item) {
   }
 }
 
-function entry(item, expanded, rule) {
+function entry(item, expanded, rule, tense) {
   const details = document.createElement('details');
   details.innerHTML = `
     <summary><span><b lang="es"></b><span></span></span></summary>
@@ -155,7 +158,7 @@ function entry(item, expanded, rule) {
   const verb = item.es==='entrenar' || VERBS.some(v=>v.inf===item.es);
   if (verb) {
     const summary=details.querySelector('summary');
-    const table=verbButton(item.es);
+    const table=verbButton(item.es,{tense:tense || 'pres'});
     table.addEventListener('click',e=>e.preventDefault());
     summary.append(table);
     if (item.tip?.startsWith('Avec « yo » · présent')) details.querySelector('.lex-tip')?.remove();
@@ -176,20 +179,16 @@ function entry(item, expanded, rule) {
   }
   box.append(starButton(item));
   annotations(box,item);
+  details.querySelector('summary').append(eyeButton(progress,saveProgress,item,rule));
   if (!rule) {
     const status=el('small','','word-status');
-    const known=el('button','','word-known');
     details.querySelector('summary > span').append(status);
-    box.append(known);
     function draw(){
       const row=evidenceFor(progress,item);
-      known.textContent=row.known?'✓ Je connais':'Je connais';
-      known.setAttribute('aria-pressed',String(!!row.known));
       const reviewed=progress.wordReview[keyFor(item)];
       status.textContent=sprintReady(progress,item)?'✓ Sprint':row.missed || reviewed?.missed?'À revoir':
-        row.known?'Déjà connu':row.recognized?'Reconnu':row.shown || reviewed?'Vu':'';
+        row.recognized?'Reconnu':row.shown || reviewed?'Vu':'';
     }
-    known.onclick=()=>{observe(progress,item,'known');saveProgress();draw()};
     details.addEventListener('toggle',()=>{
       if(details.open) playAnswer(item.es);
       if(details.open && !evidenceFor(progress,item).shown){observe(progress,item,'shown');saveProgress();draw()}
@@ -197,34 +196,14 @@ function entry(item, expanded, rule) {
     details.updateWord=draw;
     draw();
   }
-  if (rule) {
-    const mark = document.createElement('button');
-    mark.type = 'button';
-    const key = 'rule:' + item.es;
-    function draw() {
-      const known = progress.settings[key] === true;
-      mark.setAttribute('aria-pressed', String(known));
-      mark.textContent = known ? '✓ Acquis' : 'Marquer comme acquis';
-    }
-    draw();
-    mark.onclick = () => {
-      progress.settings[key] = !progress.settings[key];
-      saveProgress();
-      draw();
-      details.querySelector('summary').classList.toggle('known', !!progress.settings[key]);
-    };
-    details.querySelector('summary').classList.toggle('known', !!progress.settings[key]);
-    details.querySelector('.lex-example').append(mark);
-  }
   return details;
 }
 
-function sectionLink([start, [name, icon]], open) {
+function sectionLink([start, [name]], open) {
   const button = document.createElement('button');
   button.className = 'lex-section';
   button.dataset.section = start;
-  button.innerHTML = `<svg width="54" height="54" viewBox="0 0 256 256" aria-hidden="true">
-      <use href="assets/symbols.svg#${icon}"/></svg><b>${name}</b>`;
+  button.append(miniature(start),el('b',name));
   button.onclick = () => open({ section: start });
   return button;
 }
@@ -234,13 +213,10 @@ function explore(open) {
   section.className = 'lex-explore';
   section.innerHTML = '<h3>À explorer</h3><div></div>';
   const choices = section.querySelector('div');
-  const icons = { emotions: 'heart', 'plein-air': 'mountains', mouvement: 'footprints', course: 'person-simple-run' };
   for (const { id, title } of collections) {
     const button = document.createElement('button');
     button.dataset.collection = id;
-    button.innerHTML = `<svg width="23" height="23" viewBox="0 0 256 256" aria-hidden="true">
-      <use href="assets/symbols.svg#${icons[id] ?? 'compass'}"/></svg>`;
-    button.append(title);
+    button.append(miniature('collection-'+id),title);
     button.onclick = () => open({ collection: id });
     choices.append(button);
   }
@@ -254,6 +230,7 @@ function topicLink(group, i, open) {
   if (group === cafe) button.id = 'lex-cafe';
   button.innerHTML = `<b></b>${arrow}`;
   button.firstElementChild.textContent=group.title;
+  if(topics[i]===group)button.prepend(miniature(i));
   button.onclick = () => open(group.id?.startsWith('mine:') ? {collection:group.id} : { group: i });
   return button;
 }
@@ -373,8 +350,16 @@ export function renderLexicon(st, persist) {
     };
     root.querySelector('header h1').after(chip);
   }
+  const hasVerbs=selected && (selected.items.length<=3 || selected.items.filter(c=>metadata(c).pos==='Verbe').length>=3);
+  const filters=selected && mountVerbFilters(hasVerbs?root.querySelector('header'):null,selected.items,next=>{
+    state.verbFilters=next;
+    history.replaceState({...history.state,lexicon:{...state,query:input.value}},'');
+    update();
+  },hasVerbs?state.verbFilters:null);
+  if(selected)root.querySelector('header').append(root.querySelector('.lex-practice'));
   function practiceControls(group) {
     const controls = root.querySelector('.lex-practice');
+    if(!group.items.length) return controls.replaceChildren();
     controls.innerHTML = `<button class="lex-launch">Quiz</button>`;
     const launch = controls.firstElementChild;
     if (group.items.length) {
@@ -384,7 +369,7 @@ export function renderLexicon(st, persist) {
       recall.onclick = () => openRecall(progress,saveProgress,practiceWords(progress,group.items));
       launch.after(recall);
     }
-    if(hasTopic(base) && !state.pos && !wordClass(clean(input.value))) {
+    if(hasTopic(base) && !state.pos && !clean(input.value) && !filters.active()) {
       const phrases=el('button','Pratique libre','lex-launch free-launch');
       phrases.onclick=()=>openTopic(base,progress,saveProgress);
       launch.after(phrases);
@@ -395,7 +380,7 @@ export function renderLexicon(st, persist) {
       sprint.onclick=()=>openSprint(group,progress,saveProgress);
       controls.append(sprint);
     }
-    const reverse = wordGroups.slice(0, 2).includes(group);
+    const reverse = wordGroups.slice(0, 2).includes(base);
     if (reverse) {
       choices.length = 1;
       choices.push(['noun', 'verb']);
@@ -433,14 +418,11 @@ export function renderLexicon(st, persist) {
     root.querySelector('.lex-back').focus({ preventScroll: true });
   }
 
-  let activeClass = null;
   function update() {
     const search = clean(input.value);
     const pos = selected && wordClass(search);
-    if (selected && pos !== activeClass) {
-      activeClass = pos;
-      practiceControls(pos ? {...selected,items:selected.items.filter(item=>metadata(item).pos===pos)} : selected);
-    }
+    const allowed=filters && filters.active()?new Set(filters.filter()):null;
+    const found=[];
     const terms = search.split(' ');
     const browse = !selected && !search;
     clear.hidden = !input.value;
@@ -480,6 +462,7 @@ export function renderLexicon(st, persist) {
       const entries = special ? specialIndex : index[i] || searchIndex(group);
       let showTitle = !selected;
       group.items.forEach((item, j) => {
+        if(allowed && !allowed.has(item))return;
         const note = item.note || progress.notebook.notes[keyFor(item)];
         const haystack = note && search ? entries[j] + ' ' + clean(note) : entries[j];
         if (pos ? metadata(item).pos!==pos : !terms.every(term => haystack.includes(term))) return;
@@ -487,15 +470,17 @@ export function renderLexicon(st, persist) {
           results.append(topicLink(group, i, open));
           showTitle = false;
         }
+        found.push(item);
         hits++;
         const label = clean([group.title, item.es, item.fr].join(' '));
         const direct = selected && (state.cardId ? state.cardId===item.id : state.item===j) && !search;
-        const card = entry(item, direct || (!pos && terms.some(term => !label.includes(term))), wordGroups.includes(group));
+        const card = entry(item, direct || (!pos && terms.some(term => !label.includes(term))), wordGroups.includes(base || group),filters && filters.state().tense);
         card.dataset.item = j;
         if (direct) card.classList.add('lex-target');
         results.append(card);
       });
     });
+    if(selected)practiceControls({...selected,items:found});
     heading.textContent = hits ? `${hits} fiche${hits > 1 ? 's' : ''}` : 'Aucun résultat';
     if (!hits && state.group === 'saved' && !search) heading.textContent='Aucun favori';
   }

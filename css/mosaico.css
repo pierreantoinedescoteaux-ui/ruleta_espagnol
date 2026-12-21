@@ -1,0 +1,35 @@
+/* One familiarity control in every vocabulary list. The check also works without colour. */
+#v-lexicon summary button.word-known, dialog.lex-quiz summary button.word-known, dialog summary button.word-known {
+  display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; min-height:44px;
+  padding:0; margin:0; border:0; border-radius:50%; background:transparent;
+  color:#856b79; box-shadow:none;
+}
+button.word-known .eye-check,button.word-known[aria-pressed=true] circle {display:none}
+button.word-known[aria-pressed=true] .eye-check {display:block}
+#v-lexicon summary button.word-known[aria-pressed=true], dialog.lex-quiz summary button.word-known[aria-pressed=true],dialog summary button.word-known[aria-pressed=true] {
+  background:#b6f1d9; color:#00594f;
+}
+.word-known:focus-visible {outline:3px solid var(--mulberry);outline-offset:1px}
+.lex-results summary,.topic-word summary,.free-book summary,.book-word summary {
+  display:flex; gap:4px; align-items:center; list-style:none; padding-block:9px;
+}
+:is(.topic-word,.free-book,.book-word) summary::-webkit-details-marker {display:none}
+:is(.topic-word,.free-book,.book-word) summary::after {content:'+';color:var(--teal);font-size:22px}
+:is(.topic-word,.free-book details,.book-word)[open] summary::after {content:'−'}
+.lex-results summary > span:first-child,summary > .word-copy {flex:1; min-width:0; overflow-wrap:anywhere; text-align:left}
+summary > .word-copy > span {display:block}
+.topic-strip h3,#v-lexicon .topic-strip h3 {
+  grid-column:1/-1; margin:12px 0 0; color:inherit; text-align:left;
+  font:800 19px/1.12 'Baloo 2',Nunito,sans-serif;
+}
+.topic-art {width:clamp(64px,19vw,84px)}
+.topic-art > img.topic-model {width:82%;height:82%}
+.topic-model {flex:none; object-fit:contain; width:44px; height:44px}
+.lex-section .topic-model {width:clamp(68px,10svh,94px);height:auto}
+.lex-topic b {flex:1}
+.lex-explore .topic-model {width:36px;height:36px}
+.topic-hub header strong {display:flex;align-items:center;gap:8px}
+.topic-hub header .topic-model {width:38px;height:38px}
+.topic-hub .topic-actions .topic-phrases {background:#e2d5ff}
+.topic-hub .topic-actions button:last-child:nth-child(odd) {grid-column:1/-1}
+.flow-subset {font-weight:800}
