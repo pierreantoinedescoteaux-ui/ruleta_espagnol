@@ -5,7 +5,24 @@ const grammar = (inf,person=3,tense='pres') => ({inf,person,tense});
 const days = [line('el sábado','samedi'),line('el domingo','dimanche'),line('el lunes','lundi')];
 const datePrompt = line('¿Qué día te queda bien?', 'Quel jour te convient ?');
 const repeatDay = day => line('¿Y si mejor nos vemos '+day.es+'?', 'Et si on se voyait plutôt '+day.fr+' ?');
+const proposeDay = day => ({...repeatDay(day), alternatives:['¿Qué tal '+day.es+'?','¿Nos vemos '+day.es+'?']});
 const confirm = day => line('¡Listo! Nos vemos '+day.es+'.', 'Ça marche ! On se voit '+day.fr+'.');
+
+// One expression at a time. Geography, relationship and purpose stay
+// distinct, so a neutral alternative can convey exactly the same intent.
+const accept = {es:'¡De una!', fr:'Carrément !', neutral:'¡Claro que sí!',
+  region:'Colombie', register:'familier', relationship:'entre amis', function:'accepter avec enthousiasme'};
+const react = {es:'¡Qué chévere!', fr:'Trop bien !', neutral:'¡Qué bien!',
+  region:'Colombie et autres pays d’Amérique latine', register:'familier', relationship:'entre proches',
+  function:'réagir à une bonne nouvelle'};
+const cool = {es:'¡Qué bacano!', fr:'Trop cool !', neutral:'¡Qué bien!',
+  region:'Colombie', register:'familier', relationship:'entre amis', function:'montrer son enthousiasme'};
+const hello = {es:'¿Qué más?', fr:'Ça va ?', neutral:'¿Cómo estás?',
+  region:'Colombie', register:'familier', relationship:'entre amis', function:'saluer'};
+function withExpression(local, phrase) {
+  return {...line(local.es+' '+phrase.es,local.fr+' '+phrase.fr,
+    phrase.es,local.neutral+' '+phrase.es,...(phrase.alternatives || [])),local};
+}
 
 const practiceAims = {
   run:['Rendez-vous','Choisir une allure'],
@@ -13,18 +30,55 @@ const practiceAims = {
   feel:['Nommer une émotion','Demander du soutien'],
 };
 const gentle = item => ['a un ritmo suave','a tu ritmo'].includes(item.es);
-export function talkWords(id) {
+const phases = [practiceAims.run, ['Faire une pause','Récupération'], ['Après la course','Garder le contact']];
+function phaseAt(sequence) {
+  // The first two exchanges practise both sides of the invitation.
+  return sequence === 0 ? 0 : (sequence-1)%phases.length;
+}
+function supported(pack, aims) {
+  return pack.groups.filter(g=>aims.includes(g.aim)).flatMap(g=>
+    g.words.map(([,es,key])=>({es,key})).filter(x=>g.aim!=='Choisir une allure' || gentle(x)).map(x=>x.key || x.es));
+}
+export function talkWords(id,{sequence}={}) {
   const pack = packs.find(p=>p.id===id);
   if (!pack) return [];
-  return pack.groups.filter(g=>practiceAims[id].includes(g.aim)).flatMap(g=>
-    g.words.map(([,es,key])=>({es,key})).filter(x=>g.aim!=='Choisir une allure' || gentle(x)).map(x=>x.key || x.es));
+  const aims = id !== 'run' ? practiceAims[id] : sequence == null ? phases.flat() : phases[phaseAt(sequence)];
+  return supported(pack,aims);
+}
+
+// Only credit reviewed surface forms in the learner's accepted utterance.
+// Use whole tokens, keep accents and exclude every partner utterance.
+const surface = text => ' '+text.toLowerCase().normalize().replace(/[^\p{L}]+/gu,' ').trim()+' ';
+const variants = {
+  sentir:['sentí','sientes'], salir:['salimos'], poder:['puedo','puedes'], pedir:['pides'],
+  hacer:['hacemos','hagamos'], necesitar:['necesito','necesitas'], preferir:['prefiero'],
+  querer:['quiero'], parar:['paremos'], descansar:['descansemos'], buscar:['busco'],
+};
+function evidence(pack,option) {
+  const lines = [option.es,...(option.alternatives || [])].map(surface);
+  const hits = [];
+  for (const {es} of pack.items) {
+    const forms = [es,...(variants[es] || [])];
+    if (['la alegría','la rabia','la tristeza','el miedo'].includes(es)) forms.push(es.split(' ')[1]);
+    if (lines.every(text=>forms.some(form=>text.includes(surface(form))))) hits.push(es);
+  }
+  return hits;
 }
 
 // The generator pauses on the actual question. Looking up help or rejecting
 // a transcript cannot draw a new slot or commit a proposed change.
-export function createExchange(id,{random=Math.random,initiator=true,focus='',profile={}}={}) {
+export function createExchange(id,{random=Math.random,initiator=true,focus='',profile={},level,sequence=0}={}) {
   const pack = packs.find(p=>p.id===id);
   if (!pack) throw new RangeError('Thème inconnu');
+  const advanced = level===2 || level===3 || level===0;
+  const regional = level!=null && (sequence%2===0 || level===3);
+  function respond(local,phrase) {
+    if (!advanced || !regional) return phrase;
+    const option = withExpression(local,phrase);
+    // Acceptance alone commits to the plan. A positive reaction alone does not.
+    if (local===accept) option.alternatives.push(local.es,local.neutral);
+    return option;
+  }
   const pick = list => list[Math.floor(random()*list.length)];
   const rest = (list,first) => list.filter(x=>x!==first);
   const slots = aim => pack.groups.find(g=>g.aim===aim).words.map(([fr,es,key])=>({es,fr,key}));
@@ -47,6 +101,15 @@ export function createExchange(id,{random=Math.random,initiator=true,focus='',pr
     return turn;
   }
 
+  // The partner misheard a previously agreed detail. Keep the correction
+  // grounded in what the learner actually selected in this conversation.
+  function* clarify(prompt,right,wrong) {
+    if (level !== 3 && !(level===0 && sequence%2===1)) return;
+    const clarifyLine = x=>line('No, dije '+x.es+'.','Non, j’ai dit « '+x.fr+' ».','Dije '+x.es+'.');
+    yield ask('Clarifier un détail',prompt,'Corrige le malentendu en reprenant ton choix.',
+      [clarifyLine(right),clarifyLine(wrong)],grammar('decir',0,'pret'),0);
+  }
+
   // A declined invitation leaves the date open. The partner asks for a
   // replacement before accepting anything. A later change touches only day.
   function* plan(aim,action,actionFr,start) {
@@ -56,16 +119,18 @@ export function createExchange(id,{random=Math.random,initiator=true,focus='',pr
     if (start) {
       const first = [offered,...other];
       const choice = yield ask(aim,undefined,'Invite ton amie à courir et propose un jour.',first.map(d => line(invite(d).es,invite(d).fr,
-        '¿Te animas a correr '+d.es+'?')),grammar('salir'));
+        '¿Te animas a correr '+d.es+'?', '¿Quieres salir a correr '+d.es+'?')),grammar('salir'));
       return first[choice];
     }
     const proposed = invite(offered);
     const answer = yield ask(aim,greet(proposed.es,proposed.fr),'Accepte ou décline la date proposée.',[
-      line('Sí, me queda bien.','Oui, ça me convient.','¡De una!'),
+      id==='feel' && initiator
+        ? respond(accept,line('Sí, me queda bien.','Oui, ça me convient.','Sí, puedo.'))
+        : line('Sí, me queda bien.','Oui, ça me convient.','¡De una!','Sí, puedo.'),
       line('Ese día no puedo.','Ce jour-là, je ne peux pas.','No puedo '+offered.es+'.'),
     ],grammar('poder',0));
     if (answer===0) return offered;
-    const index = yield ask('Changer de jour',datePrompt,'Propose une autre date.',other.map(repeatDay),grammar('ver'));
+    const index = yield ask('Changer de jour',datePrompt,'Propose une autre date.',other.map(proposeDay),grammar('ver'));
     return other[index];
   }
 
@@ -75,11 +140,13 @@ export function createExchange(id,{random=Math.random,initiator=true,focus='',pr
     // Offer a concrete pace when the partner explicitly requests one.
     const pace = prefer([...easy,line('a seis minutos por kilómetro','à six minutes au kilomètre')]);
     const pacePrompt = pace.es==='a seis minutos por kilómetro'
-      ? line('¡Listo! Esta vez quiero hacer cada kilómetro en seis minutos. ¿Te parece?',
-        'Ça marche ! Cette fois, je veux faire chaque kilomètre en six minutes. Ça te va ?')
-      : line('¡Listo! Pero estoy cansada. ¿Podemos ir más despacio?',
-      'Ça marche ! Mais je suis fatiguée. On peut ralentir un peu ?');
-    yield ask('Adapter l’allure',pacePrompt,'Propose de courir '+pace.fr+'.',[
+      ? line('Esta vez quiero hacer cada kilómetro en seis minutos. ¿Te parece?',
+        'Cette fois, je veux faire chaque kilomètre en six minutes. Ça te va ?')
+      : line('Pero estoy cansada. ¿Podemos ir más despacio?',
+      'Mais je suis fatiguée. On peut ralentir un peu ?');
+    const paceLine = regional ? withExpression(accept,pacePrompt)
+      : line('¡Listo! '+pacePrompt.es,'Ça marche ! '+pacePrompt.fr);
+    yield ask('Adapter l’allure',paceLine,'Propose de courir '+pace.fr+'.',[
       line('Claro, vamos '+pace.es+'.','Bien sûr, on y va '+pace.fr+'.','Vamos '+pace.es+'.','¿Corremos '+pace.es+'?'),
       line('Prefiero ir más rápido.','Je préfère aller plus vite.'),
       line('Mejor no salgamos.','Mieux vaut ne pas sortir.'),
@@ -100,7 +167,7 @@ export function createExchange(id,{random=Math.random,initiator=true,focus='',pr
     const change = yield ask('Ajuster le rendez-vous',
       line('Entonces, '+day.es+' '+place.es+'. ¿Te sirve?', 'Donc, '+day.fr+' '+place.fr+'. Ça te va ?'),
       'Confirme ou change un seul détail.',[
-        line('Sí, así está bien.','Oui, c’est bon comme ça.','Sí, perfecto.'),
+        respond(accept,line('Sí, así está bien.','Oui, c’est bon comme ça.','Sí, perfecto.')),
         line('Mejor nos vemos '+alternative.es+'.','Retrouvons-nous plutôt '+alternative.fr+'.'),
         repeatDay(newDay),
       ],grammar('ver'));
@@ -112,7 +179,88 @@ export function createExchange(id,{random=Math.random,initiator=true,focus='',pr
       'Marché conclu ! On se voit '+day.fr+' '+place.fr+' et on court '+(slow?'à mon rythme':pace.fr)+'.');
   }
 
+  function* during() {
+    const problems = slots('Faire une pause');
+    const pain = problems.find(focused) || problems.find(x=>x.es==='me duele la rodilla');
+    const other = pick(rest(problems,pain));
+    const symptom = x => line('Paremos un momento, '+x.es+'.','Arrêtons-nous un instant, '+x.fr+'.',
+      'Necesito parar, '+x.es+'.');
+    yield ask('Signaler une gêne',initiator ? undefined : greet('¿Todo bien? ¿Qué pasa?', 'Ça va ? Qu’est-ce qui se passe ?'),
+      'Pendant la course, demande une pause pour cette raison · '+pain.fr+'.',
+      [symptom(pain),symptom(other)],undefined,0);
+
+    const recovery = slots('Récupération');
+    const action = prefer(recovery);
+    const opening = line('¿Qué prefieres hacer?', 'Qu’est-ce que tu préfères faire ?');
+    const choices=[action,pick(rest(recovery,action))];
+    const response=yield ask('Adapter la sortie',regional ? withExpression(accept,opening) : opening,
+      'Dis ce que tu préfères faire maintenant.',choices.map(x=>
+        line('Prefiero '+x.es+'.','Je préfère '+x.fr+'.','Mejor vamos a '+x.es+'.')),grammar('preferir',0));
+    // Negotiate a future outing. A sore knee never leads to a request to keep running.
+    const limits = [line('dos kilómetros','deux kilomètres'),line('la mitad del recorrido','la moitié du parcours')];
+    const solution = {
+      caminar:line('Caminemos.', 'Marchons.'),
+      descansar:line('Descansemos aquí.', 'Reposons-nous ici.'),
+      parar:line('Paremos aquí.', 'Arrêtons-nous ici.'),
+      desacelerar:line('Bueno, sin afán.', 'D’accord, sans se presser.'),
+    }[choices[response].es];
+    const adjustment = yield ask('Réduire la distance',
+      line(solution.es+' La próxima vez, ¿repetimos los seis kilómetros?',solution.fr+' La prochaine fois, on refait les six kilomètres ?'),
+      'Propose une sortie plus courte.',limits.map(x=>line('¿Y si hacemos solo '+x.es+'?',
+        'Et si on faisait seulement '+x.fr+' ?', 'Hagamos solo '+x.es+'.')),grammar('hacer'));
+    const distance = limits[adjustment];
+    yield* clarify(line('¿Dijiste seis kilómetros?', 'Tu as dit six kilomètres ?'),
+      distance,limits[1-adjustment]);
+    const confirmPlan = yield ask('Confirmer ou attendre',
+      line('Entonces, '+distance.es+' la próxima vez. ¿Te parece?', 'Alors, '+distance.fr+' la prochaine fois. Ça te va ?'),
+      'Accepte le nouveau plan ou attends de voir comment tu te sens.',[
+        respond(accept,line('Me parece bien.','Ça me va.','Sí, me parece bien.')),
+        line('Prefiero decidir mañana.', 'Je préfère décider demain.'),
+      ],grammar('preferir',0));
+    if (confirmPlan) return line('Claro, mañana hablamos.', 'Bien sûr, on en parle demain.');
+    return line('Listo, la próxima vez hacemos '+distance.es+'.', 'Ça marche, la prochaine fois, on fait '+distance.fr+'.');
+  }
+
+  function* after() {
+    const stats = slots('Après la course');
+    const first = prefer(stats);
+    const pair = [first,pick(rest(stats,first))];
+    const question = line('Terminamos. ¿Qué quieres comparar?', 'On a fini. Qu’est-ce que tu veux comparer ?');
+    const selected = yield ask('Comparer les résultats',initiator ? undefined : question,
+      'Après la course, propose de comparer vos résultats.',
+      pair.map(x=>line('¿Comparamos '+x.es+'?', 'On compare '+x.fr+' ?', '¿Podemos comparar '+x.es+'?')));
+    const stat = pair[selected];
+    yield* clarify(line('Perdón, ¿dijiste '+pair[1-selected].es+'?', 'Pardon, tu as dit « '+pair[1-selected].fr+' » ?'),
+      stat,pair[1-selected]);
+    const result = line('Mi reloj no muestra '+stat.es+'. ¿Me muestras el tuyo?',
+      'Ma montre n’affiche pas '+stat.fr+'. Tu me montres la tienne ?');
+    const channel = yield ask('Partager les données',result,'Montre ta montre ou propose une photo.',[
+      line('Sí, mira mi reloj.', 'Oui, regarde ma montre.'),
+      line('Mejor te mando una foto.', 'Je préfère t’envoyer une photo.'),
+    ]);
+    const contact = slots('Garder le contact');
+    const where = prefer(contact);
+    // A leaderboard can help identify a runner but is not a messaging service.
+    const contactLine = channel ? line('Mándamela más tarde. ¿Dónde te busco?',
+      'Envoie-la-moi plus tard. Où est-ce que je te cherche ?')
+      : line('Quiero comparar los resultados. ¿Dónde te busco?', 'Je veux comparer les résultats. Où est-ce que je te cherche ?');
+    const target = line('Búscame '+where.es+'.', 'Cherche-moi '+where.fr+'.',
+      'Me encuentras '+where.es+'.');
+    yield ask('Se retrouver après la course',regional ? withExpression(accept,contactLine) : contactLine,
+      'Dis où te trouver · '+where.fr+'.',[target,
+        line('Mejor te llamo mañana.','Je préfère t’appeler demain.')],undefined,0);
+    const connect = yield ask('Garder le contact',line('Ya te encontré. ¿Te escribo para la próxima carrera?',
+      'Je t’ai trouvé dans la liste. Je t’écris pour la prochaine course ?'),
+      'Accepte ou propose de vous revoir au parc.',[
+        respond(accept,line('Sí, escríbeme.', 'Oui, écris-moi.','Sí, gracias.')),
+        line('Mejor nos vemos en el parque.', 'Retrouvons-nous plutôt au parc.'),
+      ],grammar('ver'));
+    return connect ? line('Bueno, nos vemos en el parque.', 'D’accord, on se voit au parc.')
+      : line('¡Listo! Te aviso cuando sepa la fecha.', 'Ça marche ! Je te préviens dès que je connais la date.');
+  }
+
   function* coffee() {
+    const reaction = sequence%4>=2 ? cool : react;
     const seats = slots('Choisir une table');
     const first = prefer(seats);
     const options = [first,pick(rest(seats,first))];
@@ -122,12 +270,13 @@ export function createExchange(id,{random=Math.random,initiator=true,focus='',pr
     const drinks = slots('Commander ensemble');
     const drink = prefer(drinks);
     const other = pick(rest(drinks,drink));
-    yield ask('Commander ensemble',
-      line('¡Listo! Hay una mesa '+seat.es+'. ¿Qué te pido?', 'Parfait ! Il y a une table '+seat.fr+'. Je te commande quoi ?'),
+    const table = line('Hay una mesa '+seat.es+'. ¿Qué te pido?', 'Il y a une table '+seat.fr+'. Je te commande quoi ?');
+    yield ask('Commander ensemble',regional ? withExpression(reaction,table) : table,
       'Demande '+drink.fr+'.',[
         line('¿Me pides '+drink.es+'?', 'Tu me commandes '+drink.fr+' ?',drink.es+', por favor.'),
         line('¿Me pides '+other.es+'?', 'Tu me commandes '+other.fr+' ?'),
       ],grammar('pedir',1),0);
+    yield* clarify(line('Perdón, ¿querías '+other.es+'?', 'Pardon, tu voulais '+other.fr+' ?'),drink,other);
     const food = prefer(slots('Partager'));
     const share = yield ask('Partager ou refuser',line('¿Compartimos '+food.es+'?', 'On partage '+food.fr+' ?'),
       'Accepte ou refuse poliment.',[
@@ -137,7 +286,7 @@ export function createExchange(id,{random=Math.random,initiator=true,focus='',pr
     const next = prefer(slots('Parler de ses projets'));
     const invitation = line('Después del café, ¿te gustaría '+next.es+'?', 'Après le café, ça te dirait de '+next.fr+' ?');
     const when = yield ask('Proposer la suite',invitation,'Accepte, reporte à demain ou décline.',[
-      line('Sí, vamos después del café.', 'Oui, allons-y après le café.','Sí, vamos.'),
+      respond(reaction,line('Sí, vamos después del café.', 'Oui, allons-y après le café.','Sí, vamos.')),
       line('Hoy no puedo. ¿Vamos mañana?', 'Aujourd’hui, je ne peux pas. On y va demain ?'),
       line('Gracias, pero prefiero volver a casa.', 'Merci, mais je préfère rentrer chez moi.'),
     ],grammar('ir'));
@@ -150,8 +299,9 @@ export function createExchange(id,{random=Math.random,initiator=true,focus='',pr
     const moods = slots('Nommer une émotion');
     const start = prefer(moods);
     const choices = [start,pick(rest(moods,start))];
+    const greeting = greet('¿Qué sentiste al escuchar la noticia?', 'Qu’as-tu ressenti en apprenant la nouvelle ?');
     const mood = choices[yield ask('Raconter une émotion',initiator ? undefined :
-      greet('¿Qué sentiste al escuchar la noticia?', 'Qu’as-tu ressenti en apprenant la nouvelle ?'),
+      regional ? withExpression(hello,greeting) : greeting,
       'Dis ce que tu as ressenti en apprenant la nouvelle.',choices.map(x=>line('Al escuchar la noticia, sentí '+x.es+'.',
         'En apprenant la nouvelle, j’ai ressenti '+x.fr+'.','Sentí '+x.es+'.')),grammar('sentir',0,'pret'))];
     const positive = mood.es==='alegría';
@@ -165,11 +315,14 @@ export function createExchange(id,{random=Math.random,initiator=true,focus='',pr
     const needs = slots('Demander du soutien');
     const need = prefer(needs);
     const other = pick(rest(needs,need));
-    yield ask('Demander du soutien',line('Claro. ¿Qué necesitas?', 'Bien sûr. De quoi as-tu besoin ?'),
+    const needPrompt = line('¿Qué necesitas?', 'De quoi as-tu besoin ?');
+    yield ask('Demander du soutien',regional && initiator ? withExpression(accept,needPrompt) : needPrompt,
       'Exprime ton besoin · '+need.fr+'.',[
         line('Solo necesito '+need.es+'.', 'J’ai juste besoin de '+need.fr+'.','Necesito '+need.es+'.'),
         line('Solo necesito '+other.es+'.', 'J’ai juste besoin de '+other.fr+'.'),
       ],grammar('necesitar',0),0);
+    yield* clarify(line('Perdón, no te escuché bien. ¿Dijiste «'+other.es+'»?',
+      'Pardon, j’ai mal entendu. Tu as dit « '+other.fr+' » ?'),need,other);
     if (talk===0) {
       const askBack = yield ask('Prendre des nouvelles', line('Cuenta conmigo.', 'Compte sur moi.'),
         'Pose une question en retour.',[
@@ -183,7 +336,9 @@ export function createExchange(id,{random=Math.random,initiator=true,focus='',pr
     return confirm(day);
   }
 
-  const scene = ({run:running,feel:feelings,coffee})[id]();
+  const focusedPhase = id==='run' ? phases.findIndex(aims=>supported(pack,aims).includes(focus)) : -1;
+  const run = [running,during,after][focusedPhase<0 ? phaseAt(sequence) : focusedPhase];
+  const scene = ({run,feel:feelings,coffee})[id]();
   let current = scene.next();
   return {
     get turn() { return current.done ? null : current.value; },
@@ -191,8 +346,12 @@ export function createExchange(id,{random=Math.random,initiator=true,focus='',pr
       if (current.done || !Number.isInteger(index)) return null;
       const {options,target} = current.value;
       if (!options[index] || (target != null && target!==index)) return null;
+      const hits = evidence(pack,options[index]);
       current = scene.next(index);
-      return current.done ? {reply:current.value} : {};
+      const result = current.done ? {reply:current.value} : {};
+      if (hits.length && (level!=null || hits.includes(focus))) result.hits=hits;
+      if (focus && hits.includes(focus)) result.focusHit=true;
+      return result;
     },
   };
 }

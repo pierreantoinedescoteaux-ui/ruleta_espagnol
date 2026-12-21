@@ -1,13 +1,14 @@
 import { createFlow, activeFilters } from './flow.js';
 import { sentenceTarget } from './free-engine.js';
-import { flowControls } from './flow-controls.js';
+import { progression } from './levels.js';
+import { flowControls, topicRing } from './flow-controls.js';
 import { createExchange } from './exchange.js';
 import { mountExchange } from './exchange-ui.js';
 import { assessTurn, applyTurn } from './flow-feedback.js';
 import { targetLabel } from './target-kind.js';
 import { compareAnswer, renderCorrection } from './correction.js';
 import { playAnswer } from './playback.js';
-import { grade, itemKey } from './store.js';
+import { grade, itemKey, today } from './store.js';
 import { packs } from './free-data.js';
 import { verbButton, verbPage } from './verb-sheet.js';
 import { guidance } from './lesson.js';
@@ -15,10 +16,12 @@ import { hint, explain } from './conjugate.js';
 import { VERBS, TENSES } from './verbs.js';
 import { openSprint } from './sprint.js';
 import { pauseVoice, choiceIndex, voiceInput } from './voice-input.js';
-import { observe, needsArticle } from './review.js';
+import { observe, needsArticle, recordWord } from './review.js';
 import { introduce } from './introduce.js';
 import { sfx, speak, hasVoice } from './audio.js';
-import { starButton } from './stars.js';
+import { openRecall } from './recall.js';
+import { metadata } from './taxonomy.js';
+import { starButton, keyFor } from './stars.js';
 
 const labels = Object.fromEntries(packs.map(p=>[p.id,p.title]));
 const add = (parent,tag,text,cls) => {
@@ -52,14 +55,23 @@ function shell(title,cls) {
   return {dialog,body};
 }
 
+export function refreshRings(st){
+  for(const pack of packs){
+    const info=progression(pack,st).info();
+    for(const button of document.querySelectorAll('[data-free="'+pack.id+'"]'))topicRing(button,info);
+  }
+}
+
 export function freeTiles(parent,st,save) {
   parent.classList.add('free-tiles');
   add(parent,'strong','Pratique libre','free-heading');
-  for(const {id} of packs){
+  for(const pack of packs){
+    const {id}=pack;
     const b=button(parent,'',()=>openFree(id,st,save));
     b.dataset.free=id;
     art(b,id);
     add(b,'b',labels[id]);
+    topicRing(b,progression(pack,st).info());
   }
 }
 
@@ -115,21 +127,63 @@ function miniLesson(row,st,save,consulted) {
   ask();
 }
 
-function book(pack,st,save){
+function book(pack,st,save,progress){
   const {dialog,body}=shell(labels[pack.id]+' · '+pack.items.length+' fiches','free-book');
-  for (const item of pack.items) {
-    const entry=add(body,'details','');
-    const summary=add(entry,'summary','');
-    add(summary,'b',item.es).lang='es';
-    add(summary,'span',item.fr);
-    add(entry,'small',targetLabel(item)+' · '+item.tags.slice(1).join(' · '));
-    add(entry,'strong',item.example).lang='es';
-    add(entry,'p',item.translation);
-    entry.append(starButton(item));
-    const table=verbButton(item.es);
-    if(!table.disabled) entry.append(table);
-    if(hasVoice()) button(entry,'Écouter',()=>speak(item.example,st.settings.rate));
-    entry.ontoggle=()=>{if(entry.open){playAnswer(item.es);observe(st,item,'shown');save()}};
+  const groupNames=['Libre','1 · Découverte','2 · Pratique','3 · Maîtrise'];
+  const groups=[1,2,3,0].map(level=>({
+    title:groupNames[level], cards:pack.items.filter(c=>progress.rankOf(c)===level)
+  }));
+  // Read supporting cards directly from compatible slots, including new
+  // packs. They have their own review keys and never inflate the level goal.
+  const extra=new Map();
+  const seen=new Set(pack.items.map(keyFor));
+  for(const frame of pack.frames)for(const slot of Object.values(frame.slots)){
+    for(const {card} of slot.support || []){
+      if(seen.has(keyFor(card)))continue;
+      seen.add(keyFor(card));
+      const label=metadata(card).category;
+      if(!extra.has(label))extra.set(label,[]);
+      extra.get(label).push(card);
+    }
+  }
+  for(const [label,cards] of extra)groups.push({title:'En plus · '+label,cards,extra:true});
+  const weak=groups.flatMap(g=>g.cards.filter(progress.weak));
+  if(weak.length){
+    const filter=button(body,'À revoir · '+weak.length,()=>{
+      const active=filter.getAttribute('aria-pressed')!=='true';
+      filter.setAttribute('aria-pressed',String(active));
+      for(const el of body.querySelectorAll('details,[data-book-group]'))el.hidden=active && !el.hasAttribute('data-weak');
+    },'book-filter');
+    filter.setAttribute('aria-pressed','false');
+  }
+  for(const group of groups){
+    const {cards,title}=group;
+    if(!cards.length)continue;
+    const head=add(body,group.extra?'h4':'h3',title+' · '+cards.length);
+    head.dataset.bookGroup='';
+    if(cards.some(progress.weak))head.dataset.weak='';
+    if(group.extra) button(head,'De mémoire',()=>{
+      pauseVoice();
+      openRecall(st,save,cards);
+    },'book-extra');
+    for(const item of cards){
+      const entry=add(body,'details','');
+      const summary=add(entry,'summary','');
+      add(summary,'b',item.es).lang='es';
+      if(progress.weak(item)){
+        entry.dataset.weak='';
+        add(summary,'small','À revoir','book-weak');
+      }
+      add(summary,'span',item.fr);
+      add(entry,'small',targetLabel(item)+' · '+(item.tags?.slice(1).join(' · ') || title));
+      add(entry,'strong',item.example).lang='es';
+      add(entry,'p',item.translation);
+      entry.append(starButton(item));
+      const table=verbButton(item.es);
+      if(!table.disabled) entry.append(table);
+      if(hasVoice()) button(entry,'Écouter',()=>speak(item.example,st.settings.rate));
+      entry.ontoggle=()=>{if(entry.open){playAnswer(item.es);observe(st,item,'shown');save()}};
+    }
   }
   dialog.showModal();
 }
@@ -141,16 +195,51 @@ const profileText=value=>typeof value==='string'?value.trim().slice(0,36):'';
 export function openFree(id,st,save,initial='mix') {
   const pack=packs.find(p=>p.id===id);
   const {dialog,body}=shell(labels[id],'free-round');
-  const flow=createFlow(id,st,activeFilters(id,st.settings));
+  const progress=progression(pack,st);
+  const filters=()=>({...activeFilters(id,st.settings),...progress.scope()});
+  const flow=createFlow(id,st,filters());
+  let unlocked=0;
+  function announce(){
+    if(!unlocked)return;
+    const banner=add(panel,'div','¡Lo lograste! · Niveau '+unlocked+' validé','level-won');
+    banner.setAttribute('role','status');
+    panel.prepend(banner);
+    if(st.settings.sound)sfx.fanfare();
+    unlocked=0;
+  }
+  function update(type,targets,outcome,retry=false){
+    if(progress.record({type,targets,outcome,retry,day:today()})){
+      unlocked=progress.info().stages.filter(stage=>stage.earned).length;
+      flow.configure(filters());
+    }
+    controls.setLevel(progress.info());
+  }
   const recentWords=[];
   const counts=new Map();
   let mode=Object.hasOwn(intervals,initial)?initial:'mix';
-  let task,dispose,bind,marked=false,assisted=false,queue=[],exchanges=0;
+  let task,dispose,bind,marked=false,assisted=false,queue=[];
   const controls=flowControls({dialog,body,pack,st,save,
     onMode:changeMode,
-    onBook:()=>{ if(!marked)assisted=true; book(pack,st,save) },
-    onSprint:()=>openSprint(pack,st,save),
-    onSettings:()=>flow.configure(activeFilters(id,st.settings))
+    onBook:()=>{ if(!marked)assisted=true; book(pack,st,save,progress) },
+    onSprint:()=>{
+      const {cards}=progress.scope();
+      const level=progress.info().level;
+      const round=openSprint({...pack,items:cards},st,save,(card,right)=>{
+        if(level!==progress.info().level)return;
+        update('sprint',[card],right?'right':'miss');
+        save();
+      });
+      round.addEventListener('close',announce);
+    },
+    onLevel:level=>{
+      progress.choose(level);
+      save();
+      flow.configure(filters());
+      recentWords.length=0;
+      queue=[];
+      ask();
+    },
+    onSettings:()=>flow.configure(filters())
   });
   const panel=add(body,'section','');
   const restore=event=>{
@@ -184,6 +273,11 @@ export function openFree(id,st,save,initial='mix') {
     if(marked)return false;
     marked=true;
     flow.record(task,outcome);
+    if(task.type==='talk') {
+      const targets=pack.items.filter(c=>task.hits?.includes(c.es));
+      if(outcome==='right')for(const card of targets)recordWord(st,card,'recalled');
+      update('talk',targets,outcome);
+    } else update(task.type,[task.card],task.targetOutcome || outcome,task.retry);
     save();
     const count=counter();
     count.n++;
@@ -205,13 +299,18 @@ export function openFree(id,st,save,initial='mix') {
       assisted=false;
     }
     marked=false;
+    controls.setLevel(progress.info());
     showProgress();
+    announce();
     panel.dataset.task=task.type;
     if(task.type==='talk'){
       const {flowName,flowCity}=st.settings;
-      const scene=createExchange(id,{initiator:exchanges++%2===0,focus:task.focus,
+      const sequence=progress.sequence();
+      const scene=createExchange(id,{initiator:sequence%2===0,focus:mode==='mix'?task.focus:'',
+        level:progress.info().level,sequence,
         profile:{name:profileText(flowName),city:profileText(flowCity)}});
-      dispose=mountExchange(panel,scene,st,outcome=>{
+      dispose=mountExchange(panel,scene,st,(outcome,hits)=>{
+        task.hits=hits;
         const gate=record(outcome==='right' && assisted?'help':outcome,outcome==='right');
         ask();
         if(gate)controls.celebrate(counter().n,counter().right);
@@ -322,6 +421,10 @@ export function openFree(id,st,save,initial='mix') {
       const model=whole?expected:row?.es || card.es;
       if(production && text && !right && !compare){
         renderCorrection(panel,text,expected);
+        if(result.supportError){
+          const hint=result.supportError==='agreement'?'Accord à revoir':'Mot à revoir';
+          add(panel,'small',hint+' · '+result.support.card.es+' · '+result.support.card.fr,'support-error');
+        }
       } else {
         if(compare){
           add(panel,'p','Ta formulation','quiz-label');
@@ -355,7 +458,7 @@ export function openFree(id,st,save,initial='mix') {
         const outcome=applyTurn(st,task,result,{assisted,self});
         const gate=record(outcome,right);
         if(right){
-          sfx.ok();
+          if(!unlocked)sfx.ok();
           window.dispatchEvent(new CustomEvent('answer-feedback',{detail:{right:true}}));
         } else if(!self)sfx.miss();
         if(mode==='words'){
@@ -377,6 +480,7 @@ export function openFree(id,st,save,initial='mix') {
         button(decision,'À revoir',()=>decide(false),'quiz-back');
       } else {
         commit();
+        announce();
         button(panel,'Continuer',()=>ask(),'quiz-next').focus({preventScroll:true});
         if(mode==='words' && recentWords.length===5)
           button(panel,'Ces mots de mémoire',()=>changeMode('recall',recentWords.slice()),'quiz-back flow-memory');

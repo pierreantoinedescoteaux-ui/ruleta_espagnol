@@ -7,6 +7,16 @@ import { pauseVoice } from './voice-input.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  bacano:'super / cool · familier en Colombie',
+  corrí:'correr · j’ai couru', prestas:'prestar · tu prêtes', rojos:'rouges', azules:'bleus / bleues',
+  negros:'noirs', blancos:'blancs', roja:'rouge', negra:'noire', blanca:'blanche',
+  decides:'decidir · tu décides', aparece:'aparecer · apparaît', regresamos:'regresar · on revient / on est revenus',
+  caminemos:'caminar · marchons', repetimos:'repetir · on répète / on a répété', hagamos:'hacer · faisons',
+  comparamos:'comparar · on compare / on a comparé', tuyo:'le tien / à toi', mando:'mandar · j’envoie',
+  mándamela:'mandar · envoie-la-moi', búscame:'buscar · cherche-moi', escríbeme:'escribir · écris-moi',
+  resultados:'résultats', sepa:'saber · que je sache / qu’il ou elle sache', terminamos:'terminar · on finit / on a fini',
+  querías:'querer · tu voulais', sentiste:'sentir · tu as ressenti', encontré:'encontrar · j’ai trouvé',
+  esperas:'esperar · tu attends / tu espères',
   el:'le', la:'la', los:'les', las:'les', un:'un', una:'une', unos:'des', unas:'des',
   al:'à + le (a + el)', del:'de + le (de + el)', de:'de', a:'à / vers', en:'à / dans / en',
   y:'et', o:'ou', que:'que / qui', no:'ne… pas / non', sí:'oui', si:'si',

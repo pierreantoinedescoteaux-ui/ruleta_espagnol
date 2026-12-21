@@ -31,3 +31,14 @@ test('unrecognized, ambiguous or conflicting transcripts stay editable',()=>{
   turn.options[1].alternatives=['Listo'];
   assert.equal(matchIntent(turn,'listo'),-1);
 });
+
+test('an invitation, acceptance or alternative date can be phrased naturally',()=>{
+  const start=createExchange('run',{level:2,random:()=>0});
+  assert.equal(matchIntent(start.turn,'¿Quieres salir a correr el sábado?'),0);
+  const partner=createExchange('run',{level:2,initiator:false,random:()=>0});
+  assert.equal(matchIntent(partner.turn,'Sí, puedo.'),0);
+  partner.choose(1);
+  assert.equal(matchIntent(partner.turn,'¿Qué tal el lunes?'),1);
+  assert.equal(matchIntent(partner.turn,'¿Nos vemos el lunes?'),1);
+  assert.equal(matchIntent(partner.turn,'¿Nos vemos el sábado?'),-1);
+});

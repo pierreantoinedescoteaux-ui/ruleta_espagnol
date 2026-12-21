@@ -5,18 +5,30 @@ Utiliser [draft-unit.mjs](../scripts/draft-unit.mjs) depuis la racine avec Node 
 ## Partir d’un sujet
 
 ```sh
-node scripts/subject.mjs "Les loisirs" caminar correr nadar bailar |
-  node scripts/draft-unit.mjs --new ocio > /tmp/ocio.json
-node scripts/draft-unit.mjs --check /tmp/ocio.json --summary
+node scripts/subject.mjs Gym | node scripts/draft-unit.mjs --new gym > /tmp/gym.json
+node scripts/draft-unit.mjs --check /tmp/gym.json --summary
+node scripts/subject.mjs Salsa | node scripts/draft-unit.mjs --new salsa > /tmp/salsa.json
 ```
 
-La première commande réutilise le [repérage des sujets](../scripts/subject.mjs). On peut ajouter des mots français, espagnols et des alias anglais connus. Le deuxième appel signale un brouillon incomplet par le code de sortie 1. C’est attendu avant la rédaction des dialogues.
+Le [repérage des sujets](../scripts/subject.mjs) accepte un titre et des termes facultatifs en français, espagnol ou anglais. Les alias de lieux comme `workout` retrouvent aussi le tag Gym. Pour cibler une autre activité, essayer `node scripts/subject.mjs "Les loisirs" caminar correr nadar bailar`.
 
-1. Lire `discovery.seedReview`. Chaque terme pointe vers des identifiants du catalogue et des indices, comptés à partir de zéro, dans `discovery.dictionary.candidates`. Les mots d’un exemple et les réponses du partenaire restent des pistes. Seuls les libellés, familles, thèmes ou tags directement pertinents alimentent les groupes proposés. Conserver les [crédits du dictionnaire](DICTIONARY.md) pour toute traduction adaptée.
+### Ce que proposent les scripts
+
+- **Gym** donne 34 paires de phrases avec leurs répliques, réparties sur trois intentions et six modèles. Par exemple, *Me duele la rodilla desde ayer.* donne *J’ai mal au genou depuis hier.* La valeur en contexte est « au genou », et la clé reste celle de *la rodilla* et *le genou*. Le contrôle `--check` sort avec le code 1 car il manque encore deux intentions. Les 17 sens directs sans emplacement, dont *entrenar*, restent à traiter. Relire aussi les propositions reprises de la course, comme « Après cette montée… », pour vérifier leur pertinence à la salle.
+- **Salsa** réutilise les quatre styles musicaux et les deux modèles du café, soit huit phrases. Les deux sens de *el descanso*, « la pause » et « le repos », restent distincts. Aucun n’entre dans les phrases sur la musique.
+- **Sujet peu couvert**. Faute de groupe compatible, le fichier contient des emplacements à compléter. Une simple mention dans un exemple ou une traduction du dictionnaire ne suffit jamais à déclencher un modèle.
+
+Dans `discovery.categories`, chaque famille et thème sépare les clés directement trouvées (`matched`) des sens voisins (`related`). Dans `discovery.aims`, vérifier les modèles existants, leurs identifiants nommés (`frameIds`), les cibles (`senseKeys`) et les appuis explicites (`supportKeys`). Les compteurs `simple` et `named` mesurent les consignes trouvées dans le jeu. Les reformulations acceptées restent rattachées à leur consigne.
+
+Le [sélecteur de groupes](../scripts/draft-pools.mjs) exige une clé du catalogue et une correspondance directe pour proposer un groupe. Il réutilise soit un groupe complet avec ses valeurs en contexte, soit un modèle réservé à des catégories compatibles. Par exemple, seuls des noms de parties du corps au singulier entrent dans *Me duele @*. Pour ajouter une règle, préciser la famille, les catégories, les contraintes de forme, les valeurs en contexte si nécessaire et les répliques. Relire toutes les combinaisons avant l’intégration.
+
+### Relire un brouillon
+
+1. Lire `discovery.sentenceReview.pools` pour l’origine des groupes proposés et `uncovered` pour les sens directs sans emplacement. Dans `discovery.seedReview`, chaque terme pointe vers des clés du catalogue et des indices, comptés à partir de zéro, dans `discovery.dictionary.candidates`. Les pistes du dictionnaire restent séparées. Toute adaptation redistribuée conserve les [crédits, liens de source et d’historique, licence CC BY-SA et mention des modifications](DICTIONARY.md).
 2. Modifier **unit**. Regrouper les paires interchangeables par intention et par fonction dans la phrase. Renommer les intentions provisoires, écarter les faux amis, conserver une graphie stable. Garder au moins cinq intentions pour un tour et quatre choix distincts par groupe. Chaque entrée de `words` contient la valeur française puis la valeur espagnole. Si les formes en contexte diffèrent des titres du livre, ajouter le titre espagnol puis le titre français. Pour les émotions, on obtient `["de la peur","miedo","el miedo","la peur"]`.
 3. Dans `lines`, compléter un premier modèle de vocabulaire et au moins un autre modèle avec une réplique différente. Le symbole `@` reçoit une valeur dans chaque langue. Le symbole `#` reçoit une conjugaison en espagnol uniquement. Dans ce cas renseigner `inf`, `tense` et `person` de 0 à 4 selon [le conjugueur](../js/conjugate.js). Prévoir deux verbes distincts répartis sur au moins deux intentions.
-4. Relancer `--check` après chaque modification. Sans `--summary`, lire `report.cards` pour les clés et tags, `byAim` pour la couverture, et **toutes** les lignes de `variants` pour les traductions et réponses. Le contrôle relit `unit` et recalcule le rapport. Le rapport initial du fichier ne se met pas à jour tout seul. Un modèle peut satisfaire les contrôles mécaniques et rester peu naturel. Vérifier les accords, l’intention et l’interlocuteur à la main.
-5. Intégrer uniquement les groupes relus selon [la recette du jeu](TOPIC-PRACTICE.md#production-recipe). Vérifier les [sources complémentaires](DATA-ENRICHMENT.md) pour les mots manquants et relancer les deux fichiers de tests ci-dessous.
+4. Relancer `--check` après chaque modification. Sans `--summary`, lire `report.cards` pour les clés et tags, `byAim` pour la couverture, et **toutes** les lignes de `variants` pour les traductions et réponses. Vérifier les reformulations dans `equivalents` pour les modèles simples et dans `named` pour les modèles nommés. Le contrôle relit `unit` et recalcule le rapport. Le rapport initial du fichier ne se met pas à jour tout seul. Un modèle peut satisfaire les contrôles mécaniques et rester peu naturel. Vérifier les accords, l’intention et l’interlocuteur à la main.
+5. Intégrer uniquement les groupes relus selon [la recette du jeu](TOPIC-PRACTICE.md#production-recipe). Vérifier les [sources complémentaires](DATA-ENRICHMENT.md) pour les mots manquants et relancer les tests ci-dessous.
 
 Exemple de modèle de vocabulaire pour le groupe de quatre verbes des loisirs. Il faut encore prévoir une autre réplique et les autres intentions.
 
@@ -29,7 +41,7 @@ Exemple de modèle de vocabulaire pour le groupe de quatre verbes des loisirs. I
 ```sh
 node scripts/draft-unit.mjs --pack run > /tmp/course.json
 node scripts/draft-unit.mjs --check /tmp/course.json --summary
-node --test tests/draft-unit.test.mjs tests/free-engine.test.mjs
+node --test tests/subject.test.mjs tests/draft-unit.test.mjs tests/free-engine.test.mjs
 ```
 
 Ces commandes acceptent aussi `feel` et `coffee`. Pour adapter une copie, modifier son identifiant, son titre et ses intentions dans `unit`. Vérifier l’unicité de l’identifiant avant l’intégration.
@@ -84,8 +96,8 @@ Extrait de `run.invite` avec deux jours pour commencer.
 
 | Sujet | Modèles nommés | Phrases supplémentaires | Autres réponses acceptées |
 |---|---:|---:|---:|
-| Course à pied | 5 | 192 | 60 |
+| Course à pied | 11 | 264 | 60 |
 | Émotions | 4 | 46 | 24 |
 | Au café | 4 | 120 | 32 |
 
-Les 358 phrases de `variations(id)` complètent les 264 exemples de `examples(id)`. Les 116 autres réponses sont des reformulations des mêmes consignes.
+Dans Compás, les 430 phrases de `variations(id)` complètent les 264 exemples de `examples(id)`. Les modèles nommés acceptent 116 reformulations et les modèles simples en acceptent huit. Aucune de ces reformulations ne constitue une consigne de plus.

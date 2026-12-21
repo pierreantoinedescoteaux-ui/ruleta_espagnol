@@ -26,8 +26,11 @@ These are current instructions from the learner. A newer explicit correction win
 - Prioritize deep free practice across categories, subjects and situations. A new subject should require reviewed content and tags, with scripts doing the repetitive mining. Vary social intentions, responses and grammatical combinations. Running is the first test of the approach. Offer the relevant tense lesson or help in place.
 - Default to continuous practice with optional exits at celebrations. Let the learner choose a dedicated mode or Mix. Vary details across connected turns, alternate who initiates and remember agreements. Allow reviewed equivalent responses and self-validation when uncertain. Keep personalization occasional and session configuration optional. See the [generator decisions](TOPIC-PRACTICE.md#generator-decisions).
 
-- Start a new theme with useful core meanings before widening the range of free practice. Track secondary vocabulary and grammar independently. A missed supporting color cannot prevent a running award. See [progressive practice](TOPIC-PRACTICE.md#progressive-practice-and-local-spanish) for open design choices.
+- Start a new theme with useful core meanings before widening the range of free practice. Track secondary vocabulary and grammar independently. A missed supporting color cannot prevent a running award. See [progressive practice](TOPIC-PRACTICE.md#progressive-practice-and-local-spanish) for current calibration.
 - Include casual Colombian words, adjectives and whole expressions periodically in meaningful exchanges. Give the learner a chance to use them. Respect relationship, region and register.
+
+- Scale each topic’s foundation with its size. Aim for 20–30 meanings on medium topics, about 35 for 100. Widen the vocabulary at each level and connect relevant categories. Protect earned progress as the catalog grows.
+- The foundation can be earned in one sitting. Higher stages require proficiency across three distinct days each, with a 95% first-attempt route across words, sentences, conversation and Sprint. Only tested topic meanings count. Allow jumping ahead, keep awards and flag later review needs. Carry familiarity across subjects while tracking local progress.
 
 ## World and sound
 

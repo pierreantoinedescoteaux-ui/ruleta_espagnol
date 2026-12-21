@@ -82,6 +82,7 @@ for (const {id,title,intro} of facets) {
 }
 add({kind:'topic', group:'saved', title:'Favoris', subtitle:'Lexique · Mots enregistrés'}, 'mes mots|favorites|saved|étoiles|bookmarks', '', 12);
 const topicNames = {
+  [topics.findIndex(t=>t.title==='Les couleurs')]: 'couleurs|couleur|colors|colours|colores',
   19: 'body parts|body part|body|corps|parties du corps|partie du corps|cuerpo|partes del cuerpo',
   20: 'paysage|paysages|landscape|landscapes|nature|naturaleza|paisaje|paisajes',
   21: 'animal|animaux|animals|animales|faune|wildlife',

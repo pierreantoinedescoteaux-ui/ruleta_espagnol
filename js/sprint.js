@@ -10,7 +10,7 @@ import { makeSprint, sprintPool, players, layersAt } from './sprint-plan.js';
 
 const seconds = 6;
 
-export function openSprint(group, st = load(), persist = () => save(st)) {
+export function openSprint(group, st = load(), persist = () => save(st), onAttempt) {
   const modal = document.createElement('dialog');
   modal.className = 'lex-quiz sprint';
   modal.setAttribute('aria-label', 'Sprint · ' + group.title);
@@ -213,7 +213,10 @@ export function openSprint(group, st = load(), persist = () => save(st)) {
         feedback = true;
         freeze();
         clearVoice?.();
-        if (!repair) reportChoice(item, right);
+        if (!repair) {
+          reportChoice(item, right);
+          onAttempt?.(item.source || item,right);
+        }
         if (right && !repair) {
           conduct(quiz.summary().score);
           window.dispatchEvent(new CustomEvent('answer-feedback', {detail:{right:true}}));
@@ -243,4 +246,5 @@ export function openSprint(group, st = load(), persist = () => save(st)) {
   document.body.append(modal);
   modal.showModal();
   intro();
+  return modal;
 }

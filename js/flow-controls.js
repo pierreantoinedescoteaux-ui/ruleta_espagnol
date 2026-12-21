@@ -1,4 +1,5 @@
 import { flowChoices, activeFilters } from './flow.js';
+import { fastMin } from './levels.js';
 import { TENSES } from './verbs.js';
 import { localSettings } from './quick-settings.js';
 import { pauseVoice } from './voice-input.js';
@@ -38,7 +39,138 @@ function action(parent, cls, label, run, icon) {
   return button;
 }
 
-export function flowControls({dialog,body,pack,st,save,onMode,onBook,onSprint,onSettings}) {
+const levelNames = ['Libre','1 · Découverte','2 · Pratique','3 · Maîtrise'];
+const criteria = {words:'Mots', phrases:'Phrases', talk:'Dialogue', sprint:'Sprint'};
+const target = stage => Math.ceil(stage.total * (stage.level === 1 ? .8 : .85));
+
+// One arc per level. Partial arcs show independent mastery. Only a level
+// confirmed by the learning engine gets a completely filled arc.
+function drawRing(ring, info) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 68 68');
+  svg.setAttribute('aria-hidden','true');
+  for (const stage of info.stages) {
+    const fill = stage.earned ? 1 : Math.min(.94, stage.mastered / Math.max(1,target(stage)));
+    for (const base of [true,false]) {
+      if (!base && !fill) continue;
+      const segment = document.createElementNS(ns,'circle');
+      const length = 29 * (base ? 1 : fill);
+      const attrs = {cx:34,cy:34,r:30,pathLength:100,
+        transform:'rotate(' + (120 * (stage.level-1) - 82) + ' 34 34)',
+        'stroke-dasharray':length + ' 100', opacity:base ? .28 : 1};
+      for (const [key,value] of Object.entries(attrs)) segment.setAttribute(key,value);
+      segment.style.stroke = 'var(--arc-' + stage.level + ')';
+      svg.append(segment);
+    }
+  }
+  ring.querySelector('svg')?.remove();
+  ring.append(svg);
+  ring.classList.toggle('needs-review',!!info.review);
+}
+
+export function topicRing(button,info) {
+  let ring = button.querySelector('.topic-ring');
+  if (!ring) {
+    const art = button.querySelector('img');
+    ring = document.createElement('span');
+    ring.className = 'topic-ring';
+    art.before(ring);
+    ring.append(art);
+  }
+  drawRing(ring,info);
+  const label = button.querySelector('.topic-level') || add(button,'span','topic-level');
+  label.textContent = levelNames[info.level];
+  const earned = info.stages.filter(s=>s.earned).length;
+  const status = earned + (earned === 1 ? ' niveau validé' : ' niveaux validés') +
+    (info.review ? ' · Révision conseillée' : '');
+  button.title = status;
+  button.setAttribute('aria-description',status);
+}
+
+function renderStage(panel,info) {
+  panel.replaceChildren();
+  const stage = info.stages.find(s=>s.level===(info.level || info.recommended)) || info.stages.at(-1);
+  const {level,total,covered,mastered,earned,days,fast} = stage;
+  const required = target(stage);
+  const previous = info.stages.find(s=>s.level<level && !s.earned);
+  const remaining = required-mastered;
+  const message = previous ? 'Valide d’abord le niveau ' + previous.level + '.'
+    : earned ? (info.review ? 'Niveau validé. Revois les mots fragiles.' : 'Niveau validé !')
+    : covered<total ? 'Découvre les mots restants en mode Mots.'
+    : remaining>0 ? 'Entraîne-toi sans indice en mode De mémoire.'
+    : 'Réussis sans aide sur 3 jours différents ou relève le défi des quatre modes.';
+  if (!info.level && info.recommended) add(panel,'p','', 'En libre, seuls les mots du prochain niveau comptent pour le valider.');
+  if (info.review && !earned) add(panel,'p','level-review','Le point rose signale des mots à revoir.');
+  add(panel,'strong','',levelNames[level]);
+  add(panel,'p','level-tip',message);
+  const counts = add(panel,'dl','level-counts');
+  function metric(label,value) {
+    add(counts,'dt','',label);
+    add(counts,'dd','',value);
+  }
+  metric('Mots essayés',covered + ' / ' + total);
+  metric('Produits sans aide',mastered + ' / ' + total);
+  add(panel,'p','level-rule','Objectif · Tous essayés et au moins ' + required +
+    ' produits sans aide (' + (level===1 ? 80 : 85) + ' %).');
+  if (level>1) {
+    const checks = Object.keys(criteria).filter(key=>fast[key]).length;
+    add(panel,'strong','level-extra','En plus, au choix');
+    add(panel,'p','',Math.min(days,3) + ' / 3 jours de production sans aide');
+    add(panel,'p','', 'ou 95 % dès le premier essai dans chaque mode (20 réponses récentes au plus).');
+    const list = add(panel,'ul','level-challenge');
+    for (const [key,name] of Object.entries(criteria)) {
+      const min = fastMin[key];
+      const entry = add(list,'li',fast[key] ? 'passed' : '', name);
+      const n = stage.samples[key];
+      add(entry,'b','',fast[key] ? '✓' : n < min ? n+' / '+min : stage.rates[key]+' %');
+      entry.setAttribute('aria-label',name + (fast[key] ? ' · validé' : ' · ' + n + ' essais, minimum ' + min));
+    }
+    add(panel,'p','level-rule',checks + ' / 4 modes validés · minimum par mode');
+  }
+  if (info.recommended !== info.level) add(panel,'p','level-suggestion','Conseillé · ' + levelNames[info.recommended]);
+}
+
+function levelControls(controls,onLevel) {
+  const row = add(controls,'div','flow-level-row');
+  row.hidden = true;
+  const select = add(row,'select','flow-level');
+  select.setAttribute('aria-label','Niveau de pratique');
+  for (const n of [1,2,3,0]) select.add(new Option(levelNames[n],String(n)));
+  const details = add(row,'details','flow-detail');
+  const toggle = add(details,'summary','');
+  const ring = add(toggle,'span','topic-ring');
+  add(toggle,'span','','Progrès');
+  const panel = add(details,'div','level-sheet');
+  function quiet() {
+    pauseVoice();
+    window.speechSynthesis?.cancel();
+  }
+  select.onpointerdown = quiet;
+  select.onchange = () => {
+    quiet();
+    details.open = false;
+    onLevel(Number(select.value));
+  };
+  let current;
+  details.ontoggle = () => {
+    if (details.open) {
+      quiet();
+      renderStage(panel,current);
+    }
+  };
+  return info => {
+    current = info;
+    row.hidden = false;
+    select.value = select.dataset.flowLevel = String(info.level);
+    drawRing(ring,info);
+    toggle.title = info.review ? 'Révision conseillée' : 'Progression par niveau';
+    toggle.setAttribute('aria-description',toggle.title);
+    if (details.open) renderStage(panel,info);
+  };
+}
+
+export function flowControls({dialog,body,pack,st,save,onMode,onBook,onSprint,onSettings,onLevel}) {
   const title = dialog.querySelector('header strong');
   const art = document.createElement('img');
   art.src = 'assets/topics/' + pack.id + '.webp';
@@ -48,6 +180,7 @@ export function flowControls({dialog,body,pack,st,save,onMode,onBook,onSprint,on
   const controls = document.createElement('div');
   controls.className = 'flow-controls';
   body.prepend(controls);
+  const setLevel = levelControls(controls,onLevel);
   const row = add(controls,'div','flow-bar');
   const selector = add(row,'select','flow-mode');
   selector.setAttribute('aria-label','Mode de pratique');
@@ -160,5 +293,5 @@ export function flowControls({dialog,body,pack,st,save,onMode,onBook,onSprint,on
     milestone.hidden = false;
     announcement.textContent = right ? '¡Bravo! · ' + right + ' / ' + count : '¡Listo! · ' + count;
   }
-  return {setMode,progress,celebrate};
+  return {setMode,setLevel,progress,celebrate};
 }

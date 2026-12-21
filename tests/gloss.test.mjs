@@ -55,7 +55,7 @@ test('generated lines, partner replies and table examples are covered too', asyn
   const lines = packs.flatMap(p => [...examples(p.id), ...variations(p.id)]
     .flatMap(e=>[e.es,e.reply,...(e.alternatives||[])]));
   for(const {id} of packs) for(const initiator of [true,false]) for(let i=0;i<20;i++) {
-    const scene=createExchange(id,{initiator,random:()=>i/20});
+    const scene=createExchange(id,{level:3,sequence:i,initiator,random:()=>i/20});
     while(scene.turn){
       const {prompt,options,target}=scene.turn;
       if(prompt)lines.push(prompt.es);

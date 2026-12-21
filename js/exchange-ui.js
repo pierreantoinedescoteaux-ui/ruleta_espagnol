@@ -33,6 +33,7 @@ export function mountExchange(panel,scene,st,done) {
   const dialog=panel.closest('dialog');
   const root=add(panel,'div','exchange');
   const history=[];
+  const hits=new Set();
   let stopped=false, stopMic, restoreMic, number=0;
   let missed=false, assisted=false, self=false;
 
@@ -62,6 +63,14 @@ export function mountExchange(panel,scene,st,done) {
     if (node.classList.contains('exchange-equivalent')) add(words,'b','','Autre façon de le dire');
     add(words,'span','',line.es).lang='es';
     add(words,'small','',line.fr);
+    if(line.local){
+      const local=line.local;
+      const note=add(words,'details','exchange-local');
+      add(note,'summary','',local.region+' · '+local.register);
+      add(note,'div','',local.es+' · '+local.fr);
+      add(note,'div','',local.relationship+' · '+local.function);
+      add(note,'div','','Neutre · '+local.neutral);
+    }
     if (hasVoice()) {
       const replay=button(node,'exchange-play','',()=>play(line.es));
       replay.setAttribute('aria-label','Réécouter');
@@ -84,7 +93,7 @@ export function mountExchange(panel,scene,st,done) {
     const next=button(root,'exchange-next quiz-next','Continuer',()=>{
       if (stopped) return;
       dispose();
-      done(outcome);
+      done(outcome,[...hits]);
     });
     next.focus({preventScroll:true});
   }
@@ -173,6 +182,7 @@ export function mountExchange(panel,scene,st,done) {
       const result=scene.choose(index);
       if (!result) return;
       settled=true;
+      if (!validated) for(const es of result.hits || [])hits.add(es);
       if (validated) self=true;
       else sfx.ok();
       const option=turn.options[index];

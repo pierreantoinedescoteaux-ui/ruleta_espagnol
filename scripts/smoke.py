@@ -849,11 +849,86 @@ def voice_phrases(page, url):
     assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
 
 
+
+def progression(page, url):
+    mock_speech(page)
+    page.set_viewport_size({'width':360,'height':760})
+    page.goto(url)
+    answer=page.evaluate("""async()=>{
+        const {load,save,today}=await import('./js/store.js');
+        const {progression}=await import('./js/levels.js');
+        const {packs}=await import('./js/free-data.js');
+        const {recordWord}=await import('./js/review.js');
+        const st=load(), p=progression(packs[0],st), cards=p.scope().cards.slice();
+        const last=cards.pop();
+        for(const c of cards) {
+            recordWord(st,c,'recalled');
+            p.record({type:'recall',targets:[c],outcome:'right',day:today()});
+        }
+        recordWord(st,last,'seen');
+        save(st);
+        return last;
+    }""")
+    page.reload()
+    home='#free-topics [data-free=run]'
+    page.click(home)
+    assert page.input_value('.flow-level')=='1'
+    flow_mode(page,'recall')
+    assert page.inner_text('.free-round h2')==answer['fr']
+    page.fill('.free-say input',answer['es'])
+    page.click('.free-say [type=submit]')
+    page.wait_for_selector('.level-won')
+    assert page.input_value('.flow-level')=='2'
+    page.click('.free-round header button:not(.quick-gear)')
+    page.wait_for_selector('.free-round',state='detached')
+    assert 'Pratique' in page.inner_text(home+' .topic-level')
+    page.reload()
+    page.click(home)
+    assert page.input_value('.flow-level')=='2'
+    page.click('.flow-detail summary')
+    page.wait_for_selector('.level-sheet .level-counts')
+    assert '21 / 41' in page.inner_text('.level-sheet')
+    assert '0 / 3 jours' in page.inner_text('.level-sheet')
+    page.click('.flow-detail summary')
+    page.click('.flow-sprint')
+    page.click('.sprint-short:not(.sprint-continuous)')
+    correct = page.evaluate("""async()=> (await import('./js/free-data.js')).packs[0]
+        .items.find(c=>c.fr===document.querySelector('.sprint h2').textContent).es""")
+    options = page.locator('.sprint .quiz-choices button')
+    next(b for b in options.all() if b.inner_text()!=correct).click()
+    page.click('.sprint header button:not(.quick-gear)')
+    page.wait_for_selector('.sprint',state='detached')
+    assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).topicProgress.run.stages[1].scores.sprint.length") == 1
+    page.select_option('.flow-level','3')
+    flow_mode(page,'talk')
+    page.fill('.exchange-input','¿Quieres salir a correr el sábado?')
+    page.click('.exchange-submit')
+    page.click('.exchange-local summary')
+    assert 'Neutre' in page.inner_text('.exchange-local')
+    page.select_option('.flow-level','0')
+    assert page.input_value('.flow-level')=='0'
+    page.click('.flow-book')
+    assert page.locator('.free-book h3').count()==3
+    assert page.locator('.free-book h4').count()==2
+    page.click('.free-book .book-filter')
+    assert page.locator('.free-book details:visible').count()==1
+    assert page.inner_text('.free-book details:visible b')==correct
+    page.click('.free-book .book-filter')
+    page.locator('.free-book .book-extra').first.click()
+    page.wait_for_selector('dialog[aria-label="Rappel de vocabulaire"]')
+    page.click('dialog[aria-label="Rappel de vocabulaire"] header button:not(.quick-gear)')
+    page.click('.free-book header button:not(.quick-gear)')
+    page.reload()
+    page.click(home)
+    assert page.input_value('.flow-level')=='0'
+    assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).topicProgress.run.earned")==1
+
+
 def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

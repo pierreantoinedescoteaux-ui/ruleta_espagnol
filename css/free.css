@@ -70,3 +70,13 @@ body .lex-quiz .save-word,#v-lexicon .save-word,body .save-word:not(.go){font:70
 .free-attempt{color:var(--plum);margin:3px 0 10px}
 .free-round .quiz-panel>.verb-button{margin:8px 0 0 auto;vertical-align:middle}
 .free-round .quiz-panel>strong:first-child{margin-top:0}
+.free-book h3{margin:16px 0 2px;font-size:16px;color:var(--teal)}
+.level-won,.support-error{display:block;margin:4px 0 10px;padding:9px 12px;border-radius:12px;background:#ffe6a2;color:var(--plum);font-weight:800}
+.level-won{background:#aeefde;text-align:center}
+.exchange-local{margin-top:6px;font-size:13px;font-weight:650}
+.exchange-local summary{cursor:pointer;color:var(--mulberry);font-weight:850}
+.exchange-local div{margin-top:4px}
+.free-book .book-weak{display:inline-block;margin:0 0 0 8px;font-size:12px}
+.free-book .book-filter[aria-pressed=true]{background:var(--teal);color:white}
+.free-book h4{display:flex;gap:6px;align-items:center;justify-content:space-between;color:var(--teal);font-size:15px}
+.free-book .book-extra{flex:none}

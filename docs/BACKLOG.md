@@ -6,7 +6,6 @@
 
 Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are topic references.
 
-- **Flujo 1.15 grading.** [Reproduced cases](GENERATOR-AUDIT.md#confirmed-grading-problem). A valid supporting synonym in Phrase entière can cause a false miss and a spurious review word. Check target scope before assigning a repair.
 - **Practice depth.** Extend the first three packs with linked turns where plausible answers lead to different replies. Keep coverage and licensing reports. Test hint timing on a second visit and calibrate grammar support from repeated independent production.
 - **Speech quality.** Try Spanish dictation on a real phone in silence and over music. Verify permission, auto-start, interruption, corrections and opt-out across saved previews. Revisit local ASR only after measuring the gap. Intonation would need separate evidence.
 - **Real phone.** Check warm-up comprehension, Sprint mix, motion, and returning from speech. Verify that a missed word should leave the next Sprint until recalled again.

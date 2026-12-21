@@ -68,3 +68,73 @@
   .flow-bar .flow-mode {padding-left:7px}
   .free-round > header strong img {width:30px; height:30px}
 }
+
+/* The three arcs follow the same order on the shelf and during practice. */
+.topic-ring {
+  --arc-1:#b71f56; --arc-2:#00796c; --arc-3:#de8104;
+  position:relative; flex:none; display:grid; place-items:center;
+  width:30px; aspect-ratio:1; border-radius:50%; background:#fffbef;
+}
+.topic-ring svg {
+  position:absolute; inset:0; width:100%; height:100%;
+  fill:none; stroke-linecap:round; stroke-width:5; pointer-events:none;
+}
+.topic-ring.needs-review::after {
+  content:''; position:absolute; right:0; top:1%; border-radius:50%;
+  width:20%; aspect-ratio:1; background:#c81c53; box-shadow:0 0 0 2px var(--cream);
+}
+.free-tiles .topic-ring {
+  width:clamp(52px,15vw,64px); margin:7px 0 5px;
+  box-shadow:0 2px 4px #672b3515;
+}
+.free-tiles .topic-ring img {width:77%; height:77%; margin:0}
+.free-tiles .topic-ring.needs-review::after {width:16%; right:4%; top:4%}
+.free-tiles .topic-level {font:800 clamp(11px,3vw,13px)/1.2 Nunito,sans-serif; margin-top:3px}
+.flow-level-row {
+  display:grid; grid-template-columns:minmax(0,1fr) 114px;
+  align-items:start; margin:-6px 0 6px; font-weight:900;
+}
+.flow-level {
+  grid-area:1/1; position:relative; z-index:1; cursor:pointer;
+  color:var(--plum); background:transparent; min-height:44px; width:100%;
+  border:0; border-radius:10px; padding:0; font:900 16px Nunito,system-ui,sans-serif;
+}
+.flow-level:focus-visible {outline:3px solid var(--teal)}
+.flow-detail {grid-area:1/1/2/-1}
+.flow-detail summary {
+  display:flex; justify-content:flex-end; align-items:center; gap:6px;
+  list-style:none; min-height:44px; margin-left:auto; width:112px;
+  cursor:pointer; color:var(--teal); font-size:14px;
+}
+.flow-detail summary::-webkit-details-marker {display:none}
+.flow-detail summary::after {
+  content:''; width:6px; height:6px; margin:-3px 3px 0 0;
+  border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg);
+}
+.flow-detail[open] summary::after {transform:rotate(225deg); margin-top:4px}
+.level-sheet {
+  background:white; padding:13px 14px; margin:3px 0 7px;
+  font:650 14px/1.35 Nunito,sans-serif; border:1px solid #ebdec9; border-radius:17px;
+}
+.level-sheet p {margin:4px 0}
+.level-sheet strong {font-weight:950; font-size:16px}
+.level-sheet .level-tip {font-weight:850; color:var(--teal)}
+.level-counts {
+  display:grid; grid-template-columns:1fr auto; gap:4px; padding-top:7px; margin:0 0 6px;
+}
+.level-counts dd {font-weight:950; font-variant-numeric:tabular-nums; text-align:right; margin:0}
+.level-sheet .level-rule {font-size:13px; color:#695160}
+.level-extra,.level-sheet .level-suggestion {
+  display:block; border-top:1px solid #eee2d2; padding-top:9px; margin-top:10px; font-weight:900;
+}
+.level-challenge {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+  gap:5px; padding:0; margin:8px 0; list-style:none; font-size:13px;
+}
+.level-challenge li {display:flex; gap:4px; justify-content:space-between; background:#fff5de; border-radius:10px; padding:6px 8px}
+.level-challenge b {font-weight:950}
+.level-challenge .passed {background:#dcf6ed; color:#00695c}
+.level-review {color:#a8194d; font-weight:800}
+@media(max-width:360px) {
+  .free-tiles .topic-ring + b {display:grid; place-items:center; min-height:2.16em}
+}

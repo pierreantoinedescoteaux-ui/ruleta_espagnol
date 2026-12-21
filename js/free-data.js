@@ -1,6 +1,7 @@
 // Each set contains interchangeable meanings with matching prepositions and
 // agreement in both languages. @ is the vocabulary slot, # the conjugated verb.
 // Replies belong to the frame, so they must work for every word in its set.
+import { natureGroups } from './nature.js';
 import { grammarGroups } from './grammar-groups.js';
 import { VERBS } from './verbs.js';
 import { conjugate } from './conjugate.js';
@@ -8,6 +9,7 @@ import { conjugate } from './conjugate.js';
 const verbs = new Map(VERBS.map(v => [v.inf,v]));
 const infinitives = new Map(grammarGroups.flatMap(group => group.items.map(card => [card.es,card])));
 const line = (es,fr,reply,replyFr,inf,tense,person) => ({es,fr,reply,replyFr,inf,tense,person});
+const equivalent = (es,fr,reply,replyFr,alt) => ({...line(es,fr,reply,replyFr), alternatives:[alt]});
 const group = (aim,pos,words,...lines) => ({aim,pos,words,lines});
 
 const running = [
@@ -67,7 +69,7 @@ const running = [
   group('Garder le contact','Expression',[
     ['sur Strava','en Strava'],['sur Instagram','en Instagram'],
     ['dans le groupe de course','en el grupo de corredores'],['dans le classement','en la clasificación'],
-  ], line('¿Cómo te encuentro @?', 'Comment je te trouve @ ?', 'Busca mi nombre completo.', 'Cherche mon nom complet.'),
+  ], equivalent('¿Cómo te encuentro @?', 'Comment je te trouve @ ?', 'Busca mi nombre completo.', 'Cherche mon nom complet.', '¿Cómo te busco @?'),
      line('Ayer te # @.', 'Hier, je t’ai cherché @.', '¡Qué bien! ¿Me encontraste?', 'Super ! Tu m’as trouvé ?', 'buscar','pret',0)),
   group('Faire connaissance','Expression',[
     ['depuis janvier','desde enero'],['depuis deux ans','desde hace dos años'],
@@ -156,9 +158,40 @@ const coffee = [
   group('Se revoir','Expression',[
     ['samedi','el sábado'],['la semaine prochaine','la próxima semana'],
     ['demain matin','mañana por la mañana'],['ce soir','esta noche'],
-  ], line('¿Volvemos @?', 'On revient @ ?', 'Sí, me encanta este lugar.', 'Oui, j’adore cet endroit.'),
+  ], equivalent('¿Volvemos @?', 'On revient @ ?', 'Sí, me encanta este lugar.', 'Oui, j’adore cet endroit.', '¿Regresamos @?'),
      line('¿Nos # ver aquí @?', 'On pourrait se retrouver ici @ ?', 'Claro, te escribo más tarde.', 'Bien sûr, je t’écris plus tard.', 'poder','cond',3)),
 ];
+
+// Adjectives are reusable senses. Join by the equipment label, since Spanish
+// and French can disagree on gender (el reloj, la montre).
+const colors = [
+  ['rojo','rouge','red','roja','rouge','rojos','rouges','rojas'],
+  ['azul','bleu','blue','azul','bleue','azules','bleues','azules'],
+  ['negro','noir','black','negra','noire','negros','noires','negras'],
+  ['blanco','blanc','white','blanca','blanche','blancos','blanches','blancas'],
+];
+export const colorGroup = {
+  title:'Les couleurs',
+  intro:'Regarde le genre et le nombre du nom espagnol. Une montre est féminine en français, mais « el reloj » est masculin.',
+  items:colors.map(([es,fr,en,fem,femFr,plural,pluralFr])=>({
+    es,fr,en,pos:'Adjectif',example:'Llevo los tenis '+plural+'.',translation:'Je porte les chaussures '+pluralFr+'.',
+    tip:'El reloj '+es+' · la gorra '+fem+' · los tenis '+plural+'.',
+  })),
+};
+const gearColors = colors.map(([es,fr,en,fem,femFr,plural,pluralFr,femPlural],i)=>({
+  card:colorGroup.items[i], forms:[...new Set([es,fem,plural,femPlural])],
+  byTarget:{
+    'los tenis de correr':[pluralFr,plural],
+    'la gorra':[femFr,fem],
+    'el reloj':[femFr,es],
+    'la botella de agua':[femFr,fem],
+  },
+}));
+const body = natureGroups.find(group=>group.title==='Le corps en mouvement');
+const legs = ['la rodilla','la pierna','el pie','el tobillo'].map(es=>{
+  const card=body.items.find(item=>item.es===es);
+  return {card,es,fr:card.fr.replace(/^le /,'au ').replace(/^la /,'à la ')};
+});
 
 // A string reuses a slot group in this pack. Inline pairs are [French, Spanish].
 // Keep tense, person and the French conjugation together in the verb slot.
@@ -206,6 +239,43 @@ const plans = {
         verb:[['querer','pres',1,'tu veux'],['poder','pres',1,'tu peux'],['poder','cond',1,'tu pourrais']] },
       es:'¿{time} {verb} {activity} {location}?', fr:'{time}, {verb} {activity} {location} ?',
       reply:'Sí, ¿a qué hora?', replyFr:'Oui, à quelle heure ?',
+    },
+    {
+      id:'run.report', aim:'Raconter la distance parcourue', role:'tell', target:'distance',
+      slots:{distance:'Distance', location:'Choisir un itinéraire'},
+      es:'Corrí {distance} {location}.', fr:'J’ai couru {distance} {location}.',
+      reply:'¿Cómo te sentiste?', replyFr:'Comment tu t’es senti ?',
+    },
+    {
+      id:'run.borrow', aim:'Emprunter du matériel', role:'ask', target:'gear',
+      slots:{gear:'Équipement', color:{support:gearColors}},
+      es:'¿Me prestas {gear} {color}?', fr:'Tu me prêtes {gear} {color} ?',
+      reply:'Claro, aquí tienes.', replyFr:'Bien sûr, tiens.',
+    },
+    {
+      id:'run.adapt', aim:'Adapter la sortie à une douleur', role:'ask', target:'action',
+      slots:{body:{support:legs}, action:[['marcher','caminar'],['ralentir','desacelerar'],
+        ['s’arrêter','parar'],['se reposer','descansar']]},
+      es:'Me duele {body}. ¿Podemos {action}?', fr:'J’ai mal {body}. On peut {action} ?',
+      reply:'Claro, tú decides.', replyFr:'Bien sûr, c’est toi qui décides.',
+    },
+    {
+      id:'run.decline', aim:'Refuser de continuer', role:'answer', target:'reason',
+      slots:{reason:'Faire une pause', request:[['Tu m’attends','Me esperas'],['On rentre à pied','Volvemos a pie']]},
+      es:'No puedo seguir, {reason}. ¿{request}?', fr:'Je ne peux pas continuer, {reason}. {request} ?',
+      reply:'Sí, no hay afán.', replyFr:'Oui, rien ne presse.',
+    },
+    {
+      id:'run.stats', aim:'Retrouver ses résultats', role:'ask', target:'stat',
+      slots:{stat:'Après la course', source:[['sur la montre','en el reloj'],['sur Strava','en Strava']]},
+      es:'¿Dónde aparece {stat} {source}?', fr:'Où est-ce que je vois {stat} {source} ?',
+      reply:'Mira, aquí abajo.', replyFr:'Regarde, juste en bas.',
+    },
+    {
+      id:'run.found', aim:'Confirmer une recherche', role:'tell', target:'platform',
+      slots:{platform:'Garder le contact', runner:[['Ana','a Ana'],['ton frère','a tu hermano']]},
+      es:'Ya encontré {runner} {platform}.', fr:'J’ai trouvé {runner} {platform}.',
+      reply:'¡Qué bien! ¿Y a mí?', replyFr:'Super ! Et moi ?',
     },
   ],
   feel: [

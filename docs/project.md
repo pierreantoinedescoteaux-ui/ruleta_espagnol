@@ -1,6 +1,6 @@
 # Ruleta handoff
 
-**Flujo 1.15.0 • feature/flujo.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Compás 1.16.0 • feature/compas.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
 
 Reviewed origin/main a66e427. Read CONTEXT.md for the original brief. The user wants a beginner-friendly first round and a more immersive Colombian setting. Preserve the existing French UI, offline support, local progress and active recall. Reuse suitable code and libraries. Prefer generated art for scenes.
 
@@ -141,3 +141,7 @@ Home and search now identify Phrases libres. Speak the blank or a whole model se
 ## Flujo • continuous topic practice
 
 The learner approved a shared practice flow after settling twelve questions. [The brief](TOPIC-PRACTICE.md) records the decisions and the limits of the first three scenarios. Reuse the authoring checks and stable sense IDs for the next topic. Keep complex decisions in a single numbered proposal, allow multi-part voice answers and proceed autonomously once settled. Skip the questionnaire for routine changes. Voz at 8d8107f is the rollback point. GitHub Pages remains separate.
+
+## Compás • topic levels and supporting vocabulary
+
+The learner chose a larger proportional foundation, independent evidence, three days per higher level, a four-mode 95% shortcut and permanent awards. [The practice brief](TOPIC-PRACTICE.md#approved-progression-and-initial-calibration) distinguishes the agreed rules from the numerical tuning. Flujo at d70e338 is the rollback point. Simulated mobile review led to three changes. Progrès now avoids implying today cannot count, common alternate date proposals work, and À revoir filters the book. The live site is unchanged.

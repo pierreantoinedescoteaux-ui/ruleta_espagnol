@@ -26,6 +26,7 @@ function exercise(group,pattern,word,random) {
   const others = [...new Set(forms)].filter(form => form!==answer);
   const options = shuffle([answer,...shuffle(others,random).slice(0,3)],random);
   return {es:before+answer+after,fr:inFrench(pattern.fr,fr),before,answer,after,options,
+    ...(pattern.alternatives ? {alternatives:pattern.alternatives.map(alt=>alt.replace('@',es))} : {}),
     ...(inf ? {inf,tense,person} : {}),reply,replyFr,aim:group.aim,frame:pattern.es,headword:inf || lemma};
 }
 

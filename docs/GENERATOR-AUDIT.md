@@ -1,6 +1,12 @@
 # Where continuous practice can grow
 
-Audit of Flujo 1.15.0 at `51453eb`. The findings below describe the current build. The proposed changes are pending. [Practice decisions](TOPIC-PRACTICE.md#generator-decisions) · [Roadmap](ROADMAP.md)
+Audit of Flujo 1.15.0 at `51453eb`. The tables below preserve the Flujo baseline. For the newer results see the Compás comparison. [Practice decisions](TOPIC-PRACTICE.md#generator-decisions) · [Roadmap](ROADMAP.md)
+
+## Compás comparison
+
+Run the same audit on Compás 1.16. Its replay now includes the dedicated before, during and after running conversations and advanced clarification turns. Coverage now reaches 694 prompts across 128 distinct topic meanings. Course à pied increased from 308 to 380 lines. Its 23 single-prompt targets now have a second use. The other two topics still have 20 single-prompt targets in total. Dialogue focus coverage grew from 22 to 38 meanings. The 26 verb and tense filters with only one pattern remain a useful next target.
+
+Compás accepts the two equivalent examples below and separates supporting words from target outcomes. The [editor workflow](UNIT-DRAFTS.md) now sees named slots and proposes related groups automatically. Gym and Salsa are development drafts only. Compare [current behavior](TOPIC-PRACTICE.md#progressive-practice-and-local-spanish) with the original recommendations below.
 
 ## How much actually changes?
 

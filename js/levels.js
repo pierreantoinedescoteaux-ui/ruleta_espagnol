@@ -1,0 +1,149 @@
+// Membership is local to a topic. Recall history and review stay global.
+import { keyFor } from './stars.js';
+import { evidenceFor } from './review.js';
+
+// A pack may specify only its first useful senses. Remaining items follow in
+// author order. Labels resolve once to stable ES/FR keys, never array indices.
+const starters = {
+  run: ['correr','salir','después del trabajo','por el parque','caminar','preferir',
+    'a un ritmo suave','a tu ritmo','un poco más rápido','dos kilómetros','hacer',
+    'cerca del puente','frente al estadio','esperar','los domingos','desde hace poco',
+    'tengo sed','parar','descansar','me duele la rodilla','la botella de agua',
+    'trotar','por la orilla del río','una vuelta más','los tenis de correr','en Strava'],
+  feel: ['estar','feliz','tranquila','nerviosa','preocupada','sentir','la alegría',
+    'el miedo','la tristeza','la rabia','querer','un abrazo','tu apoyo','un poco de calma',
+    'respirar hondo','escuchar música','preferir','qué alegría','la noticia','el cansancio'],
+  coffee: ['un café con leche','pedir','un chocolate caliente','un jugo de maracuyá',
+    'una limonada de coco','tomar','en la terraza','junto a la ventana','a la sombra',
+    'un pan de queso','una galleta','dulce','fuerte','preferir','salir a bailar',
+    'la salsa','querer','en este barrio','el sábado','mañana por la mañana'],
+};
+const rank = [1,2,3];
+export const fastMin = {words:10,phrases:8,talk:3,sprint:15};
+const modes = Object.keys(fastMin);
+const required = level=>level===1 ? .80 : .85;
+const plain = o=>!!o && typeof o==='object' && !Array.isArray(o);
+const safe = s=>typeof s==='string' && s.length>0 && s.length<=1000 && !Object.hasOwn(Object.prototype,s);
+function validStage(row) {
+  return plain(row) && Array.isArray(row.days) && row.days.length<=3 &&
+    row.days.every(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)) &&
+    new Set(row.days).size===row.days.length && plain(row.scores) &&
+    Object.entries(row.scores).every(([k,v])=>modes.includes(k) && typeof v==='string' && /^[01]{0,20}$/.test(v));
+}
+export function validProgress(data) {
+  return plain(data) && Object.entries(data).every(([id,p])=>
+    safe(id) && plain(p) && Number.isSafeInteger(p.sequence) && p.sequence>=0 && [0,1,2,3].includes(p.earned) && [null,0,1,2,3].includes(p.choice) &&
+    Array.isArray(p.stages) && p.stages.length===3 && p.stages.every(validStage) &&
+    plain(p.records) && Object.entries(p.records).every(([k,v])=>safe(k) && ['seen','weak','active'].includes(v)) &&
+    Array.isArray(p.tiers) && p.tiers.length===3 && p.tiers.every(t=>Array.isArray(t) && t.every(safe)) &&
+    new Set(p.tiers.flat()).size===p.tiers.flat().length);
+}
+
+export function levelSizes(n) {
+  const first=Math.min(Math.max(20,Math.round(.35*n)),Math.max(1,n-2),n);
+  return [first, Math.min(n,Math.max(Math.min(n-1,Math.round(.7*n)),first+1)), n];
+}
+
+function fresh(pack) {
+  const lead=pack.starters || starters[pack.id] || [];
+  const byName=new Map(pack.items.map(c=>[c.es,c]));
+  const order=[...new Set([...lead.map(es=>byName.get(es)).filter(Boolean),...pack.items].map(keyFor))];
+  const [a,b]=levelSizes(order.length);
+  return {earned:0,sequence:0,choice:null,tiers:[order.slice(0,a),order.slice(a,b),order.slice(b)],
+    records:{},stages:rank.map(()=>({days:[],scores:{}}))};
+}
+
+// Snapshot the syllabus on the first answer. Additions enter the next
+// unstarted tier, or Libre when all three lists have already been used.
+export function progression(pack,st) {
+  const p=st.topicProgress?.[pack.id] || fresh(pack);
+  const cards=new Map(pack.items.map(c=>[keyFor(c),c]));
+  const enrolled=new Set(p.tiers.flat());
+  const additions=[...cards.keys()].filter(k=>!enrolled.has(k));
+  if(additions.length) {
+    // Fill future stages up to their new proportional size. A jump into a
+    // later stage freezes all earlier lists too, since stages are cumulative.
+    const frozen=p.stages.reduce((n,s,i)=>Object.keys(s.scores).length || s.days.length ||
+      p.tiers[i].some(k=>p.records[k]) ? Math.max(i+1,n) : n, p.earned);
+    const limits=levelSizes(cards.size);
+    for(let i=frozen;i<3 && additions.length;i++) {
+      const count=p.tiers.slice(0,i+1).flat().filter(k=>cards.has(k)).length;
+      p.tiers[i].push(...additions.splice(0,Math.max(0,limits[i]-count)));
+    }
+  }
+  const pools=rank.map(n=>p.tiers.slice(0,n).flat().filter(k=>cards.has(k)));
+  function persist() {
+    st.topicProgress??={};
+    st.topicProgress[pack.id]=p;
+  }
+  const suggested=()=>p.earned===3?0:p.earned+1;
+  const selected=()=>p.choice??suggested();
+  function status(level) {
+    const keys=pools[level-1];
+    const {days,scores}=p.stages[level-1];
+    const fast={},samples={},rates={};
+    let attempts=0,correct=0;
+    for(const mode of modes) {
+      const log=scores[mode] || '';
+      const wins=log.split('1').length-1;
+      samples[mode]=log.length;
+      rates[mode]=log.length ? Math.round(wins*100/log.length) : 0;
+      fast[mode]=log.length>=fastMin[mode] && wins*100>=95*log.length;
+      attempts+=log.length;
+      correct+=wins;
+    }
+    const total=keys.length;
+    const mastered=keys.filter(k=>p.records[k]==='active').length;
+    const covered=keys.filter(k=>p.records[k]).length;
+    return {level,total,covered,mastered,days:days.length,fast,samples,rates,
+      earned:level<=p.earned,accuracy:attempts?Math.round(100*correct/attempts):0,
+      ready:total>0 && covered===total && mastered>=Math.ceil(total*required(level)) &&
+        (level===1 || days.length>=3 || modes.every(k=>fast[k]))};
+  }
+  const weak=card=>p.records[keyFor(card)]==='weak' || !!evidenceFor(st,card).missed;
+  function info() {
+    const review=pools[p.earned-1]?.some(k=>weak(cards.get(k))) || false;
+    return {level:selected(),recommended:suggested(),review,stages:rank.map(status)};
+  }
+  function scope() {
+    const level=selected();
+    const items=level?pools[level-1].map(k=>cards.get(k)):pack.items;
+    return {level,cards:items,priority(card) {
+      const record=p.records[keyFor(card)];
+      if(record==='weak' || evidenceFor(st,card).missed)return 3;
+      return !record?2:record==='active'?0:1;
+    }};
+  }
+  function choose(level) {
+    if(![0,...rank].includes(level))return;
+    p.choice=level===suggested()?null:level;
+    persist();
+  }
+  // A conversation can demonstrate several senses, but it is one scored
+  // attempt. A missed supporting word cannot revoke a correct target.
+  function record({type,targets,outcome,day,retry=false}) {
+    const level=selected() || suggested() || 3;
+    const stage=p.stages[level-1];
+    if(type==='talk'){p.sequence++;persist()}
+    const keys=[...new Set(targets.map(keyFor).filter(k=>pools[level-1].includes(k)))];
+    if (!keys.length || outcome==='self') return false;
+    const production=['recall','full','talk'].includes(type);
+    const correct=outcome==='right';
+    const mode=type==='recall'?'words':['full','gap'].includes(type)?'phrases':type;
+    for (const k of keys) {
+      if (correct && production) p.records[k]='active';
+      else if (outcome==='miss' && type!=='talk') p.records[k]='weak';
+      else p.records[k]??='seen';
+    }
+    if (production && correct && day && stage.days.length<3 && !stage.days.includes(day)) stage.days.push(day);
+    if (!retry && outcome!=='help' && modes.includes(mode)) {
+      stage.scores[mode]=((stage.scores[mode] || '')+(correct?'1':'0')).slice(-20);
+    }
+    persist();
+    const was=p.earned;
+    while(p.earned<3 && status(p.earned+1).ready) p.earned++;
+    if(p.earned>was && p.choice>was && p.choice<=p.earned)p.choice=null;
+    return p.earned>was;
+  }
+  return {info,scope,choose,record,weak,sequence:()=>p.sequence,rankOf:c=>p.tiers.findIndex(t=>t.includes(keyFor(c)))+1};
+}

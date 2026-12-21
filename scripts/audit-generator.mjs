@@ -12,9 +12,10 @@ import { uniqueCards } from '../js/catalog.js';
 // have the same goal sequence. Future random branches may add more paths.
 function goalPaths(id) {
   const paths = new Set();
+  for (const [level,sequence] of [[1,0],[1,2],[1,3],[3,0],[3,2],[3,3]])
   for (const initiator of [false,true]) for (const draw of [0,.3,.55,.8,.999]) {
     function visit(choices) {
-      const scene = createExchange(id,{initiator, random:()=>draw});
+      const scene = createExchange(id,{level,sequence,initiator,random:()=>draw});
       const goals = [];
       for (const i of choices) {
         goals.push(scene.turn.aim);

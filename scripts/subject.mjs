@@ -1,44 +1,73 @@
 // Local discovery report for editors. No automatic publishing or learner data.
 // node scripts/subject.mjs "Course à pied" courir rythme carrera footing
-import { uniqueCards } from '../js/catalog.js';
+import { pathToFileURL } from 'node:url';
+import { places, uniqueCards } from '../js/catalog.js';
 import { keyFor } from '../js/stars.js';
 import { metadata } from '../js/taxonomy.js';
-import { lookup, credits, licenseURL, sourceURL } from '../js/dictionary.js';
+import { lookup, credits, licenseURL, sourceURL, historyURL } from '../js/dictionary.js';
 import { packs } from '../js/free-data.js';
-import { examples } from '../js/free-engine.js';
+import { examples, variations } from '../js/free-engine.js';
 
-const [subject,...keywords]=process.argv.slice(2);
-if (!subject?.trim()) throw new Error('Specify a subject, then optional French or Spanish search terms.');
 const norm=s=>s.normalize('NFC').toLocaleLowerCase('es').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-const terms=[...new Set([subject,...keywords].map(norm).filter(Boolean))];
-const matches=(...fields)=>fields.filter(Boolean).some(value=>{
-  const key=' '+norm(value)+' ';
-  return terms.some(term=>key.includes(' '+term+' '));
-});
-const cards=[];
-const byAim=new Map();
-for(const card of uniqueCards){
-  const {family,category,pos,tags}=metadata(card);
-  if(!matches(card.es,card.fr,card.en,family,category,...tags,card.example,card.translation)) continue;
-  cards.push({id:keyFor(card),es:card.es,fr:card.fr,pos,family,category,tags});
+const distinct=list=>[...new Set(list)];
+
+export function discover(subject, ...keywords) {
+  if (!subject?.trim()) throw new Error('Specify a subject, then optional French or Spanish search terms.');
+  const terms=distinct([subject,...keywords].map(norm).filter(Boolean));
+  const venues=places.filter(place=>place.aliases.split('|').some(alias=>terms.includes(norm(alias))));
+  const seeds=distinct([...terms,...venues.map(v=>norm(v.label))]);
+  const matches=(...fields)=>fields.filter(Boolean).some(value=>{
+    const key=' '+norm(value)+' ';
+    return seeds.some(term=>key.includes(' '+term+' '));
+  });
+  const cards=[], categories=new Map();
+  for (const item of uniqueCards) {
+    const {es,fr,en}=item, id=keyFor(item);
+    const {family,category,pos,tags}=metadata(item);
+    const direct=matches(es,fr,en,family,category,...tags);
+    const key=JSON.stringify([family,category]);
+    if (!categories.has(key)) categories.set(key,{family,category,matched:[],related:[]});
+    categories.get(key)[direct?'matched':'related'].push(id);
+    if (direct || matches(item.example,item.translation)) cards.push({id,es,fr,en,pos,family,category,tags,direct});
+  }
+  const related=[...categories.values()].filter(g=>g.matched.length)
+    .sort((a,b)=>b.matched.length-a.matched.length);
+
+  const byAim=new Map();
+  let simple=0, named=0;
+  for (const pack of packs) {
+    const ids=new Map(pack.items.map(item=>[item.es,keyFor(item)]));
+    for (const row of [...examples(pack.id),...variations(pack.id)]) {
+      if (!matches(pack.title,row.aim,row.es,row.fr,row.reply,row.replyFr,...(row.alternatives || []))) continue;
+      const key=pack.id+' · '+row.aim;
+      if (!byAim.has(key)) byAim.set(key,{targets:[],senseKeys:[],supportKeys:[],patterns:[],frameIds:[],verbs:[],variants:0,alternatives:0});
+      const group=byAim.get(key);
+      group.targets.push(row.headword);
+      group.senseKeys.push(ids.get(row.headword));
+      for (const support of row.support || []) group.supportKeys.push(keyFor(support.card));
+      group.patterns.push(row.frame);
+      if (row.frameId) { group.frameIds.push(row.frameId); named++; }
+      else simple++;
+      if (row.inf) group.verbs.push(row.inf+' · '+row.tense);
+      group.variants++;
+      group.alternatives+=row.alternatives?.length || 0;
+    }
+  }
+  for (const group of byAim.values()) for (const [field,values] of Object.entries(group)) {
+    if (Array.isArray(values)) group[field]=distinct(values);
+  }
+  const leads=new Map();
+  for (const term of terms) for (const entry of lookup(term)) {
+    const existing=uniqueCards.filter(c=>norm(c.es).replace(/^(el|la|los|las|un|una) /,'')===norm(entry.es));
+    leads.set(JSON.stringify(entry),{...entry,source:sourceURL(entry.es),history:historyURL(entry.es),checkAgainst:existing.map(keyFor)});
+  }
+  return {
+    subject,terms,counts:{existing:cards.length,categories:related.length,aims:byAim.size,simple,named,candidates:leads.size},
+    aims:Object.fromEntries(byAim),cards,categories:related,
+    dictionary:{credits,licenseURL,reviewRequired:true,candidates:[...leads.values()]},
+  };
 }
-for (const pack of packs) for (const row of examples(pack.id)) {
-  if(!matches(pack.title,row.aim,row.es,row.fr,row.reply,row.replyFr)) continue;
-  const key=pack.id+' · '+row.aim;
-  const group=byAim.get(key) || {targets:new Set(),patterns:new Set(),verbs:new Set(),variants:0};
-  group.targets.add(row.headword);
-  group.patterns.add(row.frame);
-  if(row.inf) group.verbs.add(row.inf+' · '+row.tense);
-  group.variants++;
-  byAim.set(key,group);
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  console.log(JSON.stringify(discover(...process.argv.slice(2)),null,2));
 }
-const leads=new Map();
-for (const term of terms) for(const entry of lookup(term)){
-  const existing=uniqueCards.filter(c=>norm(c.es).replace(/^(el|la|los|las|un|una) /,'')===norm(entry.es));
-  leads.set(JSON.stringify(entry),{...entry,source:sourceURL(entry.es),checkAgainst:existing.map(keyFor)});
-}
-console.log(JSON.stringify({
-  subject,terms,counts:{existing:cards.length,aims:byAim.size,candidates:leads.size},
-  aims:Object.fromEntries(byAim),cards,
-  dictionary:{credits,licenseURL,reviewRequired:true,candidates:[...leads.values()]},
-},(key,value)=>value instanceof Set ? [...value] : value,2));

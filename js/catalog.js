@@ -1,4 +1,4 @@
-import { packs } from './free-data.js';
+import { packs, colorGroup } from './free-data.js';
 import { cafe } from './cafe-data.js';
 import { vocabGroups } from './vocab.js';
 import { groups } from './lexicon-data.js';
@@ -148,7 +148,7 @@ export const places = [
 
 // Keep existing topic positions stable for browser history.
 export const topics = [...groups, ...grammarGroups, ...wordGroups, ...vocabGroups, cafe, gym, ...natureGroups,
-  ...packs.map(pack=>({...pack,pack:pack.id,intro:'Pratique libre · '+pack.items.length+' fiches'}))];
+  ...packs.map(pack=>({...pack,pack:pack.id,intro:'Pratique libre · '+pack.items.length+' fiches'})), colorGroup];
 
 // A shared card can appear in several themes. Keep its original save key and metadata.
 const byKey = new Map();

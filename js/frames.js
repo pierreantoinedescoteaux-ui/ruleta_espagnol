@@ -35,7 +35,13 @@ export function* expandFrame(unit, frame) {
   }
   check(text(reply) && text(replyFr) && !/[{}]/.test(reply + replyFr), 'réponse bilingue manquante');
   const cards = new Set(unit.items.map(item => item.es));
+  const support = [];
   const fields = Object.entries(slots).map(([name, source]) => {
+    if (Array.isArray(source?.support)) {
+      check(name !== target && source.support.length >= 2, 'appui incompatible · ' + name);
+      support.push(name);
+      return [name,source.support];
+    }
     const rows = typeof source === 'string' ? unit.groups.find(g => g.aim === source)?.words : source;
     check(Array.isArray(rows) && rows.length >= 2, 'choix insuffisants · ' + name);
     const choices = rows.map(row => {
@@ -58,8 +64,31 @@ export function* expandFrame(unit, frame) {
   const pool = fields.find(([key]) => key === target)[1].map(choice => choice.es);
   check(target === 'verb' || pool.length >= 4, 'quatre choix requis');
   check(fields.reduce((count, [,values])=>count * values.length, 1) <= 4096, 'réduire le produit des variantes');
-  for (const values of combine(fields)) {
-    const {headword, es:answer, inf, tense, person} = values[target];
+  // Resolve dependent surfaces only once per headword. Agreement is bilingual
+  // and must be explicit for every noun when the form varies with the target.
+  const formsByTarget = new Map();
+  for (const raw of combine(fields)) {
+    const {headword, es:answer, inf, tense, person} = raw[target];
+    const values = {...raw};
+    const linked = support.map(name=>{
+      const choices = slots[name].support;
+      const key = name+'|'+headword;
+      if (!formsByTarget.has(key)) {
+        const surfaces = choices.map(({es,fr,card,forms=[],byTarget})=>{
+          const [label,surface] = byTarget ? byTarget[headword] || [] : [fr,es];
+          check(text(label) && text(surface) && text(card?.es) && text(card?.fr) &&
+            Array.isArray(forms) && forms.every(text) && (!forms.length || forms.includes(surface)),
+            'forme d’appui invalide · '+name+' · '+headword);
+          return {es:surface,fr:label,card,forms:forms.filter(form=>form!==surface)};
+        });
+        check(unique(surfaces.map(v=>v.es)) && unique(surfaces.map(v=>v.fr)), 'appui ambigu · '+name);
+        formsByTarget.set(key,surfaces);
+      }
+      const surfaces = formsByTarget.get(key);
+      const {es:surface,fr,card,forms} = surfaces[choices.indexOf(raw[name])];
+      values[name] = {es:surface,fr,headword:card.es};
+      return {surface,card,forms,contrasts:surfaces.map(v=>v.es).filter(es=>es!==surface)};
+    });
     const render = (pattern, lang) => {
       const line = capitalize(pattern.replace(marker, (_, key) => values[key][lang]));
       check(!/[{}]/.test(line), 'accolades non résolues');
@@ -78,6 +107,7 @@ export function* expandFrame(unit, frame) {
     yield {
       es:sentence, fr:render(fr,'fr'), before, after, answer, options, headword, aim, role,
       frame:es, frameId:id, slots:values, target, reply, replyFr,
+      ...(linked.length ? {support:linked} : {}),
       ...(inf ? {inf, tense, person} : {}), ...(other.length ? {alternatives:other} : {}),
     };
   }

@@ -1,10 +1,10 @@
 # Topic practice and venue free play
 
-**Flujo 1.15 preview.** Open Accueil → Pratique libre → Course à pied, Émotions or Au café. Search *générateur* to reach all three. *Dialogue libre*, *à trous* and *phrase entière* open a specific mode. Choose Mix or any dedicated mode from the yellow selector. The book shows the whole set. Gear filters upcoming sentence prompts by supported verb or tense and offers optional profile fields. Search filters elsewhere in Lexique still support word practice only.
+**Compás 1.16 preview.** Open Accueil → Pratique libre → Course à pied, Émotions or Au café. Search *générateur* to reach all three. *Dialogue libre*, *à trous* and *phrase entière* open a specific mode. Choose Mix or any dedicated mode from the yellow selector. The book shows the whole set. Gear filters upcoming sentence prompts by supported verb or tense and offers optional profile fields. Search filters elsewhere in Lexique still support word practice only.
 
 Mix links recognition, recall, gaps, full production and dialogue. New meanings get a cue. The scheduler shortens familiar sequences and delays harder prompts after misses. Breaks come every 10 Mix prompts, 15 words, 10 recalls or gaps, 8 full sentences or 3 complete conversations. Continue or leave. Sprint requires four independently recalled words and offers 5, 30 or continuous play with breaks every 15. Music stays through mistakes.
 
-The 66 original patterns make 264 lines. Another 13 generate 358 using compatible slots, plus 116 alternative answers. Conversations use separate decisions and carry details across turns. Each theme has one branching scenario. A session can continue indefinitely and will eventually repeat material. Reviewed equivalents and comparison support useful variation. Arbitrary speech understanding, an exact 75/25 topic ratio and a general generator for every category remain outside this preview.
+The 66 original patterns make 264 lines. Another 19 generate 430 using compatible slots. There are 124 alternative answers across both sets. Running now has before, during and after scenes. Café and Émotions each have a branching scenario. A session can continue indefinitely and will eventually repeat material. The app checks reviewed formulations and offers comparison. Unrestricted speech understanding, a fixed 75/25 topic ratio and automatic publication for arbitrary categories stay outside this preview.
 
 ## Production recipe
 
@@ -98,15 +98,15 @@ Use **Course à pied** as a pilot. The following is one possible exchange. Chang
 
 ## Progressive practice and local Spanish
 
-**Learner direction, pending implementation.** Use one generator for a category like Émotions, a subject like Course à pied and a venue like Au café. Start by teaching a small core with variety in familiar surroundings. Gradually increase the range of vocabulary, grammar, sentence structures and decisions. Keep free practice continuous, direct modes open and weak words in rotation. An incidental difficulty can affect review without blocking completion of the chosen topic.
+**Agreed direction.** Use one generator for a category like Émotions, a subject like Course à pied and a venue like Au café. Start by teaching a small core with variety in familiar surroundings. Gradually increase the range of vocabulary, grammar, sentence structures and decisions. Keep free practice continuous, direct modes open and weak words in rotation. An incidental difficulty can affect review without blocking completion of the chosen topic.
 
-**Current boundary.** Flujo 1.15 has three packs, Mix, spaced retries and independent word recall. Its milestones count activity during an open session. It has no durable topic stages. A few casual expressions appear as model replies or alternatives, e.g. *¡De una!* in running. There is no systematic progression for learning to produce them. See the [coverage audit](GENERATOR-AUDIT.md).
+**Compás preview.** The yellow mode selector and short milestones still measure activity in the open session. The segmented ring and Progrès panel track durable topic progress across sessions. The book groups targets by the level that first introduces them, flags words to review and lists optional supporting pools. Read the [baseline and comparison](GENERATOR-AUDIT.md).
 
 ### What counts as progress
 
 - Put core or extra on the relationship between a topic and a meaning. Keep independent evidence for the meaning itself across the whole app. A color can be core in Couleurs and background in Course à pied. A sense can be core in more than one topic. A new topic or a larger optional pool should not erase existing accomplishments.
 - Separate the success of the whole utterance, the skill being practised, and errors in supporting words or grammar. Count only demonstrated skills. An assisted answer can move the introduction along without proving independent recall. Avoid awarding two successes from a single attempt. A model reply shown to the learner is exposure only.
-- **Reproduced in memory using the Flujo scorer.** Augment the running shoe prompt with *rojos*, answer *azules*. The repair correctly targets *rojos* but the full-sentence miss also lands on *los tenis de correr*. The modified prompt is a test fixture, outside the shipped catalog. Add coverage for the following distinctions before expanding production.
+- **Regression case.** Flujo used to penalize the shoe target when a supporting color was wrong. Compás tests this with real running sentences, including *¿Me prestas los tenis de correr rojos?* and the related color cards in the book. The simplified labels below illustrate the same distinctions.
 
 | For a prompt asking for the red shoes | Evidence to keep |
 |---|---|
@@ -122,13 +122,21 @@ Reuse stable meaning keys. The topic supplies an ordered core, optional extras a
 
 Treat fixed expressions as units, including their meaning in context. Tag by function, register, geography and suitable speaker relationship. Keep regional scope separate from informality. Use *¡De una!* for enthusiastic acceptance, *¡Qué chévere!* for a positive reaction and *¿Qué más?* as an informal greeting in appropriate company. Keep the French meaning and a neutral Spanish equivalent one tap away. Use adjective variants only with compatible nouns, inflection and sense. Introduce a phrase in a partner turn, later invite the learner to use it with a different person or activity. Accept a natural neutral alternative in ordinary conversation. Reserve strict production for an explicitly targeted expression.
 
-### Proposed defaults to settle with the learner
+### Approved progression and initial calibration
 
-1. Begin with 8–12 useful meanings in groups of 3–4 where the pool permits. Use a quick retrieval opportunity to let demonstrated prior knowledge shorten the introduction. Keep broader free play directly accessible.
-2. Three durable ring segments for first supported use, independent recall of most core meanings and transfer into a different situation. Reward breadth of demonstrated core skills. Replaying the same prompt alone cannot finish the ring.
-3. Let every suitable mode contribute evidence. A new context can demonstrate transfer in the same session. No mandatory separate exam or overnight wait. Passive exposure alone cannot certify production.
-4. Keep earned segments. Show a separate subtle review cue when recall weakens. Reuse prior word evidence across topics while checking application in the new situation.
-5. Introduce informal language in partner lines from the start, at most one unfamiliar expression in a short block. Later ask for production and increase variety. Begin with everyday Colombian usage, label narrower regional use and avoid forcing slang. Keep it optional for a topic award unless the activity explicitly teaches it.
+1. A topic has a practical core, then two widening pools. For a fresh set, target roughly 35%, 70% and 100% of its distinct practice senses. Give the foundation at least 20 where possible, retaining space for two expansions. Start Mix with small groups of up to four. The first few goals are ordered for usefulness. Rotate other words, favour weak senses and gradually use more challenging sentences and dialogue.
+2. Keep all modes and levels open. **Libre** includes all targets and contributes to the next award for its eligible words. The three ring segments are earned in order and permanent. Their boundaries freeze when started. New senses expand unstarted tiers proportionally, then enter Libre once every tier has been used. They never revoke an award. A pink dot recommends review.
+3. **Découverte** can be earned in one sitting. **Pratique** and **Maîtrise** each require unaided production on three different local calendar days at that stage, or the four-mode fast track. Each stage needs attempts on every eligible meaning and strong independent production across those meanings. Initial thresholds are 80% of distinct targets for the first and 85% for later stages. These are adjustable implementation choices. A correct choice demonstrates recognition. Only unaided recall, full production and demonstrated dialogue responses can establish active use. A later confirmed miss prompts review.
+4. **Fast track.** Reach at least 95% on first attempts in each of Mots including recall, Phrases including gaps, Dialogue and Sprint. It only waives the day requirement. Use up to 20 recent scored attempts per mode and require at least 10, 8, 3 and 15 respectively. Exclude guided successes, self-validation, queued retries and out-of-scope targets. A complete dialogue counts once. These sample sizes are initial tuning choices.
+5. Word familiarity and form practice carry across topics. A new topic still checks active use. Introduce familiar Colombian expressions periodically in partner lines from the start and practise natural replies later. Tap the register note for a neutral alternative. Keep neutral replies valid in ordinary conversation.
+
+| Topic | Découverte | Pratique | Maîtrise |
+|---|---:|---:|---:|
+| Course à pied | 21 | 41 | 59 |
+| Émotions | 20 | 25 | 36 |
+| Au café | 20 | 27 | 39 |
+
+The numbers are cumulative, before optional supporting cards. An example 100-card topic starts at 35, then 70, then 100. If a learner had already started the 21-card foundation when a 59-card topic grew to 100, their targets would be 21, 70 and 100.
 
 ## What to remember on the device
 

@@ -1,6 +1,7 @@
 // Offline editor. No access to browser saves. See docs/UNIT-DRAFTS.md.
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { proposeGroups } from './draft-pools.mjs';
 import { expandFrame } from '../js/frames.js';
 import { packs, inFrench } from '../js/free-data.js';
 import { uniqueCards } from '../js/catalog.js';
@@ -28,7 +29,7 @@ export function audit(unit) {
   const errors = [], warnings = [], targets = new Map(), skills = new Set();
   const groups = Array.isArray(unit.groups) ? unit.groups.filter(Boolean) : [];
   const supported = new Set(uniqueCards.map(c => metadata(c).pos));
-  const variants = [], byAim = [], prompts = new Set(), translations = new Set();
+  const variants = [], equivalents = [], byAim = [], prompts = new Set(), translations = new Set();
   const forms = {word: 0, chunk: 0, sentence: 0};
   const classes = new Map();
   function target(es, fr, pos, aim) {
@@ -86,6 +87,11 @@ export function audit(unit) {
           es.split('#').length !== (inf ? 2 : 1) || fr.includes('#') || /[#@]/.test(reply + replyFr)) {
         error('Emplacements invalides · ' + es); continue;
       }
+      const alternatives = line.alternatives ?? [];
+      if (!Array.isArray(alternatives) || (inf && alternatives.length) ||
+          alternatives.some(alt => !nonempty(alt) || alt.split('@').length !== 2 || /[#{}]/.test(alt))) {
+        error('Reformulation invalide · ' + es); continue;
+      }
       let answer = '';
       if (inf) {
         const verb = verbs.get(inf);
@@ -109,6 +115,12 @@ export function audit(unit) {
           error('Assemblage à revoir · ' + translation);
         }
         prompts.add(prompt);
+        for (const alt of alternatives) {
+          const alternative = alt.replace('@', valueEs);
+          if (prompts.has(alternative)) error('Réponse en double · ' + alternative);
+          prompts.add(alternative);
+          equivalents.push({aim, es:prompt, alternative, fr:translation});
+        }
         translations.add(translation);
         variants.push({aim, es: prompt, fr: translation, answer: answer || valueEs, reply, replyFr});
       }
@@ -154,9 +166,29 @@ export function audit(unit) {
   return { summary: { targets: targets.size, forms, classes: Object.fromEntries(classes),
     aims: groups.length, frames: byAim.reduce((n,g) => n + g.frames, 0), variants: variants.length,
     namedFrames: dimensions.length, namedVariants: named.length,
-    alternatives: named.reduce((n,r)=>n+(r.alternatives?.length || 0),0),
+    simpleAlternatives: equivalents.length, alternatives: named.reduce((n,r)=>n+(r.alternatives?.length || 0),0),
     verbs: [...skills], errors: distinct(errors), warnings: distinct(warnings) },
-    byAim, cards: items, variants, dimensions, named };
+    byAim, cards: items, variants, equivalents, dimensions, named };
+}
+
+// Sparse subjects still get editable placeholders. No inferred compatibility.
+function blankGroups(discovery) {
+  const pools = new Map();
+  for (const card of discovery.cards) {
+    const direct = card.direct ?? [card.es, card.fr, card.en, card.family, card.category, ...card.tags].some(field =>
+      field && discovery.terms.some(term => (' ' + norm(field) + ' ').includes(' ' + term + ' ')));
+    if (!direct) continue;
+    const aim = [discovery.subject, card.pos, classify(card.es, card.pos)].join(' · ');
+    if (!pools.has(aim)) pools.set(aim, {aim, pos:card.pos, words:[], lines:[]});
+    pools.get(aim).words.push([card.fr, card.es]);
+  }
+  const groups = [...pools.values()];
+  if (!groups.length) groups.push({aim:discovery.subject, pos:'', words:[], lines:[]});
+  for (const group of groups) {
+    group.lines.push({es:'', fr:'', reply:'', replyFr:''},
+      {es:'', fr:'', reply:'', replyFr:'', inf:'', tense:'pres', person:0});
+  }
+  return groups;
 }
 
 // New subjects consume the JSON produced by subject.mjs. Keep dictionary
@@ -168,21 +200,9 @@ export function draft(id, discovery) {
   const unit = { id, title: pack?.title || discovery.subject, groups: structuredClone(pack?.groups || []),
     frames: structuredClone(pack?.frames || []) };
   if (!pack) {
-    const pools = new Map();
-    for (const card of discovery.cards) {
-      const direct = [card.es, card.fr, card.family, card.category, ...card.tags].some(field =>
-        field && discovery.terms.some(term => (' ' + norm(field) + ' ').includes(' ' + term + ' ')));
-      if (!direct) continue;
-      const aim = [unit.title, card.pos, classify(card.es, card.pos)].join(' · ');
-      if (!pools.has(aim)) pools.set(aim, {aim, pos:card.pos, words:[], lines:[]});
-      pools.get(aim).words.push([card.fr, card.es]);
-    }
-    unit.groups = [...pools.values()];
-    if (!unit.groups.length) unit.groups.push({aim:unit.title, pos:'', words:[], lines:[]});
-    for (const group of unit.groups) {
-      group.lines.push({es:'', fr:'', reply:'', replyFr:''},
-        {es:'', fr:'', reply:'', replyFr:'', inf:'', tense:'pres', person:0});
-    }
+    const {groups, pools, uncovered} = proposeGroups(discovery.cards);
+    unit.groups = groups.length ? groups : blankGroups(discovery);
+    discovery.sentenceReview = {reviewRequired:true, pools, uncovered};
     // Keep exact seed matches near the top. One word may have multiple unrelated senses.
     discovery.dictionary.candidates.sort((a, b) =>
       Number(discovery.terms.includes(norm(b.es))) - Number(discovery.terms.includes(norm(a.es))));

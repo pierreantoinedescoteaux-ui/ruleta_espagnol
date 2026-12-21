@@ -125,3 +125,70 @@ test('a numerical pace is negotiated explicitly and survives a change of meeting
   assert.match(reply.es,/a seis minutos por kilómetro/);
   assert.match(reply.fr,/six minutes au kilomètre/);
 });
+
+test('dedicated running alternates roles before moving on to the outing and its results',()=>{
+  const options = {level:1};
+  const first = play('run',[],{...options,sequence:0});
+  const second = play('run',[1],{...options,sequence:1,initiator:false});
+  assert.match(first.turns[0].options[0].es,/Salimos a correr/);
+  assert.match(second.turns[1].prompt.es,/Qué día/);
+  const during = play('run',[1,0,0],{...options,sequence:2});
+  assert.match(during.turns[0].options[during.turns[0].target].es,/rodilla/);
+  assert.match(during.turns[2].prompt.es,/sin afán/);
+  assert.match(during.reply.es,/dos kilómetros/);
+  assert.match(play('run',[0,1,0],{...options,sequence:2}).reply.es,/la mitad/);
+  assert.doesNotMatch(play('run',[0,1,1],{...options,sequence:2}).reply.es,/kilómetros|mitad/);
+  const after = play('run',[1,1,1],{level:3,sequence:3,initiator:false});
+  assert.match(after.turns[1].options[after.turns[1].target].es,/la distancia/);
+  assert.match(after.turns[2].prompt.es,/la distancia/);
+  assert.match(after.reply.es,/parque/);
+});
+
+test('partner speech, declines and unrelated choices do not claim a suggested word',()=>{
+  const scene=createExchange('run',{level:1,sequence:3,random:zero,focus:'frente al estadio'});
+  assert.equal(scene.choose(0).focusHit,undefined);
+  assert.equal(scene.choose(1),null);
+  assert.equal(scene.choose(0).focusHit,undefined);
+  const different=scene.choose(1);
+  assert.equal(different.focusHit,undefined);
+  assert.ok(different.hits.includes('cerca del puente'));
+  assert.equal(scene.choose(0).focusHit,undefined);
+  const feelings=createExchange('feel',{level:2,focus:'la alegría',random:zero});
+  const result=feelings.choose(0);
+  assert.equal(result.focusHit,true);
+  assert.ok(result.hits.includes('sentir'));
+  assert.equal(feelings.choose(0).focusHit,undefined);
+});
+
+test('every offered Mix item can earn evidence by choosing its actual response',()=>{
+  for(const {id,items} of packs) for(const focus of talkWords(id)) {
+    const scene=createExchange(id,{level:3,sequence:1,focus,random:zero});
+    let hit=false;
+    while(scene.turn) {
+      const result=scene.choose(scene.turn.target??0);
+      assert.ok((result.hits||[]).every(es=>items.some(item=>item.es===es)));
+      if(result.focusHit) {
+        assert.ok(result.hits.includes(focus));
+        hit=true;
+      }
+    }
+    assert.ok(hit,focus);
+  }
+});
+
+test('local expression precedes optional production with a neutral equivalent',()=>{
+  for (const [id,sequence] of [['run',0],['coffee',0],['run',2],['run',3]]) {
+    const {turns}=play(id,[],{level:3,sequence});
+    const first=turns.findIndex(t=>t.prompt?.local);
+    const use=turns.findIndex(t=>t.options.some(o=>o.local));
+    assert.ok(first>=0 && use>first);
+    const local=turns[first].prompt.local;
+    for (const key of ['region','register','function','relationship','neutral','es','fr']) assert.ok(local[key]);
+    const answer=turns[use].options.find(o=>o.local);
+    assert.equal(answer.local.es,local.es);
+    assert.ok(answer.alternatives.some(text=>!text.includes(local.es)));
+  }
+  const one=play('run',[],{level:1,sequence:0});
+  assert.ok(one.turns.some(t=>t.prompt?.local));
+  assert.ok(!one.turns.some(t=>t.options.some(o=>o.local)));
+});

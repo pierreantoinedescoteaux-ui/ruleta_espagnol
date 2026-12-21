@@ -6,6 +6,9 @@ import { examples, variations } from '../js/free-engine.js';
 import { talkWords } from '../js/exchange.js';
 import { keyFor } from '../js/stars.js';
 import { load } from '../js/store.js';
+import { progression } from '../js/levels.js';
+import { assessTurn, applyTurn } from '../js/flow-feedback.js';
+import { needsIntro, observe } from '../js/review.js';
 
 const seeded = seed => () => (seed = (Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
 function checkOptions(list,answer) {
@@ -214,4 +217,168 @@ test('intro-assisted recognition leads to independent recall instead of a new in
   flow.record(gap,'right');
   assert.equal(flow.next().type,'full');
   assert.equal(st.flowSkills['words|'+keyFor(word.card)].right,0);
+});
+
+for (const {id,items} of packs) {
+  test(id+' · every cumulative target is reachable in scoped modes, including a long run of misses',()=>{
+    const flow=createFlow(id,load(),{random:()=>0});
+    for(const level of [1,2,3]){
+      const cards=level===3 ? items : items.slice(0,level*10);
+      for(const mode of ['words','recall','gap','full','mix']) {
+        flow.configure({level,cards,priority:c=>cards.indexOf(c)%4});
+        const seen=new Set();
+        for(let i=0;i<cards.length*10 && seen.size<cards.length;i++) {
+          const task=flow.next(mode);
+          if(task.type==='talk') assert.ok(talkWords(id).includes(task.focus));
+          else {
+            assert.ok(cards.includes(task.card));
+            seen.add(task.card);
+            if(task.type==='words') checkOptions(task.options,task.card.es);
+            if(task.row) assert.equal(task.row.headword,task.card.es);
+          }
+          flow.record(task,'miss');
+        }
+        assert.equal(seen.size,cards.length,mode+' level '+level);
+      }
+    }
+  });
+}
+
+test('a live priority update keeps the current four-word Mix group and its chain intact',()=>{
+  const cards=packs[0].items.slice(0,10);
+  const state=load();
+  let urgent=cards[6];
+  const config=()=>({cards:[...cards],level:1,priority:c=>c===urgent?3:1});
+  const flow=createFlow('run',state,{...config(),random:seeded(11)});
+  const first=flow.next();
+  assert.equal(first.card,urgent);
+  flow.record(first,'right');
+  urgent=cards[9];
+  flow.configure(config());
+  const recall=flow.next();
+  assert.equal(recall.type,'recall');
+  assert.equal(recall.card,first.card);
+  flow.record(recall,'right');
+  const seen=new Set([first.card]);
+  for(let i=0;i<24 && seen.size<5;i++) {
+    const task=flow.next();
+    if(task.card) seen.add(task.card);
+    flow.record(task,'right');
+  }
+  assert.deepEqual(new Set([...seen].slice(0,4)),new Set([cards[6],...cards.slice(0,3)]));
+  assert.equal([...seen][4],urgent);
+});
+
+test('a new level clears pending prompts and retries, then level zero restores unrestricted practice',()=>{
+  const {id,items}=packs[0];
+  const cards=items.slice(0,5);
+  const flow=createFlow(id,load(),{level:1,cards,random:seeded(22)});
+  flow.record(flow.next('words'),'miss');
+  const pending=flow.next('mix');
+  const next=items.slice(7,14);
+  flow.configure({level:2,cards:next});
+  flow.record(pending,'miss');
+  for(const mode of ['mix','words','recall','gap','full']){
+    for(let i=0;i<12;i++) {
+      const task=flow.next(mode,cards[0]);
+      if(task.card) assert.ok(next.includes(task.card));
+      flow.record(task,'right');
+    }
+  }
+  for(const change of [{level:0,cards},{level:1}]) {
+    flow.configure({...change,priority:()=>assert.fail('unrestricted practice must ignore the priority callback')});
+    assert.ok(Array.from({length:20},()=>flow.next('words')).some(t=>!cards.includes(t.card)));
+  }
+});
+
+test('explicit grammar outside the stage is usable without leaking into the word list or talk',()=>{
+  const {id,items}=packs[0];
+  const cards=items.filter(card=>!talkWords(id).includes(card.es) && card.es!=='esperar').slice(0,4);
+  const flow=createFlow(id,load(),{level:1,cards,inf:'esperar',tense:'fut',priority:card=>{
+    assert.ok(cards.includes(card));
+    return 0;
+  }});
+  for (const mode of ['gap','full','mix']) assert.equal(flow.next(mode).card.es,'esperar');
+  for (const mode of ['words','recall']) assert.ok(cards.includes(flow.next(mode).card));
+  assert.ok(talkWords(id).includes(flow.next('talk').focus));
+  flow.configure({level:1,cards:[items[0]]});
+  checkOptions(flow.next('words').options,items[0].es);
+});
+
+test('short reviewed models introduce new words before multi-slot production',()=>{
+  const {id,items}=packs[0];
+  const card=items.find(c=>c.es==='a un ritmo suave');
+  const st=load();
+  const flow=createFlow(id,st,{cards:[card],level:1,random:()=>0.99});
+  const first=flow.next('full');
+  assert.ok(!first.row.frameId);
+  flow.record(first,'right');
+  st.evidence[keyFor(card)]={recalled:true};
+  flow.configure({cards:[card],level:3});
+  const advanced=flow.next('full');
+  assert.ok(advanced.row.frameId);
+  assert.ok(advanced.row.es.length>first.row.es.length);
+});
+
+test('an isolated supporting mistake preserves target credit without queuing a second word attempt',()=>{
+  const {id,items}=packs[0];
+  const st=load();
+  const flow=createFlow(id,st,{level:1,cards:items.slice(0,8)});
+  const first=flow.next('full');
+  first.targetOutcome='right';
+  first.skipForm=true;
+  flow.record(first,'miss');
+  assert.deepEqual(st.flowSkills['full|'+keyFor(first.card)],{right:1,miss:0,help:0,self:0});
+  for(let i=0;i<4;i++) assert.notEqual(flow.next('full').card,first.card);
+  const weak=flow.next('full');
+  weak.targetOutcome='miss';
+  flow.record(weak,'self');
+  flow.next('full');
+  flow.next('full');
+  assert.equal(flow.next('full').card,weak.card);
+});
+
+test('only the scheduled repair is tagged as a retry',()=>{
+  const flow=createFlow('run',load(),{random:seeded(3)});
+  const first=flow.next('words');
+  assert.equal(first.retry,false);
+  flow.record(first,'miss');
+  for(let i=0;i<2;i++) assert.equal(flow.next('words').retry,false);
+  const retry=flow.next('words');
+  assert.equal(retry.card,first.card);
+  assert.equal(retry.retry,true);
+  assert.equal(flow.next('words').retry,false);
+});
+
+test('a successful Mix learner can complete all stages across three days without bonus dialogue credit',()=>{
+  for(const pack of packs) {
+    const st=load();
+    const progress=progression(pack,st);
+    const flow=createFlow(pack.id,st,{...progress.scope(),random:seeded(14)});
+    const advances=[];
+    for(let i=0;i<pack.items.length*10 && progress.info().level;i++) {
+      const task=flow.next('mix');
+      if (task.type==='talk') {
+        flow.record(task,'right');
+        continue;
+      }
+      const {card,row,type,retry}=task;
+      assert.ok(progress.scope().cards.includes(card));
+      const assisted=needsIntro(st,card);
+      if (assisted) observe(st,card,'shown');
+      const text=type==='full' ? row.es : row?.answer || card.es;
+      const result=assessTurn(task,text);
+      assert.ok(result.right);
+      const outcome=applyTurn(st,task,result,{assisted});
+      flow.record(task,outcome);
+      const changed=progress.record({type,targets:[card],outcome:task.targetOutcome || outcome,
+        day:'2026-01-0'+(i%3+1),retry});
+      if (changed) {
+        advances.push(progress.info().level);
+        flow.configure(progress.scope());
+      }
+    }
+    assert.deepEqual(advances,[2,3,0],pack.id);
+    assert.ok(progress.info().stages.every(s=>s.earned && s.covered===s.total));
+  }
 });

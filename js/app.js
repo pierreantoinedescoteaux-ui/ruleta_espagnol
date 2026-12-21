@@ -3,7 +3,7 @@ import { setupGloss } from './gloss.js';
 import { setupQuickSettings } from './quick-settings.js';
 import { compareAnswer, renderCorrection } from './correction.js';
 import { setupPlayback } from './playback.js';
-import { freeTiles, openFree } from './free.js';
+import { freeTiles, openFree, refreshRings } from './free.js';
 import { setupSearch } from './search.js';
 import { goals, route as venueOrder } from './route-plan.js';
 import { verbButton } from './verb-sheet.js';
@@ -66,6 +66,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   document.addEventListener('reviewchange',()=>{
     refreshReview();
     if (sceneView==='home') renderHome();
+    else refreshRings(st);
   });
   document.addEventListener('wordschange',refreshReview);
   document.addEventListener('visibilitychange',()=>{if (!document.hidden) refreshReview()});
@@ -231,6 +232,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     }
   }
   function renderHome() {
+    refreshRings(st);
     cafeStatus();
     store.rollDay(st);
     renderJourney();

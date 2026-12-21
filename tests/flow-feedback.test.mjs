@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { assessTurn, applyTurn } from '../js/flow-feedback.js';
 import { createFlow } from '../js/flow.js';
 import { load, importData, exportData, itemKey } from '../js/store.js';
-import { sprintReady } from '../js/review.js';
+import { sprintReady, evidenceFor } from '../js/review.js';
 import { packs } from '../js/free-data.js';
-import { variations } from '../js/free-engine.js';
+import { examples, variations } from '../js/free-engine.js';
 
 const row=variations('run').find(r=>r.es==='Ayer caminé por la orilla del río con Ana.');
 const card=packs[0].items.find(c=>c.es===row.headword);
@@ -51,4 +51,143 @@ test('flow evidence round-trips and rejects invalid counts',()=>{
   assert.throws(()=>importData(exportData(st)),/pratique/);
   delete st.flowSkills;
   assert.deepEqual(importData(exportData(st)).flowSkills,{});
+});
+
+function sentence(id,model) {
+  const row=examples(id).find(r=>r.es===model);
+  const card=packs.find(pack=>pack.id===id).items.find(c=>c.es===row.headword);
+  return {type:'full',row,card};
+}
+
+test('reviewed alternatives preserve the target and bypass repairs only in meaning exercises',()=>{
+  for (const [id,model,answer] of [
+    ['coffee','¿Volvemos el sábado?','¿Regresamos el sábado?'],
+    ['run','¿Cómo te encuentro en Strava?','¿Cómo te busco en Strava?'],
+  ]) {
+    const st=load(), t=sentence(id,model), result=assessTurn(t,answer);
+    assert.equal(result.expected,answer);
+    assert.equal(applyTurn(st,t,result),'right');
+    assert.equal(sprintReady(st,t.card),true);
+    assert.deepEqual(st.repairs,[]);
+  }
+  const strict=task();
+  strict.row={...row,alternatives:[row.es.replace('caminé','anduve')]};
+  const result=assessTurn(strict,strict.row.alternatives[0]);
+  assert.equal(result.uncertain,false);
+  assert.equal(applyTurn(load(),strict,result),'miss');
+  assert.equal(strict.skipForm,false);
+});
+
+test('unreviewed word substitutions and rephrasings can be compared without attributing a miss',()=>{
+  for (const answer of ['¿Retornamos el sábado?', '¿Volvemos el finde?', '¿Y si volvemos el sábado?']) {
+    const st=load(), t=sentence('coffee','¿Volvemos el sábado?');
+    const result=assessTurn(t,answer);
+    assert.equal(result.uncertain,true,answer);
+    assert.equal(applyTurn(st,t,result,{self:true}),'self');
+    assert.equal(t.targetOutcome,'self');
+    assert.deepEqual(st.wordReview,{});
+    assert.deepEqual(st.repairs,[]);
+  }
+});
+
+test('meaning reversals never award retrieval and real omissions still get a correction',()=>{
+  const st=load(), t=sentence('coffee','¿Volvemos el sábado?');
+  const result=assessTurn(t,'¿No volvemos el sábado?');
+  assert.equal(result.right,false);
+  assert.equal(applyTurn(st,t,result),'miss');
+  assert.equal(t.targetOutcome,'self');
+  assert.equal(sprintReady(st,t.card),false);
+
+  const negative=sentence('run','Hoy no traje los tenis de correr.');
+  const omitted=assessTurn(negative,'Hoy traje los tenis de correr.');
+  assert.equal(omitted.comparison.kind,'missing');
+  assert.equal(omitted.comparison.status,'close');
+  assert.equal(applyTurn(st,negative,omitted),'miss');
+  assert.equal(negative.targetOutcome,'self');
+  assert.equal(negative.skipForm,true);
+  assert.equal(st.repairs[0].target,'no');
+  assert.equal(st.total,0);
+});
+
+const red={id:'test.rojo',es:'rojo',fr:'rouge'};
+function shoes() {
+  const t=sentence('run','¿Dónde dejaste los tenis de correr?');
+  t.row={...t.row,es:'¿Dónde dejaste los tenis de correr rojos?',after:' rojos?',
+    support:[{surface:'rojos',card:red,forms:['rojo','roja','rojas'],contrasts:['azules','negros']}]};
+  return t;
+}
+
+test('a supporting color error corrects the whole phrase while preserving verified shoe recall',()=>{
+  for (const assisted of [false,true]) {
+    const st=load(), t=shoes(), result=assessTurn(t,t.row.es.replace('rojos','azules'));
+    assert.equal(result.uncertain,false);
+    assert.equal(result.supportError,'word');
+    assert.equal(applyTurn(st,t,result,{assisted}),'miss');
+    assert.equal(t.targetOutcome,assisted?'help':'right');
+    assert.equal(sprintReady(st,t.card),!assisted);
+    assert.equal(st.wordReview[red.id].missed,true);
+    assert.equal(st.repairs[0].target,'rojos');
+    assert.equal(st.total,0);
+  }
+});
+
+test('missing agreement corrects the form only and never marks the color unknown',()=>{
+  const st=load(), t=shoes(), result=assessTurn(t,t.row.es.replace('rojos','rojo'));
+  assert.equal(result.supportError,'agreement');
+  assert.equal(applyTurn(st,t,result),'miss');
+  assert.equal(t.targetOutcome,'right');
+  assert.equal(evidenceFor(st,red).recognized,true);
+  assert.equal(st.wordReview[red.id].missed,false);
+  assert.equal(sprintReady(st,red),false);
+  assert.equal(st.repairs[0].target,'rojos');
+});
+
+test('unknown support cannot prove a target and the same color tested directly gets a real miss',()=>{
+  const st=load(), t=shoes();
+  const result=assessTurn(t,t.row.es.replace('rojos','nuevos'));
+  assert.equal(result.uncertain,true);
+  assert.equal(applyTurn(st,t,result),'miss');
+  assert.equal(t.targetOutcome,'self');
+  assert.deepEqual(st.wordReview,{});
+  const direct={type:'full',card:red,row:{es:'El carro es rojo.',before:'El carro es ',answer:'rojo',
+    after:'.',options:['rojo','azul','verde','negro']}};
+  const wrong=assessTurn(direct,'El carro es azul.');
+  assert.equal(wrong.uncertain,false);
+  assert.equal(applyTurn(st,direct,wrong),'miss');
+  assert.equal(direct.targetOutcome,'miss');
+  assert.equal(st.wordReview[red.id].missed,true);
+});
+
+test('every reviewed equipment and injury contrast reaches its own global review card',()=>{
+  const rows=variations('run').filter(r=>r.support);
+  assert.ok(rows.some(r=>r.es==='¿Me prestas los tenis de correr rojos?'));
+  assert.ok(rows.some(r=>r.es==='Me duele la rodilla. ¿Podemos caminar?'));
+  for (const row of rows) for (const support of row.support) {
+    const card=packs.find(p=>p.id==='run').items.find(item=>item.es===row.headword);
+    for (const [kind,replacements] of [['word',support.contrasts],['agreement',support.forms]]) {
+      for (const replacement of replacements) {
+        const st=load(), t={type:'full',row,card};
+        const changed=row.es.replace(support.surface,replacement);
+        const result=assessTurn(t,changed);
+        assert.equal(result.supportError,kind,changed);
+        assert.equal(applyTurn(st,t,result),'miss');
+        assert.equal(t.targetOutcome,'right');
+        assert.equal(sprintReady(st,t.card),true);
+        assert.equal(!!evidenceFor(st,support.card).missed,kind==='word');
+        assert.equal(sprintReady(st,support.card),false);
+      }
+    }
+  }
+});
+
+test('a choice that changes the primary, or an assist on a correct model, cannot unlock Sprint',()=>{
+  for (const assisted of [true,false]) {
+    const t=shoes(), st=load();
+    const answer=assisted?t.row.es:t.row.es.replace(t.row.answer,'el reloj');
+    const result=assessTurn(t,answer);
+    assert.equal(applyTurn(st,t,result,{assisted}),assisted?'help':'miss');
+    assert.equal(t.targetOutcome,assisted?'help':'miss');
+    assert.equal(sprintReady(st,t.card),false);
+    assert.equal(st.wordReview[red.id],undefined);
+  }
 });

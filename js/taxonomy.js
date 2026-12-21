@@ -107,6 +107,8 @@ family('Nature', {
   'Insectes': 'la mariposa',
 });
 
+family('Description', {'Couleurs':'rojo|azul|blanco|negro'});
+
 const sets = [
   {
     id: 'emotions', title: 'Goûts et émotions', tag: 'Émotions',
