@@ -4,13 +4,14 @@
 
 ## Current priorities
 
-Carry forward after Seguir, in dependency order. Continue software work independently of phone checks.
+Carry forward after Foco, in dependency order. Continue software work independently of phone checks.
 
 - [x] **Clarity of the next step.** Test [the proposed routes](NEXT-STEP.md) using one new and one returning learner profile. Check how quickly someone can resume their goal, start a chosen verb, and understand how to advance a word into Sprint. Avoid adding another menu of competing tools.
 - [ ] **Linked objectives.** Prototype the optional Cali → running → café route with short transfer checks and no locks. Validate moving between objectives separately from resuming one.
 - [ ] **Variation coverage.** 371 of 627 catalog meanings change their second feedback example. Review the remainder by reusable frame, prioritize personal high-use groups, attach aligned ES/FR alternatives and rerun the full catalog scan. Check number, gender, meaning and French agreement for every new substitution.
 - [ ] **Phone speech.** Compare short verbs, pauses, numbers and optional subjects across Roulette and Mémoire on a real device. Keep the transcript editable before a grade and leave uncertain alternatives ungraded. Check audio focus with and without dictation.
-- [ ] **Attribute mistakes.** Compare a correct rule with a wrong supporting word, a wrong rule with known words and a spelling slip. Start with a full sentence that gets the gap right but another word wrong. Record the right difficulty in Mes erreurs. A lookup keeps the same challenge open and carries no penalty. Check French explanations of tense, gerund and idiomatic meaning.
+- [x] **Attribute mistakes.** Check the target by position across 22 contextual word cards and 27 rule prompts. Test a wrong target, a missing word elsewhere, spelling, speech uncertainty, earlier evidence, translated review and retry.
+- [ ] **Ambiguous replies.** Test multiple changes and plausible paraphrases against the same reviewed examples. Decide when to offer a comparison or a learner correction instead of guessing what went wrong. Keep pronunciation claims separate from transcript matching.
 - [ ] **Extend contextual lookup.** Sample actual generated turns, rule explanations, corrections and answer choices. Preserve taps for choosing answers. Audit beyond the fixed token sample and flag unsupported senses, short forms without bilingual examples, and valid alternative replies for review. Verify which extra prepositions are safe by sense.
 - [ ] **Tune review and pace.** Check whether a learner who knows a shortcut but misses vocabulary gets enough recall of the base words. Verify visibility of the gauge wherever intake changes. Watch for unnecessary headings, duplicate feedback and one-letter dead ends in other modes at 360 px. Keep Sprint separate.
 - [ ] **Phone validation.** On Android try recognition, keyboard dictation, automatic model, Continue, a ten-word break and returning from another app. Distinguish system audio focus from a restarted Sprint. Check optional human cheers with the spoken voice off by default.

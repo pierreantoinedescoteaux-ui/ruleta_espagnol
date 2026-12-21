@@ -1,6 +1,10 @@
 # Ruleta handoff
 
-**Seguir 1.34.0 • feature/seguir.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Foco 1.35.0 • feature/foco.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+
+## Foco 1.35.0
+
+Use gapError in correction.js for an exact reviewed slot in a complete Spanish model. Attach the series’ transient Set to queueRepair and call repairButton at its checkpoint. Existing storage handles duplicate and translated rows. No new learner field. [Examples and limits](MEMORY.md).
 
 ## Seguir 1.34.0
 

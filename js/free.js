@@ -18,7 +18,7 @@ import { createExchange } from './exchange.js';
 import { mountExchange } from './exchange-ui.js';
 import { assessTurn, applyTurn } from './flow-feedback.js';
 import { targetLabel } from './target-kind.js';
-import { compareAnswer, renderCorrection } from './correction.js';
+import { contextNotice, compareAnswer, renderCorrection } from './correction.js';
 import { playAnswer } from './playback.js';
 import { grade, itemKey, today } from './store.js';
 import { packs } from './free-data.js';
@@ -33,7 +33,7 @@ import { pauseVoice, choiceIndex, voiceInput, voiceChoices, quickWord } from './
 import { needsArticle, recordWord, sprintReady } from './review.js';
 import { introduce } from './introduce.js';
 import { sfx, speak, hasVoice } from './audio.js';
-import { openRecall } from './recall.js';
+import { openRecall, repairButton } from './recall.js';
 import { mountPlacement } from './placement.js';
 import { metadata } from './taxonomy.js';
 import { starButton, keyFor } from './stars.js';
@@ -306,7 +306,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
   }
   const seriesSize=()=>mode==='talk' ? flowModes.talk.every : roundLength(st.settings);
   function counter(){
-    if(!counts.has(mode))counts.set(mode,{n:0,right:0,xp:0,recognized:new Set()});
+    if(!counts.has(mode))counts.set(mode,{n:0,right:0,xp:0,recognized:new Set(),repairs:new Set()});
     return counts.get(mode);
   }
   function showProgress(){
@@ -369,6 +369,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       (mode==='mix' || mode==='recall') && sprintAvailability(pack.items,st).timed;
     const action=toRecall.length ? 'De mémoire · '+toRecall.length : musical ? '♫ Sprint' : '';
     const next=button(inside,action || 'Continuer',()=>summary.close(action?'step':'more'),'quiz-next');
+    repairButton(inside,st,save,gate.repairs);
     if(action)button(inside,'Continuer',()=>summary.close('more'),'quiz-back');
     next.dataset.advance='off';
     if(pack.openParent)button(inside,'‹ '+pack.parentTitle,()=>summary.close('parent'),'quiz-back');
@@ -550,8 +551,12 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       const {right,text,expected}=result;
       const compare=whole && result.uncertain;
       const model=whole?expected:row?.es || cue.full || card.es;
-      if(!row && cue.full)line.textContent=cue.full;
+      if(!row && cue.full){
+        if(result.scope==='other')line.remove();
+        else line.textContent=cue.full;
+      }
       if(production && text && !right && !compare){
+        if(type==='recall' && result.scope==='other')add(panel,'b',contextNotice);
         renderCorrection(panel,text,expected);
         if(result.supportError){
           const hint=result.supportError==='agreement'?'Accord à revoir':'Mot à revoir';
@@ -595,7 +600,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       }
       function commit(self=false){
         if(marked)return;
-        const outcome=applyTurn(st,task,result,{assisted,self});
+        const outcome=applyTurn(st,task,result,{assisted,self,repairs:counter().repairs});
         // When the answer can't be aligned, only an explicit learner choice
         // can flag the focus card. Never infer a wrong verb from a rephrase.
         if(compare && !self && !result.comparison.expectedWord)recordWord(st,card,'miss');

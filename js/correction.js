@@ -1,3 +1,4 @@
+import { wordCue } from './word-cue.js';
 import { checkWord } from './review.js';
 
 // Match only the part between the common prefix and suffix. This stays
@@ -84,6 +85,31 @@ export function compareAnswer(input,expected) {
     ((kind==='missing' || kind==='extra') && b.length>=4);
   return {exact:false,status:close?'close':'wrong',kind,message:messages[kind],
     inputRange,expectedRange,expectedWord};
+}
+
+export const contextNotice='Mot juste · phrase à revoir';
+
+// A word card can also accept a complete model. Use the *selected* gap,
+// not a search for the target text, which can occur twice as in « la ».
+// Only a single omitted or replaced token outside that gap can be routed
+// to its own repair. Other wording and fragments provide no such evidence.
+export function supportingError(input,card) {
+  if(!input || !card?.example)return;
+  return gapError(input,wordCue(card));
+}
+
+export function gapError(input,{gap,full}) {
+  if(!full || !gap || !input || tokens(input,words).length<2)return;
+  const [left,right,...more]=gap.split('___');
+  if(right===undefined || more.length || !full.startsWith(left) || !full.endsWith(right) ||
+    full.length<=left.length+right.length)return;
+  const comparison=compareAnswer(input,full);
+  if(!comparison.expectedWord)return;
+  const start=left.length,end=full.length-right.length;
+  const [a,b]=comparison.expectedRange;
+  const changed=tokens(full,words).find(t=>t.start<=a && t.end>=b && t.raw===comparison.expectedWord);
+  if(!changed || (changed.start<end && changed.end>start))return;
+  return {expected:full,comparison,scope:'other'};
 }
 
 function highlight(parent,text,[start,end]) {

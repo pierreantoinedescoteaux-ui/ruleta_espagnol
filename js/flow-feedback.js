@@ -1,5 +1,5 @@
 import { sentenceTarget } from './free-engine.js';
-import { compareAnswer } from './correction.js';
+import { compareAnswer, supportingError } from './correction.js';
 import { recallText, checkWord, recordWord } from './review.js';
 import { queueRepair } from './repairs.js';
 import { grade, itemKey, rollDay } from './store.js';
@@ -53,6 +53,8 @@ function attribution(row,text,expected,comparison) {
 }
 
 export function assessTurn({type,row,card},text) {
+  const other=type==='recall' && supportingError(text,card);
+  if(other)return {text,...other,right:false,uncertain:false};
   const expected=type==='full' ? sentenceTarget(row,text) : row?.answer ?? card.es;
   const comparison=compareAnswer(type==='recall' ? recallText(text,card) : text,expected);
   const detail=type==='full' && text && !comparison.exact
@@ -62,7 +64,7 @@ export function assessTurn({type,row,card},text) {
 
 // A successful choice, a recalled word and a whole sentence are different
 // observations. Do not infer a vocabulary miss from a partner line.
-export function applyTurn(st,task,result,{assisted=false,self=false}={}) {
+export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={}) {
   const {type,card,row}=task;
   const {text,expected,comparison,right,scope,support,supportError}=result;
   if(self){
@@ -72,6 +74,11 @@ export function applyTurn(st,task,result,{assisted=false,self=false}={}) {
   }
   const success=assisted?'help':'right';
   const outcome=right?success:'miss';
+  if(type==='recall' && scope==='other'){
+    queueRepair(st,expected,comparison,card.translation,repairs);
+    task.targetOutcome='self';
+    return 'miss';
+  }
   if(type==='recall'){
     if(!right || !assisted)recordWord(st,card,right?'recalled':'help');
     else recordWord(st,card,'guided');
@@ -94,7 +101,7 @@ export function applyTurn(st,task,result,{assisted=false,self=false}={}) {
   }
   // Word recall already schedules its original bilingual card. Only a
   // sentence can yield a second, focused prompt. Keep its original meaning.
-  if(!right && !wrongForm && text && type==='full')queueRepair(st,expected,comparison,row.fr);
+  if(!right && !wrongForm && text && type==='full')queueRepair(st,expected,comparison,row.fr,repairs);
   if(type==='full'){
     task.targetOutcome=scope==='other' ? success : scope==='unknown' ? 'self' : outcome;
     if (supportError) recordWord(st,support.card,supportError==='agreement'?'seen':'miss');

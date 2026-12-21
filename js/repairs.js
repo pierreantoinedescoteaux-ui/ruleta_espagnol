@@ -9,7 +9,7 @@ export function validRepairs(rows) {
     row.cue.split('___').length === 2 && /[\p{L}\p{N}]/u.test(row.cue));
 }
 
-export function queueRepair(st, expected, result, french) {
+export function queueRepair(st, expected, result, french, batch) {
   if (!result?.expectedWord || result.exact) return false;
   // For a spelling slip the highlighted range can be a single letter or
   // even an insertion point. Expand that range to the entire token.
@@ -26,6 +26,7 @@ export function queueRepair(st, expected, result, french) {
   const row=fr ? {target,cue,fr} : {target,cue};
   if (!validRepairs([row])) return false;
   const previous=st.repairs.find(r=>r.target===target && r.cue===cue);
+  batch?.add(previous || row);
   if(previous){
     if(previous.fr || !fr)return false;
     previous.fr=fr;

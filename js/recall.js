@@ -1,8 +1,8 @@
 import { roundLength } from './rounds.js';
 import { feedbackExample } from './group-practice.js';
 import { wordCue, showGap, progressiveHint } from './word-cue.js';
-import { repairModel } from './repairs.js';
-import { renderCorrection } from './correction.js';
+import { repairModel, queueRepair } from './repairs.js';
+import { contextNotice, renderCorrection, supportingError } from './correction.js';
 import { playAnswer } from './playback.js';
 import { checkRecall, checkWord, needsArticle, recordWord } from './review.js';
 import { keyFor, starButton } from './stars.js';
@@ -16,6 +16,24 @@ export function openRepairs(st,persist,rows=st.repairs) {
     es:row.target, cue:row.cue, example:repairModel(row), translation:row.fr,
   }));
   return openRecall(st,persist,cards,true);
+}
+
+// Limit the shortcut to repairs from this series, even when older rows are
+// in Mes erreurs. Re-check after closing a partial drill or an interruption.
+export function repairButton(parent,st,persist,batch){
+  if(!batch.size)return;
+  const pending=()=>st.repairs.filter(row=>batch.has(row));
+  const button=document.createElement('button');
+  button.className='quiz-back review-phrases';
+  button.type='button';
+  function refresh(){
+    const count=pending().length;
+    if(count)button.textContent='Phrases à revoir · '+count;
+    else button.remove();
+  }
+  button.onclick=()=>openRepairs(st,persist,pending())?.addEventListener('close',refresh,{once:true});
+  parent.append(button);
+  refresh();
 }
 
 export function openRecall(st, persist, cards, repair = false, onAttempt, limit = roundLength(st.settings)) {
@@ -33,6 +51,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
   bar.value = 0;
   let stop, correct = 0;
   const again = [];
+  const phrases=new Set();
   modal.querySelector('header button').onclick = () => modal.close();
   modal.onclose = () => {
     stop?.();
@@ -62,6 +81,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
     const card = queue[bar.value];
     if (!card) {
       heading(repair?'Bilan':'Sans indice',correct+' / '+queue.length);
+      repairButton(body,st,persist,phrases);
       if (again.length) {
         add(body,'p',repair ? 'Encore à revoir' : 'À reprendre dans 10 minutes');
         for (const item of again) {
@@ -74,7 +94,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
             recap.append(' · '+cue.prompt);
           }
         }
-      } else {
+      } else if(!phrases.size) {
         add(body,'p',repair ? '¡Bravo! · Série réussie' : 'Bravo ! Les mots réussis reviendront à intervalles espacés.');
         sfx.fanfare();
       }
@@ -127,9 +147,13 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       const exact = rating === 'exact';
       const sample=repair || cue.full ? card : feedbackExample(st,card);
       const unaided = exact && !helped;
+      const other=!exact && !repair && supportingError(text,card);
       if (unaided) correct++;
-      else again.push(card);
-      if (!repair) {
+      else if(!other)again.push(card);
+      if(other){
+        queueRepair(st,other.expected,other.comparison,card.translation,phrases);
+        persist();
+      } else if (!repair) {
         recordWord(st,card,unaided ? 'recalled' : 'help');
         onAttempt?.('recall', card, unaided ? 'right' : helped || !text ? 'help' : 'miss');
         persist();
@@ -141,7 +165,10 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       form.remove();
       const feedback = add(body,'section','','quiz-panel'+(unaided ? '' : ' revise'));
       feedback.setAttribute('role','status');
-      if (text && !exact) {
+      if(other){
+        add(feedback,'b',contextNotice);
+        renderCorrection(feedback,text,other.expected);
+      } else if (text && !exact) {
         const model=repair && /\s/.test(text.trim()) ? card.example : card.es;
         renderCorrection(feedback,text,model);
       } else {
@@ -149,15 +176,16 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
         if(!cue?.gap)add(feedback,'strong',card.es,'target').lang = 'es';
       }
       playAnswer(repair || cue.full ? card.example : card.es);
-      if(cue?.full)body.querySelector('.word-gap').textContent=cue.full;
+      if(other)body.querySelector('.word-gap').remove();
+      else if(cue?.full)body.querySelector('.word-gap').textContent=cue.full;
       else{
         if (sample.example) add(feedback,'p',sample.example).lang = 'es';
         if (!repair && sample.translation) add(feedback,'p',sample.translation);
       }
-      if (card.tip && !exact) add(feedback,'p',card.tip,'recall-tip');
+      if (card.tip && !exact && !other) add(feedback,'p',card.tip,'recall-tip');
       if (hasVoice()) add(feedback,'button','Écouter').onclick = () => speak(cue?.full || [card.es,sample.example].filter(Boolean),st.settings.rate);
-      if (!repair) {
-        if(!card.contextOnly) feedback.append(starButton(card));
+      if(!repair && !card.contextOnly) feedback.append(starButton(card));
+      if (!repair && !other) {
         const due = st.wordReview[keyFor(card)].due;
         const date = new Date(due).toDateString() === new Date().toDateString()
           ? new Date(due).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})

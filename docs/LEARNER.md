@@ -14,6 +14,8 @@ These are current instructions from the learner. A newer explicit correction win
 
 ## Practising
 
+- Separate the learning target from incidental vocabulary. Preserve the score on a correct gap when only a supporting word differs, and let the learner practise the missing word in context. Keep the French meaning and avoid repeating the whole rule for this case.
+
 - Working default for testing, pending learner feedback. Return to the last attempted objective with in-scope due words. Browsing and secondary review should not displace it. Keep direct routes open and the home screen compact.
 
 - Give me one clear next step after each round. Make all-word practice easy to find and adaptive. Keep direct access by verb, grammar family, vocabulary and situation even once the general course exists.

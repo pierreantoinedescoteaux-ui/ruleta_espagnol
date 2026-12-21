@@ -4,7 +4,8 @@ import { allows, feedbackExample } from './group-practice.js';
 import { needsArticle } from './review.js';
 import { targetLabel } from './target-kind.js';
 import { playAnswer } from './playback.js';
-import { renderCorrection } from './correction.js';
+import { repairButton } from './recall.js';
+import { contextNotice, renderCorrection } from './correction.js';
 import { quickWord, voiceChoices, voiceInput } from './voice-input.js';
 
 function add(parent,tag,text,cls=''){
@@ -20,7 +21,7 @@ function button(parent,text,action,cls='quiz-back'){
   b.onclick=action;
   return b;
 }
-const labels={right:'Sans aide',help:'Avec aide',recognized:'Reconnu parmi les choix',miss:'À revoir'};
+const labels={context:contextNotice,right:'Sans aide',help:'Avec aide',recognized:'Reconnu parmi les choix',miss:'À revoir'};
 
 export function mountPlacement({dialog,body},pack,st,save,progress,onPractice,shown){
   const plan=placementPlan(pack,st,progress);
@@ -110,10 +111,12 @@ export function mountPlacement({dialog,body},pack,st,save,progress,onPractice,sh
       const feedback=add(body,'section','','quiz-panel'+(result==='right'?'':' revise'));
       feedback.setAttribute('role','status');
       add(feedback,'b',labels[result]);
-      if(result==='miss' && text)renderCorrection(feedback,text,card.es);
+      if(result==='context')renderCorrection(feedback,text,cue.full);
+      else if(result==='miss' && text)renderCorrection(feedback,text,card.es);
       else if(!cue.gap)add(feedback,'strong',card.es,'target').lang='es';
       if(cue.full){
-        body.querySelector('.word-gap').textContent=cue.full;
+        if(result==='context')body.querySelector('.word-gap').remove();
+        else body.querySelector('.word-gap').textContent=cue.full;
       }else if(card.example && card.translation){
         add(feedback,'p',sample.example).lang='es';
         add(feedback,'p',sample.translation);
@@ -128,7 +131,7 @@ export function mountPlacement({dialog,body},pack,st,save,progress,onPractice,sh
     }
   }
   function recap(){
-    const {known,weak,untested,pending,results}=plan.summary();
+    const {known,weak,untested,context,pending,results}=plan.summary();
     heading(pack.title+' · Bilan',results.size?known.length+' / '+results.size+' sans aide':'Test en attente');
     bar.hidden=true;
     const note=results.size?'Tes réponses sont enregistrées. Les niveaux se valident en pratique.':'Aucune réponse enregistrée dans ce test.';
@@ -146,6 +149,7 @@ export function mountPlacement({dialog,body},pack,st,save,progress,onPractice,sh
     }
     list('Acquis',known,'known');
     list('Fragiles',weak,'weak');
+    if(context.length)repairButton(body,st,save,plan.repairs);
     list('Non testés',untested,'untested');
     if(pending.length<weak.length+untested.length)
       add(body,'small','Les mots déjà rappelés attendent leur prochaine révision.');

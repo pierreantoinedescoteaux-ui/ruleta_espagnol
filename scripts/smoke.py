@@ -1664,6 +1664,91 @@ def familias(page, url):
     assert 'hervir' in page.inner_text('.lex-results') and 'beber' not in page.inner_text('.lex-results')
 
 
+def foco(page,url):
+    page.goto(url)
+    page.wait_for_selector('#memory-open')
+    items=page.evaluate("""async ()=>{
+        const {load,save}=await import('./js/store.js');
+        const {lessons}=await import('./js/rule-data.js');
+        const {registerRule}=await import('./js/rule-engine.js');
+        const {varyRule}=await import('./js/example-rotation.js');
+        const st=load(),lesson=lessons.find(l=>l.id==='llevar');
+        for(const item of lesson.items)registerRule(st,{lesson,item},'exact',{day:'2026-01-01'});
+        st.repairs=[{cue:'___ voy a casa.',target:'Hoy',fr:'Aujourd’hui, je rentre chez moi.'}];
+        Object.assign(st.settings,{advanceSeconds:0,autoMic:false,autoplay:false,sound:false});
+        save(st);
+        return lesson.items.map(i=>varyRule(i,1));
+    }""")
+    page.reload()
+    page.wait_for_selector('#memory-open')
+    page.evaluate("location.hash='regles/llevar'")
+    page.click('.rule-start')
+    def state():
+        return page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+    for position in range(5):
+        question=page.inner_text('.rule-question')
+        item=next(i for i in items if i['prompt']==question)
+        if position==0:
+            before=state()
+            answer=' '.join(item['es'].split()[1:])
+        else:
+            answer=item['answer']
+        page.fill('.rule-form input',answer)
+        page.click('.rule-check')
+        if position==0:
+            assert 'Règle juste' in page.inner_text('.rule-result')
+            now=state()
+            assert now['ruleProgress']==before['ruleProgress'] and now['xp']==before['xp']
+            row=now['repairs'][0]
+            assert row['fr']==item['fr'] and row['cue'].replace('___',row['target'])==item['es']
+        page.click('.rule-room .quiz-next')
+    assert page.locator('.rule-retry').count()==0
+    assert page.inner_text('.review-phrases')=='Phrases à revoir · 1'
+    page.click('.review-phrases')
+    assert page.inner_text('.repair-meaning')==row['fr']
+    page.fill('.recall input',row['target'])
+    page.press('.recall input','Enter')
+    page.click('.recall header button')
+    page.wait_for_selector('.review-phrases',state='detached')
+    assert state()['repairs']==before['repairs']
+
+
+def supporting_words(page,url):
+    for mode in ['recall','placement','free']:
+        page.goto(url)
+        page.evaluate('localStorage.clear()')
+        page.wait_for_selector('#memory-open')
+        page.evaluate("""async mode=>{
+          const {load,save}=await import('./js/store.js');
+          const {recordWord}=await import('./js/review.js');
+          const {uniqueCards}=await import('./js/catalog.js');
+          const {openPlacement,openFree}=await import('./js/free.js');
+          const {openRecall}=await import('./js/recall.js');
+          const st=load(),card=uniqueCards.find(c=>c.es==='te');
+          Object.assign(st.settings,{autoMic:false,autoplay:false,advanceSeconds:0,sound:false});
+          recordWord(st,card,'recalled');
+          window.before=JSON.stringify(st.wordReview);
+          const pack=(await import('./js/memory.js')).memoryPack(st,[card]);
+          if(mode==='placement')openPlacement(pack,st,()=>save(st),{},()=>{});
+          if(mode==='recall')openRecall(st,()=>save(st),[card]);
+          if(mode==='free')openFree('review',st,()=>save(st),'recall',pack);
+        }""",mode)
+        page.locator('dialog[open] input:visible').first.fill('Te encuentro en la salida')
+        page.locator('dialog[open] input:visible').first.press('Enter')
+        page.wait_for_selector('dialog[open] .correction')
+        assert 'Mot juste' in page.inner_text('dialog[open]')
+        assert page.evaluate("""()=>{
+          const st=JSON.parse(localStorage['ruleta.v1']);
+          return JSON.stringify(st.wordReview)===window.before && st.repairs.length===1 && st.repairs[0].target==='entrada' && !!st.repairs[0].fr
+        }""")
+        if mode!='free':
+            page.click('dialog[open] .quiz-next')
+            assert 'Phrases à revoir' in page.inner_text('dialog[open]')
+            page.click('.review-phrases')
+            assert 'entrada' not in page.inner_text('dialog.recall[open] h2')
+            assert page.inner_text('.repair-meaning')
+
+
 def seguir(page,url):
     page.set_viewport_size({'width':360,'height':780})
     page.goto(url+'#accueil')
@@ -1989,7 +2074,7 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [claves, puentes, cadencia, rumbo, seguir, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [claves, puentes, cadencia, rumbo, seguir, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

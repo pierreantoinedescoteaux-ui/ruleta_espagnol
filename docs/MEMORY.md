@@ -1,6 +1,10 @@
-# Mémoire et Mes mots · 1.33
+# Mémoire et Mes mots · 1.35
 
 ## Mes erreurs
+
+In Foco, submit a complete sentence for a contextual word or a rule gap. With one identifiable missing or replaced word outside the gap, leave the target’s score unchanged and offer the supporting word in its bilingual sentence. A partial sentence earns no XP. A wrong answer in the gap keeps the usual target grading. Multiple edits, extra words and unrecognized speech are outside this narrow inference. The feedback describes the difference from the exercise model, without judging the validity of a new sentence in conversation.
+
+**Phrases à revoir** at the checkpoint uses the existing review queue, restricted to the series. It opens up to five at a time and refreshes after close. Older unrelated items stay in Mes erreurs. The same button appears for rules, placement, memory recall and eligible free practice.
 
 In Palabras a miss on *la máquina* could schedule both the word and an unexplained *la ___*. Word recall now schedules only the bilingual card. Full-sentence practice can save one missing word with its Spanish frame and the original French cue. The learner may speak or type either the missing word or the complete model. Hints keep the item in review. No transcript is saved.
 

@@ -1,6 +1,6 @@
 # Ruleta roadmap
 
-**Current test build • Seguir 1.34.0 • `feature/seguir`**
+**Current test build • Foco 1.35.0 • `feature/foco`**
 [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
@@ -13,7 +13,8 @@
 | Ready to test | [Reprendre](NEXT-STEP.md) launches the last attempted goal, with due words in matching topic formats. | Start with introductions, try a running exercise, browse another group and return. Browsing alone keeps the original destination. |
 | Ready to test | **Tester mes acquis** and [word practice](MEMORY.md) show whole sentences for 22 context-dependent targets. | Try *te* or *Te encuentro en la entrada.* Ask for more letters on a longer word. |
 | Ready to test | **Mémoire** and **Sprint** offer +5 and +10. Category headings stay short. | Check the progress arcs, recognition → recall and the size of a filtered pool. |
-| Next | Distinguish unfamiliar vocabulary from a rule error, including mistakes outside a gap. | [Follow-through checks](BACKLOG.md#current-priorities) cover scoring, lookup, hints, pace and wording. |
+| Ready to test | **Phrases à revoir** at the score opens just this series’ sentence repairs. | When the gap is right and one supporting word is off, keep the target’s prior progress. Try *Te encuentro en la salida* for *Te encuentro en la entrada*. |
+| Next | Offer a short [route between goals](NEXT-STEP.md) in Cali. | Begin with introductions, plan a run, agree on a time and meet at a café. Test recall across different situations and keep the direct routes. |
 | Then | Check thin categories and expand reviewed rule families. | Audit contextual coverage before adding ambiguous examples. Reuse the same prompt logic in new modes. |
 | Ready to test | [Règles](RULE-LESSONS.md) → Astuces or Choisir en contexte. Five lessons in the book. | Tap words, finish the same exercise, then try the suggested vocabulary. |
 | Ready to test | [Mémoire](MEMORY.md) → Mots + rappel or ＋ in practice. | Weak words start with choices. The gauge controls new words when available. |

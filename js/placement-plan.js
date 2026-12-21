@@ -1,3 +1,5 @@
+import { supportingError } from './correction.js';
+import { queueRepair } from './repairs.js';
 import { roundLength } from './rounds.js';
 // A check samples senses across the selected list. Its queue and recap are
 // local to this visit. Only submitted answers enter shared review history.
@@ -38,11 +40,11 @@ export function placementPlan(pack,st,progress,random=Math.random) {
   const cards=[...new Map(source.filter(c=>c.es?.trim() && c.fr?.trim()).map(c=>[keyFor(c),c])).values()];
   const sampleSize=roundLength(st.settings);
   const peers=choicePool(cards);
-  const results=new Map();
+  const results=new Map(),repairs=new Set();
   let queue,groups,index;
 
   function restart(remaining=false){
-    if(!remaining)results.clear();
+    if(!remaining){results.clear();repairs.clear()}
     ({queue,groups}=sample(cards.filter(c=>!results.has(c)),st,random,sampleSize));
     index=0;
   }
@@ -61,6 +63,14 @@ export function placementPlan(pack,st,progress,random=Math.random) {
     const right=checkRecall(text,card)==='exact';
     // An unconfirmed transcript or another valid translation is ungraded.
     if(!right && (spoken || (text && cards.some(c=>clean(c.fr)===clean(card.fr) && checkWord(text,c)==='exact'))))return;
+    const other=!right && !choice && supportingError(text,card);
+    if(other){
+      // The phrase needs work, with no new evidence for the target itself.
+      queueRepair(st,other.expected,other.comparison,card.translation,repairs);
+      results.set(card,'context');
+      index++;
+      return 'context';
+    }
     const result=!right?'miss':choice?'recognized':assisted?'help':'right';
     results.set(card,result);
     index++;
@@ -82,19 +92,20 @@ export function placementPlan(pack,st,progress,random=Math.random) {
   }
 
   function summary(){
-    const known=[],weak=[],untested=[];
+    const known=[],weak=[],untested=[],context=[];
     for(const card of cards){
       const result=results.get(card);
       if(!result)untested.push(card);
       else if(result==='right')known.push(card);
+      else if(result==='context')context.push(card);
       else weak.push(card);
     }
     // Retaking a sample after interruption need not put previously
     // demonstrated words back into the immediate practice selection.
     const pending=weak.concat(untested.filter(c=>memoryBand(st,c)<2));
-    return {known,weak,untested,pending,results};
+    return {known,weak,untested,context,pending,results};
   }
-  return {cards,summary,restart,answer,choices,
+  return {cards,repairs,summary,restart,answer,choices,
     get current(){return queue[index]},get completed(){return index},get size(){return queue.length},
     skip(){if(queue[index])index++}};
 }

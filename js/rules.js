@@ -1,3 +1,6 @@
+import { gapError, renderCorrection } from './correction.js';
+import { queueRepair } from './repairs.js';
+import { repairButton } from './recall.js';
 import { varyRule } from './example-rotation.js';
 import { vocabularyFor, ruleWord } from './rule-words.js';
 import { recordWord } from './review.js';
@@ -62,7 +65,7 @@ export function openRules(st,save,id,resume){
   close.setAttribute('aria-label','Fermer');
   const body=add(modal,'div','','quiz-body');
   body.tabIndex=-1;
-  let stop,round,position,points,misses,single,markHelp,correct,group;
+  let stop,round,position,points,misses,repairs,single,markHelp,correct,group;
   const book=button(header,'','rule-book',()=>library());
   book.setAttribute('aria-label','Livre des règles');
   icon(book,'book-open');
@@ -192,6 +195,7 @@ export function openRules(st,save,id,resume){
     if(!round.length)return hub();
     position=points=correct=0;
     misses=[];
+    repairs=new Set();
     prompt();
   }
   function prompt(){
@@ -242,26 +246,39 @@ export function openRules(st,save,id,resume){
       const success=grade==='exact';
       aided ||= help.open;
       st.settings.lastGoal={kind:'rules',lesson:single?.id,group:group?.id,mixed:!single && !group};
-      const xp=registerRule(st,task,grade,{aided,spoken,day:today()});
+      // Only an identifiable error outside the requested form can bypass
+      // scoring. The repair keeps this turn’s exact duration and meaning.
+      const other=!success && !guided && !spoken && item.prompt.includes('___') &&
+        gapError(input,{gap:item.prompt,full:item.es});
+      if(other){
+        queueRepair(st,item.es,other.comparison,item.fr,repairs);
+      }
+      const xp=other?0:registerRule(st,task,grade,{aided,spoken,day:today()});
       st.xp+=xp;
       points+=xp;
       if(success)correct++;
-      if(!success || (aided && !guided))misses.push(task);
+      if(!other && (!success || (aided && !guided)))misses.push(task);
       save();
       work.remove();
       const status=add(body,'div','','rule-result'+(success?'':' retry'));
       status.setAttribute('role','status');
-      add(status,'strong',success?(aided?'Bien vu':'¡Muy bien!')+' · +'+xp+' XP':grade==='accent'?'Presque · accent':'À retenir');
-      if(input && !success)add(status,'small','Ta réponse · '+input);
-      const solution=add(status,'b','','rule-solution');
-      solution.lang='es';
-      const end=lesson.ending;
-      if(item.kind==='regular' && end && item.answer.endsWith(end)){
-        solution.append(item.answer.slice(0,-end.length));
-        add(solution,'mark',end);
-      }else solution.textContent=item.answer;
-      explain(add(status,'p'),item.why,lesson);
-      model(body,item);
+      if(other){
+        add(status,'strong','Règle juste · phrase à revoir');
+        renderCorrection(status,input,item.es);
+        add(status,'p',item.fr);
+      }else{
+        add(status,'strong',success?(aided?'Bien vu':'¡Muy bien!')+' · +'+xp+' XP':grade==='accent'?'Presque · accent':'À retenir');
+        if(input && !success)add(status,'small','Ta réponse · '+input);
+        const solution=add(status,'b','','rule-solution');
+        solution.lang='es';
+        const end=lesson.ending;
+        if(item.kind==='regular' && end && item.answer.endsWith(end)){
+          solution.append(item.answer.slice(0,-end.length));
+          add(solution,'mark',end);
+        }else solution.textContent=item.answer;
+        explain(add(status,'p'),item.why,lesson);
+        model(body,item);
+      }
       const next=button(body,position+1===round.length?'Voir le bilan':'Continuer','quiz-next',()=>{position++;prompt()});
       next.focus({preventScroll:true});
       if(success){
@@ -322,7 +339,8 @@ export function openRules(st,save,id,resume){
       if(stats.level===2)add(body,'p',stats.boundary?'Reviens un autre jour pour ancrer la règle.':'Applique aussi la règle à un cas particulier.','rule-caption');
     }
     if(retry.length)button(body,'Reprendre sans aide · '+retry.length,'quiz-next rule-retry',()=>start(single,retry,group));
-    else sfx.fanfare();
+    else if(!repairs.size)sfx.fanfare();
+    repairButton(body,st,save,repairs);
     const practiced=[...new Set(round.map(t=>t.lesson))];
     const ready=practiced.filter(l=>l.ending && ruleStats(st,l).level>=2);
     const redirected=ready.length && vocabButton(ready);
