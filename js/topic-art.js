@@ -1,5 +1,5 @@
 // Stable catalog order shared with search, saved links and progress.
-const models = 'questions wish bridge friends colombia link clock verbs writing people speed pronouns objects agreement restaurant bus salsa cafe gym body landscape animals run feel coffee colors time'.split(' ');
+const models = 'questions wish bridge friends colombia link clock verbs writing people speed pronouns objects agreement restaurant bus salsa cafe gym body landscape animals run feel coffee colors time quantities daily'.split(' ');
 const collections = {'collection-emotions':'tastes','collection-plein-air':'outdoors','collection-mouvement':'motion','collection-course':'group-run'};
 export function topicArt(id) {
   const model = models[String(id).replace(/^theme-/,'')] || collections[id] ||

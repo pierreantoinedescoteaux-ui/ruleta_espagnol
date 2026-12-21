@@ -132,7 +132,8 @@ test('global suggestions are short, category-first and free of individual vocabu
   assert.equal(suggestions('el jaguar')[0].group,21);
   assert.equal(suggestions('tinto')[0].kind,'topic');
   assert.equal(suggestions('tom').some(h=>h.kind==='verb'),false);
-  assert.deepEqual(suggestions('pays'),[]);
+  const country=suggestions('pays')[0];
+  assert.equal(topics[country.group].items[country.item].es,'el país');
 });
 
 test('exact verbs, activities and word class filters survive the compact list', () => {

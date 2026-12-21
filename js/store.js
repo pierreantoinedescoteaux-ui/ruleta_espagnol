@@ -5,7 +5,8 @@ import { validNotebook } from './notebook.js';
 // Progress, spaced repetition and session picking. Saved in localStorage on the device.
 // No account, no server: export/import a backup file from Réglages.
 import { validReviews, validEvidence } from './review.js';
-import { VERBS, SUBJECTS } from './verbs.js';
+import { roster } from './verb-roster.js';
+import { VERBS, SUBJECTS, TENSES } from './verbs.js';
 
 const KEY = 'ruleta.v1';
 const DAY = 86400000;
@@ -38,7 +39,7 @@ export function advanceCourse(st, i, j, score) {
 function settingsWithCurrentPool(settings) {
   const pool = settings?.pool;
   return {...DEFAULT_SETTINGS, ...settings,
-    pool: pool===20 || pool===40 ? pool : VERBS.length,
+    pool: pool===20 || pool===40 || pool==='mine' ? pool : VERBS.length,
     tenses:{...DEFAULT_SETTINGS.tenses,...settings?.tenses}};
 }
 
@@ -94,16 +95,23 @@ export function grade(st, key, g) {
 }
 
 // Weak list for "Mes erreurs": missed at least once and not yet solid again.
+function activeKey(all,key) {
+  const parts=key.split('|');
+  return parts.length===3 && all.has(parts[0]) && Object.hasOwn(TENSES,parts[1]) && /^[0-4]$/.test(parts[2]);
+}
+
 export function weakItems(st) {
+  const {all}=roster(st);
   return Object.entries(st.items)
-    .filter(([, it]) => it.l > 0 && (it.g <= 1 || it.i < 4))
+    .filter(([key, it]) => activeKey(all,key) && it.l > 0 && (it.g <= 1 || it.i < 4))
     .sort((a, b) => (b[1].l - a[1].l) || (a[1].g - b[1].g))
     .map(([k, it]) => { const [inf, tense, f] = k.split('|'); return { key: k, inf, tense, f: +f, ...it }; });
 }
 
 export function dueCount(st) {
   const now = Date.now();
-  return Object.values(st.items).filter((it) => it.d <= now).length;
+  const {all}=roster(st);
+  return Object.entries(st.items).filter(([key,it]) => activeKey(all,key) && it.d <= now).length;
 }
 
 function wpick(list) {
@@ -119,7 +127,11 @@ export function makeSession(st, { review = false } = {}) {
   const S = st.settings;
   const tenses = Object.keys(S.tenses).filter((t) => S.tenses[t]);
   if (!tenses.length) tenses.push('pres');
-  const verbs = VERBS.slice(0, S.pool);
+  const {active:verbs,all,mine}=roster(st);
+  // Reserve one early spin for an untried notebook verb, including
+  // after a pool upgrade. Do not displace any scheduled retry or review.
+  const seen=new Set(Object.keys(st.items).map(k=>k.split('|')[0]));
+  const fresh=verbs.filter(v=>mine.has(v.inf) && !seen.has(v.inf)).at(-1);
   const okVerb = (inf) => verbs.some((v) => v.inf === inf);
   // Snapshot the errors so grading a form never turns review into free play.
   const reviewKeys = review ? weakItems(st).map((w) => w.key) : [];
@@ -130,7 +142,7 @@ export function makeSession(st, { review = false } = {}) {
 
   function fromKey(k) {
     const [inf, tense, f] = k.split('|');
-    const v = VERBS.find((x) => x.inf === inf);
+    const v = all.get(inf);
     return { v, tense, subject: subjectFor(+f), key: k };
   }
 
@@ -148,8 +160,13 @@ export function makeSession(st, { review = false } = {}) {
       n++;
       const r = relearn.findIndex((x) => x.at <= n && !x.key.startsWith(last + '|'));
       if (r >= 0) { const k = relearn.splice(r, 1)[0].key; last = k.split('|')[0]; return fromKey(k); }
+      if(n===1 && fresh){
+        const tense=tenses[Math.floor(Math.random()*tenses.length)], subject=wpick(SUBJECTS);
+        last=fresh.inf;
+        return {v:fresh, tense, subject, key:itemKey(last,tense,subject.f)};
+      }
       const now = Date.now();
-      const pool = Object.entries(st.items).filter(([k, it]) => it.d <= now && tenses.includes(k.split('|')[1]) && okVerb(k.split('|')[0])).sort((a, b) => a[1].d - b[1].d).map(([k]) => k);
+      const pool = Object.entries(st.items).filter(([k, it]) => it.d <= now && activeKey(all,k) && tenses.includes(k.split('|')[1]) && okVerb(k.split('|')[0])).sort((a, b) => a[1].d - b[1].d).map(([k]) => k);
       const cand = pool.filter((k) => !k.startsWith(last + '|'));
       if (cand.length && Math.random() < 0.6) {
         const k = cand[Math.floor(Math.random() * Math.min(5, cand.length))];

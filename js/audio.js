@@ -97,6 +97,19 @@ export const sfx = {
   miss: () => cue([0, 'muted', 0.16]),
   combo: level => cue([0, 'conga', 0.22], [0.26, 'clave', 0.1],
     ...[64, 67, 72, 76].slice(0, 2 + level).map((note, i) => [i * 0.09, note, 0.093])),
+  dance: stage => {
+    // One short answer to the dancer's step. Never queue a late effect
+    // behind a spoken answer or let it spill into the next microphone turn.
+    if (!on || muted()) return;
+    clearEffects();
+    const turn = stage === 'turn';
+    const phrase = stage === 'solo' ? [64, 67, 72] : turn ? [76, 79, 77, 74, 72] : [72, 76, 74, 79];
+    const offsets = [0, .133, .4, .533, .667];
+    cue([0, 'conga', .17], [.4, 'clave', .08],
+      ...phrase.map((note,i) => [offsets[i], note, .072, i === phrase.length-1 ? .35 : .22]),
+      ...(stage==='solo' ? [] : [[.267, 'bongo', .11], [.533, 'maracas', .08]]),
+      ...(turn ? [[.667,48,.095,.36],[.667,64,.045,.33]] : []));
+  },
   fanfare: () => finale(false),
   gate: () => finale(true),
 };
@@ -118,8 +131,14 @@ const melody = [
   [76, 79, 81], [77, 76, 72], [74, 77, 79], [76, 74, 72],
   [72, 76, 79], [81, 79, 77], [74, 71, 67], [72, 76, 79],
 ];
+// The second eight bars answer the first over the same son clave and harmony.
+const response = [
+  [72, 76, 79], [77, 81, 76], [74, 71, 74], [76, 72, 67],
+  [69, 72, 76], [77, 76, 72], [71, 74, 77], [76, 74, 72],
+];
 function arrange({ output, mode, points, index }, time) {
-  const bar = Math.floor(index / 8), step = index % 8;
+  const bar = Math.floor(index / 8) % 8, step = index % 8;
+  const answer = index >= 64 && mode !== 'session';
   const [root, ...chord] = chords[bar % 4];
   const hit = (note, gain, length, speed) => play(output, time, note, gain, length, speed);
   const world = mode === 'world', sprint = mode === 'sprint';
@@ -136,15 +155,19 @@ function arrange({ output, mode, points, index }, time) {
     if (step === 6) hit(chords[(bar + 1) % 4][0], 0.14, 1.25);
   }
   if (layers >= 3) hit('maracas', step % 2 ? 0.085 : 0.038, 0, step % 2 ? 1.04 : 0.97);
-  if (layers >= 4 && (step === 1 || step === 4)) hit('bongo', 0.15);
+  if (layers >= 4) {
+    if ((answer ? [1, 5] : [1, 4]).includes(step)) hit('bongo', 0.15);
+    if (answer && bar % 2 && step === 7) hit('bongo', .10, 0, 1.19);
+  }
   if (!sprint || layers >= 4) {
-    if (step === 0 || (layers >= 3 && [3, 5].includes(step))) {
+    const accents = answer ? [1, 4, 7] : [0, 3, 5];
+    if (step === accents[0] || (layers >= 3 && accents.includes(step))) {
       chord.forEach((pitch, i) => play(output, time + i * 0.018, pitch, 0.035, step ? 0.45 : 1.1));
     }
   }
   if (world) {
-    const phrase = (bar % 2 ? [0, 2, 4] : [1, 4, 7]).indexOf(step);
-    if (phrase >= 0) hit(melody[bar][phrase], 0.07, 0.92);
+    const phrase = ((bar % 2 === 1) !== answer ? [0, 2, 4] : [1, 4, 7]).indexOf(step);
+    if (phrase >= 0) hit((answer ? response : melody)[bar][phrase], 0.07, 0.92);
   }
 }
 
@@ -177,7 +200,7 @@ function schedule() {
   if (track.next < now) track.next = now;
   while (track.next < now + 0.12) {
     if (!silent) arrange(track, track.next);
-    track.index = (track.index + 1) % 64;
+    track.index = (track.index + 1) % 128;
     const bpm = track.mode === 'world' ? 104 : track.mode === 'session' ? 90
       : 96 + 4 * track.points;
     track.next += 30 / bpm;

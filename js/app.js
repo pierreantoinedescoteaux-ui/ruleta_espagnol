@@ -28,6 +28,7 @@ import { matchesSpeech } from './spoken.js';
 import { chapters } from './chapters.js';
 import { tripSession } from './trip.js';
 import { isUnlocked, openJourney } from './itinerary.js';
+import { roster, formCue } from './verb-roster.js';
 import { VERBS, TENSES } from './verbs.js';
 import { conjugate, explain, hint } from './conjugate.js';
 import { example } from './sentences.js';
@@ -362,7 +363,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     pauseSpinMic = false;
     cur = game.session.next();
     cur.forms = conjugate(cur.v, cur.tense);
-    const table = verbButton(cur.v.inf,{
+    const table = verbButton(cur.v.inf,{card:cur.v,
       tense:cur.tense,person:cur.subject,
       onOpen(){cur.hinted=true;mic.reset();window.speechSynthesis?.cancel()},
       onClose(){if(game?.mode==='voice' && !$('ask').hidden && !busy)mic.ready(true)}
@@ -370,7 +371,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     table.disabled=true;
     $('ask-verb').replaceChildren(table);
     cur.form = cur.forms[cur.subject.f];
-    const cue = cur.cue ?? example(cur.v, cur.tense, cur.subject, cur.form);
+    const cue = cur.cue ?? (cur.v.imported ? formCue : example)(cur.v, cur.tense, cur.subject, cur.form);
     cur.cue = cue;
     $('gloss').hidden = !game.course;
     $('gloss').textContent = cue.vocabulary;
@@ -493,7 +494,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       : e.why;
     const help = guidance(st,cur.v.inf,cur.tense,cur.subject.f);
     document.querySelector('#reveal .rule').hidden = help==='known' || (help!=='exception' && !!result?.ok && !cur.hinted);
-    $('answer-verb').replaceChildren(verbButton(cur.v.inf,{tense:cur.tense,person:cur.subject,label:cur.v.inf+' · '+cur.v.fr}));
+    $('answer-verb').replaceChildren(verbButton(cur.v.inf,{card:cur.v,tense:cur.tense,person:cur.subject,label:cur.v.inf+' · '+cur.v.fr}));
 
     document.querySelectorAll('.grades button').forEach((b) => b.classList.remove('sug'));
     const v = $('verdict');
@@ -685,8 +686,9 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const ul = $('weak');
     ul.innerHTML = '';
     if (!total) { const li = document.createElement('li'); li.textContent = 'Aucune erreur à revoir.'; ul.append(li); return; }
+    const {all}=roster(st);
     w.slice(0, 60).forEach((it) => {
-      const v = VERBS.find((x) => x.inf === it.inf);
+      const v = all.get(it.inf);
       if (!v) return;
       const form = conjugate(v, it.tense)[it.f];
       const li = document.createElement('li');
@@ -702,7 +704,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
 
   // ---------- settings ----------
   $('pool-all').value=String(VERBS.length);
-  $('pool-all').textContent='Tous ('+VERBS.length+')';
+
   const prefs = document.querySelectorAll('#v-settings [data-k]');
   const tenseButtons = document.querySelectorAll('#v-settings [data-tense]');
   for (const field of prefs) {
@@ -725,6 +727,11 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     };
   }
   function renderSettings() {
+    const {mine,all}=roster(st);
+    $('pool-all').textContent='Tous ('+all.size+')';
+    $('pool-mine').hidden=!mine.size;
+    $('pool-mine').textContent='Mon carnet ('+mine.size+')';
+    if (!mine.size && st.settings.pool==='mine') st.settings.pool=VERBS.length;
     for (const field of prefs) {
       const value = st.settings[field.dataset.k];
       if (field.type === 'checkbox') field.checked = !!value;

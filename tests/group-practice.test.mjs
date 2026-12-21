@@ -43,7 +43,8 @@ test('each category can use a scoped flow and keeps the source sense throughout 
 test('each reviewed example targets a word, without synthesizing a replacement translation',()=>{
   for(const card of uniqueCards){
     const rows=exampleLines([card]);
-    assert.equal(rows.length,1,card.es);
+    assert.equal(rows.length,1+(card.moreExamples?.length || 0),card.es);
+    assert.deepEqual(rows.slice(1).map(r=>[r.es,r.fr]),card.moreExamples || []);
     assert.equal(rows[0].es,card.example);
     assert.equal(rows[0].fr,card.translation);
     assert.equal(rows[0].options.length,1);

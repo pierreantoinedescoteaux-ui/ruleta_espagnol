@@ -1,3 +1,4 @@
+import { spokenNumber } from './quantities.js';
 import { canAutoListen, captureAnswer, micButton, playingSpeech } from './mic.js';
 import { load } from './store.js';
 import { setMicActive } from './audio.js';
@@ -55,12 +56,12 @@ export function voiceChoices(container, buttons, lang = 'es', auto = true, expec
     if(immediate && target.dataset && (!sprint || quickWord(target.textContent)?.(candidates)))
       target.dataset.spoken='true';
     target.click();
-  }, lang, auto, {quick});
+  }, lang, auto, {quick,targets:options.map(b=>b.dataset?.answer ?? b.textContent)});
 }
 
 // Only one optional, single-utterance session can own a question. A returned
 // cleanup function belongs to this turn and cannot cancel its successor.
-export function voiceInput(container, onTranscript, lang = 'es', auto = true, {quick,settleMs} = {}) {
+export function voiceInput(container, onTranscript, lang = 'es', auto = true, {quick,settleMs,targets} = {}) {
   stopVoice();
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!locales[lang]) return noop;
@@ -116,9 +117,12 @@ export function voiceInput(container, onTranscript, lang = 'es', auto = true, {q
   function start() {
     if (!usable() || active) return;
     if (playingSpeech()) return pause('Attends la fin de la phrase.');
+    const normalize=answers=>lang==='es' && targets?.length
+      ? answers.map(text=>spokenNumber(text,targets)) : answers;
     active = captureAnswer({
-      Recognition, lang:locales[lang], usable, quick, settleMs, canRetry:() => !denied,
-      submit(candidates,immediate) {
+      Recognition, lang:locales[lang], usable, quick:quick && (answers=>quick(normalize(answers))), settleMs, canRetry:() => !denied,
+      submit(raw,immediate) {
+        const candidates=normalize(raw);
         const text = candidates[0];
         pause();
         if (onTranscript(text, candidates,immediate) === false) {

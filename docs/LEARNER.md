@@ -2,6 +2,13 @@
 
 These are current instructions from the learner. A newer explicit correction wins. Keep unresolved ideas and tester impressions separate. Update the relevant line when a preference changes and retain the reason when it affects implementation. Use [early interviews](CONTEXT.md) for background.
 
+## From a conversation to practice
+
+- Save a word heard in Colombia and use it in the same practice rotation as other words. Both the plus button and dictionary imports should work. A type and a matching tag may place it in multiple collections. Keep personal notes and corrections private. A new card never invalidates an earned level.
+- Reuse the same implementation wherever the behavior is shared. A better conversation step should improve every compatible topic. Report the precise change, who gets it and what still needs a reviewed example, role or recording.
+- Producing a topic means sourcing or making each component and connecting it to the app. Follow the [production checklist](TOPIC-WORKFLOW.md) for words, practice, art, movement, sound, search and testing. Keep the learner's own saves instant.
+- Keep optional CEFR evidence separate from learner proficiency. Unknown levels may stay blank.
+
 ## Practising
 
 - Treat a category, a conversation subject and a situation as overlapping ways into shared content. Keep stable IDs in the review queue. Allow a narrow category such as birds or the broader set of animals to launch the same practice engine. Never expand the graded targets silently.

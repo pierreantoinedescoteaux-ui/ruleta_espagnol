@@ -8,7 +8,9 @@ Run `python3 scripts/checkpoint.py` first. It compares the catalog and related m
 
 Keep [the learner’s content queue](docs/CONTENT-QUEUE.md) grouped by category, subject and situation. Approval for a proposed topic and editorial acceptance of its vocabulary are separate decisions. Favor reusable conversational goals and data. Add a specialized exchange only when shared patterns cannot express it. Use separate ownership for genuinely independent work such as licensed audio research.
 
-For a new or expanded category, subject or situation, start with the [topic workflow](docs/TOPIC-WORKFLOW.md) and run `node scripts/topic-brief.mjs` with a title, kind and practical goal. Review vocabulary and dialogue alongside possible reuse of art, characters and sound. Record the trial and improve the shared process. A custom action is optional.
+For every new or expanded category, subject or situation, follow the [production workflow](docs/TOPIC-WORKFLOW.md). Run `node scripts/topic-brief.mjs` with a title, kind and practical goal before and after the work. Source, build and connect the deliverables for each row. Record what shipped, what was reused, what is missing and why. A visual or audio decision alone does not finish the task.
+
+Maintain one implementation per shared behavior. Improve the common engine, component or resolver and pass data or configuration from each screen. Exercise changes on more than one consumer, including a narrow category and a broader topic where applicable. Verify private additions, existing progress and backward compatibility. Document any remaining independent paths.
 
 ## Before a complex feature or sprint
 

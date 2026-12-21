@@ -250,3 +250,17 @@ test('free replies allow another clause during the shorter pause', t=>{
   t.mock.timers.tick(1);
   assert.deepEqual(answers,[['Sí por favor',false]]);
 });
+
+test('only the Spanish microphone maps number transcripts to displayed choices', t => {
+  const {host,sessions}=fixture(t,false);
+  const selected=[];
+  const options=['dos','cinco mil'].map(textContent=>({
+    textContent,isConnected:true,click(){selected.push(textContent);}
+  }));
+  for(const lang of ['fr','es']){
+    voiceChoices(host,options,lang);
+    host.child.children[0].onclick();
+    sessions.at(-1).say('2');
+  }
+  assert.deepEqual(selected,['dos']);
+});

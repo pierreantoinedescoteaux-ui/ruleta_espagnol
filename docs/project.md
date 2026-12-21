@@ -1,6 +1,12 @@
 # Ruleta handoff
 
-**Familias 1.23.0 • feature/familias.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Rotación 1.24.0 • feature/rotacion.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+
+## Rotación 1.24.0
+
+[Production inventory](TOPIC-WORKFLOW.md) tested on [quantities](QUANTITIES.md) and [daily life](DAILY.md). The catalog grew from 418 to 520 senses, including [20 everyday verbs](DAILY-VERBS.md). [Coverage](COVERAGE.md) distinguishes taught targets, dictionary leads, offline forms and optional reading evidence. No CEFR labels shipped.
+
+Personal cards join Libre rotations. Paired examples can feed sentence exercises. [Supported verbs](VERB-DATA.md) enter roulette and review. A shared counteroffer can change a plan and its recap. [Musical milestones](SOUND.md) reuse the dance sheet. Expressive recordings remain open.
 
 ## Topic production tools • feature/topic-workflow
 

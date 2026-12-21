@@ -1,7 +1,7 @@
 // One short application for each vocabulary set. Every answer is a word or phrase
 // from the same set. Keep the full French intention visible throughout.
 import { places } from './catalog.js';
-import { VERBS } from './verbs.js';
+import { resolveVerb } from './verb-roster.js';
 import { family, conjugate, regular } from './conjugate.js';
 
 export const venueArt = slug => `assets/cities/${slug}.webp`;
@@ -35,7 +35,7 @@ export function readPlace(settings, slug) {
 // A learner can encounter a family via the course OR demonstrate it in drills.
 // Check the particular form before fading help (e.g. llegar → llegué).
 export function guidance(st, inf, tense, person) {
-  const verb = VERBS.find(v=>v.inf===inf) || {inf};
+  const verb = resolveVerb(inf) || {inf};
   if (regular(verb,tense)[person] !== conjugate(verb,tense)[person]) return 'exception';
   const ending = family(verb);
   const round = ['ar','er','ir'].indexOf(ending);
@@ -45,7 +45,7 @@ export function guidance(st, inf, tense, person) {
   for(const [key, row] of Object.entries(st.items)){
     const [base,time,f] = key.split('|');
     if (time!==tense || row?.g!==3 || !/^[0-4]$/.test(f)) continue;
-    const v = VERBS.find(entry=>entry.inf===base);
+    const v = resolveVerb(base);
     if (!v || family(v)!==ending || regular(v,tense)[+f]!==conjugate(v,tense)[+f]) continue;
     forms.add(f);
     verbs.add(base);

@@ -1,7 +1,7 @@
 // The catalog owns cards. Search lists are views over the same bilingual
 // senses, with their own syllabus and no separate generator or saved copies.
 import { topics } from './catalog.js';
-import { VERBS } from './verbs.js';
+import { resolveVerb } from './verb-roster.js';
 import { conjugate } from './conjugate.js';
 import { facets,metadata } from './taxonomy.js';
 import { keyFor } from './stars.js';
@@ -30,7 +30,6 @@ export function relatedLists(group){
 }
 
 const normalized=text=>text.toLowerCase().normalize('NFC');
-const verbs=new Map(VERBS.map(v=>[v.inf,v]));
 const keys=text=>[...text.matchAll(/[\p{L}\p{M}\p{N}]+/gu)];
 const withoutArticle=text=>text.replace(/^(el|la|las|los|un|una) /u,'');
 const plural=text=>text.endsWith('ón')?text.slice(0,-2)+'ones':text==='cóndor'?'cóndores':
@@ -39,8 +38,8 @@ function slot(card){
   const {es,example}=card;
   if(!example || !card.translation)return;
   const tokens=keys(example);
-  const verb=verbs.get(es);
   const pos=metadata(card).pos;
+  const verb=pos==='Verbe' && resolveVerb(es,card);
   const forms=[es,withoutArticle(es)];
   if(verb)forms.push(conjugate(verb,'pres')[0]);
   if(['Nom','Adjectif'].includes(pos))forms.push(plural(withoutArticle(es)));
@@ -65,10 +64,16 @@ function slot(card){
 // come from other examples in the same group, with like word classes first.
 export function exampleLines(items,rows=[]){
   const covered=new Set(rows.map(row=>row.sense || row.headword));
-  const observed=items.map(card=>({card,...slot(card)})).filter(row=>row.answer);
+  // Keep one full example in the book. Additional reviewed pairs are
+  // practice-only and follow the same bilingual sense into narrower views.
+  const observed=items.flatMap(source=>{
+    const alternatives=(source.moreExamples || []).map(([example,translation])=>
+      ({...source,example,translation}));
+    return [source,...alternatives].map(card=>({card,...slot(card)}));
+  }).filter(row=>row.answer);
   return observed.flatMap(({card,before,answer,after,pos})=>{
     const {es:headword,example:es,translation:fr}=card;
-    if(covered.has(headword) || covered.has(keyFor(card)))return [];
+    if(!card.moreExamples && (covered.has(headword) || covered.has(keyFor(card))))return [];
     const options=[answer];
     for(const other of observed){
       if(other.pos!==pos || other.card.fr===card.fr)continue;

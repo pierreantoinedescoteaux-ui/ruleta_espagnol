@@ -407,7 +407,8 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
         }
         choose(index,false,text);
         return true;
-      },'es',auto,{settleMs:candidates=>replyDelay(turn,candidates)});
+      },'es',auto,{settleMs:candidates=>replyDelay(turn,candidates),
+        targets:turn.options.flatMap(o=>[o.es,...(o.alternatives || [])])});
     }
     restoreMic=()=>{if (!mic.childElementCount && form.isConnected) bind(false)};
     bind(true);

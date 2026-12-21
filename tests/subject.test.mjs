@@ -65,7 +65,9 @@ test('a new subject can reuse a complete pool without importing homonyms or dict
   assert.ok(dictionary.reviewRequired && dictionary.credits && dictionary.licenseURL);
   assert.ok(dictionary.candidates.some(c=>c.es==='padre' && c.source && c.history));
   assert.deepEqual(sparse.report.variants,[]);
-  assert.equal(sparse.report.cards.length,0);
+  assert.ok(sparse.report.cards.some(c=>c.es==='el padre'));
+  assert.ok(sparse.report.cards.every(c=>c.origin==='catalog' && catalog.has(c.key)));
+  assert.ok(!sparse.report.cards.some(c=>c.es==='padre'));
 });
 
 test('invalid or ambiguous simple alternatives fail the editor audit', () => {

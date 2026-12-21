@@ -160,3 +160,59 @@ test('Sprint keeps a quiet instrumental pulse while listening and mutes complete
   assert.equal(timers.size,1);
   audio.stopSprintMusic();
 });
+
+test('dance milestones answer with different samples and give speech and mute priority', async t=>{
+  const {audio,hits,buses,page,speech}=await fixture(t);
+  audio.unlock();
+  await new Promise(resolve=>setImmediate(resolve));
+  const phrases=['solo','duet','turn'].map(stage=>{
+    hits.length=0;
+    audio.sfx.dance(stage);
+    return [...hits];
+  });
+  assert.ok(phrases.every(line=>line.includes('conga.wav') && line.includes('clave.wav')));
+  assert.ok(phrases[1].includes('bongo.wav'));
+  assert.ok(phrases[2].includes('nylon48.wav'));
+  assert.equal(new Set(phrases.map(line=>line.join())).size,3);
+  audio.speak('Bebo agua');
+  assert.ok(buses.at(-1).off);
+  hits.length=0;
+  audio.sfx.dance('duet');
+  assert.equal(speech.speaking,true);
+  audio.setMicActive(true);
+  audio.sfx.dance('turn');
+  audio.setMicActive(false);
+  page.hidden=true;
+  audio.sfx.dance('solo');
+  page.hidden=false;
+  audio.setSound(false);
+  audio.sfx.dance('duet');
+  assert.deepEqual(hits,[]);
+});
+
+test('a second eight-bar response changes the full band without restarting its clock', async t=>{
+  const {audio,hits,run,timers}=await fixture(t);
+  audio.unlock();
+  await new Promise(resolve=>setImmediate(resolve));
+  for (const mode of ['world','sprint']) {
+    hits.length=0;
+    if (mode==='world') audio.startPlazaMusic();
+    else audio.startSprintMusic(4);
+    const measures=[];
+    const duration=64*30/(mode==='world'?104:112);
+    let elapsed=0;
+    for(let i=1;i<=3;i++){
+      // Stop just before the scheduler's 120 ms lookahead reaches the next bar.
+      const tenths=Math.floor((i*duration-.1)*10);
+      for (let j=elapsed;j<tenths;j++) run(.1);
+      elapsed=tenths;
+      measures.push(hits.splice(0));
+    }
+    assert.equal(timers.size,1);
+    assert.deepEqual(measures[0],measures[2]);
+    assert.notDeepEqual(measures[0],measures[1]);
+    assert.ok(measures.every(m=>m.filter(f=>f==='clave.wav').length===20));
+    audio.stopPlazaMusic();
+    audio.stopSprintMusic();
+  }
+});

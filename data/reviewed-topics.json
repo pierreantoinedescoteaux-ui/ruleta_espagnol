@@ -37,7 +37,7 @@
   {
     "id": "theme-7",
     "title": "Les verbes de A à Z",
-    "fingerprint": "ceec6dfbd1a6879fad099e20ee179022c0ffa8ebad476f8b70c85eb48d630440"
+    "fingerprint": "c061ee71f0779ca94622fbb519de24a18679f8bfca36da796cc9624528f2e9c9"
   },
   {
     "id": "theme-8",
@@ -142,7 +142,7 @@
   {
     "id": "collection-mouvement",
     "title": "Verbes de mouvement",
-    "fingerprint": "046f70bec9d08736f384222583ba44ccdf3cf7f25d36cb2fc46ad3c3748bbeea"
+    "fingerprint": "e03e81ccafd2f4efa981e2f96f8f50cea2e9886ceec4ba714375c3f509038e3a"
   },
   {
     "id": "collection-course",
@@ -153,5 +153,15 @@
     "id": "theme-26",
     "title": "Heure et durée",
     "fingerprint": "cad033c6ae92a3a61a427b37b6df2c438246c653d69f1853a51c2de7f2e1a759"
+  },
+  {
+    "id": "theme-27",
+    "title": "Nombres et quantités",
+    "fingerprint": "73cf5d6431a729ab7814f34f8088d11d2adf2a1b06e4f16a670a881f6add5104"
+  },
+  {
+    "id": "theme-28",
+    "title": "Mon quartier et mes proches",
+    "fingerprint": "6cbb94c1fc4fa69888e6d1d02139434b35d72af1aed54defdbab8364b3559ee4"
   }
 ]

@@ -1,13 +1,19 @@
 // Local editorial worksheet. Never publishes a suggestion or reads a learner's save.
-import { statSync } from 'node:fs';
+import { readFileSync,statSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { topics } from '../js/catalog.js';
-import { collections } from '../js/taxonomy.js';
+import { collections,metadata } from '../js/taxonomy.js';
 import { keyFor } from '../js/stars.js';
 import { topicArt } from '../js/topic-art.js';
 import { preview } from './preview-subject.mjs';
 
+import { resolveVerb } from '../js/verb-roster.js';
+import { practicePack, scenes } from '../js/group-practice.js';
+import { examples, variations } from '../js/free-engine.js';
+import { socialRoles } from '../js/social.js';
+
+const cache=readFileSync(new URL('../sw.js',import.meta.url),'utf8');
 const groups = [
   ...topics.map((g,i)=>({group:g,id:'theme-'+i})),
   ...collections.map(g=>({group:g,id:'collection-'+g.id}))
@@ -17,6 +23,26 @@ function asset(id) {
   if (!path) return null;
   const file = statSync(new URL('../'+path,import.meta.url),{throwIfNoEntry:false});
   return file?.isFile() ? {path,bytes:file.size} : null;
+}
+
+// Inspect the same exercises, table resolver and assets used by the app.
+// Candidate links in preview() alone never count as shipped practice.
+function inventory(here,art) {
+  if (!here) return null;
+  const {id,group}=here;
+  const pack=group.pack ? {
+    rows:[...examples(group.pack),...variations(group.pack)],
+    social:socialRoles(group.pack,group.items)
+  } : practicePack(group,id,scenes[topics.indexOf(group)]);
+  const verbs=group.items.filter(c=>metadata(c).pos==='Verbe');
+  const uncovered=group.items.filter(c=>!pack.rows.some(r=>
+    (r.sense ? r.sense===keyFor(c) : r.headword===c.es) && r.es && r.fr));
+  return {
+    prompts:pack.rows.length,uncovered:uncovered.map(c=>c.es),
+    verbCount:verbs.length,noTable:verbs.filter(c=>!resolveVerb(c.es,c)).map(c=>c.es),
+    roles:pack.social.map(r=>r.key),
+    cached:!!art && (cache.includes("'"+art.path+"'") || cache.includes('"'+art.path+'"'))
+  };
 }
 
 export function brief({title,keywords=[],kind,goal,move}) {
@@ -36,20 +62,38 @@ export function brief({title,keywords=[],kind,goal,move}) {
     return {id,title:group.title,shared:matches.size,examples:[...matches.values()].slice(0,3)};
   }).filter(g=>g.shared>=2).sort((a,b)=>b.shared-a.shared).slice(0,3)
     .map(r=>({...r,art:asset(r.id)}));
+  const art=here?asset(p.source):null;
   return {
     id:p.source,title:p.title,kind,goal:goal.trim(),reviewRequired:true,
     core:here?.group.items.length ?? 0,authored:here?.group.pack,flags:p.issues.length,
     links:p.links.slice(0,4).map(g=>g.title),
     roles:p.recipes.map(r=>r.role),unassigned:p.unassigned.length,
-    art:here?asset(p.source):null,references,move:move?.trim() || ''
+    art,production:inventory(here,art),references,move:move?.trim() || ''
   };
 }
 
 export function worksheet(b) {
+  const v=b.production;
+  const tasks=[
+    '- [ ] Source or create bilingual cards, stable IDs, type, parent, tags and support links. Record source and rights.',
+    '- [ ] Connect search, book and Libre. Check new, recalled and timed words, imports, deletion and previous progress.',
+    '- [ ] Source or build examples and verb tables for eligible targets. Verify both languages and every missing target.',
+    '- [ ] Connect a compatible shared role or record why dialogue is deferred. Test two decisions, a recap and an exit.',
+    '- [ ] Supply the tile, scene or inherited art, feedback, motion and sound. Record reuse, credits and any missing recording.',
+    '- [ ] Verify offline files, mobile layout and reduced motion. Log shipped work, gaps, tests and next trial before acceptance.'
+  ];
   const art=a=>a?a.path+' ('+a.bytes+' bytes)':'choose a silhouette or inherit a parent tile';
   return [
     '# '+b.title+' · '+b.kind+' · '+b.id+' · draft',
     b.goal,
+    '', '## Production inventory',
+    ...(v ? [
+      '- '+v.prompts+' practice rows · missing bilingual targets · '+(v.uncovered.join(', ') || 'none'),
+      '- '+v.verbCount+' verbs · missing tables · '+(v.noTable.join(', ') || 'none'),
+      '- Enabled shared roles · '+(v.roles.join(', ') || 'none'),
+      '- Offline tile · '+(v.cached?'listed':'check inheritance or add to sw.js')
+    ] : ['- No published group. Build the inventory below, then rerun with the catalog title.']),
+    ...tasks,
     '', '## Language',
     '- '+b.core+' catalog entries · '+b.flags+' review flags · '+b.unassigned+' meanings outside proposed shared roles',
     '- Review links · '+(b.links.join(' / ') || 'no match, refine keywords'),

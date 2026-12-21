@@ -1,3 +1,4 @@
+import { resolveVerb } from './verb-roster.js';
 import { categoryHint } from './library.js';
 import { lookup, credits, licenseURL, sourceURL, historyURL } from './dictionary.js';
 
@@ -175,7 +176,15 @@ export function editWord({ card, categories = [], initial = {}, cards = [], open
   // Suggest a category only for a reviewed bilingual sense. Never overwrite
   // a category chosen by the learner or inherited from the open page.
   let automatic=!category.value;
+  const statusVerb=document.createElement('small');
+  statusVerb.className='notebook-verb';
+  statusVerb.setAttribute('role','status');
+  fields.append(statusVerb);
   const suggest=()=>{
+    statusVerb.hidden=pos.value!=='Verbe' || !es.value.trim();
+    statusVerb.textContent=statusVerb.hidden?'':resolveVerb(es.value)
+      ? 'Conjugaison · Roulette'
+      : 'Vocabulaire · conjugaison indisponible';
     if (automatic) category.value=categoryHint({es:es.value,fr:fr.value,pos:pos.value});
   };
   category.addEventListener('input',()=>{automatic=false;});

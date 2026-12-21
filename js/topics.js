@@ -260,7 +260,7 @@ export function openTopic(group,st,save) {
       const tools=add(row,'div');
       tools.append(starButton(item));
       if(hasVoice()) add(tools,'button','Écouter').onclick=()=>speak(item.es,st.settings.rate);
-      const table=verbButton(item.es,{tense:filters.state().tense || 'pres'});
+      const table=verbButton(item.es,{card:item,tense:filters.state().tense || 'pres'});
       if(!table.disabled) tools.append(table);
     }
   }

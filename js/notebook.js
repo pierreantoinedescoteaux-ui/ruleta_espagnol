@@ -1,7 +1,7 @@
 // Private vocabulary is an overlay. Keep the shipped catalog and its indices immutable.
 const fields = {es:140, fr:140, pos:30, category:48, en:400, tags:400, example:400,
   translation:400, tip:400, note:2000, sourceWord:140};
-export const classes = ['Nom','Verbe','Expression','Adjectif','Adverbe','Pronom','Préposition','Conjonction'];
+export const classes = ['Nom','Verbe','Expression','Adjectif','Adverbe','Pronom','Préposition','Conjonction','Numéral'];
 const text = (s,length) => typeof s==='string' && s.length<=length;
 const identity = s=>s.trim().normalize().toLowerCase().replace(/\s+/g,' ');
 const fold = s=>identity(s).normalize('NFD').replace(/n\u0303/g,'ñ').replace(/\p{M}/gu,'');

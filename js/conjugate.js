@@ -91,7 +91,7 @@ export function explain(v, tense, f) {
     };
   }
   if (tense === 'cond') {
-    const root = v.fut || v.inf;
+    const root = v.fut || v.inf.replace('í','i');
     return {
       regular: allSame,
       title: allSame ? 'Conditionnel régulier' : 'Conditionnel à radical irrégulier',
@@ -133,6 +133,10 @@ export function explain(v, tense, f) {
     };
   }
 
+  if (v.inf==='enviar' && tense==='pres') return {regular:same,title:'Accent sur le í',
+    rule:forms.join(', '),why:'Au présent, le í est accentué dans envío, envías, envía et envían. Avec nosotros, écris enviamos.'};
+  if (v.imported) return {regular:same, title:same ? 'Régulier ici' : 'Forme particulière',
+    rule:forms.join(', '),why:'Compare « yo '+forms[0]+' » et « nosotros '+forms[3]+' ».'};
   if (tense === 'pres') {
     if (v.pres) return { regular: false, title: 'Irrégulier complet', rule: forms.join(', '), why: 'Un des verbes les plus fréquents : il ne suit aucune règle, on l’apprend par cœur (c’est pareil en français avec être et aller).' };
     if (f === 0 && v.yo) {
@@ -177,7 +181,7 @@ export function hint(v, tense, f) {
     return {
       fr: v.fr,
       base: e.regular ? 'Garde l’infinitif comme au futur.' : 'Reprends le radical irrégulier du futur.',
-      extra: v.inf === 'oír' ? 'Déplace l’accent sur le i de la terminaison.' : `Choisis la terminaison selon le sujet : -${END.cond.join(', -')}.`,
+      extra: v.inf.endsWith('ír') ? 'Déplace l’accent sur le i de la terminaison.' : `Choisis la terminaison selon le sujet : -${END.cond.join(', -')}.`,
     };
   }
   const base = tense === 'irA' ? 'Structure : ir + a + infinitif' : `Famille -${fam} · ${e.regular ? 'régulier ici' : 'irrégulier ici'}`;

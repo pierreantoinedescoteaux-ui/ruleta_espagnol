@@ -79,7 +79,10 @@ export function createFlow(id, st, options={}, customPack=null) {
   // grammar bank or inheriting lines from a homonymous authored target.
   const allWords=options.extraWords?.length ? items.concat(options.extraWords) : items;
   const peers = choicePool(allWords);
-  const targetKey=customPack?.senseKeys ? keyFor : card=>card.es;
+  const privateCard=c=>!!c.id?.startsWith('mine-');
+  const targetKey=card=>(customPack?.senseKeys || privateCard(card)) ? keyFor(card) : card.es;
+  const extra=options.extraWords || [];
+  const extraRows=options.extraRows || [];
   const label=text=>text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const distractors=new Map();
   function alternatives(card) {
@@ -89,7 +92,7 @@ export function createFlow(id, st, options={}, customPack=null) {
     const choices=[];
     function collect(pool) {
       for (const item of pool) {
-        if(customPack?.field && level && !scope.includes(item))continue;
+        if(level && (extra.includes(item) || (customPack?.field && !scope.includes(item))))continue;
         const es=label(item.es);
         if (es && !answers.has(es) && cue!==label(item.fr)) {
           choices.push(item);
@@ -150,7 +153,7 @@ export function createFlow(id, st, options={}, customPack=null) {
     const active=new Set(scope.map(targetKey));
     const allowed=customPack?.field && level
       ? new Set(rows.filter(r=>active.has(r.sense)).map(r=>r.answer)) : null;
-    for (const row of rows) {
+    for (const row of level ? rows : rows.concat(extraRows)) {
       if ((f.inf && row.inf!==f.inf) || (f.tense && row.tense!==f.tense)) continue;
       const sense=row.sense || row.headword;
       if (!byWord.has(sense)) byWord.set(sense,[]);
@@ -159,7 +162,7 @@ export function createFlow(id, st, options={}, customPack=null) {
     }
     // Respect a deliberate grammar choice even if its only reviewed models
     // fall outside this stage. Other modes remain inside the chosen scope.
-    pool=scope.filter(c=>byWord.has(targetKey(c)));
+    pool=(level ? scope : allWords).filter(c=>byWord.has(targetKey(c)));
     if (!pool.length && !customPack) pool=items.filter(c=>byWord.has(targetKey(c)));
   }
   configure(options);
@@ -190,9 +193,10 @@ export function createFlow(id, st, options={}, customPack=null) {
     return remaining;
   }
   function draw(cards,mode,narrow) {
-    const remaining=level && rotation(cards,mode);
+    const libreWords=!level && (['words','recall'].includes(mode) ? extra.length : extraRows.length);
+    const remaining=(level || libreWords) && rotation(cards,mode);
     if (remaining) {
-      const ranks=new Map([...remaining].map(c=>[c,priority(c)]));
+      const ranks=new Map([...remaining].map(c=>[c,libreWords ? newPersonal(c) : priority(c)]));
       const best=Math.max(...ranks.values());
       cards=[...remaining].filter(c=>ranks.get(c)===best);
     }
@@ -244,15 +248,23 @@ export function createFlow(id, st, options={}, customPack=null) {
 
   // Introduce a small group together. Revisit the same meanings after an
   // interval, first from memory, then in short prompts and fuller sentences.
+  // Give one recent addition an early turn. Keep the rest of the
+  // rotation intact so a large notebook doesn't crowd out the subject.
+  function newPersonal(c){
+    return Number(uses.size===0 && privateCard(c) && !recalled(c));
+  }
   function mix() {
     if (chain.length) return chain.shift();
-    const remaining=rotation(customPack ? scope : pool,'mix');
+    const mixed=customPack ? scope : pool;
+    const remaining=rotation(!level && !filters.inf && !filters.tense ? mixed.concat(extra) : mixed,'mix');
     const cards=[...remaining];
     if (level) {
       const ranks=new Map(cards.map(c=>[c,priority(c)]));
       cards.sort((a,b)=>ranks.get(b)-ranks.get(a));
     }
-    const group=(level ? cards : shuffle(cards,random)).slice(0,pace);
+    const batch=level ? cards : shuffle(cards,random);
+    if (!level && extra.length && uses.size===0) batch.sort((a,b)=>newPersonal(b)-newPersonal(a));
+    const group=batch.slice(0,pace);
     for (const card of group) remaining.delete(card);
 
     for (const card of group) {
@@ -263,7 +275,7 @@ export function createFlow(id, st, options={}, customPack=null) {
       }
     }
     for (const card of group) {
-      if (customPack || !recalled(card) || struggle(st.flowSkills?.[wordKey('recall',card)])) {
+      if (customPack || extra.includes(card) || !recalled(card) || struggle(st.flowSkills?.[wordKey('recall',card)])) {
         chain.push({type:'recall',card});
       }
     }
@@ -287,7 +299,7 @@ export function createFlow(id, st, options={}, customPack=null) {
       if (multiple || ready) full.push({type:'full',card});
     }
     chain.push(...full);
-    const connection=group.find(c=>supported.has(c.es));
+    const connection=group.find(c=>!privateCard(c) && supported.has(c.es));
     if(!customPack || connection){
       const focus=connection || choose(speaking,'talk');
       chain.push({type:'talk',card:focus});

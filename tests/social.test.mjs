@@ -232,3 +232,21 @@ test('a natural serving phrase still points to the same water card in every mode
   assert.deepEqual(find('Corriger un détail').targets,['el agua']);
   assert.match(reply.es,/un vaso de agua/);
 });
+
+test('a counterproposal changes the recap and memory across every shared role without credit for the partner’s words',()=>{
+  for (const n of [...cases.map(([i])=>i),26,27]) {
+    for(const change of [0,1]){
+      const memory={};
+      const game=scene(n,{level:3,sequence:1,memory});
+      const choices=game.turn.options.map(o=>o.word);
+      const result=play(game,{'Comparer les options':change});
+      assert.ok(result.find('Comparer les options'));
+      game.commit();
+      const agreed=choices[change];
+      assert.equal(memory[game.role].es,agreed);
+      const surface=roles[game.role].surface?.[agreed]?.[0] || agreed;
+      assert.ok(result.reply.es.includes(surface),result.reply.es);
+    }
+    assert.ok(!play(scene(n,{level:1,sequence:1})).find('Comparer les options'));
+  }
+});

@@ -8,6 +8,12 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  planes:'projets / plans', platos:'assiettes / plats', colombiano:'colombien',
+  series:'séries', faltan:'faltar · il en manque / il en reste à faire', tintos:'cafés noirs',
+  tarda:'tardar · met du temps', cumple:'cumplir · fête son anniversaire / accomplit',
+  sillas:'chaises', segundos:'secondes', personas:'personnes', pedaleamos:'pedalear · nous pédalons / avons pédalé',
+  entradas:'billets d’entrée / entrées', pesos:'pesos (monnaie)', guantes:'gants', kilo:'kilogramme',
+  corriste:'correr · tu as couru',
   tan:'si / aussi · devant un adjectif', preguntarle:'lui demander', quedarte:'rester (toi)',
   grande:'grand / grande', última:'dernière', encantó:'encantar · me encantó = j’ai adoré',
   quedan:'quedar · il reste (au pluriel)', tardo:'tardar · je mets du temps', mediodía:'midi',

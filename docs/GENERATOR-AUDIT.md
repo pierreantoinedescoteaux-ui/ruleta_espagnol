@@ -2,6 +2,14 @@
 
 Audit of Flujo 1.15.0 at `51453eb`. The tables below preserve the Flujo baseline. Current comparison below. [Practice decisions](TOPIC-PRACTICE.md#generator-decisions) · [Roadmap](ROADMAP.md)
 
+## Rotación 1.24.0
+
+Run `node scripts/audit-generator.mjs`. All 151 overlapping search lists have sentence targets. 42 have just one prompt per target. 12 have a reviewed dialogue role, up from 9 of 142. These are overlapping views, not separate courses. The three original packs still have 918 prompts.
+
+Previously the shared planner could ask for a reason and a follow-up. Now it can propose a different choice. In Libre or above the first level, every third shared scene starting with the second includes a counteroffer. The learner may stay or switch. Check the final choice in the recap and in-session memory. Try proposing four sets and accepting three in *conversation nombres*. Tests replay both paths for every shared role. Older authored stories keep their own steps.
+
+The next reusable goal is to introduce someone and arrange a meeting across people and places. Add verified compatible senses, then test the same role in two lists. A personal expression with its own bilingual example already works in sentence practice. Its conversational register and valid responses still need evidence.
+
 ## Matices 1.21.0
 
 Run `node scripts/audit-generator.mjs --details` to see the target and search-list breakdown. These are distinct Spanish prompts available for practice. Several can share a pattern. Conversation paths are measured separately.

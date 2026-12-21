@@ -2,6 +2,25 @@
 
 Start with what the learner should be able to say. Use the [queue](CONTENT-QUEUE.md) for priority, the [learning grid](LEARNING-GRID.md) for practice modes and this workflow for the content and its rewards. A category groups meanings, a subject gives people something to discuss and a situation gives them a goal. They can share vocabulary, dialogue and performers.
 
+## Production checklist
+
+Run the brief before work and rerun it when the group has a stable catalog ID. The inventory counts practice rows, uncovered bilingual targets, unsupported verbs, enabled shared roles and a tile listed for offline use. It reads the same practice builders as the app. Roles proposed by discovery still need editorial verification. A listed tile still needs a visual check.
+
+For each row below record **delivered**, **reused**, **deferred** with reason or **inapplicable** in the short topic trial. Link the file, source or check where useful. Resolve missing requirements before recording editorial acceptance.
+
+| Deliverable | Source, build and connect | Check |
+|---|---|---|
+| Vocabulary | Reuse stable ES/FR meanings, verify class, gender, English cues and source terms. Add only missing senses. | Run the [coverage audit](COVERAGE.md). Separate dictionary leads from taught targets. |
+| Classification | Connect primary type, parent and child lists, contextual tags, aliases and support links. | Find the topic and a child by search. Confirm a related word can support a task without changing the grade. |
+| Exercises | Supply bilingual examples with an observable target. Use the shared verb resolver. Bind compatible dialogue roles or author a reusable role and samples. | Try first exposure, recall, Libre, Sprint eligibility, an alternate choice, recap and exit. Check unfamiliar items and old levels. |
+| Art and movement | Supply a legible shelf miniature or inherited tile, a scene when appropriate, and shared or custom reward action. | Check book, search, progress, reduced motion and small screens. |
+| Audio | Connect Spanish playback, translated cheer, musical response and any cleared voice files. Keep source, license and speaker provenance. | Check mute, mic, answer playback and the fallback when no recording is cleared. |
+| Release | Register offline assets, update the grid and queue, record missing work and the next trial. | Run the brief, review changed groups individually, then run `python3 scripts/checkpoint.py --check` and mobile checks. |
+
+**Personal saves.** This production work is for shipped content. Adding a private card needs no editor. Save → match type, tags and parent groups → Libre. A supported single verb also joins tables, roulette and review. An ES example with its French translation can supply a private sentence if the target is found. A tag alone cannot prove dialogue compatibility.
+
+**First two trials.** [Quantities](QUANTITIES.md) has 168 practice rows, a sets role and an abacus. [Daily life](DAILY.md) has 70 rows and a neighborhood tile. Both reuse the shared milestones and music. Spoken cheers await cleared recordings. Daily life needs an introductions role before it can offer branching dialogue. Both passed the inventory with no uncovered targets.
+
 ## 1. Make a short draft
 
 Run from the repository root. Add search terms in French or Spanish after the title. The goal and optional movement describe editorial intent. Only the title and search terms drive matching.
@@ -65,4 +84,4 @@ Run the [content review](RELATED.md) one group at a time, then `python3 scripts/
 | Gym | The 20-card group surfaced legs and body parts. The existing athlete lifts weights in guided practice. | The shared equipment role alone cannot negotiate knee pain. Check a change of plan while preserving the agreed time. |
 | Café | Drinks surfaced the existing coffee cup and a drink role. | A raw count ranked the verb deck first. Visual suggestions now skip grammar decks. Test the same change of plan with a full terrace. A serving gesture remains a proposal. |
 | Running | The running group links to the gym and body parts. | No shared role match could be mistaken for no dialogue. The report now identifies authored dialogue separately. |
-| Quantities proposal | The distance keyword found five linked meanings in running. | Repetition and price still need examples. Use the shared cue until a specific action helps. No unit has been published. |
+| Quantities | The distance keyword found five linked meanings in running. The pilot now includes prices, sets, an abacus and 168 practice rows. | Verify price agreement in a future café exchange. |

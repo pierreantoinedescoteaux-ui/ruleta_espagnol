@@ -69,7 +69,7 @@ function report(input,source) {
     if(!known || core.has(id))review.push({es,fr,issue:known?'duplicate':'unverified',
       otherSenses:records.filter(r=>norm(r.es)===norm(es)).map(r=>r.id)});
     if(known)core.set(id,known);
-    return {id,es,fr,en,example,translation,tip,meta:known,providedTags:[...strings(item.tags)].sort(),pos:item.pos,category:item.category};
+    return {id,es,fr,en,example,translation,moreExamples:item.moreExamples,tip,meta:known,providedTags:[...strings(item.tags)].sort(),pos:item.pos,category:item.category};
   }).sort(byId);
   const seen=new Set(items.map(c=>norm(c.es)));
   const leads=new Map();

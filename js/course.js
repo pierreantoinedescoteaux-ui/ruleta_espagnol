@@ -8,9 +8,9 @@ export const units = [
     tense: 'pres',
     models: ['hablar', 'comer', 'vivir'],
     rounds: [
-      { title: 'Famille -AR', family: '-AR', verbs: ['hablar', 'bailar', 'estudiar', 'trabajar', 'comprar'] },
-      { title: 'Famille -ER', family: '-ER', verbs: ['comer', 'beber', 'deber', 'aprender', 'leer', 'creer'] },
-      { title: 'Famille -IR', family: '-IR', verbs: ['vivir', 'abrir', 'escribir'] },
+      { title: 'Famille -AR', family: '-AR', verbs: ['hablar', 'bailar', 'estudiar', 'trabajar', 'comprar', 'terminar', 'cambiar', 'lavar'] },
+      { title: 'Famille -ER', family: '-ER', verbs: ['comer', 'beber', 'deber', 'aprender', 'leer', 'creer', 'vender', 'responder'] },
+      { title: 'Famille -IR', family: '-IR', verbs: ['vivir', 'abrir', 'escribir', 'recibir', 'subir', 'compartir'] },
     ],
   },
   {
@@ -21,7 +21,7 @@ export const units = [
     rounds: [
       { title: 'Être et aller', verbs: ['ser', 'estar', 'ir'] },
       { title: 'Les formes de yo', verbs: ['tener', 'hacer', 'poner', 'salir', 'conocer', 'dar', 'saber', 'ver', 'traer'] },
-      { title: 'La voyelle change', verbs: ['poder', 'querer', 'pedir', 'encontrar', 'pensar', 'volver', 'empezar', 'entender', 'jugar', 'perder', 'preferir', 'recordar', 'almorzar'] },
+      { title: 'La voyelle change', verbs: ['poder', 'querer', 'pedir', 'encontrar', 'pensar', 'volver', 'empezar', 'entender', 'jugar', 'perder', 'preferir', 'recordar', 'almorzar', 'cerrar', 'devolver'] },
     ],
   },
   {
@@ -30,7 +30,7 @@ export const units = [
     tense: 'irA',
     models: ['viajar', 'comer', 'salir'],
     rounds: [
-      { title: 'Préparer le voyage', verbs: ['viajar', 'llegar', 'llevar', 'buscar', 'llamar', 'manejar', 'dejar'] },
+      { title: 'Préparer le voyage', verbs: ['viajar', 'llegar', 'llevar', 'buscar', 'llamar', 'manejar', 'dejar', 'bajar', 'regresar', 'entrar'] },
       { title: 'Passer à table', verbs: ['comer', 'tomar', 'pedir', 'pagar', 'cocinar', 'necesitar', 'preguntar'] },
       { title: 'Organiser une sortie', verbs: ['salir', 'visitar', 'bailar', 'cantar', 'escuchar', 'nadar', 'descansar'] },
     ],
@@ -41,7 +41,7 @@ export const units = [
     tense: 'pret',
     models: ['hablar', 'comer', 'vivir'],
     rounds: [
-      { title: 'Famille -AR au passé', family: '-AR', verbs: ['hablar', 'pasar', 'caminar', 'mirar', 'esperar', 'usar', 'ayudar'] },
+      { title: 'Famille -AR au passé', family: '-AR', verbs: ['hablar', 'pasar', 'caminar', 'mirar', 'esperar', 'usar', 'ayudar', 'limpiar', 'ganar', 'gastar', 'arreglar', 'olvidar', 'enseñar', 'enviar'] },
       { title: 'Famille -ER au passé', family: '-ER', verbs: ['comer', 'aprender', 'entender', 'volver', 'perder'] },
       { title: 'Famille -IR au passé', family: '-IR', verbs: ['vivir', 'abrir', 'escribir', 'salir'] },
     ],

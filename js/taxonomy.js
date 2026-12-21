@@ -1,3 +1,5 @@
+import { dailyFamilies } from './daily.js';
+import { quantityFamilies } from './quantities.js';
 import { timeFamilies } from './time-data.js';
 import { topics, uniqueCards, places } from './catalog.js';
 import { keyFor } from './stars.js';
@@ -34,7 +36,7 @@ function family(name, categories) {
 }
 family('Conversation', {
   'Questions': 'qué|quién|cuál|dónde|de dónde|adónde|cuándo|cómo|cuánto|por qué',
-  'S’exprimer': 'decir|escribir|hablar|llamar|preguntar|la información',
+  'S’exprimer': 'decir|escribir|hablar|llamar|preguntar|la información|responder|enseñar|enviar|compartir',
   'Demandes polies': '¿podrías…?|¿podría usted…?|pedir',
   'Rencontres': 'el parcero|¡Qué chévere!|¡De una!|¿Qué más?|ayudar|¿y tú?',
   'Invitations': '¿Salimos a correr?|¿Te animas?|¿A qué hora nos vemos?|asistir a',
@@ -51,15 +53,15 @@ family('Grammaire', {
 family('Vie quotidienne', {
   'Besoins et envies': 'me gustaría|preferir|querer|necesitar',
   'État et identité': 'estar|ser|tener|vivir',
-  'Actions courantes': 'hacer|dar|usar|poner|dejar|abrir|buscar|encontrar|perder|llevar|traer',
+  'Actions courantes': 'hacer|dar|usar|poner|dejar|abrir|buscar|encontrar|perder|llevar|traer|lavar|limpiar|vender|recibir|cerrar|ganar|gastar|arreglar|devolver',
   'Travail et études': 'trabajar|estudiar|aprender|leer|la universidad|la carpeta|el éxito|la librería',
-  'Organisation': 'organizar|la organización|la organizadora|la repartición|empezar|esperar',
+  'Organisation': 'organizar|la organización|la organizadora|la repartición|empezar|esperar|terminar|cambiar',
   'Équipement': 'el cargador|la lavadora|la grabadora|la grabación',
 });
 family('Pensées et sensations', {
   'Sentiments': 'sentir|el sentimiento',
   'Perception': 'mirar|ver|oír|escuchar',
-  'Savoir et opinions': 'creer|conocer|entender|pensar|recordar|saber|el conocimiento|la libertad',
+  'Savoir et opinions': 'creer|conocer|entender|pensar|recordar|saber|el conocimiento|la libertad|olvidar',
 });
 family('Descriptions', {
   'Manière': 'lentamente|rápidamente|tranquilamente|fácilmente|amablemente|bien',
@@ -69,7 +71,7 @@ family('Descriptions', {
   'Disponibilité': 'abiertos|cerradas|lleno|libre',
 });
 family('Voyage', {
-  'Déplacements': 'caminar|ir|llegar|manejar|pasar|salir|seguir|venir|viajar|visitar|volver|el viaje',
+  'Déplacements': 'caminar|ir|llegar|manejar|pasar|salir|seguir|venir|viajar|visitar|volver|el viaje|subir|bajar|entrar|regresar',
   'Repères en ville': 'la cuadra|el estacionamiento|el guía|en la entrada del parque',
   'Hébergement': 'la confirmación|el alojamiento|la reserva',
   'Billets et tarifs': 'la taquilla|el pasaje|la tarifa',
@@ -111,6 +113,8 @@ family('Nature', {
 family('Description', {'Couleurs':'rojo|azul|blanco|negro'});
 
 family('Repères temporels',timeFamilies);
+family('Compter et mesurer',quantityFamilies);
+family('Vie quotidienne',dailyFamilies);
 
 const sets = [
   {
@@ -129,7 +133,7 @@ const sets = [
     id: 'mouvement', title: 'Verbes de mouvement', tag: 'Mouvement',
     intro: 'Choisis un verbe pour dire comment tu te déplaces, où tu vas et quand tu reviens.',
     aliases: ['déplacement', 'mouvement', 'movement verbs', 'motion', 'verbos de movimiento'],
-    words: 'ir|venir|salir|llegar|volver|pasar|caminar|viajar|nadar|bailar',
+    words: 'ir|venir|salir|llegar|volver|pasar|caminar|viajar|nadar|bailar|subir|bajar|entrar|regresar',
   },
   {
     id: 'course', title: 'Courir ensemble', tag: 'Course à pied',
@@ -239,12 +243,15 @@ export function wordClass(label) {
 
 // Shared labels for finding groups and filing personal vocabulary.
 export const facetAliases = {
+  'Famille et amis':'famille|amis|proches|family|friends|familia|amigos',
+  'Vie de quartier':'quartier|ville|maison|neighborhood|neighbourhood|barrio|ciudad',
   Nom:'noms|nouns|noun|sustantivos', Verbe:'verb|verbs|verbos|verbes',
   Adjectif:'adjectifs|adjective|adjectives', Pronom:'pronouns|pronombres',
   'Repas et boissons':'food|food and drink|alimentation|nourriture|comida',
   'Sport et santé':'sport|health|santé|salud',
   'Musique et danse':'music and dance|musique|music|música',
   Musique:'música|music', Danse:'baile|dance',
+  'Prix en pesos':'precios|prices|pesos colombiens',
   Durées:'durations|duraciones', Calendrier:'calendar|calendario', Oiseaux:'birds|bird|oiseau|pájaro|pájaros|aves', Mammifères:'mammals|mamíferos', Insectes:'insects|insectos',
   Invitations:'invite|inviter|invitaciones', 'Haut du corps':'upper body',
   'Jambes et pieds':'legs|feet', Boissons:'drinks|bebidas', 'État physique':'forme physique',
@@ -264,9 +271,11 @@ export const extraLabels = {
   24: 'café|coffee|café entre amis',
 };
 export const subjectAliases = {
+  28:'vie quotidienne|quotidien|mon quartier|mes proches|daily life|vida diaria',
   [topics.findIndex(t=>t.title==='Les couleurs')]: 'couleurs|couleur|colors|colours|colores',
   19: 'body parts|body part|body|corps|parties du corps|partie du corps|cuerpo|partes del cuerpo',
   20: 'paysage|paysages|landscape|landscapes|nature|naturaleza|paisaje|paisajes',
+  27: 'nombre|nombres|chiffres|quantité|quantités|compter|numbers|counting|quantities|números|contar|cantidades|pesos',
   26: 'heure|durée|heure et durée|time|time and duration|tiempo|horas|minutos|minutes',
   21: 'animal|animaux|animals|animales|faune|wildlife',
 };

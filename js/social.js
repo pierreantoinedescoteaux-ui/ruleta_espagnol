@@ -101,8 +101,8 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
     const choice=yield ask('Faire un choix',start?undefined:brief?openingLine:combine(greeting,openingLine),
       (start?'Propose une activité':recommendation?'Fais une recommandation':'Dis ce que tu préfères')+' · '+pair.map(c=>surface(c).fr).join(' ou ')+'.',
       preference,start?grammar('ir',3):recommendation?undefined:grammar('querer'));
-    const selected=pair[choice];
-    const chosen=plan(selected);
+    let selected=pair[choice];
+    let chosen=plan(selected);
     let reaction=line('¡Listo! Vamos a '+chosen.es+'.','D’accord ! On va '+chosen.fr+'.');
     if(!novice && tone==='friendly'){
       reaction={...line('¡De una! Vamos a '+chosen.es+'.','Carrément ! On va '+chosen.fr+'.'),
@@ -130,6 +130,20 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
         polite?line('¿Viene aquí a menudo?', 'Vous venez souvent ici ?'):line('¿Vienes mucho por aquí?', 'Tu viens souvent ici ?', '¿Vienes aquí a menudo?'),
       ]);
       reaction=index===0?line(...extra.slice(2)):line('Sí, casi todos los fines de semana.', 'Oui, presque tous les week-ends.');
+    }
+    // In a live outing the partner may prefer the other choice. Both
+    // answers are legitimate. Carry the final choice through the recap.
+    if(!novice && sequence%3===1){
+      const other=pair[1-choice];
+      const counter=plan(other);
+      const change=yield ask('Comparer les options',combine(reaction,
+        line('Yo prefiero '+counter.es+'. ¿Qué opinas?', 'Je préfère '+counter.fr+'. Tu en penses quoi ?')),
+        'Garde ton idée ou accepte la proposition.',[
+          line('Yo sigo prefiriendo '+chosen.es+'.','Je préfère toujours '+chosen.fr+'.','Prefiero '+chosen.es+'.'),
+          line('Está bien, vamos a '+counter.es+'.','D’accord, on va '+counter.fr+'.','Me parece bien.','De acuerdo.'),
+        ]);
+      if(change){selected=other;chosen=counter;}
+      reaction=change ? line('¡Perfecto!', 'Parfait !') : line('Bueno, probemos tu idea.', 'D’accord, essayons ton idée.');
     }
     // The second route happens on the spot. There is no booking or calendar.
     if(sequence%3===1 || sequence%6===3){

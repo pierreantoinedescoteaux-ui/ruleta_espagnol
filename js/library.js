@@ -1,9 +1,9 @@
 // One read-only view of the catalog and the learner's current notebook.
 // Keep course membership, item links and the original review IDs intact.
 import {topics} from './catalog.js';
-import {collections,facets,facetAliases,subjectAliases,extraLabels,metadata} from './taxonomy.js';
+import {collections,facets,facetAliases,subjectAliases,extraLabels,metadata,wordClass} from './taxonomy.js';
 import {wordGroups} from './word-building.js';
-import {relatedLists} from './group-practice.js';
+import {relatedLists,exampleLines} from './group-practice.js';
 import {personalResults} from './notebook.js';
 
 const clean=s=>(s || '').trim().toLowerCase().normalize('NFD').replace(/n\u0303/g,'ñ')
@@ -101,15 +101,27 @@ export function libraryItems(group,cards=[]) {
 }
 
 // Extra vocabulary is usable in Libre. It cannot silently change a level's
-// requirements, supply a conjugation or displace a reviewed dialogue sense.
+// requirements or displace a reviewed dialogue sense.
 export function withLibrary(pack,group,cards) {
   const items=libraryItems(group,cards);
   const extraWords=items.slice(group.items.length);
-  return extraWords.length ? {...pack,extraWords} : pack;
+  if(!extraWords.length)return pack;
+  // Examples entered by the learner can be used only when the exact
+  // target can be hidden in its own ES/FR pair. No substitution by tag.
+  const extraRows=exampleLines(extraWords).filter(r=>r.sense?.startsWith('mine-'));
+  return {...pack,extraWords,extraRows};
 }
 
 export function libraryResults(cards,query,results) {
   const q=clean(query);
+  const type=wordClass(q);
+  const facet=type && facets.find(g=>g.field==='type' && g.title===type);
+  // An Expressions section is a collection of lessons. The word-class
+  // destination is where all expressions, including private ones, rotate.
+  if(facet && type!=='Verbe'){
+    const destination={kind:'collection',collection:facet.id,title:type,subtitle:facet.intro};
+    results=[destination,...results.filter(r=>r.collection!==facet.id)].slice(0,4);
+  }
   const shared=results.map(hit=>{
     const group=topics[hit.group] || groups.find(g=>g.id && g.id===hit.collection);
     if(!group)return hit;

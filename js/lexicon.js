@@ -9,7 +9,7 @@ import { createCard, personalGroups } from './notebook.js';
 import { collections, sections, facets, metadata, wordClass } from './taxonomy.js';
 import { cafe } from './cafe-data.js';
 import { verbButton } from './verb-sheet.js';
-import { VERBS } from './verbs.js';
+import { resolveVerb } from './verb-roster.js';
 import { keyFor, saved, starButton } from './stars.js';
 import { names, directions, translateQuiz } from './directions.js';
 import { wordGroups } from './word-building.js';
@@ -162,13 +162,15 @@ function entry(item, expanded, rule, tense) {
   if (item.pos) translation.after(el('p',[item.pos,item.tags].filter(Boolean).join(' · '),'note-meta'));
   details.open = expanded;
   const listen = details.querySelector('button');
-  const verb = item.es==='entrenar' || VERBS.some(v=>v.inf===item.es);
+  const verb = metadata(item).pos==='Verbe' && resolveVerb(item.es,item);
   if (verb) {
     const summary=details.querySelector('summary');
-    const table=verbButton(item.es,{tense:tense || 'pres'});
+    const table=verbButton(item.es,{card:item,tense:tense || 'pres'});
     table.addEventListener('click',e=>e.preventDefault());
     summary.append(table);
     if (item.tip?.startsWith('Avec « yo » · présent')) details.querySelector('.lex-tip')?.remove();
+  } else if (item.pos==='Verbe' && item.id?.startsWith('mine-')) {
+    translation.after(el('small','Vocabulaire · conjugaison indisponible','note-meta'));
   }
   if (listen) listen.onclick = () => speak(item.example || item.es, load().settings.rate);
   const box = details.querySelector('.lex-example');

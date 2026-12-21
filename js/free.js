@@ -171,7 +171,7 @@ function book(pack,st,save,progress,practice){
       add(entry,'strong',item.example).lang='es';
       add(entry,'p',item.translation);
       entry.append(starButton(item));
-      const table=verbButton(item.es,{tense:pack.tableTense || 'pres'});
+      const table=verbButton(item.es,{card:item,tense:pack.tableTense || 'pres'});
       if(!table.disabled) entry.append(table);
       if(hasVoice()) button(entry,'Écouter',()=>speak(item.example || item.es,st.settings.rate));
       entry.ontoggle=()=>{if(entry.open){playAnswer(item.es);observe(st,item,'shown');save()}};
@@ -192,7 +192,7 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
     {...(customPack ? {} : activeFilters(id,st.settings)),...progress.scope()};
   // A temporary filter narrows the session, never the saved level membership.
   const subset=pack.practiceItems && {...pack,items:pack.practiceItems,extraWords:[]};
-  const flow=createFlow(id,st,{...filters(),extraWords:pack.practiceItems?[]:pack.extraWords},subset || customPack);
+  const flow=createFlow(id,st,{...filters(),extraWords:pack.practiceItems?[]:pack.extraWords,extraRows:pack.practiceItems?[]:pack.extraRows},subset || customPack);
   let unlocked=0;
   function announce(){
     if(!unlocked)return;
@@ -455,7 +455,7 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
         },'quiz-back');
         button(actions,'Je ne sais pas',()=>finish(assessTurn(task,'')),'quiz-back');
         bind=auto=>{dispose=voiceInput(mic,(text,candidates,immediate)=>check(text,true,immediate),
-          'es',auto,{quick:type==='recall' ? quickWord(card.es) : undefined})};
+          'es',auto,{quick:type==='recall' ? quickWord(card.es) : undefined,targets:[whole ? row.es : row?.answer || card.es]})};
       } else {
         const options=row?.options || task.options;
         const list=add(work,'div','','quiz-choices');
@@ -471,7 +471,7 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
           const i=choiceIndex(text,answers,candidates);
           if(i<0)return false;
           choices[i].click();
-        },'es',auto)};
+        },'es',auto,{targets:options.flatMap(o=>[o,row.before+o+row.after])})};
       }
       bind(true);
     }
@@ -525,7 +525,10 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
         replay.innerHTML='<svg width="23" height="23" aria-hidden="true"><use href="assets/symbols.svg#speaker-high"/></svg>';
       }
       feedback.append(starButton(card));
-      if(!row && card.pos==='Verbe')feedback.append(verbButton(card.es));
+      if(!row && card.pos==='Verbe'){
+        const table=verbButton(card.es,{card});
+        if(!table.disabled)feedback.append(table);
+      }
       function commit(self=false){
         if(marked)return;
         const outcome=applyTurn(st,task,result,{assisted,self});

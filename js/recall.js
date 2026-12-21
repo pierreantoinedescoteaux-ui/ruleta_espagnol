@@ -152,7 +152,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt) {
       if (rating !== 'exact') return false;
       reveal(text,rating,immediate);
       return true;
-    },'es',true,{quick:repair ? undefined : quickWord(card.es)});
+    },'es',true,{quick:repair ? undefined : quickWord(card.es),targets:[card.es]});
     const actions = add(form,'div','','recall-actions');
     const hint = add(actions,'button','Un indice');
     hint.onclick = () => {

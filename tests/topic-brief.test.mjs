@@ -16,7 +16,7 @@ test('Gym and Café reuse the same brief without suggesting grammar tiles for pl
 });
 
 test('a proposed category can find a visual reference without acquiring a curriculum',()=>{
-  const data={title:'Nombres et quantités',keywords:['répétition','distance','prix'],kind:'category',goal:'Compter les kilomètres.'};
+  const data={title:'Mesurer une sortie',keywords:['répétition','distance','prix'],kind:'category',goal:'Compter les kilomètres.'};
   const draft=brief(data);
   assert.equal(draft.reviewRequired,true);
   assert.equal(draft.art,null);
@@ -37,4 +37,22 @@ test('a weak lead stays a draft without arbitrary art',()=>{
   const draft=brief({title:'Qzzqx',kind:'subject',goal:'Tester une piste vide.'});
   assert.deepEqual(draft.references,[]);
   assert.match(worksheet(draft),/No close visual reference/);
+});
+
+test('production inventory distinguishes implemented practice from candidate links',()=>{
+  const inspect=title=>brief({title,kind:'category',goal:'Tester le matériel.'});
+  const quantities=inspect('Nombres et quantités');
+  assert.equal(quantities.production.prompts,168);
+  assert.deepEqual(quantities.production.uncovered,[]);
+  assert.deepEqual(quantities.production.roles,['sets']);
+  assert.ok(quantities.production.cached);
+  const daily=inspect('Mon quartier et mes proches');
+  assert.equal(daily.production.prompts,70);
+  assert.deepEqual(daily.production.roles,[]);
+  assert.ok(daily.production.cached);
+  assert.ok(inspect('Course à pied').production.verbCount>0);
+  const draft=inspect('Qzzqx');
+  assert.equal(draft.production,null);
+  assert.match(worksheet(draft),/Source or create bilingual cards/);
+  assert.match(worksheet(draft),/feedback, motion and sound/);
 });

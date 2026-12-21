@@ -70,6 +70,26 @@ const cues = {
   nadar: ['nager', 'en el mar', 'dans la mer', 'en la piscina', 'dans la piscine'],
   descansar: ['se reposer', 'en la hamaca', 'dans le hamac', 'en casa', 'à la maison'],
   almorzar: ['dîner', 'con amigos', 'avec des amis', 'en el centro', 'dans le centre'],
+  terminar: ['terminer', 'la sesión', 'la séance', 'el trabajo', 'le travail'],
+  cambiar: ['changer', 'de planes', 'de programme', 'de mesa', 'de table'],
+  lavar: ['laver', 'la ropa', 'le linge', 'los platos', 'la vaisselle'],
+  limpiar: ['nettoyer', 'la cocina', 'la cuisine', 'la mesa', 'la table'],
+  vender: ['vendre', 'fruta', 'des fruits', 'café colombiano', 'du café colombien'],
+  recibir: ['recevoir', 'un mensaje', 'un message', 'una invitación', 'une invitation'],
+  subir: ['monter', 'al bus', 'dans le bus', 'al mirador', 'au belvédère'],
+  bajar: ['descendre', 'del bus', 'du bus', 'en el centro', 'au centre-ville'],
+  cerrar: ['fermer', 'la puerta', 'la porte', 'la tienda', 'le magasin'],
+  entrar: ['entrer', 'al gimnasio', 'dans la salle de sport', 'al museo', 'dans le musée'],
+  responder: ['répondre', 'al mensaje', 'au message', 'a la pregunta', 'à la question'],
+  ganar: ['gagner', 'el partido', 'le match', 'la carrera', 'la course'],
+  gastar: ['dépenser', 'diez mil pesos', 'dix mille pesos', 'menos dinero', 'moins d’argent'],
+  arreglar: ['réparer', 'la bici', 'le vélo', 'la máquina', 'la machine'],
+  olvidar: ['oublier', 'las llaves', 'les clés', 'la dirección', 'l’adresse'],
+  enseñar: ['enseigner', 'español', 'l’espagnol', 'salsa', 'la salsa'],
+  enviar: ['envoyer', 'una foto', 'une photo', 'la ubicación', 'la position'],
+  compartir: ['partager', 'la cuenta', 'l’addition', 'una arepa', 'une arepa'],
+  regresar: ['rentrer', 'a casa', 'à la maison', 'al hotel', 'à l’hôtel'],
+  devolver: ['rendre', 'las llaves', 'les clés', 'el libro', 'le livre'],
 };
 
 // French uses “vous” for both usted and ustedes. Keep number for agreement.
@@ -121,6 +141,15 @@ const verbs = {
   rappeler: ['rappelle rappelles rappelle rappelons rappelez rappellent', 'rappelé', 'rappeller'],
   conduire: ['conduis conduis conduit conduisons conduisez conduisent', 'conduit', 'conduir'],
   nager: ['nage nages nage nageons nagez nagent'],
+  changer: ['change changes change changeons changez changent'],
+  nettoyer: ['nettoie nettoies nettoie nettoyons nettoyez nettoient', 'nettoyé', 'nettoier'],
+  vendre: ['vends vends vend vendons vendez vendent', 'vendu', 'vendr'],
+  recevoir: ['reçois reçois reçoit recevons recevez reçoivent', 'reçu', 'recevr'],
+  descendre: ['descends descends descend descendons descendez descendent', 'descendu', 'descendr'],
+  répondre: ['réponds réponds répond répondons répondez répondent', 'répondu', 'répondr'],
+  envoyer: ['envoie envoies envoie envoyons envoyez envoient', 'envoyé', 'enverr'],
+  partager: ['partage partages partage partageons partagez partagent'],
+  rendre: ['rends rends rend rendons rendez rendent', 'rendu', 'rendr'],
 };
 
 function french(inf, tense, subject) {
@@ -133,7 +162,7 @@ function french(inf, tense, subject) {
   if (tense === 'irA') {
     form = verbs.aller[0].split(' ')[i] + ' ' + reflexive + verb;
   } else if (tense === 'pret') {
-    const etre = reflexive || ['aller', 'venir', 'revenir', 'sortir', 'arriver'].includes(verb);
+    const etre = reflexive || ['aller', 'venir', 'revenir', 'sortir', 'arriver', 'entrer', 'monter', 'descendre', 'rentrer'].includes(verb);
     const aux = verbs[etre ? 'être' : 'avoir'][0].split(' ')[i];
     const feminine = ['ella', 'ellas'].includes(subject) ? 'e' : '';
     const plural = ['nosotros', 'ellos', 'ellas', 'ustedes'].includes(subject) ? 's' : '';

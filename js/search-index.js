@@ -36,7 +36,7 @@ for (const {id,title} of packs) {
 }
 
 // A specific dialogue query must leave the guided venue route available.
-for(const [pack,term] of [['gym','gym'],['salsa','salsa'],['theme-17','café'],['theme-21','animaux'],['theme-26','durée'],['facet-category-Oiseaux','oiseaux']]){
+for(const [pack,term] of [['gym','gym'],['salsa','salsa'],['theme-17','café'],['theme-21','animaux'],['theme-26','durée'],['theme-27','nombres'],['facet-category-Oiseaux','oiseaux']]){
   add({kind:'free',pack,title:'Dialogue libre · '+term[0].toUpperCase()+term.slice(1),subtitle:'Conversation · Pratique libre'},
     ['dialogue libre','conversation','conversation libre'].map(s=>s+' '+term).join('|'),'',12);
 }

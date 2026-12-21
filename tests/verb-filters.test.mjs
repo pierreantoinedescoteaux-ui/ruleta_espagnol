@@ -40,8 +40,12 @@ test('unknown tables never count as regular, yet explicit infinitives can match 
   assert.deepEqual(filtered(items,{ending:'-AR'}),['organizar']);
   assert.deepEqual(filtered(items,{ending:'-ER'}),['atreverse']);
   assert.deepEqual(filtered(items,{ending:'-IR'}),['asistir a']);
-  for (const initial of [{pattern:'regular'},{pattern:'irregular'},{tense:'pres'}])
-    assert.deepEqual(filtered(items,initial),[]);
+  assert.deepEqual(filtered(items,{pattern:'regular'}),['organizar']);
+  assert.deepEqual(filtered(items,{tense:'pres'}),['organizar']);
+  assert.deepEqual(filtered(items,{pattern:'irregular'}),[]);
+  const unsupported=[{es:'zqzxar',pos:'Verbe'}];
+  assert.deepEqual(filtered(unsupported,{ending:'-AR'}),['zqzxar']);
+  assert.deepEqual(filtered(unsupported,{pattern:'regular'}),[]);
 });
 
 test('inactive filters preserve mixed lists and selection works on a second subset',()=>{

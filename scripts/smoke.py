@@ -542,7 +542,8 @@ def search_navigation(page,url):
     page.click('a[aria-label="Retour aux résultats"]')
     page.wait_for_selector('#global-query')
     first('expression')
-    assert page.locator('.lex-topic').count()==6
+    page.wait_for_selector('.free-launch')
+    assert page.locator('.lex-results details').count()>0
     page.click('.lex-back')
     page.wait_for_selector('#global-query')
     first('body parts')
@@ -1010,7 +1011,7 @@ def mosaico(page,url):
     page.set_viewport_size({'width':360,'height':780})
     page.goto(url)
     page.click('#free-topics .topic-heading button')
-    page.wait_for_function("""() => [...document.querySelectorAll('#free-topics img')].filter(i=>i.naturalWidth>0).length===31""")
+    page.wait_for_function("""() => document.querySelectorAll('#free-topics img').length>=33 && [...document.querySelectorAll('#free-topics img')].every(i=>i.naturalWidth>0)""")
     assert page.locator('#free-topics .topic-strip h3').count()==8
     page.click('#free-topics [data-free=theme-7]')
     page.select_option('.topic-hub [data-verb-filter=ending]','-IR')
@@ -1233,6 +1234,49 @@ def sonidos(page, url):
     assert page.input_value('#global-query')=='prononciation'
 
 
+def rotacion(page,url):
+    page.goto(url+'#lexique')
+    page.click('.add-word')
+    page.click('.notebook-import')
+    page.fill('.notebook-dictionary input','hervir')
+    page.locator('.notebook-results button').first.click()
+    assert 'Roulette' in page.inner_text('.notebook-verb')
+    page.click('.notebook-save')
+    page.click('.lex-target .verb-button')
+    assert 'hiervo' in page.inner_text('.verb-sheet table')
+    assert 'bouillir' in page.inner_text('.verb-sheet header').lower()
+    page.click('.verb-next')
+    assert 'hirvió' in page.inner_text('.verb-sheet table')
+    page.click('.verb-close')
+    page.click('.add-word')
+    page.fill('[name=es]','¡Qué más pues!')
+    page.fill('[name=fr]','Alors, ça roule ?')
+    page.select_option('[name=pos]',label='Expression')
+    page.fill('[name=category]','Entre amis')
+    page.click('.notebook-save')
+    page.wait_for_selector('.lex-target[open]')
+    page.reload()
+    page.click('#tabs [data-v=home]')
+    page.click('#app-search')
+    page.fill('#global-query','expressions')
+    page.locator('.find-result').first.click()
+    page.click('.free-launch')
+    page.select_option('.topic-hub .flow-level','0')
+    page.click('.topic-mix')
+    assert 'Alors, ça roule ?' in page.text_content('.free-round section h2'), page.inner_text('.free-round')[:600]
+    page.click('.free-round header button:not(.quick-gear)')
+    page.click('#tabs [data-v=settings]')
+    page.select_option('[data-k=pool]','mine')
+    page.reload()
+    assert page.input_value('[data-k=pool]')=='mine'
+    page.click('#tabs [data-v=home]')
+    page.click('#btn-play')
+    page.wait_for_function("document.querySelector('#r-verb b').textContent==='hervir'")
+    page.click('#ask-verb .verb-button')
+    assert 'bouillir' in page.inner_text('.verb-sheet header').lower()
+    assert 'undefined' not in page.inner_text('.verb-sheet')
+
+
 def familias(page, url):
     page.goto(url+'#lexique')
     page.click('.add-word')
@@ -1273,7 +1317,7 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

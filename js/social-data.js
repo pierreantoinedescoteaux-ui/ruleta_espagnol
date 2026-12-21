@@ -1,8 +1,10 @@
+import { setsRole } from './quantities.js';
 import { timeRole, timeDetour } from './time-data.js';
 // Bilingual content, never branching code. The same roles can serve many
 // subjects. Nouns must fit both infinitives, including articles in both languages.
 export const roles = {
   duration:timeRole,
+  sets:setsRole,
   drink:{
     terms:[['un tinto','un café noir'],['el jugo','le jus'],['el agua','l’eau'],
       ['un chocolate caliente','un chocolat chaud'],['un café con leche','un café au lait'],
@@ -118,6 +120,7 @@ export const diversions = {
 // silently change an exercise. Only the listed bindings are live.
 export const bindings = {
   'theme-26':['duration'],
+  'theme-27':['sets'],
   'theme-18':['equipment'],
   'theme-17':['drink'],
   coffee:['drink'],
