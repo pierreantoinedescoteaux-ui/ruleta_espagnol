@@ -50,7 +50,40 @@ export function exchangeHint(turn,text) {
   return {kind:'unknown',message:spelling+'Je ne reconnais pas cette formulation.'};
 }
 
-export function mountExchange(panel,scene,st,done,onMiss) {
+// Only explicit, complete farewells end an exchange. In particular "gracias"
+// can accept a suggestion and "nos vemos el lunes" can settle a date.
+const farewells = [
+  {es:'Me tengo que ir, gracias.',fr:'Je dois y aller, merci.'},
+  {es:'¡Hasta luego!',fr:'À plus tard !'},
+  {es:'¡Chao, nos vemos!',fr:'Salut, à plus !'},
+  {es:'Tengo que irme, gracias.',fr:'Je dois y aller, merci.'},
+  {es:'Gracias, ¡hasta luego!',fr:'Merci, à plus tard !'},
+  {es:'Gracias, ¡chao!',fr:'Merci, salut !'},
+  {es:'Ya me tengo que ir.',fr:'Il faut que j’y aille.'},
+  {es:'Ya tengo que irme.',fr:'Il faut que j’y aille.'},
+  {es:'Tengo que irme.',fr:'Je dois y aller.'},
+  {es:'Me tengo que ir.',fr:'Je dois y aller.'},
+  {es:'Ya me voy.',fr:'Je m’en vais.'},
+  {es:'Me voy.',fr:'Je m’en vais.'},
+  {es:'¡Nos vemos!',fr:'À plus !'},
+  {es:'¡Hasta pronto!',fr:'À bientôt !'},
+  {es:'¡Hasta mañana!',fr:'À demain !'},
+  {es:'¡Hasta la próxima!',fr:'À la prochaine !'},
+  {es:'¡Adiós!',fr:'Au revoir !',aliases:['adios']},
+  {es:'¡Chao!',fr:'Salut !',aliases:['chau']},
+];
+const goodbye={es:'¡Que te vaya bien!',fr:'Bonne continuation !'};
+export function farewellIntent(turn,text,candidates=[]) {
+  const match=farewells.find(line=>choiceIndex(text,[line.es,...(line.aliases || [])])>=0);
+  if (!match) return null;
+  // An active lesson answer takes precedence. Conflicting speech hypotheses
+  // are left for comparison instead of silently changing the conversation.
+  const answers=turn.options.flatMap(option=>[option.es,...(option.alternatives || [])]);
+  if ([text,...candidates].some(t=>answers.some(es=>choiceIndex(t,[es])===0))) return null;
+  return match;
+}
+
+export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
   const dialog=panel.closest('dialog');
   const root=add(panel,'div','exchange');
   const history=[];
@@ -110,6 +143,16 @@ export function mountExchange(panel,scene,st,done,onMiss) {
     root.replaceChildren();
     if (dialog) dialog.scrollTop=0;
   }
+  // Reveal the controls without scrolling the partner's latest question
+  // behind the sticky header, even at large text sizes. The rest of the
+  // conversation stays directly above, with no fixed overlay over choices.
+  function frameTurn(log) {
+    if (!dialog || dialog.scrollHeight<=dialog.clientHeight) return;
+    const latest=log.lastElementChild || root.querySelector('.exchange-heading');
+    const top=dialog.querySelector('header')?.getBoundingClientRect().bottom ?? dialog.getBoundingClientRect().top;
+    // Allow for the 8px entrance animation on the incoming line.
+    dialog.scrollTop+=Math.max(0,latest.getBoundingClientRect().top-top-12);
+  }
   function finish() {
     const outcome=missed ? 'miss' : self ? 'self' : assisted ? 'help' : 'right';
     if (outcome==='right') window.dispatchEvent(new CustomEvent('answer-feedback',{detail:{right:true}}));
@@ -139,7 +182,11 @@ export function mountExchange(panel,scene,st,done,onMiss) {
     for (const [item,who] of lines) bubble(log,item,who);
     history.push(...lines);
     if (lines.length) playAnswer(lines.map(([item])=>item.es));
-    if (!turn) return finish();
+    if (!turn) {
+      finish();
+      frameTurn(log);
+      return;
+    }
 
     const heading=add(root,'div','exchange-heading');
     const instruction=add(heading,'h2','exchange-goal',turn.instruction);
@@ -177,11 +224,31 @@ export function mountExchange(panel,scene,st,done,onMiss) {
       openChoices(list.hidden);
     });
     button(tools,'exchange-unknown','Je ne sais pas',()=>reveal('miss'));
+    const leave=button(tools,'exchange-leave','👋',()=>{
+      pauseVoice();
+      openFarewells(exits.hidden);
+    });
+    leave.title='Dire au revoir';
+    leave.setAttribute('aria-label',leave.title);
+    leave.setAttribute('aria-expanded','false');
+    const exits=add(form,'div','exchange-farewells');
+    exits.hidden=true;
+    add(exits,'b','','Dire au revoir');
+    for(const phrase of farewells.slice(0,3))optionButton(exits,phrase,()=>leaveEarly(phrase));
+    function openFarewells(open) {
+      if(open)openChoices(false);
+      exits.hidden=!open;
+      leave.setAttribute('aria-expanded',String(open));
+      if(open)exits.scrollIntoView({block:'nearest'});
+    }
     const list=add(form,'div','exchange-options');
     list.hidden=true;
     toggle.setAttribute('aria-expanded','false');
     function openChoices(open) {
-      if (open) assisted=true;
+      if (open) {
+        openFarewells(false);
+        assisted=true;
+      }
       list.hidden=!open;
       toggle.setAttribute('aria-expanded',String(open));
       toggle.textContent=open ? 'Masquer les choix' : 'Choix';
@@ -195,6 +262,30 @@ export function mountExchange(panel,scene,st,done,onMiss) {
     }
     const allowed=i=>turn.target==null || turn.target===i;
     let settled=false;
+    function leaveEarly(phrase) {
+      if (settled || stopped || !form.isConnected) return;
+      settled=true;
+      reset();
+      const log=add(root,'div','exchange-current exchange-goodbye');
+      log.setAttribute('aria-live','polite');
+      bubble(log,phrase,'exchange-mine');
+      const farewellReply=scene.tone==='polite'?{...goodbye,es:'¡Que le vaya bien!'}:goodbye;
+      bubble(log,farewellReply,'exchange-reply');
+      playAnswer([phrase.es,farewellReply.es]);
+      // This is a voluntary exit. No scene choice, grade or checkpoint.
+      // Misses already passed to onMiss stay recorded.
+      const end=button(root,'exchange-leave-end quiz-next','Terminer',()=>{
+        if(stopped)return;
+        dispose();
+        dialog?.close();
+      });
+      if(onLeave)button(root,'exchange-leave-next quiz-back','Continuer la pratique',()=>{
+        if(stopped)return;
+        dispose();
+        onLeave();
+      });
+      end.focus({preventScroll:true});
+    }
     function recordMiss() {
       missed=true;
       for (const es of turn.targets || []) {
@@ -284,12 +375,19 @@ export function mountExchange(panel,scene,st,done,onMiss) {
       const text=field.value.trim();
       if (!text) return;
       pauseVoice();
+      const farewell=farewellIntent(turn,text);
+      if (farewell) return leaveEarly(farewell);
       const index=matchIntent(turn,text);
       if (index<0) return compare();
       choose(index,false,text);
     };
     function bind(auto) {
       stopMic=voiceInput(mic,(text,candidates)=>{
+        const farewell=farewellIntent(turn,text,candidates);
+        if (farewell) {
+          leaveEarly(farewell);
+          return true;
+        }
         const index=matchIntent(turn,text,candidates);
         if (index<0 || !allowed(index)) {
           field.value=text;
@@ -302,6 +400,7 @@ export function mountExchange(panel,scene,st,done,onMiss) {
     }
     restoreMic=()=>{if (!mic.childElementCount && form.isConnected) bind(false)};
     bind(true);
+    frameTurn(log);
   }
   show();
   return dispose;

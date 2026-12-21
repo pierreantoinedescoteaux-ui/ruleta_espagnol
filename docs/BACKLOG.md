@@ -6,7 +6,7 @@
 
 Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are topic references.
 
-- **Practice depth.** Add branching social encounters to Gym and Salsa using their sentence vocabulary. Track single-prompt words in the first three packs and prioritize those for variation. Keep coverage and licensing reports. Test hint timing on a second visit and calibrate grammar support from repeated independent production.
+- **Practice depth.** Expand the shared planner to more social goals and speaker styles. Avoid scheduling a meeting in every exchange. Prioritize new patterns over new venues. Track single-prompt words in the first three packs and prioritize those for variation. Keep coverage and licensing reports. Test hint timing on a second visit and calibrate grammar support from repeated independent production.
 - **Speech quality.** Try Spanish dictation on a real phone in silence and over music. Verify permission, auto-start, interruption, corrections and opt-out across saved previews. Revisit local ASR only after measuring the gap. Intonation would need separate evidence.
 - **Real phone.** Check warm-up comprehension, Sprint mix, motion, and returning from speech. Verify that a missed word should leave the next Sprint until recalled again.
 - **Pictures.** Test a small licensed set for concrete meanings. See [candidate IDs and budget](LEARNING-GRID.md#evidence). Keep a text-only fallback and check whether a picture actually improves recognition before expanding.
@@ -44,7 +44,8 @@ Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are t
 ## 3. Interaction and rewards
 
 - Test real microphone recognition on the learner’s phone, especially short replies, opt-in automatic listening and returning from search. Preserve manual input.
-- Trial licensed expressive Colombian voices with French captions. Expand adaptive salsa, bachata and merengue arrangements. Use a small movement during practice and a larger dance finale at a unit gate. Always support quiet play.
+- **Voiced celebrations across modes.** See [source audit](VOICE-SOURCES.md). Mosaico 1.18 • A correct answer can show ¡Vamos! with its French translation while no one says it. The shared popup in `js/rewards.js` has no voice playback. Source a small set of licensed, expressive Colombian recordings, match each clip to the on-screen phrase and vary voices across streaks and milestones. Test with music on and off, quiet play, answer narration and automatic mic restart. Avoid overlapping the learning audio or recording a cheer as a learner answer.
+- Expand adaptive salsa, bachata and merengue arrangements. Use a small movement during practice and a larger dance finale at a unit gate. Always support quiet play.
 - Reuse the Ritmo Sprint dancers in general unit finales. Unlock a dancer and then a partner as answers accumulate. They dance together in time with the band, turn and hold a sparkling final pose for about one second. Keep the same outcome with reduced motion.
 - Explore interchangeable characters, city-specific props and additional countries once one city works well.
 

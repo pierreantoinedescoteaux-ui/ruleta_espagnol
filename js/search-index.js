@@ -32,6 +32,12 @@ for (const {id,title} of packs) {
     [...aliases,'phrases '+title,'phrases '+id].join('|'),'',4);
 }
 
+// A specific dialogue query must leave the guided venue route available.
+for(const [pack,term] of [['gym','gym'],['salsa','salsa'],['theme-17','café'],['theme-21','animaux']]){
+  add({kind:'free',pack,title:'Dialogue libre · '+term[0].toUpperCase()+term.slice(1),subtitle:'Conversation · Pratique libre'},
+    ['dialogue libre','conversation','conversation libre'].map(s=>s+' '+term).join('|'),'',12);
+}
+
 // Specific queries keep existing generic shortcuts short and leave the venue
 // itself first for a plain search such as "gym".
 for(const [pack,name] of [['gym','Salle de sport'],['salsa','Salsa']]){
@@ -168,7 +174,7 @@ function ranked(query) {
   const predicate = text.slice(text.indexOf(' ') + 1);
   const results = [];
   for (const {hit, names, keys, body, boost, forms} of index) {
-    if (hit.kind==='free' && ['gym','salsa'].includes(hit.pack) && !names.includes(text)) continue;
+    if(hit.kind==='free' && !packs.some(p=>p.id===hit.pack) && !names.includes(text))continue;
     if (hit.kind==='free' && !names.includes(text) &&
         !terms.some(t=>['libre','generateur','freeform','generator','phrase'].includes(t))) continue;
     // Keep plain venue searches focused even as more activities are added.
@@ -192,7 +198,7 @@ function ranked(query) {
       }
     }
     if (score && hit.kind==='free') {
-      const mode = text.includes('dialogue') ? 'talk' : text.includes('entiere') ? 'full' :
+      const mode = text.includes('dialogue') || text.includes('conversation') ? 'talk' : text.includes('entiere') ? 'full' :
         text.includes('trous') ? 'gap' : 'mix';
       results.push({score:score + boost, hit:{...hit,mode}});
     } else if (score) results.push({score:score + boost, hit});

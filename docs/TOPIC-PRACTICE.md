@@ -1,5 +1,16 @@
 # Topic practice and venue free play
 
+## Encuentro 1.19 • shared conversations
+
+Search *conversation gym*, *conversation café*, *conversation salsa* or *conversation animaux*. Start **Dialogue** on a practice tile or change the mode during a round. The Café entre amis set alternates shared plans with the existing bespoke stories. The guided Situations exercises keep their own routes.
+
+Two reusable goals cover going together now and arranging a later meeting. A learner can propose or respond, choose an activity, explain a reason, follow a related tangent and confirm or revise details. A gym partner can adjust to a sore knee. A café partner can react to a snack choice or move a meeting from a full terrace to a window. The same planner also supports a wildlife photography outing.
+
+- Start with 3–4 learner turns. Level 2 has 5–7, level 3 and Libre have 8–10. The initial probabilities of an unexpected change are 9%, 34% and 68%. These are tuning defaults. The speaker alternates informal, concise and polite language. Further humor and register variation are open.
+- Within the open practice sheet, successful and assisted decisions carry over by role. Unconfirmed answers, abandoned scenes and self-graded models never set a preference. Only the selected primary sense can earn credit. A linked noun such as *la rodilla* can change a response without affecting the Gym award.
+- Say or type *Me tengo que ir, gracias*, *Hasta luego* or another supported farewell, or tap 👋. Choose Terminer or continue with a fresh scene. Ending early preserves confirmed mistakes and awards no XP or dialogue completion. This applies to free practice exchanges, including the older packs.
+- Start at [the review protocol](RELATED.md) for a new subject. The generator is deterministic given its inputs and random seed. It accepts reviewed alternatives and offers comparison. Unrestricted conversation still belongs in Speak.
+
 **Mosaico 1.18 preview.** Accueil and Lexique share Pratique libre → Tout voir. The 26 catalog topics and four overlapping collections have independent level choices. The three most recent shelf selections appear first on the next load. Generic groups offer vocabulary Mix, choices, recall and, with four eligible cards, Sprint. Use the book for the full list. The exercise menu for a venue can open its existing situation. Search *générateur* for the three reviewed conversational packs, Course à pied, Émotions and Au café (Café entre amis on the shelf). Search *dialogue libre*, *à trous* or *phrase entière* for a specific mode.
 
 **Grouped navigation.** Tout voir keeps seven Lexique headings and a final Thèmes croisés group. The horizontal strip uses recency and alphabetical order. Every tile has its own 3D render, progress ring and name. Open Les verbes de A à Z for regularity, ending and tense filters. Filtering spans levels without changing their membership. Leaving filtered Mix returns to the active selection.

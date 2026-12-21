@@ -74,6 +74,7 @@ export function createFlow(id, st, options={}, customPack=null) {
   const {random=Math.random}=options;
   const {items,rows=[]} = customPack || bank(id);
   if (!items?.length) throw new RangeError('Ce thème ne contient aucun mot.');
+  const social=customPack?.social || [];
   const peers = choicePool(items);
   const label=text=>text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const distractors=new Map();
@@ -131,7 +132,10 @@ export function createFlow(id, st, options={}, customPack=null) {
       pool=scope;
       return;
     }
-    if(!customPack){
+    if(customPack){
+      speaking=social.map(role=>role.pool.filter(c=>scope.includes(c))).filter(p=>p.length>=2).flat();
+      supported=new Set(speaking.map(c=>c.es));
+    }else{
       supported=new Set(talkWords(id,{level}));
       speaking=prefer(items.filter(c=>supported.has(c.es)),c=>scope.includes(c));
     }
@@ -224,7 +228,7 @@ export function createFlow(id, st, options={}, customPack=null) {
   // interval, first from memory, then in short prompts and fuller sentences.
   function mix() {
     if (chain.length) return chain.shift();
-    const remaining=rotation(pool,'mix');
+    const remaining=rotation(customPack ? scope : pool,'mix');
     const cards=[...remaining];
     if (level) {
       const ranks=new Map(cards.map(c=>[c,priority(c)]));
@@ -258,14 +262,16 @@ export function createFlow(id, st, options={}, customPack=null) {
     // would give away the production task, so save it for a later pass.
     const full=[];
     for (const card of group) {
+      if(!byWord.has(card.es))continue;
       const multiple=byWord.get(card.es).length>1;
       const ready=recalled(card) || st.flowSkills?.[wordKey('gap',card)]?.right;
       if (multiple || !ready) chain.push({type:'gap',card});
       if (multiple || ready) full.push({type:'full',card});
     }
     chain.push(...full);
-    if(!customPack){
-      const focus=group.find(c=>supported.has(c.es)) || choose(speaking,'talk');
+    const connection=group.find(c=>supported.has(c.es));
+    if(!customPack || connection){
+      const focus=connection || choose(speaking,'talk');
       chain.push({type:'talk',card:focus});
     }
     return chain.shift();
@@ -285,9 +291,9 @@ export function createFlow(id, st, options={}, customPack=null) {
     return {type:mode,card:draw(pool,mode,cards=>focusPool(cards))};
   }
 
-  const available=customPack ? types.slice(0,rows.length ? 4 : 2) : types;
+  const available=customPack ? types.slice(0,!rows.length ? 2 : social.length ? 5 : 4) : types;
   function next(mode='mix', explicit) {
-    if (mode!=='mix' && !available.includes(mode)) {
+    if (mode!=='mix' && (!available.includes(mode) || (mode==='talk' && !speaking?.length))) {
       throw new RangeError('Mode inconnu');
     }
     turn++;

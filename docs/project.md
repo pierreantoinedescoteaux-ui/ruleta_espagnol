@@ -1,6 +1,6 @@
 # Ruleta handoff
 
-**Mosaico 1.18.0 • feature/mosaico.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Encuentro 1.19.0 • feature/encuentro.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
 
 Reviewed origin/main a66e427. Read CONTEXT.md for the original brief. The user wants a beginner-friendly first round and a more immersive Colombian setting. Preserve the existing French UI, offline support, local progress and active recall. Reuse suitable code and libraries. Prefer generated art for scenes.
 
@@ -153,3 +153,7 @@ The learner asked for easier pacing, longer microphone capture, broader review a
 ## Mosaico • grouped practice and verb filters
 
 All 30 practice sets now have miniatures. Learners can filter verb lists and drills and mark familiar words with an eye. Gym and Salsa reuse the shared scheduler with reviewed bilingual sentence rows. Existing progress keys stay in place. The next content pass should use these rows for linked conversations and increase variation for single-prompt targets.
+
+## Encuentro • reviewed conversation patterns
+
+The eight design decisions are recorded in [learner decisions](LEARNER.md) and [practice](TOPIC-PRACTICE.md). The first sequential trials joined Gym to body parts and Café to snacks. The same mechanism covers Salsa, animals and the social coffee pack. Review the [content queue](CONTENT-QUEUE.md) before expanding, then [check the generated examples](RELATED.md). The separate [voice audit](VOICE-SOURCES.md) found a possible crowd layer. No solo cheer has been shipped.

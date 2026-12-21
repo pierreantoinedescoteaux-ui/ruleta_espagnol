@@ -60,7 +60,9 @@ def main():
     print(run('git','status','--short','--branch'))
     print(run('git','log','-2','--oneline'))
     print((ROOT/'docs/RESUME.md').read_text().strip(), flush=True)
-    if args.check or args.mobile:
+    check = args.check or args.mobile
+    print(run('node', 'scripts/content-review.mjs', *(['--check'] if check else [])), flush=True)
+    if check:
         verify()
     if args.mobile:
         print(run(sys.executable,'-u','scripts/smoke.py'))

@@ -1,3 +1,4 @@
+import { socialRoles, socialLines } from './social.js';
 import { miniature } from './topic-art.js';
 import { mountVerbFilters } from './verb-filters.js';
 import { eyeButton } from './known.js';
@@ -22,15 +23,20 @@ import { verbButton } from './verb-sheet.js';
 import { hasVoice, speak } from './audio.js';
 
 const scenes = {15:'bus',16:'salsa',17:'cafe',18:'gym'};
+function practicePack(group,id,scene) {
+  const social=socialRoles(id,group.items);
+  const rows=venueLines(scene).concat(socialLines(social));
+  return {...group,id,rows,social};
+}
 const catalog = new Map(topics.map((group,i) => {
   const pack = packs.find(p=>p.id===group.pack);
   return [group, {
-    topic:pack || {...group,id:'theme-'+i,rows:venueLines(scenes[i])}, scene:scenes[i],
+    topic:pack || practicePack(group,'theme-'+i,scenes[i]), scene:scenes[i],
     authored:!!pack,
   }];
 }));
 for (const group of collections) catalog.set(group,{
-  topic:{...group,id:'collection-'+group.id}
+  topic:practicePack(group,'collection-'+group.id)
 });
 
 function add(parent,tag,text,cls) {
@@ -97,7 +103,7 @@ export function mountTopics(parent,st,save) {
 
 // Search and a venue's own shortcut start the same reviewed sentence round.
 export function openPractice(id,st,save,mode='mix'){
-  const venue=[...catalog.values()].find(entry=>entry.scene===id && entry.topic.rows?.length);
+  const venue=[...catalog.values()].find(entry=>(entry.topic.id===id || entry.scene===id) && entry.topic.rows?.length);
   return venue ? openFree(venue.topic.id,st,save,mode,venue.topic) : openFree(id,st,save,mode);
 }
 
@@ -176,7 +182,7 @@ export function openTopic(group,st,save) {
     const mix=add(actions,'button','Mix','topic-mix');
     function launch(mode) {
       if(!filtered)modal.close();
-      const pack=filtered ? {...topic,practiceItems:cards,tableTense:filters.state().tense} : topic;
+      const pack=filtered ? {...topic,practiceItems:cards,tableTense:filters.state().tense,rows:[],social:[]} : topic;
       const round=openFree(topic.id,st,save,mode,pack);
       if(filtered)round.addEventListener('close',()=>{
         progress=progression(topic,st);
@@ -185,7 +191,8 @@ export function openTopic(group,st,save) {
       });
     }
     mix.onclick=()=>launch('mix');
-    if(topic.rows?.length) add(actions,'button','Phrases','topic-phrases').onclick=()=>launch('gap');
+    if(!filtered && topic.social?.some(r=>r.pool.filter(c=>cards.includes(c)).length>=2))add(actions,'button','Dialogue','topic-talk').onclick=()=>launch('talk');
+    if(!filtered && topic.rows?.length) add(actions,'button','Phrases','topic-phrases').onclick=()=>launch('gap');
     const pool=sprintPool(cards);
     if(pool.length>=4) {
       const quiz=add(actions,'button','Quiz','topic-quiz');

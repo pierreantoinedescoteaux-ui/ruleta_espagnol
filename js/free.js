@@ -1,3 +1,4 @@
+import { socialExchange, socialRoles } from './social.js';
 import { wordGroups } from './word-building.js';
 import { eyeButton } from './known.js';
 import { createFlow, activeFilters } from './flow.js';
@@ -195,6 +196,8 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
     }
     controls.setLevel(progress.info());
   }
+  const social=pack.social || socialRoles(id,pack.items);
+  const memory=Object.create(null);
   const recentWords=[];
   const counts=new Map();
   let mode=Object.hasOwn(intervals,initial)?initial:'mix';
@@ -331,10 +334,19 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
       const {flowName,flowCity}=st.settings;
       const sequence=progress.startConversation();
       save();
-      const scene=createExchange(id,{initiator:sequence%2===0,focus:mode==='mix'?task.focus:'',
-        level:progress.info().level,sequence,
-        profile:{name:profileText(flowName),city:profileText(flowCity)}});
+      const {cards,level}=progress.scope();
+      const focus=mode==='mix'?task.focus:'';
+      // Alternate a shared outing with existing authored stories when both
+      // are available. Preserve the order of the existing story sequence.
+      const shared=social.some(r=>r.pool.filter(c=>cards.includes(c)).length>=2);
+      const useShared=shared && (customPack || (mode==='talk' && sequence%2===0));
+      const chapter=shared && !customPack && mode==='talk' ? Math.floor(sequence/2) : sequence;
+      const scene=useShared
+        ? socialExchange(social,{level,sequence:chapter,focus,scope:cards,memory})
+        : createExchange(id,{initiator:chapter%2===0,focus,level,sequence:chapter,
+          profile:{name:profileText(flowName),city:profileText(flowCity)}});
       dispose=mountExchange(panel,scene,st,(outcome,hits,misses)=>{
+        if(outcome==='right' || outcome==='help')scene.commit?.();
         task.misses=misses;
         task.hits=hits;
         const gate=record(outcome==='right' && assisted?'help':outcome,outcome==='right');
@@ -343,7 +355,7 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
         // Save a known miss immediately, even if the learner closes mid-scene.
         const card=pack.items.find(c=>c.es===word);
         if(card){recordWord(st,card,'miss');save()}
-      });
+      },()=>ask());
       return;
     }
     const {type,card,row}=task;

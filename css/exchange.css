@@ -37,7 +37,7 @@
 }
 .lex-quiz .exchange-choices-toggle {width:100%; background:#f4e6d4}
 .exchange-mic .voice-input {margin:10px 0}
-.exchange-options,.exchange-intents {display:grid; gap:7px; margin:9px 0}
+.exchange-options,.exchange-intents,.exchange-farewells {display:grid; gap:7px; margin:9px 0}
 .lex-quiz .exchange-option {
   background:white; border:1px solid #ddd1c7; text-align:left; color:var(--plum); padding:10px 12px;
 }
@@ -46,7 +46,10 @@
 @media(prefers-reduced-motion:no-preference) {
   .exchange-current .exchange-line {animation:response-in .2s ease-out}
 }
-.exchange-tools { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0 }
+.exchange-tools { display:grid; grid-template-columns:1fr 1fr 44px; gap:6px; margin:8px 0 }
+.lex-quiz .exchange-leave { background:#f4e6d4; color:var(--plum); min-height:44px; padding:0; font-size:22px }
+.lex-quiz .exchange-leave[aria-expanded=true] { background:var(--sun) }
+.lex-quiz .exchange-leave-next { margin-top:4px }
 .lex-quiz .exchange-unknown,
 .lex-quiz .exchange-notice button:not(.exchange-option) {
   padding:8px 10px;
@@ -63,3 +66,14 @@
 .exchange-reference [lang=es] { font-size:17px; font-weight:850 }
 .exchange-reference button { margin-top:6px }
 .exchange-correction { background:#fff0e9; border:1px solid #cf8697 }
+@media(max-width:380px) {
+  .lex-quiz .exchange-tools button:not(.exchange-leave) { padding-inline:3px; font-size:14px }
+}
+/* Keep the response row steady as automatic listening starts. */
+.exchange-mic .voice-input [role=status]:empty {display:block; min-height:1.35em}
+@media(max-height:740px) {
+  .exchange-current .exchange-line:not(.exchange-mine) {margin-right:0; padding:7px 6px 7px 10px}
+  .exchange-heading {margin:6px 0}
+  .free-round .exchange-goal {font-size:18px}
+  .exchange-mic .voice-input {margin:7px 0; gap:4px}
+}

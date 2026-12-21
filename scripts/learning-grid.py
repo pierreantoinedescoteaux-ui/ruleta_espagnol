@@ -30,7 +30,7 @@ assert [r[0] for r in grid["rows"]] == [r[0] for r in sheets["Feedback"]["rows"]
 colors = {"◐": ("E9DFFF", "502970"), "✓": ("CBF2E5", "06574C"), "→": ("FFE493", "603A09"),
           "+": ("FFD5DD", "9F194C"), "—": ("F7F4EF", "706673")}
 assert all(x in colors for r in grid["rows"] for x in r[1:-1])
-url = "https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/blob/feature/mosaico/docs/LEARNING-GRID.md"
+url = "https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/blob/feature/encuentro/docs/LEARNING-GRID.md"
 
 book = Workbook()
 book.remove(book.active)
@@ -54,7 +54,7 @@ for name, data in sheets.items():
         ws.merge_cells(start_row=i,start_column=1,end_row=i,end_column=n)
         paint(ws.cell(i,1,value),bg,fg,size,True)
         ws.row_dimensions[i].height=h
-    banner(1,"RULETA    /    "+name+"     •     1.12   ·   1.18 preview   ·   Proposals",37,"392039","FFFFFF",17)
+    banner(1,"RULETA    /    "+name+"     •     1.12   ·   1.19 preview   ·   Proposals",37,"392039","FFFFFF",17)
     banner(2,data["intro"],48)
     banner(3,data["foot"] or "Write suggestions in the Notes column. Click here for the source and references.",60,"FFF9EB")
     ws["A3"].hyperlink=url

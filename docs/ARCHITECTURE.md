@@ -96,3 +96,9 @@ See [progression rules](TOPIC-PRACTICE.md#approved-progression-and-initial-calib
 - `known.js` reuses existing familiarity evidence and rule preferences. Self-reported knowledge can skip the introduction. It never writes a recall grade, favorite or stage score.
 - `verb-filters.js` and `drill.js` classify conjugations using the table. A verb is irregular overall if any supported simple tense has irregular forms. The near future retains the infinitive. An unverified table may only match the ending. Keep the full pack for level persistence and supply a temporary `practiceItems` set for the scheduler, book and Sprint.
 - `venue-lines.js` expands small bilingual frames. Every target in a sentence-enabled custom pack needs compatible rows. The scheduler enables gaps and production for such packs and keeps dialogue exclusive to authored exchanges. Test every headword, partner response, French slot, alternative and retry. Add a specific search shortcut without expanding generic results.
+
+## Encuentro • 1.19.0
+
+- The editor pipeline runs from `related.mjs` through `preview-subject.mjs`. `content-review.mjs` compares stable fingerprints with the reviewed catalog. The default checkpoint lists outstanding groups. Validation requires an explicit, single-group editorial decision. See [the protocol](RELATED.md).
+- `social-data.js` supplies bilingual roles, exact sense pairs, optional serving forms, linked topics and approved bindings. `social.js` composes sentence rows and exchanges. It has no Gym, coffee or city branch. Shared utterances and controlled choices use the existing exchange UI. The scheduler retains all cards in vocabulary rotations, including meanings with no valid sentence.
+- One practice sheet owns its memory, separated by role. The generator advances only on valid choices. Early exit clears the turn without grading or committing it. Existing authored scenarios still run through `exchange.js`. Filters never alter stored tier membership.

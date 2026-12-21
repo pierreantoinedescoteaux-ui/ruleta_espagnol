@@ -947,7 +947,7 @@ def impulso(page, url):
     page.click('#free-topics [data-free=theme-21]')
     page.click('.topic-mix')
     page.wait_for_selector('.free-round .new-cue')
-    assert page.locator('.flow-mode option').count()==3
+    assert page.locator('.flow-mode option').count()==6
     page.click('.free-round .quick-gear')
     assert page.input_value('#quick-settings [data-k=advanceSeconds]')=='3'
     page.select_option('#quick-settings [name=flowPace]','2')
@@ -1042,16 +1042,52 @@ def mosaico(page,url):
         page.click(f'#free-topics [data-free=theme-{index}]')
         page.click('.topic-phrases')
         page.wait_for_selector('.free-round section[data-task="gap"] .free-line')
-        assert page.locator('.flow-mode option').count()==5
+        assert page.locator('.flow-mode option').count()==6
         flow_mode(page,'full')
         page.reload()
+
+
+def encuentro(page, url):
+    mock_speech(page)
+    page.set_viewport_size({'width':360,'height':780})
+    page.goto(url)
+    page.click('#app-search')
+    page.fill('#global-query','conversation gym')
+    page.locator('.find-result[data-kind=free]').first.click()
+    page.wait_for_selector('.exchange-input')
+    before=page.evaluate("JSON.parse(localStorage['ruleta.v1']).xp")
+    page.fill('.exchange-input','Me tengo que ir, gracias.')
+    page.click('.exchange-submit')
+    page.wait_for_selector('.exchange-goodbye')
+    page.click('.exchange-leave-next')
+    page.wait_for_selector('.exchange-input')
+    assert before==page.evaluate("JSON.parse(localStorage['ruleta.v1']).xp")
+    assert page.evaluate("!JSON.parse(localStorage['ruleta.v1']).flowSkills?.['talk|theme-18']")
+    for turn in range(5):
+        if page.is_visible('.exchange-next'): break
+        page.click('.exchange-choices-toggle')
+        page.locator('.exchange-options button').first.click()
+    page.click('.exchange-next')
+    assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).flowSkills['talk|theme-18'].help===1")
+    page.click('.exchange-leave')
+    page.locator('.exchange-farewells button').first.click()
+    page.click('.exchange-leave-end')
+    page.wait_for_selector('.free-round',state='detached')
+    page.goto(url+'#accueil')
+    page.click('#free-topics [data-free=theme-17]')
+    page.click('.topic-talk')
+    page.select_option('.flow-level','3')
+    page.wait_for_selector('.exchange-input')
+    page.click('.exchange-choices-toggle')
+    assert page.locator('.exchange-options button').count()==2
+    assert page.locator('.free-round').evaluate('el=>el.scrollWidth<=el.clientWidth')
 
 
 def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

@@ -2,6 +2,12 @@
 
 Ruleta is a French-first Spanish practice app for Colombia. Claude Code imports these instructions through CLAUDE.md. On resume, read [the current checkpoint](docs/RESUME.md), [learner decisions](docs/LEARNER.md) and [the short roadmap](docs/ROADMAP.md). Run `python3 scripts/checkpoint.py` to see branch, local changes and commits. Preserve concurrent work. Reopen only the relevant references below.
 
+## Content review on every resume
+
+Run `python3 scripts/checkpoint.py` first. It compares the catalog and related meanings with the reviewed baseline. For changed, added or deleted groups, follow [the review protocol](docs/RELATED.md) one group at a time. Review linked vocabulary, ambiguity, teaching goals and Spanish/French fit. Try `node scripts/preview-subject.mjs Gym --summary` with the relevant title, then inspect actual sample turns before accepting a group. Record the trial result and any rule improved for the next subject. Only a human or agent editing the repository can review an exported draft. Never read personal browser data or publish candidate links automatically.
+
+Keep [the learner’s content queue](docs/CONTENT-QUEUE.md) grouped by category, subject and situation. Approval for a proposed topic and editorial acceptance of its vocabulary are separate decisions. Favor reusable conversational goals and data. Add a specialized exchange only when shared patterns cannot express it. Use separate ownership for genuinely independent work such as licensed audio research.
+
 ## Before a complex feature or sprint
 
 - Read the relevant learner decisions and inspect the current behavior. Show what exists, where to try it and the proposed changes using a concrete example. For a complex feature, always identify the few decisions that could materially change the experience or the design of the system.

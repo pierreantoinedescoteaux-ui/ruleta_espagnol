@@ -1,0 +1,295 @@
+// One dialogue planner for categories, subjects and places. The renderer
+// consumes the same turn/choose protocol as the hand-authored exchanges.
+import { roles, diversions, bindings } from './social-data.js';
+
+const line=(es,fr,...alternatives)=>({es,fr,alternatives});
+const spell=([es,fr],item)=>line(es.replace('@',item.es),fr.replace('@',item.fr));
+const grammar=(inf,person=0,tense='pres')=>({inf,person,tense});
+const days=[line('el viernes','vendredi'),line('el sábado','samedi'),line('el domingo','dimanche')];
+const hours=[line('a las cuatro','à quatre heures'),line('a las cinco','à cinq heures'),line('a las seis','à six heures')];
+const without=(list,item)=>list.filter(x=>x!==item);
+const combine=(a,b)=>({...line(a.es+' '+b.es,a.fr+' '+b.fr),...(a.local?{local:a.local}:{})});
+const sample=(list,random)=>list[Math.floor(random()*list.length)];
+
+// Used by the editor for drafts and the app for approved combinations.
+// Require an exact bilingual sense, sufficient options and reviewed frames.
+const tuple=(row,n=2)=>Array.isArray(row) && row.length===n && row.every(v=>typeof v==='string' && v.trim());
+const list=(rows,n=2)=>Array.isArray(rows) && rows.length>0 && rows.every(row=>tuple(row,n));
+export function validRole(r){
+  const side=diversions[r?.side];
+  if(!r || !list(r.terms) || !list(r.actions) || !list(r.reason,4) || r.reason.length<2 ||
+     !tuple(r.question,4) || ![r.formal,r.outing,r.place,r.alternative,r.blocked,r.conflict].every(row=>tuple(row)))return false;
+  if(!side || !tuple(side.formal) || !tuple(side.prompt) || !tuple(side.frame) ||
+     !side.frame.every(x=>x.split('@').length===2) || !list(side.choices,4) || side.choices.length<2)return false;
+  if(r.surface && !Object.values(r.surface).every(v=>tuple(v)))return false;
+  const keys=r.terms.map(([es])=>r.surface?.[es]?.[0] || es);
+  return keys.length===new Set(keys).size && new Set(r.terms.map(([es])=>es)).size===keys.length;
+}
+export function matchRoles(items,library=roles) {
+  return Object.entries(library).flatMap(([key,role])=>{
+    if(!validRole(role))return [];
+    const pool=role.terms.map(([es,fr])=>items.find(c=>c.es===es && c.fr===fr)).filter(Boolean);
+    return pool.length>=2 ? [{...role,key,pool}] : [];
+  });
+}
+export function socialRoles(id,items){
+  return matchRoles(items).filter(r=>bindings[id]?.includes(r.key));
+}
+
+// Keep proposed and accepted values separate. A new practice sheet creates
+// a fresh memory object. Never store a transcript or infer a preference from
+// a rejected transcript, a model answer or a cancelled scene.
+export function socialExchange(available,{sequence=0,level=1,focus='',random=Math.random,memory={},scope}={}){
+  if(!available.length)throw new RangeError('Aucun scénario vérifié');
+  const pick=list=>sample(list,random);
+  const advanced=level===3 || level===0;
+  const novice=level===1;
+  const scoped=available.map(r=>({...r,pool:r.pool.filter(c=>!scope || scope.includes(c))})).filter(r=>r.pool.length>=2);
+  if(!scoped.length)throw new RangeError('Pas assez de choix dans ce niveau');
+  const role=scoped.find(r=>r.pool.some(c=>c.es===focus)) || scoped[sequence%scoped.length];
+  const {pool,actions,outing,place,reason,side}=role;
+  const last=memory[role.key];
+  const prior=pool.find(c=>c.es===last?.es);
+  const first=pool.find(c=>c.es===focus) || pick(without(pool,prior));
+  const other=prior && prior!==first ? prior : pick(without(pool,first));
+  const pair=random()<.5 ? [first,other] : [other,first];
+  const tone=['friendly','brief','polite'][sequence%3];
+  const polite=tone==='polite';
+  const brief=tone==='brief';
+  const conflict=random() < (novice ? .09 : advanced ? .68 : .34);
+  const switchPlace=conflict && random()<.5;
+  const recommendation=sequence%2===1;
+  const action=actions[Math.floor(sequence/Math.max(1,scoped.length))%actions.length];
+  function surface(item){
+    return role.surface?.[item.es] ? line(...role.surface[item.es]) : item;
+  }
+  const plan=item=>{
+    const {es,fr}=surface(item);
+    return line(action[0]+' '+es,action[1]+' '+fr);
+  };
+  const de=text=>(/^[aeioué]/i.test(text)?'d’':'de ')+text;
+  const intro=prior ? line('La última vez elegiste '+surface(prior).es+'.','La dernière fois, tu as choisi '+surface(prior).fr+'.') : null;
+  if(intro && polite){
+    intro.es='La última vez eligió '+surface(prior).es+'.';
+    intro.fr='La dernière fois, vous avez choisi '+surface(prior).fr+'.';
+  }
+  let agreed;
+  function ask(aim,prompt,instruction,options,form){
+    return {aim,prompt,instruction,options,grammar:form};
+  }
+  function* exchange(){
+    // A peer and a more reserved stranger can have the same communicative goal.
+    // Keep person and degree of familiarity consistent within the exchange.
+    const opening=polite ? line('¿Qué le gustaría hacer '+place[0]+'?', 'Que voudriez-vous faire '+place[1]+' ?')
+      :brief ? line('¿Qué hacemos '+place[0]+'?', 'On fait quoi '+place[1]+' ?')
+      :line('¿Qué te gustaría hacer '+place[0]+'?', 'Qu’est-ce que tu aimerais faire '+place[1]+' ?');
+    const start=sequence%4===1;
+    const lead=recommendation
+      ? polite ? line('¿Qué me recomienda hacer '+place[0]+'?', 'Que me conseillez-vous de faire '+place[1]+' ?')
+        : line('¿Qué me recomiendas hacer '+place[0]+'?', 'Que me conseilles-tu de faire '+place[1]+' ?')
+      : opening;
+    const greeting=polite ? line('Buenas tardes.', 'Bonjour.') : line('¡Hola!', 'Salut !');
+    const openingLine=intro ? combine(intro,lead) : lead;
+    const preference=pair.map(c=>{
+      const v=plan(c);
+      const option=recommendation && !start ?
+        line('Recomiendo '+v.es+'.', 'Je conseille '+de(v.fr)+'.', (polite?'Le':'Te')+' recomiendo '+v.es+'.') :
+        start ? line('¿Qué tal si vamos a '+v.es+'?', 'Et si on allait '+v.fr+' ?', '¿Vamos a '+v.es+'?')
+        :line('Quiero '+v.es+'.','Je veux '+v.fr+'.','Me gustaría '+v.es+'.','Prefiero '+v.es+'.');
+      return {...option,word:c.es};
+    });
+    const choice=yield ask('Faire un choix',start?undefined:brief?openingLine:combine(greeting,openingLine),
+      (start?'Propose une activité':recommendation?'Fais une recommandation':'Dis ce que tu préfères')+' · '+pair.map(c=>surface(c).fr).join(' ou ')+'.',
+      preference,start?grammar('ir',3):recommendation?undefined:grammar('querer'));
+    const selected=pair[choice];
+    const chosen=plan(selected);
+    let reaction=line('¡Listo! Vamos a '+chosen.es+'.','D’accord ! On va '+chosen.fr+'.');
+    if(!novice && tone==='friendly'){
+      reaction={...line('¡De una! Vamos a '+chosen.es+'.','Carrément ! On va '+chosen.fr+'.'),
+        local:{es:'¡De una!',fr:'Carrément !',neutral:'¡Claro que sí!',region:'Colombie',register:'familier',relationship:'entre amis',function:'accepter avec enthousiasme'}};
+    }
+    if(!novice){
+      const why=yield ask('Expliquer sa motivation',combine(reaction,polite?line('¿Por qué le interesa?', 'Pourquoi cela vous intéresse-t-il ?')
+        :brief?line('¿Por qué?', 'Pourquoi ?'):line('Cuéntame, ¿por qué te interesa?', 'Dis-moi, pourquoi ça t’intéresse ?')),
+        'Explique ce qui te motive.',reason.map(([es,fr])=>line(es,fr)));
+      reaction=line(...reason[why].slice(2));
+    }
+    // A linked vocabulary set adds a bounded detour, never a new grading target.
+    if(side && (advanced || (!novice && random()<.65))){
+      const tangent=diversions[side];
+      const a=pick(tangent.choices), b=pick(without(tangent.choices,a));
+      const options=[a,b].map(([es,fr])=>spell(tangent.frame,{es,fr}));
+      const response=yield ask('Faire une parenthèse',combine(reaction,line(...(polite?tangent.formal:tangent.prompt))),
+        'Choisis une réponse · '+[a[1],b[1]].join(' ou ')+'.',options);
+      reaction=line(...[a,b][response].slice(2));
+    }
+    if(advanced){
+      const extra=role.question;
+      const index=yield ask('Relancer',reaction,'Pose une question pour mieux connaître la personne.',[
+        line(...(polite?role.formal:extra.slice(0,2))),
+        polite?line('¿Viene aquí a menudo?', 'Vous venez souvent ici ?'):line('¿Vienes mucho por aquí?', 'Tu viens souvent ici ?', '¿Vienes aquí a menudo?'),
+      ]);
+      reaction=index===0?line(...extra.slice(2)):line('Sí, casi todos los fines de semana.', 'Oui, presque tous les week-ends.');
+    }
+    // The second route happens on the spot. There is no booking or calendar.
+    if(sequence%3===1 || sequence%6===3){
+      const company=yield ask('Proposer de continuer ensemble',combine(reaction,
+        polite?line('¿Le gustaría que le acompañara?', 'Voulez-vous que je vous accompagne ?')
+          :line('¿Te acompaño?', 'Je t’accompagne ?')),
+        'Accepte ou propose de retrouver les autres.',[
+          line('Sí, vamos juntos.', 'Oui, allons-y ensemble.', 'Sí, gracias.', '¡Vamos!'),
+          line('Mejor vamos con el grupo.', 'Allons plutôt avec le groupe.', 'Vamos con los demás.'),
+        ]);
+      const who=company?line('con el grupo','avec le groupe'):line('juntos','ensemble');
+      let spot=place;
+      let response=company ? line('Les aviso de una vez.', 'Je les préviens tout de suite.') : line('¡Vamos!', 'Allons-y !');
+      if(conflict){
+        const alt=role.alternative;
+        const option=yield ask('Improviser',combine(response,line(role.blocked[0]+' ¿Qué hacemos?',role.blocked[1]+' Qu’est-ce qu’on fait ?')),
+          'Propose une autre option ou demande des idées.',[
+            line('¿Qué tal '+alt[0]+'?', 'Et '+alt[1]+' ?', 'Mejor '+alt[0]+'.'),
+            polite?line('¿Qué sugiere?', 'Que suggérez-vous ?'):line('¿Qué se te ocurre?', 'Tu as une idée ?'),
+          ]);
+        spot=alt;
+        response=option?line('Podemos vernos '+alt[0]+'.','On peut se retrouver '+alt[1]+'.')
+          :line('Buena idea.','Bonne idée.');
+      }
+      if(!novice){
+        const request=yield ask('Faire connaissance',response,'Demande un conseil ou une anecdote.',[
+          polite?line('¿Tiene algún consejo?', 'Avez-vous un conseil ?'):line('¿Tienes algún consejo?', 'Tu as un conseil ?'),
+          polite?line('¿Cómo conoció este lugar?', 'Comment avez-vous découvert cet endroit ?'):line('¿Cómo conociste este lugar?', 'Comment as-tu découvert cet endroit ?'),
+        ]);
+        response=request?line('Me lo recomendó una amiga.', 'Une amie me l’a recommandé.')
+          :line('Entre semana hay menos gente.', 'En semaine, il y a moins de monde.');
+      }
+      if(advanced){
+        const askBack=yield ask('Parler de ses habitudes',combine(response,polite
+          ?line('¿Es su primera vez aquí?', 'C’est votre première fois ici ?')
+          :line('¿Es tu primera vez aquí?', 'C’est ta première fois ici ?')),
+          'Dis si tu connais déjà cet endroit.',[
+            line('Sí, es mi primera vez.', 'Oui, c’est ma première fois.', 'Nunca había venido.'),
+            line('No, vengo a menudo.', 'Non, je viens souvent.', 'No, ya conozco este lugar.'),
+          ]);
+        response=askBack?line('Entonces ya conocemos el lugar.', 'Alors, on connaît déjà les lieux.')
+          :line('Yo puedo mostrar el camino.', 'Je peux montrer le chemin.');
+      }
+      const leave=yield ask('Décider quand partir',combine(response,line('¿Salimos ya?', 'On y va maintenant ?')),
+        'Pars maintenant ou demande cinq minutes.',[
+          line('Sí, vamos ya.', 'Oui, on y va.', 'Sí, ya estoy aquí.', 'Vamos.'),
+          line('Necesito cinco minutos.', 'Il me faut cinq minutes.', 'En cinco minutos.'),
+        ]);
+      agreed={...last,es:selected.es,people:who.es,place:spot[0]};
+      const timing=leave?line('En cinco minutos','Dans cinq minutes'):line('Ahora','Maintenant');
+      return line(timing.es+' vamos '+who.es+' a '+chosen.es+' '+spot[0]+'.',
+        timing.fr+', on va '+chosen.fr+' '+who.fr+' '+spot[1]+'.');
+    }
+    const dayA=pick(days.filter(d=>d.es!==last?.day)),dayB=pick(without(days,dayA));
+    const invitation=line('¿Cuándo nos vemos para '+outing[0]+'?', 'Quand est-ce qu’on se voit pour '+outing[1]+' ?');
+    const dayIndex=recommendation
+      ? yield ask('Répondre à une invitation',combine(reaction,line('¿Nos vemos '+dayA.es+' para '+outing[0]+'?', 'On se voit '+dayA.fr+' pour '+outing[1]+' ?')),
+        'Accepte ou propose un autre jour.',[
+          line('Sí, '+dayA.es+' me queda bien.', 'Oui, '+dayA.fr+' me convient.', 'Sí, claro.', polite?'Sí, de acuerdo.':'¡De una!'),
+          line('No puedo. ¿Qué tal '+dayB.es+'?', 'Je ne peux pas. Et '+dayB.fr+' ?', 'Mejor '+dayB.es+'.'),
+        ])
+      : yield ask('Proposer un jour',combine(reaction,invitation),'Propose un jour · '+dayA.fr+' ou '+dayB.fr+'.',
+        [dayA,dayB].map(d=>line('¿Nos vemos '+d.es+'?', 'On se voit '+d.fr+' ?', '¿Qué tal '+d.es+'?',d.es)));
+    const day=[dayA,dayB][dayIndex];
+    const timeA=hours.find(h=>h.es===last?.hour) || pick(hours),timeB=pick(without(hours,timeA));
+    const timeQuestion=last?.hour ? line('¡Listo, '+day.es+'! ¿Otra vez '+timeA.es+'?', 'D’accord pour '+day.fr+' ! Encore '+timeA.fr+' ?')
+      :line('Perfecto, '+day.es+'. ¿A qué hora?', 'Parfait, '+day.fr+'. À quelle heure ?');
+    const when=yield ask('Fixer une heure',timeQuestion,
+      'Choisis une heure · '+timeA.fr+' ou '+timeB.fr+'.',
+      [timeA,timeB].map(t=>line('Nos vemos '+t.es+'.','On se voit '+t.fr+'.',t.es,'¿Qué tal '+t.es+'?')));
+    let hour=[timeA,timeB][when];
+    let venue=place;
+    if(switchPlace){
+      const alt=role.alternative;
+      const where=yield ask('Changer de lieu',line(role.blocked[0]+' ¿Nos vemos '+alt[0]+'?',role.blocked[1]+' On se voit '+alt[1]+' ?'),
+        'Accepte ce lieu ou propose de te retrouver à l’entrée pour en discuter.',[
+          line('Sí, nos vemos '+alt[0]+'.','Oui, on se voit '+alt[1]+'.','Sí, me parece bien.'),
+          line('Mejor en la entrada. Ahí decidimos.','Plutôt à l’entrée. On décidera sur place.','Mejor en la entrada.'),
+        ]);
+      venue=where===0 ? alt : ['en la entrada','à l’entrée'];
+    } else if(conflict){
+      const replacement=[timeB,timeA][when];
+      const change=yield ask('Réagir à un imprévu',combine(line(...role.conflict),line('¿Mejor '+replacement.es+'?', 'Plutôt '+replacement.fr+' ?')),
+        'Accepte le changement ou garde l’heure prévue.',[
+          line('Sí, mejor '+replacement.es+'.','Oui, plutôt '+replacement.fr+'.','Sí, de acuerdo.','Mejor '+replacement.es+'.'),
+          line('Prefiero mantener la hora original.', 'Je préfère garder l’heure prévue.', 'Mejor '+hour.es+'.'),
+        ]);
+      if(change===0)hour=replacement;
+    }
+    let people=line('','');
+    if(!novice){
+      const group=yield ask('Inviter des amis',line('Listo, '+hour.es+'. ¿Invitamos a alguien más?', 'D’accord, '+hour.fr+'. On invite quelqu’un d’autre ?'), 'Choisis avec qui y aller.',[
+        line('Voy a invitar a mis amigos.', 'Je vais inviter mes amis.', 'Voy a invitar a unos amigos.'),
+        line('Mejor solo los dos.', 'Plutôt tous les deux.', 'Solo los dos.'),
+      ],grammar('ir'));
+      people=group===0?line('con tus amigos','avec tes amis'):line('solo los dos','tous les deux');
+      if(polite && group===0)people=line('con sus amigos','avec vos amis');
+    }
+    let reminder=false;
+    if(advanced){
+      const wrong=pair[1-choice];
+      const correct=pick([0,1]);
+      const options=[selected,wrong].map(c=>{
+        const {es,fr}=surface(c);
+        return {...line('No, dije '+es+'.', 'Non, j’ai dit « '+fr+' ».','Dije '+es+'.'),word:c.es};
+      });
+      if(correct)options.reverse();
+      yield {...ask('Corriger un détail',line('Una cosa… ¿dijimos que íbamos a '+plan(wrong).es+'?', 'Une seconde… on avait dit qu’on allait '+plan(wrong).fr+' ?'),
+        'Rappelle ton premier choix.',options,grammar('decir',0,'pret')),target:correct,targets:[selected.es]};
+      reminder=yield ask('Confirmer',line('¡Ah, claro! ¿Todo listo para '+day.es+'?', 'Ah oui ! Tout est prêt pour '+day.fr+' ?'),
+        'Confirme ou demande un rappel.',[line('Sí, ya está todo listo.', 'Oui, tout est prêt.', 'Todo listo.'),
+          line('¿Me recuerda la hora?', 'Vous me rappelez l’heure ?')].map((o,i)=>i && !polite ? line('¿Me recuerdas la hora?', 'Tu me rappelles l’heure ?') : o));
+    }
+    agreed={es:selected.es,day:day.es,hour:hour.es,people:people.es,place:venue[0]};
+    const detail=venue===place || venue===role.alternative ? [chosen.es,chosen.fr] :
+      ['decidir dónde '+chosen.es,'décider où '+chosen.fr];
+    return line((reminder?'¡Claro! ':'¡Listo! ')+'Nos vemos '+day.es+' '+hour.es+' '+venue[0]+(people.es?' '+people.es:'')+' para '+detail[0]+'.',
+      (reminder?'Bien sûr ! ':'D’accord ! ')+'On se voit '+day.fr+' '+hour.fr+' '+venue[1]+(people.fr?' '+people.fr:'')+' pour '+detail[1]+'.');
+  }
+  const iterator=exchange();
+  let current=iterator.next();
+  return {
+    tone, conflict, role:role.key,
+    get turn(){return current.done ? null : current.value},
+    choose(index){
+      if(current.done || !Number.isInteger(index))return null;
+      const {options,target}=current.value;
+      const selected=options[index];
+      if(!selected || (target!=null && index!==target))return null;
+      current=iterator.next(index);
+      const result=selected.word?{hits:[selected.word]}:{};
+      if(current.done)result.reply=current.value;
+      return result;
+    },
+    commit(){
+      if(agreed)memory[role.key]=agreed;
+    },
+  };
+}
+
+// For a newly reviewed role, derive sentence practice from the same
+// grammatical contract as the conversation. Do not invent a slot for
+// unrelated cards in the topic. Keep more specific authored prompts.
+export function socialLines(recipes){
+  return recipes.flatMap(role=>role.actions.flatMap(([verb,frVerb],index)=>{
+    const frames=index%2 ? [
+      ['¿Podemos '+verb+' ', 'On peut '+frVerb+' ', '?', ' ?', 'Sí, vamos juntos.', 'Oui, allons-y ensemble.'],
+      ['Quiero '+verb+' ', 'Je veux '+frVerb+' ', '.', '.', '¡Yo también!', 'Moi aussi !'],
+    ] : [
+      ['¿Quieres '+verb+' ', 'Tu veux '+frVerb+' ', '?', ' ?', 'Ahora no. ¿Más tarde?', 'Pas maintenant. Plus tard ?'],
+      ['Me gustaría '+verb+' ', 'J’aimerais '+frVerb+' ', '.', '.', '¡Qué buena idea!', 'Quelle bonne idée !'],
+    ];
+    return role.pool.flatMap(card=>{
+      const [answer,fr]=role.surface?.[card.es] || [card.es,card.fr];
+      const options=[answer,...without(role.pool,card).slice(0,3).map(c=>role.surface?.[c.es]?.[0] || c.es)];
+      return frames.map(([before,prefix,after,suffix,reply,replyFr])=>({
+        aim:before.startsWith('¿')?'Faire une proposition':'Exprimer une envie',headword:card.es,
+        es:before+answer+after,fr:prefix+fr+suffix,frame:before+'@'+after,
+        before,after,answer,options,reply,replyFr,
+      }));
+    });
+  }));
+}
