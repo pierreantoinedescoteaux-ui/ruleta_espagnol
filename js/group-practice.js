@@ -42,7 +42,9 @@ function slot(card,index){
   const verb=pos==='Verbe' && resolveVerb(es,card);
   const forms=[es,withoutArticle(es)];
   if(verb)forms.push(conjugate(verb,'pres')[card.examplePersons?.[index] ?? 0]);
-  if(['Nom','Adjectif'].includes(pos))forms.push(plural(withoutArticle(es)));
+  // Prefer the reviewed inflections when available (e.g. marrón → marrones).
+  if(pos==='Adjectif' && card.agreement)forms.push(...card.agreement.map(([form])=>form));
+  else if(['Nom','Adjectif'].includes(pos))forms.push(plural(withoutArticle(es)));
   for(const form of new Set(forms)){
     const target=keys(normalized(form)).map(m=>m[0]);
     if(!target.length || target.length>=tokens.length)continue;
@@ -77,6 +79,8 @@ export function exampleLines(items,rows=[]){
     const options=[answer];
     for(const other of observed){
       if(other.pos!==pos || other.card.fr===card.fr)continue;
+      // Keep the noun fixed across choices, e.g. medias rojas / azules.
+      if(card.agreement && (other.before!==before || other.after!==after))continue;
       const option=other.answer;
       if(!options.some(x=>normalized(x)===normalized(option)))options.push(option);
       if(options.length===4)break;

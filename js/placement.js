@@ -1,0 +1,184 @@
+import { placementPlan, placementFocus } from './placement-plan.js';
+import { allows } from './group-practice.js';
+import { needsArticle } from './review.js';
+import { targetLabel } from './target-kind.js';
+import { playAnswer } from './playback.js';
+import { renderCorrection } from './correction.js';
+import { quickWord, voiceInput } from './voice-input.js';
+
+function add(parent,tag,text,cls=''){
+  const node=document.createElement(tag);
+  node.className=cls;
+  node.textContent=text;
+  parent.append(node);
+  return node;
+}
+function button(parent,text,action,cls='quiz-back'){
+  const b=add(parent,'button',text,cls);
+  b.type='button';
+  b.onclick=action;
+  return b;
+}
+const labels={right:'Sans aide',help:'Avec aide',recognized:'Reconnu parmi les choix',miss:'À revoir'};
+
+export function mountPlacement({dialog,body},pack,st,save,progress,onPractice,shown){
+  const plan=placementPlan(pack,st,progress);
+  const bar=add(dialog,'progress','');
+  bar.setAttribute('aria-label','Fiches du test');
+  body.before(bar);
+  let stop,assisted;
+  dialog.addEventListener('studyhelp',()=>{
+    assisted=true;
+    const clue=body.querySelector('.recall-hint:empty');
+    if(clue)clue.textContent='Dictionnaire consulté · Avec aide';
+  });
+  function heading(label,title){
+    stop?.();
+    window.speechSynthesis?.cancel();
+    body.replaceChildren();
+    bar.max=plan.size || 1;
+    bar.value=plan.completed;
+    add(body,'div',label,'quiz-label');
+    const h=add(body,'h2',title);
+    h.tabIndex=-1;
+    h.focus({preventScroll:true});
+    dialog.scrollTop=0;
+  }
+  function question(){
+    const card=plan.current;
+    if(!card)return recap();
+    const total=plan.size<plan.cards.length ? ' · Échantillon sur '+plan.cards.length : '';
+    heading(pack.title+' · '+(plan.completed+1)+' / '+plan.size+total,card.fr);
+    const form=add(body,'form','');
+    assisted=shown===card;
+    const instruction=targetLabel(card)+' en espagnol'+(needsArticle(card)?' avec l’article':'');
+    add(form,'p',instruction+' · Sans chrono','article-note');
+    const field=add(form,'input','');
+    field.lang='es';
+    field.autocomplete='off';
+    field.autocapitalize='off';
+    field.spellcheck=false;
+    field.setAttribute('autocorrect','off');
+    field.placeholder='Dis ou écris ta réponse';
+    field.setAttribute('aria-label',instruction);
+    const clue=add(form,'div',assisted?'Réponse déjà montrée en pratique.':'','recall-hint');
+    clue.setAttribute('role','status');
+    const submit=add(form,'button','Vérifier','quiz-next');
+    submit.type='submit';
+    form.onsubmit=event=>{
+      event.preventDefault();
+      if(field.value.trim())finish(field.value.trim());
+    };
+    stop=voiceInput(form,text=>finish(text,{spoken:true}),'es',true,
+      {quick:quickWord(card.es),targets:[card.es]});
+    const tools=add(form,'div','','recall-actions');
+    const hint=button(tools,'Indice',()=>{
+      assisted=true;
+      clue.textContent=card.es.replace(/\p{L}+/gu,w=>w.length===1?'•':w[0]+'•'.repeat(w.length-1));
+      const options=plan.choices();
+      if(!options.length){hint.disabled=true;return}
+      hint.textContent='Voir les choix';
+      hint.onclick=()=>{
+        stop();
+        form.replaceChildren();
+        add(form,'p','Reconnaissance · Avec aide','article-note');
+        const choices=add(form,'div','','quiz-choices');
+        for(const option of options){
+          button(choices,option,()=>finish(option,{choice:true}),'').lang='es';
+        }
+        button(form,'Je ne sais pas',()=>finish(''));
+        choices.firstChild.focus({preventScroll:true});
+      };
+    },'');
+    button(tools,'Je ne sais pas',()=>finish(''),'');
+    const nav=add(body,'div','','placement-nav');
+    button(nav,'Passer',()=>{plan.skip();question()});
+    button(nav,'Bilan',recap);
+
+    function finish(text,options={}){
+      if(!dialog.open || !form.isConnected)return false;
+      const result=plan.answer(card,text,{assisted,...options});
+      if(!result){
+        if(options.spoken)field.value=text;
+        else clue.textContent='Une autre réponse est possible. Essaie un autre mot ou passe la fiche.';
+        return false;
+      }
+      stop?.();
+      save();
+      bar.max=plan.size;
+      bar.value=plan.completed;
+      nav.remove();
+      form.remove();
+      const feedback=add(body,'section','','quiz-panel'+(result==='right'?'':' revise'));
+      feedback.setAttribute('role','status');
+      add(feedback,'b',labels[result]);
+      if(result==='miss' && text)renderCorrection(feedback,text,card.es);
+      else add(feedback,'strong',card.es,'target').lang='es';
+      if(card.example && card.translation){
+        add(feedback,'p',card.example).lang='es';
+        add(feedback,'p',card.translation);
+      }
+      playAnswer(card.es);
+      const go=button(body,plan.current?'Continuer':'Voir le bilan',question,'quiz-next');
+      go.dataset.advance='off';
+      go.focus({preventScroll:true});
+      if(plan.current)button(body,'Bilan',recap);
+      dialog.scrollTop=0;
+      return true;
+    }
+  }
+  function recap(){
+    const {known,weak,untested,pending,results}=plan.summary();
+    heading(pack.title+' · Bilan',results.size?known.length+' / '+results.size+' sans aide':'Test en attente');
+    bar.hidden=true;
+    const note=results.size?'Tes réponses sont enregistrées. Les niveaux se valident en pratique.':'Aucune réponse enregistrée dans ce test.';
+    add(body,'p',note,'article-note');
+    function list(title,items,key){
+      const block=add(body,'details','','placement-list '+key);
+      add(block,'summary',title+' · '+items.length);
+      for(const card of items){
+        const row=add(block,'div',card.fr,'recap');
+        if(results.has(card)){
+          add(row,'b',card.es).lang='es';
+          if(key==='weak')add(row,'small',labels[results.get(card)]);
+        }
+      }
+    }
+    list('Acquis',known,'known');
+    list('Fragiles',weak,'weak');
+    list('Non testés',untested,'untested');
+    if(pending.length<weak.length+untested.length)
+      add(body,'small','Les mots déjà rappelés attendent leur prochaine révision.');
+    function practise(mode,selection){
+      dialog.close();
+      onPractice(mode,selection);
+    }
+    if(pending.length)button(body,'Travailler le reste · '+pending.length,()=>{
+      practise('mix',placementFocus(pack,pending,st));
+    },'quiz-next');
+    const phrases=!pack.rows || allows(pack,plan.cards,'full');
+    const advanced=phrases?'Phrase entière':'De mémoire';
+    button(body,(pack.practiceItems?'Continuer · ':'Libre · ')+advanced,()=>{
+      if(!pack.practiceItems){
+        progress.choose(0);
+        save();
+      }
+      practise(phrases?'full':'recall');
+    },pending.length?'quiz-back':'quiz-next');
+    function restart(rest){
+      shown=null;
+      bar.hidden=false;
+      plan.restart(rest);
+      question();
+    }
+    if(untested.length && results.size)button(body,'Tester les autres',()=>restart(true));
+    button(body,'Refaire le test',()=>restart(false));
+  }
+  dialog.addEventListener('close',()=>{
+    stop?.();
+    document.dispatchEvent(new Event('reviewchange'));
+  });
+  dialog.showModal();
+  question();
+  return dialog;
+}

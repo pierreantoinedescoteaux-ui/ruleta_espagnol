@@ -1,10 +1,10 @@
 // One scheduler per open topic. Only record() writes to learner state.
 // Recognition / recall and conjugation grades still belong to review and store.
-import { paces, defaultPace } from './levels.js';
+import { paces, defaultPace, validPace } from './levels.js';
 import { packs } from './free-data.js';
 import { talkWords } from './exchange.js';
 import { examples, variations } from './free-engine.js';
-import { evidenceFor, sprintReady } from './review.js';
+import { evidenceFor, needsIntro, sprintReady } from './review.js';
 import { choicePool } from './target-kind.js';
 import { keyFor } from './stars.js';
 import { flowModes } from './group-practice.js';
@@ -111,19 +111,28 @@ export function createFlow(id, st, options={}, customPack=null) {
   const issued = new WeakMap(), solvedFrame = new Map();
   const uses = new Map(), rotations = new Map();
   let level, scope, priority, supported, speaking, pace;
-  let offered=false;
+  const offered=new Set();
+  let mixTurn=0, introduced=0, relatedUsed=false, fasterRequested=false, later, pending;
+  const presented=new Set();
+  const windowSize=flowModes.mix.every;
   const attempts=[];
   let pool, byWord, fallback, chain, retries, filters;
   let turn=0, grammarHelp=0, lastRetry=0;
 
-  function configure({inf='',tense='',cards,level:stage=1,priority:rank,pace:size}={}) {
-    // Pace changes apply to the next group. Never throw away a live answer,
-    // an earned review or an unfinished group on the settings detour.
-    pace=paces.includes(size) ? size : defaultPace;
+  function configure({inf='',tense='',cards,level:stage=1,priority:rank,pace:size,later:future=[]}={}) {
+    // A pace change only adjusts the unused budget. Keep the live answer,
+    // scheduled repairs and any words waiting for their first recall.
+    const nextPace=validPace(size) ? size : defaultPace;
+    if (pace!==nextPace) {
+      fasterRequested=nextPace>pace;
+      attempts.length=0;
+    }
+    pace=nextPace;
     const scoped=Array.isArray(cards) && [1,2,3].includes(stage)
       ? [...new Set(cards)].filter(c=>items.includes(c)) : [];
     const nextScope=scoped.length ? scoped : items;
     const nextLevel=scoped.length ? stage : 0;
+    later=nextLevel ? future.filter(c=>items.includes(c) && !nextScope.includes(c)) : [];
     priority=card=>level && scope.includes(card) && rank ? rank(card) : 0;
     const f=customPack ? {inf:'',tense:''} : activeFilters(id,{flowInf:inf,flowTense:tense});
     fallback = inf!==f.inf || tense!==f.tense ? 'Filtre indisponible pour ce sujet.' : '';
@@ -139,6 +148,7 @@ export function createFlow(id, st, options={}, customPack=null) {
     distractors.clear();
     attempts.length=0;
     chain=[];
+    pending=[];
     retries=[];
     if (customPack && !rows.length) {
       pool=scope;
@@ -255,45 +265,31 @@ export function createFlow(id, st, options={}, customPack=null) {
   function newPersonal(c){
     return Number(uses.size===0 && privateCard(c) && !recalled(c));
   }
-  function mix() {
-    if (chain.length) return chain.shift();
+  function mixCards() {
     const mixed=customPack ? scope : pool;
-    const remaining=rotation(!level && !filters.inf && !filters.tense ? mixed.concat(extra) : mixed,'mix');
-    const cards=[...remaining];
-    if (level) {
-      const ranks=new Map(cards.map(c=>[c,priority(c)]));
-      cards.sort((a,b)=>ranks.get(b)-ranks.get(a));
-    }
+    return !level && !filters.inf && !filters.tense && extra.length
+      ? [...new Set(mixed.concat(extra))] : mixed;
+  }
+
+  // A fresh slot means the learner actually sees an introduction. A known
+  // mark or prior review in any other topic already makes this a review.
+  const fresh=c=>!presented.has(c) && needsIntro(st,c) && !recalled(c) && !evidenceFor(st,c).recognized;
+  const availableLater=()=>later.filter(c=>customPack || byWord.has(targetKey(c)));
+  function supply() {
+    return {here:mixCards().filter(fresh).length,later:availableLater().filter(fresh).length};
+  }
+  function ordered(cards) {
     const batch=level ? cards : shuffle(cards,random);
-    if(rankReview){
-      const scores=new Map(batch.map(c=>[c,rankReview(c)]));
-      batch.sort((a,b)=>scores.get(b)-scores.get(a));
+    const score=rankReview || priority;
+    if (level || rankReview) {
+      const ranks=new Map(batch.map(c=>[c,score(c)]));
+      batch.sort((a,b)=>ranks.get(b)-ranks.get(a));
     }
     if (!level && extra.length && uses.size===0) batch.sort((a,b)=>newPersonal(b)-newPersonal(a));
-    const group=batch.slice(0,pace);
-    for (const card of group) remaining.delete(card);
-
-    for (const card of group) {
-      const evidence=evidenceFor(st,card);
-      if (!recalled(card) && (!evidence.known && !evidence.recognized || evidence.missed) &&
-          alternatives(card).length) {
-        chain.push({type:'words',card});
-      }
-    }
-    for (const card of group) {
-      if (customPack || extra.includes(card) || !recalled(card) || struggle(st.flowSkills?.[wordKey('recall',card)])) {
-        chain.push({type:'recall',card});
-      }
-    }
-    // A gentler pace includes more retrieval of familiar material between
-    // new words. A first visit can start without any vocabulary history.
-    if (chain.length) {
-      const review=recent.filter(c=>pool.includes(c) && !group.includes(c) && recalled(c));
-      for (const card of review.slice(0,(paces.at(-1)-pace)/2)) chain.push({type:'recall',card});
-    }
-
-    if (customPack && !rows.length) return chain.shift();
-
+    return batch;
+  }
+  function applications(group) {
+    if (!rows.length || !group.length) return;
     // A singleton has only one sentence. Showing it twice in succession
     // would give away the production task, so save it for a later pass.
     const full=[];
@@ -310,6 +306,68 @@ export function createFlow(id, st, options={}, customPack=null) {
       const focus=connection || choose(speaking,'talk');
       chain.push({type:'talk',card:focus});
     }
+  }
+
+  function mix() {
+    const cards=mixCards();
+    // Opening a saved word marks it shown before its first practice.
+    // Preserve the Libre shortcut without charging a second introduction.
+    if (!level && !uses.size && extra.length) {
+      const saved=cards.find(c=>newPersonal(c) && !fresh(c));
+      if (saved) {
+        pending.push({type:'recall',card:saved});
+        return {type:'words',card:saved};
+      }
+    }
+    // Protect a weak word early even in a fast round. Scheduled repairs
+    // still take precedence and consume review slots.
+    if (mixTurn===0 && pace<windowSize) {
+      const weak=cards.find(c=>!fresh(c) && !uses.has(c) &&
+        (priority(c)===3 || evidenceFor(st,c).missed || st.wordReview?.[keyFor(c)]?.missed));
+      if (weak) return {type:'recall',card:weak};
+    }
+    // Finish applications from the previous ten when the remaining slots
+    // still cover the target. A requested increase takes effect immediately.
+    const carryOver=!fasterRequested && !introduced && (pending.length || chain.length) &&
+      mixTurn<windowSize-pace;
+    if (!carryOver && introduced<pace) {
+      fasterRequested=false;
+      let candidates=ordered(cards.filter(fresh));
+      if (!candidates.length) candidates=availableLater().filter(fresh);
+      if (candidates.length) {
+        // A reviewed relative can take one existing slot, never widen the pool.
+        const related=!relatedUsed && options.related?.(candidates,st);
+        const card=candidates.includes(related) ? related : candidates[0];
+        if (card===related) relatedUsed=true;
+        introduced++;
+        pending.push({type:'recall',card});
+        return {type:'words',card};
+      }
+    }
+    // Retrieval comes before harder tasks. Do not build an ever-growing
+    // queue of sentences at high intake. Rotate through them as space allows.
+    if (pending.length) {
+      if (!chain.length) applications(pending.map(t=>t.card).filter(c=>cards.includes(c)).slice(0,defaultPace));
+      return pending.shift();
+    }
+    if (chain.length) return chain.shift();
+
+    // With little or no fresh supply, keep reviewing without replacement.
+    const eligible=cards.filter(c=>!fresh(c));
+    const remaining=rotation(eligible.length ? eligible : cards,'mix');
+    const group=ordered([...remaining]).slice(0,defaultPace);
+    for (const card of group) {
+      remaining.delete(card);
+      const evidence=evidenceFor(st,card);
+      if (!recalled(card) && (!evidence.known && !evidence.recognized || evidence.missed) &&
+          alternatives(card).length) chain.push({type:'words',card});
+    }
+    for (const card of group) {
+      if (customPack || extra.includes(card) || !recalled(card) || struggle(st.flowSkills?.[wordKey('recall',card)])) {
+        chain.push({type:'recall',card});
+      }
+    }
+    applications(group);
     return chain.shift();
   }
 
@@ -338,6 +396,14 @@ export function createFlow(id, st, options={}, customPack=null) {
     turn++;
     const target = mode==='recall' && explicit && wordScope().find(c=>keyFor(c)===keyFor(explicit));
     const {type,card,due}=target ? {type:'recall',card:target} : plan(mode);
+    if (mode==='mix') {
+      mixTurn=(mixTurn+1)%windowSize;
+      if (!mixTurn) {
+        introduced=0;
+        relatedUsed=false;
+      }
+    }
+    if (type!=='talk') presented.add(card);
     if (recent.includes(card)) recent.splice(recent.indexOf(card),1);
     recent.push(card);
     if (recent.length>6) recent.shift();
@@ -387,20 +453,29 @@ export function createFlow(id, st, options={}, customPack=null) {
       const mode=issuance.mode==='mix' ? 'mix' : type;
       // The first Mots prompt shows the meaning. A correct guided response
       // already has its own unaided retry in the next step of this chain.
-      if (mode==='mix' && type==='words' && target==='help' &&
-          chain.some(t=>t.type==='recall' && t.card===card)) return true;
+      if (mode==='mix' && target==='help' && pending.some(t=>t.card===card)) return true;
       // Do not escalate from a missed word directly to a harder task.
-      if (mode==='mix') chain=chain.filter(t=>t.type==='talk' || t.card!==card);
+      if (mode==='mix') {
+        pending=pending.filter(t=>t.card!==card);
+        chain=chain.filter(t=>t.card!==card);
+      }
       retries=retries.filter(r=>r.card!==card || r.mode!==mode);
       retries.push({type,card,mode,due:turn+3});
     }
     return true;
   }
 
-  function offerSlowdown() {
-    if (offered || pace===paces[0] || attempts.filter(r=>r==='miss').length<3) return false;
-    offered=true;
-    return true;
+  function suggestPace() {
+    const misses=attempts.filter(r=>r==='miss').length;
+    const slower=paces.filter(n=>n<pace).at(-1);
+    const faster=paces.find(n=>n>pace);
+    const suggestion=misses>=3 ? slower :
+      attempts.length===5 && !misses ? faster : null;
+    if (!suggestion || offered.has(suggestion)) return;
+    const {here,later}=supply();
+    if (!here && !later || suggestion>pace && here+later<=pace) return;
+    offered.add(suggestion);
+    return suggestion;
   }
-  return {next,record,configure,offerSlowdown};
+  return {next,record,configure,supply,suggestPace};
 }

@@ -57,12 +57,12 @@ for (const {id,items} of packs) {
     assert.equal(st.flowSkills['talk|'+id].right,120);
   });
 
-  test(id+' · Mix stages a whole group before changing exercise types and ending with an exchange',()=>{
+  test(id+' · Mix carries early words through recall, sentences and an exchange across intake windows',()=>{
     const st=load();
     const progress=progression(packs.find(p=>p.id===id),st);
     const flow=createFlow(id,st,{...progress.scope(),random:seeded(20)});
     const tasks=[];
-    while (tasks.length<18 && tasks.at(-1)?.type!=='talk') {
+    while (tasks.length<60 && tasks.at(-1)?.type!=='talk') {
       const task=flow.next('mix');
       flow.record(task,'right');
       tasks.push(task);
@@ -71,11 +71,11 @@ for (const {id,items} of packs) {
     const cards=tasks.slice(0,4).map(t=>t.card);
     assert.equal(new Set(cards).size,4);
     for(const [start,type] of [[0,'words'],[4,'recall'],[8,'gap']]){
-      const block=tasks.slice(start,start+4);
+      const block=tasks.filter(t=>cards.includes(t.card)).slice(start,start+4);
       assert.ok(block.every(t=>t.type===type));
       assert.deepEqual(block.map(t=>t.card),cards);
     }
-    const full=tasks.slice(12,-1);
+    const full=tasks.filter(t=>t.type==='full');
     assert.ok(full.length);
     for(const t of full) {
       assert.equal(t.type,'full');
@@ -247,7 +247,7 @@ test('guided introductions do not trigger extra retries or count toward producti
     assert.equal(st.flowSkills['words|'+keyFor(card)].right,0);
   }
   assert.equal(flow.next().type,'gap');
-  assert.equal(flow.offerSlowdown(),false);
+  assert.equal(flow.suggestPace(),undefined);
 });
 
 for (const {id,items} of packs) {
@@ -275,7 +275,7 @@ for (const {id,items} of packs) {
   });
 }
 
-test('a live priority update keeps the current four-word Mix group and its chain intact',()=>{
+test('a live priority update preserves the first answer and adjusts the next available introduction',()=>{
   const cards=packs[0].items.slice(0,10);
   const state=load();
   let urgent=cards[6];
@@ -292,8 +292,8 @@ test('a live priority update keeps the current four-word Mix group and its chain
     if(task.card) seen.add(task.card);
     flow.record(task,'right');
   }
-  assert.deepEqual(new Set([...seen].slice(0,4)),new Set([cards[6],...cards.slice(0,3)]));
-  assert.equal([...seen][4],urgent);
+  assert.deepEqual([...seen],[cards[6],urgent,...cards.slice(0,3)]);
+  assert.ok(state.flowSkills['recall|'+keyFor(first.card)].right);
 });
 
 test('a new level clears pending prompts and retries, then level zero restores unrestricted practice',()=>{
@@ -390,7 +390,12 @@ test('a successful Mix learner can complete all stages across three days without
         continue;
       }
       const {card,row,type,retry}=task;
-      assert.ok(progress.scope().cards.includes(card));
+      const scope=progress.scope();
+      if(!scope.cards.includes(card)) {
+        assert.ok(scope.later.includes(card));
+        assert.ok(scope.cards.every(c=>!needsIntro(st,c)));
+        assert.ok(['words','recall'].includes(type));
+      }
       const assisted=needsIntro(st,card);
       if (assisted) observe(st,card,'shown');
       const text=type==='full' ? row.es : row?.answer || card.es;
@@ -410,60 +415,23 @@ test('a successful Mix learner can complete all stages across three days without
   }
 });
 
-test('the pace is a group size, not a new level, and a change preserves current answers',()=>{
-  const pack=packs[0];
-  for(const pace of [2,4,6]) {
-    const st=load();
-    const p=progression(pack,st);
-    p.setPace(pace);
-    const flow=createFlow(pack.id,st,p.scope());
-    const first=[];
-    for(let i=0;i<pace;i++) {
-      const t=flow.next();
-      assert.equal(t.type,'words');
-      first.push(t.card);
-      flow.record(t,'help');
-      if(i===0) {
-        p.setPace(2);
-        flow.configure(p.scope());
-      }
-    }
-    for(const card of first){
-      const t=flow.next();
-      assert.equal(t.type,'recall');
-      assert.equal(t.card,card);
-      observe(st,card,'recalled');
-      flow.record(t,'right');
-    }
-    for(let i=0;i<20;i++){
-      const t=flow.next();
-      flow.record(t,'right');
-      if(t.type==='talk') break;
-    }
-    assert.equal(flow.next().type,'words');
-    assert.equal(flow.next().type,'words');
-    assert.equal(flow.next().type,'recall');
-    assert.equal(p.info().level,1);
-  }
-});
-
 test('three confirmed Mix target misses in five scored answers offer a slower pace only once',()=>{
   const flow=createFlow('run',load(),{pace:4,random:seeded(7)});
   function answer(outcome,targetOutcome,mode='mix'){
     const task=flow.next(mode);
     task.targetOutcome=targetOutcome;
     flow.record(task,outcome);
-    return flow.offerSlowdown();
+    return flow.suggestPace();
   }
-  for(let i=0;i<5;i++)assert.equal(answer('miss',null,'words'),false);
-  for(const value of ['right','self','help']) assert.equal(answer('miss',value),false);
-  for(const value of ['miss','right','miss','right']) assert.equal(answer(value),false);
-  assert.equal(answer('miss'),true);
-  for(let i=0;i<15;i++)assert.equal(answer('miss'),false);
+  for(let i=0;i<5;i++)assert.equal(answer('miss',null,'words'),undefined);
+  for(const value of ['right','self','help']) assert.equal(answer('miss',value),undefined);
+  for(const value of ['miss','right','miss','right']) assert.equal(answer(value),undefined);
+  assert.equal(answer('miss'),2);
+  for(let i=0;i<15;i++)assert.equal(answer('miss'),undefined);
   const slow=createFlow('coffee',load(),{pace:2});
   for(let i=0;i<20;i++){
     slow.record(slow.next(),'miss');
-    assert.equal(slow.offerSlowdown(),false);
+    assert.equal(slow.suggestPace(),undefined);
   }
 });
 
@@ -546,7 +514,8 @@ test('all vocabulary shelf topics can practise Mix, Mots and De mémoire with th
     const flow=createFlow(topic.id,st,{...progress.scope(),random:seeded(14)},topic);
     for(const mode of ['mix','words','recall']) for(let i=0;i<12;i++) {
       const task=flow.next(mode);
-      assert.ok(progress.scope().cards.includes(task.card),group.title);
+      const {cards,later}=progress.scope();
+      assert.ok(cards.includes(task.card) || mode==='mix' && later.includes(task.card),group.title);
       assert.ok(['words','recall'].includes(task.type));
       if(task.type==='words') {
         assert.ok(task.options.length>=2 && task.options.length<=4);

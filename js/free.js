@@ -6,6 +6,7 @@ import { wordHints } from './word-hints.js';
 import { socialExchange, socialRoles } from './social.js';
 import { wordGroups } from './word-building.js';
 import { eyeButton, studyEntry } from './known.js';
+import { relatedCard } from './rule-links.js';
 import { createFlow, activeFilters } from './flow.js';
 import { sentenceTarget } from './free-engine.js';
 import { progression } from './levels.js';
@@ -29,6 +30,7 @@ import { needsArticle, recordWord } from './review.js';
 import { introduce } from './introduce.js';
 import { sfx, speak, hasVoice } from './audio.js';
 import { openRecall } from './recall.js';
+import { mountPlacement } from './placement.js';
 import { metadata } from './taxonomy.js';
 import { starButton, keyFor } from './stars.js';
 
@@ -192,6 +194,10 @@ export function bookEntry(body,item,st,save,{title,tense='pres',weak=false,draw}
 
 const profileText=value=>typeof value==='string'?value.trim().slice(0,36):'';
 
+export function openPlacement(pack,st,save,progress,onPractice,shown){
+  return mountPlacement(shell('Tester mes acquis','recall placement'),pack,st,save,progress,onPractice,shown);
+}
+
 export function openFree(id,st,save,initial='mix',customPack=null) {
   const pack=customPack || withLibrary(packs.find(p=>p.id===id),catalogTopics.find(t=>t.pack===id),st.notebook.cards);
   const {dialog,body}=shell(pack.title,'free-round');
@@ -200,7 +206,7 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
     {...(customPack ? {} : activeFilters(id,st.settings)),...progress.scope()};
   // A temporary filter narrows the session, never the saved level membership.
   const subset=pack.practiceItems && {...pack,items:pack.practiceItems,extraWords:[]};
-  const flow=createFlow(id,st,{...filters(),extraWords:pack.practiceItems?[]:pack.extraWords,extraRows:pack.practiceItems?[]:pack.extraRows},subset || customPack);
+  const flow=createFlow(id,st,{...filters(),related:relatedCard,extraWords:pack.practiceItems?[]:pack.extraWords,extraRows:pack.practiceItems?[]:pack.extraRows},subset || customPack);
   let unlocked=0;
   function announce(){
     if(!unlocked)return;
@@ -225,7 +231,22 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
   let task,dispose,bind,marked=false,assisted=false,queue=[];
   dialog.addEventListener('studyhelp',()=>{if(!marked)assisted=true});
   const controls=flowControls({dialog,body,pack,st,save,topic:progress,vocabularyOnly:!!customPack,
-    onMode:changeMode,
+    onMode:changeMode,getSupply:flow.supply,
+    onPlacement:()=>{
+      const shown=(marked || assisted || task.type==='words') ? task.card : null;
+      const check=openPlacement(pack,st,save,progress,(next,selection)=>{
+        if(selection){
+          dialog.close();
+          openFree(id,st,save,next,selection);
+        } else {
+          flow.configure(filters());
+          changeMode(next);
+        }
+      },shown);
+      check.addEventListener('close',()=>{
+        if(dialog.open)controls.setLevel(progress.info());
+      });
+    },
     onBook:()=>{ if(!marked)assisted=true; book(subset || pack,st,save,progress,dialog) },
     onSprint:()=>{
       const cards=pack.practiceItems || progress.scope().cards;
@@ -289,7 +310,7 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
       if(outcome==='right')for(const card of targets)recordWord(st,card,'recalled');
       update('talk',targets,outcome);
     } else update(task.type,[task.card],task.targetOutcome || outcome,task.retry);
-    if(flow.offerSlowdown()) controls.offerSlowdown();
+    if(mode==='mix') controls.offerPace(flow.suggestPace());
     const count=counter();
     count.n++;
     if(solved) {

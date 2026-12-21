@@ -98,7 +98,7 @@ export function sprintReady(st, item) {
 }
 export function needsIntro(st,item) {
   const row = evidenceFor(st,item);
-  return !row.shown && !row.known && !st.wordReview[keyFor(item.source || item)];
+  return !row.shown && !row.known && !st.wordReview?.[keyFor(item.source || item)];
 }
 export function observe(st,item,result) {
   const key = keyFor(item.source || item);

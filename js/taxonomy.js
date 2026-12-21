@@ -1,3 +1,5 @@
+import { hikingFamilies, meetingFamilies } from './trials.js';
+import { colorGroup } from './free-data.js';
 import { dailyFamilies } from './daily.js';
 import { quantityFamilies } from './quantities.js';
 import { timeFamilies } from './time-data.js';
@@ -111,7 +113,9 @@ family('Nature', {
   'Insectes': 'la mariposa',
 });
 
-family('Description', {'Couleurs':'rojo|azul|blanco|negro'});
+family('Description', {'Couleurs':colorGroup.items.map(item=>item.es).join('|')});
+family('Nature',hikingFamilies);
+family('Conversation',meetingFamilies);
 
 family('Repères temporels',timeFamilies);
 family('Compter et mesurer',quantityFamilies);
@@ -245,6 +249,14 @@ export function wordClass(label) {
 
 // Shared labels for finding groups and filing personal vocabulary.
 export const facetAliases = {
+  'Sur le sentier':'balises|trail signs|señales del sendero',
+  'Marcher ensemble':'rejoindre un groupe|walking group|caminar en grupo',
+  'Observer la faune':'observation des animaux|spotting wildlife|observar animales',
+  'Se présenter':'présentations|introductions|presentarse',
+  'Faire la conversation':'bavarder|small talk|charlar',
+  'Premier rendez-vous':'rendez-vous amoureux|first date|primera cita|refuser une invitation',
+  'Moments de la journée':'parts of the day|time of day|momentos del día',
+  Heures:'telling time|dire l’heure',
   Musculation:'pec deck|pec-deck|bench press|développé couché|écartés|squats|deadlift|push-ups|ejercicios de fuerza|strength training',
   'Famille et amis':'famille|amis|proches|family|friends|familia|amigos',
   'Goûts et sorties':'goûts|préférences|faire des plans|plans|gustos|meet up',
@@ -277,6 +289,8 @@ export const extraLabels = {
   24: 'café|coffee|café entre amis',
 };
 export const subjectAliases = {
+  29:'randonnée|rando|hiking|hike|senderismo|caminata en grupo',
+  30:'faire connaissance|rencontrer des gens|meeting people|meet people|conocer gente',
   28:'vie quotidienne|quotidien|mon quartier|mes proches|daily life|vida diaria',
   [topics.findIndex(t=>t.title==='Les couleurs')]: 'couleurs|couleur|colors|colours|colores',
   19: 'body parts|body part|body|corps|parties du corps|partie du corps|cuerpo|partes del cuerpo',

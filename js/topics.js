@@ -12,7 +12,7 @@ import { wordGroups } from './word-building.js';
 import { collections, sections, metadata, facets } from './taxonomy.js';
 import { progression } from './levels.js';
 import { topicRing } from './flow-controls.js';
-import { openFree } from './free.js';
+import { openFree, openPlacement } from './free.js';
 import { openQuiz } from './quiz.js';
 import { openRecall } from './recall.js';
 import { openSprint } from './sprint.js';
@@ -21,6 +21,8 @@ import { practiceWords } from './review.js';
 import { today } from './store.js';
 import { starButton } from './stars.js';
 import { verbButton } from './verb-sheet.js';
+import { ruleButton } from './rules.js';
+import { topicRule } from './rule-links.js';
 import { hasVoice, speak } from './audio.js';
 
 function entryFor(group,st,save){
@@ -127,6 +129,7 @@ export function openPractice(id,st,save,mode='mix'){
 export function hasTopic(group) { return catalog.has(group) || facets.includes(group) || group?.id?.startsWith('mine:'); }
 
 export function openTopic(group,st,save) {
+  const linked=topicRule(group.title);
   const entry=entryFor(group,st,save);
   const {topic,scene}=entry;
   // Keep the same shelf for everyone. Bring the last three choices within
@@ -146,6 +149,7 @@ export function openTopic(group,st,save) {
   close.setAttribute('aria-label','Fermer');
   close.onclick=()=>modal.close();
   const body=add(modal,'div','','quiz-body');
+  if(linked)body.append(ruleButton(st,save,linked,'Pratiquer la règle'));
   mountRelated(body,group,next=>{modal.close();openTopic(next,st,save)});
   const levels=add(body,'select','','flow-level');
   levels.setAttribute('aria-label','Niveau de pratique');
@@ -189,6 +193,16 @@ export function openTopic(group,st,save) {
       if (stage.level>1) add(summary,'p',stage.days+' / 3 jours de réussite sans aide en mode De mémoire.');
       if (stage.level>info.recommended) add(summary,'p','Valide d’abord le niveau '+info.recommended+'.');
     }
+    const pack=filtered ? {...topic,practiceItems:cards,tableTense:filters.state().tense,rows:[],social:[]} : topic;
+    const test=add(panel,'button','Tester mes acquis','placement-start');
+    test.setAttribute('aria-haspopup','dialog');
+    test.onclick=()=>{
+      const check=openPlacement(pack,st,save,progress,launch);
+      check.addEventListener('close',()=>{
+        if(modal.open)draw();
+        refreshTopicRings(st);
+      });
+    };
     const actions=add(panel,'div','','topic-actions');
     function attempt(type,item,outcome) {
       if (progress.info().level!==level) return;
@@ -200,10 +214,9 @@ export function openTopic(group,st,save) {
       refreshTopicRings(st);
     }
     const mix=add(actions,'button','Mix','topic-mix');
-    function launch(mode) {
+    function launch(mode,selection=pack) {
       if(!filtered)modal.close();
-      const pack=filtered ? {...topic,practiceItems:cards,tableTense:filters.state().tense,rows:[],social:[]} : topic;
-      const round=openFree(topic.id,st,save,mode,pack);
+      const round=openFree(topic.id,st,save,mode,selection);
       if(filtered)round.addEventListener('close',()=>{
         progress=progression(topic,st);
         draw();

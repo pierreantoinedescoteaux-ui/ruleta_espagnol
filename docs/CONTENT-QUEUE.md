@@ -4,9 +4,9 @@
 
 **Review by voice or text.** “Approve C01, C02 and X03. Move hiking up. Defer S08. Add a situation for joining a group run.” You can also approve just one idea in a row. IDs stay fixed as priorities change.
 
-**Current trials.** C01 counts sets, C02 covers time, and C04 has a first set of people and neighborhood words. X03 introductions could reuse these cards. Keep the remaining proposals open for the learner.
+**Current trials.** C01 counts sets, C02 covers time, and C04 has a first set of people and neighborhood words. S02 and X03 now have [playable trials](TRIALS.md) with X08 inside X03. Keep the remaining proposals open for the learner.
 
-**Decisions so far.** Test the shared generator on Gym first, then Café. The learner authorized representative trials. Use S02 and X03 with an X08 branch in the [next cycle](NEXT-CYCLE.md). Remaining proposals await review. ★ marks an extra suggestion. The starting points describe [Mosaico 1.18](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/tree/fd6bae69b60f28787aee20bcda992cdfab501901). A search filter can reuse words from several sets. It does not imply a full lesson.
+**Decisions so far.** Test the shared generator on Gym first, then Café. The learner authorized representative trials. Review the [Claves results](NEXT-CYCLE.md). Remaining proposals await review. ★ marks an extra suggestion. The starting points describe [Mosaico 1.18](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/tree/fd6bae69b60f28787aee20bcda992cdfab501901). A search filter can reuse words from several sets. It does not imply a full lesson.
 
 ## First trials
 
@@ -14,7 +14,7 @@
 |---|---|---|
 | 1 · Gym · X01 | Talk about today's workout. Mention a sore knee and change the plan. | A body part should affect the activity. Keep the agreed time. |
 | 2 · Café · X02 | Arrange a coffee. The terrace is full. Suggest another table. | Reuse the same change-of-plan logic. Keep the order and time. A sore knee is irrelevant here. |
-| 3 · Suggested · X03 | Meet someone through dance, ask where they're from and leave politely. | Reuse introductions and goodbyes away from a venue. Ending early should feel natural. |
+| 3 · Trial · X03 | Meet someone through dance, ask where they're from and leave politely. | Reuse introductions and goodbyes away from a venue. Ending early should feel natural. |
 
 After each trial, record one useful link, one missing or misleading link and the change to test next. Only add a special scenario when a shared pattern cannot express the goal.
 
@@ -25,7 +25,7 @@ A category groups useful words and expressions across subjects. Verbs, nouns and
 | ID | Vocabulary | Starting point | Proposed expansion |
 |---|---|---|---|
 | C01 | Nombres et quantités | 47 cards, five child lists and a sets dialogue | Count people, servings and repetitions. Contrast *un café*, *una serie* and *dos series*. |
-| C02 | Heure, durée et calendrier | 22 cards, 6 intervals and a route dialogue | Minutes through years, months, dates and elapsed time. Ask when, how long and how often. |
+| C02 | Heure, durée et calendrier | 34 cards and 80 examples | Minutes through years, months, dates and elapsed time. Ask when, how long and how often. |
 | C03 | Corps et sensations | Le corps en mouvement · 8 cards | Muscles, soreness, breathing and energy. Describe what hurts and where. |
 | C04 | Famille et proches | First cards in Mon quartier et mes proches | Family members, relationships, ages and terms of affection by familiarity. |
 | C05 | Pays et langues | Place phrases in Faire connaissance | Countries, nationalities, languages and where you grew up. |
@@ -45,7 +45,7 @@ A subject is something you can discuss in many places. The links suggest categor
 | ID | Subject | Starting point → next conversation | Draw from |
 |---|---|---|---|
 | S01 | Course à pied | 59 cards → discuss training goals, plan a run and compare routes | C01 C02 C03 C08 |
-| S02 | Randonnée | 4 matching trail words → compare hikes and describe a wildlife sighting | C02 C08 C09 C13 |
+| S02 | Randonnée | 19 meanings → compare routes, join a group and describe a sighting | C02 C08 C09 C13 |
 | S03 | Musique et danse | Salsa venue → explain why you prefer salsa, bachata or merengue | C07 C10 C12 |
 | S04 | Famille et vie quotidienne | Family scene → talk about relatives and routines | C02 C04 C07 |
 | S05 | Montréal et la Colombie | Place phrases and Colombian expressions → describe a neighbourhood, bagels and local traditions | C05 C06 C11 C12 |
@@ -62,12 +62,12 @@ A situation gives you a reason to speak. The same conversation can use several s
 |---|---|---|---|
 | X01 | À la salle de sport | 4 guided goals → meet a training partner and adapt a workout together | C02 C03 S01 |
 | X02 | Au café | 4 guided goals and a social pack → change a plan, continue the chat and settle up | C01 C02 C06 C12 |
-| X03 | Faire connaissance | Existing phrases → introduce yourself, ask a follow-up and say goodbye | C05 C12 S05 |
+| X03 | Faire connaissance | 20 meanings → introduce yourself, ask a follow-up and say goodbye | C05 C12 S05 |
 | X04 | En soirée | 2 Salsa goals → invite someone, accept or decline and choose a song | C07 C12 S03 |
 | X05 | Organiser une sortie | Running invitations → agree on a trail, meeting point and pace | C02 C11 S01 S02 |
 | X06 | En voyage | 3 transport goals → ask for directions and handle a missed connection | C01 C02 C11 |
 | X07 | Au restaurant | 10 cards → ask a friend what to share, compare dishes and split the bill | C01 C06 C07 |
-| X08 | Premier rendez-vous | Proposed situation → express interest, suggest an outing and respect a refusal | C07 C12 S03 |
+| X08 | Premier rendez-vous | 6 meanings inside X03 → express interest, suggest an outing and respect a refusal | C07 C12 S03 |
 | X09 | Visite culturelle | Proposed situation → choose a museum or concert and discuss it afterwards | C02 S03 S06 |
 | X10 | Parler de son métier | Proposed situation → explain a project to someone outside your field | C11 S07 S08 |
 | X11 | ★ Au marché | Proposed situation → buy produce by weight, ask the price and adjust the quantity | C01 C06 C12 |
@@ -79,3 +79,4 @@ Record only changes here. An approval covers the named proposal. Related IDs rem
 | Decision | IDs | Scope |
 |---|---|---|
 | Approved trials | X01 → X02 | Test the infrastructure in sequence and refine the links before expanding coverage. |
+| Trial | S02 X03 X08 | Test transfer across two different situations. X08 remains optional. |

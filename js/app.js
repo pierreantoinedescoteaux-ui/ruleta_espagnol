@@ -1,3 +1,4 @@
+import { openRules } from './rules.js';
 import { setupLookup } from './lookup.js';
 import { repairModel } from './repairs.js';
 import { setupGloss } from './gloss.js';
@@ -46,6 +47,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   setupStars(st, persist);
   setupPlayback(st);
   setupAdvance(st);
+  $('rules-open').onclick=()=>openRules(st,persist);
   mountTopics($('free-topics'),st,persist);
 
   const memory=setupMemory(st,persist,verbs=>startGame(false,null,null,null,verbs));
@@ -115,7 +117,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   new MutationObserver(worldSound).observe(document.body, {attributes:true,subtree:true,attributeFilter:['open']});
   $('choose').onclick = () => openDrill(st, plan => startGame(false,null,null,plan));
   const updateSearch = setupSearch({
-    st,route,startCourse,startMemory:memory.open,startWords:memory.openWords,startPhrases:(id,mode)=>openPractice(id,st,persist,mode),startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
+    st,route,startCourse,startRules:id=>openRules(st,persist,id),startMemory:memory.open,startWords:memory.openWords,startPhrases:(id,mode)=>openPractice(id,st,persist,mode),startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
   });
 
   // Re-tapping the active Lexique tab returns to the category shelf.
@@ -183,6 +185,14 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     stopVoice();
     document.querySelectorAll('dialog[open]').forEach(d=>d.close());
     window.speechSynthesis?.cancel();
+    if (location.hash.split('/')[0] === '#regles') {
+      show('home');
+      const sheet=openRules(st,persist,location.hash.split('/')[1]);
+      sheet.addEventListener('close',()=>{
+        if(location.hash.split('/')[0]==='#regles') history.replaceState({},'','#accueil');
+      },{once:true});
+      return;
+    }
     if (location.hash.split('/')[0] === '#situations') return show('contexts');
     const v = VIEWS[location.hash.slice(1)] || 'home';
     if ((v === 'play' && !game) || (v === 'done' && !finished)) { location.replace('#accueil'); return show('home'); }
@@ -880,7 +890,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 
-  setupGloss(st);
+  setupGloss(st,persist);
   function pauseMic() {
     pauseSpinMic = true;
     mic.reset();

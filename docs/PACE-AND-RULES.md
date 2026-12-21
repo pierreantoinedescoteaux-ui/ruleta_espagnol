@@ -1,6 +1,6 @@
 # Learning speed, placement and rule practice
 
-Agreed design for the [four-round delivery](NEXT-CYCLE.md). The audit is available to editors. The learner-facing changes below are pending implementation.
+Agreed design for the [four-round delivery](NEXT-CYCLE.md). The audit is available to editors. Claves implements [five rule lessons](RULE-LESSONS.md). In a topic open **Tester mes acquis**, also available from the mode list. Up to ten items are checked directly, with up to four follow-ups for uncertain areas of larger decks. Answered items persist, an interrupted queue resets. Practise the rest or enter Libre. Awards stay independent. In Mix, adjust the fresh-word target from 1 to 10 per ten prompts. Supply and necessary repairs can reduce the actual count. Existing pace 6 remains valid. The sections below preserve the original baseline and proposals.
 
 ## Learner decisions
 
@@ -9,7 +9,7 @@ Agreed design for the [four-round delivery](NEXT-CYCLE.md). The audit is availab
 - **7–9 · Rules.** Show a short visual explanation first. Practice one rule before mixing it with earlier ones. Connect it to compatible modes and lookup. Moderate proficiency in both a word and its pattern can introduce related words in any reviewed direction within the intake budget. No blanket unlock or automatic credit.
 - **10 · Distinctions.** Prefer three or four plausible alternatives. Use context and explain the distinction in French. Similar verbs, words with different connotations and grammar contrasts all use the same mechanism. See [examples](CONTRASTS.md).
 
-## What the learner found
+## Before Claves
 
 - **Already familiar.** Mes mots → Tri express records familiarity. A learner who knows colors or time wants to demonstrate what they know and move past it quickly. The original skip-test idea is in [early notes](CONTEXT.md).
 - **Learning something new.** In practice, ⚙ → Mix · rythme selects groups of 2, 4 or 6 meanings for the next series. Review cards occupy these slots too. Sprint relies on successful recall and does not introduce fresh material. A faster answer timer cannot deliver more new words.

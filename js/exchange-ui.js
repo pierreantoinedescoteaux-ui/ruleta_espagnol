@@ -55,6 +55,7 @@ export function exchangeHint(turn,text) {
 const farewells = [
   {es:'Me tengo que ir, gracias.',fr:'Je dois y aller, merci.'},
   {es:'¡Hasta luego!',fr:'À plus tard !'},
+  {es:'Me tengo que ir, ¡nos vemos!',fr:'Je dois y aller, à plus !'},
   {es:'¡Chao, nos vemos!',fr:'Salut, à plus !'},
   {es:'Tengo que irme, gracias.',fr:'Je dois y aller, merci.'},
   {es:'Gracias, ¡hasta luego!',fr:'Merci, à plus tard !'},

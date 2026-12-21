@@ -1,3 +1,5 @@
+import { ruleButton } from './rules.js';
+import { wordRule } from './rule-links.js';
 import { uniqueCards, places } from './catalog.js';
 import { VERBS, TENSES } from './verbs.js';
 import { conjugate } from './conjugate.js';
@@ -8,6 +10,12 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  alternar:'alterner / se relayer', banco:'banc / banque', gusto:'goût / plaisir',
+  usando:'usar · en train d’utiliser', acabé:'acabar · j’ai fini', dale:'vas-y / d’accord',
+  buenos:'bons · buenos días = bonjour', sentarme:'sentarse · m’asseoir',
+  muchas:'beaucoup de · muchas gracias = merci beaucoup', descanses:'descansar · que tu te reposes',
+  disfrutes:'disfrutar · que tu profites', pasada:'passée / dernière',
+  unirme:'unirse · me joindre', linda:'jolie',
   avisarte:'avisar · te prévenir', pensemos:'pensar · réfléchissons',
   press:'développé (musculation)', banca:'banc · press de banca = développé couché',
   aperturas:'écartés (musculation)', extensiones:'extensions', pecho:'poitrine / pectoraux',
@@ -27,6 +35,9 @@ const common = {
   grande:'grand / grande', última:'dernière', encantó:'encantar · me encantó = j’ai adoré',
   quedan:'quedar · il reste (au pluriel)', tardo:'tardar · je mets du temps', mediodía:'midi',
   quedo:'quedar · me quedo = je reste', corro:'correr · je cours', media:'demie / moitié',
+  medianoche:'minuit', madrugada:'fin de la nuit, avant l’aube', cuarto:'quart / quatrième / chambre',
+  tenis:'chaussures de sport / tennis', medias:'chaussettes', hija:'fille (parenté)',
+  quedas:'quedar · te quedas = tu restes',
   aprovechar:'profiter de', despejar:'dégager · despejar la mente = se changer les idées',
   así:'ainsi / comme ça', contar:'compter / raconter', vueltas:'tours', suelo:'soler · j’ai l’habitude de',
   sueles:'soler · tu as l’habitude de', suele:'soler · il / elle a l’habitude de',
@@ -35,8 +46,7 @@ const common = {
   escribirle:"écrire à quelqu’un / lui écrire", marcando:"marcar · en train de composer un numéro",
   invitamos:"invitar · on invite", invítalos:"invitar · invite-les", seamos:"ser · que nous soyons",
   bacano:'super / cool · familier en Colombie',
-  corrí:'correr · j’ai couru', prestas:'prestar · tu prêtes', rojos:'rouges', azules:'bleus / bleues',
-  negros:'noirs', blancos:'blancs', roja:'rouge', negra:'noire', blanca:'blanche',
+  corrí:'correr · j’ai couru', prestas:'prestar · tu prêtes',
   decides:'decidir · tu décides', aparece:'aparecer · apparaît', regresamos:'regresar · on revient / on est revenus',
   caminemos:'caminar · marchons', repetimos:'repetir · on répète / on a répété', hagamos:'hacer · faisons',
   comparamos:'comparar · on compare / on a comparé', tuyo:'le tien / à toi', mando:'mandar · j’envoie',
@@ -44,6 +54,11 @@ const common = {
   resultados:'résultats', sepa:'saber · que je sache / qu’il ou elle sache', terminamos:'terminar · on finit / on a fini',
   querías:'querer · tu voulais', sentiste:'sentir · tu as ressenti', encontré:'encontrar · j’ai trouvé',
   esperas:'esperar · tu attends / tu espères',
+  llueve:'llover · il pleut', larga:'longue', gira:'girar · tourne', indica:'indicar · indique',
+  pesa:'pesar · pèse', cupo:'place disponible', paramos:'parar · on s’arrête / on s’est arrêtés',
+  estas:'ces …-ci (féminin)', luis:'Luis · prénom', conocerte:'conocer · faire ta connaissance',
+  gustas:'gustar · me gustas = tu me plais', tengas:'tener · que tu aies',
+  decírmelo:'decir · me le dire',
   el:'le', la:'la', los:'les', las:'les', un:'un', una:'une', unos:'des', unas:'des',
   al:'à + le (a + el)', del:'de + le (de + el)', de:'de', a:'à / vers', en:'à / dans / en',
   y:'et', o:'ou', que:'que / qui', no:'ne… pas / non', sí:'oui', si:'si',
@@ -159,6 +174,8 @@ for (const card of uniqueCards) {
   if (!fr) continue;
   if (key !== normalize(card.es)) noun(card.es,fr);
   if (!reserved.has(key)) record(key,fr);
+  // Reuse the inflections in the translated examples, including accents.
+  for (const [form,meaning] of card.agreement || []) record(form,meaning);
 }
 for (const [es,fr] of [
   ['el paso','le pas / l’allure'],['el camino','le chemin'],['el trabajo','le travail'],
@@ -197,9 +214,15 @@ export function readingGloss({word,before='',after=''}, cards=[]) {
   if (key==='pasas' && prev==='me' && /^(?:tu|el) (?:número|contacto|teléfono)\b/u.test(normalize(after))) return sense('pasar','pasar · tu me donnes (un contact)','Verbe');
   if ((key==='peso' && next==='muerto') || (key==='muerto' && prev==='peso')) return sense('el peso muerto','le soulevé de terre');
   if ((key==='press' && /^de banca\b/u.test(normalize(after))) || (key==='banca' && /press de$/u.test(normalize(before)))) return sense('el press de banca','le développé couché');
+  if (key==='banco' && /usando este$/u.test(normalize(before))) return sense('el banco','le banc de musculation');
+  if ((key==='gusto' && prev==='mucho') || (key==='mucho' && next==='gusto')) return sense('mucho gusto','enchanté','Expression');
   if (key==='remo' && next==='con') return sense('el remo','le tirage (musculation)');
   if (key==='cuesta' && prev==='me') return sense('me cuesta','j’ai du mal à / ça me coûte','Expression');
+  if (key==='una' && /\bes la$/u.test(normalize(before))) return sense('es la una','il est une heure','Expression');
   if (key==='una' && prev==='la') return sense('a la una','à une heure','Expression');
+  if (key==='punto' && prev==='en') return sense('en punto','pile (heure précise)','Expression');
+  if (key==='cuarto' && prev==='y') return sense('y cuarto','et quart','Expression');
+  if (key==='cuarto' && prev==='menos') return sense('menos cuarto','moins le quart','Expression');
   if (key==='media' && prev==='y') return sense('y media','et demie','Expression');
   if (key==='media' && next==='hora') return sense('media hora','une demi-heure','Expression');
   if (key==='cuánto' && prev==='cada') return sense('cada cuánto','à quelle fréquence','Expression');
@@ -297,7 +320,7 @@ function tappedWord(event) {
   return {word:token.word,rect,before:text.slice(0,token.start),after:text.slice(token.end)};
 }
 
-export function setupGloss(st) {
+export function setupGloss(st,save) {
   let box;
   function close() {
     box?.remove();
@@ -317,6 +340,12 @@ export function setupGloss(st) {
     play.onclick = () => { pauseVoice(); speak(word,st.settings.rate); };
     exit.onclick = close;
     const result = panel.querySelector('[role=status]');
+    const lesson=wordRule(word);
+    if(lesson && save && !host.closest('.rule-room')){
+      const ref=ruleButton(st,save,lesson,'Voir la règle');
+      ref.addEventListener('click',close,{capture:true});
+      panel.append(ref);
+    }
     function position() {
       const width = panel.offsetWidth, height = panel.offsetHeight;
       const left = Math.max(8, Math.min(innerWidth-width-8, (rect.left+rect.right-width)/2));

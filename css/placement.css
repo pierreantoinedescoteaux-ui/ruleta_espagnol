@@ -1,0 +1,10 @@
+.topic-hub .placement-start {width:100%; margin-bottom:8px; color:var(--teal); background:white; border:1px solid currentColor}
+.placement .placement-nav {display:flex; gap:8px; margin-top:8px}
+.placement .recall-hint {overflow-wrap:anywhere}
+.placement .placement-list {border-block-start:1px solid #e1d7c0}
+.placement .placement-list summary {cursor:pointer; min-height:44px; padding:12px 0; font-weight:850}
+.placement .known summary {color:var(--teal)}
+.placement .weak summary {color:#912338}
+.placement .recap {display:grid; grid-template-columns:1fr 1fr; gap:2px 10px}
+.placement .recap small {grid-column:1/-1; color:#912338}
+.placement .untested .recap {display:block}

@@ -7,15 +7,15 @@ import { openGate, landmark } from './map.js';
 import { openDrill } from './drill.js';
 
 const icons = {
-  mywords:'book-open',memory:'arrow-counter-clockwise',sounds:'speaker-high',free:'chats',venue:'path', section:'books', topic:'notebook', collection:'heart',
+  rules:'lightbulb',mywords:'book-open',memory:'arrow-counter-clockwise',sounds:'speaker-high',free:'chats',venue:'path', section:'books', topic:'notebook', collection:'heart',
   unit:'compass', page:'map-trifold', verb:'clock-countdown', drill:'pencil', mode:'chats', roulette:'shuffle',
 };
 const suggested = ['émotions','gym','conjugaison','corps'].map(q=>suggestions(q)[0]);
-const layers = ['sounds','verb','unit','drill'];
+const layers = ['rules','sounds','verb','unit','drill'];
 
 // Store navigation only in session history. The search does not send a query
 // to a server or include it in the URL, progress record or backup.
-export function setupSearch({st,route,startCourse,startDrill,startFree,startPhrases,startMemory,startWords}) {
+export function setupSearch({st,route,startRules,startCourse,startDrill,startFree,startPhrases,startMemory,startWords}) {
   const root = document.getElementById('v-search');
   const input = document.getElementById('global-query');
   const content = document.getElementById('search-content');
@@ -51,7 +51,8 @@ export function setupSearch({st,route,startCourse,startDrill,startFree,startPhra
   };
 
   function showLayer(hit) {
-    if (hit.kind==='sounds') openSounds();
+    if (hit.kind==='rules') startRules(hit.lesson);
+    else if (hit.kind==='sounds') openSounds();
     else if (hit.kind==='verb') verbButton(hit.inf,{card:hit.card,tense:hit.tense,person:hit.person}).click();
     else if (hit.kind==='drill') openDrill(st,startDrill,hit);
     else openGate(st,startCourse,hit.unit,hit.round ?? 0);

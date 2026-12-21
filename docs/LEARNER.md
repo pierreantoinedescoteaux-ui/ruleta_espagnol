@@ -4,6 +4,9 @@ These are current instructions from the learner. A newer explicit correction win
 
 ## From a conversation to practice
 
+- Give the rules library a home shortcut, Lexique entry, search and relevant contextual links. Keep all three research catalogs expandable. Group related lessons, teach a few thoroughly and design a fitting test for each skill. Recognize a meaningful choice first, then speak or write without help. Introduce mixed practice after individual success. Never add filler options.
+- The five sample paths illustrate how people can talk. Keep adding reviewed moves in order of difficulty. In a structured exchange offer at most one optional return to a pending task. Libre may stay with a tangent. Preserve refusal, topic change and early exit.
+
 - Save a word heard in Colombia and use it in the same practice rotation as other words. Both the plus button and dictionary imports should work. A type and a matching tag may place it in multiple collections. Keep personal notes and corrections private. A new card never invalidates an earned level.
 - Reuse the same implementation wherever the behavior is shared. A better conversation step should improve every compatible topic. Report the precise change, who gets it and what still needs a reviewed example, role or recording.
 - Producing a topic means sourcing or making each component and connecting it to the app. Follow the [production checklist](TOPIC-WORKFLOW.md) for words, practice, art, movement, sound, search and testing. Keep the learner's own saves instant.

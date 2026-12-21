@@ -1,5 +1,6 @@
 // One dialogue planner for categories, subjects and places. The renderer
 // consumes the same turn/choose protocol as the hand-authored exchanges.
+import { intentExchange, validOpenings } from './intent.js';
 import { roles, diversions, bindings } from './social-data.js';
 
 const line=(es,fr,...alternatives)=>({es,fr,alternatives});
@@ -47,6 +48,10 @@ function validFollow(role,ids,f){
 }
 export function validRole(r){
   const side=diversions[r?.side];
+  if(r?.openings && !validOpenings(r.openings))return false;
+  if(r?.narrow && (!validOpenings(r.narrow.openings) || !Array.isArray(r.narrow.terms) ||
+    !list(r.terms) || !r.narrow.terms.every(term=>r.terms.some(([es])=>es===term))))return false;
+  if(r?.openings && !r.actions && !r.reason)return !!side && list(r.terms) && r.terms.length>=2 && distinct(r.terms);
   if(!r || !list(r.terms) || !list(r.reason,4) || r.reason.length<2 ||
      !tuple(r.question,4) || ![r.formal,r.outing,r.place,r.alternative,r.blocked,r.conflict].every(row=>tuple(row)))return false;
   if(!distinct(r.reason) || (r.sentenceFrames && (!list(r.sentenceFrames,4) || r.sentenceFrames.length!==4 ||
@@ -78,8 +83,10 @@ export function validRole(r){
 export function matchRoles(items,library=roles) {
   return Object.entries(library).flatMap(([key,role])=>{
     if(!validRole(role))return [];
-    const pool=role.terms.map(([es,fr])=>items.find(c=>c.es===es && c.fr===fr)).filter(Boolean);
-    return pool.length>=2 ? [{...role,key,pool}] : [];
+    const matching=terms=>terms.map(([es,fr])=>items.find(c=>c.es===es && c.fr===fr)).filter(Boolean);
+    const pool=matching(role.terms);
+    const support=matching(role.cues || []);
+    return pool.length>=2 ? [{...role,key,pool,support}] : [];
   });
 }
 export function socialRoles(id,items){
@@ -103,6 +110,12 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
   const first=pool.find(c=>c.es===focus) || pick(without(pool,prior));
   const other=prior && prior!==first ? prior : pick(without(pool,first));
   const pair=random()<.5 ? [first,other] : [other,first];
+  // A narrow strength set or a focused Mix task still needs the specific
+  // movement. In a broad setting, rotate openers with the existing activities.
+  const hasCue=!role.cues || role.support?.some(card=>!scope || scope.includes(card));
+  if(role.openings && (!role.actions || (!focus && hasCue && sequence%(role.openings.length+1)!==role.openings.length))){
+    return intentExchange(role,{sequence,level,focus,memory,scope,pair,surface});
+  }
   const tone=['friendly','brief','polite'][sequence%3];
   const polite=tone==='polite';
   const brief=tone==='brief';
@@ -238,10 +251,12 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
       const company=yield ask('Proposer de continuer ensemble',combine(reaction,
         polite?line('¿Le gustaría que le acompañara?', 'Voulez-vous que je vous accompagne ?')
           :line('¿Te acompaño?', 'Je t’accompagne ?')),
-        'Accepte ou propose de retrouver les autres.',[
+        'Accepte, propose de retrouver les autres ou décline.',[
           line('Sí, vamos juntos.', 'Oui, allons-y ensemble.', 'Sí, gracias.', '¡Vamos!'),
           line('Mejor vamos con el grupo.', 'Allons plutôt avec le groupe.', 'Vamos con los demás.'),
+          line('No, gracias. Prefiero ir por mi cuenta.', 'Non, merci. Je préfère y aller de mon côté.', 'No, gracias.'),
         ]);
+      if(company===2)return line('Está bien. ¡Hasta luego!', 'D’accord. À plus tard !');
       const who=company?line('con el grupo','avec le groupe'):line('juntos','ensemble');
       let spot=place;
       let response=company ? line('Les aviso de una vez.', 'Je les préviens tout de suite.') : line('¡Vamos!', 'Allons-y !');
@@ -287,14 +302,17 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
     }
     const dayA=pick(days.filter(d=>d.es!==last?.day)),dayB=pick(without(days,dayA));
     const invitation=line('¿Cuándo nos vemos para '+outing[0]+'?', 'Quand est-ce qu’on se voit pour '+outing[1]+' ?');
+    const decline=line('No, gracias. Otro día.', 'Non, merci. Une autre fois.', 'No, gracias.');
     const dayIndex=recommendation
       ? yield ask('Répondre à une invitation',combine(reaction,line('¿Nos vemos '+dayA.es+' para '+outing[0]+'?', 'On se voit '+dayA.fr+' pour '+outing[1]+' ?')),
-        'Accepte ou propose un autre jour.',[
+        'Accepte, propose un autre jour ou décline.',[
           line('Sí, '+dayA.es+' me queda bien.', 'Oui, '+dayA.fr+' me convient.', 'Sí, claro.', polite?'Sí, de acuerdo.':'¡De una!'),
           line('No puedo. ¿Qué tal '+dayB.es+'?', 'Je ne peux pas. Et '+dayB.fr+' ?', 'Mejor '+dayB.es+'.'),
+          decline,
         ])
-      : yield ask('Proposer un jour',combine(reaction,invitation),'Propose un jour · '+dayA.fr+' ou '+dayB.fr+'.',
-        [dayA,dayB].map(d=>line('¿Nos vemos '+d.es+'?', 'On se voit '+d.fr+' ?', '¿Qué tal '+d.es+'?',d.es)));
+      : yield ask('Proposer un jour',combine(reaction,invitation),'Propose un jour · '+dayA.fr+' ou '+dayB.fr+' · ou décline.',
+        [dayA,dayB].map(d=>line('¿Nos vemos '+d.es+'?', 'On se voit '+d.fr+' ?', '¿Qué tal '+d.es+'?',d.es)).concat(decline));
+    if(dayIndex===2)return line('No hay problema. ¡Hasta luego!', 'Pas de souci. À plus tard !');
     const day=[dayA,dayB][dayIndex];
     const timeA=hours.find(h=>h.es===last?.hour) || pick(hours),timeB=pick(without(hours,timeA));
     const timeQuestion=last?.hour ? line('¡Listo, '+day.es+'! ¿Otra vez '+timeA.es+'?', 'D’accord pour '+day.fr+' ! Encore '+timeA.fr+' ?')
@@ -395,7 +413,7 @@ const standardFrames=[
   ['Quiero @.', 'Je veux @.', '¡Yo también!', 'Moi aussi !'],
 ];
 export function socialLines(recipes){
-  return recipes.flatMap(role=>role.pool.flatMap(card=>actionsFor(role,card.es).flatMap(([verb,frVerb],index)=>{
+  return recipes.filter(role=>role.actions).flatMap(role=>role.pool.flatMap(card=>actionsFor(role,card.es).flatMap(([verb,frVerb],index)=>{
     // When an action depends on the object, keep the whole action together
     // in the gap. A treadmill can never become a distractor after « levantar ».
     const paired=!Array.isArray(role.actions);

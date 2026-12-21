@@ -8,6 +8,7 @@ import { recordWord } from '../js/review.js';
 import { suggestions } from '../js/search-index.js';
 
 const [run,feel,coffee]=packs;
+const firstColors=colorGroup.items.filter(c=>['rojo','azul','negro','blanco'].includes(c.es));
 const respond=(p,card,n=1,type='recall',outcome='right',retry=false)=>
   p.record({targets:[card],type,outcome,day:'2026-03-0'+n,retry});
 function answerAll(p,day=1){
@@ -113,7 +114,7 @@ test('reordering and additions preserve active targets and completed awards',()=
   const st=load(),p=progression(run,st);
   const original=p.scope().cards.map(keyFor);
   respond(p,p.scope().cards[0]);
-  const enlarged={...run,items:[...colorGroup.items,...run.items.slice().reverse()]};
+  const enlarged={...run,items:[...firstColors,...run.items.slice().reverse()]};
   const q=progression(enlarged,st);
   assert.deepEqual(q.scope().cards.map(keyFor),original);
   answerAll(q);
@@ -148,7 +149,7 @@ test('when a subject grows to 100, started lists stay put and unstarted tiers gr
   assert.deepEqual(progression(bigger,load()).info().stages.map(s=>s.total),[35,70,100]);
   q.choose(3);
   respond(q,q.scope().cards.at(-1));
-  const future=progression({...bigger,items:bigger.items.concat(colorGroup.items)},st);
+  const future=progression({...bigger,items:bigger.items.concat(firstColors)},st);
   assert.deepEqual(future.info().stages.map(s=>s.total),[21,70,100]);
   future.choose(0);
   assert.equal(future.scope().cards.length,104);
@@ -158,7 +159,7 @@ test('Mix pace persists by topic without changing stage or contaminating earlier
   const st=load(),p=progression(run,st);
   assert.equal(p.pace(),4);
   p.setPace(2);
-  p.setPace(5);
+  for(const invalid of [0,2.5,11,null,"5"]) p.setPace(invalid);
   assert.equal(p.scope().pace,2);
   assert.equal(progression(coffee,st).scope().pace,4);
   const restored=importData(exportData(st));

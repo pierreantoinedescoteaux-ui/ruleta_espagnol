@@ -1,3 +1,4 @@
+import { validRules } from './rule-engine.js';
 import { validProgress } from './levels.js';
 import { validSkills } from './flow.js';
 import { validRepairs } from './repairs.js';
@@ -24,7 +25,7 @@ export function previewSeed(keys,storage){
     first??=raw;
     if(data.xp || data.total || data.course || data.cafeBest!=null ||
       data.notebook?.cards?.length || Object.keys(data.notebook?.notes || {}).length ||
-      ['items','evidence','wordReview','saved','flowSkills','badges','repairs'].some(k=>Object.keys(data[k] || {}).length) ||
+      ['items','ruleProgress','evidence','wordReview','saved','flowSkills','badges','repairs'].some(k=>Object.keys(data[k] || {}).length) ||
       Object.values(data.topicProgress || {}).some(topic=>Object.keys(topic?.records || {}).length))return raw;
   }
   return first;
@@ -73,6 +74,7 @@ export function load() {
     settings: settingsWithCurrentPool(s.settings),
     notebook: validNotebook(s.notebook) ? s.notebook : {cards:[],notes:{}},
     topicProgress: validProgress(s.topicProgress) ? s.topicProgress : {},
+    ruleProgress: validRules(s.ruleProgress) ? s.ruleProgress : {},
     flowSkills: validSkills(s.flowSkills) ? s.flowSkills : {},
     repairs: validRepairs(s.repairs) ? s.repairs : [],
     evidence: validEvidence(s.evidence) ? s.evidence : {},
@@ -238,6 +240,8 @@ export function importData(text) {
   if (o.data.notebook !== undefined && !validNotebook(o.data.notebook)) throw new Error('Carnet invalide');
   o.data.topicProgress ??= {};
   if (!validProgress(o.data.topicProgress)) throw new Error('Niveaux de pratique invalides');
+  o.data.ruleProgress ??= {};
+  if (!validRules(o.data.ruleProgress)) throw new Error('Progression des règles invalide');
   o.data.flowSkills ??= {};
   if (!validSkills(o.data.flowSkills)) throw new Error('Progression de pratique invalide');
   o.data.repairs ??= [];

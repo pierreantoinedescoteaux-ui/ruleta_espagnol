@@ -102,7 +102,7 @@
   {
     "id": "theme-20",
     "title": "Paysages et sentiers",
-    "fingerprint": "48c2d0774e07b9917f9f733ef64a4b6a3c2e5ef847be0f5827ee5a18e45b7f83"
+    "fingerprint": "3f60d6b60698d801052a343bf2738146b1210286c0e36a8adfba896b1cfba182"
   },
   {
     "id": "theme-21",
@@ -122,12 +122,12 @@
   {
     "id": "theme-24",
     "title": "Au café",
-    "fingerprint": "89faa93910ec4554e16752c9597ec0851bd7e428289e30f6e2443fcd6f2f79fc"
+    "fingerprint": "00e11958b871ea0b71692460af442cde2aa436b341cd8950f291d45f9fa4b09b"
   },
   {
     "id": "theme-25",
     "title": "Les couleurs",
-    "fingerprint": "0e1b9d1311ab88e2265979e92638af5d24b33372998ff97302a1d054e0d35b6b"
+    "fingerprint": "bcab8d1730f34e71097a0c24f98a72ad284f13287a393b93f9f7ec0ca2511e47"
   },
   {
     "id": "collection-emotions",
@@ -137,7 +137,7 @@
   {
     "id": "collection-plein-air",
     "title": "En plein air",
-    "fingerprint": "2c7cda47de1379a8d0f513ea0d2dfada065a965bc1397fa7c7471b8f5d6d894e"
+    "fingerprint": "efec4f6ae39481605f1fe29c84dc2ff1103fd3f7e88f96653c3a65664df0f376"
   },
   {
     "id": "collection-mouvement",
@@ -152,7 +152,7 @@
   {
     "id": "theme-26",
     "title": "Heure et durée",
-    "fingerprint": "cad033c6ae92a3a61a427b37b6df2c438246c653d69f1853a51c2de7f2e1a759"
+    "fingerprint": "832689737892dbf93c91b6c3fe5074aba854432a794d297d20113e3bbd0a4122"
   },
   {
     "id": "theme-27",
@@ -163,5 +163,15 @@
     "id": "theme-28",
     "title": "Mon quartier et mes proches",
     "fingerprint": "279ea572deebdf4cc7594b212635219a8008c2f786828103c0e826bde1d0d613"
+  },
+  {
+    "id": "theme-29",
+    "title": "Randonnée en groupe",
+    "fingerprint": "91032e87f3428bd64c34493f88e7ab5deb7a08b73815fe386e3ead928d95a982"
+  },
+  {
+    "id": "theme-30",
+    "title": "Faire connaissance à Cali",
+    "fingerprint": "e649b7ed8abd9d79a341dc256746485672873bee08e6aacde20cce2d33c9a2f7"
   }
 ]

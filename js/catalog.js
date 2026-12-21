@@ -1,3 +1,4 @@
+import { hikingTopic, meetingTopic } from './trials.js';
 import { dailyTopic } from './daily.js';
 import { quantityTopic } from './quantities.js';
 import { timeTopic } from './time-data.js';
@@ -179,7 +180,8 @@ export const places = [
 
 // Keep existing topic positions stable for browser history.
 export const topics = [...groups, ...grammarGroups, ...wordGroups, ...vocabGroups, cafe, gym, ...natureGroups,
-  ...packs.map(pack=>({...pack,pack:pack.id,intro:'Pratique libre · '+pack.items.length+' fiches'})), colorGroup, timeTopic, quantityTopic, dailyTopic];
+  ...packs.map(pack=>({...pack,pack:pack.id,intro:'Pratique libre · '+pack.items.length+' fiches'})), colorGroup, timeTopic, quantityTopic, dailyTopic,
+  hikingTopic, meetingTopic];
 
 // A shared card can appear in several themes. Keep its original save key and metadata.
 const byKey = new Map();

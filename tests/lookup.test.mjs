@@ -27,7 +27,8 @@ test('existing cards retain priority and homonyms keep their own meanings',()=>{
 });
 
 test('dictionary headwords beat partial card results and ñ stays distinct',()=>{
-  const [row] = search('mochila');
+  assert.equal(search('mochila')[0].card.es,'la mochila');
+  const [row] = lookupWords('mochila',[{es:'mi mochila roja',fr:'mon sac rouge'}],lookup('mochila'));
   assert.equal(row.source,'dictionary');
   assert.equal(row.card.es,'mochila');
   assert.deepEqual(lookupWords('ano',[{es:'año',fr:'année'}]),[]);

@@ -7,7 +7,7 @@ const turn={options:[{es:'Sí, gracias.'},{es:'Hoy no puedo.',alternatives:['Ma�
 test('complete farewells have reviewed Spanish and French, even with dictation punctuation',()=>{
   for(const text of ['¡Adiós!', 'ADIOS', 'hasta luego…', 'ME TENGO QUE IR, GRACIAS.',
     'tengo que irme gracias', 'hasta la próxima'.normalize('NFD'), 'chao nos vemos', 'chau',
-    'ya me voy', 'gracias hasta luego', 'hasta mañana']) {
+    'ya me voy', 'me tengo que ir nos vemos', 'gracias hasta luego', 'hasta mañana']) {
     const line=farewellIntent(turn,text,[text]);
     assert.ok(line?.es && line.fr,text);
     assert.equal(farewellIntent(turn,line.es),line,text);

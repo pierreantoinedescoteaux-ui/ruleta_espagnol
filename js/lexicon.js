@@ -1,6 +1,8 @@
 import { libraryItems, verbList } from './library.js';
 import { soundLink } from './pronunciation.js';
 import { wordHints } from './word-hints.js';
+import { ruleButton } from './rules.js';
+import { topicRule, wordRule } from './rule-links.js';
 import { miniature } from './topic-art.js';
 import { mountVerbFilters } from './verb-filters.js';
 import { eyeButton, studyEntry } from './known.js';
@@ -190,6 +192,8 @@ function entry(item, expanded, rule, tense) {
   }
   box.append(starButton(item));
   annotations(box,item);
+  const linked=wordRule(item.es.replace(/^la /,''));
+  if(linked)box.append(ruleButton(progress,saveProgress,linked,'Voir la règle'));
   details.querySelector('summary').append(eyeButton(progress,saveProgress,item,rule));
   if (!rule) {
     const status=el('small','','word-status');
@@ -294,6 +298,10 @@ export function renderLexicon(st, persist) {
     </div>
     <h2 aria-live="polite"></h2>
     <div class="lex-results"></div>`;
+  const titleRule=topicRule(base?.title);
+  if(titleRule || (!selected && (!section || state.section===8))){
+    root.querySelector('header').append(ruleButton(progress,saveProgress,titleRule,titleRule?'Pratiquer la règle':'Règles'));
+  }
   const input = root.querySelector('input');
   if (selected) {
     root.querySelector('header h1').textContent=selected.title;

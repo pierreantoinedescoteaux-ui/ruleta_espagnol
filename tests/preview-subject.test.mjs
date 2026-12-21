@@ -45,8 +45,12 @@ for(const [i,term] of [[18,'gym'],[17,'café'],[16,'salsa'],[21,'animaux']]){
         const task=flow.next('mix');
         if(task.type==='talk')assert.ok(pool.some(c=>c.es===task.focus));
         else {
-          assert.ok(options.cards.includes(task.card));
-          seen.add(task.card);
+          if(options.cards.includes(task.card)) seen.add(task.card);
+          else {
+            assert.equal(seen.size,options.cards.length);
+            assert.ok(options.later.includes(task.card));
+            assert.ok(['words','recall'].includes(task.type));
+          }
           if(task.row){
             const text=task.type==='full'?task.row.es:task.row.answer;
             assert.ok(assessTurn(task,text).right);

@@ -1,0 +1,33 @@
+.flow-bar:has(.flow-pace:not([hidden])) {
+  grid-template-columns:minmax(0,1fr) 44px auto auto;
+}
+.flow-bar .flow-pace {
+  width:44px; background:#eadffd; padding:0;
+}
+.flow-bar .flow-pace svg {
+  width:28px; height:24px; stroke:currentColor; stroke-width:2.4;
+  stroke-linecap:round; fill:none;
+}
+.flow-pace .pace-needle {
+  transform-origin:14px 17px; transform:rotate(var(--angle));
+}
+.flow-pace[aria-expanded=true], .pace-choices button[aria-pressed=true] {
+  background:var(--plum); color:white;
+}
+.pace-picker {
+  margin:10px 0 5px; padding:12px; border-radius:16px;
+  background:white; border:1px solid #ebdec9; color:var(--plum);
+  font:800 15px/1.25 Nunito,system-ui,sans-serif;
+}
+.pace-picker small {font-size:14px; font-weight:700}
+.pace-choices {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:9px 0;
+}
+.pace-choices button {
+  min-height:44px; color:var(--plum); background:#f4edff;
+  border-radius:12px; font:900 14px Nunito,system-ui,sans-serif; padding:7px 2px;
+}
+.pace-choices b {display:block; font-size:19px}
+.flow-pace:focus-visible, .pace-choices button:focus-visible {
+  outline:3px solid var(--teal); outline-offset:2px;
+}

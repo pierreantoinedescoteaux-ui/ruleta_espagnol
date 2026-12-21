@@ -24,6 +24,27 @@ const wildlife = [
 ];
 
 export const roles = {
+  // The conversation itself supplies the sentence, so these roles use
+  // the catalog's authored cloze examples rather than infinitive frames.
+  hiking:{
+    openings:['route','group','weekend'],side:'views',
+    terms:[['la ruta corta','l’itinéraire court'],['la cascada','la cascade'],['el sendero','le sentier'],
+      ['hacer una caminata','faire une randonnée'],['la subida','la montée'],
+      ['¿Me puedo unir al grupo?','Je peux me joindre au groupe ?'],['vi un colibrí','j’ai vu un colibri']],
+  },
+  meeting:{
+    openings:['meet','name'],side:'neighborhood',
+    // The dedicated invitation list has its own cue. Never infer romantic
+    // interest merely because someone selected the broader introductions topic.
+    narrow:{terms:['¿Te gustaría salir conmigo?','prefiero que seamos amigos','no, gracias'],openings:['offer']},
+    terms:[['mucho gusto','enchanté'],['¿Cómo te llamas?','Comment tu t’appelles ?'],['¿De dónde eres?','Tu viens d’où ?'],
+      ['me encanta bailar','j’adore danser'],['¿Te gustaría salir conmigo?','Tu aimerais sortir avec moi ?'],
+      ['prefiero que seamos amigos','je préfère qu’on reste amis'],['no, gracias','non, merci']],
+  },
+  transit:{
+    openings:['seat'],side:'neighborhood',tone:'polite',
+    terms:[['el asiento','le siège'],['el equipaje','les bagages']],
+  },
   introductions:{
     terms:people.map(row=>row.slice(0,2)),
     surface:Object.fromEntries(people.map(row=>[row[0],row.slice(2,4)])),
@@ -97,6 +118,7 @@ export const roles = {
     alternative:['en el centro deportivo','au centre sportif'],
   },
   drink:{
+    openings:['order','weekend'],
     terms:[['un tinto','un café noir'],['el jugo','le jus'],['el agua','l’eau'],
       ['un chocolate caliente','un chocolat chaud'],['un café con leche','un café au lait'],
       ['una limonada de coco','une limonade à la noix de coco'],['un jugo de maracuyá','un jus de fruit de la passion']],
@@ -199,6 +221,9 @@ export const roles = {
     question:['¿Te gusta caminar?', 'Tu aimes marcher ?', 'Sí, sobre todo por el bosque.', 'Oui, surtout en forêt.'],
   },
   equipment: {
+    openings:['training','bench'],
+    cues:[['¿y tú?','et toi ?'],['entreno piernas','je travaille les jambes'],
+      ['¿Entrenas aquí?','Tu t’entraînes ici ?'],['tres veces por semana','trois fois par semaine']],
     terms:[['la máquina','la machine'],['las pesas','les poids'],['la caminadora','le tapis de course'],['la mancuerna','l’haltère'],
       ['el press de banca','le développé couché'],['las aperturas en máquina','les écartés à la machine'],
       ['las sentadillas','les squats'],['el peso muerto','le soulevé de terre'],['las flexiones','les pompes']],
@@ -315,6 +340,9 @@ export const diversions = {
 // Pin reviewed matches to a sense, so a homonym in another context can't
 // silently change an exercise. Only the listed bindings are live.
 export const bindings = {
+  'theme-15':['transit'],
+  'theme-29':['hiking'],
+  'theme-30':['meeting'],
   'theme-28':['introductions'],
   'theme-26':['duration'],
   'theme-27':['sets'],

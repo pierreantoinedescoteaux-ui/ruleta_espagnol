@@ -1,6 +1,8 @@
 # Let the learner steer the conversation
 
-Design for the next batch. Existing [social planner](../js/social.js) and [older exchanges](../js/exchange.js) stay playable while the shared selection logic is tested.
+Claves implementation. The [move catalog](../js/intent-data.js) starts with 28 connected moves across Gym, Café, Bus, hiking and getting acquainted. A move is one step in a conversation. The examples below illustrate possible routes. The [selector](../js/intent.js) checks the opening, recent choices, prerequisites, support words, explicit agreements, stage and pending requests. At Découverte, stop after at most two learner replies. Higher levels allow longer branches and more responses. An unfinished café order can be offered again once in structured practice. Libre lets the new subject stand. Refusal ends the proposal. See [replays](../tests/intent.test.mjs).
+
+To extend, reuse a compatible opening from the role in js/social-data.js or add a reviewed bilingual move, response variants, any minimum stage and supported next moves. Test all paths, including endings. No automatic invention of dialogue from new nouns. The design below also covers future cases. Existing [social planner](../js/social.js) and [older exchanges](../js/exchange.js) stay playable while the shared selection logic is tested.
 
 ## Why a gym greeting went too far
 

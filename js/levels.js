@@ -19,7 +19,9 @@ const starters = {
     'la salsa','querer','en este barrio','el sábado','mañana por la mañana'],
 };
 const rank = [1,2,3];
-export const paces = [2,4,6];
+export const paces = [2,4,7];
+// Earlier saves with 6 remain valid as a custom target.
+export const validPace = n=>Number.isInteger(n) && n>=1 && n<=10;
 export const defaultPace = 4;
 export const fastMin = {words:10,phrases:8,talk:3,sprint:15};
 const modes = Object.keys(fastMin);
@@ -34,7 +36,7 @@ function validStage(row) {
 }
 export function validProgress(data) {
   return plain(data) && Object.entries(data).every(([id,p])=>
-    safe(id) && plain(p) && (p.pace===undefined || paces.includes(p.pace)) &&
+    safe(id) && plain(p) && (p.pace===undefined || validPace(p.pace)) &&
     Number.isSafeInteger(p.sequence) && p.sequence>=0 && [0,1,2,3].includes(p.earned) && [null,0,1,2,3].includes(p.choice) &&
     Array.isArray(p.stages) && p.stages.length===3 && p.stages.every(validStage) &&
     plain(p.records) && Object.entries(p.records).every(([k,v])=>safe(k) && ['seen','weak','active'].includes(v)) &&
@@ -62,14 +64,14 @@ export function progression(pack,st) {
   // A cross-topic session updates the shared history of each target.
   // Its temporary selection is never a new course with its own awards.
   if(pack.reviewOnly){
-    const pace=()=>paces.includes(st.settings.memoryPace)?st.settings.memoryPace:defaultPace;
+    const pace=()=>validPace(st.settings.memoryPace)?st.settings.memoryPace:defaultPace;
     function startConversation(){
       const n=st.settings.memorySequence;
       const sequence=Number.isSafeInteger(n) && n>=0 && n<Number.MAX_SAFE_INTEGER ? n : 0;
       st.settings.memorySequence=sequence+1;
       return sequence;
     }
-    return {pace,startConversation,setPace:n=>{if(paces.includes(n))st.settings.memoryPace=n},
+    return {pace,startConversation,setPace:n=>{if(validPace(n))st.settings.memoryPace=n},
       record:()=>false,info:()=>({level:0}),scope:()=>({level:0,cards:pack.items,pace:pace()})};
   }
   const p=st.topicProgress?.[pack.id] || fresh(pack);
@@ -94,7 +96,7 @@ export function progression(pack,st) {
   }
   const pace=()=>p.pace ?? defaultPace;
   function setPace(size) {
-    if (!paces.includes(size)) return;
+    if (!validPace(size)) return;
     p.pace=size;
     persist();
   }
@@ -139,7 +141,10 @@ export function progression(pack,st) {
     const level=selected();
     const items=level?pools[level-1].map(k=>cards.get(k)):
       pack.extraWords ? pack.items.concat(pack.extraWords) : pack.items;
-    return {level,cards:items,pace:pace(),priority(card) {
+    // Mix may preview a later word. Keep stage membership, dedicated modes
+    // and the set of targets eligible for awards untouched.
+    const later=level ? pools[2].slice(pools[level-1].length).map(k=>cards.get(k)) : [];
+    return {level,cards:items,later,pace:pace(),priority(card) {
       const record=p.records[keyFor(card)];
       if(record==='weak' || evidenceFor(st,card).missed)return 3;
       return !record?2:record==='active'?0:1;
@@ -148,6 +153,15 @@ export function progression(pack,st) {
   function choose(level) {
     if(![0,...rank].includes(level))return;
     p.choice=level===suggested()?null:level;
+    persist();
+  }
+  // A direct vocabulary check may reach later tiers. It never supplies
+  // days, speed scores or an award, and a miss keeps prior mastery intact.
+  function place(card,right) {
+    const key=keyFor(card);
+    if(!pools[2].includes(key))return;
+    if(right)p.records[key]='active';
+    else if(p.records[key]!=='active')p.records[key]='weak';
     persist();
   }
   // A conversation can demonstrate several senses, but it is one scored
@@ -175,5 +189,5 @@ export function progression(pack,st) {
     if(p.earned>was && p.choice>was && p.choice<=p.earned)p.choice=null;
     return p.earned>was;
   }
-  return {info,scope,choose,record,weak,pace,setPace,startConversation,sequence:()=>p.sequence,rankOf:c=>p.tiers.findIndex(t=>t.includes(keyFor(c)))+1};
+  return {info,scope,choose,place,record,weak,pace,setPace,startConversation,sequence:()=>p.sequence,rankOf:c=>p.tiers.findIndex(t=>t.includes(keyFor(c)))+1};
 }

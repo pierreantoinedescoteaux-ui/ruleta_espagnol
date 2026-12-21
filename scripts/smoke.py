@@ -951,7 +951,7 @@ def impulso(page, url):
     page.click('#free-topics [data-free=theme-21]')
     page.click('.topic-mix')
     page.wait_for_selector('.free-round .new-cue')
-    assert page.locator('.flow-mode option').count()==6
+    assert page.locator('.flow-mode option').count()==7
     page.click('.free-round .quick-gear')
     assert page.input_value('#quick-settings [data-k=advanceSeconds]')=='3'
     page.select_option('#quick-settings [name=flowPace]','2')
@@ -1047,7 +1047,7 @@ def mosaico(page,url):
         page.click(f'#free-topics [data-free=theme-{index}]')
         page.click('.topic-phrases')
         page.wait_for_selector('.free-round section[data-task="gap"] .free-line')
-        assert page.locator('.flow-mode option').count()==6
+        assert page.locator('.flow-mode option').count()==7
         flow_mode(page,'full')
         page.reload()
 
@@ -1084,7 +1084,7 @@ def encuentro(page, url):
     page.select_option('.flow-level','3')
     page.wait_for_selector('.exchange-input')
     page.click('.exchange-choices-toggle')
-    assert page.locator('.exchange-options button').count()==2
+    assert page.locator('.exchange-options button').count()>=2
     assert page.locator('.free-round').evaluate('el=>el.scrollWidth<=el.clientWidth')
 
 
@@ -1650,11 +1650,60 @@ def familias(page, url):
     assert 'hervir' in page.inner_text('.lex-results') and 'beber' not in page.inner_text('.lex-results')
 
 
+def claves(page,url):
+    page.goto(url)
+    page.evaluate("""localStorage.setItem('ruleta.v1',JSON.stringify({settings:{
+        autoMic:false,autoplay:false,advanceSeconds:0}}))""")
+    page.reload()
+    page.click('#rules-open')
+    modal=page.locator('.rule-room')
+    assert modal.locator('[data-lesson]').count()>=5
+    for rule in ['mente','estar']:
+        modal.locator('[data-lesson='+rule+']').click()
+        modal.locator('.rule-start').click()
+        for question in range(5):
+            answer=page.evaluate("""async id=>{
+              const lesson=(await import('./js/rule-data.js')).lessons.find(l=>l.id===id)
+              return lesson.items.find(i=>i.cue.replace(' en -mente','')===document.querySelector('.rule-cue').textContent.replace(' en -mente','')).answer
+            }""",rule)
+            assert modal.evaluate('el=>el.scrollWidth<=el.clientWidth')
+            if question<2:
+                modal.get_by_role('button',name=answer,exact=True).click()
+            else:
+                if rule=='mente' and question==2:
+                    modal.locator('.lookup-open').click()
+                    page.fill('#word-lookup input','rapide')
+                    page.click('#word-lookup .lookup-head button')
+                modal.locator('.rule-form input').fill(answer)
+                modal.locator('.rule-check').click()
+            assert modal.locator('.rule-result.retry').count()==0
+            if rule=='mente' and question==2:
+                assert 'Bien vu' in modal.locator('.rule-result').inner_text()
+            modal.locator('.quiz-next').click()
+        assert 'En autonomie' in modal.inner_text()
+        modal.get_by_role('button',name='Toutes les règles',exact=True).click()
+    modal.locator('.rule-mix').click()
+    modal.get_by_role('button',name='Voir les choix').click()
+    modal.locator('.rule-pass').click()
+    assert modal.locator('.rule-result.retry').count()==1
+    page.reload()
+    page.click('#rules-open')
+    assert 'en autonomie' in modal.inner_text()
+    modal.locator('header [aria-label=Fermer]').click()
+    page.click('#app-search')
+    page.fill('#global-query','por para')
+    page.locator('.find-result').first.click()
+    assert 'Por ou para' in modal.inner_text()
+    page.goto(url+'#regles/llevar')
+    page.wait_for_selector('.rule-room .rule-heading:has-text("Llevar")')
+    assert modal.evaluate('el=>el.scrollWidth<=el.clientWidth')
+
+
 def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [claves, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

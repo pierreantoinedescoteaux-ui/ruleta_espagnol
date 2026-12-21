@@ -1,6 +1,10 @@
 # Ruleta handoff
 
-**Rituales 1.29.0 • feature/rituales.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Claves 1.30.0 • feature/claves.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+
+## Claves • coordinated release
+
+[Five rule pilots](RULE-LESSONS.md), [pace and prior knowledge](PACE-AND-RULES.md), [colors and time](TRIAL-COLORS.md) and [two topic trials](TRIALS.md) share one release. New dialogue moves are in js/intent-data.js and selected through js/intent.js. Existing authored stories retain their scripts. Restore Rituales from 15bbfb6. Rule evidence is optional in version 1 saves and backups.
 
 ## After Rituales • four-round planning checkpoint
 

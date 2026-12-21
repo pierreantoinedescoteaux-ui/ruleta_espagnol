@@ -1,8 +1,8 @@
 // Compact, authored practice sets. Keep articles on the nouns, with
 // natural singular or plural forms in the conversation examples.
 function topic(title, intro, rows) {
-  const items = rows.map(([es, fr, en, example, translation, tip]) =>
-    ({ es, fr, en, example, translation, tip }));
+  const items = rows.map(([es, fr, en, example, translation, tip, moreExamples]) =>
+    ({ es, fr, en, example, translation, tip, ...(moreExamples ? {moreExamples} : {}) }));
   return { title, intro, items };
 }
 
@@ -29,7 +29,8 @@ export const natureGroups = [
   topic('Paysages et sentiers',
     'Propose un parcours et adapte ton allure. Choisis « por » pour le chemin et « hasta » pour la destination.', [
       ['el sendero', 'le sentier', 'trail', '¿Corremos por este sendero?', 'On court sur ce sentier ?',
-        '« Por » indique ici le chemin qu’on emprunte.'],
+        '« Por » indique ici le chemin qu’on emprunte.',
+        [['El sendero empieza aquí.', 'Le sentier commence ici.']]],
       ['la montaña', 'la montagne', 'mountain', '¿Cuánto tardamos en subir la montaña?', 'Combien de temps met-on à gravir la montagne ?',
         'Pour demander la durée d’une activité, utilise « tardar en » suivi de l’infinitif.'],
       ['el bosque', 'la forêt', 'forest', 'Prefiero caminar por el bosque.', 'Je préfère marcher dans la forêt.',
@@ -37,11 +38,13 @@ export const natureGroups = [
       ['el río', 'la rivière', 'river', '¿Podemos cruzar el río aquí?', 'On peut traverser la rivière ici ?',
         '« Río » désigne aussi un fleuve. Prononce le í et le o séparément.'],
       ['la cascada', 'la cascade', 'waterfall', 'Vamos hasta la cascada y volvemos.', 'On va jusqu’à la cascade et on revient.',
-        '« Hasta » précise jusqu’où tu veux aller.'],
+        '« Hasta » précise jusqu’où tu veux aller.',
+        [['¿Se ve la cascada desde aquí?', 'On voit la cascade d’ici ?']]],
       ['el valle', 'la vallée', 'valley', 'Desde aquí se ve todo el valle.', 'D’ici, on voit toute la vallée.',
         '« Desde aquí » donne le point de départ du regard.'],
       ['la subida', 'la montée', 'uphill stretch', '¿Caminamos en la subida?', 'On marche dans la montée ?',
-        'Du verbe « subir » (monter), retiens le nom « la subida ».'],
+        'Du verbe « subir » (monter), retiens le nom « la subida ».',
+        [['La subida es más corta por aquí.', 'La montée est plus courte par ici.']]],
       ['la bajada', 'la descente', 'downhill stretch', 'Vamos despacio en la bajada.', 'On y va doucement dans la descente.',
         '« Bajar » signifie descendre. Garde la même famille pour « la bajada ».'],
     ]),

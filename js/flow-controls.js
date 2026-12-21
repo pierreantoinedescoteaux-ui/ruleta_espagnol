@@ -171,7 +171,7 @@ function levelControls(controls,onLevel,vocabularyOnly) {
   };
 }
 
-export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMode,onBook,onSprint,onSettings,onLevel}) {
+export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMode,getSupply,onPlacement,onBook,onSprint,onSettings,onLevel}) {
   const title = dialog.querySelector('header strong');
   title.prepend(miniature(pack.artId || pack.id));
 
@@ -180,7 +180,8 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
   body.prepend(controls);
   const subset=pack.practiceItems;
   const updateLevel = subset ? ()=>{} : levelControls(controls,onLevel,vocabularyOnly && !pack.social?.length);
-  if(subset && !pack.reviewOnly)add(controls,'small','flow-subset','Filtre · '+subset.length+' verbe'+(subset.length>1?'s':''));
+  if(subset && !pack.reviewOnly)add(controls,'small','flow-subset',
+    (pack.placementOnly?'Sélection · ':'Filtre · ')+subset.length+(pack.placementOnly?' fiche':' verbe')+(subset.length>1?'s':''));
   const row = add(controls,'div','flow-bar');
   const selector = add(row,'select','flow-mode');
   selector.setAttribute('aria-label','Mode de pratique');
@@ -189,10 +190,47 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
     if(vocabularyOnly && !allows(pack,allCards,value))continue;
     selector.add(new Option(label,value));
   }
+  if(onPlacement)selector.add(new Option('Tester mes acquis','placement'));
+  const speed=action(row,'flow-pace','',()=>showPicker(picker.hidden));
+  speed.innerHTML='<svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 20a12 12 0 1 1 22 0M6 8l2 2m6-5v2m8 1-2 2"/><path class="pace-needle" d="M14 17V9"/><circle cx="14" cy="17" r="1.5"/></svg>';
   const book = action(row,'flow-book','Carnet',onBook,'book-open');
   book.title = 'Carnet du thème';
   const sprint=action(row,'flow-sprint','Sprint',onSprint,'music-notes');
 
+  const picker=add(controls,'div','pace-picker');
+  const paceTitle=add(picker,'strong','');
+  const choices=add(picker,'div','pace-choices');
+  const labels=['Doux','Normal','Rapide'];
+  paces.forEach((size,i)=>{
+    const button=action(choices,'',labels[i],()=>setPace(size));
+    button.dataset.pace=String(size);
+    add(button,'b','',String(size));
+  });
+  const remaining=add(picker,'small','');
+  function showPicker(open){
+    picker.hidden=!open;
+    speed.setAttribute('aria-expanded',String(open));
+    const n=topic.pace();
+    const label='Mix · '+n+' nouveau'+(n>1?'x mots':' mot')+' sur 10 questions';
+    speed.title=label;
+    speed.setAttribute('aria-label','Rythme du '+label);
+    speed.style.setProperty('--angle',(n-5)*18+'deg');
+    if(!open)return;
+    paceTitle.textContent=label;
+    for(const button of choices.children)button.setAttribute('aria-pressed',String(Number(button.dataset.pace)===n));
+    const {here,later}=getSupply();
+    const count=here+later;
+    remaining.textContent=count ? count+' mot'+(count>1?'s':'')+' à découvrir'+
+      (later?' dont '+later+' aux niveaux suivants.':'.') : 'Tous les mots ont été vus. Place aux révisions !';
+  }
+  showPicker(false);
+  controls.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && !picker.hidden){
+      event.preventDefault();
+      showPicker(false);
+      speed.focus();
+    }
+  });
   const filters = add(controls,'div','flow-filters');
   const summary = add(filters,'span','');
   const meter = add(controls,'div','flow-progress');
@@ -203,7 +241,8 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
     updateLevel(info);
     const cards=subset || topic.scope().cards;
     sprint.hidden=!sprintAvailability(cards,st).available;
-    if(vocabularyOnly)for(const option of selector.options)option.disabled=!allows(pack,cards,option.value);
+    if(vocabularyOnly)for(const option of selector.options)option.disabled=option.value!=='placement' && !allows(pack,cards,option.value);
+    if(!picker.hidden)showPicker(true);
   }
 
   const slowdown = add(controls,'div','flow-slowdown');
@@ -213,18 +252,22 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
   question.setAttribute('role','status');
   function setPace(size) {
     topic.setPace(size);
+    if(!picker.hidden)speed.focus();
+    showPicker(false);
     slowdown.hidden = true;
     save();
     onSettings?.();
   }
-  function offerSlowdown() {
-    const slower = paces[paces.indexOf(topic.pace())-1];
-    if (!slower) return;
+  let proposed;
+  function offerPace(size) {
+    if (!size) return;
+    proposed=size;
     slowdown.hidden = false;
-    question.textContent = 'Ralentir le Mix ? ' + slower + ' mots par série.';
+    const action=size>topic.pace()?'Accélérer':'Ralentir';
+    question.textContent = action+' le Mix ? '+size+' nouveaux mots sur 10 questions.';
     slowdown.setAttribute('aria-label',question.textContent);
   }
-  action(slowdown,'flow-yes','Oui',()=>setPace(paces[paces.indexOf(topic.pace())-1]));
+  action(slowdown,'flow-yes','Oui',()=>setPace(proposed));
   action(slowdown,'flow-no','Non',()=>{slowdown.hidden=true});
 
   const pairs = vocabularyOnly?[]:flowChoices(pack.id);
@@ -258,9 +301,11 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
       el.name = name;
       return el;
     }
-    const pace = select('Mix · rythme','flowPace');
-    const labels = ['Doux','Normal','Rapide'];
-    paces.forEach((size,i)=>pace.add(new Option(labels[i]+' · '+size+' mots',String(size))));
+    const pace = select('Mix · nouveaux mots sur 10 questions','flowPace');
+    for(let size=1;size<=flowModes.mix.every;size++){
+      const label=labels[paces.indexOf(size)];
+      pace.add(new Option((label?label+' · ':'')+size+' mot'+(size>1?'s':''),String(size)));
+    }
     pace.value = String(topic.pace());
     pace.onchange = () => setPace(Number(pace.value));
     if (usesFilters()) {
@@ -280,7 +325,7 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
       time.onchange = () => { populate(verb.value); apply(time.value,verb.value); };
       verb.onchange = () => apply(time.value,verb.value);
     }
-    add(panel,'p','', 'Le rythme s’applique dès la prochaine série de ce thème.');
+    add(panel,'p','', 'Le rythme change dès la prochaine question du Mix, selon les mots disponibles. Le reste sert à réviser.');
     if(vocabularyOnly)return panel;
     const profile = add(panel,'details','flow-profile');
     add(profile,'summary','','Mon profil · facultatif');
@@ -301,6 +346,8 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
   });
 
   function setMode(mode) {
+    speed.hidden=mode!=='mix';
+    showPicker(false);
     if (mode!=='mix') slowdown.hidden = true;
     selector.value = mode;
     selector.dataset.flowMode = mode;
@@ -309,6 +356,11 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
   selector.onchange = () => {
     pauseVoice();
     window.speechSynthesis?.cancel();
+    if(selector.value==='placement'){
+      selector.value=selector.dataset.flowMode;
+      onPlacement();
+      return;
+    }
     setMode(selector.value);
     onMode(selector.value);
   };
@@ -319,5 +371,5 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
     tally.textContent = count + ' / ' + total;
     if (Number.isFinite(right)) track.title = right + ' réponses justes';
   }
-  return {setMode,setLevel,progress,offerSlowdown};
+  return {setMode,setLevel,progress,offerPace};
 }

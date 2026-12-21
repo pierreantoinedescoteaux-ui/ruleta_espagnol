@@ -165,21 +165,43 @@ const coffee = [
 
 // Adjectives are reusable senses. Join by the equipment label, since Spanish
 // and French can disagree on gender (el reloj, la montre).
-const colors = [
+// Keep the four reviewed running contrasts independent of later additions.
+const runningColors = [
   ['rojo','rouge','red','roja','rouge','rojos','rouges','rojas'],
-  ['azul','bleu','blue','azul','bleue','azules','bleues','azules'],
-  ['negro','noir','black','negra','noire','negros','noires','negras'],
-  ['blanco','blanc','white','blanca','blanche','blancos','blanches','blancas'],
+  ['azul','bleu','blue','azul','bleue','azules','bleues','azules','bleus'],
+  ['negro','noir','black','negra','noire','negros','noires','negras','noirs'],
+  ['blanco','blanc','white','blanca','blanche','blancos','blanches','blancas','blancs'],
+];
+// Spanish masculine, French lemma, English, feminine ES/FR, then the
+// plural for los tenis / les chaussures and the feminine plural in Spanish.
+// The final field supplies a distinct masculine plural for French lookup.
+const colors = [
+  ...runningColors,
+  ['verde','vert','green','verde','verte','verdes','vertes','verdes','verts'],
+  ['amarillo','jaune','yellow','amarilla','jaune','amarillos','jaunes','amarillas'],
+  ['gris','gris','gray','gris','grise','grises','grises','grises','gris'],
+  ['anaranjado','orange','orange','anaranjada','orange','anaranjados','orange','anaranjadas'],
+  ['rosado','rose','pink','rosada','rose','rosados','roses','rosadas'],
+  ['morado','violet','purple','morada','violette','morados','violettes','moradas','violets'],
+  ['marrón','marron','brown','marrón','marron','marrones','marron','marrones'],
+  ['dorado','doré','golden','dorada','dorée','dorados','dorées','doradas','dorés'],
+  ['plateado','argenté','silver','plateada','argentée','plateados','argentées','plateadas','argentés'],
 ];
 export const colorGroup = {
   title:'Les couleurs',
-  intro:'Regarde le genre et le nombre du nom espagnol. Une montre est féminine en français, mais « el reloj » est masculin.',
-  items:colors.map(([es,fr,en,fem,femFr,plural,pluralFr])=>({
+  intro:'Accorde la couleur avec le nom espagnol. Compare « el reloj blanco » et « la montre blanche ».',
+  items:colors.map(([es,fr,en,fem,femFr,plural,pluralFr,femPlural,mascPluralFr=pluralFr])=>({
     es,fr,en,pos:'Adjectif',example:'Llevo los tenis '+plural+'.',translation:'Je porte les chaussures '+pluralFr+'.',
-    tip:'El reloj '+es+' · la gorra '+fem+' · los tenis '+plural+'.',
+    agreement:[[fem,femFr],[plural,mascPluralFr],[femPlural,pluralFr]],
+    moreExamples:[
+      ['¿Cuánto cuesta el reloj '+es+'?', 'Combien coûte la montre '+femFr+' ?'],
+      ['Busco una gorra '+fem+'.', 'Je cherche une casquette '+femFr+'.'],
+      ['¿Tienes medias '+femPlural+'?', 'Tu as des chaussettes '+pluralFr+' ?'],
+    ],
+    tip:'El reloj '+es+' · la gorra '+fem+' · los tenis '+plural+' · las medias '+femPlural+'.',
   })),
 };
-const gearColors = colors.map(([es,fr,en,fem,femFr,plural,pluralFr,femPlural],i)=>({
+const gearColors = runningColors.map(([es,fr,en,fem,femFr,plural,pluralFr,femPlural],i)=>({
   card:colorGroup.items[i], forms:[...new Set([es,fem,plural,femPlural])],
   byTarget:{
     'los tenis de correr':[pluralFr,plural],

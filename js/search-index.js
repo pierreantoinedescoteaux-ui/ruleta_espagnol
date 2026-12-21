@@ -1,3 +1,4 @@
+import { lessons } from './rule-data.js';
 import { packs } from './free-data.js';
 import { topics, places, activities, uniqueCards } from './catalog.js';
 import { goals } from './route-plan.js';
@@ -31,6 +32,11 @@ add({kind:'mywords',title:'Mes mots',subtitle:'Vocabulaire et progression'},
 add({kind:'memory',title:'Mémoire',subtitle:'Tous mes mots vus'},
   'mémoire|mots vus|mes mots vus|révision globale|réviser mes mots|memory|all seen words|repaso global','',7);
 
+add({kind:'rules',section:8,title:'Règles',subtitle:'Formation, constructions et contrastes'},
+  'règles|règles et astuces|rules|astuces|raccourcis|reglas|tips|trucs|hacks', '', 10);
+for(const lesson of lessons)add({kind:'rules',lesson:lesson.id,title:lesson.title,subtitle:lesson.group},
+  lesson.aliases.join('|'),lesson.summary,4);
+
 add({kind:'sounds',title:'Prononciation · R et RR',subtitle:'Geste, mots et défi d’écoute'},
   'prononciation|pronunciation|phonétique|sons espagnols|r roulé|rr|rouler les r|pero perro|caro carro|trille|pronunciación', '', 7);
 
@@ -43,9 +49,19 @@ for (const {id,title} of packs) {
 }
 
 // A specific dialogue query must leave the guided venue route available.
-for(const [pack,term] of [['gym','gym'],['salsa','salsa'],['theme-17','café'],['theme-21','animaux'],['theme-26','durée'],['theme-27','nombres'],['theme-28','quartier'],['facet-category-Famille et amis','famille'],['facet-category-Oiseaux','oiseaux']]){
+for(const [pack,term,...aliases] of [
+  ['gym','gym'],['salsa','salsa'],['theme-17','café'],['theme-21','animaux'],['theme-26','durée'],
+  ['theme-27','nombres'],['theme-28','quartier'],['facet-category-Famille et amis','famille'],
+  ['facet-category-Oiseaux','oiseaux'],['theme-15','bus'],
+  ['theme-29','randonnée','rando','hiking','senderismo','randonnée en groupe'],
+  ['theme-30','faire connaissance','rencontres','meeting people','conocer gente','faire connaissance à Cali'],
+  ['facet-category-Premier rendez-vous','premier rendez-vous','first date','primera cita'],
+]){
+  const prefixes=['dialogue libre','conversation','conversation libre'];
+  // Leave “dialogue bus” and the other guided venue shortcuts intact.
+  if(!places.some(place=>place.slug===pack || place.slug===clean(term)))prefixes.push('dialogue');
   add({kind:'free',pack,title:'Dialogue libre · '+term[0].toUpperCase()+term.slice(1),subtitle:'Conversation · Pratique libre'},
-    ['dialogue libre','conversation','conversation libre'].map(s=>s+' '+term).join('|'),'',12);
+    [term,...aliases].flatMap(name=>prefixes.map(s=>s+' '+name)).join('|'),'',12);
 }
 
 // Specific queries keep existing generic shortcuts short and leave the venue
@@ -86,6 +102,7 @@ for (const [hash, title, aliases] of [
 add({kind:'roulette', title:'Roulette libre', subtitle:'Conjugaison au hasard'}, 'roulette|ruleta|free play|jeu libre|exercices|practice|pratiquer', '', 10);
 
 for (const [section,[title,icon,aliases]] of sections) {
+  if(section===8)continue; // Direct launch for the shared rule index.
   add({kind:'section', section, icon, title, subtitle:'Lexique'}, aliases, '', 12);
 }
 for (const {id,title,intro} of facets) {
@@ -101,7 +118,8 @@ topics.forEach((topic, group) => {
   add({kind:'topic', group, title:topic.title, subtitle:'Lexique · ' + topic.items.length + ' fiches'},
     subjectAliases[group] || (group===7 ? extraLabels[group] : undefined), topic.intro || '', subjectAliases[group] ? 14 : 4);
   topic.items.forEach((card, item) => {
-    if (!cards.has(card)) return;
+    // A shared card can now occur in two topics by reference.
+    if (!cards.delete(card)) return;
     const {es, fr, en, example, translation, englishExample, tip} = card;
     const {pos, family, category, tags} = metadata(card);
     add({kind:'card', group, item, title:es, subtitle:fr + ' · ' + topic.title},

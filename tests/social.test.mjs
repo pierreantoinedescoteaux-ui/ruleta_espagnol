@@ -14,6 +14,9 @@ const id = i => topics[i].pack || 'theme-'+i;
 const available = i => socialRoles(id(i),topics[i].items);
 const calm = () => .99;
 const scene = (i,options={}) => socialExchange(available(i),{random:calm,...options});
+// Focus the original action-planning route when checking its longer branches.
+// Unfocused, purpose-led routes have their own exhaustive tests in intent.test.
+const activityScene=(i,options)=>scene(i,{focus:available(i)[0].pool[0].es,...options});
 function seeded(seed) {
   let state=seed;
   return ()=>((state=Math.imul(1664525,state)+1013904223>>>0)/4294967296);
@@ -90,15 +93,15 @@ test('missing, ambiguous or insufficient senses never silently widen the practic
   assert.deepEqual(socialRoles('theme-18',topics[16].items),[]);
 });
 
-test('calm practice grows from 3 to 5 to 8–12 turns, with increasing chances to renegotiate',()=>{
+test('focused activity practice grows from 3 to 5 to 8–12 turns, with increasing chances to renegotiate',()=>{
   for(const [n] of cases){
-    const length=level=>play(scene(n,{level})).turns.length;
+    const length=level=>play(activityScene(n,{level})).turns.length;
     assert.equal(length(1),3);
     assert.equal(length(2),5);
     for(const level of [0,3])assert.ok(length(level)>=8 && length(level)<=12);
   }
   const counts=[1,2,3].map(level=>Array.from({length:100},(_,seed)=>
-    scene(18,{random:seeded(seed),level}).conflict).filter(Boolean).length);
+    activityScene(18,{random:seeded(seed),level}).conflict).filter(Boolean).length);
   assert.ok(0<counts[0] && counts[0]<counts[1] && counts[1]<counts[2] && counts[2]<100,counts);
 });
 
@@ -164,7 +167,7 @@ test('changing a place preserves the time and order, changing the time preserves
 });
 
 test('a supporting body part changes the response without replacing the goal or awarding credit',()=>{
-  const choose=index=>play(scene(18,{random:()=>0,level:3}),{'Faire une parenthèse':index});
+  const choose=index=>play(activityScene(18,{random:()=>0,level:3}),{'Faire une parenthèse':index});
   const left=choose(0),right=choose(1);
   assert.notEqual(left.find('Relancer').prompt.es,right.find('Relancer').prompt.es);
   assert.deepEqual(left.reply,right.reply);
@@ -176,7 +179,7 @@ test('a supporting body part changes the response without replacing the goal or 
 test('tone, initiative and bilingual alternatives stay consistent across roles',()=>{
   for(const [n] of cases){
     for(let sequence=0;sequence<6;sequence++){
-      const game=scene(n,{sequence,level:3,random:seeded(860+sequence)});
+      const game=activityScene(n,{sequence,level:3,random:seeded(860+sequence)});
       const {turns,reply}=play(game);
       assert.equal(game.tone,['friendly','brief','polite'][sequence%3]);
       if(sequence===1)assert.equal(turns[0].prompt,undefined);
@@ -237,7 +240,7 @@ test('a counterproposal changes the recap and memory across every shared role wi
   for (const n of [...cases.map(([i])=>i),26,27]) {
     for(const change of [0,1]){
       const memory={};
-      const game=scene(n,{level:3,sequence:1,memory});
+      const game=activityScene(n,{level:3,sequence:1,memory});
       const choices=game.turn.options.map(o=>o.word);
       const result=play(game,{'Comparer les options':change});
       assert.ok(result.find('Comparer les options'));
@@ -247,7 +250,7 @@ test('a counterproposal changes the recap and memory across every shared role wi
       const surface=roles[game.role].surface?.[agreed]?.[0] || agreed;
       assert.ok(result.reply.es.includes(surface),result.reply.es);
     }
-    assert.ok(!play(scene(n,{level:1,sequence:1})).find('Comparer les options'));
+    assert.ok(!play(activityScene(n,{level:1,sequence:1})).find('Comparer les options'));
   }
 });
 
@@ -315,7 +318,7 @@ test('one reviewed action fits the chosen sense in suggestions, corrections and 
     assert.ok(repair.options[repair.target].es.includes(action));
     assert.ok(result.reply.es.includes(action));
     game.commit();
-    assert.ok(scene(18,{sequence:3,memory}).turn.prompt.es.includes(action));
+    assert.ok(activityScene(18,{sequence:3,memory}).turn.prompt.es.includes(action));
   }
   const counted=scene(18,{focus:'el press de banca',level:3,sequence:4});
   const i=counted.turn.options.findIndex(o=>o.word==='el press de banca');
@@ -396,7 +399,7 @@ test('a follow-up fits the item, action and speaker in each shared situation',()
     assert.match(game.turn.prompt.fr,fr);
     assert.ok(game.turn.options.every(o=>!o.word));
   }
-  const change=play(scene(17,{sequence:4,level:3}));
+  const change=play(activityScene(17,{sequence:4,level:3}));
   assert.ok(change.find('Comparer les options'));
   assert.ok(!change.find('Préciser la commande') && !change.find('Choisir les glaçons'));
   const birds=socialLines(available(21));
