@@ -2,6 +2,18 @@
 
 Companion to [the proposed first playable session](NEXT.md). Counts below measure candidate supply in retrieved snapshots. They do not represent approved curriculum. The analysis used temporary files outside the repository. No external data or media was added to Ruleta.
 
+## Pronunciation candidates
+
+Exploratory references only. Six Wikimedia Commons file pages list CC BY-SA 3.0 audio of one or two seconds each. These demonstrate general phonetic sounds. Check each recording by ear, document creator and license, and source regionally identified word and phrase examples before release. No files have been imported.
+
+| Practice idea | Isolated examples | Coaching direction to validate |
+|---|---|---|
+| *pero* (mais) and *perro* (chien) | [Tap](https://commons.wikimedia.org/wiki/File:Alveolar_tap.ogg) · [Trill](https://commons.wikimedia.org/wiki/File:Alveolar_trill.ogg) | Try one brief tongue-tip contact behind the upper teeth for the tap. Compare it with several vibrations. |
+| *llave*, *yo* | [Palatal fricative](https://commons.wikimedia.org/wiki/File:Voiced_palatal_fricative.ogg) · [Palatal approximant](https://commons.wikimedia.org/wiki/File:Palatal_approximant.ogg) | [RAE on yeísmo](https://www.rae.es/dpd/ye%C3%ADsmo). Many speakers pronounce *ll* and consonantal *y* alike. Start from the glide in French *yaourt*, then listen for stronger local variants. |
+| *jugo*, *México*, *examen* | [Velar fricative](https://commons.wikimedia.org/wiki/File:Voiceless_velar_fricative.ogg) · [Glottal fricative](https://commons.wikimedia.org/wiki/File:Voiceless_glottal_fricative.ogg) | [RAE on x](https://www.rae.es/dpd/x). The *x* in *México* sounds like Spanish *j*, often breathy in Colombia. Compare *examen* with /ks/. Teach spelling and regional sound separately. |
+
+Review the University of Iowa’s [Sounds of Speech](https://soundsofspeech.uiowa.edu/spanish) as a reference for articulatory demonstrations. Verify reuse rights independently. Seek French-language coaching techniques and test which cues help learners reproduce the sound in a new word.
+
 ## Speech recognition in Voz
 
 [whisper.cpp](https://github.com/ggml-org/whisper.cpp#memory-usage) supports WebAssembly. The tiny model alone requires 75 MiB of storage and about 273 MB of memory according to the upstream table. Keep browser speech for now. Benchmark latency, mobile memory and Colombian Spanish on real examples before offering any optional download. Neither tool measures pronunciation from a text match.

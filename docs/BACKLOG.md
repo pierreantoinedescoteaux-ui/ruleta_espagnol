@@ -35,6 +35,13 @@ Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are t
 - Prioritize running, hiking, music, culture, introductions, family and respectful dating. Later cover Montréal and bagels, Bogotá and city planning, technology, affordable community housing and local history.
 - Use tags to draw relevant cards into several contexts. Keep core words short and optional vocabulary available in the book. Add words based on missing conversational needs. Expand French–Spanish pattern practice and the reverse word-building exercises.
 
+### Questions and pronunciation
+
+- **Grammaire → Poser des questions.** Extend the existing question-word sheet with a reusable exercise for sentence order. Start from the Gym cue *Les poids sont libres ?* Compare *¿Están libres las pesas?* with *¿Las pesas están libres?* and the statement *Las pesas están libres.* Let the learner hear the contrast and notice how context and intonation matter. Compare with *¿Dónde están las pesas?* for an information question. Avoid a universal inversion rule.
+- Reuse reviewed bilingual frames from multiple settings. Start with tappable chunks such as *están*, *libres* and *las pesas*. Offer a spoken or typed answer throughout, then hide the tiles for recall. Accept reviewed natural orders, including *¿Están las pesas libres?* for the gym question. Give separate feedback on agreement and order. Test the pattern with a different noun and venue. Keep word-order performance separate from vocabulary recall.
+- **Prononciation → Sons de l’espagnol.** Prototype a short optional listening and imitation session linked from words in the lexicon. Try a sound, a syllable, a useful word and a phrase. Provide a French mouth-position cue, a Colombian speaker model, a listening choice and local record/replay for comparison. Reuse the same exercise for other sound contrasts. Pilot *pero / perro*, then *ll / y* and the range of pronunciations of *j* and *x*. See [source candidates and limits](REUSE.md#pronunciation-candidates).
+- Measure listening choices and let the learner self-check imitation first. Keep recordings ephemeral. Before adding automatic coaching, compare any sound-level model with expert judgments across acceptable Colombian variants and French-speaking learner attempts. Test false corrections, privacy, offline size and latency. Speech-to-text alone cannot grade pronunciation.
+
 ### Personal vocabulary follow-ups
 
 - Later, suggest missing metadata for existing personal cards as well as new imports. Show the proposed changes, leave uncertain fields blank and preserve all supplied values, notes and progress.
