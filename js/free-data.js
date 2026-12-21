@@ -10,14 +10,15 @@ import { conjugate } from './conjugate.js';
 const verbs = new Map(VERBS.map(v => [v.inf,v]));
 const infinitives = new Map(grammarGroups.flatMap(group => group.items.map(card => [card.es,card])));
 const line = (es,fr,reply,replyFr,inf,tense,person) => ({es,fr,reply,replyFr,inf,tense,person});
-const equivalent = (es,fr,reply,replyFr,alt) => ({...line(es,fr,reply,replyFr), alternatives:[alt]});
+const equivalent = (es,fr,reply,replyFr,...alternatives) => ({...line(es,fr,reply,replyFr), alternatives});
 const group = (aim,pos,words,...lines) => ({aim,pos,words,lines});
 
 const running = [
   group('Rendez-vous','Expression',[
     ['devant le stade','frente al estadio'],['près du pont','cerca del puente'],
     ['à la sortie du métro','a la salida del metro'],['à côté de la fontaine','al lado de la fuente'],
-  ], line('¿Nos vemos @?', 'On se retrouve @ ?', '¡De una! Llego a las seis.', 'Carrément ! J’arrive à six heures.'),
+  ], equivalent('¿Nos vemos @?', 'On se retrouve @ ?', '¡De una! Llego a las seis.', 'Carrément ! J’arrive à six heures.',
+       '¿Nos encontramos @?', '¿Quedamos @?'),
      line('¿Dónde nos vemos? ¿Qué tal @?', 'Où est-ce qu’on se retrouve ? Que dirais-tu d’un rendez-vous @ ?', '¡Listo! Llevo agua para los dos.', 'D’accord ! J’apporte de l’eau pour nous deux.'),
      line('Mañana te # @.', 'Demain, je t’attendrai @.', 'Perfecto, te aviso cuando llegue.', 'Parfait, je te préviens à mon arrivée.', 'esperar','fut',0)),
   group('Choisir une allure','Expression',[
@@ -65,7 +66,7 @@ const running = [
   group('Après la course','Nom',[
     ['le temps final','el tiempo final'],['la distance','la distancia'],
     ['la vitesse moyenne','la velocidad promedio'],['le dénivelé','el desnivel'],
-  ], line('¿Ya viste @?', 'Tu as vu @ ?', 'Todavía no, ¿me muestras?', 'Pas encore, tu me montres ?'),
+  ], equivalent('¿Ya viste @?', 'Tu as vu @ ?', 'Todavía no, ¿me muestras?', 'Pas encore, tu me montres ?', '¿Viste ya @?', '¿Viste @ ya?'),
      line('¿Me # mostrar @?', 'Tu peux me montrer @ ?', 'Sí, mira mi reloj.', 'Oui, regarde ma montre.', 'poder','pres',1)),
   group('Garder le contact','Expression',[
     ['sur Strava','en Strava'],['sur Instagram','en Instagram'],
@@ -93,17 +94,18 @@ const feelings = [
      line('Hoy Ana # @.', 'Aujourd’hui, Ana est @.', '¿Te contó por qué?', 'Elle t’a dit pourquoi ?', 'estar','pres',2)),
   group('Demander du soutien','Expression',[
     ['ton soutien','tu apoyo'],['un câlin','un abrazo'],['tes conseils','tus consejos'],['un peu de calme','un poco de calma'],
-  ], line('Solo necesito @.', 'J’ai juste besoin de @.', 'Aquí estoy para ti.', 'Je suis là pour toi.'),
+  ], equivalent('Solo necesito @.', 'J’ai juste besoin de @.', 'Aquí estoy para ti.', 'Je suis là pour toi.', 'Solamente necesito @.'),
      line('Ahora mismo # @.', 'En ce moment, je veux @.', 'Claro, cuenta conmigo.', 'Bien sûr, compte sur moi.', 'querer','pres',0)),
   group('Apaiser le stress','Expression',[
     ['respirer profondément','respirar hondo'],['écouter de la musique','escuchar música'],
     ['prendre l’air','tomar aire fresco'],['passer du temps avec mes amis','pasar tiempo con mis amigos'],
-  ], line('Me ayuda @.', 'Ça m’aide de @.', 'A mí también me hace bien.', 'Ça me fait du bien aussi.'),
+  ], equivalent('Me ayuda @.', 'Ça m’aide de @.', 'A mí también me hace bien.', 'Ça me fait du bien aussi.',
+       '@ me ayuda.', 'A mí me ayuda @.'),
      line('Para relajarme, # @.', 'Pour me détendre, je préfère @.', '¿Y te funciona?', 'Et ça marche pour toi ?', 'preferir','pres',0)),
   group('Partager une bonne nouvelle','Nom',[
     ['la surprise','la sorpresa'],['la nouvelle','la noticia'],['la victoire','la victoria'],['la visite','la visita'],
   ], line('Todavía estoy feliz por @.', 'Je me réjouis encore de @.', '¡Qué bueno!', 'Super !'),
-     line('Ayer hablamos de @.', 'Hier, on a parlé de @.', '¡Qué chévere! ¿Con quién?', 'Génial ! Avec qui ?')),
+     equivalent('Ayer hablamos de @.', 'Hier, on a parlé de @.', '¡Qué chévere! ¿Con quién?', 'Génial ! Avec qui ?', 'Hablamos de @ ayer.')),
   group('Réagir à une nouvelle','Expression',[
     ['quel soulagement','qué alivio'],['quelle chance','qué suerte'],['quelle surprise','qué sorpresa'],['quelle joie','qué alegría'],
   ], equivalent('¡Ay, @!', 'Ah, @ !', 'Sí, no me lo esperaba.', 'Oui, je ne m’y attendais pas.', '¡@!'),
@@ -116,8 +118,9 @@ const feelings = [
   group('Parler de ses craintes','Expression',[
     ['parler en public','hablar en público'],['prendre l’avion','viajar en avión'],
     ['faire une erreur','cometer un error'],['danser devant les autres','bailar delante de los demás'],
-  ], line('Me da miedo @.', 'J’ai peur de @.', 'A mí también, a veces.', 'Moi aussi, parfois.'),
-     line('Antes me daba miedo @.', 'Avant, j’avais peur de @.', '¿Y ahora cómo te sientes?', 'Et maintenant, comment tu te sens ?')),
+  ], equivalent('Me da miedo @.', 'J’ai peur de @.', 'A mí también, a veces.', 'Moi aussi, parfois.', 'Tengo miedo de @.', 'Tengo miedo a @.'),
+     equivalent('Antes me daba miedo @.', 'Avant, j’avais peur de @.', '¿Y ahora cómo te sientes?', 'Et maintenant, comment tu te sens ?',
+       'Antes tenía miedo de @.', 'Antes tenía miedo a @.')),
 ];
 
 const coffee = [
@@ -130,7 +133,7 @@ const coffee = [
   group('Partager','Nom',[
     ['un pain au fromage','un pan de queso'],['une part de gâteau','una porción de torta'],
     ['un croissant','un cruasán'],['un biscuit','una galleta'],
-  ], line('¿Compartimos @?', 'On partage @ ?', '¡De una! Tengo hambre.', 'Carrément ! J’ai faim.'),
+  ], equivalent('¿Compartimos @?', 'On partage @ ?', '¡De una! Tengo hambre.', 'Carrément ! J’ai faim.', '¿Qué tal si compartimos @?'),
      line('Yo # @, ¿y tú?', 'Moi, je vais commander @, et toi ?', 'Lo mismo que tú.', 'La même chose que toi.', 'pedir','irA',0),
      line('¿Tú # @ para compartir?', 'Tu as commandé @ à partager ?', 'Sí, para los dos.', 'Oui, pour nous deux.', 'pedir','pret',1)),
   group('Donner son avis','Adjectif',[
@@ -154,7 +157,8 @@ const coffee = [
   group('Commander ensemble','Nom',[
     ['un chocolat chaud','un chocolate caliente'],['un café au lait','un café con leche'],
     ['une limonade à la noix de coco','una limonada de coco'],['un jus de fruit de la passion','un jugo de maracuyá'],
-  ], line('¿Te pido @?', 'Je te commande @ ?', 'Sí, por favor. Yo invito.', 'Oui, s’il te plaît. C’est moi qui invite.'),
+  ], equivalent('¿Te pido @?', 'Je te commande @ ?', 'Sí, por favor. Yo invito.', 'Oui, s’il te plaît. C’est moi qui invite.',
+       '¿Quieres que te pida @?'),
      line('Hoy # @.', 'Aujourd’hui, je prendrai @.', 'Buena elección, a mí también me gusta.', 'Bon choix, moi aussi j’aime ça.', 'tomar','fut',0)),
   group('Se revoir','Expression',[
     ['samedi','el sábado'],['la semaine prochaine','la próxima semana'],
@@ -230,7 +234,8 @@ const plans = {
       id:'run.invite', aim:'Proposer une sortie', role:'invite', target:'pace',
       slots:{ time:days, location:'Choisir un itinéraire', pace:'Choisir une allure' },
       es:'¿Corremos {time} {location} {pace}?', fr:'On court {time} {location} {pace} ?',
-      alternatives:['¿Qué tal si corremos {time} {location} {pace}?'],
+      alternatives:['¿Qué tal si corremos {time} {location} {pace}?','¿Corremos {location} {time} {pace}?',
+        '¿Corremos {time} {pace} {location}?','{time}, ¿corremos {location} {pace}?'],
       reply:'¡De una! ¿Dónde nos vemos?', replyFr:'Carrément ! On se retrouve où ?',
     },
     {
@@ -424,7 +429,8 @@ const plans = {
       id:'coffee.order', aim:'Commander un goûter', role:'answer', target:'drink',
       slots:{ drink:'Commander ensemble', food:'Partager' },
       es:'Para mí, {drink} y {food}, por favor.', fr:'Pour moi, {drink} et {food}, s’il vous plaît.',
-      alternatives:['Quisiera {drink} y {food}, por favor.'],
+      alternatives:['Quisiera {drink} y {food}, por favor.', 'Para mí, {food} y {drink}, por favor.',
+        'Quisiera {food} y {drink}, por favor.'],
       reply:'¿Algo más?', replyFr:'Autre chose ?',
     },
     {
@@ -484,7 +490,7 @@ const plans = {
       slots:{ time:'Se revoir', location:[['sur la terrasse','en la terraza'],['près du parc','cerca del parque'],
         ['au café','en el café']] },
       es:'¿Nos vemos {time} {location}?', fr:'On se retrouve {time} {location} ?',
-      alternatives:['¿Qué tal si nos vemos {time} {location}?'],
+      alternatives:['¿Qué tal si nos vemos {time} {location}?','¿Nos vemos {location} {time}?','{time}, ¿nos vemos {location}?'],
       reply:'¡Listo! ¿A qué hora?', replyFr:'Ça marche ! À quelle heure ?',
     },
   ],

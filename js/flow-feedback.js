@@ -3,7 +3,7 @@ import { sentenceTarget } from './free-engine.js';
 import { compareAnswer, supportingError } from './correction.js';
 import { recallText, checkWord, recordWord } from './review.js';
 import { queueRepair } from './repairs.js';
-import { grade, itemKey, rollDay } from './store.js';
+import { grade, itemKey, countPractice } from './store.js';
 
 const words = text => Array.from(text.matchAll(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu));
 const lower = text => text.normalize('NFC').toLowerCase();
@@ -74,6 +74,7 @@ export function assessTurn({type,row,card},text) {
 export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={}) {
   const {type,card,row}=task;
   const {text,expected,comparison,right,scope,support,supportError}=result;
+  if(text?.trim())countPractice(st);
   if(self || result.issue?.kind==='order'){
     task.skipForm=true;
     task.targetOutcome='self';
@@ -92,6 +93,16 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
   } else if(type==='words' || (type==='gap' && !row.inf)){
     recordWord(st,card,right?(assisted?'guided':'seen'):'miss');
   }
+  // Accept a reviewed paraphrase for the sentence. Credit a specific word
+  // or form only if it occurred as a complete span in the learner's answer.
+  if(type==='full' && right && expected!==row.es){
+    const tokens=s=>' '+words(lower(s)).map(m=>m[0]).join(' ')+' ';
+    if(!tokens(text).includes(tokens(row.answer))){
+      task.targetOutcome='self';
+      task.skipForm=true;
+      return outcome;
+    }
+  }
   let wrongForm=false;
   // Only a produced form advances the verb schedule. Correct choices and
   // lookups do not. A miss elsewhere in a sentence cannot penalize the verb.
@@ -102,8 +113,7 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
     wrongForm=!right && (!text || contrast ||
       ((type==='gap' || scope==='primary') && comparison.status!=='close'));
     if((produced && outcome==='right') || wrongForm){
-      rollDay(st);
-      grade(st,itemKey(row.inf,row.tense,row.person),right?3:0);
+      grade(st,itemKey(row.inf,row.tense,row.person),right?3:0,{count:false});
     }
   }
   // Word recall already schedules its original bilingual card. Only a

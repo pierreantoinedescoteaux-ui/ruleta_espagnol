@@ -5,6 +5,7 @@ import { playAnswer } from './playback.js';
 import { openRecall } from './recall.js';
 import { introduce } from './introduce.js';
 import { reportChoice } from './review.js';
+import { countPractice } from './store.js';
 import { voiceChoices } from './voice-input.js';
 import { sfx } from './audio.js';
 import { names } from './directions.js';
@@ -137,6 +138,7 @@ export function openQuiz(group,st,save,onAttempt) {
         const right = question.answer(es);
         if (right === undefined) return;
         const sample=!cue.full && (!right || item.example && item.example!==item.es) && feedbackExample(st,item);
+        if (st && number <= 5) countPractice(st);
         reportChoice(item, right, number, assisted);
         if (number <= 5) onAttempt?.('words', item.source || item, !right ? 'miss' : assisted ? 'help' : 'right');
         body.querySelector('.new-cue')?.remove();

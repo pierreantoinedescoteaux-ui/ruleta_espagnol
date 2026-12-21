@@ -1,4 +1,4 @@
-import { grade, itemKey, rollDay } from './store.js';
+import { countPractice, grade, itemKey } from './store.js';
 import { playAnswer } from './playback.js';
 import { guidance } from './lesson.js';
 import { verbButton } from './verb-sheet.js';
@@ -73,7 +73,7 @@ export function openCafe(st, persist) {
     const step = `Au café · ${person + 1}/${prompts.length}`;
     const firstTry = person === 0 && st.cafeBest == null && guidance(st,'tomar','pres',0)==='new';
     const last = person === prompts.length - 1;
-    let assisted = false;
+    let assisted = false, answered = false;
     screen(step, fr, `<p class="cafe-line" lang="es">${cue}</p>
       <div class="cafe-reference"><span><b lang="es">Tomar</b> · Présent · <b lang="es">${subject}</b></span></div>
       ${firstTry ? '<p class="cafe-hint">Pour « prendre » ou « boire », garde <b lang="es">tom-</b> et change la fin. Le tableau peut t’aider.</p>' : ''}
@@ -91,7 +91,7 @@ export function openCafe(st, persist) {
       const answer = find('input').value.trim();
       if (answer) correct(choiceIndex(answer, [form, sentence]) !== -1);
     };
-    find('.skip').onclick = () => correct(false);
+    find('.skip').onclick = () => correct(false, true);
     clearVoice = voiceInput(find('form'), text => {
       if (choiceIndex(text, [form, sentence]) !== -1) return correct(true);
       // Let learners edit a recognised alternative rather than treating
@@ -101,20 +101,19 @@ export function openCafe(st, persist) {
       return false;
     });
 
-    function correct(right) {
+    function correct(right, skipped = false) {
+      if (answered || !dialog.open) return;
+      answered = true;
       const independent = right && !assisted;
+      if (!skipped) countPractice(st);
       if (!right || independent) {
-        rollDay(st);
-        grade(st,itemKey('tomar','pres',person),right ? 3 : 0);
-        persist();
-        document.dispatchEvent(new Event('reviewchange'));
+        grade(st,itemKey('tomar','pres',person),right ? 3 : 0,{count:false});
       }
       if (independent) score++;
       else review.push(person);
-      if (last) {
-        st.cafeBest = Math.max(st.cafeBest || 0, score);
-        persist();
-      }
+      if (last) st.cafeBest = Math.max(st.cafeBest || 0, score);
+      persist();
+      document.dispatchEvent(new Event('reviewchange'));
       screen(step, right ? (independent ? '¡Muy bien! Très bien !' : 'Bien joué avec le tableau !') : 'La forme à retenir',
         `<p class="cafe-line" lang="es">${sentence}</p><p>${fr}</p>
         <button class="listen">Écouter la phrase</button>

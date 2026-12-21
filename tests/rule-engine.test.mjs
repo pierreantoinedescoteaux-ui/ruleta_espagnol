@@ -37,17 +37,53 @@ test('A guided series transfers to different bases and needs a later unassisted 
   }
 });
 test('The model leads straight to a different base. A new round uses unseen words before repeats',()=>{
-  const st={},seen=new Set(),group=ruleGroups.find(g=>g.id==='tricks');
-  for(let i=0;i<3;i++){
-    const round=groupRound(st,lessons,group,()=>.35);
-    assert.deepEqual(round.map(t=>t.guided),i ? Array(5).fill(false) : [true,false,true,false,false]);
-    for(const index of [0,2])assert.equal(round[index].lesson,round[index+1].lesson);
-    for(const task of round){
-      assert.ok(!seen.has(task.item.id),task.item.id);
-      seen.add(task.item.id);
-      registerRule(st,task,'exact',{aided:task.guided,day});
+  const group=ruleGroups.find(g=>g.id==='tricks');
+  for(const catalog of [lessons.filter(l=>l.id!=='cion'),lessons]){
+    const st={},seen=new Set(),introduced=new Set();
+    for(let i=0;i<3;i++){
+      const round=groupRound(st,catalog,group,()=>.35);
+      assert.equal(round.length,5);
+      for(const index of [0,2])assert.equal(round[index].lesson,round[index+1].lesson);
+      for(const task of round){
+        assert.equal(task.guided,!introduced.has(task.lesson),task.lesson.id);
+        introduced.add(task.lesson);
+        assert.ok(!seen.has(task.item.id),task.item.id);
+        seen.add(task.item.id);
+        registerRule(st,task,'exact',{aided:task.guided,day});
+      }
     }
+    assert.deepEqual(introduced,new Set(catalog.filter(l=>group.types.includes(l.type))));
   }
+});
+test('Astuces rotates three patterns in pairs, keeping a weak lesson without blocking the third',()=>{
+  const group=ruleGroups.find(g=>g.id==='tricks');
+  for(const seed of [.01,.35,.7,.99]){
+    const st={};
+    const first=groupRound(st,lessons,group,()=>seed);
+    for(const task of first)registerRule(st,task,'miss',{day});
+    const next=groupRound(st,lessons,group,()=>seed);
+    for(const round of [first,next]){
+      assert.equal(round.length,5);
+      assert.equal(new Set(round.map(t=>t.lesson)).size,2);
+      assert.equal(round[4].lesson,round[0].lesson);
+    }
+    assert.ok(st.ruleProgress[next[0].lesson.id][next[0].item.id].weak);
+    assert.equal(next[0].guided,false);
+    assert.equal(next[2].guided,true);
+    assert.deepEqual(new Set([...first,...next].map(t=>t.lesson.id)),new Set(['idad','mente','cion']));
+  }
+});
+test('An older save can start the new bridge without changing its two independent lessons',()=>{
+  const old={items:{}},group=ruleGroups.find(g=>g.id==='tricks');
+  for(const id of ['idad','mente'])earn(old,lessons.find(l=>l.id===id));
+  const st=importData(exportData(old));
+  const first=groupRound(st,lessons,group)[0];
+  assert.equal(first.lesson.id,'cion');
+  assert.equal(first.guided,true);
+  registerRule(st,first,'exact',{aided:true,day});
+  assert.deepEqual(st.ruleProgress.idad,old.ruleProgress.idad);
+  assert.deepEqual(st.ruleProgress.mente,old.ruleProgress.mente);
+  assert.ok(mixedRound(st,lessons).every(t=>t.lesson.id!=='cion'));
 });
 test('Each contextual pair changes the decision and an ongoing action contrasts with sin + infinitive',()=>{
   const group=ruleGroups.find(g=>g.id==='context');
@@ -153,5 +189,8 @@ test('Rule discovery uses a single category, aliases, and relevant references',(
   assert.equal(suggestions('por para')[0].lesson,'para');
   assert.equal(wordRule('bien'),undefined);
   assert.equal(wordRule('fácil'),'mente');
+  for(const query of ['-tion','ción','invitation'])assert.equal(suggestions(query)[0].lesson,'cion');
+  for(const word of ['información','invitación','repetición','estación'])assert.equal(wordRule(word),'cion');
+  assert.equal(wordRule('pregunta'),undefined);
   assert.equal(topicRule('Heure et durée'),'llevar');
 });

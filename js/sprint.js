@@ -10,7 +10,7 @@ import { openQuiz } from './quiz.js';
 import { openRecall } from './recall.js';
 import { keyFor } from './stars.js';
 import { names } from './directions.js';
-import { load, save } from './store.js';
+import { countPractice, load, save } from './store.js';
 import { makeSprint, sprintAvailability, sprintMinimum, players, layersAt, studyCards } from './sprint-plan.js';
 
 const seconds = 6;
@@ -301,6 +301,7 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
         clearVoice?.();
         const sample=!cue.full && feedbackExample(st,item);
         if (!repair) {
+          countPractice(st);
           reportChoice(item, right);
           onAttempt?.(item.source || item,right);
         }

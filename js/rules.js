@@ -10,19 +10,10 @@ import { ruleGroups, groupRound, otherBase, assessRule, mixedRound, registerRule
 import { voiceInput, pauseVoice } from './voice-input.js';
 import { playAnswer } from './playback.js';
 import { sfx, speak } from './audio.js';
-import { today } from './store.js';
+import { countPractice, today } from './store.js';
 
 const colors=['#ffcd45','#8fe0d1','#f9aeaa','#c6b8f7'];
-const art={idad:'bridge',mente:'speed',llevar:'time',estar:'people',para:'link'};
 const stages=['Découvrir','En pratique','En autonomie','Ancrée'];
-// Short version of the sheets. The examples stay outside the assessed deck.
-const guides={
-  idad:'En espagnol, -ité devient souvent -idad. Ces noms sont féminins.',
-  mente:'Ajoute -mente au féminin singulier. Garde l’accent écrit.',
-  llevar:'Llevar + durée signifie « ça fait… que… ».',
-  estar:'Ser identifie, hay signale une présence et estar situe.',
-  para:'Por indique le motif. Para introduit le but ou le destinataire.'
-};
 const comparisons={
   llevar:[
     ['Llevo dos horas estudiando.','J’étudie depuis deux heures.','Verbes réguliers · -ar → -ando, -er et -ir → -iendo'],
@@ -46,6 +37,14 @@ function add(host,tag,text,cls){
   host.append(node);
   return node;
 }
+function shortList(host,entries){
+  const list=add(host,'small','','rule-list');
+  for(const text of entries){
+    if(list.childElementCount)list.append(' · ');
+    add(list,'span',text);
+  }
+  return list;
+}
 function button(host,text,cls,action){
   const b=add(host,'button',text,cls);
   b.type='button';
@@ -65,7 +64,7 @@ function icon(host,id){
 }
 function visual(host,l){
   const image=add(host,'img','','rule-art');
-  image.src='assets/topics/'+(art[l.id] || 'writing')+'.webp';
+  image.src='assets/topics/'+(l.art || 'writing')+'.webp';
   image.alt='';
   host.style.setProperty('--spot',colors[lessons.indexOf(l)%colors.length]);
 }
@@ -141,7 +140,7 @@ export function openRules(st,save,id,resume){
       visual(row,pool[0]);
       const copy=add(row,'span');
       add(copy,'b',family.title);
-      add(copy,'small',pool.map(l=>l.short || l.title).join('  ·  '));
+      shortList(copy,pool.map(l=>l.short || l.title));
       add(row,'span','›','rule-arrow');
     }
     if(ready.length>=2)button(body,'Mélanger · '+ready.length,'quiz-next rule-mix',()=>start());
@@ -162,7 +161,7 @@ export function openRules(st,save,id,resume){
     });
     if(summary){
       const ordered=[...focus,...cards.filter(c=>!focus.has(c))];
-      add(launch,'small',ordered.map(c=>c.es).join(' · ')).lang='es';
+      shortList(launch,ordered.map(c=>c.es)).lang='es';
     }
     return true;
   }
@@ -194,7 +193,7 @@ export function openRules(st,save,id,resume){
     for(const word of parts || []){
       if(rail.childElementCount)add(rail,'span','→');
       const part=add(rail,'b');
-      const ending=word===l.formula.at(-1) ? l.ending : l.type==='bridge'?'ité':'';
+      const ending=word===l.formula.at(-1) ? l.ending : word===l.formula[0] ? l.sourceEnding : '';
       if(ending && word.endsWith(ending)){
         part.append(word.slice(0,-ending.length));
         add(part,'mark',ending);
@@ -209,7 +208,7 @@ export function openRules(st,save,id,resume){
   function guide(host,l){
     const box=add(host,'section','','rule-guide');
     const copy=add(box,'b');
-    explain(copy,guides[l.id] || l.summary,l);
+    explain(copy,l.guide || l.summary,l);
     if(comparisons[l.id]){
       for(const [es,fr,tip] of comparisons[l.id]){
         const line=add(box,'div','','rule-compare');
@@ -230,6 +229,11 @@ export function openRules(st,save,id,resume){
     const steps=add(host,'ol','','rule-steps');
     for(const text of l.steps)explain(add(steps,'li'),text,l);
   }
+  function spanishTerm(node,lesson,term){
+    node.lang='es';
+    // An isolated noun like pregunta also has a verb reading.
+    if(lesson.type==='bridge' && lesson.items.some(i=>i.answer===term.toLowerCase()))node.dataset.glossBefore='la ';
+  }
   // Mark Spanish spans inside otherwise French guidance.
   function explain(host,text,l){
     const terms=[...new Set([...(l.gloss||[]),...l.items.flatMap(i=>[i.answer,l.type==='bridge'?null:i.base])].filter(Boolean))];
@@ -237,7 +241,7 @@ export function openRules(st,save,id,resume){
     for(const part of parts){
       if(terms.includes(part.toLowerCase())){
         const span=add(host,'span',part);
-        span.lang='es';
+        spanishTerm(span,l,part);
         if(l.id==='llevar' && /^llev/i.test(part))span.dataset.glossAfter=' dos horas';
       }else host.append(part);
     }
@@ -332,6 +336,7 @@ export function openRules(st,save,id,resume){
         queueRepair(st,item.es,other.comparison,item.fr,repairs);
       }
       const xp=other?0:registerRule(st,task,grade,{aided,spoken,day:today()});
+      if(input?.trim())countPractice(st);
       // The bilingual example introduces the word. Only a separate word
       // exercise can establish its recall or move a vocabulary due date.
       if(card)observe(st,card,'shown');
@@ -356,7 +361,7 @@ export function openRules(st,save,id,resume){
         add(status,'strong',success?(aided?'Bien vu · avec aide':'¡Muy bien!')+' · +'+xp+' XP':grade==='accent'?'Presque · accent':'À retenir');
         if(input && !success)add(status,'small','Ta réponse · '+input);
         const solution=add(status,'b','','rule-solution');
-        solution.lang='es';
+        spanishTerm(solution,lesson,item.answer);
         const end=lesson.ending;
         if(end && item.answer.endsWith(end)){
           solution.append(item.answer.slice(0,-end.length));
@@ -396,24 +401,25 @@ export function openRules(st,save,id,resume){
       return true;
     },'es',true,{targets:[item.answer,...(item.accept||[]),item.es]});
     const tools=add(work,'div','','rule-tools');
+    const assist=button(tools,pattern?'Indice':'Voir les choix','quiz-back');
+    function offerChoices(){
+      aided=true;
+      pauseVoice();
+      assist.remove();
+      work.querySelector('.rule-letters')?.remove();
+      const list=add(work,'div','','quiz-choices');
+      for(const option of shuffled(item.choices))button(list,option,'',()=>reveal(option)).lang='es';
+      work.prepend(list);
+      list.firstChild.focus();
+    }
     if(pattern){
       const clue=add(work,'div','','rule-letters');
       clue.setAttribute('role','status');
-      progressiveHint(button(tools,'Indice','quiz-back'),clue,item.answer,()=>{
+      progressiveHint(assist,clue,item.answer,()=>{
         aided=true;
         pauseVoice();
-      });
-    }else{
-      const choices=button(tools,'Voir les choix','quiz-back',()=>{
-        aided=true;
-        pauseVoice();
-        choices.remove();
-        const list=add(work,'div','','quiz-choices');
-        for(const option of shuffled(item.choices))button(list,option,'',()=>reveal(option)).lang='es';
-        work.prepend(list);
-        list.firstChild.focus();
-      });
-    }
+      },offerChoices);
+    }else assist.onclick=offerChoices;
     button(tools,'Je ne sais pas','quiz-back rule-pass',()=>reveal(''));
     add(help,'summary','Revoir la règle');
     help.ontoggle=()=>{if(help.open && !answered){aided=true;pauseVoice()}};

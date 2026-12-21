@@ -14,8 +14,8 @@
 #speaking.in-progress:after{content:'↻';position:absolute;right:5px;top:5px;font:900 16px/22px Nunito,sans-serif;color:white;background:#075a52;border-radius:50%;width:22px}
 #session-pick{display:grid;place-items:center;width:44px;height:44px;background:#fff5cf99;border-radius:15px}
 .session-option{width:100%;text-align:left;margin-bottom:14px;gap:9px}
-.session-option:nth-child(2){background:#ffbb9f;box-shadow:0 4px #ce7c72}
-.session-option:nth-child(3){background:#9de5dc;box-shadow:0 4px #499e91}
+.session-group:nth-child(2) .session-option{background:#ffbb9f;box-shadow:0 4px #ce7c72}
+.session-group:nth-child(3) .session-option{background:#9de5dc;box-shadow:0 4px #499e91}
 .session-option i{font:900 25px Nunito,sans-serif;margin-right:6px}
 #doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
 #doors button{border:none;display:flex;align-items:center;color:var(--plum);padding:2px 5px 2px 2px;gap:5px;border-radius:18px;font:800 clamp(17px,5vw,21px)/1.1 'Baloo 2',sans-serif;min-height:64px;background:#ffd1bb;box-shadow:0 3px #e9ac94}
@@ -64,3 +64,15 @@
   #doors img{height:50px}
   .today>span:last-child{display:none}
 }
+
+#session-review[hidden]{display:none}
+#session-review{display:block;width:100%;margin:-4px 0 15px;border:0;border-radius:15px;min-height:46px;background:#d3f4eb;color:#005c52;font:900 16px/1.15 Nunito,sans-serif;padding:8px}
+.session-group+.session-group{margin-top:14px}
+.session-group .session-option{margin-bottom:6px;min-height:58px;padding-block:0;border-radius:16px}
+.session-group .session-option img{height:55px;width:55px}
+.session-scene{display:flex;align-items:center;gap:11px;width:100%;border:none;background:none;min-height:44px;padding:4px 12px;color:var(--plum);text-align:left;font:700 16px/1.12 Nunito,sans-serif}
+.session-scene+.session-scene{border-top:1px solid #53233a14}
+.session-scene span{display:grid;place-items:center;width:26px;height:26px;flex:none;border-radius:50%;background:#f2e5d2;font:900 14px/1 Nunito,sans-serif}
+.session-scene span.active{background:var(--sun)}
+.session-scene span.done{background:#00675d;color:white}
+.session-scene:active{background:#f2e5d2;border-radius:14px}

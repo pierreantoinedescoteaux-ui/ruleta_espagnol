@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.38.0';
+const VERSION = 'ruleta-v1.39.0';
 const FILES = [
   'js/journey-data.js','js/journey.js','js/journey-ui.js','css/journey.css',
   'js/coach.js','js/coach-ui.js','js/blocks.js','css/coach.css',

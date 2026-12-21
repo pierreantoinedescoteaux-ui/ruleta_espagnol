@@ -51,7 +51,7 @@ export function setupSearch({st,route,startSession,startPath,startRules,startCou
   };
 
   function showLayer(hit) {
-    if(hit.kind==='session') startSession(hit.id);
+    if(hit.kind==='session') startSession(hit.id,hit.stage);
     else if(hit.kind==='path') startPath();
     else if (hit.kind==='rules') startRules(hit.lesson);
     else if (hit.kind==='sounds') openSounds();

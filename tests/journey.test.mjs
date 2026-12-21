@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { journeys,newJourney,journeyFor,sessionPlan,selectedJourney,scoreScene } from '../js/journey.js';
+import { journeys,newJourney,journeyFor,sessionPlan,selectedJourney,scoreScene,
+  sceneDone,complete,nextScene,selectScene,queueReturn,returnTasks,finishReturn } from '../js/journey.js';
 import { suggestions } from '../js/search-index.js';
 import { packs } from '../js/free-data.js';
 import { load,exportData,importData } from '../js/store.js';
@@ -121,4 +122,132 @@ test('find sessions and jump straight to a verb at the requested tense',()=>{
     assert.deepEqual([result.kind,result.inf,result.tense],['verb',inf,tense]);
   }
   assert.ok(!suggestions('tener imparfait').some(r=>r.kind==='verb'));
+});
+
+
+test('jumping to any scene preserves other bookmarks, even before the first answer, without invented skips',()=>{
+  const st=load();
+  for(const route of journeys){
+    const state=newJourney(st,route.id);
+    const plan=sessionPlan(st,state);
+    st.settings.sessions={[route.id]:state};
+    for(const [index,scene] of route.stages.entries()){
+      const [hit]=suggestions(scene.title);
+      assert.deepEqual([hit.kind,hit.id,hit.stage],['session',route.id,index]);
+    }
+    assert.equal(suggestions(route.title)[0].stage,undefined);
+    selectScene(plan,2);
+    state.aided=true;
+    state.previewed=true;
+    selectScene(plan,0);
+    assert.equal(state.aided,false);
+    state.results[0]='rrm';
+    state.cursor=3;
+    selectScene(plan,2);
+    assert.equal(state.aided,true);
+    assert.ok(state.previewed);
+    const restored=journeyFor(importData(exportData(st)),route.id);
+    assert.equal(restored.state.cursor,0);
+    assert.equal(complete(restored),false);
+    restored.state.results[2]='rrrrrrrrrr';
+    restored.state.cursor=10;
+    assert.ok(sceneDone(restored,2));
+    assert.equal(nextScene(restored),0);
+    selectScene(restored,0);
+    assert.equal(restored.state.cursor,3);
+    assert.equal(restored.state.aided,false);
+    assert.equal(scoreScene(restored,1).skipped,0);
+    restored.state.results[0]='rrrrrrrrrr';
+    restored.state.cursor=10;
+    assert.equal(nextScene(restored),1);
+    selectScene(restored,1);
+    restored.state.results[1]='rrrrrrrrrr';
+    restored.state.cursor=10;
+    assert.ok(complete(restored));
+    assert.equal(nextScene(restored),undefined);
+  }
+});
+
+test('return rounds recombine known details, retain the weaker target, and resolve only on a later independent answer',()=>{
+  const st=load();
+  for(const route of journeys)for(const cycle of [0,1])for(const miss of [0,1]){
+    const state=newJourney(st,route.id,cycle);
+    const plan=sessionPlan(st,state);
+    state.results=plan.stages.map(()=>'rrrrrrrr'+(miss?'rm':'mr'));
+    state.cursor=10;
+    for(const i of [0,1,2])queueReturn(plan,i,'2026-01-01');
+    assert.deepEqual(returnTasks(plan,'2026-01-01'),[]);
+    const tasks=returnTasks(plan,'2026-01-01',true);
+    assert.equal(tasks.length,3);
+    for(const [i,t] of tasks.entries()){
+      const originals=plan.stages[i].tasks.slice(-2);
+      assert.equal(t.card,originals[miss].card);
+      assert.equal(t.row.slots.first.es,originals[1-miss].row.slots.first.es);
+      assert.ok(t.intent.includes(t.row.slots.first.fr) && t.intent.includes(t.row.slots.second.fr));
+      assert.ok(originals.every(o=>o.row.es!==t.row.es));
+      assert.ok(assessTurn(t,t.row.es).right);
+      finishReturn(t.item,'right','2026-01-01');
+    }
+    const tomorrow=returnTasks(plan,'2026-01-02');
+    assert.equal(tomorrow.length,3);
+    assert.notEqual(tomorrow[0].row.es,tasks[0].row.es);
+    finishReturn(tomorrow[0].item,'right','2026-01-02');
+    finishReturn(tomorrow[1].item,'help','2026-01-02');
+    finishReturn(tomorrow[2].item,'skip','2026-01-02');
+    assert.equal(returnTasks(plan,'2026-01-02').length,1);
+    assert.equal(returnTasks(plan,'2026-01-03').length,2);
+    assert.equal(state.cursor,10);
+  }
+});
+
+test('legacy return plans ignore all-skip scenes, partial exchanges and invalid return slots',()=>{
+  const st=load();
+  const plan=sessionPlan(st,newJourney(st,'run'));
+  const {state}=plan;
+  state.results=['rrrrrrrrss','ssssssssr','sssssssssr'];
+  const [eligible]=returnTasks(plan,'2026-01-01');
+  assert.equal(eligible.item,state.returns[2]);
+  eligible.item.first='not in the course';
+  assert.deepEqual(returnTasks(plan,'2026-01-01'),[]);
+});
+
+test('the same invitation can use a proposal or a question, but the activity and day still matter',()=>{
+  const st=load(), state=newJourney(st,'coffee');
+  const p=sessionPlan(st,state);
+  state.results=['','','ssssssssrr'];
+  const [task]=returnTasks(p,'2026-01-02');
+  const text='¿Hacemos una caminata la próxima semana?';
+  assert.ok(assessTurn(task,text).right);
+  assert.ok(!assessTurn(task,'¿Hacemos una caminata esta noche?').right);
+  assert.ok(!assessTurn(task,'¿Visitamos el museo la próxima semana?').right);
+  assert.ok(!assessTurn(task,'¿No hacemos una caminata la próxima semana?').right);
+  applyTurn(st,task,assessTurn(task,text));
+  assert.equal(task.targetOutcome,'self');
+  assert.equal(sprintReady(st,task.card),false);
+});
+
+test('all situation alternatives resolve both slots, stay translatable and are accepted',()=>{
+  const st=load();
+  for(const route of journeys){
+    const p=sessionPlan(st,newJourney(st,route.id));
+    const pack=p.pack;
+    for(const [index,scene] of route.stages.entries()){
+      const [a,b]=scene.groups.map(name=>pack.groups.find(g=>g.aim===name).words.map(w=>w[1]));
+      for(const first of a)for(const second of b)for(const line of [0,1]){
+        p.state.returns={[index]:{first,second,line,day:''}};
+        const [task]=returnTasks(p,'2026-01-02');
+        for(const es of task.row.alternatives){
+          assert.doesNotMatch(es,/undefined|[{}#@]/u);
+          assert.ok(es.toLowerCase().includes(first),es);
+          assert.ok(es.toLowerCase().includes(second.toLowerCase()) ||
+            (scene.actions?.[second] && es.toLowerCase().includes(scene.actions[second])),es);
+          assert.ok(assessTurn(task,es).right,es);
+          for(const m of es.matchAll(/\p{L}+/gu)){
+            const context={word:m[0],before:es.slice(0,m.index),after:es.slice(m.index+m[0].length)};
+            assert.ok(readingGloss(context).lines.length,m[0]+' · '+es);
+          }
+        }
+      }
+    }
+  }
 });

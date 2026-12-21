@@ -5,6 +5,7 @@ import test from 'node:test';
 import { createFlow } from '../js/flow.js';
 import { checkRecall,checkWord,observe } from '../js/review.js';
 import { lessons } from '../js/rule-data.js';
+import { uniqueCards } from '../js/catalog.js';
 import { ruleGroups,groupRound,registerRule,ruleStats,otherBase } from '../js/rule-engine.js';
 import { ruleWord,vocabularyFor,supplemental } from '../js/rule-words.js';
 import { readingGloss } from '../js/gloss.js';
@@ -59,6 +60,28 @@ test('related vocabulary is reviewable, with known senses skipped',()=>{
   assert.ok(!vocabularyFor(l,st).includes(adj));
   observe(st,adj,'miss');
   assert.ok(vocabularyFor(l,st).includes(adj));
+});
+test('the -tion bridge reuses café, fitness and transit cards and shares their exact review history',()=>{
+  const st=fresh(),lesson=lessons.find(l=>l.id==='cion'),cards=studyCards(st);
+  const pool=vocabularyFor(lesson,st);
+  assert.equal(pool.length,lesson.items.length);
+  assert.deepEqual(new Set(pool.map(c=>c.fr)),new Set([
+    'l’invitation','l’inscription','la préparation','la conversation','la répétition',
+    'la récupération','la station','la question','l’addition',
+  ]));
+  for(const item of lesson.items){
+    const card=ruleWord(lesson,item);
+    assert.equal(cards.get(keyFor(card)),card);
+    assert.equal(metadata(card).pos,'Nom');
+    if(!['cuenta','repetición','estación'].includes(item.answer))continue;
+    assert.equal(card,uniqueCards.find(c=>c.es==='la '+item.answer));
+    assert.ok(!supplemental.some(c=>c.es===card.es));
+    observe(st,card,'known');
+    assert.ok(!vocabularyFor(lesson,st).includes(card));
+    observe(st,card,'miss');
+    assert.ok(vocabularyFor(lesson,st).includes(card));
+  }
+  assert.match(glossary('pregunta','','¿Te puedo hacer una '),/question/);
 });
 test('optional noun context never relaxes a sentence or a wrong preposition',()=>{
   const c={es:'el gimnasio'};

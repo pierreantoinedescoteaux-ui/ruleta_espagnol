@@ -1,6 +1,6 @@
 # Learning speed, placement and rule practice
 
-Agreed design for the [four-round delivery](NEXT-CYCLE.md). The audit is available to editors. Claves implements [five rule lessons](RULE-LESSONS.md). In a topic open **Tester mes acquis**, also available from the mode list. Up to the selected round length is checked directly, with up to four follow-ups for uncertain areas of larger decks. Answered items persist, an interrupted queue resets. Practise the rest or enter Libre. Awards stay independent. In Mix, adjust the fresh-word target from 1 to 10 per ten prompts. Supply and necessary repairs can reduce the actual count. Existing pace 6 remains valid. The sections below preserve the original baseline and proposals.
+Agreed design for the [four-round delivery](NEXT-CYCLE.md). The audit is available to editors. Vuelta implements [six rule lessons](RULE-LESSONS.md). In a topic open **Tester mes acquis**, also available from the mode list. Up to the selected round length is checked directly, with up to four follow-ups for uncertain areas of larger decks. Answered items persist, an interrupted queue resets. Practise the rest or enter Libre. Awards stay independent. In Mix, adjust the fresh-word target from 1 to 10 per ten prompts. Supply and necessary repairs can reduce the actual count. Existing pace 6 remains valid. The sections below preserve the original baseline and proposals.
 
 ## Learner decisions
 

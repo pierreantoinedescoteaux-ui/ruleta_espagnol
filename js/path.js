@@ -2,18 +2,11 @@
 // the other column's agreement, intent or French meaning.
 import { uniqueCards } from './catalog.js';
 import { checkWord, recordWord } from './review.js';
+import { countPractice } from './store.js';
+
+import { locations } from './free-engine.js';
 
 const capitalize=s=>s[0].toUpperCase()+s.slice(1);
-// Reorder whole, reviewed phrases only. The person, place and time stay
-// tied to the French cue. Preposition alternatives are specific to a place.
-const places=new Map([
-  ['por el parque','en el parque'],['por el barrio','en el barrio'],
-  ['frente al estadio','delante del estadio'],['al lado de la fuente','junto a la fuente']
-]);
-function locations(place){
-  return places.has(place)?[place,places.get(place)]:[place];
-}
-
 export const stops=[
   {id:'meet',forms:[['llamar',0],['ser',0]],title:'Se présenter',short:'Dire son nom',topic:'theme-30',
     prompt:['¡Hola! ¿Cómo te llamas? ¿De dónde eres?', 'Salut ! Comment tu t’appelles ? Tu viens d’où ?'],
@@ -29,7 +22,7 @@ export const stops=[
     prompt:['¿Qué plan propones?', 'Tu proposes quoi ?'],
     left:['por el parque','por el barrio','por la orilla del río'],right:['el viernes','el sábado','después del trabajo'],
     variants:(place,day)=>locations(place).flatMap(where=>
-      ['quieres correr','quieres ir a correr','tú quieres correr'].flatMap(invite=>[
+      ['quieres correr','quieres ir a correr','quieres salir a correr','tú quieres correr'].flatMap(invite=>[
         '¿'+capitalize(invite)+' '+where+' '+day+'?',
         '¿'+capitalize(invite)+' '+day+' '+where+'?',
         capitalize(day)+', ¿'+invite+' '+where+'?'
@@ -115,6 +108,7 @@ export function advancePath(st,pos,turn,cycle,solo,solution){
   // An acceptable paraphrase can omit a study item. Never award the
   // original card for saying a different expression, e.g. en el parque.
   const accepted=(solution || task.es).toLowerCase();
+  countPractice(st);
   for(const card of task.cards){
     if(accepted.includes(card.es))recordWord(st,card,solo?'recalled':'guided');
   }

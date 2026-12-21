@@ -2,7 +2,12 @@
 // slots from the same reviewed vocabulary used in ordinary free practice.
 export const journeys=[
   {id:'run',title:'Courir entre amis',art:'run',stages:[
-    {title:'Proposer une sortie',groups:['Préparation','Rendez-vous'],
+    {title:'Proposer une sortie',goals:['Invite ton ami et fixe le lieu', 'Propose une activité et un rendez-vous'],
+      open:[
+        ['¿Quieres {first}? Nos vemos {second}.', '¿Vamos a {first} juntos? Nos vemos {second}.'],
+        ['Podemos {first}. ¿Nos vemos {second}?', '¿Qué tal si vamos a {first}? Nos vemos {second}.']
+      ],
+      groups:['Préparation','Rendez-vous'],
       forms:[{}, {calentar:'s’échauffer'}],
       pattern:['¿Quieres + infinitif…?','Pour proposer une activité, conjugue vouloir et garde le deuxième verbe à l’infinitif.'],
       cue:['¿Qué hacemos hoy? ¿Dónde nos vemos?','On fait quoi aujourd’hui ? On se retrouve où ?'],
@@ -13,7 +18,12 @@ export const journeys=[
         ['¿Quieres {first} conmigo? Nos vemos {second}.','Tu veux {first} avec moi ? On se retrouve {second}.'],
         ['Podemos {first} juntos. ¿Nos vemos {second}?','On peut {first} ensemble. On se retrouve {second} ?']
       ]},
-    {title:'Choisir le parcours',groups:['Choisir un itinéraire','Choisir une allure'],
+    {title:'Choisir le parcours',goals:['Suggère un parcours et une allure', 'Dis où tu préfères passer et propose un rythme'],
+      open:[
+        ['¿Corremos {first} {second}?', 'Podemos correr {first} {second}.', '¿Corremos {second} {first}?'],
+        ['Prefiero ir {first} {second}.', 'Prefiero pasar {first} {second}.']
+      ],
+      groups:['Choisir un itinéraire','Choisir une allure'],
       pattern:['¿Y si + présent…?','Pour lancer une idée, utilise le présent après « y si ». En français, on dirait « Et si on courait… ? ».'],
       cue:['¿Por dónde vamos? ¿A qué ritmo?','On passe par où ? À quelle allure ?'],
       follow:['¿Por dónde prefieres pasar?','Tu préfères passer par où ?'],
@@ -23,7 +33,12 @@ export const journeys=[
         ['¿Y si corremos {first} {second}?','Et si on courait {first} {second} ?','¿Y si corremos {second} {first}?'],
         ['Prefiero pasar {first}. ¿Seguimos {second}?','Je préfère passer {first}. On continue {second} ?']
       ]},
-    {title:'Comparer les résultats',groups:['Après la course','Garder le contact'],
+    {title:'Comparer les résultats',goals:['Demande à voir tes résultats', 'Dis ce que tu as cherché, puis retourne la question'],
+      open:[
+        ['¿Me muestras {first} {second}?', '¿Me podrías mostrar {first} {second}?', 'Quiero ver {first} {second}.'],
+        ['Busqué {first} {second}. ¿Tú qué buscaste?']
+      ],
+      groups:['Après la course','Garder le contact'],
       pattern:['¿Me puedes mostrar…?','Pour demander un service, place « me » avant le verbe conjugué. « ¿Puedes mostrarme…? » marche aussi.'],
       cue:['Ya subí los resultados. ¿Qué quieres ver?','J’ai déjà publié les résultats. Tu veux voir quoi ?'],
       follow:['¿Qué buscaste después de la carrera?','Qu’est-ce que tu as cherché après la course ?'],
@@ -35,7 +50,12 @@ export const journeys=[
       ]}
   ]},
   {id:'coffee',title:'Un café à deux',art:'coffee',stages:[
-    {title:'Trouver une table',groups:['Choisir une table','Commander ensemble'],
+    {title:'Trouver une table',goals:['Propose une place et offre une boisson', 'Indique la place et annonce ta commande'],
+      open:[
+        ['¿Qué tal si nos sentamos {first}? ¿Te pido {second}?', 'Sentémonos {first}. ¿Quieres {second}?'],
+        ['Hay una mesa libre {first}. Voy a pedir {second}.', 'Hay una mesa {first}. Quiero {second}.']
+      ],
+      groups:['Choisir une table','Commander ensemble'],
       pattern:['¿Te pido…?','« Pido » veut dire « je commande ». Place « te » devant pour proposer de commander pour la personne.'],
       cue:['¿Dónde nos sentamos? Tengo sed.','On s’assoit où ? J’ai soif.'],
       follow:['¿Hay una mesa libre? ¿Qué vas a pedir?','Il y a une table libre ? Tu vas commander quoi ?'],
@@ -45,7 +65,12 @@ export const journeys=[
         ['¿Nos sentamos {first}? ¿Te pido {second}?','On s’assoit {first} ? Je te commande {second} ?'],
         ['Hay una mesa {first}. Voy a pedir {second}.','Il y a une table {first}. Je vais commander {second}.']
       ]},
-    {title:'Partager une pause',groups:['Donner son avis','Partager'],
+    {title:'Partager une pause',goals:['Donne ton avis et propose de partager', 'Précise tes goûts et ta commande'],
+      open:[
+        ['El café está {first}. ¿Compartimos {second}?', 'Está {first}. ¿Quieres compartir {second}?'],
+        ['Me gusta el café {first}. Voy a pedir {second}.', 'Prefiero el café {first}. Quiero {second}.']
+      ],
+      groups:['Donner son avis','Partager'],
       pattern:['Está + adjectif','Pour donner ton impression sur ce café précis, utilise « está ». Pour ta préférence, dis « prefiero ».'],
       cue:['¿Qué tal el café? ¿Comemos algo?','Le café est comment ? On mange quelque chose ?'],
       follow:['¿Cómo prefieres el café? ¿Vas a pedir algo más?','Comment tu préfères ton café ? Tu vas commander autre chose ?'],
@@ -55,7 +80,14 @@ export const journeys=[
         ['Este café está muy {first}. ¿Compartimos {second}?','Ce café est très {first}. On partage {second} ?'],
         ['Prefiero el café {first}. Voy a pedir {second}.','Je préfère le café {first}. Je vais commander {second}.']
       ]},
-    {title:'Prévoir la suite',groups:['Se revoir','Parler de ses projets'],
+    {title:'Prévoir la suite',goals:['Invite ton ami à sortir', 'Fixe un moment et propose une activité'],
+      actions:{'salir a bailar':'salimos a bailar','hacer una caminata':'hacemos una caminata',
+        'conocer el mercado':'conocemos el mercado','visitar el museo':'visitamos el museo'},
+      open:[
+        ['¿Quieres {second} {first}?', '¿Vamos a {second} {first}?', '¿{action} {first}?', '¿Qué tal si {action} {first}?', '¿Y si {action} {first}?', '{first}, ¿{action}?'],
+        ['¿{action} {first}?', '¿Podemos {second} {first}?', 'Podemos {second} {first}.', '¿Qué tal si {action} {first}?', '¿Nos vemos {first} para {second}?']
+      ],
+      groups:['Se revoir','Parler de ses projets'],
       pattern:['¿Te gustaría + infinitif…?','Le conditionnel rend la proposition plus douce. « Te gustaría » correspond à « ça te dirait ».'],
       cue:['¿Cuándo nos volvemos a ver?','Quand est-ce qu’on se revoit ?'],
       follow:['¿Cuándo puedes? ¿Qué hacemos?','Quand es-tu libre ? Qu’est-ce qu’on fait ?'],
@@ -67,7 +99,12 @@ export const journeys=[
       ]}
   ]},
   {id:'feel',title:'À cœur ouvert',art:'feel',stages:[
-    {title:'Raconter une nouvelle',groups:['Réagir à une nouvelle','Partager une bonne nouvelle'],
+    {title:'Raconter une nouvelle',goals:['Réagis et raconte la discussion d’hier', 'Réagis et dis de quoi tu veux parler'],
+      open:[
+        ['¡{first}! Hablamos de {second} ayer.'],
+        ['¡{first}! Me gustaría hablar de {second}.']
+      ],
+      groups:['Réagir à une nouvelle','Partager une bonne nouvelle'],
       pattern:['Hablar de + nom','Pour préciser le sujet de la conversation, ajoute « de ». « Hablamos de » signifie « on parle de » ou « on a parlé de ».'],
       cue:['¿Ya te enteraste?','Tu es déjà au courant ?'],
       follow:['¿De qué quieres hablar?','De quoi veux-tu parler ?'],
@@ -77,7 +114,12 @@ export const journeys=[
         ['¡{first}! Ayer hablamos de {second}.','{first} ! Hier, on a parlé de {second}.'],
         ['¡{first}! Quiero hablar de {second}.','{first} ! Je veux parler de {second}.']
       ]},
-    {title:'Dire ce qui pèse',groups:['Parler de ses craintes','Retrouver son calme'],
+    {title:'Dire ce qui pèse',goals:['Confie une peur et une difficulté', 'Compare tes craintes d’avant et de maintenant'],
+      open:[
+        ['Tengo miedo de {first}. Me cuesta manejar {second}.'],
+        ['Antes tenía miedo de {first}. Ahora me preocupa {second}.']
+      ],
+      groups:['Parler de ses craintes','Retrouver son calme'],
       pattern:['Me cuesta + infinitif','« Me cuesta » indique une difficulté. Garde le geste ou l’activité à l’infinitif.'],
       cue:['¿Qué te preocupa últimamente?','Qu’est-ce qui te préoccupe ces temps-ci ?'],
       follow:['¿Qué te daba miedo antes? ¿Y ahora?','Qu’est-ce qui te faisait peur avant ? Et maintenant ?'],
@@ -87,7 +129,12 @@ export const journeys=[
         ['Me da miedo {first}. Me cuesta manejar {second}.','J’ai peur de {first}. J’ai du mal à gérer {second}.'],
         ['Antes me daba miedo {first}. Ahora me preocupa {second}.','Avant, j’avais peur de {first}. Maintenant, ce qui me préoccupe, c’est {second}.']
       ]},
-    {title:'Demander du soutien',groups:['Demander du soutien','Apaiser le stress'],
+    {title:'Demander du soutien',goals:['Exprime un besoin et dis ce qui t’aide', 'Dis ce que tu veux et comment te détendre'],
+      open:[
+        ['Necesito {first}. {second} me ayuda.', 'Necesito {first}. Me hace bien {second}.'],
+        ['Quiero {first}. Para relajarme, prefiero {second}.', 'Quiero {first}. Prefiero {second} para relajarme.']
+      ],
+      groups:['Demander du soutien','Apaiser le stress'],
       pattern:['Me ayuda + infinitif','Pour dire ce qui te fait du bien, commence par « me ayuda » et ajoute une activité.'],
       cue:['¿Qué necesitas? ¿Qué te ayuda?','De quoi as-tu besoin ? Qu’est-ce qui t’aide ?'],
       follow:['¿Qué quieres ahora? ¿Cómo prefieres relajarte?','Que veux-tu maintenant ? Comment préfères-tu te détendre ?'],

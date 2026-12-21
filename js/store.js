@@ -26,7 +26,7 @@ export function previewSeed(keys,storage){
     try{data=JSON.parse(raw)}catch{continue}
     if(!data || typeof data!=='object' || Array.isArray(data))continue;
     first??=raw;
-    if(data.xp || data.total || data.course || data.coursePassed?.length || data.cafeBest!=null ||
+    if(data.xp || data.total || data.dayCount || data.lastGoalDay || data.course || data.coursePassed?.length || data.cafeBest!=null ||
       data.notebook?.cards?.length || Object.keys(data.notebook?.notes || {}).length ||
       ['items','ruleProgress','evidence','wordReview','saved','flowSkills','badges','repairs'].some(k=>Object.keys(data[k] || {}).length) ||
       Object.values(data.topicProgress || {}).some(topic=>Object.keys(topic?.records || {}).length))return raw;
@@ -87,7 +87,9 @@ export function advanceCourse(st, i, j, score) {
 // catalog size (originally 67) for “Tous”, which must grow with the catalog.
 function settingsWithCurrentPool(settings) {
   const pool = settings?.pool;
+  const goal = Number(settings?.goal);
   return {...DEFAULT_SETTINGS, ...settings, spins:roundLength(settings),
+    goal: Number.isSafeInteger(goal) && goal > 0 ? goal : DEFAULT_SETTINGS.goal,
     pool: pool===20 || pool===40 || pool==='mine' ? pool : VERBS.length,
     tenses:{...DEFAULT_SETTINGS.tenses,...settings?.tenses}};
 }
@@ -121,18 +123,31 @@ export function save(st) {
   try { localStorage.setItem(KEY, JSON.stringify(st)); return true; } catch (e) { return false; }
 }
 
-export function rollDay(st) {
-  const t = today();
-  if (st.day !== t) { st.day = t; st.dayCount = 0; }
-  // Streak breaks if the goal was missed yesterday (and the day before was not today).
-  const y = today(new Date(Date.now() - DAY));
-  if (st.lastGoalDay && st.lastGoalDay !== t && st.lastGoalDay !== y) st.streak = 0;
+export function rollDay(st, now = new Date()) {
+  const t = today(now);
+  if (st.day !== t || !Number.isSafeInteger(st.dayCount) || st.dayCount < 0) { st.day = t; st.dayCount = 0; }
+  // Use local calendar days, including the 23- and 25-hour days around DST.
+  const yesterday = today(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+  if (!Number.isSafeInteger(st.streak) || st.streak < 0 ||
+      (st.lastGoalDay && st.lastGoalDay !== t && st.lastGoalDay !== yesterday)) st.streak = 0;
+  return yesterday;
+}
+
+// Call once at the point of submission. One answer may update several
+// word records and a verb grade, or give no independent recall credit.
+export function countPractice(st, now = new Date()) {
+  const yesterday = rollDay(st, now);
+  st.dayCount++;
+  if (st.dayCount < st.settings.goal || st.lastGoalDay === st.day) return false;
+  st.streak = st.lastGoalDay === yesterday ? st.streak + 1 : 1;
+  st.lastGoalDay = st.day;
+  return true;
 }
 
 export const itemKey = (inf, tense, f) => `${inf}|${tense}|${f}`;
 
 // Grades: 0 Raté, 1 Hésitant, 2 Ok à revoir, 3 Facile
-export function grade(st, key, g) {
+export function grade(st, key, g, {count = true} = {}) {
   const now = Date.now();
   const it = st.items[key] || { i: 0, e: 2.5, n: 0, l: 0 };
   it.n++; it.g = g; it.s = now;
@@ -142,7 +157,7 @@ export function grade(st, key, g) {
   else { it.i = it.i ? Math.min(it.i * it.e, 120) : 4; it.e = Math.min(3, it.e + 0.05); it.d = now + it.i * DAY; }
   st.items[key] = it;
   st.total++;
-  st.dayCount++;
+  if (count) countPractice(st, new Date(now));
   return it;
 }
 

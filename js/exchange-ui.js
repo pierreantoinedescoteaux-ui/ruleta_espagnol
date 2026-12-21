@@ -99,6 +99,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
   const dialog=panel.closest('dialog');
   const root=add(panel,'div','exchange');
   const history=[];
+  let attempted=false;
   const hits=new Set();
   const misses=new Set();
   let stopped=false, stopMic, restoreMic, number=0;
@@ -171,7 +172,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
     const next=button(root,'exchange-next quiz-next','Continuer',()=>{
       if (stopped) return;
       dispose();
-      done(outcome,[...hits].filter(es=>!misses.has(es)),[...misses]);
+      done(outcome,[...hits].filter(es=>!misses.has(es)),[...misses],attempted);
     });
     next.focus({preventScroll:true});
   }
@@ -308,6 +309,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
     function choose(index,validated=false,text='',corrected=false) {
       if (settled || stopped || !form.isConnected) return;
       pauseVoice();
+      if(!validated)attempted=true;
       if (!allowed(index)) {
         recordMiss();
         sfx.miss();
@@ -389,6 +391,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
       pauseVoice();
       const farewell=farewellIntent(turn,text);
       if (farewell) return leaveEarly(farewell);
+      attempted=true;
       const index=matchIntent(turn,text);
       if (index<0) return compare();
       choose(index,false,text);
@@ -400,6 +403,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
           leaveEarly(farewell);
           return true;
         }
+        if(text.trim())attempted=true;
         const index=matchIntent(turn,text,candidates);
         if (index<0 || !allowed(index)) {
           field.value=text;

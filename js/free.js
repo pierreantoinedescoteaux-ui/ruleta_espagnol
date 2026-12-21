@@ -24,7 +24,7 @@ import { assessTurn, applyTurn } from './flow-feedback.js';
 import { targetLabel } from './target-kind.js';
 import { contextNotice, compareAnswer, renderCorrection } from './correction.js';
 import { playAnswer } from './playback.js';
-import { grade, itemKey, today } from './store.js';
+import { grade, itemKey, today, countPractice } from './store.js';
 import { packs } from './free-data.js';
 import { verbButton, verbPage } from './verb-sheet.js';
 import { guidance } from './lesson.js';
@@ -97,7 +97,7 @@ function miniLesson(row,st,save,consulted) {
       // Skip forms the learner just looked up, the target shown among the
       // choices, and blank reveals. Only independent retrieval informs hints.
       if(!consulted && index<2 && value.trim() && !row.options.includes(answer)){
-        grade(st,itemKey(inf,tense,order[index]),ok?3:0);
+        grade(st,itemKey(inf,tense,order[index]),ok?3:0,{count:false});
         save();
       }
       dispose?.();
@@ -324,6 +324,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     flow.record(task,outcome);
     if(!journey)rememberTopic(st,pack,mode,controls.selection());
     if(task.type==='talk') {
+      if(task.attempted)countPractice(st);
       const used=outcome==='miss'?task.misses:task.hits;
       const targets=pack.items.filter(c=>used?.includes(c.es));
       if(outcome==='right')for(const card of targets)recordWord(st,card,'recalled');
@@ -467,7 +468,8 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         ? socialExchange(social,{level,sequence:chapter,focus,scope:cards,memory})
         : createExchange(id,{initiator:chapter%2===0,focus,level,sequence:chapter,
           profile:{name:profileText(flowName),city:profileText(flowCity)}});
-      dispose=mountExchange(panel,scene,st,(outcome,hits,misses)=>{
+      dispose=mountExchange(panel,scene,st,(outcome,hits,misses,attempted)=>{
+        task.attempted=attempted;
         if(outcome==='right' || outcome==='help')scene.commit?.();
         task.misses=misses;
         task.hits=hits;
@@ -490,7 +492,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     if(task.fallback)add(panel,'small',task.fallback);
     const cue=wordCue(card);
     if(journey)journey.prompt(panel,task);
-    const prompt=add(panel,'h2',row?.fr || cue.prompt);
+    const prompt=add(panel,'h2',task.intent || row?.fr || cue.prompt);
     let line;
     if(!row && cue.gap){
       showGap(panel,cue);
@@ -586,6 +588,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       panel.querySelector('.new-cue')?.remove();
       panel.querySelector('.free-grammar')?.remove();
       if(journey)journey.feedback(panel);
+      if(task.intent)prompt.textContent=row.fr;
       prompt.className='answered';
       const {right,text,expected}=result;
       const compare=whole && result.uncertain;
@@ -606,6 +609,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
           add(panel,'p','Ta formulation','quiz-label');
           add(panel,'p',text,'free-attempt').lang='es';
           add(panel,'p','Une réponse possible','quiz-label');
+          if(line)panel.append(line);
         }
         line??=add(panel,'p','','free-line');
         line.lang='es';

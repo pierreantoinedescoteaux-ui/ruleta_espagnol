@@ -4,6 +4,21 @@ import { packs, inFrench } from './free-data.js';
 import { resolveVerb } from './verb-roster.js';
 import { conjugate } from './conjugate.js';
 
+// A meeting point or running route is a whole expression. In particular,
+// « en » may describe where we run, but not what we pass through.
+const places = new Map([
+  ['por el parque',['en el parque']], ['por el barrio',['en el barrio']],
+  ['frente al estadio',['delante del estadio']], ['al lado de la fuente',['junto a la fuente']],
+  ['a la salida del metro',['en la salida del metro']],
+  ['junto a la ventana',['cerca de la ventana','al lado de la ventana']],
+]);
+export function locations(place) {
+  return [place,...(places.get(place) || [])];
+}
+
+const capitalize = text => text.replace(/^[¿¡]?\p{Ll}/u,first=>first.toUpperCase());
+const renderAlternatives = (pattern,es) => pattern.alternatives.map(alt=>capitalize(alt.replace('@',es)));
+
 const pick = (items,random) => items[Math.floor(random() * items.length)];
 function shuffle(items,random) {
   const copy = items.slice();
@@ -25,7 +40,7 @@ function exercise(group,pattern,word,random) {
   const others = [...new Set(forms)].filter(form => form!==answer);
   const options = shuffle([answer,...shuffle(others,random).slice(0,3)],random);
   return {es:before+answer+after,fr:inFrench(pattern.fr,fr),before,answer,after,options,
-    ...(pattern.alternatives ? {alternatives:pattern.alternatives.map(alt=>alt.replace('@',es))} : {}),
+    ...(pattern.alternatives ? {alternatives:renderAlternatives(pattern,es)} : {}),
     ...(inf ? {inf,tense,person} : {}),reply,replyFr,aim:group.aim,frame:pattern.es,headword:inf || lemma};
 }
 
@@ -79,10 +94,63 @@ function weighted(items,weight,random) {
   return items.find((item,i)=>(draw-=scores[i])<0) || items.at(-1);
 }
 
-// Only vary pronouns when the frame identifies the subject independently.
-// Avoid dropping names (Ana), objects (me/te/nos), or a contrastive tú también.
-export function sentenceTarget(row, input) {
-  if (!row.inf) return row.alternatives?.find(es => checkWord(input, {es}) === 'exact') || row.es;
+// A two-part answer can reuse the reviewed wording of either short prompt.
+// Match the entire clause, never a substring or a word in a different sense.
+const clauses = new Map();
+for (const {groups} of packs) for (const {words,lines} of groups) {
+  for (const line of lines) {
+    if (!line.alternatives) continue;
+    for (const [,es] of words) clauses.set(line.es.replace('@',es),renderAlternatives(line,es));
+  }
+}
+
+const openingTime = /^(¿?)(Hoy|Mañana|Ayer|El sábado|Este sábado|El domingo|La próxima semana|Ahora mismo) (.+)([.?])$/u;
+
+function phrasings(part,row) {
+  const forms = new Set([part]);
+  if (!row.inf && row.slots) for (const alt of clauses.get(part) || []) forms.add(alt);
+
+  // Each change applies at most once and only to the model. Compose e.g.
+  // the requested day at the end, an invitation to go running and « tú ».
+  function vary(pattern,...changes) {
+    for (const es of [...forms]) if (pattern.test(es)) {
+      for (const change of changes) forms.add(es.replace(pattern,change));
+    }
+  }
+  if (!row.inf) {
+    vary(/^Nos vemos /u,'Nos encontramos ');
+    vary(/^¿Y si corremos /u,'¿Qué tal si corremos ');
+  }
+  vary(/^¿Me (puedes|podrías) (mostrar|traer) /u,(_,verb,action)=>'¿'+capitalize(verb)+' '+action+'me ');
+  vary(/^¿Nos podríamos ver /u,'¿Podríamos vernos ');
+  vary(/^Para relajarme, prefiero (.+)\.$/u,'Prefiero $1 para relajarme.');
+  const timed = part.match(openingTime);
+  if (timed && (row.inf || part.startsWith('Ahora mismo quiero '))) {
+    const [,open,time,rest,end]=timed;
+    const last=rest+' '+time.toLowerCase()+end;
+    forms.add(open+capitalize(last));
+    const subject=row.inf ? ['yo','tú'][row.person] : 'yo';
+    if (subject) {
+      forms.add(open+time+' '+subject+' '+rest+end);
+      forms.add(open+capitalize(subject)+' '+last);
+    }
+  }
+  vary(/\b(quiero|quieres|puedes|podrías) (correr|trotar) /iu,'$1 ir a $2 ','$1 salir a $2 ');
+  vary(/^¿(Quieres|Puedes|Podrías|Prefieres|Preferirías|Ya viste|Me puedes|Me podrías|Me prestas) /u,
+    (_,verb)=>'¿Tú '+verb.toLowerCase()+' ');
+  vary(/^(Quiero|Prefiero|Necesito|Solo necesito|Solamente necesito|Tengo miedo|Voy a pedir|Corrí|Busqué) /u,
+    (_,verb)=>'Yo '+verb.toLowerCase()+' ');
+  for (const place of places.keys()) {
+    if (!part.includes(place)) continue;
+    if (place.startsWith('por ') && !/\b(?:correr|corremos|corrí) /iu.test(part)) continue;
+    vary(new RegExp(' '+place+'(?=[ ?.])','u'),...locations(place).slice(1).map(other=>' '+other));
+  }
+  return [...forms];
+}
+
+// Keep the pronoun matching a conjugation for corrections, too. Avoid
+// dropping names (Ana), objects (me/te/nos), or a contrastive tú también.
+function subjectTarget(row,input) {
   const subject = ['yo','tú',null,'nosotros'][row.person];
   if (!subject) return row.es;
   const starts = (s,word) => s.replace(/^[¿¡\s]+/,'').toLowerCase().startsWith(word+' ');
@@ -94,4 +162,21 @@ export function sentenceTarget(row, input) {
     return row.es.replace(/^([¿¡]?)(.)/u,(_,sign,c)=>sign+subject[0].toUpperCase()+subject.slice(1)+' '+c.toLowerCase());
   }
   return row.es;
+}
+
+export function sentenceTarget(row,input) {
+  const models = row.inf ? [row.es] : [row.es,...(row.alternatives || [])];
+  for (const es of models) if (checkWord(input,{es})==='exact') return es;
+  // Only reviewed prompts have a partner reply. Spoken gap choices
+  // explicitly clear alternatives to require the exact option.
+  if (row.reply && row.alternatives?.length!==0) for (const model of models) {
+    const parts = model.split(/(?<=[!?.]) /u);
+    if (parts.length>2) continue;
+    const first = phrasings(parts[0],row);
+    const last = parts.length===2 ? phrasings(parts[1],row).map(text=>' '+text) : [''];
+    for (const a of first) for (const b of last) {
+      if (checkWord(input,{es:a+b})==='exact') return a+b;
+    }
+  }
+  return row.inf ? subjectTarget(row,input) : row.es;
 }

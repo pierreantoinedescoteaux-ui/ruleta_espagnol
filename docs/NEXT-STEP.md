@@ -1,6 +1,14 @@
 # From a word to a conversation
 
-## Rumba · current test build
+## Vuelta · current test build
+
+Choose a theme to follow the suggested route or tap any of its three scenes directly. Searching the scene title also opens it. A numbered circle marks its order, yellow indicates work in progress, and a check opens the summary. Each scene keeps its own place and help status. Skipping to a different scene earns nothing. After a scene, Suite picks the next unfinished one and wraps around. The score counts completed scenes and original errors. Phrases à revoir opens only outstanding corrections.
+
+**Autrement** asks for a whole reply from an intention and two details, with a spoken partner line. A café invitation might ask for a hike next week. Both *¿Te gustaría hacer una caminata la próxima semana?* and *¿Hacemos una caminata la próxima semana?* work here. The latter does not demonstrate recall of the exact infinitive phrase. Tap **Voir la phrase** for a French model. That attempt counts as assisted. A valid reply outside the reviewed set can still be compared and marked **Même sens** without an automatic language grade.
+
+After a scene with at least one attempted exchange, keep one target, preferring an error or helped reply. Pair it with the other familiar detail. A same-day attempt changes the next wording and keeps a later attempt available. On a later local calendar date, **↻** offers up to three such exchanges in one theme from home. A correct independent answer clears that task. An aided answer or miss leaves another chance for the following day. Passer leaves the item available. These checks are optional and never advance the main scene. Older completed scenes without a recorded date can be tried right away. No claim of delayed recall is made from undated sessions.
+
+## Guided session structure
 
 Start with the yellow session. The sliders switch among three themes. Search for *ma séance* to open any of them directly. An infinitive and tense such as *tener au passé* opens the corresponding verb table. The time estimate is provisional. The four shortcuts below open independent tools, with Roulette and Sprint one tap away. The map offers all 24 grammar rounds. The longer mixed Colombia curriculum remains a separate project.
 
@@ -14,7 +22,7 @@ Each scene starts with up to two due words from elsewhere. Then four useful term
 
 For example, start with *en la terraza* and *un café con leche*. Practise both in shorter sentences. Later, hear *¿Dónde nos sentamos? Tengo sed.* and answer *¿Nos sentamos en la terraza? ¿Te pido un café con leche?* The next prompt changes both the situation and the wording. This is targeted production with reviewed answers. An improvised conversation may contain other valid Spanish.
 
-To extend a session, choose two compatible, reviewed groups per scene, check the pronouns and agreement in each language, write two distinct situations and responses, and run the pairing tests. Keep the target slot and the supporting word separate. Reuse free practice for review, lookup and grading. Do not fork the exercise engine by topic.
+To extend a session, choose two compatible, reviewed groups per scene, check the pronouns and agreement in each language, write two distinct situations and responses, add a pair of French intentions and reviewed open alternatives, and run the pairing tests. A finite activity form in an invitation needs an explicit mapping for every eligible activity. Keep the target slot and the supporting word separate. Reuse free practice for review, lookup and grading. Do not fork the exercise engine by topic.
 
 **Parler** opens the four Cali goals and free dialogues. Cali begins each turn with speech or typing. Blocks and the model remain optional. A lookup, an unsuccessful attempt or a hint makes the turn assisted even after reload. Reviewed alternatives include moving a day before the invitation and reversing the order of a drink and snack. See the older design history below.
 

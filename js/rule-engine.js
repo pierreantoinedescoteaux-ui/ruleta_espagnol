@@ -148,14 +148,21 @@ export const ruleGroups=[
   {id:'context',title:'Choisir en contexte',types:['construction','contrast'],size:8}
 ];
 export function groupRound(st,lessons,group,rand=Math.random){
-  const ranked=shuffled(lessons.filter(l=>group.types.includes(l.type)),rand);
-  const priority=l=>{
-    const s=ruleStats(st,l);
-    return s.weak ? -1 : s.level*10+s.practiced;
-  };
-  ranked.sort((a,b)=>priority(a)-priority(b));
-  const queues=ranked.map((l,i)=>ruleRound(st,l,rand,
-    Math.floor(group.size/ranked.length)+Number(i<group.size%ranked.length)));
+  const ranked=shuffled(lessons.filter(l=>group.types.includes(l.type)),rand).map(lesson=>{
+    const s=ruleStats(st,lesson);
+    const attempts=lesson.items.reduce((n,i)=>n+(st.ruleProgress?.[lesson.id]?.[i.id]?.tries||0),0);
+    return {lesson,attempts,priority:s.weak ? -1 : s.level*10+s.practiced};
+  });
+  if(!ranked.length)return [];
+  const leastPlayed=(a,b)=>a.attempts-b.attempts;
+  ranked.sort((a,b)=>a.priority-b.priority || leastPlayed(a,b));
+  // Reserve at least two turns per pattern. Keep the highest priority
+  // lesson and rotate the others so repeated misses cannot hide new ones.
+  const capacity=Math.max(1,Math.floor(group.size/2));
+  const selected=ranked.length<=capacity ? ranked :
+    [ranked[0],...ranked.slice(1).sort(leastPlayed).slice(0,capacity-1)];
+  const queues=selected.map(({lesson},i)=>ruleRound(st,lesson,rand,
+    Math.floor(group.size/selected.length)+Number(i<group.size%selected.length)));
   // Practise a second example while the pattern is fresh, then revisit it
   // after a different rule. A focused sheet draws from the same rotation.
   return queues.flatMap(q=>q.splice(0,2)).concat(queues.flat());

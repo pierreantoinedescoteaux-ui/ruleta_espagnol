@@ -78,6 +78,7 @@
  .rule-room .rule-row{gap:7px}
  .rule-room .rule-art{width:44px;height:44px}
  .rule-room .rule-row b{font-size:17px}
+ .rule-equation{font-size:16px;gap:3px}
  .rule-guide{padding:9px 10px;font-size:15px;margin-bottom:10px}
  .rule-guide .rule-equation{font-size:16px;gap:3px}
  .rule-compare,.rule-guide small{font-size:14px}
@@ -92,6 +93,7 @@
 .rule-family img{width:22%;max-width:80px;aspect-ratio:1;object-fit:contain}
 .rule-family b{display:block;font:800 22px/1.05 'Baloo 2',sans-serif;text-wrap:balance}
 .rule-family small{display:block;margin-top:5px;font:800 14px/1.3 Nunito,sans-serif}
+.rule-list span{display:inline-block}
 .rule-family .rule-arrow{margin-left:auto}
 .rule-book{flex:none}
 .rule-room header .rule-book[hidden]{display:none}

@@ -1,3 +1,4 @@
+import { supplemental } from './rule-words.js';
 import { uniqueCards, topics } from './catalog.js';
 import { collections, facets, metadata } from './taxonomy.js';
 import { pauseVoice } from './voice-input.js';
@@ -20,7 +21,7 @@ function link(text,url) {
 // A modal stacked above the active question holds the automatic advance clock.
 // Returning to the question never submits a reply or silently restarts the mic.
 export function setupLookup(st,persist,pauseMic) {
-  const cards = () => st.notebook.cards.concat(uniqueCards);
+  const cards = () => st.notebook.cards.concat(uniqueCards,supplemental);
   const box = document.createElement('dialog');
   box.id = 'word-lookup';
   box.setAttribute('aria-labelledby','lookup-title');

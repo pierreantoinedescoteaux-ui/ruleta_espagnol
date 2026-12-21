@@ -1,7 +1,7 @@
 // Each answer and sense is reviewed individually, never inferred from a suffix.
 // Linguistic references and limits in docs/RULE-ATLAS.md and docs/CONTRASTS.md.
 function noun(item) {
-  return { ...item, prompt: item.base, accept: ['la ' + item.answer] };
+  return { ...item, prompt: item.base, accept: ['la ' + item.answer, ...(item.accept || [])] };
 }
 
 function adverb(item) {
@@ -15,8 +15,9 @@ function gap(item) {
 
 export const lessons = [
   {
-    type:'bridge', short:'-ité → -idad', gloss:['actividad','seguridad','seguro'], ending:'idad', topics:['Du français à l’espagnol'], terms:['actividad'],
+    type:'bridge', short:'-ité → -idad', gloss:['actividad','seguridad','seguro'], sourceEnding:'ité', ending:'idad', topics:['Du français à l’espagnol'], terms:['actividad'],
     id: 'idad', group: 'Ponts avec le français', title: 'De -ité à -idad',
+    art: 'bridge', guide: 'En espagnol, -ité devient souvent -idad. Ces noms sont féminins.',
     formula: ['activité', 'activ- + -idad', 'actividad'],
     summary: 'Reconnais un nom espagnol grâce à sa famille française.',
     steps: [
@@ -94,8 +95,91 @@ export const lessons = [
     ],
   },
   {
+    id: 'cion', type: 'bridge', group: 'Ponts avec le français', title: 'De -tion à -ción',
+    short: '-tion → -ción', sourceEnding: 'tion', ending: 'ción', art: 'bridge',
+    guide: 'Essaie ‑ción à la place de ‑tion. Pense à l’accent sur le o.',
+    formula: ['information', 'información'],
+    summary: 'Retrouve un nom en -ción et vérifie son sens dans la phrase.',
+    steps: [
+      'Enlève ‑tion. Dans « information », il reste informa-.',
+      'Ajoute ‑ción. Accentue la dernière syllabe et écris ó.',
+      'Retiens le nom avec son article, la información.',
+    ],
+    model: { es: '¿Tienes información sobre la carrera?', fr: 'Tu as des informations sur la course ?' },
+    boundary: 'Pour poser une question, dis hacer una pregunta. Una cuestión peut désigner un sujet à discuter.',
+    gloss: ['información', 'hacer', 'una', 'cuestión', 'adición'],
+    terms: ['información', 'estación'],
+    aliases: ['tion', 'ción', 'tion ción', 'français', 'noms', 'suffixes', 'mots transparents', 'information', 'información', 'invitation', 'invitación'],
+    items: [
+      noun({
+        id: 'cion-invitacion', kind: 'regular', base: 'invitation',
+        cue: 'Remercie ton amie pour son invitation.',
+        choices: ['información', 'invitación', 'confirmación'], answer: 'invitación',
+        es: 'Gracias por la invitación a tomar café.', fr: 'Merci pour l’invitation à prendre un café.',
+        why: 'Garde invita- et ajoute -ción pour former la invitación.',
+      }),
+      noun({
+        id: 'cion-inscripcion', kind: 'regular', base: 'inscription',
+        cue: 'Demande le prix de l’inscription à la course.',
+        choices: ['inscripción', 'participación', 'organización'], answer: 'inscripción',
+        es: '¿Cuánto cuesta la inscripción a la carrera?', fr: 'Combien coûte l’inscription à la course ?',
+        why: 'Avec inscrip- et -ción, tu obtiens la inscripción. Garde bien le p devant le c.',
+      }),
+      noun({
+        id: 'cion-preparacion', kind: 'regular', base: 'préparation',
+        cue: 'Prends des nouvelles de la préparation de ton ami.',
+        choices: ['inscripción', 'recuperación', 'preparación'], answer: 'preparación',
+        es: '¿Cómo va tu preparación para la carrera?', fr: 'Comment se passe ta préparation pour la course ?',
+        why: 'L’accent de « préparation » change de place. Écris preparación avec un accent sur le o.',
+      }),
+      noun({
+        id: 'cion-conversacion', kind: 'regular', base: 'conversation',
+        cue: 'Propose de poursuivre la conversation au café.',
+        choices: ['reunión', 'conversación', 'presentación'], answer: 'conversación',
+        es: '¿Seguimos la conversación en el café?', fr: 'On poursuit la conversation au café ?',
+        why: 'Garde conversa- et remplace -tion par -ción pour retrouver la conversación.',
+      }),
+      noun({
+        id: 'cion-repeticion', kind: 'regular', base: 'répétition',
+        cue: 'À la salle de sport, compte la dernière répétition de ta série.',
+        choices: ['repetición', 'pausa', 'extensión'], answer: 'repetición', accept: ['una repetición'],
+        es: 'Nos queda una repetición en esta serie.', fr: 'Il nous reste une répétition dans cette série.',
+        why: 'Les deux é de « répétition » deviennent des e. Écris repetición avec un seul accent, sur le o.',
+      }),
+      noun({
+        id: 'cion-recuperacion', kind: 'regular', base: 'récupération',
+        cue: 'Après l’effort, demande une journée de récupération.',
+        choices: ['preparación', 'entrenamiento', 'recuperación'], answer: 'recuperación',
+        es: 'Necesito un día de recuperación.', fr: 'J’ai besoin d’une journée de récupération.',
+        why: 'Écris recupera- sans les accents français, puis ajoute -ción.',
+      }),
+      noun({
+        id: 'cion-estacion', kind: 'limit', base: 'station',
+        cue: 'Fixe le rendez-vous à la station de métro.',
+        choices: ['entrada', 'estación', 'salida'], answer: 'estación',
+        es: '¿Nos vemos en la estación de metro?', fr: 'On se retrouve à la station de métro ?',
+        why: 'Le début change aussi. Ajoute un e devant le s de « station » pour obtenir la estación.',
+      }),
+      noun({
+        id: 'cion-pregunta', kind: 'limit', base: 'question',
+        cue: 'Demande à ton ami si tu peux lui poser une question.',
+        choices: ['pregunta', 'cuestión', 'respuesta'], answer: 'pregunta', accept: ['una pregunta'],
+        es: '¿Te puedo hacer una pregunta?', fr: 'Je peux te poser une question ?',
+        why: 'Pour demander une information, on dit hacer una pregunta. Una cuestión peut être un sujet à débattre.',
+      }),
+      noun({
+        id: 'cion-cuenta', kind: 'limit', base: 'addition',
+        cue: 'Au café, demande l’addition pour payer.',
+        choices: ['adición', 'propina', 'cuenta'], answer: 'cuenta',
+        es: 'La cuenta, por favor.', fr: 'L’addition, s’il vous plaît.',
+        why: 'Au café, demande la cuenta pour payer. En mathématiques, une addition se dit adición.',
+      }),
+    ],
+  },
+  {
     type:'derive', short:'-mente', gloss:['lenta','lento','lentamente','segura','cómoda','cómodamente'], ending:'mente', topics:['De l’adjectif à l’adverbe'], terms:['lentamente'],
     id: 'mente', group: 'Formation des mots', title: 'Les adverbes en ‑mente',
+    art: 'speed', guide: 'Ajoute -mente au féminin singulier. Garde l’accent écrit.',
     formula: ['lento', 'lenta', 'lentamente'],
     summary: 'Pars d’un adjectif pour dire comment se passe une action.',
     steps: [
@@ -175,6 +259,7 @@ export const lessons = [
   {
     type:'construction', short:'Durée', gloss:['llevo','llevas','lleva','llevar','estudiar','estudiando','vivir','viviendo','yo','tú','ella','bailar','sin','un','mes','y'], topics:['Heure et durée'], terms:['llevo','llevar'],
     id: 'llevar', group: 'Constructions', title: 'Llevar et la durée',
+    art: 'time', guide: 'Llevar + durée signifie « ça fait… que… ».',
     formula: ['llevo', 'dos horas', 'estudiando'],
     summary: 'Dis depuis combien de temps tu fais une activité ou tu t’en passes.',
     steps: [
@@ -263,6 +348,7 @@ export const lessons = [
   {
     type:'contrast', short:'Ser, estar, hay', gloss:['ser','estar','es','hay','está','una','farmacia','aquí'], terms:['ser','estar','está','hay'],
     id: 'estar', group: 'Contrastes', title: 'Ser, estar ou hay ?',
+    art: 'people', guide: 'Ser identifie, hay signale une présence et estar situe.',
     formula: ['es', 'hay', 'está'],
     summary: 'Identifie un lieu, signale sa présence ou indique où il se trouve.',
     steps: [
@@ -351,6 +437,7 @@ export const lessons = [
   {
     type:'contrast', short:'Por, para', gloss:['gracias','venir','estudio','aprender','ti','pagar','el','viernes'], topics:['Les prépositions'], terms:['por','para'],
     id: 'para', group: 'Contrastes', title: 'Por ou para ?',
+    art: 'link', guide: 'Por indique le motif. Para introduit le but ou le destinataire.',
     formula: ['motif', 'por', 'gracias por venir'],
     summary: 'Distingue la raison d’une action du but que tu vises.',
     steps: [

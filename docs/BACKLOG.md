@@ -4,8 +4,12 @@
 
 ## Current priorities
 
-Carry forward after Rumba, in dependency order. Continue software work independently of phone checks.
+Carry forward after Vuelta, in dependency order. Continue software work independently of phone checks.
 
+- [x] **Practice after a break.** [Autrement](NEXT-STEP.md) combines prior details and gives a second chance on a later day. All nine scenes have direct entry and preserve individual progress. Review links reflect unresolved phrases.
+- [x] **Reward actual practice.** Use one attempt counter across the main paths independently of verb grades and XP. [Astuces](RULE-LESSONS.md) now also covers -tion, contextual exceptions and optional hints.
+- [ ] **Validate the next-day cue.** Compare an actual return with the date-shift test. Try a natural invitation, a spoken alternative and an unrelated answer. Check whether an earlier hint needs to reopen after a detour. Keep private drafts out of storage.
+- [ ] **Goal consistency.** Decide whether to count the separate pronunciation listening challenge. Check a shared goal celebration on real Android alongside existing sound and microphone behavior.
 - [x] **Return without a forced warm-up.** Three linked sessions, a choice to go straight to sentences, unrestricted grammar rounds, optional blocks, relevant rule vocabulary and one-tap Sprint. Keep [Pista](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/tree/f0f47ae) for comparison.
 - [ ] **Measure transfer before extending.** Try a new invitation and a café exchange after a break. Check if the second detail follows naturally, which French cue caused an unanticipated answer, and whether help or a word lookup was used. The 20-minute estimate needs real timing. Consider a fourth route only after this trial.
 - [x] **Verb discovery.** Combine an infinitive and a supported tense in search. Check *tener au passé* and *futur proche de hablar*.

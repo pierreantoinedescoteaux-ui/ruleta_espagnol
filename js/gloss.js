@@ -14,6 +14,14 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  sentémonos:'sentarse · asseyons-nous',
+  salimos:'salir · on sort', conocemos:'conocer · on découvre / on connaît', visitamos:'visitar · on visite',
+  utilizar:'utiliser', acabaste:'acabar · tu as fini', perdón:'pardon', acabó:'acabar · il ou elle a fini',
+  nueva:'nouvelle', arrancamos:'arrancar · on démarre', disculpa:'excuse-moi', vale:'d’accord',
+  practicar:'pratiquer / s’entraîner', comienza:'comenzar · commence',
+  pida:'pedir · que je commande / que je demande · subjonctif',
+  tenía:'tener · j’avais / il ou elle avait · imparfait', solamente:'seulement',
+  vernos:'ver + nos · nous voir / se voir', traerme:'traer + me · m’apporter',
   conmigo:'avec moi', contigo:'avec toi', tal:'tel · ¿qué tal? = comment ça va ? / que dirais-tu de… ?',
   listo:'prêt · ¡listo! = d’accord !', allá:'là-bas', antes:'avant', sobre:'sur / à propos de',
   todo:'tout · sobre todo = surtout', amanecer:'l’aube / se lever (jour)', idea:'une idée', poco:'peu',
@@ -273,6 +281,10 @@ export function readingGloss({word,before='',after=''}, cards=[]) {
   function sense(es,fr,pos='Nom') {
     return {lines:[fr,...personal],hint:{es,fr,pos}};
   }
+  if (key==='por' && next==='favor')return sense('por favor','s’il te plaît / s’il vous plaît','Expression');
+  if (key==='por' && prev==='gracias')return sense('por','pour · gracias por = merci pour','Préposition');
+  if (key==='para' && /^(?:la|las|los|el|un|una|mi|tu|su) /u.test(normalize(after)))
+    return sense('para','pour · indique le but ou le destinataire','Préposition');
   const form=forms.get(key)?.find(f=>f.inf==='llevar');
   if(form && key==='llevar' && /^dos horas/.test(normalize(after)))
     return sense('llevar','avec une durée · ça fait … que / depuis …','Verbe');

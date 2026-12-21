@@ -1,6 +1,10 @@
 # Ruleta handoff
 
-**Rumba 1.38.0 • feature/rumba.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Vuelta 1.39.0 • feature/vuelta.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+
+## Vuelta 1.39.0
+
+[Sessions](NEXT-STEP.md) support out-of-order practice, an independent second attempt and short later reviews. Free practice and sessions share reviewed language variants. The [rule book](RULE-LESSONS.md) has six lessons. Daily practice spans modes and remains separate from verb statistics. See the [simulated reviews](PLAYTEST.md). Keep Rumba 78b8834 for comparison.
 
 ## Rumba 1.38.0
 

@@ -2292,7 +2292,7 @@ def claves(page,url):
     page.click('#rules-open')
     modal=page.locator('.rule-room')
     assert modal.locator('.rule-family').count()==2
-    for rule in ['mente','estar']:
+    for rule in ['mente','cion','estar']:
         modal.locator('.rule-book').click()
         assert modal.locator('[data-lesson]').count()>=5
         modal.locator('[data-lesson='+rule+']').click()
@@ -2437,11 +2437,98 @@ def rumba(page,url):
     page.wait_for_selector('.sprint-lengths')
 
 
+def vuelta(page,url):
+    page.set_viewport_size({'width':360,'height':780})
+    page.goto(url)
+    page.wait_for_selector('#session-start')
+    page.evaluate("""localStorage.setItem('ruleta.v1',JSON.stringify({settings:{
+        autoMic:false,autoplay:false,sound:false,advanceSeconds:0,goal:2}}))""")
+    page.reload()
+    def saved():
+        return page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+    def session():
+        return saved()['settings']['sessions']['coffee']
+    def close():
+        page.click('.guided-session header [aria-label=Fermer]')
+        page.wait_for_selector('.guided-session',state='detached')
+    def answer(text):
+        page.fill('.guided-session input',text)
+        page.press('.guided-session input','Enter')
+        page.click('.guided-session section > .quiz-next')
+    page.click('#app-search')
+    page.fill('#global-query','Prévoir la suite')
+    page.locator('.find-result').first.click()
+    page.click('.fast-forward')
+    assert session()['stage']==2 and session()['results']==['','','ssss']
+    page.click('.session-help summary')
+    page.wait_for_function("JSON.parse(localStorage['ruleta.v1']).settings.sessions.coffee.aided")
+    close()
+    page.wait_for_function('history.state?.layer==null')
+    page.click('#search-back')
+    page.click('#session-pick')
+    assert page.locator('.session-scene').count()==9
+    page.get_by_role('button',name='Trouver une table').click()
+    page.click('.session-begin')
+    close()
+    page.click('#session-pick')
+    page.get_by_role('button',name='Prévoir la suite').click()
+    assert session()['aided'] and session()['cursor']==4
+    for _ in range(4):
+        page.locator('.session-help button').last.click()
+    for _ in range(2):
+        model=page.evaluate("""async()=>{
+          const st=(await import('./js/store.js')).load();
+          const {journeyFor}=await import('./js/journey.js');
+          return journeyFor(st,'coffee').stages[2].tasks[st.settings.sessions.coffee.cursor].row.es;
+        }""")
+        answer(model)
+    assert saved()['dayCount']==2 and saved()['streak']==1
+    assert 'Trouver une table' in page.inner_text('.session-next')
+    assert '1 étape sur 3' in page.inner_text('.session-score')
+    assert '0 mot' not in page.inner_text('.session-score')
+    page.click('.session-variant')
+    def current():
+        return page.evaluate("""async()=>{
+          const {load,today}=await import('./js/store.js'),st=load();
+          const {returnTasks,journeyFor}=await import('./js/journey.js');
+          const t=returnTasks(journeyFor(st,'coffee'),today(),true)[0];
+          return [t.intent,t.row.fr,t.row.es];
+        }""")
+    intent,fr,es=current()
+    assert page.inner_text('.guided-session h2')==intent
+    assert page.eval_on_selector('.guided-session','el=>el.scrollWidth<=el.clientWidth')
+    page.click('.session-help summary')
+    assert fr in page.inner_text('.session-help details')
+    answer(es)
+    assert 'avec aide' in page.inner_text('.session-score')
+    page.click('.guided-session .quiz-next')
+    assert page.locator('#session-review').is_hidden()
+    assert session()['cursor']==10 and saved()['xp']==12
+    page.evaluate("""()=>{
+      const st=JSON.parse(localStorage['ruleta.v1']);
+      st.settings.sessions.coffee.returns[2].day='2020-01-01';
+      localStorage.setItem('ruleta.v1',JSON.stringify(st));
+    }""")
+    page.reload()
+    page.click('#session-review')
+    assert current()[2]!=es
+    close()
+    page.click('#session-review')
+    answer(current()[2])
+    page.click('.guided-session .quiz-next')
+    page.wait_for_selector('#session-review',state='hidden')
+    assert saved()['dayCount']==4 and saved()['xp']==17 and session()['returns']['2']['done']
+    page.click('#session-start')
+    page.wait_for_selector('.guided-session input')
+    assert session()['stage']==0 and session()['cursor']==0
+    assert session()['results']==['','','ssssssssrr']
+
+
 def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [claves, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

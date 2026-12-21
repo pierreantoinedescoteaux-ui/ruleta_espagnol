@@ -223,6 +223,14 @@ function ranked(query,cards) {
   const preceding=tenseQueries.get(parts.slice(0,-1).join(' ').replace(/ (de|du)$/,''));
   for (const {hit, names, keys, body, boost, forms} of entries(cards)) {
     if(hit.kind==='session' && !names.includes(text) && !terms.some(t=>'seance'.startsWith(t) && t.length>=3))continue;
+    if(hit.kind==='session'){
+      const scenes=journeys.find(j=>j.id===hit.id).stages;
+      const stage=scenes.findIndex(s=>clean(s.title)===text);
+      if(stage>=0){
+        results.push({score:118,hit:{...hit,stage,subtitle:scenes[stage].title}});
+        continue;
+      }
+    }
     if(hit.kind==='verb' && (following || preceding)){
       const tense=parts[0]===clean(hit.inf)?following:parts.at(-1)===clean(hit.inf)?preceding:null;
       if(tense){

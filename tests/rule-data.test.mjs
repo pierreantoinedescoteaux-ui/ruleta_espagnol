@@ -1,18 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { lessons } from '../js/rule-data.js';
-import { assessRule } from '../js/rule-engine.js';
+import { assessRule, ruleExercise } from '../js/rule-engine.js';
 
 const byId = new Map(lessons.map(l => [l.id, l]));
 const nonempty = value => typeof value === 'string' && !!value.trim();
 
-test('five pilots cover four groups with distinct guided, transfer and boundary examples', () => {
+test('six lessons cover four groups with distinct guided, transfer and boundary examples', () => {
   const ids = new Set();
   assert.equal(byId.size, lessons.length);
-  for (const id of ['idad', 'mente', 'llevar', 'estar', 'para']) assert.ok(byId.has(id), id);
+  for (const id of ['idad', 'cion', 'mente', 'llevar', 'estar', 'para']) assert.ok(byId.has(id), id);
   assert.equal(new Set(lessons.map(l => l.group)).size, 4);
   for (const l of lessons) {
-    assert.ok([l.title, l.summary, l.group, l.model.es, l.model.fr, l.boundary,
+    assert.ok([l.title, l.summary, l.group, l.guide, l.model.es, l.model.fr, l.boundary,
       ...l.steps, ...l.formula, ...l.aliases].every(nonempty), l.id);
     assert.ok(l.steps.length >= 2 && l.formula.length >= 2 && l.aliases.length, l.id);
     assert.ok(l.items.length >= 8, l.id);
@@ -53,11 +53,15 @@ test('every exercise has one correct choice and works as short spoken or typed r
 });
 
 test('French bridges accept the feminine article, and the two Spanish patterns preserve their bases', () => {
-  for (const i of byId.get('idad').items) {
-    assert.equal(assessRule(i, 'la ' + i.answer), 'exact', i.id);
-    assert.equal(assessRule(i, 'el ' + i.answer), 'miss', i.id);
-    if (i.kind === 'regular') {
-      assert.equal(i.base.replace(/ité$/, 'idad').replace('é', 'e'), i.answer, i.id);
+  for (const l of lessons.filter(l => l.type === 'bridge')) {
+    assert.ok(l.formula[0].endsWith(l.sourceEnding) && l.formula.at(-1).endsWith(l.ending));
+    for (const i of l.items) {
+      assert.equal(assessRule(i, 'la ' + i.answer), 'exact', i.id);
+      assert.equal(assessRule(i, 'el ' + i.answer), 'miss', i.id);
+      if (i.kind === 'regular') {
+        assert.ok(i.base.endsWith(l.sourceEnding), i.id);
+        assert.equal(i.base.slice(0, -l.sourceEnding.length).replaceAll('é', 'e') + l.ending, i.answer, i.id);
+      }
     }
   }
   for (const i of byId.get('mente').items) {
@@ -69,4 +73,30 @@ test('French bridges accept the feminine article, and the two Spanish patterns p
     const expected = i.kind === 'limit' ? 'sin ' + i.base : i.base.replace(/ar$/, 'ando').replace(/[ei]r$/, 'iendo');
     assert.equal(i.answer, expected, i.id);
   }
+});
+
+test('the -tion bridge checks a new stem, written accents and the meaning of a question or a bill', () => {
+  const l = byId.get('cion');
+  const exercise = base => ruleExercise(l.items.find(i => i.base === base));
+  assert.equal(l.formula.at(-1), 'información');
+  assert.ok(!l.items.some(i => i.answer === 'información'));
+  assert.equal(l.items.filter(i => i.kind === 'regular').length, 6);
+  const invitation = exercise('invitation');
+  for (const answer of ['invitación', 'la invitación', invitation.es]) {
+    const plain = answer.replace('ó', 'o');
+    assert.equal(assessRule(invitation, plain), 'accent');
+    assert.equal(assessRule(invitation, plain, true), 'exact');
+  }
+  for (const [base, target, wrong] of [
+    ['station', 'estación', 'stación'],
+    ['question', 'pregunta', 'cuestión'],
+    ['addition', 'cuenta', 'adición'],
+  ]) {
+    const item = exercise(base);
+    assert.equal(item.kind, 'limit');
+    assert.equal(assessRule(item, target), 'exact');
+    assert.equal(assessRule(item, wrong), 'miss');
+    assert.equal(assessRule(item, item.prompt.replace('___', wrong), true), 'miss');
+  }
+  assert.equal(assessRule(exercise('question'), 'una pregunta'), 'exact');
 });

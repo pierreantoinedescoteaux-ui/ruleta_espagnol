@@ -1,13 +1,15 @@
 # Ruleta roadmap
 
-**Current test build • Rumba 1.38.0 • `feature/rumba`**
+**Current test build • Vuelta 1.39.0 • `feature/vuelta`**
 [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
-| Ready to test | **Rumba** gives one [guided session](NEXT-STEP.md) and direct routes to Mots, Verbes, Parler and Règles. | Try Courir entre amis, Un café à deux or À cœur ouvert. Skip to phrases, switch goals and return. Each has its own bookmark. |
+| Ready to test | **Vuelta** opens any of nine scenes directly from the sliders or search. **Autrement** changes a detail and accepts reviewed natural answers. | Start with Prévoir la suite. Try the short exchange, then use ↻ on the next day. The main session keeps its place. |
+| Ready to test | Daily progress across words, guided replies, rules, Sprint and verbs. | Switch exercises and check one count per attempt. Skips and lookups earn nothing. |
+| Ready to test | **Accueil** gives one [guided session](NEXT-STEP.md) and direct routes to Mots, Verbes, Parler and Règles. | Try Courir entre amis, Un café à deux or À cœur ouvert. Skip to phrases, switch goals and return. Each has its own bookmark. |
 | Ready to test | **Carte** opens all 24 grammar rounds immediately. **Parler** opens Cali and dialogues. | Jump ahead and check that skipped lessons remain unearned. Try a natural change of word order in Cali. |
 | Ready to test | **Astuces** and **Choisir en contexte** teach a model, then ask for production. | Try a word or the whole line. Check a targeted retry and the series’ own vocabulary when available. |
 | Ready to test | **Pista** gives [focused help](NEXT-STEP.md) during a sentence and one optional [review](MEMORY.md) after repeated misses. | Compare changing a verb, place and word order. Check that assisted practice stays distinct from independent recall. |
@@ -19,13 +21,13 @@
 | Ready to test | **Mémoire** and **Sprint** offer +5 and +10. Category headings stay short. | Check the progress arcs, recognition → recall and the size of a filtered pool. |
 | Ready to test | **Phrases à revoir** at the score opens just this series’ sentence repairs. | When the gap is right and one supporting word is off, keep the target’s prior progress. Try *Te encuentro en la salida* for *Te encuentro en la entrada*. |
 | Ready to test | **Parcours · Cali** links four [speaking goals](NEXT-STEP.md). | Say a sentence, change the details, retrieve a new combination. Return after a grammar detour. |
-| Next | Check if a phrase learned today can be used in a different exchange tomorrow. | Try changed cues without the model. Prioritize intelligible alternative answers and help for a missed chunk before adding cities. |
+| Next | Evaluate the new return exercise with real delayed practice on a phone. | Try changed cues without the model. Prioritize intelligible alternative answers and help for a missed chunk before adding cities. |
 | Then | Check thin categories and expand reviewed rule families. | Audit contextual coverage before adding ambiguous examples. Reuse the same prompt logic in new modes. |
-| Ready to test | [Règles](RULE-LESSONS.md) → Astuces or Choisir en contexte. Five lessons in the book. | Tap words, finish the same exercise, then try the suggested vocabulary. |
+| Ready to test | [Règles](RULE-LESSONS.md) → Astuces or Choisir en contexte. Six lessons in the book, including -tion → -ción. | Tap words, finish the same exercise, then try the suggested vocabulary. |
 | Ready to test | [Mémoire](MEMORY.md) → Mots + rappel or ＋ in practice. | Weak words start with choices. The gauge controls new words when available. |
 | Ready to test | [Tester mes acquis and vocabulary pace](PACE-AND-RULES.md) | Check known colors, practise what remains, adjust intake in time and duration. |
 | Ready to test | [Hiking, introductions and an optional date](TRIALS.md) plus [colors and time](TRIAL-COLORS.md) | 56 more meanings. Try a short farewell or switch topics in a café. |
-| Next | Apply feedback to the five pilots and [dialogue moves](DIALOGUE-DESIGN.md) before expanding. | Review -tion → -ción, action nouns and pedir vs preguntar for transfer and exceptions. |
+| Next | Apply feedback to the six pilots and [dialogue moves](DIALOGUE-DESIGN.md) before expanding. | Review action nouns and pedir vs preguntar for transfer and exceptions. |
 | Ready to test | **Encouragements** in Réglages → Audio. Spoken cheers are opt-in. Preview all six. | Let a spoken answer finish in Sprint and Mémoire. Check the model, cheer and mic in order on a phone. |
 | Ready to test | **Dialogue** adapts the next question across compatible roles. | Compare hot and cold orders, gym sets and running breaks. New roles still need [reviewed pairings](GENERATOR-AUDIT.md). |
 | Ready to test | **Tri express** in Mes mots marks familiar words or introduces new ones in a few taps. The dictionary uses the same eye. | Filter type, theme, collection and progress. Skip or undo, then launch recall. |

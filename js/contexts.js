@@ -20,6 +20,7 @@ import { starButton } from './stars.js';
 import { speak, hasVoice, sfx } from './audio.js';
 import { verbButton, verbPage } from './verb-sheet.js';
 import { reportChoice, practiceWords } from './review.js';
+import { countPractice } from './store.js';
 import { openRecall } from './recall.js';
 import { application, guidance, readPlace } from './lesson.js';
 
@@ -154,7 +155,7 @@ export function renderContexts(root, requested, st, persist) {
     talk: () => openDialogue(slug, resume => {
       resumeDialogue=resume;
       document.getElementById('app-search').click();
-    }),
+    }, () => { countPractice(st); persist(); }),
     sprint: () => openSprint({...place.group,items:sprintItems()},st,persist)
   };
   const panels = {words:()=>startWords(set), phrases:startPhrases};
@@ -236,6 +237,7 @@ export function renderContexts(root, requested, st, persist) {
         if(right===undefined)return;
         clear();
         get('.new-cue')?.remove();
+        if(!retry)countPractice(st);
         attempted();
         if (!task) reportChoice(item,right,turn.number,assisted);
         feedback(right);

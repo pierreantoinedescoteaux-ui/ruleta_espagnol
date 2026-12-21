@@ -1,6 +1,7 @@
 import { supportingError } from './correction.js';
 import { queueRepair } from './repairs.js';
 import { roundLength } from './rounds.js';
+import { countPractice } from './store.js';
 // A check samples senses across the selected list. Its queue and recap are
 // local to this visit. Only submitted answers enter shared review history.
 import { shuffle } from './flow.js';
@@ -63,6 +64,7 @@ export function placementPlan(pack,st,progress,random=Math.random) {
     const right=checkRecall(text,card)==='exact';
     // An unconfirmed transcript or another valid translation is ungraded.
     if(!right && (spoken || (text && cards.some(c=>clean(c.fr)===clean(card.fr) && checkWord(text,c)==='exact'))))return;
+    if(text.trim())countPractice(st);
     const other=!right && !choice && supportingError(text,card);
     if(other){
       // The phrase needs work, with no new evidence for the target itself.

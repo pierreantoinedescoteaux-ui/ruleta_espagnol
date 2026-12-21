@@ -1,4 +1,7 @@
-import { journeys, newJourney, selectedJourney, sessionPlan, journeyFor, scoreScene } from './journey.js';
+import { today } from './store.js';
+import { repairModel } from './repairs.js';
+import { complete, sceneDone, selectScene, nextScene, queueReturn, returnTasks, finishReturn,
+  journeys, newJourney, selectedJourney, sessionPlan, journeyFor, scoreScene } from './journey.js';
 import { openFree, shell } from './free.js';
 import { openSprint } from './sprint.js';
 import { sprintAvailability } from './sprint-plan.js';
@@ -27,53 +30,91 @@ const picture=(host,art)=>{
   img.src='assets/topics/'+art+'.webp';
   img.alt='';
 };
-const complete=plan=>plan && plan.state.stage===plan.stages.length-1 &&
-  plan.state.cursor===plan.stages.at(-1).tasks.length;
 
 export function setupJourney(st,save){
   const main=document.getElementById('session-start');
   const switcher=document.getElementById('session-pick');
+  const review=document.getElementById('session-review');
   function refresh(){
     const current=selectedJourney(st);
     const plan=journeyFor(st,current.id);
     const replay=complete(plan) && plan.state.finished;
-    const i=plan?.state.stage || 0;
+    const paused=plan && !complete(plan) && sceneDone(plan,plan.state.stage);
+    const i=paused?nextScene(plan):plan?.state.stage || 0;
+    const due=[current,...journeys.filter(j=>j!==current)]
+      .map(j=>journeyFor(st,j.id)).filter(Boolean)
+      .map(p=>({plan:p,tasks:returnTasks(p,today())})).find(r=>r.tasks.length);
+    review.hidden=!due;
+    if(due){
+      review.textContent='↻  '+due.plan.route.title+' · '+due.tasks.length+' échange'+(due.tasks.length>1?'s':'');
+      review.onclick=()=>revisit(due.plan,due.tasks);
+    }
     main.replaceChildren();
     picture(main,current.art);
     const label=add(main,'span','');
-    add(label,'small','',replay?'Nouvelle variante':complete(plan)?'Bilan de la séance':plan?'Reprendre · '+(i+1)+'/3':'Ma séance · ≈ 20 min');
+    add(label,'small','',replay?'Nouvelle variante':complete(plan)?'Bilan de la séance':plan?(paused?'Suite':'Reprendre'):'Ma séance · ≈ 20 min');
     add(label,'b','',complete(plan)?current.title:plan?current.stages[i].title:current.title);
     if(plan && !complete(plan)){
       const progress=add(label,'progress','');
       progress.max=plan.stages[i].tasks.length;
-      progress.value=plan.state.cursor;
+      progress.value=plan.state.results[i]?.length || 0;
       progress.ariaLabel='Étape en cours';
     }
     add(main,'i','').ariaHidden='true';
-    main.onclick=()=>start(current,replay);
+    main.onclick=()=>start(current,replay,paused?i:undefined);
   }
   switcher.onclick=()=>{
     const {dialog,body}=shell('Choisir ma séance','session-picker');
     for(const route of journeys){
       const existing=journeyFor(st,route.id);
-      const option=button(body,'','session-option',()=>{dialog.close();start(route,complete(existing))});
+      const group=add(body,'div','session-group');
+      const resume=existing && !complete(existing) && sceneDone(existing,existing.state.stage)
+        ? nextScene(existing) : undefined;
+      const option=button(group,'','session-option',()=>{dialog.close();start(route,complete(existing),resume)});
       picture(option,route.art);
       const copy=add(option,'span','');
       add(copy,'b','',route.title);
-      add(copy,'small','',complete(existing)?'Nouvelle variante':existing?'Reprendre · '+route.stages[existing.state.stage].title:route.stages[0].title);
+      if(complete(existing))add(copy,'small','','Nouvelle variante');
+      else if(existing)add(copy,'small','',resume===undefined?'Reprendre':'Suite');
       add(option,'i','','›');
+      for(const [i,scene] of route.stages.entries()){
+        const done=existing && sceneDone(existing,i);
+        const jump=button(group,'','session-scene',()=>{
+          dialog.close();
+          start(route,false,i);
+        });
+        const mark=add(jump,'span',done?'done':existing?.state.results[i]?'active':'',done?'✓':i+1);
+        mark.ariaHidden='true';
+        add(jump,'b','',scene.title);
+        if(done)jump.ariaLabel=scene.title+' · Bilan';
+      }
     }
     dialog.showModal();
   };
-  function start(route,replay=false){
+  function revisit(owner,tasks){
+    // A short round runs beside the saved scene. Only its individual
+    // retrieval outcomes persist. Closing it never advances the main route.
+    const state={stage:0,cursor:0,results:[],aided:!!tasks[0].item.aided};
+    const round={route:owner.route,pack:owner.pack,state,
+      stages:[{tasks,cards:[],scene:{title:owner.route.title}}]};
+    const options=guidedSession(round,st,save,null,true);
+    const view=openFree(owner.route.id,st,save,'mix',null,{journey:options});
+    view.addEventListener('close',refresh,{once:true});
+  }
+  function start(route,replay=false,stage){
     const previous=journeyFor(st,route.id);
     const plan=previous && !replay?previous:sessionPlan(st,newJourney(st,route.id,previous?(previous.state.cycle+1)%100000:0));
+    if(replay && previous){
+      returnTasks(previous,today());
+      plan.state.returns=previous.state.returns;
+    }
+    selectScene(plan,stage);
     st.settings.sessionId=route.id;
     const sessions=Object.fromEntries(journeys.map(j=>[j.id,st.settings.sessions?.[j.id]]));
     sessions[route.id]=plan.state;
     st.settings.sessions=sessions;
     save();
-    const options=guidedSession(plan,st,save,()=>start(route,true));
+    const options=guidedSession(plan,st,save,()=>start(route,true),false,tasks=>revisit(plan,tasks));
     const view=openFree(route.id,st,save,'mix',null,{journey:options});
     view.addEventListener('close',refresh,{once:true});
   }
@@ -81,18 +122,25 @@ export function setupJourney(st,save){
     const {items,fresh}=memorySnapshot(st);
     openSprint({title:items.length?'Mes mots':'Premiers mots',items:items.length>=4?items:[...items,...fresh.slice(0,10)],studyPool:fresh},st,save);
   };
-  return {refresh,open(id){
+  return {refresh,open(id,stage){
     const route=journeys.find(j=>j.id===id);
-    if(route)start(route,complete(journeyFor(st,id)));
+    if(route)start(route,stage===undefined && complete(journeyFor(st,id)),stage);
   }};
 }
 
 // One session uses the existing free-practice renderer, speaking controls,
 // assessor, corrections and scheduling. It only supplies the next task.
-function guidedSession(plan,st,save,replay){
+function guidedSession(plan,st,save,replay,reviewing,revisit){
   const {state,route,stages}=plan;
   let dialog,ask,title,progress,active;
   const repairs=new Set();
+  function findRepairs(missed){
+    const phrases=missed.filter(t=>t.row);
+    for(const r of st.repairs){
+      const model=repairModel(r);
+      if(phrases.some(({row})=>row.fr===r.fr && [row.es,...row.alternatives || []].includes(model)))repairs.add(r);
+    }
+  }
   const change=()=>{
     pauseVoice();
     window.speechSynthesis?.cancel();
@@ -102,12 +150,15 @@ function guidedSession(plan,st,save,replay){
   function markHelp(){
     if(!active || state.aided)return;
     state.aided=true;
+    if(reviewing)stages[0].tasks[state.cursor].item.aided=true;
     save();
   }
   function commit(outcome){
     const result={right:'r',help:'a',miss:'m',self:'u',skip:'s'}[outcome];
     state.results[state.stage]=(state.results[state.stage] || '')+result;
+    if(reviewing)finishReturn(stages[0].tasks[state.cursor].item,outcome,today());
     state.cursor++;
+    if(!reviewing && sceneDone(plan,state.stage))queueReturn(plan,state.stage,today());
     state.aided=false;
     active=false;
     progress.value=state.cursor;
@@ -122,35 +173,53 @@ function guidedSession(plan,st,save,replay){
   }
   function summary(panel){
     const i=state.stage,final=complete(plan);
-    const scores=stages.slice(0,i+1).map((_,n)=>scoreScene(plan,n));
+    const scores=stages.map((_,n)=>scoreScene(plan,n));
     const parts=final?scores:[scores[i]];
     const sum=k=>parts.reduce((n,p)=>n+p[k],0);
     const earned=sum('spoken')+sum('recalled');
     const card=add(panel,'div','round-result session-score');
     const xp=5*earned+2*sum('helped');
     if(xp)add(card,'div','round-stars','★ +'+xp+' XP');
-    add(card,'strong','',final?'Bilan de la séance':'Étape '+(i+1)+' / '+stages.length);
+    const finished=stages.filter((_,n)=>sceneDone(plan,n)).length;
     const count=(n,noun)=>n+' '+noun+(n>1?'s':'');
-    add(card,'p','',count(sum('spoken'),'phrase')+' · '+count(sum('recalled'),'mot')+' sans aide');
+    add(card,'strong','',reviewing?'En situation':final?'Bilan de la séance':count(finished,'étape')+' sur '+stages.length);
+    const counts=[];
+    if(sum('spoken'))counts.push(count(sum('spoken'),'phrase'));
+    if(sum('recalled'))counts.push(count(sum('recalled'),'mot'));
+    if(counts.length)add(card,'p','',counts.join(' · ')+' sans aide');
     const missed=parts.flatMap(p=>p.missed);
-    const notes=[sum('helped') && sum('helped')+' avec aide',sum('skipped') && sum('skipped')+' passés',
+    const notes=[sum('helped') && sum('helped')+' avec aide',sum('skipped') && sum('skipped')+(sum('skipped')===1?' question passée':' questions passées'),
       sum('ungraded') && sum('ungraded')+' hors score',
-      missed.length && missed.length+' à revoir'];
+      missed.length && count(missed.length,'erreur')];
     if(notes.some(Boolean))add(card,'small','',notes.filter(Boolean).join(' · '));
-    const cards=stages.slice(0,i+1).flatMap(s=>s.cards);
+    findRepairs(missed);
+    if(reviewing){
+      repairButton(panel,st,save,repairs);
+      button(panel,'Terminer','quiz-next',()=>dialog.close());
+      if(xp && st.settings.sound)sfx.fanfare();
+      return;
+    }
+    const cards=stages.filter((_,n)=>sceneDone(plan,n)).flatMap(s=>s.cards);
     const timed=sprintAvailability(cards,st).timed;
     const sprint=()=>openSprint({title:route.title,items:cards},st,save);
-    if(!final)button(panel,'Suite · '+stages[i+1].scene.title,'quiz-next session-next',()=>{
-      state.stage++;
-      state.cursor=0;
-      state.previewed=false;
+    const next=nextScene(plan);
+    if(!final)button(panel,'Suite · '+stages[next].scene.title,'quiz-next session-next',()=>{
+      selectScene(plan,next);
       change();
     });
+    const variants=returnTasks(plan,today(),true);
+    if(variants.length){
+      const tryAgain=button(panel,'Autrement · '+count(variants.length,'échange'),(final?'quiz-next':'quiz-back')+' session-variant',()=>{
+        dialog.close();
+        revisit(variants);
+      });
+      tryAgain.title='Répondre avec d’autres détails';
+    }
     const misses=missed.filter(t=>t.type==='recall').map(t=>t.card);
-    if(final && timed)button(panel,'♫ Sprint','quiz-next session-sprint',sprint);
+    if(final && timed)button(panel,'♫ Sprint','quiz-back session-sprint',sprint);
     repairButton(panel,st,save,repairs);
     if(misses.length)button(panel,'Retrouver · '+count(misses.length,'mot'),'quiz-back',()=>openRecall(st,save,misses));
-    if(final)button(panel,'Nouvelle variante',timed?'quiz-back':'quiz-next',()=>{dialog.close();replay()});
+    if(final)button(panel,'Nouvelle variante',timed || variants.length?'quiz-back':'quiz-next',()=>{dialog.close();replay()});
     button(panel,final?'Terminer':'Pause','quiz-back',()=>{
       if(final){
         state.finished=true;
@@ -198,7 +267,7 @@ function guidedSession(plan,st,save,replay){
     },
     current(panel){
       const group=stages[state.stage];
-      title.textContent=(state.stage+1)+'/3 · '+group.scene.title;
+      title.textContent=group.scene.title;
       progress.max=group.tasks.length;
       progress.value=state.cursor;
       panel.removeAttribute('data-task');
@@ -208,6 +277,7 @@ function guidedSession(plan,st,save,replay){
       if(!state.previewed && group.tasks[state.cursor].section==='Mots' && group.cards.some(c=>needsIntro(st,c))){
         return preview(panel,group);
       }
+      if(reviewing)state.aided=!!group.tasks[state.cursor].item.aided;
       active=true;
       return group.tasks[state.cursor];
     },
@@ -229,7 +299,10 @@ function guidedSession(plan,st,save,replay){
         const hint=add(tools,'details','');
         const {pattern,before,after}=turn.row;
         add(hint,'summary','',pattern?'Astuce':'Structure');
-        if(pattern){
+        if(turn.intent){
+          hint.firstChild.textContent='Voir la phrase';
+          add(hint,'p','',turn.row.fr);
+        }else if(pattern){
           add(hint,'b','',pattern[0]).lang='es';
           add(hint,'p','',pattern[1]);
         }else add(hint,'b','',before+'…'+after).lang='es';

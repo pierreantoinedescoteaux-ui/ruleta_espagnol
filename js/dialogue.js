@@ -116,7 +116,7 @@ export function makeDialogue(place, variant = 0) {
 }
 
 let nextVariant = Math.floor(Math.random() * 12);
-export async function openDialogue(place, lookup) {
+export async function openDialogue(place, lookup, onAttempt) {
   sceneFor(place); // Validate before adding a modal or listeners.
   const { speak, hasVoice, sfx } = await import('./audio.js');
   const modal = document.createElement('dialog');
@@ -196,7 +196,9 @@ export async function openDialogue(place, lookup) {
       button.dataset.answer = es;
       if (!q.target) add(button, 'small', fr).lang = 'fr';
       button.onclick = () => {
+        if (!modal.open || game.question !== q) return;
         const { answer, correct, target } = game.reply(i);
+        if (target) onAttempt?.();
         screen(!target ? 'Ta réponse' : correct ? '¡Eso! Bien vu !' : 'Tu as dit autre chose');
         phrase(answer[0], answer[1]);
         playAnswer((correct || !target ? answer : target)[0]);

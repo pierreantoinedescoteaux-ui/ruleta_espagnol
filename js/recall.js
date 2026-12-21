@@ -1,4 +1,5 @@
 import { roundLength } from './rounds.js';
+import { countPractice } from './store.js';
 import { feedbackExample } from './group-practice.js';
 import { wordCue, showGap, progressiveHint } from './word-cue.js';
 import { repairModel, queueRepair } from './repairs.js';
@@ -150,17 +151,16 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       const other=!exact && !repair && supportingError(text,card);
       if (unaided) correct++;
       else if(!other)again.push(card);
+      if (text.trim()) countPractice(st);
       if(other){
         queueRepair(st,other.expected,other.comparison,card.translation,phrases);
-        persist();
       } else if (!repair) {
         recordWord(st,card,unaided ? 'recalled' : 'help');
         onAttempt?.('recall', card, unaided ? 'right' : helped || !text ? 'help' : 'miss');
-        persist();
       } else if (unaided) {
         st.repairs = st.repairs.filter(row=>row.target!==card.es || row.cue!==card.cue);
-        persist();
       }
+      persist();
       bar.value++;
       form.remove();
       const feedback = add(body,'section','','quiz-panel'+(unaided ? '' : ' revise'));

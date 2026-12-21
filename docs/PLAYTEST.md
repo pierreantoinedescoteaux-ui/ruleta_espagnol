@@ -8,6 +8,12 @@ Read [confirmed preferences](LEARNER.md). Choose one plausible gap to explore. F
 2. Report at most three findings. For each, separate the observed steps and outcome from the suspected confusion. Include build, device size, any mock, severity and the shortest reproduction. Mention an easy or successful step too.
 3. The lead reproduces functional defects, adds checks and retests. Use reversible improvements for clear friction consistent with the brief. Put uncertain ideas in the backlog as hypotheses. Discard conflicting suggestions and respect the learner's stated preference. Never equate simulation with human validation, learning gains, real speech quality or aesthetic approval.
 
+## Vuelta 1.39.0 · return visits
+
+1. Two simulated phone learners tried the previous build using isolated Chromium profiles. A learner targeting Prévoir la suite needed 12 skips. A runner gave a natural order with *hoy* at the end. It failed the old comparison. Fixes include direct jumps and scoped word-order variants. Repaired phrases now have a separate pending count from historical misses.
+2. In the updated 390 × 844 café flow the learner found the scene directly and resumed the same prompt with help status after a vocabulary detour. A new open invitation rejected *¿Hacemos una caminata la próxima semana?* and the last scene appeared to finish a whole session. Added open templates across all nine scenes and a completed-scene count.
+3. At 412 × 915 a fresh learner tried the new café invitation. *¿Hacemos una caminata la próxima semana?* passed. The summary counted one finished scene and eight skipped questions. Reload led to the suggested Trouver une table. Regression checks vary both slots, require the intended details, and reject negated or changed plans. A 360 × 780 simulated date change exercises the home retry, interruption, helped attempt and subsequent independent recall. Test real retention, dictation and audio focus separately.
+
 ## Rumba 1.38.0 · three passes
 
 1. Independent simulated learners on Pista tried a later verb lesson, a running invitation and a rule transfer. The grammar path blocked later starts, a natural day-first invitation was rejected and a missed adverb led to unrelated nouns. Keep the verb sheet, timed band and optional assistance.

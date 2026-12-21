@@ -101,8 +101,8 @@ export function sessionPlan(st,state){
     stages.push({scene,tasks,cards});
   }
   const {stage,cursor,results}=state;
-  if(cursor>stages[stage].tasks.length || results.length!==stage+(cursor?1:0) ||
-    results.some((r,i)=>typeof r!=='string'||!/^[amsru]*$/.test(r) || r.length!==(i===stage?cursor:stages[i].tasks.length)))return;
+  if(results.length>stages.length || (results[stage] || '').length!==cursor ||
+    results.some((r,i)=>typeof r!=='string'||!/^[amsru]*$/.test(r) || r.length>stages[i].tasks.length))return;
   return {route,pack,state,stages};
 }
 
@@ -121,4 +121,79 @@ export function scoreScene(plan,index){
     recalled:tasks.filter((t,i)=>t.type==='recall' && result[i]==='r').length,
     missed:tasks.filter((t,i)=>result[i]==='m' && !t.missing),skipped:result.split('s').length-1,
     ungraded:result.split('u').length-1,helped:result.split('a').length-1};
+}
+
+export function sceneDone(plan,index){
+  return plan.state.results[index]?.length===plan.stages[index].tasks.length;
+}
+export const complete=plan=>!!plan && plan.stages.every((_,i)=>sceneDone(plan,i));
+export function nextScene(plan){
+  for(let step=1;step<=plan.stages.length;step++){
+    const i=(plan.state.stage+step)%plan.stages.length;
+    if(!sceneDone(plan,i))return i;
+  }
+}
+
+// A detour is not a skip. Each visited scene keeps its own result prefix,
+// card introduction and help status, even at cursor zero.
+export function selectScene(plan,index){
+  const {state}=plan;
+  if(!Number.isInteger(index) || !plan.stages[index] || index===state.stage)return;
+  const bookmarks={...state.bookmarks};
+  bookmarks[state.stage]={aided:!!state.aided,previewed:!!state.previewed};
+  while(state.results.length<index)state.results.push('');
+  state.stage=index;
+  state.cursor=state.results[index]?.length || 0;
+  state.aided=!!bookmarks[index]?.aided;
+  state.previewed=!!bookmarks[index]?.previewed;
+  delete bookmarks[index];
+  state.bookmarks=bookmarks;
+}
+
+// Schedule one fresh combination per scene. Keep the weaker exchange's
+// target and pair it with the other familiar detail. Never save free text.
+export function queueReturn(plan,i,day){
+  if(!sceneDone(plan,i))return;
+  const {state}=plan;
+  const scores=state.results[i].slice(-2);
+  const n=['m','a','u','r'].map(code=>scores.indexOf(code)).find(j=>j>=0);
+  if(n===undefined)return;
+  const keys=state.chosen[i];
+  const item={first:keys[1-n],second:keys[3-n],line:(state.cycle+n)%2,day};
+  state.returns={...state.returns,[i]:item};
+}
+
+// Also recognize old Rumba checkpoints, whose exchange dates are unknown.
+// Do not invent a study date, or requeue already recalled scenes.
+export function returnTasks(plan,day,immediate=false){
+  const {pack,state,stages}=plan;
+  const tasks=[];
+  for(const [i,{scene}] of stages.entries()){
+    if(!state.returns?.[i])queueReturn(plan,i,'');
+    const item=state.returns?.[i];
+    if(!item || item.done || typeof item.day!=='string' || ![0,1].includes(item.line))continue;
+    if(immediate ? !sceneDone(plan,i) || (!complete(plan) && i!==state.stage) : item.day>=day)continue;
+    const [first,second]=scene.groups.map((g,n)=>material(pack,g).find(w=>w.es===(n?item.second:item.first)));
+    if(!first || !second)continue;
+    const row=combine(pack,scene,first,second,item.line);
+    // Only for an open intention. A translation or conjugation exercise
+    // still requires its exact person, target form and meaning.
+    const details={first:first.es,second:second.es,action:scene.actions?.[second.es]};
+    const alternatives=scene.open?.[item.line]?.map(pattern=>pattern
+      .replace(/\{(first|second|action)\}/g,(_,slot)=>details[slot])
+      .replace(/(^|[.!?] )([¿¡]?)(\p{Ll})/gu,(_,prefix,mark,c)=>prefix+mark+c.toUpperCase()));
+    if(alternatives)row.alternatives=[...row.alternatives || [],...alternatives];
+    const intent=scene.goals[item.line]+' · '+row.slots.first.fr+' · '+row.slots.second.fr;
+    tasks.push({type:'full',card:second.card,row,section:scene.title,intent,item});
+  }
+  return tasks;
+}
+
+export function finishReturn(item,outcome,day){
+  if(outcome==='skip')return;
+  // A same-day warm-up still leaves the spaced retrieval available.
+  if(outcome==='right' && item.day<day)item.done=true;
+  item.day=day;
+  item.aided=false;
+  item.line=1-item.line;
 }

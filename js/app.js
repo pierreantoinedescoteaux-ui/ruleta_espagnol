@@ -67,6 +67,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   };
   const memory=setupMemory(st,persist,verbs=>startGame(false,null,null,null,verbs));
   function refreshReview() {
+    if (sceneView==='home' || sceneView==='done') renderGoal();
     if(sceneView==='home') memory.refresh();
     const snapshot = mistakes(st);
     $('weak-n').textContent = snapshot.total;
@@ -97,7 +98,11 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   });
   document.addEventListener('wordschange',refreshReview);
   document.addEventListener('visibilitychange',()=>{if (!document.hidden) refreshReview()});
-  setInterval(()=>{if (!document.hidden && ['home','lexicon'].includes(sceneView)) refreshReview()},60000);
+  setInterval(()=>{
+    if (document.hidden) return;
+    if (sceneView==='done') renderGoal();
+    else if (sceneView==='home' || sceneView==='lexicon') refreshReview();
+  },60000);
   function cafeStatus() {
     $('cafe-status').textContent = st.cafeBest == null ? 'Essayer ›' : 'Record ' + st.cafeBest + '/5 ›';
   }
@@ -187,6 +192,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     });
     document.body.classList.toggle('playing', v === 'play' || v === 'done');
     if (v === 'home') { renderHome(); refreshReview(); }
+    if (v === 'done') renderGoal();
     if (v === 'town') { cafeStatus(); $('st-xp').textContent = st.xp; }
     switchVenue(v);
     if (v === 'errors') renderErrors();
@@ -317,19 +323,28 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     }
     action.hidden=true;
   }
+  function renderGoal() {
+    const previousDay=st.day;
+    store.rollDay(st);
+    if(previousDay!==st.day && sceneView==='home')sessions.refresh();
+    const goal = st.settings.goal, left = goal - st.dayCount;
+    $('st-streak').textContent = st.streak;
+    $('goal-txt').textContent = `${st.dayCount} / ${goal} réponses`;
+    $('goal-bar').style.width = Math.min(100, (st.dayCount / goal) * 100) + '%';
+    $('done-goal').textContent = left > 0
+      ? `Encore ${left} réponse${left > 1 ? 's' : ''} pour l’objectif du jour.`
+      : st.lastGoalDay !== st.day ? 'Encore une réponse pour valider l’objectif du jour.'
+      : `Objectif du jour atteint · ${st.streak} jour${st.streak > 1 ? 's' : ''} de suite.`;
+  }
   function renderHome() {
     sessions.refresh();
     renderNext();
     refreshTopicRings(st);
     cafeStatus();
-    store.rollDay(st);
     renderJourney();
     const r = store.rank(st.xp);
-    $('st-streak').textContent = st.streak;
     $('st-xp').textContent = st.xp;
     $('st-best').textContent = st.bestCombo;
-    $('goal-txt').textContent = `${Math.min(st.dayCount, st.settings.goal)} / ${st.settings.goal}`;
-    $('goal-bar').style.width = Math.min(100, (st.dayCount / st.settings.goal) * 100) + '%';
     $('rank-line').textContent = r.name;
 
     const due = store.dueCount(st);
@@ -574,6 +589,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
 
   function reveal(result) {
     if (busy || !game || $('ask').hidden) return;
+    cur.attempted = !!(result?.ok || result?.typed);
     if (editingSpeech) game.mode = 'voice';
     mic.reset();
     sfx.reveal();
@@ -648,7 +664,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       const {tense,irregular,ending='all'}=game.drill;
       st.settings.lastGoal={kind:'drill',tense,irregular,ending};
     }else if(!game.review && !game.trip && !game.infinitives)st.settings.lastGoal={kind:'roulette'};
-    store.grade(st, cur.key, g);
+    const lastGoal = st.lastGoalDay;
+    store.grade(st, cur.key, g, {count:cur.attempted});
     if(g===0)game.focusKeys.add(cur.key);
     else game.focusKeys.delete(cur.key);
     game.session.requeue(cur.key, g);
@@ -660,11 +677,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     game.xp += gain;
     st.xp += gain;
     game.res[game.n] = g;
-    // daily goal + streak
-    if (st.dayCount === st.settings.goal && st.lastGoalDay !== st.day) {
-      const y = store.today(new Date(Date.now() - 86400000));
-      st.streak = st.lastGoalDay === y ? st.streak + 1 : 1;
-      st.lastGoalDay = st.day;
+    if (st.lastGoalDay !== lastGoal) {
       setTimeout(() => toast('¡Meta cumplida!', `${st.streak} jour${st.streak > 1 ? 's' : ''} de suite`), 900);
     }
     persist();
@@ -762,8 +775,6 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     $('done-acc').textContent = acc + '%';
     $('done-combo').textContent = game.best;
     $('done-miss').textContent = game.res.filter((g) => g <= 1).length;
-    const left = st.settings.goal - st.dayCount;
-    $('done-goal').textContent = left > 0 ? `Encore ${left} tours pour l’objectif du jour.` : `Objectif du jour atteint. Série : ${st.streak} jour${st.streak > 1 ? 's' : ''}.`;
     game = null;
     finished = true;
     location.hash = '#fin';
@@ -899,6 +910,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       const value = field.type === 'checkbox' ? field.checked :
         /^\d+$/.test(field.value) ? Number(field.value) : field.value;
       st.settings[field.dataset.k] = value;
+      if(field.dataset.k==='goal')renderGoal();
       if(field.dataset.k==='sound')syncSamples();
       configureAudio(st.settings);
       persist();
