@@ -9,8 +9,10 @@ import { activities } from './catalog.js';
 import { libraryItems } from './library.js';
 import { goals, nextGoal } from './route-plan.js';
 import { voiceInput, voiceChoices, stopVoice, pauseVoice } from './voice-input.js';
-import { phrases, checkPhrase, venueReview } from './situations.js';
+import { applyTurn } from './flow-feedback.js';
+import { phrases, assessPhrase, venueReview } from './situations.js';
 import { openDialogue } from './dialogue.js';
+import { sprintAvailability } from './sprint-plan.js';
 import { openSprint } from './sprint.js';
 import { makeQuiz } from './quiz.js';
 import { starButton } from './stars.js';
@@ -141,12 +143,14 @@ export function renderContexts(root, requested, st, persist) {
     bindVoice=null;
   }
   const modes={};
+  const sprintItems=()=>libraryItems(place.group,st.notebook.cards);
+  get('[data-mode=sprint]').hidden=!sprintAvailability(sprintItems(),st).available;
   const overlays = {
     talk: () => openDialogue(slug, resume => {
       resumeDialogue=resume;
       document.getElementById('app-search').click();
     }),
-    sprint: () => openSprint({...place.group,items:libraryItems(place.group,st.notebook.cards)},st,persist)
+    sprint: () => openSprint({...place.group,items:sprintItems()},st,persist)
   };
   const panels = {words:()=>startWords(set), phrases:startPhrases};
   function selectMode(next) {
@@ -338,27 +342,28 @@ export function renderContexts(root, requested, st, persist) {
     field.placeholder=full?'Ta phrase en espagnol':'Le verbe conjugué';
     const form=get('.context-form');
     const result=get('.context-result');
-    line.append(verbButton(row.inf,{tense:time,person:row.person}));
+    let assisted=false;
+    line.append(verbButton(row.inf,{tense:time,person:row.person,onOpen:()=>{assisted=true}}));
     function verify(text,spoken=false){
       if(form.hidden) return;
-      const grade=checkPhrase(text,row,full);
-      if (spoken && grade!=='exact') {field.value=text;return false}
+      const {task,result:answer}=assessPhrase(text,row,full);
+      if (spoken && !answer.right) {field.value=text;return false}
       clear();
       form.hidden=true;
       get('.ctx-cue').hidden=true;
-      const ok=grade==='exact';
+      const ok=answer.right;
+      applyTurn(st,task,answer,{assisted});
+      persist();
+      document.dispatchEvent(new Event('reviewchange'));
       feedback(ok);
       celebrate(result,ok);
       playAnswer(row.es);
-      if(full && !ok && text) {
-        // Subjects in these venue frames are optional in Spanish.
-        const expected=/^[¿¡]?(?:yo|tú|nosotros|nosotras)(?:\s|$)/iu.test(text.trim().normalize()) ? row.es : row.es.slice(row.es.indexOf(' ')+1);
-        const correction=renderCorrection(result,text,expected);
-        if(correction.expectedWord) document.dispatchEvent(new CustomEvent('word-repair',{detail:{expected,result:correction}}));
-        else reportChoice(venueReview(row,true),false);
+      if(task.type==='full' && !ok && text) {
+        renderCorrection(result,text,answer.expected);
+        if(!answer.comparison.expectedWord && answer.scope!=='primary')reportChoice(venueReview(row,true),false);
       } else {
-        if(!ok) reportChoice(venueReview(row,full),false);
-        add(result,'b',ok?'¡Muy bien! · Très bien !':grade==='accent'?'Attention à l’accent':'Le modèle');
+        if(!ok && answer.comparison.status==='close')reportChoice(venueReview(row,full),false);
+        add(result,'b',ok?'¡Muy bien! · Très bien !':answer.comparison.kind==='accent'?'Attention à l’accent':'Le modèle');
         add(result,'p',row.es,'answer-model').lang='es';
         if(!ok && text) add(result,'p','Ta réponse · '+text);
       }

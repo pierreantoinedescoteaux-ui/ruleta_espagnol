@@ -2,13 +2,19 @@
 
 Audit of Flujo 1.15.0 at `51453eb`. The tables below preserve the Flujo baseline. Current comparison below. [Practice decisions](TOPIC-PRACTICE.md#generator-decisions) · [Roadmap](ROADMAP.md)
 
+## Palabras
+
+The [daily expansion](DAILY.md) brings the catalog to 566 senses and 154 overlapping search lists. Every target has a translated example, 42 lists have one prompt per target and 13 have reviewed dialogue roles.
+
+**Introductions.** Open *Mon quartier et mes proches* or search *Famille et amis* and choose *Dialogue*. Both use the same seven reviewed relationships and 28 additional sentence prompts. The first turn uses only relationships in the current level. Try *Te quiero presentar a mi hermana*. The partner replies with *tu hermana* or *su hermana* according to the register. Longer scenes ask what you do together, introduce local places and let you rearrange a coffee meeting. Only the selected relationship earns target credit. The neighborhood detour, early goodbye and unchosen options award none. The shared planner handles scheduling, corrections and the closing recap. Each additional relationship needs a verified bilingual learner form and both partner forms.
+
 ## Rotación 1.24.0
 
 Run `node scripts/audit-generator.mjs`. All 151 overlapping search lists have sentence targets. 42 have just one prompt per target. 12 have a reviewed dialogue role, up from 9 of 142. These are overlapping views, not separate courses. The three original packs still have 918 prompts.
 
 Previously the shared planner could ask for a reason and a follow-up. Now it can propose a different choice. In Libre or above the first level, every third shared scene starting with the second includes a counteroffer. The learner may stay or switch. Check the final choice in the recap and in-session memory. Try proposing four sets and accepting three in *conversation nombres*. Tests replay both paths for every shared role. Older authored stories keep their own steps.
 
-The next reusable goal is to introduce someone and arrange a meeting across people and places. Add verified compatible senses, then test the same role in two lists. A personal expression with its own bilingual example already works in sentence practice. Its conversational register and valid responses still need evidence.
+The introductions goal proposed in this round shipped for the Palabras trial. Add verified compatible senses, then test the same role in two lists. A personal expression with its own bilingual example already works in sentence practice. Its conversational register and valid responses still need evidence.
 
 ## Matices 1.21.0
 

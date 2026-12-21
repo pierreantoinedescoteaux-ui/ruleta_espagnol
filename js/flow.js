@@ -7,8 +7,8 @@ import { examples, variations } from './free-engine.js';
 import { evidenceFor, sprintReady } from './review.js';
 import { choicePool } from './target-kind.js';
 import { keyFor } from './stars.js';
+import { flowModes } from './group-practice.js';
 
-const types = ['words','recall','gap','full','talk'];
 const outcomes = ['right','miss','help','self'];
 const banks = new Map();
 function bank(id) {
@@ -329,9 +329,10 @@ export function createFlow(id, st, options={}, customPack=null) {
     return {type:mode,card:draw(pool,mode,cards=>focusPool(cards))};
   }
 
-  const available=customPack ? types.slice(0,!rows.length ? 2 : social.length ? 5 : 4) : types;
   function next(mode='mix', explicit) {
-    if (mode!=='mix' && (!available.includes(mode) || (['gap','full'].includes(mode) && !pool.length) || (mode==='talk' && !speaking?.length))) {
+    const needs=flowModes[mode]?.needs;
+    if (!Object.hasOwn(flowModes,mode) || (needs==='rows' && (!rows.length || !pool.length)) ||
+        (needs==='conversation' && !speaking?.length)) {
       throw new RangeError('Mode inconnu');
     }
     turn++;

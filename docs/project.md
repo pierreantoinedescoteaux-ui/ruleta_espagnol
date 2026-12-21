@@ -1,6 +1,10 @@
 # Ruleta handoff
 
-**Memoria 1.25.0 • feature/memoria.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Palabras 1.26.0 • feature/palabras.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+
+## Palabras 1.26.0
+
+[Mes mots and Mémoire](MEMORY.md) use a single progress history. The personal list includes untested favorites and imports. Compatible sets inherit Sprint, practice modes and reviewed conversations. Venue sentences now share form grading. The [everyday audit](COVERAGE.md) found 167 of 170 targets after adding 46 meanings. One [introductions role](GENERATOR-AUDIT.md) supports neighborhood and family. Four [Spanish cheers](VOICE-SOURCES.md) have matching captions. Earlier preview saves stay isolated. Roll back to Memoria at 19167cf.
 
 ## Memoria 1.25.0
 

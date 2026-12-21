@@ -25,6 +25,8 @@ function add(hit, aliases = '', details = '', boost = 0, forms = [], destination
     body: words(clean(hit.subtitle + ' ' + details)) });
 }
 
+add({kind:'mywords',title:'Mes mots',subtitle:'Vocabulaire et progression'},
+  'mes mots|tous mes mots|mon vocabulaire|my words|mis palabras|mots appris','',8);
 add({kind:'memory',title:'Mémoire',subtitle:'Tous mes mots vus'},
   'mémoire|mots vus|mes mots vus|révision globale|réviser mes mots|memory|all seen words|repaso global','',7);
 
@@ -40,7 +42,7 @@ for (const {id,title} of packs) {
 }
 
 // A specific dialogue query must leave the guided venue route available.
-for(const [pack,term] of [['gym','gym'],['salsa','salsa'],['theme-17','café'],['theme-21','animaux'],['theme-26','durée'],['theme-27','nombres'],['facet-category-Oiseaux','oiseaux']]){
+for(const [pack,term] of [['gym','gym'],['salsa','salsa'],['theme-17','café'],['theme-21','animaux'],['theme-26','durée'],['theme-27','nombres'],['theme-28','quartier'],['facet-category-Famille et amis','famille'],['facet-category-Oiseaux','oiseaux']]){
   add({kind:'free',pack,title:'Dialogue libre · '+term[0].toUpperCase()+term.slice(1),subtitle:'Conversation · Pratique libre'},
     ['dialogue libre','conversation','conversation libre'].map(s=>s+' '+term).join('|'),'',12);
 }
@@ -88,7 +90,7 @@ for (const [section,[title,icon,aliases]] of sections) {
 for (const {id,title,intro} of facets) {
   add({kind:'collection',collection:id,title,subtitle:intro},facetAliases[title], '', 1);
 }
-add({kind:'topic', group:'saved', title:'Favoris', subtitle:'Lexique · Mots enregistrés'}, 'mes mots|favorites|saved|étoiles|bookmarks', '', 12);
+add({kind:'topic', group:'saved', title:'Favoris', subtitle:'Lexique · Mots enregistrés'}, 'favorites|saved|étoiles|bookmarks', '', 12);
 for (const {id,title,intro,aliases} of collections) {
   add({kind:'collection', collection:id, title, subtitle:'Lexique · '+intro},aliases.join('|'), '', 7);
 }

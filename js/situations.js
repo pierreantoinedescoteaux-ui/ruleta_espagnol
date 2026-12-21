@@ -1,3 +1,4 @@
+import { assessTurn } from './flow-feedback.js';
 import { places } from './catalog.js';
 import { resolveVerb } from './verb-roster.js';
 import { conjugate } from './conjugate.js';
@@ -74,7 +75,7 @@ export function phrases(place, tense) {
     return {
       es: subject.es + ' ' + form + ' ' + es + '.',
       fr: french(pattern, subject, tense) + ' ' + fr + '.',
-      form, inf, person, cue: subject.es + ' ___ ' + es + '.',
+      form, inf, person, tense, answer:form, after:' '+es+'.', options:forms, cue: subject.es + ' ___ ' + es + '.',
     };
   }));
 }
@@ -87,16 +88,17 @@ export function venueReview(row, full) {
   };
 }
 
-function clean(text) {
-  return text.normalize().toLowerCase().replace(/[¿?¡!.,:;]/g,' ').trim().replace(/\s+/g,' ');
+// A verb-only prompt also accepts the entire sentence, with or without
+// the Spanish subject. The free-practice grader attributes a miss to its slot.
+export function assessPhrase(text,row,full){
+  const words=text.trim().split(/\s+/u);
+  const sentence=full || words.length>row.form.split(' ').length;
+  const task={type:sentence?'full':'gap',row,produced:true};
+  const result=assessTurn(task,text);
+  return {task,result};
 }
-const accents = text => text.normalize('NFD').replace(/\u0301/g,'');
 
-export function checkPhrase(text, row, full) {
-  const sentence = clean(row.es);
-  const accepted = [sentence, sentence.slice(sentence.indexOf(' ') + 1)];
-  if (!full) accepted.push(row.form);
-  const answer = clean(text);
-  if (accepted.includes(answer)) return 'exact';
-  return accepted.some(a => accents(a) === accents(answer)) ? 'accent' : 'miss';
+export function checkPhrase(text,row,full){
+  const {result}=assessPhrase(text,row,full);
+  return result.right?'exact':result.comparison.kind==='accent'?'accent':'miss';
 }

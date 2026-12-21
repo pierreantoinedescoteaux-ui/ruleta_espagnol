@@ -22,6 +22,7 @@ export function validRole(r){
   if(!side || !tuple(side.formal) || !tuple(side.prompt) || !tuple(side.frame) ||
      !side.frame.every(x=>x.split('@').length===2) || !list(side.choices,4) || side.choices.length<2)return false;
   if(r.surface && !Object.values(r.surface).every(v=>tuple(v)))return false;
+  if(r.introduce && !r.terms.every(([es])=>tuple(r.introduce[es],4) && tuple(r.surface?.[es])))return false;
   const keys=r.terms.map(([es])=>r.surface?.[es]?.[0] || es);
   return keys.length===new Set(keys).size && new Set(r.terms.map(([es])=>es)).size===keys.length;
 }
@@ -63,12 +64,17 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
   function surface(item){
     return role.surface?.[item.es] ? line(...role.surface[item.es]) : item;
   }
+  const introducing=!!role.introduce;
+  function partner(item){
+    const terms=role.introduce[item.es];
+    return line(...(polite?terms.slice(2):terms.slice(0,2)));
+  }
   const plan=item=>{
     const {es,fr}=surface(item);
     return line(action[0]+' '+es,action[1]+' '+fr);
   };
   const de=text=>(/^[aeioué]/i.test(text)?'d’':'de ')+text;
-  const intro=prior ? line('La última vez elegiste '+surface(prior).es+'.','La dernière fois, tu as choisi '+surface(prior).fr+'.') : null;
+  const intro=prior && !introducing ? line('La última vez elegiste '+surface(prior).es+'.','La dernière fois, tu as choisi '+surface(prior).fr+'.') : null;
   if(intro && polite){
     intro.es='La última vez eligió '+surface(prior).es+'.';
     intro.fr='La dernière fois, vous avez choisi '+surface(prior).fr+'.';
@@ -77,7 +83,23 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
   function ask(aim,prompt,instruction,options,form){
     return {aim,prompt,instruction,options,grammar:form};
   }
-  function* exchange(){
+  function* introduce(){
+    const who=polite?line('¿A quién me quiere presentar?', 'Qui souhaitez-vous me présenter ?')
+      :line('¿A quién me quieres presentar?', 'Tu veux me présenter qui ?');
+    const lead=prior?combine(line('¡Qué bueno volver a vernos!', 'Ça fait plaisir de se revoir !'),who):who;
+    const options=pair.map(card=>{
+      const {es,fr}=surface(card);
+      return {...line((polite?'Le':'Te')+' quiero presentar a '+es+'.',
+        (polite?'Je veux vous présenter ':'Je veux te présenter ')+fr+'.',
+        'Quiero presentar'+(polite?'le':'te')+' a '+es+'.','A '+es+'.'),word:card.es};
+    });
+    const choice=yield ask('Présenter un proche',brief?undefined:lead,
+      'Présente quelqu’un · '+pair.map(c=>surface(c).fr).join(' ou ')+'.',options,grammar('querer'));
+    const person=partner(pair[choice]);
+    return {choice,reaction:line('¡Qué bien! Me encantaría conocer a '+person.es+'.',
+      'Super ! J’aimerais beaucoup rencontrer '+person.fr+'.')};
+  }
+  function* propose(){
     // A peer and a more reserved stranger can have the same communicative goal.
     // Keep person and degree of familiarity consistent within the exchange.
     const opening=polite ? line('¿Qué le gustaría hacer '+place[0]+'?', 'Que voudriez-vous faire '+place[1]+' ?')
@@ -101,17 +123,25 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
     const choice=yield ask('Faire un choix',start?undefined:brief?openingLine:combine(greeting,openingLine),
       (start?'Propose une activité':recommendation?'Fais une recommandation':'Dis ce que tu préfères')+' · '+pair.map(c=>surface(c).fr).join(' ou ')+'.',
       preference,start?grammar('ir',3):recommendation?undefined:grammar('querer'));
-    let selected=pair[choice];
-    let chosen=plan(selected);
+    const chosen=plan(pair[choice]);
     let reaction=line('¡Listo! Vamos a '+chosen.es+'.','D’accord ! On va '+chosen.fr+'.');
     if(!novice && tone==='friendly'){
       reaction={...line('¡De una! Vamos a '+chosen.es+'.','Carrément ! On va '+chosen.fr+'.'),
         local:{es:'¡De una!',fr:'Carrément !',neutral:'¡Claro que sí!',region:'Colombie',register:'familier',relationship:'entre amis',function:'accepter avec enthousiasme'}};
     }
+    return {choice,reaction};
+  }
+  function* exchange(){
+    const opening=yield* (introducing ? introduce() : propose());
+    const {choice}=opening;
+    let {reaction}=opening;
+    let selected=pair[choice];
+    let chosen=plan(selected);
     if(!novice){
-      const why=yield ask('Expliquer sa motivation',combine(reaction,polite?line('¿Por qué le interesa?', 'Pourquoi cela vous intéresse-t-il ?')
+      const why=yield ask(introducing?'Parler de ses proches':'Expliquer sa motivation',combine(reaction,
+        introducing?line('¿Qué les gusta hacer juntos?', 'Qu’aimez-vous faire ensemble ?'):polite?line('¿Por qué le interesa?', 'Pourquoi cela vous intéresse-t-il ?')
         :brief?line('¿Por qué?', 'Pourquoi ?'):line('Cuéntame, ¿por qué te interesa?', 'Dis-moi, pourquoi ça t’intéresse ?')),
-        'Explique ce qui te motive.',reason.map(([es,fr])=>line(es,fr)));
+        introducing?'Parle d’une activité en commun.':'Explique ce qui te motive.',reason.map(([es,fr])=>line(es,fr)));
       reaction=line(...reason[why].slice(2));
     }
     // A linked vocabulary set adds a bounded detour, never a new grading target.
@@ -133,7 +163,7 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
     }
     // In a live outing the partner may prefer the other choice. Both
     // answers are legitimate. Carry the final choice through the recap.
-    if(!novice && sequence%3===1){
+    if(!introducing && !novice && sequence%3===1){
       const other=pair[1-choice];
       const counter=plan(other);
       const change=yield ask('Comparer les options',combine(reaction,
@@ -146,7 +176,7 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
       reaction=change ? line('¡Perfecto!', 'Parfait !') : line('Bueno, probemos tu idea.', 'D’accord, essayons ton idée.');
     }
     // The second route happens on the spot. There is no booking or calendar.
-    if(sequence%3===1 || sequence%6===3){
+    if(!introducing && (sequence%3===1 || sequence%6===3)){
       const company=yield ask('Proposer de continuer ensemble',combine(reaction,
         polite?line('¿Le gustaría que le acompañara?', 'Voulez-vous que je vous accompagne ?')
           :line('¿Te acompaño?', 'Je t’accompagne ?')),
@@ -237,9 +267,10 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
     if(!novice){
       const group=yield ask('Inviter des amis',line('Listo, '+hour.es+'. ¿Invitamos a alguien más?', 'D’accord, '+hour.fr+'. On invite quelqu’un d’autre ?'), 'Choisis avec qui y aller.',[
         line('Voy a invitar a mis amigos.', 'Je vais inviter mes amis.', 'Voy a invitar a unos amigos.'),
-        line('Mejor solo los dos.', 'Plutôt tous les deux.', 'Solo los dos.'),
+        introducing?line('No, así está bien.', 'Non, c’est bien comme ça.'):line('Mejor solo los dos.', 'Plutôt tous les deux.', 'Solo los dos.'),
       ],grammar('ir'));
       people=group===0?line('con tus amigos','avec tes amis'):line('solo los dos','tous les deux');
+      if(introducing && group===1)people=line('','');
       if(polite && group===0)people=line('con sus amigos','avec vos amis');
     }
     let reminder=false;
@@ -251,13 +282,21 @@ export function socialExchange(available,{sequence=0,level=1,focus='',random=Mat
         return {...line('No, dije '+es+'.', 'Non, j’ai dit « '+fr+' ».','Dije '+es+'.'),word:c.es};
       });
       if(correct)options.reverse();
-      yield {...ask('Corriger un détail',line('Una cosa… ¿dijimos que íbamos a '+plan(wrong).es+'?', 'Une seconde… on avait dit qu’on allait '+plan(wrong).fr+' ?'),
+      const check=introducing ? line('Entonces, ¿me va'+(polite?'':'s')+' a presentar a '+partner(wrong).es+'?',
+        (polite?'Alors, vous allez me présenter ':'Alors, tu vas me présenter ')+partner(wrong).fr+' ?')
+        :line('Una cosa… ¿dijimos que íbamos a '+plan(wrong).es+'?', 'Une seconde… on avait dit qu’on allait '+plan(wrong).fr+' ?');
+      yield {...ask('Corriger un détail',check,
         'Rappelle ton premier choix.',options,grammar('decir',0,'pret')),target:correct,targets:[selected.es]};
       reminder=yield ask('Confirmer',line('¡Ah, claro! ¿Todo listo para '+day.es+'?', 'Ah oui ! Tout est prêt pour '+day.fr+' ?'),
         'Confirme ou demande un rappel.',[line('Sí, ya está todo listo.', 'Oui, tout est prêt.', 'Todo listo.'),
           line('¿Me recuerda la hora?', 'Vous me rappelez l’heure ?')].map((o,i)=>i && !polite ? line('¿Me recuerdas la hora?', 'Tu me rappelles l’heure ?') : o));
     }
     agreed={es:selected.es,day:day.es,hour:hour.es,people:people.es,place:venue[0]};
+    if(introducing){
+      const person=partner(selected);
+      return line('¡Listo! Nos vemos '+day.es+' '+hour.es+' '+venue[0]+(people.es?' '+people.es:'')+'. ¡Qué ganas de conocer a '+person.es+'!',
+        'D’accord ! On se voit '+day.fr+' '+hour.fr+' '+venue[1]+(people.fr?' '+people.fr:'')+'. J’ai hâte de rencontrer '+person.fr+' !');
+    }
     const detail=venue===place || venue===role.alternative ? [chosen.es,chosen.fr] :
       ['decidir dónde '+chosen.es,'décider où '+chosen.fr];
     return line((reminder?'¡Claro! ':'¡Listo! ')+'Nos vemos '+day.es+' '+hour.es+' '+venue[0]+(people.es?' '+people.es:'')+' para '+detail[0]+'.',

@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
+const browser = new EventTarget();
+
 test('free-practice successes carry into the next round, never into nested Sprint or a new topic',async t=>{
   const mount=kind=>({
     classList:{contains:value=>value===kind},
     querySelector:()=>null,
     append(node){this.last=node;},
   });
-  const browser=new EventTarget();
   const doc=new EventTarget();
   let host=mount('free-round'), frame;
   doc.querySelectorAll=()=>[host];
@@ -51,4 +52,51 @@ test('free-practice successes carry into the next round, never into nested Sprin
   doc.hidden=false;
   for(let i=0;i<4;i++)assert.equal(right(),undefined);
   assert.equal(right(),'solo');
+});
+
+test('the spoken cheer and bilingual caption wait for the model answer and never follow the learner to a new turn',async t=>{
+  const doc = new EventTarget();
+  const speech = {speaking:true,pending:false,getVoices:()=>[]};
+  browser.speechSynthesis=speech;
+  const host={
+    classList:{contains:()=>false},querySelector:()=>null,
+    append(node){this.last=node;},
+  };
+  doc.querySelectorAll=()=>[host];
+  doc.createElement=()=>({
+    dataset:{}, firstChild:{}, lastChild:{}, setAttribute(){}, remove(){},
+  });
+  let next;
+  globalThis.window=browser;
+  globalThis.document=doc;
+  globalThis.requestAnimationFrame=fn=>fn(16000);
+  t.mock.method(globalThis,'setTimeout',(fn,delay)=>{if(delay===75)next=fn;});
+  t.after(()=>{
+    delete globalThis.window;
+    delete globalThis.document;
+    delete globalThis.requestAnimationFrame;
+  });
+  const {sfx}=await import('../js/audio.js');
+  const played=[];
+  t.mock.method(sfx,'praise',name=>played.push(name));
+  const {cheer}=await import('../js/rewards.js?timing');
+  cheer();
+  assert.equal(host.last,undefined);
+  assert.deepEqual(played,[]);
+  speech.speaking=false;
+  next();
+  assert.deepEqual(played,['great']);
+  assert.equal(host.last.firstChild.textContent,'¡Genial!');
+  assert.equal(host.last.lastChild.textContent,'Génial !');
+  for(let i=0;i<4;i++)cheer();
+  assert.deepEqual(played,['great','good']);
+  assert.equal(host.last.firstChild.textContent,'¡Bien!');
+  speech.speaking=true;
+  next=null;
+  const previous=host.last;
+  cheer();
+  browser.dispatchEvent(new Event('click'));
+  speech.speaking=false;
+  next();
+  assert.equal(host.last,previous);
 });

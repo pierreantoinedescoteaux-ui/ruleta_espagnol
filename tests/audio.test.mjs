@@ -216,3 +216,41 @@ test('a second eight-bar response changes the full band without restarting its c
     audio.stopSprintMusic();
   }
 });
+
+test('real praise clips preload on a gesture, fall back to percussion, and respect speech and mute',async t=>{
+  const {audio,hits,buses,browser,page,speech}=await fixture(t);
+  browser.dispatchEvent(new Event('click'));
+  await new Promise(resolve=>setImmediate(resolve));
+  for(const name of ['good','great','super','perfect']){
+    const base = new URL('../assets/sounds/cheers/'+name,import.meta.url);
+    const wav = await readFile(new URL(base.href+'.wav'));
+    const source = await readFile(new URL(base.href+'.ogg'));
+    assert.equal(source.toString('ascii',0,4),'OggS');
+    assert.ok(source.includes('GPL V3+'));
+    assert.equal(wav.toString('ascii',0,4),'RIFF');
+    assert.equal(wav.readUInt32LE(24),24000);
+    assert.ok(wav.length>35000 && wav.length<52000);
+    audio.sfx.praise(name);
+    assert.equal(hits.at(-1),name+'.wav');
+    audio.stopPraise();
+    assert.ok(buses.at(-1).off);
+  }
+  hits.length=0;
+  audio.sfx.praise('missing');
+  assert.ok(hits.includes('bongo.wav'));
+  audio.sfx.praise('perfect');
+  audio.speak('Bebo agua');
+  assert.ok(buses.at(-1).off);
+  hits.length=0;
+  audio.sfx.praise('great');
+  speech.cancel();
+  audio.setMicActive(true);
+  audio.sfx.praise('super');
+  audio.setMicActive(false);
+  page.hidden=true;
+  audio.sfx.praise('perfect');
+  page.hidden=false;
+  audio.setSound(false);
+  audio.sfx.praise('good');
+  assert.deepEqual(hits,[]);
+});

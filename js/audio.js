@@ -1,9 +1,9 @@
 // FreePats percussion, original plucked-note cues and plaza arrangement. See docs/SOUND.md.
-let ctx, effects, track, timer, on = true;
+let ctx, effects, vocal, track, timer, on = true;
 let sessionEnabled = false, volume = 0.6, mic = false, armed = false;
 const browser = typeof window !== 'undefined' ? window : {};
 const hidden = () => typeof document !== 'undefined' && document.hidden;
-const voicing = () => browser.speechSynthesis?.speaking || browser.speechSynthesis?.pending;
+export const voicing = () => browser.speechSynthesis?.speaking || browser.speechSynthesis?.pending;
 const muted = () => hidden() || mic || voicing();
 // Keep only the instrumental Sprint arrangement under recognition.
 // Synthesis, other music and feedback cues stay out of the recording.
@@ -14,7 +14,14 @@ function musicLevel() {
 const samples = new Map();
 const notes = [36,40,45,48,53,60,64,67,72,76,79];
 
+// Keep recorded praise independent of the music transport and its cues.
+export function stopPraise() {
+  vocal?.disconnect();
+  vocal = null;
+}
+
 function clearEffects() {
+  stopPraise();
   effects?.disconnect();
   effects = null;
 }
@@ -46,7 +53,9 @@ export function unlock() {
   try {
     if (!ctx) {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
-      for (const name of ['conga', 'bongo', 'clave', 'muted', 'maracas', ...notes.map(n => 'nylon'+n)]) {
+      const instruments = ['conga', 'bongo', 'clave', 'muted', 'maracas', ...notes.map(n => 'nylon'+n)];
+      const voices = ['good', 'great', 'super', 'perfect'].map(name=>'cheers/'+name);
+      for (const name of [...voices,...instruments]) {
         fetch(new URL('../assets/sounds/' + name + '.wav', import.meta.url))
           .then(response => response.arrayBuffer())
           .then(bytes => ctx.decodeAudioData(bytes))
@@ -57,6 +66,15 @@ export function unlock() {
     if (ctx.state === 'suspended') ctx.resume().catch(() => {});
   } catch { /* Speech and the lesson work without Web Audio. */ }
 }
+
+// A lesson may use speech exclusively until the first correct answer.
+// Decode on the opening gesture so that the first cheer is ready on mobile.
+function warm() {
+  if (!on || hidden()) return;
+  unlock();
+  if (ctx) browser.removeEventListener('click', warm, true);
+}
+browser.addEventListener?.('click', warm, true);
 
 // MIDI pitches use the closest recorded string. Percussion keeps its native pitch.
 function play(output, time, note, volume, length = 0.42, speed = 1) {
@@ -89,6 +107,19 @@ function cue(...notes) {
 }
 
 export const sfx = {
+  praise: name => {
+    if (!on || muted()) return;
+    unlock();
+    const clip='cheers/'+name;
+    if (!samples.has(clip)) {
+      // A missing sample leaves the caption and percussion available.
+      cue([0,'bongo',.14],[0,67,.08],[.12,72,.08],[.24,'clave',.09]);
+      return;
+    }
+    stopPraise();
+    vocal = bus();
+    play(vocal,ctx.currentTime,clip,.48);
+  },
   tick: () => cue([0, 'maracas', 0.075]),
   land: () => cue([0, 'muted', 0.23]),
   reveal: () => cue([0, 'bongo', 0.13], [0.11, 'conga', 0.18]),

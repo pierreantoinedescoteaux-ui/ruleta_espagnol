@@ -115,6 +115,7 @@ family('Description', {'Couleurs':'rojo|azul|blanco|negro'});
 family('Repères temporels',timeFamilies);
 family('Compter et mesurer',quantityFamilies);
 family('Vie quotidienne',dailyFamilies);
+family('Repas et boissons',{'Repas entre amis':dailyFamilies['Repas entre amis']});
 
 const sets = [
   {
@@ -174,7 +175,7 @@ function tagWords(tag, list) {
   }
 }
 tagWords('Gym', 'entrenar|la pierna|la espalda|el hombro|el brazo|descansar|el agua|cansada');
-tagWords('Café', 'beber|tomar|pedir|pagar|atender|una aromática|la servilleta');
+tagWords('Café', 'el café|la mesa|el precio|costar|probar|beber|tomar|pedir|pagar|atender|una aromática|la servilleta');
 tagWords('Transports', 'viajar|llegar|ir|manejar|la llegada|la salida|el aterrizaje|el viaje');
 tagWords('Danse', 'bailar|la música|cantar|escuchar|la pista de baile|el paso básico|la vuelta|el ritmo');
 tagWords('Course à pied', 'la caminadora|el tobillo|entrenar|rápidamente|lentamente');
@@ -244,6 +245,9 @@ export function wordClass(label) {
 // Shared labels for finding groups and filing personal vocabulary.
 export const facetAliases = {
   'Famille et amis':'famille|amis|proches|family|friends|familia|amigos',
+  'Goûts et sorties':'goûts|préférences|faire des plans|plans|gustos|meet up',
+  'Repas entre amis':'repas|petit déjeuner|meals|breakfast|comidas|dîner',
+  'Routine du matin':'matinée|routine|morning routine|rutina',
   'Vie de quartier':'quartier|ville|maison|neighborhood|neighbourhood|barrio|ciudad',
   Nom:'noms|nouns|noun|sustantivos', Verbe:'verb|verbs|verbos|verbes',
   Adjectif:'adjectifs|adjective|adjectives', Pronom:'pronouns|pronombres',

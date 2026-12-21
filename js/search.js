@@ -7,7 +7,7 @@ import { openGate, landmark } from './map.js';
 import { openDrill } from './drill.js';
 
 const icons = {
-  memory:'arrow-counter-clockwise',sounds:'speaker-high',free:'chats',venue:'path', section:'books', topic:'notebook', collection:'heart',
+  mywords:'book-open',memory:'arrow-counter-clockwise',sounds:'speaker-high',free:'chats',venue:'path', section:'books', topic:'notebook', collection:'heart',
   unit:'compass', page:'map-trifold', verb:'clock-countdown', drill:'pencil', mode:'chats', roulette:'shuffle',
 };
 const suggested = ['émotions','gym','conjugaison','corps'].map(q=>suggestions(q)[0]);
@@ -15,7 +15,7 @@ const layers = ['sounds','verb','unit','drill'];
 
 // Store navigation only in session history. The search does not send a query
 // to a server or include it in the URL, progress record or backup.
-export function setupSearch({st,route,startCourse,startDrill,startFree,startPhrases,startMemory}) {
+export function setupSearch({st,route,startCourse,startDrill,startFree,startPhrases,startMemory,startWords}) {
   const root = document.getElementById('v-search');
   const input = document.getElementById('global-query');
   const content = document.getElementById('search-content');
@@ -79,6 +79,7 @@ export function setupSearch({st,route,startCourse,startDrill,startFree,startPhra
         return page('#situations/'+(hit.slug || slug),{...state,mode:hit.mode});
       }
       case 'free': return startPhrases(hit.pack,hit.mode);
+      case 'mywords': return startWords();
       case 'memory': return startMemory();
       case 'roulette': return startFree();
       case 'section': case 'topic': case 'collection': {
@@ -128,7 +129,7 @@ export function setupSearch({st,route,startCourse,startDrill,startFree,startPhra
       }
       btn.querySelector('b').textContent=hit.title;
       btn.querySelector('small').textContent=hit.subtitle;
-      if (layers.includes(hit.kind) || hit.kind==='memory') btn.setAttribute('aria-haspopup','dialog');
+      if (layers.includes(hit.kind) || hit.kind==='memory' || hit.kind==='mywords') btn.setAttribute('aria-haspopup','dialog');
       btn.onclick=()=>choose(hit,i);
       content.append(btn);
     });

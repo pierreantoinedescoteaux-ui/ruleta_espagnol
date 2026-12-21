@@ -117,7 +117,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   new MutationObserver(worldSound).observe(document.body, {attributes:true,subtree:true,attributeFilter:['open']});
   $('choose').onclick = () => openDrill(st, plan => startGame(false,null,null,plan));
   const updateSearch = setupSearch({
-    st,route,startCourse,startMemory:memory.open,startPhrases:(id,mode)=>openPractice(id,st,persist,mode),startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
+    st,route,startCourse,startMemory:memory.open,startWords:memory.openWords,startPhrases:(id,mode)=>openPractice(id,st,persist,mode),startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
   });
 
   // Re-tapping the active Lexique tab returns to the category shelf.

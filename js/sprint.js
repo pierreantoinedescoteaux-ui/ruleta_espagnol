@@ -1,13 +1,13 @@
 import { playAnswer } from './playback.js';
 import { introduce } from './introduce.js';
-import { needsIntro, reportChoice, sprintReady } from './review.js';
+import { needsIntro, reportChoice } from './review.js';
 import { voiceChoices } from './voice-input.js';
 import { startSprintMusic, stopSprintMusic, sfx } from './audio.js';
 import { openQuiz } from './quiz.js';
 import { openRecall } from './recall.js';
 import { names } from './directions.js';
 import { load, save } from './store.js';
-import { makeSprint, sprintPool, players, layersAt, studyCards } from './sprint-plan.js';
+import { makeSprint, sprintAvailability, sprintMinimum, players, layersAt, studyCards } from './sprint-plan.js';
 
 const seconds = 6;
 
@@ -178,18 +178,17 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
 
   function intro() {
     bar.hidden = progress.hidden = band.hidden = resume.hidden = true;
-    const pool = sprintPool(group.items.filter(item => sprintReady(st, item.source || item)));
-    if (pool.length < 4) {
+    const {ready:pool, pool:cards, available, timed} = sprintAvailability(group.items, st);
+    if (!timed) {
       heading('Échauffement · Sans chrono', 'Prépare ton sprint');
-      add(body, 'p', 'Il te faut 4 mots familiers. Tu en as ' + pool.length + ' pour le moment.');
-      const cards = sprintPool(group.items);
-      if (cards.length >= 4) {
+      add(body, 'p', 'Retrouve ' + sprintMinimum + ' mots sans aide · ' + pool.length + ' / ' + sprintMinimum);
+      if (available) {
         add(body, 'button', 'Découvrir les mots', 'quiz-next').onclick = () => {
           modal.close();
           openQuiz({...group, items:cards}, st, persist, onStudyAttempt);
         };
       }
-      const practice = studyCards(st, group.items, pool, 4 - pool.length);
+      const practice = studyCards(st, cards, pool, sprintMinimum - pool.length);
       if (practice.length) {
         add(body, 'button', 'De mémoire', 'sprint-warmup').onclick = () => study(practice, intro);
       }

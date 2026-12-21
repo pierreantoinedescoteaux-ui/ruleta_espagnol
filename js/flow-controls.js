@@ -1,4 +1,5 @@
-import { allows } from './group-practice.js';
+import { sprintAvailability } from './sprint-plan.js';
+import { allows, flowModes } from './group-practice.js';
 import { miniature } from './topic-art.js';
 import { flowChoices, activeFilters } from './flow.js';
 import { fastMin, paces } from './levels.js';
@@ -6,10 +7,6 @@ import { TENSES } from './verbs.js';
 import { localSettings } from './quick-settings.js';
 import { pauseVoice } from './voice-input.js';
 
-const modes = {
-  mix:'Mix', gap:'À trous', full:'Phrase entière', words:'Mots',
-  recall:'De mémoire', talk:'Dialogue',
-};
 const titleCase = text => text.charAt(0).toUpperCase() + text.slice(1);
 const tenseName = key => titleCase(TENSES[key].fr.split(' (')[0]);
 
@@ -187,10 +184,10 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
   const row = add(controls,'div','flow-bar');
   const selector = add(row,'select','flow-mode');
   selector.setAttribute('aria-label','Mode de pratique');
-  for (const [value,text] of Object.entries(modes)) {
-    if(vocabularyOnly && ((value==='talk' && !pack.social?.length) || (!pack.rows?.length && ['gap','full'].includes(value))))continue;
-    const option = new Option(text,value);
-    selector.add(option);
+  const allCards=subset || pack.items.concat(pack.extraWords || []);
+  for (const [value,{label}] of Object.entries(flowModes)) {
+    if(vocabularyOnly && !allows(pack,allCards,value))continue;
+    selector.add(new Option(label,value));
   }
   const book = action(row,'flow-book','Carnet',onBook,'book-open');
   book.title = 'Carnet du thème';
@@ -205,7 +202,7 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
   function setLevel(info) {
     updateLevel(info);
     const cards=subset || topic.scope().cards;
-    sprint.hidden=cards.length<4;
+    sprint.hidden=!sprintAvailability(cards,st).available;
     if(vocabularyOnly)for(const option of selector.options)option.disabled=!allows(pack,cards,option.value);
   }
 

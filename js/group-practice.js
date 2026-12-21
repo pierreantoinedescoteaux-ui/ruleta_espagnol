@@ -34,14 +34,14 @@ const keys=text=>[...text.matchAll(/[\p{L}\p{M}\p{N}]+/gu)];
 const withoutArticle=text=>text.replace(/^(el|la|las|los|un|una) /u,'');
 const plural=text=>text.endsWith('ón')?text.slice(0,-2)+'ones':text==='cóndor'?'cóndores':
   text+(/[aeiou]$/u.test(text)?'s':'es');
-function slot(card){
+function slot(card,index){
   const {es,example}=card;
   if(!example || !card.translation)return;
   const tokens=keys(example);
   const pos=metadata(card).pos;
   const verb=pos==='Verbe' && resolveVerb(es,card);
   const forms=[es,withoutArticle(es)];
-  if(verb)forms.push(conjugate(verb,'pres')[0]);
+  if(verb)forms.push(conjugate(verb,'pres')[card.examplePersons?.[index] ?? 0]);
   if(['Nom','Adjectif'].includes(pos))forms.push(plural(withoutArticle(es)));
   for(const form of new Set(forms)){
     const target=keys(normalized(form)).map(m=>m[0]);
@@ -69,7 +69,7 @@ export function exampleLines(items,rows=[]){
   const observed=items.flatMap(source=>{
     const alternatives=(source.moreExamples || []).map(([example,translation])=>
       ({...source,example,translation}));
-    return [source,...alternatives].map(card=>({card,...slot(card)}));
+    return [source,...alternatives].map((card,index)=>({card,...slot(card,index)}));
   }).filter(row=>row.answer);
   return observed.flatMap(({card,before,answer,after,pos})=>{
     const {es:headword,example:es,translation:fr}=card;
@@ -106,9 +106,28 @@ function inheritedRows(items){
 }
 
 export const scenes={15:'bus',16:'salsa',17:'cafe',18:'gym'};
+// Review may cross topics, but only reuse speakers for the exact cards
+// approved in a source topic. Dialogue hits use Spanish labels, so omit
+// ambiguous homonyms from a mixed conversation.
+function reviewDialogues(items){
+  const selected=new Set(items), labels=new Set(), ambiguous=new Set();
+  for(const card of items){
+    if(labels.has(card.es))ambiguous.add(card.es);
+    labels.add(card.es);
+  }
+  const reviewed=new Map();
+  for(const {id,group} of sources){
+    for(const role of socialRoles(id,group.items)){
+      const pool=role.pool.filter(c=>selected.has(c) && !ambiguous.has(c.es));
+      if(pool.length>=2 && !reviewed.has(role.key))reviewed.set(role.key,{...role,pool});
+    }
+  }
+  return [...reviewed.values()];
+}
+
 export function practicePack(group,id,scene){
   const owner=parents.get(group);
-  const social=socialRoles(owner?.id || id,group.items);
+  const social=group.field==='memory' ? reviewDialogues(group.items) : socialRoles(owner?.id || id,group.items);
   const base=group.field ? inheritedRows(group.items) : venueLines(scene);
   const rows=base.concat(socialLines(social));
   rows.push(...exampleLines(group.items,rows));
@@ -121,10 +140,28 @@ export function practicePack(group,id,scene){
   return {...group,id,artId,rows,social,senseKeys:true};
 }
 
-// Eligibility follows the active level, including when switching levels in
-// the middle of a conversation. No out-of-scope target as a fallback.
+// The scheduler, selector and checkpoints share this registry in every
+// flow. The timed game has its own clock and uses sprintAvailability.
+export const flowModes = {
+  mix:    {label:'Mix',            every:10},
+  gap:    {label:'À trous',        every:10, needs:'rows'},
+  full:   {label:'Phrase entière', every:10, needs:'rows'},
+  words:  {label:'Mots',           every:10},
+  recall: {label:'De mémoire',     every:10},
+  talk:   {label:'Dialogue',       every:3,  needs:'conversation'},
+};
+
+// Eligibility follows the active level. A mode that requires an example
+// or a conversation must stay inside the chosen meanings.
 export function allows(pack,cards,mode){
-  if(mode==='talk')return pack.social?.some(r=>r.pool.filter(c=>cards.includes(c)).length>=2);
-  if(mode==='gap'||mode==='full')return pack.rows?.some(row=>cards.some(c=>row.sense ? keyFor(c)===row.sense : c.es===row.headword));
-  return true;
+  if(!cards.length || !Object.hasOwn(flowModes,mode))return false;
+  switch(flowModes[mode].needs){
+    case 'conversation':
+      return !!pack.social?.some(r=>r.pool.filter(c=>cards.includes(c)).length>=2);
+    case 'rows': {
+      const keys=new Set(cards.map(keyFor)), words=new Set(cards.map(c=>c.es));
+      return !!pack.rows?.some(row=>row.sense ? keys.has(row.sense) : words.has(row.headword));
+    }
+    default: return true;
+  }
 }

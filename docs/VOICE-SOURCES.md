@@ -1,6 +1,6 @@
 # Spanish celebration audio review
 
-**Decision.** No release-ready set of spoken Colombian cheers yet. The strongest local source is a short crowd reaction. Its overlapping voices do not support a reliable word-for-word caption. Keep this review separate from [the current sound library](SOUND.md). No audio from this audit ships with the app.
+**Palabras.** Four [solo recordings](#solo-reference-recordings) with Spanish praise ship as a starter set. The performer’s region is unconfirmed. Keep searching for distinctly Colombian voices. The Bogotá crowd reaction remains outside the app because the voices overlap. See the [sound library](SOUND.md) for timing and controls.
 
 ## Bogotá crowd candidate
 
@@ -21,7 +21,7 @@ I listened to eight Spanish [GCompris reward recordings](https://invent.kde.org/
 | [good.ogg](https://invent.kde.org/education/gcompris-data/-/raw/b60244df94720d226638ddb9a13a4407d1ccc935/voices/es/misc/good.ogg) | ¡Bien! | Bien ! | 0.78 s |
 | [perfect.ogg](https://invent.kde.org/education/gcompris-data/-/raw/b60244df94720d226638ddb9a13a4407d1ccc935/voices/es/misc/perfect.ogg) | ¡Perfecto! | Parfait ! | 1.03 s |
 
-**Hold for credit and license review.** The four unmodified Ogg files credit Eva Romero, 2015, GPL v3 or later in their embedded tags. The project's [voice catalog](https://invent.kde.org/education/gcompris-data/-/blob/master/voices/LICENSE#L8667) instead lists Zohra Coudoin, 2001, GPL. Verify the recording credits and distribution obligations before considering these files.
+**Source and notices.** The original Ogg files credit Eva Romero, 2015, GPL v3 or later in their embedded tags. The project's [voice catalog](https://invent.kde.org/education/gcompris-data/-/blob/master/voices/LICENSE#L8667) lists Zohra Coudoin, 2001, GPL. Keep both notices with the audio. These credits do not establish the speaker’s identity. The four unmodified upstream originals, [credits and change notice](../assets/sounds/cheers/CREDITS.txt), [GPL](../assets/sounds/cheers/COPYING.txt) and corresponding PCM copies are distributed together in `assets/sounds/cheers/`. Preserve this set in offline builds and redistributions. The copy for mobile playback uses a widely supported codec. Reproduce each with `ffmpeg -i great.ogg -ar 24000 -ac 1 -map_metadata -1 -c:a pcm_s16le great.wav` and substitute the corresponding name.
 
 ## Rejected matches
 

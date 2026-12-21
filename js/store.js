@@ -9,6 +9,26 @@ import { roster } from './verb-roster.js';
 import { VERBS, SUBJECTS, TENSES } from './verbs.js';
 
 const KEY = 'ruleta.v1';
+const PREVIEW_SEEDS = [];
+
+// Only private previews opt in. A newer visit that changed settings alone
+// should not hide an older study history. Never merge or rewrite source saves.
+export function previewSeed(keys,storage){
+  let first=null;
+  for(const key of keys){
+    const raw=storage.getItem(key);
+    if(!raw)continue;
+    let data;
+    try{data=JSON.parse(raw)}catch{continue}
+    if(!data || typeof data!=='object' || Array.isArray(data))continue;
+    first??=raw;
+    if(data.xp || data.total || data.course || data.cafeBest!=null ||
+      data.notebook?.cards?.length || Object.keys(data.notebook?.notes || {}).length ||
+      ['items','evidence','wordReview','saved','flowSkills','badges','repairs'].some(k=>Object.keys(data[k] || {}).length) ||
+      Object.values(data.topicProgress || {}).some(topic=>Object.keys(topic?.records || {}).length))return raw;
+  }
+  return first;
+}
 const DAY = 86400000;
 
 export const DEFAULT_SETTINGS = {
@@ -45,7 +65,7 @@ function settingsWithCurrentPool(settings) {
 
 export function load() {
   let s = null;
-  try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* no storage */ }
+  try { s = JSON.parse(localStorage.getItem(KEY) ?? previewSeed(PREVIEW_SEEDS,localStorage)); } catch (e) { /* no storage */ }
   s = s || {};
   return {
     xp: s.xp || 0, streak: s.streak || 0, lastGoalDay: s.lastGoalDay || '', day: s.day || today(),

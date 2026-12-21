@@ -45,3 +45,13 @@ test('keyed external observations tolerate reordered rows but reject drift and d
   observed[0].card.fr='autre sens';
   assert.throws(()=>audit({source}),/Stale/);
 });
+
+test('preferences and everyday words are teachable, leaving only unchecked reflexive targets',()=>{
+  const {sample}=audit();
+  const pending=sample.filter(row=>!row.catalogIds.length).map(row=>row.word);
+  assert.ok(pending.every(word=>['llamarse','levantarse','sentarse'].includes(word)));
+  for(const word of ['gustar','quedar','doler','costar','probar','despertar']){
+    const row=sample.find(item=>item.word===word);
+    assert.ok(row.catalogIds.length && row.table && row.roulette,word);
+  }
+});

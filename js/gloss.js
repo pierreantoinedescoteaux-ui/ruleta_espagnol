@@ -8,6 +8,10 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  gustan:'gustar · plaire au pluriel · me gustan = j’aime', conciertos:'concerts',
+  quedamos:'quedar · on se donne rendez-vous', pase:'pasar · passe (subjonctif)',
+  cuesta:'costar · coûte', cuestan:'costar · coûtent', probamos:'probar · on goûte / on essaie',
+  preparo:'preparar · je prépare', despierta:'despertar · réveille',
   planes:'projets / plans', platos:'assiettes / plats', colombiano:'colombien',
   series:'séries', faltan:'faltar · il en manque / il en reste à faire', tintos:'cafés noirs',
   tarda:'tardar · met du temps', cumple:'cumplir · fête son anniversaire / accomplit',
@@ -188,6 +192,9 @@ export function readingGloss({word,before='',after=''}, cards=[]) {
   if (key==='vuelta' && next==='más') return sense('la vuelta','le tour (distance)');
   if (key==='vivo' && prev==='en') return sense('en vivo','en direct / en concert','Expression');
   if (key==='ayuda' && ['necesito','pedir','pido','sin','con'].includes(prev)) return sense('la ayuda','l’aide');
+  if (key==='bajo' && ['el','la','los','las'].includes(next)) return sense(word,'sous','Préposition');
+  if (key==='bajo' && ['es','más','muy'].includes(prev)) return sense(word,'bas','Adjectif');
+  if (key==='tarde' && !['la','esta','una'].includes(prev)) return sense(word,'tard','Adverbe');
   if (key==='mañana' && !['la','esta','una'].includes(prev)) return sense(word,'demain','Adverbe');
   const entry = nouns.get(key);
   const verb = verbForms.has(key) || key==='suelo';

@@ -11,6 +11,9 @@ These are current instructions from the learner. A newer explicit correction win
 
 ## Practising
 
+- Open the entire personal vocabulary list from home in one tap. Keep the list distinct from recent errors and the favorites subset. Give each meaning a color and a brief status. New additions belong here before testing.
+- New exercises should work across compatible groups, situations and cross-topic review by default. Register the shared eligibility rule and test it with a mixed history, a narrow set and a broad set. Timed musical Sprint requires independent recall. Roulette requires supported verbs. Keep a warm-up when there is enough vocabulary but insufficient recall.
+
 - Make cross-topic review quick to start. Prefer a word-first round, spoken recall and optional harder modes. Keep verb meanings and conjugation as separate learning tasks. Show forgotten, new and retained meanings visually. Revisit yesterday’s words even when they were easy in the original session. See [Mémoire](MEMORY.md).
 
 - Treat a category, a conversation subject and a situation as overlapping ways into shared content. Keep stable IDs in the review queue. Allow a narrow category such as birds or the broader set of animals to launch the same practice engine. Never expand the graded targets silently.

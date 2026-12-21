@@ -47,8 +47,8 @@ test('production inventory distinguishes implemented practice from candidate lin
   assert.deepEqual(quantities.production.roles,['sets']);
   assert.ok(quantities.production.cached);
   const daily=inspect('Mon quartier et mes proches');
-  assert.equal(daily.production.prompts,70);
-  assert.deepEqual(daily.production.roles,[]);
+  assert.equal(daily.production.prompts,190);
+  assert.deepEqual(daily.production.roles,['introductions']);
   assert.ok(daily.production.cached);
   assert.ok(inspect('Course à pied').production.verbCount>0);
   const draft=inspect('Qzzqx');

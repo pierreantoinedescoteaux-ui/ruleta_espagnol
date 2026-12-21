@@ -16,7 +16,7 @@ The arrangement in js/audio.js uses a 3–2 son clave, syncopated bass and sampl
 
 ## Nylon-string guitar
 
-Version 1.7 uses [FreePats Spanish classical guitar](https://freepats.zenvoid.org/Guitar/acoustic-guitar.html), [2019-06-18 SFZ + FLAC bank](https://freepats.zenvoid.org/Guitar/SpanishClassicalGuitar/SpanishClassicalGuitar-SFZ+FLAC-20190618.7z). Roberto recorded the guitar in 2008 for FreePats and released the bank under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), confirmed in the archive readme. The 11 local WAV files use the original SFZ MIDI key numbers 36, 40, 45, 48, 53, 60, 64, 67, 72, 76 and 79. They are peak-normalized, trimmed to at most 1.4 seconds with a short tail fade and converted to 24 kHz mono 16-bit PCM. The nearest string is transposed for in-between notes. Each phrase, celebration and chord is sequenced locally. No vocals or commercial music recordings are bundled.
+Version 1.7 uses [FreePats Spanish classical guitar](https://freepats.zenvoid.org/Guitar/acoustic-guitar.html), [2019-06-18 SFZ + FLAC bank](https://freepats.zenvoid.org/Guitar/SpanishClassicalGuitar/SpanishClassicalGuitar-SFZ+FLAC-20190618.7z). Roberto recorded the guitar in 2008 for FreePats and released the bank under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), confirmed in the archive readme. The 11 local WAV files use the original SFZ MIDI key numbers 36, 40, 45, 48, 53, 60, 64, 67, 72, 76 and 79. They are peak-normalized, trimmed to at most 1.4 seconds with a short tail fade and converted to 24 kHz mono 16-bit PCM. The nearest string is transposed for in-between notes. Each phrase, celebration and chord is sequenced locally. The backing music is instrumental. Separate human voice cues are credited below.
 
 ## Musique adaptative
 
@@ -37,7 +37,16 @@ A voice search turned up [Bogotá street audio](https://freesound.org/people/pro
 
 - Dans une même fenêtre de pratique libre, les retours positifs font apparaître un danseur après cinq réussites, un duo après dix, puis un tour après quinze. Les duos et les tours alternent ensuite toutes les cinq réussites. Une erreur conserve le compte. « Continuer » le garde aussi. Fermer la pratique le remet à zéro. Le Sprint conserve ses propres musiciens et ses seuils.
 - La feuille `assets/pair.webp` et l’animation du Sprint servent aussi aux petites célébrations. La préférence de réduction des mouvements conserve une pose fixe. Le message espagnol et sa traduction française restent visibles sans son.
-- Chaque étape utilise une courte réponse musicale différente de la guitare, des congas et des claves. Les voix de leçon, le micro et la validation d’un niveau sont prioritaires. Si la parole occupe déjà le canal, on saute la réponse musicale. Aucun son en retard au tour suivant. Les [encouragements enregistrés](VOICE-SOURCES.md) attendent toujours une source validée.
+- Chaque étape utilise une courte réponse musicale différente de la guitare, des congas et des claves. Les voix de leçon, le micro et la validation d’un niveau sont prioritaires. Les encouragements attendent la fin du modèle parlé. Passer au tour suivant annule le son en attente.
 - À l’accueil et dans le Sprint, deux phrases de huit mesures alternent. La seconde déplace les accords de guitare et varie les frappes du bongó. Une nouvelle mélodie répond à la première à l’accueil. La clave reste stable. Les modes utilisent les mêmes fichiers locaux.
 
 Vérifier avec `node --test tests/audio.test.mjs tests/rewards.test.mjs`, puis avec Course à pied → À trous. Réussir quinze exercices et continuer après le dixième. Essayer avec puis sans lecture automatique. Vérifier le mixage sur téléphone et au casque.
+
+
+## Récompenses parlées · Palabras
+
+Au premier succès, puis tous les cinq succès dans la même fenêtre et lors de la validation d’un niveau en pratique libre, le jeu fait entendre une voix humaine avec sa traduction. Les quatre [enregistrements de GCompris](VOICE-SOURCES.md) alternent entre *¡Genial!*, *¡Bien!*, *¡Bravo!* et *¡Perfecto!*. Les expressions colombiennes intermédiaires gardent leurs sous-titres et leur accompagnement instrumental. Les enregistrements sont en espagnol, sans provenance régionale établie.
+
+La lecture du modèle passe en premier. La récompense peut attendre jusqu’à six secondes avant de laisser uniquement la bulle si la lecture dure encore. Le bouton de passage rapide après une réponse orale conserve la priorité. Une nouvelle action, une autre fenêtre ou la mise en arrière-plan annule la récompense en attente. Le micro et les effets désactivés coupent le son. Le réglage de musique reste séparé.
+
+Pour vérifier sur téléphone, ouvrir Mémoire, donner une bonne réponse puis attendre la fin de la lecture. Vérifier la correspondance entre la voix et la bulle. Répéter avec les effets coupés, puis avec le micro et le passage rapide. Dans le Sprint, vérifier la reprise du rythme après le modèle parlé.

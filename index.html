@@ -87,8 +87,11 @@
         <span class="memory-copy"><span><b>Mémoire</b><small id="memory-size"></small></span>
           <span id="memory-bar"></span></span>
       </button>
+      <button id="my-words" aria-haspopup="dialog">
+        <svg aria-hidden="true" width="22" height="22"><use href="assets/symbols.svg#book-open"/></svg>Mes mots
+      </button>
       <button id="memory-open" aria-label="Bilan et modes de mémoire" aria-haspopup="dialog">
-        <svg aria-hidden="true" width="26" height="26"><use href="assets/symbols.svg#book-open"/></svg>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 19v-5m7 5V5m7 14V9"/></svg>
       </button>
     </div>
     <div id="free-topics" role="group" aria-label="Pratique libre"></div>
@@ -287,6 +290,7 @@
       <label>Volume musical<select data-k="musicVolume"><option value="25">Doux</option><option value="60">Moyen</option><option value="100">Fort</option></select></label>
       <label>Effets sonores<input type="checkbox" role="switch" data-k="sound"></label>
     </div>
+    <p class="sub"><a href="assets/sounds/cheers/CREDITS.txt" target="_blank" rel="noopener">Crédits des voix</a></p>
     <h3>Sauvegarde</h3>
     <p class="sub">Sauvegarde locale. Exporte avant de changer d’appareil.</p>
     <div class="row">
@@ -295,7 +299,7 @@
       <label class="chip file">Importer<input id="imp" type="file" accept=".json,application/json"></label>
     </div>
     <p id="save-msg" role="status" class="sub"></p>
-    <p class="release">Ruleta · Memoria · 1.25.0</p>
+    <p class="release">Ruleta · Palabras · 1.26.0</p>
   </div>
 </section>
 

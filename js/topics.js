@@ -16,8 +16,8 @@ import { openFree } from './free.js';
 import { openQuiz } from './quiz.js';
 import { openRecall } from './recall.js';
 import { openSprint } from './sprint.js';
-import { sprintPool } from './sprint-plan.js';
-import { sprintReady, practiceWords } from './review.js';
+import { sprintAvailability, sprintMinimum } from './sprint-plan.js';
+import { practiceWords } from './review.js';
 import { today } from './store.js';
 import { starButton } from './stars.js';
 import { verbButton } from './verb-sheet.js';
@@ -213,8 +213,8 @@ export function openTopic(group,st,save) {
     mix.onclick=()=>launch('mix');
     if(!filtered && allows(topic,cards,'talk'))add(actions,'button','Dialogue','topic-talk').onclick=()=>launch('talk');
     if(!filtered && allows(topic,cards,'gap')) add(actions,'button','Phrases','topic-phrases').onclick=()=>launch('gap');
-    const pool=sprintPool(cards);
-    if(pool.length>=4) {
+    const {pool,ready,available,timed}=sprintAvailability(cards,st);
+    if(available) {
       const quiz=add(actions,'button','Quiz','topic-quiz');
       quiz.onclick=()=>openQuiz({title:topic.title,items:pool},st,save,attempt);
     }
@@ -224,14 +224,13 @@ export function openTopic(group,st,save) {
       const queue=practiceWords(st,pending.length ? pending : cards).sort((a,b)=>priority(b)-priority(a));
       openRecall(st,save,queue,false,attempt);
     };
-    if(pool.length>=4) {
-      const ready=sprintPool(cards.filter(c=>sprintReady(st,c)));
+    if(available) {
       const sprint=add(actions,'button','Sprint','topic-sprint');
       sprint.onclick=()=>openSprint({title:topic.title,items:cards},st,save,
         (item,right)=>attempt('sprint',item,right?'right':'miss'),attempt);
-      if(ready.length<4) add(panel,'small','Échauffement Sprint · '+ready.length+' / 4 mots familiers');
+      if(!timed) add(panel,'small','Échauffement Sprint · '+ready.length+' / '+sprintMinimum+' sans aide');
     } else {
-      add(panel,'small','Quiz et Sprint dès 4 mots distincts.'+(filtered?' Élargis les filtres.':level?' Essaie le niveau Libre.':''));
+      add(panel,'small','Quiz et Sprint dès '+sprintMinimum+' mots distincts.'+(filtered?' Élargis les filtres.':level?' Essaie le niveau Libre.':''));
     }
     if(scene && !filtered) {
       const place=places.find(p=>p.slug===scene);

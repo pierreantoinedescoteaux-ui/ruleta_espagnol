@@ -250,3 +250,52 @@ test('a counterproposal changes the recap and memory across every shared role wi
     assert.ok(!play(scene(n,{level:1,sequence:1})).find('Comparer les options'));
   }
 });
+
+test('introductions carry the chosen person and changed meeting through both neighborhood and family practice',async()=>{
+  const {practicePack,relatedLists,allows}=await import('../js/group-practice.js');
+  const neighborhood=topics[28];
+  const family=relatedLists(neighborhood).find(group=>group.title==='Famille et amis');
+  for(const group of [neighborhood,family]){
+    const pack=practicePack(group,group===family?'facet-'+group.id:'theme-28');
+    const {cards}=progression(pack,{}).scope();
+    assert.ok(allows(pack,cards,'talk'));
+    assert.equal(pack.social[0].key,'introductions');
+    const starter=socialExchange(pack.social,{scope:cards,focus:'la hermana',random:calm});
+    assert.ok(starter.turn.options.every(o=>cards.some(c=>c.es===o.word)));
+    const first=starter.turn.options.findIndex(o=>o.word==='la hermana');
+    assert.equal(starter.turn.options[first].es,'Te quiero presentar a mi hermana.');
+    assert.equal(matchIntent(starter.turn,'Quiero presentarte a mi hermana.'),first);
+    assert.deepEqual(starter.choose(first).hits,['la hermana']);
+    assert.match(starter.turn.prompt.es,/conocer a tu hermana/);
+    assert.equal(play(starter).turns.length,2);
+    const memory={};
+    const game=socialExchange(pack.social,{level:3,sequence:2,memory,focus:'la amiga',random:()=>.1});
+    const index=game.turn.options.findIndex(o=>o.word==='la amiga');
+    assert.equal(game.turn.options[index].es,'Le quiero presentar a mi amiga.');
+    assert.match(game.turn.options[index].fr,/mon amie/);
+    const result=play(game,{'Présenter un proche':index,'Inviter des amis':1});
+    assert.ok(result.find('Changer de lieu'));
+    assert.deepEqual(result.find('Corriger un détail').targets,['la amiga']);
+    assert.ok(result.find('Faire une parenthèse').options.every(o=>!o.word));
+    assert.match(result.reply.es,/en la cafetería del barrio.*conocer a su amiga/);
+    assert.match(result.reply.fr,/rencontrer votre amie/);
+    assert.doesNotMatch(result.reply.es,/solo los dos/);
+    game.commit();
+    assert.equal(memory.introductions.es,'la amiga');
+  }
+});
+
+test('new introductions require both partner registers and never grade a neighborhood detour',()=>{
+  const role=roles.introductions;
+  assert.ok(validRole(role));
+  assert.equal(validRole({...role,introduce:{}}),false);
+  for(const [es,fr] of diversions[role.side].choices)
+    assert.ok(uniqueCards.some(c=>c.es===es && c.fr===fr));
+  for(const [es] of role.terms){
+    const game=scene(28,{focus:es,level:3,random:seeded(538)});
+    const i=game.turn.options.findIndex(o=>o.word===es);
+    const {reply}=play(game,{'Présenter un proche':i});
+    assert.ok(reply.es.includes(role.introduce[es][0]));
+    assert.ok(reply.fr.includes(role.introduce[es][1]));
+  }
+});

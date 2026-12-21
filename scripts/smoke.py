@@ -1234,6 +1234,128 @@ def sonidos(page, url):
     assert page.input_value('#global-query')=='prononciation'
 
 
+def shared_talk(page,url):
+    page.goto(url+'#accueil')
+    page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const {observe}=await import('./js/review.js');
+      const {uniqueCards}=await import('./js/catalog.js');
+      const st=load();
+      st.settings.autoMic=false;st.settings.autoplay=false;
+      for(const es of ['la hermana','la madre'])observe(st,uniqueCards.find(c=>c.es===es),'shown');
+      save(st);
+    }""")
+    page.reload()
+    page.click('#memory-open')
+    page.get_by_role('button',name='Dialogue',exact=True).click()
+    page.wait_for_selector('.free-round .exchange-input')
+    assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.memorySequence") == 1
+    page.click('.free-round header [aria-label=Fermer]')
+    page.click('#app-search')
+    for term in ['conversation famille','conversation quartier']:
+        page.fill('#global-query',term)
+        page.locator('.find-result').first.click()
+        page.wait_for_selector('.free-round .exchange-input')
+        assert 'présent' in page.inner_text('.free-round').lower()
+        page.click('.free-round header [aria-label=Fermer]')
+
+
+def venue_forms(page,url):
+    page.goto(url+'#situations/cafe')
+    page.click('[data-mode=phrases]')
+    def current():
+        return page.evaluate("""async()=>{
+          const {phrases}=await import('./js/situations.js');
+          return phrases('cafe','pres').find(r=>r.fr===document.querySelector('.context-fr').textContent);
+        }""")
+    def submit(text):
+        page.fill('#variant',text)
+        page.press('#variant','Enter')
+        page.wait_for_selector('.context-result .ctx-go')
+    def state():
+        return page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+    row=current()
+    page.click('.verb-line .verb-button')
+    page.click('.verb-close')
+    submit(row['form'])
+    assert state()['total']==0
+    page.click('.context-result .ctx-go')
+    row=current()
+    submit(row['form'])
+    assert state()['items']['tomar|pres|'+str(row['person'])]['g']==3
+    page.select_option('.level-pick',label='Phrase')
+    row=current()
+    submit(row['es'].rsplit(' ',1)[0]+' otra.')
+    assert state()['total']==1
+    assert state()['repairs'][0]['target']==row['es'].split()[-1].rstrip('.')
+    page.click('.context-result .ctx-go')
+    row=current()
+    submit(row['es'].replace(row['form'],'tomamos' if row['form']!='tomamos' else 'tomo'))
+    assert state()['items']['tomar|pres|'+str(row['person'])]['g']==0
+    assert state()['total']==2
+
+
+def palabras(page,url):
+    page.goto(url+'#accueil')
+    page.click('#my-words')
+    assert page.inner_text('.words-total strong')=='0 mot'
+    page.get_by_role('button', name='Voir le catalogue').click()
+    assert page.locator('.words-list details').count()==40
+    page.click('.words-more')
+    assert page.locator('.words-list details').count()==80
+    page.fill('.words-tools input','maquina')
+    assert page.locator('.words-list [data-band="4"]').count()>=1
+    page.click('.my-words header [aria-label=Fermer]')
+    assert page.inner_text('#memory-size')=='Premiers mots'
+    page.evaluate("""async()=>{
+        const {load,save}=await import('./js/store.js');
+        const {uniqueCards}=await import('./js/catalog.js');
+        const {keyFor}=await import('./js/stars.js');
+        const {recordWord}=await import('./js/review.js');
+        const {createCard}=await import('./js/notebook.js');
+        const st=load();
+        st.settings.autoMic=false; st.settings.autoplay=false;
+        const card=es=>uniqueCards.find(c=>c.es===es);
+        recordWord(st,card('la máquina'),'miss');
+        for(const es of ['feliz','el agua','el pie','correr'])recordWord(st,card(es),'recalled');
+        st.saved.push(keyFor(card('la casa')));
+        st.notebook.cards.push(createCard({es:'el girasol',fr:'le tournesol',pos:'Nom'},null,[]));
+        save(st);
+    }""")
+    page.reload()
+    page.wait_for_selector('#my-words')
+    assert page.inner_text('#memory-size')=='5 mots'
+    page.click('#my-words')
+    assert page.inner_text('.words-total strong')=='7 mots'
+    assert page.locator('.words-list [data-band="4"]').count()==2
+    assert page.evaluate("document.querySelector('.my-words').scrollWidth<=document.querySelector('.my-words').clientWidth")
+    page.select_option('.words-tools [aria-label=Progression]',value='0')
+    assert 'la máquina' in page.inner_text('.words-list')
+    assert not page.is_visible('.words-sprint')
+    page.click('[aria-label="Pratiquer ces mots"]')
+    assert page.inner_text('.free-round h2')=='la machine'
+    page.click('.free-round header [aria-label=Fermer]')
+    page.click('#my-words')
+    page.select_option('.words-tools [aria-label=Collection]',value='personal')
+    page.click('.words-list summary b')
+    page.wait_for_selector('.words-list [data-band="1"]')
+    page.click('.my-words header [aria-label=Fermer]')
+    page.wait_for_function("document.querySelector('#memory-size').textContent==='6 mots'")
+    page.click('#memory-open')
+    page.locator('.memory-modes button').filter(has_text='Sprint').click()
+    page.wait_for_selector('.sprint-continuous')
+    page.click('.sprint header [aria-label="Fermer le sprint"]')
+    page.click('#app-search')
+    page.fill('#global-query','mes mots')
+    page.locator('.find-result').first.click()
+    page.wait_for_selector('.my-words')
+    page.fill('.words-tools input','tournesol')
+    assert 'el girasol' in page.inner_text('.words-list')
+    page.fill('.words-tools input','')
+    page.click('.words-sprint')
+    page.wait_for_selector('.sprint-continuous')
+
+
 def memoria(page,url):
     page.goto(url+'#accueil')
     page.click('#memory-play')
@@ -1367,7 +1489,7 @@ def main():
     with ThreadingHTTPServer(('127.0.0.1',0), QuietHandler) as server, sync_playwright() as p:
         Thread(target=server.serve_forever, daemon=True).start()
         browser = p.chromium.launch(executable_path=which('chromium'), args=['--enable-unsafe-swiftshader'])
-        for check in [memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
+        for check in [shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall]:
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
             page.set_default_timeout(11000)

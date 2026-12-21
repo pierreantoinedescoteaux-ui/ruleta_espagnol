@@ -1,6 +1,7 @@
 import { needsIntro, sprintReady } from './review.js';
 import { choicePool } from './target-kind.js';
 
+export const sprintMinimum = 4;
 export const players = [
   {name:'Conga', at:5}, {name:'Basse', at:11}, {name:'Maracas', at:18}, {name:'Bongó', at:26},
 ];
@@ -18,6 +19,15 @@ export function sprintPool(items) {
     answers.add(answer);
     return true;
   });
+}
+
+// Every launcher checks the same bilingual scope. Distinct recalled pairs
+// take precedence over overlapping imports when preparing the warm-up.
+// Neither a self-mark nor opening a word puts it in a timed round.
+export function sprintAvailability(items, st) {
+  const ready = st ? sprintPool(items.filter(item => sprintReady(st,item))) : [];
+  const pool = sprintPool([...ready,...items]);
+  return {available:pool.length >= sprintMinimum, timed:ready.length >= sprintMinimum, pool, ready};
 }
 
 function shuffle(cards) {
@@ -42,7 +52,7 @@ export function studyCards(st, items, active, count = 2) {
 // continuous play, regardless of how often the learner extends a round.
 export function makeSprint(items, length = 30) {
   const pool = sprintPool(items);
-  if (pool.length < 4) throw new RangeError('Quatre mots distincts sont nécessaires.');
+  if (pool.length < sprintMinimum) throw new RangeError('Quatre mots distincts sont nécessaires.');
   const batch = length;
   let peers = choicePool(pool);
   const seen = new Set(), missed = new Set();

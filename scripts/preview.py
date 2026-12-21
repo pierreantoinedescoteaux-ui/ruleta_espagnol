@@ -1,6 +1,7 @@
 """Stage a new private preview under an existing local server root without overwriting a build."""
 from argparse import ArgumentParser
 from pathlib import Path
+import json
 import re
 from shutil import copy2, copytree
 from tempfile import TemporaryDirectory
@@ -37,14 +38,14 @@ def main():
         worker = stage / 'sw.js'
         cache = worker.read_text()
         key = "const KEY = 'ruleta.v1';"
-        if text.count(key) != 1 or text.count('localStorage.getItem(KEY)') != 1 or cache.count('ruleta-v') != 2:
+        seeds = 'const PREVIEW_SEEDS = [];'
+        if text.count(key) != 1 or text.count(seeds) != 1 or cache.count('ruleta-v') != 2:
             raise SystemExit('Storage or cache conventions changed. Review preview isolation.')
-        fallback = ['localStorage.getItem(KEY)']
-        if args.seed:
-            fallback.extend(f"localStorage.getItem('{s}.ruleta.v1')" for s in args.seed)
-            fallback.append("localStorage.getItem('ruleta.v1')")
+        fallback = [f'{s}.ruleta.v1' for s in args.seed]
+        if fallback:
+            fallback.append('ruleta.v1')
         text = text.replace(key, f"const KEY = '{args.name}.ruleta.v1';")
-        store.write_text(text.replace('localStorage.getItem(KEY)', ' ?? '.join(fallback)))
+        store.write_text(text.replace(seeds, f'const PREVIEW_SEEDS = {json.dumps(fallback)};'))
         worker.write_text(cache.replace('ruleta-v', args.name + '-ruleta-v'))
         stage.rename(target)
     print(f'Staged {target}')

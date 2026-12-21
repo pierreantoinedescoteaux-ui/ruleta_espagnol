@@ -2,7 +2,36 @@ import { setsRole } from './quantities.js';
 import { timeRole, timeDetour } from './time-data.js';
 // Bilingual content, never branching code. The same roles can serve many
 // subjects. Nouns must fit both infinitives, including articles in both languages.
+// Exact senses plus learner, peer and polite partner perspectives.
+// The French possessive depends on the following sound as well as gender.
+const people = [
+  ['el amigo','l’ami','mi amigo','mon ami','tu amigo','ton ami','su amigo','votre ami'],
+  ['la amiga','l’amie','mi amiga','mon amie','tu amiga','ton amie','su amiga','votre amie'],
+  ['la familia','la famille','mi familia','ma famille','tu familia','ta famille','su familia','votre famille'],
+  ['la madre','la mère','mi madre','ma mère','tu madre','ta mère','su madre','votre mère'],
+  ['el padre','le père','mi padre','mon père','tu padre','ton père','su padre','votre père'],
+  ['la hermana','la sœur','mi hermana','ma sœur','tu hermana','ta sœur','su hermana','votre sœur'],
+  ['el hermano','le frère','mi hermano','mon frère','tu hermano','ton frère','su hermano','votre frère'],
+];
 export const roles = {
+  introductions:{
+    terms:people.map(row=>row.slice(0,2)),
+    surface:Object.fromEntries(people.map(row=>[row[0],row.slice(2,4)])),
+    introduce:Object.fromEntries(people.map(row=>[row[0],row.slice(4)])),
+    actions:[['invitar a','inviter'],['saludar a','saluer']],
+    outing:['tomar un café','prendre un café'],
+    place:['en el parque','au parc'],
+    alternative:['en la cafetería del barrio','au café du quartier'],
+    blocked:['Está lloviendo mucho.','Il pleut beaucoup.'],
+    reason:[
+      ['Nos encanta bailar.','On adore danser.','A mí también, sobre todo la salsa.','Moi aussi, surtout la salsa.'],
+      ['Salimos a correr.','On va courir.','¡Qué bien! Yo también corro.','Super ! Moi aussi, je cours.'],
+      ['Nos gusta pasear.','On aime se promener.','Hay un parque muy bonito cerca.','Il y a un très joli parc tout près.'],
+    ],
+    side:'neighborhood',conflict:['A esa hora suele llover.','Il pleut souvent à cette heure-là.'],
+    formal:['¿Es de aquí?', 'Vous êtes du coin ?'],
+    question:['¿Eres de aquí?', 'Tu es du coin ?', 'Soy de Cali, pero vivo aquí desde hace años.', 'Je viens de Cali, mais j’habite ici depuis des années.'],
+  },
   duration:timeRole,
   sets:setsRole,
   drink:{
@@ -72,6 +101,16 @@ export const roles = {
 
 export const diversions = {
   route:timeDetour,
+  neighborhood:{
+    prompt:['¿Qué quieren conocer por aquí?','Qu’est-ce que vous voulez découvrir par ici ?'],
+    formal:['¿Qué les gustaría conocer por aquí?','Qu’aimeriez-vous découvrir par ici ?'],
+    frame:['Queremos conocer @.','On veut découvrir @.'],
+    choices:[
+      ['el barrio','le quartier','Hay unos murales preciosos.','Il y a de magnifiques fresques.'],
+      ['la ciudad','la ville','El centro histórico vale la pena.','Le centre historique vaut le détour.'],
+      ['el parque','le parc','Hay un sendero junto al río.','Il y a un sentier le long de la rivière.'],
+    ],
+  },
   snack:{
     prompt:['¿Y qué te gustaría comer?','Et tu aimerais manger quoi ?'],
     formal:['¿Y qué le gustaría comer?','Et que voudriez-vous manger ?'],
@@ -119,6 +158,7 @@ export const diversions = {
 // Pin reviewed matches to a sense, so a homonym in another context can't
 // silently change an exercise. Only the listed bindings are live.
 export const bindings = {
+  'theme-28':['introductions'],
   'theme-26':['duration'],
   'theme-27':['sets'],
   'theme-18':['equipment'],

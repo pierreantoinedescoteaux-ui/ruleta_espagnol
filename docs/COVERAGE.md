@@ -9,6 +9,12 @@ node --test tests/coverage.test.mjs
 
 The 170 prompts are an editorial checklist for everyday conversations, commuting, family, food and exercise. The order carries no frequency or CEFR claim. Each check requires a Spanish form and grammatical class. Accent marks are significant. Only nouns have their initial article stripped. A phrase containing *café* does not by itself teach *el café*. A card for *cansada* may cover the concept even when *cansado* is flagged. Treat every gap as a review lead.
 
+## Palabras
+
+The catalog now has 566 senses. Running the same script finds 167 of the 170 requested targets. All 66 nouns, 34 adjectives and 67 of 70 verbs are present. The 67 covered verbs also have a table and participate in open roulette. The missing three are *llamarse*, *levantarse* and *sentarse*. Verify reflexive pronoun placement, stem changes, prompts and scoring before teaching those paradigms. Stripping *se* would change what the learner needs to produce.
+
+[Daily practice](DAILY.md) adds 46 original bilingual entries and 92 translated examples. The checklist determined what to examine. Dictionary spellings were leads only. Reuse the audit after future additions. The optional reading evidence below is still the old snapshot.
+
 ## First pass
 
 Snapshot with 520 catalog senses on the Memoria branch. Rerun for updated figures.
@@ -26,7 +32,7 @@ Snapshot with 520 catalog senses on the Memoria branch. Rerun for updated figure
 3. Check gender and number variants before adding adjective cards. Contrast *bueno* with *buen* in context. Reuse one meaning where agreement changes the form.
 4. Recheck missing dictionary entries by hand. Avoid silently treating a reflexive such as *llamarse* as *llamar*.
 
-## The 49 checks
+## Original 49 gaps
 
 These are missing exact headword and part-of-speech combinations on a selected checklist. Some are already inside expressions, occur in examples, or have a different inflected form. Check the actual meaning before creating a new card.
 

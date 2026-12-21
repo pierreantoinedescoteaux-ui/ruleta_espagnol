@@ -23,3 +23,30 @@
 .memory-sheet.free-book .memory-modes button{background:var(--plum);color:var(--cream);border:none;border-radius:14px;min-height:46px;margin:0;padding:7px;font:900 16px/1.15 Nunito,sans-serif}
 .memory-sheet.free-book .memory-modes button:first-child{background:var(--sun);color:var(--plum)}
 .memory-sheet.free-book .memory-modes .memory-discover{grid-column:1/-1;color:var(--teal);background:#cef1e9}
+#memory #my-words{gap:6px;padding:4px 10px;background:#ffffff15;font:900 15px/1 Nunito,sans-serif}
+@media(max-width:370px){
+  #memory #my-words svg{display:none}
+  #memory #memory-play{gap:6px}
+  #memory .memory-copy>span:first-child{gap:1px}
+}
+[data-band="4"]{--band:#aea3ad}
+.my-words .words-tools{display:grid;gap:8px}
+.words-filters,.words-total{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.words-tools :is(input,select){box-sizing:border-box;min-width:0;width:100%;min-height:44px;border-radius:14px;border:1px solid #dfcbb8;padding:7px 10px;font:800 16px Nunito,sans-serif;color:var(--plum);background:white}
+.words-filters select{flex:1;font-size:14px;padding-inline:6px}
+.words-filters select:last-child{flex:1.16}
+.words-total{min-height:44px;margin-top:8px}
+.words-total strong{font:800 20px/1.2 'Baloo 2',sans-serif}
+.my-words.free-book .words-total button{font-size:16px;color:var(--plum);background:var(--sun);margin:0;border-radius:16px;padding:6px 15px}
+.my-words .words-more{width:100%;margin-top:12px}
+.my-words.free-book button[hidden]{display:none}
+.my-words.free-book summary .word-status{font:800 12px/1.2 Nunito,sans-serif;white-space:nowrap;color:var(--plum)}
+.my-words .word-copy>b{font:800 19px/1.13 'Baloo 2',sans-serif}
+.my-words .word-copy>span{font:700 15px/1.22 Nunito,sans-serif;color:#674d60}
+.my-words .words-list details{padding-inline:0}
+.my-words summary::after{display:none}
+.free-book summary .word-hints{display:inline}
+.free-book summary .word-gender{display:inline-grid}
+.words-actions{display:flex;align-items:center;gap:6px}
+.my-words.free-book .words-actions button{min-width:44px;padding-inline:10px}
+.my-words.free-book .words-actions .words-sprint{background:var(--plum);color:var(--cream)}

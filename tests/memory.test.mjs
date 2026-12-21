@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {load,importData,exportData,makeSession,grade} from '../js/store.js';
+import {load,previewSeed,importData,exportData,makeSession,grade} from '../js/store.js';
 import {keyFor} from '../js/stars.js';
 import {observe,recordWord,memoryBand,reviewPriority,dueWords,sprintReady} from '../js/review.js';
 import {createCard} from '../js/notebook.js';
-import {memorySnapshot,memoryPack} from '../js/memory.js';
+import {memorySnapshot,memoryPack,listWords} from '../js/memory.js';
 import {studyCards} from '../js/study-cards.js';
 import {createFlow} from '../js/flow.js';
 import {uniqueCards} from '../js/catalog.js';
@@ -113,7 +113,7 @@ test('a one-word band keeps the chosen target and still supports choice and reca
 test('all supported standalone verbs reach search, the open roster and memory conjugation',()=>{
   const st=load();
   const supported=uniqueCards.filter(c=>metadata(c).pos==='Verbe' && resolveVerb(c.es,c));
-  assert.equal(supported.length,97);
+  assert.equal(supported.length,103);
   assert.deepEqual(new Set(catalogVerbs.map(v=>v.inf)),new Set(supported.map(c=>c.es)));
   for(const card of supported)assert.ok(suggestions(card.es).some(h=>h.inf===card.es),card.es);
   const imported=createCard({es:'hervir',fr:'bouillir',pos:'Verbe'},null,[]);
@@ -130,4 +130,69 @@ test('all supported standalone verbs reach search, the open roster and memory co
   assert.equal(session.next().key,'hervir|pret|2');
   for(let n=0;n<30;n++)assert.ok(infinitives.includes(session.next().v.inf));
   assert.throws(()=>makeSession(st,{infinitives:[]}),RangeError);
+});
+
+test('Mes mots shows favorites and imports before practice without granting credit',()=>{
+  const st=load();
+  const mine=createCard({es:'el girasol',fr:'le tournesol',pos:'Nom'},null,[]);
+  st.notebook.cards.push(mine);
+  st.saved.push(keyFor(machine));
+  observe(st,water,'known');
+  recordWord(st,foot,'miss',now);
+  const before=JSON.stringify(st);
+  const {inventory,items}=memorySnapshot(st,now);
+  assert.deepEqual(listWords(inventory).map(r=>r.card),[water,mine,machine,foot]);
+  assert.deepEqual(listWords(inventory,'favorite','maquina','4').map(r=>r.card),[machine]);
+  assert.deepEqual(listWords(inventory,'personal','tournesol').map(r=>r.card),[mine]);
+  assert.equal(listWords(inventory,'owned','','0')[0].card,foot);
+  assert.ok(listWords(inventory,'all').length>500);
+  assert.deepEqual(new Set(items),new Set([water,foot]));
+  assert.equal(JSON.stringify(st),before);
+  assert.equal(suggestions('mes mots')[0].kind,'mywords');
+  assert.equal(suggestions('favoris')[0].group,'saved');
+});
+
+test('older topic and flow activity recover exposure only, ignoring enrollment and edited personal IDs',()=>{
+  const st=load();
+  const mine=createCard({es:'el girasol',fr:'le tournesol',pos:'Nom'},null,[]);
+  st.notebook.cards.push(mine);
+  st.topicProgress.gym={records:{[keyFor(machine)]:'active',[keyFor(mine)]:'seen'},tiers:[[keyFor(foot)]]};
+  const counts={right:1,self:0,miss:0,help:0};
+  st.flowSkills['words|'+keyFor(water)]=counts;
+  st.flowSkills['talk|'+keyFor(happy)]=counts;
+  st.flowSkills['recall|'+keyFor(home)]={...counts,right:0};
+  const {items,groups}=memorySnapshot(st);
+  assert.deepEqual(new Set(items),new Set([machine,water]));
+  assert.deepEqual(groups[1].cards,items);
+  assert.ok(items.every(c=>!sprintReady(st,c)));
+});
+
+test('a blank preview cannot mask the first earlier active profile',()=>{
+  const storage=new Map([['broken','{'],['settings','{"settings":{"sound":false}}'],
+    ['first','{"evidence":{"x":{"shown":true}}}'],['older','{"xp":100}']]);
+  const read={getItem:key=>storage.get(key)};
+  assert.equal(previewSeed([...storage.keys()],read),storage.get('first'));
+  assert.equal(previewSeed(['settings'],read),storage.get('settings'));
+  assert.equal(previewSeed([],read),null);
+});
+
+test('cross-topic conversations use approved senses only, with no topic progress or grants',()=>{
+  const st=load();
+  const sister=word('la hermana'), mother=word('la madre');
+  for(const item of [sister,mother,home])observe(st,item,'shown');
+  const {items}=memorySnapshot(st);
+  const pack=memoryPack(st,items);
+  assert.equal(pack.social.length,1);
+  assert.deepEqual(new Set(pack.social[0].pool),new Set([sister,mother]));
+  const flow=createFlow(pack.id,st,{},pack);
+  assert.equal(flow.next('talk').type,'talk');
+  assert.equal(progression(pack,st).startConversation(),0);
+  assert.equal(progression(pack,st).startConversation(),1);
+  assert.deepEqual(st.topicProgress,{});
+  assert.equal(memoryPack(st,[sister,home]).social.length,0);
+  const other=createCard({es:'la madre',fr:'la mère supérieure',pos:'Nom'},null,[]);
+  assert.equal(memoryPack(st,[sister,mother,other]).social.length,0);
+  for(const term of ['conversation famille','conversation quartier']){
+    assert.equal(suggestions(term)[0].mode,'talk');
+  }
 });

@@ -1,7 +1,7 @@
 import { memoryGroups } from './memory.js';
 import { withLibrary } from './library.js';
 import { topics as catalogTopics } from './catalog.js';
-import { allows } from './group-practice.js';
+import { allows, flowModes } from './group-practice.js';
 import { wordHints } from './word-hints.js';
 import { socialExchange, socialRoles } from './social.js';
 import { wordGroups } from './word-building.js';
@@ -45,7 +45,7 @@ function button(parent,text,fn,cls='') {
   b.onclick=fn;
   return b;
 }
-function shell(title,cls) {
+export function shell(title,cls) {
   pauseVoice();
   window.speechSynthesis?.cancel();
   const dialog=add(document.body,'dialog','','lex-quiz '+cls);
@@ -159,34 +159,37 @@ export function book(pack,st,save,progress,practice,tools){
       openRecall(st,save,cards);
     },'book-extra');
     for(const item of cards){
-      const entry=add(body,'details','');
-      const summary=add(entry,'summary','');
-      const copy=add(summary,'span','','word-copy');
-      summary.append(eyeButton(st,save,item,wordGroups.some(group=>group.items.includes(item))));
-      const label=add(copy,'b',item.es);
-      label.lang='es';
-      const gender=wordHints(item,{compact:true});
-      if(gender)label.append(gender);
-      if(!pack.reviewOnly && progress.weak(item)){
-        entry.dataset.weak='';
-        add(copy,'small','À revoir','book-weak');
-      }
-      add(copy,'span',item.fr);
-      add(entry,'small',targetLabel(item)+' · '+((Array.isArray(item.tags) ? item.tags.slice(1).join(' · ') : item.tags) || title));
-      add(entry,'strong',item.example).lang='es';
-      add(entry,'p',item.translation);
-      entry.append(starButton(item));
-      const table=verbButton(item.es,{card:item,tense:pack.tableTense || 'pres'});
-      if(!table.disabled) entry.append(table);
-      if(hasVoice()) button(entry,'Écouter',()=>speak(item.example || item.es,st.settings.rate));
-      studyEntry(entry,st,save,item);
+      bookEntry(body,item,st,save,{title,tense:pack.tableTense,weak:!pack.reviewOnly && progress.weak(item)});
     }
   }
   dialog.showModal();
 }
 
-const intervals={mix:10,words:10,recall:10,gap:10,full:10,talk:3};
-const labelsByMode={words:'Mots',recall:'De mémoire',gap:'À trous',full:'Phrase entière'};
+export function bookEntry(body,item,st,save,{title,tense='pres',weak=false,draw}){
+  const entry=add(body,'details','');
+  const summary=add(entry,'summary','');
+  const copy=add(summary,'span','','word-copy');
+  summary.append(eyeButton(st,save,item,wordGroups.some(group=>group.items.includes(item))));
+  const label=add(copy,'b',item.es);
+  label.lang='es';
+  const gender=wordHints(item,{compact:true});
+  if(gender)label.append(gender);
+  if(weak){
+    entry.dataset.weak='';
+    add(copy,'small','À revoir','book-weak');
+  }
+  add(copy,'span',item.fr);
+  add(entry,'small',targetLabel(item)+' · '+((Array.isArray(item.tags) ? item.tags.slice(1).join(' · ') : item.tags) || title));
+  add(entry,'strong',item.example).lang='es';
+  add(entry,'p',item.translation);
+  entry.append(starButton(item));
+  const table=verbButton(item.es,{card:item,tense});
+  if(!table.disabled) entry.append(table);
+  if(hasVoice()) button(entry,'Écouter',()=>speak(item.example || item.es,st.settings.rate));
+  studyEntry(entry,st,save,item,draw);
+  return {entry,summary,copy};
+}
+
 const profileText=value=>typeof value==='string'?value.trim().slice(0,36):'';
 
 export function openFree(id,st,save,initial='mix',customPack=null) {
@@ -218,7 +221,7 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
   const memory=Object.create(null);
   const recentWords=[];
   const counts=new Map();
-  let mode=Object.hasOwn(intervals,initial)?initial:'mix';
+  let mode=Object.hasOwn(flowModes,initial)?initial:'mix';
   let task,dispose,bind,marked=false,assisted=false,queue=[];
   dialog.addEventListener('studyhelp',()=>{if(!marked)assisted=true});
   const controls=flowControls({dialog,body,pack,st,save,topic:progress,vocabularyOnly:!!customPack,
@@ -274,7 +277,7 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
   }
   function showProgress(){
     const {n,right}=counter();
-    controls.progress(n,intervals[mode],right);
+    controls.progress(n,flowModes[mode].every,right);
   }
   function record(outcome,solved=outcome==='right'){
     if(marked)return false;
@@ -296,9 +299,9 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
       st.xp+=gain;
     }
     save();
-    controls.progress(count.n,intervals[mode],count.right);
+    controls.progress(count.n,flowModes[mode].every,count.right);
     // Switching modes while reading feedback starts a fresh series next time.
-    if(count.n!==intervals[mode])return null;
+    if(count.n!==flowModes[mode].every)return null;
     counts.delete(mode);
     return count;
   }
@@ -346,7 +349,7 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
     window.speechSynthesis?.cancel();
     panel.replaceChildren();
     dialog.scrollTop=0;
-    if(customPack && !allows(pack,progress.scope().cards,mode)){
+    if(customPack && !allows(pack,pack.practiceItems || progress.scope().cards,mode)){
       mode='mix';
       controls.setMode(mode);
       keep=false;
@@ -391,7 +394,7 @@ export function openFree(id,st,save,initial='mix',customPack=null) {
     const {type,card,row}=task;
     const whole=type==='full',production=whole || type==='recall' || (type==='gap' && row.options.length===1);
     const context=row?.aim || targetLabel(card);
-    const eyebrow=mode==='mix'?labelsByMode[type]+' · '+context:context;
+    const eyebrow=mode==='mix'?flowModes[type].label+' · '+context:context;
     const title=add(panel,'div',eyebrow,'quiz-label');
     title.tabIndex=-1;
     title.focus({preventScroll:true});

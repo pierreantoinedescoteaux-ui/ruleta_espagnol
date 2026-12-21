@@ -40,3 +40,37 @@ const worker = readFileSync(new URL('../sw.js',import.meta.url),'utf8');
 for(const [,path] of worker.matchAll(/'((?:js|css|vendor|assets)\/[^']+)'/g)){
   assert.ok(readFileSync(new URL('../'+path,import.meta.url)).length,path);
 }
+
+// One form ledger for both the typed verb and the sentence. A skipped
+// answer, an unrelated missing noun and an assisted success differ.
+import { assessPhrase } from '../js/situations.js';
+import { applyTurn } from '../js/flow-feedback.js';
+import { load, itemKey } from '../js/store.js';
+import { mistakes } from '../js/mistakes.js';
+function attempt(text,full,assisted=false,row=phrases('cafe','pres')[0]){
+  const st=load();
+  const {task,result}=assessPhrase(text,row,full);
+  applyTurn(st,task,result,{assisted});
+  return st;
+}
+for(const {slug} of places){
+  for(const tense of ['pres','pret','irA','fut','cond']){
+    for(const row of phrases(slug,tense)){
+      for(const [text,full] of [[row.form,false],[row.es,false],[row.es,true],[row.es.slice(row.es.indexOf(' ')+1),true]]){
+        const st=attempt(text,full,false,row);
+        assert.equal(st.total,1);
+        assert.equal(st.items[itemKey(row.inf,tense,row.person)].g,3);
+      }
+    }
+  }
+}
+assert.equal(attempt('tomo',false,true).total,0);
+assert.equal(attempt('tomo un tinto',true,true).total,0);
+assert.equal(attempt('tomo un café',true).total,0);
+assert.equal(attempt('tomo un café',false).total,0);
+assert.equal(attempt('tomo un café',true).repairs[0].target,'tinto');
+assert.equal(attempt('tomé un tinto',true).items['tomar|pres|0'].g,0);
+assert.equal(mistakes(attempt('tomas un tinto',true)).total,1);
+assert.equal(mistakes(attempt('tomas',false)).forms.length,1);
+assert.equal(mistakes(attempt('',false)).forms.length,1);
+assert.equal(attempt('tome un tinto',true,false,phrases('cafe','pret')[0]).total,0);

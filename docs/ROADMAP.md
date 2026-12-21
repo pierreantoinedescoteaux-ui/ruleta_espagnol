@@ -1,17 +1,17 @@
 # Ruleta roadmap
 
-**Current test build • Memoria 1.25.0 • `feature/memoria`**
+**Current test build • Palabras 1.26.0 • `feature/palabras`**
 [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
-| Ready to test | [Mémoire](MEMORY.md) · all seen words and short expressions. Play starts Mots. The book groups words by recall and opens Phrases or Conjuguer. | Try a gym word the next day. A correct choice alone cannot turn it green. |
+| Ready to test | [Mémoire and Mes mots](MEMORY.md) · one-tap mixed review and personal inventory with progress colors. | Filter by state, practice a selection or launch musical Sprint. Grey imports need exposure. Only unaided recall unlocks timed play. |
 | Ready to test | **Personal words** enter Libre Mix, Mots and De mémoire. Add a matching example pair for sentence practice. | Save an expression and search *expressions*. Confirm the new entry leaves graded levels intact. |
-| Ready to test | **Verbs** · 98 A–Z entries, 97 supported in open practice including 88 with authored examples, [offline conjugations](VERB-DATA.md) for eligible imports. | Import *hervir*, inspect *hiervo*, then choose Mon carnet in settings. |
+| Ready to test | **Verbs** · 104 A–Z entries, 103 supported in open practice including 88 with authored examples, [offline conjugations](VERB-DATA.md) for eligible imports. | Import *hervir*, inspect *hiervo*, then choose Mon carnet in settings. |
 | Ready to test | [Nombres et quantités](QUANTITIES.md) and [Mon quartier et mes proches](DAILY.md) add 82 words. | Try *conversation nombres* in Libre. Keep or change the number of sets and verify the agreement in the recap. |
-| Ready to test | **Reward milestones** · solo, duet and turn with musical replies at 5, 10 and 15 successes in a free practice session. | Try mute and reduced motion. Spoken Colombian cheers still need cleared recordings. |
+| Ready to test | **Reward milestones** · solo, duet and turn with musical replies at 5, 10 and 15 successes in a free practice session. | Try mute and reduced motion. Four [human Spanish cheers](VOICE-SOURCES.md) now play at milestones. Region unconfirmed. |
 | Ready to test | **Lexique → Prononciation** · [R and RR](PHONETICS.md). Drag or pause the slow diagram. Compare tongue placement, airflow and brief or repeated contact. Record and listen back privately. | Try *pero / perro* and *caro / carro*. Compare the six recorded models with a local take. Défi measures listening only. |
 | Ready to test | **À trous and Phrase entière** · [Matices](GENERATOR-AUDIT.md) gives all 35 verb and tense filters at least two patterns in Course à pied, Émotions and Café entre amis. | Try *preferir* in the café. After a success switch from coffee tastes to choosing where to eat. Easier patterns stay available after a miss. |
 | Ready to test | **Micro** skips the extra wait for complete, correct short vocabulary answers. Automatic playback finishes first. | Try *la máquina* in the gym. Verify the article alone keeps listening, then compare a wrong answer and Manuelle. |
@@ -40,11 +40,11 @@
 | Ready to test | [Three levels and Libre](TOPIC-PRACTICE.md#progressive-practice-and-local-spanish). Open Progrès across 29 topics and four collections. Only reviewed dialogue packs offer the four-mode shortcut. | Check saved rings, the four-mode shortcut, natural alternate answers and the À revoir filter. Verify that a color error leaves the shoe target intact. |
 | Ready to test | Three original conversation stories per pack in Course, Émotions and Café entre amis. Reopening an unfinished conversation advances the scene order. Local expressions appear with register and neutral alternatives. | Try rescheduling, shortening a run after knee pain, comparing results and exchanging contact details. |
 | Ready for editors | [Topic workflow](TOPIC-WORKFLOW.md) reports practice coverage, missing tables, dialogue roles and offline art, then tracks production through release. | Gym, Café, running and quantities tried. All three existing character sheets rebuild identically. |
-| Next • consistency | Align venue phrase feedback with form practice. | Test a correct unaided answer, a wrong inflection and an unrelated noun error before merging grades. |
-| Next • coverage | [49 gaps](COVERAGE.md) on the everyday checklist, 45 with dictionary leads. | Start with *gustar* and *quedar* in preferences and plans. Verify reflexive forms separately. |
-| Next • depth | Build an introductions role using the new neighborhood cards and reuse it in another collection. | Check different speakers, a changed meeting plan and a natural exit. |
+| Ready to test | Lieux → Phrases and free practice share verb scoring. | Try *tomo un tinto* with and without looking at the table. Missing *tinto* leaves the verb score alone. |
+| Ready to test | [167 of 170](COVERAGE.md) everyday targets. The three remaining verbs need reflexive support. | Search *préférences*, *repas* or *routine*. Next verify *llamarse*, *levantarse* and *sentarse* across tenses before expanding the roster. |
+| Ready to test | One [introductions role](GENERATOR-AUDIT.md) for neighborhood, family and compatible memory sets. | Search *conversation famille* or *conversation quartier*. Try a relative, follow the changed plan and exit early. |
 | Following • coverage | Test the next approved [queue IDs](CONTENT-QUEUE.md). C02 has a time pilot. C01 has a quantities pilot. X03 would add introductions. | Review French, register, CEFR evidence and attribution. Reuse sense keys. Add new practice through data. |
-| Then | Broaden topic and venue free play, plus a small picture pilot. | 42 of 151 search lists offer one example per word. Use the coverage report to prioritize new patterns, starting with Transports and Au restaurant. Expand reviewed coverage before adding more venues. Check meaning, offline size and licensing. |
+| Then | Broaden topic and venue free play, plus a small picture pilot. | 42 of 154 search lists offer one example per word. Use the coverage report to prioritize new patterns, starting with Transports and Au restaurant. Expand reviewed coverage before adding more venues. Check meaning, offline size and licensing. |
 | Later • exploration | [Question order and Spanish sounds](BACKLOG.md#questions-and-pronunciation) | Try arranging or speaking a question with several valid answers. Review the R pilot before expanding to LL/Y or J/X. Validate any future scoring against human judgments. |
 | Later • city pilot | [One city with several locations](BACKLOG.md#1-inland-city-prototype). Connect existing practice to sections of longer units. | First check whether a compatible course can be adapted or scripts can sequence reviewed activities. Test a single neighbourhood on mobile before expanding. |
 | Parallel • rewards | Try the Gym performer approach at the café with a short serving gesture after five successes. Use the [voice source audit](VOICE-SOURCES.md) to pair translated pop-ups with expressive Colombian voice clips in the shared reward system. | Verify solo and group cheers, muted play and clean handoff between answer audio, cheers and the mic. |

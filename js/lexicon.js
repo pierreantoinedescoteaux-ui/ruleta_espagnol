@@ -14,6 +14,7 @@ import { names, directions, translateQuiz } from './directions.js';
 import { wordGroups } from './word-building.js';
 import { topics, uniqueCards } from './catalog.js';
 import { mountTopics, openTopic, hasTopic, mountRelated } from './topics.js';
+import { sprintAvailability } from './sprint-plan.js';
 import { openSprint } from './sprint.js';
 import { evidenceFor, memoryBand, sprintReady, practiceWords } from './review.js';
 import { openRecall } from './recall.js';
@@ -384,7 +385,7 @@ export function renderLexicon(st, persist) {
       launch.after(phrases);
     }
     const choices = directions(group.items);
-    if (group.items.length >= 4 && choices.length) {
+    if (sprintAvailability(group.items,progress).available) {
       const sprint=el('button','Sprint','recall-launch');
       sprint.onclick=()=>openSprint(group,progress,saveProgress);
       controls.append(sprint);

@@ -16,7 +16,7 @@ function attribution(row,text,expected,comparison) {
   const start=expected.length-tail.length, end=start+row.answer.length;
   const knownChoice=row.options?.some(option=>option!==row.answer &&
     checkWord(text,{es:expected.slice(0,start)+option+row.after})==='exact');
-  if (knownChoice) return {scope:'primary'};
+  if (knownChoice) return {scope:'primary',formContrast:true};
 
   // Require a whole reviewed substitution in context. A body-part contrast
   // can change both article and noun, e.g. « la rodilla » to « el pie ».
@@ -78,22 +78,27 @@ export function applyTurn(st,task,result,{assisted=false,self=false}={}) {
   } else if(type==='words' || (type==='gap' && !row.inf)){
     recordWord(st,card,right?(assisted?'guided':'seen'):'miss');
   }
-  if(!right && text && (type==='full' || type==='recall')) queueRepair(st,expected,comparison);
-  // A wrong inflection enters conjugation review. Keep spelling slips in
-  // the isolated repair queue, and never blame the verb for unrelated words.
-  if(row?.inf && !right && (type==='gap' || !text || (scope==='primary' && comparison.status!=='close'))){
-    rollDay(st);
-    grade(st,itemKey(row.inf,row.tense,row.person),0);
+  let wrongForm=false;
+  // Only a produced form advances the verb schedule. Correct choices and
+  // lookups do not. A miss elsewhere in a sentence cannot penalize the verb.
+  if(row?.inf){
+    const produced=type==='full' || task.produced || row.options?.length===1;
+    const contrast=result.formContrast || (type==='gap' && row.options?.some(option=>
+      option!==row.answer && checkWord(text,{es:option})==='exact'));
+    wrongForm=!right && (!text || contrast ||
+      ((type==='gap' || scope==='primary') && comparison.status!=='close'));
+    if((produced && outcome==='right') || wrongForm){
+      rollDay(st);
+      grade(st,itemKey(row.inf,row.tense,row.person),right?3:0);
+    }
   }
+  if(!right && !wrongForm && text && (type==='full' || type==='recall')) queueRepair(st,expected,comparison);
   if(type==='full'){
     task.targetOutcome=scope==='other' ? success : scope==='unknown' ? 'self' : outcome;
     if (supportError) recordWord(st,support.card,supportError==='agreement'?'seen':'miss');
     if (!row.inf) {
       if (task.targetOutcome!=='self') recordWord(st,card,
         task.targetOutcome==='miss'?'miss':assisted?'guided':'recalled');
-    } else if(outcome==='right'){
-      rollDay(st);
-      grade(st,itemKey(row.inf,row.tense,row.person),3);
     } else if(!right) {
       task.skipForm=scope!=='primary';
     }
