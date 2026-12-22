@@ -26,6 +26,11 @@ Each row counts dictionary entries whose Spanish noun has at least one sense in 
 
 **Use case is separate.** Deciding which body parts help in a running dialogue needs a reviewed link between the activity, action and meaning. A noun hierarchy alone cannot infer a gym conversation, grammatical compatibility, regional register or difficulty. Keep mastery attached to the reviewed meaning when including it in several collections.
 
+### Where the 101 proposals came from
+
+The 6,844 classified meanings are an independent inventory across all word classes. The WordNet experiment started over with **all 17,868 nouns**, including unclassified entries. Of the 374 matches in the six branches, 230 already had a path, 6 were already active, 5 conflicted, 21 shared their spelling with another noun meaning, and 11 lacked a usable gender. This leaves 101 editorial leads. Counts here apply only to the 374. The raw queue log groups active cards before checking match status and therefore shows a different all-noun active count. A reviewer can recover useful ambiguous senses by selecting the complete bilingual entry, as in [the wrist example](FOUNDATION-PILOT.md).
+
+
 ## Reproduce outside the repository
 
 Use Python 3.11+, curl and tar. From the repository root run

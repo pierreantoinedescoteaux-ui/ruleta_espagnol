@@ -1,5 +1,9 @@
 # Learner decisions
 
+- For any grammatical label, include the French name and a natural French rendering of the Spanish example. Explain the use first. A Spanish term on its own such as *gerundio* is insufficient. Show how *estudiando* changes meaning with *estar* or *llevar*.
+- Aim for at least 20 concepts in useful vocabulary categories. Prefer existing bilingual sources. Plan broad units toward genuine intermediate Spanish and distinguish lexical coverage, CEFR evidence, language production and local medals. See [the proposed scope and trade-offs](INTERMEDIATE.md).
+
+
 Plan complex software projects and other substantial computer work by default, then execute and verify when authorized. Keep simple tasks lightweight. Keep [requirements and test history](TESTING.md) in sync.
 
 These are current instructions from the learner. A newer explicit correction wins. Keep unresolved ideas and tester impressions separate. Update the relevant line when a preference changes and retain the reason when it affects implementation. Use [early interviews](CONTEXT.md) for background.

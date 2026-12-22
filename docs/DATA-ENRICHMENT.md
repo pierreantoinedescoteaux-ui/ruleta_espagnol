@@ -2,6 +2,29 @@
 
 **Décision proposée.** Pour un nouveau sujet, commencer par les intentions et les mots du catalogue. Utiliser ELELex pour repérer les mots déjà fréquents dans les lectures de débutants et Apera pour suggérer des correspondances anglaises. Relire chaque sens en contexte colombien. Garder ces rapports de travail hors du jeu. La conjugaison, les objectifs de conversation et les résultats personnels du joueur restent indépendants des fréquences de lecture.
 
+## Nouvel essai · 1.48.0 · 22 décembre 2026
+
+[Plan de progression](INTERMEDIATE.md) · [24 fiches proposées](FOUNDATION-PILOT.md). Le test porte sur les mots présents dans des textes de lecture. Un indice est retenu si la forme et la classe concordent et si au moins trois documents du même niveau contiennent le mot. Ce seuil interne sert à filtrer des pistes. Il ne correspond à aucune norme du CECRL.
+
+| Entrées | Même forme et classe compatible | Seuil de trois documents atteint |
+|---|---:|---:|
+| 639 fiches actives | 352 | 315 |
+| 29 887 sens du dictionnaire | 11 022 | 5 382 |
+
+Les 5 382 sens correspondent à 3 841 libellés normalisés. Parmi ces sens, 2 870 partagent un libellé avec au moins un autre sens et 862 possèdent aussi un classement thématique. Ces groupes se chevauchent. Un texte sur une mangue peut faire remonter le mot *mango* sans donner d’indice fiable sur le sens « manche d’un outil ». Conserver un identifiant distinct par sens et vérifier l’emploi avant tout classement. Un mot absent conserve un niveau inconnu.
+
+Reproduire les comptages avec le [TSV officiel](https://cental.uclouvain.be/cefrlex/static/resources/es/ELELex.tsv) hors dépôt. Empreinte SHA-256 du fichier de cet essai — `87a28dc6d3c5c2344883698f7bc77e259bd42212446ac2b52761a3fc8f5f26cf`.
+
+```sh
+python3 -B scripts/enrich.py --elelex ../ELELex.tsv
+python3 -B scripts/enrich.py --elelex ../ELELex.tsv --dictionary
+node scripts/curriculum-audit.mjs
+node --test tests/curriculum-audit.test.mjs
+```
+
+ELELex est réservé ici à l’analyse locale selon la licence de CENTAL. Aucun score externe n’entre dans l’application. [MasterDeck](https://github.com/LearnMaster5/MasterDeck) propose des paires français–espagnol et une échelle multilingue indicative. [Wordhoard](https://github.com/natema/wordhoard) s’appuie sur la fréquence. Les deux demandent une vérification de l’usage colombien avant toute adoption. Le contrôle actuel préserve les liens du dictionnaire français déjà utilisé et des fiches de phrases existantes.
+
+
 ## Couverture mesurée
 
 Le [script](../scripts/enrich.py) analyse les cartes fournies avec le jeu, sans lire de sauvegarde. La première ligne correspond au catalogue de `9eddd9a`. Les lignes suivantes concernent le prototype de pratique libre, fichier `js/free-data.js` d’empreinte SHA-256 `d2409469881414a53ec30ed2fdfbe19360788502b24acd850ed2938a4b36f74d`. Les ensembles peuvent se chevaucher.

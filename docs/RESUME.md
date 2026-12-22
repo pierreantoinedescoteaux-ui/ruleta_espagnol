@@ -4,6 +4,9 @@
 
 **Verification.** Check [dated results](TEST-STATUS.md) and [the testing guide](TESTING.md) first. Plan substantial work by default. Use `python3 scripts/acceptance.py run` for a full pass and log.
 
+**Planning update · 22 December.** [Intermediate Spanish plan](INTERMEDIATE.md) and [24 staged cards](FOUNDATION-PILOT.md) for C03 and C08. The [audit](test-runs/2026-12-22T222911Z-audit.md) passed 9 checks. R102–110 separate the tested tools from planned work. Prioritize French explanations, imperfect versus completed events and the ongoing construction. Keep 1.48.0 unchanged. Wait for direction on the plan before integrating the drafts or revising the medals. Keep production on hold.
+
+
 **Current work · feature/atlas-carnet.** The [1.48.0 content trial](EXPANSION.md) adds reviewed fruit and juice terms, Au marché, an original seller and six ordering scenarios. See R98–101 and the [test log](TEST-STATUS.md). The [28 passing reruns](test-runs/2026-12-22T204603Z-audit.md) cover the two earlier failures. No open automated failures. Keep public deployment on hold. The five phone checks for 1.45.0 are independent of drafting. Next, prioritize everyday meanings in small batches and verify reuse outside ordering before scaling. Keep the 1.47.0 music trial and the installed app separate. Never commit personal review files.
 
 **Previous trial.** [Atlas and personal words](ATLAS.md) on `feature/atlas-carnet` uses 1.47.0 with [three Camino arrangements](REVIEW.md#camino-de-montaña--1470-under-review) for the map, plaza and optional Sprint guitar. [The decision list](OLDER-FEATURES.md) describes the installed 1.45.0 app. Log phone results on the matching version. Keep the feedback files private.

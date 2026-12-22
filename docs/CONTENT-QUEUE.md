@@ -4,6 +4,9 @@
 
 **Review by voice or text.** “Approve C01, C02 and X03. Move hiking up. Defer S08. Add a situation for joining a group run.” You can also approve just one idea in a row. IDs stay fixed as priorities change.
 
+**[Next draft](FOUNDATION-PILOT.md)** C03 and C08 each have 12 proposed dictionary additions. See the [category inventory](INTERMEDIATE.md#category-inventory) for reference lists and remaining gaps. No changes to practice yet.
+
+
 **[Expansion trial · 1.48.0](EXPANSION.md)** C06, X07 and X11 have a small trial covering fruits, juices, changing an order and payment. Buying by weight, negotiating prices and splitting the restaurant bill remain open.
 
 **Current trials.** C01 counts sets, C02 covers time, and C04 has a first set of people and neighborhood words. S02 and X03 now have [playable trials](TRIALS.md) with X08 inside X03. Keep the remaining proposals open for the learner.

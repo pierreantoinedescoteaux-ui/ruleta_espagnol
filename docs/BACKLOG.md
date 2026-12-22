@@ -4,6 +4,9 @@
 
 ## Current priorities
 
+- [ ] R102–110. Follow the [intermediate plan](INTERMEDIATE.md). Check context-specific French translations and definite articles before activating C03 and C08. Protect old sense keys and earned progress. Test the new topic roles separately from the vocabulary. Benchmark lazy loading with offline search before changing storage.
+
+
 - [ ] R98–101. After the [expansion trial](EXPANSION.md), try 20–30 useful additions across existing units. Test a different intent before reusing the pattern broadly. Measure mobile startup, offline size and scrolling before a large import. Consider a short list of new terms for learners who finished all tiers. Preserve medals. Reserve unique 3D characters for distinctive contexts, reuse art for categories and defer individual buildings.
 
 - [ ] R78–82. On a real phone try **? → 👎** during practice and at the bottom of settings use **Mes retours → Télécharger**. Review shared feedback using the [content checks](CONTENT-CHECKS.md). Web Share file support varies by browser.

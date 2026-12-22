@@ -8,7 +8,7 @@ A pass applies only to the linked checks. **Retest** marks older evidence after 
 
 **[Last full run · 2026-12-22](test-runs/2026-12-22T204332Z-full.md)** · 184 suites and browser flows · 182 passed · 2 failed · 0 incomplete
 
-[Latest audit run · 2026-12-22](test-runs/2026-12-22T204603Z-audit.md) · 28 suites and browser flows · 28 passed · 0 failed · 0 incomplete
+[Latest audit run · 2026-12-22](test-runs/2026-12-22T222911Z-audit.md) · 9 suites and browser flows · 9 passed · 0 failed · 0 incomplete
 
 ## À tester sur le téléphone
 
@@ -38,11 +38,9 @@ Aucun résultat confirmé pour cette version.
 
 **Review needed** · [R102](REVIEW.md?plain=1#L184), [R84](REVIEW.md?plain=1#L151), [R85](REVIEW.md?plain=1#L152), [R86](REVIEW.md?plain=1#L153), [R87](REVIEW.md?plain=1#L154), [R88](REVIEW.md?plain=1#L155), [R89](REVIEW.md?plain=1#L156), [R90](REVIEW.md?plain=1#L157)
 
-**Needs attention** · R103, R104
-
 | Area | Tracked | Automated passes | Device or review pending | Future |
 |---|---:|---:|---:|---:|
-| Phone requests | 103 | 86 | 6 | 13 |
+| Phone requests | 103 | 88 | 6 | 13 |
 | Core app journeys | 24 | 24 | 0 | 0 |
 | Practice and dialogue · answers 4–8 | 16 | 16 | 0 | 0 |
 | Data and generation | 5 | 5 | 0 | 0 |
@@ -68,8 +66,8 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R100](REVIEW.md?plain=1#L179) · Conversation templates | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204603Z-audit.md#R100) | — |
 | [R101](REVIEW.md?plain=1#L180) · Visual workflow | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R101) | — |
 | [R102](REVIEW.md?plain=1#L184) · Intermediate curriculum | Documented | — | Review needed |
-| [R103](REVIEW.md?plain=1#L185) · Category foundations | Partial | Not tested | — |
-| [R104](REVIEW.md?plain=1#L186) · Word difficulty evidence | Preview | Not tested | — |
+| [R103](REVIEW.md?plain=1#L185) · Category foundations | Partial | [2026-12-22 · Examples passed](test-runs/2026-12-22T222911Z-audit.md#R103) | — |
+| [R104](REVIEW.md?plain=1#L186) · Word difficulty evidence | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T222911Z-audit.md#R104) | — |
 | [R105](REVIEW.md?plain=1#L187) · Stable meaning IDs | Requested | — | — |
 | [R106](REVIEW.md?plain=1#L188) · Growing foundations | Requested | — | — |
 | [R107](REVIEW.md?plain=1#L189) · Load on demand | Requested | — | — |
@@ -149,7 +147,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R81](REVIEW.md?plain=1#L142) · Installed app | Live | — | Device needed |
 | [R82](REVIEW.md?plain=1#L143) · Searchable references | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R82) | — |
 | [R83](REVIEW.md?plain=1#L147) · Audio-only dialogue | Requested | — | — |
-| [R91](REVIEW.md?plain=1#L161) · Unit map | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204603Z-audit.md#R91) | — |
+| [R91](REVIEW.md?plain=1#L161) · Unit map | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T222911Z-audit.md#R91) | — |
 | [R92](REVIEW.md?plain=1#L162) · Personal sheets | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R92) | — |
 | [R93](REVIEW.md?plain=1#L163) · Practise my words | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R93) | — |
 | [R94](REVIEW.md?plain=1#L164) · Complete missing fields | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R94) | — |
@@ -157,7 +155,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R96](REVIEW.md?plain=1#L172) · Guitar theme | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R96) | — |
 | [R97](REVIEW.md?plain=1#L173) · Sprint guitar | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R97) | — |
 | [R98](REVIEW.md?plain=1#L177) · Import safeguards | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204603Z-audit.md#R98) | — |
-| [R99](REVIEW.md?plain=1#L178) · Units and map | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204603Z-audit.md#R99) | — |
+| [R99](REVIEW.md?plain=1#L178) · Units and map | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T222911Z-audit.md#R99) | — |
 
 ## Core app journeys
 
