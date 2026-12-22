@@ -195,3 +195,11 @@ Update the [test mapping](../data/acceptance.txt) and the affected tests togethe
 [Batch audit and decision](EXPANSION.md) · [R98–101](REVIEW.md#content-expansion--1480-local-trial)
 
 A suggestion becomes a practice card only after review of the exact bilingual meaning, independent usage, example and permitted role. Importing the same batch twice produces identical data. Adding a stop preserves IDs, earlier medals and private learning records. A generated conversation opens from its own unit offline, follows the chosen product and alternatives, and can resume after a branch. The market seller appears at five successes with a static option for reduced motion.
+
+## Path to independent Spanish
+
+[Plan and open decisions](INTERMEDIATE.md) · [Preparation and remaining work](REVIEW.md#toward-intermediate-spanish--preparation-only)
+
+Count a meaning once per learning category. A reusable ingredient may serve several contexts without earning several independent scores. A reading-frequency observation can suggest a lesson placement. A prompted choice or a matching spelling cannot grant recall. Keep unassessed items usable in appropriate exercises. Require verified bilingual examples, compatible roles and testing before activating dialogue.
+
+In a learner-facing explanation show the Spanish name, a plain French label and a natural French translation. Contrast *estoy estudiando* with *llevo dos horas estudiando*. Check independent performance with a changed situation and delayed recall. Track CEFR goals separately from local medals. This is a proposal, with two editorial tools under test. No learner-facing release in this round.

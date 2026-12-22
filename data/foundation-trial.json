@@ -1,0 +1,72 @@
+[
+  {
+    "queue": "C03",
+    "unit": "theme-19",
+    "title": "Le corps en mouvement",
+    "parent": ["Sport et santé", "Parties du corps"],
+    "sections": [
+      {
+        "category": "Haut du corps",
+        "rows": [
+          ["cuello", "Cou", "le cou", "Me duele el cuello.", "J’ai mal au cou."],
+          ["codo", "Coude", "le coude", "No puedo doblar el codo.", "Je n’arrive pas à plier le coude."],
+          ["muñeca", "Poignet", "le poignet", "Me torcí la muñeca.", "Je me suis foulé le poignet."],
+          ["pecho", "Poitrine", "la poitrine", "Tengo la mano en el pecho.", "J’ai la main sur la poitrine."],
+          ["garganta", "Gorge", "la gorge", "Tengo la garganta seca.", "J’ai la gorge sèche."],
+          ["nariz", "Nez", "le nez", "Respiro por la nariz.", "Je respire par le nez."]
+        ]
+      },
+      {
+        "category": "Jambes et pieds",
+        "rows": [
+          ["muslo", "Cuisse", "la cuisse", "Me duele el muslo después de correr.", "J’ai mal à la cuisse après avoir couru."],
+          ["pantorrilla", "Mollet", "le mollet", "Me dio un calambre en la pantorrilla.", "J’ai eu une crampe au mollet."],
+          ["talón", "Talon", "le talon", "Me duele el talón al caminar.", "J’ai mal au talon quand je marche."]
+        ]
+      },
+      {
+        "category": "Corps et mouvement",
+        "rows": [
+          ["cadera", "Hanche", "la hanche", "Mueve la cadera despacio.", "Bouge lentement la hanche."],
+          ["músculo", "Muscle", "le muscle", "¿Qué músculo estamos trabajando?", "Quel muscle est-ce qu’on travaille ?"],
+          ["piel", "Peau", "la peau", "El sol me irrita la piel.", "Le soleil m’irrite la peau."]
+        ]
+      }
+    ]
+  },
+  {
+    "queue": "C08",
+    "unit": "theme-20",
+    "title": "Paysages et sentiers",
+    "parent": ["Nature"],
+    "sections": [
+      {
+        "category": "Randonnée",
+        "rows": [
+          ["camino", "Chemin", "le chemin", "¿Es este el camino al río?", "C’est bien le chemin qui mène à la rivière ?"],
+          ["puente", "Pont", "le pont", "Nos vemos cerca del puente.", "On se retrouve près du pont."],
+          ["sombra", "Ombre", "l’ombre", "Descansemos a la sombra.", "Reposons-nous à l’ombre."],
+          ["árbol", "Arbre", "l’arbre", "Te espero junto al árbol.", "Je t’attends à côté de l’arbre."]
+        ]
+      },
+      {
+        "category": "Paysages",
+        "rows": [
+          ["lago", "Lac", "le lac", "Hay un sendero junto al lago.", "Il y a un sentier au bord du lac."],
+          ["colina", "Colline", "la colline", "La casa está en esa colina.", "La maison est sur cette colline."],
+          ["cumbre", "Sommet de montagne", "le sommet de la montagne", "Llegamos a la cumbre antes de las ocho.", "On est arrivés au sommet de la montagne avant huit heures."],
+          ["volcán", "Volcan", "le volcan", "Desde aquí se ve el volcán.", "D’ici, on voit le volcan."],
+          ["playa", "Plage", "la plage", "Bajamos a la playa.", "On descend à la plage."],
+          ["isla", "Île", "l’île", "¿Cómo llegamos a la isla?", "Comment on fait pour aller sur l’île ?"]
+        ]
+      },
+      {
+        "category": "Ciel et météo",
+        "rows": [
+          ["cielo", "Ciel", "le ciel", "El cielo está azul.", "Le ciel est bleu."],
+          ["nube", "Nuage", "le nuage", "Mira esa nube sobre el valle.", "Regarde ce nuage au-dessus de la vallée."]
+        ]
+      }
+    ]
+  }
+]

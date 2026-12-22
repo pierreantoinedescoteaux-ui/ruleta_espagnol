@@ -34,13 +34,15 @@ Aucun résultat confirmé pour cette version.
 
 </details>
 
-**Partial delivery** · [R11](REVIEW.md?plain=1#L42), [R13](REVIEW.md?plain=1#L44), [R14](REVIEW.md?plain=1#L45), [R15](REVIEW.md?plain=1#L25), [R16](REVIEW.md?plain=1#L26), [R29](REVIEW.md?plain=1#L57), [R33](REVIEW.md?plain=1#L61), [R36](REVIEW.md?plain=1#L71), [R50](REVIEW.md?plain=1#L91), [R53](REVIEW.md?plain=1#L94)
+**Partial delivery** · [R103](REVIEW.md?plain=1#L185), [R11](REVIEW.md?plain=1#L42), [R13](REVIEW.md?plain=1#L44), [R14](REVIEW.md?plain=1#L45), [R15](REVIEW.md?plain=1#L25), [R16](REVIEW.md?plain=1#L26), [R29](REVIEW.md?plain=1#L57), [R33](REVIEW.md?plain=1#L61), [R36](REVIEW.md?plain=1#L71), [R50](REVIEW.md?plain=1#L91), [R53](REVIEW.md?plain=1#L94)
 
-**Review needed** · [R84](REVIEW.md?plain=1#L151), [R85](REVIEW.md?plain=1#L152), [R86](REVIEW.md?plain=1#L153), [R87](REVIEW.md?plain=1#L154), [R88](REVIEW.md?plain=1#L155), [R89](REVIEW.md?plain=1#L156), [R90](REVIEW.md?plain=1#L157)
+**Review needed** · [R102](REVIEW.md?plain=1#L184), [R84](REVIEW.md?plain=1#L151), [R85](REVIEW.md?plain=1#L152), [R86](REVIEW.md?plain=1#L153), [R87](REVIEW.md?plain=1#L154), [R88](REVIEW.md?plain=1#L155), [R89](REVIEW.md?plain=1#L156), [R90](REVIEW.md?plain=1#L157)
+
+**Needs attention** · R103, R104
 
 | Area | Tracked | Automated passes | Device or review pending | Future |
 |---|---:|---:|---:|---:|
-| Phone requests | 94 | 86 | 5 | 7 |
+| Phone requests | 103 | 86 | 6 | 13 |
 | Core app journeys | 24 | 24 | 0 | 0 |
 | Practice and dialogue · answers 4–8 | 16 | 16 | 0 | 0 |
 | Data and generation | 5 | 5 | 0 | 0 |
@@ -65,7 +67,16 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R10](REVIEW.md?plain=1#L24) · Review across topics | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R10) | — |
 | [R100](REVIEW.md?plain=1#L179) · Conversation templates | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204603Z-audit.md#R100) | — |
 | [R101](REVIEW.md?plain=1#L180) · Visual workflow | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R101) | — |
+| [R102](REVIEW.md?plain=1#L184) · Intermediate curriculum | Documented | — | Review needed |
+| [R103](REVIEW.md?plain=1#L185) · Category foundations | Partial | Not tested | — |
+| [R104](REVIEW.md?plain=1#L186) · Word difficulty evidence | Preview | Not tested | — |
+| [R105](REVIEW.md?plain=1#L187) · Stable meaning IDs | Requested | — | — |
+| [R106](REVIEW.md?plain=1#L188) · Growing foundations | Requested | — | — |
+| [R107](REVIEW.md?plain=1#L189) · Load on demand | Requested | — | — |
+| [R108](REVIEW.md?plain=1#L190) · Bilingual verb explanations | Requested | — | — |
+| [R109](REVIEW.md?plain=1#L191) · Verb coverage | Requested | — | — |
 | [R11](REVIEW.md?plain=1#L42) · Keep the same words | Partial | [2026-12-22 · Examples passed](test-runs/2026-12-22T204603Z-audit.md#R11) | — |
+| [R110](REVIEW.md?plain=1#L192) · Expansion sequence | Requested | — | — |
 | [R12](REVIEW.md?plain=1#L43) · Related vocabulary | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R12) | — |
 | [R13](REVIEW.md?plain=1#L44) · Replayable conversations | Partial | [2026-12-22 · Examples passed](test-runs/2026-12-22T204332Z-full.md#R13) | — |
 | [R14](REVIEW.md?plain=1#L45) · Word credit | Partial | [2026-12-22 · Examples passed](test-runs/2026-12-22T204332Z-full.md#R14) | — |
