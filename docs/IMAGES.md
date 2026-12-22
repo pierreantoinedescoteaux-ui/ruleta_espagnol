@@ -1,5 +1,9 @@
 # Reusable 3D art
 
+## Au marché · 1.48.0 trial
+
+[Market seller](../assets/topics/market.webp) is an original Blender model rendered with the shared studio by [topic-market.py](../scripts/topic-market.py). Rebuild from the project root with `blender -b -t 2 --factory-startup --python-exit-code 1 -P scripts/topic-market.py`. The 15,040-byte WebP doubles as the optional reward after five correct answers. The browser check `batch_orders` includes reduced motion. Use an existing image for plain categories. Separate buildings remain a future choice.
+
 ## Relieve · 1.12
 
 The map uses a transparent relief with separate clickable illustrations. Geographic pins keep the Natural Earth coordinates. Bigger buttons sit in open space around the pins. The terrain, trees, streams and city buildings are stylized. The scenery is illustrative and unsuitable for navigation.

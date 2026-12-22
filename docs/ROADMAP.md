@@ -7,6 +7,7 @@
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
+| Trial · 1.48.0 | [Vocabulary expansion](EXPANSION.md) · Au restaurant, Au marché and six ordering scenarios. | Verify existing and new units in small batches. Keep deployment on hold. Test a different intent before expanding to many places. |
 | First priority | [Product checks](FEATURES.md) · shared practice, verb progression and replayable dialogues. | [Ritmo 1.45.0](PRACTICE-REVIEW.md) includes the latest phone changes. Check [mixed practice, assistance and recovery](REVIEW.md#practice-follow-up--ritmo-1430) on a phone. Review [selection and pace](MECHANISMS.md) after delayed recall. [See the same scenario twice](CONNECTIONS.md). Next verify supporting word errors and phone audio, then expand reviewed scenario coverage. |
 | Live | Report from **?** or **☰**. Review offline notes in **Réglages → Mes retours**. | [Export and device checks](REVIEW.md#ritmo-1450) · [Content checks for future authors](CONTENT-CHECKS.md) |
 | Ready to test | **Vuelta** opens any of nine scenes directly from the sliders or search. **Autrement** changes a detail and accepts reviewed natural answers. | Start with Prévoir la suite. Try the short exchange, then use ↻ on the next day. The main session keeps its place. |

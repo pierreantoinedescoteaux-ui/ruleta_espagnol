@@ -8,6 +8,8 @@ A pass applies only to the linked checks. **Retest** marks older evidence after 
 
 **[Last full run · 2026-12-22](test-runs/2026-12-22T204332Z-full.md)** · 184 suites and browser flows · 182 passed · 2 failed · 0 incomplete
 
+[Latest audit run · 2026-12-22](test-runs/2026-12-22T204603Z-audit.md) · 28 suites and browser flows · 28 passed · 0 failed · 0 incomplete
+
 ## À tester sur le téléphone
 
 Utilise l’application installée. Envoie le numéro du test, la version et le résultat dans le chat. Précise ce qui a fonctionné ou ce qui a bloqué. Un essai partiel reste dans la liste.
@@ -36,13 +38,11 @@ Aucun résultat confirmé pour cette version.
 
 **Review needed** · [R84](REVIEW.md?plain=1#L151), [R85](REVIEW.md?plain=1#L152), [R86](REVIEW.md?plain=1#L153), [R87](REVIEW.md?plain=1#L154), [R88](REVIEW.md?plain=1#L155), [R89](REVIEW.md?plain=1#L156), [R90](REVIEW.md?plain=1#L157)
 
-**Needs attention** · A09, D01, D02, D03, D04, D16, R06, R11, R20, R49
-
 | Area | Tracked | Automated passes | Device or review pending | Future |
 |---|---:|---:|---:|---:|
-| Phone requests | 94 | 82 | 5 | 7 |
-| Core app journeys | 24 | 23 | 0 | 0 |
-| Practice and dialogue · answers 4–8 | 16 | 11 | 0 | 0 |
+| Phone requests | 94 | 86 | 5 | 7 |
+| Core app journeys | 24 | 24 | 0 | 0 |
+| Practice and dialogue · answers 4–8 | 16 | 16 | 0 | 0 |
 | Data and generation | 5 | 5 | 0 | 0 |
 | Verbs · answers 1–3 | 13 | 13 | 0 | 0 |
 | Project workflow | 7 | 0 | 7 | 0 |
@@ -58,14 +58,14 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R03](REVIEW.md?plain=1#L35) · Roulette | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R03) | — |
 | [R04](REVIEW.md?plain=1#L36) · Preparation | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R04) | — |
 | [R05](REVIEW.md?plain=1#L20) · First encounter | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R05) | — |
-| [R06](REVIEW.md?plain=1#L41) · Pace | Live | [2026-12-22 · Fail](test-runs/2026-12-22T204332Z-full.md#R06) | — |
+| [R06](REVIEW.md?plain=1#L41) · Pace | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204603Z-audit.md#R06) | — |
 | [R07](REVIEW.md?plain=1#L21) · Sprint variety | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R07) | — |
 | [R08](REVIEW.md?plain=1#L22) · Rules | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R08) | — |
 | [R09](REVIEW.md?plain=1#L23) · Skip ahead | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R09) | — |
 | [R10](REVIEW.md?plain=1#L24) · Review across topics | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R10) | — |
-| [R100](REVIEW.md?plain=1#L179) · Conversation templates | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R100) | — |
+| [R100](REVIEW.md?plain=1#L179) · Conversation templates | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204603Z-audit.md#R100) | — |
 | [R101](REVIEW.md?plain=1#L180) · Visual workflow | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R101) | — |
-| [R11](REVIEW.md?plain=1#L42) · Keep the same words | Partial | [2026-12-22 · Fail](test-runs/2026-12-22T204332Z-full.md#R11) | — |
+| [R11](REVIEW.md?plain=1#L42) · Keep the same words | Partial | [2026-12-22 · Examples passed](test-runs/2026-12-22T204603Z-audit.md#R11) | — |
 | [R12](REVIEW.md?plain=1#L43) · Related vocabulary | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R12) | — |
 | [R13](REVIEW.md?plain=1#L44) · Replayable conversations | Partial | [2026-12-22 · Examples passed](test-runs/2026-12-22T204332Z-full.md#R13) | — |
 | [R14](REVIEW.md?plain=1#L45) · Word credit | Partial | [2026-12-22 · Examples passed](test-runs/2026-12-22T204332Z-full.md#R14) | — |
@@ -74,7 +74,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R17](REVIEW.md?plain=1#L27) · Shared topic screen | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R17) | — |
 | [R18](REVIEW.md?plain=1#L37) · Return from a lesson | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R18) | — |
 | [R19](REVIEW.md?plain=1#L28) · Sprint music | Phone check | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R19) | Device needed |
-| [R20](REVIEW.md?plain=1#L46) · Coverage by level | Live | [2026-12-22 · Fail](test-runs/2026-12-22T204332Z-full.md#R20) | — |
+| [R20](REVIEW.md?plain=1#L46) · Coverage by level | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204603Z-audit.md#R20) | — |
 | [R21](REVIEW.md?plain=1#L29) · Dialogue playback | Phone check | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R21) | Device needed |
 | [R22](REVIEW.md?plain=1#L50) · Personal stories | Requested | — | — |
 | [R23](REVIEW.md?plain=1#L51) · Libre after mastery | Requested | — | — |
@@ -103,7 +103,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R46](REVIEW.md?plain=1#L84) · Review and next | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R46) | — |
 | [R47](REVIEW.md?plain=1#L88) · Distractors | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R47) | — |
 | [R48](REVIEW.md?plain=1#L89) · Introductions | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R48) | — |
-| [R49](REVIEW.md?plain=1#L90) · One pass | Live | [2026-12-22 · Fail](test-runs/2026-12-22T204332Z-full.md#R49) | — |
+| [R49](REVIEW.md?plain=1#L90) · One pass | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204603Z-audit.md#R49) | — |
 | [R50](REVIEW.md?plain=1#L91) · Unfamiliar replies | Partial | [2026-12-22 · Examples passed](test-runs/2026-12-22T204332Z-full.md#R50) | — |
 | [R51](REVIEW.md?plain=1#L92) · Measures | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R51) | — |
 | [R52](REVIEW.md?plain=1#L93) · Sunday | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R52) | — |
@@ -138,15 +138,15 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R81](REVIEW.md?plain=1#L142) · Installed app | Live | — | Device needed |
 | [R82](REVIEW.md?plain=1#L143) · Searchable references | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R82) | — |
 | [R83](REVIEW.md?plain=1#L147) · Audio-only dialogue | Requested | — | — |
-| [R91](REVIEW.md?plain=1#L161) · Unit map | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R91) | — |
+| [R91](REVIEW.md?plain=1#L161) · Unit map | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204603Z-audit.md#R91) | — |
 | [R92](REVIEW.md?plain=1#L162) · Personal sheets | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R92) | — |
 | [R93](REVIEW.md?plain=1#L163) · Practise my words | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R93) | — |
 | [R94](REVIEW.md?plain=1#L164) · Complete missing fields | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R94) | — |
 | [R95](REVIEW.md?plain=1#L168) · Map music | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R95) | — |
 | [R96](REVIEW.md?plain=1#L172) · Guitar theme | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R96) | — |
 | [R97](REVIEW.md?plain=1#L173) · Sprint guitar | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R97) | — |
-| [R98](REVIEW.md?plain=1#L177) · Import safeguards | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R98) | — |
-| [R99](REVIEW.md?plain=1#L178) · Units and map | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#R99) | — |
+| [R98](REVIEW.md?plain=1#L177) · Import safeguards | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204603Z-audit.md#R98) | — |
+| [R99](REVIEW.md?plain=1#L178) · Units and map | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T204603Z-audit.md#R99) | — |
 
 ## Core app journeys
 
@@ -160,7 +160,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [A06](FEATURES.md?plain=1#L153) · Places | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#A06) | — |
 | [A07](FEATURES.md?plain=1#L154) · Cali | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#A07) | — |
 | [A08](FEATURES.md?plain=1#L155) · Meeting someone | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#A08) | — |
-| [A09](FEATURES.md?plain=1#L156) · Lexique | Live | [2026-12-22 · Fail](test-runs/2026-12-22T204332Z-full.md#A09) | — |
+| [A09](FEATURES.md?plain=1#L156) · Lexique | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204603Z-audit.md#A09) | — |
 | [A10](FEATURES.md?plain=1#L157) · Private notebook | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#A10) | — |
 | [A11](FEATURES.md?plain=1#L158) · Mode availability | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#A11) | — |
 | [A12](FEATURES.md?plain=1#L159) · Mes mots | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#A12) | — |
@@ -181,10 +181,10 @@ Some checks overlap. For example, the verb wall is one request with separate che
 
 | Feature | Delivery | Last automated check | Other evidence |
 |---|---|---|---|
-| [D01](FEATURES.md?plain=1#L59) · Choices → recall | Live | [2026-12-22 · Fail](test-runs/2026-12-22T204332Z-full.md#D01) | — |
-| [D02](FEATURES.md?plain=1#L60) · Automatic transition | Live | [2026-12-22 · Fail](test-runs/2026-12-22T204332Z-full.md#D02) | — |
-| [D03](FEATURES.md?plain=1#L61) · Recall → dialogue | Partial | [2026-12-22 · Fail](test-runs/2026-12-22T204332Z-full.md#D03) | — |
-| [D04](FEATURES.md?plain=1#L62) · Return to words | Live | [2026-12-22 · Fail](test-runs/2026-12-22T204332Z-full.md#D04) | — |
+| [D01](FEATURES.md?plain=1#L59) · Choices → recall | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204603Z-audit.md#D01) | — |
+| [D02](FEATURES.md?plain=1#L60) · Automatic transition | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204603Z-audit.md#D02) | — |
+| [D03](FEATURES.md?plain=1#L61) · Recall → dialogue | Partial | [2026-12-22 · Examples passed](test-runs/2026-12-22T204603Z-audit.md#D03) | — |
+| [D04](FEATURES.md?plain=1#L62) · Return to words | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204603Z-audit.md#D04) | — |
 | [D05](FEATURES.md?plain=1#L63) · Adaptive pace | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#D05) | — |
 | [D06](FEATURES.md?plain=1#L64) · Level progression | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#D06) | — |
 | [D07](FEATURES.md?plain=1#L65) · Three levels | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#D07) | — |
@@ -196,7 +196,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [D13](FEATURES.md?plain=1#L71) · Free replies | Partial | [2026-12-22 · Examples passed](test-runs/2026-12-22T204332Z-full.md#D13) | — |
 | [D14](FEATURES.md?plain=1#L72) · Sentence credit | Partial | [2026-12-22 · Examples passed](test-runs/2026-12-22T204332Z-full.md#D14) | — |
 | [D15](FEATURES.md?plain=1#L73) · Resume and browse | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204332Z-full.md#D15) | — |
-| [D16](FEATURES.md?plain=1#L74) · Coverage | Live | [2026-12-22 · Fail](test-runs/2026-12-22T204332Z-full.md#D16) | — |
+| [D16](FEATURES.md?plain=1#L74) · Coverage | Live | [2026-12-22 · Pass](test-runs/2026-12-22T204603Z-audit.md#D16) | — |
 
 ## Data and generation
 

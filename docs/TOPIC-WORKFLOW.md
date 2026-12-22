@@ -2,6 +2,8 @@
 
 Start with what the learner should be able to say. Use the [queue](CONTENT-QUEUE.md) for priority, the [learning grid](LEARNING-GRID.md) for practice modes and this workflow for the content and its rewards. A category groups meanings, a subject gives people something to discuss and a situation gives them a goal. They can share vocabulary, dialogue and performers.
 
+For repeatable imports follow the [trial and commands](EXPANSION.md). A reviewed order pattern, a social role and an authored story have distinct compatibility checks. Do not infer a dialogue solely from a category or an available translation.
+
 ## Production checklist
 
 Run both sections of [recurring content checks](CONTENT-CHECKS.md). Include one example that should fit the topic and one tempting mismatch. Preserve what the next topic author should test.

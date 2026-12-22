@@ -4,6 +4,8 @@ Le carnet propose jusqu’à huit pistes à partir d’un mot espagnol ou franç
 
 Le sens, le registre et la région restent à vérifier avant de garder une suggestion. Ainsi, *tinto* peut désigner un café noir en Colombie ou qualifier la couleur d’un vin. L’absence d’un sens ou d’une indication régionale ne permet pas de conclure à son inexistence. Les exercices rédigés pour les leçons restent indépendants de ces suggestions.
 
+Le traitement de la version d’essai 1.48 corrige le genre de *mandarina* pour le sens « mandarine ». On dit *una mandarina*. Le contrôle à l’importation vérifie l’article du fruit par rapport au genre de ce sens.
+
 ## Crédits et licence des données
 
 Les textes de [dictionary-data.js](../js/dictionary-data.js) et les genres de [dictionary-gender.js](../js/dictionary-gender.js) proviennent des [contributeurs du Wiktionnaire francophone](https://fr.wiktionary.org/wiki/Wiktionnaire:Licence), via [Kaikki et Wiktextract](https://kaikki.org/frwiktionary/Espagnol/index.html). Ce fichier de données adapté est diffusé sous [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). Les modifications décrites ci-dessous sont propres à Ruleta. La licence indiquée ici porte sur les données du dictionnaire, conservées séparément du code.

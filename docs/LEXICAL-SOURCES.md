@@ -1,6 +1,6 @@
 # Finding subcategories in the bilingual dictionary
 
-**Use WordNet to suggest categories for review.** Keep the [bilingual dictionary](DICTIONARY.md) as the source of learner-facing meanings. Run the [probe](../scripts/lexical-probe.py) offline during content preparation. It writes nothing, adds no mobile files and never touches personal vocabulary.
+**Use WordNet to suggest categories for review.** Keep the [bilingual dictionary](DICTIONARY.md) as the source of learner-facing meanings. Run the [probe](../scripts/lexical-probe.py) offline during content preparation. By default it only prints counts. An optional evidence file stays outside the app and uses no learner data.
 
 ## Trial with the current dictionary
 
@@ -13,6 +13,7 @@
 | ↳ Mammals | 297 | 96 | 44 | 18 | 139 |
 | ↳ Insects | 78 | 22 | 9 | 5 | 42 |
 | Body parts | 571 | 108 | 105 | 82 | 276 |
+| Fruit | 106 | 11 | 28 | 2 | 65 |
 
 Each row counts dictionary entries whose Spanish noun has at least one sense in that branch. Counts overlap across branches. Intersect **all** Spanish and French noun senses before checking membership. Compare complete glosses after Unicode normalization, case folding and replacing underscores with spaces. Retain accents. Follow only noun “is a” pointers, excluding “part of”. These are candidates, with no measured precision or automatic approval.
 
@@ -20,6 +21,8 @@ Each row counts dictionary entries whose Spanish noun has at least one sense in 
 - **Ambiguous** includes *loro / perroquet* (bird or imitator), *pollo / poulet* (bird or meat) and *rodilla / genou* (joint or trouser knee). Keep the original Spanish, French and part of speech together. Review the example and any source tags.
 - **Elsewhere** means the shared senses all fall outside the branch. *Flamenco / flamant* supports birds. *Flamenco / flamenco* points to music or dance.
 - **No exact pair** includes longer definitions such as the entry for *pájaro*. Keep these available for review without assigning a sense. A missing match provides no evidence against a category.
+
+**1.48.0 trial.** The six branches gave 374 possible matches after counting each noun row once. The [review queue](../scripts/candidate-queue.mjs) compares all 17,868 noun records to the current inventory. It checks for duplicate or missing evidence and screens out already covered meanings, conflicts, homonyms and missing gender. The result was 101 proposals, including some too specialized for everyday conversation. Two runs gave identical output. Use new output paths for each run. Keep evidence and suggestions outside the app. In the [market trial](EXPANSION.md), an editor selected the fruit sense of *mango* separately from a handle or tree.
 
 **Use case is separate.** Deciding which body parts help in a running dialogue needs a reviewed link between the activity, action and meaning. A noun hierarchy alone cannot infer a gym conversation, grammatical compatibility, regional register or difficulty. Keep mastery attached to the reviewed meaning when including it in several collections.
 
@@ -37,6 +40,8 @@ curl -fLsS "$omw/fra/LICENSE" -o "$dir/WOLF-LICENSE.html"
 curl -fLsS https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz -o "$dir/wn.tar.gz"
 tar -xOf "$dir/wn.tar.gz" dict/data.noun > "$dir/data.noun"
 python3 scripts/lexical-probe.py "$dir" --show bird --words colibrí tucán cóndor loro pollo flamenco
+python3 -B scripts/lexical-probe.py "$dir" --candidates "$dir/evidence.jsonl"
+node scripts/candidate-queue.mjs "$dir/evidence.jsonl" "$dir/review.jsonl"
 python3 scripts/lexical-probe.py "$dir" --show body --words rodilla brazo hombro
 ```
 

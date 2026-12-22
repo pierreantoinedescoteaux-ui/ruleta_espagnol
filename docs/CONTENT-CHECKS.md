@@ -2,6 +2,8 @@
 
 Use the first section even for **one new word**. For a **new or expanded subject**, run both sections. For a fix, reproduce the original case and try a second subject where the same failure could occur. Record one sample, its expected result and any unresolved risk in the existing topic trial. Counts can find gaps. They cannot establish that a sentence sounds natural.
 
+For a [batch import](EXPANSION.md#repeat-a-small-batch), run the source check before writing. Reject shifts to old slot indices, senses or paths. Restore a learner at Bronze, Silver and Gold. Confirm that previously earned medals and studied lists survive. Inspect additions in the next tier or Libre.
+
 ## Adding vocabulary
 
 | Risk and example | Check before publishing | Existing regression |
@@ -17,6 +19,7 @@ Run `node scripts/metadata.mjs --check` and `node scripts/audit-gloss.mjs`. Revi
 
 | Risk and example | Check before publishing | Existing regression |
 |---|---|---|
+| A generated dialogue is listed but starts Mix. | Start from the unit after recall and through the dialogue selector. Check the actual speaker, options and summary even if the unit has no social roles. | `batch_orders`, `round-chain`, `content-batch` |
 | A related category leaks into a unit or another unit takes over. | Check membership separately from navigation. A knee can support running and gym. Other body parts need their own justification. Search, Home and related links must open the same unit. Resume the earned batch after a manual detour and go back one level. | [Links](../tests/connections.test.mjs) and [mobile flows](../scripts/smoke.py) |
 | An action, object or agreement does not fit the sentence. | Preview two draws and a branch. Check the verb, article, gender, number, place, register and French cue together. Inspect one empty or narrow pool. Ask to take turns at the gym without forcing equipment, sets and reps into every exchange. Check another setting such as a café. | [Roles](../tests/social.test.mjs) and [scenarios](../tests/scenario-engine.test.mjs) |
 | A learner is asked for unseen material, shown an unrelated prerequisite or credited for reading. | Try a fresh and a returning learner. Show new words before recall. Check the actual branches in this draw. *Nos vemos* needs *ver* while *quedamos* needs *quedar*. Check an assisted answer and an independent one. Dialogue-free categories should finish naturally. | [Preparation](../tests/verb-prep.test.mjs) and [guided practice](../tests/guided-pass.test.mjs) |

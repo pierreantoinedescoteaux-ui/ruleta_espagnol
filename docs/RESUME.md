@@ -4,7 +4,9 @@
 
 **Verification.** Check [dated results](TEST-STATUS.md) and [the testing guide](TESTING.md) first. Plan substantial work by default. Use `python3 scripts/acceptance.py run` for a full pass and log.
 
-**Trial.** [Atlas and personal words](ATLAS.md) on `feature/atlas-carnet` uses 1.47.0 with [three Camino arrangements](REVIEW.md#camino-de-montaña--1470-under-review) for the map, plaza and optional Sprint guitar. [The decision list](OLDER-FEATURES.md) describes the installed 1.45.0 app. Log phone results on the matching version. Keep the feedback files private.
+**Current work · feature/atlas-carnet.** The [1.48.0 content trial](EXPANSION.md) adds reviewed fruit and juice terms, Au marché, an original seller and six ordering scenarios. See R98–101 and the [test log](TEST-STATUS.md). The [28 passing reruns](test-runs/2026-12-22T204603Z-audit.md) cover the two earlier failures. No open automated failures. Keep public deployment on hold. The five phone checks for 1.45.0 are independent of drafting. Next, prioritize everyday meanings in small batches and verify reuse outside ordering before scaling. Keep the 1.47.0 music trial and the installed app separate. Never commit personal review files.
+
+**Previous trial.** [Atlas and personal words](ATLAS.md) on `feature/atlas-carnet` uses 1.47.0 with [three Camino arrangements](REVIEW.md#camino-de-montaña--1470-under-review) for the map, plaza and optional Sprint guitar. [The decision list](OLDER-FEATURES.md) describes the installed 1.45.0 app. Log phone results on the matching version. Keep the feedback files private.
 
 **Next.** Prioritize phone feedback. See [R78–82](REVIEW.md#ritmo-1450). Reports live only on the device. When the learner shares an export, read the [report steps](CONTENT-CHECKS.md#when-someone-shares-a-report). Apply the vocabulary checks even for a single new sense, and both checklists for a new topic. Keep [open items](BACKLOG.md) separate from delivered features.
 

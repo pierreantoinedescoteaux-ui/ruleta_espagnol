@@ -4,6 +4,8 @@
 
 **Review by voice or text.** “Approve C01, C02 and X03. Move hiking up. Defer S08. Add a situation for joining a group run.” You can also approve just one idea in a row. IDs stay fixed as priorities change.
 
+**[Expansion trial · 1.48.0](EXPANSION.md)** C06, X07 and X11 have a small trial covering fruits, juices, changing an order and payment. Buying by weight, negotiating prices and splitting the restaurant bill remain open.
+
 **Current trials.** C01 counts sets, C02 covers time, and C04 has a first set of people and neighborhood words. S02 and X03 now have [playable trials](TRIALS.md) with X08 inside X03. Keep the remaining proposals open for the learner.
 
 **Decisions so far.** Test the shared generator on Gym first, then Café. The learner authorized representative trials. Review the [Claves results](NEXT-CYCLE.md). Remaining proposals await review. ★ marks an extra suggestion. The starting points describe [Mosaico 1.18](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/tree/fd6bae69b60f28787aee20bcda992cdfab501901). A search filter can reuse words from several sets. It does not imply a full lesson.
@@ -79,4 +81,5 @@ Record only changes here. An approval covers the named proposal. Related IDs rem
 | Decision | IDs | Scope |
 |---|---|---|
 | Approved trials | X01 → X02 | Test the infrastructure in sequence and refine the links before expanding coverage. |
+| Local trial | C06 X07 X11 | Six fruits, six juices and an ordering pattern in two settings. Broader proposals remain open. |
 | Trial | S02 X03 X08 | Test transfer across two different situations. X08 remains optional. |

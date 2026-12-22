@@ -109,3 +109,7 @@ The [selective audit](test-runs/2026-12-22T171732Z-audit.md) passed all 13 selec
 - The offline mobile flow checks which recording starts and where it resumes. The Sprint fixture initially lost its practice history before launch. Seeding it after opening the café fixed that check. Separate Chromium measurements confirmed output on Carte, silence in a lesson, audio on return, and silence on mute. The earlier preview kept its saved preference.
 - With all four Sprint musicians active, a two-loop capture used one continuous guitar source. Each loop had 384 scheduled hits aligned with the tempo map. Listen for speech balance on the target phone. The automated test uses a simulated microphone.
 - All 118 Node suites and 64 mobile Chromium flows passed. The 16 tracker tests passed separately. The five existing device checks remain open for the installed app.
+
+## Content rehearsal · 1.48.0 on feature/atlas-carnet
+
+See the [three rounds and next decision](EXPANSION.md). The [full run](test-runs/2026-12-22T204332Z-full.md) covered 119 code suites and 65 mobile browser flows. Two assumptions about unchanging data and a single engine failed. The [targeted rerun](test-runs/2026-12-22T204603Z-audit.md) passed 28 of 28 checks on the unchanged app, including the updated checks and their dependents. Keep the installed release on 1.45.0 and the existing music trial on 1.47.0. No deployment requested.

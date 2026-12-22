@@ -4,6 +4,8 @@
 
 ## Current priorities
 
+- [ ] R98–101. After the [expansion trial](EXPANSION.md), try 20–30 useful additions across existing units. Test a different intent before reusing the pattern broadly. Measure mobile startup, offline size and scrolling before a large import. Consider a short list of new terms for learners who finished all tiers. Preserve medals. Reserve unique 3D characters for distinctive contexts, reuse art for categories and defer individual buildings.
+
 - [ ] R78–82. On a real phone try **? → 👎** during practice and at the bottom of settings use **Mes retours → Télécharger**. Review shared feedback using the [content checks](CONTENT-CHECKS.md). Web Share file support varies by browser.
 
 - [ ] R61–74. Phone-check the [release](REVIEW.md#third-phone-review--ritmo-1440), especially accent transcription, reading time before automatic continuation, mixed-tense preparation, gesture conflicts and supported vocabulary. Retry the same scenario after a changed draw. Keep the older preview available.
