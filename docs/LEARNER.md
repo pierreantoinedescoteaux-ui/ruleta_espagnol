@@ -1,5 +1,8 @@
 # Learner decisions
 
+- Keep three independent properties. CEFR guidance describes the task demand, a medal represents a local milestone and proficiency comes from my own attempts. Make totals explicit about what they count. Use the *mango* example in [the count guide](MEANING-COUNTS.md).
+- Group verb work by everyday usefulness. Prefer Bronze, Argent and Or. Only introduce a fourth tier when a genuine specialist need emerges. Aim for the whole A1/A2 foundation and some B1. Check a small dialogue sample with each batch, then expand the branches after feedback. A pending phone trial does not block independent checks.
+
 - For any grammatical label, include the French name and a natural French rendering of the Spanish example. Explain the use first. A Spanish term on its own such as *gerundio* is insufficient. Show how *estudiando* changes meaning with *estar* or *llevar*.
 - Aim for at least 20 concepts in useful vocabulary categories. Prefer existing bilingual sources. Plan broad units toward genuine intermediate Spanish and distinguish lexical coverage, CEFR evidence, language production and local medals. See [the proposed scope and trade-offs](INTERMEDIATE.md).
 

@@ -4,7 +4,7 @@
 
 **Review by voice or text.** “Approve C01, C02 and X03. Move hiking up. Defer S08. Add a situation for joining a group run.” You can also approve just one idea in a row. IDs stay fixed as priorities change.
 
-**[Next draft](FOUNDATION-PILOT.md)** C03 and C08 each have 12 proposed dictionary additions. See the [category inventory](INTERMEDIATE.md#category-inventory) for reference lists and remaining gaps. No changes to practice yet.
+**[Preview · 1.49](FOUNDATION-PILOT.md)** C03 and C08 each gained 12 playable meanings. See the [category inventory](INTERMEDIATE.md#category-inventory) for remaining gaps. The installed release is unchanged.
 
 
 **[Expansion trial · 1.48.0](EXPANSION.md)** C06, X07 and X11 have a small trial covering fruits, juices, changing an order and payment. Buying by weight, negotiating prices and splitting the restaurant bill remain open.
@@ -31,12 +31,12 @@ A category groups useful words and expressions across subjects. Verbs, nouns and
 |---|---|---|---|
 | C01 | Nombres et quantités | 47 cards, five child lists and a sets dialogue | Count people, servings and repetitions. Contrast *un café*, *una serie* and *dos series*. |
 | C02 | Heure, durée et calendrier | 34 cards and 80 examples | Minutes through years, months, dates and elapsed time. Ask when, how long and how often. |
-| C03 | Corps et sensations | Le corps en mouvement · 8 cards | Muscles, soreness, breathing and energy. Describe what hurts and where. |
+| C03 | Corps et sensations | Le corps en mouvement · 20 in preview | Muscles, soreness, breathing and energy. Describe what hurts and where. |
 | C04 | Famille et proches | First cards in Mon quartier et mes proches | Family members, relationships, ages and terms of affection by familiarity. |
 | C05 | Pays et langues | Place phrases in Faire connaissance | Countries, nationalities, languages and where you grew up. |
 | C06 | Aliments et boissons | Repas et boissons filter · 29 cards | Ingredients, portions, breakfast and regional specialties. |
 | C07 | Émotions et opinions | Émotions · 36 cards | Mix feelings, preferences and reasons. Practise softening a disagreement. |
-| C08 | Paysages et sentiers | 8 cards | Terrain, landmarks, views, inclines and route choices. |
+| C08 | Paysages et sentiers | 20 in preview | Terrain, landmarks, views, inclines and route choices. |
 | C09 | Animaux | Animaux de Colombie · 8 cards | Wildlife, habitats, identifying features and actions. |
 | C10 | Musique et mouvement | Musique et danse filter · 12 cards | Instruments, beats, steps, tempo and dance styles. |
 | C11 | Ville et déplacements | Repères en ville and Transports filters | Directions, public spaces, neighbourhoods and housing. |

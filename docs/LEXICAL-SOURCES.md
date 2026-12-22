@@ -33,7 +33,7 @@ Each row counts dictionary entries whose Spanish noun has at least one sense in 
 | Furniture | 94 | 9 | 13 | 12 | 60 |
 | Vehicles | 167 | 45 | 23 | 14 | 85 |
 
-The four roots add 140 single-sense leads before queue filtering. Running the full queue with all ten roots yielded 503 single-sense suggestions; 151 remained as `review` after excluding active cards, classified meanings, conflicts, homonyms and missing gender. The queue uses broad existing editorial paths (`Repas et boissons`, `Vie quotidienne / Équipement`, `Voyage / Trajet`); editors still need to choose the right destination and verify each meaning. The count is not a precision estimate.
+The four branch counts sum to 140 hits. Taking the union with the original branches adds 129 distinct suggestions, for a total of 503. After removing active or classified meanings, conflicts, homonyms and missing gender, 151 remain for review. See [the count guide](MEANING-COUNTS.md) for overlap with reading and curriculum evidence.
 
 Wikidata was also checked through its [entity search API](https://www.wikidata.org/w/api.php) for the Spanish queries *ropa*, *muebles*, *transporte* and *alimentos*. Search returned relevant concepts such as indumentaria (Q11460), transporte (Q7590) and alimento (Q2095), but also unrelated ranked results. It is not an exhaustive category inventory and did not produce a usable count. A broader SPARQL subclass query timed out during this check. Wikidata structured data is [CC0](https://www.wikidata.org/wiki/Wikidata:Licensing); the search test is exploratory and provides no additional classification evidence here.
 
@@ -41,7 +41,7 @@ Wikidata was also checked through its [entity search API](https://www.wikidata.o
 
 ### Where the 101 proposals came from
 
-The 6,844 classified meanings are an independent inventory across all word classes. The WordNet experiment started over with **all 17,868 nouns**, including unclassified entries. Of the 374 matches in the six branches, 230 already had a path, 6 were already active, 5 conflicted, 21 shared their spelling with another noun meaning, and 11 lacked a usable gender. This leaves 101 editorial leads. Counts here apply only to the 374. The raw queue log groups active cards before checking match status and therefore shows a different all-noun active count. A reviewer can recover useful ambiguous senses by selecting the complete bilingual entry, as in [the wrist example](FOUNDATION-PILOT.md).
+In 1.48 the 6,844 classified meanings were an independent inventory across all word classes. The WordNet experiment started over with **all 17,868 nouns**, including unclassified entries. Of the 374 matches in the six branches, 230 already had a path, 6 were already active, 5 conflicted, 21 shared their spelling with another noun meaning, and 11 lacked a usable gender. This leaves 101 editorial leads. Counts here apply only to the 374. The raw queue log groups active cards before checking match status and therefore shows a different all-noun active count. A reviewer can recover useful ambiguous senses by selecting the complete bilingual entry, as in [the wrist example](FOUNDATION-PILOT.md).
 
 
 ## Reproduce outside the repository

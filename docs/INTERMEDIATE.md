@@ -1,6 +1,6 @@
 # Ruleta · from first conversations to independent Spanish
 
-**Scope of this round.** Prepare a decision and a reusable, offline trial. Keep the installed app, active topic lists, existing proficiency and medals untouched. See [the 24 proposed words and translations](FOUNDATION-PILOT.md) and [test results](test-runs/2026-12-22T222911Z-audit.md). The goal is useful Spanish for Colombia. First target sustained everyday conversations at B1. Extend to B2 when a learner can cope with familiar changes unaided.
+**Update · 1.49.0 preview.** See the [implementation and next steps](INDEPENDENT.md), [meaning counts](MEANING-COUNTS.md) and [practice tasks](COMPETENCIES.md). The initial plan below covers the path to B1 and B2. Filling everyday A1/A2 gaps comes first. Public deployment remains on hold.
 
 | Step | Evidence before moving on |
 |---|---|
@@ -11,7 +11,7 @@
 
 ## What the learner sees first
 
-**Proposed rule for every explanation.** Start with a useful meaning in French. Give the name of the form in both languages, then show what changes in a sentence. When tapping a word, keep the audio and the infinitive with its translation. On the first screen, give only the reading that fits. Keep exceptions and other readings behind a tap.
+**Rule for every explanation.** Start with a useful meaning in French. Give the name of the form in both languages, then show what changes in a sentence. When tapping a word, keep the audio and the infinitive with its translation. On the first screen, give only the reading that fits. Keep exceptions and other readings behind a tap.
 
 > **Je suis en train d’envoyer un message.**
 >
@@ -34,7 +34,7 @@ Spanish *gerundio* is a non-personal form. In *estoy enviando*, the part that ca
 
 ## Which verb forms to add
 
-The five [current Roulette tracks](../js/verbs.js) are présent, passé terminé, futur proche, futur simple and conditionnel. [Quel temps choisir ?](../js/grammar-groups.js) already contrasts *estoy viajando* with *viajaba*. [Llevar et la durée](../js/rule-data.js) uses the gerund. Neither example makes the imperfect a complete practice track.
+The six [current Roulette tracks](../js/verbs.js) are présent, passé terminé, futur proche, imparfait, futur simple and conditionnel. [Quel temps choisir ?](../js/grammar-groups.js) already contrasts *estoy viajando* with *viajaba*. [Llevar et la durée](../js/rule-data.js) uses the gerund. In 1.49 the imperfect has its own track and the [contextual lessons](INDEPENDENT.md) cover the priorities below.
 
 | Priority | Spanish · French | Use and first contrast |
 |---|---|---|
@@ -66,19 +66,19 @@ Keep one landing page per area, with small goals underneath it. Reuse existing u
 
 ## How to expand without overwhelming the map
 
-1. **Pilot the vocabulary.** [C03 and C08](FOUNDATION-PILOT.md) each have 8 active meanings and 12 staged additions. The suggested 20 is a minimum for a full practice category across all tiers. Keep a small core of immediately useful items. Do not fill Bronze with rarer terms to meet a quota. Practise in short batches using the existing word → recall → sentence or dialogue flow. New items require a preview before independent recall.
+1. **Pilot the vocabulary.** [C03 and C08](FOUNDATION-PILOT.md) have 20 active meanings each in 1.49. The minimum applies to useful categories across all tiers. Keep a small core of immediately useful items. Practise in short batches using the existing word → recall → sentence or dialogue flow. Preview new items before asking for independent recall.
 2. **Build the next two contexts.** Try a trail closure and a visit to a pharmacy. Reuse the route, body and time vocabulary. Start with a different conversation pattern from ordering. Describe the issue, ask a clarifying question and respond to the constraint. For example *Me duele la muñeca* permits a question about duration, while *El puente está cerrado* calls for a detour. Add an optional third context, explaining a project at work, to test storytelling. Keep the visual style and reward components shared.
 3. **Add 100–200 further meanings in waves of 20–30.** First close the gaps below, then test everyday needs that are missing from the eight areas. Choose by relevance to a real task and potential reuse. Review duplicate identities, ambiguous senses, register, tap translations, French prompts, old saves, map search, mobile cost and coverage after each wave. Stop expansion if a known item is taught as new or a role produces a misleading sentence. Use a translated sentence while a dialogue is unfinished.
 4. **Demonstrate B1 transfer before widening to B2.** Try the learner's running story with a new person and a missed bus on a new route. Switch the speaker, facts and order of events. Collect examples of why a reply broke down. Target the word, form or listening task responsible. Avoid requiring an exact script. Later add longer and audio-first challenges.
 
 ### Category inventory
 
-The [13 proposals](CONTENT-QUEUE.md) describe goals. The app also has 32 practice topics, 16 broad word families and 104 narrower thematic filters. Counting every filter separately would add 1,445 placements to bring 102 of them up to 20. These overlap and include finite lists like *Compter de 0 à 10*. The following table uses **one current reference list** per proposal. A list can include phrases and verbs. Counts measure distinct bilingual learning keys, an approximation of concepts. A blank means no clean anchor, even if words occur elsewhere.
+The [13 proposals](CONTENT-QUEUE.md) describe goals. The 1.48 baseline had 32 practice topics, 16 broad word families and 104 narrower thematic filters. The 1.49 preview has 106 narrower filters. Counting every filter separately would add 1,445 placements to bring 102 of them up to 20. These overlap and include finite lists like *Compter de 0 à 10*. The following table uses **one current reference list** per proposal. A list can include phrases and verbs. Counts measure distinct bilingual learning keys, an approximation of concepts. A blank means no clean anchor, even if words occur elsewhere.
 
 | Area of the queue | Reference list sizes today | Next move |
 |---|---|---|
 | C01 numbers, C02 time, C06 food, C07 emotions | 47, 34, 57, 36 | Review practical coverage before adding volume. |
-| C03 body, C08 landscape | 8, 8 | 12 draft additions each. |
+| C03 body, C08 landscape | 20, 20 | Check the new words in real use. |
 | C04 family, C09 animals, C10 music | 18, 8, 12 | Gaps of 2, 12 and 8 in these lists. |
 | C11 city and transport, C12 everyday expressions | 10, 10 | Check the broader neighbourhood and conversation lists before filling the two gaps of 10. |
 | C05 countries and languages, C13 weather | — | Gather existing uses first, then define a useful scope. |
@@ -98,7 +98,7 @@ The [13 proposals](CONTENT-QUEUE.md) describe goals. The app also has 32 practic
 
 ## Evidence and limits
 
-The draft exercises catalogue insertion in memory and checks the full source triple for each noun. Two keys already exist in sentence practice. The draft does not alter the app. Before activating it, extend the current importer beyond indefinite articles and a single subcategory per batch. Preserve contractions such as *del puente* → *du pont* and *el cuello* → *au cou* after *avoir mal*. Confirm that tap-to-translate chooses the contextual sense on a real practice screen. The [nine focused checks](test-runs/2026-12-22T222911Z-audit.md) and all 120 Node test files passed. No phone result or new release is implied.
+The [activation checks](FOUNDATION-PILOT.md) now cover definite articles, nested paths and the two pre-existing sentence keys. Continue checking real examples such as *del puente* → *du pont* and *el cuello* → *au cou* after *avoir mal*. The [1.48 rehearsal](test-runs/2026-12-22T222911Z-audit.md) is historical. Use the [latest checks](TEST-STATUS.md) for this build.
 
 The [Council of Europe global scale](https://www.coe.int/fr/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale) and [skill grid](https://www.coe.int/fr/web/common-european-framework-reference-languages/table-2-cefr-3.3-common-reference-levels-self-assessment-grid) describe ability. The [Instituto Cervantes curriculum](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/09_nociones_especificas_introduccion.htm) offers 20 indicative themes and encourages regional adaptation. The eight groups above are a Ruleta proposal. For Spanish grammar see [A1–A2](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_a1-a2.htm) and [B1–B2](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/02_gramatica_inventario_b1-b2.htm). For example, compare *tomar un taxi*, *tomar apuntes* and *tomarse la tensión* in the [early](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/09_nociones_especificas_inventario_a1-a2.htm) and [later](https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/niveles/09_nociones_especificas_inventario_b1-b2.htm) inventories.
 

@@ -1,0 +1,125 @@
+"""Private coverage probe for a local PCIC A1–A2 specific-notions inventory.
+
+Only counts are printed. An optional private draft contains local keys. This is deliberately a spelling comparison. It never
+redistributes the source, assigns levels to a word, or creates learner records.
+"""
+import argparse
+from collections import Counter, defaultdict
+from hashlib import sha256
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+
+from enrich import elelex, label, normalize
+
+
+class Inventory(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.words = defaultdict(set)
+        self.heading = self.band = self.item = None
+        self.sections = set()
+        self.cells = Counter()
+        self.skipped = self.items = 0
+
+    def handle_starttag(self, tag, attrs):
+        props = dict(attrs)
+        if tag == 'h2':
+            h = re.fullmatch('p([0-9]+)', props.get('id',''))
+            self.heading = int(h[1]) if h else None
+            if self.heading:
+                self.sections.add(self.heading)
+        if tag == 'td' and self.heading:
+            m = re.search('a([12])$', props.get('headers',''))
+            self.band = 'A'+m[1] if m else None
+            if self.band:
+                self.cells[self.band] += 1
+        elif tag == 'li' and self.band:
+            self.item = []
+        elif self.item is not None:
+            # A cross-reference, alternate rendering, example, use restriction
+            # or fill-in pattern needs review. Skip the whole marked-up item.
+            self.item.append('~')
+
+    def handle_data(self, text):
+        if self.item is not None:
+            self.item.append(text)
+
+    def handle_endtag(self, tag):
+        if tag == 'li' and self.item is not None:
+            self.items += 1
+            parts = [word.strip() for word in ''.join(self.item).split(',')]
+            if all(re.fullmatch('[a-záéíóúüñ]+', word) for word in parts):
+                self.words[self.heading,self.band].update(parts)
+            else:
+                self.skipped += 1
+            self.item = None
+        if tag == 'td':
+            self.band = self.item = None
+
+
+def load(file):
+    return [json.loads(row) for row in file.read_text().splitlines() if row.strip()]
+
+
+def compare(source, folder, lexicon, queue, review=None):
+    scan=Inventory()
+    contents=source.read_bytes()
+    scan.feed(contents.decode('utf-8-sig'))
+    scan.close()
+    if scan.sections!=set(range(1,21)) or not scan.items or not scan.cells['A1'] or scan.cells['A1']!=scan.cells['A2']:
+        raise ValueError('Review the PCIC inventory format before using this comparison.')
+    rows=load(folder/'dictionary.jsonl')
+    dictionary=Counter(normalize(r['es']) for r in rows)
+    match=elelex(lexicon,3)
+    cards=load(folder/'active.jsonl')
+    covered={label(c) for c in cards}
+    # Surface possible reuse before drafting. A token in a sentence is a
+    # lead, never sufficient evidence for a sense or for credit.
+    in_examples=defaultdict(set)
+    for card in cards:
+        for token in re.findall(r'[a-záéíóúüñ]+',normalize(card.get('example','')+' '+card['es'])):
+            in_examples[token].add(card['id'])
+    early={normalize(r['es']) for r in rows if any(item['first_band'] in ('A1','A2') for item in match(r)[0])}
+    paths={normalize(r['es']) for r in rows if r.get('path')}
+    proposals={normalize(r['sense'][0]) for r in load(queue)}
+    simple={k for k,v in dictionary.items() if v==1}
+    groups=[set.union(*(words for (_,level),words in scan.words.items() if level==b)) for b in ('A1','A2')]
+    print('Input SHA-256',sha256(contents).hexdigest())
+    print(len(scan.sections),'themes,',scan.cells['A1'],'paired cells,',scan.items-scan.skipped,'plain lists,', scan.skipped,'excluded list items')
+    print('| Inventory | Spellings | In dictionary | One source meaning | Has path | Early reading clue | Active | Missing active, one source meaning | Also in noun queue |')
+    print('|---|---:|---:|---:|---:|---:|---:|---:|---:|')
+    for name, words in [('A1',groups[0]), ('A2',groups[1]), ('Combined',set.union(*groups))]:
+        nums=[len(words & pool) for pool in (words,dictionary.keys(),simple,paths,early,covered,simple-covered,proposals)]
+        print('|',name,'|',' | '.join(map(str,nums)),'|')
+    both=set.union(*groups)
+    targets=(both & early & simple & paths)-covered
+    print('Useful for review if context fits',len(targets))
+    print('Already occurs inside a card or example', len(targets & in_examples.keys()))
+    if review:
+        # Only reference Ruleta's own source rows. Never copy the inventory,
+        # assign a CEFR band, activate dialogue slots or issue proficiency.
+        draft=[dict(sense=[r['es'],r['fr'],r['code']],path=r['path'],possible_reuse=sorted(in_examples[normalize(r['es'])]),
+            needs=['spoken use in Colombia','existing phrase or sentence key','unit fit',
+                   'paired example','role and agreement']) for r in rows if normalize(r['es']) in targets]
+        if len(draft)!=len(targets) or any(not d['path'] for d in draft):
+            raise ValueError('Review queue no longer has an unambiguous dictionary link')
+        with review.open('x',encoding='utf8') as out:
+            for item in draft:
+                print(json.dumps(item,ensure_ascii=False),file=out)
+    print('Proposals with both signals',len((both & early & proposals)-covered))
+    print('Unrepresented by these simple lists in both bands',sorted(n for n in scan.sections if not (scan.words[n,'A1']|scan.words[n,'A2'])))
+    print('Active vocabulary overlap by section. Zero means no exact simple label in this sample.')
+    for n in sorted(scan.sections):
+        union=scan.words[n,'A1']|scan.words[n,'A2']
+        print(n, len(union & covered),'/',len(union))
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ['inventory','metadata','elelex','proposals']:
+        p.add_argument(name,type=Path)
+    p.add_argument('--review',type=Path,help='New private JSONL file for editorial checks')
+    args=p.parse_args()
+    compare(args.inventory,args.metadata,args.elelex,args.proposals,args.review)
