@@ -1,10 +1,10 @@
 # What changes when you replay a conversation?
 
-**Private trial · Ritmo 1.43.0** · [Review log](REVIEW.md)
+**Private trial · Ritmo 1.44.0** · [Review log](REVIEW.md)
 
 The [selection guide](MECHANISMS.md) explains why the same learner may now see different prompts. The app favors useful, familiar or weak terms among the compatible options. For supported new expressions, tap the underlined cue for Spanish and audio. Opening help changes how the response is scored. Unmapped phrases can still appear.
 
-Open **Course à pied → Dialogues → Bronze → Organiser un footing**, finish and tap **Rejouer**. Choosing the first response throughout gave these two actual runs. Both players agreed to the first suggestion.
+Open **Course à pied → Dialogues → Bronze → Prévoir une sortie de course**, finish and tap **Rejouer**. Choosing the first response throughout gave these two actual runs. Both players agreed to the first suggestion.
 
 | Detail | First run | Replay |
 |---|---|---|
@@ -17,13 +17,17 @@ Choose a different time on the first turn and check the agreement at the end. **
 
 | Level | Running example | What to try |
 |---|---|---|
-| Bronze | Organiser un footing · 3 replies | Agree on time, meeting point and pace. |
+| Bronze | Prévoir une sortie de course · 3 replies | Agree on time, meeting point and pace. |
 | Silver | Négocier le rendez-vous · 5 replies | Defend the meeting point or accept a counteroffer. Correct a misunderstanding. |
 | Gold | Raconter ses débuts · 6 replies | Talk about experience. A setback changes the next question and the closing. |
 
 ## Three beginner trials
 
-Try **Organiser un footing**, **Prendre un verre** and **Parler de ses émotions** under **Dialogues → Bronze**. Take the second option on replay. The first two share a plan for meeting up. The third follows an event, a feeling, a request for support and a way to feel better.
+The preparation uses possible learner replies in the current draw. *Sí, puedo a las seis* calls for **poder** and *Prefiero correr…* for **preferir**. *Nos vemos…* uses **ver**, while *Quedamos…* uses **quedar**. Different draws, branches and previous practice change the list. The highlighted line explains the recommendation. Branch-specific words may appear later.
+
+**Pratiquer les verbes** groups the forms into one short rehearsal. **Passer** keeps the same draw. Tapping a displayed answer shows exposure. Speaking after revealing the choices counts as supported practice. Neither establishes independent recall.
+
+Try **Prévoir une sortie de course**, **Prendre un verre** and **Parler de ses émotions** under **Dialogues → Bronze**. Take the second option on replay. The first two share a plan for meeting up. The third follows an event, a feeling, a request for support and a way to feel better.
 
 Here is the running recipe in plain language.
 

@@ -1,12 +1,38 @@
 # How Ruleta chooses the next exercise
 
-**Ritmo 1.43.0 · private trial** · [Try these changes](REVIEW.md#practice-follow-up--ritmo-1430) · [Product checks](FEATURES.md)
+**Ritmo 1.44.0 · private trial** · [Try these changes](REVIEW.md#third-phone-review--ritmo-1440) · [Product checks](FEATURES.md)
 
 ## Selecting and resuming
 
 Choose several items in a practice filter. Two tenses mean either tense. Adding a family filter restricts both tenses to that family. Related endings share a column only when the complete regular pattern matches. Each family still has its own progress.
 
 In regular Roulette and focused verb rounds, Home can resume the latest unfinished round. Automatic grades save at feedback. Manual self-ratings save when selected. The bookmark records form IDs, assistance, grades and the remaining draw, without your text or audio. Starting another activity can replace this bookmark. Special return trips, course and map lessons, mistake lists and custom sets keep graded progress but use their own navigation.
+
+## Learn or review
+
+**Apprendre** starts a guided batch. **Reprendre** gives priority to that batch over a manual visit to a harder dialogue. A manually opened scene has its own saved turn. Selecting the recommended next vocabulary tier after completing a conversation can start guided learning when no unfinished guided session exists.
+
+**Réviser** chooses the exercise per meaning. An explicit exercise selection takes precedence. A deliberate memory-only test or timed Sprint keeps its own format.
+
+| Evidence | Default next step |
+|---|---|
+| Unfamiliar meaning | Show the bilingual pair, hide it and ask from French. |
+| Fragile word | Offer choices. One independent recognition can unlock recall but adds zero recall days. |
+| Previously recalled word | Ask from memory. One real error raises priority. Two bring back choices. Help and a missing acute accent do not count as two mistakes. |
+| Two successful recall intervals | Use a sentence when a suitable model exists. A same-day repeat cannot add another interval. Fall back to word recall if needed. |
+| One clearly missed content word twice | Offer an isolated retry with audio if the meaning is unambiguous. This cannot clear the phrase’s scheduled review or earn mastery. |
+
+Under **Réglages → Pratique → Révision adaptative**, set recognition to 1–3 successes, fallback to 2–4 mistakes, sentences to 1–3 intervals or off, and the threshold for new words to 40%, 60%, 80% or off. The thresholds are starting assumptions for testing.
+
+In unfiltered **Mémoire**, 60 out of 100 words ready for recall is enough to introduce others. At ×1, aim for four new words per ten prompts. With at least a quarter of familiar words flagged, halve that intake. With at least half flagged, pause additions. If a collection has fewer eligible items, availability limits the mix. The book and filtered reviews keep their own pools.
+
+The multiplier expresses a target relative to four new words per ten turns. The usual steps are ×0.5, ×1, ×1.75 and ×2.5. A guided batch retains its members. **Annuler** restores the prior pace. With the standard 60–80% range, the first upward change needs five counted attempts and over 80% correct, with room to add words. Below 60%, another failed retry can slow the pace.
+
+## Targeted verb returns
+
+When at least 60% of the persons in each chosen skill reach 60 points, a return lesson can concentrate on remaining forms, due items and a check on a less-practised person. Single-family transfer to French cues can still require a pass through all five persons. A second failure on a person in the same pattern reopens the table during ordinary drills. The placement test remains independent.
+
+For regular *nosotros*, compare *hablamos / hablamos*, *comemos / comimos* and *vivimos / vivimos* for present and completed past. In the future, attach *-emos* to the infinitive. Shared endings simplify the comparison without merging the separate skills.
 
 ## One worked example
 

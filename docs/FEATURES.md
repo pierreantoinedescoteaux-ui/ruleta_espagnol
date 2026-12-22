@@ -1,6 +1,6 @@
 # Ruleta feature checklist
 
-**Installed · Vuelta 1.39.0** · **Private trial · Ritmo 1.43.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Vuelta 1.39.0** · **Private trial · Ritmo 1.44.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for the phone review. Each line describes what a learner should be able to do. **Ready** means available to try in the preview, **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -44,7 +44,7 @@ The [original log](REVIEW.md) groups related requests under 21 IDs. This list se
 | V08 · R03 | Spanish cues | A new infinitive appears in Spanish and enters Mes mots as seen | Ready |
 | V09 · R03 | French → Spanish | After practice, French cues require recalling both meaning and conjugation | Ready |
 | V10 · R04 | Skill transfer | A new regular verb can borrow a familiar family pattern without earning word recall | Ready |
-| V11 · R04 | Prerequisites | One gap offers a mini-lesson, several offer grouped units and a way to continue | Ready |
+| V11 · R04 | Prerequisites | One optional preparation gathers gaps by tense and leads into the same draw | Ready |
 | V12 · R18 | Return to dialogue | Resume the same turn after a verb lesson in named and automatic topic dialogues | Ready |
 | V13 · R03 | Sentence examples | All 103 built-in verbs have translated examples. Of 4,635 prompts, 30 rare forms use an everyday example with a usage note. Private verbs can lack examples | Partial |
 
@@ -96,6 +96,17 @@ The original first-review checks still apply. A guided pass may use a sentence f
 ## Practice follow-up · 5 preview checks
 
 [Phone routes R56–60](REVIEW.md#practice-follow-up--ritmo-1430) cover multi-select across practice filters, shared regular endings without merged progress, a collapsed menu, saving interrupted verb practice with assistance intact, and a shorter first lesson. Check that a specific verb and a whole family each respond to their own history. Reopening a round must preserve the remaining forms and cannot award the same answer twice. A 15-form placement test stays complete.
+
+## Third phone review · 14 preview checks
+
+| Area | What the learner should be able to verify |
+|---|---|
+| R61–64 · Verbs | Continue after a missing accent, compare ending families, receive a targeted explanation after repeated misses and finish familiar skills efficiently. |
+| R65–67 · Conversation | Preview the actual forms in possible answers, practise several in one lesson, skip preparation and distinguish assisted from independent answers. |
+| R68–70 · Navigation | Explore another tier without losing the guided batch. Return one layer at a time. Find study, adaptive review, available conversations and level filters in one unit. |
+| R71–74 · Memory | Review by word history, add new words before mastery, retry one identifiable missed part and see the intake rate. |
+
+[Check each feature](REVIEW.md#third-phone-review--ritmo-1440). R75–76 are future work. Phone recognition and gestures still need device feedback.
 
 ## What the tests protect
 

@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Vuelta 1.39.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · **Private trial · Ritmo 1.43.0** · [Product checks](FEATURES.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Vuelta 1.39.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · **Private trial · Ritmo 1.44.0** · [Product checks](FEATURES.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -33,15 +33,15 @@ Each request counts once. Live means available in the installed release. Preview
 - **R01 · Preview · Verb wall** — In **Verbes**, check the three recommendations. Open a family → tense and compare the pronoun scores. Progress rings stand in for optional illustrated trophies.
 - **R02 · Preview · Exceptions** — Try **Verbes → -ER → Exceptions → conocer**, then find *tener* on its own card. Miss one person and check the next practice suggestions.
 - **R03 · Preview · Roulette** — Start a weak tense. Check the table, then practise a new infinitive. Spanish cues count as exposure. Later independent answers from French count toward recall.
-- **R04 · Preview · Preparation** — Start a dialogue with an unfamiliar form. Try **Essayer ici** for the table and three prompts or **Unité** for the full lesson. Look for grouped recommendations.
-- **R18 · Preview · Return from a lesson** — In **Organiser un footing**, leave turn two through **Unité**, finish and tap **Reprendre le thème**. Repeat after an automatic **Mots → De mémoire → Dialogue** handoff. Both routes restore the pending turn, including after a reload.
+- **R04 · Preview · Preparation** — Use **Préparer mes réponses** to see highlighted forms in possible answers. Practise them together or skip ahead. The topic book retains full conjugation lessons.
+- **R18 · Preview · Return from a lesson** — In **Prévoir une sortie de course**, complete the optional verb preparation and continue into the same encounter. Leave after a reply and reopen the scenario. Repeat via guided learning.
 
 ### Practice and dialogue
 
 - **R06 · Preview · Pace** — In **Mots**, get five right and watch for faster introductions when words remain. Below 60%, try a retry and undo the slowdown after a second miss.
 - **R11 · Partial · Keep the same words** — Try **Course à pied → Mots → De mémoire**. At level one, 82 of 383 individual entries lead directly to dialogue and 301 to a sentence. Choose **Suite** after a different branch. Unused meanings can reappear in another exchange or a final sentence.
 - **R12 · Preview · Related vocabulary** — Open the book in running or the gym, then **Parties du corps → Pratiquer · 4 mots**. Check the different subsets and close practice to return.
-- **R13 · Partial · Replayable conversations** — Try **Organiser un footing → Rejouer**, then **Négocier le rendez-vous**. Named templates vary facts and wording. Open replies and older conversations still have limits.
+- **R13 · Partial · Replayable conversations** — Try **Prévoir une sortie de course → Rejouer**, then **Négocier le rendez-vous**. Named templates vary facts and wording. Open replies and older conversations still have limits.
 - **R14 · Partial · Word credit** — Say two sentences using *cerca de* with different landmarks, then check **Mes mots**. Only identified meanings receive credit. Check for missed words or inflated scores.
 - **R20 · Preview · Coverage by level** — Finish a topic dialogue and expand **En dialogue**. Compare terms used alone, with help and still unused across new attempts. Older sessions have no reliable per-turn record.
 
@@ -102,3 +102,33 @@ Each request counts once. Live means available in the installed release. Preview
 - **R58 · Preview · Quick settings** — Open the menu mid-question. Pratique comes first and all sections start closed. Return to the same draft.
 - **R59 · Preview · Save and assistance** — In a verb drill, open Tableau, leave and resume from Home. A correct assisted answer gives a little practice credit. Leave before Continuer and check the next count. Manual Roulette waits for a rating.
 - **R60 · Preview · Short first lesson** — At a usual length of 15, try an unseen tense, then a familiar one. Expect caps of 10 and 15. Toggle Nouveau temps in Pratique to use your full limit from the start.
+
+## Third phone review · Ritmo 1.44.0
+
+### Corrections and verb practice
+
+- **R61 · Preview · Accents** — Say or type *hablo* for *habló* in ordinary practice. Look for the corrected spelling in yellow and automatic continuation when enabled. Test a real letter change separately.
+- **R62 · Preview · Endings** — In **Tous les réguliers → Passé terminé**, open **Tableau** and expand the family comparison. Compare *-amos* with *-imos*, then switch to Présent.
+- **R63 · Preview · Recurring errors** — Miss the same person in the same pattern twice in a drill. Check the rule and reopened table, then try a stem-changing verb.
+- **R64 · Preview · Finish a skill** — Return to a partly known tense. Check for missing, weak or due forms and a contrast. A familiar skill can take fewer than the usual number of questions.
+
+### Conversations and navigation
+
+- **R65 · Preview · Preparation** — Open a new running dialogue. **Préparer mes réponses → Pratiquer les verbes** collects the selected forms across tenses. **Passer** goes straight to the exchange.
+- **R66 · Preview · Dialogue help** — Tap a choice, then try opening choices and speaking one. Neither should give independent recall. Try again after reloading.
+- **R67 · Preview · Running title** — Find **Prévoir une sortie de course** under **Course à pied → Dialogues**.
+- **R68 · Preview · Resume** — Answer in **Apprendre**, explore a higher dialogue, leave and reload. **Reprendre** should return to the guided batch. Selecting **Apprendre** deliberately starts a new one.
+- **R69 · Preview · Subject actions** — Use the main action, **Apprendre**, **Réviser** and the level-grouped dialogue list. Unprepared scenarios remain selectable. Extra modes are under **Autres exercices**.
+- **R70 · Preview · Navigation** — From search, start a unit. Back should reach the unit before search. In its book, swipe across levels or right from Bronze to the subject. Try on Android near the edge and away from controls.
+
+### Adaptive review
+
+- **R71 · Preview · Review difficulty** — In **Mémoire** or a unit’s **Réviser**, try a fragile and a familiar word. Compare the next exercise after one and two genuine errors. Adjust **Pratique → Révision adaptative**.
+- **R72 · Preview · New words** — In unfiltered **Mémoire**, check that a new word gets a bilingual introduction while older words are still improving. A filtered list stays within its selection.
+- **R73 · Preview · One missing word** — In *en el grupo de corredores*, substitute only the last word twice. Listen to and practise *corredores* alone. Multiple changes, unclear meanings and verb errors use their own feedback instead.
+- **R74 · Preview · Pace** — Tap the multiplier when new words remain. Watch for a change after five independent successes. Try **Annuler**. The multiplier describes the target rate of new words.
+
+### Later
+
+- **R75 · Requested · Onboarding** — Offer optional estimates by family, tense and irregular verb. Keep observed progress and allow “unsure”.
+- **R76 · Requested · Sprint** — Explore timed production while retaining the option to play with choices.
