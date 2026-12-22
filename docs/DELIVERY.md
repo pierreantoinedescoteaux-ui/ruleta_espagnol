@@ -100,3 +100,12 @@ The [selective audit](test-runs/2026-12-22T171732Z-audit.md) passed all 13 selec
 ## Optional map music · Atlas 1.46.1
 
 [R95](test-runs/2026-12-22T191157Z-full.md#R95) passed with the [full rerun](test-runs/2026-12-22T191157Z-full.md). The simulated clock checks the actual guitar and percussion notes on either side of a lesson break. The mobile flow checks both settings, both maps and leaving the map. A separate offline Chromium check measured output on Carte, silence in Course à pied, sound on return and silence after switching it off. The previous preview’s saved preference was unchanged. The listener’s musical preference remains open. The five phone checks still refer to the installed version.
+
+## Camino de montaña · Atlas 1.47.0
+
+[Three arrangements](SOUND.md#camino-de-montaña) · [Where to listen](ATLAS.md#listen-on-the-map) · [Full run](test-runs/2026-12-22T201404Z-full.md#R96)
+
+- The listener chose the new guitar piece and identified the old high melody as sound 4. The trial uses the original for Accueil and Plaza, Calma on Carte and optional Carrera for timed Sprint. The installed version stays on 1.45.0.
+- The offline mobile flow checks which recording starts and where it resumes. The Sprint fixture initially lost its practice history before launch. Seeding it after opening the café fixed that check. Separate Chromium measurements confirmed output on Carte, silence in a lesson, audio on return, and silence on mute. The earlier preview kept its saved preference.
+- With all four Sprint musicians active, a two-loop capture used one continuous guitar source. Each loop had 384 scheduled hits aligned with the tempo map. Listen for speech balance on the target phone. The automated test uses a simulated microphone.
+- All 118 Node suites and 64 mobile Chromium flows passed. The 16 tracker tests passed separately. The five existing device checks remain open for the installed app.

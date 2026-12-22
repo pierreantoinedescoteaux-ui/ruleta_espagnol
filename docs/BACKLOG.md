@@ -130,4 +130,4 @@ Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are t
 
 ### Optional sound direction
 
-- [ ] [R96 · Guitar theme](SOUND.md#camino-de-montaña). Compare the separate listening sketch with the first Atlas track. Keep the map switch independent from the creative decision. A finished looping theme can wait until the direction is settled.
+- [ ] [R96–97 · Guitar arrangements](SOUND.md#camino-de-montaña). The original listening version was chosen. The two additional arrangements are in the 1.47.0 trial. On a phone, check whether the map feels calmer and the faster guitar leaves room for speech. Keep the classic band available.

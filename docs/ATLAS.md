@@ -1,10 +1,12 @@
-# Atlas · 1.46.1 review guide
+# Atlas · 1.47.0 review guide
 
 [Decisions for the installed version](OLDER-FEATURES.md) · [R91–94](REVIEW.md#atlas-and-notebook--1460-under-review) · [Test results](TEST-STATUS.md)
 
 ## Listen on the map
 
-[R95](REVIEW.md#atlas-music--1461-under-review) is optional. Enable **Réglages → Audio → Musique · Monde** or tap the note on Accueil. Visit **Carte**, then **Plaza**. The map should sound gentler, with guitar in front. Open a unit for a quiet break, return to continue the tune and switch music off on Accueil. The map should stay quiet. The installed 1.45.0 version does not have this change.
+[R95](REVIEW.md#atlas-music--1461-under-review) is optional. Enable **Réglages → Audio → Musique · Monde** or tap the note on Accueil. Visit **Carte**, then **Plaza**. The melody should continue at the same point, quieter and slower on the map and back to the original on the plaza. Open a unit for a quiet break, return to continue the tune and switch music off on Accueil. The map should stay quiet. The installed 1.45.0 version does not have this change.
+
+Try [Carrera](REVIEW.md#camino-de-montaña--1470-under-review) with **Réglages → Audio → Guitare · Sprint**. Start a timed Sprint with sound on. Pause and resume, then earn five first-try successes. Listen for the conga joining the faster guitar. Switch the option off to return to the classic band.
 
 ## Follow an existing unit
 
