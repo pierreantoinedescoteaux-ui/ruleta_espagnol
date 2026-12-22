@@ -337,7 +337,7 @@ function startTrack(mode, points) {
   stopTrack();
   unlock();
   if (!ctx) return false;
-  const mix = {world: 1, session: 0.4, sprint: 0.82}[mode];
+  const mix = {world: 1, session: 0.4, sprint: 1}[mode];
   track = { mode, mix, points, output: bus(), next: ctx.currentTime + 0.055, index: mode==='sprint'?sprintBeat:0 };
   schedule();
   timer = setInterval(schedule, 40);

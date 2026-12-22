@@ -1,3 +1,5 @@
+import { feedbackTools } from './feedback.js';
+import { sentenceTerms } from "./sentence-terms.js";
 import { supplemental } from './rule-words.js';
 import { uniqueCards, topics } from './catalog.js';
 import { collections, facets, metadata } from './taxonomy.js';
@@ -8,7 +10,7 @@ import { wordHints } from './word-hints.js';
 import { eyeButton } from './known.js';
 import { lookupWords } from './lookup-index.js';
 
-const toucan = '<img src="assets/topics/animals.webp" alt="" width="44" height="44">';
+const searchIcon = '<svg width="23" height="23" aria-hidden="true"><use href="assets/symbols.svg#magnifying-glass"/></svg>';
 function link(text,url) {
   const a = document.createElement('a');
   a.textContent = text;
@@ -21,11 +23,11 @@ function link(text,url) {
 // A modal stacked above the active question holds the automatic advance clock.
 // Returning to the question never submits a reply or silently restarts the mic.
 export function setupLookup(st,persist,pauseMic) {
-  const cards = () => st.notebook.cards.concat(uniqueCards,supplemental);
+  const cards = () => st.notebook.cards.concat(uniqueCards,supplemental,sentenceTerms);
   const box = document.createElement('dialog');
   box.id = 'word-lookup';
   box.setAttribute('aria-labelledby','lookup-title');
-  box.innerHTML = `<div class="lookup-head">${toucan}<h2 id="lookup-title">Dico</h2>
+  box.innerHTML = `<div class="lookup-head"><h2 id="lookup-title">Dico</h2>
     <button aria-label="Fermer le dictionnaire">×</button></div>
     <div class="lookup-query">
       <input autofocus type="search" maxlength="140" aria-label="Mot en français, espagnol ou anglais"
@@ -36,6 +38,9 @@ export function setupLookup(st,persist,pauseMic) {
     <div class="lookup-list"><div role="status"></div><div class="lookup-hits"></div>
       <small class="lookup-credit"></small></div>`;
   const input = box.querySelector('input');
+  const hint=document.createElement('p');
+  hint.className='lookup-hint';
+  box.querySelector('.lookup-list').prepend(hint);
   const results = box.querySelector('.lookup-hits');
   const status = box.querySelector('[role=status]');
   const credit = box.querySelector('.lookup-credit');
@@ -137,6 +142,7 @@ export function setupLookup(st,persist,pauseMic) {
     results.replaceChildren();
     box.querySelector('.lookup-list').scrollTop = 0;
     const term = input.value.trim();
+    hint.hidden=!!term || !box.dataset.guide;
     const rows = term ? lookupWords(term,cards(),dictionary?.lookup(term)) : [];
     status.textContent = !term || rows.length ? '' : dictionary ? 'Aucun résultat. Ajoute une fiche avec +.' : 'Recherche…';
     rows.forEach(render);
@@ -146,13 +152,23 @@ export function setupLookup(st,persist,pauseMic) {
     if(input.value.trim())box.opener?.dispatchEvent(new Event('studyhelp'));
     search();
   };
-  async function open(owner) {
+  async function open(owner,guide=false) {
     if (box.open) return;
+    box.querySelector('.feedback-tools')?.remove();
+    if (guide) hint.after(feedbackTools(owner));
     pauseVoice();
     pauseMic?.();
     window.speechSynthesis?.cancel();
     owner.querySelector('.sprint-bar:not([hidden]) button:last-child:not([hidden])')?.click();
     box.opener=owner;
+    box.dataset.guide=guide?'yes':'';
+    input.autofocus=!guide;
+    box.querySelector('#lookup-title').textContent=guide?'Aide et dico':'Dico';
+    hint.textContent=owner.matches('.sprint')?'La course est en pause. Reprends-la quand tu veux.'
+      :owner.matches('#drill,#v-play')?'Conjugue pour la personne indiquée. Le menu permet de régler la longueur de la série.'
+      :owner.matches('.free-round')?'Touche un mot espagnol pour l’écouter ou le traduire. Choisis tes exercices dans le menu ☰.'
+      :owner.matches('.subject-home')?'Touche un compteur pour voir les mots, les verbes ou les dialogues du thème.'
+      :'Cherche un mot ou ajoute ta propre fiche avec +.';
     document.body.append(box);
     input.value = '';
     search();
@@ -164,28 +180,34 @@ export function setupLookup(st,persist,pauseMic) {
     if (box.open) search();
   }
 
-  function launcher(owner) {
+  function launcher(owner,guide=false) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'lookup-open';
-    button.title = 'Dictionnaire';
-    button.setAttribute('aria-label','Dictionnaire');
+    button.className = guide && owner!==document.body?'corner-help':'lookup-open';
+    button.title = guide?'Aide et dictionnaire':'Dictionnaire';
+    button.setAttribute('aria-label',button.title);
     button.setAttribute('aria-haspopup','dialog');
-    button.innerHTML = toucan;
-    button.onclick = () => open(owner);
+    button.innerHTML = guide?'?':searchIcon;
+    button.onclick = () => open(owner,guide);
     return button;
   }
-  document.getElementById('tabs').append(launcher(document.body));
+  document.getElementById('tabs').append(launcher(document.body,true));
   for (const id of ['v-play','v-done']) {
     const view = document.getElementById(id);
     view.querySelector('.quick-gear')?.before(launcher(view));
+    view.append(launcher(view,true));
   }
   // Exercise headers can be replaced between questions. Attach by the
   // existing gear instead of floating over a possible answer or a timer.
   function attach(dialog) {
     if (!dialog.open || dialog.matches('#quick-settings,.notebook-editor')) return;
     const gear = dialog.querySelector('.quick-gear');
-    if (gear && !gear.parentNode.querySelector('.lookup-open')) gear.before(launcher(dialog));
+    if (gear && !gear.parentNode.querySelector('.lookup-open')){
+      gear.before(launcher(dialog));
+      // The help shortcut belongs to the active dialog's top layer. Keeping
+      // it in the header also prevents duplicate buttons on replaced turns.
+      gear.after(launcher(dialog,true));
+    }
   }
   new MutationObserver(records=>{
     for (const {target} of records) if (target instanceof HTMLDialogElement) attach(target);

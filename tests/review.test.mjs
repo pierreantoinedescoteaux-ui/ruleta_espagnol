@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkWord, dueWords, practiceWords, recordWord } from '../js/review.js';
+import { observeRecall } from '../js/recall.js';
+import { sentenceCards } from '../js/sentence-memory.js';
+import { checkWord, dueWords, practiceWords, recordWord, validEvidence, evidenceFor } from '../js/review.js';
 import { uniqueCards } from '../js/catalog.js';
 import { load, exportData, importData } from '../js/store.js';
 import { keyFor } from '../js/stars.js';
@@ -22,9 +24,9 @@ test('misses, stars and scheduled words can be studied even with fewer than four
   assert.deepEqual(dueWords(st,uniqueCards,midnight(1)),[a,b,c]);
   assert.deepEqual(practiceWords(st,[b],now),[b]);
   assert.deepEqual(practiceWords(st,uniqueCards,now).slice(0,2),[a,b]);
-  assert.equal(practiceWords(st,uniqueCards,now).length,10);
-  st.settings.spins=15;
   assert.equal(practiceWords(st,uniqueCards,now).length,15);
+  st.settings.spins=10;
+  assert.equal(practiceWords(st,uniqueCards,now).length,10);
   assert.equal(st.course,0);
   assert.deepEqual(st.items,{});
 });
@@ -70,4 +72,26 @@ test('all cards can be answered and learners get distinct article and accent fee
   assert.equal(checkWord('la agua',{es:'el agua'}),'article');
   assert.equal(checkWord('máquina',{es:'la máquina'}),'article');
   assert.equal(checkWord('tinto y pan',{es:'un tinto'}),'miss');
+});
+
+test('context evidence is optional and bounded',()=>{
+  for(const context of [0,1,2,3])assert.ok(validEvidence({word:{shown:true,context}}));
+  for(const context of [-1,4,true,'1',1.5,null])assert.equal(validEvidence({word:{context}}),false);
+});
+
+test('a recalled gap, model, or hint cannot promote visible words as independently produced',()=>{
+  const st=load(), model='Estamos cerca del puente.';
+  const cards=sentenceCards(st,model);
+  const target=cards.find(c=>c.es==='cerca del puente');
+  const bridge=cards.find(c=>c.es==='el puente');
+  assert.ok(target && bridge);
+  observeRecall(st,target,model,'',target.es);
+  assert.deepEqual(evidenceFor(st,bridge),{shown:true,incidental:true});
+  observeRecall(st,target,model,'','');
+  assert.deepEqual(evidenceFor(st,bridge),{shown:true,incidental:true});
+  observeRecall(st,target,model,'',model);
+  assert.deepEqual(evidenceFor(st,bridge),{shown:true,context:1});
+  assert.deepEqual(evidenceFor(st,target),{});
+  assert.deepEqual(st.wordReview,{});
+  assert.deepEqual(importData(exportData(st)).evidence,st.evidence);
 });

@@ -1,0 +1,201 @@
+// Compare whole, reviewed spans. Never search a learner's text for a loose
+// fragment and then infer a bad tense or a missed meaning from its position.
+import { conjugate } from './conjugate.js';
+import { TENSES } from './verbs.js';
+import { resolveVerb } from './verb-roster.js';
+import { acceptedAccent, compareAnswer } from './correction.js';
+import { sentenceCards, wordReading } from './sentence-memory.js';
+import { recordWord } from './review.js';
+import { grade, itemKey } from './store.js';
+import { keyFor } from './stars.js';
+import { queueRepair } from './repairs.js';
+
+const tokens=s=>Array.from(s.matchAll(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu),m=>({
+  raw:m[0],value:m[0].normalize('NFC').toLowerCase(),start:m.index,end:m.index+m[0].length,
+}));
+const signature=s=>tokens(s).map(t=>t.value).join(' ');
+const negation=/^(no|nunca|jamás|tampoco|sin|nada|nadie)$/;
+const pronoun=/^(yo|tú|él|ella|usted|nosotros|nosotras|ustedes|ellos|ellas|me|te|se|nos)$/;
+const formKey=({inf,tense,person})=>itemKey(inf,tense,person);
+const isForm=({inf,tense,person})=>resolveVerb(inf) && Object.hasOwn(TENSES,tense) &&
+  Number.isInteger(person) && person>=0 && person<5;
+const spelling=(actual,expected)=>{
+  const diff=compareAnswer(actual,expected);
+  return diff.kind==='typo' || (diff.kind==='accent' && acceptedAccent(actual,expected));
+};
+
+// The prompt can ask about a habit with « salgo a + infinitif ». When the
+// answer uses « yo siempre + infinitif » and keeps the *entire* remainder,
+// show the conjugation of the learner's verb, not a spurious lapse on salir.
+export function habitModel(row,text){
+  if(row.inf)return;
+  const line=/^Yo salgo a (\p{L}+) (.+)$/iu.exec(row.es);
+  if(!line || signature(text)!==signature('Yo siempre '+line[1]+' '+line[2]))return;
+  const verb=resolveVerb(line[1]);
+  if(verb)return 'Yo siempre '+conjugate(verb,'pres')[0]+' '+line[2];
+}
+
+function uniqueForm(es,token){
+  const {card}=wordReading({word:token.raw,before:es.slice(0,token.start),after:es.slice(token.end)});
+  const verb=card && resolveVerb(card.es,card);
+  if(!verb || verb.inf===token.value)return;
+  // Syncretic forms such as caminamos need the explicit tense from a template.
+  const forms=[];
+  for(const tense of Object.keys(TENSES)){
+    conjugate(verb,tense).forEach((surface,person)=>{
+      if(surface===token.value)forms.push({inf:verb.inf,tense,person});
+    });
+  }
+  if(forms.length===1)return forms[0];
+}
+
+function spans(row,es,card,model){
+  const slots=new Map(),occupied=new Set();
+  function insert(surface,info){
+    if(!surface)return;
+    const words=tokens(surface);
+    const at=model.flatMap((_,i)=>words.length && words.every((t,j)=>model[i+j]?.value===t.value)?[i]:[]);
+    if(at.length!==1 || words.some((_,j)=>occupied.has(at[0]+j)))return;
+    const i=at[0],end=i+words.length;
+    for(let j=i;j<end;j++)occupied.add(j);
+    const label=es.slice(model[i].start,model[end-1].end);
+    slots.set(i,{...info,i,end,surface:label});
+  }
+  if(row.answer)insert(row.answer,{primary:true,card:row.inf?undefined:card,
+    form:row.inf && isForm(row)?row:undefined,contrasts:row.options});
+  for(const support of row.support || [])insert(support.surface,support);
+  for(const form of [...(row.forms || []),...Object.values(row.slots || {})]){
+    if(isForm(form))insert(conjugate(resolveVerb(form.inf),form.tense)[form.person],{form});
+  }
+  for(const [i,token] of model.entries()){
+    if(occupied.has(i))continue;
+    const form=uniqueForm(es,token);
+    if(form)insert(token.raw,{form,inferred:true});
+  }
+  // Allow an explicit review of an unambiguous supporting sense. Its presence
+  // in the model alone is never enough to establish a vocabulary error.
+  for(const card of sentenceCards({},es).sort((a,b)=>b.es.length-a.es.length))insert(card.es,{card});
+  for(const [i,t] of model.entries())if(!occupied.has(i))slots.set(i,{i,end:i+1,surface:t.raw});
+  return [...slots.values()].sort((a,b)=>a.i-b.i);
+}
+
+function candidates(part){
+  const forms=part.form && resolveVerb(part.form.inf);
+  const verbs=forms?[forms.inf,...Object.keys(TENSES).flatMap(t=>conjugate(forms,t))]:[];
+  return [[part.surface,'exact'],...verbs.map(s=>[s,'error']),
+    ...(part.contrasts||[]).map(s=>[s,'error']),...(part.forms||[]).map(s=>[s,'agreement'])];
+}
+
+// A finite, ordered alignment. Only authored replacements and known
+// inflections may change the length of a span. An unknown clause invalidates
+// automatic negatives, without hiding the pieces available for manual review.
+export function answerParts(row,text,card,es=row.es){
+  if(!text || !es || text.length>600 || es.length>500)return;
+  const model=tokens(es),attempt=tokens(text);
+  if(model.length<2 || !attempt.length || model.length>65)return;
+  const polarity=words=>words.filter(t=>negation.test(t.value)).map(t=>t.value).join(' ');
+  if(polarity(model)!==polarity(attempt))return;
+  const parts=spans(row,es,card,model);
+  let cursor=0;
+  for(const part of parts){
+    const {i,end,surface}=part;
+    const matches=candidates(part).map(([s,kind])=>({words:tokens(s),kind})).filter(({words})=>
+      words.length && words.every((word,j)=>word.value===attempt[cursor+j]?.value));
+    const valid=matches.find(m=>m.kind==='exact') || matches.sort((a,b)=>b.words.length-a.words.length)[0];
+    const length=valid?.words.length || end-i;
+    const actual=attempt.slice(cursor,cursor+length);
+    part.actual=actual.map(t=>t.raw).join(' ');
+    part.kind=valid?.kind || (actual.length===length && spelling(part.actual,surface)?'slip':'unknown');
+    if(part.kind!=='exact'){
+      if(pronoun.test(model[i].value) || pronoun.test(actual[0]?.value))return;
+      const offsets=model.slice(i,end).filter((t,j)=>t.value!==actual[j]?.value);
+      // A repair is always one token from the original bilingual model.
+      if(offsets.length===1){
+        const t=offsets[0];
+        part.repair={expectedWord:t.raw,expectedRange:[t.start,t.end]};
+      }
+    }
+    cursor+=length;
+  }
+  const changes=parts.filter(p=>p.kind!=='exact');
+  const clear=cursor===attempt.length && !changes.some(p=>p.kind==='unknown');
+  if(!changes.length && !clear)return;
+  const target=parts.find(p=>p.primary);
+  for(const part of changes)part.review=clear?part.kind:'ignore';
+  return {es,fr:row.fr,parts,changes,target,clear};
+}
+
+// An open choice has no default 'wrong' meaning. Only offer a correction
+// when one reviewed line is identifiable. Never use the partner's prompt.
+export function dialogueParts(turn,text){
+  const matches=new Map();
+  const allowed=turn.options.flatMap((option,index)=>turn.target==null || turn.target===index?[index]:[]);
+  for(const index of allowed){
+    const option=turn.options[index];
+    for(const es of [option.es,...option.alternatives || []]){
+      const plan=answerParts({...option,es,forms:turn.grammar?[turn.grammar]:[]},text);
+      if(plan?.clear && !plan.changes.length)return;
+      if(plan?.clear)matches.set(signature(es),{...plan,index});
+    }
+  }
+  if(matches.size===1)return [...matches.values()][0];
+  if(matches.size || allowed.length!==1)return;
+  const [index]=allowed;
+  const plan=answerParts({...turn.options[index],forms:turn.grammar?[turn.grammar]:[]},text);
+  if(plan?.changes.length)return {...plan,index};
+}
+
+export function applyParts(st,plan,{repairs,assisted=false,dialogue=false}={}){
+  const seen=new Set();
+  const {es,fr,parts,clear}=plan;
+  for(const part of parts){
+    const {review,form,card}=part;
+    if(part.kind==='exact'){
+      // Correct supporting words get context in observeMatches(). Do not
+      // promote an inferred verb, a choice, or a sentence seen with help.
+      if(!form || part.inferred || !clear || assisted || dialogue)continue;
+    } else if(!review || review==='ignore')continue;
+    const key=form?formKey(form):card?keyFor(card.source || card):null;
+    if(key && seen.has(key))continue;
+    if(key)seen.add(key);
+    if(form && (review==='error' || part.kind==='exact')){
+      grade(st,key,review==='error'?0:3,{count:false});
+      continue;
+    }
+    if(card)recordWord(st,card,review==='error'?'miss':'corrected');
+    if(part.repair)queueRepair(st,es,part.repair,fr,repairs);
+  }
+}
+
+// A correction can only reduce a penalty or select a review. It cannot
+// manufacture an independent success. Nothing here persists learner text.
+export function showParts(parent,plan){
+  const box=document.createElement('div');
+  box.className='answer-parts';
+  const tip=document.createElement('small');
+  tip.textContent=plan.clear?'Ajuste les points à revoir.':'Choisis les points à revoir.';
+  box.append(tip);
+  for(const part of plan.changes){
+    if(!part.repair && !part.card && !part.form)continue;
+    const label=document.createElement('label');
+    const word=document.createElement('span');
+    word.lang='es';
+    word.textContent=part.surface;
+    const select=document.createElement('select');
+    for(const [key,name] of [['ignore','Ignorer'],['slip','Petite faute'],['error','À revoir']])
+      select.add(new Option(name,key));
+    function paint(){
+      part.review=select.value;
+      label.dataset.review=part.review;
+    }
+    select.value=part.review==='agreement'?'slip':part.review;
+    select.onchange=paint;
+    paint();
+    label.append(word,select);
+    box.append(label);
+  }
+  if(box.children.length>1){
+    parent.append(box);
+    return box;
+  }
+}

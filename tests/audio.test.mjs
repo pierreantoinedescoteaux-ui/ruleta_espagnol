@@ -132,6 +132,21 @@ test('sprint layers use real samples, without starting multiple clocks', async t
   assert.equal(timers.size, 0);
 });
 
+test('Sprint follows the music slider up to unity without replacing the band', async t=>{
+  const {audio,buses,timers}=await fixture(t);
+  audio.startSprintMusic(0);
+  const [track]=buses;
+  assert.equal(track.gain.value,.6);
+  audio.configureAudio({musicVolume:100});
+  audio.startSprintMusic(4);
+  assert.equal(track.gain.value,1);
+  audio.configureAudio({musicVolume:25});
+  assert.equal(track.gain.value,.25);
+  assert.equal(buses.length,1);
+  assert.equal(timers.size,1);
+  audio.stopSprintMusic();
+});
+
 test('Sprint keeps a quiet instrumental pulse while listening and reading aloud', async t=>{
   const {audio,hits,buses,speech,timers,run}=await fixture(t);
   audio.configureAudio({musicVolume:50});

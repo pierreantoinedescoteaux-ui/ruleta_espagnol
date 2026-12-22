@@ -1,0 +1,25 @@
+.tier {--rim:#bc744a;--pale:#ffe4cf;border:2px solid var(--rim);border-radius:18px;margin:0 0 12px;padding:10px}
+.tier[data-tier="2"] {--rim:#8c8394;--pale:#efeaf2}
+.tier[data-tier="3"] {--rim:#d49616;--pale:#ffe69c}
+.tier[data-tier="0"] {--rim:#6b9989;--pale:#d8f6eb}
+.tier h3,.free-book .tier h3 {background:var(--pale);border-radius:9px;margin:0 0 8px;padding:2px 10px;color:var(--plum);font:800 19px 'Baloo 2',sans-serif}
+.tier h4 {margin:12px 0 4px;color:var(--teal)}
+.tier-filters,.subject-modes .quiz-body {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tier-filters {position:sticky;top:0;z-index:1;background:var(--cream,#fff8e8);padding:2px 0 10px}
+.tier-filters select {min-width:0;max-width:100%;padding:0 8px;height:44px;border:1px solid #bfa89b;border-radius:12px;background:white;color:var(--plum);font:800 15px Nunito,sans-serif}
+.tier details[data-state] summary {border-left:4px solid transparent;padding-left:8px}
+.tier details[data-state="mastered"] summary {border-color:#008b70}
+.tier details[data-state="seen"] summary {border-color:#eeac29}
+.tier button.scenario-entry {display:flex;justify-content:space-between;text-align:left;align-items:center;gap:6px;width:100%;min-height:48px;border:1px solid #ddcdbc;background:white;color:var(--plum);font-size:16px;margin-top:6px;padding:8px 12px;border-radius:12px}
+.tier button.scenario-entry.suggested {background:#cef2e5;border-color:var(--teal);color:#004f46}
+.tier button.scenario-entry[data-ready=false] {background:#f4eee6;border-color:#dfd1c4;color:#695969}
+.scenario-entry[data-ready=false] small:last-of-type {font-weight:700;font-size:13px}
+.scenario-entry small {display:inline-block;margin-right:7px;font-size:13px;font-weight:800}
+.scenario-entry span {display:flex;flex-wrap:wrap;align-items:center;column-gap:6px}
+.scenario-entry b {white-space:nowrap}
+.subject-advanced {grid-column:1/-1}
+.scene-progress {display:block;margin:8px 0;font-weight:850;color:#9bf5d6}
+.scene-test {font-weight:800;color:var(--teal);font-size:14px;padding-block:5px}
+.round-result .talk-coverage {text-align:left;width:100%;font-size:15px;overflow-wrap:anywhere}
+.talk-coverage summary {cursor:pointer;color:var(--teal);font-weight:800;line-height:44px}
+.round-result .talk-coverage p {font-size:15px;line-height:1.35;margin:2px 0 8px}

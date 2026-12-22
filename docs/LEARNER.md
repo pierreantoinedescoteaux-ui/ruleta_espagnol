@@ -2,6 +2,30 @@
 
 These are current instructions from the learner. A newer explicit correction wins. Keep unresolved ideas and tester impressions separate. Update the relevant line when a preference changes and retain the reason when it affects implementation. Use [early interviews](CONTEXT.md) for background.
 
+## Review decisions
+
+- Preserve a primary guided position when someone explores advanced dialogue. Learn, review and explicitly chosen exercises have different purposes. In ordinary review, choose the challenge per meaning, share the decision across subjects, and introduce new vocabulary before perfect mastery. Keep visible pace separate from earned proficiency.
+- Treat a missing acute accent as accepted with the correct form and normal continuation. Do not infer a pronunciation problem from dictation. Compare endings across families, teach repeated patterns, and practise the isolated missed word only when the phrase supports it. The [third phone review](PRACTICE-REVIEW.md) and [R61–76](REVIEW.md#third-phone-review--ritmo-1440) preserve the edge cases and later requests.
+
+- Use direct multi-select for practice targets. Keep scalar controls for a setting like round length. Open quick settings collapsed with practice first. Make identical regular endings easy to spot without combining the records.
+- Let me stop midway and save what I did. Keep Tableau accessible and treat looking up the answer as guided help. Use one ordinary round length, usually 15. Try up to 10 on a new tense or verb–tense pair without extra start buttons.
+
+- For the [second phone review](PRACTICE-REVIEW.md), use one tap to resume, a separate tap on the title to browse, and keep help as a bottom-right question mark. Back, title, dictionary and a menu share the exercise header. Exercise choices live in the menu and share the same multi-select as the compact control. Group settings and preserve drafts.
+- Prefer all regular endings at one tense with a test to skip known patterns. Revisit previously practised verbs by weakness and retention. Start at one regular contrast in three for exceptions. Prefer advancing through core tenses over requiring mastery of every person.
+- Keep a substantial set of meanings together through bilingual introduction, choices, memory and any compatible dialogue. Shift toward review when needed. Protect credit for correct parts and make corrections editable. Use the [selection guide](MECHANISMS.md) when discussing numbers and tuning.
+
+- For long autonomous sessions, keep a short, testable record of specific learner decisions, examples, exceptions and remaining gaps in the repository. Prioritize the complete practice flow, verbs, a reusable data structure and working Bronze pilots before filling the whole dictionary or adding advanced conversations. Keep a separate personal trial until release.
+- Prioritize fresh phone feedback ahead of the older roadmap. Start with transferable verb proficiency, replayable conversations and consistent practice screens. Keep the city map for later.
+- Show the infinitive and meaning when the conjugation family is familiar. Keep lexical knowledge separate. For several missing skills recommend relevant units, starting with regular families and then irregular forms for that subject. Offer immediate help when only one form is missing and keep a way to continue.
+- A choice only establishes exposure. Identifiable words in an independently produced sentence build partial evidence across topics. Later recall is required for mastery. When practice is easy, raise novelty automatically, suggest the next mode and let the learner stay in the current mode with more content. Recognize acceleration with a compact visual and sound.
+- Demonstrate the same goal with changing facts, question forms, reactions and nested choices. Use three guided levels with temporary manual switching. After mastery, Libre should favor weaker scenarios first and weaker meanings within them. Keep private story outlines on the backlog.
+- Open subjects, situations and categories on a shared progress screen with one-tap resume. Show verbs, other words and available dialogues separately, group the book by Bronze, Argent and Or, and offer links to related situations, categories and narrower groups. A vocabulary category can end at recall.
+- Give one word meaning multiple context links where appropriate. A broad descriptor need not be tagged for every possible place. A template must combine class, category, compatible sense, grammatical form and any required context before weighting proficiency. Keep imports and conservative batch review repeatable.
+- Report work in three areas with stable IDs. Distinguish saving a requirement from implementing it, verifying it, staging a trial, releasing it and receiving learner sign-off.
+
+- Follow the standing [pushback preference](../AGENTS.md#working-preference), especially on learning style. Keep the learner’s goal across changes in how it is implemented.
+- In every format distinguish seeing a word, producing it in context and recalling it later. A known form should make later dialogues easier to reach. A missing supporting word should lead to its own repair. Start with the [Vuelta feedback and test plan](RITMO.md).
+
 ## From a conversation to practice
 
 - Give the rules library a home shortcut, Lexique entry, search and relevant contextual links. Keep all three research catalogs expandable. Group related lessons, teach a few thoroughly and design a fitting test for each skill. Recognize a meaningful choice first, then speak or write without help. Introduce mixed practice after individual success. Never add filler options.
@@ -13,6 +37,8 @@ These are current instructions from the learner. A newer explicit correction win
 - Keep optional CEFR evidence separate from learner proficiency. Unknown levels may stay blank.
 
 ## Practising
+
+- Keep the compact bilingual reminder. A few recently encountered words should be quick to scan and put back into use. The learner also suggested trying this format for a small new concept. Treat that extension as an experiment, and check unaided use after a delay.
 
 - A returning learner should be able to produce several real sentences in one coherent visit. Recommend one session and keep shortcuts to specific tools. Preserve the swipeable verb table, Roulette and the musical Sprint. Let the learner go straight to any tense or later lesson without declaring the earlier ones learned.
 - Lead with speech or writing when the goal is producing a sentence. Keep assembly available as support. Contextual contrasts can still use meaningful choices. Treat fatigue as a reason to verify a problem before making an irreversible change. Keep earlier working versions within reach.
@@ -58,7 +84,7 @@ These are current instructions from the learner. A newer explicit correction win
 
 - For pronunciation, teach a physical gesture with tongue position and airflow, use a diagram or animation where seeing the movement helps, give a short troubleshooting cue for a French speaker, then practice a sound in words and sentences. See [the R pilot](PHONETICS.md). Keep ear training distinct from scoring the learner’s speech.
 - French is the teaching language. Target conversational Latin American Spanish, especially Colombia. Keep familiar English search terms and preserve English glosses when available. Speak already covers free-form conversation. Ruleta should close vocabulary and grammar gaps.
-- Design for daily personal use. Prefer a familiar icon or one clear keyword for routine controls. Use icon-only main navigation, including a gear for settings. Put search in the upper right. Skip onboarding copy and repeated instructions. Keep useful language explanations, translations and safety notices.
+- Design for daily personal use. Prefer a familiar icon or one clear keyword for routine controls. Use icon-only main navigation, including a gear for settings. Put search in the upper right. Skip repeated instructions in daily use. Keep optional verb catch-up separate from the [future first visit for new learners](FEATURES.md#onboarding-ideas). Keep useful language explanations, translations and safety notices.
 - Start on a useful question. Keep the book and reusable swipeable conjugation table close. Show translations. Allow fast review of the explanation before a try when needed. Avoid interrupting a vocabulary round with a grammar lecture.
 - Make home a compact entry to general learning and independent verb, vocabulary and situation practice. Treat contexts as broader than word categories. Keep the four venue modes reusable elsewhere. Use the Colombia map for the comprehensive curriculum. Give Verbes a separate progression. A simple path and a Medellín workshop are options. Keep the legacy travel lessons under Histoires.
 - Teach new target words before testing them. Prefer optional lightweight open images for concrete words when appropriate. Avoid generating individual vocabulary illustrations.
@@ -104,10 +130,13 @@ These are current instructions from the learner. A newer explicit correction win
 
 ## Working together
 
+- Use permanent numbered questions in ordinary chat text only. Never open an interactive answer form or send a follow-up notification while I am writing, dictating or answering. Post the questions once at the end of a turn, then yield to me. Preserve the wording and numbering and allow several replies. Save received decisions without interrupting. Wait for me to explicitly say I am done before continuing the interview or finalizing affected decisions. An absent reply, a pause or a vanished draft is never approval.
+
 - For complex features, propose a direction and batch meaningful questions with recommended answers in numbered chat text. Let the learner finish replying across messages. Follow the [shared planning habit](../AGENTS.md#before-a-complex-feature-or-sprint). Handle routine work directly.
 
 - Deliver substantial, related batches. Plan at meaningful boundaries, accept feedback during a batch, use targeted checks within it and share an integrated result. Avoid repeating uploads, full test suites and handoffs for each small edit. Follow [coordination](../AGENTS.md#coordination) in Codex and Claude Code.
 - One coordinator handles parallel work and reviews conflicts. Keep valuable existing work. Reuse scripts, well-licensed data, libraries and assets first. Save effort where the result is equivalent.
 - Scale the variety of content, exercises, places and scenes. Keep it useful for one learner with local progress. No need to build multi-user infrastructure.
 - Work autonomously through related changes and verification. Save rollback points. Ask only for meaningful product or creative decisions, required permission or a genuine blocker. Keep a test build stable while feedback comes in.
+- Let me record feedback quickly on the installed phone, including offline. A thumb is enough. Keep optional notes and a downloadable list under settings. Turn repeated content mistakes into checks for the next vocabulary or subject author.
 - Simulated learner feedback can surface unanswered questions. It has no authority to reverse these decisions or define a new preference.

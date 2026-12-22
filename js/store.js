@@ -36,7 +36,9 @@ export function previewSeed(keys,storage){
 const DAY = 86400000;
 
 export const DEFAULT_SETTINGS = {
-  advanceSeconds: 3, autoMic: true, worldMusic: false, sessionMusic: false, musicVolume: 60,
+  reviewChoices:1, reviewMisses:2, reviewSentences:2, reviewFresh:60,
+  shortFirst:true, contrastEvery: 3, reviewShare: 25, choiceGoal: 80, recallGoal: 75,
+  paceBand: '60-80', advanceSeconds: 3, autoMic: true, worldMusic: false, sessionMusic: false, musicVolume: 60,
   spins: defaultLength, goal: 20, mode: 'voice', autoplay: true, spokenCheers: false, rate: 'normal', sound: true,
   tenses: { pres: true, pret: true, irA: true, fut: true, cond: false }, pool: VERBS.length,
 };
@@ -147,9 +149,37 @@ export function countPractice(st, now = new Date()) {
 export const itemKey = (inf, tense, f) => `${inf}|${tense}|${f}`;
 
 // Grades: 0 Raté, 1 Hésitant, 2 Ok à revoir, 3 Facile
-export function grade(st, key, g, {count = true} = {}) {
+export function grade(st, key, g, {count = true, assisted = false} = {}) {
   const now = Date.now();
   const it = st.items[key] || { i: 0, e: 2.5, n: 0, l: 0 };
+  // Supported production is useful practice, but it cannot promote an
+  // earlier miss or replace independent evidence with a weaker grade.
+  if(assisted && g>=2){
+    if(it.g===undefined || it.supported){
+      it.g=2;
+      it.supported=true;
+      it.s=now;
+      it.d=now+10*60000;
+    }
+    it.n++;
+    st.items[key]=it;
+    st.total++;
+    if(count)countPractice(st,new Date(now));
+    return it;
+  }
+  delete it.supported;
+  const retained=it.g===3 && Array.isArray(it.recallDays) && it.recallDays.length>=2;
+  if(retained && g<=1)it.isolatedMiss=true;
+  else delete it.isolatedMiss;
+  if(g===3){
+    const prior=Array.isArray(it.recallDays) ? it.recallDays :
+      it.g===3 && Number.isSafeInteger(it.s) ? [today(new Date(it.s))] : [];
+    it.recallDays=[...new Set([...prior,today(new Date(now))])].slice(-2);
+  }
+  if(g===0 && !it.isolatedMiss){
+    it.lastLapseDay=today(new Date(now));
+    it.recallDays=[];
+  }
   it.n++; it.g = g; it.s = now;
   if (g === 0) { it.l++; it.i = 0; it.e = Math.max(1.3, it.e - 0.2); it.d = now + 10 * 60000; }
   else if (g === 1) { it.i = 1; it.e = Math.max(1.3, it.e - 0.15); it.d = now + DAY; }
@@ -190,7 +220,7 @@ function wpick(list) {
 const subjectFor = (f) => wpick(SUBJECTS.filter((s) => s.f === f));
 
 // A session = a queue picker. Missed items come back 3 spins later, "Hésitant" ones 6 spins later.
-export function makeSession(st, { review = false, infinitives } = {}) {
+export function makeSession(st, { review = false, infinitives, carry } = {}) {
   const S = st.settings;
   const tenses = Object.keys(S.tenses).filter((t) => S.tenses[t]);
   if (!tenses.length) tenses.push('pres');
@@ -210,9 +240,11 @@ export function makeSession(st, { review = false, infinitives } = {}) {
       tenses.includes(key.split('|')[1]) && it.d<=Date.now())
     .sort(([,a],[,b])=>Number(b.g<=1)-Number(a.g<=1) || a.d-b.d).map(([key])=>key) : [];
   const pending = [];
-  const relearn = [];
-  let last = '';
-  let n = 0;
+  const relearn = (Array.isArray(carry?.relearn)?carry.relearn:[]).filter(r=>
+    r && typeof r.key==='string' && activeKey(all,r.key) && okVerb(r.key.split('|')[0]) &&
+    Number.isInteger(r.at) && r.at>0 && r.at<=36).slice(0,30);
+  let last = carry?.last || '';
+  let n = carry?.n || 0;
 
   function fromKey(k) {
     const [inf, tense, f] = k.split('|');
@@ -221,6 +253,7 @@ export function makeSession(st, { review = false, infinitives } = {}) {
   }
 
   return {
+    snapshot:()=>({n,last,relearn:[...relearn]}),
     requeue(key, g) { if (!review && g <= 1) relearn.push({ key, at: n + (g === 0 ? 3 : 6) }); },
     next() {
       if (review) {

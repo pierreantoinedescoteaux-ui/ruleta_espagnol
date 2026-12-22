@@ -1,11 +1,21 @@
+import { tagFeedback } from './feedback.js';
+import { reviewFormat } from './adaptive-review.js';
+import { dialogueList, dialogueSuggestion, openScenario, openPass } from './topic-study.js';
+import { pickDialogue, unitSwipe } from './topic-view.js';
+import { afterDialogue } from './scenario-progress.js';
+import { verbPlan, practiceOrder, prepareExchange, dialoguePlan } from './verb-prep.js';
+import { observeSentence } from './sentence-memory.js';
+import { showPartPractice } from './part-practice.js';
 import { priority } from './coach.js';
 import { showIssue } from './coach-ui.js';
 import { mistakes } from './mistakes.js';
 import { pathNudge } from './path.js';
+import { makePass, selectBatch, readPass, savePass, markPass, passResult, showStudyPage, studyHelp } from './guided-pass.js';
 import { rememberTopic } from './next-step.js';
 import { roundLength } from './rounds.js';
 import { wordCue, showGap, progressiveHint } from './word-cue.js';
-import { memoryGroups } from './memory.js';
+import { memoryGroups, memoryPack } from './memory.js';
+import { mountRelatedBooks } from './related-books.js';
 import { withLibrary } from './library.js';
 import { topics as catalogTopics } from './catalog.js';
 import { allows, flowModes, feedbackExample } from './group-practice.js';
@@ -14,28 +24,29 @@ import { socialExchange, socialRoles } from './social.js';
 import { wordGroups } from './word-building.js';
 import { eyeButton, studyEntry } from './known.js';
 import { relatedCard } from './rule-links.js';
-import { createFlow, activeFilters } from './flow.js';
+import { createFlow, activeFilters, stageSuggestion, paceTracker, reviewFirst } from './flow.js';
 import { sentenceTarget } from './free-engine.js';
 import { progression, levelNames } from './levels.js';
 import { flowControls } from './flow-controls.js';
 import { createExchange } from './exchange.js';
-import { mountExchange } from './exchange-ui.js';
+import { mountExchange, prepareDialogue } from './exchange-ui.js';
 import { assessTurn, applyTurn } from './flow-feedback.js';
+import { showParts } from './answer-parts.js';
 import { targetLabel } from './target-kind.js';
-import { contextNotice, compareAnswer, renderCorrection } from './correction.js';
+import { contextNotice, acceptedAccent, compareAnswer, renderCorrection } from './correction.js';
 import { playAnswer } from './playback.js';
 import { grade, itemKey, today, countPractice } from './store.js';
 import { packs } from './free-data.js';
-import { verbButton, verbPage } from './verb-sheet.js';
+import { verbButton, verbPage, showTable, tableExample } from './verb-sheet.js';
 import { guidance } from './lesson.js';
 import { hint, explain } from './conjugate.js';
 import { resolveVerb } from './verb-roster.js';
-import { TENSES } from './verbs.js';
+import { TENSES, SUBJECTS } from './verbs.js';
 import { sprintAvailability } from './sprint-plan.js';
 import { openSprint } from './sprint.js';
 import { pauseVoice, choiceIndex, voiceInput, voiceChoices, quickWord } from './voice-input.js';
-import { needsArticle, recordWord, sprintReady } from './review.js';
-import { introduce } from './introduce.js';
+import { needsMeaning, needsArticle, recordWord, sprintReady, observe } from './review.js';
+import { afterIntro, introduce } from './introduce.js';
 import { sfx, speak, hasVoice } from './audio.js';
 import { openRecall, repairButton } from './recall.js';
 import { mountPlacement } from './placement.js';
@@ -68,68 +79,188 @@ export function shell(title,cls) {
   return {dialog,body};
 }
 
+// One compact recommendation per skill, plus the full inventory on demand.
+export function verbNudge(parent,st,save,forms,{inventory=false,resume,skip}={}){
+  const plan=verbPlan(st,forms);
+  if(!plan.rows.length || !inventory && !plan.gaps.length && !plan.meanings.length)return;
+  const host=add(parent,inventory?'details':'div','','form-plan');
+  let suggestedSkills;
+  const help=()=>{
+    pauseVoice();
+    window.speechSynthesis?.cancel();
+    host.closest('dialog')?.dispatchEvent(new Event('studyhelp'));
+  };
+  function unit({inf,tense,person}){
+    help();
+    document.dispatchEvent(new CustomEvent('practiceskill',{detail:{inf,tense,person,resume,suggestedSkills}}));
+  }
+  function quick(row) {
+    help();
+    if(row.card){
+      observe(st,row.card,'shown');
+      save();
+    }
+    miniLesson(row,st,save,{prep:true});
+  }
+  let filter;
+  if(inventory){
+    host.classList.add('form-inventory');
+    add(host,'summary','Conjugaisons');
+    filter=add(host,'select','');
+    filter.setAttribute('aria-label','Maîtrise des conjugaisons');
+    if(plan.gaps.length)filter.add(new Option('En priorité','next'));
+    for(const [value,text] of [['','Tous'],['weak','À préparer'],['ready','Déjà pratiqués']])filter.add(new Option(text,value));
+    filter.onchange=()=>draw(verbPlan(st,forms));
+    host.ontoggle=()=>{
+      if(!host.open || !host.isConnected)return;
+      help();
+      draw(verbPlan(st,forms));
+    };
+  }else{
+    const head=add(host,'div','','prep-head');
+    add(head,'b',plan.gaps.length?'Verbes · '+plan.gaps.length+' à préparer':'Sens à découvrir');
+    if(skip)button(head,'Passer',()=>{host.remove();skip()},'prep-skip');
+  }
+  const list=add(host,'div','','form-list');
+  function draw({rows,gaps,meanings},all=false){
+    list.replaceChildren();
+    suggestedSkills=gaps.map(r=>r.id);
+    const scope=filter?.value ?? 'next';
+    const compact=!inventory && gaps.length>1;
+    const selected=scope==='next' ? (all ? gaps : gaps.slice(0,3)) : rows;
+    for(const row of selected){
+      const {inf,tense,person,ready,score,ending,irregular,card,fr}=row;
+      if(scope==='weak' && ready || scope==='ready' && !ready)continue;
+      const block=add(list,'div','','form-nudge'+(compact?' prep-compact':''));
+      const copy=add(block,'div','','form-copy');
+      const pattern=irregular ? 'Irr.' : '-'+ending.toUpperCase();
+      const title=TENSES[tense].fr.split(' (')[0];
+      add(copy,'b',inf+(fr?' · '+fr:''));
+      const subject=SUBJECTS.find(p=>p.f===person).s;
+      add(copy,'small',pattern+' · '+title+' · '+(compact?'':subject+' · ')+score+' %');
+      block.append(verbButton(inf,{tense,person,card,onOpen:help,label:compact?'':'Tableau'}));
+      const short=button(block,compact?'Essai':'Essayer ici',()=>quick(row),'quiz-back');
+      short.setAttribute('aria-label','Essayer ici · '+inf+' · '+title+' · '+subject);
+      const lesson=button(block,'Unité ›',()=>unit(row),'quiz-back prep-unit');
+      lesson.setAttribute('aria-label','Unité · '+inf+' · '+title+' · '+subject);
+    }
+    if(!inventory){
+      if(gaps.length>3 && !all)button(list,'Voir les '+gaps.length+' unités',()=>draw(plan,true),'quiz-back');
+      for(const {inf,fr,score,tense} of meanings){
+        const line=add(list,'div','','prep-meaning');
+        add(line,'b',inf+' · '+fr);
+        add(line,'small',TENSES[tense].fr.split(' (')[0]+' · '+score+' %');
+      }
+    }else if(!list.children.length)add(list,'small','Aucun verbe avec ce filtre.');
+  }
+  if(!inventory)draw(plan);
+  return host;
+}
+
+export function offerPreparation(panel,scene,st,save,begin){
+  const plan=dialoguePlan(st,scene);
+  if(!plan.rows.length && !plan.terms.length)return false;
+  const practice=(forms,done)=>miniLesson(forms[0],st,save,{prep:true,forms,done});
+  prepareDialogue(panel,scene,st,save,plan,practice,begin);
+  return true;
+}
+
 // The detour is local to the current turn. It cannot move a course gate or
 // give credit for independently producing a form that was just revealed.
-function miniLesson(row,st,save,consulted) {
+function miniLesson(row,st,save,{consulted,prep=false,forms,done}) {
   const {inf,tense,person}=row;
-  const page=verbPage(inf,tense);
-  const {body,dialog}=shell(inf+' · '+TENSES[tense].fr,'mini-lesson');
-  const verb=resolveVerb(inf);
-  const order=[(person+1)%5,(person+3)%5,person];
-  let index=0,dispose;
+  const {body,dialog}=shell(forms?'Verbes du dialogue':inf+' · '+TENSES[tense].fr,'mini-lesson');
+  const targets=forms || (prep ? practiceOrder(row) : [(person+1)%5,(person+3)%5,person])
+    .map(person=>({...row,person}));
+  let index=0,correct=0,dispose;
   const panel=add(body,'section','');
   function ask(){
     window.speechSynthesis?.cancel();
     panel.replaceChildren();
-    const form=page.rows[order[index]];
+    dialog.scrollTop=0;
+    const {inf,tense,person,card}=targets[index];
+    tagFeedback(dialog,{form:[inf,tense,person].join('|'),turn:index+1});
+    const verb=resolveVerb(inf,card);
+    const form=verbPage(inf,tense).rows[person];
     const answer=form.prefix+form.mark+form.suffix;
-    add(panel,'p',(index+1)+' / 3 · '+form.subject+' · '+inf,'quiz-label');
-    const clue=hint(verb,tense,order[index]);
-    add(panel,'p',clue.base);
+    add(panel,'p',(index+1)+' / '+targets.length+' · '+TENSES[tense].fr+' · '+form.subject+' · '+inf,'quiz-label');
+    if(!prep)add(panel,'p',hint(verb,tense,person).base);
     const input=add(panel,'input','');
     input.setAttribute('aria-label','Conjugue '+inf);
     input.lang='es';
     input.autocomplete='off';
     input.spellcheck=false;
     function check(value,spoken=false) {
-      const ok=compareAnswer(value,answer).exact;
+      const amber=acceptedAccent(value,answer);
+      const ok=amber || compareAnswer(value,answer).exact;
       if (!ok && spoken) { input.value=value; return false; }
       // Skip forms the learner just looked up, the target shown among the
       // choices, and blank reveals. Only independent retrieval informs hints.
-      if(!consulted && index<2 && value.trim() && !row.options.includes(answer)){
-        grade(st,itemKey(inf,tense,order[index]),ok?3:0,{count:false});
+      if(!prep && !consulted && !amber && index<2 && value.trim() && !row.options.includes(answer)){
+        grade(st,itemKey(inf,tense,person),ok?3:0,{count:false});
+        save();
+      }else if(forms && ok && !amber){
+        grade(st,itemKey(inf,tense,person),2,{count:false,assisted:true});
         save();
       }
       dispose?.();
       panel.replaceChildren();
       const feedback=add(panel,'div',ok?'¡Eso!':'À retenir','quiz-panel');
-      playAnswer(answer);
-      if(value && !ok) renderCorrection(feedback,value,answer);
+      if(!prep || forms || amber)playAnswer(answer);
+      if(value && (!ok || amber)) renderCorrection(feedback,value,answer,amber);
       else add(feedback,'strong',form.subject+' · '+answer).lang='es';
-      add(feedback,'p',explain(verb,tense,order[index]).rule);
+      if(prep && !forms){
+        const {es,fr}=tableExample(inf,tense,person,card);
+        add(feedback,'p',es).lang='es';
+        add(feedback,'small',fr);
+      }else add(feedback,'p',explain(verb,tense,person).rule);
+      if(ok)correct++;
       ++index;
-      button(panel,index===3?'Revenir à la phrase':'Continuer',index===3?()=>dialog.close():ask,'quiz-next').focus();
+      const end=forms?'Commencer le dialogue':prep?'Reprendre':'Revenir à la phrase';
+      const last=index===targets.length;
+      const next=button(panel,last?end:'Continuer',last?()=>dialog.close('done'):ask,'quiz-next');
+      if(prep)next.dataset.advance='off';
+      if(prep && last && correct<Math.ceil(targets.length*2/3))button(panel,'Réessayer',()=>{
+        correct=index=0;
+        ask();
+      },'quiz-back');
+      next.focus();
     }
     button(panel,'Vérifier',()=>check(input.value),'quiz-next');
     input.onkeydown=e=>{if(e.key==='Enter')check(input.value)};
-    dispose=voiceInput(panel,text=>check(text,true));
-    if(!st.settings.autoMic)input.focus();
+    dispose=voiceInput(panel,text=>check(text,true),'es',!prep);
+    if(prep || !st.settings.autoMic)input.focus();
   }
-  dialog.addEventListener('close',()=>dispose?.());
+  dialog.addEventListener('close',()=>{
+    dispose?.();
+    if(dialog.returnValue==='done')done?.();
+  });
   dialog.showModal();
-  ask();
+  if(prep && !forms){
+    if(row.fr)add(panel,'b',row.fr);
+    button(panel,'Conjuguer au '+TENSES[tense].fr.split(' (')[0]+' · 3 essais',ask,'quiz-next');
+    showTable(add(panel,'section','','verb-sheet'),inf,tense,person,row.card);
+  }else ask();
+  return dialog;
 }
 
 export function book(pack,st,save,progress,practice,tools){
   const all=pack.items.concat(pack.extraWords || []);
   const title=pack.reviewOnly ? pack.title : pack.title+' · '+all.length+(all.length===1?' fiche':' fiches');
   const {dialog,body}=shell(title,'free-book');
+  unitSwipe(dialog);
   tools?.(dialog,body);
+  if(pack.scene)button(body,'Explorer le lieu ›',()=>{
+    dialog.close();
+    practice.close();
+    location.hash='#situations/'+pack.scene;
+  },'quiz-back book-scene');
   if(pack.openParent)button(body,'‹ '+pack.parentTitle,()=>{
     dialog.close();
     practice.close();
     pack.openParent();
   },'quiz-back book-parent');
+  mountRelatedBooks(dialog,body,pack,st,save,bookEntry);
   const groups=pack.reviewOnly ? memoryGroups(st,all) : [1,2,3,0].map(level=>({
     title:levelNames[level], cards:all.filter(c=>progress.rankOf(c)===level)
   }));
@@ -205,18 +336,46 @@ export function openPlacement(pack,st,save,progress,onPractice,shown){
   return mountPlacement(shell('Tester mes acquis','recall placement'),pack,st,save,progress,onPractice,shown);
 }
 
+export function openWordReview(st,save,items,title='Révision',onAttempt){
+  if(!items.length)return;
+  const pack=memoryPack(st,items,title);
+  return openFree(pack.id,st,save,'mix',pack,{review:true,manual:true,limit:items.length,onAttempt});
+}
 export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
   const journey=resume?.journey;
   const pack=customPack || withLibrary(packs.find(p=>p.id===id),catalogTopics.find(t=>t.pack===id),st.notebook.cards);
   const {dialog,body}=shell(pack.title,'free-round');
   const progress=progression(pack,st);
+  let manual=!!resume?.manual;
+  let adaptive=!!resume?.review;
+  if(manual)progress.explore?.(resume.level);
   const filters=()=>pack.practiceItems ? {pace:progress.scope().pace} :
     {...(customPack ? {} : activeFilters(id,st.settings)),...progress.scope()};
   // A temporary filter narrows the session, never the saved level membership.
   const subset=pack.practiceItems && {...pack,items:pack.practiceItems,extraWords:[]};
-  const flow=createFlow(id,st,{...filters(),resuming:!!resume,related:relatedCard,extraWords:pack.practiceItems?[]:pack.extraWords,extraRows:pack.practiceItems?[]:pack.extraRows},subset || customPack);
+  const social=pack.social || socialRoles(id,pack.items);
+  const definitions=journey ? [] : dialogueList(pack,progress);
+  const bookmark=(manual?st.settings.manualScenes:st.settings.sceneBookmarks)?.[id];
+  if(initial==='talk' && resume && !resume.scenario && bookmark?.kind==='pass' && !pack.practiceItems)
+    progress.resumePass?.(bookmark.level);
+  let chosenScene=resume?.scenario || (initial==='talk' && resume &&
+    definitions.find(d=>d.id===bookmark?.id && d.level===(progress.info().level || 3)));
+  let restoring=!!chosenScene && (resume?.restore ?? true);
+  let testing=resume?.testing;
+  let completedScene, dialogueLevel;
+  const flow=createFlow(id,st,{...filters(),social,resuming:!!resume,related:relatedCard,extraWords:pack.practiceItems?[]:pack.extraWords,extraRows:pack.practiceItems?[]:pack.extraRows},subset || customPack);
+  const pass=initial==='talk' && resume && !chosenScene && !pack.reviewOnly && !pack.practiceItems
+    ? flow.restoreBatch(bookmark) : null;
+  if(!manual && !pass && progress.finishPass?.())flow.configure(filters());
   const initialSelection=resume?.selected || pack.selectedModes;
   flow.selectModes(initialSelection);
+  const eligible=!journey && !pack.reviewOnly && !pack.practiceItems && !id.startsWith('mine:');
+  const carry=eligible && !manual && resume?.guided && !resume.restart && st.settings.activePasses?.[id];
+  if(carry && (initial==='words' || initial==='recall')){
+    progress.resumePass?.(carry.level);
+    flow.configure(filters());
+  }
+  let group=carry && readPass(st,id,progress.scope(),initial);
   let unlocked=0;
   function announce(){
     if(!unlocked)return;
@@ -227,23 +386,43 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     unlocked=0;
   }
   function update(type,targets,outcome,retry=false){
-    if(progress.record({type,targets,outcome,retry,day:today()})){
+    const keepLevel=!journey && type!=='sprint' && (mode==='words' || mode==='recall' || !!planned);
+    if(progress.record({type,targets,outcome,retry,day:today(),keepLevel})){
       unlocked=progress.info().stages.filter(stage=>stage.earned).length;
       flow.configure(filters());
     }
     controls.setLevel(progress.info());
   }
-  const social=pack.social || socialRoles(id,pack.items);
   const memory=Object.create(null);
   const recentWords=[];
   const counts=new Map();
   let mode=Object.hasOwn(flowModes,initial)?initial:'mix';
-  let task,dispose,bind,marked=false,assisted=false,queue=[];
+  let task,dispose,bind,marked=false,assisted=false,queue=pass?.cards.slice() || [],limit=pass?1:0,planned=pass;
   dialog.addEventListener('studyhelp',()=>{if(!marked)assisted=true});
-  const controls=journey ? journey.mount(dialog,body,ask) : flowControls({dialog,body,pack,st,save,topic:progress,vocabularyOnly:!!customPack,
-    onMode:changeMode,getSupply:flow.supply,
+  const controls=journey ? journey.mount(dialog,body,ask) : flowControls({dialog,body,pack,st,save,topic:progress,vocabularyOnly:!!customPack,adaptive:()=>adaptive,guided:()=>!!group,
+    onMode:(next,...args)=>{
+      if(next!=='talk' || !definitions.length){
+        manual=true;
+        adaptive=false;
+        changeMode(next,...args);
+        // Applying an exercise is an explicit choice, even if the learner
+        // leaves before answering. Opening and dismissing the menu is not.
+        if(eligible){
+          rememberTopic(st,pack,next,controls.selection());
+          save();
+        }
+        return;
+      }
+      controls.setMode(mode,controls.selection());
+      pickDialogue(pack,st,progress,selectScene);
+    },getSupply:value=>{
+      const supply=flow.supply(adaptive?'words':value);
+      if(adaptive && st.settings.reviewFresh!==0 && pack.studyPool?.length)
+        supply.here+=pack.studyPool.filter(c=>needsMeaning(st,c)).length;
+      return supply;
+    },
     onPlacement:()=>{
-      const shown=(marked || assisted || task.type==='words') ? task.card : null;
+      const shown=task && (marked || assisted || task.type==='words') ? task.card : null;
       const check=openPlacement(pack,st,save,progress,(next,selection)=>{
         if(selection){
           dialog.close();
@@ -271,26 +450,37 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       round.addEventListener('close',announce);
     },
     onLevel:level=>{
-      progress.choose(level);
+      manual=true;
+      group=null;
+      chosenScene=null;
+      restoring=false;
+      testing=mode==='talk';
+      progress.explore?.(level);
       save();
       flow.configure(filters());
+      counts.clear();
+      recentWords.length=0;
+      queue=[];
+      limit=0;
+      planned=null;
+      if(mode==='talk' && definitions.length && !definitions.some(d=>d.level===(level||3)))
+        return changeMode('words');
       if(customPack && mode==='mix'){
         const selection=controls.selection();
         const valid=selection.filter(m=>allows(pack,progress.scope().cards,m));
         if(valid.length!==selection.length)return changeMode(valid.length===1?valid[0]:'mix',[],valid.length>1?valid:[]);
       }
-      recentWords.length=0;
-      queue=[];
       ask();
     },
     onSettings:()=>flow.configure(filters())
   });
   const panel=add(body,'section','');
+  const prepared=new Set();
   const restore=event=>{
     if(event.target.id==='quick-settings' && dialog.open && !marked)showProgress();
     // A late close from the topic picker must not replace a fresh auto-listener.
     if(panel.querySelector(".voice-input"))return;
-    if(dialog.open && event.target!==dialog && !document.querySelector('dialog[open]:not(.free-round)')) bind?.(false);
+    if(dialog.open && event.target!==dialog && !document.querySelector('dialog[open]:not(.free-round,.subject-home)')) bind?.(false);
   };
   document.addEventListener('close',restore,true);
   dialog.addEventListener('close',()=>{
@@ -299,19 +489,64 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     window.speechSynthesis?.cancel();
     document.dispatchEvent(new Event('reviewchange'));
   });
-  function changeMode(next,cards=[],selection=[]){
+  function selectScene(def){
+    manual=true;
+    adaptive=false;
+    const current=progress.info().level || 3;
+    if(current!==def.level){
+      testing=true;
+      progress.explore?.(def.level);
+      controls.setLevel(progress.info());
+      flow.configure(filters());
+      save();
+    }
+    changeMode('talk',[],[],{scenario:def});
+  }
+  function changeMode(next,cards=[],selection=[],plan=null){
+    chosenScene=plan?.scenario;
+    restoring=false;
     flow.selectModes(selection);
-    const sameLine=!marked && task.row && ['gap','full'].includes(mode) && ['gap','full'].includes(next);
+    if(group && !manual)savePass(st,id,null);
+    group=plan?.group || null;
+    if(group && !manual){
+      rememberTopic(st,pack,next,[],true);
+      savePass(st,id,group);
+      save();
+    }
+    const sameLine=!marked && task?.row && ['gap','full'].includes(mode) && ['gap','full'].includes(next);
     mode=next;
-    queue=cards;
+    queue=cards.slice();
+    planned=plan;
+    limit=plan ? cards.length || plan.limit || 0 : 0;
+    if(limit)counts.delete(mode);
     controls.setMode(mode,selection);
     // Switching from visible choices to production is a scaffold.
     if(sameLine){ task.type=next; assisted=true; }
     ask(!!sameLine);
   }
-  const seriesSize=()=>mode==='talk' ? flowModes.talk.every : roundLength(st.settings);
+  function seriesSize(){
+    if(limit)return limit;
+    if(mode==='talk')return flowModes.talk.every;
+    const size=roundLength(st.settings);
+    if(adaptive && mode==='mix'){
+      const scope=resume?.limit || (flow.wordCount()+
+        (st.settings.reviewFresh===0 ? 0 : pack.studyPool?.length || 0));
+      // A one-card repair can graduate from a choice to a production
+      // check, without forcing a full-length round on a tiny collection.
+      return Math.min(size,Math.max(1,scope));
+    }
+    if(!journey && !pack.reviewOnly && (mode==='words' || mode==='recall'))
+      return Math.min(size,flow.wordCount());
+    return size;
+  }
+  function changePace(next){
+    if(!next)return;
+    const pace=progress.pace();
+    controls.adaptPace(next);
+    if(next>pace && st.settings.sound)sfx.combo(2);
+  }
   function counter(){
-    if(!counts.has(mode))counts.set(mode,{n:0,right:0,xp:0,focusKeys:new Set(),recognized:new Set(),repairs:new Set()});
+    if(!counts.has(mode))counts.set(mode,{n:0,right:0,solo:0,xp:0,cards:new Set(),missed:new Set(),focusKeys:new Set(),recognized:new Set(),repairs:new Set(),produced:new Set()});
     return counts.get(mode);
   }
   function showProgress(){
@@ -321,8 +556,10 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
   function record(outcome,solved=outcome==='right'){
     if(marked)return false;
     marked=true;
-    flow.record(task,outcome);
-    if(!journey)rememberTopic(st,pack,mode,controls.selection());
+    flow.record(task,outcome,solved);
+    if(!journey && !adaptive && (!manual || mode!=='talk'))rememberTopic(st,pack,mode,controls.selection(),!manual && (!!group || mode==='talk' && !!planned?.batch));
+    if(group)markPass(group,task.card,outcome,solved);
+    if(task.card)resume?.onAttempt?.(task.type,task.card,task.targetOutcome || outcome);
     if(task.type==='talk') {
       if(task.attempted)countPractice(st);
       const used=outcome==='miss'?task.misses:task.hits;
@@ -335,15 +572,26 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       journey.answer(outcome);
       return null;
     }
-    if(mode==='mix') controls.offerPace(flow.suggestPace());
+    changePace(flow.suggestPace());
     const count=counter();
-    if(outcome==='miss' && task.targetOutcome!=='self'){
+    if(task.card)count.cards.add(task.card);
+    if(task.card && (mode==='words' || mode==='recall')){
+      if((task.targetOutcome || outcome)==='miss')count.missed.add(task.card);
+      else if(solved)count.missed.delete(task.card);
+    }
+    if(mode==='talk'){
+      count.outcome=outcome;
+      count.unused=task.unused;
+    }
+    if((task.targetOutcome || outcome)==='miss'){
       if(task.row?.inf){
         const {inf,tense,person}=task.row;
         if(!task.skipForm)count.focusKeys.add(itemKey(inf,tense,person));
       }else if(task.card)count.focusKeys.add(keyFor(task.card.source || task.card));
     }
     if(task.type==='words' && solved)count.recognized.add(task.card);
+    if(outcome==='right' && task.card && !task.retry && task.targetOutcome!=='self')count.produced.add(task.card);
+    if(outcome==='right' && !task.retry)count.solo++;
     count.n++;
     if(solved) {
       count.right++;
@@ -351,7 +599,17 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       count.xp+=gain;
       st.xp+=gain;
     }
+    if(group){
+      group.xp=count.xp;
+      if(!manual)savePass(st,id,group);
+    }
     save();
+    if(adaptive && mode==='mix' && count.n===1 && seriesSize()===1 &&
+       task.type==='words' && solved && outcome==='right' && reviewFormat(st,task.card)==='recall')limit=2;
+    if(!group && count.n>=seriesSize() && !count.check){
+      count.check=flow.paceCheck(mode);
+      if(count.check)limit=count.n+1;
+    }
     controls.progress(count.n,Math.max(count.n,seriesSize()),count.right);
     // Switching modes while reading feedback starts a fresh series next time.
     if(count.n<seriesSize())return null;
@@ -366,66 +624,224 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     dispose?.();
     dispose=null;
     const {n,right,xp}=gate;
-    const stars=right===0?0:right/n>=.9?3:right/n>=.6?2:1;
     const {dialog:summary,body:inside}=shell(pack.title,'round-summary');
+    tagFeedback(summary,{topic:id,mode,level:progress.info().level,scenario:completedScene?.id});
     const card=add(inside,'section','','round-result');
-    const rating=add(card,'div','','round-stars');
-    rating.setAttribute('aria-label',stars+' étoiles sur 3');
-    for(let i=0;i<3;i++)add(rating,'span',i<stars?'★':'☆');
-    add(card,'h2',right===n?'¡Perfecto!':stars>=2?'¡Muy bien!':'¡Ánimo!').lang='es';
-    add(card,'p',mode==='talk'?'Dialogues terminés':'Série terminée');
-    add(card,'strong',right+' / '+n+'   ·   +'+xp+' XP');
+    controls.movePace(inside);
+    const talk=mode==='talk';
+    if(talk){
+      add(card,'h2','Dialogue terminé');
+      if(completedScene)add(card,'span',completedScene.title+' · '+completedScene.score+' %','scene-progress');
+      if(progress.dialogueCoverage && !pack.practiceItems && !journey){
+        const {total,solo,guided,remaining}=progress.dialogueCoverage(dialogueLevel);
+        const detail=add(card,'details','','talk-coverage');
+        add(detail,'summary','En dialogue · '+(total-remaining.length)+' / '+total);
+        for(const [label,list] of [['Sans aide',solo],['Avec aide',guided],['À utiliser',remaining]]){
+          if(!list.length)continue;
+          add(detail,'b',label+' · '+list.length);
+          add(detail,'p',list.map(c=>c.es).join(' · ')).lang='es';
+        }
+      }
+      const result={help:'Avec aide',self:'Autoévaluation',miss:'À revoir',right:'Sans aide'};
+      add(card,'strong',result[gate.outcome]+(xp?' · +'+xp+' XP':''));
+    }else{
+      const stars=right===0?0:right/n>=.9?3:right/n>=.6?2:1;
+      const rating=add(card,'div','','round-stars');
+      rating.setAttribute('aria-label',stars+' étoiles sur 3');
+      for(let i=0;i<3;i++)add(rating,'span',i<stars?'★':'☆');
+      add(card,'h2',right===n?'¡Perfecto!':stars>=2?'¡Muy bien!':'¡Ánimo!').lang='es';
+      add(card,'p','Série terminée');
+      add(card,'strong',right+' / '+n+'   ·   +'+xp+' XP');
+    }
     if(unlocked){
       add(card,'p','Niveau '+unlocked+' validé');
       unlocked=0;
     }
-    // Give recognition a direct route to production without marking a
-    // correct choice as recall or asking for unrelated words in a filter.
-    const toRecall=[...gate.recognized].filter(c=>!sprintReady(st,c));
+    const words=mode==='words' || mode==='recall';
+    const toRecall=mode==='mix' ? [...gate.recognized].filter(c=>!sprintReady(st,c)) : [];
     const musical=pack.reviewOnly && !toRecall.length &&
       (mode==='mix' || mode==='recall') && sprintAvailability(pack.items,st).timed;
     const focus=!gate.repairs.size && gate.focusKeys.size>=2 &&
       priority(st,mistakes(st),gate.focusKeys);
-    const guided=!focus && !toRecall.length && pathNudge(st,pack,gate,mode);
-    if(focus)add(card,'small',focus.reason,'coach-reason');
-    const action=focus?'Revoir · '+focus.title:toRecall.length ? 'De mémoire · '+toRecall.length : musical ? '♫ Sprint' :
-      guided ? 'Parler · '+guided.title : '';
-    const next=button(inside,action || 'Continuer',()=>summary.close(action?'step':'more'),'quiz-next');
-    repairButton(inside,st,save,gate.repairs);
-    if(action)button(inside,'Continuer',()=>summary.close('more'),'quiz-back');
-    next.dataset.advance='off';
-    if(pack.openParent)button(inside,'‹ '+pack.parentTitle,()=>summary.close('parent'),'quiz-back');
-    button(inside,'Terminer',()=>summary.close(),'quiz-back');
-    summary.addEventListener('close',()=>{
-      if(!dialog.open)return;
-      if(summary.returnValue==='more')ask();
-      else if(summary.returnValue==='step'){
-        if(focus?.kind==='forms'){
-          dialog.close();
-          document.dispatchEvent(new CustomEvent('focusforms',{detail:focus.items.map(it=>it.key)}));
-        }else if(focus || toRecall.length){
-          // The same practice state resumes when the short focused check ends.
-          const items=focus?focus.items:toRecall;
-          const view=openRecall(st,save,items,false,(type,card,outcome)=>update(type,[card],outcome),items.length);
-          view.addEventListener('close',()=>{if(dialog.open)ask()},{once:true});
-        }else if(guided){
-          dialog.addEventListener('close',async()=>{
-            const {openPath}=await import('./path-ui.js');
-            openPath(st,save,guided.index);
-          },{once:true});
-          dialog.close();
-        }else{
-          dialog.close();
-          openSprint(pack,st,save);
-        }
-      } else {
+    const route=!focus && !toRecall.length && !words && !talk && pathNudge(st,pack,gate,mode);
+    const result=group && passResult(group,st.settings);
+    if(result){
+      const history=st.settings.batchScores={...st.settings.batchScores};
+      if(!group.repair)history[id+'|'+group.level]=Math.round(result.score);
+    }
+    const step=adaptive && mode==='mix' ? null : flow.followUp(mode,group?.all || gate.cards);
+    // Explicit Mix combinations, grammar practice and coaching detours keep
+    // their own manual controls. Only a supported word pass can count down.
+    const suggested=step && (words || (!focus && !gate.repairs.size && !(route && mode==='gap') &&
+      stageSuggestion({mode,correct:right,total:n,distinct:gate.produced.size,
+        talk:step.mode==='talk',full:step.mode==='full',band:st.settings.paceBand})));
+    const end=talk || !suggested && (words || mode==='full' && planned) && (!result || result.passed);
+    const lastLevel=talk?dialogueLevel:progress.info().level;
+    const more=talk && gate.unused?.length && flow.continueBatch(gate.unused,
+      [...(planned.tried || []),planned.cards[0]]);
+    if(end && progress.finishPass?.()){
+      flow.configure(filters());
+      controls.setLevel(progress.info());
+    }
+    const actions=[];
+    function option(label,run,auto=false){
+      const primary=!actions.length;
+      actions.push(run);
+      const index=String(actions.length);
+      const btn=button(inside,label,()=>summary.close(index),primary?'quiz-next':'quiz-back');
+      btn.dataset.advance=auto?'round':'off';
+    }
+    function review(){
+      if(focus?.kind==='forms'){
         dialog.close();
-        if(summary.returnValue==='parent')pack.openParent();
+        document.dispatchEvent(new CustomEvent('focusforms',{detail:focus.items.map(it=>it.key)}));
+        return;
       }
+      const items=focus?focus.items:toRecall;
+      const notify=(type,c,outcome)=>update(type,[c],outcome);
+      const view=focus?.kind==='words' ? openWordReview(st,save,items,'Révision',notify)
+        : openRecall(st,save,items,false,notify,items.length);
+      view.addEventListener('close',()=>{if(dialog.open)ask()},{once:true});
+    }
+    function batch(next,level){
+      // Accepting the earned next tier is a deliberate start. A detour
+      // never replaces an unfinished guided pass, even at the same tier.
+      if(manual && eligible && talk && next==='words' && level>dialogueLevel &&
+          !st.settings.activePasses?.[id] && !st.settings.sceneBookmarks?.[id] &&
+          progress.info().stages.filter(s=>s.earned).length+1===level)manual=false;
+      if(level){
+        if(manual)progress.explore?.(level);
+        else progress.choose(level);
+        controls.setLevel(progress.info());
+        save();
+        flow.configure(filters());
+      }
+      recentWords.length=0;
+      if(!manual && eligible && (group || talk || planned) && (next==='words' || next==='recall')){
+        const scope=progress.scope();
+        const cards=selectBatch(st,scope,{recent:group?.all,lastScore:st.settings.batchScores?.[id+'|'+scope.level],
+          onlyReview:next==='recall'});
+        if(cards.length){
+          changeMode(next,cards,[],{group:makePass(next,cards,scope.level)});
+          return;
+        }
+      }
+      const size=flow.startBatch(next);
+      changeMode(next,[],[],{limit:Math.min(size,roundLength(st.settings))});
+    }
+    const weakRound=words && reviewFirst(right,n,st.settings.paceBand);
+    const manualFocus=!group && focus && (!words || weakRound || st.settings.advanceSeconds===0);
+    if(focus)add(card,'small',focus.reason,'coach-reason');
+    const nextStep=talk && !more ? afterDialogue(st,definitions,dialogueLevel,completedScene,progress.info()) : {};
+    function otherTopic(){
+      dialog.close();
+      resume?.leave?.();
+      document.getElementById('app-search').click();
+    }
+    if(talk){
+      // Let the learner finish the remaining meanings in a compatible
+      // exchange or in sentences. Never repeat a missed anchor forever.
+      if(more)option('Suite · '+flowModes[more.mode].label,()=>{
+        progress.resumePass?.(dialogueLevel);
+        flow.configure(filters());
+        changeMode(more.mode,more.cards,[],more);
+      });
+      if(nextStep.scene){
+        const prefix=nextStep.easier?'Plus facile':'Dialogue';
+        option(prefix+' · '+nextStep.scene.title,()=>selectScene(nextStep.scene));
+      }
+      if(nextStep.words){
+        const level=nextStep.words;
+        const label=level!==dialogueLevel ? 'Mots · Niveau '+level :
+          flow.remainingWords().length?'Nouveaux mots':'Réviser les mots';
+        option(label,()=>batch('words',level));
+      }
+      if(nextStep.moreTopics)option('Autre thème',otherTopic);
+      if(completedScene){
+        const again=definitions.find(d=>d.id===completedScene.id);
+        option('Rejouer',()=>selectScene(again));
+        option('Autre dialogue',()=>{
+          let selected=false;
+          const picker=pickDialogue(pack,st,progress,def=>{selected=true;selectScene(def)});
+          picker.addEventListener('close',()=>{if(dialog.open && !selected)dialog.close()},{once:true});
+        });
+      }else option('Autre dialogue',()=>changeMode('talk'));
+    }
+    if(manualFocus)option('Revoir · '+focus.title,review);
+    if(group && !result.passed){
+      // A single targeted repair can run automatically. Further attempts
+      // remain a deliberate choice so a missed form cannot trap a learner.
+      option('Revoir · '+result.retry.length,()=>changeMode(mode,result.retry,[],{
+        group:makePass(mode,result.retry,group.level,group.all,true),retry:true
+      }),result.autoRetry);
+    }
+    if(!group && weakRound && !focus){
+      const missed=gate.missed.size?[...gate.missed]:[...gate.cards];
+      option(gate.missed.size?'Revoir mes erreurs':'Réviser les mots',()=>changeMode(mode,missed,[],{retry:true}));
+    }
+    if(suggested)option(flowModes[step.mode].label,()=>{
+      if(group && step.mode==='recall')step.group=makePass('recall',step.cards,group.level);
+      changeMode(step.mode,step.cards,[],step);
+    },words && !manualFocus && (group ? result.passed : !weakRound));
+    if(words && flow.remainingWords().length)
+      option('Rester · '+flowModes[mode].label,()=>batch(mode));
+    if(words && (!group ? !weakRound : result.passed) && gate.missed.size && !focus)
+      option('Revoir mes erreurs',()=>changeMode(mode,[...gate.missed],[],{retry:true}));
+    if(end){
+      // Reprendre after a completed pass starts fresh vocabulary. A
+      // partial dialogue above keeps its own exact bookmark until finish.
+      if(!manual && !journey && !pack.reviewOnly && !pack.practiceItems){
+        if(group && !manual)savePass(st,id,null);
+        rememberTopic(st,pack,'words',[],true);
+        save();
+      }
+      const here=flow.remainingWords().length;
+      const current=progress.info().level;
+      const level=lastLevel && current>lastLevel && current;
+      if(!nextStep.words){
+        if(here)option(level?'Mots · Niveau '+level:'Nouveaux mots',()=>batch('words',level));
+        else option('Réviser les mots',()=>{manual=true;adaptive=true;changeMode('mix')});
+      }
+      if(!nextStep.moreTopics)option('Autre thème',otherTopic);
+    }
+    if(!group && focus && !manualFocus)option('Revoir · '+focus.title,review);
+    if(toRecall.length && !focus)option('De mémoire · '+toRecall.length,review);
+    if(musical)option('♫ Sprint',()=>{dialog.close();openSprint(pack,st,save)});
+    if(!suggested && route)option('Parler · '+route.title,()=>{
+      dialog.addEventListener('close',async()=>{
+        const {openPath}=await import('./path-ui.js');
+        openPath(st,save,route.index);
+      },{once:true});
+      dialog.close();
+    });
+    if(mode==='recall' && step?.mode==='talk'){
+      const phrase=flow.followUp('gap',gate.cards);
+      if(phrase)option('Phrase entière',()=>changeMode('full',phrase.cards,[],phrase));
+    }
+    repairButton(inside,st,save,gate.repairs);
+    if(!end && !words)option(suggested?'Encore · '+flowModes[mode].label:'Continuer',()=>ask());
+    if(pack.openParent)option('‹ '+pack.parentTitle,()=>{dialog.close();pack.openParent()});
+    option('Terminer',()=>{
+      if(group && !manual){
+        savePass(st,id,null);
+        rememberTopic(st,pack,'words',[],true);
+        save();
+      }
+      dialog.close();
+    });
+    const closeSummary=()=>summary.close();
+    dialog.addEventListener('close',closeSummary,{once:true});
+    summary.addEventListener('close',()=>{
+      dialog.removeEventListener('close',closeSummary);
+      controls.movePace();
+      if(!dialog.open)return;
+      const run=actions[Number(summary.returnValue)-1];
+      if(run)run();
+      else dialog.close();
     },{once:true});
     if(st.settings.sound && right)sfx.fanfare();
     summary.showModal();
-    next.focus();
+    inside.querySelector('.quiz-next').focus();
   }
   function ask(keep=false){
     bind=null;
@@ -434,10 +850,20 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     window.speechSynthesis?.cancel();
     panel.replaceChildren();
     dialog.scrollTop=0;
+    delete panel.dataset.task;
+    tagFeedback(dialog,{topic:id,mode,level:progress.info().level});
     if(customPack && !allows(pack,pack.practiceItems || progress.scope().cards,mode)){
       mode='mix';
       controls.setMode(mode);
       keep=false;
+    }
+    if(group)controls.setLevel(progress.info());
+    if(group && !keep && group.cursor===0 && showStudyPage(panel,group,st,save,()=>{
+      ask();
+    })){
+      task=undefined;
+      showProgress();
+      return;
     }
     if(journey){
       const turn=journey.current(panel);
@@ -445,7 +871,9 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       task=flow.scheduled(turn);
       assisted=!!journey.state.aided;
     }else if(!keep){
-      task=flow.next(mode,queue.shift());
+      const check=counter().check;
+      task=flow.next(mode,check || queue.shift(),!!check || planned?.retry,adaptive);
+      if(check)task.paceCheck=true;
       assisted=false;
     }
     marked=false;
@@ -453,39 +881,101 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     showProgress();
     announce();
     panel.dataset.task=task.type;
+    tagFeedback(dialog,{topic:id,mode:task.type,level:progress.info().level,
+      word:task.card?.id,exercise:task.row?.id});
+    completedScene=null;
     if(task.type==='talk'){
       const {flowName,flowCity}=st.settings;
-      const sequence=progress.startConversation();
+      const automatic=mode==='talk' && planned?.batch && !pack.reviewOnly && !pack.practiceItems;
+      const sequence=automatic && planned.draft ? planned.draft.sequence : progress.startConversation();
       save();
       const {cards,level}=progress.scope();
-      const focus=mode==='mix'?task.focus:'';
+      const focus=mode==='mix' || planned ? task.focus : '';
       // Alternate a shared outing with existing authored stories when both
       // are available. Preserve the order of the existing story sequence.
       const shared=social.some(r=>r.pool.filter(c=>cards.includes(c)).length>=2);
-      const useShared=shared && (customPack || (mode==='talk' && sequence%2===0));
+      const useShared=planned ? !!planned.role : shared && (customPack || (mode==='talk' && sequence%2===0));
       const chapter=shared && !customPack && mode==='talk' ? Math.floor(sequence/2) : sequence;
-      const scene=useShared
-        ? socialExchange(social,{level,sequence:chapter,focus,scope:cards,memory})
-        : createExchange(id,{initiator:chapter%2===0,focus,level,sequence:chapter,
+      const generate=random=>useShared
+        ? socialExchange(planned ? [planned.role] : social,{level,sequence:chapter,focus,scope:cards,memory:automatic?{}:memory,random})
+        : createExchange(id,{initiator:chapter%2===0,focus,batch:planned?.batch,level,sequence:chapter,random,
           profile:{name:profileText(flowName),city:profileText(flowCity)}});
-      dispose=mountExchange(panel,scene,st,(outcome,hits,misses,attempted)=>{
+      const preflight=mode==='talk' && !journey && !pack.reviewOnly;
+      const definition=preflight && (chosenScene || (!planned && dialogueSuggestion(st,definitions,level || 3)));
+      const named=definition && openScenario(st,definition,sequence,restoring,save,manual);
+      const followed=automatic && openPass(st,pack,planned,level,sequence,generate,save,manual);
+      if(named || followed){
+        rememberTopic(st,pack,'talk',[],!manual);
+        save();
+      }
+      if(named){
+        restoring=false;
+        add(panel,'div',definition.title+' · Niv. '+definition.level,'quiz-label scene-title');
+        if(testing){
+          const tip=add(panel,'div','Choix du niveau réservé aux tests.','scene-test');
+          setTimeout(()=>tip.remove(),3000);
+          testing=false;
+        }
+      }
+      const {scene}=followed || (named ? {scene:named} :
+        preflight ? prepareExchange(generate) : {scene:generate(Math.random)});
+      dialogueLevel=definition?.level || level;
+      tagFeedback(dialog,{topic:id,mode:'talk',level:dialogueLevel,
+        scenario:definition?.id || planned?.role?.id,draw:sequence});
+      if(preflight)scene.studyHelp=(instruction,turn,markHelp)=>studyHelp(st,save,instruction,turn,markHelp);
+      if(preflight && progress.talkWindow && !pack.practiceItems){
+        const track=paceTracker(progress.talkWindow());
+        scene.reportTurn=(solved,retry)=>{
+          changePace(track({mode:'talk',pace:progress.pace(),solved,retry,
+            available:flow.supply('words').here,band:st.settings.paceBand}));
+          save();
+        };
+      }
+      if(!pack.practiceItems && !journey && progress.usedInDialogue){
+        scene.usedInDialogue=(matches,hits,solo)=>{
+          progress.usedInDialogue(matches,hits,solo);
+          scene.noteUse?.(matches,hits);
+          save();
+        };
+      }
+      // Replays of the same scenario can require a different verb. Do
+      // not suppress a new preparation just because the title is the same.
+      const pattern=preflight && JSON.stringify(scene.requirements);
+      function begin(){
+        if(preflight){
+          prepared.add(pattern);
+          if(!scene.resume?.prepared)scene.checkpoint?.(null,{prepared:true});
+        }
+        dispose=mountExchange(panel,scene,st,complete,miss,()=>ask(),save);
+      }
+      if(preflight && !scene.resume?.index && !scene.resume?.prepared && !prepared.has(pattern) &&
+        offerPreparation(panel,scene,st,save,begin))return;
+      begin();
+      function complete(outcome,hits,misses,attempted){
         task.attempted=attempted;
         if(outcome==='right' || outcome==='help')scene.commit?.();
         task.misses=misses;
         task.hits=hits;
-        const gate=record(outcome==='right' && assisted?'help':outcome,outcome==='right');
+        const verdict=outcome==='right' && assisted?'help':outcome;
+        if(followed){
+          task.unused=scene.unused();
+          scene.finish(verdict);
+        }
+        if(named)completedScene=named.finish(verdict);
+        const gate=record(verdict,outcome==='right');
         advance(gate);
-      },word=>{
+      }
+      function miss(word){
         // Save a known miss immediately, even if the learner closes mid-scene.
         const card=pack.items.find(c=>c.es===word);
         if(card){recordWord(st,card,'miss');save()}
-      },()=>ask());
+      }
       return;
     }
     const {type,card,row}=task;
     const whole=type==='full',production=whole || type==='recall' || (type==='gap' && row.options.length===1);
     const context=row?.aim || targetLabel(card);
-    const eyebrow=journey ? task.section : task.scheduled ? 'Rappel · '+flowModes[type].label : row?.aim || (mode==='mix'?flowModes[type].label:context);
+    const eyebrow=journey ? task.section : task.paceCheck ? 'Encore un essai' : task.scheduled ? 'Rappel · '+flowModes[type].label : row?.aim || (mode==='mix'?flowModes[type].label:context);
     const title=add(panel,'div',eyebrow,'quiz-label');
     title.tabIndex=-1;
     title.focus({preventScroll:true});
@@ -509,9 +999,10 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       const {inf,tense,person}=row;
       const tools=add(panel,'div','','free-grammar');
       tools.append(verbButton(inf,{tense,person,label:inf,onOpen:()=>{assisted=true;journey?.markHelp()}}));
-      if(!journey && guidance(st,inf,tense,person)!=='known'){
+      if(guidance(st,inf,tense,person)!=='known'){
         button(tools,'Réviser · '+TENSES[tense].fr.split(' (')[0],()=>{
-          miniLesson(row,st,save,assisted);
+          miniLesson(row,st,save,{consulted:assisted});
+          journey?.markHelp();
           assisted=true;
         });
       }
@@ -525,7 +1016,8 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         panel.querySelector('.new-cue')?.remove();
         respond();
       },'quiz-next flow-ready');
-    } else respond();
+    } else if(taught)afterIntro(panel,null,respond);
+    else respond();
 
     function respond(){
       if(production){
@@ -591,15 +1083,15 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       if(task.intent)prompt.textContent=row.fr;
       prompt.className='answered';
       const {right,text,expected}=result;
-      const compare=whole && result.uncertain;
-      const model=whole?expected:row?.es || cue.full || card.es;
+      const compare=(whole || result.example) && result.uncertain && !result.amber;
+      const model=whole || result.example ? expected:row?.es || cue.full || card.es;
       if(!row && cue.full){
         if(result.scope==='other')line.remove();
         else line.textContent=cue.full;
       }
-      if(production && text && !right && !compare){
+      if(production && text && (!right || result.amber) && !compare){
         if(type==='recall' && result.scope==='other')add(panel,'b',contextNotice);
-        renderCorrection(panel,text,expected);
+        renderCorrection(panel,text,expected,result.amber);
         if(result.supportError){
           const hint=result.supportError==='agreement'?'Accord à revoir':'Mot à revoir';
           add(panel,'small',hint+' · '+result.support.card.es+' · '+result.support.card.fr,'support-error');
@@ -618,13 +1110,14 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         line.classList.add(right?'correct':'corrected');
       }
       if(result.issue && result.issue.kind!=='spelling' && !result.supportError)showIssue(panel,result.issue);
+      const reviewParts=!result.amber && result.parts && showParts(panel,result.parts);
       const feedback=add(panel,'div','','quiz-panel');
       feedback.setAttribute('role','status');
       if(!production && !right) {
         const note=add(feedback,'div','Ton choix · ','choice-miss');
         add(note,'s',text).lang='es';
       }
-      const sample=!journey && !row && !cue.full && feedbackExample(st,card);
+      const sample=!journey && !row && !result.example && !cue.full && feedbackExample(st,card);
       const second=row?row.reply:sample.example;
       if(second && second!==model){
         add(feedback,'strong',second).lang='es';
@@ -645,9 +1138,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       function commit(self=false){
         if(marked)return;
         const outcome=applyTurn(st,task,result,{assisted,self,repairs:journey?.repairs || counter().repairs});
-        // When the answer can't be aligned, only an explicit learner choice
-        // can flag the focus card. Never infer a wrong verb from a rephrase.
-        if(compare && !self && result.issue?.kind!=='order' && !result.comparison.expectedWord)recordWord(st,card,'miss');
+        if(cue.full)observeSentence(st,cue.full,{exclude:card});
         const gate=record(outcome,right);
         if(right){
           if(!unlocked)sfx.ok();
@@ -663,18 +1154,46 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       }
       function decide(self){
         const gate=commit(self);
+        if(!self && showPartPractice(panel,st,result,save)){
+          panel.querySelector('.flow-decide')?.remove();
+          const go=button(panel,'Continuer',()=>advance(gate),'quiz-next');
+          go.dataset.advance='off';
+          return;
+        }
         advance(gate);
       }
       if(compare){
         const decision=add(panel,'div','','flow-decide');
         button(decision,'Même sens',()=>decide(true),'quiz-next');
         button(decision,'Faute de frappe',()=>decide(true),'quiz-back');
-        button(decision,result.issue?.kind==='order'?'Continuer':result.comparison.expectedWord?'À revoir':'Revoir · '+card.es,()=>decide(false),'quiz-back');
+        if(reviewParts)button(decision,'Enregistrer mes choix',()=>decide(false),'quiz-back');
+        else button(decision,'Continuer sans noter',()=>decide(true),'quiz-back');
+      } else if(reviewParts && !result.amber){
+        // Commit the suggested selection once, including when closing this
+        // feedback. A later question must never receive the previous result.
+        const pending=task;
+        function finishReview(){
+          dialog.removeEventListener('close',finishReview);
+          if(task===pending && panel.contains(reviewParts) && !marked)return commit();
+        }
+        dialog.addEventListener('close',finishReview);
+        const go=button(panel,'Continuer',()=>{
+          const gate=finishReview();
+          if(!showPartPractice(panel,st,result,save))return advance(gate);
+          reviewParts.remove();
+          panel.append(go);
+          go.onclick=()=>advance(gate);
+        },'quiz-next');
+        // Leave enough time to read and override each suggested grade.
+        go.dataset.advance='off';
+        go.focus({preventScroll:true});
       } else {
         const gate=commit();
+        const isolated=showPartPractice(panel,st,result,save);
         if(!gate)announce();
         const go=button(panel,'Continuer',()=>advance(gate),'quiz-next');
-        if(right && immediate)go.dataset.advance='spoken';
+        if(isolated)go.dataset.advance='off';
+        else if(right && immediate && !result.amber)go.dataset.advance='spoken';
         go.focus({preventScroll:true});
         if(!journey && !gate && mode==='words' && recentWords.length===5)
           button(panel,'Ces mots de mémoire',()=>changeMode('recall',recentWords.slice()),'quiz-back flow-memory');
@@ -684,6 +1203,32 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
   }
   dialog.showModal();
   controls.setMode(mode,initialSelection);
+  if(!manual && eligible && resume?.guided && ['words','recall'].includes(mode)){
+    const scope=progress.scope();
+    if(!group){
+      const cards=selectBatch(st,scope,{lastScore:st.settings.batchScores?.[id+'|'+scope.level],onlyReview:mode==='recall'});
+      if(cards.length)group=makePass(mode,cards,scope.level);
+    }
+    if(group){
+      planned={group,retry:group.repair};
+      limit=group.cards.length;
+      queue=group.cards.slice(group.cursor);
+      const count=counter();
+      count.n=group.cursor;
+      count.xp=group.xp || 0;
+      count.right=group.cursor-group.red.size;
+      count.cards=new Set(group.cards.slice(0,group.cursor));
+      count.missed=new Set(group.red);
+      rememberTopic(st,pack,mode,[],true);
+      if(!manual)savePass(st,id,group);
+      save();
+      if(group.cursor===group.cards.length){
+        counts.delete(mode);
+        advance(count);
+        return dialog;
+      }
+    }
+  }
   ask();
   return dialog;
 }

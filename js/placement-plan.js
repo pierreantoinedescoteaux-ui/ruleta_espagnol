@@ -1,4 +1,4 @@
-import { supportingError } from './correction.js';
+import { recallResult } from './correction.js';
 import { queueRepair } from './repairs.js';
 import { roundLength } from './rounds.js';
 import { countPractice } from './store.js';
@@ -7,8 +7,8 @@ import { countPractice } from './store.js';
 import { shuffle } from './flow.js';
 import { keyFor } from './stars.js';
 import { metadata } from './taxonomy.js';
-import { choicePool } from './target-kind.js';
-import { checkRecall, checkWord, evidenceFor, memoryBand, observe, recordWord, reviewPriority, sprintReady } from './review.js';
+import { choiceDeck } from './target-kind.js';
+import { checkWord, evidenceFor, memoryBand, observe, recordWord, reviewPriority, sprintReady } from './review.js';
 
 const extension=4;
 const category=card=>metadata(card).category;
@@ -40,7 +40,7 @@ export function placementPlan(pack,st,progress,random=Math.random) {
   const source=pack.practiceItems || pack.items.concat(pack.extraWords || []);
   const cards=[...new Map(source.filter(c=>c.es?.trim() && c.fr?.trim()).map(c=>[keyFor(c),c])).values()];
   const sampleSize=roundLength(st.settings);
-  const peers=choicePool(cards);
+  const deck=choiceDeck(cards,st,list=>shuffle(list,random));
   const results=new Map(),repairs=new Set();
   let queue,groups,index;
 
@@ -52,20 +52,17 @@ export function placementPlan(pack,st,progress,random=Math.random) {
   restart();
 
   function choices(){
-    const card=queue[index];
-    const alternatives=shuffle(peers(card),random)
-      .filter(c=>clean(c.fr)!==clean(card.fr) && checkWord(c.es,card)!=='exact');
-    const labels=[...new Map(alternatives.map(c=>[clean(c.es),c.es])).values()];
-    return labels.length ? shuffle([card.es,...labels.slice(0,3)],random) : [];
+    return deck.options(queue[index]);
   }
 
   function answer(card,text,{assisted=false,choice=false,spoken=false}={}){
     if(!card || queue[index]!==card)return;
-    const right=checkRecall(text,card)==='exact';
+    const assessment=choice ? {right:checkWord(text,card)==='exact'} : recallResult(text,card);
+    const {right,amber}=assessment;
     // An unconfirmed transcript or another valid translation is ungraded.
     if(!right && (spoken || (text && cards.some(c=>clean(c.fr)===clean(card.fr) && checkWord(text,c)==='exact'))))return;
     if(text.trim())countPractice(st);
-    const other=!right && !choice && supportingError(text,card);
+    const other=assessment.scope==='other' && assessment;
     if(other){
       // The phrase needs work, with no new evidence for the target itself.
       queueRepair(st,other.expected,other.comparison,card.translation,repairs);
@@ -73,9 +70,13 @@ export function placementPlan(pack,st,progress,random=Math.random) {
       index++;
       return 'context';
     }
-    const result=!right?'miss':choice?'recognized':assisted?'help':'right';
+    const result=!right?'miss':choice?'recognized':amber?'amber':assisted?'help':'right';
     results.set(card,result);
     index++;
+    if(amber){
+      recordWord(st,card,'corrected');
+      return result;
+    }
     if(result==='right')recordWord(st,card,'recalled');
     else {
       // Preserve old intervals and successful recall. Mark the current
@@ -94,18 +95,19 @@ export function placementPlan(pack,st,progress,random=Math.random) {
   }
 
   function summary(){
-    const known=[],weak=[],untested=[],context=[];
+    const known=[],weak=[],untested=[],context=[],corrected=[];
     for(const card of cards){
       const result=results.get(card);
       if(!result)untested.push(card);
       else if(result==='right')known.push(card);
       else if(result==='context')context.push(card);
+      else if(result==='amber')corrected.push(card);
       else weak.push(card);
     }
     // Retaking a sample after interruption need not put previously
     // demonstrated words back into the immediate practice selection.
     const pending=weak.concat(untested.filter(c=>memoryBand(st,c)<2));
-    return {known,weak,untested,context,pending,results};
+    return {known,weak,untested,context,corrected,pending,results};
   }
   return {cards,repairs,summary,restart,answer,choices,
     get current(){return queue[index]},get completed(){return index},get size(){return queue.length},

@@ -1,3 +1,5 @@
+import { tagFeedback } from './feedback.js';
+import { formPattern } from './verb-progress.js';
 import { TENSES, SUBJECTS } from './verbs.js';
 import { conjugate, regular, family } from './conjugate.js';
 import { example, verbExchanges } from './sentences.js';
@@ -9,26 +11,34 @@ import { resolveVerb, formCue } from './verb-roster.js';
 
 const tenses = Object.keys(TENSES);
 const subjects = [0, 1, 2, 3, 4].map(f => SUBJECTS.filter(p => p.f === f).map(p => p.s).join(' / '));
+export const regularModels={ar:'hablar',er:'comer',ir:'vivir'};
 const descriptions = {
   ending: 'Terminaison régulière',
   variant: 'Forme particulière',
   auxiliary: 'Verbe ir conjugué',
 };
 
+export const regularRules={
+  pres:'Remplace -ar, -er ou -ir par la terminaison du sujet. Au présent, -er et -ir diffèrent seulement avec « nosotros » (-emos ou -imos). Repère -mos à tous les temps.',
+  pret:'Au passé terminé, -er et -ir ont les mêmes terminaisons. Avec « nosotros », -ar et -ir gardent la forme du présent. Pour -er, -emos devient -imos.',
+  irA:'Pour annoncer un projet, conjugue « ir » au présent, puis ajoute « a » et l’infinitif. Avec « nosotros », commence par « vamos a ».',
+  fut:'Ajoute la terminaison à l’infinitif entier. Seul « nosotros » ne prend pas d’accent écrit (-emos).',
+  cond:'Ajoute la terminaison à l’infinitif entier. Chaque terminaison porte un í, y compris « nosotros » (-íamos).'
+};
+
 function ruleFor(v, tense, forms, variants) {
-  if (tense === 'irA') return 'Pour annoncer un projet, conjugue « ir » au présent, puis ajoute « a » et l’infinitif.';
+  if (tense === 'irA') return regularRules.irA;
   if (tense === 'fut' || tense === 'cond') {
+    if(!v.fut && !v.inf.endsWith('ír'))return regularRules[tense];
     const base = v.inf.endsWith('ír') ? 'Écris « '+v.inf.replace('í','i')+' » sans accent avant la terminaison.'
-      : v.fut ? `Utilise le radical « ${v.fut}- » au futur comme au conditionnel.` : 'Garde l’infinitif entier.';
+      : `Utilise le radical « ${v.fut}- » au futur comme au conditionnel.`;
     return base + (tense === 'cond' ? ' Chaque terminaison porte un í.' : ' Seul « nosotros » ne prend pas d’accent écrit.');
   }
-  if (!variants) {
-    const endings = forms.map(form => '-' + form.slice(v.inf.length - 2));
-    return `Remplace -${family(v)} par ${endings.join(', ')} selon le sujet.`;
-  }
+  if (!variants) return regularRules[tense];
   if (v.imported) return 'Compare les formes en couleur. Avec « yo », dis « '+forms[0]+' ». Avec « nosotros », dis « '+forms[3]+' ».';
   if (tense === 'pres') {
-    if (v.sc) return `Compare « ${forms[1]} » et « ${forms[3]} ». Avec « nosotros », la voyelle du radical reste celle de l’infinitif.`;
+    if (v.sc) return (v.yo ? 'Retiens « yo '+forms[0]+' ». ' : '')+
+      `Compare « ${forms[1]} » et « ${forms[3]} ». Avec « nosotros », la voyelle du radical reste celle de l’infinitif.`;
     if (variants === 1) return `Seule la forme « yo ${forms[0]} » change. Les autres suivent le modèle en -${family(v)}.`;
     return `Mémorise d’abord « yo ${forms[0]} » et « tú ${forms[1]} ». « Usted » prend la même forme que « él ».`;
   }
@@ -59,15 +69,77 @@ export function verbPage(inf, tense = 'pres') {
     return { subject, kind: 'ending', prefix: form.slice(0, stemSize), mark: form.slice(stemSize), suffix: '' };
   });
   const variants = rows.filter(r => r.kind === 'variant').length;
-  // A spelling change that preserves the sound (llegué, busqué, empecé)
-  // need not mark the entire past tense as irregular.
-  const spelling = tense === 'pret' && variants === 1 && /[cgz]ar$/.test(inf);
-  const pattern = tense === 'irA' ? 'Infinitif' : variants && !spelling ? 'Irrégulier' : 'Régulier';
+  const pattern = tense === 'irA' ? 'Infinitif' : formPattern(v,tense).irregular ? 'Irrégulier' : 'Régulier';
   const group = '-' + family(v).toUpperCase();
   return { inf, fr: v.fr, rows, pattern, group, rule: ruleFor(v, tense, forms, variants) };
 }
 
-export function verbButton(inf, { tense = 'pres', person, onOpen, onClose, label, card } = {}) {
+// A correction refers to the actual subject and form. Never generate a
+// regular spelling as an example of an exceptional verb.
+export function endingHint(inf,tense,person) {
+  const {s,f}=subjectFor(person), page=verbPage(inf,tense);
+  const {kind,prefix,mark,suffix}=page.rows[f];
+  const example='« '+s+' '+prefix+mark+suffix+' »';
+  if(kind==='variant')return example+'. '+page.rule;
+  if(kind==='auxiliary')return example+'. Conjugue seulement « ir ». Garde « a » et l’infinitif.';
+  const base=tense==='fut' || tense==='cond' ? 'Ajoute -'+mark+' à « '+prefix+' ».' :
+    'Remplace '+page.group.toLowerCase()+' par -'+mark+'.';
+  const shortcut=f===3 ? ' Avec « nosotros », repère -mos à tous les temps.' :
+    tense==='pret' && page.group!=='-AR' ? ' Au passé terminé, -er et -ir ont les mêmes terminaisons.' : '';
+  return example+'. '+base+shortcut;
+}
+
+// Merge only complete patterns. Present -ER and -IR agree for four people
+// but differ at nosotros. A shared column never merges their skill IDs.
+export function regularColumns(tense) {
+  const patterns=new Map();
+  for(const model of Object.values(regularModels)){
+    const {inf,group,rows}=verbPage(model,tense);
+    const signature=JSON.stringify(rows.map(({kind,prefix,mark})=>[kind,prefix===inf,mark]));
+    if(!patterns.has(signature))patterns.set(signature,{groups:[],models:[],rows});
+    const column=patterns.get(signature);
+    column.groups.push(group);
+    column.models.push(inf);
+  }
+  return [...patterns.values()];
+}
+
+// Share the same family chart between the lesson and the optional reference
+// during practice. The lemma above the table stays the example for ir a.
+export function familyTable(tense,inf,active){
+  const table=document.createElement('table');
+  table.lang='es';
+  table.className='verb-comparison';
+  table.setAttribute('aria-label','Verbos regulares · '+TENSES[tense].name);
+  const header=table.createTHead().insertRow();
+  header.append(document.createElement('th'));
+  const columns=regularColumns(tense);
+  for(const col of columns){
+    const th=document.createElement('th'), models=document.createElement('span');
+    th.scope='col';
+    models.className='model-verbs';
+    models.textContent=col.models.join(' · ');
+    th.append(col.groups.join(' / '),models);
+    header.append(th);
+  }
+  const body=table.createTBody();
+  subjects.forEach((subject,i)=>{
+    const row=body.insertRow(), th=document.createElement('th');
+    th.scope='row';
+    th.textContent=subject.split(' / ')[0];
+    row.append(th);
+    for (const col of columns) {
+      const {kind,mark}=col.rows[i], td=row.insertCell(), b=document.createElement('b');
+      if(col.models.some(model=>active.includes(model)))td.className='highlight';
+      b.textContent=kind==='auxiliary' ? mark : '-'+mark;
+      td.append(b);
+      if(kind==='auxiliary')td.append(' a '+inf);
+    }
+  });
+  return table;
+}
+
+export function verbButton(inf, { tense = 'pres', person, onOpen, onClose, label, card, compare=false } = {}) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'verb-button';
@@ -84,6 +156,7 @@ export function verbButton(inf, { tense = 'pres', person, onOpen, onClose, label
     const parent = button.closest('dialog');
     const dialog = document.createElement('dialog');
     dialog.className = 'verb-sheet';
+    tagFeedback(dialog,{verb:inf});
     dialog.setAttribute('aria-label', `Conjugaison de ${inf}`);
     dialog.innerHTML = `<header><div><h2 lang="es"></h2><p></p></div>
         <button type="button" class="verb-close" aria-label="Fermer la conjugaison" autofocus>×</button></header>
@@ -92,7 +165,7 @@ export function verbButton(inf, { tense = 'pres', person, onOpen, onClose, label
     dialog.querySelector('header p').textContent=verb.fr;
     const close = () => dialog.close();
     dialog.querySelector('.verb-close').onclick = close;
-    showTable(dialog.querySelector('section'), inf, tense, person, card);
+    showTable(dialog.querySelector('section'), inf, tense, person, card, compare);
     dialog.onkeydown = event => {
       if (event.target.closest('section')) return;
       if (event.key==='ArrowRight' || event.key==='ArrowLeft') {
@@ -134,18 +207,14 @@ export function tableExample(inf, tense, person, card) {
   if (!verb || !tenses.includes(tense)) throw new RangeError('Verbe ou temps inconnu');
   const subject = subjectFor(person);
   const form = conjugate(verb, tense)[subject.f];
-  if (verb.imported) {
-    const {es,fr}=formCue(verb,tense,subject,form);
-    return {es,fr};
-  }
-  const { es, fr } = example(verb, tense, subject, form, 0);
-  if (tense === 'pret' && subject.f === 3 && inf !== 'salir' && form === conjugate(verb,'pres')[3]) {
+  const { es, fr, after } = (verb.imported ? formCue : example)(verb, tense, subject, form, 0);
+  if (after && tense === 'pret' && subject.f === 3 && inf !== 'salir' && form === conjugate(verb,'pres')[3]) {
     return { es: 'Ayer ' + es[0].toLowerCase() + es.slice(1), fr: 'Hier, ' + fr[0].toLowerCase() + fr.slice(1) };
   }
   return { es, fr };
 }
 
-export function showTable(panel, inf, tense, person, card) {
+export function showTable(panel, inf, tense, person, card, compare=false) {
   const dialog = panel.closest('dialog');
   const preferred = subjectFor(person);
   let selected = preferred;
@@ -156,6 +225,7 @@ export function showTable(panel, inf, tense, person, card) {
         <div aria-live="polite" aria-atomic="true"></div>
         <button type="button" class="verb-next" aria-label="Temps suivant">›</button>
       </div>
+      <p class="verb-rule"></p>
       <table lang="es"><tbody>${subjects.map(subject =>
         `<tr><th scope="row"><button type="button" class="verb-person">${subject}</button></th><td></td></tr>`
       ).join('')}</tbody></table>
@@ -166,10 +236,18 @@ export function showTable(panel, inf, tense, person, card) {
         </button>
       </div>
       <div class="verb-key"></div>
-      <p class="verb-rule"></p>
   `;
   const get = selector => panel.querySelector(selector);
   const lines = [...panel.querySelectorAll('tr')];
+  const reference=compare && document.createElement('details');
+  if(reference){
+    reference.className='verb-reference';
+    const title=document.createElement('summary');
+    title.textContent='Comparer -AR, -ER et -IR';
+    reference.append(title);
+    reference.ontoggle=()=>{if(reference.open)reference.scrollIntoView({block:'nearest'})};
+    get('table').after(reference);
+  }
   const exchange=verbExchanges[inf];
   let switchTurn, note;
   if(exchange){
@@ -243,6 +321,15 @@ export function showTable(panel, inf, tense, person, card) {
     get('.verb-key').innerHTML = [...new Set(rows.map(row => row.kind))].map(kind =>
       `<span class="verb-${kind}">${descriptions[kind]}</span>`).join('');
     get('.verb-rule').textContent = rule;
+    if(reference){
+      const note=document.createElement('p');
+      note.textContent=rule!==regularRules[key] ? 'Modèles réguliers. '+regularRules[key] :
+        key==='pres' ? 'Avec « nosotros », compare « hablamos », « comemos » et « vivimos ».' :
+        key==='pret' ? 'Remplace -ar, -er ou -ir par la terminaison du sujet.' :
+        'Les trois familles suivent le même modèle.';
+      reference.replaceChildren(reference.querySelector('summary'),note,
+        familyTable(key,inf,[regularModels[group.slice(1).toLowerCase()]]));
+    }
     select(selected,read);
   }
   get('.verb-prev').onclick = () => draw(-1);

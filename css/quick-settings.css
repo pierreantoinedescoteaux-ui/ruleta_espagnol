@@ -1,4 +1,4 @@
-/* Keep the familiar gear and a separate 44 px close target. */
+/* Keep the menu and its neighbouring actions independently tappable. */
 button.quick-gear, #quick-settings header button {
   display:grid; place-items:center; border:0; background:#ffffff1f;
   width:44px; height:44px; flex:none; padding:0; border-radius:50%; color:white;
@@ -12,7 +12,6 @@ dialog header:has(.quick-gear) {gap:6px; overflow-wrap:anywhere}
 dialog header:has(.quick-gear) > button:not(.quick-gear,.dialogue-find) {order:1; flex:none; width:44px}
 dialog header:has(.quick-gear) > :first-child:not(button) {margin-right:auto}
 dialog header button.quick-gear {padding:0; flex:none; display:grid; place-items:center}
-#drill form button.quick-gear {padding:0; color:var(--plum); margin-right:5px}
 #journey header button.quick-gear {margin-right:5px}
 .quick-gear:focus-visible, #quick-settings header button:focus-visible {outline-color:var(--sun)}
 
@@ -32,7 +31,6 @@ dialog header button.quick-gear {padding:0; flex:none; display:grid; place-items
 .quick-body {overflow-y:auto; overscroll-behavior:contain; padding:12px 14px 20px}
 .quick-body h3 {margin:18px 0 6px; line-height:1.2}
 .quick-body h3:first-child {margin-top:0}
-.prefs.settings-highlight {outline:3px solid var(--sun); outline-offset:1px}
 @media(max-width:360px) {
   .quick-body .prefs {padding-inline:11px}
   .quick-body .prefs label {font-size:15px}
@@ -50,6 +48,25 @@ dialog header button.quick-gear {padding:0; flex:none; display:grid; place-items
 }
 .flow-profile input {
   font:inherit; font-size:16px; font-weight:650; min-height:44px;
+  width:100%; min-width:0;
   padding:6px 10px; background:var(--bg); color:var(--ink);
   border:1px solid var(--line); border-radius:12px;
 }
+.prefs[hidden]{display:none}
+.pref-toggle,.mode-drawer > summary {
+  display:flex; width:100%; border:0; padding:12px 16px; min-height:48px;
+  border-radius:16px; background:var(--cream); color:var(--plum);
+  font:800 19px/1.15 'Baloo 2',Nunito,sans-serif; align-items:center; justify-content:space-between;
+  text-align:left; cursor:pointer; gap:8px; overflow-wrap:anywhere;
+}
+.pref-toggle::after,.mode-drawer > summary::after {content:'›';flex:none;font:900 23px/1 Nunito,sans-serif;color:#00685f}
+.pref-toggle[aria-expanded=true]::after,.mode-drawer[open] > summary::after {transform:rotate(90deg)}
+.mode-drawer,.mode-drawer .prefs {margin-top:10px}
+.prefs label {gap:8px}
+.prefs select {min-width:0;max-width:54%}
+.quick-body h3:has(.pref-toggle),#v-settings h3:has(.pref-toggle){margin:10px 0 4px}
+.quick-body .mode-drawer {--teal:#00685f;color:var(--plum)}
+.mode-drawer .flow-options button{border:0;cursor:pointer}
+.flow-options button:not(.apply-modes){color:var(--plum)}
+.flow-options .test-modes {grid-column:1/-1;justify-content:center}
+#pass-length {display:block;font-size:14px;font-weight:600;opacity:.8}

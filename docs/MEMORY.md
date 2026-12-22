@@ -2,6 +2,10 @@
 
 ## Mes erreurs
 
+Ritmo 1.44 uses [adaptive review](MECHANISMS.md#learn-or-review) in unfiltered Mémoire, word reviews and the unit review button. Restrict the pool before scheduling. Explicit De mémoire and selected modes keep their requested format. Optional per-meaning fields in wordReview preserve prior independent production, successful recognition count and true error count across reload. Missing fields use earlier recall levels and evidence. A starred card can remain due while it accumulates recognition. Recognition must never establish recall days.
+
+Retry a single component only for a repeated, attributable mismatch with a trustworthy meaning. Keep the rest of the phrase and its due date separate. Never turn a spelling correction, ambiguous paraphrase, article or verb issue into a guessed vocabulary exercise.
+
 Pista offers one optional **Conseil** above the normal groups. It uses the most recently practised eligible group of unresolved words or forms, with at least two distinct items active in the last 14 days. Regular forms share tense and ending, irregular forms share tense and verb, and *ir a* shares the auxiliary. Review up to five. When neither group qualifies, two or more saved sentence repairs with French cues can lead to **Mots en contexte**. Repairs have no recency field. Correct independent recalls and corrected forms drop out of the suggested set even when still due for ordinary review.
 
 The topic checkpoint filters this advice to attempted misses in that series. Existing sentence repair links take precedence. In verb rounds, the score can reopen just the missed keys in one family. A one-off Cali hint stays local to the prompt. No new transcripts, persistent diagnoses or storage fields.
@@ -33,7 +37,7 @@ The colors describe today's review state. Repeating a multiple-choice question c
 
 ## Rotation and length
 
-Réglages → Questions par série accepts 5, 10, 15, 20 or 30. The setting controls general Roulette, free practice, personal practice, standalone recall up to the available items, and the primary Sprint button. A started Sprint keeps its batch size on Continue. Short, long and continuous are explicit overrides. Placement starts from that sample and can add four diagnostic follow-ups. Dialogue keeps three conversations and scripted lessons, Quiz and gates retain their designed lengths. Fresh intake remains a separate rate per ten prompts.
+Réglages → Pratique → Questions par série accepts 5, 10, 15, 20 or 30. The setting controls general Roulette, free practice, personal practice, standalone recall up to the available items, and the primary Sprint button. A started Sprint keeps its batch size on Continue. Short, long and continuous are explicit overrides. Placement starts from that sample and can add four diagnostic follow-ups. Dialogue keeps three conversations and scripted lessons, Quiz and gates retain their designed lengths. Fresh intake remains a separate rate per ten prompts.
 
 Only recalled pairs enter the timed pool. Sprint remembers the order of recently displayed meanings across launches and reloads. Newly eligible words and unplayed pairs lead the next pass. An exhausted pool recycles older items. Filters and levels keep their own eligibility. The start screen offers untimed recall of encountered items. The break and score also offer new material when available.
 
@@ -57,6 +61,8 @@ Older per-topic records and recorded word exercise attempts count as exposure on
 
 ## Shared behavior audit
 
+Ritmo 1.40 trial uses verbProgress for the wall, topic preparation and Roulette. Regular evidence transfers across infinitives for the same tense and person. Exceptional forms retain individual records. A Spanish cue records exposure in Mes mots. Independent production from a French cue can also credit lexical recall. Check verb-wall, roulette-recall, verb-prep, related-books and round-chain tests together.
+
 | Consumer | Change and check |
 |---|---|
 | Rule vocabulary and lookups | Exact supported senses join studyCards and the same review history. Opening a gloss records exposure only for an unambiguous matching card. Tapping an unrelated sense must not mark the homograph known. |
@@ -64,6 +70,7 @@ Older per-topic records and recorded word exercise attempts count as exposure on
 | All four books | Opening a card in the lexicon, venue, topic or free practice calls `studyEntry` for playback and evidence. Simply scrolling past a row adds nothing. Historical opens that a previous release never recorded cannot be reconstructed. |
 | Due review and Mes erreurs | Both use `studyCards` to resolve the same sense IDs, including private items, venue cues and authored replies. Due review also includes scheduled successes. |
 | Mémoire and topic practice | Use `practicePack`, `createFlow`, `applyTurn`, and `recordWord`. A review session has no independent course level. Priority favors mistakes, due cards, recently introduced vocabulary and words without independent recall. A short cooldown prevents recently answered words from dominating on restart. Each mode rotates without replacement apart from deliberate retries. |
+| Interrupted practice | Home can restore the latest ordinary Roulette or focused verb round via `verb-round.js`. The same person, pending forms, retries and hint state survive. Rebuilding a draw never grades it again. The supported flag gives a new person 10% without creating recall or overriding earlier evidence. The family wall and subject prerequisites use `verbProgress`. |
 | Verb tools | The open roster derives from the catalog and supported saved verbs. It powers roulette, focused drills and form review. Search indexes the same verbs and private conjugated forms. 103 of the 104 built-in verb entries have tables. *Asistir a* remains a phrase. 88 verbs have fully authored roulette examples. Other supported imports can use a form with a French cue. |
 | Modes | Continuous modes share requirements, labels and checkpoint sizes. Cross-topic Dialogue reuses reviewed roles when the selection includes two unambiguous approved senses. The sequence advances without topic awards. Musical Sprint requires four distinct pairs and four independent recalls before the clock starts. |
 | Labels | Shared target classification consults grammatical metadata. *La máquina* is a noun with an article. |

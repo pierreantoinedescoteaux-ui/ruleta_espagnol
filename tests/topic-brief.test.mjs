@@ -54,5 +54,8 @@ test('production inventory distinguishes implemented practice from candidate lin
   const draft=inspect('Qzzqx');
   assert.equal(draft.production,null);
   assert.match(worksheet(draft),/Source or create bilingual cards/);
+  assert.match(worksheet(draft),/docs\/CONTENT-CHECKS\.md/);
+  assert.match(worksheet(draft),/Vocabulary · tap the actual forms/);
+  assert.match(worksheet(inspect('Course à pied')),/Subject · reject a tempting mismatch/);
   assert.match(worksheet(draft),/feedback, motion and sound/);
 });

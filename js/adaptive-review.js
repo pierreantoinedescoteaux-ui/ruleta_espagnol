@@ -1,0 +1,100 @@
+// A guided pass owns an ordered list and a stage. A review instead asks
+// for the next useful effort on each sense in a caller-supplied pool.
+import { keyFor } from './stars.js';
+import { reviewPolicy, evidenceFor, needsMeaning, reviewPriority, sprintReady } from './review.js';
+import { reviewMix } from './practice-plan.js';
+import { knownCombination } from './measures.js';
+
+const key=c=>keyFor(c.source || c);
+export { reviewPolicy } from './review.js';
+
+export function reviewFormat(st,card,sentence=false){
+  const policy=reviewPolicy(st.settings), record=st.wordReview?.[key(card)];
+  const e=evidenceFor(st,card);
+  const errors=record?.errors ?? (e.missed || record?.missed ? 1 : 0);
+  if(errors>=policy.misses)return 'words';
+  // One lapse cannot drop a previously recalled word to recognition.
+  if(record?.produced || sprintReady(st,card) || (e.known && !errors && !e.missed)){
+    return sentence && policy.sentences && !errors && !e.missed && record?.level>=policy.sentences
+      ? 'full' : 'recall';
+  }
+  const successes=record?.choices ?? Number(!!e.recognized);
+  return successes>=policy.recognition ? 'recall':'words';
+}
+
+// The target rate is a ceiling when there is a review backlog. The last
+// word in a small pool need not reach permanent mastery to unlock more.
+export function freshCount(st,cards,pace,capacity=10){
+  const {fresh}=reviewPolicy(st.settings);
+  if(!fresh || capacity<1)return 0;
+  if(!cards.length)return capacity;
+  let ready=0,missed=0;
+  for(const card of cards){
+    if(reviewFormat(st,card)!=='words')ready++;
+    if(evidenceFor(st,card).missed ?? st.wordReview?.[key(card)]?.missed)missed++;
+  }
+  if(ready*100<fresh*cards.length || missed*2>=cards.length)return 0;
+  const intake=missed*4>=cards.length ? Math.ceil(pace/2) : pace;
+  return Math.min(capacity-1,Math.max(1,Math.round(intake*capacity/10)));
+}
+
+export function adaptivePlanner(st,random=Math.random){
+  let order=[],retry=[],previous,turn=0;
+  const count=new Map(), introduced=new Set();
+  function reset(){
+    order=[];retry=[];previous=null;turn=0;count.clear();introduced.clear();
+  }
+  function draw(list,reserve,pace,canUseSentence){
+    turn++;
+    const retryIndex=retry.findIndex(r=>r.at<=turn && r.card!==previous);
+    let card,again=false;
+    if(retryIndex>=0){
+      card=retry.splice(retryIndex,1)[0].card;
+      again=true;
+    }
+    if(!card && !order.length){
+      const active=[...new Map([...list,...introduced].map(c=>[key(c),c])).values()];
+      const seen=[],fresh=[];
+      for(const c of active)(needsMeaning(st,c) ? fresh : seen).push(c);
+      const used=new Set(active.map(key));
+      const extra=reserve.filter(c=>!used.has(key(c)) && needsMeaning(st,c));
+      const candidates=[...fresh,...extra].filter(c=>!knownCombination(st,c));
+      // In review-only collections the spare vocabulary must never replace
+      // the cards a learner actually selected. Keep a familiar card first.
+      const size=Math.min(10,seen.length+fresh.length+extra.length);
+      const desired=freshCount(st,seen,pace,size);
+      // A large unstudied unit is not a request to fill every empty slot
+      // with new material. With no familiar target yet, start a small set.
+      const n=Math.min(candidates.length,seen.length?desired:Math.min(size,pace));
+      const now=Date.now();
+      const old=reviewMix(seen,{
+        size:size-n,random,
+        weak:c=>!!(evidenceFor(st,c).missed ?? st.wordReview?.[key(c)]?.missed),
+        due:c=>st.wordReview?.[key(c)]?.due<=now,
+        strength:c=>Math.min(100,85-reviewPriority(st,c,now)*10+15*(count.get(c)||0))
+      });
+      const freshRows=candidates.map(c=>({c,tie:random()})).sort((a,b)=>a.tie-b.tie).slice(0,n).map(r=>r.c);
+      // Spread introductions throughout the batch instead of showing the
+      // same items in a block before any of the scheduled reviews.
+      order=old.slice();
+      for(const [i,c] of freshRows.entries()){
+        const at=Math.ceil((i+1)*old.length/(freshRows.length+1))+i;
+        order.splice(at,0,c);
+      }
+      if(!order.length)order=[...list];
+      if(order.length>1 && order[0]===previous)order.push(order.shift());
+    }
+    card??=order.shift();
+    previous=card;
+    if(!list.includes(card))introduced.add(card);
+    count.set(card,(count.get(card)||0)+1);
+    const type=reviewFormat(st,card,canUseSentence(card) && !again);
+    return {type,card,due:again?turn:undefined};
+  }
+  function record(card,outcome){
+    if(!card)return;
+    retry=retry.filter(r=>r.card!==card);
+    if(outcome==='miss')retry.push({card,at:turn+3});
+  }
+  return {draw,record,reset};
+}

@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Vuelta 1.39.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · **Private trial · Ritmo 1.44.0** · [Product checks](FEATURES.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Ritmo 1.45.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -8,128 +8,136 @@ Check the version in **Réglages**. Reply with an ID and a verdict, for example 
 
 | Area | Live | Preview | Partial | Phone check |
 |---|---:|---:|---:|---:|
-| Bugs and interface | 4 | 2 | 2 | 2 |
-| Verb progression | 0 | 5 | 0 | 0 |
-| Practice and dialogue | 0 | 3 | 3 | 0 |
-| **Total** | **4** | **10** | **5** | **2** |
+| Bugs and interface | 6 | 0 | 2 | 2 |
+| Verb progression | 5 | 0 | 0 | 0 |
+| Practice and dialogue | 3 | 0 | 3 | 0 |
+| **Total** | **14** | **0** | **5** | **2** |
 
 Each request counts once. Live means available in the installed release. Preview means available in the separate trial. Partial means a known gap remains. Phone checks need real device behavior. New requests below have their own count.
 
 ### Bugs and interface
 
-- **R05 · Preview · First encounter** — Start **Course à pied → Apprendre**. Check that the Spanish model disappears before you answer from French.
+- **R05 · Live · First encounter** — Start **Course à pied → Apprendre**. Check that the Spanish model disappears before you answer from French.
 - **R07 · Live · Sprint variety** — Set **Réglages → Questions par série → 15**. With 30 eligible words, play two standard Sprints and compare length and overlap.
 - **R08 · Live · Rules** — Try **Règles → Astuces** and **Choisir en contexte**, then revisit one rule in the book.
 - **R09 · Live · Skip ahead** — Open **Carte** and start a later round. Skipped lessons stay unearned.
 - **R10 · Live · Review across topics** — Filter **Mes mots** by progress, then try **Mémoire**. A choice alone cannot earn mastery.
 - **R15 · Partial · Fair grading** — In **De mémoire**, add the correct article or omit an accent. Try *el castillo*, *al castillo* and *en la castillo* for the noun. The last should show *en el castillo* as a correction. Some older exercises still handle supporting errors differently.
 - **R16 · Partial · Tap to translate** — Tap *disfruta*, *llegó* or *esperando*. Compare *paso* in *a paso suave*, *llevo* with a duration and *camino* after an article. Taps and sentence evidence share reviewed readings. Some older displays and ambiguous words still need review.
-- **R17 · Preview · Shared topic screen** — Compare **Émotions**, **Course à pied** and **À la salle de sport**. All open on progress and one primary practice action. Advanced tools keep their own controls.
+- **R17 · Live · Shared topic screen** — Compare **Émotions**, **Course à pied** and **À la salle de sport**. All open on progress and one primary practice action. Advanced tools keep their own controls.
 - **R19 · Phone check · Sprint music** — Music and characters confirmed in the phone trial. The mic seems better. Check dictation, narration and continuing without a restart before closing this item.
 - **R21 · Phone check · Dialogue playback** — In **Ritmo → Dialogues**, check that the partner speaks, the mic waits and the dialogue advances. Browser simulation cannot verify Android audio focus.
 
 ### Verb progression
 
-- **R01 · Preview · Verb wall** — In **Verbes**, check the three recommendations. Open a family → tense and compare the pronoun scores. Progress rings stand in for optional illustrated trophies.
-- **R02 · Preview · Exceptions** — Try **Verbes → -ER → Exceptions → conocer**, then find *tener* on its own card. Miss one person and check the next practice suggestions.
-- **R03 · Preview · Roulette** — Start a weak tense. Check the table, then practise a new infinitive. Spanish cues count as exposure. Later independent answers from French count toward recall.
-- **R04 · Preview · Preparation** — Use **Préparer mes réponses** to see highlighted forms in possible answers. Practise them together or skip ahead. The topic book retains full conjugation lessons.
-- **R18 · Preview · Return from a lesson** — In **Prévoir une sortie de course**, complete the optional verb preparation and continue into the same encounter. Leave after a reply and reopen the scenario. Repeat via guided learning.
+- **R01 · Live · Verb wall** — In **Verbes**, check the three recommendations. Open a family → tense and compare the pronoun scores. Progress rings stand in for optional illustrated trophies.
+- **R02 · Live · Exceptions** — Try **Verbes → -ER → Exceptions → conocer**, then find *tener* on its own card. Miss one person and check the next practice suggestions.
+- **R03 · Live · Roulette** — Start a weak tense. Check the table, then practise a new infinitive. Spanish cues count as exposure. Later independent answers from French count toward recall.
+- **R04 · Live · Preparation** — Use **Préparer mes réponses** to see highlighted forms in possible answers. Practise them together or skip ahead. The topic book retains full conjugation lessons.
+- **R18 · Live · Return from a lesson** — In **Prévoir une sortie de course**, complete the optional verb preparation and continue into the same encounter. Leave after a reply and reopen the scenario. Repeat via guided learning.
 
 ### Practice and dialogue
 
-- **R06 · Preview · Pace** — In **Mots**, get five right and watch for faster introductions when words remain. Below 60%, try a retry and undo the slowdown after a second miss.
+- **R06 · Live · Pace** — In **Mots**, get five right and watch for faster introductions when words remain. Below 60%, try a retry and undo the slowdown after a second miss.
 - **R11 · Partial · Keep the same words** — Try **Course à pied → Mots → De mémoire**. At level one, 82 of 383 individual entries lead directly to dialogue and 301 to a sentence. Choose **Suite** after a different branch. Unused meanings can reappear in another exchange or a final sentence.
-- **R12 · Preview · Related vocabulary** — Open the book in running or the gym, then **Parties du corps → Pratiquer · 4 mots**. Check the different subsets and close practice to return.
+- **R12 · Live · Related vocabulary** — Open the book in running or the gym, then **Parties du corps → Pratiquer · 4 mots**. Check the different subsets and close practice to return.
 - **R13 · Partial · Replayable conversations** — Try **Prévoir une sortie de course → Rejouer**, then **Négocier le rendez-vous**. Named templates vary facts and wording. Open replies and older conversations still have limits.
 - **R14 · Partial · Word credit** — Say two sentences using *cerca de* with different landmarks, then check **Mes mots**. Only identified meanings receive credit. Check for missed words or inflated scores.
-- **R20 · Preview · Coverage by level** — Finish a topic dialogue and expand **En dialogue**. Compare terms used alone, with help and still unused across new attempts. Older sessions have no reliable per-turn record.
+- **R20 · Live · Coverage by level** — Finish a topic dialogue and expand **En dialogue**. Compare terms used alone, with help and still unused across new attempts. Older sessions have no reliable per-turn record.
 
 ## Follow-up requests · separate from the original 21
 
 - **R22 · Requested · Personal stories** — Save private outlines and practise explaining the same idea in different words.
 - **R23 · Requested · Libre after mastery** — Prioritize a weaker scenario, then weaker vocabulary within it. Deferred until the guided levels work well.
 - **R24 · Requested · Placement** — Eventually unlock harder dialogue through a test. Manual level switching is available during the trial.
-- **R25 · Preview · Progress overview** — In any topic, compare **Vus** with **Maîtrisés** and try resuming in one tap.
-- **R26 · Preview · Level book** — Tap the book and filter by level, verbs, other words or dialogues. Look for Bronze, Argent and Or.
-- **R27 · Preview · Scenario progress** — Look for **Conseillé**. Independently complete a named scenario on three days or twice perfectly with different facts. Showing answers blocks independent credit.
-- **R28 · Preview · Reuse** — Compare the three [running levels](CONNECTIONS.md) and repeat an outing in **Au café**. The goal and valid branches still need authorship.
+- **R25 · Live · Progress overview** — In any topic, compare **Vus** with **Maîtrisés** and try resuming in one tap.
+- **R26 · Live · Level book** — Tap the book and filter by level, verbs, other words or dialogues. Look for Bronze, Argent and Or.
+- **R27 · Live · Scenario progress** — Look for **Conseillé**. Independently complete a named scenario on three days or twice perfectly with different facts. Showing answers blocks independent credit.
+- **R28 · Live · Reuse** — Compare the three [running levels](CONNECTIONS.md) and repeat an outing in **Au café**. The goal and valid branches still need authorship.
 - **R29 · Partial · Dictionary classification** — Look up *loro* and compare meanings. 6,842 of 29,887 meanings have category paths. A repeatable audit separates missing and conflicting matches.
-- **R30 · Preview · Form lookup** — Look up *jirafas* and *repetíamos*. The index uses attested forms and preserves the source entry.
-- **R31 · Preview · Related topics** — Follow **Course à pied → À la salle de sport → Parties du corps**, open a subgroup and go back. Links do not add unrelated level requirements.
-- **R32 · Preview · Filtered slots** — Compare **Argent → Signaler une douleur** in running and the gym. The same template filters by word class, category, context and singular form.
+- **R30 · Live · Form lookup** — Look up *jirafas* and *repetíamos*. The index uses attested forms and preserves the source entry.
+- **R31 · Live · Related topics** — Follow **Course à pied → À la salle de sport → Parties du corps**, open a subgroup and go back. Links do not add unrelated level requirements.
+- **R32 · Live · Filtered slots** — Compare **Argent → Signaler une douleur** in running and the gym. The same template filters by word class, category, context and singular form.
 - **R33 · Partial · Adaptive progression** — Set **Réglages → Rythme adaptatif**. Practice adjusts the new-word budget after recall, sentences and short dialogues. A mastered Bronze set and an earned word level bring **Mots · Niveau 2** to the top. After two misses on a harder scenario, try the easier suggestion or replay. Music tempo stays unchanged.
-- **R34 · Preview · Data checks** — Compare [the slot example](CONNECTIONS.md) and the three Bronze pilots. Each batch checks the Spanish and French surfaces, associated meanings and supported forms. The inspection export separates template links from general category membership.
-- **R35 · Preview · Small rounds** — In a narrow vocabulary list, practise the words and move to the same set in **De mémoire**. A list with two eligible cards can end after two questions even when the normal size is 15.
+- **R34 · Live · Data checks** — Compare [the slot example](CONNECTIONS.md) and the three Bronze pilots. Each batch checks the Spanish and French surfaces, associated meanings and supported forms. The inspection export separates template links from general category membership.
+- **R35 · Live · Small rounds** — In a narrow vocabulary list, practise the words and move to the same set in **De mémoire**. A list with two eligible cards can end after two questions even when the normal size is 15.
 
 ## Second phone review · Ritmo 1.42.0
 
-**17 available in preview · 3 partial · 20 tracked**. The installed release remains Vuelta. [How selection and scoring work](MECHANISMS.md) · [Product checks](FEATURES.md)
+**17 live · 3 partial · 20 tracked**. [How selection and scoring work](MECHANISMS.md) · [Product checks](FEATURES.md)
 
 ### Sound and navigation
 
 - **R36 · Partial · Sprint volume** — The backing track is a little louder. On Android compare narration, the in-app mic, keyboard dictation and **Continuer**. Device interruptions still need checking.
-- **R37 · Preview · One route** — Search for *running*, start **Course à pied**, then use **Reprendre** on Home. Tap the title instead for the overview. The older mini-course remains separate.
-- **R38 · Preview · Book** — Open **Parties du corps**. Tap **Mots** or **Verbes** for the filtered list. The unit-wide verb list stays out of the question.
-- **R39 · Preview · Levels** — In **Course à pied**, compare **Tous** with each medal. Check the counts and scroll to related topics.
-- **R40 · Preview · Navigation** — In a round, try back, dictionary, menu and the bottom-right **?**. Open help midway through typing and return to your draft.
-- **R41 · Preview · Controls** — Open **Réglages → Pratique** for the shared length. During a topic round, open **☰ → Exercices**, combine choices and recall, then resume. Sprint stays separate.
+- **R37 · Live · One route** — Search for *running*, start **Course à pied**, then use **Reprendre** on Home. Tap the title instead for the overview. The older mini-course remains separate.
+- **R38 · Live · Book** — Open **Parties du corps**. Tap **Mots** or **Verbes** for the filtered list. The unit-wide verb list stays out of the question.
+- **R39 · Live · Levels** — In **Course à pied**, compare **Tous** with each medal. Check the counts and scroll to related topics.
+- **R40 · Live · Navigation** — In a round, try back, dictionary, menu and the bottom-right **?**. Open help midway through typing and return to your draft.
+- **R41 · Live · Controls** — Open **Réglages → Pratique** for the shared length. During a topic round, open **☰ → Exercices**, combine choices and recall, then resume. Sprint stays separate.
 
 ### Verb progression
 
-- **R42 · Preview · All regulars** — Open **Verbes**, keep or change the tense and tap **Tous les réguliers**. Compare the three endings. Try the same shortcut inside a family.
-- **R43 · Preview · Skip ahead** — **Tester mes acquis** covers 15 forms. Get 14 independently and check the next recommendation. Long-term mastery still takes later recall.
-- **R44 · Preview · Exceptions** — Try *hacer* in the present. Contrast *hago* and *haces*. A regular answer cannot earn the exception. Adjust the default one-in-three contrast under **Pratique**.
-- **R45 · Preview · Round length** — Set 15 and try an ordinary drill. Check coverage across persons, followed by French cues when eligible. A short lesson, a test or a completed set can end differently.
-- **R46 · Preview · Review and next** — After starting several verbs, tap **Réviser mes verbes**. Check the mixture of weak and retained forms. A strong practice result suggests another tense or verb.
+- **R42 · Live · All regulars** — Open **Verbes**, keep or change the tense and tap **Tous les réguliers**. Compare the three endings. Try the same shortcut inside a family.
+- **R43 · Live · Skip ahead** — **Tester mes acquis** covers 15 forms. Get 14 independently and check the next recommendation. Long-term mastery still takes later recall.
+- **R44 · Live · Exceptions** — Try *hacer* in the present. Contrast *hago* and *haces*. A regular answer cannot earn the exception. Adjust the default one-in-three contrast under **Pratique**.
+- **R45 · Live · Round length** — Set 15 and try an ordinary drill. Check coverage across persons, followed by French cues when eligible. A short lesson, a test or a completed set can end differently.
+- **R46 · Live · Review and next** — After starting several verbs, tap **Réviser mes verbes**. Check the mixture of weak and retained forms. A strong practice result suggests another tense or verb.
 
 ### Learning and correction
 
-- **R47 · Preview · Distractors** — Compare choices for a new and a familiar word in ordinary practice and Sprint. Look for plausible peers. Some questions have fewer safe options.
-- **R48 · Preview · Introductions** — Start **Apprendre**. Read up to four bilingual cards at a time. The Spanish models disappear for the quiz. The same meaning in another topic shares the history.
-- **R49 · Preview · One pass** — At 15, try up to eight meanings twice, first as choices and then from memory. Reopen partway through. Familiarity and recent misses adjust the next mix. Where no exchange fits, a sentence can follow.
+- **R47 · Live · Distractors** — Compare choices for a new and a familiar word in ordinary practice and Sprint. Look for plausible peers. Some questions have fewer safe options.
+- **R48 · Live · Introductions** — Start **Apprendre**. Read up to four bilingual cards at a time. The Spanish models disappear for the quiz. The same meaning in another topic shares the history.
+- **R49 · Live · One pass** — At 15, try up to eight meanings twice, first as choices and then from memory. Reopen partway through. Familiarity and recent misses adjust the next mix. Where no exchange fits, a sentence can follow.
 - **R50 · Partial · Unfamiliar replies** — In a dialogue, try an underlined French cue, listen and finish the same turn. Supported terms and verb lessons are available. Unmapped expressions can still lack help.
-- **R51 · Preview · Measures** — Compare *dos kilómetros* and *cinco kilómetros*. Practised number and unit combinations are reused without a new introduction. Variation is limited to reviewed distances and durations.
-- **R52 · Preview · Sunday** — Translate *tous les dimanches* as *los domingos*. A single *el domingo* has a different prompt. Earlier progress is preserved.
+- **R51 · Live · Measures** — Compare *dos kilómetros* and *cinco kilómetros*. Practised number and unit combinations are reused without a new introduction. Variation is limited to reviewed distances and durations.
+- **R52 · Live · Sunday** — Translate *tous les dimanches* as *los domingos*. A single *el domingo* has a different prompt. Earlier progress is preserved.
 - **R53 · Partial · Sentence credit** — Try *yo siempre correr los domingos y tú*. Check the verb correction and keep credit for *los domingos*. Edit identified parts when needed. Open wording can remain ambiguous.
-- **R54 · Preview · Slips** — Compare one slip on a retained item with repeated misses. Check that the first schedules another look and the later ones have more impact.
-- **R55 · Preview · Low score** — At 5/14, look for review first. A guided pass offers one focused retry below target. A second weak result waits for a choice.
+- **R54 · Live · Slips** — Compare one slip on a retained item with repeated misses. Check that the first schedules another look and the later ones have more impact.
+- **R55 · Live · Low score** — At 5/14, look for review first. A guided pass offers one focused retry below target. A second weak result waits for a choice.
 
 ## Practice follow-up · Ritmo 1.43.0
 
-- **R56 · Preview · Mix targets** — In Verbes, tick Présent and Passé terminé and start Tous les réguliers. Try two filters in Mes mots or several verbs in a subject. Items can match either choice within each filter.
-- **R57 · Preview · Shared endings** — Compare the grouped -ER / -IR column in Passé terminé with *comemos* and *vivimos* in Présent. Each family keeps its own evidence.
-- **R58 · Preview · Quick settings** — Open the menu mid-question. Pratique comes first and all sections start closed. Return to the same draft.
-- **R59 · Preview · Save and assistance** — In a verb drill, open Tableau, leave and resume from Home. A correct assisted answer gives a little practice credit. Leave before Continuer and check the next count. Manual Roulette waits for a rating.
-- **R60 · Preview · Short first lesson** — At a usual length of 15, try an unseen tense, then a familiar one. Expect caps of 10 and 15. Toggle Nouveau temps in Pratique to use your full limit from the start.
+- **R56 · Live · Mix targets** — In Verbes, tick Présent and Passé terminé and start Tous les réguliers. Try two filters in Mes mots or several verbs in a subject. Items can match either choice within each filter.
+- **R57 · Live · Shared endings** — Compare the grouped -ER / -IR column in Passé terminé with *comemos* and *vivimos* in Présent. Each family keeps its own evidence.
+- **R58 · Live · Quick settings** — Open the menu mid-question. Pratique comes first and all sections start closed. Return to the same draft.
+- **R59 · Live · Save and assistance** — In a verb drill, open Tableau, leave and resume from Home. A correct assisted answer gives a little practice credit. Leave before Continuer and check the next count. Manual Roulette waits for a rating.
+- **R60 · Live · Short first lesson** — At a usual length of 15, try an unseen tense, then a familiar one. Expect caps of 10 and 15. Toggle Nouveau temps in Pratique to use your full limit from the start.
 
 ## Third phone review · Ritmo 1.44.0
 
 ### Corrections and verb practice
 
-- **R61 · Preview · Accents** — Say or type *hablo* for *habló* in ordinary practice. Look for the corrected spelling in yellow and automatic continuation when enabled. Test a real letter change separately.
-- **R62 · Preview · Endings** — In **Tous les réguliers → Passé terminé**, open **Tableau** and expand the family comparison. Compare *-amos* with *-imos*, then switch to Présent.
-- **R63 · Preview · Recurring errors** — Miss the same person in the same pattern twice in a drill. Check the rule and reopened table, then try a stem-changing verb.
-- **R64 · Preview · Finish a skill** — Return to a partly known tense. Check for missing, weak or due forms and a contrast. A familiar skill can take fewer than the usual number of questions.
+- **R61 · Live · Accents** — Say or type *hablo* for *habló* in ordinary practice. Look for the corrected spelling in yellow and automatic continuation when enabled. Test a real letter change separately.
+- **R62 · Live · Endings** — In **Tous les réguliers → Passé terminé**, open **Tableau** and expand the family comparison. Compare *-amos* with *-imos*, then switch to Présent.
+- **R63 · Live · Recurring errors** — Miss the same person in the same pattern twice in a drill. Check the rule and reopened table, then try a stem-changing verb.
+- **R64 · Live · Finish a skill** — Return to a partly known tense. Check for missing, weak or due forms and a contrast. A familiar skill can take fewer than the usual number of questions.
 
 ### Conversations and navigation
 
-- **R65 · Preview · Preparation** — Open a new running dialogue. **Préparer mes réponses → Pratiquer les verbes** collects the selected forms across tenses. **Passer** goes straight to the exchange.
-- **R66 · Preview · Dialogue help** — Tap a choice, then try opening choices and speaking one. Neither should give independent recall. Try again after reloading.
-- **R67 · Preview · Running title** — Find **Prévoir une sortie de course** under **Course à pied → Dialogues**.
-- **R68 · Preview · Resume** — Answer in **Apprendre**, explore a higher dialogue, leave and reload. **Reprendre** should return to the guided batch. Selecting **Apprendre** deliberately starts a new one.
-- **R69 · Preview · Subject actions** — Use the main action, **Apprendre**, **Réviser** and the level-grouped dialogue list. Unprepared scenarios remain selectable. Extra modes are under **Autres exercices**.
-- **R70 · Preview · Navigation** — From search, start a unit. Back should reach the unit before search. In its book, swipe across levels or right from Bronze to the subject. Try on Android near the edge and away from controls.
+- **R65 · Live · Preparation** — Open a new running dialogue. **Préparer mes réponses → Pratiquer les verbes** collects the selected forms across tenses. **Passer** goes straight to the exchange.
+- **R66 · Live · Dialogue help** — Tap a choice, then try opening choices and speaking one. Neither should give independent recall. Try again after reloading.
+- **R67 · Live · Running title** — Find **Prévoir une sortie de course** under **Course à pied → Dialogues**.
+- **R68 · Live · Resume** — Answer in **Apprendre**, explore a higher dialogue, leave and reload. **Reprendre** should return to the guided batch. Selecting **Apprendre** deliberately starts a new one.
+- **R69 · Live · Subject actions** — Use the main action, **Apprendre**, **Réviser** and the level-grouped dialogue list. Unprepared scenarios remain selectable. Extra modes are under **Autres exercices**.
+- **R70 · Live · Navigation** — From search, start a unit. Back should reach the unit before search. In its book, swipe across levels or right from Bronze to the subject. Try on Android near the edge and away from controls.
 
 ### Adaptive review
 
-- **R71 · Preview · Review difficulty** — In **Mémoire** or a unit’s **Réviser**, try a fragile and a familiar word. Compare the next exercise after one and two genuine errors. Adjust **Pratique → Révision adaptative**.
-- **R72 · Preview · New words** — In unfiltered **Mémoire**, check that a new word gets a bilingual introduction while older words are still improving. A filtered list stays within its selection.
-- **R73 · Preview · One missing word** — In *en el grupo de corredores*, substitute only the last word twice. Listen to and practise *corredores* alone. Multiple changes, unclear meanings and verb errors use their own feedback instead.
-- **R74 · Preview · Pace** — Tap the multiplier when new words remain. Watch for a change after five independent successes. Try **Annuler**. The multiplier describes the target rate of new words.
+- **R71 · Live · Review difficulty** — In **Mémoire** or a unit’s **Réviser**, try a fragile and a familiar word. Compare the next exercise after one and two genuine errors. Adjust **Pratique → Révision adaptative**.
+- **R72 · Live · New words** — In unfiltered **Mémoire**, check that a new word gets a bilingual introduction while older words are still improving. A filtered list stays within its selection.
+- **R73 · Live · One missing word** — In *en el grupo de corredores*, substitute only the last word twice. Listen to and practise *corredores* alone. Multiple changes, unclear meanings and verb errors use their own feedback instead.
+- **R74 · Live · Pace** — Tap the multiplier when new words remain. Watch for a change after five independent successes. Try **Annuler**. The multiplier describes the target rate of new words.
 
 ### Later
 
 - **R75 · Requested · Verb catch-up** — Earlier candidate for existing learners. Estimate familiar families, tenses and irregular verbs, with an “unsure” option. Preserve measured progress.
 - **R76 · Requested · Sprint** — Explore timed production while retaining the option to play with choices.
 - **R77 · Requested · New learner onboarding** — Later, before inviting friends and family, run a separate design discussion. Combine an editable level estimate with concrete speaking tasks to suggest starting proficiencies. [Examples and open decisions](FEATURES.md#onboarding-ideas).
+
+## Ritmo 1.45.0
+
+- **R78 · Live · Quick feedback** — Tap **? → 👎** or **☰ → 👍**. Add a note or tap **Terminé** immediately. Check that the exercise stays in place and a partially typed note survives closing the app offline.
+- **R79 · Live · Mes retours** — Open **Réglages → Mes retours** at the bottom. Tap a row to edit or remove it. **Télécharger** exports the log as text for sharing in chat. Nothing sends automatically.
+- **R80 · Live · Recurring content bugs** — See [recurring checks](CONTENT-CHECKS.md). A topic brief, pending catalog review and metadata patch now point the next author to the relevant cases.
+- **R81 · Live · Installed app** — Open the existing installed app online. Check **Réglages → Ritmo 1.45.0**, then reopen offline with your previous progress. Private previews have separate storage.
+- **R82 · Live · Searchable references** — Each report has a unique ID and a separate page reference. In **Mes retours**, search for a word, the report ID or a reference such as `run-plan turn=1`. Expand **Repères** for details. Download exports only matching reports while a filter is active.

@@ -11,11 +11,11 @@ const icons = {
   unit:'compass', page:'map-trifold', verb:'clock-countdown', drill:'pencil', mode:'chats', roulette:'shuffle',
 };
 const suggested = ['émotions','gym','conjugaison','corps'].map(q=>suggestions(q)[0]);
-const layers = ['session','path','rules','sounds','verb','unit','drill'];
+const layers = ['meeting','session','path','rules','sounds','verb','unit','drill'];
 
 // Store navigation only in session history. The search does not send a query
 // to a server or include it in the URL, progress record or backup.
-export function setupSearch({st,route,startSession,startPath,startRules,startCourse,startDrill,startFree,startPhrases,startMemory,startWords}) {
+export function setupSearch({st,route,startMeeting,startSession,startPath,startRules,startCourse,startDrill,startFree,startPhrases,startMemory,startWords,startTopic}) {
   const root = document.getElementById('v-search');
   const input = document.getElementById('global-query');
   const content = document.getElementById('search-content');
@@ -51,7 +51,8 @@ export function setupSearch({st,route,startSession,startPath,startRules,startCou
   };
 
   function showLayer(hit) {
-    if(hit.kind==='session') startSession(hit.id,hit.stage);
+    if(hit.kind==='meeting')startMeeting();
+    else if(hit.kind==='session') startSession(hit.id,hit.stage);
     else if(hit.kind==='path') startPath();
     else if (hit.kind==='rules') startRules(hit.lesson);
     else if (hit.kind==='sounds') openSounds();
@@ -69,6 +70,7 @@ export function setupSearch({st,route,startSession,startPath,startRules,startCou
   function choose(hit, i) {
     input.blur();
     patch({resultScroll:scrollY,selected:i});
+    if(hit.topicId)return startTopic(hit.topicId,hit.view);
     if (layers.includes(hit.kind)) {
       history.pushState({...history.state,layer:i},'');
       return showLayer(hit);
@@ -132,7 +134,7 @@ export function setupSearch({st,route,startSession,startPath,startRules,startCou
       }
       btn.querySelector('b').textContent=hit.title;
       btn.querySelector('small').textContent=hit.subtitle;
-      if (layers.includes(hit.kind) || hit.kind==='memory' || hit.kind==='mywords') btn.setAttribute('aria-haspopup','dialog');
+      if (hit.topicId || layers.includes(hit.kind) || hit.kind==='memory' || hit.kind==='mywords') btn.setAttribute('aria-haspopup','dialog');
       btn.onclick=()=>choose(hit,i);
       content.append(btn);
     });

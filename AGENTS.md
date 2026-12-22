@@ -4,6 +4,8 @@ Ruleta is a French-first Spanish practice app for Colombia. Claude Code imports 
 
 ## Content review on every resume
 
+Use [recurring content checks](docs/CONTENT-CHECKS.md) for every vocabulary addition, including one form or sense, and both sections for new or expanded subjects. When the learner shares Mes retours, follow the report steps there. Separate local mistakes from reusable failure patterns. Add the regression to the relevant workflow and never commit private exports or notes.
+
 Run `python3 scripts/checkpoint.py` first. It compares the catalog and related meanings with the reviewed baseline. For changed, added or deleted groups, follow [the review protocol](docs/RELATED.md) one group at a time. Review linked vocabulary, ambiguity, teaching goals and Spanish/French fit. Try `node scripts/preview-subject.mjs Gym --summary` with the relevant title, then inspect actual sample turns before accepting a group. Record the trial result and any rule improved for the next subject. Only a human or agent editing the repository can review an exported draft. Never read personal browser data or publish candidate links automatically.
 
 Keep [the learner’s content queue](docs/CONTENT-QUEUE.md) grouped by category, subject and situation. Approval for a proposed topic and editorial acceptance of its vocabulary are separate decisions. Favor reusable conversational goals and data. Add a specialized exchange only when shared patterns cannot express it. Use separate ownership for genuinely independent work such as licensed audio research.
@@ -12,7 +14,15 @@ For every new or expanded category, subject or situation, follow the [production
 
 Maintain one implementation per shared behavior. Improve the common engine, component or resolver and pass data or configuration from each screen. Exercise changes on more than one consumer, including a narrow category and a broader topic where applicable. Verify private additions, existing progress and backward compatibility. Document any remaining independent paths. For changes to progress, membership or exercise scheduling, check the [shared behavior audit](docs/MEMORY.md#shared-behavior-audit) and add a cross-screen regression before closing a gap.
 
+## Working preference
+
+Challenge my assumptions whenever there is a material reason, including how I think I learn. Treat my examples as evidence about my goal. Explain the specific risk, suggest a better way to reach the goal and say how to test it. Distinguish evidence from a hypothesis, respect explicit decisions and avoid contrarianism for its own sake.
+
+For each substantial batch, keep [the short product checks](docs/FEATURES.md) in sync with the learner’s decisions and the review IDs. Before a handoff, preserve exceptions, concrete examples, thresholds and unresolved checks in the project. Do not rely on access to earlier chat messages.
+
 ## Before a complex feature or sprint
+
+- **Protect voice and typed drafts.** Use permanent numbered questions in ordinary chat text only. Never open an interactive answer form or send a follow-up notification while I am writing, dictating or answering. Post the questions once at the end of a turn, then yield to me. Preserve the wording and numbering and allow several replies. Save received decisions without interrupting. Wait for me to explicitly say I am done before continuing the interview or finalizing affected decisions. An absent reply, a pause or a vanished draft is never approval. Also copy the exact questions and choices into the project brief before asking. If a draft disappears, restore the original text and distinguish received answers from missing ones.
 
 - Read the relevant learner decisions and inspect the current behavior. Show what exists, where to try it and the proposed changes using a concrete example. For a complex feature, always identify the few decisions that could materially change the experience or the design of the system.
 - Recommend defaults and explain important tradeoffs. Batch the open product, learning and creative questions in one numbered chat message, including options where useful. The learner often replies by voice in several messages. Leave the questions visible, retain partial answers and wait for unfinished decisions before committing to the affected design. Ask only about real ambiguities. Skip the questionnaire for straightforward fixes and routine implementation choices.

@@ -131,9 +131,26 @@
   display:flex; align-items:center; gap:6px; margin-top:9px; padding:7px 8px 7px 12px;
   border-radius:16px; background:#ffe6b5; color:var(--plum);
 }
+.pace-factor {
+  display:inline-grid;place-items:center;min-height:38px;padding:4px 9px;
+  background:var(--sun);color:var(--plum);font:900 18px Nunito,system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;border-radius:14px;
+}
+@media(prefers-reduced-motion:no-preference){
+  .flow-slowdown[data-faster=true]:not([hidden]) .pace-factor {animation:pace-up .48s ease-out}
+  @keyframes pace-up {
+    0% {transform:scale(.65) rotate(-9deg)}
+    55% {transform:scale(1.13) rotate(5deg)}
+  }
+}
 .flow-slowdown strong {flex:1; font:800 15px/1.2 Nunito,system-ui,sans-serif}
 .flow-slowdown button {
   min-width:48px; min-height:44px; padding:6px 10px; border-radius:12px;
   color:var(--plum); background:#fff8e7; font:900 15px Nunito,system-ui,sans-serif;
 }
 .flow-slowdown .flow-yes {background:var(--teal); color:white}
+.flow-slowdown[data-faster=true]{background:#c5f1e5;color:#005c52}
+@media(prefers-reduced-motion:no-preference){
+  .flow-slowdown:not([hidden]){animation:ritmo-in .35s ease-out}
+  @keyframes ritmo-in{from{opacity:0;transform:translateY(-5px)}}
+}

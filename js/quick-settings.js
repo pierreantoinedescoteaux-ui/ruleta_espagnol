@@ -1,9 +1,33 @@
+import { feedbackTools } from './feedback.js';
 import { pauseVoice } from './voice-input.js';
 
 // A nested exercise only contributes preferences while its own gear is open.
 const localPanels = new WeakMap();
 export function localSettings(owner, build) {
   localPanels.set(owner, build);
+}
+
+// Use the existing mode selector as the topic's single disclosure. Keep the
+// original section and controls so applying or cancelling still returns them.
+function exerciseSettings(owner) {
+  const panel = localPanels.get(owner)?.();
+  if (!panel) return;
+  const title = panel.querySelector('h3');
+  let drawer = panel.querySelector('.mode-drawer');
+  if (!drawer) {
+    if (!panel.querySelector('.prefs label:not([hidden]), .flow-profile')) return;
+    drawer = document.createElement('details');
+    drawer.className = 'mode-drawer';
+    drawer.append(document.createElement('summary'));
+    panel.prepend(drawer);
+  }
+  drawer.open = false;
+  drawer.querySelector('summary').textContent = 'Exercices · ' + title.textContent;
+  title.remove();
+  for (const child of [...panel.children]) {
+    if (child !== drawer) drawer.append(child);
+  }
+  return panel;
 }
 
 // These are the same controls as the full Réglages page. Moving the nodes
@@ -16,7 +40,20 @@ export function setupQuickSettings(st, _persist, { pauseMic, renderSettings, ren
     const key = panel.querySelector('[data-k=spins]') ? 'practice'
       : panel.querySelector('[data-k=musicVolume]') ? 'audio' : 'voice';
     panel.dataset.group = key;
-    return { heading, panel, key };
+    const toggle=document.createElement('button');
+    toggle.className='pref-toggle';
+    toggle.type='button';
+    toggle.textContent=heading.textContent;
+    panel.id='prefs-'+key;
+    toggle.setAttribute('aria-controls',panel.id);
+    heading.replaceChildren(toggle);
+    function expand(show){
+      panel.hidden=!show;
+      toggle.setAttribute('aria-expanded',String(show));
+    }
+    expand(false);
+    toggle.onclick=()=>expand(panel.hidden);
+    return { heading, panel, key, expand };
   });
   const after = groups.at(-1).panel.nextElementSibling;
   const modal = document.createElement('dialog');
@@ -27,41 +64,41 @@ export function setupQuickSettings(st, _persist, { pauseMic, renderSettings, ren
     <div class="quick-body"></div>`;
   modal.querySelector('button').onclick = () => modal.close();
   const body = modal.querySelector('.quick-body');
-  let highlighted, timer, local;
-  function highlight(group) {
-    clearTimeout(timer);
-    highlighted?.classList.remove('settings-highlight');
-    highlighted = group.panel;
-    highlighted.classList.add('settings-highlight');
-    timer = setTimeout(() => highlighted.classList.remove('settings-highlight'), 2000);
-  }
+  let local;
 
   // Use Sprint's own pause action. Reprendre stays manual, even after Escape.
-  function open(owner, key) {
+  function open(owner) {
     if (modal.open) return;
+    const reports=feedbackTools(owner);
     pauseVoice();
     pauseMic();
     window.speechSynthesis?.cancel();
     owner.querySelector('.sprint-bar:not([hidden]) button:last-child:not([hidden])')?.click();
     renderSettings();
-    local = localPanels.get(owner)?.();
-    if (local) body.append(local);
-    const first = groups.find(group => group.key === key);
-    for (const group of [first,...groups.filter(g => g !== first)]) {
+    local = exerciseSettings(owner);
+    for (const group of groups) {
+      for(const nested of group.panel.querySelectorAll('details[open]'))nested.open=false;
+      group.previous=!group.panel.hidden;
+      group.expand(false);
       body.append(group.heading,group.panel);
+      if (group.key === 'practice' && local) body.append(local);
     }
+    body.append(reports);
     // Voice input checks the last open dialog in document order.
     document.body.append(modal);
     modal.showModal();
     body.scrollTop = 0;
-    highlight(first);
   }
   modal.onclose = () => {
     if (modal.open) return;
     window.speechSynthesis?.cancel();
     local?.remove();
+    body.querySelector('.feedback-tools')?.remove();
     local = null;
-    for (const {heading,panel} of groups) after.before(heading,panel);
+    for (const {heading,panel,previous,expand} of groups){
+      expand(previous);
+      after.before(heading,panel);
+    }
     modal.remove();
     // Keep Sprint's local rhythm switch in sync if sound was just toggled.
     const rhythm = document.querySelector('.sprint[open] .sprint-bar button[aria-pressed]');
@@ -75,7 +112,7 @@ export function setupQuickSettings(st, _persist, { pauseMic, renderSettings, ren
     if (!document.getElementById('v-home').hidden) renderHome();
   };
 
-  function gear(owner, key) {
+  function gear(owner) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'quick-gear';
@@ -83,13 +120,13 @@ export function setupQuickSettings(st, _persist, { pauseMic, renderSettings, ren
     button.setAttribute('aria-label','Réglages');
     button.setAttribute('aria-haspopup','dialog');
     button.setAttribute('aria-controls',modal.id);
-    button.append(link.querySelector('svg').cloneNode(true));
-    button.onclick = () => open(owner,key);
+    button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+    button.onclick = () => open(owner);
     return button;
   }
   for (const target of ['#v-play .playbar','#v-done']) {
     const host = document.querySelector(target);
-    host.append(gear(host,'practice'));
+    host.append(gear(host));
   }
 
   function attach(dialog) {
@@ -97,10 +134,11 @@ export function setupQuickSettings(st, _persist, { pauseMic, renderSettings, ren
     const header = dialog.querySelector('header, form[method=dialog]');
     const close = header?.querySelector('button:last-of-type');
     if (!close || header.querySelector('.quick-gear')) return;
-    const key = dialog.matches('.sprint') ? 'audio'
-      : dialog.matches('#drill, #journey, #course-gate') ? 'practice' : 'voice';
     // Preserve the original close button as the first match in each header.
-    close.after(gear(dialog,key));
+    close.classList.add('shell-back');
+    if(close.textContent.trim()==='×')close.textContent='‹';
+    header.classList.add('practice-header');
+    close.after(gear(dialog));
   }
   // Some exercises replace the entire header between prompts (e.g. Café).
   new MutationObserver(records => {
@@ -117,19 +155,10 @@ export function setupQuickSettings(st, _persist, { pauseMic, renderSettings, ren
     const view = document.querySelector('.view:not([hidden])');
     if (view.id === 'v-contexts') {
       event.preventDefault();
-      open(view,'voice');
+      open(view);
       return;
     }
-    const key = view.id === 'v-town' ? 'audio'
-      : view.matches('#v-lexicon,#v-search') ? 'voice' : 'practice';
-    function focusGroup() {
-      if (page.hidden) return;
-      const group = groups.find(g => g.key === key);
-      highlight(group);
-      if (key === 'practice') window.scrollTo(0,0);
-      else group.heading.scrollIntoView({block:'start'});
-    }
-    if (page.hidden) window.addEventListener('hashchange',focusGroup,{once:true});
-    else focusGroup();
+    // The page is an index. Opening a topic is an explicit tap.
+    if(!page.hidden)window.scrollTo(0,0);
   });
 }

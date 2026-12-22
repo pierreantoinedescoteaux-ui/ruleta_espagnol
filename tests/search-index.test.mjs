@@ -4,6 +4,8 @@ import { destinations, search } from '../js/search-index.js';
 import { readFileSync } from 'node:fs';
 import { activities, places, topics, uniqueCards } from '../js/catalog.js';
 import { collections } from '../js/taxonomy.js';
+import { libraryResults } from '../js/library.js';
+import { createCard } from '../js/notebook.js';
 import { units } from '../js/course.js';
 import { catalogVerbs } from '../js/verb-roster.js';
 import { VERBS } from '../js/verbs.js';
@@ -135,7 +137,7 @@ test('global suggestions are short, category-first and free of individual vocabu
     assert.ok(rows.every(row=>row.kind!=='card'),q);
     assert.equal(rows.length,new Set(rows.map(row=>row.title)).size,q);
   }
-  assert.deepEqual(suggestions('emotions').map(h=>h.collection),['emotions']);
+  assert.deepEqual(suggestions('emotions').map(h=>h.topicId),['feel']);
   assert.deepEqual(suggestions('gym').map(h=>h.kind),['venue','collection']);
   assert.equal(suggestions('food')[0].collection,'family-Repas et boissons');
   assert.equal(suggestions('genou')[0].group,19);
@@ -145,6 +147,50 @@ test('global suggestions are short, category-first and free of individual vocabu
   assert.equal(suggestions('tom').some(h=>h.kind==='verb'),false);
   const country=suggestions('pays')[0];
   assert.equal(topics[country.group].items[country.item].es,'el país');
+});
+
+test('subject aliases open one progress screen while explicit journeys and venue goals remain available',()=>{
+  for(const query of ['running','runn','jogging','course à pied','Courir ensemble','run','footing','salir a correr']){
+    const hits=suggestions(query);
+    assert.deepEqual(hits.map(h=>[h.topicId,h.title]),[['run','Course à pied']],query);
+    assert.equal(topics[hits[0].group].pack,'run');
+  }
+  for(const query of ['parler de course','running conversation','dialogue running']){
+    assert.deepEqual(suggestions(query).map(h=>[h.topicId,h.view]),[['run','talk']],query);
+  }
+  for(const query of ['corps','body parts','parties du corps','Le corps en mouvement']){
+    const [hit]=suggestions(query);
+    assert.deepEqual([hit.topicId,hit.title],['theme-19','Parties du corps'],query);
+  }
+  assert.equal(suggestions('Courir entre amis')[0].kind,'session');
+  assert.equal(suggestions('Choisir ses exercices')[0].round,4);
+  assert.equal(suggestions('dialogue gym')[0].slug,'gym');
+  assert.ok(search('Courir ensemble').some(h=>h.slug==='gym' && h.round===3));
+});
+
+test('direct words, verb tables and filtered vocabulary retain their original destinations',()=>{
+  for(const query of ['courir','correr']){
+    const hits=suggestions(query);
+    assert.equal(selectedWord(hits[0]),'correr');
+    assert.ok(hits.some(hit=>hit.inf==='correr'));
+    assert.ok(hits.some(hit=>hit.topicId==='run'));
+    assert.ok(!hits.some(hit=>hit.slug==='gym'));
+  }
+  for(const query of ['el cuerpo','genou','verbes running','verbes émotions']){
+    const [hit]=suggestions(query);
+    assert.ok(hit.item!=null || hit.pos,query);
+    assert.equal(hit.topicId,undefined,query);
+  }
+});
+
+test('a personal word joins the canonical running result and still has an editable lookup',()=>{
+  const card=createCard({es:'la milla',fr:'le mille',pos:'Nom',category:'Running'},null,[]);
+  const cards=[card];
+  const lookup=q=>libraryResults(cards,q,suggestions(q,cards));
+  const hits=lookup('running');
+  assert.deepEqual(hits.map(h=>h.topicId),['run']);
+  assert.ok(hits[0].subtitle.endsWith((topics[hits[0].group].items.length+1)+' fiches'));
+  assert.equal(lookup(card.es)[0].cardId,card.id);
 });
 
 test('exact verbs, activities and word class filters survive the compact list', () => {

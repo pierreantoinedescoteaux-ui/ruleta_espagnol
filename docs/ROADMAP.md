@@ -1,12 +1,14 @@
 # Ruleta roadmap
 
-**[Public release • Vuelta 1.39.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
+**[Public release • Ritmo 1.45.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
 [Review log](REVIEW.md) · [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
+| First priority | [Product checks](FEATURES.md) · shared practice, verb progression and replayable dialogues. | [Ritmo 1.45.0](PRACTICE-REVIEW.md) includes the latest phone changes. Check [mixed practice, assistance and recovery](REVIEW.md#practice-follow-up--ritmo-1430) on a phone. Review [selection and pace](MECHANISMS.md) after delayed recall. [See the same scenario twice](CONNECTIONS.md). Next verify supporting word errors and phone audio, then expand reviewed scenario coverage. |
+| Live | Report from **?** or **☰**. Review offline notes in **Réglages → Mes retours**. | [Export and device checks](REVIEW.md#ritmo-1450) · [Content checks for future authors](CONTENT-CHECKS.md) |
 | Ready to test | **Vuelta** opens any of nine scenes directly from the sliders or search. **Autrement** changes a detail and accepts reviewed natural answers. | Start with Prévoir la suite. Try the short exchange, then use ↻ on the next day. The main session keeps its place. |
 | Ready to test | Daily progress across words, guided replies, rules, Sprint and verbs. | Switch exercises and check one count per attempt. Skips and lookups earn nothing. |
 | Ready to test | **Accueil** gives one [guided session](NEXT-STEP.md) and direct routes to Mots, Verbes, Parler and Règles. | Try Courir entre amis, Un café à deux or À cœur ouvert. Skip to phrases, switch goals and return. Each has its own bookmark. |
@@ -75,6 +77,10 @@
 | Later • city pilot | [One city with several locations](BACKLOG.md#1-inland-city-prototype). Connect existing practice to sections of longer units. | First check whether a compatible course can be adapted or scripts can sequence reviewed activities. Test a single neighbourhood on mobile before expanding. |
 | Parallel • rewards | Try the Gym performer approach at the café with a short serving gesture after five successes. Use the [voice source audit](VOICE-SOURCES.md) to pair translated pop-ups with expressive Colombian voice clips in the shared reward system. | Verify solo and group cheers, muted play and clean handoff between answer audio, cheers and the mic. |
 | Later | More regions, a customisable dancer and evolving musical celebrations. | Expand after the street and conversation tests. |
+
+## After this phone review
+
+Validate [R61–74](REVIEW.md#third-phone-review--ritmo-1440) first. Compare later unaided recall with same-day results before tuning the [shared decisions](MECHANISMS.md). Optional verb catch-up for existing learners (R75) can come earlier and must preserve real answers. [New learner onboarding by speaking task](FEATURES.md#onboarding-ideas) (R77) needs its own design discussion before a friends-and-family trial. A separate timed recall experiment (R76) can follow without removing choice-based Sprint.
 
 ## Current planning decision
 

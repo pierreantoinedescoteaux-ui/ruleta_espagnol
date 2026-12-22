@@ -1,3 +1,5 @@
+import { wordReading, gerundFor } from './sentence-memory.js';
+import { sentenceTerms } from "./sentence-terms.js";
 import { ruleButton } from './rules.js';
 import { wordRule } from './rule-links.js';
 import { uniqueCards, places } from './catalog.js';
@@ -14,6 +16,16 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  galletas:'galleta · biscuits', evitemos:'evitar · évitons',
+  detrás:'derrière · detrás de', lunes:'lundi', infancia:'enfance', enero:'janvier',
+  elegiste:'elegir · tu as choisi', forma:'forme', dolía:'doler · me dolía = j’avais mal',
+  repetir:'répéter / recommencer', energía:'énergie', desayunar:'prendre le petit déjeuner',
+  favorito:'préféré', mal:'mal', principio:'début · al principio = au début',
+  allí:'là, là-bas', problema:'le problème',
+  mejor:'mieux / meilleur', mucho:'beaucoup / beaucoup de', otro:'autre', lejos:'loin',
+  temprano:'tôt', entonces:'alors / donc', llover:'pleuvoir',
+  mándame:'mandar + me · envoie-moi', envíame:'enviar + me · envoie-moi',
+  llámame:'llamar + me · appelle-moi', quedarme:'quedar + me · rester / garder (avec con)',
   sentémonos:'sentarse · asseyons-nous',
   salimos:'salir · on sort', conocemos:'conocer · on découvre / on connaît', visitamos:'visitar · on visite',
   utilizar:'utiliser', acabaste:'acabar · tu as fini', perdón:'pardon', acabó:'acabar · il ou elle a fini',
@@ -61,6 +73,7 @@ const common = {
   usando:'usar · en train d’utiliser', acabé:'acabar · j’ai fini', dale:'vas-y / d’accord',
   buenos:'bons · buenos días = bonjour', sentarme:'sentarse · m’asseoir',
   muchas:'beaucoup de · muchas gracias = merci beaucoup', descanses:'descansar · que tu te reposes',
+  disfruta:'disfrutar · profiter de · il ou elle profite / profite !', disfrutar:'profiter de / apprécier',
   disfrutes:'disfrutar · que tu profites', pasada:'passée / dernière',
   unirme:'unirse · me joindre', linda:'jolie',
   avisarte:'avisar · te prévenir', pensemos:'pensar · réfléchissons',
@@ -185,14 +198,10 @@ function record(key, value) {
   entries.get(key).add(value);
 }
 const verbs = new Map(catalogVerbs.map(v => [v.inf,v]));
+for(const c of sentenceTerms)if(c.pos==="Verbe")verbs.set(c.es,{inf:c.es,fr:c.fr});
 for (const {verb,verbFr} of places) {
   if (!verbs.has(verb)) verbs.set(verb,{inf:verb,fr:verbFr});
 }
-// Only build forms for the supported roster. Vowel stems and irregular
-// gerunds need explicit treatment (e.g. leer, dormir, decir, poder).
-const irregular={ir:'yendo',poder:'pudiendo',decir:'diciendo',venir:'viniendo',dormir:'durmiendo',
-  sentir:'sintiendo',preferir:'prefiriendo',seguir:'siguiendo',pedir:'pidiendo',oír:'oyendo',
-  leer:'leyendo',creer:'creyendo',traer:'trayendo'};
 const forms=new Map();
 function indexForm(text,inf,tense,person){
   if(text.includes(' '))return;
@@ -201,12 +210,10 @@ function indexForm(text,inf,tense,person){
 }
 for (const v of verbs.values()) {
   if(!v.fr)continue;
-  const stem=v.inf.slice(0,-2);
-  const suffix=v.inf.endsWith('ar')?'ando':'iendo';
-  const gerund=irregular[v.inf] || stem+suffix;
+  const {text:gerund,parts}=gerundFor(v.inf);
   indexForm(v.inf,v.inf,'pres');
   indexForm(gerund,v.inf,'gerund');
-  record(gerund,v.inf+' · '+v.fr+' · gérondif'+(irregular[v.inf]?'':' ('+stem+' + '+suffix+')'));
+  record(gerund,v.inf+' · '+v.fr+' · gérondif'+parts);
   record(v.inf, v.fr);
   for (const [tense, {fr}] of Object.entries(TENSES)) {
     conjugate(v,tense).forEach((form,i) => {
@@ -233,22 +240,20 @@ function noun(es,fr) {
   if (!nouns.has(key)) nouns.set(key,{es, meanings:new Set()});
   nouns.get(key).meanings.add(fr);
 }
-const headwords=new Map();
-for (const card of [...uniqueCards,...supplemental]) {
+for (const card of [...uniqueCards,...supplemental,...sentenceTerms]) {
   const key = headword(card.es);
   if (!/^\p{L}+$/u.test(key)) continue;
   const fr = card.base ? card.target?.replace(/[«»]/g,'').replace(/ +/g,' ').trim() : card.fr;
   if (!fr) continue;
-  if(!card.base){
-    if(!headwords.has(key))headwords.set(key,[]);
-    headwords.get(key).push(card);
-  }
   if (key !== normalize(card.es)) noun(card.es,fr);
   if (!reserved.has(key)) record(key,fr);
   // Reuse the inflections in the translated examples, including accents.
   for (const [form,meaning] of card.agreement || []) record(form,meaning);
 }
 for (const [es,fr] of [
+  ['el jueves','jeudi'],['el domingo','dimanche'],['el acuerdo','l’accord'],
+  ['el tráfico','la circulation'],['el mensaje','le message'],['el momento','le moment'],
+  ['la opción','l’option'],['la clase','le cours / la classe'],
   ['el paso','le pas / l’allure'],['el camino','le chemin'],['el trabajo','le travail'],
   ['la pregunta','la question'],['la ayuda','l’aide'],['la cocina','la cuisine'],
   ['el encuentro','la rencontre'],['el pago','le paiement'],['el juego','le jeu'],
@@ -274,74 +279,17 @@ export function localGloss(word, cards = []) {
 // a different sense. Punctuation breaks the link to a preceding determiner.
 export function readingGloss({word,before='',after=''}, cards=[]) {
   const key = normalize(word);
-  const prev = normalize(before).match(/\p{L}+$/u)?.[0];
-  const next = normalize(after).match(/^\p{L}+/u)?.[0];
+  const {hint,card,determined}=wordReading({word,before,after},cards);
   const lines = localGloss(word,cards);
-  const personal = lines.filter(line=>line.startsWith('Mon carnet · '));
-  function sense(es,fr,pos='Nom') {
-    return {lines:[fr,...personal],hint:{es,fr,pos}};
-  }
-  if (key==='por' && next==='favor')return sense('por favor','s’il te plaît / s’il vous plaît','Expression');
-  if (key==='por' && prev==='gracias')return sense('por','pour · gracias por = merci pour','Préposition');
-  if (key==='para' && /^(?:la|las|los|el|un|una|mi|tu|su) /u.test(normalize(after)))
-    return sense('para','pour · indique le but ou le destinataire','Préposition');
-  const form=forms.get(key)?.find(f=>f.inf==='llevar');
-  if(form && key==='llevar' && /^dos horas/.test(normalize(after)))
-    return sense('llevar','avec une durée · ça fait … que / depuis …','Verbe');
-  if(form && /^(?:llevo|llevas|lleva|llevamos|llevan)$/u.test(key) &&
-    (/(?:cuánto tiempo|cuánt[oa]s? (?:horas?|días?|años?|meses|minutos?))$/u.test(normalize(before)) ||
-     /^(?:(?:ya|casi|más de|unos|unas) )?(?:[a-záéíóúñ]+|[0-9]+) (?:minutos?|horas?|días?|semanas?|mes(?:es)?|años?)\b/u.test(normalize(after)))){
-    return sense('llevar','Ça fait … que / depuis … · llevar au présent · '+subjects[form.person],'Verbe');
-  }
-  if(key==='llegó')return sense('llegar','il / elle est arrivé(e) ou vous êtes arrivé(e) · llegar, arriver · passé','Verbe');
-  if(key==='seguro'){
-    if(['el','un','del'].includes(prev))return sense('el seguro','l’assurance');
-    return sense('seguro','sûr, certain','Adjectif');
-  }
-  if(key==='esperando' && /^(?:el|un) bus/u.test(normalize(after)))return sense('esperar','esperar · attendre · gérondif (esper + ando)','Verbe');
-  if (key==='ven' && !prev && /^,|^(?:aquí|conmigo|para acá)\b/u.test(normalize(after))) return sense('venir','venir · viens','Verbe');
-  if (key==='pasas' && prev==='me' && /^(?:tu|el) (?:número|contacto|teléfono)\b/u.test(normalize(after))) return sense('pasar','pasar · tu me donnes (un contact)','Verbe');
-  if ((key==='peso' && next==='muerto') || (key==='muerto' && prev==='peso')) return sense('el peso muerto','le soulevé de terre');
-  if ((key==='press' && /^de banca\b/u.test(normalize(after))) || (key==='banca' && /press de$/u.test(normalize(before)))) return sense('el press de banca','le développé couché');
-  if (key==='banco' && /usando este$/u.test(normalize(before))) return sense('el banco','le banc de musculation');
-  if ((key==='gusto' && prev==='mucho') || (key==='mucho' && next==='gusto')) return sense('mucho gusto','enchanté','Expression');
-  if (key==='remo' && next==='con') return sense('el remo','le tirage (musculation)');
-  if (key==='cuesta' && prev==='me') return sense('me cuesta','j’ai du mal à / ça me coûte','Expression');
-  if (key==='una' && /\bes la$/u.test(normalize(before))) return sense('es la una','il est une heure','Expression');
-  if (key==='una' && prev==='la') return sense('a la una','à une heure','Expression');
-  if (key==='punto' && prev==='en') return sense('en punto','pile (heure précise)','Expression');
-  if (key==='cuarto' && prev==='y') return sense('y cuarto','et quart','Expression');
-  if (key==='cuarto' && prev==='menos') return sense('menos cuarto','moins le quart','Expression');
-  if (key==='media' && prev==='y') return sense('y media','et demie','Expression');
-  if (key==='media' && next==='hora') return sense('media hora','une demi-heure','Expression');
-  if (key==='cuánto' && prev==='cada') return sense('cada cuánto','à quelle fréquence','Expression');
-  if (key==='hace' && prev==='desde') return sense('desde hace','depuis','Expression');
-  if (key==='hace' && /^\s*(?:\p{L}+|\d+) (?:minutos?|horas?|días?|semanas?|mes(?:es)?|años?)\b/iu.test(after)) {
-    return sense('hace','il y a (durée écoulée)','Expression');
-  }
-  if (key==='en' && /^\s*(?:\p{L}+|\d+) (?:minutos?|horas?)\b/iu.test(after)) return sense('en','dans / en (durée)','Préposition');
-  if (key==='dentro' && next==='de') return sense('dentro de','dans (délai ou lieu)','Expression');
-  if (key==='cerca' && ['de','del'].includes(next)) return sense('cerca de','près de','Expression');
-  if (key==='suave' && ['paso','ritmo'].includes(prev)) return sense(word,'tranquille / modéré','Adjectif');
-  if (key==='paso' && prev==='a') return sense('el paso','l’allure / le rythme');
-  if (key==='paso' && next==='básico') return sense('el paso','le pas de danse');
-  if (key==='entrada' && (next==='del' || /(?:^| )en la$/u.test(normalize(before)))) {
-    return sense('la entrada','l’entrée (lieu)');
-  }
-  if (key==='vuelta' && next==='más') return sense('la vuelta','le tour (distance)');
-  if (key==='vivo' && prev==='en') return sense('en vivo','en direct / en concert','Expression');
-  if (key==='ayuda' && ['necesito','pedir','pido','sin','con'].includes(prev)) return sense('la ayuda','l’aide');
-  if (key==='bajo' && ['el','la','los','las'].includes(next)) return sense(word,'sous','Préposition');
-  if (key==='bajo' && ['es','más','muy'].includes(prev)) return sense(word,'bas','Adjectif');
-  if (key==='tarde' && !['la','esta','una'].includes(prev)) return sense(word,'tard','Adverbe');
-  if (key==='mañana' && !['la','esta','una'].includes(prev)) return sense(word,'demain','Adverbe');
+  const personal=lines.filter(line=>line.startsWith('Mon carnet · '));
+  if(hint)return {lines:[hint.fr,...personal],hint,card};
   const entry = nouns.get(key);
   const verb = verbForms.has(key) || key==='suelo';
-  if (entry && (!verb || /^(?:el|la|los|las|al|del|un|una|unos|unas|mi|tu|su|mis|tus|sus|otra|otro|esta|este)$/u.test(prev))) {
-    return {lines:[...entry.meanings,...personal],hint:{es:entry.es,fr:[...entry.meanings][0],pos:'Nom'}};
+  if (entry && (!verb || determined)) {
+    return {card,lines:[...entry.meanings,...personal],hint:{es:entry.es,fr:[...entry.meanings][0],pos:'Nom'}};
   }
   const inf=forms.get(key)?.[0]?.inf;
-  return {lines,hint:{es:inf||word,fr:inf ? verbs.get(inf)?.fr : lines[0],pos:verb?'Verbe':undefined}};
+  return {card,lines,hint:{es:inf||word,fr:inf ? verbs.get(inf)?.fr : lines[0],pos:verb?'Verbe':undefined}};
 }
 
 // lookup also searches French, prefixes and accent variants. Only exact Spanish
@@ -350,14 +298,17 @@ export async function dictionaryGloss(word) {
   const dictionary = await import('./dictionary.js');
   const key = normalize(word);
   const senses = dictionary.lookup(key).filter(row => normalize(row.es) === key);
-  if (!senses.length) return null;
+  const inflections=senses.length?[]:dictionary.translatedForms(key);
+  if(!senses.length && !inflections.length)return null;
+  const source=senses.length?key:inflections[0].es;
   return {
-    lines:[...new Set(senses.map(row => row.pos + ' · ' + row.fr))],
-    hint:senses[0],
+    lines:[...new Set(senses.length?senses.map(row=>row.pos+' · '+row.fr):
+      inflections.map(row=>row.es+' · '+row.fr))],
+    hint:senses[0] || inflections[0],
     credit:dictionary.credits,
     license:dictionary.licenseURL,
-    source:dictionary.sourceURL(key),
-    history:dictionary.historyURL(key),
+    source:dictionary.sourceURL(source),
+    history:dictionary.historyURL(source),
   };
 }
 
@@ -472,20 +423,18 @@ export function setupGloss(st,save) {
       a.rel = 'noopener noreferrer';
       return a;
     }
-    const {lines,hint} = readingGloss(token,st.notebook?.cards);
+    const {lines,hint,card} = token.card
+      ? {lines:[token.card.fr],hint:token.card,card:token.card}
+      : readingGloss(token,st.notebook?.cards);
     const key=normalize(word);
     const form=hint.pos==='Verbe' && forms.get(key)?.find(f=>f.inf===hint.es);
     if(form){
       const table=verbButton(form.inf,{tense:form.tense==='gerund'?'pres':form.tense,person:form.person,onOpen:close});
       exit.before(table);
     }
-    const matches=headwords.get(headword(hint.es)) || [];
-    const card=matches.length===1 && matches[0];
-    // A lookup is exposure. It cannot confer mastery or contaminate a
-    // different sense (e.g. the duration construction vs carrying a bag).
-    if(card && save && (!form || hint.fr===verbs.get(form.inf)?.fr || form.inf!=='llevar') &&
-        (!hint.pos || hint.pos==='Verbe' || lines.includes(card.fr))){
-      if(!evidenceFor(st,card).shown){
+    // A lookup only exposes the same reviewed sense as the sentence.
+    if(card && save){
+      if(!evidenceFor(st,card).shown || evidenceFor(st,card).incidental){
         observe(st,card,'shown');
         save();
         document.dispatchEvent(new Event('wordschange'));
@@ -511,7 +460,8 @@ export function setupGloss(st,save) {
   document.addEventListener('click', event => {
     if (box?.contains(event.target)) return;
     close();
-    const token = tappedWord(event);
+    const term=event.target.closest('button[data-study-term]');
+    const token = term?.meaning ? {card:term.meaning,word:term.meaning.es,rect:term.getBoundingClientRect()} : tappedWord(event);
     if (token) show(token,event.target.closest('dialog[open]') || document.body);
   });
   document.addEventListener('keydown',event => {

@@ -1,3 +1,4 @@
+import { sentenceTerms } from "./sentence-terms.js";
 import { supplemental } from './rule-words.js';
 // Resolve a stable review key exactly once. Venue answers belong in due review
 // and errors, but a whole scripted reply is not a flashcard for a single word.
@@ -22,6 +23,7 @@ for(const {slug} of places)for(const time of Object.keys(TENSES)){
 
 export function studyCards(st){
   const cards=new Map(catalog);
+  for(const card of sentenceTerms)if(st.evidence?.[keyFor(card)] || st.wordReview?.[keyFor(card)] || st.saved?.includes(keyFor(card)))cards.set(keyFor(card),card);
   for(const card of st.notebook.cards)cards.set(keyFor(card),card);
   return cards;
 }

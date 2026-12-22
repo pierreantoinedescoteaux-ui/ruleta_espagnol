@@ -12,6 +12,10 @@ Pour chaque entrée, [dictionary.js](../js/dictionary.js) fournit le lien vers l
 
 En cas de redistribution des suggestions, conserver les crédits, les liens de source et d’historique du mot d’origine, le lien vers la licence et la mention des adaptations. Partager les adaptations des données sous la même licence. Aucun exemple cité, enregistrement, média ni texte d’étymologie n’est importé.
 
+Les adaptations [dictionary-forms.js](../js/dictionary-forms.js) et [metadata-enrichment.js](../js/metadata-enrichment.js) reprennent les formes et les domaines du même extrait, sous la même licence CC BY-SA 4.0. Le premier regroupe les désinences attestées par entrée, sans créer de formes par analogie. Le second classe les sens par domaine et ajoute des liens vérifiés avec les activités. Voir [la procédure de classement](METADATA.md).
+
+Pour vérifier les 175 783 formes distinctes, lancer `python3 scripts/import-forms.py chemin/vers/extrait.jsonl --check` sur le même extrait. Le script contrôle son empreinte et celle du dictionnaire. Retirer `--check` pour reconstruire l’index.
+
 ## Reproduction
 
 Télécharger le [JSONL espagnol du Wiktionnaire français](https://kaikki.org/frwiktionary/Espagnol/kaikki.org-dictionary-Espagnol.jsonl) hors du dépôt. L’empreinte SHA-256 du fichier source est `cd23cac0784b03b4424b73b410bfae37e0b16d0fdaa42b4e59a957836c86b4bc`. Cette ancienne extraction est dépréciée. Lors d’un changement de source, vérifier le schéma de [l’export maintenu](https://kaikki.org/dictionary/rawdata.html), les droits, les volumes et les sens usuels avant de remplacer le fichier.

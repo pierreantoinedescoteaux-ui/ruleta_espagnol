@@ -1,7 +1,8 @@
+import { acceptedAccent } from './correction.js';
 import { spokenNumber } from './quantities.js';
 
-// Compare the complete transcription. Never strip a negation, a number,
-// or stress on a conjugated verb (hablo and habló are different answers).
+// Keep the whole transcription. A missing written accent can be feedback
+// but a transcript is not evidence that the learner pronounced it wrong.
 const words = value => value.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const subjects = {'tú':['tú','tu'],'él':['él','el'],nosotros:['nosotros','nosotras']};
 // Same sound in spoken Colombian Spanish. Keep the written model on reveal.
@@ -48,22 +49,28 @@ function targetsFor(item,guided,spoken=true) {
   return [...targets];
 }
 
-function response(transcript,item,guided) {
+export function speechResult(transcript,item,guided) {
   const targets = targetsFor(item,guided);
   const said = words(spokenNumber(transcript,targets));
+  const model=said && !targets.includes(said) && targets.find(t=>acceptedAccent(said,t));
   return {
+    amber:!!model,model,
     exact: !!said && targets.includes(said),
     prefix: !!said && targets.some(target => target.startsWith(said+' ')),
   };
 }
 
-export const matchesSpeech = (text,item,guided) => response(text,item,guided).exact;
+export function matchesSpeech(text,item,guided){
+  const {exact,amber}=speechResult(text,item,guided);
+  return exact || amber;
+}
 export const matchesEditedLine = (text,item) => targetsFor(item,true,false).includes(words(text));
 
 // Capture may receive « Tú vas », then « a salir », then the rest of
 // the question. Only finish early if no longer model is still possible.
 export function speechDelay(text,item,guided) {
-  const {exact,prefix} = response(text,item,guided);
+  const {exact,prefix,amber} = speechResult(text,item,guided);
+  if(amber && !prefix)return 0;
   if (exact && !prefix) return 0;
   if (prefix && !exact) return 2200;
   return undefined; // Use the shared pause for an ambiguous or unknown reply.

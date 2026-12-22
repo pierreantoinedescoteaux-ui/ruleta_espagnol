@@ -66,11 +66,41 @@ for(const {slug} of places){
 }
 assert.equal(attempt('tomo',false,true).total,0);
 assert.equal(attempt('tomo un tinto',true,true).total,0);
-assert.equal(attempt('tomo un café',true).total,0);
-assert.equal(attempt('tomo un café',false).total,0);
+assert.equal(attempt('tomo un café',true).items['tomar|pres|0'].g,3);
+assert.equal(attempt('tomo un café',false).items['tomar|pres|0'].g,3);
 assert.equal(attempt('tomo un café',true).repairs[0].target,'tinto');
 assert.equal(attempt('tomé un tinto',true).items['tomar|pres|0'].g,0);
 assert.equal(mistakes(attempt('tomas un tinto',true)).total,1);
 assert.equal(mistakes(attempt('tomas',false)).forms.length,1);
 assert.equal(mistakes(attempt('',false)).forms.length,1);
 assert.equal(attempt('tome un tinto',true,false,phrases('cafe','pret')[0]).total,0);
+
+// The venue asks for a fixed complement. A changed final word gets its own
+// cloze without deciding a verb grade or treating an unknown synonym as a miss.
+for(const row of phrases('cafe','pres')){
+  const st=load();
+  const changed=row.es.replace(/\S+\.$/,'otra.');
+  const first=assessPhrase(changed,row,true);
+  applyTurn(st,first.task,first.result);
+  assert.equal(st.total,0,changed);
+  assert.deepEqual(st.wordReview,{},changed);
+  assert.deepEqual(st.repairs,[{
+    target:row.es.slice(row.es.lastIndexOf(' ')+1,-1),
+    cue:row.es.replace(/\S+\.$/,'___.'),
+    fr:row.fr,
+  }],changed);
+  const wrong=row.es.replace(row.form,row.form==='tomamos'?'tomo':'tomamos');
+  const second=assessPhrase(wrong,row,true);
+  applyTurn(st,second.task,second.result);
+  const key=itemKey(row.inf,row.tense,row.person);
+  assert.deepEqual(Object.keys(st.items),[key],wrong);
+  assert.equal(st.items[key].g,0,wrong);
+  assert.equal(st.total,1,wrong);
+  assert.equal(st.repairs.length,1,wrong);
+}
+for(const text of ['Tú tomas un vaso de leche fría.', 'Yo tomo un vaso de agua.', 'Tú tomas un vaso de nada.']){
+  const row=phrases('cafe','pres').find(r=>r.es==='Tú tomas un vaso de agua.');
+  const st=attempt(text,true,false,row);
+  assert.deepEqual(st.repairs,[],text);
+  assert.equal(st.total,0,text);
+}

@@ -1,15 +1,15 @@
 import { rewardBusy } from './audio.js';
 
-// Only feedback buttons opt in. Never infer an action from focus or position.
+// Feedback and explicit mode transitions only. Never infer from position.
 const selector = 'button[data-advance], .lex-quiz button.quiz-next, .dialogue button.next, .cafe-lesson button.go, #v-contexts button.ctx-go';
 const labels = new Set(['Continuer','Continuer →','Phrase suivante','Phrase suivante →','En situation →','Voir le bilan','Voir mon score']);
-const stop = '.flow-options:not([hidden]), .pace-picker:not([hidden]), .flow-slowdown:not([hidden]), .round-result, .sprint-study, .level-won, .sprint .quiz-panel .quiz-back, .flow-decide';
+const stop = '.flow-options:not([hidden]), .pace-picker:not([hidden]), .sprint-study, .level-won, .sprint .quiz-panel .quiz-back, .flow-decide';
 
 export function canAdvance(button) {
   if (button.disabled || button.dataset.advance==='off' || button.closest('[hidden], [inert], dialog:not([open]), .grades, form')) return false;
   if (!button.hasAttribute('data-advance') && !labels.has(button.textContent.trim())) return false;
   const owner = button.closest('dialog, .view') || button.parentElement;
-  return !owner.querySelector(stop);
+  return !owner.querySelector(stop) && (button.dataset.advance==='round' || !owner.querySelector('.round-result'));
 }
 
 // Time spent listening, reading a definition or in another view never counts.
@@ -34,6 +34,7 @@ export function setupAdvance(state) {
 
   function clear(button) {
     timers.get(button)?.pause.remove();
+    timers.get(button)?.time?.remove();
     timers.delete(button);
     button.classList.remove('advance-next');
     button.style.removeProperty('--remaining');
@@ -42,14 +43,19 @@ export function setupAdvance(state) {
     const pause = document.createElement('button');
     pause.className = 'advance-pause';
     pause.type = 'button';
-    const timer = {pause, tick:advanceClock(), paused:false};
+    const timer = {pause, tick:advanceClock(), paused:false, round:button.dataset.advance==='round'};
+    if(timer.round){
+      timer.time=document.createTextNode('');
+      button.append(timer.time);
+    }
     function draw() {
       const title = (timer.paused ? 'Reprendre' : 'Suspendre')+' le passage automatique';
       pause.title = title;
       pause.setAttribute('aria-label', title);
       pause.setAttribute('aria-pressed',String(timer.paused));
     }
-    pause.onclick = ()=>{ timer.paused = !timer.paused; draw(); update(); };
+    timer.setPaused=value=>{timer.paused=value;draw()};
+    pause.onclick = ()=>{timer.setPaused(!timer.paused);update()};
     draw();
     button.classList.add('advance-next');
     button.after(pause);
@@ -66,8 +72,18 @@ export function setupAdvance(state) {
     for (const [button,timer] of timers) {
       const owner = button.closest('dialog');
       const scope = owner || button.closest('.view') || button.parentElement;
-      const hold = blocked || timer.paused || owner!==top || scope?.querySelector('details[open]:not([hidden])');
-      const {due,fraction} = timer.tick(now,seconds,hold,button.dataset.advance==='spoken');
+      // Leaving the app or opening another sheet at a mode change requires
+      // a deliberate resume. Never start a new microphone on return.
+      if(timer.round && !timer.paused && (document.hidden || owner!==top))timer.setPaused(true);
+      const hold = blocked || timer.paused || owner!==top || !scope ||
+        scope.querySelector('.voice-input button[aria-pressed=true]') ||
+        [...scope.querySelectorAll('details[open]')].some(el=>el.getClientRects().length);
+      const duration=timer.round && seconds!==0 ? Math.min(5,Math.max(3,seconds || 3)) : seconds;
+      const {due,fraction} = timer.tick(now,duration,hold,button.dataset.advance==='spoken');
+      if(timer.round){
+        const label=timer.paused?'':' · '+Math.ceil(fraction*duration)+' s';
+        if(timer.time.data!==label)timer.time.data=label;
+      }
       button.style.setProperty('--remaining',fraction);
       if (due && button.isConnected && canAdvance(button) && button.getClientRects().length) {
         button.click();

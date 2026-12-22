@@ -8,6 +8,18 @@ Read [confirmed preferences](LEARNER.md). Choose one plausible gap to explore. F
 2. Report at most three findings. For each, separate the observed steps and outcome from the suspected confusion. Include build, device size, any mock, severity and the shortest reproduction. Mention an easy or successful step too.
 3. The lead reproduces functional defects, adds checks and retests. Use reversible improvements for clear friction consistent with the brief. Put uncertain ideas in the backlog as hypotheses. Discard conflicting suggestions and respect the learner's stated preference. Never equate simulation with human validation, learning gains, real speech quality or aesthetic approval.
 
+## Vuelta 1.39.0 · learner check on the installed app
+
+Proposed phone test, separate from the simulated runs below. Feedback can be a voice note with a test number, a colour and a few words about the sticking point. Green means worth doing again, yellow means useful with friction, red means blocked or little learning. Skip any unavailable step. A wrong Spanish answer can still be a green test.
+
+1. **Find a goal.** Take 30 seconds on Accueil to find a way to arrange a second outing with someone. Note the first tap or where choosing gets difficult.
+2. **Turn words into a plan.** On the yellow card use the sliders → Un café à deux → Prévoir la suite. Scan the compact words if offered. Choose De mémoire, finish one scene aloud, then try Autrement. Which words came back in a whole reply? If the app rejects it, distinguish the transcript from the intended sentence.
+3. **Use a verb.** Verbes → Passé terminé → Réguliers → -AR → Pratiquer. Try five prompts aloud. Close the app and say what you did yesterday with one of the verbs. Distinguish a missing word, an ending, sentence order and speech recognition.
+4. **Remember tomorrow.** Before opening Ruleta, invite someone for a different activity on a different day. Then try the ↻ exchange if offered. Note what came back independently and what needed help.
+5. **Optional vocabulary check.** Try Mots for five prompts, then the chart beside Mes mots → + 5 mots if available. Check whether familiar words leave choices quickly enough and whether fresh words get enough support.
+
+Prioritize fixes using the first real obstacle. If the learner can produce a new reply and use the verb unaided but runs out of useful words, expand those word families and topics next. If the same words only work on screen, improve the transition to unaided recall first.
+
 ## Vuelta 1.39.0 · return visits
 
 1. Two simulated phone learners tried the previous build using isolated Chromium profiles. A learner targeting Prévoir la suite needed 12 skips. A runner gave a natural order with *hoy* at the end. It failed the old comparison. Fixes include direct jumps and scoped word-order variants. Repaired phrases now have a separate pending count from historical misses.

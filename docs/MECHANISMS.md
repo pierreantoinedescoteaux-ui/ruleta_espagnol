@@ -1,6 +1,6 @@
 # How Ruleta chooses the next exercise
 
-**Ritmo 1.44.0 · private trial** · [Try these changes](REVIEW.md#third-phone-review--ritmo-1440) · [Product checks](FEATURES.md)
+**Ritmo 1.45.0** · [Try these changes](REVIEW.md#third-phone-review--ritmo-1440) · [Product checks](FEATURES.md)
 
 ## Selecting and resuming
 

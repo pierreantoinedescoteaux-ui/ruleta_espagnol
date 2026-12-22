@@ -18,3 +18,18 @@
 .correction[data-status="wrong"] > b {color:#8f193a}
 .quiz-panel:has(.correction[data-status="close"]) {background:#fff0c4}
 .quiz-panel:has(.correction[data-status="wrong"]) {background:#ffeaef}
+
+.correction[data-accepted] {
+  padding:10px 14px;
+  border-radius:14px;
+  background:#fff0c4;
+}
+.quiz-panel.revise:has(.correction[data-accepted]) {background:#fff0c4}
+.quiz-panel .correction[data-accepted] {padding:0}
+
+.answer-parts {display:grid;gap:6px;margin:10px 0;text-align:left}
+.answer-parts label {display:flex;align-items:center;gap:8px;justify-content:space-between}
+.answer-parts span {padding:3px 6px;border-radius:5px;overflow-wrap:anywhere;font-weight:700}
+.answer-parts [data-review="error"] span {background:#ffc4cf;color:#7c1233}
+.answer-parts [data-review="slip"] span {background:#ffd367;color:#512b00}
+.answer-parts select {min-height:44px;max-width:65%;border-radius:10px;padding:4px;color:var(--plum);font:inherit;background:#fff}

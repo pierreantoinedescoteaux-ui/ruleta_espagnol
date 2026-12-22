@@ -5,12 +5,16 @@ import { targetLabel } from './target-kind.js';
 import { playAnswer } from './playback.js';
 import { renderCorrection } from './correction.js';
 import { openPractice } from './topics.js';
-import { introduce } from './introduce.js';
+import { bookEntry } from './free.js';
+import { mountRelatedBooks } from './related-books.js';
+import { afterIntro, introduce } from './introduce.js';
 import { activities } from './catalog.js';
 import { libraryItems } from './library.js';
 import { goals, nextGoal } from './route-plan.js';
 import { voiceInput, voiceChoices, stopVoice, pauseVoice } from './voice-input.js';
 import { applyTurn } from './flow-feedback.js';
+import { shuffle } from './flow.js';
+import { multiSelect } from './verb-filters.js';
 import { phrases, assessPhrase, venueReview } from './situations.js';
 import { openDialogue } from './dialogue.js';
 import { sprintAvailability } from './sprint-plan.js';
@@ -73,6 +77,7 @@ function book(place,st,setIndex,save) {
   add(line,'span',place.verbFr);
   line.append(verbButton(place.verb));
   add(content,'p',place.note);
+  mountRelatedBooks(modal,content,place,st,save,bookEntry);
   const active=place.rounds[setIndex];
   for (const set of [active,...place.rounds.filter(r=>r!==active)]) {
     add(content,'h3',set.title);
@@ -100,10 +105,25 @@ function book(place,st,setIndex,save) {
   modal.showModal();
 }
 
+// Sample each selected goal before repeating one. A shared word can
+// appear in several goals but should occupy only one of the five slots.
+export function goalCards(place,sets) {
+  if(sets.length===1)return place.rounds[sets[0]].items;
+  const cards=[];
+  const groups=shuffle(sets);
+  for(let i=0;i<5;i++){
+    const items=place.rounds[groups[i%groups.length]].items;
+    const next=shuffle(items).find(card=>!cards.some(c=>c.es===card.es));
+    if(next)cards.push(next);
+  }
+  return cards;
+}
+
 export function renderContexts(root, requested, st, persist) {
   const {place,index,slug,round}=readPlace(st.settings,requested);
   const preset=history.state?.round;
-  let set=Number.isInteger(preset) && place.rounds[preset] ? preset : round, mode='words', time='pres', full=false, last, deck=[];
+  let set=Number.isInteger(preset) && place.rounds[preset] ? preset : round, mode='words', times=['pres'], full=false, last, deck=[];
+  let sets=[set];
   let quiz, turn, bindVoice, resumeDialogue;
   const attempts=place.rounds.map(()=>0);
   let reps=0;
@@ -155,7 +175,7 @@ export function renderContexts(root, requested, st, persist) {
     talk: () => openDialogue(slug, resume => {
       resumeDialogue=resume;
       document.getElementById('app-search').click();
-    }, () => { countPractice(st); persist(); }),
+    }, () => { countPractice(st); persist(); }, st, persist),
     sprint: () => openSprint({...place.group,items:sprintItems()},st,persist)
   };
   const panels = {words:()=>startWords(set), phrases:startPhrases};
@@ -193,11 +213,17 @@ export function renderContexts(root, requested, st, persist) {
   document.addEventListener('close',restore,true);
 
 
-  function startWords(next) {
+  const selectedWords=()=>[...new Map(sets.flatMap(i=>place.rounds[i].items.map(card=>[card.es,card]))).values()];
+  function chooseScope(picker,selected,change){
+    const {button}=multiSelect(picker,selected,change,document,{direct:true,required:true});
+    button.addEventListener('click',clearMicForModal);
+  }
+  function startWords(next,selection=[next]) {
     clear();
     set=next;
+    sets=selection;
     remember(set);
-    quiz=makeQuiz(place.rounds[set].items);
+    quiz=makeQuiz(goalCards(place,sets),st);
     turn=quiz.next();
     ask();
   }
@@ -216,8 +242,10 @@ export function renderContexts(root, requested, st, persist) {
       <div class="ctx-choices"></div><div class="ctx-response" role="status"></div>`;
     const picker=get('.set-pick');
     goals(place).forEach(i=>picker.add(new Option(place.rounds[i].title,i)));
-    picker.value=set;
-    picker.onchange=()=>startWords(+picker.value);
+    chooseScope(picker,sets.map(String),values=>{
+      const selected=values.map(Number);
+      startWords(selected.includes(set)?set:selected[0],selected);
+    });
     for(let i=1;i<=6;i++) add(get('.ctx-track'),'i','',i===number?'now':i<number?'past':'');
     const q=get('.ctx-prompt h2');
     q.textContent=item.fr;
@@ -265,7 +293,8 @@ export function renderContexts(root, requested, st, persist) {
           else reportChoice(place.rounds[set].items.find(card=>card.es===item.es),false);
           const score=quiz.summary().score;
           add(response,'p',score+' / 5 au premier essai · '+(right?'Phrase réussie':'Phrase à revoir'),'ctx-score');
-          const next=nextGoal(slug,set);
+          const nextSet=sets[(sets.indexOf(set)+1)%sets.length];
+          const next=sets.length>1 ? {slug,round:nextSet,title:place.rounds[nextSet].title} : nextGoal(slug,set);
           const repeat=!right || score<4;
           const changePlace=next.slug!==slug;
           const label='Suite · '+(changePlace ? next.place.label : next.title);
@@ -280,10 +309,10 @@ export function renderContexts(root, requested, st, persist) {
             persist();
           }
           const advance=()=>{
-            if (!changePlace) return startWords(next.round);
+            if (!changePlace) return startWords(next.round,sets.length>1 ? sets : [next.round]);
             location.hash='#situations/'+next.slug;
           };
-          const replay=()=>startWords(set);
+          const replay=()=>startWords(set,sets);
           const go=add(response,'button',repeat?'Rejouer cette série':label+' →','ctx-go');
           go.onclick=repeat?replay:advance;
           add(response,'button',repeat?label:'Rejouer cette série','ctx-link').onclick=repeat?advance:replay;
@@ -292,12 +321,15 @@ export function renderContexts(root, requested, st, persist) {
         response.scrollIntoView({block:'nearest'});
       };
     }
-    bindVoice=(auto=true)=>voiceChoices(work,choices.children,'es',auto,task ? false : item.es);
-    bindVoice();
+    bindVoice=null;
+    afterIntro(work,choices,()=>{
+      bindVoice=(auto=true)=>voiceChoices(work,choices.children,'es',auto,task ? false : item.es);
+      bindVoice();
+    });
     const more=add(work,'div','','ctx-more');
     add(more,'button','De mémoire','ctx-link').onclick=()=>{
       clearMicForModal();
-      openRecall(st,persist,practiceWords(st,place.rounds[set].items));
+      openRecall(st,persist,practiceWords(st,selectedWords()));
     };
     const practice={cafe:'coffee',gym:'gym',salsa:'salsa'}[slug];
     if(practice)add(more,'button','Pratique libre','ctx-link').onclick=()=>{
@@ -321,18 +353,18 @@ export function renderContexts(root, requested, st, persist) {
       <div class="ctx-phrase"></div>`;
     const picker=get('.tense-pick');
     for(const [key,name] of Object.entries(tenses))picker.add(new Option(name,key));
-    picker.value=time;
-    picker.onchange=()=>{time=picker.value; deck=[];prompt()};
+    chooseScope(picker,times,selected=>{times=selected;deck=[];prompt()});
     get('.level-pick').selectedIndex=Number(full);
     get('.level-pick').onchange=e=>{full=!!e.target.selectedIndex;prompt()};
     prompt();
   }
   function prompt() {
     clear();
-    if(!deck.length) deck=phrases(slug,time);
+    if(!deck.length) deck=times.flatMap(time=>phrases(slug,time));
     let n=Math.floor(Math.random()*deck.length);
     if(deck[n].es===last && deck.length>1) n=(n+1)%deck.length;
     const [row]=deck.splice(n,1);
+    const time=row.tense;
     last=row.es;
     const support=guidance(st,row.inf,time,row.person);
     const line=get('.verb-line');
@@ -369,10 +401,12 @@ export function renderContexts(root, requested, st, persist) {
       if(answer.issue?.kind!=='order')feedback(ok);
       celebrate(result,ok);
       playAnswer(row.es);
-      if(task.type==='full' && !ok && text) {
+      if(answer.amber){
+        renderCorrection(result,text,answer.expected,true);
+      } else if(task.type==='full' && !ok && text) {
         renderCorrection(result,text,answer.expected);
         if(answer.issue && answer.issue.kind!=='spelling')showIssue(result,answer.issue);
-        if(!answer.comparison.expectedWord && answer.scope!=='primary' && answer.issue?.kind!=='order')reportChoice(venueReview(row,true),false);
+        if(!answer.uncertain && !answer.parts && !answer.comparison.expectedWord && answer.scope!=='primary' && answer.issue?.kind!=='order')reportChoice(venueReview(row,true),false);
       } else {
         if(!ok && answer.comparison.status==='close')reportChoice(venueReview(row,full),false);
         add(result,'b',ok?'¡Muy bien! · Très bien !':answer.comparison.kind==='accent'?'Attention à l’accent':'Le modèle');

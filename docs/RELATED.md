@@ -4,6 +4,8 @@ L’outil local examine les fiches du catalogue ou un brouillon fourni par un é
 
 ## À chaque reprise
 
+Appliquer les [contrôles récurrents](CONTENT-CHECKS.md) dès le premier mot ajouté. Pour un thème, vérifier aussi la deuxième section.
+
 1. Exécuter `node scripts/content-review.mjs` pour détecter les thèmes ajoutés, modifiés ou supprimés depuis la dernière revue.
 2. Examiner les suggestions par thème. Commencer avec `--summary` puis retirer cette option pour consulter les motifs, les identifiants et les traductions.
 3. Vérifier les sens, les variantes colombiennes, le registre, la progression et les liens avec d’autres catégories. Pour chaque mot de soutien, vérifier qu’il peut figurer dans une réplique naturelle. Contrôler le rôle du locuteur, l’accord, les prépositions et la traduction dans les deux langues.

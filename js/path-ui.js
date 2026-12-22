@@ -1,3 +1,4 @@
+import { tagFeedback } from './feedback.js';
 import { stops, progressAt, pathState, pathTask, pathMatch, pathSolution, rememberPathAttempt, advancePath } from './path.js';
 import { shell } from './free.js';
 import { mountBlocks } from './blocks.js';
@@ -6,6 +7,7 @@ import { showIssue } from './coach-ui.js';
 import { topicArt } from './topic-art.js';
 import { renderCorrection } from './correction.js';
 import { voiceInput, pauseVoice } from './voice-input.js';
+import { observeSentence } from './sentence-memory.js';
 import { playAnswer } from './playback.js';
 import { speak, sfx } from './audio.js';
 
@@ -68,10 +70,14 @@ export function openPath(st,save,index){
     dialog.scrollTop=0;
     const task=pathTask(pos,turn,cycle);
     const {bits,es,fr,stop:scene}=task;
+    tagFeedback(dialog,{topic:scene.topic,scenario:scene.id,turn:turn+1});
     dialog.querySelector('header strong').textContent=scene.title+' · '+(turn+1)+'/3';
     const partner=add(body,'div','','partner');
     add(partner,'p',scene.prompt[0]).lang='es';
     add(partner,'small',scene.prompt[1]);
+    observeSentence(st,scene.prompt[0]);
+    save();
+    playAnswer(scene.prompt[0]);
     const label=add(body,'div','','quiz-label');
     add(body,'h2',fr);
     const work=add(body,'div','','cali-work');
@@ -121,6 +127,7 @@ export function openPath(st,save,index){
       submitted=true;
       track.remove();
       const {next,xp,solo,complete,count}=advancePath(st,pos,turn,cycle,true,solution);
+      observeSentence(st,solution,{kind:solo?'context':'guided'});
       save();
       work.replaceChildren();
       result.className='quiz-panel';

@@ -7,23 +7,53 @@ import { evidenceFor } from './review.js';
 import { lessons } from './rule-data.js';
 import { ruleGroups } from './rule-engine.js';
 
-export function rememberTopic(st,pack,mode,selection){
+// Early guided passes used the ordinary topic bookmark for their dialogue.
+// Recover them even if a later manual exercise changed that one pointer.
+function guidedGoal(settings,id){
+  const stored=settings.topicBookmarks?.[id];
+  const goal=stored?.id===id?stored:settings.lastGoal?.id===id?settings.lastGoal:null;
+  if(goal?.kind==='topic' && goal.guided===true)return goal;
+  const pass=settings.activePasses?.[id];
+  const mode=settings.sceneBookmarks?.[id]?.kind==='pass' ? 'talk' :
+    Array.isArray(pass?.cards) && pass.cards.length && ['words','recall'].includes(pass.mode) ? pass.mode : null;
+  if(mode)return {kind:'topic',id,mode,guided:true,selection:[]};
+}
+
+export function rememberTopic(st,pack,mode,selection,guided=false){
   // A review, filtered list or placement detour must not overwrite the
   // original goal or silently reopen an unfiltered list.
   if(pack.reviewOnly || pack.practiceItems || pack.id.startsWith('mine:'))return;
-  st.settings.lastGoal={kind:'topic',id:pack.id,mode,selection:mode==='mix'?[...selection]:[]};
+  const {settings}=st;
+  if(!guided){
+    if(guidedGoal(settings,pack.id))return;
+    // Keep an exploratory conversation as a fallback only in the learner's
+    // current tier. A visit to a later level is not a request to move there.
+    const scene=mode==='talk' && settings.manualScenes?.[pack.id];
+    if(scene && scene.level!==(progression(pack,st).info().level || 3))return;
+  }
+  const goal={kind:'topic',id:pack.id,mode,...(guided?{guided:true}:{}),selection:mode==='mix'?[...selection]:[]};
+  settings.topicBookmarks={...settings.topicBookmarks,[pack.id]:goal};
+  const home=settings.lastGoal;
+  if(guided || home?.kind!=='topic' || !guidedGoal(settings,home.id))settings.lastGoal=goal;
 }
 
 export function topicPlan(st,entry,goal){
   if(!entry)return;
   const {topic,authored}=entry;
-  const {cards}=progression(topic,st).scope();
+  goal=guidedGoal(st.settings,topic.id) || goal;
+  if(!goal)return;
+  const {cards,level}=progression(topic,st).scope();
   if(!cards.length)return;
   const available=m=>typeof m==='string' && Object.hasOwn(flowModes,m) && (authored || allows(topic,cards,m));
   const mode=available(goal.mode)?goal.mode:'mix';
   const selected=mode==='mix' && Array.isArray(goal.selection)
     ? [...new Set(goal.selection.filter(m=>typeof m==='string' && m!=='mix' && available(m)))] : [];
-  return {topic,authored,mode,selected};
+  // Old saved named dialogues live in sceneBookmarks. Only new manual
+  // conversations have an independent draft in manualScenes.
+  const manual=mode==='talk' && st.settings.manualScenes?.[topic.id];
+  if(manual && !goal.guided && manual.level!==(level || 3))
+    return {topic,authored,mode:'words',selected:[],guided:true};
+  return {topic,authored,mode,selected,...(goal.guided===true ? {guided:true} : manual?{manual:true}:{})};
 }
 
 export function rulePlan(goal){

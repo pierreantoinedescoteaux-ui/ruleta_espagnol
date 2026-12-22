@@ -1,8 +1,10 @@
+import { tagFeedback } from './feedback.js';
 import { playAnswer } from './playback.js';
 import { places } from './catalog.js';
 import { voiceChoices, pauseVoice } from './voice-input.js';
 import { reportChoice } from './review.js';
 import { load } from './store.js';
+import { observeSentence } from './sentence-memory.js';
 
 // Each choice carries the next line in both languages. At a goal turn all
 // replies are grammatical, but only one matches the learner's intention.
@@ -116,11 +118,12 @@ export function makeDialogue(place, variant = 0) {
 }
 
 let nextVariant = Math.floor(Math.random() * 12);
-export async function openDialogue(place, lookup, onAttempt) {
+export async function openDialogue(place, lookup, onAttempt, st, save) {
   sceneFor(place); // Validate before adding a modal or listeners.
   const { speak, hasVoice, sfx } = await import('./audio.js');
   const modal = document.createElement('dialog');
   modal.className = 'dialogue';
+  const topic=typeof place==='number'?places[place].slug:place;
 
   document.body.append(modal);
   const add = (parent, type, text, cls) => {
@@ -185,9 +188,14 @@ export async function openDialogue(place, lookup, onAttempt) {
   }
   function play() {
     const q = game.question;
+    tagFeedback(modal,{topic,turn:q && game.turns.length+1});
     if (!q) return finish();
     screen(game.name + ' · ' + (game.turns.length + 1) + '/4');
     phrase(q.es, q.fr);
+    if(st) {
+      for(const es of [q.es,...q.answers.map(a=>a[0])])observeSentence(st,es,{kind:'shown'});
+      save?.();
+    }
     playAnswer(q.es);
     add(body, 'p', q.target ? 'Dis en espagnol « ' + q.target[1] + ' »' : 'À toi de choisir la suite.', 'goal');
     q.answers.forEach(([es, fr], i) => {
@@ -198,6 +206,10 @@ export async function openDialogue(place, lookup, onAttempt) {
       button.onclick = () => {
         if (!modal.open || game.question !== q) return;
         const { answer, correct, target } = game.reply(i);
+        if(st && correct) {
+          observeSentence(st,answer[0],{kind:'guided'});
+          save?.();
+        }
         if (target) onAttempt?.();
         screen(!target ? 'Ta réponse' : correct ? '¡Eso! Bien vu !' : 'Tu as dit autre chose');
         phrase(answer[0], answer[1]);

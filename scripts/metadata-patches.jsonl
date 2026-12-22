@@ -1,0 +1,12 @@
+{"sense":["tinto","Café noir (Colombie)","n"],"path":["Repas et boissons","Alimentation","Boissons"],"reason":"Reviewed Colombian drink, distinct from wine adjectives."}
+{"sense":["armiño","Fourrure de cet animal","n"],"path":["Vie quotidienne","Tenue","Textiles"],"reason":"Fur, not a mammal in this sense."}
+{"sense":["canilla","Os principal de l’aile des oiseaux","n"],"path":["Sport et santé","Corps","Anatomie"],"reason":"Bone of the wing."}
+{"sense":["pajarería","Oisellerie, lieu consacré au commerce des oiseaux","n"],"path":["Achats et services","Économie","Commerce"],"reason":"Shop."}
+{"sense":["pico","Bec d’oiseau","n"],"path":["Sport et santé","Corps","Anatomie"],"reason":"Beak."}
+{"sense":["pájara","Cocotte en papier","n"],"path":["Vie quotidienne","Métiers","Artisanat"],"reason":"Paper craft."}
+{"sense":["tibiotarso","Tibiotarse","n"],"path":["Sport et santé","Corps","Anatomie"],"reason":"Bone."}
+{"sense":["ballena","Baleine, mammifère marin","n"],"path":["Nature","Animaux","Mammifères"],"reason":"Explicit marine mammal sense."}
+{"sense":["gorrión","Moineau, passereau","n"],"path":["Nature","Animaux","Oiseaux"],"reason":"Sparrow."}
+{"sense":["paso","Allure","n"],"path":["Sport et santé","Choisir une allure"],"reason":"Pace, distinct from passage and walking step."}
+{"sense":["puente","Pont","n"],"path":["Voyage","Repères en ville"],"reason":"Bridge in the running route, exclude nautical and holiday senses."}
+{"sense":["castillo","Château","n"],"path":["Voyage","Repères en ville"],"reason":"Landmark in the location exercise."}

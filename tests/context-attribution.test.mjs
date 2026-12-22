@@ -83,7 +83,10 @@ test('free recall distinguishes an imperfect sentence, an orthographic slip and 
     assert.equal(st.repairs[0].target,'entrada');
     assert.equal(sprintReady(st,card),false);
     assert.deepEqual(st.wordReview,{});
-    assert.deepEqual(st.evidence,{});
+    assert.equal(st.evidence[keyFor(card)],undefined);
+    const verb=uniqueCards.find(c=>c.es==='encontrar');
+    assert.ok(st.evidence[keyFor(verb)].context>=1);
+    assert.equal(sprintReady(st,verb),false);
   }
   assert.deepEqual(st.flowSkills['recall|'+keyFor(card)],{right:0,miss:0,self:3,help:0});
   const task=flow.next('recall');

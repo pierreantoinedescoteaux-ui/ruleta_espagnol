@@ -1,3 +1,5 @@
+import { multiSelect } from './verb-filters.js';
+import { wordStrength } from './sentence-memory.js';
 import { roundLength } from './rounds.js';
 import { batchButtons } from './introduce.js';
 import { shuffle } from './flow.js';
@@ -36,8 +38,8 @@ export function setupMemory(st,save,conjugate){
     play.setAttribute('aria-label','Mémoire · '+count.textContent+' · Mots et rappel');
   }
   function start(pack,mode='mix'){
-    if(mode==='mix' && !pack.selectedModes)pack={...pack,selectedModes:['words','recall']};
-    openFree(pack.id,st,save,mode,pack);
+    const adaptive=mode==='mix' && !pack.selectedModes;
+    openFree(pack.id,st,save,mode,pack,adaptive?{review:true,manual:true}:null);
   }
   function discover(fresh,size=10){
     const batch=shuffle(fresh).slice(0,size);
@@ -70,11 +72,13 @@ export function setupMemory(st,save,conjugate){
       toggle.setAttribute('aria-expanded',String(!filters.hidden));
     };
     const active=add(tools,'div','','words-active');
+    const menus=new Map();
     function select(title,options){
       const field=add(filters,'select');
       field.setAttribute('aria-label',title);
       for(const [value,name] of options)add(field,'option',name).value=value;
-      field.onchange=render;
+      field.name='words-'+['scope','band','pos','theme'][menus.size];
+      menus.set(field,multiSelect(field,[field.value],render,document,{direct:true,required:title==='Collection'}));
       return field;
     }
     const scope=select('Collection',[['owned','Mes mots'],['favorite','★ Favoris'],['personal','Carnet'],['all','Catalogue']]);
@@ -83,11 +87,9 @@ export function setupMemory(st,save,conjugate){
     const pos=select('Type',[['','Tous les types']]);
     const theme=select('Thème',[['','Tous les thèmes']]);
     function fillOptions(field,values){
-      const selected=field.value;
       field.replaceChildren(field.options[0]);
       for(const [value,name] of options(values))add(field,'option',name).value=value;
-      field.value=selected;
-      if(field.selectedIndex<0)field.selectedIndex=0;
+      menus.get(field).refresh();
     }
     function refreshInventory(){
       inventory=memorySnapshot(st).inventory;
@@ -111,22 +113,27 @@ export function setupMemory(st,save,conjugate){
     const more=add(body,'button','Voir plus','words-more');
     function render(){
       active.replaceChildren();
+      const chosen=field=>menus.get(field).values();
+      const defaultScope=scope.value==='owned';
       for(const field of fields){
-        if(!field.selectedIndex)continue;
-        const name=field.selectedOptions[0].textContent;
-        const chip=add(active,'button',name+' ×');
-        chip.setAttribute('aria-label','Retirer · '+name);
-        chip.onclick=()=>{field.selectedIndex=0;render()};
+        if(field===scope && defaultScope)continue;
+        const values=chosen(field);
+        for(const value of values){
+          const name=[...field.options].find(o=>o.value===value).textContent;
+          const chip=add(active,'button',name+' ×');
+          chip.setAttribute('aria-label','Retirer · '+name);
+          chip.onclick=()=>{menus.get(field).refresh(values.filter(v=>v!==value));render()};
+        }
       }
-      const filters={pos:pos.value,theme:theme.value};
-      const rows=listWords(inventory,scope.value,search.value,band.value,filters);
+      const filters={pos:chosen(pos),theme:chosen(theme)};
+      const rows=listWords(inventory,chosen(scope),search.value,chosen(band),filters);
       // Tri express deliberately reaches beyond the learner's current list.
       // Preserve explicit notebook, favourite, search, theme and type constraints.
-      const pool=scope.value==='owned'?'all':scope.value;
+      const pool=defaultScope?'all':chosen(scope);
       let fresh;
       function updatePool(){
         fresh=listWords(inventory,pool,search.value,'4',filters).filter(row=>row.sortable);
-        quick.hidden=!fresh.length || !['','4'].includes(band.value);
+        quick.hidden=!fresh.length || !!band.value && !chosen(band).includes('4');
         source.textContent=(pool==='all'?'Catalogue':scope.selectedOptions[0].textContent)+' · '+fresh.length;
       }
       updatePool();
@@ -151,11 +158,11 @@ export function setupMemory(st,save,conjugate){
       if(!rows.length){
         if(!inventory.some(row=>row.owned) && scope.value==='owned' && !search.value && !pos.value && !theme.value && !band.value){
           add(list,'p','Aucun mot enregistré dans ce navigateur.');
-          add(list,'button','Voir le catalogue').onclick=()=>{scope.value='all';band.value='';search.value='';render()};
+          add(list,'button','Voir le catalogue').onclick=()=>{menus.get(scope).refresh(['all']);menus.get(band).refresh([]);search.value='';render()};
         }else{
           add(list,'p','Aucun résultat');
-          if(scope.value!=='all' && listWords(inventory,'all',search.value,band.value,filters).length)
-            add(list,'button','Voir le catalogue').onclick=()=>{scope.value='all';render()};
+          if(!chosen(scope).includes('all') && listWords(inventory,'all',search.value,chosen(band),filters).length)
+            add(list,'button','Voir le catalogue').onclick=()=>{menus.get(scope).refresh(['all']);render()};
         }
       }
       let cursor=0;
@@ -164,7 +171,9 @@ export function setupMemory(st,save,conjugate){
           const {card}=row;
           function paint(){
             dot.dataset.band=row.band;
-            dot.textContent=wordStates[row.band];
+            dot.textContent=row.band===4?wordStates[row.band]:wordStrength(st,card)+' %';
+            dot.title=wordStates[row.band];
+            dot.setAttribute('aria-label',wordStates[row.band]+' · '+dot.textContent);
           }
           function update(){
             inventory=memorySnapshot(st).inventory;
@@ -181,11 +190,11 @@ export function setupMemory(st,save,conjugate){
           eye.before(dot);
           eye.addEventListener('click',()=>{
             update();
-            if(band.value==='known' || band.value==='4' || (scope.value==='owned' && !row.owned))render();
+            if(band.value || chosen(scope).includes('owned') && !row.owned)render();
           });
           entry.querySelector('.save-word').addEventListener('click',()=>{
             update();
-            if(scope.value==='favorite')render();
+            if(chosen(scope).includes('favorite'))render();
           });
           paint();
         }
@@ -231,6 +240,7 @@ export function setupMemory(st,save,conjugate){
       }
       const modes=add(body,'div','','memory-modes');
       if(items.length){
+        button(modes,'Réviser',()=>start(pack));
         button(modes,'Mots + rappel',()=>start({...pack,selectedModes:['words','recall']},'mix'));
         for(const mode of ['words','recall','full','talk']){
           if(allows(pack,items,mode))button(modes,mode==='full'?'Phrases':flowModes[mode].label,()=>start(pack,mode));

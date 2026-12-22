@@ -11,6 +11,11 @@ const tokens=value=>value.normalize('NFC').toLowerCase().match(/[\p{L}\p{M}\p{N}
 const same=(a,b)=>a.join(' ')===b.join(' ');
 const functionWords=new Set('a al de del el la los las por para con en un una unos unas y que'.split(' '));
 
+export function verbIssue({inf,tense,person},surface){
+  const page=verbPage(inf,tense);
+  return {kind:'verb',inf,tense,person,surface,label:inf+' · '+TENSES[tense].fr+' · '+page.rows[person].subject};
+}
+
 export function sentenceIssue({es,fr,forms=[],cards=[]},text){
   const target=tokens(es),attempt=tokens(text);
   if(!attempt.length || same(target,attempt))return;
@@ -33,8 +38,7 @@ export function sentenceIssue({es,fr,forms=[],cards=[]},text){
     // Only a known form of this exact verb is a useful contrast. Test it
     // before treating a single changed letter as a typo.
     if(matches(inf) || Object.keys(TENSES).some(t=>conjugate(verb,t).some(matches))){
-      const page=verbPage(inf,tense);
-      return {kind:'verb',inf,tense,person,surface:wanted,label:inf+' · '+TENSES[tense].fr+' · '+page.rows[person].subject};
+      return verbIssue({inf,tense,person},wanted);
     }
   }
   if(diff.kind==='typo')return {kind:'spelling',label:'Orthographe à vérifier'};

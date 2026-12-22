@@ -1,16 +1,10 @@
-/* The toucan takes one navigation slot, keeping the whole screen tappable. */
+/* Search stays in the header. The help shortcut has its own corner. */
 #tabs .lookup-open, #v-play .lookup-open, #v-done .lookup-open,
 dialog:has(.quick-gear) button.lookup-open {
   position:relative; display:grid; place-items:center; flex:0 0 44px;
   width:44px; min-width:44px; height:44px; min-height:44px;
   padding:0; margin:0; align-self:center; border:0; border-radius:50%;
   background:var(--sun); box-shadow:inset 0 -3px #a9431955; color:var(--plum);
-}
-button.lookup-open img {pointer-events:none; width:44px; height:44px; object-fit:contain}
-button.lookup-open::after {
-  content:"?"; position:absolute; bottom:-1px; right:-2px; width:17px;
-  background:var(--mulberry); color:white; border-radius:50%;
-  font:900 13px/17px Nunito,system-ui,sans-serif; text-align:center;
 }
 button.lookup-open:active {transform:translateY(2px)}
 #v-done > button.lookup-open {
@@ -59,3 +53,39 @@ dialog header:has(.lookup-open) > button.lookup-open {order:0}
 #word-lookup .lookup-actions button:has(svg) {background:transparent; color:var(--teal-ink)}
 
 #word-lookup .lookup-actions button.word-known[aria-pressed=true]{background:#c1f1e2;color:#00685f}
+
+#tabs button.lookup-open,dialog[open] button.corner-help,.view button.corner-help {
+  display:grid;place-items:center;border:none;padding:0;border-radius:50%;
+  font:800 26px/1 'Baloo 2',Nunito,sans-serif;
+  width:44px;height:44px;min-height:44px;background:var(--sun);color:var(--plum);
+  box-shadow:0 2px 0 #aa6628;
+}
+dialog[open] button.corner-help,.view button.corner-help {
+  position:fixed; z-index:12; right:max(12px,env(safe-area-inset-right));
+  bottom:max(9px,env(safe-area-inset-bottom));margin:0;
+}
+dialog[open]:has(.practice-header .corner-help){
+  max-height:calc(100dvh - 76px - env(safe-area-inset-bottom));
+  margin-block:auto max(62px,calc(54px + env(safe-area-inset-bottom)));
+}
+@media(min-height:580px){
+  dialog[open]:has(.practice-header .corner-help){margin-block:auto;bottom:48px}
+}
+dialog[open] .practice-header {
+  position:sticky; top:0; z-index:4; min-height:58px; flex-shrink:0;
+  gap:5px; padding:7px 10px; align-items:center;
+}
+dialog[open] .practice-header > button.shell-back:not(.quick-gear) {
+  order:-2; font:800 35px/1 Nunito,sans-serif; height:44px; min-height:44px;
+  padding:0 0 4px; margin:0; border:none; background:#ffffff1f; color:white; border-radius:50%;
+}
+dialog[open] .practice-header > button.quick-gear{order:3;margin:0}
+dialog[open] .practice-header > button.lookup-open:not(.quick-gear){
+  order:2;margin:0;background:#ffffff1f;color:white;box-shadow:none
+}
+dialog[open] .practice-header > :is(strong,h2,h1) {
+  margin:0 auto 0 0; min-width:0; text-align:left;
+  font:800 clamp(17px,4.9vw,22px)/1.1 'Baloo 2',Nunito,sans-serif;
+}
+@media(max-width:400px){dialog .practice-header > strong > img{display:none}}
+.lookup-hint {font-weight:700;line-height:1.4;margin:5px 0 14px}

@@ -1,14 +1,16 @@
+import { dialogueList } from './topic-study.js';
+import { openSubject, unitSwipe } from './topic-view.js';
 import { rememberTopic } from './next-step.js';
 import { wordCue } from './word-cue.js';
 import { withLibrary } from './library.js';
 import { wordHints } from './word-hints.js';
-import { practicePack, relatedLists, allows, scenes } from './group-practice.js';
-import { miniature } from './topic-art.js';
+import { practicePack, relatedLists, allows, scenes, filteredLines } from './group-practice.js';
+import { miniature, topicTitle } from './topic-art.js';
 import { mountVerbFilters } from './verb-filters.js';
 import { eyeButton, studyEntry } from './known.js';
 // One shelf for the vocabulary sets, places and authored conversations.
 // Catalog indices are stable (also used by search and saved navigation).
-import { topics, places } from './catalog.js';
+import { topics } from './catalog.js';
 import { packs } from './free-data.js';
 import { wordGroups } from './word-building.js';
 import { collections, sections, metadata, facets } from './taxonomy.js';
@@ -27,10 +29,18 @@ import { ruleButton } from './rules.js';
 import { topicRule } from './rule-links.js';
 import { hasVoice, speak } from './audio.js';
 
-export function topicEntry(id,st,save){
-  const group=[...catalog.keys()].find(g=>catalog.get(g).topic.id===id) ||
+function groupFor(id){
+  return [...catalog.keys()].find(g=>catalog.get(g).topic.id===id) ||
     facets.find(f=>'facet-'+f.id===id);
+}
+export function topicEntry(id,st,save){
+  const group=groupFor(id);
   return group && entryFor(group,st,save);
+}
+
+export function openTopicById(id,st,save,view){
+  const group=groupFor(id);
+  if(group)return openTopic(group,st,save,view);
 }
 
 function entryFor(group,st,save){
@@ -51,8 +61,10 @@ function entryFor(group,st,save){
 }
 const catalog = new Map(topics.map((group,i) => {
   const pack = packs.find(p=>p.id===group.pack);
+  const topic=pack || practicePack(group,'theme-'+i,scenes[i]);
+  const title=topicTitle(topic.id,topic.title);
   return [group, {
-    topic:pack || practicePack(group,'theme-'+i,scenes[i]), scene:scenes[i],
+    topic:title===topic.title?topic:{...topic,title}, scene:scenes[i],
     authored:!!pack,
   }];
 }));
@@ -125,18 +137,19 @@ export function mountTopics(parent,st,save) {
 // Search and a venue's own shortcut start the same reviewed sentence round.
 export function openPractice(id,st,save,mode='mix'){
   const facet=facets.find(f=>'facet-'+f.id===id);
-  if(facet)return openFree(id,st,save,mode,entryFor(facet,st,save).topic);
-  const group=[...catalog.keys()].find(g=>{
+  const group=facet || [...catalog.keys()].find(g=>{
     const entry=catalog.get(g);
-    return (entry.topic.id===id || entry.scene===id) && entry.topic.rows?.length;
+    return (entry.topic.id===id || entry.scene===id) && (entry.authored || entry.topic.rows?.length);
   });
   const venue=group && entryFor(group,st,save);
-  return venue ? openFree(venue.topic.id,st,save,mode,venue.topic) : openFree(id,st,save,mode);
+  if(venue && mode==='talk' && dialogueList(venue.topic,progression(venue.topic,st)).length)
+    return openTopic(group,st,save,'talk');
+  return venue ? openTopic(group,st,save,{plan:{mode,manual:true}}) : openFree(id,st,save,mode);
 }
 
 export function hasTopic(group) { return catalog.has(group) || facets.includes(group) || group?.id?.startsWith('mine:'); }
 
-export function openTopic(group,st,save) {
+export function openTopic(group,st,save,view='overview') {
   const linked=topicRule(group.title);
   const entry=entryFor(group,st,save);
   const {topic,scene}=entry;
@@ -146,7 +159,16 @@ export function openTopic(group,st,save) {
   const shelfId=topic.artId || topic.id;
   if(!topic.id.startsWith('mine:') && (!group.field || topic.openParent))st.settings.recentTopics=[shelfId,...(Array.isArray(recent)?recent:[]).filter(id=>id!==shelfId)].slice(0,3);
   save();
-  if(entry.authored) return openFree(topic.id,st,save);
+  // Aliases such as Courir ensemble resolve to the same topic and bookmark.
+  const owner=!entry.authored && group.pack && topics.find(t=>t.pack===group.pack);
+  if(owner && group!==owner)return openTopic(owner,st,save,view);
+  if(view!=='advanced'){
+    const source=scene ? {...entry,topic:{...topic,scene}} : entry;
+    return openSubject(source,st,save,{view,visit:target=>openTopic(target,st,save),advanced:()=>openTopic(group,st,save,'advanced'),
+      tools:(body,modal)=>mountRelated(body,group,next=>{modal.close();openTopic(next,st,save)})});
+  }
+  if(entry.authored)return openFree(topic.id,st,save,'mix',null,{manual:true});
+  if(scene)return openFree(topic.id,st,save,'mix',{...topic,scene},{manual:true});
 
   let progress=progression(topic,st);
   const modal=add(document.body,'dialog','','lex-quiz topic-hub');
@@ -166,8 +188,7 @@ export function openTopic(group,st,save) {
   }
   levels.onchange=()=>{
     status.textContent='';
-    progress.choose(Number(levels.value));
-    save();
+    progress.explore(Number(levels.value));
     refreshTopicRings(st);
     draw();
   };
@@ -201,7 +222,9 @@ export function openTopic(group,st,save) {
       if (stage.level>1) add(summary,'p',stage.days+' / 3 jours de réussite sans aide en mode De mémoire.');
       if (stage.level>info.recommended) add(summary,'p','Valide d’abord le niveau '+info.recommended+'.');
     }
-    const pack=filtered ? {...topic,practiceItems:cards,tableTense:filters.state().tense,rows:[],social:[]} : topic;
+    const tenses=filters.values('tense');
+    const pack=filtered ? {...topic,practiceItems:cards,tableTense:tenses[0],
+      rows:filteredLines(topic,cards,tenses,filters.values('pattern')),social:[]} : topic;
     const test=add(panel,'button','Tester mes acquis','placement-start');
     test.setAttribute('aria-haspopup','dialog');
     test.onclick=()=>{
@@ -225,16 +248,19 @@ export function openTopic(group,st,save) {
     const mix=add(actions,'button','Mix','topic-mix');
     function launch(mode,selection=pack) {
       if(!filtered)modal.close();
-      const round=openFree(topic.id,st,save,mode,selection);
+      const round=openFree(topic.id,st,save,mode,selection,{manual:true,level});
+      unitSwipe(round);
       if(filtered)round.addEventListener('close',()=>{
         progress=progression(topic,st);
         draw();
         panel.querySelector('.topic-mix')?.focus({preventScroll:true});
       });
     }
-    mix.onclick=()=>launch('mix');
+    if(filtered && tenses.length)mix.textContent='Infinitifs';
+    mix.onclick=()=>launch(filtered && tenses.length?'recall':'mix');
     if(!filtered && allows(topic,cards,'talk'))add(actions,'button','Dialogue','topic-talk').onclick=()=>launch('talk');
-    if(!filtered && allows(topic,cards,'gap')) add(actions,'button','Phrases','topic-phrases').onclick=()=>launch('gap');
+    if(allows(pack,cards,'gap')) add(actions,'button','Phrases','topic-phrases').onclick=()=>launch('gap');
+    if(filtered && tenses.length && !pack.rows.length)add(panel,'small','Pas encore de phrase vérifiée pour ce temps.');
     const {pool,ready,available,timed}=sprintAvailability(cards,st);
     if(available) {
       const quiz=add(actions,'button','Quiz','topic-quiz');
@@ -253,12 +279,6 @@ export function openTopic(group,st,save) {
       if(!timed) add(panel,'small','Échauffement Sprint · '+ready.length+' / '+sprintMinimum+' sans aide');
     } else {
       add(panel,'small','Quiz et Sprint dès '+sprintMinimum+' mots distincts.'+(filtered?' Élargis les filtres.':level?' Essaie le niveau Libre.':''));
-    }
-    if(scene && !filtered) {
-      const place=places.find(p=>p.slug===scene);
-      const link=add(panel,'a','Phrases et dialogue · '+place.label+' ›','topic-scene');
-      link.href='#situations/'+scene;
-      link.onclick=()=>modal.close();
     }
     if(level && !filtered && topic.extraWords?.length) {
       const more=add(panel,'button','Libre · +'+topic.extraWords.length+' fiches','topic-recall');
@@ -282,7 +302,7 @@ export function openTopic(group,st,save) {
       const tools=add(row,'div');
       tools.append(starButton(item));
       if(hasVoice()) add(tools,'button','Écouter').onclick=()=>speak(item.es,st.settings.rate);
-      const table=verbButton(item.es,{card:item,tense:filters.state().tense || 'pres'});
+      const table=verbButton(item.es,{card:item,tense:filters.tenseFor(item) || 'pres'});
       if(!table.disabled) tools.append(table);
     }
   }

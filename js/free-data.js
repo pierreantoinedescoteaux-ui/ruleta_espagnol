@@ -13,6 +13,14 @@ const line = (es,fr,reply,replyFr,inf,tense,person) => ({es,fr,reply,replyFr,inf
 const equivalent = (es,fr,reply,replyFr,...alternatives) => ({...line(es,fr,reply,replyFr), alternatives});
 const group = (aim,pos,words,...lines) => ({aim,pos,words,lines});
 
+// Slot wording can clarify frequency while the last two fields keep the
+// original Spanish/French pair used for progress and personal vocabulary.
+const sundays = ['tous les dimanches','los domingos','los domingos','le dimanche'];
+const timeCues = [sundays];
+export function timeCue(es,fr) {
+  return timeCues.find(([, ,key,meaning])=>key===es && meaning===fr)?.[0] ?? fr;
+}
+
 const running = [
   group('Rendez-vous','Expression',[
     ['devant le stade','frente al estadio'],['près du pont','cerca del puente'],
@@ -41,7 +49,7 @@ const running = [
      line('Ayer solo # @.', 'Hier, j’ai seulement fait @.', '¡Muy bien! ¿Cómo te fue?', 'Bravo ! Ça s’est passé comment ?', 'hacer','pret',0)),
   group('Habitudes','Expression',[
     ['à l’aube','al amanecer'],['après le travail','después del trabajo'],
-    ['le dimanche','los domingos'],['avant le petit-déjeuner','antes de desayunar'],
+    sundays,['avant le petit-déjeuner','antes de desayunar'],
   ], line('Yo salgo a correr @, ¿y tú?', 'Moi, je vais courir @, et toi ?', 'Yo corro cuando tengo tiempo.', 'Moi, je cours quand j’ai le temps.'),
      line('¿Siempre entrenas @?', 'Tu t’entraînes toujours @ ?', 'Casi siempre. ¿Y tú?', 'Presque toujours. Et toi ?'),
      line('¿Tú # a correr @?', 'Toi, tu vas courir @ ?', 'A veces. ¿Te animas a venir?', 'Parfois. Ça te dit de venir ?', 'salir','pres',1)),
@@ -368,7 +376,7 @@ const plans = {
     {
       id:'feel.unwind', aim:'Partager une habitude', role:'answer', target:'activity',
       slots:{ activity:'Apaiser le stress', time:[['après le travail','después del trabajo'],
-        ['le dimanche','los domingos'],['le soir','por la noche']] },
+        sundays,['le soir','por la noche']] },
       es:'Para relajarme, me gusta {activity} {time}.', fr:'Pour me détendre, j’aime {activity} {time}.',
       alternatives:['Me gusta {activity} {time} para relajarme.'],
       reply:'¿Y te funciona?', replyFr:'Et ça marche pour toi ?',
@@ -497,6 +505,7 @@ const plans = {
 };
 
 export function inFrench(template, value) {
+  if (value.startsWith('tous les ')) template=template.replace('toujours @','@ sans exception');
   return frenchSlots(template, ()=>value);
 }
 

@@ -1,12 +1,21 @@
-import { sentenceIssue } from './coach.js';
+import { conjugate } from './conjugate.js';
+import { resolveVerb } from './verb-roster.js';
+import { TENSES } from './verbs.js';
+import { wordCue, slot } from './word-cue.js';
+import { answerParts, applyParts, habitModel } from './answer-parts.js';
+import { measureComponents } from './measures.js';
+import { observeSentence } from './sentence-memory.js';
+import { sentenceIssue, verbIssue } from './coach.js';
 import { sentenceTarget } from './free-engine.js';
-import { compareAnswer, supportingError } from './correction.js';
-import { recallText, checkWord, recordWord } from './review.js';
+import { compareAnswer, acceptedAccent, recallResult } from './correction.js';
+import { checkWord, recordWord } from './review.js';
+import { trackPart } from './part-practice.js';
 import { queueRepair } from './repairs.js';
-import { grade, itemKey, countPractice } from './store.js';
+import { grade, itemKey, countPractice, today } from './store.js';
 
 const words = text => Array.from(text.matchAll(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu));
 const lower = text => text.normalize('NFC').toLowerCase();
+const phrase = text=>' '+words(lower(text)).map(m=>m[0]).join(' ')+' ';
 
 // Corrections can point to a single letter. Recover its entire token and
 // locate it relative to the authored slot, even after dropping a subject.
@@ -46,39 +55,148 @@ function attribution(row,text,expected,comparison) {
   // An omitted negation can reverse the entire plan. Keep the correction,
   // but it cannot prove the target was used with the requested meaning.
   const negation=/^(no|nunca|jamás|tampoco|sin|nada|nadie)$/u;
-  if (negation.test(wanted) || negation.test(actual)) return unknown;
+  const person=/^(yo|tú|él|ella|usted|nosotros|nosotras|ustedes|ellos|ellas|me|te|se|nos)$/;
+  if (negation.test(wanted) || negation.test(actual) || person.test(wanted) || person.test(actual)) return unknown;
+  // For a verb prompt only, an isolated noun following a determiner can be
+  // corrected without rejecting the requested, correctly produced form.
+  // Do not turn a changed subject, number or preposition into a word miss.
+  const determiner=/^(el|la|los|las|un|una|unos|unas|al|del|mi|tu|su|mis|tus|sus|otr[oa]s?)$/;
+  const noun=token.index>=end && determiner.test(lower(model[index-1]?.[0] || '')) &&
+    !determiner.test(actual) && !/^(de|a|en|por|para|con|o|y|que)$/.test(actual) &&
+    (!actual || /^\p{L}+$/u.test(actual)) && /^\p{L}+$/u.test(wanted);
+  const article=/^(el|la|los|las|un|una|unos|unas)$/;
+  const agreement=token.index>=end && article.test(wanted) && article.test(actual);
+  if(row.inf && comparison.kind!=='accent' && (noun || agreement))return {scope:'other',supportingNoun:true};
   // An unlisted substitution may be a synonym. Let the learner compare it
   // before applying a repair. Accents, typos and omissions remain specific.
   if (comparison.kind==='mismatch') return unknown;
   return {scope:primary?'primary':'other'};
 }
 
-export function assessTurn({type,row,card},text) {
-  const other=type==='recall' && supportingError(text,card);
-  if(other)return {text,...other,right:false,uncertain:false};
-  const expected=type==='full' ? sentenceTarget(row,text) : row?.answer ?? card.es;
-  const comparison=compareAnswer(type==='recall' ? recallText(text,card) : text,expected);
+export function assessTurn({type,row,card,produced},text) {
+  if(type==='recall'){
+    const recall=recallResult(text,card);
+    // A learner can answer a word prompt with its complete example. Retain
+    // the existing stricter policy for cloze pronouns and prepositions.
+    if(recall.right || !card.example || wordCue(card).full || !card.es.includes(' ') ||
+       words(text).length<=words(card.es).length)return recall;
+    const focus=slot(card,0);
+    if(!focus || phrase(focus.answer)!==phrase(card.es))return recall;
+    row={...focus,es:card.example,fr:card.translation};
+    const answer=assessTurn({type:'full',row,card},text);
+    if(answer.comparison.exact || answer.parts?.clear)return {...answer,example:row};
+    if(!phrase(text).includes(phrase(card.es)))return recall;
+    return {...answer,example:row,uncertain:true,scope:'unknown'};
+  }
+  const expected=type==='full' ? habitModel(row,text) || sentenceTarget(row,text) : row?.answer ?? card.es;
+  const comparison=compareAnswer(text,expected);
   const detail=type==='full' && text && !comparison.exact
     ? attribution(row,text,expected,comparison) : {};
-  const result={text,expected,comparison,right:comparison.exact,uncertain:false,...detail};
-  if(type==='full' && !result.right && text){
+  if(row?.measure && text && !comparison.exact){
+    const span=type==='full' && lower(text).startsWith(lower(row.before)) && lower(text).endsWith(lower(row.after))
+      ? text.slice(row.before.length,text.length-row.after.length) : type==='gap' ? text : '';
+    const submitted=measureComponents(phrase(span).trim());
+    if(submitted)Object.assign(detail,{submitted,scope:'primary',uncertain:false});
+  }
+  const production=type==='full' || (type==='gap' && (produced || row.options?.length===1));
+  const accent=comparison.kind==='accent' && acceptedAccent(text,expected);
+  const amber=!!(production && (accent || detail.supportError || detail.supportingNoun));
+  if(amber && accent)return {text,expected,comparison,right:true,amber,uncertain:false,scope:detail.scope==='other'?'other':'primary'};
+  const result={text,expected,comparison,right:comparison.exact || amber,amber,uncertain:false,...detail};
+  if(type==='full' && !comparison.exact && text){
     const issue=sentenceIssue({es:expected,fr:row.fr,forms:row.inf?[row]:[],
       cards:detail.support?.card?[detail.support.card]:card?[card]:[]},text);
     if(issue)result.issue=issue;
+    if(issue?.kind!=='order' && !row.measure){
+      const parts=answerParts(row,text,card,expected);
+      if(parts?.clear && parts.target && parts.changes.length &&
+        (parts.changes.length>1 || parts.changes.some(p=>p.form || p.kind==='slip' || p.card))){
+        result.parts=parts;
+        result.uncertain=false;
+        const focus=parts.target.kind;
+        result.scope=focus==='exact'?'other':'primary';
+        result.right=result.amber=focus==='exact' || focus==='agreement' ||
+          (focus==='slip' && acceptedAccent(parts.target.actual,parts.target.surface));
+        const verb=parts.changes.find(p=>p.form && p.kind==='error');
+        if(verb){
+          result.issue=verbIssue(verb.form,verb.surface);
+          // A conjugation error can spare the focus word while requiring
+          // correction of the sentence. Keep imperfect speech editable.
+          if(!row.inf)result.right=result.amber=false;
+        }
+      } else if(parts && result.uncertain)result.parts=parts;
+    }
   }
   return result;
+}
+
+// Only the actual, accepted utterance can prove a dialogue's verb cue.
+// Short alternatives, looking at the answers or echoing the partner do not.
+export function creditDialogueForm(st,grammar,text,assisted=false){
+  if(!grammar || !text || assisted)return false;
+  const {inf,tense,person}=grammar;
+  const verb=resolveVerb(inf);
+  if(!verb || !Object.hasOwn(TENSES,tense) || !Number.isInteger(person))return false;
+  const form=conjugate(verb,tense)[person];
+  if(!form || !(' '+words(lower(text)).map(m=>m[0]).join(' ')+' ').includes(' '+form+' '))return false;
+  const key=itemKey(inf,tense,person);
+  if(st.items[key]?.recallDays?.includes(today()))return false;
+  grade(st,key,3,{count:false});
+  return true;
 }
 
 // A successful choice, a recalled word and a whole sentence are different
 // observations. Do not infer a vocabulary miss from a partner line.
 export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={}) {
-  const {type,card,row}=task;
+  const {type,card}=task;
+  const row=result.example || task.row;
   const {text,expected,comparison,right,scope,support,supportError}=result;
   if(text?.trim())countPractice(st);
-  if(self || result.issue?.kind==='order'){
+  trackPart(st,task,result,{assisted,self,repairs});
+  const model=result.parts?.es || row?.es || (card && wordCue(card).full) || card?.es || '';
+  if(model.includes(' '))observeSentence(st,model,{exclude:card});
+  if(row?.measure){
+    // A varied distance is tested as two independent meanings. Never apply
+    // the result to the original fixed phrase in the source frame.
+    task.targetOutcome='self';
+    if(self || result.uncertain)return 'self';
+    const answer=phrase(text);
+    const parts=words(row.answer);
+    const produced=type==='full' || task.produced || row.options?.length===1;
+    for(const [i,component] of row.measure.entries()){
+      const found=result.submitted ? result.submitted[i]===component : answer.includes(phrase(parts[i][0]));
+      if(found)recordWord(st,component,assisted?'guided':produced?'recalled':'seen');
+      else if(scope==='primary' || type==='gap')recordWord(st,component,result.amber?'corrected':'miss');
+    }
+    return right?assisted?'help':'right':'miss';
+  }
+  if(result.parts && !self && !result.uncertain){
+    if(!assisted)observeSentence(st,expected,{kind:'context',matched:text,exclude:card});
+    const {target}=result.parts;
+    applyParts(st,result.parts,{repairs,assisted});
+    const success=assisted?'help':'right';
+    const miss=target.review==='error';
+    task.targetOutcome=target.kind==='exact'?success:miss?'miss':'self';
+    if(target.kind==='exact' && !row.inf && card)recordWord(st,card,assisted?'guided':'recalled');
+    if(row.inf)task.skipForm=task.targetOutcome==='self';
+    return right?success:result.parts.changes.some(p=>p.review==='error')?'miss':'self';
+  }
+  if(type==='recall' && !assisted && !self && text && model!==expected && checkWord(text,{es:model})==='exact')
+    observeSentence(st,model,{kind:'context',exclude:card});
+  else if((type==='full' || type==='recall') && !assisted && !self && text && expected?.includes(' ')){
+    // The answer, never the whole displayed example, supplies credit.
+    // Exclude the unmatched span entirely, even when it is just one letter.
+    const [a,b]=comparison.expectedRange || [];
+    const matched=comparison.exact ? expected : comparison.expectedWord && b>a
+      ? expected.slice(0,a).replace(/\p{L}+$/u,'')+'. '+expected.slice(b).replace(/^\p{L}+/u,'') : '';
+    if(matched)observeSentence(st,matched,{kind:'context',exclude:card});
+  }
+  if(self || result.issue?.kind==='order' || result.uncertain){
+    if(!self && result.repairOnly)queueRepair(st,expected,comparison,row.fr,repairs);
+    else if(!self && result.uncertain && result.parts)applyParts(st,result.parts,{repairs,assisted});
     task.skipForm=true;
     task.targetOutcome='self';
-    return 'self';
+    return !self && result.uncertain && result.issue?.kind!=='order'?'miss':'self';
   }
   const success=assisted?'help':'right';
   const outcome=right?success:'miss';
@@ -87,17 +205,30 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
     task.targetOutcome='self';
     return 'miss';
   }
+  if(type==='recall' && comparison.kind==='typo'){
+    recordWord(st,card,'corrected');
+    task.targetOutcome='self';
+    return 'self';
+  }
+  // Keep a passing spelling correction distinct from independent recall.
+  // An exact target with an error *elsewhere* still earns its own credit.
+  if(result.amber && scope!=='other'){
+    task.skipForm=true;
+    task.targetOutcome='self';
+    if(card && !row?.inf)recordWord(st,card,'corrected');
+    if(type==='full')queueRepair(st,expected,comparison,row.fr,repairs);
+    return outcome;
+  }
   if(type==='recall'){
-    if(!right || !assisted)recordWord(st,card,right?'recalled':'help');
-    else recordWord(st,card,'guided');
+    recordWord(st,card,right ? (assisted?'guided':'recalled') :
+      text?.trim() && !assisted ? 'miss' : 'help');
   } else if(type==='words' || (type==='gap' && !row.inf)){
     recordWord(st,card,right?(assisted?'guided':'seen'):'miss');
   }
   // Accept a reviewed paraphrase for the sentence. Credit a specific word
   // or form only if it occurred as a complete span in the learner's answer.
   if(type==='full' && right && expected!==row.es){
-    const tokens=s=>' '+words(lower(s)).map(m=>m[0]).join(' ')+' ';
-    if(!tokens(text).includes(tokens(row.answer))){
+    if(!phrase(text).includes(phrase(row.answer))){
       task.targetOutcome='self';
       task.skipForm=true;
       return outcome;
@@ -118,7 +249,7 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
   }
   // Word recall already schedules its original bilingual card. Only a
   // sentence can yield a second, focused prompt. Keep its original meaning.
-  if(!right && !wrongForm && text && type==='full')queueRepair(st,expected,comparison,row.fr,repairs);
+  if(!comparison.exact && !wrongForm && text && type==='full')queueRepair(st,expected,comparison,row.fr,repairs);
   if(type==='full'){
     task.targetOutcome=scope==='other' ? success : scope==='unknown' ? 'self' : outcome;
     if (supportError) recordWord(st,support.card,supportError==='agreement'?'seen':'miss');

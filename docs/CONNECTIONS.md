@@ -1,6 +1,6 @@
 # What changes when you replay a conversation?
 
-**Private trial · Ritmo 1.44.0** · [Review log](REVIEW.md)
+**Ritmo 1.45.0** · [Review log](REVIEW.md)
 
 The [selection guide](MECHANISMS.md) explains why the same learner may now see different prompts. The app favors useful, familiar or weak terms among the compatible options. For supported new expressions, tap the underlined cue for Spanish and audio. Opening help changes how the response is scored. Unmapped phrases can still appear.
 

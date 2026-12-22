@@ -1,3 +1,4 @@
+import { tagFeedback } from './feedback.js';
 import { countPractice, grade, itemKey } from './store.js';
 import { playAnswer } from './playback.js';
 import { guidance } from './lesson.js';
@@ -33,6 +34,7 @@ export function openCafe(st, persist) {
   const review = [];
 
   function screen(step, title, content, next, action) {
+    tagFeedback(dialog,{topic:'cafe'});
     window.speechSynthesis?.cancel();
     clearVoice?.();
     dialog.innerHTML = `<header><span>Cartagena · ${step}</span>
@@ -82,6 +84,7 @@ export function openCafe(st, persist) {
       <button class="big go">Vérifier</button></form>
       <details><summary>Les mots du café</summary><div class="cafe-words"></div></details>
       <button class="skip">Voir la réponse</button>`);
+    tagFeedback(dialog,{topic:'cafe',form:'tomar|pres|'+person,turn:person+1});
     find('.cafe-reference').append(verbButton('tomar', {
       tense: 'pres', person, onOpen() { pauseVoice(); assisted = true; },
     }));

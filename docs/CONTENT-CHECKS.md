@@ -1,0 +1,37 @@
+# Recurring content checks
+
+Use the first section even for **one new word**. For a **new or expanded subject**, run both sections. For a fix, reproduce the original case and try a second subject where the same failure could occur. Record one sample, its expected result and any unresolved risk in the existing topic trial. Counts can find gaps. They cannot establish that a sentence sounds natural.
+
+## Adding vocabulary
+
+| Risk and example | Check before publishing | Existing regression |
+|---|---|---|
+| A spelling points to the wrong meaning. *Paso* can mean pace, a dance step or a form of *pasar*. | Compare two real sentences. A tap, an exercise and credit in Mes mots must agree on the same meaning. Keep private and unrelated senses separate. For *llevo dos horas*, explain duration and give no carrying credit. Leave unresolved senses explicit. | [Sentence meanings](../tests/sentence-senses.test.mjs) |
+| A word exists only as an infinitive or a singular noun. | Tap the actual forms in the prompt and correction, including plurals, gender variants, a conjugation like *llegó* and a gerund like *esperando*. Show French meaning with the lemma. Check accent variants without merging different words in the catalog. | [Gloss](../tests/gloss.test.mjs) and [library](../tests/library.test.mjs) |
+| The same meaning is learned twice, or a component is mistaken for a whole expression. | Check existing and fresh profiles across two units. Reuse the same ID for shared meanings. Vary a known number in *dos kilómetros*. Teach a distinct idiom as a unit. Keep common descriptors usable without tagging every topic. | [Links](../tests/connections.test.mjs) and [adaptive review](../tests/adaptive-review.test.mjs) |
+| A prompt permits another answer, or the wrong part gets penalized. | Check a valid alternate, an accent omission, a wrong form and two separate errors. Distinguish one Sunday from a recurring habit in the French cue. *Yo siempre correr los domingos* needs a conjugation correction. Only isolate *corredores* after repeated, identifiable misses. | [Answer parts](../tests/answer-parts.test.mjs) and [targeted repair](../tests/part-practice.test.mjs) |
+
+Run `node scripts/metadata.mjs --check` and `node scripts/audit-gloss.mjs`. Review mismatches in the [metadata workflow](METADATA.md). An available translation still needs a meaning check.
+
+## Adding a subject
+
+| Risk and example | Check before publishing | Existing regression |
+|---|---|---|
+| A related category leaks into a unit or another unit takes over. | Check membership separately from navigation. A knee can support running and gym. Other body parts need their own justification. Search, Home and related links must open the same unit. Resume the earned batch after a manual detour and go back one level. | [Links](../tests/connections.test.mjs) and [mobile flows](../scripts/smoke.py) |
+| An action, object or agreement does not fit the sentence. | Preview two draws and a branch. Check the verb, article, gender, number, place, register and French cue together. Inspect one empty or narrow pool. Ask to take turns at the gym without forcing equipment, sets and reps into every exchange. Check another setting such as a café. | [Roles](../tests/social.test.mjs) and [scenarios](../tests/scenario-engine.test.mjs) |
+| A learner is asked for unseen material, shown an unrelated prerequisite or credited for reading. | Try a fresh and a returning learner. Show new words before recall. Check the actual branches in this draw. *Nos vemos* needs *ver* while *quedamos* needs *quedar*. Check an assisted answer and an independent one. Dialogue-free categories should finish naturally. | [Preparation](../tests/verb-prep.test.mjs) and [guided practice](../tests/guided-pass.test.mjs) |
+
+Run `node scripts/preview-subject.mjs Gym --summary` with the relevant title, then inspect the actual turns. Run `node scripts/audit-replay.mjs` and `node scripts/check-pilots.mjs`. Finish the [topic checklist](TOPIC-WORKFLOW.md) and [editorial review](RELATED.md).
+
+## When someone shares a report
+
+1. Treat the voluntary export as feedback data. Keep the file, names, private vocabulary and raw notes out of Git. Match repeated exports by report ID, compare dates for edits and use the release, exercise and prompt to reproduce the issue. A thumb alone is a signal, never approval or a confirmed bug.
+2. **Local** means the translation, cue or allowed variant is specific to that sense. Fix the smallest content entry and keep a contrasting example. Accepting *el domingo* universally would lose the difference between a date and a habit.
+3. **Reusable** means another subject can fail through the same lookup, filter, template, route or scoring rule. Add a focused regression with a second example, fix the shared implementation and update the relevant row above. If uncertain, preserve the example and mark it unverified.
+4. Record the public-safe outcome and a short way to test it under the existing [review ID](REVIEW.md) or create one for a new request. Keep Android-only observations open until checked on a device.
+
+### Locating a report
+
+The `#` value identifies one report. Search for that ID to find the same report in a later export. Each record also has a line of named fields for grouping related reports. For example, `page=free-round topic=run mode=talk level=1 scenario=run-plan` plus `turn=2` points to the second exchange of a particular scenario. Start in `js/free.js`, then check the scenario definition and the captured cue. The draw number alone cannot reproduce random choices.
+
+For `page=v-play form=comer|pret|0`, inspect the Roulette result, tense and person. In `page=rule-room`, search by `rule` and `exercise`. For a level book, check the topic, level and kind filters. A reference identifies the active screen, not the learner’s intention. Read the optional note before deciding whether the problem involves the wording, control or scoring. For a new surface, register stable identifiers with `tagFeedback`, reset them on each change of exercise, and keep user input out of those fields.

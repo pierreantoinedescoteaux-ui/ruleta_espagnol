@@ -1,3 +1,4 @@
+import { tagFeedback } from './feedback.js';
 import { roundLength } from './rounds.js';
 import { feedbackExample } from './group-practice.js';
 import { wordCue, showGap } from './word-cue.js';
@@ -133,6 +134,7 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
     modal.remove();
   };
   function heading(label, text, lang = 'fr') {
+    tagFeedback(modal,{topic:group.id});
     body.replaceChildren();
     add(body, 'div', label, 'quiz-label');
     const h = add(body, 'h2', text);
@@ -287,6 +289,7 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
     const label = total === Infinity ? 'Sprint · ' + number : (repair ? 'Correction · ' : '') + number + ' / ' + total;
     const cue=wordCue(item);
     heading(label + ' · En ' + names[group.to || 'es'], cue.prompt, group.from || 'fr');
+    tagFeedback(modal,{topic:group.id,mode:repair?'repair':'sprint',turn:number,word:item.id});
     showGap(body,cue);
     const list = add(body, 'div', '', 'quiz-choices');
     for (const answer of options) {

@@ -2,6 +2,7 @@ export const levelNames=['Libre','Niveau 1','Niveau 2','Niveau 3'];
 // Membership is local to a topic. Recall history and review stay global.
 import { keyFor } from './stars.js';
 import { evidenceFor } from './review.js';
+import { knownCombination } from './measures.js';
 
 // A pack may specify only its first useful senses. Remaining items follow in
 // author order. Labels resolve once to stable ES/FR keys, never array indices.
@@ -115,9 +116,39 @@ export function progression(pack,st) {
     return sequence;
   }
   const suggested=()=>p.earned===3?0:p.earned+1;
-  const selected=()=>p.choice??suggested();
+  // Earning a level during recall must not make the upcoming conversation
+  // harder halfway through the pass. This override belongs only to the open
+  // player. A new session or an explicit level selection uses the new goal.
+  let passLevel,exploring;
+  const selected=()=>passLevel??exploring??p.choice??suggested();
+  // Exploring a different tier changes this player only. Its real answers
+  // still count towards the shared record and the tier actually practised.
+  function explore(level=selected()){
+    if(![0,...rank].includes(level))return;
+    finishPass();
+    exploring=level;
+  }
+  function resumePass(level){
+    // Reopen a pending conversation at the level of the original batch,
+    // even if the last recall earned the next level. Explicit choice wins.
+    if(p.choice==null && rank.includes(level) && level===p.earned && suggested()!==level)
+      passLevel=level;
+  }
+  function talkWindow(){
+    const stage=p.stages[(selected() || 3)-1];
+    if(!plain(stage.rhythm))stage.rhythm={};
+    persist();
+    return stage.rhythm;
+  }
+  function finishPass(){
+    if (passLevel==null)return false;
+    passLevel=undefined;
+    return true;
+  }
   function status(level) {
-    const keys=pools[level-1];
+    // A transparent quantity skipped by the guided pass cannot hold up an
+    // award. Keep the original tier and any actual production credit intact.
+    const keys=pools[level-1].filter(k=>p.records[k]==='active' || !knownCombination(st,cards.get(k)));
     const {days,scores}=p.stages[level-1];
     const fast={},samples={},rates={};
     let attempts=0,correct=0;
@@ -158,6 +189,8 @@ export function progression(pack,st) {
   }
   function choose(level) {
     if(![0,...rank].includes(level))return;
+    finishPass();
+    exploring=undefined;
     p.choice=level===suggested()?null:level;
     persist();
   }
@@ -170,10 +203,32 @@ export function progression(pack,st) {
     else if(p.records[key]!=='active')p.records[key]='weak';
     persist();
   }
+  // Conversation coverage is descriptive only. Never synthesize coverage
+  // from older levels, partner lines, displayed suggestions or word scores.
+  function usage(key){
+    const value=plain(p.dialogueUse) && p.dialogueUse[key];
+    return value==='solo' || value==='guided' ? value : null;
+  }
+  function usedInDialogue(matches,labels,solo){
+    const keys=new Set(matches.map(keyFor));
+    for(const [key,c] of cards){
+      if(!keys.has(key) && !labels.includes(c.es))continue;
+      if(!safe(key) || usage(key)==='solo')continue;
+      if(!plain(p.dialogueUse))p.dialogueUse={};
+      p.dialogueUse[key]=solo?'solo':'guided';
+      persist();
+    }
+  }
+  function dialogueCoverage(level=selected()){
+    const keys=pools[(level||3)-1];
+    const by=kind=>keys.filter(k=>usage(k)===kind).map(k=>cards.get(k));
+    return {total:keys.length,solo:by('solo'),guided:by('guided'),remaining:by(null)};
+  }
   // A conversation can demonstrate several senses, but it is one scored
   // attempt. A missed supporting word cannot revoke a correct target.
-  function record({type,targets,outcome,day,retry=false}) {
-    const level=selected() || suggested() || 3;
+  function record({type,targets,outcome,day,retry=false,keepLevel=false}) {
+    const current=selected();
+    const level=current || suggested() || 3;
     const stage=p.stages[level-1];
     const keys=[...new Set(targets.map(keyFor).filter(k=>pools[level-1].includes(k)))];
     if (!keys.length || outcome==='self') return false;
@@ -193,7 +248,8 @@ export function progression(pack,st) {
     const was=p.earned;
     while(p.earned<3 && status(p.earned+1).ready) p.earned++;
     if(p.earned>was && p.choice>was && p.choice<=p.earned)p.choice=null;
+    if(keepLevel && p.earned>was && current && selected()!==current)passLevel=current;
     return p.earned>was;
   }
-  return {info,scope,choose,place,record,weak,pace,setPace,startConversation,sequence:()=>p.sequence,rankOf:c=>p.tiers.findIndex(t=>t.includes(keyFor(c)))+1};
+  return {info,scope,choose,explore,place,record,usedInDialogue,dialogueCoverage,finishPass,resumePass,talkWindow,weak,pace,setPace,startConversation,sequence:()=>p.sequence,rankOf:c=>p.tiers.findIndex(t=>t.includes(keyFor(c)))+1};
 }

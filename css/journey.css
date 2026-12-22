@@ -76,3 +76,52 @@
 .session-scene span.active{background:var(--sun)}
 .session-scene span.done{background:#00675d;color:white}
 .session-scene:active{background:#f2e5d2;border-radius:14px}
+
+#meeting-start{display:flex;gap:12px;align-items:center;width:100%;padding:4px 15px 4px 6px;margin-bottom:14px;border:0;border-radius:18px;color:var(--plum);background:var(--sun);box-shadow:0 3px #ce842a;font:800 23px/1.05 'Baloo 2',sans-serif}
+#meeting-start img{width:56px;height:52px;object-fit:contain}
+#meeting-start i{margin-left:auto;font:900 24px Nunito,sans-serif}
+.form-nudge{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:8px 0;flex-wrap:wrap}
+.form-nudge button{margin:0;width:auto;min-height:44px;flex:1 1 auto}
+.quiz-choices[hidden],.ctx-choices[hidden]{display:none!important}
+button.study-ready{background:#ffcc48;color:#301c32;border:0;border-radius:16px;padding:.7em 1em;width:100%;font-weight:900;margin:.5em 0}
+.form-plan{margin:.4em 0;color:#00675d;font-size:.91rem}
+.form-plan summary{padding:10px 0;font-weight:900;cursor:pointer;min-height:44px}
+.form-plan select{font:inherit;color:inherit;padding:6px 12px;border-radius:12px;min-height:44px}
+.form-list{max-height:36vh;overflow:auto;overscroll-behavior:contain}
+.form-copy{width:100%;color:#362038;font-size:1rem}
+.form-copy small{display:block;line-height:1.5}
+.form-nudge+.form-nudge{border-top:1px solid #40273b20;padding-top:.55rem}
+.form-nudge button{font-size:.89rem;padding:8px}
+.free-round .form-list .form-nudge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.free-round .form-nudge .form-copy{grid-column:1/-1}
+.free-round .form-list .form-nudge button{padding:6px 2px;min-width:0;min-height:44px;margin:0;font-size:.84rem;display:flex;align-items:center;justify-content:center;gap:.25em}
+.free-round .form-list .form-nudge button svg{width:17px}
+.free-round .form-nudge button:nth-child(3):last-child{grid-column:span 2}
+.form-plan button.quiz-back{background:#f4e9da}
+.prep-head,.prep-meaning{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.prep-head .prep-skip{color:var(--mulberry);background:none;padding:4px 8px;margin-left:auto;min-height:44px}
+.prep-meaning{padding:6px 0}
+.prep-meaning small{flex:none}
+.free-round .form-list .prep-compact{grid-template-columns:minmax(0,1fr) 44px 44px 56px}
+.free-round .prep-compact .form-copy{grid-column:auto;font-size:.88rem}
+.free-round .form-nudge button.prep-unit{background:var(--teal);color:white}
+.mini-lesson .verb-sheet{margin-top:10px}
+.mini-lesson .verb-sheet .verb-nav button{padding:0}
+.mini-lesson .verb-sheet .verb-person{min-height:44px}
+
+/* One resumption point. The picture and name open the inventory. */
+.resume-card {display:flex; gap:5px; align-items:stretch; padding:7px;
+  background:var(--cream); border-radius:21px; margin:0 0 17px; color:var(--plum)}
+#topic-link:not([hidden]) {display:flex; align-items:center; gap:6px; flex:1;
+  background:none; border:none; color:inherit; min-width:0; padding:4px 0; text-align:left;
+  font:800 clamp(17px,5vw,22px)/1.06 "Baloo 2",Nunito,sans-serif; overflow-wrap:anywhere}
+#topic-link img {width:clamp(38px,11vw,56px); aspect-ratio:1; object-fit:contain}
+#topic-link i {font:800 22px Nunito,sans-serif; color:#00685f}
+.resume-card #next-step {width:auto; margin:0; border:0; background:var(--sun); min-height:55px; padding:9px 12px; flex:1; box-shadow:none; border-radius:16px}
+.resume-card #next-step i {width:0;height:0;font-size:0;border:7px solid transparent;border-left:10px solid currentColor;border-right:0}
+#topic-link:not([hidden])+#next-step {flex:none; align-self:center; gap:7px}
+#topic-link:not([hidden])+#next-step b,#topic-link:not([hidden])+#next-step img {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#topic-link:not([hidden])+#next-step small {font:900 16px/1.2 Nunito,sans-serif;letter-spacing:0;text-transform:none}
+.extra-sessions {margin-top:20px}
+.extra-sessions .session-hero {background:#f6e8d2; box-shadow:none}
+@media(max-width:350px){#topic-link:not([hidden])+#next-step i{display:none}}

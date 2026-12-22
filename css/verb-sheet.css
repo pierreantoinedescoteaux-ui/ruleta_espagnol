@@ -51,7 +51,17 @@ section.verb-sheet { touch-action:pan-y pinch-zoom }
   display: flex; justify-content: center; gap: 6px 12px; flex-wrap: wrap;
   font-weight: 800; font-size: 13px;
 }
-.verb-sheet .verb-rule { margin-top: 16px; border-radius: 14px; background: #f2e7ca; padding: 12px; font-weight: 700 }
+.verb-sheet .verb-rule { margin-top: 10px; border-radius: 14px; background: #f2e7ca; padding: 8px 10px; font-size:14px; font-weight: 700 }
+.verb-sheet .verb-rule + table {margin-top:8px}
+.verb-reference {margin-bottom:8px;font-size:14px}
+.verb-reference summary {padding:11px 4px;min-height:44px;color:#00695c;font-weight:900;cursor:pointer}
+.verb-reference summary:focus-visible {outline:3px solid var(--mulberry)}
+.verb-reference .verb-comparison {margin:8px 0;table-layout:auto}
+.verb-reference .verb-comparison :is(th,td) {padding:5px 2px;font-size:14px;width:auto;text-align:center}
+.verb-reference .verb-comparison tbody th {text-align:left;padding-left:5px}
+.verb-reference .verb-comparison .model-verbs {display:block;font-size:13px;font-weight:600}
+.verb-reference .verb-comparison .highlight {background:#fff0c1;color:#00695c}
+.verb-reference .verb-comparison tr {cursor:default}
 .verb-sheet tr { cursor:pointer }
 .verb-sheet .verb-person {
   width:100%; height:auto; min-height:44px; background:none; border-radius:0;

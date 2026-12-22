@@ -1,3 +1,4 @@
+import { tagFeedback } from './feedback.js';
 import { wordCue } from './word-cue.js';
 import { libraryItems, verbList } from './library.js';
 import { soundLink } from './pronunciation.js';
@@ -260,6 +261,7 @@ export function renderLexicon(st, persist) {
   if (st) { progress = st; saveProgress = persist; }
   const root = document.getElementById('v-lexicon');
   const state = history.state?.lexicon || {};
+  tagFeedback(root,{section:state.section,topic:state.group,category:state.collection});
   const personal = progress.notebook.cards;
   const groups = personalGroups(personal);
   const favorites = uniqueCards.concat(personal).filter(saved);
@@ -498,7 +500,7 @@ export function renderLexicon(st, persist) {
         hits++;
         const label = clean([group.title, item.es, item.fr].join(' '));
         const direct = selected && (state.cardId ? state.cardId===item.id : targetItem===item || state.item===j) && !search;
-        const card = entry(item, direct || (!pos && terms.some(term => !label.includes(term))), wordGroups.includes(base || group),filters && filters.state().tense);
+        const card = entry(item, direct || (!pos && terms.some(term => !label.includes(term))), wordGroups.includes(base || group),filters && filters.tenseFor(item));
         card.dataset.item = j;
         if (direct) card.classList.add('lex-target');
         results.append(card);

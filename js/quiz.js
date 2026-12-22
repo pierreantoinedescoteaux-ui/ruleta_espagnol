@@ -1,9 +1,10 @@
+import { tagFeedback } from './feedback.js';
 import { feedbackExample } from './group-practice.js';
 import { wordCue, showGap } from './word-cue.js';
-import { targetLabel, choicePool } from './target-kind.js';
+import { targetLabel, choiceDeck, choiceTargets } from './target-kind.js';
 import { playAnswer } from './playback.js';
 import { openRecall } from './recall.js';
-import { introduce } from './introduce.js';
+import { afterIntro, introduce } from './introduce.js';
 import { reportChoice } from './review.js';
 import { countPractice } from './store.js';
 import { voiceChoices } from './voice-input.js';
@@ -21,10 +22,11 @@ function shuffle(values) {
 }
 
 // Five scored questions followed by one unscored retry per missed question.
-export function makeQuiz(items) {
+export function makeQuiz(source,st) {
+  const items=choiceTargets(source);
   const unique = [...new Set(items.map(item => item.es))];
   if (unique.length < 4) throw new RangeError('Il faut au moins quatre réponses.');
-  const pool = choicePool(items);
+  const deck = choiceDeck(items,st,shuffle);
   const cards = shuffle(items).slice(0, 5);
   if (cards.length === 4) cards.push(shuffle(cards.slice(0, 3))[0]);
   let index = 0;
@@ -37,8 +39,7 @@ export function makeQuiz(items) {
       const item = cards[index];
       if (!item) return null;
       const number = ++index;
-      const candidates = [...new Set(pool(item).map(card=>card.es))];
-      const options = shuffle([item.es, ...shuffle(candidates.filter(es => es !== item.es)).slice(0, 3)]);
+      const options=deck.options(item);
       let answered = false;
       return {
         item, number, options,
@@ -62,6 +63,8 @@ export function makeQuiz(items) {
 }
 
 export function openQuiz(group,st,save,onAttempt) {
+  if(new Set(choiceTargets(group.items).map(item=>item.es)).size<4)
+    return openRecall(st,save,group.items.map(item=>item.source || item),false,onAttempt);
   const modal = document.createElement('dialog');
   modal.className = 'lex-quiz';
   modal.setAttribute('aria-label', 'Quiz · ' + group.title);
@@ -83,7 +86,7 @@ export function openQuiz(group,st,save,onAttempt) {
   let quiz;
 
   function begin() {
-    quiz = makeQuiz(group.items);
+    quiz = makeQuiz(group.items,st);
     advance();
   }
   function heading(label, title) {
@@ -117,6 +120,7 @@ export function openQuiz(group,st,save,onAttempt) {
     window.speechSynthesis?.cancel();
     body.replaceChildren();
     const question = quiz.next();
+    tagFeedback(modal,{topic:group.id,mode:'quiz',word:question?.item.id,turn:question?.number});
     if (!question) return finish();
     const { item, options, number } = question;
     const label = number <= 5 ? 'Question ' + number + ' / 5' : 'Deuxième essai ' + (number - 5) + ' / ' + (5 - quiz.summary().score);
@@ -166,7 +170,7 @@ export function openQuiz(group,st,save,onAttempt) {
         next.scrollIntoView({ block: 'nearest' });
       };
     }
-    clearVoice = voiceChoices(body, list.children, group.to || 'es', true, item.es, cue);
+    afterIntro(body,list,()=>{clearVoice=voiceChoices(body,list.children,group.to || 'es',true,item.es,cue)});
   }
   document.body.append(modal);
   modal.showModal();

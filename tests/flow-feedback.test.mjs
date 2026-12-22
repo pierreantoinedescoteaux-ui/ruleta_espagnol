@@ -33,14 +33,19 @@ test('assistance, recognition, and self validation cannot promote a word or a fo
 
 test('an isolated error away from the verb schedules its own repair and spares the form',()=>{
   const st=load(),t=task();
-  assert.equal(applyTurn(st,t,assessTurn(t,row.es.replace('río','rio'))),'miss');
-  assert.equal(t.skipForm,true);
+  const supporting=assessTurn(t,row.es.replace('río','rio'));
+  assert.equal(supporting.amber,true);
+  assert.equal(applyTurn(st,t,supporting),'right');
+  assert.equal(st.items[itemKey(row.inf,row.tense,row.person)].n,1);
   assert.equal(st.repairs[0].target,'río');
   const v=task();
-  applyTurn(st,v,assessTurn(v,row.es.replace('caminé','camine')));
-  assert.equal(v.skipForm,false);
+  const accent=assessTurn(v,row.es.replace('caminé','camine'));
+  assert.equal(accent.amber,true);
+  assert.equal(applyTurn(st,v,accent),'right');
+  assert.equal(v.skipForm,true);
+  assert.equal(st.items[itemKey(row.inf,row.tense,row.person)].n,1);
   assert.equal(st.repairs[0].target,'caminé');
-  assert.equal(st.total,0);
+  assert.equal(st.total,1);
 });
 
 test('flow evidence round-trips and rejects invalid counts',()=>{
@@ -122,7 +127,8 @@ test('a supporting color error corrects the whole phrase while preserving verifi
     const st=load(), t=shoes(), result=assessTurn(t,t.row.es.replace('rojos','azules'));
     assert.equal(result.uncertain,false);
     assert.equal(result.supportError,'word');
-    assert.equal(applyTurn(st,t,result,{assisted}),'miss');
+    assert.equal(result.amber,true);
+    assert.equal(applyTurn(st,t,result,{assisted}),assisted?'help':'right');
     assert.equal(t.targetOutcome,assisted?'help':'right');
     assert.equal(sprintReady(st,t.card),!assisted);
     assert.equal(st.wordReview[red.id].missed,true);
@@ -134,7 +140,8 @@ test('a supporting color error corrects the whole phrase while preserving verifi
 test('missing agreement corrects the form only and never marks the color unknown',()=>{
   const st=load(), t=shoes(), result=assessTurn(t,t.row.es.replace('rojos','rojo'));
   assert.equal(result.supportError,'agreement');
-  assert.equal(applyTurn(st,t,result),'miss');
+  assert.equal(result.amber,true);
+  assert.equal(applyTurn(st,t,result),'right');
   assert.equal(t.targetOutcome,'right');
   assert.equal(evidenceFor(st,red).recognized,true);
   assert.equal(st.wordReview[red.id].missed,false);
@@ -170,7 +177,8 @@ test('every reviewed equipment and injury contrast reaches its own global review
         const changed=row.es.replace(support.surface,replacement);
         const result=assessTurn(t,changed);
         assert.equal(result.supportError,kind,changed);
-        assert.equal(applyTurn(st,t,result),'miss');
+        assert.equal(result.amber,true);
+        assert.equal(applyTurn(st,t,result),'right');
         assert.equal(t.targetOutcome,'right');
         assert.equal(sprintReady(st,t.card),true);
         assert.equal(!!evidenceFor(st,support.card).missed,kind==='word');
@@ -190,4 +198,40 @@ test('a choice that changes the primary, or an assist on a correct model, cannot
     assert.equal(sprintReady(st,t.card),false);
     assert.equal(st.wordReview[red.id],undefined);
   }
+});
+
+test('correct verb with one supporting noun error passes in amber, with a focused repair',()=>{
+  for(const correction of ['lago','', 'riyo']){
+    const t=task(), st=load();
+    const result=assessTurn(t,row.es.replace('río',correction));
+    assert.equal(result.amber,true);
+    assert.equal(result.right,true);
+    assert.equal(applyTurn(st,t,result),'right');
+    assert.equal(st.items[itemKey('caminar','pret',0)].g,3);
+    assert.deepEqual(st.repairs.map(r=>r.target),['río']);
+    assert.deepEqual(st.wordReview,{});
+  }
+  for(const answer of ['Ayer no caminé por la orilla del río con Ana.',
+    'Ayer caminé por la orilla del nadie con Ana.',row.es.replace('por','a'),
+    row.es.replace('caminé','caminamos'),row.es.replace('Ayer','Mañana')]){
+    assert.equal(assessTurn(task(),answer).right,false,answer);
+  }
+});
+
+test('word recall accepts a verified article, while corrected articles stay out of Sprint',()=>{
+  const st=load(), card={es:'castillo',fr:'château',pos:'Nom'}, t={type:'recall',card};
+  const corrected=assessTurn(t,'la castillo');
+  assert.equal(corrected.expected,'el castillo');
+  assert.equal(corrected.amber,true);
+  assert.equal(applyTurn(st,t,corrected),'right');
+  assert.equal(t.targetOutcome,'self');
+  assert.equal(sprintReady(st,card),false);
+  assert.equal(evidenceFor(st,card).recognized,true);
+  assert.equal(st.repairs.length,0);
+  const next={type:'recall',card};
+  const accepted=assessTurn(next,'el castillo');
+  assert.equal(accepted.comparison.exact,true);
+  applyTurn(st,next,accepted);
+  assert.equal(sprintReady(st,card),true);
+  assert.equal(assessTurn({type:'words',card},'la castillo').right,false);
 });

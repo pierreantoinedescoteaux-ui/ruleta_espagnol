@@ -1,25 +1,31 @@
+import { feedbackTools, tagFeedback } from './feedback.js';
+import { reviewFormat } from './adaptive-review.js';
+import { openMeeting } from './meeting.js';
+import { observeSentence } from './sentence-memory.js';
 import { setupJourney } from './journey-ui.js';
 import { priority } from './coach.js';
 import { suggest } from './coach-ui.js';
 import { showPath, openPath } from './path-ui.js';
 import { topicPlan, rulePlan } from './next-step.js';
 import { topicArt } from './topic-art.js';
-import { openFree } from './free.js';
+import { openWordReview } from './free.js';
+import { sizeFor as passSize } from './guided-pass.js';
 import { openRules } from './rules.js';
 import { setupLookup } from './lookup.js';
 import { repairModel } from './repairs.js';
 import { setupGloss } from './gloss.js';
 import { setupQuickSettings } from './quick-settings.js';
-import { compareAnswer, renderCorrection } from './correction.js';
+import { acceptedAccent, compareAnswer, renderCorrection } from './correction.js';
 import { setupPlayback } from './playback.js';
-import { mountTopics, refreshTopicRings, openPractice, topicEntry } from './topics.js';
+import { mountTopics, refreshTopicRings, openPractice, topicEntry, openTopicById } from './topics.js';
 import { setupAdvance } from './advance.js';
 import { mistakes, recoverRepairs } from './mistakes.js';
 import { setupSearch } from './search.js';
 import { goals, route as venueOrder } from './route-plan.js';
-import { verbButton } from './verb-sheet.js';
+import { endingHint, verbButton } from './verb-sheet.js';
 import { readPlace, guidance, venueArt } from './lesson.js';
-import { openDrill, practiceDeck, focus, focusPool } from './drill.js';
+import { compareFamilies, openDrill, drillDeck, focus, focusPool, needsPrimer, drillOutcome, regularPlan, reviewPlan } from './drill.js';
+import { roulettePrompt, showInfinitive, creditInfinitive } from './roulette-recall.js';
 import { cheer, recordings } from './rewards.js';
 import { stopVoice } from './voice-input.js';
 import { renderContexts } from './contexts.js';
@@ -33,7 +39,7 @@ import { renderLexicon } from './lexicon.js';
 import { units, courseProgress, courseSession } from './course.js';
 import { renderMap, openGate, landmark, cities as stops } from './map.js';
 import { setupMic } from './mic.js';
-import { matchesEditedLine, matchesSpeech, speechDelay } from './spoken.js';
+import { matchesEditedLine, speechResult, speechDelay } from './spoken.js';
 import { chapters } from './chapters.js';
 import { tripSession } from './trip.js';
 import { isUnlocked, openJourney } from './itinerary.js';
@@ -42,6 +48,8 @@ import { VERBS, TENSES } from './verbs.js';
 import { conjugate, explain, hint } from './conjugate.js';
 import { example } from './sentences.js';
 import * as store from './store.js';
+import { multiSelect } from './verb-filters.js';
+import { repeatedMiss, gradeFor, keepRound, logAttempt, readRound } from './verb-round.js';
 import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, stopSessionMusic, setMicActive, sfx, speak, unlock, voiceName, pickVoice, hasVoice } from './audio.js';
 
 {
@@ -59,6 +67,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
 
   const sessions=setupJourney(st,persist);
   const shelf=$('speech-shelf');
+  const startMeeting=()=>openMeeting(st,persist);
+  $('meeting-start').onclick=()=>{shelf.close();startMeeting()};
   $('speaking').onclick=()=>shelf.showModal();
   shelf.querySelector('header button').onclick=()=>shelf.close();
   for(const link of shelf.querySelectorAll('[data-say]'))link.onclick=()=>{
@@ -83,7 +93,11 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       if (!button) continue;
       button.hidden = count === 0;
       button.textContent = 'Révision · ' + count + (count === 1 ? ' mot' : ' mots');
-      button.onclick = () => openRecall(st,persist,dueWords(st,studyCards(st).values()));
+      button.onclick = () => {
+        const cards=dueWords(st,studyCards(st).values());
+        // A single short correction already has a dedicated recall screen.
+        return cards.length===1 && reviewFormat(st,cards[0],true)==='recall' ? openRecall(st,persist,cards) : openWordReview(st,persist,cards);
+      };
     }
   }
   window.addEventListener('word-choice', ({detail})=>{
@@ -136,10 +150,26 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   document.addEventListener('visibilitychange', worldSound);
   new MutationObserver(worldSound).observe(document.body, {attributes:true,subtree:true,attributeFilter:['open']});
   let mapReturn;
-  const chooseTense = () => openDrill(st, plan => startGame(false,null,null,{...plan,fromMap:sceneView==='map'}));
+  let topicSkills=[];
+  const chooseTense = () => openDrill(st, plan => startGame(false,null,null,{...plan,fromMap:sceneView==='map'}),
+    sceneView==='map' ? {compose:true} : undefined,topicSkills);
+  function repeatDrill(plan) {
+    if (plan.skills?.length && needsPrimer(st,plan)) {
+      openDrill(st, next=>startGame(false,null,null,{...next,resume:plan.resume,fromMap:plan.fromMap}),
+        {...plan,lesson:!plan.resume});
+    } else startGame(false,null,null,plan);
+  }
   $('choose').onclick = chooseTense;
+  document.addEventListener('practiceskill',({detail})=>{
+    if (Array.isArray(detail.suggestedSkills)) topicSkills=detail.suggestedSkills;
+    openDrill(st,plan=>{
+      for(const modal of [...document.querySelectorAll('dialog[open]')].reverse())modal.close();
+      startGame(false,null,null,{...plan,resume:detail.resume});
+    },detail);
+  });
   const updateSearch = setupSearch({
-    st,route,startCourse,startSession:sessions.open,startPath:()=>openPath(st,persist),startRules:id=>openRules(st,persist,id),startMemory:memory.open,startWords:memory.openWords,startPhrases:(id,mode)=>openPractice(id,st,persist,mode),startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
+    startTopic:(id,view)=>openTopicById(id,st,persist,view),
+    st,route,startCourse,startMeeting,startSession:sessions.open,startPath:()=>openPath(st,persist),startRules:id=>openRules(st,persist,id),startMemory:memory.open,startWords:memory.openWords,startPhrases:(id,mode)=>openPractice(id,st,persist,mode),startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
   });
 
   // Re-tapping the active Lexique tab returns to the category shelf.
@@ -278,8 +308,22 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   }
   function renderNext(){
     showPath(st,persist);
-    const goal=st.settings.lastGoal;
+    const previous=st.settings.lastGoal;
+    const legacyRun=previous?.kind==='place' && previous.slug==='gym' && previous.round===3;
+    const goal=legacyRun ? st.settings.topicBookmarks?.run || {kind:'topic',id:'run',mode:'words',guided:true} : previous;
     const action=$('next-step');
+    const link=$('topic-link');
+    link.hidden=true;
+    function showTopic(plan,label){
+      const {topic}=plan;
+      const art=topicArt(topic.artId || topic.id);
+      showGoal(topic.title,art,()=>openTopicById(topic.id,st,persist,{plan}),label);
+      link.hidden=false;
+      link.querySelector('img').src=art;
+      link.querySelector('span').textContent=topic.title;
+      link.setAttribute('aria-label',topic.title+' · Progrès et carnet');
+      link.onclick=()=>openTopicById(topic.id,st,persist);
+    }
     action.hidden=false;
     function showGoal(title,image,launch,verb='Reprendre'){
       action.querySelector('small').textContent=verb;
@@ -289,11 +333,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     }
     if(goal?.kind==='topic'){
       const plan=topicPlan(st,topicEntry(goal.id,st,persist),goal);
-      if(plan){
-        const {topic,authored,mode}=plan;
-        return showGoal(topic.title,topicArt(topic.artId || topic.id),
-          ()=>openFree(topic.id,st,persist,mode,authored ? null : topic,plan));
-      }
+      if(plan)return showTopic(plan,'Reprendre');
     }
     const rule=rulePlan(goal);
     if(rule)return showGoal(rule.title,topicArt('theme-2'),()=>openRules(st,persist,null,rule));
@@ -307,13 +347,20 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
         });
       }
     }
+    const saved=readRound(st,goal);
+    if(saved){
+      const title=saved.drill?.title || (saved.drill?'Verbes':'Roulette');
+      return showGoal(title+' · '+saved.n+'/'+saved.len,topicArt('theme-7'),
+        ()=>startGame(false,null,null,saved.drill,undefined,saved));
+    }
     if(goal?.kind==='drill' && Object.hasOwn(focus,goal.tense) &&
         ['ar','er','ir','all'].includes(goal.ending) &&
         focusPool(goal.tense,goal.irregular,goal.ending,st).length){
       const {tense,irregular,ending}=goal;
       const family=ending==='all'?'':' · -'+ending.toUpperCase();
-      return showGoal(focus[tense][0]+family,topicArt('theme-7'),
-        ()=>startGame(false,null,null,{tense,irregular,ending}));
+      const extra=Array.isArray(goal.skills)?{skills:goal.skills,title:goal.title,focusInf:goal.focusInf,assessment:goal.assessment}:{};
+      return showGoal(extra.title || focus[tense][0]+family,topicArt('theme-7'),
+        ()=>repeatDrill({tense,irregular,ending,...extra}));
     }
     if(goal?.kind==='roulette')return showGoal('Roulette',topicArt('theme-7'),()=>startGame());
     const {current:n, count, done}=courseProgress(st);
@@ -321,7 +368,9 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       const i=Math.floor(n/4), j=n%4;
       return showGoal(units[i].rounds[j]?.title || 'Défi · '+units[i].title,landmark(i),()=>startCourse(i,j),done?'Rejouer':'Reprendre');
     }
-    action.hidden=true;
+    const first=topicPlan(st,topicEntry('run',st,persist),{mode:'words',guided:true});
+    if(first)showTopic(first,'Pratiquer');
+    else action.hidden=true;
   }
   function renderGoal() {
     const previousDay=st.day;
@@ -368,7 +417,9 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   let editingSpeech = false;
   const mic = setupMic(transcript => {
     if (busy || !game || $('v-play').hidden || $('ask').hidden) return;
-    const ok = matchesSpeech(transcript, cur, !$('guide').hidden);
+    const match=speechResult(transcript,cur,!$('guide').hidden);
+    const amber=match.amber || check(transcript).amber;
+    const ok=amber || match.exact;
     const heard = $('heard');
     if (!ok) {
       mic.ready(true);
@@ -386,7 +437,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       heard.append(edit);
       return;
     }
-    reveal({ok, spoken: transcript});
+    reveal({ok, amber, typed:transcript, spoken:transcript,model:match.model});
   }, active => {
     setMicActive(active);
     if (active) $('heard').hidden = true;
@@ -402,22 +453,25 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     startGame(false, { i, j });
   }
 
-  function startGame(review = false, trip = null, course = null, drill = null, infinitives) {
+  function startGame(review = false, trip = null, course = null, drill = null, infinitives, saved) {
     const reviewing=review && store.weakItems(st,review);
-    if (review && !reviewing.length) return;
+    if (review && !reviewing.length || drill?.reviewAll && !reviewPlan(st)) return;
     unlock();
     quiet();
     startSessionMusic(0);
     finished = false;
-    const session = drill ? practiceDeck(drill.tense, drill.irregular, drill.target, drill.ending, st) : course ? courseSession(course.i, course.j) : trip ? tripSession(chapters[trip.i], trip.j) : store.makeSession(st, { review, infinitives });
+    const session = saved?.session || (drill ? drillDeck(st,drill) : course ? courseSession(course.i, course.j) : trip ? tripSession(chapters[trip.i], trip.j) : store.makeSession(st, { review, infinitives }));
     const len = course || trip || drill ? session.len : review ? Math.min(st.settings.spins, reviewing.length) : st.settings.spins;
-    game = { focusKeys:new Set(), review, fromSearch:sceneView==='search', session, len, trip, course, drill, infinitives, mode: voiceUnavailable?'type':st.settings.mode, n: 0, combo: 0, best: 0, xp: 0, res: [] };
+    game = { attempts:[], focusKeys:new Set(), review, fromSearch:sceneView==='search', session, len, trip, course, drill, infinitives, mode: voiceUnavailable?'type':st.settings.mode, n: 0, combo: 0, best: 0, xp: 0, res: [], ...saved };
     document.body.dataset.stop = trip?.i ?? currentStop();
-    $('mission').hidden = !trip && !course && !drill;
     if (drill) {
-      $('mission-name').textContent = focus[drill.tense][0] + (drill.irregular ? ' · Irréguliers' : '') +
+      game.targetGrades??=[];
+      $('mission-name').textContent = drill.title || focus[drill.tense][0] + (drill.irregular ? ' · Irréguliers' : '') +
         (drill.ending && drill.ending!=='all' ? ' · -'+drill.ending.toUpperCase() : '');
-      $('mission-tip').textContent = drill.irregular ? 'Vérifie le radical et la terminaison. Chaque tour travaille une forme irrégulière.' : focus[drill.tense][1];
+      $('mission-tip').textContent = drill.assessment ? 'Vise 14 réponses sur 15 sans aide.' :
+        session.targeted ? 'Retour ciblé · formes à consolider et rappel.' :
+        drill.reviewAll || drill.skills?.length>1 ? 'Observe le temps et la personne à chaque tour.' :
+        drill.irregular ? 'Observe le radical et la terminaison.' : focus[drill.tense][1];
     }
     if (course) {
       const unit = units[course.i];
@@ -434,7 +488,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     location.hash = '#jouer';
     show('play');
     renderCombo(false);
-    spin();
+    spin(saved?.current);
   }
 
   function renderDots() {
@@ -463,49 +517,79 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   }
 
   function renderGuide() {
-    const guided = !!(game.trip || game.course) || st.settings.guided !== false;
-    $('btn-guide').hidden = !!(game.trip || game.course);
+    const guided = !cur.prompt.french && (!!(game.trip || game.course) || st.settings.guided !== false);
+    $('btn-guide').hidden = cur.prompt.french || !!(game.trip || game.course);
     $('btn-guide').setAttribute('aria-pressed', String(guided));
     $('btn-guide').textContent = guided ? 'Guidé' : 'Libre';
     $('guide').hidden = !guided;
     $('prompt').textContent = guided
       ? 'Dis le verbe ou la phrase complète.'
       : 'Dis seulement le verbe conjugué au micro.';
-    $('answer').placeholder = guided ? 'Écris le verbe manquant…' : 'Écris la forme du verbe…';
+    $('answer').placeholder = cur.prompt.french ? 'Conjugue en espagnol…' :
+      guided ? 'Écris le verbe manquant…' : 'Écris la forme du verbe…';
   }
 
-  function spin() {
+  function showSupport(){
+    const note=$('help-note');
+    note.hidden=!cur.support;
+    note.textContent=cur.support==='table' ? 'Avec tableau · entraînement guidé' : 'Avec indice';
+  }
+  function assist(source){
+    if(!game || $('ask').hidden || !cur)return;
+    cur.hinted=true;
+    if(cur.support!=='table')cur.support=source;
+    showSupport();
+    keepRound(st,game,cur);
+    persist();
+  }
+  $('v-play').addEventListener('studyhelp',()=>assist('hint'));
+
+  function spin(restored){
     editingSpeech = false;
     mic.reset();
     $('heard').hidden = true;
     busy = true;
     pauseSpinMic = false;
-    cur = game.session.next();
+    cur = restored || game.session.next();
+    showSupport();
+    cur.prompt = roulettePrompt(st,cur,game);
+    const {card,french} = cur.prompt;
+    tagFeedback($('v-play'),{mode:french?'fr-es':'es-es',form:cur.key,skill:cur.skill});
+    // A drill title or rule may explicitly name the verb.
+    $('mission').hidden = french || !(game.trip || game.course || game.drill);
     cur.forms = conjugate(cur.v, cur.tense);
-    const table = verbButton(cur.v.inf,{card:cur.v,
-      tense:cur.tense,person:cur.subject,
-      onOpen(){cur.hinted=true;mic.reset();window.speechSynthesis?.cancel()},
+    const table = verbButton(cur.v.inf,{card:cur.v,compare:compareFamilies(game.drill),
+      tense:cur.tense,person:cur.subject,label:'Tableau',
+      onOpen(){assist('table');mic.reset();window.speechSynthesis?.cancel()},
       onClose(){if(game?.mode==='voice' && !$('ask').hidden && !busy)mic.ready(true)}
     });
+    if (french) table.setAttribute('aria-label','Aide · voir la conjugaison');
     table.disabled=true;
     $('ask-verb').replaceChildren(table);
+    if(game.n>0 || restored){
+      keepRound(st,game,cur);
+      persist();
+    }
     cur.form = cur.forms[cur.subject.f];
     const cue = cur.cue ?? (cur.v.imported ? formCue : example)(cur.v, cur.tense, cur.subject, cur.form);
     cur.cue = cue;
     $('gloss').hidden = !game.course;
-    $('gloss').textContent = cue.vocabulary;
-    $('guide-fr').textContent = cue.fr;
+    $('gloss').textContent = french ? '' : cue.vocabulary;
+    $('guide-fr').textContent = french ? '' : cue.fr;
     const blank = document.createElement('span');
     blank.className = 'blank';
     blank.textContent = '___';
     blank.setAttribute('aria-label', 'verbe à compléter');
-    $('guide-es').replaceChildren(cue.before, blank, cue.after);
+    if (french) $('guide-es').replaceChildren();
+    else $('guide-es').replaceChildren(cue.before, blank, cue.after);
     renderGuide();
     renderDots();
     $('reveal').hidden = true;
     $('ask').hidden = false;
     $('hint').hidden = true;
+    $('hint').replaceChildren();
     $('btn-hint').hidden = false;
+    $('btn-hint').disabled = true;
     $('verdict').hidden = true;
     const typing = game.mode === 'type';
     $('input-swap').textContent = typing ? 'Micro' : 'Clavier';
@@ -516,14 +600,20 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
 
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const reels = [
-      ['r-verb', () => { const v = VERBS[Math.floor(Math.random() * VERBS.length)]; return [v.inf, '']; }, [cur.v.inf, cur.v.fr]],
-      ['r-tense', () => { const k = Object.keys(TENSES); const t = TENSES[k[Math.floor(Math.random() * k.length)]]; return [t.name, '']; }, [TENSES[cur.tense].name, TENSES[cur.tense].fr]],
+      ['r-verb', () => { const v = VERBS[Math.floor(Math.random() * VERBS.length)]; return [french ? v.fr : v.inf, '']; },
+        french ? [card.fr, '→ espagnol'] : [cur.v.inf, card?.fr || cur.v.fr]],
+      ['r-tense', () => { const k = Object.keys(TENSES); const t = TENSES[k[Math.floor(Math.random() * k.length)]]; return [french ? t.fr : t.name, '']; },
+        french ? [focus[cur.tense][0], ''] : [TENSES[cur.tense].name, TENSES[cur.tense].fr]],
       ['r-subj', () => [['yo', 'tú', 'él', 'ella', 'usted', 'nosotros', 'ellos', 'ustedes'][Math.floor(Math.random() * 8)], ''], [cur.subject.s, '']],
     ];
     const stops = reduce ? [0, 0, 0] : [650, 950, 1250];
     const start = performance.now();
     let lastTick = 0;
-    reels.forEach(([id]) => { $(id).classList.add('spin'); $(id).classList.remove('land'); });
+    reels.forEach(([id]) => {
+      setReel(id,'…','');
+      $(id).classList.add('spin');
+      $(id).classList.remove('land');
+    });
     const done = new Set();
     function frame(t) {
       if (!game || cur.cue !== cue) return;
@@ -536,6 +626,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
           if (el >= stops[i]) {
             done.add(i);
             setReel(id, ...fin);
+            if (id==='r-verb' && !french && !$('v-play').hidden && showInfinitive(st,cur.prompt)) persist();
             $(id).classList.remove('spin'); $(id).classList.add('land');
             sfx.land();
           } else { setReel(id, ...rand()); any = true; }
@@ -546,6 +637,12 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       else {
         busy = false;
         table.disabled = false;
+        $('btn-hint').disabled = false;
+        if(restored?.feedback){
+          const {ok,amber,attempted,manual}=restored.feedback;
+          reveal(manual ? null : {ok,amber,attempted},true);
+          return;
+        }
         if (game.mode === 'voice' && !$('v-play').hidden) {
           mic.ready(true);
           if (!pauseSpinMic && st.settings.autoMic === true && !document.querySelector('dialog[open]')) mic.autoStart?.();
@@ -560,7 +657,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const h = hint(cur.v, cur.tense, cur.subject.f);
     const box = $('hint');
     box.innerHTML = '';
-    const a = document.createElement('div'); a.textContent = `${cur.v.inf} = ${h.fr}`;
+    const a = document.createElement('div'); a.textContent = `${cur.v.inf} = ${cur.prompt.card?.fr || h.fr}`;
     const b = document.createElement('div'); b.textContent = h.base;
     const vocab = document.createElement('div');
     vocab.textContent = cur.cue.vocabulary;
@@ -569,12 +666,16 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     if (h.extra) { const c = document.createElement('span'); c.textContent = h.extra; box.append(c); }
     box.hidden = false;
     $('btn-hint').hidden = true;
-    cur.hinted = true;
+    assist('hint');
   }
 
   function check(text) {
     // Let the learner edit a misheard sentence without retyping just the verb.
-    if (editingSpeech && !$('guide').hidden && matchesEditedLine(text,cur)) return {ok:true};
+    if (!$('guide').hidden) {
+      if(editingSpeech && matchesEditedLine(text,cur))return {ok:true};
+      const match=speechResult(text,cur,true);
+      if(match.amber)return {ok:true,amber:true,typed:text,model:match.model};
+    }
     const input = lower(text);
     const pronoun = input.match(PRON)?.[1];
     if (pronoun && norm(pronoun.replace('nosotras', 'nosotros')) !== norm(cur.subject.s)) {
@@ -584,24 +685,29 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const want = lower(cur.form);
     if (!t) return { ok: false, typed: '' };
     const result = compareAnswer(t, want);
-    return { ok: result.exact, close: result.status === 'close', typed: t };
+    const amber=!result.exact && acceptedAccent(t,want);
+    return { ok:result.exact || amber, amber, close:result.status==='close', typed:t };
   }
 
-  function reveal(result) {
+  function reveal(result,restoring=false) {
     if (busy || !game || $('ask').hidden) return;
-    cur.attempted = !!(result?.ok || result?.typed);
+    cur.amber=!!result?.amber;
+    cur.correct=!!result?.ok;
+    if(cur.amber)cur.hinted=true;
+    observeSentence(st,cur.cue.es);
+    cur.attempted = !!(result?.ok || result?.typed || result?.attempted);
     if (editingSpeech) game.mode = 'voice';
     mic.reset();
     sfx.reveal();
-    const autoGrade = !!(game.course || game.drill) && !!result;
-    if (result?.ok) {
+    const autoGrade = !!result && !!(game.course || game.drill || (cur.amber && st.settings.advanceSeconds!==0));
+    if (result?.ok && !restoring && !cur.support) {
       cheer(game.combo + 1, mult());
       cur.cheered = true;
     }
     document.querySelector('.grades').hidden = autoGrade;
     document.querySelector('.gq').hidden = autoGrade;
     $('continue').hidden = !autoGrade;
-    if (autoGrade) $('continue').onclick = () => gradeIt(result.ok ? (cur.hinted ? 2 : 3) : 0);
+    if (autoGrade) $('continue').onclick = advanceGrade;
     $('ask').hidden = true;
     $('reveal').hidden = false;
     const subj = cur.subject.s;
@@ -610,20 +716,34 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     $('ex-fr').textContent = cur.cue.fr;
     $('ex-txt').textContent = cur.cue.es;
     const e = explain(cur.v, cur.tense, cur.subject.f);
-    $('rule-title').textContent = e.title;
-    $('rule-line').textContent = e.rule;
-    $('rule-why').textContent = cur.tense === 'irA'
+    $('rule-title').textContent = cur.contrast ? 'Forme régulière · '+cur.form : e.title;
+    $('rule-line').textContent = cur.contrast
+      ? cur.exception.s+' '+cur.forms[cur.exception.f]+' ↔ '+subj+' '+cur.form : e.rule;
+    $('rule-why').textContent = cur.contrast
+      ? 'Cette forme compte pour la famille -'+cur.ending.toUpperCase()+'.'
+      : cur.tense === 'irA'
       ? `Avec « ${subj} », ir devient « ${cur.form.split(' ')[0]} ». Ajoute « a », puis « ${cur.v.inf} » sans le conjuguer.`
       : e.why;
     const help = guidance(st,cur.v.inf,cur.tense,cur.subject.f);
-    document.querySelector('#reveal .rule').hidden = help==='known' || (help!=='exception' && !!result?.ok && !cur.hinted);
-    $('answer-verb').replaceChildren(verbButton(cur.v.inf,{card:cur.v,tense:cur.tense,person:cur.subject,label:cur.v.inf+' · '+cur.v.fr}));
+    document.querySelector('#reveal .rule').hidden = !cur.contrast &&
+      (help==='known' || (help!=='exception' && !!result?.ok && !cur.hinted));
+    $('answer-verb').replaceChildren(verbButton(cur.v.inf,{card:cur.v,compare:compareFamilies(game.drill),tense:cur.tense,person:cur.subject,label:cur.v.inf+' · '+(cur.prompt.card?.fr || cur.v.fr)}));
 
     document.querySelectorAll('.grades button').forEach((b) => b.classList.remove('sug'));
+    document.querySelector('.grades [data-g="3"]').disabled=!!cur.support;
     const v = $('verdict');
     if (result) {
       v.hidden = false;
-      if (result.spoken) { v.className = 'verdict ok'; v.textContent = '¡Bien!'; }
+      if (result.ok && cur.support) {
+        v.className='verdict acc';
+        v.textContent=cur.support==='table'?'Correct avec le tableau':'Correct avec un indice';
+      }
+      else if (result.amber && result.typed) {
+        v.className='verdict acc';
+        v.replaceChildren();
+        renderCorrection(v,result.typed,result.model || cur.form,true);
+      }
+      else if (result.spoken) { v.className = 'verdict ok'; v.textContent = '¡Bien!'; }
       else if (result.ok) { v.className = 'verdict ok'; v.textContent = '¡Perfecto!'; }
       else if (result.close) {
         v.className = 'verdict acc';
@@ -635,8 +755,24 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       const sug = result.ok ? (cur.hinted ? 2 : 3) : 0;
       document.querySelector(`.grades [data-g="${sug}"]`).classList.add('sug');
     }
-    if (st.settings.autoplay) speak([cur.form, cur.cue.es], st.settings.rate);
+    // Automatic results are final as soon as they are shown. The Continue
+    // button only advances. Manual Roulette still waits for a self-rating.
+    if(autoGrade)recordGrade(result.ok ? 3 : 0);
+    else {
+      cur.feedback={ok:cur.correct,amber:cur.amber,attempted:cur.attempted,manual:!result};
+      keepRound(st,game,cur);
+      persist();
+    }
+    if (!restoring && st.settings.autoplay) speak([cur.form, cur.cue.es], st.settings.rate);
     $('reveal').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Compare the same person across regular verbs of one family. An
+    // irregular form is always its own target. Do not interrupt on typos.
+    if(!restoring && result && !result.ok && !result.wrongSubject &&
+        !game.drill?.assessment && repeatedMiss(game.attempts,cur,result)){
+      $('rule-line').textContent=endingHint(cur.v.inf,cur.tense,cur.subject);
+      document.querySelector('#reveal .rule').hidden=false;
+      $('answer-verb').querySelector('button').click();
+    }
   }
 
   function toast(main, sub) {
@@ -651,9 +787,12 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     toast.h = setTimeout(() => { t.hidden = true; }, 1400);
   }
 
-  function gradeIt(g) {
-    if (busy || !game || $('reveal').hidden) return;
-    window.speechSynthesis?.cancel();
+  function recordGrade(g) {
+    if(cur.graded)return;
+    cur.graded=true;
+    g=gradeFor(cur,g);
+    if(game.drill && !cur.correct)g=Math.min(g,2);
+    logAttempt(game,cur,g);
     const before = mult();
     if(game.course){
       st.settings.lastGoal={kind:'course'};
@@ -661,38 +800,51 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       if (!store.passedRound(st,step)) st.courseStep=step;
     }
     else if(game.drill){
-      const {tense,irregular,ending='all'}=game.drill;
-      st.settings.lastGoal={kind:'drill',tense,irregular,ending};
+      if(!cur.contrast)game.targetGrades.push(g);
+      const {tense,irregular,ending='all',skills,title,focusInf,assessment,resume,reviewAll}=game.drill;
+      if(!resume && !reviewAll)st.settings.lastGoal={kind:'drill',tense,irregular,ending,skills,title,focusInf,assessment};
     }else if(!game.review && !game.trip && !game.infinitives)st.settings.lastGoal={kind:'roulette'};
     const lastGoal = st.lastGoalDay;
-    store.grade(st, cur.key, g, {count:cur.attempted});
+    store.grade(st, cur.key, g, {count:cur.attempted,assisted:!!cur.support || cur.amber});
+    if(g===3)creditInfinitive(st,cur);
     if(g===0)game.focusKeys.add(cur.key);
     else game.focusKeys.delete(cur.key);
-    game.session.requeue(cur.key, g);
+    const complete=game.session.requeue(cur.key,g,cur);
+    if(game.drill && complete)game.len=game.n+1;
     if (g === 0) game.combo = 0;
-    else if (g >= 2) game.combo++;
+    else if (g >= 2 && !cur.support) game.combo++;
     game.best = Math.max(game.best, game.combo);
     st.bestCombo = Math.max(st.bestCombo, game.combo);
-    const gain = [0, 4, 8, 10][g] * mult();
+    const gain = cur.support && g>=2 ? (cur.support==='table'?2:4) : [0, 4, 8, 10][g] * mult();
     game.xp += gain;
     st.xp += gain;
     game.res[game.n] = g;
     if (st.lastGoalDay !== lastGoal) {
       setTimeout(() => toast('¡Meta cumplida!', `${st.streak} jour${st.streak > 1 ? 's' : ''} de suite`), 900);
     }
+    keepRound(st,game);
     persist();
 
     const after = mult();
     if (g >= 2) {
       startSessionMusic(game.res.filter(x => x >= 2).length);
-      if (!cur.cheered) cheer(game.combo,after);
+      if (!cur.cheered && !cur.support) cheer(game.combo,after);
     }
     if (after > before) sfx.combo(after);
     else if (g === 3) sfx.good();
     else if (g >= 1) sfx.ok();
     else sfx.miss();
     renderCombo(after > before);
+  }
 
+  function gradeIt(g){
+    if (busy || !game || $('reveal').hidden) return;
+    recordGrade(g);
+    advanceGrade();
+  }
+  function advanceGrade(){
+    if(busy || !game || $('reveal').hidden || !cur.graded)return;
+    window.speechSynthesis?.cancel();
     game.n++;
     if (game.n >= game.len) return finish();
     spin();
@@ -737,7 +889,55 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     $('btn-again').onclick = () => startCourse(Math.floor(next/4),next%4);
   }
 
+  function returnToPractice(resume){
+    addEventListener('hashchange',()=>{
+      if(location.hash==='#accueil')resume();
+    },{once:true});
+    location.hash='#accueil';
+  }
+
+  function drillResult(plan,score) {
+    const {passed,independent,next}=drillOutcome(st,plan,score);
+    const again=$('btn-again'), outcome=$('outcome');
+    const options=document.createElement('div');
+    options.id='verb-followup';
+    $('btn-home').after(options);
+    const action=(text,handler)=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=text;
+      button.onclick=handler;
+      options.append(button);
+    };
+    $('btn-home').textContent='Terminer';
+    const practice=plan.assessment ? regularPlan(plan.tense) : plan;
+    const continueWith=target=>repeatDrill({...target,fromMap:plan.fromMap});
+    const review=reviewPlan(st);
+    if(plan.assessment){
+      outcome.hidden=false;
+      outcome.textContent=independent+'/15 sans aide. '+(passed
+        ? 'Temps validé. Confirme les formes un autre jour.'
+        : 'Vise 14/15 sans aide pour passer au temps suivant.');
+      if(independent===14)outcome.textContent+=' Une forme à revoir.';
+    }
+    if(next && passed){
+      again.textContent='Suite · '+(next.skills.length===3 ? focus[next.tense][0] : next.title);
+      again.onclick=()=>continueWith(next);
+      st.settings.lastGoal={kind:'drill',...next};
+      persist();
+      action(plan.assessment?'Pratiquer':'Rejouer',()=>continueWith(practice));
+    }else{
+      again.textContent=plan.assessment?'Pratiquer':plan.reviewAll?'Réviser encore':'Rejouer';
+      again.onclick=()=>continueWith(practice);
+      if(next && !plan.assessment)action('Suite · '+next.title,()=>continueWith(next));
+    }
+    if(plan.assessment)action('Refaire le test',()=>continueWith(plan));
+    if(review && !plan.reviewAll)action('Réviser mes verbes',()=>continueWith(review));
+    action('Choisir un autre exercice',()=>openDrill(st,continueWith));
+  }
+
   function finish() {
+    $('verb-followup')?.remove();
     renderDots();
     const plan=game.focusKeys.size>=2 && priority(st,{forms:store.weakItems(st,game.focusKeys)},game.focusKeys);
     suggest($('focus-done'),plan,startFocus);
@@ -746,6 +946,11 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const exit = game.course || game.drill?.fromMap ? '#carte' : '#accueil';
     $('btn-home').textContent = exit === '#carte' ? 'Carte' : 'Accueil';
     $('btn-home').onclick = () => { location.hash = exit; };
+    const resume=game.drill?.resume;
+    if(resume){
+      $('btn-home').textContent='Reprendre le thème';
+      $('btn-home').onclick=()=>returnToPractice(resume);
+    }
     if (game.course) courseResult(good);
     else if (game.trip) tripResult(good);
     else if (game.review) {
@@ -757,12 +962,13 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
         $('btn-home').onclick=()=>{location.hash='#erreurs'};
       }
     }
+    else if(game.drill && !resume)drillResult(game.drill,game.targetGrades);
     else {
       $('btn-again').textContent = 'Rejouer';
       const {drill:plan,infinitives}=game;
-      $('btn-again').onclick = () => startGame(false,null,null,plan,infinitives);
+      $('btn-again').onclick = () => plan ? repeatDrill(plan) : startGame(false,null,null,null,infinitives);
     }
-    const acc = Math.round((good / game.len) * 100);
+    const acc = Math.round(((game.drill?.assessment ? game.res.filter(g=>g===3).length : good) / game.len) * 100);
     const gate = good >= 4 && (game.course?.j === 3 || game.trip?.j === 2);
     const place = game.course?.i ?? game.trip?.i ?? 0;
     world.dataset.city = place;
@@ -774,7 +980,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     $('done-xp').textContent = game.xp;
     $('done-acc').textContent = acc + '%';
     $('done-combo').textContent = game.best;
-    $('done-miss').textContent = game.res.filter((g) => g <= 1).length;
+    $('done-miss').textContent = game.res.filter(g=>game.drill?.assessment ? g<3 : g<=1).length;
     game = null;
     finished = true;
     location.hash = '#fin';
@@ -802,7 +1008,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   $('review-empty').querySelector('button').onclick=memory.openWords;
   document.addEventListener('focusforms',e=>startGame(new Set(e.detail)));
   function startFocus(plan){
-    if(plan.kind==='words')return openRecall(st,persist,plan.items);
+    if(plan.kind==='words')return openWordReview(st,persist,plan.items);
     if(plan.kind==='repairs')return openRepairs(st,persist,plan.items);
     startGame(new Set(plan.items.map(it=>it.key)));
   }
@@ -864,7 +1070,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       draw();
     }
     group('weak-words','Mots et expressions','Traduire en espagnol','writing',words,
-      items=>openRecall(st,persist,items),item=>[item.es,item.fr]);
+      items=>openWordReview(st,persist,items),item=>[item.es,item.fr]);
     group('weak-phrases','Phrases à compléter','Retrouver le mot manquant','link',repairs,
       items=>openRepairs(st,persist,items),row=>[repairModel(row),row.fr || 'À mémoriser']);
     const {all}=roster(st);
@@ -903,6 +1109,9 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     };
     clips.append(button);
   }
+  function showPassLength(){
+    $('pass-length').textContent='Parcours · '+passSize(st.settings)+' mots par étape';
+  }
   const prefs = document.querySelectorAll('#v-settings [data-k]');
   const tenseButtons = document.querySelectorAll('#v-settings [data-tense]');
   for (const field of prefs) {
@@ -911,6 +1120,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
         /^\d+$/.test(field.value) ? Number(field.value) : field.value;
       st.settings[field.dataset.k] = value;
       if(field.dataset.k==='goal')renderGoal();
+      if(field.dataset.k==='spins')showPassLength();
       if(field.dataset.k==='sound')syncSamples();
       configureAudio(st.settings);
       persist();
@@ -926,11 +1136,27 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       persist();
     };
   }
+  // The first 20 are included in the first 40. Either set can be
+  // combined with the learner's notebook without duplicating a verb.
+  const poolMenu=multiSelect(document.querySelector('[data-k=pool]'),[],values=>{
+    const size=values.includes('40')?40:values.includes('20')?20:0;
+    st.settings.pool=size || (values.includes('mine')?'mine':VERBS.length);
+    st.settings.poolAddMine=!!size && values.includes('mine');
+    syncPool();
+    persist();
+  },document,{direct:true});
+  function syncPool(){
+    const mode=st.settings.pool;
+    const values=[20,40].includes(mode)?[String(mode)]:[];
+    if((mode==='mine' || values.length && st.settings.poolAddMine) && !$('pool-mine').disabled)values.push('mine');
+    poolMenu.refresh(values);
+  }
   function renderSettings() {
+    showPassLength();
     syncSamples();
     const {mine,all}=roster(st);
     $('pool-all').textContent='Tous ('+all.size+')';
-    $('pool-mine').hidden=!mine.size;
+    $('pool-mine').disabled=$('pool-mine').hidden=!mine.size;
     $('pool-mine').textContent='Mon carnet ('+mine.size+')';
     if (!mine.size && st.settings.pool==='mine') st.settings.pool=VERBS.length;
     for (const field of prefs) {
@@ -938,6 +1164,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       if (field.type === 'checkbox') field.checked = !!value;
       else field.value = String(value);
     }
+    syncPool();
     for (const button of tenseButtons) {
       button.setAttribute('aria-pressed', String(!!st.settings.tenses[button.dataset.tense]));
     }
@@ -981,7 +1208,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   $('btn-play').onclick = () => startGame(false);
   $('btn-review').onclick = () => { location.hash='#erreurs'; };
   $('btn-quit').onclick = () => {
-    if (game?.fromSearch) history.back();
+    if(game?.drill?.resume)returnToPractice(game.drill.resume);
+    else if (game?.fromSearch) history.back();
     else location.hash = game?.course || game?.drill?.fromMap ? '#carte' : game?.review ? '#erreurs' : '#accueil';
     game=null;
     window.speechSynthesis?.cancel?.();
@@ -1030,6 +1258,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   }
   setupQuickSettings(st, persist, {renderSettings, renderHome, pauseMic});
   setupLookup(st,persist,pauseMic);
+  $('feedback-settings').append(feedbackTools($('v-settings')));
   route();
   import('./plaza.js').then(module => module.mount($('plaza'))).catch(() => {
     $('plaza').hidden = true;

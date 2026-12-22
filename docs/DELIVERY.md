@@ -1,0 +1,59 @@
+# Paso · autonomous delivery plan
+
+The first trials were private builds against [the feature checks](FEATURES.md). The learner subsequently requested publication of the combined Ritmo build with offline feedback. The latest priority is a complete practice loop with enough real data to exercise it. Broad vocabulary import and additional advanced dialogues follow it.
+
+| Step | Acceptance | Evidence to save |
+|---|---|---|
+| 1. Recover decisions | Preserve the numbered interview in Ritmo, link each requested behavior to a test or an explicit gap. Distinguish a trial from user approval. | [Decisions](LEARNER.md), [interview](RITMO.md), [log](REVIEW.md) |
+| 2. Separate skills | Family, exception and individual verb forms track tense and person. Spanish cues only expose the word. French cues can earn recall. Revisit a weak form and return to the same dialogue. | Wall, Roulette, sentence credit and resume checks |
+| 3. Finish a pass | Introduce the word, hide it, test from French, recall the same batch, then speak where there is a compatible goal. End cleanly otherwise. Over 80% increase novelty, below 60% retry before slowing, allow undo. | Pace boundary cases, small groups, guided credits, phone-sized pass and reload |
+| 4. Validate the data | Keep a sense separate from a surface spelling. Derive quick links in both directions. Require reviewed forms and compatible pools at generation time. Prove several level-one situations without expanding all the higher levels. | Metadata queue, links, replay and pilot checks |
+| 5. Integrate | Verify progress migration, offline files and mobile flows. Reopen failed requirements. Stage one versioned trial, publish only the review documents, record remaining phone checks. | [Resume](RESUME.md), version and Git checkpoint |
+
+On interruption, start at the first failed or unverified check. Do not duplicate content, transcript text or test counts. Preserve the difference between a vocabulary gap and a missing scenario. No data-fill percentage is a measure of learner mastery.
+
+## Evidence · Ritmo 1.41.2
+
+- **Verbs.** The wall, mixed practice, Spanish and French cues and lesson return have regression checks. All 103 built-in practice verbs have bilingual examples. Of 4,635 person and tense prompts, 4,605 have direct examples and 30 rare forms have a usage note. Personal imports can still lack examples.
+- **Practice.** Tests cover the 60% and 80% boundaries, retry, undo, recognition versus recall, a two-card session and an interrupted handoff. Dialogue now pauses for a choice. With both Bronze goals complete the first option is vocabulary at level 2. Repeated misses on a harder scenario offer an easier one. Suggestions never award a level.
+- **Catalog.** 627 study meanings have a French cue, word class, category and example pair. Of 383 level-one positions, 82 lead directly to dialogue and 301 to sentences. None lack both. The inspection export links 223 slot uses to meanings. The eight generated scenarios pass 168 decision paths. Three Bronze pilots also pass replay checks. The 3,960 sampled turns contained 657 distinct Spanish tokens and no missing lookups. This cannot prove every reading correct.
+- **Integration.** The full 1.41.1 run passed 102 Node test files and 54 mobile Chromium flows. The 1.41.2 recommendation change passed the 102 files again, 10 related mobile flows and one new level-transition flow. That is 55 distinct mobile flows across the batch. The staged build matched 277 offline assets and cached 280 responses. A 360 × 740 isolated Chromium profile resumed the same counteroffer offline after reload without altering its source save.
+- **Delivery.** GitHub main received the three review documents only at `20bb897`. The trial uses its own local save. Phone dictation, audio focus and spoken turn timing need physical Android checks. Remaining partial items and steps to reproduce are in [the review log](REVIEW.md). A review result is still required before a public app release.
+
+## Evidence · Ritmo 1.42.0
+
+The [second phone interview](PRACTICE-REVIEW.md) covers R36–55, with 17 changes available in the trial and three partial. The [selection guide](MECHANISMS.md) records which decisions share a scheduler and which still have format-specific constraints.
+
+- **Navigation and practice.** Verify the running search and Home route, totals, level filters and book. Fresh trials covered eight entries on two study pages, the same eight from memory, reload at a question and at the summary, help without losing a draft and transition to the running conversation. The short trial made three errors in four attempts, retried only those three, stopped and switched modes. Dismissing the menu kept the draft. Applying a new exercise changed the resume target before an answer. Screens were inspected down to 320 CSS pixels.
+- **Conjugation.** The regular placement test covers each of three families and five persons. The 14/15 boundary moves practice on without manufacturing retained credit. Separate tests cover multi-day evidence, weak persons, optional contrasts, a smaller saved cap, French production, mixed review and the next recommendation. A mobile pass caught a low-contrast back arrow on the drill sheet and now checks its header layout.
+- **Feedback.** Check the weekly running cue, the correct bottle phrase beside a wrong verb, multiple missed parts, manual overrides, ambiguous answers and café prompts. The app can track identifiable pieces without inferring every speech intention. Unmapped replies, incomplete unknown-term support and real Android audio remain open. The louder Sprint track is a trial.
+- **Release boundary.** The private build uses the brio save and cache. A synthetic earlier profile seeded the new save. After a running counteroffer the offline reload restored the same turn and preserved the earlier save. All 281 offline assets plus index, worker and manifest were checked on the staging server. Public commit 4da1889 changed only the log, feature checks, selection guide and conversation notes. The installed release stayed at 1.39.0.
+- **Integration.** All 109 Node test files and 57 mobile Chromium flows passed. The device-sized runs include two new guided flows. The changed exercise menu and settings summary also passed focused checks after the combined run started. The final source passed the 109 files again. Catalog review had 35 groups and no pending changes. The scenario audit covered eight recipes and 168 paths. These are browser and automated checks, separate from sign-off or Android hardware behavior.
+
+## Evidence · Ritmo 1.43.0
+
+- **R56–58.** Check the direct multi-select with several tenses on the wall, verb filters in a subject and intersections in Mes mots. Compare present and completed past columns. Quick settings start with Pratique collapsed. The drill buttons fit a single row with 44 px targets across 12 widths from 320 to 540 px in microphone and keyboard layouts.
+- **R59–60.** Automated feedback saves immediately. Manual ratings wait for an explicit grade. In mobile Chromium, leave after Tableau, resume, give a correct answer and leave before Continuer. Expect 2 XP and one guided form. Repeat offline. Check exact pending forms for mixed, exception, placement and spaced review rounds. Verify caps of 5, 10, 15, 20 and 30 with the new setting on and off.
+- **Boundary.** Private trial in /claridad/ with an isolated cache and local save. Verified 282 assets plus the page, manifest and service worker. A synthetic profile from an earlier trial retained its XP, left the source intact and resumed a running counteroffer offline. The verb drill also survived offline reloads. Only the review and selection documents changed on GitHub main at e196cd8. Phone speech behavior and learner approval remain separate.
+- **Integration.** All 58 mobile Chromium flows passed. Focused checks repeated wall and interrupted practice after layout changes. The final automated suite passed all 111 Node test files. These are repeatable regression checks. They do not count words or substitute for learner testing.
+
+## Evidence · Ritmo 1.44.0
+
+- **R61–64.** Mobile Chromium accepted a simulated *hablo* transcript for *habló*, displayed the correction and advanced. Repeated *come* and *bebe* for *comí* and *bebí* reopened the family comparison. Tested skill-specific follow-ups, regular contrasts, early completion and assistance.
+- **R65–70.** Tested preparation for selected replies, a combined lesson, bypass, assisted choices, repeat draws and cross-topic changes. At 360 and 412 px a harder manual scene preserved the guided cursor after reload. Back and horizontal swipes protected inputs and scrolling. Short conversations reached by search and switching via Autre dialogue were retested after fixes.
+- **R71–74.** Tested a 100-word pool, narrow collections, thresholds, favourites, carryover, two isolated errors, delayed recall and exercise selection. The mobile test saw ×1 become ×1.75 after five counted answers with introductions between them. Annuler restored ×1. Speech output used a stub. Android transcription, real audio, physical gestures and long-term learning still require the learner.
+- **Integration.** The final checkpoint passed 114 Node test files with 35 content groups and zero pending reviews. All 59 mobile Chromium flows passed across the full sweep and focused reruns. The first sweep caught older navigation assumptions and actual routing bugs. R75–76 are deferred.
+- **Release.** Private /cadence/ served all 284 precached assets, the page, worker and manifest. A prior save seeded a separate key. Simulated offline reload restored the running counteroffer and an assisted verb round. Compare /claridad/ at 5a83f1d. Public main at 0ce016d has the four learner guides and the unchanged Vuelta application.
+
+## Release plan · Ritmo 1.45.0
+
+1. R78–79. Capture a quick rating, version and exercise context through existing controls. Keep notes on the device and out of progress backups. Allow voluntary export, editing and removal.
+2. R80. Separate reusable content risks from local misunderstandings. Put concrete checks in the vocabulary and subject authoring paths. Preserve context for future authors.
+3. R81. Check old progress, interrupted notes, offline relaunch, export, a paused Sprint, and the mobile practice suite. Publish to the existing Pages path and verify the served files. The previous public revision is 9184845.
+
+### Evidence · Ritmo 1.45.0
+
+- R78–79 and R82. Verified two different turns of the running scenario and an untouched draft, search by ID and reference, accents, plain text rendering, edits, deletion, storage failure, filtered and complete downloads. Captured a verb correction and a rule exercise by their source IDs. Sprint stayed paused until manual resume. The app stores no microphone recording in reports.
+- R80. Both content workflows point to [recurring checks](CONTENT-CHECKS.md). Verified the generated Gym brief and a pending catalog review fixture. The current catalog has 35 reviewed groups with no pending changes. Semantic fit still requires review.
+- R81. Local mobile Chromium upgraded a synthetic 1.39.0 installation to 1.45.0, retaining 812 XP and the selected length of 15. The new cache contained 289 entries. With networking disabled, a new page recovered an unfinished report and downloaded it. Physical Android sharing and microphone behavior remain device checks.
+- The final automated checkpoint passed 115 Node test files. All 60 mobile flows passed across the sweep and targeted reruns. The first sweep caught a missing space in the exported bilingual prompt and a stale expectation that a fully missed word set would immediately require typed recall. The corrected check exercises adaptive review with choices.

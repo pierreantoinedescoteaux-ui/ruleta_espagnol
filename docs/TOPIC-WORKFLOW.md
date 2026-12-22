@@ -4,6 +4,8 @@ Start with what the learner should be able to say. Use the [queue](CONTENT-QUEUE
 
 ## Production checklist
 
+Run both sections of [recurring content checks](CONTENT-CHECKS.md). Include one example that should fit the topic and one tempting mismatch. Preserve what the next topic author should test.
+
 Run the brief before work and rerun it when the group has a stable catalog ID. The inventory counts practice rows, uncovered bilingual targets, unsupported verbs, enabled shared roles and a tile listed for offline use. It reads the same practice builders as the app. Roles proposed by discovery still need editorial verification. A listed tile still needs a visual check.
 
 For each row below record **delivered**, **reused**, **deferred** with reason or **inapplicable** in the short topic trial. Link the file, source or check where useful. Resolve missing requirements before recording editorial acceptance.

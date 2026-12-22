@@ -1,7 +1,7 @@
 import { packs, inFrench } from './free-data.js';
 
-const line = (es,fr,...alternatives) => alternatives.length ? {es,fr,alternatives} : {es,fr};
-const grammar = (inf,person=3,tense='pres') => ({inf,person,tense});
+export const line = (es,fr,...alternatives) => alternatives.length ? {es,fr,alternatives} : {es,fr};
+export const grammar = (inf,person=3,tense='pres') => ({inf,person,tense});
 const days = [line('el sábado','samedi'),line('el domingo','dimanche'),line('el lunes','lundi')];
 const datePrompt = line('¿Qué día te queda bien?', 'Quel jour te convient ?');
 const repeatDay = day => line('¿Y si mejor nos vemos '+day.es+'?', 'Et si on se voyait plutôt '+day.fr+' ?');
@@ -44,6 +44,21 @@ function supported(pack, aims) {
   return pack.groups.filter(g=>aims.includes(g.aim)).flatMap(g=>
     g.words.map(([,es,key])=>({es,key})).filter(x=>g.aim!=='Choisir une allure' || gentle(x)).map(x=>x.key || x.es));
 }
+// A batch may contain one symptom, two places and a pace. Prefer an
+// exchange with several compatible goals over the first matching card.
+export function bestStory(id,cards){
+  const pack=packs.find(p=>p.id===id);
+  if(!pack)return;
+  let count=0,anchor;
+  for(const aims of chapters[id]){
+    const compatible=aims.map(aim=>supported(pack,[aim]));
+    const slots=compatible.filter(list=>cards.some(c=>list.includes(c.es)));
+    if(slots.length<=count)continue;
+    count=slots.length;
+    anchor=cards.find(c=>slots.some(list=>list.includes(c.es)));
+  }
+  return anchor;
+}
 export function talkWords(id,{sequence}={}) {
   const pack = packs.find(p=>p.id===id);
   if (!pack) return [];
@@ -73,7 +88,7 @@ function evidence(pack,option) {
 
 // The generator pauses on the actual question. Looking up help or rejecting
 // a transcript cannot draw a new slot or commit a proposed change.
-export function createExchange(id,{random=Math.random,initiator=true,focus='',profile={},level,sequence=0}={}) {
+export function createExchange(id,{random=Math.random,initiator=true,focus='',batch=[],profile={},level,sequence=0}={}) {
   const pack = packs.find(p=>p.id===id);
   if (!pack) throw new RangeError('Thème inconnu');
   const advanced = level===2 || level===3 || level===0;
@@ -89,7 +104,10 @@ export function createExchange(id,{random=Math.random,initiator=true,focus='',pr
   const rest = (list,first) => list.filter(x=>x!==first);
   const slots = aim => pack.groups.find(g=>g.aim===aim).words.map(([fr,es,key])=>({es,fr,key}));
   const focused = item => item.es===focus || item.key===focus;
-  const prefer = list => list.find(focused) || pick(list);
+  // Keep the anchor, then prefer other recalled senses in compatible slots.
+  // The caller supplies only reviewed cards from this exact topic.
+  const practiced = new Set(batch.map(c=>c.es));
+  const prefer = list => list.find(focused) || list.find(x=>practiced.has(x.key || x.es)) || pick(list);
   const name = profile?.name?.trim();
   const city = profile?.city?.trim();
   const personal = (name || city) && random()<0.35;
@@ -164,7 +182,7 @@ export function createExchange(id,{random=Math.random,initiator=true,focus='',pr
 
     const places = [...slots('Rendez-vous'),line('junto al río','au bord de la rivière'),line('en la entrada del parque','à l’entrée du parc')];
     const first = prefer(places);
-    const second = pick(rest(places,first));
+    const second = prefer(rest(places,first));
     const meeting = [first,second];
     const placePrompt = personal && city
       ? line('¡Perfecto! ¿Dónde nos vemos en '+city+'?', 'Parfait ! Où se retrouve-t-on à '+city+' ?')
@@ -455,6 +473,12 @@ export function createExchange(id,{random=Math.random,initiator=true,focus='',pr
   const focusedPhase=chapters[id].findIndex(aims=>supported(pack,aims).includes(focus));
   const phase=focusedPhase<0 ? (id==='run' ? phaseAt(sequence) : sequence%3) : focusedPhase;
   const scene = {run:[running,during,after],feel:[feelings,stress,family],coffee:[coffee,tasting,music]}[id][phase]();
+  return exchangeSequence(scene,{pack,level,focus});
+}
+
+// Shared protocol for a branching conversation. Only an allowed decision
+// resumes the generator. Scenes without a pack never award pack progress.
+export function exchangeSequence(scene,{pack,level,focus}={}) {
   let current = scene.next();
   return {
     get turn() { return current.done ? null : current.value; },
@@ -462,7 +486,7 @@ export function createExchange(id,{random=Math.random,initiator=true,focus='',pr
       if (current.done || !Number.isInteger(index)) return null;
       const {options,target} = current.value;
       if (!options[index] || (target != null && target!==index)) return null;
-      const hits = evidence(pack,options[index]);
+      const hits = pack ? evidence(pack,options[index]) : [];
       current = scene.next(index);
       const result = current.done ? {reply:current.value} : {};
       if (hits.length && (level!=null || hits.includes(focus))) result.hits=hits;

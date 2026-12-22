@@ -18,11 +18,26 @@ export function validOpenings(openings){
   return Array.isArray(openings) && openings.length>0 && openings.every(id=>moves[id]?.prompt && validMove(id));
 }
 
+function openingsFor({pool,narrow,openings}){
+  return narrow && pool.every(c=>narrow.terms.includes(c.es)) ? narrow.openings : openings;
+}
+
+function canStart(move,focus,level){
+  return move.slot==='drink' || move.options.some(o=>o.word===focus && !(o.min>(level || 3)));
+}
+
+// An optional reply three turns down a branch is not a guaranteed chance
+// to use this word. Action frames can put the focus directly in the pair.
+export function offersFocus(role,focus,level){
+  return !role.openings || !!role.actions ||
+    openingsFor(role).some(id=>canStart(moves[id],focus,level));
+}
+
 // No inferred commitments or free text. The role supplies exact senses, the
 // last confirmed choice supplies a cue, and the selected move owns the turn.
 export function intentExchange(role,{level,sequence,focus,memory,scope,pair,surface}){
-  const {key,pool,narrow}=role;
-  const openings=narrow && pool.every(c=>narrow.terms.includes(c.es))?narrow.openings:role.openings;
+  const {key,pool}=role;
+  const openings=openingsFor(role);
   const stage=level || 3;
   const visible=card=>!scope || scope.includes(card);
   const terms=new Set([...pool,...(role.support || []).filter(visible)].map(c=>c.es));
@@ -30,9 +45,8 @@ export function intentExchange(role,{level,sequence,focus,memory,scope,pair,surf
   // Rotate ties deterministically, skip the last opening when possible,
   // and preserve a requested word even when it was just practised.
   const candidates=openings.map((id,index)=>{
-    const options=moves[id].options.filter(o=>!(o.min>stage));
     const distance=(index+openings.length-sequence%openings.length)%openings.length;
-    return {id,distance,focused:options.some(o=>o.word===focus),repeat:id===prior[0]};
+    return {id,distance,focused:!!focus && canStart(moves[id],focus,level),repeat:id===prior[0]};
   });
   const opening=candidates.sort((a,b)=>b.focused-a.focused || a.repeat-b.repeat || a.distance-b.distance)[0].id;
   const recent=[],mentioned=new Set(),agreed=[];

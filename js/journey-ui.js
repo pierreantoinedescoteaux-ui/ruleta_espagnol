@@ -1,3 +1,5 @@
+import { playAnswer } from './playback.js';
+import { observeSentence } from './sentence-memory.js';
 import { today } from './store.js';
 import { repairModel } from './repairs.js';
 import { complete, sceneDone, selectScene, nextScene, queueReturn, returnTasks, finishReturn,
@@ -286,6 +288,8 @@ function guidedSession(plan,st,save,replay,reviewing,revisit){
       if(turn.row?.cue){
         const speech=add(panel,'div','session-partner');
         const [es,fr]=turn.row.cue;
+        observeSentence(st,es,{kind:'shown'});
+        playAnswer(es);
         add(speech,'b','',es).lang='es';
         add(speech,'small','',fr);
         button(speech,'♪','',()=>{pauseVoice();speak(es,st.settings.rate)}).ariaLabel='Écouter la question';

@@ -83,3 +83,4 @@
 .word-sort .sort-footer .sort-undo{font-size:24px}
 .word-sort .sort-undo:disabled{opacity:.35}
 .word-sort .sort-footer .sort-practice{background:var(--plum);color:white;padding-inline:12px}
+.words-filters button.verb-select{min-width:0;width:100%;min-height:44px;font-size:15px;line-height:1.15;padding:7px 9px;overflow-wrap:anywhere}

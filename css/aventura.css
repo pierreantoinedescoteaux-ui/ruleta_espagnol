@@ -50,7 +50,7 @@
 #drill summary{line-height:44px;font-weight:900;cursor:pointer}
 #drill .go {background:var(--sun);color:var(--plum)}
 #v-play .practice-tools{gap:4px;flex-wrap:wrap}
-#v-play .practice-tools button{margin:0;min-height:44px}
+#v-play .practice-tools button{margin:0;min-height:44px;min-width:44px}
 #v-play #r-tense.t-cond b{color:#983962}
 #v-play #mission{background:#38152aeb}
 #v-done {padding:0 0 24px;display:block;max-width:540px;margin:auto;background:var(--plum)}
@@ -79,7 +79,6 @@
 #v-home .paths{margin-top:16px}
 #v-home #world{height:clamp(242px,33svh,340px)}
 #answer-verb{margin:9px 0}
-#v-play #ask-verb button{padding:5px}
 #v-lexicon summary .verb-button{min-width:44px;flex-shrink:0;margin-left:auto;background:#f4ead5;border-radius:13px;color:var(--plum)}
 #v-lexicon .lex-results summary>span{min-width:0}
 
@@ -101,3 +100,20 @@
 @media(prefers-reduced-motion:no-preference) {
   .cheer[data-dance]::before {animation:bailar .9s steps(16,jump-none) both}
 }
+#v-play #ask-verb button {min-height:44px;font-size:15px;padding:6px 9px}
+@media (max-width:490px) {
+  #v-play .practice-tools #btn-guide {gap:5px;padding-right:0}
+  #v-play .practice-tools :is(#input-swap,#btn-hint),
+  #v-play #ask-verb button {padding-inline:6px;font-size:14px}
+}
+@media (max-width:390px) {
+  #v-play #ask-verb svg {display:none}
+}
+@media (max-width:350px) {
+  #v-play .practice-tools #btn-guide {font-size:14px}
+  #v-play .practice-tools #btn-guide::before {display:none}
+  #v-play #btn-guide[aria-pressed=true] {color:#00695c;text-decoration:underline}
+}
+#help-note {display:block;color:#743156;font-weight:800;text-align:center;margin:6px 0}
+#help-note[hidden] {display:none}
+#v-play .grades button:disabled {opacity:.48}

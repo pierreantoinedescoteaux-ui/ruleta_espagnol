@@ -1,13 +1,16 @@
 // One scheduler per open topic. Only record() writes to learner state.
 // Recognition / recall and conjugation grades still belong to review and store.
+import { adaptivePlanner, reviewFormat } from './adaptive-review.js';
 import { dueTarget } from './next-step.js';
 import { lastExample, rememberExample, varySentence } from './example-rotation.js';
+import { varyDistance } from './measures.js';
 import { paces, defaultPace, validPace } from './levels.js';
 import { packs } from './free-data.js';
-import { talkWords } from './exchange.js';
+import { talkWords, bestStory } from './exchange.js';
+import { offersFocus } from './intent.js';
 import { examples, variations } from './free-engine.js';
 import { evidenceFor, needsIntro, sprintReady } from './review.js';
-import { choicePool } from './target-kind.js';
+import { choiceDeck } from './target-kind.js';
 import { keyFor } from './stars.js';
 import { flowModes } from './group-practice.js';
 
@@ -27,12 +30,18 @@ function bank(id) {
   return banks.get(id);
 }
 export const flowChoices = id => bank(id).pairs;
+export const flowForms = id => bank(id).rows;
 
 export function activeFilters(id, settings={}) {
   const pairs = flowChoices(id);
-  const inf = pairs.some(p=>p.inf===settings.flowInf) ? settings.flowInf : '';
-  const tense = pairs.some(p=>(!inf || p.inf===inf) && p.tense===settings.flowTense) ? settings.flowTense : '';
-  return {inf,tense};
+  const list=value=>typeof value==='string' ? [...new Set(value.split('+').filter(Boolean))] : [];
+  const verbs=list(settings.flowInf).filter(inf=>pairs.some(p=>p.inf===inf));
+  const times=list(settings.flowTense).filter(tense=>pairs.some(p=>
+    (!verbs.length || verbs.includes(p.inf)) && p.tense===tense));
+  // A topic can support one verb in the past and a different one in the
+  // present. Keep both sides of each available pair, never invent a form.
+  const available=verbs.filter(inf=>!times.length || pairs.some(p=>p.inf===inf && times.includes(p.tense)));
+  return {inf:available.join('+'),tense:times.join('+')};
 }
 
 // Count each exercise separately per meaning. A complete dialogue counts once
@@ -74,50 +83,37 @@ function complexity(row) {
 // them in the authored frame cache, even when two views share an identifier.
 export function createFlow(id, st, options={}, customPack=null) {
   const {random=Math.random}=options;
+  const planner=adaptivePlanner(st,random);
+  const reserve=customPack?.studyPool || [];
   const {items,rows=[]} = customPack || bank(id);
   if (!items?.length) throw new RangeError('Ce thème ne contient aucun mot.');
-  const social=customPack?.social || [];
+  const social=customPack?.social || options.social || [];
   const rankReview=customPack?.priority;
   // Personal words join Libre word rounds without entering the shared
   // grammar bank or inheriting lines from a homonymous authored target.
   const allWords=options.extraWords?.length ? items.concat(options.extraWords) : items;
-  const peers = choicePool(allWords);
+  const deck=choiceDeck(allWords,st,list=>shuffle(list,random));
   const privateCard=c=>!!c.id?.startsWith('mine-');
   const targetKey=card=>(customPack?.senseKeys || privateCard(card)) ? keyFor(card) : card.es;
   const extra=options.extraWords || [];
   const extraRows=options.extraRows || [];
-  const label=text=>text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const distractors=new Map();
   function alternatives(card) {
     if (distractors.has(card)) return distractors.get(card);
-    const answers=new Set([label(card.es)]);
-    const cue=label(card.fr);
-    const choices=[];
-    function collect(pool) {
-      for (const item of pool) {
-        if(level && (extra.includes(item) || (customPack?.field && !scope.includes(item))))continue;
-        const es=label(item.es);
-        if (es && !answers.has(es) && cue!==label(item.fr)) {
-          choices.push(item);
-          answers.add(es);
-        }
-      }
-    }
-    collect(peers(card));
-    if (choices.length<3) collect(items);
-    if (choices.length<3 && customPack?.distractors?.length)collect(customPack.distractors);
+    const allowed=item=>!level || !extra.includes(item) && (!customPack?.field || scope.includes(item));
+    const choices=deck.alternatives(card,allowed,customPack?.distractors);
     distractors.set(card,choices);
     return choices;
   }
   const recent = [], frames = [], prompts = new Map();
   const issued = new WeakMap(), solvedFrame = new Map();
   const uses = new Map(), rotations = new Map();
-  let level, scope, priority, supported, speaking, pace;
+  let level, scope, priority, supported, speaking, pace, preview=[];
   const offered=new Set();
   let mixTurn=0, introduced=0, relatedUsed=false, fasterRequested=false, later, pending;
   const presented=new Set(), intake=new Map();
   const windowSize=flowModes.mix.every;
-  const attempts=[];
+  let adjust=paceTracker(), pendingPace;
   let pool, byWord, fallback, chain, retries, filters;
   let turn=0, grammarHelp=0, lastRetry=0;
 
@@ -127,7 +123,8 @@ export function createFlow(id, st, options={}, customPack=null) {
     const nextPace=validPace(size) ? size : defaultPace;
     if (pace!==nextPace) {
       fasterRequested=nextPace>pace;
-      attempts.length=0;
+      offered.clear();
+      adjust=paceTracker();pendingPace=undefined;
     }
     pace=nextPace;
     const scoped=Array.isArray(cards) && [1,2,3].includes(stage)
@@ -142,24 +139,24 @@ export function createFlow(id, st, options={}, customPack=null) {
     // Keep the unfinished chain in that case, but refresh live priorities.
     if (f.inf===filters?.inf && f.tense===filters?.tense && level===nextLevel &&
         scope.length===nextScope.length && scope.every((c,i)=>c===nextScope[i])) return;
+    offered.clear();
     level=nextLevel;
     scope=nextScope;
+    preview=[];
     filters=f;
     rotations.clear();
+    planner.reset();
     intake.clear();
     solvedFrame.clear();
     distractors.clear();
-    attempts.length=0;
+    adjust=paceTracker();pendingPace=undefined;
     chain=[];
     pending=[];
     retries=[];
-    if (customPack && !rows.length) {
-      pool=scope;
-      return;
-    }
     if(customPack){
       speaking=social.map(role=>role.pool.filter(c=>scope.includes(c))).filter(p=>p.length>=2).flat();
       supported=new Set(speaking.map(c=>c.es));
+      if (!rows.length) {pool=scope;return}
     }else{
       supported=new Set(talkWords(id,{level}));
       speaking=prefer(items.filter(c=>supported.has(c.es)),c=>scope.includes(c));
@@ -168,8 +165,9 @@ export function createFlow(id, st, options={}, customPack=null) {
     const active=new Set(scope.map(targetKey));
     const allowed=customPack?.field && level
       ? new Set(rows.filter(r=>active.has(r.sense)).map(r=>r.answer)) : null;
+    const verbs=f.inf.split('+'), times=f.tense.split('+');
     for (const row of level ? rows : rows.concat(extraRows)) {
-      if ((f.inf && row.inf!==f.inf) || (f.tense && row.tense!==f.tense)) continue;
+      if ((f.inf && !verbs.includes(row.inf)) || (f.tense && !times.includes(row.tense))) continue;
       const sense=row.sense || row.headword;
       if (!byWord.has(sense)) byWord.set(sense,[]);
       const scoped=allowed && !row.inf ? {...row,options:row.options.filter(answer=>allowed.has(answer))} : row;
@@ -178,7 +176,8 @@ export function createFlow(id, st, options={}, customPack=null) {
     // Respect a deliberate grammar choice even if its only reviewed models
     // fall outside this stage. Other modes remain inside the chosen scope.
     pool=(level ? scope : allWords).filter(c=>byWord.has(targetKey(c)));
-    if (!pool.length && !customPack) pool=items.filter(c=>byWord.has(targetKey(c)));
+    if (!customPack && (!pool.length || verbs.length>1 || times.length>1))
+      pool=items.filter(c=>byWord.has(targetKey(c)));
   }
   configure(options);
 
@@ -209,7 +208,7 @@ export function createFlow(id, st, options={}, customPack=null) {
   }
   function draw(cards,mode,narrow) {
     const libreWords=!level && (['words','recall'].includes(mode) ? extra.length : extraRows.length);
-    const remaining=(level || libreWords || rankReview) && rotation(cards,mode);
+    const remaining=(level || libreWords || rankReview || rotations.has(mode)) && rotation(cards,mode);
     if (remaining) {
       const ranks=new Map([...remaining].map(c=>[c,rankReview ? rankReview(c) : libreWords ? newPersonal(c) : priority(c)]));
       const best=Math.max(...ranks.values());
@@ -254,8 +253,8 @@ export function createFlow(id, st, options={}, customPack=null) {
     if (frames.length>4) frames.shift();
     if (history.length>=options.length) history.shift();
     prompts.set(card,history);
-    const varied=privateCard(card) ? row : varySentence(row,count);
-    return {...varied,originalLine:row.es,options:shuffle(row.options,random)};
+    const varied=privateCard(card) ? row : varyDistance(st,varySentence(row,count),count);
+    return {...varied,originalLine:row.es,options:shuffle(varied.options,random)};
   }
 
   // Keep grammar represented even when a pack has many more lexical senses.
@@ -378,7 +377,97 @@ export function createFlow(id, st, options={}, customPack=null) {
     return chain.shift();
   }
 
-  const wordScope=()=>level?scope:allWords;
+  const wordScope=()=>level?scope.concat(preview):allWords;
+  // Carry the actual bilingual cards across a checkpoint. A shared scene
+  // needs two reviewed choices at this level. Prefer a pair from this pass,
+  // then an authored target, then one focus with another in-scope choice.
+  function followUp(mode,targets) {
+    const practiced=[...new Set(targets)].filter(c=>wordScope().includes(c));
+    if(!practiced.length)return;
+    if(mode==='words')return {mode:'recall',cards:practiced};
+    if(mode==='recall' || mode==='full'){
+      const matches=social.flatMap(role=>{
+        const pool=role.pool.filter(c=>scope.includes(c));
+        const used=pool.filter(c=>practiced.includes(c));
+        if(pool.length<2 || !used.length)return [];
+        const candidate={...role,pool:used.length>1?used:pool};
+        const usable=used.filter(c=>offersFocus(candidate,c.es,level));
+        return usable.length ? [{...candidate,used:usable}] : [];
+      }).sort((a,b)=>b.used.length-a.used.length);
+      const role=matches[0];
+      const story=!customPack && bestStory(id,practiced.filter(c=>items.includes(c) && supported.has(c.es)));
+      if(story && !(role?.used.length>=2))return {mode:'talk',cards:[story],batch:practiced};
+      if(role)return {mode:'talk',cards:[role.used[0]],role,batch:practiced};
+    }
+    if(mode==='gap' || mode==='recall'){
+      const cards=practiced.filter(c=>rows.length && pool.includes(c));
+      if(cards.length)return {mode:'full',cards};
+    }
+  }
+
+  // Each continuation must spend a previously unoffered focus. If the
+  // learner took a different branch, keep that unused word for a final
+  // sentence instead of either losing it or repeating its dialogue forever.
+  function continueBatch(unused,tried=[]){
+    const remaining=[...new Set(unused)];
+    const next=followUp('recall',remaining.filter(c=>!tried.includes(c)));
+    if(next?.mode!=='talk')return followUp('gap',remaining);
+    return {...next,batch:remaining,tried:remaining.filter(c=>tried.includes(c))};
+  }
+
+  // Recover a batch from catalog IDs only. Recheck the focus and the
+  // role against the current level before using a bookmark from an older save.
+  function restoreBatch(draft){
+    if(draft?.kind!=='pass' || draft.level!==level || !Array.isArray(draft.batch) ||
+      !draft.batch.length || draft.batch.length>100 || !Number.isSafeInteger(draft.sequence) ||
+      draft.sequence<0 || !Number.isInteger(draft.seed) || draft.seed<0 || draft.seed>0xffffffff ||
+      !Array.isArray(draft.path) || draft.path.length>24 ||
+      !draft.path.every(n=>Number.isSafeInteger(n) && n>=0))return;
+    const ids=new Map(wordScope().map(c=>[keyFor(c),c]));
+    const batch=draft.batch.map(k=>ids.get(k));
+    if(batch.some(c=>!c) || new Set(batch).size!==batch.length)return;
+    if(draft.tried!=null && (!Array.isArray(draft.tried) || draft.tried.length>=batch.length ||
+        !draft.tried.every(k=>draft.batch.includes(k))))return;
+    const plan=continueBatch(batch,(draft.tried || []).map(k=>ids.get(k)));
+    if(plan?.mode!=='talk' || keyFor(plan.cards[0])!==draft.focus || plan.role?.key!==draft.role)return;
+    for(const c of batch)presented.add(c);
+    return {...plan,draft};
+  }
+
+  // Continuing is a fresh draw, not a preview or a new level award. Do not
+  // loop the last group when every remaining card has already been recalled.
+  function remainingWords(future=false){
+    return (future ? later : wordScope()).filter(c=>!presented.has(c) &&
+      (!recalled(c) || evidenceFor(st,c).missed || st.wordReview?.[keyFor(c)]?.missed));
+  }
+  function startBatch(mode){
+    const cards=remainingWords();
+    if(!cards.length)return 0;
+    rotations.set(mode,new Set(cards));
+    intake.delete(mode);
+    retries=retries.filter(r=>r.mode!==mode);
+    return cards.length;
+  }
+  // A short pass may end before the normal repair delay. Keep exactly one
+  // failed card for the pace check instead of reducing intake on a first miss.
+  function paceCheck(mode){
+    if(!adjust.needsRetry || !['words','recall'].includes(mode) || pace<=paces[0])return;
+    return retries.find(r=>r.mode===mode && r.failed)?.card;
+  }
+  // Deliberately continuing an exhausted word pool may preview future
+  // meanings. Never modify a saved tier, selection or award to make room.
+  function nextWords(take=false){
+    if(!level || wordScope().some(fresh))return 0;
+    const batch=later.filter(c=>!preview.includes(c) && fresh(c)).slice(0,Math.max(5,pace));
+    if(take && batch.length){
+      preview.push(...batch);
+      for(const type of ['words','recall']){
+        rotations.delete(type);
+        intake.delete(type);
+      }
+    }
+    return batch.length;
+  }
   let selected=[],extension=0;
   const promoted=new Set();
   function selectModes(modes=[]){
@@ -390,7 +479,7 @@ export function createFlow(id, st, options={}, customPack=null) {
     relatedUsed=false;
     pending=[];
     chain=[];
-    attempts.length=0;
+    adjust=paceTracker();pendingPace=undefined;
   }
 
   // Match the response format to the current meaning, independent of topic.
@@ -398,8 +487,7 @@ export function createFlow(id, st, options={}, customPack=null) {
   function chooseFormat(card){
     if(!selected.includes('words'))return 'recall';
     if(!selected.includes('recall'))return 'words';
-    const e=evidenceFor(st,card);
-    return promoted.has(card) || (!e.missed && (e.known || recalled(card) || e.recognized)) ? 'recall':'words';
+    return promoted.has(card) && !(st.settings?.reviewChoices>1) ? 'recall' : reviewFormat(st,card);
   }
   function compose(){
     const simple=selected.includes('words') || selected.includes('recall');
@@ -445,17 +533,29 @@ export function createFlow(id, st, options={}, customPack=null) {
     const budget=intake.get(mode) || {n:0,newWords:0};
     const familiar=cards.filter(c=>!fresh(c));
     const unseen=cards.filter(fresh);
+    // A continuation has its own unplayed pool. At the novelty limit
+    // rehearse this batch, never the previous round's exhausted rotation.
+    const remaining=rotations.get(mode);
+    const available=familiar.filter(c=>remaining?.has(c));
     const review=budget.newWords>=pace && familiar.length;
     let card;
     // Keep an interrupted round's known words available. A fresh target
     // must be inside the current scope and use a real introduction.
-    if(review && unseen.length){
-      card=choose(familiar,mode);
+    const newPreview=unseen.find(c=>preview.includes(c));
+    if(newPreview && !review){
+      card=newPreview;
+      rotations.get(mode)?.delete(card);
+    }else if(review && unseen.length){
+      card=choose(available.length ? available : budget.introductions?.length ? budget.introductions : familiar,mode);
+      remaining?.delete(card);
     }else if(unseen.length && familiar.length && windowSize-budget.n<=pace-budget.newWords){
       card=choose(ordered(unseen).slice(0,6),mode);
       rotations.get(mode)?.delete(card);
     }else card=draw(cards,mode);
-    if(fresh(card))budget.newWords++;
+    if(fresh(card)){
+      budget.newWords++;
+      (budget.introductions??=[]).push(card);
+    }
     budget.n++;
     if(budget.n>=windowSize)intake.delete(mode);
     else intake.set(mode,budget);
@@ -497,15 +597,19 @@ export function createFlow(id, st, options={}, customPack=null) {
     return {type:mode,card:draw(pool,mode,cards=>focusPool(cards))};
   }
 
-  function next(mode='mix', explicit) {
+  function next(mode='mix', explicit, repair=false, adaptive=false) {
     const needs=flowModes[mode]?.needs;
     if (!Object.hasOwn(flowModes,mode) || (needs==='rows' && (!rows.length || !pool.length)) ||
         (needs==='conversation' && !speaking?.length)) {
       throw new RangeError('Mode inconnu');
     }
     turn++;
-    const target = mode==='recall' && explicit && wordScope().find(c=>keyFor(c)===keyFor(explicit));
-    const {type,card,due,review}=target ? {type:'recall',card:target} : plan(mode);
+    const source=mode==='recall' || mode==='words' ? wordScope() : mode==='full' ? pool : mode==='talk' ? scope : [];
+    const target=explicit && source.find(c=>keyFor(c)===keyFor(explicit));
+    const reviewing=adaptive && mode==='mix' && !target;
+    const {type,card,due,review}=target ? {type:mode,card:target,due:repair?turn:undefined} :
+      reviewing ? planner.draw(wordScope(),reserve,pace,c=>pool.includes(c) && byWord?.has(targetKey(c))) : plan(mode);
+    if(target)retries=retries.filter(r=>r.mode!==mode || r.card!==target);
     if (mode==='mix') {
       mixTurn=(mixTurn+1)%windowSize;
       if (!mixTurn) {
@@ -525,14 +629,13 @@ export function createFlow(id, st, options={}, customPack=null) {
     if (task.type==='words') {
       const choices=alternatives(card);
       const familiar=level ? choices.filter(c=>scope.includes(c)) : choices;
-      const others=shuffle(familiar.length>=3 ? familiar : choices,random);
-      task.options=shuffle([card,...others.slice(0,3)],random).map(c=>c.es);
+      task.options=deck.options(card,familiar.length>=3 ? familiar : choices);
     }
     if (type==='gap'||type==='full') {
       task.row=sentence(card);
       if (fallback) task.fallback=fallback;
     }
-    issued.set(task,{mode,filters});
+    issued.set(task,{mode,filters,reviewing});
     return task;
   }
 
@@ -545,16 +648,26 @@ export function createFlow(id, st, options={}, customPack=null) {
     return task;
   }
 
-  function record(task,outcome) {
+  function record(task,outcome,solved=outcome==='right') {
     const issuance=issued.get(task);
     const target=task?.targetOutcome || outcome;
     if (!outcomes.includes(outcome) || !outcomes.includes(target) || !issued.delete(task)) return false;
     const {type,card,row}=task;
     if(type==='words' && target==='right')promoted.add(card);
     if(card && target==='miss')promoted.delete(card);
-    if (issuance.mode==='mix' && card && (target==='miss' || target==='right')) {
-      attempts.push(target);
-      if (attempts.length>5) attempts.shift();
+    const mode=issuance.mode;
+    pendingPace=undefined;
+    // Preserve the introduction → recall → application chain. In Mix a
+    // guided introduction is never a signal to interrupt pending recalls.
+    if((['words','recall','full','gap'].includes(mode) || mode==='mix' && ['words','recall'].includes(type))
+       && (target==='miss' || target==='right' || mode==='words' && solved && target==='help')){
+      const {here,later}=supply(mode);
+      const proposal=adjust({mode,pace,solved:target==='right' || solved && mode==='words',
+        retry:task.retry,available:here+later+(issuance.reviewing && st.settings?.reviewFresh!==0?reserve.filter(fresh).length:0),band:st.settings?.paceBand});
+      if(proposal && !offered.has(proposal)){
+        pendingPace=proposal;
+        offered.add(proposal);
+      }
     }
     const skills=st.flowSkills??={};
     function increment(key,result) {
@@ -572,6 +685,10 @@ export function createFlow(id, st, options={}, customPack=null) {
       if (outcome==='help') grammarHelp=Math.min(3,grammarHelp+1);
       if (outcome==='right') grammarHelp=Math.max(0,grammarHelp-1);
     }
+    if(issuance.reviewing){
+      if(issuance.filters===filters)planner.record(card,target);
+      return true;
+    }
     if (card && issuance.filters===filters && (target==='miss'||target==='help')) {
       const mode=issuance.mode==='mix' ? 'mix' : type;
       // The first Mots prompt shows the meaning. A correct guided response
@@ -579,29 +696,87 @@ export function createFlow(id, st, options={}, customPack=null) {
       if (mode==='mix' && target==='help' && pending.some(t=>t.card===card)) return true;
       // A taught word will reappear naturally in the selected rotation.
       // Reserve the early retry queue for errors, not the entire new batch.
-      if(mode==='mix' && selected.includes('words') && type==='words' && target==='help')return true;
+      if(type==='words' && target==='help' &&
+          (mode==='words' && solved || mode==='mix' && selected.includes('words')))return true;
       // Do not escalate from a missed word directly to a harder task.
       if (mode==='mix') {
         pending=pending.filter(t=>t.card!==card);
         chain=chain.filter(t=>t.card!==card);
       }
       retries=retries.filter(r=>r.card!==card || r.mode!==mode);
-      retries.push({type,card,mode,due:turn+3});
+      retries.push({type,card,mode,due:turn+3,failed:target==='miss'});
     }
     return true;
   }
 
   function suggestPace() {
-    const misses=attempts.filter(r=>r==='miss').length;
-    const slower=paces.filter(n=>n<pace).at(-1);
-    const faster=paces.find(n=>n>pace);
-    const suggestion=misses>=3 ? slower :
-      attempts.length===5 && !misses ? faster : null;
-    if (!suggestion || offered.has(suggestion)) return;
-    const {here,later}=supply();
-    if (!here && !later || suggestion>pace && here+later<=pace) return;
-    offered.add(suggestion);
-    return suggestion;
+    const size=pendingPace;
+    pendingPace=undefined;
+    return size;
   }
-  return {next,scheduled,record,configure,supply,suggestPace,selectModes};
+  return {next,scheduled,record,configure,supply,wordCount:()=>wordScope().length,suggestPace,selectModes,nextWords,followUp,continueBatch,restoreBatch,remainingWords,startBatch,paceCheck};
+}
+
+// Adapt the intake of new meanings, not the microphone or the mastery score.
+// Require a failed retry before slowing. Keep a deliberate manual change intact.
+export function paceBounds(band){
+  if(band==='50-70')return [50,70];
+  if(band==='60-90')return [60,90];
+  return [60,80];
+}
+
+// The round result uses the same lower boundary as intake. A manual
+// pace disables speed changes, but still lets a low score suggest review.
+export function reviewFirst(correct,total,band){
+  return total>0 && correct*100<paceBounds(band)[0]*total;
+}
+
+export function paceTracker(history={}){
+  // Keep only binary outcomes. A dialogue may take fewer than five turns,
+  // so its short window can continue across several outings at this level.
+  let prior=history.key;
+  let samples=/^[01]{1,10}$/.test(history.samples || '') ? history.samples : '';
+  function track({mode,pace,solved,retry,available,assisted=false,band='60-80'}){
+    const key=[mode,pace,band].join('|');
+    if(prior!==key || band==='off'){prior=key;samples='';track.needsRetry=false}
+    const [low,high]=paceBounds(band);
+    const reset=()=>{samples='';track.needsRetry=false};
+    try {
+      if(band==='off' || assisted)return;
+      if(track.needsRetry && retry){
+        reset();
+        if(!solved)return paces.filter(n=>n<pace).at(-1);
+        return;
+      }
+      if(retry && solved)return;
+      samples=(samples+(solved?'1':'0')).slice(-10);
+      if(samples.length<5)return;
+      const correct=samples.split('1').length-1;
+      if(correct*100<low*samples.length){
+        if(retry && !solved){
+          reset();
+          return paces.filter(n=>n<pace).at(-1);
+        }
+        track.needsRetry=true;
+        return;
+      }
+      track.needsRetry=false;
+      if(correct*100>high*samples.length && available>0){
+        const higher=[...paces,10].find(n=>n>pace);
+        if(higher){reset();return higher}
+      }
+    } finally {
+      Object.assign(history,{key:prior,samples,retry:!!track.needsRetry});
+    }
+  }
+  track.needsRetry=history.retry===true;
+  return track;
+}
+
+export function stageSuggestion({mode,correct,total,distinct,talk,full,band}){
+  if(total<5 || correct*100<=paceBounds(band)[1]*total || distinct<4)return '';
+  if(mode==='words')return 'recall';
+  if((mode==='recall' || mode==='full') && talk)return 'talk';
+  if((mode==='recall' || mode==='gap') && full)return 'full';
+  return '';
 }

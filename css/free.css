@@ -80,3 +80,9 @@ body .lex-quiz .save-word,#v-lexicon .save-word,body .save-word:not(.go){font:70
 .free-book .book-filter[aria-pressed=true]{background:var(--teal);color:white}
 .free-book h4{display:flex;gap:6px;align-items:center;justify-content:space-between;color:var(--teal);font-size:15px}
 .free-book .book-extra{flex:none}
+.book-links{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+dialog :is(.book-links,.book-related) > button[type=button]{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:7px 12px;
+  background:#d5f3ed;color:#00594f;border-radius:14px;font:900 14px/1.2 Nunito,sans-serif;
+}
+.book-links button::after{content:'›';font-size:20px;line-height:1}

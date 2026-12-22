@@ -137,6 +137,28 @@ for (const {id,items} of packs) {
   });
 }
 
+test('several infinitives and tenses include each available pair, even across levels',()=>{
+  const st=load();
+  const settings={flowInf:'buscar+salir+buscar+absent',flowTense:'pres+pret+fut'};
+  const selected=activeFilters('run',settings);
+  assert.deepEqual(selected,{inf:'buscar+salir',tense:'pres+pret'});
+  const cards=packs[0].items.filter(c=>c.es==='buscar');
+  const flow=createFlow('run',st,{...selected,cards,level:1,random:seeded(17)});
+  for(const mode of ['gap','full']){
+    const used=new Set();
+    for(let i=0;i<12;i++){
+      const turn=flow.next(mode);
+      assert.ok(!turn.fallback);
+      used.add(turn.row.inf+'|'+turn.row.tense);
+      flow.record(turn,'right');
+    }
+    assert.deepEqual(used,new Set(['buscar|pret','salir|pres']));
+  }
+  assert.equal(flow.next('recall').card.es,'buscar');
+  assert.deepEqual(activeFilters('run',{...settings,flowTense:'pret'}),{inf:'buscar',tense:'pret'});
+  assert.deepEqual(activeFilters('run',{flowInf:'salir',flowTense:'fut'}),{inf:'salir',tense:''});
+});
+
 test('revisit a missed or assisted prompt after two other tasks in a different sentence',()=>{
   for(const outcome of ['miss','help']) {
     const flow=createFlow('run',load(),{random:seeded(32),inf:'hacer'});
@@ -415,7 +437,7 @@ test('a successful Mix learner can complete all stages across three days without
   }
 });
 
-test('three confirmed Mix target misses in five scored answers offer a slower pace only once',()=>{
+test('repeated misses in Mix slow intake only on a failed retry and only once',()=>{
   const flow=createFlow('run',load(),{pace:4,random:seeded(7)});
   function answer(outcome,targetOutcome,mode='mix'){
     const task=flow.next(mode);
@@ -426,7 +448,11 @@ test('three confirmed Mix target misses in five scored answers offer a slower pa
   for(let i=0;i<5;i++)assert.equal(answer('miss',null,'words'),undefined);
   for(const value of ['right','self','help']) assert.equal(answer('miss',value),undefined);
   for(const value of ['miss','right','miss','right']) assert.equal(answer(value),undefined);
-  assert.equal(answer('miss'),2);
+  assert.equal(answer('miss'),undefined);
+  const retry=flow.next();
+  assert.ok(retry.retry);
+  flow.record(retry,'miss');
+  assert.equal(flow.suggestPace(),2);
   for(let i=0;i<15;i++)assert.equal(answer('miss'),undefined);
   const slow=createFlow('coffee',load(),{pace:2});
   for(let i=0;i<20;i++){

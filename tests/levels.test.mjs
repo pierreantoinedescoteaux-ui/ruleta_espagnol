@@ -184,3 +184,58 @@ test('abandoned scenes advance the conversation once on entry and grant no credi
   assert.equal(q.sequence(),2);
   assert.equal(q.startConversation(),2);
 });
+
+test('an award during a word pass keeps the conversation in that level, then releases the new vocabulary',()=>{
+  const st=load(), p=progression(run,st);
+  const {cards}=p.scope();
+  for(const c of cards)respond(p,c,1,'words','help');
+  for(const c of cards.slice(0,16))respond(p,c);
+  assert.ok(p.record({type:'recall',targets:[cards[16]],outcome:'right',day:'2026-03-01',keepLevel:true}));
+  assert.equal(p.info().level,1);
+  assert.equal(p.info().recommended,2);
+  assert.equal(progression(run,importData(exportData(st))).scope().level,2);
+  respond(p,cards[3],1,'talk');
+  assert.equal(current(p,1).samples.talk,1);
+  assert.equal(current(p,2).samples.talk,0);
+  assert.equal(p.finishPass(),true);
+  assert.equal(p.scope().level,2);
+  assert.ok(p.scope().cards.length>cards.length);
+  assert.equal(p.finishPass(),false);
+});
+
+test('dialogue coverage survives sessions without counting a choice as independent use or raising a level',()=>{
+  const st=load(), p=progression(run,st);
+  const [a,b]=p.scope().cards;
+  assert.equal(p.dialogueCoverage().remaining.length,p.scope().cards.length);
+  const before=p.info();
+  p.usedInDialogue([a],[],false);
+  assert.deepEqual(p.dialogueCoverage().guided,[a]);
+  p.usedInDialogue([a],[],true);
+  p.usedInDialogue([],[a.es,b.es],false);
+  assert.deepEqual(p.info(),before);
+  const again=progression(run,importData(exportData(st)));
+  const {guided,solo,remaining,total}=again.dialogueCoverage();
+  assert.deepEqual(solo,[a]);
+  assert.deepEqual(guided,[b]);
+  assert.equal(remaining.length,total-2);
+  assert.equal(progression(coffee,st).dialogueCoverage().solo.length,0);
+  again.choose(2);
+  assert.equal(again.dialogueCoverage().total,again.scope().cards.length);
+});
+
+test('a pending automatic conversation can resume after the last recall earned a new level',()=>{
+  const st=load(),p=progression(run,st);
+  const {cards}=p.scope();
+  for(const c of cards)respond(p,c,1,'words','help');
+  for(const c of cards.slice(0,17))respond(p,c);
+  const again=progression(run,importData(exportData(st)));
+  assert.equal(again.info().level,2);
+  again.resumePass(1);
+  assert.equal(again.info().level,1);
+  assert.equal(again.info().recommended,2);
+  again.finishPass();
+  assert.equal(again.info().level,2);
+  again.choose(3);
+  again.resumePass(1);
+  assert.equal(again.info().level,3);
+});

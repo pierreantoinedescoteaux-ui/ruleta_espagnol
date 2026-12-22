@@ -4,8 +4,8 @@ import { allows, feedbackExample } from './group-practice.js';
 import { needsArticle } from './review.js';
 import { targetLabel } from './target-kind.js';
 import { playAnswer } from './playback.js';
-import { repairButton } from './recall.js';
-import { contextNotice, renderCorrection } from './correction.js';
+import { observeRecall, repairButton } from './recall.js';
+import { contextNotice, renderCorrection, recallResult } from './correction.js';
 import { quickWord, voiceChoices, voiceInput } from './voice-input.js';
 
 function add(parent,tag,text,cls=''){
@@ -103,6 +103,8 @@ export function mountPlacement({dialog,body},pack,st,save,progress,onPractice,sh
       }
       stop?.();
       const sample=!cue.full && feedbackExample(st,card);
+      observeRecall(st,card,cue.full || card.es,card.example && card.translation && sample?.example,
+        result==='right'?text:'');
       save();
       bar.max=plan.size;
       bar.value=plan.completed;
@@ -110,8 +112,9 @@ export function mountPlacement({dialog,body},pack,st,save,progress,onPractice,sh
       form.remove();
       const feedback=add(body,'section','','quiz-panel'+(result==='right'?'':' revise'));
       feedback.setAttribute('role','status');
-      add(feedback,'b',labels[result]);
+      if(result!=='amber')add(feedback,'b',labels[result]);
       if(result==='context')renderCorrection(feedback,text,cue.full);
+      else if(result==='amber')renderCorrection(feedback,text,recallResult(text,card).expected,true);
       else if(result==='miss' && text)renderCorrection(feedback,text,card.es);
       else if(!cue.gap)add(feedback,'strong',card.es,'target').lang='es';
       if(cue.full){
@@ -131,7 +134,7 @@ export function mountPlacement({dialog,body},pack,st,save,progress,onPractice,sh
     }
   }
   function recap(){
-    const {known,weak,untested,context,pending,results}=plan.summary();
+    const {known,weak,untested,context,corrected,pending,results}=plan.summary();
     heading(pack.title+' · Bilan',results.size?known.length+' / '+results.size+' sans aide':'Test en attente');
     bar.hidden=true;
     const note=results.size?'Tes réponses sont enregistrées. Les niveaux se valident en pratique.':'Aucune réponse enregistrée dans ce test.';
@@ -148,6 +151,7 @@ export function mountPlacement({dialog,body},pack,st,save,progress,onPractice,sh
       }
     }
     list('Acquis',known,'known');
+    if(corrected.length)list('Acceptés avec correction',corrected,'corrected');
     list('Fragiles',weak,'weak');
     if(context.length)repairButton(body,st,save,plan.repairs);
     list('Non testés',untested,'untested');

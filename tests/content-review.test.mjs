@@ -33,6 +33,7 @@ test('startup and checks report related candidates and deletions without rewriti
     'changed b · Gym · Jambes et pieds (high)',
     'added d · Café',
     'deleted c · Ancien',
+    'Before acceptance · docs/CONTENT-CHECKS.md · sense, forms, links, replay and credit.',
   ]);
   assert.equal(cli('--check'),1);
   assert.equal(read(),original);

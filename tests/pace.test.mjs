@@ -126,7 +126,7 @@ test('prior history and a weak word leave room for new private and mixed targets
   assert.deepEqual(st.topicProgress,{});
 });
 
-test('a faster preset requires sustained success, remaining supply and consent',()=>{
+test('a faster preset requires sustained success and available words, and stays separate from mastery',()=>{
   const st=load(), p=progression(run,st);
   const flow=createFlow(run.id,st,p.scope());
   for(let i=0;i<4;i++){
@@ -134,7 +134,7 @@ test('a faster preset requires sustained success, remaining supply and consent',
     assert.equal(flow.suggestPace(),undefined);
   }
   for(let i=1;i<=5;i++){
-    flow.record(flow.next(),'right');
+    flow.record(flow.next('words'),'right');
     assert.equal(flow.suggestPace(),i===5?7:undefined);
   }
   assert.equal(p.pace(),4);

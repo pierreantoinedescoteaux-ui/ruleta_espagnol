@@ -1,6 +1,20 @@
+import { SUBJECTS } from './verbs.js';
+
 // Each cue is a pair: the learner sees the same situation before and after recall.
 // A second pair adds variety without combining unrelated times and places.
 const cues = {
+  organizar: ['organiser', 'una carrera', 'une course', 'una salida', 'une sortie'],
+  atender: ['servir', 'a un cliente', 'un client', 'a los clientes', 'les clients'],
+  desacelerar: ['ralentir', 'en la cuesta', 'dans la montée', 'al final', 'à la fin'],
+  parar: ['s’arrêter', 'para tomar agua', 'pour boire de l’eau', 'en el puente', 'sur le pont'],
+  correr: ['courir', 'por el parque', 'dans le parc', 'con el grupo', 'avec le groupe'],
+  trotar: ['trottiner', 'a paso suave', 'à une allure tranquille', 'junto al río', 'au bord de la rivière'],
+  estirar: ['étirer', 'las piernas', 'les jambes', 'los brazos', 'les bras'],
+  calentar: ['s’échauffer', 'antes de correr', 'avant de courir', 'con el equipo', 'avec l’équipe'],
+  gustar: ['plaire', 'al público', 'au public', 'al jurado', 'au jury'],
+  quedar: ['retrouver', 'con Ana a las seis', 'Ana à six heures', 'con el grupo en el parque', 'le groupe au parc'],
+  probar: ['goûter', 'el café', 'le café', 'la sopa', 'la soupe'],
+  despertar: ['réveiller', 'al bebé', 'le bébé', 'a los niños', 'les enfants'],
   ser: ['faire', 'parte del grupo', 'partie du groupe', 'parte del equipo', 'partie de l’équipe'],
   estar: ['être', 'en Medellín', 'à Medellín', 'en la playa', 'à la plage'],
   tener: ['avoir', 'hambre', 'faim', 'tiempo libre', 'du temps libre'],
@@ -101,6 +115,10 @@ const people = {
 
 // Present, past participle, future stem. Regular -er forms are derived below.
 const verbs = {
+  servir: ['sers sers sert servons servez servent', 'servi', 'servir'],
+  ralentir: ['ralentis ralentis ralentit ralentissons ralentissez ralentissent', 'ralenti', 'ralentir'],
+  courir: ['cours cours court courons courez courent', 'couru', 'courr'],
+  plaire: ['plais plais plaît plaisons plaisez plaisent', 'plu', 'plair'],
   être: ['suis es est sommes êtes sont', 'été', 'ser'],
   avoir: ['ai as a avons avez ont', 'eu', 'aur'],
   faire: ['fais fais fait faisons faites font', 'fait', 'fer'],
@@ -152,7 +170,7 @@ const verbs = {
   rendre: ['rends rends rend rendons rendez rendent', 'rendu', 'rendr'],
 };
 
-function french(inf, tense, subject) {
+function french(inf, tense, subject, prefix) {
   const [pronoun, i] = people[subject];
   const verb = inf.replace(/^s(?:e |’)/, '');
   const reflexive = inf !== verb ? ['me ', 'te ', 'se ', 'nous ', 'vous ', 'se '][i] : '';
@@ -175,7 +193,7 @@ function french(inf, tense, subject) {
   } else {
     form = reflexive + (present ? present.split(' ')[i] : stem + ['e', 'es', 'e', 'ons', 'ez', 'ent'][i]);
   }
-  return (pronoun + ' ' + form).replace(/\b(je|me|te|se) (?=[aeiouéê])/g, (_, word) => word[0] + '’');
+  return ((prefix ?? pronoun) + ' ' + form).replace(/\b(je|me|te|se) (?=[aeiouéê])/g, (_, word) => word[0] + '’');
 }
 
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
@@ -195,7 +213,50 @@ export const verbExchanges = {
   },
 };
 
-export function example(v, tense, { s }, form, variant = Math.floor(Math.random() * 2)) {
+// The item being priced or the body part determines Spanish agreement.
+// Even on the usted(es) row the French subject is a noun, never « vous ».
+const nounSubjects = {
+  costar: {
+    2: [['el desayuno', 'le petit-déjeuner'], ['el pasaje', 'le billet de transport']],
+    4: [['dos cafés', 'deux cafés'], ['los pasajes', 'les billets de transport']],
+    usage: 'Pour un prix, accorde le verbe avec ce qu’on achète.',
+    model: '« ¿Cuánto cuesta? » (Combien ça coûte ?)',
+  },
+  doler: {
+    2: [['la cabeza', 'à la tête'], ['la rodilla', 'au genou']],
+    4: [['las piernas', 'aux jambes'], ['los brazos', 'aux bras']],
+    usage: 'Pour une douleur, accorde le verbe avec la partie du corps.',
+    model: '« Me duele la cabeza. » (J’ai mal à la tête.)',
+  },
+};
+
+function nounExample(inf, tense, subject, form, variant) {
+  const data = nounSubjects[inf];
+  const person = subject.f ?? SUBJECTS.find(p => p.s === subject.s)?.f;
+  if (!data[person]) {
+    // Leave the cloze empty outside the usual construction. A different
+    // form is a usage note only, never the target in sentence practice.
+    const before = subject.s + ' ';
+    return { before, after: '', es: before + form,
+      fr: 'Forme rare. ' + data.usage + ' ' + data.model, vocabulary: data.usage };
+  }
+  const [noun, meaning] = data[person][variant];
+  const price = inf === 'costar';
+  const before = price ? '¿Cuánto ' : 'Me ';
+  const after = ' ' + noun + (price ? '?' : '.');
+  const fr = price
+    ? french('coûter', tense, person === 2 ? 'él' : 'ellos', 'Combien') + ' ' + meaning + ' ?'
+    : cap(french('avoir', tense, 'yo')) + ' mal ' + meaning + '.';
+  const vocabulary = price ? noun + ' = ' + meaning
+    : noun.split(' ').at(-1) + ' = ' + meaning.split(' ').at(-1);
+  return { before, after, es: before + form + after, fr, vocabulary };
+}
+
+export const hasExample=inf=>Object.hasOwn(cues,inf) || Object.hasOwn(nounSubjects,inf);
+
+export function example(v, tense, subject, form, variant = Math.floor(Math.random() * 2)) {
+  if (Object.hasOwn(nounSubjects, v.inf)) return nounExample(v.inf, tense, subject, form, variant);
+  const { s } = subject;
   const exchange=verbExchanges[v.inf];
   const turn=!variant && exchange?.tense===tense && exchange.lines.find(row=>row.subject===s);
   if(turn){

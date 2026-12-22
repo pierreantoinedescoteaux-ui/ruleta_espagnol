@@ -1,14 +1,29 @@
+import { tagFeedback } from './feedback.js';
+import { trackPart, showPartPractice } from './part-practice.js';
 import { roundLength } from './rounds.js';
+import { observeSentence } from './sentence-memory.js';
 import { countPractice } from './store.js';
 import { feedbackExample } from './group-practice.js';
 import { wordCue, showGap, progressiveHint } from './word-cue.js';
 import { repairModel, queueRepair } from './repairs.js';
-import { contextNotice, renderCorrection, supportingError } from './correction.js';
+import { acceptedAccent, contextNotice, renderCorrection, recallResult } from './correction.js';
 import { playAnswer } from './playback.js';
-import { checkRecall, checkWord, needsArticle, recordWord } from './review.js';
+import { checkWord, needsArticle, recordWord } from './review.js';
 import { keyFor, starButton } from './stars.js';
 import { voiceInput, quickWord } from './voice-input.js';
 import { hasVoice, speak, sfx } from './audio.js';
+
+// A completed model is exposure, not proof that the learner produced
+// the visible words. Give contextual evidence only for a whole, unaided
+// answer. The focus card has its own independent schedule.
+export function observeRecall(st,card,model,sample,answer) {
+  const options={exclude:card};
+  if(model.includes(' '))observeSentence(st,model,options);
+  if(sample && sample!==model)observeSentence(st,sample,options);
+  if(answer && answer.trim().includes(' ') && checkWord(answer,{es:model})==='exact'){
+    observeSentence(st,model,{...options,kind:'context'});
+  }
+}
 
 // This short queue drills one word in context. It cannot award recall for
 // the full sentence or feed another repair into the same queue.
@@ -50,7 +65,8 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
   const bar = modal.querySelector('progress');
   bar.max = queue.length;
   bar.value = 0;
-  let stop, correct = 0;
+  let stop, correct = 0, helped = false;
+  modal.addEventListener('studyhelp',()=>{helped=true});
   const again = [];
   const phrases=new Set();
   modal.querySelector('header button').onclick = () => modal.close();
@@ -80,6 +96,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
   function next(studied=false) {
     window.speechSynthesis?.cancel();
     const card = queue[bar.value];
+    tagFeedback(modal,{mode:repair?'repair':'recall',word:card?.id,turn:card && bar.value+1});
     if (!card) {
       heading(repair?'Bilan':'Sans indice',correct+' / '+queue.length);
       repairButton(body,st,persist,phrases);
@@ -140,26 +157,33 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
     clue.setAttribute('role','status');
     const submit = add(form,'button','Vérifier','quiz-next');
     submit.type = 'submit';
-    let helped = false, answered = false;
-    const reveal = (text, rating, immediate=false) => {
+    helped=false;
+    let answered=false;
+    const reveal = (text, result, immediate=false) => {
       if (answered) return;
       answered = true;
       stop();
-      const exact = rating === 'exact';
+      const {right,amber}=result;
+      const exact=right && !amber;
       const sample=repair || cue.full ? card : feedbackExample(st,card);
       const unaided = exact && !helped;
-      const other=!exact && !repair && supportingError(text,card);
-      if (unaided) correct++;
-      else if(!other)again.push(card);
+      const other=result.scope==='other' && result;
+      if (right && !helped) correct++;
+      else if(!other && !amber)again.push(card);
       if (text.trim()) countPractice(st);
+      if(!repair)trackPart(st,{type:'recall',card},result,{assisted:helped,repairs:phrases});
       if(other){
         queueRepair(st,other.expected,other.comparison,card.translation,phrases);
+      } else if(amber){
+        if(!repair)recordWord(st,card,'corrected');
       } else if (!repair) {
-        recordWord(st,card,unaided ? 'recalled' : 'help');
+        recordWord(st,card,unaided ? 'recalled' : !right && !helped && text.trim() ? 'miss' : 'help');
         onAttempt?.('recall', card, unaided ? 'right' : helped || !text ? 'help' : 'miss');
       } else if (unaided) {
         st.repairs = st.repairs.filter(row=>row.target!==card.es || row.cue!==card.cue);
       }
+      const model=repair || cue.full ? card.example : card.es;
+      observeRecall(st,card,model,sample.example,unaided && !studied ? text : '');
       persist();
       bar.value++;
       form.remove();
@@ -169,13 +193,13 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
         add(feedback,'b',contextNotice);
         renderCorrection(feedback,text,other.expected);
       } else if (text && !exact) {
-        const model=repair && /\s/.test(text.trim()) ? card.example : card.es;
-        renderCorrection(feedback,text,model);
+        const correction=result.expected || (repair && /\s/.test(text.trim()) ? card.example : card.es);
+        renderCorrection(feedback,text,correction,amber);
       } else {
         add(feedback,'b',exact ? (helped ? 'Trouvé avec un indice' : '¡Muy bien! · Très bien !') : 'À retenir');
         if(!cue?.gap)add(feedback,'strong',card.es,'target').lang = 'es';
       }
-      playAnswer(repair || cue.full ? card.example : card.es);
+      playAnswer(model);
       if(other)body.querySelector('.word-gap').remove();
       else if(cue?.full)body.querySelector('.word-gap').textContent=cue.full;
       else{
@@ -185,25 +209,31 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       if (card.tip && !exact && !other) add(feedback,'p',card.tip,'recall-tip');
       if (hasVoice()) add(feedback,'button','Écouter').onclick = () => speak(cue?.full || [card.es,sample.example].filter(Boolean),st.settings.rate);
       if(!repair && !card.contextOnly) feedback.append(starButton(card));
-      if (!repair && !other) {
+      if (!repair && !other && !amber) {
         const due = st.wordReview[keyFor(card)].due;
         const date = new Date(due).toDateString() === new Date().toDateString()
           ? new Date(due).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})
           : new Date(due).toLocaleDateString('fr-CA',{day:'numeric',month:'short'});
-        add(body,'p',unaided ? 'Prochain rappel · '+date : 'À reprendre dans 10 minutes','recall-date');
+        add(body,'p',unaided ? 'Prochain rappel · '+date : due<=Date.now() ? 'À reprendre' : 'À reprendre dans 10 minutes','recall-date');
       }
+      const isolated=showPartPractice(body,st,result,persist);
       const go = add(body,'button',bar.value===queue.length ? 'Voir le bilan' : 'Continuer','quiz-next');
-      if(exact && immediate)go.dataset.advance='spoken';
+      if(isolated)go.dataset.advance='off';
+      else if(exact && immediate)go.dataset.advance='spoken';
       go.onclick = ()=>next();
       go.focus({preventScroll:true});
       modal.scrollTop = 0;
-      if (exact) {
+      if (right) {
         sfx.ok();
         window.dispatchEvent(new CustomEvent('answer-feedback',{detail:{right:true}}));
       } else sfx.miss();
     };
-    const rate=text=>repair && checkWord(text,{es:card.example})==='exact'
-      ? 'exact' : repair ? checkWord(text,card) : checkRecall(text,card);
+    const rate=text=>{
+      if(!repair)return recallResult(text,card);
+      const expected=/\s/.test(text.trim())?card.example:card.es;
+      const amber=acceptedAccent(text,expected);
+      return {expected,amber,right:amber || checkWord(text,{es:expected})==='exact'};
+    };
     form.onsubmit = e => {
       e.preventDefault();
       const text = field.value.trim();
@@ -213,14 +243,14 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       field.value = text;
       const rating = rate(text);
       // An uncertain transcript remains editable without recording a miss.
-      if (rating !== 'exact') return false;
+      if (!rating.right) return false;
       reveal(text,rating,immediate);
       return true;
     },'es',true,{quick:repair || cue.gap ? undefined : quickWord(card.es),targets:repair?[card.es,card.example]:cue.targets});
     const actions = add(form,'div','','recall-actions');
     const hint = add(actions,'button','Un indice');
     progressiveHint(hint,clue,card.es,()=>{helped=true});
-    add(actions,'button','Voir la réponse').onclick = () => reveal('','miss');
+    add(actions,'button','Voir la réponse').onclick = () => reveal('',{right:false});
   }
   document.body.append(modal);
   modal.showModal();

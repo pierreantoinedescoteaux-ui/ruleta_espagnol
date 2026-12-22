@@ -2,9 +2,13 @@
 
 **[Review requests and fixes](docs/REVIEW.md)** · Find a change, check where to try it and reply with its ID.
 
-**[Install Ruleta · Vuelta 1.39.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)**
+**[Install Ruleta · Ritmo 1.45.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)**
 
 Open the link in Chrome on Android and select **⋮ → Add to Home screen → Install**. In Safari on iPhone, select **Share → Add to Home Screen**. Wait for the first online load to finish before trying it offline.
+
+**Report a problem or a useful feature** · Tap **?** or the exercise menu **☰**, then **👎** or **👍**. Add a note if useful. The rating and edits save immediately on this device, even offline. Tap **Terminé** to return. From **Réglages → Mes retours**, search by word, topic or ID. Tap a report to edit or remove it. Expand **Repères** to see the page and available exercise identifiers. **Télécharger** exports the visible reports as one text file. Clear the search to export everything. **Copier** and, on supported phones, **Partager** are also available.
+
+Reports stay in this browser until you choose to share them. The export includes the date, app version, rating, screen, available exercise cue and note. Review the text for personal content before sharing. There is no automatic upload. Reports are separate from progress backups and can be lost if site data is cleared.
 
 Progress stays in the current browser on this site. To move from a private preview, use **Réglages → Sauvegarde → Exporter** there, then **Importer** on this site. Back up any existing progress first. Import replaces progress and turns off automatic microphone activation.
 

@@ -1,0 +1,51 @@
+# Finding subcategories in the bilingual dictionary
+
+**Use WordNet to suggest categories for review.** Keep the [bilingual dictionary](DICTIONARY.md) as the source of learner-facing meanings. Run the [probe](../scripts/lexical-probe.py) offline during content preparation. It writes nothing, adds no mobile files and never touches personal vocabulary.
+
+## Trial with the current dictionary
+
+13,566 of 17,868 local noun rows have at least one Spanish noun match in the Multilingual Central Repository (MCR). A WordNet synset groups words for a particular meaning. Its ID links Spanish MCR to French WOLF and to the Princeton 3.0 noun hierarchy. The verified path **animal → chordate → vertebrate → bird** can appear as **Animaux → Oiseaux** on a small screen.
+
+| Branch, including root | Spanish hits | Single shared sense | Ambiguous | Elsewhere | No exact pair |
+|---|---:|---:|---:|---:|---:|
+| Animals | 875 | 255 | 119 | 46 | 455 |
+| ↳ Birds | 244 | 71 | 23 | 14 | 136 |
+| ↳ Mammals | 297 | 96 | 44 | 18 | 139 |
+| ↳ Insects | 78 | 22 | 9 | 5 | 42 |
+| Body parts | 571 | 108 | 105 | 82 | 276 |
+
+Each row counts dictionary entries whose Spanish noun has at least one sense in that branch. Counts overlap across branches. Intersect **all** Spanish and French noun senses before checking membership. Compare complete glosses after Unicode normalization, case folding and replacing underscores with spaces. Retain accents. Follow only noun “is a” pointers, excluding “part of”. These are candidates, with no measured precision or automatic approval.
+
+- **Single** means just one shared sense, inside the branch. Three of the four [current bird labels](../js/taxonomy.js) have such a match in the dictionary. They are *colibrí*, *tucán* and *cóndor*. Check register and usefulness before proposing new cards.
+- **Ambiguous** includes *loro / perroquet* (bird or imitator), *pollo / poulet* (bird or meat) and *rodilla / genou* (joint or trouser knee). Keep the original Spanish, French and part of speech together. Review the example and any source tags.
+- **Elsewhere** means the shared senses all fall outside the branch. *Flamenco / flamant* supports birds. *Flamenco / flamenco* points to music or dance.
+- **No exact pair** includes longer definitions such as the entry for *pájaro*. Keep these available for review without assigning a sense. A missing match provides no evidence against a category.
+
+**Use case is separate.** Deciding which body parts help in a running dialogue needs a reviewed link between the activity, action and meaning. A noun hierarchy alone cannot infer a gym conversation, grammatical compatibility, regional register or difficulty. Keep mastery attached to the reviewed meaning when including it in several collections.
+
+## Reproduce outside the repository
+
+Use Python 3.11+, curl and tar. From the repository root run
+
+```sh
+dir=$(mktemp -d)
+omw=https://raw.githubusercontent.com/omwn/omw-data/406bf83b3c507a3d1f26e88252d5d66893fd36bf/wns
+curl -fLsS "$omw/mcr/wn-data-spa.tab" -o "$dir/wn-data-spa.tab"
+curl -fLsS "$omw/fra/wn-data-fra.tab" -o "$dir/wn-data-fra.tab"
+curl -fLsS "$omw/mcr/LICENSE" -o "$dir/MCR-LICENSE"
+curl -fLsS "$omw/fra/LICENSE" -o "$dir/WOLF-LICENSE.html"
+curl -fLsS https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz -o "$dir/wn.tar.gz"
+tar -xOf "$dir/wn.tar.gz" dict/data.noun > "$dir/data.noun"
+python3 scripts/lexical-probe.py "$dir" --show bird --words colibrí tucán cóndor loro pollo flamenco
+python3 scripts/lexical-probe.py "$dir" --show body --words rodilla brazo hombro
+```
+
+The script verifies the SHA-256 digest of each input. Keep the offsets pinned to WordNet 3.0. To probe a new category, confirm its intended noun meaning, add that offset to ROOTS, and review false positives and omissions against known examples.
+
+## Sources and reuse
+
+- [Open Multilingual Wordnet snapshot](https://github.com/omwn/omw-data/tree/406bf83b3c507a3d1f26e88252d5d66893fd36bf) and [per-language citations](https://github.com/omwn/omw-data/blob/406bf83b3c507a3d1f26e88252d5d66893fd36bf/index.toml). Francis Bond and Ryan Foster (2013), [Linking and extending an open multilingual wordnet](https://aclanthology.org/P13-1133/).
+- [Spanish MCR](https://github.com/omwn/omw-data/tree/406bf83b3c507a3d1f26e88252d5d66893fd36bf/wns/mcr). Aitor Gonzalez-Agirre, Egoitz Laparra and German Rigau (2012), *Multilingual Central Repository version 3.0*. Spanish data use CC BY 3.0. Retain attribution and identify modifications. The English graph has separate terms.
+- [Princeton WordNet 3.0](https://wordnet.princeton.edu/license-and-commercial-use). Keep the full copyright, notices and disclaimer included in the data file with any copies or modifications.
+- [WOLF French](https://github.com/omwn/omw-data/tree/406bf83b3c507a3d1f26e88252d5d66893fd36bf/wns/fra). Benoît Sagot and Darja Fišer (2008), *Building a free French wordnet from multilingual resources*. CeCILL-C 1.0. Use it locally for cross-checks. Review redistribution and modification obligations before shipping derived links, especially alongside CC BY-SA 4.0 dictionary data. No source tables are bundled here.
+- [Wikidata structured data](https://www.wikidata.org/wiki/Wikidata:Licensing) uses CC0. A spot check of [bird](https://www.wikidata.org/wiki/Special:EntityData/Q5113.json) returned *aves* and *oiseau*. [Cat](https://www.wikidata.org/wiki/Special:EntityData/Q146.json) returned *gato doméstico* and *chat*. Useful for known concepts and alternate labels. These labels may differ in number or specificity and do not directly resolve local word senses.

@@ -1,8 +1,13 @@
-import { compareAnswer } from './correction.js';
+import { creditDialogueForm } from './flow-feedback.js';
+import { applyParts, dialogueParts, showParts } from './answer-parts.js';
+import { observeSentence } from './sentence-memory.js';
+import { acceptedAccent, compareAnswer } from './correction.js';
 import { hasVoice, speak, sfx } from './audio.js';
 import { playAnswer } from './playback.js';
 import { choiceIndex, pauseVoice, voiceInput } from './voice-input.js';
 import { verbButton } from './verb-sheet.js';
+import { TENSES } from './verbs.js';
+import { observe as observeWord } from './review.js';
 
 function add(parent,tag,name,text='') {
   const el=document.createElement(tag);
@@ -23,11 +28,14 @@ function button(parent,name,label,action) {
 // guess to commit a different plan, or infer a new fact from unknown prose.
 export function matchIntent(turn,text,candidates=[]) {
   const labels=turn.options.map(option=>[option.es,...(option.alternatives || [])]);
-  const matches=(phrase,variants)=>choiceIndex(phrase,variants)>=0;
-  const index=labels.findIndex(variants=>matches(text,variants));
-  if (index<0) return -1;
-  const conflicts=labels.some((variants,i)=>i!==index && [text,...candidates].some(p=>matches(p,variants)));
-  return conflicts ? -1 : index;
+  function matches(phrase){
+    const exact=labels.map(variants=>choiceIndex(phrase,variants)>=0);
+    return exact.some(Boolean) ? exact : labels.map(variants=>variants.some(model=>acceptedAccent(phrase,model)));
+  }
+  const main=matches(text);
+  const index=main.indexOf(true);
+  if(index<0 || main.lastIndexOf(true)!==index)return -1;
+  return candidates.some(p=>matches(p).some((hit,i)=>hit && i!==index)) ? -1 : index;
 }
 
 // A spelling suggestion can explain a typo. It never resolves a decision.
@@ -95,15 +103,106 @@ export function replyDelay(turn,candidates) {
   if(matchIntent(turn,text,candidates)>=0 || farewellIntent(turn,text,candidates))return 800;
 }
 
-export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
+// The menu already recorded exposure. Only a submitted utterance can add
+// evidence of use, and an assisted reply cannot establish verb recall.
+export function replyEvidence(st,turn,text,assisted) {
+  if(!text)return;
+  if(!assisted)creditDialogueForm(st,turn.grammar,text);
+  return observeSentence(st,text,{kind:assisted?'guided':'context'});
+}
+
+// The live conversation, including speech and capture, waits for the choice.
+// Both routes use the original draw and the same pending turn.
+export function prepareDialogue(panel,scene,st,save,{rows,terms},practice,start) {
+  const host=add(panel,'section','dialogue-prep');
+  const head=add(host,'h2','','Avant le dialogue');
+  head.tabIndex=-1;
+  head.focus({preventScroll:true});
+  const groups=new Map();
+  for(const row of rows){
+    if(!groups.has(row.tense))groups.set(row.tense,[]);
+    groups.get(row.tense).push(row);
+  }
+  for(const [tense,forms] of groups){
+    const count=forms.length;
+    add(host,'p','prep-count',count+(count>1?' formes verbales au ':' forme verbale au ')+TENSES[tense].fr.split(' (')[0]);
+  }
+  if(terms.length)add(host,'p','prep-count',terms.length+(terms.length>1?' mots ou expressions':' mot ou expression'));
+  function begin() {
+    if(!host.isConnected)return;
+    window.speechSynthesis?.cancel();
+    host.remove();
+    start();
+  }
+  const learn=button(host,'quiz-next prep-start',rows.length?'Préparer mes réponses':'Découvrir les mots',study);
+  learn.dataset.advance='off';
+  button(host,'quiz-back prep-skip','Passer',begin);
+
+  function study() {
+    // If the lesson is interrupted, return to the still-unanswered turn.
+    const flags={prepared:true,assisted:true,reviewed:true};
+    scene.resume={...scene.resume,...flags};
+    scene.checkpoint?.(null,flags);
+    host.replaceChildren();
+    const title=add(host,'h2','','Réponses possibles');
+    title.tabIndex=-1;
+    title.focus({preventScroll:true});
+    function card(es,fr,meaning,row) {
+      const block=add(host,'div','prep-card');
+      const copy=add(block,'div','');
+      if(row)add(copy,'small','prep-lemma',[row.inf,row.fr].filter(Boolean).join(' · '));
+      const phrase=add(copy,'b','',es);
+      phrase.lang='es';
+      if(row){
+        const form=row.example.form;
+        const i=[...es.matchAll(/\p{L}+/gu)].find(m=>es.slice(m.index,m.index+form.length).toLowerCase()===form &&
+          !/\p{L}/u.test(es[m.index+form.length] || ''))?.index;
+        if(i>=0){
+          phrase.textContent=es.slice(0,i);
+          add(phrase,'mark','',es.slice(i,i+form.length));
+          phrase.append(es.slice(i+form.length));
+        }
+      }
+      add(copy,'small','',fr);
+      if(meaning)observeWord(st,meaning,'shown');
+      if(row)block.append(verbButton(row.inf,row));
+      if(hasVoice()){
+        const audio=button(block,'exchange-play','',()=>{pauseVoice();speak(es,st.settings.rate)});
+        audio.setAttribute('aria-label','Écouter · '+es);
+        audio.innerHTML='<svg width="22" height="22" aria-hidden="true"><use href="assets/symbols.svg#speaker-high"/></svg>';
+      }
+    }
+    for(const [tense,forms] of groups){
+      add(host,'h3','quiz-label',TENSES[tense].fr);
+      for(const row of forms)card(row.example.es,row.example.fr,row.card,row);
+    }
+    if(terms.length)add(host,'h3','quiz-label','Vocabulaire');
+    for(const term of terms)card(term.es,term.fr,term);
+    const footer=add(host,'footer','');
+    if(rows.length)button(footer,'quiz-back prep-practice','Pratiquer les verbes',()=>practice(rows,begin));
+    const go=button(footer,'quiz-next prep-finish','Commencer le dialogue',begin);
+    go.dataset.advance='off';
+    save();
+  }
+}
+
+export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
   const dialog=panel.closest('dialog');
   const root=add(panel,'div','exchange');
   const history=[];
+  function observe(lines,kind='shown') {
+    const cards=lines.flatMap(line=>observeSentence(st,line,{kind}));
+    save?.();
+    return cards;
+  }
   let attempted=false;
   const hits=new Set();
   const misses=new Set();
   let stopped=false, stopMic, restoreMic, number=0;
-  let missed=false, assisted=false, self=false;
+  let missed=!!scene.resume?.missed, assisted=!!scene.resume?.assisted, helped=false, self=!!scene.resume?.self;
+  number=scene.resume?.index || 0;
+  function markHelp(){assisted=helped=true;scene.checkpoint?.(null,{assisted,helped})}
+  dialog?.addEventListener('studyhelp',markHelp);
 
   // A table only pauses capture. Sprint may instead take ownership and
   // remove the old controls. Restore a manual button in that case only.
@@ -116,6 +215,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
     if (stopped) return;
     stopped=true;
     document.removeEventListener('close',onClose,true);
+    dialog?.removeEventListener('studyhelp',markHelp);
     stopMic?.();
     window.speechSynthesis?.cancel();
     root.remove();
@@ -127,6 +227,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
   function bubble(parent,line,who) {
     const node=add(parent,'div','exchange-line '+who);
     const words=add(node,'div','exchange-words');
+    if (node.classList.contains('exchange-accent')) add(words,'b','','Attention à l’accent');
     if (node.classList.contains('exchange-model')) add(words,'b','','Modèle · autoévaluation');
     if (node.classList.contains('exchange-correction')) add(words,'b','','Modèle · à revoir');
     if (node.classList.contains('exchange-equivalent')) add(words,'b','','Autre façon de le dire');
@@ -169,11 +270,12 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
   function finish() {
     const outcome=missed ? 'miss' : self ? 'self' : assisted ? 'help' : 'right';
     if (outcome==='right') window.dispatchEvent(new CustomEvent('answer-feedback',{detail:{right:true}}));
-    const next=button(root,'exchange-next quiz-next','Continuer',()=>{
+    const next=button(root,'exchange-next quiz-next',scene.length?'Voir le bilan':'Continuer',()=>{
       if (stopped) return;
       dispose();
       done(outcome,[...hits].filter(es=>!misses.has(es)),[...misses],attempted);
     });
+    next.dataset.advance='normal';
     next.focus({preventScroll:true});
   }
 
@@ -183,6 +285,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
     const lines=latest.slice();
     if (turn?.prompt) lines.push([turn.prompt,'exchange-prompt']);
     root.dataset.turn=String(++number);
+    if(scene.length && turn)add(root,'div','quiz-label',number+' / '+scene.length);
 
     if (history.length) {
       const fold=add(root,'details','exchange-earlier');
@@ -194,21 +297,33 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
     log.setAttribute('aria-live','polite');
     for (const [item,who] of lines) bubble(log,item,who);
     history.push(...lines);
-    if (lines.length) playAnswer(lines.map(([item])=>item.es));
+    const partner=lines.filter(([,who])=>!who.includes('exchange-mine'));
+    if(partner.length)observe(partner.map(([item])=>item.es));
+    // Keep the partner's reply in the same utterance. Mobile engines can
+    // lose a second queued utterance when the mic starts between lines.
+    if (lines.length) playAnswer(lines.map(([item])=>item.es).join(' '));
     if (!turn) {
       finish();
       frameTurn(log);
       return;
     }
 
+    helped=!!scene.resume?.reviewed || !!scene.resume?.helped && number===scene.resume.index+1;
+    let shown=false;
+    function showOptions() {
+      if(shown)return;
+      shown=true;
+      observe(turn.options.map(o=>o.es));
+    }
     const heading=add(root,'div','exchange-heading');
     const instruction=add(heading,'h2','exchange-goal',turn.instruction);
     instruction.tabIndex=-1;
+    scene.studyHelp?.(instruction,turn,markHelp);
     instruction.focus({preventScroll:true});
     if (turn.grammar) {
       const {inf,tense,person}=turn.grammar;
       const table=verbButton(inf,{tense,person,label:inf,onOpen:()=>{
-        assisted=true;
+        markHelp();
         window.speechSynthesis?.cancel();
       }});
       if (!table.disabled) add(heading,'div','exchange-grammar').append(table);
@@ -260,7 +375,8 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
     function openChoices(open) {
       if (open) {
         openFarewells(false);
-        assisted=true;
+        showOptions();
+        markHelp();
       }
       list.hidden=!open;
       toggle.setAttribute('aria-expanded',String(open));
@@ -284,7 +400,8 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
       bubble(log,phrase,'exchange-mine');
       const farewellReply=scene.tone==='polite'?{...goodbye,es:'¡Que le vaya bien!'}:goodbye;
       bubble(log,farewellReply,'exchange-reply');
-      playAnswer([phrase.es,farewellReply.es]);
+      observe([farewellReply.es]);
+      playAnswer(phrase.es+' '+farewellReply.es);
       // This is a voluntary exit. No scene choice, grade or checkpoint.
       // Misses already passed to onMiss stay recorded.
       const end=button(root,'exchange-leave-end quiz-next','Terminer',()=>{
@@ -299,9 +416,15 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
       });
       end.focus({preventScroll:true});
     }
-    function recordMiss() {
+    // Only a confirmed miss and an independent reply change the pace.
+    // Comparing a paraphrase or revealing the model is never a failed retry.
+    let tried=false;
+    function recordMiss(targets=turn.targets) {
+      scene.reportTurn?.(false,tried);
+      tried=true;
       missed=true;
-      for (const es of turn.targets || []) {
+      scene.checkpoint?.(null,{missed});
+      for (const es of targets || []) {
         if(!misses.has(es))onMiss?.(es);
         misses.add(es);
       }
@@ -309,9 +432,13 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
     function choose(index,validated=false,text='',corrected=false) {
       if (settled || stopped || !form.isConnected) return;
       pauseVoice();
-      if(!validated)attempted=true;
+      if(!validated && text)attempted=true;
       if (!allowed(index)) {
-        recordMiss();
+        // A known different intention can still share words with the
+        // requested one. Never flag those shared words as forgotten.
+        const phrase=s=>' '+s.normalize().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' ';
+        const given=phrase(text || turn.options[index].es);
+        if(text)recordMiss((turn.targets || []).filter(es=>!given.includes(phrase(es))));
         sfx.miss();
         compare('Cette réponse exprime une autre intention.');
         return;
@@ -319,15 +446,33 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
       const result=scene.choose(index);
       if (!result) return;
       settled=true;
-      if (!validated) for(const es of result.hits || [])hits.add(es);
-      if (corrected) recordMiss();
+      if (corrected && !tried) recordMiss();
       else if (validated) self=true;
       else sfx.ok();
       const option=turn.options[index];
+      const variants=[option.es,...(option.alternatives || [])];
+      const accented=text && choiceIndex(text,variants)<0 && variants.find(model=>acceptedAccent(text,model));
       const equivalent=text && choiceIndex(text,[option.es])<0;
-      const label=corrected ? ' exchange-correction' : validated ? ' exchange-model' : equivalent ? ' exchange-equivalent' : '';
-      const lines=[[option,'exchange-mine'+label]];
+      if(accented){
+        markHelp();
+        const plan=dialogueParts(turn,text);
+        if(plan?.clear)applyParts(st,plan,{assisted:true,dialogue:true});
+      }
+      if(text && !helped && !validated && !corrected)scene.reportTurn?.(true,tried);
+      if(validated)observe([option.es]);
+      else {
+        const used=replyEvidence(st,turn,accented || text,helped);
+        const solo=!helped;
+        if(used){
+          if(solo)for(const es of result.hits || [])hits.add(es);
+          scene.usedInDialogue?.(used,result.hits || [],solo);
+          save?.();
+        }
+      }
+      const label=accented ? ' exchange-accent' : corrected ? ' exchange-correction' : validated ? ' exchange-model' : equivalent ? ' exchange-equivalent' : '';
+      const lines=[[accented?{es:accented,fr:option.fr}:option,'exchange-mine'+label]];
       if (result.reply) lines.push([result.reply,'exchange-reply']);
+      scene.checkpoint?.(index,{assisted,missed,self});
       show(lines);
     }
     turn.options.forEach((option,index)=>{
@@ -340,11 +485,12 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
     function reveal(reason) {
       pauseVoice();
       openChoices(false);
-      assisted=true;
+      markHelp();
       notice.replaceChildren();
       const i=turn.target ?? 0;
       const model=turn.options[i];
       if (reason==='miss') recordMiss();
+      observe([model.es]);
       add(notice,'b','',turn.target==null?'Une réponse possible':'Modèle');
       const example=add(notice,'div','exchange-reference');
       add(example,'span','',model.es).lang='es';
@@ -354,34 +500,59 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
       button(notice,'exchange-edit','Réessayer',()=>{notice.replaceChildren();field.focus()});
       next.focus();
     }
-    function compare(message) {
+    function compare(message,spoken=false) {
       notice.replaceChildren();
       const hint=exchangeHint(turn,field.value);
       add(notice,'span','',message || hint.message);
+      // A rejected speech hypothesis is only a draft. A typed partial
+      // match may keep its strong words without failing the whole scene.
+      const text=field.value.trim();
+      const plan=!message && !spoken && dialogueParts(turn,text);
+      if(plan && !tried){
+        const guided=helped;
+        const options=showParts(notice,plan);
+        if(options){
+          markHelp();
+          if(hint.kind!=='typo')add(notice,'b','exchange-reference',plan.es).lang='es';
+          button(notice,'exchange-parts','Enregistrer et réessayer',()=>{
+            if(stopped || settled || tried || !options.isConnected)return;
+            tried=true;
+            applyParts(st,plan,{dialogue:true,assisted:guided});
+            if(plan.clear && !guided){
+              creditDialogueForm(st,turn.grammar,text);
+              observeSentence(st,plan.es,{kind:'context',matched:text});
+            }
+            save?.();
+            notice.replaceChildren();
+            field.focus();
+          });
+        }
+      }
       if (!message && hint.kind==='typo') {
-        assisted=true;
+        markHelp();
         add(notice,'b','exchange-reference',hint.model).lang='es';
         button(notice,'exchange-typo','Faute de frappe',()=>choose(hint.index,true));
       }
       const compare=button(notice,'exchange-self','Comparer',()=>{
         pauseVoice();
-        assisted=true;
+        markHelp();
         notice.replaceChildren();
         add(notice,'b','','Même sens ?');
         add(notice,'small','','Valide ta formulation avec le modèle correspondant ou modifie ta réponse.');
         const intents=add(notice,'div','exchange-intents');
+        observe(turn.options.filter((o,i)=>allowed(i)).map(o=>o.es));
         turn.options.forEach((option,index)=>{
           if (allowed(index)) optionButton(intents,option,()=>choose(index,true));
         });
         if (hint.kind!=='meaning' && hint.kind!=='typo' && turn.target!=null) {
           button(notice,'exchange-typo','Faute de frappe',()=>choose(turn.target,true));
         }
-        button(notice,'exchange-wrong','Je me suis trompé',()=>reveal('miss'));
+        button(notice,'exchange-wrong','Voir le modèle',()=>reveal('compare'));
         openChoices(false);
         intents.querySelector('button')?.focus();
       });
       compare.setAttribute('aria-label','Comparer et valider moi-même');
-      button(notice,'exchange-wrong','Je me suis trompé',()=>reveal('miss'));
+      button(notice,'exchange-wrong','Voir le modèle',()=>reveal('compare'));
     }
     field.oninput=()=>notice.replaceChildren();
     form.onsubmit=event=>{
@@ -407,7 +578,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave) {
         const index=matchIntent(turn,text,candidates);
         if (index<0 || !allowed(index)) {
           field.value=text;
-          compare();
+          compare(undefined,true);
           return false;
         }
         choose(index,false,text);

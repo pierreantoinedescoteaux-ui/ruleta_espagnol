@@ -1,8 +1,19 @@
 import { roundLength } from './rounds.js';
+import { genderFor } from './word-hints.js';
 import { wordCue } from './word-cue.js';
 // Recognition schedules a first recall. Only successful, unassisted recall
 // when due can lengthen the interval. A retry never erases the first miss.
 import { keyFor } from './stars.js';
+
+const option=(value,allowed,fallback)=>allowed.includes(value) ? value : fallback;
+export function reviewPolicy(settings={}){
+  return {
+    recognition:option(settings.reviewChoices,[1,2,3],1),
+    misses:option(settings.reviewMisses,[2,3,4],2),
+    sentences:option(settings.reviewSentences,[1,2,3,0],2),
+    fresh:option(settings.reviewFresh,[0,40,60,80],60)
+  };
+}
 
 const days = [1, 3, 7, 14, 30];
 const tenMinutes = 600000;
@@ -10,7 +21,9 @@ export function validReviews(records) {
   return !!records && typeof records === 'object' && !Array.isArray(records) &&
     Object.values(records).every(row => row && Number.isInteger(row.level) &&
       row.level >= 0 && row.level <= days.length && Number.isSafeInteger(row.due) &&
-      row.due >= 0 && (row.last==null || Number.isSafeInteger(row.last) && row.last>=0) && typeof row.missed === 'boolean');
+      row.due >= 0 && (row.last==null || Number.isSafeInteger(row.last) && row.last>=0) && typeof row.missed === 'boolean' &&
+      (row.produced==null || typeof row.produced==='boolean') &&
+      ['choices','errors'].every(k=>row[k]==null || Number.isInteger(row[k]) && row[k]>=0 && row[k]<=10));
 }
 
 function nextDay(time, n) {
@@ -21,20 +34,42 @@ function nextDay(time, n) {
 
 export function recordWord(st, item, result, now = Date.now()) {
   const key = keyFor(item.source || item);
-  observe(st,item,result);
   const prev = st.wordReview[key];
+  const prior=evidenceFor(st,item);
+  const priorMiss=!!(prior.missed && prev?.missed);
+  const produced=!!(prior.recalled || prev?.level || prev?.produced);
+  const choices=prev?.choices ?? Number(!!prior.recognized);
+  observe(st,item,result==='corrected'?'seen':result);
   // A recent attempt affects order even when it cannot extend an interval.
   if(prev)prev.last=now;
-  if (result === 'seen' || result === 'guided') {
+  if (result === 'seen' || result === 'guided' || result === 'corrected') {
     // Having seen the choices is not evidence of independent production.
-    if (prev || st.saved.includes(key)) return;
-    st.wordReview[key] = { level:0, last:now, due:nextDay(now,1), missed:false };
+    // A saved word can also be attempted before its first due date.
+    // A typo brings the next check forward without losing the interval.
+    if(prev && result==='corrected')prev.due=Math.min(prev.due,nextDay(now,1));
+    if(prev && result==='seen'){
+      if(prev.errors>=reviewPolicy(st.settings).misses)prev.produced=false;
+      prev.choices=Math.min(10,choices+1);
+      prev.errors=0;
+    }
+    const starred=st.saved.includes(key);
+    if (prev || (result==='guided' && starred)) return;
+    // Keep starred cards due while recording successive recognition attempts.
+    st.wordReview[key] = { level:0, last:now, due:starred && result==='seen'?now:nextDay(now,1), missed:false, ...(result==='seen'?{choices:Math.min(10,choices+1)}:{}) };
   } else if (result === 'recalled') {
-    if (prev && prev.due > now) return;
+    if(prev && prev.due>now){
+      if(prev.errors)prev.errors=0;
+      return;
+    }
     const level = Math.min((prev?.level || 0) + 1, days.length);
     st.wordReview[key] = {level, last:now, due:nextDay(now,days[level-1]), missed:false};
   } else if (result === 'miss' || result === 'help') {
-    st.wordReview[key] = {level:0, last:now, due:result === 'miss' ? now : now + tenMinutes, missed:true};
+    const level=result==='miss' && !prev?.missed && prev?.level>=2 ? prev.level-1 : 0;
+    // A genuine lapse and a hint are different events. Retain the prior
+    // ability so a single mistake does not turn recall back into guessing.
+    const errors=Math.min(10,(prev?.errors ?? Number(priorMiss)) + Number(result==='miss'));
+    st.wordReview[key] = {level,last:now,due:result==='miss'?now:now+tenMinutes,missed:true,
+      errors,produced,choices:result==='miss'?0:choices};
   }
 }
 
@@ -66,13 +101,51 @@ const clean = text => text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]
 const plain = text => text.normalize('NFD').replace(/\u0301/g,'').normalize('NFC');
 const article = /^(el|la|los|las|un|una|unos|unas) /;
 export const needsArticle = item => article.test(clean(item.es));
+// A bare dictionary noun may legitimately be said with an article. Use
+// attested gender rather than guessing from the last letter of the word.
+// The small fallback also works before the lazy dictionary is registered.
+const reviewedArticles=new Map([['castillo','el'],['agua','el'],['águila','el'],['aula','el']]);
+export function recallModel(text,item) {
+  const target=clean(item.es),said=clean(text);
+  if(item.base || item.contextOnly || item.cue)return item.es;
+  // Static location and route are both plausible for this standalone cue.
+  // Never substitute these prepositions in a sentence about a route.
+  if(/^au bord (de |du |des )/.test(clean(item.fr || '')) && /^por la orilla de(l| la)? /.test(target)){
+    const variant=target.replace(/^por /,said.startsWith('en ')?'en ':'a ');
+    if(plain(said)===plain(variant))return variant;
+  }
+  // A reviewed noun wrapper may include a contraction or an article
+  // correction. Use the same model for placement, recall and topic practice.
+  const wrapper=said.match(/^(al|del|a|en|de|con|por|para|sin|sobre|desde|hasta) (.+)$/u);
+  if(wrapper && (item.pos==='Nom' || !item.pos && article.test(target))){
+    const prep=wrapper[1]==='al'?'a':wrapper[1]==='del'?'de':wrapper[1];
+    if(prep!==wrapper[1] && article.test(wrapper[2]))return item.es;
+    const bare=wrapper[2].replace(article,'');
+    if(plain(bare)===plain(target.replace(article,''))){
+      const noun=article.test(target) ? target : recallModel('el '+bare,item);
+      if(article.test(noun) && allowedPrefixes(item,noun).has(prep))return withPrep(prep,noun);
+    }
+  }
+  if(!article.test(said) || target.includes(' ') || (item.pos && item.pos!=='Nom'))return item.es;
+  if(plain(said.replace(article,''))!==plain(target))return item.es;
+  const sample=clean(item.example || '').split(' ');
+  const prefixInExample=sample[sample.indexOf(target)-1];
+  const demonstrated=/^(el|un)$/.test(prefixInExample)?'el':/^(la|una)$/.test(prefixInExample)?'la':'';
+  const gender=item.gender || genderFor(item);
+  const prefix=reviewedArticles.get(target) || demonstrated || (gender==='m'?'el':gender==='f'?'la':'');
+  if(!prefix)return item.es;
+  return (/^un(a)? /.test(said)?prefix==='el'?'un':'una':prefix)+' '+target;
+}
 // Word-only recall accepts a well-formed noun phrase attested in this
 // card's examples or explicitly reviewed. Never discard a required prefix
 // from an expression, a full sentence, or an exercise testing a preposition.
 export function recallText(text,item) {
   const target=clean(item.es),said=clean(text);
+  if(said!==target && said===clean(recallModel(text,item)))return item.es;
   if(item.example && said===clean(item.example) && wordCue(item).full)return item.es;
-  if(!article.test(target) || said===target || item.base || item.contextOnly)return text;
+  return text;
+}
+function allowedPrefixes(item,target){
   const candidates=new Set(item.recallPrefixes || []);
   for(const line of [item.example,...(item.moreExamples||[]).map(e=>e[0])]){
     if(!line)continue;
@@ -82,16 +155,16 @@ export function recallText(text,item) {
       if(words.includes(' '+phrase+' '))candidates.add(prep);
     }
   }
-  if(['el gimnasio','el parque','el café','el restaurante','el hotel','la casa','la playa','la estación','la universidad','la oficina','el colegio','la escuela'].includes(target))
+  if(['el castillo','el gimnasio','el parque','el café','el restaurante','el hotel','la casa','la playa','la estación','la universidad','la oficina','el colegio','la escuela'].includes(target))
     for(const prep of ['en','a','de','hasta','desde'])candidates.add(prep);
-  for(const prep of candidates)if(said===withPrep(prep,target))return item.es;
-  return text;
+  return candidates;
 }
 function withPrep(prep,noun){
   if(noun.startsWith('el ') && ['a','de'].includes(prep))return prep+'l '+noun.slice(3);
   return prep+' '+noun;
 }
-export const checkRecall=(text,card)=>checkWord(recallText(text,card),card);
+export const checkRecall=(text,card)=>checkWord(recallText(text,card),card)==='exact'
+  ? 'exact' : checkWord(text,{es:recallModel(text,card)});
 export function checkWord(text, item) {
   const said = clean(text);
   const target = clean(item.es);
@@ -113,12 +186,22 @@ export function reportChoice(item, right, number = 1, assisted=false) {
 export function validEvidence(records) {
   return !!records && typeof records === 'object' && !Array.isArray(records) &&
     Object.values(records).every(row => row && typeof row === 'object' && !Array.isArray(row) &&
-      Object.entries(row).every(([key,value]) => ['shown','recognized','assisted','recalled','known','missed'].includes(key)
-        && typeof value === 'boolean'));
+      Object.entries(row).every(([key,value]) => key==='context'
+        ? Number.isInteger(value) && value>=0 && value<=3
+        : ['shown','incidental','recognized','assisted','recalled','known','missed'].includes(key) && typeof value === 'boolean'));
 }
 export function evidenceFor(st, item) {
   const key = keyFor(item.source || item);
   return st.evidence?.[key] || {};
+}
+// A successful choice suffices to tighten the next set of choices or to
+// reuse a known counting word. A mention or self-mark alone does not.
+export function practiced(st,item) {
+  if(!st)return false;
+  const evidence=evidenceFor(st,item);
+  const review=st.wordReview?.[keyFor(item.source || item)];
+  return !(evidence.missed ?? review?.missed) &&
+    !!(evidence.recognized || evidence.recalled || review?.level>0);
 }
 export function sprintReady(st, item) {
   const key = keyFor(item.source || item);
@@ -128,11 +211,22 @@ export function needsIntro(st,item) {
   const row = evidenceFor(st,item);
   return !row.shown && !row.known && !st.wordReview?.[keyFor(item.source || item)];
 }
+export function needsMeaning(st,item) {
+  const e=evidenceFor(st,item);
+  return needsIntro(st,item) || !!(e.incidental && !e.known && !e.recalled && !e.recognized && !e.context && !st.wordReview?.[keyFor(item.source || item)]);
+}
 export function observe(st,item,result) {
   const key = keyFor(item.source || item);
   const evidence = st.evidence ??= {};
   const row = evidence[key] ??= {};
   if (result === 'known') { row.known = !row.known; return; }
+  // An incidental mention counts in Mes mots but does not teach the pair.
+  if(result==='mention'){
+    if(!row.shown)row.incidental=true;
+    row.shown=true;
+    return;
+  }
+  if(result!=='guided')delete row.incidental;
   row.shown = true;
   if (result === 'guided') row.assisted=true;
   if (result === 'seen') row.recognized = true;

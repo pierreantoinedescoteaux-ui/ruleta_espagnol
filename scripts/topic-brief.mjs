@@ -94,6 +94,9 @@ export function worksheet(b) {
       '- Offline tile · '+(v.cached?'listed':'check inheritance or add to sw.js')
     ] : ['- No published group. Build the inventory below, then rerun with the catalog title.']),
     ...tasks,
+    '', '## Prior content bugs · docs/CONTENT-CHECKS.md',
+    '- [ ] Vocabulary · tap the actual forms, compare meanings and check credit for one wrong part.',
+    '- [ ] Subject · reject a tempting mismatch, replay two draws and check prerequisites against the selected replies.',
     '', '## Language',
     '- '+b.core+' catalog entries · '+b.flags+' review flags · '+b.unassigned+' meanings outside proposed shared roles',
     '- Review links · '+(b.links.join(' / ') || 'no match, refine keywords'),

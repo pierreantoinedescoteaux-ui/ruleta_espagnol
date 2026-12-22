@@ -68,6 +68,8 @@ export function run(args, file=baseline, catalog=reviewCatalog, log=console.log)
   }
   log('Content review · '+current.length+' groups · '+pending.length+' pending.');
   for(const entry of pending)log(describe(entry));
+  if(pending.some(entry=>entry.kind!=='deleted'))
+    log('Before acceptance · docs/CONTENT-CHECKS.md · sense, forms, links, replay and credit.');
   return check && pending.length ? 1 : 0;
 }
 

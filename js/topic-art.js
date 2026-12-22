@@ -16,3 +16,8 @@ export function miniature(id) {
   img.src=topicArt(id);
   return img;
 }
+
+// Keep the source label as a search alias and preserve all saved IDs.
+export function topicTitle(id, fallback) {
+  return id==='theme-19' ? 'Parties du corps' : fallback;
+}

@@ -1,5 +1,6 @@
+import { metadata } from './taxonomy.js';
 import { wordCue } from './word-cue.js';
-import { checkWord } from './review.js';
+import { checkWord, recallModel, recallText } from './review.js';
 
 // Match only the part between the common prefix and suffix. This stays
 // linear on long personal notes and keeps offsets in the original strings,
@@ -87,6 +88,39 @@ export function compareAnswer(input,expected) {
     inputRange,expectedRange,expectedWord};
 }
 
+// Only a missing Spanish acute accent is forgiven. Do not strip ñ, ü,
+// extra accents, shifted stress, or substitute a different vowel.
+export function acceptedAccent(input,expected) {
+  if(checkWord(input,{es:expected})!=='accent')return false;
+  const actual=tokens(input,words);
+  return tokens(expected,words).every(({value},i)=>{
+    const raw=actual[i]?.value;
+    if(value===raw)return true;
+    if(!raw)return false;
+    return [...value].every((ch,j)=>raw[j]===ch || raw[j]===ch.normalize('NFD').replace(/́/g,''));
+  });
+}
+
+// A passing correction is separate from an exact, unaided retrieval.
+// Keep article tolerance confined to nouns, never article drills.
+export function recallResult(text,card) {
+  const canonical=recallText(text,card);
+  const expected=canonical===card.es ? card.es : recallModel(text,card);
+  const comparison=compareAnswer(canonical,expected);
+  const other=!comparison.exact && supportingError(text,card);
+  if(other)return {text,...other,right:false,amber:false,uncertain:false};
+  const noun=!card.base && !card.cue && !card.contextOnly &&
+    (card.pos || metadata(card).pos)==='Nom';
+  const article=comparison.kind==='article' && (noun || expected!==card.es);
+  // The noun itself must match. Never forgive a different preposition,
+  // a changed noun or a structure the learner is explicitly practising.
+  const wrapped=noun && !comparison.exact && expected!==card.es &&
+    /^(al|del|a|de|en|con|por|para|sin|sobre|desde|hasta) /iu.test(expected) &&
+    comparison.kind!=='accent';
+  const amber=article || wrapped || (comparison.kind==='accent' && acceptedAccent(text,expected));
+  return {text,expected,comparison,amber,right:comparison.exact || amber,uncertain:false};
+}
+
 export const contextNotice='Mot juste · phrase à revoir';
 
 // A word card can also accept a complete model. Use the *selected* gap,
@@ -122,13 +156,16 @@ function highlight(parent,text,[start,end]) {
   parent.append(text.slice(0,start),mark,text.slice(end));
 }
 
-export function renderCorrection(parent,input,expected) {
+export function renderCorrection(parent,input,expected,accepted=false) {
   const result=compareAnswer(input,expected);
   const block=document.createElement('div');
   block.className='correction';
-  block.dataset.status=result.status;
+  block.dataset.status=accepted?'close':result.status;
+  if(accepted)block.dataset.accepted='true';
   const label=document.createElement('b');
-  label.textContent=result.message;
+  label.textContent=accepted
+    ? ['accent','article'].includes(result.kind)?'Accepté · '+result.message:'Cible juste · phrase à corriger'
+    : result.message;
   block.append(label);
   if (!result.exact && input.trim()) {
     const typed=document.createElement('div');

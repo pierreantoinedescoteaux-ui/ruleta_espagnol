@@ -46,6 +46,9 @@ def verify():
     run(sys.executable,'scripts/import-cafe.py','--check')
     print('Diff and café source OK')
     print(run('node','scripts/audit-gloss.mjs'))
+    print(run('node','scripts/metadata.mjs','--check'))
+    print(run('node','scripts/audit-replay.mjs'))
+    print(run('node','scripts/check-pilots.mjs'))
     tests = sorted(str(p.relative_to(ROOT)) for p in (ROOT/'tests').glob('*.test.mjs'))
     if not tests:
         raise SystemExit('No test files found')

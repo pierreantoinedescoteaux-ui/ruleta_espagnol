@@ -1,6 +1,10 @@
 // The catalog owns cards. Search lists are views over the same bilingual
 // senses, with their own syllabus and no separate generator or saved copies.
 import { lastExample, rememberExample, feedbackPair } from './example-rotation.js';
+import { TENSES, SUBJECTS } from './verbs.js';
+import { resolveVerb, formCue } from './verb-roster.js';
+import { formPattern } from './verb-progress.js';
+import { conjugate } from './conjugate.js';
 import { topics } from './catalog.js';
 import { facets } from './taxonomy.js';
 import { slot, normalized } from './word-cue.js';
@@ -9,16 +13,8 @@ import { socialRoles, socialLines } from './social.js';
 import { examples, variations } from './free-engine.js';
 import { venueLines } from './venue-lines.js';
 
-const sources=topics.map((group,i)=>({
-  group,id:group.pack || 'theme-'+i,keys:new Set(group.items.map(keyFor))
-}));
-const parents=new Map();
-for(const facet of facets){
-  const keys=facet.items.map(keyFor);
-  const owner=sources.filter(s=>keys.every(k=>s.keys.has(k)))
-    .sort((a,b)=>a.keys.size-b.keys.size)[0];
-  if(owner) parents.set(facet,owner);
-}
+import { sources, owners as parents, scenes } from './connections.js';
+export { scenes };
 
 // Never offer a chip whose destination silently adds unrelated words.
 export function relatedLists(group){
@@ -95,7 +91,7 @@ export function feedbackExample(st,item){
   return model;
 }
 
-export const scenes={15:'bus',16:'salsa',17:'cafe',18:'gym'};
+
 // Review may cross topics, but only reuse speakers for the exact cards
 // approved in a source topic. Dialogue hits use Spanish labels, so omit
 // ambiguous homonyms from a mixed conversation.
@@ -130,6 +126,34 @@ export function practicePack(group,id,scene){
   return {...group,id,artId,rows,social,senseKeys:true};
 }
 
+// An infinitive is a vocabulary card. A filtered sentence must actually
+// contain the selected conjugation, with a reviewed translation and context.
+export function filteredLines(topic,cards,tenses,patterns=[]){
+  const scope=new Set(cards.map(keyFor));
+  if(!tenses.length)return topic.rows.filter(r=>scope.has(r.sense));
+  const rows=[];
+  for(const card of cards){
+    const v=resolveVerb(card.es,card);
+    if(!v)continue;
+    for(const tense of tenses){
+      if(!Object.hasOwn(TENSES,tense))continue;
+      if(patterns.length && !patterns.includes(formPattern(v,tense).irregular?'irregular':'regular'))continue;
+      const forms=conjugate(v,tense);
+      for(const [person,answer] of forms.entries()){
+        const subject=SUBJECTS.find(s=>s.f===person);
+        for(let variant=0;variant<2;variant++){
+          const {before,after,fr,es}=formCue(v,tense,subject,answer,variant);
+          if(!after || !fr || es!==before+answer+after)continue;
+          rows.push({aim:subject.s+' · '+TENSES[tense].fr,sense:keyFor(card),headword:card.es,
+            inf:v.inf,tense,person,answer,before,after,es,fr,frame:before+'@'+after,
+            options:[...new Set([answer,...forms])].slice(0,4)});
+        }
+      }
+    }
+  }
+  return rows;
+}
+
 // The scheduler, selector and checkpoints share this registry in every
 // flow. The timed game has its own clock and uses sprintAvailability.
 export const flowModes = {
@@ -138,7 +162,7 @@ export const flowModes = {
   full:   {label:'Phrase entière', every:10, needs:'rows'},
   words:  {label:'Mots',           every:10},
   recall: {label:'De mémoire',     every:10},
-  talk:   {label:'Dialogue',       every:3,  needs:'conversation'},
+  talk:   {label:'Dialogue',       every:1,  needs:'conversation'},
 };
 
 // Eligibility follows the active level. A mode that requires an example

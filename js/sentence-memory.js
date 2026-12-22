@@ -1,0 +1,240 @@
+import { uniqueCards } from './catalog.js';
+import { supplemental } from './rule-words.js';
+import { sentenceTerms } from './sentence-terms.js';
+import { knownCombination, measureComponents } from './measures.js';
+import { metadata } from './taxonomy.js';
+import { catalogVerbs } from './verb-roster.js';
+import { conjugate } from './conjugate.js';
+import { TENSES } from './verbs.js';
+import { observe, evidenceFor, memoryBand } from './review.js';
+import { keyFor } from './stars.js';
+
+const normalize = word => word.toLowerCase().normalize('NFC').trim();
+const tokens=text=>normalize(text).replace(/\bdel\b/g,'de el').replace(/\bal\b/g,'a el').match(/[\p{L}\p{N}]+/gu)||[];
+// Only use the reviewed inflections. In particular, avoid guessing the
+// singular of an unfamiliar proper name or a verb ending in -s.
+const unitForms=new Map(Object.entries({días:'el día',minutos:'el minuto',kilómetros:'el kilómetro',
+  años:'un año',meses:'un mes',amigos:'el amigo'}));
+const maxPhrase=6;
+const articles=new Set(['el','la','los','las','un','una','unos','unas']);
+const determiners=new Set([...articles,'al','del','mi','tu','su','mis','tus','sus','otra','otro','esta','este']);
+// A dictionary entry or a unique conjugation is insufficient for these forms.
+const ambiguous=new Set('como paso para bajo vino sobre nada solo cuenta entrada salida trabajo tarde tiempo fui fue era va sale sal llama quiere vuelta mañana ven suave camino ayuda'.split(' '));
+
+// Tap lookup and sentence evidence use the same supported gerunds.
+const irregular={ir:'yendo',poder:'pudiendo',decir:'diciendo',venir:'viniendo',dormir:'durmiendo',
+  sentir:'sintiendo',preferir:'prefiriendo',seguir:'siguiendo',pedir:'pidiendo',oír:'oyendo',
+  leer:'leyendo',creer:'creyendo',traer:'trayendo'};
+export function gerundFor(inf){
+  const stem=inf.slice(0,-2),suffix=inf.endsWith('ar')?'ando':'iendo';
+  return {text:irregular[inf] || stem+suffix,parts:irregular[inf]?'':' ('+stem+' + '+suffix+')'};
+}
+function build(cards,verbs=[]){
+  const terms=new Map(),labels=new Map();
+  function put(text,card){
+    if(!text)return;
+    if(!terms.has(text))terms.set(text,card);
+    else if(terms.get(text)!==card)terms.set(text,null);
+  }
+  for(const card of cards){
+    const {pos}=metadata(card);
+    const words=tokens(card.es);
+    if(pos==='Nom' && articles.has(words[0]))words.shift();
+    if(!words.length || words.length>maxPhrase || /[¿?¡!]/.test(card.es))continue;
+    if(words.length===1 && !['Nom','Adjectif','Verbe','Adverbe','Numéral'].includes(pos))continue;
+    if(words.length>1 && !['Nom','Expression','Adverbe'].includes(pos))continue;
+    put(words.join(' '),card);
+    if(!labels.has(card.es))labels.set(card.es,[]);
+    labels.get(card.es).push(card);
+  }
+  for(const v of verbs){
+    const card=terms.get(v.inf);
+    if(!card)continue;
+    put(gerundFor(v.inf).text,card);
+    for(const tense of Object.keys(TENSES))for(const form of conjugate(v,tense)){
+      // Resolve the infinitive in « voy a llevar … » with its own context.
+      if(!form.includes(' '))put(form,card);
+    }
+  }
+  return {terms,labels};
+}
+let index;
+function builtins(){
+  return index??=build([...uniqueCards,...supplemental,...sentenceTerms],
+    [...catalogVerbs,...sentenceTerms.filter(c=>c.pos==='Verbe').map(c=>({inf:c.es}))]);
+}
+const personalIndex=cards=>cards?.length ? build(cards).terms : null;
+function single(es,fr){
+  const matches=builtins().labels.get(es)?.filter(card=>fr===undefined || card.fr===fr);
+  return matches?.length===1 ? matches[0] : undefined;
+}
+function match(term,personal){
+  const {terms}=builtins();
+  return (terms.has(term)?terms.get(term):personal?.get(term)) || undefined;
+}
+
+// A reviewed reading may have a French explanation but no corresponding
+// practice card. In that case block the literal fallback for this occurrence.
+function resolve({word,before='',after=''},personal){
+  const key=normalize(word);
+  before=normalize(before).replace(/\s+/g,' ');
+  after=normalize(after).replace(/\s+/g,' ');
+  const prev=before.match(/\p{L}+$/u)?.[0],next=after.match(/^\p{L}+/u)?.[0];
+  const literal=match(key,personal);
+  function sense(es,fr,pos='Nom',card=single(es,fr)){
+    return {hint:{es,fr,pos},card};
+  }
+  if(unitForms.has(key))return {card:single(unitForms.get(key))};
+  if(key==='forma' && prev!=='en')return {};
+  if(!prev && !next && ['mañana','tarde','vivo','cuánto','seguro'].includes(key))return {};
+  if (key==='acuerdo' && prev==='de')return sense('de acuerdo','d’accord','Expression');
+  if (key==='queda' && next==='lejos')return sense('quedar lejos','être loin','Expression');
+  if (key==='queda' && next==='cerca')return sense('quedar cerca','être près','Expression');
+  if(literal?.es==='quedar' && ['me','te','se','nos'].includes(prev)){
+    if(['quedo','quedas','queda','quedamos','quedan'].includes(key) && ['aquí','allí','en'].includes(next))
+      return sense('quedar','quedarse · rester','Verbe');
+    return {};
+  }
+  if (key==='por' && next==='favor')return sense('por favor','s’il te plaît / s’il vous plaît','Expression');
+  if (key==='por' && prev==='gracias')return sense('por','pour · gracias por = merci pour','Préposition');
+  if (key==='para' && /^(?:la|las|los|el|un|una|mi|tu|su) /u.test(after))
+    return sense('para','pour · indique le but ou le destinataire','Préposition');
+  if(literal?.es==='llevar'){
+    if(/(?:cuánto tiempo|cuánt[oa]s? (?:horas?|días?|años?|meses|minutos?|semanas?|noches?))$/u.test(before) ||
+      /^(?:(?:ya|casi|más de|unos|unas) )?(?:(?:\p{L}+|[0-9]+) )?(?:minutos?|horas?|días?|noches?|semanas?|mes(?:es)?|años?|tiempo)\b/u.test(after))
+      return sense('llevar','Avec une durée · ça fait … que / depuis …','Verbe');
+    // Keep a conjugation available even when no reviewed object confirms
+    // the carrying sense. « Llevo » alone may also introduce a duration.
+    if(!/^(?:(?:mi|tu|su|el|la|un|una|los|las|mis|tus|sus) )?(?:mochila|agua|regalo|pasaporte|maleta|equipaje|llaves|toalla|documentos)\b/u.test(after) &&
+       !(key==='llevar' && prev==='para'))return {};
+  }
+  if(key==='llegó')return sense('llegar','il / elle est arrivé(e) ou vous êtes arrivé(e) · llegar, arriver · passé','Verbe',literal);
+  if(key==='seguro'){
+    if(['el','un','del'].includes(prev))return sense('el seguro','l’assurance');
+    return sense('seguro','sûr, certain','Adjectif');
+  }
+  if(key==='esperando' && /^(?:el|un) bus/u.test(after))return sense('esperar','esperar · attendre · gérondif (esper + ando)','Verbe',literal);
+  if(key==='ven'){
+    if(!prev && /^(?:,|aquí\b|conmigo\b|para acá\b)/u.test(after))return sense('venir','venir · viens','Verbe',single('venir'));
+    if(['se','ellos','ellas','ustedes'].includes(prev))return {card:single('ver')};
+  }
+  if (key==='pasas' && prev==='me' && /^(?:tu|el) (?:número|contacto|teléfono)\b/u.test(after)) return sense('pasar','pasar · tu me donnes (un contact)','Verbe');
+  if ((key==='peso' && next==='muerto') || (key==='muerto' && prev==='peso')) return sense('el peso muerto','le soulevé de terre');
+  if ((key==='press' && /^de banca\b/u.test(after)) || (key==='banca' && /press de$/u.test(before))) return sense('el press de banca','le développé couché');
+  if (key==='banco' && /usando este$/u.test(before)) return sense('el banco','le banc de musculation');
+  if ((key==='gusto' && prev==='mucho') || (key==='mucho' && next==='gusto')) return sense('mucho gusto','enchanté','Expression');
+  if (key==='remo' && next==='con') return sense('el remo','le tirage (musculation)');
+  if (key==='cuesta' && prev==='me') return sense('me cuesta','j’ai du mal à / ça me coûte','Expression');
+  if (key==='una' && /\bes la$/u.test(before)) return sense('es la una','il est une heure','Expression');
+  if (key==='una' && prev==='la') return sense('a la una','à une heure','Expression');
+  if (key==='punto' && prev==='en') return sense('en punto','pile (heure précise)','Expression');
+  if (key==='cuarto' && prev==='y') return sense('y cuarto','et quart','Expression');
+  if (key==='cuarto' && prev==='menos') return sense('menos cuarto','moins le quart','Expression');
+  if (key==='media' && prev==='y') return sense('y media','et demie','Expression');
+  if (key==='media' && next==='hora') return sense('media hora','une demi-heure','Expression');
+  if (key==='por' && /^la (?:mañana|tarde|noche)\b/u.test(after)){
+    const card=single('por la '+after.split(' ')[1]);
+    if(card)return sense(card.es,card.fr,'Expression');
+  }
+  if (key==='cuánto' && next==='tiempo')return sense('cuánto tiempo','combien de temps','Expression');
+  if (key==='tiempo' && /^(?:cuánto|tengo|tienes|tenemos|tienen|tiene)$/u.test(prev))return {card:single('el tiempo')};
+  if (key==='hora' && prev!=='una')return sense('la hora','l’heure');
+  if (key==='cuánto' && prev==='cada') return sense('cada cuánto','à quelle fréquence','Expression');
+  if ((key==='hace' && prev==='desde') || (key==='desde' && next==='hace')) return sense('desde hace','depuis','Expression');
+  if (key==='hace'){
+    const duration=after.match(/^(?:mucho|poco|(?:\p{L}+|\d+) (?:minutos?|horas?|días?|semanas?|mes(?:es)?|años?))\b/u);
+    if(duration)return sense('hace',after.slice(duration[0].length).startsWith(' que ')?'ça fait … que':'il y a (durée écoulée)','Expression');
+  }
+  if (key==='en' && /^(?:\p{L}+|\d+) (?:minutos?|horas?)\b/iu.test(after)) return sense('en','dans / en (durée)','Préposition');
+  if (key==='dentro' && next==='de') return sense('dentro de','dans (délai ou lieu)','Expression');
+  if (key==='cerca' && ['de','del'].includes(next)) return sense('cerca de','près de','Expression');
+  if (key==='detrás' && ['de','del'].includes(next)) return sense('detrás de','derrière','Expression');
+  if (key==='frente' && ['a','al'].includes(next)) return sense('frente a','devant, en face de','Expression');
+  if (key==='lado' && prev==='al' && ['de','del'].includes(next)) return sense('al lado de','à côté de','Expression');
+  if (key==='suave'){
+    if(['paso','ritmo'].includes(prev))return sense('suave','tranquille / modéré','Adjectif');
+    if(/(?:^| )café(?: está| es)?(?: muy)?$/u.test(before))return sense('suave','doux','Adjectif');
+  }
+  if (key==='paso'){
+    if(prev==='a' && !/\bpaso a$/u.test(before))return sense('el paso','l’allure / le rythme');
+    if(next==='básico')return sense('el paso','le pas de danse','Nom',single('el paso básico'));
+    if(prev==='yo' || (!prev && (next==='por' || /^la noche\b/u.test(after))))return {card:single('pasar')};
+  }
+  if (key==='entrada'){
+    if(prev==='de' && /^,/u.test(after))return sense('la entrada','l’entrée (premier plat)');
+    if(/^del (?:parque|gimnasio|estadio|cine|museo|hotel)\b/u.test(after) || /(?:^| )en la$/u.test(before))return sense('la entrada','l’entrée (lieu)');
+  }
+  if (key==='vuelta' && /hago esa$/u.test(before))return sense('la vuelta','le tour sur soi-même');
+  if (key==='vuelta' && next==='más') return sense('la vuelta','le tour (distance)');
+  if (key==='vivo' && prev==='en') return sense('en vivo','en direct / en concert','Expression');
+  if (key==='ayuda' && ['necesito','pedir','pido','sin','con'].includes(prev)) return sense('la ayuda','l’aide');
+  if (key==='bajo' && ['el','la','los','las'].includes(next)) return sense(word,'sous','Préposition');
+  if (key==='bajo' && ['es','más','muy'].includes(prev)) return sense('bajo','bas','Adjectif');
+  if (key==='tarde' && !determiners.has(prev)) return sense('tarde','tard','Adverbe');
+  if (key==='mañana' && !determiners.has(prev)) return sense('mañana','demain','Adverbe');
+  if(determiners.has(prev)){
+    const noun={camino:'el camino',trabajo:'el trabajo',almuerzo:'el almuerzo',ayuda:'la ayuda',
+      pregunta:'la pregunta',visita:'la visita',mañana:'la mañana',tarde:'la tarde',tiempo:'el tiempo'}[key];
+    if(noun)return {card:single(noun)};
+    // These reviewed noun readings have no matching single-word card.
+    if(['cocina','encuentro','pago','juego','recuerdo','estudio','uso','espera'].includes(key))return {};
+  }
+  if(prev==='yo' && ['camino','trabajo','almuerzo','descanso'].includes(key)){
+    return {card:single({camino:'caminar',trabajo:'trabajar',almuerzo:'almorzar',descanso:'descansar'}[key])};
+  }
+  return {card:ambiguous.has(key)?undefined:literal};
+}
+
+export function wordReading(token,cards){
+  const prev=normalize(token.before || '').match(/\p{L}+$/u)?.[0];
+  return {...resolve(token,personalIndex(cards)),determined:determiners.has(prev)};
+}
+
+export function sentenceCards(st,text){
+  if(typeof text!=='string')return [];
+  const personal=personalIndex(st.notebook?.cards);
+  const found=new Map();
+  function add(card){
+    if(card && !knownCombination(st,card))found.set(keyFor(card),card);
+  }
+  // Keep punctuation and repeated occurrences for the same reading as a tap.
+  for(const token of text.matchAll(/\p{L}[\p{L}\p{M}]*/gu)){
+    add(resolve({word:token[0],before:text.slice(0,token.index),after:text.slice(token.index+token[0].length)},personal).card);
+  }
+  for(const clause of text.split(/[.,?!;:¡¿…]/)){
+    const words=tokens(clause);
+    for(let i=0;i<words.length;i++)for(let n=Math.min(maxPhrase,words.length-i);n>=2;n--){
+      // « Desde hace dos días » is ongoing, not « hace dos días ».
+      if(words[i]==='hace' && (words[i-1]==='desde' || words[i+n]==='que'))continue;
+      const phrase=words.slice(i,i+n).join(' ');
+      for(const component of measureComponents(phrase) || [])add(component);
+      add(match(phrase,personal));
+    }
+  }
+  return [...found.values()];
+}
+
+// Store no transcript. Repeated mentions within one turn count only once.
+// A supporting word gets partial evidence, never independent recall or a due date.
+export function observeSentence(st,text,{kind='shown',exclude,matched}={}){
+  const cards=sentenceCards(st,text);
+  // A partially correct answer can contain several independent successes.
+  // Require the same reviewed sense in the model and in the actual answer.
+  const keys=matched && new Set(sentenceCards(st,matched).map(keyFor));
+  const skip=exclude && (typeof exclude==='string'?exclude:keyFor(exclude.source||exclude));
+  for(const card of cards){
+    if(keyFor(card)===skip || (keys && !keys.has(keyFor(card))))continue;
+    observe(st,card,kind==='guided'?'guided':kind==='context'?'shown':'mention');
+    const e=evidenceFor(st,card);
+    if(kind==='context')e.context=Math.min(3,(e.context||0)+1);
+  }
+  return cards;
+}
+export function wordStrength(st,card,now=Date.now()){
+  const e=evidenceFor(st,card),band=memoryBand(st,card,now);
+  const level=st.wordReview[keyFor(card)]?.level || 0;
+  if(band===0)return e.missed?5:Math.min(65,30+level*10);
+  if(band===3)return Math.min(100,75+level*5);
+  if(band===2)return 70;
+  return e.context ? 25+10*e.context : e.recognized || e.known ? 30 : e.assisted ? 20 : 10;
+}

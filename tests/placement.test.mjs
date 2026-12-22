@@ -96,7 +96,9 @@ test('22 time cards and larger packs sample across categories then extend uncert
   }
   const time=[...fourGroups.values()].flatMap(group=>group.slice(0,6));
   const timeCards=time.concat(timeTopic.items.filter(c=>!time.includes(c))).slice(0,22);
-  const {plan,st}=setup({id:'hours',items:timeCards});
+  const state=load();
+  state.settings.spins=10;
+  const {plan,st}=setup({id:'hours',items:timeCards},state);
   assert.equal(plan.size,10);
   const first=plan.current;
   plan.answer(first,'');
@@ -110,7 +112,9 @@ test('22 time cards and larger packs sample across categories then extend uncert
   assert.equal(new Set(tested.map(c=>metadata(c).category)).size,new Set(timeCards.map(c=>metadata(c).category)).size);
   assert.equal(Object.keys(st.evidence).length,11);
   assert.equal(plan.summary().untested.length,11);
-  const large=setup(packs[0]).plan;
+  const larger=load();
+  larger.settings.spins=10;
+  const large=setup(packs[0],larger).plan;
   while(large.current)large.answer(large.current,'');
   assert.ok(large.completed>10 && large.completed<=14);
   assert.equal(large.summary().known.length,0);
@@ -121,7 +125,10 @@ test('filtered private words, mixed review, no invented alternatives or course c
   const {plan,progress,st}=setup({...colors,extraWords:[mine],practiceItems:[mine]});
   assert.equal(plan.size,1);
   assert.deepEqual(plan.choices(),[]);
-  assert.equal(plan.answer(mine,'el avion'),'miss');
+  assert.equal(plan.answer(mine,'el avion'),'amber');
+  assert.deepEqual(plan.summary().corrected,[mine]);
+  assert.equal(evidenceFor(st,mine).recognized,true);
+  assert.equal(st.wordReview[keyFor(mine)].missed,false);
   assert.equal(sprintReady(st,mine),false);
   assert.equal(progress.info().stages[2].covered,0);
   const mixed=setup(memoryPack(st,[mine,colors.items[0]]),st).plan;

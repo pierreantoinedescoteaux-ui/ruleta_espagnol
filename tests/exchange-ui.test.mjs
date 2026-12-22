@@ -1,7 +1,45 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createExchange } from '../js/exchange.js';
-import { matchIntent, replyDelay } from '../js/exchange-ui.js';
+import { matchIntent, replyDelay, replyEvidence } from '../js/exchange-ui.js';
+import { load } from '../js/store.js';
+import { observeSentence } from '../js/sentence-memory.js';
+import { evidenceFor, sprintReady } from '../js/review.js';
+
+test('a tap is exposure only, repeating a shown reply is guided and only independent production proves the verb',()=>{
+  const st=load(),turn={grammar:{inf:'poder',person:0,tense:'pres'}};
+  const text='Sí, puedo a las seis.';
+  const seen=observeSentence(st,text);
+  const before=JSON.stringify(st);
+  assert.equal(replyEvidence(st,turn,'',true),undefined);
+  assert.equal(JSON.stringify(st),before);
+  assert.ok(seen.length>1);
+  for(const card of seen){
+    assert.deepEqual(evidenceFor(st,card),{shown:true,incidental:true});
+  }
+  const used=replyEvidence(st,turn,text,true);
+  for(const card of used){
+    assert.equal(evidenceFor(st,card).assisted,true);
+    assert.ok(!evidenceFor(st,card).context && !evidenceFor(st,card).recognized);
+    assert.equal(sprintReady(st,card),false);
+  }
+  assert.deepEqual(st.items,{});
+  assert.deepEqual(st.wordReview,{});
+  replyEvidence(st,turn,'Sí.',false);
+  assert.deepEqual(st.items,{});
+  replyEvidence(st,turn,text,false);
+  assert.equal(st.items['poder|pres|0'].g,3);
+  assert.ok(used.every(c=>evidenceFor(st,c).context===1));
+});
+
+test('a missing acute can pass but never overrides a different exact response or conflicting speech',()=>{
+  const turn={options:[{es:'Él habló.'},{es:'Tú corrías.'}]};
+  assert.equal(matchIntent(turn,'El hablo.'),0);
+  assert.equal(matchIntent(turn,'Tu corrias.'),1);
+  assert.equal(matchIntent(turn,'El hablo.',['Tú corrías.']),-1);
+  assert.equal(matchIntent({options:[{es:'Habló.'},{es:'Hablo.'}]},'Hablo.'),1);
+  assert.equal(matchIntent({options:[{es:'Habló.'}]},'Hábló.'),-1);
+});
 
 test('each approved line resolves to a single intent without changing the scene',()=>{
   for (const id of ['coffee','feel','run']) for (const initiator of [true,false]) {

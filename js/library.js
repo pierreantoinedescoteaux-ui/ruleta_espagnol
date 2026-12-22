@@ -1,5 +1,6 @@
 // One read-only view of the catalog and the learner's current notebook.
 // Keep course membership, item links and the original review IDs intact.
+import {enrichedGroups,senseCount,hints} from './metadata-enrichment.js';
 import {topics,places} from './catalog.js';
 import {collections,facets,facetAliases,subjectAliases,extraLabels,metadata,wordClass} from './taxonomy.js';
 import {wordGroups} from './word-building.js';
@@ -8,7 +9,7 @@ import {personalResults} from './notebook.js';
 
 const clean=s=>(s || '').trim().toLowerCase().normalize('NFD').replace(/n\u0303/g,'ñ')
   .replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-const withoutArticle=s=>clean(s).replace(/^(el|la|los|las|le|les|un|une|una|des|l) /,'');
+const withoutArticle=s=>(s || '').trim().toLowerCase().normalize().replace(/^(?:(?:el|la|los|las|le|les|un|une|una|des) |l[’'])/,'');
 const identity=c=>[c.es,c.fr].map(s=>s.trim().toLowerCase().normalize()).join('\n');
 export const verbList=topics[7];
 const verbCards=facets.find(f=>f.id==='type-Verbe').items;
@@ -44,22 +45,32 @@ for (const group of groups) {
 
 // Conservative bilingual hints. A single spelling (e.g. gato = jack or
 // cat) cannot identify a sense. Expand only after reviewing both labels.
-const hints=new Map();
-function hintsFor(category, pairs) {
-  for(const pair of pairs.split('|')) hints.set(pair,category);
+// The suggestions dictionary stays lazy. Persist only the selected category
+// on the card, so its parent groups work even before the next lookup.
+const meanings=new Map(), ancestors=new Map();
+const lookupKey=({es,fr,pos})=>JSON.stringify([es,fr,pos].map(s=>s?.trim().normalize()));
+for(const [path] of enrichedGroups)if(path.length===3 && ['Animaux','Parties du corps'].includes(path[1])){
+  const leaf=clean(path[2]);
+  if(!ancestors.has(leaf))ancestors.set(leaf,new Set());
+  ancestors.get(leaf).add(path[1]);
 }
-hintsFor('Mammifères','jirafa girafe|elefante elephant|perro chien|gato chat|caballo cheval|leon lion|tigre tigre|oso ours|vaca vache|conejo lapin|cebra zebre|delfin dauphin|ballena baleine|zorro renard|lobo loup|perrito chiot|cerdo cochon|oveja mouton|mono singe');
-hintsFor('Oiseaux','pato canard|aguila aigle|gallina poule|paloma pigeon|pinguino manchot|buho hibou|pajaro oiseau|colibri colibri');
-hintsFor('Insectes','abeja abeille|mosquito moustique|hormiga fourmi|mariposa papillon|mosca mouche');
-hintsFor('Animaux','serpiente serpent|tortuga tortue|pez poisson|rana grenouille|tiburon requin|cocodrilo crocodile');
-hintsFor('Boissons','cerveza biere|vino vin|leche lait|limonada limonade|te the|jugo jus');
-hintsFor('Paysages','lago lac|playa plage|isla ile|rio riviere|rio fleuve|volcan volcan|colina colline');
-hintsFor('Haut du corps','mano main|codo coude|cuello cou|pecho poitrine|cabeza tete|brazo bras');
-hintsFor('Jambes et pieds','muslo cuisse|talon talon|rodilla genou|tobillo cheville|pie pied');
+export function registerEnrichment(entries,classes){
+  meanings.clear();
+  if(entries.length!==senseCount)return;
+  for(const [path,slots,contexts,rows] of enrichedGroups)for(const index of rows){
+    const [es,fr,code]=entries[index];
+    const key=lookupKey({es,fr,pos:classes[code]});
+    meanings.set(key,{path,slots,contexts});
+  }
+}
+export function enrichmentFor(card){
+  const info=meanings.get(lookupKey(card));
+  if(info)return {path:[...info.path],slots:[...info.slots],contexts:[...info.contexts]};
+}
 
 export function categoryHint(card) {
-  if(card.pos!=='Nom')return '';
-  return hints.get(withoutArticle(card.es)+' '+withoutArticle(card.fr)) || '';
+  const hint=card.pos==='Nom' && hints[withoutArticle(card.es)+' '+withoutArticle(card.fr)];
+  return enrichmentFor(card)?.path.at(-1) || hint || '';
 }
 
 export function membership(card) {
@@ -69,7 +80,10 @@ export function membership(card) {
   const category=clean(card.category);
   const hint=!category || category==='a classer' ? categoryHint(card) : '';
   for(const label of [card.category,hint,...(card.tags||'').split(',')]){
-    for(const group of labels.get(clean(label)) || []){
+    const key=clean(label);
+    const parentsForLabel=ancestors.get(key);
+    const keys=parentsForLabel?.size===1 ? [key,clean([...parentsForLabel][0])] : [key];
+    for(const name of keys)for(const group of labels.get(name) || []){
       set.add(group);
       if(parents.has(group))set.add(parents.get(group));
     }

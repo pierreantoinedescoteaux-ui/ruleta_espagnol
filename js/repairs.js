@@ -2,7 +2,8 @@
 const limit = 40;
 export function validRepairs(rows) {
   return Array.isArray(rows) && rows.length <= limit && rows.every(row =>
-    row && typeof row==='object' && !Array.isArray(row) && Object.keys(row).every(k=>['target','cue','fr'].includes(k)) &&
+    row && typeof row==='object' && !Array.isArray(row) && Object.keys(row).every(k=>['target','cue','fr','misses'].includes(k)) &&
+    (!Object.hasOwn(row,'misses') || (Number.isInteger(row.misses) && row.misses>=1 && row.misses<=4)) &&
     (!Object.hasOwn(row,'fr') || (typeof row.fr==='string' && row.fr.trim().length>0 && row.fr.length<=500)) &&
     typeof row.target === 'string' && /^[\p{L}\p{N}][\p{L}\p{N}\p{M}]{0,63}$/u.test(row.target) &&
     typeof row.cue === 'string' && row.cue.length <= 500 &&
@@ -10,7 +11,7 @@ export function validRepairs(rows) {
 }
 
 export function queueRepair(st, expected, result, french, batch) {
-  if (!result?.expectedWord || result.exact) return false;
+  if (!Array.isArray(st?.repairs) || !result?.expectedWord || result.exact) return false;
   // For a spelling slip the highlighted range can be a single letter or
   // even an insertion point. Expand that range to the entire token.
   const [start,end] = result.expectedRange;

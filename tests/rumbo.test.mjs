@@ -53,7 +53,7 @@ test('new history can be absent in old backups and invalid rows are rejected',()
   for(const key of ['sprintRecent','exampleHistory'])
     assert.throws(()=>importData(exportData({...st,[key]:[{}]})));
   for(const spins of [5,10,15,20,30])assert.equal(roundLength({spins}),spins);
-  for(const spins of [0,12,-1,null])assert.equal(roundLength({spins}),10);
+  for(const spins of [0,12,-1,null])assert.equal(roundLength({spins}),15);
 });
 test('cross-topic adaptive rounds make the missed item easier and require recall for known words',()=>{
   const st=load();

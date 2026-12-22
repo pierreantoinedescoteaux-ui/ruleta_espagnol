@@ -1,4 +1,5 @@
 import { journeys } from './journey-data.js';
+import { topicTitle } from './topic-art.js';
 import { lessons } from './rule-data.js';
 import { packs } from './free-data.js';
 import { topics, places, activities, uniqueCards } from './catalog.js';
@@ -34,6 +35,8 @@ for(const j of journeys){
   add({kind:'session',id:j.id,title:j.title,subtitle:'Ma séance · '+j.stages.length+' étapes',art:j.art},
     'ma séance|séance|séance guidée|séance '+j.title+'|'+j.stages.map(s=>s.title).join('|'),'',4);
 }
+add({kind:'meeting',title:'Se revoir · Dialogue',subtitle:'Proposer une sortie',icon:'chats'},
+  'se revoir|se retrouver|retrouver un ami|voir un ami|rendez-vous|prendre rendez-vous|inviter un ami|sortir ensemble|meeting up|meet up|quedar|volver a vernos','',8);
 add({kind:'path',title:'Parler à Cali',subtitle:'Rencontre · course · heure · café'},
   'parcours guidé|parler à Cali|construire une phrase|former des phrases|guided path|parcours en phrases|parler espagnol|apprendre à parler','',8);
 add({kind:'memory',title:'Mémoire',subtitle:'Tous mes mots vus'},
@@ -281,6 +284,24 @@ const topicHits = new Map(destinations.filter(h=>h.kind==='topic').map(h=>[h.gro
 const cardsFor = hit => groups.get(hit.collection)?.items || topics[hit.group]?.items;
 const sameCards = (a,b) => a && b && a.length===b.length && a.every(item=>b.includes(item));
 
+// Resolve aliases before deduplicating the compact list. Keep the original
+// catalog, filtered lists and exact card indices available to the lexicon.
+const subjectHits=new Map(topics.map((topic,i)=>[topic.pack || 'theme-'+i,topicHits.get(i)]));
+function subjectResult(hit,text){
+  if(hit.item!=null || hit.pos)return hit;
+  let id=groups.get(hit.collection)?.pack || topics[hit.group]?.pack;
+  if(hit.group===19)id='theme-19';
+  // Courir ensemble is also a step in the old Gym itinerary. Its next
+  // step is strength training, so generic running searches use the topic.
+  const talk=hit.kind==='mode' && hit.mode==='talk' && hit.slug==='gym' && /\b(running|course)\b/.test(text);
+  if(talk || (hit.kind==='venue' && hit.slug==='gym' && hit.round===3))id='run';
+  const owner=subjectHits.get(id);
+  if(!owner)return hit;
+  const title=topicTitle(id,owner.title);
+  const subtitle=talk ? 'Dialogues' : 'Progression · '+topics[owner.group].items.length+' fiches';
+  return {...owner,topicId:id,title,subtitle,...(talk?{view:'talk'}:{})};
+}
+
 // Resolve a grammatical filter against an existing theme. Keep just the IDs
 // in history so the same subset drives browsing and practice after Back.
 function typedTopic(text) {
@@ -339,18 +360,15 @@ export function suggestions(query,cards) {
   const filtered = typedTopic(text);
   if (filtered) return [filtered];
   const results = ranked(query,cards);
-  if (['running','jogging','course a pied','correr'].includes(text)) {
-    results.sort((a,b)=>Number(b.hit.collection==='course')-Number(a.hit.collection==='course'));
-  }
   const jump = wordJump(results, text);
   const shortlist = [];
   const add = hit => {
     if (shortlist.length >= 4) return;
-    if (hit.kind==='topic' && hit.item==null && topics[hit.group]?.pack &&
-        shortlist.some(other=>cardsFor(other)?.length && collections.some(c=>
-          c.id===other.collection && c.pack===topics[hit.group].pack))) return;
-    if (shortlist.some(row=>row.title===hit.title && row.kind===hit.kind ||
-        sameCards(cardsFor(row),cardsFor(hit)))) return;
+    // An exact word and its topic can share a book but open different views.
+    if (shortlist.some(row=>{
+      if (row.topicId && hit.item!=null || hit.topicId && row.item!=null) return false;
+      return row.title===hit.title && row.kind===hit.kind || sameCards(cardsFor(row),cardsFor(hit));
+    })) return;
     shortlist.push(hit);
   };
   // An exact destination should not compete with a long tail of prefix hits.
@@ -358,11 +376,12 @@ export function suggestions(query,cards) {
   const threshold = best>=100 ? 100 : best>=80 ? 80 : 65;
   // Prioritize named themes and actions. Exact verb forms can open their
   // table, but fragments and examples should never flood the list.
-  for (const {hit,score} of results) {
+  for (const {hit:source,score} of results) {
     if (score < threshold) break;
-    if (hit.kind==='card') continue;
-    // An exact exchange opens on the requested speaker. Keep the book next.
-    if (hit.kind==='verb' && (hit.model || hit.explicitTense)) add(hit);
+    if (source.kind==='card') continue;
+    const hit=subjectResult(source,text);
+    // Exact topics and exchanges lead. Keep matching word lookups next.
+    if ((hit.kind==='verb' && (hit.model || hit.explicitTense)) || (hit.topicId && score>=100)) add(hit);
     if (jump && ['topic','collection','verb'].includes(hit.kind)) add(jump);
     if (hit.kind==='verb' && score<100) continue;
     if (hit.kind==='drill' && hit.tense && score<100 &&
@@ -380,10 +399,14 @@ export function suggestions(query,cards) {
       if (score < threshold) break;
       if (hit.kind!=='card') continue;
       const topic = topicHits.get(hit.group);
-      add(score>=100 ? {...topic, item:hit.item} : topic);
+      add(score>=100 ? {...topic, item:hit.item} : subjectResult(topic,text));
     }
   }
   return shortlist.map(hit => {
+    if (hit.item!=null && shortlist.some(row=>row.topicId &&
+        (row.group===hit.group || row.topicId===groups.get(hit.collection)?.pack))) {
+      return {...hit,title:'Fiche · '+cardsFor(hit)[hit.item].es};
+    }
     if (hit.kind==='topic' && topics[hit.group]?.pack && shortlist.some(row=>row.kind==='venue' && row.title===hit.title)) {
       return {...hit,title:'Conversation · '+hit.title};
     }

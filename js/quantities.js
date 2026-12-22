@@ -112,7 +112,8 @@ export const quantityTopic={
 };
 
 // Restrict digit transcripts to supported cards and their observed numbers.
-// No guessing at decimals, ordinals or gender-changing "un / una".
+// No guessing at decimals or ordinals. Apocope is limited to the two
+// reviewed masculine measures, and still requires a complete target match.
 const numerals = new Map([
   [0,'cero'],[1,'uno'],...basics.map(([word],i)=>[i+2,word]),
   ...teens.slice(0,10).map(([word],i)=>[i+11,word]),
@@ -124,7 +125,8 @@ const numerals = new Map([
 export function spokenNumber(text,targets) {
   if(!targets?.length || !/\d/.test(text) || /[+%\-−]|\d,\d|\d\.\d(?!\d\d\b)/.test(text))return text;
   const expanded=text.replace(/(?<![\p{L}\d])(?:[1-9]\d?[. ]000|[1-9]\d*|0)(?![\p{L}\d])/gu,
-    digits=>numerals.get(Number(digits.replace(/[. ]/g,''))) || digits);
+    (digits,offset)=>digits==='1' && /^ (kilómetro|minuto)\b/iu.test(text.slice(offset+1))
+      ? 'un' : numerals.get(Number(digits.replace(/[. ]/g,''))) || digits);
   const clean=s=>s.normalize('NFC').toLowerCase().replace(/[¿?¡!.,]/g,'').trim();
   return targets.some(target=>clean(target)===clean(expanded)) ? expanded : text;
 }

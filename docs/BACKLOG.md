@@ -4,6 +4,36 @@
 
 ## Current priorities
 
+- [ ] R78–82. On a real phone try **? → 👎** during practice and at the bottom of settings use **Mes retours → Télécharger**. Review shared feedback using the [content checks](CONTENT-CHECKS.md). Web Share file support varies by browser.
+
+- [ ] R61–74. Phone-check the [release](REVIEW.md#third-phone-review--ritmo-1440), especially accent transcription, reading time before automatic continuation, mixed-tense preparation, gesture conflicts and supported vocabulary. Retry the same scenario after a changed draw. Keep the older preview available.
+- [ ] R75. Earlier standalone verb catch-up for existing learners by family and tense, selected irregulars or unknown. Preview proposed changes. Preserve measured weak points and actual recall history. Offer a test for stronger evidence.
+- [ ] R76. Test a separately chosen timed recall variant once ordinary adaptive review is validated. Keep explicit choice-based Sprint available.
+- [ ] R77. Save [new learner onboarding examples](FEATURES.md#onboarding-ideas) for a dedicated design discussion before inviting friends and family. No current implementation request.
+
+[R56–60 practice follow-up](REVIEW.md#practice-follow-up--ritmo-1430) · 5 shipped in 1.45.0. Verify leaving after Tableau, at feedback, and halfway through multiple selected tenses on a phone. Check the perceived length of a new lesson against the usual setting.
+
+- [ ] Recovery boundary. Ordinary Roulette and focused drills share the latest Home bookmark. Course, trip, mistake review, custom verb sets and brief detours keep graded progress but do not restore an exact interrupted verb draw. Preserve the parent route before extending recovery. Test leaving a detour and continuing the same topic without duplicating an answer.
+
+[R36–55 phone review](PRACTICE-REVIEW.md) · 17 live and 3 partial. [Test routes](REVIEW.md#second-phone-review--ritmo-1420). Fresh phone feedback takes priority.
+
+- [ ] R50 and R53. Expand reviewed spans and unfamiliar-term support in older and free replies. Find a new verb outside annotated dialogue and a sentence with two independent errors. Confirm each meaning, listening control and form score in Mes mots. Keep ambiguous replies editable. Recheck R14–16 in those surfaces.
+- [ ] R36 with R19 and R21. Compare the new volume under narration, in-app capture and Android keyboard dictation, then press Continuer. Watch for restarts, clipping and missed replies. Check a real handset separately.
+- [ ] R44, R46 and R49 tuning. Use the [mechanism inventory](MECHANISMS.md) to compare delayed recall with same-day scores and repeat errors. Check the one-in-three contrast, two review-heavy mixes and stronger items every fifth review. Reuse the ranker for other compatible review queues after checking their exposure requirements. Keep time limits and placement coverage independent.
+- [ ] R39–41. Evaluate the delegated mobile layout with longer titles, larger system type, keyboard and one-handed reach. Preserve the familiar corner help action. Defer broader visual changes until the routes are tested.
+
+- [ ] Check the shared subject screen, replay and scenario scores. Defer Libre until mastery, then prioritize weaker scenarios and weaker vocabulary in turn. Measure which words actually reach dialogue and add reviewed coverage to the pilot first. Check spoken variants and independent scores on Android. Compare the workload behind each ring before drawing evolving trophies.
+- [ ] Broaden reviewed feedback across remaining legacy exercise renderers, especially when speech, correct auxiliary words and unfamiliar senses interact. Keep ambiguous corrections out of mastery. All 103 built-ins now have examples. Review 30 rare person and tense combinations with usage notes, and personal imports without examples. Keep unidiomatic combinations out of automatic generation.
+- [ ] Validate the new pace and retry behavior across multiple days. Try the preset threshold bands and manual mode. Evaluate a musical change on acceleration. Keep spoken prompts intelligible.
+- [ ] Expand scenarios only after the single-pilot trial. Show scenario proficiency separately. Add reviewed social goals beyond outings, with negotiation, correction, off-topic bridges and closure. Include the authoring and repeat checks in the content workflow.
+- [x] In the private trial, practise a linked subset from the subject book and return. Running and gym use four relevant body parts each, with a shared leg card.
+- [ ] R29. Work down the [meaning queue](METADATA.md) in reviewed groups. Prefer high-use words that lack a dialogue role. Confirm polysemy, French, agreement, activity links and missing inflections before adding a batch. Audit each change, including exact context counts and branch replay.
+- [x] R18. Named scenarios and automatic handoffs restore the pending branch after a verb lesson or reload. Keep the covered counteroffer and same-batch tests.
+- [ ] R11. Use R20 dialogue coverage to find unused meanings. 82 of 383 level-one positions have a direct dialogue and 301 use sentences. Add genuinely suitable goals where possible. Leave plain categories free to stop at recall.
+
+- [ ] Personal stories. Keep private prompts for a longer monologue, such as running experience. Practise retelling the ideas without requiring verbatim recall.
+- [ ] Replace the temporary dialogue level switch with an optional placement challenge after testing. Verify recommendations after difficult runs and allow staying at the current level.
+
 Carry forward after Vuelta, in dependency order. Continue software work independently of phone checks.
 
 - [x] **Practice after a break.** [Autrement](NEXT-STEP.md) combines prior details and gives a second chance on a later day. All nine scenes have direct entry and preserve individual progress. Review links reflect unresolved phrases.

@@ -1,5 +1,6 @@
 // One short application for each vocabulary set. Every answer is a word or phrase
 // from the same set. Keep the full French intention visible throughout.
+import { verbReadiness } from './verb-progress.js';
 import { places } from './catalog.js';
 import { resolveVerb } from './verb-roster.js';
 import { family, conjugate, regular } from './conjugate.js';
@@ -42,14 +43,5 @@ export function guidance(st, inf, tense, person) {
   const round = ['ar','er','ir'].indexOf(ending);
   const step = {pres:round,pret:12+round,irA:8,fut:20}[tense];
   if (step != null && passedRound(st,step)) return 'known';
-  const forms = new Set(), verbs = new Set();
-  for(const [key, row] of Object.entries(st.items)){
-    const [base,time,f] = key.split('|');
-    if (time!==tense || row?.g!==3 || !/^[0-4]$/.test(f)) continue;
-    const v = resolveVerb(base);
-    if (!v || family(v)!==ending || regular(v,tense)[+f]!==conjugate(v,tense)[+f]) continue;
-    forms.add(f);
-    verbs.add(base);
-  }
-  return forms.size>=3 && verbs.size>=2 ? 'known' : 'new';
+  return verbReadiness(st,inf,tense,person)?.ready ? 'known' : 'new';
 }

@@ -1,3 +1,4 @@
+import { multiSelect } from './verb-filters.js';
 import { sprintAvailability } from './sprint-plan.js';
 import { allows, flowModes } from './group-practice.js';
 import { miniature } from './topic-art.js';
@@ -168,7 +169,7 @@ function levelControls(controls,onLevel,vocabularyOnly) {
   };
 }
 
-export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMode,getSupply,onPlacement,onBook,onSprint,onSettings,onLevel}) {
+export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,adaptive=()=>false,guided=()=>false,onMode,getSupply,onPlacement,onBook,onSprint,onSettings,onLevel}) {
   const title = dialog.querySelector('header strong');
   title.prepend(miniature(pack.artId || pack.id));
 
@@ -181,6 +182,9 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
     (pack.placementOnly?'Sélection · ':'Filtre · ')+subset.length+(pack.placementOnly?' fiche':' verbe')+(subset.length>1?'s':''));
   const row = add(controls,'div','flow-bar');
   const selector = add(row,'select','flow-mode');
+  // Keep the mode registry for legacy links. Only the multiple-choice
+  // editor is presented, shared between the compact row and its menu.
+  selector.hidden=true;
   selector.setAttribute('aria-label','Mode de pratique');
   const allCards=subset || pack.items.concat(pack.extraWords || []);
   for (const [value,{label}] of Object.entries(flowModes)) {
@@ -206,16 +210,30 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
     check.onchange=()=>applyModes.disabled=!checks.some(([c])=>c.checked && !c.disabled);
   }
   compose.hidden=checks.length<2;
+  function dismissMenu(){
+    const sheet=options.closest('dialog');
+    if(sheet && sheet!==dialog)sheet.close();
+  }
   const applyModes=action(options,'apply-modes','Pratiquer',()=>{
+    dismissMenu();
     const list=checks.filter(([c])=>c.checked && !c.disabled).map(([c])=>c.value);
     chosen=list.length>1 ? list : [];
     editModes(false);
     onMode(chosen.length?'mix':list[0],[],chosen);
   });
-  const reset=action(options,'reset-modes','Mix complet',()=>onMode('mix',[],[]));
+  const reset=action(options,'reset-modes','Mix complet',()=>{
+    dismissMenu();
+    editModes(false);
+    onMode('mix',[],[]);
+  });
+  if(onPlacement)action(options,'test-modes','Tester mes acquis',()=>{
+    dismissMenu();
+    editModes(false);
+    onPlacement();
+  });
   function editModes(open){
     options.hidden=!open;
-    reset.hidden=!chosen.length;
+    reset.hidden=!chosen.length && selector.value==='mix';
     compose.setAttribute('aria-expanded',String(open));
     if(!open)return;
     showPicker(false);
@@ -233,6 +251,9 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
   book.title = 'Carnet du thème';
   const sprint=action(row,'flow-sprint','Sprint',onSprint,'music-notes');
 
+  const multiplier=add(speed,'span','pace-now');
+  multiplier.setAttribute('aria-hidden','true');
+  const ratio=n=>'×'+(n/4).toLocaleString('fr-FR',{maximumFractionDigits:2});
   const picker=add(controls,'div','pace-picker');
   const paceTitle=add(picker,'strong','');
   const choices=add(picker,'div','pace-choices');
@@ -247,7 +268,8 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
     picker.hidden=!open;
     speed.setAttribute('aria-expanded',String(open));
     const n=topic.pace();
-    const label=n+' nouveau'+(n>1?'x mots':' mot')+' sur 10 questions';
+    const label=selector.value==='talk'?'Prochain lot · '+n+'/10':guided()?'Nouveautés · '+n+'/10':n+' nouveau'+(n>1?'x mots':' mot')+' sur 10 questions';
+    multiplier.textContent=ratio(n);
     speed.title=label;
     speed.setAttribute('aria-label','Rythme · '+label);
     speed.style.setProperty('--angle',(n-5)*18+'deg');
@@ -283,7 +305,7 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
   }
   function syncSpeed(){
     const {here,later}=getSupply(selector.value);
-    speed.hidden=!['mix','words','recall'].includes(selector.value) || !applicable() || !here && !later;
+    speed.hidden=!['mix','words','recall','talk'].includes(selector.value) || !applicable() || !here && !later;
     if(speed.hidden)showPicker(false);
   }
   function setLevel(info) {
@@ -298,6 +320,7 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
   const slowdown = add(controls,'div','flow-slowdown');
   slowdown.hidden = true;
   slowdown.setAttribute('role','group');
+  const factor = add(slowdown,'span','pace-factor');
   const question = add(slowdown,'strong','');
   question.setAttribute('role','status');
   function setPace(size) {
@@ -308,21 +331,36 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
     save();
     onSettings?.();
   }
-  let proposed;
-  function offerPace(size) {
-    if (!size) return;
-    proposed=size;
-    slowdown.hidden = false;
-    const action=size>topic.pace()?'Accélérer':'Ralentir';
-    question.textContent = action+' le Mix ? '+size+' nouveaux mots sur 10 questions.';
+  let timeout;
+  function adaptPace(size) {
+    const prior=topic.pace();
+    if(!size || prior===size)return;
+    clearTimeout(timeout);
+    setPace(size);
+    slowdown.hidden=false;
+    const faster=size>prior;
+    slowdown.dataset.faster=String(faster);
+    factor.textContent=ratio(size);
+    factor.setAttribute('aria-hidden','true');
+    question.textContent=guided()?'Nouveautés · '+size+'/10':size+' nouveaux mots / 10';
     slowdown.setAttribute('aria-label',question.textContent);
+    undo.onclick=()=>{setPace(prior);clearTimeout(timeout)};
+    timeout=setTimeout(()=>{slowdown.hidden=true},3800);
   }
-  action(slowdown,'flow-yes','Oui',()=>setPace(proposed));
-  action(slowdown,'flow-no','Non',()=>{slowdown.hidden=true});
+  const undo=action(slowdown,'flow-no','Annuler',()=>{});
+  undo.dataset.advance='off';
+  function movePace(summary){
+    if(!summary){controls.append(slowdown);return}
+    if(slowdown.hidden)return;
+    summary.prepend(slowdown);
+    clearTimeout(timeout);
+    timeout=setTimeout(()=>{slowdown.hidden=true},3800);
+  }
+  dialog.addEventListener('close',()=>clearTimeout(timeout),{once:true});
 
   const pairs = vocabularyOnly?[]:flowChoices(pack.id);
   const tenses = Object.keys(TENSES).filter(t => pairs.some(p=>p.tense===t));
-  const verbs = tense => [...new Set(pairs.filter(p=>!tense || p.tense===tense).map(p=>p.inf))]
+  const verbs = tense => [...new Set(pairs.filter(p=>!tense.length || tense.includes(p.tense)).map(p=>p.inf))]
     .sort((a,b)=>a.localeCompare(b,'es'));
   function usesFilters() {
     return ['mix','gap','full'].includes(selector.value) && pairs.length>0;
@@ -331,7 +369,7 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
     if(vocabularyOnly){filters.hidden=true;return}
     const {tense,inf} = activeFilters(pack.id,st.settings);
     filters.hidden = !usesFilters() || !(tense || inf);
-    summary.textContent = [tense && tenseName(tense),inf].filter(Boolean).join(' · ');
+    summary.textContent = [tense && tense.split('+').map(tenseName).join(' + '),inf.split('+').join(', ')].filter(Boolean).join(' · ');
   }
   function apply(tense,inf) {
     Object.assign(st.settings,{flowTense:tense,flowInf:inf});
@@ -345,16 +383,29 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
     const panel = document.createElement('section');
     panel.className = 'flow-settings';
     add(panel,'h3','',pack.title);
+    if(!compose.hidden){
+      const chooser=add(panel,'details','mode-drawer');
+      add(chooser,'summary','','Exercices');
+      chooser.append(options);
+      editModes(true);
+      // Move the same checkboxes back without losing listeners or values.
+      queueMicrotask(()=>{
+        panel.closest('dialog')?.addEventListener('close',()=>{
+          editModes(false);
+          row.after(options);
+        },{once:true});
+      });
+    }
     const fields = add(panel,'div','prefs');
     function select(label,name) {
       const el = add(add(fields,'label','',label),'select','');
       el.name = name;
       return el;
     }
-    const pace = select('Nouveaux mots sur 10 questions','flowPace');
+    const pace = select(guided()?'Nouveautés au prochain lot':'Nouveaux mots sur 10 questions','flowPace');
     for(let size=1;size<=flowModes.mix.every;size++){
       const label=labels[paces.indexOf(size)];
-      pace.add(new Option((label?label+' · ':'')+size+' mot'+(size>1?'s':''),String(size)));
+      pace.add(new Option((label?label+' · ':'')+size+(guided()?' / 10':' mot'+(size>1?'s':'')),String(size)));
     }
     pace.parentElement.hidden=speed.hidden;
     pace.value = String(topic.pace());
@@ -365,16 +416,26 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
       time.add(new Option('Tous',''));
       for (const t of tenses) time.add(new Option(tenseName(t),t));
       const {tense,inf} = activeFilters(pack.id,st.settings);
-      time.value = tense;
-      function populate(preferred) {
-        const valid = verbs(time.value);
+      function populate(selected) {
         verb.replaceChildren(new Option('Tous',''));
-        for (const value of valid) verb.add(new Option(value,value));
-        if (valid.includes(preferred)) verb.value = preferred;
+        for (const value of verbs(selected)) verb.add(new Option(value,value));
       }
-      populate(inf);
-      time.onchange = () => { populate(verb.value); apply(time.value,verb.value); };
-      verb.onchange = () => apply(time.value,verb.value);
+      const times=multiSelect(time,tense.split('+'),selected=>{
+        populate(selected);
+        const prior=infinitives.values();
+        // A newly requested tense takes precedence over a stale verb filter.
+        const covered=selected.every(t=>pairs.some(p=>p.tense===t && prior.includes(p.inf)));
+        infinitives.refresh(covered ? prior : []);
+        apply(selected.join('+'),infinitives.values().join('+'));
+      },document,{direct:true});
+      populate(times.values());
+      const infinitives=multiSelect(verb,inf.split('+'),selected=>{
+        const next=activeFilters(pack.id,{flowInf:selected.join('+'),flowTense:times.values().join('+')});
+        times.refresh(next.tense.split('+'));
+        populate(times.values());
+        infinitives.refresh(selected);
+        apply(next.tense,next.inf);
+      },document,{direct:true});
     }
 
     if(vocabularyOnly)return panel;
@@ -400,7 +461,8 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
     chosen=mode==='mix' ? selection : [];
     editModes(false);
     selector.options[0].text=chosen.length ? 'Mix · '+chosen.length : 'Mix';
-    compose.textContent=chosen.length ? '✓' : '＋';
+    compose.textContent=adaptive() && !chosen.length ? 'Révision' : selector.options[0].text;
+    if(mode!=='mix')compose.textContent=flowModes[mode].label;
     compose.setAttribute('aria-pressed',String(!!chosen.length));
     showPicker(false);
     if (mode!=='mix') slowdown.hidden = true;
@@ -427,5 +489,5 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,onMo
     tally.textContent = count + ' / ' + total;
     if (Number.isFinite(right)) track.title = right + ' réponses justes';
   }
-  return {setMode,setLevel,progress,offerPace,selection:()=>chosen};
+  return {setMode,setLevel,progress,adaptPace,movePace,selection:()=>chosen};
 }

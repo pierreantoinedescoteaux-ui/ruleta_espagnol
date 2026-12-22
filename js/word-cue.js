@@ -1,6 +1,7 @@
 import { metadata } from './taxonomy.js';
 import { resolveVerb } from './verb-roster.js';
 import { conjugate } from './conjugate.js';
+import { timeCue } from './free-data.js';
 
 export const normalized=text=>text.toLowerCase().normalize('NFC');
 const keys=text=>[...text.matchAll(/[\p{L}\p{M}\p{N}]+/gu)];
@@ -39,7 +40,7 @@ export function slot(card,index){
 // sentence practice, including the second "la" in "¿La maleta? La dejé…".
 export function wordCue(card){
   const {es,fr,example,translation}=card;
-  const plain={prompt:fr,answer:es,targets:[es]};
+  const plain={prompt:timeCue(es,fr),answer:es,targets:[es]};
   if(!example || !translation || card.contextOnly || card.base ||
     (card.source && (es!==card.source.es || fr!==card.source.fr)))return plain;
   const {pos,category}=metadata(card);

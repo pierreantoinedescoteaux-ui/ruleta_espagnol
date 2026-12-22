@@ -8,7 +8,7 @@ import { metadata } from './taxonomy.js';
 import { practicePack } from './group-practice.js';
 import { keyFor } from './stars.js';
 import { observe, evidenceFor, memoryBand, reviewPriority, bands } from './review.js';
-import { roster } from './verb-roster.js';
+import { roster, verbSense } from './verb-roster.js';
 import { classify } from './target-kind.js';
 
 export function memoryGroups(st,items,now=Date.now()){
@@ -43,7 +43,7 @@ export function memorySnapshot(st,now=Date.now()){
     const key=keyFor(card), e=evidenceFor(st,card);
     const {pos,category,family,tags}=metadata(card);
     const inf=pos==='Verbe' && card.es.trim().normalize().toLowerCase();
-    const fromForm=inf && all.has(inf) && graded.has(inf);
+    const fromForm=inf && graded.has(inf) && verbSense(st,all.get(inf))===card;
     const personal=!!card.id?.startsWith('mine-');
     const seen=!!((card.base && st.settings['rule:'+card.es]) || st.wordReview[key] || e.shown || e.known || e.recalled || e.assisted ||
       e.recognized || e.missed || fromForm || (!personal && prior.has(key)));
@@ -71,9 +71,13 @@ const sortKey=card=>card.es.replace(/^(el|la|los|las|un|una|unos|unas) /i,'');
 const alphabetical=new Intl.Collator('es',{sensitivity:'base'});
 export function listWords(inventory,scope='owned',query='',band='',{pos='',theme=''}={}){
   const q=fold(query);
-  return inventory.filter(row=>(scope==='all' || row[scope]) &&
-    (band==='' || (band==='known' ? row.known : row.band===Number(band))) &&
-    (!pos || row.pos===pos) && (!theme || row.themes.has(theme)) &&
+  const values=value=>Array.isArray(value) ? value : value==='' ? [] : [value];
+  const scopes=values(scope),bands=values(band),types=values(pos),themes=values(theme);
+  // Union within a filter, intersection across filters. Inventory order and
+  // identities are preserved when two collections share a word.
+  return inventory.filter(row=>scopes.some(s=>s==='all' || row[s]) &&
+    (!bands.length || bands.some(b=>b==='known' ? row.known : row.band===Number(b))) &&
+    (!types.length || types.includes(row.pos)) && (!themes.length || themes.some(t=>row.themes.has(t))) &&
     (!q || lookupLabels(row.card).some(label=>fold(label).includes(q))))
     .sort((a,b)=>alphabetical.compare(sortKey(a.card),sortKey(b.card)));
 }

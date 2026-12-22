@@ -3,11 +3,12 @@ import { wordHints } from './word-hints.js';
 import { pauseVoice } from './voice-input.js';
 import { playAnswer } from './playback.js';
 import { hasVoice, speak } from './audio.js';
-import { needsIntro, observe } from './review.js';
+import { knownCombination } from './measures.js';
+import { needsMeaning, observe } from './review.js';
 
 // Give a first meaning in place. This scaffold can never unlock Sprint.
 export function introduce(parent, card, st, save, example=true) {
-  if (!needsIntro(st,card)) return false;
+  if (!needsMeaning(st,card) || knownCombination(st,card)) return false;
   const item=card.source || card;
   const lesson=wordCue(item);
   const cue=document.createElement('div');
@@ -65,4 +66,25 @@ export function batchButtons(parent,available,choose){
   }
   parent.append(row);
   return row;
+}
+
+// Keep the model, potential choices and live mic in distinct phases. The
+// existing advance clock respects playback, accessibility and manual pause.
+export function afterIntro(parent,choices,respond){
+  const cue=parent.querySelector('.new-cue');
+  if(!cue)return respond();
+  if(choices)choices.hidden=true;
+  const ready=document.createElement('button');
+  ready.type='button';
+  ready.className='quiz-next study-ready';
+  ready.dataset.advance='study';
+  ready.textContent='À toi';
+  ready.onclick=()=>{
+    window.speechSynthesis?.cancel();
+    cue.remove();
+    ready.remove();
+    if(choices)choices.hidden=false;
+    respond();
+  };
+  cue.after(ready);
 }

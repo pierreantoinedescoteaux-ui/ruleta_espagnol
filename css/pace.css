@@ -31,9 +31,9 @@
 .flow-pace:focus-visible, .pace-choices button:focus-visible {
   outline:3px solid var(--teal); outline-offset:2px;
 }
-.flow-bar{grid-template-columns:minmax(0,1fr) repeat(3,auto);gap:5px}
-.flow-bar:has(.flow-pace:not([hidden])){grid-template-columns:minmax(0,1fr) repeat(4,auto)}
-.flow-bar .flow-compose{background:#ffdf84;font-size:22px;width:44px;padding:0}
+.flow-bar{grid-template-columns:minmax(0,1fr) repeat(2,auto);gap:5px}
+.flow-bar:has(.flow-pace:not([hidden])){grid-template-columns:minmax(0,1fr) repeat(3,auto)}
+.flow-bar .flow-compose{background:#ffdf84;font-size:16px;width:100%;padding:5px 7px}
 .flow-compose[aria-pressed=true],.flow-compose[aria-expanded=true]{background:var(--teal);color:white}
 .flow-bar .flow-book,.flow-bar .flow-sprint{font-size:0;gap:0;padding:0;width:44px}
 .flow-bar .flow-sprint svg{display:block}
@@ -44,4 +44,14 @@
 .flow-options .apply-modes{background:var(--teal);color:white;justify-content:center}
 .flow-options button:disabled{opacity:.5}
 .flow-options[hidden],.flow-options [hidden],.flow-bar [hidden]{display:none}
-@media(max-width:360px){.flow-bar:has(.flow-sprint:not([hidden])){grid-template-columns:minmax(0,1fr) repeat(3,auto)}.flow-bar:has(.flow-sprint:not([hidden])) .flow-book{grid-column:1;grid-row:2;width:auto;font-size:14px;gap:4px}.flow-bar:has(.flow-sprint:not([hidden])) .flow-sprint{grid-column:2/-1;grid-row:2;width:auto;font-size:14px;gap:4px}.flow-bar:has(.flow-sprint:not([hidden])) .flow-mode{grid-column:span 2}}
+.flow-bar .flow-compose::after{content:'⌄';margin-left:auto}
+.flow-bar .flow-compose[aria-expanded=true]::after{transform:rotate(180deg)}
+.flow-bar .flow-pace {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0}
+.flow-bar .flow-pace[hidden] {display:none}
+.flow-bar .flow-pace svg {width:22px;height:18px}
+.flow-pace .pace-now {font:900 13px/1.1 Nunito,sans-serif;font-variant-numeric:tabular-nums}
+.prefs .review-options {color:var(--plum);width:100%;border-bottom:1px solid #eddfcb}
+.review-options summary {font-weight:800;color:#00695c;cursor:pointer;padding:14px 0}
+.review-options[open] {padding-bottom:7px}
+.review-options select {font-size:15px}
+.rule-result.accent-pass {background:#ffefaf;color:#513612}

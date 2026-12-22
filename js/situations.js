@@ -95,10 +95,16 @@ export function assessPhrase(text,row,full){
   const sentence=full || words.length>row.form.split(' ').length;
   const task={type:sentence?'full':'gap',row,produced:true};
   const result=assessTurn(task,text);
+  // A venue asks for a specific object. If only its final word differs,
+  // revisit that slot without penalizing a possible synonym or grading
+  // the verb. Keep other changes (including polarity) unassigned.
+  const {expectedWord}=result.comparison;
+  if(result.uncertain && result.parts?.target?.kind==='exact' && expectedWord &&
+     row.after.endsWith(' '+expectedWord+'.'))result.repairOnly=true;
   return {task,result};
 }
 
 export function checkPhrase(text,row,full){
   const {result}=assessPhrase(text,row,full);
-  return result.right?'exact':result.comparison.kind==='accent'?'accent':'miss';
+  return result.comparison.kind==='accent'?'accent':result.right?'exact':'miss';
 }

@@ -1,3 +1,4 @@
+import { tagFeedback } from './feedback.js';
 import { gapError, renderCorrection } from './correction.js';
 import { queueRepair } from './repairs.js';
 import { repairButton } from './recall.js';
@@ -96,6 +97,7 @@ export function openRules(st,save,id,resume){
   header.insertBefore(book,close);
   modal.addEventListener('studyhelp',()=>markHelp?.());
   function clear(title){
+    tagFeedback(modal,{});
     stop?.();
     window.speechSynthesis?.cancel();
     book.hidden=title!=='Règles';
@@ -248,6 +250,7 @@ export function openRules(st,save,id,resume){
   }
   function sheet(l){
     clear('Règles');
+    tagFeedback(modal,{section:'lesson',rule:l.id});
     button(body,'‹ Toutes les règles','rule-return',library);
     const top=add(body,'div','','rule-heading');
     visual(top,l);
@@ -279,6 +282,7 @@ export function openRules(st,save,id,resume){
     const card=ruleWord(lesson,item);
     const pattern=!!lesson.ending;
     clear((single?'Défi':group?'Série':'Mélange')+' · '+(position+1)+' / '+round.length);
+    tagFeedback(modal,{section:'practice',rule:lesson.id,exercise:task.item.id,turn:position+1});
     const meter=add(body,'progress','','rule-progress');
     meter.max=round.length;
     meter.value=position;
@@ -324,8 +328,11 @@ export function openRules(st,save,id,resume){
       }
       answered=true;
       stop?.();
-      const grade=assessRule(item,input,spoken);
-      const success=grade==='exact';
+      // Keep accepted accent differences visible even when dictation
+      // supplied a plain transcription. They are not independent recall.
+      const grade=assessRule(item,input);
+      const spelling=grade==='accent';
+      const success=grade==='exact' || spelling;
       aided ||= help.open;
       st.settings.lastGoal={kind:'rules',lesson:single?.id,group:group?.id,mixed:!single && !group};
       // Only an identifiable error outside the requested form can bypass
@@ -335,7 +342,7 @@ export function openRules(st,save,id,resume){
       if(other){
         queueRepair(st,item.es,other.comparison,item.fr,repairs);
       }
-      const xp=other?0:registerRule(st,task,grade,{aided,spoken,day:today()});
+      const xp=other?0:registerRule(st,task,spelling?'exact':grade,{aided:aided||spelling,spoken,day:today()});
       if(input?.trim())countPractice(st);
       // The bilingual example introduces the word. Only a separate word
       // exercise can establish its recall or move a vocabulary due date.
@@ -358,7 +365,8 @@ export function openRules(st,save,id,resume){
         renderCorrection(status,input,item.es);
         add(status,'p',item.fr);
       }else{
-        add(status,'strong',success?(aided?'Bien vu · avec aide':'¡Muy bien!')+' · +'+xp+' XP':grade==='accent'?'Presque · accent':'À retenir');
+        if(spelling)status.classList.add('accent-pass');
+        add(status,'strong',spelling?'Accepté · attention à l’accent':success?(aided?'Bien vu · avec aide':'¡Muy bien!')+' · +'+xp+' XP':'À retenir');
         if(input && !success)add(status,'small','Ta réponse · '+input);
         const solution=add(status,'b','','rule-solution');
         spanishTerm(solution,lesson,item.answer);
