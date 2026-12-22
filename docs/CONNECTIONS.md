@@ -1,6 +1,6 @@
 # What changes when you replay a conversation?
 
-**Private trial · Ritmo 1.41.0** · [Review log](REVIEW.md)
+**Private trial · Ritmo 1.41.2** · [Review log](REVIEW.md)
 
 Open **Course à pied → Dialogues → Bronze → Organiser un footing**, finish and tap **Rejouer**. Choosing the first response throughout gave these two actual runs. Both players agreed to the first suggestion.
 
@@ -11,13 +11,25 @@ Open **Course à pied → Dialogues → Bronze → Organiser un footing**, finis
 | Pace | Prefiero correr un poco más rápido. | Prefiero empezar a un ritmo suave. |
 | Confirmation | Perfecto, quedamos cerca del estadio el lunes a las siete. Empezamos un poco más rápido. | ¡Listo! Nos vemos el viernes a las ocho, al lado de la fuente. Empezamos a un ritmo suave. |
 
-Choose a different time on the first turn and check the agreement at the end. **Reprendre** restores a pending named exchange. **Rejouer** draws new facts and wording. The app keeps the last draw and branch choices as numbers. The pool is finite and an older combination can recur.
+Choose a different time on the first turn and check the agreement at the end. **Reprendre** restores a pending named exchange or the conversation offered after recall. **Rejouer** draws new facts and wording. The app keeps the last draw and branch choices as numbers. The pool is finite and an older combination can recur.
 
 | Level | Running example | What to try |
 |---|---|---|
 | Bronze | Organiser un footing · 3 replies | Agree on time, meeting point and pace. |
 | Silver | Négocier le rendez-vous · 5 replies | Defend the meeting point or accept a counteroffer. Correct a misunderstanding. |
 | Gold | Raconter ses débuts · 6 replies | Talk about experience. A setback changes the next question and the closing. |
+
+## Three beginner trials
+
+Try **Organiser un footing**, **Prendre un verre** and **Parler de ses émotions** under **Dialogues → Bronze**. Take the second option on replay. The first two share a plan for meeting up. The third follows an event, a feeling, a request for support and a way to feel better.
+
+Here is the running recipe in plain language.
+
+1. Draw an activity, day and two possible times. Pick a way to invite the learner. Save the actual time they accept or counteroffer.
+2. Draw two different meeting points. Each must be a singular noun approved for a meeting place. Within each, choose a spatial relation. The same relation can yield *cerca del puente* or *cerca de la iglesia*. Choose a question structure separately.
+3. Ask for a pace in running or a drink at the café. Carry the chosen activity detail, day, time and place into the closing. In the harder version, challenge the meeting place and let the learner accept or defend it.
+
+The trial checks eight generated scenarios across 168 decision paths. Their 22 distinct word pools contain 78 different Spanish and French pairs, plus 20 place phrases. Reused pairs occur more than once. The inspection file has 223 rows when every use, including nested phrases, is counted. These are different ways of measuring the same content. They do not represent 223 different conversations.
 
 ## One template in two places
 

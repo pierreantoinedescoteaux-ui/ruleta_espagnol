@@ -1,0 +1,92 @@
+# Ruleta feature checklist
+
+**Installed · Vuelta 1.39.0** · **Private trial · Ritmo 1.41.2** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+
+This is the short product requirements document for the phone review. Each line describes what a learner should be able to do. **Ready** means available to try in the preview, **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
+
+| Area | Live or ready | Partial | Phone check |
+|---|---:|---:|---:|
+| Fixes and interface | 6/10 | 2 | 2 |
+| Verb progression | 12/13 | 1 | 0 |
+| Practice and conversations | 13/16 | 3 | 0 |
+| Data and generation | 4/5 | 1 | 0 |
+
+The [original log](REVIEW.md) groups related requests under 21 IDs. This list separates behavior that can pass or fail independently and includes later clarifications. Counts from the two lists should never be added. Full dictionary classification and the three later ideas are outside it.
+
+## Fixes and interface
+
+| ID | Success check | State |
+|---|---|---|
+| R05 | New word vanishes before the French → Spanish choice | Ready |
+| R07 | Standard Sprint respects round length and rotates eligible words | Live |
+| R08 | Two rules groups with a book for individual rules | Live |
+| R09 | Later map rounds open without awarding skipped lessons | Live |
+| R10 | Filter Mes mots and review across subjects | Live |
+| R15 | Accept minor accents, articles and supporting errors consistently | Partial |
+| R16 | Tap Spanish in every exercise for the right French meaning | Partial |
+| R17 | Open a subject or location on one common practice screen | Ready |
+| R19 | Sprint music survives Android dictation and Continue | Phone check |
+| R21 | Hear the other speaker before capture and automatic advance | Phone check |
+
+## Verbs · answers 1–3
+
+| ID | Feature | Success check | State |
+|---|---|---|---|
+| V01 · R01 | Recommendations | Three next practices distinguish learning from review | Ready |
+| V02 · R01 | Trophy wall | Regular families have one ring each, segmented by supported tenses | Ready |
+| V03 · R01 | Pronoun progress | Open a tense, see each person and revisit weak forms until all are retained | Ready |
+| V04 · R02 | Irregular verbs | Open a separate card for a broad irregular pattern, including unseen verbs | Ready |
+| V05 · R02 | Exceptions | A small exception stays under its family and links to its own forms | Ready |
+| V06 · R03 | Mixed drills | Combine families and tenses, or practise one skill | Ready |
+| V07 · R03 | Table first | Preview a new or weak tense and compare regular endings | Ready |
+| V08 · R03 | Spanish cues | A new infinitive appears in Spanish and enters Mes mots as seen | Ready |
+| V09 · R03 | French → Spanish | After practice, French cues require recalling both meaning and conjugation | Ready |
+| V10 · R04 | Skill transfer | A new regular verb can borrow a familiar family pattern without earning word recall | Ready |
+| V11 · R04 | Prerequisites | One gap offers a mini-lesson, several offer grouped units and a way to continue | Ready |
+| V12 · R18 | Return to dialogue | Resume the same turn after a verb lesson in named and automatic topic dialogues | Ready |
+| V13 · R03 | Sentence examples | All 103 built-in verbs have translated examples. Of 4,635 prompts, 30 rare forms use an everyday example with a usage note. Private verbs can lack examples | Partial |
+
+The French cue is automatic in eligible Roulette practice. The trial requires prior exposure, sufficient practice of the verb and a ready grammar pattern. Only independent French-cued success earns lexical recall. The ring design is the current request. Illustrated trophies are a later visual idea.
+
+## Practice and dialogue · answers 4–8
+
+| ID | Feature | Success check | State |
+|---|---|---|---|
+| D01 · R11 | Choices → recall | Carry the actual batch, including weak or assisted words, into memory practice | Ready |
+| D02 · R06 | Automatic transition | Count down at a supported checkpoint, allow staying, pausing or ending | Ready |
+| D03 · R11 | Recall → dialogue | Keep the recalled batch through dialogue. Compatible words can move to another exchange. Other words use sentences, so direct conversation coverage remains incomplete | Partial |
+| D04 · R11 | Return to words | Stop at the dialogue result and offer another dialogue, new vocabulary when available, another topic or exit | Ready |
+| D05 · R33 | Adaptive pace | Raise new-word intake above 80% when words remain. Below 60%, retry before slowing. Offer undo. Short dialogues share a window within the same level | Ready |
+| D06 · R33 | Level progression | Keep the current level through the end of a pass. Recommend unfinished scenarios, then vocabulary at the earned level. Two misses on a harder scenario put an easier option first. Replay stays available | Ready |
+| D07 · R13 | Three levels | In running, arrange a run, negotiate a change, then discuss experience | Ready |
+| D08 · R13 | Replay variety | Replaying the pilot changes facts, wording and replies while preserving the goal | Ready |
+| D09 · R13 | Branching | A counteroffer or setback changes later questions and the closing | Ready |
+| D10 · R28 | Weak vocabulary | Favor weaker eligible meanings when drawing a fresh scenario | Ready |
+| D11 · R27 | Scenario progress | Suggest unfinished scenarios and track unaided success separately from word mastery | Ready |
+| D12 · R32 | Reusable templates | Use the same activity in two subjects with different relevant word pools | Ready |
+| D13 · R13 | Free replies | Recognize valid alternatives across scenarios. The script still needs reviewed variants | Partial |
+| D14 · R14 | Sentence credit | Recognize individual meanings across phrases and separate guided use from recall. Some words remain unidentified | Partial |
+| D15 · R25–26 | Resume and browse | Resume in one tap or browse verbs, words and scenarios by Bronze, Argent and Or | Ready |
+| D16 · R20 | Coverage | At a topic dialogue result, distinguish independent, guided and unused vocabulary from new attempts | Ready |
+
+## Data and generation
+
+| ID | Check on this build | State |
+|---|---|---|
+| M01 · R31 | Follow a parent, child, related category or context from a subject. Return to the original list. A link alone adds no practice requirement | Ready |
+| M02 · R32 | Require a compatible meaning, word class, category or subcategory, grammatical form and direct context where relevant. A missing required field disqualifies that option | Ready |
+| M03 · R34 | Rebuild the linked catalog, template and slot data from the same sources as the app. Each of the eight generated scenarios must have two compatible choices per slot, Spanish and French and supported verb forms | Ready |
+| M04 · R29 | Give each active study card a meaning, class, path and example. Keep unknown dictionary classifications in an explicit review queue | Ready |
+| M05 · R16 | Use the same sense for a tap and sentence credit. Distinguish *a paso suave* from *paso* as a verb and *llevo dos horas* from carrying an object. Ambiguous readings remain possible | Partial |
+
+## What the tests protect
+
+- **Verb decisions 1–3.** Track each person within a tense. One weak person comes back even if the other forms are strong. Regular forms share the family pattern. A broad irregular pattern gets its own card. An independent answer based on the French cue can also advance the infinitive. A single missing form offers a short detour. Several gaps offer relevant units with a way to continue.
+- **Practice decisions 4–5.** Keep the chosen batch through the 3–5 second transition. A learner can pause, stay for fresh words or stop. After dialogue, wait for a choice. A small list ends at its real size. Recognition establishes exposure. A correctly produced sentence adds supporting evidence once per identified meaning, capped at three observations. Later independent recall is still required.
+- **Dialogue decisions 6–8.** The three Bronze pilots must vary facts and wording on replay. Keep the negotiated time and place through the closing. Opening the choices prevents independent credit. A fresh draw favors weaker eligible meanings. Resuming a pending turn must preserve the earlier branch. The level book keeps scenario scores separate from words and verbs. After mastering all the scenarios in a tier, return to vocabulary. Only an earned vocabulary level advances that recommendation. A dialogue score alone cannot skip a level.
+
+**Later** · R22 private story outlines, R23 post-mastery Libre, R24 level placement. The manual level selector is for testing. Dictionary classification and the remaining context links are tracked under R29–R32.
+
+## Updating this document
+
+Use the learner’s numbered answer or the review ID as the source. Keep one observable result per line. Update an existing line when its interpretation changes, record the reason if it changes the goal, and reopen it when a test fails. Keep private messages and transcripts out of this public file. A saved decision stays open until the behavior is present, and the original review ID keeps its own release and approval history.
