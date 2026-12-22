@@ -1,3 +1,4 @@
+import { generateScenario } from '../js/scenario-engine.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createFlow, paceTracker, reviewFirst } from '../js/flow.js';
@@ -123,7 +124,9 @@ test('a single recalled target reaches a matching sentence or a chance to say it
         assert.equal(task.type,'talk',why);
         assert.equal(task.focus,card.es,why);
         const opts={random:()=>.37,level,sequence:0,focus:task.focus};
-        const scene=plan.role ? socialExchange([plan.role],{...opts,scope:scope.cards}):createExchange(pack.id,opts);
+        const scene=plan.scenario
+          ? generateScenario(plan.scenario,{random:opts.random,indices:plan.scenario.forced})
+          : plan.role ? socialExchange([plan.role],{...opts,scope:scope.cards}):createExchange(pack.id,opts);
         let offered=false;
         for(let j=0;j<12 && scene.turn;j++){
           const {turn}=scene;

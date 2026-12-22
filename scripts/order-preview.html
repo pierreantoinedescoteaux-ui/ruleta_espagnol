@@ -1,0 +1,49 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ruleta · Dialogues à essayer</title>
+<style>
+*{box-sizing:border-box}body{background:#fff7e7;color:#391e35;margin:0;font:16px/1.42 system-ui,sans-serif}main{max-width:540px;margin:auto;padding:10px 16px 36px}a,button{min-height:46px;font:bold 15px/1.25 system-ui,sans-serif;color:#00685f}nav,header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}nav{margin:8px 0;flex-wrap:wrap}#place button{flex-basis:40%}a{display:inline-flex;align-items:center;text-decoration:none}button{background:white;border:solid 1px #c6b8ad;border-radius:15px;padding:9px 8px;flex:1;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.98)}[aria-pressed=true]{color:#fff;background:#00675d;border-color:#00675d}
+h1{font-size:1.44em;margin:5px 0 0;line-height:1.2}img{width:85px;height:85px}small{font-size:13px}strong{font-size:.77em;text-transform:uppercase;letter-spacing:.07em;color:#00675d}section,.say{display:block;text-align:left;padding:16px 17px;background:#d6f1e9;border-radius:19px;font-size:18px;line-height:1.34;color:#361e34;margin:10px 0 14px;width:100%;font-weight:bold}.say{background:#fff;border-color:#d3bfae;margin:8px 0}.fr{display:block;font-size:.89em;color:#5d4657;font-weight:normal;margin-top:6px}.last{font-weight:normal;font-size:15px;margin:0 0 14px;color:#624259}
+#again{background:#ffcc49;color:#361e34;border:none;flex:1.4}footer{margin-top:18px}button:disabled{opacity:.48;cursor:default}article{min-height:108px}aside{margin-top:20px;font-size:.85em;color:#684d60}header small{text-align:right}
+</style>
+<main><header><strong>Ruleta</strong><small>Aperçu des dialogues</small></header>
+<nav id="place" aria-label="Lieu"></nav>
+<nav id="level" aria-label="Niveau"><button>Bronze</button><button>Argent</button><button>Or</button></nav>
+<header><div><strong id="step"></strong><h1></h1></div><img alt=""></header>
+<article aria-live="polite"></article>
+<footer><button id="prev">Revenir</button><button id="again">Nouvel essai ↻</button></footer>
+<aside>Cinq tirages du générateur par niveau. Essaie une autre réponse ou change de lieu. Aucun point ni donnée de progression.</aside></main>
+<script>
+const library=INSERTJSON;
+const $=s=>document.querySelector(s);
+for(const unit of library){
+ const b=document.createElement('button');
+ b.textContent=unit.title;
+ $('#place').append(b);
+}
+let place=0,level=0,draw=0,path=[];
+function setup(id,action){
+  document.querySelectorAll('#'+id+' button').forEach((b,i)=>b.onclick=()=>{action(i);draw=0;path=[];render()});
+}
+setup('place',i=>place=i);setup('level',i=>level=i);
+$('#again').onclick=()=>{draw=(draw+1)%library[place].recipes[level].draws.length;path=[];render()};
+$('#prev').onclick=()=>{path.pop();render()};
+function render(){
+ for(const [id,index] of [['place',place],['level',level]])document.querySelectorAll('#'+id+' button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+ const recipe=library[place].recipes[level], max=recipe.level*2;
+ let turn=recipe.draws[draw], last;
+ for(const i of path){last=turn.options[i];turn=turn.branches[i]}
+ $('img').src=library[place].art;
+ $('h1').textContent=recipe.title;
+ $('#step').textContent='Essai '+(draw+1)+' · '+(turn.reply?'Terminé':'Réplique '+(path.length+1)+' / '+max);
+ $('#prev').disabled=!path.length;
+ const a=$('article');a.replaceChildren();
+ if(last){const p=document.createElement('p');p.className='last';p.lang='es';p.textContent='« '+last.es+' »';a.append(p)}
+ function line(tag,{es,fr}){
+  const row=document.createElement(tag), speech=document.createElement('span'), hint=document.createElement('span');
+  speech.lang='es';speech.textContent=es;hint.className='fr';hint.textContent=fr;
+  row.append(speech,hint);a.append(row);return row;
+ }
+ line('section',turn.reply||turn.prompt);
+ if(turn.options)turn.options.forEach((o,i)=>{const b=line('button',o);b.className='say';b.onclick=()=>{path.push(i);render()}});
+}
+render();
+</script></html>

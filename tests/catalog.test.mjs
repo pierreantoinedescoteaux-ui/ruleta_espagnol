@@ -1,3 +1,4 @@
+import { batches } from '../js/content-batches.js';
 import { application, readPlace } from '../js/lesson.js';
 import { natureGroups } from '../js/nature.js';
 import { directions } from '../js/directions.js';
@@ -13,7 +14,15 @@ import { cafe } from '../js/cafe-data.js';
 
 test('existing theme indices are stable and the gym is appended', () => {
   const original = [...groups, ...grammarGroups, ...wordGroups, ...vocabGroups, cafe];
-  original.forEach((group, i) => assert.equal(topics[i], group));
+  original.forEach((group,i)=>{
+    const live=topics[i];
+    const additions=batches.filter(b=>b.unit==='theme-'+i && b.kind!=='new');
+    if(!additions.length)return assert.equal(live,group);
+    assert.deepEqual({...live,items:group.items},group);
+    group.items.forEach((card,j)=>assert.equal(live.items[j],card));
+    const appended=additions.flatMap(b=>[...b.reuse,...b.cards.map(c=>[c.es,c.fr])]);
+    assert.deepEqual(live.items.slice(group.items.length).map(c=>[c.es,c.fr]),appended);
+  });
   const gym = places[3].group;
   assert.equal(topics[original.length], gym);
   assert.ok(gym.intro);

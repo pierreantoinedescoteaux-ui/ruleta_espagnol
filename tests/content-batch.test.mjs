@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {source,compile,render} from '../scripts/content-batch.mjs';
+import {source,compile,render,checkContinuity} from '../scripts/content-batch.mjs';
 import {reviewQueue} from '../scripts/candidate-queue.mjs';
 import {audit} from '../scripts/metadata.mjs';
 import {batches} from '../js/content-batches.js';
@@ -141,3 +141,40 @@ for(const n of [14,31]){
     }
   });
 }
+
+
+test('later imports cannot change a saved choice or take over a category',()=>{
+  const input=source();
+  input[1].path=['Autre','Oiseaux'];
+  assert.throws(()=>compile(input),/Conflicting path/);
+  const edits=structuredClone(batches);
+  edits[1].cards[0].example='Me gusta un mango.';
+  assert.doesNotThrow(()=>checkContinuity(edits));
+  assert.doesNotThrow(()=>checkContinuity(batches,edits.map(b=>({...b,cards:b.cards.slice(0,5)}))));
+  for(const change of [b=>b.pop(),b=>b[1].cards.reverse(),b=>b[1].reuse.shift(),
+      b=>b[0].cards[0].fr='un autre sens',b=>b[0].purpose='fruit']){
+    const next=structuredClone(batches);
+    change(next);
+    assert.throws(()=>checkContinuity(next),/migration/);
+  }
+});
+
+test('Silver and Gold keep their studied tiers, including after a second offline restore',()=>{
+  for(const earned of [2,3]){
+    let st=load();
+    const old=practicePack(baseTopics[14],'theme-14');
+    progression(old,st).startConversation();
+    const record=st.topicProgress[old.id];
+    record.earned=earned;
+    const studied=structuredClone(record.tiers.slice(0,earned));
+    for(let reload=0;reload<2;reload++){
+      st=importData(exportData(st));
+      const course=progression(pack(14),st);
+      assert.equal(st.topicProgress[old.id].earned,earned);
+      assert.deepEqual(st.topicProgress[old.id].tiers.slice(0,earned),studied);
+      for(const card of batches[0].cards)assert.equal(course.rankOf(card),earned===3?0:3);
+      course.explore(0);
+      assert.deepEqual(new Set(course.scope().cards.map(keyFor)),new Set(topics[14].items.map(keyFor)));
+    }
+  }
+});
