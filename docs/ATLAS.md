@@ -1,6 +1,10 @@
-# Atlas · 1.46.0 review guide
+# Atlas · 1.46.1 review guide
 
 [Decisions for the installed version](OLDER-FEATURES.md) · [R91–94](REVIEW.md#atlas-and-notebook--1460-under-review) · [Test results](TEST-STATUS.md)
+
+## Listen on the map
+
+[R95](REVIEW.md#atlas-music--1461-under-review) is optional. Enable **Réglages → Audio → Musique · Monde** or tap the note on Accueil. Visit **Carte**, then **Plaza**. The map should sound gentler, with guitar in front. Open a unit for a quiet break, return to continue the tune and switch music off on Accueil. The map should stay quiet. The installed 1.45.0 version does not have this change.
 
 ## Follow an existing unit
 

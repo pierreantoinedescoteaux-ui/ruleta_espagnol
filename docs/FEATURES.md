@@ -181,7 +181,7 @@ These checks cover features that predate or span several phone requests. The [te
 
 ## Atlas and personal words · preview
 
-[Existing features to review](OLDER-FEATURES.md) · [Current checks R91–94](REVIEW.md#atlas-and-notebook--1460-under-review)
+[Existing features to review](OLDER-FEATURES.md) · [Current checks R91–94](REVIEW.md#atlas-and-notebook--1460-under-review) · [Optional map music R95](REVIEW.md#atlas-music--1461-under-review)
 
 A **unit** points to an existing practice screen. A topic can be a vocabulary category, a context or a mixed list. A verb unit is a regular family or a specific irregular pattern in one tense. A **session** is one attempt within a unit. A **scenario** is one conversation goal. A city groups units in a suggested order. Moving a pin never changes progress.
 
