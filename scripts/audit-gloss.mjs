@@ -1,3 +1,5 @@
+import {uses} from '../js/verb-uses.js';
+import {competencies} from '../js/competencies.js';
 import { localGloss, dictionaryGloss } from '../js/gloss.js';
 import { uniqueCards } from '../js/catalog.js';
 import { lessons } from '../js/rule-data.js';
@@ -10,6 +12,8 @@ const rules=lines.length;
 for(const c of [...uniqueCards,...supplemental])lines.push(c.es,c.example,...(c.moreExamples||[]).map(x=>x[0]));
 for(const m of Object.values(moves))lines.push(m.prompt?.es,...m.options.flatMap(o=>[o.es,o.reply?.es,...(o.alternatives||[])]));
 for(const p of packs)for(const r of [...examples(p.id),...variations(p.id)])lines.push(r.es,r.reply,...(r.alternatives||[]));
+for(const t of competencies)lines.push(t.input,['listen','read'].includes(t.skill)?t.solution:t.model);
+for(const u of uses)lines.push(u.es,...u.tasks.map(t=>t.solution));
 const words=new Set(),missing=new Set(),fallback=new Set();
 for(const [index,line] of lines.entries()){
   if(index===rules)console.log('Rule gaps',missing.size,[...missing].join(' '));

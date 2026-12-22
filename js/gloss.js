@@ -16,6 +16,35 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  // Everyday objectives. Keep verbs and attached pronouns together.
+  cambiarlo:'cambiar + lo · le changer', caminatas:'randonnées, marches', club:'club',
+  conmovió:'conmover · a ému', decidió:'decidir · a décidé', decidí:'decidir · j’ai décidé',
+  demora:'se demora · prend du temps', empacar:'faire ses bagages, emballer',
+  envíenle:'enviar + le · envoyez-lui', escucharme:'escuchar + me · m’écouter',
+  esté:'estar · que je sois, qu’il ou elle soit', gratis:'gratuitement, gratuit',
+  hacerlo:'hacer + lo · le faire', invitarme:'invitar + me · m’inviter',
+  irme:'irse · partir (moi)', kilos:'kilos', lavaplatos:'évier (en Colombie) ou lave-vaisselle',
+  mío:'le mien, à moi', ni:'ni', paciente:'patient, patiente', parques:'parcs',
+  quienes:'ceux ou celles qui', quitarles:'quitar + les · leur enlever',
+  recibirme:'recibir + me · m’accueillir', resbaloso:'glissant',
+  reservarlo:'reservar + lo · le réserver', rock:'rock (musique)',
+  tengan:'tener · qu’ils ou elles aient, que vous ayez',
+  hubiera:'haber · auxiliaire au subjonctif imparfait',
+  m:'M · taille moyenne ou mètre', s:'S · petite taille ou seconde',
+  camila:'Camila · prénom', carlos:'Carlos · prénom', inés:'Inés · prénom', juan:'Juan · prénom',
+  lina:'Lina · prénom', luisa:'Luisa · prénom', marta:'Marta · prénom', mateo:'Mateo · prénom',
+  nico:'Nico · prénom', paula:'Paula · prénom', tomás:'Tomás · prénom',
+  ibagué:'Ibagué · ville de Colombie', manizales:'Manizales · ville de Colombie',
+  neiva:'Neiva · ville de Colombie', pereira:'Pereira · ville de Colombie', tunja:'Tunja · ville de Colombie',
+  he:'haber · j’ai (auxiliaire)', has:'haber · tu as (auxiliaire)', ha:'haber · a (auxiliaire)',
+  hemos:'haber · nous avons (auxiliaire)', han:'haber · ont, vous avez (auxiliaire)',
+  había:'haber · avais, avait ou il y avait', habías:'haber · tu avais (auxiliaire)',
+  habíamos:'haber · nous avions (auxiliaire)', habían:'haber · avaient, vous aviez (auxiliaire)',
+  corras:'correr · que tu coures, no corras = ne cours pas', pasen:'pasar · entrez, passez',
+  gire:'girar · tournez', vengas:'venir · que tu viennes', fueran:'ser ou ir · soient ou aillent (hypothèse)',
+  pudieras:'poder · si pudieras = si tu pouvais', viviéramos:'vivir · si viviéramos = si nous habitions',
+  visto:'ver · vu', hecho:'hacer · fait', vivido:'vivir · vécu, habité', llegado:'llegar · arrivé',
+  comido:'comer · mangé', salido:'salir · sorti, parti', corrido:'correr · couru',
   anoto:'anotar · je note',
   fresa:'fraise · jugo de fresa = jus de fraise',
   vuelva:'volver · cuando vuelva = quand je reviendrai (subjonctif)',
@@ -283,6 +312,13 @@ export function localGloss(word, cards = []) {
 // a different sense. Punctuation breaks the link to a preceding determiner.
 export function readingGloss({word,before='',after=''}, cards=[]) {
   const key = normalize(word);
+  // Proper names must not grant credit for pasto (grass), sol (sun), etc.
+  const city=word==='Pasto' || word==='Armenia' || (word==='Santa' && after.trimStart().startsWith('Marta')) ||
+    (word==='Marta' && before.trimEnd().endsWith('Santa'));
+  if(city || (word==='Sol' && before.trimEnd().endsWith(','))){
+    const fr=city?'Ville de Colombie':'Prénom';
+    return {lines:[fr],hint:{es:word,fr}};
+  }
   const {hint,card,determined}=wordReading({word,before,after},cards);
   const lines = localGloss(word,cards);
   const personal=lines.filter(line=>line.startsWith('Mon carnet · '));

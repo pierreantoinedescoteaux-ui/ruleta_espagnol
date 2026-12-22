@@ -94,3 +94,10 @@ test('assistance and self checks remain separate from solo corrections and grade
   assert.equal(results(st,a.id).solo,1);
   assert.deepEqual(st.items,{});
 });
+test('objectives identify Colombian names without crediting unrelated words',()=>{
+  assert.match(readingGloss({word:'Pasto',before:'Vivo en '}).lines[0],/Colombie/);
+  assert.equal(readingGloss({word:'Pasto',before:'Vivo en '}).card,undefined);
+  assert.match(readingGloss({word:'envíenle'}).lines.join(),/envoyez-lui/);
+  assert.match(readingGloss({word:'cambiarlo'}).lines.join(),/changer/);
+  assert.match(readingGloss({word:'tengan'}).lines.join(),/avoir|aient/);
+});

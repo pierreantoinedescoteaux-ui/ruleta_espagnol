@@ -111,7 +111,7 @@ export function openObjectives(st,verbs=false){
       body.append(item);
     }
   }
-  function tryTask(tasks,t,prev){
+  function tryTask(tasks,t,prev,repeat=false){
     const form=t.skill==='form', listen=t.skill==='listen',receptive=listen||t.skill==='read';
     const oral=['interact','speak'].includes(t.skill);
     const activity=uses.find(u=>u.tasks.includes(t));
@@ -120,7 +120,7 @@ export function openObjectives(st,verbs=false){
     const box=el('div',null,'question');
     body.append(box);
     box.append(el('h3',t.task));
-    let helped=false;
+    let helped=repeat;
     if(t.input){
       if(!listen){
         const prompt=spanish(t.input);
@@ -164,7 +164,7 @@ export function openObjectives(st,verbs=false){
       input.disabled=true;
       const result=el('div',null,'comparison');
       result.setAttribute('role','status');
-      const heading=helped?'Avec aide':known?(match==='accent'?'Correct · accent':'Correct'):form?'À revoir':'Un exemple';
+      const heading=repeat&&!known?'À revoir':helped?'Avec aide':known?(match==='accent'?'Correct · accent':'Correct'):form?'À revoir':'Un exemple';
       result.append(el('b',heading),spanish(model),audio(model));
       if(!form){
         result.append(el('p',receptive?t.model:t.solution));
@@ -180,7 +180,7 @@ export function openObjectives(st,verbs=false){
         recordTask(st,t.id,outcome);
         if(outcome==='solo'&&!receptive)observeSentence(st,model,{kind:'context',matched:answer});
         if(!save(st))result.append(el('small','Sauvegarde impossible sur cet appareil.'));
-        const again=()=>tryTask(tasks,t,prev);
+        const again=()=>tryTask(tasks,t,prev,form);
         const next=nextTask(st,tasks,t.id);
         const done=tasks.every(x=>passed(st,x.id));
         const advance=button(done?'Terminer':'Suivant  ›',done?prev:()=>tryTask(tasks,next,prev),outcome==='again'?'':'start');
@@ -189,7 +189,8 @@ export function openObjectives(st,verbs=false){
         actions.append(advance);
         if(form&&outcome!=='solo')actions.append(button('Revoir la règle',()=>lesson(activity)));
       }
-      if(helped)finish('help');
+      if(repeat&&!known)finish('again');
+      else if(helped)finish('help');
       else if(known)finish('solo');
       else if(form)finish('again');
       else actions.append(button('Objectif atteint',()=>finish('self'),'start'),button('À revoir',()=>finish('again')));
