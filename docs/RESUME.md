@@ -1,6 +1,6 @@
 # Resume Ruleta
 
-**Vuelta 1.39.0 • feature/vuelta.** Private preview in /vuelta/ with [queue](CONTENT-QUEUE.md) at /claves-queue/ and [learning grid](LEARNING-GRID.md) at /vuelta-grid/. Rumba at 78b8834 is the rollback point. Keep main and public GitHub Pages stable while testing.
+**[Vuelta 1.39.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • main.** Private preview in /vuelta/ with [queue](CONTENT-QUEUE.md) at /claves-queue/ and [learning grid](LEARNING-GRID.md) at /vuelta-grid/. Vuelta app code matches feature/vuelta at 5721fec. Previous public build 88b1c0a. Preserve the public site while testing future features on separate branches.
 
 - **Start here.** Try [Vuelta](NEXT-STEP.md) after a night away. Check one café and one running reply against the new cues. Keep other valid phrasings as candidates for the shared engine. Next measure whether a missed vocabulary item improves after a detour. See [backlog](BACKLOG.md).
 - **Try first.** Accueil → sliders → Prévoir la suite → Direct aux phrases. Finish the two exchanges and try Autrement. On the next day tap ↻ on Accueil. Verify that leaving it does not lose the main bookmark. Règles → book → -tion → -ción tests the new shortcut.

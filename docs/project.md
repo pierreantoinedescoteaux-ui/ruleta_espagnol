@@ -1,8 +1,10 @@
 # Ruleta handoff
 
-**Vuelta 1.39.0 • feature/vuelta.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
+**Vuelta 1.39.0 • main.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.
 
 ## Vuelta 1.39.0
+
+Public GitHub Pages release from 5721fec at the original app URL. The previous public revision was 88b1c0a. The live app keeps the ruleta.v1 key. Preview origins require manual backup transfer through Réglages. See [installation](../README.md).
 
 [Sessions](NEXT-STEP.md) support out-of-order practice, an independent second attempt and short later reviews. Free practice and sessions share reviewed language variants. The [rule book](RULE-LESSONS.md) has six lessons. Daily practice spans modes and remains separate from verb statistics. See the [simulated reviews](PLAYTEST.md). Keep Rumba 78b8834 for comparison.
 

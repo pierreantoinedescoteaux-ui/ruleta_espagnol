@@ -1,5 +1,11 @@
 # Ruleta · Spanish conjugation roulette
 
+**[Install Ruleta · Vuelta 1.39.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)**
+
+Open the link in Chrome on Android and select **⋮ → Add to Home screen → Install**. In Safari on iPhone, select **Share → Add to Home Screen**. Wait for the first online load to finish before trying it offline.
+
+Progress stays in the current browser on this site. To move from a private preview, use **Réglages → Sauvegarde → Exporter** there, then **Importer** on this site. Back up any existing progress first. Import replaces progress and turns off automatic microphone activation.
+
 **v1.12.0 candidate** · `feature/relieve` uses warm surfaces and [reusable 3D artwork](docs/IMAGES.md). Open **Carte** for six Colombian landmarks or **Lieux** for four practice venues.
 
 **v1.11.2** · `feature/minimal` uses icon-only navigation with a gear for settings and a magnifier for search. In Lexique use **Partout** to search across Ruleta. The build includes a personal vocabulary notebook, editable [dictionary suggestions](docs/DICTIONARY.md), bullet notes and category jumps. Open **Lexique → ＋**. Save a backup through **Réglages** before switching devices. The adapted dictionary data is separately licensed under CC BY-SA 4.0.

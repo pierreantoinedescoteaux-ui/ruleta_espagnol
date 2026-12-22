@@ -1,0 +1,14 @@
+# GitHub Pages serves the static app at the repository root.
+# Keep project notes, QA fixtures and development tools in GitHub.
+include:
+  - vendor
+exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - README.md
+  - .claude
+  - .codex
+  - data
+  - docs
+  - scripts
+  - tests
