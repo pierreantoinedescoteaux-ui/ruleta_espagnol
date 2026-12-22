@@ -152,3 +152,6 @@ Each request counts once. Live means available in the installed release. Preview
 - **R85 · Documented · Test history** — Show the last test date, result and evidence for each outcome. Keep full and targeted runs separate.
 - **R86 · Documented · Regression checks** — Flag missing or stale evidence and preserve the reason when a later decision supersedes a rule.
 - **R87 · Documented · Planning habit** — Plan complex projects by default and keep simple tasks lightweight.
+- **R88 · Documented · Older features** — Use [the decision list](OLDER-FEATURES.md) to find earlier entry points, see which still have a distinct purpose and make a choice by O number. Preserve earned progress before moving anything.
+- **R89 · Documented · Selective audit** — Check destinations every run. Reuse only recent passing evidence for unchanged requirements and code. Keep the full run available.
+- **R90 · Documented · Phone checklist** — [Test status](TEST-STATUS.md) lists the checks to do on a real phone. A reported pass moves the item into the archive. Reopen it after a relevant change or failure.

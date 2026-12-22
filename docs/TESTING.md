@@ -1,6 +1,6 @@
 # How to check Ruleta
 
-Open **[Test status](TEST-STATUS.md)**. Find an ID or feature name. Its ID opens the expected behavior and its date opens the evidence. [Requirements](FEATURES.md) explain the product decisions. [The review log](REVIEW.md) gives phone routes and known limitations.
+Open **[Test status](TEST-STATUS.md)**. The first list gives the checks to try on a phone. Expand the archive underneath for confirmed results. In the tables, select an ID for the expected behavior or a date for the evidence. [Requirements](FEATURES.md) explain the product decisions. [The review log](REVIEW.md) gives phone routes and known limitations.
 
 A result answers “did these examples work on this build?” A partially delivered feature can pass its examples. A pending Android check stays open even if the browser passed. Future requests have no test date. Only the learner can approve a feature.
 
@@ -10,13 +10,26 @@ Use the repository root. The baseline used Python 3.12, Node 24, Playwright for 
 
 | Task | Command |
 |---|---|
+| See what the next audit would run | `python3 scripts/acceptance.py audit --dry-run` |
+| Check navigation and everything due | `python3 scripts/acceptance.py audit` |
+| Shorten the reuse window to two days | `python3 scripts/acceptance.py audit --max-age-days 2` |
 | Test the entire app and save the results | `python3 scripts/acceptance.py run` |
 | Read one outcome, example, checks and previous result | `python3 scripts/acceptance.py brief R61` |
 | Test selected outcomes and save just their results | `python3 scripts/acceptance.py run R61 R62` |
 | Detect gaps without running the app | `python3 scripts/acceptance.py check` |
 | Display gaps without changing any test dates | `python3 scripts/acceptance.py refresh` |
 
-The full command checks content, data, offline files, role consistency and the tracking rules. It then runs every Node suite and mobile Chromium flow once. A failed preflight or interrupted run cannot renew a passing date. A completed run keeps failures and incomplete results in [the history](test-runs/) before reporting problems. Run one writer at a time. Commit the report and new logs with the change.
+### On-demand audit
+
+Every audit runs the installed grammar map route, search navigation, session search, category search and dialogue lookup in Chromium. Keep the five mobile flows together in the navigation requirement. The command stops if any required route loses its binding.
+
+For each other automated outcome the default window is **seven days**. The latest automated result must be a complete pass, younger than seven days at the time of selection, for the same app files, requirements, decisions and linked tests. A missing, failed, incomplete, changed, expired or future-dated result triggers a new check. Use a non-negative whole number for `--max-age-days`. Zero reruns all automation. A dry run shows the selection and writes nothing.
+
+An audit runs the union of the selected checks once. Its log counts just those executions. If a shared test fails or is incomplete, every outcome relying on it is flagged. A successful shared test cannot renew a skipped outcome. Recent passes retain their original dates and evidence links. The command also lists open issues, partial deliveries, phone checks and reviews. A recent automated pass can save a repeat run while a separate phone check remains open.
+
+### Full verification
+
+Use `run` without IDs for delivery. It always checks content, data, offline files, role consistency and the tracking rules. It then runs every Node suite and mobile Chromium flow once, regardless of age. A failed preflight or interrupted run cannot renew a passing date. A completed run keeps failures and incomplete results in [the history](test-runs/) before reporting problems. Run one writer at a time. Commit the report and new logs with the change.
 
 **On a failure**, check the example against the latest decision and reproduce it. Fix the product or a demonstrably obsolete test. Add a short explanation and link both attempts in [delivery notes](DELIVERY.md). Rerun every affected ID. A failing shared test flags every dependent outcome. A successful subset renews only the requested outcomes. Older evidence stays in the history.
 
@@ -27,7 +40,16 @@ The full command checks content, data, offline files, role consistency and the t
 3. Change the actual tests with the decision. Cover the desired example, a nearby case that must behave differently and other screens sharing the same logic. Add the links to [acceptance.txt](../data/acceptance.txt). A bare name selects `tests/NAME.test.mjs`, `@name` selects a mobile flow and an ID includes its detailed checks. Use `!later` for requested future work, `!device` for hardware and `!review` for manual process checks.
 4. Run the affected checks. Run the whole app for an app change before delivery. The normal checkpoint warns about outdated coverage. `python3 scripts/checkpoint.py --check` refuses missing links, unassigned tests, stale automated results or a failed check. It cannot judge whether a test really asserts the right thing. Read the assertions before closing the request.
 
-A change to shipped files conservatively marks all prior app results for retesting. Changes to an expected outcome, decision, binding or test invalidate its linked evidence. Refreshing the report preserves the old date. Changes to unrelated prose do not award or remove credit. When publishing a new build, update the installed version and the phone checks that mention it.
+A change to shipped files conservatively marks all prior app results for retesting. Changes to an expected outcome, decision, binding or test invalidate its linked evidence. Refreshing the report preserves the old date. When publishing a new build, update the installed version and the phone checks that mention it.
+
+## Record phone feedback
+
+The learner can report results in a later conversation. Ask for the ID, installed version and what happened. Read `brief ID` before recording. If a result could refer to more than one test, clarify the relevant behavior. One Sprint report may cover music continuity and volume, but record both only when the learner actually checked each.
+
+1. Check that the reported version matches the build being verified. Use its checkout if the working copy has since changed. Supply `--version` to reject a mismatched version before writing.
+2. Record each observed outcome with `python3 scripts/acceptance.py observe ID device RESULT "Short public-safe observation" --version VERSION`. Replace `RESULT` with `pass`, `fail` or `incomplete`. The UTC log date is the recording time. Include an earlier observation date in the note if known.
+3. A current pass moves that item to the phone archive. A failed or partial attempt stays visible. The command saves the result and updates the index before reporting any outstanding failures. A changed build or criterion reopens the item and retains a link to its previous result. The audit age limit applies only to automation.
+4. For a new phone check add `!device` to its binding. The queue uses the linked requirement by default. Supply a short title, action and expected result in the `PHONE` entries in `scripts/acceptance.py` for a concise French route. Keep previous IDs and dated files.
 
 ## Independent checks
 
@@ -35,4 +57,4 @@ For a short assignment give a reviewer one ID, the output of `brief`, a clean pr
 
 For example, R61 asks a reviewer to try *hablo* for *habló* with automatic continuation enabled. Check for an accepted yellow correction and continuation. Then change the verb ending and check that a genuinely different answer still gets corrected. A browser transcript simulation cannot establish microphone quality.
 
-Only after witnessing the specified result on the named build, record it with `python3 scripts/acceptance.py observe ID device pass "Short observation"`. Use `fail` or `incomplete` for a failed or partial attempt. Reserve `review` for process checks. Keep notes public-safe. Never upload a learner’s save, feedback export, recordings or raw test traces. The runner works on demand and has no access to an installed phone.
+For a witnessed process check use `python3 scripts/acceptance.py observe ID review RESULT "Short observation"`. Keep notes public-safe. Never upload a learner’s save, feedback export, recordings or raw test traces. The runner works on demand and has no access to an installed phone.

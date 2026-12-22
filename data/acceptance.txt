@@ -47,7 +47,7 @@ R05 guided-pass @guided_pass
 R06 D02 D05 @round_chain
 R07 sprint-plan rumbo @rumbo @sprint
 R08 rule-data rule-engine @claves
-R09 course @course_jumps
+R09 course @course_jumps @search_navigation @session_search @category_search @dialogue_lookup
 R10 memory review @seleccion @memoria
 R11 D01 D03 D04
 R12 related-books @subject_connections
@@ -154,3 +154,6 @@ R84 !review
 R85 !review
 R86 !review
 R87 !review
+R88 !review
+R89 !review
+R90 !review

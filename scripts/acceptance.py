@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 import re
 import subprocess
@@ -15,6 +16,19 @@ STATUS = DOCS/'TEST-STATUS.md'
 ID = r'[A-Z]\d{2,}'
 FLAGS = {'!later','!device','!review'}
 RESULTS = {'pass':'Pass','fail':'Fail','incomplete':'Incomplete'}
+AUTOMATED = {'full','focused','audit'}
+AUDIT_DAYS = 7
+ROUTES = {'@course_jumps','@search_navigation','@session_search','@category_search','@dialogue_lookup'}
+
+# These quick directions supplement the linked product criteria. New !device
+# entries automatically appear in the queue using their own acceptance text.
+PHONE = {
+    'R81': ('Application installée', 'Ouvre Ruleta depuis son icône avec Internet. Vérifie la version dans **Réglages**. Ferme l’application, passe en mode avion et rouvre-la. Ta progression doit être intacte. Rétablis ensuite la connexion.'),
+    'R19': ('Musique du Sprint', 'Lance un **Sprint** avec le son. Essaie le micro, puis la dictée du clavier. Au bilan, touche **Continuer**. Le morceau doit reprendre sans repartir du début.'),
+    'R36': ('Volume du Sprint', 'Pendant ce même **Sprint**, écoute une réponse puis dicte la suivante. La musique doit rester agréable et laisser la voix bien audible. Essaie aussi après une interruption.'),
+    'R21': ('Voix des dialogues', 'Active le micro et la lecture automatiques. Ouvre **Course à pied → Dialogues** et réponds à voix haute. Le micro doit attendre la fin de la réplique, puis le dialogue doit avancer.'),
+    'R70': ('Retour et balayage', 'Cherche **Course à pied**, commence un exercice et reviens en arrière. Tu dois retrouver le thème avant la recherche. Dans le carnet, balaie entre les niveaux puis vers la droite depuis Bronze. Essaie aussi près du bord.'),
+}
 
 
 @dataclass
@@ -130,7 +144,10 @@ def bind(checks, lines, versions, app, changes=()):
         scope = app
         if c.area=='Project workflow':
             scope = fingerprint(*((ROOT/path).read_bytes() for path in
-                ('AGENTS.md','scripts/acceptance.py','scripts/qa_run.py','scripts/checkpoint.py')))
+                ('AGENTS.md','docs/TESTING.md','scripts/acceptance.py','scripts/qa_run.py',
+                 'scripts/checkpoint.py','tests/acceptance_test.py')))
+        if c.flag=='!device' and key in PHONE:
+            decisions.extend(PHONE[key])
         c.stamp = fingerprint(scope,key,c.title,c.goal,c.state,c.flag,*decisions,*other,
                               *(n+'='+versions[n] for n in c.suites))
         return c
@@ -161,6 +178,36 @@ def outcome(suites,results):
     return 'pass' if states and all(s=='pass' for s in states) else 'incomplete'
 
 
+def audit_plan(checks,latest,days=AUDIT_DAYS,now=None):
+    """Reuse only a complete, matching, recent automated pass for this exact ID."""
+    if days<0:
+        raise ValueError('Use a non-negative number of days')
+    stamp_format='%Y-%m-%dT%H%M%SZ'
+    current=datetime.strptime(now or utc(),stamp_format)
+    selected={}
+    for key,c in sorted(checks.items()):
+        if not c.suites:
+            continue
+        previous=latest.get((key,'auto'))
+        if '@course_jumps' in c.suites:
+            selected[key]='navigation'
+        elif not previous:
+            selected[key]='untested'
+        elif previous[1]!='Pass':
+            selected[key]=previous[1].lower()
+        elif previous[2]!=c.stamp:
+            selected[key]='changed'
+        else:
+            try:
+                date=datetime.strptime(previous[0].split('.')[0],stamp_format)
+            except ValueError:
+                selected[key]='invalid date'
+                continue
+            if not 0<=(current-date).days<days:
+                selected[key]='expired' if date<=current else 'future date'
+    return selected
+
+
 def rows_for_run(checks, selected, run):
     if run['results'].keys()!=run['versions'].keys() or run['app']!=app_id() or run['versions']!={n:v for n,v in inventory().items() if n in run['results']}:
         raise ValueError('Source or test changed before recording')
@@ -169,9 +216,9 @@ def rows_for_run(checks, selected, run):
         if not c.suites:
             continue
         state = outcome(c.suites,run['results'])
-        # A targeted failure also matters for any sibling relying on that test.
-        # A successful subset cannot renew or repair a sibling's earlier result.
-        if key not in selected and state!='fail':
+        # A failed or incomplete shared suite invalidates every dependent row.
+        # Omitted suites and a successful subset cannot renew a sibling date.
+        if key not in selected and not any(run['results'].get(s) in ('fail','incomplete') for s in c.suites):
             continue
         evidence = []
         for suite in c.suites:
@@ -183,22 +230,28 @@ def rows_for_run(checks, selected, run):
         yield key,state,' · '.join(evidence)
 
 
+def app_version():
+    return re.search(r"VERSION = 'ruleta-v([^']+)'",(ROOT/'sw.js').read_text())[1]
+
+
 def write_log(checks, rows, run, scope, folder=RUNS):
     stamp=run['end']
     # Multiple observations can arrive in one second. Keep every event in order.
     suffix = ''
     serial = 0
-    while (folder/f'{stamp}{suffix}-{scope}.md').exists():
+    while any(folder.glob(f'{stamp}{suffix}-*.md')):
         serial += 1
         suffix = f'.{serial:04}'
-    version=re.search(r"VERSION = 'ruleta-v([^']+)'",(ROOT/'sw.js').read_text())[1]
+    version=app_version()
     contents=[f'# {scope.title()} checks · Ruleta {version}', '',
         f"UTC {run['start']} → {stamp} · Revision `{run['revision'][:12]}` · App fingerprint `{run['app']}`", '']
-    if scope in ('full','focused'):
+    if scope in AUTOMATED:
         counts=Counter(run['results'].values())
         contents.extend([f"{len(run['results'])} suites and browser flows · {counts['pass']} passed · "
             f"{counts['fail']} failed · {counts['incomplete']} incomplete",'',
             'Each row summarizes the linked tests. ▶ marks a mobile Chromium flow. A failed shared test flags all affected rows. Hardware checks and learner approval are separate.', ''])
+        if scope=='audit':
+            contents.extend([run['audit'], ''])
     contents.extend(['| ID | Check result | Expected outcome | Evidence |','|---|---|---|---|'])
     for key,state,note in rows:
         c=checks[key]
@@ -217,7 +270,7 @@ def history(folder=RUNS):
     latest = {}
     for path in sorted(folder.glob('*.md')):
         stamp,scope = path.stem.rsplit('-',1)
-        lane = 'auto' if scope in ('full','focused') else 'manual'
+        lane = 'auto' if scope in AUTOMATED else 'manual'
         found=False
         for line in path.read_text().splitlines():
             if not line.startswith('| <a '):
@@ -233,6 +286,42 @@ def history(folder=RUNS):
         if not found:
             raise ValueError('No checks in '+path.name)
     return latest
+
+
+def needs_manual(check,previous):
+    return check.flag in ('!device','!review') and (
+        not previous or previous[1:3]!=('Pass',check.stamp))
+
+
+def phone_queue(checks,latest):
+    pending,archive=[],[]
+    for key in dict.fromkeys([*PHONE,*sorted(checks)]):
+        if key not in checks or checks[key].flag!='!device':
+            continue
+        c=checks[key]
+        title,steps=PHONE.get(key,(c.title,c.goal))
+        label=f'[{key}]({c.source}) · **{title}**'
+        previous=latest.get((key,'manual'))
+        if previous:
+            date,result,digest,filename=previous
+            verdict={'Pass':'Réussi','Fail':'Échec','Incomplete':'Incomplet'}[result]
+            link=f'[{verdict} · {date[:10]}](test-runs/{filename}#{key})'
+            if digest!=c.stamp:
+                link='À refaire · '+link
+        if needs_manual(c,previous):
+            suffix=' · '+link if previous else ''
+            pending.append(f'{len(pending)+1}. {label}{suffix}\n   {steps}')
+        else:
+            archive.append(f'- {label} · {link}')
+    if not pending and not archive:
+        return []
+    return ['## À tester sur le téléphone','',
+            'Utilise l’application installée. Envoie le numéro du test, la version et le résultat dans le chat. '
+            'Précise ce qui a fonctionné ou ce qui a bloqué. Un essai partiel reste dans la liste.','',
+            *(pending or ['Toutes les vérifications sur téléphone ont réussi pour cette version.']),'',
+            '<details>',f'<summary>Vérifications réussies sur téléphone · {len(archive)}</summary>','',
+            *(archive or ['Aucun résultat confirmé pour cette version.']),'',
+            '[Historique de tous les essais](test-runs/)','','</details>','']
 
 
 def render(checks, latest):
@@ -251,7 +340,7 @@ def render(checks, latest):
         lanes=(['auto'] if c.suites else [])+(['manual'] if c.flag in ('!device','!review') else [])
         for lane in lanes:
             previous=latest.get((key,lane))
-            if lane=='manual' and (not previous or previous[2]!=c.stamp or previous[1]!='Pass'):
+            if lane=='manual' and needs_manual(c,previous):
                 counts['pending']+=1
             if not previous:
                 value='Not tested' if lane=='auto' else 'Device needed' if c.flag=='!device' else 'Review needed'
@@ -281,14 +370,15 @@ def render(checks, latest):
     if full:
         count = full[-1].read_text().splitlines()[4]
         lines.extend([f'**[Last full run · {full[-1].name[:10]}](test-runs/{full[-1].name})** · {count}', ''])
-        later=sorted(f for f in RUNS.glob('*-focused.md') if f.name>full[-1].name)
+    for scope in ('focused','audit'):
+        later=sorted(f for f in RUNS.glob(f'*-{scope}.md') if not full or f.name>full[-1].name)
         if later:
-            lines.extend([f'[Latest focused run · {later[-1].name[:10]}](test-runs/{later[-1].name}) · '
-                          'The table includes subsequent retests.', ''])
+            count=later[-1].read_text().splitlines()[4]
+            lines.extend([f'[Latest {scope} run · {later[-1].name[:10]}](test-runs/{later[-1].name}) · {count}', ''])
+    lines.extend(phone_queue(checks,latest))
     for label,ids in [
         ('Partial delivery', [k for k,c in checks.items() if c.state=='Partial' and k.startswith('R')]),
-        ('Device checks outstanding', [k for k,c in checks.items() if c.flag=='!device' and
-            latest.get((k,'manual'),(None,None,None))[1:3]!=('Pass',c.stamp)])]:
+        ('Review needed', [k for k,c in checks.items() if c.flag=='!review' and needs_manual(c,latest.get((k,'manual')))])]:
         if ids:
             lines.extend([f"**{label}** · "+', '.join(f'[{k}]({checks[k].source})' for k in sorted(ids)), ''])
     if blockers:
@@ -334,10 +424,42 @@ def record(checks, selected, run, scope):
     report(checks,write=True)
 
 
-def witness(checks,key,kind,result,note):
+def audit(checks,days,dry_run=False):
+    latest=history()
+    plan=audit_plan(checks,latest,days)
+    suites={s for key in plan for s in checks[key].suites}
+    missing=ROUTES-{s for k in plan if plan[k]=='navigation' for s in checks[k].suites}
+    if missing:
+        raise ValueError('Bind the navigation audit to all required routes: '+', '.join(sorted(missing)))
+    retained=sum(bool(c.suites) for c in checks.values())-len(plan)
+    summary=(f'Automated outcomes selected · {len(plan)}. {len(suites)} checks scheduled · '
+             f'{retained} recent matching passes outside the selection. '
+             f'Only passes younger than {days} days qualify. Navigation runs every time.')
+    print(summary)
+    for reason in sorted(set(plan.values())):
+        print(reason,', '.join(k for k in plan if plan[k]==reason))
+    for label,keys in [
+        ('Partial delivery',[k for k,c in checks.items() if c.state=='Partial']),
+        ('Pending on phone',[k for k,c in checks.items() if c.flag=='!device' and needs_manual(c,latest.get((k,'manual')))]),
+        ('Review needed',[k for k,c in checks.items() if c.flag=='!review' and needs_manual(c,latest.get((k,'manual')))]),
+        ('Open failures or incomplete results',[key+'/'+lane for (key,lane),row in latest.items() if row[1]!='Pass']),
+    ]:
+        if keys:
+            print(label,', '.join(sorted(keys)))
+    if dry_run:
+        print('Dry run. No checks executed or dates changed.')
+        return
+    run=collect(suites)
+    run['audit']=summary+' A failed or incomplete shared check also flags other affected rows.'
+    record(checks,set(plan),run,'audit')
+
+
+def witness(checks,key,kind,result,note,version=None):
     c=checks[key]
     if c.flag!='!'+kind:
         raise ValueError('Only a matching device or review check may be recorded here')
+    if version and version!=app_version():
+        raise ValueError('Reported version differs from this build. Verify against the matching version before recording.')
     if not note.strip() or len(note)>350 or any(x in note for x in ('\n','\r','|','<','>')):
         raise ValueError('Provide a short, public-safe observation on one line')
     time=utc()
@@ -353,6 +475,8 @@ def brief(checks,keys):
         c=checks[key]
         print(key,c.title,'·',c.state,'·',c.source)
         print(c.goal)
+        if c.flag=='!device' and key in PHONE:
+            print(PHONE[key][1])
         print('Checks',*c.suites,c.flag)
         if c.suites:
             print('Run with python3 scripts/acceptance.py run',key)
@@ -369,11 +493,15 @@ def main():
         cmds.add_parser(name)
     cmds.add_parser('brief').add_argument('ids',nargs='+')
     cmds.add_parser('run').add_argument('ids',nargs='*')
+    smart=cmds.add_parser('audit',help='Run navigation and recheck missing, failed, changed or old results')
+    smart.add_argument('--max-age-days',type=int,default=AUDIT_DAYS,help='Reuse matching passes younger than this many days (default 7)')
+    smart.add_argument('--dry-run',action='store_true',help='Display the selection without running or logging tests')
     manual=cmds.add_parser('observe')
     manual.add_argument('id')
     manual.add_argument('kind',choices=['device','review'])
     manual.add_argument('result',choices=RESULTS)
     manual.add_argument('note')
+    manual.add_argument('--version',help='Check the reported version against this build before writing')
     args=parser.parse_args()
     checks=catalog()
     keys=getattr(args,'ids',[]) or ([args.id] if args.action=='observe' else [])
@@ -383,7 +511,9 @@ def main():
     if args.action=='brief':
         return brief(checks,keys)
     if args.action=='observe':
-        return witness(checks,args.id,args.kind,args.result,args.note)
+        return witness(checks,args.id,args.kind,args.result,args.note,args.version)
+    if args.action=='audit':
+        return audit(checks,args.max_age_days,args.dry_run)
     if args.action!='run':
         return report(checks,write=args.action=='refresh')
     selected=set(keys) or set(checks)
