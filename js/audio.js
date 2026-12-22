@@ -1,6 +1,7 @@
+import { caminoPlayer } from './camino.js';
 // FreePats percussion, original plucked-note cues and plaza arrangement. See docs/SOUND.md.
 let ctx, effects, vocal, track, timer, on = true;
-let sessionEnabled = false, volume = 0.6, mic = false, recording = false, armed = false;
+let sprintGuitar = false, sessionEnabled = false, volume = 0.6, mic = false, recording = false, armed = false;
 const browser = typeof window !== 'undefined' ? window : {};
 const hidden = () => typeof document !== 'undefined' && document.hidden;
 export const voicing = () => browser.speechSynthesis?.speaking || browser.speechSynthesis?.pending;
@@ -78,6 +79,7 @@ export const spokenCheers=()=>voiceRewards;
 export function configureAudio(settings) {
   voiceRewards=settings.spokenCheers===true;
   setSound(settings.sound !== false);
+  sprintGuitar = settings.sprintGuitar === true;
   sessionEnabled = settings.sessionMusic === true;
   if (!sessionEnabled) stopSessionMusic();
   volume = Number.isFinite(settings.musicVolume) ? Math.max(0, Math.min(100, settings.musicVolume)) / 100 : 0.6;
@@ -228,62 +230,23 @@ function finale(gate) {
     ...(gate ? [[0.42, 'clave', 0.15], [0.56, 'muted', 0.2], [0.7, 'bongo', 0.17], [end, 'conga', 0.25]] : []));
 }
 
-// Eight bars of call and response. The bass anticipates the next chord on beat four.
+// Light instrumental backing for ordinary practice and the classic Sprint.
 const chords = [[45, 60, 64, 67], [38, 60, 65, 69], [43, 59, 62, 65], [36, 59, 64, 67]];
-const melody = [
-  [76, 79, 81], [77, 76, 72], [74, 77, 79], [76, 74, 72],
-  [72, 76, 79], [81, 79, 77], [74, 71, 67], [72, 76, 79],
-];
-// The second eight bars answer the first over the same son clave and harmony.
-const response = [
-  [72, 76, 79], [77, 81, 76], [74, 71, 74], [76, 72, 67],
-  [69, 72, 76], [77, 76, 72], [71, 74, 77], [76, 74, 72],
-];
-// Carte keeps the plaza's chords and pulse. Give the guitar room between
-// short phrases. Each row is one bar of eighths, with zero for a rest.
-const mapTune = [
-  [0,0,72,76,0,79,0,76], [77,0,0,74,0,72,0,0],
-  [0,71,0,74,0,0,77,79], [76,0,0,74,72,0,0,0],
-  [0,0,69,72,0,76,0,0], [0,77,0,76,0,74,0,72],
-  [71,0,0,67,0,71,74,0], [72,0,0,0,0,0,0,0],
-  [0,76,0,79,0,81,0,0], [0,77,0,74,0,76,77,0],
-  [79,0,0,77,0,74,0,71], [72,0,0,76,0,0,0,0],
-  [0,72,0,71,0,69,0,0], [0,0,69,72,0,74,0,0],
-  [0,71,0,74,0,77,76,74], [72,0,0,0,0,0,0,0],
-];
-let onMap = false, worldBeat = 0;
+let onMap = false, worldPosition = 0, sprintPosition = 0;
 function arrange({ output, mode, points, index }, time) {
   const bar = Math.floor(index / 8) % 8, step = index % 8;
   const answer = index >= 64 && mode !== 'session';
   const [root, ...chord] = chords[bar % 4];
   const hit = (note, gain, length, speed) => play(output, time, note, gain, length, speed);
-  const world = mode === 'world', sprint = mode === 'sprint';
-  if (world && onMap) {
-    const line = mapTune[Math.floor(index / 8)];
-    const pitch = line[step];
-    if (step === 0) hit(root, .115, 1.2);
-    if (step === 5) hit(root + 7, .075, .68);
-    if (step === 1 || step === 4) {
-      const notes = step === 1 ? chord : [chord[2], chord[1]];
-      notes.forEach((n,i) => play(output, time + .028*i, n, step === 1 ? .042 : .03, .75));
-    }
-    if (pitch) play(output, time + .012, pitch, step % 2 ? .072 : .081,
-      line[step+1] ? .29 : step === 7 ? .5 : .96);
-    if ([0,3,6,10,12].includes(index % 16)) hit('clave', .042);
-    if (step === 6) hit('conga', .115);
-    if (step === 2) hit('muted', .075);
-    if (answer && step % 2) hit('maracas', .038);
-    return;
-  }
-  // Leave space in the opening bars and build sustained progress into the arrangement.
-  const layers = world ? [1, 2, 3, 3, 4, 4, 4, 2][bar] : points;
+  const sprint = mode === 'sprint';
+  const layers = points;
   if ([0, 3, 6, 10, 12].includes(index % 16)) hit('clave', 0.09);
   if (layers >= 1) {
     if (step === 2) hit('muted', 0.16);
     if (step === 6 || step === 7) hit('conga', 0.2, 0, step === 6 ? 1 : 1.13);
     if (sprint && step === 0) hit('conga', 0.18);
   }
-  if (layers >= 2 || world) {
+  if (layers >= 2) {
     if (step === 3) hit(root + 7, 0.115, 0.7);
     if (step === 6) hit(chords[(bar + 1) % 4][0], 0.14, 1.25);
   }
@@ -298,10 +261,16 @@ function arrange({ output, mode, points, index }, time) {
       chord.forEach((pitch, i) => play(output, time + i * 0.018, pitch, 0.035, step ? 0.45 : 1.1));
     }
   }
-  if (world) {
-    const phrase = ((bar % 2 === 1) !== answer ? [0, 2, 4] : [1, 4, 7]).indexOf(step);
-    if (phrase >= 0) hit((answer ? response : melody)[bar][phrase], 0.07, 0.92);
-  }
+}
+
+// The alternate timed theme has its own tempo map. Its extra musicians
+// arrive at the same scores as the classic band without speeding up speech.
+function sprintPart(time,step,root) {
+  const {points,output}=track;
+  if (points>=1 && (step===0 || step===3)) play(output,time,'conga',.104);
+  if (points>=2 && (step===0 || step===4)) play(output,time,root+(step ? 7 : 0),.069,.38);
+  if (points>=3) play(output,time,'maracas',step%2 ? .052 : .026);
+  if (points>=4 && (step===2 || step===5)) play(output,time,'bongo',.092);
 }
 
 function prepareSpeech() {
@@ -337,12 +306,17 @@ function schedule() {
     setLevel(level);
     resumeAudio();
   }
+  if (track.theme && !track.theme.failed) {
+    if (!silent && track.points) track.theme.accompany(sprintPart);
+    return;
+  }
+  if (track.mode==='world') return;
   const now = ctx.currentTime;
   if (track.next < now) track.next = now;
   while (track.next < now + 0.12) {
     if (!silent) arrange(track, track.next);
     track.index = (track.index + 1) % 128;
-    const bpm = track.mode === 'world' ? 104 : track.mode === 'session' ? 90
+    const bpm = track.mode === 'session' ? 90
       : 96 + 4 * track.points;
     track.next += 30 / bpm;
   }
@@ -350,7 +324,11 @@ function schedule() {
 
 function stopTrack(mode) {
   if (!track || (mode && mode !== track.mode)) return;
-  if (track.mode === 'world') worldBeat = track.index;
+  if (track.theme) {
+    const progress=track.theme.stop();
+    if (track.mode==='world') worldPosition=progress;
+    else sprintPosition=progress;
+  }
   clearInterval(timer);
   track.output.disconnect();
   track = null;
@@ -361,7 +339,10 @@ function stopTrack(mode) {
 let sprintBeat=0;
 function startTrack(mode, points) {
   if (hidden()) return false;
-  if (track?.mode === mode) {
+  const song = mode === 'world' ? (onMap ? 'calma' : 'camino')
+    : mode === 'sprint' && sprintGuitar ? 'carrera' : null;
+  if (track?.mode === mode && !!song === !!track.theme) {
+    if (song) track.theme.select(song);
     track.points = Math.max(track.points, points);
     return true;
   }
@@ -369,8 +350,12 @@ function startTrack(mode, points) {
   unlock();
   if (!ctx) return false;
   const mix = {world: 1, session: 0.4, sprint: 1}[mode];
-  const index = mode === 'world' ? worldBeat : mode === 'sprint' ? sprintBeat : 0;
+  const index = mode === 'sprint' ? sprintBeat : 0;
   track = { mode, mix, points, output: bus(), next: ctx.currentTime + 0.055, index };
+  if (song) {
+    track.theme=caminoPlayer(ctx, track.output, mode==='world' ? worldPosition : sprintPosition);
+    track.theme.select(song);
+  }
   schedule();
   timer = setInterval(schedule, 40);
   return true;
@@ -423,6 +408,7 @@ export function pauseSprintMusic() {
 export function stopSprintMusic() {
   stopTrack('sprint');
   sprintBeat=0;
+  sprintPosition=0;
 }
 
 if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => {

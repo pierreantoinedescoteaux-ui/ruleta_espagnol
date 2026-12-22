@@ -447,7 +447,7 @@ def minimal_settings(page, url):
         if key=='pool':practice_filter(page,'verb-pool',value)
         else:page.select_option(f'.prefs [data-k="{key}"]',value)
     switches = page.get_by_role('switch')
-    assert switches.count() == 7
+    assert switches.count() == 8
     for switch in switches.all():
         state = switch.is_checked()
         switch.click()
@@ -461,6 +461,7 @@ def minimal_settings(page, url):
     assert page.get_attribute('.prefs [data-tense=fut]', 'aria-pressed') == 'true'
     assert not page.get_by_role('switch', name='Micro automatique').is_checked()
     assert not page.get_by_role('switch',name='Effets sonores').is_checked()
+    assert page.get_by_role('switch',name='Guitare · Sprint').is_checked()
     settings = page.evaluate("JSON.parse(localStorage.getItem('ruleta.v1')).settings")
     assert settings['spins']==15 and settings['goal']==50 and settings['mode']=='type'
     assert settings['pool']==40 and settings['musicVolume']==25 and settings['rate']=='lent'
@@ -3688,7 +3689,19 @@ def personal_words(page, url):
 
 
 def map_music(page,url):
+    # Count real decoded loops, ignoring sound effects and one-shot cues.
+    page.add_init_script("""window.tunes=[];
+      const launch=AudioBufferSourceNode.prototype.start;
+      AudioBufferSourceNode.prototype.start=function(time,offset,...rest){
+        if(this.loop)tunes.push({seconds:this.buffer.duration,offset});
+        return launch.call(this,time,offset,...rest);
+      };
+    """)
     page.goto(url)
+    page.evaluate('navigator.serviceWorker.register("sw.js").then(()=>true)')
+    page.wait_for_function('navigator.serviceWorker.controller !== null')
+    page.context.set_offline(True)
+    page.reload()
     button = page.locator('#plaza-music')
     button.wait_for()
     assert button.get_attribute('aria-pressed')=='false'
@@ -3701,15 +3714,19 @@ def map_music(page,url):
         value = 'true' if expected else 'false'
         page.wait_for_selector(f'#plaza-music[aria-pressed="{value}"]',state='attached')
     active(True)
+    page.wait_for_function('tunes[0]?.seconds > 36 && tunes[0].seconds < 36.2')
+    page.wait_for_timeout(220)
     page.click('#tabs [data-v=map]')
     page.wait_for_selector('.unit-head')
     active(True)
+    page.wait_for_function('tunes[1]?.seconds > 42 && tunes[1].seconds < 42.2 && tunes[1].offset>0')
     page.click('[data-path=run]')
     page.wait_for_selector('.subject-home')
     active(False)
     page.keyboard.press('Escape')
     page.wait_for_selector('[data-path=run]:focus')
     active(True)
+    page.wait_for_function('tunes[2]?.seconds > 42 && tunes[2].offset>0')
     page.click('.route-swap[href="#rondes"]')
     page.wait_for_selector('[data-step="0"]')
     active(True)
@@ -3724,6 +3741,29 @@ def map_music(page,url):
     page.click('#tabs [data-v=map]')
     page.wait_for_selector('.unit-head')
     active(False)
+    page.click('#tabs [data-v=settings]')
+    for toggle in page.locator('#v-settings .pref-toggle').all():toggle.click()
+    guitar=page.get_by_role('switch',name='Guitare · Sprint')
+    assert not guitar.is_checked()
+    guitar.click()
+    page.goto(url+'#situations/cafe')
+    page.wait_for_selector('[data-mode=sprint]')
+    page.evaluate('''async()=> {
+      const store=await import('./js/store.js');
+      const {recordWord}=await import('./js/review.js');
+      const st=store.load();
+      for (const item of (await import('./js/cafe-data.js')).cafe.items) recordWord(st,item,'recalled');
+      store.save(st);
+    }''')
+    page.reload()
+    page.click('[data-mode=sprint]')
+    page.click('.sprint .sprint-long')
+    page.wait_for_function('tunes[0]?.seconds>30.9 && tunes[0].seconds<31.1')
+    page.wait_for_timeout(220)
+    page.click('.sprint-bar button:last-child')
+    page.click('.sprint-resume')
+    page.wait_for_function('tunes[1]?.offset>0')
+    assert page.evaluate('tunes[0].seconds===tunes[1].seconds')
 
 
 CHECKS = [map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]

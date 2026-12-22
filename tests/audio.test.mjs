@@ -15,16 +15,21 @@ async function fixture(t) {
   browser.speechSynthesis = speech;
   browser.navigator = { userActivation: {hasBeenActive: true} };
   const gain = () => ({
-    gain: {value: 1, setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {}},
+    gain: {value: 1, setTargetAtTime(x) {this.value=x;}, setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {}},
     disconnect() { this.off = true; },
     connect(out) { if (out === ctx.destination) buses.push(this); return out; },
   });
   const node = () => ({
     playbackRate: {}, frequency: {}, connect(out) { return out; }, stop() {},
-    start() { ctx.lastSource=this; hits.push(this.buffer || 'pluck'); },
+    start(time,offset) {
+      this.time=time; this.offset=offset;
+      ctx.lastSource=this;
+      hits.push(this.buffer?.name || this.buffer || 'pluck');
+    },
   });
   const ctx = {destination: {}, currentTime: 0, createGain: gain,
-    createBufferSource: node, createOscillator: node, decodeAudioData: value => value};
+    createBufferSource: node, createOscillator: node, decodeAudioData: value => value.endsWith('.mp3')
+      ? {name:value,duration:{'calma.mp3':42,'camino.mp3':36,'carrera.mp3':31}[value]} : value};
   browser.AudioContext = class { constructor() { return ctx; } };
   Object.assign(globalThis, {
     window: browser, document: page,
@@ -213,31 +218,26 @@ test('dance milestones answer with different samples and give speech and mute pr
   assert.deepEqual(hits,[]);
 });
 
-test('a second eight-bar response changes the full band without restarting its clock', async t=>{
+test('a second eight-bar response changes the classic Sprint without restarting its clock', async t=>{
   const {audio,hits,run,timers}=await fixture(t);
   audio.unlock();
   await new Promise(resolve=>setImmediate(resolve));
-  for (const mode of ['world','sprint']) {
-    hits.length=0;
-    if (mode==='world') audio.startPlazaMusic();
-    else audio.startSprintMusic(4);
-    const measures=[];
-    const duration=64*30/(mode==='world'?104:112);
-    let elapsed=0;
-    for(let i=1;i<=3;i++){
-      // Stop just before the scheduler's 120 ms lookahead reaches the next bar.
-      const tenths=Math.floor((i*duration-.1)*10);
-      for (let j=elapsed;j<tenths;j++) run(.1);
-      elapsed=tenths;
-      measures.push(hits.splice(0));
-    }
-    assert.equal(timers.size,1);
-    assert.deepEqual(measures[0],measures[2]);
-    assert.notDeepEqual(measures[0],measures[1]);
-    assert.ok(measures.every(m=>m.filter(f=>f==='clave.wav').length===20));
-    audio.stopPlazaMusic();
-    audio.stopSprintMusic();
+  audio.startSprintMusic(4);
+  const measures=[];
+  const duration=64*30/112;
+  let elapsed=0;
+  for(let i=1;i<=3;i++){
+    // Stop just before the scheduler's 120 ms lookahead reaches the next bar.
+    const tenths=Math.floor((i*duration-.1)*10);
+    for (let j=elapsed;j<tenths;j++) run(.1);
+    elapsed=tenths;
+    measures.push(hits.splice(0));
   }
+  assert.equal(timers.size,1);
+  assert.deepEqual(measures[0],measures[2]);
+  assert.notDeepEqual(measures[0],measures[1]);
+  assert.ok(measures.every(m=>m.filter(f=>f==='clave.wav').length===20));
+  audio.stopSprintMusic();
 });
 
 test('real praise clips preload on a gesture, fall back to percussion, and respect speech and mute',async t=>{
@@ -383,32 +383,98 @@ test('pause resumes the next beat, while closing makes a new Sprint start on the
   audio.stopSprintMusic();
 });
 
-test('the map keeps the world clock, changes the arrangement and resumes after a lesson', async t=>{
+const loaded = () => new Promise(resolve=>setImmediate(resolve));
+
+test('the world switches at the same musical position and resumes after a lesson', async t=>{
   const {audio,hits,buses,run,timers,ctx} = await fixture(t);
-  audio.unlock();
-  await new Promise(resolve=>setImmediate(resolve));
   audio.startPlazaMusic('home');
-  run(1.2);
-  hits.length=0;
+  await loaded();
+  assert.ok(ctx.lastSource.loop);
+  run(9);
   audio.startPlazaMusic('map');
-  // The next eighth is the fifth above A. Restarting would strike A and the clave.
-  run(.2);
-  assert.deepEqual(hits,['nylon53.wav','nylon79.wav']);
+  await loaded();
+  assert.deepEqual(hits,['camino.mp3','calma.mp3']);
+  assert.ok(Math.abs(ctx.lastSource.offset-42/4)<.001);
+  audio.startPlazaMusic('map');
+  await loaded();
+  assert.equal(hits.length,2);
+  run(5);
   audio.stopPlazaMusic();
   assert.equal(timers.size,0);
   assert.ok(buses[0].off);
-  hits.length=0;
   ctx.currentTime+=9;
   audio.startPlazaMusic('map');
-  assert.deepEqual(hits,['clave.wav','conga.wav']);
-  run(28);
-  assert.ok(hits.includes('maracas.wav'));
-  assert.ok(!hits.includes('bongo.wav'));
-  const [resumed] = timers;
-  assert.equal(timers.size,1);
+  await loaded();
+  assert.ok(Math.abs(ctx.lastSource.offset-15.482)<.001);
+  run(46);
   audio.startPlazaMusic('town');
-  assert.deepEqual([...timers],[resumed]);
+  await loaded();
+  assert.equal(timers.size,1);
   assert.equal(buses.length,2);
-  run(12);
-  assert.ok(hits.includes('bongo.wav'));
+  assert.ok(Math.abs(ctx.lastSource.offset-(15.482+46-42)*36/42)<.001);
+  assert.deepEqual(hits,['camino.mp3','calma.mp3','calma.mp3','camino.mp3']);
+  audio.stopPlazaMusic();
+});
+
+test('a late decode cannot restart music after the learner has left',async t=>{
+  const {audio,hits,ctx} = await fixture(t);
+  audio.startPlazaMusic('map');
+  audio.stopPlazaMusic();
+  await loaded();
+  assert.deepEqual(hits,[]);
+  audio.startPlazaMusic('home');
+  await loaded();
+  audio.startPlazaMusic('map');
+  audio.startPlazaMusic('home');
+  await loaded();
+  assert.equal(ctx.lastSource.buffer.name,'camino.mp3');
+  assert.deepEqual(hits,['camino.mp3']);
+  audio.stopPlazaMusic();
+});
+
+test('optional Carrera preserves the earned band, pause, voice ducking and replay', async t=>{
+  const {audio,hits,buses,ctx,run,timers}=await fixture(t);
+  audio.configureAudio({sprintGuitar:true});
+  audio.startSprintMusic(0);
+  await loaded();
+  run(2);
+  assert.deepEqual(hits,['carrera.mp3']);
+  const song=ctx.lastSource;
+  assert.equal(song.loop,true);
+  for(const [layer,name] of ['conga.wav','nylon','maracas.wav','bongo.wav'].entries()){
+    assert.ok(!hits.some(n=>n.startsWith(name)));
+    audio.startSprintMusic(layer+1);
+    run(2);
+    assert.ok(hits.some(n=>n.startsWith(name)));
+  }
+  assert.equal(timers.size,1);
+  assert.equal(hits.filter(n=>n.endsWith('.mp3')).length,1);
+  audio.setMicActive(true);
+  assert.equal(buses[0].gain.value,.3);
+  audio.setMicActive(true,{recording:true});
+  assert.equal(buses[0].gain.value,0);
+  audio.setMicActive(false);
+  audio.pauseSprintMusic();
+  assert.equal(timers.size,0);
+  ctx.currentTime+=8;
+  audio.startSprintMusic(4);
+  await loaded();
+  assert.ok(Math.abs(ctx.lastSource.offset-9.982)<.001);
+  audio.stopSprintMusic();
+  audio.startSprintMusic(0);
+  await loaded();
+  assert.equal(ctx.lastSource.offset,0);
+  audio.stopSprintMusic();
+});
+
+test('the classic Sprint is available if Carrera cannot decode', async t=>{
+  const {audio,ctx,run,hits}=await fixture(t);
+  const decode=ctx.decodeAudioData;
+  ctx.decodeAudioData=name=>name.endsWith('.mp3') ? Promise.reject(Error('no decoder')) : decode(name);
+  audio.configureAudio({sprintGuitar:true});
+  audio.startSprintMusic(1);
+  await loaded();
+  run(3);
+  assert.ok(hits.includes('clave.wav') && hits.includes('conga.wav'));
+  audio.stopSprintMusic();
 });

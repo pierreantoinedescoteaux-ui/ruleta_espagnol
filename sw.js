@@ -1,6 +1,7 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.46.1';
+const VERSION = 'ruleta-v1.47.0';
 const FILES = [
+  'js/camino.js','assets/sounds/camino.mp3','assets/sounds/calma.mp3','assets/sounds/carrera.mp3',
   'js/unit-path.js','js/notebook-exchange.js',
   'js/feedback.js','css/feedback.css',
   'js/adaptive-review.js','js/part-practice.js',

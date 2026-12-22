@@ -178,10 +178,11 @@ These checks cover features that predate or span several phone requests. The [te
 | Shorten the first lesson in an unfamiliar tense when enabled | A shared length of 15 was too long for brand new forms. Placement still covers 15 cells | [R60](REVIEW.md#practice-follow-up--ritmo-1430) qualifies R45 |
 | Treat an omitted written accent as an accepted correction and advance when enabled | Waiting for another confirmation made a recognized answer feel ignored. Real changes of ending still matter | [R61](REVIEW.md#corrections-and-verb-practice) refines R15 |
 | Prepare the actual dialogue draw in one optional lesson | Sending the learner to separate units for several missing forms interrupted the conversation | [R65](REVIEW.md#conversations-and-navigation) updates R04 and V11 |
+| Match the guitar arrangement to the scene | The old high lead (sound 4) felt artificial. Keep the chosen guitar piece and its tempo changes. | [R96–97](REVIEW.md#camino-de-montaña--1470-under-review) update the R95 arrangement and offer faster guitar in Sprint |
 
 ## Atlas and personal words · preview
 
-[Existing features to review](OLDER-FEATURES.md) · [Current checks R91–94](REVIEW.md#atlas-and-notebook--1460-under-review) · [Optional map music R95](REVIEW.md#atlas-music--1461-under-review)
+[Existing features to review](OLDER-FEATURES.md) · [Current checks R91–94](REVIEW.md#atlas-and-notebook--1460-under-review) · [Optional map music R95](REVIEW.md#atlas-music--1461-under-review) · [Guitar arrangements R96–97](REVIEW.md#camino-de-montaña--1470-under-review)
 
 A **unit** points to an existing practice screen. A topic can be a vocabulary category, a context or a mixed list. A verb unit is a regular family or a specific irregular pattern in one tense. A **session** is one attempt within a unit. A **scenario** is one conversation goal. A city groups units in a suggested order. Moving a pin never changes progress.
 

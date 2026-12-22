@@ -165,8 +165,9 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Atlas music · 1.46.1 under review
 
-- **R95 · Preview · Map music** — Turn on **Musique · Monde**, then open **Carte**. The guitar carries the beat into the map with lighter percussion, pauses for practice and resumes on return. With world music off the map stays quiet.
+- **R95 · Preview · Map music** — Turn on **Musique · Monde**, then open **Carte**. The guitar continues on the map, pauses for practice and resumes on return. With world music off the map stays quiet.
 
-## Music direction · listening trial
+## Camino de montaña · 1.47.0 under review
 
-- **R96 · Requested · Guitar theme** — The first Atlas arrangement felt too similar to the original and one sound felt electronic. Try a more adventurous Colombian guitar feel. *Camino de montaña* is a [separate listening sketch](SOUND.md#camino-de-montaña), with no change to installed music or Sprint.
+- **R96 · Preview · Guitar theme** — Turn on **Musique · Monde**. Accueil and Plaza play the chosen [Camino de montaña](SOUND.md#camino-de-montaña) arrangement, and Carte moves to the calmer take at the same point in the tune. Each keeps the tempo changes and leaves out the old high electronic sound 4.
+- **R97 · Preview · Sprint guitar** — Enable **Réglages → Audio → Guitare · Sprint** and start a timed round for the quicker Carrera arrangement. Pause and resume mid-phrase, then earn musicians as usual. With the option off, Sprint keeps its original band.
