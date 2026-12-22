@@ -65,6 +65,8 @@ Ritmo 1.40 trial uses verbProgress for the wall, topic preparation and Roulette.
 
 | Consumer | Change and check |
 |---|---|
+| Meanings · 1.49.1 preview | [R113](EDGE-CASES.md) checks bare and article-prefixed search, saved senses, opposite grammatical roles, review and restore. A reviewed bilingual slot can select its catalog sense even when the Spanish word alone is ambiguous. Withhold incidental credit on conflicting cues. Verify the same sentence through a tap and a scored response. |
+| Mixed review · 1.49.1 preview | [R114](../tests/session-boundaries.test.mjs) exercises both Mémoire and a single subject. Repeated errors must leave room for all scheduled cards. Test minimum pools and turning off new intake. |
 | Rule vocabulary and lookups | Exact supported senses join studyCards and the same review history. Opening a gloss records exposure only for an unambiguous matching card. Tapping an unrelated sense must not mark the homograph known. |
 | Adaptive selection | Mots + rappel and ＋ share createFlow. Sprint stays separate. Verify default and fast coverage, small decks, personal words and an existing history in tests/puentes.test.mjs and mobile smoke checks. |
 | All four books | Opening a card in the lexicon, venue, topic or free practice calls `studyEntry` for playback and evidence. Simply scrolling past a row adds nothing. Historical opens that a previous release never recorded cannot be reconstructed. |

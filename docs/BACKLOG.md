@@ -4,6 +4,9 @@
 
 ## Current priorities
 
+- [ ] R105 and R113. Before renaming a source meaning, test an explicit ID migration with two private copies, one linked catalog card and different review dates. Test changing a gloss, reordering definitions, retiring a meaning and adding a new one. Keep old scores and bookmarks on their intended meaning, prevent automatic transfer to another role, and restore an older export. [The current checks](EDGE-CASES.md) cover separate meanings within a version.
+- [ ] R113–116. For each expansion review ambiguous terms in example sentences, including one without a reliable cue. Confirm slot weighting, word taps and evidence after adding a personal homonym. Keep the [checks](CONTENT-CHECKS.md) in the content workflow.
+
 - [ ] R102–112. The [1.49 trial](INDEPENDENT.md) establishes a shared count system, exercises all five CEFR activities and activates C03/C08. Keep broad A1/A2 coverage open. Run the [private selection process](MEANING-COUNTS.md) and review the 26 leads. Add missing useful phrases, a second case per skill in each area, contrasting speakers and delayed checks. Test role compatibility and genuine turn-taking on a route change and a pharmacy request before multiplying the drafts. Protect sense IDs and medals. Check Android offline size, lookup, audio quality and persistence.
 - [ ] R109. Keep separate grades for supported and independent responses. Extend commands, compound forms, progressive actions and the subjunctive with appropriate person, tense, trigger and transfer checks before promoting any of the short lessons to full tracks.
 

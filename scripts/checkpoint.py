@@ -46,6 +46,7 @@ def verify(check_tests=True):
     run(sys.executable,'scripts/import-cafe.py','--check')
     print('Diff and café source OK')
     print(run('node','scripts/audit-gloss.mjs'))
+    print(run('node','scripts/audit-senses.mjs'))
     print(run('node','scripts/content-batch.mjs','--check'))
     print(run('node','scripts/metadata.mjs','--check'))
     print(run('node','scripts/audit-replay.mjs'))

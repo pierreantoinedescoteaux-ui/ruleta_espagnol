@@ -7,6 +7,7 @@
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
+| Trial · 1.49.1 | [Meanings and edge cases](EDGE-CASES.md). Keep three meanings separate, preserve review coverage after errors and recover from a failed import. | R113–116. Verify the next content batch with the same cases. R105 stays open for renamed definitions. |
 | Trial · 1.49.0 | [Objectifs](INDEPENDENT.md) and [61 A1–B1 tasks](COMPETENCIES.md). The imperfect, verb uses and 24 word cards are playable. | Check the [counts and remaining gaps](MEANING-COUNTS.md), then review the next 26 candidate meanings. Hold deployment. |
 | Trial · 1.48.0 | [Vocabulary expansion](EXPANSION.md) · Au restaurant, Au marché and six ordering scenarios. | Verify existing and new units in small batches. Keep deployment on hold. Test a different intent before expanding to many places. |
 | First priority | [Product checks](FEATURES.md) · shared practice, verb progression and replayable dialogues. | [Ritmo 1.45.0](PRACTICE-REVIEW.md) includes the latest phone changes. Check [mixed practice, assistance and recovery](REVIEW.md#practice-follow-up--ritmo-1430) on a phone. Review [selection and pace](MECHANISMS.md) after delayed recall. [See the same scenario twice](CONNECTIONS.md). Next verify supporting word errors and phone audio, then expand reviewed scenario coverage. |

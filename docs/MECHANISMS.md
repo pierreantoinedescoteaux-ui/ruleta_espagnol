@@ -22,6 +22,8 @@ In regular Roulette and focused verb rounds, Home can resume the latest unfinish
 | Two successful recall intervals | Use a sentence when a suitable model exists. A same-day repeat cannot add another interval. Fall back to word recall if needed. |
 | One clearly missed content word twice | Offer an isolated retry with audio if the meaning is unambiguous. This cannot clear the phrase’s scheduled review or earn mastery. |
 
+**Preview 1.49.1.** In mixed review, a missed card may return after two intervening questions. At most every other turn can be an inserted retry. If that card is already next, the ordinary turn suffices. An incidental mention still needs teaching. With no familiar cards or new intake turned off, reserve words cannot replace the selected collection. In Objectifs, an immediate retry after revealing a model keeps its assisted status. [Boundary checks](EDGE-CASES.md) cover this distinction.
+
 Under **Réglages → Pratique → Révision adaptative**, set recognition to 1–3 successes, fallback to 2–4 mistakes, sentences to 1–3 intervals or off, and the threshold for new words to 40%, 60%, 80% or off. The thresholds are starting assumptions for testing.
 
 In unfiltered **Mémoire**, 60 out of 100 words ready for recall is enough to introduce others. At ×1, aim for four new words per ten prompts. With at least a quarter of familiar words flagged, halve that intake. With at least half flagged, pause additions. If a collection has fewer eligible items, availability limits the mix. The book and filtered reviews keep their own pools.

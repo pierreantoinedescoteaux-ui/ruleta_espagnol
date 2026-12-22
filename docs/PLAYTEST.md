@@ -8,6 +8,10 @@ Read [confirmed preferences](LEARNER.md). Choose one plausible gap to explore. F
 2. Report at most three findings. For each, separate the observed steps and outcome from the suspected confusion. Include build, device size, any mock, severity and the shortest reproduction. Mention an easy or successful step too.
 3. The lead reproduces functional defects, adds checks and retests. Use reversible improvements for clear friction consistent with the brief. Put uncertain ideas in the backlog as hypotheses. Discard conflicting suggestions and respect the learner's stated preference. Never equate simulation with human validation, learning gains, real speech quality or aesthetic approval.
 
+## 1.49.1 · simulated offline return
+
+In fresh touch Chromium at 320 × 690, save three meanings of *mango*, star the handle and reopen offline. The three records and one star persisted. Saving both grammatical classes of *abisinio* also survived a reload. The last of eight *bajo* options was reachable. At 412 × 915 the same mango flow and the failed-import retry are now automated in [mobile QA](../scripts/smoke.py). Storage quota was simulated. The test did not use a phone or a learner profile.
+
 ## Vuelta 1.39.0 · learner check on the installed app
 
 Proposed phone test, separate from the simulated runs below. Feedback can be a voice note with a test number, a colour and a few words about the sticking point. Green means worth doing again, yellow means useful with friction, red means blocked or little learning. Skip any unavailable step. A wrong Spanish answer can still be a green test.
