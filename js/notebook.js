@@ -112,7 +112,8 @@ export function wordMatches(draft, existing, cards) {
     if (existing && (item === existing || (existing.id && item.id === existing.id))) continue;
     const same = identity(item.es) === es;
     if (!same && headword(item.es) !== bare) continue;
-    const exact = same && identity(item.fr) === fr;
+    const exact = same && identity(item.fr) === fr &&
+      (!draft.pos || !item.pos || item.pos===draft.pos);
     // If an update added this exact sense, its earlier personal copy must
     // remain editable. A new duplicate or a changed pair still gets checked.
     if (exact && existing?.id?.startsWith('mine-') && !item.id?.startsWith('mine-') &&

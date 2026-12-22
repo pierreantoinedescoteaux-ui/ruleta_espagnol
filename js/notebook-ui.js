@@ -1,6 +1,6 @@
 import { resolveVerb } from './verb-roster.js';
 import { categoryHint } from './library.js';
-import { lookup, credits, licenseURL, sourceURL, historyURL } from './dictionary.js';
+import { lookup, exactSenses, credits, licenseURL, sourceURL, historyURL } from './dictionary.js';
 
 import { catalogSense, classes, wordMatches } from './notebook.js';
 import { uniqueCards } from './catalog.js';
@@ -15,13 +15,18 @@ export function sheetChoices(value){
   const es=plain(value);
   if(!es)return [];
   const matches=new Map();
-  for(const entry of lookup(es)){
-    if(plain(entry.es)!==es)continue;
+  const entries=exactSenses(es);
+  // A matching article can narrow the grammatical class, never the meaning.
+  const noun=es.match(/^(el|la|un|una) (.+)$/);
+  if(noun)for(const entry of exactSenses(noun[2])){
+    if(entry.pos==='Nom' && genderFor(entry)===genderFor({...entry,es}))entries.push(entry);
+  }
+  for(const entry of entries){
     const known=catalogSense(entry);
     matches.set(known?keyFor(known):JSON.stringify([entry.es,entry.fr,entry.pos]),{...entry,source:entry.es});
   }
   for(const card of uniqueCards){
-    if(plain(card.es)!==es)continue;
+    if(plain(card.es)!==es || matches.has(keyFor(card)))continue;
     matches.set(keyFor(card),{es:card.es,fr:card.fr,pos:metadata(card).pos});
   }
   return [...matches.values()];
@@ -169,7 +174,7 @@ export function editWord({ card, categories = [], initial = {}, cards = [], open
   const saveButton = form.querySelector('.notebook-save');
   const origin = item => item.id?.startsWith('mine-') ? 'Mon carnet' : 'Lexique';
   function checkWord() {
-    const matches = wordMatches({es:es.value, fr:fr.value}, card, cards);
+    const matches = wordMatches({es:es.value, fr:fr.value, pos:pos.value}, card, cards);
     const linked=catalogSense({es:es.value,fr:fr.value,pos:pos.value});
     const duplicate=matches.find(m=>m.item.id?.startsWith('mine-') &&
       (m.exact || linked && keyFor(m.item)===keyFor(linked)));
@@ -244,9 +249,9 @@ export function editWord({ card, categories = [], initial = {}, cards = [], open
     .filter(name=>!form.elements[name].value || name==='category' && category.value==='À classer'));
   let options=[];
   function suggest(chosen){
-    const candidate=chosen || (auto.has('fr') ?
-      options.length===1 && options[0] :
-      options.find(m=>plain(m.fr)===plain(fr.value) && (auto.has('pos') || m.pos===pos.value)));
+    const possible=auto.has('fr') ? options :
+      options.filter(m=>plain(m.fr)===plain(fr.value) && (auto.has('pos') || m.pos===pos.value));
+    const candidate=chosen || (possible.length===1 && possible[0]);
     const suggestion=sheetFields(candidate || {es:es.value,fr:auto.has('fr')?'':fr.value,pos:auto.has('pos')?'':pos.value});
     for(const name of auto)form.elements[name].value=suggestion[name] || '';
     noun.hidden=pos.value!=='Nom';
@@ -255,8 +260,8 @@ export function editWord({ card, categories = [], initial = {}, cards = [], open
     statusVerb.textContent=statusVerb.hidden?'':resolveVerb(es.value)
       ? 'Conjugaison · Roulette' : 'Vocabulaire · conjugaison indisponible';
     choices.replaceChildren();
-    if(!fr.value && options.length>1){
-      for(const match of options){
+    if(!chosen && possible.length>1){
+      for(const match of possible){
         const choice=document.createElement('button');
         choice.type='button';
         choice.textContent=match.fr+' · '+match.pos;

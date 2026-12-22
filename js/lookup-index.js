@@ -1,5 +1,7 @@
 // Search cues for reviewed cards. Keep homonyms and personal notes separate.
 // These synonyms help retrieve the card. They never become grading variants.
+import { catalogSense } from './notebook.js';
+import { keyFor } from './stars.js';
 import { uniqueCards } from './catalog.js';
 const english=new Map(Object.entries({
   abrir:'open',almorzar:'have lunch',aprender:'learn',ayudar:'help',bailar:'dance',beber:'drink',buscar:'look for|search',
@@ -38,7 +40,11 @@ import { cardAliases } from "./search-index.js";
 const clean = s => s.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const strip = s => s.replace(/^(?:el|los|las|un|una|unos|unas|le|la|les|des|une|l|an|a|the) /,'');
 const fold = s => s.normalize('NFD').replace(/n\u0303/g,'ñ').replace(/\p{M}/gu,'').replaceAll('œ','oe');
-const identity = item => [item.es,item.fr].map(s=>s.toLowerCase().normalize('NFC').trim()).join('\n');
+function identity(item){
+  const known=catalogSense(item);
+  if(known)return keyFor(known);
+  return [item.es,item.fr,item.pos || ''].map(s=>s.toLowerCase().normalize('NFC').trim()).join('\n');
+}
 
 export function lookupLabels(card) {
   const terms=card.id?.startsWith('mine-') ? null : cardAliases.get(card.es);

@@ -20,13 +20,16 @@ const PREVIEW_SEEDS = [];
 export function previewSeed(keys,storage){
   let first=null;
   for(const key of keys){
-    const raw=storage.getItem(key);
-    if(!raw)continue;
-    let data;
-    try{data=JSON.parse(raw)}catch{continue}
-    if(!data || typeof data!=='object' || Array.isArray(data))continue;
+    let raw, data;
+    try{
+      raw=storage.getItem(key);
+      const source=JSON.parse(raw);
+      if(!record(source))continue;
+      data=profile(source);
+    }catch{continue}
     first??=raw;
     if(data.xp || data.total || data.dayCount || data.lastGoalDay || data.course || data.coursePassed?.length || data.cafeBest!=null ||
+      Object.values(data.settings.objectives || {}).some(row=>count(row?.last) && row.last>0) ||
       data.notebook?.cards?.length || data.notebook?.drafts?.length || Object.keys(data.notebook?.notes || {}).length ||
       ['items','ruleProgress','evidence','wordReview','saved','flowSkills','badges','repairs'].some(k=>Object.keys(data[k] || {}).length) ||
       Object.values(data.topicProgress || {}).some(topic=>Object.keys(topic?.records || {}).length))return raw;
@@ -48,6 +51,21 @@ export function today(d = new Date()) {
 }
 
 const validBadges = (badges) => Array.isArray(badges) && badges.every((id) => typeof id === 'string');
+const record = value => !!value && typeof value==='object' && !Array.isArray(value);
+const count = n => Number.isSafeInteger(n) && n>=0;
+const counters = ['xp','streak','dayCount','bestCombo','total'];
+const validDay = day => typeof day==='string' && /^\d{4}-\d{2}-\d{2}$/.test(day);
+
+// Keep sparse grades and retired/private verbs without requiring them to
+// belong to today's active pool. Fractional intervals and due times are valid.
+function validForm([key,row]) {
+  return /^[^|]+\|[^|]+\|[0-4]$/.test(key) && record(row) && [0,1,2,3].includes(row.g) &&
+    ['n','l','s'].every(k=>row[k]===undefined || count(row[k])) &&
+    ['i','e','d'].every(k=>row[k]===undefined || Number.isFinite(row[k]) && row[k]>=0) &&
+    ['supported','isolatedMiss'].every(k=>row[k]===undefined || typeof row[k]==='boolean') &&
+    (row.lastLapseDay===undefined || validDay(row.lastLapseDay)) &&
+    (row.recallDays===undefined || Array.isArray(row.recallDays) && row.recallDays.every(validDay));
+}
 
 const validBest = n => Number.isInteger(n) && n >= 0 && n <= 5;
 const courseLength = 24;
@@ -88,34 +106,50 @@ export function advanceCourse(st, i, j, score) {
 // 20 and 40 are the two fixed subsets. Older versions saved the current
 // catalog size (originally 67) for “Tous”, which must grow with the catalog.
 function settingsWithCurrentPool(settings) {
-  const pool = settings?.pool;
-  const goal = Number(settings?.goal);
+  if(!record(settings))settings={};
+  const pool = settings.pool;
+  const goal = typeof settings.goal==='string' ? Number(settings.goal) : settings.goal;
+  const tenses={...DEFAULT_SETTINGS.tenses};
+  for(const key of Object.keys(tenses)){
+    if(typeof settings.tenses?.[key]==='boolean')tenses[key]=settings.tenses[key];
+  }
   return {...DEFAULT_SETTINGS, ...settings, spins:roundLength(settings),
     goal: Number.isSafeInteger(goal) && goal > 0 ? goal : DEFAULT_SETTINGS.goal,
     pool: pool===20 || pool===40 || pool==='mine' ? pool : VERBS.length,
-    tenses:{...DEFAULT_SETTINGS.tenses,...settings?.tenses}};
+    tenses};
 }
 
 export function load() {
   let s = null;
   try { s = JSON.parse(localStorage.getItem(KEY) ?? previewSeed(PREVIEW_SEEDS,localStorage)); } catch (e) { /* no storage */ }
-  s = s || {};
+  return profile(record(s) ? s : {});
+}
+
+// Reject a malformed backup as a whole, but salvage independent records
+// on the device. Only pay for individual checks if the map is damaged.
+function localRecords(rows, valid) {
+  if(!record(rows))return {};
+  if(valid(rows))return rows;
+  return Object.fromEntries(Object.entries(rows).filter(([k,row])=>valid({[k]:row})));
+}
+
+function profile(s) {
   return {
-    xp: s.xp || 0, streak: s.streak || 0, lastGoalDay: s.lastGoalDay || '', day: s.day || today(),
-    dayCount: s.dayCount || 0, bestCombo: s.bestCombo || 0, total: s.total || 0,
+    ...Object.fromEntries(counters.map(k=>[k,count(s[k]) ? s[k] : 0])),
+    lastGoalDay: validDay(s.lastGoalDay) ? s.lastGoalDay : '', day: validDay(s.day) ? s.day : today(),
     settings: settingsWithCurrentPool(s.settings),
     notebook: restoreNotebook(s.notebook) || {cards:[],notes:{}},
-    topicProgress: validProgress(s.topicProgress) ? s.topicProgress : {},
-    ruleProgress: validRules(s.ruleProgress) ? s.ruleProgress : {},
-    flowSkills: validSkills(s.flowSkills) ? s.flowSkills : {},
+    topicProgress: localRecords(s.topicProgress,validProgress),
+    ruleProgress: localRecords(s.ruleProgress,validRules),
+    flowSkills: localRecords(s.flowSkills,validSkills),
     repairs: validRepairs(s.repairs) ? s.repairs : [],
     exampleHistory: validExampleHistory(s.exampleHistory) ? s.exampleHistory : [],
     sprintRecent: validSprintHistory(s.sprintRecent) ? s.sprintRecent : [],
-    evidence: validEvidence(s.evidence) ? s.evidence : {},
-    wordReview: validReviews(s.wordReview) ? s.wordReview : {},
+    evidence: localRecords(s.evidence,validEvidence),
+    wordReview: localRecords(s.wordReview,validReviews),
     saved: validBadges(s.saved) ? [...new Set(s.saved)] : [],
     cafeBest: validBest(s.cafeBest) ? s.cafeBest : null,
-    items: s.items || {},
+    items: record(s.items) ? Object.fromEntries(Object.entries(s.items).filter(validForm)) : {},
     badges: validBadges(s.badges) ? s.badges : [],
     ...readCourse(s),
   };
@@ -151,7 +185,11 @@ export const itemKey = (inf, tense, f) => `${inf}|${tense}|${f}`;
 // Grades: 0 Raté, 1 Hésitant, 2 Ok à revoir, 3 Facile
 export function grade(st, key, g, {count = true, assisted = false} = {}) {
   const now = Date.now();
-  const it = st.items[key] || { i: 0, e: 2.5, n: 0, l: 0 };
+  const it = st.items[key] || {};
+  it.i ??= 0;
+  it.e ??= 2.5;
+  it.n ??= 0;
+  it.l ??= 0;
   // Supported production is useful practice, but it cannot promote an
   // earlier miss or replace independent evidence with a weaker grade.
   if(assisted && g>=2){
@@ -314,7 +352,13 @@ export function rank(xp) {
 export function exportData(st) { return JSON.stringify({ app: 'ruleta', v: 1, at: new Date().toISOString(), data: st }); }
 export function importData(text) {
   const o = JSON.parse(text);
-  if (!o || o.app !== 'ruleta' || !o.data || typeof o.data.items !== 'object') throw new Error('Fichier invalide');
+  if (o?.app !== 'ruleta' || o.v!==1 || !record(o.data) || Object.hasOwn(o.data,'__proto__') ||
+      !record(o.data.items) || !Object.entries(o.data.items).every(validForm) ||
+      counters.some(k=>o.data[k]!==undefined && !count(o.data[k])) ||
+      o.data.day!==undefined && !validDay(o.data.day) ||
+      o.data.lastGoalDay!==undefined && o.data.lastGoalDay!=='' && !validDay(o.data.lastGoalDay) ||
+      o.data.settings!==undefined && !record(o.data.settings) ||
+      o.data.settings?.tenses!==undefined && !record(o.data.settings.tenses)) throw new Error('Fichier invalide');
   if (o.data.notebook !== undefined) {
     o.data.notebook=restoreNotebook(o.data.notebook);
     if (!o.data.notebook) throw new Error('Carnet invalide');

@@ -39,16 +39,21 @@ export function freshCount(st,cards,pace,capacity=10){
 }
 
 export function adaptivePlanner(st,random=Math.random){
-  let order=[],retry=[],previous,turn=0;
+  let order=[],retry=[],previous,turn=0,lastRetry=0;
   const count=new Map(), introduced=new Set();
   function reset(){
-    order=[];retry=[];previous=null;turn=0;count.clear();introduced.clear();
+    order=[];retry=[];previous=null;turn=lastRetry=0;count.clear();introduced.clear();
   }
   function draw(list,reserve,pace,canUseSentence){
     turn++;
-    const retryIndex=retry.findIndex(r=>r.at<=turn && r.card!==previous);
+    // Keep at least every other turn for the batch. Otherwise three
+    // consecutive failures can keep each other due indefinitely.
+    // A target already next in the batch needs no extra prompt.
+    const retryIndex=turn>lastRetry+1
+      ? retry.findIndex(r=>r.at<=turn && r.card!==previous && r.card!==order[0]) : -1;
     let card,again=false;
     if(retryIndex>=0){
+      lastRetry=turn;
       card=retry.splice(retryIndex,1)[0].card;
       again=true;
     }
@@ -57,7 +62,10 @@ export function adaptivePlanner(st,random=Math.random){
       const seen=[],fresh=[];
       for(const c of active)(needsMeaning(st,c) ? fresh : seen).push(c);
       const used=new Set(active.map(key));
-      const extra=reserve.filter(c=>!used.has(key(c)) && needsMeaning(st,c));
+      // An incidental mention still needs teaching. Start with the actual
+      // collection until familiar words qualify it for new vocabulary.
+      const extra=seen.length && reviewPolicy(st.settings).fresh
+        ? reserve.filter(c=>!used.has(key(c)) && needsMeaning(st,c)) : [];
       const candidates=[...fresh,...extra].filter(c=>!knownCombination(st,c));
       // In review-only collections the spare vocabulary must never replace
       // the cards a learner actually selected. Keep a familiar card first.

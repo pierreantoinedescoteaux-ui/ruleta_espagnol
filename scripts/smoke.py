@@ -3861,7 +3861,87 @@ def independent(page,url):
     page.context.set_offline(False)
 
 
-CHECKS = [independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def sense_edges(page,url):
+    page.goto(url+'#lexique')
+    state=lambda:page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+    for meaning in ['Manche','Manguier','Mangue']:
+        page.click('.add-word')
+        page.fill('[name=es]', 'el mango')
+        options=page.locator('.notebook-choices button')
+        assert options.count()==3
+        assert not page.input_value('[name=fr]') and not page.input_value('[name=example]')
+        options.filter(has_text=meaning).click()
+        assert page.input_value('[name=fr]').startswith(meaning)
+        assert bool(page.input_value('[name=example]'))==(meaning=='Mangue')
+        page.click('.notebook-save')
+        page.wait_for_selector('.lex-target[open]')
+        if meaning=='Manche':
+            page.click('.lex-target .save-word')
+        page.click('.lex-back')
+    page.reload()
+    page.wait_for_selector('.add-word')
+    st=state()
+    cards=st['notebook']['cards']
+    assert len(cards)==len({c['id'] for c in cards})==3
+    assert [c['id'] for c in cards if c['fr'].startswith('Manche')]==st['saved']
+    assert [c['fr'] for c in cards if c.get('catalogKey')]==['Mangue']
+    page.click('.add-word')
+    page.fill('[name=es]', 'mango')
+    page.locator('.notebook-choices button').filter(has_text='Manche').click()
+    assert page.is_disabled('.notebook-save')
+    page.click('.notebook-editor header button')
+    page.click('.add-word')
+    page.fill('[name=es]', 'la muñeca')
+    assert page.locator('.notebook-choices button').count()==2
+    assert not page.input_value('[name=fr]')
+    page.locator('.notebook-choices button').filter(has_text='Poupée').click()
+    assert not page.input_value('[name=example]')
+
+
+def backup_edges(page,url):
+    import json
+    page.goto(url+'#reglages')
+    page.evaluate("""async()=>{
+      const {load,save,grade}=await import('./js/store.js');
+      const st=load();
+      grade(st,'dar|pret|3',0);
+      st.xp=260;
+      save(st);
+    }""")
+    page.reload()
+    page.wait_for_selector('#imp',state='attached')
+    page.evaluate("""()=>{
+      window.originalWrite=Storage.prototype.setItem;
+      Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>window.lastCopy=JSON.parse(text).data}});
+    }""")
+    def check(xp):
+        page.eval_on_selector('#btn-copy','btn=>btn.click()')
+        page.wait_for_function("document.querySelector('#save-msg').textContent.includes('Copié')")
+        for data in page.evaluate("[window.lastCopy,JSON.parse(localStorage['ruleta.v1'])]"):
+            assert data['xp']==xp
+            assert ('dar|pret|3' in data['items'])==(xp==260)
+            if xp==50:
+                assert data['settings']['autoMic'] is False
+    def attempt(items,message):
+        body={'app':'ruleta','v':1,'data':{'xp':50,'items':items,'settings':{'autoMic':True}}}
+        page.set_input_files('#imp',{'name':'essai.json','mimeType':'application/json','buffer':json.dumps(body).encode()})
+        page.wait_for_function("msg=>document.querySelector('#save-msg').textContent.includes(msg)",arg=message)
+    check(260)
+    for items in [None,[]]:
+        attempt(items,'Ce fichier')
+        check(260)
+    page.evaluate("""()=>{ Storage.prototype.setItem=function(key,value){
+      if(key==='ruleta.v1')throw new DOMException('Full','QuotaExceededError');
+      return originalWrite.call(this,key,value);
+    }}""")
+    attempt({},'Import impossible')
+    check(260)
+    page.evaluate('()=>{Storage.prototype.setItem=originalWrite}')
+    attempt({},'Progression importée')
+    check(50)
+
+
+CHECKS = [sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

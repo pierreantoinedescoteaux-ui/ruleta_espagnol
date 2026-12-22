@@ -1,6 +1,6 @@
 import { competencies } from './competencies.js';
 import { uses } from './verb-uses.js';
-import { matchTask, recordTask, results, passed, nextTask } from './independent.js';
+import { taskCorrection, recordTask, results, passed, nextTask } from './independent.js';
 import { hasVoice, speak } from './audio.js';
 import { save } from './store.js';
 import { tagFeedback } from './feedback.js';
@@ -149,7 +149,7 @@ export function openObjectives(st,verbs=false){
     const actions=el('div',null,'goal-actions');
     const submit=button('Vérifier',()=>compare(false),'start');
     submit.disabled=true;
-    input.oninput=()=>submit.disabled=!input.value.trim();
+    input.oninput=()=>submit.disabled=!/[\p{L}\p{N}]/u.test(input.value);
     input.onkeydown=e=>{if(e.key==='Enter'&&input.tagName==='INPUT'&&!e.isComposing)submit.click()};
     actions.append(submit);
     if(oral)actions.append(button('J’ai répondu à voix haute',()=>compare(true)));
@@ -157,14 +157,14 @@ export function openObjectives(st,verbs=false){
     body.append(input,actions);
     function compare(spoken){
       const answer=input.value.trim();
-      const match=matchTask(t,answer);
+      const {match,model}=taskCorrection(t,answer);
       const known=!spoken && match!=='compare';
-      const model=form?t.solution:receptive?t.solution:t.model;
       if(!answer)input.remove();
       input.disabled=true;
       const result=el('div',null,'comparison');
       result.setAttribute('role','status');
-      const heading=repeat&&!known?'À revoir':helped?'Avec aide':known?(match==='accent'?'Correct · accent':'Correct'):form?'À revoir':'Un exemple';
+      const missedForm=repeat&&form&&!known;
+      const heading=missedForm?'À revoir':helped?'Avec aide':known?(match==='accent'?'Correct · accent':'Correct'):form?'À revoir':'Un exemple';
       result.append(el('b',heading),spanish(model),audio(model));
       if(!form){
         result.append(el('p',receptive?t.model:t.solution));
@@ -180,7 +180,8 @@ export function openObjectives(st,verbs=false){
         recordTask(st,t.id,outcome);
         if(outcome==='solo'&&!receptive)observeSentence(st,model,{kind:'context',matched:answer});
         if(!save(st))result.append(el('small','Sauvegarde impossible sur cet appareil.'));
-        const again=()=>tryTask(tasks,t,prev,form);
+        // Réessayer follows the revealed model, including for open responses.
+        const again=()=>tryTask(tasks,t,prev,true);
         const next=nextTask(st,tasks,t.id);
         const done=tasks.every(x=>passed(st,x.id));
         const advance=button(done?'Terminer':'Suivant  ›',done?prev:()=>tryTask(tasks,next,prev),outcome==='again'?'':'start');
@@ -189,7 +190,7 @@ export function openObjectives(st,verbs=false){
         actions.append(advance);
         if(form&&outcome!=='solo')actions.append(button('Revoir la règle',()=>lesson(activity)));
       }
-      if(repeat&&!known)finish('again');
+      if(missedForm)finish('again');
       else if(helped)finish('help');
       else if(known)finish('solo');
       else if(form)finish('again');

@@ -13,8 +13,8 @@ export function readReports(storage) {
     let r;
     try { r = JSON.parse(storage.getItem(key)); }
     catch (err) { if (err instanceof SyntaxError) continue; throw err; }
-    if (!r || key !== prefix+r.id || !['up','down'].includes(r.rating) ||
-        ![r.id,r.screen,r.prompt,r.version,r.note].every(v=>typeof v==='string') ||
+    if (!r || ![r.id,r.date,r.screen,r.prompt,r.version,r.note].every(v=>typeof v==='string') ||
+        key !== prefix+r.id || !['up','down'].includes(r.rating) ||
         !Number.isFinite(Date.parse(r.date))) continue;
     reports.push(r);
   }

@@ -209,3 +209,9 @@ In a learner-facing explanation show the Spanish name, a plain French label and 
 - Check the three independent properties. The CEFR estimate guides selection, the local medal represents a unit milestone and individual evidence comes from the learner’s answers. Check the [count sheet](MEANING-COUNTS.md) before comparing totals.
 - In **Verbes → Verbes en contexte**, compare French and Spanish, play the example and supply the missing form. For the imperfect, also open the family, search for a verb, and check that regular endings transfer without merging scores for irregular forms.
 - In **Objectifs**, pick any level or try the suggested task. A listening prompt must not expose its transcript. Opening help records assisted practice. Allow a different natural answer through explicit self-assessment and keep that evidence distinct from exact answers. Never store the text of the answer. Refresh offline and verify progress. The [task list](COMPETENCIES.md) defines the current scope and gaps.
+
+## Edge cases and recovery · 1.49.1 preview
+
+R113–116 add [repeatable counterexamples](EDGE-CASES.md). Dictionary rows keep spelling, gloss and word class. An article must never force one of several compatible meanings. With reviewed context, the translation and incidental evidence must agree per occurrence. If ambiguous, show alternatives and withhold attribution. An explicitly selected card remains a valid practice target. Test each new meaning beside an existing one.
+
+A retry cannot block the rest of a review, erase assistance or award duplicate progress. A failed import must leave both the active learner and the next export unchanged. Reopen the same path after a failure and test a successful retry.

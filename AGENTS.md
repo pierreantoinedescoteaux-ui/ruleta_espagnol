@@ -14,6 +14,10 @@ For every new or expanded category, subject or situation, follow the [production
 
 Maintain one implementation per shared behavior. Improve the common engine, component or resolver and pass data or configuration from each screen. Exercise changes on more than one consumer, including a narrow category and a broader topic where applicable. Verify private additions, existing progress and backward compatibility. Document any remaining independent paths. For changes to progress, membership or exercise scheduling, check the [shared behavior audit](docs/MEMORY.md#shared-behavior-audit) and add a cross-screen regression before closing a gap.
 
+## Edge cases by default
+
+For every feature, fix and content wave, identify which boundaries can change the result. Test a normal case, a plausible counterexample and the important boundary or failure/retry case. For stateful behavior, verify the intended write and the absence of unintended credit, data loss or double-counting after retry, reload or restoration. Check a second consumer of a shared rule. Reproduce defects before fixing, add a repeatable regression, rerun the affected paths, then record evidence and any device-only checks. See [the whole-app matrix](docs/EDGE-CASES.md).
+
 ## Working preference
 
 Plan by default for complex software or computer work without waiting for a reminder. Use plan mode when available. Otherwise write a short plan with outcomes, dependencies, genuine open decisions and how to verify success. Execute and check the plan when authorized. Keep a durable checkpoint during long work. Handle simple requests directly.

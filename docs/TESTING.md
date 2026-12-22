@@ -4,6 +4,10 @@ Open **[Test status](TEST-STATUS.md)**. The first list gives the checks to try o
 
 A result answers “did these examples work on this build?” A partially delivered feature can pass its examples. A pending Android check stays open even if the browser passed. Future requests have no test date. Only the learner can approve a feature.
 
+## Default edge cases
+
+Use the [risk matrix](EDGE-CASES.md) to select meaningful counterexamples for every change. Include the nearest plausible wrong answer and check what must remain unchanged. Exercise both sides of a threshold and the exact boundary. Try interruption, retry and reload when the feature saves progress. For a failure, keep a reproduction, fix the common cause, run the regression and its neighboring flows, and date the evidence. Keep physical-device and learner observations separate from simulations.
+
 ## Run the checks
 
 Use the repository root. The baseline used Python 3.12, Node 24, Playwright for Python and Chromium. The mobile runner uses an isolated 412 × 915 touch profile and a local server.
@@ -13,6 +17,7 @@ Use the repository root. The baseline used Python 3.12, Node 24, Playwright for 
 | See what the next audit would run | `python3 scripts/acceptance.py audit --dry-run` |
 | Check navigation and everything due | `python3 scripts/acceptance.py audit` |
 | Shorten the reuse window to two days | `python3 scripts/acceptance.py audit --max-age-days 2` |
+| Repeat the cross-feature edge checks | `python3 scripts/acceptance.py run R113 R114 R115 R116` |
 | Test the entire app and save the results | `python3 scripts/acceptance.py run` |
 | Read one outcome, example, checks and previous result | `python3 scripts/acceptance.py brief R61` |
 | Test selected outcomes and save just their results | `python3 scripts/acceptance.py run R61 R62` |

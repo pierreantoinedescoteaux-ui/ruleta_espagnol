@@ -319,7 +319,8 @@ export function readingGloss({word,before='',after=''}, cards=[]) {
     const fr=city?'Ville de Colombie':'Prénom';
     return {lines:[fr],hint:{es:word,fr}};
   }
-  const {hint,card,determined}=wordReading({word,before,after},cards);
+  const {hint,card,determined,readings}=wordReading({word,before,after},cards);
+  if(readings)return {lines:readings,hint,card};
   const lines = localGloss(word,cards);
   const personal=lines.filter(line=>line.startsWith('Mon carnet · '));
   if(hint)return {lines:[hint.fr,...personal],hint,card};
@@ -337,7 +338,7 @@ export function readingGloss({word,before='',after=''}, cards=[]) {
 export async function dictionaryGloss(word) {
   const dictionary = await import('./dictionary.js');
   const key = normalize(word);
-  const senses = dictionary.lookup(key).filter(row => normalize(row.es) === key);
+  const senses = dictionary.exactSenses(key);
   const inflections=senses.length?[]:dictionary.translatedForms(key);
   if(!senses.length && !inflections.length)return null;
   const source=senses.length?key:inflections[0].es;

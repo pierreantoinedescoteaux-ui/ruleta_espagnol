@@ -19,6 +19,22 @@ registerEnrichment(entries,categories);
 // Distinguish ñ from n even when the learner omits written accents.
 const clean = text => text.toLowerCase().normalize('NFC').replace(/[^a-zà-öø-ÿœ]+/gu, ' ').trim();
 const fold = text => text.normalize('NFD').replace(/n\u0303/g, 'ñ').replace(/\p{M}/gu, '').replaceAll('œ', 'oe');
+// Exact headwords have no display cap, accent folding or reverse translation.
+// Keep this index lazy and independent of the order of fuzzy search results.
+const spelling = text => text.trim().normalize('NFC').toLowerCase().replace(/\s+/g,' ');
+let bySpelling;
+export function exactSenses(query){
+  if(typeof query!=='string' || !query.trim())return [];
+  if(!bySpelling){
+    bySpelling=new Map();
+    for(const row of entries){
+      const key=spelling(row[0]);
+      if(!bySpelling.has(key))bySpelling.set(key,[]);
+      bySpelling.get(key).push(row);
+    }
+  }
+  return (bySpelling.get(spelling(query)) || []).map(([es,fr,code])=>({es,fr,pos:categories[code]}));
+}
 let index;
 
 export function lookup(query) {

@@ -97,9 +97,9 @@ R55 coach guided-pass @advice_round @guided_retry
 R56 verb-selection verb-filters @verb_resume @continuous_modes
 R57 verb-sheet verb-followup @verb_resume
 R58 @minimal_settings @verb_resume
-R59 verb-round store @verb_resume
+R59 storage-boundaries verb-round store @verb_resume
 R60 verb-round @verb_resume
-R61 correction spoken @return_review
+R61 verb-boundaries correction spoken @return_review
 R62 verb-sheet @return_review
 R63 verb-followup @return_review
 R64 verb-followup verb-round
@@ -109,15 +109,15 @@ R67 verb-prep @paso_pilots
 R68 next-step guided-pass @guided_pass
 R69 topic-lobby @guided_pass @enlaces
 R70 @guided_pass @subject_connections !device
-R71 adaptive-review review @memoria
-R72 adaptive-review @memoria
+R71 session-boundaries adaptive-review review @memoria
+R72 session-boundaries adaptive-review @memoria
 R73 part-practice repairs
 R74 pace flow @round_chain @puentes
 R75 !later
 R76 !later
 R77 !later
 R78 feedback @feedback_log @sprint
-R79 feedback @feedback_log
+R79 storage-boundaries feedback @feedback_log
 R80 content-review topic-brief metadata
 R81 !device
 R82 feedback @feedback_log @return_review @claves
@@ -147,7 +147,7 @@ A20 intent social farewell @exercise_dialogue
 A21 word-building word-hints rule-data @claves
 A22 colors-time daily quantities trials running-coverage
 A23 coverage draft-unit preview-subject related subject
-A24 store evidence notebook daily-goal @adventure
+A24 storage-boundaries @backup_edges store evidence notebook daily-goal @adventure
 
 # Project practices are reviewed separately from learner-facing software.
 R84 !review
@@ -177,7 +177,11 @@ R105 !later
 R106 !later
 R107 !later
 R108 independent puentes @independent
-R109 independent drill verb-progress verb-selection journey @independent @verb_wall
+R109 verb-boundaries independent drill verb-progress verb-selection journey @independent @verb_wall
 R110 !later
 R111 curriculum-audit
-R112 independent @independent
+R112 verb-boundaries independent @independent
+R113 sense-boundaries sentence-senses dictionary lookup notebook-practice storage-boundaries adaptive-choices @sense_edges
+R114 session-boundaries verb-boundaries pace @memoria @independent
+R115 storage-boundaries store @backup_edges @notebook_handoff
+R116 R113 R114 R115 daily-goal context-attribution verb-selection scenario-progress scenario-engine rule-engine practice-modes sprint-plan audio mic unit-path content-batch @unit_routes @session_search @sprint @feedback_log

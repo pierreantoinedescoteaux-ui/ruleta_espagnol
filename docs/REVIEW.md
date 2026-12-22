@@ -192,3 +192,10 @@ Each request counts once. Live means available in the installed release. Preview
 - **R110 · Requested · Expansion sequence** — After the small trial, add two or three contexts and 100–200 useful meanings in batches. Prove a different dialogue goal with explicit role and agreement checks. Keep vocabulary with good sentence practice usable while dialogues catch up.
 - **R111 · Preview · Meaning counts** — Reproduce the [count sheet](MEANING-COUNTS.md). Check category paths, dictionary senses, level clues, candidate senses and active cards separately. Compare six and ten source branches.
 - **R112 · Partial · A1 and A2, then B1** — Open Objectifs. Try listening offline, respond without seeing a model, compare and check saved results. [Coverage](COMPETENCIES.md) includes five skills and eight themes per band, with gaps in sustained interaction, authentic listening and transfer to unfamiliar situations.
+
+## Edge cases · 1.49.1 preview
+
+- **R113 · Preview · Multiple meanings** — In Lexique add *el mango* as fruit, handle and tree. Save only the handle, reload and check its star and review history. *La muñeca* must offer both doll and wrist. [Reviewed sentences](EDGE-CASES.md) must credit only a matching sense. R105 stays open for identity across dictionary revisions.
+- **R114 · Preview · Review and assistance** — Keep missing the same few words in Mémoire. Later cards must still appear. In Objectifs, reveal a model and retry immediately. Copying it must stay assisted. Check valid variants and accent near misses.
+- **R115 · Preview · Failed restore** — With existing progress, try an invalid backup and a storage failure. The screen, export and stored profile must keep the previous progress. Restore capacity and retry the same valid file.
+- **R116 · Preview · Default edge checks** — Use the [risk matrix](EDGE-CASES.md) for every change. Test counterexamples and recovery across shared features, fix reproducible failures and rerun. Keep phone observations separate.

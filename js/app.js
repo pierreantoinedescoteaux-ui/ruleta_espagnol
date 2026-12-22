@@ -1214,16 +1214,21 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     if (!f) return;
     try {
       const d = store.importData(await f.text());
-      Object.assign(st, store.load(), d, { settings: { ...st.settings, ...(d.settings || {}) } });
-      st.saved = normalizeSaved(st.saved);
-      recoverRepairs(st);
-      st.settings.autoMic = false;
+      // Prepare a separate profile. A failed write must leave the running
+      // session and its export in sync with the previous save.
+      const next = {...st, ...d, settings:{...st.settings, ...d.settings, autoMic:false}};
+      next.saved = normalizeSaved(next.saved);
+      recoverRepairs(next);
+      if (!store.save(next)) {
+        $('save-msg').textContent = 'Import impossible. Vérifie le stockage. Ta progression reste intacte.';
+        return;
+      }
+      Object.assign(st, next);
       configureAudio(st.settings);
       renderSettings();
-      persist();
       $('save-msg').textContent = `Progression importée : ${Object.keys(st.items).length} cartes, ${st.xp} XP. Micro automatique désactivé après import.`;
     } catch (e) { $('save-msg').textContent = 'Ce fichier n’est pas une sauvegarde Ruleta.'; }
-    ev.target.value = '';
+    finally { ev.target.value = ''; }
   };
   $('btn-test-voice').onclick = () => speak('Hola parce, ¿qué más? ¿Bailamos salsa esta noche?', st.settings.rate);
 

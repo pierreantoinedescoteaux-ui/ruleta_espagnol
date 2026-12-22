@@ -1,15 +1,33 @@
+import { acceptedAccent } from './correction.js';
+
 // A successful task is evidence about this prompt. It never awards a CEFR
 // certificate, changes medals or infers mastery of words seen in a model.
 const fold=text=>text.normalize('NFC').toLowerCase().replace(/œ/g,'oe')
   .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-const unaccent=s=>s.normalize('NFD').replace(/[\u0300-\u0302\u0308]/g,'').normalize('NFC');
-export function matchTask(task,answer){
+const frenchPlain=s=>s.normalize('NFD').replace(/[\u0300-\u0302\u0308]/g,'').normalize('NFC');
+export function taskCorrection(task,answer){
   const typed=fold(answer);
-  const models=[task.model,...task.alternatives].map(fold);
-  if(typed && models.includes(typed))return 'exact';
-  if(typed && models.some(s=>unaccent(s)===unaccent(typed)))return 'accent';
-  return 'compare';
+  const french=task.skill==='listen'||task.skill==='read';
+  const form=task.skill==='form';
+  const model=form||french ? task.solution : task.model;
+  let best={match:'compare',model};
+  if(!typed)return best;
+  for(const variant of [task.model,...task.alternatives]){
+    // The gap and the complete line share the same reviewed correction,
+    // including alternatives such as « tuviese » alongside « tuviera ».
+    const line=form ? task.input.replace('___',variant) : model;
+    const candidates=form ? [variant,line] : [variant];
+    for(const candidate of candidates){
+      const expected=fold(candidate);
+      if(typed===expected)return {match:'exact',model:line};
+      if(french ? frenchPlain(expected)===frenchPlain(typed) : acceptedAccent(typed,expected)){
+        best={match:'accent',model:line};
+      }
+    }
+  }
+  return best;
 }
+export const matchTask=(task,answer)=>taskCorrection(task,answer).match;
 
 export function results(st,id){
   const data=st.settings.objectives?.[id];

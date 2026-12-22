@@ -1,5 +1,6 @@
 # Learner decisions
 
+- By default, look for edge cases across the app, reproduce failures, fix and retry. When one spelling has several meanings, test each sense and a genuinely ambiguous use, including its translation, practice choices and independent progress. See the [checklist](EDGE-CASES.md).
 - Keep three independent properties. CEFR guidance describes the task demand, a medal represents a local milestone and proficiency comes from my own attempts. Make totals explicit about what they count. Use the *mango* example in [the count guide](MEANING-COUNTS.md).
 - Group verb work by everyday usefulness. Prefer Bronze, Argent and Or. Only introduce a fourth tier when a genuine specialist need emerges. Aim for the whole A1/A2 foundation and some B1. Check a small dialogue sample with each batch, then expand the branches after feedback. A pending phone trial does not block independent checks.
 

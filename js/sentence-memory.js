@@ -1,3 +1,4 @@
+import { nounReading } from './sense-context.js';
 import { uniqueCards } from './catalog.js';
 import { supplemental } from './rule-words.js';
 import { sentenceTerms } from './sentence-terms.js';
@@ -30,7 +31,7 @@ export function gerundFor(inf){
   return {text:irregular[inf] || stem+suffix,parts:irregular[inf]?'':' ('+stem+' + '+suffix+')'};
 }
 function build(cards,verbs=[]){
-  const terms=new Map(),labels=new Map();
+  const terms=new Map(),labels=new Map(),nouns=new Map();
   function put(text,card){
     if(!text)return;
     if(!terms.has(text))terms.set(text,card);
@@ -43,6 +44,10 @@ function build(cards,verbs=[]){
     if(!words.length || words.length>maxPhrase || /[¿?¡!]/.test(card.es))continue;
     if(words.length===1 && !['Nom','Adjectif','Verbe','Adverbe','Numéral'].includes(pos))continue;
     if(words.length>1 && !['Nom','Expression','Adverbe'].includes(pos))continue;
+    if(words.length===1 && pos==='Nom'){
+      if(!nouns.has(words[0]))nouns.set(words[0],[]);
+      nouns.get(words[0]).push(card);
+    }
     put(words.join(' '),card);
     if(!labels.has(card.es))labels.set(card.es,[]);
     labels.get(card.es).push(card);
@@ -56,21 +61,24 @@ function build(cards,verbs=[]){
       if(!form.includes(' '))put(form,card);
     }
   }
-  return {terms,labels};
+  return {terms,labels,nouns};
 }
 let index;
 function builtins(){
   return index??=build([...new Map([...sentenceTerms,...supplemental,...uniqueCards].map(c=>[keyFor(c),c])).values()],
     [...catalogVerbs,...sentenceTerms.filter(c=>c.pos==='Verbe').map(c=>({inf:c.es}))]);
 }
-const personalIndex=cards=>cards?.length ? build(cards).terms : null;
+const personalIndex=cards=>cards?.length ? build(cards) : null;
 function single(es,fr){
   const matches=builtins().labels.get(es)?.filter(card=>fr===undefined || card.fr===fr);
   return matches?.length===1 ? matches[0] : undefined;
 }
 function match(term,personal){
   const {terms}=builtins();
-  return (terms.has(term)?terms.get(term):personal?.get(term)) || undefined;
+  const known=terms.get(term),mine=personal?.terms.get(term);
+  if(!terms.has(term))return mine || undefined;
+  if(personal?.terms.has(term) && (!mine || !known || keyFor(mine)!==keyFor(known)))return;
+  return known || undefined;
 }
 
 // A reviewed reading may have a French explanation but no corresponding
@@ -80,6 +88,8 @@ function resolve({word,before='',after=''},personal){
   before=normalize(before).replace(/\s+/g,' ');
   after=normalize(after).replace(/\s+/g,' ');
   const prev=before.match(/\p{L}+$/u)?.[0],next=after.match(/^\p{L}+/u)?.[0];
+  const reading=nounReading(key,before,after,builtins().nouns,personal?.nouns);
+  if(reading)return reading;
   const literal=match(key,personal);
   function sense(es,fr,pos='Nom',card=single(es,fr)){
     return {hint:{es,fr,pos},card};
