@@ -101,11 +101,11 @@ export function afterDialogue(st,defs,level,completed,info){
   return {words:earned ? level+1 : level};
 }
 
-export function scenarioWeight(st,es){
+export function scenarioWeight(st,es,translation){
   // The same sentence resolver and strength estimate used in Mes mots.
   // A weak landmark can surface in several different location expressions.
   const state=st.wordReview ? st : {...st,wordReview:{}};
-  const meanings=sentenceCards(state,es);
+  const meanings=sentenceCards(state,es,{translation});
   if(!meanings.length)return 2;
   const seen=meanings.filter(card=>!needsMeaning(state,card));
   // An optional unfamiliar slot remains possible after forcing a change

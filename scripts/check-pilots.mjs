@@ -21,7 +21,7 @@ function checkLine(pair,where){
 }
 function checkValue(value,where){
   checkLine(value,where);
-  const keys=sentenceCards({},value.es).map(senseFor).filter(Boolean);
+  const keys=sentenceCards({},value.es,{translation:value.fr}).map(senseFor).filter(Boolean);
   assert.ok(keys.length,where+' has no identifiable meaning');
   if(value.source)assert.ok(keys.some(k=>k.id===keyFor(value.source)),where+' changed sense');
   for(const {id,pos,paths,contexts} of keys){

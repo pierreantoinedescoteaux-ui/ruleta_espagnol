@@ -143,3 +143,33 @@ test('competing cues, a nearby clause and a private alias never hijack a reviewe
   assert.match(hit.lines[0],/manche/);
   assert.equal(hit.card,undefined);
 });
+test('a bilingual market slot identifies the fruit for selection without teaching it from an isolated spelling',async()=>{
+  const {goals}=await import('../js/scenario-data.js');
+  const {generateScenario}=await import('../js/scenario-engine.js');
+  const {scenarioWeight}=await import('../js/scenario-progress.js');
+  const market=goals.find(g=>g.pack==='theme-31');
+  const recipe=market.scenarios.find(s=>s.id==='theme-31-order');
+  const fruit=recipe.slots.item.find(c=>c.es==='un mango');
+  const st=book();
+  const key=keyFor(fruit.source);
+  const slot=fr=>sentenceCards(st,fruit.es,{translation:fr}).map(keyFor);
+  assert.ok(!slot().includes(key));
+  assert.ok(!slot('le manche').includes(key));
+  assert.ok(slot(fruit.fr).includes(key));
+  const draw=()=>{
+    const scores=[];
+    generateScenario({...recipe,pack:market.pack},{random:()=>0,weight:(es,fr)=>{
+      const score=scenarioWeight(st,es,fr);
+      if(es===fruit.es)scores.push(score);
+      return score;
+    }});
+    assert.ok(scores.length);
+    return scores[0];
+  };
+  const unseen=draw();
+  recordWord(st,st.notebook.cards.find(c=>c.fr==='Manguier'),'miss');
+  assert.equal(draw(),unseen);
+  recordWord(st,fruit.source,'miss');
+  assert.ok(draw()>unseen);
+  assert.ok(sentenceCards(st,'Prefiero un mango, por favor.').some(c=>keyFor(c)===key));
+});

@@ -30,7 +30,7 @@ function sampler({previous,indices:restore,random=Math.random,weight=()=>1}) {
     return pool[index];
   }
   function priority(item) {
-    const n=weight(item.key || item.es);
+    const n=weight(item.key || item.es,item.key && item.key!==item.es ? undefined : item.fr);
     return Number.isFinite(n) && n>0 ? n : 1;
   }
   function pair(key,pool) {

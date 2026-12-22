@@ -86,7 +86,7 @@ export function templateGraph(active){
     templates.push({id,title,level,context:pack,slots:Object.keys(slots),steps,end});
     for(const [role,pool] of Object.entries(slots))for(const [index,item] of pool.entries()){
       for(const [variant,value] of [item,...(item.variants || [])].entries()){
-        const senses=sentenceCards({},value.es).map(keyFor).filter(k=>byId.has(k));
+        const senses=sentenceCards({},value.es,{translation:value.fr}).map(keyFor).filter(k=>byId.has(k));
         const source=item.source && keyFor(item.source);
         if(!senses.length || source && !senses.includes(source))throw Error('Unresolved slot '+id+'/'+role+'/'+value.es);
         bindings.push({template:id,role,index,variant,es:value.es,fr:value.fr,source,senses});

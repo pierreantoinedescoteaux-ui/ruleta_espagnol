@@ -5,7 +5,7 @@ import { keyFor } from './stars.js';
 
 const cues=new Map([
   ['mango',[
-    {fr:'une mangue',left:/(?:^| )(?:jugo de|zumo de|helado de|batido de|pulpa de|comí (?:un|el)|como (?:un|el)|quiero un)$/,right:/^(?:maduro|dulce|jugoso|picado|en trozos)\b/},
+    {fr:'une mangue',left:/(?:^| )(?:jugo de|zumo de|helado de|batido de|pulpa de|comí (?:un|el)|como (?:un|el)|(?:quiero|prefiero) un)$/,right:/^(?:maduro|dulce|jugoso|picado|en trozos)\b/},
     {fr:'un manguier',left:/(?:^| )(?:planté|plantar|sembré) (?:el|un)$/,right:/^(?:da (?:frutos?|sombra)|está en flor|del jardín|crece)\b/},
     {fr:'le manche (d’un outil)',aliases:['manche'],right:/^(?:de (?:la|una) (?:sartén|olla|escoba|herramienta|raqueta)|del (?:cuchillo|martillo|cepillo)|de un (?:cuchillo|martillo)|de madera)\b/u},
   ]],

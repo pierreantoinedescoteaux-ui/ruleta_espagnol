@@ -208,13 +208,17 @@ export function wordReading(token,cards){
   return {...resolve(token,personalIndex(cards)),determined:determiners.has(prev)};
 }
 
-export function sentenceCards(st,text){
+export function sentenceCards(st,text,{translation}={}){
   if(typeof text!=='string')return [];
   const personal=personalIndex(st.notebook?.cards);
   const found=new Map();
   function add(card){
     if(card && !knownCombination(st,card))found.set(keyFor(card),card);
   }
+  // A reviewed bilingual slot can identify a bare noun that free text
+  // alone cannot. Verify both labels against the catalog independently of
+  // the recipe's source ID. Keep resolving any components of longer slots.
+  if(translation)add(single(text,translation));
   // Keep punctuation and repeated occurrences for the same reading as a tap.
   for(const token of text.matchAll(/\p{L}[\p{L}\p{M}]*/gu)){
     add(resolve({word:token[0],before:text.slice(0,token.index),after:text.slice(token.index+token[0].length)},personal).card);
