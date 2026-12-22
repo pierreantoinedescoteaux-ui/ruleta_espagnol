@@ -71,6 +71,10 @@ The role check rejects a changed French sense, missing path, wrong word class, a
 - `python3 -B scripts/measure-learning.py PATH_TO_148 .` alternates five clean 360-pixel Chromium profiles per build, with service workers blocked. Home requested 141 JavaScript modules in both builds. Their raw size went from 2,326,995 to 2,340,862 bytes. The new 62,219-byte activity bank and UI loaded on first use, and the full dictionary stayed unloaded. Median local home times were 3,644 and 3,098 ms, verb wall opening times 908 and 728 ms, and first contextual lesson list 588 ms. Concurrent tests and local delivery make the timing differences inconclusive. Offline installation still caches the files. Measure real Android startup separately.
 - For each new wave, run the bilingual and category audits, compare exact keys before and after, inspect two role draws with a changed constraint, replay the prior learner profile and repeat the mobile checks. Hold each ambiguous meaning for review individually. Keep public deployment on hold.
 
+### 22 December 2026 · integrated verification
+
+[Full run](test-runs/2026-12-22T232842Z-full.md) · 185/187 passed. Two search paths still expected eight body-part cards. Both displayed 20. The shared assertion now compares the complete displayed bilingual pairs to the catalog and verifies uniqueness and the correct sense of *muñeca*. [Follow-up audit](test-runs/2026-12-22T232958Z-audit.md) · 20/20 passed, including both failing routes and the offline case. Both runs used the same app fingerprint. [Latest status](TEST-STATUS.md) keeps device checks and learner sign-off separate.
+
 ## Short learner review
 
 Use the feature build. No phone test is required before the next vocabulary audit.

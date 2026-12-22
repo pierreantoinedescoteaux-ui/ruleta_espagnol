@@ -15,6 +15,8 @@ For a [batch import](EXPANSION.md#repeat-a-small-batch), run the source check be
 
 Run `node scripts/metadata.mjs --check` and `node scripts/audit-gloss.mjs`. Review mismatches in the [metadata workflow](METADATA.md). An available translation still needs a meaning check.
 
+For growing categories, compare the complete bilingual entries in the book with the current catalog on both online and offline routes. Check a specific old meaning and a new one. Keep the agreed minimum, allow more reviewed cards and reject duplicates. See the [body book checks](INDEPENDENT.md#22-december-2026--integrated-verification).
+
 ## Adding a subject
 
 | Risk and example | Check before publishing | Existing regression |
