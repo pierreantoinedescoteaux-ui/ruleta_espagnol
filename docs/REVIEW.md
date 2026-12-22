@@ -179,7 +179,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R100 · Preview · Conversation templates** — Generate three levels for two different topics from the same pattern and check every decision path before wider use.
 - **R101 · Preview · Visual workflow** — Include a suitable visual and reward check for a new context. Reuse art for categories and keep separate buildings optional.
 
-## Toward intermediate Spanish · preparation only
+## Toward intermediate Spanish · 1.49.0 preview
 
 - **R102 · Documented · Intermediate curriculum** — [Plan](INTERMEDIATE.md) a small number of broad units with speaking goals from A1 through B1, then B2. Show checks for real communication and keep map size manageable.
 - **R103 · Partial · Category foundations** — [C03 and C08](FOUNDATION-PILOT.md) each cover 20 meanings in the preview. Audit the other vocabulary groups before applying the target to them.

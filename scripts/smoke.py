@@ -39,6 +39,15 @@ def course_turn(page, tense, correct=True):
     page.click('#continue')
 
 
+def check_body_book(page):
+    expected=page.evaluate("""async()=> (await import('./js/catalog.js')).topics[19].items
+      .map(c=>[c.es,c.fr])""")
+    actual=page.locator('.tier-sections details summary').all_inner_texts()
+    assert len(expected)>=20 and ['la muñeca','le poignet'] in expected
+    assert len(actual)==len(set(actual))==len(expected)
+    assert sorted(actual)==sorted(es+'\n'+fr for es,fr in expected)
+
+
 def adventure(page, url):
     page.add_init_script("""window.calls=0;
         window.SpeechRecognition=class {
@@ -88,7 +97,7 @@ def adventure(page, url):
     page.locator('.find-result').first.click()
     assert 'Parties du corps' in page.inner_text('.subject-home header')
     page.click('.lobby-book')
-    assert page.locator('.tier-sections details').count()==8
+    check_body_book(page)
 
 
 def finish_preview(page, root='.free-round', required=False):
@@ -673,7 +682,7 @@ def search_navigation(page,url):
     first('body parts')
     assert 'Parties du corps' in page.inner_text('.subject-home header')
     page.click('.lobby-book')
-    assert page.locator('.tier-sections details').count()==8
+    check_body_book(page)
     page.click('.tier-book header [aria-label=Fermer]')
     page.click('.subject-home header [aria-label=Fermer]')
     page.wait_for_selector('#global-query')

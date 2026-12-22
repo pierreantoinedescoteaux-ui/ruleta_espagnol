@@ -198,7 +198,7 @@ A suggestion becomes a practice card only after review of the exact bilingual me
 
 ## Path to independent Spanish
 
-[Plan and open decisions](INTERMEDIATE.md) · [Preparation and remaining work](REVIEW.md#toward-intermediate-spanish--preparation-only)
+[Plan and open decisions](INTERMEDIATE.md) · [Preparation and remaining work](REVIEW.md#toward-intermediate-spanish--1490-preview)
 
 Count a meaning once per learning category. A reusable ingredient may serve several contexts without earning several independent scores. A reading-frequency observation can suggest a lesson placement. A prompted choice or a matching spelling cannot grant recall. Keep unassessed items usable in appropriate exercises. Require verified bilingual examples, compatible roles and testing before activating dialogue.
 
