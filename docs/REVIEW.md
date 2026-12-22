@@ -162,3 +162,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R92 · Preview · Personal sheets** — In **Lexique → +**, try *loro*, select the right meaning and inspect the suggested fields. Save an unfamiliar word with no translation and check the draft list. Leave uncertain fields empty.
 - **R93 · Preview · Practise my words** — In **Lexique → Mon carnet**, practise a translated personal entry. Check its shared recall evidence and the same unit from the map. Drafts must stay out of exercises until translated.
 - **R94 · Preview · Complete missing fields** — In **Réglages → Mes retours**, open **Carnet à compléter**. Export selected reports and incomplete sheets together. Preview additions before importing. Preserve existing values, private notes and progress.
+
+## Atlas music · 1.46.1 under review
+
+- **R95 · Preview · Map music** — Turn on **Musique · Monde**, then open **Carte**. The guitar carries the beat into the map with lighter percussion, pauses for practice and resumes on return. With world music off the map stays quiet.

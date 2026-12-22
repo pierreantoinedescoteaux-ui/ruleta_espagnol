@@ -382,3 +382,33 @@ test('pause resumes the next beat, while closing makes a new Sprint start on the
   assert.ok(hits.includes('clave.wav'));
   audio.stopSprintMusic();
 });
+
+test('the map keeps the world clock, changes the arrangement and resumes after a lesson', async t=>{
+  const {audio,hits,buses,run,timers,ctx} = await fixture(t);
+  audio.unlock();
+  await new Promise(resolve=>setImmediate(resolve));
+  audio.startPlazaMusic('home');
+  run(1.2);
+  hits.length=0;
+  audio.startPlazaMusic('map');
+  // The next eighth is the fifth above A. Restarting would strike A and the clave.
+  run(.2);
+  assert.deepEqual(hits,['nylon53.wav','nylon79.wav']);
+  audio.stopPlazaMusic();
+  assert.equal(timers.size,0);
+  assert.ok(buses[0].off);
+  hits.length=0;
+  ctx.currentTime+=9;
+  audio.startPlazaMusic('map');
+  assert.deepEqual(hits,['clave.wav','conga.wav']);
+  run(28);
+  assert.ok(hits.includes('maracas.wav'));
+  assert.ok(!hits.includes('bongo.wav'));
+  const [resumed] = timers;
+  assert.equal(timers.size,1);
+  audio.startPlazaMusic('town');
+  assert.deepEqual([...timers],[resumed]);
+  assert.equal(buses.length,2);
+  run(12);
+  assert.ok(hits.includes('bongo.wav'));
+});

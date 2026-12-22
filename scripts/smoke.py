@@ -3687,7 +3687,46 @@ def personal_words(page, url):
     assert len(state()['notebook']['cards']) == 1
 
 
-CHECKS = [personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def map_music(page,url):
+    page.goto(url)
+    button = page.locator('#plaza-music')
+    button.wait_for()
+    assert button.get_attribute('aria-pressed')=='false'
+    page.click('#tabs [data-v=map]')
+    page.wait_for_selector('.unit-head')
+    assert button.get_attribute('aria-pressed')=='false'
+    page.click('#tabs [data-v=home]')
+    button.click()
+    def active(expected):
+        value = 'true' if expected else 'false'
+        page.wait_for_selector(f'#plaza-music[aria-pressed="{value}"]',state='attached')
+    active(True)
+    page.click('#tabs [data-v=map]')
+    page.wait_for_selector('.unit-head')
+    active(True)
+    page.click('[data-path=run]')
+    page.wait_for_selector('.subject-home')
+    active(False)
+    page.keyboard.press('Escape')
+    page.wait_for_selector('[data-path=run]:focus')
+    active(True)
+    page.click('.route-swap[href="#rondes"]')
+    page.wait_for_selector('[data-step="0"]')
+    active(True)
+    page.click('#tabs [data-v=lexicon]')
+    page.wait_for_selector('.add-word')
+    active(False)
+    page.click('#tabs [data-v=map]')
+    page.wait_for_selector('.unit-head')
+    active(True)
+    page.click('#tabs [data-v=home]')
+    button.click()
+    page.click('#tabs [data-v=map]')
+    page.wait_for_selector('.unit-head')
+    active(False)
+
+
+CHECKS = [map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

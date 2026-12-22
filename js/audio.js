@@ -239,12 +239,42 @@ const response = [
   [72, 76, 79], [77, 81, 76], [74, 71, 74], [76, 72, 67],
   [69, 72, 76], [77, 76, 72], [71, 74, 77], [76, 74, 72],
 ];
+// Carte keeps the plaza's chords and pulse. Give the guitar room between
+// short phrases. Each row is one bar of eighths, with zero for a rest.
+const mapTune = [
+  [0,0,72,76,0,79,0,76], [77,0,0,74,0,72,0,0],
+  [0,71,0,74,0,0,77,79], [76,0,0,74,72,0,0,0],
+  [0,0,69,72,0,76,0,0], [0,77,0,76,0,74,0,72],
+  [71,0,0,67,0,71,74,0], [72,0,0,0,0,0,0,0],
+  [0,76,0,79,0,81,0,0], [0,77,0,74,0,76,77,0],
+  [79,0,0,77,0,74,0,71], [72,0,0,76,0,0,0,0],
+  [0,72,0,71,0,69,0,0], [0,0,69,72,0,74,0,0],
+  [0,71,0,74,0,77,76,74], [72,0,0,0,0,0,0,0],
+];
+let onMap = false, worldBeat = 0;
 function arrange({ output, mode, points, index }, time) {
   const bar = Math.floor(index / 8) % 8, step = index % 8;
   const answer = index >= 64 && mode !== 'session';
   const [root, ...chord] = chords[bar % 4];
   const hit = (note, gain, length, speed) => play(output, time, note, gain, length, speed);
   const world = mode === 'world', sprint = mode === 'sprint';
+  if (world && onMap) {
+    const line = mapTune[Math.floor(index / 8)];
+    const pitch = line[step];
+    if (step === 0) hit(root, .115, 1.2);
+    if (step === 5) hit(root + 7, .075, .68);
+    if (step === 1 || step === 4) {
+      const notes = step === 1 ? chord : [chord[2], chord[1]];
+      notes.forEach((n,i) => play(output, time + .028*i, n, step === 1 ? .042 : .03, .75));
+    }
+    if (pitch) play(output, time + .012, pitch, step % 2 ? .072 : .081,
+      line[step+1] ? .29 : step === 7 ? .5 : .96);
+    if ([0,3,6,10,12].includes(index % 16)) hit('clave', .042);
+    if (step === 6) hit('conga', .115);
+    if (step === 2) hit('muted', .075);
+    if (answer && step % 2) hit('maracas', .038);
+    return;
+  }
   // Leave space in the opening bars and build sustained progress into the arrangement.
   const layers = world ? [1, 2, 3, 3, 4, 4, 4, 2][bar] : points;
   if ([0, 3, 6, 10, 12].includes(index % 16)) hit('clave', 0.09);
@@ -320,6 +350,7 @@ function schedule() {
 
 function stopTrack(mode) {
   if (!track || (mode && mode !== track.mode)) return;
+  if (track.mode === 'world') worldBeat = track.index;
   clearInterval(timer);
   track.output.disconnect();
   track = null;
@@ -338,7 +369,8 @@ function startTrack(mode, points) {
   unlock();
   if (!ctx) return false;
   const mix = {world: 1, session: 0.4, sprint: 1}[mode];
-  track = { mode, mix, points, output: bus(), next: ctx.currentTime + 0.055, index: mode==='sprint'?sprintBeat:0 };
+  const index = mode === 'world' ? worldBeat : mode === 'sprint' ? sprintBeat : 0;
+  track = { mode, mix, points, output: bus(), next: ctx.currentTime + 0.055, index };
   schedule();
   timer = setInterval(schedule, 40);
   return true;
@@ -354,7 +386,8 @@ function activate() {
   disarm();
   startTrack('world', 0);
 }
-export function startPlazaMusic() {
+export function startPlazaMusic(view = 'home') {
+  onMap = view === 'map';
   if (hidden() || !(browser.AudioContext || browser.webkitAudioContext)) return false;
   if (browser.navigator?.userActivation?.hasBeenActive === false && !ctx) {
     armed = true;

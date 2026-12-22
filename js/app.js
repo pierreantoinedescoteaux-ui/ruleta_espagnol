@@ -140,8 +140,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     music.setAttribute('aria-pressed','false');
   }
   function worldSound() {
-    if (!['town','home'].includes(sceneView) || document.hidden || document.querySelector('dialog[open]') || st.settings.worldMusic !== true) return quiet();
-    music.setAttribute('aria-pressed', String(startPlazaMusic()));
+    if (!['town','home','map'].includes(sceneView) || document.hidden || document.querySelector('dialog[open]') || st.settings.worldMusic !== true) return quiet();
+    music.setAttribute('aria-pressed', String(startPlazaMusic(sceneView)));
   }
   music.onclick = () => {
     st.settings.worldMusic = music.getAttribute('aria-pressed') !== 'true';
