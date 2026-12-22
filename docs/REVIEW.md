@@ -141,3 +141,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R80 · Live · Recurring content bugs** — See [recurring checks](CONTENT-CHECKS.md). A topic brief, pending catalog review and metadata patch now point the next author to the relevant cases.
 - **R81 · Live · Installed app** — Open the existing installed app online. Check **Réglages → Ritmo 1.45.0**, then reopen offline with your previous progress. Private previews have separate storage.
 - **R82 · Live · Searchable references** — Each report has a unique ID and a separate page reference. In **Mes retours**, search for a word, the report ID or a reference such as `run-plan turn=1`. Expand **Repères** for details. Download exports only matching reports while a filter is active.
+
+## Future dialogue
+
+- **R83 · Requested · Audio-only dialogue** — [Later, above Level 3 within a unit](ROADMAP.md#advanced-dialogue-beyond-level-3). Check that replay repeats the same Spanish line without advancing the turn or showing text. The learner answers before the conversation moves on.

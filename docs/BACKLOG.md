@@ -94,6 +94,8 @@ Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are t
 - Prioritize running, hiking, music, culture, introductions, family and respectful dating. Later cover Montréal and bagels, Bogotá and city planning, technology, affordable community housing and local history.
 - Use tags to draw relevant cards into several contexts. Keep core words short and optional vocabulary available in the book. Add words based on missing conversational needs. Expand French–Spanish pattern practice and the reverse word-building exercises.
 
+- [ ] [R83 · Audio-only dialogue](ROADMAP.md#advanced-dialogue-beyond-level-3). Revisit if units expand beyond Level 3. Try a running partner changing the meeting time. Can the learner replay the change and propose another time without seeing either line?
+
 ### Questions and pronunciation
 
 - **Grammaire → Poser des questions.** Extend the existing question-word sheet with a reusable exercise for sentence order. Start from the Gym cue *Les poids sont libres ?* Compare *¿Están libres las pesas?* with *¿Las pesas están libres?* and the statement *Las pesas están libres.* Let the learner hear the contrast and notice how context and intonation matter. Compare with *¿Dónde están las pesas?* for an information question. Avoid a universal inversion rule.

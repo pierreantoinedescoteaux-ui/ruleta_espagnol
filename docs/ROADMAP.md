@@ -82,6 +82,10 @@
 
 Validate [R61–74](REVIEW.md#third-phone-review--ritmo-1440) first. Compare later unaided recall with same-day results before tuning the [shared decisions](MECHANISMS.md). Optional verb catch-up for existing learners (R75) can come earlier and must preserve real answers. [New learner onboarding by speaking task](FEATURES.md#onboarding-ideas) (R77) needs its own design discussion before a friends-and-family trial. A separate timed recall experiment (R76) can follow without removing choice-based Sprint.
 
+## Advanced dialogue beyond Level 3
+
+**[R83 · Future idea](REVIEW.md#future-dialogue)** — If a unit gains levels beyond Level 3, offer an audio-only conversation mode. Hear the partner’s Spanish line, replay it as needed and reply in your own words. Keep the transcript, translation and suggested answers hidden while you respond. The goal is to understand spoken Spanish without relying on reading.
+
 ## Current planning decision
 
 Prioritize vocabulary depth, more natural exchanges and reliable practice before the full curriculum. Keep the current grammar map during testing. Later, selecting a city on the Colombia map should open its own street map with a sequence of venues and lessons. Keep direct practice open. Move the 24 verb steps to a separate path when a general course is playable, preserving progress and badges.
