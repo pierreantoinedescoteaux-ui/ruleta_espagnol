@@ -14,6 +14,8 @@ These are current instructions from the learner. A newer explicit correction win
 
 ## Practising
 
+- Keep the compact bilingual reminder. A few recently encountered words should be quick to scan and put back into use. The learner also suggested trying this format for a small new concept. Treat that extension as an experiment, and check unaided use after a delay.
+
 - A returning learner should be able to produce several real sentences in one coherent visit. Recommend one session and keep shortcuts to specific tools. Preserve the swipeable verb table, Roulette and the musical Sprint. Let the learner go straight to any tense or later lesson without declaring the earlier ones learned.
 - Lead with speech or writing when the goal is producing a sentence. Keep assembly available as support. Contextual contrasts can still use meaningful choices. Treat fatigue as a reason to verify a problem before making an irreversible change. Keep earlier working versions within reach.
 
