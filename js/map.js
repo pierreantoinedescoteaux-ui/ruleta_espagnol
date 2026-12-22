@@ -30,7 +30,7 @@ function stamp(i, className) {
   return `<img class="${className}" src="${landmark(i)}" width="320" height="320" alt="">`;
 }
 
-function overview({current:step, scores}) {
+function overview({current:step, scores}, labelsByCity=units) {
   const current = Math.floor(step / 4);
   const pins = cities.map(([, lon, lat]) => [23 * (lon + 81.5), 23 * (13.2 - lat)]);
   const route = pins.map(([x, y], i) => {
@@ -49,9 +49,9 @@ function overview({current:step, scores}) {
   }).join('');
   const labels = cities.map(([name, , , x, y], i) => `
     <button class="city-label" data-city="${i}"
-      aria-label="Étape ${i + 1} · ${name} · ${units[i].title}" ${i === current ? 'aria-current="location"' : ''}
+      aria-label="Étape ${i + 1} · ${name} · ${labelsByCity[i].title}" ${i === current ? 'aria-current="location"' : ''}
       style="left:${100 * x / 400}%;top:${100 * y / 426}%">${stamp(i, "city-stamp")}
-      <span>${name}<small>${units[i].title}</small></span></button>`).join('');
+      <span>${name}<small>${labelsByCity[i].title}</small></span></button>`).join('');
   return `<header class="atlas" id="atlas">
     <div><h1>Colombie</h1><a href="#plaza">Plaza</a></div>
     <nav class="geography" aria-label="Colombie continentale · choisir une ville">
@@ -108,6 +108,7 @@ export function renderMap(st, start, chooseTense, returnStep) {
   const map = document.getElementById('v-map');
   const progress = courseProgress(st);
   map.innerHTML = `${overview(progress)}
+    <a href="#carte" class="route-swap">‹ Parcours des unités</a>
     <div class="map-head">
       <button type="button" id="map-top">↑ Carte</button>
       <button type="button" id="map-tense" aria-haspopup="dialog" aria-label="Choisir un temps">Temps</button>
@@ -210,4 +211,133 @@ export function openGate(st, start, i, j) {
   fillTable(gate, unit, j);
   document.body.append(gate);
   gate.showModal();
+}
+
+// Keep the original 24 rounds on their own route. This view only reads the
+// existing topic and conjugation records and opens their normal screens.
+import { unitPath, routeView } from './unit-path.js';
+import { topicArt } from './topic-art.js';
+
+const medals=['','Bronze','Argent','Or'];
+function unitButton(unit,next){
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='path-unit';
+  button.dataset.path=unit.id;
+  button.dataset.medal=unit.medal;
+  button.setAttribute('aria-haspopup','dialog');
+  const art=unit.kind==='topic' && topicArt(unit.id);
+  button.innerHTML='<span class="path-token" aria-hidden="true"></span><span class="path-label"></span><span class="path-arrow" aria-hidden="true">›</span>';
+  const token=button.firstChild;
+  if(art){
+    const img=document.createElement('img');
+    img.alt='';
+    img.src=art;
+    token.append(img);
+  }else if(unit.kind==='skill'){
+    token.textContent=unit.irregular?unit.inf.slice(0,2).toUpperCase():'-'+unit.ending.toUpperCase();
+  }else token.innerHTML=icon('book');
+  const label=button.querySelector('.path-label');
+  label.textContent=unit.title;
+  if(unit.medal){
+    const badge=document.createElement('small');
+    badge.className='path-medal';
+    badge.textContent=['','I','II','III'][unit.medal];
+    badge.setAttribute('aria-hidden','true');
+    token.append(badge);
+  }
+  button.setAttribute('aria-label',unit.title+' · '+(medals[unit.medal] || 'Sans médaille'));
+  if(next===unit)button.setAttribute('aria-current','step');
+  return button;
+}
+export function renderUnitMap(st,select,chooseTense,view){
+  const map=document.getElementById('v-map');
+  const rows=unitPath(st);
+  const {groups,next,shown}=routeView(rows,view.filter);
+  const current=next?.city ?? groups.findIndex(g=>g.units.length);
+  const scores=groups.map((g,i)=>rows.some(r=>r.city===i && r.medal<3)?0:4);
+  map.innerHTML=overview({current:Math.max(current,0)*4,scores},groups)+
+    `<div class="map-head unit-head">
+      <button id="map-top" aria-label="Revenir à la carte">↑ Carte</button>
+      <select aria-label="Filtrer les unités"><option value="all">Toutes</option><option value="new">Sans médaille</option><option value="unfinished">À finir</option></select>
+      <button id="map-resume">Suite ↓</button>
+    </div>
+    <details class="map-key"><summary>Mes médailles · ${rows.filter(r=>r.medal).length} / ${rows.length}</summary>
+      <p>Une unité reprend tes résultats. Tu peux ouvrir chaque étape dans l’ordre de ton choix.</p>
+      <p><b>Thèmes</b> · Bronze, Argent et Or suivent les niveaux validés.</p>
+      <p><b>Verbes</b> · Bronze quand tu peux avancer, Argent après rappel de chaque personne, Or après mémorisation durable.</p>
+      <p>À finir regroupe les unités sans médaille d’or.</p>
+    </details>`;
+  const controls=map.querySelector('.unit-head');
+  const filter=controls.querySelector('select');
+  filter.value=view.filter;
+  filter.onchange=()=>{
+    view.filter=filter.value;
+    view.anchor=null;
+    renderUnitMap(st,select,chooseTense,view);
+    const field=map.querySelector('.unit-head select');
+    field.focus({preventScroll:true});
+    field.closest('.unit-head').scrollIntoView({block:'start'});
+  };
+  function jump(el,block='center'){
+    if(!el)return;
+    if(el.closest('details'))el.closest('details').open=true;
+    el.focus({preventScroll:true});
+    el.scrollIntoView({block,behavior:'instant'});
+  }
+  const targets=new Map();
+  function add(parent,unit){
+    const button=unitButton(unit,next);
+    targets.set(unit.id,button);
+    button.onclick=()=>{
+      view.anchor=unit.id;
+      select(unit);
+    };
+    parent.append(button);
+  }
+  groups.forEach((group,i)=>{
+    const city=map.querySelector(`[data-city="${i}"]`);
+    const pin=map.querySelector(`[data-pin="${i}"]`);
+    city.disabled=!group.units.length;
+    if(city.disabled){pin.style.pointerEvents='none';return}
+    const section=document.createElement('section');
+    section.className='map-unit path-city';
+    section.dataset.unit=i;
+    const earned=group.main.filter(r=>r.medal).length;
+    const count=group.main.length ? earned+' / '+group.main.length+' médailles' : 'Autres verbes';
+    section.innerHTML=`<header tabindex="-1"><div><small>${i+1} / ${groups.length} · ${count}</small>
+        <h2 lang="es">${cities[i][0]}</h2><b>${group.title}</b></div>${stamp(i,'unit-stamp')}</header>
+        <div class="unit-road"></div>`;
+    const road=section.lastChild;
+    for(const unit of group.main)add(road,unit);
+    if(group.extra.length){
+      const more=document.createElement('details');
+      more.className='path-extra';
+      more.innerHTML=`<summary>Autres verbes · ${group.extra.filter(r=>r.medal).length} / ${group.extra.length}</summary>`;
+      for(const unit of group.extra)add(more,unit);
+      section.append(more);
+    }
+    map.append(section);
+    pin.onclick=()=>city.click();
+    city.onclick=()=>jump(section.firstChild,'start');
+  });
+  if(!shown.length){
+    const empty=document.createElement('p');
+    empty.className='map-finish';
+    empty.textContent='¡Bravo! Toutes ces étapes sont faites.';
+    map.append(empty);
+  }
+  const end=document.createElement('div');
+  end.className='route-tools';
+  end.innerHTML='<button id="map-tense">Choisir un temps</button><a class="route-swap" href="#rondes">24 rondes de grammaire ›</a>';
+  map.append(end);
+  end.firstChild.onclick=chooseTense;
+  controls.querySelector('#map-top').onclick=()=>{
+    map.querySelector('[aria-current=location]:enabled, .city-label:enabled')?.focus({preventScroll:true});
+    map.scrollIntoView({block:'start'});
+  };
+  const resume=controls.querySelector('#map-resume');
+  resume.disabled=!next;
+  resume.onclick=()=>jump(targets.get(next.id));
+  if(view.anchor)jump(targets.get(view.anchor) || targets.get(next?.id) || filter);
 }

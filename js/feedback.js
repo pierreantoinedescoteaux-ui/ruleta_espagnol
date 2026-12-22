@@ -1,3 +1,4 @@
+import { handoff, notebookQueue, reviewAdditions } from './notebook-exchange.js';
 // One key per report. A second tab saving a different report can't replace
 // the whole log. Keep feedback out of the learner's progress and backups.
 const prefix = 'ruleta.feedback.v1:';
@@ -175,6 +176,86 @@ function edit(report,done,fresh=false) {
   box.showModal();
 }
 
+let privateBook;
+export function connectNotebook(st,persist){
+  privateBook={
+    read:()=>st.notebook,
+    apply(file){
+      const previous=st.notebook;
+      const result=reviewAdditions(previous,file);
+      if(!result.changes.length)return false;
+      st.notebook=result.updated;
+      if(!persist()){
+        st.notebook=previous;
+        return false;
+      }
+      document.dispatchEvent(new Event('wordschange'));
+      return true;
+    }
+  };
+}
+function notebookPanel(body,visible,render){
+  if(!privateBook)return;
+  const pending=notebookQueue(privateBook.read());
+  if(!pending.length)return;
+  const section=element('details','','feedback-carnet');
+  const title=element('summary','Carnet à compléter · '+pending.length);
+  const info=element('p','Ce fichier contient les retours affichés et les fiches incomplètes, sans tes notes de vocabulaire ni tes scores.');
+  const labels={pos:'nature',fr:'traduction',en:'anglais',tags:'mots-clés',category:'catégorie',
+    gender:'genre',example:'exemple',translation:'traduction de l’exemple'};
+  const list=element('ul');
+  for(const item of pending)list.append(element('li',item.current.es+' · '+item.missing.map(field=>labels[field]).join(', ')));
+  const status=element('p');
+  status.setAttribute('role','status');
+  const download=button('Retours + fiches · JSON',()=>{
+    const blob=new Blob([JSON.stringify(handoff(privateBook.read(),visible()),null,2)],{type:'application/json'});
+    const a=element('a');
+    a.download='ruleta-carnet-'+new Date().toISOString().slice(0,10)+'.json';
+    a.href=URL.createObjectURL(blob);
+    section.append(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  },'feedback-main');
+  const input=element('input');
+  input.type='file'; input.accept='.json,application/json'; input.hidden=true;
+  const load=button('Importer les compléments',()=>input.click());
+  const preview=element('div');
+  input.onchange=async()=>{
+    const [file]=input.files;
+    if(!file)return;
+    input.value='';
+    preview.replaceChildren();
+    status.textContent='';
+    try{
+      const data=JSON.parse(await file.text());
+      const {changes,skipped}=reviewAdditions(privateBook.read(),data);
+      status.textContent=changes.length ? 'À vérifier · '+changes.length : 'Aucun complément applicable.';
+      if(skipped)status.textContent+=' Fiches modifiées ou absentes · '+skipped;
+      if(!changes.length)return;
+      for(const change of changes){
+        const row=element('p');
+        row.append(element('strong',change.es));
+        for(const [key,value] of Object.entries(change.fill))
+          row.append(element('br'),document.createTextNode(labels[key]+' · '+value));
+        preview.append(row);
+      }
+      preview.append(button('Appliquer · '+changes.length,()=>{
+        try{
+          if(!privateBook.apply(data))throw new Error();
+          render();
+          const saved=element('p','Fiches complétées · '+changes.length);
+          saved.setAttribute('role','status');
+          body.prepend(saved);
+          body.closest('dialog').scrollTop=0;
+        }catch{status.textContent='Aucune modification enregistrée. Vérifie le carnet et le stockage.'}
+      },'feedback-main'));
+    }catch{status.textContent='Fichier non reconnu ou incompatible. Ton carnet reste intact.'}
+  };
+  section.append(title,info,list,download,load,input,status,preview);
+  body.append(section);
+}
+
 function historySheet() {
   const box=sheet('Mes retours');
   const body=element('div','','feedback-body');
@@ -186,6 +267,7 @@ function historySheet() {
     try { reports=readReports(localStorage); }
     catch { body.append(element('p','Stockage inaccessible.')); return; }
     if (!reports.length) {
+      notebookPanel(body,()=>[],render);
       body.append(element('p','Aucun retour. Touche un pouce dans l’aide ou les réglages.'));
       return;
     }
@@ -219,7 +301,9 @@ function historySheet() {
     filter.value=query;
     const empty=element('small','Aucun résultat');
     const list=element('div','','feedback-list');
-    body.append(filter,actions,status,empty,list);
+    body.append(filter,actions,status,empty);
+    notebookPanel(body,()=>visible,render);
+    body.append(list);
     const normalize=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
     const rows=reports.map(report=>{
       const row=button('',()=>edit(report,render),'feedback-row');

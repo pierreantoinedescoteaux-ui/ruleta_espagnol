@@ -369,7 +369,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
   if(!manual && !pass && progress.finishPass?.())flow.configure(filters());
   const initialSelection=resume?.selected || pack.selectedModes;
   flow.selectModes(initialSelection);
-  const eligible=!journey && !pack.reviewOnly && !pack.practiceItems && !id.startsWith('mine:');
+  const eligible=!journey && !pack.reviewOnly && !pack.practiceItems;
   const carry=eligible && !manual && resume?.guided && !resume.restart && st.settings.activePasses?.[id];
   if(carry && (initial==='words' || initial==='recall')){
     progress.resumePass?.(carry.level);

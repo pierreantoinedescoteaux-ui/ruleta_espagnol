@@ -305,7 +305,9 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0}={})
         b.dataset.mode=m;
       }
       if(talks)button(list,'Dialogues',()=>launch(talks));
-      button(list,'Plus d’options',()=>launch(()=>watch(advanced(),'.lobby-modes')),'quiz-next subject-advanced');
+      // Authored and venue packs already have Mix. Their former extra button
+      // silently launched that same exercise instead of opening any options.
+      if(!authored && !pack.scene)button(list,'Plus d’options',()=>launch(()=>watch(advanced(),'.lobby-modes')),'quiz-next subject-advanced');
       unitSwipe(picker);
       picker.showModal();
     }

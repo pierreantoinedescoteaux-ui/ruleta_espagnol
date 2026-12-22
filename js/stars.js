@@ -5,7 +5,10 @@ const aliases = new Map(cafe.items
   .filter(item => ['cafe.tinto', 'cafe.cuenta', 'cafe.propina'].includes(item.id))
   .map(item => [pairKey(item), item.id]));
 const canonical = key => aliases.get(key) ?? key;
-export const keyFor = item => canonical(item.id || pairKey(item));
+// The notebook validates shared identities against the bilingual catalogue.
+// Keep the private id for editing, use the same learning key everywhere.
+export const keyFor = item => item.catalogKey && item.id?.startsWith('mine-')
+  ? item.catalogKey : canonical(item.id || pairKey(item));
 export const normalizeSaved = keys => [...new Set(keys.map(canonical))];
 
 let state, persist;

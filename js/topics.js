@@ -2,7 +2,8 @@ import { dialogueList } from './topic-study.js';
 import { openSubject, unitSwipe } from './topic-view.js';
 import { rememberTopic } from './next-step.js';
 import { wordCue } from './word-cue.js';
-import { withLibrary } from './library.js';
+import { withLibrary, libraryItems } from './library.js';
+import { personalUnit, personalGroups } from './notebook.js';
 import { wordHints } from './word-hints.js';
 import { practicePack, relatedLists, allows, scenes, filteredLines } from './group-practice.js';
 import { miniature, topicTitle } from './topic-art.js';
@@ -29,17 +30,20 @@ import { ruleButton } from './rules.js';
 import { topicRule } from './rule-links.js';
 import { hasVoice, speak } from './audio.js';
 
-function groupFor(id){
+function groupFor(id,st){
+  if(id==='mine:')return personalUnit(st.notebook.cards);
+  if(id?.startsWith('mine:'))return personalGroups(st.notebook.cards).find(g=>g.id===id);
+
   return [...catalog.keys()].find(g=>catalog.get(g).topic.id===id) ||
     facets.find(f=>'facet-'+f.id===id);
 }
 export function topicEntry(id,st,save){
-  const group=groupFor(id);
+  const group=groupFor(id,st);
   return group && entryFor(group,st,save);
 }
 
 export function openTopicById(id,st,save,view){
-  const group=groupFor(id);
+  const group=groupFor(id,st);
   if(group)return openTopic(group,st,save,view);
 }
 
@@ -71,6 +75,20 @@ const catalog = new Map(topics.map((group,i) => {
 for (const group of collections) catalog.set(group,{
   topic:practicePack(group,'collection-'+group.id)
 });
+
+// Only real destinations appear on the map. A collection pointing at
+// an authored topic (Courir ensemble → Course à pied) shares its entrance.
+export function mapTopics(st){
+  const cards=st.notebook.cards;
+  const units=[];
+  for(const [group,{topic,authored}] of catalog){
+    if(!authored && group.pack && topics.some(t=>t.pack===group.pack))continue;
+    units.push({id:topic.id,title:topic.title,count:libraryItems(group,cards).length});
+  }
+  const own=personalUnit(cards);
+  if(own)units.push({id:own.id,title:own.title,count:own.items.length});
+  return units;
+}
 
 function add(parent,tag,text,cls) {
   const el = document.createElement(tag);

@@ -41,3 +41,9 @@
 .feedback-list {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .feedback-body input[type=search] {min-height:46px;width:100%;padding:8px 12px;font-size:16px;
   border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.feedback-carnet { border-block:1px solid var(--line); padding:4px 0; margin-block:10px }
+.feedback-carnet summary { cursor:pointer; padding:13px 3px; font-size:17px; font-weight:800; color:var(--teal-ink) }
+.feedback-carnet p,.feedback-carnet ul { font-size:15px; line-height:1.35 }
+.feedback-carnet ul { padding-left:24px; max-height:11rem; overflow:auto }
+.feedback-carnet li + li { margin-top:5px }
+.feedback-carnet button { width:100%; margin-bottom:8px }

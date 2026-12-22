@@ -162,6 +162,7 @@ def practice(page, url):
     page.locator('.lex-results .verb-button[aria-label="Conjugaison de tomar"]').first.click()
     page.click('.verb-close')
     page.click('a[data-v=map]')
+    page.click('.route-swap[href="#rondes"]')
     page.click('[data-book="1"]')
     page.click('#course-gate footer button')
     page.wait_for_selector('#r-subj.land')
@@ -326,7 +327,7 @@ def dialogue_lookup(page, url):
 
 
 def course_jumps(page, url):
-    page.goto(url + '#carte')
+    page.goto(url + '#rondes')
     page.evaluate("""localStorage.setItem('ruleta.v1',JSON.stringify({course:2,xp:237,
         settings:{mode:'type',autoMic:false,autoplay:false,advanceSeconds:0}}))""")
     page.reload()
@@ -380,7 +381,7 @@ def course_jumps(page, url):
 
 
 def relief_map(page, url):
-    page.goto(url + '#carte')
+    page.goto(url + '#rondes')
     page.wait_for_selector('.city-label')
     page.evaluate('Promise.all([...document.querySelectorAll("#v-map img")].map(img=>img.decode()))')
     assert page.locator('[data-city]').count() == 6
@@ -3509,7 +3510,162 @@ def verb_resume(page,url):
     assert state()['total']==3
 
 
-CHECKS = [feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def unit_routes(page,url):
+    page.set_viewport_size({'width':320,'height':740})
+    page.goto(url+'#carte')
+    page.wait_for_selector('.unit-head')
+    # Exercise every stop against the actual shared lobby or selected skill.
+    # The main and supplementary stops both need the correct destination.
+    checked=page.evaluate("""async()=>{
+      const {load}=await import('./js/store.js');
+      const {unitPath}=await import('./js/unit-path.js');
+      const rows=unitPath(load());
+      for(const item of rows){
+        const stop=document.querySelector('[data-path="'+item.id+'"]');
+        if(!stop)throw Error('Missing stop '+item.id);
+        stop.click();
+        const dialog=document.querySelector('dialog[open]');
+        if(!dialog)throw Error('No destination '+item.id);
+        if(item.kind==='skill'){
+          if(dialog.id!=='drill'||dialog.querySelector('h2').textContent!==item.title||!dialog.querySelector('.wall .go'))
+            throw Error('Incorrect lesson '+item.id);
+        }else if(!dialog.querySelector('.lobby-start')||!dialog.querySelector('header strong').textContent.includes(item.title)){
+          throw Error('Incorrect topic '+item.id);
+        }
+        dialog.close();
+      }
+      return rows.length;
+    }""")
+    assert checked>100
+    page.wait_for_function("!document.querySelector('dialog[open]')")
+    page.click('[data-city="3"]')
+    page.click('[data-path=run]')
+    page.click('.lobby-modes')
+    assert not page.locator('.subject-modes[open] .subject-advanced').count()
+    page.click('.subject-modes [data-mode=mix]')
+    page.wait_for_selector('dialog.free-round[open]')
+    assert 'Course à pied' in page.inner_text('dialog.free-round[open] header')
+    assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
+    page.reload()
+    page.click('[data-path="-er|pret"]')
+    page.click('#drill .wall .go')
+    page.wait_for_selector('#r-tense.t-pret')
+    page.click('#btn-quit')
+    page.wait_for_selector('[data-path="-er|pret"]:focus')
+    page.evaluate("""()=>{
+      const s=JSON.parse(localStorage.getItem('ruleta.v1'));
+      for(const inf of ['hablar','trabajar'])for(let i=0;i<5;i++)
+        s.items[inf+'|pres|'+i]={g:3,recallDays:['2026-01-03','2026-01-05']};
+      localStorage.setItem('ruleta.v1',JSON.stringify(s))
+    }""")
+    page.reload()
+    page.wait_for_selector('[data-path="-ar|pres"][data-medal="3"]')
+    page.select_option('.unit-head select','unfinished')
+    assert not page.locator('[data-path="-ar|pres"]').count()
+    page.select_option('.unit-head select','all')
+    assert page.locator('[data-path="-ar|pres"]').count()==1
+    page.click('.route-swap[href="#rondes"]')
+    page.wait_for_selector('[data-step="0"]')
+    page.click('.route-swap[href="#carte"]')
+    page.wait_for_selector('[data-path="run"]')
+
+
+def notebook_handoff(page,url):
+    import json
+    page.goto(url+'#reglages')
+    page.evaluate("""async()=>{
+      const {createCard}=await import('./js/notebook.js');
+      const {load,save}=await import('./js/store.js');
+      const {saveReport}=await import('./js/feedback.js');
+      const st=load();
+      st.xp=321;
+      st.notebook.cards.push(createCard({es:'el canasto',fr:'le panier',pos:'Nom',note:'hidden'},null,[]));
+      save(st);
+      for(const id of ['alpha','beta'])saveReport(localStorage,{id,note:id,date:new Date().toISOString(),
+        prompt:'Demo',rating:'up',version:'test',screen:'Test'});
+    }""")
+    page.reload()
+    page.click('#feedback-settings button:first-child')
+    page.fill('.feedback-dialog input[type=search]','alpha')
+    page.click('.feedback-carnet summary')
+    with page.expect_download() as dl:
+        page.click('.feedback-carnet .feedback-main')
+    data=json.loads(dl.value.path().read_text())
+    assert [r['id'] for r in data['feedback']]==['alpha']
+    assert 'hidden' not in json.dumps(data) and 'xp' not in data
+    data['words'][0]['fill']={'category':'Maison','gender':'m'}
+    page.set_input_files('.feedback-carnet input',{'name':'result.json','mimeType':'application/json','buffer':json.dumps(data).encode()})
+    page.wait_for_selector('.feedback-carnet button:text("Appliquer")')
+    state=lambda:page.evaluate("JSON.parse(localStorage.getItem('ruleta.v1'))")
+    assert state()['notebook']['cards'][0]['category']!='Maison'
+    page.click('.feedback-carnet button:text("Appliquer")')
+    page.reload()
+    card=state()['notebook']['cards'][0]
+    assert card['category']=='Maison' and card['note']=='hidden' and state()['xp']==321
+    page.goto(url+'#carte')
+    page.click('[data-path="mine:"]')
+    assert 'Mon carnet' in page.inner_text('.subject-home[open] header')
+
+
+def personal_words(page, url):
+    page.goto(url + '#lexique')
+    state = lambda: page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+    page.click('.add-word')
+    page.fill('[name=es]', 'loro')
+    assert not page.input_value('[name=fr]')
+    page.locator('.notebook-choices button').filter(has_text='Perroquet').click()
+    assert page.input_value('[name=category]') == 'Oiseaux'
+    assert page.input_value('[name=en]') == 'parrot'
+    page.click('.notebook-editor header button')
+
+    page.click('.add-word')
+    page.fill('[name=es]', 'trancón')
+    page.click('.notebook-save')
+    page.wait_for_selector('.personal-draft')
+    draft = state()['notebook']['drafts'][0]
+    assert not state()['notebook']['cards'] and not page.locator('.personal-start').count()
+    page.reload()
+    page.click('.personal-draft button:first-child')
+    page.fill('[name=fr]', 'embouteillage')
+    page.select_option('[name=pos]', 'Nom')
+    page.select_option('[name=gender]', 'm')
+    page.fill('[name=category]', 'Mes trajets')
+    page.click('.notebook-save')
+    page.wait_for_selector('.lex-target[open]')
+    assert state()['notebook']['cards'][0]['id'] == draft['id']
+    assert not state()['notebook'].get('drafts')
+    page.click('.lex-back')
+    page.click('.personal-start')
+    page.click('.lobby-start')
+    if page.is_visible('.free-round .study-ready'):
+        assert 'trancón' in page.inner_text('.free-round')
+        page.click('.free-round .study-ready')
+    assert 'embouteillage' in page.inner_text('.free-round')
+    page.wait_for_selector('.free-round .free-say input')
+    page.fill('.free-round .free-say input', 'trancón')
+    page.click('.free-round .free-say button[type=submit]')
+    assert state()['evidence'][draft['id']]['recalled']
+    page.click('.free-round .shell-back')
+    page.click('.subject-home header [aria-label=Fermer]')
+
+    page.click('.add-word')
+    page.fill('[name=es]', 'mochila')
+    assert page.input_value('[name=fr]').lower() == 'sac à dos'
+    assert page.input_value('[name=gender]') == 'f'
+    assert page.input_value('[name=example]') and page.input_value('[name=translation]')
+    page.click('.notebook-save')
+    page.wait_for_selector('.lex-target[open]')
+    item = state()['notebook']['cards'][-1]
+    assert item['catalogKey'] != item['id']
+    page.click('.lex-target .save-word')
+    assert state()['saved'] == [item['catalogKey']]
+    page.on('dialog', lambda prompt: prompt.accept())
+    page.click('.lex-target .note-remove')
+    assert state()['saved'] == [item['catalogKey']]
+    assert len(state()['notebook']['cards']) == 1
+
+
+CHECKS = [personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

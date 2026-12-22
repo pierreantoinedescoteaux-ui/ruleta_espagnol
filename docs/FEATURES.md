@@ -179,6 +179,12 @@ These checks cover features that predate or span several phone requests. The [te
 | Treat an omitted written accent as an accepted correction and advance when enabled | Waiting for another confirmation made a recognized answer feel ignored. Real changes of ending still matter | [R61](REVIEW.md#corrections-and-verb-practice) refines R15 |
 | Prepare the actual dialogue draw in one optional lesson | Sending the learner to separate units for several missing forms interrupted the conversation | [R65](REVIEW.md#conversations-and-navigation) updates R04 and V11 |
 
+## Atlas and personal words · preview
+
+[Existing features to review](OLDER-FEATURES.md) · [Current checks R91–94](REVIEW.md#atlas-and-notebook--1460-under-review)
+
+A **unit** points to an existing practice screen. A topic can be a vocabulary category, a context or a mixed list. A verb unit is a regular family or a specific irregular pattern in one tense. A **session** is one attempt within a unit. A **scenario** is one conversation goal. A city groups units in a suggested order. Moving a pin never changes progress.
+
 ## Updating this document
 
 Update the [test mapping](../data/acceptance.txt) and the affected tests together. Check [current evidence](TEST-STATUS.md) before closing an item. Use the learner’s numbered answer or the review ID as the source. Keep one observable result per line. Update an existing line when its interpretation changes, record the reason if it changes the goal, and reopen it when a test fails. Keep private messages and transcripts out of this public file. A saved decision stays open until the behavior is present, and the original review ID keeps its own release and approval history.

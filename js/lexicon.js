@@ -8,7 +8,7 @@ import { topicRule, wordRule } from './rule-links.js';
 import { miniature } from './topic-art.js';
 import { mountVerbFilters } from './verb-filters.js';
 import { eyeButton, studyEntry } from './known.js';
-import { createCard, personalGroups } from './notebook.js';
+import { createCard, personalGroups, personalUnit, updateNotebook } from './notebook.js';
 import { collections, sections, facets, metadata, wordClass } from './taxonomy.js';
 import { cafe } from './cafe-data.js';
 import { verbButton } from './verb-sheet.js';
@@ -54,7 +54,7 @@ function saveChanges(changes) {
 }
 
 function showWord(card, previous) {
-  const next = {collection:personalGroups([card])[0].id, cardId:card.id};
+  const next = card.fr ? {collection:personalGroups([card])[0].id, cardId:card.id} : {draft:card.id};
   const method = previous?.id && history.state?.lexicon?.collection?.startsWith('mine:') ?
     'replaceState' : 'pushState';
   history[method]({...history.state,lexicon:next},'');
@@ -67,7 +67,9 @@ async function wordEditor(card, initial={}) {
   const book = progress.notebook;
   const categories = [...new Set([...book.cards.map(c=>c.category), ...collections.map(c=>c.title),
     ...facets.filter(f=>f.field!=='type').map(f=>f.title), ...topics.map(t=>t.title)])];
-  editWord({card, categories, initial, cards:book.cards.concat(uniqueCards), openExisting(item) {
+  const entries=book.cards.concat(book.drafts || []);
+  const inventory=entries.concat(uniqueCards);
+  editWord({card, categories, initial, cards:inventory, openExisting(item) {
     if (item.id?.startsWith('mine-')) return showWord(item);
     const group = topics.findIndex(topic=>topic.items.includes(item));
     if (group<0) return;
@@ -75,10 +77,10 @@ async function wordEditor(card, initial={}) {
     renderLexicon();
   }, save(draft) {
     let next;
-    try { next = createCard(draft,card,book.cards.concat(uniqueCards)); }
+    try { next = createCard(draft,card,inventory,{allowDraft:!card?.fr,allowCatalog:true}); }
     catch (error) { return error.message; }
-    const cards = card ? book.cards.map(c=>c.id===card.id ? next : c) : [...book.cards,next];
-    const changes = {notebook:{...book,cards}};
+    const cards = card ? entries.map(c=>c.id===card.id ? next : c) : [...entries,next];
+    const changes = {notebook:updateNotebook(book,cards)};
     if (card && (card.es!==next.es || card.fr!==next.fr)) {
       changes.wordReview={...progress.wordReview};
       changes.evidence={...progress.evidence};
@@ -119,14 +121,16 @@ function annotations(box, item) {
   if (!mine) return;
   const remove = el('button','Supprimer la fiche','note-remove');
   remove.onclick = () => {
-    if (!confirm('Supprimer « '+item.es+' » de ton carnet et de tes révisions ?')) return;
+    const from=item.catalogKey?' de ton carnet ?':' de ton carnet et de tes révisions ?';
+    if (!confirm('Supprimer « '+item.es+' »'+from)) return;
     const book = progress.notebook;
+    // A shared catalogue sense keeps all its progress and favourites.
     const wordReview = {...progress.wordReview};
-    delete wordReview[key];
+    delete wordReview[item.id];
     const evidence={...progress.evidence};
-    delete evidence[key];
-    const error = saveChanges({notebook:{...book,cards:book.cards.filter(c=>c.id!==key)},
-      saved:progress.saved.filter(id=>id!==key),wordReview,evidence});
+    delete evidence[item.id];
+    const error = saveChanges({notebook:{...book,cards:book.cards.filter(c=>c.id!==item.id)},
+      saved:progress.saved.filter(id=>id!==item.id),wordReview,evidence});
     if (error) return alert(error);
     history.replaceState({...history.state,lexicon:{}},'');
     renderLexicon();
@@ -264,7 +268,7 @@ export function renderLexicon(st, persist) {
   tagFeedback(root,{section:state.section,topic:state.group,category:state.collection});
   const personal = progress.notebook.cards;
   const groups = personalGroups(personal);
-  const favorites = uniqueCards.concat(personal).filter(saved);
+  const favorites = [...new Map(uniqueCards.concat(personal).filter(saved).map(c=>[keyFor(c),c])).values()];
   const mine = groups.find(group=>group.id===state.collection);
   const collection = mine || collections.find(group => group.id === state.collection) || facets.find(group => group.id === state.collection);
   const base = state.group === 'saved'
@@ -457,9 +461,32 @@ export function renderLexicon(st, persist) {
         const tiles=el('div','');
         mountTopics(tiles,progress,saveProgress);
         results.append(soundLink(),tiles);
-        if (groups.length) {
+        const drafts=progress.notebook.drafts || [];
+        if (groups.length || drafts.length) {
           const shelf = el('section','','personal-shelf');
           shelf.append(el('h3','Mon carnet'));
+          if (personal.length) {
+            const start=el('button','Pratiquer · '+personal.length+' fiche'+(personal.length>1?'s':''),'personal-start');
+            start.onclick=()=>openTopic(personalUnit(personal),progress,saveProgress);
+            shelf.append(start);
+          }
+          for(const draft of drafts){
+            const row=el('article','','personal-draft');
+            const edit=el('button',draft.es+' · À traduire');
+            edit.onclick=()=>wordEditor(draft);
+            const remove=el('button','×');
+            remove.setAttribute('aria-label','Supprimer le brouillon · '+draft.es);
+            remove.onclick=()=>{
+              if(!confirm('Supprimer le brouillon « '+draft.es+' » ?'))return;
+              const book=progress.notebook;
+              const error=saveChanges({notebook:{...book,drafts:drafts.filter(c=>c.id!==draft.id)}});
+              if(error)return alert(error);
+              renderLexicon();
+            };
+            row.append(edit,remove);
+            if(draft.id===state.draft)row.classList.add('lex-target');
+            shelf.append(row);
+          }
           const strip = el('div','');
           for (const group of groups) {
             const button = el('button','','personal-tile');
@@ -538,7 +565,7 @@ window.addEventListener('popstate', () => {
 document.addEventListener('wordschange', () => {
   if (location.hash !== '#lexique') return;
   const count = document.querySelector('#lex-saved span');
-  if (count) count.textContent = uniqueCards.concat(progress.notebook.cards).filter(saved).length;
+  if (count) count.textContent = new Set(uniqueCards.concat(progress.notebook.cards).filter(saved).map(keyFor)).size;
   if (history.state?.lexicon?.group === 'saved') {
     const lexicon = { ...history.state.lexicon, query: document.getElementById('lex-query').value, scroll: window.scrollY };
     // Removing a favorite shifts the remaining indices. Keep the list at the same height.

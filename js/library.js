@@ -6,6 +6,7 @@ import {collections,facets,facetAliases,subjectAliases,extraLabels,metadata,word
 import {wordGroups} from './word-building.js';
 import {relatedLists,exampleLines,scenes} from './group-practice.js';
 import {personalResults} from './notebook.js';
+import {keyFor} from './stars.js';
 
 const clean=s=>(s || '').trim().toLowerCase().normalize('NFD').replace(/n\u0303/g,'ñ')
   .replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -113,11 +114,13 @@ export function libraryItems(group,cards=[]) {
   // editable row, at the same position, and preserve the learner's ID.
   const items=group.items.slice();
   const positions=new Map(items.map((c,i)=>[identity(c),i]));
+  const senses=new Map(items.map((c,i)=>[keyFor(c),i]));
   for(const card of extra){
     const key=identity(card);
-    const index=positions.get(key);
+    const index=senses.get(keyFor(card)) ?? positions.get(key);
     if(index===undefined){
       positions.set(key,items.length);
+      senses.set(keyFor(card),items.length);
       items.push(card);
     } else if(card.id?.startsWith('mine-'))items[index]=card;
   }
@@ -132,7 +135,8 @@ export function withLibrary(pack,group,cards) {
   if(!extraWords.length)return pack;
   // Examples entered by the learner can be used only when the exact
   // target can be hidden in its own ES/FR pair. No substitution by tag.
-  const extraRows=exampleLines(extraWords).filter(r=>r.sense?.startsWith('mine-'));
+  const privateKeys=new Set(extraWords.filter(c=>c.id?.startsWith('mine-')).map(keyFor));
+  const extraRows=exampleLines(extraWords).filter(r=>privateKeys.has(r.sense));
   return {...pack,extraWords,extraRows};
 }
 

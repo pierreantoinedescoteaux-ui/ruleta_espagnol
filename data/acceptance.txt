@@ -154,3 +154,12 @@ R84 !review
 R85 !review
 R86 !review
 R87 !review
+R88 !review
+R89 !review
+R90 !review
+
+# Shared units and the private notebook
+R91 unit-path @unit_routes @search_navigation @session_search @category_search @dialogue_lookup
+R92 notebook notebook-practice @personal_words
+R93 notebook-practice unit-path @personal_words @notebook_handoff
+R94 notebook-exchange feedback @notebook_handoff

@@ -1,4 +1,4 @@
-import { feedbackTools, tagFeedback } from './feedback.js';
+import { feedbackTools, tagFeedback, connectNotebook } from './feedback.js';
 import { reviewFormat } from './adaptive-review.js';
 import { openMeeting } from './meeting.js';
 import { observeSentence } from './sentence-memory.js';
@@ -24,7 +24,7 @@ import { setupSearch } from './search.js';
 import { goals, route as venueOrder } from './route-plan.js';
 import { endingHint, verbButton } from './verb-sheet.js';
 import { readPlace, guidance, venueArt } from './lesson.js';
-import { compareFamilies, openDrill, drillDeck, focus, focusPool, needsPrimer, drillOutcome, regularPlan, reviewPlan } from './drill.js';
+import { verbPlan, compareFamilies, openDrill, drillDeck, focus, focusPool, needsPrimer, drillOutcome, regularPlan, reviewPlan } from './drill.js';
 import { roulettePrompt, showInfinitive, creditInfinitive } from './roulette-recall.js';
 import { cheer, recordings } from './rewards.js';
 import { stopVoice } from './voice-input.js';
@@ -37,7 +37,7 @@ import { setupStars, normalizeSaved } from './stars.js';
 import { openCafe } from './cafe.js';
 import { renderLexicon } from './lexicon.js';
 import { units, courseProgress, courseSession } from './course.js';
-import { renderMap, openGate, landmark, cities as stops } from './map.js';
+import { renderUnitMap, renderMap, openGate, landmark, cities as stops } from './map.js';
 import { setupMic } from './mic.js';
 import { matchesEditedLine, speechResult, speechDelay } from './spoken.js';
 import { chapters } from './chapters.js';
@@ -58,6 +58,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   store.rollDay(st);
   configureAudio(st.settings);
   const persist = () => { if (store.save(st)) return true; $('save-msg').textContent = 'Attention : ce navigateur ne peut pas sauvegarder. Exporte ta progression.'; return false; };
+  connectNotebook(st,persist);
   if(recoverRepairs(st))persist();
   setupStars(st, persist);
   setupPlayback(st);
@@ -130,7 +131,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   const PRON = /^(yo|tu|tú|el|él|ella|usted|nosotros|nosotras|ellos|ellas|ustedes)\s+/i;
 
   // ---------- routing ----------
-  const VIEWS = { recherche:'search', plaza: 'town', lexique: 'lexicon', carte: 'map', accueil: 'home', jouer: 'play', fin: 'done', erreurs: 'errors', reglages: 'settings' };
+  const VIEWS = { recherche:'search', plaza: 'town', lexique: 'lexicon', carte: 'map', rondes: 'map', accueil: 'home', jouer: 'play', fin: 'done', erreurs: 'errors', reglages: 'settings' };
   const music = $('plaza-music');
   const world = $('world');
   let sceneView;
@@ -150,6 +151,24 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   document.addEventListener('visibilitychange', worldSound);
   new MutationObserver(worldSound).observe(document.body, {attributes:true,subtree:true,attributeFilter:['open']});
   let mapReturn;
+  const unitView={filter:'all',anchor:null};
+  function showUnits(){
+    renderUnitMap(st,unit=>{
+      if(unit.kind==='topic')return openTopicById(unit.id,st,persist);
+      const plan=unit.irregular?verbPlan(st,unit.inf,unit.tense):regularPlan(unit.tense,false,unit.ending);
+      openDrill(st, chosen=>startGame(false,null,null,{...chosen,fromMap:true}),{...plan,lesson:true});
+    },chooseTense,unitView);
+  }
+  // An exercise can replace its dialog several times. Redraw the medals only
+  // when the last dialog closes and the learner is actually back at the map.
+  let repaintMap;
+  document.addEventListener('close',()=>{
+    if(sceneView!=='map' || !unitView.anchor)return;
+    cancelAnimationFrame(repaintMap);
+    repaintMap=requestAnimationFrame(()=>{
+      if(sceneView==='map' && location.hash==='#carte' && !document.querySelector('dialog[open]'))showUnits();
+    });
+  },true);
   let topicSkills=[];
   const chooseTense = () => openDrill(st, plan => startGame(false,null,null,{...plan,fromMap:sceneView==='map'}),
     sceneView==='map' ? {compose:true} : undefined,topicSkills);
@@ -231,7 +250,10 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     if (v !== 'play') mic.reset();
     else if (!busy && !$('ask').hidden && game.mode === 'voice') mic.ready(true);
     if (v === 'lexicon') renderLexicon(st, persist);
-    if (v === 'map') renderMap(st, startCourse, chooseTense, mapReturn);
+    if (v === 'map') {
+      if(location.hash==='#rondes')renderMap(st,startCourse,chooseTense,mapReturn);
+      else showUnits();
+    } else if(v!=='play' && v!=='done')unitView.anchor=null;
     if (v !== 'play' && v !== 'done') mapReturn = null;
     updateSearch(v);
   }
@@ -256,7 +278,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
 
   // ---------- home ----------
   const currentStop = () => chapters.findLastIndex((_, i) => isUnlocked(st, i));
-  $('route-open').onclick = () => { location.hash = '#carte'; };
+  $('route-open').onclick = () => { location.hash = '#rondes'; };
   $('stories').onclick = () => openJourney(st, startTrip);
   const cities = stops.map(([name]) => name);
   for (const slug of venueOrder) {
@@ -943,8 +965,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     suggest($('focus-done'),plan,startFocus);
     const good = game.res.filter((g) => g >= 2).length;
     $('outcome').hidden = !game.trip && !game.course;
-    const exit = game.course || game.drill?.fromMap ? '#carte' : '#accueil';
-    $('btn-home').textContent = exit === '#carte' ? 'Carte' : 'Accueil';
+    const exit = game.course ? '#rondes' : game.drill?.fromMap ? '#carte' : '#accueil';
+    $('btn-home').textContent = exit === '#rondes' ? 'Rondes' : exit === '#carte' ? 'Carte' : 'Accueil';
     $('btn-home').onclick = () => { location.hash = exit; };
     const resume=game.drill?.resume;
     if(resume){
@@ -1210,7 +1232,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   $('btn-quit').onclick = () => {
     if(game?.drill?.resume)returnToPractice(game.drill.resume);
     else if (game?.fromSearch) history.back();
-    else location.hash = game?.course || game?.drill?.fromMap ? '#carte' : game?.review ? '#erreurs' : '#accueil';
+    else location.hash = game?.course ? '#rondes' : game?.drill?.fromMap ? '#carte' : game?.review ? '#erreurs' : '#accueil';
     game=null;
     window.speechSynthesis?.cancel?.();
   };

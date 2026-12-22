@@ -5,7 +5,7 @@ import { uniqueCards, topics } from './catalog.js';
 import { collections, facets, metadata } from './taxonomy.js';
 import { pauseVoice } from './voice-input.js';
 import { speak, hasVoice } from './audio.js';
-import { createCard } from './notebook.js';
+import { createCard, updateNotebook } from './notebook.js';
 import { wordHints } from './word-hints.js';
 import { eyeButton } from './known.js';
 import { lookupWords } from './lookup-index.js';
@@ -72,14 +72,13 @@ export function setupLookup(st,persist,pauseMic) {
     if (!box.open || document.querySelector('.notebook-editor[open]')) return;
     const categories = new Set([...st.notebook.cards.map(c=>c.category),
       ...[...collections,...facets.filter(f=>f.field!=='type'),...topics].map(c=>c.title)]);
-    editWord({initial,categories:[...categories],cards:cards(),save(draft) {
-      // A result imported directly into the manual form retains attribution.
-      if (!draft.source && initial.es) draft.source = initial.es;
+    const inventory=cards().concat(st.notebook.drafts || []);
+    editWord({initial,categories:[...categories],cards:inventory,save(draft) {
       let card;
-      try { card = createCard(draft,null,cards()); }
+      try { card = createCard(draft,null,inventory,{allowDraft:true,allowCatalog:true}); }
       catch (e) { return e.message; }
       const old = st.notebook;
-      st.notebook = {...old,cards:[...old.cards,card]};
+      st.notebook = updateNotebook(old,[...old.cards,...(old.drafts || []),card]);
       if (persist()===false) {
         st.notebook = old;
         return 'Sauvegarde impossible. Vérifie l’espace disponible et réessaie.';
@@ -88,10 +87,10 @@ export function setupLookup(st,persist,pauseMic) {
       document.dispatchEvent(new Event('reviewchange'));
       input.value = card.es;
       search();
-      status.textContent = 'Ajouté à ton carnet.';
+      status.textContent = card.fr?'Ajouté à ton carnet.':'Brouillon enregistré dans Lexique · Mon carnet.';
     }});
   }
-  add.onclick = () => edit();
+  add.onclick = () => edit({es:input.value.trim()});
 
   function render({card,source}) {
     const row = document.createElement('article');
@@ -120,7 +119,7 @@ export function setupLookup(st,persist,pauseMic) {
       const plus = document.createElement('button');
       plus.textContent = '+';
       plus.setAttribute('aria-label','Importer '+card.es+' · '+card.fr);
-      plus.onclick = () => edit(card);
+      plus.onclick = () => edit({...card,source:card.es});
       actions.append(plus);
     }else{
       // Reuse the existing sense and evidence, including a learner's private cards.

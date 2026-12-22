@@ -73,3 +73,11 @@ The [second phone interview](PRACTICE-REVIEW.md) covers R36–55, with 17 change
 - Verification of the requirement links found that R06 also needed the automatic transition check D02. Adding that link marked only R06 for retesting. The coverage check now rejects a parent that omits a detail explicitly assigned to it in the product brief.
 - R61 is the short handoff example. The browser simulates *hablo* for *habló*. The correction tests distinguish missing accents from changing the ending in *yo habla* for *yo hablo*. Real device audio remains a separate check.
 - In the [complete rerun](test-runs/2026-12-22T165927Z-full.md) all 115 Node suites and 60 mobile Chromium flows passed. [A19](test-runs/2026-12-22T165927Z-full.md#A19) passed in the full sequence. Device checks, partial delivery and learner approval remain separate in the dashboard. No installed app files changed.
+
+## Plan · units, private words and audits
+
+1. **R88**. Inventory older features by reachable entry point. Separate current value, overlap, dormant code and suggested changes. Preserve the learner's choice on removals.
+2. **R89–90**. Keep the full suite. Add an on-demand audit that reuses recent unchanged evidence, rechecks navigation and keeps a phone queue with archived outcomes.
+3. **R91**. Make the map a view of existing category, context and verb progress. Derive a suggested order with no locks. Verify every destination and a filtered return. Preserve the old rounds and their progress separately. Leave the full curriculum redesign for later.
+4. **R92–94**. Suggest metadata locally, use shared practice for usable personal words, and offer an optional combined export with feedback and gaps. Apply only matching additions the learner chooses to import. Preserve progress and personal notes.
+5. Verify the common routes, corrections, import and offline behavior with synthetic data, run all checks and save the report. Keep installed behavior and work under review distinct.

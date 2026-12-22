@@ -5,7 +5,7 @@ import { validRules } from './rule-engine.js';
 import { validProgress } from './levels.js';
 import { validSkills } from './flow.js';
 import { validRepairs } from './repairs.js';
-import { validNotebook } from './notebook.js';
+import { restoreNotebook } from './notebook.js';
 // Progress, spaced repetition and session picking. Saved in localStorage on the device.
 // No account, no server: export/import a backup file from Réglages.
 import { validReviews, validEvidence } from './review.js';
@@ -27,7 +27,7 @@ export function previewSeed(keys,storage){
     if(!data || typeof data!=='object' || Array.isArray(data))continue;
     first??=raw;
     if(data.xp || data.total || data.dayCount || data.lastGoalDay || data.course || data.coursePassed?.length || data.cafeBest!=null ||
-      data.notebook?.cards?.length || Object.keys(data.notebook?.notes || {}).length ||
+      data.notebook?.cards?.length || data.notebook?.drafts?.length || Object.keys(data.notebook?.notes || {}).length ||
       ['items','ruleProgress','evidence','wordReview','saved','flowSkills','badges','repairs'].some(k=>Object.keys(data[k] || {}).length) ||
       Object.values(data.topicProgress || {}).some(topic=>Object.keys(topic?.records || {}).length))return raw;
   }
@@ -104,7 +104,7 @@ export function load() {
     xp: s.xp || 0, streak: s.streak || 0, lastGoalDay: s.lastGoalDay || '', day: s.day || today(),
     dayCount: s.dayCount || 0, bestCombo: s.bestCombo || 0, total: s.total || 0,
     settings: settingsWithCurrentPool(s.settings),
-    notebook: validNotebook(s.notebook) ? s.notebook : {cards:[],notes:{}},
+    notebook: restoreNotebook(s.notebook) || {cards:[],notes:{}},
     topicProgress: validProgress(s.topicProgress) ? s.topicProgress : {},
     ruleProgress: validRules(s.ruleProgress) ? s.ruleProgress : {},
     flowSkills: validSkills(s.flowSkills) ? s.flowSkills : {},
@@ -315,7 +315,10 @@ export function exportData(st) { return JSON.stringify({ app: 'ruleta', v: 1, at
 export function importData(text) {
   const o = JSON.parse(text);
   if (!o || o.app !== 'ruleta' || !o.data || typeof o.data.items !== 'object') throw new Error('Fichier invalide');
-  if (o.data.notebook !== undefined && !validNotebook(o.data.notebook)) throw new Error('Carnet invalide');
+  if (o.data.notebook !== undefined) {
+    o.data.notebook=restoreNotebook(o.data.notebook);
+    if (!o.data.notebook) throw new Error('Carnet invalide');
+  }
   o.data.topicProgress ??= {};
   if (!validProgress(o.data.topicProgress)) throw new Error('Niveaux de pratique invalides');
   o.data.ruleProgress ??= {};

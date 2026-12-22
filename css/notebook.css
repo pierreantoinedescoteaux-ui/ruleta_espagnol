@@ -194,3 +194,35 @@
   color: #67545d;
   cursor: default;
 }
+
+.notebook-choices:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.notebook-choices button {
+  background: #dbf5ec;
+  color: #00584c;
+  padding: 8px 12px;
+  text-align: left;
+}
+.notebook-message:not(:empty) {
+  display: block;
+  color: var(--muted);
+  margin-top: 10px;
+}
+#v-lexicon .personal-start,
+#v-lexicon .personal-draft button {
+  background: var(--sun);
+  border-radius: 14px;
+  padding: 10px 14px;
+  color: var(--plum);
+  min-height: 44px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+#v-lexicon .personal-start { margin-bottom: 10px }
+.personal-draft { display: flex; gap: 6px; margin-bottom: 10px }
+#v-lexicon .personal-draft button { background: #ffdfce; min-width: 44px }
+#v-lexicon .personal-draft button:first-child { text-align: left; flex: 1 }

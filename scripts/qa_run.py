@@ -31,18 +31,39 @@ def app_id():
                          for value in (path.relative_to(ROOT).as_posix(), path.read_bytes())))
 
 
-def inventory():
-    """A mobile scenario has its own body plus the shared helpers and runner."""
-    source = (ROOT / 'scripts/smoke.py').read_text()
+def mobile_versions(source):
+    """Track the runner and each flow's helper dependencies, excluding registration order."""
     tree = ast.parse(source)
-    checks = next(n.value.elts for n in tree.body if isinstance(n, ast.Assign)
-                  and getattr(n.targets[0], 'id', '') == 'CHECKS')
-    names = [n.id for n in checks]
-    funcs = {n.name:n for n in tree.body if isinstance(n, ast.FunctionDef)}
-    if len(set(names)) != len(names) or not set(names) <= funcs.keys():
+    registry = [n for n in tree.body if isinstance(n, ast.Assign)
+                and getattr(n.targets[0], 'id', '') == 'CHECKS']
+    if len(registry)!=1 or not isinstance(registry[0].value,(ast.List,ast.Tuple)):
+        raise ValueError('Expected one mobile CHECKS list')
+    names = [getattr(n,'id',None) for n in registry[0].value.elts]
+    functions = [n for n in tree.body if isinstance(n,ast.FunctionDef)]
+    funcs = {n.name:n for n in functions}
+    if (not names or len(set(names))!=len(names) or not set(names)<=funcs.keys()
+            or len(funcs)!=len(functions) or 'main' not in funcs):
         raise ValueError('Duplicate or missing mobile flow')
-    shared = fingerprint(*(ast.dump(n) for n in tree.body if getattr(n, 'name', '') not in names))
-    versions = {'@'+name:fingerprint(shared,ast.dump(funcs[name])) for name in names}
+    # Module imports, constants, server and runner affect every browser. An
+    # additional scenario or a helper used only by it leaves other dates valid.
+    shared = fingerprint(*(ast.dump(n) for n in tree.body
+                           if n is not registry[0] and not isinstance(n,ast.FunctionDef)))
+    bodies = {key:ast.dump(fn) for key,fn in funcs.items()}
+    refs = {key:{n.id for n in ast.walk(fn) if isinstance(n,ast.Name) and n.id in funcs}
+            for key,fn in funcs.items()}
+
+    def version(name):
+        seen, pending = set(), {name,'main'}
+        while pending:
+            key=pending.pop()
+            seen.add(key)
+            pending.update(refs[key]-seen)
+        return fingerprint(shared,*(bodies[key] for key in sorted(seen)))
+    return {'@'+name:version(name) for name in names}
+
+
+def inventory():
+    versions = mobile_versions((ROOT / 'scripts/smoke.py').read_text())
     for path in sorted((ROOT/'tests').glob('*.test.mjs')):
         versions[path.name.removesuffix('.test.mjs')] = fingerprint(path.read_bytes())
     return versions

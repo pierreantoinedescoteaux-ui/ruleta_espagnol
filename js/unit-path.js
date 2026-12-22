@@ -1,0 +1,91 @@
+// The map projects live topic awards and verb cells. Its positions are never
+// written to a save. Existing catalog IDs stay stable as the route changes.
+import { focus, skillBoard } from './drill.js';
+import { mapTopics, topicEntry } from './topics.js';
+import { topicForms } from './verb-prep.js';
+import { verbProgress } from './verb-progress.js';
+
+export const chapters = ['Premiers pas','Au quotidien','En ville','En mouvement','Récits','Projets'];
+// Base chapter, rank within it, preferred preparation. These are suggestions,
+// never prerequisites for opening a unit or evidence of completing one.
+const sequence = [
+  ['theme-11','-ar|pres','-er|pres','-ir|pres','ser|pres','estar|pres','theme-0','theme-25','theme-27'],
+  ['theme-26','tener|pres','theme-28','theme-13','theme-4','feel','theme-30','collection-emotions'],
+  ['ir|pres','-ar|irA','-er|irA','-ir|irA','theme-15','coffee','theme-17','theme-14','theme-16'],
+  ['theme-19','theme-18','collection-mouvement','run','theme-20','theme-21','theme-29','collection-plein-air'],
+  ['-ar|pret','-er|pret','-ir|pret','ser|pret','ir|pret','theme-12','theme-5','theme-2','theme-3','theme-9'],
+  ['-ar|fut','-er|fut','-ir|fut','-ar|cond','-er|cond','-ir|cond','theme-1','theme-6','theme-8','theme-10','theme-7']
+];
+const placement = new Map(sequence.flatMap((ids,city)=>ids.map((id,i)=>[id,city*100+i*4])));
+const after = {
+  'theme-26':['theme-27'], 'theme-18':['theme-19'], run:['theme-19','theme-26'],
+  'theme-29':['theme-20','run'], 'theme-17':['coffee'], 'theme-14':['coffee'],
+  'theme-1':['-ar|cond'], 'theme-13':['ser|pres'], 'theme-30':['ser|pres','estar|pres'],
+  'collection-emotions':['feel'], 'collection-plein-air':['theme-20'],
+};
+const cityForTense = {pres:0,irA:2,pret:4,fut:5,cond:5};
+
+// Topics use their actual level. For a grammar skill the milestones are
+// drill readiness, unaided production for all persons, and full retention.
+export function skillMedal(cell){
+  if(cell.score===100)return 3;
+  if(!cell.ready)return 0;
+  return cell.recalled===cell.total?2:1;
+}
+
+export function orderUnits(rows){
+  const byId=new Map(rows.map(r=>[r.id,r]));
+  if(byId.size!==rows.length)throw new Error('Duplicate map unit');
+  const scores=new Map(), visiting=new Set();
+  function score(row){
+    if(scores.has(row.id))return scores.get(row.id);
+    if(visiting.has(row.id))throw new Error('Circular map dependency '+row.id);
+    visiting.add(row.id);
+    const base=placement.get(row.id) ?? (row.kind==='skill'
+      ? (cityForTense[row.tense]??5)*100+60 : row.id==='mine:'?160:200+Math.min(370,row.count||0));
+    const deps=row.after || after[row.id] || [];
+    const value=Math.max(base,...deps.filter(id=>byId.has(id)).map(id=>score(byId.get(id))+1));
+    visiting.delete(row.id);
+    scores.set(row.id,value);
+    return value;
+  }
+  return rows.map(row=>({...row,order:score(row),city:Math.min(chapters.length-1,Math.floor(score(row)/100))}))
+    .sort((a,b)=>a.order-b.order || a.id.localeCompare(b.id,'es'));
+}
+
+export function unitPath(st){
+  const rows=mapTopics(st).map(({id,title,count})=>({
+    id,title,count,kind:'topic',medal:st.topicProgress?.[id]?.earned || 0
+  }));
+  // For new subjects, use the grammatical forms already listed in the
+  // unit's book. Avoid moving the personal shelf as its owner edits it.
+  const read=verbProgress(st);
+  const board=skillBoard(st,read);
+  for(const row of rows){
+    if(placement.has(row.id) || row.id==='mine:')continue;
+    const topic=topicEntry(row.id,st).topic;
+    const forms=topicForms(topic.rows || [],topic.items,topic.tableTense,true);
+    row.after=[...new Set(forms.map(f=>read(f.inf,f.tense,f.person)?.id).filter(id=>board.has(id)))];
+  }
+  for(const cell of board.values()){
+    const {id,inf,tense,irregular,ending}=cell;
+    const family='-'+ending;
+    const deps=irregular?[family+'|'+tense]:tense==='pres'?['theme-11']:[family+'|pres'];
+    if(tense==='irA')deps.push('ir|pres');
+    if(tense==='cond')deps.push(family+'|fut');
+    rows.push({id,inf,tense,irregular,ending,kind:'skill',after:deps,
+      extra:irregular && !placement.has(id), medal:skillMedal(cell),
+      title:(irregular?inf:family.toUpperCase())+' · '+focus[tense][0]});
+  }
+  return orderUnits(rows);
+}
+
+export function routeView(rows,filter='all'){
+  const shown=rows.filter(r=>filter==='new'?r.medal===0:filter==='unfinished'?r.medal<3:true);
+  const groups=chapters.map((title,i)=>{
+    const units=shown.filter(r=>r.city===i);
+    return {title,units,main:units.filter(r=>!r.extra),extra:units.filter(r=>r.extra)};
+  });
+  const next=shown.filter(r=>r.medal<3).sort((a,b)=>Number(!!a.extra)-Number(!!b.extra) || a.medal-b.medal)[0];
+  return {groups,next,shown};
+}

@@ -20,7 +20,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R05 · Live · First encounter** — Start **Course à pied → Apprendre**. Check that the Spanish model disappears before you answer from French.
 - **R07 · Live · Sprint variety** — Set **Réglages → Questions par série → 15**. With 30 eligible words, play two standard Sprints and compare length and overlap.
 - **R08 · Live · Rules** — Try **Règles → Astuces** and **Choisir en contexte**, then revisit one rule in the book.
-- **R09 · Live · Skip ahead** — Open **Carte** and start a later round. Skipped lessons stay unearned.
+- **R09 · Live · Skip ahead** — Open **Carte** and start a later round. In the Atlas preview the original rounds are under **24 rondes de grammaire**. Skipped lessons stay unearned.
 - **R10 · Live · Review across topics** — Filter **Mes mots** by progress, then try **Mémoire**. A choice alone cannot earn mastery.
 - **R15 · Partial · Fair grading** — In **De mémoire**, add the correct article or omit an accent. Try *el castillo*, *al castillo* and *en la castillo* for the noun. The last should show *en el castillo* as a correction. Some older exercises still handle supporting errors differently.
 - **R16 · Partial · Tap to translate** — Tap *disfruta*, *llegó* or *esperando*. Compare *paso* in *a paso suave*, *llevo* with a duration and *camino* after an article. Taps and sentence evidence share reviewed readings. Some older displays and ambiguous words still need review.
@@ -139,7 +139,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R78 · Live · Quick feedback** — Tap **? → 👎** or **☰ → 👍**. Add a note or tap **Terminé** immediately. Check that the exercise stays in place and a partially typed note survives closing the app offline.
 - **R79 · Live · Mes retours** — Open **Réglages → Mes retours** at the bottom. Tap a row to edit or remove it. **Télécharger** exports the log as text for sharing in chat. Nothing sends automatically.
 - **R80 · Live · Recurring content bugs** — See [recurring checks](CONTENT-CHECKS.md). A topic brief, pending catalog review and metadata patch now point the next author to the relevant cases.
-- **R81 · Live · Installed app** — Open the existing installed app online. Check **Réglages → Ritmo 1.45.0**, then reopen offline with your previous progress. Private previews have separate storage.
+- **R81 · Live · Installed app** — Open the existing installed app online. Check the published version in **Réglages**, then reopen offline with your previous progress. Private previews have separate storage.
 - **R82 · Live · Searchable references** — Each report has a unique ID and a separate page reference. In **Mes retours**, search for a word, the report ID or a reference such as `run-plan turn=1`. Expand **Repères** for details. Download exports only matching reports while a filter is active.
 
 ## Future dialogue
@@ -152,3 +152,13 @@ Each request counts once. Live means available in the installed release. Preview
 - **R85 · Documented · Test history** — Show the last test date, result and evidence for each outcome. Keep full and targeted runs separate.
 - **R86 · Documented · Regression checks** — Flag missing or stale evidence and preserve the reason when a later decision supersedes a rule.
 - **R87 · Documented · Planning habit** — Plan complex projects by default and keep simple tasks lightweight.
+- **R88 · Documented · Older features** — Use [the decision list](OLDER-FEATURES.md) to find earlier entry points, see which still have a distinct purpose and make a choice by O number. Preserve earned progress before moving anything.
+- **R89 · Documented · Selective audit** — Check destinations every run. Reuse only recent passing evidence for unchanged requirements and code. Keep the full run available.
+- **R90 · Documented · Phone checklist** — [Test status](TEST-STATUS.md) lists the checks to do on a real phone. A reported pass moves the item into the archive. Reopen it after a relevant change or failure.
+
+## Atlas and notebook · 1.46.0 under review
+
+- **R91 · Preview · Unit map** — Open **Carte**. Select any city, then a topic or verb skill. Check that the usual screen opens and that earned medals survive filtering and changes in order. The old **24 rondes de grammaire** remain accessible below the path.
+- **R92 · Preview · Personal sheets** — In **Lexique → +**, try *loro*, select the right meaning and inspect the suggested fields. Save an unfamiliar word with no translation and check the draft list. Leave uncertain fields empty.
+- **R93 · Preview · Practise my words** — In **Lexique → Mon carnet**, practise a translated personal entry. Check its shared recall evidence and the same unit from the map. Drafts must stay out of exercises until translated.
+- **R94 · Preview · Complete missing fields** — In **Réglages → Mes retours**, open **Carnet à compléter**. Export selected reports and incomplete sheets together. Preview additions before importing. Preserve existing values, private notes and progress.

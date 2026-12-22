@@ -41,6 +41,7 @@ function dictionaryGender(es, fr, noun) {
 export function genderFor(item) {
   const {pos} = item;
   if (pos && pos !== 'Nom') return '';
+  if (item.gender && item.id?.startsWith('mine-')) return item.gender;
   const es = clean(item.es), fr = clean(item.fr);
   const match = es.match(article);
   if (/^un poco(?: |$)/.test(es)) return '';

@@ -2,7 +2,42 @@ import { resolveVerb } from './verb-roster.js';
 import { categoryHint } from './library.js';
 import { lookup, credits, licenseURL, sourceURL, historyURL } from './dictionary.js';
 
-import { classes, wordMatches } from './notebook.js';
+import { catalogSense, classes, wordMatches } from './notebook.js';
+import { uniqueCards } from './catalog.js';
+import { metadata } from './taxonomy.js';
+import { genderFor } from './word-hints.js';
+import { keyFor } from './stars.js';
+
+// The broad dictionary search also suggests inflections and partial matches.
+// Only literal Spanish headwords are safe for automatic completion.
+const plain=s=>s.trim().normalize().toLowerCase().replace(/\s+/g,' ');
+export function sheetChoices(value){
+  const es=plain(value);
+  if(!es)return [];
+  const matches=new Map();
+  for(const entry of lookup(es)){
+    if(plain(entry.es)!==es)continue;
+    const known=catalogSense(entry);
+    matches.set(known?keyFor(known):JSON.stringify([entry.es,entry.fr,entry.pos]),{...entry,source:entry.es});
+  }
+  for(const card of uniqueCards){
+    if(plain(card.es)!==es)continue;
+    matches.set(keyFor(card),{es:card.es,fr:card.fr,pos:metadata(card).pos});
+  }
+  return [...matches.values()];
+}
+
+export function sheetFields(match){
+  const catalog=catalogSense(match);
+  const data=catalog && metadata(catalog);
+  const pos=match.pos || data?.pos;
+  const gender=pos==='Nom' ? genderFor(match) || (catalog && genderFor(catalog)) : '';
+  return {fr:match.fr,pos:classes.includes(pos)?pos:'',gender,
+    category:categoryHint({...match,pos}) || data?.category,
+    tags:data?.tags.join(', '),en:catalog?.en,example:catalog?.example,
+    translation:catalog?.translation,tip:catalog?.tip};
+}
+
 let sequence = 0;
 
 function editor(title) {
@@ -106,7 +141,7 @@ export function editNote({ title, note, save }) {
 export function editWord({ card, categories = [], initial = {}, cards = [], openExisting, save }) {
   const { form, body, alert, submit, show } = editor(card ? 'Modifier la fiche' : 'Nouvelle fiche');
   const values = card || initial;
-  let source = card?.sourceWord || '';
+  let source = card?.sourceWord || initial.source || '';
   body.innerHTML = `
     <div class="notebook-modes" role="group" aria-label="Mode de saisie">
       <button type="button" aria-pressed="true">Saisir</button>
@@ -123,7 +158,10 @@ export function editWord({ card, categories = [], initial = {}, cards = [], open
     </div>`;
   const fields = body.querySelector('.notebook-fields');
   const es = field(fields, 'es', 'Espagnol', values.es, { required: true, limit: 140, lang: 'es', placeholder: 'la mochila' });
-  const fr = field(fields, 'fr', 'Français', values.fr, { required: true, limit: 140, placeholder: 'le sac à dos' });
+  const fr = field(fields, 'fr', 'Français', values.fr, { required: !!card?.fr, limit: 140, placeholder: 'le sac à dos' });
+  const choices = document.createElement('div');
+  choices.className='notebook-choices';
+  fields.append(choices);
   const notice = document.createElement('div');
   notice.className = 'notebook-match';
   notice.setAttribute('role','status');
@@ -132,19 +170,25 @@ export function editWord({ card, categories = [], initial = {}, cards = [], open
   const origin = item => item.id?.startsWith('mine-') ? 'Mon carnet' : 'Lexique';
   function checkWord() {
     const matches = wordMatches({es:es.value, fr:fr.value}, card, cards);
-    const exact = matches[0]?.exact === true;
-    saveButton.disabled = exact;
+    const linked=catalogSense({es:es.value,fr:fr.value,pos:pos.value});
+    const duplicate=matches.find(m=>m.item.id?.startsWith('mine-') &&
+      (m.exact || linked && keyFor(m.item)===keyFor(linked)));
+    const exact=!!duplicate || !!matches[0]?.exact;
+    const shared=linked && !duplicate && !card?.fr;
+    saveButton.textContent=shared?'Ajouter à mon carnet':!fr.value.trim() && !card?.fr?'Garder le brouillon':'Enregistrer';
+    saveButton.disabled = exact && !shared;
+    if(duplicate)matches.unshift(duplicate);
     notice.replaceChildren();
     notice.dataset.exact = String(exact);
     if (!matches.length) return;
     const heading = document.createElement('strong');
-    heading.textContent = exact ? 'Cette fiche existe déjà.' :
+    heading.textContent = shared ? 'Progression partagée avec le lexique.' : exact ? 'Cette fiche existe déjà.' :
       matches[0].same ? 'Autre sens ? Tu peux ajouter une traduction différente.' :
       'Fiche proche avec ou sans article.';
     notice.append(heading);
     for (const {item} of exact ? matches.slice(0,1) : matches) {
       const row = document.createElement('div');
-      row.textContent = origin(item) + ' · ' + item.es + ' — ' + item.fr;
+      row.textContent = origin(item) + ' · ' + item.es + ' — ' + (item.fr || 'Brouillon');
       notice.append(row);
       if (openExisting) {
         const open = document.createElement('button');
@@ -159,12 +203,11 @@ export function editWord({ card, categories = [], initial = {}, cards = [], open
       }
     }
   }
-  es.oninput = fr.oninput = checkWord;
-  checkWord();
   const pair = document.createElement('div');
   pair.className = 'notebook-pair';
   pair.innerHTML = '<label>Nature<select name="pos"></select></label>';
   const pos = pair.querySelector('select');
+  pos.add(new Option('À préciser',''));
   classes.forEach(type => pos.add(new Option(type, type)));
   if (classes.includes(values.pos)) pos.value = values.pos;
   const category = field(pair, 'category', 'Catégorie', values.category, { limit: 48, placeholder: 'À classer' });
@@ -173,24 +216,17 @@ export function editWord({ card, categories = [], initial = {}, cards = [], open
   categories.forEach(name => list.append(new Option(name, name)));
   category.setAttribute('list', list.id);
   fields.append(pair, list);
-  // Suggest a category only for a reviewed bilingual sense. Never overwrite
-  // a category chosen by the learner or inherited from the open page.
-  let automatic=!category.value;
+  const noun=document.createElement('label');
+  noun.innerHTML='<span>Genre</span><select name="gender"><option value="">À préciser</option><option value="f">Féminin</option><option value="m">Masculin</option></select>';
+  const gender=noun.querySelector('select');
+  gender.value=values.gender || '';
   const statusVerb=document.createElement('small');
   statusVerb.className='notebook-verb';
   statusVerb.setAttribute('role','status');
-  fields.append(statusVerb);
-  const suggest=()=>{
-    statusVerb.hidden=pos.value!=='Verbe' || !es.value.trim();
-    statusVerb.textContent=statusVerb.hidden?'':resolveVerb(es.value)
-      ? 'Conjugaison · Roulette'
-      : 'Vocabulaire · conjugaison indisponible';
-    if (automatic) category.value=categoryHint({es:es.value,fr:fr.value,pos:pos.value});
-  };
-  category.addEventListener('input',()=>{automatic=false;});
-  for(const field of [es,fr,pos])field.addEventListener('input',suggest);
-  suggest();
-
+  const message=document.createElement('small');
+  message.className='notebook-message';
+  message.setAttribute('role','status');
+  fields.append(noun,statusVerb,message);
   const extra = document.createElement('details');
   extra.innerHTML = '<summary>Exemple, détails et note</summary>';
   fields.append(extra);
@@ -201,6 +237,60 @@ export function editWord({ card, categories = [], initial = {}, cards = [], open
   field(extra, 'tags', 'Étiquettes séparées par des virgules', Array.isArray(values.tags) ? values.tags.join(', ') : values.tags);
   field(extra, 'tip', 'Astuce', values.tip, { rows: 2 });
   noteField(extra, values.note, alert, 4);
+
+  // All suggestions are editable. Only replace automatic fields when a
+  // different meaning is chosen, never an inherited or hand-written value.
+  const auto=new Set(['fr','pos','gender','category','en','tags','example','translation','tip']
+    .filter(name=>!form.elements[name].value || name==='category' && category.value==='À classer'));
+  let options=[];
+  function suggest(chosen){
+    const candidate=chosen || (auto.has('fr') ?
+      options.length===1 && options[0] :
+      options.find(m=>plain(m.fr)===plain(fr.value) && (auto.has('pos') || m.pos===pos.value)));
+    const suggestion=sheetFields(candidate || {es:es.value,fr:auto.has('fr')?'':fr.value,pos:auto.has('pos')?'':pos.value});
+    for(const name of auto)form.elements[name].value=suggestion[name] || '';
+    noun.hidden=pos.value!=='Nom';
+    if(candidate?.source)source=candidate.source;
+    statusVerb.hidden=pos.value!=='Verbe' || !es.value.trim();
+    statusVerb.textContent=statusVerb.hidden?'':resolveVerb(es.value)
+      ? 'Conjugaison · Roulette' : 'Vocabulaire · conjugaison indisponible';
+    choices.replaceChildren();
+    if(!fr.value && options.length>1){
+      for(const match of options){
+        const choice=document.createElement('button');
+        choice.type='button';
+        choice.textContent=match.fr+' · '+match.pos;
+        choice.onclick=()=>choose(match);
+        choices.append(choice);
+      }
+    }
+    message.textContent=!es.value.trim()?'':!fr.value.trim()?
+      'Ajoute une traduction pour pratiquer. Tu peux garder ce mot en brouillon.' :
+      source ? 'Wiktionnaire · CC BY-SA 4.0' : '';
+    checkWord();
+  }
+  function choose(match){
+    es.value=match.es;
+    fr.value=match.fr;
+    pos.value=classes.includes(match.pos)?match.pos:'';
+    auto.delete('fr');
+    auto.delete('pos');
+    source=match.source || '';
+    options=[match];
+    suggest(match);
+  }
+  es.oninput=()=>{
+    source='';
+    options=sheetChoices(es.value);
+    suggest();
+  };
+  fields.addEventListener('input',event=>{
+    const input=event.target;
+    auto.delete(input.name);
+    if(input===fr || input===pos)suggest();
+  });
+  options=sheetChoices(es.value);
+  suggest(initial.source?initial:undefined);
 
   const [manual, importer] = body.querySelectorAll('.notebook-modes button');
   const dictionary = body.querySelector('.notebook-dictionary');
@@ -260,11 +350,7 @@ export function editWord({ card, categories = [], initial = {}, cards = [], open
         choice.append(badge);
       }
       choice.onclick = () => {
-        source = match.es;
-        es.value = match.es;
-        fr.value = match.fr;
-        pos.value = classes.includes(match.pos) ? match.pos : 'Expression';
-        suggest();
+        choose({...match,source:match.es});
         setMode(false);
       };
       const entry = document.createElement('div');
@@ -282,7 +368,7 @@ export function editWord({ card, categories = [], initial = {}, cards = [], open
       results.querySelector('button')?.focus();
       return;
     }
-    for (const input of [es, fr]) {
+    for (const input of card?.fr ? [es,fr] : [es]) {
       if (!input.value.trim()) {
         alert.textContent = input === es ? 'Saisis un mot ou une expression en espagnol.' : 'Ajoute la traduction en français.';
         input.focus();
