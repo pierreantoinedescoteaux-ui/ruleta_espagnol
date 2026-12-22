@@ -1,8 +1,10 @@
 # Ruleta feature checklist
 
+**[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
+
 **Installed · Ritmo 1.45.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
-This is the short product requirements document for the phone review. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
+This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
 ## First phone review · 44 checks
 
@@ -68,18 +70,18 @@ The French cue is automatic in eligible Roulette practice. It requires prior exp
 | D12 · R32 | Reusable templates | Use the same activity in two subjects with different relevant word pools | Live |
 | D13 · R13 | Free replies | Recognize valid alternatives across scenarios. The script still needs reviewed variants | Partial |
 | D14 · R14 | Sentence credit | Recognize individual meanings across phrases and separate guided use from recall. Some words remain unidentified | Partial |
-| D15 · R25–26 | Resume and browse | Resume in one tap or browse verbs, words and scenarios by Bronze, Argent and Or | Live |
+| D15 · R25–26 | Resume and browse | Resume the earned step in one tap after browsing verbs, words and scenarios by Bronze, Argent and Or | Live |
 | D16 · R20 | Coverage | At a topic dialogue result, distinguish independent, guided and unused vocabulary from new attempts | Live |
 
 ## Data and generation
 
-| ID | Check on this build | State |
-|---|---|---|
-| M01 · R31 | Follow a parent, child, related category or context from a subject. Return to the original list. A link alone adds no practice requirement | Live |
-| M02 · R32 | Require a compatible meaning, word class, category or subcategory, grammatical form and direct context where relevant. A missing required field disqualifies that option | Live |
-| M03 · R34 | Rebuild the linked catalog, template and slot data from the same sources as the app. Each of the eight generated scenarios must have two compatible choices per slot, Spanish and French and supported verb forms | Live |
-| M04 · R29 | Give each active study card a meaning, class, path and example. Keep unknown dictionary classifications in an explicit review queue | Live |
-| M05 · R16 | Use the same sense for a tap and sentence credit. Distinguish *a paso suave* from *paso* as a verb and *llevo dos horas* from carrying an object. Ambiguous readings remain possible | Partial |
+| ID | Feature | Check on this build | State |
+|---|---|---|---|
+| M01 · R31 | Related categories | Follow a parent, child, related category or context from a subject. Return to the original list. A link alone adds no practice requirement | Live |
+| M02 · R32 | Dialogue filters | Require a compatible meaning, word class, category or subcategory, grammatical form and direct context where relevant. A missing required field disqualifies that option | Live |
+| M03 · R34 | Generated scenarios | Rebuild the linked catalog, template and slot data from the same sources as the app. Each of the eight generated scenarios must have two compatible choices per slot, Spanish and French and supported verb forms | Live |
+| M04 · R29 | Metadata coverage | Give each active study card a meaning, class, path and example. Keep unknown dictionary classifications in an explicit review queue | Live |
+| M05 · R16 | Meanings in context | Use the same sense for a tap and sentence credit. Distinguish *a paso suave* from *paso* as a verb and *llevo dos horas* from carrying an object. Ambiguous readings remain possible | Partial |
 
 ## Second phone review · 20 requests
 
@@ -131,12 +133,52 @@ Both ideas are saved for later. Neither is part of this release.
 
 ## What the tests protect
 
-- **Verb decisions 1–3.** Track each person within a tense. One weak person comes back even if the other forms are strong. Regular forms share the family pattern. A broad irregular pattern gets its own card. An independent answer based on the French cue can also advance the infinitive. A single missing form offers a short detour. Several gaps offer relevant units with a way to continue.
+- **Verb decisions 1–3.** Track each person within a tense. One weak person comes back even if the other forms are strong. Regular forms share the family pattern. A broad irregular pattern gets its own card. An independent answer based on the French cue can also advance the infinitive. One or several missing forms can be practised together before returning to the same draw. Preparation can be skipped.
 - **Practice decisions 4–5.** Keep the chosen batch through the 3–5 second transition. A learner can pause, stay for fresh words or stop. After dialogue, wait for a choice. A small list ends at its real size. Recognition establishes exposure. A correctly produced sentence adds supporting evidence once per identified meaning, capped at three observations. Later independent recall is still required.
 - **Dialogue decisions 6–8.** The three Bronze pilots must vary facts and wording on replay. Keep the negotiated time and place through the closing. Opening the choices prevents independent credit. A fresh draw favors weaker eligible meanings. Resuming a pending turn must preserve the earlier branch. The level book keeps scenario scores separate from words and verbs. After mastering all the scenarios in a tier, return to vocabulary. Only an earned vocabulary level advances that recommendation. A dialogue score alone cannot skip a level.
 
-**Later** · R22 private story outlines, R23 post-mastery Libre, R24 level placement. The manual level selector is for testing. Dictionary classification and the remaining context links are tracked under R29–R32.
+**Later** · R22 private story outlines, R23 post-mastery Libre, R24 level placement and [R83 audio-only dialogue](ROADMAP.md#advanced-dialogue-beyond-level-3). The manual level selector is for testing. Dictionary classification and the remaining context links are tracked under R29–R32.
+
+## Core app journeys
+
+These checks cover features that predate or span several phone requests. The [test record](TEST-STATUS.md) gives their dates and results separately.
+
+| ID | Feature | Success check | State |
+|---|---|---|---|
+| A01 | Home | Start the recommended activity in one tap and resume the earned step after a detour | Live |
+| A02 | Daily goal | Count each graded attempt once across activities, preserve the count after reload and handle a new day | Live |
+| A03 | Guided scenes | Open a scene from search or the picker, change a detail and return to the pending answer | Live |
+| A04 | Search and dictionary | Find a word, inflected verb or activity and return to the same dialogue turn after a lookup | Live |
+| A05 | Map and story | Open a city, inspect a grammar round, progress through a story and retain earlier progress | Live |
+| A06 | Places | Use a venue’s own vocabulary and model phrases, keeping the meaning and verb credit tied to the task | Live |
+| A07 | Cali | Use speaking goals and targeted help, preserve the route and revisit an actual error | Live |
+| A08 | Meeting someone | Vary a meeting by level and length, carrying an agreed change into the closing | Live |
+| A09 | Lexique | Find topics and subcategories with their own artwork and narrow practice to the selected sense | Live |
+| A10 | Private notebook | Add, edit, practise and remove a personal entry without modifying a built-in meaning | Live |
+| A11 | Mode availability | Offer Sprint and dialogue only for eligible pools and honor the selected vocabulary | Live |
+| A12 | Mes mots | Sort familiar words, filter them and keep seen, recognized and recalled evidence separate | Live |
+| A13 | Word placement | Give partial credit, preserve earned progress on retry and use complete cues for contextual words | Live |
+| A14 | Corrections | Revisit the missed component or sentence and retire it after successful recall | Live |
+| A15 | R and RR | Compare the models and listening prompts and release a simulated recording when finished | Live |
+| A16 | Voice input | On simulated speech, accept valid variants, reject ambiguous alternatives and allow a typed retry | Live |
+| A17 | Rewards | Trigger earned milestones only once and honor the sound and spoken encouragement preferences | Live |
+| A18 | Conjugations | Match the reference forms and provide the right supported verb table in practice | Live |
+| A19 | Sentence practice | Vary examples while retaining the target, agreement, translations and round boundaries | Live |
+| A20 | Conversation roles | Permit appropriate follow-ups, a diversion or a natural exit without forcing an unrelated detail | Live |
+| A21 | Word formation | Present a base and a transformation with a valid answer and usable hints | Live |
+| A22 | Themed vocabulary | Keep colors, time, quantities, daily life and running usable in the reviewed examples | Live |
+| A23 | Content authoring | Surface missing inputs, separate likely links from approved ones and let an author preview a new topic | Live |
+| A24 | Progress and backup | Keep earned work on reload and across supported imports while rejecting invalid data | Live |
+
+## Changes to earlier decisions
+
+| Current rule | Earlier assumption and reason for change | Source |
+|---|---|---|
+| Resume the earned step after browsing a higher level | The last screen could displace unfinished learning when the learner only wanted a preview | [R68](REVIEW.md#conversations-and-navigation) supersedes the earlier resume wording in D15 |
+| Shorten the first lesson in an unfamiliar tense when enabled | A shared length of 15 was too long for brand new forms. Placement still covers 15 cells | [R60](REVIEW.md#practice-follow-up--ritmo-1430) qualifies R45 |
+| Treat an omitted written accent as an accepted correction and advance when enabled | Waiting for another confirmation made a recognized answer feel ignored. Real changes of ending still matter | [R61](REVIEW.md#corrections-and-verb-practice) refines R15 |
+| Prepare the actual dialogue draw in one optional lesson | Sending the learner to separate units for several missing forms interrupted the conversation | [R65](REVIEW.md#conversations-and-navigation) updates R04 and V11 |
 
 ## Updating this document
 
-Use the learner’s numbered answer or the review ID as the source. Keep one observable result per line. Update an existing line when its interpretation changes, record the reason if it changes the goal, and reopen it when a test fails. Keep private messages and transcripts out of this public file. A saved decision stays open until the behavior is present, and the original review ID keeps its own release and approval history.
+Update the [test mapping](../data/acceptance.txt) and the affected tests together. Check [current evidence](TEST-STATUS.md) before closing an item. Use the learner’s numbered answer or the review ID as the source. Keep one observable result per line. Update an existing line when its interpretation changes, record the reason if it changes the goal, and reopen it when a test fails. Keep private messages and transcripts out of this public file. A saved decision stays open until the behavior is present, and the original review ID keeps its own release and approval history.

@@ -1,0 +1,156 @@
+# Each row starts with a requirement ID. A bare name is tests/NAME.test.mjs.
+# @name is a mobile flow in scripts/smoke.py. An ID includes its mapped checks.
+# !device and !review keep additional manual checks open. !later has no test yet.
+
+# Detailed checks in the product brief
+V01 verb-progress verb-wall @verb_wall
+V02 verb-wall verb-sheet @verb_wall
+V03 verb-progress verb-wall drill @verb_wall
+V04 verb-wall verb-progress @verb_wall
+V05 verb-wall verb-path @verb_wall
+V06 verb-selection verb-filters @verb_resume
+V07 drill verb-sheet @verb_resume
+V08 roulette-recall memory
+V09 roulette-recall verb-round @verb_wall
+V10 verb-progress verb-prep
+V11 verb-prep @enlaces
+V12 verb-prep @enlaces @paso_pilots
+V13 verb-examples sentences
+D01 guided-pass round-chain @guided_pass
+D02 advance round-chain @continuous_modes
+D03 round-chain running-coverage @guided_pass
+D04 round-chain @next_level
+D05 pace flow guided-pass @guided_retry
+D06 scenario-progress levels @progression @next_level
+D07 scenario-engine @paso_pilots
+D08 scenario-engine frames @paso_pilots
+D09 exchange scenario-engine @enlaces
+D10 scenario-engine scenario-progress
+D11 scenario-progress exchange-ui @next_level
+D12 connections scenario-engine @shared_pain
+D13 exchange-ui exchange intent
+D14 sentence-senses answer-parts ritmo @supporting_words
+D15 topic-lobby next-step @guided_pass @enlaces
+D16 levels round-chain @next_level
+M01 connections related-books @subject_connections
+M02 connections metadata @shared_pain
+M03 metadata scenario-engine @paso_pilots
+M04 metadata taxonomy content-gaps
+M05 sentence-senses gloss
+
+# Phone requests and their clarifications
+R01 V01 V02 V03
+R02 V04 V05
+R03 V06 V07 V08 V09 V13
+R04 V10 V11
+R05 guided-pass @guided_pass
+R06 D02 D05 @round_chain
+R07 sprint-plan rumbo @rumbo @sprint
+R08 rule-data rule-engine @claves
+R09 course @course_jumps
+R10 memory review @seleccion @memoria
+R11 D01 D03 D04
+R12 related-books @subject_connections
+R13 D07 D08 D09 D13
+R14 D14
+R15 correction answer-parts @recall
+R16 M05 gloss puentes @puentes
+R17 group-practice topic-lobby @ritmo @subject_connections
+R18 V12
+R19 audio @sprint !device
+R20 D16
+R21 exchange-ui voice-input @voice_phrases !device
+R22 !later
+R23 !later
+R24 !later
+R25 D15 topic-lobby
+R26 D15 @subject_connections
+R27 D11
+R28 D10 D08
+R29 M04 library dictionary
+R30 dictionary-forms lookup
+R31 M01
+R32 D12 M02
+R33 D05 D06
+R34 M03
+R35 group-practice @paso_small
+R36 audio @sprint !device
+R37 next-step topic-lobby @guided_pass @session_search
+R38 topic-lobby @ritmo
+R39 topic-lobby @guided_pass
+R40 @minimal_settings @compact_navigation @feedback_log
+R41 practice-modes @continuous_modes @minimal_settings
+R42 verb-selection verb-sheet @verb_resume
+R43 verb-path verb-round @verb_wall
+R44 verb-path verb-round verb-progress
+R45 verb-round drill @verb_resume
+R46 verb-followup verb-path @verb_wall
+R47 adaptive-choices quiz sprint-plan
+R48 guided-pass evidence @guided_pass
+R49 guided-pass round-chain @guided_pass @guided_retry
+R50 verb-prep exchange-ui @guided_pass
+R51 measures @guided_pass
+R52 weekday answer-parts
+R53 answer-parts flow-feedback context-attribution
+R54 store review adaptive-review
+R55 coach guided-pass @advice_round @guided_retry
+R56 verb-selection verb-filters @verb_resume @continuous_modes
+R57 verb-sheet verb-followup @verb_resume
+R58 @minimal_settings @verb_resume
+R59 verb-round store @verb_resume
+R60 verb-round @verb_resume
+R61 correction spoken @return_review
+R62 verb-sheet @return_review
+R63 verb-followup @return_review
+R64 verb-followup verb-round
+R65 verb-prep @enlaces @paso_pilots
+R66 exchange-ui scenario-progress @enlaces
+R67 verb-prep @paso_pilots
+R68 next-step guided-pass @guided_pass
+R69 topic-lobby @guided_pass @enlaces
+R70 @guided_pass @subject_connections !device
+R71 adaptive-review review @memoria
+R72 adaptive-review @memoria
+R73 part-practice repairs
+R74 pace flow @round_chain @puentes
+R75 !later
+R76 !later
+R77 !later
+R78 feedback @feedback_log @sprint
+R79 feedback @feedback_log
+R80 content-review topic-brief metadata
+R81 !device
+R82 feedback @feedback_log @return_review @claves
+R83 !later
+
+# Older journeys, shared systems and tooling
+A01 journey next-step @vuelta @rumba @seguir
+A02 daily-goal @vuelta
+A03 journey frames @vuelta @session_search
+A04 search-index lookup @category_search @search_navigation @dialogue_lookup
+A05 course trip chapters @adventure @relief_map
+A06 cafe lesson dialogue venue-flow venue-lines @venue_forms @agil
+A07 coach path @hilo @path_bridge @pista
+A08 meeting exchange @encuentro
+A09 catalog lexicon taxonomy topic-art @mosaico @brujula
+A10 notebook library rotation @notebook @rotacion @familias
+A11 practice-modes venue-sprint @impulso @shared_talk
+A12 memory evidence @palabras @seleccion
+A13 placement cadencia @cadencia
+A14 mistakes coach repairs @pistas @foco
+A15 pronunciation voice-mirror @sonidos
+A16 spoken mic voice-input @voice_phrases
+A17 rewards audio @rituales
+A18 conjugate conditional extra-verbs everyday-verbs @practice
+A19 free-engine flow phrases example-rotation @free_practice @round_chain
+A20 intent social farewell @exercise_dialogue
+A21 word-building word-hints rule-data @claves
+A22 colors-time daily quantities trials running-coverage
+A23 coverage draft-unit preview-subject related subject
+A24 store evidence notebook daily-goal @adventure
+
+# Project practices are reviewed separately from learner-facing software.
+R84 !review
+R85 !review
+R86 !review
+R87 !review

@@ -18,7 +18,7 @@ def run(*command):
     return result.stdout.strip()
 
 
-def verify():
+def verify(check_tests=True):
     # Both tools should send specialists the same brief.
     codex = {p.stem: p for p in (ROOT/'.codex/agents').glob('*.toml')}
     claude = {p.stem: p for p in (ROOT/'.claude/agents').glob('*.md')}
@@ -49,6 +49,10 @@ def verify():
     print(run('node','scripts/metadata.mjs','--check'))
     print(run('node','scripts/audit-replay.mjs'))
     print(run('node','scripts/check-pilots.mjs'))
+    run(sys.executable,'-B','tests/acceptance_test.py')
+    print('Requirement tracking checks OK')
+    if not check_tests:
+        return
     tests = sorted(str(p.relative_to(ROOT)) for p in (ROOT/'tests').glob('*.test.mjs'))
     if not tests:
         raise SystemExit('No test files found')
@@ -66,7 +70,9 @@ def main():
     print((ROOT/'docs/RESUME.md').read_text().strip(), flush=True)
     check = args.check or args.mobile
     print(run('node', 'scripts/content-review.mjs', *(['--check'] if check else [])), flush=True)
+    validation = subprocess.run([sys.executable,'-B','scripts/acceptance.py','check'],cwd=ROOT)
     if check:
+        validation.check_returncode()
         verify()
     if args.mobile:
         # Stream completed flows so a long run can be resumed at the failing one.

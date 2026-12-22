@@ -1,5 +1,7 @@
 # Learner decisions
 
+Plan complex software projects and other substantial computer work by default, then execute and verify when authorized. Keep simple tasks lightweight. Keep [requirements and test history](TESTING.md) in sync.
+
 These are current instructions from the learner. A newer explicit correction wins. Keep unresolved ideas and tester impressions separate. Update the relevant line when a preference changes and retain the reason when it affects implementation. Use [early interviews](CONTEXT.md) for background.
 
 ## Review decisions

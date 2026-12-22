@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Ritmo 1.45.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Ritmo 1.45.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -145,3 +145,10 @@ Each request counts once. Live means available in the installed release. Preview
 ## Future dialogue
 
 - **R83 · Requested · Audio-only dialogue** — [Later, above Level 3 within a unit](ROADMAP.md#advanced-dialogue-beyond-level-3). Check that replay repeats the same Spanish line without advancing the turn or showing text. The learner answers before the conversation moves on.
+
+## Project workflow
+
+- **R84 · Documented · Living requirements** — Track what the learner wants across the app and associate it with observable checks.
+- **R85 · Documented · Test history** — Show the last test date, result and evidence for each outcome. Keep full and targeted runs separate.
+- **R86 · Documented · Regression checks** — Flag missing or stale evidence and preserve the reason when a later decision supersedes a rule.
+- **R87 · Documented · Planning habit** — Plan complex projects by default and keep simple tasks lightweight.
