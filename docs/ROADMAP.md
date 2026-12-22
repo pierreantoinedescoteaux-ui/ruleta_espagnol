@@ -1,7 +1,7 @@
 # Ruleta roadmap
 
 **[Public release • Vuelta 1.39.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
-[Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
+[Review log](REVIEW.md) · [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 

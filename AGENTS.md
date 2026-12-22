@@ -20,6 +20,10 @@ Maintain one implementation per shared behavior. Improve the common engine, comp
 
 ## Route each message
 
+Maintain the [review log](docs/REVIEW.md) alongside the roadmap. On resume, check open IDs. For each feature or fix, record one stable ID per independently testable request as it arrives, including deferred work. Update that entry in place. Keep the request, actual delivery or remaining gap and a short route to verify it within three sentences, five for a major change. Use the section heading for shared status and build. Keep the log public-safe and omit private links, drafts and personal data.
+
+Use Requested, In progress or Partial until the requested scope is available. Separate Preview from Shipped and name the version. Keep unverified device behavior visible. Tests and deployment never grant approval. Only explicit learner sign-off moves an ID to Approved with its version. Reopen the same ID with the reported gap if feedback changes. Keep approved entries compact at the bottom. Sync the log to GitHub with the authorized batch, preserving newer feedback on main. This review convention can be reused in other projects.
+
 Separate independent requests before acting. Treat examples as illustrations of a reusable need unless the learner explicitly restricts the scope. Record the principle, key examples and any rejected suggestions separately. Answer questions directly. Respect corrections, cancellations, relative priority and whether the learner asked for implementation or just an idea. Continue active work unless direction changes. For each durable point, update the smallest relevant entry instead of copying the transcript or recording the same detail everywhere.
 
 | Signal | Destination and action |

@@ -1,5 +1,7 @@
 # Ruleta · Spanish conjugation roulette
 
+**[Review requests and fixes](docs/REVIEW.md)** · Find a change, check where to try it and reply with its ID.
+
 **[Install Ruleta · Vuelta 1.39.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)**
 
 Open the link in Chrome on Android and select **⋮ → Add to Home screen → Install**. In Safari on iPhone, select **Share → Add to Home Screen**. Wait for the first online load to finish before trying it offline.
