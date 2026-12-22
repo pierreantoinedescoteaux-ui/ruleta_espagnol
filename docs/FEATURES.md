@@ -106,7 +106,20 @@ The original first-review checks still apply. A guided pass may use a sentence f
 | R68–70 · Navigation | Explore another tier without losing the guided batch. Return one layer at a time. Find study, adaptive review, available conversations and level filters in one unit. |
 | R71–74 · Memory | Review by word history, add new words before mastery, retry one identifiable missed part and see the intake rate. |
 
-[Check each feature](REVIEW.md#third-phone-review--ritmo-1440). R75–76 are future work. Phone recognition and gestures still need device feedback.
+[Check each feature](REVIEW.md#third-phone-review--ritmo-1440). R75–77 are future work. Phone recognition and gestures still need device feedback.
+
+## Onboarding ideas
+
+Both ideas are saved for later. Neither is part of the current trial.
+
+**R75 · Verb catch-up could come first.** An existing learner could mark familiar regular families and tenses, select some or all irregular verbs, or say “unsure”. Preview the proposed changes and keep measured strengths, weak points and real recall history. This can stand alone.
+
+**R77 · Before a friends-and-family trial, give new learner onboarding its own design session.** Preserve these examples for that discussion.
+
+1. Describe each broad level in a few everyday sentences. A learner might choose “I know some basics, but I’m still a beginner.”
+2. Let people select subjects they feel comfortable speaking about. Ask concrete questions such as “Can you introduce yourself?” and “Can you say where you’re from?” Offer **Yes / No / Unsure** for each, so someone can know one skill without the other.
+3. For an intermediate learner, suggest editable answers. For example, ask whether they already know the regular present, past and future. Let them confirm together or change just the exceptions.
+4. Use confirmed answers to estimate a starting point for related words and potentially dialogues and verb tenses. Keep estimates distinct from demonstrated recall. Decide later how much to infer, how to handle uncertainty and when practice should replace an estimate.
 
 ## What the tests protect
 

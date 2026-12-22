@@ -130,5 +130,6 @@ Each request counts once. Live means available in the installed release. Preview
 
 ### Later
 
-- **R75 · Requested · Onboarding** — Offer optional estimates by family, tense and irregular verb. Keep observed progress and allow “unsure”.
+- **R75 · Requested · Verb catch-up** — Earlier candidate for existing learners. Estimate familiar families, tenses and irregular verbs, with an “unsure” option. Preserve measured progress.
 - **R76 · Requested · Sprint** — Explore timed production while retaining the option to play with choices.
+- **R77 · Requested · New learner onboarding** — Later, before inviting friends and family, run a separate design discussion. Combine an editable level estimate with concrete speaking tasks to suggest starting proficiencies. [Examples and open decisions](FEATURES.md#onboarding-ideas).
