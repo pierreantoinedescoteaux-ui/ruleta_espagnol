@@ -73,3 +73,7 @@ The [second phone interview](PRACTICE-REVIEW.md) covers R36–55, with 17 change
 - Verification of the requirement links found that R06 also needed the automatic transition check D02. Adding that link marked only R06 for retesting. The coverage check now rejects a parent that omits a detail explicitly assigned to it in the product brief.
 - R61 is the short handoff example. The browser simulates *hablo* for *habló*. The correction tests distinguish missing accents from changing the ending in *yo habla* for *yo hablo*. Real device audio remains a separate check.
 - In the [complete rerun](test-runs/2026-12-22T165927Z-full.md) all 115 Node suites and 60 mobile Chromium flows passed. [A19](test-runs/2026-12-22T165927Z-full.md#A19) passed in the full sequence. Device checks, partial delivery and learner approval remain separate in the dashboard. No installed app files changed.
+
+## Installed version · route audit and phone queue
+
+The [selective audit](test-runs/2026-12-22T171732Z-audit.md) passed all 13 selected suites and flows. It reused 128 recent outcomes at their original dates. The [five phone checks](TEST-STATUS.md#à-tester-sur-le-téléphone) and [older feature inventory](OLDER-FEATURES.md) describe 1.45.0. A reported pass is archived against the tested version. The [workflow review](test-runs/2026-12-22T171840Z-review.md) used temporary examples for the archive checks. The installed app and all learner data are unchanged.

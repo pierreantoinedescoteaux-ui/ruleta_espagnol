@@ -103,6 +103,11 @@ Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are t
 - **Prononciation → Sons de l’espagnol.** The [R and RR starter](PHONETICS.md) is in Sonidos. Seek documented Colombian speakers for multiple takes of both sounds in matched words and phrases. Keep the recording private. After learner feedback consider *ll / y* and the range of pronunciations of *j* and *x*. See [source candidates and limits](REUSE.md#pronunciation-candidates).
 - Measure listening choices and let the learner self-check imitation first. Keep recordings ephemeral. Before adding automatic coaching, compare any sound-level model with expert judgments across acceptable Colombian variants and French-speaking learner attempts. Test false corrections, privacy, offline size and latency. Speech-to-text alone cannot grade pronunciation.
 
+### Map and navigation
+
+- R91 trials a suggested path before a full curriculum. Review the six city groups and the balance between core and supplementary forms. When a topic is added, check its actual prerequisites, the new order on an existing save and both unfinished filters. Expand cities and tune the estimate after observing use.
+- R88 keeps [decisions on older features](OLDER-FEATURES.md) separate from removals. Before consolidating two routes, compare their exercises, credits and return behavior. A working route can still be redundant.
+
 ### Personal vocabulary follow-ups
 
 - Later, suggest missing metadata for existing personal cards as well as new imports. Show the proposed changes, leave uncertain fields blank and preserve all supplied values, notes and progress.

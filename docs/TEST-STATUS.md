@@ -8,9 +8,33 @@ A pass applies only to the linked checks. **Retest** marks older evidence after 
 
 **[Last full run · 2026-12-22](test-runs/2026-12-22T165927Z-full.md)** · 175 suites and browser flows · 175 passed · 0 failed · 0 incomplete
 
-**Partial delivery** · [R11](REVIEW.md?plain=1#L42), [R13](REVIEW.md?plain=1#L44), [R14](REVIEW.md?plain=1#L45), [R15](REVIEW.md?plain=1#L25), [R16](REVIEW.md?plain=1#L26), [R29](REVIEW.md?plain=1#L57), [R33](REVIEW.md?plain=1#L61), [R36](REVIEW.md?plain=1#L71), [R50](REVIEW.md?plain=1#L91), [R53](REVIEW.md?plain=1#L94)
+[Latest audit run · 2026-12-22](test-runs/2026-12-22T171732Z-audit.md) · 13 suites and browser flows · 13 passed · 0 failed · 0 incomplete
 
-**Device checks outstanding** · [R19](REVIEW.md?plain=1#L28), [R21](REVIEW.md?plain=1#L29), [R36](REVIEW.md?plain=1#L71), [R70](REVIEW.md?plain=1#L122), [R81](REVIEW.md?plain=1#L142)
+## À tester sur le téléphone
+
+Utilise l’application installée. Envoie le numéro du test, la version et le résultat dans le chat. Précise ce qui a fonctionné ou ce qui a bloqué. Un essai partiel reste dans la liste.
+
+1. [R81](REVIEW.md?plain=1#L142) · **Application installée**
+   Ouvre Ruleta depuis son icône avec Internet. Vérifie la version dans **Réglages**. Ferme l’application, passe en mode avion et rouvre-la. Ta progression doit être intacte. Rétablis ensuite la connexion.
+2. [R19](REVIEW.md?plain=1#L28) · **Musique du Sprint**
+   Lance un **Sprint** avec le son. Essaie le micro, puis la dictée du clavier. Au bilan, touche **Continuer**. Le morceau doit reprendre sans repartir du début.
+3. [R36](REVIEW.md?plain=1#L71) · **Volume du Sprint**
+   Pendant ce même **Sprint**, écoute une réponse puis dicte la suivante. La musique doit rester agréable et laisser la voix bien audible. Essaie aussi après une interruption.
+4. [R21](REVIEW.md?plain=1#L29) · **Voix des dialogues**
+   Active le micro et la lecture automatiques. Ouvre **Course à pied → Dialogues** et réponds à voix haute. Le micro doit attendre la fin de la réplique, puis le dialogue doit avancer.
+5. [R70](REVIEW.md?plain=1#L122) · **Retour et balayage**
+   Cherche **Course à pied**, commence un exercice et reviens en arrière. Tu dois retrouver le thème avant la recherche. Dans le carnet, balaie entre les niveaux puis vers la droite depuis Bronze. Essaie aussi près du bord.
+
+<details>
+<summary>Vérifications réussies sur téléphone · 0</summary>
+
+Aucun résultat confirmé pour cette version.
+
+[Historique de tous les essais](test-runs/)
+
+</details>
+
+**Partial delivery** · [R11](REVIEW.md?plain=1#L42), [R13](REVIEW.md?plain=1#L44), [R14](REVIEW.md?plain=1#L45), [R15](REVIEW.md?plain=1#L25), [R16](REVIEW.md?plain=1#L26), [R29](REVIEW.md?plain=1#L57), [R33](REVIEW.md?plain=1#L61), [R36](REVIEW.md?plain=1#L71), [R50](REVIEW.md?plain=1#L91), [R53](REVIEW.md?plain=1#L94)
 
 | Area | Tracked | Automated passes | Device or review pending | Future |
 |---|---:|---:|---:|---:|
@@ -19,7 +43,7 @@ A pass applies only to the linked checks. **Retest** marks older evidence after 
 | Practice and dialogue · answers 4–8 | 16 | 16 | 0 | 0 |
 | Data and generation | 5 | 5 | 0 | 0 |
 | Verbs · answers 1–3 | 13 | 13 | 0 | 0 |
-| Project workflow | 4 | 0 | 0 | 0 |
+| Project workflow | 7 | 0 | 0 | 0 |
 
 Some checks overlap. For example, the verb wall is one request with separate checks for recommendations, rings and pronoun progress. A passed simulation can still need a phone check.
 
@@ -35,7 +59,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R06](REVIEW.md?plain=1#L41) · Pace | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R06) | — |
 | [R07](REVIEW.md?plain=1#L21) · Sprint variety | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R07) | — |
 | [R08](REVIEW.md?plain=1#L22) · Rules | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R08) | — |
-| [R09](REVIEW.md?plain=1#L23) · Skip ahead | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R09) | — |
+| [R09](REVIEW.md?plain=1#L23) · Skip ahead | Live | [2026-12-22 · Pass](test-runs/2026-12-22T171732Z-audit.md#R09) | — |
 | [R10](REVIEW.md?plain=1#L24) · Review across topics | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R10) | — |
 | [R11](REVIEW.md?plain=1#L42) · Keep the same words | Partial | [2026-12-22 · Examples passed](test-runs/2026-12-22T165927Z-full.md#R11) | — |
 | [R12](REVIEW.md?plain=1#L43) · Related vocabulary | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R12) | — |
@@ -45,9 +69,9 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R16](REVIEW.md?plain=1#L26) · Tap to translate | Partial | [2026-12-22 · Examples passed](test-runs/2026-12-22T165927Z-full.md#R16) | — |
 | [R17](REVIEW.md?plain=1#L27) · Shared topic screen | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R17) | — |
 | [R18](REVIEW.md?plain=1#L37) · Return from a lesson | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R18) | — |
-| [R19](REVIEW.md?plain=1#L28) · Sprint music | Phone check | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R19) | Device needed |
+| [R19](REVIEW.md?plain=1#L28) · Sprint music | Phone check | [2026-12-22 · Pass](test-runs/2026-12-22T171732Z-audit.md#R19) | Device needed |
 | [R20](REVIEW.md?plain=1#L46) · Coverage by level | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R20) | — |
-| [R21](REVIEW.md?plain=1#L29) · Dialogue playback | Phone check | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R21) | Device needed |
+| [R21](REVIEW.md?plain=1#L29) · Dialogue playback | Phone check | [2026-12-22 · Pass](test-runs/2026-12-22T171732Z-audit.md#R21) | Device needed |
 | [R22](REVIEW.md?plain=1#L50) · Personal stories | Requested | — | — |
 | [R23](REVIEW.md?plain=1#L51) · Libre after mastery | Requested | — | — |
 | [R24](REVIEW.md?plain=1#L52) · Placement | Requested | — | — |
@@ -62,7 +86,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R33](REVIEW.md?plain=1#L61) · Adaptive progression | Partial | [2026-12-22 · Examples passed](test-runs/2026-12-22T165927Z-full.md#R33) | — |
 | [R34](REVIEW.md?plain=1#L62) · Data checks | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R34) | — |
 | [R35](REVIEW.md?plain=1#L63) · Small rounds | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R35) | — |
-| [R36](REVIEW.md?plain=1#L71) · Sprint volume | Partial | [2026-12-22 · Examples passed](test-runs/2026-12-22T165927Z-full.md#R36) | Device needed |
+| [R36](REVIEW.md?plain=1#L71) · Sprint volume | Partial | [2026-12-22 · Examples passed](test-runs/2026-12-22T171732Z-audit.md#R36) | Device needed |
 | [R37](REVIEW.md?plain=1#L72) · One route | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R37) | — |
 | [R38](REVIEW.md?plain=1#L73) · Book | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R38) | — |
 | [R39](REVIEW.md?plain=1#L74) · Levels | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R39) | — |
@@ -96,7 +120,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R67](REVIEW.md?plain=1#L119) · Running title | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R67) | — |
 | [R68](REVIEW.md?plain=1#L120) · Resume | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R68) | — |
 | [R69](REVIEW.md?plain=1#L121) · Subject actions | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R69) | — |
-| [R70](REVIEW.md?plain=1#L122) · Navigation | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R70) | Device needed |
+| [R70](REVIEW.md?plain=1#L122) · Navigation | Live | [2026-12-22 · Pass](test-runs/2026-12-22T171732Z-audit.md#R70) | Device needed |
 | [R71](REVIEW.md?plain=1#L126) · Review difficulty | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R71) | — |
 | [R72](REVIEW.md?plain=1#L127) · New words | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R72) | — |
 | [R73](REVIEW.md?plain=1#L128) · One missing word | Live | [2026-12-22 · Pass](test-runs/2026-12-22T165927Z-full.md#R73) | — |
@@ -193,7 +217,10 @@ Some checks overlap. For example, the verb wall is one request with separate che
 
 | Feature | Delivery | Last automated check | Other evidence |
 |---|---|---|---|
-| [R84](REVIEW.md?plain=1#L151) · Living requirements | Documented | — | [2026-12-22 · Pass](test-runs/2026-12-22T165945Z-review.md#R84) |
-| [R85](REVIEW.md?plain=1#L152) · Test history | Documented | — | [2026-12-22 · Pass](test-runs/2026-12-22T165945Z-review.md#R85) |
-| [R86](REVIEW.md?plain=1#L153) · Regression checks | Documented | — | [2026-12-22 · Pass](test-runs/2026-12-22T165945Z-review.md#R86) |
-| [R87](REVIEW.md?plain=1#L154) · Planning habit | Documented | — | [2026-12-22 · Pass](test-runs/2026-12-22T165945Z-review.md#R87) |
+| [R84](REVIEW.md?plain=1#L151) · Living requirements | Documented | — | [2026-12-22 · Pass](test-runs/2026-12-22T171840Z-review.md#R84) |
+| [R85](REVIEW.md?plain=1#L152) · Test history | Documented | — | [2026-12-22 · Pass](test-runs/2026-12-22T171840Z-review.md#R85) |
+| [R86](REVIEW.md?plain=1#L153) · Regression checks | Documented | — | [2026-12-22 · Pass](test-runs/2026-12-22T171840Z-review.md#R86) |
+| [R87](REVIEW.md?plain=1#L154) · Planning habit | Documented | — | [2026-12-22 · Pass](test-runs/2026-12-22T171840Z-review.md#R87) |
+| [R88](REVIEW.md?plain=1#L155) · Older features | Documented | — | [2026-12-22 · Pass](test-runs/2026-12-22T171840Z-review.md#R88) |
+| [R89](REVIEW.md?plain=1#L156) · Selective audit | Documented | — | [2026-12-22 · Pass](test-runs/2026-12-22T171840Z-review.md#R89) |
+| [R90](REVIEW.md?plain=1#L157) · Phone checklist | Documented | — | [2026-12-22 · Pass](test-runs/2026-12-22T171840Z-review.md#R90) |
