@@ -252,6 +252,9 @@ function unitButton(unit,next){
 }
 export function renderUnitMap(st,select,chooseTense,view){
   const map=document.getElementById('v-map');
+  // Search moves between page headers. A filter or a closed lesson can
+  // repaint this view without triggering the router that normally moves it.
+  const search=map.querySelector('#app-search');
   const rows=unitPath(st);
   const {groups,next,shown}=routeView(rows,view.filter);
   const current=next?.city ?? groups.findIndex(g=>g.units.length);
@@ -268,6 +271,7 @@ export function renderUnitMap(st,select,chooseTense,view){
       <p><b>Verbes</b> · Bronze quand tu peux avancer, Argent après rappel de chaque personne, Or après mémorisation durable.</p>
       <p>À finir regroupe les unités sans médaille d’or.</p>
     </details>`;
+  if(search)map.querySelector('.atlas > div').append(search);
   const controls=map.querySelector('.unit-head');
   const filter=controls.querySelector('select');
   filter.value=view.filter;

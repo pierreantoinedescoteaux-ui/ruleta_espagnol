@@ -3569,6 +3569,28 @@ def unit_routes(page,url):
     page.click('.route-swap[href="#carte"]')
     page.wait_for_selector('[data-path="run"]')
 
+    # Repainting the map on a filter or lesson close used to discard the
+    # shared search control. Lexique then opened blank on the next tap.
+    page.evaluate('navigator.serviceWorker.register("sw.js").then(()=>true)')
+    page.wait_for_function('navigator.serviceWorker.controller !== null')
+    page.context.set_offline(True)
+    page.reload()
+    page.select_option('.unit-head select','unfinished')
+    page.wait_for_selector('.atlas #app-search')
+    page.click('[data-path=run]')
+    page.wait_for_selector('.subject-home .lobby-start')
+    page.keyboard.press('Escape')
+    page.wait_for_selector('[data-path=run]:focus')
+    page.wait_for_selector('.atlas #app-search')
+    page.click('#tabs [data-v=lexicon]')
+    page.click('.add-word')
+    page.fill('[name=es]','mochila')
+    assert page.input_value('[name=fr]').lower() == 'sac à dos'
+    page.click('.notebook-save')
+    page.wait_for_selector('.lex-target[open]')
+    page.reload()
+    assert page.evaluate("JSON.parse(localStorage.getItem('ruleta.v1')).notebook.cards.some(c=>c.es==='mochila')")
+
 
 def notebook_handoff(page,url):
     import json
