@@ -36,7 +36,7 @@ Aucun résultat confirmé pour cette version.
 
 | Area | Tracked | Automated passes | Device or review pending | Future |
 |---|---:|---:|---:|---:|
-| Phone requests | 88 | 80 | 5 | 7 |
+| Phone requests | 89 | 80 | 5 | 8 |
 | Core app journeys | 24 | 24 | 0 | 0 |
 | Practice and dialogue · answers 4–8 | 16 | 16 | 0 | 0 |
 | Data and generation | 5 | 5 | 0 | 0 |
@@ -137,6 +137,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R93](REVIEW.md?plain=1#L163) · Practise my words | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T191157Z-full.md#R93) | — |
 | [R94](REVIEW.md?plain=1#L164) · Complete missing fields | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T191157Z-full.md#R94) | — |
 | [R95](REVIEW.md?plain=1#L168) · Map music | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T191157Z-full.md#R95) | — |
+| [R96](REVIEW.md?plain=1#L172) · Guitar theme | Requested | — | — |
 
 ## Core app journeys
 

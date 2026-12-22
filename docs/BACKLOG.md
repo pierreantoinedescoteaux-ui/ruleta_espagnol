@@ -127,3 +127,7 @@ Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are t
 ## Ongoing
 
 - Make every new destination searchable, tag every new card and test Back. Keep backup compatibility, offline checks and licensing records. Use the [search checklist](ARCHITECTURE.md#search-and-navigation).
+
+### Optional sound direction
+
+- [ ] [R96 · Guitar theme](SOUND.md#camino-de-montaña). Compare the separate listening sketch with the first Atlas track. Keep the map switch independent from the creative decision. A finished looping theme can wait until the direction is settled.

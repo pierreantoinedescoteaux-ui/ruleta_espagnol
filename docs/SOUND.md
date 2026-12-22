@@ -55,3 +55,14 @@ Par défaut, le jeu garde la bulle et le son bref. Avec « Encouragements parlé
 La lecture du modèle passe en premier. La récompense peut attendre jusqu’à six secondes avant de laisser uniquement la bulle si la lecture dure encore. Une bonne réponse orale courte passe directement au mot suivant une fois la lecture terminée. Aux étapes vocales, le passage automatique attend aussi la fin du bref encouragement. Le bouton Continuer reste disponible. Une nouvelle action, une autre fenêtre ou la mise en arrière-plan annule la récompense en attente. Le micro et les effets désactivés coupent le son. Le réglage de musique reste séparé.
 
 Pour vérifier sur téléphone, activer Réglages → Audio → Encouragements parlés et écouter chaque voix. Ouvrir Mémoire, répondre correctement au micro, puis attendre la fin de la lecture. Vérifier que la voix correspond à la bulle et se termine avant le retour du micro. Recommencer avec les effets coupés, puis avec le passage rapide et le bouton Continuer. Dans le Sprint, vérifier aussi la reprise du rythme après le modèle parlé.
+
+## Camino de montaña
+
+R96 is a low-priority listening trial. The Atlas 1.46.1 backing kept the same harmony and beat as the home music, and the learner wanted more of a sense of travelling in Colombia. The first version felt too much like waiting-room music. One unidentified sound suggested an old video game. Do not assume which sound caused it.
+
+The separate 41-second sketch uses a new 6/8 melody, contrasting groups of two and three, steel-string lead, nylon accompaniment and brushed rhythm. It uses sampled individual notes with a programmed performance. The old clave and high transposed melody are absent. The old-sound comparison isolates the wooden click at 0 s, hand drums at 4 s, bass and chords at 8 s, and high melody at 12 s.
+
+1. Does this guitar piece feel closer, or does it still sound synthetic?
+2. If a sound in the old clip stands out, which number is it? 1 wooden click, 2 hand drums, 3 bass and chords, 4 high melody. No need to identify it if unsure.
+
+The steel-string samples are from [FSS Steel-String Acoustic Guitar](https://freepats.zenvoid.org/Guitar/steel-acoustic-guitar.html#FSS), FlameStudios Seagull recordings via FreePats, 2020-05-21. The bank uses GPL v3 or later with the [composition exception](https://freepats.zenvoid.org/licenses.html#GPL_exception). The nylon source is listed above. Neither the sample bank nor this trial recording is bundled. Before integration, assess the music on phone speakers, create a seamless loop, preserve the optional world switch and check dialogue, volume and offline size.

@@ -166,3 +166,7 @@ Each request counts once. Live means available in the installed release. Preview
 ## Atlas music · 1.46.1 under review
 
 - **R95 · Preview · Map music** — Turn on **Musique · Monde**, then open **Carte**. The guitar carries the beat into the map with lighter percussion, pauses for practice and resumes on return. With world music off the map stays quiet.
+
+## Music direction · listening trial
+
+- **R96 · Requested · Guitar theme** — The first Atlas arrangement felt too similar to the original and one sound felt electronic. Try a more adventurous Colombian guitar feel. *Camino de montaña* is a [separate listening sketch](SOUND.md#camino-de-montaña), with no change to installed music or Sprint.
