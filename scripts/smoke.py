@@ -821,8 +821,12 @@ def free_practice(page, url):
     page.click('#free-topics [data-free=run]')
     subject_mode(page,'mix')
     flow_mode(page, 'words')
-    answers = page.evaluate("""async()=>Object.fromEntries(
-        (await import('./js/free-data.js')).packs.find(p=>p.id==='run').items.map(x=>[x.fr,x.es]))""")
+    answers = page.evaluate("""async()=>{
+        const {wordCue} = await import('./js/word-cue.js');
+        const {items} = (await import('./js/free-data.js')).packs.find(p=>p.id==='run');
+        return Object.fromEntries(items.map(c=>[wordCue(c).prompt,c.es]));
+    }""")
+    assert answers['tous les dimanches'] == 'los domingos'
     studied = set()
     # Assisted choices can be repeated before the fifth distinct card.
     for _ in range(10):
