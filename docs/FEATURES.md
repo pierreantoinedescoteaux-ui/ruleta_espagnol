@@ -1,8 +1,10 @@
 # Ruleta feature checklist
 
-**Installed · Vuelta 1.39.0** · **Private trial · Ritmo 1.41.2** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Vuelta 1.39.0** · **Private trial · Ritmo 1.42.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for the phone review. Each line describes what a learner should be able to do. **Ready** means available to try in the preview, **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
+
+## First phone review · 44 checks
 
 | Area | Live or ready | Partial | Phone check |
 |---|---:|---:|---:|
@@ -78,6 +80,18 @@ The French cue is automatic in eligible Roulette practice. The trial requires pr
 | M03 · R34 | Rebuild the linked catalog, template and slot data from the same sources as the app. Each of the eight generated scenarios must have two compatible choices per slot, Spanish and French and supported verb forms | Ready |
 | M04 · R29 | Give each active study card a meaning, class, path and example. Keep unknown dictionary classifications in an explicit review queue | Ready |
 | M05 · R16 | Use the same sense for a tap and sentence credit. Distinguish *a paso suave* from *paso* as a verb and *llevo dos horas* from carrying an object. Ambiguous readings remain possible | Partial |
+
+## Second phone review · 20 requests
+
+The [review log](REVIEW.md#second-phone-review--ritmo-1420) has a phone test for each ID. The [selection guide](MECHANISMS.md) explains the settings, thresholds and exceptions. These counts describe this batch only. Preview means available for a trial.
+
+| Area | Preview | Partial | Acceptance |
+|---|---:|---:|---|
+| Sound and navigation · R36–41 | 5 | 1 | Start from search, a related link or Home. Reach one subject and a level-filtered book. Change settings without losing the current exercise. Verify audio focus on Android. |
+| Verbs · R42–46 | 5 | 0 | Start all regular families in one tense. Test each person, contrast exceptional forms and review previously practised verbs. Advance without erasing weak forms. |
+| Practice and feedback · R47–55 | 7 | 2 | Teach new meanings before choices. Carry the set into recall. Prefer familiar dialogue material. Attribute supported errors individually and recommend repair after low scores. Unmapped language remains a gap. |
+
+The original first-review checks still apply. A guided pass may use a sentence fallback when the recalled meanings lack a matching conversation. A placement test can advance a learner before full retention.
 
 ## What the tests protect
 

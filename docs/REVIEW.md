@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Vuelta 1.39.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · **Private trial · Ritmo 1.41.2** · [Product checks](FEATURES.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Vuelta 1.39.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · **Private trial · Ritmo 1.42.0** · [Product checks](FEATURES.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -25,7 +25,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R15 · Partial · Fair grading** — In **De mémoire**, add the correct article or omit an accent. Try *el castillo*, *al castillo* and *en la castillo* for the noun. The last should show *en el castillo* as a correction. Some older exercises still handle supporting errors differently.
 - **R16 · Partial · Tap to translate** — Tap *disfruta*, *llegó* or *esperando*. Compare *paso* in *a paso suave*, *llevo* with a duration and *camino* after an article. Taps and sentence evidence share reviewed readings. Some older displays and ambiguous words still need review.
 - **R17 · Preview · Shared topic screen** — Compare **Émotions**, **Course à pied** and **À la salle de sport**. All open on progress and one primary practice action. Advanced tools keep their own controls.
-- **R19 · Phone check · Sprint music** — In **Vuelta → Sprint**, speak, use phone dictation and continue. Listen for music restarting or going silent.
+- **R19 · Phone check · Sprint music** — Music and characters confirmed in the phone trial. The mic seems better. Check dictation, narration and continuing without a restart before closing this item.
 - **R21 · Phone check · Dialogue playback** — In **Ritmo → Dialogues**, check that the partner speaks, the mic waits and the dialogue advances. Browser simulation cannot verify Android audio focus.
 
 ### Verb progression
@@ -61,3 +61,36 @@ Each request counts once. Live means available in the installed release. Preview
 - **R33 · Partial · Adaptive progression** — Set **Réglages → Rythme adaptatif**. Practice adjusts the new-word budget after recall, sentences and short dialogues. A mastered Bronze set and an earned word level bring **Mots · Niveau 2** to the top. After two misses on a harder scenario, try the easier suggestion or replay. Music tempo stays unchanged.
 - **R34 · Preview · Data checks** — Compare [the slot example](CONNECTIONS.md) and the three Bronze pilots. Each batch checks the Spanish and French surfaces, associated meanings and supported forms. The inspection export separates template links from general category membership.
 - **R35 · Preview · Small rounds** — In a narrow vocabulary list, practise the words and move to the same set in **De mémoire**. A list with two eligible cards can end after two questions even when the normal size is 15.
+
+## Second phone review · Ritmo 1.42.0
+
+**17 available in preview · 3 partial · 20 tracked**. The installed release remains Vuelta. [How selection and scoring work](MECHANISMS.md) · [Product checks](FEATURES.md)
+
+### Sound and navigation
+
+- **R36 · Partial · Sprint volume** — The backing track is a little louder. On Android compare narration, the in-app mic, keyboard dictation and **Continuer**. Device interruptions still need checking.
+- **R37 · Preview · One route** — Search for *running*, start **Course à pied**, then use **Reprendre** on Home. Tap the title instead for the overview. The older mini-course remains separate.
+- **R38 · Preview · Book** — Open **Parties du corps**. Tap **Mots** or **Verbes** for the filtered list. The unit-wide verb list stays out of the question.
+- **R39 · Preview · Levels** — In **Course à pied**, compare **Tous** with each medal. Check the counts and scroll to related topics.
+- **R40 · Preview · Navigation** — In a round, try back, dictionary, menu and the bottom-right **?**. Open help midway through typing and return to your draft.
+- **R41 · Preview · Controls** — Open **Réglages → Pratique** for the shared length. During a topic round, open **☰ → Exercices**, combine choices and recall, then resume. Sprint stays separate.
+
+### Verb progression
+
+- **R42 · Preview · All regulars** — Open **Verbes**, keep or change the tense and tap **Tous les réguliers**. Compare the three endings. Try the same shortcut inside a family.
+- **R43 · Preview · Skip ahead** — **Tester mes acquis** covers 15 forms. Get 14 independently and check the next recommendation. Long-term mastery still takes later recall.
+- **R44 · Preview · Exceptions** — Try *hacer* in the present. Contrast *hago* and *haces*. A regular answer cannot earn the exception. Adjust the default one-in-three contrast under **Pratique**.
+- **R45 · Preview · Round length** — Set 15 and try an ordinary drill. Check coverage across persons, followed by French cues when eligible. A short lesson, a test or a completed set can end differently.
+- **R46 · Preview · Review and next** — After starting several verbs, tap **Réviser mes verbes**. Check the mixture of weak and retained forms. A strong practice result suggests another tense or verb.
+
+### Learning and correction
+
+- **R47 · Preview · Distractors** — Compare choices for a new and a familiar word in ordinary practice and Sprint. Look for plausible peers. Some questions have fewer safe options.
+- **R48 · Preview · Introductions** — Start **Apprendre**. Read up to four bilingual cards at a time. The Spanish models disappear for the quiz. The same meaning in another topic shares the history.
+- **R49 · Preview · One pass** — At 15, try up to eight meanings twice, first as choices and then from memory. Reopen partway through. Familiarity and recent misses adjust the next mix. Where no exchange fits, a sentence can follow.
+- **R50 · Partial · Unfamiliar replies** — In a dialogue, try an underlined French cue, listen and finish the same turn. Supported terms and verb lessons are available. Unmapped expressions can still lack help.
+- **R51 · Preview · Measures** — Compare *dos kilómetros* and *cinco kilómetros*. Practised number and unit combinations are reused without a new introduction. Variation is limited to reviewed distances and durations.
+- **R52 · Preview · Sunday** — Translate *tous les dimanches* as *los domingos*. A single *el domingo* has a different prompt. Earlier progress is preserved.
+- **R53 · Partial · Sentence credit** — Try *yo siempre correr los domingos y tú*. Check the verb correction and keep credit for *los domingos*. Edit identified parts when needed. Open wording can remain ambiguous.
+- **R54 · Preview · Slips** — Compare one slip on a retained item with repeated misses. Check that the first schedules another look and the later ones have more impact.
+- **R55 · Preview · Low score** — At 5/14, look for review first. A guided pass offers one focused retry below target. A second weak result waits for a choice.
