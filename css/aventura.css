@@ -100,6 +100,14 @@
 @media(prefers-reduced-motion:no-preference) {
   .cheer[data-dance]::before {animation:bailar .9s steps(16,jump-none) both}
 }
+.cheer.local-performer[data-dance]::before {
+  background:var(--performer) center / contain no-repeat;
+  aspect-ratio:1; width:min(19vw,72px); animation:none;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .cheer.local-performer[data-dance]::before {animation:saludo .85s ease-in-out both;transform-origin:50% 95%}
+  @keyframes saludo { 24% {transform:rotate(-9deg)} 48% {transform:translateY(-5px) rotate(7deg)} 76% {transform:rotate(-3deg)} }
+}
 #v-play #ask-verb button {min-height:44px;font-size:15px;padding:6px 9px}
 @media (max-width:490px) {
   #v-play .practice-tools #btn-guide {gap:5px;padding-right:0}

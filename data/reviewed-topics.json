@@ -37,7 +37,7 @@
   {
     "id": "theme-7",
     "title": "Les verbes de A à Z",
-    "fingerprint": "c061ee71f0779ca94622fbb519de24a18679f8bfca36da796cc9624528f2e9c9"
+    "fingerprint": "25498f9294dd1b77e9c1a177ea75b5fed77a438e7f7f4d87e45cf9c4a63eb677"
   },
   {
     "id": "theme-8",
@@ -72,7 +72,7 @@
   {
     "id": "theme-14",
     "title": "Au restaurant",
-    "fingerprint": "5f9116c142843f7c1a395a97d676ebaf2cc24037f4ba31370f5c0f62dd3f062d"
+    "fingerprint": "35d662a2617b123f27faf2709bbcc6866f0591a1ca7a890d4e412aefe930807c"
   },
   {
     "id": "theme-15",
@@ -87,7 +87,7 @@
   {
     "id": "theme-17",
     "title": "Au café à Cartagena",
-    "fingerprint": "7bdcd2cc7045206c8a58ffd492b96af32a81740cc50f16a733640b366a14176c"
+    "fingerprint": "378792e020b038bd177829c9f23dbbbf741b3679001c6e68bd2920c99e87ce86"
   },
   {
     "id": "theme-18",
@@ -112,17 +112,17 @@
   {
     "id": "theme-22",
     "title": "Course à pied",
-    "fingerprint": "ad5a4a890e29c7b81b057ca551378d700183aabb088292f6521416fc83572008"
+    "fingerprint": "3769a1c57431a4484776a5a737488297ee1eb1be75e89ab8d877e5520178181a"
   },
   {
     "id": "theme-23",
     "title": "Émotions",
-    "fingerprint": "c781b8c1d6bad6bad2ac12dddc49571e819c269dc006e60fa6bc33dc055bd405"
+    "fingerprint": "6f6e00bf2ee7e1132c4b86ebc21abc51cfa66420aec4e7a3fa5a36969512a07d"
   },
   {
     "id": "theme-24",
     "title": "Au café",
-    "fingerprint": "00e11958b871ea0b71692460af442cde2aa436b341cd8950f291d45f9fa4b09b"
+    "fingerprint": "cf58e571290ee3bec58f27970f13cf032a652b97082ceb9d6046b86d3126c418"
   },
   {
     "id": "theme-25",
@@ -132,7 +132,7 @@
   {
     "id": "collection-emotions",
     "title": "Goûts et émotions",
-    "fingerprint": "46d6c57e230fbf9818bd9b48f2473672f24d032e83b96de4d065b70b0edd02ef"
+    "fingerprint": "294cf89a393bb485ad74a3106951400336178cd1d22aec48dbae2a073804bf13"
   },
   {
     "id": "collection-plein-air",
@@ -147,7 +147,7 @@
   {
     "id": "collection-course",
     "title": "Courir ensemble",
-    "fingerprint": "3ba1d928d0ab2ee4a9b145b9db85eb947273bdb5b9bc26e80c17c9adf9da050c"
+    "fingerprint": "02d1d07189798e9779d571b5a9dfd19179d28b880d707e5dddb6afef17b75ed5"
   },
   {
     "id": "theme-26",
@@ -157,12 +157,12 @@
   {
     "id": "theme-27",
     "title": "Nombres et quantités",
-    "fingerprint": "73cf5d6431a729ab7814f34f8088d11d2adf2a1b06e4f16a670a881f6add5104"
+    "fingerprint": "ff5e797580e6767e96b84eb8ca26c3765efe20be25bc7cca2b4b5935f2b3920c"
   },
   {
     "id": "theme-28",
     "title": "Mon quartier et mes proches",
-    "fingerprint": "279ea572deebdf4cc7594b212635219a8008c2f786828103c0e826bde1d0d613"
+    "fingerprint": "95a41af2384dbc009efe21094ebffb740cfab9d2aa3bd2450e9452cdafb9afc6"
   },
   {
     "id": "theme-29",
@@ -173,5 +173,10 @@
     "id": "theme-30",
     "title": "Faire connaissance à Cali",
     "fingerprint": "e649b7ed8abd9d79a341dc256746485672873bee08e6aacde20cce2d33c9a2f7"
+  },
+  {
+    "id": "theme-31",
+    "title": "Au marché",
+    "fingerprint": "57f14c19d13d6f3ab86fbbf1530115e947cb222bf35e6caf79f6d18767f42c42"
   }
 ]

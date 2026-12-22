@@ -14,7 +14,7 @@ DIGESTS = {
 }
 # Offsets are specific to Princeton WordNet 3.0 nouns.
 ROOTS = {"animal": "00015388", "bird": "01503061", "mammal": "01861778",
-         "insect": "02159955", "body": "05220461"}
+         "insect": "02159955", "body": "05220461", "fruit": "07705931"}
 
 
 def key(text):
@@ -65,6 +65,7 @@ def main():
     parser.add_argument("directory", type=Path, help="Directory with the three pinned data files")
     parser.add_argument("--show", choices=ROOTS, help="Print evidence per dictionary row")
     parser.add_argument("--words", nargs="+", help="Limit the displayed rows to these Spanish words")
+    parser.add_argument("--candidates", type=Path, help="Create an external JSONL evidence queue, never live cards")
     args = parser.parse_args()
     for name, digest in DIGESTS.items():
         if sha256((args.directory / name).read_bytes()).hexdigest() != digest:
@@ -76,6 +77,22 @@ def main():
     data = json.loads(text.split("export const entries = ", 1)[1].strip().removesuffix(";"))
     nouns = [(entry[0], entry[1]) for entry in data if entry[2] == "n"]
     print(f"{len(nouns)} dictionary noun rows, {sum(key(e) in es for e, _ in nouns)} Spanish noun hits")
+    if args.candidates:
+        # Emit each sense once. Resolve nested branches to the narrowest match.
+        # Neither language alone is enough, even if the requested topic fits.
+        suggested = 0
+        with args.candidates.open("x", encoding="utf8") as out:
+            for spanish, french in nouns:
+                pair = es.get(key(spanish), set()) & fr.get(key(french), set())
+                inside = [name for name, group in groups.items() if pair & group]
+                leaves = [name for name in inside if not any(groups[other] < groups[name] for other in inside)]
+                reason = ("no-pair" if not pair else "ambiguous" if len(pair)>1 else
+                          "outside" if not leaves else "overlap" if len(leaves)>1 else "candidate")
+                row = {"sense":[spanish, french, "n"], "status":reason, "branches":leaves,
+                       "synsets":sorted(pair)}
+                out.write(json.dumps(row, ensure_ascii=False)+"\n")
+                suggested += reason == "candidate"
+        print(suggested, "single-sense suggestions, all require review")
     selected = {key(word) for word in args.words or []}
     print("category\tSpanish hits\tsingle\tmultiple\telsewhere\tno pair")
     for name, members in groups.items():

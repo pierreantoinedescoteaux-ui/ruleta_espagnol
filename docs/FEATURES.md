@@ -189,3 +189,9 @@ A **unit** points to an existing practice screen. A topic can be a vocabulary ca
 ## Updating this document
 
 Update the [test mapping](../data/acceptance.txt) and the affected tests together. Check [current evidence](TEST-STATUS.md) before closing an item. Use the learner’s numbered answer or the review ID as the source. Keep one observable result per line. Update an existing line when its interpretation changes, record the reason if it changes the goal, and reopen it when a test fails. Keep private messages and transcripts out of this public file. A saved decision stays open until the behavior is present, and the original review ID keeps its own release and approval history.
+
+## Importing content · local trial
+
+[Batch audit and decision](EXPANSION.md) · [R98–101](REVIEW.md#content-expansion--1480-local-trial)
+
+A suggestion becomes a practice card only after review of the exact bilingual meaning, independent usage, example and permitted role. Importing the same batch twice produces identical data. Adding a stop preserves IDs, earlier medals and private learning records. A generated conversation opens from its own unit offline, follows the chosen product and alternatives, and can resume after a branch. The market seller appears at five successes with a static option for reduced motion.

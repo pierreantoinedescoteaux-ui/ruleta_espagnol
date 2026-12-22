@@ -8,6 +8,8 @@ A pass applies only to the linked checks. **Retest** marks older evidence after 
 
 **[Last full run · 2026-12-22](test-runs/2026-12-22T201404Z-full.md)** · 182 suites and browser flows · 182 passed · 0 failed · 0 incomplete
 
+[Latest audit run · 2026-12-22](test-runs/2026-12-22T201536Z-audit.md) · 6 suites and browser flows · 6 passed · 0 failed · 0 incomplete
+
 ## À tester sur le téléphone
 
 Utilise l’application installée. Envoie le numéro du test, la version et le résultat dans le chat. Précise ce qui a fonctionné ou ce qui a bloqué. Un essai partiel reste dans la liste.
@@ -132,7 +134,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R81](REVIEW.md?plain=1#L142) · Installed app | Live | — | Device needed |
 | [R82](REVIEW.md?plain=1#L143) · Searchable references | Live | [2026-12-22 · Pass](test-runs/2026-12-22T201404Z-full.md#R82) | — |
 | [R83](REVIEW.md?plain=1#L147) · Audio-only dialogue | Requested | — | — |
-| [R91](REVIEW.md?plain=1#L161) · Unit map | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T201404Z-full.md#R91) | — |
+| [R91](REVIEW.md?plain=1#L161) · Unit map | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T201536Z-audit.md#R91) | — |
 | [R92](REVIEW.md?plain=1#L162) · Personal sheets | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T201404Z-full.md#R92) | — |
 | [R93](REVIEW.md?plain=1#L163) · Practise my words | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T201404Z-full.md#R93) | — |
 | [R94](REVIEW.md?plain=1#L164) · Complete missing fields | Preview | [2026-12-22 · Pass](test-runs/2026-12-22T201404Z-full.md#R94) | — |

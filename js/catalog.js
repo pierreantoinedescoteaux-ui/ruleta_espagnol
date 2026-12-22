@@ -179,9 +179,12 @@ export const places = [
 ];
 
 // Keep existing topic positions stable for browser history.
-export const topics = [...groups, ...grammarGroups, ...wordGroups, ...vocabGroups, cafe, gym, ...natureGroups,
+import { batches } from './content-batches.js';
+import { appendBatches } from './batch-registry.js';
+export const baseTopics = [...groups, ...grammarGroups, ...wordGroups, ...vocabGroups, cafe, gym, ...natureGroups,
   ...packs.map(pack=>({...pack,pack:pack.id,intro:'Pratique libre · '+pack.items.length+' fiches'})), colorGroup, timeTopic, quantityTopic, dailyTopic,
   hikingTopic, meetingTopic];
+export const topics=appendBatches(baseTopics,batches);
 
 // A shared card can appear in several themes. Keep its original save key and metadata.
 const byKey = new Map();

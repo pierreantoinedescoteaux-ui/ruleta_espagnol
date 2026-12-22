@@ -1,3 +1,5 @@
+import { batches } from './content-batches.js';
+import { orderGoals } from './order-goals.js';
 import { grammar as g, line as l } from './exchange.js';
 import { packs } from './free-data.js';
 
@@ -282,4 +284,5 @@ function pain(pack){
     slots:{part,severity:intensity},steps:painSteps}]};
 }
 
-export const goals=[running,coffee,feelings,pain('run'),pain('theme-18')];
+export const goals=[running,coffee,feelings,pain('run'),pain('theme-18'),
+  ...batches.filter(b=>b.pattern==='order').map(b=>orderGoals(b,hours))];

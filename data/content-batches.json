@@ -1,0 +1,34 @@
+[
+  {
+    "unit": "theme-14", "title": "Au restaurant", "kind":"extend", "context":true,
+    "path": ["Repas et boissons","Alimentation","Jus de fruits"],
+    "related": [], "categories":["Jus de fruits","Paiement"],
+    "reuse":[["el efectivo","l’argent liquide"],["la tarjeta","la carte de paiement"]],
+    "pattern":"order", "purpose":"boisson",
+    "cards":[
+      ["un jugo de mango","un jus de mangue","Quiero un jugo de mango.","Je voudrais un jus de mangue."],
+      ["un jugo de piña","un jus d’ananas","Prefiero un jugo de piña.","Je préfère un jus d’ananas."],
+      ["un jugo de guayaba","un jus de goyave","¿Me trae un jugo de guayaba?","Vous m’apportez un jus de goyave ?"],
+      ["un jugo de fresa","un jus de fraise","Para mí, un jugo de fresa.","Pour moi, un jus de fraise."],
+      ["un jugo de sandía","un jus de pastèque","Voy a pedir un jugo de sandía.","Je vais commander un jus de pastèque."],
+      ["un jugo de mandarina","un jus de mandarine","¿Tiene un jugo de mandarina?","Vous avez un jus de mandarine ?"]
+    ]
+  },
+  {
+    "unit":"theme-31", "title":"Au marché", "kind":"new", "context":true,
+    "intro":"Achète des fruits, adapte ta commande et vérifie le paiement.",
+    "art":"market", "reward":true,
+    "path":["Repas et boissons","Alimentation","Fruits"],
+    "related":["theme-14"], "categories":["Fruits","Paiement"],
+    "reuse":[["comprar","acheter"],["pagar","payer"],["el precio","le prix"],["el efectivo","l’argent liquide"],["la tarjeta","la carte de paiement"],["costar","coûter"],["preferir","préférer"],["querer","vouloir"]],
+    "pattern":"order", "purpose":"fruit",
+    "cards":[
+      ["un mango","une mangue","Quiero un mango.","Je voudrais une mangue.",["mango","Mangue","n"]],
+      ["una piña","un ananas","Voy a comprar una piña.","Je vais acheter un ananas.",["piña","Ananas","n"]],
+      ["una papaya","une papaye","Prefiero una papaya.","Je préfère une papaye.",["papaya","Papaye","n"]],
+      ["una guayaba","une goyave","¿Cuánto cuesta una guayaba?","Combien coûte une goyave ?",["guayaba","Goyave","n"]],
+      ["una sandía","une pastèque","Busco una sandía.","Je cherche une pastèque.",["sandía","Pastèque","n"]],
+      ["una mandarina","une mandarine","¿Me da una mandarina?","Vous me donnez une mandarine ?",["mandarina","Mandarine","n"]]
+    ]
+  }
+]

@@ -3766,7 +3766,44 @@ def map_music(page,url):
     assert page.evaluate('tunes[0].seconds===tunes[1].seconds')
 
 
-CHECKS = [map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def batch_orders(page,url):
+    page.set_viewport_size({'width':360,'height':740})
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+      settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0}})""")
+    page.goto(url+'#carte')
+    page.evaluate('navigator.serviceWorker.register("sw.js").then(()=>true)')
+    page.wait_for_function('navigator.serviceWorker.controller !== null')
+    page.context.set_offline(True)
+    for topic,level,count in [('theme-31','order',2),('theme-14','change',4),('theme-31','correct',6)]:
+        page.reload()
+        page.click('[data-path="'+topic+'"]')
+        page.wait_for_selector('.subject-home')
+        page.click('.lobby-talk')
+        page.wait_for_selector('.scenario-list')
+        assert page.locator('.scenario-list [data-scenario^="'+topic+'-"]').count()==3
+        page.click('[data-scenario="'+topic+'-'+level+'"]')
+        enter_dialogue(page)
+        page.wait_for_selector('.free-round .exchange-choices-toggle')
+        if level=='order':
+            # Exercise only the feedback surface without crediting any answers.
+            page.evaluate('''()=>{for(let i=0;i<5;i++)
+              window.dispatchEvent(new CustomEvent('answer-feedback',{detail:{right:true}}))}''')
+            page.wait_for_selector('.free-round .cheer.local-performer')
+            assert page.evaluate('''()=>{const style=getComputedStyle(document.querySelector('.cheer.local-performer'),'::before');
+                return style.backgroundImage.includes('market.webp') && style.animationName==='none'}''')
+        for turn in range(count):
+            page.click('.exchange-choices-toggle')
+            options=page.locator('.exchange-options .exchange-option')
+            if turn==0:
+                assert options.count()==2
+                assert all(('jugo de' in text)==(topic=='theme-14') for text in options.all_inner_texts())
+            options.nth(turn%2).click()
+        page.click('.exchange-next')
+        page.wait_for_selector('.talk-coverage')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+
+
+CHECKS = [batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

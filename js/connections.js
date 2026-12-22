@@ -1,3 +1,4 @@
+import { batches } from './content-batches.js';
 import { topics, uniqueCards } from './catalog.js';
 import { metadata, facets } from './taxonomy.js';
 import { keyFor } from './stars.js';
@@ -24,6 +25,8 @@ for(const [family,parent,subs] of [
   ['Repas et boissons','Alimentation',['Boissons','Cuisine','Ingrédients','Menu','À table']],
 ])for(const sub of subs)paths.set(sub,[family,parent,sub]);
 
+for(const {path} of batches)paths.set(path.at(-1),path);
+
 // Keep navigation, authored memberships and word senses independent.
 // A related group is an invitation to explore, never a level requirement.
 const groups=new Map(sources.map(({group,id})=>[id,group]));
@@ -48,6 +51,11 @@ const related=[
   ['coffee','theme-17'],['coffee','theme-30'],['feel','theme-30'],
   ['theme-16','theme-30'],['theme-14','theme-17'],['theme-15','theme-29']
 ];
+for(const b of batches)if(b.context){
+  contexts.add(b.unit);
+  references[b.unit]=[...new Set([...(references[b.unit] || []),...b.categories])];
+  for(const other of b.related)related.push([b.unit,other]);
+}
 const byTag=new Map([...contexts].map(id=>[groups.get(id).title,id]));
 for(const [name,slug] of Object.entries({Gym:'gym',Café:'cafe',Transports:'bus',Danse:'salsa'}))
   byTag.set(name,venues.get(slug));

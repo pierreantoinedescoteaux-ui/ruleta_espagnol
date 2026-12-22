@@ -6,6 +6,7 @@ import { lastExample, rememberExample, varySentence } from './example-rotation.j
 import { varyDistance } from './measures.js';
 import { paces, defaultPace, validPace } from './levels.js';
 import { packs } from './free-data.js';
+import { scenariosFor } from './scenario-engine.js';
 import { talkWords, bestStory } from './exchange.js';
 import { offersFocus } from './intent.js';
 import { examples, variations } from './free-engine.js';
@@ -109,6 +110,11 @@ export function createFlow(id, st, options={}, customPack=null) {
   const issued = new WeakMap(), solvedFrame = new Map();
   const uses = new Map(), rotations = new Map();
   let level, scope, priority, supported, speaking, pace, preview=[];
+  // Named recipes can be the only conversation in an imported topic.
+  // Keep manual Mix and social exchanges on their existing planners.
+  const recipes=customPack && !customPack.reviewOnly && !customPack.practiceItems
+    ? scenariosFor(id).filter(d=>d.focusSlot) : [];
+  const recipe=()=>recipes.find(d=>d.level===(level || 3));
   const offered=new Set();
   let mixTurn=0, introduced=0, relatedUsed=false, fasterRequested=false, later, pending;
   const presented=new Set(), intake=new Map();
@@ -386,6 +392,17 @@ export function createFlow(id, st, options={}, customPack=null) {
     if(!practiced.length)return;
     if(mode==='words')return {mode:'recall',cards:practiced};
     if(mode==='recall' || mode==='full'){
+      const def=recipe();
+      if(def){
+        const slot=def.slots[def.focusSlot];
+        const hits=practiced.map(c=>slot.findIndex(o=>keyFor(o.source)===keyFor(c))).filter(i=>i>=0);
+        if(hits.length){
+          const forced={[def.focusSlot]:hits[0]};
+          if(hits.length>1)forced[def.focusSlot+'2']=hits[1];
+          const focus=practiced.find(c=>keyFor(c)===keyFor(slot[hits[0]].source));
+          return {mode:'talk',cards:[focus],scenario:{...def,forced}};
+        }
+      }
       const matches=social.flatMap(role=>{
         const pool=role.pool.filter(c=>scope.includes(c));
         const used=pool.filter(c=>practiced.includes(c));
@@ -592,7 +609,7 @@ export function createFlow(id, st, options={}, customPack=null) {
       }
     }
     if (mode==='mix') return selected.length ? compose() : mix();
-    if (mode==='talk') return {type:mode,card:choose(speaking,mode)};
+    if (mode==='talk') return {type:mode,card:speaking.length ? choose(speaking,mode) : scope[0]};
     if (mode==='words' || mode==='recall') return wordTurn(mode);
     return {type:mode,card:draw(pool,mode,cards=>focusPool(cards))};
   }
@@ -600,7 +617,7 @@ export function createFlow(id, st, options={}, customPack=null) {
   function next(mode='mix', explicit, repair=false, adaptive=false) {
     const needs=flowModes[mode]?.needs;
     if (!Object.hasOwn(flowModes,mode) || (needs==='rows' && (!rows.length || !pool.length)) ||
-        (needs==='conversation' && !speaking?.length)) {
+        (needs==='conversation' && !speaking?.length && !(recipe() && scope.length))) {
       throw new RangeError('Mode inconnu');
     }
     turn++;

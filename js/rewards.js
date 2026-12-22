@@ -55,7 +55,10 @@ export function cheer(streak = 1, multiplier = 1) {
     node.lastChild.textContent=fr;
     if (streak>1) node.classList.add('streak');
     previous=node;
-    if (dance) node.dataset.dance = dance;
+    if (dance) {
+      node.dataset.dance=dance;
+      if(host.style?.getPropertyValue?.('--performer'))node.classList.add('local-performer');
+    }
     // A new level has its own fanfare. Skip the dance music, keep the voice.
     if (dance && !level) sfx.dance(dance);
     else if (!clip && (wait || host.classList.contains('sprint'))) sfx.ok();

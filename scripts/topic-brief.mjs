@@ -2,6 +2,8 @@
 import { readFileSync,statSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
+import { scenariosFor } from '../js/scenario-engine.js';
+import { batches } from '../js/content-batches.js';
 import { topics } from '../js/catalog.js';
 import { collections,metadata } from '../js/taxonomy.js';
 import { keyFor } from '../js/stars.js';
@@ -41,6 +43,8 @@ function inventory(here,art) {
     prompts:pack.rows.length,uncovered:uncovered.map(c=>c.es),
     verbCount:verbs.length,noTable:verbs.filter(c=>!resolveVerb(c.es,c)).map(c=>c.es),
     roles:pack.social.map(r=>r.key),
+    scenarios:scenariosFor(group.pack || id).map(s=>'L'+s.level+' '+s.title+' ('+s.steps.length+')'),
+    reward:batches.find(b=>b.unit===id && b.reward)?.art,
     cached:!!art && (cache.includes("'"+art.path+"'") || cache.includes('"'+art.path+'"'))
   };
 }
@@ -91,6 +95,8 @@ export function worksheet(b) {
       '- '+v.prompts+' practice rows · missing bilingual targets · '+(v.uncovered.join(', ') || 'none'),
       '- '+v.verbCount+' verbs · missing tables · '+(v.noTable.join(', ') || 'none'),
       '- Enabled shared roles · '+(v.roles.join(', ') || 'none'),
+      '- Generated scenarios · '+(v.scenarios.join(', ') || 'none'),
+      '- Five-success reward · '+(v.reward || 'shared feedback'),
       '- Offline tile · '+(v.cached?'listed':'check inheritance or add to sw.js')
     ] : ['- No published group. Build the inventory below, then rerun with the catalog title.']),
     ...tasks,

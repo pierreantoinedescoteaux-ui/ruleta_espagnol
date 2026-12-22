@@ -1,8 +1,11 @@
+import { batches } from './content-batches.js';
 // Stable catalog order shared with search, saved links and progress.
 const models = 'questions wish bridge friends colombia link clock verbs writing people speed pronouns objects agreement restaurant bus salsa cafe gym body landscape animals run feel coffee colors time quantities daily hike meet'.split(' ');
+const art=new Map(batches.filter(b=>b.art).map(b=>[b.unit.slice(6),b.art]));
 const collections = {'collection-emotions':'tastes','collection-plein-air':'outdoors','collection-mouvement':'motion','collection-course':'group-run'};
 export function topicArt(id) {
-  const model = models[String(id).replace(/^theme-/,'')] || collections[id] ||
+  const index=String(id).replace(/^theme-/,'');
+  const model = art.get(index) || models[index] || collections[id] ||
     (['run','feel','coffee'].includes(id) && id);
   if(!model) return '';
   const directory=['bus','salsa','cafe','gym'].includes(model)?'cities':'topics';

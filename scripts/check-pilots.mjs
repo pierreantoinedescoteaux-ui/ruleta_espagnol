@@ -1,6 +1,7 @@
 // Exercise the actual runtime recipes. A slot is a phrase or a word in a
 // role, never a claim that each token in a phrase has just one translation.
 import assert from 'node:assert/strict';
+import { batches } from '../js/content-batches.js';
 import { goals } from '../js/scenario-data.js';
 import { generateScenario } from '../js/scenario-engine.js';
 import { sentenceCards } from '../js/sentence-memory.js';
@@ -84,5 +85,5 @@ for(const {pack,scenarios} of goals)for(const def of scenarios){
   }
   assert.ok(starts.size>4,def.id+' insufficient opening variety');
 }
-assert.deepEqual(new Set(report.bronze),new Set(['run','coffee','feel']));
+assert.deepEqual(new Set(report.bronze),new Set(['run','coffee','feel',...batches.filter(b=>b.pattern).map(b=>b.unit)]));
 console.log('Pilot checks',JSON.stringify({...report,pools:pools.size,bilingualValues:values.size,identifiedSenses:senses.size}));

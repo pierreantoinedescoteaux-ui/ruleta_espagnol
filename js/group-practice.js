@@ -6,6 +6,7 @@ import { resolveVerb, formCue } from './verb-roster.js';
 import { formPattern } from './verb-progress.js';
 import { conjugate } from './conjugate.js';
 import { topics } from './catalog.js';
+import { scenariosFor } from './scenario-engine.js';
 import { facets } from './taxonomy.js';
 import { slot, normalized } from './word-cue.js';
 import { keyFor } from './stars.js';
@@ -170,8 +171,13 @@ export const flowModes = {
 export function allows(pack,cards,mode){
   if(!cards.length || !Object.hasOwn(flowModes,mode))return false;
   switch(flowModes[mode].needs){
-    case 'conversation':
-      return !!pack.social?.some(r=>r.pool.filter(c=>cards.includes(c)).length>=2);
+    case 'conversation': {
+      if(pack.social?.some(r=>r.pool.filter(c=>cards.includes(c)).length>=2))return true;
+      if(pack.reviewOnly || pack.practiceItems)return false;
+      const keys=new Set(cards.map(keyFor));
+      return scenariosFor(pack.id).some(d=>d.focusSlot &&
+        d.slots[d.focusSlot].filter(c=>keys.has(keyFor(c.source))).length>=2);
+    }
     case 'rows': {
       const keys=new Set(cards.map(keyFor)), words=new Set(cards.map(c=>c.es));
       return !!pack.rows?.some(row=>row.sense ? keys.has(row.sense) : words.has(row.headword));

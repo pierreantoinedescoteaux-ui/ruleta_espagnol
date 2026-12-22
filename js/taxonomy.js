@@ -1,3 +1,4 @@
+import { batches } from './content-batches.js';
 import { hikingFamilies, meetingFamilies } from './trials.js';
 import { colorGroup } from './free-data.js';
 import { dailyFamilies } from './daily.js';
@@ -151,12 +152,13 @@ const sets = [
 
 // One source card per choice. Spanish homonyms with different senses retain
 // separate save keys, so do not infer venue membership by Spanish text alone.
+const domains=new Map(batches.map(b=>[b.path.at(-1),b.path[0]]));
 const byKey = new Map();
 const byWord = new Map();
 for (const topic of topics) {
   for (const item of topic.items) {
     const key = keyFor(item);
-    const meaning = topic.pack ? {
+    const meaning = item.domain ? {family:domains.get(item.domain),category:item.domain} : topic.pack ? {
       family: {run:'Sport et santé',feel:'Vie intérieure',coffee:'Vie sociale'}[topic.pack],
       category: item.tags[1] || topic.title
     } : meanings.get(item.es) ?? { family: 'Vocabulaire', category: topic.title };

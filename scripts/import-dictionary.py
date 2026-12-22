@@ -76,6 +76,9 @@ def generate(source):
             entries.append(json.dumps([es, fr, pos], ensure_ascii=False, separators=(',', ':')))
             # Link to the exact sense. A single spelling can have both genders (capital).
             tags = glosses[fr]
+            # Exact noun correction. Keep homonyms independent of this sense.
+            if (es, fr, pos) == ('mandarina', 'Mandarine', 'n'):
+                tags = {'feminine'}
             genders.append(next(iter(tags)) if len(tags) == 1 else '-')
     print(len(entries), 'senses,', len({es for es, _ in groups}), 'headwords')
     print(len(genders) - genders.count('-'), 'noun senses with one explicit gender')

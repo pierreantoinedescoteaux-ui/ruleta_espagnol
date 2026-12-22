@@ -1,3 +1,4 @@
+import { batches } from './content-batches.js';
 import { tagFeedback } from './feedback.js';
 import { reviewFormat } from './adaptive-review.js';
 import { dialogueList, dialogueSuggestion, openScenario, openPass } from './topic-study.js';
@@ -345,6 +346,8 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
   const journey=resume?.journey;
   const pack=customPack || withLibrary(packs.find(p=>p.id===id),catalogTopics.find(t=>t.pack===id),st.notebook.cards);
   const {dialog,body}=shell(pack.title,'free-round');
+  const performer=batches.find(b=>b.reward && b.unit===id);
+  if(performer)dialog.style.setProperty('--performer','url("assets/topics/'+performer.art+'.webp")');
   const progress=progression(pack,st);
   let manual=!!resume?.manual;
   let adaptive=!!resume?.review;
@@ -886,7 +889,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     completedScene=null;
     if(task.type==='talk'){
       const {flowName,flowCity}=st.settings;
-      const automatic=mode==='talk' && planned?.batch && !pack.reviewOnly && !pack.practiceItems;
+      const automatic=mode==='talk' && !chosenScene && planned?.batch && !pack.reviewOnly && !pack.practiceItems;
       const sequence=automatic && planned.draft ? planned.draft.sequence : progress.startConversation();
       save();
       const {cards,level}=progress.scope();

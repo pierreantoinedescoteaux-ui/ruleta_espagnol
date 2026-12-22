@@ -2,6 +2,7 @@
 // changes the next question. Only small, per-goal indices leave this module.
 import { exchangeSequence, line } from './exchange.js';
 import { packs } from './free-data.js';
+import { sources } from './connections.js';
 import { goals } from './scenario-data.js';
 import { prepareExchange } from './verb-prep.js';
 
@@ -110,7 +111,7 @@ export function generateScenario(def,options={}) {
   }
   const forms=turns.flat().map(t=>t.grammar).filter((g,i,a)=>g && a.findIndex(v=>
     v && v.inf===g.inf && v.person===g.person && v.tense===g.tense)===i);
-  const pack=packs.find(p=>p.id===def.pack);
+  const pack=packs.find(p=>p.id===def.pack) || sources.find(s=>s.id===def.pack)?.group;
   const {scene}=prepareExchange(()=>exchangeSequence(conversation({...facts}),{pack,level:def.level}));
   return Object.assign(scene,{indices,length:turns.length,forms,level:def.level});
 }

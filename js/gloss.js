@@ -16,6 +16,10 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  anoto:'anotar · je note',
+  fresa:'fraise · jugo de fresa = jus de fraise',
+  vuelva:'volver · cuando vuelva = quand je reviendrai (subjonctif)',
+  confírmeme:'confirmar · confirmez-moi (usted)',
   galletas:'galleta · biscuits', evitemos:'evitar · évitons',
   detrás:'derrière · detrás de', lunes:'lundi', infancia:'enfance', enero:'janvier',
   elegiste:'elegir · tu as choisi', forma:'forme', dolía:'doler · me dolía = j’avais mal',

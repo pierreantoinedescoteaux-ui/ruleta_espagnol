@@ -171,3 +171,10 @@ Each request counts once. Live means available in the installed release. Preview
 
 - **R96 · Preview · Guitar theme** — Turn on **Musique · Monde**. Accueil and Plaza play the chosen [Camino de montaña](SOUND.md#camino-de-montaña) arrangement, and Carte moves to the calmer take at the same point in the tune. Each keeps the tempo changes and leaves out the old high electronic sound 4.
 - **R97 · Preview · Sprint guitar** — Enable **Réglages → Audio → Guitare · Sprint** and start a timed round for the quicker Carrera arrangement. Pause and resume mid-phrase, then earn musicians as usual. With the option off, Sprint keeps its original band.
+
+## Content expansion · 1.48.0 local trial
+
+- **R98 · Preview · Import safeguards** — Reproduce the dictionary pass, keep ambiguous suggestions separate and test repeatable vocabulary additions against an existing unit.
+- **R99 · Preview · Units and map** — Add a small new context, connect a subcategory and inspect the map with a returning learner. Keep saved progress and ordering separate.
+- **R100 · Preview · Conversation templates** — Generate three levels for two different topics from the same pattern and check every decision path before wider use.
+- **R101 · Preview · Visual workflow** — Include a suitable visual and reward check for a new context. Reuse art for categories and keep separate buildings optional.

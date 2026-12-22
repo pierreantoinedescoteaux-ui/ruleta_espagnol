@@ -93,7 +93,7 @@ function opening(st,generate,previousSeed,random=Math.random){
 }
 function draw(st,def,sequence,restore,random=Math.random){
   const previous=previousDraw(st,def);
-  if(def.steps)return generateScenario(def,{previous,indices:restore,random,weight:es=>scenarioWeight(st,es)});
+  if(def.steps)return generateScenario(def,{previous,indices:restore || def.forced,random,weight:es=>scenarioWeight(st,es)});
   const indices=restore?{...restore}:{sequence};
   const n=indices.sequence,level=def.level;
   const generate=random=>def.role
