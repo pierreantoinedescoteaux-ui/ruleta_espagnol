@@ -2,6 +2,8 @@
 
 **[Review requests and fixes](docs/REVIEW.md)** · Find a change, check where to try it and reply with its ID.
 
+**[Test status by feature](docs/TEST-STATUS.md)** · [Requirements](docs/FEATURES.md) · [Run the tests](docs/TESTING.md)
+
 **[Install Ruleta · Ritmo 1.45.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)**
 
 Open the link in Chrome on Android and select **⋮ → Add to Home screen → Install**. In Safari on iPhone, select **Share → Add to Home Screen**. Wait for the first online load to finish before trying it offline.
@@ -20,7 +22,7 @@ Progress stays in the current browser on this site. To move from a private previ
 
 **v1.10.1 candidate** · `feature/reprise` keeps your place when looking up words in a conversation. Try **Chercher → dialogue gym** or **phrases salsa**.
 
-**For Codex and Claude** · [Resume](docs/RESUME.md) · [Learner decisions](docs/LEARNER.md) · [Simulated learner checks](docs/PLAYTEST.md). Run `python3 scripts/checkpoint.py` for the branch and handoff, `--check` for integration checks or `--mobile` for the full pass. The helper uses Python 3.11+, Git and Node. Mobile tests also use Python Playwright and Chromium.
+**For Codex and Claude** · [Resume](docs/RESUME.md) · [Learner decisions](docs/LEARNER.md) · [Simulated learner checks](docs/PLAYTEST.md). Run `python3 scripts/checkpoint.py` for the branch and handoff or add `--check` to verify integration. Use `python3 scripts/acceptance.py run` for the full pass with dated evidence. These checks use Python 3.11+, Git and Node 24. Mobile tests also use Python Playwright and Chromium.
 
 **v1.10 candidate** · `feature/boussole` adds global search, two independent learning paths, illustrated vocabulary categories and social gym practice. [Current roadmap](docs/ROADMAP.md) · [Prioritized backlog](docs/BACKLOG.md) · [Adding searchable content](docs/ARCHITECTURE.md#search-and-navigation)
 
@@ -30,7 +32,7 @@ Progress stays in the current browser on this site. To move from a private previ
 
 **v1.7 preview** · `feature/aventura` includes a six-city grammar map and an open 3D plaza. Open **Réglages** to check the version and turn on world music, quiet lesson music or automatic speech input. Browser speech recognition may transmit audio to the browser provider.
 
-Read [the handoff](docs/project.md) and [test priorities](docs/ROADMAP.md). Use `python3 -m http.server 8000` to serve the repository locally. No build step is required. Run `node --test tests/*.test.mjs` and `python3 scripts/import-cafe.py --check` before release.
+Read [the handoff](docs/project.md) and [test priorities](docs/ROADMAP.md). Use `python3 -m http.server 8000` to serve the repository locally. No build step is required. Run `python3 scripts/acceptance.py run` before release to check the whole app and record results.
 
 **Design history** · [Cartagena pilot](docs/NEXT.md) · [Sources and reuse checks](docs/REUSE.md) · [Fiches de langue](docs/WORD-BUILDING.md)
 

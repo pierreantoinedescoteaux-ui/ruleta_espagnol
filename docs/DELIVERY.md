@@ -57,3 +57,18 @@ The [second phone interview](PRACTICE-REVIEW.md) covers R36–55, with 17 change
 - R80. Both content workflows point to [recurring checks](CONTENT-CHECKS.md). Verified the generated Gym brief and a pending catalog review fixture. The current catalog has 35 reviewed groups with no pending changes. Semantic fit still requires review.
 - R81. Local mobile Chromium upgraded a synthetic 1.39.0 installation to 1.45.0, retaining 812 XP and the selected length of 15. The new cache contained 289 entries. With networking disabled, a new page recovered an unfinished report and downloaded it. Physical Android sharing and microphone behavior remain device checks.
 - The final automated checkpoint passed 115 Node test files. All 60 mobile flows passed across the sweep and targeted reruns. The first sweep caught a missing space in the exported bilingual prompt and a stale expectation that a fully missed word set would immediately require typed recall. The corrected check exercises adaptive review with choices.
+
+## Plan · living acceptance checks
+
+- **R84**. Connect current learner outcomes and existing tests, including app areas that predate the phone reviews. Keep future ideas, known gaps and device checks visible.
+- **R85**. Run the app suite, save a dated, linked log and let focused reruns update only the features they checked. Distinguish current evidence from old or incomplete runs.
+- **R86**. Make missing coverage, outdated requirements and accidental reversions visible during integration. Preserve the change of decision and the reviewed example. Give a reviewer a repeatable way to check one feature without re-reading the project.
+- **R87**. Plan complex software and computer work by default. Save the project and local Codex preferences. These workflow changes are separate from the installed app.
+
+## Verification · requirements and regression checks
+
+[Current results](TEST-STATUS.md) · [Run a check](TESTING.md)
+
+- The [first baseline](test-runs/2026-12-22T164651Z-full.md#A19) found one failed mobile flow. The test looked up the saved cue *le dimanche*, while practice shows *tous les dimanches* for *los domingos*. It now uses the displayed cue, asserts the weekly meaning and preserves existing saves. [The focused retest](test-runs/2026-12-22T164829Z-focused.md#A19) passed, including the same batch in recall. The existing weekday tests distinguish a single Sunday.
+- Verification of the requirement links found that R06 also needed the automatic transition check D02. Adding that link marked only R06 for retesting. The coverage check now rejects a parent that omits a detail explicitly assigned to it in the product brief.
+- R61 is the short handoff example. The browser simulates *hablo* for *habló*. The correction tests distinguish missing accents from changing the ending in *yo habla* for *yo hablo*. Real device audio remains a separate check.

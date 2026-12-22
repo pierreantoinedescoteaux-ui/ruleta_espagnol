@@ -37,6 +37,47 @@ class AcceptanceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Circular'):
             qa.bind({'R01':feature(),'V01':feature()},['R01 V01','V01 R01'],{},'app')
 
+    def test_declared_children_must_be_in_the_parent_run(self):
+        child=feature()
+        child.parents=('R01',)
+        with self.assertRaisesRegex(ValueError,'R01 must include V01'):
+            qa.bind({'R01':feature(),'V01':child},['R01 table','V01 other'],
+                    {'table':'v1','other':'v1'},'app')
+
+    def test_manual_notes_in_one_second_keep_both_results(self):
+        checks=qa.bind({'R01':feature()},['R01 !review'],{},'app')
+        date='2000-01-01T000001Z'
+        meta=dict(start=date,end=date,revision='test',app='app')
+        with TemporaryDirectory() as temp:
+            folder=Path(temp)
+            prior=qa.write_log(checks,[('R01','fail','First try')],meta,'review',folder)
+            retry=qa.write_log(checks,[('R01','pass','Second try')],meta,'review',folder)
+            self.assertNotEqual(prior,retry)
+            self.assertIn('First try',prior.read_text())
+            self.assertEqual('Pass',qa.history(folder)['R01','manual'][1])
+            retry.write_text(retry.read_text().replace(' | Pass | ',' | Unknown | '))
+            with self.assertRaisesRegex(ValueError,'Damaged'):
+                qa.history(folder)
+
+    def test_generated_links_land_on_the_matching_check(self):
+        import re
+        checks=qa.catalog()
+        latest=qa.history()
+        page,_=qa.render(checks,latest)
+        for key,check in checks.items():
+            file,line=check.source.split('?plain=1#L')
+            source=(qa.DOCS/file).read_text().splitlines()[int(line)-1]
+            self.assertIn(key,source)
+            self.assertIn(f'[{key}]({check.source})',page)
+        runs={p.name:p.read_text() for p in qa.RUNS.glob('*.md')}
+        links=re.findall(r'\]\(test-runs/([^#)]+)#([A-Z]\d+)\)',page)
+        for name,key in links:
+            self.assertIn(f'<a id="{key}"></a>{key} |',runs[name])
+        expected={(entry[3],k) for (k,lane),entry in latest.items()
+                  if (lane=='auto' and checks[k].suites)
+                  or (lane=='manual' and checks[k].flag in ('!device','!review'))}
+        self.assertEqual(expected,set(links))
+
     def test_future_work_never_counts_as_a_pass(self):
         checks = qa.bind({'R01':feature(state='Requested')},['R01 !later'],{},'app')
         page,blocked = qa.render(checks,{})
