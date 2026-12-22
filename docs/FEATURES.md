@@ -1,6 +1,6 @@
 # Ruleta feature checklist
 
-**Installed · Vuelta 1.39.0** · **Private trial · Ritmo 1.42.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Vuelta 1.39.0** · **Private trial · Ritmo 1.43.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for the phone review. Each line describes what a learner should be able to do. **Ready** means available to try in the preview, **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -92,6 +92,10 @@ The [review log](REVIEW.md#second-phone-review--ritmo-1420) has a phone test for
 | Practice and feedback · R47–55 | 7 | 2 | Teach new meanings before choices. Carry the set into recall. Prefer familiar dialogue material. Attribute supported errors individually and recommend repair after low scores. Unmapped language remains a gap. |
 
 The original first-review checks still apply. A guided pass may use a sentence fallback when the recalled meanings lack a matching conversation. A placement test can advance a learner before full retention.
+
+## Practice follow-up · 5 preview checks
+
+[Phone routes R56–60](REVIEW.md#practice-follow-up--ritmo-1430) cover multi-select across practice filters, shared regular endings without merged progress, a collapsed menu, saving interrupted verb practice with assistance intact, and a shorter first lesson. Check that a specific verb and a whole family each respond to their own history. Reopening a round must preserve the remaining forms and cannot award the same answer twice. A 15-form placement test stays complete.
 
 ## What the tests protect
 

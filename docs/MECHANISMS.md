@@ -1,6 +1,12 @@
 # How Ruleta chooses the next exercise
 
-**Ritmo 1.42.0 · private trial** · [Try these changes](REVIEW.md#second-phone-review--ritmo-1420) · [Product checks](FEATURES.md)
+**Ritmo 1.43.0 · private trial** · [Try these changes](REVIEW.md#practice-follow-up--ritmo-1430) · [Product checks](FEATURES.md)
+
+## Selecting and resuming
+
+Choose several items in a practice filter. Two tenses mean either tense. Adding a family filter restricts both tenses to that family. Related endings share a column only when the complete regular pattern matches. Each family still has its own progress.
+
+In regular Roulette and focused verb rounds, Home can resume the latest unfinished round. Automatic grades save at feedback. Manual self-ratings save when selected. The bookmark records form IDs, assistance, grades and the remaining draw, without your text or audio. Starting another activity can replace this bookmark. Special return trips, course and map lessons, mistake lists and custom sets keep graded progress but use their own navigation.
 
 ## One worked example
 
@@ -18,6 +24,8 @@ A test of recognition tells us what you have seen. A successful guess cannot est
 | Moving on | Compare choices and independent recall with separate targets. Below target, offer a focused retry. If still below, wait for a decision. A weak result highlights review. | Pratique → Choix → mémoire and Mémoire → dialogue |
 | Speed | Separate from promotion. With the usual 60–80% band, a strong run can raise novelty. A poor run gets a second chance before slowing. Use **Annuler** to override. The pace control affects subsequent draws. | Pratique → Rythme adaptatif |
 | Verb practice | Learn a pattern by tense and person. A regular person transfers within the family. An exceptional form needs its own evidence. Mix in regular contrasts, normally one in three. | Pratique → Formes régulières parmi les exceptions |
+| First verb round | Cap an unseen single-tense lesson at the smaller of 10 and your usual length. For a named verb, check that verb and tense. For a family lesson, check the family and tense. A mixed selection with familiar skills uses your usual length. | Pratique → Nouveau temps |
+| Verb assistance | A correct answer after opening Tableau earns 2 XP, or 4 after an ordinary hint. A new supported form starts at 10% for that person. Repeating with help adds no recall days and preserves prior independent evidence. | Open Tableau or Indice on the current prompt |
 | Verb progression | Try all 15 regular forms. At 14 independent answers, move on and retain the missed form for review. Normal drills suggest progression from 80% independent target answers. Prioritize the present, completed past and near future. A later day confirms retention. | Verbes → Tester mes acquis or Réviser mes verbes |
 | Similar choices | Prefer plausible grammatical and semantic peers as familiarity grows. Remove duplicates and known equivalent answers. A shorter safe list is possible. | Automatic in compatible word exercises and Sprint |
 | Conversation | Filter for compatible levels, meanings, grammar and context first. Suggest an unfinished or weak scenario, then weight eligible meanings inside it. Use a short introduction for supported unfamiliar terms. | Topic → Dialogues |

@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Vuelta 1.39.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · **Private trial · Ritmo 1.42.0** · [Product checks](FEATURES.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Vuelta 1.39.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · **Private trial · Ritmo 1.43.0** · [Product checks](FEATURES.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -94,3 +94,11 @@ Each request counts once. Live means available in the installed release. Preview
 - **R53 · Partial · Sentence credit** — Try *yo siempre correr los domingos y tú*. Check the verb correction and keep credit for *los domingos*. Edit identified parts when needed. Open wording can remain ambiguous.
 - **R54 · Preview · Slips** — Compare one slip on a retained item with repeated misses. Check that the first schedules another look and the later ones have more impact.
 - **R55 · Preview · Low score** — At 5/14, look for review first. A guided pass offers one focused retry below target. A second weak result waits for a choice.
+
+## Practice follow-up · Ritmo 1.43.0
+
+- **R56 · Preview · Mix targets** — In Verbes, tick Présent and Passé terminé and start Tous les réguliers. Try two filters in Mes mots or several verbs in a subject. Items can match either choice within each filter.
+- **R57 · Preview · Shared endings** — Compare the grouped -ER / -IR column in Passé terminé with *comemos* and *vivimos* in Présent. Each family keeps its own evidence.
+- **R58 · Preview · Quick settings** — Open the menu mid-question. Pratique comes first and all sections start closed. Return to the same draft.
+- **R59 · Preview · Save and assistance** — In a verb drill, open Tableau, leave and resume from Home. A correct assisted answer gives a little practice credit. Leave before Continuer and check the next count. Manual Roulette waits for a rating.
+- **R60 · Preview · Short first lesson** — At a usual length of 15, try an unseen tense, then a familiar one. Expect caps of 10 and 15. Toggle Nouveau temps in Pratique to use your full limit from the start.
