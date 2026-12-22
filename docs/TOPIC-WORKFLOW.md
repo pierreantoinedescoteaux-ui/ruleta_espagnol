@@ -43,7 +43,7 @@ The report reads local content and asset sizes. It suggests up to three visual r
 - Inspect the [related meanings and dialogue samples](RELATED.md) and [draft a unit](UNIT-DRAFTS.md) when needed. Use existing bilingual keys and check regional usage, alternate answers and French explanations. Record missing terms separately from the import dictionary.
 - Identify core targets and supporting words. Start with an introduction and recognition, then recall. Keep unfamiliar words out of timed tests until independent recall. An error on a supporting colour should leave the target intact.
 - Try two different runs. Change a detail, carry an earlier agreement forward and try leaving the conversation. When a role is missing, test a reusable pattern in a second setting before writing a special scene.
-- Check the search destination, parent and subcategory, book, personal additions, Libre and existing levels. Keep the direct route to practice.
+- Check the search destination, parent and subcategory, book, personal additions, Libre and existing levels. Keep the direct route to practice. For a new unit, compare `node scripts/unit-path.mjs` before and after. Check that [Carte](ATLAS.md) opens the same screen as search and that existing medals follow their units after reordering.
 
 ## 3. Choose the smallest useful visual
 

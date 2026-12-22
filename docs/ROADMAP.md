@@ -88,7 +88,9 @@ Validate [R61–74](REVIEW.md#third-phone-review--ritmo-1440) first. Compare lat
 
 ## Current planning decision
 
-Prioritize vocabulary depth, more natural exchanges and reliable practice before the full curriculum. Keep the current grammar map during testing. Later, selecting a city on the Colombia map should open its own street map with a sequence of venues and lessons. Keep direct practice open. Move the 24 verb steps to a separate path when a general course is playable, preserving progress and badges.
+Prioritize vocabulary depth, natural exchanges and reliable practice before a full curriculum redesign. R91 trials an unlocked course through existing topics and precise verb skills. Keep the original 24 rounds and all progress reachable. The installed 1.45.0 release still uses the grammar map.
+
+Later, compare the suggested order with actual learner detours and gaps. Tune dependencies as new subjects arrive, extend the route with additional cities or streets when useful and recheck old bookmarks after reordering. Preserve direct access and existing scores. Use [the older feature list](OLDER-FEATURES.md) to choose which entry points to merge before moving them.
 
 ## Working agreement
 

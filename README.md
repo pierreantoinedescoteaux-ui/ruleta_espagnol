@@ -2,6 +2,8 @@
 
 **[Review requests and fixes](docs/REVIEW.md)** · Find a change, check where to try it and reply with its ID.
 
+**[Older features and decisions](docs/OLDER-FEATURES.md)** · [Phone checklist](docs/TEST-STATUS.md#à-tester-sur-le-téléphone) · [Atlas trial guide](docs/ATLAS.md)
+
 **[Test status by feature](docs/TEST-STATUS.md)** · [Requirements](docs/FEATURES.md) · [Run the tests](docs/TESTING.md)
 
 **[Install Ruleta · Ritmo 1.45.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)**

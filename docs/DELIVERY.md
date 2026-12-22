@@ -81,3 +81,18 @@ The [second phone interview](PRACTICE-REVIEW.md) covers R36–55, with 17 change
 3. **R91**. Make the map a view of existing category, context and verb progress. Derive a suggested order with no locks. Verify every destination and a filtered return. Preserve the old rounds and their progress separately. Leave the full curriculum redesign for later.
 4. **R92–94**. Suggest metadata locally, use shared practice for usable personal words, and offer an optional combined export with feedback and gaps. Apply only matching additions the learner chooses to import. Preserve progress and personal notes.
 5. Verify the common routes, corrections, import and offline behavior with synthetic data, run all checks and save the report. Keep installed behavior and work under review distinct.
+
+## Installed version · route audit and phone queue
+
+The [selective audit](test-runs/2026-12-22T171732Z-audit.md) passed all 13 selected suites and flows. It reused 128 recent outcomes at their original dates. The [five phone checks](TEST-STATUS.md#à-tester-sur-le-téléphone) and [older feature inventory](OLDER-FEATURES.md) describe 1.45.0. A reported pass is archived against the tested version. The [workflow review](test-runs/2026-12-22T171840Z-review.md) used temporary examples for the archive checks. The installed app and all learner data are unchanged.
+
+
+## Trial · Atlas and personal words
+
+[Trial guide](ATLAS.md) · [Installed features to review](OLDER-FEATURES.md) · [Expected results](REVIEW.md#atlas-and-notebook--1460-under-review)
+
+- **Map.** The fresh profile has 54 main stops and 74 additional verb skills across six cities. The route check opens each of the 33 topics and 95 verb skills and checks the destination. Separate tests cover medal thresholds, adding a dependency, retaining progress and leaving skipped activities unearned. No attempt was made to validate an ideal learning order or to replace the old rounds.
+- **Navigation regression.** The [first run](test-runs/2026-12-22T172209Z-full.md#R91) passed. A further offline test found that returning from a lesson could remove the shared search button when the map redrew. Lexique opened blank. The map now keeps that button, and the route test changes filters, leaves Course à pied, adds *mochila* to Lexique offline and checks the save after a reload.
+- **Isolation.** An isolated mobile Chromium profile copied a sample save into the trial. After reloading offline, it retained its 321 XP, earlier course step and new sheet. The original profile had no notebook changes. The staged files match the tested app with separate cache and storage names. This does not verify an update on the learner’s Android device.
+- **Private vocabulary.** Tests distinguish two senses of *loro*, a known bilingual entry and an incomplete draft. The combined file accepts reviewed missing values, rejects invalid or conflicting changes and leaves scores and notes out of the export. Practice uses the normal topic screen. No public dictionary entries were added.
+- **After the fix.** All 118 Node suites and 63 mobile Chromium flows passed in the [full rerun](test-runs/2026-12-22T173211Z-full.md). The [workflow checks](test-runs/2026-12-22T173216Z-review.md) passed separately. The next audit would run the navigation checks and retain 136 current automated results within seven days if nothing changed. Phone results still belong to the installed version.
