@@ -58,6 +58,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   store.rollDay(st);
   configureAudio(st.settings);
   const persist = () => { if (store.save(st)) return true; $('save-msg').textContent = 'Attention : ce navigateur ne peut pas sauvegarder. Exporte ta progression.'; return false; };
+  $('objectives-open').onclick=()=>import('./independent-ui.js').then(m=>m.openObjectives(st));
   connectNotebook(st,persist);
   if(recoverRepairs(st))persist();
   setupStars(st, persist);

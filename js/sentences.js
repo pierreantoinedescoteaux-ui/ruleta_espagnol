@@ -177,7 +177,13 @@ function french(inf, tense, subject, prefix) {
   const stem = verb.slice(0, -2);
   const [present, part = stem + 'é', future = verb] = verbs[verb] || [];
   let form;
-  if (tense === 'irA') {
+  if (tense === 'impf') {
+    // The French imperfect uses the present nous stem, except for être.
+    const base = verb === 'être' ? 'ét' : present ? present.split(' ')[3].slice(0,-3) : stem;
+    const root = i===3 || i===4 ? base.replace(/ge$/,'g').replace(/ç$/,'c')
+      : base.replace(/g$/,'ge').replace(/c$/,'ç');
+    form = reflexive + root + ['ais','ais','ait','ions','iez','aient'][i];
+  } else if (tense === 'irA') {
     form = verbs.aller[0].split(' ')[i] + ' ' + reflexive + verb;
   } else if (tense === 'pret') {
     const etre = reflexive || ['aller', 'venir', 'revenir', 'sortir', 'arriver', 'entrer', 'monter', 'descendre', 'rentrer'].includes(verb);
@@ -268,7 +274,7 @@ export function example(v, tense, subject, form, variant = Math.floor(Math.rando
   const cue = tense === 'pret' && v.inf === 'saber'
     ? ['apprendre', 'la verdad', 'la vérité', 'lo que pasó', 'ce qui s’est passé']
     : cues[v.inf];
-  const frVerb = v.inf === 'conocer' && tense !== 'pres' ? 'découvrir' : cue[0];
+  const frVerb = v.inf === 'conocer' && !['pres','impf'].includes(tense) ? 'découvrir' : cue[0];
   let esTail = cue[1 + variant * 2];
   let frTail = cue[2 + variant * 2];
   if (v.inf === 'salir' && !variant && tense === 'pret') {

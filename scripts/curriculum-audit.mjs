@@ -1,15 +1,15 @@
 // Editorial dry run. Never writes to the app, a profile or an approval ledger.
-import {readFileSync} from 'node:fs';
+import {compile,source,trial} from './content-batch.mjs';
 import {pathToFileURL} from 'node:url';
 import {audit} from './metadata.mjs';
-import {topics,uniqueCards} from '../js/catalog.js';
+import {topics,baseTopics} from '../js/catalog.js';
 import {facets} from '../js/taxonomy.js';
 import {keyFor} from '../js/stars.js';
 import {sentenceTerms} from '../js/sentence-terms.js';
-import {appendBatches} from '../js/batch-registry.js';
+import {senseFor} from '../js/connections.js';
 import {levelSizes} from '../js/levels.js';
 
-export const trial=()=>JSON.parse(readFileSync(new URL('../data/foundation-trial.json',import.meta.url)));
+export {trial};
 const distinct=cards=>new Set(cards.map(keyFor)).size;
 const target=20;
 const gap=n=>Math.max(0,target-n);
@@ -40,61 +40,46 @@ export function inventory(){
   return {target,breakdown,anchors};
 }
 
-const clean=s=>typeof s==='string' && s.length && s===s.trim() && s===s.normalize() && !/[{}<>\n]/u.test(s);
-const has=(s,token)=>s.toLowerCase().match(/[\p{L}]+/gu)?.includes(token.toLowerCase());
+// Rebuild the approved selection using the importer itself, then check the
+// installed catalogue and its exact dictionary joins against that selection.
 export function rehearse(drafts=trial(),dictionary=audit().dictionary){
   const bySense=new Map(dictionary.map(r=>[JSON.stringify([r.es,r.fr,r.code]),r]));
   if(bySense.size!==dictionary.length)throw Error('Duplicate dictionary sense');
-  const used=new Set(uniqueCards.map(keyFor)), visited=new Set(), results=[];
-  const prior=new Map(sentenceTerms.map(c=>[keyFor(c),c]));
-  const groupsWithDrafts=drafts.map(({queue,unit,title,parent,sections})=>{
+  const selected=source().filter(b=>b.foundation);
+  const expected=compile(selected,drafts);
+  const prior=new Set(sentenceTerms.map(keyFor));
+  const used=new Set();
+  return selected.map(({unit,title,foundation:queue,cards},i)=>{
     const current=groups.get(unit);
-    if(!current || current.title!==title || !spec.some(([q,id])=>q===queue && id===unit) ||
-        visited.has(unit) || !parent?.length || !parent.every(clean))throw Error('Check topic '+unit);
-    visited.add(unit);
-    const terms=[];
-    for(const {category,rows} of sections){
-      if(!clean(category) || !rows.length)throw Error('Missing category or senses');
-      for(const fields of rows){
-        if(fields.length!==5 || !fields.every(clean))throw Error('Missing example or gloss');
-        const [lemma,gloss,fr,example,translation]=fields;
-        const sourceKey=JSON.stringify([lemma,gloss,'n']);
-        const row=bySense.get(sourceKey);
-        if(!row || row.origin==='conflict' || row.card || !['f','m'].includes(row.gender))
-          throw Error('Check exact noun meaning '+sourceKey);
-        // Limit automatic articles to these reviewed singular nouns.
-        if(row.gender==='f' && /^h?[aá]/u.test(lemma))throw Error('Review stressed initial a '+lemma);
-        const es=(row.gender==='f'?'la ':'el ')+lemma;
-        const head=gloss.toLowerCase().split(' ')[0];
-        if(!has(example,lemma) || !has(fr,head) || !has(translation,head))throw Error('Check bilingual example '+lemma);
-        const card={es,fr,example,translation,pos:row.pos,domain:category};
-        const id=keyFor(card);
-        if(used.has(id) || used.has(sourceKey))throw Error('Repeated meaning '+sourceKey);
-        used.add(id);
-        used.add(sourceKey);
-        terms.push({id,sourceKey,card,seenInSentence:prior.has(id),sourcePath:row.path??null,
-          proposedPath:[...parent,category]});
-      }
-    }
-    const before=distinct(current.items);
-    const after=distinct(current.items.concat(terms.map(t=>t.card)));
-    results.push({queue,unit,title,before,after,short:gap(after),freshTierSizes:levelSizes(after),terms});
-    return {unit,title,kind:'extend',reuse:[],cards:terms.map(t=>t.card)};
+    const original=baseTopics[Number(unit.slice(6))];
+    if(!spec.some(([q,id])=>q===queue && id===unit) ||
+       original.items.some((card,j)=>current.items[j]!==card))throw Error('Moved existing meaning in '+title);
+    const terms=expected[i].cards.map((card,j)=>{
+      const [lemma,gloss]=cards[j], sourceKey=JSON.stringify([lemma,gloss,'n']);
+      const row=bySense.get(sourceKey);
+      const id=keyFor(card);
+      if(used.has(sourceKey) || !row || row.origin==='conflict' || row.card!==id ||
+          row.gender!==(card.es.startsWith('la ')?'f':'m'))throw Error('Check exact noun meaning '+sourceKey);
+      used.add(sourceKey);
+      const live=current.items[original.items.length+j];
+      const proposedPath=expected[i].paths.find(p=>p.at(-1)===card.domain);
+      if(JSON.stringify(live)!==JSON.stringify(card) ||
+          JSON.stringify(senseFor(live)?.paths[0])!==JSON.stringify(proposedPath))
+        throw Error('Stale foundation card '+lemma);
+      return {id,sourceKey,card,seenInSentence:prior.has(id),sourcePath:row.path??null,proposedPath};
+    });
+    const before=distinct(original.items),after=distinct(current.items);
+    return {queue,unit,title,before,after,short:gap(after),freshTierSizes:levelSizes(after),terms};
   });
-  const preview=appendBatches(topics,groupsWithDrafts);
-  for(const [i,t] of topics.entries()){
-    if(t.items.some((card,j)=>card!==preview[i].items[j]))throw Error('Moved existing meaning in '+t.title);
-  }
-  return results;
 }
 
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   const {target,breakdown,anchors}=inventory();
-  const staged=rehearse();
-  if(process.argv.includes('--json'))console.log(JSON.stringify({target,breakdown,anchors,staged},null,2));
+  const active=rehearse();
+  if(process.argv.includes('--json'))console.log(JSON.stringify({target,breakdown,anchors,active},null,2));
   else{
     console.table(breakdown);
     console.table(anchors);
-    for(const s of staged)console.log(s.queue,s.title,s.before,'→',s.after,'·',s.terms.filter(t=>t.seenInSentence).length,'existing sentence keys · draft only');
+    for(const s of active)console.log(s.queue,s.title,s.before,'→',s.after,'·',s.terms.filter(t=>t.seenInSentence).length,'existing sentence keys · active in trial');
   }
 }

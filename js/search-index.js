@@ -141,6 +141,7 @@ topics.forEach((topic, group) => {
 const tenseNames = {
   pres:'présent|presente|present tense', pret:'passé|pasado|pretérito|preterite|past|past tense|passé simple',
   fut:'futur simple|futuro|future|futur', irA:'futur proche|near future|ir a',
+  impf:'imparfait|imperfecto|pretérito imperfecto|imperfect',
   cond:'conditionnel|condicional|conditional',
 };
 const tenseQueries=new Map(Object.entries(tenseNames).flatMap(([id,labels])=>

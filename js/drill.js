@@ -15,6 +15,7 @@ export const focus = {
   pres:['Présent','Pour « je », remplace -ar, -er ou -ir par -o.','hablar','je parle'],
   pret:['Passé terminé','Pour « je », ajoute -é au radical des verbes en -ar, ou -í pour -er et -ir.','hablar','j’ai parlé'],
   irA:['Futur proche','Conjugue ir au présent et garde a devant l’infinitif.','comer','je vais manger'],
+  impf:['Imparfait','Pour une habitude passée, repère -aba avec -ar et -ía avec -er ou -ir.','hablar','je parlais'],
   cond:['Conditionnel','Ajoute -ía, -ías, -ía, -íamos ou -ían à l’infinitif. Les verbes comme tener utilisent le radical du futur.','viajar','je voyagerais'],
   fut:['Futur simple','Garde l’infinitif et ajoute -é, -ás, -á, -emos ou -án.','vivir','je vivrai'],
 };
@@ -31,7 +32,7 @@ export function focusPool(tense, irregular, ending='all', st) {
   return select(drillVerbs(st),tense,irregular,ending);
 }
 
-const labels={pres:'Présent',pret:'Passé',irA:'Futur proche',fut:'Futur',cond:'Conditionnel'};
+const labels={pres:'Présent',pret:'Passé',irA:'Futur proche',impf:'Imparfait',fut:'Futur',cond:'Conditionnel'};
 const tenses=Object.keys(TENSES);
 const irregularTenses=tenses.filter(t=>t!=='irA');
 
@@ -629,11 +630,12 @@ export function openDrill(st,start,preset,suggested=[]) {
     const cells=[...board.values()].filter(c=>c.irregular===irregular);
     const rows=irregular ? [...new Set(cells.map(c=>c.inf))] : tenses;
     const columns=irregular ? irregularTenses : Object.keys(models);
+    grid.style.setProperty('--tenses',columns.length);
     grid.append(element('span',irregular?'Verbe':'Temps','corner'));
     for (const col of columns) {
       const ids=cells.filter(c=>(irregular ? c.tense : c.ending)===col).map(c=>c.id);
       const label=irregular ? labels[col] : '-'+col.toUpperCase();
-      const short={pres:'Prés.',pret:'Passé',fut:'Fut.',cond:'Cond.'};
+      const short={pres:'Prés.',pret:'Passé',impf:'Imp.',fut:'Fut.',cond:'Cond.'};
       const button=pick(irregular?short[col]:label,ids,label,'group column');
       if (!irregular) button.dataset.ending=col;
     }

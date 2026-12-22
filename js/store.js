@@ -40,7 +40,7 @@ export const DEFAULT_SETTINGS = {
   shortFirst:true, contrastEvery: 3, reviewShare: 25, choiceGoal: 80, recallGoal: 75,
   paceBand: '60-80', advanceSeconds: 3, autoMic: true, worldMusic: false, sprintGuitar: false, sessionMusic: false, musicVolume: 60,
   spins: defaultLength, goal: 20, mode: 'voice', autoplay: true, spokenCheers: false, rate: 'normal', sound: true,
-  tenses: { pres: true, pret: true, irA: true, fut: true, cond: false }, pool: VERBS.length,
+  tenses: { pres: true, pret: true, irA: true, fut: true, cond: false, impf: false }, pool: VERBS.length,
 };
 
 export function today(d = new Date()) {

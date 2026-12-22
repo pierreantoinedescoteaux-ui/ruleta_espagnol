@@ -6,7 +6,7 @@
   position:relative;align-items:stretch;
 }
 #drill .skill-board.irregular {
-  grid-template-columns:minmax(82px,1.75fr) repeat(4,minmax(40px,1fr));gap:3px;
+  grid-template-columns:minmax(82px,1.75fr) repeat(var(--tenses),minmax(40px,1fr));gap:3px;
   max-height:31svh;overflow:auto;overscroll-behavior:contain;
 }
 #drill .skill-board button {font-size:14px;padding:1px;line-height:1.1;border-radius:11px}

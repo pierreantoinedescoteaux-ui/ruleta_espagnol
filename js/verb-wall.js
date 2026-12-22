@@ -176,7 +176,7 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
     }
     const options=node('div','verb-tools');
     options.append(node('h3',null,'Familles'),button('compose','Mélanger',()=>compose(home)));
-    host.append(next,options,tileGrid(regular));
+    host.append(next,options,tileGrid(regular),button('open-uses','Verbes en contexte  ›',()=>import("./independent-ui.js").then(m=>m.openObjectives(st,true))));
     if (active.length) host.append(node('h3',null,'Irréguliers'),tileGrid(active));
     if (unseen.length) {
       const more=node('details','other-verbs');

@@ -1,11 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {source,compile,render,checkContinuity} from '../scripts/content-batch.mjs';
+import {trial,source,compile,render,checkContinuity} from '../scripts/content-batch.mjs';
 import {reviewQueue} from '../scripts/candidate-queue.mjs';
 import {audit} from '../scripts/metadata.mjs';
 import {batches} from '../js/content-batches.js';
 import {baseTopics,topics} from '../js/catalog.js';
+import {facets} from '../js/taxonomy.js';
+import {observe,needsIntro} from '../js/review.js';
+import {sprintAvailability} from '../js/sprint-plan.js';
 import {progression} from '../js/levels.js';
 import {load,exportData,importData} from '../js/store.js';
 import {keyFor} from '../js/stars.js';
@@ -178,3 +181,105 @@ test('Silver and Gold keep their studied tiers, including after a second offline
     }
   }
 });
+
+test('only explicitly reviewed nouns enter a foundation, with exact bilingual examples and stable paths',()=>{
+  const baseline=compile(source());
+  const groups=baseline.filter(b=>b.paths);
+  assert.deepEqual(groups.map(b=>b.paths.map(path=>path.at(-1))),[
+    ['Haut du corps','Jambes et pieds','Corps et mouvement'],['Randonnée','Paysages','Ciel et météo']
+  ]);
+  const from=(batches,id)=>batches.find(b=>b.foundation===id || b.queue===id);
+  for(const change of [
+    b=>b.cards[2][1]='Poupée',b=>b.cards[0][2]='',b=>b.cards[2][3]='',
+    b=>b.context=true,b=>b.pattern='order',b=>b.cards.push(b.cards[0])
+  ]){
+    const input=source();
+    change(from(input,'C03'));
+    assert.throws(()=>compile(input));
+  }
+  for(const change of [
+    rows=>rows[1][3]='Nos vemos cerca de la puente.',
+    rows=>rows[1][4]='On se retrouve près du ponton.',
+    rows=>rows[1][2]='le ponton',
+    rows=>rows[2][4]='Reposons-nous ici.'
+  ]){
+    const draft=trial();
+    change(from(draft,'C08').sections[0].rows);
+    assert.throws(()=>compile(source(),draft));
+  }
+  const draft=trial();
+  from(draft,'C03').sections[0].rows.push(['muñeca','Poupée','la poupée','La muñeca está aquí.','La poupée est ici.']);
+  assert.deepEqual(compile(source(),draft),baseline);
+  const next=structuredClone(baseline);
+  next.find(b=>b.unit==='theme-19').cards[2].domain='Jambes et pieds';
+  assert.throws(()=>checkContinuity(next),/migration/);
+});
+
+for(const i of [19,20]){
+  const group=pack(i), original=practicePack(baseTopics[i],group.id);
+  const incoming=group.items.slice(original.items.length);
+  test(group.title+' · translated examples, search, targeted practice and independent review use the same meanings',()=>{
+    const st=load(), course=progression(group,st);
+    assert.equal(incoming.length,12);
+    assert.equal(allows(group,group.items,'talk'),false);
+    assert.deepEqual(scenariosFor(group.id),[]);
+    assert.equal(unitPath(st).filter(u=>u.id===group.id).length,1);
+    const route=i===19?'Corps et mouvement':'Ciel et météo';
+    assert.equal(suggestions(route)[0].collection,'category-'+route);
+    assert.equal(suggestions(i===19?'poignet':'puente')[0].group,i);
+    for(const card of incoming){
+      const id=keyFor(card);
+      const line=group.rows.find(r=>r.sense===id);
+      assert.equal(line.es,card.example);
+      assert.equal(line.fr,card.translation);
+      assert.equal(line.before+line.answer+line.after,line.es);
+      assert.deepEqual(sentenceCards(st,line.es).filter(c=>keyFor(c)===id),[card]);
+      const leaf=facets.find(f=>f.id==='category-'+card.domain);
+      assert.ok(leaf.items.includes(card));
+      const narrow=practicePack(leaf,'facet-'+leaf.id);
+      assert.ok(narrow.rows.some(row=>row.sense===id && row.es===line.es));
+      assert.equal(allows(narrow,[card],'talk'),false);
+      assert.ok(needsIntro(st,card));
+      assert.deepEqual(slotTerms({category:card.domain,pos:'Nom',context:group.id}),[]);
+    }
+    for(const level of [1,2,3,0]){
+      course.explore(level);
+      const scope=course.scope();
+      assert.equal(scope.cards.length,[20,18,19,20][level]);
+      assert.ok(scope.cards.every(c=>group.rows.some(r=>r.sense===keyFor(c))));
+    }
+    const first=incoming.slice(0,4);
+    const flow=createFlow(group.id,st,{cards:first,level:1},group);
+    const follow=flow.followUp('recall',first);
+    assert.equal(follow.mode,'full');
+    assert.deepEqual(follow.cards,first);
+    for(const c of first)observe(st,c,'seen');
+    assert.equal(sprintAvailability(incoming,st).timed,false);
+    for(const c of first)observe(st,c,'recalled');
+    assert.ok(sprintAvailability(incoming,st).timed);
+    assert.equal(st.topicProgress?.[group.id],undefined);
+  });
+
+  test(group.title+' · restore started Bronze, Silver and Gold twice without changing medals or previous evidence',()=>{
+    for(const earned of [0,1,2,3]){
+      const st=load(), prior=progression(original,st);
+      prior.startConversation();
+      const history=st.topicProgress[original.id];
+      history.earned=earned;
+      history.records[history.tiers[0][0]]='active';
+      const frozen=history.tiers.slice(0,Math.max(1,earned));
+      let restored=st;
+      for(let pass=0;pass<2;pass++){
+        restored=importData(exportData(restored));
+        const course=progression(group,restored);
+        const current=restored.topicProgress[group.id];
+        assert.equal(current.earned,earned);
+        assert.deepEqual(current.records,history.records);
+        assert.deepEqual(current.tiers.slice(0,frozen.length),frozen);
+        for(const card of incoming)assert.equal(course.rankOf(card),[2,2,3,0][earned]);
+        course.explore(0);
+        assert.deepEqual(course.scope().cards.map(keyFor),group.items.map(keyFor));
+      }
+    }
+  });
+}

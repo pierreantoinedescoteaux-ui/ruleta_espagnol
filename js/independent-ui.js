@@ -1,0 +1,201 @@
+import { competencies } from './competencies.js';
+import { uses } from './verb-uses.js';
+import { matchTask, recordTask, results, passed, nextTask } from './independent.js';
+import { hasVoice, speak } from './audio.js';
+import { save } from './store.js';
+import { tagFeedback } from './feedback.js';
+import { verbButton } from './verb-sheet.js';
+import { TENSES } from './verbs.js';
+import { observeSentence } from './sentence-memory.js';
+
+const skills={listen:'Écouter',read:'Lire',interact:'Échanger',speak:'Parler',write:'Écrire'};
+const el=(tag,text,cls)=>{
+  const n=document.createElement(tag);
+  if(text)n.textContent=text;
+  if(cls)n.className=cls;
+  return n;
+};
+function button(text,fn,cls=''){
+  const b=el('button',text,cls);
+  b.type='button';
+  b.onclick=fn;
+  return b;
+}
+function spanish(text){
+  const p=el('p',text,'source');
+  p.lang='es';
+  return p;
+}
+export function openObjectives(st,verbs=false){
+  const dialog=el('dialog',null,'goals');
+  dialog.id='objectives';
+  dialog.setAttribute('aria-labelledby','goal-title');
+  const head=el('header'), title=el('h2');
+  title.id='goal-title';
+  const back=button('‹',()=>{window.speechSynthesis?.cancel();goBack()});
+  back.ariaLabel='Retour';
+  head.append(back,title);
+  const body=el('div',null,'goals-body');
+  dialog.append(head,body);
+  document.body.append(dialog);
+  let goBack,band=['A1','A2','B1'].find(b=>competencies.some(t=>t.band===b&&!passed(st,t.id)))||'B1';
+  const close=()=>dialog.close();
+  dialog.onclose=()=>{window.speechSynthesis?.cancel();dialog.remove()};
+  dialog.oncancel=e=>{e.preventDefault();back.click()};
+  function page(name,prev,section){
+    title.textContent=name;
+    goBack=prev;
+    tagFeedback(dialog,{section});
+    body.replaceChildren();delete body.dataset.task;
+    body.scrollTop=0;
+    if(dialog.open)back.focus({preventScroll:true});
+  }
+  function audio(es){
+    const b=button('Écouter',()=>speak(es,st.settings.rate),'sound');
+    b.hidden=!hasVoice();
+    return b;
+  }
+  function progress(rows){
+    return rows.filter(t=>passed(st,t.id)).length+' / '+rows.length;
+  }
+  function row(name,count,fn){
+    const r=button('',fn,'goal-row');
+    r.append(el('b',name),el('span',count),el('i','›'));
+    return r;
+  }
+  function hub(){
+    page('Objectifs',close,'goals-'+band);
+    const tabs=el('div',null,'goal-tabs');
+    for(const b of ['A1','A2','B1']){
+      const tab=button(b,()=>{band=b;hub()});
+      tab.setAttribute('aria-pressed',String(band===b));
+      tabs.append(tab);
+    }
+    const tasks=competencies.filter(t=>t.band===band),next=nextTask(st,tasks);
+    body.append(tabs,el('small',(band==='B1'?'Aperçu · ':'')+'Sans aide · '+progress(tasks)),
+      button(next.title+'  ›',()=>tryTask(tasks,next,hub),'start'));
+    for(const [id,label] of Object.entries(skills)){
+      const subset=tasks.filter(t=>t.skill===id);
+      body.append(row(label,progress(subset),()=>list(label,subset,hub)));
+    }
+    body.append(el('small','Les réponses libres sont autoévaluées. Ces exercices ne certifient pas ton niveau.'),
+      button('Verbes en contexte  ›',verbList));
+  }
+  function verbList(){
+    page('Verbes en contexte',verbs?close:hub,'uses');
+    for(const [i,name] of ['Bronze','Argent','Or'].entries()){
+      body.append(el('h3',name,'tier tier-'+i));
+      for(const use of uses.filter(u=>u.level===i+1)){
+        const r=row(use.title,progress(use.tasks),()=>lesson(use));
+        r.dataset.use=use.id;
+        body.append(r);
+      }
+    }
+  }
+  function lesson(use){
+    page(use.title,verbList,'use-'+use.id);
+    const review=()=>lesson(use);
+    body.append(el('small',use.name),el('p',use.rule),spanish(use.es),el('p',use.fr),audio(use.es),
+      button('Pratiquer · '+progress(use.tasks),()=>tryTask(use.tasks,nextTask(st,use.tasks),review),'start'));
+    if(Object.hasOwn(TENSES,use.id)){
+      body.append(verbButton(use.tasks[0].lemma,{tense:use.id,label:'Tableau'}));
+    }
+  }
+  function list(name,tasks,prev){
+    const here=()=>list(name,tasks,prev);
+    page(name+' · '+band,prev,'skill-'+tasks[0].skill);
+    for(const t of tasks){
+      const score=results(st,t.id);
+      const item=row(t.title,score.retry?'À revoir':score.solo?'✓':score.self?'Auto ✓':'',()=>tryTask(tasks,t,here));
+      item.dataset.item=t.id;
+      body.append(item);
+    }
+  }
+  function tryTask(tasks,t,prev){
+    const form=t.skill==='form', listen=t.skill==='listen',receptive=listen||t.skill==='read';
+    const oral=['interact','speak'].includes(t.skill);
+    const activity=uses.find(u=>u.tasks.includes(t));
+    page(form?t.title:band+' · '+skills[t.skill],prev,t.id);
+    body.dataset.task=t.id;
+    const box=el('div',null,'question');
+    body.append(box);
+    box.append(el('h3',t.task));
+    let helped=false;
+    if(t.input){
+      if(!listen){
+        const prompt=spanish(t.input);
+        prompt.addEventListener('click',()=>{if(!form)helped=true});
+        box.append(prompt);
+      }
+      if(form)box.append(el('small',t.lemma));
+      else{
+        const play=audio(t.input);
+        box.append(play);
+        if(listen && play.hidden)box.append(el('small','Voix indisponible. La transcription reste accessible.'));
+        if(listen && !play.hidden)play.click();
+        const help=button(listen?'Transcription':'Traduction',()=>{
+          helped=true;
+          help.replaceWith(listen?spanish(t.input):el('p',t.translation));
+        });
+        box.append(help);
+      }
+    }
+    const input=el(oral||t.skill==='write'?'textarea':'input');
+    input.placeholder=receptive?'Réponse en français':form?'Forme en espagnol':'Ta réponse en espagnol';
+    input.ariaLabel=input.placeholder;
+    input.lang=receptive?'fr':'es';
+    input.spellcheck=false;
+    input.autocomplete='off';
+    const actions=el('div',null,'goal-actions');
+    const submit=button('Vérifier',()=>compare(false),'start');
+    submit.disabled=true;
+    input.oninput=()=>submit.disabled=!input.value.trim();
+    input.onkeydown=e=>{if(e.key==='Enter'&&input.tagName==='INPUT'&&!e.isComposing)submit.click()};
+    actions.append(submit);
+    if(oral)actions.append(button('J’ai répondu à voix haute',()=>compare(true)));
+    actions.append(button('Voir un exemple',()=>{helped=true;compare(false)}));
+    body.append(input,actions);
+    function compare(spoken){
+      const answer=input.value.trim();
+      const match=matchTask(t,answer);
+      const known=!spoken && match!=='compare';
+      const model=form?t.solution:receptive?t.solution:t.model;
+      if(!answer)input.remove();
+      input.disabled=true;
+      const result=el('div',null,'comparison');
+      result.setAttribute('role','status');
+      const heading=helped?'Avec aide':known?(match==='accent'?'Correct · accent':'Correct'):form?'À revoir':'Un exemple';
+      result.append(el('b',heading),spanish(model),audio(model));
+      if(!form){
+        result.append(el('p',receptive?t.model:t.solution));
+        if(listen)result.append(spanish(t.input));
+        if(t.translation)result.append(el('p',t.translation));
+        result.append(el('p',t.check,'criterion'));
+      }
+      actions.replaceChildren(result);
+      let marked=false;
+      function finish(outcome){
+        if(marked)return;
+        marked=true;
+        recordTask(st,t.id,outcome);
+        if(outcome==='solo'&&!receptive)observeSentence(st,model,{kind:'context',matched:answer});
+        if(!save(st))result.append(el('small','Sauvegarde impossible sur cet appareil.'));
+        const again=()=>tryTask(tasks,t,prev);
+        const next=nextTask(st,tasks,t.id);
+        const done=tasks.every(x=>passed(st,x.id));
+        const advance=button(done?'Terminer':'Suivant  ›',done?prev:()=>tryTask(tasks,next,prev),outcome==='again'?'':'start');
+        actions.replaceChildren(result,el('small','Sans aide · '+progress(tasks)));
+        if(outcome==='again'||outcome==='help')actions.append(button('Réessayer',again,outcome==='again'?'start':''));
+        actions.append(advance);
+        if(form&&outcome!=='solo')actions.append(button('Revoir la règle',()=>lesson(activity)));
+      }
+      if(helped)finish('help');
+      else if(known)finish('solo');
+      else if(form)finish('again');
+      else actions.append(button('Objectif atteint',()=>finish('self'),'start'),button('À revoir',()=>finish('again')));
+      result.scrollIntoView({block:'nearest'});
+    }
+  }
+  if(verbs)verbList();else hub();
+  dialog.showModal();
+}

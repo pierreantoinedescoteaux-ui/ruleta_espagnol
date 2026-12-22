@@ -152,7 +152,8 @@ const sets = [
 
 // One source card per choice. Spanish homonyms with different senses retain
 // separate save keys, so do not infer venue membership by Spanish text alone.
-const domains=new Map(batches.map(b=>[b.path.at(-1),b.path[0]]));
+export const batchPaths=batches.flatMap(b=>b.paths || [b.path]);
+const domains=new Map(batchPaths.map(path=>[path.at(-1),path[0]]));
 const byKey = new Map();
 const byWord = new Map();
 for (const topic of topics) {
@@ -274,6 +275,8 @@ export const facetAliases = {
   'Prix en pesos':'precios|prices|pesos colombiens',
   Durées:'durations|duraciones', Calendrier:'calendar|calendario', Oiseaux:'birds|bird|oiseau|pájaro|pájaros|aves', Mammifères:'mammals|mamíferos', Insectes:'insects|insectos',
   Invitations:'invite|inviter|invitaciones', 'Haut du corps':'upper body',
+  'Corps et mouvement':'corps en mouvement|body movement|movimiento corporal',
+  'Ciel et météo':'ciel|sky|cielo|nubes|nuages',
   'Jambes et pieds':'legs|feet', Boissons:'drinks|bebidas', 'État physique':'forme physique',
   Paiement:'payer|payment', Préposition:'preposition', Adverbe:'adverb|adverbio',
   Conjonction:'conjunction|conjunción', Questions:'question words|mots interrogatifs',

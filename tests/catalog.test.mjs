@@ -103,10 +103,14 @@ test('new gym visits open social practice, saved equipment and social rounds sti
 });
 
 test('new nature topics support all six quiz directions and bilingual examples', () => {
-  assert.deepEqual(topics.slice(19,22), natureGroups);
+  const active=topics.slice(19,22);
+  assert.deepEqual(active.map(g=>g.items.length),[20,20,8]);
   assert.equal(natureGroups.length, 3);
-  for (const group of natureGroups) {
-    assert.equal(group.items.length, 8);
+  for (const [i,group] of active.entries()) {
+    const base=natureGroups[i];
+    assert.equal(base.items.length,8);
+    assert.deepEqual({...group,items:group.items.slice(0,8)},base);
+    base.items.forEach((card,j)=>assert.equal(group.items[j],card));
     assert.equal(directions(group.items).length, 6);
     for (const item of group.items) {
       assert.ok(item.example && item.translation && item.tip);

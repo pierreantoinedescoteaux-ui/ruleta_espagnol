@@ -13,7 +13,7 @@ test('each tense deck varies verbs and subjects, including genuinely irregular f
     for(let n=0;n<25;n++){
       const deck=practiceDeck(tense,irregular);
       const cards=Array.from({length:5},()=>deck.next());
-      assert.equal(new Set(cards.map(c=>c.v.inf)).size,5);
+      assert.equal(new Set(cards.map(c=>c.v.inf)).size,irregular && tense==='impf' ? 3 : 5);
       assert.equal(new Set(cards.map(c=>c.subject.f)).size,5);
       for(const {v,subject:{f}} of cards) assert.equal(conjugate(v,tense)[f]!==regular(v,tense)[f],irregular);
       assert.equal(deck.next(),null);

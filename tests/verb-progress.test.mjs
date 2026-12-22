@@ -46,11 +46,11 @@ test('specific irregular forms are separate, regular persons transfer and spelli
   assert.equal(read('ir','irA').id,'-ir|irA');
 });
 
-test('all fifteen regular cells and every irregular cell keep contrasts outside the target score',()=>{
+test('all eighteen regular cells and every irregular cell keep contrasts outside the target score',()=>{
   const st=load();
   st.notebook.cards=[{es:'hervir',fr:'bouillir',pos:'Verbe'}];
   const board=skillBoard(st);
-  assert.equal([...board.values()].filter(c=>!c.irregular).length,15);
+  assert.equal([...board.values()].filter(c=>!c.irregular).length,18);
   assert.ok(board.has('hervir|pres'));
   assert.ok(!board.has('hervir|cond'));
   const read=verbProgress(st);

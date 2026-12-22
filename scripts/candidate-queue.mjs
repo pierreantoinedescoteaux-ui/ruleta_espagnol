@@ -7,7 +7,9 @@ import { audit } from './metadata.mjs';
 const branches={
   bird:['Nature','Animaux','Oiseaux'],mammal:['Nature','Animaux','Mammifères'],
   insect:['Nature','Animaux','Insectes'],animal:['Nature','Animaux'],
-  body:['Sport et santé','Parties du corps'],fruit:['Repas et boissons','Alimentation','Fruits']
+  body:['Sport et santé','Parties du corps'],fruit:['Repas et boissons','Alimentation','Fruits'],
+  food:['Repas et boissons'],clothing:['Vie quotidienne','Équipement'],
+  furniture:['Vie quotidienne','Équipement'],vehicles:['Voyage','Trajet']
 };
 const key=JSON.stringify;
 export function reviewQueue(dictionary,evidence){

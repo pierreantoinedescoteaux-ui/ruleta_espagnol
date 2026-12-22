@@ -1,6 +1,6 @@
 import { batches } from './content-batches.js';
 import { topics, uniqueCards } from './catalog.js';
-import { metadata, facets } from './taxonomy.js';
+import { metadata, facets, batchPaths } from './taxonomy.js';
 import { keyFor } from './stars.js';
 import { genderFor } from './word-hints.js';
 import { supplemental } from './rule-words.js';
@@ -25,7 +25,7 @@ for(const [family,parent,subs] of [
   ['Repas et boissons','Alimentation',['Boissons','Cuisine','Ingrédients','Menu','À table']],
 ])for(const sub of subs)paths.set(sub,[family,parent,sub]);
 
-for(const {path} of batches)paths.set(path.at(-1),path);
+for(const path of batchPaths)paths.set(path.at(-1),path);
 
 // Keep navigation, authored memberships and word senses independent.
 // A related group is an invitation to explore, never a level requirement.

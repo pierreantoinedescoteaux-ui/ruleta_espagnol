@@ -54,6 +54,7 @@ function french(pattern, subject, tense) {
   const reflexive = pattern.reflexive ? subject.reflexive + ' ' : '';
   let verb;
   if (tense === 'pres') verb = reflexive + pattern.present[subject.es];
+  else if (tense === 'impf') verb = reflexive + pattern.present.Nosotros.slice(0,-3) + (subject.plural ? 'ions' : 'ais');
   else if (tense === 'pret') {
     const plural = pattern.auxiliary === 'être' && subject.plural ? 's' : '';
     verb = reflexive + subject[pattern.auxiliary] + ' ' + pattern.participle + plural;

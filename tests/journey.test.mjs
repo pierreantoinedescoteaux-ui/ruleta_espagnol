@@ -121,7 +121,7 @@ test('find sessions and jump straight to a verb at the requested tense',()=>{
     const [result]=suggestions(query);
     assert.deepEqual([result.kind,result.inf,result.tense],['verb',inf,tense]);
   }
-  assert.ok(!suggestions('tener imparfait').some(r=>r.kind==='verb'));
+  assert.equal(suggestions('tener imparfait')[0].tense,'impf');
 });
 
 

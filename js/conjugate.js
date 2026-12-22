@@ -1,7 +1,14 @@
 // Rule-based conjugation engine. No AI: endings + a small irregular table (verbs.js).
 // Forms are arrays of 5: [yo, tú, él/ella/usted, nosotros, ellos/ellas/ustedes].
 
+const pastER = ['ía','ías','ía','íamos','ían'];
+const imperfect = {
+  ser: ['era','eras','era','éramos','eran'],
+  ir: ['iba','ibas','iba','íbamos','iban'],
+  ver: pastER.map(e=>'ve'+e)
+};
 const END = {
+  impf: { ar: ['aba','abas','aba','ábamos','aban'], er: pastER, ir: pastER },
   pres: { ar: ['o', 'as', 'a', 'amos', 'an'], er: ['o', 'es', 'e', 'emos', 'en'], ir: ['o', 'es', 'e', 'imos', 'en'] },
   pret: { ar: ['é', 'aste', 'ó', 'amos', 'aron'], er: ['í', 'iste', 'ió', 'imos', 'ieron'], ir: ['í', 'iste', 'ió', 'imos', 'ieron'] },
   fut: ['é', 'ás', 'á', 'emos', 'án'],
@@ -29,6 +36,7 @@ function bootStem(v) {
 
 export function regular(v, tense) {
   const fam = family(v), st = stem(v);
+  if (tense === 'impf') return END.impf[fam].map(e=>st+e);
   if (tense === 'pres') return END.pres[fam].map((e) => st + e);
   if (tense === 'pret') return END.pret[fam].map((e) => st + e);
   if (tense === 'fut' || tense === 'cond') return END[tense].map((e) => v.inf.replace('í', 'i') + e);
@@ -37,6 +45,8 @@ export function regular(v, tense) {
 
 export function conjugate(v, tense) {
   const fam = family(v), st = stem(v);
+  if (tense === 'impf' && /^(ante|entre|pre|re|tras)ver$/.test(v.inf)) return pastER.map(e=>v.inf.slice(0,-1)+e);
+  if (tense === 'impf') return imperfect[v.inf]?.slice() ?? regular(v,tense);
   if (tense === 'irA') return regular(v, 'irA');
   if (tense === 'fut' || tense === 'cond') return v.fut ? END[tense].map((e) => v.fut + e) : regular(v, tense);
   if (tense === 'pres') {
@@ -82,6 +92,11 @@ export function explain(v, tense, f) {
   const same = forms[f] === reg[f];
   const allSame = forms.every((x, i) => x === reg[i]);
 
+  if (tense === 'impf') return {
+    regular:allSame, title:allSame ? 'Imparfait · -'+fam : 'Imparfait de '+v.inf,
+    rule:allSame ? ENDS_TXT(tense,fam) : forms.join(', '),
+    why:'Pour une habitude ou un décor dans le passé. « Antes corría » veut dire « Avant, je courais ». Ser, ir, ver et ses dérivés changent de modèle.'
+  };
   if (tense === 'irA') {
     return {
       regular: true,

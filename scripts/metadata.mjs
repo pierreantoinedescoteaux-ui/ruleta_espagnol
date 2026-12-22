@@ -64,7 +64,7 @@ function activeRows(){
     // Rule prompts contain instructions. Their explicit target is the gloss.
     const fr=c.target?.replace(/^« (.*?) »/,'$1') || c.fr;
     return {...senseFor(c),id,es:c.es,fr,pos,path,tags,slots:slots.get(id)||[],
-      example:c.example,translation:c.translation};
+      example:c.example,translation:c.translation,...(c.sourceGloss?{sourceGloss:c.sourceGloss}:{})};
   });
 }
 
@@ -117,7 +117,7 @@ export function audit(extra=''){
   const patches=validatePatches(read('metadata-patches.jsonl')+'\n'+extra,active);
   const catalog=new Map();
   for(const card of active){
-    const k=matchKey(card.es,card.fr,card.pos);
+    const k=matchKey(card.es,card.sourceGloss || card.fr,card.pos);
     catalog.set(k,catalog.has(k)?null:card);
   }
   const conflicts=new Set(source.conflicts);

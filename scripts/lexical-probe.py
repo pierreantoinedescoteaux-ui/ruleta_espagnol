@@ -15,6 +15,8 @@ DIGESTS = {
 # Offsets are specific to Princeton WordNet 3.0 nouns.
 ROOTS = {"animal": "00015388", "bird": "01503061", "mammal": "01861778",
          "insect": "02159955", "body": "05220461", "fruit": "07705931"}
+EXPANDED_ROOTS = {"food": "07555863", "clothing": "03051540",
+                 "furniture": "03405725", "vehicles": "04524313"}
 
 
 def key(text):
@@ -31,7 +33,7 @@ def index(path, lang):
     return senses
 
 
-def noun_categories(path):
+def noun_categories(path, roots=ROOTS):
     children = defaultdict(set)
     with path.open(encoding="ascii") as source:
         for line in source:
@@ -53,7 +55,7 @@ def noun_categories(path):
                 todo.extend(children[current])
         return seen
 
-    groups = {name: branch(offset) for name, offset in ROOTS.items()}
+    groups = {name: branch(offset) for name, offset in roots.items()}
     for name in ("bird", "mammal", "insect"):
         if not groups[name] < groups["animal"]:
             raise ValueError("Unexpected WordNet hierarchy for " + name)
@@ -63,14 +65,16 @@ def noun_categories(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="Directory with the three pinned data files")
-    parser.add_argument("--show", choices=ROOTS, help="Print evidence per dictionary row")
+    parser.add_argument("--show", choices=list(ROOTS) + list(EXPANDED_ROOTS), help="Print evidence per dictionary row")
     parser.add_argument("--words", nargs="+", help="Limit the displayed rows to these Spanish words")
     parser.add_argument("--candidates", type=Path, help="Create an external JSONL evidence queue, never live cards")
+    parser.add_argument("--expanded", action="store_true", help="Also probe food, clothing, furniture and vehicles roots")
     args = parser.parse_args()
     for name, digest in DIGESTS.items():
         if sha256((args.directory / name).read_bytes()).hexdigest() != digest:
             parser.error(f"Unexpected snapshot for {name}. See docs/LEXICAL-SOURCES.md")
-    groups = noun_categories(args.directory / "data.noun")
+    roots = ROOTS | (EXPANDED_ROOTS if args.expanded else {})
+    groups = noun_categories(args.directory / "data.noun", roots)
     es = index(args.directory / "wn-data-spa.tab", "spa")
     fr = index(args.directory / "wn-data-fra.tab", "fra")
     text = (ROOT / "js/dictionary-data.js").read_text(encoding="utf8")

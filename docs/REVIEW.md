@@ -182,11 +182,13 @@ Each request counts once. Live means available in the installed release. Preview
 ## Toward intermediate Spanish · preparation only
 
 - **R102 · Documented · Intermediate curriculum** — [Plan](INTERMEDIATE.md) a small number of broad units with speaking goals from A1 through B1, then B2. Show checks for real communication and keep map size manageable.
-- **R103 · Partial · Category foundations** — Aim for 20 distinct concepts in a useful vocabulary category. [Draft](FOUNDATION-PILOT.md) C03 and C08 using the dictionary. Activation, other categories and the scope of the minimum remain open.
+- **R103 · Partial · Category foundations** — [C03 and C08](FOUNDATION-PILOT.md) each cover 20 meanings in the preview. Audit the other vocabulary groups before applying the target to them.
 - **R104 · Preview · Word difficulty evidence** — Run the [reading evidence scan](DATA-ENRICHMENT.md) over the dictionary without assigning mastery, inserting cards or confusing homonyms.
 - **R105 · Requested · Stable meaning IDs** — Group a word’s meanings for search. Keep separate stable identities, category links, dialogue permissions and progress per meaning when glosses change.
 - **R106 · Requested · Growing foundations** — Distinguish the original medal and current coverage as vocabulary changes. Decide how to treat new core requirements before changing earned results.
 - **R107 · Requested · Load on demand** — Measure startup and offline use before splitting content. Search must keep finding unopened units.
-- **R108 · Requested · Bilingual verb explanations** — Show the French name, plain meaning and natural translations for each construction. Test estar and llevar with the same Spanish gerund and distinguish entiendo.
-- **R109 · Requested · Verb coverage** — Review the proposed priority of the imperfect, ongoing actions, compound past, commands and subjunctive. Check the full path before adding a new verb track.
+- **R108 · Preview · Bilingual verb explanations** — In Verbes → Verbes en contexte, read the French purpose, Spanish name and a translation. Compare *estoy estudiando*, *llevo dos horas estudiando* and *entiendo*.
+- **R109 · Partial · Verb coverage** — Practise the [imperfect](INDEPENDENT.md) in the shared engine. Three usefulness groups include sentence practice for 12 constructions. Six have full tables. Other constructions still need broader examples, delayed transfer tests and appropriate grading.
 - **R110 · Requested · Expansion sequence** — After the small trial, add two or three contexts and 100–200 useful meanings in batches. Prove a different dialogue goal with explicit role and agreement checks. Keep vocabulary with good sentence practice usable while dialogues catch up.
+- **R111 · Preview · Meaning counts** — Reproduce the [count sheet](MEANING-COUNTS.md). Check category paths, dictionary senses, level clues, candidate senses and active cards separately. Compare six and ten source branches.
+- **R112 · Partial · A1 and A2, then B1** — Open Objectifs. Try listening offline, respond without seeing a model, compare and check saved results. [Coverage](COMPETENCIES.md) includes five skills and eight themes per band, with gaps in sustained interaction, authentic listening and transfer to unfamiliar situations.

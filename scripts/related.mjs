@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { topics, places, uniqueCards } from '../js/catalog.js';
 import { metadata, collections } from '../js/taxonomy.js';
+import { subjectLinks } from '../js/connections.js';
 import { keyFor } from '../js/stars.js';
 import { discover } from './subject.mjs';
 
@@ -105,12 +106,16 @@ function report(input,source) {
   // A single shared word like "water" or "tired" must not import every
   // beverage or physical state. Use only dense, repeatedly supported links.
   const anchors=new Set([...core.keys(),...[...leads.values()].filter(r=>r.confidence==='high').map(r=>r.id)]);
+  // A reviewed companion book can grow without losing its existing links.
+  // Still require two anchors, and never promote suggestions to a role.
+  const books=new Set(source ? subjectLinks(source).categories.map(link=>link.target.title) : []);
   for(const [tag,words] of index){
     const overlap=words.filter(w=>anchors.has(w.id));
-    if(overlap.length<2 || overlap.length*2<words.length)continue;
+    const dense=overlap.length*2>=words.length;
+    if(overlap.length<2 || !dense && !books.has(tag))continue;
     for(const word of words){
       if(!overlap.some(r=>r.family===word.family))continue;
-      suggest(word,'overlap · '+tag+' · '+overlap.length+'/'+words.length,'medium');
+      suggest(word,(dense?'overlap':'book')+' · '+tag+' · '+overlap.length+'/'+words.length,'medium');
     }
   }
   const categories=new Map();

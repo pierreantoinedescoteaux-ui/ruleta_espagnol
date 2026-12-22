@@ -18,12 +18,19 @@ test('editor counts queue categories separately from narrow filters and unmapped
   assert.equal(anchors.find(g=>g.queue==='C05').count,null);
   for(const a of anchors.filter(a=>a.id))assert.equal(a.gap,Math.max(20-a.count,0));
 });
-test('24 additions reuse reviewed senses in two previews, never writing to the live topics',()=>{
+test('24 active additions match the exact reviewed senses without changing the catalogue',()=>{
   const snapshot=topics.map(t=>t.items.map(keyFor));
   const results=rehearse(trial(),dictionary);
   assert.deepEqual(results.map(r=>[r.before,r.after,r.short]),[[8,20,0],[8,20,0]]);
   const terms=results.flatMap(g=>g.terms);
   assert.equal(new Set(terms.map(t=>t.id)).size,24);
+  for(const t of terms){
+    const [es,fr,code]=JSON.parse(t.sourceKey);
+    const row=dictionary.find(r=>r.es===es && r.fr===fr && r.code===code);
+    assert.equal(row.card,t.id);
+    if(es!=='puente')assert.deepEqual(t.sourcePath,t.proposedPath);
+    else assert.deepEqual(t.sourcePath,['Voyage','Repères en ville']);
+  }
   const wrist=terms.find(t=>t.card.es==='la muñeca');
   assert.equal(wrist.card.fr,'le poignet');
   assert.deepEqual(JSON.parse(wrist.sourceKey),['muñeca','Poignet','n']);
@@ -62,7 +69,7 @@ test('the same reading frequency can be evidence for several senses without assi
     assert.equal(result.sparse,2);
   }finally{rmSync(dir,{recursive:true,force:true})}
 });
-test('every supporting word has a lookup route before a staged example can advance',async()=>{
+test('every supporting word has a lookup route in the active foundation examples',async()=>{
   const {readingGloss,dictionaryGloss}=await import('../js/gloss.js');
   const gaps=new Set();
   for(const {terms} of rehearse(trial(),dictionary))for(const {card,sourceKey} of terms){

@@ -2871,7 +2871,7 @@ def ritmo(page,url):
     assert 0<page.locator('.form-plan .form-nudge').count()<=3
     page.locator('.form-nudge').first.get_by_text('Unité ›').click()
     page.wait_for_selector('#drill[open]')
-    assert page.locator('#drill .skill').count()==15
+    assert page.locator('#drill .skill').count()==18
     page.locator('#drill .skill[aria-pressed=false]').first.click()
     assert page.locator('#drill .skill[aria-pressed=true]').count()==2
     page.click('#drill .go')
@@ -3803,7 +3803,56 @@ def batch_orders(page,url):
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
 
-CHECKS = [batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def independent(page,url):
+    page.set_viewport_size({'width':360,'height':740})
+    page.goto(url)
+    page.evaluate('navigator.serviceWorker.register("sw.js").then(()=>true)')
+    page.wait_for_function('navigator.serviceWorker.controller !== null')
+    page.context.set_offline(True)
+    page.reload()
+    page.click('#objectives-open')
+    root=page.locator('#objectives')
+    assert root.locator('.goal-tabs [aria-pressed=true]').evaluate('e=>getComputedStyle(e).backgroundColor!="rgba(0, 0, 0, 0)"')
+    root.locator('.start').click()
+    assert root.locator('.goals-body').get_attribute('data-task')=='a1-famille'
+    assert 'mi hermana' not in root.inner_text()
+    root.locator('input').fill('sa soeur')
+    root.locator('.start').click()
+    assert 'Correct' in root.inner_text()
+    root.locator('.shell-back').click()
+    assert '1 / 26' in root.inner_text()
+    root.get_by_text('A2',exact=True).click()
+    assert '0 / 25' in root.inner_text()
+    root.get_by_text('B1',exact=True).click()
+    assert '0 / 10' in root.inner_text()
+    root.get_by_text('Écrire',exact=True).click()
+    root.locator('[data-item]').first.click()
+    root.get_by_text('Voir un exemple').click()
+    assert 'Avec aide' in root.inner_text()
+    assert root.evaluate('e=>e.scrollWidth<=e.clientWidth && e.lastChild.scrollWidth<=e.lastChild.clientWidth')
+    page.reload()
+    page.click('#objectives-open')
+    assert '1 / 26' in root.inner_text()
+    root.locator('.shell-back').click()
+    page.click('#choose')
+    page.click('#drill .open-uses')
+    root.locator('[data-use=ongoing]').click()
+    assert 'envoyer un message' in root.inner_text()
+    root.locator('.start').click()
+    root.locator('input').fill('enviando')
+    root.locator('.start').click()
+    assert 'Correct' in root.inner_text()
+    root.locator('.shell-back').click()
+    root.locator('.shell-back').click()
+    root.locator('[data-use=impf]').click()
+    root.locator('.verb-button').click()
+    page.wait_for_selector('dialog[open] .verb-rule')
+    assert 'imparfait' in page.locator('dialog[open] .verb-rule').last.inner_text().lower() or 'habitude' in page.locator('dialog[open] .verb-rule').last.inner_text()
+    assert page.evaluate('!localStorage["ruleta.v1"].includes("sa soeur")')
+    page.context.set_offline(False)
+
+
+CHECKS = [independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

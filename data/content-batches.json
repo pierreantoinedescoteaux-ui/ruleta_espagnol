@@ -30,5 +30,41 @@
       ["una sandía","une pastèque","Busco una sandía.","Je cherche une pastèque.",["sandía","Pastèque","n"]],
       ["una mandarina","une mandarine","¿Me da una mandarina?","Vous me donnez une mandarine ?",["mandarina","Mandarine","n"]]
     ]
+  },
+  {
+    "unit":"theme-19", "title":"Le corps en mouvement", "kind":"extend", "foundation":"C03",
+    "context":false, "related":[], "categories":[], "reuse":[],
+    "cards":[
+      ["cuello","Cou","neck","« Me duele el cuello » veut dire « j’ai mal au cou ». Garde l’article « el »."],
+      ["codo","Coude","elbow","Pour plier le coude, dis « doblar el codo ». Après « puedo », garde l’infinitif."],
+      ["muñeca","Poignet","wrist","« Me torcí la muñeca » signifie « je me suis foulé le poignet ». « Muñeca » peut aussi désigner une poupée."],
+      ["pecho","Poitrine","chest","On dit « el pecho » au masculin et « la poitrine » au féminin."],
+      ["garganta","Gorge","throat","Pour dire que tu as la gorge sèche, accorde « seca » avec « la garganta »."],
+      ["nariz","Nez","nose","« Por la nariz » indique le passage de l’air. Pour la bouche, dis « por la boca »."],
+      ["muslo","Cuisse","thigh","« Después de correr » signifie « après avoir couru ». L’infinitif suit « de »."],
+      ["pantorrilla","Mollet","calf","Pour raconter une crampe, dis « me dio un calambre », puis précise où avec « en »."],
+      ["talón","Talon","heel","« Al caminar » signifie ici « quand je marche ». Au pluriel, on écrit « los talones »."],
+      ["cadera","Hanche","hip","« Mueve » invite une personne que tu tutoies à bouger. « Despacio » précise la vitesse."],
+      ["músculo","Muscle","muscle","Place « qué » devant le nom pour demander « quel muscle ? »."],
+      ["piel","Peau","skin","Dans « me irrita la piel », « me » indique à qui la peau appartient."]
+    ]
+  },
+  {
+    "unit":"theme-20", "title":"Paysages et sentiers", "kind":"extend", "foundation":"C08",
+    "context":false, "related":[], "categories":[], "reuse":[],
+    "cards":[
+      ["camino","Chemin","path","« El camino » désigne le chemin. Dans « yo camino », le même mot signifie « je marche »."],
+      ["puente","Pont","bridge","Pour dire « près du pont », combine « cerca de » et « el puente » en « cerca del puente »."],
+      ["sombra","Ombre","shade","Dis « a la sombra » pour te mettre à l’ombre et « al sol » pour rester au soleil."],
+      ["árbol","Arbre","tree","« Junto a » veut dire « à côté de ». Devant « el árbol », « a » et « el » deviennent « al »."],
+      ["lago","Lac","lake","« Hay » signale la présence du sentier. « Junto al lago » indique où le trouver."],
+      ["colina","Colline","hill","Pour situer la maison, dis « está en esa colina ». « Esa » s’accorde avec « colina »."],
+      ["cumbre","Sommet de montagne","mountain summit","Pour atteindre le sommet, dis « llegar a la cumbre ». Le verbe « llegar » appelle « a » devant la destination."],
+      ["volcán","Volcan","volcano","« Se ve el volcán » veut dire « on voit le volcan ». Avec deux volcans, dis « se ven dos volcanes »."],
+      ["playa","Plage","beach","« Bajar a la playa » indique qu’on descend vers la plage."],
+      ["isla","Île","island","Pour demander comment aller sur l’île, dis « ¿Cómo llegamos a la isla? »."],
+      ["cielo","Ciel","sky","« Está azul » décrit la couleur du ciel au moment où tu le regardes."],
+      ["nube","Nuage","cloud","« Esa nube » désigne ce nuage-là. « Sobre el valle » signifie ici « au-dessus de la vallée »."]
+    ]
   }
 ]

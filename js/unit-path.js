@@ -13,7 +13,7 @@ const sequence = [
   ['theme-26','tener|pres','theme-28','theme-13','theme-4','feel','theme-30','collection-emotions'],
   ['ir|pres','-ar|irA','-er|irA','-ir|irA','theme-15','coffee','theme-17','theme-14','theme-16'],
   ['theme-19','theme-18','collection-mouvement','run','theme-20','theme-21','theme-29','collection-plein-air'],
-  ['-ar|pret','-er|pret','-ir|pret','ser|pret','ir|pret','theme-12','theme-5','theme-2','theme-3','theme-9'],
+  ['-ar|pret','-er|pret','-ir|pret','ser|pret','ir|pret','-ar|impf','-er|impf','-ir|impf','ser|impf','ir|impf','ver|impf','theme-12','theme-5','theme-2','theme-3','theme-9'],
   ['-ar|fut','-er|fut','-ir|fut','-ar|cond','-er|cond','-ir|cond','theme-1','theme-6','theme-8','theme-10','theme-7']
 ];
 const placement = new Map(sequence.flatMap((ids,city)=>ids.map((id,i)=>[id,city*100+i*4])));
@@ -23,7 +23,7 @@ const after = {
   'theme-1':['-ar|cond'], 'theme-13':['ser|pres'], 'theme-30':['ser|pres','estar|pres'],
   'collection-emotions':['feel'], 'collection-plein-air':['theme-20'],
 };
-const cityForTense = {pres:0,irA:2,pret:4,fut:5,cond:5};
+const cityForTense = {pres:0,irA:2,pret:4,impf:4,fut:5,cond:5};
 
 // Topics use their actual level. For a grammar skill the milestones are
 // drill readiness, unaided production for all persons, and full retention.

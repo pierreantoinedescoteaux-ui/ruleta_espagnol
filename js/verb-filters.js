@@ -4,7 +4,7 @@ import { TENSES } from './verbs.js';
 
 // In « voy a comer » the verb being studied stays in the infinitive.
 const tenses = Object.keys(TENSES).filter(tense=>tense!=='irA');
-const names = {pres:'Présent', pret:'Passé', fut:'Futur simple', cond:'Conditionnel'};
+const names = {pres:'Présent', pret:'Passé', impf:'Imparfait', fut:'Futur simple', cond:'Conditionnel'};
 const fields = {
   ending: ['Terminaison du verbe', [['','Famille'],...['-AR','-ER','-IR'].map(s=>[s,s])]],
   pattern: ['Régularité du verbe', [['','Régularité'],['regular','Réguliers'],['irregular','Irréguliers']]],

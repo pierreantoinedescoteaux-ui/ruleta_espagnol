@@ -28,7 +28,7 @@ test('a short mixed practice round spreads questions across tenses even with sev
   st.settings.spins=5;
   for(const inf of ['hablar','comer','vivir'])grade(st,inf+'|pres|1',0);
   const rows=cards(drillDeck(st,regularPlan(tenses)));
-  assert.deepEqual(new Set(rows.slice(0,5).map(c=>c.tense)),new Set(tenses));
+  assert.equal(new Set(rows.slice(0,5).map(c=>c.tense)).size,5);
   assert.equal(new Set(rows.slice(0,5).map(c=>family(c.v))).size,3);
 });
 

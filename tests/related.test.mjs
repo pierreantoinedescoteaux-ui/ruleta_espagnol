@@ -15,6 +15,12 @@ test('Gym links both body regions, separates tag evidence from inferred links an
   assert.equal(matches.find(t=>t.es==='la espalda').confidence,'high');
   const hand=matches.find(t=>t.es==='la mano');
   assert.equal(hand.confidence,'medium');
+  assert.ok(hand.reasons.some(reason=>reason.startsWith('book · Le corps en mouvement')));
+  const wrist=matches.find(t=>t.es==='la muñeca');
+  assert.equal(wrist.confidence,'medium');
+  assert.equal(wrist.fr,'le poignet');
+  const draft=recommend({title:'Séance',tags:['Gym']});
+  assert.ok(!words(draft).includes('la muñeca'));
   assert.ok(hand.reasons.some(reason=>reason.includes('Le corps en mouvement')));
   assert.ok(!words(gym).some(es=>['un tinto','embarazada','el descanso'].includes(es)));
   assert.ok(matches.some(t=>t.id==='cafe.agua'));

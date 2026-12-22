@@ -202,4 +202,10 @@ A suggestion becomes a practice card only after review of the exact bilingual me
 
 Count a meaning once per learning category. A reusable ingredient may serve several contexts without earning several independent scores. A reading-frequency observation can suggest a lesson placement. A prompted choice or a matching spelling cannot grant recall. Keep unassessed items usable in appropriate exercises. Require verified bilingual examples, compatible roles and testing before activating dialogue.
 
-In a learner-facing explanation show the Spanish name, a plain French label and a natural French translation. Contrast *estoy estudiando* with *llevo dos horas estudiando*. Check independent performance with a changed situation and delayed recall. Track CEFR goals separately from local medals. This is a proposal, with two editorial tools under test. No learner-facing release in this round.
+In a learner-facing explanation show the Spanish name, a plain French label and a natural French translation. Contrast *estoy estudiando* with *llevo dos horas estudiando*. Check independent performance with a changed situation and delayed recall. Track CEFR goals separately from local medals. The [1.49 preview](INDEPENDENT.md) adds practice without changing the installed release.
+
+## Independent use · preview
+
+- Check the three independent properties. The CEFR estimate guides selection, the local medal represents a unit milestone and individual evidence comes from the learner’s answers. Check the [count sheet](MEANING-COUNTS.md) before comparing totals.
+- In **Verbes → Verbes en contexte**, compare French and Spanish, play the example and supply the missing form. For the imperfect, also open the family, search for a verb, and check that regular endings transfer without merging scores for irregular forms.
+- In **Objectifs**, pick any level or try the suggested task. A listening prompt must not expose its transcript. Opening help records assisted practice. Allow a different natural answer through explicit self-assessment and keep that evidence distinct from exact answers. Never store the text of the answer. Refresh offline and verify progress. The [task list](COMPETENCIES.md) defines the current scope and gaps.

@@ -16,11 +16,16 @@ test('running, gym and its exercise subgroup share one complete optional body bo
   const progress=progression(run,{});
   const before=progress.info();
   const elbow=createCard({es:'el codo',fr:'le coude',category:'Haut du corps',pos:'Nom'},null,[]);
+  const forearm=createCard({es:'el antebrazo',fr:'l’avant-bras',category:'Haut du corps',pos:'Nom'},null,[]);
+  // Before the expansion, a saved elbow had no catalog key.
+  delete elbow.catalogKey;
   for(const source of [run,gym,{id:'theme-18'},{id:'facet-category-Musculation'}]){
     const [link]=relatedBooks(source);
     assert.equal(link.title,'Parties du corps');
     assert.equal(link.target,body);
-    assert.deepEqual(libraryItems(link.target,[elbow]),[...body.items,elbow]);
+    assert.deepEqual(libraryItems(link.target,[forearm]),[...body.items,forearm]);
+    const augmented=libraryItems(link.target,[elbow,forearm]);
+    assert.deepEqual(augmented,[...body.items.map(c=>c.es==='el codo'?elbow:c),forearm]);
     assert.ok(body.items.some(c=>c.es==='la rodilla'));
     assert.ok(body.items.some(c=>c.es==='la mano'));
   }

@@ -1,8 +1,8 @@
-# 24 mots en contexte · essai de préparation
+# 24 mots en contexte · essai 1.49.0
 
 [Plan de progression](INTERMEDIATE.md) · [Liste des thèmes](CONTENT-QUEUE.md) · [Données de l’essai](../data/foundation-trial.json)
 
-Ces fiches sont à l’essai. Elles ne figurent pas encore dans l’application installée. Chaque liste passerait de 8 à 20 notions. Le total de la liste et le nombre de mots exigés pour la première médaille restent deux décisions distinctes.
+Les 24 fiches sont jouables dans l’essai 1.49.0. Les deux listes passent de 8 à 20 notions. Dans la recherche, tape *poignet* ou *puente*, puis ouvre le livre du thème. La version installée reste inchangée.
 
 **Un mot, plusieurs sens.** Dans la première liste, *la muñeca* désigne le poignet. Le sens « poupée » reste séparé. Dans la seconde, *el puente* et *el camino* gardent l’identité qu’ils ont déjà dans les phrases. *Puente* peut servir à la fois en ville et en randonnée.
 
@@ -40,11 +40,14 @@ Ces fiches sont à l’essai. Elles ne figurent pas encore dans l’application 
 | [el cielo](https://fr.wiktionary.org/wiki/cielo#es) | le ciel | El cielo está azul. | Le ciel est bleu. |
 | [la nube](https://fr.wiktionary.org/wiki/nube#es) | le nuage | Mira esa nube sobre el valle. | Regarde ce nuage au-dessus de la vallée. |
 
-## Avant de les mettre en jeu
+## Ce que l’essai vérifie
 
-- Vérifier les sens en contexte, puis les essais depuis la recherche, les catégories, les mots à réviser et les phrases. Pour *seca*, la traduction voulue ici est « sèche ». Un résultat de dictionnaire pour *secar* ne suffit pas.
-- Conserver les liens existants et ajouter l’usage du mot dans un autre thème. Par exemple, *el puente* peut être un lieu de rendez-vous et *la muñeca* une partie du corps. Ne pas générer de dialogue sans vérifier la fonction du mot.
-- Essayer les trois niveaux sur une nouvelle progression et sur une sauvegarde. Le test hors ligne préserve les anciennes entrées du catalogue. Les vraies transitions dans l’application restent à vérifier au moment de l’intégration.
+- **Choisir le sens.** Les [paires retenues](../data/content-batches.json) reprennent les exemples ci-dessus. Chaque fiche ajoute un indice, un équivalent anglais et une rubrique. Les six sens de traduction restent disponibles. *Sommet de montagne* dans le dictionnaire donne « le sommet de la montagne » dans l’exercice.
+- **Retrouver le mot.** C03 passe de 8 à 20 phrases, C08 de 11 à 23. Chaque cible a une phrase traduite, y compris dans son filtre. Essaie *Haut du corps* pour *la muñeca*, puis *Ciel et météo* pour *la nube*. Le livre du gym reste lié aux parties du corps. La présence du poignet dans ce livre ne l’ajoute pas aux dialogues du gym. Les répliques de rendez-vous gardent *el puente*.
+- **Reprendre une série.** Les [tests de sauvegarde](../tests/content-batch.test.mjs) restaurent deux fois les trois niveaux. Les listes commencées et les médailles gagnées restent intactes. Les nouveaux mots arrivent au prochain niveau disponible ou en Libre si les trois listes sont figées. Une nouvelle partie conserve le calcul existant, avec 18, 19 puis 20 mots cumulés. La reconnaissance seule ne débloque pas le Sprint.
+- **Essayer sur téléphone.** Les deux thèmes gardent leurs vignettes, la lecture en espagnol et les récompenses communes. Les quatre fichiers de vocabulaire et de classement ajoutent 7 576 octets avant compression. Aucune nouvelle voix ou scène. Vérifie sur téléphone la reprise hors ligne, le son et la traduction de *seca* dans *Tengo la garganta seca* (« J’ai la gorge sèche »).
+
+**Pour la prochaine série.** Vérifier les articles dans la phrase entière, comme *del puente* → *du pont* et *el cuello* → *au cou*. Dédupliquer les anciennes entrées de phrase avec la clé bilingue. Pour les suggestions éditoriales, un livre déjà lié peut grandir sans perdre son lien si deux mots au moins le justifient. Une suggestion seule ne permet aucune nouvelle réplique.
 
 ## Sources
 

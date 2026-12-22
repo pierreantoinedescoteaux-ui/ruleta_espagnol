@@ -117,6 +117,7 @@ export const TENSES = {
   pres: { name: 'Presente', fr: 'présent', color: 'yellow' },
   pret: { name: 'Pretérito', fr: 'passé (action finie)', color: 'red' },
   irA: { name: 'Ir a + inf.', fr: 'futur proche', color: 'teal' },
+  impf: { name: 'Pretérito imperfecto', fr: 'imparfait', color: 'teal' },
   fut: { name: 'Futuro', fr: 'futur simple', color: 'blue' },
   cond: { name: 'Condicional', fr: 'conditionnel', color: 'teal' },
 };
@@ -124,6 +125,7 @@ export const TENSES = {
 export const TIME = {
   pres: ['todos los días', 'a veces', 'normalmente', 'hoy', 'casi siempre'],
   pret: ['ayer', 'anoche', 'el sábado pasado', 'la semana pasada', 'en diciembre'],
+  impf: ['antes', 'de vez en cuando', 'por aquel entonces', 'cada verano'],
   irA: ['mañana', 'esta noche', 'el fin de semana', 'pronto'],
   fut: ['el próximo año', 'algún día', 'en febrero', 'después'],
   cond: ['en ese caso', 'en otras circunstancias'],

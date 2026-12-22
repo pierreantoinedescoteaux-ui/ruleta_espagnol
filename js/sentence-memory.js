@@ -60,7 +60,7 @@ function build(cards,verbs=[]){
 }
 let index;
 function builtins(){
-  return index??=build([...uniqueCards,...supplemental,...sentenceTerms],
+  return index??=build([...new Map([...sentenceTerms,...supplemental,...uniqueCards].map(c=>[keyFor(c),c])).values()],
     [...catalogVerbs,...sentenceTerms.filter(c=>c.pos==='Verbe').map(c=>({inf:c.es}))]);
 }
 const personalIndex=cards=>cards?.length ? build(cards).terms : null;
@@ -112,6 +112,14 @@ function resolve({word,before='',after=''},personal){
   if(key==='seguro'){
     if(['el','un','del'].includes(prev))return sense('el seguro','l’assurance');
     return sense('seguro','sûr, certain','Adjectif');
+  }
+  if(key==='seca' && prev==='garganta')return sense('seco','sèche','Adjectif',single('seco'));
+  if(key==="entiendo")return sense("entender","je comprends · entender (comprendre) · présent","Verbe",single("entender"));
+  if(["enviando","estudiando"].includes(key)){
+    const study=key==="estudiando",inf=study?"estudiar":"enviar",fr=study?"étudier":"envoyer";
+    const lead=/\bllev(?:o|as|a|amos|an)\b/u.test(before) ? (study?"étudier depuis…":"envoyer depuis…") :
+      prev==="estoy"?"je suis en train d’"+fr:"en train d’"+fr;
+    return sense(inf,lead+" · "+inf+" ("+fr+") · gérondif espagnol (gerundio, -ando)","Verbe",single(inf) || literal);
   }
   if(key==='esperando' && /^(?:el|un) bus/u.test(after))return sense('esperar','esperar · attendre · gérondif (esper + ando)','Verbe',literal);
   if(key==='ven'){

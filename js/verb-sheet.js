@@ -21,12 +21,14 @@ const descriptions = {
 export const regularRules={
   pres:'Remplace -ar, -er ou -ir par la terminaison du sujet. Au présent, -er et -ir diffèrent seulement avec « nosotros » (-emos ou -imos). Repère -mos à tous les temps.',
   pret:'Au passé terminé, -er et -ir ont les mêmes terminaisons. Avec « nosotros », -ar et -ir gardent la forme du présent. Pour -er, -emos devient -imos.',
+  impf:'Pour décrire une habitude passée, remplace -ar par -aba ou -er et -ir par -ía, puis accorde avec le sujet. « Antes comía » signifie « Avant, je mangeais ».',
   irA:'Pour annoncer un projet, conjugue « ir » au présent, puis ajoute « a » et l’infinitif. Avec « nosotros », commence par « vamos a ».',
   fut:'Ajoute la terminaison à l’infinitif entier. Seul « nosotros » ne prend pas d’accent écrit (-emos).',
   cond:'Ajoute la terminaison à l’infinitif entier. Chaque terminaison porte un í, y compris « nosotros » (-íamos).'
 };
 
 function ruleFor(v, tense, forms, variants) {
+  if (tense === 'impf') return variants ? 'Ser, ir, ver et ses dérivés changent de modèle à l’imparfait. Avec « yo », dis « '+forms[0]+' ».' : regularRules.impf;
   if (tense === 'irA') return regularRules.irA;
   if (tense === 'fut' || tense === 'cond') {
     if(!v.fut && !v.inf.endsWith('ír'))return regularRules[tense];
@@ -325,6 +327,7 @@ export function showTable(panel, inf, tense, person, card, compare=false) {
       const note=document.createElement('p');
       note.textContent=rule!==regularRules[key] ? 'Modèles réguliers. '+regularRules[key] :
         key==='pres' ? 'Avec « nosotros », compare « hablamos », « comemos » et « vivimos ».' :
+        key==='impf' ? 'Même terminaison pour -er et -ir. Compare « hablaba », « comía » et « vivía ».' :
         key==='pret' ? 'Remplace -ar, -er ou -ir par la terminaison du sujet.' :
         'Les trois familles suivent le même modèle.';
       reference.replaceChildren(reference.querySelector('summary'),note,
