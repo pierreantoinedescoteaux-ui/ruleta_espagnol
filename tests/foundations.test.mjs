@@ -44,6 +44,10 @@ test('reviewed groups compile deterministically and fail closed on incomplete or
     corrupt(draft[0]);
     assert.throws(()=>compile(draft));
   }
+  const draft=inputs();
+  const media=draft.find(b=>b.unit==='theme-38');
+  media.rows.find(([es])=>es==='el anuncio')[1]='La publicité';
+  assert.throws(()=>compile(draft),/Ambiguous French prompt/);
   next[0].cards[0].fr='sens différent';
   assert.throws(()=>preserve(next),/Migrate/);
 });

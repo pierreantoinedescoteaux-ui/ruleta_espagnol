@@ -141,7 +141,7 @@
     ["el periodista", "le journaliste", "journalist", "El periodista hace preguntas.", "Le journaliste pose des questions.", "Nom"],
     ["el presentador", "le présentateur", "presenter", "El presentador habla muy rápido.", "Le présentateur parle très vite.", "Nom"],
     ["la publicidad", "la publicité", "advertising", "Hay mucha gente que evita la publicidad.", "Beaucoup de gens évitent la publicité.", "Nom"],
-    ["el anuncio", "la publicité", "advertisement", "Vi el anuncio en la tele.", "J’ai vu la publicité à la télé.", "Nom"],
+    ["el anuncio", "l’annonce publicitaire", "advertisement", "Vi el anuncio en la tele.", "J’ai vu l’annonce publicitaire à la télé.", "Nom"],
     ["los anuncios", "les petites annonces", "listings", "Busco trabajo en los anuncios.", "Je cherche un emploi dans les petites annonces.", "Nom"],
     ["la llamada", "l’appel (téléphonique)", "phone call", "Espero la llamada de mi hermana.", "J’attends l’appel de ma sœur.", "Nom"],
     ["la arroba", "l’arobase", "at sign", "Falta la arroba en tu correo electrónico.", "Il manque l’arobase dans ton adresse courriel.", "Nom"],

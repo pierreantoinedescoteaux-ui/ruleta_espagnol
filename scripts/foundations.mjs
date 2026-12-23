@@ -132,6 +132,13 @@ export function compile(groups){
   for(const b of out){
     const unit=merged[Number(b.unit.slice(6))];
     check(new Set(unit.items.map(keyFor)).size===unit.items.length,'Duplicate key '+b.unit);
+    // Each French cue in a lesson must identify a single Spanish answer.
+    const prompts=new Map();
+    for(const {es,fr} of unit.items){
+      const cue=clean(fr).replaceAll('’',"'");
+      check(!prompts.has(cue)||prompts.get(cue)===es,'Ambiguous French prompt '+fr+' in '+b.unit);
+      prompts.set(cue,es);
+    }
     for(const other of b.related)check(merged.some((t,i)=>(t.pack||'theme-'+i)===other),'Unknown relation '+other);
   }
   return out;
