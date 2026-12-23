@@ -8,6 +8,8 @@ A pass applies only to the linked checks. **Retest** marks older evidence after 
 
 **[Last full run · 2026-12-23](test-runs/2026-12-23T180448Z-full.md)** · 201 suites and browser flows · 201 passed · 0 failed · 0 incomplete
 
+[Latest focused run · 2026-12-23](test-runs/2026-12-23T181408Z-focused.md) · 16 suites and browser flows · 16 passed · 0 failed · 0 incomplete
+
 ## À tester sur le téléphone
 
 Utilise l’application installée. Envoie le numéro du test, la version et le résultat dans le chat. Précise ce qui a fonctionné ou ce qui a bloqué. Un essai partiel reste dans la liste.
@@ -36,7 +38,7 @@ Aucun résultat confirmé pour cette version.
 
 | Area | Tracked | Automated passes | Device or review pending | Future |
 |---|---:|---:|---:|---:|
-| Phone requests | 124 | 111 | 5 | 10 |
+| Phone requests | 125 | 111 | 5 | 11 |
 | Core app journeys | 24 | 24 | 0 | 0 |
 | Practice and dialogue · answers 4–8 | 16 | 16 | 0 | 0 |
 | Data and generation | 5 | 5 | 0 | 0 |
@@ -86,14 +88,15 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R122](REVIEW.md?plain=1#L213) · Reusable import checks | Live | [2026-12-23 · Pass](test-runs/2026-12-23T180448Z-full.md#R122) | — |
 | [R123](REVIEW.md?plain=1#L214) · Which meaning did I use? | Live | [2026-12-23 · Pass](test-runs/2026-12-23T180448Z-full.md#R123) | — |
 | [R124](REVIEW.md?plain=1#L215) · Share a project | Live | [2026-12-23 · Pass](test-runs/2026-12-23T180448Z-full.md#R124) | — |
-| [R125](REVIEW.md?plain=1#L219) · Objets perdus | Preview | [2026-12-23 · Pass](test-runs/2026-12-23T180448Z-full.md#R125) | — |
-| [R126](REVIEW.md?plain=1#L223) · Using another word | Preview | [2026-12-23 · Pass](test-runs/2026-12-23T180448Z-full.md#R126) | — |
-| [R127](REVIEW.md?plain=1#L224) · Two new situations | Preview | [2026-12-23 · Pass](test-runs/2026-12-23T180448Z-full.md#R127) | — |
+| [R125](REVIEW.md?plain=1#L219) · Objets perdus | Live | [2026-12-23 · Pass](test-runs/2026-12-23T181408Z-focused.md#R125) | — |
+| [R126](REVIEW.md?plain=1#L223) · Using another word | Live | [2026-12-23 · Pass](test-runs/2026-12-23T181408Z-focused.md#R126) | — |
+| [R127](REVIEW.md?plain=1#L224) · Two new situations | Live | [2026-12-23 · Pass](test-runs/2026-12-23T181408Z-focused.md#R127) | — |
 | [R128](REVIEW.md?plain=1#L228) · Multilingual meaning test | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T180454Z-review.md#R128) |
-| [R129](REVIEW.md?plain=1#L232) · Spanish synonym practice | Preview | [2026-12-23 · Pass](test-runs/2026-12-23T180448Z-full.md#R129) | — |
+| [R129](REVIEW.md?plain=1#L232) · Spanish synonym practice | Live | [2026-12-23 · Pass](test-runs/2026-12-23T181408Z-focused.md#R129) | — |
 | [R13](REVIEW.md?plain=1#L44) · Replayable conversations | Partial | [2026-12-23 · Examples passed](test-runs/2026-12-23T180448Z-full.md#R13) | — |
-| [R130](REVIEW.md?plain=1#L233) · Dialogue variety | Preview | [2026-12-23 · Pass](test-runs/2026-12-23T180448Z-full.md#R130) | — |
-| [R131](REVIEW.md?plain=1#L234) · Automatic categories | Partial | [2026-12-23 · Examples passed](test-runs/2026-12-23T180448Z-full.md#R131) | — |
+| [R130](REVIEW.md?plain=1#L233) · Dialogue variety | Live | [2026-12-23 · Pass](test-runs/2026-12-23T181408Z-focused.md#R130) | — |
+| [R131](REVIEW.md?plain=1#L234) · Automatic categories | Partial | [2026-12-23 · Examples passed](test-runs/2026-12-23T181408Z-focused.md#R131) | — |
+| [R132](REVIEW.md?plain=1#L238) · XP and gamification | Requested | — | — |
 | [R14](REVIEW.md?plain=1#L45) · Word credit | Partial | [2026-12-23 · Examples passed](test-runs/2026-12-23T180448Z-full.md#R14) | — |
 | [R15](REVIEW.md?plain=1#L25) · Fair grading | Partial | [2026-12-23 · Examples passed](test-runs/2026-12-23T180448Z-full.md#R15) | — |
 | [R16](REVIEW.md?plain=1#L26) · Tap to translate | Partial | [2026-12-23 · Examples passed](test-runs/2026-12-23T180448Z-full.md#R16) | — |
