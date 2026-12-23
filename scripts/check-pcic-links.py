@@ -49,9 +49,42 @@ def check(source, metadata):
             raise AssertionError('Unexpected acceptance of ' + name)
 
 
+def check_coverage():
+    probe = run_path(str(ROOT / 'scripts/early-coverage.py'))
+    candidates, coverage = probe['candidates'], probe['coverage']
+    # Two tags for one spelling can refer to the same documents.
+    rows = [{'word': w, 'nb_doc@a1': n, 'nb_doc@a2': 0} for w, n in
+            [('paso', 11), ('paso', 12), ('sí', 20), ('sí', 22), ('si', 21), ('el_perro', 23)]]
+    assert candidates(rows, 20) == {'sí', 'si'}
+    cards = [dict(es='La cara', pos='Nom', example='Me lavo la cara.'),
+             dict(es='el siguiente', pos='Adjectif', example='El siguiente es azul.'),
+             dict(es='si\u0301', pos='Adverbe', example='Sí, claro.')]
+    groups = coverage({'cara', 'siguiente', 'sí', 'si', 'azul'}, cards)
+    assert groups == {'standalone': {'cara', 'sí'}, 'in_target_only': {'siguiente'},
+                      'example_only': {'azul'}, 'absent': {'si'}}
+    mixed = '<h2 id="p1"></h2><td headers="p11a1"><li>uno</li></td><td headers="p11b1"><li>dos</li></td>'
+    for series, word in [('A', 'uno'), ('B', 'dos')]:
+        reader = audit['Inventory'](series)
+        reader.feed(mixed)
+        reader.close()
+        assert dict(reader.words) == {(1, series+'1'): {word}}
+    card = dict(cards[0], id='one', fr='le visage', path=['Corps'], translation='Je me lave le visage.')
+    with TemporaryDirectory() as folder:
+        path = Path(folder)
+        for sample in [[], [card, card], [dict(card, fr='')], [dict(card, path=[])]]:
+            (path / 'active.jsonl').write_text(''.join(json.dumps(row) + '\n' for row in sample))
+            try:
+                probe['read_cards'](path)
+            except ValueError:
+                continue
+            raise AssertionError('Accepted an empty, incomplete or duplicate sample')
+    print('Frequency cutoff, accents, evidence strength, sample integrity and isolated A/B columns OK')
+
+
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('inventory', type=Path)
     parser.add_argument('metadata', type=Path)
     args = parser.parse_args()
+    check_coverage()
     check(args.inventory, args.metadata)

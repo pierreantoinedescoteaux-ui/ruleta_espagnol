@@ -4,6 +4,7 @@ import { observeSentence } from './sentence-memory.js';
 import { acceptedAccent, compareAnswer } from './correction.js';
 import { hasVoice, speak, sfx } from './audio.js';
 import { playAnswer } from './playback.js';
+import { replyForms } from './phrase-variants.js';
 import { choiceIndex, pauseVoice, voiceInput } from './voice-input.js';
 import { verbButton } from './verb-sheet.js';
 import { TENSES } from './verbs.js';
@@ -27,7 +28,7 @@ function button(parent,name,label,action) {
 // A speech alternative can resolve to the same intent. Never use a secondary
 // guess to commit a different plan, or infer a new fact from unknown prose.
 export function matchIntent(turn,text,candidates=[]) {
-  const labels=turn.options.map(option=>[option.es,...(option.alternatives || [])]);
+  const labels=turn.options.map(replyForms);
   function matches(phrase){
     const exact=labels.map(variants=>choiceIndex(phrase,variants)>=0);
     return exact.some(Boolean) ? exact : labels.map(variants=>variants.some(model=>acceptedAccent(phrase,model)));
@@ -87,7 +88,7 @@ export function farewellIntent(turn,text,candidates=[]) {
   if (!match) return null;
   // An active lesson answer takes precedence. Conflicting speech hypotheses
   // are left for comparison instead of silently changing the conversation.
-  const answers=turn.options.flatMap(option=>[option.es,...(option.alternatives || [])]);
+  const answers=turn.options.flatMap(replyForms);
   if ([text,...candidates].some(t=>answers.some(es=>choiceIndex(t,[es])===0))) return null;
   return match;
 }
@@ -98,7 +99,7 @@ export function replyDelay(turn,candidates) {
   const text=candidates[0];
   const key=value=>value.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const said=key(text);
-  const models=turn.options.flatMap(o=>[o.es,...(o.alternatives || [])]);
+  const models=turn.options.flatMap(replyForms);
   if(!said || said.split(' ').length>5 || models.some(model=>key(model).startsWith(said+' ')))return;
   if(matchIntent(turn,text,candidates)>=0 || farewellIntent(turn,text,candidates))return 800;
 }
@@ -443,14 +444,14 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
         compare('Cette réponse exprime une autre intention.');
         return;
       }
-      const result=scene.choose(index);
+      const result=scene.choose(index,text);
       if (!result) return;
       settled=true;
       if (corrected && !tried) recordMiss();
       else if (validated) self=true;
       else sfx.ok();
       const option=turn.options[index];
-      const variants=[option.es,...(option.alternatives || [])];
+      const variants=replyForms(option);
       const accented=text && choiceIndex(text,variants)<0 && variants.find(model=>acceptedAccent(text,model));
       const equivalent=text && choiceIndex(text,[option.es])<0;
       if(accented){
@@ -584,7 +585,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
         choose(index,false,text);
         return true;
       },'es',auto,{settleMs:candidates=>replyDelay(turn,candidates),
-        targets:turn.options.flatMap(o=>[o.es,...(o.alternatives || [])])});
+        targets:turn.options.flatMap(replyForms)});
     }
     restoreMic=()=>{if (!mic.childElementCount && form.isConnected) bind(false)};
     bind(true);

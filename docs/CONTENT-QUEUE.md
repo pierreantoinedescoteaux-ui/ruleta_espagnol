@@ -4,7 +4,9 @@
 
 **Review by voice or text.** “Approve C01, C02 and X03. Move hiking up. Defer S08. Add a situation for joining a group run.” You can also approve just one idea in a row. IDs stay fixed as priorities change.
 
-**[Preview · 1.50.4](A1-A2.md)** All 13 broad vocabulary priorities reach 20 useful meanings across their levels. Small filters can stay short. See [the everyday additions](EVERYDAY-CARDS.md) and [two new Bronze conversations](BRONZE-GOALS.md).
+**[Preview · 1.51.0](FOUNDATION-COVERAGE.md)** Seven additional topics, 19 enriched topics and one new Bronze exchange. Check vocabulary counts with the [curriculum audit](../scripts/curriculum-audit.mjs). The A-level vocabulary samples and learner outcomes are tracked separately.
+
+**[Previous preview · 1.50.4](A1-A2.md)** All 13 broad vocabulary priorities reach 20 useful meanings across their levels. Small filters can stay short. See [the everyday additions](EVERYDAY-CARDS.md) and [two new Bronze conversations](BRONZE-GOALS.md).
 
 
 **[Expansion trial · 1.48.0](EXPANSION.md)** C06, X07 and X11 have a small trial covering fruits, juices, changing an order and payment. Buying by weight, negotiating prices and splitting the restaurant bill remain open.
@@ -33,15 +35,15 @@ A category groups useful words and expressions across subjects. Verbs, nouns and
 | C02 | Heure, durée et calendrier | 34 cards and 80 examples | Minutes through years, months, dates and elapsed time. Ask when, how long and how often. |
 | C03 | Corps et sensations | Le corps en mouvement · 20 in preview | Muscles, soreness, breathing and energy. Describe what hurts and where. |
 | C04 | Famille et proches | Famille et amis · 56 | Family members, relationships, ages and terms of affection by familiarity. |
-| C05 | Pays et langues | Pays et langues · 31 | Countries, nationalities, languages and where you grew up. |
-| C06 | Aliments et boissons | Repas et boissons · 166 | Ingredients, portions, breakfast and regional specialties. |
+| C05 | Pays et langues | Pays et langues · 46 | Countries, nationalities, languages and where you grew up. |
+| C06 | Aliments et boissons | Repas et boissons · 222 | Ingredients, portions, breakfast and regional specialties. |
 | C07 | Émotions et opinions | Émotions · 36 cards | Mix feelings, preferences and reasons. Practise softening a disagreement. |
 | C08 | Paysages et sentiers | 20 in preview | Terrain, landmarks, views, inclines and route choices. |
 | C09 | Animaux | Animaux de Colombie · 24 | Wildlife, habitats, identifying features and actions. |
 | C10 | Musique et mouvement | Musique et danse · 28 | Instruments, beats, steps, tempo and dance styles. |
 | C11 | Ville et déplacements | Dans les transports · 34 | Directions, public spaces, neighbourhoods and housing. |
 | C12 | Expressions du quotidien | Au quotidien en Colombie · 37 | Greetings, encouragement, invitations and goodbyes. Pair casual and neutral wording. |
-| C13 | ★ Météo | La météo · 26 | Rain, heat and changing conditions that affect a plan. |
+| C13 | ★ Météo | La météo · 29 | Rain, heat and changing conditions that affect a plan. |
 
 ## S · Subjects
 

@@ -131,7 +131,7 @@ export function prepareExchange(make,random=Math.random) {
 // shorter term from that line. Exclude dictionary questions and unsupported
 // verb senses. A short form of an unrelated meaning can share its spelling.
 function vocabulary(st,lines,forms) {
-  const skip=new Set(forms.map(f=>f.inf));
+  const skip=new Set(['sí',...forms.map(f=>f.inf)]);
   const cards=new Map();
   for(const {es:text,fr} of lines) {
     const terms=sentenceCards(st,text).filter(c=>{

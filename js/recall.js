@@ -6,7 +6,7 @@ import { countPractice } from './store.js';
 import { feedbackExample } from './group-practice.js';
 import { wordCue, showGap, progressiveHint } from './word-cue.js';
 import { repairModel, queueRepair } from './repairs.js';
-import { acceptedAccent, contextNotice, renderCorrection, recallResult } from './correction.js';
+import { creditVariant, acceptedAccent, contextNotice, renderCorrection, recallResult } from './correction.js';
 import { playAnswer } from './playback.js';
 import { checkWord, needsArticle, recordWord } from './review.js';
 import { keyFor, starButton } from './stars.js';
@@ -174,6 +174,8 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       if(!repair)trackPart(st,{type:'recall',card},result,{assisted:helped,repairs:phrases});
       if(other){
         queueRepair(st,other.expected,other.comparison,card.translation,phrases);
+      } else if(result.equivalent){
+        creditVariant(st,card,result.expected,helped);
       } else if(amber){
         if(!repair)recordWord(st,card,'corrected');
       } else if (!repair) {

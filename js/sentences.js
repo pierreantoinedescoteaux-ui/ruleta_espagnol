@@ -3,6 +3,17 @@ import { SUBJECTS } from './verbs.js';
 // Each cue is a pair: the learner sees the same situation before and after recall.
 // A second pair adds variety without combining unrelated times and places.
 const cues = {
+  desaparecer: ['disparaître', 'entre los árboles', 'entre les arbres', 'en la niebla', 'dans le brouillard'],
+  descubrir: ['découvrir', 'un lugar tranquilo', 'un endroit calme', 'una canción nueva', 'une nouvelle chanson'],
+  imaginar: ['imaginer', 'otra solución', 'une autre solution', 'el viaje', 'le voyage'],
+  aceptar: ['accepter', 'la invitación', 'l’invitation', 'la oferta', 'l’offre'],
+  decidir: ['décider', 'salir temprano', 'de partir tôt', 'tomar el bus', 'de prendre le bus'],
+  funcionar: ['fonctionner', 'mejor en equipo', 'mieux en équipe', 'mejor con un plan', 'mieux avec un plan'],
+  acompañar: ['accompagner', 'a Ana al médico', 'Ana chez le médecin', 'al grupo', 'le groupe'],
+  cuidar: ['prendre', 'a los niños', 'soin des enfants', 'a los abuelos', 'soin des grands-parents'],
+  gritar: ['crier', 'en el estadio', 'au stade', 'de alegría', 'de joie'],
+  explicar: ['expliquer', 'el problema', 'le problème', 'la regla', 'la règle'],
+  perdonar: ['pardonner', 'el error', 'l’erreur', 'el retraso', 'le retard'],
   organizar: ['organiser', 'una carrera', 'une course', 'una salida', 'une sortie'],
   atender: ['servir', 'a un cliente', 'un client', 'a los clientes', 'les clients'],
   desacelerar: ['ralentir', 'en la cuesta', 'dans la montée', 'al final', 'à la fin'],
@@ -144,6 +155,7 @@ const people = {
 
 // Present, past participle, future stem. Regular -er forms are derived below.
 const verbs = {
+  disparaître: ['disparais disparais disparaît disparaissons disparaissez disparaissent', 'disparu', 'disparaîtr'],
   servir: ['sers sers sert servons servez servent', 'servi', 'servir'],
   ralentir: ['ralentis ralentis ralentit ralentissons ralentissez ralentissent', 'ralenti', 'ralentir'],
   courir: ['cours cours court courons courez courent', 'couru', 'courr'],

@@ -1,3 +1,4 @@
+import { replyForms } from './phrase-variants.js';
 import { packs, inFrench } from './free-data.js';
 
 export const line = (es,fr,...alternatives) => alternatives.length ? {es,fr,alternatives} : {es,fr};
@@ -482,11 +483,14 @@ export function exchangeSequence(scene,{pack,level,focus}={}) {
   let current = scene.next();
   return {
     get turn() { return current.done ? null : current.value; },
-    choose(index) {
+    choose(index,spoken) {
       if (current.done || !Number.isInteger(index)) return null;
       const {options,target} = current.value;
       if (!options[index] || (target != null && target!==index)) return null;
-      const hits = pack ? evidence(pack,options[index]) : [];
+      const option=options[index];
+      // Reviewed alternatives can preserve the decision but change the words.
+      const used=spoken && replyForms(option).find(s=>surface(s)===surface(spoken));
+      const hits=pack ? evidence(pack,used ? {es:used} : option) : [];
       current = scene.next(index);
       const result = current.done ? {reply:current.value} : {};
       if (hits.length && (level!=null || hits.includes(focus))) result.hits=hits;

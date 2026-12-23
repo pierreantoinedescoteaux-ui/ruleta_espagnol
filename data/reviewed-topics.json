@@ -22,12 +22,12 @@
   {
     "id": "theme-4",
     "title": "Au quotidien en Colombie",
-    "fingerprint": "3ccc9b6e02cd3b4f3063b39afa22f52db873baffea2d9da4d5422bef2bbed3f2"
+    "fingerprint": "9bf8eee4f24a60c4c80820b7dd54d9cd6f118d028c9ee133b01dac875845ec02"
   },
   {
     "id": "theme-5",
     "title": "Relier les idées",
-    "fingerprint": "a49b2fc843f0d282385f7b30acbb4ba2cbb44c515d9a6ab58a70f9b4616dc77f"
+    "fingerprint": "1b2b727a911da49c66340e665eded53c97a76ca7493e6abd99f412e37589f42c"
   },
   {
     "id": "theme-6",
@@ -152,7 +152,7 @@
   {
     "id": "theme-26",
     "title": "Heure et durée",
-    "fingerprint": "6df6f4ef22953bb81bc6a10da6e127ede6d54f913bccb1678d366d74a8e57f60"
+    "fingerprint": "673e55127ccb1faa4e1a0a68d68d64b2d9ce448877666d93c93770c6b8ae69dd"
   },
   {
     "id": "theme-27",
@@ -187,101 +187,136 @@
   {
     "id": "theme-33",
     "title": "Un sentier fermé",
-    "fingerprint": "8c24da169c4ca9f33d3f8500ccd344177e4b7dff3a2fdbf2300c55bc4784e4d1"
+    "fingerprint": "f66d34777736656b216dccd59e2f039192218dc59502ca574a41063d39fe5dd9"
   },
   {
     "id": "theme-34",
     "title": "Pays et langues",
-    "fingerprint": "f2aa2cf54196c5d2e3e7a4770da2bfe92ecfdf420a5e8e3fa9d74330bccc5d39"
+    "fingerprint": "b314442fe40d1682a9c234ed70f97620fe3b648e9fe0e9ace45b69b9af8736c2"
   },
   {
     "id": "theme-35",
     "title": "La météo",
-    "fingerprint": "d8fb2258ca0a0c022376b3651262fc5fca0dd58681d77bfd6c11967a898ce68d"
+    "fingerprint": "3fae48cb1cbdcaccf5e4dbda094d72f19d154d5e9d846917eb9cbb43efaa5cc5"
   },
   {
     "id": "theme-36",
     "title": "Chez moi",
-    "fingerprint": "cfee96d91f4025d52d3b56d5bfad99d6229172cb1388cd3c60a30771eeaa1052"
+    "fingerprint": "3fa851167002bf66f02640e0598c3d114ee2323bcb7cb5b080fe4e4b0affaf9e"
   },
   {
     "id": "theme-37",
     "title": "Les services en ville",
-    "fingerprint": "ca22f37f8115082027e53d16e7dd28dcd5299e713a24ee660a88b2a5a8b0aa05"
+    "fingerprint": "6de13be511df676fd716e75dac14e22e66826aa0480b841c46e5a8e93ce2195a"
   },
   {
     "id": "theme-38",
     "title": "Écrans et messages",
-    "fingerprint": "e81b30385214429d38f4e716ed08a846fae5139c64e639897e443a4be630b51c"
+    "fingerprint": "3340e5e9cac66d0abcc29f6345c37e924e81f3189af97e7776adf7664c0d9630"
   },
   {
     "id": "theme-39",
     "title": "En classe",
-    "fingerprint": "f94e78f094bb0a73c441064ee9825e4f8795f44307a763b9b9fe237518d0a660"
+    "fingerprint": "0327845cd95f97be5cd41baea92e919eac798d073eddcfc16b26efd8fc0038a6"
   },
   {
     "id": "theme-40",
     "title": "Au travail",
-    "fingerprint": "2f2c9fc55f48903c283c0d70c2e039a178c3aa02fdeb8a1a494dbc655f6bad10"
+    "fingerprint": "01b6422542f271f3b31400b988b4c70f5656e7a0a75cec05f3376c4e2e2fb2da"
   },
   {
     "id": "theme-41",
     "title": "La toilette et les soins",
-    "fingerprint": "0ba7f903ffbadb71b2a2a78e992583e40164d80ba5b98eb1dbd710a1581f2b0f"
+    "fingerprint": "3c40d3ba572a4354a5641fe6ebe326760a780e81e38cc65c8d335302767cae53"
   },
   {
     "id": "theme-42",
     "title": "Se présenter",
-    "fingerprint": "7a2a2890b0f9299be03f2e2b3cb20ecc71d49799520406203bc494bde98b8875"
+    "fingerprint": "8e704932013168a245adbd29266ef67687218f551e524e4cb7dd380b1a899ba1"
   },
   {
     "id": "theme-43",
     "title": "À la carte",
-    "fingerprint": "471d0826e36f7b44e41eefd1abfcc6d45d4d4c9d6e794ba51f33b72d17475341"
+    "fingerprint": "67fff15694da40b81f39e08a6908575119013d6fef56028546be2231730ccf89"
   },
   {
     "id": "theme-44",
     "title": "Faire les courses",
-    "fingerprint": "74b84ba7b6339bc66ae2997f59ddb29d19541e5a7e59fb830198e2781c8409a0"
+    "fingerprint": "d9d7f0d6639215b6bf3323086962b805cf272756a035c1093163ce4e93df9b08"
   },
   {
     "id": "theme-45",
     "title": "Vêtements et boutiques",
-    "fingerprint": "c7f803a1708aca53d195063dbdb75ae639bf7ed0eb38476031e850c0330d1d1d"
+    "fingerprint": "99fc59bd97c5b7835b4d0e39853b29cfe44ce1b95f61b45c9a1f6353c6685469"
   },
   {
     "id": "theme-46",
     "title": "Vacances et loisirs",
-    "fingerprint": "b3b7159bcd0456508c7e6c4ad3a9b250c23d527d244f464ef034a45e250df6e3"
+    "fingerprint": "75938aaad16127715ea160e0529f35b7365d10d14097be8c328df2e4335cd77e"
   },
   {
     "id": "theme-47",
     "title": "Arts et sorties",
-    "fingerprint": "57f8d005ba85d3a2e6f59b804761f38844d4c3af3775c6d03bd19eb2174e243d"
+    "fingerprint": "b533de38345eec243a50b68a37b914539ed11cfb7dba8f7b0f8ad7eef6493f49"
   },
   {
     "id": "theme-48",
     "title": "Vivre ensemble",
-    "fingerprint": "0203544cbec7d8aa2a07d8832a0bdb3184b69a4a7f5bd309f2631163070352b3"
+    "fingerprint": "1765ced1e0cd35b9731aba254eb8a0e2da22c6ec9d94eb01be318147ada3a115"
   },
   {
     "id": "theme-49",
     "title": "Du jardin à la mer",
-    "fingerprint": "a95ab0bfaa04c4333ff72912801285d915dcc125b67643a3e5f97fd8d9b9ccb7"
+    "fingerprint": "0a8242e7d5755864d23ad4f249fda5361c263fa5f4debba49c66861d2b8ebd44"
   },
   {
     "id": "theme-50",
     "title": "Décrire une personne",
-    "fingerprint": "736f5adce8f5d28350af0aadc2bc88e91dcf74da4f729b1fdea12803e9bccb9c"
+    "fingerprint": "21c2c4cd7a4a7001899810353cf846b26928fa73b259b90b2759c997881df92d"
   },
   {
     "id": "theme-51",
     "title": "Choisir son plat",
-    "fingerprint": "fe29a6d9050d2d4ab52410622364559fc26c9a1a2ac2d8dcd11c13248569227e"
+    "fingerprint": "8e028ef598eba6e5dd3b5b07d78909a44995faa656ed499ef2969c1c88b174c4"
   },
   {
     "id": "theme-52",
     "title": "Sports et jeux",
-    "fingerprint": "50b53485a0923d3c5d5deb88fc8fb047ae4a42c9886350ec2734806a22b20592"
+    "fingerprint": "3a34d66d11753c59de9c9f2e62a3c0ecfc5878c82699d26c8a81f3a1d491afd6"
+  },
+  {
+    "id": "theme-53",
+    "title": "Quand et où ?",
+    "fingerprint": "61eb3000a9de4f09232a035cb03b93f7726657837e0dcb346b35c8bcaa4af2a6"
+  },
+  {
+    "id": "theme-54",
+    "title": "Donner son avis",
+    "fingerprint": "4a2c0d94b3d3196d8da967b1cdf55fa0f7ba23425a9322d9f9cb26420eca0064"
+  },
+  {
+    "id": "theme-55",
+    "title": "Raconter une histoire",
+    "fingerprint": "4740f01ef34b8296b987daa2d13aa149a5aecbb86fc6ab3b11041bf7903be7ba"
+  },
+  {
+    "id": "theme-56",
+    "title": "Monter un projet",
+    "fingerprint": "edd2710d0eb7b802718a9a3bac5114a038dc713141239c67b07d2760a818b5ad"
+  },
+  {
+    "id": "theme-57",
+    "title": "Décrire un lieu",
+    "fingerprint": "e76c5e94b638bd0f29e482c3cc19f8b12e77dc7488952151445e81cc8b998355"
+  },
+  {
+    "id": "theme-58",
+    "title": "Parler des autres",
+    "fingerprint": "afab4d96b3d5022f3b2a807a5b8427c31152a1100de6c870583b9fe31cb1fa0f"
+  },
+  {
+    "id": "theme-59",
+    "title": "Se faire comprendre",
+    "fingerprint": "e5a953b41bf37cabd85be4acf9541aed29a36b7b7d71ed9728be0c61f1b08839"
   }
 ]

@@ -15,8 +15,11 @@ from enrich import elelex, label, normalize
 
 
 class Inventory(HTMLParser):
-    def __init__(self):
+    def __init__(self, series='A'):
         super().__init__()
+        if series not in ('A', 'B'):
+            raise ValueError('Expected paired A or B columns')
+        self.series = series
         self.words = defaultdict(set)
         self.heading = self.band = self.item = None
         self.sections = set()
@@ -32,8 +35,8 @@ class Inventory(HTMLParser):
             if self.heading:
                 self.sections.add(self.heading)
         if tag == 'td' and self.heading:
-            m = re.search('a([12])$', props.get('headers',''))
-            self.band = 'A'+m[1] if m else None
+            m = re.search(self.series.lower()+'([12])$', props.get('headers',''))
+            self.band = self.series+m[1] if m else None
             if self.band:
                 self.cells[self.band] += 1
         elif tag == 'li' and self.band:

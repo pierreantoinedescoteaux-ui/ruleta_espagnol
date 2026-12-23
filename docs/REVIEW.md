@@ -206,3 +206,10 @@ Each request counts once. Live means available in the installed release. Preview
 - **R118 · Preview · Two Bronze exchanges** — From search or the map, try *À la pharmacie* and *Un sentier fermé* offline. Change an answer on replay. The destination should follow the request. [Examples](BRONZE-GOALS.md).
 - **R119 · Preview · A second situation** — In *Objectifs*, do Situation 1 independently. Return another day for Situation 2. Repetition, help and simply looking at a model must not pass the second check. [Objectives](COMPETENCIES.md).
 - **R120 · Preview · Putting words together** — Try sentence practice in *Vacances et loisirs* or *Chez moi*. Inspect [the examples](../data/practical-uses.json) for complete French cues, a Spanish target that can be practised and a match to the local meaning. One example covers one use. Synonyms and further combinations need separate judgement.
+
+## Spanish in context · 1.51.0 preview
+
+- **R121 · Preview · Everyday words and meanings** — Search *Monter un projet* or *Se faire comprendre*. Check that a new word has a translation, a playable example and a place in the book. Compare [the two vocabulary checks](FOUNDATION-COVERAGE.md) before expanding.
+- **R122 · Preview · Reusable import checks** — Run `node scripts/foundations.mjs --check --review`. Inspect repeated French prompts and check that malformed rows, duplicated cards and broken references are rejected before publication.
+- **R123 · Preview · Which meaning did I use?** — Try *a paso suave* for *a un ritmo suave* while running. Change the speed or try *el ritmo básico* for a dance step. Check the results and the separate word histories. Tap *receta* in a soup recipe.
+- **R124 · Preview · Share a project** — Search *Monter un projet*. Choose a document, agree on a time of day and offer delivery by email or at the meeting. Repeat with different choices offline and check the replies.

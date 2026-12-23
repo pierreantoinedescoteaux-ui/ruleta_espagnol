@@ -16,6 +16,12 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  repartimos:"nous répartissons (répartir)",
+  delicioso:'délicieux', velitas:'petites bougies', mudarse:'déménager', carné:'carte, carte de membre',
+  pdf:'PDF, format de document', cd:'disque compact', rom:'mémoire en lecture seule (CD-ROM)',
+  york:'York (nom propre)', nailon:'nylon', josé:'José (prénom)', alá:'Allah', recién:'tout juste',
+  zumo:'jus (Espagne)', patatas:'pommes de terre (Espagne)', repente:'de repente = tout à coup',
+  gran:'grand, grande (devant un nom)', rodear:'entourer, contourner', decirlo:'le dire', variar:'varier',
   amueblar:'meubler', cepillarse:'se brosser',
   bomberos:'pompiers',
   dime:'dis-moi (decir)', telefónica:'téléphonique', enviarte:'t’envoyer', dvd:'DVD',

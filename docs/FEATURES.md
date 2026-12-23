@@ -222,3 +222,10 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R118. The [pharmacy and detour conversations](BRONZE-GOALS.md) have three decisions each. Test both endings and a changed destination on replay. Further levels remain separate authoring work.
 - R112 and R119. Each A1 and A2 goal has two [situations](COMPETENCIES.md). Keep one history per goal and distinguish a fresh use on a different day from an assisted attempt. Preserve legacy records. Neither a list match nor a correct typed response certifies a speaking level.
 - R120. Keep one working application per item flagged by the private reference check. Audit the exact snapshot before joining source numbers. Never convert them to learner levels. [What the check measures](A1-A2.md).
+
+## Spanish in context · 1.51.0
+
+- R121. Check common spellings independently from reviewed meanings, exact targets, components and displays. Preserve saved identifiers and placement. Each additional card has a usable bilingual example, word class, subject and French gloss. Each new conjugatable verb has two examples per form.
+- R122. Each wave runs the [same vocabulary checks](FOUNDATION-COVERAGE.md). Present multiple actionable errors together, flag potential alternatives and require explicit approval of the meaning. Turn recurring failures into reusable counterexamples.
+- R123. Accept a reviewed equivalent under its intended cue. Preserve the rest of the sentence, the learner's selected intent and separate credit for each produced form. Avoid crediting a medical prescription for a recipe. Broader near-synonym explanations remain planned.
+- R124. The Bronze project exchange reuses exact vocabulary and respects the division of work, time and delivery choice in French and Spanish. Test both endings offline and reject competing speech choices.

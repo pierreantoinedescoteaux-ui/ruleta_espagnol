@@ -57,6 +57,8 @@ test('direct links are reciprocal and never propagate through a neighboring subj
   assert.deepEqual(categoryLinks('Parties du corps').contexts,['run','theme-18']);
   assert.ok(categoryLinks('Parties du corps').categories.includes('Musculation'));
   assert.ok(contextLinks('theme-18').contexts.includes('run'));
+  assert.ok(contextLinks('theme-56').categories.includes('Métiers et travail'));
+  assert.ok(categoryLinks('Métiers et travail').contexts.includes('theme-56'));
   assert.ok(!contextLinks('theme-18').contexts.includes('theme-29'));
   // A subgroup can keep the owner's book shortcuts without gaining its links.
   assert.ok(subjectLinks({id:'facet-category-Musculation'}).categories.some(l=>l.title==='Durées'));

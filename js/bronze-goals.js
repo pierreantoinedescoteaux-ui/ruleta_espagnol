@@ -146,4 +146,62 @@ const detour={
     l('Media hora caminando. Aquí está el desvío por {via}.','Une demi-heure à pied. Voici le détour par {via}.')
   ]
 };
-export const bronzeGoals=[{pack:pharmacy,scenarios:[directions]},{pack:trail,scenarios:[detour]}];
+
+const team='theme-56';
+const documentPool=role(team,'Projets en équipe',[
+  ['la propuesta','la proposition'],['el informe','le rapport'],
+  ['la presentación','la présentation'],['el presupuesto','le budget']
+]);
+const workPeriod=role(team,'Moments de la journée',[
+  ['por la mañana','dans la matinée'],['por la tarde','dans l’après-midi']
+],'Expression');
+const project={
+  id:team+'-project',title:'Répartir le travail avant une réunion',level:1,
+  focusSlot:'document',slots:{document:documentPool,period:workPeriod},
+  steps:[
+    {
+      prompts:[
+        l('Tenemos una reunión el viernes. ¿Qué puedes preparar?','On a une réunion vendredi. Que peux-tu préparer ?'),
+        l('¿Qué prefieres preparar para la reunión del lunes?','Que préfères-tu préparer pour la réunion de lundi ?'),
+        l('¿Cómo repartimos el trabajo para la reunión?','Comment on se répartit le travail pour la réunion ?'),
+        l('Necesito ayuda con la reunión. ¿Qué prefieres hacer?','J’ai besoin d’aide pour la réunion. Que préfères-tu faire ?'),
+        l('La reunión es mañana. ¿Qué puedes preparar hoy?','La réunion est demain. Que peux-tu préparer aujourd’hui ?'),
+        l('¿Tienes tiempo para preparar algo para la reunión?','Tu as le temps de préparer quelque chose pour la réunion ?'),
+        l('¿Qué puedes hacer antes de la reunión del jueves?','Qu’est-ce que tu peux faire avant la réunion de jeudi ?')
+      ],
+      cue:'Choisis ta tâche · {document} ou {document2}.',
+      answers:['Puedo preparar','Prefiero preparar'].map((verb,i)=>['{document}','{document2}'].map(v=>
+        l(verb+' '+v+'.',(i?'Je préfère préparer ':'Je peux préparer ')+v+'.',v,'Puedo preparar '+v,'Prefiero preparar '+v))),
+      grammar:[g('poder',0),g('preferir',0)],select:{mine:['document','document2'],yours:['document2','document']}
+    },
+    {
+      prompts:[
+        l('Yo preparo {yours}. ¿Cuándo puedes hacer {mine}?','Je prépare {yours}. Quand peux-tu faire {mine} ?'),
+        l('Entonces yo hago {yours}. ¿Cuándo tienes tiempo para preparar {mine}?','Alors je fais {yours}. Quand as-tu le temps de préparer {mine} ?')
+      ],
+      cue:'Indique quand tu es disponible · {period} ou {period2}.',
+      answers:['Tengo tiempo','Puedo trabajar'].map((verb,i)=>['{period}','{period2}'].map(v=>
+        l(verb+' '+v+'.',(i?'Je peux travailler ':'J’ai du temps ')+v+'.',v,'Tengo tiempo '+v,'Puedo trabajar '+v))),
+      grammar:[g('tener',0),g('poder',0)],select:{when:['period','period2']}
+    },
+    {
+      prompts:[
+        l('Bien, trabajas {when}. ¿Cómo quieres compartir {mine}?','Bien, tu travailles {when}. Comment veux-tu partager {mine} ?'),
+        l('Perfecto, {when}. ¿Cómo vas a compartir {mine} con el equipo?','Parfait, {when}. Comment vas-tu partager {mine} avec l’équipe ?')
+      ],
+      cue:'Propose un envoi par mail ou apporte le document à la réunion.',
+      answers:['Quiero','Prefiero'].map((verb,i)=>[
+        l(verb+' enviar {mine} por correo electrónico.',(i?'Je préfère':'Je veux')+' envoyer {mine} par mail.','Envío {mine} por correo electrónico.','Por correo electrónico.'),
+        l(verb+' llevar {mine} a la reunión.',(i?'Je préfère':'Je veux')+' apporter {mine} à la réunion.','Llevo {mine} a la reunión.','A la reunión.')
+      ]),
+      grammar:[g('querer',0),g('preferir',0)],
+      reactions:[
+        l('Gracias, espero tu correo con {mine}.','Merci, j’attends ton mail avec {mine}.'),
+        l('De acuerdo, vemos {mine} en la reunión.','D’accord, on regarde {mine} en réunion.')
+      ]
+    }
+  ]
+};
+export const bronzeGoals=[
+  {pack:pharmacy,scenarios:[directions]},{pack:trail,scenarios:[detour]},{pack:team,scenarios:[project]}
+];

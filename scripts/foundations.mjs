@@ -5,6 +5,7 @@ import { baseTopics } from '../js/catalog.js';
 import { batches as first } from '../js/content-batches.js';
 import { foundations as installed } from '../js/foundation-batches.js';
 import { appendBatches } from '../js/batch-registry.js';
+import { variants } from '../js/phrase-variants.js';
 import { slot } from '../js/word-cue.js';
 import { exactSenses } from '../js/dictionary.js';
 import { keyFor } from '../js/stars.js';
@@ -18,11 +19,12 @@ const french=s=>clean(s).replace(/^(?:(?:le|la|les|un|une|des) |l[’'])/,'');
 const valid=s=>typeof s==='string' && s.trim() && s.trim().normalize()===s && !/[<>{}\n]/.test(s);
 const check=(ok,message)=>{if(!ok)throw new Error(message)};
 const classes=new Set(['Nom','Adjectif','Adverbe','Expression','Verbe','Pronom','Préposition','Conjonction']);
-const files=['bronze-topics','everyday-topics','practical-topics','shared-topics','extra-topics'];
+const files=['bronze-topics','everyday-topics','practical-topics','shared-topics','extra-topics','spoken-topics'];
 // Source numbers are locators in the reference snapshot, never ratings or card IDs.
 // Each line maps to one editorial choice. No source text is distributed.
 export const uses=JSON.parse(read('../data/practical-uses.json'));
-export function inputs(lines=uses){
+export const additions=JSON.parse(read('../data/spoken-additions.json'));
+export function inputs(lines=uses,expansion=additions){
   const groups=files.flatMap(name=>JSON.parse(read('../data/'+name+'.json')));
   const seen=new Set();
   for(const row of lines){
@@ -42,6 +44,17 @@ export function inputs(lines=uses){
     check(group?.path && rows.length,'Unknown or empty expansion '+unit);
     group.rows.push(...rows);
   }
+  // A positive reference attaches another useful variant to an existing
+  // practice example. Zero means independent editorial vocabulary.
+  const unbound=[];
+  for(const [ref,index,...row] of expansion){
+    const unit='theme-'+index;
+    const group=groups.find(g=>g.unit===unit);
+    if(!Number.isInteger(ref) || ref!==0 && !seen.has(ref) || !Number.isInteger(index) ||
+      !group?.path || group.kind==='extend')unbound.push('Unbound expansion '+ref+' in '+unit);
+    else group.rows.push(row);
+  }
+  check(!unbound.length,unbound.join('\n'));
   const byName=new Map();
   for(const group of groups)for(const [es] of group.rows){
     byName.set(es,byName.has(es)?null:group);
@@ -54,10 +67,77 @@ export function inputs(lines=uses){
   return groups;
 }
 const extra={
+  'theme-56':{context:true,pattern:'project'},
   'theme-32':{context:true,pattern:'pharmacy',art:'body',related:['theme-18']},
   'theme-33':{context:true,pattern:'detour',art:'hike',related:['theme-29','theme-15']},
   'theme-34':{art:'colombia'},'theme-35':{art:'landscape'}
 };
+// Cheap first pass before dictionary enrichment and app tests. Index by
+// complete bilingual ID, not accent-folded spelling. Report conflicts
+// together so the editor can repair a batch in one pass.
+export function inspectImport(groups){
+  const prior=appendBatches(baseTopics,first);
+  const errors=[],pairs=new Map(),prompts=new Map(),examples=new Map();
+  const frenchKey=text=>clean(text).replaceAll('’',"'");
+  function remember(es,fr){
+    if(!pairs.has(es))pairs.set(es,new Set());
+    pairs.get(es).add(fr);
+    const cue=frenchKey(fr);
+    if(!prompts.has(cue))prompts.set(cue,new Set());
+    prompts.get(cue).add(es);
+  }
+  for(const t of prior)for(const c of t.items)remember(c.es,c.fr);
+  function example(where,es,fr){
+    const key=frenchKey(fr),old=examples.get(key);
+    if(old && plain(old)!==plain(es) && !variants(old,fr).some(v=>plain(v)===plain(es)))
+      errors.push(where+' · shared sentence prompt · '+old+' / '+es);
+    else examples.set(key,es);
+  }
+  for(const b of groups){
+    const local=new Set(),cues=new Map(),labels=new Set();
+    function prompt(es,fr){
+      const key=frenchKey(fr);
+      if(local.has(es))errors.push(b.unit+' · repeated Spanish cue · '+es);
+      if(cues.has(key) && cues.get(key)!==es)errors.push(b.unit+' · ambiguous French cue · '+fr);
+      local.add(es);cues.set(key,es);
+    }
+    for(const c of prior[Number(b.unit.slice(6))]?.items || [])prompt(c.es,c.fr);
+    for(const term of b.reuse || []){
+      const [es,fr]=Array.isArray(term)?term:[term];
+      const choices=pairs.get(es);
+      if(!choices || (fr?!choices.has(fr):choices.size!==1))errors.push(b.unit+' · unknown or ambiguous reuse · '+es);
+      else prompt(es,fr || [...choices][0]);
+    }
+    for(const [i,row] of b.rows.entries()){
+      const where=b.unit+' #'+(i+1);
+      if(!Array.isArray(row) || row.length<6 || row.length>8 || !row.slice(0,6).every(valid)){
+        errors.push(where+' · incomplete bilingual data');continue;
+      }
+      const [es,fr,en,line,translation,pos]=row;
+      if(!classes.has(pos))errors.push(where+' · unknown word class · '+pos);
+      if(!(' '+plain(line)+' ').includes(' '+plain(es)+' '))errors.push(where+' · missing target · '+es);
+      if(pairs.get(es)?.has(fr))errors.push(where+' · reuse existing meaning · '+es);
+      prompt(es,fr);remember(es,fr);labels.add(es);
+      example(where,line,translation);
+      const second=b.examples?.[es];
+      if(second?.length===2 && second.every(valid))example(where,...second);
+    }
+    for(const {text,fr,ref} of b.uses || [])example('ref '+ref,text,fr);
+    for(const field of ['domains','tips','examples'])for(const es of Object.keys(b[field] || {})){
+      if(!labels.has(es))errors.push(b.unit+' · unused '+field+' · '+es);
+    }
+  }
+  // A shared gloss across units is a review lead. It is never permission
+  // to mark the words interchangeable.
+  const review=[...prompts].filter(([,answers])=>answers.size>1)
+    .map(([fr,answers])=>{
+      const forms=[...answers];
+      const accepted=forms.every(es=>forms.every(other=>other===es || variants(es,fr).includes(other)));
+      return {fr,answers:forms,accepted};
+    });
+  return {errors,review};
+}
+
 export function compile(groups){
   const prior=appendBatches(baseTopics,first);
   const out=[],units=new Set(),paths=new Map();
@@ -158,7 +238,14 @@ export function preserve(next,previous=installed){
 }
 export const render=batches=>'// Generated by scripts/foundations.mjs. See docs/A1-A2.md.\nexport const foundations=[\n'+batches.map(b=>JSON.stringify(b)).join(',\n')+'\n];\n';
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
-  const next=compile(inputs()),data=render(next);
+  const groups=inputs();
+  const {errors,review}=inspectImport(groups);
+  if(process.argv.includes('--review'))for(const row of review)console.log(JSON.stringify(row));
+  if(errors.length){
+    console.error(errors.join('\n'));
+    process.exit(1);
+  }
+  const next=compile(groups),data=render(next);
   preserve(next);
   if(process.argv.includes('--write'))writeFileSync(url('../js/foundation-batches.js'),data);
   if(process.argv.includes('--check'))check(data===read('../js/foundation-batches.js'),'Refresh foundation-batches.js');

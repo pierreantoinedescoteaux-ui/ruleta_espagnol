@@ -1,3 +1,4 @@
+import { variants } from './phrase-variants.js';
 import { roundLength } from './rounds.js';
 import { genderFor } from './word-hints.js';
 import { wordCue } from './word-cue.js';
@@ -108,6 +109,8 @@ const reviewedArticles=new Map([['castillo','el'],['agua','el'],['águila','el']
 export function recallModel(text,item) {
   const target=clean(item.es),said=clean(text);
   if(item.base || item.contextOnly || item.cue)return item.es;
+  const equivalent=variants(item.es,item.fr).find(v=>clean(v)===said);
+  if(equivalent)return equivalent;
   // Static location and route are both plausible for this standalone cue.
   // Never substitute these prepositions in a sentence about a route.
   if(/^au bord (de |du |des )/.test(clean(item.fr || '')) && /^por la orilla de(l| la)? /.test(target)){

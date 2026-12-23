@@ -1,4 +1,5 @@
 import { expandFrame } from './frames.js';
+import { variants } from './phrase-variants.js';
 import { checkWord } from './review.js';
 import { packs, inFrench } from './free-data.js';
 import { resolveVerb } from './verb-roster.js';
@@ -167,6 +168,10 @@ function subjectTarget(row,input) {
 export function sentenceTarget(row,input) {
   const models = row.inf ? [row.es] : [row.es,...(row.alternatives || [])];
   for (const es of models) if (checkWord(input,{es})==='exact') return es;
+  if(row.alternatives?.length!==0)for(const es of models){
+    const equivalent=variants(es,row.fr).find(v=>checkWord(input,{es:v})==='exact');
+    if(equivalent)return equivalent;
+  }
   // Only reviewed prompts have a partner reply. Spoken gap choices
   // explicitly clear alternatives to require the exact option.
   if (row.reply && row.alternatives?.length!==0) for (const model of models) {

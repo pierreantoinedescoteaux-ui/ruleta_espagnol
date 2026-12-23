@@ -1,5 +1,8 @@
 # Learner decisions
 
+- Make each import easier to repeat. Use cheap deterministic checks first, give reviewers only the useful changes and counterexamples, and reuse failures as checks for the next batch. Measure speed and accuracy separately. Minimize repeated reports.
+- Reuse fully equivalent answers only in the right situation. For example, running pace can be *paso* or *ritmo*. Preserve differences such as a dance step. Later, allow close wording that keeps the intent with an amber explanation of its nuance.
+
 - For A1 and A2, repeat the gap audit after each content round. Aim for at least 20 useful meanings in a broad category. Leave a tiny subcategory small when extra cards would be filler. Prioritize playable Bronze and independent use. Advanced dialogue can wait. See the [reference checks and limits](A1-A2.md).
 
 - By default, look for edge cases across the app, reproduce failures, fix and retry. When one spelling has several meanings, test each sense and a genuinely ambiguous use, including its translation, practice choices and independent progress. See the [checklist](EDGE-CASES.md).

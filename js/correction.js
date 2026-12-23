@@ -1,6 +1,8 @@
 import { metadata } from './taxonomy.js';
 import { wordCue } from './word-cue.js';
-import { checkWord, recallModel, recallText } from './review.js';
+import { uniqueCards } from './catalog.js';
+import { variants } from './phrase-variants.js';
+import { observe, recordWord, checkWord, recallModel, recallText } from './review.js';
 
 // Match only the part between the common prefix and suffix. This stays
 // linear on long personal notes and keeps offsets in the original strings,
@@ -103,7 +105,19 @@ export function acceptedAccent(input,expected) {
 
 // A passing correction is separate from an exact, unaided retrieval.
 // Keep article tolerance confined to nouns, never article drills.
+export function creditVariant(st,card,answer,assisted){
+  // Credit the form that was produced, even if a different unit taught it.
+  // An accepted wording without its own card only demonstrates the intent.
+  observe(st,card,'seen');
+  const spoken=uniqueCards.find(c=>c.es===answer && c.fr===card.fr);
+  if(spoken)recordWord(st,spoken,assisted?'guided':'recalled');
+}
 export function recallResult(text,card) {
+  if(!card.base && !card.cue && !card.contextOnly){
+    const expected=variants(card.es,card.fr).find(v=>checkWord(text,{es:v})==='exact');
+    if(expected)return {text,expected,comparison:compareAnswer(text,expected),
+      right:true,amber:false,uncertain:false,equivalent:true};
+  }
   const canonical=recallText(text,card);
   const expected=canonical===card.es ? card.es : recallModel(text,card);
   const comparison=compareAnswer(canonical,expected);

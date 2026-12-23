@@ -29,7 +29,8 @@ test('a tap is exposure only, repeating a shown reply is guided and only indepen
   assert.deepEqual(st.items,{});
   replyEvidence(st,turn,text,false);
   assert.equal(st.items['poder|pres|0'].g,3);
-  assert.ok(used.every(c=>evidenceFor(st,c).context===1));
+  // The short reply already produced « sí ». Nothing else was in it.
+  for(const c of used)assert.equal(evidenceFor(st,c).context,c.es==='sí'?2:1,c.es);
 });
 
 test('a missing acute can pass but never overrides a different exact response or conflicting speech',()=>{

@@ -189,3 +189,7 @@ R117 foundations curriculum-audit catalog daily group-practice sentence-senses t
 R118 bronze-goals scenario-engine scenario-progress @foundation_rounds @batch_orders
 R119 objective-transfer independent @independent
 R120 foundations bronze-goals @foundation_rounds @brujula @mosaico @search_navigation
+R121 import-check foundations verb-examples catalog group-practice topic-brief daily @foundation_rounds @unit_routes
+R122 import-check foundations @foundation_rounds
+R123 import-check exchange-ui sentence-senses group-practice verb-prep @memoria
+R124 import-check connections bronze-goals scenario-engine scenario-progress @foundation_rounds

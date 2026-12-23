@@ -7,7 +7,7 @@ import { measureComponents } from './measures.js';
 import { observeSentence } from './sentence-memory.js';
 import { sentenceIssue, verbIssue } from './coach.js';
 import { sentenceTarget } from './free-engine.js';
-import { compareAnswer, acceptedAccent, recallResult } from './correction.js';
+import { creditVariant, compareAnswer, acceptedAccent, recallResult } from './correction.js';
 import { checkWord, recordWord } from './review.js';
 import { trackPart } from './part-practice.js';
 import { queueRepair } from './repairs.js';
@@ -88,6 +88,10 @@ export function assessTurn({type,row,card,produced},text) {
     if(!phrase(text).includes(phrase(card.es)))return recall;
     return {...answer,example:row,uncertain:true,scope:'unknown'};
   }
+  if(type==='gap' && card && row.answer===card.es && (produced || row.options?.length===1)){
+    const answer=recallResult(text,card);
+    if(answer.equivalent)return answer;
+  }
   const expected=type==='full' ? habitModel(row,text) || sentenceTarget(row,text) : row?.answer ?? card.es;
   const comparison=compareAnswer(text,expected);
   const detail=type==='full' && text && !comparison.exact
@@ -155,6 +159,11 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
   trackPart(st,task,result,{assisted,self,repairs});
   const model=result.parts?.es || row?.es || (card && wordCue(card).full) || card?.es || '';
   if(model.includes(' '))observeSentence(st,model,{exclude:card});
+  if(result.equivalent){
+    task.targetOutcome='self';
+    if(!self)creditVariant(st,card,expected,assisted);
+    return self?'self':assisted?'help':'right';
+  }
   if(row?.measure){
     // A varied distance is tested as two independent meanings. Never apply
     // the result to the original fixed phrase in the source frame.

@@ -87,7 +87,44 @@ const compounds=new Map([
   ['guion bajo','el guion bajo'], ['partido político','el partido político'],
   ['cocina eléctrica','la cocina eléctrica'], ['mala letra','mala letra']
 ]);
+// For a non-literal component, point both tap and evidence at the whole
+// construction. Other words (e.g. « sopa ») still earn independent credit.
+// Key by the ambiguous word so expanding the list doesn't slow every tap.
+export const readings=[
+  ['salsa','la salsa de tomate'],['receta','la receta de la sopa'],
+  ['regla','la regla de plástico'],['hoja','la hoja del árbol','la hoja de vida'],
+  ['director','el director de cine'],['educación','la buena educación'],
+  ['programa','el programa del curso','el programa del concierto','el programa informático'],
+  ['informático','el programa informático'],
+  ['tarjeta','la tarjeta de estudiante','la tarjeta de la biblioteca','la tarjeta telefónica',
+    'la tarjeta de presentación','la tarjeta de visita'],
+  ['centro','el centro deportivo','el centro comercial','el centro cultural','el centro de salud'],
+  ['comercial','el centro comercial','la calle comercial'],
+  ['compañero','el compañero de trabajo','el compañero de apartamento','el compañero de piso'],
+  ['piso','el compañero de piso','el piso exterior','el piso interior'],
+  ['interior','el piso interior'],['mayor','la calle mayor','la plaza mayor'],
+  ['bocadillo','el bocadillo de jamón'],['medias','las medias de nailon'],
+  ['lata','la lata de cerveza'],['paquete','el paquete de arroz','el paquete de harina'],
+  ['billete','el billete de ida y vuelta','el billete de ida','el billete de tren'],
+  ['limpias','las manos limpias'],['estar','la sala de estar'],
+  ['boca','la boca de metro'],['parada','la parada de metro','la parada de autobús'],
+  ['casa','la casa de cambio'],['estación','la estación de policía']
+];
+const byWord=new Map(readings.map(([word,...names])=>[word,names.map(name=>{
+  const parts=tokens(name).slice(1),i=parts.indexOf(word);
+  return {name,left:parts.slice(0,i).join(' '),right:parts.slice(i+1).join(' ')};
+})]));
+function construction(key,before,after){
+  const options=byWord.get(key);
+  if(!options)return;
+  const a=' '+tokens(before.split(/[.,;!?]/u).at(-1)).join(' ');
+  const b=tokens(after.split(/[.,;!?]/u)[0]).join(' ')+' ';
+  return options.find(o=>(!o.left || a.endsWith(' '+o.left)) && (!o.right || b.startsWith(o.right+' ')))?.name;
+}
+
 function contextualTarget(key,before,after,prev,next){
+  const name=construction(key,before,after);
+  if(name)return name;
   const compound=compounds.get(key+' '+next) || compounds.get(prev+' '+key);
   if(compound)return compound;
   if(key==='vino' && (next==='tinto' || next==='blanco'))return 'el vino '+next;
@@ -148,7 +185,14 @@ function resolve({word,before='',after=''},personal){
     if(card)return sense(card.es,key==='abierta'?'ouverte':'fermée','Adjectif',card);
   }
   if(unitForms.has(key))return {card:single(unitForms.get(key))};
-  if(key==='forma' && prev!=='en')return {};
+  if(key==='cara' && ['está','muy','más','demasiado','es'].includes(prev))
+    return sense('cara','chère (prix, féminin singulier)','Adjectif');
+  if(key==='forma' && prev!=='en' && !determiners.has(prev))return {};
+  if(['cara','compra','forma','plaza'].includes(key) && prev==='la' && !/(?:^| )(?:él|ella|usted) la$/u.test(before)){
+    const card=single('la '+key);
+    if(card)return sense(card.es,card.fr,'Nom',card);
+  }
+  if(key==='cambio' && prev==='el' && next==='de')return {card:single('el cambio')};
   if(!prev && !next && ['mañana','tarde','vivo','cuánto','seguro'].includes(key))return {};
   if (key==='acuerdo' && prev==='de')return sense('de acuerdo','d’accord','Expression');
   if (key==='queda' && next==='lejos')return sense('quedar lejos','être loin','Expression');
@@ -270,9 +314,9 @@ function exampleFocus(text,translation){
   if(!examples){
     examples=new Map();
     for(const card of uniqueCards){
-      if(metadata(card).pos!=='Expression')continue;
+      // The exact pair can also disambiguate a noun, short connector or adjective.
       for(const [es,fr] of [[card.example,card.translation],...(card.moreExamples || [])]){
-        if(!es || !fr || !normalize(es).includes(normalize(card.es)))continue;
+        if(!es || !fr || !(' '+tokens(es).join(' ')+' ').includes(' '+tokens(card.es).join(' ')+' '))continue;
         const key=id(es,fr);
         examples.set(key,examples.has(key) && examples.get(key)!==card?null:card);
       }
@@ -307,6 +351,7 @@ export function sentenceCards(st,text,{translation}={}){
       const phrase=words.slice(i,i+n).join(' ');
       // A roof can also be low. Only the local subject above can identify
       // a person's height. A bare multiword match must not re-award it.
+      if(phrase==='billete de ida' && words[i+n]==='y' && words[i+n+1]==='vuelta')continue;
       if(phrase==='es alto' || phrase==='es bajo')continue;
       for(const component of measureComponents(phrase) || [])add(component);
       add(match(phrase,personal));

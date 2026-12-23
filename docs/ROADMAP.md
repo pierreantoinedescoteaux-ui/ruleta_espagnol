@@ -7,6 +7,7 @@
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
+| Preview · 1.51.0 | [Vocabulary and alternatives](FOUNDATION-COVERAGE.md) · 2,040 practice cards, seven additional topics, one Bronze project and scoped alternatives. | R121–124. Test independent use before expanding the B1 conversations. |
 | Preview · 1.50.4 | [A1 and A2](A1-A2.md) · 1,467 playable meanings, two situations per goal and two new Bronze conversations. | R103, R110, R112 and R117–120. Check spontaneous answers, phone use and remaining sense gaps before deeper branches. |
 | Trial · 1.49.1 | [Meanings and edge cases](EDGE-CASES.md). Keep three meanings separate, preserve review coverage after errors and recover from a failed import. | R113–116. Verify the next content batch with the same cases. R105 stays open for renamed definitions. |
 | Trial · 1.49.0 | [Objectifs](INDEPENDENT.md) and [61 A1–B1 tasks](COMPETENCIES.md). The imperfect, verb uses and 24 word cards are playable. | Check the [counts and remaining gaps](MEANING-COUNTS.md), then review the next 26 candidate meanings. Hold deployment. |
@@ -81,6 +82,10 @@
 | Later • city pilot | [One city with several locations](BACKLOG.md#1-inland-city-prototype). Connect existing practice to sections of longer units. | First check whether a compatible course can be adapted or scripts can sequence reviewed activities. Test a single neighbourhood on mobile before expanding. |
 | Parallel • rewards | Try the Gym performer approach at the café with a short serving gesture after five successes. Use the [voice source audit](VOICE-SOURCES.md) to pair translated pop-ups with expressive Colombian voice clips in the shared reward system. | Verify solo and group cheers, muted play and clean handoff between answer audio, cheers and the mic. |
 | Later | More regions, a customisable dancer and evolving musical celebrations. | Expand after the street and conversation tests. |
+
+## Later · synonyms and register
+
+Extend R123 with sense-specific relationships, region, register and a short French explanation. Show *paso* alongside *ritmo* when discussing pace. Keep idioms, steps and dance instructions separate. Let the same import report surface candidates, then test an exact answer, an acceptable nuance and a real change of meaning before enabling a new pair. Amber belongs to a defensible nuance. Never assume every word in a chain of synonyms works in the same sentence.
 
 ## After this phone review
 

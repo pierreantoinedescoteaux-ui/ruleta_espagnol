@@ -1,4 +1,4 @@
-import { recallResult } from './correction.js';
+import { creditVariant, recallResult } from './correction.js';
 import { queueRepair } from './repairs.js';
 import { roundLength } from './rounds.js';
 import { countPractice } from './store.js';
@@ -77,7 +77,8 @@ export function placementPlan(pack,st,progress,random=Math.random) {
       recordWord(st,card,'corrected');
       return result;
     }
-    if(result==='right')recordWord(st,card,'recalled');
+    if(assessment.equivalent)creditVariant(st,card,assessment.expected,assisted);
+    else if(result==='right')recordWord(st,card,'recalled');
     else {
       // Preserve old intervals and successful recall. Mark the current
       // difficulty separately so it still surfaces in Mémoire and practice.

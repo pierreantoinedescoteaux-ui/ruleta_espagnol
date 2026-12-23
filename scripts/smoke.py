@@ -3834,6 +3834,7 @@ def foundation_rounds(page,url):
     page.context.set_offline(True)
     for width,title,lesson in [(320,'À la pharmacie','theme-32-directions'),
                                (412,'Un sentier fermé','theme-33-detour'),
+                               (412,'Monter un projet','theme-56-project'),
                                (320,'Chez moi',''),(412,'La météo','')]:
         page.set_viewport_size({'width':width,'height':740})
         page.goto(url)
