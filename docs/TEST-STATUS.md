@@ -38,7 +38,7 @@ Aucun résultat confirmé pour cette version.
 
 | Area | Tracked | Automated passes | Device or review pending | Future |
 |---|---:|---:|---:|---:|
-| Phone requests | 125 | 111 | 5 | 11 |
+| Phone requests | 126 | 111 | 5 | 11 |
 | Core app journeys | 24 | 24 | 0 | 0 |
 | Practice and dialogue · answers 4–8 | 16 | 16 | 0 | 0 |
 | Data and generation | 5 | 5 | 0 | 0 |
@@ -97,6 +97,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R130](REVIEW.md?plain=1#L233) · Dialogue variety | Live | [2026-12-23 · Pass](test-runs/2026-12-23T181408Z-focused.md#R130) | — |
 | [R131](REVIEW.md?plain=1#L234) · Automatic categories | Partial | [2026-12-23 · Examples passed](test-runs/2026-12-23T181408Z-focused.md#R131) | — |
 | [R132](REVIEW.md?plain=1#L238) · XP and gamification | Requested | — | — |
+| [R133](REVIEW.md?plain=1#L242) · Full discovery index | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T210616Z-review.md#R133) |
 | [R14](REVIEW.md?plain=1#L45) · Word credit | Partial | [2026-12-23 · Examples passed](test-runs/2026-12-23T180448Z-full.md#R14) | — |
 | [R15](REVIEW.md?plain=1#L25) · Fair grading | Partial | [2026-12-23 · Examples passed](test-runs/2026-12-23T180448Z-full.md#R15) | — |
 | [R16](REVIEW.md?plain=1#L26) · Tap to translate | Partial | [2026-12-23 · Examples passed](test-runs/2026-12-23T180448Z-full.md#R16) | — |
