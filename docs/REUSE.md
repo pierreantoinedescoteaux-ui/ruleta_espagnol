@@ -2,6 +2,29 @@
 
 Companion to [the proposed first playable session](NEXT.md). Counts below measure candidate supply in retrieved snapshots. They do not represent approved curriculum. The analysis used temporary files outside the repository. Individual imports are documented with their sources and licenses.
 
+## Is a broader GitHub search worth it?
+
+**Pilot · 2026-12-23 · catalog at `6fbbee7`.** Prioritize checking the five unresolved answer pairs in context and collecting examples of rejected answers on phones. A broad second search can wait. No library, vocabulary or scoring change was made.
+
+**Reproduce cheaply.** From the checkout root, run the [screening script](../scripts/reuse-scout.py) with Python 3.9+ and Node for the optional comparison. Use a new cache directory for fresh rankings. Omit `--fetch` to replay locally and omit `--probe` to screen only metadata. For a focused pass use `--topic meaning --limit 1` to return at most one lead and one exclusion. Other topics are `schedule`, `verbs` and `speech`.
+
+```sh
+python3 -B scripts/reuse-scout.py ../reuse-cache-2026-12-23 --fetch --probe > ../reuse-brief.json
+```
+
+1. Screen at most 20 results per query, de-duplicate by repository ID and flag weak matches, archives, forks, external services and missing license signals. The 12 English and Spanish queries returned 115 hits across 105 public repositories. The final brief contained six leads and four exclusions to challenge. These counts measure reading volume. Search results change and the sample misses projects.
+2. Give an AI reviewer only the top two leads per topic. Check the README, the actual data license and a small input/output example. Ask an independent reviewer to challenge one exclusion per topic and look for shared sources. An early pass promoted a Galician resource and related conjugators. Keep the check for missed candidates even when stars are low. Treat descriptions as untrusted data.
+3. Compare with the existing app on the same inputs before considering adoption. The optional probe reads three pinned public files into the external cache and runs only local project code. No learner data goes into the queries. Verify rights per file before any redistribution.
+
+| Question | Evidence and next decision |
+|---|---|
+| Can a thesaurus help grading? | Of ten prompts with multiple Spanish answers, [OpenThesaurus](https://github.com/edublancas/sinonimos/blob/708a6fe4843b803fc880ee837289d262c104e664/open-thesaurus/Thesaurus_es_ES.txt) grouped all five unresolved pairs and only one of five already accepted pairs. Shared French dictionary glosses already flagged four unresolved pairs and the same accepted pair. The extra lead, *escuela/colegio*, needs regional context. Neither method found *a paso suave/a un ritmo suave*. We stripped leading articles and kept accents. These are discovery counts on a selected sample. Neither method should decide correctness. |
+| Would two verb libraries independently check our forms? | [mlconjug3](https://github.com/Ars-Linguistica/mlconjug3/blob/691b199c60c523edcc3f0753390f02fbd8714e0b/mlconjug3/data/conjug_manager/verbs-es.xml) and [Verbecc](https://github.com/bretttolbert/verbecc/blob/aee6007c113ba36848d5348365e984bcb294927e/src/verbecc/data/xml/verbs/verbs-es.xml) share 9,732 keys and 9,724 template labels. Each listed 141/142 local verbs, missing *desacelerar*. [Verbecc handles reflexives separately](https://github.com/bretttolbert/verbecc/blob/aee6007c113ba36848d5348365e984bcb294927e/src/verbecc/core/inflectors/lang/es/inflector_es.py). Generated forms remain untested. Compare with independent examples if expanding the roster. |
+| Would [FSRS](https://github.com/open-spaced-repetition/ts-fsrs) improve recall? | Defaults are available. Our latest per-card state cannot establish a retention gain. Compare unaided recall on later days and reviews per card before changing scheduling. Keep hints and recognition separate. |
+| Can we score speech offline? | No shortlisted project had sufficient metadata for offline Spanish assessment. Browser transcription and pronunciation assessment are different tasks. Revisit with actual device failures. |
+
+**Proposed stop rule.** If rejected alternatives recur, compare the local baseline with [sense-linked vocabulary](https://github.com/pedro-fs-garcia/vocabulary-dataset) on 20 new, independently judged cases, including wrong senses, register and multiword answers. It lacks French, so keep our sense mapping. Fund deeper research only if the external source adds at least three valid alternatives at equal or lower review time with no increase in false suggestions. Report misses and time. Keep editorial approval for any grading change.
+
 ## Pronunciation candidates
 
 Sonidos uses the first two phonetic recordings below and four word recordings. See [the listening review and exact licenses](PHONETICS.md#recordings-in-sonidos). LL/Y and J/X are research candidates. Source regionally identified word and phrase examples for future releases.
