@@ -36,16 +36,14 @@ Aucun résultat confirmé pour cette version.
 
 **Partial delivery** · [R109](REVIEW.md?plain=1#L191), [R11](REVIEW.md?plain=1#L42), [R112](REVIEW.md?plain=1#L194), [R13](REVIEW.md?plain=1#L44), [R14](REVIEW.md?plain=1#L45), [R15](REVIEW.md?plain=1#L25), [R16](REVIEW.md?plain=1#L26), [R29](REVIEW.md?plain=1#L57), [R33](REVIEW.md?plain=1#L61), [R36](REVIEW.md?plain=1#L71), [R50](REVIEW.md?plain=1#L91), [R53](REVIEW.md?plain=1#L94)
 
-**Review needed** · [R102](REVIEW.md?plain=1#L184), [R84](REVIEW.md?plain=1#L151), [R85](REVIEW.md?plain=1#L152), [R86](REVIEW.md?plain=1#L153), [R87](REVIEW.md?plain=1#L154), [R88](REVIEW.md?plain=1#L155), [R89](REVIEW.md?plain=1#L156), [R90](REVIEW.md?plain=1#L157)
-
 | Area | Tracked | Automated passes | Device or review pending | Future |
 |---|---:|---:|---:|---:|
-| Phone requests | 117 | 105 | 6 | 10 |
+| Phone requests | 117 | 105 | 5 | 10 |
 | Core app journeys | 24 | 24 | 0 | 0 |
 | Practice and dialogue · answers 4–8 | 16 | 16 | 0 | 0 |
 | Data and generation | 5 | 5 | 0 | 0 |
 | Verbs · answers 1–3 | 13 | 13 | 0 | 0 |
-| Project workflow | 7 | 0 | 7 | 0 |
+| Project workflow | 7 | 0 | 0 | 0 |
 
 Some checks overlap. For example, the verb wall is one request with separate checks for recommendations, rings and pronoun progress. A passed simulation can still need a phone check.
 
@@ -65,7 +63,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R10](REVIEW.md?plain=1#L24) · Review across topics | Live | [2026-12-23 · Pass](test-runs/2026-12-23T020010Z-full.md#R10) | — |
 | [R100](REVIEW.md?plain=1#L179) · Conversation templates | Live | [2026-12-23 · Pass](test-runs/2026-12-23T030914Z-audit.md#R100) | — |
 | [R101](REVIEW.md?plain=1#L180) · Visual workflow | Live | [2026-12-23 · Pass](test-runs/2026-12-23T030914Z-audit.md#R101) | — |
-| [R102](REVIEW.md?plain=1#L184) · Intermediate curriculum | Documented | — | Review needed |
+| [R102](REVIEW.md?plain=1#L184) · Intermediate curriculum | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T031801Z-review.md#R102) |
 | [R103](REVIEW.md?plain=1#L185) · Category foundations | Live | [2026-12-23 · Pass](test-runs/2026-12-23T030914Z-audit.md#R103) | — |
 | [R104](REVIEW.md?plain=1#L186) · Word difficulty evidence | Live | [2026-12-23 · Pass](test-runs/2026-12-23T030914Z-audit.md#R104) | — |
 | [R105](REVIEW.md?plain=1#L187) · Stable meaning IDs | Requested | — | — |
@@ -253,10 +251,10 @@ Some checks overlap. For example, the verb wall is one request with separate che
 
 | Feature | Delivery | Last automated check | Other evidence |
 |---|---|---|---|
-| [R84](REVIEW.md?plain=1#L151) · Living requirements | Documented | — | **Retest** · [2026-12-22 · Pass](test-runs/2026-12-22T173216Z-review.md#R84) |
-| [R85](REVIEW.md?plain=1#L152) · Test history | Documented | — | **Retest** · [2026-12-22 · Pass](test-runs/2026-12-22T173216Z-review.md#R85) |
-| [R86](REVIEW.md?plain=1#L153) · Regression checks | Documented | — | **Retest** · [2026-12-22 · Pass](test-runs/2026-12-22T173216Z-review.md#R86) |
-| [R87](REVIEW.md?plain=1#L154) · Planning habit | Documented | — | **Retest** · [2026-12-22 · Pass](test-runs/2026-12-22T173216Z-review.md#R87) |
-| [R88](REVIEW.md?plain=1#L155) · Older features | Documented | — | **Retest** · [2026-12-22 · Pass](test-runs/2026-12-22T173216Z-review.md#R88) |
-| [R89](REVIEW.md?plain=1#L156) · Selective audit | Documented | — | **Retest** · [2026-12-22 · Pass](test-runs/2026-12-22T173216Z-review.md#R89) |
-| [R90](REVIEW.md?plain=1#L157) · Phone checklist | Documented | — | **Retest** · [2026-12-22 · Pass](test-runs/2026-12-22T173216Z-review.md#R90) |
+| [R84](REVIEW.md?plain=1#L151) · Living requirements | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T031801Z-review.md#R84) |
+| [R85](REVIEW.md?plain=1#L152) · Test history | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T031801Z-review.md#R85) |
+| [R86](REVIEW.md?plain=1#L153) · Regression checks | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T031801Z-review.md#R86) |
+| [R87](REVIEW.md?plain=1#L154) · Planning habit | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T031801Z-review.md#R87) |
+| [R88](REVIEW.md?plain=1#L155) · Older features | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T031801Z-review.md#R88) |
+| [R89](REVIEW.md?plain=1#L156) · Selective audit | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T031801Z-review.md#R89) |
+| [R90](REVIEW.md?plain=1#L157) · Phone checklist | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T031801Z-review.md#R90) |
