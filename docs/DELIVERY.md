@@ -157,3 +157,11 @@ The [first pass](test-runs/2026-12-23T054148Z-full.md) stopped with 47 incomplet
 The new tests first exposed a lost word inside *señal* and category links that only worked in one direction. Both fixes passed the focused retry. A separate dialogue check caught incorrect bus-ticket credit for a museum answer. The completed build passed 130 Node suites and 69 mobile Chromium flows. Both situations opened from the map and completed offline via search. The 412 × 915 check confirmed that *la clave* received contextual credit and *la contraseña* counted as exposure in the agent’s reply.
 
 The [repeatable comparison](WORD-REPLAY.md#compare-accepted-answers) verified credit after backup and restore for 40 standalone alternatives. Separate upgrades from 1.51.0 and 1.52.0 retained the Bronze selection, prior practice and offline access. The static app grew by 29,587 bytes before compression compared with 1.52.0. Five hardware checks remain open. No change to the public release.
+
+## Shared meanings · 1.54.0 trial · 23 December 2026
+
+[R129–131 · scope and examples](MEANING-MAP.md) · [Full results](test-runs/2026-12-23T180448Z-full.md) · [Process and source review](test-runs/2026-12-23T180454Z-review.md).
+
+The bilingual scan proposed the wrong category for a computer file. It stayed out of the app. During implementation, loss and theft branches missed the common object in preparation. A repeated Wi-Fi answer within a single reply could trigger a false ambiguity. The shared checks now cover these cases, gender agreement, the actual word credited and rejection of a different color or a physical key.
+
+The first run completed its suites but the tracker rejected the report when the verification script changed. The clean run on 1fc4c7e passed all 131 Node suites and 70 mobile Chromium flows. A separate offline upgrade from 1.51.0 and 1.53.0 retained XP, word evidence and the pending scenario’s opening question, options and selections. On local HTTP the harness explicitly registered the worker and waited for the old cache to retire before switching offline. The unscored examples sheet passed checks at widths 320, 412 and 1024. Five checks still need a phone. The public release is unchanged.
