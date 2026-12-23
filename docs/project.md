@@ -2,6 +2,8 @@
 
 **[Current handoff](RESUME.md)** · Ritmo 1.51.0 remains public. The 1.52.0 [travel lesson](BRONZE-GOALS.md#lost-property) exercises approved alternatives in recall and conversation, with the original study keys preserved.
 
+**1.54.0 trial.** [Meaning links](MEANING-MAP.md) reuse the existing 2,111 cards. Run the optional authoring comparison outside the checkout. Changes in the app use reviewed data only.
+
 ## Earlier handoff
 
 **Vuelta 1.39.0 • main.** [Resume](RESUME.md) · [Learning grid](LEARNING-GRID.md) · [Roadmap](ROADMAP.md). The rest of this file records earlier iterations.

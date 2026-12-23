@@ -75,6 +75,8 @@ Marian distinguished the sender from the recipient. It still preferred fifty min
 
 ## Reusing the map
 
+**Follow-up · [The 1.54.0 trial](MEANING-MAP.md)** uses these three ideas on existing course cards. The table below records the goals of the original experiment.
+
 The next question is how much teaching and categorization one reviewed meaning can support. The 913 matches above measured word retrieval. Looking again at the same 1,000 cards, 520 NLLB shared-first proposals had both another Spanish label and a direct broader concept. This counts possible links. It cannot establish how many are natural synonyms, work in conversation or fit a course category.
 
 **Existing example.** Both approaches proposed WordNet 3.0 concept 02769748-n for *la mochila*. It includes *morral* and has *bag* as a parent. The trial’s [reviewed expressions](../js/phrase-variants.js) already connect *la mochila* from hiking and *el morral* from lost property. Neither ranking used the reviewed group as a lookup table. The following are planned uses.

@@ -10,6 +10,8 @@ For foundation imports, use the [repeatable wave](FOUNDATION-COVERAGE.md#repeat-
 
 For [model-suggested alternatives](CONCEPT-PILOT.md), check the specific sense and read a counterexample that changes only one fact, such as who sent the message or morning versus evening. A parent concept, shared translation or high similarity alone cannot authorize credit. Keep a missing sense unresolved.
 
+When a word could fill a [shared concept or secondary category](MEANING-MAP.md#reuse-on-the-next-lesson), use the offline proposal check on the active export. Check for a misleading shared concept (*aprender* and *enseñar*), a wrong broader category (*el archivo* as furniture), and an omitted link. Exercise both wordings, agreement, credit, preparation and replay. A repeated variant within one intent should never invalidate a correct reply.
+
 ## Adding vocabulary
 
 **Before adding a second wording** check the target in each direction. Group the French heading by meaning in [the answer rules](../js/phrase-variants.js). Require both a matching cue and a reviewed Spanish form. For sentence use, write the precise condition and a counterexample. Try the alternative in a complete reply as well as alone, especially where noun gender changes. Check which card actually got recall with [import-check](../tests/import-check.test.mjs). Keep uncertain cases out of that particular exercise. A good standalone label can coexist with a bad example.

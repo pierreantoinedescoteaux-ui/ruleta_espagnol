@@ -1,5 +1,7 @@
 # How Ruleta turns Spanish words into practice
 
+**[1.54.0 trial · from a dictionary link to three activities](MEANING-MAP.md)** · Compare category proposals, bilingual ranking and the exact limits on dialogue use.
+
 **[1.53.0 trial · two lessons from the research](BRONZE-GOALS.md#study-imports)** · [How meanings and alternatives connect](#linked-meanings-in-practice)
 
 **[Can translation models distinguish close meanings?](CONCEPT-PILOT.md)** · Separate experiment using 1,000 existing cards from the 1.53.0 trial. The counts below cover the earlier import.

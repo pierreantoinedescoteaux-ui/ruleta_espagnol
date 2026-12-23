@@ -5,12 +5,13 @@
 
 **Agreed production priorities.** Aim for 50% practical coverage, 30% stronger examples and conversations, and 20% recurring fixes and validation. Try [the two new situations](BRONZE-GOALS.md#study-imports) with a changed detail. Use real rejected answers to decide which new rules are worthwhile. Keep word, sentence and conversation approval separate. The 1.46–1.50 trials are included in 1.51.0.
 
-**Shared vocabulary map · [R128 research and R129–131 goals](CONCEPT-PILOT.md#reusing-the-map).** At the next lesson review, follow one meaning through Spanish synonym practice, varied dialogue and automatic category assignment. Check each use separately. Keep grading as a fourth use. The learner’s current phone trial comes first.
+**Shared vocabulary map · [1.54.0 trial](MEANING-MAP.md).** Reuse one meaning across study suggestions, Spanish recall and dialogue. Keep acceptance decisions local to the prompt. For new content, use the offline script to shortlist suggestions and check uncertain assignments against the actual lesson.
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
+| Trial · 1.54.0 | [Meaning links](MEANING-MAP.md) · 21 Spanish practice pairs, related words and two existing exchanges with new wording. | R129–131. Check recall, grammar and reviewed suggestions separately. |
 | Trial · 1.53.0 | [Visite guidée and Dépannage Internet](BRONZE-GOALS.md#study-imports) · 48 new cards, 12 shared cards and two Bronze exchanges. | R126–127. Check a different ticket word and whether the plan changes after a failed repair. |
 | Trial · 1.52.0 | [Objets perdus](BRONZE-GOALS.md#lost-property) · 23 new meanings, six shared cards, one Bronze conversation. | R125. Check a spoken paraphrase after a change of place. |
 | Live · 1.51.0 | [Vocabulary and alternatives](FOUNDATION-COVERAGE.md) · 2,040 practice cards, seven additional topics, one Bronze project and scoped alternatives. | R121–124. Test independent use before expanding the B1 conversations. |
