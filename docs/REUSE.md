@@ -2,6 +2,38 @@
 
 Companion to [the proposed first playable session](NEXT.md). Counts below measure candidate supply in retrieved snapshots. They do not represent approved curriculum. The analysis used temporary files outside the repository. Individual imports are documented with their sources and licenses.
 
+## Production cost per 100 approved meanings
+
+**Proposed experiment · 2026-12-23.** Can we turn a target sense and topic into an accurate, linked practice card with fewer editing minutes and less AI input? Start with examples and sense matching. Keep scheduling and proficiency out of this experiment. Learner history belongs to the app. Measure successful imports against current scripts, including their existing automation.
+
+### What the app already does
+
+- [The verb importer](VERB-DATA.md) converts an external MIT-licensed package to rules for 9,896 infinitives. The 142 course verbs are a separate list. They overlap on 141 entries. Replaying the conversion checked 197,920 forms against its own source and excluded 123 entries. This tests conversion fidelity. It cannot detect errors in the source itself.
+- Across the combined 9,897 infinitives, 8,321 also appear verbatim in the 9,732-key Verbecc snapshot below. Of 1,411 additional strings, only 89 match verb headings in our dictionary, including 26 reflexives. No new paradigm was verified. Defer a second import until there is demand for those verbs.
+- At `6fbbee7`, `node scripts/metadata.mjs --check` counted 29,887 dictionary senses. Of those, 7,246 have a category path, 612 are conflicted and 22,029 are unmapped. All 2,040 active cards already have a path, word class, French cue and example pair. Prioritize the next topics over filling every dictionary row.
+
+### Measured workload
+
+The [additions](../data/spoken-additions.json) and [topic files](../data/spoken-topics.json) contain 573 new targets. Normalize articles for nouns, retain accents and compare the Spanish target, French cue and word class with the dictionary. These are retrospective matches with the answer visible. They measure possible reuse, not accuracy on unseen material.
+
+| Target after noun article removal | Total | Spanish entry | Same word class | Exact bilingual match |
+|---|---:|---:|---:|---:|
+| Single word | 199 | 178 | 174 | 90 |
+| Multiple words | 374 | 15 | 10 | 4 |
+
+- Of 374 phrases, 265 had dictionary candidates for every component using exact headings and attested forms. In 228 of those, at least one component had multiple candidates. Preserve the phrase and suggest links to individual senses separately. *A paso suave* can express pace. *El paso básico* describes a dance step.
+- Matching individual comma-separated French glosses surfaced 31 additional leads across the batch, including *la qualité* under *qualité, niveau d’excellence*. Review them before linking. A gloss fragment can omit an essential restriction.
+- Spanish examples and French translations accounted for 46,856 of 75,465 characters in the six core input fields. This measures text volume only. No reliable per-task AI usage record was available.
+
+Across eight recent content commits (`ac412a1..6fbbee7`), added lines contained roughly 261k characters of source data, 91k of tests and scripts, and 64k of app JavaScript. Count characters from added diff lines in `data/`, `tests/`, `scripts/` and `js/`, excluding the reviewed topic snapshot, acceptance file, generated foundation batches and metadata enrichment. This proxy omits reading, retries and discarded work. It cannot establish a token ranking.
+
+### Run in order
+
+1. **Establish a fair baseline.** Use 100 independent targets, roughly 35 single words and 65 multiword targets. Select by topic before testing. Give each method the same Spanish target, intended use and topic. Hide answer keys, examples, category assignments and derived links. Compare current tools with the proposed approach. Include negative cases for different senses, regional usage, literal translations, accents and inflections. Hold back a fresh second topic for confirmation.
+2. **Retrieve examples and senses.** Try existing approved content first, excluding held-out records. Then test [directly linked Tatoeba pairs](https://tatoeba.org/en/downloads) with both authors, IDs and license evidence. Compare literal matches, attested inflections and reusable constructions. Test [Kaikki](DICTIONARY.md) gloss variants and [WordNet](LEXICAL-SOURCES.md) bilingual category suggestions separately so we can measure each source's added value. Use source rights as a gate. Retain source IDs and attribution outside the learner's progress records.
+3. **Stage and validate.** Convert candidates to the current [batch format](FOUNDATION-COVERAGE.md#repeat-a-vocabulary-wave). Keep a separate record of evidence and uncertainty. Validate duplicate senses, cue collisions, word class, category path, target in example, broken links and old IDs in bulk. Rerun the import and require an identical output. Pass only the two strongest candidates per uncertain decision to AI. Independently check every proposed result in the pilot, including easy cases and misses. A category alone cannot authorize a dialogue slot or an accepted answer.
+4. **Decide on evidence.** Log authoring, review and repair minutes, setup effort, actual AI usage where available, elapsed script time and errors per 100 approved meanings. Count rejected and rewritten suggestions. Proposed threshold for a second trial is at least 30% less recurring editorial time, no increase in meaning or translation errors and zero broken progress links. Estimate payback by dividing setup hours by hours saved per batch. Confirm on the unseen topic before scaling. Retain only checks and sources that save work or catch meaningful errors.
+
 ## Is a broader GitHub search worth it?
 
 **Pilot · 2026-12-23 · catalog at `6fbbee7`.** Prioritize checking the five unresolved answer pairs in context and collecting examples of rejected answers on phones. A broad second search can wait. No library, vocabulary or scoring change was made.
@@ -19,7 +51,7 @@ python3 -B scripts/reuse-scout.py ../reuse-cache-2026-12-23 --fetch --probe > ..
 | Question | Evidence and next decision |
 |---|---|
 | Can a thesaurus help grading? | Of ten prompts with multiple Spanish answers, [OpenThesaurus](https://github.com/edublancas/sinonimos/blob/708a6fe4843b803fc880ee837289d262c104e664/open-thesaurus/Thesaurus_es_ES.txt) grouped all five unresolved pairs and only one of five already accepted pairs. Shared French dictionary glosses already flagged four unresolved pairs and the same accepted pair. The extra lead, *escuela/colegio*, needs regional context. Neither method found *a paso suave/a un ritmo suave*. We stripped leading articles and kept accents. These are discovery counts on a selected sample. Neither method should decide correctness. |
-| Would two verb libraries independently check our forms? | [mlconjug3](https://github.com/Ars-Linguistica/mlconjug3/blob/691b199c60c523edcc3f0753390f02fbd8714e0b/mlconjug3/data/conjug_manager/verbs-es.xml) and [Verbecc](https://github.com/bretttolbert/verbecc/blob/aee6007c113ba36848d5348365e984bcb294927e/src/verbecc/data/xml/verbs/verbs-es.xml) share 9,732 keys and 9,724 template labels. Each listed 141/142 local verbs, missing *desacelerar*. [Verbecc handles reflexives separately](https://github.com/bretttolbert/verbecc/blob/aee6007c113ba36848d5348365e984bcb294927e/src/verbecc/core/inflectors/lang/es/inflector_es.py). Generated forms remain untested. Compare with independent examples if expanding the roster. |
+| Would two verb libraries independently check our forms? | [mlconjug3](https://github.com/Ars-Linguistica/mlconjug3/blob/691b199c60c523edcc3f0753390f02fbd8714e0b/mlconjug3/data/conjug_manager/verbs-es.xml) and [Verbecc](https://github.com/bretttolbert/verbecc/blob/aee6007c113ba36848d5348365e984bcb294927e/src/verbecc/data/xml/verbs/verbs-es.xml) share 9,732 keys and 9,724 template labels. Each listed 141/142 course verbs, missing *desacelerar*. See the [larger local index](#production-cost-per-100-approved-meanings) for the production comparison. [Verbecc handles reflexives separately](https://github.com/bretttolbert/verbecc/blob/aee6007c113ba36848d5348365e984bcb294927e/src/verbecc/core/inflectors/lang/es/inflector_es.py). Generated forms remain untested. Compare with independent examples if expanding the roster. |
 | Would [FSRS](https://github.com/open-spaced-repetition/ts-fsrs) improve recall? | Defaults are available. Our latest per-card state cannot establish a retention gain. Compare unaided recall on later days and reviews per card before changing scheduling. Keep hints and recognition separate. |
 | Can we score speech offline? | No shortlisted project had sufficient metadata for offline Spanish assessment. Browser transcription and pronunciation assessment are different tasks. Revisit with actual device failures. |
 
