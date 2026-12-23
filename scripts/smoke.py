@@ -3824,6 +3824,48 @@ def batch_orders(page,url):
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
 
+def meaning_map(page,url):
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+      settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0}})""")
+    page.goto(url)
+    page.evaluate('navigator.serviceWorker.register("sw.js").then(()=>true)')
+    page.wait_for_function('navigator.serviceWorker.controller !== null')
+    page.context.set_offline(True)
+    def seen(es):
+        return page.evaluate("""es=>Object.entries(JSON.parse(localStorage['ruleta.v1']).evidence)
+          .find(([key])=>key.startsWith('["'+es+'"'))?.[1] || {}""",es)
+    for width,word in [(412,'el morral'),(320,'la billetera')]:
+        page.set_viewport_size({'width':width,'height':915})
+        page.goto(url)
+        page.click('#app-search')
+        page.fill('#global-query','Objets perdus')
+        page.locator('.find-result').first.click()
+        page.click('.lobby-book')
+        row=page.locator('.tier-book details').filter(has=page.locator('summary',has_text=word)).first
+        row.locator('summary').click()
+        row.locator('.sense-more').click()
+        assert row.locator('.sense-list .sense-row').count()>=1
+        assert row.locator('.sense-panel').evaluate("""e=> e.scrollWidth<=e.clientWidth &&
+            [...e.querySelectorAll('button')].every(b=>b.offsetHeight>=44 && b.offsetWidth>=44)""")
+        if width==412:
+            assert 'la mochila' not in row.inner_text()
+            assert not seen('la mochila')
+            row.locator('.sense-input').fill('el bolso')
+            row.locator('.sense-submit').click()
+            assert not seen('la mochila')
+            row.locator('.sense-input').fill('la mochila')
+            row.locator('.sense-input').press('Enter')
+            row.locator('.sense-note').wait_for()
+            assert seen('la mochila')['recalled'] and not seen(word).get('recalled')
+            row.locator('.sense-list .save-word').first.click()
+            assert row.locator('.sense-list .save-word').first.get_attribute('aria-pressed')=='true'
+        else:
+            row.locator('.sense-reveal').click()
+            assert seen('la cartera')['shown'] and not seen('la cartera').get('recalled')
+            assert seen('la mochila')['recalled']
+        assert row.locator('.sense-panel').evaluate("e=>e.scrollWidth<=e.clientWidth")
+
+
 def foundation_rounds(page,url):
     # Actual offline lookup, book and complete exchanges at narrow phone widths.
     page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
@@ -4010,7 +4052,7 @@ def backup_edges(page,url):
     check(50)
 
 
-CHECKS = [foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+CHECKS = [meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

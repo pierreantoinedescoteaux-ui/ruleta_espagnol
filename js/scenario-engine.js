@@ -57,9 +57,17 @@ function render(v,facts) {
   const es=fill(v.es,'es',facts);
   const fr=fill(v.fr,'fr',facts).replace(/\bde (?=un\b)/gu,'d’');
   const labels=new Map();
-  for(const alt of v.alternatives || []){
-    const resolved=fill(alt,'es',facts);
+  for(const template of [v.es,...(v.alternatives || [])]){
+    const resolved=fill(template,'es',facts);
     labels.set(normalize(resolved),resolved);
+    // A substitution belongs to this exact fact, including its agreement.
+    // Never combine changes or propagate a synonym into another fact.
+    for(const [,key] of template.matchAll(/\{(\w+)\}/g)){
+      for(const alt of facts[key]?.otherForms || []){
+        const text=fill(template,'es',{...facts,[key]:{es:alt}});
+        labels.set(normalize(text),text);
+      }
+    }
   }
   labels.delete(normalize(es));
   return line(es,fr,...labels.values());
@@ -81,6 +89,17 @@ export function generateScenario(def,options={}) {
       facts[key]=first;
       facts[key+'2']=other;
     }
+  }
+  // An older bookmark has no wording index. Reconstruct its original
+  // language exactly. A forced practice pair is a new scene, not a resume.
+  if(def.wordings){
+    const saved=options.indices;
+    const replay=saved && Object.hasOwn(saved,'q0_0');
+    const last=options.previous?.wording;
+    const next=replay ? saved.wording ?? 0 :
+      Number.isInteger(last) ? (last+1)%def.wordings.length : 0;
+    indices.wording=Number.isInteger(next) && def.wordings[next] ? next : 0;
+    def.wordings[indices.wording](facts);
   }
   const turns=def.steps.map((step,i)=>(step.branches || [step]).map(({prompts,answers,grammar,...rest},j)=>{
     const key=i+'_'+j;
@@ -113,5 +132,11 @@ export function generateScenario(def,options={}) {
     v && v.inf===g.inf && v.person===g.person && v.tense===g.tense)===i);
   const pack=packs.find(p=>p.id===def.pack) || sources.find(s=>s.id===def.pack)?.group;
   const {scene}=prepareExchange(()=>exchangeSequence(conversation({...facts}),{pack,level:def.level}));
+  // The two branches can need the same noun inside different sentences.
+  // Include just the realized forms in preparation, never unused synonyms.
+  for(const key of def.sharedTerms || []){
+    const {es,fr}=facts[key];
+    scene.requirements.lines.push({es,fr});
+  }
   return Object.assign(scene,{indices,length:turns.length,forms,level:def.level});
 }

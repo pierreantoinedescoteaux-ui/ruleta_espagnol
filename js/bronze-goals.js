@@ -1,7 +1,8 @@
 // Bronze. Being a noun in the right unit is necessary but not sufficient.
 // Keep a reviewed bilingual allowlist per role and a stable order for replay.
 import { grammar as g, line as l } from './exchange.js';
-import { slotTerms, senseFor } from './connections.js';
+import { slotTerms, senseFor, conceptCards } from './connections.js';
+import { synonymGroups } from './phrase-variants.js';
 
 function role(context,category,pairs,pos='Nom'){
   const terms=slotTerms({context,category,pos,...(pos==='Nom'?{singular:true,number:'singular'}:{})});
@@ -213,9 +214,33 @@ const places=role(lost,lostCategory,[
   ['en la sala de espera','dans la salle d’attente'],['en la cafetería','à la cafétéria'],
   ['en el baño','aux toilettes'],['en el avión','dans l’avion']
 ],'Expression');
+// Apply only a reviewed equivalent for this exact meaning. The topic
+// slot stays anchored to its original source and never changes its index.
+function nounVariant(source,es){
+  const {concept}=senseFor(source);
+  if(!concept || !Object.values(synonymGroups[concept] || {}).includes(es))return;
+  return conceptCards(concept).find(c=>c.es===es && senseFor(c).number==='singular' && senseFor(c).pos==='Nom');
+}
+function reportWording(other,colour){
+  return facts=>{
+    for(const key of ['item','item2']){
+      const base=facts[key],{concept}=senseFor(base.source);
+      const alternative=concept==='backpack'?synonymGroups.backpack.general:
+        concept==='wallet'?synonymGroups.wallet.general:null;
+      const peer=alternative && nounVariant(base.source,alternative);
+      const forms=[base.source,...(peer?[peer]:[])].map(c=>{
+        const gender=senseFor(c).genders[0];
+        return c.es+(colour?(gender==='f'?' negra':' negro'):'');
+      });
+      if(other && peer)forms.reverse();
+      facts[key]={...base,es:forms[0],fr:base.fr+(colour?' noir':''),otherForms:forms.slice(1)};
+    }
+  };
+}
 const report={
   id:lost+'-report',title:'Signaler une perte ou un vol',level:1,focusSlot:'item',
-  slots:{item:belongings,place:places},
+  slots:{item:belongings,place:places},sharedTerms:['item','item2'],
+  wordings:[()=>{},reportWording(true,true),reportWording(false,true),reportWording(true,false)],
   steps:[
     {
       prompts:[
@@ -358,27 +383,38 @@ function deviceQuestion(prompts){
     grammar:[g('usar',0),g('estar',0)],select:{chosen:['device','device2']}
   };
 }
+// The code must designate Wi-Fi access. A physical key cannot fill the slot.
+const wifiCode=role(help,'Connexion et dépannage',[
+  ['la contraseña','le mot de passe'],['la clave','le code du Wi-Fi']
+]);
+function wifiWording(index){
+  return facts=>{
+    const value=wifiCode[index];
+    if(senseFor(value.source).concept!=='password')throw Error('Unreviewed access term');
+    facts.code={...value,fr:'le mot de passe'};
+  };
+}
 const repair={
   id:help+'-connection',title:'Rétablir la connexion',level:1,focusSlot:'device',
-  slots:{device:devices},steps:[
+  slots:{device:devices},wordings:[wifiWording(0),wifiWording(1)],steps:[
     {
       prompts:[
         l('Soporte técnico, buenos días. ¿En qué le puedo ayudar?','Assistance technique, bonjour. Que puis-je faire pour vous ?'),
         l('¿Qué problema tiene con el wifi?','Quel problème avez-vous avec le Wi-Fi ?'),
         l('Hola. ¿Cómo le puedo ayudar con su conexión?','Bonjour. Comment puis-je vous aider avec votre connexion ?'),
         l('Buenas tardes. ¿Tiene problemas con la red?','Bonjour. Vous avez des soucis avec le réseau ?'),
-        l('¿Necesita ayuda con la contraseña o con la señal?','Vous avez besoin d’aide pour le mot de passe ou pour le signal ?'),
+        l('¿Necesita ayuda con {code} o con la señal?','Vous avez besoin d’aide pour le mot de passe ou pour le signal ?'),
         l('Servicio de internet. ¿Qué está pasando?','Service Internet. Que se passe-t-il ?')
       ],
       cue:'Demande à changer le mot de passe ou signale une perte de connexion.',
       answers:['Quiero','Necesito'].map((v,i)=>[
-        l(v+' cambiar la contraseña del wifi.',(i?'Je dois':'Je veux')+' changer le mot de passe du Wi-Fi.',
+        l(v+' cambiar {code} del wifi.',(i?'Je dois':'Je veux')+' changer le mot de passe du Wi-Fi.',
           'Quiero cambiar la contraseña del wifi.','Necesito cambiar la contraseña del wifi.'),
         l('La conexión se corta cada cinco minutos.','La connexion se coupe toutes les cinq minutes.','Se corta la conexión.','No tengo conexión.')
       ]),grammar:[g('querer',0),g('necesitar',0)]
     },
     {branches:[
-      deviceQuestion([l('Le envío un enlace para cambiar la contraseña. ¿Qué aparato usa?','Je vous envoie un lien pour changer le mot de passe. Quel appareil utilisez-vous ?'),
+      deviceQuestion([l('Le envío un enlace para cambiar {code}. ¿Qué aparato usa?','Je vous envoie un lien pour changer le mot de passe. Quel appareil utilisez-vous ?'),
         l('Vamos a cambiar la clave. ¿Qué aparato tiene a mano?','On va changer le code. Quel appareil avez-vous sous la main ?')]),
       deviceQuestion([l('Vamos a revisar la señal. ¿Qué aparato usa?','On va vérifier le signal. Quel appareil utilisez-vous ?'),
         l('¿En qué aparato se corta la conexión?','Sur quel appareil la connexion se coupe-t-elle ?')])

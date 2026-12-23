@@ -159,6 +159,8 @@ function resolve({word,before='',after=''},personal){
   if(key==='letra' && prev==='buena')return sense('buena letra','une belle écriture','Expression');
   if(key==='llama' && /^a los bomberos\b/u.test(after) && (!before || /[¡.!?]$/u.test(before)))
     return sense('llamar','appelle (appeler)','Verbe');
+  if(key==='negra' && ['mochila','cartera','billetera'].includes(prev) && !personal?.terms.has(key))
+    return sense('negro','noir','Adjectif');
   const target=contextualTarget(key,before,after,prev,next);
   if(target){
     const card=single(target);

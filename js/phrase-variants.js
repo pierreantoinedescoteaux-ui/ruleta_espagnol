@@ -135,5 +135,12 @@ export function variants(es,fr){
 }
 export function replyForms(option){
   const all=[option.es,...(option.alternatives || [])];
-  return [...all,...all.flatMap(es=>variants(es,option.fr))];
+  // Multiple frames may name the same spoken form for ONE intent.
+  // Deduplicate only inside that intent. Competing choices stay ambiguous.
+  const unique=new Map();
+  for(const form of [...all,...all.flatMap(es=>variants(es,option.fr))]){
+    const key=form.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    if(!unique.has(key))unique.set(key,form);
+  }
+  return [...unique.values()];
 }

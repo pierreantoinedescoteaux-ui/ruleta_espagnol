@@ -1,3 +1,4 @@
+import { classify } from './meaning-map.js';
 import { batches } from './learning-batches.js';
 import { topics, uniqueCards } from './catalog.js';
 import { metadata, facets, batchPaths } from './taxonomy.js';
@@ -132,7 +133,9 @@ for(const [es,fr,number,genders,extra] of [
   if(extra)additional.set(id,extra);
 }
 
-const senses=new Map(), pools=new Map();
+const senses=new Map(), pools=new Map(), concepts=new Map();
+// Cross-topic concept lookup is independent of lesson and level membership.
+export const conceptCards=key=>[...(concepts.get(key) || [])];
 const tagContexts=tags=>new Set(tags.map(tag=>byTag.get(tag)).filter(Boolean));
 function index(card,catalog){
   const id=keyFor(card),{family,category:leaf,pos,tags}=metadata(card);
@@ -145,11 +148,15 @@ function index(card,catalog){
   const form=pos==='Adjectif' ? forms.get(id) : undefined;
   const number=article ? (article.endsWith('s')?'plural':'singular') : form?.number;
   const genders=article ? genderFor(card) : form?.genders;
-  const sense=Object.freeze({id,pos,paths:Object.freeze(routes.map(path=>Object.freeze([...path]))),
+  const sense=Object.freeze({id,pos,...(catalog && classify(card,pos)),paths:Object.freeze(routes.map(path=>Object.freeze([...path]))),
     contexts:Object.freeze([...direct]),article,number,genders:Object.freeze([...(genders || '')])});
   senses.set(id,{es:card.es,fr:card.fr,sense});
   for(const path of routes)addPath(path);
   if(!catalog)return;
+  if(sense.concept){
+    if(!concepts.has(sense.concept))concepts.set(sense.concept,[]);
+    concepts.get(sense.concept).push(card);
+  }
   // A label such as Équipement has two family parents. Index the actual
   // paths of this sense only, without walking every parent of that label.
   for(const name of new Set(routes.flat())){
@@ -209,7 +216,7 @@ export function subjectLinks(source){
 
 // A missing requirement never acts as a wildcard. Omit context for a
 // general descriptor. The existing singular flag still requires el/la.
-const fields=new Set(['pos','category','context','singular','article','number','gender']);
+const fields=new Set(['pos','category','context','singular','article','number','gender','concept','field']);
 export function slotTerms(query,cards=uniqueCards){
   if(!query?.category || !query.pos || !Array.isArray(cards))return [];
   if(Object.keys(query).some(key=>!fields.has(key)))return [];
@@ -219,6 +226,7 @@ export function slotTerms(query,cards=uniqueCards){
   return pool.filter(card=>{
     const sense=senseFor(card);
     if(!sense || seen.has(sense.id) || sense.pos!==pos || !sense.paths.some(path=>path.includes(category)))return false;
+    for(const k of ['field','concept'])if(k in query && (!query[k] || sense[k]!==query[k]))return false;
     if('context' in query && !sense.contexts.includes(context))return false;
     if('singular' in query && singular!==false && (singular!==true || !['el','la'].includes(sense.article)))return false;
     if('article' in query && (!article || sense.article!==article))return false;

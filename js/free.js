@@ -1,3 +1,4 @@
+import { attachWordLinks } from './word-links.js';
 import { batches } from './content-batches.js';
 import { tagFeedback } from './feedback.js';
 import { reviewFormat } from './adaptive-review.js';
@@ -320,7 +321,8 @@ export function bookEntry(body,item,st,save,{title,tense='pres',weak=false,draw}
     add(copy,'small','À revoir','book-weak');
   }
   add(copy,'span',wordCue(item).prompt);
-  add(entry,'small',targetLabel(item)+' · '+((Array.isArray(item.tags) ? item.tags.slice(1).join(' · ') : item.tags) || title));
+  const kind=targetLabel(item),context=(Array.isArray(item.tags)?item.tags.slice(1).join(' · '):item.tags) || title;
+  if(context && context!==kind && context!==kind+'s')add(entry,'small',kind+' · '+context);
   add(entry,'strong',item.example).lang='es';
   add(entry,'p',item.translation);
   entry.append(starButton(item));
@@ -328,6 +330,7 @@ export function bookEntry(body,item,st,save,{title,tense='pres',weak=false,draw}
   if(!table.disabled) entry.append(table);
   if(hasVoice()) button(entry,'Écouter',()=>speak(item.example || item.es,st.settings.rate));
   studyEntry(entry,st,save,item,draw);
+  attachWordLinks(entry,entry,item,st,save);
   return {entry,summary,copy};
 }
 

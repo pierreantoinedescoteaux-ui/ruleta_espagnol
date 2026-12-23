@@ -245,7 +245,7 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 
 ## Using the meaning map
 
-[One example across three uses](CONCEPT-PILOT.md#reusing-the-map). Use the same reviewed sense and links for each activity. Check grading separately.
+[One example across three uses](CONCEPT-PILOT.md#reusing-the-map). Use the same reviewed sense and links for each activity. Check grading separately. [Trial, limits and replay](MEANING-MAP.md).
 
 - R129. Ask for a Spanish alternative in context, teach relevant differences in register or region and distinguish a narrower meaning from a synonym. Give independent recall credit only to the expression produced.
 - R130. Generate natural alternatives from the selected sense. Match grammar and usage across the sentence and follow-up. Keep the facts, learning target and branch intact. Fall back to the original wording when no variant fits.

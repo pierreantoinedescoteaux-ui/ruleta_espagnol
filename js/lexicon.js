@@ -1,3 +1,4 @@
+import { attachWordLinks } from './word-links.js';
 import { tagFeedback } from './feedback.js';
 import { wordCue } from './word-cue.js';
 import { libraryItems, verbList } from './library.js';
@@ -198,6 +199,7 @@ function entry(item, expanded, rule, tense) {
   }
   box.append(starButton(item));
   annotations(box,item);
+  attachWordLinks(details,box,item,progress,saveProgress);
   const linked=wordRule(item.es.replace(/^la /,''));
   if(linked)box.append(ruleButton(progress,saveProgress,linked,'Voir la règle'));
   details.querySelector('summary').append(eyeButton(progress,saveProgress,item,rule));

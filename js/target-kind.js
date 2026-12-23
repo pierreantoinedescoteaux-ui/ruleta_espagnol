@@ -1,6 +1,7 @@
 import { metadata } from './taxonomy.js';
 import { VERBS, TENSES } from './verbs.js';
 import { conjugate } from './conjugate.js';
+import { classify as meaningLinks } from './meaning-map.js';
 import { answerForms } from './phrase-variants.js';
 import { practiced } from './review.js';
 
@@ -67,6 +68,8 @@ function describe(item){
     'es:'+stem,
     ...answerForms(card).map(form=>'answer:'+norm(form)),
   ];
+  const {concept}=meaningLinks(card,pos);
+  if(concept)keys.push('concept:'+concept);
   // These overlap even when the French glosses differ. Never use one
   // against the other. They retain separate targets and progress keys.
   if(['volver','regresar'].includes(es))keys.push('return');

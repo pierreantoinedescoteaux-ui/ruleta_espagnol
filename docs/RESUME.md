@@ -2,7 +2,7 @@
 
 **[Ritmo 1.51.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Release checks](DELIVERY.md) · [Product requirements](FEATURES.md) · [Selection guide](MECHANISMS.md). The release on main at `ebd8564` replaces 1.45.0 on the same origin. The earlier /cadence/ trial uses a separate save.
 
-**Planned · R129–131.** Use [the backpack example](CONCEPT-PILOT.md#reusing-the-map) to check how one meaning can drive three learning and import features. Keep these separate from the existing answer rules. No further grading benchmark is needed to start that review.
+**In progress · R129–131.** The learner authorized trials and extension to the catalog wherever safe. Start at f3f0d78, preserve saved keys, tiers and dialogue draws. Run the bilingual concept join outside the app, test secondary categories and their counterexamples, then reuse the same links for vocabulary discovery, Spanish recall and natural dialogue variants. Check rehearsal, restore, unrelated senses, payload, mobile layout and offline behavior before widening. Uncertain relationships stay in staging. Keep the public release unchanged during the trial.
 
 **Offline research · R128.** [The translation encoder test](CONCEPT-PILOT.md) supports ranking word suggestions. Meaning links and equivalent answers still need review. No catalog, grade or deployment changes. Wait for the learner’s app trial before extending dialogue coverage.
 
