@@ -1,5 +1,7 @@
 # Resume Ruleta
 
+**1.55.0 private preview · R134.** [Expanded books and exact sources](CATEGORY-WAVE.md) on feature/atlas-carnet. 2,273 distinct practice cards. Review *Émotions*, *Sports et jeux* and *Animaux de Colombie* via the book button. Browser route `/vocabulaire/` has separate storage. The 1.54.0 discovery snapshot predates these changes. Refresh it for future sourcing.
+
 **[Ritmo 1.54.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Release checks](DELIVERY.md) · [Product requirements](FEATURES.md) · [Selection guide](MECHANISMS.md). The release on main at `3a09bf2` replaces 1.51.0 on the same origin. The earlier /cadence/ trial uses a separate save.
 
 **R133 · offline enrichment.** [Discovery database](DISCOVERY.md) covers all 2,111 practice cards and 29,887 dictionary entries. Use it for the next lesson. Hold uncertain links apart from the app. No runtime or device update.

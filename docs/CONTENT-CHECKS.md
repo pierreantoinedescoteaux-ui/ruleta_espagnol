@@ -1,5 +1,7 @@
 # Recurring content checks
 
+For an existing category use the [R134 shortlist and replay](CATEGORY-WAVE.md#reproduce-the-run). Check all new words in recognition and recall, the complete first rotation at the selected pace, all old tier records, and every allowed dialogue substitution in both the guided and mixed players. A dictionary conflict can block a general hint even when a specific course use is confirmed.
+
 When a bulk import source, selection rule or test changes, update the [visual import report](WORD-PIPELINE.md) and replay instructions. Preserve the baseline and separate software checks from language approval. Regenerate the diagrams from verified aggregate counts only.
 
 Before repeating a vocabulary search, use the [offline discovery index](DISCOVERY.md). Check the source hashes for freshness. A nearby word, matching headword or category vote can guide discovery but cannot authorize a grade.

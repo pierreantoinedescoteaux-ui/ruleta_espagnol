@@ -1,5 +1,7 @@
 # Learner decisions
 
+- Prioritize playable vocabulary in current categories. Rank shortlists with external Spanish frequencies. Split adjectives and adverbs by communicative use. Prefer fewer than 20 relevant senses to padding. Extend dialogues only where the exact forms and both translations fit. See [R134](CATEGORY-WAVE.md).
+
 - Collect reversible discovery metadata for the full existing corpus when scripting makes that inexpensive. Keep review thresholds stricter for publishing, scoring and lesson changes. Distinguish offline coverage from usable live content.
 
 - Treat the [meaning and synonym map](MEANING-MAP.md) as shared learning content. Evaluate Spanish synonym practice, dialogue variety, vocabulary discovery and automatic category assignment alongside answer correction. Apply safe, tested improvements to existing lessons autonomously. Preserve each sense, usage constraint and recall record. Limit uncertain links to review and wait for practice feedback before a larger dialogue expansion.

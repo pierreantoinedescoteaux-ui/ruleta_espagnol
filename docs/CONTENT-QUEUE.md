@@ -1,5 +1,7 @@
 # What would you like to talk about?
 
+**[R134 preview](CATEGORY-WAVE.md)** adds 162 dictionary meanings inside 12 existing books. No additional units required. Use the grouped review lists before collecting vocabulary again.
+
 [Roadmap](ROADMAP.md) · [Practice design](TOPIC-PRACTICE.md) · [How to draft a unit](UNIT-DRAFTS.md) · [Topic and reward workflow](TOPIC-WORKFLOW.md)
 
 **Review by voice or text.** “Approve C01, C02 and X03. Move hiking up. Defer S08. Add a situation for joining a group run.” You can also approve just one idea in a row. IDs stay fixed as priorities change.

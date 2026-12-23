@@ -14,6 +14,7 @@ import { sentenceCards } from '../js/sentence-memory.js';
 import { supplemental } from '../js/rule-words.js';
 import { sentenceTerms } from '../js/sentence-terms.js';
 import { progression } from '../js/levels.js';
+import { reviewedWave } from './category-wave.mjs';
 import { sourcePaths, hints } from './metadata-labels.mjs';
 
 const file=name=>new URL(name,import.meta.url);
@@ -120,6 +121,9 @@ export function audit(extra=''){
     const k=matchKey(card.es,card.sourceGloss || card.fr,card.pos);
     catalog.set(k,catalog.has(k)?null:card);
   }
+  // The release ledger can prove a specific course use even where the dictionary
+  // cannot safely suggest a default category (e.g. ratón · Souris).
+  const approved=new Map(reviewedWave().map(({token,es,fr})=>[token,{es,fr}]));
   const conflicts=new Set(source.conflicts);
   const codes=entries.map(()=>[]);
   for(const [code,indices] of Object.entries(source.topics)){
@@ -134,9 +138,12 @@ export function audit(extra=''){
     const ambiguous=card===null || conflicts.has(index) || topics.length>1;
     const origin=patch?'review':ambiguous?'conflict':card?'catalog':topics.length?'source':'unmapped';
     const path=patch || (ambiguous ? undefined : card?.path || sourcePaths.get(topics[0]));
+    const exact=approved.get(senseKey(sense));
+    if(exact && (card?.es!==exact.es || card?.fr!==exact.fr))
+      throw Error('Missing exact course use for '+senseKey(sense));
     const match=!ambiguous ? card : null;
     return {index,es,fr,pos,code,gender:genders[index],origin,path,topics,
-      card:match?.id,contexts:match?.contexts || [],slots:match?.slots || []};
+      card:exact ? card.id : match?.id,contexts:match?.contexts || [],slots:match?.slots || []};
   });
   const tier1=topics.flatMap((t,i)=>progression({...t,id:t.pack||'theme-'+i},{settings:{}}).scope().cards);
   const count=(list,fn)=>list.filter(fn).length;

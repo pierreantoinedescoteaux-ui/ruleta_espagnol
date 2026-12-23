@@ -1,6 +1,6 @@
 # More words in the categories you practise
 
-**R134 · 1.55.0 preview** · [Source rows](../data/category-wave.psv) · [Tests](TEST-STATUS.md#R134) · [Selection script](../scripts/category_rank.py)
+**R134 · 1.55.0 preview** · [Source rows](../data/category-wave.psv) · [Tests](TEST-STATUS.md) · [Selection script](../scripts/category_rank.py)
 
 Search for the full title *Animaux de Colombie*, open the book and tap **Pratiquer les ajouts · 30**. The same shortcut uses the visible level filter. Practising this selection uses the same word history as the usual course and leaves the guided bookmark alone. Rehearsal turns can repeat words within a session. In *Émotions*, try *Parler de ses émotions* to hear the expanded vocabulary in use.
 
@@ -42,6 +42,8 @@ The 1.54 snapshot contains 276 distinct dictionary paths. **185** had suggestion
 | Review | 17,155 | Other entries, including many valid adjectives and adverbs. |
 
 These are screening labels. They do not estimate the chance of a correct placement. The language review chose **36** corroborated, **43** ambiguous and **83** other senses. Each choice is traceable to its source. No unreviewed placement passed directly to scoring. The 162 cards are a first selection, so dividing by 29,887 would give a misleading measure of accuracy. Before automating approvals, sample unseen suggestions and measure wrong senses and wrong groups separately.
+
+The metadata export links all 162 approved uses back to their dictionary entries. Three source entries (*ratón*, *corazón*, *fresa*) still have unresolved generic category hints. Their reviewed course uses are specific to animals, body parts and fruit respectively.
 
 ## Reproduce the run
 

@@ -1,5 +1,14 @@
 # How Ruleta turns Spanish words into practice
 
+**[1.55.0 preview · category-first selection](CATEGORY-WAVE.md)**
+
+| Scripted retrieval | Language review | Playable result |
+|---|---|---|
+| Group existing dictionary senses by topic and rank with subtitle and textbook usage | Resolve exact French meanings and write paired examples | 162 new cards in twelve books plus eight existing cards in one more book |
+| Match eligible feeling nouns to their article-free Spanish forms | Verify the template and French partitive for every noun | 14 options for the same question, up from four |
+
+Frequency is a way to order suggestions. Only reviewed examples and slots reach the lesson.
+
 **[Full offline discovery index](DISCOVERY.md)** · Query existing words, candidate concepts and additional contexts before starting a new import.
 
 **[1.54.0 live · from a dictionary link to three activities](MEANING-MAP.md)** · Compare category proposals, bilingual ranking and the exact limits on dialogue use.

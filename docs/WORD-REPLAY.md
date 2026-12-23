@@ -1,5 +1,7 @@
 # Replaying the word and sentence comparison
 
+For category additions use the [external frequency and dictionary replay](CATEGORY-WAVE.md#reproduce-the-run). Rebuild the five local inputs only when changing the baseline. The offline checks use the small reviewed manifest.
+
 [Visual report](WORD-PIPELINE.md) · [Aggregate counters](word-pipeline.json) · [Previous 5,000](SCALE-TRIAL.md)
 
 ## Fast checks after a change

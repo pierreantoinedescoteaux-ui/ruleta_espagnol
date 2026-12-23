@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R134 follow-up · [Category practice](CATEGORY-WAVE.md).** Check relevance and difficulty of the additions on a phone. Before any automatic publishing, independently assess a held-out set by sense, topic and dialogue role. Review useful connectors, pronouns and prepositions through sentence contrasts. Keep broad categories out of dialogue substitution rules.
+
 [Current roadmap](ROADMAP.md) · [Design history](DESIGN.md) · [Source audit](REUSE.md)
 
 ## Current priorities

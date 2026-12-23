@@ -1,5 +1,7 @@
 # Ruleta • Learning paths
 
+**1.55.0 preview · [12 expanded categories](CATEGORY-WAVE.md).** Same destinations and saved mastery. Try the new words from the book, then the expanded first turn in *Parler de ses émotions*.
+
 **Current trial · Ritmo 1.52.0.** [Objets perdus](BRONZE-GOALS.md#lost-property) connects the map, a 29-card book, independent recall and a four-turn travel exchange. [Current map and practice checks](REVIEW.md) supersede the older route notes below.
 
 ## Vuelta baseline
