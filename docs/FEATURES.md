@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Ritmo 1.51.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Ritmo 1.54.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -245,8 +245,14 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 
 ## Using the meaning map
 
-[One example across three uses](CONCEPT-PILOT.md#reusing-the-map). Use the same reviewed sense and links for each activity. Check grading separately. [Trial, limits and replay](MEANING-MAP.md).
+[One example across three uses](CONCEPT-PILOT.md#reusing-the-map). Use the same reviewed sense and links for each activity. Check grading separately. [Examples, limits and replay](MEANING-MAP.md).
 
 - R129. Ask for a Spanish alternative in context, teach relevant differences in register or region and distinguish a narrower meaning from a synonym. Give independent recall credit only to the expression produced.
 - R130. Generate natural alternatives from the selected sense. Match grammar and usage across the sentence and follow-up. Keep the facts, learning target and branch intact. Fall back to the original wording when no variant fits.
 - R131. Assign categories from sense-specific links during import. Keep topical contexts separate. Test wrist and doll for *muñeca* and leave ambiguous input open. Compare correct, wrong and missing assignments against reviewed placements.
+
+**Discovery rule for R131.** Link a specific meaning to several useful categories or situations. A related category is a shortcut. It creates no obligation to practise every member and gives no permission to accept a related word as an answer. Keep separate meanings of a spelling distinct. A computer file and a physical archive may be worth showing together with labels. They do not share recall.
+
+## Later · rewards
+
+- R132. Review the purpose of XP and whether rewards encourage useful practice. Preserve the existing rank, travel story access and progress until a design is agreed. Keep activity points separate from recall evidence.

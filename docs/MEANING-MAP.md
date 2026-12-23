@@ -1,6 +1,6 @@
 # One meaning in three activities
 
-**Ruleta 1.54.0 · feature trial · [Checks and open questions](REVIEW.md#using-the-meaning-map--1540-trial) · [Test history](TEST-STATUS.md) · [Earlier model study](CONCEPT-PILOT.md)**
+**Ruleta 1.54.0 · live · [Checks and open questions](REVIEW.md#using-the-meaning-map--1540) · [Test history](TEST-STATUS.md) · [Earlier model study](CONCEPT-PILOT.md)**
 
 Take *el morral* in **Objets perdus**. Its meaning here is a backpack. *La mochila* names the same thing in the hiking lesson. Both belong to **Sacs**. A shopping bag belongs there too, but it cannot replace the missing backpack. Each expression keeps its own evidence.
 
@@ -11,6 +11,12 @@ For a portable, unscored comparison, run `node scripts/meaning-sheet.mjs > /tmp/
 1. Search **Objets perdus**, open the book and expand **el morral**. Type *la mochila*. Compare the note about Colombia with **Voir la réponse** on a different pair. A reveal counts as exposure. A correct first production credits the word you supplied. An unknown alternative invites a retry without a penalty.
 2. Open **Autres mots · Sacs**. Save a useful word with the star and find it in **Mes mots**. Similar items can be worth studying even if they would be wrong answers. The list prioritizes unseen and weak words. It appears only where there are suggestions.
 3. Replay **Signaler une perte ou un vol**. The item varies. With a black backpack, either *Perdí la mochila negra* or *Perdí el morral negro* works. Try a different color or *la mochila negro*. Check that the next speaker keeps the same bag and color. In **Dépannage Internet → Rétablir la connexion**, *la clave* and *la contraseña* both fit a password change. A door key, *la llave*, does not.
+
+## When one card belongs in several places
+
+*La rodilla* means knee. It belongs in **Parties du corps** and in situations such as running or explaining a pain at the pharmacy. **À la salle de sport** links to the body vocabulary too. All routes to that meaning share its progress. This is useful even if a workout only needs a handful of body parts.
+
+*El archivo* can refer to a collection of records or a place that houses them. In the course sentence *¿Puedes abrir el archivo?*, the French cue is *le fichier*. That card describes a computer file. A physical filing cabinet is commonly *un archivador*. The furniture suggestion did not fit this particular card. The app has no separate archive or cabinet lesson for this spelling. Keep any new sense separately labelled and reviewed.
 
 ## What changed
 

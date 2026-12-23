@@ -1,20 +1,20 @@
 # Ruleta roadmap
 
-**[Public release • Ritmo 1.51.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
+**[Public release • Ritmo 1.54.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
 [Review log](REVIEW.md) · [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Agreed production priorities.** Aim for 50% practical coverage, 30% stronger examples and conversations, and 20% recurring fixes and validation. Try [the two new situations](BRONZE-GOALS.md#study-imports) with a changed detail. Use real rejected answers to decide which new rules are worthwhile. Keep word, sentence and conversation approval separate. The 1.46–1.50 trials are included in 1.51.0.
 
-**Shared vocabulary map · [1.54.0 trial](MEANING-MAP.md).** Reuse one meaning across study suggestions, Spanish recall and dialogue. Keep acceptance decisions local to the prompt. For new content, use the offline script to shortlist suggestions and check uncertain assignments against the actual lesson.
+**Shared vocabulary map · [1.54.0 release](MEANING-MAP.md).** Reuse one meaning across study suggestions, Spanish recall and dialogue. Keep acceptance decisions local to the prompt. For new content, use the offline script to shortlist suggestions and check uncertain assignments against the actual lesson.
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
-| Trial · 1.54.0 | [Meaning links](MEANING-MAP.md) · 21 Spanish practice pairs, related words and two existing exchanges with new wording. | R129–131. Check recall, grammar and reviewed suggestions separately. |
-| Trial · 1.53.0 | [Visite guidée and Dépannage Internet](BRONZE-GOALS.md#study-imports) · 48 new cards, 12 shared cards and two Bronze exchanges. | R126–127. Check a different ticket word and whether the plan changes after a failed repair. |
-| Trial · 1.52.0 | [Objets perdus](BRONZE-GOALS.md#lost-property) · 23 new meanings, six shared cards, one Bronze conversation. | R125. Check a spoken paraphrase after a change of place. |
-| Live · 1.51.0 | [Vocabulary and alternatives](FOUNDATION-COVERAGE.md) · 2,040 practice cards, seven additional topics, one Bronze project and scoped alternatives. | R121–124. Test independent use before expanding the B1 conversations. |
+| Live · 1.54.0 | [Meaning links](MEANING-MAP.md) · 21 Spanish practice pairs, related words and two existing exchanges with new wording. | R129–131. Check recall, grammar and reviewed suggestions separately. |
+| Included · 1.53.0 | [Visite guidée and Dépannage Internet](BRONZE-GOALS.md#study-imports) · 48 new cards, 12 shared cards and two Bronze exchanges. | R126–127. Check a different ticket word and whether the plan changes after a failed repair. |
+| Included · 1.52.0 | [Objets perdus](BRONZE-GOALS.md#lost-property) · 23 new meanings, six shared cards, one Bronze conversation. | R125. Check a spoken paraphrase after a change of place. |
+| Included · 1.51.0 | [Vocabulary and alternatives](FOUNDATION-COVERAGE.md) · 2,040 practice cards, seven additional topics, one Bronze project and scoped alternatives. | R121–124. Test independent use before expanding the B1 conversations. |
 | Preview · 1.50.4 | [A1 and A2](A1-A2.md) · 1,467 playable meanings, two situations per goal and two new Bronze conversations. | R103, R110, R112 and R117–120. Check spontaneous answers, phone use and remaining sense gaps before deeper branches. |
 | Trial · 1.49.1 | [Meanings and edge cases](EDGE-CASES.md). Keep three meanings separate, preserve review coverage after errors and recover from a failed import. | R113–116. Verify the next content batch with the same cases. R105 stays open for renamed definitions. |
 | Trial · 1.49.0 | [Objectifs](INDEPENDENT.md) and [61 A1–B1 tasks](COMPETENCIES.md). The imperfect, verb uses and 24 word cards are playable. | Check the [counts and remaining gaps](MEANING-COUNTS.md), then review the next 26 candidate meanings. Included in 1.51.0. |
@@ -111,3 +111,7 @@ Later, compare the suggested order with actual learner detours and gaps. Tune de
 ## Working agreement
 
 At each handoff, update only the rows that changed. Move ideas into the [backlog](BACKLOG.md). Group related outcomes around shared dependencies. Test each change locally, then verify and push a coherent branch checkpoint. Update [RESUME](RESUME.md) at handoff and whenever work pauses. Revisit the whole plan only if the product direction or constraints change. Both Claude Code and Codex use this file.
+
+## Later · XP and rewards
+
+R132. Revisit XP after practice feedback. It sets the rank and can unlock **Histoires** in La plaza. Keep recommendations and word or verb proficiency tied to demonstrated learning.

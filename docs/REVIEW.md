@@ -1,8 +1,8 @@
 # Ruleta review log
 
-**[Installed app · Ritmo 1.51.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Ritmo 1.54.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
-Sections below retain their original trial names. Live labels refer to 1.51.0. The 1.54.0 trial includes the 1.52.0 and 1.53.0 additions. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
+Sections below retain their original trial names. Live labels refer to 1.54.0, including the 1.52.0 and 1.53.0 additions. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
 ## First phone review · 21 requests
 
@@ -216,19 +216,23 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Lost property · 1.52.0 preview
 
-- **R125 · Preview · Objets perdus** — Search *Objets perdus*. Try reporting a loss, then a theft. Change the item, place and follow-up. Check what the other person remembers. Use *presentar una denuncia* for *poner una denuncia*. Compare *voler (dérober)* with *voler (dans les airs)* and check what the app credited.
+- **R125 · Live · Objets perdus** — Search *Objets perdus*. Try reporting a loss, then a theft. Change the item, place and follow-up. Check what the other person remembers. Use *presentar una denuncia* for *poner una denuncia*. Compare *voler (dérober)* with *voler (dans les airs)* and check what the app credited.
 
 ## Linked meanings and two practical lessons · 1.53.0 preview
 
-- **R126 · Preview · Using another word** — For *le billet d’entrée*, answer *el boleto*. Check that *le billet de bus* stays untouched in **Mes mots**. For *le mot de passe*, try *la clave*, then *la llave*.
-- **R127 · Preview · Two new situations** — Search *Visite guidée*. Ask for a museum ticket, choose a time, then bring a friend. In *Dépannage Internet*, choose a device and say whether the connection works. Check that changing your reply changes the plan.
+- **R126 · Live · Using another word** — For *le billet d’entrée*, answer *el boleto*. Check that *le billet de bus* stays untouched in **Mes mots**. For *le mot de passe*, try *la clave*, then *la llave*.
+- **R127 · Live · Two new situations** — Search *Visite guidée*. Ask for a museum ticket, choose a time, then bring a friend. In *Dépannage Internet*, choose a device and say whether the connection works. Check that changing your reply changes the plan.
 
 ## Offline content research
 
 - **R128 · Documented · Multilingual meaning test** — [Compare lookup, intended meaning and answer grading](CONCEPT-PILOT.md) on the same course snapshot. Try the Pablo and Sara example. Use suggestions for lesson preparation and keep automatic marking separate.
 
-## Using the meaning map · 1.54.0 trial
+## Using the meaning map · 1.54.0
 
-- **R129 · Preview · Spanish synonym practice** — Open **Objets perdus → book → el morral → Autres mots**. Try *la mochila* and compare the usage note with a reveal. Check separate recall credit in [the trial](MEANING-MAP.md).
-- **R130 · Preview · Dialogue variety** — Replay the lost property report. When a backpack comes up, check *el morral negro* or *la mochila negra* against the follow-up and preparation. In **Dépannage Internet**, check *clave* and *contraseña* for Wi-Fi.
-- **R131 · Partial · Automatic categories** — Find *el morral* under **Sacs** in the book. [Compare proposals with reviewed categories](MEANING-MAP.md) including *muñeca* and the wrong furniture suggestion for a computer file. Limited to reviewed mappings and existing topic groups.
+- **R129 · Live · Spanish synonym practice** — Open **Objets perdus → book → el morral → Autres mots**. Try *la mochila* and compare the usage note with a reveal. Check separate recall credit in [the guide](MEANING-MAP.md).
+- **R130 · Live · Dialogue variety** — Replay the lost property report. When a backpack comes up, check *el morral negro* or *la mochila negra* against the follow-up and preparation. In **Dépannage Internet**, check *clave* and *contraseña* for Wi-Fi.
+- **R131 · Partial · Automatic categories** — Follow **À la salle de sport → Parties du corps** and compare the link in **Course à pied**. A meaning can have several discovery links with one progress record. [Automatic suggestions](MEANING-MAP.md) still need review, especially when a spelling like *archivo* has several meanings.
+
+## Later · rewards
+
+- **R132 · Requested · XP and gamification** — Revisit what XP rewards after the learning flow has been tested. Today, check the rank on Accueil and the thresholds under **La plaza → Histoires**. Keep lesson mastery separate.

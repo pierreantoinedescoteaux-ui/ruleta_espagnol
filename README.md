@@ -6,11 +6,13 @@
 
 **[Test status by feature](docs/TEST-STATUS.md)** · [Requirements](docs/FEATURES.md) · [Run the tests](docs/TESTING.md)
 
-**[Trial · Guided visit and internet support · 1.53.0](docs/BRONZE-GOALS.md#study-imports)** · Try two conversations that change with your answer. [See how a meaning links to alternatives](docs/WORD-PIPELINE.md#linked-meanings-in-practice).
+**[Live · Meaning links · 1.54.0](docs/MEANING-MAP.md)** · Find related words, practise 21 Spanish pairs and try new wording in two dialogues.
 
-**[Trial · Objets perdus · 1.52.0](docs/BRONZE-GOALS.md#lost-property)** · Try the two reports and check [which alternatives count](docs/WORD-PIPELINE.md#where-synonyms-help). The installed version below is 1.51.0.
+**[Guided visit and internet support](docs/BRONZE-GOALS.md#study-imports)** · Try two conversations that change with your answer. [See how a meaning links to alternatives](docs/WORD-PIPELINE.md#linked-meanings-in-practice).
 
-**[Install Ruleta · Ritmo 1.51.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)**
+**[Objets perdus](docs/BRONZE-GOALS.md#lost-property)** · Try the two reports and check [which alternatives count](docs/WORD-PIPELINE.md#where-synonyms-help).
+
+**[Install Ruleta · Ritmo 1.54.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)**
 
 Open the link in Chrome on Android and select **⋮ → Add to Home screen → Install**. In Safari on iPhone, select **Share → Add to Home Screen**. Wait for the first online load to finish before trying it offline.
 

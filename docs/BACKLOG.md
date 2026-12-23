@@ -12,7 +12,7 @@
 - [ ] R113–116. For each expansion review ambiguous terms in example sentences, including one without a reliable cue. Confirm slot weighting, word taps and evidence after adding a personal homonym. Keep the [checks](CONTENT-CHECKS.md) in the content workflow.
 
 - [ ] R112, R117–122. The [new comparison](FOUNDATION-COVERAGE.md) leaves 16 literal flags in the complex entries. Review regional abbreviations and inflected forms against learner errors. Test unfamiliar voices, follow-ups and independent writing. Before a B1 import, select a real-life goal and recheck that the first small batch adds useful senses and keeps previous review history.
-- [ ] R129–131. [Trial checks](MEANING-MAP.md) cover existing cards and two dialogue roles. On the next new lesson, compare proposed links with independently reviewed categories before accepting any. Check a broader neighbor, a missing class and a regional term. Use phone feedback to decide which additional scenarios merit variants. No general synonym substitution.
+- [ ] R129–131. [Live checks](MEANING-MAP.md) cover existing cards and two dialogue roles. On the next new lesson, compare proposed links with independently reviewed categories before accepting any. Check a broader neighbor, a missing class and a regional term. Use phone feedback to decide which additional scenarios merit variants. No general synonym substitution.
 - [ ] R123. [Synonyms and register](ROADMAP.md#later--synonyms-and-register). Review the remaining shared prompts by context. Add amber nuance feedback, alternate translations in the book, and counterexamples before broadening acceptance.
 - [ ] R124. Revisit the project conversation after original answers on a phone. For more complexity, try a deadline conflict, a counteroffer and confirming the changed plan. Keep the higher levels unavailable until exercised.
 - [ ] R109. Keep separate grades for supported and independent responses. Extend commands, compound forms, progressive actions and the subjunctive with appropriate person, tense, trigger and transfer checks before promoting any of the short lessons to full tracks.
@@ -147,3 +147,5 @@ Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are t
 ### Optional sound direction
 
 - [ ] [R96–97 · Guitar arrangements](SOUND.md#camino-de-montaña). The original listening version was chosen. The two additional arrangements are in the 1.47.0 trial. On a phone, check whether the map feels calmer and the faster guitar leaves room for speech. Keep the classic band available.
+
+- [ ] R132. [XP and gamification](ROADMAP.md#later--xp-and-rewards). Review travel story unlocks and ranks against actual use. Leave scoring unchanged for now.

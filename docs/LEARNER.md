@@ -2,6 +2,7 @@
 
 - Treat the [meaning and synonym map](MEANING-MAP.md) as shared learning content. Evaluate Spanish synonym practice, dialogue variety, vocabulary discovery and automatic category assignment alongside answer correction. Apply safe, tested improvements to existing lessons autonomously. Preserve each sense, usage constraint and recall record. Limit uncertain links to review and wait for practice feedback before a larger dialogue expansion.
 
+- Prefer generous discovery links across useful categories and contexts. Distinguish different senses, such as a computer file and an archive. Keep one progress record for a single meaning across contexts. Each exercise still needs an appropriate target.
 - Push back early and persistently on work that would crowd out practice. When another experiment is proposed, say which learner decision its result would change. If none, stop and use the evidence in a real lesson. Reopen a question when a concrete failure or new source changes that decision.
 - For the next content cycles, aim for roughly half the effort on usable A2–B1 coverage, 30% on examples and genuine exchanges, and 20% on recurring issues and verifying the import in use. This guides priorities. It is not a time measurement.
 
