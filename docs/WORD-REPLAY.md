@@ -96,8 +96,21 @@ node scripts/import-trace.mjs --simulate < "$work/attempts.fallback.jsonl"
 node scripts/sense-links.mjs
 ```
 
-[The lookup](../scripts/import-trace.mjs) indexes 573 previous additions by their actual study key, source file, unit, batch and method. Use an exact Spanish or French heading, key or batch ID. The identifiers for those two sources are retrospective. They cannot reconstruct how much manual editing went into an individual item. Newly staged rows keep source sentence ID, author, method, model revision and import ID separate from the learner’s key.
+[The lookup](../scripts/import-trace.mjs) indexes 573 additions from the two 1.51 sources plus 23 in `ritmo-152-lost-property`. Try `node scripts/import-trace.mjs --lookup robar`. Only new meanings enter that batch. The six reused cards keep their keys and prior origin. Cards preceding the tracked sources may have no index entry. The two 1.51 IDs are retrospective and cannot reconstruct editing time. Staged trial rows keep source sentence ID, author, method, model revision and import ID separate from the learner’s key.
 
 The simulation loaded 437 bilingual cards into a disposable notebook and found 437 exercise slots. It withdrew the 414 initial examples, kept the 23 later ones, exported and restored the notebook, then reintroduced the original batch. All review records survived. All 2,040 existing catalog keys stayed unchanged. It rejects unknown batches and duplicate staged identities. There is no deletion control on the phone. A published rollback that changes positions or shared identities still needs a migration, a dependency check and a tested prior save.
 
-[The synonym check](../scripts/sense-links.mjs) uses meaning IDs plus context restrictions, with a deliberately unsafe same-French-label comparison. Run it on its own when changing that prototype. It has no effect on live grading.
+[The synonym check](../scripts/sense-links.mjs) compares French spelling with meaning and context on 15 hand-picked cases. That comparison stays offline. The [1.52 grading rules](../js/phrase-variants.js) implement the reviewed subset separately. Run `node --test tests/import-check.test.mjs` for the actual recall, full sentence, dialogue and progress paths. Keep the historical 1.51 benchmark separate.
+
+**Does a rule apply to earlier drafts?** To measure direct reuse, pass the unchanged cue and target to the app. Compare only with other Spanish choices on that same row. Keep the 1.51 candidate set fixed and run this from the version whose grading rules you want to check. No new translation run is required.
+
+```sh
+node --input-type=module - "$work/report-expanded/reverse.jsonl" <<'JS'
+import {readFileSync} from 'node:fs';
+import {variants} from './js/phrase-variants.js';
+const rows=readFileSync(process.argv[2],'utf8').trim().split('\n').map(s=>JSON.parse(s))
+  .filter(r=>r.status==='several');
+const matched=rows.filter(r=>variants(r.word,r.gloss).some(x=>x!==r.word && r.choices.includes(x)));
+console.log({ambiguous:rows.length,withReviewedAlternative:matched.length});
+JS
+```

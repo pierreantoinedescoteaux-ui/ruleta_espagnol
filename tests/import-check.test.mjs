@@ -6,7 +6,7 @@ import { load } from '../js/store.js';
 import { evidenceFor } from '../js/review.js';
 import { assessTurn,applyTurn } from '../js/flow-feedback.js';
 import { sentenceCards,readings,wordReading } from '../js/sentence-memory.js';
-import { matchIntent } from '../js/exchange-ui.js';
+import { matchIntent,replyEvidence } from '../js/exchange-ui.js';
 import { scenariosFor,generateScenario } from '../js/scenario-engine.js';
 import { practicePack } from '../js/group-practice.js';
 import { progression } from '../js/levels.js';
@@ -14,6 +14,8 @@ import { resolveVerb } from '../js/verb-roster.js';
 import { conjugate } from '../js/conjugate.js';
 import { suggestions } from '../js/search-index.js';
 import { keyFor } from '../js/stars.js';
+import { senseOf,variants } from '../js/phrase-variants.js';
+import { releaseIndex,withdraw } from '../scripts/import-trace.mjs';
 
 const lookup=es=>uniqueCards.find(c=>c.es===es);
 test('One failed import reports independent mistakes together. A new meaning is distinct from a duplicate.',()=>{
@@ -154,4 +156,97 @@ test('Generated pace variants preserve conjugation and only the spoken phrase pr
   const pack={items:[lookup('a un ritmo suave'),lookup('a paso suave')]};
   const scene=exchangeSequence(prompt(),{pack,level:1});
   assert.deepEqual(scene.choose(0,'Prefiero correr a paso suave').hits,['a paso suave']);
+});
+
+test('A French heading can have several senses. Only the reviewed child accepts alternatives.',()=>{
+  assert.equal(senseOf(lookup('volar')),'voler.flight');
+  assert.equal(senseOf(lookup('robar')),'voler.theft');
+  for(const [es,other] of [['robar','volar'],['volar','robar'],['robar','hurtar'],['andar','funcionar'],['comprender','incluir']]){
+    assert.equal(assessTurn({type:'recall',card:lookup(es)},other).right,false,other);
+  }
+  assert.deepEqual(variants('comprender','comprendre (inclure)'),['incluir']);
+  assert.deepEqual(variants('comprender','comprendre un texte'),[]);
+  assert.deepEqual(variants('robar','voler'),[]);
+  assert.deepEqual(variants('la escuela',"l'école"),[]);
+  const c=lookup('sin que me diera cuenta');
+  const row={es:c.example,fr:c.translation,answer:c.es};
+  const alt=row.es.replace('robaron','hurtaron');
+  assert.ok(assessTurn({type:'full',card:c,row},alt).comparison.exact);
+  assert.deepEqual(variants('Me robaron la billetera a mano armada.','On m’a volé mon portefeuille à main armée.'),[]);
+  assert.deepEqual(variants(row.es,'On m’a volé mon portefeuille à main armée.'),[]);
+});
+
+test('A valid alternative gives only the spoken card recall, across regions and in either direction',()=>{
+  for(const [a,b] of [['caminar','andar'],['entender','comprender'],['responder','contestar'],['bonito','lindo'],
+    ['la mochila','el morral'],['la cartera','la billetera']]){
+    for(const [es,said] of [[a,b],[b,a]]){
+      const card=lookup(es),st=load(),task={type:'recall',card};
+      const response=assessTurn(task,said);
+      assert.ok(response.right && response.equivalent,es);
+      assert.equal(applyTurn(st,task,response),'right');
+      assert.ok(evidenceFor(st,lookup(said)).recalled,said);
+      assert.ok(!evidenceFor(st,card).recalled,es);
+    }
+  }
+  assert.deepEqual(variants('la cartera','la sacoche'),[]);
+  const task={type:'recall',card:lookup('poner una denuncia')},st=load();
+  assert.equal(applyTurn(st,task,assessTurn(task,'presentar una denuncia')),'right');
+  assert.ok(!evidenceFor(st,task.card).recalled);
+});
+
+test('Lost property remembers the learner’s report, item, place and next step in both languages',()=>{
+  const [def]=scenariosFor('theme-60');
+  assert.equal(suggestions('Objets perdus')[0].group,60);
+  for(let mask=0;mask<16;mask++){
+    const scene=generateScenario(def,{random:()=>mask%2?0.95:0});
+    const choice=(turn)=>(mask>>turn)&1;
+    assert.equal(matchIntent(scene.turn,'Quiero presentar una denuncia por robo.'),1);
+    assert.equal(matchIntent(scene.turn,'Quiero reportar una pérdida.'),0);
+    scene.choose(choice(0));
+    assert.equal(scene.turn.grammar.inf,choice(0)?'robar':'perder');
+    const chosen=(slot,i)=>def.slots[slot].find(v=>scene.turn.options[choice(i)].es.includes(v.es));
+    const item=chosen('item',1);
+    scene.choose(choice(1));
+    for(const lang of ['es','fr'])assert.ok(scene.turn.prompt[lang].includes(item[lang]));
+    const place=chosen('place',2);
+    scene.choose(choice(2));
+    for(const lang of ['es','fr'])assert.ok(scene.turn.prompt[lang].includes(place[lang]));
+    const {reply}=scene.choose(choice(3));
+    for(const lang of ['es','fr'])assert.ok(reply[lang].includes(item[lang]));
+    assert.match(reply.es,choice(3)?/Vuelva mañana/:/llamamos/);
+    assert.ok(!scene.turn);
+  }
+});
+
+test('Added meanings have their own batch. Reusing a card does not claim its history.',()=>{
+  const index=releaseIndex(),batch='ritmo-152-lost-property';
+  const added=topics[60].items.filter(c=>index.get(keyFor(c))?.batch===batch);
+  assert.equal(added.length,23);
+  assert.equal(index.get(keyFor(lookup('robar'))).batch,batch);
+  const kept=withdraw(index,batch);
+  assert.equal(kept.size,573);
+  assert.ok([...kept.values()].every(v=>v.batch.startsWith('ritmo-151-')));
+  for(const card of topics[60].items.filter(c=>!added.includes(c))){
+    assert.ok(topics.slice(0,60).some(t=>t.items.some(old=>keyFor(old)===keyFor(card))),card.es);
+  }
+});
+
+test('Saying mochila for morral works in a complete report and does not credit morral',()=>{
+  for(const theft of [0,1])for(const phrasing of [0,0.9]){
+    for(const [i,word,alt] of [[0,'el morral','la mochila'],[1,'la billetera','la cartera']]){
+      const scene=generateScenario(scenariosFor('theme-60')[0],{random:()=>phrasing,indices:{item:i,item2:2}});
+      scene.choose(theft);
+      const turn=scene.turn,spoken=turn.options[0].es.replace(word,alt);
+      assert.equal(matchIntent(turn,spoken),0,spoken);
+      assert.equal(matchIntent(turn,alt),0);
+      assert.equal(matchIntent(turn,(theft?'Perdí ':'Me robaron ')+alt),-1);
+      assert.equal(matchIntent(turn,spoken.replace(alt,'el llavero')),-1);
+      const st=load(),result=scene.choose(0,spoken);
+      assert.ok(!result.hits?.includes(word));
+      const used=replyEvidence(st,turn,spoken,false).map(c=>c.es);
+      assert.ok(used.includes(alt) && !used.includes(word));
+      assert.ok(scene.turn.prompt.es.includes(word));
+    }
+  }
+  assert.deepEqual(variants('El morral es mío.','Le sac à dos est à moi.'),[]);
 });

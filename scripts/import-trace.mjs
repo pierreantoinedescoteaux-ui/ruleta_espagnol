@@ -15,13 +15,24 @@ const read=name=>JSON.parse(readFileSync(new URL('../data/'+name+'.json',import.
 export function releaseIndex(){
   const active=new Map(uniqueCards.map(c=>[JSON.stringify([c.es,c.fr]),keyFor(c)]));
   const index=new Map();
-  function register([es,fr],file,unit){
+  function register([es,fr],file,unit,batch){
     const id=active.get(JSON.stringify([es,fr]));
     assert.ok(id && !index.has(id),'Missing or repeated source identity '+es);
-    index.set(id,{batch:'ritmo-151-'+file,method:'course-edited',unit,file:'data/'+file+'.json',es,fr});
+    index.set(id,{batch,method:'course-edited',unit,file:'data/'+file+'.json',es,fr});
   }
-  for(const group of read('spoken-topics'))for(const row of group.rows)register(row,'spoken-topics',group.unit);
-  for(const [,i,...row] of read('spoken-additions'))register(row,'spoken-additions','theme-'+i);
+  // A placement of an existing card never changes the origin of that meaning.
+  for(const [file,version,count] of [
+    ['spoken-topics','151',238],['spoken-additions','151',335],['lost-property','152',23]
+  ]){
+    const before=index.size,batch='ritmo-'+version+'-'+file;
+    for(const group of read(file)){
+      if(file==='spoken-additions'){
+        const [,i,...row]=group;
+        register(row,file,'theme-'+i,batch);
+      }else for(const row of group.rows)register(row,file,group.unit,batch);
+    }
+    assert.equal(index.size-before,count,'New meanings need a separate source batch after '+file);
+  }
   return index;
 }
 

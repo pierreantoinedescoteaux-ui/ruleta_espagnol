@@ -37,7 +37,7 @@
   {
     "id": "theme-7",
     "title": "Les verbes de A à Z",
-    "fingerprint": "210478a25ca6ea444a688f5acb091be31ebdf77d5d5b2579b3b3c646b60dff89"
+    "fingerprint": "016a972a02be7e039208e4febf9901bf934b15ab77d24c5e54fdf106358f7844"
   },
   {
     "id": "theme-8",
@@ -77,7 +77,7 @@
   {
     "id": "theme-15",
     "title": "Dans les transports",
-    "fingerprint": "72e7b29945435962443fcc3e6b290d903e726f470c0bdbfa1e56b738a31971c3"
+    "fingerprint": "1d6e88370d208686407cd51559a1c2a17755ff6eb2d76315886bdb737e3bc78a"
   },
   {
     "id": "theme-16",
@@ -207,12 +207,12 @@
   {
     "id": "theme-37",
     "title": "Les services en ville",
-    "fingerprint": "6de13be511df676fd716e75dac14e22e66826aa0480b841c46e5a8e93ce2195a"
+    "fingerprint": "effd73103a5ccd18d90160cf84ae51c7e88f7f6b30ed112871320ddb52f6238f"
   },
   {
     "id": "theme-38",
     "title": "Écrans et messages",
-    "fingerprint": "3340e5e9cac66d0abcc29f6345c37e924e81f3189af97e7776adf7664c0d9630"
+    "fingerprint": "126850ad60faf3be48bf9e567741597b947a2ecbf8509215b018452e72628934"
   },
   {
     "id": "theme-39",
@@ -252,7 +252,7 @@
   {
     "id": "theme-46",
     "title": "Vacances et loisirs",
-    "fingerprint": "75938aaad16127715ea160e0529f35b7365d10d14097be8c328df2e4335cd77e"
+    "fingerprint": "190238b5908f183ee14de3b8cc8e9f2cbe167820962445657b9a59fa63666b6e"
   },
   {
     "id": "theme-47",
@@ -287,7 +287,7 @@
   {
     "id": "theme-53",
     "title": "Quand et où ?",
-    "fingerprint": "61eb3000a9de4f09232a035cb03b93f7726657837e0dcb346b35c8bcaa4af2a6"
+    "fingerprint": "ef85fb995cef1ee9366023d5c267f68987137d16b4f74f63f833d4f6e7aa0b48"
   },
   {
     "id": "theme-54",
@@ -318,5 +318,10 @@
     "id": "theme-59",
     "title": "Se faire comprendre",
     "fingerprint": "e5a953b41bf37cabd85be4acf9541aed29a36b7b7d71ed9728be0c61f1b08839"
+  },
+  {
+    "id": "theme-60",
+    "title": "Objets perdus",
+    "fingerprint": "80cea9983d46d3043920dfbef489f3a963a2f528636ba6e6f68b18c40337f315"
   }
 ]

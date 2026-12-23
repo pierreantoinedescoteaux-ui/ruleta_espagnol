@@ -6,6 +6,8 @@
 
 **[Test status by feature](docs/TEST-STATUS.md)** · [Requirements](docs/FEATURES.md) · [Run the tests](docs/TESTING.md)
 
+**[Trial · Objets perdus · 1.52.0](docs/BRONZE-GOALS.md#lost-property)** · Try the two reports and check [which alternatives count](docs/WORD-PIPELINE.md#where-synonyms-help). The installed version below still uses the previous lessons.
+
 **[Install Ruleta · Ritmo 1.51.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)**
 
 Open the link in Chrome on Android and select **⋮ → Add to Home screen → Install**. In Safari on iPhone, select **Share → Add to Home Screen**. Wait for the first online load to finish before trying it offline.

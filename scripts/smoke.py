@@ -3825,7 +3825,7 @@ def batch_orders(page,url):
 
 
 def foundation_rounds(page,url):
-    # Actual offline lookup, book and three-turn exchanges in both new subjects.
+    # Actual offline lookup, book and complete exchanges at narrow phone widths.
     page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
       settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0}})""")
     page.goto(url)
@@ -3835,6 +3835,7 @@ def foundation_rounds(page,url):
     for width,title,lesson in [(320,'À la pharmacie','theme-32-directions'),
                                (412,'Un sentier fermé','theme-33-detour'),
                                (412,'Monter un projet','theme-56-project'),
+                               (320,'Objets perdus','theme-60-report'),
                                (320,'Chez moi',''),(412,'La météo','')]:
         page.set_viewport_size({'width':width,'height':740})
         page.goto(url)
@@ -3854,7 +3855,13 @@ def foundation_rounds(page,url):
         page.wait_for_selector('.scenario-list')
         page.click('[data-scenario="'+lesson+'"]')
         enter_dialogue(page)
-        for turn in range(3):
+        for turn in range(4 if lesson=='theme-60-report' else 3):
+            if lesson=='theme-60-report' and turn==0:
+                page.fill('.exchange-input', 'Quiero presentar una denuncia por robo.')
+                page.click('.exchange-submit')
+                prompt=page.inner_text('.exchange-current .exchange-prompt')
+                assert 'robaron' in prompt or 'quitaron' in prompt,prompt
+                continue
             page.click('.exchange-choices-toggle')
             options=page.locator('.exchange-options .exchange-option')
             assert options.count()>=2

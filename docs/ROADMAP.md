@@ -3,12 +3,13 @@
 **[Public release • Ritmo 1.51.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
 [Review log](REVIEW.md) · [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
-**Next production decision.** [Draft a useful A2–B1 situation](WORD-PIPELINE.md#what-to-do-next) and track editing time while doing it. Keep word, sentence and conversation approval separate. The 1.46–1.50 trials are included in 1.51.0.
+**Agreed production priorities.** Aim for 50% practical coverage, 30% stronger examples and conversations, and 20% recurring fixes and validation. Try [the first lesson](BRONZE-GOALS.md#lost-property) in a changed situation before adding more rules. Keep word, sentence and conversation approval separate. The 1.46–1.50 trials are included in 1.51.0.
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
+| Trial · 1.52.0 | [Objets perdus](BRONZE-GOALS.md#lost-property) · 23 new meanings, six shared cards, one Bronze conversation. | R125. Check a spoken paraphrase after a change of place. |
 | Live · 1.51.0 | [Vocabulary and alternatives](FOUNDATION-COVERAGE.md) · 2,040 practice cards, seven additional topics, one Bronze project and scoped alternatives. | R121–124. Test independent use before expanding the B1 conversations. |
 | Preview · 1.50.4 | [A1 and A2](A1-A2.md) · 1,467 playable meanings, two situations per goal and two new Bronze conversations. | R103, R110, R112 and R117–120. Check spontaneous answers, phone use and remaining sense gaps before deeper branches. |
 | Trial · 1.49.1 | [Meanings and edge cases](EDGE-CASES.md). Keep three meanings separate, preserve review coverage after errors and recover from a failed import. | R113–116. Verify the next content batch with the same cases. R105 stays open for renamed definitions. |

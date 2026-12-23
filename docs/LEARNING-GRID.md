@@ -1,6 +1,10 @@
 # Ruleta • Learning paths
 
-Vuelta 1.39.0 is the current test build. Relieve 1.12.0 is the baseline. Try a [guided session](NEXT-STEP.md) on Accueil. The full Colombia course is planned. [Reprendre](NEXT-STEP.md) reopens attempted goals and incorporates eligible due words in the same topic.
+**Current trial · Ritmo 1.52.0.** [Objets perdus](BRONZE-GOALS.md#lost-property) connects the map, a 29-card book, independent recall and a four-turn travel exchange. [Current map and practice checks](REVIEW.md) supersede the older route notes below.
+
+## Vuelta baseline
+
+This grid records Vuelta 1.39.0. Relieve 1.12.0 is the baseline. Try a [guided session](NEXT-STEP.md) on Accueil. The full Colombia course is planned. [Reprendre](NEXT-STEP.md) reopens attempted goals and incorporates eligible due words in the same topic.
 
 ## Grid
 

@@ -1,5 +1,8 @@
 # Learner decisions
 
+- Push back early and persistently on work that would crowd out practice. When another experiment is proposed, say which learner decision its result would change. If none, stop and use the evidence in a real lesson. Reopen a question when a concrete failure or new source changes that decision.
+- For the next content cycles, aim for roughly half the effort on usable A2–B1 coverage, 30% on examples and genuine exchanges, and 20% on recurring issues and verifying the import in use. This guides priorities. It is not a time measurement.
+
 - At each substantial production step, revisit whether the work can be removed, scripted or adapted from an existing source. Challenge the cost and the premise. Follow the [repeat-work check](../AGENTS.md#before-repeating-expensive-work). Explain counts by population and distinguish measured savings from estimates.
 
 - Make each import easier to repeat. Use cheap deterministic checks first, give reviewers only the useful changes and counterexamples, and reuse failures as checks for the next batch. Measure speed and accuracy separately. Minimize repeated reports.

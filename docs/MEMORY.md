@@ -65,6 +65,7 @@ Ritmo 1.40 trial uses verbProgress for the wall, topic preparation and Roulette.
 
 | Consumer | Change and check |
 |---|---|
+| Accepted alternatives · 1.52 trial | [R125](BRONZE-GOALS.md#lost-property) connects approved replies to one meaning. In recall, credit the matching form the learner produced. If it has no unique matching card, accept the answer without claiming independent recall of the displayed form. In conversation keep the chosen fact and use the learner's sentence for word evidence. [Checks](../tests/import-check.test.mjs) |
 | Meanings · 1.49.1 preview | [R113](EDGE-CASES.md) checks bare and article-prefixed search, saved senses, opposite grammatical roles, review and restore. A reviewed bilingual slot can select its catalog sense even when the Spanish word alone is ambiguous. Withhold incidental credit on conflicting cues. Verify the same sentence through a tap and a scored response. |
 | Mixed review · 1.49.1 preview | [R114](../tests/session-boundaries.test.mjs) exercises both Mémoire and a single subject. Repeated errors must leave room for all scheduled cards. Test minimum pools and turning off new intake. |
 | Rule vocabulary and lookups | Exact supported senses join studyCards and the same review history. Opening a gloss records exposure only for an unambiguous matching card. Tapping an unrelated sense must not mark the homograph known. |

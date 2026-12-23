@@ -202,6 +202,84 @@ const project={
     }
   ]
 };
+// Keep the report type, the chosen item and its last known location through the handoff.
+const lost='theme-60';
+const lostCategory='Objets perdus et trouvés';
+const belongings=role(lost,lostCategory,[
+  ['el morral','le sac à dos (Colombie)'],['la billetera','le portefeuille (Colombie)'],
+  ['el estuche','l’étui'],['el llavero','le porte-clés']
+]).map(v=>({...v,fr:v.fr.replace(' (Colombie)','')}));
+const places=role(lost,lostCategory,[
+  ['en la sala de espera','dans la salle d’attente'],['en la cafetería','à la cafétéria'],
+  ['en el baño','aux toilettes'],['en el avión','dans l’avion']
+],'Expression');
+const report={
+  id:lost+'-report',title:'Signaler une perte ou un vol',level:1,focusSlot:'item',
+  slots:{item:belongings,place:places},
+  steps:[
+    {
+      prompts:[
+        l('Buenos días. ¿En qué le puedo ayudar?','Bonjour. Que puis-je faire pour vous ?'),
+        l('Buenas tardes. ¿Qué pasó?','Bonjour. Que s’est-il passé ?'),
+        l('¿Perdió algo en el aeropuerto?','Vous avez perdu quelque chose à l’aéroport ?'),
+        l('Hola. ¿Qué quiere reportar?','Bonjour. Que souhaitez-vous signaler ?'),
+        l('¿Necesita ayuda con su equipaje?','Vous avez besoin d’aide avec vos bagages ?'),
+        l('¿Qué le pasó? ¿Necesita ayuda?','Que vous est-il arrivé ? Besoin d’aide ?')
+      ],
+      cue:'Signale une perte ou dépose plainte pour vol.',
+      answers:['Quiero','Necesito'].map((verb,i)=>[
+        l(verb+' reportar una pérdida.',(i?'Je dois':'Je veux')+' signaler une perte.',
+          'Quiero reportar una pérdida.','Necesito reportar una pérdida.','Perdí algo.'),
+        l(verb+' poner una denuncia por robo.',(i?'Je dois':'Je veux')+' porter plainte pour vol.',
+          'Quiero poner una denuncia por robo.','Necesito poner una denuncia por robo.','Quiero denunciar un robo.')
+      ]),
+      grammar:[g('querer',0),g('necesitar',0)]
+    },
+    {branches:[
+      {
+        prompts:[l('¿Qué perdió?','Qu’avez-vous perdu ?'),l('Vamos a ver. ¿Qué perdió?','Voyons voir. Qu’avez-vous perdu ?')],
+        cue:'Indique ce que tu as perdu · {item} ou {item2}.',
+        answers:['Perdí','Creo que perdí'].map((verb,i)=>['{item}','{item2}'].map(v=>
+          l(verb+' '+v+'.',(i?'Je crois avoir perdu ':'J’ai perdu ')+v+'.','Perdí '+v,'Creo que perdí '+v,v))),
+        select:{thing:['item','item2']},grammar:g('perder',0,'pret'),
+        reactions:[0,1].map(()=>l('Vamos a buscar {thing}.','On va chercher {thing}.'))
+      },{
+        prompts:[l('¿Qué le robaron?','Que vous a-t-on volé ?'),l('Lo siento. ¿Qué le quitaron?','Je suis désolé. Que vous a-t-on pris ?')],
+        cue:'Précise ce qu’on t’a volé · {item} ou {item2}.',
+        answers:['Me robaron','A mí me robaron'].map((verb,i)=>['{item}','{item2}'].map(v=>
+          l(verb+' '+v+'.',(i?'À moi, on m’a volé ':'On m’a volé ')+v+'.','Me robaron '+v,'A mí me robaron '+v,v))),
+        select:{thing:['item','item2']},grammar:g('robar',4,'pret'),
+        reactions:[0,1].map(()=>l('Anoto que le robaron {thing}.','Je note qu’on vous a volé {thing}.'))
+      }
+    ]},
+    {
+      prompts:[l('¿Dónde fue?','C’était où ?'),l('¿Recuerda dónde pasó?','Vous vous souvenez du lieu ?')],
+      cue:'Situe l’incident · {place} ou {place2}.',
+      answers:['Fue','Creo que fue'].map((verb,i)=>['{place}','{place2}'].map(v=>
+        l(verb+' '+v+'.',(i?'Je crois que c’était ':'C’était ')+v+'.','Fue '+v,'Creo que fue '+v,v))),
+      select:{where:['place','place2']},grammar:g('ser',2,'pret')
+    },
+    {
+      prompts:[
+        l('Entonces fue {where}. ¿Quiere dejar un teléfono o volver mañana?',
+          'Donc c’était {where}. Vous voulez laisser un numéro ou revenir demain ?'),
+        l('De acuerdo, fue {where}. ¿Cómo podemos seguir en contacto?',
+          'D’accord, c’était {where}. Comment pouvons-nous rester en contact ?')
+      ],
+      cue:'Laisse ton numéro ou propose de revenir demain.',
+      answers:['Prefiero','Quiero'].map((verb,i)=>[
+        l(verb+' dejar mi número.',(i?'Je veux':'Je préfère')+' laisser mon numéro.','Quiero dejar mi número.','Prefiero dejar mi número.'),
+        l(verb+' volver mañana.',(i?'Je veux':'Je préfère')+' revenir demain.','Quiero volver mañana.','Prefiero volver mañana.')
+      ]),grammar:[g('preferir',0),g('querer',0)],
+      reactions:[
+        l('Le llamamos si aparece {thing}.','On vous appelle si on retrouve {thing}.'),
+        l('Vuelva mañana y pregunte por {thing} en este mostrador.','Revenez demain à ce comptoir pour demander si on a retrouvé {thing}.')
+      ]
+    }
+  ]
+};
+
 export const bronzeGoals=[
-  {pack:pharmacy,scenarios:[directions]},{pack:trail,scenarios:[detour]},{pack:team,scenarios:[project]}
+  {pack:pharmacy,scenarios:[directions]},{pack:trail,scenarios:[detour]},{pack:team,scenarios:[project]},
+  {pack:lost,scenarios:[report]}
 ];

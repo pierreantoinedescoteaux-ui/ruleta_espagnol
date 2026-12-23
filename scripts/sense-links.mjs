@@ -65,10 +65,10 @@ const prompts=inspectImport(inputs()).review;
 // These four existing isolated prompts can be linked after editorial selection.
 // Hold the ambiguous school item until its intended sense is specified.
 const simple={marcher:'go-on-foot',comprendre:'understand',répondre:'reply',joli:'pretty'};
-const extra=prompts.filter(({fr,answers,accepted})=>!accepted && simple[fr] &&
+const promoted=prompts.filter(({fr,answers,accepted})=>accepted && simple[fr] &&
   answers.every(target=>answers.every(said=>accepts({id:simple[fr],fr,target},said))));
-assert.equal(extra.length,4);
+assert.equal(promoted.length,4);
 assert.ok(variants('a paso suave','à une allure tranquille').includes('a un ritmo suave'));
 assert.deepEqual(variants('el paso básico','le pas de base'),[]);
 console.log(JSON.stringify({counterexamples:examples.length,wrong,shared:prompts.length,
-  live:prompts.filter(p=>p.accepted).length,extra:extra.map(p=>p.fr)}));
+  live:prompts.filter(p=>p.accepted).length,promoted:promoted.map(p=>p.fr)}));

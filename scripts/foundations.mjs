@@ -19,7 +19,7 @@ const french=s=>clean(s).replace(/^(?:(?:le|la|les|un|une|des) |l[’'])/,'');
 const valid=s=>typeof s==='string' && s.trim() && s.trim().normalize()===s && !/[<>{}\n]/.test(s);
 const check=(ok,message)=>{if(!ok)throw new Error(message)};
 const classes=new Set(['Nom','Adjectif','Adverbe','Expression','Verbe','Pronom','Préposition','Conjonction']);
-const files=['bronze-topics','everyday-topics','practical-topics','shared-topics','extra-topics','spoken-topics'];
+const files=['bronze-topics','everyday-topics','practical-topics','shared-topics','extra-topics','spoken-topics','lost-property'];
 // Source numbers are locators in the reference snapshot, never ratings or card IDs.
 // Each line maps to one editorial choice. No source text is distributed.
 export const uses=JSON.parse(read('../data/practical-uses.json'));

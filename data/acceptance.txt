@@ -193,3 +193,4 @@ R121 import-check foundations verb-examples catalog group-practice topic-brief d
 R122 import-check foundations @foundation_rounds
 R123 import-check exchange-ui sentence-senses group-practice verb-prep @memoria
 R124 import-check connections bronze-goals scenario-engine scenario-progress @foundation_rounds
+R125 import-check foundations bronze-goals scenario-engine exchange-ui @foundation_rounds

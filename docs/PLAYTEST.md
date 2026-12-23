@@ -8,6 +8,12 @@ Read [confirmed preferences](LEARNER.md). Choose one plausible gap to explore. F
 2. Report at most three findings. For each, separate the observed steps and outcome from the suspected confusion. Include build, device size, any mock, severity and the shortest reproduction. Mention an easy or successful step too.
 3. The lead reproduces functional defects, adds checks and retests. Use reversible improvements for clear friction consistent with the brief. Put uncertain ideas in the backlog as hypotheses. Discard conflicting suggestions and respect the learner's stated preference. Never equate simulation with human validation, learning gains, real speech quality or aesthetic approval.
 
+## 1.52.0 · two airport reports
+
+Fresh 360 and 412 px Chromium profiles, automatic sound and microphone off. Open the map stop and type a loss or theft report. *Presentar una denuncia* reached the theft branch. A separate check exposed a blocker for *mochila* in the complete reply despite accepting it alone. After the fix, both *Me robaron la mochila* and *Perdí la mochila* prompted a question about the location and retained the correct bag. The [regression](../tests/import-check.test.mjs) also checks the opposite intent and the wallet.
+
+One minor issue remains for review. The location prompt can show *les toilettes* and *aux toilettes* together. They teach different spans, but both hints may be unnecessary on a small screen. This was a scripted interaction, with no learner rating or live microphone.
+
 ## 1.49.1 · simulated offline return
 
 In fresh touch Chromium at 320 × 690, save three meanings of *mango*, star the handle and reopen offline. The three records and one star persisted. Saving both grammatical classes of *abisinio* also survived a reload. The last of eight *bajo* options was reachable. At 412 × 915 the same mango flow and the failed-import retry are now automated in [mobile QA](../scripts/smoke.py). Storage quota was simulated. The test did not use a phone or a learner profile.

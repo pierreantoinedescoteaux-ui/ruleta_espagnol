@@ -229,3 +229,7 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R122. Each wave runs the [same vocabulary checks](FOUNDATION-COVERAGE.md). Present multiple actionable errors together, flag potential alternatives and require explicit approval of the meaning. Turn recurring failures into reusable counterexamples. Keep the [import map](WORD-PIPELINE.md) current. Test words separately from complete sentences and check French prompts in reverse before considering release.
 - R123. Accept a reviewed equivalent under its intended cue. Preserve the rest of the sentence, the learner's selected intent and separate credit for each produced form. Avoid crediting a medical prescription for a recipe. Broader near-synonym explanations remain planned.
 - R124. The Bronze project exchange reuses exact vocabulary and respects the division of work, time and delivery choice in French and Spanish. Test both endings offline and reject competing speech choices.
+
+## Lost property · 1.52.0
+
+- R125. Give an item, a place and a follow-up plan in the airport exchange. Remember the report and selected values through the reply. Keep the two meanings of *voler* separate. Accept alternatives only under a reviewed meaning or expression. Preserve the histories of reused cards and the origin of each new one. Check both endings offline.

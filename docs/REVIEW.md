@@ -2,7 +2,7 @@
 
 **[Installed app · Ritmo 1.51.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
-Sections below retain their original trial names. The individual status labels reflect 1.51.0. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
+Sections below retain their original trial names. Live labels refer to 1.51.0. The 1.52.0 trial is separate. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
 ## First phone review · 21 requests
 
@@ -151,9 +151,9 @@ Each request counts once. Live means available in the installed release. Preview
 - **R84 · Documented · Living requirements** — Track what the learner wants across the app and associate it with observable checks.
 - **R85 · Documented · Test history** — Show the last test date, result and evidence for each outcome. Keep full and targeted runs separate.
 - **R86 · Documented · Regression checks** — Flag missing or stale evidence and preserve the reason when a later decision supersedes a rule.
-- **R87 · Documented · Planning habit** — Plan complex projects by default and keep simple tasks lightweight.
+- **R87 · Documented · Planning habit** — Plan complex projects by default. Ask what the next experiment would change before repeating it. Stop when the evidence is enough to ship a useful lesson.
 - **R88 · Documented · Older features** — Use [the decision list](OLDER-FEATURES.md) to find earlier entry points, see which still have a distinct purpose and make a choice by O number. Preserve earned progress before moving anything.
-- **R89 · Documented · Selective audit** — Check destinations every run. Reuse only recent passing evidence for unchanged requirements and code. Keep the full run available.
+- **R89 · Documented · Selective audit** — Check destinations every run. Reuse only recent passing evidence for unchanged requirements and code. Keep the full run available. Trace multiple flags to the underlying checks and separate interrupted runs from failures.
 - **R90 · Documented · Phone checklist** — [Test status](TEST-STATUS.md) lists the checks to do on a real phone. A reported pass moves the item into the archive. Reopen it after a relevant change or failure.
 
 ## Atlas and notebook · 1.46.0 under review
@@ -213,3 +213,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R122 · Live · Reusable import checks** — Run `node scripts/foundations.mjs --check --review`. Inspect repeated French prompts and check that malformed rows, duplicated cards and broken references are rejected before publication. The [visual import report](WORD-PIPELINE.md) compares word practice without sentences, example retries, meaning checks and save restoration offline. Verify that the diagram counts balance. No proposals entered the release.
 - **R123 · Live · Which meaning did I use?** — Try *a paso suave* for *a un ritmo suave* while running. Change the speed or try *el ritmo básico* for a dance step. Check the results and the separate word histories. Tap *receta* in a soup recipe.
 - **R124 · Live · Share a project** — Search *Monter un projet*. Choose a document, agree on a time of day and offer delivery by email or at the meeting. Repeat with different choices offline and check the replies.
+
+## Lost property · 1.52.0 preview
+
+- **R125 · Preview · Objets perdus** — Search *Objets perdus*. Try reporting a loss, then a theft. Change the item, place and follow-up. Check what the other person remembers. Use *presentar una denuncia* for *poner una denuncia*. Compare *voler (dérober)* with *voler (dans les airs)* and check what the app credited.

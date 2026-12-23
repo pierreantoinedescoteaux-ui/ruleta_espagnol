@@ -44,6 +44,19 @@ A separate stress run exercised 1,180 seeded review sessions, sizes 1–59 with 
 
 The [mobile return trial](PLAYTEST.md#1491--simulated-offline-return) used a 320-pixel offline browser. The objective walk also verified 113 author prompts at each of 320 and 412 pixels. Browser speech, timing and simulated storage failures cannot establish Android hardware behavior.
 
+## What to reuse from the earlier runs
+
+At `2d6d1e9`, the [31 dated logs](test-runs/) contained 2,328 requirement results. The 25 failed rows pointed to 11 failed check executions across six runs, covering ten distinct checks. One [round-chain failure](test-runs/2026-12-22T204332Z-full.md) affected nine rows. The [interrupted run](test-runs/2026-12-23T005554Z-full.md) left 66 checks incomplete, affecting 133 rows. These are historical observations. The [subsequent full run](test-runs/2026-12-23T020010Z-full.md) passed all 198 checks. A passing check cannot settle a phone observation or a partial feature.
+
+| When making this change | Reuse this evidence | Where to act |
+|---|---|---|
+| Add a subject, card or alias | Search navigation failed in two runs. Catalog, topic brief, adventure, Brújula and Mosaico also flagged changes. | [Subject workflow](TOPIC-WORKFLOW.md#first-trials). Test search rank, the actual destination, old bookmarks and both catalog sizes. |
+| Change what gets practised next | Free practice, round chain, daily selection and progression surfaced failures. | [Shared memory checks](MEMORY.md#shared-behavior-audit). Try a fresh and returning learner. Include retry, completion and the next day. |
+| Reuse a dictionary label or generated example | The [matched comparison](WORD-PIPELINE.md#is-automation-worth-keeping) and [ambiguous market case](#does-one-spelling-really-have-independent-histories) exposed different risks. | [Adding vocabulary](CONTENT-CHECKS.md#adding-vocabulary). Review label, sentence and role separately. Verify credit in both directions. |
+| Interpret a red report | Several requirements can share a single failure. An interrupted run can leave many without evidence. | Count each failed test name once per run. Inspect its affected rows, rerun the relevant checks and use the [existing audit](TESTING.md#on-demand-audit) for unchanged areas. |
+
+Keep an example only when it changes a decision, a regression or a production instruction. Start the next review with new failures, incomplete checks and learner reports.
+
 ## Where to look for the next failure
 
 Default to a successful path, its nearest misleading alternative and a boundary. For a write, check the target record, a neighboring record and the result after retry or reload. When an issue reproduces, first keep the failing case. Fix the shared behavior and recheck the other screens that depend on it.

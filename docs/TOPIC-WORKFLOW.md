@@ -87,6 +87,8 @@ Run the [content review](RELATED.md) one group at a time, then `python3 scripts/
 
 ### First trials
 
+[Objets perdus](BRONZE-GOALS.md#lost-property) combines a separate batch, six existing meanings and a reviewed conversation. When the draft role finder has no matching dialogue pattern, check the actual scene registry before assuming the lesson is empty. Verify the chosen item, location and reply in both languages. Run an offline search for the new title and a previously ambiguous search after adding aliases. Repeat the daily selection and round transition tests when the pool grows.
+
 | Trial | What worked | Gap and next adjustment |
 |---|---|---|
 | Gym | The 20-card group surfaced legs and body parts. The existing athlete lifts weights in guided practice. | The shared equipment role alone cannot negotiate knee pain. Check a change of plan while preserving the agreed time. |

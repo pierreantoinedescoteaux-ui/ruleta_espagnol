@@ -10,6 +10,10 @@ For foundation imports, use the [repeatable wave](FOUNDATION-COVERAGE.md#repeat-
 
 ## Adding vocabulary
 
+**Before adding a second wording** check the target in each direction. Group the French heading by meaning in [the answer rules](../js/phrase-variants.js). Require both a matching cue and a reviewed Spanish form. For sentence use, write the precise condition and a counterexample. Try the alternative in a complete reply as well as alone, especially where noun gender changes. Check which card actually got recall with [import-check](../tests/import-check.test.mjs). Keep uncertain cases out of that particular exercise. A good standalone label can coexist with a bad example.
+
+**Before closing a batch** check the [source lookup](WORD-REPLAY.md#trace-or-withdraw-a-batch). Compare prior keys, tags and context changes. A fresh group can change several older groups through shared vocabulary. Inspect those links once and keep the original histories. Run both the example and dialogue gloss checks. Each samples words the other can miss.
+
 The [5,000-word test and staging procedure](SCALE-TRIAL.md) exercise two meanings of the same word, a counterexample, and a novel context. Check the supporting words as well as the target. Keep unrelated senses separate when an abbreviated French cue merges two dictionary entries. A high alignment score or a simulated review cannot authorize release.
 
 For [bulk imports](BULK-TRIAL.md), choose targets before retrieval. Check all candidate readings against examples before truncating. Flag competing words such as *azul* for *bleu* in *azul oscuro*. Repeat the clean load after injecting a duplicate and an incomplete last row.

@@ -16,6 +16,7 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  reportar:'signaler',
   repartimos:"nous répartissons (répartir)",
   delicioso:'délicieux', velitas:'petites bougies', mudarse:'déménager', carné:'carte, carte de membre',
   pdf:'PDF, format de document', cd:'disque compact', rom:'mémoire en lecture seule (CD-ROM)',

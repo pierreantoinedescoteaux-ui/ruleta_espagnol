@@ -1,7 +1,7 @@
 import { metadata } from './taxonomy.js';
 import { wordCue } from './word-cue.js';
 import { uniqueCards } from './catalog.js';
-import { variants } from './phrase-variants.js';
+import { variants, senseOf } from './phrase-variants.js';
 import { observe, recordWord, checkWord, recallModel, recallText } from './review.js';
 
 // Match only the part between the common prefix and suffix. This stays
@@ -109,8 +109,9 @@ export function creditVariant(st,card,answer,assisted){
   // Credit the form that was produced, even if a different unit taught it.
   // An accepted wording without its own card only demonstrates the intent.
   observe(st,card,'seen');
-  const spoken=uniqueCards.find(c=>c.es===answer && c.fr===card.fr);
-  if(spoken)recordWord(st,spoken,assisted?'guided':'recalled');
+  const id=senseOf(card);
+  const matching=uniqueCards.filter(c=>c.es===answer && (id ? senseOf(c)===id : c.fr===card.fr));
+  if(matching.length===1)recordWord(st,matching[0],assisted?'guided':'recalled');
 }
 export function recallResult(text,card) {
   if(!card.base && !card.cue && !card.contextOnly){

@@ -2,7 +2,9 @@
 
 **[Ritmo 1.51.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Release checks](DELIVERY.md) · [Product requirements](FEATURES.md) · [Selection guide](MECHANISMS.md). The release on main at `ebd8564` replaces 1.45.0 on the same origin. The earlier /cadence/ trial uses a separate save.
 
-**Offline import trial · R98 and R122.** The [5,000-word comparison](WORD-PIPELINE.md) compiled 1,233 sentence drafts. 114 reached the mapped review queue. In a separate check 2,242 candidates completed the word practice and restore test. The [matched comparison](WORD-PIPELINE.md#is-automation-worth-keeping) favors editing. Next build a useful A2–B1 lesson and measure accepted meanings per review hour during production. Approximate lesson order is acceptable and regional tuning can follow. No change to published lessons.
+**1.52.0 trial · R125 · feature/atlas-carnet.** [Objets perdus](BRONZE-GOALS.md#lost-property) brings the local catalog to 2,063 cards. Check the [latest run](TEST-STATUS.md) before release. The first trial covered a travel problem with reviewed alternatives. Next, try the two airport reports without choices, then use rejected replies to choose which context to expand. Keep the existing five phone checks open until witnessed.
+
+**Offline import trial · R98 and R122.** The [5,000-word comparison](WORD-PIPELINE.md) compiled 1,233 sentence drafts. 114 reached the mapped review queue. In a separate check 2,242 candidates completed the word practice and restore test. The [matched comparison](WORD-PIPELINE.md#is-automation-worth-keeping) favors editing. The first A2–B1 travel lesson is in the trial. Time the editing step separately on the next lesson. Approximate lesson order is acceptable and regional tuning can follow. No change to published lessons.
 
 **Verification.** Check [dated results](TEST-STATUS.md) and [the testing guide](TESTING.md) first. Plan substantial work by default. Use `python3 scripts/acceptance.py run` for a full pass and log.
 

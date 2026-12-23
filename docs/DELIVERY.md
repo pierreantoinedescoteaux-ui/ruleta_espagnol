@@ -143,3 +143,9 @@ See the [three rounds and next decision](EXPANSION.md). The [full run](test-runs
 ## 1.51.0 published · 2026-12-23
 
 The learner requested the latest version. Main advanced from `8b4d018` to `ebd8564`. The app fingerprint `5023e6968b6a859b1cab` matches the [tested release](test-runs/2026-12-23T020010Z-full.md). The upgrade rehearsal from the previous public commit preserved the six-card Bronze selection, recall evidence and audio setting and opened the pharmacy offline. All 28 sampled live files matched local bytes, including the service worker, homepage, vocabulary batches and guitar track. Keep device checks open. Open the usual app online and reopen after installation. Never clear storage to force an update.
+
+## Objets perdus · 1.52.0 trial · 23 December 2026
+
+[R125 · lesson and boundaries](BRONZE-GOALS.md#lost-property) · [How answers are grouped](WORD-PIPELINE.md#where-synonyms-help) · [Applied lessons from past checks](EDGE-CASES.md#what-to-reuse-from-the-earlier-runs).
+
+The [first pass](test-runs/2026-12-23T054148Z-full.md) stopped with 47 incomplete checks after a separate learner exercise exposed the rejected backpack synonym. The [final build](test-runs/2026-12-23T055440Z-full.md) passed 129 Node suites and 69 mobile Chromium flows. The two phone-width reports and regression together cover both branches, independent word evidence and the clerk's response. Automated checks leave five [device observations](TEST-STATUS.md) open. The PWA files grew by 15,461 bytes before compression. An upgrade from 1.51.0 in isolated Chromium kept the prior 20-card Bronze selection, practice evidence and playback setting. The public version remains 1.51.0.

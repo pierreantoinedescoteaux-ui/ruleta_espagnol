@@ -1,0 +1,60 @@
+[
+  {
+    "unit": "theme-60",
+    "title": "Objets perdus",
+    "intro": "Signale une perte ou un vol à l’aéroport. Précise où c’est arrivé et choisis comment rester en contact.",
+    "aliases": "perte|vol|objets trouvés|aéroport|porter plainte|objetos perdidos|oficina de objetos perdidos|robo|voler",
+    "path": ["Vie quotidienne", "Objets perdus et trouvés"],
+    "art": "objects",
+    "context": true,
+    "pattern": "lost-property",
+    "related": ["theme-15"],
+    "reuse": [
+      ["la última vez", "la dernière fois"],
+      ["perder", "perdre"],
+      ["el pasaporte", "le passeport"],
+      ["la estación de policía", "le poste de police (Colombie)"],
+      ["el aeropuerto", "l’aéroport"],
+      ["el número de teléfono", "le numéro de téléphone"]
+    ],
+    "starters": ["el morral", "la billetera", "el estuche", "el llavero", "en la sala de espera", "en la cafetería", "en el baño", "en el avión", "la pérdida", "el robo", "perder", "robar", "dejar mi número", "volver mañana", "poner una denuncia", "el pasaporte", "la oficina de objetos perdidos", "volar", "el mostrador", "la última vez"],
+    "rows": [
+      ["el morral","le sac à dos (Colombie)","backpack","El morral tiene dos bolsillos.","Le sac à dos a deux poches.","Nom"],
+      ["la billetera","le portefeuille (Colombie)","wallet","Guardé la tarjeta en la billetera.","J’ai rangé la carte dans le portefeuille.","Nom"],
+      ["el estuche","l’étui","case","¿Alguien encontró el estuche de mis gafas?","Quelqu’un a trouvé l’étui de mes lunettes ?","Nom"],
+      ["el llavero","le porte-clés","key ring","El llavero tiene una foto de mi perro.","Il y a une photo de mon chien sur le porte-clés.","Nom"],
+      ["en la sala de espera","dans la salle d’attente","in the waiting area","Dejé el bolso en la sala de espera.","J’ai laissé mon sac dans la salle d’attente.","Expression"],
+      ["en la cafetería","à la cafétéria","in the cafeteria","Estuve en la cafetería antes de salir.","Je suis passé à la cafétéria avant de partir.","Expression"],
+      ["en el baño","aux toilettes","in the restroom","Creo que dejé el celular en el baño.","Je crois que j’ai laissé mon portable aux toilettes.","Expression"],
+      ["en el avión","dans l’avion","on the plane","¿Puedo buscar mi libro en el avión?","Je peux chercher mon livre dans l’avion ?","Expression"],
+      ["la pérdida","la perte","loss","¿Dónde puedo reportar la pérdida de mi pasaporte?","Où puis-je signaler la perte de mon passeport ?","Nom"],
+      ["el robo","le vol (d’un bien)","theft","Quiero denunciar el robo de mi tarjeta.","Je veux signaler le vol de ma carte.","Nom"],
+      ["robar","voler (dérober)","to steal","Alguien intentó robar mi maleta.","Quelqu’un a essayé de voler ma valise.","Verbe"],
+      ["volar","voler (dans les airs)","to fly","Voy a volar a Bogotá mañana.","Demain, je prends l’avion pour Bogotá.","Verbe"],
+      ["dejar mi número","laisser mon numéro","leave my number","Quiero dejar mi número por si aparece.","Je voudrais laisser mon numéro au cas où on le retrouverait.","Expression"],
+      ["volver mañana","revenir demain","come back tomorrow","¿Puedo volver mañana por la tarde?","Je peux revenir demain après-midi ?","Expression"],
+      ["poner una denuncia","porter plainte","file a report","Necesito poner una denuncia en la estación de policía.","Je dois porter plainte au poste de police.","Expression"],
+      ["la oficina de objetos perdidos","le bureau des objets trouvés","lost and found","¿Dónde queda la oficina de objetos perdidos?","Où se trouve le bureau des objets trouvés ?","Nom"],
+      ["el mostrador","le comptoir","counter","Pregunte en el mostrador de información.","Renseignez-vous au comptoir d’information.","Nom"],
+      ["sin que me diera cuenta","sans que je m’en rende compte","without me noticing","Me robaron la billetera sin que me diera cuenta.","On m’a volé mon portefeuille sans que je m’en rende compte.","Expression"],
+      ["el número de referencia","le numéro de dossier","reference number","¿Me puede dar el número de referencia?","Vous pouvez me donner le numéro de dossier ?","Nom"],
+      ["recuperar","récupérer un bien","recover an item","¿Qué necesito para recuperar mi mochila?","De quoi ai-je besoin pour récupérer mon sac à dos ?","Verbe"],
+      ["una seña particular","un signe distinctif","distinguishing feature","¿Tiene una seña particular?","Est-ce qu’il y a un signe distinctif ?","Expression"],
+      ["la cremallera","la fermeture éclair","zipper","La cremallera está rota.","La fermeture éclair est cassée.","Nom"],
+      ["a mi nombre","à mon nom","in my name","¿Hay algo a mi nombre?","Il y a quelque chose à mon nom ?","Expression"]
+    ],
+    "tips": {
+      "sin que me diera cuenta":"Ici, on peut aussi dire me hurtaron. Hurtar désigne un vol sans violence.",
+      "volar":"Dans les airs, on dit volar. Pour dérober quelque chose, on dit robar.",
+      "robar":"Robar signifie dérober. Volar, c’est se déplacer dans les airs.",
+      "el morral":"En Colombie, on dit souvent morral pour mochila.",
+      "poner una denuncia":"On peut aussi dire presentar una denuncia."
+    },
+    "examples": {
+      "robar":["Es difícil robar una bicicleta con ese candado.","Avec cet antivol, il est difficile de voler un vélo."],
+      "volar":["Las aves pueden volar sobre las montañas.","Les oiseaux peuvent voler au-dessus des montagnes."],
+      "la billetera":["¿Me puede describir la billetera?","Pouvez-vous me décrire le portefeuille ?"],
+      "poner una denuncia":["¿Dónde se puede poner una denuncia?","Où peut-on porter plainte ?"]
+    }
+  }
+]
