@@ -9,6 +9,8 @@
 
 The two runs share 182 targets. Never add the results. The capacity run deliberately selects easy-to-fill records. Neither run measures the percentage of words ready to teach.
 
+See the [5,000-word extension](SCALE-TRIAL.md) for the same first 1,000 targets with inflections and machine translation.
+
 ## What the scripts did
 
 Freeze the list before looking up translations. Rank [ELELex](https://cental.uclouvain.be/cefrlex/static/resources/es/ELELex.tsv) single words by the highest tagged row's combined A1, A2 and B1 document counts, breaking ties alphabetically. Exclude current standalone targets and course verbs. A word can still occur in a lesson sentence or dictionary. Count each spelling once and retain accents. This yielded 464 nouns, 326 verbs, 180 adjectives and 30 adverbs. This test covers one proposed meaning per word. Phrases and other meanings need separate tests.

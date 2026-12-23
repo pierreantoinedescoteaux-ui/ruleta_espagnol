@@ -8,6 +8,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import align_trial as align
+import scale_trial as scale
+import sense_trial as sense
 import bulk_trial as bulk
 import category_trial as ct
 import production_examples as examples
@@ -70,7 +73,14 @@ class AuthoringChecks(unittest.TestCase):
     def test_context_changes_order_without_changing_word(self):
         pairs = [
             ["1", "Una bolsa con hielo reduce el dolor.", "A", "2", "Un sac de glace soulage.", "B"],
-            ["3", "Un vaso de agua con hielo, por favor.", "C", "4", "Un verre avec des glaçons.", "D"],
+            [
+                "3",
+                "Un vaso de agua con hielo, por favor.",
+                "C",
+                "4",
+                "Un verre avec des glaçons.",
+                "D",
+            ],
         ]
         idx = examples.index_pairs(pairs, ["con hielo"])
         neutral = examples.retrieve(idx, "con hielo", [])
@@ -112,7 +122,10 @@ class AuthoringChecks(unittest.TestCase):
 
     def test_longer_expression_and_supporting_noun(self):
         check = ct.pair_checks(
-            [("chivo expiatorio", "Bouc émissaire", "x", "-", None), ("espalda", "Dos", "n", "f", None)]
+            [
+                ("chivo expiatorio", "Bouc émissaire", "x", "-", None),
+                ("espalda", "Dos", "n", "f", None),
+            ]
         )
         self.assertTrue(check("chivo", "Es el chivo expiatorio.", "C’est le bouc émissaire."))
         self.assertFalse(check("chivo", "Es un chivo.", "C’est un bouc."))
@@ -201,6 +214,112 @@ class BulkChecks(unittest.TestCase):
         ]
         self.assertEqual(bulk.collisions(items), {"andar", "caminar"})
         self.assertEqual(bulk.collisions(items[::-1]), {"andar", "caminar"})
+
+
+class ScaleChecks(unittest.TestCase):
+    def test_inflection_keeps_the_dictionary_cue_fixed(self):
+        lookup = {"tombent": "tomber", "crème": "crème"}
+        with patch.object(scale, "lemma", side_effect=lookup.get):
+            self.assertTrue(scale.inflected(("tombent",), ("tomber",)))
+            self.assertFalse(scale.inflected(("tombent",), ("tombé",)))
+            self.assertFalse(scale.inflected(("crème",), ("creme",)))
+            self.assertFalse(scale.inflected(("tombent",), ("tomber", "sur")))
+
+    def test_machine_draft_does_not_claim_a_french_author(self):
+        data = dict(
+            lines={"perro": ["9", "Mira el perro.", "Ana"]},
+            translation={"Mira el perro.": "Regarde le chien."},
+        )
+        readings = [dict(pos="Nom", fr="chien", sources=["WordNet"], synsets=["001-n"], gender="m")]
+        result, kind, _ = scale.find(
+            "perro", readings, [], {"m"}, {"001-n": (5, "dog")}, lambda *_: [], data
+        )
+        self.assertEqual(kind, "translated")
+        self.assertEqual(result["authors"], ["Ana"])
+        self.assertEqual(result["ids"], ["9"])
+        self.assertTrue(result["review"])
+        self.assertEqual(len(result["links"]), 1)
+        self.assertIn("model", result)
+        data["translation"]["Mira el perro."] = "Mira el perro."
+        self.assertFalse(scale.translated_pair(data, "perro"))
+
+    def test_machine_cannot_displace_existing_example(self):
+        rows = []
+        for method, word in [("translated", "can"), ("paired", "perro")]:
+            rows.append(
+                dict(
+                    method=method,
+                    proposal=dict(draft=[word, "chien", "dog", word, "le chien"], sources=["Kaikki"]),
+                )
+            )
+        accepted, stats = scale.select_safe(rows, {})
+        self.assertEqual([r["draft"][0] for r in accepted], ["perro"])
+        self.assertEqual(stats["held"]["conflict"], 1)
+
+    def test_a_matching_cue_can_hide_multiple_senses(self):
+        index = scale.dictionary_senses(
+            [
+                ["libra", "Livre", "n", "f", ["monnaie"]],
+                ["libra", "Livre, mesure de masse", "n", "f", ["poids"]],
+            ]
+        )
+        card = dict(
+            dictionaryReadings=index["libra", "Nom", "livre"],
+            draft=["libra", "livre", "pound", "Una libra de queso.", "Une livre de fromage."],
+            route="review first",
+            path=["Essai"],
+            sharedPrompt=False,
+            missingSlot=False,
+        )
+        self.assertEqual(align.review_step(card, "target"), "split meanings")
+        card["dictionaryReadings"] = ["Livre"]
+        self.assertEqual(align.review_step(card, "target"), "needs topic")
+        card["path"] = ["Sciences", "Poids"]
+        self.assertEqual(align.review_step(card, "rival"), "verify sense")
+        card["sharedPrompt"] = True
+        self.assertEqual(align.review_step(card, "target"), "clarify prompt")
+
+    def test_supporting_word_and_metaphor(self):
+        def warnings(w, es, fr, category="Outils"):
+            return align.example_risks(dict(draft=[w, "", "", es, fr], path=[category]))
+
+        self.assertTrue(
+            warnings(
+                "gato",
+                "El gato sirve para levantar el coche y cambiar una rueda.",
+                "Le chat sert à lever la voiture.",
+            )
+        )
+        self.assertFalse(
+            warnings("gato", "El gato está junto a la rueda.", "Le chat est près de la roue.")
+        )
+        self.assertTrue(
+            warnings(
+                "helecho", "La planta es un helecho.", "L'usine est une fougère.", "Espaces et plantes"
+            )
+        )
+        self.assertTrue(
+            warnings(
+                "lince",
+                "Arturo es un lince con los números.",
+                "Arthur est un lynx avec les chiffres.",
+                "Mammifères",
+            )
+        )
+        self.assertFalse(warnings("lince", "El lince duerme.", "Le lynx dort.", "Mammifères"))
+
+    def test_context_control_and_abstention(self):
+        with patch.object(align, "inflected", return_value=False):
+            block = align.ablations("oscuro", "azul", "bleu", "Es azul oscuro.", "C’est bleu foncé.")
+            self.assertEqual([e[0] for e in block], ["Es azul oscuro.", "Es azul .", "Es oscuro."])
+            self.assertTrue(all(s[i:j] == "bleu" for _, s, i, j in block))
+            self.assertIsNone(align.cue_span("Bleu sur bleu", "bleu"))
+        self.assertEqual(align.support([0, -1, 0]), "target")
+        self.assertEqual(align.support([0, -0.5, 0]), "unclear")
+        self.assertEqual(align.support([0, 0, -1]), "rival")
+        self.assertEqual(align.support([0, None, 0]), "unknown")
+        self.assertEqual(sense.decision(None), "unknown")
+        self.assertEqual(sense.decision(0), "unclear")
 
 
 if __name__ == "__main__":

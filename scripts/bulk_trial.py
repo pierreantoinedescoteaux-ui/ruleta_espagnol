@@ -73,7 +73,7 @@ def gender(v, known):
     return explicit or (next(iter(known)) if len(known) == 1 else None)
 
 
-def propose(word, readings, examples, known, labels, guard, extra):
+def propose(word, readings, examples, known, labels, guard, extra, match=contains):
     # Join on both languages and filter BEFORE cutting the list to two.
     eligible = []
     why = 0
@@ -94,7 +94,7 @@ def propose(word, readings, examples, known, labels, guard, extra):
         if not cue:
             continue
         for pair, es, fr in examples:
-            if not contains(fr, cue):
+            if not match(fr, cue):
                 continue
             why = max(why, 3)
             a, line, author, b, translation, translator = pair
