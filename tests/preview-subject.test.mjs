@@ -41,7 +41,9 @@ for(const [i,term] of [[18,'gym'],[17,'café'],[16,'salsa'],[21,'animaux']]){
       assert.ok(pool.length>=2);
       const flow=createFlow(id,st,options,pack);
       const seen=new Set(),modes=new Set();
-      for(let step=0;step<120;step++){
+      // Mix admits four new terms per ten questions, including a review budget.
+      const limit=Math.max(120,10*Math.ceil(options.cards.length/4)+10);
+      for(let step=0;step<limit;step++){
         const task=flow.next('mix');
         if(task.type==='talk')assert.ok(pool.some(c=>c.es===task.focus));
         else {

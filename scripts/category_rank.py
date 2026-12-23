@@ -26,6 +26,8 @@ BRANCHES = {
 }
 ALIASES = {'Animaux':{'Zoologie'},'Sports et jeux':{'Sport'},'Parties du corps':{'Anatomie'},
            'Émotions':{'Sentiments'},'Meubles':{'Mobilier'},'Insectes':{'Entomologie'}}
+
+
 class Sections(Inventory):
     """Keep numeric curriculum subheadings private. Skip restricted or multiword source items."""
     def handle_starttag(self,tag,attrs):
@@ -114,15 +116,48 @@ def queue(files):
     db.close()
 
 
+def shortlists(pool, limit):
+    """Group an already ranked queue. Repeated evidence must not consume another place."""
+    groups=defaultdict(list)
+    for row in pool:
+        if row['status']=='existing':
+            continue
+        labels=set()
+        if row['path']:
+            labels.add(('dictionary','/'.join(row['path'])))
+        labels.update(('concept',label) for label in row['classes'])
+        labels.update(('curriculum',heading) for heading,_ in row['sections'])
+        if row['pos'] in ('Adjectif','Adverbe','Préposition','Pronom','Conjonction'):
+            labels.add(('grammar',row['pos']))
+        for label in labels:
+            if len(groups[label])<limit:
+                groups[label].append(row)
+    for (method,label),rows in sorted(groups.items()):
+        yield dict(method=method,label=label,candidates=rows)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for k in ('database','subtitles','elelex','a','b','out'):
         parser.add_argument(k,type=Path)
+    parser.add_argument('--shortlists',type=Path,help='Private lists of review candidates by topic')
+    parser.add_argument('--top',type=int,default=20)
     opts=parser.parse_args()
+    if opts.top<1:parser.error('--top needs a positive integer')
+    lists=external(opts.shortlists) if opts.shortlists else None
+    if lists and (lists.exists() or lists==opts.out.resolve()):
+        parser.error('Use a distinct new file for the shortlists')
     out=external(opts.out)
     pool=sorted(queue(opts),key=lambda r:(-r['rank'],r['key']))
     with out.open('x') as fp:
         for item in pool: print(json.dumps(item,ensure_ascii=False),file=fp)
+    if lists:
+        report=Counter()
+        with lists.open('x') as fp:
+            for group in shortlists(pool,opts.top):
+                print(json.dumps(group,ensure_ascii=False),file=fp)
+                report[group['method']]+=1
+        print('Lists with candidates',dict(report))
     print(dict(Counter(row['status'] for row in pool)))
     for field in ('database','subtitles','elelex','a','b'):
         print(field,sha256(getattr(opts,field).read_bytes()).hexdigest())

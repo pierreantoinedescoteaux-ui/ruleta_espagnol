@@ -76,12 +76,15 @@ const variants = {
   hacer:['hacemos','hagamos'], necesitar:['necesito','necesitas'], preferir:['prefiero'],
   querer:['quiero'], parar:['paremos'], descansar:['descansemos'], buscar:['busco'],
 };
+// Use the reviewed article-free form only inside the matching feeling frame.
+const feelingForms=new Map(packs.find(p=>p.id==='feel').groups
+  .find(g=>g.aim==='Nommer une émotion').words.map(([,form,key])=>[key,form]));
 function evidence(pack,option) {
   const lines = [option.es,...(option.alternatives || [])].map(surface);
   const hits = [];
   for (const {es} of pack.items) {
     const forms = [es,...(variants[es] || [])];
-    if (['la alegría','la rabia','la tristeza','el miedo'].includes(es) && option.es.includes('sentí')) forms.push(es.split(' ')[1]);
+    if (pack.id==='feel' && feelingForms.has(es) && lines[0].includes(' sentí ')) forms.push(feelingForms.get(es));
     if (lines.every(text=>forms.some(form=>text.includes(surface(form))))) hits.push(es);
   }
   return hits;

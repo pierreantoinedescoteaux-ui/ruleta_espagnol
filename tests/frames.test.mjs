@@ -7,7 +7,7 @@ import { conjugate } from '../js/conjugate.js';
 import { VERBS } from '../js/verbs.js';
 import { audit, draft } from '../scripts/draft-unit.mjs';
 
-const originals = {run:116, feel:72, coffee:76};
+const originals = {run:116, feel:72+10*3, coffee:76};
 for (const pack of packs) {
   test(pack.title + ' · shared editor and runtime output cover both languages', () => {
     const base = examples(pack.id), rows = variations(pack.id);
