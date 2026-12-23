@@ -242,3 +242,11 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 ## Offline content research
 
 - R128. Compare dictionary links, multilingual vectors and translation scores. Keep exact label recovery separate from the correct sense and a valid paraphrase. Test a changed fact against each paraphrase, allow missing concepts and leave the app and learner records untouched.
+
+## Using the meaning map
+
+[One example across three uses](CONCEPT-PILOT.md#reusing-the-map). Use the same reviewed sense and links for each activity. Check grading separately.
+
+- R129. Ask for a Spanish alternative in context, teach relevant differences in register or region and distinguish a narrower meaning from a synonym. Give independent recall credit only to the expression produced.
+- R130. Generate natural alternatives from the selected sense. Match grammar and usage across the sentence and follow-up. Keep the facts, learning target and branch intact. Fall back to the original wording when no variant fits.
+- R131. Assign categories from sense-specific links during import. Keep topical contexts separate. Test wrist and doll for *muñeca* and leave ambiguous input open. Compare correct, wrong and missing assignments against reviewed placements.

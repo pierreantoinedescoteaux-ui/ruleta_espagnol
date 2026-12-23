@@ -71,7 +71,21 @@ Marian distinguished the sender from the recipient. It still preferred fifty min
 - Give each spelling its language and each meaning its own ID. Link the French theft sense of *voler* to the Spanish theft sense of *robar*. The flight sense links to *volar*. A concept may have several broader concepts.
 - Keep broader and narrower links separate from approved alternatives. *Me robaron la billetera* can report a theft. For *On m’a volé mon portefeuille sous la menace d’un pistolet*, omitting the threat loses required information. Adding a weapon to an unspecified theft invents a fact.
 - Store the prompt’s required roles and facts once per dialogue turn. Examples include sender, recipient, time, quantity, negation and whether a threat was stated. Record which expressions work for that meaning and grammatical pattern. Require a valid paraphrase and a near miss before approving a new rule. Credit the actual form the learner produced.
-- At the next real lesson review, start with an answer the app rejected. Use the shortlist to propose a link, retain its source and leave it unresolved if none fits. Measure corrected rejections and new false accepts before widening the rule. Avoid building a complete language graph up front.
+- Record the source of each suggestion. Leave uncertain links unresolved. For grading, measure corrected rejections and new false accepts before widening a rule.
+
+## Reusing the map
+
+The next question is how much teaching and categorization one reviewed meaning can support. The 913 matches above measured word retrieval. Looking again at the same 1,000 cards, 520 NLLB shared-first proposals had both another Spanish label and a direct broader concept. This counts possible links. It cannot establish how many are natural synonyms, work in conversation or fit a course category.
+
+**Existing example.** Both approaches proposed WordNet 3.0 concept 02769748-n for *la mochila*. It includes *morral* and has *bag* as a parent. The trial’s [reviewed expressions](../js/phrase-variants.js) already connect *la mochila* from hiking and *el morral* from lost property. Neither ranking used the reviewed group as a lookup table. The following are planned uses.
+
+| Use | Check with the same meaning | Evidence to keep |
+|---|---|---|
+| R129 · Synonym practice | Ask in Spanish for another way to say *mochila* in a hiking sentence. Offer a short note on Colombian *morral*. A broad label like *bolsa* does not identify a backpack. | Can the learner produce each expression independently? |
+| R130 · Dialogue variation | Vary *Perdí la mochila negra* and *Perdí el morral negro*. Keep agreement, the identified item and the color consistent in follow-up turns. | Count distinct natural variants that preserve the requested facts. |
+| R131 · Category assignment | Suggest *Bags* from the broader concept. Keep hiking and lost property as separate, potentially overlapping uses. A bag alone does not imply either situation. | On unseen imports, compare assigned categories with reviewed ones. Report wrong placements, missing placements and abstentions separately. |
+
+Keep one shared meaning with links to expressions, their usage and their grammatical forms. An expression can be worth teaching even when it cannot replace another in a particular sentence. Reuse this evidence across activities without granting recall for a word the learner has never produced.
 
 ## Method and replay
 

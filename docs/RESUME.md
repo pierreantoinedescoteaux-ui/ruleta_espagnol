@@ -2,6 +2,8 @@
 
 **[Ritmo 1.51.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Release checks](DELIVERY.md) · [Product requirements](FEATURES.md) · [Selection guide](MECHANISMS.md). The release on main at `ebd8564` replaces 1.45.0 on the same origin. The earlier /cadence/ trial uses a separate save.
 
+**Planned · R129–131.** Use [the backpack example](CONCEPT-PILOT.md#reusing-the-map) to check how one meaning can drive three learning and import features. Keep these separate from the existing answer rules. No further grading benchmark is needed to start that review.
+
 **Offline research · R128.** [The translation encoder test](CONCEPT-PILOT.md) supports ranking word suggestions. Meaning links and equivalent answers still need review. No catalog, grade or deployment changes. Wait for the learner’s app trial before extending dialogue coverage.
 
 **1.53.0 trial · R125–127 · feature/atlas-carnet.** [Visite guidée and Dépannage Internet](BRONZE-GOALS.md#study-imports) join [Objets perdus](BRONZE-GOALS.md#lost-property). 2,111 cards and 63 topics. [Linked meanings](WORD-PIPELINE.md#linked-meanings-in-practice) protect credit when one Spanish form has several uses. Check the [latest results](TEST-STATUS.md) before release. Next, try both situations without choices, change a detail and collect rejected natural replies. Keep the five existing phone checks open until witnessed.

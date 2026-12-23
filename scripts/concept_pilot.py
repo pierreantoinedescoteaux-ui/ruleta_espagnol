@@ -420,6 +420,10 @@ def result_summary(folder, filename="results.jsonl"):
         sum(bool(c["fra"]) for c in choices),
     )
     print(
+        "Proposals with both a parent and an additional Spanish label",
+        sum(bool(c["parents"]) and len(set(c["spa"])) > 1 for c in choices),
+    )
+    print(
         "Graph agreement counts",
         Counter(r["status"] for r in rows if r["combined"] and r["combined"] == r[sense]),
     )

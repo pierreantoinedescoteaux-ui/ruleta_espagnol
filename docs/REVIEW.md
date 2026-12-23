@@ -226,3 +226,9 @@ Each request counts once. Live means available in the installed release. Preview
 ## Offline content research
 
 - **R128 · Documented · Multilingual meaning test** — [Compare lookup, intended meaning and answer grading](CONCEPT-PILOT.md) on the same course snapshot. Try the Pablo and Sara example. Use suggestions for lesson preparation and keep automatic marking separate.
+
+## Using the meaning map
+
+- **R129 · Requested · Spanish synonym practice** — Given *mochila* in a hiking sentence, recall another Spanish expression and check the regional nuance. Track each form separately.
+- **R130 · Requested · Dialogue variety** — Replay a loss report with *la mochila negra* and *el morral negro*. Check that the next turn still describes the same item.
+- **R131 · Requested · Automatic categories** — Import a word with two meanings. Verify each category independently and inspect uncertain links before publication.

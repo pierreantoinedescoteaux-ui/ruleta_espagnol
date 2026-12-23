@@ -36,7 +36,7 @@ Aucun résultat confirmé pour cette version.
 
 | Area | Tracked | Automated passes | Device or review pending | Future |
 |---|---:|---:|---:|---:|
-| Phone requests | 121 | 108 | 5 | 10 |
+| Phone requests | 124 | 108 | 5 | 13 |
 | Core app journeys | 24 | 24 | 0 | 0 |
 | Practice and dialogue · answers 4–8 | 16 | 16 | 0 | 0 |
 | Data and generation | 5 | 5 | 0 | 0 |
@@ -90,7 +90,10 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R126](REVIEW.md?plain=1#L223) · Using another word | Preview | [2026-12-23 · Pass](test-runs/2026-12-23T062353Z-full.md#R126) | — |
 | [R127](REVIEW.md?plain=1#L224) · Two new situations | Preview | [2026-12-23 · Pass](test-runs/2026-12-23T062353Z-full.md#R127) | — |
 | [R128](REVIEW.md?plain=1#L228) · Multilingual meaning test | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T160525Z-review.md#R128) |
+| [R129](REVIEW.md?plain=1#L232) · Spanish synonym practice | Requested | — | — |
 | [R13](REVIEW.md?plain=1#L44) · Replayable conversations | Partial | [2026-12-23 · Examples passed](test-runs/2026-12-23T062353Z-full.md#R13) | — |
+| [R130](REVIEW.md?plain=1#L233) · Dialogue variety | Requested | — | — |
+| [R131](REVIEW.md?plain=1#L234) · Automatic categories | Requested | — | — |
 | [R14](REVIEW.md?plain=1#L45) · Word credit | Partial | [2026-12-23 · Examples passed](test-runs/2026-12-23T062353Z-full.md#R14) | — |
 | [R15](REVIEW.md?plain=1#L25) · Fair grading | Partial | [2026-12-23 · Examples passed](test-runs/2026-12-23T062353Z-full.md#R15) | — |
 | [R16](REVIEW.md?plain=1#L26) · Tap to translate | Partial | [2026-12-23 · Examples passed](test-runs/2026-12-23T062353Z-full.md#R16) | — |

@@ -5,7 +5,7 @@
 
 **Agreed production priorities.** Aim for 50% practical coverage, 30% stronger examples and conversations, and 20% recurring fixes and validation. Try [the two new situations](BRONZE-GOALS.md#study-imports) with a changed detail. Use real rejected answers to decide which new rules are worthwhile. Keep word, sentence and conversation approval separate. The 1.46–1.50 trials are included in 1.51.0.
 
-**Content preparation · [R128](CONCEPT-PILOT.md).** Use existing concept links to suggest alternatives for real rejected answers. Check changed facts before accepting a link. Revisit a larger graph only if it would improve those cases.
+**Shared vocabulary map · [R128 research and R129–131 goals](CONCEPT-PILOT.md#reusing-the-map).** At the next lesson review, follow one meaning through Spanish synonym practice, varied dialogue and automatic category assignment. Check each use separately. Keep grading as a fourth use. The learner’s current phone trial comes first.
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
