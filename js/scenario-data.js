@@ -1,3 +1,4 @@
+import { bronzeGoals } from './bronze-goals.js';
 import { batches } from './content-batches.js';
 import { orderGoals } from './order-goals.js';
 import { grammar as g, line as l } from './exchange.js';
@@ -285,4 +286,4 @@ function pain(pack){
 }
 
 export const goals=[running,coffee,feelings,pain('run'),pain('theme-18'),
-  ...batches.filter(b=>b.pattern==='order').map(b=>orderGoals(b,hours))];
+  ...batches.filter(b=>b.pattern==='order').map(b=>orderGoals(b,hours)),...bronzeGoals];

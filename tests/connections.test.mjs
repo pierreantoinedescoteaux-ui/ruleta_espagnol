@@ -17,7 +17,7 @@ test('a body part can belong to two situations without coupling the rest of the 
   assert.deepEqual(slotTerms({...query,pos:'Adjectif'}),[]);
   assert.deepEqual(slotTerms({...query,context:'coffee'}),[]);
   const hand=uniqueCards.find(c=>c.es==='la mano');
-  assert.deepEqual(contextsFor(hand),[]);
+  assert.deepEqual(contextsFor(hand),['theme-32']);
   assert.ok(slotTerms(query).includes(hand));
   assert.ok(subjectLinks({id:'theme-19'}).contexts.some(c=>c.id==='run'));
   assert.ok(!subjectLinks({id:'theme-18'}).contexts.some(c=>c.id==='theme-29'));

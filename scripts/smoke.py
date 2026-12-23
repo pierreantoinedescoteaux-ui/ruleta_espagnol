@@ -3812,6 +3812,45 @@ def batch_orders(page,url):
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
 
+def foundation_rounds(page,url):
+    # Actual offline lookup, book and three-turn exchanges in both new subjects.
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+      settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0}})""")
+    page.goto(url)
+    page.evaluate('navigator.serviceWorker.register("sw.js").then(()=>true)')
+    page.wait_for_function('navigator.serviceWorker.controller !== null')
+    page.context.set_offline(True)
+    for width,title,lesson in [(320,'À la pharmacie','theme-32-directions'),
+                               (412,'Un sentier fermé','theme-33-detour'),
+                               (320,'Chez moi',''),(412,'La météo','')]:
+        page.set_viewport_size({'width':width,'height':740})
+        page.goto(url)
+        page.reload()
+        page.click('#app-search')
+        page.fill('#global-query',title)
+        page.locator('.find-result').first.click()
+        page.wait_for_selector('.subject-home')
+        assert title in page.locator('dialog[open] header strong').last.inner_text()
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        if not lesson:
+            page.click('.lobby-book')
+            page.wait_for_selector('.tier-book')
+            assert ('el alquiler' if width==320 else 'hace frío') in page.locator('.tier-book').inner_text()
+            continue
+        page.click('.lobby-talk')
+        page.wait_for_selector('.scenario-list')
+        page.click('[data-scenario="'+lesson+'"]')
+        enter_dialogue(page)
+        for turn in range(3):
+            page.click('.exchange-choices-toggle')
+            options=page.locator('.exchange-options .exchange-option')
+            assert options.count()>=2
+            options.nth(turn%2).click()
+        page.click('.exchange-next')
+        page.wait_for_selector('.talk-coverage')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+
+
 def independent(page,url):
     page.set_viewport_size({'width':360,'height':740})
     page.goto(url)
@@ -3941,7 +3980,7 @@ def backup_edges(page,url):
     check(50)
 
 
-CHECKS = [sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+CHECKS = [foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

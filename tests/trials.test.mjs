@@ -16,10 +16,12 @@ import { sprintAvailability } from '../js/sprint-plan.js';
 import { assessTurn } from '../js/flow-feedback.js';
 
 const trials=[
-  [29,hikingTopic,19,'hiking',['randonnée','rando','hiking','senderismo']],
+  [29,topics[29],20,'hiking',['randonnée','rando','hiking','senderismo']],
   [30,meetingTopic,20,'meeting',['faire connaissance','meeting people','conocer gente']],
 ];
 test('trial titles and shortcuts preserve older lists, word links and guided venues',()=>{
+  assert.deepEqual(topics[29].items.slice(0,19), hikingTopic.items);
+  assert.equal(topics[29].items.at(-1),topics[33].items.find(c=>c.es==='el desvío'));
   for(const [index,topic,count,role,aliases] of trials){
     assert.equal(topics[index],topic);
     assert.equal(topic.items.length,count);

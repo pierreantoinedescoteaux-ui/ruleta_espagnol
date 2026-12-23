@@ -215,3 +215,9 @@ In a learner-facing explanation show the Spanish name, a plain French label and 
 R113–116 add [repeatable counterexamples](EDGE-CASES.md). Dictionary rows keep spelling, gloss and word class. An article must never force one of several compatible meanings. With reviewed context, the translation and incidental evidence must agree per occurrence. If ambiguous, show alternatives and withhold attribution. An explicitly selected card remains a valid practice target. Test each new meaning beside an existing one.
 
 A retry cannot block the rest of a review, erase assistance or award duplicate progress. A failed import must leave both the active learner and the next export unchanged. Reopen the same path after a failure and test a successful retry.
+
+## Everyday Spanish · 1.50.0
+
+- R103, R110 and R117. A learner should be able to practise the [13 broad priorities](A1-A2.md) and ordinary multiword uses offline. Each active sense needs a bilingual example, type, category, stable progress and a working route. Reusing *el desvío* must preserve its history. *El vino tinto* must not teach coffee.
+- R118. The [pharmacy and detour conversations](BRONZE-GOALS.md) have three decisions each. Test both endings and a changed destination on replay. Further levels remain separate authoring work.
+- R112 and R119. Each A1 and A2 goal has two [situations](COMPETENCIES.md). Keep one history per goal and distinguish a fresh use on a different day from an assisted attempt. Preserve legacy records. Neither a list match nor a correct typed response certifies a speaking level.

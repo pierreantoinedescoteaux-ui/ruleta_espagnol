@@ -126,7 +126,7 @@ export const cardAliases = new Map([['el pie', 'feet|pies|pieds|los pies|les pie
 const cards = new Set(uniqueCards);
 topics.forEach((topic, group) => {
   add({kind:'topic', group, title:topic.title, subtitle:'Lexique · ' + topic.items.length + ' fiches'},
-    subjectAliases[group] || (group===7 ? extraLabels[group] : undefined), topic.intro || '', subjectAliases[group] ? 14 : 4);
+    subjectAliases[group] || topic.aliases || (group===7 ? extraLabels[group] : undefined), topic.intro || '', subjectAliases[group] || topic.aliases ? 14 : 4);
   topic.items.forEach((card, item) => {
     // A shared card can now occur in two topics by reference.
     if (!cards.delete(card)) return;
@@ -288,10 +288,14 @@ const sameCards = (a,b) => a && b && a.length===b.length && a.every(item=>b.incl
 // Resolve aliases before deduplicating the compact list. Keep the original
 // catalog, filtered lists and exact card indices available to the lexicon.
 const subjectHits=new Map(topics.map((topic,i)=>[topic.pack || 'theme-'+i,topicHits.get(i)]));
+// A new subject may lend its name to a narrower category. Exact title
+// searches should open the complete subject. Explicit filters stay available.
+const titledTopics=new Map(topics.flatMap((t,i)=>t.aliases?[[clean(t.title),topicHits.get(i)]]:[]));
 function subjectResult(hit,text){
   if(hit.item!=null || hit.pos)return hit;
+  if(hit.kind==='collection' && clean(hit.title)===text && titledTopics.has(text))hit=titledTopics.get(text);
   let id=groups.get(hit.collection)?.pack || topics[hit.group]?.pack;
-  if(hit.group===19)id='theme-19';
+  if(hit.group===19 || hit.group===29 || topics[hit.group]?.aliases)id='theme-'+hit.group;
   // Courir ensemble is also a step in the old Gym itinerary. Its next
   // step is strength training, so generic running searches use the topic.
   const talk=hit.kind==='mode' && hit.mode==='talk' && hit.slug==='gym' && /\b(running|course)\b/.test(text);

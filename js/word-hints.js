@@ -8,7 +8,7 @@ import { wordGroups } from './word-building.js';
 
 const clean = value => (value || '').normalize('NFC').toLowerCase().trim().replace(/\s+/g,' ');
 const article = /^(el|la|los|las|un|una|unos|unas) (.+)$/;
-const feminineWithEl = /^(?:agua|águila|alma|arma|área|aula|ala|acta|hambre|hacha|haba|hada|ave|ancla|arpa|ágora|asma|alba|aura|alga)(?: |$)/;
+const feminineWithEl = /^(?:agua|águila|alma|arma|área|aula|ama|ala|acta|hambre|hacha|haba|hada|ave|ancla|arpa|ágora|asma|alba|aura|alga)(?: |$)/;
 const schoolNouns = new Map();
 for (const {es,fr} of uniqueCards) {
   const match = clean(es).match(article);

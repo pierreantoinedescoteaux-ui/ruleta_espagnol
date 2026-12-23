@@ -1,6 +1,7 @@
-import { batches } from '../js/content-batches.js';
+import { batches } from '../js/learning-batches.js';
 import { application, readPlace } from '../js/lesson.js';
 import { natureGroups } from '../js/nature.js';
+import { metadata } from '../js/taxonomy.js';
 import { directions } from '../js/directions.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -104,7 +105,7 @@ test('new gym visits open social practice, saved equipment and social rounds sti
 
 test('new nature topics support all six quiz directions and bilingual examples', () => {
   const active=topics.slice(19,22);
-  assert.deepEqual(active.map(g=>g.items.length),[20,20,8]);
+  assert.deepEqual(active.map(g=>g.items.length),[20,20,24]);
   assert.equal(natureGroups.length, 3);
   for (const [i,group] of active.entries()) {
     const base=natureGroups[i];
@@ -117,5 +118,18 @@ test('new nature topics support all six quiz directions and bilingual examples',
       assert.doesNotMatch(item.example, /\s[?!]/);
       assert.ok(uniqueCards.includes(item));
     }
+  }
+});
+
+test('earlier music placement preserves the four original dance meanings and categories',()=>{
+  for(const es of ['la salsa','la cumbia','la bachata','el merengue']){
+    const added=topics[16].items.find(c=>c.es===es);
+    const source=topics.find(g=>g.pack==='coffee').items.find(c=>c.es===es);
+    assert.ok(source,es);
+    assert.equal(added,source);
+    const {category,family,tags}=metadata(added);
+    assert.equal(category,'Parler de musique');
+    assert.equal(family,'Vie sociale');
+    assert.ok(tags.includes(topics[16].title));
   }
 });

@@ -114,7 +114,7 @@ export function createFlow(id, st, options={}, customPack=null) {
   // Keep manual Mix and social exchanges on their existing planners.
   const recipes=customPack && !customPack.reviewOnly && !customPack.practiceItems
     ? scenariosFor(id).filter(d=>d.focusSlot) : [];
-  const recipe=()=>recipes.find(d=>d.level===(level || 3));
+  const recipe=()=>level ? recipes.find(d=>d.level===level) : recipes.at(-1);
   const offered=new Set();
   let mixTurn=0, introduced=0, relatedUsed=false, fasterRequested=false, later, pending;
   const presented=new Set(), intake=new Map();

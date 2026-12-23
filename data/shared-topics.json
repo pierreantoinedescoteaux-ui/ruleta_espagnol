@@ -1,0 +1,47 @@
+[
+  {
+    "unit": "theme-14",
+    "title": "Au restaurant",
+    "kind": "extend",
+    "reuse": [
+      "la sopa",
+      "la ensalada"
+    ],
+    "rows": []
+  },
+  {
+    "unit": "theme-17",
+    "title": "Au café à Cartagena",
+    "kind": "extend",
+    "reuse": [
+      "el chocolate",
+      "el sándwich",
+      "las galletas",
+      "el queso"
+    ],
+    "rows": []
+  },
+  {
+    "unit": "theme-29",
+    "title": "Randonnée en groupe",
+    "kind": "extend",
+    "reuse": [
+      "el desvío"
+    ],
+    "rows": []
+  },
+  {
+    "unit": "theme-31",
+    "title": "Au marché",
+    "kind": "extend",
+    "reuse": [
+      "la manzana",
+      "la naranja",
+      "la zanahoria",
+      "la lechuga",
+      "el tomate",
+      "la cebolla"
+    ],
+    "rows": []
+  }
+]

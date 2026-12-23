@@ -1,0 +1,78 @@
+[
+  {
+    "unit":"theme-32",
+    "title":"À la pharmacie",
+    "intro":"Dis où tu as mal et depuis quand. Demande où trouver un centre de santé ouvert.",
+    "aliases":"pharmacie|farmacia|droguería|malade|santé|dolor|médecin|pharmacy",
+    "path":["Sport et santé","À la pharmacie"],
+    "reuse":["la muñeca","la rodilla","el tobillo","la garganta","la mano","el codo","doler","la cabeza","el cuerpo","abierto","cerrado","el parque"],
+    "rows":[
+      ["la farmacia","la pharmacie","the pharmacy","¿A qué hora abre la farmacia?","À quelle heure ouvre la pharmacie ?","Nom","Pharmacie"],
+      ["la droguería","la pharmacie (en Colombie)","the drugstore","En Colombia compré el medicamento en la droguería.","En Colombie, j’ai acheté le médicament à la pharmacie.","Nom"],
+      ["el centro de salud","le centre de santé","the health center","¿Dónde queda el centro de salud?","Où se trouve le centre de santé ?","Nom"],
+      ["el hospital","l’hôpital","the hospital","¿Está cerca el hospital?","L’hôpital est près d’ici ?","Nom"],
+      ["desde ayer","depuis hier","since yesterday","Tengo tos desde ayer.","Je tousse depuis hier.","Expression"],
+      ["desde esta mañana","depuis ce matin","since this morning","Me duele la garganta desde esta mañana.","J’ai mal à la gorge depuis ce matin.","Expression"],
+      ["el médico","le médecin","the doctor","¿Hoy atiende el médico?","Le médecin reçoit aujourd’hui ?","Nom","Docteur et doctoresse, médecin"],
+      ["la receta","l’ordonnance médicale","the prescription","Aquí tiene la receta del médico.","Voici l’ordonnance du médecin.","Nom","Ordonnance, prescription"],
+      ["el medicamento","le médicament","the medication","Busco el medicamento de esta receta.","Je cherche le médicament sur cette ordonnance.","Nom"],
+      ["el dolor","la douleur","the pain","¿Cuándo empezó el dolor?","Quand la douleur a-t-elle commencé ?","Nom","Douleur, mal, peine"],
+      ["la fiebre","la fièvre","the fever","Ya me bajó la fiebre.","Ma fièvre a baissé.","Nom","Fièvre"],
+      ["la tos","la toux","the cough","No se me quita la tos.","Ma toux ne passe pas.","Nom","Toux"],
+      ["la pastilla","le comprimé","the tablet","¿De qué color es la pastilla?","De quelle couleur est le comprimé ?","Nom","Comprimé"],
+      ["el síntoma","le symptôme","the symptom","¿Cuál es el síntoma principal?","Quel est le symptôme principal ?","Nom","Symptôme"],
+      ["la cita","le rendez-vous","the appointment","Tengo la cita a las tres.","J’ai rendez-vous à trois heures.","Nom","Rendez-vous"],
+      ["el termómetro","le thermomètre","the thermometer","¿Me presta el termómetro?","Vous me prêtez le thermomètre ?","Nom","Thermomètre"]
+    ],
+    "examples":{
+      "la farmacia":["¿La farmacia está abierta todavía?","La pharmacie est encore ouverte ?"],
+      "la droguería":["¿Hay un cajero cerca de la droguería?","Il y a un distributeur près de la pharmacie ?"],
+      "el centro de salud":["El centro de salud cierra a las seis.","Le centre de santé ferme à six heures."],
+      "el hospital":["El hospital queda frente al parque.","L’hôpital se trouve en face du parc."],
+      "desde ayer":["Me duele la muñeca desde ayer.","J’ai mal au poignet depuis hier."],
+      "desde esta mañana":["Tengo fiebre desde esta mañana.","J’ai de la fièvre depuis ce matin."],
+      "el médico":["¿A qué hora llega el médico?","À quelle heure arrive le médecin ?"],
+      "la receta":["Dejé la receta en casa.","J’ai laissé l’ordonnance à la maison."],
+      "el medicamento":["¿Cuánto cuesta el medicamento?","Combien coûte le médicament ?"],
+      "el dolor":["El dolor sigue aquí, en la rodilla.","J’ai toujours mal ici, au genou."],
+      "la fiebre":["¿Cuándo empezó la fiebre?","Quand la fièvre a-t-elle commencé ?"],
+      "la tos":["La tos no me deja dormir.","La toux m’empêche de dormir."],
+      "la pastilla":["La pastilla es muy grande.","Le comprimé est très gros."],
+      "el síntoma":["La tos fue el síntoma más fuerte.","La toux a été le symptôme le plus marqué."],
+      "la cita":["¿Puedo cambiar la cita?","Je peux déplacer le rendez-vous ?"],
+      "el termómetro":["El termómetro está en el baño.","Le thermomètre est dans la salle de bain."]
+    }
+  },
+  {
+    "unit":"theme-33",
+    "title":"Un sentier fermé",
+    "intro":"Demande si le passage est ouvert. Trouve un autre itinéraire pour rejoindre la cascade.",
+    "aliases":"sentier fermé|sendero cerrado|détour|desvío|randonnée|itinéraire|trail closure|detour",
+    "path":["Nature","Randonnée","Un sentier fermé"],
+    "reuse":["el camino","el puente","el sendero","la subida","la bajada","la cascada","la ruta corta","la ruta larga","el cruce","la señal","pasar","la lluvia","por la mañana","por la tarde","abierto","cerrado"],
+    "rows":[
+      ["el desvío","le détour","the detour","¿Dónde empieza el desvío?","Où commence le détour ?","Nom"],
+      ["el mapa","la carte géographique","the map","¿Me lo muestra en el mapa?","Vous me le montrez sur la carte ?","Nom","Carte, plan"],
+      ["el pueblo","le village","the village","Podemos pasar por el pueblo.","On peut passer par le village.","Nom","Village, localité, ville de taille réduite ou moyenne"],
+      ["el refugio","le refuge","the shelter","Vamos a esperar en el refugio.","On va attendre au refuge.","Nom","Refuge"],
+      ["la carretera","la route","the road","El sendero termina en la carretera.","Le sentier débouche sur la route.","Nom","Route, autoroute, chemin"],
+      ["la curva","le virage","the bend","Hay una señal después de la curva.","Il y a un panneau après le virage.","Nom"],
+      ["a la derecha","à droite","to the right","La cascada queda a la derecha.","La cascade est à droite.","Expression","À droite"],
+      ["a la izquierda","à gauche","to the left","Siga por el camino a la izquierda.","Suivez le chemin à gauche.","Expression","À gauche"],
+      ["cruzar","traverser","to cross","¿Puedo cruzar el puente?","Je peux traverser le pont ?","Verbe","Traverser"],
+      ["el permiso","l’autorisation","the permission","¿Dónde pido el permiso para entrar?","Où demander l’autorisation d’entrer ?","Nom","Permission"]
+    ],
+    "examples":{
+      "el desvío":["¿Cuánto tiempo se tarda por el desvío?","Combien de temps ça prend par le détour ?"],
+      "el mapa":["En el mapa hay dos caminos.","Il y a deux chemins sur la carte."],
+      "el pueblo":["El pueblo está al otro lado del río.","Le village se trouve de l’autre côté de la rivière."],
+      "el refugio":["¿A qué hora abre el refugio?","À quelle heure ouvre le refuge ?"],
+      "la carretera":["¿Hay que cruzar la carretera?","Il faut traverser la route ?"],
+      "la curva":["El puente queda antes de la curva.","Le pont se trouve avant le virage."],
+      "a la derecha":["En el cruce, gire a la derecha.","Au croisement, tournez à droite."],
+      "a la izquierda":["El refugio está a la izquierda del camino.","Le refuge est à gauche du chemin."],
+      "cruzar":["Para llegar al pueblo hay que cruzar el río.","Pour arriver au village, il faut traverser la rivière."],
+      "el permiso":["¿Tiene el permiso para subir?","Vous avez l’autorisation de monter ?"]
+    }
+  }
+]

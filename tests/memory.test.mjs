@@ -113,7 +113,12 @@ test('a one-word band keeps the chosen target and still supports choice and reca
 test('all supported standalone verbs reach search, the open roster and memory conjugation',()=>{
   const st=load();
   const supported=uniqueCards.filter(c=>metadata(c).pos==='Verbe' && resolveVerb(c.es,c));
-  assert.equal(supported.length,103);
+  // New standalone verbs must enter the shared tools. Reflexive forms,
+  // impersonal weather verbs and multiword cues need their own paradigms.
+  const unsupported=uniqueCards.filter(c=>metadata(c).pos==='Verbe' && !resolveVerb(c.es,c));
+  for(const {es} of unsupported)assert.ok(/^[\p{L}]+[aeií]rse$/u.test(es) ||
+    ['asistir a','llover','nevar'].includes(es),es);
+  assert.ok(supported.length>=129);
   assert.deepEqual(new Set(catalogVerbs.map(v=>v.inf)),new Set(supported.map(c=>c.es)));
   for(const card of supported)assert.ok(suggestions(card.es).some(h=>h.inf===card.es),card.es);
   const imported=createCard({es:'hervir',fr:'bouillir',pos:'Verbe'},null,[]);

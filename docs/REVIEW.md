@@ -182,14 +182,14 @@ Each request counts once. Live means available in the installed release. Preview
 ## Toward intermediate Spanish · 1.49.0 preview
 
 - **R102 · Documented · Intermediate curriculum** — [Plan](INTERMEDIATE.md) a small number of broad units with speaking goals from A1 through B1, then B2. Show checks for real communication and keep map size manageable.
-- **R103 · Partial · Category foundations** — [C03 and C08](FOUNDATION-PILOT.md) each cover 20 meanings in the preview. Audit the other vocabulary groups before applying the target to them.
+- **R103 · Preview · Category foundations** — Check [the 13 priority categories](A1-A2.md). Each should lead to at least 20 distinct playable meanings. A smaller specialist filter can keep its natural size.
 - **R104 · Preview · Word difficulty evidence** — Run the [reading evidence scan](DATA-ENRICHMENT.md) over the dictionary without assigning mastery, inserting cards or confusing homonyms.
 - **R105 · Requested · Stable meaning IDs** — Group a word’s meanings for search. Keep separate stable identities, category links, dialogue permissions and progress per meaning when glosses change.
 - **R106 · Requested · Growing foundations** — Distinguish the original medal and current coverage as vocabulary changes. Decide how to treat new core requirements before changing earned results.
 - **R107 · Requested · Load on demand** — Measure startup and offline use before splitting content. Search must keep finding unopened units.
 - **R108 · Preview · Bilingual verb explanations** — In Verbes → Verbes en contexte, read the French purpose, Spanish name and a translation. Compare *estoy estudiando*, *llevo dos horas estudiando* and *entiendo*.
 - **R109 · Partial · Verb coverage** — Practise the [imperfect](INDEPENDENT.md) in the shared engine. Three usefulness groups include sentence practice for 12 constructions. Six have full tables. Other constructions still need broader examples, delayed transfer tests and appropriate grading.
-- **R110 · Requested · Expansion sequence** — After the small trial, add two or three contexts and 100–200 useful meanings in batches. Prove a different dialogue goal with explicit role and agreement checks. Keep vocabulary with good sentence practice usable while dialogues catch up.
+- **R110 · Preview · Expansion sequence** — Test [two new contexts](BRONZE-GOALS.md), agreement, branches and ordinary word practice outside a dialogue. Check each [reviewed batch](A1-A2.md) for repeated IDs and missing translations before activating it.
 - **R111 · Preview · Meaning counts** — Reproduce the [count sheet](MEANING-COUNTS.md). Check category paths, dictionary senses, level clues, candidate senses and active cards separately. Compare six and ten source branches.
 - **R112 · Partial · A1 and A2, then B1** — Open Objectifs. Try listening offline, respond without seeing a model, compare and check saved results. [Coverage](COMPETENCIES.md) includes five skills and eight themes per band, with gaps in sustained interaction, authentic listening and transfer to unfamiliar situations.
 
@@ -199,3 +199,9 @@ Each request counts once. Live means available in the installed release. Preview
 - **R114 · Preview · Review and assistance** — Keep missing the same few words in Mémoire. Later cards must still appear. In Objectifs, reveal a model and retry immediately. Copying it must stay assisted. Check valid variants and accent near misses.
 - **R115 · Preview · Failed restore** — With existing progress, try an invalid backup and a storage failure. The screen, export and stored profile must keep the previous progress. Restore capacity and retry the same valid file.
 - **R116 · Preview · Default edge checks** — Use the [risk matrix](EDGE-CASES.md) for every change. Test counterexamples and recovery across shared features, fix reproducible failures and rerun. Keep phone observations separate.
+
+## Everyday Spanish · 1.50.0 preview
+
+- **R117 · Preview · Practical vocabulary** — Search *Chez moi*, *La météo* or *Pays et langues*. Open the book, try a sentence and revisit a familiar word in a second subject. Check a saved first level after updating. [Scope and gaps](A1-A2.md).
+- **R118 · Preview · Two Bronze exchanges** — From search or the map, try *À la pharmacie* and *Un sentier fermé* offline. Change an answer on replay. The destination should follow the request. [Examples](BRONZE-GOALS.md).
+- **R119 · Preview · A second situation** — In *Objectifs*, do Situation 1 independently. Return another day for Situation 2. Repetition, help and simply looking at a model must not pass the second check. [Objectives](COMPETENCIES.md).

@@ -3,7 +3,7 @@ import { readFileSync,statSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { scenariosFor } from '../js/scenario-engine.js';
-import { batches } from '../js/content-batches.js';
+import { batches } from '../js/learning-batches.js';
 import { topics } from '../js/catalog.js';
 import { collections,metadata } from '../js/taxonomy.js';
 import { keyFor } from '../js/stars.js';

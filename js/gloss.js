@@ -16,6 +16,14 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  web:'web (site ou page Internet)', vídeo:'vidéo', eme:'nom de la lettre M', peatonal:'piétonne',
+  olas:'vagues', primer:'premier (devant un nom masculin)', sevilla:'Séville',
+  pon:'mets (poner)', bancaria:'bancaire', recojo:'je récupère (recoger)',
+  escríbelo:'écris-le (escribir)', pérez:'nom de famille', mesero:'serveur',
+  res:'bœuf (viande)', madrid:'Madrid, capitale de l’Espagne', rodajas:'tranches / rondelles',
+  pásame:'passe-moi (pasar)', mangos:'mangues / manches', pétalos:'pétales',
+  primos:'cousins', demoro:'je mets du temps (demorar)', garcía:'nom de famille',
+  pizzas:'pizzas', ayudarme:'m’aider (ayudar)',
   // Everyday objectives. Keep verbs and attached pronouns together.
   cambiarlo:'cambiar + lo · le changer', caminatas:'randonnées, marches', club:'club',
   conmovió:'conmover · a ému', decidió:'decidir · a décidé', decidí:'decidir · j’ai décidé',

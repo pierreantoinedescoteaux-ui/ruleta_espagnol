@@ -1,7 +1,7 @@
 // Exercise the actual runtime recipes. A slot is a phrase or a word in a
 // role, never a claim that each token in a phrase has just one translation.
 import assert from 'node:assert/strict';
-import { batches } from '../js/content-batches.js';
+import { batches } from '../js/learning-batches.js';
 import { goals } from '../js/scenario-data.js';
 import { generateScenario } from '../js/scenario-engine.js';
 import { sentenceCards } from '../js/sentence-memory.js';

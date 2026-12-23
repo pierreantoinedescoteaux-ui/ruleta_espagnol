@@ -47,7 +47,14 @@ test('production inventory distinguishes implemented practice from candidate lin
   assert.deepEqual(quantities.production.roles,['sets']);
   assert.ok(quantities.production.cached);
   const daily=inspect('Mon quartier et mes proches');
-  assert.equal(daily.production.prompts,190);
+  assert.equal(daily.production.prompts,264);
+  assert.deepEqual(daily.production.uncovered,[]);
+  const weather=inspect('La météo');
+  assert.deepEqual(weather.production.uncovered,[]);
+  assert.deepEqual(weather.production.noTable,['llover','nevar']);
+  const greetings=inspect('Au quotidien en Colombie');
+  assert.ok(greetings.roles.includes('meeting'));
+  assert.deepEqual(greetings.production.roles,[]);
   assert.deepEqual(daily.production.roles,['introductions']);
   assert.ok(daily.production.cached);
   assert.ok(inspect('Course à pied').production.verbCount>0);

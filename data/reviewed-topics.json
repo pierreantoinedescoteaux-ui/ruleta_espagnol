@@ -12,7 +12,7 @@
   {
     "id": "theme-2",
     "title": "Du français à l’espagnol",
-    "fingerprint": "16bbf9a6079fef77dea9b1d6545bdb499d21496ce381e9fc8388fa9a6256630f"
+    "fingerprint": "b0e31944f0ad2d9e923b070b83d6f5b9fe62d30bb0f576f2e427f3e8b3bd86b9"
   },
   {
     "id": "theme-3",
@@ -22,7 +22,7 @@
   {
     "id": "theme-4",
     "title": "Au quotidien en Colombie",
-    "fingerprint": "896d267b6c9f7b673e57184f605ccfbbb3b71e25b29c1f6fbf2e2704c1f65670"
+    "fingerprint": "3ccc9b6e02cd3b4f3063b39afa22f52db873baffea2d9da4d5422bef2bbed3f2"
   },
   {
     "id": "theme-5",
@@ -37,17 +37,17 @@
   {
     "id": "theme-7",
     "title": "Les verbes de A à Z",
-    "fingerprint": "25498f9294dd1b77e9c1a177ea75b5fed77a438e7f7f4d87e45cf9c4a63eb677"
+    "fingerprint": "210478a25ca6ea444a688f5acb091be31ebdf77d5d5b2579b3b3c646b60dff89"
   },
   {
     "id": "theme-8",
     "title": "Du verbe au nom",
-    "fingerprint": "f66951eab458017a9dc395b1973230e2623c3dc1c2fd8d79d272af15ff5f0beb"
+    "fingerprint": "a02d9486b7d1d918fdbf426b5b0c3093008a7d0c941ec8ddd5abde6580abdb4c"
   },
   {
     "id": "theme-9",
     "title": "Qui, quoi ou quel lieu ?",
-    "fingerprint": "b60e5b8cd04ceb6908c41ce1163d217d2eff43238542bb8e6a8ddccce8662f66"
+    "fingerprint": "74abf8448c95650319889ce84de3705f697e62f57dd7734494c90293723ef552"
   },
   {
     "id": "theme-10",
@@ -72,47 +72,47 @@
   {
     "id": "theme-14",
     "title": "Au restaurant",
-    "fingerprint": "35d662a2617b123f27faf2709bbcc6866f0591a1ca7a890d4e412aefe930807c"
+    "fingerprint": "4e257937125ca24e3419169e578c4285bc9ad0fcd447347c86b4f3c3a2cba1ec"
   },
   {
     "id": "theme-15",
     "title": "Dans les transports",
-    "fingerprint": "c57b950150f6feb39c348387611c4144e0af5ae36fa464ef9b70134e0969b812"
+    "fingerprint": "7c9c25e048b9b4e163c2531f69f76da7f14dbb323cb83a37b6f3fbfe80f5353f"
   },
   {
     "id": "theme-16",
     "title": "Une soirée salsa à Cali",
-    "fingerprint": "aabd032d43a091d5456e6b92c10e1d213b73f773d68103507c765c8014fa6278"
+    "fingerprint": "c0f6b02b33368f74271b5790f985f5f4a77fab442cf85c081d09d8596aa17703"
   },
   {
     "id": "theme-17",
     "title": "Au café à Cartagena",
-    "fingerprint": "378792e020b038bd177829c9f23dbbbf741b3679001c6e68bd2920c99e87ce86"
+    "fingerprint": "0c7d978ff04029358e5dd33276cea40736dbc52511a0ad34baf597d1feb4d2fe"
   },
   {
     "id": "theme-18",
     "title": "À la salle de sport",
-    "fingerprint": "35d93fa6bb0999e5cf698a3518187c94c8abe2a06a00e248ccfe19603df2e577"
+    "fingerprint": "42a6fbefcd9df665ebfd9e6c3b7653d4c844a5a0a9406b9b6aa49fa1b5c78fbc"
   },
   {
     "id": "theme-19",
     "title": "Le corps en mouvement",
-    "fingerprint": "4136d3635592cf402d13644fb66f07a10b246674c4f3e8e22148145f73996908"
+    "fingerprint": "98801cb194f38a8918fbf6ed4279d977728e38592018fbc68d9213b2365c29fa"
   },
   {
     "id": "theme-20",
     "title": "Paysages et sentiers",
-    "fingerprint": "9a8f79aa779ab815e6e8c6c7511a4d7aa91e4ed009e884f5ca5720a6dd874e6e"
+    "fingerprint": "a83397777f33c976aae5e83500ae01af8992cd41e09da1d05d45a15ed69d7c4c"
   },
   {
     "id": "theme-21",
     "title": "Animaux de Colombie",
-    "fingerprint": "50925d75c1decd5cd8776f858a12bf89781c391226147eb4cb5c30e8108807fb"
+    "fingerprint": "51dfed2b88a268049ed24a23c5c6ae5346cbd3c396b6c994cea07203bdf4375d"
   },
   {
     "id": "theme-22",
     "title": "Course à pied",
-    "fingerprint": "451b2ac23a1d5670a4e0fc68f77009122b07ffbb43268810f8caae8e934b6dd0"
+    "fingerprint": "d4da517fdde90a00bb652704f2cb4214c77514c7e5eacd7f46205325533f5f5b"
   },
   {
     "id": "theme-23",
@@ -122,7 +122,7 @@
   {
     "id": "theme-24",
     "title": "Au café",
-    "fingerprint": "cf58e571290ee3bec58f27970f13cf032a652b97082ceb9d6046b86d3126c418"
+    "fingerprint": "5d6c5adf41fb894c6c6353ab13af60ab3075bbeda4faeaab443d5b55bc7e745d"
   },
   {
     "id": "theme-25",
@@ -137,46 +137,151 @@
   {
     "id": "collection-plein-air",
     "title": "En plein air",
-    "fingerprint": "4593217a7ede608a32c4920559b4be95b77d3157b29d253cc04521579850e0e1"
+    "fingerprint": "e46fe8d397d9ed5ec44f64f3568e9d179796ebf151ae308a7ea64851d02650fe"
   },
   {
     "id": "collection-mouvement",
     "title": "Verbes de mouvement",
-    "fingerprint": "e03e81ccafd2f4efa981e2f96f8f50cea2e9886ceec4ba714375c3f509038e3a"
+    "fingerprint": "1581dd2061b577dbc1822025128a13f035d3f00127a5198d41fcf2bff293fbd7"
   },
   {
     "id": "collection-course",
     "title": "Courir ensemble",
-    "fingerprint": "beaf734aa4a0b5b3e44e031df6b6d0a39dc78bbd504ac1695b825d8ee97bcd24"
+    "fingerprint": "1053db84dd541c44f01cb3a61089f2acdf302a0b75370782db048352b6b1bf79"
   },
   {
     "id": "theme-26",
     "title": "Heure et durée",
-    "fingerprint": "832689737892dbf93c91b6c3fe5074aba854432a794d297d20113e3bbd0a4122"
+    "fingerprint": "6df6f4ef22953bb81bc6a10da6e127ede6d54f913bccb1678d366d74a8e57f60"
   },
   {
     "id": "theme-27",
     "title": "Nombres et quantités",
-    "fingerprint": "ff5e797580e6767e96b84eb8ca26c3765efe20be25bc7cca2b4b5935f2b3920c"
+    "fingerprint": "2712e49a424c4913440dbb089e866befae74e2f28e83913c8b6daca352896511"
   },
   {
     "id": "theme-28",
     "title": "Mon quartier et mes proches",
-    "fingerprint": "95a41af2384dbc009efe21094ebffb740cfab9d2aa3bd2450e9452cdafb9afc6"
+    "fingerprint": "4429ad87b77b0898bf093c6582f6d0e6bbee0f34315487a4ce1d46500e96c14e"
   },
   {
     "id": "theme-29",
     "title": "Randonnée en groupe",
-    "fingerprint": "91032e87f3428bd64c34493f88e7ab5deb7a08b73815fe386e3ead928d95a982"
+    "fingerprint": "992a7af2fcb92a99a6c1f50f1ca5fba389cd708aea519608559ea201e324858d"
   },
   {
     "id": "theme-30",
     "title": "Faire connaissance à Cali",
-    "fingerprint": "e649b7ed8abd9d79a341dc256746485672873bee08e6aacde20cce2d33c9a2f7"
+    "fingerprint": "50225c940715f5e55d29cb2276e4de1ed5ee4c23315871dc9d0a4afad52cb67d"
   },
   {
     "id": "theme-31",
     "title": "Au marché",
-    "fingerprint": "57f14c19d13d6f3ab86fbbf1530115e947cb222bf35e6caf79f6d18767f42c42"
+    "fingerprint": "cc7fb84bb83add8536a2b543644d81d9972b420d8f9fcc1f2940269ab9fbff13"
+  },
+  {
+    "id": "theme-32",
+    "title": "À la pharmacie",
+    "fingerprint": "62811651499529221c30f81ae91f92420ebb50cf89bbb5ce96de515994f63913"
+  },
+  {
+    "id": "theme-33",
+    "title": "Un sentier fermé",
+    "fingerprint": "371c71d8d052d3ce3a80966eee7c935a63b7417af905f4321a52b2b86a9ee48a"
+  },
+  {
+    "id": "theme-34",
+    "title": "Pays et langues",
+    "fingerprint": "00e11971d98fdd76e112ab8a2a45631825df74cb599673c79d3a7541aae3abef"
+  },
+  {
+    "id": "theme-35",
+    "title": "La météo",
+    "fingerprint": "0baea88a3cbac01cdf64849be9792e49c3793ba350fdba3531e1af4509c29c89"
+  },
+  {
+    "id": "theme-36",
+    "title": "Chez moi",
+    "fingerprint": "0fb91b9eb9e97465f1bb6bc2b3cb3e108c0bb6a8e2756ab23edb4103c2f3d68f"
+  },
+  {
+    "id": "theme-37",
+    "title": "Les services en ville",
+    "fingerprint": "2384cd350c72bbeb88daee7cd0f32d9c22e9978d44c8722618f041b19f781df5"
+  },
+  {
+    "id": "theme-38",
+    "title": "Écrans et messages",
+    "fingerprint": "c3bfdbd01ac65d082921d5b69c23e3adc401d64514d4374a634eab656d5bed27"
+  },
+  {
+    "id": "theme-39",
+    "title": "En classe",
+    "fingerprint": "bbb6bf61682a8e479dfcb0eff8441b7c64417ccb8ac38e94eb3df2c62d2c7c75"
+  },
+  {
+    "id": "theme-40",
+    "title": "Au travail",
+    "fingerprint": "231f6c077ee6dd9cc79436fb8d8be17b9ff936d1f93658a94219f35457984fcb"
+  },
+  {
+    "id": "theme-41",
+    "title": "La toilette et les soins",
+    "fingerprint": "74789e6d913c778a21f0df798689e87f10cce5a6201362c716147ba23cec5d14"
+  },
+  {
+    "id": "theme-42",
+    "title": "Se présenter",
+    "fingerprint": "c19c961751af63fc54421ca8d52167df00eb20d3e9ed17ae0feb06f2d2d3d0fa"
+  },
+  {
+    "id": "theme-43",
+    "title": "À la carte",
+    "fingerprint": "81c085c209a9a8f3e0fe75ae978ec0c9a774a99978bdd0975e567f4351059c66"
+  },
+  {
+    "id": "theme-44",
+    "title": "Faire les courses",
+    "fingerprint": "1a43dc056b9442fdae27a299f443caf13bbe0071dd27677c5a9d2dcc6e6741d8"
+  },
+  {
+    "id": "theme-45",
+    "title": "Vêtements et boutiques",
+    "fingerprint": "8f235d7a5275b2dc0038efc4586b2a2a8a38d130212add792d31f54ddce499fc"
+  },
+  {
+    "id": "theme-46",
+    "title": "Vacances et loisirs",
+    "fingerprint": "570db3db8e2e1b5c68d42fb53f60f62b9fb088b7a1b7eb78ed7eda60cb5299ff"
+  },
+  {
+    "id": "theme-47",
+    "title": "Arts et sorties",
+    "fingerprint": "77d74d52b1b94ae3297a4883bbadd759b4fa9a927145c63ca527b015311e588e"
+  },
+  {
+    "id": "theme-48",
+    "title": "Vivre ensemble",
+    "fingerprint": "b9b0cde41aa58fd63ff4451aaff68f7a4cba5b8b59c12c096ac21b6cc08a3325"
+  },
+  {
+    "id": "theme-49",
+    "title": "Du jardin à la mer",
+    "fingerprint": "e124966aa5702d3351c1f8b8cdf60d67287f117cd108b80a0776ae038e38eb78"
+  },
+  {
+    "id": "theme-50",
+    "title": "Décrire une personne",
+    "fingerprint": "d9025ac6bfe327c4c0f97cba55f365c483d472aab22ff995fa9d74e299d365ff"
+  },
+  {
+    "id": "theme-51",
+    "title": "Choisir son plat",
+    "fingerprint": "3bca0a4294e64931b4f2f3d4ab5ce54814a1f170607e7e1a29f0fd7b93d474c1"
+  },
+  {
+    "id": "theme-52",
+    "title": "Sports et jeux",
+    "fingerprint": "c095c43ecaf0d8aca60500f8a4ebc6f283c18c04a8307d08eebbfcf7ecba0e68"
   }
 ]

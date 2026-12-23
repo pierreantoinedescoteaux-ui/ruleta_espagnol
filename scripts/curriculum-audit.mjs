@@ -15,9 +15,9 @@ const target=20;
 const gap=n=>Math.max(0,target-n);
 const spec=[
   ['C01','theme-27'],['C02','theme-26'],['C03','theme-19'],['C04','category-Famille et amis'],
-  ['C05',null],['C06','family-Repas et boissons'],['C07','feel'],['C08','theme-20'],
+  ['C05','theme-34'],['C06','family-Repas et boissons'],['C07','feel'],['C08','theme-20'],
   ['C09','theme-21'],['C10','family-Musique et danse'],['C11','theme-15'],
-  ['C12','theme-4'],['C13',null]
+  ['C12','theme-4'],['C13','theme-35']
 ];
 const groups=new Map([...topics.map((t,i)=>[t.pack || 'theme-'+i,t]),...facets.map(f=>[f.id,f])]);
 export function inventory(){

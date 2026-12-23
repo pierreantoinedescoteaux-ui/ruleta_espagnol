@@ -56,7 +56,7 @@ test('each reviewed example targets a word, without synthesizing a replacement t
 
 test('birds inherit wildlife, with separate progress and no mammals among the targets',()=>{
   const birds=category('Oiseaux'), animals=topics[21];
-  assert.deepEqual(relatedLists(birds),[animals,birds,category('Mammifères'),category('Insectes')]);
+  assert.deepEqual(relatedLists(birds),[animals,birds,category('Mammifères'),category('Insectes'),category('Autres animaux')]);
   assert.equal(suggestions('birds')[0].collection,birds.id);
   assert.equal(suggestions('conversation oiseaux')[0].mode,'talk');
   const pack=packFor(birds),st={};
@@ -66,10 +66,34 @@ test('birds inherit wildlife, with separate progress and no mammals among the ta
   assert.equal(pack.social[0].pool.length,4);
   assert.ok(pack.rows.every(r=>birds.items.some(c=>keyFor(c)===r.sense)));
   assert.ok(!allows(pack,pack.items.slice(0,1),'talk'));
-  const solo=packFor(category('Insectes'));
+  const insects=category('Insectes');
+  assert.deepEqual(insects.items.map(c=>c.es),['la mariposa','la mosca','el mosquito','la abeja']);
+  assert.ok(category('Autres animaux').items.some(c=>c.es==='la araña'));
+  const solo=packFor({...insects,items:insects.items.slice(0,1)});
   assert.equal(solo.items.length,1);
   assert.equal(createFlow(solo.id,{}, {},solo).next('words').type,'recall');
   assert.equal(solo.rows[0].answer,'mariposa');
+});
+
+test('countries and weather start with useful expressions and reuse only fitting examples',()=>{
+  for(const [i,words] of [
+    [34,['¿De dónde eres?','nacer','Colombia','colombiano','el francés','canadiense']],
+    [35,['el sol','hace frío','llover','está nublado','la temporada de lluvias']],
+  ]){
+    const pack=practicePack(topics[i],'theme-'+i);
+    const first=progression(pack,{}).scope().cards;
+    assert.equal(first.length,20);
+    for(const word of words){
+      const c=first.find(c=>c.es===word);
+      assert.ok(c,word);
+      const row=pack.rows.find(r=>r.sense===keyFor(c));
+      assert.ok(row?.fr && assessTurn({type:'full',row},row.es).right,word);
+    }
+    if(i===35){
+      assert.ok(!pack.rows.some(row=>/(?:^|\P{L})(?:café|jugo)(?:$|\P{L})/iu.test(row.es)));
+      assert.ok(!pack.items.some(c=>c.es==='frío')); // Both examples describe drinks.
+    }
+  }
 });
 
 test('C02 uses bounded duration slots and all route detours link to the running vocabulary',()=>{
@@ -81,17 +105,44 @@ test('C02 uses bounded duration slots and all route detours link to the running 
   assert.equal(packFor(category('Heures')).social.length,0);
 });
 
-test('a new learner only sees stage one birds in word and gap choices, then all four in Libre',()=>{
-  const pack=packFor(category('Oiseaux'));
+for(const [size,foundation] of [[4,2],[7,5]])test(size+' birds • choices stay in the selected level, Libre includes every bird',()=>{
+  const birds=category('Oiseaux');
+  assert.equal(birds.items.length,7);
+  const pack=packFor(size===birds.items.length ? birds : {...birds,items:birds.items.slice(0,size)});
   const progress=progression(pack,{});
-  const flow=createFlow(pack.id,{},progress.scope(),pack);
+  const flow=createFlow(pack.id,{},{...progress.scope(),random:()=>.37},pack);
+  const first=progress.scope().cards;
+  assert.equal(first.length,foundation);
+  const initial=new Set(first.map(keyFor));
   for(const mode of ['words','gap']){
-    const task=flow.next(mode);
-    assert.equal((task.row || task).options.length,2);
+    const allowed=new Set(mode==='words' ? first.map(c=>c.es) :
+      pack.rows.filter(row=>initial.has(row.sense)).map(row=>row.answer));
+    for(let i=0;i<2*size;i++){
+      const task=flow.next(mode);
+      assert.ok(initial.has(keyFor(task.card)));
+      const {options}=task.row || task;
+      // The added bird uses a definite article. Its original distractors
+      // differ from the wildlife dialogue's « un colibrí » etc. A lone
+      // answer triggers written recall instead of a one-choice quiz.
+      if(mode==='gap' && task.card.es==='el pájaro'){
+        assert.deepEqual(options,[task.row.answer]);
+        assert.ok(assessTurn(task,'el pájaro').right);
+        assert.ok(!assessTurn(task,'el pato').right);
+      }else assert.equal(options.length,Math.min(4,foundation));
+      assert.ok(options.every(answer=>allowed.has(answer)));
+      flow.record(task,'right');
+    }
   }
   progress.choose(0);
   flow.configure(progress.scope());
-  assert.equal(flow.next('words').options.length,4);
+  const seen=new Set();
+  for(let i=0;i<2*size;i++){
+    const task=flow.next('words');
+    assert.equal(task.options.length,4);
+    seen.add(task.card);
+    flow.record(task,'right');
+  }
+  assert.equal(seen.size,size);
 });
 
 test('narrowing a running category reuses the existing generated frames',()=>{

@@ -15,7 +15,9 @@ test('editor counts queue categories separately from narrow filters and unmapped
   const {anchors,breakdown}=inventory();
   assert.ok(breakdown.category.lists>anchors.length);
   assert.equal(anchors.find(g=>g.queue==='C03').id,'theme-19');
-  assert.equal(anchors.find(g=>g.queue==='C05').count,null);
+  assert.equal(anchors.find(g=>g.queue==='C05').id,'theme-34');
+  assert.equal(anchors.find(g=>g.queue==='C13').id,'theme-35');
+  assert.equal(anchors.filter(g=>g.id && g.count>=20).length,13);
   for(const a of anchors.filter(a=>a.id))assert.equal(a.gap,Math.max(20-a.count,0));
 });
 test('24 active additions match the exact reviewed senses without changing the catalogue',()=>{

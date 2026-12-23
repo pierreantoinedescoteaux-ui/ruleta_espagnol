@@ -104,6 +104,33 @@ const cues = {
   compartir: ['partager', 'la cuenta', 'l’addition', 'una arepa', 'une arepa'],
   regresar: ['rentrer', 'a casa', 'à la maison', 'al hotel', 'à l’hôtel'],
   devolver: ['rendre', 'las llaves', 'les clés', 'el libro', 'le livre'],
+  invitar: ['inviter', 'a Ana al concierto', 'Ana au concert', 'a Luis a cenar', 'Luis à dîner'],
+  regalar: ['offrir', 'un libro', 'un livre', 'flores', 'des fleurs'],
+  cruzar: ['traverser', 'la calle', 'la rue', 'el puente', 'le pont'],
+  nacer: ['naître', 'en el primer capítulo', 'au premier chapitre', 'en la primera escena', 'dans la première scène'],
+  firmar: ['signer', 'el contrato', 'le contrat', 'la carta', 'la lettre'],
+  comprender: ['comprendre', 'el problema', 'le problème', 'las reglas', 'les règles'],
+  practicar: ['pratiquer', 'español', 'l’espagnol', 'un deporte', 'un sport'],
+  repetir: ['répéter', 'la frase', 'la phrase', 'el número', 'le numéro'],
+  adivinar: ['deviner', 'la palabra', 'le mot', 'la respuesta', 'la réponse'],
+  aprobar: ['réussir', 'el examen', 'l’examen', 'la prueba', 'l’épreuve'],
+  completar: ['compléter', 'la frase', 'la phrase', 'el formulario', 'le formulaire'],
+  contestar: ['répondre', 'el teléfono', 'au téléphone', 'la pregunta', 'à la question'],
+  suspender: ['échouer', 'el examen de historia', 'à l’examen d’histoire', 'la prueba de inglés', 'à l’épreuve d’anglais'],
+  morir: ['mourir', 'al final del juego', 'à la fin du jeu', 'en la última escena', 'dans la dernière scène'],
+  odiar: ['détester', 'el ruido', 'le bruit', 'esperar', 'attendre'],
+  // A meal is already implicit in those Spanish verbs. Keep the extra
+  // French object out of the vocabulary gloss for the time or location.
+  desayunar: ['prendre', 'en casa', 'à la maison', 'en el hotel', 'à l’hôtel', 'le petit-déjeuner'],
+  merendar: ['prendre', 'en el parque', 'au parc', 'a las cuatro', 'à quatre heures', 'un goûter'],
+  cenar: ['dîner', 'en familia', 'en famille', 'a las ocho', 'à huit heures'],
+  pesar: ['peser', 'la fruta', 'les fruits', 'la maleta', 'la valise'],
+  andar: ['marcher', 'por la ciudad', 'en ville', 'hasta el parque', 'jusqu’au parc'],
+  coger: ['prendre', 'el metro en Madrid', 'le métro à Madrid', 'el tren a Sevilla', 'le train pour Séville'],
+  pasear: ['se promener', 'por el parque', 'dans le parc', 'por la playa', 'sur la plage'],
+  esquiar: ['skier', 'en la montaña', 'à la montagne', 'con amigos', 'avec des amis'],
+  dibujar: ['dessiner', 'una casa', 'une maison', 'un gato', 'un chat'],
+  pintar: ['peindre', 'la pared', 'le mur', 'un paisaje', 'un paysage'],
 };
 
 // French uses “vous” for both usted and ustedes. Keep number for agreement.
@@ -168,6 +195,15 @@ const verbs = {
   envoyer: ['envoie envoies envoie envoyons envoyez envoient', 'envoyé', 'enverr'],
   partager: ['partage partages partage partageons partagez partagent'],
   rendre: ['rends rends rend rendons rendez rendent', 'rendu', 'rendr'],
+  offrir: ['offre offres offre offrons offrez offrent', 'offert', 'offrir'],
+  naître: ['nais nais naît naissons naissez naissent', 'né', 'naîtr'],
+  répéter: ['répète répètes répète répétons répétez répètent'],
+  réussir: ['réussis réussis réussit réussissons réussissez réussissent', 'réussi', 'réussir'],
+  compléter: ['complète complètes complète complétons complétez complètent'],
+  mourir: ['meurs meurs meurt mourons mourez meurent', 'mort', 'mourr'],
+  peser: ['pèse pèses pèse pesons pesez pèsent', 'pesé', 'pèser'],
+  promener: ['promène promènes promène promenons promenez promènent', 'promené', 'promèner'],
+  peindre: ['peins peins peint peignons peignez peignent', 'peint', 'peindr'],
 };
 
 function french(inf, tense, subject, prefix) {
@@ -186,7 +222,7 @@ function french(inf, tense, subject, prefix) {
   } else if (tense === 'irA') {
     form = verbs.aller[0].split(' ')[i] + ' ' + reflexive + verb;
   } else if (tense === 'pret') {
-    const etre = reflexive || ['aller', 'venir', 'revenir', 'sortir', 'arriver', 'entrer', 'monter', 'descendre', 'rentrer'].includes(verb);
+    const etre = reflexive || ['aller', 'venir', 'revenir', 'sortir', 'arriver', 'entrer', 'monter', 'descendre', 'rentrer', 'naître', 'mourir'].includes(verb);
     const aux = verbs[etre ? 'être' : 'avoir'][0].split(' ')[i];
     const feminine = ['ella', 'ellas'].includes(subject) ? 'e' : '';
     const plural = ['nosotros', 'ellos', 'ellas', 'ustedes'].includes(subject) ? 's' : '';
@@ -258,9 +294,33 @@ function nounExample(inf, tense, subject, form, variant) {
   return { before, after, es: before + form + after, fr, vocabulary };
 }
 
-export const hasExample=inf=>Object.hasOwn(cues,inf) || Object.hasOwn(nounSubjects,inf);
+// With encantar, the Spanish subject is what someone loves. In French
+// the person doing the loving is the subject and the object comes first
+// when it is a pronoun. Keep even yo/tú/nosotros in this sense of the verb.
+function delightExample(tense, subject, form, variant){
+  const person=subject.f ?? SUBJECTS.find(p=>p.s===subject.s)?.f;
+  if(person===2 || person===4){
+    const items=person===2 ? [['el chocolate','le chocolat'],['la música','la musique']]
+      : [['las flores','les fleurs'],['los gatos','les chats']];
+    const [noun,meaning]=items[variant];
+    const before='Me ',after=' '+noun+'.';
+    return {before,after,es:before+form+after,fr:cap(french('adorer',tense,'yo'))+' '+meaning+'.',
+      vocabulary:noun+' = '+meaning};
+  }
+  const object={yo:'m’',tú:'t’',nosotros:'nous '}[subject.s];
+  const before=variant?'Les ':'Le ',after=variant?' a los niños.':' al público.';
+  const who=variant?'Les enfants ':'Le public ';
+  const phrase=french('adorer',tense,variant?'ellos':'él','').trim();
+  const verb=tense==='irA' ? phrase.replace('adorer',object+'adorer') :
+    object+phrase+(tense==='pret' && person===3?'s':'');
+  return {before,after,es:before+form+after,fr:who+verb+'.',
+    vocabulary:variant?'niños = enfants':'público = public'};
+}
+
+export const hasExample=inf=>Object.hasOwn(cues,inf) || Object.hasOwn(nounSubjects,inf) || inf==='encantar';
 
 export function example(v, tense, subject, form, variant = Math.floor(Math.random() * 2)) {
+  if (v.inf==='encantar') return delightExample(tense,subject,form,variant);
   if (Object.hasOwn(nounSubjects, v.inf)) return nounExample(v.inf, tense, subject, form, variant);
   const { s } = subject;
   const exchange=verbExchanges[v.inf];
@@ -271,7 +331,11 @@ export function example(v, tense, subject, form, variant = Math.floor(Math.rando
   }
   // A completed event can mean finding out or discovering a place, whereas
   // the present expresses knowledge or familiarity with it.
-  const cue = tense === 'pret' && v.inf === 'saber'
+  // Personal past-tense birth stories are natural. A fictional character
+  // supplies the context for unusual first-person future and present forms.
+  const cue = tense === 'pret' && v.inf === 'nacer'
+    ? ['naître', 'en Bogotá', 'à Bogotá', 'en Colombia', 'en Colombie']
+    : tense === 'pret' && v.inf === 'saber'
     ? ['apprendre', 'la verdad', 'la vérité', 'lo que pasó', 'ce qui s’est passé']
     : cues[v.inf];
   const frVerb = v.inf === 'conocer' && !['pres','impf'].includes(tense) ? 'découvrir' : cue[0];
@@ -285,6 +349,6 @@ export function example(v, tense, subject, form, variant = Math.floor(Math.rando
   const before = ask ? '¿' : ['yo', 'nosotros'].includes(s) ? '' : cap(s) + ' ';
   const after = (ask && s !== 'tú' ? ' ' + s : '') + ' ' + esTail + (ask ? '?' : '.');
   const answer = before === '' || ask ? cap(form) : form;
-  const fr = cap(french(frVerb, tense, s)) + ' ' + frTail + (ask ? ' ?' : '.');
+  const fr = [cap(french(frVerb, tense, s)),cue[5],frTail].filter(Boolean).join(' ') + (ask ? ' ?' : '.');
   return { before, after, es: before + answer + after, fr, vocabulary: esTail + ' = ' + frTail };
 }

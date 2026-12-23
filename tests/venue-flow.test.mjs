@@ -1,16 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { topics } from '../js/catalog.js';
+import { baseTopics, topics } from '../js/catalog.js';
 import { createFlow } from '../js/flow.js';
 import { keyFor } from '../js/stars.js';
 import { load } from '../js/store.js';
 import { venueLines } from '../js/venue-lines.js';
+import { practicePack, scenes } from '../js/group-practice.js';
 
 const modes = ['words','recall','gap','full'];
 
 for (const [index,slug] of [[18,'gym'],[16,'salsa']]) {
   const id='theme-'+index;
-  const pack={...topics[index],id,rows:venueLines(slug)};
+  const pack={...baseTopics[index],id,rows:venueLines(slug)};
   function start(options={}) {
     const st=load();
     let seed=42;
@@ -51,6 +52,37 @@ for (const [index,slug] of [[18,'gym'],[16,'salsa']]) {
         assert.equal(st.flowSkills[key].right,count+1);
       }
       assert.equal(seen.size,pack.items.length);
+    }
+  });
+
+  test(slug+' • the full topic covers new and original senses in every exercise',()=>{
+    const active=practicePack(topics[index],id,scenes[index]);
+    assert.equal(scenes[index],slug);
+    assert.deepEqual(new Set(active.rows.map(row=>row.sense)),new Set(active.items.map(keyFor)));
+    const st=load();
+    const flow=createFlow(id,st,{level:1,cards:active.items,pace:10,random:()=>.43},active);
+    const talk=flow.next('talk');
+    assert.ok(active.social.some(role=>role.pool.some(c=>c.es===talk.focus)));
+    for(const mode of modes){
+      const seen=new Set();
+      for(let i=0;i<active.items.length*2;i++){
+        const task=flow.next(mode);
+        assert.equal(task.type,mode);
+        assert.ok(active.items.includes(task.card));
+        const sense=keyFor(task.card);
+        if(task.row){
+          assert.equal(task.row.sense,sense);
+          assert.equal(task.row.es,task.row.before+task.row.answer+task.row.after);
+          assert.ok(task.row.options.includes(task.row.answer));
+        }
+        const key=mode+'|'+sense;
+        const before=st.flowSkills?.[key]?.right || 0;
+        assert.ok(flow.record(task,'right'));
+        assert.equal(flow.record(task,'right'),false);
+        assert.equal(st.flowSkills[key].right,before+1);
+        seen.add(sense);
+      }
+      assert.deepEqual(seen,new Set(active.items.map(keyFor)));
     }
   });
 
@@ -102,7 +134,7 @@ test('The same Spanish headword in different venues does not share full-sentence
   const keys=[];
   for (const [index,slug,outcome] of [[18,'gym','miss'],[16,'salsa','right']]) {
     const id='theme-'+index;
-    const pack={...topics[index],id,rows:venueLines(slug)};
+    const pack={...baseTopics[index],id,rows:venueLines(slug)};
     const card=pack.items.find(c=>c.es==='el descanso');
     const flow=createFlow(id,st,{level:1,cards:[card]},pack);
     const task=flow.next('full');

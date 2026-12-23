@@ -1,4 +1,4 @@
-import { batches } from './content-batches.js';
+import { batches } from './learning-batches.js';
 import { topics, uniqueCards } from './catalog.js';
 import { metadata, facets, batchPaths } from './taxonomy.js';
 import { keyFor } from './stars.js';

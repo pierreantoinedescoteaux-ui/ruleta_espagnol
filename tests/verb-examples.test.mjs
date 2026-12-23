@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SUBJECTS, TENSES } from '../js/verbs.js';
 import { conjugate } from '../js/conjugate.js';
-import { catalogVerbs, formCue, verbSense } from '../js/verb-roster.js';
+import { catalogVerbs, formCue, verbSense, resolveVerb } from '../js/verb-roster.js';
 import { tableExample } from '../js/verb-sheet.js';
 import { filteredLines } from '../js/group-practice.js';
 import { matchesSpeech } from '../js/spoken.js';
@@ -79,4 +79,50 @@ test('a bare form or usage note never becomes an invented yesterday sentence',()
   assert.equal(bare.es,'nosotros hervimos');
   assert.doesNotMatch(bare.fr,/Hier/);
   assert.equal(tableExample('hablar','pret',3).es,'Ayer hablamos español.');
+});
+
+test('new everyday entries use reviewed forms, French agreements and meaningful word cues',()=>{
+  for(const [inf,tense,s,variant,es,fr,gloss] of [
+    ['cruzar','pret','yo',0,'Crucé la calle.','J’ai traversé la rue.'],
+    ['practicar','pret','yo',0,'Practiqué español.','J’ai pratiqué l’espagnol.'],
+    ['regalar','pret','ella',1,'Ella regaló flores.','Elle a offert des fleurs.'],
+    ['nacer','pret','ellas',0,'Ellas nacieron en Bogotá.','Elles sont nées à Bogotá.'],
+    ['repetir','pret','él',1,'Él repitió el número.','Il a répété le numéro.'],
+    ['aprobar','pres','tú',0,'¿Apruebas el examen?','Tu réussis l’examen ?'],
+    ['morir','pret','ella',1,'Ella murió en la última escena.','Elle est morte dans la dernière scène.'],
+    ['morir','cond','yo',0,'Moriría al final del juego.','Je mourrais à la fin du jeu.'],
+    ['desayunar','pret','yo',0,'Desayuné en casa.','J’ai pris le petit-déjeuner à la maison.','en casa = à la maison'],
+    ['merendar','pres','yo',1,'Meriendo a las cuatro.','Je prends un goûter à quatre heures.','a las cuatro = à quatre heures'],
+    ['pesar','fut','tú',1,'¿Pesarás la maleta?','Tu pèseras la valise ?'],
+    ['andar','pret','él',0,'Él anduvo por la ciudad.','Il a marché en ville.'],
+    ['coger','pres','yo',0,'Cojo el metro en Madrid.','Je prends le métro à Madrid.'],
+    ['pasear','pret','ellas',1,'Ellas pasearon por la playa.','Elles se sont promenées sur la plage.'],
+    ['esquiar','pres','yo',1,'Esquío con amigos.','Je skie avec des amis.'],
+    ['pintar','impf','nosotros',0,'Pintábamos la pared.','Nous peignions le mur.'],
+    ['encantar','pres','él',0,'Me encanta el chocolate.','J’adore le chocolat.'],
+    ['encantar','irA','ellas',1,'Me van a encantar los gatos.','Je vais adorer les chats.'],
+    ['encantar','irA','yo',0,'Le voy a encantar al público.','Le public va m’adorer.'],
+    ['encantar','pres','tú',1,'Les encantas a los niños.','Les enfants t’adorent.'],
+    ['encantar','pret','nosotros',0,'Le encantamos al público.','Le public nous a adorés.'],
+  ]){
+    const v=catalogVerbs.find(v=>v.inf===inf);
+    const subject=SUBJECTS.find(p=>p.s===s);
+    const cue=formCue(v,tense,subject,conjugate(v,tense)[subject.f],variant);
+    assert.equal(cue.es,es);
+    assert.equal(cue.fr,fr);
+    if(gloss)assert.equal(cue.vocabulary,gloss);
+  }
+});
+
+test('reviewed additions keep their own credit when matching private cards exist',()=>{
+  const v=catalogVerbs.find(v=>v.inf==='pesar');
+  const canonical=verbSense({},v);
+  const copy={pos:'Verbe',es:'pesar',fr:v.fr,id:'mine-123456'};
+  const st={notebook:{cards:[copy]}};
+  assert.equal(verbSense(st,v),canonical);
+  assert.equal(verbSense(st,resolveVerb('pesar',canonical)),canonical);
+  assert.equal(verbSense(st,resolveVerb('pesar',copy)),copy);
+  const different={...copy,fr:'être lourd à supporter'};
+  assert.equal(tableExample('pesar','pres',0,different).es,'yo peso');
+  assert.deepEqual(filteredLines(null,[different],tenses),[]);
 });

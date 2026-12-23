@@ -1,4 +1,4 @@
-import { batches } from './content-batches.js';
+import { batches } from './learning-batches.js';
 import { hikingFamilies, meetingFamilies } from './trials.js';
 import { colorGroup } from './free-data.js';
 import { dailyFamilies } from './daily.js';
@@ -164,6 +164,9 @@ for (const topic of topics) {
       category: item.tags[1] || topic.title
     } : meanings.get(item.es) ?? { family: 'Vocabulaire', category: topic.title };
     if (!byKey.has(key)) byKey.set(key, { pos: item.pos || partOfSpeech(item.es), ...meaning, tags: new Set() });
+    // An earlier topic can reuse a pack card. Its original classification
+    // takes precedence over the generic topic fallback, regardless of order.
+    if(topic.pack && byKey.get(key).family==='Vocabulaire')Object.assign(byKey.get(key),meaning);
     byKey.get(key).tags.add(topic.title);
     if(topic.pack) for(const tag of item.tags) byKey.get(key).tags.add(tag);
   }
@@ -218,6 +221,9 @@ export const sections = new Map([
   [14, ['En situation', 'map-trifold', 'noms en situation|en contexte']],
   [19, ['Corps et nature', 'mountains', 'corps et nature|body and nature']],
   [22, ['Activités et émotions', 'chats', 'pratique libre|sujets|thèmes|free practice']],
+  [32, ['Au quotidien', 'map-trifold', 'besoins du quotidien|services et santé']],
+  [39, ['Études et vie pratique', 'users', 'études et vie pratique|vie pratique']],
+  [46, ['Loisirs et société', 'chats', 'loisirs et société|culture et société']],
 ]);
 
 // These lists are discoverable through search without putting dozens of

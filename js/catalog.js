@@ -179,7 +179,7 @@ export const places = [
 ];
 
 // Keep existing topic positions stable for browser history.
-import { batches } from './content-batches.js';
+import { batches } from './learning-batches.js';
 import { appendBatches } from './batch-registry.js';
 export const baseTopics = [...groups, ...grammarGroups, ...wordGroups, ...vocabGroups, cafe, gym, ...natureGroups,
   ...packs.map(pack=>({...pack,pack:pack.id,intro:'Pratique libre · '+pack.items.length+' fiches'})), colorGroup, timeTopic, quantityTopic, dailyTopic,

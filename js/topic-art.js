@@ -1,4 +1,4 @@
-import { batches } from './content-batches.js';
+import { batches } from './learning-batches.js';
 // Stable catalog order shared with search, saved links and progress.
 const models = 'questions wish bridge friends colombia link clock verbs writing people speed pronouns objects agreement restaurant bus salsa cafe gym body landscape animals run feel coffee colors time quantities daily hike meet'.split(' ');
 const art=new Map(batches.filter(b=>b.art).map(b=>[b.unit.slice(6),b.art]));

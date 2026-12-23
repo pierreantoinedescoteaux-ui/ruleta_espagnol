@@ -17,7 +17,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),H) as server, sync_playwright() as p:
         page.click('#objectives-open')
         page.wait_for_selector('#objectives .shell-back')
         result=page.evaluate("""async()=>{
-          const {competencies}=await import('./js/competencies.js');
+          const {allSituations}=await import('./js/independent-cases.js');
           const {uses}=await import('./js/verb-uses.js');
           const root=document.querySelector('#objectives');
           const q=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
@@ -43,12 +43,17 @@ with ThreadingHTTPServer(('127.0.0.1',0),H) as server, sync_playwright() as p:
             all('.goal-tabs button').find(b=>b.innerText===tab).click();
             for(let s=0;s<5;s++){
               all('.goal-row')[s].click();
-              const ids=all('[data-item]').map(b=>b.dataset.item);
-              check(tab+' list '+s);
-              for(const id of ids){
-                q('[data-item="'+id+'"]').click();
-                answer(competencies.find(t=>t.id===id));
-                back();
+              for(const n of (tab==='B1'?[1]:[1,2])){
+                if(tab!=='B1')q('[data-set="'+n+'"]').click();
+                const ids=all('[data-item]').map(b=>b.dataset.item);
+                check(tab+' list '+s);
+                for(const id of ids){
+                  const t=allSituations.find(t=>t.id===id);
+                  if(!!t.goal!==(n===2))throw Error('wrong set '+id);
+                  q('[data-item="'+id+'"]').click();
+                  answer(t);
+                  back();
+                }
               }
               back();
             }
@@ -69,6 +74,26 @@ with ThreadingHTTPServer(('127.0.0.1',0),H) as server, sync_playwright() as p:
         page.reload()
         stored=page.evaluate("Object.values(JSON.parse(localStorage['ruleta.v1']).settings.objectives).filter(t=>t.solo===1).length")
         print(width,result,'stored',stored,'errors',errors)
-        assert result['seen']==stored==113 and not errors and not result['failures']
+        assert result['seen']==stored==164 and not errors and not result['failures']
+        # Upgrade an existing profile, then do the suggested changed situation
+        # a day later. The objective count stays at one after both successes.
+        page.evaluate("""()=>{
+          const st=JSON.parse(localStorage['ruleta.v1']);
+          st.settings.objectives={'a1-famille':{solo:1,last:Date.now()-86400000}};
+          localStorage['ruleta.v1']=JSON.stringify(st);
+        }""")
+        page.reload()
+        page.click('#objectives-open')
+        page.click('#objectives .start')
+        page.wait_for_selector('#objectives [data-task="a1-famille-bis"]')
+        page.locator('#objectives .goals-body :is(textarea,input)').fill('chez sa grand-mère')
+        page.click('#objectives .start')
+        page.wait_for_selector('#objectives .comparison')
+        page.reload()
+        page.click('#objectives-open')
+        hub=page.locator('#objectives .goals-body').inner_text()
+        assert 'Sans aide · 1 / 26' in hub and 'Deux situations sur deux jours · 1 / 26' in hub,hub
+        assert not errors,errors
+        print(width,'legacy profile + changed situation on another day OK')
         page.close()
     b.close()

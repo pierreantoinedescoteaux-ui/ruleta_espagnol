@@ -145,7 +145,9 @@ test('global suggestions are short, category-first and free of individual vocabu
   assert.equal(suggestions('el jaguar')[0].group,21);
   assert.equal(suggestions('tinto')[0].kind,'topic');
   assert.equal(suggestions('tom').some(h=>h.kind==='verb'),false);
-  const country=suggestions('pays')[0];
+  const results=suggestions('pays');
+  assert.equal(results[0].topicId,'theme-34');
+  const country=results.find(h=>h.item!=null);
   assert.equal(topics[country.group].items[country.item].es,'el país');
 });
 

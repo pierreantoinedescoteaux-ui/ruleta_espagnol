@@ -81,6 +81,22 @@ function match(term,personal){
   return known || undefined;
 }
 
+// A tap and a sentence grade must refer to the same local meaning. Bind
+// the reviewed card so a word inside it cannot also teach an unrelated one.
+function contextualTarget(key,before,after,prev,next){
+  if(key==='vino' && (next==='tinto' || next==='blanco'))return 'el vino '+next;
+  if(key==='tinto' && prev==='vino')return 'el vino tinto';
+  if(key==='cerdo' && /\bcarne de$/u.test(before))return 'la carne de cerdo';
+  if(key==='gas' && /\b(?:agua|agua mineral|bebidas?) (?:con|sin)$/u.test(before))return prev+' gas';
+  if(key==='solo' && prev==='café')return 'un café solo';
+  if(key==='cuenta' && prev==='la' && (/^,? ?por favor\b/u.test(after) ||
+    /\b(?:trae|tráigame|traer|pago|pagar) la$/u.test(before) && (!after || /^[.,!?]/u.test(after))))return 'la cuenta';
+  if((key==='alto' || key==='bajo') && prev==='es' &&
+    /(?:^[¿¡]?|(?:^|[ ¿¡])(?:él|usted|papá|padre|hermano|tío|primo|abuelo|hijo|amigo|chico|señor|hombre|niño|vecino) )es$/u.test(before))
+    return 'es '+key;
+  if((key==='paseo' || key==='juego') && ['el','un','mi','tu','su','este','del','al'].includes(prev))return 'el '+key;
+}
+
 // A reviewed reading may have a French explanation but no corresponding
 // practice card. In that case block the literal fallback for this occurrence.
 function resolve({word,before='',after=''},personal){
@@ -93,6 +109,34 @@ function resolve({word,before='',after=''},personal){
   const literal=match(key,personal);
   function sense(es,fr,pos='Nom',card=single(es,fr)){
     return {hint:{es,fr,pos},card};
+  }
+  const target=contextualTarget(key,before,after,prev,next);
+  if(target){
+    const card=single(target);
+    if(card)return sense(card.es,card.fr,metadata(card).pos,card);
+  }
+  // The spelling alone could be a verb or preposition. Only read the
+  // catalog noun in a determiner context. Avoid clitics like « la firma ».
+  if(key==='banco' && (/^del (?:parque|jardín)\b/u.test(after) ||
+      /(?:sentado|sentada|siento|sentamos|sentarse) en (?:el|un)$/u.test(before)))
+    return sense('el banco','le banc');
+  if(key==='sal' && !determiners.has(prev) && ['de','del','ahora','con','a'].includes(next))
+    return sense('salir','sors (sortir)','Verbe');
+  if(key==='sobre' && !determiners.has(prev) && next)
+    return sense('sobre','sur / à propos de','Préposition');
+  if(key==='limpio' && ['está','muy','más'].includes(prev))return sense('limpio','propre','Adjectif');
+  if(determiners.has(prev) && /^(?:regalo|estudio|cocina|sobre|firma|traje|merienda|sal|dibujo)$/u.test(key)){
+    if(prev==='la' && /(?:^| )(?:él|ella|usted) la$/u.test(before) && ['cocina','firma'].includes(key))
+      return {card:single(key==='firma'?'firmar':'cocinar')};
+    const card=single((['cocina','firma','merienda','sal'].includes(key)?'la ':'el ')+key);
+    if(card && !(personal?.nouns.get(key)||[]).some(c=>keyFor(c)!==keyFor(card)))return sense(card.es,card.fr,'Nom',card);
+  }
+  if(key==='pie' && prev==='a')return sense('a pie','à pied','Expression');
+  if(key==='juego' && /^(?:al? )?(?:las cartas|fútbol|tenis|baloncesto|voleibol|ajedrez|parqués)\b/u.test(after))
+    return {card:single('jugar')};
+  if(prev==='está' && (key==='abierta' || key==='cerrada')){
+    const card=single(key.slice(0,-1)+'o');
+    if(card)return sense(card.es,key==='abierta'?'ouverte':'fermée','Adjectif',card);
   }
   if(unitForms.has(key))return {card:single(unitForms.get(key))};
   if(key==='forma' && prev!=='en')return {};
@@ -195,7 +239,7 @@ function resolve({word,before='',after=''},personal){
       pregunta:'la pregunta',visita:'la visita',mañana:'la mañana',tarde:'la tarde',tiempo:'el tiempo'}[key];
     if(noun)return {card:single(noun)};
     // These reviewed noun readings have no matching single-word card.
-    if(['cocina','encuentro','pago','juego','recuerdo','estudio','uso','espera'].includes(key))return {};
+    if(['encuentro','pago','recuerdo','uso','espera'].includes(key))return {};
   }
   if(prev==='yo' && ['camino','trabajo','almuerzo','descanso'].includes(key)){
     return {card:single({camino:'caminar',trabajo:'trabajar',almuerzo:'almorzar',descanso:'descansar'}[key])};
@@ -208,6 +252,26 @@ export function wordReading(token,cards){
   return {...resolve(token,personalIndex(cards)),determined:determiners.has(prev)};
 }
 
+// Single-word greetings and questions are deliberately excluded from
+// free-text inference. A complete reviewed sentence pair identifies its
+// own focus, including punctuation, even when there is no verb to resolve.
+let examples;
+function exampleFocus(text,translation){
+  const id=(es,fr)=>JSON.stringify([normalize(es),normalize(fr)]);
+  if(!examples){
+    examples=new Map();
+    for(const card of uniqueCards){
+      if(metadata(card).pos!=='Expression')continue;
+      for(const [es,fr] of [[card.example,card.translation],...(card.moreExamples || [])]){
+        if(!es || !fr || !normalize(es).includes(normalize(card.es)))continue;
+        const key=id(es,fr);
+        examples.set(key,examples.has(key) && examples.get(key)!==card?null:card);
+      }
+    }
+  }
+  return examples.get(id(text,translation));
+}
+
 export function sentenceCards(st,text,{translation}={}){
   if(typeof text!=='string')return [];
   const personal=personalIndex(st.notebook?.cards);
@@ -218,7 +282,10 @@ export function sentenceCards(st,text,{translation}={}){
   // A reviewed bilingual slot can identify a bare noun that free text
   // alone cannot. Verify both labels against the catalog independently of
   // the recipe's source ID. Keep resolving any components of longer slots.
-  if(translation)add(single(text,translation));
+  if(typeof translation==='string' && translation){
+    add(single(text,translation));
+    add(exampleFocus(text,translation));
+  }
   // Keep punctuation and repeated occurrences for the same reading as a tap.
   for(const token of text.matchAll(/\p{L}[\p{L}\p{M}]*/gu)){
     add(resolve({word:token[0],before:text.slice(0,token.index),after:text.slice(token.index+token[0].length)},personal).card);
@@ -229,6 +296,9 @@ export function sentenceCards(st,text,{translation}={}){
       // « Desde hace dos días » is ongoing, not « hace dos días ».
       if(words[i]==='hace' && (words[i-1]==='desde' || words[i+n]==='que'))continue;
       const phrase=words.slice(i,i+n).join(' ');
+      // A roof can also be low. Only the local subject above can identify
+      // a person's height. A bare multiword match must not re-award it.
+      if(phrase==='es alto' || phrase==='es bajo')continue;
       for(const component of measureComponents(phrase) || [])add(component);
       add(match(phrase,personal));
     }

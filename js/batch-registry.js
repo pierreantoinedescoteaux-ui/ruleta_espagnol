@@ -8,7 +8,7 @@ export function appendBatches(base,batches) {
     if(!old || item.id)pairs.set(k,item);
   }
   for(const group of topics)for(const item of group.items)index(item);
-  for(const {unit,title,kind,intro,cards,reuse} of batches){
+  for(const {unit,title,kind,intro,cards,reuse,aliases,starters} of batches){
     const i=Number(unit.slice(6)), current=topics[i];
     if(kind==='new' ? i!==topics.length || names.has(title) : !current || current.title!==title || current.pack)
       throw Error('Unexpected topic destination '+unit+' '+title);
@@ -25,8 +25,10 @@ export function appendBatches(base,batches) {
       items.push(item);
       index(item);
     }
+    if(starters && (!starters.every(es=>used.has(es)) || new Set(starters).size!==starters.length))
+      throw Error('Invalid initial targets in '+title);
     names.add(title);
-    topics[i]=current?{...current,items}:{title,intro,items};
+    topics[i]=current?{...current,items}:{title,intro,items,...(starters?{starters}:{}),...(aliases?{aliases}:{})};
   }
   return topics;
 }

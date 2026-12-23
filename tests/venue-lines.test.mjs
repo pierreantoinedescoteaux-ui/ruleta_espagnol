@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { topics } from '../js/catalog.js';
+import { baseTopics, topics } from '../js/catalog.js';
 import { venueLines } from '../js/venue-lines.js';
 import { sentenceTarget } from '../js/free-engine.js';
 import { checkWord } from '../js/review.js';
@@ -8,7 +8,8 @@ import { checkWord } from '../js/review.js';
 for (const [slug,index] of [['gym',18],['salsa',16]]) {
   const rows = venueLines(slug);
   test(slug+' • two distinct conversations for each original card', ()=>{
-    const items = topics[index].items;
+    const items = baseTopics[index].items;
+    items.forEach((card,i)=>assert.equal(topics[index].items[i],card));
     assert.deepEqual(new Set(rows.map(r=>r.headword)),new Set(items.map(c=>c.es)));
     for (const card of items) {
       const matches=rows.filter(r=>r.headword===card.es);

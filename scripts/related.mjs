@@ -13,7 +13,8 @@ const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^
 const distinct=xs=>[...new Set(xs)];
 const compare=(a,b)=>a<b?-1:a>b?1:0;
 const byId=(a,b)=>compare(a.id,b.id);
-const labels=group=>[group.title,...(group.aliases||[])].map(norm);
+const aliasesFor=group=>typeof group?.aliases==='string'?group.aliases.split('|'):group?.aliases||[];
+const labels=group=>[group.title,...aliasesFor(group)].map(norm).filter(Boolean);
 const catalog=[
   ...topics.map((t,i)=>({...t,id:'theme-'+i})),
   ...collections.map(t=>({...t,id:'collection-'+t.id})),
@@ -132,7 +133,7 @@ function report(input,source) {
     return {...group,reasons,confidence:count?'high':'medium',score:2*count+terms.length};
   }).sort((a,b)=>b.score-a.score||byId(a,b));
   const id=source?.id || 'draft-'+norm(title).replaceAll(' ','-');
-  const aliases=distinct([...strings(source?.aliases),...strings(venue?.aliases?.split('|'))]).sort();
+  const aliases=distinct([...aliasesFor(source),...strings(venue?.aliases?.split('|'))]).sort();
   const fingerprint=createHash('sha256').update(JSON.stringify({id,title,rows,groups,aliases,seed:seed.sort()})).digest('hex');
   return {id,title,fingerprint,reviewRequired:true,sourceCount:items.length,matched:core.size,senses:rows,review,groups};
 }
@@ -141,6 +142,7 @@ export function recommend(input) {
   const data=typeof input==='string'?{title:input}:input;
   if(typeof data?.title!=='string')throw new Error('Supply a subject title.');
   const name=norm(data.title);
+  if(!name)throw new Error('Supply a subject title.');
   const venue=places.find(v=>venueNames(v).includes(name));
   const source=data.items?null:catalog.find(g=>norm(g.title)===name)
     || catalog.find(g=>g.title===venue?.group.title || (venue?.group.items.length===g.items.length &&

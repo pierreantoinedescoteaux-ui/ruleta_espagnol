@@ -13,7 +13,7 @@ export function resolveVerb(value, card) {
   const inf = value?.trim().normalize().toLowerCase();
   if (!inf || (card?.pos && card.pos!=='Verbe')) return null;
   if (base.has(inf)) return base.get(inf);
-  if (!card && builtins.has(inf))return builtins.get(inf);
+  if (builtins.has(inf) && (!card || card===senses.get(inf)))return builtins.get(inf);
   if (inf===gym.inf) return gym;
   const extra = extraVerb(inf);
   return extra ? {...extra, imported:true, fr:card?.fr || ''} : null;
@@ -36,7 +36,9 @@ export const catalogVerbs=[...builtins.values()];
 export function verbSense(st,v) {
   if (!v) return;
   const card=senses.get(v.inf);
-  if (card && !v.imported) return card;
+  // Catalog additions can use the same morphology rules as imports.
+  // Keep the catalog sense when the learner owns an identical private card.
+  if (card && (!v.imported || v===builtins.get(v.inf))) return card;
   return st.notebook?.cards?.find(c=>c.pos==='Verbe' &&
     c.es.trim().normalize().toLowerCase()===v.inf && c.fr===v.fr) || card;
 }

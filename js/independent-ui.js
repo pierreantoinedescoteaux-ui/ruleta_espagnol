@@ -1,6 +1,7 @@
 import { competencies } from './competencies.js';
+import { applications } from './independent-cases.js';
 import { uses } from './verb-uses.js';
-import { taskCorrection, recordTask, results, passed, nextTask } from './independent.js';
+import { taskCorrection, recordTask, results, passed, nextTask, objectivePlan } from './independent.js';
 import { hasVoice, speak } from './audio.js';
 import { save } from './store.js';
 import { tagFeedback } from './feedback.js';
@@ -38,7 +39,8 @@ export function openObjectives(st,verbs=false){
   const body=el('div',null,'goals-body');
   dialog.append(head,body);
   document.body.append(dialog);
-  let goBack,band=['A1','A2','B1'].find(b=>competencies.some(t=>t.band===b&&!passed(st,t.id)))||'B1';
+  const byBand=b=>competencies.filter(t=>t.band===b);
+  let goBack,band=['A1','A2','B1'].find(b=>!objectivePlan(st,byBand(b)).done)||'B1';
   const close=()=>dialog.close();
   dialog.onclose=()=>{window.speechSynthesis?.cancel();dialog.remove()};
   dialog.oncancel=e=>{e.preventDefault();back.click()};
@@ -56,7 +58,8 @@ export function openObjectives(st,verbs=false){
     return b;
   }
   function progress(rows){
-    return rows.filter(t=>passed(st,t.id)).length+' / '+rows.length;
+    const count=rows[0].skill==='form' ? rows.filter(t=>passed(st,t.id)).length : objectivePlan(st,rows).covered;
+    return count+' / '+rows.length;
   }
   function row(name,count,fn){
     const r=button('',fn,'goal-row');
@@ -71,13 +74,14 @@ export function openObjectives(st,verbs=false){
       tab.setAttribute('aria-pressed',String(band===b));
       tabs.append(tab);
     }
-    const tasks=competencies.filter(t=>t.band===band),next=nextTask(st,tasks);
+    const tasks=byBand(band),{next,delayed,covered}=objectivePlan(st,tasks);
     body.append(tabs,el('small',(band==='B1'?'Aperçu · ':'')+'Sans aide · '+progress(tasks)),
       button(next.title+'  ›',()=>tryTask(tasks,next,hub),'start'));
     for(const [id,label] of Object.entries(skills)){
       const subset=tasks.filter(t=>t.skill===id);
       body.append(row(label,progress(subset),()=>list(label,subset,hub)));
     }
+    if(band!=='B1' && covered)body.append(el('small','Deux situations sur deux jours · '+delayed+' / '+tasks.length));
     body.append(el('small','Les réponses libres sont autoévaluées. Ces exercices ne certifient pas ton niveau.'),
       button('Verbes en contexte  ›',verbList));
   }
@@ -101,10 +105,21 @@ export function openObjectives(st,verbs=false){
       body.append(verbButton(use.tasks[0].lemma,{tense:use.id,label:'Tableau'}));
     }
   }
-  function list(name,tasks,prev){
-    const here=()=>list(name,tasks,prev);
+  function list(name,tasks,prev,second=!!objectivePlan(st,tasks).next.goal){
+    const here=()=>list(name,tasks,prev,second);
     page(name+' · '+band,prev,'skill-'+tasks[0].skill);
-    for(const t of tasks){
+    if(band!=='B1'){
+      const tabs=el('div',null,'goal-tabs');
+      for(const test of [false,true]){
+        const tab=button(test?'Situation 2':'Situation 1',()=>list(name,tasks,prev,test));
+        tab.setAttribute('aria-pressed',String(test===second));
+        tab.dataset.set=test?'2':'1';
+        tabs.append(tab);
+      }
+      body.append(tabs);
+    }
+    const rows=second?tasks.map(t=>applications.find(c=>c.goal===t.id)):tasks;
+    for(const t of rows){
       const score=results(st,t.id);
       const item=row(t.title,score.retry?'À revoir':score.solo?'✓':score.self?'Auto ✓':'',()=>tryTask(tasks,t,here));
       item.dataset.item=t.id;
@@ -182,9 +197,11 @@ export function openObjectives(st,verbs=false){
         if(!save(st))result.append(el('small','Sauvegarde impossible sur cet appareil.'));
         // Réessayer follows the revealed model, including for open responses.
         const again=()=>tryTask(tasks,t,prev,true);
-        const next=nextTask(st,tasks,t.id);
-        const done=tasks.every(x=>passed(st,x.id));
-        const advance=button(done?'Terminer':'Suivant  ›',done?prev:()=>tryTask(tasks,next,prev),outcome==='again'?'':'start');
+        const {next,done}=form
+          ? {next:nextTask(st,tasks,t.id),done:tasks.every(x=>passed(st,x.id))}
+          : objectivePlan(st,tasks,t.id);
+        const leave=done || next.id===t.id;
+        const advance=button(leave?'Terminer':'Suivant  ›',leave?prev:()=>tryTask(tasks,next,prev),outcome==='again'?'':'start');
         actions.replaceChildren(result,el('small','Sans aide · '+progress(tasks)));
         if(outcome==='again'||outcome==='help')actions.append(button('Réessayer',again,outcome==='again'?'start':''));
         actions.append(advance);
