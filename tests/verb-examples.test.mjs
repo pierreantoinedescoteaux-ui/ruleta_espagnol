@@ -126,3 +126,12 @@ test('reviewed additions keep their own credit when matching private cards exist
   assert.equal(tableExample('pesar','pres',0,different).es,'yo peso');
   assert.deepEqual(filteredLines(null,[different],tenses),[]);
 });
+
+test('growth and messages keep French and Spanish tense cues together',()=>{
+  for(const [inf,t,p,es,fr] of [
+    ['crecer','pres',0,'Crezco en Colombia.','Je grandis en Colombie.'],
+    ['crecer','impf',3,'Crecíamos en Colombia.','Nous grandissions en Colombie.'],
+    ['chatear','pret',0,'Chateé con amigos.','J’ai discuté en ligne avec des amis.'],
+    ['chatear','irA',3,'Vamos a chatear con amigos.','Nous allons discuter en ligne avec des amis.'],
+  ])assert.deepEqual(tableExample(inf,t,p),{es,fr});
+});

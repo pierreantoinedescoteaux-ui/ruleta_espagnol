@@ -68,19 +68,31 @@ def load(file):
     return [json.loads(row) for row in file.read_text().splitlines() if row.strip()]
 
 
-def review_lines(scan,cards):
+def review_lines(scan,cards,uses=None):
     """Prioritize editorial review. Even a line with every token still needs a sense check."""
     examples=defaultdict(set)
     for card in cards:
         text=normalize(card['es']+' '+card['example'])
         for token in set(re.findall('[a-záéíóúüñ]+',text)):
             examples[token].add(card['id'])
+    # Keep the original label + primary example baseline comparable across runs.
+    # An occurrence in a second example is still only a spelling clue.
+    additional=set()
+    if uses is not None:
+        counts=Counter(c['es'] for c in cards)
+        for row in uses:
+            if counts[row[3]]!=1:
+                raise ValueError('Reconcile inactive or ambiguous Spanish target at reference '+str(row[0]))
+            additional.update(re.findall('[a-záéíóúüñ]+',normalize(row[4])))
     for line,theme,band,terms in scan.complex:
         missing=terms-examples.keys()
         seen=set.intersection(*(examples[t] for t in terms)) if terms and not missing else set()
         state='missing-token' if missing else 'same-card' if seen else 'inspect'
-        yield dict(line=line,theme=theme,band=band,state=state,missing_count=len(missing),
-                   sample_cards=sorted(seen)[:3])
+        result=dict(line=line,theme=theme,band=band,state=state,missing_count=len(missing),
+                    sample_cards=sorted(seen)[:3])
+        if uses is not None:
+            result['missing_with_uses']=len(missing-additional)
+        yield result
 
 
 def verify_uses(scan,contents,file):
@@ -89,10 +101,16 @@ def verify_uses(scan,contents,file):
     if sha256(contents).hexdigest()!='5d61462f6826103e141b56615ed44a9d0001027198af504ff2a859deae60be9a':
         raise ValueError('Reconcile the reference revision before comparing example numbers.')
     expected=Counter((n,theme,band) for n,theme,band,terms in scan.complex)
-    actual=Counter(tuple(row[:3]) for row in json.loads(file.read_text(encoding='utf-8')))
+    rows=json.loads(file.read_text(encoding='utf-8'))
+    if not isinstance(rows,list) or any(not isinstance(r,list) or len(r) not in (6,10)
+                                        or any(not isinstance(v,str) or not v.strip() for v in r[3:6])
+                                        for r in rows):
+        raise ValueError('Invalid bilingual example link.')
+    actual=Counter(tuple(row[:3]) for row in rows)
     if expected!=actual:
         raise ValueError('Missing, repeated or misplaced use. Recheck the reference and the examples.')
     print('Reviewed example links',len(actual),dict(Counter(band for n,theme,band in actual)))
+    return rows
 
 
 def compare(source, folder, lexicon, queue, review=None, expressions=None, uses=None):
@@ -102,8 +120,7 @@ def compare(source, folder, lexicon, queue, review=None, expressions=None, uses=
     scan.close()
     if scan.sections!=set(range(1,21)) or not scan.items or not scan.cells['A1'] or scan.cells['A1']!=scan.cells['A2']:
         raise ValueError('Review the PCIC inventory format before using this comparison.')
-    if uses:
-        verify_uses(scan,contents,uses)
+    links=verify_uses(scan,contents,uses) if uses else None
     rows=load(folder/'dictionary.jsonl')
     dictionary=Counter(normalize(r['es']) for r in rows)
     match=elelex(lexicon,3)
@@ -129,8 +146,10 @@ def compare(source, folder, lexicon, queue, review=None, expressions=None, uses=
         print('|',name,'|',' | '.join(map(str,nums)),'|')
     both=set.union(*groups)
     targets=(both & early & simple & paths)-covered
-    flags=list(review_lines(scan,cards))
+    flags=list(review_lines(scan,cards,links))
     print('Excluded items for human review (token proximity only)',dict(Counter(x['state'] for x in flags)))
+    if links is not None:
+        print('Rows with a missing spelling including linked uses',sum(x['missing_with_uses']>0 for x in flags))
     if expressions:
         # Never copy the reference lists or the absent tokens into the queue.
         with expressions.open('x',encoding='utf-8') as out:

@@ -200,7 +200,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R115 · Preview · Failed restore** — With existing progress, try an invalid backup and a storage failure. The screen, export and stored profile must keep the previous progress. Restore capacity and retry the same valid file.
 - **R116 · Preview · Default edge checks** — Use the [risk matrix](EDGE-CASES.md) for every change. Test counterexamples and recovery across shared features, fix reproducible failures and rerun. Keep phone observations separate.
 
-## Everyday Spanish · 1.50.2 preview
+## Everyday Spanish · 1.50.3 preview
 
 - **R117 · Preview · Practical vocabulary** — Search *Chez moi*, *La météo* or *Pays et langues*. Open the book, try a sentence and revisit a familiar word in a second subject. Check a saved first level after updating. [Scope and gaps](A1-A2.md).
 - **R118 · Preview · Two Bronze exchanges** — From search or the map, try *À la pharmacie* and *Un sentier fermé* offline. Change an answer on replay. The destination should follow the request. [Examples](BRONZE-GOALS.md).

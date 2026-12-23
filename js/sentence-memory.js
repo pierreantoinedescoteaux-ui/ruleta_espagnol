@@ -83,7 +83,13 @@ function match(term,personal){
 
 // A tap and a sentence grade must refer to the same local meaning. Bind
 // the reviewed card so a word inside it cannot also teach an unrelated one.
+const compounds=new Map([
+  ['guion bajo','el guion bajo'], ['partido político','el partido político'],
+  ['cocina eléctrica','la cocina eléctrica'], ['mala letra','mala letra']
+]);
 function contextualTarget(key,before,after,prev,next){
+  const compound=compounds.get(key+' '+next) || compounds.get(prev+' '+key);
+  if(compound)return compound;
   if(key==='vino' && (next==='tinto' || next==='blanco'))return 'el vino '+next;
   if(key==='tinto' && prev==='vino')return 'el vino tinto';
   if(key==='cerdo' && /\bcarne de$/u.test(before))return 'la carne de cerdo';
@@ -110,6 +116,9 @@ function resolve({word,before='',after=''},personal){
   function sense(es,fr,pos='Nom',card=single(es,fr)){
     return {hint:{es,fr,pos},card};
   }
+  if(key==='letra' && prev==='buena')return sense('buena letra','une belle écriture','Expression');
+  if(key==='llama' && /^a los bomberos\b/u.test(after) && (!before || /[¡.!?]$/u.test(before)))
+    return sense('llamar','appelle (appeler)','Verbe');
   const target=contextualTarget(key,before,after,prev,next);
   if(target){
     const card=single(target);

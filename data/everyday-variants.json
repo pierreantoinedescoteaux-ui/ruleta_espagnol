@@ -1,0 +1,65 @@
+{
+  "theme-28": [
+    ["crecer", "grandir", "grow up", "Mis hijos van a crecer cerca de sus abuelos.", "Mes enfants vont grandir près de leurs grands-parents.", "Verbe"]
+  ],
+  "theme-36": [
+    ["sin amueblar", "non meublé", "unfurnished", "El apartamento se alquila sin amueblar.", "L’appartement se loue non meublé.", "Expression"],
+    ["la cocina eléctrica", "la cuisinière électrique", "electric stove", "¿Funciona bien la cocina eléctrica?", "La cuisinière électrique fonctionne bien ?", "Nom"],
+    ["la calefacción central", "le chauffage central", "central heating", "La calefacción central no funciona.", "Le chauffage central ne marche pas.", "Nom"],
+    ["el exterior", "l’extérieur", "outside", "El exterior de la casa es blanco.", "L’extérieur de la maison est blanc.", "Nom"]
+  ],
+  "theme-37": [
+    ["los bomberos", "les pompiers", "firefighters", "Hay humo en la cocina. ¡Llama a los bomberos!", "Il y a de la fumée dans la cuisine. Appelle les pompiers !", "Nom"]
+  ],
+  "theme-38": [
+    ["el guion bajo", "le tiret du bas", "underscore", "Mi correo lleva el guion bajo entre los dos nombres.", "Mon adresse mail contient un tiret du bas entre les deux prénoms.", "Nom"],
+    ["el foro", "le forum", "forum", "Escribí mi pregunta en el foro de discusión.", "J’ai écrit ma question sur le forum de discussion.", "Nom"],
+    ["chatear", "discuter en ligne", "chat online", "¿Podemos chatear después de clase?", "On peut discuter en ligne après le cours ?", "Verbe"]
+  ],
+  "theme-39": [
+    ["en grupos", "en groupes", "in groups", "Hoy trabajamos en grupos de tres.", "Aujourd’hui, on travaille en groupes de trois.", "Expression"],
+    ["mala letra", "une mauvaise écriture", "bad handwriting", "Mi hermano tiene mala letra.", "Mon frère écrit mal.", "Expression"],
+    ["la biblioteca municipal", "la bibliothèque municipale", "municipal library", "La biblioteca municipal tiene libros en francés.", "La bibliothèque municipale a des livres en français.", "Nom"],
+    ["la cafetería", "la cafétéria", "cafeteria", "Te espero en la cafetería de la universidad.", "Je t’attends à la cafétéria de l’université.", "Nom"]
+  ],
+  "theme-40": [
+    ["la agenda", "l’agenda", "diary", "Anoté la cita en la agenda.", "J’ai noté le rendez-vous dans l’agenda.", "Nom"],
+    ["el maletín", "la mallette", "briefcase", "El maletín está debajo del escritorio.", "La mallette est sous le bureau.", "Nom"],
+    ["el socio", "l’associé", "business partner", "El socio de Ana llega mañana.", "L’associé d’Ana arrive demain.", "Nom"],
+    ["las herramientas", "les outils", "tools", "El mecánico guarda las herramientas en una caja.", "Le mécanicien range les outils dans une boîte.", "Nom"]
+  ],
+  "theme-41": [
+    ["cepillarse los dientes", "se brosser les dents", "brush one's teeth", "Hay que cepillarse los dientes antes de dormir.", "Il faut se brosser les dents avant de dormir.", "Expression"],
+    ["las manos sucias", "les mains sales", "dirty hands", "No comas con las manos sucias.", "Ne mange pas avec les mains sales.", "Nom"]
+  ],
+  "theme-43": [
+    ["la comida china", "la cuisine chinoise", "Chinese food", "¿Te gusta la comida china o prefieres la japonesa?", "Tu aimes la cuisine chinoise ou tu préfères la japonaise ?", "Nom"],
+    ["el restaurante italiano", "le restaurant italien", "Italian restaurant", "El restaurante italiano de la esquina tiene una terraza.", "Le restaurant italien du coin a une terrasse.", "Nom"]
+  ],
+  "theme-44": [
+    ["la carne de ternera", "la viande de veau", "veal", "¿A cuánto está la carne de ternera?", "Combien coûte la viande de veau ?", "Nom"],
+    ["los filetes de pescado", "les filets de poisson", "fish fillets", "¿Cuánto cuestan los filetes de pescado?", "Combien coûtent les filets de poisson ?", "Nom"]
+  ],
+  "theme-45": [
+    ["la tienda de regalos", "la boutique de souvenirs", "gift shop", "La tienda de regalos está junto al museo.", "La boutique de souvenirs est à côté du musée.", "Nom"],
+    ["la tienda de deportes", "le magasin de sport", "sports shop", "Compré estos tenis en la tienda de deportes.", "J’ai acheté ces baskets au magasin de sport.", "Nom"]
+  ],
+  "theme-46": [
+    ["consultar un mapa", "consulter une carte", "check a map", "Antes de salir, vamos a consultar un mapa.", "Avant de partir, on va consulter une carte.", "Expression"],
+    ["deshacer la maleta", "défaire sa valise", "unpack", "Quiero deshacer la maleta antes de cenar.", "Je veux défaire ma valise avant de dîner.", "Expression"]
+  ],
+  "theme-47": [
+    ["la discoteca", "la boîte de nuit", "nightclub", "La discoteca abre a las diez de la noche.", "La boîte de nuit ouvre à dix heures du soir.", "Nom"],
+    ["el ballet", "le ballet", "ballet", "A mi hija le encanta el ballet.", "Ma fille adore le ballet.", "Nom"]
+  ],
+  "theme-48": [
+    ["el partido político", "le parti politique", "political party", "¿Cómo se llama el partido político de la alcaldesa?", "Comment s’appelle le parti politique de la maire ?", "Nom"],
+    ["la reencarnación", "la réincarnation", "reincarnation", "Mi amigo cree en la reencarnación.", "Mon ami croit à la réincarnation.", "Nom"]
+  ],
+  "theme-49": [
+    ["el nordeste", "le nord-est", "northeast", "El nordeste del país tiene muchas montañas.", "Le nord-est du pays compte de nombreuses montagnes.", "Nom"],
+    ["el sudeste", "le sud-est", "southeast", "El sudeste de la ciudad queda lejos de aquí.", "Le sud-est de la ville est loin d’ici.", "Nom"],
+    ["el suroeste", "le sud-ouest", "southwest", "Vamos a visitar el suroeste de Colombia.", "On va visiter le sud-ouest de la Colombie.", "Nom"],
+    ["la ciudad industrial", "la ville industrielle", "industrial city", "La ciudad industrial tiene una estación antigua.", "La ville industrielle a une ancienne gare.", "Nom"]
+  ]
+}

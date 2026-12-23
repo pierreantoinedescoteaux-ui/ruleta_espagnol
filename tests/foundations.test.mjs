@@ -177,3 +177,28 @@ test('each reviewed use produces a distinct bilingual exercise in the correct un
   again[0][4]='Otra cosa.';
   assert.throws(()=>compile(inputs(again)),/target|Target/);
 });
+
+test('an expression can change the sense of its noun without hiding the ordinary meaning elsewhere',()=>{
+  const variants=JSON.parse(readFileSync(new URL('../data/everyday-variants.json',import.meta.url)));
+  for(const [unit,rows] of Object.entries(variants)){
+    for(const [es,fr,,text,translation] of rows){
+      const item=topics[Number(unit.slice(6))].items.find(c=>c.es===es && c.fr===fr);
+      assert.ok(item && sentenceCards({},text,{translation}).includes(item),es);
+    }
+  }
+  for(const [word,other,compound,excluded] of [
+    ['partido','político','el partido político','el partido'],
+    ['cocina','eléctrica','la cocina eléctrica','la cocina'],
+    ['guion','bajo','el guion bajo','el guion'],
+    ['mala','letra','mala letra','la letra'],
+  ]){
+    assert.equal(readingGloss({word,after:' '+other}).card?.es,compound);
+    assert.equal(readingGloss({word:other,before:word+' '}).card?.es,compound);
+    const learned=sentenceCards({},compound).map(c=>c.es);
+    assert.ok(learned.includes(compound) && !learned.includes(excluded),compound);
+    assert.ok(sentenceCards({},compound+'. '+excluded+'.').some(c=>c.es===excluded),excluded);
+  }
+  assert.ok(!sentenceCards({},'Mi abuela tiene buena letra.').some(c=>c.es==='la letra'));
+  assert.match(readingGloss({before:'¡',word:'Llama',after:' a los bomberos!'}).lines[0],/appelle/);
+  assert.equal(readingGloss({word:'cepillarse'}).lines[0],'se brosser');
+});

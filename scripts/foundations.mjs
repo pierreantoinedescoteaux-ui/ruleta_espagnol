@@ -36,6 +36,12 @@ export function inputs(lines=uses){
     check(group && group.path && group.kind!=='extend','Unknown example destination '+unit);
     group.rows.push([es,label,en,text,fr,pos]);
   }
+  // Append later rounds after both original and reference-sourced cards.
+  for (const [unit,rows] of Object.entries(JSON.parse(read('../data/everyday-variants.json')))) {
+    const group=groups.find(b=>b.unit===unit);
+    check(group?.path && rows.length,'Unknown or empty expansion '+unit);
+    group.rows.push(...rows);
+  }
   const byName=new Map();
   for(const group of groups)for(const [es] of group.rows){
     byName.set(es,byName.has(es)?null:group);
