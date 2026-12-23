@@ -233,3 +233,8 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 ## Lost property · 1.52.0
 
 - R125. Give an item, a place and a follow-up plan in the airport exchange. Remember the report and selected values through the reply. Keep the two meanings of *voler* separate. Accept alternatives only under a reviewed meaning or expression. Preserve the histories of reused cards and the origin of each new one. Check both endings offline.
+
+## Linked meanings and two practical lessons · 1.53.0
+
+- R126. Link each distinct meaning to its reviewed group of alternatives. Exclude acceptable options from distractors. Give recall to the form actually produced when it has a card for that meaning. Check museum versus bus tickets, starters versus admission, a physical key versus a password, and a road sign versus a network signal.
+- R127. Import selected dictionary matches into two usable lessons. Carry existing progress across units and trace the source of each new card. In four exchanges per lesson, honor the requested time and group size at the museum and the device and outcome in technical support. Complete both offline.

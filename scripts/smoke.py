@@ -3836,6 +3836,8 @@ def foundation_rounds(page,url):
                                (412,'Un sentier fermé','theme-33-detour'),
                                (412,'Monter un projet','theme-56-project'),
                                (320,'Objets perdus','theme-60-report'),
+                               (412,'Visite guidée','theme-61-booking'),
+                               (320,'Dépannage Internet','theme-62-connection'),
                                (320,'Chez moi',''),(412,'La météo','')]:
         page.set_viewport_size({'width':width,'height':740})
         page.goto(url)
@@ -3855,7 +3857,15 @@ def foundation_rounds(page,url):
         page.wait_for_selector('.scenario-list')
         page.click('[data-scenario="'+lesson+'"]')
         enter_dialogue(page)
-        for turn in range(4 if lesson=='theme-60-report' else 3):
+        for turn in range(4 if lesson in ('theme-60-report','theme-61-booking','theme-62-connection') else 3):
+            if turn==0 and lesson in ('theme-61-booking','theme-62-connection'):
+                museum=lesson=='theme-61-booking'
+                page.fill('.exchange-input', 'Quiero comprar la boleta para el museo.' if museum
+                          else 'Quiero cambiar la clave del wifi.')
+                page.click('.exchange-submit')
+                prompt=page.inner_text('.exchange-current .exchange-prompt').lower()
+                assert any(w in prompt for w in (['entrada'] if museum else ['contraseña','clave'])),prompt
+                continue
             if lesson=='theme-60-report' and turn==0:
                 page.fill('.exchange-input', 'Quiero presentar una denuncia por robo.')
                 page.click('.exchange-submit')

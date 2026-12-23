@@ -4,6 +4,15 @@
 import { keyFor } from './stars.js';
 
 const cues=new Map([
+  ['señal',[
+    {fr:'le panneau indicateur',right:/^(?:amarilla|de tráfico|de tránsito|de la carretera)\b/u},
+    {fr:'le signal du réseau',right:/^(?:de internet|del wifi|de la red|del celular|es muy débil)\b/u}
+  ]],
+  ['boleto',[
+    {fr:'le billet de bus',right:/^(?:del bus|de autobús|para el bus)\b/u},
+    // An admission ticket is a valid reply but the transport card stays unseen.
+    {fr:'le billet d’entrée',right:/^para (?:el museo|la visita)\b/u}
+  ]],
   ['mango',[
     {fr:'une mangue',left:/(?:^| )(?:jugo de|zumo de|helado de|batido de|pulpa de|comí (?:un|el)|como (?:un|el)|(?:quiero|prefiero) un)$/,right:/^(?:maduro|dulce|jugoso|picado|en trozos)\b/},
     {fr:'un manguier',left:/(?:^| )(?:planté|plantar|sembré) (?:el|un)$/,right:/^(?:da (?:frutos?|sombra)|está en flor|del jardín|crece)\b/},

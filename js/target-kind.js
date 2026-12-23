@@ -1,6 +1,7 @@
 import { metadata } from './taxonomy.js';
 import { VERBS, TENSES } from './verbs.js';
 import { conjugate } from './conjugate.js';
+import { answerForms } from './phrase-variants.js';
 import { practiced } from './review.js';
 
 const finite = new Set(['hay', 'duele', 'duelen', 'gusta', 'gustan', 'animas', 'entrenas']);
@@ -64,6 +65,7 @@ function describe(item){
     ...variants(item.es).map(k=>'answer:'+k),
     ...variants(card.fr,pos==='Verbe').map(k=>'fr:'+(pos==='Nom' ? k.replace(frenchArticle,'') : k)),
     'es:'+stem,
+    ...answerForms(card).map(form=>'answer:'+norm(form)),
   ];
   // These overlap even when the French glosses differ. Never use one
   // against the other. They retain separate targets and progress keys.

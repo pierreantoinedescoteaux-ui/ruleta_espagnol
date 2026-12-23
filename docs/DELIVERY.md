@@ -149,3 +149,11 @@ The learner requested the latest version. Main advanced from `8b4d018` to `ebd85
 [R125 · lesson and boundaries](BRONZE-GOALS.md#lost-property) · [How answers are grouped](WORD-PIPELINE.md#where-synonyms-help) · [Applied lessons from past checks](EDGE-CASES.md#what-to-reuse-from-the-earlier-runs).
 
 The [first pass](test-runs/2026-12-23T054148Z-full.md) stopped with 47 incomplete checks after a separate learner exercise exposed the rejected backpack synonym. The [final build](test-runs/2026-12-23T055440Z-full.md) passed 129 Node suites and 69 mobile Chromium flows. The two phone-width reports and regression together cover both branches, independent word evidence and the clerk's response. Automated checks leave five [device observations](TEST-STATUS.md) open. The PWA files grew by 15,461 bytes before compression. An upgrade from 1.51.0 in isolated Chromium kept the prior 20-card Bronze selection, practice evidence and playback setting. The public version remains 1.51.0.
+
+## Guided visit and internet support · 1.53.0 trial · 23 December 2026
+
+[R126–127 · lessons](BRONZE-GOALS.md#study-imports) · [Meaning links](WORD-PIPELINE.md#linked-meanings-in-practice) · [Curriculum review](test-runs/2026-12-23T061738Z-review.md) · [Full results](test-runs/2026-12-23T062353Z-full.md).
+
+The new tests first exposed a lost word inside *señal* and category links that only worked in one direction. Both fixes passed the focused retry. A separate dialogue check caught incorrect bus-ticket credit for a museum answer. The completed build passed 130 Node suites and 69 mobile Chromium flows. Both situations opened from the map and completed offline via search. The 412 × 915 check confirmed that *la clave* received contextual credit and *la contraseña* counted as exposure in the agent’s reply.
+
+The [repeatable comparison](WORD-REPLAY.md#compare-accepted-answers) verified credit after backup and restore for 40 standalone alternatives. Separate upgrades from 1.51.0 and 1.52.0 retained the Bronze selection, prior practice and offline access. The static app grew by 29,587 bytes before compression compared with 1.52.0. Five hardware checks remain open. No change to the public release.

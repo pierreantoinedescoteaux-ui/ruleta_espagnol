@@ -6,7 +6,9 @@
 
 **[Test status by feature](docs/TEST-STATUS.md)** · [Requirements](docs/FEATURES.md) · [Run the tests](docs/TESTING.md)
 
-**[Trial · Objets perdus · 1.52.0](docs/BRONZE-GOALS.md#lost-property)** · Try the two reports and check [which alternatives count](docs/WORD-PIPELINE.md#where-synonyms-help). The installed version below still uses the previous lessons.
+**[Trial · Guided visit and internet support · 1.53.0](docs/BRONZE-GOALS.md#study-imports)** · Try two conversations that change with your answer. [See how a meaning links to alternatives](docs/WORD-PIPELINE.md#linked-meanings-in-practice).
+
+**[Trial · Objets perdus · 1.52.0](docs/BRONZE-GOALS.md#lost-property)** · Try the two reports and check [which alternatives count](docs/WORD-PIPELINE.md#where-synonyms-help). The installed version below is 1.51.0.
 
 **[Install Ruleta · Ritmo 1.51.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)**
 

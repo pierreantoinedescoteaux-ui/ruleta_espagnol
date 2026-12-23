@@ -6,6 +6,7 @@
 - At each substantial production step, revisit whether the work can be removed, scripted or adapted from an existing source. Challenge the cost and the premise. Follow the [repeat-work check](../AGENTS.md#before-repeating-expensive-work). Explain counts by population and distinguish measured savings from estimates.
 
 - Make each import easier to repeat. Use cheap deterministic checks first, give reviewers only the useful changes and counterexamples, and reuse failures as checks for the next batch. Measure speed and accuracy separately. Minimize repeated reports.
+- Model the meanings of a word separately from the members of a synonym group. Link them explicitly and preserve each member’s conditions. The learner cares about a fair answer and accurate credit. Avoid catalog-wide work without a practical use.
 - Reuse fully equivalent answers only in the right situation. For example, running pace can be *paso* or *ritmo*. Preserve differences such as a dance step. Later, allow close wording that keeps the intent with an amber explanation of its nuance.
 
 - For A1 and A2, repeat the gap audit after each content round. Aim for at least 20 useful meanings in a broad category. Leave a tiny subcategory small when extra cards would be filler. Prioritize playable Bronze and independent use. Advanced dialogue can wait. See the [reference checks and limits](A1-A2.md).

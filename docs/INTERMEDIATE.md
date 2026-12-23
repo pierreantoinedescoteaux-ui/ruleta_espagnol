@@ -64,6 +64,8 @@ Keep one landing page per area, with small goals underneath it. Reuse existing u
 | Culture, loisirs et liens sociaux | Invite someone, say what you enjoy | Describe a visit and recommend it | Compare interpretations of a film or event |
 | Émotions, opinions et société | Name feelings and give a reason | Tell a personal story and react to a friend | Summarize two positions and respond with nuance |
 
+**Two more situations · 1.53.0 trial.** [Visite guidée and Dépannage Internet](BRONZE-GOALS.md#study-imports) fit the culture and everyday services areas. A2 practice changes a booking or reports an ongoing problem. For a later B1 check, explain why the time changed or what you already tried, then handle a new follow-up without choices.
+
 **Travel example · 1.52.0 trial.** [Objets perdus](BRONZE-GOALS.md#lost-property) appears once in *En ville*. Use it to report a lost bag, then change the place or report a theft. A later B1 check should ask what happened without giving a sentence to copy. Reuse this stop for that goal. An extra place or object alone does not need a new stop.
 
 **Practical checkpoints.** These are internal goals for Colombian Spanish. A1 uses short exchanges with help. A2 handles routine plans, including one changed detail. At B1, listen to a new account, tell what happened in your own words, ask a follow-up and agree on a solution. Repeat on a later day with an unfamiliar situation and no model answer. At B2, compare options, answer a counterargument and repair a misunderstanding spontaneously. A satisfactory exchange can contain minor errors. Check speaking and listening independently. For a claim about an overall CEFR level we would also need evidence of reading, writing and wider interaction. A medal cannot certify that.

@@ -2,7 +2,7 @@
 
 **[Installed app · Ritmo 1.51.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
-Sections below retain their original trial names. Live labels refer to 1.51.0. The 1.52.0 trial is separate. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
+Sections below retain their original trial names. Live labels refer to 1.51.0. The 1.53.0 trial includes the 1.52.0 additions. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
 ## First phone review · 21 requests
 
@@ -217,3 +217,8 @@ Each request counts once. Live means available in the installed release. Preview
 ## Lost property · 1.52.0 preview
 
 - **R125 · Preview · Objets perdus** — Search *Objets perdus*. Try reporting a loss, then a theft. Change the item, place and follow-up. Check what the other person remembers. Use *presentar una denuncia* for *poner una denuncia*. Compare *voler (dérober)* with *voler (dans les airs)* and check what the app credited.
+
+## Linked meanings and two practical lessons · 1.53.0 preview
+
+- **R126 · Preview · Using another word** — For *le billet d’entrée*, answer *el boleto*. Check that *le billet de bus* stays untouched in **Mes mots**. For *le mot de passe*, try *la clave*, then *la llave*.
+- **R127 · Preview · Two new situations** — Search *Visite guidée*. Ask for a museum ticket, choose a time, then bring a friend. In *Dépannage Internet*, choose a device and say whether the connection works. Check that changing your reply changes the plan.

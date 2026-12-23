@@ -279,7 +279,138 @@ const report={
   ]
 };
 
+// The counteroffer for a pair uses the other time, never the full departure.
+const visit='theme-61';
+const windows=role(visit,'Visites et réservations',[
+  ['por la mañana temprano','tôt le matin'],['antes del almuerzo','avant le déjeuner'],
+  ['después del almuerzo','après le déjeuner'],['al final de la tarde','en fin d’après-midi']
+],'Expression');
+function chooseTime(prompts){
+  return {
+    prompts,cue:'Choisis un créneau · {time} ou {time2}.',
+    answers:['Quiero ir','Prefiero ir'].map((v,i)=>['{time}','{time2}'].map(t=>
+      l(v+' '+t+'.',(i?'Je préfère y aller ':'Je veux y aller ')+t+'.',t,'Quiero ir '+t,'Prefiero ir '+t))),
+    grammar:[g('querer',0),g('preferir',0)],select:{chosen:['time','time2'],other:['time2','time']}
+  };
+}
+function booking(prompts,time){
+  return {
+    prompts,cue:'Confirme la visite '+time+' ou demande une autre date.',
+    answers:['Quiero','Prefiero'].map((v,i)=>[
+      l(v+' confirmar la visita '+time+'.',(i?'Je préfère':'Je veux')+' confirmer la visite '+time+'.',
+        'Confirmo la visita '+time+'.','Quiero confirmar la visita '+time+'.','Prefiero confirmar la visita '+time+'.'),
+      l(v+' cambiar la fecha.',(i?'Je préfère':'Je veux')+' changer la date.','Quiero cambiar la fecha.','Prefiero cambiar la fecha.')
+    ]),grammar:[g('querer',0),g('preferir',0)],
+    reactions:[
+      l('Listo. Nos vemos '+time+' en el punto de encuentro del museo.','C’est confirmé. On se retrouve '+time+' au point de rendez-vous du musée.'),
+      l('Claro. Le envío las fechas disponibles por mensaje.','Bien sûr. Je vous envoie les dates disponibles par message.')
+    ]
+  };
+}
+const museum={
+  id:visit+'-booking',title:'Réserver une visite au musée',level:1,focusSlot:'time',
+  slots:{time:windows},steps:[
+    {
+      prompts:[
+        l('Buenos días. ¿Ya tiene su entrada para el museo?','Bonjour. Vous avez déjà votre billet pour le musée ?'),
+        l('¿Ya compró la entrada para la visita guiada?','Vous avez déjà acheté le billet pour la visite guidée ?'),
+        l('Buenas tardes. ¿Necesita una entrada?','Bonjour. Vous avez besoin d’un billet ?'),
+        l('¿Viene a comprar una entrada o ya tiene una?','Vous venez acheter un billet ou vous en avez déjà un ?'),
+        l('¿Tiene la entrada o quiere comprarla aquí?','Vous avez le billet ou vous voulez l’acheter ici ?'),
+        l('Hola. ¿Le falta la entrada para la visita?','Bonjour. Il vous manque le billet pour la visite ?')
+      ],
+      cue:'Achète un billet pour le musée ou précise que tu en as déjà un.',
+      answers:['Quiero','Necesito'].map((v,i)=>[
+        l(v+' comprar la entrada para el museo.',(i?'Je dois':'Je veux')+' acheter le billet d’entrée pour le musée.',
+          'Quiero comprar la entrada para el museo.','Necesito comprar la entrada para el museo.'),
+        l('Ya tengo la entrada para la visita.','J’ai déjà mon billet d’entrée pour la visite.','Ya tengo la entrada.')
+      ]),grammar:[g('querer',0),g('necesitar',0)]
+    },
+    {branches:[
+      chooseTime([l('La entrada incluye una visita guiada. ¿Cuándo quiere ir?','Le billet comprend une visite guidée. Quand voulez-vous y aller ?'),
+        l('Con la entrada puede elegir la hora. ¿Qué horario prefiere?','Avec le billet, vous pouvez choisir l’heure. Quel horaire préférez-vous ?')]),
+      chooseTime([l('Perfecto, no tiene que pagar de nuevo. ¿Qué horario prefiere?','Parfait, pas besoin de repayer. Quel horaire préférez-vous ?'),
+        l('Muy bien. Con su entrada puede elegir un horario. ¿Cuándo quiere ir?','Très bien. Votre billet vous permet de choisir un horaire. Quand voulez-vous y aller ?')])
+    ]},
+    {
+      prompts:[l('Solo queda un cupo {chosen}. ¿Cuántas personas vienen?','Il ne reste qu’une place {chosen}. Vous venez à combien ?'),
+        l('Queda una plaza {chosen}. ¿Viene con alguien?','Il reste une place {chosen}. Vous venez avec quelqu’un ?')],
+      cue:'Explique si tu viens seul ou avec une autre personne.',
+      answers:[[l('Voy sin compañía.','Je viens seul.','Voy solo.','Voy sola.','Solo yo.'),
+        l('Voy con otra persona.','Je viens avec une autre personne.','Somos dos.','Vamos dos.')]],grammar:g('ir',0)
+    },
+    {branches:[
+      booking([l('Hay un cupo para usted {chosen}. ¿Confirmamos?','Il y a une place pour vous {chosen}. On confirme ?')],'{chosen}'),
+      booking([l('Para dos personas hay cupos {other}. ¿Les sirve?','Pour deux personnes, il reste des places {other}. Ça vous convient ?')],'{other}')
+    ]}
+  ]
+};
+
+const help='theme-62';
+const devices=role(help,'Communication et technologie',[
+  ['el celular','le téléphone portable'],['el computador','l’ordinateur']
+]);
+function deviceQuestion(prompts){
+  return {
+    prompts,cue:'Indique ton appareil · {device} ou {device2}.',
+    answers:['Uso','Estoy usando'].map((v,i)=>['{device}','{device2}'].map(d=>
+      l(v+' '+d+'.',(i?'Je suis en train d’utiliser ':'J’utilise ')+d+'.',d,'Uso '+d,'Estoy usando '+d))),
+    grammar:[g('usar',0),g('estar',0)],select:{chosen:['device','device2']}
+  };
+}
+const repair={
+  id:help+'-connection',title:'Rétablir la connexion',level:1,focusSlot:'device',
+  slots:{device:devices},steps:[
+    {
+      prompts:[
+        l('Soporte técnico, buenos días. ¿En qué le puedo ayudar?','Assistance technique, bonjour. Que puis-je faire pour vous ?'),
+        l('¿Qué problema tiene con el wifi?','Quel problème avez-vous avec le Wi-Fi ?'),
+        l('Hola. ¿Cómo le puedo ayudar con su conexión?','Bonjour. Comment puis-je vous aider avec votre connexion ?'),
+        l('Buenas tardes. ¿Tiene problemas con la red?','Bonjour. Vous avez des soucis avec le réseau ?'),
+        l('¿Necesita ayuda con la contraseña o con la señal?','Vous avez besoin d’aide pour le mot de passe ou pour le signal ?'),
+        l('Servicio de internet. ¿Qué está pasando?','Service Internet. Que se passe-t-il ?')
+      ],
+      cue:'Demande à changer le mot de passe ou signale une perte de connexion.',
+      answers:['Quiero','Necesito'].map((v,i)=>[
+        l(v+' cambiar la contraseña del wifi.',(i?'Je dois':'Je veux')+' changer le mot de passe du Wi-Fi.',
+          'Quiero cambiar la contraseña del wifi.','Necesito cambiar la contraseña del wifi.'),
+        l('La conexión se corta cada cinco minutos.','La connexion se coupe toutes les cinq minutes.','Se corta la conexión.','No tengo conexión.')
+      ]),grammar:[g('querer',0),g('necesitar',0)]
+    },
+    {branches:[
+      deviceQuestion([l('Le envío un enlace para cambiar la contraseña. ¿Qué aparato usa?','Je vous envoie un lien pour changer le mot de passe. Quel appareil utilisez-vous ?'),
+        l('Vamos a cambiar la clave. ¿Qué aparato tiene a mano?','On va changer le code. Quel appareil avez-vous sous la main ?')]),
+      deviceQuestion([l('Vamos a revisar la señal. ¿Qué aparato usa?','On va vérifier le signal. Quel appareil utilisez-vous ?'),
+        l('¿En qué aparato se corta la conexión?','Sur quel appareil la connexion se coupe-t-elle ?')])
+    ]},
+    {
+      prompts:[l('Vuelva a conectar {chosen} al wifi. ¿Ya funciona?','Reconnectez {chosen} au Wi-Fi. Ça marche maintenant ?'),
+        l('Pruebe el wifi otra vez en {chosen}. ¿Cómo le va?','Essayez à nouveau le Wi-Fi sur {chosen}. Ça donne quoi ?')],
+      cue:'Dis si ça marche à présent ou si la panne continue.',
+      answers:[[l('Ya funciona.','Ça marche maintenant.','Sí, ya funciona.','Ya tengo conexión.'),
+        l('Todavía no funciona.','Ça ne marche toujours pas.','No funciona.','Sigo sin conexión.')]],grammar:g('funcionar',2)
+    },
+    {branches:[
+      {
+        prompts:[l('Qué bien. ¿Quiere recibir un resumen por mensaje o por correo?','Tant mieux. Vous voulez recevoir un résumé par message ou par mail ?')],
+        cue:'Choisis comment recevoir le résumé.',
+        answers:[[l('Prefiero un mensaje.','Je préfère un message.','Por mensaje.'),
+          l('Prefiero un correo.','Je préfère un mail.','Por correo.')]],grammar:g('preferir',0),
+        reactions:[l('Le envío el resumen por mensaje. ¡Hasta luego!','Je vous envoie le résumé par message. Au revoir !'),
+          l('Le envío el resumen por correo. ¡Hasta luego!','Je vous envoie le résumé par mail. Au revoir !')]
+      },{
+        prompts:[l('Lo siento. ¿Prefiere una llamada o una visita del técnico?','Désolé. Vous préférez un appel ou le passage du technicien ?')],
+        cue:'Demande un appel ou une visite du technicien.',
+        answers:[[l('Prefiero una llamada.','Je préfère un appel.','Una llamada.'),
+          l('Prefiero una visita del técnico.','Je préfère que le technicien passe.','Una visita del técnico.')]],grammar:g('preferir',0),
+        reactions:[l('Le llamamos hoy para revisar {chosen}.','On vous rappelle aujourd’hui pour vérifier {chosen}.'),
+          l('El técnico va mañana a revisar {chosen}.','Le technicien passera demain pour vérifier {chosen}.')]
+      }
+    ]}
+  ]
+};
+
 export const bronzeGoals=[
   {pack:pharmacy,scenarios:[directions]},{pack:trail,scenarios:[detour]},{pack:team,scenarios:[project]},
-  {pack:lost,scenarios:[report]}
+  {pack:lost,scenarios:[report]},{pack:visit,scenarios:[museum]},{pack:help,scenarios:[repair]}
 ];

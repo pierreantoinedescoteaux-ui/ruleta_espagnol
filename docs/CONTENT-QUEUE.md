@@ -4,6 +4,8 @@
 
 **Review by voice or text.** “Approve C01, C02 and X03. Move hiking up. Defer S08. Add a situation for joining a group run.” You can also approve just one idea in a row. IDs stay fixed as priorities change.
 
+**[Trial · 1.53.0](BRONZE-GOALS.md#study-imports)** Voyage → Visite guidée → Réserver une visite au musée. Vie quotidienne → Dépannage Internet → Rétablir la connexion. Each topic has 24 new cards and reuses six.
+
 **[Trial · 1.52.0](BRONZE-GOALS.md#lost-property)** Travel → Objets perdus et trouvés → Signaler une perte ou un vol. Six reused meanings and 23 new ones. Check a lost item and a theft with different details before extending this situation.
 
 **[Published · 1.51.0](FOUNDATION-COVERAGE.md)** Seven additional topics, 19 enriched topics and one new Bronze exchange. Check vocabulary counts with the [curriculum audit](../scripts/curriculum-audit.mjs). The A-level vocabulary samples and learner outcomes are tracked separately.

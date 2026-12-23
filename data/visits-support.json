@@ -1,0 +1,97 @@
+[
+  {
+    "unit":"theme-61","title":"Visite guidée",
+    "intro":"Choisis une visite à Carthagène et adapte ta réservation si l’horaire change.",
+    "aliases":"guide|visites|tourisme|Cartagena|billet d’entrée|visita guiada|tour|itinerario",
+    "path":["Voyage","Visites et réservations"],
+    "art":"colombia","context":true,"pattern":"guided-visit","related":["theme-15"],
+    "relatedCategories":["Séjours et loisirs","Culture et patrimoine"],
+    "reuse":[["el museo","le musée"],["el precio","le prix"],["el horario","l’horaire"],["el turista","le touriste"],["la excursión","l’excursion"],["cambiar","changer"]],
+    "starters":["la visita guiada","el recorrido","el itinerario","la fecha","el grupo","la entrada","el boleto","la duración","el precio","el horario","el museo","confirmar","cambiar","el punto de encuentro","por la mañana temprano","después del almuerzo","antes del almuerzo","al final de la tarde","el descuento","cancelar"],
+    "fromStudy":[
+      ["fecha","date","la date","date","¿Podemos cambiar la fecha de la visita?","On peut changer la date de la visite ?"],
+      ["grupo","groupe","le groupe","group","El grupo sale de la plaza a las nueve.","Le groupe part de la place à neuf heures."],
+      ["recorrido","parcours","le parcours de la visite","route","¿Dónde termina el recorrido a pie?","Où se termine le parcours à pied ?"],
+      ["itinerario","itinéraire","l’itinéraire de la visite","itinerary","El itinerario incluye dos museos.","L’itinéraire comprend deux musées."],
+      ["duración","durée","la durée","duration","¿Cuál es la duración de la visita?","Quelle est la durée de la visite ?"],
+      ["boleto","billet","le billet de bus","bus ticket","Guarda el boleto del bus hasta el final del viaje.","Garde le billet de bus jusqu’à la fin du voyage."],
+      ["templo","temple","le temple","temple","El templo está abierto hasta las cinco.","Le temple est ouvert jusqu’à cinq heures."],
+      ["arquitectura","architecture","l’architecture","architecture","Me encanta la arquitectura del centro.","J’adore l’architecture du centre-ville."],
+      ["escultura","sculpture","la sculpture","sculpture","¿Quién hizo la escultura de la plaza?","Qui a réalisé la sculpture de la place ?"],
+      ["temporada","saison","la saison touristique","tourist season","La temporada alta empieza en diciembre.","La haute saison commence en décembre."],
+      ["cartel","affiche","l’affiche","poster","El cartel anuncia una visita gratis.","L’affiche annonce une visite gratuite."],
+      ["muelle","quai","le quai du port","pier","El barco sale desde el muelle.","Le bateau part du quai."],
+      ["fachada","façade","la façade","facade","Están pintando la fachada del museo.","On est en train de peindre la façade du musée."],
+      ["artesanía","artisanat","l’artisanat","crafts","Me interesa la artesanía local.","L’artisanat local m’intéresse."],
+      ["confirmar","confirmer","","confirm","Quiero confirmar la visita de mañana.","Je veux confirmer la visite de demain."],
+      ["cancelar","annuler","","cancel","Necesito cancelar la visita por la lluvia.","Je dois annuler la visite à cause de la pluie."]
+    ],
+    "rows":[
+      ["la visita guiada","la visite guidée","guided tour","¿Dónde empieza la visita guiada?","Où commence la visite guidée ?","Nom"],
+      ["la entrada","le billet d’entrée","admission ticket","¿Dónde compro la entrada para el museo?","Où acheter le billet d’entrée pour le musée ?","Nom"],
+      ["el descuento","la réduction","discount","¿El descuento también vale los domingos?","La réduction est valable le dimanche aussi ?","Nom"],
+      ["el punto de encuentro","le point de rendez-vous","meeting point","¿Cuál es el punto de encuentro del grupo?","Quel est le point de rendez-vous du groupe ?","Nom"],
+      ["por la mañana temprano","tôt le matin","early in the morning","Vamos al museo por la mañana temprano.","On va au musée tôt le matin.","Expression"],
+      ["después del almuerzo","après le déjeuner","after lunch","El grupo llega después del almuerzo.","Le groupe arrive après le déjeuner.","Expression"],
+      ["antes del almuerzo","avant le déjeuner","before lunch","La visita termina antes del almuerzo.","La visite se termine avant le déjeuner.","Expression"],
+      ["al final de la tarde","en fin d’après-midi","late afternoon","Volvemos al hotel al final de la tarde.","On rentre à l’hôtel en fin d’après-midi.","Expression"]
+    ],
+    "tips":{
+      "la entrada":"Pour entrer au musée, on peut aussi dire la boleta en Colombie. Au restaurant, de entrada signifie en entrée.",
+      "el boleto":"Ici, c’est un titre de transport. En Colombie, on dit aussi el pasaje. Un billet de banque se dit el billete.",
+      "el recorrido":"Recorrido désigne le trajet. Itinerario insiste sur les étapes prévues. Pour changer le parcours d’une visite, les deux conviennent."
+    },
+    "examples":{
+      "la entrada":["Ya tengo la entrada para la visita.","J’ai déjà mon billet d’entrée pour la visite."],
+      "el recorrido":["Quiero cambiar el recorrido de la visita.","Je veux changer le parcours de la visite."],
+      "la fecha":["¿Me confirma la fecha por mensaje?","Vous me confirmez la date par message ?"]
+    }
+  },
+  {
+    "unit":"theme-62","title":"Dépannage Internet",
+    "intro":"Explique ce qui ne marche plus. Essaie une solution, puis demande de l’aide si le problème continue.",
+    "aliases":"panne|dépannage|mot de passe|assistance technique|wifi|wi-fi|red|conexión|soporte técnico",
+    "path":["Vie quotidienne","Connexion et dépannage"],
+    "art":"link","context":true,"pattern":"internet-help","relatedCategories":["Communication et technologie","Logement","Services de proximité"],
+    "reuse":[["el problema","le problème"],["el celular","le téléphone portable"],["el computador","l’ordinateur"],["la pantalla","l’écran"],["la factura","la facture"],["funcionar","fonctionner"]],
+    "starters":["la conexión","la señal","la red","la contraseña","la clave","el cable","el módem","el aparato","el computador","el celular","el problema","funcionar","la solución","la asistencia","reemplazar","desconectar","el técnico","la reparación","la interrupción","el enchufe"],
+    "fromStudy":[
+      ["red","réseau","le réseau","network","No encuentro la red de la casa.","Je ne trouve pas le réseau de la maison."],
+      ["sistema","système","le système","system","El sistema no reconoce mi nombre.","Le système ne reconnaît pas mon nom."],
+      ["línea","ligne","la ligne téléphonique","phone line","La línea está ocupada.","La ligne est occupée."],
+      ["aparato","appareil","l’appareil","device","¿Puedo usar el aparato sin internet?","Je peux utiliser l’appareil sans Internet ?"],
+      ["solución","solution","la solution au problème","solution","¿Cuál es la solución al problema de conexión?","Quelle est la solution au problème de connexion ?"],
+      ["conexión","connexion","la connexion","connection","La conexión se corta cada cinco minutos.","La connexion se coupe toutes les cinq minutes."],
+      ["instalación","installation","l’installation","installation","¿Cuánto cuesta la instalación del servicio?","Combien coûte l’installation du service ?"],
+      ["asistencia","assistance","l’assistance technique","technical support","¿La asistencia técnica es gratis?","L’assistance technique est gratuite ?"],
+      ["electricidad","électricité","l’électricité","electricity","Ya volvió la electricidad en mi barrio.","L’électricité est revenue dans mon quartier."],
+      ["funcionamiento","fonctionnement","le fonctionnement","operation","¿Me explica el funcionamiento del aparato?","Vous m’expliquez le fonctionnement de l’appareil ?"],
+      ["reparación","réparation","la réparation","repair","¿Cuánto demora la reparación del equipo?","Combien de temps prend la réparation de l’équipement ?"],
+      ["usuario","utilisateur","l’utilisateur","user","El usuario tiene que cambiar su contraseña.","L’utilisateur doit changer son mot de passe."],
+      ["interrupción","interruption","l’interruption","outage","¿Cuánto va a durar la interrupción del servicio?","Combien de temps va durer l’interruption du service ?"],
+      ["activar","activer","","activate","¿Cómo puedo activar el servicio?","Comment puis-je activer le service ?"],
+      ["reemplazar","remplacer","","replace","Tengo que reemplazar el cable.","Je dois remplacer le câble."],
+      ["desconectar","déconnecter","","disconnect","Voy a desconectar el aparato de la red.","Je vais déconnecter l’appareil du réseau."]
+    ],
+    "rows":[
+      ["el cable","le câble","cable","El cable está roto.","Le câble est cassé.","Nom"],
+      ["la señal","le signal du réseau","network signal","La señal de internet es muy débil.","Le signal Internet est très faible.","Nom"],
+      ["la clave","le code du Wi-Fi","Wi-Fi password","¿Me puede dar la clave del wifi?","Vous pouvez me donner le code du Wi-Fi ?","Nom"],
+      ["la contraseña","le mot de passe","password","Olvidé la contraseña de mi cuenta.","J’ai oublié le mot de passe de mon compte.","Nom"],
+      ["el técnico","le technicien","technician","¿A qué hora viene el técnico?","À quelle heure vient le technicien ?","Nom"],
+      ["el enchufe","la prise électrique","power socket","El enchufe está detrás de la mesa.","La prise électrique est derrière la table.","Nom"],
+      ["el módem","le modem","modem","El módem tiene una luz roja.","Il y a un voyant rouge sur le modem.","Nom"],
+      ["sin conexión","hors ligne","offline","El teléfono sigue sin conexión.","Le téléphone est toujours hors ligne.","Expression"]
+    ],
+    "tips":{
+      "la clave":"Pour le Wi-Fi, on dit aussi la contraseña. Pour ouvrir la porte avec une clé, il faut la llave.",
+      "la señal":"Ici, c’est le signal du réseau. Sur la route, una señal peut désigner un panneau.",
+      "reemplazar":"Pour remplacer un câble, sustituir convient aussi. Cambiar peut simplement vouloir dire modifier."
+    },
+    "examples":{
+      "la contraseña":["Necesito la contraseña del wifi.","J’ai besoin du mot de passe du Wi-Fi."],
+      "la señal":["Se perdió la señal del wifi.","Le signal du Wi-Fi a disparu."],
+      "la conexión":["La conexión volvió después de un minuto.","La connexion est revenue au bout d’une minute."]
+    }
+  }
+]

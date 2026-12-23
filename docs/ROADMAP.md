@@ -3,12 +3,13 @@
 **[Public release • Ritmo 1.51.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
 [Review log](REVIEW.md) · [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
-**Agreed production priorities.** Aim for 50% practical coverage, 30% stronger examples and conversations, and 20% recurring fixes and validation. Try [the first lesson](BRONZE-GOALS.md#lost-property) in a changed situation before adding more rules. Keep word, sentence and conversation approval separate. The 1.46–1.50 trials are included in 1.51.0.
+**Agreed production priorities.** Aim for 50% practical coverage, 30% stronger examples and conversations, and 20% recurring fixes and validation. Try [the two new situations](BRONZE-GOALS.md#study-imports) with a changed detail. Use real rejected answers to decide which new rules are worthwhile. Keep word, sentence and conversation approval separate. The 1.46–1.50 trials are included in 1.51.0.
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
+| Trial · 1.53.0 | [Visite guidée and Dépannage Internet](BRONZE-GOALS.md#study-imports) · 48 new cards, 12 shared cards and two Bronze exchanges. | R126–127. Check a different ticket word and whether the plan changes after a failed repair. |
 | Trial · 1.52.0 | [Objets perdus](BRONZE-GOALS.md#lost-property) · 23 new meanings, six shared cards, one Bronze conversation. | R125. Check a spoken paraphrase after a change of place. |
 | Live · 1.51.0 | [Vocabulary and alternatives](FOUNDATION-COVERAGE.md) · 2,040 practice cards, seven additional topics, one Bronze project and scoped alternatives. | R121–124. Test independent use before expanding the B1 conversations. |
 | Preview · 1.50.4 | [A1 and A2](A1-A2.md) · 1,467 playable meanings, two situations per goal and two new Bronze conversations. | R103, R110, R112 and R117–120. Check spontaneous answers, phone use and remaining sense gaps before deeper branches. |

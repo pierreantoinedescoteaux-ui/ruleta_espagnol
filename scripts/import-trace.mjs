@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
+import {studyGroups} from './lesson-source.mjs';
 import {uniqueCards} from '../js/catalog.js';
 import {updateNotebook,validNotebook} from '../js/notebook.js';
 import {slot} from '../js/word-cue.js';
@@ -15,10 +16,10 @@ const read=name=>JSON.parse(readFileSync(new URL('../data/'+name+'.json',import.
 export function releaseIndex(){
   const active=new Map(uniqueCards.map(c=>[JSON.stringify([c.es,c.fr]),keyFor(c)]));
   const index=new Map();
-  function register([es,fr],file,unit,batch){
+  function register([es,fr],file,unit,batch,method='course-edited'){
     const id=active.get(JSON.stringify([es,fr]));
     assert.ok(id && !index.has(id),'Missing or repeated source identity '+es);
-    index.set(id,{batch,method:'course-edited',unit,file:'data/'+file+'.json',es,fr});
+    index.set(id,{batch,method,unit,file:'data/'+file+'.json',es,fr});
   }
   // A placement of an existing card never changes the origin of that meaning.
   for(const [file,version,count] of [
@@ -32,6 +33,11 @@ export function releaseIndex(){
       }else for(const row of group.rows)register(row,file,group.unit,batch);
     }
     assert.equal(index.size-before,count,'New meanings need a separate source batch after '+file);
+  }
+  for(const {unit,rows} of studyGroups()){
+    assert.equal(rows.length,24,'Unexpected lesson size '+unit);
+    for(const row of rows)register(row,'visits-support',unit,'ritmo-153-'+unit,
+      row[6]?'study-dictionary-reviewed':'course-edited');
   }
   return index;
 }
@@ -95,7 +101,7 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
     assert.ok(text,'Supply a word, progress key or batch ID');
     console.log(JSON.stringify([...index].filter(([k,v])=>[k,v.es,v.fr,v.batch].some(s=>s.toLowerCase()===text)),null,2));
   }else{
-    const result={releasedIndexed:index.size};
+    const result={indexedMeanings:index.size};
     if(process.argv[2]==='--simulate')Object.assign(result,simulate(readFileSync(0,'utf8').trim().split('\n').map(s=>JSON.parse(s))));
     console.log(JSON.stringify(result));
   }

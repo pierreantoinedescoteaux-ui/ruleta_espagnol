@@ -37,7 +37,7 @@
   {
     "id": "theme-7",
     "title": "Les verbes de A à Z",
-    "fingerprint": "016a972a02be7e039208e4febf9901bf934b15ab77d24c5e54fdf106358f7844"
+    "fingerprint": "fd3c2f538a4138c7b1cd1098e1785650c2f2a426ef29ed352c676324dca19d95"
   },
   {
     "id": "theme-8",
@@ -77,7 +77,7 @@
   {
     "id": "theme-15",
     "title": "Dans les transports",
-    "fingerprint": "1d6e88370d208686407cd51559a1c2a17755ff6eb2d76315886bdb737e3bc78a"
+    "fingerprint": "89b916f62fc4f41089ae12a9728ef566088878de83748c38932f604544afed17"
   },
   {
     "id": "theme-16",
@@ -87,7 +87,7 @@
   {
     "id": "theme-17",
     "title": "Au café à Cartagena",
-    "fingerprint": "a84d835c743638aea8668b4b6273ac637513054fe59cbb07e7b9e462128c18ef"
+    "fingerprint": "d1f1cf316ff61d8e531143157263ad0416be9aa4ed2044a9a8dd18305612216d"
   },
   {
     "id": "theme-18",
@@ -162,7 +162,7 @@
   {
     "id": "theme-28",
     "title": "Mon quartier et mes proches",
-    "fingerprint": "b814a4a046a7cfd7ffbb48760e637f1361697e7c6731641744f6ea702e615510"
+    "fingerprint": "19f58ca67ae0ddd74bb947d224563eff5b84e852c4325ad556e0c142079830ea"
   },
   {
     "id": "theme-29",
@@ -177,7 +177,7 @@
   {
     "id": "theme-31",
     "title": "Au marché",
-    "fingerprint": "cc7fb84bb83add8536a2b543644d81d9972b420d8f9fcc1f2940269ab9fbff13"
+    "fingerprint": "3b9e5e70cadb2282784261798ef9c3c4da163eefb37d477fc463a5b2dfe161f6"
   },
   {
     "id": "theme-32",
@@ -212,7 +212,7 @@
   {
     "id": "theme-38",
     "title": "Écrans et messages",
-    "fingerprint": "126850ad60faf3be48bf9e567741597b947a2ecbf8509215b018452e72628934"
+    "fingerprint": "9ee67ed8138fb6347d6c5bffbd9e4bc86b34a0a549a31fc72af4140976cdb730"
   },
   {
     "id": "theme-39",
@@ -222,7 +222,7 @@
   {
     "id": "theme-40",
     "title": "Au travail",
-    "fingerprint": "01b6422542f271f3b31400b988b4c70f5656e7a0a75cec05f3376c4e2e2fb2da"
+    "fingerprint": "5212ebc165772738a3dfbe69af2d50ac942485bfde6be8fd8ed51d07315881ec"
   },
   {
     "id": "theme-41",
@@ -252,12 +252,12 @@
   {
     "id": "theme-46",
     "title": "Vacances et loisirs",
-    "fingerprint": "190238b5908f183ee14de3b8cc8e9f2cbe167820962445657b9a59fa63666b6e"
+    "fingerprint": "c146ad8a64053ab175f490eac40af5f95206625f7d476b1ee6c811a6bb2bca10"
   },
   {
     "id": "theme-47",
     "title": "Arts et sorties",
-    "fingerprint": "b533de38345eec243a50b68a37b914539ed11cfb7dba8f7b0f8ad7eef6493f49"
+    "fingerprint": "e083c4014f2aa8ff848a74916807265551e527135b5a2ac5fc131fcbd9123b75"
   },
   {
     "id": "theme-48",
@@ -302,7 +302,7 @@
   {
     "id": "theme-56",
     "title": "Monter un projet",
-    "fingerprint": "edd2710d0eb7b802718a9a3bac5114a038dc713141239c67b07d2760a818b5ad"
+    "fingerprint": "b870fefc998c5cf2f8a8a2a1fd0dcf6d4093207afe99880ccd576f38b63bf8a9"
   },
   {
     "id": "theme-57",
@@ -323,5 +323,15 @@
     "id": "theme-60",
     "title": "Objets perdus",
     "fingerprint": "80cea9983d46d3043920dfbef489f3a963a2f528636ba6e6f68b18c40337f315"
+  },
+  {
+    "id": "theme-61",
+    "title": "Visite guidée",
+    "fingerprint": "da129e435f950adc61d50a457837d947e054c4b0162aae945c37ce0c9d75ebbc"
+  },
+  {
+    "id": "theme-62",
+    "title": "Dépannage Internet",
+    "fingerprint": "2fb96d8de8af90d62aee9964c098a0c2adecdd1adf00a3084876439744405032"
   }
 ]

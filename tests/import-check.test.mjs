@@ -224,8 +224,10 @@ test('Added meanings have their own batch. Reusing a card does not claim its his
   assert.equal(added.length,23);
   assert.equal(index.get(keyFor(lookup('robar'))).batch,batch);
   const kept=withdraw(index,batch);
-  assert.equal(kept.size,573);
-  assert.ok([...kept.values()].every(v=>v.batch.startsWith('ritmo-151-')));
+  assert.equal(kept.size,index.size-23);
+  const original=[...kept.values()].filter(v=>v.batch.startsWith('ritmo-151-'));
+  assert.equal(original.length,573);
+  for(const [id,v] of index)if(v.batch!==batch)assert.deepEqual(kept.get(id),v);
   for(const card of topics[60].items.filter(c=>!added.includes(c))){
     assert.ok(topics.slice(0,60).some(t=>t.items.some(old=>keyFor(old)===keyFor(card))),card.es);
   }

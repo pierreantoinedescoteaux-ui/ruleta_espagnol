@@ -10,6 +10,7 @@ import { slot } from '../js/word-cue.js';
 import { exactSenses } from '../js/dictionary.js';
 import { keyFor } from '../js/stars.js';
 import { genderFor } from '../js/word-hints.js';
+import { studyGroups } from './lesson-source.mjs';
 const url=p=>new URL(p,import.meta.url);
 const read=p=>readFileSync(url(p),'utf8');
 const clean=s=>s.normalize().toLowerCase().trim().replace(/\s+/gu,' ');
@@ -26,6 +27,7 @@ export const uses=JSON.parse(read('../data/practical-uses.json'));
 export const additions=JSON.parse(read('../data/spoken-additions.json'));
 export function inputs(lines=uses,expansion=additions){
   const groups=files.flatMap(name=>JSON.parse(read('../data/'+name+'.json')));
+  groups.push(...studyGroups());
   const seen=new Set();
   for(const row of lines){
     const [ref,area,band,es,text,fr,unit,label,en,pos]=row;
@@ -205,6 +207,10 @@ export function compile(groups){
     }
     for(const es of [...Object.keys(examples),...Object.keys(domains),...Object.keys(tips)])check(cards.some(c=>c.es===es),'Unused annotation '+es);
     const batch={unit,title,kind,intro,aliases,paths:[...routes.values()],context:!!options.context,related:options.related || [],categories:[...routes.keys()],reuse,cards};
+    // A link to an existing book category must not change card membership.
+    for(const name of options.relatedCategories || []){
+      if(!batch.categories.includes(name))batch.categories.push(name);
+    }
     if(starters){
       check(kind==='new' && Array.isArray(starters) && starters.every(valid),'Invalid starters '+unit);
       batch.starters=starters;
@@ -225,6 +231,7 @@ export function compile(groups){
       check(!prompts.has(cue)||prompts.get(cue)===es,'Ambiguous French prompt '+fr+' in '+b.unit);
       prompts.set(cue,es);
     }
+    for(const name of b.categories)check(paths.has(name) || first.some(t=>t.categories.includes(name)),'Unknown book category '+name);
     for(const other of b.related)check(merged.some((t,i)=>(t.pack||'theme-'+i)===other),'Unknown relation '+other);
   }
   return out;

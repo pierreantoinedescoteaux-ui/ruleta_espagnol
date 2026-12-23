@@ -11,7 +11,10 @@ import { observe, evidenceFor, memoryBand } from './review.js';
 import { keyFor } from './stars.js';
 
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
-const tokens=text=>normalize(text).replace(/\bdel\b/g,'de el').replace(/\bal\b/g,'a el').match(/[\p{L}\p{N}]+/gu)||[];
+// Expand contractions only after splitting words. A JS word boundary
+// between ñ and a would otherwise turn « señal » into « señ a el ».
+const tokens=text=>(normalize(text).match(/[\p{L}\p{N}]+/gu)||[])
+  .flatMap(w=>w==='del'?['de','el']:w==='al'?['a','el']:[w]);
 // Only use the reviewed inflections. In particular, avoid guessing the
 // singular of an unfamiliar proper name or a verb ending in -s.
 const unitForms=new Map(Object.entries({días:'el día',minutos:'el minuto',kilómetros:'el kilómetro',
@@ -276,6 +279,8 @@ function resolve({word,before='',after=''},personal){
     if(prev==='yo' || (!prev && (next==='por' || /^la noche\b/u.test(after))))return {card:single('pasar')};
   }
   if (key==='entrada'){
+    if(/^para (?:el museo|la visita)\b/u.test(after) || /(?:compro|comprar|compré|tengo|compró) (?:la|una)$/u.test(before)
+      || /^incluye una visita\b/u.test(after))return sense('la entrada','le billet d’entrée');
     if(prev==='de' && /^,/u.test(after))return sense('la entrada','l’entrée (premier plat)');
     if(/^del (?:parque|gimnasio|estadio|cine|museo|hotel)\b/u.test(after) || /(?:^| )en la$/u.test(before))return sense('la entrada','l’entrée (lieu)');
   }

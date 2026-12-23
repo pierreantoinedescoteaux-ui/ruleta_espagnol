@@ -1,5 +1,7 @@
 # How Ruleta turns Spanish words into practice
 
+**[1.53.0 trial · two lessons from the research](BRONZE-GOALS.md#study-imports)** · [How meanings and alternatives connect](#linked-meanings-in-practice)
+
 **23 December 2026 · Offline test on Ritmo 1.51.0**
 [Decision and comparison](#is-automation-worth-keeping) · [Results](#what-improved) · [Where words stopped](#where-words-stopped) · [What the app stores](#what-the-app-stores) · [Repeat the test](WORD-REPLAY.md)
 
@@ -127,6 +129,38 @@ Three examples show why this matters.
 **What actually blocked the words?** I had called 1,290 cases “French wording missing.” That described the first attempt. It was misleading as a final diagnosis. [Tracing the later translation](word-causes.json) found **969** where the phrasing matched a possible reading but it had several WordNet concept links, 72 without a concept link, 3 with a gender issue, 5 with other words flagged and 46 without a usable model example. **Only 195** had no wording match on that pass. A concept link describes one possible meaning. Several links are a reason to check the sentence.
 
 **What helped?** We allowed bilingual drafts to enter review without requiring a single WordNet concept and an English label. Of the 628 extra words with one French label, 437 gained a possible sentence. They are still outside the course. On 40 sampled pairs two reviewers accepted every vocabulary label and agreed on just 25 full examples. This supports keeping vocabulary and sentence approval separate. If the French cue is ambiguous, add a short clue before asking for recall.
+
+### Linked meanings in practice
+
+The 1.53 trial keeps two small lists in [the shared answer rules](../js/phrase-variants.js). First the cue identifies a meaning. Then a link selects a set of acceptable Spanish expressions. Each expression can have a condition of its own. Read the arrows from left to right.
+
+```mermaid
+flowchart LR
+  B["billet"] --> A["admission"]
+  B --> T["bus"]
+  B --> M["argent"]
+  A --> GA["Billet d’entrée"]
+  T --> GT["Transport"]
+  M --> GM["Monnaie"]
+  GA --> E["la entrada"]
+  GA --> O["la boleta"]
+  GA --> X["el boleto"]
+  GT --> X
+  GT --> P["el pasaje"]
+  GM --> D["el billete"]
+  classDef sense fill:#D8F5EE,stroke:#0B635A,color:#103D35
+  classDef group fill:#FFEBAC,stroke:#A26708,color:#4D3100
+  class A,T,M sense
+  class GA,GT,GM group
+```
+
+Green marks a particular meaning of the French word. Gold marks a group of Spanish alternatives. *El boleto* belongs to two groups. This does **not** make *el pasaje* a museum answer. Likewise *la entrada* as a starter stays separate. In a sentence, a reviewed frame can allow *cambiar el cable* for *reemplazar el cable*. The standalone prompt *remplacer* accepts *sustituir* but leaves *cambiar* for a context that supports it.
+
+These links guide answer checks and exclude valid alternatives from distractors. A valid reply earns independent word credit only when the spoken form matches a unique card in the intended group. An accepted expression with no matching card can still advance the exchange. Existing progress keys stay in place.
+
+**What changed for practice?** On the same 2,111 prompts, the [comparison](WORD-REPLAY.md#compare-accepted-answers) found 11 extra accepted answers across eight prompts and no removed alternatives. For example, *la clave* and *la contraseña* work in both directions. That counts as two accepted answers.
+
+**What carried over from the research?** Of 32 source pairs selected for [two lessons](BRONZE-GOALS.md#study-imports), nine had several candidates in the earlier reverse lookup. Three had an extra answer that fit the reviewed standalone prompt. Two visit prompts accept *la ruta*, and *remplacer* accepts *sustituir*. The other six need stronger evidence. For instance, *disolución* from chemistry does not fit a solution to a network problem. The [replay](WORD-REPLAY.md#check-an-imported-lesson) uses the same source rows. The sample was chosen for these lessons and cannot predict the full dictionary’s acceptance rate.
 
 ### Where synonyms help
 

@@ -4,8 +4,9 @@
 
 ## Current priorities
 
+- [ ] R126 and R127. [Try the two situations](BRONZE-GOALS.md#study-imports) with a new detail and no choices. Capture plausible rejected replies with the exact cue. Add a group or restriction only where another accepted answer would help.
 - [ ] R125. Try an unprompted loss and theft report on the trial build. Check whether both the noun and phrase hint are useful for *les toilettes / aux toilettes*. Capture missed paraphrases with the prompt. Extend only the affected meaning or sentence.
-- [ ] R98 and R122. The [production trial](BRONZE-GOALS.md#lost-property) used separate source IDs and reviewed alternatives. Keep the 5,000-word candidates outside the app. Time editorial work separately in the next real lesson, including rejections and false exclusions. Check one ambiguous meaning and how it affects progress. Revisit action and description tags only if the next subject needs them. The 76 earlier drafts remain outside the app.
+- [ ] R98 and R122. The [two new lessons](BRONZE-GOALS.md#study-imports) used 32 selected study pairs. Keep the remaining candidates in staging. Time editorial work separately in the next real lesson, including rejections and false exclusions. Check one ambiguous meaning and how it affects progress. Revisit action and description tags only if the next subject needs them. The 76 earlier drafts remain outside the app.
 
 - [ ] R105 and R113. Before renaming a source meaning, test an explicit ID migration with two private copies, one linked catalog card and different review dates. Test changing a gloss, reordering definitions, retiring a meaning and adding a new one. Keep old scores and bookmarks on their intended meaning, prevent automatic transfer to another role, and restore an older export. [The current checks](EDGE-CASES.md) cover separate meanings within a version.
 - [ ] R113–116. For each expansion review ambiguous terms in example sentences, including one without a reliable cue. Confirm slot weighting, word taps and evidence after adding a personal homonym. Keep the [checks](CONTENT-CHECKS.md) in the content workflow.

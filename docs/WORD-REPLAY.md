@@ -10,6 +10,7 @@ Run from this checkout. These checks use no hosted service, model or external da
 python3 -B tests/production_trial_test.py
 python3 -B tests/wave_test.py
 python3 -B scripts/word_map.py --check
+node --test tests/study-lessons.test.mjs
 ```
 
 A French cue could collide with an earlier card that came **later** in list order. The retry now reserves every previous cue before processing alternatives. [Fixtures](../tests/wave_test.py) also cover reverse lookup, conflicting readings, gender, accents, an incidental topic mention, competing lessons, and an available word with no example. The checkpoint runs these tests and compares generated diagrams with the checked-in copies.
@@ -114,3 +115,45 @@ const matched=rows.filter(r=>variants(r.word,r.gloss).some(x=>x!==r.word && r.ch
 console.log({ambiguous:rows.length,withReviewedAlternative:matched.length});
 JS
 ```
+
+## Compare accepted answers
+
+Use a trusted earlier checkout or archive. Keep the current card list fixed while changing only the rule module. Review the printed changes for language fit. The script also plays all current standalone alternatives through recall, backup and restore to check which form received credit.
+
+```sh
+prior=$(mktemp -d)
+git archive a378ce8 js | tar -x -C "$prior"
+node scripts/sense-links.mjs --compare "$prior/js/phrase-variants.js"
+```
+
+Against 1.52.0, eight prompts gained 11 alternatives and none lost one. All 40 standalone alternatives in 1.53.0 passed the credit check. This comparison counts a pair in both directions if each word is a prompt. The [lesson tests](../tests/study-lessons.test.mjs) check sentences and disallowed meanings separately.
+
+## Check an imported lesson
+
+The 1.53.0 trial adds two independent batches, `ritmo-153-theme-61` and `ritmo-153-theme-62`. Use the saved **1.51** report from the experiment above. Rebuilding the current lessons only requires the repository. The private report is needed to verify the historical match.
+
+```sh
+node scripts/lesson-source.mjs "$work/report-expanded/basic.jsonl"
+node scripts/import-trace.mjs --lookup 'el itinerario'
+node --input-type=module - "$work/report-expanded/reverse.jsonl" <<'JS'
+import {readFileSync} from 'node:fs';
+import {studyRow} from './scripts/lesson-source.mjs';
+import {variants} from './js/phrase-variants.js';
+const rows=readFileSync(process.argv[2],'utf8').trim().split('\n').map(s=>JSON.parse(s));
+const selected=JSON.parse(readFileSync('data/visits-support.json')).flatMap(b=>b.fromStudy);
+const counts={ambiguous:0,matched:0};
+for(const row of selected){
+  const [lemma,gloss]=row;
+  const r=rows.find(r=>r.status==='several' && r.word===lemma && r.gloss===gloss);
+  if(!r)continue;
+  counts.ambiguous++;
+  const [es,fr]=studyRow(row);
+  const approved=variants(es,fr).map(v=>v.replace(/^(el|la) /,'')).filter(v=>r.choices.includes(v));
+  if(approved.length)counts.matched++;
+  console.log(lemma,gloss,approved);
+}
+console.log(counts);
+JS
+```
+
+Expected for these lessons — 16 verified source pairs per batch. A different class, gender or duplicate source match fails verification. The second comparison uses the French cue and Spanish article that actually reach the learner. Nine selected pairs had multiple candidates, three with a reviewed alternative from that row. The earlier unchanged-label check answers a different question. Only one of the 251 ambiguous raw labels directly matched an alternative in this build.
