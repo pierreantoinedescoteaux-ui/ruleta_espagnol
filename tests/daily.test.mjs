@@ -13,7 +13,7 @@ import {assessTurn} from '../js/flow-feedback.js';
 const topic=topics[28];
 const pack=practicePack(topic,'theme-28');
 const people=new Set(['el amigo','la amiga','el padre','la madre','la familia','el hermano','la hermana']);
-const count=card=>people.has(card.es)?6:2;
+const count=card=>people.has(card.es)?6:Math.max(2,1+(card.moreExamples?.length||0));
 test('the expanded daily topic preserves its previous foundation and five searchable subcategories',()=>{
   assert.equal(original.items.length,81);
   original.items.forEach((card,i)=>assert.equal(topic.items[i],card));

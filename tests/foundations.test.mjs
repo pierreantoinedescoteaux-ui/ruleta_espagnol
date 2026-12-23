@@ -3,7 +3,7 @@ import {readingGloss} from '../js/gloss.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {compile,inputs,preserve,render} from '../scripts/foundations.mjs';
+import {compile,inputs,preserve,render,uses} from '../scripts/foundations.mjs';
 import {foundations} from '../js/foundation-batches.js';
 import {appendBatches} from '../js/batch-registry.js';
 import {batches} from '../js/content-batches.js';
@@ -141,4 +141,35 @@ test('the local reading of each authored example retains its exact bilingual foc
   assert.match(readingGloss({word:'Sal',after:' de aquí.'}).lines[0],/sors/);
   assert.equal(readingGloss({word:'sobre',before:'en el ',after:'.'}).lines[0],'l’enveloppe');
   assert.match(readingGloss({word:'sobre',after:' la mesa'}).lines[0],/sur/);
+});
+
+test('each reviewed use produces a distinct bilingual exercise in the correct unit',()=>{
+  const tally=band=>uses.filter(row=>row[2]===band).length;
+  assert.deepEqual([tally('A1'),tally('A2')],[110,176]);
+  assert.equal(new Set(uses.map(row=>row[0])).size,286);
+  const contexts=new Set();
+  const byCard=new Map();
+  for(const b of foundations){
+    const pack=practicePack(topics[id(b)],b.unit,scenes[id(b)]);
+    for(const c of b.cards)byCard.set(c.es,{c,pack});
+  }
+  for(const [ref,,,es,text,translation] of uses){
+    const {c,pack}=byCard.get(es);
+    assert.ok(!contexts.has(text),ref+' · '+text);
+    contexts.add(text);
+    const row=pack.rows.find(r=>r.sense===keyFor(c) && r.es===text && r.fr===translation);
+    assert.ok(row,ref+' · '+text);
+    assert.ok(row.answer && row.before+row.answer+row.after===text,text);
+    assert.ok(assessTurn({type:'full',row},text).right,text);
+    assert.ok(sentenceCards({},text,{translation}).some(t=>keyFor(t)===keyFor(c)),text);
+  }
+  assert.ok(sentenceCards({},'Hay una parada de taxis.').some(c=>c.es==='el taxi'));
+  assert.ok(!sentenceCards({},'El taxista llega.').some(c=>c.es==='el taxi'));
+  assert.throws(()=>inputs([...uses,uses[0]]),/repeated/);
+  const bad=structuredClone(uses);
+  bad[0][3]='absent';
+  assert.throws(()=>inputs(bad),/unambiguous/);
+  const again=structuredClone(uses);
+  again[0][4]='Otra cosa.';
+  assert.throws(()=>compile(inputs(again)),/target|Target/);
 });

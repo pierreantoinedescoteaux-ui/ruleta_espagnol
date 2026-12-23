@@ -15,7 +15,7 @@ const tokens=text=>normalize(text).replace(/\bdel\b/g,'de el').replace(/\bal\b/g
 // Only use the reviewed inflections. In particular, avoid guessing the
 // singular of an unfamiliar proper name or a verb ending in -s.
 const unitForms=new Map(Object.entries({días:'el día',minutos:'el minuto',kilómetros:'el kilómetro',
-  años:'un año',meses:'un mes',amigos:'el amigo'}));
+  años:'un año',meses:'un mes',amigos:'el amigo',taxis:'el taxi'}));
 const maxPhrase=6;
 const articles=new Set(['el','la','los','las','un','una','unos','unas']);
 const determiners=new Set([...articles,'al','del','mi','tu','su','mis','tus','sus','otra','otro','esta','este']);

@@ -200,8 +200,9 @@ Each request counts once. Live means available in the installed release. Preview
 - **R115 · Preview · Failed restore** — With existing progress, try an invalid backup and a storage failure. The screen, export and stored profile must keep the previous progress. Restore capacity and retry the same valid file.
 - **R116 · Preview · Default edge checks** — Use the [risk matrix](EDGE-CASES.md) for every change. Test counterexamples and recovery across shared features, fix reproducible failures and rerun. Keep phone observations separate.
 
-## Everyday Spanish · 1.50.0 preview
+## Everyday Spanish · 1.50.1 preview
 
 - **R117 · Preview · Practical vocabulary** — Search *Chez moi*, *La météo* or *Pays et langues*. Open the book, try a sentence and revisit a familiar word in a second subject. Check a saved first level after updating. [Scope and gaps](A1-A2.md).
 - **R118 · Preview · Two Bronze exchanges** — From search or the map, try *À la pharmacie* and *Un sentier fermé* offline. Change an answer on replay. The destination should follow the request. [Examples](BRONZE-GOALS.md).
 - **R119 · Preview · A second situation** — In *Objectifs*, do Situation 1 independently. Return another day for Situation 2. Repetition, help and simply looking at a model must not pass the second check. [Objectives](COMPETENCIES.md).
+- **R120 · Preview · Putting words together** — Try sentence practice in *Vacances et loisirs* or *Chez moi*. Inspect [the examples](../data/practical-uses.json) for complete French cues, a Spanish target that can be practised and a match to the local meaning. One example covers one use. Synonyms and further combinations need separate judgement.

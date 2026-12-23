@@ -5,6 +5,7 @@ import { baseTopics } from '../js/catalog.js';
 import { batches as first } from '../js/content-batches.js';
 import { foundations as installed } from '../js/foundation-batches.js';
 import { appendBatches } from '../js/batch-registry.js';
+import { slot } from '../js/word-cue.js';
 import { exactSenses } from '../js/dictionary.js';
 import { keyFor } from '../js/stars.js';
 import { genderFor } from '../js/word-hints.js';
@@ -18,8 +19,33 @@ const valid=s=>typeof s==='string' && s.trim() && s.trim().normalize()===s && !/
 const check=(ok,message)=>{if(!ok)throw new Error(message)};
 const classes=new Set(['Nom','Adjectif','Adverbe','Expression','Verbe','Pronom','Préposition','Conjonction']);
 const files=['bronze-topics','everyday-topics','practical-topics','shared-topics','extra-topics'];
-export function inputs(){
-  return files.flatMap(name=>JSON.parse(read('../data/'+name+'.json')));
+// Source numbers are locators in the reference snapshot, never ratings or card IDs.
+// Each line maps to one editorial choice. No source text is distributed.
+export const uses=JSON.parse(read('../data/practical-uses.json'));
+export function inputs(lines=uses){
+  const groups=files.flatMap(name=>JSON.parse(read('../data/'+name+'.json')));
+  const seen=new Set();
+  for(const row of lines){
+    const [ref,area,band,es,text,fr,unit,label,en,pos]=row;
+    check(Number.isInteger(ref) && ref>0 && !seen.has(ref) && Number.isInteger(area) &&
+      area>=1 && area<=20 && ['A1','A2'].includes(band) && [6,10].includes(row.length) &&
+      [es,text,fr].every(valid),'Invalid or repeated example reference '+ref);
+    seen.add(ref);
+    if(!unit)continue;
+    const group=groups.find(b=>b.unit===unit);
+    check(group && group.path && group.kind!=='extend','Unknown example destination '+unit);
+    group.rows.push([es,label,en,text,fr,pos]);
+  }
+  const byName=new Map();
+  for(const group of groups)for(const [es] of group.rows){
+    byName.set(es,byName.has(es)?null:group);
+  }
+  for(const [ref,,,es,text,fr,unit] of lines){
+    const group=byName.get(es);
+    check(group,'Choose an unambiguous meaning for example '+ref);
+    if(!unit)(group.uses??=[]).push({es,text,fr,ref});
+  }
+  return groups;
 }
 const extra={
   'theme-32':{context:true,pattern:'pharmacy',art:'body',related:['theme-18']},
@@ -84,6 +110,13 @@ export function compile(groups){
       }
       return card;
     });
+    for(const {es,text,fr,ref} of group.uses || []){
+      const card=cards.find(c=>c.es===es);
+      check(card && slot({...card,example:text,translation:fr},1)?.answer,'No practice target in example '+ref);
+      check(![card.example,...(card.moreExamples || []).map(([line])=>line)].some(line=>plain(line)===plain(text)),
+        'Repeated example '+ref);
+      (card.moreExamples??=[]).push([text,fr]);
+    }
     for(const es of [...Object.keys(examples),...Object.keys(domains),...Object.keys(tips)])check(cards.some(c=>c.es===es),'Unused annotation '+es);
     const batch={unit,title,kind,intro,aliases,paths:[...routes.values()],context:!!options.context,related:options.related || [],categories:[...routes.keys()],reuse,cards};
     if(starters){

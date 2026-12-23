@@ -16,6 +16,8 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  dime:'dis-moi (decir)', telefónica:'téléphonique', enviarte:'t’envoyer', dvd:'DVD',
+  verla:'la voir', turístico:'touristique', universitaria:'universitaire',
   web:'web (site ou page Internet)', vídeo:'vidéo', eme:'nom de la lettre M', peatonal:'piétonne',
   olas:'vagues', primer:'premier (devant un nom masculin)', sevilla:'Séville',
   pon:'mets (poner)', bancaria:'bancaire', recojo:'je récupère (recoger)',

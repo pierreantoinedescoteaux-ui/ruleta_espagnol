@@ -21,6 +21,7 @@ class Inventory(HTMLParser):
         self.heading = self.band = self.item = None
         self.sections = set()
         self.cells = Counter()
+        self.complex = []
         self.skipped = self.items = 0
 
     def handle_starttag(self, tag, attrs):
@@ -54,6 +55,10 @@ class Inventory(HTMLParser):
                 self.words[self.heading,self.band].update(parts)
             else:
                 self.skipped += 1
+                # Do not expand alternatives or treat each token as a card.
+                # A line identifier is stable only within this source revision.
+                terms=set(re.findall('[a-záéíóúüñ]+',normalize(''.join(self.item))))
+                self.complex.append((self.items,self.heading,self.band,terms))
             self.item = None
         if tag == 'td':
             self.band = self.item = None
@@ -63,13 +68,42 @@ def load(file):
     return [json.loads(row) for row in file.read_text().splitlines() if row.strip()]
 
 
-def compare(source, folder, lexicon, queue, review=None):
+def review_lines(scan,cards):
+    """Prioritize editorial review. Even a line with every token still needs a sense check."""
+    examples=defaultdict(set)
+    for card in cards:
+        text=normalize(card['es']+' '+card['example'])
+        for token in set(re.findall('[a-záéíóúüñ]+',text)):
+            examples[token].add(card['id'])
+    for line,theme,band,terms in scan.complex:
+        missing=terms-examples.keys()
+        seen=set.intersection(*(examples[t] for t in terms)) if terms and not missing else set()
+        state='missing-token' if missing else 'same-card' if seen else 'inspect'
+        yield dict(line=line,theme=theme,band=band,state=state,missing_count=len(missing),
+                   sample_cards=sorted(seen)[:3])
+
+
+def verify_uses(scan,contents,file):
+    # Ordinals are meaningful only for the agreed inventory text and parser.
+    # This verifies the crosswalk. A person must judge the pedagogical fit.
+    if sha256(contents).hexdigest()!='5d61462f6826103e141b56615ed44a9d0001027198af504ff2a859deae60be9a':
+        raise ValueError('Reconcile the reference revision before comparing example numbers.')
+    expected=Counter((n,theme,band) for n,theme,band,terms in scan.complex)
+    actual=Counter(tuple(row[:3]) for row in json.loads(file.read_text(encoding='utf-8')))
+    if expected!=actual:
+        raise ValueError('Missing, repeated or misplaced use. Recheck the reference and the examples.')
+    print('Reviewed example links',len(actual),dict(Counter(band for n,theme,band in actual)))
+
+
+def compare(source, folder, lexicon, queue, review=None, expressions=None, uses=None):
     scan=Inventory()
     contents=source.read_bytes()
     scan.feed(contents.decode('utf-8-sig'))
     scan.close()
     if scan.sections!=set(range(1,21)) or not scan.items or not scan.cells['A1'] or scan.cells['A1']!=scan.cells['A2']:
         raise ValueError('Review the PCIC inventory format before using this comparison.')
+    if uses:
+        verify_uses(scan,contents,uses)
     rows=load(folder/'dictionary.jsonl')
     dictionary=Counter(normalize(r['es']) for r in rows)
     match=elelex(lexicon,3)
@@ -95,6 +129,13 @@ def compare(source, folder, lexicon, queue, review=None):
         print('|',name,'|',' | '.join(map(str,nums)),'|')
     both=set.union(*groups)
     targets=(both & early & simple & paths)-covered
+    flags=list(review_lines(scan,cards))
+    print('Excluded items for human review (token proximity only)',dict(Counter(x['state'] for x in flags)))
+    if expressions:
+        # Never copy the reference lists or the absent tokens into the queue.
+        with expressions.open('x',encoding='utf-8') as out:
+            for row in flags:
+                print(json.dumps(row,ensure_ascii=False),file=out)
     print('Useful for review if context fits',len(targets))
     print('Already occurs inside a card or example', len(targets & in_examples.keys()))
     if review:
@@ -121,5 +162,7 @@ if __name__=='__main__':
     for name in ['inventory','metadata','elelex','proposals']:
         p.add_argument(name,type=Path)
     p.add_argument('--review',type=Path,help='New private JSONL file for editorial checks')
+    p.add_argument('--expressions',type=Path,help='New private JSONL coverage queue for the excluded items')
+    p.add_argument('--uses',type=Path,help='Verify same-revision example links by line, section and band')
     args=p.parse_args()
-    compare(args.inventory,args.metadata,args.elelex,args.proposals,args.review)
+    compare(args.inventory,args.metadata,args.elelex,args.proposals,args.review,args.expressions,args.uses)

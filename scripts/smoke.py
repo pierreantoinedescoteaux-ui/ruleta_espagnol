@@ -691,7 +691,7 @@ def search_navigation(page,url):
     page.click('.lex-back')
     page.wait_for_selector('#global-query')
     first('birds')
-    assert page.locator('.lex-results details').count()==4
+    assert page.locator('.lex-results details').count()==7
     page.click('.lex-back')
     page.wait_for_selector('#global-query')
     first('running')
@@ -702,7 +702,7 @@ def search_navigation(page,url):
     page.click('.subject-home header [aria-label=Fermer]')
     page.click('a[data-v=lexicon]')
     page.wait_for_selector('.lex-categories')
-    assert page.locator('.lex-section').count()==7
+    assert page.locator('.lex-section').count()==10
     page.click('.lex-toggle')
     page.fill('#lex-query','Jim')
     page.click('.lex-global')
@@ -1238,7 +1238,9 @@ def mosaico(page,url):
     page.goto(url)
     page.click('#free-topics .topic-heading button')
     page.wait_for_function("""() => document.querySelectorAll('#free-topics img').length>=33 && [...document.querySelectorAll('#free-topics img')].every(i=>i.naturalWidth>0)""")
-    assert page.locator('#free-topics .topic-strip h3').count()==8
+    headings=page.locator('#free-topics .topic-strip h3').all_text_contents()
+    assert len(headings)==11
+    assert headings[-4:]==['Au quotidien','Études et vie pratique','Loisirs et société','Thèmes croisés']
     page.click('#free-topics [data-free=theme-7]')
     subject_mode(page,'advanced')
     practice_filter(page,'ending','-IR',root='.topic-hub')
@@ -1367,8 +1369,9 @@ def brujula(page,url):
     page.fill('#global-query','birds')
     page.locator('.find-result').first.click()
     page.wait_for_selector('.free-launch')
-    assert page.locator('.lex-results summary').count()==4
-    assert page.locator('.lex-results .word-gender[data-gender=m]').count()==4
+    assert page.locator('.lex-results summary').count()==7
+    assert page.locator('.lex-results .word-gender[data-gender=m]').count()==6
+    assert page.locator('.lex-results .word-gender[data-gender=f]').count()==1
     page.click('.free-launch')
     subject_mode(page,'advanced')
     page.wait_for_selector('.topic-talk')
@@ -1384,12 +1387,12 @@ def brujula(page,url):
     assert page.input_value('.exchange-input')=='Mi respuesta'
     flow_mode(page,'words')
     finish_preview(page)
-    assert page.locator('.free-round .quiz-choices button').count()==2
+    assert page.locator('.free-round .quiz-choices button').count()==4
     page.click('.free-round .flow-book')
     page.click('.free-book .book-parent')
     subject_mode(page,'advanced')
     page.wait_for_selector('.topic-hub')
-    assert page.locator('.topic-hub .topic-word').count()==6
+    assert page.locator('.topic-hub .topic-word').count()==20
     page.click('.topic-hub header [aria-label=Fermer]')
     exit_subject(page)
     page.wait_for_selector('.topic-hub',state='detached')
@@ -1398,8 +1401,13 @@ def brujula(page,url):
     page.click('.free-launch')
     subject_mode(page,'advanced')
     page.click('.topic-phrases')
-    page.wait_for_selector('.free-say input')
-    assert 'papillon' in page.inner_text('.free-round')
+    finish_preview(page)
+    # Two insects now fit the first tier, so a gap can offer real choices.
+    page.wait_for_selector('.free-round .quiz-choices button')
+    choices=page.locator('.free-round .quiz-choices button').all_text_contents()
+    assert len(choices)==2 and all(any(term in word.lower() for word in choices)
+                                   for term in ['mariposa','mosca']),choices
+    assert any(insect in page.inner_text('.free-round').lower() for insect in ['papillon','mouche'])
     page.click('.free-round header [aria-label^=Fermer]')
     exit_subject(page)
     page.goto(url+'#accueil')
