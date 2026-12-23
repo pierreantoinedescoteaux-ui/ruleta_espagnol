@@ -169,3 +169,5 @@ These are current instructions from the learner. A newer explicit correction win
 - Work autonomously through related changes and verification. Save rollback points. Ask only for meaningful product or creative decisions, required permission or a genuine blocker. Keep a test build stable while feedback comes in.
 - Let me record feedback quickly on the installed phone, including offline. A thumb is enough. Keep optional notes and a downloadable list under settings. Turn repeated content mistakes into checks for the next vocabulary or subject author.
 - Simulated learner feedback can surface unanswered questions. It has no authority to reverse these decisions or define a new preference.
+
+- R135 supersedes the annotation-only eye for vocabulary. Keep self-placement reversible. Prefer learning new meanings to repeating familiar choices, with later recall and real errors determining future practice. The user practises speaking elsewhere and wants Ruleta to accelerate vocabulary and conjugation.

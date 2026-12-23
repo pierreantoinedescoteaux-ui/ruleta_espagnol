@@ -244,3 +244,7 @@ Each request counts once. Live means available in the installed release. Preview
 ## Category practice · 1.55.0
 
 - **R134 · Preview · More words in familiar categories** — Search for *Animaux de Colombie*, *Sports et jeux* or *Émotions*, open the book and choose **Pratiquer les ajouts**. Check the subset, then try **Parler de ses émotions**. [Selection and checks](CATEGORY-WAVE.md).
+
+## Faster vocabulary · 1.56.0
+
+- **R135 · Preview · Je connais** — Tick a word in the book or on À découvrir. Check that it drops out of the guided list, keeps the same meaning in Mes mots and returns for recall. The default two real misses bring back choices.

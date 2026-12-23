@@ -1,7 +1,7 @@
 // A guided pass owns an ordered list and a stage. A review instead asks
 // for the next useful effort on each sense in a caller-supplied pool.
 import { keyFor } from './stars.js';
-import { reviewPolicy, evidenceFor, needsMeaning, reviewPriority, sprintReady } from './review.js';
+import { reviewPolicy, evidenceFor, needsMeaning, resting, reviewDate, reviewPriority, sprintReady } from './review.js';
 import { reviewMix } from './practice-plan.js';
 import { knownCombination } from './measures.js';
 
@@ -61,6 +61,8 @@ export function adaptivePlanner(st,random=Math.random){
       const active=[...new Map([...list,...introduced].map(c=>[key(c),c])).values()];
       const seen=[],fresh=[];
       for(const c of active)(needsMeaning(st,c) ? fresh : seen).push(c);
+      const available=seen.filter(c=>!resting(st,c));
+      if(available.length || fresh.length)seen.splice(0,seen.length,...available);
       const used=new Set(active.map(key));
       // An incidental mention still needs teaching. Start with the actual
       // collection until familiar words qualify it for new vocabulary.
@@ -78,7 +80,7 @@ export function adaptivePlanner(st,random=Math.random){
       const old=reviewMix(seen,{
         size:size-n,random,
         weak:c=>!!(evidenceFor(st,c).missed ?? st.wordReview?.[key(c)]?.missed),
-        due:c=>st.wordReview?.[key(c)]?.due<=now,
+        due:c=>reviewDate(st,c)<=now,
         strength:c=>Math.min(100,85-reviewPriority(st,c,now)*10+15*(count.get(c)||0))
       });
       const freshRows=candidates.map(c=>({c,tie:random()})).sort((a,b)=>a.tie-b.tie).slice(0,n).map(r=>r.c);

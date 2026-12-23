@@ -3,7 +3,7 @@
 import { flowModes, allows } from './group-practice.js';
 import { progression } from './levels.js';
 import { keyFor } from './stars.js';
-import { evidenceFor } from './review.js';
+import { evidenceFor, reviewDate } from './review.js';
 import { lessons } from './rule-data.js';
 import { ruleGroups } from './rule-engine.js';
 
@@ -73,9 +73,10 @@ export function dueTarget(st,cards,used,now=Date.now()){
   for(const card of cards){
     if(used.has(card))continue;
     const row=st.wordReview?.[keyFor(card)];
-    if(!row || row.due>now || row.due>=earliest || row.missed || evidenceFor(st,card).missed)continue;
+    const due=reviewDate(st,card);
+    if(due==null || due>now || due>=earliest || row?.missed || evidenceFor(st,card).missed)continue;
     best=card;
-    earliest=row.due;
+    earliest=due;
   }
   return best;
 }

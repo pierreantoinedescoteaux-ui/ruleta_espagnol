@@ -203,3 +203,4 @@ R131 meaning-map metadata connections @meaning_map
 R132 !later
 R133 !review
 R134 category-wave group-practice foundations metadata @category_wave
+R135 familiar guided-pass adaptive-review evidence memory rumbo @familiar_words

@@ -1,7 +1,8 @@
 // A guided pass owns a small list of bilingual identities, never an answer
 // transcript. Manual exercises and timed rounds keep their own format.
+import { eyeButton } from './known.js';
 import { keyFor } from './stars.js';
-import { evidenceFor, memoryBand, needsMeaning, observe, reviewPriority } from './review.js';
+import { evidenceFor, memoryBand, needsMeaning, observe, resting, reviewDate, reviewPriority } from './review.js';
 import { roundLength } from './rounds.js';
 import { reviewMix } from './practice-plan.js';
 import { wordCue } from './word-cue.js';
@@ -21,15 +22,30 @@ export function sizeFor(settings){
 export function threshold(settings,mode){
   return mode==='words'?valid(settings.choiceGoal,[70,80,90],80):valid(settings.recallGoal,[60,75,90],75);
 }
+export function eligibleWord(st,c,mode,now=Date.now()){
+  const e=evidenceFor(st,c);
+  return !e.known || e.missed || (mode==='recall' && !resting(st,c,now));
+}
+
+// Prune only unattempted cards, including a saved pass reopened after book edits.
+export function skipKnown(pass,st){
+  const drop=new Set(pass.cards.slice(pass.cursor).filter(c=>!eligibleWord(st,c,pass.mode)));
+  if(!drop.size)return false;
+  pass.cards=pass.cards.filter(c=>!drop.has(c));
+  pass.all=pass.all.filter(c=>!drop.has(c));
+  for(const c of drop)pass.assisted.delete(c);
+  return true;
+}
+
 export function selectBatch(st,{cards,pace=4}, {recent=[],lastScore,now=Date.now(),random=Math.random,onlyReview=false}={}){
   const distinct=[...new Map(cards.map(c=>[lessonKey(c),c])).values()];
   const old=new Set(recent.map(lessonKey));
-  const pool=distinct.filter(c=>!old.has(lessonKey(c)) && !knownCombination(st,c));
+  const pool=distinct.filter(c=>eligibleWord(st,c,onlyReview?'recall':'words',now)).filter(c=>!old.has(lessonKey(c)) && !knownCombination(st,c));
   const fresh=[],seen=[];
   for(const c of pool)(needsMeaning(st,c)?fresh:seen).push(c);
   const size=Math.min(sizeFor(st.settings),onlyReview?seen.length:pool.length);
   const weak=c=>!!(evidenceFor(st,c).missed ?? st.wordReview?.[lessonKey(c)]?.missed);
-  const due=c=>st.wordReview?.[lessonKey(c)]?.due<=now;
+  const due=c=>reviewDate(st,c)<=now;
   // Having one weak word out of two doesn't mean a subject is exhausted.
   // Adjust against seen items, never against the entire dictionary.
   const trouble=seen.filter(weak).length;
@@ -106,7 +122,7 @@ export function showStudyPage(parent,pass,st,save,ready){
   block.className='pass-preview';
   const label=document.createElement('div');
   label.className='quiz-label';
-  label.textContent='À découvrir';
+  label.textContent='À découvrir · ✓ Je connais';
   block.append(label);
   for(const card of fresh){
     const cue=wordCue(card);
@@ -125,6 +141,7 @@ export function showStudyPage(parent,pass,st,save,ready){
       audio.onclick=()=>{pauseVoice();speak(term,st.settings.rate)};
       row.append(audio);
     }
+    row.append(eyeButton(st,save,card));
     block.append(row);
     observe(st,card,'shown');
     if(pass.mode==='recall')pass.assisted.add(card);

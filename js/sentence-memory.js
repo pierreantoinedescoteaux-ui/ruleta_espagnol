@@ -386,6 +386,7 @@ export function observeSentence(st,text,{kind='shown',exclude,matched}={}){
 export function wordStrength(st,card,now=Date.now()){
   const e=evidenceFor(st,card),band=memoryBand(st,card,now);
   const level=st.wordReview[keyFor(card)]?.level || 0;
+  if(e.known && !e.recalled && !level)return e.missed ? 40 : 60;
   if(band===0)return e.missed?5:Math.min(65,30+level*10);
   if(band===3)return Math.min(100,75+level*5);
   if(band===2)return 70;

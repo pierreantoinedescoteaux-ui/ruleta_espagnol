@@ -60,6 +60,7 @@ test('cross-topic adaptive rounds make the missed item easier and require recall
   const group=cards.slice(0,8);
   for(const card of group)observe(st,card,'known');
   recordWord(st,group[0],'miss');
+  recordWord(st,group[0],'miss');
   const pack=memoryPack(st,group);
   const flow=createFlow(pack.id,st,{},pack);
   flow.selectModes(['words','recall']);

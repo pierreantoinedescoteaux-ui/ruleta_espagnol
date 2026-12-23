@@ -45,3 +45,11 @@ summary > .word-copy > span {display:block}
 #v-lexicon .topic-children [aria-current], .topic-hub .topic-children [aria-current] {
   background:#60334e; color:white; border-color:#60334e;
 }
+
+.known-note{font-size:.94rem;color:var(--teal);font-weight:700;margin:.65rem 0}
+button.word-known.place-word span{display:grid;place-items:center;border:2px solid currentColor;border-radius:50%;width:27px;height:27px;font:800 18px/1 var(--font, sans-serif)}
+button.word-known.place-word[aria-pressed=false] span{color:#897581;-webkit-text-fill-color:transparent}
+.pass-preview button.place-word[aria-pressed=true],.new-cue button.place-word[aria-pressed=true]{background:var(--teal);color:white;border-radius:16px}
+.new-cue{flex-wrap:wrap}
+.new-cue>div:first-child{min-width:min(100%,165px);overflow-wrap:anywhere}
+.new-cue button.place-word{width:auto;min-height:44px;padding:0 10px;color:var(--teal);font-weight:800}

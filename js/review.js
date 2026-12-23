@@ -38,7 +38,7 @@ export function recordWord(st, item, result, now = Date.now()) {
   const prev = st.wordReview[key];
   const prior=evidenceFor(st,item);
   const priorMiss=!!(prior.missed && prev?.missed);
-  const produced=!!(prior.recalled || prev?.level || prev?.produced);
+  const produced=!!(prior.recalled || (prior.known && !prior.missed) || prev?.level || prev?.produced);
   const choices=prev?.choices ?? Number(!!prior.recognized);
   observe(st,item,result==='corrected'?'seen':result);
   // A recent attempt affects order even when it cannot extend an interval.
@@ -69,9 +69,24 @@ export function recordWord(st, item, result, now = Date.now()) {
     // A genuine lapse and a hint are different events. Retain the prior
     // ability so a single mistake does not turn recall back into guessing.
     const errors=Math.min(10,(prev?.errors ?? Number(priorMiss)) + Number(result==='miss'));
+    if(result==='miss' && prior.known && errors>=reviewPolicy(st.settings).misses){
+      prior.known=false;
+      delete prior.knownDue;
+    }
     st.wordReview[key] = {level,last:now,due:result==='miss'?now:now+tenMinutes,missed:true,
       errors,produced,choices:result==='miss'?0:choices};
   }
+}
+
+// Personal placement is reversible and separate from earned recall and Sprint.
+export function reviewDate(st,item){
+  const e=evidenceFor(st,item), r=st.wordReview?.[keyFor(item.source || item)];
+  if(!e.known || e.missed || r?.missed || !e.knownDue)return r?.due;
+  return Math.max(e.knownDue,r?.due || 0);
+}
+export function resting(st,item,now=Date.now()){
+  const e=evidenceFor(st,item);
+  return !!(e.known && !e.missed && reviewDate(st,item)>now);
 }
 
 export function dueWords(st, items, now = Date.now()) {
@@ -80,8 +95,9 @@ export function dueWords(st, items, now = Date.now()) {
   for (const item of items) {
     const key = keyFor(item);
     const row = st.wordReview[key];
-    if (row ? row.due > now : !stars.has(key)) continue;
-    waiting.push({item, rank:row?.missed ? 0 : stars.has(key) ? 1 : 2, due:row?.due || 0});
+    const due=reviewDate(st,item);
+    if (due!=null ? due>now : !stars.has(key)) continue;
+    waiting.push({item, rank:row?.missed ? 0 : stars.has(key) ? 1 : 2, due:due || 0});
   }
   return waiting.sort((a,b)=>a.rank-b.rank || a.due-b.due).map(x=>x.item);
 }
@@ -91,7 +107,8 @@ export function dueWords(st, items, now = Date.now()) {
 export function practiceWords(st, items, now = Date.now()) {
   const due = dueWords(st, items, now);
   const picked = new Set(due);
-  const more = items.filter(card=>!picked.has(card)).map(item=>({
+  const available=items.filter(c=>!resting(st,c,now));
+  const more = (available.length?available:items).filter(card=>!picked.has(card)).map(item=>({
     item, due:st.wordReview[keyFor(item)]?.due || 0, tie:Math.random(),
     priority:sprintReady(st,item)?2:evidenceFor(st,item).shown?0:1
   })).sort((a,b)=>a.priority-b.priority || a.due-b.due || a.tie-b.tie);
@@ -189,7 +206,7 @@ export function reportChoice(item, right, number = 1, assisted=false) {
 export function validEvidence(records) {
   return !!records && typeof records === 'object' && !Array.isArray(records) &&
     Object.values(records).every(row => row && typeof row === 'object' && !Array.isArray(row) &&
-      Object.entries(row).every(([key,value]) => key==='context'
+      Object.entries(row).every(([key,value]) => key==='knownDue' ? Number.isSafeInteger(value) && value>=0 : key==='context'
         ? Number.isInteger(value) && value>=0 && value<=3
         : ['shown','incidental','recognized','assisted','recalled','known','missed'].includes(key) && typeof value === 'boolean'));
 }
@@ -218,11 +235,17 @@ export function needsMeaning(st,item) {
   const e=evidenceFor(st,item);
   return needsIntro(st,item) || !!(e.incidental && !e.known && !e.recalled && !e.recognized && !e.context && !st.wordReview?.[keyFor(item.source || item)]);
 }
-export function observe(st,item,result) {
+export function observe(st,item,result,now=Date.now()) {
   const key = keyFor(item.source || item);
   const evidence = st.evidence ??= {};
   const row = evidence[key] ??= {};
-  if (result === 'known') { row.known = !row.known; return; }
+  if(result==='known'){
+    row.known=!row.known;
+    if(row.known)row.knownDue=nextDay(now,3);
+    else delete row.knownDue;
+    return;
+  }
+  if(result==='recalled' || result==='miss' || result==='help')delete row.knownDue;
   // An incidental mention counts in Mes mots but does not teach the pair.
   if(result==='mention'){
     if(!row.shown)row.incidental=true;
@@ -247,7 +270,7 @@ export const bands=['À revoir','Découverts','Rappelés','Ancrés'];
 export function memoryBand(st,item,now=Date.now()){
   const row=st.wordReview[keyFor(item.source || item)];
   const evidence=evidenceFor(st,item);
-  if((evidence.missed ?? row?.missed) || row?.due<=now)return 0;
+  if((evidence.missed ?? row?.missed) || reviewDate(st,item)<=now)return 0;
   if(!sprintReady(st,item))return 1;
   return row?.level>=2 ? 3 : 2;
 }
@@ -255,6 +278,7 @@ export function memoryBand(st,item,now=Date.now()){
 export function reviewPriority(st,item,now=Date.now()){
   const r=st.wordReview[keyFor(item)];
   const evidence=evidenceFor(st,item);
+  if(resting(st,item,now))return 0;
   // A brief cooldown lets untouched words surface on reopening a round.
   if(r?.last>now-tenMinutes)return (evidence.missed ?? r.missed) ? 6 : 0;
   const band=memoryBand(st,item,now);

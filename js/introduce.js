@@ -1,3 +1,4 @@
+import { eyeButton } from './known.js';
 import { wordCue } from './word-cue.js';
 import { wordHints } from './word-hints.js';
 import { pauseVoice } from './voice-input.js';
@@ -40,6 +41,9 @@ export function introduce(parent, card, st, save, example=true) {
     button.onclick=()=>{pauseVoice();speak(lesson.full || item.es, st.settings.rate)};
     cue.append(button);
   }
+  const known=eyeButton(st,save,item);
+  known.textContent='✓ Je connais';
+  cue.append(known);
   parent.append(cue);
   playAnswer(lesson.full || item.es);
   observe(st,item,'shown');

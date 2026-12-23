@@ -264,3 +264,7 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 ## Category-first expansion
 
 - R134. Use external Spanish frequency to prioritize meanings inside a category. Keep exact bilingual senses, examples and existing progress. Additions must be playable in recognition and recall, including a direct subset in the book. Share existing word evidence across topics. Allow a dialogue slot only when both languages fit and the answer points to the exact card. Keep unreviewed candidates outside the course.
+
+## Self-placement
+
+- R135. The check in the book, Mes mots and new-word introductions marks a specific sense familiar across subjects. Start at a provisional 60% with recall in three days. Retain stronger real evidence and outstanding mistakes. Never award recall, a medal, XP or Sprint from a mark. Skip pending guided targets, allow undo and restore recognition after repeated misses.

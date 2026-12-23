@@ -12,7 +12,7 @@ import { priority } from './coach.js';
 import { showIssue } from './coach-ui.js';
 import { mistakes } from './mistakes.js';
 import { pathNudge } from './path.js';
-import { makePass, selectBatch, readPass, savePass, markPass, passResult, showStudyPage, studyHelp } from './guided-pass.js';
+import { skipKnown, makePass, selectBatch, readPass, savePass, markPass, passResult, showStudyPage, studyHelp } from './guided-pass.js';
 import { rememberTopic } from './next-step.js';
 import { roundLength } from './rounds.js';
 import { wordCue, showGap, progressiveHint } from './word-cue.js';
@@ -849,6 +849,11 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     summary.showModal();
     inside.querySelector('.quiz-next').focus();
   }
+  function knownEnd(){
+    panel.replaceChildren();
+    add(panel,'p','Ces mots sont déjà connus. Ils reviendront en révision.');
+    button(panel,'Terminer',()=>dialog.close(),'quiz-next');
+  }
   function ask(keep=false){
     bind=null;
     dispose?.();
@@ -862,6 +867,17 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       mode='mix';
       controls.setMode(mode);
       keep=false;
+    }
+    if(group && !keep && skipKnown(group,st)){
+      queue=group.cards.slice(group.cursor);
+      limit=group.cards.length;
+      savePass(st,id,limit?group:null);
+      save();
+      if(!queue.length){
+        if(limit)return advance(counter());
+        group=planned=null;
+        return knownEnd();
+      }
     }
     if(group)controls.setLevel(progress.info());
     if(group && !keep && group.cursor===0 && showStudyPage(panel,group,st,save,()=>{
@@ -1000,7 +1016,19 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       line.hidden=whole;
     }
     const taught=journey && row ? false : introduce(panel,card,st,save,false);
-    if(taught)assisted=true;
+    if(taught){
+      assisted=true;
+      if(!journey && !group && !row){
+        const familiar=panel.querySelector('.new-cue .place-word');
+        familiar?.addEventListener('click',()=>{
+          if(familiar.getAttribute('aria-pressed')!=='true')return;
+          window.speechSynthesis?.cancel();
+          const pool=pack.practiceItems || progress.scope().cards;
+          if(pool.every(c=>st.evidence?.[keyFor(c)]?.known))return knownEnd();
+          ask();
+        });
+      }
+    }
     if(row?.inf){
       const {inf,tense,person}=row;
       const tools=add(panel,'div','','free-grammar');
@@ -1214,6 +1242,10 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     if(!group){
       const cards=selectBatch(st,scope,{lastScore:st.settings.batchScores?.[id+'|'+scope.level],onlyReview:mode==='recall'});
       if(cards.length)group=makePass(mode,cards,scope.level);
+      else if(scope.cards.length && scope.cards.every(c=>st.evidence?.[keyFor(c)]?.known)){
+        knownEnd();
+        return dialog;
+      }
     }
     if(group){
       planned={group,retry:group.repair};

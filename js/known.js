@@ -2,7 +2,7 @@ import { playAnswer } from './playback.js';
 import { evidenceFor, observe } from './review.js';
 import { keyFor } from './stars.js';
 
-// Familiarity is a personal annotation. Only an actual answer counts as recall.
+// Placement is provisional. Only an actual answer counts as recall.
 export function eyeButton(st,save,item,rule=false) {
   const key=rule ? 'rule:'+item.es : keyFor(item.source || item);
   const button=document.createElement('button');
@@ -12,6 +12,11 @@ export function eyeButton(st,save,item,rule=false) {
   button.title=rule?'Règle acquise':'Je connais';
   button.setAttribute('aria-label',button.title+' · '+item.es);
   button.innerHTML='<svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-check" d="m9 12 2 2 4-4"/></svg>';
+  if(!rule){
+    button.classList.add('place-word');
+    button.innerHTML='<span aria-hidden="true">✓</span>';
+    button.title='Je connais · rappel dans 3 jours';
+  }
   const pressed=()=>!!(rule ? st.settings[key] : evidenceFor(st,item).known);
   button.setAttribute('aria-pressed',String(pressed()));
   button.onclick=e=>{

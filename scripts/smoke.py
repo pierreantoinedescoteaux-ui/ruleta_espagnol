@@ -3874,6 +3874,40 @@ def meaning_map(page,url):
         assert row.locator('.sense-panel').evaluate("e=>e.scrollWidth<=e.clientWidth")
 
 
+def familiar_words(page,url):
+    page.set_viewport_size({'width':320,'height':740})
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+      settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0}})""")
+    page.goto(url)
+    page.click('#topic-link')
+    page.click('.lobby-book')
+    field=page.locator('.tier-book .place-word').first
+    key=field.get_attribute('data-known-key')
+    field.click()
+    assert field.get_attribute('aria-pressed')=='true'
+    page.reload()
+    page.click('#topic-link')
+    page.click('.lobby-book')
+    assert field.get_attribute('aria-pressed')=='true'
+    field.click()
+    assert field.get_attribute('aria-pressed')=='false'
+    page.click('.tier-book .shell-back')
+    page.click('.lobby-learn')
+    intro=page.locator('.pass-preview .place-word').first
+    marked=intro.get_attribute('data-known-key')
+    intro.click()
+    assert intro.get_attribute('aria-pressed')=='true'
+    assert page.locator('.pass-preview').evaluate('n=>n.scrollWidth<=n.clientWidth')
+    while page.is_visible('.pass-preview .study-ready'):page.click('.pass-preview .study-ready')
+    page.wait_for_selector('.quiz-choices button')
+    data=page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+    assert data['evidence'][marked]['known']
+    if key!=marked:assert not data['evidence'][key].get('known')
+    assert marked not in data['wordReview']
+    current=next(iter(data['settings']['activePasses'].values()))
+    assert len(current['cards'])==7 and marked not in current['all'] and current['cursor']==0
+
+
 def category_wave(page,url):
     page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
       settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0}})""")
@@ -4089,7 +4123,7 @@ def backup_edges(page,url):
     check(50)
 
 
-CHECKS = [category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+CHECKS = [familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

@@ -117,6 +117,7 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
   const kind=filter('Type de fiche',[['','Tout'],...groupsByType]);
   kind.value=initialType;
   levels.value=initialTier ? String(initialTier) : '';
+  const note=node(body,'p','✓ Je connais · rappel dans 3 jours','known-note');
   const page=node(body,'div','','tier-sections');
   unitSwipe(dialog,direction=>{
     if(direction<0 && levels.selectedIndex<=1)return dialog.close();
@@ -131,6 +132,7 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
     tagFeedback(dialog,{topic:pack.id,level:levels.value || 'all',kind:kind.value || 'all'});
     page.replaceChildren();
     const wanted=groupsByType.filter(([key])=>!kind.value || kind.value===key);
+    note.hidden=kind.value==='scenarios';
     const visible=groups.filter(group=>!levels.value || group.level===Number(levels.value));
     if(kind.value==='verbs' && !pack.reviewOnly){
       const cards=visible.flatMap(group=>group.verbs.map(item=>item.card));

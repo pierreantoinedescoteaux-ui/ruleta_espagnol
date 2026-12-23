@@ -549,7 +549,11 @@ export function createFlow(id, st, options={}, customPack=null) {
   }
 
   function wordTurn(mode){
-    const cards=wordScope();
+    const active=wordScope();
+    const cards=mode==='words' && !customPack?.reviewOnly
+      ? prefer(active,c=>!evidenceFor(st,c).known || evidenceFor(st,c).missed) : active;
+    const cycle=rotations.get(mode);
+    if(cycle && cards!==active)for(const card of cycle)if(!cards.includes(card))cycle.delete(card);
     const budget=intake.get(mode) || {n:0,newWords:0};
     const familiar=cards.filter(c=>!fresh(c));
     const unseen=cards.filter(fresh);
