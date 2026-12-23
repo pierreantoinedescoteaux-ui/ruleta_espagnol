@@ -4,8 +4,8 @@ Search for **À la pharmacie** or **Un sentier fermé**. Open the topic and choo
 
 | Topic | Reused meanings | New meanings | Practice prompts | Bronze task |
 |---|---:|---:|---:|---|
-| À la pharmacie | 12 | 16 | 50 | Explain where and since when it hurts, find care, ask for clarification |
-| Un sentier fermé | 16 | 10 | 48 | Confirm a closure, choose a departure time, ask how long a detour takes |
+| À la pharmacie | 12 | 16 | 56 | Explain where and since when it hurts, find care, ask for clarification |
+| Un sentier fermé | 16 | 10 | 51 | Confirm a closure, choose a departure time, ask how long a detour takes |
 
 Prompt counts include variations on the same card. The first 20 cards in each new topic include every slot used by the dialogue. The [source rows](../data/bronze-topics.json) keep two Spanish examples with French translations per new meaning. Eighteen rows specify an exact [dictionary gloss](DICTIONARY.md) for a sense check. The Colombian *droguería* is a pharmacy here. The competing French gloss *droguerie* would give the wrong instruction.
 

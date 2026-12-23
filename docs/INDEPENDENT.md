@@ -1,5 +1,7 @@
 # Ruleta · everyday Spanish trial
 
+**1.50.4 follow-up.** See the [everyday vocabulary audit](A1-A2.md), [112 practice situations](COMPETENCIES.md) and [two playable Bronze conversations](BRONZE-GOALS.md). The counts and editor-only rehearsals below describe the earlier build.
+
 **Plan.** The learner approved independent CEFR guidance, local awards and evidence of proficiency. Use three usefulness bands. Reserve Platinum for optional specialisation only. Keep the public release on 1.45.0. Preserve the 1.48 ordering sample while awaiting phone feedback.
 
 1. Expand the shared verb engine first. Add the imperfect for every supported person, contrast past events and habits, and teach constructions with paired Spanish and French in useful situations. Exercise combinations, exceptions and restoration before trusting the results.

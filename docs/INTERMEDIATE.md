@@ -1,5 +1,7 @@
 # Ruleta · from first conversations to independent Spanish
 
+**Current comparison · 1.50.4.** The [A1 and A2 report](A1-A2.md) supersedes the inventory and proposed first rounds below. All 13 broad priority groups now meet the target. Check [the two Bronze goals](BRONZE-GOALS.md) before planning the next dialogues.
+
 **Update · 1.49.0 preview.** See the [implementation and next steps](INDEPENDENT.md), [meaning counts](MEANING-COUNTS.md) and [practice tasks](COMPETENCIES.md). The initial plan below covers the path to B1 and B2. Filling everyday A1/A2 gaps comes first. Public deployment remains on hold.
 
 | Step | Evidence before moving on |

@@ -4,7 +4,7 @@
 
 **Review by voice or text.** “Approve C01, C02 and X03. Move hiking up. Defer S08. Add a situation for joining a group run.” You can also approve just one idea in a row. IDs stay fixed as priorities change.
 
-**[Preview · 1.49](FOUNDATION-PILOT.md)** C03 and C08 each gained 12 playable meanings. See the [category inventory](INTERMEDIATE.md#category-inventory) for remaining gaps. The installed release is unchanged.
+**[Preview · 1.50.4](A1-A2.md)** All 13 broad vocabulary priorities reach 20 useful meanings across their levels. Small filters can stay short. See [the everyday additions](EVERYDAY-CARDS.md) and [two new Bronze conversations](BRONZE-GOALS.md).
 
 
 **[Expansion trial · 1.48.0](EXPANSION.md)** C06, X07 and X11 have a small trial covering fruits, juices, changing an order and payment. Buying by weight, negotiating prices and splitting the restaurant bill remain open.
@@ -32,16 +32,16 @@ A category groups useful words and expressions across subjects. Verbs, nouns and
 | C01 | Nombres et quantités | 47 cards, five child lists and a sets dialogue | Count people, servings and repetitions. Contrast *un café*, *una serie* and *dos series*. |
 | C02 | Heure, durée et calendrier | 34 cards and 80 examples | Minutes through years, months, dates and elapsed time. Ask when, how long and how often. |
 | C03 | Corps et sensations | Le corps en mouvement · 20 in preview | Muscles, soreness, breathing and energy. Describe what hurts and where. |
-| C04 | Famille et proches | First cards in Mon quartier et mes proches | Family members, relationships, ages and terms of affection by familiarity. |
-| C05 | Pays et langues | Place phrases in Faire connaissance | Countries, nationalities, languages and where you grew up. |
-| C06 | Aliments et boissons | Repas et boissons filter · 29 cards | Ingredients, portions, breakfast and regional specialties. |
+| C04 | Famille et proches | Famille et amis · 56 | Family members, relationships, ages and terms of affection by familiarity. |
+| C05 | Pays et langues | Pays et langues · 31 | Countries, nationalities, languages and where you grew up. |
+| C06 | Aliments et boissons | Repas et boissons · 166 | Ingredients, portions, breakfast and regional specialties. |
 | C07 | Émotions et opinions | Émotions · 36 cards | Mix feelings, preferences and reasons. Practise softening a disagreement. |
 | C08 | Paysages et sentiers | 20 in preview | Terrain, landmarks, views, inclines and route choices. |
-| C09 | Animaux | Animaux de Colombie · 8 cards | Wildlife, habitats, identifying features and actions. |
-| C10 | Musique et mouvement | Musique et danse filter · 12 cards | Instruments, beats, steps, tempo and dance styles. |
-| C11 | Ville et déplacements | Repères en ville and Transports filters | Directions, public spaces, neighbourhoods and housing. |
-| C12 | Expressions du quotidien | Au quotidien en Colombie · 10 cards | Greetings, encouragement, invitations and goodbyes. Pair casual and neutral wording. |
-| C13 | ★ Météo | Proposed set | Rain, heat and changing conditions that affect a plan. |
+| C09 | Animaux | Animaux de Colombie · 24 | Wildlife, habitats, identifying features and actions. |
+| C10 | Musique et mouvement | Musique et danse · 28 | Instruments, beats, steps, tempo and dance styles. |
+| C11 | Ville et déplacements | Dans les transports · 34 | Directions, public spaces, neighbourhoods and housing. |
+| C12 | Expressions du quotidien | Au quotidien en Colombie · 37 | Greetings, encouragement, invitations and goodbyes. Pair casual and neutral wording. |
+| C13 | ★ Météo | La météo · 26 | Rain, heat and changing conditions that affect a plan. |
 
 ## S · Subjects
 
@@ -50,13 +50,13 @@ A subject is something you can discuss in many places. The links suggest categor
 | ID | Subject | Starting point → next conversation | Draw from |
 |---|---|---|---|
 | S01 | Course à pied | 59 cards → discuss training goals, plan a run and compare routes | C01 C02 C03 C08 |
-| S02 | Randonnée | 19 meanings → compare routes, join a group and describe a sighting | C02 C08 C09 C13 |
+| S02 | Randonnée | 20 meanings → compare routes, join a group and describe a sighting | C02 C08 C09 C13 |
 | S03 | Musique et danse | Salsa venue → explain why you prefer salsa, bachata or merengue | C07 C10 C12 |
 | S04 | Famille et vie quotidienne | Family scene → talk about relatives and routines | C02 C04 C07 |
 | S05 | Montréal et la Colombie | Place phrases and Colombian expressions → describe a neighbourhood, bagels and local traditions | C05 C06 C11 C12 |
-| S06 | Arts et histoire | Proposed subject → describe a cultural visit and explain what changed over time | C02 C07 C11 |
-| S07 | Travail et technologie | Travail et études filter → explain a previous job and a career change | C02 C07 |
-| S08 | Logement et urbanisme | Proposed subject → discuss affordable community housing, mobility and daily life in Bogotá | C01 C07 C11 |
+| S06 | Arts et histoire | Arts et sorties → describe a cultural visit and explain what changed over time | C02 C07 C11 |
+| S07 | Travail et technologie | Au travail and Écrans et messages → explain a previous job and a career change | C02 C07 |
+| S08 | Logement et urbanisme | Chez moi → discuss affordable community housing, mobility and daily life in Bogotá | C01 C07 C11 |
 | S09 | ★ Habitudes et récupération | Recovery phrases in Course à pied → compare rest, sleep and training routines | C02 C03 C07 |
 
 ## X · Situations
@@ -71,11 +71,13 @@ A situation gives you a reason to speak. The same conversation can use several s
 | X04 | En soirée | 2 Salsa goals → invite someone, accept or decline and choose a song | C07 C12 S03 |
 | X05 | Organiser une sortie | Running invitations → agree on a trail, meeting point and pace | C02 C11 S01 S02 |
 | X06 | En voyage | 3 transport goals → ask for directions and handle a missed connection | C01 C02 C11 |
-| X07 | Au restaurant | 10 cards → ask a friend what to share, compare dishes and split the bill | C01 C06 C07 |
+| X07 | Au restaurant | 20 cards → ask a friend what to share, compare dishes and split the bill | C01 C06 C07 |
 | X08 | Premier rendez-vous | 6 meanings inside X03 → express interest, suggest an outing and respect a refusal | C07 C12 S03 |
 | X09 | Visite culturelle | Proposed situation → choose a museum or concert and discuss it afterwards | C02 S03 S06 |
 | X10 | Parler de son métier | Proposed situation → explain a project to someone outside your field | C11 S07 S08 |
-| X11 | ★ Au marché | Proposed situation → buy produce by weight, ask the price and adjust the quantity | C01 C06 C12 |
+| X11 | ★ Au marché | 20 cards and order practice → buy produce by weight, ask the price and adjust the quantity | C01 C06 C12 |
+| X12 | À la pharmacie | 28 cards · explain a symptom and ask where to get help | C02 C03 C11 |
+| X13 | Un sentier fermé | 26 cards · choose an alternative route and confirm time | C02 C08 C13 S02 |
 
 ## Decision log
 

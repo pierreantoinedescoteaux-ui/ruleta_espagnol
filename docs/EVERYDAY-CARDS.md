@@ -1,5 +1,7 @@
 # Sept thèmes du quotidien
 
+**Suite · 1.50.4.** Les [nouveaux exemples](A1-A2.md) s’ajoutent au premier lot décrit ici. Les fiches partagées gardent le même suivi. Avec *crecer*, Mon quartier et mes proches passe à 119 fiches, dont 56 dans Famille et amis. Le tableau ci-dessous décrit le premier lot.
+
 [Plan A1 et A2](A1-A2.md) · [Objectifs par thème](CONTENT-QUEUE.md) · [Fiches et exemples](../data/everyday-topics.json)
 
 **Essai local du 23 décembre 2026.** Cherche le titre du thème puis ouvre son livre. Les sept thèmes gagnent **163 sens** et **200 exemples traduits**. Les 21 réutilisations donnent accès à des fiches existantes avec le même historique. Chaque total compte les fiches du thème entier, tous niveaux confondus. Une même fiche peut figurer dans plusieurs thèmes.

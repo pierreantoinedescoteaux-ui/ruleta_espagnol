@@ -7,6 +7,7 @@
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
+| Preview · 1.50.4 | [A1 and A2](A1-A2.md) · 1,467 playable meanings, two situations per goal and two new Bronze conversations. | R103, R110, R112 and R117–120. Check spontaneous answers, phone use and remaining sense gaps before deeper branches. |
 | Trial · 1.49.1 | [Meanings and edge cases](EDGE-CASES.md). Keep three meanings separate, preserve review coverage after errors and recover from a failed import. | R113–116. Verify the next content batch with the same cases. R105 stays open for renamed definitions. |
 | Trial · 1.49.0 | [Objectifs](INDEPENDENT.md) and [61 A1–B1 tasks](COMPETENCIES.md). The imperfect, verb uses and 24 word cards are playable. | Check the [counts and remaining gaps](MEANING-COUNTS.md), then review the next 26 candidate meanings. Hold deployment. |
 | Trial · 1.48.0 | [Vocabulary expansion](EXPANSION.md) · Au restaurant, Au marché and six ordering scenarios. | Verify existing and new units in small batches. Keep deployment on hold. Test a different intent before expanding to many places. |
