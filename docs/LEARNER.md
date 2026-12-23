@@ -1,5 +1,7 @@
 # Learner decisions
 
+- Collect reversible discovery metadata for the full existing corpus when scripting makes that inexpensive. Keep review thresholds stricter for publishing, scoring and lesson changes. Distinguish offline coverage from usable live content.
+
 - Treat the [meaning and synonym map](MEANING-MAP.md) as shared learning content. Evaluate Spanish synonym practice, dialogue variety, vocabulary discovery and automatic category assignment alongside answer correction. Apply safe, tested improvements to existing lessons autonomously. Preserve each sense, usage constraint and recall record. Limit uncertain links to review and wait for practice feedback before a larger dialogue expansion.
 
 - Prefer generous discovery links across useful categories and contexts. Distinguish different senses, such as a computer file and an archive. Keep one progress record for a single meaning across contexts. Each exercise still needs an appropriate target.

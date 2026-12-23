@@ -1,5 +1,7 @@
 # How Ruleta turns Spanish words into practice
 
+**[Full offline discovery index](DISCOVERY.md)** · Query existing words, candidate concepts and additional contexts before starting a new import.
+
 **[1.54.0 live · from a dictionary link to three activities](MEANING-MAP.md)** · Compare category proposals, bilingual ranking and the exact limits on dialogue use.
 
 **[1.53.0 trial · two lessons from the research](BRONZE-GOALS.md#study-imports)** · [How meanings and alternatives connect](#linked-meanings-in-practice)

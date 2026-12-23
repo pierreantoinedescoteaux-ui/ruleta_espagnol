@@ -2,6 +2,8 @@
 
 **[Ritmo 1.54.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Release checks](DELIVERY.md) · [Product requirements](FEATURES.md) · [Selection guide](MECHANISMS.md). The release on main at `3a09bf2` replaces 1.51.0 on the same origin. The earlier /cadence/ trial uses a separate save.
 
+**R133 · offline enrichment.** [Discovery database](DISCOVERY.md) covers all 2,111 practice cards and 29,887 dictionary entries. Use it for the next lesson. Hold uncertain links apart from the app. No runtime or device update.
+
 **1.54.0 live · R129–131 · main**. [One meaning in three activities](MEANING-MAP.md) covers the book, independent Spanish recall, two Bronze scenarios and an offline category comparison. App commit feb1aec. Try **Objets perdus → book → el morral** and **Dépannage Internet**. Check actual phone recall and reported alternatives before extending more dialogues. Keep broad discovery links separate from precise answer rules. XP is a later review, R132. At the next import, review new suggestions and keep source files private.
 
 **Offline research · R128.** [The translation encoder test](CONCEPT-PILOT.md) supports ranking word suggestions. [The course trial](MEANING-MAP.md) combines multilingual E5 with shared dictionary senses for authoring. No model runs in the app. Keep grades specific to the chosen sense.

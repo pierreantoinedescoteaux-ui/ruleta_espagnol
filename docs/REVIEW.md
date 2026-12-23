@@ -236,3 +236,7 @@ Each request counts once. Live means available in the installed release. Preview
 ## Later · rewards
 
 - **R132 · Requested · XP and gamification** — Revisit what XP rewards after the learning flow has been tested. Today, check the rank on Accueil and the thresholds under **La plaza → Histoires**. Keep lesson mastery separate.
+
+## Offline enrichment · 1.54.0 data
+
+- **R133 · Documented · Full discovery index** — [Rebuild or query the private companion database](DISCOVERY.md) for the entire course and dictionary. It stores suggestions separately from accepted metadata, without spawning new cards. Check *archivo*, *la rodilla* and a five-vote disagreement. No switch to automatic grading or public deployment.

@@ -256,3 +256,7 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 ## Later · rewards
 
 - R132. Review the purpose of XP and whether rewards encourage useful practice. Preserve the existing rank, travel story access and progress until a design is agreed. Keep activity points separate from recall evidence.
+
+## Offline discovery metadata
+
+- R133. Enrich all existing course and dictionary records by script. Preserve original identities and every source field. Distinguish similar labels, spelling matches, proposed meanings, parent concepts and possible categories. Check known categories without the target word and keep uncertain links separate from lessons, accepted answers, review evidence and phone payload.

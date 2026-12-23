@@ -4,6 +4,8 @@
 
 ## Current priorities
 
+- [ ] R133. At the next lesson, [query the local index](DISCOVERY.md) first. Test useful discoveries and missed senses on fresh content before promoting any new suggestions to the live app.
+
 - [ ] R126 and R127. [Try the two situations](BRONZE-GOALS.md#study-imports) with a new detail and no choices. Capture plausible rejected replies with the exact cue. Add a group or restriction only where another accepted answer would help.
 - [ ] R125. Try an unprompted loss and theft report on the trial build. Check whether both the noun and phrase hint are useful for *les toilettes / aux toilettes*. Capture missed paraphrases with the prompt. Extend only the affected meaning or sentence.
 - [ ] R98 and R122. The [two new lessons](BRONZE-GOALS.md#study-imports) used 32 selected study pairs. Keep the remaining candidates in staging. Time editorial work separately in the next real lesson, including rejections and false exclusions. Check one ambiguous meaning and how it affects progress. Revisit action and description tags only if the next subject needs them. The 76 earlier drafts remain outside the app.
