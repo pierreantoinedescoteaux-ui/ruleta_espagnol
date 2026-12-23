@@ -60,3 +60,7 @@ python3 -B scripts/smoke.py --only category_wave
 ```
 
 Only the ranking command needs those private datasets. It prints their fingerprints. Two runs with the same inputs produced byte-identical queues. To regenerate reviewed app files use `--write` in the order category-wave, foundations, metadata. Follow [content checks](CONTENT-CHECKS.md) for all touched subjects. The batch ID is `ritmo-155-categories`. Revert the batch as a unit if necessary. Never delete saved progress as part of a content rollback.
+
+## Test record · 2026-12-23
+
+The [full run](test-runs/2026-12-23T225342Z-full.md) passed all 132 code suites and 69 of 71 browser flows. Both failing browser assertions still expected seven birds. The new checks compare all 14 birds with the catalog, check each gender including *el águila*, and verify the three Bronze insect choices. The [focused rerun](test-runs/2026-12-23T225604Z-focused.md) passed all nine relevant suites and eight browser flows on the same app fingerprint. Physical phone feedback is separate.
