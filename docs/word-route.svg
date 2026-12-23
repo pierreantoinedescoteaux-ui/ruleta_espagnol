@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="972" viewBox="0 0 640 972" role="img" aria-labelledby="title description"><title id="title">How a word reaches Ruleta</title><desc id="description">The import runs offline. Only approved content goes to phones.</desc>
+<rect x="0" y="0" width="640" height="972" rx="0" fill="#FAFBF7"/>
+<rect x="0" y="0" width="640" height="8" rx="0" fill="#00776C"/>
+<text x="30" y="43" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#00776C" letter-spacing="1.4">RULETA    /    WORD IMPORT</text>
+<text x="610" y="43" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#47616B" letter-spacing="1.3">01   /   04</text>
+<text x="30" y="90" font-family="Arial, Liberation Sans, sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#152F3A" letter-spacing="0">How a word reaches Ruleta</text>
+<text x="30" y="122" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#47616B" letter-spacing="0">The import runs offline. Only approved content goes to phones.</text>
+<circle cx="42" cy="159" r="8" fill="#00776C"/>
+<text x="59" y="165" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#00776C" letter-spacing="0">Source</text>
+<rect x="176" y="151" width="16" height="16" rx="2" fill="#165EB1"/>
+<text x="201" y="165" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#165EB1" letter-spacing="0">Script</text>
+<path d="M322 149l10 10 -10 10 -10 -10Z" fill="#7342AC"/>
+<text x="339" y="165" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#7342AC" letter-spacing="0">AI model</text>
+<path d="M488 149l10 18h-20Z" fill="#A54B0A"/>
+<text x="505" y="165" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#A54B0A" letter-spacing="0">Review</text>
+<path d="M48 235 L48 791" stroke="#BDCDCA" stroke-width="3" fill="none"/>
+<rect x="76" y="192" width="534" height="83" rx="12" fill="#E0F4EB"/>
+<circle cx="48" cy="233" r="8" fill="#00776C"/>
+<text x="95" y="224" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#00776C" letter-spacing="0">01   Choose the words</text>
+<text x="95" y="252" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">ELELex ranks 5,000 new Spanish spellings by frequency.</text>
+<rect x="76" y="287" width="534" height="83" rx="12" fill="#E6F0FE"/>
+<rect x="40" y="320" width="16" height="16" rx="2" fill="#165EB1"/>
+<text x="95" y="319" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#165EB1" letter-spacing="0">02   Find possible meanings</text>
+<text x="95" y="347" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">Dictionaries and WordNet give 4,704 class matches.</text>
+<rect x="76" y="382" width="534" height="83" rx="12" fill="#E6F0FE"/>
+<rect x="40" y="415" width="16" height="16" rx="2" fill="#165EB1"/>
+<text x="95" y="414" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#165EB1" letter-spacing="0">03   Check the translation and grammar</text>
+<text x="95" y="442" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">FreeDict and MUSE add evidence. Keep senses separate.</text>
+<rect x="76" y="477" width="534" height="83" rx="12" fill="#E0F4EB"/>
+<circle cx="48" cy="518" r="8" fill="#00776C"/>
+<text x="95" y="509" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#00776C" letter-spacing="0">04   For sentences, find an example</text>
+<text x="95" y="537" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">Tatoeba supplies sentences, translations and authors.</text>
+<rect x="76" y="572" width="534" height="83" rx="12" fill="#F1EAFB"/>
+<path d="M48 603l10 10 -10 10 -10 -10Z" fill="#7342AC"/>
+<text x="95" y="604" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#7342AC" letter-spacing="0">05   Fill gaps and check the target</text>
+<text x="95" y="632" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">OPUS fills translation gaps and scores word links.</text>
+<rect x="76" y="667" width="534" height="83" rx="12" fill="#E6F0FE"/>
+<rect x="40" y="700" width="16" height="16" rx="2" fill="#165EB1"/>
+<text x="95" y="699" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#165EB1" letter-spacing="0">06   Test each exercise separately</text>
+<text x="95" y="727" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">Check prompts, topics, dialogue slots and saved progress.</text>
+<rect x="76" y="762" width="534" height="83" rx="12" fill="#FFF0D9"/>
+<path d="M48 793l10 18h-20Z" fill="#A54B0A"/>
+<text x="95" y="794" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#A54B0A" letter-spacing="0">07   Read, correct and approve</text>
+<text x="95" y="822" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">Check the intended sense, natural wording and source rights.</text>
+<text x="30" y="889" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#152F3A" letter-spacing="0">No experimental words were released.</text>
+<path d="M30 914 L610 914" stroke="#D3DFDF" stroke-width="2" fill="none"/>
+<text x="30" y="949" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#47616B" letter-spacing="0">Offline study    /    Ritmo 1.51.0</text>
+<text x="610" y="949" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#47616B" letter-spacing="1">23 DEC 2026</text>
+</svg>

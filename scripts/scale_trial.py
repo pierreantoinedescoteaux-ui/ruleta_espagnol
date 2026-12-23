@@ -30,7 +30,7 @@ def population(args):
     return words, pos, genders
 
 
-def select_lines(source, words, pos, genders):
+def select_lines(source, words, pos, genders, *, previous=None):
     """Find one short attributed Spanish line per word without French filtering."""
     fn = "spa_sentences_detailed.tsv.bz2"
     t.verify(source / fn, examples.FILES[fn])
@@ -51,6 +51,8 @@ def select_lines(source, words, pos, genders):
             if not 3 <= len(span) <= 11:
                 continue
             for word in words.intersection(span):
+                if previous and word in previous and examples.tokens(previous[word][1]) == span:
+                    continue
                 if span.count(word) > 1 or examples.warnings((word,), span):
                     continue
                 if pos[word] == "Nom" and not any(

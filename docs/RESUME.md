@@ -2,7 +2,7 @@
 
 **[Ritmo 1.51.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Release checks](DELIVERY.md) · [Product requirements](FEATURES.md) · [Selection guide](MECHANISMS.md). The release on main at `ebd8564` replaces 1.45.0 on the same origin. The earlier /cadence/ trial uses a separate save.
 
-**Offline import trial · R98 and R122.** The [5,000-word test](SCALE-TRIAL.md) compiled 1,137 draft cards. 109 reached the mapped review queue. Prioritize contextual examples and category links. Approximate lesson order is acceptable and regional tuning can follow. No change to published lessons.
+**Offline import trial · R98 and R122.** The [5,000-word comparison](WORD-PIPELINE.md) compiled 1,233 sentence drafts. 114 reached the mapped review queue. In a separate check 2,242 candidates completed the word practice and restore test. The [matched comparison](WORD-PIPELINE.md#is-automation-worth-keeping) favors editing. Next build a useful A2–B1 lesson and measure accepted meanings per review hour during production. Approximate lesson order is acceptable and regional tuning can follow. No change to published lessons.
 
 **Verification.** Check [dated results](TEST-STATUS.md) and [the testing guide](TESTING.md) first. Plan substantial work by default. Use `python3 scripts/acceptance.py run` for a full pass and log.
 

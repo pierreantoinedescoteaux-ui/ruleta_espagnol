@@ -54,6 +54,8 @@ def verify(check_tests=True):
     print(run('node','scripts/check-pilots.mjs'))
     run(sys.executable,'-B','tests/acceptance_test.py')
     run(sys.executable,'-B','tests/production_trial_test.py')
+    run(sys.executable,'-B','tests/wave_test.py')
+    run(sys.executable,'-B','scripts/word_map.py','--check')
     print('Requirement tracking checks OK')
     if not check_tests:
         return

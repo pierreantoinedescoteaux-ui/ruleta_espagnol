@@ -1,0 +1,45 @@
+{
+  "French cue absent": {
+    "gender mismatch": 3,
+    "no concept link": 72,
+    "no model example": 46,
+    "no wording match": 195,
+    "several concept links": 969,
+    "supporting words": 5
+  },
+  "bilingual": {
+    "attempt": {
+      "0": 414,
+      "1": 23
+    },
+    "beforePromptCheck": 443,
+    "checked": 628,
+    "reverse": {
+      "one": 213,
+      "several": 183,
+      "unconfirmed": 41
+    },
+    "rows": 437
+  },
+  "no exact Spanish example": {
+    "no concept link": 70,
+    "no model example": 473,
+    "no wording match": 237,
+    "several concept links": 416,
+    "supporting words": 8
+  },
+  "noun context": {
+    "no concept link": 3,
+    "no model example": 28,
+    "no wording match": 13,
+    "noun context": 1,
+    "several concept links": 45,
+    "supporting words": 1
+  },
+  "supporting words": {
+    "no concept link": 1,
+    "no wording match": 4,
+    "several concept links": 12,
+    "supporting words": 4
+  }
+}

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1000" viewBox="0 0 640 1000" role="img" aria-labelledby="title description"><title id="title">One list, two practice routes</title><desc id="description">The same 5,000 words can qualify for either route or both.</desc>
+<rect x="0" y="0" width="640" height="1000" rx="0" fill="#FAFBF7"/>
+<rect x="0" y="0" width="640" height="8" rx="0" fill="#00776C"/>
+<text x="30" y="43" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#00776C" letter-spacing="1.4">RULETA    /    WORD IMPORT</text>
+<text x="610" y="43" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#47616B" letter-spacing="1.3">02   /   04</text>
+<text x="30" y="90" font-family="Arial, Liberation Sans, sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#152F3A" letter-spacing="0">One list, two practice routes</text>
+<text x="30" y="122" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#47616B" letter-spacing="0">The same 5,000 words can qualify for either route or both.</text>
+<circle cx="42" cy="159" r="8" fill="#00776C"/>
+<text x="59" y="165" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#00776C" letter-spacing="0">Source</text>
+<rect x="176" y="151" width="16" height="16" rx="2" fill="#165EB1"/>
+<text x="201" y="165" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#165EB1" letter-spacing="0">Script</text>
+<path d="M322 149l10 10 -10 10 -10 -10Z" fill="#7342AC"/>
+<text x="339" y="165" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#7342AC" letter-spacing="0">AI model</text>
+<path d="M488 149l10 18h-20Z" fill="#A54B0A"/>
+<text x="505" y="165" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#A54B0A" letter-spacing="0">Review</text>
+<rect x="30" y="194" width="580" height="166" rx="16" fill="#E6F0FE"/>
+<text x="51" y="230" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#165EB1" letter-spacing="0">A   /   Word practice</text>
+<text x="51" y="287" font-family="Arial, Liberation Sans, sans-serif" font-size="45" font-weight="700" text-anchor="start" fill="#152F3A" letter-spacing="0">2,242</text>
+<text x="195" y="268" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">passed the choice, recall</text>
+<text x="195" y="295" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">and progress restore test.</text>
+<text x="51" y="334" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#165EB1" letter-spacing="0">880 have one French label in the stricter dictionary check.</text>
+<text x="30" y="409" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#47616B" letter-spacing="1.1">B   /   COMPLETE SENTENCE DRAFTS</text>
+<text x="30" y="453" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">Existing sentence pairs</text>
+<rect x="305" y="439" width="215" height="14" rx="7" fill="#E1E9E5"/>
+<rect x="305" y="439" width="106.37" height="14" rx="7" fill="#00776C"/>
+<text x="610" y="453" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#00776C" letter-spacing="0">610</text>
+<text x="30" y="493" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">+ French word forms</text>
+<rect x="305" y="479" width="215" height="14" rx="7" fill="#E1E9E5"/>
+<rect x="305" y="479" width="109.16" height="14" rx="7" fill="#165EB1"/>
+<text x="610" y="493" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#165EB1" letter-spacing="0">626</text>
+<text x="30" y="533" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">+ Local translation</text>
+<rect x="305" y="519" width="215" height="14" rx="7" fill="#E1E9E5"/>
+<rect x="305" y="519" width="198.26" height="14" rx="7" fill="#7342AC"/>
+<text x="610" y="533" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#7342AC" letter-spacing="0">1,137</text>
+<text x="30" y="573" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">+ Second example</text>
+<rect x="305" y="559" width="215" height="14" rx="7" fill="#E1E9E5"/>
+<rect x="305" y="559" width="215.0" height="14" rx="7" fill="#7342AC"/>
+<text x="610" y="573" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#7342AC" letter-spacing="0">1,233</text>
+<text x="30" y="613" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#47616B" letter-spacing="0">Each row includes the one above. These are drafts.</text>
+<text x="30" y="673" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#47616B" letter-spacing="1.1">HOW THE TWO ROUTES OVERLAP</text>
+<rect x="30" y="696" width="186" height="97" rx="12" fill="#E6F0FE"/>
+<text x="123" y="738" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="700" text-anchor="middle" fill="#165EB1" letter-spacing="0">1,603</text>
+<text x="123" y="770" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#152F3A" letter-spacing="0">Word only</text>
+<rect x="227" y="696" width="186" height="97" rx="12" fill="#E0F4EB"/>
+<text x="320" y="738" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="700" text-anchor="middle" fill="#00776C" letter-spacing="0">639</text>
+<text x="320" y="770" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#152F3A" letter-spacing="0">Both routes</text>
+<rect x="424" y="696" width="186" height="97" rx="12" fill="#F1EAFB"/>
+<text x="517" y="738" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="700" text-anchor="middle" fill="#7342AC" letter-spacing="0">594</text>
+<text x="517" y="770" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#152F3A" letter-spacing="0">Sentence only</text>
+<text x="30" y="835" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#152F3A" letter-spacing="0">Without the word-only route, 1,603 possible practice</text>
+<text x="30" y="862" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#152F3A" letter-spacing="0">words would be hidden by missing sentence cards.</text>
+<text x="30" y="909" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#47616B" letter-spacing="0">1 exact dialogue match. Conversation quality remains untested.</text>
+<path d="M30 942 L610 942" stroke="#D3DFDF" stroke-width="2" fill="none"/>
+<text x="30" y="977" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#47616B" letter-spacing="0">Offline study    /    Ritmo 1.51.0</text>
+<text x="610" y="977" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#47616B" letter-spacing="1">23 DEC 2026</text>
+</svg>

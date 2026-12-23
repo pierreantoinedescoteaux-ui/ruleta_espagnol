@@ -226,6 +226,6 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 ## Spanish in context · 1.51.0
 
 - R121. Check common spellings independently from reviewed meanings, exact targets, components and displays. Preserve saved identifiers and placement. Each additional card has a usable bilingual example, word class, subject and French gloss. Each new conjugatable verb has two examples per form.
-- R122. Each wave runs the [same vocabulary checks](FOUNDATION-COVERAGE.md). Present multiple actionable errors together, flag potential alternatives and require explicit approval of the meaning. Turn recurring failures into reusable counterexamples.
+- R122. Each wave runs the [same vocabulary checks](FOUNDATION-COVERAGE.md). Present multiple actionable errors together, flag potential alternatives and require explicit approval of the meaning. Turn recurring failures into reusable counterexamples. Keep the [import map](WORD-PIPELINE.md) current. Test words separately from complete sentences and check French prompts in reverse before considering release.
 - R123. Accept a reviewed equivalent under its intended cue. Preserve the rest of the sentence, the learner's selected intent and separate credit for each produced form. Avoid crediting a medical prescription for a recipe. Broader near-synonym explanations remain planned.
 - R124. The Bronze project exchange reuses exact vocabulary and respects the division of work, time and delivery choice in French and Spanish. Test both endings offline and reject competing speech choices.

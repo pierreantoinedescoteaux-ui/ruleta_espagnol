@@ -8,7 +8,7 @@ A pass applies only to the linked checks. **Retest** marks older evidence after 
 
 **[Last full run · 2026-12-23](test-runs/2026-12-23T020010Z-full.md)** · 198 suites and browser flows · 198 passed · 0 failed · 0 incomplete
 
-[Latest focused run · 2026-12-23](test-runs/2026-12-23T044857Z-focused.md) · 3 suites and browser flows · 3 passed · 0 failed · 0 incomplete
+[Latest focused run · 2026-12-23](test-runs/2026-12-23T051016Z-focused.md) · 3 suites and browser flows · 3 passed · 0 failed · 0 incomplete
 
 [Latest audit run · 2026-12-23](test-runs/2026-12-23T030914Z-audit.md) · 67 suites and browser flows · 67 passed · 0 failed · 0 incomplete
 
@@ -87,7 +87,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R12](REVIEW.md?plain=1#L43) · Related vocabulary | Live | [2026-12-23 · Pass](test-runs/2026-12-23T020010Z-full.md#R12) | — |
 | [R120](REVIEW.md?plain=1#L208) · Putting words together | Live | [2026-12-23 · Pass](test-runs/2026-12-23T030914Z-audit.md#R120) | — |
 | [R121](REVIEW.md?plain=1#L212) · Everyday words and meanings | Live | [2026-12-23 · Pass](test-runs/2026-12-23T030914Z-audit.md#R121) | — |
-| [R122](REVIEW.md?plain=1#L213) · Reusable import checks | Live | [2026-12-23 · Pass](test-runs/2026-12-23T044857Z-focused.md#R122) | — |
+| [R122](REVIEW.md?plain=1#L213) · Reusable import checks | Live | [2026-12-23 · Pass](test-runs/2026-12-23T051016Z-focused.md#R122) | — |
 | [R123](REVIEW.md?plain=1#L214) · Which meaning did I use? | Live | [2026-12-23 · Pass](test-runs/2026-12-23T030914Z-audit.md#R123) | — |
 | [R124](REVIEW.md?plain=1#L215) · Share a project | Live | [2026-12-23 · Pass](test-runs/2026-12-23T030914Z-audit.md#R124) | — |
 | [R13](REVIEW.md?plain=1#L44) · Replayable conversations | Partial | [2026-12-23 · Examples passed](test-runs/2026-12-23T020010Z-full.md#R13) | — |
@@ -253,10 +253,10 @@ Some checks overlap. For example, the verb wall is one request with separate che
 
 | Feature | Delivery | Last automated check | Other evidence |
 |---|---|---|---|
-| [R84](REVIEW.md?plain=1#L151) · Living requirements | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T031801Z-review.md#R84) |
-| [R85](REVIEW.md?plain=1#L152) · Test history | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T031801Z-review.md#R85) |
-| [R86](REVIEW.md?plain=1#L153) · Regression checks | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T031801Z-review.md#R86) |
-| [R87](REVIEW.md?plain=1#L154) · Planning habit | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T031801Z-review.md#R87) |
-| [R88](REVIEW.md?plain=1#L155) · Older features | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T031801Z-review.md#R88) |
-| [R89](REVIEW.md?plain=1#L156) · Selective audit | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T031801Z-review.md#R89) |
-| [R90](REVIEW.md?plain=1#L157) · Phone checklist | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T031801Z-review.md#R90) |
+| [R84](REVIEW.md?plain=1#L151) · Living requirements | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T051337Z-review.md#R84) |
+| [R85](REVIEW.md?plain=1#L152) · Test history | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T051337Z-review.md#R85) |
+| [R86](REVIEW.md?plain=1#L153) · Regression checks | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T051337Z-review.md#R86) |
+| [R87](REVIEW.md?plain=1#L154) · Planning habit | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T051337Z-review.md#R87) |
+| [R88](REVIEW.md?plain=1#L155) · Older features | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T051337Z-review.md#R88) |
+| [R89](REVIEW.md?plain=1#L156) · Selective audit | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T051337Z-review.md#R89) |
+| [R90](REVIEW.md?plain=1#L157) · Phone checklist | Documented | — | [2026-12-23 · Pass](test-runs/2026-12-23T051337Z-review.md#R90) |

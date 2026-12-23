@@ -1,5 +1,7 @@
 # Recurring content checks
 
+When a bulk import source, selection rule or test changes, update the [visual import report](WORD-PIPELINE.md) and replay instructions. Preserve the baseline and separate software checks from language approval. Regenerate the diagrams from verified aggregate counts only.
+
 Use the first section even for **one new word**. For a **new or expanded subject**, run both sections. For a fix, reproduce the original case and try a second subject where the same failure could occur. Record one sample, its expected result and any unresolved risk in the existing topic trial. Counts can find gaps. They cannot establish that a sentence sounds natural.
 
 For a [batch import](EXPANSION.md#repeat-a-small-batch), run the source check before writing. Reject shifts to old slot indices, senses or paths. Restore a learner at Bronze, Silver and Gold. Confirm that previously earned medals and studied lists survive. Inspect additions in the next tier or Libre.

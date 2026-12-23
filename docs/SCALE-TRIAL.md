@@ -2,6 +2,8 @@
 
 **23 December 2026 · R98 and R122 · Offline research on Ritmo 1.51.0.** Start with dictionaries for individual words. Translate whole examples when a suitable human pair is missing. Use a better translator selectively, especially for ambiguous phrases. Preserve the meaning as a separate decision. **No generated card, learner data or model was added to the app.**
 
+**Follow-up** · [Visual map and second pass on these same words](WORD-PIPELINE.md). The figures below are the original baseline.
+
 ## How much did we get?
 
 We froze 5,000 distinct spellings before inspecting coverage, using [the same selection as the earlier trial](BULK-TRIAL.md). Each gets one attempted reading. This is a coverage test for common words outside the course, not a complete inventory of Spanish senses or CEFR levels.

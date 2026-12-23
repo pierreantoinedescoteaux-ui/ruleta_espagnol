@@ -1,0 +1,103 @@
+# Replaying the word and sentence comparison
+
+[Visual report](WORD-PIPELINE.md) · [Aggregate counters](word-pipeline.json) · [Previous 5,000](SCALE-TRIAL.md)
+
+## Fast checks after a change
+
+Run from this checkout. These checks use no hosted service, model or external dataset.
+
+```sh
+python3 -B tests/production_trial_test.py
+python3 -B tests/wave_test.py
+python3 -B scripts/word_map.py --check
+```
+
+A French cue could collide with an earlier card that came **later** in list order. The retry now reserves every previous cue before processing alternatives. [Fixtures](../tests/wave_test.py) also cover reverse lookup, conflicting readings, gender, accents, an incidental topic mention, competing lessons, and an available word with no example. The checkpoint runs these tests and compares generated diagrams with the checked-in copies.
+
+## Repeat the offline experiment
+
+1. Start with the [original setup and commands](SCALE-REPLAY.md) through the alignment pass. Use the same external work locations, versioned data and pinned model. Use the location of ELELex.tsv as the first argument if it lives separately. Keep the 1.51.0 catalog for this comparison. Do not substitute an updated dictionary archive when a hash changes.
+2. Fetch [FreeDict source archives](https://download.freedict.org/dictionaries/) and [MUSE bilingual lists](https://github.com/facebookresearch/MUSE#ground-truth-bilingual-dictionaries). These are for offline comparison. Check terms, source dependencies and attribution separately before distributing any entries. The script validates both directions. MUSE files at the live URL can change.
+3. Reuse cached translations for the fixed list. Use new external output directories for every scoring run. No personal data, source rows, model weights or generated cards belong in Git.
+
+```sh
+set -e
+mkdir -p "$work/extra"
+for lang in spa-fra fra-spa
+do
+  curl -fsSL "https://download.freedict.org/dictionaries/$lang/2026.12.07/freedict-$lang-2026.12.07.src.tar.xz" -o "$work/extra/$lang.xz"
+done
+for lang in es-fr fr-es
+do
+  curl -fsSL "https://dl.fbaipublicfiles.com/arrival/dictionaries/$lang.txt" -o "$work/extra/$lang.txt"
+done
+lex="$sources/ELELex.tsv"
+"$py" -B scripts/wave_trial.py "$lex" "$sources" "$dir" "$work/first" \
+  --model "$work/mt" --previous "$work/mt.json" --out "$work/retry.json"
+for run in expanded repeated
+do
+  "$py" -B scripts/wave_trial.py "$lex" "$sources" "$dir" "$work/first" \
+    --model "$work/mt" --cache "$work/retry.json" --signals "$work/review.jsonl" --out "$work/$run"
+  "$py" -B scripts/wave_evidence.py "$work/extra" "$lex" "$dir" "$work/first" \
+    "$work/$run" "$sources" "$work/mt.json" "$work/report-$run"
+done
+cmp "$work/expanded/queue.jsonl" "$work/repeated/queue.jsonl"
+cmp "$work/report-expanded/aggregate.json" "$work/report-repeated/aggregate.json"
+diff -u docs/word-pipeline.json "$work/report-expanded/aggregate.json"
+```
+
+- [Second example](../scripts/wave_trial.py) skips the old Spanish sentence after tokenization. Only previously held targets with an example-related reason can change. It reuses the original 1,137 alignments and checks the new ones locally. The 1,892 uncached strings took 78.6 seconds including selection and cache preparation on this CPU. Timing excludes previous model preparation, scoring, source downloads and language review.
+- [Checking evidence](../scripts/wave_evidence.py) produces private files for basic prompts, reverse answers, unmatched historical labels and proposed topics. The reverse check requires the Spanish word to appear in the actual French-to-Spanish source within the same word class. It never treats alternate answers as errors by default.
+- [Notebook simulation](../scripts/wave-practice.mjs) checks the real scheduling and save code with disposable progress. The [separate sentence trial](../scripts/scale-trial.mjs) and [compiler](../scripts/bulk-trial.mjs) retained all 2,040 existing identities. Of 1,233 sentence drafts, 1,228 had an identifiable exercise slot and 49 shared a French prompt with an existing card. Those flags can overlap.
+- For the spot check, separate word-only rows by the single-label rule, sort each group by SHA-256 of UTF-8 `spot-v1:` followed by the Spanish headword, and read the first 40 pairs in each. Read every newly mapped draft. This is exploratory review, with no accuracy estimate.
+- The measured queue and aggregate counters reproduced byte for byte on rerun. Run time varies. Compare content hashes and normalized counts, excluding timings.
+
+## Maintain the report
+
+When a source, ranking rule, model or course snapshot changes, record what changed and retain the earlier benchmark. Verify the ordered sample hash before comparing counts. For a new baseline, update the sample description, date, version, source list, measurements and examples together. Review the diff before copying only the aggregate counters. Then use the following commands.
+
+```sh
+cp "$work/report-expanded/aggregate.json" docs/word-pipeline.json
+python3 -B scripts/word_map.py
+python3 -B scripts/word_map.py --check
+python3 -B scripts/checkpoint.py --check
+```
+
+The [diagram generator](../scripts/word_map.py) checks both totals, overlapping groups, next actions, recovered counts and graphic freshness. A reviewer still needs to verify the prose and language judgments. A new run must never publish candidate data or alter the course.
+
+## Compare edited and automatic versions
+
+Run [the cause audit](../scripts/cue_audit.py) against the same earlier and later caches. The first reason from the original bilingual pairs stays available for comparison. The audit records the outcome of each translated alternative separately. Multiple WordNet links can describe related meanings. A missing link is a lack of evidence.
+
+```sh
+"$py" -B scripts/cue_audit.py "$work/expanded/queue.jsonl" "$lex" "$sources" "$dir" \
+  "$work/mt.json" "$work/retry.json" "$work/report-expanded" "$work/attempts.jsonl" > "$work/causes.json"
+diff -u docs/word-causes.json "$work/causes.json"
+"$py" -B scripts/paired_trial.py "$work/mt.json" "$work/expanded/queue.jsonl" \
+  "$work/masked" --followup "$work/attempts.fallback.jsonl"
+```
+
+[The matched design](../scripts/paired_trial.py) uses fixed Spanish material. Source identity and order are hidden from readers. Each receives only their own TSV. East and West were two separate GPT-6 Luna sessions. North, added for the sensitivity check, used GPT-6.2 Sol. For the second round, give only the additional West and North file to each matching reader.
+
+Each row contains the ID, Spanish target and Spanish sentence, then one or two French cue and sentence pairs. Return the ID followed by one two-letter grade for each version in the order shown. The first letter grades the cue for its intended meaning and naturalness. The second grades the complete translation for grammar, fidelity and illustration of the target. Use Y for usable and N for needs editing. Ignore harmless variants, punctuation and optional articles. Preserve row order. Save each result as the same name with a .txt extension. The scorer rejects malformed scores, changed inputs, missing rows and inconsistent grading of identical versions. Correct formatting before scoring.
+
+```sh
+"$py" -B scripts/paired_trial.py "$work/mt.json" "$work/expanded/queue.jsonl" \
+  "$work/masked" --followup "$work/attempts.fallback.jsonl" --score
+```
+
+Compare against [the dated reader totals](word-comparison.json). The original two-reader results use the Both suffix, the three-reader results use Majority and Unanimous. Calibrated means both readers who got every control right. Readers can disagree across runs. Do not promote an entry based on a vote. The separate 50-row diagnostic review of initial wording failures exposed a reporting problem. It was superseded by the full cause audit because a reviewer could mislabel a different sense as a synonym.
+
+## Trace or withdraw a batch
+
+```sh
+node scripts/import-trace.mjs --lookup 'la exmujer'
+node scripts/import-trace.mjs --simulate < "$work/attempts.fallback.jsonl"
+node scripts/sense-links.mjs
+```
+
+[The lookup](../scripts/import-trace.mjs) indexes 573 previous additions by their actual study key, source file, unit, batch and method. Use an exact Spanish or French heading, key or batch ID. The identifiers for those two sources are retrospective. They cannot reconstruct how much manual editing went into an individual item. Newly staged rows keep source sentence ID, author, method, model revision and import ID separate from the learner’s key.
+
+The simulation loaded 437 bilingual cards into a disposable notebook and found 437 exercise slots. It withdrew the 414 initial examples, kept the 23 later ones, exported and restored the notebook, then reintroduced the original batch. All review records survived. All 2,040 existing catalog keys stayed unchanged. It rejects unknown batches and duplicate staged identities. There is no deletion control on the phone. A published rollback that changes positions or shared identities still needs a migration, a dependency check and a tested prior save.
+
+[The synonym check](../scripts/sense-links.mjs) uses meaning IDs plus context restrictions, with a deliberately unsafe same-French-label comparison. Run it on its own when changing that prototype. It has no effect on live grading.

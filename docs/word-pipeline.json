@@ -1,0 +1,115 @@
+{
+  "alternatives": 1943,
+  "basic": {
+    "freeConfirmed": 3966,
+    "museConfirmed": 2730,
+    "original": 4704,
+    "outside": 1603,
+    "practice": 2242,
+    "singleGloss": 880,
+    "singleOutside": 628,
+    "slot": 1
+  },
+  "blockedPos": {
+    "Adjectif": 115,
+    "Adverbe": 7,
+    "Nom": 262,
+    "Verbe": 91
+  },
+  "cohort": "f9b7d89e3c4791dbddff09e7556a014779fde24181628507d85f7252ff3f7e37",
+  "compiler": {
+    "cards": 1233,
+    "hash": "294332b46a4771a7f7e98c1db5055cf0071f9f3c4be72591416a4af8f6e2e8a2",
+    "retainedIDs": 2040
+  },
+  "earlier": {
+    "inflection": 16,
+    "paired": 610,
+    "translated": 511
+  },
+  "gained": {
+    "French cue absent": 26,
+    "no exact Spanish example": 55,
+    "noun context": 8,
+    "supporting words": 7
+  },
+  "groups": {
+    "all": {
+      "alignment": 90,
+      "competing": 10,
+      "dictionaryAndModel": 103,
+      "dictionaryOnly": 108,
+      "incidental": 21,
+      "museOnly": 11,
+      "semantic": 44,
+      "unassigned": 435,
+      "unsupported": 195
+    },
+    "original": {
+      "alignment": 78,
+      "competing": 10,
+      "dictionaryAndModel": 96,
+      "dictionaryOnly": 99,
+      "incidental": 21,
+      "museOnly": 10,
+      "semantic": 39,
+      "unassigned": 405,
+      "unsupported": 173
+    }
+  },
+  "held": {
+    "French cue absent": 1290,
+    "conflict": 180,
+    "gender": 112,
+    "no exact Spanish example": 1204,
+    "no matching class": 296,
+    "noun context": 91,
+    "sense": 573,
+    "supporting words": 21
+  },
+  "oldHeld": {
+    "French cue absent": 1316,
+    "conflict": 180,
+    "gender": 112,
+    "no exact Spanish example": 1259,
+    "no matching class": 296,
+    "noun context": 99,
+    "sense": 573,
+    "supporting words": 28
+  },
+  "previousSteps": {
+    "check example": 6,
+    "clarify prompt": 8,
+    "inspect mapped draft": 109,
+    "needs topic": 475,
+    "split meanings": 15,
+    "verify dictionary category": 68,
+    "verify sense": 456
+  },
+  "prior": 1137,
+  "replay": {
+    "input": 199,
+    "matched": 96,
+    "returned": 122,
+    "strict": 31,
+    "strictMatches": 26
+  },
+  "retryQueries": 1892,
+  "reverse": {
+    "one": 319,
+    "several": 251,
+    "unconfirmed": 58
+  },
+  "sample": 5000,
+  "shared": 49,
+  "slots": 1228,
+  "steps": {
+    "check example": 6,
+    "clarify prompt": 9,
+    "inspect mapped draft": 114,
+    "needs topic": 510,
+    "split meanings": 15,
+    "verify dictionary category": 72,
+    "verify sense": 507
+  }
+}

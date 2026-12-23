@@ -3,7 +3,7 @@
 **[Public release • Ritmo 1.51.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
 [Review log](REVIEW.md) · [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
-**Next production decision.** [Measure editing time on a fresh topic using the three tested tools](PRODUCTION-TRIAL.md) before expanding content. The 1.46–1.50 trials are included in 1.51.0.
+**Next production decision.** [Draft a useful A2–B1 situation](WORD-PIPELINE.md#what-to-do-next) and track editing time while doing it. Keep word, sentence and conversation approval separate. The 1.46–1.50 trials are included in 1.51.0.
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1040" viewBox="0 0 640 1040" role="img" aria-labelledby="title description"><title id="title">Where the process slows down</title><desc id="description">Follow the sentence route. Each draft has one next action.</desc>
+<rect x="0" y="0" width="640" height="1040" rx="0" fill="#FAFBF7"/>
+<rect x="0" y="0" width="640" height="8" rx="0" fill="#00776C"/>
+<text x="30" y="43" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#00776C" letter-spacing="1.4">RULETA    /    WORD IMPORT</text>
+<text x="610" y="43" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#47616B" letter-spacing="1.3">03   /   04</text>
+<text x="30" y="90" font-family="Arial, Liberation Sans, sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#152F3A" letter-spacing="0">Where the process slows down</text>
+<text x="30" y="122" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#47616B" letter-spacing="0">Follow the sentence route. Each draft has one next action.</text>
+<circle cx="42" cy="159" r="8" fill="#00776C"/>
+<text x="59" y="165" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#00776C" letter-spacing="0">Source</text>
+<rect x="176" y="151" width="16" height="16" rx="2" fill="#165EB1"/>
+<text x="201" y="165" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#165EB1" letter-spacing="0">Script</text>
+<path d="M322 149l10 10 -10 10 -10 -10Z" fill="#7342AC"/>
+<text x="339" y="165" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#7342AC" letter-spacing="0">AI model</text>
+<path d="M488 149l10 18h-20Z" fill="#A54B0A"/>
+<text x="505" y="165" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#A54B0A" letter-spacing="0">Review</text>
+<text x="30" y="219" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#47616B" letter-spacing="1.1">FROM 5,000 WORDS TO 1,233 SENTENCE DRAFTS</text>
+<text x="30" y="260" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">Example or French wording</text>
+<rect x="305" y="246" width="215" height="14" rx="7" fill="#E1E9E5"/>
+<rect x="305" y="246" width="215.0" height="14" rx="7" fill="#165EB1"/>
+<text x="610" y="260" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#165EB1" letter-spacing="0">2,494</text>
+<text x="30" y="298" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">Uncertain meaning</text>
+<rect x="305" y="284" width="215" height="14" rx="7" fill="#E1E9E5"/>
+<rect x="305" y="284" width="49.4" height="14" rx="7" fill="#165EB1"/>
+<text x="610" y="298" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#165EB1" letter-spacing="0">573</text>
+<text x="30" y="336" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">Missing word class match</text>
+<rect x="305" y="322" width="215" height="14" rx="7" fill="#E1E9E5"/>
+<rect x="305" y="322" width="25.52" height="14" rx="7" fill="#165EB1"/>
+<text x="610" y="336" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#165EB1" letter-spacing="0">296</text>
+<text x="30" y="374" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">Duplicate prompt</text>
+<rect x="305" y="360" width="215" height="14" rx="7" fill="#E1E9E5"/>
+<rect x="305" y="360" width="15.52" height="14" rx="7" fill="#165EB1"/>
+<text x="610" y="374" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#165EB1" letter-spacing="0">180</text>
+<text x="30" y="412" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">Gender or context checks</text>
+<rect x="305" y="398" width="215" height="14" rx="7" fill="#E1E9E5"/>
+<rect x="305" y="398" width="19.31" height="14" rx="7" fill="#165EB1"/>
+<text x="610" y="412" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#165EB1" letter-spacing="0">224</text>
+<text x="30" y="464" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#7342AC" letter-spacing="0">Trying another example recovered 96 drafts.</text>
+<path d="M30 491 L610 491" stroke="#D3DFDF" stroke-width="2" fill="none"/>
+<text x="30" y="537" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#47616B" letter-spacing="1.1">NEXT ACTION FOR THE 1,233 DRAFTS</text>
+<text x="30" y="580" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">Find a lesson topic</text>
+<rect x="305" y="566" width="215" height="14" rx="7" fill="#E1E9E5"/>
+<rect x="305" y="566" width="215.0" height="14" rx="7" fill="#A54B0A"/>
+<text x="610" y="580" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#A54B0A" letter-spacing="0">510</text>
+<text x="30" y="618" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">Check the intended sense</text>
+<rect x="305" y="604" width="215" height="14" rx="7" fill="#E1E9E5"/>
+<rect x="305" y="604" width="213.74" height="14" rx="7" fill="#A54B0A"/>
+<text x="610" y="618" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#A54B0A" letter-spacing="0">507</text>
+<text x="30" y="656" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">Read a mapped draft</text>
+<rect x="305" y="642" width="215" height="14" rx="7" fill="#E1E9E5"/>
+<rect x="305" y="642" width="48.06" height="14" rx="7" fill="#A54B0A"/>
+<text x="610" y="656" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#A54B0A" letter-spacing="0">114</text>
+<text x="30" y="694" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">Check dictionary category</text>
+<rect x="305" y="680" width="215" height="14" rx="7" fill="#E1E9E5"/>
+<rect x="305" y="680" width="30.35" height="14" rx="7" fill="#A54B0A"/>
+<text x="610" y="694" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#A54B0A" letter-spacing="0">72</text>
+<text x="30" y="732" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">Split or repair</text>
+<rect x="305" y="718" width="215" height="14" rx="7" fill="#E1E9E5"/>
+<rect x="305" y="718" width="12.65" height="14" rx="6.294117647058823" fill="#A54B0A"/>
+<text x="610" y="732" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#A54B0A" letter-spacing="0">30</text>
+<rect x="30" y="770" width="580" height="184" rx="16" fill="#FFF0D9"/>
+<text x="50" y="806" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#A54B0A" letter-spacing="0">Why a good translation can still fail</text>
+<text x="50" y="843" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#152F3A" letter-spacing="0">“Es un lince con los números.”</text>
+<text x="50" y="875" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">It means someone is good with numbers.</text>
+<text x="50" y="904" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">For an animal lesson, use a literal example instead.</text>
+<text x="50" y="933" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#A54B0A" letter-spacing="0">“El lince duerme.”   →   “Le lynx dort.”</text>
+<path d="M30 982 L610 982" stroke="#D3DFDF" stroke-width="2" fill="none"/>
+<text x="30" y="1017" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#47616B" letter-spacing="0">Offline study    /    Ritmo 1.51.0</text>
+<text x="610" y="1017" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#47616B" letter-spacing="1">23 DEC 2026</text>
+</svg>

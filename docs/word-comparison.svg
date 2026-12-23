@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="998" viewBox="0 0 640 998" role="img" aria-labelledby="title description"><title id="title">Edited or translated?</title><desc id="description">Same 48 Spanish targets. Same sentences. Same questions.</desc>
+<rect x="0" y="0" width="640" height="998" rx="0" fill="#FAFBF7"/>
+<rect x="0" y="0" width="640" height="8" rx="0" fill="#00776C"/>
+<text x="30" y="43" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#00776C" letter-spacing="1.4">RULETA    /    WORD IMPORT</text>
+<text x="610" y="43" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#47616B" letter-spacing="1.3">04   /   04</text>
+<text x="30" y="90" font-family="Arial, Liberation Sans, sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#152F3A" letter-spacing="0">Edited or translated?</text>
+<text x="30" y="122" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#47616B" letter-spacing="0">Same 48 Spanish targets. Same sentences. Same questions.</text>
+<circle cx="42" cy="159" r="8" fill="#00776C"/>
+<text x="59" y="165" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#00776C" letter-spacing="0">Source</text>
+<rect x="176" y="151" width="16" height="16" rx="2" fill="#165EB1"/>
+<text x="201" y="165" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#165EB1" letter-spacing="0">Script</text>
+<path d="M322 149l10 10 -10 10 -10 -10Z" fill="#7342AC"/>
+<text x="339" y="165" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#7342AC" letter-spacing="0">AI model</text>
+<path d="M488 149l10 18h-20Z" fill="#A54B0A"/>
+<text x="505" y="165" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start" fill="#A54B0A" letter-spacing="0">Review</text>
+<path d="M48 235 L48 528" stroke="#BDCDCA" stroke-width="3" fill="none"/>
+<rect x="76" y="192" width="534" height="83" rx="12" fill="#E0F4EB"/>
+<circle cx="48" cy="233" r="8" fill="#00776C"/>
+<text x="95" y="224" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#00776C" letter-spacing="0">01   Hold the Spanish side fixed</text>
+<text x="95" y="252" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">24 individual words and 24 phrases from the course.</text>
+<rect x="76" y="287" width="534" height="83" rx="12" fill="#FFF0D9"/>
+<path d="M48 318l10 18h-20Z" fill="#A54B0A"/>
+<text x="95" y="319" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#A54B0A" letter-spacing="0">A    Existing editorial process</text>
+<text x="95" y="347" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">Choose a French cue, translate in context, edit and check.</text>
+<rect x="76" y="382" width="534" height="83" rx="12" fill="#F1EAFB"/>
+<path d="M48 413l10 10 -10 10 -10 -10Z" fill="#7342AC"/>
+<text x="95" y="414" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#7342AC" letter-spacing="0">B    Automatic translation</text>
+<text x="95" y="442" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">OPUS translates the cue and the sentence separately.</text>
+<rect x="76" y="477" width="534" height="83" rx="12" fill="#E6F0FE"/>
+<rect x="40" y="510" width="16" height="16" rx="2" fill="#165EB1"/>
+<text x="95" y="509" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#165EB1" letter-spacing="0">02   Hide the source and shuffle</text>
+<text x="95" y="537" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">Three AI readers grade each French version separately.</text>
+<text x="30" y="613" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#47616B" letter-spacing="1.1">BOTH CUE AND EXAMPLE ACCEPTED BY A MAJORITY</text>
+<text x="30" y="659" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">A    Edited course</text>
+<rect x="305" y="645" width="215" height="14" rx="7" fill="#E1E9E5"/>
+<rect x="305" y="645" width="215.0" height="14" rx="7" fill="#A54B0A"/>
+<text x="610" y="659" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#A54B0A" letter-spacing="0">48</text>
+<text x="30" y="699" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">B    Local translation</text>
+<rect x="305" y="685" width="215" height="14" rx="7" fill="#E1E9E5"/>
+<rect x="305" y="685" width="143.33" height="14" rx="7" fill="#7342AC"/>
+<text x="610" y="699" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" fill="#7342AC" letter-spacing="0">32</text>
+<text x="30" y="744" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#47616B" letter-spacing="0">All three agreed on 42 edited and 26 automatic versions.</text>
+<rect x="30" y="777" width="580" height="136" rx="16" fill="#E0F4EB"/>
+<text x="50" y="815" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#00776C" letter-spacing="0">Separate check on extra bilingual drafts</text>
+<text x="50" y="852" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">Two readers accepted 40 of 40 word translations together.</text>
+<text x="50" y="883" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#152F3A" letter-spacing="0">They agreed on 25 complete examples. Hold the rest for edits.</text>
+<path d="M30 940 L610 940" stroke="#D3DFDF" stroke-width="2" fill="none"/>
+<text x="30" y="975" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#47616B" letter-spacing="0">Offline study    /    Ritmo 1.51.0</text>
+<text x="610" y="975" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="700" text-anchor="end" fill="#47616B" letter-spacing="1">23 DEC 2026</text>
+</svg>
