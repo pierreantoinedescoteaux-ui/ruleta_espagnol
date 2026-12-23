@@ -8,6 +8,8 @@ For a [batch import](EXPANSION.md#repeat-a-small-batch), run the source check be
 
 For foundation imports, use the [repeatable wave](FOUNDATION-COVERAGE.md#repeat-a-vocabulary-wave). A regression belongs in the narrowest shared check that can catch the next occurrence. Route unusual meaning and regional decisions to a language reviewer after automated checks.
 
+For [model-suggested alternatives](CONCEPT-PILOT.md), check the specific sense and read a counterexample that changes only one fact, such as who sent the message or morning versus evening. A parent concept, shared translation or high similarity alone cannot authorize credit. Keep a missing sense unresolved.
+
 ## Adding vocabulary
 
 **Before adding a second wording** check the target in each direction. Group the French heading by meaning in [the answer rules](../js/phrase-variants.js). Require both a matching cue and a reviewed Spanish form. For sentence use, write the precise condition and a counterexample. Try the alternative in a complete reply as well as alone, especially where noun gender changes. Check which card actually got recall with [import-check](../tests/import-check.test.mjs). Keep uncertain cases out of that particular exercise. A good standalone label can coexist with a bad example.

@@ -238,3 +238,7 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 
 - R126. Link each distinct meaning to its reviewed group of alternatives. Exclude acceptable options from distractors. Give recall to the form actually produced when it has a card for that meaning. Check museum versus bus tickets, starters versus admission, a physical key versus a password, and a road sign versus a network signal.
 - R127. Import selected dictionary matches into two usable lessons. Carry existing progress across units and trace the source of each new card. In four exchanges per lesson, honor the requested time and group size at the museum and the device and outcome in technical support. Complete both offline.
+
+## Offline content research
+
+- R128. Compare dictionary links, multilingual vectors and translation scores. Keep exact label recovery separate from the correct sense and a valid paraphrase. Test a changed fact against each paraphrase, allow missing concepts and leave the app and learner records untouched.

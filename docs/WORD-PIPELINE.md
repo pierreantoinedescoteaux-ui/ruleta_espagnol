@@ -2,6 +2,8 @@
 
 **[1.53.0 trial · two lessons from the research](BRONZE-GOALS.md#study-imports)** · [How meanings and alternatives connect](#linked-meanings-in-practice)
 
+**[Can translation models distinguish close meanings?](CONCEPT-PILOT.md)** · Separate experiment using 1,000 existing cards from the 1.53.0 trial. The counts below cover the earlier import.
+
 **23 December 2026 · Offline test on Ritmo 1.51.0**
 [Decision and comparison](#is-automation-worth-keeping) · [Results](#what-improved) · [Where words stopped](#where-words-stopped) · [What the app stores](#what-the-app-stores) · [Repeat the test](WORD-REPLAY.md)
 

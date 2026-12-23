@@ -2,6 +2,8 @@
 
 **[Ritmo 1.51.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Release checks](DELIVERY.md) · [Product requirements](FEATURES.md) · [Selection guide](MECHANISMS.md). The release on main at `ebd8564` replaces 1.45.0 on the same origin. The earlier /cadence/ trial uses a separate save.
 
+**Offline research · R128.** [The translation encoder test](CONCEPT-PILOT.md) supports ranking word suggestions. Meaning links and equivalent answers still need review. No catalog, grade or deployment changes. Wait for the learner’s app trial before extending dialogue coverage.
+
 **1.53.0 trial · R125–127 · feature/atlas-carnet.** [Visite guidée and Dépannage Internet](BRONZE-GOALS.md#study-imports) join [Objets perdus](BRONZE-GOALS.md#lost-property). 2,111 cards and 63 topics. [Linked meanings](WORD-PIPELINE.md#linked-meanings-in-practice) protect credit when one Spanish form has several uses. Check the [latest results](TEST-STATUS.md) before release. Next, try both situations without choices, change a detail and collect rejected natural replies. Keep the five existing phone checks open until witnessed.
 
 **Research into lessons · R98 and R122.** The [earlier 5,000-word study](WORD-PIPELINE.md) yielded 1,233 sentence drafts and 114 mapped review candidates. Its separate word-only test had 2,242 candidates. [The new import](WORD-REPLAY.md#check-an-imported-lesson) verified 32 selected pairs from that pool. The other 16 new cards and all examples received lesson-specific wording. These figures cover specific lessons. Keep using the [50/30/20 priorities](ROADMAP.md). Only run a new broad comparison if it would change the next lesson.

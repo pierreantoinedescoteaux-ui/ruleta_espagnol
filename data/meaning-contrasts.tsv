@@ -1,0 +1,33 @@
+split	contrast	fr	reference	acceptable	changed
+dev	direction	Je veux acheter le vélo.	Quiero comprar la bicicleta.	Quiero comprar la bici.	Quiero vender la bicicleta.
+dev	relative	La gare est à gauche de la banque.	La estación está a la izquierda del banco.	La estación queda a mano izquierda del banco.	La estación está a la derecha del banco.
+dev	negation	Internet ne fonctionne pas.	Internet no funciona.	No me funciona internet.	Internet funciona.
+dev	specificity	On m’a volé mon portefeuille sous la menace d’un pistolet.	Me robaron la billetera a punta de pistola.	Me quitaron la cartera amenazándome con una pistola.	Me robaron la billetera.
+dev	sense	Je dois changer le mot de passe du Wi-Fi.	Tengo que cambiar la contraseña del wifi.	Necesito cambiar la clave del wifi.	Tengo que cambiar la llave del wifi.
+dev	number	Je cours cinq kilomètres.	Corro cinco kilómetros.	Corro 5 km.	Corro seis kilómetros.
+dev	roles	Je prête mon téléphone à Ana.	Le presto mi teléfono a Ana.	A Ana le presto mi celular.	Ana me presta su teléfono.
+dev	pace	Je veux courir lentement.	Quiero correr lentamente.	Quiero correr despacio.	Quiero correr rápidamente.
+dev	sense	Le chat dort dans la cuisine.	El gato duerme en la cocina.	En la cocina está durmiendo el gato.	El perro duerme en la cocina.
+dev	time	Le train arrive avant midi.	El tren llega antes del mediodía.	El tren llega antes de las doce del día.	El tren llega después del mediodía.
+dev	negation	Je n’ai jamais voyagé en Colombie.	Nunca he viajado a Colombia.	Jamás he viajado a Colombia.	Ya he viajado a Colombia.
+dev	direction	Je dois sortir de la gare.	Tengo que salir de la estación.	Debo salir de la estación.	Tengo que entrar en la estación.
+dev	specificity	J’ai payé avec un billet.	Pagué con un billete.	Usé un billete para pagar.	Pagué con una moneda.
+dev	roles	La fille suit son frère.	La niña sigue a su hermano.	La niña va detrás de su hermano.	Su hermano sigue a la niña.
+dev	number	Nous avons réservé pour deux.	Reservamos para dos.	Hicimos una reserva para dos personas.	Reservamos para tres.
+dev	time	J’ai annulé la visite hier.	Cancelé la visita ayer.	Ayer anulé la visita.	Cancelé la visita hoy.
+test	sense	Le bateau a accosté au port.	El barco atracó en el puerto.	El barco amarró en el puerto.	El barco salió del puerto.
+test	direction	Nous voulons vendre la maison.	Queremos vender la casa.	Queremos poner la casa en venta.	Queremos comprar la casa.
+test	specificity	Un homme m’a attaqué dans la rue pour me voler mon sac.	Un hombre me atacó en la calle para robarme el bolso.	Un hombre me agredió en la calle para quitarme el bolso.	Un hombre me atacó en la calle.
+test	relative	Le café est derrière le musée.	El café está detrás del museo.	El café queda en la parte de atrás del museo.	El café está delante del museo.
+test	roles	Pablo a envoyé un message à Sara.	Pablo le envió un mensaje a Sara.	Pablo le mandó un mensaje a Sara.	Sara le envió un mensaje a Pablo.
+test	pace	Je termine la course en sprintant.	Termino la carrera esprintando.	Acabo la carrera con un esprint.	Termino la carrera trotando.
+test	negation	La connexion ne marche toujours pas.	La conexión todavía no funciona.	Sigue sin funcionar la conexión.	La conexión ya funciona.
+test	time	Le cours commence à huit heures du matin.	La clase empieza a las ocho de la mañana.	La clase comienza a las ocho de la mañana.	La clase empieza a las ocho de la noche.
+test	number	J’ai besoin de trois billets pour le musée.	Necesito tres entradas para el museo.	Me hacen falta tres boletas para el museo.	Necesito dos entradas para el museo.
+test	sense	Je me suis fait mal au poignet.	Me lastimé la muñeca.	Me hice daño en la muñeca.	Me lastimé el tobillo.
+test	roles	Je demande de l’aide au médecin.	Le pido ayuda al médico.	Le solicito ayuda al doctor.	El médico me pide ayuda.
+test	direction	Il faut allumer la lumière.	Hay que encender la luz.	Hay que prender la luz.	Hay que apagar la luz.
+test	specificity	J’ai oublié mon sac à dos dans le bus.	Olvidé mi mochila en el bus.	Se me quedó el morral en el autobús.	Olvidé mi mochila.
+test	negation	Je peux venir demain.	Puedo venir mañana.	Mañana sí puedo venir.	No puedo venir mañana.
+test	number	J’ai couru pendant quinze minutes.	Corrí durante quince minutos.	Estuve corriendo un cuarto de hora.	Corrí durante cincuenta minutos.
+test	time	Nous nous voyons chaque dimanche.	Nos vemos todos los domingos.	Nos vemos cada domingo.	Nos vemos el próximo domingo.

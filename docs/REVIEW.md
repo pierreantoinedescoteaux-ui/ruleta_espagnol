@@ -222,3 +222,7 @@ Each request counts once. Live means available in the installed release. Preview
 
 - **R126 · Preview · Using another word** — For *le billet d’entrée*, answer *el boleto*. Check that *le billet de bus* stays untouched in **Mes mots**. For *le mot de passe*, try *la clave*, then *la llave*.
 - **R127 · Preview · Two new situations** — Search *Visite guidée*. Ask for a museum ticket, choose a time, then bring a friend. In *Dépannage Internet*, choose a device and say whether the connection works. Check that changing your reply changes the plan.
+
+## Offline content research
+
+- **R128 · Documented · Multilingual meaning test** — [Compare lookup, intended meaning and answer grading](CONCEPT-PILOT.md) on the same course snapshot. Try the Pablo and Sara example. Use suggestions for lesson preparation and keep automatic marking separate.
