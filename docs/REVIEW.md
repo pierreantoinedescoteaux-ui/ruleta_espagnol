@@ -210,6 +210,6 @@ Each request counts once. Live means available in the installed release. Preview
 ## Spanish in context · 1.51.0 preview
 
 - **R121 · Live · Everyday words and meanings** — Search *Monter un projet* or *Se faire comprendre*. Check that a new word has a translation, a playable example and a place in the book. Compare [the two vocabulary checks](FOUNDATION-COVERAGE.md) before expanding.
-- **R122 · Live · Reusable import checks** — Run `node scripts/foundations.mjs --check --review`. Inspect repeated French prompts and check that malformed rows, duplicated cards and broken references are rejected before publication.
+- **R122 · Live · Reusable import checks** — Run `node scripts/foundations.mjs --check --review`. Inspect repeated French prompts and check that malformed rows, duplicated cards and broken references are rejected before publication. The [offline 1,000-word trial](BULK-TRIAL.md) verifies batch capacity and records remaining language checks.
 - **R123 · Live · Which meaning did I use?** — Try *a paso suave* for *a un ritmo suave* while running. Change the speed or try *el ritmo básico* for a dance step. Check the results and the separate word histories. Tap *receta* in a soup recipe.
 - **R124 · Live · Share a project** — Search *Monter un projet*. Choose a document, agree on a time of day and offer delivery by email or at the meeting. Repeat with different choices offline and check the replies.

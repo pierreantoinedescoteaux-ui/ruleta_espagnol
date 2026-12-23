@@ -8,6 +8,8 @@ For foundation imports, use the [repeatable wave](FOUNDATION-COVERAGE.md#repeat-
 
 ## Adding vocabulary
 
+For [bulk imports](BULK-TRIAL.md), choose targets before retrieval. Check all candidate readings against examples before truncating. Flag competing words such as *azul* for *bleu* in *azul oscuro*. Repeat the clean load after injecting a duplicate and an incomplete last row.
+
 Before repeating a lookup, check the [offline production tools](PRODUCTION-TRIAL.md). Validate sentence role as well as spelling, supporting nouns in both languages, longer expressions, negation and collisions. Keep evidence outside live files. Drafts need language and rights review. Run `python3 -B tests/production_trial_test.py` after changing the process.
 
 | Risk and example | Check before publishing | Existing regression |

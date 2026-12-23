@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import bulk_trial as bulk
 import category_trial as ct
 import production_examples as examples
 import production_trial as trial
@@ -126,6 +127,80 @@ class AuthoringChecks(unittest.TestCase):
             trial.private_output(path, [dict(review=True)])
             with self.assertRaises(FileExistsError):
                 trial.private_output(path, [])
+
+
+class BulkChecks(unittest.TestCase):
+    def test_distinct_whole_targets_and_frequency_aggregation(self):
+        def row(word, tag, n):
+            return dict(word=word, tag=tag, **{"nb_doc@a1": n, "nb_doc@a2": 0, "nb_doc@b1": 0})
+
+        rows = [
+            row("vino", "NCM", 4),
+            row("vino", "VM", 3),
+            row("oso", "NCM", 5),
+            row("otoño", "NCM", 4),
+            row("ya", "RG", 12),
+            row("el_oso", "NCM", 8),
+        ]
+        order, pos, _ = bulk.select(rows, {"ya"})
+        self.assertEqual(order, ["oso", "otoño", "vino"])
+        self.assertEqual(pos["vino"], "Nom")
+        self.assertEqual(order, bulk.select(reversed(rows), {"ya"})[0])
+
+    def test_competing_translation_never_gets_priority(self):
+        for target, cue, other in [
+            ("oscuro", "bleu", "azul"),
+            ("corazón", "pompe", "bomba"),
+            ("segundo", "temps", "tiempo"),
+        ]:
+            item = dict(draft=[target, cue, "", target + " " + other], sources=["Apertium", "WordNet"])
+            self.assertEqual(bulk.triage(item, {cue: {other}}), "check alignment")
+            self.assertEqual(item["competingWords"], [other])
+            item["draft"][3] = target
+            self.assertEqual(bulk.triage(item, {}), "review first")
+            self.assertNotIn("competingWords", item)
+            item["sources"] = ["WordNet"]
+            self.assertEqual(bulk.triage(item, {}), "check sense")
+
+    def test_gender_conflict_and_coverage(self):
+        self.assertEqual(bulk.gender({}, {"m"}), "m")
+        self.assertIsNone(bulk.gender({}, {"m", "f"}))
+        self.assertIsNone(bulk.gender({"gender": "f"}, {"m"}))
+        self.assertEqual(bulk.AREAS[35], "contact")
+        self.assertEqual(bulk.AREAS[43], "météo")
+
+    def test_join_finds_third_suggestion_without_weakening_checks(self):
+        readings = [
+            dict(fr=fr, synsets=["001-n"], pos="Nom", gender="m", sources=["WordNet"])
+            for fr in ["grange", "étable", "bâtiment"]
+        ]
+        pair = ["1", "Mira el edificio.", "A", "2", "Regarde le bâtiment.", "B"]
+        idx = examples.index_pairs([pair], ["edificio"])
+
+        def run(options):
+            return bulk.propose(
+                "edificio",
+                options,
+                idx[("edificio",)],
+                set(),
+                {"001-n": (6, "building")},
+                lambda *args: [],
+                False,
+            )
+
+        self.assertFalse(bulk.legacy("edificio", readings, idx, lambda *args: []))
+        self.assertEqual(run(readings)[0]["draft"][1], "bâtiment")
+        self.assertEqual(run(readings[:2])[1], "French cue absent")
+        readings[-1]["synsets"].append("002-n")
+        self.assertIsNone(run(readings)[0])
+
+    def test_no_collision_favoured_by_input_order(self):
+        items = [
+            dict(draft=[es, fr, "", es, fr])
+            for es, fr in [("andar", "marcher"), ("ir", "aller"), ("caminar", "Marcher")]
+        ]
+        self.assertEqual(bulk.collisions(items), {"andar", "caminar"})
+        self.assertEqual(bulk.collisions(items[::-1]), {"andar", "caminar"})
 
 
 if __name__ == "__main__":

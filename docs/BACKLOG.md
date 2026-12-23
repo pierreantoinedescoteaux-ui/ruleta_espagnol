@@ -4,7 +4,7 @@
 
 ## Current priorities
 
-- [ ] R98 and R122. Use the [production pilot](PRODUCTION-TRIAL.md) to time a new topic, including rejections and omitted cases. Preserve the meaning of longer expressions, rights and progress. The 76 drafts remain outside the app.
+- [ ] R98 and R122. Test inflections against the [443 French cue misses](BULK-TRIAL.md). Use the [production pilot](PRODUCTION-TRIAL.md) to time a new topic, including rejections and omitted cases. Preserve the meaning of longer expressions, rights and progress. The 76 drafts remain outside the app.
 
 - [ ] R105 and R113. Before renaming a source meaning, test an explicit ID migration with two private copies, one linked catalog card and different review dates. Test changing a gloss, reordering definitions, retiring a meaning and adding a new one. Keep old scores and bookmarks on their intended meaning, prevent automatic transfer to another role, and restore an older export. [The current checks](EDGE-CASES.md) cover separate meanings within a version.
 - [ ] R113–116. For each expansion review ambiguous terms in example sentences, including one without a reliable cue. Confirm slot weighting, word taps and evidence after adding a personal homonym. Keep the [checks](CONTENT-CHECKS.md) in the content workflow.

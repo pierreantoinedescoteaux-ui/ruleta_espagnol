@@ -2,6 +2,8 @@
 
 **23 December 2026 · R98, R122 · Editor tools.** The [published app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) is Ritmo 1.51.0 with 2,040 practice cards. The experiments below used temporary files outside the app. No draft was added to a lesson and no progress was written.
 
+See the [1,000-word trial](BULK-TRIAL.md) for a prospective test and one full compiler load.
+
 ## Corrections that affect the decision
 
 - The 374 [dictionary suggestions](MEANING-COUNTS.md) from the earlier noun study and the 374 [multiword targets](REUSE.md#measured-workload) in the latest batch have different definitions. The former were research candidates. The latter are part of the 573 new cards already included in the release. Never add these counts.
