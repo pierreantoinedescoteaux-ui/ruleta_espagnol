@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Ritmo 1.45.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Ritmo 1.51.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 

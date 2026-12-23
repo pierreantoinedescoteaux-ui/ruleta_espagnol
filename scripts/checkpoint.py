@@ -53,6 +53,7 @@ def verify(check_tests=True):
     print(run('node','scripts/audit-replay.mjs'))
     print(run('node','scripts/check-pilots.mjs'))
     run(sys.executable,'-B','tests/acceptance_test.py')
+    run(sys.executable,'-B','tests/production_trial_test.py')
     print('Requirement tracking checks OK')
     if not check_tests:
         return

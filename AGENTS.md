@@ -28,6 +28,13 @@ Challenge my assumptions whenever there is a material reason, including how I th
 
 For each substantial batch, keep [the short product checks](docs/FEATURES.md) in sync with the learner’s decisions and the review IDs. Before a handoff, preserve exceptions, concrete examples, thresholds and unresolved checks in the project. Do not rely on access to earlier chat messages.
 
+## Before repeating expensive work
+
+- At planning, after the first representative batch and whenever the same repair or lookup repeats, identify the most expensive remaining step. Ask what can be removed while preserving the outcome. Challenge unnecessary work, including the learner's and your own proposals. Check the existing importer, generated tables, tests and prior experiments before recommending outside tools.
+- Evaluate reuse by the production work it eliminates. Can we derive a field, share a sense, map an existing taxonomy, convert a licensed source once or validate a batch with a script? Separate external facts from editorial judgments and learner state. Try deterministic transformations before model review. Send only uncertainties, counterexamples and a sample of omissions for judgment.
+- Compare each improvement with the current workflow on the same unseen targets. Include setup, review, repairs, false positives and missed good cases. Preserve a reusable rule or test after a failure. Stop expanding a search that produces no useful gain. Keep raw sources, private drafts and user data out of the repository.
+- Report changes in plain language. Give each count its unit, population, version and status. Compare like with like and explain coincidentally equal counts. Distinguish candidate records, active content, delivery, learning evidence and estimates. Never infer tokens or time saved from file size, test counts or changed characters. On a correction, fix the durable reference and explain what was overlooked.
+
 ## Before a complex feature or sprint
 
 - **Protect voice and typed drafts.** Use permanent numbered questions in ordinary chat text only. Never open an interactive answer form or send a follow-up notification while I am writing, dictating or answering. Post the questions once at the end of a turn, then yield to me. Preserve the wording and numbering and allow several replies. Save received decisions without interrupting. Wait for me to explicitly say I am done before continuing the interview or finalizing affected decisions. An absent reply, a pause or a vanished draft is never approval. Also copy the exact questions and choices into the project brief before asking. If a draft disappears, restore the original text and distinguish received answers from missing ones.

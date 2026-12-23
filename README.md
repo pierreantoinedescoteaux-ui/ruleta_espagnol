@@ -6,7 +6,7 @@
 
 **[Test status by feature](docs/TEST-STATUS.md)** · [Requirements](docs/FEATURES.md) · [Run the tests](docs/TESTING.md)
 
-**[Install Ruleta · Ritmo 1.45.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)**
+**[Install Ruleta · Ritmo 1.51.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)**
 
 Open the link in Chrome on Android and select **⋮ → Add to Home screen → Install**. In Safari on iPhone, select **Share → Add to Home Screen**. Wait for the first online load to finish before trying it offline.
 

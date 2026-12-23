@@ -1,18 +1,20 @@
 # Ruleta roadmap
 
-**[Public release • Ritmo 1.45.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
+**[Public release • Ritmo 1.51.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
 [Review log](REVIEW.md) · [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
+
+**Next production decision.** [Measure editing time on a fresh topic using the three tested tools](PRODUCTION-TRIAL.md) before expanding content. The 1.46–1.50 trials are included in 1.51.0.
 
 **Goal** — Get comfortable talking to people in Colombia. Build vocabulary and reusable grammar alongside Speak. Start practising in one tap, look up a rule when needed, and stay in the conversation.
 
 | Status | Learner experience | Evidence or decision |
 |---|---|---|
-| Preview · 1.51.0 | [Vocabulary and alternatives](FOUNDATION-COVERAGE.md) · 2,040 practice cards, seven additional topics, one Bronze project and scoped alternatives. | R121–124. Test independent use before expanding the B1 conversations. |
+| Live · 1.51.0 | [Vocabulary and alternatives](FOUNDATION-COVERAGE.md) · 2,040 practice cards, seven additional topics, one Bronze project and scoped alternatives. | R121–124. Test independent use before expanding the B1 conversations. |
 | Preview · 1.50.4 | [A1 and A2](A1-A2.md) · 1,467 playable meanings, two situations per goal and two new Bronze conversations. | R103, R110, R112 and R117–120. Check spontaneous answers, phone use and remaining sense gaps before deeper branches. |
 | Trial · 1.49.1 | [Meanings and edge cases](EDGE-CASES.md). Keep three meanings separate, preserve review coverage after errors and recover from a failed import. | R113–116. Verify the next content batch with the same cases. R105 stays open for renamed definitions. |
-| Trial · 1.49.0 | [Objectifs](INDEPENDENT.md) and [61 A1–B1 tasks](COMPETENCIES.md). The imperfect, verb uses and 24 word cards are playable. | Check the [counts and remaining gaps](MEANING-COUNTS.md), then review the next 26 candidate meanings. Hold deployment. |
-| Trial · 1.48.0 | [Vocabulary expansion](EXPANSION.md) · Au restaurant, Au marché and six ordering scenarios. | Verify existing and new units in small batches. Keep deployment on hold. Test a different intent before expanding to many places. |
-| First priority | [Product checks](FEATURES.md) · shared practice, verb progression and replayable dialogues. | [Ritmo 1.45.0](PRACTICE-REVIEW.md) includes the latest phone changes. Check [mixed practice, assistance and recovery](REVIEW.md#practice-follow-up--ritmo-1430) on a phone. Review [selection and pace](MECHANISMS.md) after delayed recall. [See the same scenario twice](CONNECTIONS.md). Next verify supporting word errors and phone audio, then expand reviewed scenario coverage. |
+| Trial · 1.49.0 | [Objectifs](INDEPENDENT.md) and [61 A1–B1 tasks](COMPETENCIES.md). The imperfect, verb uses and 24 word cards are playable. | Check the [counts and remaining gaps](MEANING-COUNTS.md), then review the next 26 candidate meanings. Included in 1.51.0. |
+| Trial · 1.48.0 | [Vocabulary expansion](EXPANSION.md) · Au restaurant, Au marché and six ordering scenarios. | Verify existing and new units in small batches. This trial shipped in 1.51.0. Test a different intent before expanding to many places. |
+| First priority | [Product checks](FEATURES.md) · shared practice, verb progression and replayable dialogues. | [Ritmo 1.45.0](PRACTICE-REVIEW.md) documents the previous phone release. Check [mixed practice, assistance and recovery](REVIEW.md#practice-follow-up--ritmo-1430) on a phone. Review [selection and pace](MECHANISMS.md) after delayed recall. [See the same scenario twice](CONNECTIONS.md). Next verify supporting word errors and phone audio, then expand reviewed scenario coverage. |
 | Live | Report from **?** or **☰**. Review offline notes in **Réglages → Mes retours**. | [Export and device checks](REVIEW.md#ritmo-1450) · [Content checks for future authors](CONTENT-CHECKS.md) |
 | Ready to test | **Vuelta** opens any of nine scenes directly from the sliders or search. **Autrement** changes a detail and accepts reviewed natural answers. | Start with Prévoir la suite. Try the short exchange, then use ↻ on the next day. The main session keeps its place. |
 | Ready to test | Daily progress across words, guided replies, rules, Sprint and verbs. | Switch exercises and check one count per attempt. Skips and lookups earn nothing. |
@@ -97,7 +99,7 @@ Validate [R61–74](REVIEW.md#third-phone-review--ritmo-1440) first. Compare lat
 
 ## Current planning decision
 
-Prioritize vocabulary depth, natural exchanges and reliable practice before a full curriculum redesign. R91 trials an unlocked course through existing topics and precise verb skills. Keep the original 24 rounds and all progress reachable. The installed 1.45.0 release still uses the grammar map.
+Prioritize vocabulary depth, natural exchanges and reliable practice before a full curriculum redesign. R91 now opens a course through existing topics and verb skills. The original 24 rounds and progress remain accessible.
 
 Later, compare the suggested order with actual learner detours and gaps. Tune dependencies as new subjects arrive, extend the route with additional cities or streets when useful and recheck old bookmarks after reordering. Preserve direct access and existing scores. Use [the older feature list](OLDER-FEATURES.md) to choose which entry points to merge before moving them.
 

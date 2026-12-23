@@ -1,8 +1,8 @@
 # Ruleta review log
 
-**[Installed app · Ritmo 1.45.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Ritmo 1.51.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
-Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
+Sections below retain their original trial names. The individual status labels reflect 1.51.0. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
 ## First phone review · 21 requests
 
@@ -158,58 +158,58 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Atlas and notebook · 1.46.0 under review
 
-- **R91 · Preview · Unit map** — Open **Carte**. Select any city, then a topic or verb skill. Check that the usual screen opens and that earned medals survive filtering and changes in order. The old **24 rondes de grammaire** remain accessible below the path.
-- **R92 · Preview · Personal sheets** — In **Lexique → +**, try *loro*, select the right meaning and inspect the suggested fields. Save an unfamiliar word with no translation and check the draft list. Leave uncertain fields empty.
-- **R93 · Preview · Practise my words** — In **Lexique → Mon carnet**, practise a translated personal entry. Check its shared recall evidence and the same unit from the map. Drafts must stay out of exercises until translated.
-- **R94 · Preview · Complete missing fields** — In **Réglages → Mes retours**, open **Carnet à compléter**. Export selected reports and incomplete sheets together. Preview additions before importing. Preserve existing values, private notes and progress.
+- **R91 · Live · Unit map** — Open **Carte**. Select any city, then a topic or verb skill. Check that the usual screen opens and that earned medals survive filtering and changes in order. The old **24 rondes de grammaire** remain accessible below the path.
+- **R92 · Live · Personal sheets** — In **Lexique → +**, try *loro*, select the right meaning and inspect the suggested fields. Save an unfamiliar word with no translation and check the draft list. Leave uncertain fields empty.
+- **R93 · Live · Practise my words** — In **Lexique → Mon carnet**, practise a translated personal entry. Check its shared recall evidence and the same unit from the map. Drafts must stay out of exercises until translated.
+- **R94 · Live · Complete missing fields** — In **Réglages → Mes retours**, open **Carnet à compléter**. Export selected reports and incomplete sheets together. Preview additions before importing. Preserve existing values, private notes and progress.
 
 ## Atlas music · 1.46.1 under review
 
-- **R95 · Preview · Map music** — Turn on **Musique · Monde**, then open **Carte**. The guitar continues on the map, pauses for practice and resumes on return. With world music off the map stays quiet.
+- **R95 · Live · Map music** — Turn on **Musique · Monde**, then open **Carte**. The guitar continues on the map, pauses for practice and resumes on return. With world music off the map stays quiet.
 
 ## Camino de montaña · 1.47.0 under review
 
-- **R96 · Preview · Guitar theme** — Turn on **Musique · Monde**. Accueil and Plaza play the chosen [Camino de montaña](SOUND.md#camino-de-montaña) arrangement, and Carte moves to the calmer take at the same point in the tune. Each keeps the tempo changes and leaves out the old high electronic sound 4.
-- **R97 · Preview · Sprint guitar** — Enable **Réglages → Audio → Guitare · Sprint** and start a timed round for the quicker Carrera arrangement. Pause and resume mid-phrase, then earn musicians as usual. With the option off, Sprint keeps its original band.
+- **R96 · Live · Guitar theme** — Turn on **Musique · Monde**. Accueil and Plaza play the chosen [Camino de montaña](SOUND.md#camino-de-montaña) arrangement, and Carte moves to the calmer take at the same point in the tune. Each keeps the tempo changes and leaves out the old high electronic sound 4.
+- **R97 · Live · Sprint guitar** — Enable **Réglages → Audio → Guitare · Sprint** and start a timed round for the quicker Carrera arrangement. Pause and resume mid-phrase, then earn musicians as usual. With the option off, Sprint keeps its original band.
 
 ## Content expansion · 1.48.0 local trial
 
-- **R98 · Preview · Import safeguards** — Reproduce the dictionary pass, keep ambiguous suggestions separate and test repeatable vocabulary additions against an existing unit.
-- **R99 · Preview · Units and map** — Add a small new context, connect a subcategory and inspect the map with a returning learner. Keep saved progress and ordering separate.
-- **R100 · Preview · Conversation templates** — Generate three levels for two different topics from the same pattern and check every decision path before wider use.
-- **R101 · Preview · Visual workflow** — Include a suitable visual and reward check for a new context. Reuse art for categories and keep separate buildings optional.
+- **R98 · Live · Import safeguards** — Reproduce the dictionary pass, keep ambiguous suggestions separate and test repeatable vocabulary additions against an existing unit.
+- **R99 · Live · Units and map** — Add a small new context, connect a subcategory and inspect the map with a returning learner. Keep saved progress and ordering separate.
+- **R100 · Live · Conversation templates** — Generate three levels for two different topics from the same pattern and check every decision path before wider use.
+- **R101 · Live · Visual workflow** — Include a suitable visual and reward check for a new context. Reuse art for categories and keep separate buildings optional.
 
 ## Toward intermediate Spanish · 1.49.0 preview
 
 - **R102 · Documented · Intermediate curriculum** — [Plan](INTERMEDIATE.md) a small number of broad units with speaking goals from A1 through B1, then B2. Show checks for real communication and keep map size manageable.
-- **R103 · Preview · Category foundations** — Check [the 13 priority categories](A1-A2.md). Each should lead to at least 20 distinct playable meanings. A smaller specialist filter can keep its natural size.
-- **R104 · Preview · Word difficulty evidence** — Run the [reading evidence scan](DATA-ENRICHMENT.md) over the dictionary without assigning mastery, inserting cards or confusing homonyms.
+- **R103 · Live · Category foundations** — Check [the 13 priority categories](A1-A2.md). Each should lead to at least 20 distinct playable meanings. A smaller specialist filter can keep its natural size.
+- **R104 · Live · Word difficulty evidence** — Run the [reading evidence scan](DATA-ENRICHMENT.md) over the dictionary without assigning mastery, inserting cards or confusing homonyms.
 - **R105 · Requested · Stable meaning IDs** — Group a word’s meanings for search. Keep separate stable identities, category links, dialogue permissions and progress per meaning when glosses change.
 - **R106 · Requested · Growing foundations** — Distinguish the original medal and current coverage as vocabulary changes. Decide how to treat new core requirements before changing earned results.
 - **R107 · Requested · Load on demand** — Measure startup and offline use before splitting content. Search must keep finding unopened units.
-- **R108 · Preview · Bilingual verb explanations** — In Verbes → Verbes en contexte, read the French purpose, Spanish name and a translation. Compare *estoy estudiando*, *llevo dos horas estudiando* and *entiendo*.
+- **R108 · Live · Bilingual verb explanations** — In Verbes → Verbes en contexte, read the French purpose, Spanish name and a translation. Compare *estoy estudiando*, *llevo dos horas estudiando* and *entiendo*.
 - **R109 · Partial · Verb coverage** — Practise the [imperfect](INDEPENDENT.md) in the shared engine. Three usefulness groups include sentence practice for 12 constructions. Six have full tables. Other constructions still need broader examples, delayed transfer tests and appropriate grading.
-- **R110 · Preview · Expansion sequence** — Test [two new contexts](BRONZE-GOALS.md), agreement, branches and ordinary word practice outside a dialogue. Check each [reviewed batch](A1-A2.md) for repeated IDs and missing translations before activating it.
-- **R111 · Preview · Meaning counts** — Reproduce the [count sheet](MEANING-COUNTS.md). Check category paths, dictionary senses, level clues, candidate senses and active cards separately. Compare six and ten source branches.
+- **R110 · Live · Expansion sequence** — Test [two new contexts](BRONZE-GOALS.md), agreement, branches and ordinary word practice outside a dialogue. Check each [reviewed batch](A1-A2.md) for repeated IDs and missing translations before activating it.
+- **R111 · Live · Meaning counts** — Reproduce the [count sheet](MEANING-COUNTS.md). Check category paths, dictionary senses, level clues, candidate senses and active cards separately. Compare six and ten source branches.
 - **R112 · Partial · A1 and A2, then B1** — Open Objectifs. Try listening offline, respond without seeing a model, compare and check saved results. [Coverage](COMPETENCIES.md) includes five skills and eight themes per band, with gaps in sustained interaction, authentic listening and transfer to unfamiliar situations.
 
 ## Edge cases · 1.49.1 preview
 
-- **R113 · Preview · Multiple meanings** — In Lexique add *el mango* as fruit, handle and tree. Save only the handle, reload and check its star and review history. *La muñeca* must offer both doll and wrist. [Reviewed sentences](EDGE-CASES.md) must credit only a matching sense. R105 stays open for identity across dictionary revisions.
-- **R114 · Preview · Review and assistance** — Keep missing the same few words in Mémoire. Later cards must still appear. In Objectifs, reveal a model and retry immediately. Copying it must stay assisted. Check valid variants and accent near misses.
-- **R115 · Preview · Failed restore** — With existing progress, try an invalid backup and a storage failure. The screen, export and stored profile must keep the previous progress. Restore capacity and retry the same valid file.
-- **R116 · Preview · Default edge checks** — Use the [risk matrix](EDGE-CASES.md) for every change. Test counterexamples and recovery across shared features, fix reproducible failures and rerun. Keep phone observations separate.
+- **R113 · Live · Multiple meanings** — In Lexique add *el mango* as fruit, handle and tree. Save only the handle, reload and check its star and review history. *La muñeca* must offer both doll and wrist. [Reviewed sentences](EDGE-CASES.md) must credit only a matching sense. R105 stays open for identity across dictionary revisions.
+- **R114 · Live · Review and assistance** — Keep missing the same few words in Mémoire. Later cards must still appear. In Objectifs, reveal a model and retry immediately. Copying it must stay assisted. Check valid variants and accent near misses.
+- **R115 · Live · Failed restore** — With existing progress, try an invalid backup and a storage failure. The screen, export and stored profile must keep the previous progress. Restore capacity and retry the same valid file.
+- **R116 · Live · Default edge checks** — Use the [risk matrix](EDGE-CASES.md) for every change. Test counterexamples and recovery across shared features, fix reproducible failures and rerun. Keep phone observations separate.
 
 ## Everyday Spanish · 1.50.4 preview
 
-- **R117 · Preview · Practical vocabulary** — Search *Chez moi*, *La météo* or *Pays et langues*. Open the book, try a sentence and revisit a familiar word in a second subject. Check a saved first level after updating. [Scope and gaps](A1-A2.md).
-- **R118 · Preview · Two Bronze exchanges** — From search or the map, try *À la pharmacie* and *Un sentier fermé* offline. Change an answer on replay. The destination should follow the request. [Examples](BRONZE-GOALS.md).
-- **R119 · Preview · A second situation** — In *Objectifs*, do Situation 1 independently. Return another day for Situation 2. Repetition, help and simply looking at a model must not pass the second check. [Objectives](COMPETENCIES.md).
-- **R120 · Preview · Putting words together** — Try sentence practice in *Vacances et loisirs* or *Chez moi*. Inspect [the examples](../data/practical-uses.json) for complete French cues, a Spanish target that can be practised and a match to the local meaning. One example covers one use. Synonyms and further combinations need separate judgement.
+- **R117 · Live · Practical vocabulary** — Search *Chez moi*, *La météo* or *Pays et langues*. Open the book, try a sentence and revisit a familiar word in a second subject. Check a saved first level after updating. [Scope and gaps](A1-A2.md).
+- **R118 · Live · Two Bronze exchanges** — From search or the map, try *À la pharmacie* and *Un sentier fermé* offline. Change an answer on replay. The destination should follow the request. [Examples](BRONZE-GOALS.md).
+- **R119 · Live · A second situation** — In *Objectifs*, do Situation 1 independently. Return another day for Situation 2. Repetition, help and simply looking at a model must not pass the second check. [Objectives](COMPETENCIES.md).
+- **R120 · Live · Putting words together** — Try sentence practice in *Vacances et loisirs* or *Chez moi*. Inspect [the examples](../data/practical-uses.json) for complete French cues, a Spanish target that can be practised and a match to the local meaning. One example covers one use. Synonyms and further combinations need separate judgement.
 
 ## Spanish in context · 1.51.0 preview
 
-- **R121 · Preview · Everyday words and meanings** — Search *Monter un projet* or *Se faire comprendre*. Check that a new word has a translation, a playable example and a place in the book. Compare [the two vocabulary checks](FOUNDATION-COVERAGE.md) before expanding.
-- **R122 · Preview · Reusable import checks** — Run `node scripts/foundations.mjs --check --review`. Inspect repeated French prompts and check that malformed rows, duplicated cards and broken references are rejected before publication.
-- **R123 · Preview · Which meaning did I use?** — Try *a paso suave* for *a un ritmo suave* while running. Change the speed or try *el ritmo básico* for a dance step. Check the results and the separate word histories. Tap *receta* in a soup recipe.
-- **R124 · Preview · Share a project** — Search *Monter un projet*. Choose a document, agree on a time of day and offer delivery by email or at the meeting. Repeat with different choices offline and check the replies.
+- **R121 · Live · Everyday words and meanings** — Search *Monter un projet* or *Se faire comprendre*. Check that a new word has a translation, a playable example and a place in the book. Compare [the two vocabulary checks](FOUNDATION-COVERAGE.md) before expanding.
+- **R122 · Live · Reusable import checks** — Run `node scripts/foundations.mjs --check --review`. Inspect repeated French prompts and check that malformed rows, duplicated cards and broken references are rejected before publication.
+- **R123 · Live · Which meaning did I use?** — Try *a paso suave* for *a un ritmo suave* while running. Change the speed or try *el ritmo básico* for a dance step. Check the results and the separate word histories. Tap *receta* in a soup recipe.
+- **R124 · Live · Share a project** — Search *Monter un projet*. Choose a document, agree on a time of day and offer delivery by email or at the meeting. Repeat with different choices offline and check the replies.

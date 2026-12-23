@@ -1,6 +1,8 @@
 # What Ruleta counts
 
-**Current comparison · 1.50.4.** The [follow-up](A1-A2.md) raises playable meanings from 663 to 1,467. It covers the 547 simple spellings and gives each other reference item a representative sentence. Counts below are historical snapshots. The 26 leads mentioned below now have matching labels.
+**Current release · 1.51.0.** [2,040 playable cards](FOUNDATION-COVERAGE.md) across 60 topics. The old 374 noun suggestions and the [374 multiword targets](REUSE.md#measured-workload) in the last expansion measure different things. The latter are already included in the card count.
+
+**Previous comparison · 1.50.4.** The [follow-up](A1-A2.md) raises playable meanings from 663 to 1,467. It covers the 547 simple spellings and gives each other reference item a representative sentence. Counts below are historical snapshots. The 26 leads mentioned below now have matching labels.
 
 **374 proposed meanings, across six branches.** A word can have several meanings. A category can contain many words. This page uses the [1.48 baseline](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/tree/ce48e6a) and the 1.49 preview, both measured with the same Spanish–French dictionary. The phone release is separate.
 

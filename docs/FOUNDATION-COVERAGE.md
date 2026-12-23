@@ -1,8 +1,8 @@
-# Vocabulary and alternatives · 1.51.0 preview
+# Vocabulary and alternatives · 1.51.0 release
 
 [Try the changes](REVIEW.md#spanish-in-context--1510-preview) · [Dated checks](TEST-STATUS.md) · [Previous count](A1-A2.md) · [Backlog](BACKLOG.md)
 
-**What changed.** 573 additional bilingual cards bring the offline catalogue to 2,040 practice cards in 60 topics. Nineteen existing topics gained cards. Seven new ones start with 20 Bronze cards each. All 13 broad vocabulary priorities still have at least 20 meanings. The phone release remains 1.45.0.
+**What changed.** 573 additional bilingual cards bring the offline catalogue to 2,040 practice cards in 60 topics. Nineteen existing topics gained cards. Seven new ones start with 20 Bronze cards each. All 13 broad vocabulary priorities still have at least 20 meanings. Published to the same site as 1.45.0.
 
 | Search | Try |
 |---|---|

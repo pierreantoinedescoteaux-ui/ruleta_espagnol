@@ -1,10 +1,10 @@
 # R88 · Older features in Ruleta
 
-**Decision inventory for the installed Ritmo 1.45.0 release** (`22e1bdd`). Use the O numbers to discuss individual choices. French names are the labels to look for. Routes start at Accueil unless a tab is named. **Merge** means combine the entry points and preserve the useful exercise, saved work and search terms. **Hide** means remove a shortcut from prominent navigation. These are recommendations. No removal has been approved here.
+**Historical decision inventory for Ritmo 1.45.0 release** (`22e1bdd`). Use the O numbers to discuss individual choices. French names are the labels to look for. Routes start at Accueil unless a tab is named. **Merge** means combine the entry points and preserve the useful exercise, saved work and search terms. **Hide** means remove a shortcut from prominent navigation. These are recommendations. No removal has been approved here.
 
 **First decisions.** Keep one obvious way to resume, one way to view progress and a direct way to practise each skill. Reduce duplicate shortcuts first. Preserve the five-stop stories, Cali speaking exercises and café challenge until their distinctive lessons and earned results have a tested destination.
 
-**Separate work under review.** R91 proposes an unlocked map of existing categories, contexts and verb progress with a suggested order. R92–94 cover richer local classification, shared practice for personal vocabulary and an optional combined export for feedback and gaps. The routes below describe the installed build. In particular, its map teaches grammar, personal entries already exist, and a progress backup and a feedback export are separate files.
+**Current release.** [R91–94](REVIEW.md#atlas-and-notebook--1460-under-review) shipped in 1.51.0. Open **Carte** for the topic map or **24 rondes de grammaire** for the original rounds. **Lexique → Mon carnet** opens personal practice. The tables below retain the old 1.45.0 routes for comparison.
 
 ## What deserves space on Accueil?
 

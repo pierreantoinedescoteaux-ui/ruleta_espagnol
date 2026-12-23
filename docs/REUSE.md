@@ -4,7 +4,9 @@ Companion to [the proposed first playable session](NEXT.md). Counts below measur
 
 ## Production cost per 100 approved meanings
 
-**Proposed experiment · 2026-12-23.** Can we turn a target sense and topic into an accurate, linked practice card with fewer editing minutes and less AI input? Start with examples and sense matching. Keep scheduling and proficiency out of this experiment. Learner history belongs to the app. Measure successful imports against current scripts, including their existing automation.
+**[Results and repeatable scripts](PRODUCTION-TRIAL.md) · 2026-12-23.** The production pilot was run. Timing of human review is still open.
+
+**Original question.** Can we turn a target sense and topic into an accurate, linked practice card with fewer editing minutes and less AI input? Start with examples and sense matching. Keep scheduling and proficiency out of this experiment. Learner history belongs to the app. Measure successful imports against current scripts, including their existing automation.
 
 ### What the app already does
 
@@ -27,7 +29,7 @@ The [additions](../data/spoken-additions.json) and [topic files](../data/spoken-
 
 Across eight recent content commits (`ac412a1..6fbbee7`), added lines contained roughly 261k characters of source data, 91k of tests and scripts, and 64k of app JavaScript. Count characters from added diff lines in `data/`, `tests/`, `scripts/` and `js/`, excluding the reviewed topic snapshot, acceptance file, generated foundation batches and metadata enrichment. This proxy omits reading, retries and discarded work. It cannot establish a token ranking.
 
-### Run in order
+### Original experiment design
 
 1. **Establish a fair baseline.** Use 100 independent targets, roughly 35 single words and 65 multiword targets. Select by topic before testing. Give each method the same Spanish target, intended use and topic. Hide answer keys, examples, category assignments and derived links. Compare current tools with the proposed approach. Include negative cases for different senses, regional usage, literal translations, accents and inflections. Hold back a fresh second topic for confirmation.
 2. **Retrieve examples and senses.** Try existing approved content first, excluding held-out records. Then test [directly linked Tatoeba pairs](https://tatoeba.org/en/downloads) with both authors, IDs and license evidence. Compare literal matches, attested inflections and reusable constructions. Test [Kaikki](DICTIONARY.md) gloss variants and [WordNet](LEXICAL-SOURCES.md) bilingual category suggestions separately so we can measure each source's added value. Use source rights as a gate. Retain source IDs and attribution outside the learner's progress records.

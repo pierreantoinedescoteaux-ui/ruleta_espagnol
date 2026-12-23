@@ -8,6 +8,8 @@ For foundation imports, use the [repeatable wave](FOUNDATION-COVERAGE.md#repeat-
 
 ## Adding vocabulary
 
+Before repeating a lookup, check the [offline production tools](PRODUCTION-TRIAL.md). Validate sentence role as well as spelling, supporting nouns in both languages, longer expressions, negation and collisions. Keep evidence outside live files. Drafts need language and rights review. Run `python3 -B tests/production_trial_test.py` after changing the process.
+
 | Risk and example | Check before publishing | Existing regression |
 |---|---|---|
 | A second meaning silently replaces the first. | Search the bare spelling and article. Add the second meaning, reverse the order, verify different roles with the same translation, rule out a competing answer in both directions and restore both histories. Try a sentence with no decisive cue and two occurrences with different cues. | [Multiple meanings](../tests/sense-boundaries.test.mjs) |
