@@ -186,9 +186,13 @@ def practice(page, url):
 def sprint_answer(page, cards):
     return page.evaluate("""async()=> {
         const items = """ + cards + """;
+        // Stable storage labels can differ from the visible cue, e.g. los domingos.
+        const {timeCue} = await import('./js/free-data.js');
         const title = document.querySelector('.sprint h2').textContent;
         const contextual = document.querySelector('.sprint .word-gap');
-        return items.find(c=>(contextual ? c.translation : c.fr) === title).es;
+        const matches = items.filter(c=>(contextual ? c.translation : timeCue(c.es,c.fr)) === title);
+        if (matches.length!==1) throw Error('Expected one Sprint card for '+title+', got '+matches.length);
+        return matches[0].es;
     }""")
 
 
