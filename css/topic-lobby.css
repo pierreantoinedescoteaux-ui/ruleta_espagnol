@@ -90,3 +90,9 @@
 .pass-preview>div button {display:grid;place-items:center;flex:none;color:var(--teal);background:transparent;width:44px;height:44px;padding:0;box-shadow:none}
 .study-terms {display:flex;flex-wrap:wrap;gap:.35rem}
 .study-terms button {font:inherit;font-weight:700;padding:.3rem .5rem;min-height:44px;color:var(--teal);background:transparent;text-decoration:underline dotted;text-underline-offset:.24em;box-shadow:none}
+.express-picker{margin:8px 0;display:grid;gap:5px}
+.express-picker>div:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.express-picker button{margin:0;min-height:46px;padding:6px 8px;font-size:1rem;font-weight:900;color:var(--plum);background:#fee7a4;border-radius:15px}
+.express-picker .express-open{width:100%;background:#d5f4ec;color:var(--teal)}
+.express-round .flow-compose,.express-round .flow-pace,.express-round .flow-sprint{display:none!important}
+.express-rate{font-size:1.1rem;border-radius:18px;background:#ffdf86;padding:6px 12px;color:var(--plum);white-space:nowrap}

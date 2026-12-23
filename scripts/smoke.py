@@ -3874,6 +3874,54 @@ def meaning_map(page,url):
         assert row.locator('.sense-panel').evaluate("e=>e.scrollWidth<=e.clientWidth")
 
 
+def express_words(page,url):
+    page.set_viewport_size({'width':360,'height':740})
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+      settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0,spins:5}})""")
+    page.goto(url)
+    page.click('#app-search')
+    page.fill('#global-query','Animaux de Colombie')
+    page.locator('.find-result').first.click()
+    page.click('.lobby-book')
+    page.click('.express-open')
+    page.click('.express-words')
+    answers={}
+    for i in range(5):
+        if i in (0,4):
+            page.wait_for_selector('.express-round .pass-preview')
+            rows=page.locator('.pass-preview>div:has(b)').evaluate_all(
+                "rows=>rows.map(r=>[r.querySelector('span').textContent,r.querySelector('b').textContent])")
+            assert len(rows)==(4 if i==0 else 1)
+            answers.update(rows)
+            page.click('.study-ready')
+        title=page.inner_text('.free-round h2')
+        page.locator('.quiz-choices').get_by_text(answers.pop(title),exact=True).click()
+        next_button=page.locator('.free-round .quiz-next').filter(has_text='Continuer').first
+        assert float(next_button.get_attribute('data-express-rate'))==1+(i+1)*.25
+        next_button.click()
+    assert not answers and '5 / 5' in page.inner_text('.round-result')
+    page.click('.round-result .quiz-next')
+    page.wait_for_selector('.express-round .pass-preview')
+    page.goto(url)
+    page.reload()
+    page.click('#topic-link')
+    page.click('.lobby-book')
+    page.click('.express-open')
+    page.click('.express-recall')
+    page.locator('.pass-preview .place-word').first.click()
+    page.click('.study-ready')
+    page.wait_for_selector('.free-round form input')
+    assert not page.is_visible('.quiz-choices')
+    assert not page.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.activePasses")
+    page.goto(url)
+    page.reload()
+    page.click('#my-words')
+    page.click('.word-express .express-open')
+    page.click('.word-express .express-words')
+    page.wait_for_selector('.express-round .pass-preview')
+    assert page.locator('.express-round').evaluate('n=>n.scrollWidth<=n.clientWidth')
+
+
 def familiar_words(page,url):
     page.set_viewport_size({'width':320,'height':740})
     page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
@@ -4123,7 +4171,7 @@ def backup_edges(page,url):
     check(50)
 
 
-CHECKS = [familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+CHECKS = [express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

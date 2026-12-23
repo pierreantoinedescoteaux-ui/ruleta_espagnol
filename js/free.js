@@ -12,7 +12,7 @@ import { priority } from './coach.js';
 import { showIssue } from './coach-ui.js';
 import { mistakes } from './mistakes.js';
 import { pathNudge } from './path.js';
-import { skipKnown, makePass, selectBatch, readPass, savePass, markPass, passResult, showStudyPage, studyHelp } from './guided-pass.js';
+import { newTargets, expressRate, skipKnown, makePass, selectBatch, readPass, savePass, markPass, passResult, showStudyPage, studyHelp } from './guided-pass.js';
 import { rememberTopic } from './next-step.js';
 import { roundLength } from './rounds.js';
 import { wordCue, showGap, progressiveHint } from './word-cue.js';
@@ -26,7 +26,7 @@ import { socialExchange, socialRoles } from './social.js';
 import { wordGroups } from './word-building.js';
 import { eyeButton, studyEntry } from './known.js';
 import { relatedCard } from './rule-links.js';
-import { createFlow, activeFilters, stageSuggestion, paceTracker, reviewFirst } from './flow.js';
+import { shuffle, createFlow, activeFilters, stageSuggestion, paceTracker, reviewFirst } from './flow.js';
 import { sentenceTarget } from './free-engine.js';
 import { progression, levelNames } from './levels.js';
 import { flowControls } from './flow-controls.js';
@@ -345,10 +345,40 @@ export function openWordReview(st,save,items,title='Révision',onAttempt){
   const pack=memoryPack(st,items,title);
   return openFree(pack.id,st,save,'mix',pack,{review:true,manual:true,limit:items.length,onAttempt});
 }
+export function expressPicker(parent,cards,st,save,close){
+  const fresh=newTargets(st,cards);
+  if(!fresh.length)return;
+  const menu=add(parent,'div','','express-picker');
+  const toggle=button(menu,'⚡ Nouveaux mots · '+fresh.length,()=>{
+    row.hidden=!row.hidden;
+    toggle.setAttribute('aria-expanded',String(!row.hidden));
+  },'express-open');
+  toggle.setAttribute('aria-expanded','false');
+  const row=add(menu,'div','');
+  row.hidden=true;
+  for(const [mode,label] of [['words','Quiz'],['recall','De mémoire']]){
+    button(row,label,()=>{
+      const available=newTargets(st,cards);
+      if(!available.length){menu.remove();return}
+      close();
+      openExpress(available,mode,st,save);
+    },'express-'+mode);
+  }
+  return menu;
+}
+
+function openExpress(cards,mode,st,save){
+  const batch=shuffle(cards).slice(0,roundLength(st.settings));
+  const custom=memoryPack(st,batch,'Nouveaux mots');
+  return openFree(custom.id,st,save,mode,{...custom,rows:[],social:[],express:cards},{manual:true});
+}
+
 export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
   const journey=resume?.journey;
   const pack=customPack || withLibrary(packs.find(p=>p.id===id),catalogTopics.find(t=>t.pack===id),st.notebook.cards);
   const {dialog,body}=shell(pack.title,'free-round');
+  const express=pack.express;
+  let rate=1;
   const performer=batches.find(b=>b.reward && b.unit===id);
   if(performer)dialog.style.setProperty('--performer','url("assets/topics/'+performer.art+'.webp")');
   const progress=progression(pack,st);
@@ -381,7 +411,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     progress.resumePass?.(carry.level);
     flow.configure(filters());
   }
-  let group=carry && readPass(st,id,progress.scope(),initial);
+  let group=express ? makePass(initial,pack.practiceItems.slice(),0) : carry && readPass(st,id,progress.scope(),initial);
   let unlocked=0;
   function announce(){
     if(!unlocked)return;
@@ -481,6 +511,13 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     onSettings:()=>flow.configure(filters())
   });
   const panel=add(body,'section','');
+  const speedLabel=express && add(body.querySelector('.flow-bar'),'strong','','express-rate');
+  if(express){
+    dialog.classList.add('express-round');
+    queue=group.cards.slice();
+    limit=queue.length;
+    speedLabel.textContent='×1';
+  }
   const prepared=new Set();
   const restore=event=>{
     if(event.target.id==='quick-settings' && dialog.open && !marked)showProgress();
@@ -563,7 +600,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     if(marked)return false;
     marked=true;
     flow.record(task,outcome,solved);
-    if(!journey && !adaptive && (!manual || mode!=='talk'))rememberTopic(st,pack,mode,controls.selection(),!manual && (!!group || mode==='talk' && !!planned?.batch));
+    if(!express && !journey && !adaptive && (!manual || mode!=='talk'))rememberTopic(st,pack,mode,controls.selection(),!manual && (!!group || mode==='talk' && !!planned?.batch));
     if(group)markPass(group,task.card,outcome,solved);
     if(task.card)resume?.onAttempt?.(task.type,task.card,task.targetOutcome || outcome);
     if(task.type==='talk') {
@@ -578,7 +615,10 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       journey.answer(outcome);
       return null;
     }
-    changePace(flow.suggestPace());
+    if(express){
+      rate=expressRate(rate,solved);
+      speedLabel.textContent='×'+rate.toLocaleString('fr-FR');
+    }else changePace(flow.suggestPace());
     const count=counter();
     if(task.card)count.cards.add(task.card);
     if(task.card && (mode==='words' || mode==='recall')){
@@ -658,6 +698,17 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       add(card,'h2',right===n?'¡Perfecto!':stars>=2?'¡Muy bien!':'¡Ánimo!').lang='es';
       add(card,'p','Série terminée');
       add(card,'strong',right+' / '+n+'   ·   +'+xp+' XP');
+    }
+    if(express){
+      const remaining=newTargets(st,express);
+      if(remaining.length)button(card,'Encore · '+Math.min(remaining.length,roundLength(st.settings)),()=>{
+        summary.close();dialog.close();openExpress(remaining,mode,st,save);
+      },'quiz-next');
+      else add(card,'p','Tous les mots de cette sélection ont été vus.');
+      button(card,'Terminer',()=>{summary.close();dialog.close()},'quiz-back');
+      summary.addEventListener('close',()=>{if(dialog.open)dialog.close()},{once:true});
+      summary.showModal();
+      return;
     }
     if(unlocked){
       add(card,'p','Niveau '+unlocked+' validé');
@@ -852,7 +903,18 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
   function knownEnd(){
     panel.replaceChildren();
     add(panel,'p','Ces mots sont déjà connus. Ils reviendront en révision.');
-    button(panel,'Terminer',()=>dialog.close(),'quiz-next');
+    const fresh=newTargets(st,express || pack.practiceItems || progress.scope().cards);
+    if(fresh.length)button(panel,'Nouveaux mots',()=>{
+      if(express){
+        dialog.close();
+        openExpress(fresh,mode,st,save);
+      }else{
+        const scope=progress.scope();
+        const cards=selectBatch(st,{...scope,cards:fresh});
+        changeMode('words',cards,[],{group:makePass('words',cards,scope.level)});
+      }
+    },'quiz-next');
+    button(panel,'Terminer',()=>dialog.close(),fresh.length?'quiz-back':'quiz-next');
   }
   function ask(keep=false){
     bind=null;
@@ -871,7 +933,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     if(group && !keep && skipKnown(group,st)){
       queue=group.cards.slice(group.cursor);
       limit=group.cards.length;
-      savePass(st,id,limit?group:null);
+      if(!manual)savePass(st,id,limit?group:null);
       save();
       if(!queue.length){
         if(limit)return advance(counter());
@@ -880,7 +942,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       }
     }
     if(group)controls.setLevel(progress.info());
-    if(group && !keep && group.cursor===0 && showStudyPage(panel,group,st,save,()=>{
+    if(group && !keep && (express ? queue.length && needsMeaning(st,queue[0]) : group.cursor===0) && showStudyPage(panel,group,st,save,()=>{
       ask();
     })){
       task=undefined;
@@ -1226,10 +1288,11 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         const isolated=showPartPractice(panel,st,result,save);
         if(!gate)announce();
         const go=button(panel,'Continuer',()=>advance(gate),'quiz-next');
+        if(express && right)go.dataset.expressRate=String(rate);
         if(isolated)go.dataset.advance='off';
         else if(right && immediate && !result.amber)go.dataset.advance='spoken';
         go.focus({preventScroll:true});
-        if(!journey && !gate && mode==='words' && recentWords.length===5)
+        if(!express && !journey && !gate && mode==='words' && recentWords.length===5)
           button(panel,'Ces mots de mémoire',()=>changeMode('recall',recentWords.slice()),'quiz-back flow-memory');
       }
       dialog.scrollTop=0;

@@ -26,6 +26,9 @@ export function advanceClock() {
   };
 }
 
+export function feedbackSeconds(seconds,rate){
+  return rate>1 && seconds>0 ? Math.min(seconds,Math.max(.5,seconds/rate)) : seconds;
+}
 export function setupAdvance(state) {
   const read = typeof state === 'function' ? state : ()=>state.settings.advanceSeconds;
   const timers = new Map();
@@ -78,7 +81,9 @@ export function setupAdvance(state) {
       const hold = blocked || timer.paused || owner!==top || !scope ||
         scope.querySelector('.voice-input button[aria-pressed=true]') ||
         [...scope.querySelectorAll('details[open]')].some(el=>el.getClientRects().length);
-      const duration=timer.round && seconds!==0 ? Math.min(5,Math.max(3,seconds || 3)) : seconds;
+      const rate=Number(button.dataset.expressRate) || 1;
+      const duration=timer.round && seconds!==0 ? Math.min(5,Math.max(3,seconds || 3)) :
+        feedbackSeconds(seconds,rate);
       const {due,fraction} = timer.tick(now,duration,hold,button.dataset.advance==='spoken');
       if(timer.round){
         const label=timer.paused?'':' · '+Math.ceil(fraction*duration)+' s';

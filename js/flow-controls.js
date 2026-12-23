@@ -383,7 +383,7 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,adap
     const panel = document.createElement('section');
     panel.className = 'flow-settings';
     add(panel,'h3','',pack.title);
-    if(!compose.hidden){
+    if(!pack.express && !compose.hidden){
       const chooser=add(panel,'details','mode-drawer');
       add(chooser,'summary','','Exercices');
       chooser.append(options);

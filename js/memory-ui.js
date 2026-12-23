@@ -10,7 +10,7 @@ import { speak,hasVoice } from './audio.js';
 import { sortDeck, listWords, wordStates, memoryPack, memorySnapshot } from './memory.js';
 import { openSprint } from './sprint.js';
 import { sprintAvailability } from './sprint-plan.js';
-import { book, bookEntry, openFree, shell } from './free.js';
+import { expressPicker, book, bookEntry, openFree, shell } from './free.js';
 import { pauseVoice } from './voice-input.js';
 
 function add(parent,tag,text='',cls=''){
@@ -101,6 +101,7 @@ export function setupMemory(st,save,conjugate){
     const quick=add(tools,'button','Tri express','words-quick');
     quick.innerHTML='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M14 1 3 14h8l-1 9L21 9h-8z"/></svg>Tri express';
     const source=add(quick,'span');
+    const fast=add(body,'div','','word-express');
     const head=add(body,'div','','words-total');
     const total=add(head,'strong');
     total.setAttribute('aria-live','polite');
@@ -133,6 +134,9 @@ export function setupMemory(st,save,conjugate){
       let fresh;
       function updatePool(){
         fresh=listWords(inventory,pool,search.value,'4',filters).filter(row=>row.sortable);
+        fast.replaceChildren();
+        if(!band.value || chosen(band).includes('4'))
+          expressPicker(fast,fresh.map(r=>r.card),st,save,()=>dialog.close());
         quick.hidden=!fresh.length || !!band.value && !chosen(band).includes('4');
         source.textContent=(pool==='all'?'Catalogue':scope.selectedOptions[0].textContent)+' · '+fresh.length;
       }

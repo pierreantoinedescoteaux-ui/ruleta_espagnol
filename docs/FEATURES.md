@@ -268,3 +268,5 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 ## Self-placement
 
 - R135. The check in the book, Mes mots and new-word introductions marks a specific sense familiar across subjects. Start at a provisional 60% with recall in three days. Retain stronger real evidence and outstanding mistakes. Never award recall, a medal, XP or Sprint from a mark. Skip pending guided targets, allow undo and restore recognition after repeated misses.
+
+- R136. Offer an explicit new-word run in Mes mots and unit books. Use the visible filters and shared sense history. Introduce up to four at a time, once per sense, capped by the normal session length. Reuse word feedback, scoring and later review. Increase the rate of correct-answer feedback up to ×4, slow down after misses and retain pauses, manual advance and normal teaching time. Leave the guided bookmark alone.

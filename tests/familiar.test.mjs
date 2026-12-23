@@ -47,3 +47,20 @@ test('old earned progress survives placement, pending cards drop without XP or a
   assert.equal(next.cursor,1);
   assert.equal(next.xp,0);
 });
+
+import {newTargets,expressRate} from '../js/guided-pass.js';
+import {feedbackSeconds} from '../js/advance.js';
+test('Express only takes new senses within the selection, caps speed, preserves manual advance',()=>{
+  const st=load();
+  observe(st,a,'known');
+  observe(st,b,'shown');
+  assert.deepEqual(newTargets(st,[a,b,c,c]),[c]);
+  assert.deepEqual(newTargets(st,[a,b]),[]);
+  let speed=1;
+  for(let i=0;i<20;i++)speed=expressRate(speed,true);
+  assert.equal(speed,4);
+  assert.equal(feedbackSeconds(3,speed),.75);
+  assert.equal(feedbackSeconds(0,speed),0);
+  assert.equal(feedbackSeconds(3,1),3);
+  assert.equal(expressRate(speed,false),3.5);
+});

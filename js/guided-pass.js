@@ -14,6 +14,19 @@ import { sentenceCards } from './sentence-memory.js';
 
 const valid=(n,choices,fallback)=>choices.includes(n)?n:fallback;
 const lessonKey=c=>keyFor(c.source||c);
+// Explicit discovery is independent of the normal review mix and its pace.
+export function newTargets(st,items){
+  const seen=new Set();
+  return items.filter(card=>{
+    const key=lessonKey(card);
+    if(!card.fr || seen.has(key) || !needsMeaning(st,card) || knownCombination(st,card))return false;
+    seen.add(key);
+    return true;
+  });
+}
+export function expressRate(rate,correct){
+  return correct ? Math.min(4,rate+.25) : Math.max(1,rate-.5);
+}
 export function sizeFor(settings){
   // Standalone drills use the full cap. A pass includes two attempts per
   // meaning plus a short conversation when the topic supports it.

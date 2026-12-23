@@ -10,7 +10,7 @@ import { scenarioStatus } from './scenario-progress.js';
 import { mountRelatedBooks } from './related-books.js';
 import { flowForms } from './flow.js';
 import { dialogueReady, topicForms } from './verb-prep.js';
-import { shell, bookEntry, openFree, verbNudge } from './free.js';
+import { expressPicker, shell, bookEntry, openFree, verbNudge } from './free.js';
 
 function node(parent,tag,text,cls=''){
   const el=document.createElement(tag);
@@ -139,6 +139,8 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
       const rows=authored ? flowForms(pack.id) : pack.rows || [];
       verbNudge(page,st,save,topicForms(rows,cards,pack.tableTense,true),{inventory:true,resume});
     }
+    const selectable=visible.flatMap(g=>wanted.flatMap(([k])=>k==='scenarios'?[]:g[k].map(row=>row.card)));
+    if(selectable.length)expressPicker(page,selectable,st,save,()=>dialog.close());
     const additions=wanted.some(([k])=>k==='words')
       ? visible.flatMap(g=>g.words.map(item=>item.card)).filter(c=>c.wave===155) : [];
     if(additions.length)button(page,'Pratiquer les ajouts · '+additions.length,()=>{

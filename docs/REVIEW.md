@@ -248,3 +248,5 @@ Each request counts once. Live means available in the installed release. Preview
 ## Faster vocabulary · 1.56.0
 
 - **R135 · Preview · Je connais** — Tick a word in the book or on À découvrir. Check that it drops out of the guided list, keeps the same meaning in Mes mots and returns for recall. The default two real misses bring back choices.
+
+- **R136 · Preview · Nouveaux mots** — In Mes mots or a unit book open **⚡ Nouveaux mots** and choose **Quiz** or **De mémoire**. Check the introduction, speed, skipped words and the next fresh batch. Standard study stays available.
