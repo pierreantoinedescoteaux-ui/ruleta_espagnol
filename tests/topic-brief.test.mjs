@@ -47,7 +47,7 @@ test('production inventory distinguishes implemented practice from candidate lin
   assert.deepEqual(quantities.production.roles,['sets']);
   assert.ok(quantities.production.cached);
   const daily=inspect('Mon quartier et mes proches');
-  assert.equal(daily.production.prompts,271);
+  assert.equal(daily.production.prompts,273);
   assert.deepEqual(daily.production.uncovered,[]);
   const weather=inspect('La météo');
   assert.deepEqual(weather.production.uncovered,[]);

@@ -46,6 +46,7 @@
       ["joven", "jeune", "young", "Mi madre es muy joven.", "Ma mère est très jeune.", "Adjectif", "Jeune"]
     ],
     "examples": {
+      "crecer": ["¿Cómo fue crecer en Bogotá?", "C’était comment de grandir à Bogotá ?"],
       "el abuelo": ["¿Cómo se llama el abuelo de Ana?", "Comment s’appelle le grand-père d’Ana ?"],
       "la abuela": ["La abuela de Ana canta muy bien.", "La grand-mère d’Ana chante très bien."],
       "el hijo": ["¿Cuántos años tiene el hijo de Ana?", "Quel âge a le fils d’Ana ?"],

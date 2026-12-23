@@ -34,15 +34,15 @@ test('the expanded daily topic preserves its previous foundation and five search
     assert.equal(practicePack(child,'facet-'+child.id).rows.length,child.items.reduce((sum,c)=>sum+count(c),0));
   }
   const start=progression(pack,{}).scope().cards;
-  assert.equal(start.length,41);
+  assert.equal(start.length,42);
   assert.deepEqual(start.slice(0,oldStart.length),oldStart);
-  assert.equal(children.find(c=>c.title==='Famille et amis').items.length,55);
+  assert.equal(children.find(c=>c.title==='Famille et amis').items.length,56);
   for(const word of ['el amigo','la casa','la ciudad','bueno','pequeño','gustar','quedar','costar'])assert.ok(start.some(c=>c.es===word));
 });
 
 test('daily meanings have two translated situations and tappable Spanish vocabulary',async()=>{
   const keys=topic.items.map(keyFor);
-  assert.equal(new Set(keys).size,118);
+  assert.equal(new Set(keys).size,119);
   const tokens=new Set();
   for(const [i,sense] of keys.entries()){
     const rows=pack.rows.filter(r=>r.sense===sense);

@@ -216,7 +216,7 @@ R113–116 add [repeatable counterexamples](EDGE-CASES.md). Dictionary rows keep
 
 A retry cannot block the rest of a review, erase assistance or award duplicate progress. A failed import must leave both the active learner and the next export unchanged. Reopen the same path after a failure and test a successful retry.
 
-## Everyday Spanish · 1.50.3
+## Everyday Spanish · 1.50.4
 
 - R103, R110 and R117. A learner should be able to practise the [13 broad priorities](A1-A2.md) and ordinary multiword uses offline. Each active sense needs a bilingual example, type, category, stable progress and a working route. Reusing *el desvío* must preserve its history. *El vino tinto* must not teach coffee.
 - R118. The [pharmacy and detour conversations](BRONZE-GOALS.md) have three decisions each. Test both endings and a changed destination on replay. Further levels remain separate authoring work.
