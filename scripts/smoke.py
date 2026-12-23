@@ -39,6 +39,17 @@ def course_turn(page, tense, correct=True):
     page.click('#continue')
 
 
+def check_bird_book(page):
+    expected=page.evaluate("""async()=> (await import('./js/taxonomy.js')).facets
+        .find(f=>f.title==='Oiseaux').items.map(c=>c.es)""")
+    actual=page.locator('.lex-results summary b').evaluate_all("""nodes=>nodes.map(n=>
+        [n.firstChild.textContent,n.querySelector('.word-gender')?.dataset.gender])""")
+    assert len(expected)>=14 and {'el águila','la gallina','el colibrí'}.issubset(expected)
+    assert sorted(es for es,_ in actual)==sorted(expected)
+    for es,gender in actual:
+        assert gender==('f' if es.startswith('la ') or es=='el águila' else 'm'),(es,gender)
+
+
 def check_body_book(page):
     expected=page.evaluate("""async()=> (await import('./js/catalog.js')).topics[19].items
       .map(c=>[c.es,c.fr])""")
@@ -695,7 +706,7 @@ def search_navigation(page,url):
     page.click('.lex-back')
     page.wait_for_selector('#global-query')
     first('birds')
-    assert page.locator('.lex-results details').count()==7
+    check_bird_book(page)
     page.click('.lex-back')
     page.wait_for_selector('#global-query')
     first('running')
@@ -1373,9 +1384,7 @@ def brujula(page,url):
     page.fill('#global-query','birds')
     page.locator('.find-result').first.click()
     page.wait_for_selector('.free-launch')
-    assert page.locator('.lex-results summary').count()==7
-    assert page.locator('.lex-results .word-gender[data-gender=m]').count()==6
-    assert page.locator('.lex-results .word-gender[data-gender=f]').count()==1
+    check_bird_book(page)
     page.click('.free-launch')
     subject_mode(page,'advanced')
     page.wait_for_selector('.topic-talk')
@@ -1406,12 +1415,11 @@ def brujula(page,url):
     subject_mode(page,'advanced')
     page.click('.topic-phrases')
     finish_preview(page)
-    # Two insects now fit the first tier, so a gap can offer real choices.
+    # Three insects now share Bronze. Keep every choice inside this tier.
     page.wait_for_selector('.free-round .quiz-choices button')
     choices=page.locator('.free-round .quiz-choices button').all_text_contents()
-    assert len(choices)==2 and all(any(term in word.lower() for word in choices)
-                                   for term in ['mariposa','mosca']),choices
-    assert any(insect in page.inner_text('.free-round').lower() for insect in ['papillon','mouche'])
+    assert len(choices)==3 and {w.lower().split()[-1] for w in choices}=={'mariposa','mosca','mosquito'},choices
+    assert any(insect in page.inner_text('.free-round').lower() for insect in ['papillon','mouche','moustique'])
     page.click('.free-round header [aria-label^=Fermer]')
     exit_subject(page)
     page.goto(url+'#accueil')
