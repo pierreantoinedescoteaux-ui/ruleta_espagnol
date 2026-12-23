@@ -137,6 +137,15 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
       const rows=authored ? flowForms(pack.id) : pack.rows || [];
       verbNudge(page,st,save,topicForms(rows,cards,pack.tableTense,true),{inventory:true,resume});
     }
+    const additions=wanted.some(([k])=>k==='words')
+      ? visible.flatMap(g=>g.words.map(item=>item.card)).filter(c=>c.wave===155) : [];
+    if(additions.length)button(page,'Pratiquer les ajouts · '+additions.length,()=>{
+      // A manual subset shares word history and leaves the unit bookmark alone.
+      const study=practicePack({title:pack.title,items:pack.items},pack.id);
+      dialog.close();
+      openFree(pack.id,st,save,'words',{...study,practiceItems:additions,
+        rows:filteredLines(study,additions,[]),social:[]},{manual:true,level:0});
+    },'quiz-next category-additions');
     for(const group of visible){
       if(!wanted.some(([key])=>group[key].length))continue;
       const box=section(page,group.level);

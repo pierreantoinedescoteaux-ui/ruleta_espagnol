@@ -16,6 +16,8 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  radiografía:'radiographie',late:'il ou elle bat (latir)',cultivos:'cultures agricoles',
+  comerla:'la manger',laura:'Laura (prénom)',
   cupos:'places disponibles', comprarla:'l’acheter',
   reportar:'signaler', wifi:'Wi-Fi', micrófono:'microphone',
   repartimos:"nous répartissons (répartir)",

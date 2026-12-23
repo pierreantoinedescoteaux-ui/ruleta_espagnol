@@ -295,7 +295,8 @@ function subjectResult(hit,text){
   if(hit.item!=null || hit.pos)return hit;
   if(hit.kind==='collection' && clean(hit.title)===text && titledTopics.has(text))hit=titledTopics.get(text);
   let id=groups.get(hit.collection)?.pack || topics[hit.group]?.pack;
-  if(hit.group===19 || hit.group===29 || topics[hit.group]?.aliases)id='theme-'+hit.group;
+  if(hit.group===19 || hit.group===29 || topics[hit.group]?.aliases ||
+     (hit.group===21 && text===clean(topics[21].title)))id='theme-'+hit.group;
   // Courir ensemble is also a step in the old Gym itinerary. Its next
   // step is strength training, so generic running searches use the topic.
   const talk=hit.kind==='mode' && hit.mode==='talk' && hit.slug==='gym' && /\b(running|course)\b/.test(text);

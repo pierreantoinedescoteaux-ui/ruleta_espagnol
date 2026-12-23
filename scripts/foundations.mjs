@@ -10,6 +10,7 @@ import { slot } from '../js/word-cue.js';
 import { exactSenses } from '../js/dictionary.js';
 import { keyFor } from '../js/stars.js';
 import { genderFor } from '../js/word-hints.js';
+import { addCategoryWave } from './category-wave.mjs';
 import { studyGroups } from './lesson-source.mjs';
 const url=p=>new URL(p,import.meta.url);
 const read=p=>readFileSync(url(p),'utf8');
@@ -66,6 +67,7 @@ export function inputs(lines=uses,expansion=additions){
     check(group,'Choose an unambiguous meaning for example '+ref);
     if(!unit)(group.uses??=[]).push({es,text,fr,ref});
   }
+  addCategoryWave(groups);
   return groups;
 }
 const extra={
@@ -184,6 +186,7 @@ export function compile(groups){
       check(!source || linked,'Dictionary mismatch '+es+' '+source);
       check(!gender || noun && ['m','f'].includes(gender),'Gender '+es);
       const card={es,fr,en,example,translation,pos,domain:register(domains[es] || path)};
+      if(group.wave?.includes(es))card.wave=155;
       if(linked && clean(linked.fr)!==(noun?french(fr):clean(fr)))card.sourceGloss=linked.fr;
       if(gender)card.gender=gender;
       if(noun && linked && genderFor(linked) && genderFor(card))check(genderFor(linked)===genderFor(card),'Check gender '+es);

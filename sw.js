@@ -1,9 +1,9 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.54.0';
+const VERSION = 'ruleta-v1.55.0';
 const FILES = [
   'js/meaning-map.js','js/word-links.js','css/word-links.css',
   'js/independent.js','js/independent-ui.js','js/competencies.js','js/verb-uses.js','css/independent.css',
-  'js/order-goals.js','js/batch-registry.js','js/content-batches.js','js/learning-batches.js','js/foundation-batches.js','js/bronze-goals.js','js/phrase-variants.js','js/independent-cases.js','assets/topics/market.webp',
+  'js/category-slots.js','js/order-goals.js','js/batch-registry.js','js/content-batches.js','js/learning-batches.js','js/foundation-batches.js','js/bronze-goals.js','js/phrase-variants.js','js/independent-cases.js','assets/topics/market.webp',
   'js/camino.js','assets/sounds/camino.mp3','assets/sounds/calma.mp3','assets/sounds/carrera.mp3',
   'js/unit-path.js','js/notebook-exchange.js',
   'js/feedback.js','css/feedback.css',

@@ -6,8 +6,18 @@ import { packs } from './free-data.js';
 
 // Pull from reviewed slots, never an entire grammatical class. Preserve the
 // standalone sense key even when an article drops inside a sentence.
-const words=(id,aim)=>packs.find(p=>p.id===id).groups.find(a=>a.aim===aim)
-  .words.map(([fr,es,key])=>({...l(es,fr),key:key||es}));
+const words=(id,aim)=>{
+  const pack=packs.find(p=>p.id===id);
+  return pack.groups.find(a=>a.aim===aim).words.map(([fr,es,key,gloss])=>{
+    const entry={...l(es,fr),key:key||es};
+    // A noun used without its article still belongs to one exact bilingual card.
+    if(id==='feel' && aim==='Nommer une émotion'){
+      entry.source=pack.items.find(c=>c.es===key && c.fr===gloss);
+      if(!entry.source)throw Error('Missing feeling sense '+key);
+    }
+    return entry;
+  });
+};
 
 const days=[l('el viernes','vendredi'),l('el sábado','samedi'),l('el domingo','dimanche'),l('el lunes','lundi')];
 const hours=[l('a las seis','à six heures'),l('a las siete','à sept heures'),

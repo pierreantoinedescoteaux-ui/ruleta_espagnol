@@ -240,3 +240,7 @@ Each request counts once. Live means available in the installed release. Preview
 ## Offline enrichment · 1.54.0 data
 
 - **R133 · Documented · Full discovery index** — [Rebuild or query the private companion database](DISCOVERY.md) for the entire course and dictionary. It stores suggestions separately from accepted metadata, without spawning new cards. Check *archivo*, *la rodilla* and a five-vote disagreement. No switch to automatic grading or public deployment.
+
+## Category practice · 1.55.0
+
+- **R134 · Preview · More words in familiar categories** — Search for *Animaux de Colombie*, *Sports et jeux* or *Émotions*, open the book and choose **Pratiquer les ajouts**. Check the subset, then try **Parler de ses émotions**. [Selection and checks](CATEGORY-WAVE.md).

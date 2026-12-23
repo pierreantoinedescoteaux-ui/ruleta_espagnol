@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import {studyGroups} from './lesson-source.mjs';
 import {uniqueCards} from '../js/catalog.js';
 import {updateNotebook,validNotebook} from '../js/notebook.js';
+import {reviewedWave} from './category-wave.mjs';
 import {slot} from '../js/word-cue.js';
 import {recordWord} from '../js/review.js';
 import {keyFor} from '../js/stars.js';
@@ -38,6 +39,12 @@ export function releaseIndex(){
     assert.equal(rows.length,24,'Unexpected lesson size '+unit);
     for(const row of rows)register(row,'visits-support',unit,'ritmo-153-'+unit,
       row[6]?'study-dictionary-reviewed':'course-edited');
+  }
+  for(const {es,fr,unit,slot,token} of reviewedWave()){
+    const id=active.get(JSON.stringify([es,fr]));
+    assert.ok(id && !index.has(id),'Missing or repeated category entry '+es);
+    index.set(id,{batch:'ritmo-155-categories',method:'dictionary-reviewed',unit:slot?'feel':unit,
+      file:'data/category-wave.psv',es,fr,sourceKey:token});
   }
   return index;
 }

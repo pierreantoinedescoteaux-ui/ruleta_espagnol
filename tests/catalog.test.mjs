@@ -105,7 +105,7 @@ test('new gym visits open social practice, saved equipment and social rounds sti
 
 test('new nature topics support all six quiz directions and bilingual examples', () => {
   const active=topics.slice(19,22);
-  assert.deepEqual(active.map(g=>g.items.length),[20,20,24]);
+  assert.deepEqual(active.map(g=>g.items.length),[41,20,54]);
   assert.equal(natureGroups.length, 3);
   for (const [i,group] of active.entries()) {
     const base=natureGroups[i];

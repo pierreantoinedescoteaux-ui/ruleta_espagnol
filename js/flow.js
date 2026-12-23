@@ -214,7 +214,10 @@ export function createFlow(id, st, options={}, customPack=null) {
   }
   function draw(cards,mode,narrow) {
     const libreWords=!level && (['words','recall'].includes(mode) ? extra.length : extraRows.length);
-    const remaining=(level || libreWords || rankReview || rotations.has(mode)) && rotation(cards,mode);
+    // Even with no private additions, a long category or manual subset
+    // must offer all eligible words before repeating the first cycle.
+    const categoryWords=(customPack?.field || customPack?.practiceItems) && ['words','recall'].includes(mode);
+    const remaining=(level || libreWords || categoryWords || rankReview || rotations.has(mode)) && rotation(cards,mode);
     if (remaining) {
       const ranks=new Map([...remaining].map(c=>[c,rankReview ? rankReview(c) : libreWords ? newPersonal(c) : priority(c)]));
       const best=Math.max(...ranks.values());

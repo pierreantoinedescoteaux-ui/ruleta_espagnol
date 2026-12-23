@@ -23,7 +23,7 @@ test('editor counts queue categories separately from narrow filters and unmapped
 test('24 active additions match the exact reviewed senses without changing the catalogue',()=>{
   const snapshot=topics.map(t=>t.items.map(keyFor));
   const results=rehearse(trial(),dictionary);
-  assert.deepEqual(results.map(r=>[r.before,r.after,r.short]),[[8,20,0],[8,20,0]]);
+  assert.deepEqual(results.map(r=>[r.before,r.after,r.short]),[[8,41,0],[8,20,0]]);
   const terms=results.flatMap(g=>g.terms);
   assert.equal(new Set(terms.map(t=>t.id)).size,24);
   for(const t of terms){

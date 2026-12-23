@@ -179,7 +179,7 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,adap
   const subset=pack.practiceItems;
   const updateLevel = subset ? ()=>{} : levelControls(controls,onLevel,vocabularyOnly && !pack.social?.length);
   if(subset && !pack.reviewOnly)add(controls,'small','flow-subset',
-    (pack.placementOnly?'Sélection · ':'Filtre · ')+subset.length+(pack.placementOnly?' fiche':' verbe')+(subset.length>1?'s':''));
+    (pack.placementOnly?'Sélection · ':'Filtre · ')+subset.length+(pack.placementOnly || subset.some(c=>c.pos!=='Verbe')?' fiche':' verbe')+(subset.length>1?'s':''));
   const row = add(controls,'div','flow-bar');
   const selector = add(row,'select','flow-mode');
   // Keep the mode registry for legacy links. Only the multiple-choice

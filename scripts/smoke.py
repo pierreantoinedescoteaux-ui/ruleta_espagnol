@@ -3866,6 +3866,35 @@ def meaning_map(page,url):
         assert row.locator('.sense-panel').evaluate("e=>e.scrollWidth<=e.clientWidth")
 
 
+def category_wave(page,url):
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+      settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0}})""")
+    page.goto(url)
+    page.evaluate('navigator.serviceWorker.register("sw.js").then(()=>true)')
+    page.wait_for_function('navigator.serviceWorker.controller !== null')
+    page.context.set_offline(True)
+    for width,title,group,size in [(320,'Animaux de Colombie',21,30),(412,'Émotions',23,10),(320,'Sports et jeux',52,17)]:
+        page.set_viewport_size({'width':width,'height':740})
+        page.goto(url)
+        page.reload()
+        page.click('#app-search')
+        page.fill('#global-query',title)
+        page.locator('.find-result').first.click()
+        page.wait_for_selector('.subject-home')
+        page.click('.lobby-book')
+        button=page.locator('.tier-book .category-additions')
+        assert button.inner_text().endswith('· '+str(size)),button.inner_text()
+        assert button.bounding_box()['height']>=44
+        button.click()
+        assert page.inner_text('.flow-subset').endswith(str(size)+' fiches')
+        words=page.evaluate("""async i=>(await import('./js/catalog.js')).topics[i].items
+            .filter(c=>c.wave===155).map(c=>c.es+' · '+c.fr)""",group)
+        cue=page.inner_text('.free-round .new-cue')
+        assert any(w in cue for w in words),cue
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.context.set_offline(False)
+
+
 def foundation_rounds(page,url):
     # Actual offline lookup, book and complete exchanges at narrow phone widths.
     page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
@@ -4052,7 +4081,7 @@ def backup_edges(page,url):
     check(50)
 
 
-CHECKS = [meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+CHECKS = [category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

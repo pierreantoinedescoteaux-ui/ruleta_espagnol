@@ -92,12 +92,12 @@
   {
     "id": "theme-18",
     "title": "À la salle de sport",
-    "fingerprint": "42a6fbefcd9df665ebfd9e6c3b7653d4c844a5a0a9406b9b6aa49fa1b5c78fbc"
+    "fingerprint": "9b5d56b9d7011e5f755704552460506339d97013deebea23c44222b30cc49b27"
   },
   {
     "id": "theme-19",
     "title": "Le corps en mouvement",
-    "fingerprint": "98801cb194f38a8918fbf6ed4279d977728e38592018fbc68d9213b2365c29fa"
+    "fingerprint": "30aef7ad4fc545b56ee54017c00246bbdfb67bd43d61bc685948424db513c504"
   },
   {
     "id": "theme-20",
@@ -107,17 +107,17 @@
   {
     "id": "theme-21",
     "title": "Animaux de Colombie",
-    "fingerprint": "51dfed2b88a268049ed24a23c5c6ae5346cbd3c396b6c994cea07203bdf4375d"
+    "fingerprint": "2844a0a43faadf1af6efec137a402d8ec5f215517a37e0047af777ef124f269a"
   },
   {
     "id": "theme-22",
     "title": "Course à pied",
-    "fingerprint": "d4da517fdde90a00bb652704f2cb4214c77514c7e5eacd7f46205325533f5f5b"
+    "fingerprint": "f3b207ab837872cccd9f7e312854df394b7f5d5d85e3006d24c1fe5d5f4b49b1"
   },
   {
     "id": "theme-23",
     "title": "Émotions",
-    "fingerprint": "6f6e00bf2ee7e1132c4b86ebc21abc51cfa66420aec4e7a3fa5a36969512a07d"
+    "fingerprint": "48c2ab5674bce48738d5c6ff912b3fb9edd56a91efc3e42b5b4e376867f25e6a"
   },
   {
     "id": "theme-24",
@@ -132,7 +132,7 @@
   {
     "id": "collection-emotions",
     "title": "Goûts et émotions",
-    "fingerprint": "294cf89a393bb485ad74a3106951400336178cd1d22aec48dbae2a073804bf13"
+    "fingerprint": "1c1e56836d0dc9097a911d4b0bb6d4a359590b8fb2f6818f9bbcb8698a2cb1b1"
   },
   {
     "id": "collection-plein-air",
@@ -147,7 +147,7 @@
   {
     "id": "collection-course",
     "title": "Courir ensemble",
-    "fingerprint": "1053db84dd541c44f01cb3a61089f2acdf302a0b75370782db048352b6b1bf79"
+    "fingerprint": "10664137dff6fe052cda69fff475114954f4c8d8a63b3366658b0eeef2f7bc4c"
   },
   {
     "id": "theme-26",
@@ -162,12 +162,12 @@
   {
     "id": "theme-28",
     "title": "Mon quartier et mes proches",
-    "fingerprint": "19f58ca67ae0ddd74bb947d224563eff5b84e852c4325ad556e0c142079830ea"
+    "fingerprint": "d0b87673a29e3739cee1e1ea38c8639c7f32ea4baa5a331edb6afd99e25bfe7c"
   },
   {
     "id": "theme-29",
     "title": "Randonnée en groupe",
-    "fingerprint": "992a7af2fcb92a99a6c1f50f1ca5fba389cd708aea519608559ea201e324858d"
+    "fingerprint": "7d6613118d43b962303c4714c27a2748d47a07ca585176193e078570cfb95457"
   },
   {
     "id": "theme-30",
@@ -182,7 +182,7 @@
   {
     "id": "theme-32",
     "title": "À la pharmacie",
-    "fingerprint": "4fc6a5c22ca1b1d23ee809be279b0a657bf99fe56c9caa57f1c1114584e1c7d0"
+    "fingerprint": "5b49cfa62cc32e0494b24f763a5310ab10052ba6576cf9c32a0194882b1259cd"
   },
   {
     "id": "theme-33",
@@ -197,12 +197,12 @@
   {
     "id": "theme-35",
     "title": "La météo",
-    "fingerprint": "3fae48cb1cbdcaccf5e4dbda094d72f19d154d5e9d846917eb9cbb43efaa5cc5"
+    "fingerprint": "e76e304bdbe5b80edfbaf4e730633ff40994928b03544c94eaa4b9d9a6fe180b"
   },
   {
     "id": "theme-36",
     "title": "Chez moi",
-    "fingerprint": "3fa851167002bf66f02640e0598c3d114ee2323bcb7cb5b080fe4e4b0affaf9e"
+    "fingerprint": "407fc9ba13bec51f69b56859787bcc92d6eb0ec6eaa3e407c8974946ae1580aa"
   },
   {
     "id": "theme-37",
@@ -212,7 +212,7 @@
   {
     "id": "theme-38",
     "title": "Écrans et messages",
-    "fingerprint": "9ee67ed8138fb6347d6c5bffbd9e4bc86b34a0a549a31fc72af4140976cdb730"
+    "fingerprint": "fc2e1d51fbc5b78ff83bef8cfe131d686fadeb6f64b2533b7dc0b7f9207bf3ca"
   },
   {
     "id": "theme-39",
@@ -227,7 +227,7 @@
   {
     "id": "theme-41",
     "title": "La toilette et les soins",
-    "fingerprint": "3c40d3ba572a4354a5641fe6ebe326760a780e81e38cc65c8d335302767cae53"
+    "fingerprint": "c3f886c2ed51e2981a579bd5c5bd739cba502d1709889b975e84d88185f4673a"
   },
   {
     "id": "theme-42",
@@ -242,12 +242,12 @@
   {
     "id": "theme-44",
     "title": "Faire les courses",
-    "fingerprint": "d9d7f0d6639215b6bf3323086962b805cf272756a035c1093163ce4e93df9b08"
+    "fingerprint": "5bab1abf888de508f57b5f75115c23cc75f7ccc0dea3af9717f4c268dfec30c5"
   },
   {
     "id": "theme-45",
     "title": "Vêtements et boutiques",
-    "fingerprint": "99fc59bd97c5b7835b4d0e39853b29cfe44ce1b95f61b45c9a1f6353c6685469"
+    "fingerprint": "2aaa0f0668cb293612637a347b36c6d8180ee0f1d9ee092cfc77cd97008c5266"
   },
   {
     "id": "theme-46",
@@ -272,7 +272,7 @@
   {
     "id": "theme-50",
     "title": "Décrire une personne",
-    "fingerprint": "21c2c4cd7a4a7001899810353cf846b26928fa73b259b90b2759c997881df92d"
+    "fingerprint": "da757008a9a73c92242e130e4c610d4b48fc669d533fd8b5f9b5d6b18423b0fc"
   },
   {
     "id": "theme-51",
@@ -282,17 +282,17 @@
   {
     "id": "theme-52",
     "title": "Sports et jeux",
-    "fingerprint": "3a34d66d11753c59de9c9f2e62a3c0ecfc5878c82699d26c8a81f3a1d491afd6"
+    "fingerprint": "01314d134ded9c23f4a2f62e8fa3df6e94051b03dc0457b390ab0773d6f7b565"
   },
   {
     "id": "theme-53",
     "title": "Quand et où ?",
-    "fingerprint": "ef85fb995cef1ee9366023d5c267f68987137d16b4f74f63f833d4f6e7aa0b48"
+    "fingerprint": "a51db94de447915574ea9cfa9d2dbd0234f2212bd615c8a441ff20305218fc33"
   },
   {
     "id": "theme-54",
     "title": "Donner son avis",
-    "fingerprint": "4a2c0d94b3d3196d8da967b1cdf55fa0f7ba23425a9322d9f9cb26420eca0064"
+    "fingerprint": "6f85e658d2d91951bf5e9f3993f7b79e632e3b4d363da5ecba8e75170bd54066"
   },
   {
     "id": "theme-55",

@@ -260,3 +260,7 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 ## Offline discovery metadata
 
 - R133. Enrich all existing course and dictionary records by script. Preserve original identities and every source field. Distinguish similar labels, spelling matches, proposed meanings, parent concepts and possible categories. Check known categories without the target word and keep uncertain links separate from lessons, accepted answers, review evidence and phone payload.
+
+## Category-first expansion
+
+- R134. Use external Spanish frequency to prioritize meanings inside a category. Keep exact bilingual senses, examples and existing progress. Additions must be playable in recognition and recall, including a direct subset in the book. Share existing word evidence across topics. Allow a dialogue slot only when both languages fit and the answer points to the exact card. Keep unreviewed candidates outside the course.

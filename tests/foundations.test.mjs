@@ -79,7 +79,9 @@ test('every new meaning has a bilingual, answerable practice row, exact sense an
       assert.ok(pack.rows.some(r=>r.sense===keyFor(card)),es);
     }
   }
-  assert.equal(before.size,663);
+  const addedSlots=old.flatMap(t=>t.items.filter(c=>c.wave===155));
+  assert.equal(addedSlots.length,10);
+  assert.equal(before.size,663+addedSlots.length);
   assert.ok(added.size>=758);
   assert.deepEqual(active,new Set([...before,...added]));
   assert.ok(inventory().anchors.every(a=>a.gap===0 && a.count>=20));

@@ -1,6 +1,7 @@
 // Each set contains interchangeable meanings with matching prepositions and
 // agreement in both languages. @ is the vocabulary slot, # the conjugated verb.
 // Replies belong to the frame, so they must work for every word in its set.
+import { feelingSlots } from './category-slots.js';
 import { frenchSlots } from './frames.js';
 import { natureGroups } from './nature.js';
 import { grammarGroups } from './grammar-groups.js';
@@ -92,6 +93,7 @@ const feelings = [
   group('Nommer une émotion','Nom',[
     ['de la joie','alegría','la alegría','la joie'],['de la colère','rabia','la rabia','la colère'],
     ['de la tristesse','tristeza','la tristeza','la tristesse'],['de la peur','miedo','el miedo','la peur'],
+    ...feelingSlots.map(row=>row.slice(0,4)),
   ], line('Al principio sentí @.', 'Au début, j’ai ressenti @.', '¿Qué pasó después?', 'Qu’est-ce qui s’est passé ensuite ?'),
      line('Al escuchar la noticia, # @.', 'En apprenant la nouvelle, j’ai ressenti @.', 'Entiendo. ¿Quieres hablar de eso?', 'Je comprends. Tu veux en parler ?', 'sentir','pret',0),
      line('Cuando lo recuerdo, # @.', 'Quand j’y repense, je ressens @.', 'Gracias por contármelo.', 'Merci de me le raconter.', 'sentir','pres',0)),
@@ -514,8 +516,9 @@ function pack(id,title,groups) {
   for (const {aim,pos,words,lines} of groups) {
     const model = lines[0];
     for (const [valueFr,valueEs,es=valueEs,fr=valueFr] of words) {
+      const sourceGloss=id==='feel' && feelingSlots.find(row=>row[2]===es)?.[4];
       items.set(es,{es,fr,example:model.es.replace('@',valueEs),translation:inFrench(model.fr,valueFr),
-        pos,tags:[title,aim]});
+        pos,tags:[title,aim],...(sourceGloss?{sourceGloss,wave:155}:{})});
     }
     for (const {inf,tense,person,es,fr} of lines) {
       if (!inf) continue;

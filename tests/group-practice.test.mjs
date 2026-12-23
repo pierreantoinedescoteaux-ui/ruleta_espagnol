@@ -56,7 +56,7 @@ test('each reviewed example targets a word, without synthesizing a replacement t
 
 test('birds inherit wildlife, with separate progress and no mammals among the targets',()=>{
   const birds=category('Oiseaux'), animals=topics[21];
-  assert.deepEqual(relatedLists(birds),[animals,birds,category('Mammifères'),category('Insectes'),category('Autres animaux')]);
+  assert.deepEqual(relatedLists(birds),[animals,birds,category('Mammifères'),category('Insectes'),category('Autres animaux'),category('Animaux aquatiques'),category('Reptiles et amphibiens')]);
   assert.equal(suggestions('birds')[0].collection,birds.id);
   assert.equal(suggestions('conversation oiseaux')[0].mode,'talk');
   const pack=packFor(birds),st={};
@@ -67,7 +67,7 @@ test('birds inherit wildlife, with separate progress and no mammals among the ta
   assert.ok(pack.rows.every(r=>birds.items.some(c=>keyFor(c)===r.sense)));
   assert.ok(!allows(pack,pack.items.slice(0,1),'talk'));
   const insects=category('Insectes');
-  assert.deepEqual(insects.items.map(c=>c.es),['la mariposa','la mosca','el mosquito','la abeja']);
+  assert.deepEqual(insects.items.map(c=>c.es),['la mariposa','la mosca','el mosquito','la abeja','la hormiga']);
   assert.ok(category('Autres animaux').items.some(c=>c.es==='la araña'));
   const solo=packFor({...insects,items:insects.items.slice(0,1)});
   assert.equal(solo.items.length,1);
@@ -105,10 +105,12 @@ test('C02 uses bounded duration slots and all route detours link to the running 
   assert.equal(packFor(category('Heures')).social.length,0);
 });
 
-for(const [size,foundation] of [[4,2],[7,5]])test(size+' birds • choices stay in the selected level, Libre includes every bird',()=>{
+for(const [size,foundation] of [[4,2],[7,5],[14,12]])test(size+' birds • choices stay in the selected level, Libre includes every bird',()=>{
   const birds=category('Oiseaux');
-  assert.equal(birds.items.length,7);
-  const pack=packFor(size===birds.items.length ? birds : {...birds,items:birds.items.slice(0,size)});
+  assert.equal(birds.items.length,14);
+  const pack=packFor(birds);
+  // Keep inherited dialogue roles on the historical four- and seven-bird sets.
+  pack.items=pack.items.slice(0,size);
   const progress=progression(pack,{});
   const flow=createFlow(pack.id,{},{...progress.scope(),random:()=>.37},pack);
   const first=progress.scope().cards;
@@ -124,10 +126,11 @@ for(const [size,foundation] of [[4,2],[7,5]])test(size+' birds • choices stay 
       // The added bird uses a definite article. Its original distractors
       // differ from the wildlife dialogue's « un colibrí » etc. A lone
       // answer triggers written recall instead of a one-choice quiz.
-      if(mode==='gap' && task.card.es==='el pájaro'){
-        assert.deepEqual(options,[task.row.answer]);
-        assert.ok(assessTurn(task,'el pájaro').right);
-        assert.ok(!assessTurn(task,'el pato').right);
+      if(mode==='gap' && !pack.social[0].pool.includes(task.card)){
+        const origin=pack.rows.find(r=>r.es===task.row.es);
+        assert.deepEqual(new Set(options),new Set(origin.options.filter(x=>allowed.has(x))));
+        assert.ok(assessTurn(task,task.row.answer).right);
+        assert.ok(!assessTurn(task,'el perro').right);
       }else assert.equal(options.length,Math.min(4,foundation));
       assert.ok(options.every(answer=>allowed.has(answer)));
       flow.record(task,'right');

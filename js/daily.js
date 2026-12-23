@@ -79,7 +79,7 @@ const meals=[
 const routine=[
   ['despertar','réveiller','to wake someone up','No quiero despertar a mi hermana.','Je ne veux pas réveiller ma sœur.','El ruido me despierta.','Le bruit me réveille.','« Despertar a alguien » veut dire réveiller quelqu’un. Pour se réveiller, dis « despertarse ».',[null,2]],
   ['doler','faire mal','to hurt','Me duele la cabeza.','J’ai mal à la tête.','Me duelen las piernas.','J’ai mal aux jambes.','La partie du corps détermine l’accord. « Me duele » au singulier, « me duelen » au pluriel.',[2,4]],
-  ['la cabeza','la tête','head','Me duele la cabeza después de correr.','J’ai mal à la tête après avoir couru.','¿Te duele la cabeza?','Tu as mal à la tête ?'],
+  ['la cabeza','la tête','head','Me duele la cabeza después de correr.','J’ai mal à la tête après avoir couru.','¿Te duele la cabeza?','Tu as mal à la tête ?','Dis « me duele la cabeza » pour parler d’un mal de tête.'],
   ['el cuerpo','le corps','body','Me duele todo el cuerpo.','J’ai mal partout.','Mi cuerpo necesita descansar.','Mon corps a besoin de repos.'],
   ['la cama','le lit','bed','Todavía estoy en la cama.','Je suis encore au lit.','Me voy a la cama.','Je vais me coucher.'],
   ['el baño','les toilettes','bathroom','¿Dónde está el baño?','Où sont les toilettes ?','¿Puedo usar el baño?','Je peux utiliser les toilettes ?'],

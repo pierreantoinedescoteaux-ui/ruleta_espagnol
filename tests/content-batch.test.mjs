@@ -216,7 +216,10 @@ test('only explicitly reviewed nouns enter a foundation, with exact bilingual ex
 });
 
 for(const i of [19,20]){
-  const group=pack(i), original=practicePack(baseTopics[i],group.id);
+  // Exercise the original 8 → 20 migration here. The larger 1.55 expansion
+  // has its own 20 → 41 restore coverage in category-wave.test.mjs.
+  const group=practicePack({...topics[i],items:topics[i].items.slice(0,20)},'theme-'+i);
+  const original=practicePack(baseTopics[i],group.id);
   const incoming=group.items.slice(original.items.length);
   test(group.title+' · translated examples, search, targeted practice and independent review use the same meanings',()=>{
     const st=load(), course=progression(group,st);
