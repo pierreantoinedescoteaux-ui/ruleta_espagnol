@@ -1855,8 +1855,10 @@ def palabras(page,url):
     }""")
     page.reload()
     page.wait_for_selector('#memory-play')
-    assert page.inner_text('#memory-size')=='5 mots'
+    assert page.text_content('#memory-size')=='5 mots'
     more_activities(page)
+    assert page.is_visible('#memory-size')
+    assert page.inner_text('#memory-size')=='5 mots'
     page.click('#my-words')
     assert page.inner_text('.words-total strong')=='5 mots'
     page.click('.words-view [data-view="all"]')
@@ -1924,6 +1926,9 @@ def memoria(page,url):
     }""")
     page.reload()
     page.wait_for_selector('#memory-play')
+    assert page.text_content('#memory-size')=='4 mots'
+    more_activities(page)
+    assert page.is_visible('#memory-size')
     assert page.inner_text('#memory-size')=='4 mots'
     page.click('#memory-play')
     page.click('.word-review')
