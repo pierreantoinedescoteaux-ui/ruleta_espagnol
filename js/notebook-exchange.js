@@ -10,17 +10,18 @@ const snapshot=c=>Object.fromEntries(fields.map(k=>[k,c[k] || '']));
 const cards=book=>[...book.cards,...(book.drafts || [])];
 const issue=()=>{throw new Error('Fichier de compléments invalide.')};
 
-export function notebookQueue(book){
+export function notebookQueue(book,{includeComplete=false}={}){
   return cards(book).flatMap(c=>{
     const missing=metadataGaps(c);
-    return missing.length?[{id:c.id,current:snapshot(c),missing,fill:{}}]:[];
+    const origin=c.sourceWord?'dictionary':'personal';
+    return missing.length || includeComplete ? [{id:c.id,origin,current:snapshot(c),missing,fill:{}}]:[];
   });
 }
 
-export function handoff(book,reports){
+export function handoff(book,reports,options){
   const feedback=reports.map(({id,date,rating,version,screen,prompt,ref,note})=>
     ({id,date,rating,version,screen,prompt,ref,note}));
-  return {format,feedback,words:notebookQueue(book)};
+  return {format,feedback,words:notebookQueue(book,options)};
 }
 
 export function reviewAdditions(book,file){

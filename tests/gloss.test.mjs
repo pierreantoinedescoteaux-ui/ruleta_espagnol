@@ -24,7 +24,7 @@ test('all verb forms resolve without flattening ambiguity or accents', () => {
 
 test('single headwords resolve to catalog and personal entries without guessing from phrases', () => {
   assert.ok(localGloss('tinto').includes('un café noir'));
-  assert.deepEqual(localGloss('quokka',[{es:'el quokka',fr:'le quokka'}]),['Mon carnet · le quokka']);
+  assert.deepEqual(localGloss('quokka',[{es:'el quokka',fr:'le quokka'}]),['Mes ajouts · le quokka']);
   assert.deepEqual(localGloss('quokka',[{es:'veo un quokka',fr:'je vois un quokka'}]),[]);
 });
 
@@ -115,7 +115,7 @@ test('disambiguation uses the tapped occurrence and retains the learner’s own 
   assert.deepEqual(read(text,'mañana').lines,['demain']);
   assert.deepEqual(read(text,'mañana',text.lastIndexOf('mañana')).lines,['le matin']);
   assert.deepEqual(readingGloss({word:'paso',before:'a '},[{es:'el paso',fr:'mon allure'}]).lines,
-    ['l’allure / le rythme','Mon carnet · mon allure']);
+    ['l’allure / le rythme','Mes ajouts · mon allure']);
 });
 
 test('duration and frequency readings distinguish time expressions from ordinary verbs', () => {

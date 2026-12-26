@@ -8,12 +8,10 @@ import { allows, flowModes } from './group-practice.js';
 import { wordHints } from './word-hints.js';
 import { playAnswer } from './playback.js';
 import { speak,hasVoice } from './audio.js';
-import { sortDeck, placeWords, verbVocabulary, listWords, wordStates, memoryPack, memorySnapshot } from './memory.js';
+import { sortDeck, placeWords, verbVocabulary, listWords, wordStates, memoryPack, memorySnapshot, reviewableWords } from './memory.js';
 import { openSprint } from './sprint.js';
 import { sprintAvailability } from './sprint-plan.js';
 import { expressPicker, book, bookEntry, openFree, shell } from './free.js';
-import { knownCombination } from './measures.js';
-import { resting } from './review.js';
 import { pauseVoice } from './voice-input.js';
 
 function add(parent,tag,text='',cls=''){
@@ -51,10 +49,11 @@ export function setupMemory(st,save,conjugate){
   }
   function openWords(initial){
     const {dialog,body}=shell('Mes mots','free-book my-words');
-    if(initial?.back)dialog.querySelector('header [aria-label="Fermer"]').onclick=()=>{
-      dialog.close();
-      initial.back();
-    };
+    if(initial?.back){
+      const leave=()=>{dialog.close();initial.back()};
+      dialog.querySelector('header [aria-label="Fermer"]').onclick=leave;
+      dialog.oncancel=event=>{event.preventDefault();leave()};
+    }
     const tools=add(body,'div','','words-tools');
     const views=add(tools,'div','','words-view');
     views.setAttribute('role','group');
@@ -96,14 +95,15 @@ export function setupMemory(st,save,conjugate){
     }
     function select(key,title,options=[]){
       const el=field(key,title,[['',title],...options]);
-      const menu=multiSelect(el,key==='kind'?['word']:[],render,document,{direct:true,tri:true});
+      const menu=multiSelect(el,key==='kind'?['word']:[],render,document,
+        {direct:true,tri:true,search:['unit','theme','family'].includes(key)});
       menus.set(key,{el,menu});
     }
     select('pos','Type');
     select('unit','Unité');
     select('score','Score',[['0','0 à 24 %'],['25','25 à 49 %'],['50','50 à 74 %'],['75','75 à 99 %'],['100','100 %']]);
     select('band','Progression',[...wordStates.slice(0,4).map((name,i)=>[i,name]),['known','Je connais'],['sprint','Prêt pour le Sprint']]);
-    select('scope','Collection',[['owned','Vus, carnet et favoris'],['favorite','★ Favoris'],['personal','Carnet'],
+    select('scope','Collection',[['owned','Vus, ajouts et favoris'],['favorite','★ Favoris'],['personal','Mes ajouts'],
       ['course','Cours'],['conjugable','Verbes à conjuguer']]);
     select('mark','Mes coches',[['known','✓ Assez bien'],['mastered','✓✓ Maîtrisé'],['none','Sans coche']]);
     select('family','Domaine');
@@ -257,12 +257,14 @@ export function setupMemory(st,save,conjugate){
         render();
         dialog.scrollTop=body.scrollTop=0;
       };
-      practise.hidden=!items.length;
-      const studyPool=view==='seen' && !narrowed && !search.value.trim() ? fresh.map(row=>row.card) : [];
+      const automatic=view==='seen' && !narrowed && !search.value.trim();
+      const targets=automatic?reviewableWords(st,items):items;
+      practise.hidden=!targets.length;
+      const studyPool=automatic ? fresh.map(row=>row.card) : [];
       practise.onclick=()=>{
         dialog.close();
         const verbs=rows.every(row=>row.pos==='Verbe' && !row.card.es.includes(' '));
-        start({...memoryPack(st,items,'Mes mots'),studyPool,...(verbs?{infinitives:true,rows:[],social:[]}:{})});
+        start({...memoryPack(st,targets,'Mes mots'),studyPool,...(verbs?{infinitives:true,rows:[],social:[]}:{})});
       };
       sprint.hidden=editing || !sprintAvailability(items,st).available;
       sprint.onclick=()=>{dialog.close();openSprint({title:'Mes mots',items,studyPool},st,save)};
@@ -271,7 +273,7 @@ export function setupMemory(st,save,conjugate){
         add(list,'p',view==='seen' && !search.value && !narrowed ?
           'Aucun mot vu pour le moment.' : 'Aucun résultat');
         if(view!=='all' && listWords(inventory,scope,search.value,band,options).length)
-          add(list,'button','Voir le catalogue').onclick=()=>{view='all';render()};
+          add(list,'button',scope.includes('personal')?'Voir aussi mes ajouts non vus':'Voir le catalogue').onclick=()=>{view='all';render()};
         else if(singles && listWords(inventory,scope,search.value,band,{...options,kind:[]}).length)
           add(list,'button','Inclure les expressions et les phrases').onclick=()=>{
             menus.get('kind').menu.refresh([]);
@@ -314,6 +316,7 @@ export function setupMemory(st,save,conjugate){
             describe();
           }
           const {entry,summary,copy}=bookEntry(list,card,st,save,{title:'Mes mots',draw:update});
+          if(row.personal)add(copy,'small','Mon ajout','personal-tag');
           const meta=entry.querySelector(':scope > small') || document.createElement('small');
           summary.after(meta);
           describe();
@@ -375,7 +378,8 @@ export function setupMemory(st,save,conjugate){
       }
       const modes=add(body,'div','','memory-modes');
       if(items.length){
-        button(modes,'Réviser',()=>start(pack));
+        const ready=reviewableWords(st,items);
+        if(ready.length)button(modes,'Réviser',()=>start({...memoryPack(st,ready),studyPool:fresh}));
         button(modes,'Mots + rappel',()=>start({...pack,selectedModes:['words','recall']},'mix'));
         for(const mode of ['words','recall','full','talk']){
           if(allows(pack,items,mode))button(modes,mode==='full'?'Phrases':flowModes[mode].label,()=>start(pack,mode));
@@ -393,8 +397,8 @@ export function setupMemory(st,save,conjugate){
   document.getElementById('my-words').onclick=openWords;
   function review(back){
     const {items}=memorySnapshot(st);
-    const ready=items.filter(c=>!resting(st,c) && !knownCombination(st,c));
-    if(items.length)start({...memoryPack(st,ready.length?ready:items),back});
+    const ready=reviewableWords(st,items);
+    if(ready.length)start({...memoryPack(st,ready),back});
     else openWords({back});
   }
   function reviewVerbs(back){

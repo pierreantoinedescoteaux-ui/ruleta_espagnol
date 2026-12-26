@@ -41,3 +41,32 @@
 .word-home .quiz-body .word-library {background:none;color:var(--teal);border:1px solid currentColor}
 .word-home .word-library span {float:right}
 .word-home .quiz-body button:disabled {opacity:.55}
+
+/* One next destination above the fold. The chapter and filter controls
+   open only when the learner wants to change the suggestion. */
+.word-home .quiz-body {gap:9px;padding:clamp(12px,4vw,20px)}
+.word-home .quiz-body>* {min-width:0}
+.word-home .word-totals {padding:1px 4px 5px}
+.word-totals>div,.word-heading {display:flex;gap:6px;align-items:baseline;font-size:15px;font-weight:800}
+.word-totals b {font-size:20px;font-weight:950}
+.word-strong {margin-left:auto;color:var(--teal)}
+.word-home progress {display:block;width:100%;height:8px;appearance:none;overflow:hidden;border:0;border-radius:9px;background:#e8e2d7;margin-top:5px}
+.word-home progress::-webkit-progress-bar {background:#e8e2d7}
+.word-home progress::-webkit-progress-value {background:var(--teal);border-radius:9px}
+.word-home progress::-moz-progress-bar {background:var(--teal)}
+.word-home .word-theme {gap:8px;padding:10px 12px 12px}
+.word-heading {align-items:center;justify-content:space-between;color:var(--teal);font-weight:900}
+.word-heading>span {flex:1}
+.word-home .word-heading button.verb-select {max-width:49%;font-size:15px;min-height:44px;padding:6px 9px;white-space:nowrap;background:#ddf2ee;color:#07584e}
+.word-home .word-heading button[data-excluding=true] {background:#ffe3dd;color:#8b2c36}
+.word-home .quiz-body .word-current {background:none;color:var(--plum);text-align:left;padding:0 3px;line-height:1.15}
+.word-current span {display:block;font-size:clamp(20px,5vw,24px);font-weight:950}
+.word-current small {color:#705665;font-weight:800}
+.word-home .quiz-body .word-tools .word-similar {background:#ffe1ca;color:#73351f}
+.word-home .word-routes button {padding:9px 4px;font-size:16px}
+.word-message {font-size:15px;font-weight:800}
+.word-message:empty {display:none}
+.word-chapters summary {padding:11px 4px;min-height:44px;font-weight:900;color:var(--teal);cursor:pointer}
+.word-home .word-chapters button {background:transparent;text-align:left;color:var(--plum);font-size:15px}
+.word-contrast {background:#fff0ce;color:#612e24;padding:10px 12px;border-radius:12px;margin:8px 0;line-height:1.35;font-size:17px}
+.word-contrast b {display:block;font-size:14px;color:#873c27}

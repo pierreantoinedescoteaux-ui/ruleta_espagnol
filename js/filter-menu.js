@@ -13,14 +13,14 @@ const summaries={
   pattern:'types',tense:'temps',flowTense:'temps',flowInf:'verbes',
   'regular-tense':'temps','tense-pick':'temps','set-pick':'objectifs',
   'words-scope':'collections','words-band':'états','words-pos':'types','words-theme':'thèmes',
-  'words-unit':'unités','words-kind':'formats','tier-level':'niveaux','tier-kind':'types',
+  'word-unit':'thèmes','words-unit':'unités','words-kind':'formats','tier-level':'niveaux','tier-kind':'types',
 };
 const same=(a,b)=>a.length===b.length && a.every((v,i)=>v===b[i]);
 
 // The native field remains the single-value interface for saved routes and
 // change events. Direct entry opens the checklist without an extra menu.
 export function multiSelect(field,initial,onChange,doc=field.ownerDocument,
-  {direct=false,required=false,tri=false,excluded=[],encode,exclusive}={}) {
+  {direct=false,required=false,tri=false,excluded=[],encode,exclusive,search=false}={}) {
   const expand=doc.createElement('option');
   expand.value='__more__';
   expand.textContent='＋ Plusieurs…';
@@ -105,6 +105,34 @@ export function multiSelect(field,initial,onChange,doc=field.ownerDocument,
       panel.append(help);
     }
     const picks=doc.createElement('div');
+    if(search){
+      panel.classList.add('choice-search');
+      const input=doc.createElement('input');
+      input.type='search';
+      input.placeholder='Rechercher…';
+      input.setAttribute('aria-label','Rechercher · '+title);
+      input.autocomplete='off';
+      const empty=doc.createElement('p');
+      empty.setAttribute('role','status');
+      empty.hidden=true;
+      empty.textContent='Aucun résultat';
+      panel.append(input,empty);
+      // Hide labels only. Picks outside the current query remain selected
+      // until the learner clears them or cancels this whole edit.
+      const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+      const labels=options.map(o=>fold(o.textContent));
+      input.oninput=()=>{
+        const terms=fold(input.value).trim().split(/\s+/);
+        let count=0;
+        labels.forEach((text,index)=>{
+          const matches=terms.every(term=>text.includes(term));
+          picks.children[index].hidden=!matches;
+          if(matches)count++;
+        });
+        picks.scrollTop=0;
+        empty.hidden=!!count;
+      };
+    }
     picks.className='verb-options';
     panel.append(picks);
     const actions=doc.createElement('div');

@@ -320,3 +320,10 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R166. Track a meaning at its first successful unassisted quiz or recall. Filter by one or more themes or include all words. A self-mark, a whole phrase and a retry of an already learned word must not generate new credit. Practice the selected scope.
 - R167. Estimate daily work from the actual remaining course objectives through A1, A2 or the B1 preview, including the local deadline. Distinct situations for the same skill count once. Show the estimate, preserve today's target, recalculate tomorrow and handle expired or finished plans.
 - R168. A compact widget displays completion and streak inside the app. A launcher shortcut opens the same view. A live external Android widget remains a separate platform request.
+
+## Mots proches and word routes · 1.62.0
+
+- R169. Reuse the bilingual word inventory, including local cards. Prefer larger groups of seen words. A known word can introduce unfamiliar neighbours. Teach before quizzing and offer recall or a new group. Similar spelling alone cannot justify accepting a substitution.
+- R170. Show both translations for a clear Spanish mix-up. Preserve accent, typo and accepted-answer rules. Distinguish *la cara* from an ambiguous *cara* without a cue.
+- R171. Three independent productions of the same meaning in any mix of recall, sentence and dialogue earn a break. Recheck eligibility before drawing again. A review can graduate from one quiz to one recall without cycling through all the parked items.
+- R172. Words shows counts and the next topic before any picker. Keep a single theme per round within included and excluded themes. Show local additions inline, keep missing translations as drafts and preserve private opt-in export and reviewed import.

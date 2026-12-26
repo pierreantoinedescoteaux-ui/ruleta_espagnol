@@ -101,7 +101,7 @@ test('personal glosses stay visible without overwriting reviewed senses or mergi
   add('el paso','mon allure');
   add('el quokka','le quokka');
   const text='A paso suave con el quokka.';
-  assert.deepEqual(tap(text,'paso',false,cards).lines,['l’allure / le rythme','Mon carnet · mon allure']);
+  assert.deepEqual(tap(text,'paso',false,cards).lines,['l’allure / le rythme','Mes ajouts · mon allure']);
   assert.equal(tap(text,'quokka',false,cards).card,cards[1]);
   assert.ok(sentenceCards(st,text).includes(cards[1]));
   add('el quokka','autre sens personnel');

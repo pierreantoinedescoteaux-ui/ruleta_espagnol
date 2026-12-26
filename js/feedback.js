@@ -190,25 +190,28 @@ export function connectNotebook(st,persist){
         return false;
       }
       document.dispatchEvent(new Event('wordschange'));
+      document.dispatchEvent(new Event('inventorychange'));
       return true;
     }
   };
 }
 function notebookPanel(body,visible,render){
   if(!privateBook)return;
-  const pending=notebookQueue(privateBook.read());
-  if(!pending.length)return;
+  const additions=notebookQueue(privateBook.read(),{includeComplete:true});
+  if(!additions.length)return;
+  const pending=additions.filter(item=>item.missing.length);
   const section=element('details','','feedback-carnet');
-  const title=element('summary','Carnet à compléter · '+pending.length);
-  const info=element('p','Ce fichier contient les retours affichés et les fiches incomplètes, sans tes notes de vocabulaire ni tes scores.');
+  const title=element('summary','Retours + mes ajouts · '+additions.length);
+  const info=element('p','Inclus dans le fichier JSON · les retours affichés et les fiches choisies, sans tes notes personnelles ni tes scores.');
   const labels={pos:'nature',fr:'traduction',en:'anglais',tags:'mots-clés',category:'catégorie',
     gender:'genre',example:'exemple',translation:'traduction de l’exemple'};
   const list=element('ul');
   for(const item of pending)list.append(element('li',item.current.es+' · '+item.missing.map(field=>labels[field]).join(', ')));
   const status=element('p');
   status.setAttribute('role','status');
-  const download=button('Retours + fiches · JSON',()=>{
-    const blob=new Blob([JSON.stringify(handoff(privateBook.read(),visible()),null,2)],{type:'application/json'});
+  function download(includeComplete){
+    const file=handoff(privateBook.read(),visible(),{includeComplete});
+    const blob=new Blob([JSON.stringify(file,null,2)],{type:'application/json'});
     const a=element('a');
     a.download='ruleta-carnet-'+new Date().toISOString().slice(0,10)+'.json';
     a.href=URL.createObjectURL(blob);
@@ -216,7 +219,7 @@ function notebookPanel(body,visible,render){
     a.click();
     a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-  },'feedback-main');
+  }
   const input=element('input');
   input.type='file'; input.accept='.json,application/json'; input.hidden=true;
   const load=button('Importer les compléments',()=>input.click());
@@ -248,11 +251,15 @@ function notebookPanel(body,visible,render){
           saved.setAttribute('role','status');
           body.prepend(saved);
           body.closest('dialog').scrollTop=0;
-        }catch{status.textContent='Aucune modification enregistrée. Vérifie le carnet et le stockage.'}
+        }catch{status.textContent='Aucune modification enregistrée. Vérifie tes ajouts et le stockage.'}
       },'feedback-main'));
-    }catch{status.textContent='Fichier non reconnu ou incompatible. Ton carnet reste intact.'}
+    }catch{status.textContent='Fichier non reconnu ou incompatible. Tes ajouts restent intacts.'}
   };
-  section.append(title,info,list,download,load,input,status,preview);
+  section.append(title,info);
+  if(pending.length)section.append(list,button('Retours + fiches à compléter · '+pending.length,()=>download(false),'feedback-main'));
+  if(pending.length<additions.length)section.append(button('Retours + tous mes ajouts · '+additions.length,()=>download(true),
+    pending.length?'feedback-all':'feedback-main feedback-all'));
+  section.append(load,input,status,preview);
   body.append(section);
 }
 

@@ -89,30 +89,26 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
       option.value=cell.tense;
       pick.append(option);
     }
+    const tests=node('details','placement-options');
     const actions=node('div','regular-actions');
+    tests.append(node('summary',null,'Test de niveau'),
+      node('p','test-note','Les 3 familles · 15 formes. Passe à la suite avec 14 bonnes réponses sans aide.'),actions);
     function render(){
       actions.replaceChildren();
-      if(card)actions.append(button('selected-family',
-        'Pratiquer '+card.label+' · '+(selected.length>1?selected.length+' temps':pick.selectedOptions[0].textContent),
-        ()=>startRegular(selected,back,false,card.id)));
-      let tests=actions;
-      if(selected.length>1){
-        tests=node('details','placement-options');
-        tests.append(node('summary',null,'Tester les 3 familles · choisir un temps'));
-        actions.append(tests);
-      }
       for(const tense of selected){
         const cell=regular[0].cells.find(c=>c.tense===tense);
-        const label=selected.length>1 ? tenseName(cell) : 'Tester les 3 familles · '+tenseName(cell);
-        const test=button('verb-assessment',label,()=>startRegular(tense,back,true));
+        const test=button('verb-assessment','Tester · '+tenseName(cell),()=>startRegular(tense,back,true));
         test.dataset.assess=tense;
-        tests.append(test);
+        actions.append(test);
       }
     }
-    area.append(node('span','tense-label','Temps à pratiquer'),pick,
-      button('play-regular','Pratiquer les 3 familles',()=>playRegular(selected)),
-      button('all-regular','Voir le tableau',()=>startRegular(selected,back)),
-      actions,node('p','test-note','Test de 15 formes. Avec 14 bonnes réponses sans aide, passe à la suite.'));
+    const together=button('play-regular','Pratiquer les 3 familles',()=>playRegular(selected));
+    if(card){
+      area.append(button('play-regular selected-family','Pratiquer '+card.label,()=>playRegular(selected,card.id)),pick);
+      together.className='compare-regular';
+      area.append(together);
+    }else area.append(together,pick);
+    area.append(button('all-regular','Voir le tableau',()=>startRegular(selected,back)),tests);
     host.append(area);
     multiSelect(pick,selected,next=>{selected=next;render()},document,{direct:true,required:true});
     render();
@@ -169,14 +165,17 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
   }
   function home() {
     header('Verbes');
-    if(next)host.append(button('verb-continue',next.label,next.run));
+    if(next){
+      const resume=button('verb-continue',next.label,next.run);
+      resume.append(node('span',null,next.detail));
+      host.append(resume);
+    }
     const options=node('div','verb-tools');
-    options.append(node('h3',null,'Séances conseillées'));
+    if(review)options.append(button('all-review','Réviser mes conjugaisons',review));
     options.append(button('verb-meaning-play','Sens des verbes',()=>{
       host.closest('dialog')?.close();
       document.dispatchEvent(new Event('verbvocabulary'));
     }));
-    if(review)options.append(button('all-review','Réviser mes verbes',review));
     const choices=node('div','verb-suggestions');
     for (const c of suggestions) {
       const b=button('verb-next-step',null,()=>lesson(c,home));
@@ -185,7 +184,9 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
         node('b',null,label(c)+' · '+tenseName(c)),node('span','arrow','›'));
       choices.append(b);
     }
-    host.append(options,choices,node('h3',null,'Verbes réguliers'),tileGrid(regular));
+    const ideas=node('details','verb-ideas');
+    ideas.append(node('summary',null,'Autres séances conseillées'),choices);
+    host.append(options,node('h3',null,'Verbes réguliers'),tileGrid(regular));
     regularTools(home);
     host.append(node('h3',null,'Verbes irréguliers'));
     if (active.length) host.append(tileGrid(active));
@@ -194,7 +195,7 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
       more.append(node('summary',null,'À découvrir · '+unseen.length),tileGrid(unseen,true));
       host.append(more);
     }
-    host.append(button('compose','Choisir mes verbes et mes temps  ›',()=>compose(home)),
+    host.append(ideas,button('compose','Choisir mes verbes et mes temps  ›',()=>compose(home)),
       button('open-uses','Verbes en contexte  ›',()=>import("./independent-ui.js").then(m=>m.openObjectives(st,true))));
   }
   home();

@@ -325,7 +325,7 @@ export function localGloss(word, cards = []) {
   const key = normalize(word);
   const values = new Set(entries.get(key));
   for (const card of cards) {
-    if (headword(card.es) === key) values.add('Mon carnet · ' + card.fr);
+    if (headword(card.es) === key) values.add('Mes ajouts · ' + card.fr);
   }
   return [...values];
 }
@@ -349,7 +349,7 @@ export function readingGloss({word,before='',after=''}, cards=[]) {
   const {hint,card,determined,readings}=wordReading({word,before,after},cards);
   if(readings)return {lines:readings,hint,card};
   const lines = localGloss(word,cards);
-  const personal=lines.filter(line=>line.startsWith('Mon carnet · '));
+  const personal=lines.filter(line=>line.startsWith('Mes ajouts · '));
   if(hint)return {lines:[hint.fr,...personal],hint,card};
   const entry = nouns.get(key);
   const verb = verbForms.has(key) || key==='suelo';

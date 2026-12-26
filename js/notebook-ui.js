@@ -2,7 +2,7 @@ import { resolveVerb } from './verb-roster.js';
 import { categoryHint } from './library.js';
 import { lookup, exactSenses, credits, licenseURL, sourceURL, historyURL } from './dictionary.js';
 
-import { catalogSense, classes, wordMatches } from './notebook.js';
+import { assignedCategory, catalogSense, classes, wordMatches } from './notebook.js';
 import { uniqueCards } from './catalog.js';
 import { metadata } from './taxonomy.js';
 import { genderFor } from './word-hints.js';
@@ -172,7 +172,7 @@ export function editWord({ card, categories = [], initial = {}, cards = [], open
   notice.setAttribute('role','status');
   fields.append(notice);
   const saveButton = form.querySelector('.notebook-save');
-  const origin = item => item.id?.startsWith('mine-') ? 'Mon carnet' : 'Lexique';
+  const origin = item => item.id?.startsWith('mine-') ? 'Mes ajouts' : 'Lexique';
   function checkWord() {
     const matches = wordMatches({es:es.value, fr:fr.value, pos:pos.value}, card, cards);
     const linked=catalogSense({es:es.value,fr:fr.value,pos:pos.value});
@@ -180,7 +180,7 @@ export function editWord({ card, categories = [], initial = {}, cards = [], open
       (m.exact || linked && keyFor(m.item)===keyFor(linked)));
     const exact=!!duplicate || !!matches[0]?.exact;
     const shared=linked && !duplicate && !card?.fr;
-    saveButton.textContent=shared?'Ajouter à mon carnet':!fr.value.trim() && !card?.fr?'Garder le brouillon':'Enregistrer';
+    saveButton.textContent=shared?'Ajouter à mes mots':!fr.value.trim() && !card?.fr?'Garder le brouillon':'Enregistrer';
     saveButton.disabled = exact && !shared;
     if(duplicate)matches.unshift(duplicate);
     notice.replaceChildren();
@@ -215,10 +215,10 @@ export function editWord({ card, categories = [], initial = {}, cards = [], open
   pos.add(new Option('À préciser',''));
   classes.forEach(type => pos.add(new Option(type, type)));
   if (classes.includes(values.pos)) pos.value = values.pos;
-  const category = field(pair, 'category', 'Catégorie', values.category, { limit: 48, placeholder: 'À classer' });
+  const category = field(pair, 'category', 'Catégorie', assignedCategory(values.category), { limit: 48, placeholder: 'Facultatif' });
   const list = document.createElement('datalist');
   list.id = 'notebook-categories-' + sequence;
-  categories.forEach(name => list.append(new Option(name, name)));
+  categories.filter(assignedCategory).forEach(name => list.append(new Option(name, name)));
   category.setAttribute('list', list.id);
   fields.append(pair, list);
   const noun=document.createElement('label');
@@ -246,7 +246,7 @@ export function editWord({ card, categories = [], initial = {}, cards = [], open
   // All suggestions are editable. Only replace automatic fields when a
   // different meaning is chosen, never an inherited or hand-written value.
   const auto=new Set(['fr','pos','gender','category','en','tags','example','translation','tip']
-    .filter(name=>!form.elements[name].value || name==='category' && category.value==='À classer'));
+    .filter(name=>!form.elements[name].value));
   let options=[];
   function suggest(chosen){
     const possible=auto.has('fr') ? options :

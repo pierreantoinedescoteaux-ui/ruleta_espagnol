@@ -69,7 +69,7 @@ test('personal categories and the overall unit share the reviewed sense, adaptiv
   assert.deepEqual(matches,[bag]);
   assert.throws(()=>createCard({...bag,es:publicCard.es,fr:publicCard.fr},null,[bag,...uniqueCards],{allowCatalog:true}));
   const map=mapTopics(st);
-  assert.deepEqual(map.at(-1),{id:'mine:',title:'Mon carnet',count:1});
+  assert.deepEqual(map.at(-1),{id:'mine:',title:'Mes ajouts',count:1});
   assert.ok(!map.some(row=>['collection-course','collection-emotions'].includes(row.id)));
   assert.equal(new Set(map.map(row=>row.id)).size,map.length);
   for(const row of map)assert.equal(topicEntry(row.id,st).topic.title,row.title);

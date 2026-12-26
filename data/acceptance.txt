@@ -237,3 +237,7 @@ R165 learning-goals daily-goal @learning_goals @minimal_settings
 R166 learning-goals evidence @learning_goals @express_words
 R167 learning-goals objective-transfer @learning_goals @independent
 R168 learning-goals @learning_goals
+R169 similar journeys @lookalikes
+R170 similar correction @lookalikes
+R171 adaptive-review strength @mixed_recall
+R172 library-edit notebook-exchange filters @notebook @personal_words @notebook_handoff @lookalikes

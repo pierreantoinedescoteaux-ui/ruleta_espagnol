@@ -613,16 +613,15 @@ def notebook(page, url):
     page.locator('.find-result').first.click()
     assert page.inner_text('.lex-target .personal-note')=='• pie\n• pies'
     page.click('a[data-v=lexicon]')
-    assert page.locator('.personal-tile').count()==2
+    assert not page.locator('.personal-tile, .personal-start').count()
     page.click('.lex-toggle')
     page.fill('#lex-query','Cali')
     assert '¡De una!' in page.inner_text('.lex-results')
-    page.fill('#lex-query','')
-    page.locator('.personal-tile').last.click()
-    page.click('.lex-results summary')
+    page.fill('#lex-query','mochila')
+    page.locator('.lex-results details:has(.personal-tag) summary').first.click()
     page.once('dialog',lambda dialog: dialog.accept())
-    page.click('.note-remove')
-    assert page.locator('.personal-tile').count()==1
+    page.click('.lex-results details[open] .note-remove')
+    assert len(page.evaluate("JSON.parse(localStorage['ruleta.v1']).notebook.cards"))==1
     assert page.evaluate('document.body.scrollWidth <= innerWidth')
 
 
@@ -3009,6 +3008,10 @@ def verb_wall(page,url):
     page.goto(url)
     page.click('#choose')
     assert page.locator('.verb-next-step').count()==3
+    assert page.locator('.verb-next-step:visible').count()==0
+    assert 'Présent' in page.inner_text('#drill .verb-continue')
+    assert page.is_visible('#drill .play-regular')
+    assert page.is_hidden('#drill .verb-assessment')
     assert page.locator('.verb-tiles:not(.dormant) .verb-ring').count()==3
     assert not page.is_visible('.verb-tile[data-group=tener]')
     assert page.locator('#drill').evaluate('d=>d.scrollWidth<=d.clientWidth')
@@ -3061,6 +3064,7 @@ def verb_wall(page,url):
     }""")
     page.reload()
     page.click('#choose')
+    page.click('.verb-ideas summary')
     page.click('.verb-next-step[data-open-skill="-ar|pret"]')
     assert page.inner_text('.verb-people .weak')=='tú'
     page.click('.wall .go')
@@ -3549,7 +3553,9 @@ def verb_resume(page,url):
     page.goto(url)
     page.click('#choose')
     practice_filter(page,'regular-tense','pres','pret')
-    assert page.locator('.verb-assessment').count()==2
+    page.click('#drill .placement-options summary')
+    assert page.locator('.verb-assessment:visible').count()==2
+    page.click('#drill .placement-options summary')
     practice_filter(page,'regular-tense','pret')
     page.click('#drill .all-regular')
     assert '-ER / -IR' in page.inner_text('#drill .conjugation[open] thead')
@@ -3728,7 +3734,7 @@ def notebook_handoff(page,url):
     assert card['category']=='Maison' and card['note']=='hidden' and state()['xp']==321
     page.goto(url+'#carte')
     page.click('[data-path="mine:"]')
-    assert 'Mon carnet' in page.inner_text('.subject-home[open] header')
+    assert 'Mes ajouts' in page.inner_text('.subject-home[open] header')
 
 
 def personal_words(page, url):
@@ -3759,7 +3765,8 @@ def personal_words(page, url):
     assert state()['notebook']['cards'][0]['id'] == draft['id']
     assert not state()['notebook'].get('drafts')
     page.click('.lex-back')
-    page.click('.personal-start')
+    page.click('#tabs [data-v=map]')
+    page.click('[data-path="mine:"]')
     page.click('.lobby-start')
     if page.is_visible('.free-round .study-ready'):
         assert 'trancón' in page.inner_text('.free-round')
@@ -3771,6 +3778,7 @@ def personal_words(page, url):
     assert state()['evidence'][draft['id']]['recalled']
     page.click('.free-round .shell-back')
     page.click('.subject-home header [aria-label=Fermer]')
+    page.click('#tabs [data-v=lexicon]')
 
     page.click('.add-word')
     page.fill('[name=es]', 'mochila')
@@ -3815,15 +3823,28 @@ def map_music(page,url):
         value = 'true' if expected else 'false'
         page.wait_for_selector(f'#plaza-music[aria-pressed="{value}"]',state='attached')
     active(True)
-    page.wait_for_function('tunes[0]?.seconds > 36 && tunes[0].seconds < 36.2')
+    page.wait_for_function('tunes[0]?.seconds > 42 && tunes[0].seconds < 42.2')
+    page.click('#tabs [data-v=lexicon]')
+    page.click('.lex-learn')
+    page.click('.word-heading .verb-select')
+    page.click('dialog.verb-choice .cancel')
+    page.click('.word-home .shell-back')
+    active(True)
+    assert page.evaluate('tunes.length===1')
+    page.click('#tabs [data-v=settings]')
+    page.click('[aria-controls=prefs-audio]')
+    page.select_option('[data-k=worldTheme]','journey')
+    page.click('[aria-controls=prefs-audio]')
+    page.click('#tabs [data-v=home]')
+    page.wait_for_function('tunes[1]?.seconds > 36 && tunes[1].seconds < 36.2 && tunes[1].offset>0')
     page.wait_for_timeout(220)
     page.click('#tabs [data-v=map]')
     page.wait_for_selector('.unit-head')
     active(True)
-    page.wait_for_function('tunes[1]?.seconds > 42 && tunes[1].seconds < 42.2 && tunes[1].offset>0')
+    page.wait_for_function('tunes[2]?.seconds > 42 && tunes[2].seconds < 42.2 && tunes[2].offset>0')
     page.click('[data-path=run]')
     page.wait_for_selector('.subject-home')
-    active(False)
+    active(True)
     page.keyboard.press('Escape')
     page.wait_for_selector('[data-path=run]:focus')
     active(True)
@@ -3833,7 +3854,8 @@ def map_music(page,url):
     active(True)
     page.click('#tabs [data-v=lexicon]')
     page.wait_for_selector('.add-word')
-    active(False)
+    active(True)
+    assert page.evaluate('tunes.length===3')
     page.click('#tabs [data-v=map]')
     page.wait_for_selector('.unit-head')
     active(True)
@@ -4421,11 +4443,14 @@ def shared_mastery(page,url):
     page.click('.words-apply')
     page.reload()
     page.click('#memory-play')
-    page.select_option('#word-unit','run')
+    practice_filter(page,'word-unit','run',root='.word-home')
     page.click('.word-guided')
     page.wait_for_selector('.free-round .pass-preview')
     assert 'correr' not in page.locator('.pass-preview b').all_text_contents()
     page.click('.free-round header [aria-label=Fermer]')
+    page.wait_for_selector('.word-home[open]')
+    assert not page.locator('.subject-home[open]').count()
+    page.click('.word-current')
     page.click('.lobby-book')
     practice_filter(page,'tier-mastery','secure',root='.tier-book')
     assert page.locator('.tier-book summary').filter(has_text='correr').first.is_visible()
@@ -4479,8 +4504,8 @@ def practice_routes(page,url):
     assert 'pronoms' in page.inner_text('.free-round header')
     page.reload()
     page.click('#memory-play')
-    assert page.locator('#word-unit optgroup').count()>1
-    page.select_option('#word-unit','theme-25')
+    assert page.locator('.word-chapters button').count()>1
+    practice_filter(page,'word-unit','theme-25',root='.word-home')
     page.click('.word-fast')
     page.wait_for_selector('.express-round .pass-preview .advance-pause')
     assert 'couleurs' in page.inner_text('.express-round header')
@@ -4594,7 +4619,106 @@ def learning_goals(page,url):
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
 
-CHECKS = [learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def lookalikes(page,url):
+    page.set_viewport_size({'width':320,'height':640})
+    page.goto(url+'#accueil')
+    page.wait_for_selector('#memory-play')
+    page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const st=load();
+      st.settings.autoMic=false; st.settings.advanceSeconds=0; st.settings.sound=false;
+      save(st);
+    }""")
+    page.reload()
+    page.click('#tabs [data-v=lexicon]')
+    page.click('.lex-learn')
+    page.click('.word-similar')
+    assert sorted(page.locator('.pass-preview b').all_text_contents())==['llegar','llevar']
+    page.click('.study-ready')
+    def answer(wrong):
+        root=page.locator('.contrast-round[open]')
+        target='llegar' if 'arriver' in root.locator('h2').inner_text() else 'llevar'
+        assert sorted(root.locator('.quiz-choices button').all_text_contents())==['llegar','llevar']
+        pick=('llevar' if target=='llegar' else 'llegar') if wrong else target
+        root.get_by_role('button',name=pick,exact=True).first.click()
+        if wrong:
+            note=root.locator('.word-contrast').inner_text()
+            assert 'arriver' in note and 'emporter' in note
+            assert root.evaluate('e=>e.clientWidth>=e.scrollWidth')
+        root.locator('.quiz-next').click()
+        return target
+    first=answer(True)
+    assert first!=answer(False)
+    assert '1 / 2' in page.inner_text('.round-summary') or '1 sur 2' in page.inner_text('.round-summary')
+    page.locator('.round-result button').filter(has_text='De mémoire').first.click()
+    page.wait_for_selector('.free-round .free-say input')
+    page.click('.free-round .shell-back')
+    page.click('.word-heading .verb-select')
+    panel=page.locator('.verb-choice[open]')
+    assert panel.evaluate('e=>e.offsetHeight<innerHeight && e.offsetWidth<innerWidth')
+    search=panel.locator('[type=search]')
+    search.fill('couleur')
+    panel.locator('[data-option=theme-25]').click()
+    search.fill('course a pied')
+    panel.locator('[data-option=run]').click()
+    panel.locator('[data-option=run]').click()
+    panel.locator('.apply').click()
+    assert 'couleurs' in page.inner_text('.word-current')
+    page.click('.word-heading .verb-select')
+    panel.locator('.clear').click()
+    panel.locator('.cancel').click()
+    assert 'couleurs' in page.inner_text('.word-current')
+    page.click('.word-home .shell-back')
+    assert page.is_visible('#v-lexicon .lex-learn')
+    page.reload()
+    page.click('.lex-learn')
+    page.click('.word-heading .verb-select')
+    assert panel.locator('[data-option=run]').get_attribute('data-state')=='exclude'
+    assert panel.locator('[data-option=theme-25]').is_checked()
+    panel.locator('.cancel').click()
+    page.click('.word-library')
+    page.click('.words-view [data-view="all"]')
+    page.click('.words-toggle')
+    page.click('button.verb-select[data-for=words-theme]')
+    search.fill('gym')
+    panel.locator('input[data-option="Gym"]').click()
+    search.fill('emo')
+    panel.locator('input[data-option="Émotions"]').click()
+    panel.locator('input[data-option="Émotions"]').click()
+    panel.locator('.apply').click()
+    assert 'Sans Émotions' in page.inner_text('.words-active') and 'Gym' in page.inner_text('.words-active')
+
+
+def mixed_recall(page,url):
+    page.goto(url+'#accueil')
+    page.wait_for_selector('#memory-play')
+    page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const {uniqueCards}=await import('./js/catalog.js');
+      const {recordWord,observe}=await import('./js/review.js');
+      const {replyEvidence}=await import('./js/exchange-ui.js');
+      const st=load();
+      st.settings.autoMic=false; st.settings.advanceSeconds=0;
+      const card=es=>uniqueCards.find(c=>c.es===es);
+      for(let i=0;i<2;i++)recordWord(st,card('rojo'),'recalled');
+      replyEvidence(st,{},'Me gusta el rojo.',false);
+      observe(st,card('gustar'),'mastered');
+      recordWord(st,card('verde'),'miss');
+      save(st);
+    }""")
+    page.reload()
+    page.click('#memory-play')
+    assert page.inner_text('.word-review')=='Réviser · 1'
+    page.click('.word-review')
+    assert 'vert' in page.inner_text('.free-round h2')
+    assert page.inner_text('.free-round .flow-progress b')=='0 / 1'
+    page.locator('.free-round .quiz-choices').get_by_text('verde',exact=True).click()
+    page.click('.free-round .quiz-next')
+    assert page.inner_text('.free-round .flow-progress b')=='1 / 2'
+    assert 'vert' in page.inner_text('.free-round h2')
+
+
+CHECKS = [lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

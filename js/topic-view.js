@@ -367,7 +367,12 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0}={})
     if(visit)connections(body,pack,follow);
     const route=view;
     view=null;
-    if(route==='guided')start(null,resume?.guided ? resume : {mode:'words',guided:true});
+    if(route?.guided && route.back){
+      // Direct launch from Mots. Keep the same unit and guided bookmark,
+      // but one Back should return to the actual launching surface.
+      const plan=resume?.guided ? resume : {mode:'words',guided:true};
+      start(null,{...plan,back:()=>{dialog.close();route.back()}});
+    }else if(route==='guided')start(null,resume?.guided ? resume : {mode:'words',guided:true});
     else if(route==='talk' && talks)talks();
     else if(route?.plan)start(null,route.plan);
   }

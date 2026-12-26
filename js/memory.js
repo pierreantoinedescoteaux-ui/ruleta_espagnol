@@ -4,6 +4,7 @@ import { studyCards } from './study-cards.js';
 import { shuffle } from './flow.js';
 import { lookupLabels } from './lookup-index.js';
 import { libraryItems, membership } from './library.js';
+import { assignedCategory } from './notebook.js';
 import { metadata } from './taxonomy.js';
 import { practicePack } from './group-practice.js';
 import { keyFor } from './stars.js';
@@ -16,6 +17,8 @@ import { wordStrength } from './sentence-memory.js';
 import { wordParts } from './word-parts.js';
 import { sentenceTerms } from './sentence-terms.js';
 import { genderFor } from './word-hints.js';
+
+export { reviewableWords } from './adaptive-review.js';
 
 export function memoryGroups(st,items,now=Date.now()){
   const groups=bands.map((title,band)=>({title,band,cards:[]}));
@@ -79,7 +82,9 @@ export function memorySnapshot(st,now=Date.now()){
     const favorite=saved.has(key);
     const known=!!(card.base ? st.settings['rule:'+card.es] : e.known);
     const kind=classify(card.es,pos);
-    const themes=new Set([data.category,data.family,...data.tags]);
+    const category=assignedCategory(data.category) || shared?.category || '';
+    const family=shared?.family || data.family;
+    const themes=new Set([category,family,...data.tags].filter(Boolean));
     const units=new Set(unitIndex.get(key));
     if(shared)for(const title of [shared.category,shared.family,...shared.tags])themes.add(title);
     if(personal)for(const group of membership(card)){
@@ -90,7 +95,7 @@ export function memorySnapshot(st,now=Date.now()){
     const score=seen || wordParts(card).length ? wordStrength(st,card,now) : 0;
     inventory.push({card,personal,favorite,known,pos,themes,units,kind,band,seen,unseen:!seen,
       course:!!original,conjugable,owned:seen || personal || favorite,
-      gender:pos==='Nom' ? genderFor(card) : '', family:data.family,category:data.category,
+      gender:pos==='Nom' ? genderFor(card) : '', family,category,
       score:seen || score ? score : null,
       due:seen ? reviewDate(st,card) : undefined,last:st.wordReview[key]?.last,
       sprint:seen && sprintReady(st,card),mark:!known || card.base ? '' : e.mastered ? 'mastered' : 'known',

@@ -1,6 +1,6 @@
 // Match the local construction, never the first meaning in a search result.
 // These are reviewed Spanish cues. An unknown occurrence can offer translations
-// but cannot award practice evidence. The card may exist only in Mon carnet.
+// but cannot award practice evidence. The card may exist only in Mes ajouts.
 import { keyFor } from './stars.js';
 
 const cues=new Map([
@@ -40,7 +40,7 @@ export function nounReading(key,before,after,catalog,personal){
   const hits=senses.filter(s=>s.right?.test(after) || s.left?.test(before));
   const hint={es:key,pos:'Nom'};
   if(hits.length!==1){
-    const other=choices.filter(c=>!senses.some(s=>equivalent(s,c))).map(c=>'Mon carnet · '+c.fr);
+    const other=choices.filter(c=>!senses.some(s=>equivalent(s,c))).map(c=>'Mes ajouts · '+c.fr);
     return {hint,readings:[...new Set([...senses.map(s=>s.fr),...other])]};
   }
   const [sense]=hits;

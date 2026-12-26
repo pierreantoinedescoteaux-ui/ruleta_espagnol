@@ -385,8 +385,37 @@ test('pause resumes the next beat, while closing makes a new Sprint start on the
 
 const loaded = () => new Promise(resolve=>setImmediate(resolve));
 
-test('the world switches at the same musical position and resumes after a lesson', async t=>{
+test('calm background survives menus and practice without restarting or overriding input', async t=>{
   const {audio,hits,buses,run,timers,ctx} = await fixture(t);
+  audio.configureAudio({worldMusic:true,musicVolume:50});
+  for(const view of ['home','lexicon','lexicon','map','search','settings','play','done']){
+    audio.startPlazaMusic(view);
+    await loaded();
+    run(1);
+  }
+  assert.deepEqual(hits,['calma.mp3']);
+  assert.equal(buses.length,1);
+  assert.equal(timers.size,1);
+  audio.setMicActive(true);
+  assert.equal(buses[0].gain.value,.25);
+  audio.setMicActive(true,{recording:true});
+  assert.equal(buses[0].gain.value,0);
+  audio.setMicActive(false);
+  assert.equal(buses[0].gain.value,.5);
+  audio.configureAudio({worldMusic:true,worldTheme:'upbeat'});
+  audio.startPlazaMusic('lexicon');
+  await loaded();
+  assert.ok(ctx.lastSource.offset>0);
+  audio.startPlazaMusic('map');
+  await loaded();
+  assert.deepEqual(hits,['calma.mp3','camino.mp3']);
+  audio.stopPlazaMusic();
+  assert.equal(timers.size,0);
+});
+
+test('page-dependent music switches at the same musical position and resumes after a pause', async t=>{
+  const {audio,hits,buses,run,timers,ctx} = await fixture(t);
+  audio.configureAudio({worldTheme:'journey'});
   audio.startPlazaMusic('home');
   await loaded();
   assert.ok(ctx.lastSource.loop);
@@ -418,6 +447,7 @@ test('the world switches at the same musical position and resumes after a lesson
 
 test('a late decode cannot restart music after the learner has left',async t=>{
   const {audio,hits,ctx} = await fixture(t);
+  audio.configureAudio({worldTheme:'journey'});
   audio.startPlazaMusic('map');
   audio.stopPlazaMusic();
   await loaded();

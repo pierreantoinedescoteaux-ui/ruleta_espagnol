@@ -1,3 +1,4 @@
+import { showContrast } from './similar.js';
 import { reviewFirst } from './flow.js';
 import { tagFeedback } from './feedback.js';
 import { feedbackExample } from './group-practice.js';
@@ -165,6 +166,7 @@ export function openQuiz(group,st,save,onAttempt) {
         const verdict = add(feedback, 'div', right ? 'Bravo ! ' : 'La bonne réponse est ');
         playAnswer(cue.full || item.source?.es || item.es);
         if (!right) add(verdict, 'b', item.es).lang = group.to || 'es';
+        if (!right && group.to!=='fr')showContrast(feedback,es,item.es);
         if (item.tip) add(feedback, 'p', item.tip);
         if(cue.full)body.querySelector('.word-gap').textContent=cue.full;
         else if (sample) example(feedback, sample);

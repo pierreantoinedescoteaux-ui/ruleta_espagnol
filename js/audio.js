@@ -80,6 +80,7 @@ export function configureAudio(settings) {
   voiceRewards=settings.spokenCheers===true;
   setSound(settings.sound !== false);
   sprintGuitar = settings.sprintGuitar === true;
+  worldTheme = settings.worldTheme;
   sessionEnabled = settings.sessionMusic === true;
   if (!sessionEnabled) stopSessionMusic();
   volume = Number.isFinite(settings.musicVolume) ? Math.max(0, Math.min(100, settings.musicVolume)) / 100 : 0.6;
@@ -232,7 +233,7 @@ function finale(gate) {
 
 // Light instrumental backing for ordinary practice and the classic Sprint.
 const chords = [[45, 60, 64, 67], [38, 60, 65, 69], [43, 59, 62, 65], [36, 59, 64, 67]];
-let onMap = false, worldPosition = 0, sprintPosition = 0;
+let worldTheme, worldSong = 'calma', worldPosition = 0, sprintPosition = 0;
 function arrange({ output, mode, points, index }, time) {
   const bar = Math.floor(index / 8) % 8, step = index % 8;
   const answer = index >= 64 && mode !== 'session';
@@ -339,7 +340,7 @@ function stopTrack(mode) {
 let sprintBeat=0;
 function startTrack(mode, points) {
   if (hidden()) return false;
-  const song = mode === 'world' ? (onMap ? 'calma' : 'camino')
+  const song = mode === 'world' ? worldSong
     : mode === 'sprint' && sprintGuitar ? 'carrera' : null;
   if (track?.mode === mode && !!song === !!track.theme) {
     if (song) track.theme.select(song);
@@ -372,7 +373,8 @@ function activate() {
   startTrack('world', 0);
 }
 export function startPlazaMusic(view = 'home') {
-  onMap = view === 'map';
+  const upbeat = worldTheme==='upbeat' || worldTheme==='journey' && (view==='home' || view==='town');
+  worldSong = upbeat ? 'camino' : 'calma';
   if (hidden() || !(browser.AudioContext || browser.webkitAudioContext)) return false;
   if (browser.navigator?.userActivation?.hasBeenActive === false && !ctx) {
     armed = true;

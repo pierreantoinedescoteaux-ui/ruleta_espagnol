@@ -212,7 +212,6 @@
   color: var(--muted);
   margin-top: 10px;
 }
-#v-lexicon .personal-start,
 #v-lexicon .personal-draft button {
   background: var(--sun);
   border-radius: 14px;
@@ -222,7 +221,6 @@
   font-weight: 800;
   overflow-wrap: anywhere;
 }
-#v-lexicon .personal-start { margin-bottom: 10px }
 .personal-draft { display: flex; gap: 6px; margin-bottom: 10px }
 #v-lexicon .personal-draft button { background: #ffdfce; min-width: 44px }
 #v-lexicon .personal-draft button:first-child { text-align: left; flex: 1 }

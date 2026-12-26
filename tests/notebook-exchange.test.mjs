@@ -52,3 +52,46 @@ test('untrusted files cannot edit a known field, a score or an unrelated sense',
   assert.throws(()=>reviewAdditions(book,{...file,words:[first,first]}));
   assert.throws(()=>reviewAdditions(book,{data:{xp:99}}));
 });
+
+test('the wider opt-in export labels the source, includes complete additions and cannot overwrite them',()=>{
+  const sample=fixture();
+  const imported=createCard({es:'mochila',fr:'sac à dos',pos:'Nom',category:'Voyages',gender:'f',
+    tags:'Bagages',en:'backpack',example:'Una mochila azul.',translation:'Un sac à dos bleu.',
+    source:'mochila',note:'private'},null,[]);
+  const book=updateNotebook(sample,[...sample.cards,...sample.drafts,imported]);
+  assert.equal(handoff(book,[]).words.length,2);
+  const file=handoff(book,[],{includeComplete:true});
+  assert.equal(file.words.length,3);
+  assert.ok(!JSON.stringify(file).includes('private'));
+  const complete=file.words.find(row=>row.id===imported.id);
+  assert.equal(complete.origin,'dictionary');
+  assert.deepEqual(complete.missing,[]);
+  assert.equal(file.words.find(row=>row.id===sample.drafts[0].id).origin,'personal');
+  assert.deepEqual(reviewAdditions(book,file).updated,book);
+  complete.fill={fr:'sac'};
+  assert.throws(()=>reviewAdditions(book,file));
+});
+
+test('release helper proposes only missing fields for uniquely paired meanings, without including feedback',async()=>{
+  const {fillAdditions}=await import('../scripts/fill-additions.mjs');
+  const bag=createCard({es:'mochila',fr:'sac à dos',category:'Voyages',note:'private',example:'Mi propia mochila.'},null,[]);
+  const other=createCard({es:'gato',fr:'cric',pos:'Nom'},null,[]);
+  const draft=createCard({es:'el perro'},null,[],{allowDraft:true});
+  const book=updateNotebook({cards:[],notes:{}},[bag,other,draft]);
+  const file=handoff(book,[{note:'private'}]);
+  const result=fillAdditions(file);
+  assert.ok(!JSON.stringify(result).includes('private'));
+  assert.equal(result.words.length,1);
+  const [{fill}]=result.words;
+  assert.equal(fill.gender,'f');
+  assert.equal(fill.pos,'Nom');
+  assert.equal(fill.en,'backpack');
+  assert.ok(!fill.category && !fill.translation && !fill.fr);
+  const {updated}=reviewAdditions(book,result);
+  assert.equal(updated.cards[0].category,'Voyages');
+  assert.deepEqual(updated.drafts,[draft]);
+  assert.equal(keyFor(updated.cards[0]),keyFor(bag));
+  assert.equal(reviewAdditions(updated,result).changes.length,0);
+  assert.throws(()=>fillAdditions(result));
+  assert.throws(()=>fillAdditions({...file,words:file.words.concat(file.words)}));
+});

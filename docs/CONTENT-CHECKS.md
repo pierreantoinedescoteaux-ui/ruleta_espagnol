@@ -66,6 +66,14 @@ Run `node scripts/preview-subject.mjs Gym --summary` with the relevant title, th
 3. **Reusable** means another subject can fail through the same lookup, filter, template, route or scoring rule. Add a focused regression with a second example, fix the shared implementation and update the relevant row above. If uncertain, preserve the example and mark it unverified.
 4. Record the public-safe outcome and a short way to test it under the existing [review ID](REVIEW.md) or create one for a new request. Keep Android-only observations open until checked on a device.
 
+### Personal additions at release time
+
+On each release, check for a new export that the learner explicitly shared. The app stores personal data on the phone. A deployment cannot access it. Under **Réglages → Mes retours → Retours + mes ajouts**, the learner can export visible reports with incomplete sheets, or choose all additions for an audit. The plain text log alone has no vocabulary. Keep inputs and replies outside Git.
+
+Run `node scripts/fill-additions.mjs ../private/export.json ../private/suggestions.json` with an existing private directory and a new output filename. The offline helper checks every row against the current course using the editor’s bilingual identity rules. It outputs suggestions only for eligible gaps, without the reports. It cannot select a sense for an untranslated draft. Manually review the suggestions, unresolved words and any proposed examples. Never publish personal vocabulary. Return the reviewed file for **Importer les compléments → Appliquer**. The phone skips changed cards and validates the additions again before saving.
+
+Check `node --test tests/notebook-exchange.test.mjs` and `python3 -B scripts/smoke.py --only notebook_handoff personal_words notebook`. Include an unrelated sense, a changed card, an incomplete example pair, a draft and a repeated import.
+
 ### Locating a report
 
 The `#` value identifies one report. Search for that ID to find the same report in a later export. Each record also has a line of named fields for grouping related reports. For example, `page=free-round topic=run mode=talk level=1 scenario=run-plan` plus `turn=2` points to the second exchange of a particular scenario. Start in `js/free.js`, then check the scenario definition and the captured cue. The draw number alone cannot reproduce random choices.

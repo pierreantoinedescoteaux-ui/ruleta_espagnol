@@ -97,21 +97,24 @@ export function resting(st,item,now=Date.now()){
   return !!((e.known || e.restUntil) && (!e.missed || e.knownDue) && reviewDate(st,item)>now);
 }
 
+const fluent=e=>(e.wordRun||0)+(e.sentenceRun||0)>=3;
+
 // Short-term fluency is separate from spaced recall. Incidental exposure,
 // hints and choices cannot increment either streak or create a review date.
 export function noteProduction(st,item,sentence,now=Date.now()){
   const row=evidenceFor(st,item);
   const k=sentence?'sentenceRun':'wordRun';
   row[k]=Math.min(3,(row[k]||0)+1);
-  // Three unassisted productions in one channel earn a short break. The
-  // longer interval still requires both, without inventing spaced trials.
+  // Recalling a meaning alone and producing it in an utterance both
+  // count toward fluency. Each graded reply can contribute at most one.
+  // Keep the longer break and actual spaced trials separate.
   if(row.missed && row.sentenceRun===3){
     row.missed=false;
     const r=st.wordReview?.[keyFor(item.source||item)];
     if(r){r.missed=false;r.errors=0;}
   }
   const both=row.wordRun===3 && row.sentenceRun===3;
-  if(!row.missed && (both || row[k]===3) && (both || !(row.restUntil>now)))
+  if(!row.missed && fluent(row) && (both || !(row.restUntil>now)))
     row.restUntil=Math.max(row.restUntil||0,nextDay(now,both?7:3));
 }
 
@@ -333,7 +336,7 @@ function directStrength(st,item){
   const earned=recall ? Math.min(100,Math.max(
     70+10*Math.max(0,(e.wordRun||1)-1),65+10*(r?.level||0),
     context ? 70+context*10 : 0)) : 0;
-  return Math.max(earned,[0,35,60,85][context]||0,e.known || familiar?60:0,
+  return Math.max(earned,fluent(e)?85:0,[0,35,60,85][context]||0,e.known || familiar?60:0,
     e.recognized?30:e.assisted?20:e.shown||r?10:0);
 }
 export function wordStrength(st,item){

@@ -102,6 +102,10 @@ export function metadataGaps(card) {
   return keys.filter(k=>!card[k]?.trim() || (k==='category' && fold(card.category)==='a classer'));
 }
 
+// Older backups use « À classer » as a required category placeholder.
+// It remains a metadata gap on export, never a lesson or a theme.
+export const assignedCategory=name=>name && fold(name)!=='a classer' ? name : '';
+
 export function wordMatches(draft, existing, cards) {
   const es = identity(draft.es);
   if (!hasWord(es)) return [];
@@ -144,14 +148,14 @@ export function createCard(draft, existing, cards, {allowDraft=false,allowCatalo
 }
 
 export function personalUnit(cards) {
-  if(cards.length)return {id:'mine:',title:'Mon carnet',items:cards,intro:'Mes fiches personnelles'};
+  if(cards.length)return {id:'mine:',title:'Mes ajouts',items:cards,intro:'Mes fiches personnelles'};
 }
 
 export function personalGroups(cards) {
   const groups = new Map();
   for (const card of cards) {
     const id = 'mine:' + fold(card.category);
-    if (!groups.has(id)) groups.set(id,{id,title:card.category,items:[],intro:'Mon carnet'});
+    if (!groups.has(id)) groups.set(id,{id,title:assignedCategory(card.category) || 'Mes ajouts',items:[],intro:'Mes ajouts'});
     groups.get(id).items.push(card);
   }
   return [...groups.values()];
@@ -169,7 +173,7 @@ export function personalResults(cards, query, results) {
     if (!exact && !tags && !label.startsWith(q)) continue;
     const n = group.items.length;
     hits.push({kind:'collection', collection:group.id, title:group.title, icon:'notebook',
-      subtitle:'Mon carnet · '+n+(n===1?' fiche':' fiches'), priority:exact?1:0,
+      subtitle:'Mes ajouts · '+n+(n===1?' fiche':' fiches'), priority:exact?1:0,
       cardId:matches.length===1 ? matches[0].id : undefined});
   }
   if (!hits.length) return results;

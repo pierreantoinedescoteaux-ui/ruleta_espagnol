@@ -204,7 +204,7 @@ export const collections = sets.map(({ tag, words: list, ...group }) => {
 });
 
 export function metadata(item) {
-  if (item.id?.startsWith('mine-')) return {pos:item.pos,family:'Mon carnet',category:item.category,
+  if (item.id?.startsWith('mine-')) return {pos:item.pos,family:'Mes ajouts',category:item.category,
     tags:(typeof item.tags==='string'?item.tags:'').split(',').map(s=>s.trim()).filter(Boolean)};
   const data = byKey.get(keyFor(item));
   if (!data) return { pos: item.pos || partOfSpeech(item.es), family: 'Vocabulaire', category: item.category || 'Autres mots', tags: [] };

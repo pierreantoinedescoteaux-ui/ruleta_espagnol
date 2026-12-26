@@ -10,7 +10,7 @@ import { miniature } from './topic-art.js';
 import { mountVerbFilters } from './verb-filters.js';
 import { byFrequency, mountFrequency, showRank } from './frequency.js';
 import { eyeButton, masteryButton, studyEntry } from './known.js';
-import { createCard, personalGroups, personalUnit, updateNotebook } from './notebook.js';
+import { createCard, personalGroups, updateNotebook } from './notebook.js';
 import { collections, sections, facets, metadata, wordClass } from './taxonomy.js';
 import { cafe } from './cafe-data.js';
 import { verbButton } from './verb-sheet.js';
@@ -123,7 +123,7 @@ function annotations(box, item) {
   if (!mine) return;
   const remove = el('button','Supprimer la fiche','note-remove');
   remove.onclick = () => {
-    const from=item.catalogKey?' de ton carnet ?':' de ton carnet et de tes révisions ?';
+    const from=item.catalogKey?' de tes ajouts ?':' de tes ajouts et de tes révisions ?';
     if (!confirm('Supprimer « '+item.es+' »'+from)) return;
     const book = progress.notebook;
     // A shared catalogue sense keeps all its progress and favourites.
@@ -159,6 +159,7 @@ function entry(item, expanded, rule, tense) {
     </div>`;
   details.querySelector('summary b').textContent = item.es;
   details.querySelector('summary span span').textContent = wordCue(item).prompt;
+  if(item.id?.startsWith('mine-'))details.querySelector('summary > span').append(el('small','Mon ajout','personal-tag'));
   const gender=wordHints(item,{compact:true});
   if(gender)details.querySelector('summary b').append(gender);
   const explanation=wordHints(item)?.querySelector('.word-origin');
@@ -272,6 +273,7 @@ export function renderLexicon(st, persist) {
   tagFeedback(root,{section:state.section,topic:state.group,category:state.collection});
   const personal = progress.notebook.cards;
   const groups = personalGroups(personal);
+  const overlays = new Map(personal.filter(c=>c.catalogKey).map(c=>[c.catalogKey,c]));
   const favorites = [...new Map(uniqueCards.concat(personal).filter(saved).map(c=>[keyFor(c),c])).values()];
   const mine = groups.find(group=>group.id===state.collection);
   const collection = mine || collections.find(group => group.id === state.collection) || facets.find(group => group.id === state.collection);
@@ -297,6 +299,7 @@ export function renderLexicon(st, persist) {
           <button id="lex-saved" aria-label="Favoris · ${favorites.length}" title="Favoris"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ffca36" stroke="var(--plum)"
             stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 6.5 7 1-5 5 1 7-6-3.4-6 3.4 1-7-5-5 7-1Z"/></svg>
             <span>${favorites.length}</span></button></div>
+        <button class="lex-learn">Apprendre</button>
         <button id="lex-review" hidden></button>`}
     </header>
     <div class="lex-search" id="lex-search" role="search" hidden>
@@ -310,6 +313,7 @@ export function renderLexicon(st, persist) {
     <h2 aria-live="polite"></h2>
     <div class="lex-results"></div>`;
   if(!selected && !section){
+    root.querySelector('.lex-learn').onclick=()=>document.dispatchEvent(new Event('learnwords'));
     const words=el('button','Mes mots','lex-owned');
     words.onclick=()=>document.dispatchEvent(new Event('wordbook'));
     root.querySelector('header').append(words);
@@ -330,7 +334,7 @@ export function renderLexicon(st, persist) {
   addWord.title='Ajouter un mot';
   addWord.onclick = () => wordEditor(null,{
     pos:state.pos || (base===verbList?'Verbe':base?.field==='type'?base.title:undefined),
-    category:selected && state.group!=='saved' && base.field!=='type' ? selected.title : '',
+    category:selected && state.group!=='saved' && base.field!=='type' && state.collection!=='mine:a classer' ? selected.title : '',
     es:wordClass(clean(input.value)) ? '' : input.value.trim()
   });
   const bar = root.querySelector('.lex-search');
@@ -479,14 +483,9 @@ export function renderLexicon(st, persist) {
       } else {
         results.append(soundLink());
         const drafts=progress.notebook.drafts || [];
-        if (groups.length || drafts.length) {
+        if (drafts.length) {
           const shelf = el('section','','personal-shelf');
-          shelf.append(el('h3','Mon carnet'));
-          if (personal.length) {
-            const start=el('button','Pratiquer · '+personal.length+' fiche'+(personal.length>1?'s':''),'personal-start');
-            start.onclick=()=>openTopic(personalUnit(personal),progress,saveProgress);
-            shelf.append(start);
-          }
+          shelf.append(el('h3','Brouillons'));
           for(const draft of drafts){
             const row=el('article','','personal-draft');
             const edit=el('button',draft.es+' · À traduire');
@@ -504,14 +503,6 @@ export function renderLexicon(st, persist) {
             if(draft.id===state.draft)row.classList.add('lex-target');
             shelf.append(row);
           }
-          const strip = el('div','');
-          for (const group of groups) {
-            const button = el('button','','personal-tile');
-            button.append(el('b',group.title),el('small',group.items.length+(group.items.length===1?' fiche':' fiches')));
-            button.onclick = () => open({collection:group.id});
-            strip.append(button);
-          }
-          shelf.append(strip);
           results.append(shelf);
         }
         for (const category of sections) results.append(sectionLink(category, open));
@@ -520,6 +511,7 @@ export function renderLexicon(st, persist) {
       return;
     }
     let hits = 0;
+    const shownPrivate=new Set();
     const visible = special ? [selected] : topics.concat(groups);
     const targetItem=selected && !state.cardId && !state.pos ? base.items[state.item] : null;
     visible.forEach((group, i) => {
@@ -536,6 +528,13 @@ export function renderLexicon(st, persist) {
         const note = item.note || progress.notebook.notes[keyFor(item)];
         const haystack = note && search ? entries[j] + ' ' + clean(note) : entries[j];
         if (pos ? metadata(item).pos!==pos : !terms.every(term => haystack.includes(term))) return;
+        // Search both the original and user labels, with one editable result
+        // even when a private copy also belongs to several course shelves.
+        const display=overlays.get(keyFor(item)) || item;
+        if(!selected && display.id?.startsWith('mine-')){
+          if(shownPrivate.has(display.id))return;
+          shownPrivate.add(display.id);
+        }
         if (showTitle) {
           results.append(topicLink(group, i, open));
           showTitle = false;
@@ -544,7 +543,7 @@ export function renderLexicon(st, persist) {
         hits++;
         const label = clean([group.title, item.es, item.fr].join(' '));
         const direct = selected && (state.cardId ? state.cardId===item.id : targetItem===item || state.item===j) && !search;
-        const card = entry(item, direct || (!pos && terms.some(term => !label.includes(term))), wordGroups.includes(base || group),filters && filters.tenseFor(item));
+        const card = entry(display, direct || (!pos && terms.some(term => !label.includes(term))), wordGroups.includes(base || group),filters && filters.tenseFor(item));
         if(frequency?.value)showRank(card.querySelector('summary > span'),item);
         card.dataset.item = j;
         if (direct) card.classList.add('lex-target');

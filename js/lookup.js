@@ -110,7 +110,7 @@ export function setupLookup(st,persist,pauseMic) {
       document.dispatchEvent(new Event('reviewchange'));
       input.value = card.es;
       search();
-      status.textContent = card.fr?'Ajouté à ton carnet.':'Brouillon enregistré dans Lexique · Mon carnet.';
+      status.textContent = card.fr?'Ajouté à tes mots.':'Enregistré dans Lexique · Brouillons.';
     }});
   }
   add.onclick = () => edit({es:input.value.trim()});
@@ -154,7 +154,7 @@ export function setupLookup(st,persist,pauseMic) {
       actions.append(eyeButton(st,place,card,!!card.base));
       if(!card.base)actions.append(masteryButton(st,place,card));
     }
-    const origin = source==='personal' ? 'Mon carnet' : source==='lexicon' ? 'Lexique' : 'Dico';
+    const origin = source==='personal' ? 'Mes ajouts' : source==='lexicon' ? 'Lexique' : 'Dico';
     sourceLine.textContent = origin+' · '+(card.pos || metadata(card).pos);
     if(frequency.value)showRank(row.firstElementChild,card);
     const word = source==='dictionary' ? card.es : card.sourceWord;

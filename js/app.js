@@ -90,6 +90,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   shelf.querySelector('header button').onclick=()=>shelf.close();
   const memory=setupMemory(st,persist,verbs=>startGame(false,null,null,null,verbs));
   document.addEventListener('verbvocabulary',()=>memory.reviewVerbs(chooseTense));
+  document.addEventListener('learnwords',()=>openWordHome(st,persist,memory));
   document.addEventListener('wordbook',()=>memory.openWords());
   document.addEventListener('studyunit',({detail})=>{
     openTopicById(detail.id,st,persist,detail.talk?'talk':'guided');
@@ -162,7 +163,14 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     music.setAttribute('aria-pressed','false');
   }
   function worldSound() {
-    if (!['town','home','map'].includes(sceneView) || document.hidden || document.querySelector('dialog[open]') || st.settings.worldMusic !== true) return quiet();
+    // Browsing, word practice and nested controls share one uninterrupted
+    // track. Sprint owns its own pause/mute state, even with settings open.
+    if (document.hidden || document.querySelector('dialog.sprint[open]')) return quiet();
+    if (sceneView==='play' && st.settings.sessionMusic===true) {
+      quiet();
+      return startSessionMusic(0);
+    }
+    if (st.settings.worldMusic !== true) return quiet();
     music.setAttribute('aria-pressed', String(startPlazaMusic(sceneView)));
   }
   music.onclick = () => {
@@ -510,8 +518,6 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const reviewing=review && store.weakItems(st,review);
     if (review && !reviewing.length || drill?.reviewAll && !reviewPlan(st)) return;
     unlock();
-    quiet();
-    startSessionMusic(0);
     finished = false;
     const session = saved?.session || (drill ? drillDeck(st,drill) : course ? courseSession(course.i, course.j) : trip ? tripSession(chapters[trip.i], trip.j) : store.makeSession(st, { review, infinitives }));
     const len = course || trip || drill ? session.len : review ? Math.min(st.settings.spins, reviewing.length) : st.settings.spins;
@@ -1264,6 +1270,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       if(field.dataset.k==='spins')showPassLength();
       if(field.dataset.k==='sound')syncSamples();
       configureAudio(st.settings);
+      if(['worldMusic','worldTheme','sessionMusic'].includes(field.dataset.k))worldSound();
       persist();
     };
   }
@@ -1299,7 +1306,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const {mine,all}=roster(st);
     $('pool-all').textContent='Tous ('+all.size+')';
     $('pool-mine').disabled=$('pool-mine').hidden=!mine.size;
-    $('pool-mine').textContent='Mon carnet ('+mine.size+')';
+    $('pool-mine').textContent='Mes ajouts ('+mine.size+')';
     if (!mine.size && st.settings.pool==='mine') st.settings.pool=VERBS.length;
     for (const field of prefs) {
       const value = st.settings[field.dataset.k];
@@ -1345,6 +1352,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       }
       Object.assign(st, next);
       configureAudio(st.settings);
+      worldSound();
       renderSettings();
       $('save-msg').textContent = `Progression importée : ${Object.keys(st.items).length} cartes, ${st.xp} XP. Micro automatique désactivé après import.`;
     } catch (e) { $('save-msg').textContent = 'Ce fichier n’est pas une sauvegarde Ruleta.'; }

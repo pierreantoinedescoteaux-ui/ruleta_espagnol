@@ -160,16 +160,16 @@ Each request counts once. Live means available in the installed release. Preview
 
 - **R91 · Live · Unit map** — Open **Carte**. Select any city, then a topic or verb skill. Check that the usual screen opens and that earned medals survive filtering and changes in order. The old **24 rondes de grammaire** remain accessible below the path.
 - **R92 · Live · Personal sheets** — In **Lexique → +**, try *loro*, select the right meaning and inspect the suggested fields. Save an unfamiliar word with no translation and check the draft list. Leave uncertain fields empty.
-- **R93 · Live · Practise my words** — In **Lexique → Mon carnet**, practise a translated personal entry. Check its shared recall evidence and the same unit from the map. Drafts must stay out of exercises until translated.
-- **R94 · Live · Complete missing fields** — In **Réglages → Mes retours**, open **Carnet à compléter**. Export selected reports and incomplete sheets together. Preview additions before importing. Preserve existing values, private notes and progress.
+- **R93 · Live · Practise my words** — Practise a translated entry from **Carte → Mes ajouts** or filter personal additions in **Mes mots**. A matching course card shares progress. Untranslated drafts stay out of exercises.
+- **R94 · Live · Complete missing fields** — Open **Réglages → Mes retours → Retours + mes ajouts**. Export incomplete entries or all additions with the reports. Preview suggestions before applying them. Reject stale edits.
 
 ## Atlas music · 1.46.1 under review
 
-- **R95 · Live · Map music** — Turn on **Musique · Monde**, then open **Carte**. The guitar continues on the map, pauses for practice and resumes on return. With world music off the map stays quiet.
+- **R95 · Live · Background music** — Enable **Musique de fond**. Listen for uninterrupted calm guitar through the map, Lexique, theme picker and practice. Switch off and check silence. Dedicated Sprint and Roulette tracks take priority.
 
 ## Camino de montaña · 1.47.0 under review
 
-- **R96 · Live · Guitar theme** — Turn on **Musique · Monde**. Accueil and Plaza play the chosen [Camino de montaña](SOUND.md#camino-de-montaña) arrangement, and Carte moves to the calmer take at the same point in the tune. Each keeps the tempo changes and leaves out the old high electronic sound 4.
+- **R96 · Live · Guitar theme** — Test **Ambiance** in Audio. Calme is the default. Rythmée keeps a quicker arrangement. Selon la page switches between the selected [Camino de montaña](SOUND.md#camino-de-montaña) arrangements on Home and Carte without restarting.
 - **R97 · Live · Sprint guitar** — Enable **Réglages → Audio → Guitare · Sprint** and start a timed round for the quicker Carrera arrangement. Pause and resume mid-phrase, then earn musicians as usual. With the option off, Sprint keeps its original band.
 
 ## Content expansion · 1.48.0 local trial
@@ -277,7 +277,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R152 · Live · Reusable word parts** — Mark *dos* and *el kilómetro* known. Check that *dos kilómetros* leaves new practice. Correct *desde mayo* against *desde enero*. Only the month should be due for repair. Try *¿y tú?* after learning both parts.
 - **R153 · Live · Learn by theme** — Open **Mots**, pick **Les couleurs** and try Quiz or De mémoire. Check that each discovery stays on theme. **Parcours guidé** follows the unit. **Réviser mes mots** draws from seen words. Try the 0% and 10% review settings.
 - **R154 · Live · Unit and map progress** — In a unit book switch between **À travailler** and **Maîtrisées**. Check the score after a bulk edit. Return to **Carte** and compare the circles, titles and numerals of completed units.
-- **R155 · Live · Verb actions** — In **Verbes**, resume a lesson with the first button. Compare **Pratiquer les 3 familles**, **Voir le tableau** and the test alongside the regular endings. Open an individual irregular verb.
+- **R155 · Live · Verb actions** — In **Verbes**, check the next lesson is visible on Continuer. Open alternatives and placement on demand. Practise one or all three regular families beside the endings, then open an irregular verb.
 - **R156 · Live · Verb or ending** — On a French cue for *llegar*, compare *llevo*, *llegas* and **J’ai oublié l’infinitif** for *yo*. The first and last need vocabulary review. The wrong ending affects the conjugation. Try leaving and resuming an ambiguous correction.
 
 ## Everyday vocabulary · 1.60.0
@@ -290,7 +290,7 @@ Each request counts once. Live means available in the installed release. Preview
 ## Practice routes · 1.60.0
 
 - **R161 · Live · Home and map** — Start or resume from **Accueil**. Open **Parler** and find a topic outside the four original places. See the [journey review](JOURNEYS.md).
-- **R162 · Live · Learning words** — Choose colours in **Mots**, practise and go back. Check the theme stays selected while fresh words remain. Try **Sens des verbes** and compare tense medals before and after.
+- **R162 · Live · Learning words** — In **Mots**, check the next theme and chapter bars. Search, include Les couleurs and exclude a second theme. Cancel a change. Back from Parcours guidé returns to Mots. Try Sens des verbes separately.
 - **R163 · Live · Rules** — Open **Règles** and read the example. Start a round directly or open the explanation first. Reading should leave your score alone.
 - **R164 · Live · Next steps** — Try giving the wrong infinitive with the correct ending. Look for an invitation to review meanings. After successful conjugations with examples, try the same forms in sentences.
 
@@ -300,3 +300,10 @@ Each request counts once. Live means available in the installed release. Preview
 - **R166 · Live · Select themes** — In **Mots → Tous les thèmes**, pick Les couleurs and Émotions. Answer a new word correctly, repeat it and check it counted only once. The quota shrinks when a selection has fewer words left.
 - **R167 · Live · Choose a level and date** — Select **Niveau → A2** and a date. Compare the proposed daily pace to the remaining challenges. Reopen the bar and choose **Faire un défi**.
 - **R168 · Partial · Phone widget** — The in-app widget shows live progress. Try a long press on the installed Android app for **Mon objectif** where supported. A live Android launcher widget would require a native component.
+
+## Mots proches · 1.62.0
+
+- **R169 · Live · Similar words** — Open **Mots → Mots proches**. A new profile can try *llegar / llevar*. With vocabulary history, compare a group around a seen word. Learn unfamiliar matches first and try recall after the quiz.
+- **R170 · Live · Explain a mix-up** — Pick *llevar* for *arriver*. Compare both meanings. Verify a free spelling slip or an ambiguous word does not get an invented translation.
+- **R171 · Live · Fewer repeats** — Produce *rojo* twice by recall and once in a conversation. Review should favour missed *verde*. A real lapse reopens the word. Choices alone cannot earn that break.
+- **R172 · Live · Lexique routes** — Try **Apprendre** beside reviews. Find a personal addition in ordinary results and filter Mes mots by theme. Include Gym and exclude Émotions in a single search sheet. Try the optional export in R94.

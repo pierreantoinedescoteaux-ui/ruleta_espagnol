@@ -1,4 +1,9 @@
-import { shell, openExpress } from './free.js';
+import { keyFor } from './stars.js';
+import { similarGroup } from './similar.js';
+import { goalWord } from './goal-words.js';
+import { memorySnapshot, memoryPack, reviewableWords } from './memory.js';
+import { multiSelect, accepts, valid } from './filter-menu.js';
+import { shell, openExpress, openFree, openSimilar } from './free.js';
 import { newTargets } from './guided-pass.js';
 import { openTopicById, topicEntry } from './topics.js';
 import { unitPath, chapters } from './unit-path.js';
@@ -12,11 +17,12 @@ import { tagFeedback } from './feedback.js';
 export function wordShelves(st){
   return unitPath(st).filter(u=>u.kind==='topic').map(({id,title,city})=>{
     const {topic}=topicEntry(id,st);
-    const available=newTargets(st,topic.items);
+    const words=topic.items.filter(goalWord);
+    const available=newTargets(st,words);
     const progress=progression(topic,st);
     const rank=c=>progress.rankOf?.(c) || 1;
     const tier=available.reduce((n,c)=>Math.min(n,rank(c)),4);
-    return {id,title,city,tier,fresh:available.filter(c=>rank(c)===tier)};
+    return {id,title,city,tier,words,fresh:available.filter(c=>rank(c)===tier)};
   });
 }
 
@@ -54,60 +60,153 @@ export function firstShelf(rows){
   return rows.filter(r=>r.fresh.length).sort((a,b)=>a.tier-b.tier)[0];
 }
 
+// Keep one coherent theme per round. If it runs out, take the next
+// foundation on the path inside the learner's selection.
+export function shelfPlan(rows,settings){
+  const ids=rows.map(r=>r.id);
+  const legacy=rows.find(r=>r.id===settings.wordTheme && r.fresh.length);
+  const include=valid(settings.wordThemes ?? legacy?.id,ids);
+  const exclude=valid(settings.wordOmit,ids);
+  const scoped=rows.filter(r=>accepts(id=>r.id===id,include,exclude));
+  const recent=scoped.find(r=>r.id===settings.wordTheme);
+  const pick=recent?.fresh.length ? recent : firstShelf(scoped) || recent || scoped[0];
+  return {include,exclude,scoped,pick};
+}
+export function shelfCounts(rows,inventory){
+  const keys=new Set(rows.flatMap(r=>r.words.map(c=>keyFor(c.source || c))));
+  const entries=inventory.filter(r=>keys.has(keyFor(r.card)));
+  return {total:entries.length,seen:entries.filter(r=>r.seen).length,
+    secure:entries.filter(r=>r.score>=85).length};
+}
+
 export function openWordHome(st,save,memory){
   const {dialog,body}=shell('Mots','word-home');
   const rows=wordShelves(st);
-  const suggested=firstShelf(rows);
-  const recent=rows.find(row=>row.id===st.settings.wordTheme);
-  const pick=recent?.fresh.length?recent:suggested || recent;
+  const {inventory,items}=memorySnapshot(st);
+  const {include,exclude}=shelfPlan(rows,st.settings);
   body.innerHTML=`
+    <div class="word-totals">
+      <div><b></b><span>vus</span><span class="word-strong"></span></div>
+      <progress aria-label="Mots vus"></progress>
+    </div>
     <section class="word-theme">
-      <label for="word-unit">Thème</label>
-      <select id="word-unit"></select>
-      <button class="quiz-next word-fast">Apprendre vite</button>
+      <div class="word-heading"><span>Prochaine étape</span><select id="word-unit" aria-label="Thèmes"><option value="">Thèmes</option></select></div>
+      <button class="word-current"><span></span><small></small></button>
+      <button class="quiz-next word-fast">Apprendre</button>
       <div class="word-routes">
         <button class="word-recall">De mémoire</button>
         <button class="word-guided">Parcours guidé</button>
       </div>
-      <small class="word-hint"></small>
     </section>
-    <button class="word-review">Réviser mes mots</button>
-    <button class="word-infinitives">Sens des verbes <span>›</span></button>
+    <div class="word-routes word-tools">
+      <button class="word-review">Réviser</button>
+      <button class="word-similar">Mots proches</button>
+    </div>
+    <div class="word-message" role="status"></div>
+    <details class="word-chapters"><summary>Progression par chapitre</summary></details>
+    <button class="word-infinitives">Sens des verbes <span aria-hidden="true">›</span></button>
     <button class="word-library">Voir le lexique <span aria-hidden="true">›</span></button>`;
   const get=sel=>body.querySelector(sel);
-  const select=get('select');
-  for(const [i,title] of chapters.entries()){
-    const group=document.createElement('optgroup');
-    group.label=title;
-    for(const row of rows.filter(r=>r.city===i).sort((a,b)=>a.title.localeCompare(b.title,'fr'))){
-      group.append(new Option(row.title,row.id));
-    }
-    if(group.childElementCount)select.append(group);
+  const field=get('#word-unit');
+  for(const r of rows.slice().sort((a,b)=>a.title.localeCompare(b.title,'fr')))field.add(new Option(r.title,r.id));
+  function choose(ids,omit){
+    st.settings.wordThemes=ids;
+    st.settings.wordOmit=omit;
+    st.settings.wordTheme=ids.length===1 ? ids[0] : undefined;
+    save();
+    draw();
   }
-  if(pick)select.value=pick.id;
-  const chosen=()=>rows.find(row=>row.id===select.value);
-  const fast=get('.word-fast'),recall=get('.word-recall');
-  select.onchange=event=>{
-    const {id,fresh}=chosen();
-    if(event){st.settings.wordTheme=id;save()}
-    tagFeedback(dialog,{topic:id,mode:'words'});
-    fast.disabled=recall.disabled=!fresh.length;
-    fast.textContent=fresh.length?'Quiz · nouveaux mots':'Aucun nouveau mot';
-    get('.word-hint').textContent=fresh.length
-      ? 'Parcours guidé · quiz → rappel → dialogue si disponible.'
-      : 'Le parcours reste accessible pour ce thème.';
-  };
-  select.onchange();
+  const filter=multiSelect(field,include,choose,document,{tri:true,direct:true,search:true,excluded:exclude});
   const back=()=>openWordHome(st,save,memory);
-  const open=fn=>()=>{const row=chosen();dialog.close();fn(row)};
-  function source(row){
+  const open=run=>()=>{dialog.close();run()};
+  const guided=row=>openTopicById(row.id,st,save,{guided:true,back});
+  function express(row,mode){
     const {topic}=topicEntry(row.id,st);
-    return {id:row.id,title:row.title,back,talk:dialogueList(topic,progression(topic,st)).length>0};
+    const talk=dialogueList(topic,progression(topic,st)).length>0;
+    openExpress(row.fresh,mode,st,save,{id:row.id,title:row.title,back,talk,guided:()=>guided(row),
+      onward(add,mode){
+        const {pick}=shelfPlan(wordShelves(st),st.settings);
+        if(pick?.fresh.length)add('Suite · '+pick.title,()=>express(pick,mode));
+        else add('Changer de thème',back);
+      }});
   }
-  fast.onclick=open(row=>openExpress(row.fresh,'words',st,save,source(row)));
-  recall.onclick=open(row=>openExpress(row.fresh,'recall',st,save,source(row)));
-  get('.word-guided').onclick=open(row=>openTopicById(row.id,st,save,'guided'));
-  get('.word-review').onclick=open(()=>memory.review(back));
+  for(const [city,title] of chapters.entries()){
+    const local=rows.filter(r=>r.city===city && r.words.length);
+    if(!local.length)continue;
+    const {total,seen}=shelfCounts(local,inventory);
+    const button=document.createElement('button');
+    button.textContent=title+' · '+seen+' / '+total;
+    const bar=document.createElement('progress');
+    bar.max=total||1;bar.value=seen;
+    button.append(bar);
+    button.onclick=()=>{
+      const ids=local.map(r=>r.id);
+      filter.refresh(ids);
+      choose(ids,[]);
+      get('.word-chapters').open=false;
+      dialog.scrollTop=0;
+    };
+    get('.word-chapters').append(button);
+  }
+  function draw(){
+    const {pick,scoped}=shelfPlan(rows,st.settings);
+    const counts=shelfCounts(filter.active()?scoped:[{words:inventory.map(r=>r.card).filter(goalWord)}],inventory);
+    get('.word-totals b').textContent=counts.seen+' / '+counts.total;
+    get('.word-strong').textContent=counts.secure+(counts.secure===1?' solide':' solides');
+    get('.word-totals progress').max=counts.total||1;
+    get('.word-totals progress').value=counts.seen;
+    tagFeedback(dialog,{topic:pick?.id || '',mode:'words'});
+    const fast=get('.word-fast'),current=get('.word-current');
+    const fresh=pick?.fresh.length || 0;
+    get('.word-current span').textContent=pick?.title || 'Aucun thème sélectionné';
+    get('.word-current small').textContent=pick ? chapters[pick.city]+'  ›' : 'Ajuste les filtres';
+    fast.disabled=get('.word-recall').disabled=!fresh;
+    current.disabled=get('.word-guided').disabled=!pick;
+    fast.textContent=fresh?'Quiz · '+fresh+' à découvrir':'Aucun nouveau mot';
+    if(pick){
+      current.onclick=open(()=>{
+        const home=openTopicById(pick.id,st,save);
+        const leave=()=>{home.close();back()};
+        home.querySelector('header [aria-label="Fermer"]').onclick=leave;
+        home.addEventListener('cancel',e=>{e.preventDefault();leave()});
+      });
+      fast.onclick=open(()=>express(pick,'words'));
+      get('.word-recall').onclick=open(()=>express(pick,'recall'));
+      get('.word-guided').onclick=open(()=>guided(pick));
+    }
+    const keys=new Set(scoped.flatMap(r=>r.words.map(c=>keyFor(c.source || c))));
+    const eligible=c=>!filter.active() || keys.has(keyFor(c));
+    const ready=reviewableWords(st,items.filter(eligible));
+    get('.word-review').disabled=!ready.length;
+    get('.word-review').textContent=ready.length?'Réviser · '+ready.length:'Rien à réviser';
+    get('.word-review').onclick=open(()=>{
+      if(!filter.active())return memory.review(back);
+      const pack=memoryPack(st,ready,'Réviser');
+      openFree(pack.id,st,save,'mix',{...pack,back},{manual:true,review:true});
+    });
+    const message=get('.word-message');
+    message.textContent='';
+    const scope=inventory.filter(r=>eligible(r.card));
+    const similar=get('.word-similar');
+    similar.textContent=filter.active() || scope.some(r=>r.seen && r.kind==='word') ? 'Mots proches':'Mots proches · essai';
+    similar.onclick=()=>{
+      const skip=new Set();
+      function run(){
+        const current=skip.size ? memorySnapshot(st).inventory.filter(r=>eligible(r.card)) : scope;
+        const group=similarGroup(st,current,skip);
+        if(!group){
+          const dest=dialog.open?dialog:back();
+          dest.querySelector('.word-message').textContent=skip.size?'Tous les groupes disponibles ont été vus.':'Découvre encore quelques mots ou élargis les thèmes.';
+          return;
+        }
+        for(const c of group.cards)skip.add(keyFor(c));
+        dialog.close();
+        openSimilar(group,st,save,back,run);
+      }
+      run();
+    };
+  }
+  draw();
   get('.word-infinitives').onclick=open(()=>memory.reviewVerbs(back));
   get('.word-library').onclick=open(()=>memory.openWords({back}));
   dialog.showModal();

@@ -6,8 +6,10 @@ import { reviewFormat, freshCount, reviewPolicy } from '../js/adaptive-review.js
 import { load, importData, exportData } from '../js/store.js';
 import { keyFor } from '../js/stars.js';
 import { uniqueCards } from '../js/catalog.js';
-import { recordWord, observe, needsMeaning } from '../js/review.js';
-import { memoryPack } from '../js/memory.js';
+import { recordWord, observe, needsMeaning, resting, wordStrength, evidenceFor, reviewDate } from '../js/review.js';
+import { replyEvidence } from '../js/exchange-ui.js';
+import { packs } from '../js/free-data.js';
+import { memoryPack, reviewableWords } from '../js/memory.js';
 import { repeatedMiss } from '../js/verb-round.js';
 
 const noun=uniqueCards.find(c=>c.es==='la máquina');
@@ -122,4 +124,92 @@ test('reviewing a newly opened subject does not force nine new words on the lear
   flow.record(first,'right');
   const next=Array.from({length:5},()=>flow.next('mix',null,false,true));
   assert.ok(next.some(t=>t.card===first.card && t.type==='recall'));
+});
+
+const find=es=>uniqueCards.find(c=>c.es===es);
+const review=flow=>flow.next('mix',null,false,true);
+
+test('two recalls and one dialogue answer retire a meaning, with a real miss reopening it immediately',()=>{
+  const st=load(),red=find('rojo'),other=find('verde'),id=keyFor(red);
+  const reply=(assisted=false,helped)=>replyEvidence(st,{},'Me gusta el rojo.',assisted,helped);
+  for(let i=0;i<4;i++)recordWord(st,red,'seen');
+  assert.equal(wordStrength(st,red),30);
+  for(let i=0;i<2;i++)recordWord(st,red,'recalled');
+  const level=st.wordReview[id].level;
+  reply(true);
+  reply(false,new Set([id]));
+  assert.equal(evidenceFor(st,red).sentenceRun,undefined);
+  assert.equal(resting(st,red),false);
+  reply();
+  // Dialogue completion may also report the turn's target. Do not
+  // mistake that summary event for another independent production.
+  recordWord(st,red,'recalled',Date.now(),null);
+  const copy=roundTrip(st);
+  assert.equal(copy.wordReview[id].level,level);
+  assert.equal(evidenceFor(copy,red).sentenceRun,1);
+  assert.equal(wordStrength(copy,red),85);
+  const due=reviewDate(copy,red);
+  assert.ok(resting(copy,{...red},due-1));
+  assert.ok(!resting(copy,red,due));
+  assert.deepEqual(reviewableWords(copy,[red,other]),[other]);
+  recordWord(copy,red,'miss');
+  assert.deepEqual(reviewableWords(copy,[red,other]),[red,other]);
+  assert.equal(evidenceFor(copy,red).wordRun,undefined);
+  assert.equal(evidenceFor(copy,red).sentenceRun,undefined);
+  assert.equal(reviewFormat(copy,red),'recall');
+});
+
+test('queued targets can retire in another answer, including a partner word repeated inside the same line',()=>{
+  const st=load(),you=find('tú'),b=find('feliz');
+  const line=()=>replyEvidence(st,{},'¿Y tú? ¿Y tú?',false);
+  line();
+  assert.equal(evidenceFor(st,you).sentenceRun,1);
+  line();
+  assert.equal(reviewFormat(st,you),'recall');
+  recordWord(st,b,'miss');
+  const pack=memoryPack(st,[you,b]),flow=createFlow(pack.id,st,{},pack);
+  assert.equal(flow.reviewCount(),2);
+  const first=review(flow);
+  assert.equal(first.card,b);
+  line();
+  assert.equal(flow.reviewCount(),1);
+  assert.equal(review(flow).card,b);
+  for(let i=0;i<3;i++)recordWord(st,b,'recalled');
+  assert.equal(flow.reviewCount(1),0);
+});
+
+test('an early retention probe cannot reselect a just-produced colour before untouched alternatives',()=>{
+  const st=load(),red=find('rojo'),items=words.filter(c=>c!==red).slice(0,12);
+  recordWord(st,red,'recalled');
+  for(const c of items)observe(st,c,'shown');
+  const pack=memoryPack(st,[red,...items]),flow=createFlow(pack.id,st,{random:()=>.25},pack);
+  const batch=Array.from({length:10},()=>review(flow).card);
+  assert.equal(new Set(batch).size,10);
+  assert.ok(batch.every(c=>items.includes(c)));
+  recordWord(st,red,'miss');
+  assert.equal(review(flow).card,red);
+});
+
+test('a tier and cross-topic review count useful targets only, including eligible reserve, with an explicit override',()=>{
+  const run=packs.find(p=>p.id==='run'),items=run.items.slice(0,9);
+  const st=load(),extra=find('verde');
+  for(const c of items.slice(1))observe(st,c,'mastered');
+  recordWord(st,items[0],'miss');
+  const unit=createFlow(run.id,st,{cards:items,level:1});
+  const pack=memoryPack(st,items),global=createFlow(pack.id,st,{},pack);
+  for(const flow of [global,unit]){
+    assert.equal(flow.reviewCount(),1);
+    assert.equal(review(flow).card,items[0]);
+  }
+  observe(st,items[0],'mastered');
+  assert.equal(global.reviewCount(),0);
+  const expanded=createFlow(pack.id,st,{},{...pack,studyPool:[extra]});
+  assert.equal(expanded.reviewCount(),1);
+  assert.equal(review(expanded).card,extra);
+  recordWord(st,extra,'seen');
+  assert.equal(expanded.reviewCount(),1);
+  // A deliberately filtered review can still exercise an entirely
+  // mastered collection without reaching for unrelated vocabulary.
+  const picks=items.map(()=>review(global).card);
+  assert.deepEqual(new Set(picks),new Set(items));
 });

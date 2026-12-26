@@ -79,7 +79,7 @@
     <header class="hero" id="world">
       <canvas id="plaza" aria-hidden="true"></canvas>
       <div class="sky-bar">
-        <button id="plaza-music" aria-label="Musique dans le monde" aria-pressed="false">
+        <button id="plaza-music" aria-label="Musique de fond" aria-pressed="false">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4l13-2v14a4 3 0 1 1-2-2.6V7l-9 1.5V18a4 3 0 1 1-2-2.6z"/><path class="slash" d="M2 2l20 20" stroke="#b11b55" stroke-width="2.5"/></svg>
         </button>
         <div class="logo"><h1>Ruleta</h1><span>COLOMBIA</span></div>
@@ -352,7 +352,7 @@
         <label>Nouveautés dès<select data-k="reviewFresh"><option value="40">40 % prêts</option><option value="60">60 % prêts</option><option value="80">80 % prêts</option><option value="0">Jamais</option></select></label>
       </details>
       <button id="goal-setting" type="button" aria-haspopup="dialog">Mon objectif <b id="goal-value"></b><span aria-hidden="true">›</span></button>
-      <label>Verbes<select data-k="pool" name="verb-pool" aria-label="Verbes de la roulette"><option id="pool-all" value="">Tous</option><option value="20">20 courants</option><option value="40">40 courants</option><option id="pool-mine" value="mine" hidden>Mon carnet</option></select></label>
+      <label>Verbes<select data-k="pool" name="verb-pool" aria-label="Verbes de la roulette"><option id="pool-all" value="">Tous</option><option value="20">20 courants</option><option value="40">40 courants</option><option id="pool-mine" value="mine" hidden>Mes ajouts</option></select></label>
       <div class="tenses" role="group" aria-label="Temps">
         <button data-tense="pres">Présent</button><button data-tense="pret">Passé</button>
         <button data-tense="irA">Ir a + inf.</button><button data-tense="impf">Imparfait</button><button data-tense="fut">Futur</button><button data-tense="cond">Conditionnel</button>
@@ -373,9 +373,10 @@
     </div>
     <h3>Audio</h3>
     <div class="prefs">
-      <label>Musique · Monde<input type="checkbox" role="switch" data-k="worldMusic"></label>
+      <label>Musique de fond<input type="checkbox" role="switch" data-k="worldMusic"></label>
+      <label>Ambiance<select data-k="worldTheme"><option value="calm">Calme</option><option value="upbeat">Rythmée</option><option value="journey">Selon la page</option></select></label>
       <label>Guitare · Sprint<input type="checkbox" role="switch" data-k="sprintGuitar"></label>
-      <label>Musique · Roulette<input type="checkbox" role="switch" data-k="sessionMusic"></label>
+      <label>Rythme spécial · Roulette<input type="checkbox" role="switch" data-k="sessionMusic"></label>
       <label>Volume musical<select data-k="musicVolume"><option value="25">Doux</option><option value="60">Moyen</option><option value="100">Fort</option></select></label>
       <label>Effets sonores<input type="checkbox" role="switch" data-k="sound"></label>
       <label>Encouragements parlés<input type="checkbox" role="switch" data-k="spokenCheers"></label>
@@ -395,7 +396,7 @@
     </div>
     <p id="save-msg" role="status" class="sub"></p>
     <div id="feedback-settings"></div>
-    <p class="release">Ruleta · Rumbo · 1.61.0</p>
+    <p class="release">Ruleta · Rumbo · 1.62.0</p>
   </div>
 </section>
 

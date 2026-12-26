@@ -1,3 +1,4 @@
+import { showContrast } from './similar.js';
 import { classify } from './meaning-map.js';
 import { creditForm, acceptedWords, shoesNote } from './accepted-answers.js';
 import { metadata } from './taxonomy.js';
@@ -215,5 +216,9 @@ export function renderCorrection(parent,input,expected,accepted=false) {
   highlight(target,expected,result.expectedRange);
   block.append(target);
   parent.append(block);
+  if(!accepted && !result.exact && !verbContrast(input,expected) && !showContrast(parent,input,expected)){
+    const a=tokens(input,words),b=tokens(expected,words),diff=difference(a,b);
+    if(diff.a===1 && diff.b===1)showContrast(parent,a[diff.start].raw,b[diff.start].raw);
+  }
   return result;
 }

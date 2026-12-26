@@ -742,7 +742,8 @@ export function createFlow(id, st, options={}, customPack=null) {
     pendingPace=undefined;
     return size;
   }
-  return {next,scheduled,record,configure,supply,wordCount:()=>wordScope().length,suggestPace,selectModes,nextWords,followUp,continueBatch,restoreBatch,remainingWords,startBatch,paceCheck};
+  const reviewCount=limit=>planner.size(wordScope(),reserve,limit);
+  return {next,scheduled,record,configure,supply,reviewCount,wordCount:()=>wordScope().length,suggestPace,selectModes,nextWords,followUp,continueBatch,restoreBatch,remainingWords,startBatch,paceCheck};
 }
 
 // Adapt the intake of new meanings, not the microphone or the mastery score.

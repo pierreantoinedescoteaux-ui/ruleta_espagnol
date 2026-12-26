@@ -135,3 +135,19 @@ test('a component estimate does not introduce the whole expression or make it Sp
   assert.ok(!row.sprint && !items.includes(question));
   assert.deepEqual(evidenceFor(st,question),{});
 });
+
+test('an unclassified addition stays filterable without a phantom theme or a second score',()=>{
+  const st=load();
+  const linked=createCard({es:machine.es,fr:machine.fr,pos:'Nom'},null,[],{allowCatalog:true});
+  const own=createCard({es:'un okapi',fr:'un okapi',pos:'Nom'},null,[]);
+  st.notebook.cards=[linked,own];
+  const {inventory}=memorySnapshot(st,now);
+  const rows=listWords(inventory,'personal');
+  assert.equal(rows.length,2);
+  assert.ok(rows.every(r=>!r.themes.has('À classer') && !r.themes.has('Mon carnet')));
+  assert.equal(rows.find(row=>row.card===own).category,'');
+  assert.deepEqual(listWords(rows,'personal','','',{theme:'Gym'}).map(r=>r.card),[linked]);
+  assert.equal(listWords(rows,'personal','','',{exclude:{theme:'Gym'}})[0].card,own);
+  assert.equal(keyFor(linked),keyFor(machine));
+  assert.deepEqual(st.wordReview,{});
+});

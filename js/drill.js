@@ -589,10 +589,10 @@ export function openDrill(st,start,preset,suggested=[],saved) {
     const review=reviewPlan(st);
     const next=saved?.drill || continueDrill(st,board);
     showWall(host,st,board,{title,study,compose,suggested,preferred:suggestedTense(board),
-      next:next && {label:(saved?.drill?'Reprendre':'Continuer')+' · '+(next.title || focus[next.tense]?.[0] || 'Verbes')+
+      next:next && {label:saved?.drill?'Reprendre':'Continuer',detail:(next.title || focus[next.tense]?.[0] || 'Verbes')+
         (saved?.drill?' · '+saved.n+'/'+saved.len:''),run:()=>{dialog.close();start(next,saved)}},
       review:review ? ()=>begin(review) : null,
-      playRegular:selected=>begin(regularPlan(selected)),
+      playRegular:(selected,ending)=>begin(regularPlan(selected,false,ending)),
       startRegular:(selected,back,test,ending)=>test ? begin(regularPlan(selected,true)) :
         preparePlan(regularPlan(selected,false,ending),back),
       startVerb:(inf,tense,back)=>preparePlan(verbPlan(st,inf,tense),back)});
