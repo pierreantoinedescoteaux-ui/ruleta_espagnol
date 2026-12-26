@@ -14,6 +14,8 @@ dialog button.word-known.master-word{font:bold 19px/1 system-ui;letter-spacing:-
 .new-cue button.master-word[aria-pressed=true],.pass-preview button.master-word[aria-pressed=true]{background:var(--teal);color:white;border-radius:16px}
 .pass-preview>div:not(.quiz-label)>div:first-child {flex:1;min-width:0}
 @media(max-width:390px){
+  /* Keep the centre tap on the word, away from both 44px placement controls. */
+  :is(.topic-word,.free-book,.book-word) summary:has(> .master-word)::after{order:-1;margin-left:0}
   dialog .pass-preview>div:not(.quiz-label){flex-wrap:wrap;padding:.6rem;gap:2px;justify-content:flex-end}
   dialog .pass-preview>div:not(.quiz-label)>div:first-child{flex:1 0 100%}
 }

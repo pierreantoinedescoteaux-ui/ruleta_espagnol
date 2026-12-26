@@ -210,7 +210,7 @@ R138 prompt-gloss exchange-ui target-progress @targeted_progress @exercise_dialo
 R139 target-progress answer-parts flow-feedback exchange-ui @targeted_progress @supporting_words
 R140 target-progress familiar guided-pass levels @targeted_progress @familiar_words
 R141 target-progress familiar adaptive-review review puentes
-R142 target-progress guided-pass flow @guided_retry @focused_repair @express_words
+R142 target-progress guided-pass flow @guided_retry @focused_repair @express_words @next_level
 R143 part-practice target-progress guided-pass @focused_repair @guided_retry
 R144 unit-path levels target-progress @targeted_progress @unit_routes
 R145 prompt-gloss target-progress sense-boundaries colors-time

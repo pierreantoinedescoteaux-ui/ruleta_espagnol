@@ -704,7 +704,9 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       add(card,'p','Série terminée');
       add(card,'strong',right+' / '+n+'   ·   +'+xp+' XP');
     }
-    const poor=reviewFirst(right,n,st.settings.paceBand);
+    // An exchange records one verdict for all turns. Help is not a failed
+    // session, and the lifetime scenario score is not this run's accuracy.
+    const poor=talk ? gate.outcome==='miss' : reviewFirst(right,n,st.settings.paceBand);
     if(express){
       const missed=[...gate.missed];
       const review=poor && missed.length;
@@ -807,7 +809,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       resume?.leave?.();
       document.getElementById('app-search').click();
     }
-    if(!group && !words && !manualFocus && (poor || talk && completedScene?.score<60)){
+    if(!group && !words && !manualFocus && poor){
       if(gate.repairs.size)option('Revoir les phrases',()=>{
         const view=openRepairs(st,save,[...gate.repairs]);
         view?.addEventListener('close',()=>{if(dialog.open)dialog.close()},{once:true});

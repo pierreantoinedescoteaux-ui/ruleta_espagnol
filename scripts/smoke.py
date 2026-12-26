@@ -3218,6 +3218,21 @@ def next_level(page,url):
       return p.earned===1 && p.choice===null;
     }""")
 
+    # A real lapse, unlike a guided revisit, prioritizes repair even on a
+    # scenario with prior credit. The learner can choose another next step.
+    page.reload()
+    page.click('[data-free=run]')
+    page.click('.lobby-talk')
+    page.click('[data-scenario=run-plan]')
+    enter_dialogue(page)
+    for _ in range(3):
+        page.click('.exchange-unknown')
+        page.click('.exchange-continue')
+    page.click('.exchange-next')
+    page.wait_for_selector('.talk-coverage')
+    assert page.inner_text('.round-summary .quiz-next') in ('Revoir le dialogue','Revoir les phrases')
+    assert page.get_by_role('button',name='Rejouer',exact=True).is_visible()
+
 
 def guided_pass(page,url):
     page.set_viewport_size({'width':360,'height':740})
@@ -3851,6 +3866,7 @@ def meaning_map(page,url):
         page.click('.lobby-book')
         row=page.locator('.tier-book details').filter(has=page.locator('summary',has_text=word)).first
         row.locator('summary').click()
+        assert row.evaluate('e=>e.open') and not seen(word).get('known'), (word,width)
         row.locator('.sense-more').click()
         assert row.locator('.sense-list .sense-row').count()>=1
         assert row.locator('.sense-panel').evaluate("""e=> e.scrollWidth<=e.clientWidth &&
