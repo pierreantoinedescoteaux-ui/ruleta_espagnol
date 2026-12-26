@@ -474,7 +474,8 @@ def minimal_settings(page, url):
             tab = page.get_by_role('navigation',name='Navigation principale').get_by_role('link',name=name,exact=True)
             box = tab.bounding_box()
             assert min(box['width'],box['height']) >= 48
-            assert not tab.inner_text().strip()
+            assert tab.inner_text().strip() == name
+            assert tab.evaluate('el=>el.scrollWidth<=el.clientWidth && el.scrollHeight<=el.clientHeight')
             tab.click()
             page.wait_for_selector(f'#tabs [aria-label="{name}"][aria-current=page]')
             assert page.locator('#tabs [aria-current]').count() == 1
@@ -2500,6 +2501,11 @@ def rumbo(page,url):
     for loop in range(2):
         page.reload()
         page.click('#my-words')
+        # The 40 recalled bilingual entries include expressions. Lift the
+        # default word-only filter so two disjoint 15-answer rounds fit.
+        page.click('.words-toggle')
+        page.click('.words-clear')
+        page.click('.words-toggle')
         page.click('.words-sprint')
         assert page.inner_text('.sprint .quiz-next')=='Démarrer · 15 questions'
         assert page.locator('.sprint .quiz-body').evaluate('el=>el.scrollWidth<=el.clientWidth')
@@ -4327,6 +4333,8 @@ def targeted_progress(page,url):
     assert data['wordReview']['["cuándo","quand"]']['level']==1
 
 def focused_repair(page,url):
+    page.add_init_script("""localStorage['ruleta.v1']=JSON.stringify({
+        settings:{autoMic:false,sound:false,autoplay:false,advanceSeconds:2}})""")
     page.goto(url)
     page.wait_for_selector('#topic-link')
     page.evaluate("""async()=>{
@@ -4334,7 +4342,7 @@ def focused_repair(page,url):
       const {packs}=await import('./js/free-data.js');
       const {openRecall}=await import('./js/recall.js');
       const st=load();
-      Object.assign(st.settings,{autoMic:false,sound:false,autoplay:false,advanceSeconds:0});
+      Object.assign(st.settings,{autoMic:false,sound:false,autoplay:false,advanceSeconds:2});
       const c=packs.find(p=>p.id==='run').items.find(c=>c.es==='en el grupo de corredores');
       openRecall(st,()=>save(st),[c,c]);
     }""")
@@ -4345,11 +4353,20 @@ def focused_repair(page,url):
         if not i:page.click('.recall .quiz-next')
     isolated=page.locator('.part-practice input')
     isolated.wait_for()
-    assert page.locator('.recall .quiz-next').get_attribute('data-advance')=='off'
+    # The unanswered repair must outlast the configured delay. An
+    # unsuccessful retry must also wait. Only a completed repair resumes.
+    for reply in ('','runners'):
+        if reply:
+            isolated.fill(reply)
+            isolated.press('Enter')
+        assert not page.locator('.recall .advance-pause').count()
+        page.wait_for_timeout(2300)
+        assert isolated.is_enabled() and isolated.input_value()==reply
     isolated.fill('corredores')
     isolated.press('Enter')
     page.wait_for_selector('.part-practice input:disabled')
-    page.click('.recall .quiz-next')
+    page.wait_for_selector('.recall .advance-pause')
+    page.wait_for_selector('.recall .part-practice',state='detached',timeout=7000)
     assert '0 / 2' in page.inner_text('.recall h2')
     assert 'Revoir mes erreurs' in page.inner_text('.recall .quiz-next')
     page.click('.recall .quiz-next')
