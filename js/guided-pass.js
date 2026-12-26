@@ -3,7 +3,7 @@
 import { eyeButton, masteryButton } from './known.js';
 import { pairIntroductions } from './word-links.js';
 import { keyFor } from './stars.js';
-import { evidenceFor, memoryBand, needsMeaning, observe, availableWord, reviewDate, reviewPriority } from './review.js';
+import { checksLeft, lessonRecalls, evidenceFor, memoryBand, needsMeaning, observe, availableWord, reviewDate, reviewPriority } from './review.js';
 import { roundLength } from './rounds.js';
 import { reviewMix } from './practice-plan.js';
 import { wordCue } from './word-cue.js';
@@ -38,7 +38,7 @@ export function threshold(settings,mode){
 }
 export function eligibleWord(st,c,mode,now=Date.now()){
   const e=evidenceFor(st,c);
-  if(e.verify && e.known && !e.mastered)return mode==='recall';
+  if(checksLeft(st,e))return mode==='recall';
   return availableWord(st,c,now) && (!e.known || e.missed || mode==='recall');
 }
 
@@ -47,7 +47,7 @@ export function skipKnown(pass,st){
   const drop=new Set(pass.cards.slice(pass.cursor).filter(c=>!eligibleWord(st,c,pass.mode)));
   if(!drop.size)return false;
   pass.cards=pass.cards.filter(c=>!drop.has(c));
-  pass.all=pass.all.filter(c=>!drop.has(c) || evidenceFor(st,c).verify);
+  pass.all=pass.all.filter(c=>!drop.has(c) || checksLeft(st,evidenceFor(st,c)));
   for(const c of drop)pass.assisted.delete(c);
   return true;
 }
@@ -143,7 +143,20 @@ export function showStudyPage(parent,pass,st,save,ready,pair,verify=false){
   block.className='pass-preview';
   const label=document.createElement('div');
   label.className='quiz-label';
-  label.textContent=pair?'À distinguer':verify?'✓ Un rappel · ✓✓ Maîtrisé':'✓ Assez bien · ✓✓ Maîtrisé';
+  label.textContent=pair?'À distinguer':'✓ Assez bien · ✓✓ Maîtrisé';
+  if(verify){
+    function refresh(){
+      const {recallNew,recallKnown,recallMastered}=lessonRecalls(st.settings);
+      label.textContent='Rappels · Sans coche '+recallNew+' · ✓ '+recallKnown+' · ✓✓ '+recallMastered;
+      for(const card of fresh){
+        const e=evidenceFor(st,card);
+        if(e.known && (e.mastered?recallMastered:recallKnown))e.verify=true;
+        else delete e.verify;
+      }
+    }
+    refresh();
+    block.addEventListener('recall-settings',refresh);
+  }
   block.append(label);
   for(const card of fresh){
     const cue=wordCue(card);
@@ -162,13 +175,11 @@ export function showStudyPage(parent,pass,st,save,ready,pair,verify=false){
       audio.onclick=()=>{pauseVoice();speak(term,st.settings.rate)};
       row.append(audio);
     }
-    const place=eyeButton(st,save,card);
-    if(verify)place.addEventListener('click',()=>{
-      const evidence=evidenceFor(st,card);
-      if(evidence.known && !evidence.mastered)evidence.verify=true;
+    const saveMark=()=>{
+      if(verify)block.dispatchEvent(new Event('recall-settings'));
       save();
-    });
-    row.append(place,masteryButton(st,save,card));
+    };
+    row.append(eyeButton(st,saveMark,card),masteryButton(st,saveMark,card));
     block.append(row);
     observe(st,card,'shown');
     if(pass.mode==='recall')pass.assisted.add(card);

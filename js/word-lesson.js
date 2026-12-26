@@ -1,7 +1,7 @@
 // Learning is derived from the existing bilingual evidence. A preview or
 // quiz can leave a meaning pending even when its next spaced test is later.
 import { keyFor } from './stars.js';
-import { availableWord, evidenceFor, needsMeaning } from './review.js';
+import { availableWord, evidenceFor, needsMeaning, lessonRecalls, checksLeft, productions } from './review.js';
 import { slot, normalized, wordCue } from './word-cue.js';
 import { resolveVerb } from './verb-roster.js';
 import { conjugate } from './conjugate.js';
@@ -9,7 +9,6 @@ import { roundLength } from './rounds.js';
 import { pairIntroductions } from './word-links.js';
 
 const key=c=>keyFor(c.source || c);
-const total=e=>(e.wordRun || 0)+(e.sentenceRun || 0);
 
 // Only a verified occurrence of this sense can become a contextual cue.
 // For inflected verbs, ask for the infinitive rather than testing its ending.
@@ -38,16 +37,16 @@ export function wordContext(card){
 export function lessonStage(st,card,now=Date.now()){
   if(!card?.fr || card.base || card.contextOnly)return;
   const e=evidenceFor(st,card);
-  if(e.verify && e.known && !e.mastered)return 'check';
+  if(checksLeft(st,e))return 'check';
   if(!availableWord(st,card,now))return;
   if(needsMeaning(st,card))return 'new';
   const r=st.wordReview?.[key(card)];
   if(e.missed || r?.missed && !e.recalled)return 'repair';
-  if(e.known || r?.level>=2 || total(e)>=3)return;
+  if(e.known || r?.level>=2 || productions(e)>=3)return;
   // Prior spaced records without per-attempt counters are not new lessons.
-  if((e.recalled || r?.level) && !total(e))return;
-  if(!e.recognized && !total(e) && !r?.choices)return 'quiz';
-  if(total(e)<2)return 'recall';
+  if((e.recalled || r?.level) && !productions(e))return;
+  if(!e.recognized && !productions(e) && !r?.choices)return 'quiz';
+  if(productions(e)<lessonRecalls(st.settings).recallNew)return 'recall';
   if(!e.sentenceRun && wordContext(card))return 'context';
 }
 
@@ -95,7 +94,7 @@ export function wordLesson(st,cards){
       if(type==='new' || type==='quiz')return 0;
       if(type==='context')return tried.has(c)?30:1;
       if(evidenceFor(st,c).missed)return 1;
-      return 2+total(evidenceFor(st,c));
+      return 2+productions(evidenceFor(st,c));
     };
     return options.sort((a,b)=>cost(a)-cost(b) || (last.get(a)||0)-(last.get(b)||0))[0];
   }
@@ -115,10 +114,12 @@ export function wordLesson(st,cards){
       const type=stage(card);
       if(!type)continue;
       const e=evidenceFor(st,card);
-      if(type==='check'){n++;continue}
+      if(type==='check'){n+=checksLeft(st,e);continue}
       if(type==='new'||type==='quiz')n++;
-      n+=Math.max(0,2-total(e));
-      if(!e.sentenceRun && wordContext(card))n++;
+      const {recallNew}=lessonRecalls(st.settings);
+      n+=Math.max(0,recallNew-productions(e));
+      // At three productions the shared fluency break already applies.
+      if(recallNew<3 && !e.sentenceRun && wordContext(card))n++;
     }
     return Math.min(cap,n);
   }

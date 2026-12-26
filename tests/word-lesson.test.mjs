@@ -164,3 +164,68 @@ test('the session cap ends a round without losing its unfinished work, and repea
   assert.equal(weak.stage(card),undefined);
   assert.equal(st.wordReview[keyFor(card)].errors,2);
 });
+
+test('recall targets survive backup, validate independently and keep zero for either check',()=>{
+  const read=({settings:s})=>[s.recallNew,s.recallKnown,s.recallMastered];
+  const st=load();
+  assert.deepEqual(read(st),[2,1,0]);
+  Object.assign(st.settings,{recallNew:3,recallKnown:0,recallMastered:2});
+  assert.deepEqual(read(copy(st)),[3,0,2]);
+  Object.assign(st.settings,{recallNew:0,recallKnown:1.5,recallMastered:4});
+  assert.deepEqual(read(copy(st)),[2,1,0]);
+  for(const k of ['recallNew','recallKnown','recallMastered'])delete st.settings[k];
+  assert.deepEqual(read(copy(st)),[2,1,0]);
+});
+test('all three preview targets use independent production for words, personal entries and infinitives',()=>{
+  for(const c of [four[0],{es:'el termo',fr:'la gourde'},verbVocabulary(load(),Date.now(),true)[0]]){
+    for(const mark of [null,'known','mastered']){
+      for(let count=mark?0:1;count<=3;count++){
+        let st=load();
+        st.settings[!mark?'recallNew':mark==='known'?'recallKnown':'recallMastered']=count;
+        observe(st,c,'shown');
+        if(mark){
+          observe(st,c,mark);
+          if(count)evidenceFor(st,c).verify=true;
+        }
+        const due=evidenceFor(st,c).knownDue;
+        const context=!!(!mark && count<3 && wordContext(c));
+        const round=wordLesson(st,[c]);
+        assert.equal(round.length(),count+Number(!mark)+Number(context));
+        if(!mark)answer(st,round,c);
+        for(let i=0;i<count;i++){
+          st=copy(st);
+          const l=wordLesson(st,[c]);
+          assert.equal(l.stage(c),mark?'check':'recall');
+          assert.equal(l.length(),count-i+Number(context));
+          answer(st,l,c);
+        }
+        assert.equal(lessonStage(st,c),context?'context':undefined);
+        assert.equal(evidenceFor(st,c).knownDue,due);
+        assert.ok(!evidenceFor(st,c).verify);
+        assert.equal(evidenceFor(st,c).wordRun||0,count);
+        assert.equal(st.dayCount,count+Number(!mark));
+      }
+    }
+  }
+});
+test('a marked word can be produced in a sentence, but help never passes verification and misses reopen it',()=>{
+  const st=load(),a=four[0];
+  st.settings.recallMastered=2;
+  function mark(){
+    observe(st,a,'mastered');
+    evidenceFor(st,a).verify=true;
+  }
+  mark();
+  recordWord(st,a,'guided');
+  assert.equal(wordLesson(st,[a]).length(),2);
+  recordWord(st,a,'recalled',Date.now(),true);
+  assert.equal(wordLesson(st,[a]).length(),1);
+  recordWord(st,a,'miss');
+  assert.equal(lessonStage(st,a),'repair');
+  assert.ok(!evidenceFor(st,a).known && !evidenceFor(st,a).verify && !evidenceFor(st,a).mastered);
+  mark();
+  recordWord(st,a,'recalled',Date.now(),true);
+  recordWord(st,a,'recalled');
+  assert.equal(lessonStage(st,a),undefined);
+  assert.ok(!evidenceFor(st,a).verify);
+});

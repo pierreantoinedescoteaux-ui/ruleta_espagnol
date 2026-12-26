@@ -5121,7 +5121,94 @@ def simple_routes(page,url):
     page.wait_for_selector('.lex-quiz[open]')
 
 
-CHECKS = [simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def recall_settings(page,url):
+    page.set_viewport_size({'width':320,'height':720})
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+      settings:{autoMic:false,sound:false,autoplay:false,advanceSeconds:0,wordThemes:['theme-25']}})""")
+    page.goto(url)
+    def controls():
+        page.click('[aria-controls=prefs-practice]')
+        page.click('.recall-options summary')
+        assert page.locator('.recall-options').evaluate('e=>e.scrollWidth<=e.clientWidth')
+        return page.locator('.recall-options select').evaluate_all('els=>els.map(e=>e.value)')
+    page.click('#tabs [data-v=settings]')
+    assert controls()==['2','1','0']
+    page.select_option('[data-k=recallNew]','3')
+    page.select_option('[data-k=recallKnown]','0')
+    page.reload()
+    page.click('#tabs [data-v=home]')
+    page.click('#memory-play')
+    page.click('.word-fast')
+    rows=page.locator('.pass-preview>div:has(b)')
+    assert rows.count()==4
+    shown=rows.evaluate_all("rs=>rs.map(r=>[r.querySelector('span').textContent,r.querySelector('b').textContent,r.querySelector('.place-word').dataset.knownKey])")
+    answers={fr:es for fr,es,_ in shown}
+    rows.nth(0).locator('.place-word').click()
+    rows.nth(1).locator('.master-word').click()
+    page.click('.free-round .quick-gear')
+    assert controls()==['3','0','0']
+    page.select_option('[data-k=recallMastered]','2')
+    page.click('#quick-settings header button')
+    label=page.locator('.pass-preview .quiz-label')
+    assert '✓ 0 · ✓✓ 2' in label.text_content()
+    assert label.evaluate('e=>e.scrollWidth<=e.clientWidth')
+    page.click('.study-ready')
+    for i in range(10):
+        fr=page.inner_text('.free-round h2')
+        assert fr!=shown[0][0]
+        if i<2:
+            assert fr!=shown[1][0]
+            page.locator('.quiz-choices').get_by_text(answers[fr],exact=True).click()
+        else:
+            page.fill('.free-round form input',answers[fr])
+            page.click('.free-round form button[type=submit]')
+        page.locator('.free-round .quiz-next').filter(has_text='Continuer').first.click()
+    page.wait_for_selector('.round-result')
+    state=page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+    records=[state['evidence'][k] for _,_,k in shown]
+    assert [e.get('wordRun',0) for e in records]==[0,2,3,3],records
+    assert records[1]['mastered'] and all(not e.get('verify') for e in records)
+    assert state['settings']['recallMastered']==2
+
+
+def guided_checks(page,url):
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+      settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0,recallKnown:0,recallMastered:3}})""")
+    page.goto(url)
+    page.click('#free-topics [data-free=run]')
+    page.click('.lobby-start')
+    answers={}
+    for i in range(2):
+        page.wait_for_selector('.pass-preview .study-ready')
+        rows=page.locator('.pass-preview>div:has(b)')
+        assert rows.count()==4
+        answers[rows.first.locator('span').first.text_content()]=rows.first.locator('b').text_content()
+        rows.first.locator('.master-word').click()
+        for j in range(1,4):rows.nth(j).locator('.place-word').click()
+        page.click('.study-ready')
+    assert len(answers)==2
+    for turn in range(3):
+        seen=set()
+        for j in range(2):
+            page.wait_for_selector('.free-round form input')
+            title=page.inner_text('.free-round h2')
+            assert title not in seen
+            seen.add(title)
+            page.fill('.free-round form input',answers[title])
+            page.click('.free-round form button[type=submit]')
+            page.locator('.free-round .quiz-next').filter(has_text='Continuer').first.click()
+        page.wait_for_selector('.round-result')
+        if turn<2:
+            assert 'rappel · 2' in page.inner_text('.round-summary .quiz-next')
+            page.click('.round-summary .quiz-next')
+            page.wait_for_selector('.round-summary',state='detached')
+    state=page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+    marked=[e for e in state['evidence'].values() if e.get('known')]
+    assert len(marked)==8
+    assert all(e.get('wordRun',0)+e.get('sentenceRun',0)==(3 if e.get('mastered') else 0) and not e.get('verify') for e in marked)
+
+
+CHECKS = [recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

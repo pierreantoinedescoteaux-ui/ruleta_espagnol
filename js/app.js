@@ -1287,6 +1287,10 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
         /^\d+$/.test(field.value) ? Number(field.value) : field.value;
       st.settings[field.dataset.k] = value;
       if(field.dataset.k==='spins')showPassLength();
+      if(field.closest('.recall-options')){
+        for(const preview of document.querySelectorAll('.pass-preview'))
+          preview.dispatchEvent(new Event('recall-settings'));
+      }
       if(field.dataset.k==='sound')syncSamples();
       configureAudio(st.settings);
       if(['worldMusic','worldTheme','sessionMusic'].includes(field.dataset.k))worldSound();

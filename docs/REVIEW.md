@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.66.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.67.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -323,7 +323,7 @@ Each request counts once. Live means available in the installed release. Preview
 ## Word lessons · 1.65.0
 
 - **R179 · Live · Compact Mots** — Open **Mots**. Read the theme once. Expand **Autres options** and find **Quiz seul**, **De mémoire**, **Parcours guidé**, **Mots proches**, **Sens des verbes**, chapter progress and the lexicon. Check the theme picker and Back on a small screen.
-- **R180 · Live · Recall after a quiz** — Choose colours, tap **Apprendre** or **Continuer**. Mark one incoming word ✓ and another ✓✓. Leave two unmarked. Finish the choices and reload. Check the single-mark word once and produce the unmarked ones twice without help. Miss one or skip a word. Verify that only actual answers count.
+- **R180 · Live · Recall after a quiz** — With default settings, choose colours, tap **Apprendre** or **Continuer**. Mark one incoming word ✓ and another ✓✓. Leave two unmarked. Finish the choices and reload. Check the single-mark word once and produce the unmarked ones twice without help. Miss one or skip a word. Verify that only actual answers count.
 - **R181 · Live · Verb meanings in context** — Try **Sens des verbes** from Mots and Verbes. Study up to four at a time, then switch from choices to memory. Answer with the infinitive when requested. Check that no conjugation score changes. Try a guided topic and look for a second retrieval before the conversation.
 
 ## Simpler routes · 1.66.0
@@ -331,3 +331,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R182 · Live · Home and practice menus** — Start the recommended activity without configuring it. Find Mots, Verbes and Parler beside it, then open Autres activités for Règles, Mes mots, Roulette and Sprint. In Verbes check that custom selection, the table and the assessment remain accessible.
 - **R183 · Live · Custom practice by unit** — In Course à pied open Séance sur mesure. Pick Quiz and De mémoire, deselect another format and launch. Check the two selected formats, the level and progress menu, and the return to the unit with the guided lesson intact.
 - **R184 · Live · Find and refine** — Search for *emotions* in Thèmes and Situations. Check an empty query result, then clear the search. Open Lexique → Mes mots → Filtres and verify advanced filters, sound practice and the same pace settings in and outside a lesson.
+
+## Recall settings · 1.67.0
+
+- **R185 · Live · Rappels par mot** — In Réglages → Pratique, set Sans coche to 3 and ✓ to 0. Open Mots and mark one new word ✓ and another ✓✓. In the lesson menu change ✓✓ to 2. Confirm the counts on the same preview. After correct answers the unmarked words need three recalls after choices, ✓ skips and ✓✓ needs two. Reopen to verify the settings. Try a guided unit and Sens des verbes, then restore 2 / 1 / 0.

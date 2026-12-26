@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Rumbo 1.66.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Rumbo 1.67.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -343,7 +343,7 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 ## Word lessons · 1.65.0
 
 - R179. Keep the Mots panel compact. Show the current theme, progress, a primary lesson and available review. Retain the standalone quiz, recall, guided path, lookalikes, verb meanings, chapters and library one disclosure away. This replaces the old primary quiz in R153 and R162.
-- R180. A default lesson introduces up to four new meanings at once. Follow recognition with two independent productions. During the introduction ✓ requests one verification and ✓✓ keeps the existing mastery shortcut. This refines R140 and R171. Skip without a penalty, bring back misses, stop at the question cap and retain unfinished learning across reload.
+- R180. A default lesson introduces up to four new meanings at once. With default settings, follow recognition with two independent productions. During the introduction ✓ requests one verification and ✓✓ keeps the existing mastery shortcut. This refines R140 and R171. Skip without a penalty, bring back misses, stop at the question cap and retain unfinished learning across reload.
 - R181. Use the same word lesson for colours, infinitives, filtered new words, word challenges and vocabulary goals. Add context for an identifiable target. Preserve the distinction between lexical evidence, recognition and conjugation. In guided units offer a second recall before moving to the next activity. Keep a direct way forward.
 
 ## Simpler routes · 1.66.0
@@ -351,3 +351,7 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R182. Keep one-tap continuation and three illustrated skill shortcuts. Use accessible, closed sections for secondary activities, verb choices and settings. Keep favourites, direct review, help and Back available.
 - R183. Run one or more selected formats within the chosen unit through the existing practice engine. Preserve default progression, keep dialogue selection explicit and combine level and progress in a single disclosure.
 - R184. Reuse accent-insensitive theme search for both topic lists. Restore all choices after clearing. Keep lesson and recall visible in an eligible category and group quiz direction and Sprint under one summary. Separate common filters from extra metadata and share a compact settings layout between the main tab and in-lesson menu.
+
+## Recall settings · 1.67.0
+
+- R185. Configure immediate retrieval separately for new words (1–3), ✓ and ✓✓ (0–3 each). Default to 2, 1 and 0. Update the live introduction in Mots, verb meanings and guided vocabulary. Preserve review dates, independent evidence and explicit single-format drills.

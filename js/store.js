@@ -13,7 +13,7 @@ import { validRepairs } from './repairs.js';
 import { restoreNotebook } from './notebook.js';
 // Progress, spaced repetition and session picking. Saved in localStorage on the device.
 // No account, no server: export/import a backup file from Réglages.
-import { validReviews, validEvidence } from './review.js';
+import { validReviews, validEvidence, lessonRecalls } from './review.js';
 import { roster } from './verb-roster.js';
 import { VERBS, SUBJECTS, TENSES } from './verbs.js';
 
@@ -44,6 +44,7 @@ export function previewSeed(keys,storage){
 const DAY = 86400000;
 
 export const DEFAULT_SETTINGS = {
+  ...lessonRecalls(),
   reviewChoices:1, reviewMisses:2, reviewSentences:2, reviewFresh:60,
   shortFirst:true, contrastEvery: 3, reviewShare: 25, choiceGoal: 80, recallGoal: 75,
   paceBand: '60-80', advanceSeconds: 3, autoMic: true, worldMusic: false, worldTheme: 'calm',
@@ -119,7 +120,7 @@ function settingsWithCurrentPool(settings) {
   for(const key of Object.keys(tenses)){
     if(typeof settings.tenses?.[key]==='boolean')tenses[key]=settings.tenses[key];
   }
-  return {...DEFAULT_SETTINGS, ...settings, spins:roundLength(settings),
+  return {...DEFAULT_SETTINGS, ...settings, ...lessonRecalls(settings), spins:roundLength(settings),
     goal: Number.isSafeInteger(goal) && goal > 0 ? goal : DEFAULT_SETTINGS.goal,
     pool: pool===20 || pool===40 || pool==='mine' ? pool : VERBS.length,
     tenses};

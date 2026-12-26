@@ -12,6 +12,21 @@ import { wordCue } from './word-cue.js';
 import { keyFor } from './stars.js';
 
 const option=(value,allowed,fallback)=>allowed.includes(value) ? value : fallback;
+// Placement in a learning preview requests immediate retrieval. Spaced
+// review dates and placement in the library are independent of these counts.
+export function lessonRecalls(settings={}){
+  return {
+    recallNew:option(settings.recallNew,[1,2,3],2),
+    recallKnown:option(settings.recallKnown,[0,1,2,3],1),
+    recallMastered:option(settings.recallMastered,[0,1,2,3],0)
+  };
+}
+export const productions=e=>(e.wordRun||0)+(e.sentenceRun||0);
+export function checksLeft(st,row){
+  if(!row.known || !row.verify)return 0;
+  const {recallKnown,recallMastered}=lessonRecalls(st.settings);
+  return Math.max(0,(row.mastered?recallMastered:recallKnown)-productions(row));
+}
 export function reviewPolicy(settings={}){
   return {
     recognition:option(settings.reviewChoices,[1,2,3],1),
@@ -115,7 +130,7 @@ export function resting(st,item,now=Date.now()){
   return !!((e.known || e.restUntil) && (!e.missed || e.knownDue) && reviewDate(st,item)>now);
 }
 
-const fluent=e=>(e.wordRun||0)+(e.sentenceRun||0)>=3;
+const fluent=e=>productions(e)>=3;
 
 // Short-term fluency is separate from spaced recall. Incidental exposure,
 // hints and choices cannot increment either streak or create a review date.
@@ -123,6 +138,7 @@ export function noteProduction(st,item,sentence,now=Date.now()){
   const row=evidenceFor(st,item);
   const k=sentence?'sentenceRun':'wordRun';
   row[k]=Math.min(3,(row[k]||0)+1);
+  if(row.verify && !checksLeft(st,row))delete row.verify;
   // Recalling a meaning alone and producing it in an utterance both
   // count toward fluency. Each graded reply can contribute at most one.
   // Keep the longer break and actual spaced trials separate.
@@ -297,7 +313,7 @@ export function observe(st,item,result,now=Date.now()) {
   if(result==='recalled' || result==='miss' || result==='help'){
     if(row.verify && result!=='recalled')row.known=false;
     if(!row.verify || result!=='recalled')delete row.knownDue;
-    delete row.verify;
+    if(result!=='recalled')delete row.verify;
   }
   // An incidental mention counts in Mes mots but does not teach the pair.
   if(result==='mention'){

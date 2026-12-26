@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.66.0';
+const VERSION = 'ruleta-v1.67.0';
 const FILES = [
   'js/souvenirs.js','js/postcards.js','js/voyage.js','css/voyage.css',
   'assets/salento.webp','assets/medellin.webp','assets/cartagena.webp','assets/velitas.webp',

@@ -834,9 +834,11 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       stageSuggestion({mode,correct:right,total:n,distinct:gate.produced.size,
         talk:step.mode==='talk',full:step.mode==='full',band:st.settings.paceBand})));
     // A guided word pass can continue to the authored dialogue on request.
-    // Otherwise give new or missed meanings a second unaided retrieval first.
-    const consolidate=group && !manual && !group.repair && mode==='recall' && result.passed
-      ? group.cards.filter(c=>['recall','repair'].includes(lessonStage(st,c))) : [];
+    // Only continue with outstanding retrievals. A failed repair never
+    // schedules another automatic retry.
+    const consolidate=group && !manual && mode==='recall' && result.passed
+      ? group.cards.filter(c=>!(group.repair && result.retry.includes(c)) &&
+          ['recall','repair','check'].includes(lessonStage(st,c))) : [];
     const end=talk || !consolidate.length && !suggested && (words || mode==='full' && planned) && (!result || result.passed);
     const lastLevel=talk?dialogueLevel:progress.info().level;
     const more=talk && gate.unused?.length && flow.continueBatch(gate.unused,
@@ -957,7 +959,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       const missed=gate.missed.size?[...gate.missed]:[...gate.cards];
       option(gate.missed.size?'Revoir mes erreurs':'Réviser les mots',()=>changeMode(mode,missed,[],{retry:true}));
     }
-    if(consolidate.length)option('Deuxième rappel · '+consolidate.length,()=>{
+    if(consolidate.length)option((group.repair?'Encore un rappel':'Deuxième rappel')+' · '+consolidate.length,()=>{
       const cards=shuffle(consolidate);
       changeMode('recall',cards,[],{group:makePass('recall',cards,group.level,group.all,true)});
     },true);

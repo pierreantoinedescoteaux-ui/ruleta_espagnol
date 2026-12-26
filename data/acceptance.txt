@@ -253,3 +253,4 @@ R181 word-lesson flow-feedback practice-audit @word_learning @guided_pass @categ
 R182 @simple_routes @practice_routes @verb_wall @verb_resume @compact_navigation @sonidos
 R183 @simple_routes @progression @unit_routes @guided_pass @familiar_words @continuous_modes
 R184 @simple_routes @signed_filters @minimal_settings @mosaico @practice_routes @frequency_browse
+R185 word-lesson guided-pass review @recall_settings @guided_checks @word_learning @familiar_words @guided_pass @minimal_settings
