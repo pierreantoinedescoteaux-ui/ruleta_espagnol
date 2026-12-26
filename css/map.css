@@ -389,3 +389,14 @@
 .city-label:disabled, .unit-head button:disabled { opacity:.5 }
 .path-extra .path-unit { min-height:58px; font-size:16px }
 .path-extra .path-token { width:44px; height:44px; font-size:14px }
+
+/* Keep the numbered medal as a second cue, including in high contrast. */
+.path-unit[data-medal="1"] {--metal-ink:light-dark(#894017,#ffc18c)}
+.path-unit[data-medal="2"] {--metal-ink:light-dark(#395571,#c4d8e6)}
+.path-unit[data-medal="3"] {--metal-ink:light-dark(#785300,#ffdb5c)}
+.path-unit:not([data-medal="0"]) .path-label {color:var(--metal-ink)}
+.path-unit:not([data-medal="0"]) .path-token {
+  background:var(--metal);color:#391d34;
+  box-shadow:0 0 0 2px var(--metal-ink),0 4px 0 1px var(--metal);
+}
+.path-unit:not([data-medal="0"]) .path-token img {width:84%;height:84%;object-fit:cover}

@@ -5,12 +5,15 @@ import { roster } from './verb-roster.js';
 import { family } from './conjugate.js';
 import { resumeDeck } from './drill.js';
 import { makeSession } from './store.js';
+import { attemptsForm } from './roulette-recall.js';
 
 const helpers=['hint','table'];
 export function gradeFor(turn,grade){
+  if(turn.wordOnly)return 0;
   return turn.hinted || turn.amber || turn.support ? Math.min(2,grade) : grade;
 }
 export function repeatedMiss(attempts,turn,result={}){
+  if(!attemptsForm(turn) || turn.feedback?.ask)return false;
   // A wrong vowel in the ending can look like a typo. Repeat the rule
   // when that person keeps failing, even for a one-letter substitution.
   if(result.close){
@@ -19,7 +22,7 @@ export function repeatedMiss(attempts,turn,result={}){
       /[aeiouáéíóú]/.test(c) && /[aeiouáéíóú]/.test(actual[i]) &&
       c.normalize('NFD')[0]!==actual[i].normalize('NFD')[0]))return false;
   }
-  const same=a=>a.person && a.key.split('|')[2]===String(turn.subject.f) &&
+  const same=a=>attemptsForm(a) && a.person && a.key.split('|')[2]===String(turn.subject.f) &&
     (a.key===turn.key || (turn.skill && a.skill===turn.skill));
   // The latest automatic result has already been recorded at reveal.
   const previous=attempts.slice(0,turn.graded?-1:undefined).filter(same);
@@ -35,6 +38,9 @@ function pack(turn){
   if(turn.skill)row.skill=turn.skill;
   if(turn.contrast)row.exception=turn.exception.s;
   if(turn.prompt?.french)row.french=true;
+  if(turn.supplied)row.supplied=true;
+  if(turn.wordOnly)row.wordOnly=true;
+  if(turn.alternative)row.alternative=true;
   if(turn.support)row.support=turn.support;
   if(turn.hinted)row.hinted=true;
   if(turn.feedback)row.feedback=turn.feedback;
@@ -70,9 +76,13 @@ export function readRound(st,goal){
     const turn={key:row.key,v,tense,subject,skill:row.skill,hinted:row.hinted===true,
       prompt:{french:row.french===true},grade:row.grade,correct:row.grade===3};
     if(helpers.includes(row.support))turn.support=row.support;
-    if(row.feedback && (goal.kind==='roulette' || row.feedback.manual===true)){
+    if(row.supplied===true)turn.supplied=true;
+    if(row.french && row.wordOnly===true && row.grade===0)turn.wordOnly=true;
+    if(row.french && row.alternative===true && row.grade===3)turn.alternative=true;
+    if(row.feedback && (goal.kind==='roulette' || row.feedback.manual===true || row.feedback.ask===true)){
       const {ok,amber,attempted,manual}=row.feedback;
       turn.feedback={ok:!!ok,amber:!!amber,attempted:!!attempted,manual:!!manual};
+      if(row.feedback.ask===true)turn.feedback.ask=true;
     }
     if(row.exception){
       const exception=SUBJECTS.find(p=>p.s===row.exception);
@@ -107,14 +117,16 @@ export function readRound(st,goal){
   }
   let combo=0,best=0;
   const focusKeys=new Set();
-  for(const {key,grade,support} of attempts){
-    if(grade===0){combo=0;focusKeys.add(key)}
-    else {
-      focusKeys.delete(key);
-      if(grade>=2 && !support)combo++;
+  for(const turn of attempts){
+    const {key,grade,support}=turn;
+    if(attemptsForm(turn)){
+      if(grade===0)focusKeys.add(key);
+      else focusKeys.delete(key);
     }
+    if(grade===0)combo=0;
+    else if(grade>=2 && !support)combo++;
     best=Math.max(best,combo);
   }
   return {current,session,drill,n,combo,best,focusKeys,len:r.len,xp:r.xp,attempts:r.attempts.slice(),
-    res:attempts.map(t=>t.grade),targetGrades:attempts.filter(t=>!t.contrast).map(t=>t.grade)};
+    res:attempts.map(t=>t.grade),targetGrades:attempts.filter(t=>!t.contrast && attemptsForm(t)).map(t=>t.grade)};
 }

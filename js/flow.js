@@ -3,7 +3,7 @@
 import { adaptivePlanner, reviewFormat } from './adaptive-review.js';
 import { dueTarget } from './next-step.js';
 import { lastExample, rememberExample, varySentence } from './example-rotation.js';
-import { varyDistance } from './measures.js';
+import { varyDistance, knownCombination } from './measures.js';
 import { paces, defaultPace, validPace } from './levels.js';
 import { packs } from './free-data.js';
 import { scenariosFor } from './scenario-engine.js';
@@ -281,14 +281,14 @@ export function createFlow(id, st, options={}, customPack=null) {
   }
   function mixCards() {
     const collection=customPack ? scope : pool;
-    const mixed=selected.length ? collection : prefer(collection,c=>!resting(st,c));
+    const mixed=selected.length ? collection : prefer(collection,c=>!resting(st,c) && !knownCombination(st,c));
     return !level && !filters.inf && !filters.tense && extra.length
       ? [...new Set(mixed.concat(extra))] : mixed;
   }
 
   // A fresh slot means the learner actually sees an introduction. A known
   // mark or prior review in any other topic already makes this a review.
-  const fresh=c=>!presented.has(c) && needsIntro(st,c) && !recalled(c) && !evidenceFor(st,c).recognized;
+  const fresh=c=>!knownCombination(st,c) && !presented.has(c) && needsIntro(st,c) && !recalled(c) && !evidenceFor(st,c).recognized;
   const availableLater=()=>later.filter(c=>customPack || byWord.has(targetKey(c)));
   function supply(mode='mix') {
     if(mode==='words' || mode==='recall')return {here:wordScope().filter(fresh).length,later:0};
@@ -550,7 +550,7 @@ export function createFlow(id, st, options={}, customPack=null) {
   }
 
   function wordTurn(mode){
-    const active=prefer(wordScope(),c=>!resting(st,c));
+    const active=prefer(wordScope(),c=>!resting(st,c) && !knownCombination(st,c));
     const cards=mode==='words' && !customPack?.reviewOnly
       ? prefer(active,c=>!evidenceFor(st,c).known || evidenceFor(st,c).missed) : active;
     const cycle=rotations.get(mode);

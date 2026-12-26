@@ -11,7 +11,7 @@ export { reviewPolicy } from './review.js';
 export function reviewFormat(st,card,sentence=false){
   const policy=reviewPolicy(st.settings), record=st.wordReview?.[key(card)];
   const e=evidenceFor(st,card);
-  if(e.mastered)return 'recall';
+  if(e.mastered || e.sentenceRun>=3 || e.context>=3)return 'recall';
   const errors=record?.errors ?? (e.missed || record?.missed ? 1 : 0);
   if(errors>=policy.misses)return 'words';
   // One lapse cannot drop a previously recalled word to recognition.
@@ -62,7 +62,7 @@ export function adaptivePlanner(st,random=Math.random){
       const active=[...new Map([...list,...introduced].map(c=>[key(c),c])).values()];
       const seen=[],fresh=[];
       for(const c of active)(needsMeaning(st,c) ? fresh : seen).push(c);
-      const available=seen.filter(c=>!resting(st,c));
+      const available=seen.filter(c=>!resting(st,c) && !knownCombination(st,c));
       if(available.length || fresh.length)seen.splice(0,seen.length,...available);
       const used=new Set(active.map(key));
       // An incidental mention still needs teaching. Start with the actual

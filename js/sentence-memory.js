@@ -1,3 +1,4 @@
+import { wordParts, nounLink } from './word-parts.js';
 import { nounReading } from './sense-context.js';
 import { uniqueCards } from './catalog.js';
 import { supplemental } from './rule-words.js';
@@ -7,7 +8,7 @@ import { metadata } from './taxonomy.js';
 import { catalogVerbs } from './verb-roster.js';
 import { conjugate } from './conjugate.js';
 import { TENSES } from './verbs.js';
-import { observe, evidenceFor, memoryBand, noteProduction } from './review.js';
+import { observe, evidenceFor, noteProduction } from './review.js';
 import { keyFor } from './stars.js';
 
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
@@ -41,6 +42,8 @@ function build(cards,verbs=[]){
     else if(terms.get(text)!==card)terms.set(text,null);
   }
   for(const card of cards){
+    if(!labels.has(card.es))labels.set(card.es,[]);
+    labels.get(card.es).push(card);
     const {pos}=metadata(card);
     const words=tokens(card.es);
     if(pos==='Nom' && articles.has(words[0]))words.shift();
@@ -52,8 +55,6 @@ function build(cards,verbs=[]){
       nouns.get(words[0]).push(card);
     }
     put(words.join(' '),card);
-    if(!labels.has(card.es))labels.set(card.es,[]);
-    labels.get(card.es).push(card);
   }
   for(const v of verbs){
     const card=terms.get(v.inf);
@@ -98,6 +99,28 @@ const contextualQuestions=new Set(['de quién','de qué','en qué','a quién']);
 const pronouns=new Map(uniqueCards.filter(c=>c.pos==='Pronom' &&
   /^(?:(?:me|te|se|nos) l[oa]s?|quiénes|cuáles|conmigo|contigo)$/u.test(c.es)).map(c=>[c.es,c]));
 
+// A destination needs a positive cue. A suffix check would also accept
+// « voy a mudarme », « voy a freír » and « voy a las dos ».
+const ir=catalogVerbs.find(v=>v.inf==='ir');
+const goForms=new Set(['ir',...Object.keys(TENSES).flatMap(t=>conjugate(ir,t))]);
+const destinations=new Set(('casa clase clases escuela colegio universidad trabajo oficina tienda mercado supermercado avenida plaza '+
+  'biblioteca farmacia hotel aeropuerto estación centro museo iglesia mezquita sinagoga alcaldía hospital médico teatro cine '+
+  'gimnasio concierto fiesta café cafetería bar restaurante discoteca parque barrio pista montaña río isla campo playa cama '+
+  'cancha estadio circo bogotá medellín cali cartagena barranquilla salento madrid montreal panamá colombia canadá españa méxico').split(' '));
+function destination(after){
+  const place=after.match(/^(?:(?:la|las|los|un|una|mi|tu|su|nuestra) )?(\p{L}+)/u)?.[1];
+  return destinations.has(place);
+}
+
+// The same Spanish noun phrase can mean the museum entrance or a ticket.
+// Apply the same local test when reading a token and matching a longer span.
+function ticketUse(before,after){
+  return /(?:^|[ ¿])(?:compro|compra|comprar|compré|compró|tengo|pagar|pago|pagó|pagué|cuesta|vale|vendo|venden|reservar|incluye) (?:la|una)$/u.test(before)
+    || /(?:^| )precio de la$/u.test(before) || /^(?:cuesta|vale|incluye)\b/u.test(after);
+}
+
+const runningTrack=after=>!/^de\b/u.test(after) || /^de atletismo\b/u.test(after);
+
 function questionUse(pair,after){
   if(pair==='de quién')return /^(?:es|son|era|eran)\b/u.test(after);
   if(pair==='de qué')return /^(?:\p{L}+ ){0,2}habl/u.test(after);
@@ -109,6 +132,8 @@ function questionUse(pair,after){
 // construction. Other words (e.g. « sopa ») still earn independent credit.
 // Key by the ambiguous word so expanding the list doesn't slow every tap.
 export const readings=[
+  ['pista','la pista de baile'],['correo','el correo electrónico'],
+  ['plato','el plato del día','el plato fuerte','el plato combinado','el primer plato','el segundo plato'],
   ['salsa','la salsa de tomate'],['receta','la receta de la sopa'],
   ['regla','la regla de plástico'],['hoja','la hoja del árbol','la hoja de vida'],
   ['director','el director de cine'],['educación','la buena educación'],
@@ -169,6 +194,20 @@ function resolve({word,before='',after=''},personal){
   before=normalize(before).replace(/\s+/g,' ');
   after=normalize(after).replace(/\s+/g,' ');
   const prev=before.match(/\p{L}+$/u)?.[0],next=after.match(/^\p{L}+/u)?.[0];
+  // Local readings only. A duration, route and destination cannot stand
+  // in for ordinary hacer, por (cause) or another use of the preposition.
+  if(key==='de' || key==='del'){
+    const card=nounLink(before,after,key);
+    if(card)return sense(card.es,card.fr,card.pos,card);
+  }
+  if(key==='y' && !['cuarto','media'].includes(next))return sense('y','et','Conjonction');
+  if(key==='tú')return sense('tú','tu (tutoiement)','Pronom');
+  if(key==='desde' && !['hace','cuándo'].includes(next))return sense('desde','depuis (point de départ)','Préposition');
+  if((key==='a' || key==='al') && goForms.has(prev) && destination(after))
+    return sense('a','à (destination après ir)','Préposition');
+  if(key==='por' && prev!=='gracias' && (/^(?:el (?:parque|barrio)|la orilla del río)\b/u.test(after)
+      || /^la pista\b/u.test(after) && runningTrack(after.slice('la pista'.length).trim())))
+    return sense('por','par / dans (trajet)','Préposition');
   // The full expression is more precise than either reading of bare tenis.
   if(key==='tenis' && /^de correr\b/u.test(after))return sense('los tenis de correr','les chaussures de course');
   if(key==='tenis' && /^de mesa\b/u.test(after))return sense('el tenis de mesa','le tennis de table');
@@ -200,6 +239,8 @@ function resolve({word,before='',after=''},personal){
     const card=single(target);
     if(card)return sense(card.es,card.fr,metadata(card).pos,card);
   }
+  if(key==='pista' && !after.startsWith('de atletismo') && (!/(?:^| )por la$/u.test(before)
+    || before.endsWith('gracias por la') || !runningTrack(after)))return {};
   // The spelling alone could be a verb or preposition. Only read the
   // catalog noun in a determiner context. Avoid clitics like « la firma ».
   if(key==='banco' && (/^del (?:parque|jardín)\b/u.test(after) ||
@@ -296,8 +337,15 @@ function resolve({word,before='',after=''},personal){
   if (key==='cuánto' && prev==='cada') return sense('cada cuánto','à quelle fréquence','Expression');
   if ((key==='hace' && prev==='desde') || (key==='desde' && next==='hace')) return sense('desde hace','depuis','Expression');
   if (key==='hace'){
-    const duration=after.match(/^(?:mucho|poco|(?:\p{L}+|\d+) (?:minutos?|horas?|días?|semanas?|mes(?:es)?|años?))\b/u);
-    if(duration)return sense('hace',after.slice(duration[0].length).startsWith(' que ')?'ça fait … que':'il y a (durée écoulée)','Expression');
+    const weather=after.match(/^(?:(?:mucho|poco) )?(calor|frío|viento|sol|buen tiempo|mal tiempo)\b/u);
+    if(weather)return {card:single('hace '+weather[1])};
+    // « Hace mucho ejercicio » uses hacer, while « hace mucho que… »
+    // describes an ongoing duration and « hace dos días » a past event.
+    const duration=after.match(/^(?:(?:mucho|poco)(?: tiempo)?(?=$| que\b|[.,?!;:])|(?:\p{L}+|\d+) (?:minutos?|horas?|días?|semanas?|mes(?:es)?|años?))\b/u);
+    if(duration){
+      if(/^ que\b/u.test(after.slice(duration[0].length)))return sense('hace','ça fait … que','Expression');
+      return sense('hace','il y a (durée écoulée)','Expression',single('hace','il y a (durée)'));
+    }
   }
   if (key==='en' && /^(?:\p{L}+|\d+) (?:minutos?|horas?)\b/iu.test(after)) return sense('en','dans / en (durée)','Préposition');
   if (key==='dentro' && next==='de') return sense('dentro de','dans (délai ou lieu)','Expression');
@@ -315,10 +363,13 @@ function resolve({word,before='',after=''},personal){
     if(prev==='yo' || (!prev && (next==='por' || /^la noche\b/u.test(after))))return {card:single('pasar')};
   }
   if (key==='entrada'){
-    if(/^para (?:el museo|la visita)\b/u.test(after) || /(?:compro|comprar|compré|tengo|compró) (?:la|una)$/u.test(before)
-      || /^incluye una visita\b/u.test(after))return sense('la entrada','le billet d’entrée');
+    const museum=/^del museo\b/u.test(after);
+    const tail=museum?after.slice('del museo'.length).trim():after;
+    if(/^para (?:el museo|la visita)\b/u.test(after) || ticketUse(before,tail))return sense('la entrada','le billet d’entrée');
     if(prev==='de' && /^,/u.test(after))return sense('la entrada','l’entrée (premier plat)');
-    if(/^del (?:parque|gimnasio|estadio|cine|museo|hotel)\b/u.test(after) || /(?:^| )en la$/u.test(before))return sense('la entrada','l’entrée (lieu)');
+    if(/^del (?:parque|gimnasio|estadio|cine|hotel|metro)\b/u.test(after) || /(?:^| )en la$/u.test(before)
+      || museum && (/^(?:está|queda|abre|cierra)(?!\p{L})/u.test(tail) || /(?:está|queda|abre|cierra|junto a|frente a) la$/u.test(before)))
+      return sense('la entrada','l’entrée (lieu)');
   }
   if (key==='vuelta' && /hago esa$/u.test(before))return sense('la vuelta','le tour sur soi-même');
   if (key==='vuelta' && next==='más') return sense('la vuelta','le tour (distance)');
@@ -371,7 +422,9 @@ export function sentenceCards(st,text,{translation}={}){
   const personal=personalIndex(st.notebook?.cards);
   const found=new Map();
   function add(card){
-    if(card && !knownCombination(st,card))found.set(keyFor(card),card);
+    if(!card)return;
+    for(const part of wordParts(card))found.set(keyFor(part),part);
+    if(!knownCombination(st,card))found.set(keyFor(card),card);
   }
   // A reviewed bilingual slot can identify a bare noun that free text
   // alone cannot. Verify both labels against the catalog independently of
@@ -390,6 +443,9 @@ export function sentenceCards(st,text,{translation}={}){
       // « Desde hace dos días » is ongoing, not « hace dos días ».
       if(words[i]==='hace' && (words[i-1]==='desde' || words[i+n]==='que'))continue;
       const phrase=words.slice(i,i+n).join(' ');
+      if(phrase==='entrada de el museo' && !ticketUse(words.slice(0,i).join(' '),words.slice(i+n).join(' ')))continue;
+      if(phrase==='por la pista' && !runningTrack(words.slice(i+n).join(' ')))continue;
+      if(words[i]==='por' && words[i-1]==='gracias')continue;
       // A roof can also be low. Only the local subject above can identify
       // a person's height. A bare multiword match must not re-award it.
       if(phrase==='billete de ida' && words[i+n]==='y' && words[i+n+1]==='vuelta')continue;
@@ -403,7 +459,7 @@ export function sentenceCards(st,text,{translation}={}){
 }
 
 // Store no transcript. Repeated mentions within one turn count only once.
-// A supporting word gets partial evidence, never independent recall or a due date.
+// A supporting word earns context evidence, never an independent recall.
 export function observeSentence(st,text,{kind='shown',exclude,matched,helped}={}){
   const cards=sentenceCards(st,text);
   // A partially correct answer can contain several independent successes.
@@ -412,22 +468,15 @@ export function observeSentence(st,text,{kind='shown',exclude,matched,helped}={}
   const skip=exclude && (typeof exclude==='string'?exclude:keyFor(exclude.source||exclude));
   for(const card of cards){
     if(helped?.has(keyFor(card)) || keyFor(card)===skip || (keys && !keys.has(keyFor(card))))continue;
-    observe(st,card,kind==='guided'?'guided':kind==='context'?'shown':'mention');
-    const e=evidenceFor(st,card);
-    if(kind==='context'){
-      e.context=Math.min(3,(e.context||0)+1);
-      noteProduction(st,card,true);
-    }
+    if(kind==='context')recordContext(st,card);
+    else observe(st,card,kind==='guided'?'guided':'mention');
   }
   return cards;
 }
-export function wordStrength(st,card,now=Date.now()){
-  const e=evidenceFor(st,card),band=memoryBand(st,card,now);
-  const level=st.wordReview[keyFor(card)]?.level || 0;
-  if(e.mastered && band===3)return 100;
-  if(e.known && !e.recalled && !level)return e.missed ? 40 : 60;
-  if(band===0)return e.missed?5:Math.min(65,30+level*10);
-  if(band===3)return Math.min(100,75+level*5);
-  if(band===2)return 70;
-  return e.context ? 25+10*e.context : e.recognized || e.known ? 30 : e.assisted ? 20 : 10;
+export function recordContext(st,card){
+  observe(st,card,'shown');
+  const e=evidenceFor(st,card);
+  e.context=Math.min(3,(e.context||0)+1);
+  noteProduction(st,card,true);
 }
+export { wordStrength } from './review.js';

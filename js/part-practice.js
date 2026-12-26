@@ -2,7 +2,10 @@
 // repetition is guided practice, never evidence for the whole expression.
 import { readingGloss } from './gloss.js';
 import { queueRepair, repairModel } from './repairs.js';
-import { checkWord, reviewPolicy } from './review.js';
+import { keyFor } from './stars.js';
+import { phraseSpans } from './word-parts.js';
+import { recordContext } from './sentence-memory.js';
+import { checkWord, reviewPolicy, recordWord } from './review.js';
 import { hasVoice, speak } from './audio.js';
 
 const normalize=s=>s.normalize('NFC').toLowerCase();
@@ -119,4 +122,29 @@ export function showPartPractice(parent,st,result,persist) {
     form.scrollIntoView({block:'nearest'});
   });
   return true;
+}
+
+// A reviewed composition can attribute one precise substitution or omission
+// to a constituent. Keep the surrounding words as evidence, never a second
+// incorrect answer on the entire phrase. Ambiguous rewrites stay unassigned.
+export function gradeComponent(st,card,result,helped){
+  const {expected,text,comparison}=result;
+  if(!card || expected!==card.es || !text || result.right || result.uncertain || result.amber ||
+     !['mismatch','missing'].includes(comparison?.kind))return;
+  const spans=phraseSpans(card);
+  if(!spans.length)return;
+  const [from,to]=comparison.expectedRange || [];
+  const model=tokens(expected),actual=tokens(text);
+  const i=model.findIndex(t=>t.index===from);
+  const target=spans.find(p=>p.start<=from && p.end>=to);
+  if(!target || i<0 || !actual.length || model.filter(t=>t.value===model[i].value).length!==1)return;
+  if(comparison.kind==='missing')actual.splice(i,0,{value:''});
+  if(model.length!==actual.length || model.some((t,j)=>j!==i && t.value!==actual[j].value))return;
+  if(helped?.has(keyFor(target.card)))return;
+  recordWord(st,target.card,'miss');
+  for(const part of spans){
+    if(part===target || helped?.has(keyFor(part.card)))continue;
+    recordContext(st,part.card);
+  }
+  return target.card;
 }

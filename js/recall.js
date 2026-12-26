@@ -3,7 +3,7 @@ import { promptHelp } from './known.js';
 import { reviewFirst } from './flow.js';
 import { assessTurn, applyTurn, unknownAnswer } from './flow-feedback.js';
 import { tagFeedback } from './feedback.js';
-import { trackPart, showPartPractice } from './part-practice.js';
+import { gradeComponent, trackPart, showPartPractice } from './part-practice.js';
 import { roundLength } from './rounds.js';
 import { observeSentence } from './sentence-memory.js';
 import { countPractice } from './store.js';
@@ -201,6 +201,8 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
           creditVariant(st,card,result.expected,helped);
         } else if(amber){
           if(!repair)recordWord(st,card,'corrected');
+        } else if(!repair && !helped && !self && gradeComponent(st,card,result,task.helped)){
+          onAttempt?.('recall',card,'self');
         } else if (!repair) {
           recordWord(st,card,unaided ? 'recalled' : !right && !helped && text.trim() ? 'miss' : 'help',
             Date.now(),!!cue.full && checkWord(text,{es:cue.full})==='exact');

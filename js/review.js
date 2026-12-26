@@ -1,3 +1,4 @@
+import { wordParts } from './word-parts.js';
 import { variants } from './phrase-variants.js';
 import { roundLength } from './rounds.js';
 import { genderFor } from './word-hints.js';
@@ -38,7 +39,7 @@ export function recordWord(st, item, result, now = Date.now(), sentence=false) {
   const prev = st.wordReview[key];
   const prior=evidenceFor(st,item);
   const priorMiss=!!(prior.missed && prev?.missed);
-  const produced=!!(prior.recalled || (prior.known && !prior.missed) || prev?.level || prev?.produced);
+  const produced=!!(prior.sentenceRun>=3 || prior.recalled || (prior.known && !prior.missed) || prev?.level || prev?.produced);
   const choices=prev?.choices ?? Number(!!prior.recognized);
   observe(st,item,result==='corrected'?'seen':result,now);
   if(result==='recalled' && sentence!==null)noteProduction(st,item,sentence,now);
@@ -82,13 +83,15 @@ export function recordWord(st, item, result, now = Date.now(), sentence=false) {
 // Personal placement is reversible and separate from earned recall and Sprint.
 export function reviewDate(st,item){
   const e=evidenceFor(st,item), r=st.wordReview?.[keyFor(item.source || item)];
-  if(e.missed && !e.mastered)return r?.due;
+  if(e.missed && !e.knownDue)return r?.due;
   const until=Math.max(e.known && e.knownDue || 0,e.restUntil || 0);
   return until ? Math.max(until,r?.due || 0) : r?.due;
 }
 export function resting(st,item,now=Date.now()){
   const e=evidenceFor(st,item);
-  return !!((e.known || e.restUntil) && (!e.missed || e.mastered) && reviewDate(st,item)>now);
+  const planned=reviewDate(st,item);
+  return !!(planned>now && (!e.missed || e.knownDue) &&
+    (e.known || e.restUntil || wordStrength(st,item)>=85));
 }
 
 // Short-term fluency is separate from spaced recall. Incidental exposure,
@@ -97,8 +100,16 @@ export function noteProduction(st,item,sentence,now=Date.now()){
   const row=evidenceFor(st,item);
   const k=sentence?'sentenceRun':'wordRun';
   row[k]=Math.min(3,(row[k]||0)+1);
-  if(row.wordRun===3 && row.sentenceRun===3 && !row.missed && !(row.restUntil>now))
-    row.restUntil=nextDay(now,7);
+  // Three unassisted productions in one channel earn a short break. The
+  // longer interval still requires both, without inventing spaced trials.
+  if(row.missed && row.sentenceRun===3){
+    row.missed=false;
+    const r=st.wordReview?.[keyFor(item.source||item)];
+    if(r){r.missed=false;r.errors=0;}
+  }
+  const both=row.wordRun===3 && row.sentenceRun===3;
+  if(!row.missed && (both || row[k]===3) && (both || !(row.restUntil>now)))
+    row.restUntil=Math.max(row.restUntil||0,nextDay(now,both?7:3));
 }
 
 export function dueWords(st, items, now = Date.now()) {
@@ -276,6 +287,7 @@ export function observe(st,item,result,now=Date.now()) {
     delete row.mastered;
     delete row.wordRun;
     delete row.sentenceRun;
+    delete row.context;
     delete row.restUntil;
     row.recalled = false;
     row.missed = true;
@@ -290,7 +302,9 @@ export function memoryBand(st,item,now=Date.now()){
   const row=st.wordReview[keyFor(item.source || item)];
   const evidence=evidenceFor(st,item);
   if(evidence.mastered && resting(st,item,now))return 3;
+  if(evidence.missed && evidence.knownDue>now)return 1;
   if((evidence.missed ?? row?.missed) || reviewDate(st,item)<=now)return 0;
+  if(wordStrength(st,item)>=85)return 3;
   if(!sprintReady(st,item))return 1;
   return row?.level>=2 ? 3 : 2;
 }
@@ -305,4 +319,33 @@ export function reviewPriority(st,item,now=Date.now()){
   if(band===0)return (evidence.missed ?? r?.missed) ? 7 : 6;
   if(band===1)return r?.last>now-3*86400000 ? 5 : 4;
   return band===3 ? 1 : 3;
+}
+
+// Ability is independent of the next review date. Old profiles already
+// contain capped context counts, so existing evidence needs no migration.
+function directStrength(st,item){
+  const e=evidenceFor(st,item), r=st.wordReview?.[keyFor(item.source||item)];
+  if(e.mastered)return 100;
+  if(e.missed ?? r?.missed){
+    if(e.knownDue)return 60;
+    if(r?.produced && r.errors===1 && (r.level || !e.known))return 65;
+    if(e.known)return 40;
+    return r?.level ? 55 : 5;
+  }
+  const context=Math.max(e.context||0,e.sentenceRun||0);
+  const recall=e.recalled || r?.level>0;
+  const earned=recall ? Math.min(100,Math.max(
+    70+10*Math.max(0,(e.wordRun||1)-1),65+10*(r?.level||0),
+    context ? 70+context*10 : 0)) : 0;
+  return Math.max(earned,[0,35,60,85][context]||0,e.known?60:0,
+    e.recognized?30:e.assisted?20:e.shown||r?10:0);
+}
+export function wordStrength(st,item){
+  const own=directStrength(st,item);
+  if(own===100)return own;
+  const parts=wordParts(item);
+  if(!parts.length)return own;
+  // A phrase can be known in its own right. Do not grant its children
+  // evidence in reverse or cross a private card / different meaning.
+  return Math.max(own,Math.min(...parts.map(c=>directStrength(st,c))));
 }

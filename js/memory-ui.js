@@ -1,17 +1,19 @@
 import { multiSelect } from './verb-filters.js';
 import { mountFrequency, showRank } from './frequency.js';
-import { wordStrength } from './sentence-memory.js';
-import { roundLength } from './rounds.js';
+import { wordCue } from './word-cue.js';
+import { keyFor } from './stars.js';
 import { batchButtons } from './introduce.js';
 import { shuffle } from './flow.js';
 import { allows, flowModes } from './group-practice.js';
 import { wordHints } from './word-hints.js';
 import { playAnswer } from './playback.js';
 import { speak,hasVoice } from './audio.js';
-import { sortDeck, listWords, wordStates, memoryPack, memorySnapshot } from './memory.js';
+import { sortDeck, placeWords, listWords, wordStates, memoryPack, memorySnapshot } from './memory.js';
 import { openSprint } from './sprint.js';
 import { sprintAvailability } from './sprint-plan.js';
 import { expressPicker, book, bookEntry, openFree, shell } from './free.js';
+import { knownCombination } from './measures.js';
+import { resting } from './review.js';
 import { pauseVoice } from './voice-input.js';
 
 function add(parent,tag,text='',cls=''){
@@ -36,7 +38,7 @@ export function setupMemory(st,save,conjugate){
       fill.dataset.band=band;
       fill.style.flex=String(cards.length);
     }
-    play.setAttribute('aria-label','Mémoire · '+count.textContent+' · Mots et rappel');
+    play.setAttribute('aria-label','Mots · '+count.textContent+' · Apprendre, réviser ou consulter');
   }
   function start(pack,mode='mix'){
     const adaptive=mode==='mix' && !pack.selectedModes;
@@ -47,15 +49,20 @@ export function setupMemory(st,save,conjugate){
     start({...memoryPack(st,batch,'Nouveaux mots'),batchSize:Math.min(batch.length,10),
       selectedModes:['words','recall']},'mix');
   }
-  play.onclick=()=>{
-    const {items,fresh}=memorySnapshot(st);
-    if(items.length)start({...memoryPack(st,items),studyPool:fresh});
-    else discover(fresh,roundLength(st.settings));
-  };
-  function openWords(){
+  function openWords(initial){
     const {dialog,body}=shell('Mes mots','free-book my-words');
     const tools=add(body,'div','','words-tools');
-    let inventory;
+    const views=add(tools,'div','','words-view');
+    views.setAttribute('role','group');
+    views.setAttribute('aria-label','Mots à afficher');
+    let view=['all','unseen'].includes(initial)?initial:'seen';
+    let inventory,selection=null;
+    const date=new Intl.DateTimeFormat('fr',{day:'numeric',month:'short'});
+    for(const [id,label] of [['seen','Vus'],['unseen','Non vus'],['all','Tous']]){
+      const button=add(views,'button',label);
+      button.dataset.view=id;
+      button.onclick=()=>{view=id;render()};
+    }
     const find=add(tools,'div','','words-find');
     const search=add(find,'input');
     search.type='search';
@@ -65,7 +72,7 @@ export function setupMemory(st,save,conjugate){
     const toggle=add(find,'button','','words-toggle');
     toggle.setAttribute('aria-label','Filtres');
     toggle.setAttribute('aria-expanded','false');
-    toggle.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/></svg>';
+    toggle.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/></svg>Filtres';
     const filters=add(tools,'div','','words-filters');
     filters.hidden=true;
     toggle.onclick=()=>{
@@ -74,79 +81,145 @@ export function setupMemory(st,save,conjugate){
     };
     const active=add(tools,'div','','words-active');
     const menus=new Map();
-    function select(title,options){
-      const field=add(filters,'select');
-      field.setAttribute('aria-label',title);
-      for(const [value,name] of options)add(field,'option',name).value=value;
-      field.name='words-'+['scope','band','pos','theme'][menus.size];
-      menus.set(field,multiSelect(field,[field.value],render,document,{direct:true,required:title==='Collection'}));
-      return field;
+    function field(key,title,options){
+      const el=add(filters,'select');
+      el.setAttribute('aria-label',title);
+      el.name='words-'+key;
+      for(const [value,name] of options)add(el,'option',name).value=value;
+      return el;
     }
-    const scope=select('Collection',[['owned','Mes mots'],['favorite','★ Favoris'],['personal','Carnet'],['all','Catalogue']]);
-    const band=select('Progression',[['','Progression'],['known','Je connais'],...wordStates.map((name,i)=>[i,name])]);
-    const options=values=>[...new Set(values)].filter(Boolean).sort((a,b)=>a.localeCompare(b,'fr')).map(x=>[x,x]);
-    const pos=select('Type',[['','Tous les types']]);
-    const theme=select('Thème',[['','Tous les thèmes']]);
-    const frequency=mountFrequency(filters,render);
-    function fillOptions(field,values){
-      field.replaceChildren(field.options[0]);
-      for(const [value,name] of options(values))add(field,'option',name).value=value;
-      menus.get(field).refresh();
+    function select(key,title,options=[]){
+      const el=field(key,title,[['',title],...options]);
+      const menu=multiSelect(el,[],render,document,{direct:true});
+      menus.set(key,{el,menu});
     }
+    select('pos','Type');
+    select('unit','Unité');
+    select('score','Score',[['0','0 à 24 %'],['25','25 à 49 %'],['50','50 à 74 %'],['75','75 à 99 %'],['100','100 %']]);
+    select('band','Progression',[...wordStates.slice(0,4).map((name,i)=>[i,name]),['known','Je connais'],['sprint','Prêt pour le Sprint']]);
+    select('scope','Collection',[['owned','Vus, carnet et favoris'],['favorite','★ Favoris'],['personal','Carnet'],
+      ['course','Cours'],['conjugable','Verbes à conjuguer']]);
+    select('mark','Mes coches',[['known','✓ Assez bien'],['mastered','✓✓ Maîtrisé'],['none','Sans coche']]);
+    select('family','Domaine');
+    select('theme','Thème');
+    select('kind','Format',[['word','Mot'],['chunk','Expression'],['sentence','Phrase']]);
+    select('gender','Genre',[['f','Féminin'],['m','Masculin']]);
+    const frequency=mountFrequency(filters,value=>{
+      if(value==='rank')sort.value='';
+      render();
+    });
+    const sort=field('sort','Trier par',[['','Tri automatique'],['es','Espagnol A → Z'],['fr','Français A → Z'],
+      ['weak','Score croissant'],['strong','Score décroissant'],['due','Prochain rappel'],['recent','Dernier essai']]);
+    sort.onchange=()=>{
+      if(sort.value && frequency.value==='rank'){frequency.value='';frequency.onchange()}
+      else render();
+    };
+    const clear=add(filters,'button','Tout effacer','words-clear');
+    clear.onclick=()=>{
+      for(const {menu} of menus.values())menu.refresh([]);
+      search.value=sort.value=frequency.value='';
+      frequency.onchange();
+    };
     function refreshInventory(){
+      // A private edit in the dictionary can replace the queued objects.
+      selection=null;
       inventory=memorySnapshot(st).inventory;
-      fillOptions(pos,inventory.map(r=>r.pos));
-      fillOptions(theme,inventory.flatMap(r=>[...r.themes]));
+      for(const [key,get] of [['pos',r=>r.pos],['unit',r=>[...r.units]],['theme',r=>[...r.themes]],['family',r=>r.family]]){
+        const {el,menu}=menus.get(key);
+        el.replaceChildren(el.options[0]);
+        const options=[...new Set(inventory.flatMap(get))].filter(Boolean).sort((a,b)=>a.localeCompare(b,'fr'));
+        for(const name of options)add(el,'option',name).value=name;
+        menu.refresh();
+      }
       render();
     }
-    const fields=[scope,band,pos,theme];
-    const quick=add(tools,'button','Tri express','words-quick');
-    quick.innerHTML='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M14 1 3 14h8l-1 9L21 9h-8z"/></svg>Tri express';
+
+    const launch=add(body,'div','','words-discover');
+    const quick=add(launch,'button','Tri express','words-quick');
     const source=add(quick,'span');
-    const fast=add(body,'div','','word-express');
+    const fast=add(launch,'div','','word-express');
     const head=add(body,'div','','words-total');
     const total=add(head,'strong');
     total.setAttribute('aria-live','polite');
     const actions=add(head,'div','','words-actions');
+    const selectRows=add(actions,'button','Sélectionner','words-select');
     const practise=add(actions,'button');
     practise.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3v18l16-9z"/></svg>';
     practise.setAttribute('aria-label','Pratiquer ces mots');
     const sprint=add(actions,'button','♫ Sprint','words-sprint');
+    const edit=add(body,'div','','words-edit');
+    edit.setAttribute('role','group');
+    edit.setAttribute('aria-label','Modifier le niveau des mots');
+    const feedback=add(body,'div','','words-result');
+    feedback.setAttribute('role','status');
+    const note=add(body,'div','✓ Assez bien   ·   ✓✓ Maîtrisé','words-note');
     const list=add(body,'div','','words-list');
     const more=add(body,'button','Voir plus','words-more');
-    function render(){
+    function chips(){
       active.replaceChildren();
-      const chosen=field=>menus.get(field).values();
-      const defaultScope=scope.value==='owned';
-      for(const field of fields){
-        if(field===scope && defaultScope)continue;
-        const values=chosen(field);
+      function chip(label,remove){
+        const button=add(active,'button',label+' ×');
+        button.setAttribute('aria-label','Retirer · '+label);
+        button.onclick=remove;
+      }
+      for(const {el,menu} of menus.values()){
+        const values=menu.values();
         for(const value of values){
-          const name=[...field.options].find(o=>o.value===value).textContent;
-          const chip=add(active,'button',name+' ×');
-          chip.setAttribute('aria-label','Retirer · '+name);
-          chip.onclick=()=>{menus.get(field).refresh(values.filter(v=>v!==value));render()};
+          const name=[...el.options].find(o=>o.value===value).textContent;
+          chip(name,()=>{menu.refresh(values.filter(v=>v!==value));render()});
         }
       }
-      if(frequency.value){
-        const label=frequency.selectedOptions[0].textContent;
-        const chip=add(active,'button',label+' ×');
-        chip.setAttribute('aria-label','Retirer · '+label);
-        chip.onclick=()=>{frequency.value='';frequency.onchange()};
+      for(const el of [frequency,sort])if(el.value)chip(el.selectedOptions[0].textContent,()=>{el.value='';el.onchange()});
+      clear.disabled=!active.childElementCount && !search.value;
+    }
+    function finishSelection(change){
+      if(change?.count && save()===false){
+        change.undo();
+        edit.querySelector('small').textContent='Sauvegarde impossible. Libère de la place et réessaie.';
+        return;
       }
-      const filters={pos:chosen(pos),theme:chosen(theme),frequency:frequency.value};
-      const rows=listWords(inventory,chosen(scope),search.value,chosen(band),filters);
-      // Tri express deliberately reaches beyond the learner's current list.
-      // Preserve explicit notebook, favourite, search, theme and type constraints.
-      const pool=defaultScope?'all':chosen(scope);
+      selection=null;
+      if(change?.count){
+        inventory=memorySnapshot(st).inventory;
+        feedback.replaceChildren();
+        add(feedback,'span',change.count+(change.count===1?' fiche modifiée':' fiches modifiées'));
+        add(feedback,'button','↶ Annuler','words-undo').onclick=()=>{
+          const restored=change.undo();
+          feedback.textContent=restored===change.count ? 'Modification annulée.' : restored+' sur '+change.count+' rétablies. Les changements plus récents sont conservés.';
+          if(save()===false){
+            feedback.textContent='Annulation non enregistrée.';
+            add(feedback,'button','Réessayer').onclick=()=>{if(save()!==false)feedback.textContent='Annulation enregistrée.'};
+          }
+          inventory=memorySnapshot(st).inventory;
+          render();
+        };
+      }
+      if(change && !filters.hidden)toggle.click();
+      if(change && !change.count && !feedback.querySelector('.words-undo'))feedback.textContent='Ces fiches ont déjà ce niveau.';
+      render();
+      dialog.scrollTop=0;
+    }
+    function render(){
+      chips();
+      for(const button of views.children)button.setAttribute('aria-pressed',String(view===button.dataset.view));
+      const editing=!!selection;
+      tools.hidden=head.hidden=editing;
+      edit.hidden=!editing;
+      feedback.hidden=editing;
+      const {scope,band,...facets}=Object.fromEntries([...menus].map(([key,{menu}])=>[key,menu.values()]));
+      const options={...facets,frequency:frequency.value,sort:sort.value};
+      const rows=listWords(inventory,scope,search.value,band,{...options,view});
+      const items=rows.map(row=>row.card);
+      // Discovery always offers unseen items. All the explicit vocabulary
+      // filters, including private and favourite collections, still apply.
       let fresh;
       function updatePool(){
-        fresh=listWords(inventory,pool,search.value,'4',filters).filter(row=>row.sortable);
+        fresh=listWords(inventory,scope,search.value,band,{...options,view:'unseen'}).filter(r=>r.sortable);
         fast.replaceChildren();
-        if(!band.value || chosen(band).includes('4'))
-          expressPicker(fast,fresh.map(r=>r.card),st,save,()=>dialog.close());
-        quick.hidden=!fresh.length || !!band.value && !chosen(band).includes('4');
-        source.textContent=(pool==='all'?'Catalogue':scope.selectedOptions[0].textContent)+' · '+fresh.length;
+        launch.hidden=editing || !fresh.length || (view==='seen' && !active.childElementCount && !search.value);
+        if(!launch.hidden)expressPicker(fast,fresh.map(r=>r.card),st,save,()=>dialog.close());
+        quick.hidden=!fresh.length;
+        source.textContent='Non vus · '+fresh.length;
       }
       updatePool();
       quick.onclick=()=>{
@@ -159,60 +232,82 @@ export function setupMemory(st,save,conjugate){
         });
       };
       total.textContent=rows.length+' mot'+(rows.length>1?'s':'');
-      const items=rows.map(row=>row.card);
+      const eligible=rows.filter(row=>!row.card.base);
+      note.hidden=editing || !eligible.length;
+      selectRows.hidden=!eligible.length;
+      selectRows.onclick=()=>{
+        selection=new Set();
+        render();
+        dialog.scrollTop=0;
+      };
       practise.hidden=!items.length;
-      const studyPool=scope.value==='owned' && !band.value && !pos.value && !theme.value && !frequency.value && !search.value.trim()
-        ? fresh.map(row=>row.card) : [];
+      const studyPool=view==='seen' && !active.childElementCount && !search.value.trim() ? fresh.map(row=>row.card) : [];
       practise.onclick=()=>{dialog.close();start({...memoryPack(st,items,'Mes mots'),studyPool})};
-      sprint.hidden=!sprintAvailability(items,st).available;
+      sprint.hidden=editing || !sprintAvailability(items,st).available;
       sprint.onclick=()=>{dialog.close();openSprint({title:'Mes mots',items,studyPool},st,save)};
       list.replaceChildren();
       if(!rows.length){
-        if(!inventory.some(row=>row.owned) && scope.value==='owned' && !search.value && !pos.value && !theme.value && !band.value && !frequency.value){
-          add(list,'p','Aucun mot enregistré dans ce navigateur.');
-          add(list,'button','Voir le catalogue').onclick=()=>{menus.get(scope).refresh(['all']);menus.get(band).refresh([]);search.value='';render()};
-        }else{
-          add(list,'p','Aucun résultat');
-          if(!chosen(scope).includes('all') && listWords(inventory,'all',search.value,chosen(band),filters).length)
-            add(list,'button','Voir le catalogue').onclick=()=>{menus.get(scope).refresh(['all']);render()};
-        }
+        add(list,'p',view==='seen' && !search.value && !active.childElementCount ?
+          'Aucun mot vu pour le moment.' : 'Aucun résultat');
+        if(view!=='all' && listWords(inventory,scope,search.value,band,options).length)
+          add(list,'button','Voir le catalogue').onclick=()=>{view='all';render()};
+      }
+      edit.replaceChildren();
+      const choices=editing && editWords(edit,st,eligible,selection,finishSelection,rows.length-eligible.length);
+      function paintStatus(status,row){
+        status.dataset.band=row.band;
+        const score=row.score==null ? '' : row.score+(row.seen?' % · ':' % estimé · ');
+        status.textContent=score+wordStates[row.band]+(row.sprint?' · Sprint':'');
+        status.title=row.sprint?'Rappel réussi sans aide. Admis au Sprint.':wordStates[row.band];
       }
       let cursor=0;
+      const shown=editing?eligible:rows;
       function append(){
-        for(const row of rows.slice(cursor,cursor+40)){
+        for(const row of shown.slice(cursor,cursor+40)){
           const {card}=row;
-          function paint(){
-            dot.dataset.band=row.band;
-            dot.textContent=row.band===4?wordStates[row.band]:wordStrength(st,card)+' %';
-            dot.title=wordStates[row.band];
-            dot.setAttribute('aria-label',wordStates[row.band]+' · '+dot.textContent);
+          if(editing){
+            const copy=choices(list,row);
+            paintStatus(add(copy,'span','','word-status'),row);
+            continue;
+          }
+          const key=keyFor(card);
+          function describe(){
+            const context=[row.pos,row.category,...row.units];
+            if(row.due!=null && Number.isFinite(new Date(row.due).getTime()))context.push('Rappel le '+date.format(row.due));
+            meta.textContent=[...new Set(context.filter(Boolean))].join(' · ');
           }
           function update(){
             inventory=memorySnapshot(st).inventory;
-            const current=inventory.find(r=>r.card===card);
+            const current=inventory.find(r=>keyFor(r.card)===key);
             if(!current)return;
             Object.assign(row,current);
             updatePool();
-            // Keep an opened card in place even if its old filter no longer matches.
-            paint();
+            // Keep an open card in place until the learner closes it.
+            paintStatus(status,row);
+            describe();
           }
           const {entry,summary,copy}=bookEntry(list,card,st,save,{title:'Mes mots',draw:update});
+          const meta=entry.querySelector(':scope > small') || document.createElement('small');
+          summary.after(meta);
+          describe();
+          const status=add(copy,'span','','word-status');
           if(frequency.value)showRank(copy,card);
-          const eyes=summary.querySelectorAll('.word-known');
-          const dot=add(summary,'span','','word-status');
-          eyes[0].before(dot);
-          for(const eye of eyes)eye.addEventListener('click',()=>{
+          for(const eye of summary.querySelectorAll('.word-known'))eye.addEventListener('click',()=>{
             update();
-            if(band.value || chosen(scope).includes('owned') && !row.owned)render();
+            if(band.length || facets.score.length || facets.mark.length || sort.value ||
+              !listWords([row],scope,search.value,band,{...options,view}).length)render();
           });
           entry.querySelector('.save-word').addEventListener('click',()=>{
             update();
-            if(chosen(scope).includes('favorite'))render();
+            if(scope.includes('favorite'))render();
           });
-          paint();
+          entry.addEventListener('toggle',()=>{
+            if(!entry.open && !listWords([row],scope,search.value,band,{...options,view}).length)render();
+          });
+          paintStatus(status,row);
         }
         cursor+=40;
-        more.hidden=cursor>=rows.length;
+        more.hidden=cursor>=shown.length;
       }
       more.onclick=append;
       append();
@@ -249,7 +344,7 @@ export function setupMemory(st,save,conjugate){
           add(btn,'strong',String(cards.length));
           add(btn,'small',title);
         }
-        add(body,'p','Ancrés · retrouvés sans aide lors de rappels espacés.','memory-note');
+        add(body,'p','Ancrés · mots solides ou marqués comme maîtrisés. Le Sprint exige un rappel sans aide.','memory-note');
       }
       const modes=add(body,'div','','memory-modes');
       if(items.length){
@@ -269,7 +364,65 @@ export function setupMemory(st,save,conjugate){
   }
   document.getElementById('memory-open').onclick=open;
   document.getElementById('my-words').onclick=openWords;
-  return {refresh,open,openWords};
+  function review(){
+    const {items}=memorySnapshot(st);
+    const ready=items.filter(c=>!resting(st,c) && !knownCombination(st,c));
+    if(items.length)start(memoryPack(st,ready.length?ready:items));
+    else openWords();
+  }
+  return {refresh,open,openWords,review};
+}
+
+// A selection is scoped to one frozen result, including rows past the
+// current page. Checking a row must not open its example or record exposure.
+function editWords(host,st,rows,selection,finish,rules){
+  const top=add(host,'div');
+  const all=add(top,'button','','words-select-all');
+  const cancel=add(top,'button','Annuler');
+  cancel.onclick=()=>finish();
+  const actions=add(host,'div');
+  const level=add(actions,'select');
+  level.setAttribute('aria-label','Niveau à appliquer');
+  for(const [value,label] of [['known','✓ Assez bien'],['mastered','✓✓ Maîtrisé'],['clear','Retirer les coches']])
+    add(level,'option',label).value=value;
+  const apply=add(actions,'button','','words-apply');
+  const summary=add(host,'small');
+  summary.setAttribute('aria-live','polite');
+  const boxes=new Map();
+  function update(){
+    const full=selection.size===rows.length;
+    all.textContent=full?'Désélectionner':'Tout sélectionner';
+    apply.textContent='Appliquer · '+selection.size;
+    apply.disabled=!selection.size;
+    const hint=level.value==='clear'?'Historique conservé.':(level.value==='known'?'60 % minimum':'100 %')+' · Essais et XP inchangés.';
+    summary.textContent=selection.size+' sur '+rows.length+' · '+hint+(rules?' Règles à part.':'');
+  }
+  level.onchange=update;
+  all.onclick=()=>{
+    if(selection.size===rows.length)selection.clear();
+    else rows.forEach(({card})=>selection.add(card));
+    for(const [card,box] of boxes)box.checked=selection.has(card);
+    update();
+  };
+  apply.onclick=()=>finish(placeWords(st,selection,level.value));
+  update();
+  return (list,{card,mark})=>{
+    const label=add(list,'label','','words-choice');
+    const box=add(label,'input');
+    box.type='checkbox';
+    box.checked=selection.has(card);
+    boxes.set(card,box);
+    box.onchange=()=>{
+      if(box.checked)selection.add(card);
+      else selection.delete(card);
+      update();
+    };
+    const copy=add(label,'span','','word-copy');
+    add(copy,'b',card.es).lang='es';
+    add(copy,'span',wordCue(card).prompt);
+    if(mark)add(label,'strong',mark==='known'?'✓':'✓✓');
+    return copy;
+  };
 }
 
 function triage(deck,st,save,practise){

@@ -15,7 +15,7 @@ import { setupLookup } from './lookup.js';
 import { repairModel } from './repairs.js';
 import { setupGloss } from './gloss.js';
 import { setupQuickSettings } from './quick-settings.js';
-import { acceptedAccent, compareAnswer, renderCorrection } from './correction.js';
+import { acceptedAccent, compareAnswer, renderCorrection, verbContrast } from './correction.js';
 import { setupPlayback } from './playback.js';
 import { mountTopics, refreshTopicRings, openPractice, topicEntry, openTopicById } from './topics.js';
 import { setupAdvance } from './advance.js';
@@ -25,11 +25,12 @@ import { goals, route as venueOrder } from './route-plan.js';
 import { endingHint, verbButton } from './verb-sheet.js';
 import { readPlace, guidance, venueArt } from './lesson.js';
 import { verbPlan, compareFamilies, openDrill, drillDeck, focus, focusPool, needsPrimer, drillOutcome, regularPlan, reviewPlan } from './drill.js';
-import { roulettePrompt, showInfinitive, creditInfinitive } from './roulette-recall.js';
+import { roulettePrompt, showInfinitive, supplyInfinitive, frenchMiss, attemptsForm, scoreRoulette } from './roulette-recall.js';
 import { cheer, recordings } from './rewards.js';
 import { stopVoice } from './voice-input.js';
 import { renderContexts } from './contexts.js';
 import { studyCards } from './study-cards.js';
+import { openWordHome } from './word-home.js';
 import { setupMemory } from './memory-ui.js';
 import { dueWords, recordWord } from './review.js';
 import { openRecall, openRepairs } from './recall.js';
@@ -78,6 +79,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     openPractice(link.dataset.say,st,persist,'talk');
   };
   const memory=setupMemory(st,persist,verbs=>startGame(false,null,null,null,verbs));
+  $('memory-play').onclick=()=>openWordHome(st,persist,memory);
   function refreshReview() {
     if (sceneView==='home' || sceneView==='done') renderGoal();
     if(sceneView==='home') memory.refresh();
@@ -171,8 +173,11 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     });
   },true);
   let topicSkills=[];
-  const chooseTense = () => openDrill(st, plan => startGame(false,null,null,{...plan,fromMap:sceneView==='map'}),
-    sceneView==='map' ? {compose:true} : undefined,topicSkills);
+  const chooseTense = () => {
+    const saved=st.settings.lastGoal?.kind==='drill' && readRound(st,st.settings.lastGoal);
+    openDrill(st,(plan,round)=>startGame(false,null,null,{...plan,fromMap:sceneView==='map'},null,round),
+      sceneView==='map' ? {compose:true} : undefined,topicSkills,saved || undefined);
+  };
   function repeatDrill(plan) {
     if (plan.skills?.length && needsPrimer(st,plan)) {
       openDrill(st, next=>startGame(false,null,null,{...next,resume:plan.resume,fromMap:plan.fromMap}),
@@ -552,10 +557,27 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       guided ? 'Écris le verbe manquant…' : 'Écris la forme du verbe…';
   }
 
+  const forgot=document.createElement('button');
+  forgot.id='forgot-infinitive';
+  forgot.type='button';
+  forgot.className='chip';
+  forgot.textContent='J’ai oublié l’infinitif';
+  $('help-note').after(forgot);
+  forgot.onclick=()=>{
+    if(busy || !game || $('ask').hidden || !supplyInfinitive(st,cur))return;
+    setReel('r-verb',cur.v.inf,cur.prompt.card.fr);
+    showSupport();
+    renderCue();
+    keepRound(st,game,cur);
+    persist();
+    if(game.mode==='type')$('answer').focus();
+  };
   function showSupport(){
     const note=$('help-note');
-    note.hidden=!cur.support;
-    note.textContent=cur.support==='table' ? 'Avec tableau · entraînement guidé' : 'Avec indice';
+    forgot.hidden=!cur.prompt.french || !!cur.hinted;
+    note.hidden=!cur.support && !cur.supplied;
+    note.textContent=cur.support==='table' ? 'Avec tableau · entraînement guidé' :
+      cur.support ? 'Avec indice' : 'Infinitif à revoir dans Mes mots. À toi de le conjuguer.';
   }
   function assist(source){
     if(!game || $('ask').hidden || !cur)return;
@@ -567,6 +589,20 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   }
   $('v-play').addEventListener('studyhelp',()=>assist('hint'));
 
+  function renderCue(){
+    const {cue,prompt:{french}}=cur;
+    $('gloss').hidden = !game.course;
+    $('gloss').textContent = french ? '' : cue.vocabulary;
+    $('guide-fr').textContent = french ? '' : cue.fr;
+    const blank = document.createElement('span');
+    blank.className = 'blank';
+    blank.textContent = '___';
+    blank.setAttribute('aria-label', 'verbe à compléter');
+    if (french) $('guide-es').replaceChildren();
+    else $('guide-es').replaceChildren(cue.before, blank, cue.after);
+    renderGuide();
+  }
+
   function spin(restored){
     editingSpeech = false;
     mic.reset();
@@ -574,8 +610,9 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     busy = true;
     pauseSpinMic = false;
     cur = restored || game.session.next();
-    showSupport();
     cur.prompt = roulettePrompt(st,cur,game);
+    forgot.disabled=true;
+    showSupport();
     const {card,french} = cur.prompt;
     tagFeedback($('v-play'),{mode:french?'fr-es':'es-es',form:cur.key,skill:cur.skill});
     // A drill title or rule may explicitly name the verb.
@@ -596,16 +633,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     cur.form = cur.forms[cur.subject.f];
     const cue = cur.cue ?? (cur.v.imported ? formCue : example)(cur.v, cur.tense, cur.subject, cur.form);
     cur.cue = cue;
-    $('gloss').hidden = !game.course;
-    $('gloss').textContent = french ? '' : cue.vocabulary;
-    $('guide-fr').textContent = french ? '' : cue.fr;
-    const blank = document.createElement('span');
-    blank.className = 'blank';
-    blank.textContent = '___';
-    blank.setAttribute('aria-label', 'verbe à compléter');
-    if (french) $('guide-es').replaceChildren();
-    else $('guide-es').replaceChildren(cue.before, blank, cue.after);
-    renderGuide();
+    renderCue();
     renderDots();
     $('reveal').hidden = true;
     $('ask').hidden = false;
@@ -659,6 +687,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       if (done.size < 3) requestAnimationFrame(frame);
       else {
         busy = false;
+        forgot.disabled=false;
         table.disabled = false;
         $('btn-hint').disabled = false;
         if(restored?.feedback){
@@ -714,6 +743,11 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
 
   function reveal(result,restoring=false) {
     if (busy || !game || $('ask').hidden) return;
+    const attribution=restoring ? (cur.feedback?.ask ? 'ask' : null) : frenchMiss(st,cur,result);
+    const ask=attribution==='ask';
+    cur.wordOnly=attribution==='word';
+    cur.alternative=attribution==='alternative';
+    if(cur.alternative)result={...result,ok:true};
     cur.amber=!!result?.amber;
     cur.correct=!!result?.ok;
     if(cur.amber)cur.hinted=true;
@@ -722,14 +756,14 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     if (editingSpeech) game.mode = 'voice';
     mic.reset();
     sfx.reveal();
-    const autoGrade = !!result && !!(game.course || game.drill || (cur.amber && st.settings.advanceSeconds!==0));
+    const autoGrade = !!result && !!(ask || !attemptsForm(cur) || game.course || game.drill || (cur.amber && st.settings.advanceSeconds!==0));
     if (result?.ok && !restoring && !cur.support) {
       cheer(game.combo + 1, mult());
       cur.cheered = true;
     }
     document.querySelector('.grades').hidden = autoGrade;
     document.querySelector('.gq').hidden = autoGrade;
-    $('continue').hidden = !autoGrade;
+    $('continue').hidden = !autoGrade || ask;
     if (autoGrade) $('continue').onclick = advanceGrade;
     $('ask').hidden = true;
     $('reveal').hidden = false;
@@ -755,9 +789,17 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     document.querySelectorAll('.grades button').forEach((b) => b.classList.remove('sug'));
     document.querySelector('.grades [data-g="3"]').disabled=!!cur.support;
     const v = $('verdict');
+    $('miss-choice')?.remove();
     if (result) {
       v.hidden = false;
-      if (result.ok && cur.support) {
+      if(!attemptsForm(cur)){
+        v.className='verdict '+(cur.wordOnly?'acc':'ok');
+        const reason=verbContrast(result.typed,cur.form) || '« '+result.typed+' » est la forme d’un autre verbe';
+        v.textContent=cur.wordOnly
+          ? reason+'. Revois « '+cur.v.inf+' » dans Mes mots. Score de conjugaison inchangé.'
+          : '« '+result.typed+' » convient aussi. On travaillait ici le verbe '+cur.v.inf+'.';
+      }
+      else if (result.ok && cur.support) {
         v.className='verdict acc';
         v.textContent=cur.support==='table'?'Correct avec le tableau':'Correct avec un indice';
       }
@@ -778,11 +820,29 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       const sug = result.ok ? (cur.hinted ? 2 : 3) : 0;
       document.querySelector(`.grades [data-g="${sug}"]`).classList.add('sug');
     }
-    // Automatic results are final as soon as they are shown. The Continue
-    // button only advances. Manual Roulette still waits for a self-rating.
-    if(autoGrade)recordGrade(result.ok ? 3 : 0);
+    // When no verb can be identified, let the learner attribute the
+    // difficulty before any score is written or a timer can advance.
+    if(ask){
+      const panel=document.createElement('div');
+      panel.id='miss-choice';
+      const word=document.createElement('button');
+      word.type='button';
+      word.textContent='J’ai oublié l’infinitif';
+      word.onclick=()=>{cur.wordOnly=true;gradeIt(0)};
+      panel.append(word);
+      if(autoGrade){
+        const form=document.createElement('button');
+        form.type='button';
+        form.textContent='J’ai oublié la conjugaison';
+        form.onclick=()=>gradeIt(0);
+        panel.append(form);
+      }
+      $('answer-verb').after(panel);
+    }
+    if(autoGrade && !ask)recordGrade(result.ok ? 3 : 0);
     else {
       cur.feedback={ok:cur.correct,amber:cur.amber,attempted:cur.attempted,manual:!result};
+      if(ask)cur.feedback.ask=true;
       keepRound(st,game,cur);
       persist();
     }
@@ -823,16 +883,17 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       if (!store.passedRound(st,step)) st.courseStep=step;
     }
     else if(game.drill){
-      if(!cur.contrast)game.targetGrades.push(g);
+      if(!cur.contrast && attemptsForm(cur))game.targetGrades.push(g);
       const {tense,irregular,ending='all',skills,title,focusInf,assessment,resume,reviewAll}=game.drill;
       if(!resume && !reviewAll)st.settings.lastGoal={kind:'drill',tense,irregular,ending,skills,title,focusInf,assessment};
     }else if(!game.review && !game.trip && !game.infinitives)st.settings.lastGoal={kind:'roulette'};
     const lastGoal = st.lastGoalDay;
-    store.grade(st, cur.key, g, {count:cur.attempted,assisted:!!cur.support || cur.amber});
-    if(g===3)creditInfinitive(st,cur);
-    if(g===0)game.focusKeys.add(cur.key);
-    else game.focusKeys.delete(cur.key);
-    const complete=game.session.requeue(cur.key,g,cur);
+    scoreRoulette(st,cur,g);
+    if(attemptsForm(cur)){
+      if(g===0)game.focusKeys.add(cur.key);
+      else game.focusKeys.delete(cur.key);
+    }
+    const complete=(attemptsForm(cur) || game.drill) && game.session.requeue(cur.key,g,cur);
     if(game.drill && complete)game.len=game.n+1;
     if (g === 0) game.combo = 0;
     else if (g >= 2 && !cur.support) game.combo++;
@@ -966,6 +1027,14 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     suggest($('focus-done'),plan,startFocus);
     const good = game.res.filter((g) => g >= 2).length;
     $('outcome').hidden = !game.trip && !game.course;
+    const forgotten=game.attempts.filter(a=>a.wordOnly || a.supplied).length;
+    if(forgotten){
+      const forms=game.attempts.filter(attemptsForm);
+      const score=forms.length ? 'Formes sans aide · '+forms.filter(a=>a.grade===3).length+'/'+forms.length :
+        'Aucune conjugaison évaluée';
+      $('outcome').textContent=score+' · '+forgotten+(forgotten===1?' oubli d’infinitif':' oublis d’infinitif');
+      $('outcome').hidden=false;
+    }
     const exit = game.course ? '#rondes' : game.drill?.fromMap ? '#carte' : '#accueil';
     $('btn-home').textContent = exit === '#rondes' ? 'Rondes' : exit === '#carte' ? 'Carte' : 'Accueil';
     $('btn-home').onclick = () => { location.hash = exit; };

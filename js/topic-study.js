@@ -2,7 +2,7 @@
 // of actual playable conversations. The book never changes membership or scores.
 import { keyFor } from './stars.js';
 import { metadata } from './taxonomy.js';
-import { memoryBand, needsIntro, needsMeaning } from './review.js';
+import { wordStrength, needsIntro, needsMeaning } from './review.js';
 import { sentenceCards } from './sentence-memory.js';
 import { createExchange } from './exchange.js';
 import { socialExchange, socialRoles } from './social.js';
@@ -48,8 +48,8 @@ export function topicGroups(pack,st,progress,defs=dialogueList(pack,progress)){
     const rank=progress.rankOf(card);
     const section=groups.find(g=>g.level===rank) || groups[3];
     const verb=metadata(card).pos==='Verbe';
-    const seen=!needsIntro(st,card) || !!st.topicProgress?.[pack.id]?.records[key];
-    section[verb?'verbs':'words'].push({card,seen,mastered:seen && memoryBand(st,card)===3});
+    const seen=wordStrength(st,card)>=60 || !needsIntro(st,card) || !!st.topicProgress?.[pack.id]?.records[key];
+    section[verb?'verbs':'words'].push({card,seen,mastered:seen && wordStrength(st,card)>=85});
   }
   for(const def of defs)groups[def.level-1].scenarios.push(scenarioStatus(st,def));
   return groups.filter(g=>g.level || g.verbs.length || g.words.length);

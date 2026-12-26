@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Ritmo 1.58.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Ritmo 1.59.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -289,3 +289,13 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 ## High-confidence answers · 1.58.0
 
 - R149. Accept a reviewed alternative when the French cue, Spanish meaning and grammatical slot agree. Preserve the rest of the sentence and a unique dialogue intent. Prevent competing correct choices. Keep explicit regional cues and word-specific drills strict. Credit only an identifiable produced meaning and never display a fictitious review date. Include positive and negative cases in each vocabulary audit.
+
+## Shared proficiency · 1.59.0
+
+- R150. Browse course vocabulary, conjugable meanings, sentence terms and personal entries in one searchable list. Default to seen. Combine metadata filters, include hidden pages only on explicit selection, preview the count, and undo placement without changing earned evidence.
+- R151. Share the same bilingual meaning across units, saved queues and scores. Separate due dates from proficiency. Repeated successful production in a sentence earns useful credit without opening Sprint. Exclude hints and repeated mentions in the same response.
+- R152. Link reviewed bilingual expressions to their exact components. Keep uncertain senses independent. Attribute an isolated, confirmed error to its component and retain credit for identifiable successes. Keep ambiguous rewrites open to review.
+- R153. Offer quick introductions by path theme and tier, a standard guided path and a separate review action. Add guided review shares of zero and ten percent. Keep an explicit review possible after discovery is exhausted.
+- R154. Show scores and a mastery filter in each topic book. Apply shared evidence to Bronze on entry. Keep later tier requirements and use earned metal colours plus numerals on the map.
+- R155. Offer direct continuation on the verb wall and keep regular family practice, comparison, and level testing together under clear headings. Preserve individual study and combined tense selection.
+- R156. On French prompts separate retrieval of the infinitive from producing the requested form. Preserve undecided corrections across reloads. A lexical miss alone cannot lower the family score or claim a successful form.

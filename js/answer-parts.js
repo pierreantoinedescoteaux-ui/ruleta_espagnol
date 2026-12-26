@@ -5,6 +5,7 @@ import { TENSES } from './verbs.js';
 import { resolveVerb } from './verb-roster.js';
 import { acceptedAccent, compareAnswer } from './correction.js';
 import { sentenceCards, wordReading } from './sentence-memory.js';
+import { phraseSpans } from './word-parts.js';
 import { recordWord } from './review.js';
 import { grade, itemKey } from './store.js';
 import { keyFor } from './stars.js';
@@ -118,6 +119,14 @@ export function answerParts(row,text,card,es=row.es){
       if(offsets.length===1){
         const t=offsets[0];
         part.repair={expectedWord:t.raw,expectedRange:[t.start,t.end]};
+        // A reviewed multiword slot may contain just one wrong component.
+        // Require the same surface and order. Only the correction chosen
+        // below can turn an uncertain substitution into an actual miss.
+        const focus=part.card?.source || part.card;
+        if(focus && signature(focus.es)===signature(surface)){
+          const token=tokens(focus.es)[model.indexOf(t)-i];
+          part.component=phraseSpans(focus).find(s=>s.start<=token.start && s.end>=token.end)?.card;
+        }
       }
     }
     cursor+=length;
@@ -155,7 +164,8 @@ export function applyParts(st,plan,{repairs,assisted=false,dialogue=false,helped
   const seen=new Set();
   const {es,fr,parts,clear}=plan;
   for(const part of parts){
-    const {review,form,card}=part;
+    const {review,form}=part;
+    const card=part.component || part.card;
     if(part.kind==='exact'){
       // Correct supporting words get context in observeMatches(). Do not
       // promote an inferred verb, a choice, or a sentence seen with help.

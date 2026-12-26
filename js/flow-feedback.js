@@ -11,7 +11,7 @@ import { sentenceIssue, verbIssue } from './coach.js';
 import { sentenceTarget } from './free-engine.js';
 import { creditVariant, compareAnswer, acceptedAccent, recallResult } from './correction.js';
 import { checkWord, recordWord } from './review.js';
-import { trackPart } from './part-practice.js';
+import { gradeComponent, trackPart } from './part-practice.js';
 import { queueRepair } from './repairs.js';
 import { grade, itemKey, countPractice, today } from './store.js';
 
@@ -193,6 +193,11 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
     if(!self)creditVariant(st,card,expected,assisted);
     return self?'self':assisted?'help':'right';
   }
+  if(!self && !assisted && !row?.measure && (type==='recall' || type==='gap' && task.produced)
+      && gradeComponent(st,card,result,helped)){
+    task.targetOutcome='self';
+    return 'miss';
+  }
   if(row?.measure){
     // A varied distance is tested as two independent meanings. Never apply
     // the result to the original fixed phrase in the source frame.
@@ -214,7 +219,7 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
     applyParts(st,result.parts,{repairs,assisted,helped});
     const success=assisted?'help':'right';
     const miss=target.review==='error';
-    task.targetOutcome=target.kind==='exact'?success:miss?'miss':'self';
+    task.targetOutcome=target.kind==='exact'?success:miss && !target.component?'miss':'self';
     if(target.kind==='exact' && !row.inf && card)sentenceRecall();
     if(row.inf)task.skipForm=task.targetOutcome==='self';
     return right?success:result.unknown || result.uncertain || result.parts.changes.some(p=>p.review==='error')?'miss':'self';

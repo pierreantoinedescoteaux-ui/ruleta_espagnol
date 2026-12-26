@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Ritmo 1.58.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Ritmo 1.59.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -38,7 +38,7 @@ Each request counts once. Live means available in the installed release. Preview
 
 ### Practice and dialogue
 
-- **R06 · Live · Pace** — In **Mots**, get five right and watch for faster introductions when words remain. Below 60%, try a retry and undo the slowdown after a second miss.
+- **R06 · Live · Pace** — In **Mots → Parcours guidé**, get five right and watch for faster introductions when words remain. Below 60%, try a retry and undo the slowdown after a second miss.
 - **R11 · Partial · Keep the same words** — Try **Course à pied → Mots → De mémoire**. At level one, 82 of 383 individual entries lead directly to dialogue and 301 to a sentence. Choose **Suite** after a different branch. Unused meanings can reappear in another exchange or a final sentence.
 - **R12 · Live · Related vocabulary** — Open the book in running or the gym, then **Parties du corps → Pratiquer · 4 mots**. Check the different subsets and close practice to return.
 - **R13 · Partial · Replayable conversations** — Try **Prévoir une sortie de course → Rejouer**, then **Négocier le rendez-vous**. Named templates vary facts and wording. Open replies and older conversations still have limits.
@@ -77,7 +77,7 @@ Each request counts once. Live means available in the installed release. Preview
 
 ### Verb progression
 
-- **R42 · Live · All regulars** — Open **Verbes**, keep or change the tense and tap **Tous les réguliers**. Compare the three endings. Try the same shortcut inside a family.
+- **R42 · Live · All regulars** — Open **Verbes**, keep or change the tense and tap **Voir le tableau**. Compare the three endings. Try the same shortcut inside a family.
 - **R43 · Live · Skip ahead** — **Tester mes acquis** covers 15 forms. Get 14 independently and check the next recommendation. Long-term mastery still takes later recall.
 - **R44 · Live · Exceptions** — Try *hacer* in the present. Contrast *hago* and *haces*. A regular answer cannot earn the exception. Adjust the default one-in-three contrast under **Pratique**.
 - **R45 · Live · Round length** — Set 15 and try an ordinary drill. Check coverage across persons, followed by French cues when eligible. A short lesson, a test or a completed set can end differently.
@@ -97,7 +97,7 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Practice follow-up · Ritmo 1.43.0
 
-- **R56 · Live · Mix targets** — In Verbes, tick Présent and Passé terminé and start Tous les réguliers. Try two filters in Mes mots or several verbs in a subject. Items can match either choice within each filter.
+- **R56 · Live · Mix targets** — In Verbes, tick Présent and Passé terminé and tap **Pratiquer les 3 familles**. Try two filters in Mes mots or several verbs in a subject. Items can match either choice within each filter.
 - **R57 · Live · Shared endings** — Compare the grouped -ER / -IR column in Passé terminé with *comemos* and *vivimos* in Présent. Each family keeps its own evidence.
 - **R58 · Live · Quick settings** — Open the menu mid-question. Pratique comes first and all sections start closed. Return to the same draft.
 - **R59 · Live · Save and assistance** — In a verb drill, open Tableau, leave and resume from Home. A correct assisted answer gives a little practice credit. Leave before Continuer and check the next count. Manual Roulette waits for a rating.
@@ -269,3 +269,13 @@ Each request counts once. Live means available in the installed release. Preview
 ## High-confidence answers · 1.58.0
 
 - **R149 · Live · Accept the intended meaning** — Try *el coche* for *la voiture* in recall. Check that the app offers *el carro*, the next button works and credit follows the word you used. A request for the Spain-specific form still expects *el coche*. Try *zapatos* for generic shoes and *zapatos para correr* for running shoes. Keep the sport separate. Verify dialogue alternatives, correct agreement, timing and competing choices.
+
+## Shared proficiency · 1.59.0
+
+- **R150 · Live · One lexicon** — Go to **Mots → Voir le lexique**. Compare **Vus**, **Non vus** and **Tous**. Filter verbs by unit and score, then sort. Select multiple results, apply ✓ or ✓✓ and undo. Check that removing a mark keeps earlier attempts.
+- **R151 · Live · Faster shared scores** — Produce the same word unaided in three answers. Its percentage should rise, then the word should leave immediate practice. After a reload check it in another unit. A due review can show red while retaining a high score.
+- **R152 · Live · Reusable word parts** — Mark *dos* and *el kilómetro* known. Check that *dos kilómetros* leaves new practice. Correct *desde mayo* against *desde enero*. Only the month should be due for repair. Try *¿y tú?* after learning both parts.
+- **R153 · Live · Learn by theme** — Open **Mots**, pick **Les couleurs** and try Quiz or De mémoire. Check that each discovery stays on theme. **Parcours guidé** follows the unit. **Réviser mes mots** draws from seen words. Try the 0% and 10% review settings.
+- **R154 · Live · Unit and map progress** — In a unit book switch between **À travailler** and **Maîtrisées**. Check the score after a bulk edit. Return to **Carte** and compare the circles, titles and numerals of completed units.
+- **R155 · Live · Verb actions** — In **Verbes**, resume a lesson with the first button. Compare **Pratiquer les 3 familles**, **Voir le tableau** and the test alongside the regular endings. Open an individual irregular verb.
+- **R156 · Live · Verb or ending** — On a French cue for *llegar*, compare *llevo*, *llegas* and **J’ai oublié l’infinitif** for *yo*. The first and last need vocabulary review. The wrong ending affects the conjugation. Try leaving and resuming an ambiguous correction.

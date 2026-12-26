@@ -1,7 +1,7 @@
 export const levelNames=['Libre','Niveau 1','Niveau 2','Niveau 3'];
 // Membership is local to a topic. Recall history and review stay global.
 import { keyFor } from './stars.js';
-import { evidenceFor } from './review.js';
+import { evidenceFor, wordStrength } from './review.js';
 import { knownCombination } from './measures.js';
 
 // A pack may specify only its first useful senses. Remaining items follow in
@@ -145,6 +145,7 @@ export function progression(pack,st) {
     passLevel=undefined;
     return true;
   }
+  const secure=card=>wordStrength(st,card)>=85;
   function status(level) {
     // A transparent quantity skipped by the guided pass cannot hold up an
     // award. Keep the original tier and any actual production credit intact.
@@ -162,7 +163,7 @@ export function progression(pack,st) {
       correct+=wins;
     }
     const total=keys.length;
-    const placed=k=>level===1 && evidenceFor(st,cards.get(k)).mastered;
+    const placed=k=>level===1 && secure(cards.get(k));
     const mastered=keys.filter(k=>p.records[k]==='active' || placed(k)).length;
     const covered=keys.filter(k=>p.records[k] || placed(k)).length;
     return {level,total,covered,mastered,days:days.length,fast,samples,rates,
@@ -170,7 +171,7 @@ export function progression(pack,st) {
       ready:total>0 && covered===total && mastered>=Math.ceil(total*required(level)) &&
         (level===1 || days.length>=3 || modes.every(k=>fast[k]))};
   }
-  const weak=card=>p.records[keyFor(card)]==='weak' || !!evidenceFor(st,card).missed;
+  const weak=card=>!secure(card) && (p.records[keyFor(card)]==='weak' || !!evidenceFor(st,card).missed);
   function info() {
     const review=pools[p.earned-1]?.some(k=>weak(cards.get(k))) || false;
     return {level:selected(),recommended:suggested(),review,stages:rank.map(status)};
@@ -184,6 +185,7 @@ export function progression(pack,st) {
     const later=level ? pools[2].slice(pools[level-1].length).map(k=>cards.get(k)) : [];
     return {level,cards:items,later,pace:pace(),priority(card) {
       const record=p.records[keyFor(card)];
+      if(secure(card))return 0;
       if(record==='weak' || evidenceFor(st,card).missed)return 3;
       return !record?2:record==='active'?0:1;
     }};
@@ -254,12 +256,17 @@ export function progression(pack,st) {
   }
   // Explicit placement can complete Bronze. It never invents scores, active
   // records, dates or the independent production required in later tiers.
-  function placement(){
-    if(!p.earned && status(1).ready && pools[0].some(k=>evidenceFor(st,cards.get(k)).mastered)){
+  function applyFoundation(){
+    if(!p.earned && status(1).ready && pools[0].some(k=>secure(cards.get(k)))){
       p.earned=1;
       if(p.choice===1)p.choice=null;
+      persist();
+      return true;
     }
-    persist();
+    return false;
   }
-  return {info,scope,choose,explore,place,placement,record,usedInDialogue,dialogueCoverage,finishPass,resumePass,talkWindow,weak,pace,setPace,startConversation,sequence:()=>p.sequence,rankOf:c=>p.tiers.findIndex(t=>t.includes(keyFor(c)))+1};
+  function placement(){
+    if(!applyFoundation())persist();
+  }
+  return {info,scope,choose,explore,place,placement,applyFoundation,record,usedInDialogue,dialogueCoverage,finishPass,resumePass,talkWindow,weak,pace,setPace,startConversation,sequence:()=>p.sequence,rankOf:c=>p.tiers.findIndex(t=>t.includes(keyFor(c)))+1};
 }

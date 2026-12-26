@@ -1814,6 +1814,11 @@ def palabras(page,url):
     page.wait_for_selector('#my-words')
     assert page.inner_text('#memory-size')=='5 mots'
     page.click('#my-words')
+    assert page.inner_text('.words-total strong')=='5 mots'
+    page.click('.words-view [data-view="all"]')
+    page.click('.words-toggle')
+    practice_filter(page,'words-scope','owned')
+    page.click('.words-toggle')
     assert page.inner_text('.words-total strong')=='7 mots'
     assert page.locator('.words-list [data-band="4"]').count()==2
     assert page.evaluate("document.querySelector('.my-words').scrollWidth<=document.querySelector('.my-words').clientWidth")
@@ -1826,6 +1831,7 @@ def palabras(page,url):
     page.click('.free-round header [aria-label=Fermer]')
     exit_subject(page)
     page.click('#my-words')
+    page.click('.words-view [data-view="all"]')
     page.click('.words-toggle')
     practice_filter(page,'words-scope','personal')
     page.click('.words-list summary b')
@@ -1850,7 +1856,8 @@ def palabras(page,url):
 def memoria(page,url):
     page.goto(url+'#accueil')
     page.click('#memory-play')
-    page.wait_for_selector('.free-round .new-cue')
+    page.click('.word-fast')
+    page.wait_for_selector('.express-round .pass-preview')
     page.click('.free-round header [aria-label=Fermer]')
     exit_subject(page)
     # Simulate yesterday's mixed progress, including one error and a verb
@@ -1873,6 +1880,7 @@ def memoria(page,url):
     page.wait_for_selector('#memory-open')
     assert page.inner_text('#memory-size')=='4 mots'
     page.click('#memory-play')
+    page.click('.word-review')
     assert page.inner_text('.free-round h2')=='la machine'
     assert page.inner_text('.free-round .quiz-label').lower()=='mots'
     page.locator('.free-round .quiz-choices').get_by_text('la máquina',exact=True).click()
@@ -2441,6 +2449,7 @@ def rumbo(page,url):
     page.goto(url+'#accueil')
     page.reload()
     page.click('#memory-play')
+    page.click('.word-review')
     assert page.inner_text('.free-round .flow-progress b')=='0 / 15'
     assert page.inner_text('.flow-compose')=='Révision'
     flow_mode(page,'words')
@@ -3941,6 +3950,7 @@ def express_words(page,url):
     page.goto(url)
     page.reload()
     page.click('#my-words')
+    page.click('.words-view [data-view="unseen"]')
     page.click('.word-express .express-open')
     page.click('.word-express .express-words')
     page.wait_for_selector('.express-round .pass-preview')
@@ -4337,7 +4347,42 @@ def frequency_browse(page,url):
     assert page.locator('.lookup-hits .frequency-rank').count()==40
 
 
-CHECKS = [meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def shared_mastery(page,url):
+    page.set_viewport_size({'width':340,'height':735})
+    page.goto(url+'#accueil')
+    page.click('#memory-play')
+    assert page.locator('.word-home').evaluate('n=>n.scrollWidth<=n.clientWidth')
+    page.click('.word-library')
+    page.click('.words-view [data-view="unseen"]')
+    page.fill('.words-tools input','correr')
+    page.click('.words-select')
+    target=page.locator('.words-choice').filter(has=page.get_by_text('correr',exact=True)).first
+    target.locator('input').check()
+    page.select_option('.words-edit select','mastered')
+    page.click('.words-apply')
+    page.click('.words-undo')
+    assert page.get_by_text('correr',exact=True).first.is_visible()
+    page.click('.words-select')
+    page.click('.words-select-all')
+    page.select_option('.words-edit select','mastered')
+    page.click('.words-apply')
+    page.reload()
+    page.click('#memory-play')
+    page.select_option('#word-unit','run')
+    page.click('.word-guided')
+    page.wait_for_selector('.free-round .pass-preview')
+    assert 'correr' not in page.locator('.pass-preview b').all_text_contents()
+    page.click('.free-round header [aria-label=Fermer]')
+    page.click('.lobby-book')
+    page.select_option('.tier-book select[aria-label="Maîtrise"]','secure')
+    assert page.locator('.tier-book summary').filter(has_text='correr').first.is_visible()
+    assert '100 %' in page.inner_text('.tier-book .word-score')
+    page.select_option('.tier-book select[aria-label="Maîtrise"]','pending')
+    assert 'correr' not in page.locator('.tier-book summary b').all_text_contents()
+    assert page.locator('.tier-book').evaluate('n=>n.scrollWidth<=n.clientWidth')
+
+
+CHECKS = [shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

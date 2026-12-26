@@ -37,7 +37,7 @@ export function threshold(settings,mode){
 }
 export function eligibleWord(st,c,mode,now=Date.now()){
   const e=evidenceFor(st,c);
-  return !resting(st,c,now) && (!e.known || e.missed || mode==='recall');
+  return !knownCombination(st,c) && !resting(st,c,now) && (!e.known || e.missed || mode==='recall');
 }
 
 // Prune only unattempted cards, including a saved pass reopened after book edits.
@@ -53,7 +53,7 @@ export function skipKnown(pass,st){
 export function selectBatch(st,{cards,pace=4,priority}, {recent=[],lastScore,now=Date.now(),random=Math.random,onlyReview=false}={}){
   const distinct=[...new Map(cards.map(c=>[lessonKey(c),c])).values()];
   const old=new Set(recent.map(lessonKey));
-  const pool=distinct.filter(c=>onlyReview || priority?.(c)!==0 || reviewDate(st,c)<=now).filter(c=>eligibleWord(st,c,onlyReview?'recall':'words',now)).filter(c=>!old.has(lessonKey(c)) && !knownCombination(st,c));
+  const pool=distinct.filter(c=>onlyReview || priority?.(c)!==0 || reviewDate(st,c)<=now).filter(c=>eligibleWord(st,c,onlyReview?'recall':'words',now)).filter(c=>!old.has(lessonKey(c)));
   const fresh=[],seen=[];
   for(const c of pool)(needsMeaning(st,c)?fresh:seen).push(c);
   const size=Math.min(sizeFor(st.settings),onlyReview?seen.length:pool.length);
@@ -65,8 +65,11 @@ export function selectBatch(st,{cards,pace=4,priority}, {recent=[],lastScore,now
   const pressure=trouble/Math.max(4,seen.length);
   const score=Number.isFinite(lastScore) && lastScore>=0 && lastScore<=100 ? lastScore : 100;
   const debt=score<60 || pressure>=.5 ? .75 : score<80 || pressure>=.25 ? .5 : 0;
-  const share=valid(st.settings?.reviewShare,[25,50,75],25)/100;
-  const base=Math.min(.875, Math.max(.125,1-share+(pace-4)*.055));
+  const share=valid(st.settings?.reviewShare,[0,10,25,50,75],25)/100;
+  // Zero excludes review while this unit still has unseen material.
+  if(!onlyReview && !share && fresh.length)return fresh.slice(0,size);
+
+  const base=share===.1 ? .9 : Math.min(.875, Math.max(.125,1-share+(pace-4)*.055));
   // A fast four-item pass can otherwise round up to four new words, even
   // with something due. Fill either shortfall from the other side.
   const target=Math.round(size*Math.min(base,1-debt));

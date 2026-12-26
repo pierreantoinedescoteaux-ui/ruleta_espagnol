@@ -1,6 +1,13 @@
 // Reviewed, reusable senses from sentence practice. They enter the learner's
 // inventory only on encounter. Phrase frames are separate from their objects.
 export const sentenceTerms=[
+  ['y','et','Yo entreno aquí, ¿y tú?','Moi, je m’entraîne ici, et toi ?','Conjonction','Liens logiques'],
+  ['enero','janvier','Entreno desde enero.','Je m’entraîne depuis janvier.','Nom','Calendrier'],
+  ['ayer','hier','Me duele la rodilla desde ayer.','J’ai mal au genou depuis hier.','Adverbe','Calendrier'],
+  ['por','par / dans (trajet)','Corremos por el parque.','On court dans le parc.','Préposition','Trajet'],
+  ['la pista','la piste de course','Corro por la pista.','Je cours sur la piste.','Nom','Trajet'],
+  ['hace','il y a (durée)','Llegué hace dos días.','Je suis arrivé il y a deux jours.','Expression','Durées'],
+  ['de','de (lien entre deux noms)','Quiero un jugo de mango.','Je voudrais un jus de mangue.','Préposition','Relations'],
   ['el domingo','dimanche','Corremos el domingo.','On court dimanche.','Nom','Calendrier'],
   ['el lunes','lundi','Nos vemos el lunes.','On se voit lundi.','Nom','Calendrier'],
   ['el día','le jour','Necesito dos días de descanso.','J’ai besoin de deux jours de repos.','Nom','Durées'],

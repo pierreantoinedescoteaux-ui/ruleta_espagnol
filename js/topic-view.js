@@ -1,3 +1,5 @@
+import { wordStrength } from './review.js';
+import { knownCombination } from './measures.js';
 import { tagFeedback } from './feedback.js';
 import { byFrequency, mountFrequency, showRank } from './frequency.js';
 import { dialogueList, dialogueSuggestion, sampleDialogue, topicGroups, metals } from './topic-study.js';
@@ -115,7 +117,9 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
   }
   const levels=filter('Niveau du carnet',[['','Tous niveaux'],...groups.map(g=>[g.level,metals[g.level]])]);
   const groupsByType=[['verbs','Verbes'],['words','Mots'],['scenarios','Dialogues']].filter(([k])=>groups.some(g=>g[k].length));
-  const kind=filter('Type de fiche',[['','Tout'],...groupsByType]);
+  const kind=filter('Type de fiche',[['','Tous types'],...groupsByType]);
+  const mastery=filter('Maîtrise',[['','Toutes les fiches'],['pending','À travailler'],['secure','Maîtrisées']]);
+  const secure=c=>wordStrength(st,c)>=85;
   kind.value=initialType;
   levels.value=initialTier ? String(initialTier) : '';
   const frequency=pack.id==='theme-7' && mountFrequency(body,render);
@@ -134,9 +138,15 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
     tagFeedback(dialog,{topic:pack.id,level:levels.value || 'all',kind:kind.value || 'all'});
     page.replaceChildren();
     const wanted=groupsByType.filter(([key])=>!kind.value || kind.value===key);
-    note.hidden=kind.value==='scenarios';
+    mastery.hidden=note.hidden=kind.value==='scenarios';
     const visible=groups.filter(group=>!levels.value || group.level===Number(levels.value))
-      .map(group=>frequency.value ? {...group,verbs:byFrequency(group.verbs,frequency.value)} : group);
+      .map(group=>{
+        const include=row=>!mastery.value || secure(row.card)===(mastery.value==='secure');
+        const sort=rows=>rows.filter(include).sort((a,b)=>Number(secure(a.card))-Number(secure(b.card)));
+        const verbs=sort(group.verbs);
+        return {...group,words:sort(group.words),verbs:frequency.value ? byFrequency(verbs,frequency.value) : verbs,
+          scenarios:mastery.value && !mastery.hidden?[]:group.scenarios};
+      });
     if(kind.value==='verbs' && !pack.reviewOnly){
       const cards=visible.flatMap(group=>group.verbs.map(item=>item.card));
       const rows=authored ? flowForms(pack.id) : pack.rows || [];
@@ -164,14 +174,26 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
           if(key==='scenarios'){
             entry(box,defs.find(d=>d.id===item.id),item,null,d=>{dialog.close();launch(d)});
           }else{
-            const {entry:row,copy}=bookEntry(box,item.card,st,save,{title:label,weak:progress.weak(item.card),onPlace:progress.placement});
+            const update=()=>{
+              progress.placement();
+              if(mastery.value)return render();
+              refresh();
+            };
+            const {entry:row,copy}=bookEntry(box,item.card,st,save,{title:label,weak:progress.weak(item.card) && !secure(item.card),onPlace:update});
+            const score=node(copy,'small','','word-score');
+            function refresh(){
+              const linked=knownCombination(st,item.card);
+              score.textContent=wordStrength(st,item.card)+' %'+(linked?' · éléments connus':'');
+              row.dataset.state=secure(item.card)?'mastered':item.seen?'seen':'fresh';
+            }
+            refresh();
             if(frequency.value)showRank(copy,item.card);
-            row.dataset.state=item.mastered?'mastered':item.seen?'seen':'fresh';
+
           }
         }
       }
     }
-    if(!page.childElementCount)node(page,'p',frequency.value?'Aucun résultat avec ces filtres.':'Aucune fiche à ce niveau.');
+    if(!page.childElementCount)node(page,'p',frequency.value || mastery.value?'Aucun résultat avec ces filtres.':'Aucune fiche à ce niveau.');
   }
   render();
   tools?.(body,dialog);
@@ -256,6 +278,9 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0}={})
   function draw(){
     body.replaceChildren();
     const progress=progression(pack,st);
+    // Bulk edits in the lexicon can complete a foundation while the unit is closed.
+    // Only claim it on entry, leaving bookmarked rounds and higher tiers alone.
+    if(!st.settings.activePasses?.[pack.id] && progress.applyFoundation?.())save();
     const defs=dialogueList(pack,progress);
     const groups=topicGroups(pack,st,progress,defs);
     const activeLevel=progress.info().level, level=activeLevel || 3;
@@ -336,7 +361,8 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0}={})
     if(visit)connections(body,pack,follow);
     const route=view;
     view=null;
-    if(route==='talk' && talks)talks();
+    if(route==='guided')start(null,resume?.guided ? resume : {mode:'words',guided:true});
+    else if(route==='talk' && talks)talks();
     else if(route?.plan)start(null,route.plan);
   }
   unitSwipe(dialog);

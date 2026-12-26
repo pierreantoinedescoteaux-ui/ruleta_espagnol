@@ -1,16 +1,20 @@
 // A cross-topic view of existing progress. It never owns a second set of grades.
-import { uniqueCards } from './catalog.js';
+import { topics, uniqueCards } from './catalog.js';
 import { studyCards } from './study-cards.js';
 import { shuffle } from './flow.js';
 import { lookupLabels } from './lookup-index.js';
-import { membership } from './library.js';
+import { libraryItems, membership } from './library.js';
 import { metadata } from './taxonomy.js';
 import { practicePack } from './group-practice.js';
 import { keyFor } from './stars.js';
-import { observe, evidenceFor, memoryBand, reviewPriority, bands } from './review.js';
+import { observe, evidenceFor, memoryBand, reviewDate, reviewPriority, sprintReady, bands } from './review.js';
 import { roster, verbSense } from './verb-roster.js';
 import { classify } from './target-kind.js';
 import { byFrequency } from './frequency.js';
+import { wordStrength } from './sentence-memory.js';
+import { wordParts } from './word-parts.js';
+import { sentenceTerms } from './sentence-terms.js';
+import { genderFor } from './word-hints.js';
 
 export function memoryGroups(st,items,now=Date.now()){
   const groups=bands.map((title,band)=>({title,band,cards:[]}));
@@ -33,36 +37,70 @@ function priorEncounters(st){
   return keys;
 }
 
+// Units are actual book memberships. A topical tag can be broader than the
+// book (e.g. Course à pied), so keep the two filters independent.
+const course=new Map(uniqueCards.map(c=>[keyFor(c),c]));
+const unitIndex=new Map();
+for(const topic of topics)for(const card of libraryItems(topic)){
+  const key=keyFor(card);
+  if(!unitIndex.has(key))unitIndex.set(key,new Set());
+  unitIndex.get(key).add(topic.title);
+}
+
 export const wordStates=['À revoir','Vu','Rappelé','Ancré','À voir'];
 export function memorySnapshot(st,now=Date.now()){
   const {all}=roster(st);
   const graded=new Set(Object.keys(st.items).map(key=>key.split('|')[0]));
   const prior=priorEncounters(st), saved=new Set(st.saved);
   const items=[], fresh=[], verbs=new Set(), inventory=[];
-  for(const card of studyCards(st).values()){
+  const cards=studyCards(st);
+  // Include the reviewed supporting senses in the browser even before the
+  // first encounter. Keep the existing study and review pools unchanged.
+  const extra=new Set();
+  for(const card of sentenceTerms)if(!cards.has(keyFor(card))){
+    cards.set(keyFor(card),card);
+    extra.add(card);
+  }
+  for(const card of cards.values()){
     if(card.contextOnly)continue;
     const key=keyFor(card), e=evidenceFor(st,card);
-    const {pos,category,family,tags}=metadata(card);
+    const original=course.get(key);
+    const data=metadata(card);
+    const shared=original && original!==card && metadata(original);
+    const pos=data.pos || shared?.pos || 'Non précisé';
     const inf=pos==='Verbe' && card.es.trim().normalize().toLowerCase();
-    const fromForm=inf && graded.has(inf) && verbSense(st,all.get(inf))===card;
+    const sense=inf && verbSense(st,all.get(inf));
+    const conjugable=!!sense && keyFor(sense)===key;
+    const fromForm=conjugable && graded.has(inf);
     const personal=!!card.id?.startsWith('mine-');
     const seen=!!((card.base && st.settings['rule:'+card.es]) || st.wordReview[key] || e.shown || e.known || e.recalled || e.assisted ||
-      e.recognized || e.missed || fromForm || (!personal && prior.has(key)));
+      e.recognized || e.missed || e.context || e.sentenceRun || fromForm || ((!personal || original) && prior.has(key)));
     const favorite=saved.has(key);
     const known=!!(card.base ? st.settings['rule:'+card.es] : e.known);
-    const sentence=classify(card.es,pos)==='sentence';
-    const themes=new Set([category,family,...tags]);
-    if(personal)for(const group of membership(card))if(group.field!=='type')themes.add(group.title);
-    inventory.push({card,personal,favorite,known,pos,themes,owned:seen || personal || favorite,
-      sortable:!seen && !sentence && !card.base,
-      band:seen ? memoryBand(st,card,now) : 4});
-    if(sentence)continue;
+    const kind=classify(card.es,pos);
+    const themes=new Set([data.category,data.family,...data.tags]);
+    const units=new Set(unitIndex.get(key));
+    if(shared)for(const title of [shared.category,shared.family,...shared.tags])themes.add(title);
+    if(personal)for(const group of membership(card)){
+      if(group.field!=='type')themes.add(group.title);
+      if(topics.includes(group))units.add(group.title);
+    }
+    const band=seen ? memoryBand(st,card,now) : 4;
+    const score=seen || wordParts(card).length ? wordStrength(st,card,now) : 0;
+    inventory.push({card,personal,favorite,known,pos,themes,units,kind,band,seen,unseen:!seen,
+      course:!!original,conjugable,owned:seen || personal || favorite,
+      gender:pos==='Nom' ? genderFor(card) : '', family:data.family,category:data.category,
+      score:seen || score ? score : null,
+      due:seen ? reviewDate(st,card) : undefined,last:st.wordReview[key]?.last,
+      sprint:seen && sprintReady(st,card),mark:!known || card.base ? '' : e.mastered ? 'mastered' : 'known',
+      sortable:!seen && kind!=='sentence' && !card.base});
+    if(kind==='sentence')continue;
     if(!seen){
-      if(['Nom','Verbe','Adjectif'].includes(pos) && !card.base && !personal)fresh.push(card);
+      if(['Nom','Verbe','Adjectif'].includes(pos) && !card.base && !personal && !extra.has(card))fresh.push(card);
       continue;
     }
     items.push(card);
-    if(inf && all.has(inf))verbs.add(inf);
+    if(conjugable)verbs.add(inf);
   }
   return {items,groups:memoryGroups(st,items,now),verbs:[...verbs],fresh,inventory};
 }
@@ -70,18 +108,74 @@ export function memorySnapshot(st,now=Date.now()){
 const fold=text=>text.normalize('NFD').replace(/\p{M}/gu,'').trim().toLowerCase();
 const sortKey=card=>card.es.replace(/^(el|la|los|las|un|una|unos|unas) /i,'');
 const alphabetical=new Intl.Collator('es',{sensitivity:'base'});
-export function listWords(inventory,scope='owned',query='',band='',{pos='',theme='',frequency=''}={}){
+const french=new Intl.Collator('fr',{sensitivity:'base'});
+const values=value=>Array.isArray(value) ? value : value==null || value==='' ? [] : [value];
+const sorts={
+  weak:(a,b)=>(a.score ?? Infinity)-(b.score ?? Infinity),
+  strong:(a,b)=>(b.score ?? -1)-(a.score ?? -1),
+  due:(a,b)=>(a.due ?? Infinity)-(b.due ?? Infinity),
+  recent:(a,b)=>(b.last || 0)-(a.last || 0),
+  fr:(a,b)=>french.compare(a.card.fr,b.card.fr),
+  es:(a,b)=>alphabetical.compare(sortKey(a.card),sortKey(b.card))
+};
+
+export function listWords(inventory,scope='owned',query='',band='',filters={}){
   const q=fold(query);
-  const values=value=>Array.isArray(value) ? value : value==='' ? [] : [value];
-  const scopes=values(scope),bands=values(band),types=values(pos),themes=values(theme);
-  // Union within a filter, intersection across filters. Inventory order and
-  // identities are preserved when two collections share a word.
-  const rows=inventory.filter(row=>scopes.some(s=>s==='all' || row[s]) &&
-    (!bands.length || bands.some(b=>b==='known' ? row.known : row.band===Number(b))) &&
-    (!types.length || types.includes(row.pos)) && (!themes.length || themes.some(t=>row.themes.has(t))) &&
+  const scopes=values(scope),bands=values(band);
+  const {view='all',frequency='',sort=''}=filters;
+  const facets=['pos','kind','gender','family','theme','unit','score','mark'].map(key=>[key,values(filters[key])])
+    .filter(([,chosen])=>chosen.length);
+  function matches(row,key,choices){
+    if(key==='theme' || key==='unit')return choices.some(t=>row[key+'s'].has(t));
+    if(key==='score')return row.score!=null && choices.some(s=>Number(s)===Math.floor(row.score/25)*25);
+    if(key==='mark')return !row.card.base && choices.includes(row.mark || 'none');
+    return choices.includes(row[key]);
+  }
+  // Union within a filter, intersection across filters. A combined collection
+  // never duplicates a shared meaning. A score inferred from components can
+  // be filtered without marking the whole expression as encountered.
+  const rows=inventory.filter(row=>(view==='all' || row[view]) &&
+    (!scopes.length || scopes.some(s=>s==='all' || row[s])) &&
+    (!bands.length || bands.some(b=>b==='known' || b==='sprint' ? row[b] : row.band===Number(b))) &&
+    facets.every(([key,choices])=>matches(row,key,choices)) &&
     (!q || lookupLabels(row.card).some(label=>fold(label).includes(q))))
-    .sort((a,b)=>alphabetical.compare(sortKey(a.card),sortKey(b.card)));
-  return byFrequency(rows,frequency);
+    .sort(sorts.es);
+  const ordered=byFrequency(rows,frequency);
+  return Object.hasOwn(sorts,sort) ? ordered.sort(sorts[sort]) : ordered;
+}
+
+// Apply an absolute level using the same reversible command as a single
+// check. Undo owns only the placement fields. Preserve intervening study,
+// and never reinstate a mark that a newer answer or manual change removed.
+export function placeWords(st,cards,level,now=Date.now()){
+  if(!['known','mastered','clear'].includes(level))throw new RangeError('Niveau inconnu');
+  const changes=new Map();
+  const fields=['known','mastered','knownDue'];
+  const read=row=>fields.map(k=>row[k]);
+  for(const card of cards){
+    if(card.base || card.contextOnly)continue;
+    const key=keyFor(card), row=st.evidence[key];
+    const old=!row?.known ? 'clear' : row.mastered ? 'mastered' : 'known';
+    if(old===level)continue;
+    const before=row && read(row);
+    observe(st,card,level==='clear' ? old : level,now);
+    changes.set(key,{before,after:read(st.evidence[key]),last:st.wordReview[key]?.last});
+  }
+  return {count:changes.size,undo(){
+    let restored=0;
+    for(const [key,{before,after,last}] of changes){
+      const row=st.evidence[key];
+      if(!row || st.wordReview[key]?.last!==last || !fields.every((k,i)=>row[k]===after[i]))continue;
+      fields.forEach((k,i)=>{
+        if(before?.[i]===undefined)delete row[k];
+        else row[k]=before[i];
+      });
+      if(!before && !Object.keys(row).length)delete st.evidence[key];
+      restored++;
+    }
+    changes.clear();
+    return restored;
+  }};
 }
 
 export function memoryPack(st,items,title='Mémoire'){

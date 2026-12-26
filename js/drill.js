@@ -1,7 +1,7 @@
 import { tagFeedback } from './feedback.js';
 import { verbButton, verbPage, tableExample, familyTable, regularRules, regularModels as models } from './verb-sheet.js';
 export { regularColumns } from './verb-sheet.js';
-import { readyForFrench } from './roulette-recall.js';
+import { attemptsForm, readyForFrench } from './roulette-recall.js';
 import { showWall } from './verb-wall.js';
 import { SUBJECTS, TENSES } from './verbs.js';
 import { roster,catalogVerbs } from './verb-roster.js';
@@ -64,11 +64,31 @@ export function regularPlan(selection,assessment=false,ending='all') {
 
 // The test can move the learner on without changing what "retained" means.
 // A previous 14/15 remains useful even after a reload or a backup import.
+function unfinished(board,tense){
+  const cells=regularIds(tense).map(id=>board.get(id));
+  return cells.some(c=>!c.ready) || cells.reduce((n,c)=>n+c.recalled,0)<14;
+}
 export function suggestedTense(board) {
-  return path.find(tense=>{
-    const cells=regularIds(tense).map(id=>board.get(id));
-    return cells.some(c=>!c.ready) || cells.reduce((n,c)=>n+c.recalled,0)<14;
-  }) || path[0];
+  return path.find(tense=>unfinished(board,tense)) || path[0];
+}
+
+// The result screen remembers the next lesson after a successful round.
+// Without that bookmark, follow the core sequence, then the exceptions.
+export function continueDrill(st,board=skillBoard(st)){
+  const goal=st.settings.lastGoal;
+  if(goal?.kind==='drill' && !goal.round && !goal.assessment && !goal.reviewAll &&
+      Array.isArray(goal.skills) && goal.skills.length && goal.skills.every(id=>board.has(id)) &&
+      tenses.includes(goal.tense) && ['ar','er','ir','all'].includes(goal.ending) &&
+      (!goal.focusInf || roster(st).all.has(goal.focusInf)) && typeof goal.title==='string'){
+    const {tense,ending,irregular,skills,focusInf,title}=goal;
+    return {tense,ending,irregular,skills,focusInf,title};
+  }
+  const next=path.find(tense=>unfinished(board,tense));
+  if(next)return regularPlan(next);
+  const exception=[...board.values()].find(c=>c.irregular && c.tense==='pres' && !c.ready);
+  if(exception)return verbPlan(st,exception.inf,exception.tense);
+  const advanced=tenses.find(tense=>unfinished(board,tense));
+  return advanced ? regularPlan(advanced) : reviewPlan(st);
 }
 
 export function verbPlan(st,inf,tense) {
@@ -321,6 +341,7 @@ function practiceQueue(st,pools,cards,required,hasContrast){
   deck.requeue=(key,g,current)=>{
     if(!current)return;
     index++;
+    if(!attemptsForm(current))return;
     if(current.contrast){compared=true;return}
     const person=current.skill+'|'+current.subject.f;
     if(g===3 && current.correct && !current.hinted){
@@ -524,7 +545,7 @@ function prepare(panel,cells) {
   }
 }
 
-export function openDrill(st,start,preset,suggested=[]) {
+export function openDrill(st,start,preset,suggested=[],saved) {
   const dialog=document.getElementById('drill'), read=verbProgress(st), board=skillBoard(st,read);
   const weak=weakItems(st).find(item=>Object.hasOwn(focus,item.tense));
   const request=preset?.inf ? read(preset.inf,preset.tense,preset.person) :
@@ -566,8 +587,12 @@ export function openDrill(st,start,preset,suggested=[]) {
     composer.hidden=true;
     host.hidden=false;
     const review=reviewPlan(st);
+    const next=saved?.drill || continueDrill(st,board);
     showWall(host,st,board,{title,study,compose,suggested,preferred:suggestedTense(board),
+      next:next && {label:(saved?.drill?'Reprendre':'Continuer')+' · '+(next.title || focus[next.tense]?.[0] || 'Verbes')+
+        (saved?.drill?' · '+saved.n+'/'+saved.len:''),run:()=>{dialog.close();start(next,saved)}},
       review:review ? ()=>begin(review) : null,
+      playRegular:selected=>begin(regularPlan(selected)),
       startRegular:(selected,back,test,ending)=>test ? begin(regularPlan(selected,true)) :
         preparePlan(regularPlan(selected,false,ending),back),
       startVerb:(inf,tense,back)=>preparePlan(verbPlan(st,inf,tense),back)});

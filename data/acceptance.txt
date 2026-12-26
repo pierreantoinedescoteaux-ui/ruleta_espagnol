@@ -218,3 +218,10 @@ R146 target-progress correction
 R147 frequency @frequency_browse @mosaico
 R148 frequency memory @frequency_browse
 R149 accepted-answers import-check study-lessons adaptive-choices @meaning_answers
+R150 library-edit memory @shared_mastery @palabras @seleccion
+R151 strength review ritmo familiar adaptive-review @memoria
+R152 word-parts strength measures answer-parts target-progress @focused_repair
+R153 strength guided-pass @shared_mastery @memoria @express_words
+R154 strength levels unit-path @shared_mastery @unit_routes @targeted_progress
+R155 verb-credit verb-wall @verb_wall @verb_resume
+R156 verb-credit verb-round @verb_resume

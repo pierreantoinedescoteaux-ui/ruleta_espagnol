@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.58.0';
+const VERSION = 'ruleta-v1.59.0';
 const FILES = [
   'js/meaning-map.js','js/word-links.js','css/word-links.css',
   'js/independent.js','js/independent-ui.js','js/competencies.js','js/verb-uses.js','css/independent.css',
@@ -8,7 +8,7 @@ const FILES = [
   'js/unit-path.js','js/notebook-exchange.js',
   'js/feedback.js','css/feedback.css',
   'js/adaptive-review.js','js/part-practice.js',
-  'js/guided-pass.js','js/practice-plan.js','js/answer-parts.js','js/measures.js',
+  'js/word-home.js','js/word-parts.js','js/guided-pass.js','js/practice-plan.js','js/answer-parts.js','js/measures.js',
   'js/dictionary-forms.js','js/metadata-enrichment.js','js/topic-study.js','js/topic-lobby.js','js/topic-view.js','js/connections.js','css/connections.css','js/scenario-progress.js','js/scenario-data.js','js/scenario-engine.js','css/topic-lobby.css','css/topic-study.css',
   'js/meeting.js','js/meeting-engine.js','js/verb-progress.js','js/roulette-recall.js','js/verb-wall.js','js/related-books.js','js/verb-prep.js','js/sense-context.js','js/sentence-memory.js','js/sentence-terms.js',
   'js/journey-data.js','js/journey.js','js/journey-ui.js','css/journey.css',

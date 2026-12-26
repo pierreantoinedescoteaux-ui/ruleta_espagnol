@@ -48,6 +48,7 @@ import { TENSES, SUBJECTS } from './verbs.js';
 import { sprintAvailability } from './sprint-plan.js';
 import { openSprint } from './sprint.js';
 import { pauseVoice, choiceIndex, voiceInput, voiceChoices, quickWord } from './voice-input.js';
+import { knownCombination } from './measures.js';
 import { resting, needsMeaning, needsArticle, recordWord, sprintReady, observe } from './review.js';
 import { afterIntro, introduce } from './introduce.js';
 import { sfx, speak, hasVoice } from './audio.js';
@@ -371,7 +372,7 @@ export function expressPicker(parent,cards,st,save,close){
   return menu;
 }
 
-function openExpress(cards,mode,st,save){
+export function openExpress(cards,mode,st,save){
   const batch=shuffle(cards).slice(0,roundLength(st.settings));
   const custom=memoryPack(st,batch,'Nouveaux mots');
   return openFree(custom.id,st,save,mode,{...custom,rows:[],social:[],express:cards},{manual:true});
@@ -791,7 +792,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         const scope=progress.scope();
         const cards=selectBatch(st,scope,{recent:group?.all,lastScore:st.settings.batchScores?.[id+'|'+scope.level],
           onlyReview:next==='recall'});
-        if(!cards.length && scope.cards.every(c=>resting(st,c) || scope.priority?.(c)===0))return knownEnd();
+        if(!cards.length && scope.cards.every(c=>knownCombination(st,c) || resting(st,c) || scope.priority?.(c)===0))return knownEnd();
         if(cards.length){
           changeMode(next,cards,[],{group:makePass(next,cards,scope.level)});
           return;
@@ -1350,7 +1351,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     if(!group){
       const cards=selectBatch(st,scope,{lastScore:st.settings.batchScores?.[id+'|'+scope.level],onlyReview:mode==='recall'});
       if(cards.length)group=makePass(mode,cards,scope.level);
-      else if(scope.cards.length && scope.cards.every(c=>resting(st,c) || st.evidence?.[keyFor(c)]?.known || scope.priority?.(c)===0)){
+      else if(scope.cards.length && scope.cards.every(c=>knownCombination(st,c) || resting(st,c) || st.evidence?.[keyFor(c)]?.known || scope.priority?.(c)===0)){
         knownEnd();
         return dialog;
       }
