@@ -5111,6 +5111,7 @@ def simple_routes(page,url):
     assert not page.is_visible('.lex-quiz-start')
     page.click('.lex-drills > summary')
     assert page.is_visible('#lex-direction')
+    assert page.locator('#lex-direction').evaluate('el=>el.clientWidth>0.9*el.closest("details").clientWidth')
     page.click('.lex-quiz-start')
     page.wait_for_selector('.lex-quiz[open]')
 

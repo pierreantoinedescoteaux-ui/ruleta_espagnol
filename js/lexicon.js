@@ -470,9 +470,11 @@ export function renderLexicon(st, persist) {
     if(labels.length){
       const extra=toolsFor(labels.join(' et '),'lex-drills');
       extra.open=expanded;
-      if(direction)extra.append(direction);
-      if(topic && quiz)extra.append(quiz);
-      if(sprint)extra.append(sprint);
+      const actions=el('div','','drill-actions');
+      if(direction)actions.append(direction);
+      if(topic && quiz)actions.append(quiz);
+      if(sprint)actions.append(sprint);
+      extra.append(actions);
       controls.append(extra);
     }
   }
