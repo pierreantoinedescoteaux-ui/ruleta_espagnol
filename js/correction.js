@@ -56,6 +56,13 @@ const messages = {
   mismatch:'À revoir',
 };
 
+export function verbContrast(input,expected){
+  const pattern=/^lle([gv])(ar|o|as|a|amos|an|aba|abas|ábamos|aban|ando|ado|ó|aste|aron|aré|arás|ará|aremos|arán)$/iu;
+  const a=pattern.exec(input.toLowerCase()),b=pattern.exec(expected.toLowerCase());
+  if(a && b && a[1]!==b[1] && a[2]===b[2])
+    return 'Llegar = arriver · llevar = porter, apporter';
+}
+
 export function compareAnswer(input,expected) {
   // Keep existing accepted variants such as « a dónde » for « adónde ».
   const rating=checkWord(input,{es:expected});
@@ -74,11 +81,14 @@ export function compareAnswer(input,expected) {
   else if (a.length && !change.a && change.b===1) kind='missing';
   else if (b.length && change.a===1 && !change.b) kind='extra';
 
+  // Two different verbs can be one letter apart. Only annotate reviewed
+  // pairs in matching forms. Never turn every one-letter typo into a lapse.
+  const contrast=onePair && verbContrast(from.raw,to.raw);
   if (onePair && kind!=='article') {
     const actual=tokens(from.raw,letters,from.start);
     const model=tokens(to.raw,letters,to.start);
     const diff=difference(actual,model);
-    if (kind==='mismatch' && spelling(actual,model,diff)) kind='typo';
+    if (!contrast && kind==='mismatch' && spelling(actual,model,diff)) kind='typo';
     if (kind==='accent' || kind==='typo' || (diff.a===1 && diff.b===1)) {
       inputRange=diff.inputRange;
       expectedRange=diff.expectedRange;
@@ -86,7 +96,7 @@ export function compareAnswer(input,expected) {
   }
   const close=kind==='accent' || kind==='article' || kind==='typo' ||
     ((kind==='missing' || kind==='extra') && b.length>=4);
-  return {exact:false,status:close?'close':'wrong',kind,message:messages[kind],
+  return {exact:false,status:close?'close':'wrong',kind,message:contrast || messages[kind],
     inputRange,expectedRange,expectedWord};
 }
 

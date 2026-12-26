@@ -4,6 +4,13 @@
 import { keyFor } from './stars.js';
 
 const cues=new Map([
+  ['tenis',[
+    {es:'los tenis',fr:'les chaussures de sport',aliases:['baskets','les baskets','chaussures de sport'],
+      left:/(?:^|[ ¿¡])(?:los|unos|mis|tus|sus|estos|esos|aquellos|par de|llevo|lleva|llevas|uso|usa|usas)$/,
+      right:/^(?:para correr|deportivos|nuevos|blancos|negros|rojos|azules)\b/u},
+    {es:'el tenis',fr:'le tennis',
+      left:/(?:^|[ ¿¡])(?:el|al|del|jugar|juego|juegas|juega|jugamos|juegan|jugué|practico|practicar|(?:raqueta|pelota|cancha|pista|clase|partido|torneo|jugador|jugadora) de)$/}
+  ]],
   ['señal',[
     {fr:'le panneau indicateur',right:/^(?:amarilla|de tráfico|de tránsito|de la carretera)\b/u},
     {fr:'le signal du réseau',right:/^(?:de internet|del wifi|de la red|del celular|es muy débil)\b/u}
@@ -42,5 +49,5 @@ export function nounReading(key,before,after,catalog,personal){
   // Personal copies of the same catalog card share one identity. Two
   // independent personal records cannot be disambiguated by a French alias.
   const card=matches.every(c=>keyFor(c)===keyFor(first)) ? first : undefined;
-  return {hint:{...hint,fr:sense.fr},readings:[sense.fr],card};
+  return {hint:{...hint,es:sense.es || key,fr:sense.fr},readings:[sense.fr],card};
 }

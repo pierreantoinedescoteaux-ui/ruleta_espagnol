@@ -20,7 +20,9 @@ export function releaseIndex(){
   function register([es,fr],file,unit,batch,method='course-edited'){
     const id=active.get(JSON.stringify([es,fr]));
     assert.ok(id && !index.has(id),'Missing or repeated source identity '+es);
-    index.set(id,{batch,method,unit,file:'data/'+file+'.json',es,fr});
+    const record={batch,method,unit,file:'data/'+file+'.json',es,fr};
+    index.set(id,record);
+    return record;
   }
   // A placement of an existing card never changes the origin of that meaning.
   for(const [file,version,count] of [
@@ -45,6 +47,15 @@ export function releaseIndex(){
     assert.ok(id && !index.has(id),'Missing or repeated category entry '+es);
     index.set(id,{batch:'ritmo-155-categories',method:'dictionary-reviewed',unit:slot?'feel':unit,
       file:'data/category-wave.psv',es,fr,sourceKey:token});
+  }
+  const file='questions-pronouns',batch='ritmo-157-questions';
+  for(const {unit,rows} of read(file))for(const row of rows){
+    const [es,,,,,pos,source]=row;
+    const record=register(row,file,unit,batch,source?'dictionary-reviewed':'course-edited');
+    if(source){
+      assert.equal(pos,'Pronom');
+      record.sourceKey=JSON.stringify([es,source,'p']);
+    }
   }
   return index;
 }

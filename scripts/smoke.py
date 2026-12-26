@@ -53,7 +53,7 @@ def check_bird_book(page):
 def check_body_book(page):
     expected=page.evaluate("""async()=> (await import('./js/catalog.js')).topics[19].items
       .map(c=>[c.es,c.fr])""")
-    actual=page.locator('.tier-sections details summary').all_inner_texts()
+    actual=page.locator('.tier-sections details summary .word-copy').all_inner_texts()
     assert len(expected)>=20 and ['la muñeca','le poignet'] in expected
     assert len(actual)==len(set(actual))==len(expected)
     assert sorted(actual)==sorted(es+'\n'+fr for es,fr in expected)
@@ -1591,7 +1591,7 @@ def seleccion(page,url):
     page.click('#my-words')
     page.click('.my-words .lookup-open')
     page.fill('#word-lookup input','correr')
-    page.click('#word-lookup button[aria-label="Je connais · correr"]')
+    page.click('#word-lookup button[aria-label="Je connais assez bien · rappel dans 3 jours · correr"]')
     page.click('#word-lookup .lookup-head button')
     page.wait_for_function("document.querySelector('.words-total strong').textContent==='1 mot'")
     assert 'correr' in page.inner_text('.words-list')
@@ -3913,6 +3913,15 @@ def express_words(page,url):
     page.wait_for_selector('.free-round form input')
     assert not page.is_visible('.quiz-choices')
     assert not page.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.activePasses")
+    # One skipped in a five-word run. Only four answerable turns count.
+    for i in range(4):
+        if i==3:page.click('.express-round .study-ready')
+        page.locator('.express-round .flow-help button').filter(has_text='Je ne sais pas').click()
+        page.locator('.express-round .quiz-next').filter(has_text='Continuer').first.click()
+    assert '0 / 4' in page.inner_text('.round-result')
+    assert 'Revoir mes erreurs · 4' in page.inner_text('.round-result .quiz-next')
+    page.click('.round-result .quiz-next')
+    page.wait_for_selector('.free-round:not(.express-round) [data-task]')
     page.goto(url)
     page.reload()
     page.click('#my-words')
@@ -4171,7 +4180,111 @@ def backup_edges(page,url):
     check(50)
 
 
-CHECKS = [express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def targeted_progress(page,url):
+    page.set_viewport_size({'width':320,'height':740})
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+      settings:{sound:false,autoplay:false,advanceSeconds:0,autoMic:false,spins:5}})""")
+    page.goto(url)
+    page.click('#topic-link')
+    page.click('.lobby-book')
+    item=page.locator('.tier-book .master-word').first
+    key=item.get_attribute('data-known-key')
+    item.click()
+    assert item.get_attribute('aria-pressed')=='true'
+    assert page.locator('.tier-book .place-word').first.get_attribute('aria-pressed')=='false'
+    assert page.locator('.tier-book').evaluate('n=>n.scrollWidth<=n.clientWidth')
+    page.goto(url+'#carte')
+    page.reload()
+    page.wait_for_selector('[data-path=run] .path-progress',state='attached')
+    assert '1 /' in page.text_content('[data-path=run] .path-progress')
+    data=page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+    assert data['evidence'][key]['mastered'] and key not in data['wordReview']
+    page.goto(url)
+    page.reload()
+    page.wait_for_selector('#topic-link')
+    page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const {uniqueCards}=await import('./js/catalog.js');
+      const {observe}=await import('./js/review.js');
+      const {openFree}=await import('./js/free.js');
+      const {exampleLines}=await import('./js/group-practice.js');
+      const st=load(),c=uniqueCards.find(c=>c.es==='cuándo' && c.example.includes('vuelves'));
+      observe(st,c,'shown');
+      const pack={title:'Questions',id:'theme-0',senseKeys:true,items:[c],rows:exampleLines([c]).filter(r=>r.es===c.example),social:[]};
+      openFree(pack.id,st,()=>save(st),'full',pack,{manual:true});
+    }""")
+    answer=page.locator('.free-say input')
+    answer.fill('Cuándo vienes a Cali')
+    page.locator('h2 [data-prompt-search]').filter(has_text='Cali').tap()
+    assert page.input_value('#word-lookup input[type=search]')=='Cali'
+    page.click('#word-lookup .lookup-head button')
+    page.locator('h2 [data-prompt-term]').filter(has_text='reviens').tap()
+    page.wait_for_selector('.word-gloss')
+    assert 'volv' in page.inner_text('.word-gloss') and 'vuelves' in page.inner_text('.word-gloss')
+    page.keyboard.press('Escape')
+    assert answer.input_value()=='Cuándo vienes a Cali'
+    answer.press('Enter')
+    page.locator('.flow-decide button').filter(has_text='Je ne savais pas').click()
+    data=page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+    assert data['items']['volver|pres|1']['g']==0
+    assert data['topicProgress']['theme-0']['records']['["cuándo","quand"]']=='active'
+    assert data['wordReview']['["cuándo","quand"]']['level']==1
+
+def focused_repair(page,url):
+    page.goto(url)
+    page.wait_for_selector('#topic-link')
+    page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const {packs}=await import('./js/free-data.js');
+      const {openRecall}=await import('./js/recall.js');
+      const st=load();
+      Object.assign(st.settings,{autoMic:false,sound:false,autoplay:false,advanceSeconds:0});
+      const c=packs.find(p=>p.id==='run').items.find(c=>c.es==='en el grupo de corredores');
+      openRecall(st,()=>save(st),[c,c]);
+    }""")
+    for i in range(2):
+        field=page.locator('.recall form:not(.part-practice) input')
+        field.fill('en el grupo de runners')
+        field.press('Enter')
+        if not i:page.click('.recall .quiz-next')
+    isolated=page.locator('.part-practice input')
+    isolated.wait_for()
+    assert page.locator('.recall .quiz-next').get_attribute('data-advance')=='off'
+    isolated.fill('corredores')
+    isolated.press('Enter')
+    page.wait_for_selector('.part-practice input:disabled')
+    page.click('.recall .quiz-next')
+    assert '0 / 2' in page.inner_text('.recall h2')
+    assert 'Revoir mes erreurs' in page.inner_text('.recall .quiz-next')
+    page.click('.recall .quiz-next')
+    page.wait_for_selector('.recall form input')
+    assert '1 / 2' in page.inner_text('.recall .quiz-label')
+
+def frequency_browse(page,url):
+    page.goto(url)
+    page.click('a[data-v=lexicon]')
+    page.click('.lex-section[data-section="6"]')
+    page.click('.lex-topic[data-group="7"]')
+    target=page.locator('.lex-results summary b').first
+    for opened in [True,False]:
+        target.tap(position={'x':8,'y':10})
+        assert target.evaluate('n=>n.closest("details").open')==opened
+        assert not page.locator('.word-gloss,.verb-sheet').count()
+    page.select_option('#v-lexicon select[name=frequency]','high')
+    ranks=page.locator('.lex-results .frequency-rank').evaluate_all(r"els=>els.map(el=>Number(el.textContent.replace(/\D/g,'')))")
+    assert ranks and ranks==sorted(ranks) and 0<min(ranks)<=max(ranks)<=1000
+    page.locator('.lex-results .verb-button').first.click()
+    page.wait_for_selector('.verb-sheet')
+    page.click('.verb-close')
+    page.click('a[data-v=home]')
+    page.click('#my-words')
+    page.click('.my-words .lookup-open')
+    page.select_option('#word-lookup select[name=frequency]','rank')
+    page.wait_for_selector('.lookup-hits [aria-label^=Importer]')
+    assert page.locator('.lookup-hits .frequency-rank').count()==40
+
+
+CHECKS = [targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

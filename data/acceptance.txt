@@ -205,3 +205,15 @@ R133 !review
 R134 category-wave group-practice foundations metadata @category_wave
 R135 familiar guided-pass adaptive-review evidence memory rumbo @familiar_words
 R136 familiar advance guided-pass memory @express_words
+R137 category-wave foundations group-practice @category_wave
+R138 prompt-gloss exchange-ui target-progress @targeted_progress @exercise_dialogue
+R139 target-progress answer-parts flow-feedback exchange-ui @targeted_progress @supporting_words
+R140 target-progress familiar guided-pass levels @targeted_progress @familiar_words
+R141 target-progress familiar adaptive-review review puentes
+R142 target-progress guided-pass flow @guided_retry @focused_repair @express_words
+R143 part-practice target-progress guided-pass @focused_repair @guided_retry
+R144 unit-path levels target-progress @targeted_progress @unit_routes
+R145 prompt-gloss target-progress sense-boundaries colors-time
+R146 target-progress correction
+R147 frequency @frequency_browse @mosaico
+R148 frequency memory @frequency_browse

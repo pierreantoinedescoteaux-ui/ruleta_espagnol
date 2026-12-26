@@ -90,7 +90,7 @@ test('a recalled gap, model, or hint cannot promote visible words as independent
   observeRecall(st,target,model,'','');
   assert.deepEqual(evidenceFor(st,bridge),{shown:true,incidental:true});
   observeRecall(st,target,model,'',model);
-  assert.deepEqual(evidenceFor(st,bridge),{shown:true,context:1});
+  assert.deepEqual(evidenceFor(st,bridge),{shown:true,context:1,sentenceRun:1});
   assert.deepEqual(evidenceFor(st,target),{});
   assert.deepEqual(st.wordReview,{});
   assert.deepEqual(importData(exportData(st)).evidence,st.evidence);

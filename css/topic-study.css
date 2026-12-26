@@ -23,3 +23,5 @@
 .round-result .talk-coverage {text-align:left;width:100%;font-size:15px;overflow-wrap:anywhere}
 .talk-coverage summary {cursor:pointer;color:var(--teal);font-weight:800;line-height:44px}
 .round-result .talk-coverage p {font-size:15px;line-height:1.35;margin:2px 0 8px}
+
+@media(max-width:355px){.tier-filters select{padding-inline:3px;font-size:14px}}

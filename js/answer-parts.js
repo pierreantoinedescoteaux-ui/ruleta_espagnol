@@ -96,19 +96,24 @@ export function answerParts(row,text,card,es=row.es){
   const polarity=words=>words.filter(t=>negation.test(t.value)).map(t=>t.value).join(' ');
   if(polarity(model)!==polarity(attempt))return;
   const parts=spans(row,es,card,model);
+  // Align a single omitted word only if the entire remainder agrees and
+  // the gap is unique. Do not shift the blame onto every following word.
+  const gaps=model.length===attempt.length+1 ? model.flatMap((_,i)=>
+    attempt.every((t,j)=>t.value===model[j+(j>=i?1:0)].value)?[i]:[]) : [];
   let cursor=0;
   for(const part of parts){
     const {i,end,surface}=part;
     const matches=candidates(part).map(([s,kind])=>({words:tokens(s),kind})).filter(({words})=>
       words.length && words.every((word,j)=>word.value===attempt[cursor+j]?.value));
     const valid=matches.find(m=>m.kind==='exact') || matches.sort((a,b)=>b.words.length-a.words.length)[0];
-    const length=valid?.words.length || end-i;
+    const omitted=gaps.length===1 && gaps[0]>=i && gaps[0]<end;
+    const length=omitted ? end-i-1 : valid?.words.length || end-i;
     const actual=attempt.slice(cursor,cursor+length);
     part.actual=actual.map(t=>t.raw).join(' ');
-    part.kind=valid?.kind || (actual.length===length && spelling(part.actual,surface)?'slip':'unknown');
+    part.kind=omitted ? (part.form && !length ? 'error' : 'unknown') : valid?.kind || (actual.length===length && spelling(part.actual,surface)?'slip':'unknown');
     if(part.kind!=='exact'){
       if(pronoun.test(model[i].value) || pronoun.test(actual[0]?.value))return;
-      const offsets=model.slice(i,end).filter((t,j)=>t.value!==actual[j]?.value);
+      const offsets=omitted ? [model[gaps[0]]] : model.slice(i,end).filter((t,j)=>t.value!==actual[j]?.value);
       // A repair is always one token from the original bilingual model.
       if(offsets.length===1){
         const t=offsets[0];
@@ -118,11 +123,12 @@ export function answerParts(row,text,card,es=row.es){
     cursor+=length;
   }
   const changes=parts.filter(p=>p.kind!=='exact');
+  const aligned=cursor===attempt.length && changes.length===1 && (attempt.length===model.length || gaps.length===1);
   const clear=cursor===attempt.length && !changes.some(p=>p.kind==='unknown');
   if(!changes.length && !clear)return;
   const target=parts.find(p=>p.primary);
   for(const part of changes)part.review=clear?part.kind:'ignore';
-  return {es,fr:row.fr,parts,changes,target,clear};
+  return {es,fr:row.fr,parts,changes,target,clear,aligned};
 }
 
 // An open choice has no default 'wrong' meaning. Only offer a correction
@@ -145,7 +151,7 @@ export function dialogueParts(turn,text){
   if(plan?.changes.length)return {...plan,index};
 }
 
-export function applyParts(st,plan,{repairs,assisted=false,dialogue=false}={}){
+export function applyParts(st,plan,{repairs,assisted=false,dialogue=false,helped}={}){
   const seen=new Set();
   const {es,fr,parts,clear}=plan;
   for(const part of parts){
@@ -156,7 +162,7 @@ export function applyParts(st,plan,{repairs,assisted=false,dialogue=false}={}){
       if(!form || part.inferred || !clear || assisted || dialogue)continue;
     } else if(!review || review==='ignore')continue;
     const key=form?formKey(form):card?keyFor(card.source || card):null;
-    if(key && seen.has(key))continue;
+    if(key && (seen.has(key) || helped?.has(key)))continue;
     if(key)seen.add(key);
     if(form && (review==='error' || part.kind==='exact')){
       grade(st,key,review==='error'?0:3,{count:false});

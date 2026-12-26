@@ -39,6 +39,9 @@ dialog header:has(.lookup-open) > button.lookup-open {order:0}
 }
 #word-lookup small {font-size:13px; font-weight:700; color:var(--mute)}
 #lookup-lang {padding:0 18px 8px}
+#word-lookup .frequency-filter {margin-inline:14px}
+#word-lookup:has(.frequency-filter select option:checked:not([value=""])) .feedback-tools {display:none}
+#word-lookup .lookup-more {margin:10px auto 0;border-radius:12px;font-size:16px;padding:0 20px}
 .lookup-list {padding:2px 12px 12px; overflow:auto; overscroll-behavior:contain; overflow-wrap:anywhere}
 .lookup-list [role=status]:not(:empty) {padding:12px; font-weight:800}
 .lookup-hits article {
@@ -50,6 +53,11 @@ dialog header:has(.lookup-open) > button.lookup-open {order:0}
 .lookup-hits small {display:block; margin-top:6px}
 .lookup-list a {color:var(--teal-ink); text-underline-offset:2px}
 .lookup-actions {flex:none; display:flex; gap:4px}
+#word-lookup .lookup-actions .master-word {font:bold 19px/1 system-ui}
+@media(max-width:365px) {
+  .lookup-hits article {flex-wrap:wrap}
+  .lookup-actions {margin-inline-start:auto}
+}
 #word-lookup .lookup-actions button:has(svg) {background:transparent; color:var(--teal-ink)}
 
 #word-lookup .lookup-actions button.word-known[aria-pressed=true]{background:#c1f1e2;color:#00685f}

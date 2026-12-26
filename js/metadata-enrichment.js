@@ -214,6 +214,7 @@ export const enrichedGroups=[
 [["Repas et boissons","Alimentation","À table"],[],[],[7839,28689]],
 [["Achats et services","Prix et commerce"],[],[],[7967,24685]],
 [["Grammaire","Relations"],[],["theme-17"],[8013,26137]],
+[["Grammaire","Compléments","Pronoms après une préposition"],[],[],[8186,8373]],
 [["Sciences","Mesures et calcul","Logique"],[],[],[8221,11738]],
 [["Achats et services","Économie","Comptabilité"],[],[],[8335,12974,18581]],
 [["Sciences","Vie","Virologie"],[],[],[8587]],

@@ -111,5 +111,12 @@ export function showPartPractice(parent,st,result,persist) {
     }else field.select();
   };
   parent.append(form);
+  // This is an optional, separate attempt. Keep the drill visible when
+  // the surrounding feedback is longer than a phone viewport.
+  requestAnimationFrame(()=>{
+    if(!form.isConnected)return;
+    field.focus({preventScroll:true});
+    form.scrollIntoView({block:'nearest'});
+  });
   return true;
 }

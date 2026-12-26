@@ -33,14 +33,15 @@ function nextDay(time, n) {
   return d.setHours(0,0,0,0);
 }
 
-export function recordWord(st, item, result, now = Date.now()) {
+export function recordWord(st, item, result, now = Date.now(), sentence=false) {
   const key = keyFor(item.source || item);
   const prev = st.wordReview[key];
   const prior=evidenceFor(st,item);
   const priorMiss=!!(prior.missed && prev?.missed);
   const produced=!!(prior.recalled || (prior.known && !prior.missed) || prev?.level || prev?.produced);
   const choices=prev?.choices ?? Number(!!prior.recognized);
-  observe(st,item,result==='corrected'?'seen':result);
+  observe(st,item,result==='corrected'?'seen':result,now);
+  if(result==='recalled' && sentence!==null)noteProduction(st,item,sentence,now);
   // A recent attempt affects order even when it cannot extend an interval.
   if(prev)prev.last=now;
   if (result === 'seen' || result === 'guided' || result === 'corrected') {
@@ -81,12 +82,23 @@ export function recordWord(st, item, result, now = Date.now()) {
 // Personal placement is reversible and separate from earned recall and Sprint.
 export function reviewDate(st,item){
   const e=evidenceFor(st,item), r=st.wordReview?.[keyFor(item.source || item)];
-  if(!e.known || e.missed || r?.missed || !e.knownDue)return r?.due;
-  return Math.max(e.knownDue,r?.due || 0);
+  if(e.missed && !e.mastered)return r?.due;
+  const until=Math.max(e.known && e.knownDue || 0,e.restUntil || 0);
+  return until ? Math.max(until,r?.due || 0) : r?.due;
 }
 export function resting(st,item,now=Date.now()){
   const e=evidenceFor(st,item);
-  return !!(e.known && !e.missed && reviewDate(st,item)>now);
+  return !!((e.known || e.restUntil) && (!e.missed || e.mastered) && reviewDate(st,item)>now);
+}
+
+// Short-term fluency is separate from spaced recall. Incidental exposure,
+// hints and choices cannot increment either streak or create a review date.
+export function noteProduction(st,item,sentence,now=Date.now()){
+  const row=evidenceFor(st,item);
+  const k=sentence?'sentenceRun':'wordRun';
+  row[k]=Math.min(3,(row[k]||0)+1);
+  if(row.wordRun===3 && row.sentenceRun===3 && !row.missed && !(row.restUntil>now))
+    row.restUntil=nextDay(now,7);
 }
 
 export function dueWords(st, items, now = Date.now()) {
@@ -206,9 +218,9 @@ export function reportChoice(item, right, number = 1, assisted=false) {
 export function validEvidence(records) {
   return !!records && typeof records === 'object' && !Array.isArray(records) &&
     Object.values(records).every(row => row && typeof row === 'object' && !Array.isArray(row) &&
-      Object.entries(row).every(([key,value]) => key==='knownDue' ? Number.isSafeInteger(value) && value>=0 : key==='context'
+      Object.entries(row).every(([key,value]) => ['knownDue','restUntil'].includes(key) ? Number.isSafeInteger(value) && value>=0 : ['context','sentenceRun','wordRun'].includes(key)
         ? Number.isInteger(value) && value>=0 && value<=3
-        : ['shown','incidental','recognized','assisted','recalled','known','missed'].includes(key) && typeof value === 'boolean'));
+        : ['shown','incidental','recognized','assisted','recalled','known','mastered','missed'].includes(key) && typeof value === 'boolean'));
 }
 export function evidenceFor(st, item) {
   const key = keyFor(item.source || item);
@@ -239,9 +251,12 @@ export function observe(st,item,result,now=Date.now()) {
   const key = keyFor(item.source || item);
   const evidence = st.evidence ??= {};
   const row = evidence[key] ??= {};
-  if(result==='known'){
-    row.known=!row.known;
-    if(row.known)row.knownDue=nextDay(now,3);
+  if(result==='known' || result==='mastered'){
+    const high=result==='mastered';
+    row.known=!(row.known && !!row.mastered===high);
+    if(row.known && high)row.mastered=true;
+    else delete row.mastered;
+    if(row.known)row.knownDue=nextDay(now,high?30:3);
     else delete row.knownDue;
     return;
   }
@@ -258,6 +273,10 @@ export function observe(st,item,result,now=Date.now()) {
   if (result === 'seen') row.recognized = true;
   if (result === 'recalled') { row.recalled = true; row.missed = false; }
   if (result === 'help' || result === 'miss') {
+    delete row.mastered;
+    delete row.wordRun;
+    delete row.sentenceRun;
+    delete row.restUntil;
     row.recalled = false;
     row.missed = true;
     if (result === 'help') row.assisted = true;
@@ -270,6 +289,7 @@ export const bands=['À revoir','Découverts','Rappelés','Ancrés'];
 export function memoryBand(st,item,now=Date.now()){
   const row=st.wordReview[keyFor(item.source || item)];
   const evidence=evidenceFor(st,item);
+  if(evidence.mastered && resting(st,item,now))return 3;
   if((evidence.missed ?? row?.missed) || reviewDate(st,item)<=now)return 0;
   if(!sprintReady(st,item))return 1;
   return row?.level>=2 ? 3 : 2;

@@ -59,7 +59,7 @@ export function addCategoryWave(groups){
     assert.equal(group.path[0],route[0],unit);
     (group.domains??={})[row[0]]=route;
     group.rows.push(row);
-    (group.wave??=[]).push(row[0]);
+    (group.wave??=new Map()).set(row[0],155);
     if(['theme-19','theme-21'].includes(unit)){
       const article=row[0].split(' ')[0];
       const hint=row[0]==='el águila'?'Féminin malgré « el » devant le a tonique. Au pluriel, « las águilas ».':

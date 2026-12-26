@@ -53,9 +53,24 @@ export function orderUnits(rows){
     .sort((a,b)=>a.order-b.order || a.id.localeCompare(b.id,'es'));
 }
 
+// Display real attempts even before the first medal. Reading a catalogue
+// alone never starts a unit. Use the saved syllabus, including old sizes.
+export function pathProgress(st,id){
+  const p=st.topicProgress?.[id];
+  const level=Math.min((p?.earned || 0)+1,3);
+  const keys=p?.tiers?.slice(0,level).flat() || [];
+  const acquired=k=>p.records?.[k]==='active' || st.evidence?.[k]?.mastered;
+  const done=keys.filter(acquired).length;
+  const seen=keys.filter(k=>p.records?.[k] || st.evidence?.[k]?.known).length;
+  const begun=seen ||
+    !!(st.settings?.activePasses?.[id]?.cursor || p?.sequence);
+  return begun && keys.length && p.earned!==3 ?
+    {done,seen,total:keys.length,level} : null;
+}
+
 export function unitPath(st){
   const rows=mapTopics(st).map(({id,title,count})=>({
-    id,title,count,kind:'topic',medal:st.topicProgress?.[id]?.earned || 0
+    id,title,count,kind:'topic',progress:pathProgress(st,id),medal:st.topicProgress?.[id]?.earned || 0
   }));
   // For new subjects, use the grammatical forms already listed in the
   // unit's book. Avoid moving the personal shelf as its owner edits it.
@@ -74,6 +89,7 @@ export function unitPath(st){
     if(tense==='irA')deps.push('ir|pres');
     if(tense==='cond')deps.push(family+'|fut');
     rows.push({id,inf,tense,irregular,ending,kind:'skill',after:deps,
+      progress:cell.score && cell.score<100 ? {done:cell.score,total:100} : null,
       extra:irregular && !placement.has(id), medal:skillMedal(cell),
       title:(irregular?inf:family.toUpperCase())+' · '+focus[tense][0]});
   }

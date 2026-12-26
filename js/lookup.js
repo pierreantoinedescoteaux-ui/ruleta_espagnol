@@ -7,8 +7,9 @@ import { pauseVoice } from './voice-input.js';
 import { speak, hasVoice } from './audio.js';
 import { createCard, updateNotebook } from './notebook.js';
 import { wordHints } from './word-hints.js';
-import { eyeButton } from './known.js';
+import { eyeButton, masteryButton } from './known.js';
 import { lookupWords } from './lookup-index.js';
+import { mountFrequency, showRank } from './frequency.js';
 
 const searchIcon = '<svg width="23" height="23" aria-hidden="true"><use href="assets/symbols.svg#magnifying-glass"/></svg>';
 function link(text,url) {
@@ -44,6 +45,15 @@ export function setupLookup(st,persist,pauseMic) {
   const results = box.querySelector('.lookup-hits');
   const status = box.querySelector('[role=status]');
   const credit = box.querySelector('.lookup-credit');
+  const more = document.createElement('button');
+  more.className='lookup-more';
+  more.textContent='Voir plus';
+  credit.after(more);
+  const frequency = mountFrequency(box,()=>{
+    if(frequency.value) box.opener?.dispatchEvent(new Event('studyhelp'));
+    search();
+  });
+  box.querySelector('.lookup-list').before(frequency.parentElement);
   const add = box.querySelector('.lookup-query button');
   let dictionary, changed = false;
   box.querySelector('button').onclick = () => box.close();
@@ -123,14 +133,17 @@ export function setupLookup(st,persist,pauseMic) {
       actions.append(plus);
     }else{
       // Reuse the existing sense and evidence, including a learner's private cards.
-      actions.append(eyeButton(st,()=>{
+      const place=()=>{
         persist();
         changed=true;
         document.dispatchEvent(new Event('reviewchange'));
-      },card,!!card.base));
+      };
+      actions.append(eyeButton(st,place,card,!!card.base));
+      if(!card.base)actions.append(masteryButton(st,place,card));
     }
     const origin = source==='personal' ? 'Mon carnet' : source==='lexicon' ? 'Lexique' : 'Dico';
     sourceLine.textContent = origin+' · '+(card.pos || metadata(card).pos);
+    if(frequency.value)showRank(row.firstElementChild,card);
     const word = source==='dictionary' ? card.es : card.sourceWord;
     if (word && dictionary) {
       sourceLine.append(' · ',link('Source',dictionary.sourceURL(word)),' · ',link('Historique',dictionary.historyURL(word)));
@@ -141,17 +154,28 @@ export function setupLookup(st,persist,pauseMic) {
     results.replaceChildren();
     box.querySelector('.lookup-list').scrollTop = 0;
     const term = input.value.trim();
-    hint.hidden=!!term || !box.dataset.guide;
-    const rows = term ? lookupWords(term,cards(),dictionary?.lookup(term)) : [];
-    status.textContent = !term || rows.length ? '' : dictionary ? 'Aucun résultat. Ajoute une fiche avec +.' : 'Recherche…';
-    rows.forEach(render);
+    const all=!!frequency.value;
+    hint.hidden=!!term || all || !box.dataset.guide;
+    const rows = term || all ? lookupWords(term,cards(),dictionary?.lookup(term,{all}),frequency.value) : [];
+    status.textContent='';
+    if (all && rows.length) status.textContent=rows.length.toLocaleString('fr-FR')+' résultat'+(rows.length>1?'s':'');
+    if ((all || term) && !rows.length) status.textContent=!dictionary ? 'Recherche…' :
+      all ? 'Aucun résultat avec ce filtre.' : 'Aucun résultat. Ajoute une fiche avec +.';
+    let cursor=0;
+    function append(){
+      rows.slice(cursor,cursor+40).forEach(render);
+      cursor+=40;
+      more.hidden=cursor>=rows.length;
+    }
+    more.onclick=append;
+    append();
     credit.hidden = !rows.some(({card,source})=>card.sourceWord || source==='dictionary');
   }
   input.oninput = ()=>{
     if(input.value.trim())box.opener?.dispatchEvent(new Event('studyhelp'));
     search();
   };
-  async function open(owner,guide=false) {
+  async function open(owner,guide=false,query='') {
     if (box.open) return;
     box.querySelector('.feedback-tools')?.remove();
     if (guide) hint.after(feedbackTools(owner));
@@ -165,12 +189,13 @@ export function setupLookup(st,persist,pauseMic) {
     box.querySelector('#lookup-title').textContent=guide?'Aide et dico':'Dico';
     hint.textContent=owner.matches('.sprint')?'La course est en pause. Reprends-la quand tu veux.'
       :owner.matches('#drill,#v-play')?'Conjugue pour la personne indiquée. Le menu permet de régler la longueur de la série.'
-      :owner.matches('.free-round')?'Touche un mot espagnol pour l’écouter ou le traduire. Choisis tes exercices dans le menu ☰.'
+      :owner.matches('.free-round,.recall')?'Touche un mot espagnol pour l’écouter ou le traduire. En français, touche les mots soulignés pour un indice. Un mot en pointillés gris ouvre le dico.'
       :owner.matches('.subject-home')?'Touche un compteur pour voir les mots, les verbes ou les dialogues du thème.'
       :'Cherche un mot ou ajoute ta propre fiche avec +.';
     document.body.append(box);
-    input.value = '';
-    search();
+    input.value = query;
+    frequency.value='';
+    frequency.onchange();
     box.showModal();
     if (dictionary) return;
     dictionary = await import('./dictionary.js');
@@ -179,6 +204,10 @@ export function setupLookup(st,persist,pauseMic) {
     if (box.open) search();
   }
 
+  document.addEventListener('promptlookup',event=>{
+    const owner=event.target.closest('dialog[open]');
+    if(owner && typeof event.detail==='string')open(owner,false,event.detail);
+  });
   function launcher(owner,guide=false) {
     const button = document.createElement('button');
     button.type = 'button';

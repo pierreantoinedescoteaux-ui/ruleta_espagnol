@@ -1,6 +1,9 @@
-import { creditDialogueForm } from './flow-feedback.js';
+import { creditDialogueForm, unknownAnswer } from './flow-feedback.js';
 import { applyParts, dialogueParts, showParts } from './answer-parts.js';
 import { observeSentence } from './sentence-memory.js';
+import { promptGloss } from './prompt-gloss.js';
+import { promptHelp } from './known.js';
+import { keyFor } from './stars.js';
 import { acceptedAccent, compareAnswer } from './correction.js';
 import { hasVoice, speak, sfx } from './audio.js';
 import { playAnswer } from './playback.js';
@@ -106,10 +109,10 @@ export function replyDelay(turn,candidates) {
 
 // The menu already recorded exposure. Only a submitted utterance can add
 // evidence of use, and an assisted reply cannot establish verb recall.
-export function replyEvidence(st,turn,text,assisted) {
+export function replyEvidence(st,turn,text,assisted,helped=new Set(),labels=new Set()) {
   if(!text)return;
-  if(!assisted)creditDialogueForm(st,turn.grammar,text);
-  return observeSentence(st,text,{kind:assisted?'guided':'context'});
+  if(!assisted && !labels.has(turn.grammar?.inf))creditDialogueForm(st,turn.grammar,text);
+  return observeSentence(st,text,{kind:assisted?'guided':'context',helped});
 }
 
 // The live conversation, including speech and capture, waits for the choice.
@@ -310,6 +313,14 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
     }
 
     helped=!!scene.resume?.reviewed || !!scene.resume?.helped && number===scene.resume.index+1;
+    const hints=new Set(),labels=new Set();
+    function hintWord(hit) {
+      if(settled || stopped)return;
+      assisted=true;
+      labels.add(hit.inf || hit.card?.es || hit.es);
+      promptHelp(st,()=>save?.(),{helped:hints},hit);
+      scene.checkpoint?.(null,{assisted,helped:true});
+    }
     let shown=false;
     function showOptions() {
       if(shown)return;
@@ -319,7 +330,9 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
     const heading=add(root,'div','exchange-heading');
     const instruction=add(heading,'h2','exchange-goal',turn.instruction);
     instruction.tabIndex=-1;
-    scene.studyHelp?.(instruction,turn,markHelp);
+    const answers=turn.target==null?turn.options:[turn.options[turn.target]];
+    promptGloss(instruction,answers.map(o=>o.es),{onHelp:hintWord});
+    scene.studyHelp?.(instruction,turn,hintWord);
     instruction.focus({preventScroll:true});
     if (turn.grammar) {
       const {inf,tense,person}=turn.grammar;
@@ -352,7 +365,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
       pauseVoice();
       openChoices(list.hidden);
     });
-    button(tools,'exchange-unknown','Je ne sais pas',()=>reveal('miss'));
+    const unknown=button(tools,'exchange-unknown','Je ne sais pas',()=>reveal('miss'));
     const leave=button(tools,'exchange-leave','👋',()=>{
       pauseVoice();
       openFarewells(exits.hidden);
@@ -457,16 +470,20 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
       if(accented){
         markHelp();
         const plan=dialogueParts(turn,text);
-        if(plan?.clear)applyParts(st,plan,{assisted:true,dialogue:true});
+        if(plan?.clear)applyParts(st,plan,{assisted:true,dialogue:true,helped:hints});
       }
-      if(text && !helped && !validated && !corrected)scene.reportTurn?.(true,tried);
+      if(text && !helped && !labels.size && !validated && !corrected)scene.reportTurn?.(true,tried);
       if(validated)observe([option.es]);
       else {
-        const used=replyEvidence(st,turn,accented || text,helped);
-        const solo=!helped;
+        const used=replyEvidence(st,turn,accented || text,helped,hints,labels);
         if(used){
-          if(solo)for(const es of result.hits || [])hits.add(es);
-          scene.usedInDialogue?.(used,result.hits || [],solo);
+          const mentions=result.hits || [];
+          for(const solo of [true,false]){
+            const cards=used.filter(c=>solo===(!helped && !hints.has(keyFor(c))));
+            const terms=mentions.filter(es=>solo===(!helped && !labels.has(es)));
+            if(solo)for(const es of terms)hits.add(es);
+            if(cards.length || terms.length)scene.usedInDialogue?.(cards,terms,solo);
+          }
           save?.();
         }
       }
@@ -483,14 +500,14 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
       });
     });
 
-    function reveal(reason) {
+    function reveal(reason,index) {
       pauseVoice();
       openChoices(false);
       markHelp();
       notice.replaceChildren();
-      const i=turn.target ?? 0;
+      const i=turn.target ?? index ?? 0;
       const model=turn.options[i];
-      if (reason==='miss') recordMiss();
+      if (reason==='miss' && !tried) recordMiss();
       observe([model.es]);
       add(notice,'b','',turn.target==null?'Une réponse possible':'Modèle');
       const example=add(notice,'div','exchange-reference');
@@ -498,7 +515,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
       add(example,'small','',model.fr);
       if (hasVoice()) button(example,'exchange-listen','Écouter',()=>play(model.es));
       const next=button(notice,'exchange-continue','Continuer avec ce modèle',()=>choose(i,true,'',reason==='miss'));
-      button(notice,'exchange-edit','Réessayer',()=>{notice.replaceChildren();field.focus()});
+      button(notice,'exchange-edit','Réessayer',()=>{resetNotice();field.focus()});
       next.focus();
     }
     function compare(message,spoken=false) {
@@ -509,8 +526,29 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
       // match may keep its strong words without failing the whole scene.
       const text=field.value.trim();
       const plan=!message && !spoken && dialogueParts(turn,text);
+      const guided=helped;
+      function registerParts(){
+        applyParts(st,plan,{dialogue:true,assisted:guided,helped:hints});
+        if(plan.clear && !guided){
+          if(!labels.has(turn.grammar?.inf))creditDialogueForm(st,turn.grammar,text);
+          observeSentence(st,plan.es,{kind:'context',matched:text,helped:hints});
+        }
+      }
+      unknown.textContent='Je ne savais pas';
+      unknown.onclick=()=>{
+        if(stopped || settled)return;
+        if(!tried && plan?.changes.length){
+          // This explicit choice concerns the changed part. A correct
+          // supporting word must not become a second miss on the same turn.
+          if(plan.clear || plan.aligned){
+            unknownAnswer({parts:plan});
+            registerParts();
+          }
+          recordMiss([]);
+        }
+        reveal('miss',plan?.index);
+      };
       if(plan && !tried){
-        const guided=helped;
         const options=showParts(notice,plan);
         if(options){
           markHelp();
@@ -518,13 +556,9 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
           button(notice,'exchange-parts','Enregistrer et réessayer',()=>{
             if(stopped || settled || tried || !options.isConnected)return;
             tried=true;
-            applyParts(st,plan,{dialogue:true,assisted:guided});
-            if(plan.clear && !guided){
-              creditDialogueForm(st,turn.grammar,text);
-              observeSentence(st,plan.es,{kind:'context',matched:text});
-            }
+            registerParts();
             save?.();
-            notice.replaceChildren();
+            resetNotice();
             field.focus();
           });
         }
@@ -555,7 +589,12 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
       compare.setAttribute('aria-label','Comparer et valider moi-même');
       button(notice,'exchange-wrong','Voir le modèle',()=>reveal('compare'));
     }
-    field.oninput=()=>notice.replaceChildren();
+    function resetNotice(){
+      unknown.textContent='Je ne sais pas';
+      unknown.onclick=()=>reveal('miss');
+      notice.replaceChildren();
+    }
+    field.oninput=resetNotice;
     form.onsubmit=event=>{
       event.preventDefault();
       const text=field.value.trim();

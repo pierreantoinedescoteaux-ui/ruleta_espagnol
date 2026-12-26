@@ -8,7 +8,8 @@ import { ruleButton } from './rules.js';
 import { topicRule, wordRule } from './rule-links.js';
 import { miniature } from './topic-art.js';
 import { mountVerbFilters } from './verb-filters.js';
-import { eyeButton, studyEntry } from './known.js';
+import { byFrequency, mountFrequency, showRank } from './frequency.js';
+import { eyeButton, masteryButton, studyEntry } from './known.js';
 import { createCard, personalGroups, personalUnit, updateNotebook } from './notebook.js';
 import { collections, sections, facets, metadata, wordClass } from './taxonomy.js';
 import { cafe } from './cafe-data.js';
@@ -204,6 +205,7 @@ function entry(item, expanded, rule, tense) {
   if(linked)box.append(ruleButton(progress,saveProgress,linked,'Voir la règle'));
   details.querySelector('summary').append(eyeButton(progress,saveProgress,item,rule));
   if (!rule) {
+    details.querySelector('summary').append(masteryButton(progress,saveProgress,item));
     const status=el('small','','word-status');
     details.querySelector('summary > span').append(status);
     function draw(){
@@ -379,6 +381,11 @@ export function renderLexicon(st, persist) {
     history.replaceState({...history.state,lexicon:{...state,query:input.value}},'');
     update();
   },hasVerbs?state.verbFilters:null);
+  const frequency=selected && mountFrequency(root.querySelector('header'),value=>{
+    state.frequency=value;
+    history.replaceState({...history.state,lexicon:{...state,query:input.value}},'');
+    update();
+  },state.frequency);
   if(selected){
     const header=root.querySelector('header');
     mountRelated(header,base,group=>open(facets.includes(group)?{collection:group.id}:{group:topics.indexOf(group)}));
@@ -396,7 +403,7 @@ export function renderLexicon(st, persist) {
       recall.onclick = () => openRecall(progress,saveProgress,practiceWords(progress,group.items));
       launch.after(recall);
     }
-    if(hasTopic(base) && !state.pos && !clean(input.value) && !filters.active()) {
+    if(hasTopic(base) && !state.pos && !clean(input.value) && !filters.active() && !frequency.value) {
       const phrases=el('button','Pratique libre','lex-launch free-launch');
       phrases.onclick=()=>openTopic(base,progress,saveProgress);
       launch.after(phrases);
@@ -515,7 +522,7 @@ export function renderLexicon(st, persist) {
       let showTitle = !selected;
       const order=list.map((_,j)=>j);
       if(base===verbList || group===verbList)order.sort((a,b)=>list[a].es.localeCompare(list[b].es,'es'));
-      order.forEach(j => {
+      byFrequency(order,frequency?.value,j=>list[j]).forEach(j => {
         const item=list[j];
         if(allowed && !allowed.has(item))return;
         const note = item.note || progress.notebook.notes[keyFor(item)];
@@ -530,6 +537,7 @@ export function renderLexicon(st, persist) {
         const label = clean([group.title, item.es, item.fr].join(' '));
         const direct = selected && (state.cardId ? state.cardId===item.id : targetItem===item || state.item===j) && !search;
         const card = entry(item, direct || (!pos && terms.some(term => !label.includes(term))), wordGroups.includes(base || group),filters && filters.tenseFor(item));
+        if(frequency?.value)showRank(card.querySelector('summary > span'),item);
         card.dataset.item = j;
         if (direct) card.classList.add('lex-target');
         results.append(card);
@@ -537,7 +545,7 @@ export function renderLexicon(st, persist) {
     });
     if(selected)practiceControls({...selected,items:found});
     heading.textContent = hits ? `${hits} fiche${hits > 1 ? 's' : ''}` : 'Aucun résultat';
-    if (!hits && state.group === 'saved' && !search) heading.textContent='Aucun favori';
+    if (!hits && state.group === 'saved' && !search && !frequency.value) heading.textContent='Aucun favori';
   }
   input.value = state.query || '';
   input.oninput = () => {

@@ -376,6 +376,8 @@
   position:relative; border:3px solid var(--line); border-radius:50%; font-size:16px; font-weight:900;
   background:var(--paper); box-shadow:0 3px var(--line) }
 .path-token img { width:100%;height:100%;object-fit:cover;border-radius:50% }
+.path-progress {display:block;color:#00685f;font:800 14px/1.35 Nunito,sans-serif;margin-top:4px}
+.path-progress progress {display:block;width:100%;height:6px;margin:4px 0;accent-color:#007668}
 .path-label {flex:1;overflow-wrap:anywhere}
 .path-arrow {font-size:28px; color:var(--mint)}
 .path-unit[data-medal="1"] { --metal:#eba16b }

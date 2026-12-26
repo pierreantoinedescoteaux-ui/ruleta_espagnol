@@ -330,6 +330,11 @@ export function localGloss(word, cards = []) {
   return [...values];
 }
 
+// Reuse the same verified form index for French prompts and verb tables.
+export function glossForms(word,inf) {
+  return (forms.get(normalize(word)) || []).filter(form=>form.inf===inf);
+}
+
 // Read the words surrounding this occurrence, including a repeated word with
 // a different sense. Punctuation breaks the link to a preceding determiner.
 export function readingGloss({word,before='',after=''}, cards=[]) {
@@ -389,8 +394,8 @@ function tappedWord(event) {
   const target = event.target;
   if (target.closest(exclude) || !document.getSelection()?.isCollapsed) return;
   const summary = target.closest('summary');
-  // First tap still opens the card. Its expanded headword can then be studied.
-  if (summary && !target.closest('details[open] > summary b[lang|=es]')) return;
+  // Verb headings toggle the card. Example words still open the gloss.
+  if (summary && !target.closest('details[open]:not([data-verb-entry]) > summary b[lang|=es]')) return;
   const host = target.closest('[lang],[data-gloss]');
   if (!host?.matches('[lang|=es],[data-gloss]')) return;
   const {clientX:x,clientY:y} = event;
@@ -455,7 +460,10 @@ export function setupGloss(st,save) {
     function position() {
       const width = panel.offsetWidth, height = panel.offsetHeight;
       const left = Math.max(8, Math.min(innerWidth-width-8, (rect.left+rect.right-width)/2));
-      const top = rect.bottom+6+height < innerHeight ? rect.bottom+6 : Math.max(8,rect.top-height-6);
+      const topOfCue=token.cueTop-height-6;
+      const above=topOfCue>=8 ? topOfCue : rect.top-height-6;
+      const top = token.reading && above>=8 ? above :
+        rect.bottom+6+height < innerHeight ? rect.bottom+6 : Math.max(8,above);
       panel.style.left = left + 'px';
       panel.style.top = top + 'px';
     }
@@ -486,11 +494,10 @@ export function setupGloss(st,save) {
       a.rel = 'noopener noreferrer';
       return a;
     }
-    const {lines,hint,card} = token.card
+    const {lines,hint,card} = token.reading || (token.card
       ? {lines:[token.card.fr],hint:token.card,card:token.card}
-      : readingGloss(token,st.notebook?.cards);
-    const key=normalize(word);
-    const form=hint.pos==='Verbe' && forms.get(key)?.find(f=>f.inf===hint.es);
+      : readingGloss(token,st.notebook?.cards));
+    const form=token.form || (hint.pos==='Verbe' && glossForms(word,hint.es)[0]);
     if(form){
       const table=verbButton(form.inf,{tense:form.tense==='gerund'?'pres':form.tense,person:form.person,onOpen:close});
       exit.before(table);
@@ -504,7 +511,10 @@ export function setupGloss(st,save) {
       }
     }
     const missing = 'Pas de traduction vérifiée pour ce mot.';
-    render(lines.length ? lines : ['Recherche…'],lines.length && hint);
+    const contrast=hint.pos==='Verbe' && (hint.es==='llevar' ? 'Llegar = arriver.' :
+      hint.es==='llegar' ? 'Llevar = porter, emporter.' : '');
+    const meanings=contrast ? [...lines,contrast] : lines;
+    render(meanings.length ? meanings : ['Recherche…'],lines.length && hint);
     if (panel.showPopover) panel.popover = 'manual';
     host.append(panel);
     panel.showPopover?.();
@@ -523,6 +533,13 @@ export function setupGloss(st,save) {
   document.addEventListener('click', event => {
     if (box?.contains(event.target)) return;
     close();
+    const prompt=event.target.closest('button[data-prompt-term]');
+    if(prompt?.revealTerm){
+      const {es,reading,form}=prompt.revealTerm(st.notebook?.cards);
+      const cueTop=prompt.parentElement.getBoundingClientRect().top;
+      show({word:es,reading,form,rect:prompt.getBoundingClientRect(),cueTop},prompt.closest('dialog[open]') || document.body);
+      return;
+    }
     const term=event.target.closest('button[data-study-term]');
     const token = term?.meaning ? {card:term.meaning,word:term.meaning.es,rect:term.getBoundingClientRect()} : tappedWord(event);
     if (token) show(token,event.target.closest('dialog[open]') || document.body);

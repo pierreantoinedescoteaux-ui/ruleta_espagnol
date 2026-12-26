@@ -145,6 +145,8 @@ function profile(s) {
     repairs: validRepairs(s.repairs) ? s.repairs : [],
     exampleHistory: validExampleHistory(s.exampleHistory) ? s.exampleHistory : [],
     sprintRecent: validSprintHistory(s.sprintRecent) ? s.sprintRecent : [],
+    // 1.57 adds optional counters and placement flags. Absent keys in
+    // earlier saves mean zero attempts and no explicit mastery.
     evidence: localRecords(s.evidence,validEvidence),
     wordReview: localRecords(s.wordReview,validReviews),
     saved: validBadges(s.saved) ? [...new Set(s.saved)] : [],

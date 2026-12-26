@@ -11,6 +11,7 @@ export { reviewPolicy } from './review.js';
 export function reviewFormat(st,card,sentence=false){
   const policy=reviewPolicy(st.settings), record=st.wordReview?.[key(card)];
   const e=evidenceFor(st,card);
+  if(e.mastered)return 'recall';
   const errors=record?.errors ?? (e.missed || record?.missed ? 1 : 0);
   if(errors>=policy.misses)return 'words';
   // One lapse cannot drop a previously recalled word to recognition.

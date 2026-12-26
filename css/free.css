@@ -63,6 +63,8 @@ body .lex-quiz .save-word,#v-lexicon .save-word,body .save-word:not(.go){font:70
 .free-round .quiz-panel .free-replay{background:white}
 .free-book details small {display:block;color:var(--berry);font-weight:900;margin:4px 0}
 .free-say .flow-help,.free-round .flow-decide{display:flex;gap:6px;align-items:center;margin-top:8px}
+.free-round .flow-decide {display:grid;grid-template-columns:1fr 1fr}
+.free-round .flow-decide button {min-height:44px}
 .free-say .flow-help button,.flow-decide button.quiz-back,.flow-decide button.quiz-next{flex:1;margin:0;padding:7px;font-size:15px}
 .free-round .flow-memory{font-weight:900;color:var(--teal)}
 .free-round .article-note{margin:-8px 0 10px;font-size:14px}

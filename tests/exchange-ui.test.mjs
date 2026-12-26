@@ -126,3 +126,22 @@ test('use a medium pause for an understood reply but keep the full pause for fra
   assert.equal(replyDelay(turn,['Quiero caminar']),undefined);
   assert.equal(replyDelay(turn,['Quiero caminar media hora en el parque.']),undefined);
 });
+
+test('a dialogue hint marks one meaning while independent words and verb forms retain evidence',async()=>{
+  const {promptHints}=await import('../js/prompt-gloss.js');
+  const {promptHelp}=await import('../js/known.js');
+  const {keyFor}=await import('../js/stars.js');
+  const turn={grammar:{inf:'volver',tense:'pres',person:1}};
+  const text='¿Cuándo vuelves a Cali?';
+  const [when,verb]=promptHints('Quand reviens-tu à Cali ?',text);
+  for(const [shown,other] of [[when,verb],[verb,when]]){
+    const st=load(),task={};
+    promptHelp(st,()=>{},task,shown);
+    replyEvidence(st,turn,text,false,task.helped,new Set([shown.inf || shown.card.es]));
+    assert.ok(evidenceFor(st,shown.card).assisted);
+    assert.equal(evidenceFor(st,shown.card).context,undefined);
+    assert.equal(evidenceFor(st,other.card).context,1);
+    assert.equal(st.wordReview[keyFor(other.card)],undefined);
+    assert.equal(st.items['volver|pres|1']?.g,shown===verb?undefined:3);
+  }
+});

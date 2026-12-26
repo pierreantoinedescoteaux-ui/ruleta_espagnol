@@ -263,6 +263,19 @@ function french(inf, tense, subject, prefix) {
   return ((prefix ?? pronoun) + ' ' + form).replace(/\b(je|me|te|se) (?=[aeiouéê])/g, (_, word) => word[0] + '’');
 }
 
+// Align a Spanish form with a French word already present in a bilingual
+// prompt. Reuse the lesson paradigms, including participle agreements.
+export function frenchVerbWords(inf,tense,person) {
+  if(person==null || !Object.hasOwn(cues,inf))return [];
+  // The auxiliary alone in « avoir besoin de » cannot identify necesitar.
+  if(inf==='necesitar')return ['besoin'];
+  if(['ser','desayunar','merendar','cuidar'].includes(inf))return [];
+  const variants={llevar:['porter','emporter','apporter'],vivir:['vivre','habiter'],regresar:['rentrer','revenir']};
+  const labels=variants[inf] || [cues[inf][0]];
+  const people=SUBJECTS.filter(s=>s.f===person);
+  return labels.flatMap(label=>people.map(({s})=>french(label,tense,s).split(/[ ’]/u).at(-1)));
+}
+
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
 // An expression uses the same five-person conjugations and exercise keys.

@@ -10,7 +10,7 @@ import { scenariosFor } from './scenario-engine.js';
 import { talkWords, bestStory } from './exchange.js';
 import { offersFocus } from './intent.js';
 import { examples, variations } from './free-engine.js';
-import { evidenceFor, needsIntro, sprintReady } from './review.js';
+import { evidenceFor, needsIntro, sprintReady, resting } from './review.js';
 import { choiceDeck } from './target-kind.js';
 import { keyFor } from './stars.js';
 import { flowModes } from './group-practice.js';
@@ -280,7 +280,8 @@ export function createFlow(id, st, options={}, customPack=null) {
     return Number(uses.size===0 && privateCard(c) && !recalled(c));
   }
   function mixCards() {
-    const mixed=customPack ? scope : pool;
+    const collection=customPack ? scope : pool;
+    const mixed=selected.length ? collection : prefer(collection,c=>!resting(st,c));
     return !level && !filters.inf && !filters.tense && extra.length
       ? [...new Set(mixed.concat(extra))] : mixed;
   }
@@ -457,7 +458,7 @@ export function createFlow(id, st, options={}, customPack=null) {
   // Continuing is a fresh draw, not a preview or a new level award. Do not
   // loop the last group when every remaining card has already been recalled.
   function remainingWords(future=false){
-    return (future ? later : wordScope()).filter(c=>!presented.has(c) &&
+    return (future ? later : wordScope()).filter(c=>!resting(st,c) && !presented.has(c) &&
       (!recalled(c) || evidenceFor(st,c).missed || st.wordReview?.[keyFor(c)]?.missed));
   }
   function startBatch(mode){
@@ -549,7 +550,7 @@ export function createFlow(id, st, options={}, customPack=null) {
   }
 
   function wordTurn(mode){
-    const active=wordScope();
+    const active=prefer(wordScope(),c=>!resting(st,c));
     const cards=mode==='words' && !customPack?.reviewOnly
       ? prefer(active,c=>!evidenceFor(st,c).known || evidenceFor(st,c).missed) : active;
     const cycle=rotations.get(mode);

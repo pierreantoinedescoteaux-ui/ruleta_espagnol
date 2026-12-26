@@ -10,6 +10,7 @@ import { keyFor } from './stars.js';
 import { observe, evidenceFor, memoryBand, reviewPriority, bands } from './review.js';
 import { roster, verbSense } from './verb-roster.js';
 import { classify } from './target-kind.js';
+import { byFrequency } from './frequency.js';
 
 export function memoryGroups(st,items,now=Date.now()){
   const groups=bands.map((title,band)=>({title,band,cards:[]}));
@@ -69,17 +70,18 @@ export function memorySnapshot(st,now=Date.now()){
 const fold=text=>text.normalize('NFD').replace(/\p{M}/gu,'').trim().toLowerCase();
 const sortKey=card=>card.es.replace(/^(el|la|los|las|un|una|unos|unas) /i,'');
 const alphabetical=new Intl.Collator('es',{sensitivity:'base'});
-export function listWords(inventory,scope='owned',query='',band='',{pos='',theme=''}={}){
+export function listWords(inventory,scope='owned',query='',band='',{pos='',theme='',frequency=''}={}){
   const q=fold(query);
   const values=value=>Array.isArray(value) ? value : value==='' ? [] : [value];
   const scopes=values(scope),bands=values(band),types=values(pos),themes=values(theme);
   // Union within a filter, intersection across filters. Inventory order and
   // identities are preserved when two collections share a word.
-  return inventory.filter(row=>scopes.some(s=>s==='all' || row[s]) &&
+  const rows=inventory.filter(row=>scopes.some(s=>s==='all' || row[s]) &&
     (!bands.length || bands.some(b=>b==='known' ? row.known : row.band===Number(b))) &&
     (!types.length || types.includes(row.pos)) && (!themes.length || themes.some(t=>row.themes.has(t))) &&
     (!q || lookupLabels(row.card).some(label=>fold(label).includes(q))))
     .sort((a,b)=>alphabetical.compare(sortKey(a.card),sortKey(b.card)));
+  return byFrequency(rows,frequency);
 }
 
 export function memoryPack(st,items,title='Mémoire'){

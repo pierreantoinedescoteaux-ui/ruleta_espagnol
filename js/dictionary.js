@@ -37,8 +37,15 @@ export function exactSenses(query){
 }
 let index;
 
-export function lookup(query) {
+function suggestion([es,fr,code]){
+  return {es,fr,pos:categories[code]};
+}
+
+// Dico can browse or filter the whole dictionary before paging. The
+// notebook's compact suggestions keep their existing cap and relevance.
+export function lookup(query,{all=false}={}) {
   if (typeof query !== 'string') return [];
+  if (all && !query.trim()) return entries.map(suggestion);
   const raw = clean(query);
   if (!raw) return [];
   const key = fold(raw);
@@ -61,10 +68,7 @@ export function lookup(query) {
     const bonus = rank <= 2 && fr.endsWith('(Colombie)') ? 4 : rank <= 2 && ['v', 'x'].includes(pos) ? 2 : 0;
     hits.push({ i, score: rank * 1000 - bonus * 100 + es.length + fr.length });
   }
-  return hits.sort((a, b) => a.score - b.score).slice(0, 8).map(({i}) => {
-    const [es, fr, code] = entries[i];
-    return { es, fr, pos: categories[code] };
-  });
+  return hits.sort((a, b) => a.score - b.score).slice(0,all ? Infinity : 8).map(({i})=>suggestion(entries[i]));
 }
 
 // The reverse index is derived only from forms attested for each lemma in

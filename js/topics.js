@@ -8,7 +8,8 @@ import { wordHints } from './word-hints.js';
 import { practicePack, relatedLists, allows, scenes, filteredLines } from './group-practice.js';
 import { miniature, topicTitle } from './topic-art.js';
 import { mountVerbFilters } from './verb-filters.js';
-import { eyeButton, studyEntry } from './known.js';
+import { byFrequency, mountFrequency, showRank } from './frequency.js';
+import { eyeButton, masteryButton, studyEntry } from './known.js';
 // One shelf for the vocabulary sets, places and authored conversations.
 // Catalog indices are stable (also used by search and saved navigation).
 import { topics } from './catalog.js';
@@ -213,6 +214,7 @@ export function openTopic(group,st,save,view='overview') {
   const all=topic.items.concat(topic.extraWords || []);
   const verbs=all.filter(item=>metadata(item).pos==='Verbe');
   const filters=mountVerbFilters(verbs.length>=3?body:null,all,()=>draw());
+  const frequency=topic.id==='theme-7' && mountFrequency(body,draw);
   const status=add(body,'p','','topic-status');
   status.setAttribute('role','status');
   const panel=add(body,'div','','topic-panel');
@@ -222,8 +224,8 @@ export function openTopic(group,st,save,view='overview') {
     const info=progress.info();
     const scope=progress.scope();
     const {level,priority}=scope;
-    const filtered=filters.active();
-    const cards=filtered ? filters.filter() : scope.cards;
+    const filtered=filters.active() || !!frequency.value;
+    const cards=filtered ? byFrequency(filters.filter(),frequency.value) : scope.cards;
     levels.hidden=filtered;
     if(filtered)add(panel,'small',cards.length?'Tous niveaux · '+cards.length+' verbe'+(cards.length>1?'s':''):'Aucun verbe avec ces filtres.');
     if(!cards.length)return;
@@ -313,8 +315,11 @@ export function openTopic(group,st,save,view='overview') {
       const gender=wordHints(item,{compact:true});
       if(gender)label.append(gender);
       add(copy,'span',wordCue(item).prompt);
+      if(frequency.value)showRank(copy,item);
       if(progress.weak(item))add(copy,'small','À revoir');
-      title.append(eyeButton(st,save,item,wordGroups.includes(group)));
+      const rule=wordGroups.includes(group);
+      title.append(eyeButton(st,save,item,rule));
+      if(!rule)title.append(masteryButton(st,save,item));
       if(item.example) add(row,'p',item.example).lang='es';
       if(item.translation) add(row,'p',item.translation);
       const tools=add(row,'div');

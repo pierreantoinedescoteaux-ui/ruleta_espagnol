@@ -250,3 +250,18 @@ Each request counts once. Live means available in the installed release. Preview
 - **R135 · Preview · Je connais** — Tick a word in the book or on À découvrir. Check that it drops out of the guided list, keeps the same meaning in Mes mots and returns for recall. The default two real misses bring back choices.
 
 - **R136 · Preview · Nouveaux mots** — In Mes mots or a unit book open **⚡ Nouveaux mots** and choose **Quiz** or **De mémoire**. Check the introduction, speed, skipped words and the next fresh batch. Standard study stays available.
+
+## Targeted practice · 1.57.0 private preview
+
+- **R137 · Preview · More ways to ask** — Open *Poser des questions* (33 cards) or *Les pronoms compléments* (24). Try **Pratiquer les ajouts**. A new Bronze has 20 targets and existing goals keep their size.
+- **R138 · Preview · Help inside a sentence** — Touch *reviens* in the Cali question, listen to *vuelves* and continue typing. A direct hint marks that meaning assisted. Other searchable French words open the dictionary without a guessed translation.
+- **R139 · Preview · Separate the target from the mistake** — Answer *¿Cuándo vienes a Cali?* and choose **Je ne savais pas**. The question word counts and the correction concerns *volver*. Check multiword edits, the dialogue comparison and the choice to accept a paraphrase.
+- **R140 · Preview · Two levels of familiarity** — Use ✓ for **Assez bien** or ✓✓ for **Maîtrisé** in a book or introduction. Check the placement on a second screen, undo it, and try finishing Bronze with the remaining words.
+- **R141 · Preview · Stop repeating successful words** — Verify the seven-day break after three independent word successes and three sentence successes for the same sense. A lapse brings the word back.
+- **R142 · Preview · Review before new words** — Finish a weak round. The first action should address the missed material. Check both **⚡ Nouveaux mots** and regular practice.
+- **R143 · Preview · A chance to retry** — Miss *corredores* twice inside the running expression and answer the single-word retry. Its preview and practice stay outside the round denominator.
+- **R144 · Preview · Progress on the map** — Try part of a topic and return to **Carte** before earning Bronze. Look for **En cours**, the number seen and the progress bar.
+- **R145 · Preview · Shoes and tennis** — In the colour exercise try *Llevo los zapatos amarillos*. Read the alternative, then compare a tap on *tenis* in that model and in *Juego al tenis*.
+- **R146 · Preview · Similar verbs** — Compare *llegar* and *llevar* in a correction. This first contrast covers the infinitives and selected matching verb forms.
+- **R147 · Preview · A–Z second tap** — Tap the same verb twice to unfold and close its entry. Use the separate conjugation button for a table.
+- **R148 · Preview · Frequency of use** — Choose **Plus fréquents d’abord** in the verb list, **Mes mots** or **Dico**. Check the retained filters and the **Sans rang** group. [Source and limits](FREQUENCY.md)

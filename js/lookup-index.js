@@ -3,6 +3,7 @@
 import { catalogSense } from './notebook.js';
 import { keyFor } from './stars.js';
 import { uniqueCards } from './catalog.js';
+import { byFrequency } from './frequency.js';
 const english=new Map(Object.entries({
   abrir:'open',almorzar:'have lunch',aprender:'learn',ayudar:'help',bailar:'dance',beber:'drink',buscar:'look for|search',
   caminar:'walk',cantar:'sing',cocinar:'cook',comer:'eat',comprar:'buy',conocer:'meet|know',
@@ -51,9 +52,10 @@ export function lookupLabels(card) {
   return [card.es,card.fr,card.en,...(cues.get(card) || []),...(terms?.split('|') || [])].filter(Boolean);
 }
 
-export function lookupWords(query, cards, suggestions = []) {
+export function lookupWords(query, cards, suggestions = [], frequency='') {
   const raw = clean(query);
-  if (!raw) return [];
+  const browse=frequency && !query.trim();
+  if (!raw && !browse) return [];
   const key = fold(raw);
   function rank(value) {
     const text = clean(value);
@@ -69,7 +71,7 @@ export function lookupWords(query, cards, suggestions = []) {
   const seen = new Set();
   const rows = [];
   for (const card of cards) {
-    const score = Math.min(...lookupLabels(card).map(rank));
+    const score = browse ? 0 : Math.min(...lookupLabels(card).map(rank));
     if (!Number.isFinite(score)) continue;
     const source = card.id?.startsWith('mine-') ? 'personal' : 'lexicon';
     const id = identity(card);
@@ -81,8 +83,9 @@ export function lookupWords(query, cards, suggestions = []) {
     const id = identity(card);
     if (seen.has(id)) continue;
     seen.add(id);
-    const score = Math.min(rank(card.es), rank(card.fr.replace(/ \(Colombie\)$/,'')), 4);
+    const score = browse ? 0 : Math.min(rank(card.es), rank(card.fr.replace(/ \(Colombie\)$/,'')), 4);
     rows.push({card, source:'dictionary', score:score+0.5});
   }
-  return rows.sort((a,b)=>a.score-b.score).slice(0,8);
+  rows.sort((a,b)=>a.score-b.score);
+  return frequency ? byFrequency(rows,frequency) : rows.slice(0,8);
 }

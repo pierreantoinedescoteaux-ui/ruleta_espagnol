@@ -1,3 +1,7 @@
+import { promptGloss } from './prompt-gloss.js';
+import { promptHelp } from './known.js';
+import { reviewFirst } from './flow.js';
+import { assessTurn, applyTurn, unknownAnswer } from './flow-feedback.js';
 import { tagFeedback } from './feedback.js';
 import { trackPart, showPartPractice } from './part-practice.js';
 import { roundLength } from './rounds.js';
@@ -6,7 +10,7 @@ import { countPractice } from './store.js';
 import { feedbackExample } from './group-practice.js';
 import { wordCue, showGap, progressiveHint } from './word-cue.js';
 import { repairModel, queueRepair } from './repairs.js';
-import { creditVariant, acceptedAccent, contextNotice, renderCorrection, recallResult } from './correction.js';
+import { creditVariant, acceptedAccent, contextNotice, renderCorrection } from './correction.js';
 import { playAnswer } from './playback.js';
 import { checkWord, needsArticle, recordWord } from './review.js';
 import { keyFor, starButton } from './stars.js';
@@ -16,12 +20,12 @@ import { hasVoice, speak, sfx } from './audio.js';
 // A completed model is exposure, not proof that the learner produced
 // the visible words. Give contextual evidence only for a whole, unaided
 // answer. The focus card has its own independent schedule.
-export function observeRecall(st,card,model,sample,answer) {
+export function observeRecall(st,card,model,sample,answer,helped) {
   const options={exclude:card};
   if(model.includes(' '))observeSentence(st,model,options);
   if(sample && sample!==model)observeSentence(st,sample,options);
   if(answer && answer.trim().includes(' ') && checkWord(answer,{es:model})==='exact'){
-    observeSentence(st,model,{...options,kind:'context'});
+    observeSentence(st,model,{...options,kind:'context',helped});
   }
 }
 
@@ -116,7 +120,14 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
         add(body,'p',repair ? '¡Bravo! · Série réussie' : 'Bravo ! Les mots réussis reviendront à intervalles espacés.');
         sfx.fanfare();
       }
-      add(body,'button','Terminer','quiz-next').onclick = () => modal.close();
+      const weak=again.length && reviewFirst(correct,queue.length,st.settings.paceBand);
+      if(weak)add(body,'button','Revoir mes erreurs · '+again.length,'quiz-next').onclick=()=>{
+        queue.splice(0,queue.length,...again.splice(0));
+        correct=bar.value=0;
+        bar.max=queue.length;
+        next();
+      };
+      add(body,'button','Terminer',weak?'quiz-back':'quiz-next').onclick = () => modal.close();
       return;
     }
     // Pre-translation saves can lack a reliable meaning. Teach the
@@ -159,7 +170,12 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
     submit.type = 'submit';
     helped=false;
     let answered=false;
-    const reveal = (text, result, immediate=false) => {
+    const task={type:'recall',card};
+    const prompt=body.querySelector(repair?'.repair-meaning':'h2');
+    if(prompt)promptGloss(prompt,repair?card.example:cue.full || card.es,{card,onHelp:hit=>{
+      if(!answered && promptHelp(st,persist,task,hit))helped=true;
+    }});
+    const reveal = (text, result, immediate=false,self=false) => {
       if (answered) return;
       answered = true;
       stop();
@@ -167,25 +183,34 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       const exact=right && !amber;
       const sample=repair || cue.full ? card : feedbackExample(st,card);
       const unaided = exact && !helped;
-      const other=result.scope==='other' && result;
-      if (right && !helped) correct++;
-      else if(!other && !amber)again.push(card);
-      if (text.trim()) countPractice(st);
-      if(!repair)trackPart(st,{type:'recall',card},result,{assisted:helped,repairs:phrases});
-      if(other){
-        queueRepair(st,other.expected,other.comparison,card.translation,phrases);
-      } else if(result.equivalent){
-        creditVariant(st,card,result.expected,helped);
-      } else if(amber){
-        if(!repair)recordWord(st,card,'corrected');
-      } else if (!repair) {
-        recordWord(st,card,unaided ? 'recalled' : !right && !helped && text.trim() ? 'miss' : 'help');
-        onAttempt?.('recall', card, unaided ? 'right' : helped || !text ? 'help' : 'miss');
-      } else if (unaided) {
-        st.repairs = st.repairs.filter(row=>row.target!==card.es || row.cue!==card.cue);
+      const other=!result.example && result.scope==='other' && result;
+      if(result.example){
+        const outcome=applyTurn(st,task,result,{assisted:helped,self,repairs:phrases});
+        const grade=task.targetOutcome || outcome;
+        if(grade==='right')correct++;
+        else if(grade==='miss' || grade==='help')again.push(card);
+        onAttempt?.('recall',card,grade);
+      }else{
+        if ((right || other) && !helped) correct++;
+        else if(!other && !amber)again.push(card);
+        if (text.trim()) countPractice(st);
+        if(!repair)trackPart(st,{type:'recall',card},result,{assisted:helped,repairs:phrases});
+        if(other){
+          queueRepair(st,other.expected,other.comparison,card.translation,phrases);
+        } else if(result.equivalent){
+          creditVariant(st,card,result.expected,helped);
+        } else if(amber){
+          if(!repair)recordWord(st,card,'corrected');
+        } else if (!repair) {
+          recordWord(st,card,unaided ? 'recalled' : !right && !helped && text.trim() ? 'miss' : 'help',
+            Date.now(),!!cue.full && checkWord(text,{es:cue.full})==='exact');
+          onAttempt?.('recall', card, unaided ? 'right' : helped || !text ? 'help' : 'miss');
+        } else if (unaided) {
+          st.repairs = st.repairs.filter(row=>row.target!==card.es || row.cue!==card.cue);
+        }
       }
-      const model=repair || cue.full ? card.example : card.es;
-      observeRecall(st,card,model,sample.example,unaided && !studied ? text : '');
+      const model=result.example?.es || (repair || cue.full ? card.example : card.es);
+      if(!result.example)observeRecall(st,card,model,sample.example,unaided && !studied ? text : '',task.helped);
       persist();
       bar.value++;
       form.remove();
@@ -211,7 +236,8 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       if (card.tip && !exact && !other) add(feedback,'p',card.tip,'recall-tip');
       if (hasVoice()) add(feedback,'button','Écouter').onclick = () => speak(cue?.full || [card.es,sample.example].filter(Boolean),st.settings.rate);
       if(!repair && !card.contextOnly) feedback.append(starButton(card));
-      if (!repair && !other && !amber) {
+      if(result.note)add(feedback,'p',result.note);
+      if (!repair && !other && !amber && !result.example) {
         const due = st.wordReview[keyFor(card)].due;
         const date = new Date(due).toDateString() === new Date().toDateString()
           ? new Date(due).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})
@@ -231,7 +257,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       } else sfx.miss();
     };
     const rate=text=>{
-      if(!repair)return recallResult(text,card);
+      if(!repair)return assessTurn(task,text);
       const expected=/\s/.test(text.trim())?card.example:card.es;
       const amber=acceptedAccent(text,expected);
       return {expected,amber,right:amber || checkWord(text,{es:expected})==='exact'};
@@ -239,7 +265,23 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
     form.onsubmit = e => {
       e.preventDefault();
       const text = field.value.trim();
-      if (text) reveal(text,rate(text));
+      if(!text)return;
+      const result=rate(text);
+      if(result.example && result.uncertain){
+        stop();
+        form.hidden=true;
+        const options=add(body,'div','','flow-decide');
+        add(options,'p',result.expected).lang='es';
+        function choose(self){
+          options.remove();
+          if(!self)unknownAnswer(result);
+          reveal(text,result,false,self);
+        }
+        add(options,'button','Même sens','quiz-back').onclick=()=>choose(true);
+        add(options,'button','Je ne savais pas','quiz-next').onclick=()=>choose(false);
+        return;
+      }
+      reveal(text,result);
     };
     stop = voiceInput(form, (text,candidates,immediate) => {
       field.value = text;

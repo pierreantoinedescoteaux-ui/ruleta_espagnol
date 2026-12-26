@@ -9,6 +9,14 @@ button.word-known[aria-pressed=true] .eye-check {display:block}
 #v-lexicon summary button.word-known[aria-pressed=true], dialog.lex-quiz summary button.word-known[aria-pressed=true],dialog summary button.word-known[aria-pressed=true] {
   background:#b6f1d9; color:#00594f;
 }
+dialog button.word-known.master-word{font:bold 19px/1 system-ui;letter-spacing:-5px;text-indent:-5px;color:var(--teal)}
+.new-cue button.word-known.master-word{letter-spacing:normal;text-indent:0;font-size:15px;width:auto;padding-inline:8px}
+.new-cue button.master-word[aria-pressed=true],.pass-preview button.master-word[aria-pressed=true]{background:var(--teal);color:white;border-radius:16px}
+.pass-preview>div:not(.quiz-label)>div:first-child {flex:1;min-width:0}
+@media(max-width:390px){
+  dialog .pass-preview>div:not(.quiz-label){flex-wrap:wrap;padding:.6rem;gap:2px;justify-content:flex-end}
+  dialog .pass-preview>div:not(.quiz-label)>div:first-child{flex:1 0 100%}
+}
 .word-known:focus-visible {outline:3px solid var(--mulberry);outline-offset:1px}
 .lex-results summary,.topic-word summary,.free-book summary,.book-word summary {
   display:flex; gap:4px; align-items:center; list-style:none; padding-block:9px;
@@ -48,7 +56,7 @@ summary > .word-copy > span {display:block}
 
 .known-note{font-size:.94rem;color:var(--teal);font-weight:700;margin:.65rem 0}
 button.word-known.place-word span{display:grid;place-items:center;border:2px solid currentColor;border-radius:50%;width:27px;height:27px;font:800 18px/1 var(--font, sans-serif)}
-button.word-known.place-word[aria-pressed=false] span{color:#897581;-webkit-text-fill-color:transparent}
+button.word-known.place-word[aria-pressed=false] span{color:#806775;border-color:transparent}
 .pass-preview button.place-word[aria-pressed=true],.new-cue button.place-word[aria-pressed=true]{background:var(--teal);color:white;border-radius:16px}
 .new-cue{flex-wrap:wrap}
 .new-cue>div:first-child{min-width:min(100%,165px);overflow-wrap:anywhere}

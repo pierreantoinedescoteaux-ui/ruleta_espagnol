@@ -1,4 +1,5 @@
 import { multiSelect } from './verb-filters.js';
+import { mountFrequency, showRank } from './frequency.js';
 import { wordStrength } from './sentence-memory.js';
 import { roundLength } from './rounds.js';
 import { batchButtons } from './introduce.js';
@@ -86,6 +87,7 @@ export function setupMemory(st,save,conjugate){
     const options=values=>[...new Set(values)].filter(Boolean).sort((a,b)=>a.localeCompare(b,'fr')).map(x=>[x,x]);
     const pos=select('Type',[['','Tous les types']]);
     const theme=select('Thème',[['','Tous les thèmes']]);
+    const frequency=mountFrequency(filters,render);
     function fillOptions(field,values){
       field.replaceChildren(field.options[0]);
       for(const [value,name] of options(values))add(field,'option',name).value=value;
@@ -126,7 +128,13 @@ export function setupMemory(st,save,conjugate){
           chip.onclick=()=>{menus.get(field).refresh(values.filter(v=>v!==value));render()};
         }
       }
-      const filters={pos:chosen(pos),theme:chosen(theme)};
+      if(frequency.value){
+        const label=frequency.selectedOptions[0].textContent;
+        const chip=add(active,'button',label+' ×');
+        chip.setAttribute('aria-label','Retirer · '+label);
+        chip.onclick=()=>{frequency.value='';frequency.onchange()};
+      }
+      const filters={pos:chosen(pos),theme:chosen(theme),frequency:frequency.value};
       const rows=listWords(inventory,chosen(scope),search.value,chosen(band),filters);
       // Tri express deliberately reaches beyond the learner's current list.
       // Preserve explicit notebook, favourite, search, theme and type constraints.
@@ -153,14 +161,14 @@ export function setupMemory(st,save,conjugate){
       total.textContent=rows.length+' mot'+(rows.length>1?'s':'');
       const items=rows.map(row=>row.card);
       practise.hidden=!items.length;
-      const studyPool=scope.value==='owned' && !band.value && !pos.value && !theme.value && !search.value.trim()
+      const studyPool=scope.value==='owned' && !band.value && !pos.value && !theme.value && !frequency.value && !search.value.trim()
         ? fresh.map(row=>row.card) : [];
       practise.onclick=()=>{dialog.close();start({...memoryPack(st,items,'Mes mots'),studyPool})};
       sprint.hidden=!sprintAvailability(items,st).available;
       sprint.onclick=()=>{dialog.close();openSprint({title:'Mes mots',items,studyPool},st,save)};
       list.replaceChildren();
       if(!rows.length){
-        if(!inventory.some(row=>row.owned) && scope.value==='owned' && !search.value && !pos.value && !theme.value && !band.value){
+        if(!inventory.some(row=>row.owned) && scope.value==='owned' && !search.value && !pos.value && !theme.value && !band.value && !frequency.value){
           add(list,'p','Aucun mot enregistré dans ce navigateur.');
           add(list,'button','Voir le catalogue').onclick=()=>{menus.get(scope).refresh(['all']);menus.get(band).refresh([]);search.value='';render()};
         }else{
@@ -188,11 +196,12 @@ export function setupMemory(st,save,conjugate){
             // Keep an opened card in place even if its old filter no longer matches.
             paint();
           }
-          const {entry,summary}=bookEntry(list,card,st,save,{title:'Mes mots',draw:update});
-          const eye=summary.querySelector('.word-known');
+          const {entry,summary,copy}=bookEntry(list,card,st,save,{title:'Mes mots',draw:update});
+          if(frequency.value)showRank(copy,card);
+          const eyes=summary.querySelectorAll('.word-known');
           const dot=add(summary,'span','','word-status');
-          eye.before(dot);
-          eye.addEventListener('click',()=>{
+          eyes[0].before(dot);
+          for(const eye of eyes)eye.addEventListener('click',()=>{
             update();
             if(band.value || chosen(scope).includes('owned') && !row.owned)render();
           });

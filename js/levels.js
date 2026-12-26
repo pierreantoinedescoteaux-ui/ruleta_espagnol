@@ -162,8 +162,9 @@ export function progression(pack,st) {
       correct+=wins;
     }
     const total=keys.length;
-    const mastered=keys.filter(k=>p.records[k]==='active').length;
-    const covered=keys.filter(k=>p.records[k]).length;
+    const placed=k=>level===1 && evidenceFor(st,cards.get(k)).mastered;
+    const mastered=keys.filter(k=>p.records[k]==='active' || placed(k)).length;
+    const covered=keys.filter(k=>p.records[k] || placed(k)).length;
     return {level,total,covered,mastered,days:days.length,fast,samples,rates,
       earned:level<=p.earned,accuracy:attempts?Math.round(100*correct/attempts):0,
       ready:total>0 && covered===total && mastered>=Math.ceil(total*required(level)) &&
@@ -251,5 +252,14 @@ export function progression(pack,st) {
     if(keepLevel && p.earned>was && current && selected()!==current)passLevel=current;
     return p.earned>was;
   }
-  return {info,scope,choose,explore,place,record,usedInDialogue,dialogueCoverage,finishPass,resumePass,talkWindow,weak,pace,setPace,startConversation,sequence:()=>p.sequence,rankOf:c=>p.tiers.findIndex(t=>t.includes(keyFor(c)))+1};
+  // Explicit placement can complete Bronze. It never invents scores, active
+  // records, dates or the independent production required in later tiers.
+  function placement(){
+    if(!p.earned && status(1).ready && pools[0].some(k=>evidenceFor(st,cards.get(k)).mastered)){
+      p.earned=1;
+      if(p.choice===1)p.choice=null;
+    }
+    persist();
+  }
+  return {info,scope,choose,explore,place,placement,record,usedInDialogue,dialogueCoverage,finishPass,resumePass,talkWindow,weak,pace,setPace,startConversation,sequence:()=>p.sequence,rankOf:c=>p.tiers.findIndex(t=>t.includes(keyFor(c)))+1};
 }

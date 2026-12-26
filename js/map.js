@@ -246,7 +246,21 @@ function unitButton(unit,next){
     badge.setAttribute('aria-hidden','true');
     token.append(badge);
   }
-  button.setAttribute('aria-label',unit.title+' · '+(medals[unit.medal] || 'Sans médaille'));
+  let status=medals[unit.medal] || 'Sans médaille';
+  if(unit.progress){
+    const {done,seen,total,level}=unit.progress;
+    const part=level ? seen+' / '+total+' vus · '+medals[level] : done+' %';
+    const note=document.createElement('small');
+    note.className='path-progress';
+    note.textContent='En cours · '+part;
+    const meter=document.createElement('progress');
+    meter.max=total;meter.value=seen ?? done;
+    meter.setAttribute('aria-label',part);
+    note.append(meter);
+    label.append(note);
+    status+=' · '+note.textContent;
+  }
+  button.setAttribute('aria-label',unit.title+' · '+status);
   if(next===unit)button.setAttribute('aria-current','step');
   return button;
 }

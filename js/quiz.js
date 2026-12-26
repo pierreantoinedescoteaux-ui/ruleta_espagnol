@@ -1,3 +1,4 @@
+import { reviewFirst } from './flow.js';
 import { tagFeedback } from './feedback.js';
 import { feedbackExample } from './group-practice.js';
 import { wordCue, showGap } from './word-cue.js';
@@ -35,6 +36,7 @@ export function makeQuiz(source,st) {
 
   return {
     studied: () => [...new Set(cards.slice(0,5).map(card=>card.source || card))],
+    missed: () => [...new Set(cards.slice(5).map(card=>card.source || card))],
     next() {
       const item = cards[index];
       if (!item) return null;
@@ -109,11 +111,16 @@ export function openQuiz(group,st,save,onAttempt) {
     add(panel, 'div', 'À toi dans Speak', 'quiz-label');
     add(panel, 'p', !practice.example ? 'Utilise ce mot dans une phrase à voix haute.' : 'Dis cette phrase à voix haute, puis essaie de la reformuler sans regarder.');
     example(panel, practice);
-    if(st) add(body, 'button', 'Ces mots de mémoire', 'quiz-next').onclick = () => {
+    const weak=st && reviewFirst(score,5,st.settings.paceBand);
+    if(weak)add(body,'button','Revoir mes erreurs','quiz-next').onclick=()=>{
+      modal.close();
+      openQuiz({...group,items:quiz.missed()},st,save,onAttempt);
+    };
+    if(st) add(body, 'button', 'Ces mots de mémoire', weak?'quiz-back':'quiz-next').onclick = () => {
       modal.close();
       openRecall(st,save,quiz.studied(),false,onAttempt);
     };
-    add(body, 'button', 'Rejouer', st?'quiz-back':'quiz-next').onclick = begin;
+    if(!weak)add(body, 'button', 'Rejouer', st?'quiz-back':'quiz-next').onclick = begin;
     add(body, 'button', 'Terminer', 'quiz-back').onclick = () => modal.close();
   }
   function advance() {

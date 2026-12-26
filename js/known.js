@@ -1,9 +1,10 @@
 import { playAnswer } from './playback.js';
-import { evidenceFor, observe } from './review.js';
+import { evidenceFor, observe, recordWord } from './review.js';
 import { keyFor } from './stars.js';
+import { metadata } from './taxonomy.js';
 
 // Placement is provisional. Only an actual answer counts as recall.
-export function eyeButton(st,save,item,rule=false) {
+export function eyeButton(st,save,item,rule=false,high=false) {
   const key=rule ? 'rule:'+item.es : keyFor(item.source || item);
   const button=document.createElement('button');
   button.type='button';
@@ -15,26 +16,58 @@ export function eyeButton(st,save,item,rule=false) {
   if(!rule){
     button.classList.add('place-word');
     button.innerHTML='<span aria-hidden="true">✓</span>';
-    button.title='Je connais · rappel dans 3 jours';
+    if(high){
+      button.classList.remove('place-word');
+      button.classList.add('master-word');
+      button.textContent='✓✓';
+    }
+    button.title=high?'Je maîtrise · rappel dans 30 jours':'Je connais assez bien · rappel dans 3 jours';
+    button.setAttribute('aria-label',button.title+' · '+item.es);
   }
-  const pressed=()=>!!(rule ? st.settings[key] : evidenceFor(st,item).known);
+  const pressed=(master=high)=>{
+    if(rule)return !!st.settings[key];
+    const row=evidenceFor(st,item);
+    return !!row.known && !!row.mastered===master;
+  };
   button.setAttribute('aria-pressed',String(pressed()));
   button.onclick=e=>{
     e.preventDefault();
     e.stopPropagation();
     if(rule)st.settings[key]=!pressed();
-    else observe(st,item,'known');
+    else observe(st,item,high?'mastered':'known');
     save();
     for(const peer of document.querySelectorAll('button.word-known')){
-      if(peer.dataset.knownKey===key)peer.setAttribute('aria-pressed',String(pressed()));
+      if(peer.dataset.knownKey===key)peer.setAttribute('aria-pressed',String(pressed(peer.classList.contains('master-word'))));
     }
   };
   return button;
 }
 
+export const masteryButton=(st,save,item)=>eyeButton(st,save,item,false,true);
+
+// A lookup affects that meaning once. A separate supporting verb should
+// never turn an independently produced question word into a guided answer.
+export function promptHelp(st,save,task,hit){
+  const helped=task.helped??=new Set();
+  const key=hit.card && keyFor(hit.card.source || hit.card);
+  if(key && !helped.has(key)){
+    helped.add(key);
+    recordWord(st,hit.card,'help');
+    save();
+  }
+  if(task.row?.inf)return hit.inf===task.row.inf;
+  if(!task.card)return false;
+  if(key && key===keyFor(task.card.source || task.card))return true;
+  const target=task.row?.answer || task.card.es;
+  const norm=text=>' '+text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' ';
+  return norm(target).includes(norm(hit.es));
+}
+
 // All books use the same definition of exposure. Rendering a list does
 // nothing. Opening a meaning counts once, and always replays the Spanish.
 export function studyEntry(details,st,save,item,draw){
+  // A second tap on a verb always folds the card, even without a table.
+  if(metadata(item).pos==='Verbe')details.dataset.verbEntry='';
   details.addEventListener('toggle',()=>{
     if(!details.open)return;
     playAnswer(item.es);

@@ -68,6 +68,10 @@ export function inputs(lines=uses,expansion=additions){
     if(!unit)(group.uses??=[]).push({es,text,fr,ref});
   }
   addCategoryWave(groups);
+  // The original time, quantity and pronoun cards must resolve before reuse.
+  for(const group of JSON.parse(read('../data/questions-pronouns.json'))){
+    groups.push({...group,wave:new Map(group.rows.map(([es])=>[es,157]))});
+  }
   return groups;
 }
 const extra={
@@ -186,7 +190,7 @@ export function compile(groups){
       check(!source || linked,'Dictionary mismatch '+es+' '+source);
       check(!gender || noun && ['m','f'].includes(gender),'Gender '+es);
       const card={es,fr,en,example,translation,pos,domain:register(domains[es] || path)};
-      if(group.wave?.includes(es))card.wave=155;
+      if(group.wave?.has(es))card.wave=group.wave.get(es);
       if(linked && clean(linked.fr)!==(noun?french(fr):clean(fr)))card.sourceGloss=linked.fr;
       if(gender)card.gender=gender;
       if(noun && linked && genderFor(linked) && genderFor(card))check(genderFor(linked)===genderFor(card),'Check gender '+es);

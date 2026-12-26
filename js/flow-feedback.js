@@ -1,3 +1,4 @@
+import { keyFor } from './stars.js';
 import { conjugate } from './conjugate.js';
 import { resolveVerb } from './verb-roster.js';
 import { TENSES } from './verbs.js';
@@ -73,18 +74,33 @@ function attribution(row,text,expected,comparison) {
   return {scope:primary?'primary':'other'};
 }
 
+// A variant belongs to the reviewed sense and construction, never to
+// every occurrence of a spelling. Preserve the learner's actual noun.
+function footwear(row,text){
+  if(!/\bchaussures\b/iu.test(row.fr) || !/^Llevo los tenis \p{L}+[.!]?$/iu.test(row.es))return;
+  const match=phrase(text).trim().match(/^(yo )?llevo (los zapatos|zapatos) \p{L}+$/u);
+  if(match)return (match[1]?'Yo ':'')+row.es.replace('los tenis',match[2]);
+}
+
+export function unknownAnswer(result){
+  // Grade only the proposed differences. A correctly produced target stays
+  // correct even if the learner explicitly declines the rest of the line.
+  for(const p of result.parts?.changes || [])p.review='error';
+  return Object.assign(result,{unknown:true});
+}
+
 export function assessTurn({type,row,card,produced},text) {
   if(type==='recall'){
     const recall=recallResult(text,card);
     // A learner can answer a word prompt with its complete example. Retain
     // the existing stricter policy for cloze pronouns and prepositions.
-    if(recall.right || !card.example || wordCue(card).full || !card.es.includes(' ') ||
+    if(recall.right || !card.example || wordCue(card).full ||
        words(text).length<=words(card.es).length)return recall;
     const focus=slot(card,0);
     if(!focus || phrase(focus.answer)!==phrase(card.es))return recall;
     row={...focus,es:card.example,fr:card.translation};
     const answer=assessTurn({type:'full',row,card},text);
-    if(answer.comparison.exact || answer.parts?.clear)return {...answer,example:row};
+    if(answer.comparison.exact || answer.parts?.clear || (answer.parts?.aligned && answer.parts.target?.kind==='exact'))return {...answer,example:row};
     if(!phrase(text).includes(phrase(card.es)))return recall;
     return {...answer,example:row,uncertain:true,scope:'unknown'};
   }
@@ -92,7 +108,8 @@ export function assessTurn({type,row,card,produced},text) {
     const answer=recallResult(text,card);
     if(answer.equivalent)return answer;
   }
-  const expected=type==='full' ? habitModel(row,text) || sentenceTarget(row,text) : row?.answer ?? card.es;
+  const shoes=type==='full' && footwear(row,text);
+  const expected=type==='full' ? shoes || habitModel(row,text) || sentenceTarget(row,text) : row?.answer ?? card.es;
   const comparison=compareAnswer(text,expected);
   const detail=type==='full' && text && !comparison.exact
     ? attribution(row,text,expected,comparison) : {};
@@ -107,6 +124,7 @@ export function assessTurn({type,row,card,produced},text) {
   const amber=!!(production && (accent || detail.supportError || detail.supportingNoun));
   if(amber && accent)return {text,expected,comparison,right:true,amber,uncertain:false,scope:detail.scope==='other'?'other':'primary'};
   const result={text,expected,comparison,right:comparison.exact || amber,amber,uncertain:false,...detail};
+  if(shoes)result.note='Aussi possible · los tenis (les baskets). Zapatos désigne les chaussures en général.';
   if(type==='full' && !comparison.exact && text){
     const issue=sentenceIssue({es:expected,fr:row.fr,forms:row.inf?[row]:[],
       cards:detail.support?.card?[detail.support.card]:card?[card]:[]},text);
@@ -128,7 +146,10 @@ export function assessTurn({type,row,card,produced},text) {
           // correction of the sentence. Keep imperfect speech editable.
           if(!row.inf)result.right=result.amber=false;
         }
-      } else if(parts && result.uncertain)result.parts=parts;
+      } else if(parts && !amber && (result.uncertain || parts.aligned && parts.target?.kind==='exact')){
+        result.parts=parts;
+        result.uncertain=true;
+      }
     }
   }
   return result;
@@ -154,6 +175,10 @@ export function creditDialogueForm(st,grammar,text,assisted=false){
 export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={}) {
   const {type,card}=task;
   const row=result.example || task.row;
+  const helped=task.helped;
+  const context={kind:'context',exclude:card,helped};
+  const confirmedTarget=result.parts?.aligned && result.parts.target?.kind==='exact' && result.parts.changes[0]?.form;
+  const sentenceRecall=()=>recordWord(st,card,assisted?'guided':'recalled',Date.now(),true);
   const {text,expected,comparison,right,scope,support,supportError}=result;
   if(text?.trim())countPractice(st);
   trackPart(st,task,result,{assisted,self,repairs});
@@ -179,37 +204,47 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
     }
     return right?assisted?'help':'right':'miss';
   }
-  if(result.parts && !self && !result.uncertain){
-    if(!assisted)observeSentence(st,expected,{kind:'context',matched:text,exclude:card});
-    const {target}=result.parts;
-    applyParts(st,result.parts,{repairs,assisted});
+  if(result.parts?.target && !self && (!result.uncertain || confirmedTarget || result.unknown)){
+    if(!assisted)observeSentence(st,expected,{...context,matched:text});
+    const target=result.parts.target || {};
+    applyParts(st,result.parts,{repairs,assisted,helped});
     const success=assisted?'help':'right';
     const miss=target.review==='error';
     task.targetOutcome=target.kind==='exact'?success:miss?'miss':'self';
-    if(target.kind==='exact' && !row.inf && card)recordWord(st,card,assisted?'guided':'recalled');
+    if(target.kind==='exact' && !row.inf && card)sentenceRecall();
     if(row.inf)task.skipForm=task.targetOutcome==='self';
-    return right?success:result.parts.changes.some(p=>p.review==='error')?'miss':'self';
+    return right?success:result.unknown || result.uncertain || result.parts.changes.some(p=>p.review==='error')?'miss':'self';
+  }
+  if(result.unknown && !self){
+    // No safe alignment. Save one failed turn without guessing a form,
+    // except when the whole target really is absent.
+    if(card && !row?.inf && !phrase(text).includes(phrase(row?.answer || card.es))){
+      recordWord(st,card,'miss');
+      task.targetOutcome='miss';
+    }else task.targetOutcome='self';
+    task.skipForm=true;
+    return 'miss';
   }
   if(type==='recall' && !assisted && !self && text && model!==expected && checkWord(text,{es:model})==='exact')
-    observeSentence(st,model,{kind:'context',exclude:card});
+    observeSentence(st,model,context);
   else if((type==='full' || type==='recall') && !assisted && !self && text && expected?.includes(' ')){
     // The answer, never the whole displayed example, supplies credit.
     // Exclude the unmatched span entirely, even when it is just one letter.
     const [a,b]=comparison.expectedRange || [];
     const matched=comparison.exact ? expected : comparison.expectedWord && b>a
       ? expected.slice(0,a).replace(/\p{L}+$/u,'')+'. '+expected.slice(b).replace(/^\p{L}+/u,'') : '';
-    if(matched)observeSentence(st,matched,{kind:'context',exclude:card});
+    if(matched)observeSentence(st,matched,context);
   }
   if(self || result.issue?.kind==='order' || result.uncertain){
     if(!self && result.repairOnly)queueRepair(st,expected,comparison,row.fr,repairs);
-    else if(!self && result.uncertain && result.parts)applyParts(st,result.parts,{repairs,assisted});
+    else if(!self && result.uncertain && result.parts)applyParts(st,result.parts,{repairs,assisted,helped});
     task.skipForm=true;
     task.targetOutcome='self';
     return !self && result.uncertain && result.issue?.kind!=='order'?'miss':'self';
   }
   const success=assisted?'help':'right';
   const outcome=right?success:'miss';
-  if(type==='recall' && scope==='other'){
+  if(type==='recall' && !result.example && scope==='other'){
     queueRepair(st,expected,comparison,card.translation,repairs);
     task.targetOutcome='self';
     return 'miss';
@@ -230,7 +265,7 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
   }
   if(type==='recall'){
     recordWord(st,card,right ? (assisted?'guided':'recalled') :
-      text?.trim() && !assisted ? 'miss' : 'help');
+      text?.trim() && !assisted ? 'miss' : 'help',Date.now(),!!result.example || !!(wordCue(card).full && phrase(text)===phrase(model)));
   } else if(type==='words' || (type==='gap' && !row.inf)){
     recordWord(st,card,right?(assisted?'guided':'seen'):'miss');
   }
@@ -264,7 +299,7 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
     if (supportError) recordWord(st,support.card,supportError==='agreement'?'seen':'miss');
     if (!row.inf) {
       if (task.targetOutcome!=='self') recordWord(st,card,
-        task.targetOutcome==='miss'?'miss':assisted?'guided':'recalled');
+        task.targetOutcome==='miss'?'miss':assisted?'guided':'recalled',Date.now(),true);
     } else if(!right) {
       task.skipForm=scope!=='primary';
     }

@@ -33,3 +33,22 @@
 }
 .word-gloss button:last-child { background:transparent; font-size:23px }
 .word-gloss a { color:#8b1746; text-decoration:underline }
+
+.lex-quiz button[data-prompt-search][type=button] {text-decoration-color:#b49fab}
+/* Keep the cue in the sentence. Only reviewed words carry a dotted line. */
+.lex-quiz button:is([data-prompt-term],[data-prompt-search]) {
+  font: inherit;
+  padding: 0;
+  border: 0;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: inherit;
+  background: transparent;
+  box-shadow: none;
+  text-align: inherit;
+  text-decoration: underline dotted var(--teal);
+  text-underline-offset: .19em;
+  cursor: pointer;
+}

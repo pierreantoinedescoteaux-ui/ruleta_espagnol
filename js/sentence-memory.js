@@ -7,7 +7,7 @@ import { metadata } from './taxonomy.js';
 import { catalogVerbs } from './verb-roster.js';
 import { conjugate } from './conjugate.js';
 import { TENSES } from './verbs.js';
-import { observe, evidenceFor, memoryBand } from './review.js';
+import { observe, evidenceFor, memoryBand, noteProduction } from './review.js';
 import { keyFor } from './stars.js';
 
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
@@ -90,6 +90,21 @@ const compounds=new Map([
   ['guion bajo','el guion bajo'], ['partido político','el partido político'],
   ['cocina eléctrica','la cocina eléctrica'], ['mala letra','mala letra']
 ]);
+// Interrogatives retain the accent and the immediately adjacent
+// preposition. Do not read « para » as parar or « por » as a cause here.
+const questions=new Set(['para qué','para quién','para cuándo','por dónde','por qué',
+  'con quién','con qué','hasta cuándo','hasta dónde','desde cuándo','de dónde','qué tan','a cómo']);
+const contextualQuestions=new Set(['de quién','de qué','en qué','a quién']);
+const pronouns=new Map(uniqueCards.filter(c=>c.pos==='Pronom' &&
+  /^(?:(?:me|te|se|nos) l[oa]s?|quiénes|cuáles|conmigo|contigo)$/u.test(c.es)).map(c=>[c.es,c]));
+
+function questionUse(pair,after){
+  if(pair==='de quién')return /^(?:es|son|era|eran)\b/u.test(after);
+  if(pair==='de qué')return /^(?:\p{L}+ ){0,2}habl/u.test(after);
+  if(pair==='en qué')return /^(?:\p{L}+ ){0,2}(?:piens|pens)/u.test(after);
+  if(pair==='a quién')return /^(?:le |les )?(?:escrib|mand|enví|envi)/u.test(after);
+  return questions.has(pair);
+}
 // For a non-literal component, point both tap and evidence at the whole
 // construction. Other words (e.g. « sopa ») still earn independent credit.
 // Key by the ambiguous word so expanding the list doesn't slow every tap.
@@ -126,6 +141,10 @@ function construction(key,before,after){
 }
 
 function contextualTarget(key,before,after,prev,next){
+  if((key==='qué' && /^tipo de\b/u.test(after)) || (key==='tipo' && prev==='qué' && next==='de') ||
+     (key==='de' && /(?:^|[ ¿])qué tipo$/u.test(before)))return 'qué tipo de';
+  if(prev && questionUse(prev+' '+key,after))return prev+' '+key;
+  if(next && questionUse(key+' '+next,after.slice(next.length).trim()))return key+' '+next;
   const name=construction(key,before,after);
   if(name)return name;
   const compound=compounds.get(key+' '+next) || compounds.get(prev+' '+key);
@@ -150,11 +169,26 @@ function resolve({word,before='',after=''},personal){
   before=normalize(before).replace(/\s+/g,' ');
   after=normalize(after).replace(/\s+/g,' ');
   const prev=before.match(/\p{L}+$/u)?.[0],next=after.match(/^\p{L}+/u)?.[0];
+  // The full expression is more precise than either reading of bare tenis.
+  if(key==='tenis' && /^de correr\b/u.test(after))return sense('los tenis de correr','les chaussures de course');
+  if(key==='tenis' && /^de mesa\b/u.test(after))return sense('el tenis de mesa','le tennis de table');
   const reading=nounReading(key,before,after,builtins().nouns,personal?.nouns);
   if(reading)return reading;
   const literal=match(key,personal);
   function sense(es,fr,pos='Nom',card=single(es,fr)){
     return {hint:{es,fr,pos},card};
+  }
+  if(key==='este' && !['el','al','del'].includes(prev))
+    return sense('este',next?'ce / cet':'celui-ci','Démonstratif');
+  const pronoun=pronouns.get(prev+' '+key) || pronouns.get(key+' '+next) || pronouns.get(key);
+  if(pronoun){
+    // « Se lo » may refer to many things. Only attach the book-specific
+    // meaning in its reviewed examples, never the standalone passport cue.
+    const line=normalize(before+key+after).replaceAll(' ','');
+    const known=!pronoun.es.includes(' ') || [pronoun.example,...(pronoun.moreExamples || []).map(e=>e[0])]
+      .some(es=>normalize(es).replaceAll(' ','')===line);
+    const fr=known?pronoun.fr:pronoun.fr.split(' (')[0];
+    return {hint:{es:pronoun.es,fr,pos:'Pronom'},card:known?pronoun:undefined};
   }
   if(key==='letra' && prev==='buena')return sense('buena letra','une belle écriture','Expression');
   if(key==='llama' && /^a los bomberos\b/u.test(after) && (!before || /[¡.!?]$/u.test(before)))
@@ -359,6 +393,7 @@ export function sentenceCards(st,text,{translation}={}){
       // A roof can also be low. Only the local subject above can identify
       // a person's height. A bare multiword match must not re-award it.
       if(phrase==='billete de ida' && words[i+n]==='y' && words[i+n+1]==='vuelta')continue;
+      if(contextualQuestions.has(phrase) && !questionUse(phrase,words.slice(i+n).join(' ')))continue;
       if(phrase==='es alto' || phrase==='es bajo')continue;
       for(const component of measureComponents(phrase) || [])add(component);
       add(match(phrase,personal));
@@ -369,23 +404,27 @@ export function sentenceCards(st,text,{translation}={}){
 
 // Store no transcript. Repeated mentions within one turn count only once.
 // A supporting word gets partial evidence, never independent recall or a due date.
-export function observeSentence(st,text,{kind='shown',exclude,matched}={}){
+export function observeSentence(st,text,{kind='shown',exclude,matched,helped}={}){
   const cards=sentenceCards(st,text);
   // A partially correct answer can contain several independent successes.
   // Require the same reviewed sense in the model and in the actual answer.
   const keys=matched && new Set(sentenceCards(st,matched).map(keyFor));
   const skip=exclude && (typeof exclude==='string'?exclude:keyFor(exclude.source||exclude));
   for(const card of cards){
-    if(keyFor(card)===skip || (keys && !keys.has(keyFor(card))))continue;
+    if(helped?.has(keyFor(card)) || keyFor(card)===skip || (keys && !keys.has(keyFor(card))))continue;
     observe(st,card,kind==='guided'?'guided':kind==='context'?'shown':'mention');
     const e=evidenceFor(st,card);
-    if(kind==='context')e.context=Math.min(3,(e.context||0)+1);
+    if(kind==='context'){
+      e.context=Math.min(3,(e.context||0)+1);
+      noteProduction(st,card,true);
+    }
   }
   return cards;
 }
 export function wordStrength(st,card,now=Date.now()){
   const e=evidenceFor(st,card),band=memoryBand(st,card,now);
   const level=st.wordReview[keyFor(card)]?.level || 0;
+  if(e.mastered && band===3)return 100;
   if(e.known && !e.recalled && !level)return e.missed ? 40 : 60;
   if(band===0)return e.missed?5:Math.min(65,30+level*10);
   if(band===3)return Math.min(100,75+level*5);

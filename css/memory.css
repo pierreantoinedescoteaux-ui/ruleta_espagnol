@@ -56,6 +56,16 @@
 .my-words .words-toggle{flex:0 0 46px}
 .my-words.free-book .words-toggle[aria-expanded=true]{background:var(--plum);color:white}
 .my-words .words-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.my-words .words-filters .frequency-filter {margin:0}
+.my-words .words-filters .frequency-filter select {font-size:15px}
+.my-words .words-active button {white-space:normal;overflow-wrap:anywhere}
+@media(max-width:365px){
+  .my-words .words-filters button.verb-select {font-size:13px;padding-inline:4px;white-space:normal}
+  .my-words .frequency-filter small span {font-size:12px;column-gap:7px}
+  .my-words .words-list summary {flex-wrap:wrap}
+  .my-words .words-list summary .word-copy {flex-basis:100%}
+  .my-words .words-list summary .word-status {margin-right:auto}
+}
 .my-words .words-filters[hidden],.my-words .words-active:empty,.word-sort button[hidden]{display:none}
 .words-active{display:flex;flex-wrap:wrap;gap:6px}
 .my-words.free-book .words-active button{background:#d5f3ed;color:var(--teal);margin:0;max-width:100%}

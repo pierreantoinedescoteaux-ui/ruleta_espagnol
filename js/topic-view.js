@@ -1,4 +1,5 @@
 import { tagFeedback } from './feedback.js';
+import { byFrequency, mountFrequency, showRank } from './frequency.js';
 import { dialogueList, dialogueSuggestion, sampleDialogue, topicGroups, metals } from './topic-study.js';
 import { flowModes, practicePack, filteredLines } from './group-practice.js';
 import { topicPlan } from './next-step.js';
@@ -117,7 +118,8 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
   const kind=filter('Type de fiche',[['','Tout'],...groupsByType]);
   kind.value=initialType;
   levels.value=initialTier ? String(initialTier) : '';
-  const note=node(body,'p','✓ Je connais · rappel dans 3 jours','known-note');
+  const frequency=pack.id==='theme-7' && mountFrequency(body,render);
+  const note=node(body,'p','✓ Assez bien · 3 j     ✓✓ Maîtrisé · 30 j','known-note');
   const page=node(body,'div','','tier-sections');
   unitSwipe(dialog,direction=>{
     if(direction<0 && levels.selectedIndex<=1)return dialog.close();
@@ -133,7 +135,8 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
     page.replaceChildren();
     const wanted=groupsByType.filter(([key])=>!kind.value || kind.value===key);
     note.hidden=kind.value==='scenarios';
-    const visible=groups.filter(group=>!levels.value || group.level===Number(levels.value));
+    const visible=groups.filter(group=>!levels.value || group.level===Number(levels.value))
+      .map(group=>frequency.value ? {...group,verbs:byFrequency(group.verbs,frequency.value)} : group);
     if(kind.value==='verbs' && !pack.reviewOnly){
       const cards=visible.flatMap(group=>group.verbs.map(item=>item.card));
       const rows=authored ? flowForms(pack.id) : pack.rows || [];
@@ -142,7 +145,7 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
     const selectable=visible.flatMap(g=>wanted.flatMap(([k])=>k==='scenarios'?[]:g[k].map(row=>row.card)));
     if(selectable.length)expressPicker(page,selectable,st,save,()=>dialog.close());
     const additions=wanted.some(([k])=>k==='words')
-      ? visible.flatMap(g=>g.words.map(item=>item.card)).filter(c=>c.wave===155) : [];
+      ? visible.flatMap(g=>g.words.map(item=>item.card)).filter(c=>c.wave===155 || c.wave===157) : [];
     if(additions.length)button(page,'Pratiquer les ajouts · '+additions.length,()=>{
       // A manual subset shares word history and leaves the unit bookmark alone.
       const study=practicePack({title:pack.title,items:pack.items},pack.id);
@@ -161,13 +164,14 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
           if(key==='scenarios'){
             entry(box,defs.find(d=>d.id===item.id),item,null,d=>{dialog.close();launch(d)});
           }else{
-            const {entry:row}=bookEntry(box,item.card,st,save,{title:label,weak:progress.weak(item.card)});
+            const {entry:row,copy}=bookEntry(box,item.card,st,save,{title:label,weak:progress.weak(item.card),onPlace:progress.placement});
+            if(frequency.value)showRank(copy,item.card);
             row.dataset.state=item.mastered?'mastered':item.seen?'seen':'fresh';
           }
         }
       }
     }
-    if(!page.childElementCount)node(page,'p','Aucune fiche à ce niveau.');
+    if(!page.childElementCount)node(page,'p',frequency.value?'Aucun résultat avec ces filtres.':'Aucune fiche à ce niveau.');
   }
   render();
   tools?.(body,dialog);

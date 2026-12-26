@@ -1,6 +1,6 @@
 // A guided pass owns a small list of bilingual identities, never an answer
 // transcript. Manual exercises and timed rounds keep their own format.
-import { eyeButton } from './known.js';
+import { eyeButton, masteryButton } from './known.js';
 import { keyFor } from './stars.js';
 import { evidenceFor, memoryBand, needsMeaning, observe, resting, reviewDate, reviewPriority } from './review.js';
 import { roundLength } from './rounds.js';
@@ -37,7 +37,7 @@ export function threshold(settings,mode){
 }
 export function eligibleWord(st,c,mode,now=Date.now()){
   const e=evidenceFor(st,c);
-  return !e.known || e.missed || (mode==='recall' && !resting(st,c,now));
+  return !resting(st,c,now) && (!e.known || e.missed || mode==='recall');
 }
 
 // Prune only unattempted cards, including a saved pass reopened after book edits.
@@ -50,10 +50,10 @@ export function skipKnown(pass,st){
   return true;
 }
 
-export function selectBatch(st,{cards,pace=4}, {recent=[],lastScore,now=Date.now(),random=Math.random,onlyReview=false}={}){
+export function selectBatch(st,{cards,pace=4,priority}, {recent=[],lastScore,now=Date.now(),random=Math.random,onlyReview=false}={}){
   const distinct=[...new Map(cards.map(c=>[lessonKey(c),c])).values()];
   const old=new Set(recent.map(lessonKey));
-  const pool=distinct.filter(c=>eligibleWord(st,c,onlyReview?'recall':'words',now)).filter(c=>!old.has(lessonKey(c)) && !knownCombination(st,c));
+  const pool=distinct.filter(c=>onlyReview || priority?.(c)!==0 || reviewDate(st,c)<=now).filter(c=>eligibleWord(st,c,onlyReview?'recall':'words',now)).filter(c=>!old.has(lessonKey(c)) && !knownCombination(st,c));
   const fresh=[],seen=[];
   for(const c of pool)(needsMeaning(st,c)?fresh:seen).push(c);
   const size=Math.min(sizeFor(st.settings),onlyReview?seen.length:pool.length);
@@ -135,7 +135,7 @@ export function showStudyPage(parent,pass,st,save,ready){
   block.className='pass-preview';
   const label=document.createElement('div');
   label.className='quiz-label';
-  label.textContent='À découvrir · ✓ Je connais';
+  label.textContent='✓ Assez bien · ✓✓ Maîtrisé';
   block.append(label);
   for(const card of fresh){
     const cue=wordCue(card);
@@ -154,7 +154,7 @@ export function showStudyPage(parent,pass,st,save,ready){
       audio.onclick=()=>{pauseVoice();speak(term,st.settings.rate)};
       row.append(audio);
     }
-    row.append(eyeButton(st,save,card));
+    row.append(eyeButton(st,save,card),masteryButton(st,save,card));
     block.append(row);
     observe(st,card,'shown');
     if(pass.mode==='recall')pass.assisted.add(card);
@@ -189,7 +189,7 @@ export function studyHelp(st,save,instruction,turn,markHelp){
     help.type='button';help.dataset.studyTerm='';
     help.meaning=c;help.textContent=c.fr;
     help.setAttribute('aria-label','Traduire et écouter · '+c.fr);
-    help.onclick=()=>{markHelp();observe(st,c,'shown');save()};
+    help.onclick=()=>{markHelp({card:c,es:c.es});observe(st,c,'shown');save()};
     wrap.append(help);
   }
   instruction.closest('.exchange-heading').after(wrap);

@@ -24,7 +24,7 @@ import { allows, flowModes, feedbackExample } from './group-practice.js';
 import { wordHints } from './word-hints.js';
 import { socialExchange, socialRoles } from './social.js';
 import { wordGroups } from './word-building.js';
-import { eyeButton, studyEntry } from './known.js';
+import { eyeButton, masteryButton, studyEntry, promptHelp } from './known.js';
 import { relatedCard } from './rule-links.js';
 import { shuffle, createFlow, activeFilters, stageSuggestion, paceTracker, reviewFirst } from './flow.js';
 import { sentenceTarget } from './free-engine.js';
@@ -32,7 +32,8 @@ import { progression, levelNames } from './levels.js';
 import { flowControls } from './flow-controls.js';
 import { createExchange } from './exchange.js';
 import { mountExchange, prepareDialogue } from './exchange-ui.js';
-import { assessTurn, applyTurn } from './flow-feedback.js';
+import { promptGloss } from './prompt-gloss.js';
+import { assessTurn, applyTurn, unknownAnswer } from './flow-feedback.js';
 import { showParts } from './answer-parts.js';
 import { targetLabel } from './target-kind.js';
 import { contextNotice, acceptedAccent, compareAnswer, renderCorrection } from './correction.js';
@@ -47,10 +48,10 @@ import { TENSES, SUBJECTS } from './verbs.js';
 import { sprintAvailability } from './sprint-plan.js';
 import { openSprint } from './sprint.js';
 import { pauseVoice, choiceIndex, voiceInput, voiceChoices, quickWord } from './voice-input.js';
-import { needsMeaning, needsArticle, recordWord, sprintReady, observe } from './review.js';
+import { resting, needsMeaning, needsArticle, recordWord, sprintReady, observe } from './review.js';
 import { afterIntro, introduce } from './introduce.js';
 import { sfx, speak, hasVoice } from './audio.js';
-import { openRecall, repairButton } from './recall.js';
+import { openRepairs, openRecall, repairButton } from './recall.js';
 import { mountPlacement } from './placement.js';
 import { metadata } from './taxonomy.js';
 import { starButton, keyFor } from './stars.js';
@@ -307,11 +308,14 @@ export function book(pack,st,save,progress,practice,tools){
   dialog.showModal();
 }
 
-export function bookEntry(body,item,st,save,{title,tense='pres',weak=false,draw}){
+export function bookEntry(body,item,st,save,{title,tense='pres',weak=false,draw,onPlace}){
   const entry=add(body,'details','');
   const summary=add(entry,'summary','');
   const copy=add(summary,'span','','word-copy');
-  summary.append(eyeButton(st,save,item,wordGroups.some(group=>group.items.includes(item))));
+  const rule=wordGroups.some(group=>group.items.includes(item)) && !onPlace;
+  const placed=()=>{onPlace?.();save()};
+  summary.append(eyeButton(st,placed,item,rule));
+  if(!rule)summary.append(masteryButton(st,placed,item));
   const label=add(copy,'b',item.es);
   label.lang='es';
   const gender=wordHints(item,{compact:true});
@@ -601,13 +605,14 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     marked=true;
     flow.record(task,outcome,solved);
     if(!express && !journey && !adaptive && (!manual || mode!=='talk'))rememberTopic(st,pack,mode,controls.selection(),!manual && (!!group || mode==='talk' && !!planned?.batch));
-    if(group)markPass(group,task.card,outcome,solved);
+    if(group)markPass(group,task.card,task.targetOutcome==='right' || task.protectedGap ? 'right' : outcome,solved);
     if(task.card)resume?.onAttempt?.(task.type,task.card,task.targetOutcome || outcome);
     if(task.type==='talk') {
       if(task.attempted)countPractice(st);
       const used=outcome==='miss'?task.misses:task.hits;
       const targets=pack.items.filter(c=>used?.includes(c.es));
-      if(outcome==='right')for(const card of targets)recordWord(st,card,'recalled');
+      // The actual dialogue lines have already updated their context streaks.
+      if(outcome==='right')for(const card of targets)recordWord(st,card,'recalled',Date.now(),null);
       update('talk',targets,outcome);
     } else if(!journey || !task.scheduled)update(task.type,[task.card],task.targetOutcome || outcome,task.retry);
     if(journey){
@@ -621,7 +626,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     }else changePace(flow.suggestPace());
     const count=counter();
     if(task.card)count.cards.add(task.card);
-    if(task.card && (mode==='words' || mode==='recall')){
+    if(task.card){
       if((task.targetOutcome || outcome)==='miss')count.missed.add(task.card);
       else if(solved)count.missed.delete(task.card);
     }
@@ -636,8 +641,8 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       }else if(task.card)count.focusKeys.add(keyFor(task.card.source || task.card));
     }
     if(task.type==='words' && solved)count.recognized.add(task.card);
-    if(outcome==='right' && task.card && !task.retry && task.targetOutcome!=='self')count.produced.add(task.card);
-    if(outcome==='right' && !task.retry)count.solo++;
+    if((task.targetOutcome || outcome)==='right' && task.card && !task.retry)count.produced.add(task.card);
+    if((task.targetOutcome || outcome)==='right' && !task.retry)count.solo++;
     count.n++;
     if(solved) {
       count.right++;
@@ -699,11 +704,17 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       add(card,'p','Série terminée');
       add(card,'strong',right+' / '+n+'   ·   +'+xp+' XP');
     }
+    const poor=reviewFirst(right,n,st.settings.paceBand);
     if(express){
+      const missed=[...gate.missed];
+      const review=poor && missed.length;
+      if(review)button(card,'Revoir mes erreurs · '+missed.length,()=>{
+        summary.close();dialog.close();openWordReview(st,save,missed);
+      },'quiz-next');
       const remaining=newTargets(st,express);
       if(remaining.length)button(card,'Encore · '+Math.min(remaining.length,roundLength(st.settings)),()=>{
         summary.close();dialog.close();openExpress(remaining,mode,st,save);
-      },'quiz-next');
+      },review?'quiz-back':'quiz-next');
       else add(card,'p','Tous les mots de cette sélection ont été vus.');
       button(card,'Terminer',()=>{summary.close();dialog.close()},'quiz-back');
       summary.addEventListener('close',()=>{if(dialog.open)dialog.close()},{once:true});
@@ -778,6 +789,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         const scope=progress.scope();
         const cards=selectBatch(st,scope,{recent:group?.all,lastScore:st.settings.batchScores?.[id+'|'+scope.level],
           onlyReview:next==='recall'});
+        if(!cards.length && scope.cards.every(c=>resting(st,c) || scope.priority?.(c)===0))return knownEnd();
         if(cards.length){
           changeMode(next,cards,[],{group:makePass(next,cards,scope.level)});
           return;
@@ -786,7 +798,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       const size=flow.startBatch(next);
       changeMode(next,[],[],{limit:Math.min(size,roundLength(st.settings))});
     }
-    const weakRound=words && reviewFirst(right,n,st.settings.paceBand);
+    const weakRound=words && poor;
     const manualFocus=!group && focus && (!words || weakRound || st.settings.advanceSeconds===0);
     if(focus)add(card,'small',focus.reason,'coach-reason');
     const nextStep=talk && !more ? afterDialogue(st,definitions,dialogueLevel,completedScene,progress.info()) : {};
@@ -794,6 +806,21 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       dialog.close();
       resume?.leave?.();
       document.getElementById('app-search').click();
+    }
+    if(!group && !words && !manualFocus && (poor || talk && completedScene?.score<60)){
+      if(gate.repairs.size)option('Revoir les phrases',()=>{
+        const view=openRepairs(st,save,[...gate.repairs]);
+        view?.addEventListener('close',()=>{if(dialog.open)dialog.close()},{once:true});
+      });
+      else if(talk)option('Revoir le dialogue',()=>{
+        const scene=definitions.find(d=>d.id===completedScene?.id);
+        if(scene)selectScene(scene);else changeMode('talk');
+      });
+      else if(gate.missed.size || gate.cards.size)option('Revoir mes erreurs',()=>{
+        const items=[...(gate.missed.size?gate.missed:gate.cards)];
+        const view=openWordReview(st,save,items,'Révision',(type,c,outcome)=>update(type,[c],outcome));
+        view?.addEventListener('close',()=>{if(dialog.open)dialog.close()},{once:true});
+      });
     }
     if(talk){
       // Let the learner finish the remaining meanings in a compatible
@@ -943,6 +970,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     }
     if(group)controls.setLevel(progress.info());
     if(group && !keep && (express ? queue.length && needsMeaning(st,queue[0]) : group.cursor===0) && showStudyPage(panel,group,st,save,()=>{
+      if(!express){progress.placement?.();save()}
       ask();
     })){
       task=undefined;
@@ -1067,6 +1095,10 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     const cue=wordCue(card);
     if(journey)journey.prompt(panel,task);
     const prompt=add(panel,'h2',task.intent || row?.fr || cue.prompt);
+    let promptClosed=false;
+    if(production)promptGloss(prompt,row?.es || cue.full || card.es,{card,onHelp:hit=>{
+      if(!promptClosed && promptHelp(st,save,task,hit)){assisted=true;journey?.markHelp()}
+    }});
     let line;
     if(!row && cue.gap){
       showGap(panel,cue);
@@ -1081,9 +1113,9 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     if(taught){
       assisted=true;
       if(!journey && !group && !row){
-        const familiar=panel.querySelector('.new-cue .place-word');
-        familiar?.addEventListener('click',()=>{
+        for(const familiar of panel.querySelectorAll('.new-cue .word-known'))familiar.addEventListener('click',()=>{
           if(familiar.getAttribute('aria-pressed')!=='true')return;
+          progress.placement?.();save();
           window.speechSynthesis?.cancel();
           const pool=pack.practiceItems || progress.scope().cards;
           if(pool.every(c=>st.evidence?.[keyFor(c)]?.known))return knownEnd();
@@ -1176,6 +1208,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       panel.querySelector('.new-cue')?.remove();
       panel.querySelector('.free-grammar')?.remove();
       if(journey)journey.feedback(panel);
+      promptClosed=true;
       if(task.intent)prompt.textContent=row.fr;
       prompt.className='answered';
       const {right,text,expected}=result;
@@ -1205,6 +1238,8 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         line.textContent=model;
         line.classList.add(right?'correct':'corrected');
       }
+      if(type==='full' && !right && result.parts?.target?.kind==='exact')add(panel,'b',contextNotice);
+      if(result.note)add(panel,'p',result.note,'support-error');
       if(result.issue && result.issue.kind!=='spelling' && !result.supportError)showIssue(panel,result.issue);
       const reviewParts=!result.amber && result.parts && showParts(panel,result.parts);
       const feedback=add(panel,'div','','quiz-panel');
@@ -1235,7 +1270,9 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         if(marked)return;
         const outcome=applyTurn(st,task,result,{assisted,self,repairs:journey?.repairs || counter().repairs});
         if(cue.full)observeSentence(st,cue.full,{exclude:card});
-        const gate=record(outcome,right);
+        const protectedGap=type==='recall' && !result.example && result.scope==='other';
+        if(protectedGap && !assisted)task.protectedGap=true;
+        const gate=record(outcome,right || task.targetOutcome==='right' || protectedGap);
         if(right){
           if(!unlocked)sfx.ok();
           window.dispatchEvent(new CustomEvent('answer-feedback',{detail:{right:true}}));
@@ -1262,6 +1299,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         const decision=add(panel,'div','','flow-decide');
         button(decision,'Même sens',()=>decide(true),'quiz-next');
         button(decision,'Faute de frappe',()=>decide(true),'quiz-back');
+        button(decision,'Je ne savais pas',()=>{unknownAnswer(result);decide(false)},'quiz-back');
         if(reviewParts)button(decision,'Enregistrer mes choix',()=>decide(false),'quiz-back');
         else button(decision,'Continuer sans noter',()=>decide(true),'quiz-back');
       } else if(reviewParts && !result.amber){
@@ -1279,7 +1317,12 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
           reviewParts.remove();
           panel.append(go);
           go.onclick=()=>advance(gate);
+          panel.querySelector('.unknown-answer')?.remove();
         },'quiz-next');
+        button(panel,'Je ne savais pas',()=>{
+          unknownAnswer(result);
+          go.click();
+        },'quiz-back unknown-answer');
         // Leave enough time to read and override each suggested grade.
         go.dataset.advance='off';
         go.focus({preventScroll:true});
@@ -1305,7 +1348,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     if(!group){
       const cards=selectBatch(st,scope,{lastScore:st.settings.batchScores?.[id+'|'+scope.level],onlyReview:mode==='recall'});
       if(cards.length)group=makePass(mode,cards,scope.level);
-      else if(scope.cards.length && scope.cards.every(c=>st.evidence?.[keyFor(c)]?.known)){
+      else if(scope.cards.length && scope.cards.every(c=>resting(st,c) || st.evidence?.[keyFor(c)]?.known || scope.priority?.(c)===0)){
         knownEnd();
         return dialog;
       }
