@@ -1,3 +1,4 @@
+import { rememberPair } from './similar.js';
 import { tagFeedback } from './feedback.js';
 import { gapError, renderCorrection } from './correction.js';
 import { queueRepair } from './repairs.js';
@@ -321,6 +322,7 @@ export function openRules(st,save,id,resume){
       if(confused){
         const base=ruleWord(lesson,item),other=ruleWord(lesson,confused);
         if(base && other){
+          rememberPair(st,base,other);
           recordWord(st,base,'miss');
           save();
           aided=true;

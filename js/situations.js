@@ -91,11 +91,11 @@ export function venueReview(row, full) {
 
 // A verb-only prompt also accepts the entire sentence, with or without
 // the Spanish subject. The free-practice grader attributes a miss to its slot.
-export function assessPhrase(text,row,full){
+export function assessPhrase(text,row,full,st){
   const words=text.trim().split(/\s+/u);
   const sentence=full || words.length>row.form.split(' ').length;
   const task={type:sentence?'full':'gap',row,produced:true};
-  const result=assessTurn(task,text);
+  const result=assessTurn(task,text,st);
   // A venue asks for a specific object. If only its final word differs,
   // revisit that slot without penalizing a possible synonym or grading
   // the verb. Keep other changes (including polarity) unassigned.

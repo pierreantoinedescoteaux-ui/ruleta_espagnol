@@ -1,3 +1,4 @@
+import { swapNote } from './verb-attribution.js';
 import { updateAlbum } from './postcards.js';
 import { mountVoyage } from './voyage.js';
 import { editGoal, drawGoal } from './goal-ui.js';
@@ -31,7 +32,8 @@ import { goals, route as venueOrder } from './route-plan.js';
 import { endingHint, verbButton } from './verb-sheet.js';
 import { readPlace, guidance, venueArt } from './lesson.js';
 import { verbPlan, compareFamilies, openDrill, drillDeck, focus, focusPool, needsPrimer, drillOutcome, regularPlan, reviewPlan } from './drill.js';
-import { roulettePrompt, showInfinitive, supplyInfinitive, frenchMiss, attemptsForm, scoreRoulette } from './roulette-recall.js';
+import { rememberChoice } from './similar.js';
+import { roulettePrompt, showInfinitive, supplyInfinitive, rouletteSwap, frenchMiss, attemptsForm, scoreRoulette } from './roulette-recall.js';
 import { cheer, recordings } from './rewards.js';
 import { stopVoice } from './voice-input.js';
 import { renderContexts } from './contexts.js';
@@ -134,6 +136,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     }
   }
   window.addEventListener('word-choice', ({detail})=>{
+    if(!detail.right && detail.answer)rememberChoice(st,detail.item,detail.answer);
     recordWord(st,detail.item,detail.right ? (detail.assisted ? 'guided' : 'seen') : 'miss');
     persist();
     refreshReview();
@@ -786,6 +789,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     if (busy || !game || $('ask').hidden) return;
     const attribution=restoring ? (cur.feedback?.ask ? 'ask' : null) : frenchMiss(st,cur,result);
     const ask=attribution==='ask';
+    cur.swap=restoring?undefined:rouletteSwap(st,cur,result);
+    cur.otherVerb=!!cur.swap && !attribution;
     cur.wordOnly=attribution==='word';
     cur.alternative=attribution==='alternative';
     if(cur.alternative)result={...result,ok:true};
@@ -834,9 +839,10 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     if (result) {
       v.hidden = false;
       if(!attemptsForm(cur)){
-        v.className='verdict '+(cur.wordOnly?'acc':'ok');
-        const reason=verbContrast(result.typed,cur.form) || '« '+result.typed+' » est la forme d’un autre verbe';
-        v.textContent=cur.wordOnly
+        v.className='verdict '+(cur.alternative?'ok':'acc');
+        const reason=cur.swap?.actual ? cur.swap.actual.es+' = '+cur.swap.actual.fr+' · '+cur.swap.target.es+' = '+cur.swap.target.fr :
+          verbContrast(result.typed,cur.form) || '« '+result.typed+' » est la forme d’un autre verbe';
+        v.textContent=cur.otherVerb ? swapNote(cur.swap) : cur.wordOnly
           ? reason+'. Revois « '+cur.v.inf+' » dans Mes mots. Score de conjugaison inchangé.'
           : '« '+result.typed+' » convient aussi. On travaillait ici le verbe '+cur.v.inf+'.';
       }

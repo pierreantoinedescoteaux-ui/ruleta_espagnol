@@ -93,7 +93,7 @@ test('legacy saves retain XP, new badges and course progress round-trip on devic
   assert.equal(st.album, null);
   const restoredLegacy=importData(exportData(legacy));
   assert.equal(Object.assign({album:{pin:'salento'}},restoredLegacy).album,null);
-  assert.deepEqual(restoredLegacy, { ...legacy, album: null, badges: [], course: 0, coursePassed: [], courseStep: null, saved: [], sprintRecent: [], exampleHistory: [], wordReview: {}, evidence: {}, repairs: [], flowSkills: {}, topicProgress: {}, ruleProgress: {}, cafeBest: null });
+  assert.deepEqual(restoredLegacy, { ...legacy, album: null, confusions: [], badges: [], course: 0, coursePassed: [], courseStep: null, saved: [], sprintRecent: [], exampleHistory: [], wordReview: {}, evidence: {}, repairs: [], flowSkills: {}, topicProgress: {}, ruleProgress: {}, cafeBest: null });
   st.course = 24;
   st.badges.push('cali-1', 'cali-2');
   assert.equal(save(st), true);

@@ -88,6 +88,7 @@ async function wordEditor(card, initial={}) {
       changes.evidence={...progress.evidence};
       delete changes.wordReview[card.id];
       delete changes.evidence[card.id];
+      changes.confusions=(progress.confusions || []).filter(pair=>!pair.includes(card.id));
     }
     const error = saveChanges(changes);
     if (error) return error;
@@ -132,7 +133,8 @@ function annotations(box, item) {
     const evidence={...progress.evidence};
     delete evidence[item.id];
     const error = saveChanges({notebook:{...book,cards:book.cards.filter(c=>c.id!==item.id)},
-      saved:progress.saved.filter(id=>id!==item.id),wordReview,evidence});
+      saved:progress.saved.filter(id=>id!==item.id),wordReview,evidence,
+      confusions:(progress.confusions || []).filter(pair=>!pair.includes(item.id))});
     if (error) return alert(error);
     history.replaceState({...history.state,lexicon:{}},'');
     renderLexicon();

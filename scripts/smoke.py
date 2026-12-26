@@ -4835,7 +4835,64 @@ def village(page,url):
     page.wait_for_selector('dialog[open]:visible')
 
 
-CHECKS = [village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+
+def personal_practice(page,url):
+    # An installed learner profile with a stale favourite and a real verb round.
+    page.goto(url)
+    page.wait_for_selector('#next-step')
+    page.evaluate("""async()=>{
+        const {load,save}=await import('./js/store.js');
+        const {regularPlan}=await import('./js/drill.js');
+        const {recordWord,observe}=await import('./js/review.js');
+        const {wordParts}=await import('./js/word-parts.js');
+        const {studyCards}=await import('./js/study-cards.js');
+        const {keyFor}=await import('./js/stars.js');
+        const st=load();
+        const distance=[...studyCards(st).values()].find(c=>c.es==='dos kilómetros');
+        st.saved.push(keyFor(distance));
+        recordWord(st,distance,'miss');
+        for(const c of wordParts(distance))observe(st,c,'mastered');
+        const first={key:'llegar|pres|0',person:'yo',skill:'-ar|pres'};
+        const second={key:'hablar|pres|1',person:'tú',skill:'-ar|pres'};
+        Object.assign(st.settings,{autoMic:false,autoplay:false,sound:false,mode:'type',advanceSeconds:0,
+          lastGoal:{kind:'drill',...regularPlan('pres'),round:{
+            attempts:[],current:first,pending:[second,second,first],len:4,xp:0
+          }}});
+        save(st);
+    }""")
+    page.reload()
+    page.click('#next-step')
+    page.wait_for_selector('#r-subj.land')
+    assert page.inner_text('#r-verb b')=='llegar'
+    page.fill('#answer','llevo')
+    page.click('#type-ask [type=submit]')
+    page.wait_for_selector('#verdict.acc')
+    assert 'Conjugaison inchangée' in page.inner_text('#verdict')
+    assert page.evaluate("""async()=>{
+        const {load}=await import('./js/store.js');
+        const {dueWords}=await import('./js/review.js');
+        const {studyCards}=await import('./js/study-cards.js');
+        const st=load();
+        return !st.items['llegar|pres|0'] && !dueWords(st,studyCards(st).values()).length &&
+          st.confusions.length===1
+    }""")
+    page.click('#btn-quit')
+    page.reload()
+    page.set_viewport_size({'width':320,'height':640})
+    page.click('#tabs [data-v=lexicon]')
+    page.click('.lex-learn')
+    assert 'À revoir' in page.inner_text('.word-similar')
+    assert page.locator('.word-similar').evaluate('b=>b.clientWidth>=b.scrollWidth && b.offsetHeight>=44')
+    page.click('.word-similar')
+    assert sorted(page.locator('.pass-preview b').all_text_contents())==['llegar','llevar']
+    page.click('.study-ready')
+    root=page.locator('.contrast-round[open]')
+    assert sorted(root.locator('.quiz-choices button').all_text_contents())==['llegar','llevar']
+    assert root.evaluate('e=>e.clientWidth>=e.scrollWidth')
+    assert page.evaluate("!Object.keys(JSON.parse(localStorage['ruleta.v1']).items).length")
+
+
+CHECKS = [personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

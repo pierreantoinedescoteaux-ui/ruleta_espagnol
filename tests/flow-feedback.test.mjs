@@ -79,8 +79,13 @@ test('reviewed alternatives preserve the target and bypass repairs only in meani
   strict.row={...row,alternatives:[row.es.replace('caminé','anduve')]};
   const result=assessTurn(strict,strict.row.alternatives[0]);
   assert.equal(result.uncertain,false);
-  assert.equal(applyTurn(load(),strict,result),'miss');
-  assert.equal(strict.skipForm,false);
+  // R177 supersedes the old form penalty. The requested verb was absent,
+  // but both are valid first-person preterites for the French cue marcher.
+  const st=load();
+  assert.equal(applyTurn(st,strict,result),'miss');
+  assert.equal(strict.skipForm,true);
+  assert.deepEqual(st.items,{});
+  assert.deepEqual(st.wordReview,{});
 });
 
 test('unreviewed word substitutions and rephrasings can be compared without attributing a miss',()=>{

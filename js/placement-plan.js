@@ -1,3 +1,4 @@
+import { rememberChoice } from './similar.js';
 import { creditVariant, recallResult } from './correction.js';
 import { queueRepair } from './repairs.js';
 import { roundLength } from './rounds.js';
@@ -71,6 +72,7 @@ export function placementPlan(pack,st,progress,random=Math.random) {
       return 'context';
     }
     const result=!right?'miss':choice?'recognized':amber?'amber':assisted?'help':'right';
+    if(result==='miss' && !assisted && text)rememberChoice(st,card,text);
     results.set(card,result);
     index++;
     if(amber){

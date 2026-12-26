@@ -1,17 +1,7 @@
-import { practiced, wordStrength, evidenceFor } from './review.js';
-import { distances, measureComponents, wordParts } from './word-parts.js';
+import { knownCombination } from './review.js';
+import { distances } from './word-parts.js';
+export { knownCombination } from './review.js';
 export { measureComponents } from './word-parts.js';
-
-export function knownCombination(st,card){
-  if(!st)return false;
-  const parts=wordParts(card);
-  const measurement=measureComponents((card.source||card).es);
-  return !!parts.length && parts.every(c=>{
-    const e=evidenceFor(st,c);
-    if(e.missed && !e.knownDue)return false;
-    return wordStrength(st,c)>=60 || (measurement && practiced(st,c));
-  });
-}
 
 // Reuse only the distance slot of the running frames. The answer, cue,
 // component references and available gap choices change together. The

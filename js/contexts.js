@@ -1,3 +1,4 @@
+import { swapNote } from './verb-attribution.js';
 import { showIssue } from './coach-ui.js';
 import { wordHints } from './word-hints.js';
 import { eyeButton, studyEntry } from './known.js';
@@ -267,7 +268,7 @@ export function renderContexts(root, requested, st, persist) {
         get('.new-cue')?.remove();
         if(!retry)countPractice(st);
         attempted();
-        if (!task) reportChoice(item,right,turn.number,assisted);
+        if (!task) reportChoice(item,right,turn.number,assisted,option);
         feedback(right);
         playAnswer(task ? item.example : item.es);
         for(const c of choices.children) {
@@ -388,7 +389,7 @@ export function renderContexts(root, requested, st, persist) {
     line.append(verbButton(row.inf,{tense:time,person:row.person,onOpen:()=>{assisted=true}}));
     function verify(text,spoken=false){
       if(form.hidden) return;
-      const {task,result:answer}=assessPhrase(text,row,full);
+      const {task,result:answer}=assessPhrase(text,row,full,st);
       if (spoken && !answer.right) {field.value=text;return false}
       clear();
       form.hidden=true;
@@ -401,6 +402,8 @@ export function renderContexts(root, requested, st, persist) {
       if(answer.issue?.kind!=='order')feedback(ok);
       celebrate(result,ok);
       playAnswer(row.es);
+      const swap=answer.swap || answer.parts?.target?.swap;
+      if(swap)add(result,'small',swapNote(swap));
       if(answer.amber){
         renderCorrection(result,text,answer.expected,true);
       } else if(task.type==='full' && !ok && text) {
@@ -408,7 +411,7 @@ export function renderContexts(root, requested, st, persist) {
         if(answer.issue && answer.issue.kind!=='spelling')showIssue(result,answer.issue);
         if(!answer.uncertain && !answer.parts && !answer.comparison.expectedWord && answer.scope!=='primary' && answer.issue?.kind!=='order')reportChoice(venueReview(row,true),false);
       } else {
-        if(!ok && answer.comparison.status==='close')reportChoice(venueReview(row,full),false);
+        if(!ok && !swap && answer.comparison.status==='close')reportChoice(venueReview(row,full),false);
         add(result,'b',ok?'¡Muy bien! · Très bien !':answer.comparison.kind==='accent'?'Attention à l’accent':'Le modèle');
         add(result,'p',row.es,'answer-model').lang='es';
         if(!ok && text) add(result,'p','Ta réponse · '+text);

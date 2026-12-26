@@ -1,3 +1,4 @@
+import { rememberChoice } from './similar.js';
 import { promptGloss } from './prompt-gloss.js';
 import { promptHelp } from './known.js';
 import { reviewFirst } from './flow.js';
@@ -12,7 +13,7 @@ import { wordCue, showGap, progressiveHint } from './word-cue.js';
 import { repairModel, queueRepair } from './repairs.js';
 import { creditVariant, acceptedAccent, contextNotice, renderCorrection } from './correction.js';
 import { playAnswer } from './playback.js';
-import { checkWord, needsArticle, recordWord } from './review.js';
+import { checkWord, needsArticle, reviewDate, recordWord } from './review.js';
 import { keyFor, starButton } from './stars.js';
 import { voiceInput, quickWord } from './voice-input.js';
 import { hasVoice, speak, sfx } from './audio.js';
@@ -213,6 +214,8 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
           st.repairs = st.repairs.filter(row=>row.target!==card.es || row.cue!==card.cue);
         }
       }
+      if(!repair && !right && !self && !helped && !result.example && !result.uncertain && result.scope!=='other')
+        rememberChoice(st,card,text);
       const model=result.example?.es || (repair || cue.full ? card.example : card.es);
       if(!result.example)observeRecall(st,card,model,sample.example,unaided && !studied ? text : '',task.helped);
       persist();
@@ -242,7 +245,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       if(!repair && !card.contextOnly) feedback.append(starButton(card));
       if(result.note)add(feedback,'p',result.note);
       // An equivalent may have its own schedule, or no course card at all.
-      const due = st.wordReview[keyFor(card)]?.due;
+      const due = reviewDate(st,card);
       if (!repair && !other && !amber && !result.example && !result.equivalent && Number.isFinite(due)) {
         const date = new Date(due).toDateString() === new Date().toDateString()
           ? new Date(due).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})
@@ -262,7 +265,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       } else sfx.miss();
     };
     const rate=text=>{
-      if(!repair)return assessTurn(task,text);
+      if(!repair)return assessTurn(task,text,st);
       const expected=/\s/.test(text.trim())?card.example:card.es;
       const amber=acceptedAccent(text,expected);
       return {expected,amber,right:amber || checkWord(text,{es:expected})==='exact'};

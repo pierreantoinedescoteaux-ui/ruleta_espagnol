@@ -1,5 +1,5 @@
 import { keyFor } from './stars.js';
-import { similarGroup } from './similar.js';
+import { personalPair, similarGroup } from './similar.js';
 import { goalWord } from './goal-words.js';
 import { memorySnapshot, memoryPack, reviewableWords } from './memory.js';
 import { multiSelect, accepts, valid } from './filter-menu.js';
@@ -188,7 +188,7 @@ export function openWordHome(st,save,memory){
     message.textContent='';
     const scope=inventory.filter(r=>eligible(r.card));
     const similar=get('.word-similar');
-    similar.textContent=filter.active() || scope.some(r=>r.seen && r.kind==='word') ? 'Mots proches':'Mots proches · essai';
+    similar.textContent=personalPair(st,scope) ? 'Mots proches · À revoir' : filter.active() || scope.some(r=>r.seen && r.kind==='word') ? 'Mots proches':'Mots proches · essai';
     similar.onclick=()=>{
       const skip=new Set();
       function run(){

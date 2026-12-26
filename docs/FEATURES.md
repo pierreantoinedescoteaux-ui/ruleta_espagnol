@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Rumbo 1.63.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Rumbo 1.64.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -333,3 +333,9 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R173. Build places from real Colombian details in the style of the original village. Apply older evidence quietly and reuse bilingual keys across practice routes. Launch a short challenge with normal introductions and scoring. Keep the lesson button one tap away.
 - R174. Each scene offers a playable Spanish clue with optional audio, translation and visual help. Solving the first earns one dated stamp. Extra discoveries are optional and persist separately. Honor reduced motion and keep the whole album available offline.
 - R175. Stable IDs connect independent reward rules to changeable artwork. Preserve unlocked places across a lapse or a change to XP thresholds. Follow newly earned scenes unless a favorite is pinned. Load old backups without leaking the previous album.
+
+## Practice audit · 1.64.0
+
+- R176. One independently produced meaning per reply across the guided Cali route, sentence and dialogue. Count distinct senses separately. Exclude known combinations and resting targets from automatic practice, including stale misses, favourites and resumed queues. Keep explicit replay available.
+- R177. Check the entire form in the intended slot before blaming conjugation. On a French prompt, an identifiable different verb may need lexical review. A visible infinitive, a known alternative and an ambiguous form prove no lexical failure. In a strict exercise a different verb can still miss the prompt. This supersedes the older assumption that every such miss should count against grammar.
+- R178. Use real, identifiable close substitutions first in Mots proches. Respect the current filters, due dates, private entries and reviewed alternatives. Include both meanings in a personal comparison. Retire that priority after independent recovery. Only keep a bounded list of IDs on the learner’s device and in their backup.

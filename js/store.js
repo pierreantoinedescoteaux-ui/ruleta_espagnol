@@ -1,3 +1,4 @@
+import { pairLimit } from './word-evidence.js';
 import { validAlbum } from './souvenirs.js';
 import { today, rollDay, earnDay, validPlan } from './goal-calendar.js';
 export { today, rollDay };
@@ -138,6 +139,14 @@ function localRecords(rows, valid) {
   return Object.fromEntries(Object.entries(rows).filter(([k,row])=>valid({[k]:row})));
 }
 
+// Keep optional suggestions outside the scored evidence objects. An older
+// app can then ignore the list and still read every vocabulary record.
+function validPairs(rows){
+  return Array.isArray(rows) && rows.length<=pairLimit && rows.every(pair=>
+    Array.isArray(pair) && pair.length===2 && pair[0]!==pair[1] &&
+    pair.every(id=>typeof id==='string' && id.length>0 && id.length<=512));
+}
+
 function profile(s) {
   return {
     ...Object.fromEntries(counters.map(k=>[k,count(s[k]) ? s[k] : 0])),
@@ -153,6 +162,7 @@ function profile(s) {
     sprintRecent: validSprintHistory(s.sprintRecent) ? s.sprintRecent : [],
     // 1.57 adds optional counters and placement flags. Absent keys in
     // earlier saves mean zero attempts and no explicit mastery.
+    confusions: validPairs(s.confusions) ? s.confusions : [],
     evidence: localRecords(s.evidence,validEvidence),
     wordReview: localRecords(s.wordReview,validReviews),
     saved: validBadges(s.saved) ? [...new Set(s.saved)] : [],
@@ -373,6 +383,8 @@ export function importData(text) {
   if (!validExampleHistory(o.data.exampleHistory)) throw new Error('Historique des exemples invalide');
   o.data.sprintRecent ??= [];
   if (!validSprintHistory(o.data.sprintRecent)) throw new Error('Historique de Sprint invalide');
+  o.data.confusions ??= [];
+  if(!validPairs(o.data.confusions))throw new Error('Paires de mots invalides');
   o.data.evidence ??= {};
   if (!validEvidence(o.data.evidence)) throw new Error('Historique des mots invalide');
   o.data.wordReview ??= {};

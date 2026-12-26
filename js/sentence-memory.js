@@ -460,8 +460,15 @@ export function sentenceCards(st,text,{translation}={}){
 
 // Store no transcript. Repeated mentions within one turn count only once.
 // A supporting word earns context evidence, never an independent recall.
-export function observeSentence(st,text,{kind='shown',exclude,matched,helped}={}){
+export function observeSentence(st,text,{kind='shown',exclude,matched,helped,targets=[]}={}){
   const cards=sentenceCards(st,text);
+  // Authored slots may have an inflected surface the prose reader doesn't
+  // know. Merge by bilingual identity before recording a single utterance.
+  const seen=new Set(cards.map(keyFor));
+  for(const target of targets){
+    const card=target.source || target;
+    if(!seen.has(keyFor(card))){seen.add(keyFor(card));cards.push(card)}
+  }
   // A partially correct answer can contain several independent successes.
   // Require the same reviewed sense in the model and in the actual answer.
   const keys=matched && new Set(sentenceCards(st,matched).map(keyFor));

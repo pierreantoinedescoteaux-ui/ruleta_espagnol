@@ -4,6 +4,8 @@ import { uniqueCards } from './catalog.js';
 import { checkWord, recordWord } from './review.js';
 import { countPractice } from './store.js';
 
+import { observeSentence } from './sentence-memory.js';
+import { keyFor } from './stars.js';
 import { locations } from './free-engine.js';
 
 const capitalize=s=>s[0].toUpperCase()+s.slice(1);
@@ -107,11 +109,14 @@ export function advancePath(st,pos,turn,cycle,solo,solution){
   solo=solo && !row.helped;
   // An acceptable paraphrase can omit a study item. Never award the
   // original card for saying a different expression, e.g. en el parque.
-  const accepted=(solution || task.es).toLowerCase();
+  const line=solution || task.es;
+  const tokens=s=>' '+s.normalize().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' ';
+  const accepted=tokens(line);
+  const targets=[...new Map(task.cards.filter(c=>accepted.includes(tokens(c.es))).map(c=>[keyFor(c),c])).values()];
   countPractice(st);
-  for(const card of task.cards){
-    if(accepted.includes(card.es))recordWord(st,card,solo?'recalled':'guided');
-  }
+  observeSentence(st,line,{kind:solo?'context':'guided',targets});
+  // The sentence already counted each target once. Only schedule it here.
+  if(solo)for(const card of targets)recordWord(st,card,'recalled',Date.now(),null);
   row.helped=false;
   row.solo ||= solo;
   row.turn=(turn+1)%3;

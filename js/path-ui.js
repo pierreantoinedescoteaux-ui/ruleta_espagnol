@@ -127,7 +127,6 @@ export function openPath(st,save,index){
       submitted=true;
       track.remove();
       const {next,xp,solo,complete,count}=advancePath(st,pos,turn,cycle,true,solution);
-      observeSentence(st,solution,{kind:solo?'context':'guided'});
       save();
       work.replaceChildren();
       result.className='quiz-panel';

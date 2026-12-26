@@ -2,14 +2,14 @@
 // for the next useful effort on each sense in a caller-supplied pool.
 import { pairIntroductions } from './word-links.js';
 import { keyFor } from './stars.js';
-import { reviewPolicy, evidenceFor, needsMeaning, resting, reviewDate, reviewPriority, sprintReady } from './review.js';
+import { reviewPolicy, evidenceFor, needsMeaning, availableWord as available, reviewDate, reviewPriority, sprintReady } from './review.js';
 import { reviewMix } from './practice-plan.js';
-import { knownCombination } from './measures.js';
+
 
 const key=c=>keyFor(c.source || c);
 export { reviewPolicy } from './review.js';
 
-const available=(st,c,now)=>!resting(st,c,now) && !knownCombination(st,c);
+
 export const reviewableWords=(st,items,now=Date.now())=>items.filter(c=>available(st,c,now));
 
 export function reviewFormat(st,card,sentence=false){

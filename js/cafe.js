@@ -1,3 +1,4 @@
+import { recordSwap, swapNote, verbSwap } from './verb-attribution.js';
 import { tagFeedback } from './feedback.js';
 import { countPractice, grade, itemKey } from './store.js';
 import { playAnswer } from './playback.js';
@@ -92,7 +93,7 @@ export function openCafe(st, persist) {
     find('form').onsubmit = event => {
       event.preventDefault();
       const answer = find('input').value.trim();
-      if (answer) correct(choiceIndex(answer, [form, sentence]) !== -1);
+      if (answer) correct(choiceIndex(answer, [form, sentence]) !== -1,false,answer);
     };
     find('.skip').onclick = () => correct(false, true);
     clearVoice = voiceInput(find('form'), text => {
@@ -104,12 +105,16 @@ export function openCafe(st, persist) {
       return false;
     });
 
-    function correct(right, skipped = false) {
+    function correct(right, skipped = false, actual='') {
       if (answered || !dialog.open) return;
       answered = true;
       const independent = right && !assisted;
       if (!skipped) countPractice(st);
-      if (!right || independent) {
+      const spec={inf:'tomar',tense:'pres',person};
+      const swap=!right && actual && (verbSwap(st,spec,actual) ||
+        verbSwap(st,spec,actual,{after:cue.split('___')[1]}));
+      if(swap)recordSwap(st,swap,{visible:true,assisted});
+      else if (!right || independent) {
         grade(st,itemKey('tomar','pres',person),right ? 3 : 0,{count:false});
       }
       if (independent) score++;
@@ -123,6 +128,11 @@ export function openCafe(st, persist) {
         <div class="cafe-reference"><span lang="es">${subject} → tom<b>${form.slice(3)}</b></span></div>`,
         last ? 'Voir le bilan' : 'Phrase suivante', last ? finish : () => question(person + 1));
       find('.cafe-reference').append(verbButton('tomar', { tense: 'pres', person }));
+      if(swap){
+        const note=document.createElement('p');
+        note.textContent=swapNote(swap);
+        find('.cafe-reference').after(note);
+      }
       playAnswer(sentence);
       listen(find('.listen'), sentence);
       if (right) {

@@ -3,7 +3,7 @@
 import { eyeButton, masteryButton } from './known.js';
 import { pairIntroductions } from './word-links.js';
 import { keyFor } from './stars.js';
-import { evidenceFor, memoryBand, needsMeaning, observe, resting, reviewDate, reviewPriority } from './review.js';
+import { evidenceFor, memoryBand, needsMeaning, observe, availableWord, reviewDate, reviewPriority } from './review.js';
 import { roundLength } from './rounds.js';
 import { reviewMix } from './practice-plan.js';
 import { wordCue } from './word-cue.js';
@@ -38,7 +38,7 @@ export function threshold(settings,mode){
 }
 export function eligibleWord(st,c,mode,now=Date.now()){
   const e=evidenceFor(st,c);
-  return !knownCombination(st,c) && !resting(st,c,now) && (!e.known || e.missed || mode==='recall');
+  return availableWord(st,c,now) && (!e.known || e.missed || mode==='recall');
 }
 
 // Prune only unattempted cards, including a saved pass reopened after book edits.
@@ -131,16 +131,18 @@ export function passResult(pass,settings){
 
 // The study page is deliberately a separate response-free phase. Mark only
 // the page actually shown. A gloss in someone else's line is not that page.
-export function showStudyPage(parent,pass,st,save,ready){
+export function showStudyPage(parent,pass,st,save,ready,pair){
   const upcoming=pass.cards.slice(pass.cursor);
-  const fresh=upcoming.filter(c=>needsMeaning(st,c) && !knownCombination(st,c)).slice(0,4);
+  if(pair && pass.compared)return false;
+  const fresh=pair || upcoming.filter(c=>needsMeaning(st,c) && !knownCombination(st,c)).slice(0,4);
+  if(pair)pass.compared=true;
   if(!fresh.length)return false;
   parent.dataset.task='study';
   const block=document.createElement('section');
   block.className='pass-preview';
   const label=document.createElement('div');
   label.className='quiz-label';
-  label.textContent='✓ Assez bien · ✓✓ Maîtrisé';
+  label.textContent=pair?'À distinguer':'✓ Assez bien · ✓✓ Maîtrisé';
   block.append(label);
   for(const card of fresh){
     const cue=wordCue(card);

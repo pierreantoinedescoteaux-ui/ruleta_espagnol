@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.63.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.64.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -313,3 +313,9 @@ Each request counts once. Live means available in the installed release. Preview
 - **R173 · Live · Places earned through practice** — Open the sign on the village. Get three distinct café words right to visit Salento or five running and gym words to visit Medellín. Check that a hint, a duplicate and a known check alone never win a destination.
 - **R174 · Live · Postcard hunts** — Listen to a Spanish clue, try a wrong spot, ask for help and tap the detail. One stamp per scene opens Noche de las Velitas after the first four. Fifteen details bring fireflies to the home screen without changing Spanish scores.
 - **R175 · Live · Persistent, replaceable scenery** — Choose a heart, unlock another place, reload and unpin. Restore an old profile, then a new backup. Changing an unlock threshold or a picture must preserve existing awards and learning progress.
+
+## Practice audit · 1.64.0
+
+- **R176 · Live · One answer per meaning** — Complete a Cali phrase and check the target advances once. Mark both parts of a previously missed distance known, reload and check Révision and Mes erreurs. Two direct productions plus one independent dialogue use should pause a meaning until due, unless you miss it again.
+- **R177 · Live · Separate a verb from its conjugation** — Compare *llevo* and *llegas* for *llego* in Roulette and a sentence. The first leaves the conjugation score alone. The second tests the ending. Look up the answer and confirm it earns no independent success.
+- **R178 · Live · Practise an actual mix-up** — Confuse two close words, reload and open **Mots → Mots proches · À revoir**. Check the two translations together. Compare the suggestion after a choice and after three independent productions.

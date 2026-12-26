@@ -1,3 +1,5 @@
+import { recordSwap, swapNote, verbSwap } from './verb-attribution.js';
+import { rememberChoice } from './similar.js';
 // Compare whole, reviewed spans. Never search a learner's text for a loose
 // fragment and then infer a bad tense or a missed meaning from its position.
 import { conjugate } from './conjugate.js';
@@ -95,13 +97,17 @@ function candidates(part){
 // A finite, ordered alignment. Only authored replacements and known
 // inflections may change the length of a span. An unknown clause invalidates
 // automatic negatives, without hiding the pieces available for manual review.
-export function answerParts(row,text,card,es=row.es){
+export function answerParts(row,text,card,es=row.es,st){
   if(!text || !es || text.length>600 || es.length>500)return;
   const model=tokens(es),attempt=tokens(text);
   if(model.length<2 || !attempt.length || model.length>65)return;
-  const polarity=words=>words.filter(t=>negation.test(t.value)).map(t=>t.value).join(' ');
-  if(polarity(model)!==polarity(attempt))return;
   const parts=spans(row,es,card,model);
+  // « Nada » may be an explicit form of nadar. Only the authored verb
+  // slot can override a polarity check. Preserve negation everywhere else.
+  const polarity=words=>words.filter((t,i)=>negation.test(t.value) &&
+    !(t.value==='nada' && parts.some(p=>!p.inferred && p.form?.inf==='nadar' &&
+      model[p.i].value==='nada' && p.i===i))).map(t=>t.value).join(' ');
+  if(polarity(model)!==polarity(attempt))return;
   // Align a single omitted word only if the entire remainder agrees and
   // the gap is unique. Do not shift the blame onto every following word.
   const gaps=model.length===attempt.length+1 ? model.flatMap((_,i)=>
@@ -113,10 +119,18 @@ export function answerParts(row,text,card,es=row.es){
       words.length && words.every((word,j)=>word.value===attempt[cursor+j]?.value));
     const valid=matches.find(m=>m.kind==='exact') || matches.sort((a,b)=>b.words.length-a.words.length)[0];
     const omitted=gaps.length===1 && gaps[0]>=i && gaps[0]<end;
-    const length=omitted ? end-i-1 : valid?.words.length || end-i;
+    // In « voy a ir », the first word is itself a form of ir. Prefer
+    // another complete near-future form over matching just the auxiliary.
+    const full=end-i>1 && part.form && valid?.kind!=='exact' &&
+      verbSwap(st,part.form,attempt.slice(cursor,cursor+end-i).map(t=>t.raw).join(' '));
+    const length=omitted ? end-i-1 : full ? end-i : valid?.words.length || end-i;
     const actual=attempt.slice(cursor,cursor+length);
     part.actual=actual.map(t=>t.raw).join(' ');
     part.kind=omitted ? (part.form && !length ? 'error' : 'unknown') : valid?.kind || (actual.length===length && spelling(part.actual,surface)?'slip':'unknown');
+    if(part.form && !omitted && part.kind!=='exact'){
+      part.swap=full || verbSwap(st,part.form,part.actual);
+      if(part.swap)part.kind=part.swap.kind==='uncertain'?'unknown':'error';
+    }
     if(part.kind!=='exact'){
       if(pronoun.test(model[i].value) || pronoun.test(actual[0]?.value))return;
       const offsets=omitted ? [model[gaps[0]]] : model.slice(i,end).filter((t,j)=>t.value!==actual[j]?.value);
@@ -149,13 +163,13 @@ export function answerParts(row,text,card,es=row.es){
 
 // An open choice has no default 'wrong' meaning. Only offer a correction
 // when one reviewed line is identifiable. Never use the partner's prompt.
-export function dialogueParts(turn,text){
+export function dialogueParts(turn,text,st){
   const matches=new Map();
   const allowed=turn.options.flatMap((option,index)=>turn.target==null || turn.target===index?[index]:[]);
   for(const index of allowed){
     const option=turn.options[index];
     for(const es of [option.es,...option.alternatives || []]){
-      const plan=answerParts({...option,es,forms:turn.grammar?[turn.grammar]:[]},text);
+      const plan=answerParts({...option,es,forms:turn.grammar?[turn.grammar]:[]},text,undefined,undefined,st);
       if(plan?.clear && !plan.changes.length)return;
       if(plan?.clear)matches.set(signature(es),{...plan,index});
     }
@@ -163,7 +177,7 @@ export function dialogueParts(turn,text){
   if(matches.size===1)return [...matches.values()][0];
   if(matches.size || allowed.length!==1)return;
   const [index]=allowed;
-  const plan=answerParts({...turn.options[index],forms:turn.grammar?[turn.grammar]:[]},text);
+  const plan=answerParts({...turn.options[index],forms:turn.grammar?[turn.grammar]:[]},text,undefined,undefined,st);
   if(plan?.changes.length)return {...plan,index};
 }
 
@@ -181,11 +195,18 @@ export function applyParts(st,plan,{repairs,assisted=false,dialogue=false,helped
     const key=form?formKey(form):card?keyFor(card.source || card):null;
     if(key && (seen.has(key) || helped?.has(key)))continue;
     if(key)seen.add(key);
+    if(part.swap){
+      if(review==='error')recordSwap(st,part.swap,{assisted,helped});
+      continue;
+    }
     if(form && (review==='error' || part.kind==='exact')){
       grade(st,key,review==='error'?0:3,{count:false});
       continue;
     }
-    if(card)recordWord(st,card,review==='error'?'miss':'corrected');
+    if(card){
+      if(!assisted && review==='error')rememberChoice(st,card,part.actual);
+      recordWord(st,card,review==='error'?'miss':'corrected');
+    }
     if(part.repair)queueRepair(st,es,part.repair,fr,repairs);
   }
 }
@@ -204,6 +225,7 @@ export function showParts(parent,plan){
     const word=document.createElement('span');
     word.lang='es';
     word.textContent=part.surface;
+    if(part.swap)word.textContent+=' · '+swapNote(part.swap);
     const select=document.createElement('select');
     for(const [key,name] of [['ignore','Ignorer'],['slip','Petite faute'],['error','À revoir']])
       select.add(new Option(name,key));

@@ -1,8 +1,7 @@
+import { recordSwap, targetForm, verbSwap } from './verb-attribution.js';
 // Link a roulette form to the same sense used by Mes mots. The short
 // translation on a verb table can differ from its reviewed card (llevar).
-import { roster, verbSense } from './verb-roster.js';
-import { conjugate, regular } from './conjugate.js';
-import { acceptedWords } from './accepted-answers.js';
+import { verbSense } from './verb-roster.js';
 import { evidenceFor, observe, recordWord, sprintReady } from './review.js';
 import { countPractice, grade, itemKey } from './store.js';
 import { TENSES } from './verbs.js';
@@ -59,18 +58,25 @@ export function supplyInfinitive(st,turn) {
 // Look for a different *known verb* at the requested tense and person.
 // A shared suffix alone is not enough. An incorrect form of the target
 // (including a regularized exception) remains a conjugation problem.
+export function rouletteSwap(st,turn,result){
+  if(!result?.typed || result.ok || result.wrongSubject)return;
+  const {v,tense,subject,prompt}=turn;
+  const form={v,tense,person:subject.f,card:prompt.card};
+  const match=verbSwap(st,form,result.typed);
+  if(match || !turn.cue)return match;
+  const {before='',after}=turn.cue;
+  const prefix=before.trim().toLowerCase()===subject.s?'':before;
+  return verbSwap(st,form,result.typed,{before:prefix,after});
+}
+
 export function frenchMiss(st,turn,result){
   const {v,tense,subject,prompt}=turn;
   if(!prompt.french || turn.hinted || result?.ok || result?.wrongSubject)return;
   const text=result?.typed?.normalize().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   if(!text)return 'ask';
-  if(text===v.inf || regular(v,tense).includes(text) ||
-      Object.keys(TENSES).some(t=>conjugate(v,t).includes(text)))return;
-  for(const other of roster(st).all.values()){
-    if(other.inf===v.inf || conjugate(other,tense)[subject.f]!==text)continue;
-    if(acceptedWords(v.inf,prompt.card.fr).includes(other.inf))return 'alternative';
-    return 'word';
-  }
+  if(targetForm(v,tense,text))return;
+  const swap=rouletteSwap(st,turn,result);
+  if(swap)return ['overlap','uncertain'].includes(swap.kind)?'ask':swap.kind;
   const stem=v.inf.slice(0,-2);
   if(stem.length>=2 && text.startsWith(stem))return;
   return 'ask';
@@ -78,11 +84,12 @@ export function frenchMiss(st,turn,result){
 
 // Result dots still reflect the submitted answer. Only an attempt at the
 // requested form belongs in the family score, retry queue and rule hints.
-export const attemptsForm=turn=>!turn.wordOnly && !turn.alternative;
+export const attemptsForm=turn=>!turn.wordOnly && !turn.alternative && !turn.otherVerb;
 
 export function scoreRoulette(st,turn,g){
   if(!attemptsForm(turn)){
-    if(turn.wordOnly)recordWord(st,turn.prompt.card,'miss');
+    if(turn.swap?.kind==='word')recordSwap(st,turn.swap,{visible:!turn.prompt.french,assisted:!!turn.support || !!turn.hinted});
+    else if(turn.wordOnly)recordWord(st,turn.prompt.card,'miss');
     if(turn.attempted)countPractice(st);
     return;
   }

@@ -9,7 +9,7 @@ import { attemptsForm } from './roulette-recall.js';
 
 const helpers=['hint','table'];
 export function gradeFor(turn,grade){
-  if(turn.wordOnly)return 0;
+  if(turn.wordOnly || turn.otherVerb)return 0;
   return turn.hinted || turn.amber || turn.support ? Math.min(2,grade) : grade;
 }
 export function repeatedMiss(attempts,turn,result={}){
@@ -40,6 +40,7 @@ function pack(turn){
   if(turn.prompt?.french)row.french=true;
   if(turn.supplied)row.supplied=true;
   if(turn.wordOnly)row.wordOnly=true;
+  if(turn.otherVerb)row.otherVerb=true;
   if(turn.alternative)row.alternative=true;
   if(turn.support)row.support=turn.support;
   if(turn.hinted)row.hinted=true;
@@ -77,6 +78,7 @@ export function readRound(st,goal){
       prompt:{french:row.french===true},grade:row.grade,correct:row.grade===3};
     if(helpers.includes(row.support))turn.support=row.support;
     if(row.supplied===true)turn.supplied=true;
+    if(row.otherVerb===true && row.grade===0)turn.otherVerb=true;
     if(row.french && row.wordOnly===true && row.grade===0)turn.wordOnly=true;
     if(row.french && row.alternative===true && row.grade===3)turn.alternative=true;
     if(row.feedback && (goal.kind==='roulette' || row.feedback.manual===true || row.feedback.ask===true)){

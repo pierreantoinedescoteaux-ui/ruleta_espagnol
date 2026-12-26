@@ -10,7 +10,7 @@ import { scenariosFor } from './scenario-engine.js';
 import { talkWords, bestStory } from './exchange.js';
 import { offersFocus } from './intent.js';
 import { examples, variations } from './free-engine.js';
-import { evidenceFor, needsIntro, sprintReady, resting } from './review.js';
+import { evidenceFor, needsIntro, sprintReady, availableWord } from './review.js';
 import { choiceDeck } from './target-kind.js';
 import { keyFor } from './stars.js';
 import { flowModes } from './group-practice.js';
@@ -281,9 +281,9 @@ export function createFlow(id, st, options={}, customPack=null) {
   }
   function mixCards() {
     const collection=customPack ? scope : pool;
-    const mixed=selected.length ? collection : prefer(collection,c=>!resting(st,c) && !knownCombination(st,c));
-    return !level && !filters.inf && !filters.tense && extra.length
-      ? [...new Set(mixed.concat(extra))] : mixed;
+    const all=!level && !filters.inf && !filters.tense && extra.length
+      ? [...new Set(collection.concat(extra))] : collection;
+    return selected.length ? all : prefer(all,c=>availableWord(st,c));
   }
 
   // A fresh slot means the learner actually sees an introduction. A known
@@ -326,6 +326,9 @@ export function createFlow(id, st, options={}, customPack=null) {
 
   function mix() {
     const cards=mixCards();
+    const current=t=>!['recall','words'].includes(t.type) || availableWord(st,t.card);
+    pending=pending.filter(current);
+    chain=chain.filter(current);
     // Opening a saved word marks it shown before its first practice.
     // Preserve the Libre shortcut without charging a second introduction.
     if (!level && !uses.size && extra.length) {
@@ -461,7 +464,7 @@ export function createFlow(id, st, options={}, customPack=null) {
   // Continuing is a fresh draw, not a preview or a new level award. Do not
   // loop the last group when every remaining card has already been recalled.
   function remainingWords(future=false){
-    return (future ? later : wordScope()).filter(c=>!resting(st,c) && !presented.has(c) &&
+    return (future ? later : wordScope()).filter(c=>availableWord(st,c) && !presented.has(c) &&
       (!recalled(c) || evidenceFor(st,c).missed || st.wordReview?.[keyFor(c)]?.missed));
   }
   function startBatch(mode){
@@ -553,7 +556,7 @@ export function createFlow(id, st, options={}, customPack=null) {
   }
 
   function wordTurn(mode){
-    const active=prefer(wordScope(),c=>!resting(st,c) && !knownCombination(st,c));
+    const active=prefer(wordScope(),c=>availableWord(st,c));
     const cards=mode==='words' && !customPack?.reviewOnly
       ? prefer(active,c=>!evidenceFor(st,c).known || evidenceFor(st,c).missed) : active;
     const cycle=rotations.get(mode);
@@ -591,6 +594,7 @@ export function createFlow(id, st, options={}, customPack=null) {
   }
 
   function plan(mode) {
+    retries=retries.filter(r=>!['words','recall'].includes(r.type) || availableWord(st,r.card));
     const due=retries.findIndex(r=>r.due<=turn && r.mode===mode &&
       (mode!=='mix' || !selected.length || selected.includes(r.type)));
     // Reserve at least every other turn for forward progress, even during

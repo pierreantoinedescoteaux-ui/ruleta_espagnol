@@ -1,3 +1,4 @@
+import { verbSwap, recordSwap, swapNote } from './verb-attribution.js';
 import { showContrast } from './similar.js';
 import { transferInfinitive } from './transfer.js';
 import { pairIntroductions } from './word-links.js';
@@ -34,7 +35,7 @@ import { sentenceTarget } from './free-engine.js';
 import { progression, levelNames } from './levels.js';
 import { flowControls } from './flow-controls.js';
 import { createExchange } from './exchange.js';
-import { mountExchange, prepareDialogue } from './exchange-ui.js';
+import { dialogueTargets, mountExchange, prepareDialogue } from './exchange-ui.js';
 import { promptGloss } from './prompt-gloss.js';
 import { assessTurn, applyTurn, unknownAnswer } from './flow-feedback.js';
 import { showParts } from './answer-parts.js';
@@ -201,10 +202,12 @@ function miniLesson(row,st,save,{consulted,prep=false,forms,done}) {
       const amber=acceptedAccent(value,answer);
       const ok=amber || compareAnswer(value,answer).exact;
       if (!ok && spoken) { input.value=value; return false; }
+      const swap=!ok && verbSwap(st,{inf,tense,person,v:verb},value);
       // Skip forms the learner just looked up, the target shown among the
       // choices, and blank reveals. Only independent retrieval informs hints.
       if(!prep && !consulted && !amber && index<2 && value.trim() && !row.options.includes(answer)){
-        grade(st,itemKey(inf,tense,person),ok?3:0,{count:false});
+        if(swap)recordSwap(st,swap,{visible:true});
+        else grade(st,itemKey(inf,tense,person),ok?3:0,{count:false});
         save();
       }else if(forms && ok && !amber){
         grade(st,itemKey(inf,tense,person),2,{count:false,assisted:true});
@@ -216,6 +219,7 @@ function miniLesson(row,st,save,{consulted,prep=false,forms,done}) {
       if(!prep || forms || amber)playAnswer(answer);
       if(value && (!ok || amber)) renderCorrection(feedback,value,answer,amber);
       else add(feedback,'strong',form.subject+' · '+answer).lang='es';
+      if(swap)add(feedback,'small',swapNote(swap));
       if(prep && !forms){
         const {es,fr}=tableExample(inf,tense,person,card);
         add(feedback,'p',es).lang='es';
@@ -385,9 +389,9 @@ export function openExpress(cards,mode,st,save,subject){
 // progress and recall as the new-word route. Distractors never become targets.
 export function openSimilar(group,st,save,back,nextGroup){
   const targets=shuffle(group.targets);
-  const pack=memoryPack(st,targets,'Mots proches');
+  const pack=memoryPack(st,targets,group.personal?'Mots proches · À revoir':'Mots proches');
   return openFree(pack.id,st,save,'words',{...pack,rows:[],social:[],express:targets,
-    contrast:group.cards,distractors:group.cards,back,nextGroup},{manual:true});
+    contrast:group.cards,personalPair:group.personal && group.cards,distractors:group.cards,back,nextGroup},{manual:true});
 }
 
 export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
@@ -633,7 +637,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     if(task.type==='talk') {
       if(task.attempted)countPractice(st);
       const used=outcome==='miss'?task.misses:task.hits;
-      const targets=pack.items.filter(c=>used?.includes(c.es));
+      const targets=dialogueTargets(pack.items,used);
       // The actual dialogue lines have already updated their context streaks.
       if(outcome==='right')for(const card of targets)recordWord(st,card,'recalled',Date.now(),null);
       update('talk',targets,outcome);
@@ -1045,7 +1049,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     if(group && !keep && (express ? queue.length && (pack.contrast || needsMeaning(st,queue[0])) : group.cursor===0) && showStudyPage(panel,group,st,save,()=>{
       if(!express){progress.placement?.();save()}
       ask();
-    })){
+    },pack.personalPair)){
       task=undefined;
       showProgress();
       return;
@@ -1131,6 +1135,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
           prepared.add(pattern);
           if(!scene.resume?.prepared)scene.checkpoint?.(null,{prepared:true});
         }
+        scene.studyItems=pack.items;
         dispose=mountExchange(panel,scene,st,complete,miss,()=>ask(),save);
       }
       if(preflight && !scene.resume?.index && !scene.resume?.prepared && !prepared.has(pattern) &&
@@ -1152,7 +1157,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       }
       function miss(word){
         // Save a known miss immediately, even if the learner closes mid-scene.
-        const card=pack.items.find(c=>c.es===word);
+        const [card]=dialogueTargets(pack.items,[word]);
         if(card){recordWord(st,card,'miss');save()}
       }
       return;
@@ -1227,7 +1232,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         field.setAttribute('aria-label',field.placeholder);
         const check=(text,spoken=false,immediate=false)=>{
           if(!text.trim())return false;
-          const result=assessTurn(task,text.trim());
+          const result=assessTurn(task,text.trim(),st);
           if(spoken && !result.right){field.value=text;return false}
           finish(result,immediate);
           return true;
@@ -1249,7 +1254,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         const options=row?.options || (pack.contrast ? shuffle(pack.contrast.map(c=>c.es)) : task.options);
         const list=add(work,'div','','quiz-choices');
         const choices=options.map(option=>button(list,option,event=>
-          finish(assessTurn(task,option),!!event.currentTarget.dataset.spoken)));
+          finish(assessTurn(task,option,st),!!event.currentTarget.dataset.spoken)));
         choices.forEach(c=>c.lang='es');
         if(!row)bind=auto=>{dispose=voiceChoices(work,choices,'es',auto,card.es,cue)};
         else bind=auto=>{dispose=voiceInput(work,(text,candidates)=>{
@@ -1313,7 +1318,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       if(!production && !right) {
         const note=add(feedback,'div','Ton choix · ','choice-miss');
         add(note,'s',text).lang='es';
-        if(!row)showContrast(feedback,text,card.es,pack.contrast);
+        if(!row)showContrast(feedback,text,card.es,st.notebook?.cards);
       }
       const sample=!journey && !row && !result.example && !cue.full && feedbackExample(st,card);
       const second=row?row.reply:sample.example;

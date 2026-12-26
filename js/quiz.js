@@ -151,7 +151,7 @@ export function openQuiz(group,st,save,onAttempt) {
         if (right === undefined) return;
         const sample=!cue.full && (!right || item.example && item.example!==item.es) && feedbackExample(st,item);
         if (st && number <= 5) countPractice(st);
-        reportChoice(item, right, number, assisted);
+        reportChoice(item, right, number, assisted, (group.to || 'es')==='es'?es:null);
         if (number <= 5) onAttempt?.('words', item.source || item, !right ? 'miss' : assisted ? 'help' : 'right');
         body.querySelector('.new-cue')?.remove();
         clearVoice();
@@ -166,7 +166,7 @@ export function openQuiz(group,st,save,onAttempt) {
         const verdict = add(feedback, 'div', right ? 'Bravo ! ' : 'La bonne réponse est ');
         playAnswer(cue.full || item.source?.es || item.es);
         if (!right) add(verdict, 'b', item.es).lang = group.to || 'es';
-        if (!right && group.to!=='fr')showContrast(feedback,es,item.es);
+        if (!right && group.to!=='fr')showContrast(feedback,es,item.es,st?.notebook?.cards);
         if (item.tip) add(feedback, 'p', item.tip);
         if(cue.full)body.querySelector('.word-gap').textContent=cue.full;
         else if (sample) example(feedback, sample);

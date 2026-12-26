@@ -1,3 +1,5 @@
+import { recordSwap, swapNote, verbSwap } from './verb-attribution.js';
+import { rememberChoice } from './similar.js';
 import { keyFor } from './stars.js';
 import { generalShoes, shoesNote, sentenceAlternatives } from './accepted-answers.js';
 import { conjugate } from './conjugate.js';
@@ -90,7 +92,7 @@ export function unknownAnswer(result){
   return Object.assign(result,{unknown:true});
 }
 
-export function assessTurn({type,row,card,produced},text) {
+export function assessTurn({type,row,card,produced},text,st) {
   if(type==='recall'){
     const recall=recallResult(text,card);
     // A learner can answer a word prompt with its complete example. Retain
@@ -100,7 +102,7 @@ export function assessTurn({type,row,card,produced},text) {
     const focus=slot(card,0);
     if(!focus || phrase(focus.answer)!==phrase(card.es))return recall;
     row={...focus,es:card.example,fr:card.translation};
-    const answer=assessTurn({type:'full',row,card},text);
+    const answer=assessTurn({type:'full',row,card},text,st);
     if(answer.comparison.exact || answer.parts?.clear || (answer.parts?.aligned && answer.parts.target?.kind==='exact'))return {...answer,example:row};
     if(!phrase(text).includes(phrase(card.es)))return recall;
     return {...answer,example:row,uncertain:true,scope:'unknown'};
@@ -125,6 +127,10 @@ export function assessTurn({type,row,card,produced},text) {
   const amber=!!(production && (accent || detail.supportError || detail.supportingNoun));
   if(amber && accent)return {text,expected,comparison,right:true,amber,uncertain:false,scope:detail.scope==='other'?'other':'primary'};
   const result={text,expected,comparison,right:comparison.exact || amber,amber,uncertain:false,...detail};
+  if(type==='gap' && row?.inf && text && !result.right){
+    const swap=verbSwap(st,row,text);
+    if(swap)Object.assign(result,{swap,note:swapNote(swap)});
+  }
   if(shoes)result.note=shoesNote;
   else if(type==='full' && comparison.exact && expected!==row.es && sentenceAlternatives(row.es,row.fr).includes(expected)){
     result.note=generalShoes(row.es,row.fr)?shoesNote:'Aussi possible · '+row.es;
@@ -134,7 +140,7 @@ export function assessTurn({type,row,card,produced},text) {
       cards:detail.support?.card?[detail.support.card]:card?[card]:[]},text);
     if(issue)result.issue=issue;
     if(issue?.kind!=='order' && !row.measure){
-      const parts=answerParts(row,text,card,expected);
+      const parts=answerParts(row,text,card,expected,st);
       if(parts?.clear && parts.target && parts.changes.length &&
         (parts.changes.length>1 || parts.changes.some(p=>p.form || p.kind==='slip' || p.card))){
         result.parts=parts;
@@ -143,7 +149,9 @@ export function assessTurn({type,row,card,produced},text) {
         result.scope=focus==='exact'?'other':'primary';
         result.right=result.amber=focus==='exact' || focus==='agreement' ||
           (focus==='slip' && acceptedAccent(parts.target.actual,parts.target.surface));
-        const verb=parts.changes.find(p=>p.form && p.kind==='error');
+        const swap=parts.changes.find(p=>p.swap)?.swap;
+        if(swap && result.amber)result.note=swapNote(swap);
+        const verb=parts.changes.find(p=>p.form && !p.swap && p.kind==='error');
         if(verb){
           result.issue=verbIssue(verb.form,verb.surface);
           // A conjugation error can spare the focus word while requiring
@@ -185,6 +193,14 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
   const sentenceRecall=()=>recordWord(st,card,assisted?'guided':'recalled',Date.now(),true);
   const {text,expected,comparison,right,scope,support,supportError}=result;
   if(text?.trim())countPractice(st);
+  if(!right && !self && !assisted && !result.uncertain && scope!=='other' && !row?.inf && !result.example &&
+      ['words','recall','gap'].includes(type))rememberChoice(st,card,text);
+  if(result.swap){
+    task.skipForm=true;
+    task.targetOutcome='self';
+    if(!self)recordSwap(st,result.swap,{assisted,helped});
+    return self?'self':'miss';
+  }
   trackPart(st,task,result,{assisted,self,repairs});
   const model=result.parts?.es || row?.es || (card && wordCue(card).full) || card?.es || '';
   if(model.includes(' '))observeSentence(st,model,{exclude:card});
@@ -219,7 +235,7 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
     applyParts(st,result.parts,{repairs,assisted,helped});
     const success=assisted?'help':'right';
     const miss=target.review==='error';
-    task.targetOutcome=target.kind==='exact'?success:miss && !target.component?'miss':'self';
+    task.targetOutcome=target.kind==='exact'?success:miss && !target.component && !target.swap?'miss':'self';
     if(target.kind==='exact' && !row.inf && card)sentenceRecall();
     if(row.inf)task.skipForm=task.targetOutcome==='self';
     return right?success:result.unknown || result.uncertain || result.parts.changes.some(p=>p.review==='error')?'miss':'self';

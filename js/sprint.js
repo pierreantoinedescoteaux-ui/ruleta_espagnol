@@ -4,6 +4,7 @@ import { feedbackExample } from './group-practice.js';
 import { wordCue, showGap } from './word-cue.js';
 import { playAnswer } from './playback.js';
 import { batchButtons, introduce } from './introduce.js';
+import { showContrast } from './similar.js';
 import { needsIntro, reportChoice, sprintReady } from './review.js';
 import { voiceChoices } from './voice-input.js';
 import { startSprintMusic, pauseSprintMusic, stopSprintMusic, sfx } from './audio.js';
@@ -307,7 +308,7 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
         const sample=!cue.full && feedbackExample(st,item);
         if (!repair) {
           countPractice(st);
-          reportChoice(item, right);
+          reportChoice(item,right,1,false,(group.to || 'es')==='es'?answer:null);
           onAttempt?.(item.source || item,right);
         }
         if (right && !repair) {
@@ -323,6 +324,7 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
         panel.setAttribute('role', 'status');
         playAnswer(cue.full || item.source?.es || item.es);
         if (!right) add(panel, 'b', item.es).lang = group.to || 'es';
+        if(!right && (group.to || 'es')==='es')showContrast(panel,answer,item.es,st.notebook?.cards);
         if(cue.full)body.querySelector('.word-gap').textContent=cue.full;
         else{
           if (sample.example) add(panel, 'strong', sample.example).lang = 'es';

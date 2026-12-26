@@ -109,10 +109,22 @@ export function replyDelay(turn,candidates) {
 
 // The menu already recorded exposure. Only a submitted utterance can add
 // evidence of use, and an assisted reply cannot establish verb recall.
-export function replyEvidence(st,turn,text,assisted,helped=new Set(),labels=new Set()) {
+// An authored surface is useful when an inflection isn't recognised in
+// prose. A spelling alone can never select between two senses in the pack.
+export function dialogueTargets(items,terms){
+  const byLabel=new Map();
+  for(const card of items){
+    if(!terms?.includes(card.es))continue;
+    const previous=byLabel.get(card.es);
+    byLabel.set(card.es,previous===null || previous && keyFor(previous)!==keyFor(card)?null:card);
+  }
+  return [...byLabel.values()].filter(Boolean);
+}
+
+export function replyEvidence(st,turn,text,assisted,helped=new Set(),labels=new Set(),targets=[]) {
   if(!text)return;
   if(!assisted && !labels.has(turn.grammar?.inf))creditDialogueForm(st,turn.grammar,text);
-  return observeSentence(st,text,{kind:assisted?'guided':'context',helped});
+  return observeSentence(st,text,{kind:assisted?'guided':'context',helped,targets});
 }
 
 // The live conversation, including speech and capture, waits for the choice.
@@ -469,18 +481,20 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
       const equivalent=text && choiceIndex(text,[option.es])<0;
       if(accented){
         markHelp();
-        const plan=dialogueParts(turn,text);
+        const plan=dialogueParts(turn,text,st);
         if(plan?.clear)applyParts(st,plan,{assisted:true,dialogue:true,helped:hints});
       }
       if(text && !helped && !labels.size && !validated && !corrected)scene.reportTurn?.(true,tried);
       if(validated)observe([option.es]);
       else {
-        const used=replyEvidence(st,turn,accented || text,helped,hints,labels);
+        const explicit=dialogueTargets(scene.studyItems || [],result.hits);
+        const used=replyEvidence(st,turn,accented || text,helped,hints,labels,explicit);
         if(used){
           const mentions=result.hits || [];
           for(const solo of [true,false]){
             const cards=used.filter(c=>solo===(!helped && !hints.has(keyFor(c))));
-            const terms=mentions.filter(es=>solo===(!helped && !labels.has(es)));
+            const terms=mentions.filter(es=>solo===(!helped && !labels.has(es) &&
+              !explicit.some(c=>c.es===es && hints.has(keyFor(c)))));
             if(solo)for(const es of terms)hits.add(es);
             if(cards.length || terms.length)scene.usedInDialogue?.(cards,terms,solo);
           }
@@ -525,7 +539,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
       // A rejected speech hypothesis is only a draft. A typed partial
       // match may keep its strong words without failing the whole scene.
       const text=field.value.trim();
-      const plan=!message && !spoken && dialogueParts(turn,text);
+      const plan=!message && !spoken && dialogueParts(turn,text,st);
       const guided=helped;
       function registerParts(){
         applyParts(st,plan,{dialogue:true,assisted:guided,helped:hints});

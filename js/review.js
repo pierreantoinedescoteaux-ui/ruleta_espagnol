@@ -1,8 +1,8 @@
-import { evidenceFor } from './word-evidence.js';
+import { practiced, evidenceFor } from './word-evidence.js';
 export { evidenceFor, practiced } from './word-evidence.js';
 import { firstWord } from './goal-words.js';
 import { validDate } from './goal-calendar.js';
-import { wordParts, patternSources } from './word-parts.js';
+import { measureComponents, wordParts, patternSources } from './word-parts.js';
 import { variants } from './phrase-variants.js';
 import { roundLength } from './rounds.js';
 import { genderFor } from './word-hints.js';
@@ -86,7 +86,25 @@ export function recordWord(st, item, result, now = Date.now(), sentence=false) {
 }
 
 // Personal placement is reversible and separate from earned recall and Sprint.
+export function knownCombination(st,card){
+  if(!st)return false;
+  const parts=wordParts(card);
+  const measurement=measureComponents((card.source||card).es);
+  return !!parts.length && parts.every(c=>{
+    const e=evidenceFor(st,c);
+    if(e.missed && !e.knownDue)return false;
+    return wordStrength(st,c)>=60 || (measurement && practiced(st,c));
+  });
+}
+
+export function availableWord(st,item,now=Date.now()){
+  return !knownCombination(st,item) && !resting(st,item,now);
+}
+
 export function reviewDate(st,item){
+  // A stale miss or favourite on a transparent phrase must not create
+  // a second schedule. Keep the underlying record for reversible placement.
+  if(knownCombination(st,item))return;
   const e=evidenceFor(st,item), r=st.wordReview?.[keyFor(item.source || item)];
   if(e.missed && !e.knownDue)return r?.due;
   const until=Math.max(e.known && e.knownDue || 0,e.restUntil || 0);
@@ -113,6 +131,10 @@ export function noteProduction(st,item,sentence,now=Date.now()){
     const r=st.wordReview?.[keyFor(item.source||item)];
     if(r){r.missed=false;r.errors=0;}
   }
+  if(fluent(row) && st.confusions?.length){
+    const key=keyFor(item.source || item);
+    st.confusions=st.confusions.filter(([id])=>id!==key);
+  }
   const both=row.wordRun===3 && row.sentenceRun===3;
   if(!row.missed && fluent(row) && (both || !(row.restUntil>now)))
     row.restUntil=Math.max(row.restUntil||0,nextDay(now,both?7:3));
@@ -120,9 +142,11 @@ export function noteProduction(st,item,sentence,now=Date.now()){
 
 export function dueWords(st, items, now = Date.now()) {
   const stars = new Set(st.saved);
-  const waiting = [];
+  const waiting = [], seen=new Set();
   for (const item of items) {
-    const key = keyFor(item);
+    const key = keyFor(item.source || item);
+    if(seen.has(key) || knownCombination(st,item))continue;
+    seen.add(key);
     const row = st.wordReview[key];
     const due=reviewDate(st,item);
     if (due!=null ? due>now : !stars.has(key)) continue;
@@ -135,10 +159,15 @@ export function dueWords(st, items, now = Date.now()) {
 // Practice remains available even when nothing is due.
 export function practiceWords(st, items, now = Date.now()) {
   const due = dueWords(st, items, now);
-  const picked = new Set(due);
-  const available=items.filter(c=>!resting(st,c,now));
-  const more = (available.length?available:items).filter(card=>!picked.has(card)).map(item=>({
-    item, due:st.wordReview[keyFor(item)]?.due || 0, tie:Math.random(),
+  const id=c=>keyFor(c.source||c);
+  const picked = new Set(due.map(id));
+  const unique=[...new Map(items.map(c=>[id(c),c])).values()];
+  const available=unique.filter(c=>availableWord(st,c,now));
+  // This is a manual recall button. Only a deliberately exhausted deck
+  // may replay resting cards, and a live meaning still beats a composition.
+  const simple=available.length ? available : unique.filter(c=>!knownCombination(st,c));
+  const more = (simple.length?simple:unique).filter(card=>!picked.has(id(card))).map(item=>({
+    item, due:reviewDate(st,item) || 0, tie:Math.random(),
     priority:sprintReady(st,item)?2:evidenceFor(st,item).shown?0:1
   })).sort((a,b)=>a.priority-b.priority || a.due-b.due || a.tie-b.tie);
   return due.concat(more.map(x=>x.item)).slice(0,roundLength(st.settings));
@@ -225,9 +254,9 @@ export function checkWord(text, item) {
   return 'miss';
 }
 
-export function reportChoice(item, right, number = 1, assisted=false) {
+export function reportChoice(item, right, number = 1, assisted=false, answer) {
   if (number > 5) return;
-  window.dispatchEvent(new CustomEvent('word-choice', {detail:{item, right, assisted}}));
+  window.dispatchEvent(new CustomEvent('word-choice', {detail:{item, right, assisted, ...(answer && !right ? {answer} : {})}}));
 }
 
 // Keep exposure and independent production separate from the due-date schedule.
@@ -294,6 +323,7 @@ export const bands=['À revoir','Découverts','Rappelés','Ancrés'];
 export function memoryBand(st,item,now=Date.now()){
   const row=st.wordReview[keyFor(item.source || item)];
   const evidence=evidenceFor(st,item);
+  if(knownCombination(st,item))return wordStrength(st,item)>=85?3:2;
   if(evidence.mastered && resting(st,item,now))return 3;
   if(evidence.missed && evidence.knownDue>now)return 1;
   if((evidence.missed ?? row?.missed) || reviewDate(st,item)<=now)return 0;
@@ -303,9 +333,9 @@ export function memoryBand(st,item,now=Date.now()){
 }
 
 export function reviewPriority(st,item,now=Date.now()){
-  const r=st.wordReview[keyFor(item)];
+  const r=st.wordReview[keyFor(item.source || item)];
   const evidence=evidenceFor(st,item);
-  if(resting(st,item,now))return 0;
+  if(!availableWord(st,item,now))return 0;
   // A brief cooldown lets untouched words surface on reopening a round.
   if(r?.last>now-tenMinutes)return (evidence.missed ?? r.missed) ? 6 : 0;
   const band=memoryBand(st,item,now);

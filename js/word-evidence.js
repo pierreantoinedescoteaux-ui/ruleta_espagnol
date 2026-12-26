@@ -1,5 +1,6 @@
 import { keyFor } from './stars.js';
 
+export const pairLimit=32;
 export function evidenceFor(st, item) {
   const key = keyFor(item.source || item);
   return st.evidence?.[key] || {};

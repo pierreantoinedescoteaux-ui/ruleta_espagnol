@@ -2,7 +2,7 @@
 // immediately, even if the next spaced review is still due later today.
 import { keyFor } from './stars.js';
 import { studyCards } from './study-cards.js';
-import { recordWord, evidenceFor } from './review.js';
+import { recordWord, evidenceFor, availableWord } from './review.js';
 import { repairModel } from './repairs.js';
 import { weakItems } from './store.js';
 
@@ -14,7 +14,7 @@ export function mistakes(st) {
   for (const [key,review] of Object.entries(st.wordReview)) {
     if (!(st.evidence[key]?.missed ?? review.missed)) continue;
     const card = catalog.get(key);
-    if (card) words.push(card);
+    if (card && availableWord(st,card)) words.push(card);
   }
   words.sort((a,b)=>st.wordReview[keyFor(a)].due-st.wordReview[keyFor(b)].due);
   return {forms,repairs,words,total:forms.length+repairs.length+words.length};
