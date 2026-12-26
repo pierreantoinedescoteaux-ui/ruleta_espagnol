@@ -88,7 +88,12 @@ test('legacy saves retain XP, new badges and course progress round-trip on devic
   assert.equal(st.xp, 380);
   assert.deepEqual(st.badges, []);
   assert.equal(st.course, 0);
-  assert.deepEqual(importData(exportData(legacy)), { ...legacy, badges: [], course: 0, coursePassed: [], courseStep: null, saved: [], sprintRecent: [], exampleHistory: [], wordReview: {}, evidence: {}, repairs: [], flowSkills: {}, topicProgress: {}, ruleProgress: {}, cafeBest: null });
+  // Import replaces the active profile. A pre-voyage backup must explicitly
+  // clear a previous pin and stamps before reconciling the imported XP.
+  assert.equal(st.album, null);
+  const restoredLegacy=importData(exportData(legacy));
+  assert.equal(Object.assign({album:{pin:'salento'}},restoredLegacy).album,null);
+  assert.deepEqual(restoredLegacy, { ...legacy, album: null, badges: [], course: 0, coursePassed: [], courseStep: null, saved: [], sprintRecent: [], exampleHistory: [], wordReview: {}, evidence: {}, repairs: [], flowSkills: {}, topicProgress: {}, ruleProgress: {}, cafeBest: null });
   st.course = 24;
   st.badges.push('cali-1', 'cali-2');
   assert.equal(save(st), true);
