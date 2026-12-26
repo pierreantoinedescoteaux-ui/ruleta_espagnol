@@ -4326,21 +4326,24 @@ def targeted_progress(page,url):
     assert '1 /' in page.text_content('[data-path=run] .path-progress')
     data=page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
     assert data['evidence'][key]['mastered'] and key not in data['wordReview']
-    page.goto(url)
-    page.reload()
-    page.wait_for_selector('#topic-link')
-    page.evaluate("""async()=>{
-      const {load,save}=await import('./js/store.js');
-      const {uniqueCards}=await import('./js/catalog.js');
-      const {observe}=await import('./js/review.js');
-      const {openFree}=await import('./js/free.js');
-      const {exampleLines}=await import('./js/group-practice.js');
-      const st=load(),c=uniqueCards.find(c=>c.es==='cuándo' && c.example.includes('vuelves'));
-      observe(st,c,'shown');
-      const pack={title:'Questions',id:'theme-0',senseKeys:true,items:[c],rows:exampleLines([c]).filter(r=>r.es===c.example),social:[]};
-      openFree(pack.id,st,()=>save(st),'full',pack,{manual:true});
-    }""")
-    answer=page.locator('.free-say input')
+    def cali():
+        page.goto(url)
+        page.reload()
+        page.wait_for_selector('#topic-link')
+        page.evaluate("""async()=>{
+          const {load,save}=await import('./js/store.js');
+          const {uniqueCards}=await import('./js/catalog.js');
+          const {observe}=await import('./js/review.js');
+          const {openFree}=await import('./js/free.js');
+          const {exampleLines}=await import('./js/group-practice.js');
+          const st=load(),c=uniqueCards.find(c=>c.es==='cuándo' && c.example.includes('vuelves'));
+          observe(st,c,'shown');
+          const pack={title:'Questions',id:'theme-0',senseKeys:true,items:[c],rows:exampleLines([c]).filter(r=>r.es===c.example),social:[]};
+          openFree(pack.id,st,()=>save(st),'full',pack,{manual:true});
+        }""")
+        answer=page.locator('.free-say input')
+        return answer
+    answer=cali()
     answer.fill('Cuándo vienes a Cali')
     page.locator('h2 [data-prompt-search]').filter(has_text='Cali').tap()
     assert page.input_value('#word-lookup input[type=search]')=='Cali'
@@ -4351,11 +4354,24 @@ def targeted_progress(page,url):
     page.keyboard.press('Escape')
     assert answer.input_value()=='Cuándo vienes a Cali'
     answer.press('Enter')
-    page.locator('.flow-decide button').filter(has_text='Je ne savais pas').click()
+    # R177. A localized hint gets one follow-up, no extra lexical miss
+    # and no conjugation penalty for a correctly inflected different verb.
+    assert 'Conjugaison inchangée' in page.inner_text('.support-error')
+    assert not page.locator('.flow-decide').count()
     data=page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
-    assert data['items']['volver|pres|1']['g']==0
+    assert 'volver|pres|1' not in data['items']
+    review=data['wordReview']['["volver","revenir"]']
+    assert review['missed'] and review['errors']==0
     assert data['topicProgress']['theme-0']['records']['["cuándo","quand"]']=='active'
     assert data['wordReview']['["cuándo","quand"]']['level']==1
+    # Preserve the explicit opt-out when the answer cannot be aligned.
+    answer=cali()
+    answer.fill('No tengo idea')
+    answer.press('Enter')
+    page.locator('.flow-decide button').filter(has_text='Je ne savais pas').click()
+    data=page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+    assert data['wordReview']['["cuándo","quand"]']['missed']
+    assert 'volver|pres|1' not in data['items']
 
 def focused_repair(page,url):
     page.add_init_script("""localStorage['ruleta.v1']=JSON.stringify({

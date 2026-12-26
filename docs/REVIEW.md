@@ -255,7 +255,7 @@ Each request counts once. Live means available in the installed release. Preview
 
 - **R137 · Live · More ways to ask** — Open *Poser des questions* (33 cards) or *Les pronoms compléments* (24). Try **Pratiquer les ajouts**. A new Bronze has 20 targets and existing goals keep their size.
 - **R138 · Live · Help inside a sentence** — Touch *reviens* in the Cali question, listen to *vuelves* and continue typing. A direct hint marks that meaning assisted. Other searchable French words open the dictionary without a guessed translation.
-- **R139 · Live · Separate the target from the mistake** — Answer *¿Cuándo vienes a Cali?* and choose **Je ne savais pas**. The question word counts and the correction concerns *volver*. Check multiword edits, the dialogue comparison and the choice to accept a paraphrase.
+- **R139 · Live · Separate the target from the mistake** — Answer *¿Cuándo vienes a Cali?* for *¿Cuándo vuelves a Cali?*. The question word counts and the correction concerns the meaning of *volver*. With an unrecognized reply, choose **Je ne savais pas**. Check multiword edits, the dialogue comparison and the choice to accept a paraphrase.
 - **R140 · Live · Two levels of familiarity** — Use ✓ for **Assez bien** or ✓✓ for **Maîtrisé** in a book or introduction. Check the placement on a second screen, undo it, and try finishing Bronze with the remaining words.
 - **R141 · Live · Stop repeating successful words** — Verify the seven-day break after three independent word successes and three sentence successes for the same sense. A lapse brings the word back.
 - **R142 · Live · Review before new words** — Finish a weak round. The first action should address the missed material. Check both **⚡ Nouveaux mots** and regular practice.

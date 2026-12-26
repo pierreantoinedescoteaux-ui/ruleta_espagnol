@@ -33,13 +33,27 @@ test('a word tap is a single localized hint, including after a duplicate tap',()
   assert.equal(promptHelp(st,()=>{},make(),hits.find(h=>h.word==='Quand')),true);
 });
 test('Cali preserves the question word when only the supporting verb needs practice',()=>{
-  for(const type of ['full','recall'])for(const answer of ['¿Cuándo volver a Cali?','Cuándo a Cali','¿Cuándo vienes a Cali?']){
+  const lex=uniqueCards.find(c=>c.es==='volver' && c.fr==='revenir');
+  for(const type of ['full','recall'])for(const answer of ['¿Cuándo volver a Cali?','Cuándo a Cali','¿Cuándo vienes a Cali?','¿Cuándo vuelvo a Cali?','¿Cuándo volviste a Cali?']){
     const task=type==='full'?make():{card,type};
     const st=load(),r=assessTurn(task,answer);
     if(r.uncertain)unknownAnswer(r);
-    assert.equal(applyTurn(st,task,r),'miss');
+    const outcome=applyTurn(st,task,r);
+    if(answer.includes('vienes')){
+      // R177 supersedes a form penalty here. Both verbs are tú in the present.
+      assert.equal(outcome,'right');
+      assert.equal(r.amber,true);
+      assert.equal(r.parts.changes[0].swap.kind,'word');
+      assert.match(r.note,/venir = venir · volver = revenir.*Conjugaison inchangée/);
+      assert.deepEqual(st.items,{});
+      assert.equal(evidenceFor(st,lex).missed,true);
+      assert.equal(st.wordReview[keyFor(lex)].errors,1);
+    }else{
+      assert.equal(outcome,'miss');
+      assert.equal(st.items['volver|pres|1'].g,0);
+      assert.ok(!evidenceFor(st,lex).missed);
+    }
     assert.equal(task.targetOutcome,'right');
-    assert.equal(st.items['volver|pres|1'].g,0);
     assert.equal(evidenceFor(st,card).sentenceRun,1);
     assert.equal(evidenceFor(st,card).missed,false);
   }
