@@ -1,3 +1,5 @@
+import { transferInfinitive } from './transfer.js';
+import { pairIntroductions } from './word-links.js';
 import { attachWordLinks } from './word-links.js';
 import { batches } from './content-batches.js';
 import { tagFeedback } from './feedback.js';
@@ -372,16 +374,23 @@ export function expressPicker(parent,cards,st,save,close){
   return menu;
 }
 
-export function openExpress(cards,mode,st,save){
-  const batch=shuffle(cards).slice(0,roundLength(st.settings));
-  const custom=memoryPack(st,batch,'Nouveaux mots');
-  return openFree(custom.id,st,save,mode,{...custom,rows:[],social:[],express:cards},{manual:true});
+export function openExpress(cards,mode,st,save,subject){
+  const batch=pairIntroductions(shuffle(cards)).slice(0,roundLength(st.settings));
+  const custom=memoryPack(st,batch,subject?.title || 'Nouveaux mots');
+  return openFree(custom.id,st,save,mode,{...custom,rows:[],social:[],express:cards,subject},{manual:true});
 }
 
 export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
   const journey=resume?.journey;
   const pack=customPack || withLibrary(packs.find(p=>p.id===id),catalogTopics.find(t=>t.pack===id),st.notebook.cards);
   const {dialog,body}=shell(pack.title,'free-round');
+  // Only an explicit Back returns to the picker. Programmatic closes
+  // (search, switching lesson, finish) must never reopen an old menu.
+  const back=pack.subject?.back || pack.back;
+  if(back){
+    dialog.querySelector('header [aria-label="Fermer"]').onclick=()=>{dialog.close();back()};
+    dialog.addEventListener('cancel',e=>{e.preventDefault();dialog.close();back()});
+  }
   const express=pack.express;
   let rate=1;
   const performer=batches.find(b=>b.reward && b.unit===id);
@@ -709,16 +718,33 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     // session, and the lifetime scenario score is not this run's accuracy.
     const poor=talk ? gate.outcome==='miss' : reviewFirst(right,n,st.settings.paceBand);
     if(express){
-      const missed=[...gate.missed];
-      const review=poor && missed.length;
-      if(review)button(card,'Revoir mes erreurs · '+missed.length,()=>{
-        summary.close();dialog.close();openWordReview(st,save,missed);
-      },'quiz-next');
-      const remaining=newTargets(st,express);
-      if(remaining.length)button(card,'Encore · '+Math.min(remaining.length,roundLength(st.settings)),()=>{
-        summary.close();dialog.close();openExpress(remaining,mode,st,save);
-      },review?'quiz-back':'quiz-next');
+      const missed=[...gate.missed],remaining=newTargets(st,express);
+      const practiced=[...gate.cards].filter(c=>!gate.missed.has(c) && !needsMeaning(st,c));
+      let first=true;
+      function next(label,run){
+        const launch=button(card,label,()=>{summary.close();dialog.close();run()},first?'quiz-next':'quiz-back');
+        launch.dataset.advance='off';
+        first=false;
+      }
+      const repair=()=>next('Revoir mes erreurs · '+missed.length,()=>openWordReview(st,save,missed));
+      if(poor && missed.length)repair();
+      if(remaining.length)next('Encore · '+Math.min(remaining.length,roundLength(st.settings)),
+        ()=>openExpress(remaining,mode,st,save,pack.subject));
       else add(card,'p','Tous les mots de cette sélection ont été vus.');
+      if(!poor && missed.length)repair();
+      if(practiced.length && mode==='words'){
+        next('De mémoire · '+practiced.length,()=>{
+          const batch=memoryPack(st,practiced,'De mémoire');
+          openFree(batch.id,st,save,'recall',{...batch,subject:pack.subject},{manual:true,limit:practiced.length});
+        });
+      }else if(!poor && practiced.length){
+        const batch=memoryPack(st,practiced,'En phrases');
+        if(allows(batch,practiced,'full'))next('En phrases',()=>openFree(batch.id,st,save,'full',
+          {...batch,subject:pack.subject},{manual:true,limit:Math.min(practiced.length,roundLength(st.settings))}));
+      }
+      if(pack.subject && (!remaining.length || mode==='recall'))next('Parcours du thème',()=>{
+        document.dispatchEvent(new CustomEvent('studyunit',{detail:{id:pack.subject.id}}));
+      });
       button(card,'Terminer',()=>{summary.close();dialog.close()},'quiz-back');
       summary.addEventListener('close',()=>{if(dialog.open)dialog.close()},{once:true});
       summary.showModal();
@@ -893,7 +919,22 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     }
     if(!group && focus && !manualFocus)option('Revoir · '+focus.title,review);
     if(toRecall.length && !focus)option('De mémoire · '+toRecall.length,review);
-    if(musical)option('♫ Sprint',()=>{dialog.close();openSprint(pack,st,save)});
+    if(!poor && pack.infinitives){
+      const inf=transferInfinitive(st,[...gate.produced].filter(c=>!gate.missed.has(c)));
+      if(inf)option('Conjuguer · '+inf,()=>{
+        dialog.close();
+        document.dispatchEvent(new CustomEvent('studyform',{detail:{inf}}));
+      });
+      option('Autres infinitifs',()=>{dialog.close();document.dispatchEvent(new Event('verbvocabulary'))});
+    }
+    if(!poor && pack.subject && (mode==='recall' || mode==='full')){
+      const talk=mode==='full' && pack.subject.talk;
+      option(talk?'Dialogues du thème':'Parcours du thème',()=>{
+        dialog.close();
+        document.dispatchEvent(new CustomEvent('studyunit',{detail:{id:pack.subject.id,talk}}));
+      });
+    }
+    if(musical && !pack.infinitives)option('♫ Sprint',()=>{dialog.close();openSprint(pack,st,save)});
     if(!suggested && route)option('Parler · '+route.title,()=>{
       dialog.addEventListener('close',async()=>{
         const {openPath}=await import('./path-ui.js');

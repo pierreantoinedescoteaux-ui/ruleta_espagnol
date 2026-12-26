@@ -12,6 +12,12 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def more_activities(page):
+    page.wait_for_selector('#more-paths')
+    if not page.locator('#more-paths').evaluate('el=>el.open'):
+        page.click('#more-paths summary')
+
+
 def practice_filter(page,key,*values,root=''):
     page.click(f'{root} button.verb-select[data-for="{key}"]:visible')
     sheet=page.locator('dialog.verb-choice[open]')
@@ -73,12 +79,12 @@ def adventure(page, url):
             abort(){}
         }""")
     page.goto(url)
-    page.wait_for_selector('#session-start')
+    page.wait_for_selector('#next-step')
     page.evaluate("""localStorage.setItem("ruleta.v1",JSON.stringify({
         xp:237,course:3,saved:["hola"],cafeBest:4,
         settings:{autoplay:false,sessionMusic:true,autoMic:true}}))""")
     page.reload()
-    page.click('#more-paths summary')
+    more_activities(page)
     page.click('#course-book')
     page.click('#course-gate .verb-next')
     assert page.get_attribute('#course-gate', 'data-tense') == 'pret'
@@ -102,7 +108,7 @@ def adventure(page, url):
     page.wait_for_function('navigator.serviceWorker.controller !== null')
     page.context.set_offline(True)
     page.reload()
-    page.click('#more-paths summary')
+    more_activities(page)
     page.click('#place-open')
     page.click('#places a[href="#situations/gym"]')
     page.click('[data-mode=phrases]')
@@ -139,7 +145,7 @@ def finish_preview(page, root='.free-round', required=False):
 
 def practice(page, url):
     page.goto(url)
-    page.click('#more-paths summary')
+    more_activities(page)
     page.click('#quick-place')
     finish_preview(page,'#v-contexts',required=True)
     page.wait_for_selector('.ctx-choices button')
@@ -305,6 +311,7 @@ def recall(page, url):
         Object.values(st.wordReview)[0].due=1;
         localStorage.setItem("ruleta.v1",JSON.stringify(st))""")
     page.reload()
+    more_activities(page)
     page.click('#word-review')
     page.wait_for_function('!!window.rec')
     page.evaluate("rec.onresult({results:[[{transcript:'El gimnasio.'}]]})")
@@ -383,7 +390,7 @@ def course_jumps(page, url):
     assert page.locator('[data-unit="3"] .pass').count() == 1
     assert page.locator('[data-step="13"].pass').count() == 1
     page.click('#tabs [data-v=home]')
-    page.click('#more-paths summary')
+    more_activities(page)
     page.wait_for_selector('#track i.reached:nth-child(2)')
     assert page.locator('#track i.reached').count() == 1
     page.click('#route-open')
@@ -454,7 +461,7 @@ def relief_map(page, url):
         }""",slug)
         page.click('.contexts header a')
     page.click('#tabs [data-v=home]')
-    page.click('#more-paths summary')
+    more_activities(page)
     page.wait_for_selector('#place-open img[src="assets/cities/cafe.webp"]')
 
 
@@ -497,6 +504,7 @@ def minimal_settings(page, url):
     assert settings['spins']==15 and settings['goal']==50 and settings['mode']=='type'
     assert settings['pool']==40 and settings['musicVolume']==25 and settings['rate']=='lent'
     page.click('#tabs [data-v=home]')
+    more_activities(page)
     page.wait_for_selector('#btn-play')
     assert '15' in page.inner_text('#btn-play') and '50' in page.inner_text('#goal-txt')
 
@@ -504,7 +512,7 @@ def minimal_settings(page, url):
 def compact_navigation(page, url):
     page.set_viewport_size({'width':320, 'height':640})
     page.goto(url)
-    page.wait_for_selector('#session-start')
+    page.wait_for_selector('#next-step')
     assert page.locator('#tabs a').count() == 5
 
     def check_icon(selector):
@@ -518,7 +526,7 @@ def compact_navigation(page, url):
     for target in [None, '#place-open', '#places a[href="#situations/gym"]',
                    '#tabs [data-v=map]', '#tabs [data-v=errors]', '#tabs [data-v=settings]']:
         if target=='#place-open':
-            page.click('#more-paths summary')
+            more_activities(page)
         if target:
             page.click(target)
         page.wait_for_selector('#app-search')
@@ -740,6 +748,9 @@ def search_navigation(page,url):
 
 
 def exit_subject(page):
+    if page.is_visible('.word-home[open]'):
+        page.click('.word-home[open] header [aria-label=Fermer]')
+        return
     # Back now returns to the current unit first, including from search.
     if page.evaluate("Array.from(document.querySelectorAll('dialog[open]')).at(-1)?.classList.contains('subject-home') || false"):
         page.locator('.subject-home[open] header [aria-label=Fermer]').last.click()
@@ -1067,8 +1078,10 @@ def voice_phrases(page, url):
     page.click('.free-round header button:not(.quick-gear)')
     exit_subject(page)
     page.click('#search-back')
+    more_activities(page)
     page.wait_for_selector('#repair-review')
     page.reload()
+    more_activities(page)
     page.click('#repair-review')
     page.wait_for_function('!!window.rec')
     assert '___' in page.inner_text('.recall h2')
@@ -1079,7 +1092,7 @@ def voice_phrases(page, url):
     page.wait_for_selector('.recall .quiz-panel')
     page.click('.recall header button:not(.quick-gear)')
     page.wait_for_selector('#repair-review',state='hidden')
-    page.click('#more-paths summary')
+    more_activities(page)
     page.click('#course-book')
     previous=page.inner_text('.verb-sample span')
     page.click('.verb-next')
@@ -1209,8 +1222,10 @@ def impulso(page, url):
     page.wait_for_selector('.free-round .quiz-choices button')
     page.click('.free-round header button:not(.quick-gear)')
     exit_subject(page)
+    more_activities(page)
     page.wait_for_selector('#btn-review')
     assert page.inner_text('#weak-n')=='1'
+    more_activities(page)
     page.click('#btn-review')
     page.click('#weak-words summary')
     assert page.inner_text('#weak-words li b')==target
@@ -1963,6 +1978,7 @@ def rotacion(page,url):
     page.reload()
     assert page.input_value('[data-k=pool]')=='mine'
     page.click('#tabs [data-v=home]')
+    more_activities(page)
     page.click('#btn-play')
     page.wait_for_function("document.querySelector('#r-verb b').textContent==='hervir'")
     page.click('#ask-verb .verb-button')
@@ -2095,7 +2111,7 @@ def supporting_words(page,url):
 
 def path_bridge(page,url):
     page.goto(url)
-    page.wait_for_selector('#session-start')
+    page.wait_for_selector('#next-step')
     page.evaluate('''async()=>{
       const {load,save}=await import('./js/store.js');
       const st=load();
@@ -2127,7 +2143,7 @@ def path_bridge(page,url):
 def pista(page,url):
     page.set_viewport_size({'width':360,'height':780})
     page.goto(url)
-    page.wait_for_selector('#session-start')
+    page.wait_for_selector('#next-step')
     page.evaluate("""async()=>{
       const {load,save}=await import('./js/store.js');
       const st=load();
@@ -2208,7 +2224,7 @@ def pista(page,url):
 
 def advice_round(page,url):
     page.goto(url)
-    page.wait_for_selector('#session-start')
+    page.wait_for_selector('#next-step')
     page.evaluate("""async()=>{
       const {load,save}=await import('./js/store.js');
       const st=load();
@@ -2243,7 +2259,7 @@ def advice_round(page,url):
 def hilo(page,url):
     page.set_viewport_size({'width':360,'height':780})
     page.goto(url)
-    page.wait_for_selector('#session-start')
+    page.wait_for_selector('#next-step')
     page.evaluate("""async()=>{
       const {load,save}=await import('./js/store.js');
       const st=load();
@@ -2293,7 +2309,7 @@ def hilo(page,url):
 def seguir(page,url):
     page.set_viewport_size({'width':360,'height':780})
     page.goto(url+'#accueil')
-    page.wait_for_selector('#session-start')
+    page.wait_for_selector('#next-step')
     page.click('#speaking')
     assert 'Se présenter' in page.inner_text('.cali-start')
     page.click('.cali-start')
@@ -2360,7 +2376,7 @@ def seguir(page,url):
 def round_chain(page,url):
     # Keep the five targets predictable, including two matching story slots.
     page.goto(url)
-    page.wait_for_selector('#session-start')
+    page.wait_for_selector('#next-step')
     answers=page.evaluate("""async()=>{
       const {load,save}=await import('./js/store.js');
       const {packs}=await import('./js/free-data.js');
@@ -2738,6 +2754,7 @@ def session_search(page,url):
     page.wait_for_selector('.guided-session',state='detached')
     assert page.input_value('#global-query')=='ma séance'
     page.click('#search-back')
+    more_activities(page)
     page.wait_for_selector('#session-start progress')
     assert 'Trouver une table' in page.inner_text('#session-start')
 
@@ -2745,7 +2762,7 @@ def session_search(page,url):
 def rumba(page,url):
     page.set_viewport_size({'width':390,'height':844})
     page.goto(url)
-    page.wait_for_selector('#session-start')
+    page.wait_for_selector('#next-step')
     page.evaluate("""async()=>{
       const {load,save}=await import('./js/store.js');
       const st=load();
@@ -2753,6 +2770,7 @@ def rumba(page,url):
       save(st);
     }""")
     page.reload()
+    more_activities(page)
     page.click('#session-start')
     def current():
         return page.evaluate("""async ()=>{
@@ -2776,7 +2794,9 @@ def rumba(page,url):
                 page.wait_for_function("JSON.parse(localStorage.getItem('ruleta.v1')).settings.sessions.run.aided")
                 close()
                 page.reload()
+                more_activities(page)
                 page.wait_for_selector('#session-start progress')
+                more_activities(page)
                 page.click('#session-start')
                 assert current()==state
             if cursor>=8:
@@ -2795,7 +2815,9 @@ def rumba(page,url):
     page.wait_for_selector('.sprint-lengths')
     page.click('.sprint header [aria-label="Fermer le sprint"]')
     page.locator('.guided-session').get_by_text('Terminer',exact=True).click()
+    more_activities(page)
     page.wait_for_selector('#session-start:has-text("Un café à deux")')
+    more_activities(page)
     page.click('#session-pick')
     page.locator('.session-option').nth(2).click()
     page.click('.fast-forward')
@@ -2805,9 +2827,11 @@ def rumba(page,url):
     page.wait_for_selector('.guided-session .free-line.correct')
     assert current()['results']==['ssssr']
     close()
+    more_activities(page)
     page.click('#session-start')
     assert current()['cursor']==5
     close()
+    more_activities(page)
     page.click('#music-sprint')
     page.wait_for_selector('.sprint-lengths')
 
@@ -2815,7 +2839,7 @@ def rumba(page,url):
 def vuelta(page,url):
     page.set_viewport_size({'width':360,'height':780})
     page.goto(url)
-    page.wait_for_selector('#session-start')
+    page.wait_for_selector('#next-step')
     page.evaluate("""localStorage.setItem('ruleta.v1',JSON.stringify({settings:{
         autoMic:false,autoplay:false,sound:false,advanceSeconds:0,goal:2}}))""")
     page.reload()
@@ -2840,11 +2864,13 @@ def vuelta(page,url):
     close()
     page.wait_for_function('history.state?.layer==null')
     page.click('#search-back')
+    more_activities(page)
     page.click('#session-pick')
     assert page.locator('.session-scene').count()==9
     page.get_by_role('button',name='Trouver une table').click()
     page.click('.session-begin')
     close()
+    more_activities(page)
     page.click('#session-pick')
     page.get_by_role('button',name='Prévoir la suite').click()
     assert session()['aided'] and session()['cursor']==4
@@ -2885,14 +2911,17 @@ def vuelta(page,url):
       localStorage.setItem('ruleta.v1',JSON.stringify(st));
     }""")
     page.reload()
+    more_activities(page)
     page.click('#session-review')
     assert current()[2]!=es
     close()
+    more_activities(page)
     page.click('#session-review')
     answer(current()[2])
     page.click('.guided-session .quiz-next')
     page.wait_for_selector('#session-review',state='hidden')
     assert saved()['dayCount']==4 and saved()['xp']==17 and session()['returns']['2']['done']
+    more_activities(page)
     page.click('#session-start')
     page.wait_for_selector('.guided-session input')
     assert session()['stage']==0 and session()['cursor']==0
@@ -3257,7 +3286,7 @@ def guided_pass(page,url):
     page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
       settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0}})""")
     page.goto(url)
-    page.click('#topic-link')
+    page.click('#free-topics [data-free=run]')
     page.click('.lobby-level[data-level="2"]')
     page.click('.lobby-type[data-type=words]')
     assert page.get_by_label('Niveau du carnet',exact=True).input_value()=='2'
@@ -3558,6 +3587,7 @@ def verb_resume(page,url):
     resume()
     assert turn()==third and state()['total']==2
     page.click('#btn-quit')
+    more_activities(page)
     page.click('#btn-play')
     page.wait_for_selector('#r-subj.land')
     page.click('#ask-verb .verb-button')
@@ -3623,9 +3653,9 @@ def unit_routes(page,url):
     }""")
     page.reload()
     page.wait_for_selector('[data-path="-ar|pres"][data-medal="3"]')
-    page.select_option('.unit-head select','unfinished')
+    practice_filter(page,'map-filter','unfinished')
     assert not page.locator('[data-path="-ar|pres"]').count()
-    page.select_option('.unit-head select','all')
+    practice_filter(page,'map-filter')
     assert page.locator('[data-path="-ar|pres"]').count()==1
     page.click('.route-swap[href="#rondes"]')
     page.wait_for_selector('[data-step="0"]')
@@ -3638,7 +3668,7 @@ def unit_routes(page,url):
     page.wait_for_function('navigator.serviceWorker.controller !== null')
     page.context.set_offline(True)
     page.reload()
-    page.select_option('.unit-head select','unfinished')
+    practice_filter(page,'map-filter','unfinished')
     page.wait_for_selector('.atlas #app-search')
     page.click('[data-path=run]')
     page.wait_for_selector('.subject-home .lobby-start')
@@ -3930,7 +3960,7 @@ def express_words(page,url):
     page.wait_for_selector('.express-round .pass-preview')
     page.goto(url)
     page.reload()
-    page.click('#topic-link')
+    page.click('#free-topics [data-free=run]')
     page.click('.lobby-book')
     page.click('.express-open')
     page.click('.express-recall')
@@ -3963,14 +3993,14 @@ def familiar_words(page,url):
     page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
       settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0}})""")
     page.goto(url)
-    page.click('#topic-link')
+    page.click('#free-topics [data-free=run]')
     page.click('.lobby-book')
     field=page.locator('.tier-book .place-word').first
     key=field.get_attribute('data-known-key')
     field.click()
     assert field.get_attribute('aria-pressed')=='true'
     page.reload()
-    page.click('#topic-link')
+    page.click('#free-topics [data-free=run]')
     page.click('.lobby-book')
     assert field.get_attribute('aria-pressed')=='true'
     field.click()
@@ -4085,6 +4115,7 @@ def independent(page,url):
     page.wait_for_function('navigator.serviceWorker.controller !== null')
     page.context.set_offline(True)
     page.reload()
+    more_activities(page)
     page.click('#objectives-open')
     root=page.locator('#objectives')
     assert root.locator('.goal-tabs [aria-pressed=true]').evaluate('e=>getComputedStyle(e).backgroundColor!="rgba(0, 0, 0, 0)"')
@@ -4106,6 +4137,7 @@ def independent(page,url):
     assert 'Avec aide' in root.inner_text()
     assert root.evaluate('e=>e.scrollWidth<=e.clientWidth && e.lastChild.scrollWidth<=e.lastChild.clientWidth')
     page.reload()
+    more_activities(page)
     page.click('#objectives-open')
     assert '1 / 26' in root.inner_text()
     root.locator('.shell-back').click()
@@ -4249,7 +4281,7 @@ def targeted_progress(page,url):
     page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
       settings:{sound:false,autoplay:false,advanceSeconds:0,autoMic:false,spins:5}})""")
     page.goto(url)
-    page.click('#topic-link')
+    page.click('#free-topics [data-free=run]')
     page.click('.lobby-book')
     item=page.locator('.tier-book .master-word').first
     key=item.get_attribute('data-known-key')
@@ -4384,7 +4416,6 @@ def shared_mastery(page,url):
 
 
 def signed_filters(page,url):
-    page.route("**/js/plaza.js",lambda request: request.abort())
     page.set_viewport_size({'width':360,'height':740})
     page.goto(url)
     page.click('#my-words')
@@ -4412,7 +4443,54 @@ def signed_filters(page,url):
     assert not page.locator('.words-list .sense-input').count()
 
 
-CHECKS = [signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def practice_routes(page,url):
+    page.set_viewport_size({'width':320,'height':680})
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+      settings:{mode:'type',autoMic:false,autoplay:false,sound:false,advanceSeconds:3}})""")
+    page.goto(url)
+    page.wait_for_selector('#topic-link img[src]')
+    assert 'pronoms' in page.inner_text('#topic-link')
+    assert not page.is_visible('#places a')
+    assert not page.locator('#more-paths').evaluate('e=>e.open')
+    assert page.locator('#tabs a').evaluate_all("""els=>els.every(e=>
+      e.innerText.trim() && e.offsetWidth>=44 && e.offsetHeight>=44)""")
+    page.click('#next-step')
+    page.wait_for_selector('.free-round')
+    assert 'pronoms' in page.inner_text('.free-round header')
+    page.reload()
+    page.click('#memory-play')
+    assert page.locator('#word-unit optgroup').count()>1
+    page.select_option('#word-unit','theme-25')
+    page.click('.word-fast')
+    page.wait_for_selector('.express-round .pass-preview .advance-pause')
+    assert 'couleurs' in page.inner_text('.express-round header')
+    page.click('.express-round .advance-pause')
+    assert page.get_attribute('.express-round .advance-pause','aria-pressed')=='true'
+    page.click('.express-round header .shell-back')
+    assert page.input_value('#word-unit')=='theme-25'
+    page.reload()
+    page.click('#memory-play')
+    assert page.input_value('#word-unit')=='theme-25'
+    page.click('.word-infinitives')
+    page.wait_for_selector('.free-round')
+    assert 'Sens des verbes' in page.inner_text('.free-round header')
+    page.click('.free-round header .shell-back')
+    exit_subject(page)
+    page.click('#rules-open')
+    assert page.inner_text('.rule-pick p')
+    page.click('.rule-preview')
+    page.wait_for_selector('.rule-start')
+    page.click('.rule-room header [aria-label=Fermer]')
+    page.click('#speaking')
+    page.click('#speech-shelf a[href="#plaza"]')
+    page.wait_for_selector('.all-talk [data-say="feel"]')
+    assert page.locator('.all-talk [data-say]').count()>4
+    page.click('.all-talk [data-say="feel"]')
+    page.wait_for_selector('.scenario-list .scenario-entry')
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+
+
+CHECKS = [practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

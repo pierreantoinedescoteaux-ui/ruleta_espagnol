@@ -50,9 +50,10 @@ export function multiSelect(field,initial,onChange,doc=field.ownerDocument,
     const unit=summaries[key] || 'choix';
     const labels=options.filter(o=>chosen.includes(o.value)).map(o=>o.textContent);
     const skipped=options.filter(o=>omitted.includes(o.value)).map(o=>o.textContent);
-    summary.textContent=omitted.length
-      ? chosen.length || omitted.length>1 ? [chosen.length?'✓ '+chosen.length:'','× '+omitted.length].filter(Boolean).join(' · ') : '× '+skipped[0]
-      : key==='ending' ? chosen.map(v=>v.slice(1)).join('·') : chosen.length+' '+unit;
+    if(skipped.length){
+      const prefix=chosen.length ? '✓ '+chosen.length+' · ' : '';
+      summary.textContent=prefix+'× '+(!prefix && skipped.length===1 ? skipped[0] : skipped.length);
+    }else summary.textContent=key==='ending' ? chosen.map(v=>v.slice(1)).join('·') : chosen.length+' '+unit;
     if(mixed && encode)summary.value=encode(chosen,omitted);
     field.value=mixed ? summary.value : chosen[0] || '';
     if(!button)return;
@@ -66,7 +67,8 @@ export function multiSelect(field,initial,onChange,doc=field.ownerDocument,
   }
   // Rebuilding options should prune only values no longer available. Passing
   // an explicit empty list clears both the inclusions and exclusions.
-  function refresh(next=chosen,skip=arguments.length ? [] : omitted){
+  function refresh(next,skip=[]){
+    if(next===undefined){next=chosen;skip=omitted}
     options=Array.from(field.children).filter(o=>o.value && o!==summary && o!==expand);
     allowed=options.filter(o=>!o.disabled).map(o=>o.value);
     omitted=tri ? valid(skip,allowed).filter(v=>v!==exclusive) : [];

@@ -38,11 +38,11 @@ Aucun résultat confirmé pour cette version.
 
 **Review needed** · [R102](REVIEW.md?plain=1#L184), [R128](REVIEW.md?plain=1#L228), [R133](REVIEW.md?plain=1#L242)
 
-**Needs attention** · A01, A02, A03, A04, A05, A06, A07, A08, A09, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, A24, D01, D02, D03, D04, D05, D06, D07, D08, D09, D10, D11, D12, D13, D14, D15, D16, M01, M02, M03, M04, M05, R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R100, R101, R103, R104, R108, R109, R11, R110, R111, R112, R113, R114, R115, R116, R117, R118, R119, R12, R120, R121, R122, R123, R124, R125, R126, R127, R129, R13, R130, R131, R134, R135, R136, R137, R138, R139, R14, R140, R141, R142, R143, R144, R145, R146, R147, R148, R149, R15, R150, R151, R152, R153, R154, R155, R156, R157, R158, R159, R16, R160, R17, R18, R19, R20, R21, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R42, R43, R44, R45, R46, R47, R48, R49, R50, R51, R52, R53, R54, R55, R56, R57, R58, R59, R60, R61, R62, R63, R64, R65, R66, R67, R68, R69, R70, R71, R72, R73, R74, R78, R79, R80, R82, R91, R92, R93, R94, R95, R96, R97, R98, R99, V01, V02, V03, V04, V05, V06, V07, V08, V09, V10, V11, V12, V13
+**Needs attention** · A01, A02, A03, A04, A05, A06, A07, A08, A09, A10, A11, A12, A13, A14, A15, A16, A17, A18, A19, A20, A21, A22, A23, A24, D01, D02, D03, D04, D05, D06, D07, D08, D09, D10, D11, D12, D13, D14, D15, D16, M01, M02, M03, M04, M05, R01, R02, R03, R04, R05, R06, R07, R08, R09, R10, R100, R101, R103, R104, R108, R109, R11, R110, R111, R112, R113, R114, R115, R116, R117, R118, R119, R12, R120, R121, R122, R123, R124, R125, R126, R127, R129, R13, R130, R131, R134, R135, R136, R137, R138, R139, R14, R140, R141, R142, R143, R144, R145, R146, R147, R148, R149, R15, R150, R151, R152, R153, R154, R155, R156, R157, R158, R159, R16, R160, R161, R162, R163, R164, R17, R18, R19, R20, R21, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R42, R43, R44, R45, R46, R47, R48, R49, R50, R51, R52, R53, R54, R55, R56, R57, R58, R59, R60, R61, R62, R63, R64, R65, R66, R67, R68, R69, R70, R71, R72, R73, R74, R78, R79, R80, R82, R91, R92, R93, R94, R95, R96, R97, R98, R99, V01, V02, V03, V04, V05, V06, V07, V08, V09, V10, V11, V12, V13
 
 | Area | Tracked | Automated passes | Device or review pending | Future |
 |---|---:|---:|---:|---:|
-| Phone requests | 153 | 0 | 8 | 11 |
+| Phone requests | 157 | 0 | 8 | 11 |
 | Core app journeys | 24 | 0 | 0 | 0 |
 | Practice and dialogue · answers 4–8 | 16 | 0 | 0 | 0 |
 | Data and generation | 5 | 0 | 0 | 0 |
@@ -127,11 +127,15 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R154](REVIEW.md?plain=1#L279) · Unit and map progress | Live | **Retest** · [2026-12-26 · Pass](test-runs/2026-12-26T053219Z-full.md#R154) | — |
 | [R155](REVIEW.md?plain=1#L280) · Verb actions | Live | **Retest** · [2026-12-26 · Pass](test-runs/2026-12-26T053219Z-full.md#R155) | — |
 | [R156](REVIEW.md?plain=1#L281) · Verb or ending | Live | **Retest** · [2026-12-26 · Pass](test-runs/2026-12-26T053219Z-full.md#R156) | — |
-| [R157](REVIEW.md?plain=1#L285) · Reusable times | Preview | Not tested | — |
-| [R158](REVIEW.md?plain=1#L286) · List filters | Preview | Not tested | — |
-| [R159](REVIEW.md?plain=1#L287) · Synonyms and contrasts | Preview | Not tested | — |
+| [R157](REVIEW.md?plain=1#L285) · Reusable times | Live | Not tested | — |
+| [R158](REVIEW.md?plain=1#L286) · List filters | Live | Not tested | — |
+| [R159](REVIEW.md?plain=1#L287) · Synonyms and contrasts | Live | Not tested | — |
 | [R16](REVIEW.md?plain=1#L26) · Tap to translate | Partial | **Retest** · [2026-12-26 · Examples passed](test-runs/2026-12-26T053219Z-full.md#R16) | — |
-| [R160](REVIEW.md?plain=1#L288) · Lesson pace | Preview | Not tested | — |
+| [R160](REVIEW.md?plain=1#L288) · Lesson pace | Live | Not tested | — |
+| [R161](REVIEW.md?plain=1#L292) · Home and map | Live | Not tested | — |
+| [R162](REVIEW.md?plain=1#L293) · Learning words | Live | Not tested | — |
+| [R163](REVIEW.md?plain=1#L294) · Rules | Live | Not tested | — |
+| [R164](REVIEW.md?plain=1#L295) · Next steps | Live | Not tested | — |
 | [R17](REVIEW.md?plain=1#L27) · Shared topic screen | Live | **Retest** · [2026-12-26 · Pass](test-runs/2026-12-26T053219Z-full.md#R17) | — |
 | [R18](REVIEW.md?plain=1#L37) · Return from a lesson | Live | **Retest** · [2026-12-26 · Pass](test-runs/2026-12-26T053219Z-full.md#R18) | — |
 | [R19](REVIEW.md?plain=1#L28) · Sprint music | Phone check | **Retest** · [2026-12-26 · Pass](test-runs/2026-12-26T053219Z-full.md#R19) | Device needed |

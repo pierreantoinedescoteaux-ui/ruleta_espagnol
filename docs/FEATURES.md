@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Ritmo 1.59.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Rumbo 1.60.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -306,3 +306,10 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R158. Pin list controls. A category filter cycles through include, exclude and neutral. Apply exclusions to the result, selection and practice pool. Show words first. Keep expressions available. A verb’s word score never grants its conjugations.
 - R159. Show Spanish equivalents with their usage notes without asking for an answer. Accept reviewed equivalents for the exact meaning. Teach contrasting movement verbs together when both are eligible, keeping separate records.
 - R160. Use a single advance preference for feedback and new words. Extend the reading interval on previews. Hold for playback, corrections and real choices, with pause and manual mode everywhere.
+
+## Practice routes · 1.60.0
+
+- R161. Home starts the active lesson or the next foundation in one tap. Keep all conversation subjects accessible from Parler and the map. Give secondary games a shared home under Plus d’activités.
+- R162. Pick one topic for new words, keep it while it has new material and return to Mots after the round. Offer a direct route from Mots and Verbes to learn infinitives independently.
+- R163. Suggest one rule with a bilingual example and direct practice. Reading a rule alone earns no progress.
+- R164. Recommend work on the skill that needs it. Connect verb meaning, conjugation and available examples of the actual practised form. Offer continued practice and an exit.

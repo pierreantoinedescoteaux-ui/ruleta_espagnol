@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Ritmo 1.59.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.60.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -282,7 +282,14 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Everyday vocabulary · 1.60.0
 
-- **R157 · Preview · Reusable times** — Open **Carte**. Find questions and numbers before time. Compare *a la una* and *a las ocho*. After learning the pattern and number, the combination should disappear from new words.
-- **R158 · Preview · List filters** — In **Mes mots → Tous**, scroll, open filters and tap *Verbe* three times. Expect ✓, a red × and a blank. Try excluding your marked words, then review the selection. Marking a verb known leaves its tense medals alone.
-- **R159 · Preview · Synonyms and contrasts** — Expand *comprender*. Read *entender* directly. Check that *llegar* and *ir* are listed as comparisons. An accepted alternative must fit the cue.
-- **R160 · Preview · Lesson pace** — Set automatic advance to three seconds. Compare feedback with a new word, then a four-word page. Open a definition, pause, and try manual mode. An unanswered question must stay put.
+- **R157 · Live · Reusable times** — Open **Carte**. Find questions and numbers before time. Compare *a la una* and *a las ocho*. After learning the pattern and number, the combination should disappear from new words.
+- **R158 · Live · List filters** — In **Mes mots → Tous**, scroll, open filters and tap *Verbe* three times. Expect ✓, a red × and a blank. Try excluding your marked words, then review the selection. Marking a verb known leaves its tense medals alone.
+- **R159 · Live · Synonyms and contrasts** — Expand *comprender*. Read *entender* directly. Check that *llegar* and *ir* are listed as comparisons. An accepted alternative must fit the cue.
+- **R160 · Live · Lesson pace** — Set automatic advance to three seconds. Compare feedback with a new word, then a four-word page. Open a definition, pause, and try manual mode. An unanswered question must stay put.
+
+## Practice routes · 1.60.0
+
+- **R161 · Live · Home and map** — Start or resume from **Accueil**. Open **Parler** and find a topic outside the four original places. See the [journey review](JOURNEYS.md).
+- **R162 · Live · Learning words** — Choose colours in **Mots**, practise and go back. Check the theme stays selected while fresh words remain. Try **Sens des verbes** and compare tense medals before and after.
+- **R163 · Live · Rules** — Open **Règles** and read the example. Start a round directly or open the explanation first. Reading should leave your score alone.
+- **R164 · Live · Next steps** — Try giving the wrong infinitive with the correct ending. Look for an invitation to review meanings. After successful conjugations with examples, try the same forms in sentences.

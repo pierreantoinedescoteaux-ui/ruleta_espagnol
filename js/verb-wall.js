@@ -172,6 +172,10 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
     if(next)host.append(button('verb-continue',next.label,next.run));
     const options=node('div','verb-tools');
     options.append(node('h3',null,'Séances conseillées'));
+    options.append(button('verb-meaning-play','Sens des verbes',()=>{
+      host.closest('dialog')?.close();
+      document.dispatchEvent(new Event('verbvocabulary'));
+    }));
     if(review)options.append(button('all-review','Réviser mes verbes',review));
     const choices=node('div','verb-suggestions');
     for (const c of suggestions) {

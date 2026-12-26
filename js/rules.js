@@ -7,7 +7,7 @@ import { ruleWord } from './rule-words.js';
 import { observe, recordWord } from './review.js';
 import { progressiveHint } from './word-cue.js';
 import { lessons } from './rule-data.js';
-import { ruleGroups, groupRound, otherBase, assessRule, mixedRound, registerRule, ruleRound, ruleStats, ruleExercise, ruleVocabulary, shuffled } from './rule-engine.js';
+import { nextRule, ruleGroups, groupRound, otherBase, assessRule, mixedRound, registerRule, ruleRound, ruleStats, ruleExercise, ruleVocabulary, shuffled } from './rule-engine.js';
 import { voiceInput, pauseVoice } from './voice-input.js';
 import { playAnswer } from './playback.js';
 import { sfx, speak } from './audio.js';
@@ -133,6 +133,15 @@ export function openRules(st,save,id,resume){
   }
   function hub(){
     clear('Règles');
+    const pick=nextRule(st,lessons);
+    const chosen=pick.lesson;
+    const card=add(body,'div','','rule-pick');
+    add(card,'small',pick.weak?'À revoir':pick.practiced?'Continuer':'À découvrir');
+    add(card,'b',chosen.title);
+    add(card,'p',chosen.model.es).lang='es';
+    add(card,'span',chosen.model.fr);
+    button(card,pick.weak?'Réviser':'Pratiquer','quiz-next rule-practice',()=>start(chosen));
+    button(card,'Voir la règle','rule-preview',()=>sheet(chosen));
     const ready=lessons.filter(l=>ruleStats(st,l).level>=2);
     for(const family of ruleGroups){
       const pool=lessons.filter(l=>family.types.includes(l.type));
@@ -141,10 +150,11 @@ export function openRules(st,save,id,resume){
       row.dataset.group=family.id;
       visual(row,pool[0]);
       const copy=add(row,'span');
-      add(copy,'b',family.title);
-      shortList(copy,pool.map(l=>l.short || l.title));
+      add(copy,'b',family.id==='tricks'?'Former des mots':'Choisir le bon mot');
+      add(copy,'small',family.id==='tricks'?'activité → actividad · -ción · -mente':'ser ou estar · por ou para · durée');
       add(row,'span','›','rule-arrow');
     }
+    button(body,'Les '+lessons.length+' règles','quiz-back rule-browse',library);
     if(ready.length>=2)button(body,'Mélanger · '+ready.length,'quiz-next rule-mix',()=>start());
     const attempted=lessons.flatMap(lesson=>lesson.items
       .filter(item=>st.ruleProgress?.[lesson.id]?.[item.id]?.tries)
@@ -181,6 +191,7 @@ export function openRules(st,save,id,resume){
         visual(row,l);
         const copy=add(row,'span');
         add(copy,'b',l.title);
+        add(copy,'small',l.model.es).lang='es';
         if(stats.weak)add(copy,'small',stats.weak+' à revoir');
         row.setAttribute('aria-description',stages[stats.level]);
         const steps=add(row,'span','','rule-meter');

@@ -144,10 +144,16 @@ export function filteredLines(topic,cards,tenses,patterns=[]){
         const subject=SUBJECTS.find(s=>s.f===person);
         for(let variant=0;variant<2;variant++){
           const {before,after,fr,es}=formCue(v,tense,subject,answer,variant);
-          if(!after || !fr || es!==before+answer+after)continue;
+          // A question can start with the inflected form (¿Comes ...?).
+          // Preserve the actual spelling and give every choice the same case.
+          if(!after || !fr || !es)continue;
+          const cap=form=>form[0].toUpperCase()+form.slice(1);
+          const initial=!before || before==='¿' || before==='¡';
+          const show=initial && es===before+cap(answer)+after ? cap : form=>form;
+          if(es!==before+show(answer)+after)continue;
           rows.push({aim:subject.s+' · '+TENSES[tense].fr,sense:keyFor(card),headword:card.es,
-            inf:v.inf,tense,person,answer,before,after,es,fr,frame:before+'@'+after,
-            options:[...new Set([answer,...forms])].slice(0,4)});
+            inf:v.inf,tense,person,answer:show(answer),before,after,es,fr,frame:before+'@'+after,
+            options:[...new Set([answer,...forms].map(show))].slice(0,4)});
         }
       }
     }

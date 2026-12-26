@@ -135,7 +135,7 @@ export function renderContexts(root, requested, st, persist) {
   }
   root.dataset.place=slug;
   root.innerHTML=`<div class="contexts">
-    <header><a href="#plaza" aria-label="Retour à la plaza">${icon('back')}</a>
+    <header><a href="#plaza" aria-label="Retour aux situations">${icon('back')}</a>
       <h1>${place.label}</h1>
       <button class="find-words" aria-label="Ouvrir le carnet de vocabulaire" aria-haspopup="dialog">${icon('book')}</button>
     </header>

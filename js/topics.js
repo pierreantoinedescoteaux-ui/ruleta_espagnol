@@ -113,7 +113,7 @@ export function mountTopics(parent,st,save) {
   parent.replaceChildren();
   parent.classList.add('topic-shelf');
   const header=add(parent,'div','','topic-heading');
-  add(header,'strong','Pratique libre');
+  add(header,'strong',parent.id==='free-topics'?'Thèmes':'Pratique libre');
   const toggle=add(header,'button','Tout voir');
   toggle.setAttribute('aria-expanded','false');
   const strip=add(parent,'div','','topic-strip');

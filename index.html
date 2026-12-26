@@ -55,6 +55,7 @@
 <link rel="stylesheet" href="css/topic-study.css">
 <link rel="stylesheet" href="css/connections.css">
 <link rel="stylesheet" href="css/word-links.css">
+<link rel="stylesheet" href="css/rumbo.css">
 </head>
 <body>
 
@@ -92,7 +93,10 @@
     </header>
   </div>
   <div class="ticket">
-    <div class="today"><span id="score"><i>★</i> <b id="st-xp"></b> XP</span><span id="rank-line"></span><span><b id="st-streak"></b> j de suite</span><span>Record · <b id="st-best"></b></span></div>
+    <div class="goal">
+      <div class="goal-top"><span>Aujourd’hui</span><b id="goal-txt"></b></div>
+      <div class="bar"><i id="goal-bar"></i></div>
+    </div>
     <div class="resume-card">
       <button id="topic-link" aria-haspopup="dialog" hidden><img alt=""><span></span><i aria-hidden="true">›</i></button>
       <button id="next-step" aria-haspopup="dialog"><img alt=""><span><small></small><b></b></span><i aria-hidden="true">▶︎</i></button>
@@ -103,10 +107,6 @@
       <button id="speaking" aria-haspopup="dialog"><img alt="" src="assets/topics/meet.webp"><b>Parler</b></button>
       <button id="rules-open" aria-haspopup="dialog"><img alt="" src="assets/topics/bridge.webp"><b>Règles</b></button>
     </nav>
-    <div class="fast-tools">
-      <button id="btn-play">Roulette</button>
-      <button id="music-sprint" aria-haspopup="dialog">♫ Sprint</button>
-    </div>
     <div id="memory" role="group" aria-label="Mémoire">
       <button id="my-words" aria-haspopup="dialog">
         <svg aria-hidden="true" width="22" height="22"><use href="assets/symbols.svg#book-open"/></svg>Mes mots
@@ -116,8 +116,14 @@
       </button>
       <span class="memory-copy"><small id="memory-size"></small><span id="memory-bar"></span></span>
     </div>
-    <button id="objectives-open" aria-haspopup="dialog">Objectifs · A1 → B1  ›</button>
     <div id="free-topics" role="group" aria-label="Pratique libre"></div>
+    <details id="more-paths">
+      <summary>Plus d’activités</summary>
+    <div class="fast-tools">
+      <button id="btn-play">Roulette</button>
+      <button id="music-sprint" aria-haspopup="dialog">♫ Sprint</button>
+    </div>
+    <button id="objectives-open" aria-haspopup="dialog">Objectifs · A1 → B1  ›</button>
     <section class="extra-sessions" aria-label="Séances guidées">
     <div class="session-hero">
       <button id="session-start" aria-haspopup="dialog"></button>
@@ -127,7 +133,6 @@
     </div>
     <button id="session-review" aria-haspopup="dialog" hidden></button>
     </section>
-    <details id="more-paths"><summary>Carte et lieux</summary>
     <div class="boarding">
       <button id="route-open">
         <img alt="" src="assets/cities/cartagena.webp">
@@ -143,37 +148,31 @@
     </div>
     <div class="boarding situations">
       <a href="#plaza" id="place-open"><img alt="" src="assets/cities/cafe.webp">
-        <span><small>Situations</small><strong id="place-title"></strong></span><span>Lieux ›</span>
+        <span><small>Scènes guidées</small><strong id="place-title"></strong></span><span>Situations ›</span>
       </a>
       <div class="track" id="place-track" aria-hidden="true"></div>
       <div id="place-distance"></div>
       <a id="quick-place" href="#situations/cafe"></a>
     </div>
-    </details>
     <div class="extra-review">
     <button id="repair-review" hidden></button>
     <button id="word-review" hidden></button>
     <button id="btn-review" class="big alt">Erreurs <span id="weak-n" class="pill">0</span></button>
     </div>
-    <div class="goal">
-      <div class="goal-top"><span>Aujourd’hui</span><b id="goal-txt"></b></div>
-      <div class="bar"><i id="goal-bar"></i></div>
-    </div>
-    <p class="due" id="due-line"></p>
+    <div class="today"><span id="score"><i>★</i> <b id="st-xp"></b> XP</span><span id="rank-line"></span><span><b id="st-streak"></b> j de suite</span><span>Record · <b id="st-best"></b></span></div>
+      <p class="due" id="due-line"></p>
+    </details>
   </div>
 </section>
 <dialog class="lex-quiz" id="speech-shelf" aria-label="Parler">
   <header><strong>Parler</strong><button aria-label="Fermer">×</button></header>
   <div class="quiz-body">
-    <button id="meeting-start"><img alt="" src="assets/topics/meet.webp"><span>Se revoir</span><i aria-hidden="true">›</i></button>
+    <h3>Dialogues par thème</h3>
+    <div class="talk-links"></div>
+    <a href="#plaza" class="quiz-back">Toutes les situations ›</a>
+    <h3>Parcours en phrases</h3>
     <div id="cali-route" role="group" aria-label="Parcours en phrases"></div>
-    <h3>Dialogues</h3>
-    <div class="talk-links">
-      <button data-say="coffee"><img alt="" src="assets/topics/coffee.webp">Café</button>
-      <button data-say="run"><img alt="" src="assets/topics/run.webp">Course</button>
-      <button data-say="feel"><img alt="" src="assets/topics/feel.webp">Émotions</button>
-    </div>
-    <a href="#plaza" class="quiz-back">Explorer la plaza ›</a>
+    <button id="meeting-start"><img alt="" src="assets/topics/meet.webp"><span>Se revoir</span><i aria-hidden="true">›</i></button>
   </div>
 </dialog>
 <dialog id="drill"></dialog>
@@ -181,7 +180,9 @@
   <div id="town-world"></div>
   <div class="ticket">
     <a class="home-link" href="#accueil">‹ Accueil</a>
-    <h2>La plaza</h2>
+    <h2>Situations</h2>
+    <div class="all-talk"></div>
+    <h3>Scènes guidées</h3>
     <div class="streets"></div>
     <button id="btn-cafe" aria-haspopup="dialog"><span><small>CARTAGENA · 5 PHRASES</small><strong>Commande guidée</strong></span><span id="cafe-status"></span></button>
     <button id="stories" class="big alt" aria-haspopup="dialog">Histoires</button>
@@ -390,11 +391,11 @@
 </section>
 
 <nav class="tabs" id="tabs" aria-label="Navigation principale">
-  <a href="#accueil" data-v="home" aria-label="Accueil" title="Accueil"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#house"/></svg></a>
-  <a href="#carte" data-v="map" aria-label="Carte" title="Carte"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#map-trifold"/></svg></a>
-  <a href="#lexique" data-v="lexicon" aria-label="Lexique" title="Lexique"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#book-open"/></svg></a>
-  <a href="#erreurs" data-v="errors" aria-label="Erreurs" title="Erreurs"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#arrow-counter-clockwise"/><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M14 9v5"/><circle cx="14" cy="18" r="1.35" fill="currentColor"/></svg></a>
-  <a href="#reglages" data-v="settings" aria-label="Réglages" title="Réglages"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#gear-six"/></svg></a>
+  <a href="#accueil" data-v="home" aria-label="Accueil" title="Accueil"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#house"/></svg><span>Accueil</span></a>
+  <a href="#carte" data-v="map" aria-label="Carte" title="Carte"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#map-trifold"/></svg><span>Carte</span></a>
+  <a href="#lexique" data-v="lexicon" aria-label="Lexique" title="Lexique"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#book-open"/></svg><span>Lexique</span></a>
+  <a href="#erreurs" data-v="errors" aria-label="Erreurs" title="Erreurs"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#arrow-counter-clockwise"/><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M14 9v5"/><circle cx="14" cy="18" r="1.35" fill="currentColor"/></svg><span>Erreurs</span></a>
+  <a href="#reglages" data-v="settings" aria-label="Réglages" title="Réglages"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#gear-six"/></svg><span>Réglages</span></a>
 </nav>
 
 <script type="module" src="js/app.js"></script>

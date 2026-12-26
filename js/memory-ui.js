@@ -51,6 +51,10 @@ export function setupMemory(st,save,conjugate){
   }
   function openWords(initial){
     const {dialog,body}=shell('Mes mots','free-book my-words');
+    if(initial?.back)dialog.querySelector('header [aria-label="Fermer"]').onclick=()=>{
+      dialog.close();
+      initial.back();
+    };
     const tools=add(body,'div','','words-tools');
     const views=add(tools,'div','','words-view');
     views.setAttribute('role','group');
@@ -255,7 +259,11 @@ export function setupMemory(st,save,conjugate){
       };
       practise.hidden=!items.length;
       const studyPool=view==='seen' && !narrowed && !search.value.trim() ? fresh.map(row=>row.card) : [];
-      practise.onclick=()=>{dialog.close();start({...memoryPack(st,items,'Mes mots'),studyPool})};
+      practise.onclick=()=>{
+        dialog.close();
+        const verbs=rows.every(row=>row.pos==='Verbe' && !row.card.es.includes(' '));
+        start({...memoryPack(st,items,'Mes mots'),studyPool,...(verbs?{infinitives:true,rows:[],social:[]}:{})});
+      };
       sprint.hidden=editing || !sprintAvailability(items,st).available;
       sprint.onclick=()=>{dialog.close();openSprint({title:'Mes mots',items,studyPool},st,save)};
       list.replaceChildren();
@@ -383,16 +391,16 @@ export function setupMemory(st,save,conjugate){
   }
   document.getElementById('memory-open').onclick=open;
   document.getElementById('my-words').onclick=openWords;
-  function review(){
+  function review(back){
     const {items}=memorySnapshot(st);
     const ready=items.filter(c=>!resting(st,c) && !knownCombination(st,c));
-    if(items.length)start(memoryPack(st,ready.length?ready:items));
-    else openWords();
+    if(items.length)start({...memoryPack(st,ready.length?ready:items),back});
+    else openWords({back});
   }
-  function reviewVerbs(){
+  function reviewVerbs(back){
     const items=verbVocabulary(st);
-    if(items.length)start({...memoryPack(st,items,'Verbes · vocabulaire'),rows:[],social:[]});
-    else openWords({view:'all',pos:'Verbe'});
+    if(items.length)start({...memoryPack(st,items,'Sens des verbes'),infinitives:true,rows:[],social:[],back});
+    else openWords({view:'all',pos:'Verbe',back});
   }
   return {refresh,open,openWords,review,reviewVerbs};
 }

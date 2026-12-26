@@ -6,7 +6,7 @@ import { uniqueCards, topics } from './catalog.js';
 import { collections, facets, metadata } from './taxonomy.js';
 import { pauseVoice } from './voice-input.js';
 import { speak, hasVoice } from './audio.js';
-import { createCard, updateNotebook } from './notebook.js';
+import { classes, createCard, updateNotebook } from './notebook.js';
 import { wordHints } from './word-hints.js';
 import { eyeButton, masteryButton } from './known.js';
 import { lookupWords } from './lookup-index.js';
@@ -57,8 +57,8 @@ export function setupLookup(st,persist,pauseMic) {
   type.name='lookup-pos';
   type.setAttribute('aria-label','Type de mot');
   type.add(new Option('Type',''));
-  const types=new Set(cards().map(card=>card.pos || metadata(card).pos));
-  for(const pos of [...types].filter(Boolean).sort((a,b)=>a.localeCompare(b,'fr')))type.add(new Option(pos,pos));
+  const types=[...classes,'Verbe conjugué'].sort((a,b)=>a.localeCompare(b,'fr'));
+  for(const pos of types)type.add(new Option(pos,pos));
   controls.append(type);
   const applied=()=>{
     if(frequency.value || pos.active())box.opener?.dispatchEvent(new Event('studyhelp'));

@@ -1,3 +1,6 @@
+import { verbTransfer } from './transfer.js';
+import { memoryPack } from './memory.js';
+import { unitPath } from './unit-path.js';
 import { feedbackTools, tagFeedback, connectNotebook } from './feedback.js';
 import { reviewFormat } from './adaptive-review.js';
 import { openMeeting } from './meeting.js';
@@ -8,7 +11,7 @@ import { suggest } from './coach-ui.js';
 import { showPath, openPath } from './path-ui.js';
 import { topicPlan, rulePlan } from './next-step.js';
 import { topicArt } from './topic-art.js';
-import { openWordReview } from './free.js';
+import { openWordReview, openFree } from './free.js';
 import { sizeFor as passSize } from './guided-pass.js';
 import { openRules } from './rules.js';
 import { setupLookup } from './lookup.js';
@@ -30,7 +33,7 @@ import { cheer, recordings } from './rewards.js';
 import { stopVoice } from './voice-input.js';
 import { renderContexts } from './contexts.js';
 import { studyCards } from './study-cards.js';
-import { openWordHome } from './word-home.js';
+import { conversationShelves, conversationMenu, openWordHome } from './word-home.js';
 import { setupMemory } from './memory-ui.js';
 import { dueWords, recordWord } from './review.js';
 import { openRecall, openRepairs } from './recall.js';
@@ -72,13 +75,26 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   const shelf=$('speech-shelf');
   const startMeeting=()=>openMeeting(st,persist);
   $('meeting-start').onclick=()=>{shelf.close();startMeeting()};
-  $('speaking').onclick=()=>shelf.showModal();
+  function conversations(inShelf){
+    const host=document.querySelector(inShelf?'.talk-links':'.all-talk');
+    const rows=conversationShelves(st);
+    conversationMenu(host,inShelf?rows.slice(0,4):rows,id=>{
+      if(inShelf)shelf.close();
+      openTopicById(id,st,persist,'talk');
+    });
+  }
+  $('speaking').onclick=()=>{conversations(true);shelf.showModal()};
   shelf.querySelector('header button').onclick=()=>shelf.close();
-  for(const link of shelf.querySelectorAll('[data-say]'))link.onclick=()=>{
-    shelf.close();
-    openPractice(link.dataset.say,st,persist,'talk');
-  };
   const memory=setupMemory(st,persist,verbs=>startGame(false,null,null,null,verbs));
+  document.addEventListener('verbvocabulary',()=>memory.reviewVerbs(chooseTense));
+  document.addEventListener('wordbook',()=>memory.openWords());
+  document.addEventListener('studyunit',({detail})=>{
+    openTopicById(detail.id,st,persist,detail.talk?'talk':'guided');
+  });
+  document.addEventListener('studyform',({detail})=>{
+    const plan=verbPlan(st,detail.inf,detail.tense || 'pres');
+    if(plan)repeatDrill(plan);
+  });
   $('memory-play').onclick=()=>openWordHome(st,persist,memory);
   function refreshReview() {
     if (sceneView==='home' || sceneView==='done') renderGoal();
@@ -137,7 +153,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   const VIEWS = { recherche:'search', plaza: 'town', lexique: 'lexicon', carte: 'map', rondes: 'map', accueil: 'home', jouer: 'play', fin: 'done', erreurs: 'errors', reglages: 'settings' };
   const music = $('plaza-music');
   const world = $('world');
-  let sceneView;
+  let sceneView,animation;
   function quiet() {
     stopPlazaMusic();
     music.setAttribute('aria-pressed','false');
@@ -248,7 +264,12 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     document.body.classList.toggle('playing', v === 'play' || v === 'done');
     if (v === 'home') { renderHome(); refreshReview(); }
     if (v === 'done') renderGoal();
-    if (v === 'town') { cafeStatus(); $('st-xp').textContent = st.xp; }
+    if(v==='town' || v==='done'){
+      animation??=import('./plaza.js').then(module=>module.mount($('plaza'))).catch(()=>{
+        $('plaza').hidden=true;
+      });
+    }
+    if (v === 'town') { conversations(false);cafeStatus(); $('st-xp').textContent = st.xp; }
     switchVenue(v);
     if (v === 'errors') renderErrors();
     if (v === 'settings') renderSettings();
@@ -396,8 +417,10 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       const i=Math.floor(n/4), j=n%4;
       return showGoal(units[i].rounds[j]?.title || 'Défi · '+units[i].title,landmark(i),()=>startCourse(i,j),done?'Rejouer':'Reprendre');
     }
-    const first=topicPlan(st,topicEntry('run',st,persist),{mode:'words',guided:true});
-    if(first)showTopic(first,'Pratiquer');
+    const path=unitPath(st).filter(row=>row.kind==='topic' && !row.id.startsWith('mine:'));
+    const next=path.find(row=>!row.medal) || path.find(row=>row.medal<3) || path[0];
+    const first=next && topicPlan(st,topicEntry(next.id,st,persist),{mode:'words',guided:true});
+    if(first)showTopic(first,next.progress?'Reprendre':'Commencer');
     else action.hidden=true;
   }
   function renderGoal() {
@@ -1020,6 +1043,27 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     action('Choisir un autre exercice',()=>openDrill(st,continueWith));
   }
 
+  function addTransfer(){
+    const {missed,rows,items}=verbTransfer(st,game.attempts);
+    if(!missed.length && !rows.length)return;
+    const actions=$('verb-followup') || document.createElement('div');
+    if(!actions.id){actions.id='verb-followup';$('btn-home').after(actions)}
+    const go=document.createElement('button');
+    go.type='button';
+    if(missed.length){
+      go.textContent='Revoir les infinitifs · '+missed.length;
+      go.onclick=()=>returnToPractice(()=>openWordReview(st,persist,missed,'Sens des verbes'));
+    }else{
+      go.textContent='Essayer en phrases';
+      go.onclick=()=>returnToPractice(()=>{
+        const pack={...memoryPack(st,items,'Verbes en phrases'),rows,social:[]};
+        openFree(pack.id,st,persist,'full',pack,{manual:true,limit:Math.min(rows.length,st.settings.spins)});
+      });
+    }
+    go.className='verb-transfer';
+    actions.prepend(go);
+  }
+
   function finish() {
     $('verb-followup')?.remove();
     renderDots();
@@ -1060,9 +1104,13 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       const {drill:plan,infinitives}=game;
       $('btn-again').onclick = () => plan ? repeatDrill(plan) : startGame(false,null,null,null,infinitives);
     }
-    const acc = Math.round(((game.drill?.assessment ? game.res.filter(g=>g===3).length : good) / game.len) * 100);
+    const measured=forgotten && !game.course && !game.trip
+      ? game.attempts.filter(attemptsForm).map(row=>row.grade) : game.res;
+    const errors=measured.filter(g=>game.drill?.assessment ? g<3 : g<=1).length;
+    const acc=measured.length ? Math.round(100*(measured.length-errors)/measured.length) : 0;
     const gate = good >= 4 && (game.course?.j === 3 || game.trip?.j === 2);
     const place = game.course?.i ?? game.trip?.i ?? 0;
+    if(!game.course && !game.trip && !resume)addTransfer();
     world.dataset.city = place;
     world.dataset.points = good;
     world.dataset.gate = String(gate);
@@ -1070,9 +1118,9 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     $('done-gloss').textContent = gate ? 'Défi réussi · ' + (game.course ? cities[place] : chapters[place].name)
       : acc >= 90 ? 'Génial !' : acc >= 70 ? 'Bravo !' : acc >= 40 ? 'En bonne voie !' : 'Courage !';
     $('done-xp').textContent = game.xp;
-    $('done-acc').textContent = acc + '%';
+    $('done-acc').textContent = measured.length?acc+'%':'—';
     $('done-combo').textContent = game.best;
-    $('done-miss').textContent = game.res.filter(g=>game.drill?.assessment ? g<3 : g<=1).length;
+    $('done-miss').textContent = errors;
     game = null;
     finished = true;
     location.hash = '#fin';
@@ -1357,7 +1405,4 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   setupLookup(st,persist,pauseMic);
   $('feedback-settings').append(feedbackTools($('v-settings')));
   route();
-  import('./plaza.js').then(module => module.mount($('plaza'))).catch(() => {
-    $('plaza').hidden = true;
-  });
 }

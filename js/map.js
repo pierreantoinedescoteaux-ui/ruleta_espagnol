@@ -1,3 +1,4 @@
+import { multiSelect } from './filter-menu.js';
 import { courseProgress, units } from './course.js';
 import { passedRound } from './store.js';
 import { showTable } from './verb-sheet.js';
@@ -53,7 +54,7 @@ function overview({current:step, scores}, labelsByCity=units) {
       style="left:${100 * x / 400}%;top:${100 * y / 426}%">${stamp(i, "city-stamp")}
       <span>${name}<small>${labelsByCity[i].title}</small></span></button>`).join('');
   return `<header class="atlas" id="atlas">
-    <div><h1>Colombie</h1><a href="#plaza">Plaza</a></div>
+    <div><h1>Colombie</h1><a href="#plaza">Situations</a></div>
     <nav class="geography" aria-label="Colombie continentale · choisir une ville">
       <img class="relief" width="1000" height="1065" src="assets/terrain.webp" alt="">
       <svg viewBox="0 0 400 426" aria-hidden="true">
@@ -270,13 +271,13 @@ export function renderUnitMap(st,select,chooseTense,view){
   // repaint this view without triggering the router that normally moves it.
   const search=map.querySelector('#app-search');
   const rows=unitPath(st);
-  const {groups,next,shown}=routeView(rows,view.filter);
+  const {groups,next,shown}=routeView(rows,view.filter,view.omit);
   const current=next?.city ?? groups.findIndex(g=>g.units.length);
   const scores=groups.map((g,i)=>rows.some(r=>r.city===i && r.medal<3)?0:4);
   map.innerHTML=overview({current:Math.max(current,0)*4,scores},groups)+
     `<div class="map-head unit-head">
       <button id="map-top" aria-label="Revenir à la carte">↑ Carte</button>
-      <select aria-label="Filtrer les unités"><option value="all">Toutes</option><option value="new">Sans médaille</option><option value="unfinished">À finir</option></select>
+      <select name="map-filter" aria-label="Filtrer les unités"><option value="">Toutes</option><option value="topic">Thèmes</option><option value="skill">Conjugaison</option><option value="started">En cours</option><option value="new">Sans médaille</option><option value="unfinished">À finir</option><option value="gold">Or</option></select>
       <button id="map-resume">Suite ↓</button>
     </div>
     <details class="map-key"><summary>Mes médailles · ${rows.filter(r=>r.medal).length} / ${rows.length}</summary>
@@ -288,15 +289,15 @@ export function renderUnitMap(st,select,chooseTense,view){
   if(search)map.querySelector('.atlas > div').append(search);
   const controls=map.querySelector('.unit-head');
   const filter=controls.querySelector('select');
-  filter.value=view.filter;
-  filter.onchange=()=>{
-    view.filter=filter.value;
+  const picker=multiSelect(filter,view.filter,(values,omit)=>{
+    view.filter=values;
+    view.omit=omit;
     view.anchor=null;
     renderUnitMap(st,select,chooseTense,view);
-    const field=map.querySelector('.unit-head select');
+    const field=map.querySelector('.unit-head .verb-select');
     field.focus({preventScroll:true});
     field.closest('.unit-head').scrollIntoView({block:'start'});
-  };
+  },document,{direct:true,tri:true,excluded:view.omit});
   function jump(el,block='center'){
     if(!el)return;
     if(el.closest('details'))el.closest('details').open=true;
@@ -357,5 +358,5 @@ export function renderUnitMap(st,select,chooseTense,view){
   const resume=controls.querySelector('#map-resume');
   resume.disabled=!next;
   resume.onclick=()=>jump(targets.get(next.id));
-  if(view.anchor)jump(targets.get(view.anchor) || targets.get(next?.id) || filter);
+  if(view.anchor)jump(targets.get(view.anchor) || targets.get(next?.id) || picker.button);
 }

@@ -19,7 +19,7 @@ import { keyFor, saved, starButton } from './stars.js';
 import { names, directions, translateQuiz } from './directions.js';
 import { wordGroups } from './word-building.js';
 import { topics, uniqueCards } from './catalog.js';
-import { mountTopics, openTopic, hasTopic, mountRelated } from './topics.js';
+import { openTopic, hasTopic, mountRelated } from './topics.js';
 import { sprintAvailability } from './sprint-plan.js';
 import { openSprint } from './sprint.js';
 import { evidenceFor, memoryBand, sprintReady, practiceWords } from './review.js';
@@ -309,6 +309,11 @@ export function renderLexicon(st, persist) {
     </div>
     <h2 aria-live="polite"></h2>
     <div class="lex-results"></div>`;
+  if(!selected && !section){
+    const words=el('button','Mes mots','lex-owned');
+    words.onclick=()=>document.dispatchEvent(new Event('wordbook'));
+    root.querySelector('header').append(words);
+  }
   const titleRule=topicRule(base?.title);
   if(titleRule || (!selected && (!section || state.section===8))){
     root.querySelector('header').append(ruleButton(progress,saveProgress,titleRule,titleRule?'Pratiquer la règle':'Règles'));
@@ -472,9 +477,7 @@ export function renderLexicon(st, persist) {
       if (section) {
         for (let i = state.section; i < end; i++) results.append(topicLink(topics[i], i, open));
       } else {
-        const tiles=el('div','');
-        mountTopics(tiles,progress,saveProgress);
-        results.append(soundLink(),tiles);
+        results.append(soundLink());
         const drafts=progress.notebook.drafts || [];
         if (groups.length || drafts.length) {
           const shelf = el('section','','personal-shelf');

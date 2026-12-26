@@ -195,3 +195,10 @@ export function otherBase(task,input,catalog){
     (checkWord(input,{es:c.answer})==='exact' ||
       checkWord(input,{es:item.prompt.replace('___',c.answer)})==='exact'));
 }
+
+// A known pattern with a live mistake outranks a new one. Rotate on
+// first success, with the rule book as an explicit way to choose a lesson.
+export function nextRule(st,lessons){
+  return lessons.map(lesson=>({lesson,...ruleStats(st,lesson)})).sort((a,b)=>
+    b.weak-a.weak || a.level-b.level || a.practiced-b.practiced)[0];
+}

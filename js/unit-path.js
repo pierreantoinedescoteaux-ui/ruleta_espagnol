@@ -1,3 +1,4 @@
+import { accepts } from './filter-menu.js';
 // The map projects live topic awards and verb cells. Its positions are never
 // written to a save. Existing catalog IDs stay stable as the route changes.
 import { focus, skillBoard } from './drill.js';
@@ -96,8 +97,10 @@ export function unitPath(st){
   return orderUnits(rows);
 }
 
-export function routeView(rows,filter='all'){
-  const shown=rows.filter(r=>filter==='new'?r.medal===0:filter==='unfinished'?r.medal<3:true);
+export function routeView(rows,filter='all',omit=[]){
+  const include=Array.isArray(filter)?filter:filter==='all'?[]:[filter];
+  const shown=rows.filter(r=>accepts(key=>key==='new'?r.medal===0:key==='unfinished'?r.medal<3:
+    key==='started'?!!r.progress:key==='topic'||key==='skill'?r.kind===key:key==='gold' && r.medal===3,include,omit));
   const groups=chapters.map((title,i)=>{
     const units=shown.filter(r=>r.city===i);
     return {title,units,main:units.filter(r=>!r.extra),extra:units.filter(r=>r.extra)};

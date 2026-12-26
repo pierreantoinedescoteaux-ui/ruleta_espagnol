@@ -228,4 +228,8 @@ R156 verb-credit verb-round @verb_resume
 R157 time-parts discovery unit-path @unit_routes
 R158 filters strength @signed_filters @shared_mastery @frequency_browse
 R159 discovery meaning-map @meaning_map @meaning_answers
-R160 advance-policy advance @express_words
+R160 advance-policy advance @express_words @practice_routes
+R161 journeys unit-path @practice_routes @compact_navigation @unit_routes
+R162 journeys filters strength @practice_routes @memoria
+R163 journeys rule-engine @practice_routes @claves
+R164 journeys verb-credit verb-examples @express_words @verb_resume
