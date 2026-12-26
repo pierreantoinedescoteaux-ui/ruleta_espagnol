@@ -1,5 +1,20 @@
 # How Ruleta chooses the next exercise
 
+## Targeted practice · 1.57.0
+
+- **✓ Assez bien** keeps the three-day placement below. **✓✓ Maîtrisé** gives a personal placement of 100% with a check in 30 calendar days. The latter can finish Bronze. Later tiers retain their independent practice requirements. Tap the same mark again to undo it or the other mark to switch. Neither click writes a successful recall or earns XP. Earned medals stay in place.
+- A correct target in an otherwise wrong sentence can advance a unit. For *¿Cuándo vuelves a Cali?*, a clear error in *vuelves* goes to *volver*, present, *tú*. On an ambiguous substitution the learner can mark the differing part for review. A direct French prompt hint makes that meaning assisted. Revealing dialogue choices or resuming a previously assisted dialogue turn protects the entire reply. Grey dots open a dictionary search.
+- Three independent word recalls plus three correct uses in context rest a meaning for seven days or until its later scheduled review. Store at most three per counter, once per answer. A real miss or direct help clears the runs. A practice hint cannot create a success. Active targets leave guided acquisition while other targets remain. Deliberate review can still reach them.
+- Below the lower pace threshold, default 60%, prioritize review. In a dialogue, prioritize repair on an actual miss. An assisted replay does not undo an existing unlock. The cumulative scenario score measures progress over time. A normal guided group uses its own 80% recognition and 75% recall thresholds. The first repair can advance automatically. A single-word follow-up after repeated errors waits for input or a deliberate skip. It adds no separate scored turn.
+- The map uses saved membership. A partial topic displays the number seen over its current cumulative tier total. The existing numeral is the earned medal. Partial grammar progress uses the verb cell percentage.
+
+## Familiar words and discovery · 1.56.1 baseline
+
+- **Je connais** (now ✓ Assez bien) sets provisional strength to 60% for a new meaning. Opening or ticking a word never earns XP, a medal, or Sprint eligibility. The first check is scheduled for the start of the third following calendar day. A later earned date or an outstanding lapse takes priority. Untick to undo placement. Actual study evidence stays.
+- A first genuine lapse on a self-placed word brings it back for recall at 40%. At the configured miss threshold (default two), return to choices. Placement follows the meaning across topics. Guided passes drop unattempted familiar words without adding them to the correct count. Explicit practice can still target familiar words.
+- **⚡ Nouveaux mots** in a subject book or Mes mots filters the current selection down to unintroduced meanings. Take at most the session length, show up to four with French prompts together and use Quiz or De mémoire. The next batch rechecks eligibility. Keep the guided bookmark. Words actually presented are seen even if the learner leaves early.
+- The multiplier changes the delay after a correct answer only. Start each run at ×1, add 0.25 on success up to ×4, subtract 0.5 on failure down to ×1. A three-second delay becomes 0.75 seconds at ×4. Leave preview time, speech, manual advance and mistakes at their usual settings. No accelerated delay below 0.5 seconds. The usual input rules and word scoring apply.
+
 **Ritmo 1.45.0** · [Try these changes](REVIEW.md#third-phone-review--ritmo-1440) · [Product checks](FEATURES.md)
 
 ## Selecting and resuming

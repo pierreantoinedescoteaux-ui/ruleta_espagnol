@@ -1,5 +1,9 @@
 # Ruleta roadmap
 
+**[1.57.0 private preview · R137–148](REVIEW.md#targeted-practice--1570)** · Two expanded books, help in French prompts, target scoring, two placement strengths, map progress and frequency filters. Next, check the assisted replies and focused retries on a phone. [Rules](MECHANISMS.md) · [Open checks](BACKLOG.md)
+
+**[R135–136 preview](MECHANISMS.md)** · Try checking familiar meanings on introduction and learning only new vocabulary in Quiz or De mémoire. Keep the existing conjugation roulette and guided progression. Verify pace and comfort on Android before changing defaults.
+
 **1.55.0 preview · [R134](CATEGORY-WAVE.md).** Twelve broader books and ten new ways to answer the feelings question. Next, assess whether learners want deeper coverage in a given topic. Validate individual situation and dialogue roles before expanding them.
 
 **[Public release • Ritmo 1.54.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**

@@ -64,3 +64,18 @@ Only the ranking command needs those private datasets. It prints their fingerpri
 ## Test record · 2026-12-23
 
 The [full run](test-runs/2026-12-23T225342Z-full.md) passed all 132 code suites and 69 of 71 browser flows. Both failing browser assertions still expected seven birds. The new checks compare all 14 birds with the catalog, check each gender including *el águila*, and verify the three Bronze insect choices. The [focused rerun](test-runs/2026-12-23T225604Z-focused.md) passed all nine relevant suites and eight browser flows on the same app fingerprint. Physical phone feedback is separate.
+
+## Questions and complements · 1.57.0
+
+The [reviewed input](../data/questions-pronouns.json) adds 30 distinct practice meanings with two Spanish and French examples each. The course moves from 2,273 to 2,303 unique cards. Of those 30, two match dictionary entries (*conmigo* and *contigo*) and 28 are course edits. Seven additional placements reuse existing cards and their histories. Use the batch ID `ritmo-157-questions` to trace these additions.
+
+| Book | Prior cards | Existing cards reused | New meanings | Current cards | Practice sentences |
+|---|---:|---:|---:|---:|---:|
+| Poser des questions | 10 | 5 | 18 | 33 | 56 |
+| Les pronoms compléments | 10 | 2 | 12 | 24 | 36 |
+
+**Check the result.** Open the book, filter Bronze, then return to all levels and select **Pratiquer les ajouts**. A new Bronze contains 20 targets in either book. A previously started eight-target Bronze keeps eight. The remaining additions enter later or supplementary sections. The targeted shortcut includes the new cards only.
+
+**Review notes.** Compare ownership (*¿De quién es este morral?*) and recipient (*¿A quién le mando la foto?*). Contrast *Se lo presto a Ana* with *Se las doy mañana*. A duplicate *para mí* was caught and reused. A question containing an unsupported lookup was replaced. Check each clitic in its actual sentence and keep duration questions out of duration answer slots. Cross-checks include Heure et durée, Nombres et quantités, Randonnée en groupe and Parler des autres. All six groups passed review. The existing role bindings and scenario templates are unchanged.
+
+These are vocabulary and phrase books. They use the existing illustrations, speech and rewards. This batch adds no locations, actors, recorded lines or dialogue roles. Rerun the category-wave suite, the compiler and the content review when changing the source.

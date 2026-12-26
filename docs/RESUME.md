@@ -1,5 +1,9 @@
 # Resume Ruleta
 
+**1.57.0 private preview · [R137–148](REVIEW.md#targeted-practice--1570)** · Build 16660a5 on feature/atlas-carnet. [Full rerun · 2026-12-26](test-runs/2026-12-26T035219Z-full.md) passed all 136 Node suites and 76 mobile browser flows after correcting center taps on narrow books and the distinction between a guided replay and a miss. The staged preview picked up an earlier test profile and saved independently. New personal route /avance/ includes the quick practice modes and can copy /rapide/, /connu/, /vocabulaire/ or /cadence/ on first visit. Public main stays on 1.54.0. [Coverage](CATEGORY-WAVE.md#questions-and-complements--1570) · [Rules](MECHANISMS.md) · [Frequency](FREQUENCY.md). Use the review log for the next physical phone checks. The 1.57 books have 2,303 distinct course cards across the catalog. The discovery database needs a refresh before the next import.
+
+**Previous 1.56.1 · [R135 and R136](REVIEW.md#faster-vocabulary--1560) private preview.** The earlier `/rapide/` build includes both features. First launch can copy the earlier `/connu/`, `/vocabulaire/` or `/cadence/` preview on the same origin. Each writes to a separate save. Public 1.54.0 stays unchanged. [Placement and speed rules](MECHANISMS.md).
+
 **1.55.0 private preview · R134.** [Expanded books and exact sources](CATEGORY-WAVE.md) on feature/atlas-carnet. 2,273 distinct practice cards. Review *Émotions*, *Sports et jeux* and *Animaux de Colombie* via the book button. Browser route `/vocabulaire/` has separate storage. The 1.54.0 discovery snapshot predates these changes. Refresh it for future sourcing.
 
 **[Ritmo 1.54.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Release checks](DELIVERY.md) · [Product requirements](FEATURES.md) · [Selection guide](MECHANISMS.md). The release on main at `3a09bf2` replaces 1.51.0 on the same origin. The earlier /cadence/ trial uses a separate save.

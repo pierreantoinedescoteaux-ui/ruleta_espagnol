@@ -270,3 +270,18 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R135. The check in the book, Mes mots and new-word introductions marks a specific sense familiar across subjects. Start at a provisional 60% with recall in three days. Retain stronger real evidence and outstanding mistakes. Never award recall, a medal, XP or Sprint from a mark. Skip pending guided targets, allow undo and restore recognition after repeated misses.
 
 - R136. Offer an explicit new-word run in Mes mots and unit books. Use the visible filters and shared sense history. Introduce up to four at a time, once per sense, capped by the normal session length. Reuse word feedback, scoring and later review. Increase the rate of correct-answer feedback up to ×4, slow down after misses and retain pauses, manual advance and normal teaching time. Leave the guided bookmark alone.
+
+## Practice based on the word you meant · 1.57.0
+
+- R137. Expand thin, open-ended sets. The two books reuse existing meanings and preserve a started tier. Verify the counts, previews and links in [Category practice](CATEGORY-WAVE.md). Subject pronouns remain a closed set.
+- R138. In French recall and dialogue prompts, touch a reliable match to hear the actual Spanish form. Preserve the draft. A lookup is help for that meaning. Offer a dictionary search for unmatched content words. Do not guess a Spanish meaning for an ambiguous search.
+- R139. Credit an exact question word in a reliably aligned sentence even when a supporting verb is wrong. Keep a clear path to **Je ne savais pas** after the attempt. Retain editable corrections, preserve negation and avoid inventing form grades in an unaligned paraphrase.
+- R140. Two mutually exclusive choices share the same meaning key across books and introductions. ✓ keeps R135. ✓✓ postpones the first check for 30 days and may count toward Bronze. Only genuine production unlocks recall evidence, XP and Sprint. Undo restores underlying evidence. Leave earned medals intact.
+- R141. At three unassisted word successes plus three in context, rest that meaning for at least seven calendar days. Choices and mere exposure do not count. A lapse or direct help resets the runs. In guided practice leave current active targets out while working on the remaining ones.
+- R142. Prioritize review below the configured lower boundary (60% by default) even if new vocabulary is available. Guided series use their own stricter passing goals. A missed dialogue suggests repair. An assisted replay alone preserves the next earned step. Keep the option to finish.
+- R143. Count only attempted items. A focused retry after two unambiguous mistakes must expose its input, accept the single word and leave the source score unchanged. A placement skip removes the unanswered turn from the denominator.
+- R144. The path shows attempts and tier coverage before a medal, with the saved tier size. A new topic has no progress marker. Verb stops use the shared skill score.
+- R145. Preserve the colour target and accept *zapatos* for *chaussures* in the reviewed clothing pattern. Explain *tenis*. Check a different colour and the sport as counterexamples. A shared spelling never merges the two meanings.
+- R146. Explain *llegar* and *llevar* when one corresponding form replaces the other. Keep ordinary spelling correction elsewhere.
+- R147. The entire verb summary toggles, including the written headword. The separate table button still opens a table.
+- R148. Offer a stable external [usage rank](FREQUENCY.md) and bands in A–Z, Lexique, Mes mots and Dico. Respect existing filters, duplicates by meaning and unranked words.

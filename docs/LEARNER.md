@@ -1,5 +1,8 @@
 # Learner decisions
 
+- Let me place familiar words before practice. ✓ means I know it fairly well and ✓✓ means I consider it mastered. Concentrate on the remaining targets. Count what I actually tried. Show partial progress on the map and offer review first after a difficult round.
+- In a sentence, help with the word I touch. Grade only what can be identified. Keep *cuándo* when I miss *vuelves* in the Cali prompt. Offer an explicit way to acknowledge a genuine miss. Keep footwear separate from the sport in *tenis*. Use external Spanish usage for frequency filters.
+
 - Prioritize playable vocabulary in current categories. Rank shortlists with external Spanish frequencies. Split adjectives and adverbs by communicative use. Prefer fewer than 20 relevant senses to padding. Extend dialogues only where the exact forms and both translations fit. See [R134](CATEGORY-WAVE.md).
 
 - Collect reversible discovery metadata for the full existing corpus when scripting makes that inexpensive. Keep review thresholds stricter for publishing, scoring and lesson changes. Distinguish offline coverage from usable live content.
