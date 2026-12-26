@@ -1,4 +1,4 @@
-# Daily practice in Ruleta 1.60
+# Daily practice in Ruleta
 
 [Try it](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) · [Phone checks R157–164](REVIEW.md#everyday-vocabulary--1600) · [Scoring](MECHANISMS.md)
 
@@ -8,14 +8,16 @@
 
 ## Which route fits today?
 
-Count taps from **Accueil** to the destination named below. The counts include opening a native list and choosing a value. They exclude scrolling, answering and any review of missing prerequisites.
+Count taps from **Accueil** to the destination named below. Counts include validating a multi-selection. [Screens for 1.62](WORDS.md). They exclude scrolling, answering and any review of missing prerequisites.
 
 | Goal | Route | Taps |
 |---|---|---:|
 | Keep going | Commencer or Reprendre | 1 |
 | Read scores or change several words | Mes mots | 1 to the list |
-| Get new words in the suggested theme | Mots → Quiz · nouveaux mots | 2 |
-| Learn just colours | Mots → Thème → Les couleurs → Quiz · nouveaux mots | 4, then 2 with the choice saved |
+| Get new words in the suggested theme | Mots → Quiz | 2 |
+| Learn just colours | Mots → Thèmes → Les couleurs → Valider → Quiz | 5, then 2 with the choice saved |
+| Compare similar spellings | Mots → Mots proches | 2 |
+| See the next theme from Lexique | Lexique → Apprendre | 2 |
 | Recall new words without multiple choice | Mots → De mémoire | 2 |
 | Follow the sequence into conversation when available | Mots → Parcours guidé | 2 |
 | Recall infinitives without changing tense medals | Mots or Verbes → Sens des verbes | 2 |

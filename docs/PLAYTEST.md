@@ -1,5 +1,12 @@
 # Simulated learner review
 
+## 1.62.0 · ordinary learner routes
+
+- **Start with one familiar word.** An empty profile tries *llegar / llevar*. On a profile with both seen, the next group included *llamar*. At 320 px, the French explanations fit and the next recall opened after one wrong and one correct choice. Automatic candidate selection initially surfaced *viajar / viajaré / viajaba*. The practice filter now rejects conjugated cards.
+- **Finish a topic.** In a separate 412 px profile with all but one subject pronoun self-marked as mastered, select pronouns and questions. The quiz had one target. The result offered *Suite · Poser des questions* and started the selected topic. Back kept the suggestion, and Escape from guided practice went straight to Mots.
+- **Wait to review.** After two direct productions of *rojo* and one correct use in dialogue, a one-word review drew missed *verde*. A correct choice led to one recall. This exercises scheduling, without establishing that a learner will remember the word in three days.
+- **Physical follow-up.** Listen for music gaps around the microphone on Android. Check whether the suggested groups are useful and whether the pace feels right with real history.
+
 Run alongside functional QA after a meaningful change to the learner experience. Assign one or two **goals**, a candidate build and a starting state. Do not supply the route, expected button labels or the proposed fix. Keep the test isolated from real saves. Use a fresh local browser profile. Seed only synthetic state when testing a returning learner.
 
 Read [confirmed preferences](LEARNER.md). Choose one plausible gap to explore. For example, a French speaker may know a word's meaning but have trouble producing its past form, or may want to invite someone to run without knowing the word for knee. These are test conditions, never new claims about the learner.

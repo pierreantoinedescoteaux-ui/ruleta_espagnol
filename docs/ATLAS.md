@@ -1,5 +1,7 @@
 # Atlas · 1.47.0 review guide
 
+Historical screens. For the current [word, import and music routes](WORDS.md), follow the 1.62 guide.
+
 [Decisions for the installed version](OLDER-FEATURES.md) · [R91–94](REVIEW.md#atlas-and-notebook--1460-under-review) · [Test results](TEST-STATUS.md)
 
 ## Listen on the map

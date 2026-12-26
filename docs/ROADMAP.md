@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.62.0 · [R169–172](REVIEW.md#mots-proches--1620)** · [Mots proches and word routes](WORDS.md), mixed recall, tagged local additions and calm background music. Collect real mix-ups by Spanish word and intended meaning before widening the matching rules.
+
 **1.61.0 · [R165–168](REVIEW.md#daily-goals--1610)** · [Daily goals](GOALS.md) for answers, themed vocabulary or a level by date. Check the installed Android shortcut. Keep a live launcher widget for a future native integration decision.
 
 **1.60.0 · [R157–164](REVIEW.md#everyday-vocabulary--1600)** · [Daily navigation](JOURNEYS.md), reusable time expressions, pinned filters, direct synonym lists, connected practice and a shared reading delay. Next, check a real run on Android and collect any recurring combinations that still appear as new. Additional synonym testing is optional and later.
@@ -63,7 +65,7 @@
 | Phone check | Sprint retains its beat at checkpoints and under read-aloud and speech recognition. | Test Android keyboard dictation, Bluetooth and background recovery. The phone can override browser audio. |
 | Ready to test | [Mémoire and Mes mots](MEMORY.md) · one-tap mixed review and personal inventory with progress colors. | Filter by state, practice a selection or launch musical Sprint. Grey imports need exposure. Only unaided recall unlocks timed play. |
 | Ready to test | **Personal words** enter Libre Mix, Mots and De mémoire. Add a matching example pair for sentence practice. | Save an expression and search *expressions*. Confirm the new entry leaves graded levels intact. |
-| Ready to test | **Verbs** · 104 A–Z entries, 103 supported in open practice including 88 with authored examples, [offline conjugations](VERB-DATA.md) for eligible imports. | Import *hervir*, inspect *hiervo*, then choose Mon carnet in settings. |
+| Ready to test | **Verbs** · 104 A–Z entries, 103 supported in open practice including 88 with authored examples, [offline conjugations](VERB-DATA.md) for eligible imports. | Import *hervir*, inspect *hiervo*, then choose Mes ajouts in settings. |
 | Ready to test | [Nombres et quantités](QUANTITIES.md) and [Mon quartier et mes proches](DAILY.md) add 82 words. | Try *conversation nombres* in Libre. Keep or change the number of sets and verify the agreement in the recap. |
 | Ready to test | **Reward milestones** · solo, duet and turn with musical replies at 5, 10 and 15 successes in a free practice session. | Try mute and reduced motion. Six [human Spanish cheers](VOICE-SOURCES.md) now play at milestones. Region unconfirmed. |
 | Ready to test | **Lexique → Prononciation** · [R and RR](PHONETICS.md). Drag or pause the slow diagram. Compare tongue placement, airflow and brief or repeated contact. Record and listen back privately. | Try *pero / perro* and *caro / carro*. Compare the six recorded models with a local take. Défi measures listening only. |

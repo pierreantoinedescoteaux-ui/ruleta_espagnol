@@ -1,5 +1,11 @@
 # How Ruleta chooses the next exercise
 
+## Similar words and mixed recall · 1.62.0
+
+[Spelling groups](WORDS.md#how-lookalikes-work) use a local substring index and bounded edit distance over eligible bilingual cards. Scoring, manual placement, discovery and hints retain their original keys. A wrong answer affects the target only. The selected alternative gets no proficiency event from that mistake.
+
+Two direct recalls and one correctly attributed sentence or dialogue use now qualify for the same three-day break as three direct recalls. Three of each still extend the break to seven days. A choice can move a learner to recall without earning a production. Adaptive review rechecks queued items, looks for other words before a fresh retention check and caps short rounds to available work. An explicit filtered retry stays available in Mes mots.
+
 ## Learning goals · 1.61.0
 
 [Counting and pace](GOALS.md) use shared word identities, current library membership and cumulative first successes in course objectives. No answer history is synthesized when upgrading. Keep the activity counter, streak and proficiency separate. [Edge cases](../tests/learning-goals.test.mjs).
@@ -19,7 +25,7 @@
 | Saw a word, received help, recognized it | 10%, 20% or 30% respectively, as a floor for weaker words. Re-reading alone never earns production credit. |
 | Supplied the word correctly in a sentence | 35%, 60%, then 85% from contextual evidence alone. Count the same meaning once per answer. Exclude words revealed by hints and the partner’s lines. |
 | Produced the word independently | The first due recall reaches 75%. Three direct successes can reach 90%. Combined evidence can reach 100%. Early repeats cannot create extra spaced review days. |
-| Three successes in one channel | A three-day break. Three in both channels extends it to seven days. Keep a later due date if one already exists. Misses or direct help end the break. |
+| Three independent successes in total (updated in 1.62) | A three-day break. Three in both channels extends it to seven days. Keep a later due date if one already exists. Misses or direct help end the break. |
 | ✓ or ✓✓ | At least 60% with a three-day check or 100% with a 30-day check. Undo on the open sheet or remove the placement later. Preserve attempts. A first lapse brings a placed word back. Two misses by default bring it back to choices. |
 | A review becomes due | Red indicates a missed or due item. The score stays steady until new evidence. Yellow means seen, turquoise recalled, green established, grey unseen. Sprint requires its own unassisted recall. |
 

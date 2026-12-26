@@ -1,5 +1,7 @@
 # Learner decisions
 
+- Prefer recall and dialogue evidence over repeated recognition. Count independent hits across formats. Choose a coherent next theme, make progress visible before asking for filters, and keep Back tied to the actual entry point. Use spelling neighbours of seen words to practise contrasts and introduce related new words. Keep personal words in the regular library with a tag. Leave calm music uninterrupted across browsing screens when enabled.
+
 - Keep learning goals compact. Show one bar and a streak. Support custom daily amounts such as 20 new words across all or selected themes, and an approximate level by date. Preserve the ordinary lesson bookmark. A phone widget is desirable. [Implemented scope](GOALS.md)
 
 - Keep home focused on one next lesson. Offer direct Mots, Verbes, Parler and Règles routes, a labelled map and reference, with ? always accessible. Avoid duplicate gateways and a fixed short list of places. Measure the taps and verify Back, reopen and reload as well as entry. [Journey review](JOURNEYS.md)
