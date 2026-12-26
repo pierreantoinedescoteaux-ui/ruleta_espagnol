@@ -1,0 +1,50 @@
+#v-home #goal-open{display:block;width:100%;margin:-6px 0 10px;padding:2px;box-shadow:none;min-height:46px;text-align:left;border-radius:8px}
+#goal-open .goal-top{align-items:center;gap:7px}
+#goal-open .goal-top>span:last-child,#goal-setting span{font-size:23px;line-height:1}
+#goal-open #goal-label{font-weight:900;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#goal-open .daily-fire{display:inline-flex;align-items:center;gap:2px;border-radius:18px;background:#ffe1af;padding:3px 8px 3px 5px}
+#goal-open #goal-fire{font-weight:900;color:#653322}
+#goal-open .bar{display:block;background:var(--line)}
+#goal-open.met #goal-txt{color:var(--teal-ink)}
+#goal-open.met #goal-label::before{content:'✓ ';color:var(--teal-ink)}
+#goal-setting{display:flex;align-items:center;gap:8px;padding:9px 0;border:none;min-height:48px;font-weight:800;color:var(--ink);background:none;width:100%}
+#goal-setting b{margin-left:auto;color:var(--teal-ink)}
+.daily-editor{width:min(425px,calc(100% - 24px));max-height:90svh;border:0;border-radius:25px;padding:0;color:var(--ink);background:var(--bg);overflow:hidden;box-shadow:0 18px 90px #21062255}
+.daily-editor::backdrop{background:#2106229e}
+.daily-editor[open],.daily-editor form{display:flex;flex-direction:column;min-height:0}
+.daily-editor .daily-head{display:flex;align-items:center;justify-content:space-between;background:var(--plum);color:var(--cream);padding:10px 14px 10px 21px}
+.daily-editor .daily-head h2{font-size:25px;margin:0}
+.daily-editor button{border:0;min-height:44px;background:transparent;border-radius:14px;font-weight:900}
+.daily-editor .daily-head button{width:44px;border-radius:50%;font-size:24px;background:#ffffff16}
+.daily-options{padding:18px 18px 0;overflow:auto;overscroll-behavior:contain}
+.daily-editor .goal-method{display:flex;border-radius:17px;padding:4px;background:var(--line);gap:2px}
+.goal-method button{flex:1;padding:0 2px;font-size:15px}
+.goal-method [aria-pressed=true]{background:var(--card);box-shadow:0 2px 4px #32082020;color:var(--teal-ink)}
+.daily-editor section{padding:20px 0 14px;text-align:center;font-weight:900}
+.goal-stepper{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:10px}
+.daily-editor input,.daily-editor select{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:46px;padding:9px 11px;font:inherit;font-size:16px}
+.daily-editor #daily-number{width:102px;font:800 36px/1 'Baloo 2',Nunito,sans-serif;text-align:center;padding:2px;appearance:textfield;min-height:58px}
+#daily-number::-webkit-inner-spin-button{appearance:none}
+.goal-stepper button{border-radius:50%;background:var(--line);color:var(--ink);width:46px;height:46px;font-size:25px}
+.daily-editor .level-goal{display:grid;gap:10px}
+.level-goal label{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.level-goal :is(input,select){width:57%;max-width:100%}
+.daily-editor details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 12px}
+.daily-editor summary{padding:12px 0;cursor:pointer;font-weight:900}
+.daily-editor input[type=search]{width:100%;margin-bottom:8px}
+.daily-editor .theme-items{max-height:min(192px,30svh);overflow:auto;overscroll-behavior:contain}
+.theme-items label{display:flex;align-items:center;gap:10px;min-height:46px;font-weight:800}
+.theme-items input[type=checkbox]{width:21px;height:21px;min-height:0;flex:none;accent-color:var(--t)}
+.goal-preview{background:light-dark(#dbf3eb,#15483f);border-radius:16px;margin-top:14px;padding:12px 15px;color:var(--teal-ink)}
+.goal-preview strong{font:800 22px/1.2 'Baloo 2',Nunito,sans-serif}
+.goal-preview p,.goal-note,.daily-editor footer small{font-size:14px;font-weight:700;line-height:1.35;margin:4px 0 0}
+.goal-note{color:var(--mute);margin:12px 2px 3px}
+.daily-editor footer{padding:14px 18px 18px}
+.daily-editor footer small{display:block;color:var(--berry);margin:0}
+.daily-editor .big.go{background:var(--sun);color:var(--plum);font-size:20px;padding:10px;min-height:50px;margin:0;box-shadow:0 3px #c38717;width:100%}
+.daily-editor .big.go:disabled{opacity:.5}
+@media(max-width:360px){
+  #goal-open .goal-top,.goal-method button{font-size:13px}
+  .daily-options{padding:12px 12px 0}
+  .daily-editor footer{padding-inline:12px}
+}

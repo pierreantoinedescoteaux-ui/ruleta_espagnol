@@ -1,3 +1,6 @@
+import { today, rollDay, earnDay, validPlan } from './goal-calendar.js';
+export { today, rollDay };
+
 import { defaultLength, roundLength } from './rounds.js';
 import { validExampleHistory } from './example-rotation.js';
 import { validSprintHistory } from './sprint-plan.js';
@@ -45,10 +48,6 @@ export const DEFAULT_SETTINGS = {
   spins: defaultLength, goal: 20, mode: 'voice', autoplay: true, spokenCheers: false, rate: 'normal', sound: true,
   tenses: { pres: true, pret: true, irA: true, fut: true, cond: false, impf: false }, pool: VERBS.length,
 };
-
-export function today(d = new Date()) {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
 
 const validBadges = (badges) => Array.isArray(badges) && badges.every((id) => typeof id === 'string');
 const record = value => !!value && typeof value==='object' && !Array.isArray(value);
@@ -107,6 +106,10 @@ export function advanceCourse(st, i, j, score) {
 // catalog size (originally 67) for “Tous”, which must grow with the catalog.
 function settingsWithCurrentPool(settings) {
   if(!record(settings))settings={};
+  if(settings.learningGoal!==undefined && !validPlan(settings.learningGoal)){
+    settings={...settings};
+    delete settings.learningGoal;
+  }
   const pool = settings.pool;
   const goal = typeof settings.goal==='string' ? Number(settings.goal) : settings.goal;
   const tenses={...DEFAULT_SETTINGS.tenses};
@@ -161,25 +164,12 @@ export function save(st) {
   try { localStorage.setItem(KEY, JSON.stringify(st)); return true; } catch (e) { return false; }
 }
 
-export function rollDay(st, now = new Date()) {
-  const t = today(now);
-  if (st.day !== t || !Number.isSafeInteger(st.dayCount) || st.dayCount < 0) { st.day = t; st.dayCount = 0; }
-  // Use local calendar days, including the 23- and 25-hour days around DST.
-  const yesterday = today(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
-  if (!Number.isSafeInteger(st.streak) || st.streak < 0 ||
-      (st.lastGoalDay && st.lastGoalDay !== t && st.lastGoalDay !== yesterday)) st.streak = 0;
-  return yesterday;
-}
-
 // Call once at the point of submission. One answer may update several
 // word records and a verb grade, or give no independent recall credit.
 export function countPractice(st, now = new Date()) {
-  const yesterday = rollDay(st, now);
+  rollDay(st,now);
   st.dayCount++;
-  if (st.dayCount < st.settings.goal || st.lastGoalDay === st.day) return false;
-  st.streak = st.lastGoalDay === yesterday ? st.streak + 1 : 1;
-  st.lastGoalDay = st.day;
-  return true;
+  return !st.settings.learningGoal && st.dayCount>=st.settings.goal && earnDay(st,now);
 }
 
 export const itemKey = (inf, tense, f) => `${inf}|${tense}|${f}`;
@@ -361,6 +351,7 @@ export function importData(text) {
       o.data.lastGoalDay!==undefined && o.data.lastGoalDay!=='' && !validDay(o.data.lastGoalDay) ||
       o.data.settings!==undefined && !record(o.data.settings) ||
       o.data.settings?.tenses!==undefined && !record(o.data.settings.tenses)) throw new Error('Fichier invalide');
+  if (o.data.settings?.learningGoal!==undefined && !validPlan(o.data.settings.learningGoal)) throw new Error('Objectif invalide');
   if (o.data.notebook !== undefined) {
     o.data.notebook=restoreNotebook(o.data.notebook);
     if (!o.data.notebook) throw new Error('Carnet invalide');

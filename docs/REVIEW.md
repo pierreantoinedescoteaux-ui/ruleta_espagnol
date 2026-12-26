@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.60.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.61.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -293,3 +293,10 @@ Each request counts once. Live means available in the installed release. Preview
 - **R162 · Live · Learning words** — Choose colours in **Mots**, practise and go back. Check the theme stays selected while fresh words remain. Try **Sens des verbes** and compare tense medals before and after.
 - **R163 · Live · Rules** — Open **Règles** and read the example. Start a round directly or open the explanation first. Reading should leave your score alone.
 - **R164 · Live · Next steps** — Try giving the wrong infinitive with the correct ending. Look for an invitation to review meanings. After successful conjugations with examples, try the same forms in sentences.
+
+## Daily goals · 1.61.0
+
+- **R165 · Live · Choose a daily goal** — Tap the bar on **Accueil** or open **Réglages → Pratique → Mon objectif**. Set 20 new words or a custom number of answers. The flame counts consecutive goal days.
+- **R166 · Live · Select themes** — In **Mots → Tous les thèmes**, pick Les couleurs and Émotions. Answer a new word correctly, repeat it and check it counted only once. The quota shrinks when a selection has fewer words left.
+- **R167 · Live · Choose a level and date** — Select **Niveau → A2** and a date. Compare the proposed daily pace to the remaining challenges. Reopen the bar and choose **Faire un défi**.
+- **R168 · Partial · Phone widget** — The in-app widget shows live progress. Try a long press on the installed Android app for **Mon objectif** where supported. A live Android launcher widget would require a native component.

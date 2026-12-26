@@ -56,6 +56,7 @@
 <link rel="stylesheet" href="css/connections.css">
 <link rel="stylesheet" href="css/word-links.css">
 <link rel="stylesheet" href="css/rumbo.css">
+<link rel="stylesheet" href="css/daily-goal.css">
 </head>
 <body>
 
@@ -93,10 +94,18 @@
     </header>
   </div>
   <div class="ticket">
-    <div class="goal">
-      <div class="goal-top"><span>Aujourd’hui</span><b id="goal-txt"></b></div>
-      <div class="bar"><i id="goal-bar"></i></div>
-    </div>
+    <button type="button" class="goal" id="goal-open" aria-haspopup="dialog">
+      <span class="goal-top">
+        <span id="goal-label">Aujourd’hui</span>
+        <b id="goal-txt"></b>
+        <span class="daily-fire" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19"><path fill="#ee572c" d="M11 1c.9 5-5.1 6.6-4.5 11-1.7-1-2.4-2.7-2.5-4C-.5 18.5 6.5 23 12 23c10.5 0 12-12 6-17 .2 1.6-.6 3.1-1.3 3.8C16.4 6 15 3 11 1Z"/><path fill="#ffda51" d="M12 11c0 3-4.2 4.2-4.2 7.2a4.2 4.2 0 1 0 8.4 0c0-2.7-1.6-5.1-4.2-7.2Z"/></svg>
+          <b id="goal-fire">0</b>
+        </span>
+        <span aria-hidden="true">›</span>
+      </span>
+      <span class="bar"><i id="goal-bar"></i></span>
+    </button>
     <div class="resume-card">
       <button id="topic-link" aria-haspopup="dialog" hidden><img alt=""><span></span><i aria-hidden="true">›</i></button>
       <button id="next-step" aria-haspopup="dialog"><img alt=""><span><small></small><b></b></span><i aria-hidden="true">▶︎</i></button>
@@ -342,7 +351,7 @@
         <label>Phrase après<select data-k="reviewSentences"><option value="1">1 rappel dû</option><option value="2">2 rappels dus</option><option value="3">3 rappels dus</option><option value="0">Jamais</option></select></label>
         <label>Nouveautés dès<select data-k="reviewFresh"><option value="40">40 % prêts</option><option value="60">60 % prêts</option><option value="80">80 % prêts</option><option value="0">Jamais</option></select></label>
       </details>
-      <label>Objectif quotidien<select data-k="goal"><option>10</option><option>20</option><option>30</option><option>50</option></select></label>
+      <button id="goal-setting" type="button" aria-haspopup="dialog">Mon objectif <b id="goal-value"></b><span aria-hidden="true">›</span></button>
       <label>Verbes<select data-k="pool" name="verb-pool" aria-label="Verbes de la roulette"><option id="pool-all" value="">Tous</option><option value="20">20 courants</option><option value="40">40 courants</option><option id="pool-mine" value="mine" hidden>Mon carnet</option></select></label>
       <div class="tenses" role="group" aria-label="Temps">
         <button data-tense="pres">Présent</button><button data-tense="pret">Passé</button>
@@ -386,7 +395,7 @@
     </div>
     <p id="save-msg" role="status" class="sub"></p>
     <div id="feedback-settings"></div>
-    <p class="release">Ruleta · Rumbo · 1.60.0</p>
+    <p class="release">Ruleta · Rumbo · 1.61.0</p>
   </div>
 </section>
 

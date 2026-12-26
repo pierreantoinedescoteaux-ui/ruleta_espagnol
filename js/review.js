@@ -1,3 +1,7 @@
+import { evidenceFor } from './word-evidence.js';
+export { evidenceFor, practiced } from './word-evidence.js';
+import { firstWord } from './goal-words.js';
+import { validDate } from './goal-calendar.js';
 import { wordParts, patternSources } from './word-parts.js';
 import { variants } from './phrase-variants.js';
 import { roundLength } from './rounds.js';
@@ -38,6 +42,7 @@ export function recordWord(st, item, result, now = Date.now(), sentence=false) {
   const key = keyFor(item.source || item);
   const prev = st.wordReview[key];
   const prior=evidenceFor(st,item);
+  firstWord(st,item,result,now);
   const priorMiss=!!(prior.missed && prev?.missed);
   const produced=!!(prior.sentenceRun>=3 || prior.recalled || (prior.known && !prior.missed) || prev?.level || prev?.produced);
   const choices=prev?.choices ?? Number(!!prior.recognized);
@@ -227,22 +232,9 @@ export function reportChoice(item, right, number = 1, assisted=false) {
 export function validEvidence(records) {
   return !!records && typeof records === 'object' && !Array.isArray(records) &&
     Object.values(records).every(row => row && typeof row === 'object' && !Array.isArray(row) &&
-      Object.entries(row).every(([key,value]) => ['knownDue','restUntil'].includes(key) ? Number.isSafeInteger(value) && value>=0 : ['context','sentenceRun','wordRun'].includes(key)
+      Object.entries(row).every(([key,value]) => key==='firstWin' ? validDate(value) : ['knownDue','restUntil'].includes(key) ? Number.isSafeInteger(value) && value>=0 : ['context','sentenceRun','wordRun'].includes(key)
         ? Number.isInteger(value) && value>=0 && value<=3
         : ['shown','incidental','recognized','assisted','recalled','known','mastered','missed'].includes(key) && typeof value === 'boolean'));
-}
-export function evidenceFor(st, item) {
-  const key = keyFor(item.source || item);
-  return st.evidence?.[key] || {};
-}
-// A successful choice suffices to tighten the next set of choices or to
-// reuse a known counting word. A mention or self-mark alone does not.
-export function practiced(st,item) {
-  if(!st)return false;
-  const evidence=evidenceFor(st,item);
-  const review=st.wordReview?.[keyFor(item.source || item)];
-  return !(evidence.missed ?? review?.missed) &&
-    !!(evidence.recognized || evidence.recalled || review?.level>0);
 }
 export function sprintReady(st, item) {
   const key = keyFor(item.source || item);

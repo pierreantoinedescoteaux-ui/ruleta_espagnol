@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.60.0';
+const VERSION = 'ruleta-v1.61.0';
 const FILES = [
   'js/meaning-map.js','js/word-links.js','css/word-links.css',
   'js/independent.js','js/independent-ui.js','js/competencies.js','js/verb-uses.js','css/independent.css',
@@ -35,6 +35,7 @@ const FILES = [
   'js/dictionary-gender.js','js/word-hints.js','css/word-hints.css',
   'js/lookup.js','js/lookup-index.js','css/lookup.css',
   'js/social.js','js/social-data.js',
+  'css/daily-goal.css','js/word-evidence.js','js/goal-calendar.js','js/goal-words.js','js/goal-ui.js',
   'css/rumbo.css','assets/rumbo.webp','css/drill.css','css/verb-filters.css','css/mosaico.css',
   'js/known.js','js/frequency.js','js/frequency-data.js','js/prompt-gloss.js','js/topic-art.js','js/venue-lines.js',
   'js/transfer.js','js/filter-menu.js','js/verb-filters.js','assets/topics/agreement.webp','assets/topics/animals.webp',

@@ -1,0 +1,238 @@
+// Home, the Android shortcut and the settings drawer share one editor.
+// Drafts live only in the sheet. A preview is never a learning event.
+import { today, validPlan, rollDay } from './goal-calendar.js';
+import { goalWord, alreadyLearned, wordPace, subjectWords } from './goal-words.js';
+import { levelPace } from './independent.js';
+import { mapTopics } from './topics.js';
+import { newTargets } from './guided-pass.js';
+import { wordShelves } from './word-home.js';
+import { openExpress, openWordReview } from './free.js';
+import { roundLength } from './rounds.js';
+import { tagFeedback } from './feedback.js';
+
+const byId=id=>document.getElementById(id);
+const plural=(n,s)=>s+(n>1 || !n?'s':'');
+const shortDate=day=>new Date(day+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+
+export function progressToday(st,plan=st.settings.learningGoal,day=today()){
+  if(plan?.type==='level'){
+    const pace=levelPace(st,plan,day);
+    const finished=pace.covered===pace.size;
+    return {...pace,finished,label:'Cap '+plan.band,
+      unit:plural(pace.total,'défi'),description:plan.band+' · '+shortDate(plan.by),
+      status:finished?'Parcours terminé':!pace.days?'Date dépassée':''};
+  }
+  if(plan?.type==='words'){
+    const pace=wordPace(st,plan,day);
+    const label=plan.themes.length===1 ? mapTopics(st).find(t=>t.id===plan.themes[0])?.title : null;
+    return {...pace,label:label || 'Nouveaux mots',unit:plural(pace.total,'mot'),
+      description:plan.count+' '+plural(plan.count,'mot')+' / jour',
+      status:pace.total?'':'Thème terminé',finished:pace.total===0};
+  }
+  const total=plan?.count ?? st.settings.goal;
+  return {label:'Aujourd’hui',done:st.day===day?st.dayCount:0,total,
+    description:total+' '+plural(total,'réponse')+' / jour',unit:plural(total,'réponse')};
+}
+function summary(row){
+  return row.status || row.done+' / '+row.total+' '+row.unit;
+}
+export function drawGoal(st){
+  const r=progressToday(st);
+  const complete=r.finished || r.total>0 && r.done>=r.total;
+  byId('goal-label').textContent=r.label;
+  byId('goal-txt').textContent=summary(r);
+  byId('goal-fire').textContent=st.streak;
+  byId('st-streak').textContent=st.streak;
+  byId('goal-open').classList.toggle('met',complete);
+  byId('goal-open').setAttribute('aria-label','Objectif du jour · '+r.label+' · '+summary(r)+' · Série de '+st.streak+' '+plural(st.streak,'jour')+' · Modifier');
+  byId('goal-bar').style.width=(complete?100:r.total?100*r.done/r.total:0)+'%';
+  byId('goal-value').textContent=r.description;
+  const left=r.total-r.done;
+  byId('done-goal').textContent=r.status || (left>0
+    ? 'Encore '+left+' '+plural(left,r.unit.replace(/s$/,''))+' pour l’objectif du jour.'
+    : st.lastGoalDay===st.day?'Objectif du jour atteint · '+st.streak+' '+plural(st.streak,'jour')+' de suite.'
+    :'Quota atteint · '+summary(r));
+}
+
+function startWords(st,save,plan){
+  // Keep each batch in one theme. If every word has been introduced,
+  // go back for ones still waiting for a first independent success.
+  const shelves=wordShelves(st).filter(r=>!plan.themes.length || plan.themes.includes(r.id));
+  const groups=shelves.map(row=>{
+    const available=subjectWords(st,row.id).filter(c=>goalWord(c) && !alreadyLearned(st,c));
+    return {...row,available,fresh:row.fresh.filter(c=>goalWord(c) && !alreadyLearned(st,c))};
+  }).filter(r=>r.available.length);
+  const row=groups.sort((a,b)=>Number(!a.fresh.length)-Number(!b.fresh.length) ||
+    a.tier-b.tier || Number(b.id===st.settings.wordTheme)-Number(a.id===st.settings.wordTheme))[0];
+  if(!row)return byId('memory-play').click();
+  const cards=row.fresh.length?row.fresh:newTargets(st,row.available);
+  if(cards.length)openExpress(cards,'words',st,save,{...row,back:()=>byId('goal-open').click()});
+  else openWordReview(st,save,row.available.slice(0,roundLength(st.settings)),row.title);
+}
+
+export function editGoal(st,save,render,settings=false){
+  const dialog=document.createElement('dialog');
+  dialog.className='daily-editor';
+  dialog.setAttribute('aria-labelledby','daily-heading');
+  tagFeedback(dialog,{section:'daily-goal'});
+  dialog.innerHTML=`
+    <div class="daily-head"><h2 id="daily-heading">Mon objectif</h2><button type="button" aria-label="Fermer">×</button></div>
+    <form>
+      <div class="daily-options">
+        <div class="goal-method" role="group" aria-label="Type d’objectif">
+          <button type="button" value="answers">Réponses</button>
+          <button type="button" value="words">Mots</button>
+          <button type="button" value="level">Niveau</button>
+        </div>
+        <section class="quantity-goal">
+          <label for="daily-number"></label>
+          <div class="goal-stepper">
+            <button type="button" aria-label="Diminuer">−</button>
+            <input id="daily-number" type="number" required min="1" max="999" step="1" inputmode="numeric">
+            <button type="button" aria-label="Augmenter">+</button>
+          </div>
+        </section>
+        <section class="level-goal">
+          <label>Cap visé<select id="daily-level"><option>A1</option><option>A2</option><option value="B1">B1 · aperçu</option></select></label>
+          <label>Échéance<input id="daily-date" type="date" required></label>
+        </section>
+        <details class="theme-goal">
+          <summary></summary>
+          <input type="search" placeholder="Chercher un thème" aria-label="Chercher un thème">
+          <div class="theme-items"></div>
+        </details>
+        <div class="goal-preview" aria-live="polite"><strong></strong><p></p></div>
+        <p class="goal-note"></p>
+      </div>
+      <footer><small role="alert"></small><button type="submit" class="big go"></button></footer>
+    </form>`;
+  document.body.append(dialog);
+  const get=sel=>dialog.querySelector(sel);
+  const qty=get('#daily-number'),level=get('#daily-level'),deadline=get('#daily-date');
+  const themes=get('details'),list=get('.theme-items'),search=get('[type=search]');
+  const submit=get('[type=submit]'),alert=get('[role=alert]');
+  const current=st.settings.learningGoal;
+  const mode=current?.type || 'answers';
+  let type=mode;
+  const values={answers:st.settings.goal,words:current?.count || 20};
+  const chosen=new Set(current?.themes || []);
+  let rows;
+  const later=new Date();
+  later.setDate(later.getDate()+30);
+  deadline.min=today();
+  deadline.value=current?.by || today(later);
+  level.value=current?.band || 'A2';
+  const close=()=>dialog.close();
+  get('.daily-head button').onclick=close;
+  dialog.onclose=()=>dialog.remove();
+
+  function choices(){
+    if(rows)return;
+    rows=mapTopics(st).filter(r=>subjectWords(st,r.id).some(goalWord))
+      .sort((a,b)=>a.title.localeCompare(b.title,'fr'));
+    const all={id:'',title:'Tous les thèmes'};
+    for(const {id,title} of [all,...rows]){
+      const label=document.createElement('label'),box=document.createElement('input');
+      box.type='checkbox';
+      box.value=id;
+      label.append(box,document.createTextNode(title));
+      list.append(label);
+      box.onchange=()=>{
+        if(!id)chosen.clear();
+        else if(box.checked)chosen.add(id);
+        else chosen.delete(id);
+        update();
+      };
+    }
+    search.oninput=()=>{
+      for(const label of list.children)label.hidden=!!label.firstChild.value && !fold(label.textContent).includes(fold(search.value.trim()));
+    };
+  }
+  themes.ontoggle=()=>{if(dialog.open && type==='words')update()};
+  const draft=()=>type==='level'?{type,band:level.value,by:deadline.value}
+    :type==='words'?{type,count:qty.valueAsNumber,themes:[...chosen].sort()}:{type,count:qty.valueAsNumber};
+  function changed(plan){
+    if(type!==mode)return true;
+    if(type==='level')return plan.band!==current.band || plan.by!==current.by;
+    if(type==='answers')return plan.count!==st.settings.goal;
+    return plan.count!==current.count || plan.themes.length!==current.themes.length ||
+      plan.themes.some(id=>!current.themes.includes(id));
+  }
+  function update(){
+    alert.textContent='';
+    const plan=draft();
+    if(type==='words'){
+      choices();
+      for(const box of list.querySelectorAll('input'))box.checked=box.value?chosen.has(box.value):!chosen.size;
+      get('summary').textContent=themes.open?'Choisir les thèmes':!chosen.size?'Tous les thèmes':chosen.size===1?
+        rows.find(r=>chosen.has(r.id))?.title || 'Thème indisponible':chosen.size+' thèmes';
+    }
+    const valid=type==='level'?validPlan(plan):qty.validity.valid;
+    const row=valid?progressToday(st,plan):null;
+    const expired=type==='level' && (!valid || !row.days);
+    const dirty=changed(plan);
+    const disabled=!valid || expired;
+    submit.disabled=disabled;
+    submit.textContent=dirty?'Enregistrer':settings || row?.finished?'Fermer':type==='answers'?'Continuer':type==='words'?'Apprendre des mots':'Faire un défi';
+    get('.goal-preview strong').textContent=expired?'Choisis une date à partir d’aujourd’hui':!valid?'Choisis entre 1 et 999':summary(row);
+    get('.goal-preview p').textContent=!valid?'':type==='level'?
+      row.covered+' / '+row.size+' objectifs · '+row.days+' '+plural(row.days,'jour')+' '+plural(row.days,'restant'):
+      type==='words' && row.remaining?'Encore '+row.remaining.length+' '+plural(row.remaining.length,'mot')+' dans ta sélection'+
+      (row.total<plan.count && row.total?' · quota ajusté':''):
+      'Série · '+st.streak+' '+plural(st.streak,'jour');
+    get('.goal-note').textContent=type==='level'?
+      'Rythme estimé chaque matin depuis A1. Une réussite sans aide par objectif, autoévaluation comprise. Niveau non certifié.':
+      type==='words'?'Un mot compte une fois, au premier quiz ou rappel réussi sans aide. Les coches et les expressions ne comptent pas.':
+      'Une réponse par essai, même en révision. Ta série augmente au maximum une fois par jour.';
+  }
+  function choose(next){
+    type=next;
+    const timed=type==='level';
+    for(const b of dialog.querySelectorAll('.goal-method button'))b.setAttribute('aria-pressed',String(b.value===type));
+    get('.quantity-goal').hidden=qty.disabled=timed;
+    get('.level-goal').hidden=level.disabled=deadline.disabled=!timed;
+    themes.hidden=type!=='words';
+    if(themes.hidden)themes.open=false;
+    if(!timed)qty.value=values[type];
+    get('[for=daily-number]').textContent=type==='answers'?'Réponses par jour':'Nouveaux mots par jour';
+    update();
+  }
+  for(const b of dialog.querySelectorAll('.goal-method button'))b.onclick=()=>choose(b.value);
+  qty.oninput=()=>{values[type]=qty.value;update()};
+  for(const [i,b] of [...dialog.querySelectorAll('.goal-stepper button')].entries()){
+    b.onclick=()=>{if(i)qty.stepUp();else qty.stepDown();qty.oninput()};
+  }
+  level.onchange=deadline.oninput=update;
+  get('form').onsubmit=e=>{
+    e.preventDefault();
+    if(document.activeElement===search || submit.disabled)return;
+    const plan=draft();
+    if(type==='level' && plan.by<today()){update();return}
+    if(changed(plan)){
+      const before=st.settings.learningGoal,amount=st.settings.goal;
+      if(type==='answers'){
+        st.settings.goal=plan.count;
+        delete st.settings.learningGoal;
+      }else st.settings.learningGoal=plan;
+      if(save()===false){
+        st.settings.goal=amount;
+        if(before)st.settings.learningGoal=before;
+        else delete st.settings.learningGoal;
+        alert.textContent='Sauvegarde impossible. Réessaie.';
+        return;
+      }
+      render();
+      close();
+      return;
+    }
+    close();
+    if(settings || progressToday(st,plan).finished)return;
+    if(type==='answers')byId('next-step').click();
+    else if(type==='words')startWords(st,save,plan);
+    else import('./independent-ui.js').then(m=>m.openObjectives(st,false,plan));
+  };
+  rollDay(st);
+  choose(mode);
+  dialog.showModal();
+}

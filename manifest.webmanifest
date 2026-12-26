@@ -7,6 +7,15 @@
   "background_color": "#fff8e9",
   "theme_color": "#fff8e9",
   "lang": "fr",
+  "shortcuts": [
+    {
+      "name": "Mon objectif",
+      "short_name": "Objectif",
+      "description": "Voir ma progression et ma série du jour",
+      "url": "./#objectif",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
   "icons": [
     { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },

@@ -1,3 +1,4 @@
+import { editGoal, drawGoal } from './goal-ui.js';
 import { verbTransfer } from './transfer.js';
 import { memoryPack } from './memory.js';
 import { unitPath } from './unit-path.js';
@@ -62,6 +63,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   store.rollDay(st);
   configureAudio(st.settings);
   const persist = () => { if (store.save(st)) return true; $('save-msg').textContent = 'Attention : ce navigateur ne peut pas sauvegarder. Exporte ta progression.'; return false; };
+  $('goal-open').onclick=()=>editGoal(st,persist,renderGoal);
+  $('goal-setting').onclick=()=>editGoal(st,persist,renderGoal,true);
   $('objectives-open').onclick=()=>import('./independent-ui.js').then(m=>m.openObjectives(st));
   connectNotebook(st,persist);
   if(recoverRepairs(st))persist();
@@ -288,6 +291,12 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     stopVoice();
     document.querySelectorAll('dialog[open]').forEach(d=>d.close());
     window.speechSynthesis?.cancel();
+    if(location.hash==='#objectif'){
+      history.replaceState({},'','#accueil');
+      show('home');
+      $('goal-open').click();
+      return;
+    }
     if (location.hash.split('/')[0] === '#regles') {
       show('home');
       const sheet=openRules(st,persist,location.hash.split('/')[1]);
@@ -427,14 +436,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const previousDay=st.day;
     store.rollDay(st);
     if(previousDay!==st.day && sceneView==='home')sessions.refresh();
-    const goal = st.settings.goal, left = goal - st.dayCount;
-    $('st-streak').textContent = st.streak;
-    $('goal-txt').textContent = `${st.dayCount} / ${goal} réponses`;
-    $('goal-bar').style.width = Math.min(100, (st.dayCount / goal) * 100) + '%';
-    $('done-goal').textContent = left > 0
-      ? `Encore ${left} réponse${left > 1 ? 's' : ''} pour l’objectif du jour.`
-      : st.lastGoalDay !== st.day ? 'Encore une réponse pour valider l’objectif du jour.'
-      : `Objectif du jour atteint · ${st.streak} jour${st.streak > 1 ? 's' : ''} de suite.`;
+    drawGoal(st);
   }
   function renderHome() {
     sessions.refresh();
@@ -1259,7 +1261,6 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       const value = field.type === 'checkbox' ? field.checked :
         /^\d+$/.test(field.value) ? Number(field.value) : field.value;
       st.settings[field.dataset.k] = value;
-      if(field.dataset.k==='goal')renderGoal();
       if(field.dataset.k==='spins')showPassLength();
       if(field.dataset.k==='sound')syncSamples();
       configureAudio(st.settings);
@@ -1292,6 +1293,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     poolMenu.refresh(values);
   }
   function renderSettings() {
+    renderGoal();
     showPassLength();
     syncSamples();
     const {mine,all}=roster(st);
@@ -1334,6 +1336,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       // Prepare a separate profile. A failed write must leave the running
       // session and its export in sync with the previous save.
       const next = {...st, ...d, settings:{...st.settings, ...d.settings, autoMic:false}};
+      if(!d.settings?.learningGoal)delete next.settings.learningGoal;
       next.saved = normalizeSaved(next.saved);
       recoverRepairs(next);
       if (!store.save(next)) {

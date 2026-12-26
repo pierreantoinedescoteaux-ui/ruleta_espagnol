@@ -1,7 +1,7 @@
 import { competencies } from './competencies.js';
 import { applications } from './independent-cases.js';
 import { uses } from './verb-uses.js';
-import { taskCorrection, recordTask, results, passed, nextTask, objectivePlan } from './independent.js';
+import { taskCorrection, recordTask, results, passed, nextTask, objectivePlan, levelPace } from './independent.js';
 import { hasVoice, speak } from './audio.js';
 import { save } from './store.js';
 import { tagFeedback } from './feedback.js';
@@ -27,7 +27,7 @@ function spanish(text){
   p.lang='es';
   return p;
 }
-export function openObjectives(st,verbs=false){
+export function openObjectives(st,verbs=false,plan=null){
   const dialog=el('dialog',null,'goals');
   dialog.id='objectives';
   dialog.setAttribute('aria-labelledby','goal-title');
@@ -126,7 +126,8 @@ export function openObjectives(st,verbs=false){
       body.append(item);
     }
   }
-  function tryTask(tasks,t,prev,repeat=false){
+  function tryTask(tasks,t,prev,repeat=false,scheduled=false){
+    if(scheduled)band=t.band;
     const form=t.skill==='form', listen=t.skill==='listen',receptive=listen||t.skill==='read';
     const oral=['interact','speak'].includes(t.skill);
     const activity=uses.find(u=>u.tasks.includes(t));
@@ -196,13 +197,20 @@ export function openObjectives(st,verbs=false){
         if(outcome==='solo'&&!receptive)observeSentence(st,model,{kind:'context',matched:answer});
         if(!save(st))result.append(el('small','Sauvegarde impossible sur cet appareil.'));
         // Réessayer follows the revealed model, including for open responses.
-        const again=()=>tryTask(tasks,t,prev,true);
-        const {next,done}=form
+        const again=()=>tryTask(tasks,t,prev,true,scheduled);
+        document.dispatchEvent(new Event('wordschange'));
+        const scheduledTasks=scheduled && levelPace(st,plan);
+        const {next,done}=scheduled ? {
+          next:nextTask(st,scheduledTasks.todo,t.id),
+          done:!scheduledTasks.todo.length || scheduledTasks.done>=scheduledTasks.total
+        } : form
           ? {next:nextTask(st,tasks,t.id),done:tasks.every(x=>passed(st,x.id))}
           : objectivePlan(st,tasks,t.id);
-        const leave=done || next.id===t.id;
-        const advance=button(leave?'Terminer':'Suivant  ›',leave?prev:()=>tryTask(tasks,next,prev),outcome==='again'?'':'start');
-        actions.replaceChildren(result,el('small','Sans aide · '+progress(tasks)));
+        const leave=done || !next || next.id===t.id;
+        const advance=button(leave?'Terminer':'Suivant  ›',leave?prev:()=>tryTask(tasks,next,prev,false,scheduled),outcome==='again'?'':'start');
+        actions.replaceChildren(result,el('small',scheduled
+          ? 'Aujourd’hui · '+scheduledTasks.done+' / '+scheduledTasks.total
+          : 'Sans aide · '+progress(tasks)));
         if(outcome==='again'||outcome==='help')actions.append(button('Réessayer',again,outcome==='again'?'start':''));
         if(!leave && (outcome==='solo' || outcome==='self')){
           advance.dataset.advance='normal';
@@ -220,6 +228,8 @@ export function openObjectives(st,verbs=false){
       result.scrollIntoView({block:'nearest'});
     }
   }
-  if(verbs)verbList();else hub();
+  const pace=plan && levelPace(st,plan);
+  if(pace?.todo.length)tryTask(pace.todo,nextTask(st,pace.todo),close,false,true);
+  else if(verbs)verbList();else hub();
   dialog.showModal();
 }

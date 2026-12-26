@@ -482,7 +482,10 @@ def minimal_settings(page, url):
             assert tab.locator('svg use').evaluate("el => el.getBBox().width > 0")
         assert page.evaluate('document.body.scrollWidth <= innerWidth')
     for toggle in page.locator("#v-settings .pref-toggle").all():toggle.click()
-    for key,value in [('spins','15'), ('goal','50'), ('mode','type'), ('pool','40'), ('musicVolume','25'), ('rate','lent')]:
+    page.click('#goal-setting')
+    page.fill('#daily-number','50')
+    page.click('.daily-editor [type=submit]')
+    for key,value in [('spins','15'), ('mode','type'), ('pool','40'), ('musicVolume','25'), ('rate','lent')]:
         if key=='pool':practice_filter(page,'verb-pool',value)
         else:page.select_option(f'.prefs [data-k="{key}"]',value)
     switches = page.get_by_role('switch')
@@ -4507,7 +4510,91 @@ def practice_routes(page,url):
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
 
-CHECKS = [practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def learning_goals(page,url):
+    page.set_viewport_size({'width':320,'height':640})
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+      settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0,spins:5}})""")
+    page.goto(url+'#objectif')
+    sheet=page.locator('.daily-editor')
+    field=sheet.locator('#daily-number')
+    submit=sheet.locator('[type=submit]')
+    assert field.input_value()=='20'
+    field.fill('0')
+    assert submit.is_disabled()
+    field.fill('8')
+    sheet.locator('[aria-label=Fermer]').first.click()
+    assert '20 réponses' in page.inner_text('#goal-txt')
+    page.click('#goal-open')
+    sheet.locator('[value=words]').click()
+    sheet.locator('summary').click()
+    search=sheet.locator('input[type=search]')
+    search.fill('couleurs')
+    sheet.locator('[value=theme-25]').check()
+    assert 'quota ajusté' in sheet.locator('.goal-preview').inner_text()
+    search.fill('emotions')
+    sheet.locator('[value=feel]').check()
+    assert sheet.locator('.theme-items [type=checkbox]:checked').count()==2
+    sheet.locator('[value=feel]').uncheck()
+    sheet.locator('summary').click()
+    field.fill('1')
+    submit.click()
+    assert page.inner_text('#goal-txt')=='0 / 1 mot'
+    page.reload()
+    page.click('#goal-open')
+    assert sheet.locator('[value=theme-25]').is_checked()
+    assert sheet.locator('[value=words]').get_attribute('aria-pressed')=='true'
+    submit.click()
+    page.wait_for_selector('.express-round .pass-preview')
+    assert 'couleurs' in page.inner_text('.express-round header')
+    pairs=page.locator('.pass-preview>div:has(b)').evaluate_all(
+        "rows=>rows.map(r=>[r.querySelector('span').textContent,r.querySelector('b').textContent])")
+    assert len(pairs)>0
+    page.click('.study-ready')
+    cue=page.inner_text('.free-round h2')
+    page.locator('.quiz-choices').get_by_text(dict(pairs)[cue],exact=True).click()
+    page.wait_for_function("JSON.parse(localStorage['ruleta.v1']).streak===1")
+    page.click('.free-round header .shell-back')
+    page.locator('.daily-editor [aria-label=Fermer]').first.click()
+    page.wait_for_selector('.goal.met')
+    assert page.inner_text('#goal-label')=='Les couleurs'
+    page.reload()
+    page.wait_for_selector('.goal.met')
+    assert page.inner_text('#goal-txt')=='1 / 1 mot' and page.inner_text('#goal-fire')=='1'
+    assert page.locator('#goal-bar').evaluate("e=>e.style.width==='100%'")
+    page.click('#goal-open')
+    sheet.locator('[value=level]').click()
+    date=sheet.locator('#daily-date')
+    date.fill('2020-02-01')
+    assert submit.is_disabled()
+    date.fill(page.evaluate("""async()=>{const {today}=await import('./js/store.js');return today()}"""))
+    assert '0 / 51 défis' in sheet.locator('.goal-preview').inner_text()
+    assert sheet.evaluate("e=>e.scrollWidth<=e.clientWidth")
+    submit.click()
+    assert page.inner_text('#goal-label')=='Cap A2'
+    page.click('#goal-open')
+    submit.click()
+    root=page.locator('#objectives')
+    assert root.locator('.goals-body').get_attribute('data-task')=='a1-famille'
+    root.locator('input').fill('sa soeur')
+    root.locator('.start').click()
+    assert '1 / 51' in root.inner_text()
+    page.reload()
+    page.wait_for_function("document.querySelector('#goal-txt').textContent.includes('1 / 51')")
+    assert page.inner_text('#goal-fire')=='1'
+    page.goto(url+'#reglages')
+    page.click('.pref-toggle[aria-controls=prefs-practice]')
+    page.click('#goal-setting')
+    sheet.locator('[value=answers]').click()
+    field.fill('17')
+    submit.click()
+    page.goto(url+'#accueil')
+    page.wait_for_selector('#goal-open')
+    assert page.inner_text('#goal-txt')=='1 / 17 réponses'
+    assert not page.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.learningGoal")
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+
+
+CHECKS = [learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

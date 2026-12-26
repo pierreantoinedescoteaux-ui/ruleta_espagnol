@@ -233,3 +233,7 @@ R161 journeys unit-path @practice_routes @compact_navigation @unit_routes
 R162 journeys filters strength @practice_routes @memoria
 R163 journeys rule-engine @practice_routes @claves
 R164 journeys verb-credit verb-examples @express_words @verb_resume
+R165 learning-goals daily-goal @learning_goals @minimal_settings
+R166 learning-goals evidence @learning_goals @express_words
+R167 learning-goals objective-transfer @learning_goals @independent
+R168 learning-goals @learning_goals

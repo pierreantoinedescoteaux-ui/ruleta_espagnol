@@ -1,3 +1,4 @@
+import { subjectId, collectionId } from './goal-words.js';
 import { dialogueList } from './topic-study.js';
 import { openSubject, unitSwipe } from './topic-view.js';
 import { rememberTopic } from './next-step.js';
@@ -66,7 +67,7 @@ function entryFor(group,st,save){
 }
 const catalog = new Map(topics.map((group,i) => {
   const pack = packs.find(p=>p.id===group.pack);
-  const topic=pack || practicePack(group,'theme-'+i,scenes[i]);
+  const topic=pack || practicePack(group,subjectId(group,i),scenes[i]);
   const title=topicTitle(topic.id,topic.title);
   return [group, {
     topic:title===topic.title?topic:{...topic,title}, scene:scenes[i],
@@ -74,7 +75,7 @@ const catalog = new Map(topics.map((group,i) => {
   }];
 }));
 for (const group of collections) catalog.set(group,{
-  topic:practicePack(group,'collection-'+group.id)
+  topic:practicePack(group,collectionId(group))
 });
 
 // Only real destinations appear on the map. A collection pointing at

@@ -2,7 +2,7 @@
 // reviewed practice card. Do not make a second copy of a catalog word.
 import { uniqueCards } from './catalog.js';
 import { lessons } from './rule-data.js';
-import { evidenceFor } from './review.js';
+import { evidenceFor } from './word-evidence.js';
 
 const bases=[
   ['seguro','sûr, certain','¿Estás seguro de la hora?','Tu es sûr de l’heure ?'],

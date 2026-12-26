@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Rumbo 1.60.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Rumbo 1.61.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -313,3 +313,10 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R162. Pick one topic for new words, keep it while it has new material and return to Mots after the round. Offer a direct route from Mots and Verbes to learn infinitives independently.
 - R163. Suggest one rule with a bilingual example and direct practice. Reading a rule alone earns no progress.
 - R164. Recommend work on the skill that needs it. Connect verb meaning, conjugation and available examples of the actual practised form. Offer continued practice and an exit.
+
+## Daily goals · 1.61.0
+
+- R165. The compact daily bar opens the same editor as settings. Keep answer targets and previous streaks. Earn at most one day from actual activity. A goal change, a preview or a restore alone earns nothing.
+- R166. Track a meaning at its first successful unassisted quiz or recall. Filter by one or more themes or include all words. A self-mark, a whole phrase and a retry of an already learned word must not generate new credit. Practice the selected scope.
+- R167. Estimate daily work from the actual remaining course objectives through A1, A2 or the B1 preview, including the local deadline. Distinct situations for the same skill count once. Show the estimate, preserve today's target, recalculate tomorrow and handle expired or finished plans.
+- R168. A compact widget displays completion and streak inside the app. A launcher shortcut opens the same view. A live external Android widget remains a separate platform request.

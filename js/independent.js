@@ -1,4 +1,5 @@
-import { today } from './store.js';
+import { today, bands, daysLeft, earnDay, validDate } from './goal-calendar.js';
+import { competencies } from './competencies.js';
 import { applications } from './independent-cases.js';
 import { acceptedAccent } from './correction.js';
 
@@ -40,12 +41,24 @@ export function results(st,id){
 export function recordTask(st,id,outcome,now=Date.now()){
   if(!['solo','self','help','again'].includes(outcome))throw Error('Unknown outcome');
   const row=results(st,id);
+  const first=st.settings.objectives?.[id]?.firstPass;
+  const date=new Date(now);
+  const eligible=outcome==='solo' || outcome==='self';
+  const base=baseByTask.get(id);
+  const newSkill=eligible && base && !achieved(st,base);
+  if(validDate(first))row.firstPass=first;
+  else if(newSkill)row.firstPass=today(date);
   if(pairedIds.has(id))recordDays(st,id,row,outcome,now);
   row[outcome]++;
   row.last=now;
   row.retry=outcome==='again'||outcome==='help';
   const old=st.settings.objectives;
   st.settings.objectives={...(old && typeof old==='object' && !Array.isArray(old)?old:{}),[id]:row};
+  const plan=st.settings.learningGoal;
+  if(newSkill && plan?.type==='level' && bands.indexOf(base.band)<=bands.indexOf(plan.band)){
+    const {done,total}=levelPace(st,plan,today(date));
+    if(total && done>=total)earnDay(st,date);
+  }
 }
 export function passed(st,id){
   const r=results(st,id);
@@ -117,4 +130,27 @@ export function objectivePlan(st,goals,previous,now=Date.now()){
   candidates.sort((a,b)=>a.priority-b.priority || a.last-b.last);
   const next=candidates.find(c=>c.task.id!==previous && (done || c.priority<4)) || candidates[0];
   return {covered,delayed,done,next:next?.task};
+}
+
+// One CEFR-aligned objective can have two situations. Count its first
+// independent success once. Later retries still affect the review queue.
+const baseByTask=new Map(competencies.map(t=>[t.id,t]));
+for(const t of applications)baseByTask.set(t.id,baseByTask.get(t.goal));
+const pairIds=t=>[t.id,variants.get(t.id)?.id].filter(Boolean);
+function achieved(st,t){
+  return pairIds(t).some(id=>{
+    const row=results(st,id);
+    return row.solo+row.self>0;
+  });
+}
+export function levelPace(st,plan,day=today()){
+  const goals=competencies.filter(t=>bands.indexOf(t.band)<=bands.indexOf(plan.band));
+  const todo=goals.filter(t=>!achieved(st,t));
+  const done=goals.filter(t=>achieved(st,t) &&
+    pairIds(t).some(id=>st.settings.objectives?.[id]?.firstPass===day)).length;
+  const days=daysLeft(day,plan.by);
+  // Include today's completions in the morning balance. The target must
+  // not shrink halfway through a successful study session.
+  const total=days?Math.ceil((todo.length+done)/days):0;
+  return {done,total,days,todo,covered:goals.length-todo.length,size:goals.length};
 }

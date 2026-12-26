@@ -3,7 +3,7 @@ import { VERBS, TENSES } from './verbs.js';
 import { conjugate } from './conjugate.js';
 import { classify as meaningLinks } from './meaning-map.js';
 import { answerForms } from './phrase-variants.js';
-import { practiced } from './review.js';
+import { practiced } from './word-evidence.js';
 
 const finite = new Set(['hay', 'duele', 'duelen', 'gusta', 'gustan', 'animas', 'entrenas']);
 for (const v of VERBS) for (const tense of Object.keys(TENSES)) {
