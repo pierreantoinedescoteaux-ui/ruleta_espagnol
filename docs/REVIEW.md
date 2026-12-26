@@ -1,8 +1,8 @@
 # Ruleta review log
 
-**[Installed app · Ritmo 1.54.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Ritmo 1.57.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
-Sections below retain their original trial names. Live labels refer to 1.54.0, including the 1.52.0 and 1.53.0 additions. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
+Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
 ## First phone review · 21 requests
 
@@ -243,25 +243,29 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Category practice · 1.55.0
 
-- **R134 · Preview · More words in familiar categories** — Search for *Animaux de Colombie*, *Sports et jeux* or *Émotions*, open the book and choose **Pratiquer les ajouts**. Check the subset, then try **Parler de ses émotions**. [Selection and checks](CATEGORY-WAVE.md).
+- **R134 · Live · More words in familiar categories** — Search for *Animaux de Colombie*, *Sports et jeux* or *Émotions*, open the book and choose **Pratiquer les ajouts**. Check the subset, then try **Parler de ses émotions**. [Selection and checks](CATEGORY-WAVE.md).
 
 ## Faster vocabulary · 1.56.0
 
-- **R135 · Preview · Je connais** — Tick a word in the book or on À découvrir. Check that it drops out of the guided list, keeps the same meaning in Mes mots and returns for recall. The default two real misses bring back choices.
+- **R135 · Live · Je connais** — Tick a word in the book or on À découvrir. Check that it drops out of the guided list, keeps the same meaning in Mes mots and returns for recall. The default two real misses bring back choices.
 
-- **R136 · Preview · Nouveaux mots** — In Mes mots or a unit book open **⚡ Nouveaux mots** and choose **Quiz** or **De mémoire**. Check the introduction, speed, skipped words and the next fresh batch. Standard study stays available.
+- **R136 · Live · Nouveaux mots** — In Mes mots or a unit book open **⚡ Nouveaux mots** and choose **Quiz** or **De mémoire**. Check the introduction, speed, skipped words and the next fresh batch. Standard study stays available.
 
-## Targeted practice · 1.57.0 private preview
+## Targeted practice · 1.57.0
 
-- **R137 · Preview · More ways to ask** — Open *Poser des questions* (33 cards) or *Les pronoms compléments* (24). Try **Pratiquer les ajouts**. A new Bronze has 20 targets and existing goals keep their size.
-- **R138 · Preview · Help inside a sentence** — Touch *reviens* in the Cali question, listen to *vuelves* and continue typing. A direct hint marks that meaning assisted. Other searchable French words open the dictionary without a guessed translation.
-- **R139 · Preview · Separate the target from the mistake** — Answer *¿Cuándo vienes a Cali?* and choose **Je ne savais pas**. The question word counts and the correction concerns *volver*. Check multiword edits, the dialogue comparison and the choice to accept a paraphrase.
-- **R140 · Preview · Two levels of familiarity** — Use ✓ for **Assez bien** or ✓✓ for **Maîtrisé** in a book or introduction. Check the placement on a second screen, undo it, and try finishing Bronze with the remaining words.
-- **R141 · Preview · Stop repeating successful words** — Verify the seven-day break after three independent word successes and three sentence successes for the same sense. A lapse brings the word back.
-- **R142 · Preview · Review before new words** — Finish a weak round. The first action should address the missed material. Check both **⚡ Nouveaux mots** and regular practice.
-- **R143 · Preview · A chance to retry** — Miss *corredores* twice inside the running expression and answer the single-word retry. Its preview and practice stay outside the round denominator.
-- **R144 · Preview · Progress on the map** — Try part of a topic and return to **Carte** before earning Bronze. Look for **En cours**, the number seen and the progress bar.
-- **R145 · Preview · Shoes and tennis** — In the colour exercise try *Llevo los zapatos amarillos*. Read the alternative, then compare a tap on *tenis* in that model and in *Juego al tenis*.
-- **R146 · Preview · Similar verbs** — Compare *llegar* and *llevar* in a correction. This first contrast covers the infinitives and selected matching verb forms.
-- **R147 · Preview · A–Z second tap** — Tap the same verb twice to unfold and close its entry. Use the separate conjugation button for a table.
-- **R148 · Preview · Frequency of use** — Choose **Plus fréquents d’abord** in the verb list, **Mes mots** or **Dico**. Check the retained filters and the **Sans rang** group. [Source and limits](FREQUENCY.md)
+- **R137 · Live · More ways to ask** — Open *Poser des questions* (33 cards) or *Les pronoms compléments* (24). Try **Pratiquer les ajouts**. A new Bronze has 20 targets and existing goals keep their size.
+- **R138 · Live · Help inside a sentence** — Touch *reviens* in the Cali question, listen to *vuelves* and continue typing. A direct hint marks that meaning assisted. Other searchable French words open the dictionary without a guessed translation.
+- **R139 · Live · Separate the target from the mistake** — Answer *¿Cuándo vienes a Cali?* and choose **Je ne savais pas**. The question word counts and the correction concerns *volver*. Check multiword edits, the dialogue comparison and the choice to accept a paraphrase.
+- **R140 · Live · Two levels of familiarity** — Use ✓ for **Assez bien** or ✓✓ for **Maîtrisé** in a book or introduction. Check the placement on a second screen, undo it, and try finishing Bronze with the remaining words.
+- **R141 · Live · Stop repeating successful words** — Verify the seven-day break after three independent word successes and three sentence successes for the same sense. A lapse brings the word back.
+- **R142 · Live · Review before new words** — Finish a weak round. The first action should address the missed material. Check both **⚡ Nouveaux mots** and regular practice.
+- **R143 · Live · A chance to retry** — Miss *corredores* twice inside the running expression and answer the single-word retry. Its preview and practice stay outside the round denominator.
+- **R144 · Live · Progress on the map** — Try part of a topic and return to **Carte** before earning Bronze. Look for **En cours**, the number seen and the progress bar.
+- **R145 · Live · Shoes and tennis** — In the colour exercise try *Llevo los zapatos amarillos*. Read the alternative, then compare a tap on *tenis* in that model and in *Juego al tenis*.
+- **R146 · Live · Similar verbs** — Compare *llegar* and *llevar* in a correction. This first contrast covers the infinitives and selected matching verb forms.
+- **R147 · Live · A–Z second tap** — Tap the same verb twice to unfold and close its entry. Use the separate conjugation button for a table.
+- **R148 · Live · Frequency of use** — Choose **Plus fréquents d’abord** in the verb list, **Mes mots** or **Dico**. Check the retained filters and the **Sans rang** group. [Source and limits](FREQUENCY.md)
+
+## High-confidence answers · 1.58.0
+
+- **R149 · Preview · Accept the intended meaning** — Try *el coche* for *la voiture* in recall. Check that the app offers *el carro*, the next button works and credit follows the word you used. A request for the Spain-specific form still expects *el coche*. Try *zapatos* for generic shoes and *zapatos para correr* for running shoes. Keep the sport separate. Verify dialogue alternatives, correct agreement, timing and competing choices.

@@ -187,7 +187,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       if(result.example){
         const outcome=applyTurn(st,task,result,{assisted:helped,self,repairs:phrases});
         const grade=task.targetOutcome || outcome;
-        if(grade==='right')correct++;
+        if(grade==='right' || (result.right && outcome==='right' && grade==='self'))correct++;
         else if(grade==='miss' || grade==='help')again.push(card);
         onAttempt?.('recall',card,grade);
       }else{
@@ -224,7 +224,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
         renderCorrection(feedback,text,correction,amber);
       } else {
         add(feedback,'b',exact ? (helped ? 'Trouvé avec un indice' : '¡Muy bien! · Très bien !') : 'À retenir');
-        if(!cue?.gap)add(feedback,'strong',card.es,'target').lang = 'es';
+        if(!cue?.gap)add(feedback,'strong',result.equivalent?result.expected:card.es,'target').lang = 'es';
       }
       playAnswer(model);
       if(other)body.querySelector('.word-gap').remove();
@@ -237,8 +237,9 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       if (hasVoice()) add(feedback,'button','Écouter').onclick = () => speak(cue?.full || [card.es,sample.example].filter(Boolean),st.settings.rate);
       if(!repair && !card.contextOnly) feedback.append(starButton(card));
       if(result.note)add(feedback,'p',result.note);
-      if (!repair && !other && !amber && !result.example) {
-        const due = st.wordReview[keyFor(card)].due;
+      // An equivalent may have its own schedule, or no course card at all.
+      const due = st.wordReview[keyFor(card)]?.due;
+      if (!repair && !other && !amber && !result.example && !result.equivalent && Number.isFinite(due)) {
         const date = new Date(due).toDateString() === new Date().toDateString()
           ? new Date(due).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})
           : new Date(due).toLocaleDateString('fr-CA',{day:'numeric',month:'short'});

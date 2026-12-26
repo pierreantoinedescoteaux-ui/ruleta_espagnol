@@ -1,3 +1,5 @@
+import { classify } from './meaning-map.js';
+import { creditForm, acceptedWords, shoesNote } from './accepted-answers.js';
 import { metadata } from './taxonomy.js';
 import { wordCue } from './word-cue.js';
 import { uniqueCards } from './catalog.js';
@@ -120,14 +122,22 @@ export function creditVariant(st,card,answer,assisted){
   // An accepted wording without its own card only demonstrates the intent.
   observe(st,card,'seen');
   const group=synonymGroupOf(card);
-  const matching=uniqueCards.filter(c=>c.es===answer && (group ? synonymGroupOf(c)===group : c.fr===card.fr));
+  const form=creditForm(card,answer);
+  const concept=form && classify(card,'Nom').concept;
+  const matching=uniqueCards.filter(c=>{
+    if(c.es!==(form || answer))return false;
+    if(group)return synonymGroupOf(c)===group;
+    if(concept && classify(c,'Nom').concept===concept)return true;
+    return c.fr===card.fr || (form && acceptedWords(c.es,c.fr).includes(card.es));
+  });
   if(matching.length===1)recordWord(st,matching[0],assisted?'guided':'recalled');
 }
 export function recallResult(text,card) {
   if(!card.base && !card.cue && !card.contextOnly){
     const expected=variants(card.es,card.fr).find(v=>checkWord(text,{es:v})==='exact');
     if(expected)return {text,expected,comparison:compareAnswer(text,expected),
-      right:true,amber:false,uncertain:false,equivalent:true};
+      right:true,amber:false,uncertain:false,equivalent:true,
+      note:/^(?:los )?tenis$/u.test(card.es) ? shoesNote : 'Aussi possible · '+card.es};
   }
   const canonical=recallText(text,card);
   const expected=canonical===card.es ? card.es : recallModel(text,card);

@@ -1,4 +1,5 @@
 import { keyFor } from './stars.js';
+import { generalShoes, shoesNote, sentenceAlternatives } from './accepted-answers.js';
 import { conjugate } from './conjugate.js';
 import { resolveVerb } from './verb-roster.js';
 import { TENSES } from './verbs.js';
@@ -77,7 +78,7 @@ function attribution(row,text,expected,comparison) {
 // A variant belongs to the reviewed sense and construction, never to
 // every occurrence of a spelling. Preserve the learner's actual noun.
 function footwear(row,text){
-  if(!/\bchaussures\b/iu.test(row.fr) || !/^Llevo los tenis \p{L}+[.!]?$/iu.test(row.es))return;
+  if(!generalShoes(row.es,row.fr) || !/^Llevo los tenis \p{L}+[.!]?$/iu.test(row.es))return;
   const match=phrase(text).trim().match(/^(yo )?llevo (los zapatos|zapatos) \p{L}+$/u);
   if(match)return (match[1]?'Yo ':'')+row.es.replace('los tenis',match[2]);
 }
@@ -124,7 +125,10 @@ export function assessTurn({type,row,card,produced},text) {
   const amber=!!(production && (accent || detail.supportError || detail.supportingNoun));
   if(amber && accent)return {text,expected,comparison,right:true,amber,uncertain:false,scope:detail.scope==='other'?'other':'primary'};
   const result={text,expected,comparison,right:comparison.exact || amber,amber,uncertain:false,...detail};
-  if(shoes)result.note='Aussi possible · los tenis (les baskets). Zapatos désigne les chaussures en général.';
+  if(shoes)result.note=shoesNote;
+  else if(type==='full' && comparison.exact && expected!==row.es && sentenceAlternatives(row.es,row.fr).includes(expected)){
+    result.note=generalShoes(row.es,row.fr)?shoesNote:'Aussi possible · '+row.es;
+  }
   if(type==='full' && !comparison.exact && text){
     const issue=sentenceIssue({es:expected,fr:row.fr,forms:row.inf?[row]:[],
       cards:detail.support?.card?[detail.support.card]:card?[card]:[]},text);
@@ -261,6 +265,12 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
     task.targetOutcome='self';
     if(card && !row?.inf)recordWord(st,card,'corrected');
     if(type==='full')queueRepair(st,expected,comparison,row.fr,repairs);
+    return outcome;
+  }
+  if(type==='recall' && result.example && right && !phrase(text).includes(phrase(row.answer))){
+    // A valid alternative in a full reply satisfies the prompt. The
+    // original word wasn't produced, so don't schedule its next recall.
+    task.targetOutcome='self';
     return outcome;
   }
   if(type==='recall'){

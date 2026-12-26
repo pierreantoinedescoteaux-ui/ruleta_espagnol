@@ -217,3 +217,4 @@ R145 prompt-gloss target-progress sense-boundaries colors-time
 R146 target-progress correction
 R147 frequency @frequency_browse @mosaico
 R148 frequency memory @frequency_browse
+R149 accepted-answers import-check study-lessons adaptive-choices @meaning_answers

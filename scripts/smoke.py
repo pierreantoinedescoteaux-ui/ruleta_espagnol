@@ -4196,6 +4196,43 @@ def backup_edges(page,url):
     check(50)
 
 
+def meaning_answers(page,url):
+    # Use an isolated real recall round. The alternative has a different
+    # French heading and regional note, and must survive an offline reload.
+    page.goto(url)
+    page.evaluate('navigator.serviceWorker.register("sw.js").then(()=>true)')
+    page.wait_for_function('navigator.serviceWorker.controller !== null')
+    page.context.set_offline(True)
+    page.reload()
+    page.wait_for_selector('#topic-link')
+    page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const {uniqueCards}=await import('./js/catalog.js');
+      const {openRecall}=await import('./js/recall.js');
+      const st=load();
+      Object.assign(st.settings,{autoMic:false,autoplay:false,sound:false,advanceSeconds:0});
+      openRecall(st,()=>save(st),[uniqueCards.find(c=>c.es==='el carro')]);
+    }""")
+    answer=page.locator('.lex-quiz.recall input')
+    answer.fill('el coche')
+    answer.press('Enter')
+    panel=page.locator('.lex-quiz.recall .quiz-panel[role=status]')
+    assert panel.locator('.target').inner_text()=='el coche'
+    assert 'Aussi possible · el carro' in panel.inner_text()
+    assert not page.is_visible('.lex-quiz.recall .recall-date')
+    page.locator('.lex-quiz.recall .quiz-next').wait_for()
+    assert panel.evaluate('e=>e.scrollWidth<=e.clientWidth')
+    page.reload()
+    page.wait_for_selector('#topic-link')
+    assert page.evaluate("""async()=>{
+      const {load}=await import('./js/store.js');
+      const {uniqueCards}=await import('./js/catalog.js');
+      const {evidenceFor}=await import('./js/review.js');
+      const st=load(), row=es=>evidenceFor(st,uniqueCards.find(c=>c.es===es));
+      return row('el coche').recalled && !row('el carro').recalled && !row('el carro').missed;
+    }""")
+
+
 def targeted_progress(page,url):
     page.set_viewport_size({'width':320,'height':740})
     page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
@@ -4300,7 +4337,7 @@ def frequency_browse(page,url):
     assert page.locator('.lookup-hits .frequency-rank').count()==40
 
 
-CHECKS = [targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+CHECKS = [meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

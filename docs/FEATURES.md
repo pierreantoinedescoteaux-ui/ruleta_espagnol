@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Ritmo 1.54.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Ritmo 1.57.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -285,3 +285,7 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R146. Explain *llegar* and *llevar* when one corresponding form replaces the other. Keep ordinary spelling correction elsewhere.
 - R147. The entire verb summary toggles, including the written headword. The separate table button still opens a table.
 - R148. Offer a stable external [usage rank](FREQUENCY.md) and bands in A–Z, Lexique, Mes mots and Dico. Respect existing filters, duplicates by meaning and unranked words.
+
+## High-confidence answers · 1.58.0
+
+- R149. Accept a reviewed alternative when the French cue, Spanish meaning and grammatical slot agree. Preserve the rest of the sentence and a unique dialogue intent. Prevent competing correct choices. Keep explicit regional cues and word-specific drills strict. Credit only an identifiable produced meaning and never display a fictitious review date. Include positive and negative cases in each vocabulary audit.

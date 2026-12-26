@@ -1215,7 +1215,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       prompt.className='answered';
       const {right,text,expected}=result;
       const compare=(whole || result.example) && result.uncertain && !result.amber;
-      const model=whole || result.example ? expected:row?.es || cue.full || card.es;
+      const model=whole || result.example || (result.equivalent && !row) ? expected:row?.es || cue.full || card.es;
       if(!row && cue.full){
         if(result.scope==='other')line.remove();
         else line.textContent=cue.full;

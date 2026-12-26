@@ -1,3 +1,5 @@
+import {wordAlternatives, sentenceAlternatives} from './accepted-answers.js';
+
 // Each family has stable named members. The same spelling can occur in
 // several groups. Never infer a connection by walking through that spelling.
 export const synonymGroups={
@@ -78,7 +80,7 @@ export const senseOf=card=>meaningOf(card)?.id;
 export const synonymGroupOf=card=>meaningOf(card)?.group;
 // Include every approved alternative in the choice exclusion set. A word
 // shared by two sets is never evidence that the sets are interchangeable.
-export const answerForms=card=>meaningOf(card)?.forms || [];
+export const answerForms=card=>meaningOf(card)?.forms || variants(card.es,card.fr);
 
 // A complete sentence requires a reviewed bilingual frame. Keep agreement,
 // intent and the rest of the sentence fixed, even for the same group.
@@ -118,20 +120,23 @@ export function variants(es,fr){
   const key=promptKey(es,fr);
   const forms=prompts.get(key)?.forms || frames.get(key);
   if(forms)return forms.filter(form=>form!==es);
+  const standalone=wordAlternatives(es,fr);
+  if(standalone.length)return standalone;
   const items=reports.get(fr);
   if(items){
     const match=es.match(/^((?:Creo que perdí |Perdí |(?:A mí )?me robaron )?)(.+?)(\.?)$/iu);
     if(match && items.includes(match[2]))return items.filter(v=>v!==match[2]).map(v=>match[1]+v+match[3]);
   }
+  const alternatives=sentenceAlternatives(es,fr);
   for(const [sense,...forms] of equivalents){
     if(!sense.test(fr))continue;
     const match=es.match(new RegExp('(?<![\\p{L}\\p{N}])(?:'+forms.join('|')+')(?![\\p{L}\\p{N}])','iu'));
     if(!match)continue;
     const span=match[0],prefix=es.slice(0,match.index),tail=es.slice(match.index+span.length);
     return forms.filter(f=>f!==span.toLowerCase()).map(f=>prefix+
-      (span[0]===span[0].toUpperCase()?f[0].toUpperCase()+f.slice(1):f)+tail);
+      (span[0]===span[0].toUpperCase()?f[0].toUpperCase()+f.slice(1):f)+tail).concat(alternatives);
   }
-  return [];
+  return alternatives;
 }
 export function replyForms(option){
   const all=[option.es,...(option.alternatives || [])];
