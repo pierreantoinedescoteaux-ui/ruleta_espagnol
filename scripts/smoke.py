@@ -53,7 +53,14 @@ def check_bird_book(page):
 def check_body_book(page):
     expected=page.evaluate("""async()=> (await import('./js/catalog.js')).topics[19].items
       .map(c=>[c.es,c.fr])""")
-    actual=page.locator('.tier-sections details summary .word-copy').all_inner_texts()
+    rows=page.locator('.tier-sections details summary .word-copy')
+    scores=rows.locator('.word-score').all_inner_texts()
+    assert len(scores)==len(expected)
+    assert all(s.split(' · ')[0] in {f'{n} %' for n in range(101)} for s in scores)
+    actual=[]
+    for text,score in zip(rows.all_inner_texts(),scores):
+        assert text.endswith('\n'+score)
+        actual.append(text.removesuffix('\n'+score))
     assert len(expected)>=20 and ['la muñeca','le poignet'] in expected
     assert len(actual)==len(set(actual))==len(expected)
     assert sorted(actual)==sorted(es+'\n'+fr for es,fr in expected)
