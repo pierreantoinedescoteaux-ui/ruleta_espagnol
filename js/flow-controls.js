@@ -139,7 +139,8 @@ function levelControls(controls,onLevel,vocabularyOnly) {
   const details = add(row,'details','flow-detail');
   const toggle = add(details,'summary','');
   const ring = add(toggle,'span','topic-ring');
-  add(toggle,'span','','Progrès');
+  const label=add(toggle,'span','','Progrès');
+  details.append(select);
   const panel = add(details,'div','level-sheet');
   function quiet() {
     pauseVoice();
@@ -163,6 +164,8 @@ function levelControls(controls,onLevel,vocabularyOnly) {
     row.hidden = false;
     select.value = select.dataset.flowLevel = String(info.level);
     drawRing(ring,info);
+    label.textContent=levelNames[info.level];
+    toggle.setAttribute('aria-label',label.textContent+' · Progrès et niveau');
     toggle.title = info.review ? 'Révision conseillée' : 'Progression par niveau';
     toggle.setAttribute('aria-description',toggle.title);
     if (details.open) renderStage(panel,info,vocabularyOnly);
@@ -296,7 +299,11 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,adap
   });
   const filters = add(controls,'div','flow-filters');
   const summary = add(filters,'span','');
-  const meter = add(controls,'div','flow-progress');
+  // Show the current level next to the counter. Open it for details and
+  // level changes without keeping a second toolbar above every question.
+  const levels=controls.querySelector('.flow-level-row');
+  if(levels)controls.append(levels);
+  const meter = add(levels || controls,'div','flow-progress');
   const track = add(meter,'progress','');
   track.setAttribute('aria-label','Progression vers le prochain palier');
   const tally = add(meter,'b','');

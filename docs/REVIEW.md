@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.65.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.66.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -19,7 +19,7 @@ Each request counts once. Live means available in the installed release. Preview
 
 - **R05 · Live · First encounter** — Start **Course à pied → Apprendre**. Check that the Spanish model disappears before you answer from French.
 - **R07 · Live · Sprint variety** — Set **Réglages → Questions par série → 15**. With 30 eligible words, play two standard Sprints and compare length and overlap.
-- **R08 · Live · Rules** — Try **Règles → Astuces** and **Choisir en contexte**, then revisit one rule in the book.
+- **R08 · Live · Rules** — Try **Autres activités → Règles → Astuces** and **Choisir en contexte**, then revisit one rule in the book.
 - **R09 · Live · Skip ahead** — Open **Carte** and start a later round. In the Atlas preview the original rounds are under **24 rondes de grammaire**. Skipped lessons stay unearned.
 - **R10 · Live · Review across topics** — Filter **Mes mots** by progress, then try **Mémoire**. A choice alone cannot earn mastery.
 - **R15 · Partial · Fair grading** — In **De mémoire**, add the correct article or omit an accent. Try *el castillo*, *al castillo* and *en la castillo* for the noun. The last should show *en el castillo* as a correction. Some older exercises still handle supporting errors differently.
@@ -118,7 +118,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R66 · Live · Dialogue help** — Tap a choice, then try opening choices and speaking one. Neither should give independent recall. Try again after reloading.
 - **R67 · Live · Running title** — Find **Prévoir une sortie de course** under **Course à pied → Dialogues**.
 - **R68 · Live · Resume** — Answer in **Apprendre**, explore a higher dialogue, leave and reload. **Reprendre** should return to the guided batch. Selecting **Apprendre** deliberately starts a new one.
-- **R69 · Live · Subject actions** — Use the main action, **Apprendre**, **Réviser** and the level-grouped dialogue list. Unprepared scenarios remain selectable. Extra modes are under **Autres exercices**.
+- **R69 · Live · Subject actions** — Use the main action, **Réviser** and the level-grouped dialogue list. Unprepared scenarios remain selectable. Open **Séance sur mesure** for exercise choices and **Recommencer la leçon**.
 - **R70 · Live · Navigation** — From search, start a unit. Back should reach the unit before search. In its book, swipe across levels or right from Bronze to the subject. Try on Android near the edge and away from controls.
 
 ### Adaptive review
@@ -325,3 +325,9 @@ Each request counts once. Live means available in the installed release. Preview
 - **R179 · Live · Compact Mots** — Open **Mots**. Read the theme once. Expand **Autres options** and find **Quiz seul**, **De mémoire**, **Parcours guidé**, **Mots proches**, **Sens des verbes**, chapter progress and the lexicon. Check the theme picker and Back on a small screen.
 - **R180 · Live · Recall after a quiz** — Choose colours, tap **Apprendre** or **Continuer**. Mark one incoming word ✓ and another ✓✓. Leave two unmarked. Finish the choices and reload. Check the single-mark word once and produce the unmarked ones twice without help. Miss one or skip a word. Verify that only actual answers count.
 - **R181 · Live · Verb meanings in context** — Try **Sens des verbes** from Mots and Verbes. Study up to four at a time, then switch from choices to memory. Answer with the infinitive when requested. Check that no conjugation score changes. Try a guided topic and look for a second retrieval before the conversation.
+
+## Simpler routes · 1.66.0
+
+- **R182 · Live · Home and practice menus** — Start the recommended activity without configuring it. Find Mots, Verbes and Parler beside it, then open Autres activités for Règles, Mes mots, Roulette and Sprint. In Verbes check that custom selection, the table and the assessment remain accessible.
+- **R183 · Live · Custom practice by unit** — In Course à pied open Séance sur mesure. Pick Quiz and De mémoire, deselect another format and launch. Check the two selected formats, the level and progress menu, and the return to the unit with the guided lesson intact.
+- **R184 · Live · Find and refine** — Search for *emotions* in Thèmes and Situations. Check an empty query result, then clear the search. Open Lexique → Mes mots → Filtres and verify advanced filters, sound practice and the same pace settings in and outside a lesson.

@@ -1,3 +1,4 @@
+import { filterTiles } from './choices.js';
 import { swapNote } from './verb-attribution.js';
 import { updateAlbum } from './postcards.js';
 import { mountVoyage } from './voyage.js';
@@ -92,10 +93,11 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   function conversations(inShelf){
     const host=document.querySelector(inShelf?'.talk-links':'.all-talk');
     const rows=conversationShelves(st);
-    conversationMenu(host,inShelf?rows.slice(0,4):rows,id=>{
+    conversationMenu(host,inShelf?rows.slice(0,3):rows,id=>{
       if(inShelf)shelf.close();
       openTopicById(id,st,persist,'talk');
     });
+    if(!inShelf)filterTiles($('talk-search'),host,$('talk-empty'));
   }
   $('speaking').onclick=()=>{conversations(true);shelf.showModal()};
   shelf.querySelector('header button').onclick=()=>shelf.close();

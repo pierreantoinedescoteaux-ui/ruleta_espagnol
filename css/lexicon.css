@@ -270,9 +270,8 @@
   min-height:48px;background:var(--sun);color:var(--plum);
   font:900 17px Nunito,sans-serif;border-radius:14px;box-shadow:0 3px #d99b1e;
 }
-#v-lexicon .lex-learn:has(+ #lex-review[hidden]) {grid-column:1/-1}
 #v-lexicon header:has(.lex-owned) #lex-review:not([hidden]) {
-  grid-column:auto;margin:0;padding:5px;line-height:1.1;align-self:stretch;
+  grid-column:1/-1;margin:0;padding:5px;line-height:1.1;align-self:stretch;
 }
 #v-lexicon .personal-tag,.my-words .personal-tag {
   display:inline-block;padding:3px 7px;border-radius:8px;

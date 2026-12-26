@@ -98,8 +98,7 @@ export function mountLobby(body,{level,tier=0,groups,resume,start,openBook,openM
   book.title=tier?'Carnet · '+names[tier]:'Tout le vocabulaire';
   book.setAttribute('aria-label',book.title);
   const options=add(lobby,'div','lobby-options');
-  button(options,'learn','Apprendre',()=>start('words'),'lightbulb');
   button(options,'review','Réviser',()=>start('review'),'arrow-counter-clockwise');
   if(openScenarios)button(options,'talk','Dialogues',openScenarios,'chats');
-  button(lobby,'modes','Autres exercices',openModes).setAttribute('aria-haspopup','dialog');
+  button(lobby,'modes','Séance sur mesure',openModes,'gear-six').setAttribute('aria-haspopup','dialog');
 }

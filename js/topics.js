@@ -1,3 +1,4 @@
+import { filterTiles } from './choices.js';
 import { subjectId, collectionId } from './goal-words.js';
 import { dialogueList } from './topic-study.js';
 import { openSubject, unitSwipe } from './topic-view.js';
@@ -117,7 +118,15 @@ export function mountTopics(parent,st,save) {
   add(header,'strong',parent.id==='free-topics'?'Thèmes':'Pratique libre');
   const toggle=add(header,'button','Tout voir');
   toggle.setAttribute('aria-expanded','false');
+  const search=add(parent,'input','','tile-search');
+  search.type='search';
+  search.placeholder='Chercher un thème…';
+  search.setAttribute('aria-label','Filtrer les thèmes');
+  search.hidden=true;
   const strip=add(parent,'div','','topic-strip');
+  const empty=add(parent,'p','Aucun thème trouvé.');
+  empty.setAttribute('role','status');
+  empty.hidden=true;
   const tiles=new Map();
   toggle.onclick=()=>{
     const expanded=strip.classList.toggle('expanded');
@@ -131,7 +140,14 @@ export function mountTopics(parent,st,save) {
       }
       add(strip,'h3','Thèmes croisés');
       for(const group of collections)strip.append(tiles.get(group));
-    } else strip.replaceChildren(...tiles.values());
+      search.hidden=false;
+      filterTiles(search,strip,empty);
+    } else {
+      strip.replaceChildren(...tiles.values());
+      search.value='';
+      search.hidden=true;
+      search.oninput();
+    }
     strip.scrollLeft=0;
   };
   const recent=st.settings.recentTopics;

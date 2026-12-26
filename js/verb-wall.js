@@ -1,5 +1,6 @@
 // The wall is a view of the same skill IDs used by Roulette and topic practice.
 // Moving a verb between a family and its own card never changes stored scores.
+import { toolsFor } from './choices.js';
 import { memorySnapshot } from './memory.js';
 import { TENSES } from './verbs.js';
 import { multiSelect } from './verb-filters.js';
@@ -103,13 +104,14 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
       }
     }
     const together=button('play-regular','Pratiquer les 3 familles',()=>playRegular(selected));
+    const extra=toolsFor(card?'Comparer et tester':'Tableau et test de niveau','regular-options');
     if(card){
       area.append(button('play-regular selected-family','Pratiquer '+card.label,()=>playRegular(selected,card.id)),pick);
       together.className='compare-regular';
-      area.append(together);
+      extra.append(together);
     }else area.append(together,pick);
-    area.append(button('all-regular','Voir le tableau',()=>startRegular(selected,back)),tests);
-    host.append(area);
+    extra.append(button('all-regular','Voir le tableau',()=>startRegular(selected,back)),tests);
+    host.append(area,extra);
     multiSelect(pick,selected,next=>{selected=next;render()},document,{direct:true,required:true});
     render();
   }
@@ -189,14 +191,21 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
     host.append(options,node('h3',null,'Verbes réguliers'),tileGrid(regular));
     regularTools(home);
     host.append(node('h3',null,'Verbes irréguliers'));
-    if (active.length) host.append(tileGrid(active));
+    if(active.length)host.append(tileGrid(active.slice(0,6)));
+    if(active.length>6){
+      const others=toolsFor('Autres irréguliers · '+(active.length-6),'verb-rest');
+      others.append(tileGrid(active.slice(6)));
+      host.append(others);
+    }
     if (unseen.length) {
       const more=node('details','other-verbs');
       more.append(node('summary',null,'À découvrir · '+unseen.length),tileGrid(unseen,true));
       host.append(more);
     }
-    host.append(ideas,button('compose','Choisir mes verbes et mes temps  ›',()=>compose(home)),
-      button('open-uses','Verbes en contexte  ›',()=>import("./independent-ui.js").then(m=>m.openObjectives(st,true))));
+    const custom=toolsFor('Séance sur mesure','verb-custom');
+    custom.append(button('compose','Choisir mes verbes et mes temps  ›',()=>compose(home)),
+      button('open-uses','Verbes en contexte  ›',()=>import("./independent-ui.js").then(m=>m.openObjectives(st,true))),ideas);
+    host.insertBefore(custom,options.nextSibling);
   }
   home();
 }

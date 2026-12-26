@@ -4,7 +4,7 @@ import { knownCombination } from './measures.js';
 import { tagFeedback } from './feedback.js';
 import { byFrequency, mountFrequency, showRank } from './frequency.js';
 import { dialogueList, dialogueSuggestion, sampleDialogue, topicGroups, metals } from './topic-study.js';
-import { flowModes, practicePack, filteredLines } from './group-practice.js';
+import { allows, flowModes, practicePack, filteredLines } from './group-practice.js';
 import { topicPlan } from './next-step.js';
 import { mountLobby } from './topic-lobby.js';
 import { progression } from './levels.js';
@@ -320,7 +320,7 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0}={})
     }
     function learn(n){
       if(n && activeLevel!==n){progress.choose(n);save()}
-      play('words',{guided:true,restart:true},'.lobby-learn');
+      play('words',{guided:true,restart:true},'.lobby-modes');
     }
     const talks=defs.length?()=>pickDialogue(pack,st,progress,scenario,learn):null;
     function start(mode,plan=resume){
@@ -347,15 +347,43 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0}={})
       },{once:true});
     }
     function modes(){
-      const {body:list,dialog:picker}=shell('Modes','subject-modes');
+      const {body:list,dialog:picker}=shell('Séance sur mesure','subject-modes');
       tagFeedback(picker,{topic:pack.id});
       const launch=fn=>{picker.close();fn()};
-      for(const m of ['mix','words','recall','gap','full']){
-        if((m==='gap'||m==='full') && !authored && !pack.rows?.length)continue;
-        const b=button(list,flowModes[m].label,()=>launch(()=>play(m,{manual:true,level:tier || activeLevel},'.lobby-modes')));
-        b.dataset.mode=m;
+      const level=tier || activeLevel;
+      const preview=progression(pack,st);
+      preview.explore(level);
+      const cards=preview.scope().cards;
+      const chosen=new Set();
+      const group=node(list,'fieldset','','format-grid');
+      node(group,'legend','Un ou plusieurs exercices');
+      const captions={words:['Quiz','writing'],recall:['De mémoire','questions'],
+        gap:['À trous','bridge'],full:['Phrase entière','meet']};
+      for(const [m,[label,art]] of Object.entries(captions)){
+        if(!authored && !allows(pack,cards,m))continue;
+        const choice=button(group,label,()=>{
+          if(chosen.has(m))chosen.delete(m);else chosen.add(m);
+          choice.setAttribute('aria-pressed',String(chosen.has(m)));
+          run.textContent=chosen.size?'Pratiquer · '+chosen.size:'Tout mélanger';
+          run.dataset.mode=chosen.size?'chosen':'mix';
+        },'format-card');
+        choice.dataset.mode=m;
+        choice.setAttribute('aria-pressed','false');
+        const icon=node(choice,'img','');
+        icon.alt='';
+        icon.src='assets/topics/'+art+'.webp';
+        choice.prepend(icon);
       }
-      if(talks)button(list,'Dialogues',()=>launch(talks));
+      // A custom set is local to this round. A single choice uses the same
+      // route as before. Multiple choices use the in-lesson mix engine.
+      const run=button(list,'Tout mélanger',()=>launch(()=>{
+        const selected=[...chosen];
+        play(selected.length===1?selected[0]:'mix',
+          {manual:true,level,selected:selected.length>1?selected:[]},'.lobby-modes');
+      }),'quiz-next run-formats');
+      run.dataset.mode='mix';
+      button(list,'Recommencer la leçon',()=>launch(()=>start('words')),'quiz-back lobby-learn');
+      if(talks)button(list,'Choisir un dialogue',()=>launch(talks));
       // Authored and venue packs already have Mix. Their former extra button
       // silently launched that same exercise instead of opening any options.
       if(!authored && !pack.scene)button(list,'Plus d’options',()=>launch(()=>watch(advanced(),'.lobby-modes')),'quiz-next subject-advanced');

@@ -2,6 +2,7 @@ import { attachWordLinks } from './word-links.js';
 import { tagFeedback } from './feedback.js';
 import { wordCue } from './word-cue.js';
 import { libraryItems, verbList } from './library.js';
+import { toolsFor } from './choices.js';
 import { soundLink } from './pronunciation.js';
 import { wordHints } from './word-hints.js';
 import { ruleButton } from './rules.js';
@@ -319,9 +320,12 @@ export function renderLexicon(st, persist) {
     const words=el('button','Mes mots','lex-owned');
     words.onclick=()=>document.dispatchEvent(new Event('wordbook'));
     root.querySelector('header').append(words);
+    const extra=toolsFor('Règles et prononciation','lex-extras');
+    extra.append(ruleButton(progress,saveProgress,null,'Règles'),soundLink());
+    root.querySelector('header').append(extra);
   }
   const titleRule=topicRule(base?.title);
-  if(titleRule || (!selected && (!section || state.section===8))){
+  if(titleRule || (!selected && state.section===8)){
     root.querySelector('header').append(ruleButton(progress,saveProgress,titleRule,titleRule?'Pratiquer la règle':'Règles'));
   }
   const input = root.querySelector('input');
@@ -483,7 +487,6 @@ export function renderLexicon(st, persist) {
       if (section) {
         for (let i = state.section; i < end; i++) results.append(topicLink(topics[i], i, open));
       } else {
-        results.append(soundLink());
         const drafts=progress.notebook.drafts || [];
         if (drafts.length) {
           const shelf = el('section','','personal-shelf');

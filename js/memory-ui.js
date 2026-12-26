@@ -1,4 +1,5 @@
 import { needsMeaning } from './review.js';
+import { toolsFor } from './choices.js';
 import { multiSelect } from './verb-filters.js';
 import { mountFrequency, showRank } from './frequency.js';
 import { wordCue } from './word-cue.js';
@@ -86,8 +87,11 @@ export function setupMemory(st,save,conjugate){
     };
     const active=add(body,'div','','words-active');
     const menus=new Map();
+    const extra=toolsFor('Autres filtres','more-filters');
+    const secondary=add(extra,'div','','filter-grid');
     function field(key,title,options){
-      const el=add(filters,'select');
+      const main=['pos','theme','score','unit','sort'].includes(key);
+      const el=add(main?filters:secondary,'select');
       el.setAttribute('aria-label',title);
       el.name='words-'+key;
       for(const [value,name] of options)add(el,'option',name).value=value;
@@ -110,7 +114,8 @@ export function setupMemory(st,save,conjugate){
     select('theme','Thème');
     select('kind','Format',[['word','Mot'],['chunk','Expression'],['sentence','Phrase']]);
     select('gender','Genre',[['f','Féminin'],['m','Masculin']]);
-    const frequency=mountFrequency(filters,value=>{
+    filters.append(extra);
+    const frequency=mountFrequency(secondary,value=>{
       if(value==='rank')sort.value='';
       render();
     });

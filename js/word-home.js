@@ -105,7 +105,7 @@ export function openWordHome(st,save,memory){
       <button class="quiz-next word-fast">Apprendre</button>
       <button class="word-review">Réviser</button>
     </section>
-    <details class="word-more">
+    <details class="word-more pick-tools">
       <summary>Autres options</summary>
       <div class="word-routes">
         <button class="word-quiz">Quiz seul</button>

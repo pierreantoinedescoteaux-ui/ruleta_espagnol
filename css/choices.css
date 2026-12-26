@@ -1,0 +1,91 @@
+/* One visual language for optional tools. Native summary keeps its keyboard behaviour. */
+.pick-tools {min-width:0;border-top:1px solid var(--line,#e6d9cb)}
+.pick-tools>summary,#v-home #more-paths>summary {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:48px;padding:5px 3px;cursor:pointer;list-style:none;
+  font:900 16px/1.22 Nunito,system-ui,sans-serif;color:var(--teal-ink,#00675b);
+}
+.pick-tools>summary::-webkit-details-marker {display:none}
+.pick-tools>summary::after {content:'＋';font:800 20px/1 Nunito,sans-serif}
+.pick-tools[open]>summary::after {content:'−'}
+.pick-tools>summary:focus-visible,.format-grid button:focus-visible {outline:3px solid #0ca890;outline-offset:1px}
+#v-home #doors,#more-paths .fast-tools {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#v-home #doors {margin:0 0 16px}
+#v-home #doors button {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:98px;padding:8px 3px}
+#v-home #doors img {width:62%;height:clamp(45px,14vw,64px);object-fit:contain}
+#v-home #more-paths {margin:0 0 16px;border-bottom:1px solid var(--line)}
+#v-home #more-paths[open] {padding-bottom:10px}
+#v-home #more-paths .fast-tools button {display:flex;align-items:center;justify-content:center;margin:0;padding:6px 4px;gap:2px;border-radius:12px;font:900 14px/1.15 Nunito,sans-serif;min-height:48px;overflow-wrap:anywhere}
+#more-paths #rules-open {background:#ffdbeb;color:var(--plum)}
+#more-paths #rules-open img {width:26px}
+#more-paths #music-sprint::before {content:'♫';font-size:19px}
+#more-paths .extra-sessions {margin-block:12px}
+#more-paths .boarding {box-shadow:none}
+#v-lexicon header:has(.lex-owned) {grid-template-columns:repeat(2,minmax(0,1fr))}
+#v-lexicon header:has(.lex-owned) .lex-learn {grid-column:auto;margin:0;width:100%;min-height:46px}
+#v-lexicon header:has(.lex-owned) #lex-review {grid-row:3;margin:0}
+#v-lexicon header .lex-extras {grid-column:1/-1}
+#v-lexicon header .lex-extras button {margin:0 0 6px;width:100%}
+#v-lexicon header .lex-extras .sound-entry {display:flex;align-items:center;gap:6px;padding:10px;font-size:15px}
+#drill .pick-tools>summary,.lex-quiz .pick-tools>summary,#quick-settings details.pick-tools>summary {color:#00685c}
+#drill .pick-tools {margin-top:10px;border-color:#e5d9ca}
+#drill .wall .pick-tools>button {display:block;width:100%;min-height:46px;margin:0 0 6px;padding:8px 10px;border:0;border-radius:13px;background:#e1f2ed;color:var(--plum);font:900 15px/1.22 Nunito,sans-serif}
+#drill .wall .pick-tools .placement-options {text-align:left}
+#drill .wall .verb-tools button {min-height:44px}
+#drill .wall .verb-tools .verb-meaning-play {background:#ede6ff;border:0}
+#drill .wall .verb-continue {box-shadow:0 3px #da991a}
+#drill .wall h3 {margin:16px 0 8px}
+.prefs .pick-tools>summary {font-size:15px;min-height:48px;padding:6px 0}
+#v-settings .wrap>.sub:empty {display:none}
+#v-settings .wrap>h3:has(.pref-toggle) {margin:0;padding:0;border-bottom:1px solid var(--line)}
+#v-settings .wrap>h3 .pref-toggle {min-height:60px}
+.pref-toggle::before {content:'';background:var(--tool-img) center/contain no-repeat;width:34px;height:34px;flex:none;margin-right:10px}
+.pref-toggle[aria-controls=prefs-practice] {--tool-img:url('../assets/topics/writing.webp')}
+.pref-toggle[aria-controls=prefs-voice] {--tool-img:url('../assets/topics/meet.webp')}
+.pref-toggle[aria-controls=prefs-audio] {--tool-img:url('../assets/topics/speed.webp')}
+.topic-lobby .lobby-modes {border-top:1px solid #e7d9cd;border-radius:0;justify-content:start;gap:8px;font-size:16px;padding-inline:2px}
+.topic-lobby .lobby-modes::after {margin-left:auto}
+.topic-lobby .lobby-modes svg {width:22px;height:22px}
+.subject-modes .quiz-body {display:flex;flex-direction:column;gap:7px}
+.format-grid {border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.format-grid legend {font:800 15px/1.2 Nunito,sans-serif;margin-bottom:12px}
+.format-grid .format-card {display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;
+  background:#fff;border:2px solid #ebdfcd;color:var(--plum);border-radius:16px;min-height:92px;gap:5px;padding:7px 3px;font:900 15px/1.15 Nunito,sans-serif}
+.format-grid .format-card img {height:41px;width:46px;object-fit:contain}
+.format-grid .format-card[aria-pressed=true] {background:#dff7ef;border-color:#007261;color:#00564d}
+.format-card[aria-pressed=true]::after {content:'✓';position:absolute;right:5px;top:5px;font-size:17px}
+.subject-modes .run-formats {margin:5px 0}
+.subject-modes .quiz-back {min-height:44px;margin:0}
+.flow-controls .flow-level-row {margin:4px 0 0;grid-template-columns:112px minmax(0,1fr);align-items:start}
+.flow-controls .flow-detail summary {margin:0;justify-content:flex-start;gap:4px;font-size:13px}
+.flow-controls .flow-detail .flow-level {background:white;border:1px solid #e7d9cd;padding-inline:10px}
+.flow-level-row .flow-progress {grid-area:1/2;min-width:0;height:44px;margin:0;gap:6px;align-self:start}
+.flow-level-row .flow-progress progress {min-width:0;width:0}
+.flow-controls:has(.flow-level-row:not([hidden])) {margin-bottom:2px}
+@media(max-width:360px){
+  #v-home #doors {gap:7px}
+  #v-home #doors button {min-height:86px;font-size:16px}
+  #more-paths #rules-open img {display:none}
+  .flow-controls .flow-level-row {grid-template-columns:101px minmax(0,1fr)}
+}
+#v-settings .pref-toggle,#quick-settings .pref-toggle {justify-content:flex-start}
+.pref-toggle::after {margin-left:auto}
+#quick-settings .mode-drawer>summary {font-size:17px}
+#v-lexicon .lex-extras .sound-entry {margin-top:6px}
+#speech-shelf .talk-links button:first-child {grid-column:1/-1}
+.tile-search:not([hidden]) {display:block;width:100%;margin:12px 0;min-height:46px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:700 16px/1.3 Nunito,sans-serif;padding:10px 14px}
+#v-town .all-talk button[hidden] {display:none}
+.my-words .more-filters,.more-filters .frequency-filter {grid-column:1/-1}
+.more-filters .filter-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.more-filters .filter-grid button {width:100%}
+.topic-strip .topic-card[hidden],.topic-strip h3[hidden] {display:none}
+#v-lexicon header .lex-extras .rule-launch {color:var(--ink)}
+#v-settings .pref-toggle {background:var(--card);color:var(--ink)}
+#v-settings .pref-toggle::after {color:var(--teal-ink)}
+#v-settings .wrap>h3:has(.pref-toggle) {margin-bottom:6px;border:0}
+#v-settings .prefs {margin-bottom:10px}
+#speech-shelf .talk-links button,#v-town .all-talk button {hyphens:auto}
+@media(max-width:355px){
+  #speech-shelf .talk-links img,#v-town .all-talk img {width:29px;height:34px}
+  #speech-shelf .talk-links button,#v-town .all-talk button {font-size:14px}
+}

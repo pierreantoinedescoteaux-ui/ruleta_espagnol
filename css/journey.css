@@ -22,7 +22,6 @@
 #doors img{width:clamp(51px,15vw,68px);height:60px;object-fit:contain;transform:rotate(-6deg)}
 #doors #choose{background:#d4c1ff;box-shadow:0 3px #b497da}
 #doors #speaking{background:#9ee4dc;box-shadow:0 3px #6cb5a8}
-#doors #rules-open{background:#ffbdd7;box-shadow:0 3px #e08da7;margin:0}
 #doors b{font-weight:800}
 #v-home :is(.session-hero,#doors,.fast-tools) button:active{transform:translateY(2px)}
 .fast-tools{display:flex;gap:10px;margin:15px 0 12px}
