@@ -1,5 +1,22 @@
 # Mots · from recognition to recall
 
+## Recall settings · 1.67.0
+
+<img src="images/recall-167.png" alt="Réglages, Pratique, Rappels par mot with defaults 2, 1 and 0" width="245">
+
+Open **Réglages → Pratique → Rappels par mot** or use the lesson menu. The small line above the new words shows the three current targets. Try 3 / 1 / 1 for extra practice or 1 / 0 / 0 for a faster pass.
+
+| Mark in the introduction | Default | Choices | Quiz | Later review after placement |
+|---|---:|---|---|---|
+| Sans coche | 2 | 1–3 | Yes | Ordinary schedule |
+| ✓ Assez bien | 1 | 0–3 | Skip | 3 days |
+| ✓✓ Maîtrisé | 0 | 0–3 | Skip | 30 days |
+
+- A target counts successful unassisted production of the same meaning. A zero skips the immediate test. The mark itself gives no answer credit. A quiz or hint cannot satisfy the target. A genuine miss reopens learning.
+- Mots and Sens des verbes share this rule. When a safe example exists, a separate context prompt can follow one or two direct recalls. Three independent successes trigger the usual break. Guided vocabulary offers another pass for outstanding meanings before the dialogue. The learner can still move on.
+- Changing a count during an introduction updates its display and marked words immediately. On later prompts, the planner uses saved evidence and the current settings. Changing a preference leaves existing placements and earlier answers alone. A completed verification stays complete. The library, a deliberate quiz-only or recall-only round, conjugation, and spaced review have their own roles.
+- [R185](REVIEW.md#recall-settings--1670) covers a mixed lesson, a guided unit, older settings, a cleared check, mistakes, reload, and personal words. The [shared policy](../js/review.js) validates the three values separately on load and backup restore.
+
 ## Phone feedback and plan · 1.65
 
 The colour quiz accelerated as intended, but a learner could finish without producing any Spanish. Sens des verbes used a different review route, introducing each card separately. The Mots panel repeated the selected theme and gave specialist tools the same weight as starting a lesson.
@@ -16,14 +33,14 @@ The colour quiz accelerated as intended, but a learner could finish without prod
 
 In **Mots**, choose the theme if needed and tap **Apprendre** or **Continuer**. **Réviser** stays in reach whenever the selection contains reviewable words. **Autres options** contains **Quiz seul**, **De mémoire**, **Parcours guidé**, **Mots proches**, **Sens des verbes**, the lexicon and chapter progress.
 
-| During the preview | Next action |
+| During the preview | Next action with default settings |
 |---|---|
 | Leave the word unmarked | Try the fast quiz, retrieve it twice independently and try it in context when a usable example exists. |
 | ✓ Un rappel | Skip choices and check the word once from memory. Successful verification keeps the three-day break. A real miss reopens learning. |
 | ✓✓ Maîtrisé | Skip the word and keep the existing mastery placement. |
 | Passer ce mot during a prompt | Omit it for this round without submitting an answer. It remains available later. |
 
-A single check in the library still means ordinary placement. The one-time verification applies to a check made during a learning preview. Explicit quiz-only rounds, direct recall drills, adaptive reviews, Sprint and comparison games keep their own formats.
+A single check in the library still means ordinary placement. The chosen verification target applies to a check made during a learning preview. Explicit quiz-only rounds, direct recall drills, adaptive reviews, Sprint and comparison games keep their own formats.
 
 ## Design and limits
 

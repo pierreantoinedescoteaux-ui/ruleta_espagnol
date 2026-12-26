@@ -1,8 +1,12 @@
 # Resume Ruleta
 
-**[Rumbo 1.66.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Phone walkthrough and screenshots](SCREEN-AUDIT.md) · [R182–184](REVIEW.md#simpler-routes--1660). App `e2c3780`. [Full run](test-runs/2026-12-26T231752Z-full.md) and [81 passing audit checks](test-runs/2026-12-26T232457Z-audit.md) on the same app fingerprint. [Upgrade and recovery](DELIVERY.md#rumbo--1660).
+**[Rumbo 1.67.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R185](REVIEW.md#recall-settings--1670) · [Recall settings and screenshot](WORD-LESSONS.md#recall-settings--1670). App `943842e`. [240 checks passed](test-runs/2026-12-26T235402Z-full.md). [Upgrade and recovery](DELIVERY.md#rumbo--1670).
 
-**Next** · Check the new placement of Autres activités, custom exercises and progress with the learner. Keep the next lesson one tap away. Look at real Android keyboard and larger-text feedback before adjusting phone spacing further.
+**Next** · Check the preferred counts in a real lesson. Réglages → Pratique → Rappels par mot controls immediate recalls for unmarked / ✓ / ✓✓, initially 2 / 1 / 0. Review intervals remain separate.
+
+**[Previous 1.66.0 · simpler routes](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Phone walkthrough and screenshots](SCREEN-AUDIT.md) · [R182–184](REVIEW.md#simpler-routes--1660). App `e2c3780`. [Full run](test-runs/2026-12-26T231752Z-full.md) and [81 passing audit checks](test-runs/2026-12-26T232457Z-audit.md) on the same app fingerprint. [Upgrade and recovery](DELIVERY.md#rumbo--1660).
+
+**Prior phone check** · Check the new placement of Autres activités, custom exercises and progress with the learner. Keep the next lesson one tap away. Look at real Android keyboard and larger-text feedback before adjusting phone spacing further.
 
 **[Previous 1.65.0 · word lessons](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Word lessons and mobile screenshots](WORD-LESSONS.md) · [R179–181](REVIEW.md#word-lessons--1650). Runtime `7a054c5`. [All 237 checks passed](test-runs/2026-12-26T223629Z-full.md). [Upgrade and recovery](DELIVERY.md#rumbo--1650).
 

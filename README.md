@@ -1,5 +1,7 @@
 # Ruleta · Spanish practice for French speakers
 
+**[Rumbo 1.67.0 · Recall settings](docs/WORD-LESSONS.md)** · Choose the number of independent recalls for a new word, ✓ or ✓✓ in Réglages → Pratique → Rappels par mot.
+
 **[Rumbo 1.66.0 · Simpler routes](docs/SCREEN-AUDIT.md)** · Keep the next lesson one tap away, find a theme by name and combine practice formats in a unit.
 
 **[Rumbo 1.65.0 · Mots](docs/WORD-LESSONS.md)** · Start a compact vocabulary lesson, learn verb meanings together and move from quiz to independent recall automatically.

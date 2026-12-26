@@ -232,3 +232,10 @@ R150–156 keep the bilingual keys and existing saves. The first scheduler trial
 - **Verification.** The [full run](test-runs/2026-12-26T231752Z-full.md) passed 151 Node suites and 85 of 87 mobile cases. Two checks read visible text inside a closed menu. We verified the saved values of five and four meanings independently and checked both visible counts after expanding the menu. The [audit rerun](test-runs/2026-12-26T232457Z-audit.md) passed all 55 suites and 26 mobile cases with the same app fingerprint. All 238 distinct checks have passing evidence across those runs.
 - **Offline upgrade.** An isolated mobile Chromium profile updated from cached 1.65.0, retaining 7 of 30 responses, its three-day streak and an earlier recall. With the network off, a word goal advanced the streak, the earlier colour quiz resumed in recall and the album and personal mix-up survived reloads. Theme search and a two-format round also worked offline. Real hardware checks remain separate.
 - **Recovery.** Previous live revision `823c8ee`. No score or storage migration. Restore the previous layout with a new cache version if necessary.
+
+## Rumbo · 1.67.0
+
+- **R185.** [Recall settings and screenshot](WORD-LESSONS.md#recall-settings--1670). Full and quick settings share controls for the three immediate recall targets. Keep ordinary library placement and delayed reviews independent.
+- **Verification.** [Full run](test-runs/2026-12-26T235402Z-full.md) on `943842e`. All 151 Node suites and 89 mobile flows passed. The narrow mixed lesson used 3 / 0 / 2. The guided running unit used 0 for ✓ and 3 for ✓✓. Both counted the expected answers.
+- **Offline upgrade.** Mobile Chromium updated from cached 1.66.0 with 7 of 30 responses, the three-day streak and a prior recall. The old colour quiz resumed at recall offline. The goal shortcut, vocabulary quiz, verb meanings, mixed practice and filters worked without a network.
+- **Recovery.** Previous live revision `34aa1a6`. Keep the stored profile and use a new cache version when rolling back. The old reader ignores the new setting keys and will revert to its original single verification behavior.

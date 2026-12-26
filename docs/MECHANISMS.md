@@ -1,8 +1,8 @@
 # How Ruleta chooses the next exercise
 
-## Learning words · 1.65.0
+## Learning words · 1.67.0
 
-[Apprendre](WORD-LESSONS.md) draws up to four meanings from one selection. The preview can mark a provisional verification with a single check. Apart from this optional flag, lesson selection reuses the existing progress records. Quiz speed uses the existing multiplier. Spaced review, goal credit and recall streaks still have distinct jobs. Two independent productions are the typical minimum for a new target, followed by a contextual check where available. A real mistake clears the run, an assisted answer cannot advance it and a skipped card can return. The original session cap stays in effect.
+[Apprendre](WORD-LESSONS.md) draws up to four meanings from one selection. The preview uses [three targets](WORD-LESSONS.md#recall-settings--1670). A checked word with a positive target keeps a verification flag until enough independent answers, a miss, help or a change in placement. Score only actual answers. The library keeps ordinary placement. Apart from this optional flag, lesson selection reuses the existing progress records. Quiz speed uses the existing multiplier. Spaced review, goal credit and recall streaks still have distinct jobs. Two independent productions are the typical minimum for a new target, followed by a contextual check where available. A real mistake clears the run, an assisted answer cannot advance it and a skipped card can return. The original session cap stays in effect.
 
 ## One answer, one meaning · 1.64.0
 
