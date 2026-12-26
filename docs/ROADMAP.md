@@ -1,12 +1,14 @@
 # Ruleta roadmap
 
-**[1.57.0 private preview · R137–148](REVIEW.md#targeted-practice--1570)** · Two expanded books, help in French prompts, target scoring, two placement strengths, map progress and frequency filters. Next, check the assisted replies and focused retries on a phone. [Rules](MECHANISMS.md) · [Open checks](BACKLOG.md)
+**1.58.0 live · [R149](REVIEW.md#high-confidence-answers--1580)** · General translations accept reviewed alternatives. Capture specific rejections or wrong acceptances in Mes retours. Keep broad related-word suggestions separate from grading.
 
-**[R135–136 preview](MECHANISMS.md)** · Try checking familiar meanings on introduction and learning only new vocabulary in Quiz or De mémoire. Keep the existing conjugation roulette and guided progression. Verify pace and comfort on Android before changing defaults.
+**[1.57.0 features · R137–148](REVIEW.md#targeted-practice--1570)** · Two expanded books, help in French prompts, target scoring, two placement strengths, map progress and frequency filters. Next, check the assisted replies and focused retries on a phone. [Rules](MECHANISMS.md) · [Open checks](BACKLOG.md)
 
-**1.55.0 preview · [R134](CATEGORY-WAVE.md).** Twelve broader books and ten new ways to answer the feelings question. Next, assess whether learners want deeper coverage in a given topic. Validate individual situation and dialogue roles before expanding them.
+**[R135–136 live](MECHANISMS.md)** · Try checking familiar meanings on introduction and learning only new vocabulary in Quiz or De mémoire. Keep the existing conjugation roulette and guided progression. Verify pace and comfort on Android before changing defaults.
 
-**[Public release • Ritmo 1.54.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
+**1.55.0 features · [R134](CATEGORY-WAVE.md).** Twelve broader books and ten new ways to answer the feelings question. Next, assess whether learners want deeper coverage in a given topic. Validate individual situation and dialogue roles before expanding them.
+
+**[Public release • Ritmo 1.58.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
 [Review log](REVIEW.md) · [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Agreed production priorities.** Aim for 50% practical coverage, 30% stronger examples and conversations, and 20% recurring fixes and validation. Try [the two new situations](BRONZE-GOALS.md#study-imports) with a changed detail. Use real rejected answers to decide which new rules are worthwhile. Keep word, sentence and conversation approval separate. The 1.46–1.50 trials are included in 1.51.0.
@@ -96,7 +98,9 @@
 | Parallel • rewards | Try the Gym performer approach at the café with a short serving gesture after five successes. Use the [voice source audit](VOICE-SOURCES.md) to pair translated pop-ups with expressive Colombian voice clips in the shared reward system. | Verify solo and group cheers, muted play and clean handoff between answer audio, cheers and the mic. |
 | Later | More regions, a customisable dancer and evolving musical celebrations. | Expand after the street and conversation tests. |
 
-## Later · synonyms and register
+## Synonyms and register
+
+[R149 · alternatives in production](MEANING-MAP.md#which-answers-count-in-1580). Expand reviewed high-confidence cases from actual rejected answers. Keep uncertain regional and register differences for the later nuance work.
 
 Extend R123 with sense-specific relationships, region, register and a short French explanation. Show *paso* alongside *ritmo* when discussing pace. Keep idioms, steps and dance instructions separate. Let the same import report surface candidates, then test an exact answer, an acceptable nuance and a real change of meaning before enabling a new pair. Amber belongs to a defensible nuance. Never assume every word in a chain of synonyms works in the same sentence.
 

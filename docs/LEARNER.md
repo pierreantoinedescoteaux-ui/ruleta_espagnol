@@ -69,6 +69,8 @@ These are current instructions from the learner. A newer explicit correction win
 
 ## Practising
 
+- R149. Give automatic credit for a high-confidence alternative across subjects. Use the meaning asked for, including the French wording, grammar and context. Accept *zapatos* for generic shoes when the example says *tenis*. Preserve the running qualifier for running shoes and keep tennis the sport separate. Show the other wording and only credit the form the learner actually supplied.
+
 - Keep the compact bilingual reminder. A few recently encountered words should be quick to scan and put back into use. The learner also suggested trying this format for a small new concept. Treat that extension as an experiment, and check unaided use after a delay.
 
 - A returning learner should be able to produce several real sentences in one coherent visit. Recommend one session and keep shortcuts to specific tools. Preserve the swipeable verb table, Roulette and the musical Sprint. Let the learner go straight to any tense or later lesson without declaring the earlier ones learned.

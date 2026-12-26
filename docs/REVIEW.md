@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Ritmo 1.57.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Ritmo 1.58.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -268,4 +268,4 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## High-confidence answers · 1.58.0
 
-- **R149 · Preview · Accept the intended meaning** — Try *el coche* for *la voiture* in recall. Check that the app offers *el carro*, the next button works and credit follows the word you used. A request for the Spain-specific form still expects *el coche*. Try *zapatos* for generic shoes and *zapatos para correr* for running shoes. Keep the sport separate. Verify dialogue alternatives, correct agreement, timing and competing choices.
+- **R149 · Live · Accept the intended meaning** — Try *el coche* for *la voiture* in recall. Check that the app offers *el carro*, the next button works and credit follows the word you used. A request for the Spain-specific form still expects *el coche*. Try *zapatos* for generic shoes and *zapatos para correr* for running shoes. Keep the sport separate. Verify dialogue alternatives, correct agreement, timing and competing choices.

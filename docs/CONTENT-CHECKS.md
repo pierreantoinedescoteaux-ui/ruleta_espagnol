@@ -18,6 +18,8 @@ When a word could fill a [shared concept or secondary category](MEANING-MAP.md#r
 
 ## Adding vocabulary
 
+For R149, run the [answer coverage report](MEANING-MAP.md#repeat-the-comparison) on new cards and inspect changed examples. Include a neighbouring sense and a changed fact or agreement as negative tests. Check specific region prompts, ambiguous dialogue options, the actual credited word and continuation without a due date. The shared resolver applies reviewed slots automatically.
+
 **Before adding a second wording** check the target in each direction. Group the French heading by meaning in [the answer rules](../js/phrase-variants.js). Require both a matching cue and a reviewed Spanish form. For sentence use, write the precise condition and a counterexample. Try the alternative in a complete reply as well as alone, especially where noun gender changes. Check which card actually got recall with [import-check](../tests/import-check.test.mjs). Keep uncertain cases out of that particular exercise. A good standalone label can coexist with a bad example.
 
 **Check overlap.** Try an answer shared by two groups, then a neighbor valid in only one. Verify the score after export and restore. A museum *boleto* must leave the bus card alone. Include a word such as *señal* when testing contractions so an internal *al* stays intact. A related vocabulary category needs a category link, while a related situation needs a context link. Open both directions. [Regression cases](../tests/study-lessons.test.mjs).

@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R149 phone follow-up.** Try *el coche* and *zapatos para correr* by voice. Confirm the accepted result and next button. In 1.57.0 an accepted alternative could lack a due date and interrupt the standalone recall screen. The 1.58.0 offline mobile check covers this case. Send false rejections or wrong acceptances through Mes retours for a targeted rule review.
+
 **1.57.0 follow-up.** Check physical Android dictation, glossary placement with the on-screen keyboard, and the original missed-practice report in a real lesson. The isolated retry and skipped-preview reproductions have automated checks. A device-only timing issue remains possible. Keep future synonym and close-spelling contrasts scoped to reviewed senses. Unaligned French search may require editing a conjugated form. Compare form frequency against a lemmatized source before treating the ranking as total verb usage.
 
 **R134 follow-up · [Category practice](CATEGORY-WAVE.md).** Check relevance and difficulty of the additions on a phone. Before any automatic publishing, independently assess a held-out set by sense, topic and dialogue role. Review useful connectors, pronouns and prepositions through sentence contrasts. Keep broad categories out of dialogue substitution rules.

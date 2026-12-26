@@ -1,6 +1,6 @@
 # One meaning in three activities
 
-**Ruleta 1.54.0 · live · [Checks and open questions](REVIEW.md#using-the-meaning-map--1540) · [Test history](TEST-STATUS.md) · [Earlier model study](CONCEPT-PILOT.md)**
+**Ruleta 1.54.0 · original study · [Checks and open questions](REVIEW.md#using-the-meaning-map--1540) · [Test history](TEST-STATUS.md) · [Earlier model study](CONCEPT-PILOT.md)**
 
 Take *el morral* in **Objets perdus**. Its meaning here is a backpack. *La mochila* names the same thing in the hiking lesson. Both belong to **Sacs**. A shopping bag belongs there too, but it cannot replace the missing backpack. Each expression keeps its own evidence.
 
@@ -67,3 +67,19 @@ node --test tests/meaning-map.test.mjs
 node scripts/check-pilots.mjs
 python3 -B scripts/smoke.py --only meaning_map foundation_rounds
 ~~~
+
+## Which answers count in 1.58.0
+
+An ordinary question about *la voiture* accepts *el coche* as well as *el carro*. A question that specifically requests the Spanish usage in Spain keeps its original target. For clothing, *los zapatos* fits a general French prompt for shoes. For *les chaussures de course*, keep the qualifier, for example *los zapatos para correr*. *Juego al tenis* remains about the sport.
+
+The [reviewed alternatives](../js/accepted-answers.js) apply through the [same resolver](../js/phrase-variants.js) in word recall, placement, eligible spoken gaps, sentence practice and dialogue. A new example can use a reviewed slot when the Spanish form and French cue agree, the surrounding construction fits, and the rest of the answer stays intact. Allow one substitution at a time. A dialogue must still have one unambiguous intent. Multiple-choice exercises exclude competing accepted answers. Exercises explicitly targeting a spelling or a particular expression keep their restrictions.
+
+A correct alternative passes the question. Only the form produced can earn independent recall. If there is no identifiable matching card, leave the original at exposure without inventing an interval. The answer screen can still show the course wording. Keep the next button available even when there is no new due date.
+
+### Repeat the comparison
+
+- Run `node scripts/sense-links.mjs --coverage` against the current catalog. Add `--examples` to inspect real bilingual sentences. Use `--peers` to review dictionary candidates. Both options are local reports.
+- The **dictionary review score** counts four checks. A candidate shares the full normalized French heading, has the same word class, has a reviewed Spanish alternative for this cue and passes the production grader. A perfect score is an audit result, not a statistical probability. A translation, similarity rank or shared WordNet sense alone cannot enable an answer. The app uses reviewed rules offline. A term may have a different accepted reading even if this dictionary row fails, such as *rosa* as a colour versus a flower.
+- For a before/after comparison, save the self-contained 1.57 module with `git show 3548fe3:js/phrase-variants.js > ../baseline-157.mjs` and run `node scripts/sense-links.mjs --compare ../baseline-157.mjs`. The comparison exercises answers and checks stored recall after export and restoration. Run `node --test tests/accepted-answers.test.mjs` for counterexamples and coverage.
+- On the same 2,303 course cards, the resolver went from 33 to 161 prompts with alternatives. The increase comprises 108 direct cues and 20 phrases. There were 264 new accepted strings including optional articles and zero removals. The 234 distinct Spanish example lines reached by the new sentence rules include prior special cases such as the colours. Separately 84 of 29,887 dictionary entries matched reviewed word rules. No new cards were imported.
+- The local cross-check found 458 candidate links by French heading. Of these, 45 passed all four checks. The other 413 were left as suggestions for those particular dictionary readings. Inspect the meaning before extending a rule. *El diario de mi abuela* can be a personal diary, and *estudiar fotografía* can refer to photography as an art.

@@ -173,3 +173,9 @@ The learner requested deployment once checked. Main advanced from `f948f86` to `
 All 27 public responses checked against the tested files matched byte for byte, including the homepage, worker and every changed runtime file. In a clean 412 × 915 Chromium profile, the live page loaded 1.54.0, accepted *la mochila* in the book for *el morral*, showed *la bolsa* as a related item and retained the recall record after offline reload. Open the installed app online, then close and reopen it. Check the version in **Réglages**. Preserve site storage. Physical phone checks remain open.
 
 The release leaves XP unchanged. Verified the travel story thresholds and the previous-challenge alternative. A category may have multiple links for discovery. *La leche* has both **Ingrédients** and **Boissons** under one ID. The current *el archivo* card says *le fichier*. A separate archive sense could have other links.
+
+## Public release · 2026-12-26
+
+Published the tested 1.57.0 build at 3548fe3 on the existing GitHub Pages origin while reviewing the new alternatives. Checked the page, service worker and representative changed modules against the [212 passing checks](test-runs/2026-12-26T035219Z-full.md).
+
+Published 1.58.0 at 5fbb767 after [all 214 checks passed](test-runs/2026-12-26T043021Z-full.md). Public responses for the root, page, service worker and six changed modules matched the release byte for byte. A fresh phone-sized Chromium profile opened the live release, went offline, submitted *el coche* for *la voiture*, saw *el carro* as an alternative and could continue. Reloading offline retained recall for the word used. The installed application keeps its original save key. Preview data uses a separate origin. Physical dictation remains a device check.
