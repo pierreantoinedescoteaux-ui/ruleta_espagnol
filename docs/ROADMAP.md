@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.63.0 · [R132 and R173–175](REVIEW.md#mon-voyage--1630)** · [Mon voyage](VOYAGE.md). Try a hunt, a themed practice round and a new home scene. Tune unlocks after observing what feels earned.
+
 **1.62.0 · [R169–172](REVIEW.md#mots-proches--1620)** · [Mots proches and word routes](WORDS.md), mixed recall, tagged local additions and calm background music. Collect real mix-ups by Spanish word and intended meaning before widening the matching rules.
 
 **1.61.0 · [R165–168](REVIEW.md#daily-goals--1610)** · [Daily goals](GOALS.md) for answers, themed vocabulary or a level by date. Check the installed Android shortcut. Keep a live launcher widget for a future native integration decision.
@@ -132,4 +134,4 @@ At each handoff, update only the rows that changed. Move ideas into the [backlog
 
 ## Later · XP and rewards
 
-R132. Revisit XP after practice feedback. It sets the rank and can unlock **Histoires** in La plaza. Keep recommendations and word or verb proficiency tied to demonstrated learning.
+R132. The first [reward campaign](VOYAGE.md) uses lifetime XP, concrete vocabulary wins and optional picture hunts. Rank and story access keep their old thresholds. Before adding a second region, check whether the first trip helped the learner choose and finish useful practice.

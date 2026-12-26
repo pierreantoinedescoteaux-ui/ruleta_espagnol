@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R173–175 phone check.** Try [Mon voyage](VOYAGE.md) on Android. Check the touch targets and speech offline. Observe whether unlocking a scene is motivating and whether choosing a favorite is easy to discover.
+
 **R169–172 phone check.** Try two lookalike groups after a few real lessons. Note unclear pairs, repeated answers after strong production and any music gaps while opening a filter or microphone. See the [quick check](WORDS.md#a-quick-phone-check).
 
 **R168 · Android launcher.** Verify the long-press shortcut after updating on Android. The in-app goal bar is live. An external updating widget would require native Android support and an explicit local data handoff. Keep the offline profile private. Verify that both views agree after a reload, midnight and an offline quiz before closing this item.
@@ -166,4 +168,4 @@ Delivery order lives in the [roadmap](ROADMAP.md). Numbered sections below are t
 
 - [ ] [R96–97 · Guitar arrangements](SOUND.md#camino-de-montaña). The original listening version was chosen. The two additional arrangements are in the 1.47.0 trial. On a phone, check whether the map feels calmer and the faster guitar leaves room for speech. Keep the classic band available.
 
-- [ ] R132. [XP and gamification](ROADMAP.md#later--xp-and-rewards). Review travel story unlocks and ranks against actual use. Leave scoring unchanged for now.
+- [x] R132. [XP and gamification](ROADMAP.md#later--xp-and-rewards). First visual rewards at 5 and 200 XP. Rank, story unlocks and learning scores remain separate.

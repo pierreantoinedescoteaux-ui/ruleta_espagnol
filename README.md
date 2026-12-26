@@ -1,5 +1,7 @@
 # Ruleta · Spanish practice for French speakers
 
+**[Rumbo 1.63.0 · Mon voyage](docs/VOYAGE.md)** · Unlock three Colombian destinations through practice. Follow Spanish clues to light the village for Noche de las Velitas.
+
 **[Rumbo 1.62.0 · Mots proches](docs/WORDS.md)** · Tell similar spellings apart, search themes and see the next lesson. Independent recall and dialogue now contribute to the same short break.
 
 **[Rumbo 1.61.0 · Daily goals](docs/GOALS.md)** · Tap the home bar for answers, new words by theme or a dated course goal.
@@ -18,7 +20,7 @@
 
 **[Objets perdus](docs/BRONZE-GOALS.md#lost-property)** · Try the two reports and check [which alternatives count](docs/WORD-PIPELINE.md#where-synonyms-help).
 
-**[Install Ruleta · Rumbo 1.62.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)**
+**[Install Ruleta · Rumbo 1.63.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)**
 
 Open the link in Chrome on Android and select **⋮ → Add to Home screen → Install**. In Safari on iPhone, select **Share → Add to Home Screen**. Wait for the first online load to finish before trying it offline.
 

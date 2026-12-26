@@ -1,5 +1,11 @@
 # Reusable 3D art
 
+## Mon voyage · 1.63.0
+
+[Salento](../assets/salento.webp), [Medellín](../assets/medellin.webp), [Cartagena](../assets/cartagena.webp) and [Noche de las Velitas](../assets/velitas.webp) are original Blender 4.3.2 scenes from [render-postcards.py](../scripts/render-postcards.py). They share the original village geometry and lighting tools, with a custom jeep, coffee hills, athletics track, runner, seaside, lanterns and candles. The four new 1100 × 640 WebPs total 749,656 bytes. They work offline without a 3D runtime. The yellow butterflies and fireflies use CSS. The five route icons reuse the existing city models.
+
+Rebuild one image with `blender -b -t 2 --factory-startup --python-exit-code 1 -P scripts/render-postcards.py -- salento`. Substitute `medellin`, `cartagena` or `velitas`. Append `preview` for a smaller test in the temporary directory. Follow [the art and coordinate checks](VOYAGE.md#how-to-change-it) after changing a model.
+
 ## Rumbo · 1.60.0
 
 [The new home village](../assets/rumbo.webp) uses original procedural geometry, materials and lighting. A chiva, bridge and cable cars connect the hillside houses. Rebuild with Blender 4.3 from the project root using `blender -b -t 2 --factory-startup --python-exit-code 1 -P scripts/render-rumbo.py`. Append `-- preview` for the trial image. The shipped 1100 × 640 WebP is 179,202 bytes and cached offline. Only the static render is needed for the home screen. The previous animated scene is available for rewards. [See both home screens](JOURNEYS.md).

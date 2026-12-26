@@ -1,5 +1,7 @@
 # Learner decisions
 
+- Make progress visible in a bright, personal Colombian world. Keep discovery optional, with one tap to continue the lesson. Use original details and restrained celebrations. Keep the reward rules separate from the art and the use of XP so both can change without losing earned progress. [Mon voyage](VOYAGE.md)
+
 - Prefer recall and dialogue evidence over repeated recognition. Count independent hits across formats. Choose a coherent next theme, make progress visible before asking for filters, and keep Back tied to the actual entry point. Use spelling neighbours of seen words to practise contrasts and introduce related new words. Keep personal words in the regular library with a tag. Leave calm music uninterrupted across browsing screens when enabled.
 
 - Keep learning goals compact. Show one bar and a streak. Support custom daily amounts such as 20 new words across all or selected themes, and an approximate level by date. Preserve the ordinary lesson bookmark. A phone widget is desirable. [Implemented scope](GOALS.md)
