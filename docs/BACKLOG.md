@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R182–184 phone check.** Try to resume without reading setup, find a specific theme, combine two exercises and locate the extra verb or vocabulary tools. Check large text and the Android keyboard. [Routes and tap counts](SCREEN-AUDIT.md)
+
 **R179–181 phone check.** Start on Les couleurs after a prior quiz, leave a few words unchecked and try a deliberate mistake. Compare Sens des verbes. Check pacing and the discoverability of the additional tools under Autres options.
 
 **R176–178 phone check.** In a familiar unit compare the next automatic selection after three independent answers with an explicit replay. Try *llevo* for *llego* on a French cue. Return to Mots proches after closing the app. Flag mistargeted reviews or a contrast the learner would never confuse.

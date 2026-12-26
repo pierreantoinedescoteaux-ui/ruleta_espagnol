@@ -1,8 +1,12 @@
 # Resume Ruleta
 
-**[Rumbo 1.65.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Word lessons and mobile screenshots](WORD-LESSONS.md) · [R179–181](REVIEW.md#word-lessons--1650). Runtime `7a054c5`. [All 237 checks passed](test-runs/2026-12-26T223629Z-full.md). [Upgrade and recovery](DELIVERY.md#rumbo--1650).
+**[Rumbo 1.66.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Phone walkthrough and screenshots](SCREEN-AUDIT.md) · [R182–184](REVIEW.md#simpler-routes--1660). App `e2c3780`. [Full run](test-runs/2026-12-26T231752Z-full.md) and [81 passing audit checks](test-runs/2026-12-26T232457Z-audit.md) on the same app fingerprint. [Upgrade and recovery](DELIVERY.md#rumbo--1660).
 
-**Next** · Check pace on a phone with an old colour quiz and a new group of verb meanings. Verify which targets return after a mistake, whether two independent recalls feel right and whether the single verification mark is clear. Keep the explicit Quiz seul fast. For any shared export, check reported issues and personal vocabulary together.
+**Next** · Check the new placement of Autres activités, custom exercises and progress with the learner. Keep the next lesson one tap away. Look at real Android keyboard and larger-text feedback before adjusting phone spacing further.
+
+**[Previous 1.65.0 · word lessons](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Word lessons and mobile screenshots](WORD-LESSONS.md) · [R179–181](REVIEW.md#word-lessons--1650). Runtime `7a054c5`. [All 237 checks passed](test-runs/2026-12-26T223629Z-full.md). [Upgrade and recovery](DELIVERY.md#rumbo--1650).
+
+**Prior phone check** · Check pace on a phone with an old colour quiz and a new group of verb meanings. Verify which targets return after a mistake, whether two independent recalls feel right and whether the single verification mark is clear. Keep the explicit Quiz seul fast. For any shared export, check reported issues and personal vocabulary together.
 
 **[Previous 1.64.0 · practice audit](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Practice audit](PRACTICE-AUDIT.md) · [R176–178](REVIEW.md#practice-audit--1640) · Runtime `7985d4b`, R139 expectations `3cb1133`. [Full run](test-runs/2026-12-26T210827Z-full.md) and [31 passing focused checks](test-runs/2026-12-26T211117Z-focused.md) share an identical app fingerprint. [Upgrade and recovery](DELIVERY.md#rumbo--1640).
 

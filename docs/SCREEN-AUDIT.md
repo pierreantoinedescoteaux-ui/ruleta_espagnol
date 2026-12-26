@@ -1,5 +1,13 @@
 # A shorter route through Ruleta · 1.66
 
+| Accueil | Course à pied | Séance sur mesure |
+|---|---|---|
+| <img src="images/ui-166-main.png" alt="Accueil" width="220"> | <img src="images/ui-166-lobby.png" alt="Course à pied" width="220"> | <img src="images/ui-166-custom.png" alt="Séance sur mesure" width="220"> |
+
+| Verbes | Quiz et Sprint · 320 px | Réglages |
+|---|---|---|
+| <img src="images/ui-166-verb-menu.png" alt="Verbes" width="220"> | <img src="images/ui-166-other-quizzes.png" alt="Quiz et Sprint · 320 px" width="220"> | <img src="images/ui-166-practice-settings.png" alt="Réglages" width="220"> |
+
 ## Plan
 
 1. Walk the five tabs and the screens they open at phone width. Check a fresh profile and a returning one. Compare the actual taps for continuing, practising a specific skill, browsing and finding a setting.

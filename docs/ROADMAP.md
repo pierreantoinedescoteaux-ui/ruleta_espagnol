@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.66.0 · [R182–184](REVIEW.md#simpler-routes--1660)** · [Phone walkthrough and screenshots](SCREEN-AUDIT.md). Check discoverability of specialised exercises, particularly on a tired day.
+
 **1.65.0 · [R179–181](REVIEW.md#word-lessons--1650)** · [Compact Mots and independent recall](WORD-LESSONS.md). Check the pace after first exposure. Compare the value of two solo retrievals and one in context on familiar and unfamiliar vocabulary.
 
 **1.64.0 · [R176–178](REVIEW.md#practice-audit--1640)** · [Shared review, verb attribution and personal contrasts](PRACTICE-AUDIT.md). Check pace on a familiar theme and compare a true ending error with a swapped infinitive.
