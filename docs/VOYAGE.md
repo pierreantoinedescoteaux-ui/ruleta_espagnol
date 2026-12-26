@@ -37,6 +37,12 @@ The settings backup contains the album. Restoring an older backup restores its o
 
 Keep the reward ID stable. Keep existing clues in order because a stamp stores the local day of each successive discovery. Append a new detail or use a new ID for a separate hunt. Keep the home image flexible and the playable postcard uncropped. Change the independent touch coordinates in the browser check after inspecting new artwork. Update the offline cache and version when publishing.
 
+### Learner feedback
+
+The learner found the hidden-object hunt charming, fun and usable, and especially liked choosing a backdrop. The entrance was a little hidden. Its effect on Spanish learning and motivation across the rest of the app remains unclear.
+
+A low-priority idea for the next map review is a small, optional postcard on the path when a lesson unlocks a place. Keep the next lesson one tap away. Check whether the learner notices the reward and recognizes a word from the lesson in the Spanish clue. Keep the hunt separate from mastery scores.
+
 ### Verification
 
 - Run `node --test tests/village.test.mjs` for thresholds, distinct meanings, old evidence, assisted answers, double taps, invalid imports, restore and changing reward rules.

@@ -4,7 +4,7 @@
 
 **1.64.0 · [R176–178](REVIEW.md#practice-audit--1640)** · [Shared review, verb attribution and personal contrasts](PRACTICE-AUDIT.md). Check pace on a familiar theme and compare a true ending error with a swapped infinitive.
 
-**1.63.0 · [R132 and R173–175](REVIEW.md#mon-voyage--1630)** · [Mon voyage](VOYAGE.md). Try a hunt, a themed practice round and a new home scene. Tune unlocks after observing what feels earned.
+**1.63.0 · [R132 and R173–175](REVIEW.md#mon-voyage--1630)** · [Mon voyage](VOYAGE.md). The learner enjoyed the hunt and choosing a backdrop. Revisit [discovery along the path](VOYAGE.md#learner-feedback) at the next map review. Low priority.
 
 **1.62.0 · [R169–172](REVIEW.md#mots-proches--1620)** · [Mots proches and word routes](WORDS.md), mixed recall, tagged local additions and calm background music. Collect real mix-ups by Spanish word and intended meaning before widening the matching rules.
 

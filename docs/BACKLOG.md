@@ -4,7 +4,7 @@
 
 **R176–178 phone check.** In a familiar unit compare the next automatic selection after three independent answers with an explicit replay. Try *llevo* for *llego* on a French cue. Return to Mots proches after closing the app. Flag mistargeted reviews or a contrast the learner would never confuse.
 
-**R173–175 phone check.** Try [Mon voyage](VOYAGE.md) on Android. Check the touch targets and speech offline. Observe whether unlocking a scene is motivating and whether choosing a favorite is easy to discover.
+**R173–175 · Low priority.** Preserve the hunt and backdrop choice. Consider a [small discovery on the path](VOYAGE.md#learner-feedback) when a lesson unlocks a place. Android speech offline remains unverified.
 
 **R169–172 phone check.** Try two lookalike groups after a few real lessons. Note unclear pairs, repeated answers after strong production and any music gaps while opening a filter or microphone. See the [quick check](WORDS.md#a-quick-phone-check).
 
