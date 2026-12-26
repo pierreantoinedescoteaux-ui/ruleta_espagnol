@@ -1,3 +1,5 @@
+import { updateAlbum } from './postcards.js';
+import { mountVoyage } from './voyage.js';
 import { editGoal, drawGoal } from './goal-ui.js';
 import { verbTransfer } from './transfer.js';
 import { memoryPack } from './memory.js';
@@ -62,7 +64,14 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   const st = store.load();
   store.rollDay(st);
   configureAudio(st.settings);
-  const persist = () => { if (store.save(st)) return true; $('save-msg').textContent = 'Attention : ce navigateur ne peut pas sauvegarder. Exporte ta progression.'; return false; };
+  const persist = () => {
+    if(updateAlbum(st).length)voyage.refresh();
+    if(store.save(st))return true;
+    $('save-msg').textContent='Attention : ce navigateur ne peut pas sauvegarder. Exporte ta progression.';
+    return false;
+  };
+  const voyage=mountVoyage(st,persist,()=>$('next-step').click());
+  updateAlbum(st);
   $('goal-open').onclick=()=>editGoal(st,persist,renderGoal);
   $('goal-setting').onclick=()=>editGoal(st,persist,renderGoal,true);
   $('objectives-open').onclick=()=>import('./independent-ui.js').then(m=>m.openObjectives(st));
@@ -447,6 +456,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     drawGoal(st);
   }
   function renderHome() {
+    voyage.refresh();
     sessions.refresh();
     renderNext();
     refreshTopicRings(st);
@@ -1346,6 +1356,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       if(!d.settings?.learningGoal)delete next.settings.learningGoal;
       next.saved = normalizeSaved(next.saved);
       recoverRepairs(next);
+      updateAlbum(next);
       if (!store.save(next)) {
         $('save-msg').textContent = 'Import impossible. Vérifie le stockage. Ta progression reste intacte.';
         return;

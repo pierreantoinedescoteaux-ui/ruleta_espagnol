@@ -57,6 +57,7 @@
 <link rel="stylesheet" href="css/word-links.css">
 <link rel="stylesheet" href="css/rumbo.css">
 <link rel="stylesheet" href="css/daily-goal.css">
+<link rel="stylesheet" href="css/voyage.css">
 </head>
 <body>
 
@@ -92,6 +93,14 @@
         <a href="#situations/salsa">Salsa</a><a href="#situations/gym">Gym</a>
       </nav>
     </header>
+    <div id="voyage-art" aria-hidden="true"></div>
+    <button type="button" id="voyage-open" aria-haspopup="dialog">
+      <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <g transform="rotate(-9 12 12)"><rect x="2" y="4" width="20" height="16" rx="3" fill="#fff9dd"/>
+        <path d="m3 16 5-6 5 5 3-3 5 5" stroke="#007d64"/><circle cx="16" cy="9" r="2" fill="#ed6240" stroke="none"/></g>
+      </svg>
+      <span>Mon voyage</span><b aria-hidden="true">›</b>
+    </button>
   </div>
   <div class="ticket">
     <button type="button" class="goal" id="goal-open" aria-haspopup="dialog">
@@ -396,7 +405,7 @@
     </div>
     <p id="save-msg" role="status" class="sub"></p>
     <div id="feedback-settings"></div>
-    <p class="release">Ruleta · Rumbo · 1.62.0</p>
+    <p class="release">Ruleta · Rumbo · 1.63.0</p>
   </div>
 </section>
 

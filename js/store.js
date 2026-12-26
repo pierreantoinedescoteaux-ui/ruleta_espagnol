@@ -1,3 +1,4 @@
+import { validAlbum } from './souvenirs.js';
 import { today, rollDay, earnDay, validPlan } from './goal-calendar.js';
 export { today, rollDay };
 
@@ -142,6 +143,7 @@ function profile(s) {
     ...Object.fromEntries(counters.map(k=>[k,count(s[k]) ? s[k] : 0])),
     lastGoalDay: validDay(s.lastGoalDay) ? s.lastGoalDay : '', day: validDay(s.day) ? s.day : today(),
     settings: settingsWithCurrentPool(s.settings),
+    album: validAlbum(s.album) ? s.album : null,
     notebook: restoreNotebook(s.notebook) || {cards:[],notes:{}},
     topicProgress: localRecords(s.topicProgress,validProgress),
     ruleProgress: localRecords(s.ruleProgress,validRules),
@@ -352,6 +354,8 @@ export function importData(text) {
       o.data.lastGoalDay!==undefined && o.data.lastGoalDay!=='' && !validDay(o.data.lastGoalDay) ||
       o.data.settings!==undefined && !record(o.data.settings) ||
       o.data.settings?.tenses!==undefined && !record(o.data.settings.tenses)) throw new Error('Fichier invalide');
+  if (o.data.album!=null && !validAlbum(o.data.album)) throw new Error('Album invalide');
+  o.data.album ??= null;
   if (o.data.settings?.learningGoal!==undefined && !validPlan(o.data.settings.learningGoal)) throw new Error('Objectif invalide');
   if (o.data.notebook !== undefined) {
     o.data.notebook=restoreNotebook(o.data.notebook);

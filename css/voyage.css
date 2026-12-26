@@ -1,0 +1,99 @@
+/* The sign is part of the landscape. Don't move the lesson down the page. */
+#home-world{position:relative;isolation:isolate}
+#v-home #home-world[data-scene] #world{background-image:var(--landscape)}
+#voyage-open{position:absolute;bottom:27px;left:max(12px,4%);display:flex;gap:6px;align-items:center;min-height:44px;padding:6px 12px 6px 10px;color:var(--cream);background:#351c38;border-radius:13px;border:2px solid #fffae8;font-size:15px;font-weight:900;box-shadow:0 3px 0 #37153766}
+#voyage-open svg{color:#ffcf50}
+#voyage-open b{font-size:21px;line-height:1;color:#ffce46}
+#voyage-open.discovery{color:var(--plum);background:var(--sun)}
+#voyage-open.discovery :is(b,svg){color:var(--plum)}
+#voyage-art{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.mariposa{position:absolute;display:flex;align-items:center;left:21%;top:39%;width:31px;height:25px;filter:drop-shadow(0 2px 1px #6e2e1899);transform:rotate(-19deg)}
+.mariposa:nth-of-type(2){left:82%;top:64%;scale:.81;rotate:35deg;animation-delay:-2s}
+.mariposa:nth-of-type(3){left:74%;top:52%;scale:.6;rotate:10deg;animation-delay:-1s}
+.mariposa i{position:relative;display:block;width:46%;height:100%;transform-origin:right center}
+.mariposa i+i{transform-origin:left center}
+.mariposa i+i:before,.mariposa i+i:after{scale:-1 1}
+.mariposa i+i:after{inset:57% 18% 0 0}
+.mariposa:after{content:"";position:absolute;top:36%;left:calc(46% - 1.5px);width:3px;height:14px;border-radius:50%;background:#5a292d}
+.mariposa i:before,.mariposa i:after{content:'';position:absolute;inset:0 0 30%;border-radius:28% 80% 20% 100%;background:radial-gradient(circle at 30% 28%,#fffad4 8%,transparent 12%),linear-gradient(125deg,#ffe400 50%,#ffa500);border:1px solid #ae5b09}
+.mariposa i:after{inset:57% 0 0 18%;border-radius:99% 24% 65% 50%;background:#ffc200}
+.voyage{border:0;padding:0;width:min(calc(100% - 20px),466px);max-width:100vw;max-height:94svh;max-height:min(94dvh,calc(100dvh - 18px));color:#392039;background:#fffaec;border-radius:25px;box-shadow:0 15px 80px #220a29a1;overflow:hidden}
+.voyage[open]{display:flex;flex-direction:column}
+.voyage::backdrop{background:#220d28ad;backdrop-filter:blur(3px)}
+.voyage button{min-height:44px;min-width:44px;background:none;border:0;padding:0;border-radius:14px;font-weight:900}
+.voyage button:focus-visible{outline:3px solid #00806f;outline-offset:1px}
+.voyage .voyage-top{display:flex;align-items:center;gap:10px;background:#341d37;color:#fff9ed;padding:9px 12px 9px 20px}
+.voyage .voyage-top h2{font-size:23px;line-height:1.1;margin:0;flex:1}
+.voyage-close{font-size:28px;line-height:1}
+.voyage .voyage-close{border-radius:50%;background:#ffffff18}
+.voyage-total{font-weight:900;color:#ffda6d;font-size:17px;font-variant-numeric:tabular-nums}
+.voyage-body{padding:12px clamp(11px,3.75vw,19px) 13px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
+.voyage-route{display:flex;align-items:center;justify-content:space-between;gap:6px;position:relative;isolation:isolate;margin:0 3px 12px}
+.voyage-route:before{content:'';position:absolute;z-index:-1;left:12px;right:12px;top:50%;border-top:2px dashed #aa927d}
+.voyage .voyage-stop{position:relative;display:grid;place-items:center;flex:1;max-width:62px;aspect-ratio:1;background:#f6e9d4;border:2px solid #efdec6;box-shadow:0 2px 0 #e3cdb6;border-radius:31%}
+.voyage-stop img{width:95%;height:auto;aspect-ratio:1;object-fit:contain}
+.voyage-stop.locked img{filter:saturate(.25);opacity:.66}
+.voyage-stop span:not(:empty){position:absolute;right:-4px;bottom:-4px;display:grid;place-items:center;min-width:22px;height:22px;background:#006b57;color:white;border:2px solid #fffaec;border-radius:50%;font-size:14px}
+.voyage-stop.locked span:not(:empty){background:#56384b}
+.voyage-stop span svg{width:13px}
+.voyage .voyage-stop[aria-current=true]{border-color:#3a213b;box-shadow:0 2px 0 #3a213b;background:#ffcf46}
+.voyage .voyage-stop[aria-current=true] img{filter:none;opacity:1}
+.postcard{position:relative;border-radius:12px;background:white;border:1px solid #decbb0;box-shadow:0 3px 0 #dfcdb2,0 7px 14px #39132c0c;padding:9px;overflow:hidden}
+.postcard:before{content:'';display:block;height:5px;margin:-9px -9px 6px;background:repeating-linear-gradient(-52deg,#ffd035 0 14px,#fff 14px 21px,#217987 21px 31px,#fff 31px 38px,#de454c 38px 48px,#fff 48px 55px)}
+.postcard-title{display:flex;flex-direction:column;justify-content:center;position:relative;padding:4px 44px 7px 6px;min-height:55px}
+.postcard-title small{font-size:11px;line-height:1.15;font-weight:900;letter-spacing:.12em;color:#046f63}
+.postcard-title h3{font-size:clamp(21px,6vw,26px);margin:2px 0 0;line-height:1.08}
+.voyage-pin{position:absolute;right:0;top:50%;transform:translateY(-50%);color:#be2c4c;display:grid;place-items:center}
+.voyage-pin svg{fill:transparent}
+.voyage-pin[aria-pressed=true] svg{fill:currentColor}
+.postcard-frame{position:relative;overflow:hidden;aspect-ratio:1100/640;background:#ede7db;border-radius:7px;isolation:isolate;user-select:none;cursor:crosshair}
+.postcard-frame img{display:block;width:100%;height:100%;pointer-events:none}
+.postcard-frame.sealed{background:#381632;cursor:default}
+.postcard-frame.sealed img{filter:saturate(.67);opacity:.64}
+.postcard-lock{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:white;border:2px solid #fff9e8;background:#362038;display:flex;align-items:center;gap:7px;padding:6px 14px;border-radius:22px;font-size:18px;white-space:nowrap}
+.voyage .voyage-hit{position:absolute;transform:translate(-50%,-50%);border-radius:50%;cursor:crosshair}
+.voyage .voyage-hit:is(.revealed,:focus-visible){border:3px dashed white;box-shadow:0 0 0 3px #3a1428,0 0 0 999px #37193173;outline:0}
+.postmark{display:flex;flex-direction:column;align-items:center;justify-content:center;position:absolute;top:9px;left:9px;width:75px;aspect-ratio:1;border-radius:50%;font:900 9px/1 Nunito,sans-serif;letter-spacing:.01em;border:4px double;background:#fffde3ed;box-shadow:0 1px 3px #220a2966;color:#006957;transform:rotate(-16deg)}
+.postmark b{font-size:24px;line-height:1}
+.voyage-clue{display:flex;align-items:center;gap:10px;padding:11px 2px 2px;line-height:1.25}
+.voyage-clue strong{font-size:18px;line-height:1.2;color:#392039}
+.clue-help{font-size:15px;color:#664f59;margin-top:3px}
+.voyage .voyage-say{display:grid;place-items:center;border-radius:50%;color:#00584f;background:#d7f5eb}
+.postcard-copy .voyage-note,.postcard-copy .voyage-task{line-height:1.36;font-size:16px;color:#463341;margin:10px 5px 4px}
+.postcard-copy .voyage-note{font-size:15px;border-top:1px dashed #dbc5b0;padding-top:9px}
+.voyage-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin:15px 0 0}
+.voyage .voyage-play,.voyage .voyage-help{min-height:47px;padding:7px 14px;line-height:1.25}
+.voyage .voyage-play{flex:1 1 100%;background:#ffce46;font-size:17px;box-shadow:0 3px #d69621}
+.voyage .voyage-help{color:#00695c;background:#dcf2e9}
+.voyage-play+.voyage-help{margin:4px 0 0;flex:1}
+.voyage-count{font-size:15px;font-weight:900;margin-right:9px}
+.voyage-notice{font-size:14px;text-align:center;margin-top:12px;font-weight:800;color:#665062;line-height:1.3}
+@media(prefers-reduced-motion:no-preference){
+  .mariposa{animation:voyage-glide 4.8s ease-in-out 1}
+  .mariposa i{animation:voyage-flap .38s ease-in-out 12}
+  .postmark.landed{animation:postmark .4s cubic-bezier(.28,.87,.53,1.33)}
+  .voyage .voyage-play:active{transform:translateY(2px);box-shadow:none}
+}
+@keyframes postmark{from{transform:scale(2) rotate(15deg);opacity:.1}to{transform:scale(1) rotate(-16deg)}}
+@keyframes voyage-flap{50%{transform:rotateY(69deg)}}
+@keyframes voyage-glide{0%,100%{translate:0 0}25%{translate:20px -19px}65%{translate:-21px -9px}}
+
+@media(max-height:696px){
+  .voyage .voyage-top{padding-block:5px}
+  .voyage-body{padding-block:6px}
+  .voyage-route{margin-bottom:9px}
+  .voyage .voyage-stop{max-width:50px}
+  .postcard-title{min-height:47px}
+  .postcard-copy .voyage-note{font-size:14px;margin-block:4px 0;padding-top:4px}
+  .voyage-tools{margin-top:9px}
+  .voyage .voyage-play,.voyage .voyage-help{min-height:44px}
+  .voyage-clue{padding-block:7px 0}
+  .voyage-clue strong{font-size:16px}
+  .voyage-notice{margin-top:6px;font-size:13px}
+}
+#voyage-art .luz{position:absolute;display:block;width:5px;height:5px;border-radius:50%;background:#fffdd6;box-shadow:0 0 3px 1px #fffca2,0 0 7px 3px #ffbf42ac}
+@media(prefers-reduced-motion:no-preference){
+  #voyage-art .luz{animation:luciernaga 3.4s ease-in-out}
+}
+@keyframes luciernaga{0%,100%{opacity:1}25%{opacity:.35;transform:translate(-3px,-6px)}66%{opacity:1;transform:translate(7px,-15px)}}
+body:has(dialog[open]) #voyage-art :is(.luz,.mariposa,.mariposa i){animation-play-state:paused}

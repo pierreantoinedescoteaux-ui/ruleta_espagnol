@@ -4718,7 +4718,124 @@ def mixed_recall(page,url):
     assert 'vert' in page.inner_text('.free-round h2')
 
 
-CHECKS = [lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def village(page,url):
+    page.set_viewport_size({'width':320,'height':640})
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+      settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0,spins:5}})""")
+    page.goto(url)
+    def scene(name):
+        page.wait_for_selector('#home-world[data-scene="'+name+'"]')
+        assert page.evaluate("""async()=>{const src=getComputedStyle(document.getElementById('world')).backgroundImage;
+          const im=new Image();im.src=src.split('"')[1];await im.decode();return im.naturalWidth}""")==1100
+    def stored():
+        return page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+    def card(key):
+        page.wait_for_selector('.voyage[data-place="'+key+'"]')
+        assert page.locator('.postcard-frame img').evaluate("async im=>{await im.decode();return im.naturalWidth}") == 1100
+        assert page.locator('.voyage-body').evaluate('e=>e.scrollWidth<=e.clientWidth')
+    def touch(x,y):
+        box=page.locator('.postcard-frame').bounding_box()
+        page.touchscreen.tap(box['x']+box['width']*x,box['y']+box['height']*y)
+    scene('pueblo')
+    page.click('#voyage-open')
+    card('pueblo')
+    touch(.33,.09)
+    assert 'multicolore' in page.inner_text('.clue-help')
+    page.click('.voyage-help')
+    assert page.is_visible('.voyage-hit.revealed') and not page.is_visible('.postmark')
+    touch(.57,.77)
+    assert page.inner_text('.voyage-total')=='1 / 5' and page.is_visible('.postmark')
+    assert stored()['xp']==0 and not stored()['evidence']
+    page.click('.voyage-help')
+    touch(.16,.86)
+    assert page.inner_text('.voyage-total')=='1 / 5'
+    assert len(stored()['album']['marks']['pueblo'])==2
+    page.click('.voyage-play')
+    card('salento')
+    assert page.is_visible('.postcard-lock') and not page.is_visible('.voyage-hit')
+    page.click('.voyage-play')
+    page.wait_for_selector('.express-round .pass-preview')
+    answers=dict(page.locator('.pass-preview>div:has(b)').evaluate_all(
+        "rows=>rows.map(r=>[r.querySelector('span').textContent,r.querySelector('b').textContent])"))
+    assert 'un tinto' in answers.values() and len(answers)==4
+    page.click('.study-ready')
+    for i in range(4):
+        cue=page.inner_text('.free-round h2')
+        page.locator('.quiz-choices').get_by_text(answers.pop(cue),exact=True).click()
+        next_button=page.locator('.free-round .quiz-next').filter(has_text='Continuer').first
+        next_button.wait_for()
+        assert ('salento' in stored()['album']['earned'])==(i>=2)
+        next_button.click()
+    page.locator('.round-result').get_by_text('Mon voyage',exact=True).click()
+    card('salento')
+    touch(.31,.45)
+    page.click('.voyage-pin')
+    page.click('.voyage-close')
+    scene('salento')
+    assert page.locator('.mariposa').count()==2
+    assert page.locator('.mariposa').first.evaluate('e=>getComputedStyle(e).animationName')=='none'
+    page.reload()
+    scene('salento')
+    assert stored()['album']['pin']=='salento'
+    page.click('#voyage-open')
+    card('medellin')
+    page.click('.voyage-play')
+    page.wait_for_selector('.express-round .pass-preview')
+    page.click('.express-round .shell-back')
+    card('medellin')
+    page.click('.voyage-close')
+    page.set_viewport_size({'width':412,'height':915})
+    page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const {remaining}=await import('./js/postcards.js');
+      const {recordWord}=await import('./js/review.js');
+      const st=load();st.xp=200;
+      for(const c of remaining(st,'sport').slice(0,5))recordWord(st,c,'recalled');
+      save(st);
+    }""")
+    page.reload()
+    scene('salento')
+    page.click('#voyage-open')
+    card('medellin')
+    touch(.55,.69)
+    page.click('.voyage-play')
+    card('cartagena')
+    touch(.60,.72)
+    assert 'velitas' in stored()['album']['earned']
+    page.click('.voyage-play')
+    card('velitas')
+    touch(.70,.18)
+    assert page.inner_text('.voyage-total')=='5 / 5' and stored()['xp']==200
+    page.click('.voyage-close')
+    scene('salento')
+    page.click('#voyage-open')
+    page.click('.voyage-stop[data-id=salento]')
+    page.click('.voyage-pin')
+    page.click('.voyage-close')
+    scene('velitas')
+    page.reload()
+    scene('velitas')
+    page.click('#voyage-open')
+    # Check all remaining landmarks using coordinates from the artwork,
+    # independent of where the DOM hit areas were placed.
+    for place,points in [
+        ('pueblo',[(.42,.31)]), ('salento',[(.56,.77),(.43,.83)]),
+        ('medellin',[(.32,.46),(.79,.32)]), ('cartagena',[(.39,.51),(.75,.61)]),
+        ('velitas',[(.50,.85),(.21,.74)])]:
+        page.click('.voyage-stop[data-id='+place+']')
+        for x,y in points:
+            page.get_by_text('Chercher encore',exact=False).click()
+            touch(x,y)
+            assert page.is_visible('.voyage .postmark'),place
+    page.click('.voyage-close')
+    page.reload()
+    page.wait_for_selector('#voyage-art .luz')
+    assert stored()['xp']==200 and len(stored()['album']['marks'])==5
+    page.click('#next-step')
+    page.wait_for_selector('dialog[open]:visible')
+
+
+CHECKS = [village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

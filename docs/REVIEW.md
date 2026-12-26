@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.61.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.63.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -235,7 +235,7 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Later · rewards
 
-- **R132 · Requested · XP and gamification** — Revisit what XP rewards after the learning flow has been tested. Today, check the rank on Accueil and the thresholds under **La plaza → Histoires**. Keep lesson mastery separate.
+- **R132 · Live · XP and gamification** — In 1.63.0, a yellow butterfly arrives at 5 XP and Cartagena opens at 200. XP is never spent. Verify previous rank, story access and lesson mastery survive.
 
 ## Offline enrichment · 1.54.0 data
 
@@ -307,3 +307,9 @@ Each request counts once. Live means available in the installed release. Preview
 - **R170 · Live · Explain a mix-up** — Pick *llevar* for *arriver*. Compare both meanings. Verify a free spelling slip or an ambiguous word does not get an invented translation.
 - **R171 · Live · Fewer repeats** — Produce *rojo* twice by recall and once in a conversation. Review should favour missed *verde*. A real lapse reopens the word. Choices alone cannot earn that break.
 - **R172 · Live · Lexique routes** — Try **Apprendre** beside reviews. Find a personal addition in ordinary results and filter Mes mots by theme. Include Gym and exclude Émotions in a single search sheet. Try the optional export in R94.
+
+## Mon voyage · 1.63.0
+
+- **R173 · Live · Places earned through practice** — Open the sign on the village. Get three distinct café words right to visit Salento or five running and gym words to visit Medellín. Check that a hint, a duplicate and a known check alone never win a destination.
+- **R174 · Live · Postcard hunts** — Listen to a Spanish clue, try a wrong spot, ask for help and tap the detail. One stamp per scene opens Noche de las Velitas after the first four. Fifteen details bring fireflies to the home screen without changing Spanish scores.
+- **R175 · Live · Persistent, replaceable scenery** — Choose a heart, unlock another place, reload and unpin. Restore an old profile, then a new backup. Changing an unlock threshold or a picture must preserve existing awards and learning progress.

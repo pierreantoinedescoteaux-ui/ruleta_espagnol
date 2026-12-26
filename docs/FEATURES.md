@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Rumbo 1.61.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Rumbo 1.63.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -255,7 +255,7 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 
 ## Later · rewards
 
-- R132. Review the purpose of XP and whether rewards encourage useful practice. Preserve the existing rank, travel story access and progress until a design is agreed. Keep activity points separate from recall evidence.
+- R132. Use cumulative XP for cosmetic changes and travel milestones. Preserve existing rank, story access and progress. Keep activity points separate from recall evidence.
 
 ## Offline discovery metadata
 
@@ -327,3 +327,9 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R170. Show both translations for a clear Spanish mix-up. Preserve accent, typo and accepted-answer rules. Distinguish *la cara* from an ambiguous *cara* without a cue.
 - R171. Three independent productions of the same meaning in any mix of recall, sentence and dialogue earn a break. Recheck eligibility before drawing again. A review can graduate from one quiz to one recall without cycling through all the parked items.
 - R172. Words shows counts and the next topic before any picker. Keep a single theme per round within included and excluded themes. Show local additions inline, keep missing translations as drafts and preserve private opt-in export and reviewed import.
+
+## Mon voyage · 1.63.0
+
+- R173. Build places from real Colombian details in the style of the original village. Apply older evidence quietly and reuse bilingual keys across practice routes. Launch a short challenge with normal introductions and scoring. Keep the lesson button one tap away.
+- R174. Each scene offers a playable Spanish clue with optional audio, translation and visual help. Solving the first earns one dated stamp. Extra discoveries are optional and persist separately. Honor reduced motion and keep the whole album available offline.
+- R175. Stable IDs connect independent reward rules to changeable artwork. Preserve unlocked places across a lapse or a change to XP thresholds. Follow newly earned scenes unless a favorite is pinned. Load old backups without leaking the previous album.

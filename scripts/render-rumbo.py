@@ -34,10 +34,12 @@ def linear(hexcolor):
 
 
 @contextmanager
-def place(x,y,z,angle=0,size=1):
+def place(x,y,z,angle=0,size=1,tilt_head=0):
     global transform
     old = transform
     transform = old @ Matrix.Translation((x,y,z)) @ Matrix.Rotation(angle,4,'Z') @ Matrix.Scale(size,4)
+    if tilt_head:
+        transform @= Matrix.Rotation(tilt_head,4,'X')
     yield
     transform = old
 
@@ -173,13 +175,14 @@ def cloud(x,v,w):
         ball('fffaf0',0,-.03,-.086,1.0,.32,.18,20)
 
 
-sky()
-for i,(x,v,w) in enumerate([(-11,7.2,8),(-6.3,7.34,6),(-3.75,5.83,5),(.7,5.64,5),(3.4,5.75,4),(6.21,6.89,7),(10,7.72,6)]):
-    mountain(x,v,24+i%2*1.7,w,6.8,['579fc1','64bbcf','86c2d9'][i%3])
-for i,(x,v,w) in enumerate([(-9.22,6.78,7),(-4.95,6.08,5.5),(-1.3,4.81,4.25),(1.88,5.18,4.7),(5.15,5.89,5.0),(8.69,6.25,6.3)]):
-    mountain(x,v,18+i%2,w,5.5,['209880','45b69b','34afa2'][i%3])
-for x,v,w in [(-9,7.62,4.74),(-4.93,6.83,1.76),(6.66,7.64,3.7),(10,7.85,3.8),(-6.9,8.8,1.3)]:
-    cloud(x,v,w)
+def highlands():
+    sky()
+    for i,(x,v,w) in enumerate([(-11,7.2,8),(-6.3,7.34,6),(-3.75,5.83,5),(.7,5.64,5),(3.4,5.75,4),(6.21,6.89,7),(10,7.72,6)]):
+        mountain(x,v,24+i%2*1.7,w,6.8,['579fc1','64bbcf','86c2d9'][i%3])
+    for i,(x,v,w) in enumerate([(-9.22,6.78,7),(-4.95,6.08,5.5),(-1.3,4.81,4.25),(1.88,5.18,4.7),(5.15,5.89,5.0),(8.69,6.25,6.3)]):
+        mountain(x,v,18+i%2,w,5.5,['209880','45b69b','34afa2'][i%3])
+    for x,v,w in [(-9,7.62,4.74),(-4.93,6.83,1.76),(6.66,7.64,3.7),(10,7.85,3.8),(-6.9,8.8,1.3)]:
+        cloud(x,v,w)
 
 
 def ground(y):
@@ -215,18 +218,19 @@ def water_width(y):
     return 1.56-y*.055
 
 
-band(lambda y:0,lambda y:37,grass,0)
-for curve,width,colorset in [(road,street_width,['c58627','ffdf73','ffb82e']),(stream,water_width,['68ac37','fff2b1','08bfdb'])]:
-    for i,color in enumerate(colorset):
-        band(curve,lambda y:width(y)+(.43,.31,0)[i],color,.022+i*.016)
-for i in range(65):
-    y=rnd(-10,6.6)
-    x=stream(y)+rnd(-.38,.38)*water_width(y)
-    ball(pick(['98fcf3','5cddf3','dcfff7']),x,y,ground(y)+.059,rnd(.12,.5),.037,.012,8)
-for i in range(115):
-    y=rnd(-9,7)
-    x=road(y)+rnd(-.43,.43)*street_width(y)
-    ball(pick(['ffd251','ffdc61','ef9c29']),x,y,ground(y)+.063,rnd(.06,.24),rnd(.07,.18),.018,8)
+def valley():
+    band(lambda y:0,lambda y:37,grass,0)
+    for curve,width,colorset in [(road,street_width,['c58627','ffdf73','ffb82e']),(stream,water_width,['68ac37','fff2b1','08bfdb'])]:
+        for i,color in enumerate(colorset):
+            band(curve,lambda y:width(y)+(.43,.31,0)[i],color,.022+i*.016)
+    for i in range(65):
+        y=rnd(-10,6.6)
+        x=stream(y)+rnd(-.38,.38)*water_width(y)
+        ball(pick(['98fcf3','5cddf3','dcfff7']),x,y,ground(y)+.059,rnd(.12,.5),.037,.012,8)
+    for i in range(115):
+        y=rnd(-9,7)
+        x=road(y)+rnd(-.43,.43)*street_width(y)
+        ball(pick(['ffd251','ffdc61','ef9c29']),x,y,ground(y)+.063,rnd(.06,.24),rnd(.07,.18),.018,8)
 
 
 def bush(x,y,z,w):
@@ -295,7 +299,6 @@ def hillside():
         tree(x,y,ground(y),h)
 
 
-hillside()
 
 
 def flower(x,y,z,size,c):
@@ -407,22 +410,23 @@ def tower(x,y,size):
             box(c,.376,0,z,.75,.065,h,.022)
 
 
-house(-9.45,1.7,.77,cream,sea,.21,1)
-house(-5.3,3.5,.82,cream,'0f948b',.12,2)
-house(-3.82,4.8,.68,'fb6751',cream,.24)
-house(0,4.63,.62,cream,blue,.12)
-house(3.78,4.58,.67,coral,cream,-.17)
-house(5.64,4.34,.57,'fee174',teal,-.22)
-house(7.56,3.8,.71,cream,red,-.11)
-tower(-2.05,3.02,.83)
-house(-4.05,-1.55,1.03,cream,'009d8a',.23,2,True)
-house(3.82,1.08,.94,'ffc537',berry,-.23,2)
-house(6.54,.34,1.08,'30ceba',cream,-.18,2,True)
-house(9.82,1.47,.83,cream,red,-.07,1)
-for x,y,h,l,s in [(-9,-2,6.75,.58,1.89),(-6.67,.59,4.95,-.22,1.33),(-3.67,3.48,3.51,.32,1.02),
-                  (2.48,4.29,3.45,.32,.86),(8.94,-1.77,6.25,-.24,1.72),(10.94,-1.95,5.27,-.51,1.42),
-                  (5.12,-2.73,3.17,.19,1.03),(-10.85,.15,4.99,.28,1.32)]:
-    palm(x,y,ground(y),h,l,s)
+def village():
+    house(-9.45,1.7,.77,cream,sea,.21,1)
+    house(-5.3,3.5,.82,cream,'0f948b',.12,2)
+    house(-3.82,4.8,.68,'fb6751',cream,.24)
+    house(0,4.63,.62,cream,blue,.12)
+    house(3.78,4.58,.67,coral,cream,-.17)
+    house(5.64,4.34,.57,'fee174',teal,-.22)
+    house(7.56,3.8,.71,cream,red,-.11)
+    tower(-2.05,3.02,.83)
+    house(-4.05,-1.55,1.03,cream,'009d8a',.23,2,True)
+    house(3.82,1.08,.94,'ffc537',berry,-.23,2)
+    house(6.54,.34,1.08,'30ceba',cream,-.18,2,True)
+    house(9.82,1.47,.83,cream,red,-.07,1)
+    for x,y,h,l,s in [(-9,-2,6.75,.58,1.89),(-6.67,.59,4.95,-.22,1.33),(-3.67,3.48,3.51,.32,1.02),
+                      (2.48,4.29,3.45,.32,.86),(8.94,-1.77,6.25,-.24,1.72),(10.94,-1.95,5.27,-.51,1.42),
+                      (5.12,-2.73,3.17,.19,1.03),(-10.85,.15,4.99,.28,1.32)]:
+        palm(x,y,ground(y),h,l,s)
 
 
 def bridge():
@@ -439,7 +443,6 @@ def bridge():
             line('eb8349',[(x*.2,side*.46,.67-.06*(x*.2)**2) for x in range(-8,9)],.05)
 
 
-bridge()
 
 
 def cable():
@@ -463,7 +466,6 @@ def cable():
             box(cream,0,-.46,-1.399,.83,.069,.065,.018)
 
 
-cable()
 
 
 def bus():
@@ -499,7 +501,6 @@ def bus():
                 box(cream,x+w*.26*dx,0,1.866+h/2,.061,.846,h+.025,.025)
 
 
-bus()
 
 
 def bouquet(x,y,w):
@@ -511,11 +512,12 @@ def bouquet(x,y,w):
         flower(x+w*rnd(-.34,.34),y-.33*w,z+rnd(.31,.61)*w,rnd(.18,.31)*w,pick([coral,pink,berry,yellow,cream]))
 
 
-for x,y,w in [(-8,-7.3,2.57),(-10.4,-5.7,2.9),(-6.3,-7.8,2.52),(-4.7,-7.91,1.9),
-              (-2.6,-5.51,1.25),(-3.62,-4.67,1.25),(-4.91,-3.59,.93),
-              (4.43,-5.75,1.44),(6.34,-6.35,2.46),(9,-5.64,2.77),(10.83,-4.11,2.52),
-              (3.36,-7.39,1.89),(1.98,-8.32,1.14),(2.9,-1.25,.78)]:
-    bouquet(x,y,w)
+def gardens():
+    for x,y,w in [(-8,-7.3,2.57),(-10.4,-5.7,2.9),(-6.3,-7.8,2.52),(-4.7,-7.91,1.9),
+                  (-2.6,-5.51,1.25),(-3.62,-4.67,1.25),(-4.91,-3.59,.93),
+                  (4.43,-5.75,1.44),(6.34,-6.35,2.46),(9,-5.64,2.77),(10.83,-4.11,2.52),
+                  (3.36,-7.39,1.89),(1.98,-8.32,1.14),(2.9,-1.25,.78)]:
+        bouquet(x,y,w)
 
 
 def bunting():
@@ -528,40 +530,63 @@ def bunting():
         mesh([red,'ffdf37',teal,cream,berry,blue][i%6],[cord(t-.031),tip,cord(t+.031)],[(0,1,2)])
 
 
-bunting()
-finish()
-scene.render.engine='CYCLES'
-scene.render.threads_mode='FIXED'
-scene.render.threads=2
-scene.cycles.samples=12 if preview else 192
-scene.cycles.max_bounces=3
-scene.cycles.use_denoising=False
-scene.render.resolution_x=1100
-scene.render.resolution_y=640
-scene.render.resolution_percentage=60 if preview else 100
-scene.render.image_settings.file_format='WEBP'
-scene.render.image_settings.quality=94
-scene.view_settings.view_transform='Khronos PBR Neutral'
-scene.world=bpy.data.worlds.new('Day')
-scene.world.color=(.66,.8,1.0)
-bpy.ops.object.light_add(type='SUN')
-sun=bpy.context.object
-sun.rotation_euler=Vector((.58,.41,-1)).to_track_quat('-Z','Y').to_euler()
-sun.data.energy=3.1
-sun.data.color=(1,.89,.72)
-sun.data.angle=radians(14)
-# Soft bounce light on the shopfronts and beneath the palm leaves.
-bpy.ops.object.light_add(type='SUN')
-fill=bpy.context.object
-fill.rotation_euler=Vector((-.4,1,-.33)).to_track_quat('-Z','Y').to_euler()
-fill.data.energy=.66
-fill.data.color=(1,.88,.76)
-fill.data.angle=radians(46)
-fill.data.use_shadow=False
-bpy.ops.object.camera_add(location=screen(0,mid,-32))
-cam=scene.camera=bpy.context.object
-cam.rotation_euler=(pi/2-tilt,0,0)
-cam.data.type='ORTHO'
-cam.data.ortho_scale=22
-scene.render.filepath=str(Path(gettempdir())/'rumbo-preview.webp' if preview else root/'assets/rumbo.webp')
-bpy.ops.render.render(write_still=True)
+def render(name="rumbo", night=False):
+    finish()
+    scene.render.engine='CYCLES'
+    scene.render.threads_mode='FIXED'
+    scene.render.threads=2
+    scene.cycles.samples=12 if preview else 192 if name=='rumbo' else 144 if night else 72
+    scene.cycles.max_bounces=3
+    scene.cycles.use_denoising=False
+    scene.render.resolution_x=1100
+    scene.render.resolution_y=640
+    scene.render.resolution_percentage=60 if preview else 100
+    scene.render.image_settings.file_format='WEBP'
+    scene.render.image_settings.quality=94
+    scene.view_settings.view_transform='Khronos PBR Neutral'
+    scene.world=bpy.data.worlds.new('Day')
+    scene.world.color=(.66,.8,1.0)
+    bpy.ops.object.light_add(type='SUN')
+    sun=bpy.context.object
+    sun.rotation_euler=Vector((.58,.41,-1)).to_track_quat('-Z','Y').to_euler()
+    sun.data.energy=3.1
+    sun.data.color=(1,.89,.72)
+    sun.data.angle=radians(14)
+    # Soft bounce light on the shopfronts and beneath the palm leaves.
+    bpy.ops.object.light_add(type='SUN')
+    fill=bpy.context.object
+    fill.rotation_euler=Vector((-.4,1,-.33)).to_track_quat('-Z','Y').to_euler()
+    fill.data.energy=.66
+    fill.data.color=(1,.88,.76)
+    fill.data.angle=radians(46)
+    fill.data.use_shadow=False
+    if night:
+        scene.world.color=(.09,.11,.43)
+        sun.data.energy=1.28
+        sun.data.color=(.5,.57,1)
+        fill.data.energy=.4
+        fill.data.color=(1,.51,.25)
+    bpy.ops.object.camera_add(location=screen(0,mid,-32))
+    cam=scene.camera=bpy.context.object
+    cam.rotation_euler=(pi/2-tilt,0,0)
+    cam.data.type='ORTHO'
+    cam.data.ortho_scale=22
+    scene.render.filepath=str(Path(gettempdir())/(name+'-preview.webp') if preview else root/('assets/'+name+'.webp'))
+    bpy.ops.render.render(write_still=True)
+
+
+def pueblo():
+    highlands()
+    valley()
+    hillside()
+    village()
+    bridge()
+    cable()
+    bus()
+    gardens()
+    bunting()
+
+
+if __name__ == '__main__':
+    pueblo()
+    render()

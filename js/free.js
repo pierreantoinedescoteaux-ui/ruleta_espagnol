@@ -768,7 +768,8 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         if(allows(batch,practiced,'full'))next('En phrases',()=>openFree(batch.id,st,save,'full',
           {...batch,subject:pack.subject},{manual:true,limit:Math.min(practiced.length,roundLength(st.settings))}));
       }
-      if(pack.subject && (!remaining.length || mode==='recall'))next('Parcours du thème',pack.subject.guided || (()=>{
+      if(pack.subject?.finish)next(pack.subject.finish.label,pack.subject.finish.run);
+      else if(pack.subject && (!remaining.length || mode==='recall'))next('Parcours du thème',pack.subject.guided || (()=>{
         document.dispatchEvent(new CustomEvent('studyunit',{detail:{id:pack.subject.id}}));
       }));
       button(card,'Terminer',()=>{summary.close();dialog.close()},'quiz-back');

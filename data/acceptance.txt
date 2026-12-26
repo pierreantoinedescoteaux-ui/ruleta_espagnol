@@ -200,7 +200,7 @@ R128 !review
 R129 meaning-map study-lessons @meaning_map
 R130 meaning-map import-check scenario-engine exchange-ui verb-prep @foundation_rounds
 R131 meaning-map metadata connections @meaning_map
-R132 !later
+R132 village @village @adventure
 R133 !review
 R134 category-wave group-practice foundations metadata @category_wave
 R135 familiar guided-pass adaptive-review evidence memory rumbo @familiar_words
@@ -241,3 +241,6 @@ R169 similar journeys @lookalikes
 R170 similar correction @lookalikes
 R171 adaptive-review strength @mixed_recall
 R172 library-edit notebook-exchange filters @notebook @personal_words @notebook_handoff @lookalikes
+R173 village @village @express_words
+R174 village @village
+R175 village @village @backup_edges
