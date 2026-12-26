@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.61.0 · [R165–168](REVIEW.md#daily-goals--1610)** · [Daily goals](GOALS.md) for answers, themed vocabulary or a level by date. Check the installed Android shortcut. Keep a live launcher widget for a future native integration decision.
+
 **1.60.0 · [R157–164](REVIEW.md#everyday-vocabulary--1600)** · [Daily navigation](JOURNEYS.md), reusable time expressions, pinned filters, direct synonym lists, connected practice and a shared reading delay. Next, check a real run on Android and collect any recurring combinations that still appear as new. Additional synonym testing is optional and later.
 
 **1.59.0 · [R150–156](REVIEW.md#shared-proficiency--1590)** · Shared vocabulary scores and phrase components, bulk placement, themed new words, map medals and separate verb recall. Next, validate the pace and French-cue corrections on a phone. The first simplification pass follows in 1.60.

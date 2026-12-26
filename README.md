@@ -1,5 +1,7 @@
 # Ruleta · Spanish practice for French speakers
 
+**[Rumbo 1.61.0 · Daily goals](docs/GOALS.md)** · Tap the home bar for answers, new words by theme or a dated course goal.
+
 **[Rumbo 1.60.0 · Daily practice](docs/JOURNEYS.md)** · Compare home screens, find the shortest routes and check [how scores and recommendations work](docs/MECHANISMS.md).
 
 **[Review requests and fixes](docs/REVIEW.md)** · Find a change, check where to try it and reply with its ID.
@@ -14,7 +16,7 @@
 
 **[Objets perdus](docs/BRONZE-GOALS.md#lost-property)** · Try the two reports and check [which alternatives count](docs/WORD-PIPELINE.md#where-synonyms-help).
 
-**[Install Ruleta · Rumbo 1.60.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)**
+**[Install Ruleta · Rumbo 1.61.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)**
 
 Open the link in Chrome on Android and select **⋮ → Add to Home screen → Install**. In Safari on iPhone, select **Share → Add to Home Screen**. Wait for the first online load to finish before trying it offline.
 

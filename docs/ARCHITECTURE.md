@@ -25,6 +25,12 @@ Session picker: missed items first when their turn comes, then ~60% due items, e
 `localStorage["ruleta.v1"]` = `{xp, streak, lastGoalDay, day, dayCount, bestCombo, total, settings, items}`.
 `navigator.storage.persist()` is requested. Backup = JSON `{app:"ruleta", v:1, data}`.
 
+## Daily goals · 1.61
+
+An absent `settings.learningGoal` uses the existing numeric `settings.goal` and `dayCount`. The optional plan selects either a word count and theme IDs or a level and local deadline. Word evidence can carry a local `firstWin` date for an individual meaning. Objective records can carry a `firstPass` date. Never synthesize those dates from earlier scores. There is no stored transcript or separate widget database. The [goal rules](GOALS.md) also cover the single streak, daily rollover and the difference between a word win and a level objective.
+
+Older releases can reject unknown evidence fields. If a rollback is necessary, keep the new evidence validator and save model in the restoring build. Avoid opening the same progress in parallel browser tabs on different versions.
+
 ## Chapters
 js/chapters.js holds story prompts. js/trip.js builds fixed sessions using the same item keys and conjugator as free roulette. Errors feed normal review. js/itinerary.js presents the route. The optional badges array in ruleta.v1 stores zero-based "stop-lesson" IDs, with lesson 2 denoting the mixed challenge. Old saves default to an empty list. No XP is reset.
 

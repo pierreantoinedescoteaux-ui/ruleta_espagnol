@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R168 · Android launcher.** Verify the long-press shortcut after updating on Android. The in-app goal bar is live. An external updating widget would require native Android support and an explicit local data handoff. Keep the offline profile private. Verify that both views agree after a reload, midnight and an offline quiz before closing this item.
+
 **R157–164 phone check.** Compare the [short journeys](JOURNEYS.md) on Android. With three seconds selected, try the reading delay on a four-card page, pause for a definition and resume. Check the filters after scrolling, the return to Mots and the suggestion after missing a verb meaning. Record concrete mismatches via Mes retours.
 
 **Next content pass.** Inspect reported repeated expressions in the live catalogue by Spanish and French sense. Add an independently scored component only with evidence for that construction. Include an incorrect number, wrong agreement, a different sense and a private example in the regression. A dedicated synonym exercise remains deferred. Keep reference synonyms readable without testing and validate meaning-specific accepted answers separately.

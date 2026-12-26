@@ -1,5 +1,9 @@
 # How Ruleta chooses the next exercise
 
+## Learning goals · 1.61.0
+
+[Counting and pace](GOALS.md) use shared word identities, current library membership and cumulative first successes in course objectives. No answer history is synthesized when upgrading. Keep the activity counter, streak and proficiency separate. [Edge cases](../tests/learning-goals.test.mjs).
+
 ## Daily routes · 1.60.0
 
 - **Accueil** resumes a supported goal. A new learner starts with subject pronouns, question words, numbers and time. **Mots** chooses the earliest available tier across topics in path order. A chosen theme takes priority while it has fresh words. **Parler** offers up to four quick topics, prioritizing recent visits. **Toutes les situations** uses the full list of playable conversation topics.

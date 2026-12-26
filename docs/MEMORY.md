@@ -61,6 +61,8 @@ Older per-topic records and recorded word exercise attempts count as exposure on
 
 ## Shared behavior audit
 
+[Daily goals](GOALS.md) read each correct first word by its existing review key. The book, quiz and recall must converge across duplicate topic memberships. A wrong attempt can lower proficiency without turning an earned word into a second new word. See [shared goal checks](../tests/learning-goals.test.mjs).
+
 Ritmo 1.40 trial uses verbProgress for the wall, topic preparation and Roulette. Regular evidence transfers across infinitives for the same tense and person. Exceptional forms retain individual records. A Spanish cue records exposure in Mes mots. Independent production from a French cue can also credit lexical recall. Check verb-wall, roulette-recall, verb-prep, related-books and round-chain tests together.
 
 | Consumer | Change and check |

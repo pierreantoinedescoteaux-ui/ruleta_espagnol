@@ -1,5 +1,7 @@
 # Learner decisions
 
+- Keep learning goals compact. Show one bar and a streak. Support custom daily amounts such as 20 new words across all or selected themes, and an approximate level by date. Preserve the ordinary lesson bookmark. A phone widget is desirable. [Implemented scope](GOALS.md)
+
 - Keep home focused on one next lesson. Offer direct Mots, Verbes, Parler and Règles routes, a labelled map and reference, with ? always accessible. Avoid duplicate gateways and a fixed short list of places. Measure the taps and verify Back, reopen and reload as well as entry. [Journey review](JOURNEYS.md)
 - Put questions, numbers and telling time early. Learn the construction *a la una / a las ocho* once and reuse the numbers. Preserve genuine idioms and distinct meanings. Keep word placement distinct from conjugation. Introduce contrasts together only where both fit.
 - In long lists keep filters within reach. Cycle a value through include, exclude, neutral. Show synonyms and usage directly. Only trusted equivalents for the precise sense count as answers. A dedicated synonym test can wait.
