@@ -1,5 +1,24 @@
 # How Ruleta chooses the next exercise
 
+## Shared proficiency · 1.59.0
+
+| What happened | What changes |
+|---|---|
+| Saw a word, received help, recognized it | 10%, 20% or 30% respectively, as a floor for weaker words. Re-reading alone never earns production credit. |
+| Supplied the word correctly in a sentence | 35%, 60%, then 85% from contextual evidence alone. Count the same meaning once per answer. Exclude words revealed by hints and the partner’s lines. |
+| Produced the word independently | The first due recall reaches 75%. Three direct successes can reach 90%. Combined evidence can reach 100%. Early repeats cannot create extra spaced review days. |
+| Three successes in one channel | A three-day break. Three in both channels extends it to seven days. Keep a later due date if one already exists. Misses or direct help end the break. |
+| ✓ or ✓✓ | At least 60% with a three-day check or 100% with a 30-day check. Undo on the open sheet or remove the placement later. Preserve attempts. A first lapse brings a placed word back. Two misses by default bring it back to choices. |
+| A review becomes due | Red indicates a missed or due item. The score stays steady until new evidence. Yellow means seen, turquoise recalled, green established, grey unseen. Sprint requires its own unassisted recall. |
+
+**Mots** offers a quiz and memory practice for new words from one theme at a time. Start at the first remaining tier in path order. **Parcours guidé** resumes a guided batch or begins the normal progression. **Réviser mes mots** draws on seen vocabulary. Manual review is available even when every word is resting. In **Réglages → Pratique → Révisions par lot**, 0% takes only new targets while available. 10% aims for one review in a normal eight-item pass. The default stays at 25%. Weak results can increase reviews on nonzero settings.
+
+**Voir le lexique** has separate filters for the score, placement, progress, frequency, part of speech, unit, domain, theme, gender, format and collection. Combine alternatives within one filter and intersect different filters. Selecting all includes matching pages below the fold. Rule prompts retain their own control.
+
+**Combinations.** At launch, 135 reviewed bilingual cards refer to 179 distinct component meanings. The estimated score is the weakest component if stronger than the phrase’s own history. A reviewed phrase can leave discovery once each component reaches 60%. Recognized quantities keep the earlier shortcut. An active miss on either component prevents that shortcut. Work through an example in [the regression cases](../tests/strength.test.mjs). A different French meaning or private card cannot inherit a match by spelling alone. No past transcript is inferred.
+
+**French verb cues.** A different known verb in the requested person and tense sends the infinitive to vocabulary review. A wrong form of the target affects its conjugation. Ask the learner about unclear errors. Giving the infinitive lets the learner practise the ending separately. Existing grades lack a reliable cause and remain unchanged.
+
 ## Targeted practice · 1.57.0
 
 - **✓ Assez bien** keeps the three-day placement below. **✓✓ Maîtrisé** gives a personal placement of 100% with a check in 30 calendar days. The latter can finish Bronze. Later tiers retain their independent practice requirements. Tap the same mark again to undo it or the other mark to switch. Neither click writes a successful recall or earns XP. Earned medals stay in place.

@@ -1,5 +1,7 @@
 # Recurring content checks
 
+For a potentially reusable expression, resolve the exact bilingual pair and each surface span in [word-parts](../js/word-parts.js). Check a second meaning, plural or contraction, an isolated wrong part, a private homograph, a hint and a reload. Run `node --test tests/{word-parts,strength,measures}.test.mjs`. A substring can be misleading. Keep *por la pista de baile* separate from a running track and *hace dos días* separate from *hace ejercicio*. Never credit an utterance twice for one meaning.
+
 For an existing category use the [R134 shortlist and replay](CATEGORY-WAVE.md#reproduce-the-run). Check all new words in recognition and recall, the complete first rotation at the selected pace, all old tier records, and every allowed dialogue substitution in both the guided and mixed players. A dictionary conflict can block a general hint even when a specific course use is confirmed.
 
 When a bulk import source, selection rule or test changes, update the [visual import report](WORD-PIPELINE.md) and replay instructions. Preserve the baseline and separate software checks from language approval. Regenerate the diagrams from verified aggregate counts only.

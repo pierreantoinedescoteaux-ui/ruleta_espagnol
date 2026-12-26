@@ -1,6 +1,8 @@
 # Ruleta roadmap
 
-**1.58.0 live · [R149](REVIEW.md#high-confidence-answers--1580)** · General translations accept reviewed alternatives. Capture specific rejections or wrong acceptances in Mes retours. Keep broad related-word suggestions separate from grading.
+**1.59.0 · [R150–156](REVIEW.md#shared-proficiency--1590)** · Shared vocabulary scores and phrase components, bulk placement, themed new words, map medals and separate verb recall. Next, validate the pace and French-cue corrections on a phone. Plan the broader simplification of navigation after these paths have been used.
+
+**1.58.0 · [R149](REVIEW.md#high-confidence-answers--1580)** · General translations accept reviewed alternatives. Capture specific rejections or wrong acceptances in Mes retours. Keep broad related-word suggestions separate from grading.
 
 **[1.57.0 features · R137–148](REVIEW.md#targeted-practice--1570)** · Two expanded books, help in French prompts, target scoring, two placement strengths, map progress and frequency filters. Next, check the assisted replies and focused retries on a phone. [Rules](MECHANISMS.md) · [Open checks](BACKLOG.md)
 
@@ -8,7 +10,7 @@
 
 **1.55.0 features · [R134](CATEGORY-WAVE.md).** Twelve broader books and ten new ways to answer the feelings question. Next, assess whether learners want deeper coverage in a given topic. Validate individual situation and dialogue roles before expanding them.
 
-**[Public release • Ritmo 1.58.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
+**[Public release • Ritmo 1.59.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
 [Review log](REVIEW.md) · [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Agreed production priorities.** Aim for 50% practical coverage, 30% stronger examples and conversations, and 20% recurring fixes and validation. Try [the two new situations](BRONZE-GOALS.md#study-imports) with a changed detail. Use real rejected answers to decide which new rules are worthwhile. Keep word, sentence and conversation approval separate. The 1.46–1.50 trials are included in 1.51.0.

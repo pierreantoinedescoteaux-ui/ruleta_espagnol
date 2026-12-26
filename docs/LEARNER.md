@@ -1,5 +1,8 @@
 # Learner decisions
 
+- Prioritize getting to unfamiliar vocabulary quickly. Keep a themed new-only route beside guided progress and deliberate review. Avoid mixing unrelated topics. Leave the larger navigation redesign for a separate usability pass.
+- A meaning has one proficiency score across the app. Derive transparent combinations from the exact constituent meanings. Preserve idioms, real ambiguities and private meanings. Let me place many items at once and see the numerical score separately from review colour and Sprint eligibility. In French verb drills distinguish failure to remember the infinitive from a wrong conjugation.
+
 - Let me place familiar words before practice. ✓ means I know it fairly well and ✓✓ means I consider it mastered. Concentrate on the remaining targets. Count what I actually tried. Show partial progress on the map and offer review first after a difficult round.
 - In a sentence, help with the word I touch. Grade only what can be identified. Keep *cuándo* when I miss *vuelves* in the Cali prompt. Offer an explicit way to acknowledge a genuine miss. Keep footwear separate from the sport in *tenis*. Use external Spanish usage for frequency filters.
 

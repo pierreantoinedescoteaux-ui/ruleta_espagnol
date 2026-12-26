@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R150–156 phone check.** Try bulk marking, then open the running unit offline. Compare a wrong infinitive, a wrong ending and a dictated ambiguous response in Roulette. Capture the expected meaning if a combination remains repetitive. In a future navigation pass review the number of competing home and study actions before adding more buttons.
+
 **R149 phone follow-up.** Try *el coche* and *zapatos para correr* by voice. Confirm the accepted result and next button. In 1.57.0 an accepted alternative could lack a due date and interrupt the standalone recall screen. The 1.58.0 offline mobile check covers this case. Send false rejections or wrong acceptances through Mes retours for a targeted rule review.
 
 **1.57.0 follow-up.** Check physical Android dictation, glossary placement with the on-screen keyboard, and the original missed-practice report in a real lesson. The isolated retry and skipped-preview reproductions have automated checks. A device-only timing issue remains possible. Keep future synonym and close-spelling contrasts scoped to reviewed senses. Unaligned French search may require editing a conjugated form. Compare form frequency against a lemmatized source before treating the ranking as total verb usage.
