@@ -1,5 +1,7 @@
 # Learner decisions
 
+- Preserve fast choices as a deliberate option. The normal word route must ask for production, even after a perfect quiz. Introduce verb meanings in groups like other words. Keep lessons short and skippable. A single check during the preview asks for one verification. A double check is an explicit mastery shortcut.
+
 - Verify whole learning routes, including the points where they share progress. Prioritize repetition, accurate credit and useful personal practice when a feature is present but the wrong item comes back. Preserve earned progress. See [practice audit](PRACTICE-AUDIT.md).
 
 - Make progress visible in a bright, personal Colombian world. Keep discovery optional, with one tap to continue the lesson. Use original details and restrained celebrations. Keep the reward rules separate from the art and the use of XP so both can change without losing earned progress. [Mon voyage](VOYAGE.md)

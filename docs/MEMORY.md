@@ -61,6 +61,8 @@ Older per-topic records and recorded word exercise attempts count as exposure on
 
 ## Shared behavior audit
 
+[Word lessons](WORD-LESSONS.md) share evidence across word routes and verb meanings. Always test a return from an earlier quiz-only profile, including partial introductions, verified single checks, double checks, a wrong answer, a short cap and the current theme. A conjugation table is a different task.
+
 [R176–178](PRACTICE-AUDIT.md) pair shared scheduling with verb attribution. When a target is recognized twice in a single response, choose one production channel. Test stale review, return after a lapse, exact lexical substitutions at the same person, visible hints and the personal contrast after reload. Protect each bilingual sense separately.
 
 [Word routes](WORDS.md) share the same vocabulary inventory and quiz exclusions. Regression cases cover a true spelling contrast, an accepted variant, an ambiguous noun, a private entry, a lesson with no eligible words and a mixed dialogue/recall break. See [similar](../tests/similar.test.mjs) and [adaptive review](../tests/adaptive-review.test.mjs).

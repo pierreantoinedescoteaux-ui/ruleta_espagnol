@@ -1,5 +1,7 @@
 # Ruleta · Spanish practice for French speakers
 
+**[Rumbo 1.65.0 · Mots](docs/WORD-LESSONS.md)** · Start a compact vocabulary lesson, learn verb meanings together and move from quiz to independent recall automatically.
+
 **[Rumbo 1.64.0 · Practice audit](docs/PRACTICE-AUDIT.md)** · Recall each meaning once per answer, separate verb choice from inflection and revisit real mix-ups in **Mots proches**.
 
 **[Rumbo 1.63.0 · Mon voyage](docs/VOYAGE.md)** · Unlock three Colombian destinations through practice. Follow Spanish clues to light the village for Noche de las Velitas.

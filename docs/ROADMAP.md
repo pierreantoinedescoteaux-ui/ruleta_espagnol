@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.65.0 · [R179–181](REVIEW.md#word-lessons--1650)** · [Compact Mots and independent recall](WORD-LESSONS.md). Check the pace after first exposure. Compare the value of two solo retrievals and one in context on familiar and unfamiliar vocabulary.
+
 **1.64.0 · [R176–178](REVIEW.md#practice-audit--1640)** · [Shared review, verb attribution and personal contrasts](PRACTICE-AUDIT.md). Check pace on a familiar theme and compare a true ending error with a swapped infinitive.
 
 **1.63.0 · [R132 and R173–175](REVIEW.md#mon-voyage--1630)** · [Mon voyage](VOYAGE.md). Try a hunt, a themed practice round and a new home scene. Tune unlocks after observing what feels earned.

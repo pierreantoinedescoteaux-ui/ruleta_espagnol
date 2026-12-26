@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R179–181 phone check.** Start on Les couleurs after a prior quiz, leave a few words unchecked and try a deliberate mistake. Compare Sens des verbes. Check pacing and the discoverability of the additional tools under Autres options.
+
 **R176–178 phone check.** In a familiar unit compare the next automatic selection after three independent answers with an explicit replay. Try *llevo* for *llego* on a French cue. Return to Mots proches after closing the app. Flag mistargeted reviews or a contrast the learner would never confuse.
 
 **R173–175 phone check.** Try [Mon voyage](VOYAGE.md) on Android. Check the touch targets and speech offline. Observe whether unlocking a scene is motivating and whether choosing a favorite is easy to discover.

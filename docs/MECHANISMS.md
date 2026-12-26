@@ -1,5 +1,9 @@
 # How Ruleta chooses the next exercise
 
+## Learning words · 1.65.0
+
+[Apprendre](WORD-LESSONS.md) draws up to four meanings from one selection. The preview can mark a provisional verification with a single check. Apart from this optional flag, lesson selection reuses the existing progress records. Quiz speed uses the existing multiplier. Spaced review, goal credit and recall streaks still have distinct jobs. Two independent productions are the typical minimum for a new target, followed by a contextual check where available. A real mistake clears the run, an assisted answer cannot advance it and a skipped card can return. The original session cap stays in effect.
+
 ## One answer, one meaning · 1.64.0
 
 - **Independent production.** Count an identified meaning at most once per reply, even when it is both the named target and part of a sentence. The same answer can still teach several meanings. Three unaided successes in any mix of word and sentence production normally give three days of rest. Three of each give seven. A longer scheduled interval still wins. A real lapse reopens practice. Seeing the answer, selecting a choice or using a hint cannot build that independent run.

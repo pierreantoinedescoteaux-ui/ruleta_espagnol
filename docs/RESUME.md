@@ -1,8 +1,12 @@
 # Resume Ruleta
 
-**[Rumbo 1.64.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Practice audit](PRACTICE-AUDIT.md) · [R176–178](REVIEW.md#practice-audit--1640) · Runtime `7985d4b`, R139 expectations `3cb1133`. [Full run](test-runs/2026-12-26T210827Z-full.md) and [31 passing focused checks](test-runs/2026-12-26T211117Z-focused.md) share an identical app fingerprint. [Upgrade and recovery](DELIVERY.md#rumbo--1640).
+**[Rumbo 1.65.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Word lessons and mobile screenshots](WORD-LESSONS.md) · [R179–181](REVIEW.md#word-lessons--1650). Runtime `7a054c5`. [All 237 checks passed](test-runs/2026-12-26T223629Z-full.md). [Upgrade and recovery](DELIVERY.md#rumbo--1650).
 
-**Next** · Ask whether practice moves on after three independent answers and whether the first Mots proches pair is actually useful. Check real phone audio, pace and travel appeal. Keep old scores intact. R168 remains a launcher shortcut and an in-app goal bar.
+**Next** · Check pace on a phone with an old colour quiz and a new group of verb meanings. Verify which targets return after a mistake, whether two independent recalls feel right and whether the single verification mark is clear. Keep the explicit Quiz seul fast. For any shared export, check reported issues and personal vocabulary together.
+
+**[Previous 1.64.0 · practice audit](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Practice audit](PRACTICE-AUDIT.md) · [R176–178](REVIEW.md#practice-audit--1640) · Runtime `7985d4b`, R139 expectations `3cb1133`. [Full run](test-runs/2026-12-26T210827Z-full.md) and [31 passing focused checks](test-runs/2026-12-26T211117Z-focused.md) share an identical app fingerprint. [Upgrade and recovery](DELIVERY.md#rumbo--1640).
+
+**Earlier phone checks** · Ask whether practice moves on after three independent answers and whether the first Mots proches pair is actually useful. Check real phone audio, pace and travel appeal. Keep old scores intact. R168 remains a launcher shortcut and an in-app goal bar.
 
 **[Previous 1.63.0 · Mon voyage](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Mon voyage](VOYAGE.md) · [R173–175](REVIEW.md#mon-voyage--1630) and R132. App `076c465`, migration test `768c524`. [Full run](test-runs/2026-12-26T171548Z-full.md) and [A05 rerun](test-runs/2026-12-26T171637Z-focused.md) cover all 149 Node suites and 84 mobile flows. The older import assertion now checks that a profile without a travel journal clears the previous album. [Offline upgrade and recovery](DELIVERY.md#rumbo--1630).
 

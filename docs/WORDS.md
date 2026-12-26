@@ -1,17 +1,17 @@
-# Practising words in Ruleta 1.62
+# Practising words in Ruleta 1.65
 
-[Open Ruleta](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) · [Checks R169–172](REVIEW.md#mots-proches--1620) · [How scoring works](MECHANISMS.md)
+[Open Ruleta](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) · [Word lessons](WORD-LESSONS.md) · [Checks R169–172](REVIEW.md#mots-proches--1620) · [How scoring works](MECHANISMS.md)
 
-| Accueil → Mots | Mots proches |
-|---|---|
-| <img src="images/mots-parcours.png" alt="A fresh practice picker with the next theme and word counts" width="245"> | <img src="images/mots-proches.png" alt="A mix-up between llegar and llevar, with two French glosses" width="245"> |
+| Mots | Autres options | Sens des verbes |
+|---|---|---|
+| <img src="images/mots-165.png" alt="Six colours seen. Continue or review." width="224"> | <img src="images/options-165.png" alt="The same panel with the seven additional options open" width="224"> | <img src="images/verbs-165.png" alt="Four infinitives to learn with French translations and audio" width="224"> |
 
 ## A quick phone check
 
-1. Open **Mots** or **Lexique → Apprendre**. The top bar counts individual meanings seen in this selection, once per meaning. **Solides** counts scores of at least 85%. Expand **Progression par chapitre** to see how much ground you've covered in each part of the map. A shared word may appear in two chapters.
+1. Open **Mots** or **Lexique → Apprendre**. The top bar counts individual meanings seen in this selection, once per meaning. **Solides** counts scores of at least 85%. Open **Autres options → Progression par chapitre** to see how much ground you've covered in each part of the map. A shared word may appear in two chapters.
 2. Tap **Thèmes**, search for *couleur*, tap once to include, again to exclude, a third time to clear. Try a second search before validating. The × in the corner cancels all pending changes. Clear the filter to let the path choose freely.
-3. **Quiz** and **De mémoire** cover fresh words in the suggested theme. **Suite** offers the next eligible batch when this one runs out. **Parcours guidé** uses the regular lesson. Check that one Back returns to Mots. Tap the theme title itself to open its unit.
-4. Try **Mots proches**. On a fresh profile, the trial introduces *llegar* and *llevar*. If you have already practised, the app chooses from your own vocabulary. Deliberately mix up two choices. Check the two French meanings, finish the group, then try **De mémoire** or **Autre groupe**.
+3. **Apprendre** and **Continuer** take a batch from choices to recall. **Autres options** includes **Quiz seul** and **De mémoire** for focused rounds. **Suite** offers the next eligible batch when this one runs out. **Parcours guidé** uses the regular lesson. Check that one Back returns to Mots. Tap the theme title itself to open its unit.
+4. Try **Autres options → Mots proches**. On a fresh profile, the trial introduces *llegar* and *llevar*. If you have already practised, the app chooses from your own vocabulary. Deliberately mix up two choices. Check the two French meanings, finish the group, then try **De mémoire** or **Autre groupe**.
 5. In **Verbes**, check that **Continuer** names the next lesson and **Pratiquer les 3 familles** sits with the regular endings. Keep **Sens des verbes** separate from conjugation. In **Réglages → Audio**, turn on **Musique de fond** and try moving through Lexique, Mots and the theme picker. Check for interruptions on your phone.
 
 ## How lookalikes work
