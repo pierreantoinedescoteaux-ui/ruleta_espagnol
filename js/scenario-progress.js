@@ -1,7 +1,7 @@
 // A scenario remembers the last slot indices, never the exchange or the
 // learner's replies. Its score is independent of vocabulary and tense credit.
 import { sentenceCards, wordStrength } from './sentence-memory.js';
-import { needsMeaning } from './review.js';
+import { needsMeaning, evidenceFor } from './review.js';
 import { reviewMix } from './practice-plan.js';
 import { today } from './store.js';
 
@@ -111,6 +111,9 @@ export function scenarioWeight(st,es,translation){
   // An optional unfamiliar slot remains possible after forcing a change
   // from the last dialogue. Even retained material outranks it.
   if(!seen.length)return .5;
+  // The priority of a fresh miss can jump immediately even when the
+  // displayed ability retains credit for earlier successes.
+  if(seen.some(c=>{const e=evidenceFor(state,c);return e.missed && !e.knownDue}))return 5;
   const weakest=Math.min(...seen.map(card=>wordStrength(state,card)));
   return Number.isFinite(weakest) ? Math.max(1,Math.min(5,5-weakest/20)) : 2;
 }

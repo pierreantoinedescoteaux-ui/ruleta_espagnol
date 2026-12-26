@@ -349,7 +349,10 @@ export function createFlow(id, st, options={}, customPack=null) {
     if (!carryOver && introduced<pace) {
       fasterRequested=false;
       let candidates=ordered(cards.filter(fresh));
-      if (!candidates.length) candidates=availableLater().filter(fresh);
+      // When a vocabulary-only group goes on break, finish the recall
+      // of words already introduced before previewing a different tier.
+      if (!candidates.length && (rows.length || !customPack || !cards.some(c=>!recalled(c))))
+        candidates=availableLater().filter(fresh);
       if (candidates.length) {
         // A reviewed relative can take one existing slot, never widen the pool.
         const related=!relatedUsed && options.related?.(candidates,st);

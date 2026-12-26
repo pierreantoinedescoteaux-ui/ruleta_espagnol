@@ -89,9 +89,7 @@ export function reviewDate(st,item){
 }
 export function resting(st,item,now=Date.now()){
   const e=evidenceFor(st,item);
-  const planned=reviewDate(st,item);
-  return !!(planned>now && (!e.missed || e.knownDue) &&
-    (e.known || e.restUntil || wordStrength(st,item)>=85));
+  return !!((e.known || e.restUntil) && (!e.missed || e.knownDue) && reviewDate(st,item)>now);
 }
 
 // Short-term fluency is separate from spaced recall. Incidental exposure,
