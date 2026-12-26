@@ -1,4 +1,6 @@
-# Ruleta · Spanish conjugation roulette
+# Ruleta · Spanish practice for French speakers
+
+**[Rumbo 1.60.0 · Daily practice](docs/JOURNEYS.md)** · Compare home screens, find the shortest routes and check [how scores and recommendations work](docs/MECHANISMS.md).
 
 **[Review requests and fixes](docs/REVIEW.md)** · Find a change, check where to try it and reply with its ID.
 
@@ -6,13 +8,13 @@
 
 **[Test status by feature](docs/TEST-STATUS.md)** · [Requirements](docs/FEATURES.md) · [Run the tests](docs/TESTING.md)
 
-**[Live · Meaning links · 1.54.0](docs/MEANING-MAP.md)** · Find related words, practise 21 Spanish pairs and try new wording in two dialogues.
+**[Meaning links · 1.54.0](docs/MEANING-MAP.md)** · Find related words, read Spanish equivalents and try new wording in two dialogues.
 
 **[Guided visit and internet support](docs/BRONZE-GOALS.md#study-imports)** · Try two conversations that change with your answer. [See how a meaning links to alternatives](docs/WORD-PIPELINE.md#linked-meanings-in-practice).
 
 **[Objets perdus](docs/BRONZE-GOALS.md#lost-property)** · Try the two reports and check [which alternatives count](docs/WORD-PIPELINE.md#where-synonyms-help).
 
-**[Install Ruleta · Ritmo 1.54.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)**
+**[Install Ruleta · Rumbo 1.60.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)**
 
 Open the link in Chrome on Android and select **⋮ → Add to Home screen → Install**. In Safari on iPhone, select **Share → Add to Home Screen**. Wait for the first online load to finish before trying it offline.
 

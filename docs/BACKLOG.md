@@ -1,6 +1,10 @@
 # Ruleta backlog
 
-**R150–156 phone check.** Try bulk marking, then open the running unit offline. Compare a wrong infinitive, a wrong ending and a dictated ambiguous response in Roulette. Capture the expected meaning if a combination remains repetitive. In a future navigation pass review the number of competing home and study actions before adding more buttons.
+**R157–164 phone check.** Compare the [short journeys](JOURNEYS.md) on Android. With three seconds selected, try the reading delay on a four-card page, pause for a definition and resume. Check the filters after scrolling, the return to Mots and the suggestion after missing a verb meaning. Record concrete mismatches via Mes retours.
+
+**Next content pass.** Inspect reported repeated expressions in the live catalogue by Spanish and French sense. Add an independently scored component only with evidence for that construction. Include an incorrect number, wrong agreement, a different sense and a private example in the regression. A dedicated synonym exercise remains deferred. Keep reference synonyms readable without testing and validate meaning-specific accepted answers separately.
+
+**R150–156 phone check.** Try bulk marking, then open the running unit offline. Compare a wrong infinitive, a wrong ending and a dictated ambiguous response in Roulette. Capture the expected meaning if a combination remains repetitive.
 
 **R149 phone follow-up.** Try *el coche* and *zapatos para correr* by voice. Confirm the accepted result and next button. In 1.57.0 an accepted alternative could lack a due date and interrupt the standalone recall screen. The 1.58.0 offline mobile check covers this case. Send false rejections or wrong acceptances through Mes retours for a targeted rule review.
 

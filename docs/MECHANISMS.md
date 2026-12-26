@@ -1,5 +1,13 @@
 # How Ruleta chooses the next exercise
 
+## Daily routes · 1.60.0
+
+- **Accueil** resumes a supported goal. A new learner starts with subject pronouns, question words, numbers and time. **Mots** chooses the earliest available tier across topics in path order. A chosen theme takes priority while it has fresh words. **Parler** offers up to four quick topics, prioritizing recent visits. **Toutes les situations** uses the full list of playable conversation topics.
+- **Mes mots** opens on seen words. Expressions remain accessible through Format. For browsing, ✓ includes, × excludes and a third tap clears. Combine inclusions in a filter with OR, apply exclusions as vetoes and intersect different filters. Practice checkboxes remain positive selections. Neither verb meaning placement nor infinitive review grants a tense medal.
+- **Time expressions** use the exact bilingual construction. *A la una* and *a las ocho* share an appointment pattern, with *uno* and *ocho* scored independently. *Es la una* and *son las ocho* use a separate telling-time pattern. Keep the singular article and plural agreement. The [clock checks](../tests/time-parts.test.mjs) include mismatched glosses and private examples. These rules bring the number of decomposable catalogue entries to 146. Generated combinations are test cases, not new cards.
+- **Feedback** reads a single advance preference. At the default three seconds, a preview allows five seconds for one card through eight seconds for four. Express speed can shorten the feedback delay. Automatic transitions between stages take three to five seconds. Manual mode disables all those timers. Looking up a word, hearing playback or viewing a correction gives the learner time. Do not submit an answer or select an optional next activity by timeout.
+- **Follow-ups** use evidence from the round. Prioritize unresolved targets. A missed infinitive can open meaning practice. Correct unaided forms with matching examples can lead to sentences. A successful verb meaning can lead to conjugation. Only offer a topic conversation if that subject has one. See [journeys](JOURNEYS.md) and the [transfer tests](../tests/journeys.test.mjs).
+
 ## Shared proficiency · 1.59.0
 
 | What happened | What changes |

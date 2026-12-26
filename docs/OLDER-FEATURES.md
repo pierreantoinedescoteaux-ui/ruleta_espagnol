@@ -1,5 +1,7 @@
 # R88 · Older features in Ruleta
 
+The inventory below is historical. For the 1.60 changes to O01–07, the place selector, labelled tabs and Lexique, see [Daily practice](JOURNEYS.md). Legacy games remain under Plus d’activités.
+
 **Historical decision inventory for Ritmo 1.45.0 release** (`22e1bdd`). Use the O numbers to discuss individual choices. French names are the labels to look for. Routes start at Accueil unless a tab is named. **Merge** means combine the entry points and preserve the useful exercise, saved work and search terms. **Hide** means remove a shortcut from prominent navigation. These are recommendations. No removal has been approved here.
 
 **First decisions.** Keep one obvious way to resume, one way to view progress and a direct way to practise each skill. Reduce duplicate shortcuts first. Preserve the five-stop stories, Cali speaking exercises and café challenge until their distinctive lessons and earned results have a tested destination.

@@ -1,6 +1,8 @@
 # Ruleta roadmap
 
-**1.59.0 · [R150–156](REVIEW.md#shared-proficiency--1590)** · Shared vocabulary scores and phrase components, bulk placement, themed new words, map medals and separate verb recall. Next, validate the pace and French-cue corrections on a phone. Plan the broader simplification of navigation after these paths have been used.
+**1.60.0 · [R157–164](REVIEW.md#everyday-vocabulary--1600)** · [Daily navigation](JOURNEYS.md), reusable time expressions, pinned filters, direct synonym lists, connected practice and a shared reading delay. Next, check a real run on Android and collect any recurring combinations that still appear as new. Additional synonym testing is optional and later.
+
+**1.59.0 · [R150–156](REVIEW.md#shared-proficiency--1590)** · Shared vocabulary scores and phrase components, bulk placement, themed new words, map medals and separate verb recall. Next, validate the pace and French-cue corrections on a phone. The first simplification pass follows in 1.60.
 
 **1.58.0 · [R149](REVIEW.md#high-confidence-answers--1580)** · General translations accept reviewed alternatives. Capture specific rejections or wrong acceptances in Mes retours. Keep broad related-word suggestions separate from grading.
 

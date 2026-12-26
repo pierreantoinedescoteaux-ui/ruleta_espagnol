@@ -1,5 +1,9 @@
 # Reusable 3D art
 
+## Rumbo · 1.60.0
+
+[The new home village](../assets/rumbo.webp) uses original procedural geometry, materials and lighting. A chiva, bridge and cable cars connect the hillside houses. Rebuild with Blender 4.3 from the project root using `blender -b -t 2 --factory-startup --python-exit-code 1 -P scripts/render-rumbo.py`. Append `-- preview` for the trial image. The shipped 1100 × 640 WebP is 179,202 bytes and cached offline. Only the static render is needed for the home screen. The previous animated scene is available for rewards. [See both home screens](JOURNEYS.md).
+
 ## Au marché · 1.48.0 trial
 
 [Market seller](../assets/topics/market.webp) is an original Blender model rendered with the shared studio by [topic-market.py](../scripts/topic-market.py). Rebuild from the project root with `blender -b -t 2 --factory-startup --python-exit-code 1 -P scripts/topic-market.py`. The 15,040-byte WebP doubles as the optional reward after five correct answers. The browser check `batch_orders` includes reduced motion. Use an existing image for plain categories. Separate buildings remain a future choice.
