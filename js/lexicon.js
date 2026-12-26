@@ -414,7 +414,8 @@ export function renderLexicon(st, persist) {
   function practiceControls(group) {
     const controls = root.querySelector('.lex-practice');
     if(!group.items.length) return controls.replaceChildren();
-    controls.innerHTML = `<button class="lex-launch">Quiz</button>`;
+    const expanded=!!controls.querySelector('.lex-drills[open]');
+    controls.innerHTML = `<button class="lex-launch lex-quiz-start">Quiz</button>`;
     const launch = controls.firstElementChild;
     if (group.items.length) {
       const recall = document.createElement('button');
@@ -424,13 +425,13 @@ export function renderLexicon(st, persist) {
       launch.after(recall);
     }
     if(hasTopic(base) && !state.pos && !clean(input.value) && !filters.active() && !frequency.value) {
-      const phrases=el('button','Pratique libre','lex-launch free-launch');
+      const phrases=el('button','Voir la leçon','lex-launch free-launch');
       phrases.onclick=()=>openTopic(base,progress,saveProgress);
       launch.after(phrases);
     }
     const choices = directions(group.items);
     if (sprintAvailability(group.items,progress).available) {
-      const sprint=el('button','Sprint','recall-launch');
+      const sprint=el('button','Sprint','recall-launch lex-sprint');
       sprint.onclick=()=>openSprint(group,progress,saveProgress);
       controls.append(sprint);
     }
@@ -458,6 +459,21 @@ export function renderLexicon(st, persist) {
           })), from: 'es' },progress,saveProgress);
         } else openQuiz(translateQuiz(group, from, to),progress,saveProgress);
       };
+    }
+    // Keep the exact filtered list. Only the complete topic can open the
+    // full unit. A smaller selection always retains a direct recall button.
+    const topic=controls.querySelector('.free-launch');
+    const sprint=controls.querySelector('.lex-sprint');
+    const direction=controls.querySelector('#lex-direction');
+    const quiz=controls.querySelector('.lex-quiz-start');
+    const labels=[topic && quiz?'Quiz':direction?'Sens du quiz':'',sprint?'Sprint':''].filter(Boolean);
+    if(labels.length){
+      const extra=toolsFor(labels.join(' et '),'lex-drills');
+      extra.open=expanded;
+      if(direction)extra.append(direction);
+      if(topic && quiz)extra.append(quiz);
+      if(sprint)extra.append(sprint);
+      controls.append(extra);
     }
   }
   if (!selected && !section) {

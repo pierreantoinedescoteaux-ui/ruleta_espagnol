@@ -142,6 +142,8 @@ export function mountTopics(parent,st,save) {
       for(const group of collections)strip.append(tiles.get(group));
       search.hidden=false;
       filterTiles(search,strip,empty);
+      // The shelf often starts near the bottom edge of a phone.
+      header.scrollIntoView({block:'start'});
     } else {
       strip.replaceChildren(...tiles.values());
       search.value='';

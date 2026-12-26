@@ -350,4 +350,4 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 
 - R182. Keep one-tap continuation and three illustrated skill shortcuts. Use accessible, closed sections for secondary activities, verb choices and settings. Keep favourites, direct review, help and Back available.
 - R183. Run one or more selected formats within the chosen unit through the existing practice engine. Preserve default progression, keep dialogue selection explicit and combine level and progress in a single disclosure.
-- R184. Reuse accent-insensitive theme search for both topic lists. Restore all choices after clearing. Separate common filters from extra metadata and share a compact settings layout between the main tab and in-lesson menu.
+- R184. Reuse accent-insensitive theme search for both topic lists. Restore all choices after clearing. Keep lesson and recall visible in an eligible category and group quiz direction and Sprint under one summary. Separate common filters from extra metadata and share a compact settings layout between the main tab and in-lesson menu.

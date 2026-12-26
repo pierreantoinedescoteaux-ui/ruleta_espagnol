@@ -89,3 +89,8 @@
   #speech-shelf .talk-links img,#v-town .all-talk img {width:29px;height:34px}
   #speech-shelf .talk-links button,#v-town .all-talk button {font-size:14px}
 }
+#v-lexicon .lex-practice .lex-drills {flex:0 0 100%;max-width:100%}
+#v-lexicon .lex-drills[open] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#v-lexicon .lex-drills :is(summary,select,button:only-of-type) {grid-column:1/-1}
+#v-lexicon .lex-drills select {min-height:44px}
+#v-lexicon .lex-practice button {min-width:0;overflow-wrap:anywhere}

@@ -750,7 +750,9 @@ def search_navigation(page,url):
     assert page.input_value('#lex-query')=='Jim'
     page.fill('#lex-query','')
     page.click('[data-collection=course]')
-    page.click('.lex-launch')
+    if not page.is_visible('.lex-quiz-start'):
+        page.click('.lex-drills > summary')
+    page.click('.lex-quiz-start')
     page.wait_for_selector('.lex-quiz[open]')
 
 
@@ -5101,6 +5103,16 @@ def simple_routes(page,url):
     page.click('.more-filters summary')
     assert page.is_visible('.more-filters .verb-select')
     assert page.locator('.my-words').evaluate('e=>e.scrollWidth<=e.clientWidth')
+    page.click('.my-words .shell-back')
+    page.locator('.lex-results button').first.click()
+    page.locator('.lex-results button').first.click()
+    page.wait_for_selector('.free-launch')
+    assert page.is_visible('.lex-practice > .recall-launch')
+    assert not page.is_visible('.lex-quiz-start')
+    page.click('.lex-drills > summary')
+    assert page.is_visible('#lex-direction')
+    page.click('.lex-quiz-start')
+    page.wait_for_selector('.lex-quiz[open]')
 
 
 CHECKS = [simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
