@@ -16,6 +16,8 @@
 
 ## How lookalikes work
 
+**1.64 · À revoir.** When **Mots proches** has an eligible recent mix-up, it shows both meanings first. Try answering *llevo* for *llego* on a French prompt, return to **Mots** and compare *llegar* and *llevar*. A correct choice alone cannot clear the pair. [How this works](PRACTICE-AUDIT.md)
+
 A group contains two to four different spellings. At least one word must have been seen, except for the labelled starter example. A new neighbour can join and is taught before testing. Recent successes lower priority. Resting words can provide a comparison without being graded. **Autre groupe** excludes the last groups in that visit. If there is no match, broaden the theme selection or learn more words.
 
 The app compares spellings locally. It ignores a leading article and normalizes acute accents for matching. It preserves *ñ*. The shorter word determines the maximum number of inserted, deleted or replaced letters.

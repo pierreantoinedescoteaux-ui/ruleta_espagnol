@@ -1,5 +1,14 @@
 # How Ruleta chooses the next exercise
 
+## One answer, one meaning · 1.64.0
+
+- **Independent production.** Count an identified meaning at most once per reply, even when it is both the named target and part of a sentence. The same answer can still teach several meanings. Three unaided successes in any mix of word and sentence production normally give three days of rest. Three of each give seven. A longer scheduled interval still wins. A real lapse reopens practice. Seeing the answer, selecting a choice or using a hint cannot build that independent run.
+- **Selection.** Automatic queues consult the current bilingual meaning, its due date and any reviewed components. Each linked component must be strong enough (60% or above, or previously practised for a measurement), without an unresolved lapse. The original phrase and any favourite are preserved. Learners can still explicitly replay an exhausted selection. A known word can occur in a different exercise as supporting language.
+- **Verb attribution.** Check the requested paradigm and regularized forms before matching a complete substitute at the same tense and person. A different identifiable verb in a French recall prompt can schedule the intended meaning. A supplied infinitive, ambiguous form, equivalent translation or overlapping French gloss cannot establish a forgotten word. A strict prompt can still require another try. The same verb in a wrong person or tense still tests the form. With no clear slot, avoid inventing a substitution.
+- **Personal contrasts.** Keep up to 32 distinct ordered pairs of bilingual keys in the local profile, without storing an answer transcript. The most recent eligible pair wins within the current filters. A resting neighbour can illustrate the contrast. It cannot become a target until due. Three independent successes on the intended meaning retire its pair history. Older profiles start empty. Standard lookalikes remain available without personal pairs.
+
+See [coverage and exceptions](PRACTICE-AUDIT.md) and [repeatable cases](../tests/practice-audit.test.mjs).
+
 ## Similar words and mixed recall · 1.62.0
 
 [Spelling groups](WORDS.md#how-lookalikes-work) use a local substring index and bounded edit distance over eligible bilingual cards. Scoring, manual placement, discovery and hints retain their original keys. A wrong answer affects the target only. The selected alternative gets no proficiency event from that mistake.

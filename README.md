@@ -1,5 +1,7 @@
 # Ruleta · Spanish practice for French speakers
 
+**[Rumbo 1.64.0 · Practice audit](docs/PRACTICE-AUDIT.md)** · Recall each meaning once per answer, separate verb choice from inflection and revisit real mix-ups in **Mots proches**.
+
 **[Rumbo 1.63.0 · Mon voyage](docs/VOYAGE.md)** · Unlock three Colombian destinations through practice. Follow Spanish clues to light the village for Noche de las Velitas.
 
 **[Rumbo 1.62.0 · Mots proches](docs/WORDS.md)** · Tell similar spellings apart, search themes and see the next lesson. Independent recall and dialogue now contribute to the same short break.

@@ -18,3 +18,21 @@ The goal is to spend a short session learning useful Spanish and to trust what c
 ## Delivery plan
 
 Reproduce failures on the installed baseline, change shared mechanisms, exercise adverse cases and a second consumer, then run mobile, regression, cache-upgrade and offline checks. Compare deployed files against the tested commit. Preserve old progress and avoid speculative rescoring of historical attempts.
+
+## What changed in 1.64.0
+
+The [review sheet](REVIEW.md) groups the recent requests into 27 checks (R149–175). Before this work the sheet listed 26 as Live and the Android widget as Partial. These are implementation labels. The three risks below each affected something the sheet called Live. They outranked another design change because they change which words and verb forms a learner meets every day.
+
+| What went wrong | What the learner gets | Where to check the boundary |
+|---|---|---|
+| On the 1.63 baseline all 36 guided Cali combinations credited at least one target twice. A stale mistake could return *dos kilómetros* to review even when both components were known. | One independent success per meaning per answer. Familiar, explicitly linked combinations can still appear in sentences. Their own older review dates and stars no longer force them into automatic practice. | Guided Cali, regular dialogue, saved words, vocabulary review, Mes erreurs, hints, backup and return after the next due date. The regular dialogue already guarded against a duplicate streak point. It needed better matching of intended, unambiguous meanings. |
+| In a gap for *llego*, *llevo* wrongly counted against the present tense. | On a French cue, review the meaning of *llegar*. A genuine ending mistake like *llegas* still points to conjugation. In the question *¿Cuándo vuelves a Cali?*, using *vienes* preserves the question word. The learner sees the difference between *venir* and *volver*. | French and Spanish cues, gaps, sentence recall, guided practice and structured dialogue. Ambiguous *fui*, other possible translations of *marcher*, changes of person, near future, a visible answer and personal verbs need different treatment. |
+| Mots proches generated plausible neighbours without remembering earlier substitutions. | The next eligible personal contrast comes first. See both meanings together. Earlier examples yield to a newly confused pair, and independent recall retires it. | Words, choices, personal vocabulary, verb answers, scope filters, synonyms, backed-up pairs, edited or deleted entries and profiles with no history. |
+
+### How broad is the evidence?
+
+- [Automated checks](../tests/practice-audit.test.mjs) enumerate all 36 guided Cali combinations and all 146 explicitly linked compositions in this release. They also check scope and meaning collisions. Idioms and ambiguous strings need a reviewed link before the app can safely break them up.
+- For the 150 built-in verbs, each of the six supported tenses and five person groups is exercised with a known substitution in structured tasks. These 4,500 targets include gaps, both Roulette cues, sentence and dialogue slots. Focused cases verify what actually changes in the saved profile. The exhaustive check uses constructed slots. It does not play thousands of lessons on a phone.
+- For 9,747 further infinitives supported on import, each in a simulated personal card, 292,410 automated checks exercise attribution to a local meaning with a controlled replacement. This does not validate every Spanish form against an external reference, test all possible pairs or add any words to the learner's library.
+- Historical scores remain intact. Corrections apply going forward, with existing evidence used for selection immediately. A backup cannot tell which old attempts were double-counted.
+- [Mechanisms](MECHANISMS.md) documents the defaults and exceptions. [Release notes](DELIVERY.md#rumbo--1640) cover the test runs and upgrade. A simulated mobile browser can check credit and navigation. It cannot measure whether the pace feels right in an actual day of practice.
