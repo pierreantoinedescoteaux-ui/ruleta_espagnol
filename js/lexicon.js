@@ -375,18 +375,23 @@ export function renderLexicon(st, persist) {
     };
     root.querySelector('header h1').after(chip);
   }
+  const pinned=el('div','','lex-pinned');
+  bar.before(pinned);
+  pinned.append(bar);
+  if(!back)root.prepend(tools);
   const hasVerbs=selected && (selected.items.length<=3 || selected.items.filter(c=>metadata(c).pos==='Verbe').length>=3);
-  const filters=selected && mountVerbFilters(hasVerbs?root.querySelector('header'):null,selected.items,next=>{
+  const filters=selected && mountVerbFilters(hasVerbs?pinned:null,selected.items,next=>{
     state.verbFilters=next;
     history.replaceState({...history.state,lexicon:{...state,query:input.value}},'');
-    update();
+    input.oninput();
   },hasVerbs?state.verbFilters:null);
-  const frequency=selected && mountFrequency(root.querySelector('header'),value=>{
+  const frequency=selected && mountFrequency(pinned,value=>{
     state.frequency=value;
     history.replaceState({...history.state,lexicon:{...state,query:input.value}},'');
-    update();
+    input.oninput();
   },state.frequency);
   if(selected){
+    pinned.after(frequency.parentNode.querySelector('small'));
     const header=root.querySelector('header');
     mountRelated(header,base,group=>open(facets.includes(group)?{collection:group.id}:{group:topics.indexOf(group)}));
     header.append(root.querySelector('.lex-practice'));

@@ -1,3 +1,4 @@
+import { multiSelect } from './filter-menu.js';
 import { wordStrength } from './review.js';
 import { knownCombination } from './measures.js';
 import { tagFeedback } from './feedback.js';
@@ -108,46 +109,51 @@ export function pickDialogue(pack,st,progress,launch,words){
 function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,tools,initialType,initialTier,resume}){
   const {body,dialog}=shell(pack.title,'free-book tier-book');
   const bar=node(body,'div','','tier-filters');
-  function filter(label,items){
+  function filter(name,label,items,initial){
     const select=node(bar,'select','');
+    select.name='tier-'+name;
     select.setAttribute('aria-label',label);
     for(const [value,text] of items)select.add(new Option(text,value));
-    select.onchange=render;
-    return select;
+    return multiSelect(select,[String(initial || '')],()=>{
+      render();
+      body.scrollTop=0;
+    },document,{direct:true,tri:true});
   }
-  const levels=filter('Niveau du carnet',[['','Tous niveaux'],...groups.map(g=>[g.level,metals[g.level]])]);
+  const levels=filter('level','Niveau du carnet',[['','Tous niveaux'],...groups.map(g=>[g.level,metals[g.level]])],initialTier);
   const groupsByType=[['verbs','Verbes'],['words','Mots'],['scenarios','Dialogues']].filter(([k])=>groups.some(g=>g[k].length));
-  const kind=filter('Type de fiche',[['','Tous types'],...groupsByType]);
-  const mastery=filter('Maîtrise',[['','Toutes les fiches'],['pending','À travailler'],['secure','Maîtrisées']]);
+  const kind=filter('kind','Type de fiche',[['','Tous types'],...groupsByType],initialType);
+  const mastery=filter('mastery','Maîtrise',[['','Toutes les fiches'],['pending','À travailler'],['secure','Maîtrisées']]);
   const secure=c=>wordStrength(st,c)>=85;
-  kind.value=initialType;
-  levels.value=initialTier ? String(initialTier) : '';
-  const frequency=pack.id==='theme-7' && mountFrequency(body,render);
+  const frequency=pack.id==='theme-7' && mountFrequency(bar,()=>{render();body.scrollTop=0});
+  if(frequency)bar.after(frequency.parentNode.querySelector('small'));
   const note=node(body,'p','✓ Assez bien · 3 j     ✓✓ Maîtrisé · 30 j','known-note');
   const page=node(body,'div','','tier-sections');
   unitSwipe(dialog,direction=>{
-    if(direction<0 && levels.selectedIndex<=1)return dialog.close();
-    const next=levels.selectedIndex+direction;
-    if(next>=levels.options.length)return;
-    levels.selectedIndex=next;
+    const selected=levels.values();
+    if(levels.exclusions().length || selected.length>1)return;
+    const index=groups.findIndex(group=>String(group.level)===selected[0]);
+    if(direction<0 && index<=0)return dialog.close();
+    const next=groups[index+direction];
+    if(!next)return;
+    levels.refresh([String(next.level)]);
     render();
     dialog.scrollTop=0;
     body.scrollTop=0;
   });
   function render(){
-    tagFeedback(dialog,{topic:pack.id,level:levels.value || 'all',kind:kind.value || 'all'});
+    tagFeedback(dialog,{topic:pack.id,level:levels.values().join('+') || 'all',kind:kind.values().join('+') || 'all'});
     page.replaceChildren();
-    const wanted=groupsByType.filter(([key])=>!kind.value || kind.value===key);
-    mastery.hidden=note.hidden=kind.value==='scenarios';
-    const visible=groups.filter(group=>!levels.value || group.level===Number(levels.value))
+    const wanted=groupsByType.filter(([key])=>kind.matches(key));
+    mastery.button.hidden=note.hidden=!wanted.some(([key])=>key!=='scenarios');
+    const visible=groups.filter(group=>levels.matches(String(group.level)))
       .map(group=>{
-        const include=row=>!mastery.value || secure(row.card)===(mastery.value==='secure');
+        const include=row=>mastery.matches(secure(row.card)?'secure':'pending');
         const sort=rows=>rows.filter(include).sort((a,b)=>Number(secure(a.card))-Number(secure(b.card)));
         const verbs=sort(group.verbs);
         return {...group,words:sort(group.words),verbs:frequency.value ? byFrequency(verbs,frequency.value) : verbs,
-          scenarios:mastery.value && !mastery.hidden?[]:group.scenarios};
+          scenarios:mastery.active() && !mastery.button.hidden?[]:group.scenarios};
       });
-    if(kind.value==='verbs' && !pack.reviewOnly){
+    if(wanted.length===1 && wanted[0][0]==='verbs' && !pack.reviewOnly){
       const cards=visible.flatMap(group=>group.verbs.map(item=>item.card));
       const rows=authored ? flowForms(pack.id) : pack.rows || [];
       verbNudge(page,st,save,topicForms(rows,cards,pack.tableTense,true),{inventory:true,resume});
@@ -176,7 +182,7 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
           }else{
             const update=()=>{
               progress.placement();
-              if(mastery.value)return render();
+              if(mastery.active())return render();
               refresh();
             };
             const {entry:row,copy}=bookEntry(box,item.card,st,save,{title:label,weak:progress.weak(item.card) && !secure(item.card),onPlace:update});
@@ -193,7 +199,7 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
         }
       }
     }
-    if(!page.childElementCount)node(page,'p',frequency.value || mastery.value?'Aucun résultat avec ces filtres.':'Aucune fiche à ce niveau.');
+    if(!page.childElementCount)node(page,'p',frequency.value || mastery.active()?'Aucun résultat avec ces filtres.':'Aucune fiche à ce niveau.');
   }
   render();
   tools?.(body,dialog);

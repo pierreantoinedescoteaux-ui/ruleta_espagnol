@@ -3,7 +3,7 @@
 import { readingGloss } from './gloss.js';
 import { queueRepair, repairModel } from './repairs.js';
 import { keyFor } from './stars.js';
-import { phraseSpans } from './word-parts.js';
+import { phraseSpans, timeDifference } from './word-parts.js';
 import { recordContext } from './sentence-memory.js';
 import { checkWord, reviewPolicy, recordWord } from './review.js';
 import { hasVoice, speak } from './audio.js';
@@ -136,10 +136,14 @@ export function gradeComponent(st,card,result,helped){
   const [from,to]=comparison.expectedRange || [];
   const model=tokens(expected),actual=tokens(text);
   const i=model.findIndex(t=>t.index===from);
-  const target=spans.find(p=>p.start<=from && p.end>=to);
-  if(!target || i<0 || !actual.length || model.filter(t=>t.value===model[i].value).length!==1)return;
-  if(comparison.kind==='missing')actual.splice(i,0,{value:''});
-  if(model.length!==actual.length || model.some((t,j)=>j!==i && t.value!==actual[j].value))return;
+  const changed=timeDifference(card,text);
+  const target=spans.find(p=>changed?p.card===changed:p.start<=from && p.end>=to);
+  if(!target)return;
+  if(!changed){
+    if(i<0 || !actual.length || model.filter(t=>t.value===model[i].value).length!==1)return;
+    if(comparison.kind==='missing')actual.splice(i,0,{value:''});
+    if(model.length!==actual.length || model.some((t,j)=>j!==i && t.value!==actual[j].value))return;
+  }
   if(helped?.has(keyFor(target.card)))return;
   recordWord(st,target.card,'miss');
   for(const part of spans){

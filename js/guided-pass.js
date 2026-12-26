@@ -1,6 +1,7 @@
 // A guided pass owns a small list of bilingual identities, never an answer
 // transcript. Manual exercises and timed rounds keep their own format.
 import { eyeButton, masteryButton } from './known.js';
+import { pairIntroductions } from './word-links.js';
 import { keyFor } from './stars.js';
 import { evidenceFor, memoryBand, needsMeaning, observe, resting, reviewDate, reviewPriority } from './review.js';
 import { roundLength } from './rounds.js';
@@ -17,12 +18,12 @@ const lessonKey=c=>keyFor(c.source||c);
 // Explicit discovery is independent of the normal review mix and its pace.
 export function newTargets(st,items){
   const seen=new Set();
-  return items.filter(card=>{
+  return pairIntroductions(items.filter(card=>{
     const key=lessonKey(card);
     if(!card.fr || seen.has(key) || !needsMeaning(st,card) || knownCombination(st,card))return false;
     seen.add(key);
     return true;
-  });
+  }));
 }
 export function expressRate(rate,correct){
   return correct ? Math.min(4,rate+.25) : Math.max(1,rate-.5);
@@ -67,7 +68,7 @@ export function selectBatch(st,{cards,pace=4,priority}, {recent=[],lastScore,now
   const debt=score<60 || pressure>=.5 ? .75 : score<80 || pressure>=.25 ? .5 : 0;
   const share=valid(st.settings?.reviewShare,[0,10,25,50,75],25)/100;
   // Zero excludes review while this unit still has unseen material.
-  if(!onlyReview && !share && fresh.length)return fresh.slice(0,size);
+  if(!onlyReview && !share && fresh.length)return pairIntroductions(fresh).slice(0,size);
 
   const base=share===.1 ? .9 : Math.min(.875, Math.max(.125,1-share+(pace-4)*.055));
   // A fast four-item pass can otherwise round up to four new words, even
@@ -81,12 +82,13 @@ export function selectBatch(st,{cards,pace=4,priority}, {recent=[],lastScore,now
     // retention check. Only the retained band crosses the 70-point cutoff.
     strength:c=>memoryBand(st,c,now)===3 ? 90 : Math.min(69,75-reviewPriority(st,c.source || c,now)*8)
   });
-  const ordered=fresh.slice(0,quota).concat(reviews);
+  const ordered=pairIntroductions(fresh).slice(0,quota).concat(reviews);
   for(let i=ordered.length-1;i>0;i--){
     const j=Math.floor(random()*(i+1));
     [ordered[i],ordered[j]]=[ordered[j],ordered[i]];
   }
-  return ordered;
+  const paired=pairIntroductions(ordered.filter(c=>fresh.includes(c)));
+  return ordered.map(c=>fresh.includes(c)?paired.shift():c);
 }
 
 export function savePass(st,id,pass){
@@ -166,6 +168,7 @@ export function showStudyPage(parent,pass,st,save,ready){
   go.type='button';
   go.className='quiz-next study-ready';
   go.dataset.advance='study';
+  go.dataset.studySize=String(fresh.length);
   go.textContent=upcoming.some(c=>needsMeaning(st,c))?'Suite':'À toi';
   go.onclick=()=>{window.speechSynthesis?.cancel();ready()};
   const footer=document.createElement('footer');

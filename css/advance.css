@@ -54,3 +54,17 @@ body button.advance-next + button.advance-pause {
 body .dialogue button.advance-next + button.advance-pause {margin-block:10px}
 body #v-play button.advance-next + button.advance-pause,
 body #v-contexts button.advance-next + button.advance-pause {margin-block:10px 5px}
+/* Keep the pause reachable on a small screen, even for a long translation. */
+.pass-preview>footer:has(.advance-next) {
+  position:sticky;
+  bottom:0;
+  z-index:1;
+  background:var(--cream);
+}
+@media(max-width:390px) {
+  .lex-quiz .pass-preview>div:not(.quiz-label)>div:first-child {
+    flex:1 0 auto;
+    max-width:100%;
+  }
+}
+.goal-actions button[data-advance]:not(.advance-next) {width:100%}

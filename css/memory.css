@@ -64,7 +64,7 @@
 .my-words .words-active button {white-space:normal;overflow-wrap:anywhere}
 @media(max-width:365px){
   .my-words .words-filters button.verb-select {font-size:13px;padding-inline:4px;white-space:normal}
-  .my-words .frequency-filter small span {font-size:12px;column-gap:7px}
+  .my-words .frequency-note span {font-size:12px;column-gap:7px}
   .my-words.free-book .words-actions button{padding-inline:6px;font-size:14px}
   .my-words.lex-quiz .quiz-body{padding:12px}
   .my-words .words-total strong{font-size:17px}
@@ -123,3 +123,9 @@
 .word-sort .sort-undo:disabled{opacity:.35}
 .word-sort .sort-footer .sort-practice{background:var(--plum);color:white;padding-inline:12px}
 .words-filters button.verb-select{min-width:0;width:100%;min-height:44px;font-size:15px;line-height:1.15;padding:7px 9px;overflow-wrap:anywhere}
+.my-words .words-filters {margin:10px 0}
+.my-words .words-filters>select:not([hidden]){width:100%;min-width:0;min-height:44px;background:#fff;border:1px solid #dfcbb8;border-radius:12px;color:var(--plum);font:800 14px Nunito,sans-serif}
+.my-words .words-active:not(:empty){margin-top:8px}
+.my-words.free-book .words-active button[data-excluding=true]{background:#ffe3e4;color:#8c1732}
+.my-words.free-book button.verb-select[data-excluding=true]{background:#ffe3e4;color:#8c1732}
+.my-words .words-edit{z-index:3}

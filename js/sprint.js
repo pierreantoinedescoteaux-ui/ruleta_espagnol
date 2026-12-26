@@ -23,7 +23,7 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
   function add(parent, tag, text, cls = '') {
     const el = document.createElement(tag);
     el.className = cls;
-    // Only ordinary answer feedback can advance on a timer.
+    // Only feedback and study cards opt in. Never start a Sprint automatically.
     if (tag === 'button' && cls.includes('quiz-next')) el.dataset.advance = 'off';
     el.textContent = text;
     parent.append(el);
@@ -157,7 +157,9 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
       if (unseen.length) {
         heading('Sans chrono', 'À retenir');
         introduce(body, unseen.shift(), st, persist);
-        add(body, 'button', unseen.length ? 'Mot suivant' : 'De mémoire', 'quiz-next').onclick = present;
+        const next=add(body, 'button', unseen.length ? 'Mot suivant' : 'De mémoire', 'quiz-next');
+        next.dataset.advance='study';
+        next.onclick=present;
         return;
       }
       heading('Sans chrono', 'De mémoire');

@@ -94,6 +94,7 @@ export function openSounds(initial=0) {
     player.pause();
     player.onended=player.onerror=null;
     player=null;
+    delete task.dataset.advanceHold;
   }
   function silence() {
     gesture?.pause();
@@ -104,6 +105,7 @@ export function openSounds(initial=0) {
     silence();
     status.textContent='';
     const clip=player=new Audio(new URL('../assets/sounds/rr/'+file+'.wav',import.meta.url).href);
+    task.dataset.advanceHold='';
     const failed=()=>{
       if (clip!==player) return;
       stopModel();
@@ -113,6 +115,7 @@ export function openSounds(initial=0) {
     clip.onended=()=>{
       if(clip!==player || !box.open) return;
       player=null;
+      delete task.dataset.advanceHold;
       heard?.();
     };
     clip.play().catch(failed);
@@ -204,8 +207,10 @@ export function openSounds(initial=0) {
       result.classList.toggle('retry',!ok);
       result.textContent=(ok?'¡Bien! · Bravo ! ':'C’était le ')+coaching[answer].label+' · '+coaching[answer].title.toLowerCase()+'.';
       next.hidden=false;
+      next.dataset.advance='normal';
       next.textContent=turn===round.length-1?'Résultat →':'Suivant →';
       next.onclick=()=>{
+        delete next.dataset.advance;
         silence();
         if (++turn<round.length) {next.hidden=true;challenge();listenNext();}
         else {
@@ -231,6 +236,7 @@ export function openSounds(initial=0) {
     mode=index;
     tabs.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===mode)));
     studio.hidden=mode===2;
+    delete next.dataset.advance;
     next.hidden=mode===2;
     if(mode===2) {
       round=listeningRound();

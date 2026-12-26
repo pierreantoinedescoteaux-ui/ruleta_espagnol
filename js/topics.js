@@ -200,7 +200,8 @@ export function openTopic(group,st,save,view='overview') {
   const body=add(modal,'div','','quiz-body');
   if(linked)body.append(ruleButton(st,save,linked,'Pratiquer la règle'));
   mountRelated(body,group,next=>{modal.close();openTopic(next,st,save)});
-  const levels=add(body,'select','','flow-level');
+  const bar=add(body,'div','','topic-filters');
+  const levels=add(bar,'select','','flow-level');
   levels.setAttribute('aria-label','Niveau de pratique');
   for(const [i,title] of levelNames.entries()) {
     levels.add(new Option(title,String(i)));
@@ -213,8 +214,10 @@ export function openTopic(group,st,save,view='overview') {
   };
   const all=topic.items.concat(topic.extraWords || []);
   const verbs=all.filter(item=>metadata(item).pos==='Verbe');
-  const filters=mountVerbFilters(verbs.length>=3?body:null,all,()=>draw());
-  const frequency=topic.id==='theme-7' && mountFrequency(body,draw);
+  const redraw=()=>{draw();body.scrollTop=0};
+  const filters=mountVerbFilters(verbs.length>=3?bar:null,all,redraw);
+  const frequency=topic.id==='theme-7' && mountFrequency(bar,redraw);
+  if(frequency)bar.after(frequency.parentNode.querySelector('small'));
   const status=add(body,'p','','topic-status');
   status.setAttribute('role','status');
   const panel=add(body,'div','','topic-panel');

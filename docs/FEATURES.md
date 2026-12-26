@@ -247,7 +247,7 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 
 [One example across three uses](CONCEPT-PILOT.md#reusing-the-map). Use the same reviewed sense and links for each activity. Check grading separately. [Examples, limits and replay](MEANING-MAP.md).
 
-- R129. Ask for a Spanish alternative in context, teach relevant differences in register or region and distinguish a narrower meaning from a synonym. Give independent recall credit only to the expression produced.
+- R129. List reviewed alternatives and differences in region or meaning. The former inline quiz was retired in R159. Give production credit only during practice.
 - R130. Generate natural alternatives from the selected sense. Match grammar and usage across the sentence and follow-up. Keep the facts, learning target and branch intact. Fall back to the original wording when no variant fits.
 - R131. Assign categories from sense-specific links during import. Keep topical contexts separate. Test wrist and doll for *muñeca* and leave ambiguous input open. Compare correct, wrong and missing assignments against reviewed placements.
 
@@ -299,3 +299,10 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R154. Show scores and a mastery filter in each topic book. Apply shared evidence to Bronze on entry. Keep later tier requirements and use earned metal colours plus numerals on the map.
 - R155. Offer direct continuation on the verb wall and keep regular family practice, comparison, and level testing together under clear headings. Preserve individual study and combined tense selection.
 - R156. On French prompts separate retrieval of the infinitive from producing the requested form. Preserve undecided corrections across reloads. A lexical miss alone cannot lower the family score or claim a successful form.
+
+## Everyday vocabulary · 1.60.0
+
+- R157. Put pronouns, questions, numbers and time at the start of the path. Share a learnt clock pattern and number across new times. Grade a wrong number separately from agreement or a wrong time expression.
+- R158. Pin list controls. A category filter cycles through include, exclude and neutral. Apply exclusions to the result, selection and practice pool. Show words first. Keep expressions available. A verb’s word score never grants its conjugations.
+- R159. Show Spanish equivalents with their usage notes without asking for an answer. Accept reviewed equivalents for the exact meaning. Teach contrasting movement verbs together when both are eligible, keeping separate records.
+- R160. Use a single advance preference for feedback and new words. Extend the reading interval on previews. Hold for playback, corrections and real choices, with pause and manual mode everywhere.

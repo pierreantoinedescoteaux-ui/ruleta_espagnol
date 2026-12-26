@@ -204,7 +204,12 @@ export function openObjectives(st,verbs=false){
         const advance=button(leave?'Terminer':'Suivant  ›',leave?prev:()=>tryTask(tasks,next,prev),outcome==='again'?'':'start');
         actions.replaceChildren(result,el('small','Sans aide · '+progress(tasks)));
         if(outcome==='again'||outcome==='help')actions.append(button('Réessayer',again,outcome==='again'?'start':''));
-        actions.append(advance);
+        if(!leave && (outcome==='solo' || outcome==='self')){
+          advance.dataset.advance='normal';
+          const row=el('div');
+          row.append(advance);
+          actions.append(row);
+        }else actions.append(advance);
         if(form&&outcome!=='solo')actions.append(button('Revoir la règle',()=>lesson(activity)));
       }
       if(missedForm)finish('again');

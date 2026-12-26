@@ -1,6 +1,14 @@
 // Reviewed, reusable senses from sentence practice. They enter the learner's
 // inventory only on encounter. Phrase frames are separate from their objects.
 export const sentenceTerms=[
+  ['a las','à … heures (rendez-vous)','Nos vemos a las ocho.','On se voit à huit heures.','Préposition','Heures'],
+  ['son las','il est … heures','Son las tres.','Il est trois heures.','Expression','Heures'],
+  ['y cuarto','et quart','El bus sale a las ocho y cuarto.','Le bus part à huit heures et quart.','Expression','Heures'],
+  ['y media','et demie','Son las cinco y media.','Il est cinq heures et demie.','Expression','Heures'],
+  ['menos cuarto','moins le quart','Son las seis menos cuarto.','Il est six heures moins le quart.','Expression','Heures'],
+  ['en punto','pile (heure précise)','Llego a las dos en punto.','J’arrive à deux heures pile.','Expression','Heures'],
+  ['veces por semana','fois par semaine','Corro tres veces por semana.','Je cours trois fois par semaine.','Expression','Fréquence et temps écoulé'],
+  ['dentro de','dans (délai)','Vuelvo dentro de una semana.','Je reviens dans une semaine.','Préposition','Fréquence et temps écoulé'],
   ['y','et','Yo entreno aquí, ¿y tú?','Moi, je m’entraîne ici, et toi ?','Conjonction','Liens logiques'],
   ['enero','janvier','Entreno desde enero.','Je m’entraîne depuis janvier.','Nom','Calendrier'],
   ['ayer','hier','Me duele la rodilla desde ayer.','J’ai mal au genou depuis hier.','Adverbe','Calendrier'],

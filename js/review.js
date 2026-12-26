@@ -1,4 +1,4 @@
-import { wordParts } from './word-parts.js';
+import { wordParts, patternSources } from './word-parts.js';
 import { variants } from './phrase-variants.js';
 import { roundLength } from './rounds.js';
 import { genderFor } from './word-hints.js';
@@ -332,10 +332,16 @@ function directStrength(st,item){
   }
   const context=Math.max(e.context||0,e.sentenceRun||0);
   const recall=e.recalled || r?.level>0;
+  // Existing successful recalls of a reviewed time expression can establish
+  // its reusable pattern. Keep the number, Sprint and due records separate.
+  const familiar=patternSources(item.source||item)?.some(c=>{
+    const old=evidenceFor(st,c),review=st.wordReview?.[keyFor(c)];
+    return !(old.missed ?? review?.missed) && (old.recalled || review?.level>0);
+  });
   const earned=recall ? Math.min(100,Math.max(
     70+10*Math.max(0,(e.wordRun||1)-1),65+10*(r?.level||0),
     context ? 70+context*10 : 0)) : 0;
-  return Math.max(earned,[0,35,60,85][context]||0,e.known?60:0,
+  return Math.max(earned,[0,35,60,85][context]||0,e.known || familiar?60:0,
     e.recognized?30:e.assisted?20:e.shown||r?10:0);
 }
 export function wordStrength(st,item){
@@ -343,7 +349,7 @@ export function wordStrength(st,item){
   if(own===100)return own;
   const parts=wordParts(item);
   if(!parts.length)return own;
-  // A phrase can be known in its own right. Do not grant its children
+  // A phrase can be known in its own right. Its score does not write
   // evidence in reverse or cross a private card / different meaning.
   return Math.max(own,Math.min(...parts.map(c=>directStrength(st,c))));
 }

@@ -8,7 +8,7 @@ import { allows, flowModes } from './group-practice.js';
 import { wordHints } from './word-hints.js';
 import { playAnswer } from './playback.js';
 import { speak,hasVoice } from './audio.js';
-import { sortDeck, placeWords, listWords, wordStates, memoryPack, memorySnapshot } from './memory.js';
+import { sortDeck, placeWords, verbVocabulary, listWords, wordStates, memoryPack, memorySnapshot } from './memory.js';
 import { openSprint } from './sprint.js';
 import { sprintAvailability } from './sprint-plan.js';
 import { expressPicker, book, bookEntry, openFree, shell } from './free.js';
@@ -55,7 +55,8 @@ export function setupMemory(st,save,conjugate){
     const views=add(tools,'div','','words-view');
     views.setAttribute('role','group');
     views.setAttribute('aria-label','Mots à afficher');
-    let view=['all','unseen'].includes(initial)?initial:'seen';
+    const request=initial?.view || initial;
+    let view=['all','unseen'].includes(request)?request:'seen';
     let inventory,selection=null;
     const date=new Intl.DateTimeFormat('fr',{day:'numeric',month:'short'});
     for(const [id,label] of [['seen','Vus'],['unseen','Non vus'],['all','Tous']]){
@@ -68,18 +69,19 @@ export function setupMemory(st,save,conjugate){
     search.type='search';
     search.placeholder='Mot · ES, FR, EN';
     search.setAttribute('aria-label','Chercher un mot');
-    search.oninput=render;
+    search.oninput=()=>{render();dialog.scrollTop=body.scrollTop=0};
     const toggle=add(find,'button','','words-toggle');
     toggle.setAttribute('aria-label','Filtres');
     toggle.setAttribute('aria-expanded','false');
     toggle.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/></svg>Filtres';
-    const filters=add(tools,'div','','words-filters');
+    const filters=add(body,'div','','words-filters');
     filters.hidden=true;
     toggle.onclick=()=>{
       filters.hidden=!filters.hidden;
+      dialog.scrollTop=body.scrollTop=0;
       toggle.setAttribute('aria-expanded',String(!filters.hidden));
     };
-    const active=add(tools,'div','','words-active');
+    const active=add(body,'div','','words-active');
     const menus=new Map();
     function field(key,title,options){
       const el=add(filters,'select');
@@ -90,7 +92,7 @@ export function setupMemory(st,save,conjugate){
     }
     function select(key,title,options=[]){
       const el=field(key,title,[['',title],...options]);
-      const menu=multiSelect(el,[],render,document,{direct:true});
+      const menu=multiSelect(el,key==='kind'?['word']:[],render,document,{direct:true,tri:true});
       menus.set(key,{el,menu});
     }
     select('pos','Type');
@@ -123,13 +125,15 @@ export function setupMemory(st,save,conjugate){
     function refreshInventory(){
       // A private edit in the dictionary can replace the queued objects.
       selection=null;
+      const first=!inventory;
       inventory=memorySnapshot(st).inventory;
       for(const [key,get] of [['pos',r=>r.pos],['unit',r=>[...r.units]],['theme',r=>[...r.themes]],['family',r=>r.family]]){
         const {el,menu}=menus.get(key);
         el.replaceChildren(el.options[0]);
         const options=[...new Set(inventory.flatMap(get))].filter(Boolean).sort((a,b)=>a.localeCompare(b,'fr'));
         for(const name of options)add(el,'option',name).value=name;
-        menu.refresh();
+        if(first && key==='pos' && typeof initial?.pos==='string')menu.refresh([initial.pos]);
+        else menu.refresh();
       }
       render();
     }
@@ -157,16 +161,21 @@ export function setupMemory(st,save,conjugate){
     const more=add(body,'button','Voir plus','words-more');
     function chips(){
       active.replaceChildren();
-      function chip(label,remove){
-        const button=add(active,'button',label+' ×');
-        button.setAttribute('aria-label','Retirer · '+label);
+      function chip(label,remove,negative=false){
+        const button=add(active,'button',negative?'× Sans '+label:label+' ×');
+        button.dataset.excluding=String(negative);
+        button.setAttribute('aria-label',(negative?'Réinclure · ':'Retirer · ')+label);
         button.onclick=remove;
       }
       for(const {el,menu} of menus.values()){
-        const values=menu.values();
-        for(const value of values){
-          const name=[...el.options].find(o=>o.value===value).textContent;
-          chip(name,()=>{menu.refresh(values.filter(v=>v!==value));render()});
+        const included=menu.values(),excluded=menu.exclusions();
+        for(const value of included.concat(excluded)){
+          const single=el.name==='words-kind' && value==='word' && included.length===1 && !excluded.length;
+          const name=single?'Mots seuls':[...el.options].find(o=>o.value===value).textContent;
+          chip(name,()=>{
+            menu.refresh(included.filter(v=>v!==value),excluded.filter(v=>v!==value));
+            render();
+          },excluded.includes(value));
         }
       }
       for(const el of [frequency,sort])if(el.value)chip(el.selectedOptions[0].textContent,()=>{el.value='';el.onchange()});
@@ -197,17 +206,21 @@ export function setupMemory(st,save,conjugate){
       if(change && !filters.hidden)toggle.click();
       if(change && !change.count && !feedback.querySelector('.words-undo'))feedback.textContent='Ces fiches ont déjà ce niveau.';
       render();
-      dialog.scrollTop=0;
+      dialog.scrollTop=body.scrollTop=0;
     }
     function render(){
       chips();
       for(const button of views.children)button.setAttribute('aria-pressed',String(view===button.dataset.view));
       const editing=!!selection;
-      tools.hidden=head.hidden=editing;
+      if(editing && !filters.hidden)toggle.click();
+      tools.hidden=active.hidden=head.hidden=editing;
       edit.hidden=!editing;
       feedback.hidden=editing;
       const {scope,band,...facets}=Object.fromEntries([...menus].map(([key,{menu}])=>[key,menu.values()]));
-      const options={...facets,frequency:frequency.value,sort:sort.value};
+      const exclude=Object.fromEntries([...menus].map(([key,{menu}])=>[key,menu.exclusions()]));
+      const options={...facets,exclude,frequency:frequency.value,sort:sort.value};
+      const singles=facets.kind.length===1 && facets.kind[0]==='word' && !exclude.kind.length;
+      const narrowed=active.childElementCount>Number(singles);
       const rows=listWords(inventory,scope,search.value,band,{...options,view});
       const items=rows.map(row=>row.card);
       // Discovery always offers unseen items. All the explicit vocabulary
@@ -216,7 +229,7 @@ export function setupMemory(st,save,conjugate){
       function updatePool(){
         fresh=listWords(inventory,scope,search.value,band,{...options,view:'unseen'}).filter(r=>r.sortable);
         fast.replaceChildren();
-        launch.hidden=editing || !fresh.length || (view==='seen' && !active.childElementCount && !search.value);
+        launch.hidden=editing || !fresh.length || (view==='seen' && !narrowed && !search.value);
         if(!launch.hidden)expressPicker(fast,fresh.map(r=>r.card),st,save,()=>dialog.close());
         quick.hidden=!fresh.length;
         source.textContent='Non vus · '+fresh.length;
@@ -238,19 +251,25 @@ export function setupMemory(st,save,conjugate){
       selectRows.onclick=()=>{
         selection=new Set();
         render();
-        dialog.scrollTop=0;
+        dialog.scrollTop=body.scrollTop=0;
       };
       practise.hidden=!items.length;
-      const studyPool=view==='seen' && !active.childElementCount && !search.value.trim() ? fresh.map(row=>row.card) : [];
+      const studyPool=view==='seen' && !narrowed && !search.value.trim() ? fresh.map(row=>row.card) : [];
       practise.onclick=()=>{dialog.close();start({...memoryPack(st,items,'Mes mots'),studyPool})};
       sprint.hidden=editing || !sprintAvailability(items,st).available;
       sprint.onclick=()=>{dialog.close();openSprint({title:'Mes mots',items,studyPool},st,save)};
       list.replaceChildren();
       if(!rows.length){
-        add(list,'p',view==='seen' && !search.value && !active.childElementCount ?
+        add(list,'p',view==='seen' && !search.value && !narrowed ?
           'Aucun mot vu pour le moment.' : 'Aucun résultat');
         if(view!=='all' && listWords(inventory,scope,search.value,band,options).length)
           add(list,'button','Voir le catalogue').onclick=()=>{view='all';render()};
+        else if(singles && listWords(inventory,scope,search.value,band,{...options,kind:[]}).length)
+          add(list,'button','Inclure les expressions et les phrases').onclick=()=>{
+            menus.get('kind').menu.refresh([]);
+            view='all';
+            render();
+          };
       }
       edit.replaceChildren();
       const choices=editing && editWords(edit,st,eligible,selection,finishSelection,rows.length-eligible.length);
@@ -299,7 +318,7 @@ export function setupMemory(st,save,conjugate){
           });
           entry.querySelector('.save-word').addEventListener('click',()=>{
             update();
-            if(scope.includes('favorite'))render();
+            if(scope.includes('favorite') || exclude.scope.includes('favorite'))render();
           });
           entry.addEventListener('toggle',()=>{
             if(!entry.open && !listWords([row],scope,search.value,band,{...options,view}).length)render();
@@ -370,7 +389,12 @@ export function setupMemory(st,save,conjugate){
     if(items.length)start(memoryPack(st,ready.length?ready:items));
     else openWords();
   }
-  return {refresh,open,openWords,review};
+  function reviewVerbs(){
+    const items=verbVocabulary(st);
+    if(items.length)start({...memoryPack(st,items,'Verbes · vocabulaire'),rows:[],social:[]});
+    else openWords({view:'all',pos:'Verbe'});
+  }
+  return {refresh,open,openWords,review,reviewVerbs};
 }
 
 // A selection is scoped to one frozen result, including rows past the
@@ -453,7 +477,7 @@ function triage(deck,st,save,practise){
       const heading=add(stage,'h2',text);
       heading.tabIndex=-1;
       heading.focus({preventScroll:true});
-      dialog.scrollTop=0;
+      dialog.scrollTop=body.scrollTop=0;
       return heading;
     }
     stage.classList.remove('sorting');

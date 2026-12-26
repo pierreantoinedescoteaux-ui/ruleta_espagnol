@@ -5,7 +5,7 @@ import { TENSES } from './verbs.js';
 import { resolveVerb } from './verb-roster.js';
 import { acceptedAccent, compareAnswer } from './correction.js';
 import { sentenceCards, wordReading } from './sentence-memory.js';
-import { phraseSpans } from './word-parts.js';
+import { phraseSpans, timeDifference, timeSpans } from './word-parts.js';
 import { recordWord } from './review.js';
 import { grade, itemKey } from './store.js';
 import { keyFor } from './stars.js';
@@ -68,6 +68,11 @@ function spans(row,es,card,model){
   for(const form of [...(row.forms || []),...Object.values(row.slots || {})]){
     if(isForm(form))insert(conjugate(resolveVerb(form.inf),form.tense)[form.person],{form});
   }
+  // Keep agreement attached to its number even in a supporting time slot.
+  // The temporary combination itself never acquires a review record.
+  const times=new Set();
+  timeSpans(es,times);
+  for(const time of times)insert(time.es,{time});
   for(const [i,token] of model.entries()){
     if(occupied.has(i))continue;
     const form=uniqueForm(es,token);
@@ -116,18 +121,20 @@ export function answerParts(row,text,card,es=row.es){
       if(pronoun.test(model[i].value) || pronoun.test(actual[0]?.value))return;
       const offsets=omitted ? [model[gaps[0]]] : model.slice(i,end).filter((t,j)=>t.value!==actual[j]?.value);
       // A repair is always one token from the original bilingual model.
+      const focus=part.card?.source || part.card || part.time;
+      if(focus && signature(focus.es)===signature(surface))part.component=timeDifference(focus,part.actual);
       if(offsets.length===1){
         const t=offsets[0];
         part.repair={expectedWord:t.raw,expectedRange:[t.start,t.end]};
         // A reviewed multiword slot may contain just one wrong component.
         // Require the same surface and order. Only the correction chosen
         // below can turn an uncertain substitution into an actual miss.
-        const focus=part.card?.source || part.card;
-        if(focus && signature(focus.es)===signature(surface)){
+        if(!part.component && focus && signature(focus.es)===signature(surface)){
           const token=tokens(focus.es)[model.indexOf(t)-i];
           part.component=phraseSpans(focus).find(s=>s.start<=token.start && s.end>=token.end)?.card;
         }
       }
+      if(part.time)part.card=part.component;
     }
     cursor+=length;
   }

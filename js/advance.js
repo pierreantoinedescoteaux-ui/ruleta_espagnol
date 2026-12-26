@@ -3,11 +3,14 @@ import { rewardBusy } from './audio.js';
 // Feedback and explicit mode transitions only. Never infer from position.
 const selector = 'button[data-advance], .lex-quiz button.quiz-next, .dialogue button.next, .cafe-lesson button.go, #v-contexts button.ctx-go';
 const labels = new Set(['Continuer','Continuer →','Phrase suivante','Phrase suivante →','En situation →','Voir le bilan','Voir mon score']);
-const stop = '.flow-options:not([hidden]), .pace-picker:not([hidden]), .sprint-study, .level-won, .sprint .quiz-panel .quiz-back, .flow-decide';
+const stop = '.flow-options:not([hidden]), .pace-picker:not([hidden]), .sprint-study, .level-won, .sprint .quiz-panel .quiz-back, .flow-decide, .part-practice input:enabled';
+const supported = new Set(['','normal','spoken','study','round']);
 
 export function canAdvance(button) {
-  if (button.disabled || button.dataset.advance==='off' || button.closest('[hidden], [inert], dialog:not([open]), .grades, form')) return false;
-  if (!button.hasAttribute('data-advance') && !labels.has(button.textContent.trim())) return false;
+  if (button.disabled || button.form && button.type==='submit' ||
+      button.closest('[hidden], [inert], dialog:not([open]), .grades, form')) return false;
+  if (button.hasAttribute('data-advance') ? !supported.has(button.dataset.advance) :
+      !labels.has(button.textContent.trim())) return false;
   const owner = button.closest('dialog, .view') || button.parentElement;
   return !owner.querySelector(stop) && (button.dataset.advance==='round' || !owner.querySelector('.round-result'));
 }
@@ -29,6 +32,17 @@ export function advanceClock() {
 export function feedbackSeconds(seconds,rate){
   return rate>1 && seconds>0 ? Math.min(seconds,Math.max(.5,seconds/rate)) : seconds;
 }
+
+// All lessons read the same preference. Reading a new word gets two
+// extra seconds, then one per additional card on a four-card study page.
+// A fast run may shorten correct feedback, never the study phase.
+export function advanceDelay(seconds,{advance,studySize,expressRate}={}){
+  if(seconds===0 || seconds==='0' || advance==='off')return 0;
+  const base=Number.isFinite(seconds) && seconds>0 ? seconds : 3;
+  if(advance==='study')return base+2+Math.min(3,Math.max(0,(Number(studySize)||1)-1));
+  if(advance==='round')return Math.min(5,Math.max(3,base));
+  return feedbackSeconds(base,Number(expressRate) || 1);
+}
 export function setupAdvance(state) {
   const read = typeof state === 'function' ? state : ()=>state.settings.advanceSeconds;
   const timers = new Map();
@@ -47,7 +61,7 @@ export function setupAdvance(state) {
     pause.className = 'advance-pause';
     pause.type = 'button';
     const timer = {pause, tick:advanceClock(), paused:false, round:button.dataset.advance==='round'};
-    if(timer.round){
+    if(timer.round || button.dataset.advance==='study'){
       timer.time=document.createTextNode('');
       button.append(timer.time);
     }
@@ -79,13 +93,11 @@ export function setupAdvance(state) {
       // a deliberate resume. Never start a new microphone on return.
       if(timer.round && !timer.paused && (document.hidden || owner!==top))timer.setPaused(true);
       const hold = blocked || timer.paused || owner!==top || !scope ||
-        scope.querySelector('.voice-input button[aria-pressed=true]') ||
+        scope.querySelector('.voice-input button[aria-pressed=true], [data-advance-hold]') ||
         [...scope.querySelectorAll('details[open]')].some(el=>el.getClientRects().length);
-      const rate=Number(button.dataset.expressRate) || 1;
-      const duration=timer.round && seconds!==0 ? Math.min(5,Math.max(3,seconds || 3)) :
-        feedbackSeconds(seconds,rate);
+      const duration=advanceDelay(seconds,button.dataset);
       const {due,fraction} = timer.tick(now,duration,hold,button.dataset.advance==='spoken');
-      if(timer.round){
+      if(timer.time){
         const label=timer.paused?'':' · '+Math.ceil(fraction*duration)+' s';
         if(timer.time.data!==label)timer.time.data=label;
       }
@@ -99,8 +111,9 @@ export function setupAdvance(state) {
   function sync() {
     const candidates = new Set([...document.querySelectorAll(selector)].filter(canAdvance));
     for (const button of used) if (!candidates.has(button)) used.delete(button);
-    for (const button of timers.keys()) if (!candidates.has(button) || read()===0) clear(button);
-    if (read()!==0) {
+    const enabled=advanceDelay(read())!==0;
+    for (const button of timers.keys()) if (!candidates.has(button) || !enabled) clear(button);
+    if (enabled) {
       for (const button of candidates) if (!timers.has(button) && !used.has(button)) attach(button);
     }
     if (timers.size && !interval) interval = setInterval(update,60);
@@ -119,13 +132,17 @@ export function setupAdvance(state) {
     update();
   }
   const observer = new MutationObserver(sync);
-  observer.observe(document.body,{childList:true,subtree:true,attributeFilter:['hidden','open','inert','disabled','data-advance']});
-  const events = {click:clicked,visibilitychange:update,pointerdown:pointer,pointerup:pointer,pointercancel:pointer,change:sync};
+  observer.observe(document.body,{childList:true,subtree:true,attributeFilter:['hidden','open','inert','disabled','data-advance','data-advance-hold']});
+  // Capture answer taps before their handlers replace the page. Read
+  // settings on bubble, after the shared field has written its new value.
+  const events = {click:clicked,visibilitychange:update,pointerdown:pointer,pointerup:pointer,pointercancel:pointer};
+  document.addEventListener('change',sync);
   for (const [event,handler] of Object.entries(events)) document.addEventListener(event,handler,true);
   sync();
   return ()=>{
     clearInterval(interval);
     observer.disconnect();
+    document.removeEventListener('change',sync);
     for (const [event,handler] of Object.entries(events)) document.removeEventListener(event,handler,true);
     for (const button of timers.keys()) clear(button);
     used.clear();

@@ -73,9 +73,6 @@ for(const pair of ['desde|cuándo','hasta|cuándo','hasta|dónde','con|quién','
 // Ongoing duration, elapsed time and the ordinary verb hacer stay distinct.
 link('desde|enero');
 link('desde|ayer');
-link('desde hace|dos|años','desde hace','dos','un año');
-link('desde hace|un mes');
-link('hace|dos|días','hace','dos','el día');
 link('mañana|por la mañana');
 link('por la mañana|temprano');
 link('volver|mañana');
@@ -159,6 +156,58 @@ link('las manos|sucias','la mano','sucio');
 link('los ojos|grandes','el ojo','grandes');
 link('los ojos|pequeños','el ojo','pequeño');
 link('los ojos|marrones','el ojo','marrón');
+
+// Number substitutions are lookup keys only. No generated sentence is
+// registered as a new course card or given a review identity.
+const times=new Map(), frames=new Set(), origins=new Map();
+function time(forms,fr,components,kind){
+  const es=forms.join(' ');
+  times.set(es,{es,fr,forms,components,kind});
+  const source=find(es,fr);
+  if(!source)return;
+  for(const part of components.filter(c=>frames.has(c))){
+    if(!origins.has(part.es))origins.set(part.es,{fr:part.fr,sources:[]});
+    origins.get(part.es).sources.push(source);
+  }
+}
+function frame(es){
+  const card=find(es);
+  frames.add(card);
+  return card;
+}
+const appointment=frame('a las'),clock=frame('son las'),weekly=frame('veces por semana');
+const suffixes=['y media','y cuarto','menos cuarto','en punto'].map(frame);
+const delays=[find('desde hace'),find('hace'),frame('dentro de')];
+const units=[
+  ['un minuto','minutos','une minute','minutes','el minuto'],
+  ['una hora','horas','une heure','heures','una hora'],
+  ['un día','días','un jour','jours','el día'],
+  ['una semana','semanas','une semaine','semaines','una semana'],
+  ['un mes','meses','un mois','mois','un mes'],
+  ['un año','años','un an','ans','un año']
+];
+for(const [i,value] of [...short,'once','doce'].entries()){
+  const n=find(value),one=i===0;
+  const hour=one?'una':n.es,fr=one?'une heure':n.fr+' heures';
+  for(const [pattern,singular,cue] of [[appointment,'a la','à'],[clock,'es la','il est']]){
+    const head=one?singular:pattern.es;
+    time([head,hour],cue+' '+fr,[pattern,n],'clock');
+    for(const ending of suffixes){
+      const detail=ending.es==='en punto'?'pile':ending.fr;
+      time([head,hour,ending.es],cue+' '+fr+' '+detail,[pattern,n,ending],'clock');
+    }
+  }
+  if(i<7)time([hour,one?'vez por semana':weekly.es],(one?'une':n.fr)+' '+weekly.fr,[n,weekly],'frequency');
+  const half=find('y media');
+  time(one?['una hora',half.es]:[n.es,'horas',half.es],fr+' '+half.fr,
+    one?[find('una hora'),half]:[n,find('una hora'),half],'duration');
+  for(const pattern of delays)for(const [singular,plural,singularFr,pluralFr,unit] of units){
+    const cue=pattern.es==='hace'?'il y a':pattern.es==='dentro de'?'dans':'depuis';
+    const forms=one?[pattern.es,singular]:[pattern.es,n.es,plural];
+    const parts=one?[pattern,find(singular) || find(unit)]:[pattern,n,find(unit)];
+    time(forms,cue+' '+(one?singularFr:n.fr+' '+pluralFr),parts,'delay');
+  }
+}
 bySpanish.clear();
 
 // Use the same paired nouns for taps and sentence evidence. A neighbouring
@@ -178,7 +227,7 @@ function combination(card){
   // The book and running dialogue differ in capitalization and punctuation.
   if(/^(?:¿y tú\?|y tú)$/iu.test(es) && typeof fr==='string' && /^et toi(?: *\?)?$/iu.test(fr))
     return phrases.get('¿y tú?');
-  const pair=measures.get(es) || phrases.get(es);
+  const pair=measures.get(es) || phrases.get(es) || times.get(es);
   if(pair && pair.fr===fr)return pair;
 }
 
@@ -196,4 +245,59 @@ export function phraseSpans(card){
     cursor=end+1;
     return {card:part,start,end};
   });
+}
+
+// Only exact forms of a supported construction count. "Son las dos
+// hermanas" and "a las ocho personas" are not readings of the clock.
+export function timeSpans(text,phrases){
+  const slots=new Map();
+  if(!/\b(?:(?:a|es|son)\s+las?|horas?|veces|vez|hace|dentro)\b/iu.test(text))return slots;
+  const words=Array.from(text.matchAll(/\p{L}[\p{L}\p{M}]*/gu));
+  for(let i=0;i<words.length;i++){
+    const start=words[i].index;
+    for(let j=Math.min(words.length,i+5);j>=i+2;j--){
+      const end=words[j-1].index+words[j-1][0].length;
+      const es=text.slice(start,end).normalize().toLowerCase().replace(/\s+/gu,' ');
+      const pair=times.get(es);
+      if(!pair)continue;
+      const after=text.slice(end).trimStart().toLowerCase();
+      if(pair.kind==='clock' && pair.components.length===2 &&
+        /^\p{L}/u.test(after) && !/^(?:de la (?:mañana|tarde|noche|madrugada)|en |aquí|hoy|mañana|ayer|ya|está bien|para |del |tengo |o a |y (?:a |nos |me |te |luego |después |vamos ))/u.test(after))continue;
+      if(pair.kind==='delay' && pair.forms[0]==='hace' &&
+        (/^que\b/u.test(after) || /(?:^| )desde\s+$/iu.test(text.slice(0,start))))continue;
+      let index=i;
+      phrases?.add(pair);
+      for(const [k,form] of pair.forms.entries()){
+        const card=pair.components[k];
+        // Retain the complete one-o’clock gloss on the singular numeral.
+        const fr=pair.kind==='clock' && form==='una'?pair.fr.split(' heure')[0]+' heure':card.fr;
+        const reading={card,hint:{es:card.es,fr,pos:card.pos}};
+        for(const _ of form.split(' '))slots.set(words[index++].index,reading);
+      }
+      i=j-1;
+      break;
+    }
+  }
+  return slots;
+}
+
+// Standalone frame fragments and whole clock strings are not free-text
+// targets. The local time parser above supplies their reviewed readings.
+export function timePattern(card){
+  return frames.has(card) || !!card.fr && times.get(card.es)?.fr===card.fr && !card.id;
+}
+export function patternSources(card){
+  const origin=origins.get(card.es);
+  if(!card.id && origin && origin.fr===card.fr)return origin.sources;
+}
+
+// A number change can also change agreement: a la una → a las ocho.
+// Compare slots only for two complete, reviewed members of the same family.
+export function timeDifference(card,text){
+  if(!timePattern(card))return;
+  const model=times.get(card.es);
+  const actual=times.get(text.toLowerCase().normalize().trim().replace(/[.!?]$/u,'').replace(/\s+/gu,' '));
+  if(!model || actual?.kind!==model.kind || actual.components.length>model.components.length)return;
+  const changes=model.components.filter((part,i)=>part!==actual.components[i]);
+  if(changes.length===1)return changes[0];
 }

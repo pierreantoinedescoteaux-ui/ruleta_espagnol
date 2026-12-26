@@ -9,8 +9,8 @@ export const chapters = ['Premiers pas','Au quotidien','En ville','En mouvement'
 // Base chapter, rank within it, preferred preparation. These are suggestions,
 // never prerequisites for opening a unit or evidence of completing one.
 const sequence = [
-  ['theme-11','-ar|pres','-er|pres','-ir|pres','ser|pres','estar|pres','theme-0','theme-25','theme-27'],
-  ['theme-26','tener|pres','theme-28','theme-13','theme-4','feel','theme-30','collection-emotions'],
+  ['theme-11','theme-0','theme-27','theme-26','-ar|pres','-er|pres','-ir|pres','ser|pres','estar|pres','theme-25'],
+  ['tener|pres','theme-28','theme-13','theme-4','feel','theme-30','collection-emotions'],
   ['ir|pres','-ar|irA','-er|irA','-ir|irA','theme-15','coffee','theme-17','theme-14','theme-16'],
   ['theme-19','theme-18','collection-mouvement','run','theme-20','theme-21','theme-29','collection-plein-air'],
   ['-ar|pret','-er|pret','-ir|pret','ser|pret','ir|pret','-ar|impf','-er|impf','-ir|impf','ser|impf','ir|impf','ver|impf','theme-12','theme-5','theme-2','theme-3','theme-9'],

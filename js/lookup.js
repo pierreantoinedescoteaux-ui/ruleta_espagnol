@@ -1,3 +1,4 @@
+import { multiSelect } from './filter-menu.js';
 import { feedbackTools } from './feedback.js';
 import { sentenceTerms } from "./sentence-terms.js";
 import { supplemental } from './rule-words.js';
@@ -49,11 +50,23 @@ export function setupLookup(st,persist,pauseMic) {
   more.className='lookup-more';
   more.textContent='Voir plus';
   credit.after(more);
-  const frequency = mountFrequency(box,()=>{
-    if(frequency.value) box.opener?.dispatchEvent(new Event('studyhelp'));
+  const controls=document.createElement('div');
+  controls.className='lookup-filters';
+  box.querySelector('.lookup-list').before(controls);
+  const type=document.createElement('select');
+  type.name='lookup-pos';
+  type.setAttribute('aria-label','Type de mot');
+  type.add(new Option('Type',''));
+  const types=new Set(cards().map(card=>card.pos || metadata(card).pos));
+  for(const pos of [...types].filter(Boolean).sort((a,b)=>a.localeCompare(b,'fr')))type.add(new Option(pos,pos));
+  controls.append(type);
+  const applied=()=>{
+    if(frequency.value || pos.active())box.opener?.dispatchEvent(new Event('studyhelp'));
     search();
-  });
-  box.querySelector('.lookup-list').before(frequency.parentElement);
+  };
+  const pos=multiSelect(type,[],applied,document,{direct:true,tri:true});
+  const frequency=mountFrequency(controls,applied);
+  box.querySelector('.lookup-list').prepend(frequency.parentNode.querySelector('small'));
   const add = box.querySelector('.lookup-query button');
   let dictionary, changed = false;
   box.querySelector('button').onclick = () => box.close();
@@ -154,9 +167,9 @@ export function setupLookup(st,persist,pauseMic) {
     results.replaceChildren();
     box.querySelector('.lookup-list').scrollTop = 0;
     const term = input.value.trim();
-    const all=!!frequency.value;
+    const all=!!frequency.value || pos.active();
     hint.hidden=!!term || all || !box.dataset.guide;
-    const rows = term || all ? lookupWords(term,cards(),dictionary?.lookup(term,{all}),frequency.value) : [];
+    const rows = term || all ? lookupWords(term,cards(),dictionary?.lookup(term,{all}),frequency.value,{pos:pos.values(),exclude:pos.exclusions()}) : [];
     status.textContent='';
     if (all && rows.length) status.textContent=rows.length.toLocaleString('fr-FR')+' résultat'+(rows.length>1?'s':'');
     if ((all || term) && !rows.length) status.textContent=!dictionary ? 'Recherche…' :
@@ -194,6 +207,7 @@ export function setupLookup(st,persist,pauseMic) {
       :'Cherche un mot ou ajoute ta propre fiche avec +.';
     document.body.append(box);
     input.value = query;
+    pos.refresh([]);
     frequency.value='';
     frequency.onchange();
     box.showModal();

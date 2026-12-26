@@ -126,7 +126,7 @@ export function mountPlacement({dialog,body},pack,st,save,progress,onPractice,sh
       }
       playAnswer(cue.full || card.es);
       const go=button(body,plan.current?'Continuer':'Voir le bilan',question,'quiz-next');
-      go.dataset.advance='off';
+      go.dataset.advance='normal';
       go.focus({preventScroll:true});
       if(plan.current)button(body,'Bilan',recap);
       dialog.scrollTop=0;

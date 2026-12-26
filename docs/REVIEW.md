@@ -229,7 +229,7 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Using the meaning map · 1.54.0
 
-- **R129 · Live · Spanish synonym practice** — Open **Objets perdus → book → el morral → Autres mots**. Try *la mochila* and compare the usage note with a reveal. Check separate recall credit in [the guide](MEANING-MAP.md).
+- **R129 · Live · Spanish synonyms** — Open **Objets perdus → book → el morral**. Compare *la mochila* and the usage note. R159 replaces the original inline quiz.
 - **R130 · Live · Dialogue variety** — Replay the lost property report. When a backpack comes up, check *el morral negro* or *la mochila negra* against the follow-up and preparation. In **Dépannage Internet**, check *clave* and *contraseña* for Wi-Fi.
 - **R131 · Partial · Automatic categories** — Follow **À la salle de sport → Parties du corps** and compare the link in **Course à pied**. A meaning can have several discovery links with one progress record. [Automatic suggestions](MEANING-MAP.md) still need review, especially when a spelling like *archivo* has several meanings.
 
@@ -279,3 +279,10 @@ Each request counts once. Live means available in the installed release. Preview
 - **R154 · Live · Unit and map progress** — In a unit book switch between **À travailler** and **Maîtrisées**. Check the score after a bulk edit. Return to **Carte** and compare the circles, titles and numerals of completed units.
 - **R155 · Live · Verb actions** — In **Verbes**, resume a lesson with the first button. Compare **Pratiquer les 3 familles**, **Voir le tableau** and the test alongside the regular endings. Open an individual irregular verb.
 - **R156 · Live · Verb or ending** — On a French cue for *llegar*, compare *llevo*, *llegas* and **J’ai oublié l’infinitif** for *yo*. The first and last need vocabulary review. The wrong ending affects the conjugation. Try leaving and resuming an ambiguous correction.
+
+## Everyday vocabulary · 1.60.0
+
+- **R157 · Preview · Reusable times** — Open **Carte**. Find questions and numbers before time. Compare *a la una* and *a las ocho*. After learning the pattern and number, the combination should disappear from new words.
+- **R158 · Preview · List filters** — In **Mes mots → Tous**, scroll, open filters and tap *Verbe* three times. Expect ✓, a red × and a blank. Try excluding your marked words, then review the selection. Marking a verb known leaves its tense medals alone.
+- **R159 · Preview · Synonyms and contrasts** — Expand *comprender*. Read *entender* directly. Check that *llegar* and *ir* are listed as comparisons. An accepted alternative must fit the cue.
+- **R160 · Preview · Lesson pace** — Set automatic advance to three seconds. Compare feedback with a new word, then a four-word page. Open a definition, pause, and try manual mode. An unanswered question must stay put.

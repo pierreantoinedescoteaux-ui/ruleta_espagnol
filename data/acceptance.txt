@@ -225,3 +225,7 @@ R153 strength guided-pass @shared_mastery @memoria @express_words
 R154 strength levels unit-path @shared_mastery @unit_routes @targeted_progress
 R155 verb-credit verb-wall @verb_wall @verb_resume
 R156 verb-credit verb-round @verb_resume
+R157 time-parts discovery unit-path @unit_routes
+R158 filters strength @signed_filters @shared_mastery @frequency_browse
+R159 discovery meaning-map @meaning_map @meaning_answers
+R160 advance-policy advance @express_words

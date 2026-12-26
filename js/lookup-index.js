@@ -1,5 +1,7 @@
 // Search cues for reviewed cards. Keep homonyms and personal notes separate.
 // These synonyms help retrieve the card. They never become grading variants.
+import { accepts } from './filter-menu.js';
+import { metadata } from './taxonomy.js';
 import { catalogSense } from './notebook.js';
 import { keyFor } from './stars.js';
 import { uniqueCards } from './catalog.js';
@@ -52,9 +54,11 @@ export function lookupLabels(card) {
   return [card.es,card.fr,card.en,...(cues.get(card) || []),...(terms?.split('|') || [])].filter(Boolean);
 }
 
-export function lookupWords(query, cards, suggestions = [], frequency='') {
+export function lookupWords(query, cards, suggestions = [], frequency='',{pos=[],exclude=[]}={}) {
   const raw = clean(query);
-  const browse=frequency && !query.trim();
+  const filtered=!!(frequency || pos.length || exclude.length);
+  const browse=filtered && !query.trim();
+  const fits=card=>accepts(v=>v===(card.pos || metadata(card).pos),pos,exclude);
   if (!raw && !browse) return [];
   const key = fold(raw);
   function rank(value) {
@@ -71,6 +75,7 @@ export function lookupWords(query, cards, suggestions = [], frequency='') {
   const seen = new Set();
   const rows = [];
   for (const card of cards) {
+    if(!fits(card))continue;
     const score = browse ? 0 : Math.min(...lookupLabels(card).map(rank));
     if (!Number.isFinite(score)) continue;
     const source = card.id?.startsWith('mine-') ? 'personal' : 'lexicon';
@@ -80,6 +85,7 @@ export function lookupWords(query, cards, suggestions = [], frequency='') {
     rows.push({card, source, score});
   }
   for (const card of suggestions) {
+    if(!fits(card))continue;
     const id = identity(card);
     if (seen.has(id)) continue;
     seen.add(id);
@@ -87,5 +93,5 @@ export function lookupWords(query, cards, suggestions = [], frequency='') {
     rows.push({card, source:'dictionary', score:score+0.5});
   }
   rows.sort((a,b)=>a.score-b.score);
-  return frequency ? byFrequency(rows,frequency) : rows.slice(0,8);
+  return filtered ? byFrequency(rows,frequency) : rows.slice(0,8);
 }

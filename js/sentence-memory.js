@@ -1,4 +1,4 @@
-import { wordParts, nounLink } from './word-parts.js';
+import { wordParts, nounLink, timePattern, timeSpans } from './word-parts.js';
 import { nounReading } from './sense-context.js';
 import { uniqueCards } from './catalog.js';
 import { supplemental } from './rule-words.js';
@@ -44,6 +44,7 @@ function build(cards,verbs=[]){
   for(const card of cards){
     if(!labels.has(card.es))labels.set(card.es,[]);
     labels.get(card.es).push(card);
+    if(timePattern(card))continue;
     const {pos}=metadata(card);
     const words=tokens(card.es);
     if(pos==='Nom' && articles.has(words[0]))words.shift();
@@ -320,12 +321,6 @@ function resolve({word,before='',after=''},personal){
   if ((key==='gusto' && prev==='mucho') || (key==='mucho' && next==='gusto')) return sense('mucho gusto','enchanté','Expression');
   if (key==='remo' && next==='con') return sense('el remo','le tirage (musculation)');
   if (key==='cuesta' && prev==='me') return sense('me cuesta','j’ai du mal à / ça me coûte','Expression');
-  if (key==='una' && /\bes la$/u.test(before)) return sense('es la una','il est une heure','Expression');
-  if (key==='una' && prev==='la') return sense('a la una','à une heure','Expression');
-  if (key==='punto' && prev==='en') return sense('en punto','pile (heure précise)','Expression');
-  if (key==='cuarto' && prev==='y') return sense('y cuarto','et quart','Expression');
-  if (key==='cuarto' && prev==='menos') return sense('menos cuarto','moins le quart','Expression');
-  if (key==='media' && prev==='y') return sense('y media','et demie','Expression');
   if (key==='media' && next==='hora') return sense('media hora','une demi-heure','Expression');
   if (key==='por' && /^la (?:mañana|tarde|noche)\b/u.test(after)){
     const card=single('por la '+after.split(' ')[1]);
@@ -394,7 +389,9 @@ function resolve({word,before='',after=''},personal){
 
 export function wordReading(token,cards){
   const prev=normalize(token.before || '').match(/\p{L}+$/u)?.[0];
-  return {...resolve(token,personalIndex(cards)),determined:determiners.has(prev)};
+  const left=(token.before || '').trimEnd()+' ';
+  const timed=timeSpans(left+token.word+' '+(token.after || '').trimStart()).get(left.length);
+  return {...(timed || resolve(token,personalIndex(cards))),determined:determiners.has(prev)};
 }
 
 // Single-word greetings and questions are deliberately excluded from
@@ -423,7 +420,9 @@ export function sentenceCards(st,text,{translation}={}){
   const found=new Map();
   function add(card){
     if(!card)return;
-    for(const part of wordParts(card))found.set(keyFor(part),part);
+    const parts=wordParts(card);
+    for(const part of parts)found.set(keyFor(part),part);
+    if(parts.length && timePattern(card))return;
     if(!knownCombination(st,card))found.set(keyFor(card),card);
   }
   // A reviewed bilingual slot can identify a bare noun that free text
@@ -434,8 +433,9 @@ export function sentenceCards(st,text,{translation}={}){
     add(exampleFocus(text,translation));
   }
   // Keep punctuation and repeated occurrences for the same reading as a tap.
+  const timed=timeSpans(text);
   for(const token of text.matchAll(/\p{L}[\p{L}\p{M}]*/gu)){
-    add(resolve({word:token[0],before:text.slice(0,token.index),after:text.slice(token.index+token[0].length)},personal).card);
+    add(timed.get(token.index)?.card || resolve({word:token[0],before:text.slice(0,token.index),after:text.slice(token.index+token[0].length)},personal).card);
   }
   for(const clause of text.split(/[.,?!;:¡¿…]/)){
     const words=tokens(clause);

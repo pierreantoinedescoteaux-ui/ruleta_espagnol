@@ -97,3 +97,10 @@ dialog[open] .practice-header > :is(strong,h2,h1) {
 }
 @media(max-width:400px){dialog .practice-header > strong > img{display:none}}
 .lookup-hint {font-weight:700;line-height:1.4;margin:5px 0 14px}
+#word-lookup .lookup-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px;padding:0 14px 8px}
+#word-lookup .lookup-filters .frequency-filter{grid-column:auto;margin:0}
+#word-lookup .lookup-filters button.verb-select{display:block;width:100%;border-radius:12px;font:800 14px/1.2 Nunito,sans-serif;background:white;border:1px solid var(--line);padding:4px 6px}
+#word-lookup .lookup-filters button.verb-select[data-active=true]{background:#ffe197}
+#word-lookup .lookup-filters button.verb-select[data-excluding=true]{background:#ffe3e4;color:#8c1732}
+#word-lookup:has(.lookup-filters button[data-active=true]) .feedback-tools{display:none}
+#word-lookup .lookup-list{min-height:0}

@@ -6,6 +6,42 @@ import { keyFor, starButton } from './stars.js';
 import { checkWord, evidenceFor, observe, recordWord, reviewPriority } from './review.js';
 import { speak, hasVoice } from './audio.js';
 
+import { acceptedWords } from './accepted-answers.js';
+import { synonymGroupOf, variants } from './phrase-variants.js';
+
+// Require the bilingual sense. A second meaning of salir or llevar should
+// never inherit the contrasts for movement.
+const contrasts=new Map();
+for(const [a,b] of [
+  [['ir','aller'],['venir','venir']], [['salir','sortir'],['entrar','entrer']],
+  [['llegar','arriver'],['salir','sortir']], [['llegar','arriver'],['ir','aller']],
+  [['traer','apporter ici, vers moi'],['llevar','emporter là-bas, avec soi']],
+  [['abrir','ouvrir'],['cerrar','fermer']], [['subir','monter'],['bajar','descendre']],
+  [['comprar','acheter'],['vender','vendre']]
+]){
+  const find=([es,fr])=>uniqueCards.find(c=>c.es===es && c.fr===fr);
+  const left=find(a),right=find(b);
+  if(!left || !right)continue;
+  for(const [from,to] of [[left,right],[right,left]]){
+    const key=keyFor(from);
+    contrasts.set(key,[...(contrasts.get(key)||[]),to]);
+  }
+}
+// Reorder only eligible new vocabulary within the chosen subject.
+export function pairIntroductions(pool){
+  const left=new Set(pool),out=[];
+  const byKey=new Map(pool.map(c=>[keyFor(c),c]));
+  for(const card of pool){
+    if(!left.delete(card))continue;
+    out.push(card);
+    for(const peer of contrasts.get(keyFor(card))||[]){
+      const other=byKey.get(keyFor(peer));
+      if(other && left.delete(other))out.push(other);
+    }
+  }
+  return out;
+}
+
 let cache;
 function index(){
   if(cache)return cache;
@@ -34,11 +70,14 @@ export function wordLinks(card,st,now=Date.now()){
   const others=candidate=>candidate.es!==card.es && keyFor(candidate)!==s.id;
   const note=usageNotes[s.concept];
   const synonyms=note ? conceptCards(s.concept).filter(others) : [];
+  const pairs=contrasts.get(keyFor(card))||[];
+  const forms=synonymGroupOf(card)?variants(card.es,card.fr):acceptedWords(card.es,card.fr);
+  const aliases=[...new Set(forms)].filter(es=>es!==card.es && !synonyms.some(c=>c.es===es));
   let related=[],label;
   for(const key of themeKeys(s)){
     const seen=new Set();
     related=(themes.get(key)||[]).filter(c=>{
-      if(!others(c) || seen.has(c.es) || synonyms.includes(c) || c.fr===card.fr)return false;
+      if(!others(c) || seen.has(c.es) || synonyms.includes(c) || pairs.includes(c) || aliases.includes(c.es) || c.fr===card.fr)return false;
       seen.add(c.es);
       return true;
     });
@@ -47,12 +86,12 @@ export function wordLinks(card,st,now=Date.now()){
       break;
     }
   }
-  if(!related.length && !synonyms.length)return;
+  if(!related.length && !synonyms.length && !pairs.length && !aliases.length)return;
   // Prefer unseen vocabulary, then due or weak cards. Seeing the suggestions
   // alone is not a scored attempt. Keep the order stable within each opening.
   const rank=c=>evidenceFor(st,c).shown ? reviewPriority(st,c,now) : 8;
   related.sort((a,b)=>rank(b)-rank(a));
-  return {synonyms,note,related,label};
+  return {synonyms,note,related,label,aliases,pairs};
 }
 
 // The source wording is visible. Only the other expression can earn recall.
@@ -103,47 +142,6 @@ function linkRow(parent,card,st,save){
   row.append(starButton(card));
 }
 
-function exercise(panel,card,st,save,note){
-  const respond=synonymRound(st,card);
-  if(!respond)return;
-  const box=add(panel,'div','sense-exercise');
-  const label='Comment dire « '+card.es+' » autrement ?';
-  add(box,'div','sense-title',label);
-  const line=add(box,'div','sense-compose');
-  const input=add(line,'input','sense-input');
-  input.lang='es';
-  input.autocomplete='off';
-  input.spellcheck=false;
-  input.placeholder='En espagnol';
-  input.setAttribute('aria-label',label);
-  const send=button(line,'Vérifier',()=>submit(false),'sense-submit');
-  const reveal=button(box,'Voir la réponse',()=>submit(true),'sense-reveal');
-  const feedback=add(box,'div','sense-msg');
-  feedback.setAttribute('role','status');
-  input.onkeydown=e=>{
-    if(e.key==='Enter' && !e.isComposing){e.preventDefault();submit(false)}
-  };
-  function submit(show){
-    const answer=respond(input.value.trim(),show);
-    if(!answer)return;
-    if(!answer.target){
-      feedback.textContent='Essaie une autre formulation ou regarde la réponse.';
-      return;
-    }
-    send.disabled=reveal.disabled=true;
-    line.remove();
-    reveal.remove();
-    const {target,result}=answer;
-    feedback.classList.toggle('sense-correct',result==='exact');
-    feedback.textContent=result==='shown'?'Autre formulation':result==='exact'?'Bien joué !':
-      result==='accent'?'Oui, attention à l’accent.':'Oui, vérifie l’article.';
-    linkRow(box,target,st,save);
-    add(box,'div','sense-note',note);
-    save();
-    document.dispatchEvent(new Event('reviewchange'));
-  }
-}
-
 export function attachWordLinks(details,parent,card,st,save){
   if(!st || !save)return;
   function mount(){
@@ -152,7 +150,20 @@ export function attachWordLinks(details,parent,card,st,save){
     const links=wordLinks(card,st);
     if(!links)return;
     const panel=add(parent,'div','sense-panel');
-    if(links.synonyms.length===1)exercise(panel,card,st,save,links.note);
+    const n=links.synonyms.length+links.aliases.length;
+    if(n){
+      const box=add(panel,'div','sense-synonyms');
+      add(box,'div','sense-title',n===1?'Synonyme':'Synonymes');
+      for(const alt of links.synonyms)linkRow(box,alt,st,save);
+      // Accepted surface forms without a card do not create study records.
+      for(const text of links.aliases)add(box,'div','sense-es',text).lang='es';
+      if(links.note)add(box,'div','sense-note',links.note);
+    }
+    if(links.pairs.length){
+      const box=add(panel,'div','sense-compare');
+      add(box,'div','sense-title','À comparer');
+      for(const c of links.pairs)linkRow(box,c,st,save);
+    }
     if(!links.related.length)return;
     const more=button(panel,'Autres mots · '+links.label,toggle,'sense-more');
     const list=add(panel,'div','sense-list');

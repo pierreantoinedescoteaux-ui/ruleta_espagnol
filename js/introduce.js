@@ -76,15 +76,15 @@ export function batchButtons(parent,available,choose){
 
 // Keep the model, potential choices and live mic in distinct phases. The
 // existing advance clock respects playback, accessibility and manual pause.
-export function afterIntro(parent,choices,respond){
+export function afterIntro(parent,choices,respond,recall=false){
   const cue=parent.querySelector('.new-cue');
   if(!cue)return respond();
   if(choices)choices.hidden=true;
   const ready=document.createElement('button');
   ready.type='button';
-  ready.className='quiz-next study-ready';
+  ready.className='quiz-next study-ready'+(recall?' flow-ready':'');
   ready.dataset.advance='study';
-  ready.textContent='À toi';
+  ready.textContent=recall?'De mémoire':'À toi';
   ready.onclick=()=>{
     window.speechSynthesis?.cancel();
     cue.remove();

@@ -1,5 +1,5 @@
 /* Keep the menu and its neighbouring actions independently tappable. */
-button.quick-gear, #quick-settings header button {
+button.quick-gear, dialog header button.quick-gear, #quick-settings header button {
   display:grid; place-items:center; border:0; background:#ffffff1f;
   width:44px; height:44px; flex:none; padding:0; border-radius:50%; color:white;
 }

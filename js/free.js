@@ -223,7 +223,7 @@ function miniLesson(row,st,save,{consulted,prep=false,forms,done}) {
       const end=forms?'Commencer le dialogue':prep?'Reprendre':'Revenir à la phrase';
       const last=index===targets.length;
       const next=button(panel,last?end:'Continuer',last?()=>dialog.close('done'):ask,'quiz-next');
-      if(prep)next.dataset.advance='off';
+      next.dataset.advance=last?'off':'normal';
       if(prep && last && correct<Math.ceil(targets.length*2/3))button(panel,'Réessayer',()=>{
         correct=index=0;
         ask();
@@ -1140,14 +1140,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     }
     const work=add(panel,'div','');
     if(journey)journey.actions(panel,()=>{assisted=true});
-    if(type==='recall' && taught){
-      button(work,'De mémoire',()=>{
-        window.speechSynthesis?.cancel();
-        work.replaceChildren();
-        panel.querySelector('.new-cue')?.remove();
-        respond();
-      },'quiz-next flow-ready');
-    } else if(taught)afterIntro(panel,null,respond);
+    if(taught)afterIntro(panel,null,respond,type==='recall');
     else respond();
 
     function respond(){
@@ -1293,7 +1286,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         if(!self && showPartPractice(panel,st,result,save)){
           panel.querySelector('.flow-decide')?.remove();
           const go=button(panel,'Continuer',()=>advance(gate),'quiz-next');
-          go.dataset.advance='off';
+          go.dataset.advance='normal';
           return;
         }
         advance(gate);
@@ -1320,6 +1313,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
           reviewParts.remove();
           panel.append(go);
           go.onclick=()=>advance(gate);
+          go.dataset.advance='normal';
           panel.querySelector('.unknown-answer')?.remove();
         },'quiz-next');
         button(panel,'Je ne savais pas',()=>{
@@ -1335,7 +1329,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         if(!gate)announce();
         const go=button(panel,'Continuer',()=>advance(gate),'quiz-next');
         if(express && right)go.dataset.expressRate=String(rate);
-        if(isolated)go.dataset.advance='off';
+        if(isolated)go.dataset.advance='normal';
         else if(right && immediate && !result.amber)go.dataset.advance='spoken';
         go.focus({preventScroll:true});
         if(!express && !journey && !gate && mode==='words' && recentWords.length===5)

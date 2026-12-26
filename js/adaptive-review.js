@@ -1,5 +1,6 @@
 // A guided pass owns an ordered list and a stage. A review instead asks
 // for the next useful effort on each sense in a caller-supplied pool.
+import { pairIntroductions } from './word-links.js';
 import { keyFor } from './stars.js';
 import { reviewPolicy, evidenceFor, needsMeaning, resting, reviewDate, reviewPriority, sprintReady } from './review.js';
 import { reviewMix } from './practice-plan.js';
@@ -84,7 +85,7 @@ export function adaptivePlanner(st,random=Math.random){
         due:c=>reviewDate(st,c)<=now,
         strength:c=>Math.min(100,85-reviewPriority(st,c,now)*10+15*(count.get(c)||0))
       });
-      const freshRows=candidates.map(c=>({c,tie:random()})).sort((a,b)=>a.tie-b.tie).slice(0,n).map(r=>r.c);
+      const freshRows=pairIntroductions(candidates.map(c=>({c,tie:random()})).sort((a,b)=>a.tie-b.tie).map(r=>r.c)).slice(0,n);
       // Spread introductions throughout the batch instead of showing the
       // same items in a block before any of the scheduled reviews.
       order=old.slice();

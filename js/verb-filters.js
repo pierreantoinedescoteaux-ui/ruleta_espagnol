@@ -1,3 +1,5 @@
+import { multiSelect, valid } from './filter-menu.js';
+export { multiSelect } from './filter-menu.js';
 import { metadata } from './taxonomy.js';
 import { verbPage } from './verb-sheet.js';
 import { TENSES } from './verbs.js';
@@ -9,11 +11,6 @@ const fields = {
   ending: ['Terminaison du verbe', [['','Famille'],...['-AR','-ER','-IR'].map(s=>[s,s])]],
   pattern: ['Régularité du verbe', [['','Régularité'],['regular','Réguliers'],['irregular','Irréguliers']]],
   tense: ['Temps de référence', [['','Tous temps'],...tenses.map(t=>[t,names[t] || TENSES[t].fr])]],
-};
-const summaries={
-  pattern:'types',tense:'temps',flowTense:'temps',flowInf:'verbes',
-  'regular-tense':'temps','tense-pick':'temps','set-pick':'objectifs',
-  'words-scope':'collections','words-band':'états','words-pos':'types','words-theme':'thèmes',
 };
 const sheets = new Map();
 
@@ -54,149 +51,48 @@ function matches(item,current) {
   return !pattern.length || pattern.includes(data.irregular.size ? 'irregular' : 'regular');
 }
 
-function valid(values,options) {
-  const input=Array.isArray(values) ? values : [values];
-  return options.filter(v=>v && input.includes(v));
-}
-
-// The native field remains the single-value interface for saved routes and
-// change events. Direct entry opens the checklist without an extra menu.
-export function multiSelect(field,initial,onChange,doc=field.ownerDocument,{direct=false,required=false}={}) {
-  const expand=doc.createElement('option');
-  expand.value='__more__';
-  expand.textContent='＋ Plusieurs…';
-  const summary=doc.createElement('option');
-  summary.value='__mix__';
-  summary.hidden=true;
-  const key=field.dataset.verbFilter || field.name || field.className || field.id;
-  const title=field.getAttribute('aria-label') || field.closest('label')?.firstChild.textContent || 'Sélection';
-  const button=direct && doc.createElement('button');
-  if(button){
-    field.hidden=true;
-    button.type='button';
-    button.className='verb-select';
-    button.dataset.for=key;
-    button.setAttribute('aria-haspopup','dialog');
-    if(field.title)button.setAttribute('aria-description',field.title);
-    button.onclick=edit;
-    field.after(button);
-  }
-  let options,allowed,chosen=[];
-  const values=()=>chosen.slice();
-  function display(){
-    const unit=summaries[key] || 'choix';
-    summary.textContent=key==='ending' ? chosen.map(v=>v.slice(1)).join('·') : chosen.length+' '+unit;
-    field.value=chosen.length>1 ? summary.value : chosen[0] || '';
-    if(!button)return;
-    const labels=options.filter(o=>chosen.includes(o.value)).map(o=>o.textContent);
-    const text=chosen.length>1 ? summary.textContent : labels[0] ||
-      Array.from(field.children).find(o=>!o.value)?.textContent || 'Tous';
-    button.textContent=text;
-    button.setAttribute('aria-label',title+' · '+(labels.join(', ') || text));
-    button.dataset.active=String(!!chosen.length);
-    button.disabled=field.disabled || !allowed.length;
-  }
-  // A related filter can rebuild the native choices while this menu is
-  // closed. Keep only available selections, without firing another change.
-  function refresh(next=chosen){
-    options=Array.from(field.children).filter(o=>o.value && o!==summary && o!==expand);
-    allowed=options.filter(o=>!o.disabled).map(o=>o.value);
-    chosen=valid(next,allowed);
-    if(required && !chosen.length && allowed.length)chosen=[allowed[0]];
-    if(!direct && options.length>1)field.append(expand);
-    field.append(summary);
-    display();
-  }
-  function change(next) {
-    if((required && !next.length) || chosen.join('|')===next.join('|'))return display();
-    chosen=next;
-    display();
-    onChange?.(values());
-  }
-  function edit() {
-    const panel=doc.createElement('dialog');
-    panel.className='verb-choice';
-    const heading=doc.createElement('h2');
-    heading.textContent=title;
-    panel.setAttribute('aria-label',title);
-    const close=doc.createElement('button');
-    close.type='button';
-    close.textContent='×';
-    close.className='cancel';
-    close.setAttribute('aria-label','Annuler');
-    close.onclick=()=>panel.close();
-    panel.append(close,heading);
-    const picks=doc.createElement('div');
-    picks.className='verb-options';
-    panel.append(picks);
-    const actions=doc.createElement('div');
-    const clear=doc.createElement('button'), apply=doc.createElement('button');
-    const boxes=[];
-    const selected=()=>boxes.filter(box=>box.checked).map(box=>box.value);
-    const update=()=>{apply.disabled=required && !selected().length};
-    for (const option of options) {
-      const label=doc.createElement('label');
-      const box=doc.createElement('input');
-      box.type='checkbox';
-      box.value=option.value;
-      box.dataset.option=option.value;
-      box.checked=chosen.includes(option.value);
-      box.disabled=option.disabled;
-      box.onchange=update;
-      boxes.push(box);
-      label.append(box,option.textContent);
-      picks.append(label);
-    }
-    clear.className='clear';
-    clear.type='button';
-    clear.textContent='Effacer';
-    clear.onclick=()=>{
-      for (const box of boxes)box.checked=false;
-      update();
-    };
-    apply.className='apply';
-    apply.type='button';
-    apply.textContent='Valider';
-    apply.onclick=()=>{
-      panel.close();
-      change(selected());
-    };
-    update();
-    actions.append(clear,apply);
-    panel.append(actions);
-    panel.onclose=()=>panel.remove();
-    doc.body.append(panel);
-    panel.showModal();
-  }
-  field.onchange=()=>{
-    if (field.value===expand.value) {
-      display();
-      edit();
-    } else if (field.value!==summary.value) change(valid(field.value,allowed));
-  };
-  refresh(initial);
-  return {values,refresh,button};
-}
-
 export function mountVerbFilters(host,items,onChange,initial={}) {
   const options=Object.entries(fields);
   const current=Object.fromEntries(options.map(([key,[,choices]])=>[
     key,valid(initial?.[key+'s'] ?? initial?.[key],choices.map(([v])=>v))
   ]));
-  const values=key=>current[key].slice();
+  const excluded=Object.fromEntries(options.map(([key,[,choices]])=>[
+    key,valid(initial?.exclude?.[key],choices.map(([v])=>v))
+  ]));
+  // A verb has one ending and one pattern per tense. Compile exclusions into
+  // allowed values so exercise lines and conjugation tables agree with the list.
+  function effective(){
+    const result={};
+    for(const [key,[,choices]] of options){
+      const include=current[key], skip=excluded[key];
+      const values=include.length || !skip.length ? include : choices.map(([v])=>v).filter(Boolean);
+      result[key]=values.filter(v=>!skip.includes(v));
+      if(skip.length && !result[key].length)return null;
+    }
+    return result;
+  }
+  const values=key=>effective()?.[key].slice() || [];
   // Keep single-value deep links compatible. Never expose a mutable array
   // from the picker to the navigation history.
   const state=()=>{
     const result={};
     for (const [key,list] of Object.entries(current)) {
       result[key]=list[0] || '';
-      if (list.length>1) result[key+'s']=values(key);
+      if (list.length>1) result[key+'s']=list.slice();
+      if(excluded[key].length)(result.exclude??={})[key]=excluded[key].slice();
     }
     return result;
   };
-  const active=()=>Object.values(current).some(list=>list.length);
-  const filter=(list=items)=>active() ? list.filter(item=>matches(item,current)) : list;
-  const tenseFor=item=>current.tense.length ? matchingTenses(describe(item),current)[0] || '' : '';
+  const active=()=>options.some(([key])=>current[key].length || excluded[key].length);
+  const filter=(list=items)=>{
+    if(!active())return list;
+    const use=effective();
+    return use ? list.filter(item=>matches(item,use)) : [];
+  };
+  const tenseFor=item=>{
+    const use=effective();
+    return use?.tense.length ? matchingTenses(describe(item),use)[0] || '' : '';
+  };
   const api={filter,active,state,values,tenseFor};
 
   if (!host || (!active() && !items.some(describe))) return api;
@@ -222,10 +118,11 @@ export function mountVerbFilters(host,items,onChange,initial={}) {
       field.setAttribute('aria-description',field.title);
     }
     row.append(field);
-    multiSelect(field,current[key],next=>{
+    multiSelect(field,current[key],(next,skip)=>{
       current[key]=next;
+      excluded[key]=skip;
       onChange?.(state());
-    },doc,{direct:true});
+    },doc,{direct:true,tri:true,excluded:excluded[key]});
   }
   host.append(row);
   return api;

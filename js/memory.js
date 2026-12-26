@@ -7,9 +7,10 @@ import { libraryItems, membership } from './library.js';
 import { metadata } from './taxonomy.js';
 import { practicePack } from './group-practice.js';
 import { keyFor } from './stars.js';
-import { observe, evidenceFor, memoryBand, reviewDate, reviewPriority, sprintReady, bands } from './review.js';
+import { observe, evidenceFor, memoryBand, reviewDate, reviewPriority, resting, sprintReady, bands } from './review.js';
 import { roster, verbSense } from './verb-roster.js';
 import { classify } from './target-kind.js';
+import { accepts } from './filter-menu.js';
 import { byFrequency } from './frequency.js';
 import { wordStrength } from './sentence-memory.js';
 import { wordParts } from './word-parts.js';
@@ -121,27 +122,38 @@ const sorts={
 
 export function listWords(inventory,scope='owned',query='',band='',filters={}){
   const q=fold(query);
-  const scopes=values(scope),bands=values(band);
-  const {view='all',frequency='',sort=''}=filters;
-  const facets=['pos','kind','gender','family','theme','unit','score','mark'].map(key=>[key,values(filters[key])])
-    .filter(([,chosen])=>chosen.length);
-  function matches(row,key,choices){
-    if(key==='theme' || key==='unit')return choices.some(t=>row[key+'s'].has(t));
-    if(key==='score')return row.score!=null && choices.some(s=>Number(s)===Math.floor(row.score/25)*25);
-    if(key==='mark')return !row.card.base && choices.includes(row.mark || 'none');
-    return choices.includes(row[key]);
+  const {view='all',frequency='',sort='',exclude={}}=filters;
+  const included={...filters,scope,band};
+  const facets=['scope','band','pos','kind','gender','family','theme','unit','score','mark']
+    .map(key=>[key,values(included[key]),values(exclude[key])])
+    .filter(([,yes,no])=>yes.length || no.length);
+  function matches(row,key,value){
+    if(key==='scope')return value==='all' || row[value];
+    if(key==='band')return value==='known' || value==='sprint' ? row[value] : row.band===Number(value);
+    if(key==='theme' || key==='unit')return row[key+'s'].has(value);
+    if(key==='score')return row.score!=null && Number(value)===Math.floor(row.score/25)*25;
+    if(key==='mark')return !row.card.base && value===(row.mark || 'none');
+    return row[key]===value;
   }
-  // Union within a filter, intersection across filters. A combined collection
-  // never duplicates a shared meaning. A score inferred from components can
-  // be filtered without marking the whole expression as encountered.
+  // A private copy may omit English, the article, or catalog aliases.
+  // Search both labels for that same key without creating a duplicate.
+  const contains=card=>lookupLabels(card).some(label=>fold(label).includes(q));
   const rows=inventory.filter(row=>(view==='all' || row[view]) &&
-    (!scopes.length || scopes.some(s=>s==='all' || row[s])) &&
-    (!bands.length || bands.some(b=>b==='known' || b==='sprint' ? row[b] : row.band===Number(b))) &&
-    facets.every(([key,choices])=>matches(row,key,choices)) &&
-    (!q || lookupLabels(row.card).some(label=>fold(label).includes(q))))
+    facets.every(([key,yes,no])=>accepts(value=>matches(row,key,value),yes,no)) &&
+    (!q || contains(row.card) || row.card.catalogKey && course.has(row.card.catalogKey) && contains(course.get(row.card.catalogKey))))
     .sort(sorts.es);
   const ordered=byFrequency(rows,frequency);
   return Object.hasOwn(sorts,sort) ? ordered.sort(sorts[sort]) : ordered;
+}
+
+// A French vocabulary cue never implies that a particular conjugation
+// needs work. Keep active lexical misses, and respect intentional breaks.
+export function verbVocabulary(st,now=Date.now()){
+  const {inventory}=memorySnapshot(st,now);
+  return listWords(inventory,'all','','',{pos:'Verbe',kind:'word'})
+    .filter(({card,unseen,band})=>unseen || band===0 && !resting(st,card,now) &&
+      (evidenceFor(st,card).missed ?? st.wordReview[keyFor(card)]?.missed))
+    .map(row=>row.card);
 }
 
 // Apply an absolute level using the same reversible command as a single

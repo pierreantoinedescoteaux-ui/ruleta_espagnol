@@ -68,3 +68,50 @@ dialog.verb-choice div:last-child button:last-child {background:var(--sun);borde
 dialog.verb-choice button.cancel {float:right;min-width:44px;margin-left:4px;font-size:21px}
 dialog.verb-choice h2 {min-height:44px;display:flex;align-items:center;line-height:1.1}
 .prefs button.verb-select[data-for=verb-pool] {max-width:56%;font-size:16px;padding:5px 9px;color:var(--teal-ink);background:transparent;border:none;overflow-wrap:anywhere}
+
+/* Exclusion is a labelled state, distinct from a native mixed-value group. */
+dialog.verb-choice .filter-key {margin:0 0 10px;color:var(--ink);font:800 14px/1.25 Nunito,sans-serif}
+dialog.verb-choice label:has([data-state=exclude]) {background:#ffe3e4;color:#8c1732;border-color:#c52843}
+dialog.verb-choice input[data-state=exclude] {
+  appearance:none;display:grid;place-items:center;cursor:pointer;
+  border:2px solid #b72142;color:#b72142;border-radius:4px;background:white;
+}
+dialog.verb-choice input[data-state=exclude]::before {content:'×';font:bold 19px/13px sans-serif}
+dialog.verb-choice .filter-key + .verb-options {max-height:min(49svh,calc(85dvh - 197px))}
+:is(#v-lexicon,.topic-hub,.my-words,.tier-book,#word-lookup) button.verb-select[data-excluding=true] {
+  background:#ffe3e4;color:#8c1732;border:1px solid #c52843
+}
+:is(.tier-book,.topic-hub,.my-words).lex-quiz[open] {display:flex;flex-direction:column;overflow:hidden}
+:is(.tier-book,.topic-hub,.my-words).lex-quiz[open]>.quiz-body {overflow:auto;overscroll-behavior:contain;min-height:0;scroll-padding-top:126px}
+:is(.tier-book,.topic-hub,.my-words).lex-quiz[open]>header {flex:none}
+:is(.tier-book,.topic-hub,.my-words,#v-lexicon,#word-lookup) .frequency-filter button.verb-select,
+.tier-book.free-book .tier-filters button.verb-select {
+  display:block;width:100%;min-width:0;min-height:44px;padding:6px 8px;margin:0;border-radius:12px;
+  border:1px solid #bea99b;background:#fff;color:var(--plum);font:800 15px/1.2 Nunito,sans-serif;
+}
+.tier-book.free-book .tier-filters button.verb-select[hidden] {display:none}
+:is(.tier-book,.topic-hub,.my-words,#v-lexicon,#word-lookup) .frequency-filter button.verb-select[data-active=true],
+.tier-book.free-book .tier-filters button.verb-select[data-active=true] {background:#ffe197;border-color:var(--plum)}
+:is(.tier-book,.topic-hub,.my-words,#v-lexicon,#word-lookup) :is(.frequency-filter,.tier-filters,.verb-filters) button.verb-select[data-excluding=true] {
+  background:#ffe3e4;color:#8c1732;border-color:#c52843
+}
+:is(.tier-book,.topic-hub) .frequency-filter {margin:0;min-width:0;grid-column:auto}
+.tier-book .tier-filters,.topic-hub .topic-filters,.my-words .words-tools {
+  position:sticky;top:0;z-index:3;background:var(--cream);padding:4px 0 9px;
+  box-shadow:0 2px 0 #4a193219;
+}
+.topic-hub .topic-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.topic-hub .topic-filters :is(.verb-filters,.flow-level) {grid-column:1/-1;min-width:0;margin:0}
+.topic-hub .topic-filters .verb-filters {grid-row:1}
+.topic-hub .topic-filters .flow-level:has(~ .frequency-filter) {grid-column:auto}
+.topic-hub .topic-filters :is(.flow-level[hidden] ~ .frequency-filter) {grid-column:1/-1}
+.tier-book.lex-quiz[open]>.quiz-body {padding-top:0}
+.tier-book .tier-filters {padding-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tier-book .tier-filters>button[data-for=tier-mastery]:last-child {grid-column:1/-1}
+.tier-book .topic-children {flex-wrap:wrap}
+.tier-book .topic-children button {flex:none;max-width:100%}
+.tier-book .topic-children button[aria-current] {background:var(--plum);color:white}
+@media(max-width:365px){
+  .tier-book.free-book .tier-filters button.verb-select {font-size:14px;padding-inline:3px}
+  dialog.verb-choice .verb-options {grid-template-columns:1fr}
+}

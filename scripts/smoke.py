@@ -1604,6 +1604,7 @@ def seleccion(page,url):
     assert 'correr' in page.inner_text('.words-list')
     page.click('.words-list .word-known')
     page.click('.words-toggle')
+    practice_filter(page,'words-kind')
     practice_filter(page,'words-pos','Nom')
     practice_filter(page,'words-theme','Musculation')
     page.click('.words-toggle')
@@ -1623,6 +1624,7 @@ def seleccion(page,url):
     page.reload()
     page.click('#my-words')
     page.click('.words-toggle')
+    practice_filter(page,'words-kind')
     practice_filter(page,'words-band','known')
     assert first in page.inner_text('.words-list')
     assert page.inner_text('.words-total strong')=='1 mot'
@@ -3053,8 +3055,8 @@ def enlaces(page,url):
     page.click('[data-free=run]')
     assert page.locator('.lobby-progress tbody tr').count()==3
     page.click('.lobby-book')
-    page.select_option('.tier-book [aria-label="Type de fiche"]',value='scenarios')
-    page.select_option('.tier-book [aria-label="Niveau du carnet"]',value='2')
+    practice_filter(page,'tier-kind','scenarios',root='.tier-book')
+    practice_filter(page,'tier-level','2',root='.tier-book')
     assert page.is_visible('.tier-book [data-scenario=run-pain]')
     assert not page.is_visible('.tier-book [data-scenario=run-plan]')
     page.click('.tier-book header button[aria-label=Fermer]')
@@ -3887,22 +3889,14 @@ def meaning_map(page,url):
         assert row.locator('.sense-list .sense-row').count()>=1
         assert row.locator('.sense-panel').evaluate("""e=> e.scrollWidth<=e.clientWidth &&
             [...e.querySelectorAll('button')].every(b=>b.offsetHeight>=44 && b.offsetWidth>=44)""")
-        if width==412:
-            assert 'la mochila' not in row.inner_text()
-            assert not seen('la mochila')
-            row.locator('.sense-input').fill('el bolso')
-            row.locator('.sense-submit').click()
-            assert not seen('la mochila')
-            row.locator('.sense-input').fill('la mochila')
-            row.locator('.sense-input').press('Enter')
-            row.locator('.sense-note').wait_for()
-            assert seen('la mochila')['recalled'] and not seen(word).get('recalled')
-            row.locator('.sense-list .save-word').first.click()
-            assert row.locator('.sense-list .save-word').first.get_attribute('aria-pressed')=='true'
-        else:
-            row.locator('.sense-reveal').click()
-            assert seen('la cartera')['shown'] and not seen('la cartera').get('recalled')
-            assert seen('la mochila')['recalled']
+        alt='la mochila' if width==412 else 'la cartera'
+        assert alt in row.inner_text() and not seen(alt)
+        assert row.locator('.sense-synonyms .sense-title').inner_text()=='Synonyme'
+        assert not row.locator('.sense-panel input').count()
+        row.locator('.sense-note').wait_for()
+        row.locator('.sense-list .save-word').first.click()
+        assert row.locator('.sense-list .save-word').first.get_attribute('aria-pressed')=='true'
+        assert not seen(alt).get('recalled')
         assert row.locator('.sense-panel').evaluate("e=>e.scrollWidth<=e.clientWidth")
 
 
@@ -4340,7 +4334,7 @@ def frequency_browse(page,url):
         target.tap(position={'x':8,'y':10})
         assert target.evaluate('n=>n.closest("details").open')==opened
         assert not page.locator('.word-gloss,.verb-sheet').count()
-    page.select_option('#v-lexicon select[name=frequency]','high')
+    practice_filter(page,'frequency','high',root='#v-lexicon')
     ranks=page.locator('.lex-results .frequency-rank').evaluate_all(r"els=>els.map(el=>Number(el.textContent.replace(/\D/g,'')))")
     assert ranks and ranks==sorted(ranks) and 0<min(ranks)<=max(ranks)<=1000
     page.locator('.lex-results .verb-button').first.click()
@@ -4349,7 +4343,7 @@ def frequency_browse(page,url):
     page.click('a[data-v=home]')
     page.click('#my-words')
     page.click('.my-words .lookup-open')
-    page.select_option('#word-lookup select[name=frequency]','rank')
+    practice_filter(page,'frequency','rank',root='#word-lookup')
     page.wait_for_selector('.lookup-hits [aria-label^=Importer]')
     assert page.locator('.lookup-hits .frequency-rank').count()==40
 
@@ -4381,15 +4375,44 @@ def shared_mastery(page,url):
     assert 'correr' not in page.locator('.pass-preview b').all_text_contents()
     page.click('.free-round header [aria-label=Fermer]')
     page.click('.lobby-book')
-    page.select_option('.tier-book select[aria-label="Maîtrise"]','secure')
+    practice_filter(page,'tier-mastery','secure',root='.tier-book')
     assert page.locator('.tier-book summary').filter(has_text='correr').first.is_visible()
     assert '100 %' in page.inner_text('.tier-book .word-score')
-    page.select_option('.tier-book select[aria-label="Maîtrise"]','pending')
+    practice_filter(page,'tier-mastery','pending',root='.tier-book')
     assert 'correr' not in page.locator('.tier-book summary b').all_text_contents()
     assert page.locator('.tier-book').evaluate('n=>n.scrollWidth<=n.clientWidth')
 
 
-CHECKS = [shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def signed_filters(page,url):
+    page.route("**/js/plaza.js",lambda request: request.abort())
+    page.set_viewport_size({'width':360,'height':740})
+    page.goto(url)
+    page.click('#my-words')
+    page.click('.words-view [data-view="all"]')
+    tools=page.locator('.words-tools')
+    before=tools.bounding_box()['y']
+    page.locator('.words-list summary').nth(14).scroll_into_view_if_needed()
+    assert abs(tools.bounding_box()['y']-before)<3
+    page.click('.words-toggle')
+    button=page.locator('.words-filters button[data-for="words-pos"]')
+    button.click()
+    row=page.locator('dialog.verb-choice[open] [data-option="Verbe"]')
+    for state in ['include','exclude','neutral','include','exclude']:
+        row.click()
+        assert row.get_attribute('data-state')==state
+    page.click('dialog.verb-choice[open] .apply')
+    assert button.get_attribute('data-excluding')=='true'
+    page.fill('.words-tools input','comprender')
+    assert not page.get_by_text('comprender',exact=True).count()
+    practice_filter(page,'words-pos','Verbe')
+    page.click('.words-toggle')
+    entry=page.locator('.words-list summary').filter(has_text='comprender').first
+    entry.click()
+    assert 'entender' in page.inner_text('.words-list details[open] .sense-synonyms')
+    assert not page.locator('.words-list .sense-input').count()
+
+
+CHECKS = [signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

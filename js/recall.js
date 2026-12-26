@@ -136,7 +136,9 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       heading('À mémoriser',card.example);
       body.querySelector('h2').lang='es';
       playAnswer(card.example);
-      add(body,'button','Masquer et compléter','quiz-next').onclick=()=>next(true);
+      const ready=add(body,'button','Masquer et compléter','quiz-next');
+      ready.dataset.advance='study';
+      ready.onclick=()=>next(true);
       return;
     }
     const cue=repair ? null : wordCue(card);
@@ -249,7 +251,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       }
       const isolated=showPartPractice(body,st,result,persist);
       const go = add(body,'button',bar.value===queue.length ? 'Voir le bilan' : 'Continuer','quiz-next');
-      if(isolated)go.dataset.advance='off';
+      if(isolated)go.dataset.advance='normal';
       else if(exact && immediate)go.dataset.advance='spoken';
       go.onclick = ()=>next();
       go.focus({preventScroll:true});
