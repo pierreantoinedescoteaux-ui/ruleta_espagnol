@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.64.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.65.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -272,10 +272,10 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Shared proficiency · 1.59.0
 
-- **R150 · Live · One lexicon** — Go to **Mots → Voir le lexique**. Compare **Vus**, **Non vus** and **Tous**. Filter verbs by unit and score, then sort. Select multiple results, apply ✓ or ✓✓ and undo. Check that removing a mark keeps earlier attempts.
+- **R150 · Live · One lexicon** — Go to **Mots → Autres options → Voir le lexique**. Compare **Vus**, **Non vus** and **Tous**. Filter verbs by unit and score, then sort. Select multiple results, apply ✓ or ✓✓ and undo. Check that removing a mark keeps earlier attempts.
 - **R151 · Live · Faster shared scores** — Produce the same word unaided in three answers. Its percentage should rise, then the word should leave immediate practice. After a reload check it in another unit. A due review can show red while retaining a high score.
 - **R152 · Live · Reusable word parts** — Mark *dos* and *el kilómetro* known. Check that *dos kilómetros* leaves new practice. Correct *desde mayo* against *desde enero*. Only the month should be due for repair. Try *¿y tú?* after learning both parts.
-- **R153 · Live · Learn by theme** — Open **Mots**, pick **Les couleurs** and try Quiz or De mémoire. Check that each discovery stays on theme. **Parcours guidé** follows the unit. **Réviser mes mots** draws from seen words. Try the 0% and 10% review settings.
+- **R153 · Live · Learn by theme** — Open **Mots**, pick **Les couleurs** and open **Autres options** for Quiz seul or De mémoire. Check that each discovery stays on theme. **Parcours guidé** follows the unit. **Réviser mes mots** draws from seen words. Try the 0% and 10% review settings.
 - **R154 · Live · Unit and map progress** — In a unit book switch between **À travailler** and **Maîtrisées**. Check the score after a bulk edit. Return to **Carte** and compare the circles, titles and numerals of completed units.
 - **R155 · Live · Verb actions** — In **Verbes**, check the next lesson is visible on Continuer. Open alternatives and placement on demand. Practise one or all three regular families beside the endings, then open an irregular verb.
 - **R156 · Live · Verb or ending** — On a French cue for *llegar*, compare *llevo*, *llegas* and **J’ai oublié l’infinitif** for *yo*. The first and last need vocabulary review. The wrong ending affects the conjugation. Try leaving and resuming an ambiguous correction.
@@ -303,7 +303,7 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Mots proches · 1.62.0
 
-- **R169 · Live · Similar words** — Open **Mots → Mots proches**. A new profile can try *llegar / llevar*. With vocabulary history, compare a group around a seen word. Learn unfamiliar matches first and try recall after the quiz.
+- **R169 · Live · Similar words** — Open **Mots → Autres options → Mots proches**. A new profile can try *llegar / llevar*. With vocabulary history, compare a group around a seen word. Learn unfamiliar matches first and try recall after the quiz.
 - **R170 · Live · Explain a mix-up** — Pick *llevar* for *arriver*. Compare both meanings. Verify a free spelling slip or an ambiguous word does not get an invented translation.
 - **R171 · Live · Fewer repeats** — Produce *rojo* twice by recall and once in a conversation. Review should favour missed *verde*. A real lapse reopens the word. Choices alone cannot earn that break.
 - **R172 · Live · Lexique routes** — Try **Apprendre** beside reviews. Find a personal addition in ordinary results and filter Mes mots by theme. Include Gym and exclude Émotions in a single search sheet. Try the optional export in R94.
@@ -318,4 +318,10 @@ Each request counts once. Live means available in the installed release. Preview
 
 - **R176 · Live · One answer per meaning** — Complete a Cali phrase and check the target advances once. Mark both parts of a previously missed distance known, reload and check Révision and Mes erreurs. Two direct productions plus one independent dialogue use should pause a meaning until due, unless you miss it again.
 - **R177 · Live · Separate a verb from its conjugation** — Compare *llevo* and *llegas* for *llego* in Roulette and a sentence. The first leaves the conjugation score alone. The second tests the ending. Look up the answer and confirm it earns no independent success.
-- **R178 · Live · Practise an actual mix-up** — Confuse two close words, reload and open **Mots → Mots proches · À revoir**. Check the two translations together. Compare the suggestion after a choice and after three independent productions.
+- **R178 · Live · Practise an actual mix-up** — Confuse two close words, reload and open **Mots → Autres options → Mots proches · À revoir**. Check the two translations together. Compare the suggestion after a choice and after three independent productions.
+
+## Word lessons · 1.65.0
+
+- **R179 · Live · Compact Mots** — Open **Mots**. Read the theme once. Expand **Autres options** and find **Quiz seul**, **De mémoire**, **Parcours guidé**, **Mots proches**, **Sens des verbes**, chapter progress and the lexicon. Check the theme picker and Back on a small screen.
+- **R180 · Live · Recall after a quiz** — Choose colours, tap **Apprendre** or **Continuer**. Mark one incoming word ✓ and another ✓✓. Leave two unmarked. Finish the choices and reload. Check the single-mark word once and produce the unmarked ones twice without help. Miss one or skip a word. Verify that only actual answers count.
+- **R181 · Live · Verb meanings in context** — Try **Sens des verbes** from Mots and Verbes. Study up to four at a time, then switch from choices to memory. Answer with the infinitive when requested. Check that no conjugation score changes. Try a guided topic and look for a second retrieval before the conversation.

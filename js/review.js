@@ -266,7 +266,7 @@ export function validEvidence(records) {
     Object.values(records).every(row => row && typeof row === 'object' && !Array.isArray(row) &&
       Object.entries(row).every(([key,value]) => key==='firstWin' ? validDate(value) : ['knownDue','restUntil'].includes(key) ? Number.isSafeInteger(value) && value>=0 : ['context','sentenceRun','wordRun'].includes(key)
         ? Number.isInteger(value) && value>=0 && value<=3
-        : ['shown','incidental','recognized','assisted','recalled','known','mastered','missed'].includes(key) && typeof value === 'boolean'));
+        : ['shown','incidental','recognized','assisted','recalled','known','mastered','missed','verify'].includes(key) && typeof value === 'boolean'));
 }
 export function sprintReady(st, item) {
   const key = keyFor(item.source || item);
@@ -285,6 +285,7 @@ export function observe(st,item,result,now=Date.now()) {
   const evidence = st.evidence ??= {};
   const row = evidence[key] ??= {};
   if(result==='known' || result==='mastered'){
+    delete row.verify;
     const high=result==='mastered';
     row.known=!(row.known && !!row.mastered===high);
     if(row.known && high)row.mastered=true;
@@ -293,7 +294,11 @@ export function observe(st,item,result,now=Date.now()) {
     else delete row.knownDue;
     return;
   }
-  if(result==='recalled' || result==='miss' || result==='help')delete row.knownDue;
+  if(result==='recalled' || result==='miss' || result==='help'){
+    if(row.verify && result!=='recalled')row.known=false;
+    if(!row.verify || result!=='recalled')delete row.knownDue;
+    delete row.verify;
+  }
   // An incidental mention counts in Mes mots but does not teach the pair.
   if(result==='mention'){
     if(!row.shown)row.incidental=true;

@@ -166,7 +166,7 @@ export function mountVoyage(st,save,lesson){
           panel.close();
           const eligible=cards.filter(c=>eligibleWord(st,c,'words'));
           if(!eligible.length)return openWordReview(st,save,cards.slice(0,4),place.task,null,back);
-          openExpress(eligible.slice(0,Math.max(4,focus.total-focus.count)),'words',st,save,
+          openExpress(eligible.slice(0,Math.max(4,focus.total-focus.count)),'learn',st,save,
             {title:place.task,back,finish:{label:'Mon voyage',run:back}});
         });
         else button(tools,'voyage-play','Continuer ma leçon',()=>{panel.close();lesson()});

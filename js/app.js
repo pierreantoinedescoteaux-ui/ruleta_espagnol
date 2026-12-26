@@ -15,7 +15,7 @@ import { suggest } from './coach-ui.js';
 import { showPath, openPath } from './path-ui.js';
 import { topicPlan, rulePlan } from './next-step.js';
 import { topicArt } from './topic-art.js';
-import { openWordReview, openFree } from './free.js';
+import { openWordReview, openFree, openExpress } from './free.js';
 import { sizeFor as passSize } from './guided-pass.js';
 import { openRules } from './rules.js';
 import { setupLookup } from './lookup.js';
@@ -1076,7 +1076,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     go.type='button';
     if(missed.length){
       go.textContent='Revoir les infinitifs · '+missed.length;
-      go.onclick=()=>returnToPractice(()=>openWordReview(st,persist,missed,'Sens des verbes'));
+      go.onclick=()=>returnToPractice(()=>openExpress(missed,'learn',st,persist,
+        {title:'Sens des verbes',infinitives:true,back:chooseTense}));
     }else{
       go.textContent='Essayer en phrases';
       go.onclick=()=>returnToPractice(()=>{

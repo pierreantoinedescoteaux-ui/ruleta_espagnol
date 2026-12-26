@@ -247,3 +247,6 @@ R175 village @village @backup_edges
 R176 practice-audit guided-pass path measures adaptive-review @personal_practice @mixed_recall @path_bridge
 R177 practice-audit verb-credit verb-round flow-feedback answer-parts @personal_practice @verb_resume @return_review
 R178 practice-audit similar trip @personal_practice @lookalikes @backup_edges
+R179 word-lesson similar @word_learning @lookalikes @shared_mastery @practice_routes @personal_practice
+R180 word-lesson guided-pass familiar review @word_learning @guided_pass @familiar_words @mixed_recall @express_words
+R181 word-lesson flow-feedback practice-audit @word_learning @guided_pass @category_wave @village @learning_goals

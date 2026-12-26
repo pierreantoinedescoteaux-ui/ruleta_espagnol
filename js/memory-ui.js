@@ -1,3 +1,4 @@
+import { needsMeaning } from './review.js';
 import { multiSelect } from './verb-filters.js';
 import { mountFrequency, showRank } from './frequency.js';
 import { wordCue } from './word-cue.js';
@@ -11,7 +12,7 @@ import { speak,hasVoice } from './audio.js';
 import { sortDeck, placeWords, verbVocabulary, listWords, wordStates, memoryPack, memorySnapshot, reviewableWords } from './memory.js';
 import { openSprint } from './sprint.js';
 import { sprintAvailability } from './sprint-plan.js';
-import { expressPicker, book, bookEntry, openFree, shell } from './free.js';
+import { openExpress, expressPicker, book, bookEntry, openFree, shell } from './free.js';
 import { pauseVoice } from './voice-input.js';
 
 function add(parent,tag,text='',cls=''){
@@ -44,8 +45,7 @@ export function setupMemory(st,save,conjugate){
   }
   function discover(fresh,size=10){
     const batch=shuffle(fresh).slice(0,size);
-    start({...memoryPack(st,batch,'Nouveaux mots'),batchSize:Math.min(batch.length,10),
-      selectedModes:['words','recall']},'mix');
+    openExpress(batch,'learn',st,save);
   }
   function openWords(initial){
     const {dialog,body}=shell('Mes mots','free-book my-words');
@@ -264,7 +264,9 @@ export function setupMemory(st,save,conjugate){
       practise.onclick=()=>{
         dialog.close();
         const verbs=rows.every(row=>row.pos==='Verbe' && !row.card.es.includes(' '));
-        start({...memoryPack(st,targets,'Mes mots'),studyPool,...(verbs?{infinitives:true,rows:[],social:[]}:{})});
+        if(!automatic && targets.some(c=>needsMeaning(st,c) && !c.base)){
+          openExpress(targets,'learn',st,save,{title:'Mes mots',infinitives:verbs});
+        }else start({...memoryPack(st,targets,'Mes mots'),studyPool,...(verbs?{infinitives:true,rows:[],social:[]}:{})});
       };
       sprint.hidden=editing || !sprintAvailability(items,st).available;
       sprint.onclick=()=>{dialog.close();openSprint({title:'Mes mots',items,studyPool},st,save)};
@@ -402,8 +404,8 @@ export function setupMemory(st,save,conjugate){
     else openWords({back});
   }
   function reviewVerbs(back){
-    const items=verbVocabulary(st);
-    if(items.length)start({...memoryPack(st,items,'Sens des verbes'),infinitives:true,rows:[],social:[],back});
+    const items=verbVocabulary(st,Date.now(),true);
+    if(items.length)openExpress(items,'learn',st,save,{title:'Sens des verbes',infinitives:true,back});
     else openWords({view:'all',pos:'Verbe',back});
   }
   return {refresh,open,openWords,review,reviewVerbs};

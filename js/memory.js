@@ -1,3 +1,5 @@
+import { lessonStage } from './word-lesson.js';
+import { needsMeaning } from './review.js';
 // A cross-topic view of existing progress. It never owns a second set of grades.
 import { topics, uniqueCards } from './catalog.js';
 import { studyCards } from './study-cards.js';
@@ -153,10 +155,10 @@ export function listWords(inventory,scope='owned',query='',band='',filters={}){
 
 // A French vocabulary cue never implies that a particular conjugation
 // needs work. Keep active lexical misses, and respect intentional breaks.
-export function verbVocabulary(st,now=Date.now()){
+export function verbVocabulary(st,now=Date.now(),learning=false){
   const {inventory}=memorySnapshot(st,now);
   return listWords(inventory,'all','','',{pos:'Verbe',kind:'word'})
-    .filter(({card,unseen,band})=>unseen || band===0 && !resting(st,card,now) &&
+    .filter(({card,unseen,band})=>unseen || learning && !!lessonStage(st,card,now) && !needsMeaning(st,card) || band===0 && !resting(st,card,now) &&
       (evidenceFor(st,card).missed ?? st.wordReview[keyFor(card)]?.missed))
     .map(row=>row.card);
 }
@@ -167,7 +169,7 @@ export function verbVocabulary(st,now=Date.now()){
 export function placeWords(st,cards,level,now=Date.now()){
   if(!['known','mastered','clear'].includes(level))throw new RangeError('Niveau inconnu');
   const changes=new Map();
-  const fields=['known','mastered','knownDue'];
+  const fields=['known','mastered','knownDue','verify'];
   const read=row=>fields.map(k=>row[k]);
   for(const card of cards){
     if(card.base || card.contextOnly)continue;

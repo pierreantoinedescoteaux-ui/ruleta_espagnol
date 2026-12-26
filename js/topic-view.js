@@ -14,7 +14,8 @@ import { scenarioStatus } from './scenario-progress.js';
 import { mountRelatedBooks } from './related-books.js';
 import { flowForms } from './flow.js';
 import { dialogueReady, topicForms } from './verb-prep.js';
-import { expressPicker, shell, bookEntry, openFree, verbNudge } from './free.js';
+import { lessonStage } from './word-lesson.js';
+import { openExpress, expressPicker, shell, bookEntry, openFree, verbNudge } from './free.js';
 
 function node(parent,tag,text,cls=''){
   const el=document.createElement(tag);
@@ -164,8 +165,10 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
       ? visible.flatMap(g=>g.words.map(item=>item.card)).filter(c=>c.wave===155 || c.wave===157) : [];
     if(additions.length)button(page,'Pratiquer les ajouts · '+additions.length,()=>{
       // A manual subset shares word history and leaves the unit bookmark alone.
-      const study=practicePack({title:pack.title,items:pack.items},pack.id);
       dialog.close();
+      if(additions.some(c=>lessonStage(st,c)))
+        return openExpress(additions,'learn',st,save,{title:pack.title});
+      const study=practicePack({title:pack.title,items:pack.items},pack.id);
       openFree(pack.id,st,save,'words',{...study,practiceItems:additions,
         rows:filteredLines(study,additions,[]),social:[]},{manual:true,level:0});
     },'quiz-next category-additions');

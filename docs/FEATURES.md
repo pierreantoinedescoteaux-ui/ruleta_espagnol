@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Rumbo 1.64.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Rumbo 1.65.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -339,3 +339,9 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R176. One independently produced meaning per reply across the guided Cali route, sentence and dialogue. Count distinct senses separately. Exclude known combinations and resting targets from automatic practice, including stale misses, favourites and resumed queues. Keep explicit replay available.
 - R177. Check the entire form in the intended slot before blaming conjugation. On a French prompt, an identifiable different verb may need lexical review. A visible infinitive, a known alternative and an ambiguous form prove no lexical failure. In a strict exercise a different verb can still miss the prompt. This supersedes the older assumption that every such miss should count against grammar.
 - R178. Use real, identifiable close substitutions first in Mots proches. Respect the current filters, due dates, private entries and reviewed alternatives. Include both meanings in a personal comparison. Retire that priority after independent recovery. Only keep a bounded list of IDs on the learner’s device and in their backup.
+
+## Word lessons · 1.65.0
+
+- R179. Keep the Mots panel compact. Show the current theme, progress, a primary lesson and available review. Retain the standalone quiz, recall, guided path, lookalikes, verb meanings, chapters and library one disclosure away. This replaces the old primary quiz in R153 and R162.
+- R180. A default lesson introduces up to four new meanings at once. Follow recognition with two independent productions. During the introduction ✓ requests one verification and ✓✓ keeps the existing mastery shortcut. This refines R140 and R171. Skip without a penalty, bring back misses, stop at the question cap and retain unfinished learning across reload.
+- R181. Use the same word lesson for colours, infinitives, filtered new words, word challenges and vocabulary goals. Add context for an identifiable target. Preserve the distinction between lexical evidence, recognition and conjugation. In guided units offer a second recall before moving to the next activity. Keep a direct way forward.

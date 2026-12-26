@@ -70,3 +70,19 @@
 .word-home .word-chapters button {background:transparent;text-align:left;color:var(--plum);font-size:15px}
 .word-contrast {background:#fff0ce;color:#612e24;padding:10px 12px;border-radius:12px;margin:8px 0;line-height:1.35;font-size:17px}
 .word-contrast b {display:block;font-size:14px;color:#873c27}
+
+/* The active theme and the next two actions stay above the optional tools. */
+.word-home .word-heading {gap:12px}
+.word-home .word-heading .word-current {flex:1}
+.word-home .word-heading button.verb-select {width:auto;flex:0 0 auto}
+.word-home .word-more {border-top:1px solid #dbcfc2}
+.word-more>summary {display:flex;justify-content:space-between;align-items:center;min-height:46px;list-style:none;cursor:pointer;font-weight:900;color:var(--teal);padding:0 4px}
+.word-more>summary::-webkit-details-marker {display:none}
+.word-more>summary::after {content:'＋';font-size:20px}
+.word-more[open]>summary::after {content:'−'}
+.word-home .word-more>*+* {margin-top:8px}
+.word-home .word-more>.word-routes {margin-top:0}
+.word-home .word-message:empty,.word-home .word-review[hidden] {display:none}
+.word-home .word-theme .word-review {background:#def3ee;color:#07584e}
+.word-home .word-more .word-similar {background:#ffe1ca;color:#73351f}
+.word-home .word-more .word-chapters {margin-bottom:6px}

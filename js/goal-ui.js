@@ -67,7 +67,7 @@ function startWords(st,save,plan){
     a.tier-b.tier || Number(b.id===st.settings.wordTheme)-Number(a.id===st.settings.wordTheme))[0];
   if(!row)return byId('memory-play').click();
   const cards=row.fresh.length?row.fresh:newTargets(st,row.available);
-  if(cards.length)openExpress(cards,'words',st,save,{...row,back:()=>byId('goal-open').click()});
+  if(cards.length)openExpress(cards,'learn',st,save,{...row,back:()=>byId('goal-open').click()});
   else openWordReview(st,save,row.available.slice(0,roundLength(st.settings)),row.title);
 }
 

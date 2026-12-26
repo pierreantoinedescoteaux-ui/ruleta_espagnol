@@ -92,8 +92,10 @@ export function unknownAnswer(result){
   return Object.assign(result,{unknown:true});
 }
 
-export function assessTurn({type,row,card,produced},text,st) {
+export function assessTurn({type,row,card,produced,context},text,st) {
   if(type==='recall'){
+    // Saying the exact displayed sentence also fills its lexical gap.
+    if(context?.gap && phrase(context.example)===phrase(text))return recallResult(card.es,card);
     const recall=recallResult(text,card);
     // A learner can answer a word prompt with its complete example. Retain
     // the existing stricter policy for cloze pronouns and prepositions.
@@ -296,7 +298,7 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
   }
   if(type==='recall'){
     recordWord(st,card,right ? (assisted?'guided':'recalled') :
-      text?.trim() && !assisted ? 'miss' : 'help',Date.now(),!!result.example || !!(wordCue(card).full && phrase(text)===phrase(model)));
+      text?.trim() && !assisted ? 'miss' : 'help',Date.now(),!!task.context || !!result.example || !!(wordCue(card).full && phrase(text)===phrase(model)));
   } else if(type==='words' || (type==='gap' && !row.inf)){
     recordWord(st,card,right?(assisted?'guided':'seen'):'miss');
   }

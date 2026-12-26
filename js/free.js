@@ -19,6 +19,7 @@ import { pathNudge } from './path.js';
 import { newTargets, expressRate, skipKnown, makePass, selectBatch, readPass, savePass, markPass, passResult, showStudyPage, studyHelp } from './guided-pass.js';
 import { rememberTopic } from './next-step.js';
 import { roundLength } from './rounds.js';
+import { lessonBatch, lessonStage, wordLesson, wordContext } from './word-lesson.js';
 import { wordCue, showGap, progressiveHint } from './word-cue.js';
 import { memoryGroups, memoryPack } from './memory.js';
 import { mountRelatedBooks } from './related-books.js';
@@ -368,7 +369,7 @@ export function expressPicker(parent,cards,st,save,close){
   toggle.setAttribute('aria-expanded','false');
   const row=add(menu,'div','');
   row.hidden=true;
-  for(const [mode,label] of [['words','Quiz'],['recall','De mémoire']]){
+  for(const [mode,label] of [['learn','Apprendre'],['words','Quiz seul'],['recall','De mémoire']]){
     button(row,label,()=>{
       const available=newTargets(st,cards);
       if(!available.length){menu.remove();return}
@@ -380,9 +381,12 @@ export function expressPicker(parent,cards,st,save,close){
 }
 
 export function openExpress(cards,mode,st,save,subject){
-  const batch=pairIntroductions(shuffle(cards)).slice(0,roundLength(st.settings));
+  const learn=mode==='learn';
+  const batch=learn?lessonBatch(st,cards,shuffle):pairIntroductions(shuffle(cards)).slice(0,roundLength(st.settings));
+  if(!batch.length)return subject?.back?.();
   const custom=memoryPack(st,batch,subject?.title || 'Nouveaux mots');
-  return openFree(custom.id,st,save,mode,{...custom,rows:[],social:[],express:cards,subject},{manual:true});
+  return openFree(custom.id,st,save,learn?'words':mode,
+    {...custom,rows:[],social:[],express:cards,subject,lesson:learn && wordLesson(st,batch)},{manual:true});
 }
 
 // Small lookalike groups use the same introduction, graded choices, speech,
@@ -406,6 +410,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     dialog.addEventListener('cancel',e=>{e.preventDefault();dialog.close();back()});
   }
   const express=pack.express;
+  let lesson=pack.lesson;
   let rate=1;
   const performer=batches.find(b=>b.reward && b.unit===id);
   if(performer)dialog.style.setProperty('--performer','url("assets/topics/'+performer.art+'.webp")');
@@ -439,7 +444,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     progress.resumePass?.(carry.level);
     flow.configure(filters());
   }
-  let group=express ? makePass(initial,pack.practiceItems.slice(),0) : carry && readPass(st,id,progress.scope(),initial);
+  let group=lesson ? null : express ? makePass(initial,pack.practiceItems.slice(),0) : carry && readPass(st,id,progress.scope(),initial);
   let unlocked=0;
   function announce(){
     if(!unlocked)return;
@@ -543,8 +548,8 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
   if(express){
     dialog.classList.add('express-round');
     if(pack.contrast)dialog.classList.add('contrast-round');
-    queue=group.cards.slice();
-    limit=queue.length;
+    queue=lesson ? [] : group.cards.slice();
+    limit=lesson ? lesson.length() : queue.length;
     speedLabel.textContent='×1';
   }
   const prepared=new Set();
@@ -575,6 +580,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     changeMode('talk',[],[],{scenario:def});
   }
   function changeMode(next,cards=[],selection=[],plan=null){
+    lesson=null;
     chosenScene=plan?.scenario;
     restoring=false;
     flow.selectModes(selection);
@@ -689,13 +695,17 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       else if(count.n===1 && seriesSize()===1 && task.type==='words' && solved &&
           outcome==='right' && reviewFormat(st,task.card)==='recall')limit=2;
     }
-    if(!group && count.n>=seriesSize() && !count.check){
+    if(lesson){
+      lesson.answer(task.card,task.targetOutcome || outcome);
+      limit=lesson.length();
+    }
+    if(!lesson && !group && count.n>=seriesSize() && !count.check){
       count.check=flow.paceCheck(mode);
       if(count.check)limit=count.n+1;
     }
     controls.progress(count.n,Math.max(count.n,seriesSize()),count.right);
     // Switching modes while reading feedback starts a fresh series next time.
-    if(count.n<seriesSize())return null;
+    if(lesson ? lesson.next() : count.n<seriesSize())return null;
     counts.delete(mode);
     return count;
   }
@@ -740,7 +750,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     // session, and the lifetime scenario score is not this run's accuracy.
     const poor=talk ? gate.outcome==='miss' : reviewFirst(right,n,st.settings.paceBand);
     if(express){
-      const missed=[...gate.missed],remaining=newTargets(st,express);
+      const missed=[...gate.missed],remaining=lesson?[]:newTargets(st,express);
       const practiced=[...gate.cards].filter(c=>!gate.missed.has(c) && !needsMeaning(st,c));
       let first=true;
       function next(label,run){
@@ -749,6 +759,26 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         first=false;
       }
       const repair=()=>next('Revoir mes erreurs · '+missed.length,()=>openWordReview(st,save,missed,'Révision',null,back));
+      if(lesson){
+        const pending=lesson.pending();
+        const rest=express.filter(c=>!lesson.cards.includes(c) && lessonStage(st,c));
+        const retry=pending.some(c=>lessonStage(st,c)!=='context');
+        if(retry)next('Reprendre · '+pending.length,()=>openExpress(express,'learn',st,save,pack.subject));
+        if(rest.length || !retry && pending.length){
+          next(retry?'Passer aux mots suivants':'Suite · '+Math.min(4,rest.length+pending.length),
+            ()=>openExpress(retry?rest:express,'learn',st,save,pack.subject));
+        }else if(pack.subject?.onward && !retry)pack.subject.onward(next,'learn');
+        if(pack.subject?.finish)next(pack.subject.finish.label,pack.subject.finish.run);
+        if(pack.subject?.infinitives){
+          const inf=transferInfinitive(st,[...gate.produced].filter(c=>!lessonStage(st,c)));
+          if(inf)next('Conjuguer · '+inf,()=>document.dispatchEvent(new CustomEvent('studyform',{detail:{inf}})));
+        }
+        if(pack.subject?.guided)next('Parcours du thème',pack.subject.guided);
+        next('Terminer',()=>back?.());
+        summary.addEventListener('close',()=>{if(dialog.open)dialog.close()},{once:true});
+        summary.showModal();
+        return;
+      }
       if(poor && missed.length)repair();
       if(pack.contrast){
         if(practiced.length)next('De mémoire · '+practiced.length,()=>{
@@ -803,7 +833,11 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     const suggested=step && (words || (!focus && !gate.repairs.size && !(route && mode==='gap') &&
       stageSuggestion({mode,correct:right,total:n,distinct:gate.produced.size,
         talk:step.mode==='talk',full:step.mode==='full',band:st.settings.paceBand})));
-    const end=talk || !suggested && (words || mode==='full' && planned) && (!result || result.passed);
+    // A guided word pass can continue to the authored dialogue on request.
+    // Otherwise give new or missed meanings a second unaided retrieval first.
+    const consolidate=group && !manual && !group.repair && mode==='recall' && result.passed
+      ? group.cards.filter(c=>['recall','repair'].includes(lessonStage(st,c))) : [];
+    const end=talk || !consolidate.length && !suggested && (words || mode==='full' && planned) && (!result || result.passed);
     const lastLevel=talk?dialogueLevel:progress.info().level;
     const more=talk && gate.unused?.length && flow.continueBatch(gate.unused,
       [...(planned.tried || []),planned.cards[0]]);
@@ -923,10 +957,14 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       const missed=gate.missed.size?[...gate.missed]:[...gate.cards];
       option(gate.missed.size?'Revoir mes erreurs':'Réviser les mots',()=>changeMode(mode,missed,[],{retry:true}));
     }
+    if(consolidate.length)option('Deuxième rappel · '+consolidate.length,()=>{
+      const cards=shuffle(consolidate);
+      changeMode('recall',cards,[],{group:makePass('recall',cards,group.level,group.all,true)});
+    },true);
     if(suggested)option(flowModes[step.mode].label,()=>{
       if(group && step.mode==='recall')step.group=makePass('recall',step.cards,group.level);
       changeMode(step.mode,step.cards,[],step);
-    },words && !manualFocus && (group ? result.passed : !weakRound));
+    },!consolidate.length && words && !manualFocus && (group ? result.passed : !weakRound));
     if(words && flow.remainingWords().length)
       option('Rester · '+flowModes[mode].label,()=>batch(mode));
     if(words && (!group ? !weakRound : result.passed) && gate.missed.size && !focus)
@@ -1004,19 +1042,29 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
   }
   function knownEnd(){
     panel.replaceChildren();
+    if(lesson && lesson.pending().length){
+      const rest=express.filter(c=>!lesson.cards.includes(c) && lessonStage(st,c));
+      add(panel,'p','Mots passés · progression inchangée.');
+      if(rest.length)button(panel,'Mots suivants',()=>{
+        dialog.close();
+        openExpress(rest,'learn',st,save,pack.subject);
+      },'quiz-next');
+      button(panel,'Terminer',()=>{dialog.close();back?.()},'quiz-back');
+      return;
+    }
     add(panel,'p','Ces mots sont déjà connus. Ils reviendront en révision.');
     const fresh=newTargets(st,express || pack.practiceItems || progress.scope().cards);
     if(fresh.length)button(panel,'Nouveaux mots',()=>{
       if(express){
         dialog.close();
-        openExpress(fresh,mode,st,save,pack.subject);
+        openExpress(fresh,lesson?'learn':mode,st,save,pack.subject);
       }else{
         const scope=progress.scope();
         const cards=selectBatch(st,{...scope,cards:fresh});
         changeMode('words',cards,[],{group:makePass('words',cards,scope.level)});
       }
     },'quiz-next');
-    if(!fresh.length && pack.subject?.onward)pack.subject.onward((label,fn)=>button(panel,label,()=>{dialog.close();fn()},'quiz-next'),mode);
+    if(!fresh.length && pack.subject?.onward)pack.subject.onward((label,fn)=>button(panel,label,()=>{dialog.close();fn()},'quiz-next'),lesson?'learn':mode);
     if(pack.nextGroup)button(panel,'Autre groupe',()=>{dialog.close();pack.nextGroup()},'quiz-next');
     button(panel,'Terminer',()=>dialog.close(),fresh.length?'quiz-back':'quiz-next');
   }
@@ -1034,6 +1082,27 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       controls.setMode(mode);
       keep=false;
     }
+    if(lesson && !keep){
+      const next=lesson.next();
+      if(!next){
+        if(counter().n)return advance(counter());
+        return knownEnd();
+      }
+      if(lesson.cards.some(c=>needsMeaning(st,c)) &&
+        showStudyPage(panel,makePass('words',lesson.cards,0),st,save,()=>ask(),null,true)){
+        task=undefined;
+        showProgress();
+        return;
+      }
+      const stage=lesson.stage(next);
+      const type=stage==='quiz'?'words':'recall';
+      task=flow.next(type,next);
+      task.checkKnown=stage==='check';
+      if(stage==='context')task.context=wordContext(next);
+      limit=lesson.length();
+      controls.setMode(task.type);
+      assisted=false;
+    }
     if(group && !keep && skipKnown(group,st)){
       queue=group.cards.slice(group.cursor);
       limit=group.cards.length;
@@ -1041,6 +1110,9 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       save();
       if(!queue.length){
         if(limit)return advance(counter());
+        const checks=group.all.filter(c=>lessonStage(st,c)==='check');
+        if(checks.length && mode==='words')
+          return changeMode('recall',checks,[],{group:makePass('recall',checks,group.level)});
         group=planned=null;
         return knownEnd();
       }
@@ -1049,7 +1121,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     if(group && !keep && (express ? queue.length && (pack.contrast || needsMeaning(st,queue[0])) : group.cursor===0) && showStudyPage(panel,group,st,save,()=>{
       if(!express){progress.placement?.();save()}
       ask();
-    },pack.personalPair)){
+    },pack.personalPair,!express && !manual)){
       task=undefined;
       showProgress();
       return;
@@ -1059,7 +1131,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       if(!turn)return;
       task=flow.scheduled(turn);
       assisted=!!journey.state.aided;
-    }else if(!keep){
+    }else if(!keep && !lesson){
       const check=counter().check;
       task=flow.next(mode,check || queue.shift(),!!check || planned?.retry,adaptive);
       if(check)task.paceCheck=true;
@@ -1165,17 +1237,20 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     const {type,card,row}=task;
     const whole=type==='full',production=whole || type==='recall' || (type==='gap' && row.options.length===1);
     const context=row?.aim || targetLabel(card);
-    const eyebrow=journey ? task.section : task.paceCheck ? 'Encore un essai' : task.scheduled ? 'Rappel · '+flowModes[type].label : row?.aim || (mode==='mix'?flowModes[type].label:context);
+    const eyebrow=lesson ? (type==='words'?'Quiz':task.checkKnown?'Vérification':task.context?.infinitive?'Quel verbe à l’infinitif ?':task.context?'En contexte':'De mémoire') :
+      journey ? task.section : task.paceCheck ? 'Encore un essai' : task.scheduled ? 'Rappel · '+flowModes[type].label : row?.aim || (mode==='mix'?flowModes[type].label:context);
     const title=add(panel,'div',eyebrow,'quiz-label');
     title.tabIndex=-1;
     title.focus({preventScroll:true});
     if(task.fallback)add(panel,'small',task.fallback);
     const cue=wordCue(card);
     if(journey)journey.prompt(panel,task);
-    const prompt=add(panel,'h2',task.intent || row?.fr || cue.prompt);
+    const prompt=add(panel,'h2',task.context?.translation || task.intent || row?.fr || cue.prompt);
+    if(task.context?.infinitive)add(panel,'p',cue.prompt,'lesson-verb');
+    if(task.context?.gap)showGap(panel,task.context);
     let promptClosed=false;
-    if(production)promptGloss(prompt,row?.es || cue.full || card.es,{card,onHelp:hit=>{
-      if(!promptClosed && promptHelp(st,save,task,hit)){assisted=true;journey?.markHelp()}
+    if(production)promptGloss(prompt,task.context?.example || row?.es || cue.full || card.es,{card,onHelp:hit=>{
+      if(!promptClosed && (promptHelp(st,save,task,hit) || task.context?.infinitive && hit.inf===card.es)){assisted=true;journey?.markHelp()}
     }});
     let line;
     if(!row && cue.gap){
@@ -1267,6 +1342,11 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
           choices[i].click();
         },'es',auto,{targets:options.flatMap(o=>[o,row.before+o+row.after])})};
       }
+      if(lesson)button(work,'Passer ce mot',()=>{
+        if(marked)return;
+        lesson.skip(task.card);
+        ask();
+      },'lesson-skip');
       bind(true);
     }
 
@@ -1320,7 +1400,8 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         add(note,'s',text).lang='es';
         if(!row)showContrast(feedback,text,card.es,st.notebook?.cards);
       }
-      const sample=!journey && !row && !result.example && !cue.full && feedbackExample(st,card);
+      if(task.context?.gap)panel.querySelector('.word-gap')?.remove();
+      const sample=task.context || (!journey && !row && !result.example && !cue.full && feedbackExample(st,card));
       const second=row?row.reply:sample.example;
       if(second && second!==model){
         add(feedback,'strong',second).lang='es';

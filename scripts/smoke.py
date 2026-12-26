@@ -2557,8 +2557,10 @@ def cadencia(page,url):
     page.click('#memory-open')
     assert page.locator('.memory-discover button').all_text_contents()==['+ 5 mots','+ 10 mots']
     page.click('.memory-discover button:first-child')
-    page.wait_for_selector('.free-round .new-cue')
-    assert page.locator('.free-round .flow-compose').get_attribute('aria-pressed')=='true'
+    page.wait_for_selector('.free-round .pass-preview')
+    assert page.locator('.pass-preview b').count()==4
+    page.click('.study-ready')
+    page.wait_for_selector('.free-round .quiz-choices')
     page.click('.free-round header [aria-label=Fermer]')
     exit_subject(page)
     page.click('#memory-open')
@@ -3317,7 +3319,7 @@ def guided_pass(page,url):
         meanings.update(entries)
         page.click('.study-ready')
     assert len(meanings)==8
-    for mode in ['words','recall']:
+    for phase,mode in enumerate(['words','recall','recall']):
         used=set()
         for i in range(8):
             page.wait_for_selector(f'.free-round section[data-task="{mode}"]')
@@ -3350,7 +3352,7 @@ def guided_pass(page,url):
             page.reload()
             page.click('#next-step')
             assert '8 / 8' in page.inner_text('.round-result')
-        expected='De mémoire' if mode=='words' else 'Dialogue'
+        expected=['De mémoire','Deuxième rappel · 8','Dialogue'][phase]
         assert page.inner_text('.round-summary .quiz-next')==expected
         page.click('.round-summary .quiz-next')
         page.wait_for_selector('.round-summary',state='detached')
@@ -4050,7 +4052,9 @@ def familiar_words(page,url):
     if key!=marked:assert not data['evidence'][key].get('known')
     assert marked not in data['wordReview']
     current=next(iter(data['settings']['activePasses'].values()))
-    assert len(current['cards'])==7 and marked not in current['all'] and current['cursor']==0
+    assert len(current['cards'])==7 and marked not in current['cards'] and current['cursor']==0
+    # R180. The single-check word skips the quiz, then gets one retrieval.
+    assert marked in current['all'] and data['evidence'][marked]['verify']
 
 
 def category_wave(page,url):
@@ -4073,11 +4077,12 @@ def category_wave(page,url):
         assert button.inner_text().endswith('· '+str(size)),button.inner_text()
         assert button.bounding_box()['height']>=44
         button.click()
-        assert page.inner_text('.flow-subset').endswith(str(size)+' fiches')
+        page.wait_for_selector('.express-round .pass-preview')
         words=page.evaluate("""async i=>(await import('./js/catalog.js')).topics[i].items
             .filter(c=>c.wave===155).map(c=>c.es+' · '+c.fr)""",group)
-        cue=page.inner_text('.free-round .new-cue')
-        assert any(w in cue for w in words),cue
+        cues=page.locator('.pass-preview>div:has(b)').evaluate_all(
+          "rows=>rows.map(r=>r.querySelector('b').textContent+' · '+r.querySelector('span').textContent)")
+        assert len(cues)==min(size,4) and set(cues)<=set(words),cues
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     page.context.set_offline(False)
 
@@ -4443,6 +4448,7 @@ def shared_mastery(page,url):
     page.goto(url+'#accueil')
     page.click('#memory-play')
     assert page.locator('.word-home').evaluate('n=>n.scrollWidth<=n.clientWidth')
+    page.click('.word-more>summary')
     page.click('.word-library')
     page.click('.words-view [data-view="unseen"]')
     page.fill('.words-tools input','correr')
@@ -4460,6 +4466,7 @@ def shared_mastery(page,url):
     page.reload()
     page.click('#memory-play')
     practice_filter(page,'word-unit','run',root='.word-home')
+    page.click('.word-more>summary')
     page.click('.word-guided')
     page.wait_for_selector('.free-round .pass-preview')
     assert 'correr' not in page.locator('.pass-preview b').all_text_contents()
@@ -4532,6 +4539,7 @@ def practice_routes(page,url):
     page.reload()
     page.click('#memory-play')
     assert page.input_value('#word-unit')=='theme-25'
+    page.click('.word-more>summary')
     page.click('.word-infinitives')
     page.wait_for_selector('.free-round')
     assert 'Sens des verbes' in page.inner_text('.free-round header')
@@ -4648,6 +4656,7 @@ def lookalikes(page,url):
     page.reload()
     page.click('#tabs [data-v=lexicon]')
     page.click('.lex-learn')
+    page.click('.word-more>summary')
     page.click('.word-similar')
     assert sorted(page.locator('.pass-preview b').all_text_contents())==['llegar','llevar']
     page.click('.study-ready')
@@ -4692,6 +4701,7 @@ def lookalikes(page,url):
     assert panel.locator('[data-option=run]').get_attribute('data-state')=='exclude'
     assert panel.locator('[data-option=theme-25]').is_checked()
     panel.locator('.cancel').click()
+    page.click('.word-more>summary')
     page.click('.word-library')
     page.click('.words-view [data-view="all"]')
     page.click('.words-toggle')
@@ -4782,7 +4792,9 @@ def village(page,url):
         next_button.wait_for()
         assert ('salento' in stored()['album']['earned'])==(i>=2)
         next_button.click()
-    page.locator('.round-result').get_by_text('Mon voyage',exact=True).click()
+    # The challenge now continues into production even after the unlock.
+    page.wait_for_selector('.free-round .free-say input')
+    page.click('.express-round .shell-back')
     card('salento')
     touch(.31,.45)
     page.click('.voyage-pin')
@@ -4897,6 +4909,7 @@ def personal_practice(page,url):
     page.set_viewport_size({'width':320,'height':640})
     page.click('#tabs [data-v=lexicon]')
     page.click('.lex-learn')
+    page.click('.word-more>summary')
     assert 'À revoir' in page.inner_text('.word-similar')
     assert page.locator('.word-similar').evaluate('b=>b.clientWidth>=b.scrollWidth && b.offsetHeight>=44')
     page.click('.word-similar')
@@ -4908,7 +4921,83 @@ def personal_practice(page,url):
     assert page.evaluate("!Object.keys(JSON.parse(localStorage['ruleta.v1']).items).length")
 
 
-CHECKS = [personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def word_learning(page,url):
+    page.set_viewport_size({'width':320,'height':716})
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+      settings:{autoMic:false,sound:false,autoplay:false,advanceSeconds:0,wordTheme:'theme-25',wordThemes:['theme-25']}})""")
+    page.goto(url)
+    page.click('#memory-play')
+    assert page.inner_text('.word-fast')=='Apprendre'
+    assert not page.is_visible('.word-quiz') and not page.is_visible('.word-similar')
+    assert page.locator('.word-home').evaluate('n=>n.scrollWidth<=n.clientWidth')
+    page.click('.word-fast')
+    def preview():
+        page.wait_for_selector('.pass-preview')
+        return page.locator('.pass-preview>div:has(b)').evaluate_all(
+           "rows=>rows.map(r=>[r.querySelector('span').textContent,r.querySelector('b').textContent,r.querySelector('.place-word').dataset.knownKey])")
+    shown=preview()
+    assert len(shown)==4
+    (known,_,one),(master,_,two),*learning=shown
+    page.locator('.pass-preview .place-word').first.click()
+    page.locator('.pass-preview .master-word').nth(1).click()
+    page.click('.study-ready')
+    words={fr:es for fr,es,_ in shown}
+    def data():
+        return page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+    def answer():
+        fr=page.inner_text('.free-round h2')
+        assert fr!=master
+        es=words[fr]
+        if page.is_visible('.free-round .quiz-choices'):
+            assert fr!=known
+            page.locator('.quiz-choices').get_by_text(es,exact=True).click()
+        else:
+            page.fill('.free-round form input',es)
+            page.click('.free-round form button[type=submit]')
+        page.locator('.free-round .quiz-next').filter(has_text='Continuer').first.click()
+    for i in range(2):
+        assert page.is_visible('.free-round .quiz-choices')
+        answer()
+    # Recognition survives leaving and the next round still requires production.
+    assert all(data()['evidence'][k].get('recognized') for _,_,k in learning)
+    page.reload()
+    page.click('#memory-play')
+    assert page.inner_text('.word-fast')=='Continuer'
+    page.click('.word-fast')
+    if page.is_visible('.pass-preview'):
+        # New cards may fill the seat freed by the mastered card.
+        for _,_,key in preview():
+            assert key not in [one,two,*[k for _,_,k in learning]]
+        for mark in page.locator('.pass-preview .master-word').all():mark.click()
+        page.click('.study-ready')
+    for i in range(5):
+        assert page.is_visible('.free-round form input')
+        answer()
+    history=data()['evidence']
+    assert history[one]['wordRun']==1 and not history[one].get('verify')
+    assert history[two]['mastered'] and not history[two].get('wordRun')
+    assert all(history[k]['wordRun']==2 for _,_,k in learning)
+    if page.is_visible('.free-round .word-gap'):
+        assert page.inner_text('.free-round .quiz-label').lower()=='en contexte'
+        page.click('.lesson-skip')
+    page.reload()
+    page.click('#memory-play')
+    page.click('.word-more>summary')
+    assert page.is_visible('.word-quiz') and page.is_visible('.word-guided')
+    page.click('.word-infinitives')
+    verbs=preview()
+    assert len(verbs)==4
+    assert not any(' ' in es for _,es,_ in verbs)
+    page.click('.study-ready')
+    page.wait_for_selector('.quiz-choices')
+    assert not data()['items']
+    page.click('.free-round .shell-back')
+    page.click('.word-more>summary')
+    page.click('.word-quiz')
+    assert len(preview())>0
+
+
+CHECKS = [word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

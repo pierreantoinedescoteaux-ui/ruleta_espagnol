@@ -4,6 +4,7 @@ import { goalWord } from './goal-words.js';
 import { memorySnapshot, memoryPack, reviewableWords } from './memory.js';
 import { multiSelect, accepts, valid } from './filter-menu.js';
 import { shell, openExpress, openFree, openSimilar } from './free.js';
+import { lessonStage } from './word-lesson.js';
 import { newTargets } from './guided-pass.js';
 import { openTopicById, topicEntry } from './topics.js';
 import { unitPath, chapters } from './unit-path.js';
@@ -21,8 +22,14 @@ export function wordShelves(st){
     const available=newTargets(st,words);
     const progress=progression(topic,st);
     const rank=c=>progress.rankOf?.(c) || 1;
-    const tier=available.reduce((n,c)=>Math.min(n,rank(c)),4);
-    return {id,title,city,tier,words,fresh:available.filter(c=>rank(c)===tier)};
+    const pending=words.filter(c=>{
+      const stage=lessonStage(st,c);
+      return stage && stage!=='new';
+    });
+    const tier=[...pending,...available].reduce((n,c)=>Math.min(n,rank(c)),4);
+    const freshTier=available.reduce((n,c)=>Math.min(n,rank(c)),4);
+    return {id,title,city,tier,words,pending:pending.filter(c=>rank(c)===tier),
+      fresh:available.filter(c=>rank(c)===freshTier),start:available.filter(c=>rank(c)===tier)};
   });
 }
 
@@ -56,20 +63,21 @@ export function conversationMenu(host,rows,open){
 
 // Introduce the foundations of a new topic before expanding advanced
 // vocabulary on a shelf already visited. Explicit choices always win.
+const hasWork=row=>row?.pending?.length || row?.fresh?.length;
 export function firstShelf(rows){
-  return rows.filter(r=>r.fresh.length).sort((a,b)=>a.tier-b.tier)[0];
+  return rows.filter(hasWork).sort((a,b)=>a.tier-b.tier)[0];
 }
 
 // Keep one coherent theme per round. If it runs out, take the next
 // foundation on the path inside the learner's selection.
 export function shelfPlan(rows,settings){
   const ids=rows.map(r=>r.id);
-  const legacy=rows.find(r=>r.id===settings.wordTheme && r.fresh.length);
+  const legacy=rows.find(r=>r.id===settings.wordTheme && hasWork(r));
   const include=valid(settings.wordThemes ?? legacy?.id,ids);
   const exclude=valid(settings.wordOmit,ids);
   const scoped=rows.filter(r=>accepts(id=>r.id===id,include,exclude));
   const recent=scoped.find(r=>r.id===settings.wordTheme);
-  const pick=recent?.fresh.length ? recent : firstShelf(scoped) || recent || scoped[0];
+  const pick=hasWork(recent) ? recent : firstShelf(scoped) || recent || scoped[0];
   return {include,exclude,scoped,pick};
 }
 export function shelfCounts(rows,inventory){
@@ -90,22 +98,26 @@ export function openWordHome(st,save,memory){
       <progress aria-label="Mots vus"></progress>
     </div>
     <section class="word-theme">
-      <div class="word-heading"><span>Prochaine étape</span><select id="word-unit" aria-label="Thèmes"><option value="">Thèmes</option></select></div>
-      <button class="word-current"><span></span><small></small></button>
+      <div class="word-heading">
+        <button class="word-current"><span></span><small></small></button>
+        <select id="word-unit" aria-label="Thèmes"><option value="">Thèmes</option></select>
+      </div>
       <button class="quiz-next word-fast">Apprendre</button>
+      <button class="word-review">Réviser</button>
+    </section>
+    <details class="word-more">
+      <summary>Autres options</summary>
       <div class="word-routes">
+        <button class="word-quiz">Quiz seul</button>
         <button class="word-recall">De mémoire</button>
         <button class="word-guided">Parcours guidé</button>
+        <button class="word-similar">Mots proches</button>
       </div>
-    </section>
-    <div class="word-routes word-tools">
-      <button class="word-review">Réviser</button>
-      <button class="word-similar">Mots proches</button>
-    </div>
-    <div class="word-message" role="status"></div>
-    <details class="word-chapters"><summary>Progression par chapitre</summary></details>
-    <button class="word-infinitives">Sens des verbes <span aria-hidden="true">›</span></button>
-    <button class="word-library">Voir le lexique <span aria-hidden="true">›</span></button>`;
+      <button class="word-infinitives">Sens des verbes <span aria-hidden="true">›</span></button>
+      <button class="word-library">Voir le lexique <span aria-hidden="true">›</span></button>
+      <details class="word-chapters"><summary>Progression par chapitre</summary></details>
+    </details>
+    <div class="word-message" role="status"></div>`;
   const get=sel=>body.querySelector(sel);
   const field=get('#word-unit');
   for(const r of rows.slice().sort((a,b)=>a.title.localeCompare(b.title,'fr')))field.add(new Option(r.title,r.id));
@@ -123,10 +135,14 @@ export function openWordHome(st,save,memory){
   function express(row,mode){
     const {topic}=topicEntry(row.id,st);
     const talk=dialogueList(topic,progression(topic,st)).length>0;
-    openExpress(row.fresh,mode,st,save,{id:row.id,title:row.title,back,talk,guided:()=>guided(row),
+    const learn=mode==='learn';
+    const cards=learn?[...row.pending,...row.start]:row.fresh.length?row.fresh:row.pending;
+    openExpress(cards,mode,st,save,{id:row.id,title:row.title,back,talk,guided:()=>guided(row),
       onward(add,mode){
-        const {pick}=shelfPlan(wordShelves(st),st.settings);
-        if(pick?.fresh.length)add('Suite · '+pick.title,()=>express(pick,mode));
+        const shelves=wordShelves(st);
+        if(!learn)for(const r of shelves)r.pending=[];
+        const {pick}=shelfPlan(shelves,st.settings);
+        if(hasWork(pick))add('Suite · '+pick.title,()=>express(pick,mode));
         else add('Changer de thème',back);
       }});
   }
@@ -143,7 +159,7 @@ export function openWordHome(st,save,memory){
       const ids=local.map(r=>r.id);
       filter.refresh(ids);
       choose(ids,[]);
-      get('.word-chapters').open=false;
+      get('.word-chapters').open=get('.word-more').open=false;
       dialog.scrollTop=0;
     };
     get('.word-chapters').append(button);
@@ -157,12 +173,15 @@ export function openWordHome(st,save,memory){
     get('.word-totals progress').value=counts.seen;
     tagFeedback(dialog,{topic:pick?.id || '',mode:'words'});
     const fast=get('.word-fast'),current=get('.word-current');
-    const fresh=pick?.fresh.length || 0;
     get('.word-current span').textContent=pick?.title || 'Aucun thème sélectionné';
     get('.word-current small').textContent=pick ? chapters[pick.city]+'  ›' : 'Ajuste les filtres';
-    fast.disabled=get('.word-recall').disabled=!fresh;
+    const themeButton=get('.word-heading .verb-select');
+    themeButton.textContent=filter.active()?'Thèmes · '+scoped.length:'Thèmes';
+    themeButton.setAttribute('aria-label','Filtrer les thèmes · '+scoped.length);
+    fast.disabled=!hasWork(pick);
+    get('.word-quiz').disabled=get('.word-recall').disabled=!hasWork(pick);
     current.disabled=get('.word-guided').disabled=!pick;
-    fast.textContent=fresh?'Quiz · '+fresh+' à découvrir':'Aucun nouveau mot';
+    fast.textContent=fast.disabled?'Aucun nouveau mot':pick.pending.length?'Continuer':'Apprendre';
     if(pick){
       current.onclick=open(()=>{
         const home=openTopicById(pick.id,st,save);
@@ -170,13 +189,15 @@ export function openWordHome(st,save,memory){
         home.querySelector('header [aria-label="Fermer"]').onclick=leave;
         home.addEventListener('cancel',e=>{e.preventDefault();leave()});
       });
-      fast.onclick=open(()=>express(pick,'words'));
+      fast.onclick=open(()=>express(pick,'learn'));
+      get('.word-quiz').onclick=open(()=>express(pick,'words'));
       get('.word-recall').onclick=open(()=>express(pick,'recall'));
       get('.word-guided').onclick=open(()=>guided(pick));
     }
     const keys=new Set(scoped.flatMap(r=>r.words.map(c=>keyFor(c.source || c))));
     const eligible=c=>!filter.active() || keys.has(keyFor(c));
     const ready=reviewableWords(st,items.filter(eligible));
+    get('.word-review').hidden=!ready.length;
     get('.word-review').disabled=!ready.length;
     get('.word-review').textContent=ready.length?'Réviser · '+ready.length:'Rien à réviser';
     get('.word-review').onclick=open(()=>{

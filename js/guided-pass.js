@@ -38,6 +38,7 @@ export function threshold(settings,mode){
 }
 export function eligibleWord(st,c,mode,now=Date.now()){
   const e=evidenceFor(st,c);
+  if(e.verify && e.known && !e.mastered)return mode==='recall';
   return availableWord(st,c,now) && (!e.known || e.missed || mode==='recall');
 }
 
@@ -46,7 +47,7 @@ export function skipKnown(pass,st){
   const drop=new Set(pass.cards.slice(pass.cursor).filter(c=>!eligibleWord(st,c,pass.mode)));
   if(!drop.size)return false;
   pass.cards=pass.cards.filter(c=>!drop.has(c));
-  pass.all=pass.all.filter(c=>!drop.has(c));
+  pass.all=pass.all.filter(c=>!drop.has(c) || evidenceFor(st,c).verify);
   for(const c of drop)pass.assisted.delete(c);
   return true;
 }
@@ -131,7 +132,7 @@ export function passResult(pass,settings){
 
 // The study page is deliberately a separate response-free phase. Mark only
 // the page actually shown. A gloss in someone else's line is not that page.
-export function showStudyPage(parent,pass,st,save,ready,pair){
+export function showStudyPage(parent,pass,st,save,ready,pair,verify=false){
   const upcoming=pass.cards.slice(pass.cursor);
   if(pair && pass.compared)return false;
   const fresh=pair || upcoming.filter(c=>needsMeaning(st,c) && !knownCombination(st,c)).slice(0,4);
@@ -142,7 +143,7 @@ export function showStudyPage(parent,pass,st,save,ready,pair){
   block.className='pass-preview';
   const label=document.createElement('div');
   label.className='quiz-label';
-  label.textContent=pair?'À distinguer':'✓ Assez bien · ✓✓ Maîtrisé';
+  label.textContent=pair?'À distinguer':verify?'✓ Un rappel · ✓✓ Maîtrisé':'✓ Assez bien · ✓✓ Maîtrisé';
   block.append(label);
   for(const card of fresh){
     const cue=wordCue(card);
@@ -161,7 +162,13 @@ export function showStudyPage(parent,pass,st,save,ready,pair){
       audio.onclick=()=>{pauseVoice();speak(term,st.settings.rate)};
       row.append(audio);
     }
-    row.append(eyeButton(st,save,card),masteryButton(st,save,card));
+    const place=eyeButton(st,save,card);
+    if(verify)place.addEventListener('click',()=>{
+      const evidence=evidenceFor(st,card);
+      if(evidence.known && !evidence.mastered)evidence.verify=true;
+      save();
+    });
+    row.append(place,masteryButton(st,save,card));
     block.append(row);
     observe(st,card,'shown');
     if(pass.mode==='recall')pass.assisted.add(card);
