@@ -50,11 +50,14 @@ function objectives(t,st){
     click(){if(!this.disabled)this.onclick()}
   });
   const body=createElement('body');
-  globalThis.document={body,createElement};
+  const updates=[];
+  globalThis.document=Object.assign(new EventTarget(),{body,createElement});
+  document.addEventListener('wordschange',()=>updates.push(st.streak));
   t.after(()=>{delete globalThis.document});
   openObjectives(st);
   const nodes=n=>[n,...n.children.flatMap(nodes)];
   return {
+    updates,
     find:fn=>nodes(body).find(fn),
     press:label=>nodes(body).find(n=>n.textContent===label).click(),
     type(text){
@@ -78,6 +81,7 @@ test('punctuation cannot enable a written self-award, but numbers are valid resp
 
 test('copying a revealed objective on immediate retry gives neither solo nor context credit',t=>{
   const st=load(),ui=objectives(t,st);
+  st.settings.learningGoal={type:'level',band:'A1',by:'2099-12-31'};
   const task=competencies.find(t=>t.id==='a1-eau');
   ui.find(n=>n.children.some(c=>c.textContent==='Échanger')).click();
   ui.find(n=>n.dataset.item===task.id).click();
@@ -88,6 +92,8 @@ test('copying a revealed objective on immediate retry gives neither solo nor con
   const row=results(st,task.id);
   assert.equal(row.solo,0);
   assert.equal(row.help,2);
+  assert.deepEqual(ui.updates,[0,0]);
+  assert.equal(st.settings.objectives[task.id].firstPass,undefined);
   assert.ok(!passed(st,task.id));
   assert.deepEqual(st.evidence,{});
   assert.ok(!JSON.stringify(st).includes(task.model));
