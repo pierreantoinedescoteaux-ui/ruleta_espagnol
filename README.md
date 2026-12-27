@@ -1,5 +1,7 @@
 # Ruleta · Spanish practice for French speakers
 
+**[Rumbo 1.77.1 · Difficult words](docs/FEEDBACK-177.md#difficulty-flags--1771)** · Hold the flag for a hint. Tap to add extra memory practice. After three successful spaced recalls, normal scheduling resumes.
+
 **[Rumbo 1.77.0 · Finishing a unit](docs/FEEDBACK-177.md)** · Learn at your chosen pace, flag a hard word for later and follow your medal to the next stop.
 
 **[Rumbo 1.76.0 · Curriculum placement](docs/CURRICULUM-PLACEMENT.md)** · New subjects find a chapter and new cards enter an appropriate tier while saved progress stays intact.

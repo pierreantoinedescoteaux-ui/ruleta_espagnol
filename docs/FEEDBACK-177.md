@@ -1,5 +1,7 @@
 # Finishing a unit · plan and verification
 
+[Difficulty flags in 1.77.1](#difficulty-flags--1771) supersede the original manual-only behavior.
+
 Start from 1.76.0 (35596c3). Preserve saved tiers, XP, learning history and explicit review. Keep the first action relevant to the learner’s starting point.
 
 | Case | Observation | Outcome to verify |
@@ -77,3 +79,15 @@ The [initial integration run](test-runs/2026-12-27T170034Z-full.md) had three fa
 A synthetic installation upgraded from 1.76 to 1.77 with a Silver medal, tier assignments, XP, a roof pin, previous recall and a three-day streak. Tested offline launch and a real answer toward the daily goal, the transition to independent recall after the old quiz, optional chiva, placement exceptions, a mixed verb lesson, grammar resume and all 23 grammar map links.
 
 The [final full run](test-runs/2026-12-27T172436Z-full.md) passed 165 code suites and 104 mobile browser journeys on app revision `5cf283e`. If a release regression requires recovery, retain the current learner data, use the last working application sources from `35596c3` as a reference, check compatibility of the new evidence fields and publish a fresh cache version after verification. Never clear device storage as an update step.
+
+## Difficulty flags · 1.77.1
+
+The first release assumed people would revisit every difficult word to remove its reminder. Now a tap on the flag toggles extra memory practice in an expanded entry or a supported session summary. Hold to see the interval and progress. The flag overrides automatic suppression of familiar combinations, but ∞ still pauses it.
+
+The interval and removal threshold are distinct. Both live in **Réglages → Apprentissage et rappels → Espacer les révisions**. The default interval is three days. The default threshold is three successful scheduled productions of the target. Choose two, five or manual removal if that works better. An early retry, a choice, a passive mention or an accepted alternative for the target cannot complete a scheduled check of its exact form. An error or lookup on the target restarts the count. Those rules concern the extra reminder. Normal learning evidence remains separate. Existing flagged words start with zero qualifying recalls because earlier versions did not count these.
+
+A synthetic upgrade preserved the prior flag, five-day preference, streak, XP and Silver medal. Mobile Chromium verified touch and hold, tapping, offline reload and removal. Automated date changes exercise the scheduler. Only real follow-up can establish retention.
+
+## How far synonym grading extends
+
+The [encoder experiment](CONCEPT-PILOT.md) tested multilingual representations, including NLLB. The offline [discovery index](DISCOVERY.md) used E5 and bilingual WordNet candidates on an older snapshot. The current grader uses [reviewed bilingual prompts and sentence frames](../js/phrase-variants.js). Across 2,520 built-in cards, 161 had at least one different Spanish response from `variants(card.es,card.fr)`. All 304 card and response pairs passed `assessTurn` in recall mode. This counts alternatives for card prompts, including phrases. It does not measure dialogue coverage, real-world synonym recall or the linguistic precision of the underlying list. Keep tests for changed facts and different meanings alongside the accepted cases.

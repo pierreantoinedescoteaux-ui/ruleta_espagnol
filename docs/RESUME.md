@@ -1,6 +1,6 @@
 # Resume Ruleta
 
-**[Rumbo 1.77.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R211–215](REVIEW.md#practice-flow--1770) · App `5cf283e`. [Full run](test-runs/2026-12-27T172436Z-full.md) passed 165 code suites and 104 mobile browser flows. [Practice changes and review](FEEDBACK-177.md). Check delayed recall and path handoff before tuning these defaults again.
+**[Rumbo 1.77.1 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R211](REVIEW.md#practice-flow--1770) · App `820e575`. [Full run](test-runs/2026-12-27T180653Z-full.md) passed 165 code suites and 104 mobile browser flows. [Difficulty flags and synonym scope](FEEDBACK-177.md#difficulty-flags--1771). Next, use the [roadmap](ROADMAP.md) to select a missing practical conversation and check the decision taught by each tier.
 
 **Next import** · [Check automatic placement](CURRICULUM-PLACEMENT.md) with `node scripts/unit-path.mjs --unit <id>`. All 249 stops and 2,720 book placements have been checked. Keep starter lists for reviewed dialogue roles. Continue from the [lexical review](LEXICAL-REUSE.md) for the next content decision.
 

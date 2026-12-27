@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R211 follow-up** · Try the flag on a phone with a colour such as *morado*. Hold for the explanation, tap to flag and check it after a later scheduled recall. Observe whether the 3-day default feels useful and whether retiring after 3 successful due recalls is appropriate. Keep the settings reversible.
+
 **R211–215 phone check.** [Follow a completed unit](REVIEW.md#practice-flow--1770), compare a self-selected book with the map and check a difficult colour several days later. For future work evaluate exact-form synonym practice separately from ordinary meaning recall. Audit transfer complexity before extending the shared dialogue templates. The earlier bus visibility question is settled. Keep it off by default.
 
 **R209–210 phone check.** Compare a familiar book with its prior tiers and medals, then follow the menu and object pronoun sequences in En ville. Confirm that the new chapter order works for a returning learner as well as a beginner.

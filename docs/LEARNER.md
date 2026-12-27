@@ -1,5 +1,7 @@
 # Learner decisions
 
+- A hard word can become easy. Keep its flag reversible, explain it on hold, and let successful spaced recall end the extra reminders. Make the threshold adjustable including manual-only removal. [Current behavior](FEEDBACK-177.md#difficulty-flags--1771).
+
 - Preserve one progress bar as the default. Prefer one confirmation with editable per-word decisions. Credit independent supporting words and keep future difficulty separate from today’s success. Continue according to how practice began. [Examples](FEEDBACK-177.md).
 
 Expose inexpensive, meaningful learning preferences in grouped settings with sensible defaults. Keep the main path usable in one tap. Share the policy across screens, validate imported values, and test defaults, overrides and reset. Keep internal scoring details out of the way.
