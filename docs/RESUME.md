@@ -1,8 +1,14 @@
 # Resume Ruleta
 
-**[Rumbo 1.72.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R197–199](REVIEW.md#grammar-and-supporting-words--1720). App `7227289`. [All 258 checks](test-runs/2026-12-27T033004Z-full.md) passed, including 98 mobile browser journeys. [Grammar in context](GRAMMAR-PRACTICE.md), [104 new meanings](LEXICAL-LIFT.md) and [supporting words](CONTEXT-PRIORITY.md).
+**[Rumbo 1.73.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R200–202](REVIEW.md#one-control-and-grammar-transfer--1730) · App `d76898f`. [Full run](test-runs/2026-12-27T042004Z-full.md) and [focused retest](test-runs/2026-12-27T042058Z-focused.md) cover 160 code suites and 100 mobile browser flows. [Release notes and recovery](DELIVERY.md#rumbo--1730).
 
-**Next** · Test transfer of a learned grammar choice into a fresh exchange. Compare supported choices, an unaided short answer, then a larger phrase and an unprompted sentence. Keep the 29 remaining high-frequency B1 candidates separate from the 35 early spellings without their own word cards. Of those 35, 24 now have a grammar gap. Check pronoun credit and phone dictation in Règles → Grammaire en phrase.
+**Try on a phone** · Cycle a mark across states and watch the new-word count. Try a fresh grammar exchange, especially the keyboard and dictation. [Screenshots](ONE-CONTROL.md#mobile-walkthrough). Check an unaided response later in a different context before inferring transfer.
+
+**Next production decision** · [Lexical evidence](LEXICAL-REUSE.md). The two early reference sets overlap. 547/547 standalone spellings in the Cervantes sample. In the ELELex sample, 674 standalone, 24 direct grammar decisions, 3 reviewed forms and 7 held. The 17 potential second uses and 29 B1 leads need judgment. Private review outputs do not ship with the app.
+
+**[Previous 1.72.0 · grammar in context](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R197–199](REVIEW.md#grammar-and-supporting-words--1720). App `7227289`. [All 258 checks](test-runs/2026-12-27T033004Z-full.md) passed, including 98 mobile browser journeys. [Grammar in context](GRAMMAR-PRACTICE.md), [104 new meanings](LEXICAL-LIFT.md) and [supporting words](CONTEXT-PRIORITY.md).
+
+**Addressed in 1.73** · Test transfer of a learned grammar choice into a fresh exchange. Compare supported choices, an unaided short answer, then a larger phrase and an unprompted sentence. Keep the 29 remaining high-frequency B1 candidates separate from the 35 early spellings without their own word cards. Of those 35, 24 now have a grammar gap. Check pronoun credit and phone dictation in Règles → Grammaire en phrase.
 
 **[Previous 1.71.0 · learning controls](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Learning controls](LEARNING-CONTROLS.md) and [R194–196](REVIEW.md#learning-controls--1710). App `44a8201`. [Full checks](test-runs/2026-12-27T024910Z-full.md) and [retest](test-runs/2026-12-27T025335Z-focused.md) together cover 254 passing suites and browser flows. [Upgrade and recovery](DELIVERY.md#rumbo--1710).
 
