@@ -370,7 +370,7 @@ export function suggestions(query,cards) {
   if (filtered) return [filtered];
   const results = ranked(query,cards);
   const jump = wordJump(results, text);
-  const shortlist = rule?[rule]:[];
+  const shortlist = [];
   const add = hit => {
     if (shortlist.length >= 4) return;
     // An exact word and its topic can share a book but open different views.
@@ -401,6 +401,8 @@ export function suggestions(query,cards) {
     add(hit);
   }
   if (jump) add(jump);
+  // An exact unit title keeps precedence over a matching grammar intent.
+  if (rule) add(rule);
   // A specific word points to its parent topic. Highlight a precise match
   // inside the book, never put a stack of individual words in global results.
   if (!shortlist.length) {

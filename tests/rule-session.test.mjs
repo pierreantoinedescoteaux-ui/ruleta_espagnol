@@ -101,6 +101,9 @@ test('learners can query a rule or launch the desired exercise without stealing 
     assert.equal(hit.lesson,id,query);
     assert.equal(hit.mode,mode);
   }
+  const questions=suggestions('Poser des questions');
+  assert.equal(questions[0].group,0);
+  assert(questions.some(hit=>hit.lesson==='questions'));
   assert.equal(suggestions('grammaire')[0].kind,'rules');
   assert.equal(suggestions('prépositions')[0].mode,'library');
   assert.notEqual(suggestions('dialogue gym')[0]?.kind,'rules');
