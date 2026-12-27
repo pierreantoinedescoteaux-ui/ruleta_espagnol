@@ -1,3 +1,4 @@
+import { scoreDetails } from './bilan.js';
 import { mountTour, refreshTour } from './chiva.js';
 import { learningControls } from './learning-settings.js';
 import { filterTiles } from './choices.js';
@@ -7,7 +8,7 @@ import { mountVoyage } from './voyage.js';
 import { editGoal, drawGoal } from './goal-ui.js';
 import { verbTransfer } from './transfer.js';
 import { memoryPack } from './memory.js';
-import { unitPath } from './unit-path.js';
+import { unitPath, pathOptions } from './unit-path.js';
 import { feedbackTools, tagFeedback, connectNotebook } from './feedback.js';
 import { reviewFormat } from './adaptive-review.js';
 import { openMeeting } from './meeting.js';
@@ -19,7 +20,7 @@ import { showPath, openPath } from './path-ui.js';
 import { homeTopicPlan, rulePlan } from './next-step.js';
 import { topicArt } from './topic-art.js';
 import { openWordReview, openFree, openExpress } from './free.js';
-import { sizeFor as passSize } from './guided-pass.js';
+import { roundLength } from './rounds.js';
 import { openRules } from './rules.js';
 import { grammarPath } from './grammar-order.js';
 import { adaptiveRule } from './rule-engine.js';
@@ -208,14 +209,26 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   new MutationObserver(worldSound).observe(document.body, {attributes:true,subtree:true,attributeFilter:['open']});
   let mapReturn;
   const unitView={filter:'all',anchor:null};
-  function showUnits(){
-    renderUnitMap(st,unit=>{
+  function launchStop(unit){
       if(unit.kind==='grammar')return openRules(st,persist,unit.lesson);
-      if(unit.kind==='topic')return openTopicById(unit.id,st,persist);
+      if(unit.kind==='topic')return openTopicById(unit.id,st,persist,{linear:true});
       const plan=unit.irregular?verbPlan(st,unit.inf,unit.tense):regularPlan(unit.tense,false,unit.ending);
       openDrill(st, chosen=>startGame(false,null,null,{...chosen,fromMap:true}),{...plan,lesson:true});
-    },chooseTense,unitView);
   }
+  function showUnits(){
+    renderUnitMap(st,launchStop,chooseTense,unitView);
+  }
+  function followStop(id){
+    const next=unitPath(st).find(row=>row.id===id);
+    if(!next)return;
+    if(location.hash!=='#carte')history.pushState({},'','#carte');
+    unitView.anchor=id;
+    unitView.filter='all';
+    unitView.omit=[];
+    route();
+    launchStop(next);
+  }
+  document.addEventListener('followstop',e=>followStop(e.detail));
   // An exercise can replace its dialog several times. Redraw the medals only
   // when the last dialog closes and the learner is actually back at the map.
   let repaintMap;
@@ -411,7 +424,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     function showTopic(plan,label){
       const {topic}=plan;
       const art=topicArt(topic.artId || topic.id);
-      showGoal(topic.title,art,()=>openTopicById(topic.id,st,persist,{plan}),label);
+      showGoal(topic.title,art,()=>openTopicById(topic.id,st,persist,{plan,linear:plan.linear??true}),label);
       link.hidden=false;
       link.querySelector('img').src=art;
       link.querySelector('span').textContent=topic.title;
@@ -424,6 +437,10 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       action.querySelector('b').textContent=title;
       action.querySelector('img').src=image || 'assets/topics/bridge.webp';
       action.onclick=launch;
+    }
+    if(goal?.kind==='path'){
+      const {next}=pathOptions(unitPath(st),goal.after);
+      if(next)return showGoal(next.title,next.art?'assets/topics/'+next.art+'.webp':topicArt(next.id),()=>followStop(next.id),'Suite');
     }
     if(goal?.kind==='topic'){
       const plan=homeTopicPlan(st,topicEntry(goal.id,st,persist),goal);
@@ -1168,6 +1185,15 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     $('done-acc').textContent = measured.length?acc+'%':'—';
     $('done-combo').textContent = game.best;
     $('done-miss').textContent = errors;
+    const stats=$('done-acc').closest('.stats');
+    stats.parentNode.querySelector('.score-details')?.remove();
+    const {all}=roster(st);
+    const misses=game.attempts.filter(a=>(!forgotten || game.course || game.trip || attemptsForm(a)) &&
+      a.grade<(game.drill?.assessment ? 3 : 2)).map(a=>{
+        const [inf,tense,f]=a.key.split('|'),verb=all.get(inf);
+        return {es:a.person+' · '+(verb?conjugate(verb,tense)[f]:inf),fr:inf+' · '+TENSES[tense].fr};
+      });
+    scoreDetails($('done-acc'),misses,{after:stats});
     game = null;
     finished = true;
     location.hash = '#fin';
@@ -1297,7 +1323,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     clips.append(button);
   }
   function showPassLength(){
-    $('pass-length').textContent='Parcours · '+passSize(st.settings)+' mots par étape';
+    $('pass-length').textContent='Parcours · '+roundLength(st.settings)+' questions maximum';
   }
   const learning=learningControls(st,persist);
   const prefs = document.querySelectorAll('#v-settings [data-k]:not(.learning-options *)');

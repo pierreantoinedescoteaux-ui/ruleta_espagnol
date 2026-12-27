@@ -311,3 +311,28 @@ test('a rolling bookmark restores the next target, errors and XP without replay 
     assert.equal(readPass(copy,'run',freshScope,'words'),undefined);
   }
 });
+
+test('a saved round keeps its question limit, including at the final score',()=>{
+  for(const [from,to] of [[5,30],[30,5]]){
+    const st=load();
+    st.settings.spins=from;
+    const {lesson,group}=guidedLesson(st,scope,()=>4);
+    for(const c of lesson.cards)observe(st,c,'shown');
+    for(let n=0;n<5;n++){
+      const c=lesson.next();
+      recordWord(st,c,lesson.stage(c)==='quiz'?'seen':'recalled');
+      lesson.answer(c,'right');
+    }
+    Object.assign(group,{cursor:5,right:5,xp:25,history:lesson.snapshot()});
+    savePass(st,'run',group);
+    st.settings.spins=to;
+    const copy=importData(exportData(st));
+    const saved=readPass(copy,'run',scope,'words');
+    assert.ok(saved);
+    const {lesson:resumed}=guidedLesson(copy,scope,()=>4,saved);
+    assert.equal(resumed.snapshot().cap,from);
+    assert.equal(!!resumed.next(),from===30);
+    copy.settings.activePasses.run.history.cap=999;
+    assert.equal(readPass(copy,'run',scope,'words'),undefined);
+  }
+});

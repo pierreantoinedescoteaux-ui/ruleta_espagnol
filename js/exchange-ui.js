@@ -1,17 +1,18 @@
-import { creditDialogueForm, unknownAnswer } from './flow-feedback.js';
+import { creditDialogueForm } from './flow-feedback.js';
 import { applyParts, dialogueParts, showParts, observeMatches } from './answer-parts.js';
 import { observeSentence } from './sentence-memory.js';
 import { promptGloss } from './prompt-gloss.js';
-import { promptHelp } from './known.js';
+import { eyeButton, promptHelp } from './known.js';
+import { formKey, previewKeys } from './verb-prep.js';
 import { keyFor } from './stars.js';
-import { acceptedAccent, compareAnswer } from './correction.js';
+import { acceptedAccent, compareAnswer, sentenceVariant } from './correction.js';
 import { hasVoice, speak, sfx } from './audio.js';
 import { playAnswer } from './playback.js';
 import { replyForms } from './phrase-variants.js';
 import { choiceIndex, pauseVoice, voiceInput } from './voice-input.js';
 import { verbButton } from './verb-sheet.js';
-import { TENSES } from './verbs.js';
-import { observe as observeWord } from './review.js';
+import { TENSES, SUBJECTS } from './verbs.js';
+import { observe as observeWord, resting } from './review.js';
 
 function add(parent,tag,name,text='') {
   const el=document.createElement(tag);
@@ -124,6 +125,10 @@ export function dialogueTargets(items,terms){
 export function replyEvidence(st,turn,text,assisted,helped=new Set(),labels=new Set(),targets=[]) {
   if(!text)return;
   if(!assisted && !labels.has(turn.grammar?.inf))creditDialogueForm(st,turn.grammar,text);
+  if(!assisted && turn.options){
+    const option=turn.options[matchIntent(turn,text)];
+    helped=sentenceVariant(st,option,text,null,helped);
+  }
   return observeSentence(st,text,{kind:assisted?'guided':'context',helped,targets});
 }
 
@@ -138,79 +143,102 @@ export function partialReply(st,turn,plan,text,guided,hints=new Set(),labels=new
   observeMatches(st,plan,text,{helped:hints,support:turn.options[plan.index]?.support});
 }
 
-// The live conversation, including speech and capture, waits for the choice.
-// Both routes use the original draw and the same pending turn.
+// Show the words immediately. The full model remains optional so that the
+// learner can still construct a reply without seeing the sentence first.
 export function prepareDialogue(panel,scene,st,save,{rows,terms},practice,start) {
   const host=add(panel,'section','dialogue-prep');
   const head=add(host,'h2','','Avant le dialogue');
   head.tabIndex=-1;
   head.focus({preventScroll:true});
-  const groups=new Map();
-  for(const row of rows){
-    if(!groups.has(row.tense))groups.set(row.tense,[]);
-    groups.get(row.tense).push(row);
+  const preview=previewKeys({rows,terms});
+  function remember(flags){
+    scene.resume={...scene.resume,...flags};
+    scene.checkpoint?.(null,flags);
   }
-  for(const [tense,forms] of groups){
-    const count=forms.length;
-    add(host,'p','prep-count',count+(count>1?' formes verbales au ':' forme verbale au ')+TENSES[tense].fr.split(' (')[0]);
+  function study(){
+    if(!scene.resume?.reviewed)remember({reviewed:true,assisted:true,prepared:true});
   }
-  if(terms.length)add(host,'p','prep-count',terms.length+(terms.length>1?' mots ou expressions':' mot ou expression'));
-  function begin() {
+  function begin(){
     if(!host.isConnected)return;
     window.speechSynthesis?.cancel();
+    for(const term of terms)observeWord(st,term,'shown');
+    remember({prepared:true,preview});
+    if(!scene.checkpoint)save();
     host.remove();
     start();
   }
-  const learn=button(host,'quiz-next prep-start',rows.length?'Préparer mes réponses':'Découvrir les mots',study);
-  learn.dataset.advance='off';
-  button(host,'quiz-back prep-skip','Passer',begin);
-
-  function study() {
-    // If the lesson is interrupted, return to the still-unanswered turn.
-    const flags={prepared:true,assisted:true,reviewed:true};
-    scene.resume={...scene.resume,...flags};
-    scene.checkpoint?.(null,flags);
-    host.replaceChildren();
-    const title=add(host,'h2','','Réponses possibles');
-    title.tabIndex=-1;
-    title.focus({preventScroll:true});
-    function card(es,fr,meaning,row) {
-      const block=add(host,'div','prep-card');
+  function audio(parent,es){
+    if(!hasVoice())return;
+    const play=button(parent,'exchange-play','',()=>{pauseVoice();speak(es,st.settings.rate)});
+    play.setAttribute('aria-label','Écouter · '+es);
+    play.innerHTML='<svg width="22" height="22" aria-hidden="true"><use href="assets/symbols.svg#speaker-high"/></svg>';
+  }
+  const marks=[];
+  function card(item,row){
+    const {es,fr}=item;
+    const block=add(host,'div','prep-card');
+    const copy=add(block,'button','prep-copy');
+    copy.type='button';
+    add(copy,'b','',es).lang='es';
+    add(copy,'small','',fr);
+    copy.setAttribute('aria-label','Définition · '+es+' · '+fr);
+    if(row){
+      copy.dataset.promptTerm='';
+      copy.revealTerm=()=>({es,form:row,reading:{card:row.card,hint:{es:row.inf,fr:row.fr,pos:'Verbe'},
+        lines:[fr,TENSES[row.tense].fr+' · '+SUBJECTS.filter(s=>s.f===row.person).map(s=>s.s).join(' / ')]}});
+      block.append(verbButton(row.inf,row));
+    }else{
+      copy.dataset.studyTerm='';
+      copy.meaning=item;
+    }
+    audio(block,es);
+    const mark=eyeButton(st,save,item);
+    block.append(mark);
+    if(row)marks.push(mark);
+  }
+  let tense;
+  for(const row of rows){
+    if(tense!==row.tense){
+      tense=row.tense;
+      add(host,'h3','quiz-label',TENSES[tense].fr);
+    }
+    card(row.placement,row);
+  }
+  if(terms.length)add(host,'h3','quiz-label','Vocabulaire');
+  for(const term of terms)card(term);
+  if(rows.length){
+    const examples=add(host,'details','prep-examples');
+    add(examples,'summary','','Réponses possibles');
+    examples.ontoggle=()=>{if(examples.open)study()};
+    for(const {example:{es,fr,form}} of rows){
+      const block=add(examples,'div','prep-card');
       const copy=add(block,'div','');
-      if(row)add(copy,'small','prep-lemma',[row.inf,row.fr].filter(Boolean).join(' · '));
       const phrase=add(copy,'b','',es);
       phrase.lang='es';
-      if(row){
-        const form=row.example.form;
-        const i=[...es.matchAll(/\p{L}+/gu)].find(m=>es.slice(m.index,m.index+form.length).toLowerCase()===form &&
-          !/\p{L}/u.test(es[m.index+form.length] || ''))?.index;
-        if(i>=0){
-          phrase.textContent=es.slice(0,i);
-          add(phrase,'mark','',es.slice(i,i+form.length));
-          phrase.append(es.slice(i+form.length));
-        }
+      const i=[...es.matchAll(/\p{L}+/gu)].find(m=>es.slice(m.index,m.index+form.length).toLowerCase()===form &&
+        !/\p{L}/u.test(es[m.index+form.length] || ''))?.index;
+      if(i>=0){
+        phrase.textContent=es.slice(0,i);
+        add(phrase,'mark','',es.slice(i,i+form.length));
+        phrase.append(es.slice(i+form.length));
       }
       add(copy,'small','',fr);
-      if(meaning)observeWord(st,meaning,'shown');
-      if(row)block.append(verbButton(row.inf,row));
-      if(hasVoice()){
-        const audio=button(block,'exchange-play','',()=>{pauseVoice();speak(es,st.settings.rate)});
-        audio.setAttribute('aria-label','Écouter · '+es);
-        audio.innerHTML='<svg width="22" height="22" aria-hidden="true"><use href="assets/symbols.svg#speaker-high"/></svg>';
-      }
+      audio(block,es);
     }
-    for(const [tense,forms] of groups){
-      add(host,'h3','quiz-label',TENSES[tense].fr);
-      for(const row of forms)card(row.example.es,row.example.fr,row.card,row);
-    }
-    if(terms.length)add(host,'h3','quiz-label','Vocabulaire');
-    for(const term of terms)card(term.es,term.fr,term);
-    const footer=add(host,'footer','');
-    if(rows.length)button(footer,'quiz-back prep-practice','Pratiquer les verbes',()=>practice(rows,begin));
-    const go=button(footer,'quiz-next prep-finish','Commencer le dialogue',begin);
-    go.dataset.advance='off';
-    save();
   }
+  const footer=add(host,'footer','');
+  if(rows.length){
+    const pending=()=>rows.filter(row=>!resting(st,row.placement));
+    const drill=button(footer,'quiz-back prep-practice','Pratiquer les verbes',()=>{
+      const forms=pending();
+      if(!forms.length)return;
+      study();
+      practice(forms,begin);
+    });
+    for(const mark of marks)mark.addEventListener('click',()=>{drill.hidden=!pending().length});
+  }
+  const go=button(footer,'quiz-next prep-finish prep-skip','Commencer le dialogue',begin);
+  go.dataset.advance='off';
 }
 
 export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
@@ -336,7 +364,8 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
     }
 
     helped=!!scene.resume?.reviewed || !!scene.resume?.helped && number===scene.resume.index+1;
-    const hints=new Set(),labels=new Set();
+    const hints=new Set(scene.resume?.preview),labels=new Set();
+    if(turn.grammar && hints.has(formKey(turn.grammar)))labels.add(turn.grammar.inf);
     function hintWord(hit) {
       if(settled || stopped)return;
       assisted=true;
@@ -388,7 +417,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
       pauseVoice();
       openChoices(list.hidden);
     });
-    const unknown=button(tools,'exchange-unknown','Je ne sais pas',()=>reveal('miss'));
+    button(tools,'exchange-unknown','Je ne sais pas',()=>reveal('miss'));
     const leave=button(tools,'exchange-leave','👋',()=>{
       pauseVoice();
       openFarewells(exits.hidden);
@@ -401,7 +430,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
     add(exits,'b','','Dire au revoir');
     for(const phrase of farewells.slice(0,3))optionButton(exits,phrase,()=>leaveEarly(phrase));
     function openFarewells(open) {
-      if(open)openChoices(false);
+      if(open){resetNotice();openChoices(false);}
       exits.hidden=!open;
       leave.setAttribute('aria-expanded',String(open));
       if(open)exits.scrollIntoView({block:'nearest'});
@@ -411,6 +440,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
     toggle.setAttribute('aria-expanded','false');
     function openChoices(open) {
       if (open) {
+        resetNotice();
         openFarewells(false);
         showOptions();
         markHelp();
@@ -495,6 +525,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
         const plan=dialogueParts(turn,text,st);
         if(plan?.clear)applyParts(st,plan,{assisted:true,dialogue:true,helped:hints});
       }
+      if(tried)markHelp();
       if(text && !helped && !labels.size && !validated && !corrected)scene.reportTurn?.(true,tried);
       if(validated)observe([option.es]);
       else {
@@ -526,6 +557,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
     });
 
     function reveal(reason,index) {
+      resetNotice();
       pauseVoice();
       openChoices(false);
       markHelp();
@@ -543,81 +575,69 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
       button(notice,'exchange-edit','Réessayer',()=>{resetNotice();field.focus()});
       next.focus();
     }
-    function compare(message,spoken=false) {
-      notice.replaceChildren();
-      const hint=exchangeHint(turn,field.value);
-      add(notice,'span','',message || hint.message);
-      // A rejected speech hypothesis is only a draft. A typed partial
-      // match may keep its strong words without failing the whole scene.
-      const text=field.value.trim();
-      const plan=!message && !spoken && dialogueParts(turn,text,st);
-      const guided=helped;
-      function registerParts(){
-        partialReply(st,turn,plan,text,guided,hints,labels);
-      }
-      unknown.textContent='Je ne savais pas';
-      unknown.onclick=()=>{
-        if(stopped || settled)return;
-        if(!tried && plan?.changes.length){
-          // This explicit choice concerns the changed part. A correct
-          // supporting word must not become a second miss on the same turn.
-          if(plan.clear || plan.aligned){
-            unknownAnswer({parts:plan});
-            registerParts();
-          }
-          recordMiss([]);
-        }
-        reveal('miss',plan?.index);
-      };
-      if(plan && !tried){
-        const options=showParts(notice,plan);
-        if(options){
-          markHelp();
-          if(hint.kind!=='typo')add(notice,'b','exchange-reference',plan.es).lang='es';
-          button(notice,'exchange-parts','Enregistrer et réessayer',()=>{
-            if(stopped || settled || tried || !options.isConnected)return;
-            tried=true;
-            registerParts();
-            save?.();
-            resetNotice();
-            field.focus();
-          });
-        }
-      }
-      if (!message && hint.kind==='typo') {
-        markHelp();
-        add(notice,'b','exchange-reference',hint.model).lang='es';
-        button(notice,'exchange-typo','Faute de frappe',()=>choose(hint.index,true));
-      }
-      const compare=button(notice,'exchange-self','Comparer',()=>{
-        pauseVoice();
-        markHelp();
-        notice.replaceChildren();
-        add(notice,'b','','Même sens ?');
-        add(notice,'small','','Valide ta formulation avec le modèle correspondant ou modifie ta réponse.');
-        const intents=add(notice,'div','exchange-intents');
-        observe(turn.options.filter((o,i)=>allowed(i)).map(o=>o.es));
-        turn.options.forEach((option,index)=>{
-          if (allowed(index)) optionButton(intents,option,()=>choose(index,true));
-        });
-        if (hint.kind!=='meaning' && hint.kind!=='typo' && turn.target!=null) {
-          button(notice,'exchange-typo','Faute de frappe',()=>choose(turn.target,true));
-        }
-        button(notice,'exchange-wrong','Voir le modèle',()=>reveal('compare'));
-        openChoices(false);
-        intents.querySelector('button')?.focus();
-      });
-      compare.setAttribute('aria-label','Comparer et valider moi-même');
-      button(notice,'exchange-wrong','Voir le modèle',()=>reveal('compare'));
-    }
+    // Keep the draft editable. The timer only reveals choices. It can
+    // never submit an answer, change a fact or start another recording.
+    let pending,timeout;
     function resetNotice(){
-      unknown.textContent='Je ne sais pas';
-      unknown.onclick=()=>reveal('miss');
+      clearTimeout(timeout);
+      pending=null;
+      send.disabled=false;
+      send.textContent='→';
+      send.setAttribute('aria-label','Envoyer');
+      send.classList.remove('exchange-compare');
       notice.replaceChildren();
+    }
+    function compare(message,spoken=false) {
+      resetNotice();
+      openChoices(false);
+      const text=field.value.trim();
+      const hint=exchangeHint(turn,text);
+      add(notice,'span','',message || hint.message);
+      // A rejected speech hypothesis stays a draft. Only an unambiguous
+      // typed line can demonstrate the words that were already correct.
+      const plan=!message && !spoken && !tried && dialogueParts(turn,text,st);
+      const guided=helped;
+      send.textContent='Comparer';
+      send.classList.add('exchange-compare');
+      send.setAttribute('aria-label','Comparer ma réponse');
+      pending=()=>{
+        if(stopped || settled || !form.isConnected || field.value.trim()!==text)return;
+        pauseVoice();
+        resetNotice();
+        markHelp();
+        send.disabled=true;
+        observe(answers.map(o=>o.es));
+        add(notice,'b','',answers.length===1?'Une réponse possible':'Quelle était ton intention ?');
+        if(plan && (plan.clear || plan.aligned))showParts(notice,plan);
+        const intents=add(notice,'div','exchange-intents');
+        turn.options.forEach((option,index)=>{
+          if(!allowed(index))return;
+          const accept=()=>{
+            if(stopped || settled || !intents.isConnected)return;
+            if(!tried && plan?.index===index && (plan.clear || plan.aligned)){
+              partialReply(st,turn,plan,text,guided,hints,labels);
+              if(plan.changes.some(p=>p.review==='error' || p.review==='meaning'))recordMiss([]);
+              save?.();
+            }
+            choose(index,true);
+          };
+          if(answers.length===1){
+            const reference=add(intents,'div','exchange-reference');
+            add(reference,'span','',option.es).lang='es';
+            add(reference,'small','',option.fr);
+            button(intents,'exchange-continue','Continuer',accept);
+          }else optionButton(intents,option,accept);
+        });
+        add(notice,'small','','Tu peux aussi modifier ta réponse.');
+        intents.querySelector('button')?.focus({preventScroll:true});
+        intents.scrollIntoView({block:'nearest'});
+      };
+      timeout=setTimeout(()=>pending?.(),Math.max(2,st.settings.advanceSeconds || 3)*1000);
     }
     field.oninput=resetNotice;
     form.onsubmit=event=>{
       event.preventDefault();
+      if(pending)return pending();
       const text=field.value.trim();
       if (!text) return;
       pauseVoice();

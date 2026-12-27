@@ -87,4 +87,5 @@ dialog :is(.book-links,.book-related) > button[type=button]{
   display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:7px 12px;
   background:#d5f3ed;color:#00594f;border-radius:14px;font:900 14px/1.2 Nunito,sans-serif;
 }
+.book-links > strong{flex-basis:100%;font-size:14px;color:var(--mulberry)}
 .book-links button::after{content:'›';font-size:20px;line-height:1}

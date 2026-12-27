@@ -1,3 +1,4 @@
+import { scoreDetails } from './bilan.js';
 import { tourLane, tourTicket } from './chiva.js';
 import { rememberPair } from './similar.js';
 import { tagFeedback } from './feedback.js';
@@ -474,7 +475,8 @@ export function openRules(st,save,id,resume,requested){
         task.passed=success || !!other;
         task.withHelp=aided;
       }
-      else if(success || other)correct++;
+      else if(success || other){correct++;delete task.incorrect}
+      else task.incorrect=true;
       if(success && !aided && !spelling)independent.push(lesson);
       if(position+1===round.length){
         const bonus=finalExchange(st,round,independent,today());
@@ -585,7 +587,8 @@ export function openRules(st,save,id,resume,requested){
     tourTicket(body);
     const main=round.filter(t=>!t.item.partner);
     const bonus=round.find(t=>t.item.partner);
-    if(main.length)add(body,'h2',correct+' / '+main.length+(correct===1?' réussi':' réussis'));
+    if(main.length)scoreDetails(add(body,'h2',correct+' / '+main.length+(correct===1?' réussi':' réussis')),
+      main.filter(t=>t.incorrect && !t.passed).map(t=>t.item));
     if(bonus)add(body,'b','En situation · '+(bonus.passed?(bonus.withHelp?'Avec aide':'Réussi'):'À reprendre'),'rule-caption');
     for(const lesson of new Set(round.map(t=>t.lesson))){
       const stats=ruleStats(st,lesson);

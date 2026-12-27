@@ -253,6 +253,7 @@ function unitButton(unit,next,grammarOnly){
     const badge=document.createElement('small');
     badge.className='path-medal';
     badge.textContent=['','I','II','III'][unit.medal];
+    badge.title=medals[unit.medal];
     badge.setAttribute('aria-hidden','true');
     token.append(badge);
   }
@@ -302,7 +303,7 @@ export function renderUnitMap(st,select,chooseTense,view){
     </div>
     <details class="map-key"><summary>Mes médailles · ${rows.filter(r=>r.medal).length} / ${rows.length}</summary>
       <p>Une unité reprend tes résultats. Tu peux ouvrir chaque étape dans l’ordre de ton choix.</p>
-      <p><b>Thèmes</b> · Bronze, Argent et Or suivent les niveaux validés.</p>
+      <p><b>Thèmes</b> · Bronze quand toutes les fiches ont été travaillées et que 80 % sont acquises à 60 % ou produites sans aide. Argent et Or demandent aussi de la pratique espacée.</p>
       <p><b>Verbes</b> · Bronze quand tu peux avancer, Argent après rappel de chaque personne, Or après mémorisation durable.</p>
       <p><b>Grammaire</b> · Bronze après un exemple réussi sans aide, Argent pour la règle en autonomie, Or quand elle est ancrée.</p>
       <p>À finir regroupe les unités sans médaille d’or.</p>

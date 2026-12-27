@@ -1,3 +1,4 @@
+import { progression } from './levels.js';
 import { accepts } from './filter-menu.js';
 // The map projects live topic, grammar and verb results. Its positions are never
 // written to a save. Existing catalog IDs stay stable as the route changes.
@@ -88,9 +89,24 @@ export function pathProgress(st,id){
 }
 
 export function unitPath(st){
-  const rows=mapTopics(st).map(({id,title,count})=>({
-    id,title,count,kind:'topic',progress:pathProgress(st,id),medal:st.topicProgress?.[id]?.earned || 0
-  }));
+  const hasHistory=Object.keys(st.evidence || {}).length || Object.keys(st.wordReview || {}).length;
+  const rows=mapTopics(st).map(({id,title,count})=>{
+    const p=st.topicProgress?.[id];
+    let medal=p?.earned || 0, progress=null;
+    if(medal<3 && (p || hasHistory)){
+      // A map visit is read-only, even for old syllabuses with new additions.
+      const projection=p ? {...st,topicProgress:{[id]:{...p,tiers:p.tiers.map(t=>t.slice())}}} : st;
+      const book=progression(topicEntry(id,st).topic,projection);
+      const data=book.tally(medal+1);
+      if(data.seen || p?.sequence || st.settings?.activePasses?.[id]?.cursor)progress=data;
+      if(!medal && data.done && book.info().stages[0].ready){
+        medal=1;
+        const next=book.tally(2);
+        progress=next.seen?next:null;
+      }
+    }
+    return {id,title,count,kind:'topic',progress,medal};
+  });
   // Score shared content only. A personal addition cannot move a unit.
   const read=verbProgress(st);
   const board=skillBoard(st,read);
@@ -162,4 +178,17 @@ export function returnStop(rows,shown,id){
       if(row && visible.has(row.id) && !!row.extra===!!rows[index].extra)return row;
     }
   }
+}
+
+// Prefer the next unearned foundation ahead. Offer a missed stop behind
+// separately, so adding a lesson never forces a return to the beginning.
+export function pathOptions(rows,id){
+  const route=rows.filter(r=>!r.extra && !r.id.startsWith('mine:'));
+  const index=route.findIndex(r=>r.id===id);
+  if(index<0)return {};
+  const ahead=route.slice(index+1), behind=route.slice(0,index);
+  const gap=behind.find(r=>!r.medal);
+  const next=ahead.find(r=>!r.medal) || gap ||
+    [...ahead,...behind].filter(r=>r.medal<3).sort((a,b)=>a.medal-b.medal)[0];
+  return {next,gap:next===gap?undefined:gap};
 }

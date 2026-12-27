@@ -7,7 +7,7 @@ import { colorGroup, packs } from '../js/free-data.js';
 import { timeTopic } from '../js/time-data.js';
 import { memoryPack } from '../js/memory.js';
 import { createCard } from '../js/notebook.js';
-import { needsIntro, observe, recordWord } from '../js/review.js';
+import { wordStrength, needsIntro, observe, recordWord } from '../js/review.js';
 import { keyFor } from '../js/stars.js';
 
 const [run]=packs;
@@ -49,7 +49,7 @@ test('presets, a legacy 6 and custom values control actual intake per ten across
       assert.equal(flow.supply().here,restored.scope().cards.length-n*i);
     }
     assert.equal(restored.info().level,1);
-    assert.equal(restored.info().stages[0].covered,0);
+    assert.equal(restored.info().stages[0].covered,restored.scope().cards.filter(c=>wordStrength(saved,c)>=60).length);
   }
 });
 
@@ -97,7 +97,8 @@ test('four colors draw from the same topic only, give no later-stage award and s
     assert.equal(p.record({targets:[card],type:'recall',outcome:'right',day:'2026-01-01'}),false);
   }
   assert.deepEqual(p.scope().cards,scope.cards);
-  assert.ok(p.info().stages.every(s=>!s.earned && !s.covered && !s.days));
+  assert.ok(p.info().stages.every(s=>!s.earned && !s.days));
+  assert.ok(p.info().stages.slice(1).every(s=>!s.covered));
   assert.deepEqual(flow.supply(),{here:0,later:0});
   assert.equal(ten(flow,st).fresh.length,0);
   assert.equal(flow.suggestPace(),undefined);

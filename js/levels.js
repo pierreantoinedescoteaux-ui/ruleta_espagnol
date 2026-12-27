@@ -2,7 +2,7 @@ export const levelNames=['Libre','Niveau 1','Niveau 2','Niveau 3'];
 // Membership is local to a topic. Recall history and review stay global.
 import { syllabus } from './curriculum.js';
 import { keyFor } from './stars.js';
-import { evidenceFor, wordStrength } from './review.js';
+import { evidenceFor, needsIntro, wordStrength } from './review.js';
 import { knownCombination } from './measures.js';
 
 // Explicit starter senses outrank estimates. Resolve them to stable bilingual keys.
@@ -148,6 +148,15 @@ export function progression(pack,st) {
     return true;
   }
   const secure=card=>wordStrength(st,card)>=85;
+  // Bronze is a foundation. A useful meaning learned elsewhere can count
+  // without pretending that it was independently produced in this unit.
+  const familiar=card=>wordStrength(st,card)>=60 && (!evidenceFor(st,card).missed || !!evidenceFor(st,card).knownDue);
+  function tally(level){
+    const keys=p.tiers[level-1].filter(k=>cards.has(k));
+    const done=keys.filter(k=>p.records[k]==='active' || (level===1 && familiar(cards.get(k))) || knownCombination(st,cards.get(k))).length;
+    const seen=keys.filter(k=>p.records[k] || wordStrength(st,cards.get(k))>=60 || !needsIntro(st,cards.get(k))).length;
+    return {done,seen,total:keys.length,level};
+  }
   function status(level) {
     // A transparent quantity skipped by the guided pass cannot hold up an
     // award. Keep the original tier and any actual production credit intact.
@@ -165,7 +174,7 @@ export function progression(pack,st) {
       correct+=wins;
     }
     const total=keys.length;
-    const placed=k=>level===1 && secure(cards.get(k));
+    const placed=k=>level===1 && familiar(cards.get(k));
     const mastered=keys.filter(k=>p.records[k]==='active' || placed(k)).length;
     const covered=keys.filter(k=>p.records[k] || placed(k)).length;
     return {level,total,covered,mastered,days:days.length,fast,samples,rates,
@@ -259,7 +268,7 @@ export function progression(pack,st) {
   // Explicit placement can complete Bronze. It never invents scores, active
   // records, dates or the independent production required in later tiers.
   function applyFoundation(){
-    if(!p.earned && status(1).ready && pools[0].some(k=>secure(cards.get(k)))){
+    if(!p.earned && status(1).ready){
       p.earned=1;
       if(p.choice===1)p.choice=null;
       persist();
@@ -270,5 +279,5 @@ export function progression(pack,st) {
   function placement(){
     if(!applyFoundation())persist();
   }
-  return {info,scope,choose,explore,place,placement,applyFoundation,record,usedInDialogue,dialogueCoverage,finishPass,resumePass,talkWindow,weak,pace,setPace,startConversation,sequence:()=>p.sequence,rankOf:c=>p.tiers.findIndex(t=>t.includes(keyFor(c)))+1};
+  return {info,tally,scope,choose,explore,place,placement,applyFoundation,record,usedInDialogue,dialogueCoverage,finishPass,resumePass,talkWindow,weak,pace,setPace,startConversation,sequence:()=>p.sequence,rankOf:c=>p.tiers.findIndex(t=>t.includes(keyFor(c)))+1};
 }

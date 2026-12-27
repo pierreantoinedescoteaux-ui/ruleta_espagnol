@@ -216,7 +216,7 @@ function entry(item, expanded, rule, tense) {
       const reviewed=progress.wordReview[keyFor(item)];
       status.dataset.band=row.shown || row.known || reviewed ? memoryBand(progress,item) : '';
       status.textContent=sprintReady(progress,item)?'✓ Sprint':row.missed || reviewed?.missed?'À revoir':
-        row.recognized?'Reconnu':row.shown || reviewed?'Vu':'';
+        row.synonym?'Variante acceptée':row.context?'Rappelé en phrase':row.recognized?'Reconnu':row.shown || reviewed?'Vu':'';
     }
     studyEntry(details,progress,saveProgress,item,draw);
     details.updateWord=draw;

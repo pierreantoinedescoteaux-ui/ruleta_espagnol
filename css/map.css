@@ -401,3 +401,8 @@
   box-shadow:0 0 0 2px var(--metal-ink),0 4px 0 1px var(--metal);
 }
 .path-unit:not([data-medal="0"]) .path-token img {width:84%;height:84%;object-fit:cover}
+.path-unit:not([data-medal="0"]) .path-token {
+  border:4px solid var(--metal);
+  background:radial-gradient(circle at 40% 30%,#fffbeb,var(--metal));
+  box-shadow:0 0 0 2px var(--metal-ink),0 4px var(--metal-ink),inset 0 0 0 2px #fff9;
+}

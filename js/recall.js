@@ -1,9 +1,10 @@
+import { scoreDetails } from './bilan.js';
 import { rememberChoice } from './similar.js';
-import { showParts } from './answer-parts.js';
+import { reviewAnswer } from './answer-parts.js';
 import { promptGloss } from './prompt-gloss.js';
 import { promptHelp } from './known.js';
 import { reviewFirst } from './flow.js';
-import { assessTurn, applyTurn, unknownAnswer } from './flow-feedback.js';
+import { assessTurn, applyTurn } from './flow-feedback.js';
 import { tagFeedback } from './feedback.js';
 import { gradeComponent, trackPart, showPartPractice } from './part-practice.js';
 import { roundLength } from './rounds.js';
@@ -105,19 +106,10 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
     tagFeedback(modal,{mode:repair?'repair':'recall',word:card?.id,turn:card && bar.value+1});
     if (!card) {
       heading(repair?'Bilan':'Sans indice',correct+' / '+queue.length);
+      scoreDetails(body.querySelector('h2'),again.map(item=>repair?{es:item.example,fr:item.translation}:item));
       repairButton(body,st,persist,phrases);
       if (again.length) {
         add(body,'p',repair ? 'Encore à revoir' : 'À reprendre dans 10 minutes');
-        for (const item of again) {
-          const recap = add(body,'div',repair ? item.example : item.es+' · '+item.fr,'recap');
-          if (repair) recap.lang='es';
-          else {
-            recap.replaceChildren();
-            const cue=wordCue(item);
-            add(recap,'span',cue.full || item.es).lang='es';
-            recap.append(' · '+cue.prompt);
-          }
-        }
       } else if(!phrases.size) {
         add(body,'p',repair ? '¡Bravo! · Série réussie' : 'Bravo ! Les mots réussis reviendront à intervalles espacés.');
         sfx.fanfare();
@@ -188,7 +180,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       const sample=repair || cue.full ? card : feedbackExample(st,card);
       const unaided = exact && !helped;
       const other=!result.example && result.scope==='other' && result;
-      if(result.example){
+      if(result.example || result.review){
         const outcome=applyTurn(st,task,result,{assisted:helped,self,repairs:phrases});
         const grade=task.targetOutcome || outcome;
         if(grade==='right' || (result.right && outcome==='right' && grade==='self'))correct++;
@@ -202,7 +194,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
         if(other){
           queueRepair(st,other.expected,other.comparison,card.translation,phrases);
         } else if(result.equivalent){
-          creditVariant(st,card,result.expected,helped);
+          creditVariant(st,card,result.expected,helped,task.helped);
         } else if(amber){
           if(!repair)recordWord(st,card,'corrected');
         } else if(!repair && !helped && !self && gradeComponent(st,card,result,task.helped)){
@@ -276,22 +268,23 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       const text = field.value.trim();
       if(!text)return;
       const result=rate(text);
-      if(result.example && (result.uncertain || (!result.right && result.parts?.changes.some(p=>p.form)))){
+      if(!repair && !result.right && result.scope!=='other' && (result.comparison?.kind==='typo' ||
+          result.example && (result.uncertain || result.parts?.changes.some(p=>p.form)))){
         stop();
         form.hidden=true;
         const options=add(body,'div','','flow-decide');
         if(result.uncertain)add(options,'p',result.expected).lang='es';
         else renderCorrection(options,text,result.expected,false,result.parts);
-        const parts=result.parts && showParts(options,result.parts);
-        function choose(self,unknown=false){
+        reviewAnswer(options,result);
+        const go=add(options,'button','Continuer','quiz-next');
+        go.dataset.advance='off';
+        go.onclick=()=>{
           if(!options.isConnected || answered)return;
           options.remove();
-          if(unknown)unknownAnswer(result);
-          reveal(text,result,false,self);
-        }
-        if(parts)add(options,'button','Enregistrer mes choix','quiz-next').onclick=()=>choose(false);
-        if(result.uncertain)add(options,'button','Même sens','quiz-back').onclick=()=>choose(true);
-        add(options,'button','Je ne savais pas',parts?'quiz-back':'quiz-next').onclick=()=>choose(false,true);
+          reveal(text,result);
+          if(!result.partPractice)next();
+        };
+        go.focus({preventScroll:true});
         return;
       }
       reveal(text,result);

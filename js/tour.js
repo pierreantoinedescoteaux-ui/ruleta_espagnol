@@ -43,7 +43,7 @@ export function restoreTour(data,points){
   return {origin,paint:paints.find(p=>p.id===data?.paint&&p.xp<=xp)?.id || paints[0].id,
     pin:route.slice(0,arrivals).find(place=>place.id===data?.pin)?.id || '',
     read:Number.isSafeInteger(data?.read)&&data.read>=0?Math.min(data.read,arrivals):0,
-    quiet:data?.quiet===true};
+    quiet:data?.optIn!==true || data.quiet===true, ...(data?.optIn===true ? {optIn:true} : {})};
 }
 export function trip(st){
   const {origin,paint,pin,read,quiet}=st.tour;

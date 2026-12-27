@@ -280,7 +280,7 @@ export function reviewAnswer(parent,result){
     const box=showParts(parent,plan);
     if(box){plan.reviewed=true;return box;}
   }
-  if(!result.uncertain)return;
+  if(!result.uncertain && result.comparison?.kind!=='typo')return;
   const part={surface:result.expected,kind:result.comparison.kind==='typo'?'slip':'error',whole:true};
   const box=showParts(parent,{changes:[part]});
   const update=()=>{result.review=part.review};

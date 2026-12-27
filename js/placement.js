@@ -1,3 +1,4 @@
+import { scoreDetails } from './bilan.js';
 import { wordCue, showGap, progressiveHint } from './word-cue.js';
 import { placementPlan, placementFocus } from './placement-plan.js';
 import { allows, feedbackExample } from './group-practice.js';
@@ -136,6 +137,7 @@ export function mountPlacement({dialog,body},pack,st,save,progress,onPractice,sh
   function recap(){
     const {known,weak,untested,context,corrected,pending,results}=plan.summary();
     heading(pack.title+' · Bilan',results.size?known.length+' / '+results.size+' sans aide':'Test en attente');
+    if(results.size)scoreDetails(body.querySelector('h2'),weak.concat(context,corrected));
     bar.hidden=true;
     const note=results.size?'Tes réponses sont enregistrées. Les niveaux se valident en pratique.':'Aucune réponse enregistrée dans ce test.';
     add(body,'p',note,'article-note');

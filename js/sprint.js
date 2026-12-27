@@ -1,3 +1,4 @@
+import { scoreDetails } from './bilan.js';
 import { tagFeedback } from './feedback.js';
 import { roundLength } from './rounds.js';
 import { feedbackExample } from './group-practice.js';
@@ -256,6 +257,7 @@ export function openSprint(group, st = load(), persist = () => save(st), onAttem
     caption.textContent = count === 4 ? '¡Fiesta!' : count + ' / 4';
     if (!repair && audible() && count === 4) sfx.fanfare();
     heading('Au premier essai', score + ' / ' + length);
+    scoreDetails(body.querySelector('h2'),missed);
     add(body, 'p', unique + ' mots différents · ' + count + (count === 1 ? ' musicien' : ' musiciens'));
     if (repair) add(body, 'p', 'Mots corrigés · ' + recovered + ' / ' + missed.length);
     const more = () => {

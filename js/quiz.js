@@ -1,3 +1,4 @@
+import { scoreDetails } from './bilan.js';
 import { showContrast } from './similar.js';
 import { reviewFirst } from './flow.js';
 import { tagFeedback } from './feedback.js';
@@ -107,6 +108,7 @@ export function openQuiz(group,st,save,onAttempt) {
   function finish() {
     const { score, recovered, practice } = quiz.summary();
     heading('Au premier essai', score + ' / 5');
+    scoreDetails(body.querySelector('h2'),quiz.missed());
     if (score < 5) add(body, 'p', 'Réponses corrigées au deuxième essai · ' + recovered + ' / ' + (5 - score));
     const panel = add(body, 'div', '', 'quiz-panel');
     add(panel, 'div', 'À toi dans Speak', 'quiz-label');

@@ -2,17 +2,23 @@
 .dialogue-prep {margin-top:12px; line-height:1.3}
 .dialogue-prep h2 {text-wrap:balance; outline:0}
 .dialogue-prep h3 {margin:14px 0 7px}
-.dialogue-prep .prep-count {margin:4px 0; font-weight:750}
 .dialogue-prep .prep-card {
   display:flex; align-items:center; gap:4px; margin-block:5px;
   background:white; border-radius:14px; padding:7px 6px 7px 12px;
 }
-.prep-card > div {flex:1; min-width:0}
+.prep-card > div,.prep-card .prep-copy {flex:1; min-width:0; overflow-wrap:anywhere}
+.dialogue-prep .prep-card .prep-copy {
+  text-align:left; color:var(--plum); background:transparent; font-weight:600;
+  padding:0; min-height:44px; line-height:1.25;
+}
+.dialogue-prep .prep-card button.place-word {width:44px; height:44px; padding:0}
+.prep-examples summary {display:flex; align-items:center; min-height:44px; cursor:pointer; font-weight:800; gap:6px}
+.prep-examples summary::before {content:'+'}
+.prep-examples[open] summary::before {content:'−'}
 .prep-card :is(b,small) {display:block}
 .prep-card b {color:var(--teal); font-size:17px}
 .prep-card small {font-size:14px}
 .dialogue-prep .prep-card .verb-button {background:transparent; color:var(--teal); padding:0; min-width:44px}
-.prep-card .prep-lemma {font-weight:850; margin-bottom:2px}
 .prep-card mark {border-radius:4px; background:#ffe29c; color:var(--plum)}
 .dialogue-prep footer {
   display:flex; gap:6px; position:sticky; bottom:0; background:var(--cream); padding-block:8px;
@@ -53,7 +59,9 @@
   border-radius:14px; color:var(--plum); font:700 17px/1.25 Nunito,sans-serif;
 }
 .lex-quiz .exchange-submit {background:var(--sun); color:var(--plum); padding:4px; width:48px; flex:none; font:900 24px/1 system-ui}
-.lex-quiz .exchange-choices-toggle,.lex-quiz .exchange-self {
+.exchange-entry .exchange-input {min-width:0}
+.lex-quiz .exchange-submit.exchange-compare {width:auto;padding:6px 10px;font-size:15px}
+.lex-quiz .exchange-choices-toggle {
   min-height:44px; color:var(--mulberry); background:transparent; font-size:15px; padding:6px 10px;
 }
 .lex-quiz .exchange-choices-toggle {width:100%; background:#f4e6d4}
@@ -82,7 +90,7 @@
 }
 .lex-quiz .exchange-notice { display:flex; flex-wrap:wrap; gap:6px }
 .lex-quiz .exchange-notice > :is(span,b,small,div) { width:100% }
-.lex-quiz .exchange-notice :is(.exchange-continue,.exchange-self):not(.exchange-option) { background:var(--sun) }
+.lex-quiz .exchange-notice .exchange-continue:not(.exchange-option) { background:var(--sun) }
 .exchange-reference { padding:10px 12px; background:white; color:var(--plum); border-radius:14px }
 .exchange-reference [lang=es] { font-size:17px; font-weight:850 }
 .exchange-reference button { margin-top:6px }

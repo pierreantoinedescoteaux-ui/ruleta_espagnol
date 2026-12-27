@@ -16,11 +16,11 @@ export const reviewableWords=(st,items,now=Date.now())=>items.filter(c=>availabl
 export function reviewFormat(st,card,sentence=false){
   const policy=reviewPolicy(st.settings), record=st.wordReview?.[key(card)];
   const e=evidenceFor(st,card);
-  if(e.mastered)return 'recall';
+  if(e.mastered || e.difficultSince!=null)return 'recall';
   const errors=record?.errors ?? (e.missed || record?.missed ? 1 : 0);
   if(errors>=policy.misses)return 'words';
-  // Produced twice in context, but never yet tested on its own.
-  if(!e.recalled && (e.sentenceRun>=2 || e.context>=2))return 'recall';
+  // Produced in context, but never yet tested on its own.
+  if(!e.recalled && (e.sentenceRun>=1 || e.context>=1))return 'recall';
   // One lapse cannot drop a previously recalled word to recognition.
   if(record?.produced || sprintReady(st,card) || (e.known && !errors && !e.missed)){
     return sentence && policy.sentences && !errors && !e.missed && record?.level>=policy.sentences

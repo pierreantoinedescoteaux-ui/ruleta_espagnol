@@ -79,7 +79,8 @@ export function mountLobby(body,{level,tier=0,groups,resume,start,openBook,openM
     heading.scope='row';
     if(!total){
       heading.textContent=label;
-      add(row,'td','lobby-empty','Indisponible').colSpan=2;
+      const other=type==='scenarios' ? groups.filter(g=>g.scenarios.length).map(g=>names[g.level]) : [];
+      add(row,'td','lobby-empty',other.length ? other.join(' et ')+' seulement' : 'Indisponible').colSpan=2;
       continue;
     }
     const link=button(heading,'type',label,()=>openBook(type,tier));

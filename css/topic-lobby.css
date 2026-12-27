@@ -97,6 +97,7 @@
 .express-picker .express-open{width:100%;background:#d5f4ec;color:var(--teal)}
 .express-round .flow-compose,.express-round .flow-pace,.express-round .flow-sprint{display:none!important}
 .express-rate{font-size:1.1rem;border-radius:18px;background:#ffdf86;padding:6px 12px;color:var(--plum);white-space:nowrap}
-.express-round .quiz-body .lesson-skip {display:block;margin:4px auto;padding:9px 14px;background:none;box-shadow:none;color:var(--teal);font-size:15px;min-height:44px}
-.express-round .lesson-verb {font-weight:800;color:var(--teal)}
+:is(.express-round,.free-round) .quiz-body .lesson-skip {display:block;margin:4px auto;padding:9px 14px;background:none;box-shadow:none;color:var(--teal);font-size:15px;min-height:44px}
+:is(.express-round,.free-round) .lesson-verb {font-weight:800;color:var(--teal)}
 .express-picker .express-learn {grid-column:1/-1;background:var(--sun,#ffcb3d);color:var(--plum)}
+.topic-lobby .tier-next {background:#d8f2ea;color:#075d56;min-height:44px;padding:8px 12px;line-height:1.25}

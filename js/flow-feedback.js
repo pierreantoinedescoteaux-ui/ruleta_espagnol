@@ -301,7 +301,7 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
     task.targetOutcome='self';
     return 'miss';
   }
-  if(type==='recall' && comparison.kind==='typo'){
+  if(type==='recall' && comparison.kind==='typo' && result.review!=='error'){
     recordWord(st,card,'corrected');
     task.targetOutcome='self';
     return 'self';

@@ -96,7 +96,10 @@ export function selectBatch(st,{cards,pace=4,priority}, {recent=[],lastScore,now
 // The first page follows the guided review mix. Future pages prefer
 // this level before borrowing fresh words from the same unit.
 export function guidedLesson(st,scope,pace,saved,lastScore){
-  const here=scope.cards.filter(c=>lessonStage(st,c));
+  const here=scope.cards.filter(c=>{
+    const stage=lessonStage(st,c);
+    return stage && !(stage==='new' && scope.priority?.(c)===0);
+  });
   const later=(scope.later || []).filter(c=>lessonStage(st,c)==='new');
   const checks=here.filter(c=>lessonStage(st,c)==='check');
   const seed=saved?.cards || checks.concat(selectBatch(st,{...scope,cards:here,priority:null},{lastScore})).slice(0,4);
@@ -115,6 +118,7 @@ function restoreLesson(row,scope){
   const pool=new Map(scope.cards.concat(scope.later || []).map(c=>[lessonKey(c),c]));
   if(cards.length>pool.size || new Set(cards).size!==cards.length || cards.some(k=>!pool.has(k)))return;
   const lookup=k=>pool.get(k);
+  if(history.cap!==undefined && (roundLength({spins:history.cap})!==history.cap || cursor>history.cap))return;
   const {last,failures,parked,introduced}=history;
   for(const keys of [parked,introduced,red]){
     if(!Array.isArray(keys) || keys.length>cards.length || new Set(keys).size!==keys.length || keys.some(k=>!cards.includes(k)))return;
@@ -132,7 +136,7 @@ function restoreLesson(row,scope){
     return {card,es:sentence?.example || card.es,fr:sentence?.translation || card.fr};
   });
   const mapped=list=>new Map(list.map(([k,n])=>[lookup(k),n]));
-  const turns={turns:cursor,last:mapped(last),failures:mapped(failures),
+  const turns={cap:history.cap,turns:cursor,last:mapped(last),failures:mapped(failures),
     parked:new Set(parked.map(lookup)),introduced:new Set(introduced.map(lookup))};
   return {...makePass('words',cards.map(lookup),level),rolling:true,history:turns,cursor,right,errors,
     red:new Set(red.map(lookup)),xp:Number.isInteger(xp) && xp>=0 && xp<=5*cursor?xp:0};
@@ -147,7 +151,7 @@ export function savePass(st,id,pass){
     const pairs=map=>[...map].map(([card,n])=>[lessonKey(card),n]);
     map[id]={level,mode,cursor,xp,right:pass.right || 0,rolling:true,cards:cards.map(lessonKey),red:[...red].map(lessonKey),
       errors:(pass.errors || []).map(({card,es})=>[lessonKey(card),es!==card.es]),
-      history:{last:pairs(last),failures:pairs(failures),parked:[...parked].map(lessonKey),introduced:[...introduced].map(lessonKey)}};
+      history:{cap:pass.history.cap,last:pairs(last),failures:pairs(failures),parked:[...parked].map(lessonKey),introduced:[...introduced].map(lessonKey)}};
     return;
   }
   map[id]={level,mode,cursor,xp,repair:!!repair,cards:cards.map(lessonKey),

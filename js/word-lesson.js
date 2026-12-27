@@ -96,7 +96,7 @@ export function lessonBatch(st,items,shuffle=xs=>xs){
 // the caller and has no effect on evidence until a preview is displayed.
 export function wordLesson(st,initial,{reserve=[],pace=()=>4,history={}}={}){
   const cards=initial.slice();
-  const cap=roundLength(st.settings);
+  const cap=history.cap ?? roundLength(st.settings);
   const active=new Set(cards.map(key));
   const waiting=[...new Map(reserve.map(c=>[key(c),c])).values()].filter(c=>!active.has(key(c)));
   const parked=new Set(history.parked),failures=new Map(history.failures);
@@ -187,7 +187,7 @@ export function wordLesson(st,initial,{reserve=[],pace=()=>4,history={}}={}){
     }
     return Math.min(cap,n);
   }
-  const snapshot=()=>({turns,last,failures,parked,introduced});
+  const snapshot=()=>({cap,turns,last,failures,parked,introduced});
   return {next,stage,answer,length,snapshot,skip:c=>parked.add(c),
     pending:()=>cards.filter(c=>lessonStage(st,c)),cards};
 }

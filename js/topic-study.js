@@ -16,11 +16,6 @@ const chapters={
   coffee:['Commander ensemble','Donner son avis','Musique et sorties'],
   feel:['Demander du soutien','Apaiser le stress','Prendre des nouvelles'],
 };
-const activities={
-  equipment:'Partager la salle',steps:'Sur la piste',transit:'Trouver son trajet',drink:'Choisir une boisson',
-  introductions:'Se présenter',meeting:'Faire connaissance',hiking:'Préparer la randonnée',
-};
-
 export function dialogueList(pack,progress){
   if(pack.reviewOnly || pack.practiceItems)return [];
   const defs=scenariosFor(pack.id);
@@ -28,8 +23,9 @@ export function dialogueList(pack,progress){
     defs.push({id:pack.id+'-chapter-'+index,title,level:index+1,chapter:index,pack:pack.id});
   }
   for(const role of pack.social || socialRoles(pack.id,pack.items)){
-    const title=activities[role.key];
-    if(!title)continue; // Pure vocabulary lists have no required dialogue.
+    // Eligibility comes from the reviewed role and the available senses.
+    // A missing display label must never hide a playable exchange.
+    const title=role.title || pack.title;
     for(const level of [1,2,3]){
       const scope=role.pool.filter(c=>progress.rankOf(c)>0 && progress.rankOf(c)<=level);
       if(scope.length>=2)defs.push({id:pack.id+'-'+role.key+'-'+level,level,title,role,scope,pack:pack.id});
@@ -56,6 +52,8 @@ export function topicGroups(pack,st,progress,defs=dialogueList(pack,progress)){
 }
 
 export function dialogueSuggestion(st,defs,level){
+  // Libre can revisit Bronze-only topics after the three word medals.
+  if(!level)level=Math.max(0,...defs.map(d=>d.level));
   const here=defs.filter(d=>d.level===level);
   if(!here.length)return;
   const next=suggestScenario(st,here);
@@ -193,7 +191,8 @@ export function openPass(st,pack,plan,level,sequence,generate,save,manual=false)
 }
 
 function checkpoint(scene,draft,save,finish){
-  scene.resume={index:draft.path.length,missed:!!draft.missed,assisted:!!draft.assisted,self:!!draft.self,
+  const preview=Array.isArray(draft.preview) ? draft.preview.filter(k=>typeof k==='string') : [];
+  scene.resume={preview,index:draft.path.length,missed:!!draft.missed,assisted:!!draft.assisted,self:!!draft.self,
     prepared:!!draft.prepared,helped:!!draft.helped,reviewed:!!draft.reviewed};
   scene.checkpoint=(index,flags)=>{
     Object.assign(draft,flags);

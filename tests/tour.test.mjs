@@ -62,7 +62,7 @@ test('paint, pin, hide and detach change only display, with no extra XP, stamps 
 
 test('corrupt or locked cosmetic values do not unlock anything or spoil a backup',()=>{
   assert.deepEqual(restoreTour({origin:-1,paint:'laguna',pin:'bogota',quiet:'yes',read:200},49),
-    {origin:49,paint:'mango',pin:'',quiet:false,read:0});
+    {origin:49,paint:'mango',pin:'',quiet:true,read:0});
   assert.equal(restoreTour({origin:0,paint:'laguna'},50).paint,'laguna');
   assert.equal(restoreTour({origin:0,pin:'salento'},94).pin,'');
   assert.equal(restoreTour({origin:0,pin:'salento'},95).pin,'salento');

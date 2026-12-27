@@ -102,9 +102,9 @@ test('global evidence survives across topics without gifting an award or punishi
   const common=feel.items.find(c=>c.es==='preferir');
   recordWord(st,common,'recalled');
   respond(p,common);
-  assert.equal(current(q,1).covered,0);
+  assert.equal(current(q,1).covered,1);
   respond(q,colorGroup.items[0],1,'full','miss');
-  assert.equal(current(q,1).covered,0);
+  assert.equal(current(q,1).covered,1);
   assert.equal(current(q,1).samples.phrases,0);
   assert.ok(st.evidence[keyFor(common)].recalled);
   assert.ok(suggestions('couleurs').some(row=>row.title==='Les couleurs'));

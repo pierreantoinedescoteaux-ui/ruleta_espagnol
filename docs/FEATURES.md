@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Rumbo 1.76.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Rumbo 1.77.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -172,6 +172,9 @@ These checks cover features that predate or span several phone requests. The [te
 
 | Current rule | Earlier assumption and reason for change | Source |
 |---|---|---|
+| Default to a single progress bar, preserve optional chiva | R207 showed a second bar during practice, which competed with the lesson indicator | R211 |
+| Allow useful global recall and placement towards Bronze | R176 and R199 kept supporting vocabulary separate from scheduling. Independently produced words should carry across units | R212, R214 |
+| Rotate multiple formats in a guided session | R180 used separate fixed groups. Known previews and short rounds could stall progression | R213 |
 | Resume the earned step after browsing a higher level | The last screen could displace unfinished learning when the learner only wanted a preview | [R68](REVIEW.md#conversations-and-navigation) supersedes the earlier resume wording in D15 |
 | Shorten the first lesson in an unfamiliar tense when enabled | A shared length of 15 was too long for brand new forms. Placement still covers 15 cells | [R60](REVIEW.md#practice-follow-up--ritmo-1430) qualifies R45 |
 | Treat an omitted written accent as an accepted correction and advance when enabled | Waiting for another confirmation made a recognized answer feel ignored. Real changes of ending still matter | [R61](REVIEW.md#corrections-and-verb-practice) refines R15 |
@@ -401,3 +404,11 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 
 - R209. [Assign new meanings](CURRICULUM-PLACEMENT.md) to Bronze, Argent or Or by default. Use reviewed starters first, then level evidence, frequency and phrase length. Preserve stable bilingual keys, saved grades and started lists. Keep later additions in Libre after all three lists are frozen.
 - R210. [Place new destinations](CURRICULUM-PLACEMENT.md) automatically. Use a shared order for Carte and Mots, respect reviewed preparation links, include unlisted grammar lessons, and reject orphan, duplicate or cyclic placements during release checks. Keep practice open and medals independent.
+
+## Practice flow · 1.77.0
+
+- R211. [One result](FEEDBACK-177.md). Hide the chiva by default including after upgrade. Keep travel and XP. Tap a round score to open and close the missed items, even after a later success. Set or remove a difficult-word reminder independently from the grade.
+- R212. Recognize independently produced supporting words across French-to-Spanish replies. Exclude revealed meanings, maintain separate exact form evidence for accepted variants, preselect editable corrections, and offer comparison after a pause.
+- R213. Refill guided lessons as words are placed, respect the chosen question budget and change the rotation within the lesson. Move each word through recognition, unaided retrieval and available context. Preserve unfinished rounds across a reload and a change of length.
+- R214. Carry global ability into Bronze and show earned rims. A path lesson can continue ahead or fill a gap. A manual visit can continue in its unit. Keep the two routes distinct and allow a later deliberate review for higher medals.
+- R215. List playable conversations including duration. Show actionable missing vocabulary and forms before speaking, with independent placement and hint attribution. Offer limited guided dialogue continuation and elective replays.

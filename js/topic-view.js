@@ -1,3 +1,5 @@
+import { pathOptions, unitPath } from './unit-path.js';
+import { medalMoment } from './bilan.js';
 import { settleMarks } from './mark-cycle.js';
 import { grammarPatterns } from './grammar-patterns.js';
 import { ruleButton } from './rules.js';
@@ -15,7 +17,7 @@ import { progression } from './levels.js';
 import { miniature, topicArt } from './topic-art.js';
 import { subjectLinks } from './connections.js';
 import { scenarioStatus } from './scenario-progress.js';
-import { mountRelatedBooks } from './related-books.js';
+import { mountRelatedBooks, vocabularyLabel } from './related-books.js';
 import { flowForms } from './flow.js';
 import { dialogueReady, topicForms } from './verb-prep.js';
 import { lessonStage } from './word-lesson.js';
@@ -83,7 +85,7 @@ export function pickDialogue(pack,st,progress,launch,words){
   const defs=dialogueList(pack,progress);
   const {body,dialog}=shell('Dialogues · '+pack.title,'scenario-list');
   tagFeedback(dialog,{topic:pack.id});
-  const current=progress.info().level || 3;
+  const current=progress.info().level;
   const suggested=dialogueSuggestion(st,defs,current);
   const sequence=progress.sequence();
   for(const level of [1,2,3]){
@@ -245,13 +247,13 @@ function attachTrail(dialog,trail){
   dialog.addEventListener('cancel',event=>{event.preventDefault();back()});
 }
 
-function connections(body,pack,follow){
+function connections(body,pack,st,follow){
   const links=subjectLinks(pack);
   const nav=document.createElement('nav');
   nav.className='subject-links';
   nav.setAttribute('aria-label','Thèmes liés');
   const seen=new Set([pack.id]);
-  for(const [key,label] of [['contexts','Contextes'],['categories','Catégories'],
+  for(const [key,label] of [['contexts','Situations'],['categories','Vocabulaire lié'],
                             ['parents','Thèmes'],['children','Sous-thèmes']]){
     const row=document.createElement('div');
     row.dataset.relation=key;
@@ -262,7 +264,7 @@ function connections(body,pack,follow){
     for(const link of links[key]){
       if(seen.has(link.id))continue;
       seen.add(link.id);
-      const b=button(strip,link.title,()=>follow(link),'subject-link');
+      const b=button(strip,key==='categories'?vocabularyLabel(link,st):link.title,()=>follow(link),'subject-link');
       b.dataset.linkId=link.id;
       b.setAttribute('aria-haspopup','dialog');
       if(topicArt(link.id))b.prepend(miniature(link.id));
@@ -272,12 +274,12 @@ function connections(body,pack,follow){
   if(nav.childElementCount)body.append(nav);
 }
 
-export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0}={}){
+export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0,linear=view?.linear===true}={}){
   const {topic:pack,authored}=entry;
   const {body,dialog}=shell(pack.title,'subject-home');
   dialog.querySelector('header strong').prepend(miniature(pack.artId || pack.id));
   function restoreHome(plan){
-    const home=openSubject(entry,st,save,{advanced,tools,visit,tier,view:plan?{plan}:undefined});
+    const home=openSubject(entry,st,save,{advanced,tools,visit,tier,linear,view:plan?{plan}:undefined});
     attachTrail(home,trails.get(dialog) || []);
     return home;
   }
@@ -297,12 +299,13 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0}={})
     }
     attachTrail(visit(target),[...trail,{id:pack.id,title:pack.title,restore}]);
   }
+  let displayed=st.topicProgress?.[pack.id]?.earned || 0;
   function draw(){
     body.replaceChildren();
     const progress=progression(pack,st);
     // Bulk edits in the lexicon can complete a foundation while the unit is closed.
     // Only claim it on entry, leaving bookmarked rounds and higher tiers alone.
-    if(!st.settings.activePasses?.[pack.id] && progress.applyFoundation?.())save();
+    if(progress.applyFoundation?.())save();
     const defs=dialogueList(pack,progress);
     const groups=topicGroups(pack,st,progress,defs);
     const activeLevel=progress.info().level, level=activeLevel || 3;
@@ -317,6 +320,7 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0}={})
       round.addEventListener('close',()=>{
         if(!dialog.open)return;
         const top=dialog.scrollTop;
+        displayed=st.topicProgress?.[pack.id]?.earned || 0;
         draw();
         body.querySelector(focus)?.focus({preventScroll:true});
         dialog.scrollTop=top;
@@ -324,7 +328,7 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0}={})
       return round;
     }
     function play(mode,plan,focus='.lobby-start'){
-      const settings={...plan,reopen:restoreHome,leave:()=>dialog.close()};
+      const settings={...plan,linear:linear && !plan.manual,reopen:restoreHome,leave:()=>dialog.close()};
       return watch(openFree(pack.id,st,save,mode,authored?null:pack,settings),focus);
     }
     function scenario(def){
@@ -345,7 +349,7 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0}={})
         const draft=(plan.manual ? st.settings.manualScenes : st.settings.sceneBookmarks)?.[pack.id];
         if(draft?.kind==='pass')return play('talk',plan);
         const pending=defs.find(d=>d.id===draft?.id);
-        const target=pending || dialogueSuggestion(st,defs,level);
+        const target=pending || dialogueSuggestion(st,defs,activeLevel);
         if(target)return play('talk',{...plan,scenario:target,restore:!!pending,level:target.level});
         return play('words',{guided:true});
       }
@@ -408,11 +412,37 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0}={})
         tier=n;
         draw();
       }});
+    if(activeLevel && (!tier || tier===activeLevel)){
+      const {done,total}=progress.tally(activeLevel);
+      if(total){
+        const earned=progress.info().stages.filter(s=>s.earned).length;
+        const note=node(body,'small',(earned?metals[earned]+' obtenu · ':'')+metals[activeLevel]+' · '+done+' / '+total+' acquis','tier-tally');
+        body.querySelector('.lobby-main').before(note);
+      }
+    }
+    const rank=st.topicProgress?.[pack.id]?.earned || 0;
+    if(rank>displayed){
+      medalMoment(body,pack,rank);
+      displayed=rank;
+    }
+    const base=progress.tally(1);
+    if(!tier && (rank || base.total && base.done/base.total>=.7)){
+      const {next}=pathOptions(unitPath(st),pack.id);
+      if(next){
+        const go=button(body,'Suite · '+next.title,()=>{
+          dialog.close();
+          document.dispatchEvent(new CustomEvent('followstop',{detail:next.id}));
+        },'tier-next');
+        const main=body.querySelector('.lobby-main');
+        if(linear && rank && !resume)main.before(go);
+        else main.after(go);
+      }
+    }
     const grammar=grammarPatterns.filter(l=>l.topics.includes(pack.title));
     const shelf=grammar.length>1?node(body,'details','','topic-grammar'):body;
     if(shelf!==body)node(shelf,'summary','Grammaire en phrase · '+grammar.length);
     for(const lesson of grammar)shelf.append(ruleButton(st,save,lesson.id,lesson.title));
-    if(visit)connections(body,pack,follow);
+    if(visit)connections(body,pack,st,follow);
     const route=view;
     view=null;
     if(route?.guided && route.back){

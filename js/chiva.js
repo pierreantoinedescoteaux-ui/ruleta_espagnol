@@ -38,7 +38,9 @@ export function mountTour(st,persist){
   const home=button(document.getElementById('home-world'),'tour-home','La chiva',openGarage);
   home.setAttribute('aria-haspopup','dialog');
   const options=document.getElementById('tour-show');
-  options.onchange=()=>{state.tour.quiet=!options.checked;save()};
+  options.onchange=()=>{state.tour.quiet=!options.checked;
+    if(options.checked)state.tour.optIn=true;else delete state.tour.optIn;
+    save()};
   tourLane(document.getElementById('v-play'),document.getElementById('mission'));
   tourTicket(document.querySelector('#v-done .done'),document.querySelector('#v-done .stats'));
   refreshTour();

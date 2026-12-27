@@ -7,7 +7,7 @@ import { uniqueCards } from './catalog.js';
 import { variants, synonymGroupOf } from './phrase-variants.js';
 import { keyFor } from './stars.js';
 import { sentenceCards } from './sentence-memory.js';
-import { observe, recordWord, evidenceFor, checkWord, recallModel, recallText } from './review.js';
+import { difficultDue, observe, recordWord, evidenceFor, checkWord, recallModel, recallText } from './review.js';
 
 // Match only the part between the common prefix and suffix. This stays
 // linear on long personal notes and keeps offsets in the original strings,
@@ -141,6 +141,7 @@ function variantCard(card,answer){
 function solved(st,card,answer){
   observe(st,card,'shown');
   const row=evidenceFor(st,card);
+  if(difficultDue(st,row)<=Date.now())row.difficultSince=Date.now();
   row.synonym=answer;
   row.missed=false;
   delete row.verify;

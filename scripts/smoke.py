@@ -769,6 +769,11 @@ def exit_subject(page):
     if page.evaluate("Array.from(document.querySelectorAll('dialog[open]')).at(-1)?.classList.contains('subject-home') || false"):
         page.locator('.subject-home[open] header [aria-label=Fermer]').last.click()
 
+def result_options(page):
+    if page.is_visible('.round-summary .other-actions:not([open]) summary'):
+        page.click('.round-summary .other-actions summary')
+
+
 def enter_dialogue(page):
     page.wait_for_selector('.dialogue-prep .prep-skip:visible,.exchange-input:visible,.exchange-choices-toggle:visible')
     if page.is_visible('.dialogue-prep .prep-skip'):
@@ -1028,10 +1033,18 @@ def continuous_modes(page, url):
     # An unrecognized phrase has no effect on the plan until the learner chooses.
     page.fill('.exchange-input', 'Vale, corramos sin prisa.')
     page.click('.exchange-submit')
-    page.click('.exchange-self')
+    assert page.inner_text('.exchange-submit') == 'Comparer'
+    page.click('.exchange-submit')
     assert any(text in page.inner_text(prompt) for text in ('cansada', 'seis minutos'))
-    pace = page.inner_text('.exchange-intents button span').split('vamos ')[-1].rstrip('.')
-    page.click('.exchange-intents button')
+    pace = page.inner_text('.exchange-intents .exchange-reference span').split('vamos ')[-1].rstrip('.')
+    # Editing the draft restores the same button. With no second tap the
+    # comparison opens on its own, keeping the intended pace uncommitted.
+    page.fill('.exchange-input', 'Vale, vamos tranquilos.')
+    assert page.get_attribute('.exchange-submit','aria-label')=='Envoyer'
+    page.click('.exchange-submit')
+    page.wait_for_selector('.exchange-intents .exchange-continue')
+    assert any(text in page.inner_text(prompt) for text in ('cansada', 'seis minutos'))
+    page.click('.exchange-intents .exchange-continue')
     choose_line('¿Nos vemos')
     assert 'el domingo' in page.inner_text(prompt)
     place = choose_line('Mejor nos vemos').removeprefix('Mejor nos vemos ').rstrip('.')
@@ -1042,6 +1055,7 @@ def continuous_modes(page, url):
     assert 'Dialogue terminé' in page.inner_text('.round-summary')
     assert page.is_hidden('.round-summary .advance-pause')
     assert page.is_hidden('.exchange-input')
+    result_options(page)
     page.locator('.round-summary').get_by_text('Autre dialogue',exact=True).click()
     choose_scenario(page,'run-chapter-0')
     page.wait_for_selector('.exchange[data-turn="1"] .exchange-input')
@@ -1363,9 +1377,11 @@ def encuentro(page, url):
     page.click('.exchange-next')
     assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).flowSkills['talk|theme-18'].help===1")
     assert 'Avec aide' in page.inner_text('.round-summary')
+    result_options(page)
     assert 'Nouveaux mots' in page.inner_text('.round-summary')
-    assert 'Autre thème' in page.inner_text('.round-summary')
+    assert 'Suite · ' in page.inner_text('.round-summary')
     assert page.is_hidden('.round-summary .advance-pause')
+    result_options(page)
     page.locator('.round-summary').get_by_text('Autre dialogue',exact=True).click()
     choose_scenario(page)
     page.click('.exchange-leave')
@@ -1467,7 +1483,7 @@ def brujula(page,url):
     page.click('#app-search')
     page.fill('#global-query','conversation durée')
     page.locator('.find-result').first.click()
-    enter_dialogue(page)
+    choose_scenario(page,'theme-26-duration-1')
     page.wait_for_selector('.exchange-input')
     page.click('.exchange-choices-toggle')
     assert page.locator('.exchange-options button').count()==2
@@ -2139,7 +2155,11 @@ def supporting_words(page,url):
         assert 'Mot juste' in page.inner_text('dialog[open]')
         assert page.evaluate("""()=>{
           const st=JSON.parse(localStorage['ruleta.v1']);
-          return JSON.stringify(st.wordReview)===window.before && st.repairs.length===1 && st.repairs[0].target==='entrada' && !!st.repairs[0].fr
+          const prior=JSON.parse(window.before);
+          const intact=Object.keys(prior).every(k=>JSON.stringify(prior[k])===JSON.stringify(st.wordReview[k]));
+          const extra=Object.keys(st.wordReview).filter(k=>!prior[k]);
+          const earned=extra.every(k=>!st.wordReview[k].missed && st.evidence[k].context===1);
+          return intact && earned && st.repairs.length===1 && st.repairs[0].target==='entrada' && !!st.repairs[0].fr
         }""")
         if mode!='free':
             page.click('dialog[open] .quiz-next')
@@ -3024,6 +3044,10 @@ def ritmo(page,url):
     page.click('#meeting-start')
     page.check('.meeting input[value="3"]')
     page.click('.meeting .meeting-start')
+    # The displayed conjugation is a cue. Mark just this person, then
+    # verify independent credit on the second encounter without the cue.
+    puedo=page.locator('.dialogue-prep [data-known-key="form:poder|pres|0"]')
+    puedo.click()
     enter_dialogue(page)
     def prompt():
         text=page.inner_text('.exchange-current .exchange-prompt [lang=es]')
@@ -3035,7 +3059,7 @@ def ritmo(page,url):
     first=prompt()
     day=re.search('el (jueves|viernes|sábado|domingo)',first)[0]
     say('Sí, '+day+' puedo')
-    assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).items['poder|pres|0'].g")==3
+    assert page.evaluate("!JSON.parse(localStorage['ruleta.v1']).items['poder|pres|0']")
     time=re.search('a las (tres|cuatro|cinco|seis)',prompt())[0]
     say('Sí, '+time+' me sirve')
     assert day in prompt()
@@ -3044,8 +3068,12 @@ def ritmo(page,url):
     page.select_option('.meeting-level select',label='Libre')
     page.check('.meeting input[value="8"]')
     page.click('.meeting .meeting-start')
+    assert not puedo.is_visible()
     enter_dialogue(page)
-    assert first!=prompt()
+    second=prompt()
+    assert first!=second
+    say('Sí, '+re.search('el (jueves|viernes|sábado|domingo)',second)[0]+' puedo')
+    assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).items['poder|pres|0'].g")==3
     assert page.locator('.meeting').evaluate('el=>el.scrollWidth<=el.clientWidth')
     page.click('.meeting header button[aria-label=Fermer]')
     page.reload()
@@ -3149,6 +3177,31 @@ def enlaces(page,url):
     page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
       settings:{mode:'type',autoMic:false,autoplay:false,sound:false,advanceSeconds:0}})""")
     page.goto(url)
+    page.click('[data-free=theme-26]')
+    assert 'Choisir un itinéraire · 4 fiches' in page.inner_text('[data-relation=categories]')
+    page.click('.lobby-type[data-type=scenarios]')
+    assert page.locator('.tier-book .scenario-entry').count()==3
+    assert 'Vocabulaire lié' in page.inner_text('.book-links')
+    page.click('.tier-book header button[aria-label=Fermer]')
+    page.click('.lobby-talk')
+    page.click('[data-scenario=theme-26-duration-1]')
+    prep=page.locator('.dialogue-prep')
+    assert prep.locator('.prep-copy b').all_text_contents().count('no')==1
+    assert prep.locator('.prep-copy b').first.inner_text()=='quiero'
+    assert not page.is_visible('.exchange-input')
+    prep.locator('.prep-copy').first.click()
+    assert 'vouloir' in page.inner_text('.word-gloss')
+    page.click('.word-gloss [aria-label="Fermer la définition"]')
+    mark=prep.locator('[data-known-key="form:querer|pres|0"]')
+    for level in ['known','mastered','retired','none','known']:
+        mark.click()
+        assert mark.get_attribute('data-level')==level
+        assert prep.locator('.prep-practice').is_visible()==(level=='none')
+    assert prep.evaluate('el=>el.scrollWidth<=el.clientWidth')
+    enter_dialogue(page)
+    page.wait_for_selector('.exchange-input')
+    assert page.evaluate("!JSON.parse(localStorage['ruleta.v1']).items['querer|pres|0']")
+    page.reload()
     page.click('[data-free=run]')
     assert page.locator('.lobby-progress tbody tr').count()==3
     page.click('.lobby-book')
@@ -3179,6 +3232,7 @@ def enlaces(page,url):
     answer()
     page.click('.exchange-next')
     page.wait_for_selector(".talk-coverage summary")
+    result_options(page)
     page.get_by_role('button',name='Rejouer',exact=True).click()
     enter_dialogue(page)
     assert current()!=first
@@ -3213,6 +3267,7 @@ def shared_pain(page,url):
             page.click('.exchange-next')
             page.wait_for_selector('.talk-coverage')
             if round_number==0:
+                result_options(page)
                 page.get_by_role('button',name='Rejouer',exact=True).click()
                 enter_dialogue(page)
         page.reload()
@@ -3244,6 +3299,7 @@ def paso_pilots(page,url):
             assert 'Avec aide' in page.inner_text('.round-result')
             assert not page.is_visible('.round-summary .advance-pause')
             if attempt==0:
+                result_options(page)
                 page.get_by_role('button',name='Rejouer',exact=True).click()
                 enter_dialogue(page)
         assert starts[0]!=starts[1]
@@ -3322,7 +3378,8 @@ def next_level(page,url):
         page.locator('.exchange-options .exchange-option').first.click()
     page.click('.exchange-next')
     page.wait_for_selector('.talk-coverage')
-    assert page.inner_text('.round-summary .quiz-next')=='Mots · Niveau 2'
+    assert page.inner_text('.round-summary .quiz-next')=='Continuer · Argent'
+    result_options(page)
     assert page.get_by_role('button',name='Rejouer',exact=True).is_visible()
     assert not page.is_visible('.round-summary .advance-pause')
     page.click('.round-summary .quiz-next')
@@ -3347,7 +3404,41 @@ def next_level(page,url):
     page.click('.exchange-next')
     page.wait_for_selector('.talk-coverage')
     assert page.inner_text('.round-summary .quiz-next') in ('Revoir le dialogue','Revoir les phrases')
+    result_options(page)
     assert page.get_by_role('button',name='Rejouer',exact=True).is_visible()
+
+
+def study_lesson(page,answers):
+    rows=page.locator('.pass-preview>div:has(b)').evaluate_all(
+        "rows=>rows.map(r=>[r.querySelector('span').textContent,r.querySelector('b').textContent,r.querySelector('.place-word').dataset.knownKey])")
+    assert 1<=len(rows)<=4
+    answers.update((fr,es) for fr,es,_ in rows)
+    page.click('.study-ready')
+    return rows
+
+
+def lesson_answer(page,answers):
+    title=page.inner_text('.free-round h2')
+    if title in answers:return answers[title]
+    return page.evaluate("""async ([title,seen])=>{
+        const {wordContext}=await import('./js/word-lesson.js')
+        const {uniqueCards}=await import('./js/catalog.js')
+        const {packs}=await import('./js/free-data.js')
+        return [...packs.find(p=>p.id==='run').items,...uniqueCards]
+          .find(c=>seen.includes(c.es) && wordContext(c)?.translation===title)?.es
+    }""",[title,list(answers.values())])
+
+
+def answer_lesson(page,answers):
+    es=lesson_answer(page,answers)
+    assert es, page.inner_text('.free-round h2')
+    if page.is_visible('.free-round .quiz-choices'):
+        page.locator('.free-round .quiz-choices').get_by_text(es,exact=True).click()
+    else:
+        page.fill('.free-round form input',es)
+        page.click('.free-round button[type=submit]')
+    page.locator('.free-round .quiz-next').filter(has_text='Continuer').first.click()
+    return es
 
 
 def guided_pass(page,url):
@@ -3365,51 +3456,44 @@ def guided_pass(page,url):
     page.click('.lobby-level[data-level="1"]')
     page.click('.lobby-start')
     meanings={}
-    for i in range(2):
-        page.wait_for_selector('.pass-preview .study-ready')
-        entries=page.locator('.pass-preview>div:has(b)').evaluate_all(
-            "rows=>rows.map(r=>[r.querySelector('span').textContent,r.querySelector('b').textContent])")
-        assert len(entries)==4
-        meanings.update(entries)
-        page.click('.study-ready')
-    assert len(meanings)==8
-    for phase,mode in enumerate(['words','recall','recall']):
-        used=set()
-        for i in range(8):
-            page.wait_for_selector(f'.free-round section[data-task="{mode}"]')
-            title=page.inner_text('.free-round h2')
-            assert title not in used and title in meanings
-            used.add(title)
-            if i==3 and mode=='words':
-                page.click('.free-round .shell-back')
-                page.reload()
-                page.click('#next-step')
-                assert title==page.inner_text('.free-round h2')
-            if mode=='words':
-                assert not page.is_visible('.new-cue')
-                page.locator('.free-round .quiz-choices').get_by_text(meanings[title],exact=True).click()
-            else:
-                page.fill('.free-round form input',meanings[title])
-                if i==0:
-                    page.click('.free-round .corner-help')
-                    page.wait_for_selector('#word-lookup .lookup-hint')
-                    page.click('#word-lookup .lookup-head button')
-                    page.click('.free-round .quick-gear')
-                    page.click('.mode-drawer summary')
-                    page.wait_for_selector('.mode-drawer input[value=recall]:checked')
-                    page.click('#quick-settings header button')
-                    assert page.input_value('.free-round form input')==meanings[title]
-                page.click('.free-round button[type=submit]')
-            page.locator('.free-round .quiz-next').filter(has_text='Continuer').first.click()
-        assert '8 / 8' in page.inner_text('.round-result')
-        if mode=='words':
+    seen={}
+    resumed=False
+    for i in range(15):
+        if page.is_visible('.pass-preview'):
+            assert i==0 or i>=5
+            added=study_lesson(page,meanings)
+            assert len(added)==4 if not i else len(added)>=2
+        assert f'{i} / 15' in page.inner_text('.free-round .flow-progress')
+        title=page.inner_text('.free-round h2')
+        if i==3:
+            page.click('.free-round .shell-back')
             page.reload()
             page.click('#next-step')
-            assert '8 / 8' in page.inner_text('.round-result')
-        expected=['De mémoire','Deuxième rappel · 8','Dialogue'][phase]
-        assert page.inner_text('.round-summary .quiz-next')==expected
-        page.click('.round-summary .quiz-next')
-        page.wait_for_selector('.round-summary',state='detached')
+            assert title==page.inner_text('.free-round h2')
+        mode=page.locator('.free-round section[data-task]').get_attribute('data-task')
+        assert not page.is_visible('.new-cue')
+        if mode=='recall' and not resumed:
+            resumed=True
+            answer=lesson_answer(page,meanings)
+            page.fill('.free-round form input',answer)
+            page.click('.free-round .corner-help')
+            page.wait_for_selector('#word-lookup .lookup-hint')
+            page.click('#word-lookup .lookup-head button')
+            page.click('.free-round .quick-gear')
+            page.click('.mode-drawer summary')
+            page.wait_for_selector('.mode-drawer input[value=recall]:checked')
+            page.click('#quick-settings header button')
+            assert page.input_value('.free-round form input')==answer
+        es=answer_lesson(page,meanings)
+        seen.setdefault(es,[]).append(mode)
+    assert resumed and len(seen)>4
+    assert '15 / 15' in page.inner_text('.round-result')
+    assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).topicProgress.run.pace")==10
+    page.reload()
+    page.click('#next-step')
+    assert '15 / 15' in page.inner_text('.round-result')
+    page.locator('.round-summary button').filter(has_text='Dialogue').first.click()
+    page.wait_for_selector('.round-summary',state='detached')
     enter_dialogue(page)
     page.wait_for_selector('.exchange-input')
     assert 'Course à pied' in page.inner_text('.free-round header')
@@ -3427,39 +3511,42 @@ def guided_retry(page,url):
       settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0,spins:5}})""")
     page.goto(url)
     page.click('#next-step')
+    topic=page.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.lastGoal.id")
     meanings=page.locator('.pass-preview>div:has(b)').evaluate_all(
         "rows=>Object.fromEntries(rows.map(r=>[r.querySelector('span').textContent,r.querySelector('b').textContent]))")
     assert len(meanings)==4
     page.click('.study-ready')
     missed=set()
-    for stage,n in enumerate([4,3]):
-        for i in range(n):
-            page.wait_for_selector('.round-summary',state='detached')
+    for i in range(5):
+        if page.is_visible('.pass-preview'):study_lesson(page,meanings)
+        title=page.inner_text('.free-round h2')
+        if page.is_visible('.free-round .quiz-choices'):
             options=page.locator('.free-round .quiz-choices button')
-            options.first.wait_for(state='visible')
-            title=page.inner_text('.free-round h2')
-            if stage:assert title in missed
             answers=options.all_inner_texts()
-            assert meanings[title] in answers, (stage,i,title,answers)
             right=answers.index(meanings[title])
-            if not stage and not i:options.nth(right).click()
+            if not i:options.nth(right).click()
             else:
                 missed.add(title)
                 options.nth((right+1)%options.count()).click()
-            page.locator('.free-round .quiz-next').filter(has_text='Continuer').first.click()
-        assert 'Revoir · 3' in page.inner_text('.round-summary .quiz-next')
-        assert page.get_attribute('.round-summary .quiz-next','data-advance')==('off' if stage else 'round')
-        if not stage:page.click('.round-summary .quiz-next')
+        else:page.get_by_role('button',name='Je ne sais pas',exact=True).click()
+        page.locator('.free-round .quiz-next').filter(has_text='Continuer').first.click()
+    assert len(missed)>=3
+    assert '1 / 5' in page.inner_text('.round-result')
+    page.reload()
+    page.click('#next-step')
+    page.click('.round-summary .score-toggle')
+    assert all(meanings[fr] in page.inner_text('.score-details') for fr in missed)
+    if page.is_visible('.round-summary .other-actions summary'):page.click('.round-summary .other-actions summary')
     page.get_by_role('button',name='Terminer',exact=True).click()
     page.wait_for_selector('.free-round',state='detached')
-    assert page.evaluate("!JSON.parse(localStorage['ruleta.v1']).settings.activePasses.run")
+    assert page.evaluate("id=>!JSON.parse(localStorage['ruleta.v1']).settings.activePasses[id]",topic)
     exit_subject(page)
     page.click('#next-step')
     page.click('.free-round .quick-gear')
     page.click('#quick-settings [aria-controls=prefs-practice]')
-    assert '4 mots' in page.inner_text('#pass-length')
+    assert '5 questions' in page.inner_text('#pass-length')
     page.select_option('#quick-settings [data-k=spins]','15')
-    assert '8 mots' in page.inner_text('#pass-length')
+    assert '15 questions' in page.inner_text('#pass-length')
     page.click('.mode-drawer summary')
     page.check('.mode-drawer input[value=recall]')
     page.uncheck('.mode-drawer input[value=words]')
@@ -3468,7 +3555,8 @@ def guided_retry(page,url):
     page.reload()
     page.click('#next-step')
     # Exploring recall cannot displace the unfinished guided word pass.
-    page.wait_for_selector('.free-round section[data-task=words], .free-round .study-page')
+    page.wait_for_selector('.free-round section[data-task=words], .free-round .pass-preview, .free-round section[data-task=recall]')
+    assert page.evaluate("id=>JSON.parse(localStorage['ruleta.v1']).settings.activePasses[id].rolling",topic)
 
 
 def feedback_log(page,url):
@@ -3618,7 +3706,7 @@ def verb_resume(page,url):
     assert '-ER / -IR' in page.inner_text('#drill .conjugation[open] thead')
     page.click('#drill .wall .go')
     page.wait_for_selector('#r-subj.land')
-    assert page.is_visible("#v-play .tour-lane")
+    assert not page.is_visible("#v-play .tour-lane")
     assert page.locator('#dots i').count()==10
     page.click('#v-play .quick-gear')
     assert page.locator('#quick-settings .pref-toggle').first.inner_text().strip()=='Pratique'
@@ -4127,9 +4215,9 @@ def familiar_words(page,url):
     if key!=marked:assert not data['evidence'][key].get('known')
     assert marked not in data['wordReview']
     current=next(iter(data['settings']['activePasses'].values()))
-    assert len(current['cards'])==7 and marked not in current['cards'] and current['cursor']==0
+    assert current['rolling'] and len(current['cards'])==4 and marked in current['cards'] and current['cursor']==0
     # R180. The single-check word skips the quiz, then gets one retrieval.
-    assert marked in current['all'] and data['evidence'][marked]['verify']
+    assert data['evidence'][marked]['verify']
 
 
 def category_wave(page,url):
@@ -4445,11 +4533,13 @@ def targeted_progress(page,url):
     assert review['missed'] and review['errors']==0
     assert data['topicProgress']['theme-0']['records']['["cuándo","quand"]']=='active'
     assert data['wordReview']['["cuándo","quand"]']['level']==1
-    # Preserve the explicit opt-out when the answer cannot be aligned.
+    # A wholly different reply defaults to one editable review.
     answer=cali()
     answer.fill('No tengo idea')
     answer.press('Enter')
-    page.locator('.flow-decide button').filter(has_text='Je ne savais pas').click()
+    assert page.input_value('.answer-parts select')=='error'
+    assert page.locator('.free-round .quiz-next').count()==1
+    page.click('.free-round .quiz-next')
     data=page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
     assert data['wordReview']['["cuándo","quand"]']['missed']
     assert 'volver|pres|1' not in data['items']
@@ -5023,40 +5113,32 @@ def word_learning(page,url):
     words={fr:es for fr,es,_ in shown}
     def data():
         return page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
-    def answer():
-        fr=page.inner_text('.free-round h2')
-        assert fr!=master
-        es=words[fr]
-        if page.is_visible('.free-round .quiz-choices'):
-            assert fr!=known
-            page.locator('.quiz-choices').get_by_text(es,exact=True).click()
-        else:
-            page.fill('.free-round form input',es)
-            page.click('.free-round form button[type=submit]')
-        page.locator('.free-round .quiz-next').filter(has_text='Continuer').first.click()
+    refill=study_lesson(page,words)
+    assert len(refill)>=2 and not set(k for _,_,k in refill)&{k for _,_,k in shown}
     for i in range(2):
         assert page.is_visible('.free-round .quiz-choices')
-        assert page.is_visible(".free-round .tour-lane")
-        answer()
+        assert not page.is_visible(".free-round .tour-lane")
+        assert answer_lesson(page,words) in [es for _,es,_ in learning]
     # Recognition survives leaving and the next round still requires production.
     assert all(data()['evidence'][k].get('recognized') for _,_,k in learning)
     page.reload()
     page.click('#memory-play')
     assert page.inner_text('.word-fast')=='Continuer'
     page.click('.word-fast')
-    if page.is_visible('.pass-preview'):
-        # New cards may fill the seat freed by the mastered card.
-        for _,_,key in preview():
-            assert key not in [one,two,*[k for _,_,k in learning]]
-        for mark in page.locator('.pass-preview .place-word').all():cycle_mark(mark,2)
-        page.click('.study-ready')
-    for i in range(5):
-        assert page.is_visible('.free-round form input')
-        answer()
+    for i in range(15):
+        if page.is_visible('.pass-preview'):
+            assert all(k not in (one,two) for _,_,k in study_lesson(page,words))
+        if page.is_visible('.free-round .word-gap'):
+            assert page.inner_text('.free-round .quiz-label').lower()=='en contexte'
+            page.click('.lesson-skip')
+            continue
+        assert page.inner_text('.free-round h2')!=master
+        answer_lesson(page,words)
+        if all(data()['evidence'][k].get('wordRun')==2 for _,_,k in learning):break
     history=data()['evidence']
     assert history[one]['wordRun']==1 and not history[one].get('verify')
     assert history[two]['mastered'] and not history[two].get('wordRun')
-    assert all(history[k]['wordRun']==2 for _,_,k in learning)
+    assert all(history[k]['wordRun']==2 for _,_,k in learning),[history[k] for _,_,k in learning]
     if page.is_visible('.free-round .word-gap'):
         assert page.inner_text('.free-round .quiz-label').lower()=='en contexte'
         page.click('.lesson-skip')
@@ -5074,7 +5156,13 @@ def word_learning(page,url):
     page.click('.free-round .shell-back')
     page.click('.word-more>summary')
     page.click('.word-quiz')
-    assert len(preview())>0
+    if page.is_visible('.pass-preview'):
+        assert len(preview())>0
+    else:
+        # A fast lesson can exhaust all fresh colours. Quiz seul can
+        # then practise a previously taught, still pending colour.
+        assert page.inner_text('.free-round h2') in words
+        assert page.is_visible('.free-round .quiz-choices')
 
 
 def simple_routes(page,url):
@@ -5167,7 +5255,7 @@ def simple_routes(page,url):
 def recall_settings(page,url):
     page.set_viewport_size({'width':320,'height':720})
     page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
-      settings:{autoMic:false,sound:false,autoplay:false,advanceSeconds:0,wordThemes:['theme-25']}})""")
+      settings:{spins:20,autoMic:false,sound:false,autoplay:false,advanceSeconds:0,wordThemes:['theme-25']}})""")
     page.goto(url)
     def controls():
         page.click('[aria-controls=prefs-learning]')
@@ -5196,16 +5284,12 @@ def recall_settings(page,url):
     assert '✓ 0 · ✓✓ 2' in label.text_content()
     assert label.evaluate('e=>e.scrollWidth<=e.clientWidth')
     page.click('.study-ready')
-    for i in range(10):
+    for i in range(20):
+        if page.is_visible('.pass-preview'):study_lesson(page,answers)
         fr=page.inner_text('.free-round h2')
         assert fr!=shown[0][0]
-        if i<2:
-            assert fr!=shown[1][0]
-            page.locator('.quiz-choices').get_by_text(answers[fr],exact=True).click()
-        else:
-            page.fill('.free-round form input',answers[fr])
-            page.click('.free-round form button[type=submit]')
-        page.locator('.free-round .quiz-next').filter(has_text='Continuer').first.click()
+        if page.is_visible('.quiz-choices'):assert fr!=shown[1][0]
+        answer_lesson(page,answers)
     page.wait_for_selector('.round-result')
     state=page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
     records=[state['evidence'][k] for _,_,k in shown]
@@ -5230,21 +5314,13 @@ def guided_checks(page,url):
         for j in range(1,4):rows.nth(j).locator('.place-word').click()
         page.click('.study-ready')
     assert len(answers)==2
-    for turn in range(3):
-        seen=set()
-        for j in range(2):
-            page.wait_for_selector('.free-round form input')
-            title=page.inner_text('.free-round h2')
-            assert title not in seen
-            seen.add(title)
-            page.fill('.free-round form input',answers[title])
-            page.click('.free-round form button[type=submit]')
-            page.locator('.free-round .quiz-next').filter(has_text='Continuer').first.click()
-        page.wait_for_selector('.round-result')
-        if turn<2:
-            assert 'rappel · 2' in page.inner_text('.round-summary .quiz-next')
-            page.click('.round-summary .quiz-next')
-            page.wait_for_selector('.round-summary',state='detached')
+    marked_keys=set(answers)
+    for turn in range(15):
+        if page.is_visible('.pass-preview'):study_lesson(page,answers)
+        if page.inner_text('.free-round h2') in marked_keys:
+            assert page.is_visible('.free-round form input')
+        answer_lesson(page,answers)
+    page.wait_for_selector('.round-result')
     state=page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
     marked=[e for e in state['evidence'].values() if e.get('known')]
     assert len(marked)==8
@@ -5913,6 +5989,12 @@ def chiva(page,url):
             return a.left>=document.querySelector('.tour-vehicle').getBoundingClientRect().right
         }""")
     page.goto(url)
+    page.wait_for_selector('#voyage-open')
+    assert not page.is_visible('.tour-home')
+    page.click('#tabs [data-v=settings]')
+    page.click('[aria-controls=prefs-practice]')
+    page.check('#tour-show')
+    page.click('#tabs [data-v=home]')
     page.click('.tour-home')
     fits()
     assert '15 XP' in page.inner_text('.tour-destination')
@@ -5975,7 +6057,7 @@ def chiva(page,url):
     page.click('.tour-equip')
     assert not stored()['tour']['pin']
     page.evaluate("""()=>{const s=JSON.parse(localStorage['ruleta.v1']);s.xp=s.tour.origin+455;
-       s.tour.quiet=false;localStorage['ruleta.v1']=JSON.stringify(s)}""")
+       s.tour.optIn=true;s.tour.quiet=false;localStorage['ruleta.v1']=JSON.stringify(s)}""")
     page.reload()
     page.click('.tour-home')
     for tab in page.locator('.tour-stop').all():
@@ -5985,7 +6067,58 @@ def chiva(page,url):
     assert stored()['tour']['read']==12
 
 
-CHECKS = [chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def unit_finish(page,url):
+    # Same 20 Bronze numbers, 19 familiar in other contexts. Mark the last
+    # one in the book to earn Bronze without fabricating a production.
+    page.goto(url)
+    page.wait_for_selector('#next-step')
+    page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const {topicEntry}=await import('./js/topics.js');
+      const {progression}=await import('./js/levels.js');
+      const {observe}=await import('./js/review.js');
+      const st=load(),pack=topicEntry('theme-27',st).topic;
+      Object.assign(st.settings,{autoMic:false,sound:false,autoplay:false,advanceSeconds:0});
+      const p=progression(pack,st);
+      p.setPace(4);
+      for(const c of p.scope().cards.slice(1))observe(st,c,'known');
+      save(st);
+    }""")
+    page.set_viewport_size({'width':320,'height':640})
+    page.reload()
+    page.click('#tabs [data-v=map]')
+    unit=page.locator('[data-path=theme-27]')
+    assert '19 / 20' in unit.inner_text()
+    unit.click()
+    assert '19 / 20' in page.inner_text('.tier-tally')
+    page.click('.lobby-level[data-level="1"]')
+    page.click('.lobby-book')
+    row=page.locator('.tier-book .place-word[aria-pressed=false]').first
+    row.click()
+    page.click('.tier-book .shell-back')
+    page.wait_for_selector('.subject-home .medal-moment[data-medal="1"]')
+    assert page.locator('.subject-home').evaluate('e=>e.scrollWidth<=e.clientWidth')
+    page.click('.lobby-all')
+    page.click('.tier-next')
+    page.wait_for_selector('.subject-home[aria-label="Heure et durée"]')
+    page.click('.subject-home .shell-back')
+    page.wait_for_selector('[data-path=theme-27][data-medal="1"] .path-medal')
+    unit.click()
+    page.click('.lobby-start')
+    page.wait_for_selector('.pass-preview')
+    assert page.locator('.pass-preview .place-word').count()>=3
+    assert not page.is_visible('.tour-lane')
+    assert page.locator('.free-round').evaluate('e=>e.scrollWidth<=e.clientWidth')
+    page.click('.free-round .shell-back')
+    assert not page.is_visible('.subject-modes')
+    assert page.is_visible('.subject-home')
+    page.click('.subject-home .shell-back')
+    page.reload()
+    assert page.is_visible('#v-map')
+    assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).topicProgress['theme-27'].earned===1")
+
+
+CHECKS = [unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():
@@ -6002,6 +6135,7 @@ def main():
                 continue
             page = browser.new_page(viewport={'width':412,'height':915}, is_mobile=True,
                                     has_touch=True, reduced_motion='reduce')
+            page.set_default_navigation_timeout(30000)
             page.set_default_timeout(11000)
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))

@@ -61,7 +61,12 @@ function nextDay(time, n) {
 
 export function recordWord(st, item, result, now = Date.now(), sentence=false) {
   const key = keyFor(item.source || item);
-  const prev = st.wordReview[key];
+  const prev = (st.wordReview??={})[key];
+  // A supporting word uses the same clock and daily goal. Keep the
+  // separate Sprint criterion for a directly tested word or phrase.
+  const contextual=result==='context';
+  const direct=contextual && sprintReady(st,item);
+  if(contextual)result='recalled';
   const prior=evidenceFor(st,item);
   firstWord(st,item,result,now);
   // Check the actual schedule before a production clears knownDue or
@@ -73,6 +78,11 @@ export function recordWord(st, item, result, now = Date.now(), sentence=false) {
   const produced=!!(prior.sentenceRun>=3 || prior.recalled || (prior.known && !prior.missed) || prev?.level || prev?.produced);
   const choices=prev?.choices ?? Number(!!prior.recognized);
   observe(st,item,result==='corrected'?'seen':result,now);
+  if(contextual){
+    const row=evidenceFor(st,item);
+    row.context=Math.min(3,(row.context||0)+1);
+    row.recalled=direct;
+  }
   if(result==='recalled' && sentence!==null)noteProduction(st,item,sentence,now);
   // A recent attempt affects order even when it cannot extend an interval.
   if(prev)prev.last=now;
@@ -91,6 +101,7 @@ export function recordWord(st, item, result, now = Date.now(), sentence=false) {
     // Keep starred cards due while recording successive recognition attempts.
     st.wordReview[key] = { level:0, last:now, due:starred && result==='seen'?now:nextDay(now,1), missed:false, ...(result==='seen'?{choices:Math.min(10,choices+1)}:{}) };
   } else if (result === 'recalled') {
+    if(prior.difficultSince!=null && deadline<=now)prior.difficultSince=now;
     if(placement>now)prior.knownDue=placement;
     if(prev && (prev.due>now || deadline>now)){
       // An unaided answer resolves a hint even inside its short interval.
@@ -111,6 +122,7 @@ export function recordWord(st, item, result, now = Date.now(), sentence=false) {
     const delay=intervals[mode][(mode==='double'?step:level)-1];
     st.wordReview[key] = {level, ...(streak?{streak}:{}), step, last:now, due:nextDay(now,delay), missed:false};
   } else if (result === 'miss' || result === 'help') {
+    if(prior.difficultSince!=null && difficultDue(st,prior)<=now)prior.difficultSince=now;
     const level=result==='miss' && !prev?.missed && prev?.level>=2 ? prev.level-1 : 0;
     // A genuine lapse and a hint are different events. Retain the prior
     // ability so a single mistake does not turn recall back into guessing.
@@ -140,13 +152,27 @@ export function availableWord(st,item,now=Date.now()){
   return !knownCombination(st,item) && !resting(st,item,now);
 }
 
+// Keep a personal reminder separate from the grade and the original due date.
+// Only a delayed retrieval can postpone it. Removing it restores normal spacing.
+export function setDifficult(st,item,enabled,now=Date.now()){
+  const key=keyFor(item.source || item);
+  const e=(st.evidence??={})[key]??={};
+  if(enabled)e.difficultSince=now;
+  else delete e.difficultSince;
+}
+export function difficultDue(st,e){
+  if(e.difficultSince!=null)return nextDay(e.difficultSince,pref(st.settings,'difficultDays'));
+}
+
 export function reviewDate(st,item){
   // A stale miss or favourite on a transparent phrase must not create
   // a second schedule. Keep the underlying record for reversible placement.
   if(knownCombination(st,item))return;
   const e=evidenceFor(st,item), r=st.wordReview?.[keyFor(item.source || item)];
-  if(e.missed && !e.knownDue)return r?.due;
   if(e.known && e.mastered && (retired(e) || st.settings?.pauseMastered===true))return Infinity;
+  if(e.difficultSince!=null)return difficultDue(st,e);
+  if(e.missed && !e.knownDue)return r?.due;
+  if(solvedByVariant(item,e))return Infinity;
   const stop=pref(st.settings,'autoRest');
   if(stop && !e.knownDue && r?.streak>=stop && !r.missed && !e.missed)return Infinity;
   const until=Math.max(e.known && e.knownDue || 0,e.restUntil || 0);
@@ -154,8 +180,9 @@ export function reviewDate(st,item){
 }
 export function resting(st,item,now=Date.now()){
   const e=evidenceFor(st,item);
+  if(e.difficultSince!=null)return reviewDate(st,item)>now;
   if(e.missed && !e.knownDue)return false;
-  if(!e.known && !e.restUntil && !pref(st.settings,'autoRest'))return false;
+  if(!e.known && !e.restUntil && !e.synonym && !pref(st.settings,'autoRest'))return false;
   const due=reviewDate(st,item);
   return due===Infinity || !!((e.known || e.restUntil) && due>now);
 }
@@ -311,7 +338,10 @@ export function reportChoice(item, right, number = 1, assisted=false, answer) {
 export function validEvidence(records) {
   return !!records && typeof records === 'object' && !Array.isArray(records) &&
     Object.values(records).every(row => row && typeof row === 'object' && !Array.isArray(row) &&
-      Object.entries(row).every(([key,value]) => key==='firstWin' ? validDate(value) : ['knownDue','restUntil'].includes(key) ? Number.isSafeInteger(value) && value>=0 : ['context','sentenceRun','wordRun'].includes(key)
+      Object.entries(row).every(([key,value]) => key==='synonym'
+        ? typeof value==='string' && value.length>0 && value.length<=500 && !/[\p{Cc}]/u.test(value)
+        : key==='difficultSince' ? Number.isSafeInteger(value) && value>=0 && value<8640000000000000-8*86400000
+        : key==='firstWin' ? validDate(value) : ['knownDue','restUntil'].includes(key) ? Number.isSafeInteger(value) && value>=0 : ['context','sentenceRun','wordRun'].includes(key)
         ? Number.isInteger(value) && value>=0 && value<=3
         : ['shown','incidental','recognized','assisted','recalled','known','mastered','missed','verify'].includes(key) && typeof value === 'boolean'));
 }
@@ -360,6 +390,7 @@ export function observe(st,item,result,now=Date.now()) {
   if (result === 'recalled') { row.recalled = true; row.missed = false; }
   if (result === 'help' || result === 'miss') {
     delete row.mastered;
+    delete row.synonym;
     delete row.wordRun;
     delete row.sentenceRun;
     delete row.context;
@@ -382,7 +413,7 @@ export function memoryBand(st,item,now=Date.now()){
   if(evidence.missed && evidence.knownDue>now)return 1;
   if((evidence.missed ?? row?.missed) || due<=now)return 0;
   if(wordStrength(st,item)>=85)return 3;
-  if(!sprintReady(st,item))return 1;
+  if(!sprintReady(st,item) && !evidence.context)return 1;
   return row?.level>=2 ? 3 : 2;
 }
 
@@ -400,7 +431,13 @@ export function reviewPriority(st,item,now=Date.now()){
 
 // Ability is independent of the next review date. Old profiles already
 // contain capped context counts, so existing evidence needs no migration.
-function directStrength(st,item){
+// A stored answer is useful only while this exact bilingual prompt admits
+// it. Never join synonym groups by spelling, even after a backup import.
+function solvedByVariant(item,e){
+  const c=item.source || item;
+  return !!(e.synonym && !e.missed && variants(c.es,c.fr).includes(e.synonym));
+}
+export function formStrength(st,item){
   const e=evidenceFor(st,item), r=st.wordReview?.[keyFor(item.source||item)];
   if(e.mastered)return 100;
   if(e.missed ?? r?.missed){
@@ -410,7 +447,7 @@ function directStrength(st,item){
     return r?.level ? 55 : 5;
   }
   const context=Math.max(e.context||0,e.sentenceRun||0);
-  const recall=e.recalled || r?.level>0;
+  const recall=e.recalled ?? (r?.level>0);
   // Existing successful recalls of a reviewed time expression can establish
   // its reusable pattern. Keep the number, Sprint and due records separate.
   const familiar=patternSources(item.source||item)?.some(c=>{
@@ -420,8 +457,12 @@ function directStrength(st,item){
   const earned=recall ? Math.min(100,Math.max(
     70+10*Math.max(0,(e.wordRun||1)-1),65+10*(r?.level||0),
     context ? 70+context*10 : 0)) : 0;
-  return Math.max(earned,fluent(e)?85:0,[0,35,60,85][context]||0,e.known || familiar?60:0,
+  return Math.max(earned,fluent(e)?85:0,[0,70,80,90][context]||0,e.known || familiar?60:0,
     e.recognized?30:e.assisted?20:e.shown||r?10:0);
+}
+function directStrength(st,item){
+  const form=formStrength(st,item);
+  return solvedByVariant(item,evidenceFor(st,item))?Math.max(form,85):form;
 }
 export function wordStrength(st,item){
   const own=directStrength(st,item);

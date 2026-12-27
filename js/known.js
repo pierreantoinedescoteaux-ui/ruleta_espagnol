@@ -1,7 +1,7 @@
-import { placementDelay } from './learning-policy.js';
+import { pref, placementDelay } from './learning-policy.js';
 import { nextMark, paintMark } from './mark-cycle.js';
 import { playAnswer } from './playback.js';
-import { retired, evidenceFor, observe, recordWord } from './review.js';
+import { setDifficult, retired, evidenceFor, observe, recordWord } from './review.js';
 import { keyFor } from './stars.js';
 import { metadata } from './taxonomy.js';
 
@@ -55,6 +55,8 @@ export function eyeButton(st,save,item,rule=false) {
 export function promptHelp(st,save,task,hit){
   const helped=task.helped??=new Set();
   const key=hit.card && keyFor(hit.card.source || hit.card);
+  // A reviewed gloss may have no independent card (e.g. los tenis).
+  if(!key && hit.es)helped.add('hint:'+hit.es);
   if(key && !helped.has(key)){
     helped.add(key);
     recordWord(st,hit.card,'help');
@@ -71,6 +73,9 @@ export function promptHelp(st,save,task,hit){
 // All books use the same definition of exposure. Rendering a list does
 // nothing. Opening a meaning counts once, and always replays the Spanish.
 export function studyEntry(details,st,save,item,draw){
+  details.addEventListener('toggle',()=>{
+    if(details.open && !details.querySelector('.word-difficult'))details.append(difficultButton(st,save,item));
+  });
   // A second tap on a verb always folds the card, even without a table.
   if(metadata(item).pos==='Verbe')details.dataset.verbEntry='';
   details.addEventListener('toggle',()=>{
@@ -81,4 +86,26 @@ export function studyEntry(details,st,save,item,draw){
     save();
     draw?.();
   });
+}
+
+export function difficultButton(st,save,item){
+  const b=document.createElement('button');
+  b.type='button';
+  b.className='word-difficult';
+  function paint(){
+    const e=evidenceFor(st,item);
+    const flag=e.difficultSince!=null;
+    b.setAttribute('aria-pressed',String(flag));
+    const paused=retired(e) || e.mastered && st.settings.pauseMastered;
+    b.textContent=flag?'✓ Difficile · '+(paused?'en pause':'rappel tous les '+pref(st.settings,'difficultDays')+' j'):'Difficile pour moi';
+    b.setAttribute('aria-label',item.es+' · '+b.textContent);
+  }
+  b.onclick=event=>{
+    event.stopPropagation();
+    setDifficult(st,item,evidenceFor(st,item).difficultSince==null);
+    save();
+    paint();
+  };
+  paint();
+  return b;
 }

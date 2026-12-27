@@ -1,3 +1,4 @@
+import { scoreDetails } from './bilan.js';
 import { diagram, mountGesture } from './articulation.js';
 import { createMirror } from './voice-mirror.js';
 import { hasVoice, speak, setMicActive } from './audio.js';
@@ -86,7 +87,7 @@ export function openSounds(initial=0) {
   const studio=q('.sound-studio'), record=q('.sound-record'), take=q('.sound-take');
   const tabs=[...box.querySelectorAll('.sound-nav button')];
   let mode=0, side=initial, pair=1, mirror, player, mirrorState;
-  let gesture, round=[], turn=0, score=0;
+  let gesture, round=[], turn=0, score=0, mistakes=[];
 
   function stopModel() {
     window.speechSynthesis?.cancel();
@@ -202,7 +203,7 @@ export function openSounds(initial=0) {
       buttons[answer].classList.add('key');
       const ok=i===answer;
       if(ok) score++;
-      else btn.classList.add('missed');
+      else {btn.classList.add('missed');mistakes.push({es:coaching[answer].label,fr:coaching[answer].title})}
       const result=q('.sound-result');
       result.classList.toggle('retry',!ok);
       result.textContent=(ok?'¡Bien! · Bravo ! ':'C’était le ')+coaching[answer].label+' · '+coaching[answer].title.toLowerCase()+'.';
@@ -216,6 +217,7 @@ export function openSounds(initial=0) {
         else {
           task.innerHTML=`<div class="sound-question"><small>Écoute</small><h3>${score} / ${round.length}</h3>
             <p>${score===round.length?'Tu as distingué les deux sons à chaque fois.':'Reviens au geste pour comparer les deux sons.'}</p></div>`;
+          scoreDetails(task.querySelector('h3'),mistakes);
           next.textContent='Rejouer';
           next.onclick=()=>change(2);
         }
@@ -241,6 +243,7 @@ export function openSounds(initial=0) {
     if(mode===2) {
       round=listeningRound();
       turn=score=0;
+      mistakes=[];
       challenge();
       listenNext();
     } else {

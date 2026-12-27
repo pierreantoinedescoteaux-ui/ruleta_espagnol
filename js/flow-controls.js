@@ -108,9 +108,9 @@ function renderStage(panel,info,vocabularyOnly) {
     add(counts,'dd','',value);
   }
   metric('Mots essayés',covered + ' / ' + total);
-  metric('Produits sans aide',mastered + ' / ' + total);
+  metric(level===1?'Acquis ou produits':'Produits sans aide',mastered + ' / ' + total);
   add(panel,'p','level-rule','Objectif · Tous essayés et au moins ' + required +
-    ' produits sans aide (' + (level===1 ? 80 : 85) + ' %).');
+    (level===1?' acquis à 60 % ou produits (':' produits sans aide (') + (level===1 ? 80 : 85) + ' %).');
   if (level>1) {
     const checks = Object.keys(criteria).filter(key=>fast[key]).length;
     add(panel,'strong','level-extra',vocabularyOnly?'En plus':'En plus, au choix');
@@ -319,7 +319,7 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,adap
     updateLevel(info);
     const cards=subset || topic.scope().cards;
     sprint.hidden=!sprintAvailability(cards,st).available;
-    if(vocabularyOnly)for(const option of selector.options)option.disabled=option.value!=='placement' && !allows(pack,cards,option.value);
+    if(vocabularyOnly)for(const option of selector.options)option.disabled=option.value!=='placement' && !allows(pack,cards,option.value,info.level);
     syncSpeed();
     if(!picker.hidden)showPicker(true);
   }
@@ -409,7 +409,7 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,adap
       el.name = name;
       return el;
     }
-    const pace = select(guided()?'Nouveautés au prochain lot':'Nouveaux mots sur 10 questions','flowPace');
+    const pace = select(guided()?'Nouveautés sur 10 questions':'Nouveaux mots sur 10 questions','flowPace');
     for(let size=1;size<=flowModes.mix.every;size++){
       const label=labels[paces.indexOf(size)];
       pace.add(new Option((label?label+' · ':'')+size+(guided()?' / 10':' mot'+(size>1?'s':'')),String(size)));

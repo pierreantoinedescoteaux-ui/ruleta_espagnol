@@ -20,7 +20,7 @@ function guidedGoal(settings,id){
   if(mode)return {kind:'topic',id,mode,guided:true,selection:[]};
 }
 
-export function rememberTopic(st,pack,mode,selection,guided=false){
+export function rememberTopic(st,pack,mode,selection,guided=false,linear){
   // A review, filtered list or placement detour must not overwrite the
   // original goal or silently reopen an unfiltered list.
   if(pack.reviewOnly || pack.practiceItems || pack.id.startsWith('mine:'))return;
@@ -32,7 +32,7 @@ export function rememberTopic(st,pack,mode,selection,guided=false){
     const scene=mode==='talk' && settings.manualScenes?.[pack.id];
     if(scene && scene.level!==(progression(pack,st).info().level || 3))return;
   }
-  const goal={kind:'topic',id:pack.id,mode,...(guided?{guided:true}:{}),selection:mode==='mix'?[...selection]:[]};
+  const goal={kind:'topic',id:pack.id,mode,...(typeof linear==='boolean'?{linear}:{}),...(guided?{guided:true}:{}),selection:mode==='mix'?[...selection]:[]};
   settings.topicBookmarks={...settings.topicBookmarks,[pack.id]:goal};
   const home=settings.lastGoal;
   if(guided || home?.kind!=='topic' || !guidedGoal(settings,home.id))settings.lastGoal=goal;
@@ -45,7 +45,7 @@ export function topicPlan(st,entry,goal){
   if(!goal)return;
   const {cards,level}=progression(topic,st).scope();
   if(!cards.length)return;
-  const available=m=>typeof m==='string' && Object.hasOwn(flowModes,m) && (authored || allows(topic,cards,m));
+  const available=m=>typeof m==='string' && Object.hasOwn(flowModes,m) && (authored || allows(topic,cards,m,level));
   const mode=available(goal.mode)?goal.mode:'mix';
   const selected=mode==='mix' && Array.isArray(goal.selection)
     ? [...new Set(goal.selection.filter(m=>typeof m==='string' && m!=='mix' && available(m)))] : [];
@@ -54,7 +54,7 @@ export function topicPlan(st,entry,goal){
   const manual=mode==='talk' && st.settings.manualScenes?.[topic.id];
   if(manual && !goal.guided && manual.level!==(level || 3))
     return {topic,authored,mode:'words',selected:[],guided:true};
-  return {topic,authored,mode,selected,...(goal.guided===true ? {guided:true} : manual?{manual:true}:{})};
+  return {topic,authored,mode,selected,...(typeof goal.linear==='boolean'?{linear:goal.linear}:{}),...(goal.guided===true ? {guided:true} : manual?{manual:true}:{})};
 }
 
 // Home promises something playable. Use the same pool as the guided round,
@@ -73,7 +73,7 @@ export function homeTopicPlan(st,entry,goal){
   }
   const scope=progress.scope();
   const pass=readPass(st,topic.id,scope,mode);
-  if(pass && (pass.cursor===pass.cards.length ||
+  if(pass && (pass.rolling || pass.cursor===pass.cards.length ||
     pass.cards.slice(pass.cursor).some(c=>eligibleWord(st,c,mode))))return plan;
   for(const stage of [mode,mode==='words'?'recall':'words']){
     if(selectBatch(st,scope,{onlyReview:stage==='recall',random:()=>0}).length)return {...plan,mode:stage};

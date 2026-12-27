@@ -1,3 +1,4 @@
+import { scoreDetails } from './bilan.js';
 import { tagFeedback } from './feedback.js';
 import { playAnswer } from './playback.js';
 import { places } from './catalog.js';
@@ -230,6 +231,7 @@ export async function openDialogue(place, lookup, onAttempt, st, save) {
   function finish() {
     const scored = game.turns.filter(t => t.target);
     screen(scored.filter(t => t.correct).length + ' / ' + scored.length + ' intentions réussies');
+    scoreDetails(body.querySelector('h2'),scored.filter(t=>!t.correct).map(t=>({es:t.target[0],fr:t.target[1]})));
     add(body, 'p', game.tip, 'goal');
     for (const t of game.turns) {
       add(body, 'p', t.es, 'prompt').lang = 'es';
