@@ -1638,7 +1638,13 @@ def seleccion(page,url):
     page.click('#word-lookup .lookup-head button')
     page.wait_for_function("document.querySelector('.words-total strong').textContent==='1 mot'")
     assert 'correr' in page.inner_text('.words-list')
-    page.click('.words-list .word-known')
+    # Clear the lookup mark using the same control in Mes mots.
+    estimate=page.locator('.words-list .place-word').first
+    assert estimate.get_attribute('data-level')=='known'
+    for level in ['mastered','retired','none']:
+        estimate.click()
+        assert estimate.get_attribute('data-level')==level
+    assert not page.evaluate("Object.values(JSON.parse(localStorage['ruleta.v1']).evidence).some(x=>x.known)")
     page.click('.words-toggle')
     practice_filter(page,'words-kind')
     practice_filter(page,'words-pos','Nom')
