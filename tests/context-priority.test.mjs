@@ -52,7 +52,7 @@ test('all reviewed supporting slots survive a different target miss once, even w
         assert.equal(e.context,1,text);
         assert.equal(e.sentenceRun,1,text);
         assert.ok(!e.recalled && !e.missed,text);
-        assert.equal(st.wordReview[keyFor(slot.card)],undefined,text);
+        assert.equal(st.wordReview[keyFor(slot.card)].level,1,text);
       }
       assert.equal(task.targetOutcome,text===row.es?'right':'miss',text);
     }
@@ -104,7 +104,8 @@ test('an omitted verb still preserves the correct park, without paying for a hin
   replyEvidence(st,turn,turn.options[0].es,true);
   assert.equal(evidenceFor(st,park).context,1);
   assert.deepEqual(st.items,{});
-  assert.deepEqual(st.wordReview,{});
+  assert.equal(st.wordReview[keyFor(park)].level,1);
+  assert.ok(Object.values(st.wordReview).every(r=>!r.missed));
   const open={options:[...turn.options,{es:'Corro por el parque.',fr:'Je cours dans le parc.'}]};
   assert.equal(dialogueParts(open,text,st),undefined);
 });
@@ -204,5 +205,35 @@ test('reviewed reflexive uses stay separate from transitive actions and unsuppor
   for(const [es,wrong] of [['Se levanta la sesión.','levantarse'],['Me siento bien.','sentarse'],
     ['Él levanta la mano.','levantarse'],['Ella se pone triste.','ponerse']]){
     assert(!sentenceCards({},es).some(c=>c.es===wrong),es);
+  }
+});
+
+test('the watch transfers from a mixed sentence to dialogue, with a single clock and localized help',async()=>{
+  const {promptHints}=await import('../js/prompt-gloss.js');
+  const {promptHelp}=await import('../js/known.js');
+  const {reviewFormat}=await import('../js/adaptive-review.js');
+  const {sprintReady,wordStrength}=await import('../js/review.js');
+  const row={es:'¿Dónde dejaste el reloj?',fr:'Où as-tu laissé la montre ?',answer:'Dónde',before:'¿',after:' dejaste el reloj?'};
+  const cards=sentenceCards({},row.es),watch=cards.find(c=>c.es==='el reloj'),card=cards.find(c=>c.es==='dónde');
+  const text='¿Dónde dejé el reloj?';
+  const task={type:'full',row,card},st=load();
+  applyTurn(st,task,assessTurn(task,text,st));
+  assert.equal(reviewFormat(st,watch),'recall');
+  assert.equal(wordStrength(st,watch),70);
+  assert.equal(sprintReady(st,watch),false);
+  assert.ok(evidenceFor(st,watch).firstWin);
+  const copy=importData(exportData(st)),due=copy.wordReview[keyFor(watch)].due;
+  const turn={target:0,options:[row]};
+  partialReply(copy,turn,dialogueParts(turn,text,copy),text,false);
+  assert.equal(wordStrength(copy,watch),80);
+  assert.equal(copy.wordReview[keyFor(watch)].due,due);
+  assert.equal(copy.wordReview[keyFor(watch)].level,1);
+  for(const mode of ['montre','Où','retry','guided']){
+    const user=load(),t={type:'full',row,card,retry:mode==='retry'};
+    const hint=promptHints(row.fr,row.es,{card}).find(h=>h.word===mode);
+    if(hint)t.targetHelp=promptHelp(user,()=>{},t,hint);
+    applyTurn(user,t,assessTurn(t,row.es,user),{assisted:mode==='guided'});
+    assert.equal(evidenceFor(user,watch).context,mode==='Où'?1:undefined,mode);
+    assert.equal(!!evidenceFor(user,card).recalled,mode==='montre',mode);
   }
 });

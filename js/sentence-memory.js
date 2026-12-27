@@ -8,7 +8,7 @@ import { metadata } from './taxonomy.js';
 import { catalogVerbs } from './verb-roster.js';
 import { conjugate } from './conjugate.js';
 import { TENSES } from './verbs.js';
-import { observe, evidenceFor, noteProduction, needsMeaning, resting, wordStrength } from './review.js';
+import { observe, evidenceFor, recordWord, needsMeaning, resting, wordStrength } from './review.js';
 import { keyFor } from './stars.js';
 
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
@@ -537,7 +537,7 @@ export function sentenceCards(st,text,{translation,support}={}){
 }
 
 // Store no transcript. Repeated mentions within one turn count only once.
-// A supporting word earns context evidence, never an independent recall.
+// A supporting word shares the review clock but keeps its own production channel.
 export function observeSentence(st,text,{kind='shown',exclude,matched,helped,targets=[],support}={}){
   const cards=sentenceCards(st,text,{support});
   // Authored slots may have an inflected surface the prose reader doesn't
@@ -559,10 +559,7 @@ export function observeSentence(st,text,{kind='shown',exclude,matched,helped,tar
   return cards;
 }
 export function recordContext(st,card){
-  observe(st,card,'shown');
-  const e=evidenceFor(st,card);
-  e.context=Math.min(3,(e.context||0)+1);
-  noteProduction(st,card,true);
+  recordWord(st,card,'context',Date.now(),true);
 }
 export { wordStrength };
 

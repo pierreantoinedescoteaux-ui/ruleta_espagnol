@@ -141,7 +141,8 @@ test('a dialogue hint marks one meaning while independent words and verb forms r
     assert.ok(evidenceFor(st,shown.card).assisted);
     assert.equal(evidenceFor(st,shown.card).context,undefined);
     assert.equal(evidenceFor(st,other.card).context,1);
-    assert.equal(st.wordReview[keyFor(other.card)],undefined);
+    assert.equal(st.wordReview[keyFor(other.card)].level,1);
+    assert.equal(st.wordReview[keyFor(shown.card)].level,0);
     assert.equal(st.items['volver|pres|1']?.g,shown===verb?undefined:3);
   }
 });

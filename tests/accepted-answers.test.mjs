@@ -123,3 +123,80 @@ test('Every licensed vocabulary card and example works through the real grader, 
     assert.ok(recall({es,fr},answer).equivalent,es+' '+fr);
   }
 });
+
+test('each reviewed alternative retires just its prompt, keeps a lower form score and reopens on a lapse',async()=>{
+  const {formStrength,wordStrength,recordWord,reviewDate,availableWord,sprintReady,dueWords}=await import('../js/review.js');
+  const {lessonStage}=await import('../js/word-lesson.js');
+  const {reviewableWords}=await import('../js/adaptive-review.js');
+  const shoes={es:'los tenis',fr:'les chaussures'};
+  const st=load();
+  for(const c of [shoes,...uniqueCards]){
+    const answers=variants(c.es,c.fr);
+    if(!answers.length)continue;
+    for(const answer of answers){
+      const user=load(),task={card:c,type:'recall'};
+      const r=assessTurn(task,answer);
+      assert.equal(applyTurn(user,task,r),'right',c.es);
+      assert.equal(evidenceFor(user,c).synonym,answer,c.es);
+      assert.equal(sprintReady(user,c),false,c.es);
+      assert.ok(wordStrength(user,c)>=85 && formStrength(user,c)<70,c.es);
+      assert.equal(availableWord(user,c),false,c.es);
+    }
+  }
+  const bare={type:'recall',card:{es:'tenis',fr:'chaussures'}},dictionary=load();
+  applyTurn(dictionary,bare,assessTurn(bare,'zapatos'));
+  assert.ok(evidenceFor(dictionary,card('los zapatos')).recalled);
+  recordWord(st,shoes,'miss');
+  const task={type:'recall',card:shoes};
+  applyTurn(st,task,assessTurn(task,'Zapatos!'));
+  const copy=importData(exportData(st));
+  assert.equal(evidenceFor(copy,shoes).synonym,'zapatos');
+  assert.equal(reviewDate(copy,shoes),Infinity);
+  assert.equal(lessonStage(copy,shoes),undefined);
+  assert.deepEqual(reviewableWords(copy,[shoes,card('el tenis')]),[card('el tenis')]);
+  assert.deepEqual(dueWords(copy,[shoes]),[]);
+  assert.equal(evidenceFor(copy,card('los zapatos')).recalled,true);
+  assert.deepEqual(evidenceFor(copy,card('el tenis')),{});
+  recordWord(copy,shoes,'miss');
+  assert.deepEqual(dueWords(copy,[shoes]),[shoes]);
+  assert.equal(evidenceFor(copy,shoes).synonym,undefined);
+  for(const assisted of [true,false]){
+    const user=load(),t={type:'recall',card:shoes,retry:!assisted};
+    applyTurn(user,t,assessTurn(t,'zapatos'),{assisted});
+    assert.equal(evidenceFor(user,shoes).synonym,undefined);
+    assert.ok(!sprintReady(user,card('los zapatos')));
+  }
+  st.evidence[keyFor(shoes)].synonym='el tenis';
+  assert.equal(availableWord(st,shoes),true);
+  st.evidence[keyFor(shoes)].synonym={};
+  assert.throws(()=>importData(exportData(st)),/Historique/);
+});
+
+test('a reviewed replacement in a sentence and a dialogue cannot grant another homograph or a hinted word',async()=>{
+  const {replyEvidence}=await import('../js/exchange-ui.js');
+  const {promptHints}=await import('../js/prompt-gloss.js');
+  const {promptHelp}=await import('../js/known.js');
+  for(const dialogue of [false,true]){
+    const st=load(),c=card('el apartamento');
+    const row={es:'El apartamento está aquí.',fr:'L’appartement est ici.',answer:'El apartamento',before:'',after:' está aquí.'};
+    const text='El piso está aquí.';
+    const task={card:c,row,type:'full'};
+    if(dialogue)replyEvidence(st,{options:[row]},text,false);
+    else applyTurn(st,task,assessTurn(task,text,st));
+    assert.equal(evidenceFor(st,c).synonym,'el piso');
+    assert.ok(!evidenceFor(st,c).recalled);
+    assert.equal(st.wordReview[keyFor(card('el piso'))],undefined);
+    assert.equal(evidenceFor(st,card('aquí')).context,1);
+  }
+  for(const hint of [false,true]){
+    const st=load(),c=card('rojo');
+    const row={es:c.example,fr:c.translation,answer:'rojos',before:'Llevo los tenis ',after:'.'};
+    const task={card:c,row,type:'full'};
+    if(hint)promptHelp(st,()=>{},task,promptHints(row.fr,row.es,{card:c}).find(h=>h.es==='los tenis'));
+    applyTurn(st,task,assessTurn(task,'Llevo los zapatos rojos.',st));
+    assert.equal(evidenceFor(st,c).sentenceRun,1);
+    assert.equal(evidenceFor(st,card('los zapatos')).context,hint?undefined:1);
+    assert.equal(evidenceFor(st,{es:'los tenis',fr:'les chaussures'}).synonym,hint?undefined:'los zapatos');
+    assert.deepEqual(evidenceFor(st,card('el tenis')),{});
+  }
+});

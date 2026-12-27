@@ -83,7 +83,8 @@ for(const row of phrases('cafe','pres')){
   const first=assessPhrase(changed,row,true);
   applyTurn(st,first.task,first.result);
   assert.equal(st.total,0,changed);
-  assert.deepEqual(st.wordReview,{},changed);
+  assert.ok(Object.entries(st.wordReview).every(([key,r])=>
+    !r.missed && r.level===1 && st.evidence[key].context===1),changed);
   assert.deepEqual(st.repairs,[{
     target:row.es.slice(row.es.lastIndexOf(' ')+1,-1),
     cue:row.es.replace(/\S+\.$/,'___.'),

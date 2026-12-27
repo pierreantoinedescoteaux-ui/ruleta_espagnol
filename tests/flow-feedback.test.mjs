@@ -85,7 +85,9 @@ test('reviewed alternatives preserve the target and bypass repairs only in meani
   assert.equal(applyTurn(st,strict,result),'miss');
   assert.equal(strict.skipForm,true);
   assert.deepEqual(st.items,{});
-  assert.deepEqual(st.wordReview,{});
+  assert.ok(Object.values(st.wordReview).every(r=>!r.missed));
+  assert.ok(!Object.keys(st.wordReview).some(k=>/andar|caminar/.test(k)));
+  assert.equal(st.wordReview['["ayer","hier"]'].level,1);
 });
 
 test('unreviewed word substitutions and rephrasings can be compared without attributing a miss',()=>{
@@ -160,7 +162,8 @@ test('unknown support cannot prove a target and the same color tested directly g
   assert.equal(result.uncertain,true);
   assert.equal(applyTurn(st,t,result),'miss');
   assert.equal(t.targetOutcome,'self');
-  assert.deepEqual(st.wordReview,{});
+  assert.ok(Object.values(st.wordReview).every(r=>!r.missed));
+  assert.ok(!Object.keys(st.wordReview).some(k=>/tenis|rojo/.test(k)));
   const direct={type:'full',card:red,row:{es:'El carro es rojo.',before:'El carro es ',answer:'rojo',
     after:'.',options:['rojo','azul','verde','negro']}};
   const wrong=assessTurn(direct,'El carro es azul.');
@@ -201,7 +204,8 @@ test('a choice that changes the primary, or an assist on a correct model, cannot
     assert.equal(applyTurn(st,t,result,{assisted}),assisted?'help':'miss');
     assert.equal(t.targetOutcome,assisted?'help':'miss');
     assert.equal(sprintReady(st,t.card),false);
-    assert.equal(st.wordReview[red.id],undefined);
+    assert.equal(st.wordReview[red.id]?.level,assisted?undefined:1);
+    assert.equal(sprintReady(st,red),false);
   }
 });
 
@@ -214,7 +218,9 @@ test('correct verb with one supporting noun error passes in amber, with a focuse
     assert.equal(applyTurn(st,t,result),'right');
     assert.equal(st.items[itemKey('caminar','pret',0)].g,3);
     assert.deepEqual(st.repairs.map(r=>r.target),['río']);
-    assert.deepEqual(st.wordReview,{});
+    assert.equal(st.wordReview['["ayer","hier"]'].level,1);
+    assert.ok(Object.values(st.wordReview).every(r=>!r.missed));
+    assert.ok(!Object.keys(st.wordReview).some(k=>k.includes('río')));
   }
   for(const answer of ['Ayer no caminé por la orilla del río con Ana.',
     'Ayer caminé por la orilla del nadie con Ana.',row.es.replace('por','a'),

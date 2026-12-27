@@ -1,11 +1,13 @@
 import { showContrast } from './similar.js';
 import { classify } from './meaning-map.js';
-import { creditForm, acceptedWords, shoesNote } from './accepted-answers.js';
+import { creditForm, acceptedWords, shoesNote, generalShoes } from './accepted-answers.js';
 import { metadata } from './taxonomy.js';
 import { wordCue } from './word-cue.js';
 import { uniqueCards } from './catalog.js';
 import { variants, synonymGroupOf } from './phrase-variants.js';
-import { observe, recordWord, checkWord, recallModel, recallText } from './review.js';
+import { keyFor } from './stars.js';
+import { sentenceCards } from './sentence-memory.js';
+import { observe, recordWord, evidenceFor, checkWord, recallModel, recallText } from './review.js';
 
 // Match only the part between the common prefix and suffix. This stays
 // linear on long personal notes and keeps offsets in the original strings,
@@ -116,22 +118,72 @@ export function acceptedAccent(input,expected) {
   });
 }
 
-// A passing correction is separate from an exact, unaided retrieval.
-// Keep article tolerance confined to nouns, never article drills.
-export function creditVariant(st,card,answer,assisted){
-  // Credit the form that was produced, even if a different unit taught it.
-  // An accepted wording without its own card only demonstrates the intent.
-  observe(st,card,'seen');
+// Match only a unique bilingual alternative. Article-free dictionary
+// entries use the same reviewed nominal sense as the full course label.
+function variantCard(card,answer){
   const group=synonymGroupOf(card);
   const form=creditForm(card,answer);
   const concept=form && classify(card,'Nom').concept;
+  const noun=form && /^(?:el|la|los|las) /u.test(form);
+  const meaning=fr=>fr.toLowerCase().normalize('NFC').replace(/^(?:le |la |les |l['’])/u,'');
   const matching=uniqueCards.filter(c=>{
     if(c.es!==(form || answer))return false;
     if(group)return synonymGroupOf(c)===group;
     if(concept && classify(c,'Nom').concept===concept)return true;
+    if(noun && meaning(c.fr)===meaning(card.fr))return true;
     return c.fr===card.fr || (form && acceptedWords(c.es,c.fr).includes(card.es));
   });
-  if(matching.length===1)recordWord(st,matching[0],assisted?'guided':'recalled');
+  if(matching.length===1)return matching[0];
+}
+
+// Remember a reviewed answer, never a transcript. A later explicit miss
+// can reopen this prompt without erasing the independently produced word.
+function solved(st,card,answer){
+  observe(st,card,'shown');
+  const row=evidenceFor(st,card);
+  row.synonym=answer;
+  row.missed=false;
+  delete row.verify;
+  const r=st.wordReview?.[keyFor(card.source || card)];
+  if(r?.missed){r.missed=false;r.errors=0;}
+}
+export function creditVariant(st,card,answer,assisted,helped){
+  if(!variants(card.es,card.fr).includes(answer))return;
+  const other=variantCard(card,answer);
+  if(assisted || helped?.has(keyFor(card.source || card)) || other && helped?.has(keyFor(other))){
+    observe(st,card,'guided');
+    return;
+  }
+  solved(st,card,answer);
+  if(other)recordWord(st,other,'recalled');
+}
+
+// The sentence itself must authorize the substitution AND the corresponding
+// word prompt must admit it. In « el piso » for « el apartamento », don't
+// credit « l’étage » just because the prose reader found that spelling.
+export function sentenceVariant(st,row,answer,card,helped){
+  if(!row?.fr || !answer || row.es===answer)return helped;
+  const plain=s=>' '+s.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' ';
+  const given=plain(answer),model=plain(row.es);
+  if(!variants(row.es,row.fr).some(v=>plain(v)===given))return helped;
+  const exclude=new Set(helped);
+  const before=sentenceCards(st,row.es,{support:row.support});
+  if(card && !row.inf)before.push(card);
+  if(generalShoes(row.es,row.fr))before.push({es:'los tenis',fr:'les chaussures'});
+  const after=sentenceCards(st,answer);
+  const bare=s=>s.replace(/^(?:el|la|los|las) /u,'');
+  for(const c of before){
+    if(given.includes(plain(bare(c.es))))continue;
+    const choices=variants(c.es,c.fr);
+    const alt=choices.find(v=>!model.includes(plain(bare(v))) &&
+      (given.includes(plain(bare(v))) || after.some(a=>a.es===v && !before.some(b=>b.es===v))));
+    if(!alt)continue;
+    const produced=variantCard(c,alt);
+    const hinted=helped?.has(keyFor(c.source || c)) || helped?.has('hint:'+c.es) || produced && helped?.has(keyFor(produced));
+    for(const a of after)if(bare(a.es)===bare(alt) && (hinted || !produced || keyFor(a)!==keyFor(produced)))exclude.add(keyFor(a));
+    if(!hinted)solved(st,c,alt);
+  }
+  return exclude;
 }
 export function recallResult(text,card) {
   if(!card.base && !card.cue && !card.contextOnly){

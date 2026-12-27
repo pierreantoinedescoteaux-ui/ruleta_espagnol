@@ -27,22 +27,22 @@ test('production of small words counts once per answer, never for exposure, hint
   assert.equal(evidenceFor(st,a).context,undefined);
   observeSentence(st,line,{kind:'context',helped:new Set([keyFor(tu)])});
   assert.equal(evidenceFor(st,tu).context,undefined);
-  for(const expected of [35,60,85]){
+  for(const expected of [70,80,90]){
     observeSentence(st,line,{kind:'context'});
     assert.equal(wordStrength(st,tu),expected);
   }
   st=importData(exportData(st));
   for(const c of [a,tu]){
-    assert.equal(wordStrength(st,c),85);
+    assert.equal(wordStrength(st,c),90);
     assert.equal(sprintReady(st,c),false);
     assert.equal(reviewFormat(st,c),'recall');
     assert.ok(resting(st,c,Date.now()+day));
     assert.equal(memoryBand(st,c,Date.now()+4*day),0);
-    assert.equal(wordStrength(st,c,Date.now()+4*day),85);
+    assert.equal(wordStrength(st,c,Date.now()+4*day),90);
     assert.deepEqual(selectBatch(st,{cards:[c]}),[]);
   }
-  assert.equal(wordStrength(st,card('¿y tú?')),85);
-  assert.ok(!st.wordReview[keyFor(a)]);
+  assert.equal(wordStrength(st,card('¿y tú?')),90);
+  assert.equal(st.wordReview[keyFor(a)].level,1);
 });
 
 test('word successes rest early and real mistakes interrupt the break, without accelerated intervals',()=>{
@@ -95,7 +95,7 @@ test('one clear error updates the missing component alone, without dropping its 
       if(part.es===wrong)assert.ok(e.missed);
       else assert.equal(e.context,1);
     }
-    assert.equal(Object.keys(st.wordReview).length,1);
+    assert.equal(Object.values(st.wordReview).filter(r=>r.missed).length,1);
   }
 });
 

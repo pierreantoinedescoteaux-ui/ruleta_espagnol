@@ -82,7 +82,8 @@ test('free recall distinguishes an imperfect sentence, an orthographic slip and 
     assert.equal(st.repairs.length,1);
     assert.equal(st.repairs[0].target,'entrada');
     assert.equal(sprintReady(st,card),false);
-    assert.deepEqual(st.wordReview,{});
+    assert.equal(st.wordReview[keyFor(card)],undefined);
+    assert.ok(Object.values(st.wordReview).every(r=>!r.missed && r.level===1));
     assert.equal(st.evidence[keyFor(card)],undefined);
     const verb=uniqueCards.find(c=>c.es==='encontrar');
     assert.ok(st.evidence[keyFor(verb)].context>=1);

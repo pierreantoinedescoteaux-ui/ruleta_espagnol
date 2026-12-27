@@ -89,7 +89,7 @@ test('the supporting verb is helped once, while an independently supplied questi
   assert.equal(evidenceFor(saved,verb).context,undefined);
   assert.ok(evidenceFor(saved,verb).assisted);
   assert.ok(saved.wordReview[keyFor(verb)].missed);
-  assert.equal(saved.wordReview[keyFor(when)],undefined);
+  assert.equal(saved.wordReview[keyFor(when)].level,1);
 });
 
 test('a direct word prompt and a phrase reveal the reviewed sense, never a competing private meaning',()=>{

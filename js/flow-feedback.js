@@ -11,7 +11,7 @@ import { measureComponents } from './measures.js';
 import { observeSentence } from './sentence-memory.js';
 import { sentenceIssue, verbIssue } from './coach.js';
 import { sentenceTarget } from './free-engine.js';
-import { creditVariant, compareAnswer, acceptedAccent, recallResult } from './correction.js';
+import { sentenceVariant, creditVariant, compareAnswer, acceptedAccent, recallResult } from './correction.js';
 import { checkWord, recordWord } from './review.js';
 import { gradeComponent, trackPart } from './part-practice.js';
 import { queueRepair } from './repairs.js';
@@ -197,11 +197,25 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
   const {type,card}=task;
   const row=result.example || task.row;
   const helped=task.helped;
+  if(task.retry && (type==='full' || result.example || result.equivalent))assisted=true;
+  const independent=!assisted && !task.retry;
+  if(task.targetHelp || card && helped?.has(keyFor(card.source || card)))assisted=true;
+  if(result.review==='ignore')self=true;
+  if(result.review==='error' && result.uncertain)unknownAnswer(result);
   const context={kind:'context',exclude:card,helped,support:row?.support};
   const confirmedTarget=result.parts?.aligned && result.parts.target?.kind==='exact' && result.parts.changes[0]?.form;
   const sentenceRecall=()=>recordWord(st,card,assisted?'guided':'recalled',Date.now(),true);
   const {text,expected,comparison,right,scope,support,supportError}=result;
   if(text?.trim())countPractice(st);
+  if(independent && !self && (type==='full' || result.example) && row?.es!==expected)
+    context.helped=sentenceVariant(st,row,expected,card,helped);
+  if(result.review==='slip'){
+    task.skipForm=true;
+    task.targetOutcome='self';
+    if(card && !row?.inf && !assisted && scope!=='other')recordWord(st,card,'corrected');
+    if(type==='full')queueRepair(st,expected,comparison,row.fr,repairs);
+    return 'self';
+  }
   if(!right && !self && !assisted && !result.uncertain && scope!=='other' && !row?.inf && !result.example &&
       ['words','recall','gap'].includes(type))rememberChoice(st,card,text);
   if(result.swap){
@@ -215,7 +229,7 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
   if(model.includes(' '))observeSentence(st,model,{exclude:card,support:row?.support});
   if(result.equivalent){
     task.targetOutcome='self';
-    if(!self)creditVariant(st,card,expected,assisted);
+    if(!self)creditVariant(st,card,expected,assisted,helped);
     return self?'self':assisted?'help':'right';
   }
   if(!self && !assisted && !row?.measure && (type==='recall' || type==='gap' && task.produced)
@@ -238,8 +252,8 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
     }
     return right?assisted?'help':'right':'miss';
   }
-  if(result.parts?.target && !self && (!result.uncertain || confirmedTarget || result.unknown)){
-    if(!assisted && !task.context?.gap)observeMatches(st,result.parts,text,context);
+  if(result.parts?.target && !self && (!result.uncertain || confirmedTarget || result.unknown || result.parts.reviewed)){
+    if(independent && !task.context?.gap)observeMatches(st,result.parts,text,context);
     const target=result.parts.target || {};
     applyParts(st,result.parts,{repairs,assisted,helped});
     const success=assisted?'help':'right';
@@ -249,7 +263,9 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
     task.targetOutcome=target.kind==='exact'?success:miss?'miss':'self';
     if(target.kind==='exact' && !row.inf && card)sentenceRecall();
     if(row.inf)task.skipForm=task.targetOutcome==='self';
-    return right?success:result.unknown || result.uncertain || result.parts.changes.some(p=>p.review==='error' || p.review==='meaning')?'miss':'self';
+    const failed=result.unknown || result.uncertain && !result.parts.reviewed ||
+      result.parts.changes.some(p=>p.review==='error' || p.review==='meaning');
+    return right?success:failed?'miss':'self';
   }
   if(result.unknown && !self){
     // No safe alignment. Save one failed turn without guessing a form,
@@ -261,9 +277,9 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
     task.skipForm=true;
     return 'miss';
   }
-  if(type==='recall' && !task.context?.gap && !assisted && !self && text && model!==expected && checkWord(text,{es:model})==='exact')
+  if(type==='recall' && !task.context?.gap && independent && !self && text && model!==expected && checkWord(text,{es:model})==='exact')
     observeSentence(st,model,context);
-  else if((type==='full' || type==='recall' && !task.context?.gap) && !assisted && !self && text && expected?.includes(' ')){
+  else if((type==='full' || type==='recall' && !task.context?.gap) && independent && !self && text && expected?.includes(' ')){
     // The answer, never the whole displayed example, supplies credit.
     // Exclude the unmatched span entirely, even when it is just one letter.
     const [a,b]=comparison.expectedRange || [];

@@ -70,8 +70,8 @@ test('spoken or written sentences reuse the same pattern once and never schedule
   assert.equal(evidenceFor(st,find('uno')).context,1);
   observeSentence(st,'Nos vemos a las ocho.',{kind:'context',helped:new Set([keyFor(number)])});
   st=importData(exportData(st));
-  assert.equal(wordStrength(st,frame),60);
-  assert.equal(wordStrength(st,number),35);
+  assert.equal(wordStrength(st,frame),80);
+  assert.equal(wordStrength(st,number),70);
   assert.equal(wordReading({word:'la',before:'Nos vemos a ',after:' una.'}).card,frame);
   assert.equal(wordReading({word:'una',before:'Nos vemos a la ',after:'.'}).card,find('uno'));
   assert.equal(studyCards(st).get(keyFor(frame)),frame);
@@ -97,7 +97,7 @@ test('one wrong hour, agreement marker or ending never penalizes an intact part'
     const st=load(),task={card,type:'recall'};
     assert.equal(applyTurn(st,task,assessTurn(task,text)),'miss');
     const target=wordParts(card).find(c=>c.es===wrong);
-    assert.deepEqual(Object.keys(st.wordReview),[keyFor(target)],text);
+    assert.deepEqual(Object.keys(st.wordReview).filter(k=>st.wordReview[k].missed),[keyFor(target)],text);
     assert.ok(evidenceFor(st,target).missed);
     for(const part of wordParts(card).filter(c=>c!==target))assert.equal(evidenceFor(st,part).context,1);
   }
@@ -114,7 +114,7 @@ test('a confirmed full sentence error works inside the primary slot and in a sup
     applyTurn(st,task,unknownAnswer(result));
     assert.equal(evidenceFor(st,frame).context,1);
     assert.ok(evidenceFor(st,number).missed);
-    assert.ok(!st.wordReview[keyFor(frame)]);
+    assert.equal(st.wordReview[keyFor(frame)].level,1);
     assert.ok(!st.wordReview[keyFor(eight)]);
     assert.equal(st.wordReview[keyFor(number)].errors,1);
   }

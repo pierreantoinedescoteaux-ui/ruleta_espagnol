@@ -150,7 +150,8 @@ test('gap, sentence, dialogue and assisted answers · only the changed meaning l
   const task={type:'full',row:line,card:target},st=load();
   applyTurn(st,task,assessTurn(task,'Yo llegas a Cali.',st));
   assert.equal(st.items['llegar|pres|0'].g,0);
-  assert.deepEqual(st.wordReview,{});
+  assert.deepEqual(Object.keys(st.wordReview),['["yo","je"]']);
+  assert.equal(st.wordReview['["yo","je"]'].level,1);
   assert.equal(verbSwap(st,{...form,tense:'pret'},'fui').kind,'uncertain');
   assert.equal(verbSwap(st,form,'llevo una maleta'),undefined);
   assert.equal(verbSwap(st,{...form,inf:'tener'},'teno'),undefined);

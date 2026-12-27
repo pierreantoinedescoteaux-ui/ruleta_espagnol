@@ -173,7 +173,11 @@ export function answerParts(row,text,card,es=row.es,st){
     cursor+=length;
   }
   const changes=parts.filter(p=>p.kind!=='exact');
-  const aligned=cursor===attempt.length && changes.length===1 && (attempt.length===model.length || gaps.length===1);
+  // A second isolated difference need not erase an intact anchor. Require
+  // fixed lengths and an unchanged content word before comparing two or more.
+  const anchored=parts.some(p=>p.kind==='exact' && (p.form || p.card || p.time));
+  const aligned=cursor===attempt.length && (changes.length===1 && (attempt.length===model.length || gaps.length===1)
+    || changes.length>1 && anchored && parts.every(p=>tokens(p.actual).length===p.end-p.i));
   const clear=cursor===attempt.length && !changes.some(p=>p.kind==='unknown');
   if(!changes.length && !clear)return;
   const target=parts.find(p=>p.primary);
@@ -221,7 +225,7 @@ export function observeMatches(st,plan,text,{helped,...context}={}){
   if(!text?.trim() || (!plan.clear && !plan.aligned))return;
   const omit=new Set(helped);
   for(const part of plan.changes){
-    for(const card of [part.card,part.component,part.review==='meaning' && part.meaning]){
+    for(const card of [part.card,part.component,part.meaning]){
       if(card)omit.add(keyFor(card.source || card));
     }
   }
@@ -268,14 +272,31 @@ export function applyParts(st,plan,{repairs,assisted=false,dialogue=false,helped
 
 // A correction can only reduce a penalty or select a review. It cannot
 // manufacture an independent success. Nothing here persists learner text.
+// One editable decision per aligned difference. If an entirely different
+// reply cannot be aligned, ask only about the intended answer as a whole.
+export function reviewAnswer(parent,result){
+  const plan=result.parts;
+  if(plan && (plan.clear || plan.aligned)){
+    const box=showParts(parent,plan);
+    if(box){plan.reviewed=true;return box;}
+  }
+  if(!result.uncertain)return;
+  const part={surface:result.expected,kind:result.comparison.kind==='typo'?'slip':'error',whole:true};
+  const box=showParts(parent,{changes:[part]});
+  const update=()=>{result.review=part.review};
+  box.addEventListener('change',update);
+  update();
+  return box;
+}
+
 export function showParts(parent,plan){
   const box=document.createElement('div');
   box.className='answer-parts';
   const tip=document.createElement('small');
-  tip.textContent=plan.clear?'Ajuste les points à revoir.':'Choisis les points à revoir.';
+  tip.textContent='Ajuste la correction si besoin.';
   box.append(tip);
   for(const part of plan.changes){
-    if(part.accent || (!part.repair && !part.card && !part.form))continue;
+    if(part.accent || (!part.whole && !part.repair && !part.card && !part.form))continue;
     const label=document.createElement('label');
     const word=document.createElement('span');
     word.lang='es';
@@ -284,7 +305,7 @@ export function showParts(parent,plan){
     const select=document.createElement('select');
     const distinguish=part.meaning && !part.swap;
     if(distinguish)word.textContent+=' · '+part.meaning.fr;
-    const choices=[['ignore','Ignorer'],['slip','Petite faute'],['error',distinguish?'Conjugaison':'À revoir']];
+    const choices=[['ignore','Réponse valable'],['slip','Petite faute'],['error',distinguish?'Conjugaison':'À revoir']];
     if(distinguish)choices.push(['meaning','Sens du verbe']);
     for(const [key,name] of choices)
       select.add(new Option(name,key));
@@ -292,7 +313,7 @@ export function showParts(parent,plan){
       part.review=select.value;
       label.dataset.review=part.review;
     }
-    select.value=part.review==='agreement'?'slip':part.review;
+    select.value=['agreement','slip'].includes(part.kind)?'slip':'error';
     select.onchange=paint;
     paint();
     label.append(word,select);

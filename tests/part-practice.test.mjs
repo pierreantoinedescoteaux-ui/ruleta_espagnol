@@ -61,8 +61,8 @@ test('free practice schedules the failed expression without creating unrelated v
     assert.equal(result.partPractice?.meaning,i?'coureurs':undefined);
   }
   assert.equal(st.repairs.length,1);
-  assert.equal(Object.values(st.wordReview).length,1);
-  assert.ok(Object.values(st.wordReview)[0].missed);
+  assert.equal(Object.values(st.wordReview).filter(r=>r.missed).length,1);
+  assert.equal(st.wordReview[JSON.stringify([card.es,card.fr])]?.errors,2);
   assert.deepEqual(st.items,{});
 });
 
