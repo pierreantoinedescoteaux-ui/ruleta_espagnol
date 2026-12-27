@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.74.0 · R203–206** · [Grammar on the path](GRAMMAR-PATH.md). Next, compare the two replies in real use. Prioritize verified gaps in acceptable paraphrases and a small set of new, genuinely different situations before adding more controls.
+
 **1.73.0 · R200–202** · [One control](ONE-CONTROL.md), [dictionary and grammar audit](LEXICAL-REUSE.md), [verb–preposition pairings and twelve exchanges](GRAMMAR-PRACTICE.md#second-learner-walkthrough--1730). Next, sample delayed production with a different speaker cue. Use the 17 sense leads and 29 B1 spelling leads to prioritize actual gaps. Preserve already playable senses. Keep outside reference exports private.
 
 **1.72.0 · R197–199** · [Grammar in context](GRAMMAR-PRACTICE.md), [104 new meanings](LEXICAL-LIFT.md) and [supporting words](CONTEXT-PRIORITY.md). The 1.73 follow-up checks whether the learner can produce the same construction in a fresh exchange. Prioritize governed prepositions and impersonal *se* when the gaps are practical. Reuse the reviewed candidate queue for the 29 remaining frequent B1 spellings. Keep regional variants and source noise separate from meaningful gaps.
@@ -38,7 +40,7 @@
 
 **1.55.0 features · [R134](CATEGORY-WAVE.md).** Twelve broader books and ten new ways to answer the feelings question. Next, assess whether learners want deeper coverage in a given topic. Validate individual situation and dialogue roles before expanding them.
 
-**[Public release • Rumbo 1.73.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
+**[Public release • Rumbo 1.74.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
 [Review log](REVIEW.md) · [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Agreed production priorities.** Aim for 50% practical coverage, 30% stronger examples and conversations, and 20% recurring fixes and validation. Try [the two new situations](BRONZE-GOALS.md#study-imports) with a changed detail. Use real rejected answers to decide which new rules are worthwhile. Keep word, sentence and conversation approval separate. The 1.46–1.50 trials are included in 1.51.0.

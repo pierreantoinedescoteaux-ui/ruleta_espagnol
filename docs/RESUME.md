@@ -1,8 +1,8 @@
 # Resume Ruleta
 
-**[Rumbo 1.73.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R200–202](REVIEW.md#one-control-and-grammar-transfer--1730) · App `d76898f`. [Full run](test-runs/2026-12-27T042004Z-full.md) and [focused retest](test-runs/2026-12-27T042058Z-focused.md) cover 160 code suites and 100 mobile browser flows. [Release notes and recovery](DELIVERY.md#rumbo--1730).
+**[Rumbo 1.74.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R203–206](REVIEW.md#grammar-on-the-path--1740) · App `f774209`. [Full run](test-runs/2026-12-27T050435Z-full.md) passed 161 code suites and 102 mobile browser flows. [Release notes and recovery](DELIVERY.md#rumbo--1740).
 
-**Try on a phone** · Cycle a mark across states and watch the new-word count. Try a fresh grammar exchange, especially the keyboard and dictation. [Screenshots](ONE-CONTROL.md#mobile-walkthrough). Check an unaided response later in a different context before inferring transfer.
+**Try on a phone** · Parler → Poser une question. Leave after one answer and resume from home. Compare the first and subsequent replies across days. [Routes and screenshots](GRAMMAR-PATH.md). The three independent reviewers simulated beginners. Check human retention and actual spoken responses separately.
 
 **Next production decision** · [Lexical evidence](LEXICAL-REUSE.md). The two early reference sets overlap. 547/547 standalone spellings in the Cervantes sample. In the ELELex sample, 674 standalone, 24 direct grammar decisions, 3 reviewed forms and 7 held. The 17 potential second uses and 29 B1 leads need judgment. Private review outputs do not ship with the app.
 

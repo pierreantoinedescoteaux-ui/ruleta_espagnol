@@ -1,5 +1,7 @@
 # From a spelling to a decision in a sentence
 
+**1.74 update.** [All 23 rules on the map](GRAMMAR-PATH.md) and [six additional lessons](GRAMMAR-LESSONS.md). A first independent exchange can lead to a different question on another day. The original rollout and examples follow.
+
 ## Delivery plan · 1.72
 
 1. Recheck the 139 remaining frequent spellings against the same early Spanish sample. Give standalone meanings a French cue, recognition, unaided retrieval and reviewed examples in existing units. Report unresolved items separately from grammatical uses.

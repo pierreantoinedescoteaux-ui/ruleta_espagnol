@@ -1,5 +1,7 @@
 # Learning controls · 1.71.0
 
+**1.74 change.** [Pace and grammar](GRAMMAR-PATH.md) keeps the presets and accepts any ordered pair in 5-point steps from 30% to 95%. The same controls appear during practice. Choose automatic support, guided choices or recall and optionally turn off mini-dialogues. Manual pace or guided support suppresses automatic mini-dialogues while preserving the preference.
+
 **1.73 change.** The old placement screenshot below predates [one-button placement](ONE-CONTROL.md). Tap the same circle or Tout to reach ✓, ✓✓, ∞, then reset. Existing scores, spacing and individual exceptions carry over.
 
 ## Plan

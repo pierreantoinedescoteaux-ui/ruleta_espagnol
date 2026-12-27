@@ -1,5 +1,9 @@
 # How Ruleta chooses the next exercise
 
+## Grammar on the path · 1.74.0
+
+[Shared rule decisions](GRAMMAR-PATH.md) use the same pace band as word learning. Five independent attempts form the moving window. Aided work cannot establish recall. The second conversation requires an earlier independent response on a prior day. [Rule bookmarks](../js/rule-session.js) store references to the actual remaining questions. The map, home and practice hub read the same evidence.
+
 ## One decision at a time · 1.73.0
 
 [Marking](ONE-CONTROL.md) reuses existing evidence and one sequence. Groups preserve individual exceptions. A filtered row can stay on screen briefly after its score updates so another tap still changes the same word. Binary choices, independent commands and the review of a bulk change keep their own semantics.

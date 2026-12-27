@@ -1,5 +1,7 @@
 # Simulated learner review
 
+**1.74.0** · [Three independent beginner simulations](GRAMMAR-PATH.md#independent-simulated-learners) prompted fixes to search, grammar discovery, map return and teaching the plural of estar. Human follow-up concerns later recall and accepted replies.
+
 ## 1.62.0 · ordinary learner routes
 
 - **Start with one familiar word.** An empty profile tries *llegar / llevar*. On a profile with both seen, the next group included *llamar*. At 320 px, the French explanations fit and the next recall opened after one wrong and one correct choice. Automatic candidate selection initially surfaced *viajar / viajaré / viajaba*. The practice filter now rejects conjugated cards.
