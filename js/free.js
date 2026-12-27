@@ -19,7 +19,7 @@ import { pathNudge } from './path.js';
 import { newTargets, expressRate, skipKnown, makePass, selectBatch, readPass, savePass, markPass, passResult, showStudyPage, studyHelp } from './guided-pass.js';
 import { rememberTopic } from './next-step.js';
 import { roundLength } from './rounds.js';
-import { lessonBatch, lessonStage, wordLesson, wordContext } from './word-lesson.js';
+import { lessonBatch, lessonStage, wordLesson, wordContext, recentRepair } from './word-lesson.js';
 import { wordCue, showGap, progressiveHint } from './word-cue.js';
 import { memoryGroups, memoryPack } from './memory.js';
 import { mountRelatedBooks } from './related-books.js';
@@ -767,7 +767,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         if(rest.length || !retry && pending.length){
           next(retry?'Passer aux mots suivants':'Suite · '+Math.min(4,rest.length+pending.length),
             ()=>openExpress(retry?rest:express,'learn',st,save,pack.subject));
-        }else if(pack.subject?.onward && !retry)pack.subject.onward(next,'learn');
+        }else if(pack.subject?.onward && (!retry || pending.every(c=>recentRepair(st,c))))pack.subject.onward(next,'learn',retry);
         if(pack.subject?.finish)next(pack.subject.finish.label,pack.subject.finish.run);
         if(pack.subject?.infinitives){
           const inf=transferInfinitive(st,[...gate.produced].filter(c=>!lessonStage(st,c)));
@@ -1373,7 +1373,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       }
       if(production && text && (!right || result.amber) && !compare){
         if(type==='recall' && result.scope==='other')add(panel,'b',contextNotice);
-        renderCorrection(panel,text,expected,result.amber);
+        renderCorrection(panel,text,expected,result.amber,result.parts);
         if(result.supportError){
           const hint=result.supportError==='agreement'?'Accord à revoir':'Mot à revoir';
           add(panel,'small',hint+' · '+result.support.card.es+' · '+result.support.card.fr,'support-error');
@@ -1430,7 +1430,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         const gate=record(outcome,right || task.targetOutcome==='right' || protectedGap);
         if(right){
           if(!unlocked)sfx.ok();
-          window.dispatchEvent(new CustomEvent('answer-feedback',{detail:{right:true}}));
+          if(!result.parts?.changes.some(p=>p.swap))window.dispatchEvent(new CustomEvent('answer-feedback',{detail:{right:true}}));
         } else if(!self && result.issue?.kind!=='order')sfx.miss();
         if(mode==='words'){
           const prior=recentWords.indexOf(card);

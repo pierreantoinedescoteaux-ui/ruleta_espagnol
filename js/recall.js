@@ -1,4 +1,5 @@
 import { rememberChoice } from './similar.js';
+import { showParts } from './answer-parts.js';
 import { promptGloss } from './prompt-gloss.js';
 import { promptHelp } from './known.js';
 import { reviewFirst } from './flow.js';
@@ -228,7 +229,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
         renderCorrection(feedback,text,other.expected);
       } else if (text && !exact) {
         const correction=result.expected || (repair && /\s/.test(text.trim()) ? card.example : card.es);
-        renderCorrection(feedback,text,correction,amber);
+        renderCorrection(feedback,text,correction,amber,result.parts);
       } else {
         add(feedback,'b',exact ? (helped ? 'Trouvé avec un indice' : '¡Muy bien! · Très bien !') : 'À retenir');
         if(!cue?.gap)add(feedback,'strong',result.equivalent?result.expected:card.es,'target').lang = 'es';
@@ -261,7 +262,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       modal.scrollTop = 0;
       if (right) {
         sfx.ok();
-        window.dispatchEvent(new CustomEvent('answer-feedback',{detail:{right:true}}));
+        if(!result.parts?.changes.some(p=>p.swap))window.dispatchEvent(new CustomEvent('answer-feedback',{detail:{right:true}}));
       } else sfx.miss();
     };
     const rate=text=>{
@@ -275,18 +276,22 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       const text = field.value.trim();
       if(!text)return;
       const result=rate(text);
-      if(result.example && result.uncertain){
+      if(result.example && (result.uncertain || (!result.right && result.parts?.changes.some(p=>p.form)))){
         stop();
         form.hidden=true;
         const options=add(body,'div','','flow-decide');
-        add(options,'p',result.expected).lang='es';
-        function choose(self){
+        if(result.uncertain)add(options,'p',result.expected).lang='es';
+        else renderCorrection(options,text,result.expected,false,result.parts);
+        const parts=result.parts && showParts(options,result.parts);
+        function choose(self,unknown=false){
+          if(!options.isConnected || answered)return;
           options.remove();
-          if(!self)unknownAnswer(result);
+          if(unknown)unknownAnswer(result);
           reveal(text,result,false,self);
         }
-        add(options,'button','Même sens','quiz-back').onclick=()=>choose(true);
-        add(options,'button','Je ne savais pas','quiz-next').onclick=()=>choose(false);
+        if(parts)add(options,'button','Enregistrer mes choix','quiz-next').onclick=()=>choose(false);
+        if(result.uncertain)add(options,'button','Même sens','quiz-back').onclick=()=>choose(true);
+        add(options,'button','Je ne savais pas',parts?'quiz-back':'quiz-next').onclick=()=>choose(false,true);
         return;
       }
       reveal(text,result);

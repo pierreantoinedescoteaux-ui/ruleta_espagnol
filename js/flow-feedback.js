@@ -88,7 +88,11 @@ function footwear(row,text){
 export function unknownAnswer(result){
   // Grade only the proposed differences. A correctly produced target stays
   // correct even if the learner explicitly declines the rest of the line.
-  for(const p of result.parts?.changes || [])p.review='error';
+  const plan=result.parts;
+  // A broad admission cannot turn shifted tokens into independent errors.
+  // Keep a single target miss possible when no aligned plan exists.
+  if(plan && !plan.clear && !plan.aligned)delete result.parts;
+  else for(const p of plan?.changes || [])if(!p.accent && p.review!=='meaning')p.review='error';
   return Object.assign(result,{unknown:true});
 }
 
@@ -102,7 +106,9 @@ export function assessTurn({type,row,card,produced,context},text,st) {
     if(recall.right || !card.example || wordCue(card).full ||
        words(text).length<=words(card.es).length)return recall;
     const focus=slot(card,0);
-    if(!focus || phrase(focus.answer)!==phrase(card.es))return recall;
+    // Verbs can surface as a verified inflection in their own example.
+    // Only the full, aligned example can exercise that extra form.
+    if(!focus || (focus.pos!=='Verbe' && phrase(focus.answer)!==phrase(card.es)))return recall;
     row={...focus,es:card.example,fr:card.translation};
     const answer=assessTurn({type:'full',row,card},text,st);
     if(answer.comparison.exact || answer.parts?.clear || (answer.parts?.aligned && answer.parts.target?.kind==='exact'))return {...answer,example:row};
@@ -156,6 +162,7 @@ export function assessTurn({type,row,card,produced,context},text,st) {
         const verb=parts.changes.find(p=>p.form && !p.swap && p.kind==='error');
         if(verb){
           result.issue=verbIssue(verb.form,verb.surface);
+          if(verb.meaning)result.issue.reference=true;
           // A conjugation error can spare the focus word while requiring
           // correction of the sentence. Keep imperfect speech editable.
           if(!row.inf)result.right=result.amber=false;
@@ -236,11 +243,13 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
     const target=result.parts.target || {};
     applyParts(st,result.parts,{repairs,assisted,helped});
     const success=assisted?'help':'right';
-    const miss=target.review==='error';
-    task.targetOutcome=target.kind==='exact'?success:miss && !target.component && !target.swap?'miss':'self';
+    const meaningMiss=target.lexical && (target.review==='meaning' ||
+      target.review==='error' && target.swap?.kind==='word');
+    const miss=target.lexical ? meaningMiss : target.review==='error' && !target.component && !target.swap;
+    task.targetOutcome=target.kind==='exact'?success:miss?'miss':'self';
     if(target.kind==='exact' && !row.inf && card)sentenceRecall();
     if(row.inf)task.skipForm=task.targetOutcome==='self';
-    return right?success:result.unknown || result.uncertain || result.parts.changes.some(p=>p.review==='error')?'miss':'self';
+    return right?success:result.unknown || result.uncertain || result.parts.changes.some(p=>p.review==='error' || p.review==='meaning')?'miss':'self';
   }
   if(result.unknown && !self){
     // No safe alignment. Save one failed turn without guessing a form,

@@ -16,6 +16,7 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  aplaude:"applaudit (aplaudir)", emotiva:"émouvante", alegra:"réjouit (me alegra = ça me fait plaisir)", sea:"soit (ser) · o sea = c’est-à-dire",
   radiografía:'radiographie',late:'il ou elle bat (latir)',cultivos:'cultures agricoles',
   comerla:'la manger',laura:'Laura (prénom)',
   cupos:'places disponibles', comprarla:'l’acheter',

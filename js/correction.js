@@ -192,8 +192,21 @@ function highlight(parent,text,[start,end]) {
   parent.append(text.slice(0,start),mark,text.slice(end));
 }
 
-export function renderCorrection(parent,input,expected,accepted=false) {
+// Keep raw scoring offsets intact. In a confirmed one-slot contrast, a
+// missing acute elsewhere must not cross out the learner's correct words.
+export function correctionRanges(input,expected,plan,comparison=compareAnswer(input,expected)){
+  if(!plan?.clear)return comparison;
+  const changes=plan.changes.filter(part=>!part.accent);
+  if(changes.length!==1 || !changes[0].swap)return comparison;
+  const {i,end}=changes[0];
+  const a=tokens(input,words),b=tokens(expected,words);
+  if(a.length!==b.length || !a[end-1])return comparison;
+  return {inputRange:[a[i].start,a[end-1].end],expectedRange:[b[i].start,b[end-1].end]};
+}
+
+export function renderCorrection(parent,input,expected,accepted=false,plan) {
   const result=compareAnswer(input,expected);
+  const ranges=correctionRanges(input,expected,plan,result);
   const block=document.createElement('div');
   block.className='correction';
   block.dataset.status=accepted?'close':result.status;
@@ -207,13 +220,13 @@ export function renderCorrection(parent,input,expected,accepted=false) {
     const typed=document.createElement('div');
     typed.lang='es';
     typed.className='correction-attempt';
-    highlight(typed,input,result.inputRange);
+    highlight(typed,input,ranges.inputRange);
     block.append(typed);
   }
   const target=document.createElement('strong');
   target.lang='es';
   target.className='target';
-  highlight(target,expected,result.expectedRange);
+  highlight(target,expected,ranges.expectedRange);
   block.append(target);
   parent.append(block);
   if(!accepted && !result.exact && !verbContrast(input,expected) && !showContrast(parent,input,expected)){

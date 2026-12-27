@@ -81,6 +81,9 @@ export function recordWord(st, item, result, now = Date.now(), sentence=false) {
     st.wordReview[key] = { level:0, last:now, due:starred && result==='seen'?now:nextDay(now,1), missed:false, ...(result==='seen'?{choices:Math.min(10,choices+1)}:{}) };
   } else if (result === 'recalled') {
     if(prev && prev.due>now){
+      // An unaided answer resolves a hint even inside its short interval.
+      // Keep the due date and level until a genuinely spaced attempt.
+      prev.missed=false;
       if(prev.errors)prev.errors=0;
       return;
     }

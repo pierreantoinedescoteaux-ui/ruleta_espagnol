@@ -1,7 +1,7 @@
 // Learning is derived from the existing bilingual evidence. A preview or
 // quiz can leave a meaning pending even when its next spaced test is later.
 import { keyFor } from './stars.js';
-import { availableWord, evidenceFor, needsMeaning, lessonRecalls, checksLeft, productions } from './review.js';
+import { availableWord, evidenceFor, needsMeaning, lessonRecalls, checksLeft, productions, reviewPolicy } from './review.js';
 import { slot, normalized, wordCue } from './word-cue.js';
 import { resolveVerb } from './verb-roster.js';
 import { conjugate } from './conjugate.js';
@@ -50,6 +50,14 @@ export function lessonStage(st,card,now=Date.now()){
   if(!e.sentenceRun && wordContext(card))return 'context';
 }
 
+// After two failed attempts, give the learner a break on the automatic
+// path. The word stays available in review and explicit repair.
+const parkAfter=2;
+export function recentRepair(st,c,now=Date.now()){
+  const row=st.wordReview?.[key(c)];
+  return !!(row?.missed && row.errors>=parkAfter && row.last>now-600000);
+}
+
 // A wave never crosses the caller's scope. Start interrupted rounds first,
 // interleave misses with other words and reserve room for fresh vocabulary.
 export function lessonBatch(st,items,shuffle=xs=>xs){
@@ -61,10 +69,23 @@ export function lessonBatch(st,items,shuffle=xs=>xs){
     (stage==='new'?fresh:stage==='repair'?missed:started).push(c);
   }
   const latest=(a,b)=>(st.wordReview?.[key(b)]?.last||0)-(st.wordReview?.[key(a)]?.last||0);
-  const work=missed.sort(latest).concat(started.sort(latest));
-  const batch=work.slice(0,4);
-  if(batch.length===4 && missed.length>=4 && fresh.length)batch.pop();
+  // Repeated misses deserve a slot, not the entire next lesson. Rotate
+  // by last actual attempt, including after leaving and reopening Mots.
+  const persistent=[],recent=[];
+  for(const c of missed){
+    const row=st.wordReview?.[key(c)];
+    (row?.errors>=parkAfter?persistent:recent).push(c);
+  }
+  const oldest=(a,b)=>latest(b,a);
+  recent.sort(oldest);
+  persistent.sort(oldest);
+  const batch=recent.splice(0,1).concat(persistent.splice(0,1));
+  if(batch.length<2 && recent.length)batch.push(recent.shift());
+  const repairs=recent.concat(persistent);
+  batch.push(...started.sort(latest).slice(0,4-batch.length));
   if(batch.length<4)batch.push(...pairIntroductions(shuffle(fresh)).slice(0,4-batch.length));
+  // Small or explicitly filtered groups may consist entirely of repairs.
+  if(batch.length<4)batch.push(...repairs.slice(0,4-batch.length));
   return batch;
 }
 
@@ -78,7 +99,7 @@ export function wordLesson(st,cards){
     if(which==='repair'){
       const r=st.wordReview?.[key(card)];
       // Space the next attempt. A single miss still needs production.
-      if(!tried.has(card) && (!evidenceFor(st,card).recognized || r?.errors>=2))return 'quiz';
+      if(!tried.has(card) && (!evidenceFor(st,card).recognized || r?.errors>=reviewPolicy(st.settings).misses))return 'quiz';
       return 'recall';
     }
     return which;
@@ -105,7 +126,7 @@ export function wordLesson(st,cards){
     if(outcome!=='right'){
       const n=(failures.get(card)||0)+1;
       failures.set(card,n);
-      if(n>=2)parked.add(card);
+      if(n>=parkAfter)parked.add(card);
     }
   }
   function length(){

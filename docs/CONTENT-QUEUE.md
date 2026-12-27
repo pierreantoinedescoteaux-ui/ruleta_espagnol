@@ -1,5 +1,7 @@
 # What would you like to talk about?
 
+**[Everyday conversation · 1.70.0](CONVERSATION-BRIDGE.md)** adds 108 direct targets to nine existing books. Review the 41 remaining frequent B1 gaps by sense before growing the course again.
+
 **[R134 preview](CATEGORY-WAVE.md)** adds 162 dictionary meanings inside 12 existing books. No additional units required. Use the grouped review lists before collecting vocabulary again.
 
 [Roadmap](ROADMAP.md) · [Practice design](TOPIC-PRACTICE.md) · [How to draft a unit](UNIT-DRAFTS.md) · [Topic and reward workflow](TOPIC-WORKFLOW.md)

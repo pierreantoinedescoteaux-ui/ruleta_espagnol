@@ -5456,7 +5456,77 @@ def lexicon_tiles(page,url):
     assert page.inner_text('.place-top h3')==page.inner_text('.tier-book header strong')
 
 
-CHECKS = [word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def meaning_or_form(page,url):
+    page.set_viewport_size({'width':320,'height':720})
+    page.add_init_script("""localStorage['ruleta.v1']=JSON.stringify({
+        settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0}})""")
+    for word,answer,choice in [('cuándo','Cuándo a Cali','meaning'),
+                               ('cuándo','Cuando llegas a Cali',''),
+                               ('abrir','Abres la puerta','error')]:
+        page.goto(url)
+        page.wait_for_selector('#topic-link')
+        page.evaluate("""async word=>{
+            const {load,save}=await import('./js/store.js');
+            const {uniqueCards}=await import('./js/catalog.js');
+            const {observe}=await import('./js/review.js');
+            const {openFree}=await import('./js/free.js');
+            const {exampleLines}=await import('./js/group-practice.js');
+            const st=load(),card=uniqueCards.find(c=>c.es===word);
+            observe(st,card,'shown');
+            const pack={title:'Pratique',id:'theme-0',senseKeys:true,items:[card],
+                rows:exampleLines([card]).filter(r=>r.es===card.example),social:[]};
+            openFree(pack.id,st,()=>save(st),'full',pack,{manual:true});
+        }""",word)
+        page.locator('.free-say input').fill(answer)
+        page.locator('.free-say input').press('Enter')
+        if choice:
+            page.select_option('.answer-parts select',choice)
+            assert page.locator('.answer-parts').evaluate('el=>el.scrollWidth<=el.clientWidth')
+            page.locator('.free-round .quiz-next').last.click()
+        else:
+            page.wait_for_function("JSON.parse(localStorage['ruleta.v1']).confusions?.length===1")
+        data=page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+        if word=='cuándo':
+            assert not data['items']
+            assert data['wordReview']['["volver","revenir"]']['errors']==1
+            assert not data['wordReview'].get('["cuándo","quand"]',{}).get('missed')
+            if not choice:
+                assert page.inner_text('.correction-attempt mark')=='llegas'
+                assert page.inner_text('.correction .target mark')=='vuelves'
+                assert not data['repairs']
+                assert data['confusions'][0]==['["volver","revenir"]','["llegar","arriver"]']
+        else:
+            assert data['items']['abrir|pres|0']['g']==0
+            assert '["abrir","ouvrir"]' not in data['wordReview']
+
+
+def rotate_words(page,url):
+    page.goto(url)
+    page.wait_for_selector('#topic-link')
+    page.evaluate("""async()=>{
+        const {load,save}=await import('./js/store.js');
+        const {wordShelves}=await import('./js/word-home.js');
+        const {recordWord}=await import('./js/review.js');
+        const {placeWords}=await import('./js/memory.js');
+        const st=load(),first=wordShelves(st)[0];
+        Object.assign(st.settings,{advanceSeconds:0,sound:false,autoMic:false,autoplay:false});
+        const yo=first.start.find(c=>c.es==='yo');
+        placeWords(st,first.start.filter(c=>c!==yo),'mastered');
+        recordWord(st,yo,'miss');
+        recordWord(st,yo,'miss');
+        save(st);
+    }""")
+    page.reload()
+    page.click('#memory-play')
+    assert page.inner_text('.word-current span')=='Poser des questions'
+    page.click('.word-fast')
+    page.wait_for_selector('.pass-preview')
+    prompts=page.locator('.pass-preview>div:has(b) b').all_inner_texts()
+    assert len(prompts)==4 and 'yo' not in prompts
+    assert page.evaluate("""JSON.parse(localStorage['ruleta.v1']).wordReview['["yo","je"]'].missed""")
+
+
+CHECKS = [rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

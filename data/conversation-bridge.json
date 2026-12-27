@@ -1,0 +1,357 @@
+[
+  {
+    "unit": "theme-53",
+    "rows": [
+      ["hoy", "aujourd’hui", "today", "¿Trabajas hoy?", "Tu travailles aujourd’hui ?", "Adverbe"],
+      ["ayer", "hier", "yesterday", "¿Llegaste ayer?", "Tu es arrivé hier ?", "Adverbe"],
+      ["aquí", "ici", "here", "¿Nos vemos aquí mañana?", "On se retrouve ici demain ?", "Adverbe"],
+      ["cerca", "près", "nearby", "¿Vives cerca?", "Tu habites près d’ici ?", "Adverbe"],
+      ["antes", "avant (plus tôt)", "before", "Llegué antes que tú.", "Je suis arrivé avant toi.", "Adverbe"],
+      ["después", "après (plus tard)", "afterwards", "Hablamos después de clase.", "On se parle après le cours.", "Adverbe"],
+      ["el momento", "le moment", "moment", "Es el momento de salir.", "C’est le moment de partir.", "Nom"],
+      ["la vez", "la fois", "occasion", "¿Te acuerdas de la vez que fuimos a Cali?", "Tu te souviens de la fois où on est allés à Cali ?", "Nom"],
+      ["a menudo", "souvent", "often", "¿Vienes a menudo?", "Tu viens souvent ?", "Adverbe"],
+      ["acabo de", "je viens de (faire quelque chose)", "I just", "Acabo de llegar a Cali.", "Je viens d’arriver à Cali.", "Expression"],
+      ["estoy a punto de", "je suis sur le point de", "I am about to", "Estoy a punto de salir.", "Je suis sur le point de partir.", "Expression"],
+      ["de aquí a", "d’ici à (échéance)", "between now and", "¿Qué vas a hacer de aquí a junio?", "Que vas-tu faire d’ici à juin ?", "Expression"]
+    ],
+    "examples": {
+      "hoy": [
+        "Hoy tengo clase de salsa.",
+        "Aujourd’hui, j’ai cours de salsa."
+      ],
+      "ayer": [
+        "Ayer fui a correr.",
+        "Hier, je suis allé courir."
+      ],
+      "aquí": [
+        "Aquí venden jugos.",
+        "Ici, on vend des jus."
+      ],
+      "cerca": [
+        "La estación queda cerca.",
+        "La station est tout près."
+      ],
+      "antes": [
+        "¿Podemos salir antes?",
+        "On peut partir plus tôt ?"
+      ],
+      "después": [
+        "Te llamo después.",
+        "Je t’appelle plus tard."
+      ],
+      "acabo de": [
+        "Acabo de ver tu mensaje.",
+        "Je viens de voir ton message."
+      ],
+      "estoy a punto de": [
+        "Estoy a punto de entrar al cine.",
+        "Je suis sur le point d’entrer au cinéma."
+      ],
+      "de aquí a": [
+        "De aquí a mayo tengo dos partidos.",
+        "D’ici à mai, j’ai deux matchs."
+      ]
+    },
+    "tips": {
+      "acabo de": "Acabar de + infinitif marque un passé très récent. Acabamos de llegar = nous venons d’arriver.",
+      "estoy a punto de": "Estar a punto de + infinitif annonce une action imminente."
+    }
+  },
+  {
+    "unit": "theme-54",
+    "rows": [
+      ["la opinión", "l’avis (opinion)", "opinion", "Quiero saber la opinión del grupo.", "Je veux connaître l’avis du groupe.", "Nom"],
+      ["mucho", "beaucoup (intensité)", "a lot", "Me gusta mucho bailar.", "J’aime beaucoup danser.", "Adverbe"],
+      ["poco", "peu (degré)", "little", "Trabajo poco los domingos.", "Je travaille peu le dimanche.", "Adverbe"],
+      ["solo", "seulement", "only", "Solo quiero agua.", "Je veux seulement de l’eau.", "Adverbe"],
+      ["estoy de acuerdo", "je suis d’accord", "I agree", "Estoy de acuerdo contigo.", "Je suis d’accord avec toi.", "Expression"],
+      ["me parece que", "il me semble que", "it seems to me that", "Me parece que va a llover.", "Il me semble qu’il va pleuvoir.", "Expression"],
+      ["creo que", "je crois que", "I think that", "Creo que podemos ir a pie.", "Je crois qu’on peut y aller à pied.", "Expression"],
+      ["depende de", "ça dépend de", "it depends on", "Depende de la hora.", "Ça dépend de l’heure.", "Expression"],
+      ["en vez de", "au lieu de", "instead of", "Vamos en bus en vez de caminar.", "On prend le bus au lieu de marcher.", "Expression"],
+      ["por mi parte", "pour ma part", "for my part", "Por mi parte, prefiero esperar.", "Pour ma part, je préfère attendre.", "Expression"],
+      ["no me importa", "ça m’est égal", "I do not mind", "No me importa esperar un poco.", "Ça ne me dérange pas d’attendre un peu.", "Expression"],
+      ["me da miedo", "ça me fait peur", "it scares me", "Me da miedo viajar de noche.", "Voyager de nuit me fait peur.", "Expression"]
+    ],
+    "examples": {
+      "estoy de acuerdo": [
+        "Estoy de acuerdo con el cambio.",
+        "Je suis d’accord avec le changement."
+      ],
+      "me parece que": [
+        "Me parece que llegamos tarde.",
+        "Il me semble qu’on est en retard."
+      ],
+      "creo que": [
+        "Creo que el museo está cerrado.",
+        "Je crois que le musée est fermé."
+      ],
+      "depende de": [
+        "Depende de cuánto cueste.",
+        "Ça dépend du prix."
+      ],
+      "en vez de": [
+        "¿Quieres té en vez de café?",
+        "Tu veux du thé au lieu du café ?"
+      ],
+      "por mi parte": [
+        "Por mi parte, puedo ir mañana.",
+        "Pour ma part, je peux y aller demain."
+      ],
+      "no me importa": [
+        "No me importa dónde comamos.",
+        "Ça m’est égal où on mange."
+      ],
+      "me da miedo": [
+        "Me da miedo cruzar ese puente.",
+        "Traverser ce pont me fait peur."
+      ]
+    },
+    "tips": {
+      "me parece que": "Avec me parece que, donne une impression. Avec ¿qué te parece?, demande un avis.",
+      "en vez de": "Après en vez de, ajoute un nom ou un infinitif."
+    }
+  },
+  {
+    "unit": "theme-55",
+    "rows": [
+      ["la vida", "la vie", "life", "Así es la vida en mi barrio.", "C’est comme ça, la vie dans mon quartier.", "Nom"],
+      ["el final", "la fin (d’un récit)", "ending", "No me cuentes el final.", "Ne me raconte pas la fin.", "Nom"],
+      ["el principio", "le début", "beginning", "Me perdí el principio de la película.", "J’ai raté le début du film.", "Nom"],
+      ["el protagonista", "le personnage principal", "main character", "El protagonista vive en Cali.", "Le personnage principal vit à Cali.", "Nom"],
+      ["la imaginación", "l’imagination", "imagination", "Usa la imaginación para inventar el final.", "Utilise ton imagination pour inventer la fin.", "Nom"],
+      ["la realidad", "la réalité", "reality", "La realidad es diferente.", "La réalité est différente.", "Nom"],
+      ["sin embargo", "cependant", "however", "Estaba cansado. Sin embargo, salí a correr.", "J’étais fatigué. Cependant, je suis sorti courir.", "Expression"],
+      ["a pesar de", "malgré", "despite", "Llegamos a tiempo a pesar de los trancones.", "On est arrivés à l’heure malgré les embouteillages.", "Expression"],
+      ["por eso", "c’est pour ça que", "that is why", "Perdí el bus y por eso llegué tarde.", "J’ai raté le bus et c’est pour ça que je suis arrivé en retard.", "Expression"],
+      ["así que", "du coup", "so", "Era tarde, así que pedimos un taxi.", "Il était tard, du coup on a commandé un taxi.", "Expression"],
+      ["resulta que", "il se trouve que", "it turns out that", "Resulta que somos vecinos.", "Il se trouve qu’on est voisins.", "Expression"],
+      ["desde entonces", "depuis ce moment-là", "since then", "Desde entonces corro todos los días.", "Depuis ce moment-là, je cours tous les jours.", "Expression"]
+    ],
+    "examples": {
+      "sin embargo": [
+        "Llovía. Sin embargo, el partido continuó.",
+        "Il pleuvait. Cependant, le match a continué."
+      ],
+      "a pesar de": [
+        "A pesar de la lluvia, salimos.",
+        "Malgré la pluie, on est sortis."
+      ],
+      "por eso": [
+        "Estaba enferma. Por eso no fui.",
+        "J’étais malade. C’est pour ça que je n’y suis pas allée."
+      ],
+      "así que": [
+        "Tengo hambre, así que voy a cocinar.",
+        "J’ai faim, du coup je vais cuisiner."
+      ],
+      "resulta que": [
+        "Resulta que ella también habla francés.",
+        "Il se trouve qu’elle aussi parle français."
+      ],
+      "desde entonces": [
+        "No lo he visto desde entonces.",
+        "Je ne l’ai pas vu depuis ce moment-là."
+      ]
+    },
+    "tips": {
+      "sin embargo": "Signale une opposition entre deux idées. En français, on peut aussi dire pourtant.",
+      "a pesar de": "Ajoute un nom ou un infinitif. Devant el, de + el devient del."
+    }
+  },
+  {
+    "unit": "theme-59",
+    "rows": [
+      ["no", "non (réponse négative)", "no", "No, prefiero esperar.", "Non, je préfère attendre.", "Adverbe"],
+      ["claro", "bien sûr", "of course", "Claro, te puedo ayudar.", "Bien sûr, je peux t’aider.", "Adverbe"],
+      ["mal", "mal", "badly", "Creo que entendí mal.", "Je crois que j’ai mal compris.", "Adverbe"],
+      ["el comentario", "le commentaire", "comment", "Gracias por el comentario.", "Merci pour le commentaire.", "Nom"],
+      ["quiero decir", "je veux dire", "I mean", "Quiero decir que podemos cambiar la fecha.", "Je veux dire qu’on peut changer la date.", "Expression"],
+      ["o sea", "c’est-à-dire (à l’oral)", "in other words", "Nos vemos mañana, o sea, el jueves.", "On se voit demain, c’est-à-dire jeudi.", "Expression"],
+      ["lo que pasa es que", "le problème, c’est que", "the thing is that", "Lo que pasa es que perdí las llaves.", "Le problème, c’est que j’ai perdu les clés.", "Expression"],
+      ["cómo se dice", "comment dit-on", "how do you say", "¿Cómo se dice eso en español?", "Comment dit-on ça en espagnol ?", "Expression"],
+      ["qué significa", "que signifie", "what does it mean", "¿Qué significa esta palabra?", "Que signifie ce mot ?", "Expression"],
+      ["no me acuerdo", "je ne me souviens pas", "I do not remember", "No me acuerdo de su nombre.", "Je ne me souviens pas de son nom.", "Expression"],
+      ["si entendí bien", "si j’ai bien compris", "if I understood correctly", "Si entendí bien, salimos a las seis.", "Si j’ai bien compris, on part à six heures.", "Expression"],
+      ["me explicas", "tu m’expliques", "can you explain to me", "¿Me explicas la diferencia?", "Tu m’expliques la différence ?", "Expression"]
+    ],
+    "examples": {
+      "quiero decir": [
+        "Eso es lo que quiero decir.",
+        "C’est ce que je veux dire."
+      ],
+      "o sea": [
+        "Llego en dos días, o sea, el viernes.",
+        "J’arrive dans deux jours, c’est-à-dire vendredi."
+      ],
+      "lo que pasa es que": [
+        "Lo que pasa es que no tengo señal.",
+        "Le problème, c’est que je n’ai pas de réseau."
+      ],
+      "cómo se dice": [
+        "¿Cómo se dice eso en Colombia?",
+        "Comment dit-on ça en Colombie ?"
+      ],
+      "qué significa": [
+        "¿Qué significa ese gesto?",
+        "Que signifie ce geste ?"
+      ],
+      "no me acuerdo": [
+        "No me acuerdo de la fecha.",
+        "Je ne me souviens pas de la date."
+      ],
+      "si entendí bien": [
+        "Si entendí bien, tú pagas la entrada.",
+        "Si j’ai bien compris, tu paies l’entrée."
+      ],
+      "me explicas": [
+        "¿Me explicas cómo funciona?",
+        "Tu m’expliques comment ça marche ?"
+      ]
+    },
+    "tips": {
+      "quiero decir": "Quiero decir permet de reformuler une idée. ¿Qué quiere decir? demande le sens."
+    }
+  },
+  {
+    "unit": "theme-15",
+    "rows": [
+      ["el tráfico", "la circulation routière", "traffic", "El tráfico está pesado hoy.", "La circulation est dense aujourd’hui.", "Nom"],
+      ["el camión", "le camion", "truck", "El camión lleva fruta al mercado.", "Le camion transporte des fruits au marché.", "Nom"],
+      ["la autopista", "l’autoroute", "highway", "¿Este bus va por la autopista?", "Ce bus passe par l’autoroute ?", "Nom"],
+      ["la vía", "la voie de circulation", "road", "La vía está cerrada por obras.", "La voie est fermée pour travaux.", "Nom"],
+      ["la ventanilla", "la vitre latérale du véhicule", "vehicle window", "¿Puedo bajar la ventanilla?", "Je peux baisser la vitre ?", "Nom"],
+      ["el túnel", "le tunnel", "tunnel", "Pasamos por el túnel antes de llegar.", "On passe par le tunnel avant d’arriver.", "Nom"],
+      ["el viajero", "le voyageur", "traveler", "El viajero lleva una mochila.", "Le voyageur porte un sac à dos.", "Nom"],
+      ["el andén", "le trottoir (Colombie)", "sidewalk", "Los niños caminan por el andén.", "Les enfants marchent sur le trottoir.", "Nom"],
+      ["la gasolinera", "la station-service", "gas station", "¿Dónde queda la gasolinera más cercana?", "Où est la station-service la plus proche ?", "Nom"],
+      ["el tranvía", "le tramway", "tram", "En Medellín tomamos el tranvía.", "À Medellín, on prend le tramway.", "Nom"],
+      ["el maletero", "le coffre de voiture", "trunk", "Pon las maletas en el maletero.", "Mets les valises dans le coffre.", "Nom"],
+      ["la agencia", "l’agence", "agency", "La agencia de viajes cambió mi vuelo.", "L’agence de voyages a changé mon vol.", "Nom"]
+    ],
+    "examples": {},
+    "tips": {
+      "el andén": "En Colombie, andén désigne souvent le trottoir. Dans une gare, il peut aussi désigner un quai."
+    }
+  },
+  {
+    "unit": "theme-32",
+    "rows": [
+      ["la clínica", "la clinique", "clinic", "La clínica está cerca del parque.", "La clinique est près du parc.", "Nom"],
+      ["el paciente", "le patient", "patient", "El paciente necesita descansar.", "Le patient a besoin de repos.", "Nom"],
+      ["el dentista", "le dentiste", "dentist", "Tengo una cita con el dentista.", "J’ai rendez-vous chez le dentiste.", "Nom"],
+      ["la vacuna", "le vaccin", "vaccine", "¿Cuánto cuesta la vacuna?", "Combien coûte le vaccin ?", "Nom"],
+      ["la herida", "la plaie", "wound", "Necesito limpiar la herida.", "J’ai besoin de nettoyer la plaie.", "Nom"],
+      ["el corte", "la coupure (blessure)", "cut", "El corte en el dedo es pequeño.", "La coupure au doigt est petite.", "Nom"],
+      ["la quemadura", "la brûlure", "burn", "La quemadura me duele mucho.", "La brûlure me fait très mal.", "Nom"],
+      ["el antibiótico", "l’antibiotique", "antibiotic", "Aquí está la receta para el antibiótico.", "Voici l’ordonnance pour l’antibiotique.", "Nom"],
+      ["la aspirina", "l’aspirine", "aspirin", "Soy alérgica a la aspirina.", "Je suis allergique à l’aspirine.", "Nom"],
+      ["las gotas", "les gouttes (médicament)", "drops", "Busco las gotas para los ojos.", "Je cherche les gouttes pour les yeux.", "Nom"],
+      ["el doctor", "le docteur", "doctor", "¿A qué hora llega el doctor?", "À quelle heure arrive le docteur ?", "Nom"],
+      ["me duele", "j’ai mal à (une partie du corps)", "it hurts", "Me duele la espalda.", "J’ai mal au dos.", "Expression"]
+    ],
+    "examples": {
+      "me duele": [
+        "Me duele la garganta desde ayer.",
+        "J’ai mal à la gorge depuis hier."
+      ]
+    },
+    "tips": {
+      "me duele": "Accorde le verbe avec ce qui fait mal. Me duele la cabeza, mais me duelen los pies."
+    }
+  },
+  {
+    "unit": "theme-51",
+    "rows": [
+      ["el chorizo", "le chorizo", "chorizo", "¿El chorizo es picante?", "Le chorizo est piquant ?", "Nom"],
+      ["los mariscos", "les fruits de mer", "seafood", "Soy alérgico a los mariscos.", "Je suis allergique aux fruits de mer.", "Nom"],
+      ["picante", "épicé (piquant)", "spicy", "¿La salsa es picante?", "La sauce est piquante ?", "Adjectif"],
+      ["salado", "salé", "salty", "Este arroz está muy salado.", "Ce riz est très salé.", "Adjectif"],
+      ["la sartén", "la poêle", "frying pan", "Cocinamos el pescado en la sartén.", "On fait cuire le poisson à la poêle.", "Nom"],
+      ["el lomo", "le filet (viande)", "loin", "¿El lomo viene con papas?", "Le filet est servi avec des pommes de terre ?", "Nom"],
+      ["la cuchara", "la cuillère", "spoon", "Me falta la cuchara para la sopa.", "Il me manque la cuillère pour la soupe.", "Nom"],
+      ["el mantel", "la nappe", "tablecloth", "Se cayó el jugo sobre el mantel.", "Le jus s’est renversé sur la nappe.", "Nom"],
+      ["las especias", "les épices", "spices", "¿Me pasa las especias, por favor?", "Vous me passez les épices, s’il vous plaît ?", "Nom"],
+      ["a la plancha", "à la plancha", "grilled on a hot plate", "Quiero el pescado a la plancha.", "Je voudrais le poisson à la plancha.", "Expression"],
+      ["para llevar", "à emporter", "to go", "Un tinto para llevar, por favor.", "Un café noir à emporter, s’il vous plaît.", "Expression"],
+      ["qué lleva", "qu’y a-t-il dans (ingrédients)", "what is in", "¿Qué lleva esta sopa?", "Qu’y a-t-il dans cette soupe ?", "Expression"]
+    ],
+    "examples": {
+      "a la plancha": [
+        "¿Tienen pollo a la plancha?",
+        "Vous avez du poulet à la plancha ?"
+      ],
+      "para llevar": [
+        "¿Me lo puede empacar para llevar?",
+        "Vous pouvez me l’emballer pour l’emporter ?"
+      ],
+      "qué lleva": [
+        "¿Qué lleva el jugo verde?",
+        "Qu’y a-t-il dans le jus vert ?"
+      ]
+    },
+    "tips": {
+      "qué lleva": "Pour les ingrédients, llevar signifie contenir. Avec plusieurs plats, demande ¿qué llevan?"
+    }
+  },
+  {
+    "unit": "theme-47",
+    "rows": [
+      ["el baile", "la danse", "dance", "El baile empieza a las ocho.", "La danse commence à huit heures.", "Nom"],
+      ["el bailarín", "le danseur", "dancer", "El bailarín es de Cali.", "Le danseur vient de Cali.", "Nom"],
+      ["el público", "le public", "audience", "El público aplaude al final.", "Le public applaudit à la fin.", "Nom"],
+      ["el espectador", "le spectateur", "spectator", "El espectador de la primera fila pidió una foto.", "Le spectateur du premier rang a demandé une photo.", "Nom"],
+      ["la comedia", "la comédie", "comedy", "¿Prefieres la comedia o el drama?", "Tu préfères la comédie ou le drame ?", "Nom"],
+      ["el drama", "le drame (genre)", "drama", "El drama dura dos horas.", "Le drame dure deux heures.", "Nom"],
+      ["el documental", "le documentaire", "documentary", "¿Ya viste el documental sobre el Amazonas?", "Tu as déjà vu le documentaire sur l’Amazonie ?", "Nom"],
+      ["el episodio", "l’épisode", "episode", "¿Viste el episodio de ayer?", "Tu as vu l’épisode d’hier ?", "Nom"],
+      ["la telenovela", "le feuilleton télévisé", "soap opera", "Mi abuela ve la telenovela por la tarde.", "Ma grand-mère regarde le feuilleton télévisé l’après-midi.", "Nom"],
+      ["la cartelera", "le programme des séances", "movie listings", "Vamos a mirar la cartelera del cine.", "On va regarder le programme des séances du cinéma.", "Nom"],
+      ["el canal", "la chaîne de télévision", "TV channel", "¿Cuál es el canal de deportes?", "C’est laquelle, la chaîne de sport ?", "Nom"],
+      ["original", "original (créatif)", "original", "El final de la obra es original.", "La fin de la pièce est originale.", "Adjectif"]
+    ],
+    "examples": {},
+    "tips": {}
+  },
+  {
+    "unit": "theme-58",
+    "rows": [
+      ["la amistad", "l’amitié", "friendship", "Para mí, la amistad es muy importante.", "Pour moi, l’amitié est très importante.", "Nom"],
+      ["el saludo", "la salutation", "greeting", "Me encantó el saludo de tu mamá.", "Le bonjour de ta mère m’a fait très plaisir.", "Nom"],
+      ["la despedida", "les adieux", "farewell", "La despedida fue muy emotiva.", "Les adieux ont été très émouvants.", "Nom"],
+      ["la amabilidad", "la gentillesse", "kindness", "Agradezco la amabilidad de tu familia.", "J’apprécie la gentillesse de ta famille.", "Nom"],
+      ["la mirada", "le regard", "look", "Reconocí la mirada de mi padre.", "J’ai reconnu le regard de mon père.", "Nom"],
+      ["la separación", "la séparation", "separation", "Se mudó después de la separación.", "Il a déménagé après la séparation.", "Nom"],
+      ["el divorcio", "le divorce", "divorce", "Se fue a Bogotá cuando terminó el divorcio.", "Elle est partie à Bogotá une fois le divorce prononcé.", "Nom"],
+      ["el dueño", "le propriétaire (qui possède)", "owner", "El dueño del café es mi vecino.", "Le propriétaire du café est mon voisin.", "Nom"],
+      ["me alegra", "ça me fait plaisir de", "I am happy to", "Me alegra verte otra vez.", "Ça me fait plaisir de te revoir.", "Expression"],
+      ["me cae bien", "je le trouve sympa", "I like him", "Tu hermano me cae bien.", "Je trouve ton frère sympa.", "Expression"],
+      ["nos llevamos bien", "on s’entend bien", "we get along", "Mi hermana y yo nos llevamos bien.", "Ma sœur et moi, on s’entend bien.", "Expression"],
+      ["hace tiempo que", "ça fait longtemps que", "it has been a while since", "Hace tiempo que no veo a Ana.", "Ça fait longtemps que je n’ai pas vu Ana.", "Expression"]
+    ],
+    "examples": {
+      "me alegra": [
+        "Me alegra saber de ti.",
+        "Ça me fait plaisir d’avoir de tes nouvelles."
+      ],
+      "me cae bien": [
+        "Me cae bien tu vecino.",
+        "Je trouve ton voisin sympa."
+      ],
+      "nos llevamos bien": [
+        "Nos llevamos bien desde el primer día.",
+        "On s’entend bien depuis le premier jour."
+      ],
+      "hace tiempo que": [
+        "Hace tiempo que somos amigos.",
+        "Ça fait longtemps qu’on est amis."
+      ]
+    },
+    "tips": {
+      "me alegra": "Ajoute un infinitif pour dire ce qui te réjouit. Pour t’adresser à quelqu’un, essaie me alegra verte.",
+      "me cae bien": "Pour parler de plusieurs personnes, dis me caen bien. Gustar peut aussi exprimer une attirance.",
+      "hace tiempo que": "Avec le présent, l’action continue. Avec no veo, tu comptes le temps écoulé depuis la dernière rencontre."
+    }
+  }
+]

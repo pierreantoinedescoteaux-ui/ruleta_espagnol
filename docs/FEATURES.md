@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Rumbo 1.69.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Rumbo 1.70.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -360,3 +360,9 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R188. Keep ✓ at a minimum of 60% and ✓✓ at 100%. Offer a reversible pause for scheduled ✓✓ reviews. Preserve due dates and leave manual practice and sentence use available. A genuine miss must bring the word back.
 - R189. Preserve loaded pages and keep the next card at the same screen position when a marked word drops out of a filtered result.
 - R190. Show all ten Lexique categories on readable tiles in dark and light themes. Distinguish the four cross-topic collections and preserve the links to the original material.
+
+## Practice and feedback · 1.70.0
+
+- R191. [Curriculum coverage](CONVERSATION-BRIDGE.md). Reach every new sense from its own unit, example, search, placement and recall path. Preserve existing meaning keys and independent evidence. Check A1, A2 and a B1 sample against the same archived references. Report source and unit for each count.
+- R192. [Pacing trials](LEARNING-TRIALS.md). Rotate repeated failures while making room for unfinished and new work. Keep a deliberate retry, honour filters, avoid a blocked first tier on Mots and preserve the configured return to choices. Give older eligible recalls priority over premature probes. A successful early answer after help clears the miss without extending the interval. Compare seeded sessions and check a short real path.
+- R193. [Verb diagnosis](DIAGNOSIS.md). Distinguish a known wrong meaning from a wrong conjugation in aligned answers, including uniquely resolvable examples. Teach observed contrasts without joining unrelated or equivalent words. Let the learner identify the missed meaning. Preserve correct targets, ignore absent stress accents and withhold uncertain credit. Verify the selector in a narrow browser.

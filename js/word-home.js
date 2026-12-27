@@ -4,7 +4,7 @@ import { goalWord } from './goal-words.js';
 import { memorySnapshot, memoryPack, reviewableWords } from './memory.js';
 import { multiSelect, accepts, valid } from './filter-menu.js';
 import { shell, openExpress, openFree, openSimilar } from './free.js';
-import { lessonStage } from './word-lesson.js';
+import { lessonStage, recentRepair } from './word-lesson.js';
 import { newTargets } from './guided-pass.js';
 import { openTopicById, topicEntry } from './topics.js';
 import { unitPath, chapters } from './unit-path.js';
@@ -26,9 +26,11 @@ export function wordShelves(st){
       const stage=lessonStage(st,c);
       return stage && stage!=='new';
     });
-    const tier=[...pending,...available].reduce((n,c)=>Math.min(n,rank(c)),4);
+    const active=pending.filter(c=>!recentRepair(st,c));
+    const cooling=pending.length>0 && !active.length && !available.length;
+    const tier=[...(cooling?pending:active),...available].reduce((n,c)=>Math.min(n,rank(c)),4);
     const freshTier=available.reduce((n,c)=>Math.min(n,rank(c)),4);
-    return {id,title,city,tier,words,pending:pending.filter(c=>rank(c)===tier),
+    return {id,title,city,tier,words,cooling,pending:pending.filter(c=>rank(c)===tier),
       fresh:available.filter(c=>rank(c)===freshTier),start:available.filter(c=>rank(c)===tier)};
   });
 }
@@ -65,7 +67,7 @@ export function conversationMenu(host,rows,open){
 // vocabulary on a shelf already visited. Explicit choices always win.
 const hasWork=row=>row?.pending?.length || row?.fresh?.length;
 export function firstShelf(rows){
-  return rows.filter(hasWork).sort((a,b)=>a.tier-b.tier)[0];
+  return rows.filter(hasWork).sort((a,b)=>Number(!!a.cooling)-Number(!!b.cooling) || a.tier-b.tier)[0];
 }
 
 // Keep one coherent theme per round. If it runs out, take the next
@@ -77,7 +79,7 @@ export function shelfPlan(rows,settings){
   const exclude=valid(settings.wordOmit,ids);
   const scoped=rows.filter(r=>accepts(id=>r.id===id,include,exclude));
   const recent=scoped.find(r=>r.id===settings.wordTheme);
-  const pick=hasWork(recent) ? recent : firstShelf(scoped) || recent || scoped[0];
+  const pick=hasWork(recent) && !recent.cooling ? recent : firstShelf(scoped) || recent || scoped[0];
   return {include,exclude,scoped,pick};
 }
 export function shelfCounts(rows,inventory){
@@ -139,10 +141,11 @@ export function openWordHome(st,save,memory){
     const learn=mode==='learn';
     const cards=learn?[...row.pending,...row.start]:row.fresh.length?row.fresh:row.pending;
     openExpress(cards,mode,st,save,{id:row.id,title:row.title,back,talk,guided:()=>guided(row),
-      onward(add,mode){
+      onward(add,mode,afterMiss=false){
         const shelves=wordShelves(st);
         if(!learn)for(const r of shelves)r.pending=[];
         const {pick}=shelfPlan(shelves,st.settings);
+        if(afterMiss && (!hasWork(pick) || pick.cooling))return;
         if(hasWork(pick))add('Suite · '+pick.title,()=>express(pick,mode));
         else add('Changer de thème',back);
       }});

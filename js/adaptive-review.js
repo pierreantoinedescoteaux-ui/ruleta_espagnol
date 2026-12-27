@@ -97,7 +97,7 @@ export function adaptivePlanner(st,random=Math.random){
       const old=reviewMix(other.length>=size-n ? other : seen,{
         size:size-n,random,
         weak:c=>!!(evidenceFor(st,c).missed ?? st.wordReview?.[key(c)]?.missed),
-        due:c=>reviewDate(st,c)<=now,
+        due:c=>reviewDate(st,c)<=now,dueAt:c=>reviewDate(st,c),
         strength:c=>Math.min(100,85-reviewPriority(st,c,now)*10+15*(count.get(c)||0))
       });
       const freshRows=pairIntroductions(candidates.map(c=>({c,tie:random()})).sort((a,b)=>a.tie-b.tie).map(r=>r.c)).slice(0,n);

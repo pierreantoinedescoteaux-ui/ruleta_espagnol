@@ -72,6 +72,18 @@ export function inputs(lines=uses,expansion=additions){
   for(const group of JSON.parse(read('../data/questions-pronouns.json'))){
     groups.push({...group,wave:new Map(group.rows.map(([es])=>[es,157]))});
   }
+  // Append only after earlier waves so previous card ordering survives.
+  for(const {unit,rows,examples,tips} of JSON.parse(read('../data/conversation-bridge.json'))){
+    const group=groups.find(g=>g.unit===unit);
+    check(group?.path && rows.length,'Missing conversation destination '+unit);
+    group.rows.push(...rows);
+    Object.assign(group.examples??={},examples);
+    Object.assign(group.tips??={},tips);
+    for(const [es,,,,,pos] of rows){
+      (group.wave??=new Map()).set(es,170);
+      if(pos==='Expression')(group.frames??=new Set()).add(es);
+    }
+  }
   return groups;
 }
 const extra={
@@ -190,6 +202,7 @@ export function compile(groups){
       check(!source || linked,'Dictionary mismatch '+es+' '+source);
       check(!gender || noun && ['m','f'].includes(gender),'Gender '+es);
       const card={es,fr,en,example,translation,pos,domain:register(domains[es] || path)};
+      if(group.frames?.has(es))card.frame=true;
       if(group.wave?.has(es))card.wave=group.wave.get(es);
       if(linked && clean(linked.fr)!==(noun?french(fr):clean(fr)))card.sourceGloss=linked.fr;
       if(gender)card.gender=gender;

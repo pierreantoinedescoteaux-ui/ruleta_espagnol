@@ -59,7 +59,7 @@ export function showIssue(host,issue,onRoute=false){
   if(!issue)return;
   const block=add(host,'div','coach-issue','');
   if(issue.kind==='verb'){
-    add(block,'span','','Conjugaison');
+    add(block,'span','',issue.reference?'Tableau':'Conjugaison');
     block.append(verbButton(issue.inf,{tense:issue.tense,person:issue.person,label:issue.label}));
   }else if(issue.kind==='word'){
     add(block,'span','','Vocabulaire');

@@ -4,7 +4,7 @@ import { rememberChoice } from './similar.js';
 // fragment and then infer a bad tense or a missed meaning from its position.
 import { conjugate } from './conjugate.js';
 import { TENSES } from './verbs.js';
-import { resolveVerb } from './verb-roster.js';
+import { resolveVerb, verbSense } from './verb-roster.js';
 import { acceptedAccent, compareAnswer } from './correction.js';
 import { sentenceCards, wordReading } from './sentence-memory.js';
 import { phraseSpans, timeDifference, timeSpans } from './word-parts.js';
@@ -24,7 +24,7 @@ const isForm=({inf,tense,person})=>resolveVerb(inf) && Object.hasOwn(TENSES,tens
   Number.isInteger(person) && person>=0 && person<5;
 const spelling=(actual,expected)=>{
   const diff=compareAnswer(actual,expected);
-  return diff.kind==='typo' || (diff.kind==='accent' && acceptedAccent(actual,expected));
+  return diff.kind==='typo';
 };
 
 // The prompt can ask about a habit with « salgo a + infinitif ». When the
@@ -41,12 +41,16 @@ export function habitModel(row,text){
 function uniqueForm(es,token){
   const {card}=wordReading({word:token.raw,before:es.slice(0,token.start),after:es.slice(token.end)});
   const verb=card && resolveVerb(card.es,card);
-  if(!verb || verb.inf===token.value)return;
+  return singleCell(verb,token.value);
+}
+
+function singleCell(verb,wanted){
+  if(!verb || verb.inf===wanted)return;
   // Syncretic forms such as caminamos need the explicit tense from a template.
   const forms=[];
   for(const tense of Object.keys(TENSES)){
     conjugate(verb,tense).forEach((surface,person)=>{
-      if(surface===token.value)forms.push({inf:verb.inf,tense,person});
+      if(surface===wanted)forms.push({inf:verb.inf,tense,person});
     });
   }
   if(forms.length===1)return forms[0];
@@ -64,8 +68,17 @@ function spans(row,es,card,model){
     const label=es.slice(model[i].start,model[end-1].end);
     slots.set(i,{...info,i,end,surface:label});
   }
-  if(row.answer)insert(row.answer,{primary:true,card:row.inf?undefined:card,
-    form:row.inf && isForm(row)?row:undefined,contrasts:row.options});
+  if(row.answer){
+    // Example cards often test a verb through an inflected word (abro).
+    // A unique paradigm cell can identify a bad ending. The example alone
+    // never gives the learner an extra successful conjugation.
+    const source=card?.source || card;
+    const lemma=source?.es || row.headword;
+    const derived=!row.inf && lemma && singleCell(resolveVerb(lemma,source),signature(row.answer));
+    insert(row.answer,{primary:true,card:row.inf?undefined:card,
+      form:row.inf && isForm(row)?row:derived || undefined,
+      inferred:!!derived,lexical:!!derived,contrasts:row.options});
+  }
   for(const support of row.support || [])insert(support.surface,support);
   for(const form of [...(row.forms || []),...Object.values(row.slots || {})]){
     if(isForm(form))insert(conjugate(resolveVerb(form.inf),form.tense)[form.person],{form});
@@ -121,14 +134,21 @@ export function answerParts(row,text,card,es=row.es,st){
     const omitted=gaps.length===1 && gaps[0]>=i && gaps[0]<end;
     // In « voy a ir », the first word is itself a form of ir. Prefer
     // another complete near-future form over matching just the auxiliary.
-    const full=end-i>1 && part.form && valid?.kind!=='exact' &&
-      verbSwap(st,part.form,attempt.slice(cursor,cursor+end-i).map(t=>t.raw).join(' '));
+    const requested=part.lexical && part.card ? {...part.form,card:part.card.source || part.card} : part.form;
+    const full=end-i>1 && requested && valid?.kind!=='exact' &&
+      verbSwap(st,requested,attempt.slice(cursor,cursor+end-i).map(t=>t.raw).join(' '));
     const length=omitted ? end-i-1 : full ? end-i : valid?.words.length || end-i;
     const actual=attempt.slice(cursor,cursor+length);
     part.actual=actual.map(t=>t.raw).join(' ');
     part.kind=omitted ? (part.form && !length ? 'error' : 'unknown') : valid?.kind || (actual.length===length && spelling(part.actual,surface)?'slip':'unknown');
-    if(part.form && !omitted && part.kind!=='exact'){
-      part.swap=full || verbSwap(st,part.form,part.actual);
+    // The learner accepts missing stress marks, even when the unaccented
+    // token is also a different cell (llegó → llego). Do this before swaps.
+    if(!omitted && part.kind!=='exact' && acceptedAccent(part.actual,surface)){
+      part.kind='slip';
+      part.accent=true;
+    }
+    if(part.form && !omitted && !part.accent && part.kind!=='exact'){
+      part.swap=full || verbSwap(st,requested,part.actual);
       if(part.swap)part.kind=part.swap.kind==='uncertain'?'unknown':'error';
     }
     if(part.kind!=='exact'){
@@ -157,7 +177,16 @@ export function answerParts(row,text,card,es=row.es,st){
   const clear=cursor===attempt.length && !changes.some(p=>p.kind==='unknown');
   if(!changes.length && !clear)return;
   const target=parts.find(p=>p.primary);
-  for(const part of changes)part.review=clear?part.kind:'ignore';
+  for(const part of changes){
+    // A missing stress accent in a mixed answer cannot become a second
+    // penalty when the learner confirms a different problem.
+    part.review=clear && !part.accent?part.kind:'ignore';
+    if(part.form){
+      const sense=part.lexical && part.card ? part.card.source || part.card :
+        verbSense(st || {},resolveVerb(part.form.inf));
+      if(sense)part.meaning=sense;
+    }
+  }
   return {es,fr:row.fr,parts,changes,target,clear,aligned};
 }
 
@@ -192,11 +221,19 @@ export function applyParts(st,plan,{repairs,assisted=false,dialogue=false,helped
       // promote an inferred verb, a choice, or a sentence seen with help.
       if(!form || part.inferred || !clear || assisted || dialogue)continue;
     } else if(!review || review==='ignore')continue;
-    const key=form?formKey(form):card?keyFor(card.source || card):null;
+    if(part.accent)continue;
+    const meaning=part.meaning || (form && helped?.size && verbSense(st,resolveVerb(form.inf)));
+    if(meaning && helped?.has(keyFor(meaning)))continue;
+    const lexical=part.swap?.target || (review==='meaning' && meaning);
+    const key=lexical?keyFor(lexical):form?formKey(form):card?keyFor(card.source || card):null;
     if(key && (seen.has(key) || helped?.has(key)))continue;
     if(key)seen.add(key);
     if(part.swap){
       if(review==='error')recordSwap(st,part.swap,{assisted,helped});
+      continue;
+    }
+    if(review==='meaning' && meaning){
+      if(!assisted)recordWord(st,meaning,'miss');
       continue;
     }
     if(form && (review==='error' || part.kind==='exact')){
@@ -220,14 +257,18 @@ export function showParts(parent,plan){
   tip.textContent=plan.clear?'Ajuste les points à revoir.':'Choisis les points à revoir.';
   box.append(tip);
   for(const part of plan.changes){
-    if(!part.repair && !part.card && !part.form)continue;
+    if(part.accent || (!part.repair && !part.card && !part.form))continue;
     const label=document.createElement('label');
     const word=document.createElement('span');
     word.lang='es';
     word.textContent=part.surface;
     if(part.swap)word.textContent+=' · '+swapNote(part.swap);
     const select=document.createElement('select');
-    for(const [key,name] of [['ignore','Ignorer'],['slip','Petite faute'],['error','À revoir']])
+    const distinguish=part.meaning && !part.swap;
+    if(distinguish)word.textContent+=' · '+part.meaning.fr;
+    const choices=[['ignore','Ignorer'],['slip','Petite faute'],['error',distinguish?'Conjugaison':'À revoir']];
+    if(distinguish)choices.push(['meaning','Sens du verbe']);
+    for(const [key,name] of choices)
       select.add(new Option(name,key));
     function paint(){
       part.review=select.value;

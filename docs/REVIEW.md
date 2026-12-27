@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.69.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.70.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -349,3 +349,9 @@ Each request counts once. Live means available in the installed release. Preview
 - **R188 · Live · Optional pause for ✓✓** — Enable the pause in Réglages → Pratique → Rappels par mot. Mark numbers ✓✓ and a less certain colour ✓. Check only the second returns on schedule. An actual miss should reopen practice even for a paused number.
 - **R189 · Live · Keep my place** — In Mes mots filter seen words to scores below 50%, use Voir plus, then check several words. More rows should move into reach at the same height, with earlier pages still loaded.
 - **R190 · Live · Lexique tiles** — Scroll to the last four categories in dark mode. Check their labels, tap each, return and try each of the four Thèmes croisés below them.
+
+## Practice and feedback · 1.70.0
+
+- **R191 · Live · Everyday Spanish** — In Lexique search for acabo de, quiero decir or me parece que. Open the unit, listen and try recalling it. Check that the French cue and Spanish example teach the same use.
+- **R192 · Live · Make room to move on** — In Mots miss the same remaining word twice with other work available. Try Suite or reopen Mots. Check that new work is available and the missed word can still be reviewed. Check a filtered lesson without leaving your chosen themes.
+- **R193 · Live · Meaning or ending** — For ¿Cuándo vuelves a Cali? try Cuando llegas a Cali. Look for the contrast in Mots proches and check that cuándo and the conjugation stay protected. On a missed verb, try choosing Sens du verbe instead of Conjugaison.

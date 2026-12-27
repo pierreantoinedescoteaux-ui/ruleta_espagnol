@@ -57,6 +57,9 @@ export function releaseIndex(){
       record.sourceKey=JSON.stringify([es,source,'p']);
     }
   }
+  for(const {unit,rows} of read('conversation-bridge')){
+    for(const row of rows)register(row,'conversation-bridge',unit,'rumbo-170-bridge');
+  }
   return index;
 }
 

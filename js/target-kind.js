@@ -13,7 +13,9 @@ const norm = s => s.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '
 const article = /^(?:el|la|las|los|un|una|unos|unas) /;
 const frenchArticle = /^(?:le|la|l|les|un|une|des) /;
 // Grammatical type and the size of the learning target are independent.
-export function classify(es, pos) {
+export function classify(es, pos, frame=false) {
+  // Author-reviewed patterns like « creo que » can contain a finite verb.
+  if(frame && pos==='Expression')return 'chunk';
   const label = norm(es);
   const core = pos === 'Nom' ? label.replace(article, '') : label;
   if (!core.includes(' ')) return 'word';
@@ -28,7 +30,7 @@ export function targetLabel(card) {
   const target=card.source || card;
   const {es}=target;
   const pos=target.pos || metadata(target).pos;
-  return {word:'Mot',chunk:'Expression',sentence:'Phrase'}[classify(es,pos)];
+  return {word:'Mot',chunk:'Expression',sentence:'Phrase'}[classify(es,pos,target.frame)];
 }
 
 // Match distractors to the type of answer first. Small sets can still use

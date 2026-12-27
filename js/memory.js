@@ -83,7 +83,7 @@ export function memorySnapshot(st,now=Date.now()){
       e.recognized || e.missed || e.context || e.sentenceRun || fromForm || ((!personal || original) && prior.has(key)));
     const favorite=saved.has(key);
     const known=!!(card.base ? st.settings['rule:'+card.es] : e.known);
-    const kind=classify(card.es,pos);
+    const kind=classify(card.es,pos,card.frame);
     const category=assignedCategory(data.category) || shared?.category || '';
     const family=shared?.family || data.family;
     const themes=new Set([category,family,...data.tags].filter(Boolean));
@@ -210,7 +210,7 @@ export function memoryPack(st,items,title='Mémoire'){
   const pack=practicePack({items,title,field:'memory'},'memory');
   // Small bands still support recognition. Extra labels never become
   // targets, add evidence or appear in the book or Sprint.
-  const distractors=items.length<4 ? uniqueCards.filter(c=>!c.base && classify(c.es,metadata(c).pos)!=='sentence') : [];
+  const distractors=items.length<4 ? uniqueCards.filter(c=>!c.base && classify(c.es,metadata(c).pos,c.frame)!=='sentence') : [];
   return {...pack,artId:'theme-9',practiceItems:items,reviewOnly:true,distractors,
     priority:card=>reviewPriority(st,card)};
 }

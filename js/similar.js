@@ -2,6 +2,7 @@
 // Use the original bilingual cards (including local additions) throughout.
 import { pairLimit } from './word-evidence.js';
 import { uniqueCards } from './catalog.js';
+import { metadata } from './taxonomy.js';
 import { choiceDeck } from './target-kind.js';
 import { keyFor } from './stars.js';
 import { evidenceFor, resting, reviewPriority } from './review.js';
@@ -12,6 +13,7 @@ const bare=text=>clean(text).normalize('NFD').replace(/\u0301/g,'').normalize('N
 const valid=s=>s.length>=3 && s.length<=32 && /^[a-zñü]+$/u.test(s);
 // A three-letter difference is useful on a long word, nonsense on "sol".
 // Ordinary spelling tolerance already handles a missing acute accent.
+const comparableWord=s=>s==='ir' || valid(s);
 const budget=n=>n>=9 ? 3 : n>=6 ? 2 : 1;
 export function distance(a,b){
   const n=a.length,m=b.length;
@@ -46,7 +48,7 @@ function groupPool(st,inventory,skip,now){
   for(const {card,kind,pos,seen} of inventory){
     if(kind!=='word' || pos==='Verbe conjugué' || card.base || !card.fr || card.contextOnly || skip.has(keyFor(card)))continue;
     const text=bare(card.es);
-    if(!valid(text))continue;
+    if(!comparableWord(text))continue;
     const e=evidenceFor(st,card);
     pool.push({card,text,seen,pos,eligible:!resting(st,card,now) && (!e.known || e.missed),priority:seen?reviewPriority(st,card,now):0});
   }
@@ -64,7 +66,7 @@ function findPair(st,pool){
   const lookup=new Map(pool.map(row=>[keyFor(row.card),row]));
   for(const [expected,actual] of st.confusions){
     const anchor=lookup.get(expected),peer=lookup.get(actual);
-    if(!anchor?.seen || !anchor.eligible || !peer || !safePair(anchor.card,peer.card))continue;
+    if(!anchor?.seen || !anchor.eligible || !peer || !safePair(anchor.card,peer.card,true))continue;
     const cards=[anchor.card,peer.card];
     return {personal:true,seen:1+Number(peer.seen),cards,targets:peer.eligible?cards:[anchor.card]};
   }
@@ -143,11 +145,11 @@ export function similarGroup(st,inventory,skip=new Set(),now=Date.now()){
 let index;
 function lookup(raw,local=[]){
   const text=raw.trim().toLowerCase().normalize('NFC');
-  if(!valid(bare(text)))return;
+  if(!comparableWord(bare(text)))return;
   if(!index){
     index=new Map();
     for(const c of uniqueCards){
-      if(!c.fr || c.base || c.contextOnly || !valid(bare(c.es)))continue;
+      if(!c.fr || c.base || c.contextOnly || !comparableWord(bare(c.es)))continue;
       for(const k of new Set([clean(c.es),c.es.trim().toLowerCase().normalize('NFC')])){
         if(!index.has(k))index.set(k,new Map());
         index.get(k).set(keyFor(c),c);
@@ -163,9 +165,20 @@ function lookup(raw,local=[]){
   const choices=exact.size?exact:bareRows;
   if(choices.size===1)return [...choices.values()][0];
 }
-function safePair(a,b){
+// An observed substitution is stronger evidence than visual resemblance.
+// Keep automatic lookalikes and arbitrary guesses spelling-based. A real
+// pair can also contrast two verbs, or peers in a single vocabulary class.
+function related(a,b){
+  const x=metadata(a),y=metadata(b);
+  return x.pos===y.pos && (['Verbe','Numéral'].includes(x.pos) ||
+    (x.category && x.category!=='Autres mots' && x.category===y.category &&
+    ['Nom','Adjectif','Adverbe'].includes(x.pos)));
+}
+function safePair(a,b,observed=false){
   return !!(a && b && a.fr && b.fr && !a.base && !b.base && !a.contextOnly && !b.contextOnly &&
-    Number.isFinite(distance(bare(a.es),bare(b.es))) && comparable(a,b) &&
+    comparableWord(bare(a.es)) && comparableWord(bare(b.es)) && bare(a.es)!==bare(b.es) &&
+    (Number.isFinite(distance(bare(a.es),bare(b.es))) || observed && related(a,b)) &&
+    comparable(a,b) &&
     choiceDeck([a],{},x=>x).alternatives(b).length);
 }
 
@@ -173,7 +186,7 @@ function safePair(a,b){
 // invented recall for the other word. Rechecked against current data on use.
 export function rememberPair(st,target,actual){
   const a=target?.source || target, b=actual?.source || actual;
-  if(!safePair(a,b))return;
+  if(!safePair(a,b,true))return;
   const pair=[keyFor(a),keyFor(b)];
   if(pair[0]===pair[1] || !pair.every(id=>typeof id==='string' && id.length>0 && id.length<=512))return;
   const rest=(st.confusions || []).filter(([x,y])=>x!==pair[0] || y!==pair[1]);
@@ -182,7 +195,7 @@ export function rememberPair(st,target,actual){
 }
 export function rememberChoice(st,target,text){
   const card=target?.source || target;
-  if(!text || !card || !Number.isFinite(distance(bare(text),bare(card.es))))return;
+  if(!text || !card || !comparableWord(bare(text)))return;
   return rememberPair(st,card,lookup(text,st.notebook?.cards));
 }
 export function contrastNote(input,expected,cards){

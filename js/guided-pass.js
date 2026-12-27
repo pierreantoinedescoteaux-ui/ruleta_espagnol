@@ -78,7 +78,7 @@ export function selectBatch(st,{cards,pace=4,priority}, {recent=[],lastScore,now
   const maxFresh=Math.min(fresh.length,seen.length?size-1:size);
   const quota=onlyReview ? 0 : Math.min(maxFresh,Math.max(size-seen.length,target));
   const reviews=reviewMix(seen,{
-    size:size-quota,weak,due,random,
+    size:size-quota,weak,due,dueAt:c=>reviewDate(st,c),random,
     // Cooldown lowers priority but cannot qualify a new word for a
     // retention check. Only the retained band crosses the 70-point cutoff.
     strength:c=>memoryBand(st,c,now)===3 ? 90 : Math.min(69,75-reviewPriority(st,c.source || c,now)*8)
