@@ -26,7 +26,7 @@ A city organizes the path. A unit opens one current topic or verb skill. The map
 
 The map counts one medal per unit at the highest earned level. The city header counts the main path. Additional irregulars have their own subtotal. Supplementary skills remain selectable at any time. The next suggestion prioritizes the main path and lower medals, then follows the order of the units. No level or XP is awarded by browsing.
 
-Run `node scripts/unit-path.mjs --all` to inspect order and destinations. [The route](../js/unit-path.js) combines a curated starting order and preparation links with a score for additions. A new topic uses its size and identified verb forms. A new irregular cell follows its regular family in the corresponding tense. Keep immutable catalog IDs, append new topics and move their display order independently. A new topic does not erase another topic’s award. Check a fresh and an existing profile. Read the resulting order for sense before adding new cities. The score is a suggestion, and no unit is locked.
+Run `node scripts/unit-path.mjs --all` to inspect order and destinations. [The route](../js/unit-path.js) combines a curated starting order and preparation links with a score for additions. Since 1.76, [new topics](CURRICULUM-PLACEMENT.md) use subject, difficulty, size, context and preparation. Unlisted grammar lessons receive a suggested position too. A new irregular cell follows its regular family in the corresponding tense. Keep immutable catalog IDs, append new topics and move their display order independently. A new topic does not erase another topic’s award. Check a fresh and an existing profile. Read the resulting order for sense before adding new cities. The score is a suggestion, and no unit is locked.
 
 ## Add a word
 

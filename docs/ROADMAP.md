@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.76.0 · R209–210** · [Automatic placement](CURRICULUM-PLACEMENT.md) for tiers, grammar and map chapters. During the next real content wave inspect prerequisite order and the first 20 words of each new book before adjusting any scoring weights.
+
 **1.75.0 · R207–208** · [A trip during practice](TOUR.md). The painted chiva carries souvenirs through the six existing cities. Before building another region, check how often the bus draws attention away from an answer, whether the first stop arrives at a satisfying time and whether a second circuit is worth replaying.
 
 **1.74.0 · R203–206** · [Grammar on the path](GRAMMAR-PATH.md). Next, compare the two replies in real use. Prioritize verified gaps in acceptable paraphrases and a small set of new, genuinely different situations before adding more controls.

@@ -1,6 +1,12 @@
 # Resume Ruleta
 
-**[Rumbo 1.75.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R207–208](REVIEW.md#la-chiva--1750) · App `2d7d357`, legacy backup test `f28ef01`. [Full run](test-runs/2026-12-27T054244Z-full.md) and [backup recheck](test-runs/2026-12-27T054356Z-focused.md) cover 162 code suites and 103 mobile browser flows. [Release and recovery](DELIVERY.md#rumbo--1750).
+**[Rumbo 1.76.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R209–210](REVIEW.md#curriculum-placement--1760) · App `ea53c22`. [Full run](test-runs/2026-12-27T062414Z-full.md) passed 163 code suites and 103 mobile browser flows. [Verification and recovery](DELIVERY.md#rumbo--1760).
+
+**Next import** · [Check automatic placement](CURRICULUM-PLACEMENT.md) with `node scripts/unit-path.mjs --unit <id>`. All 249 stops and 2,720 book placements have been checked. Keep starter lists for reviewed dialogue roles. Continue from the [lexical review](LEXICAL-REUSE.md) for the next content decision.
+
+**Try on a phone** · In Carte look at En ville, especially object pronouns followed by the combined pronoun rule and the menu sequence before ordering. Check an existing medal after a topic changes chapter.
+
+**[Previous 1.75.0 · La chiva](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R207–208](REVIEW.md#la-chiva--1750) · App `2d7d357`, legacy backup test `f28ef01`. [Full run](test-runs/2026-12-27T054244Z-full.md) and [backup recheck](test-runs/2026-12-27T054356Z-focused.md) cover 162 code suites and 103 mobile browser flows. [Release and recovery](DELIVERY.md#rumbo--1750).
 
 **On a phone** · [La chiva](TOUR.md). From Mots, earn 15 new XP and collect the drum. Check if the bus is pleasant in lessons and if a night trip feels worth another visit. The time between stops is a first estimate. The prior [lexical review](LEXICAL-REUSE.md) remains the next independent content task.
 

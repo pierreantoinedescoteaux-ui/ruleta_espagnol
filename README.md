@@ -1,5 +1,7 @@
 # Ruleta · Spanish practice for French speakers
 
+**[Rumbo 1.76.0 · Curriculum placement](docs/CURRICULUM-PLACEMENT.md)** · New subjects find a chapter and new cards enter an appropriate tier while saved progress stays intact.
+
 **[Rumbo 1.75.0 · La chiva](docs/TOUR.md)** · Earn souvenirs on a six-city trip, change the paint and hear a line of Spanish at each night stop.
 
 **[Rumbo 1.74.0 · Grammar on the path](docs/GRAMMAR-PATH.md)** · Six new lessons, a second conversation for each adaptive pattern, custom pace and exact resume.

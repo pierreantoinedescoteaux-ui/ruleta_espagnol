@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R209–210 phone check.** Compare a familiar book with its prior tiers and medals, then follow the menu and object pronoun sequences in En ville. Confirm that the new chapter order works for a returning learner as well as a beginner.
+
 **R207–208 phone check.** [La chiva](TOUR.md) runs alongside XP practice. Take a word lesson to Cartagena, attach the drum, and listen to a night line later. Check whether the lane is enjoyable or distracting on a real phone. Hold extra routes and currencies until then.
 
 **R203–206 phone check.** Leave after the first answer in a question lesson. Try Reprendre, select a custom pace and compare two mini-dialogues across days. [Routes](GRAMMAR-PATH.md).

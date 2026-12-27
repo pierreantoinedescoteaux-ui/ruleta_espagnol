@@ -1,5 +1,9 @@
 # How Ruleta chooses the next exercise
 
+## Curriculum placement · 1.76.0
+
+[Placement rules and estimates](CURRICULUM-PLACEMENT.md) decide when a new card appears and where a new unit belongs. Existing book snapshots, exercise scores and medals remain independent. Every release checks all map stops and all topic tiers.
+
 ## Optional travel · 1.75.0
 
 [La chiva](TOUR.md) reads the same XP earned during practice. Lifetime XP unlocks paint. New XP moves the bus with no spending. The first souvenir takes 15 new XP, the next ones 40 apiece. Six stops unlock a night tour. A cosmetic choice cannot change a lesson, score or recall interval. The [projection](../js/tour.js) and [display](../js/chiva.js) are independent.
