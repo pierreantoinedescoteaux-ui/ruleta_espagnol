@@ -4094,7 +4094,12 @@ def batch_orders(page,url):
         page.wait_for_selector('.subject-home')
         page.click('.lobby-talk')
         page.wait_for_selector('.scenario-list')
-        assert page.locator('.scenario-list [data-scenario^="'+topic+'-"]').count()==3
+        # Keep all three specialist exchanges beside the six shared ones.
+        entries=page.locator(f'.scenario-list [data-scenario^="{topic}-"]')
+        assert entries.count()==9
+        ids={row.get_attribute('data-scenario') for row in entries.all()}
+        assert {f'{topic}-{name}' for name in ('order','change','correct')} <= ids
+        assert len([key for key in ids if key.startswith(topic+'-task-')])==6
         page.click('[data-scenario="'+topic+'-'+level+'"]')
         enter_dialogue(page)
         page.wait_for_selector('.free-round .exchange-choices-toggle')
@@ -5974,17 +5979,20 @@ def grammar_path(page,url):
         page.click('.rule-room .quiz-next')
     assert page.locator('.rule-room [data-stage=choice]').count()==1
     page.click('.rule-room header [aria-label=Fermer]')
+    page.wait_for_function('history.state?.layer==null')
     page.wait_for_selector('#global-query')
     page.fill('#global-query','de mémoire me gusta')
     page.locator('#search-content button').first.click()
     page.wait_for_selector('.rule-room [data-stage=recall]')
     page.click('.rule-room header [aria-label=Fermer]')
+    page.wait_for_function('history.state?.layer==null')
     page.wait_for_selector('#global-query')
     page.fill('#global-query','dialogue se lo')
     page.locator('#search-content button').first.click()
     page.wait_for_selector('.rule-room [data-stage=exchange]')
     assert page.locator('.rule-room').evaluate('d=>d.scrollWidth<=d.clientWidth+1')
     page.click('.rule-room header [aria-label=Fermer]')
+    page.wait_for_function('history.state?.layer==null')
     page.wait_for_selector('#global-query')
     page.fill('#global-query','quiz ser vs estar')
     page.locator('#search-content button').first.click()
