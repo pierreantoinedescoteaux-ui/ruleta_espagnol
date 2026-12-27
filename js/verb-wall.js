@@ -8,7 +8,7 @@ import { multiSelect } from './verb-filters.js';
 const label=c=>c.irregular?c.inf:'-'+c.ending.toUpperCase();
 const tenseName=c=>({pret:'Passé terminé'}[c.tense] || TENSES[c.tense].fr.replace(/^./,s=>s.toUpperCase()));
 const due=c=>c.people.some(p=>p.due);
-const priority=c=>c.weak?0:due(c)?1:c.seen && !c.ready?2:!c.seen?3:c.score<100?4:5;
+const priority=c=>c.weak || c.repair?0:due(c)?1:c.seen && !c.ready?2:!c.seen?3:c.score<100?4:5;
 const order=(a,b)=>priority(a)-priority(b) || a.score-b.score;
 const byTense=(a,b)=>Object.keys(TENSES).indexOf(a.tense)-Object.keys(TENSES).indexOf(b.tense);
 
@@ -32,8 +32,8 @@ export function wallGroups(board,known=new Set(),suggested=[],reviewShare=25) {
   }
   // A successful learner should still see a new path when one remains.
   const regular=[...families.values()];
-  const next=[...board.values()].sort((a,b)=>order(a,b) || a.irregular-b.irregular || byTense(a,b));
-  const chosen=suggested.map(id=>board.get(id)).filter(c=>c && !c.ready);
+  const next=[...board.values()].filter(c=>!c.skipIntro).sort((a,b)=>order(a,b) || a.irregular-b.irregular || byTense(a,b));
+  const chosen=suggested.map(id=>board.get(id)).filter(c=>c && !c.skipIntro && !c.ready);
   const fresh=next.find(c=>!c.seen);
   if(fresh && !chosen.length && (reviewShare===0 || reviewShare===10))chosen.push(fresh);
   const suggestions=[...new Set([...chosen,...next])].slice(0,3);
@@ -70,7 +70,7 @@ function ring(card) {
   return el;
 }
 
-export function showWall(host,st,board,{title,study,compose,suggested,startRegular,startVerb,review,preferred,next,playRegular}) {
+export function showWall(host,st,board,{title,study,compose,suggested,startRegular,startVerb,review,preferred,next,playRegular,editStart}) {
   const known=new Set(memorySnapshot(st).verbs);
   const {regular,active,unseen,suggestions}=wallGroups(board,known,suggested,st.settings.reviewShare);
   function header(name,back) {
@@ -133,7 +133,9 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
     b.append(node('b',null,(isException?c.inf+' · ':'')+tenseName(c)));
     const bar=node('span','tense-meter');
     bar.style.setProperty('--filled',c.score+'%');
-    b.append(bar,node('span','row-score',c.score+' %'),node('span','arrow','›'));
+    if(c.skipIntro && !c.seen)b.append(node('span','known-label','Familier'));
+    else b.append(bar,node('span','row-score',c.score+' %'));
+    b.append(node('span','arrow','›'));
     return b;
   }
   function detail(card) {
@@ -141,7 +143,7 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
     const here=()=>detail(card);
     const {cells,exceptions}=card;
     const [first]=cells;
-    const fresh=cells.find(c=>!c.seen);
+    const fresh=cells.find(c=>!c.seen && !c.skipIntro);
     const studied=cells.filter(c=>c.seen).sort(order);
     const actions=node('div','verb-actions');
     if (fresh) actions.append(button('learn-next','Apprendre · '+tenseName(fresh),()=>lesson(fresh,here)));
@@ -186,8 +188,6 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
         node('b',null,label(c)+' · '+tenseName(c)),node('span','arrow','›'));
       choices.append(b);
     }
-    const ideas=node('details','verb-ideas');
-    ideas.append(node('summary',null,'Autres séances conseillées'),choices);
     host.append(options,node('h3',null,'Verbes réguliers'),tileGrid(regular));
     regularTools(home);
     host.append(node('h3',null,'Verbes irréguliers'));
@@ -202,9 +202,16 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
       more.append(node('summary',null,'À découvrir · '+unseen.length),tileGrid(unseen,true));
       host.append(more);
     }
-    const custom=toolsFor('Séance sur mesure','verb-custom');
-    custom.append(button('compose','Choisir mes verbes et mes temps  ›',()=>compose(home)),
-      button('open-uses','Verbes en contexte  ›',()=>import("./independent-ui.js").then(m=>m.openObjectives(st,true))),ideas);
+    const custom=toolsFor('Mes acquis et options','verb-custom');
+    const marks=[...board.values()].filter(c=>c.familiar).length;
+    custom.append(button('verb-start','Indiquer mes acquis'+(marks?' · '+marks:'')+'  ›',editStart),
+      button('compose','Choisir mes verbes et mes temps  ›',()=>compose(home)),
+      button('open-uses','Verbes en contexte  ›',()=>import("./independent-ui.js").then(m=>m.openObjectives(st,true))));
+    if(suggestions.length){
+      const ideas=node('details','verb-ideas');
+      ideas.append(node('summary',null,'Autres séances conseillées'),choices);
+      custom.append(ideas);
+    }
     host.insertBefore(custom,options.nextSibling);
   }
   home();

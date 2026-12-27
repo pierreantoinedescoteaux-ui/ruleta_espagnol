@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Rumbo 1.67.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Rumbo 1.68.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -108,7 +108,7 @@ The original first-review checks still apply. A guided pass may use a sentence f
 | R68–70 · Navigation | Explore another tier without losing the guided batch. Return one layer at a time. Find study, adaptive review, available conversations and level filters in one unit. |
 | R71–74 · Memory | Review by word history, add new words before mastery, retry one identifiable missed part and see the intake rate. |
 
-[Check each feature](REVIEW.md#third-phone-review--ritmo-1440). R75–77 are future work. Phone recognition and gestures still need device feedback.
+[Check each feature](REVIEW.md#third-phone-review--ritmo-1440). R75 is available in Verbes. R76–77 are future work. Phone recognition and gestures still need device feedback.
 
 ## Feedback and content quality · R78–82
 
@@ -120,9 +120,7 @@ The original first-review checks still apply. A guided pass may use a sentence f
 
 ## Onboarding ideas
 
-Both ideas are saved for later. Neither is part of this release.
-
-**R75 · Verb catch-up could come first.** An existing learner could mark familiar regular families and tenses, select some or all irregular verbs, or say “unsure”. Preview the proposed changes and keep measured strengths, weak points and real recall history. This can stand alone.
+**R75 · [Verb catch-up](VERB-CATCHUP.md) · 1.68.0.** Select one or all regular families per tense and individual or grouped irregular forms. Leave uncertain skills clear. Preview the automatic next lesson, adjust, save, undo and optionally test the three families. A shortcut cannot earn scores, medals or independent recall. Keep measured difficulties eligible and resume interrupted drills before taking a new suggestion.
 
 **R77 · Before a friends-and-family trial, give new learner onboarding its own design session.** Preserve these examples for that discussion.
 

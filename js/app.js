@@ -32,7 +32,7 @@ import { setupSearch } from './search.js';
 import { goals, route as venueOrder } from './route-plan.js';
 import { endingHint, verbButton } from './verb-sheet.js';
 import { readPlace, guidance, venueArt } from './lesson.js';
-import { verbPlan, compareFamilies, openDrill, drillDeck, focus, focusPool, needsPrimer, drillOutcome, regularPlan, reviewPlan } from './drill.js';
+import { continueDrill, verbPlan, compareFamilies, openDrill, drillDeck, focus, focusPool, needsPrimer, drillOutcome, regularPlan, reviewPlan } from './drill.js';
 import { rememberChoice } from './similar.js';
 import { roulettePrompt, showInfinitive, supplyInfinitive, rouletteSwap, frenchMiss, attemptsForm, scoreRoulette } from './roulette-recall.js';
 import { cheer, recordings } from './rewards.js';
@@ -386,6 +386,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       $('track').append(dot);
     }
   }
+  document.addEventListener('verb-start-changed',renderNext);
   function renderNext(){
     showPath(st,persist);
     const previous=st.settings.lastGoal;
@@ -436,6 +437,10 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     if(goal?.kind==='drill' && Object.hasOwn(focus,goal.tense) &&
         ['ar','er','ir','all'].includes(goal.ending) &&
         focusPool(goal.tense,goal.irregular,goal.ending,st).length){
+      if(!goal.round && !goal.assessment && goal.skills?.length && Array.isArray(st.settings.familiarSkills) && st.settings.familiarSkills.length){
+        const next=continueDrill(st);
+        return showGoal(next.title,topicArt('theme-7'),()=>repeatDrill(next),'Continuer');
+      }
       const {tense,irregular,ending}=goal;
       const family=ending==='all'?'':' · -'+ending.toUpperCase();
       const extra=Array.isArray(goal.skills)?{skills:goal.skills,title:goal.title,focusInf:goal.focusInf,assessment:goal.assessment}:{};

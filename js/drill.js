@@ -2,12 +2,13 @@ import { tagFeedback } from './feedback.js';
 import { verbButton, verbPage, tableExample, familyTable, regularRules, regularModels as models } from './verb-sheet.js';
 export { regularColumns } from './verb-sheet.js';
 import { attemptsForm, readyForFrench } from './roulette-recall.js';
+import { editVerbStart } from './verb-start.js';
 import { showWall } from './verb-wall.js';
 import { SUBJECTS, TENSES } from './verbs.js';
 import { roster,catalogVerbs } from './verb-roster.js';
 import { verbProgress, formPattern as pattern } from './verb-progress.js';
 import { family } from './conjugate.js';
-import { weakItems, itemKey } from './store.js';
+import { save, weakItems, itemKey } from './store.js';
 import { roundLength } from './rounds.js';
 import { reviewMix } from './practice-plan.js';
 
@@ -38,10 +39,31 @@ const irregularTenses=tenses.filter(t=>t!=='irA');
 
 export function skillBoard(st,read=verbProgress(st)) {
   const cells=new Map();
-  const add=cell=>cells.set(cell.id,cell);
+  // A personal shortcut only affects suggestions. Never infer scores,
+  // readiness, medals, lexicon knowledge or due dates from a declaration.
+  const marks=st?.settings?.familiarSkills;
+  const familiar=new Set(Array.isArray(marks)?marks:[]);
+  const add=cell=>{
+    if(familiar.has(cell.id)){
+      cell.familiar=true;
+      cell.skipIntro=!cell.weak;
+    }
+    cells.set(cell.id,cell);
+  };
   for (const tense of tenses) for (const inf of Object.values(models)) add(read(inf,tense));
   for (const v of drillVerbs(st)) for (const tense of irregularTenses) {
     if (pattern(v,tense).irregular) add({...read(v.inf,tense),card:v});
+  }
+  // A later correct "cantas" can establish transfer but cannot repair
+  // "hablas". Keep the exact key even for a regular person of tener.
+  if(familiar.size){
+    for(const {v,tense,f,record} of seenForms(st)){
+      if(record.g===3)continue;
+      const cell=cells.get(read(v.inf,tense,f)?.id);
+      if(!cell?.familiar || (cell.repair && cell.repair.grade<=record.g))continue;
+      cell.skipIntro=false;
+      cell.repair={inf:v.inf,tense,f,grade:record.g};
+    }
   }
   return cells;
 }
@@ -66,10 +88,41 @@ export function regularPlan(selection,assessment=false,ending='all') {
 // A previous 14/15 remains useful even after a reload or a backup import.
 function unfinished(board,tense){
   const cells=regularIds(tense).map(id=>board.get(id));
-  return cells.some(c=>!c.ready) || cells.reduce((n,c)=>n+c.recalled,0)<14;
+  const remaining=cells.filter(c=>!c.skipIntro);
+  return remaining.some(c=>!c.ready || c.repair || (c.familiar && c.weak)) ||
+    remaining.reduce((n,c)=>n+c.recalled,0)<5*remaining.length-1;
 }
 export function suggestedTense(board) {
   return path.find(tense=>unfinished(board,tense)) || path[0];
+}
+
+// Apply preferences only to automatic offers. An explicit tap on a
+// family, a test or a review still uses exactly the requested selection.
+function offer(plan,board){
+  if(!plan?.skills || plan.assessment)return plan;
+  const keep=plan.skills.filter(id=>!board.get(id)?.skipIntro);
+  if(keep.length===plan.skills.length)return plan;
+  if(!keep.length)return;
+  const groups=new Map();
+  for(const id of keep){
+    const c=board.get(id);
+    if(!groups.has(c.tense))groups.set(c.tense,[]);
+    groups.get(c.tense).push(c.irregular?c.inf:'-'+c.ending.toUpperCase());
+  }
+  const title=[...groups].map(([t,labels])=>labels.join(' / ')+' · '+focus[t][0]).join(' · ');
+  return {...plan,skills:keep,title};
+}
+
+function autoLesson(st,board){
+  const next=path.find(tense=>unfinished(board,tense));
+  if(next)return offer(regularPlan(next),board);
+  const pending=[...board.values()].filter(c=>c.irregular && !c.skipIntro && (!c.ready || c.weak || c.repair));
+  const exception=pending.find(c=>c.tense==='pres');
+  if(exception)return verbPlan(st,exception.inf,exception.tense);
+  const advanced=tenses.find(tense=>unfinished(board,tense));
+  if(advanced)return offer(regularPlan(advanced),board);
+  if(pending.length)return verbPlan(st,pending[0].inf,pending[0].tense);
+  return reviewPlan(st) || regularPlan('pres',true);
 }
 
 // The result screen remembers the next lesson after a successful round.
@@ -81,14 +134,10 @@ export function continueDrill(st,board=skillBoard(st)){
       tenses.includes(goal.tense) && ['ar','er','ir','all'].includes(goal.ending) &&
       (!goal.focusInf || roster(st).all.has(goal.focusInf)) && typeof goal.title==='string'){
     const {tense,ending,irregular,skills,focusInf,title}=goal;
-    return {tense,ending,irregular,skills,focusInf,title};
+    const planned=offer({tense,ending,irregular,skills,focusInf,title},board);
+    if(planned)return planned;
   }
-  const next=path.find(tense=>unfinished(board,tense));
-  if(next)return regularPlan(next);
-  const exception=[...board.values()].find(c=>c.irregular && c.tense==='pres' && !c.ready);
-  if(exception)return verbPlan(st,exception.inf,exception.tense);
-  const advanced=tenses.find(tense=>unfinished(board,tense));
-  return advanced ? regularPlan(advanced) : reviewPlan(st);
+  return autoLesson(st,board);
 }
 
 export function verbPlan(st,inf,tense) {
@@ -102,6 +151,19 @@ export function verbPlan(st,inf,tense) {
 export function nextDrill(st,plan) {
   if(plan.resume || plan.reviewAll || !plan.skills?.length)return;
   const board=skillBoard(st);
+  // Bypass a whole marked tense on the same route before changing verbs.
+  // afterLesson only returns unmarked candidates outside the core sequence.
+  let current=plan;
+  for(let i=0;i<path.length;i++){
+    const next=afterLesson(st,current,board);
+    if(!next)return;
+    const target=offer(next,board);
+    if(target)return target;
+    current=next;
+  }
+}
+
+function afterLesson(st,plan,board){
   const cells=plan.skills.map(id=>board.get(id)).filter(Boolean);
   if(!cells.length)return;
   const first=cells[0], next=path[path.indexOf(first.tense)+1];
@@ -116,7 +178,7 @@ export function nextDrill(st,plan) {
     }
   }
   // After the core sequence, prefer a different verb that still needs work.
-  const candidates=[...board.values()].filter(c=>c.irregular && c.tense==='pres' &&
+  const candidates=[...board.values()].filter(c=>c.irregular && !c.skipIntro && c.tense==='pres' &&
     c.inf!==plan.focusInf && !cells.some(current=>current.inf===c.inf));
   candidates.sort((a,b)=>Number(b.weak)-Number(a.weak) || Number(a.ready)-Number(b.ready) ||
     Number(b.seen)-Number(a.seen) || a.score-b.score);
@@ -369,15 +431,16 @@ export function drillDeck(st,plan) {
   if (!Array.isArray(skills) || !skills.length) return practiceDeck(tense,irregular,target,ending,st,round);
   const all=drillVerbs(st), board=skillBoard(st);
   const pools=[];
-  const wanted=target && all.find(v=>v.inf===target.inf);
   for (const id of new Set(skills)) {
     const cell=board.get(id);
     if (!cell) continue;
     const {inf,tense,irregular,ending,score}=cell;
     const specific=plan.focusInf && all.find(v=>v.inf===plan.focusInf && family(v)===ending && !pattern(v,tense).irregular);
     const verbs=irregular ? all.filter(v=>v.inf===inf) : specific ? [specific] : select(all,tense,false,ending);
+    const focus=target || (!specific && !plan.assessment && cell.repair);
+    const wanted=focus && all.find(v=>v.inf===focus.inf);
     if (!irregular && wanted && family(wanted)===ending && !verbs.includes(wanted)) verbs.push(wanted);
-    const options=formOptions(verbs,cell,target,st);
+    const options=formOptions(verbs,cell,focus,st);
     // Repeat the actual weak person first. Reusing a new infinitive is
     // useful after a lapse, but it must not displace the missed form.
     for (const row of options) {
@@ -397,7 +460,7 @@ export function drillDeck(st,plan) {
         if (candidates.length) candidates[0].rank=group===french ? frenchProbeRank : 1.8;
       }
     }
-    if (options.length) pools.push({cell,options,score:cell.weak ? -1 : score,tie:Math.random()});
+    if (options.length) pools.push({cell,options,score:cell.repair || cell.weak ? -1 : score,tie:Math.random()});
   }
   if (!pools.length) {
     if (Object.hasOwn(focus,tense) && focusPool(tense,irregular,ending,st).length)
@@ -546,7 +609,8 @@ function prepare(panel,cells) {
 }
 
 export function openDrill(st,start,preset,suggested=[],saved) {
-  const dialog=document.getElementById('drill'), read=verbProgress(st), board=skillBoard(st,read);
+  const dialog=document.getElementById('drill'), read=verbProgress(st);
+  let board=skillBoard(st,read);
   const weak=weakItems(st).find(item=>Object.hasOwn(focus,item.tense));
   const request=preset?.inf ? read(preset.inf,preset.tense,preset.person) :
     !preset && weak ? read(weak.inf,weak.tense,weak.f) : null;
@@ -591,6 +655,23 @@ export function openDrill(st,start,preset,suggested=[],saved) {
     showWall(host,st,board,{title,study,compose,suggested,preferred:suggestedTense(board),
       next:next && {label:saved?.drill?'Reprendre':'Continuer',detail:(next.title || focus[next.tense]?.[0] || 'Verbes')+
         (saved?.drill?' · '+saved.n+'/'+saved.len:''),run:()=>{dialog.close();start(next,saved)}},
+      editStart:()=>editVerbStart(host,board,{
+        title,back:wall,tenseName:t=>focus[t][0],
+        nextFor:ids=>{
+          const preview=skillBoard({...st,settings:{...st.settings,familiarSkills:ids}},read);
+          return {next:saved?.drill || continueDrill(st,preview),preview};
+        },
+        interrupted:!!saved?.drill,
+        test:t=>begin(regularPlan(t,true)),
+        apply:ids=>{
+          if(!save({...st,settings:{...st.settings,familiarSkills:ids}}))return false;
+          st.settings.familiarSkills=ids;
+          board=skillBoard(st,read);
+          document.dispatchEvent(new Event('verb-start-changed'));
+          wall();
+          return true;
+        }
+      }),
       review:review ? ()=>begin(review) : null,
       playRegular:(selected,ending)=>begin(regularPlan(selected,false,ending)),
       startRegular:(selected,back,test,ending)=>test ? begin(regularPlan(selected,true)) :

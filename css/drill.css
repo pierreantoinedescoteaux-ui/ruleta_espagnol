@@ -149,3 +149,45 @@
 }
 #drill form.practice-header button.shell-back {padding-bottom:4px}
 #drill form button.corner-help{background:var(--sun);border:0;border-radius:50%;padding:0}
+
+/* Optional placement shares the verb panel's existing back stack. */
+#drill .catchup {text-align:left;padding-bottom:2px}
+#drill .catchup p {font-size:15px;line-height:1.36;margin:8px 0 14px}
+#drill :is(.catchup,.catch-notice) button {
+  font:800 15px/1.18 Nunito,sans-serif;min-height:44px;border:0;
+  background:#f8edda;color:#00695c;padding:8px 11px;border-radius:13px;box-shadow:none
+}
+#drill .catch-tabs {display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#f8edda;border-radius:17px}
+#drill .catch-tabs [aria-pressed=true] {background:white;color:var(--plum);box-shadow:0 2px 4px #7339001f}
+#drill .catchup input {width:100%;font:inherit;padding:10px 12px;min-height:46px;border-radius:14px;border:1px solid #dcc8b5;margin:12px auto 0}
+#drill .catch-row {border-bottom:1px solid #eadcc9;padding:6px 0 12px}
+#drill :is(.catch-group,.catch-notice,.catch-foot) {display:flex;align-items:center;justify-content:space-between;gap:6px}
+#drill .catch-group b {overflow-wrap:anywhere}
+#drill .catch-group button {background:transparent;font-size:14px;padding:6px}
+#drill .catch-row small {display:block;margin:-4px 0 9px;color:#75576b}
+#drill .catch-chips {display:flex;flex-wrap:wrap;gap:6px}
+#drill .catch-chips button {flex:1 1 27%;min-width:0;overflow-wrap:anywhere;border:1px solid #dfd3c5;background:white;color:var(--plum)}
+#drill .catch-choice[aria-pressed=true] {background:#b6f1df;color:#005b4e;border-color:#389f89}
+#drill .catch-choice[aria-pressed=true]::before {content:'✓ '}
+#drill .catch-choice[aria-pressed=mixed]::before {content:'− '}
+#drill .catch-foot {background:var(--cream);position:sticky;bottom:0;padding:10px 0;box-shadow:0 -6px 9px var(--cream)}
+#drill .catch-foot .catch-primary {flex:1;background:var(--sun);color:var(--plum);min-height:48px;font-size:17px}
+#drill .catch-next {display:grid;padding:14px 16px;gap:3px;background:#d8f5ed;border-radius:17px}
+#drill .catch-next small {font-weight:800;color:#00695c}
+#drill .catch-line {display:grid;border-top:1px solid #eadcc9;padding:9px 0;overflow-wrap:anywhere}
+#drill .known-label {margin-left:auto;color:#00695c}
+#drill .catch-notice {font-size:14px;flex-wrap:wrap;padding:8px 0}
+#drill .catch-notice details {width:100%}
+#drill .catch-notice summary {min-height:44px;line-height:1.35;padding:10px 0;color:#00695c}
+#drill .catch-bar {position:sticky;top:58px;background:var(--cream);z-index:1;padding:4px 0}
+#drill .catch-list button {scroll-margin-block:185px 78px}
+#drill .catchup small {line-height:1.35;letter-spacing:normal}
+#drill .catch-group {flex-wrap:wrap}
+#drill .catch-chips.exceptions button {flex:1 1 auto;max-width:100%}
+#drill .catch-tabs button {min-width:0;overflow-wrap:anywhere}
+#drill .catch-foot {z-index:2}
+#drill .catch-next {overflow-wrap:anywhere}
+@media (max-height:480px) {
+  #drill .catch-bar {position:static}
+  #drill .catch-list button {scroll-margin-top:66px}
+}

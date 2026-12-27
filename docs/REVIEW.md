@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.67.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.68.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -128,9 +128,12 @@ Each request counts once. Live means available in the installed release. Preview
 - **R73 · Live · One missing word** — In *en el grupo de corredores*, substitute only the last word twice. Listen to and practise *corredores* alone. Multiple changes, unclear meanings and verb errors use their own feedback instead.
 - **R74 · Live · Pace** — Tap the multiplier when new words remain. Watch for a change after five independent successes. Try **Annuler**. The multiplier describes the target rate of new words.
 
+### Verb catch-up · 1.68.0
+
+- **R75 · Live · Verb catch-up** — In Verbes → Mes acquis et options → Indiquer mes acquis, select the three present families and tener in one tense. Preview, save and undo, then save again and reload. Continue should bypass familiar lessons, preserve unfinished rounds and keep missed forms available without granting points.
+
 ### Later
 
-- **R75 · Requested · Verb catch-up** — Earlier candidate for existing learners. Estimate familiar families, tenses and irregular verbs, with an “unsure” option. Preserve measured progress.
 - **R76 · Requested · Sprint** — Explore timed production while retaining the option to play with choices.
 - **R77 · Requested · New learner onboarding** — Later, before inviting friends and family, run a separate design discussion. Combine an editable level estimate with concrete speaking tasks to suggest starting proficiencies. [Examples and open decisions](FEATURES.md#onboarding-ideas).
 
@@ -335,3 +338,7 @@ Each request counts once. Live means available in the installed release. Preview
 ## Recall settings · 1.67.0
 
 - **R185 · Live · Rappels par mot** — In Réglages → Pratique, set Sans coche to 3 and ✓ to 0. Open Mots and mark one new word ✓ and another ✓✓. In the lesson menu change ✓✓ to 2. Confirm the counts on the same preview. After correct answers the unmarked words need three recalls after choices, ✓ skips and ✓✓ needs two. Reopen to verify the settings. Try a guided unit and Sens des verbes, then restore 2 / 1 / 0.
+
+## Verb suggestions · 1.68.0
+
+- **R186 · Live · Exact form after catch-up** — Miss *hablas* and get *cantas* right, then mark the regular present familiar. Confirm that the preview keeps -AR for review and that practice can still start with *hablas*. Repeat with *tenemos* and *comemos* to check the regular person of an irregular verb.

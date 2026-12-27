@@ -5208,7 +5208,125 @@ def guided_checks(page,url):
     assert all(e.get('wordRun',0)+e.get('sentenceRun',0)==(3 if e.get('mastered') else 0) and not e.get('verify') for e in marked)
 
 
-CHECKS = [recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def verb_start(page,url):
+    page.set_viewport_size({'width':320,'height':680})
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+      settings:{autoMic:false,mode:'type',autoplay:false,sound:false,advanceSeconds:0}})""")
+    page.goto(url)
+    page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const {regularPlan}=await import('./js/drill.js');
+      const st=load();
+      st.settings.lastGoal={kind:'drill',...regularPlan('pres')};
+      save(st);
+    }""")
+    page.reload()
+    def state():
+        return page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+    def edit():
+        page.click('.verb-custom > summary')
+        page.click('.verb-start')
+    def fits():
+        assert page.locator('#drill').evaluate("""e=>e.scrollWidth<=e.clientWidth &&
+          [...e.querySelectorAll('.catchup button')].every(b=>b.scrollWidth<=b.clientWidth+1 && b.offsetHeight>=44)""")
+    before=state()
+    page.click('#choose')
+    edit()
+    assert page.is_disabled('.catch-primary')
+    page.locator('.catch-group button').first.click()
+    page.click('[data-mark="-ar|pret"]')
+    page.locator('.catch-tabs button').last.click()
+    fits()
+    page.add_style_tag(content='html,body {font-size:24px!important}')
+    fits()
+    page.click('.catch-list > .catch-choice')
+    page.click('.catch-list > .catch-choice')
+    page.fill('.catchup input','zzzz')
+    assert 'Aucun verbe' in page.inner_text('.catch-list')
+    page.fill('.catchup input','TENER')
+    page.click('[data-mark="tener|pres"]')
+    page.click('.catch-primary')
+    fits()
+    assert '-ER / -IR · Passé terminé' in page.inner_text('.catch-next')
+    assert not state()['settings'].get('familiarSkills')
+    page.click('#drill .wall-back')
+    assert page.get_attribute('[data-mark="tener|pres"]','aria-pressed')=='true'
+    page.click('.catch-primary')
+    page.evaluate("()=>{window.oldSet=Storage.prototype.setItem; Storage.prototype.setItem=()=>{throw Error('quota')}}")
+    page.click('.catch-primary')
+    assert page.is_visible('.catchup [role=alert]')
+    page.evaluate("()=>{Storage.prototype.setItem=window.oldSet}")
+    assert not state()['settings'].get('familiarSkills')
+    page.click('.catch-primary')
+    assert '-ER / -IR · Passé terminé' in page.inner_text('.verb-continue')
+    assert len(state()['settings']['familiarSkills'])==5
+    page.click('.catch-notice button')
+    assert 'Présent' in page.inner_text('.verb-continue')
+    assert not state()['settings']['familiarSkills']
+    edit()
+    page.locator('.catch-group button').first.click()
+    page.click('.catch-primary')
+    page.click('.catch-primary')
+    after=state()
+    for field in ('items','evidence','wordReview','dayCount','xp','total','streak','badges'):
+        assert before.get(field)==after.get(field),field
+    assert before['settings']['lastGoal']==after['settings']['lastGoal']
+    page.reload()
+    assert 'Passé terminé' in page.inner_text('#next-step')
+    page.click('#choose')
+    assert 'Passé terminé' in page.inner_text('.verb-continue')
+    page.click('.verb-continue')
+    page.wait_for_selector('#r-subj.land')
+    assert 'Passé terminé' in page.inner_text('#mission-name')
+    # A real attempt creates the resumable bookmark. Browsing alone must not.
+    page.fill('#answer','oops')
+    page.click('#type-ask [type=submit]')
+    page.click('#continue')
+    page.wait_for_selector('#r-subj.land')
+    page.click('#btn-quit')
+    page.wait_for_selector('#choose')
+    current=state()['settings']['lastGoal']['round']['current']
+    page.set_viewport_size({'width':412,'height':915})
+    page.click('#choose')
+    edit()
+    page.locator('.catch-group button').nth(1).click()
+    page.click('.catch-primary')
+    assert 'À reprendre' in page.inner_text('.catch-next')
+    page.click('.catch-primary')
+    assert state()['settings']['lastGoal']['round']['current']==current
+    page.reload()
+    page.click('#next-step')
+    page.wait_for_selector('#r-subj.land')
+    assert state()['settings']['lastGoal']['round']['current']==current
+
+
+def verb_start_repair(page,url):
+    page.goto(url)
+    page.evaluate("""async()=>{
+      const {load,grade,save}=await import('./js/store.js');
+      const st=load();
+      Object.assign(st.settings,{mode:'type',autoMic:false,autoplay:false,sound:false,advanceSeconds:0});
+      grade(st,'tener|pres|3',0);
+      st.items['tener|pres|3'].s-=500;
+      grade(st,'comer|pres|3',3);
+      save(st);
+    }""")
+    page.reload()
+    page.click('#choose')
+    page.click('.verb-custom > summary')
+    page.click('.verb-start')
+    page.locator('.catch-group button').first.click()
+    page.click('.catch-primary')
+    assert 'À revoir malgré la coche · 1' in page.inner_text('.catchup')
+    assert '-ER · Présent' in page.inner_text('.catch-next')
+    page.click('.catch-primary')
+    page.click('.verb-continue')
+    page.wait_for_selector('#r-subj.land')
+    assert page.inner_text('#r-verb b')=='tener'
+    assert page.inner_text('#r-subj b')=='nosotros'
+
+
+CHECKS = [verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():
