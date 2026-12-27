@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Rumbo 1.77.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Rumbo 1.77.1** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -407,7 +407,7 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 
 ## Practice flow · 1.77.0
 
-- R211. [One result](FEEDBACK-177.md). Hide the chiva by default including after upgrade. Keep travel and XP. Tap a round score to open and close the missed items, even after a later success. Set or remove a difficult-word reminder independently from the grade.
+- R211. [One result](FEEDBACK-177.md). Hide the chiva by default including after upgrade. Keep travel and XP. Tap a round score to open and close the missed items, even after a later success. Set or remove a difficult-word reminder independently from the grade. Hold the flag for help. Return to normal spacing after three successful due recalls by default. Allow two, five or manual removal. Reset the count after a miss or lookup.
 - R212. Recognize independently produced supporting words across French-to-Spanish replies. Exclude revealed meanings, maintain separate exact form evidence for accepted variants, preselect editable corrections, and offer comparison after a pause.
 - R213. Refill guided lessons as words are placed, respect the chosen question budget and change the rotation within the lesson. Move each word through recognition, unaided retrieval and available context. Preserve unfinished rounds across a reload and a change of length.
 - R214. Carry global ability into Bronze and show earned rims. A path lesson can continue ahead or fill a gap. A manual visit can continue in its unit. Keep the two routes distinct and allow a later deliberate review for higher medals.

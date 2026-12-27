@@ -279,7 +279,7 @@ R207 tour village @chiva @word_learning @verb_resume @grammar_practice @path_bri
 R208 tour village @chiva @village @minimal_settings @backup_edges
 R209 curriculum levels content-batch foundations @word_learning @unit_routes
 R210 curriculum unit-path rule-session next-step @unit_routes @grammar_path @seguir
-R211 continuity tour adaptive-review @unit_finish @chiva @guided_retry @recall @sprint @grammar_practice
+R211 continuity tour adaptive-review @learning_controls @word_scroll @unit_finish @chiva @guided_retry @recall @sprint @grammar_practice
 R212 accepted-answers context-attribution flow-feedback strength review @continuous_modes @targeted_progress @supporting_words
 R213 guided-pass word-lesson pace learning-controls @guided_pass @guided_retry @guided_checks @word_learning
 R214 continuity levels unit-path next-step @unit_finish @unit_routes @next_level

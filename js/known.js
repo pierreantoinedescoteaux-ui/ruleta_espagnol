@@ -46,6 +46,7 @@ export function eyeButton(st,save,item,rule=false) {
     for(const peer of document.querySelectorAll('button.word-known')){
       if(peer!==button && peer.dataset.knownKey===key)peer.onlearningchange?.();
     }
+    for(const flag of document.querySelectorAll('.word-difficult'))flag.onlearningchange?.();
   };
   return button;
 }
@@ -74,7 +75,10 @@ export function promptHelp(st,save,task,hit){
 // nothing. Opening a meaning counts once, and always replays the Spanish.
 export function studyEntry(details,st,save,item,draw){
   details.addEventListener('toggle',()=>{
-    if(details.open && !details.querySelector('.word-difficult'))details.append(difficultButton(st,save,item));
+    if(!details.open)return;
+    const button=details.querySelector('.word-difficult');
+    if(button)button.onlearningchange();
+    else details.append(difficultButton(st,save,item));
   });
   // A second tap on a verb always folds the card, even without a table.
   if(metadata(item).pos==='Verbe')details.dataset.verbEntry='';
@@ -88,23 +92,66 @@ export function studyEntry(details,st,save,item,draw){
   });
 }
 
+// A hold describes the flag without changing it. Keep the explanation in
+// the top layer so it can be read at either edge of a scrolling book.
+let activeTip;
+function flagTip(button,text){
+  activeTip?.remove();
+  const tip=document.createElement('div');
+  tip.className='flag-tip';
+  tip.setAttribute('role','status');
+  if(!button.isConnected)return;
+  if(tip.showPopover)tip.popover='manual';
+  (button.closest('dialog') || document.body).append(tip);
+  activeTip=tip;
+  tip.showPopover?.();
+  tip.textContent=text;
+  const rect=button.getBoundingClientRect();
+  const {width,height}=tip.getBoundingClientRect();
+  tip.style.left=Math.max(8,Math.min(innerWidth-width-8,rect.left+(rect.width-width)/2))+'px';
+  tip.style.top=(rect.top>height+16?rect.top-height-8:rect.bottom+8)+'px';
+  setTimeout(()=>{tip.remove();if(activeTip===tip)activeTip=null},3200);
+}
+
 export function difficultButton(st,save,item){
   const b=document.createElement('button');
   b.type='button';
   b.className='word-difficult';
+  b.innerHTML='<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21V4"/><path d="M5 5c5-5 9 4 15-1v10c-6 5-10-4-15 1Z"/></svg>';
+  let message,timer,held=false;
   function paint(){
     const e=evidenceFor(st,item);
     const flag=e.difficultSince!=null;
-    b.setAttribute('aria-pressed',String(flag));
     const paused=retired(e) || e.mastered && st.settings.pauseMastered;
-    b.textContent=flag?'✓ Difficile · '+(paused?'en pause':'rappel tous les '+pref(st.settings,'difficultDays')+' j'):'Difficile pour moi';
-    b.setAttribute('aria-label',item.es+' · '+b.textContent);
+    const days=pref(st.settings,'difficultDays'),goal=pref(st.settings,'difficultWins');
+    const delay=paused?'Rappels en pause':days===1?'Rappel chaque jour':'Rappel tous les '+days+' jours';
+    const count=goal?(e.difficultWins || 0)+'/'+goal+' rappels réussis':'Retrait manuel';
+    message=(flag?'Mot difficile':'Marquer comme difficile')+' · '+delay+(flag?' · '+count:'');
+    b.setAttribute('aria-pressed',String(flag));
+    b.setAttribute('aria-label',item.es+' · '+message);
   }
+  b.onlearningchange=paint;
+  const explain=()=>{paint();flagTip(b,message)};
+  const cancel=()=>clearTimeout(timer);
+  b.onpointerdown=event=>{
+    cancel();
+    held=false;
+    if(event.button===0)timer=setTimeout(()=>{held=true;explain()},480);
+  };
+  b.onpointerup=b.onpointercancel=b.onpointerleave=cancel;
+  b.oncontextmenu=event=>{event.preventDefault();cancel();held=true;explain()};
+  b.onfocus=()=>{if(b.matches(':focus-visible'))explain()};
+  b.onblur=()=>{cancel();activeTip?.remove()};
+  b.onkeydown=event=>{if(event.key==='Escape')activeTip?.remove()};
   b.onclick=event=>{
     event.stopPropagation();
-    setDifficult(st,item,evidenceFor(st,item).difficultSince==null);
+    cancel();
+    if(held && event.detail){held=false;return}
+    const enabled=evidenceFor(st,item).difficultSince==null;
+    setDifficult(st,item,enabled);
     save();
-    paint();
+    for(const flag of document.querySelectorAll('.word-difficult'))flag.onlearningchange?.();
+    flagTip(b,enabled?message:'Drapeau retiré · Rythme habituel');
   };
   paint();
   return b;

@@ -93,6 +93,7 @@ test('a prompted variant clears a difficult reminder only when produced unaided'
   assert.equal(applyTurn(st,task,assessTurn(task,'el coche')),'right');
   assert.ok(!dueWords(st,[card]).length);
   assert.ok(formStrength(st,card)<wordStrength(st,card));
+  assert.equal(evidenceFor(st,card).difficultWins,undefined);
   recordWord(st,card,'miss');
   assert.ok(resting(st,card));
   setDifficult(st,card,false);
@@ -111,3 +112,58 @@ test('an older active-only syllabus can advance and does not introduce its targe
   assert.ok(lesson.next() && !first.includes(lesson.next()));
   assert.equal(p.info().stages[1].days,0);
 });
+
+test('a flag retires only after independent, spaced recalls, survives backup and respects a manual hold',()=>{
+  let s=load();
+  const c=topicEntry('theme-25',s).topic.items[0],start=Date.UTC(2026,2,1,12);
+  const attempt=result=>recordWord(s,c,result,reviewDate(s,c));
+  const mark=()=>evidenceFor(s,c);
+  setDifficult(s,c,true,start);
+  const due=reviewDate(s,c);
+  recordWord(s,c,'recalled',due-1);
+  for(const result of ['seen','guided','corrected'])attempt(result);
+  assert.equal(mark().difficultWins,undefined);
+  attempt('recalled');
+  recordWord(s,c,'recalled',due+100);
+  assert.equal(mark().difficultWins,1);
+  attempt('context');
+  assert.equal(mark().difficultWins,1);
+  for(const event of ['miss','help']){
+    attempt(event);
+    assert.equal(mark().difficultWins,undefined);
+    attempt('recalled');
+    assert.equal(mark().difficultWins,1);
+  }
+  s=importData(exportData(s));
+  assert.equal(mark().difficultWins,1);
+  attempt('recalled');
+  assert.equal(mark().difficultWins,2);
+  const third=reviewDate(s,c);
+  attempt('recalled');
+  assert.equal(mark().difficultWins,undefined);
+  assert.equal(mark().difficultSince,undefined);
+  assert.ok(reviewDate(s,c)>third);
+  for(const goal of [0,2,5]){
+    s.settings.difficultWins=goal;
+    setDifficult(s,c,true,third);
+    for(let i=1;i<=(goal||7);i++){
+      assert.ok(mark().difficultSince);
+      attempt('recalled');
+    }
+    assert.equal(!!mark().difficultSince,!goal);
+    setDifficult(s,c,false);
+  }
+  s.settings.difficultWins=-1;
+  assert.equal(importData(exportData(s)).settings.difficultWins,3);
+});
+
+test('an explicit flag temporarily overrides automatic phrase suppression',()=>{
+  const s=load(),c=uniqueCards.find(x=>x.es==='dos kilómetros');
+  for(const part of measureComponents(c.es))recordWord(s,part,'seen');
+  assert.ok(knownCombination(s,c));
+  setDifficult(s,c,true);
+  assert.deepEqual(dueWords(s,[c],reviewDate(s,c)),[c]);
+  setDifficult(s,c,false);
+  assert.ok(knownCombination(s,c));
+});
+import { knownCombination, measureComponents } from '../js/measures.js';

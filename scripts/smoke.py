@@ -3536,6 +3536,12 @@ def guided_retry(page,url):
     page.click('#next-step')
     page.click('.round-summary .score-toggle')
     assert all(meanings[fr] in page.inner_text('.score-details') for fr in missed)
+    flag=page.locator('.score-details .word-difficult').first
+    flag.click()
+    assert flag.get_attribute('aria-pressed')=='true'
+    assert '0/3' in flag.get_attribute('aria-label')
+    flag.click()
+    assert flag.get_attribute('aria-pressed')=='false'
     if page.is_visible('.round-summary .other-actions summary'):page.click('.round-summary .other-actions summary')
     page.get_by_role('button',name='Terminer',exact=True).click()
     page.wait_for_selector('.free-round',state='detached')
@@ -5531,6 +5537,23 @@ def word_scroll(page,url):
     body=page.locator('.my-words .quiz-body')
     rows=page.locator('.words-list details')
     assert rows.count()==80
+    first=rows.first
+    first.locator('summary .word-copy').click()
+    flag=first.locator('.word-difficult')
+    flag.hover()
+    page.mouse.down()
+    page.wait_for_selector('.flag-tip')
+    page.mouse.up()
+    assert flag.get_attribute('aria-pressed')=='false'
+    assert 'difficile' in page.inner_text('.flag-tip')
+    assert flag.bounding_box()['width']==44
+    flag.click()
+    assert flag.get_attribute('aria-pressed')=='true'
+    first.locator('summary .word-copy').click()
+    first.locator('summary .word-copy').click()
+    assert flag.count()==1 and flag.get_attribute('aria-pressed')=='true'
+    flag.click()
+    first.locator('summary .word-copy').click()
     rows.nth(56).evaluate('n=>n.scrollIntoView({block:"center"})')
     for taps in [2,1,3]:
         line=rows.nth(56)
@@ -5669,12 +5692,16 @@ def learning_controls(page,url):
     page.click('.spacing-options summary')
     page.select_option('[data-k=knownDays]','7')
     page.select_option('[data-k=masteredDays]','60')
+    assert page.input_value('[data-k=difficultWins]')=='3'
+    page.select_option('[data-k=difficultWins]','0')
+    assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.difficultWins===0")
     page.select_option('[data-k=spacing]','double')
     page.select_option('[data-k=autoRest]','3')
     assert '128 → 256' in page.inner_text('#spacing-preview')
     page.click('#learning-reset')
     assert page.input_value('#learning-mix')=='balanced'
     assert page.input_value('[data-k=autoRest]')=='0'
+    assert page.input_value('[data-k=difficultWins]')=='3'
     page.click('#learning-undo')
     page.reload()
     page.click('#tabs [data-v=lexicon]')

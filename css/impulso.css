@@ -32,11 +32,22 @@ dialog.round-summary {width:min(88vw,360px);max-height:90dvh}
 .score-details>div {margin:8px 0; padding:9px 0; border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
 .score-details b {color:inherit}
 .quiz-body .score-details .word-difficult, details .word-difficult {
-  display:block; width:fit-content; max-width:100%; margin:6px 0; background:#ede0f9; color:#47253d;
-  min-height:44px; border:0; border-radius:14px; font:800 15px/1.2 'Nunito',sans-serif;
-  padding:9px 12px; box-shadow:none; white-space:normal;
+  display:inline-grid; place-items:center; width:44px; height:44px; min-width:44px; min-height:44px;
+  border:0; border-radius:50%; margin:4px 0 4px 6px; padding:0; box-shadow:none;
+  background:#ede0f9; color:#47253d; vertical-align:middle; touch-action:manipulation;
+  -webkit-touch-callout:none; -webkit-user-select:none; user-select:none;
 }
+.score-details>div:has(.word-difficult) { position:relative; padding-right:52px; min-height:56px }
+.score-details>div>.word-difficult { position:absolute; right:0; top:50%; transform:translateY(-50%); margin:0!important }
+.word-difficult svg { pointer-events:none }
 .quiz-body .score-details .word-difficult[aria-pressed=true], details .word-difficult[aria-pressed=true] {background:#ffce57;color:#391d34}
+.word-difficult[aria-pressed=true] path:last-child {fill:currentColor}
+.flag-tip {
+  position:fixed; inset:auto; z-index:50; pointer-events:none; max-width:min(252px,calc(100vw - 32px));
+  margin:0; padding:10px 14px; border:1px solid #f8dc9c; border-radius:16px;
+  box-shadow:0 4px 16px #280e2544; background:#382039; color:#fff9eb;
+  font:800 15px/1.35 'Nunito',sans-serif; text-align:center; text-wrap:balance;
+}
 .other-actions {margin-top:8px}
 .other-actions summary {font-weight:800;cursor:pointer;min-height:44px;padding:12px 0}
 .topic-lobby .tier-tally {display:block;font-weight:800;margin:6px 0;text-align:center;color:#07645c}

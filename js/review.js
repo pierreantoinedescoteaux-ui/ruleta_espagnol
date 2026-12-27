@@ -101,7 +101,17 @@ export function recordWord(st, item, result, now = Date.now(), sentence=false) {
     // Keep starred cards due while recording successive recognition attempts.
     st.wordReview[key] = { level:0, last:now, due:starred && result==='seen'?now:nextDay(now,1), missed:false, ...(result==='seen'?{choices:Math.min(10,choices+1)}:{}) };
   } else if (result === 'recalled') {
-    if(prior.difficultSince!=null && deadline<=now)prior.difficultSince=now;
+    // Only a due production of this form counts towards retiring the flag.
+    // Incidental use can defer another prompt without proving direct recall.
+    if(prior.difficultSince!=null && deadline<=now){
+      prior.difficultSince=now;
+      const goal=pref(st.settings,'difficultWins');
+      if(goal && !contextual){
+        const wins=(prior.difficultWins || 0)+1;
+        if(wins>=goal)setDifficult(st,item,false);
+        else prior.difficultWins=wins;
+      }
+    }
     if(placement>now)prior.knownDue=placement;
     if(prev && (prev.due>now || deadline>now)){
       // An unaided answer resolves a hint even inside its short interval.
@@ -139,6 +149,8 @@ export function recordWord(st, item, result, now = Date.now(), sentence=false) {
 // Personal placement is reversible and separate from earned recall and Sprint.
 export function knownCombination(st,card){
   if(!st)return false;
+  // An explicit reminder can target a phrase even if its parts are familiar.
+  if(evidenceFor(st,card).difficultSince!=null)return false;
   const parts=wordParts(card);
   const measurement=measureComponents((card.source||card).es);
   return !!parts.length && parts.every(c=>{
@@ -157,6 +169,7 @@ export function availableWord(st,item,now=Date.now()){
 export function setDifficult(st,item,enabled,now=Date.now()){
   const key=keyFor(item.source || item);
   const e=(st.evidence??={})[key]??={};
+  delete e.difficultWins;
   if(enabled)e.difficultSince=now;
   else delete e.difficultSince;
 }
@@ -340,6 +353,7 @@ export function validEvidence(records) {
     Object.values(records).every(row => row && typeof row === 'object' && !Array.isArray(row) &&
       Object.entries(row).every(([key,value]) => key==='synonym'
         ? typeof value==='string' && value.length>0 && value.length<=500 && !/[\p{Cc}]/u.test(value)
+        : key==='difficultWins' ? row.difficultSince!=null && Number.isInteger(value) && value>=1 && value<=4
         : key==='difficultSince' ? Number.isSafeInteger(value) && value>=0 && value<8640000000000000-8*86400000
         : key==='firstWin' ? validDate(value) : ['knownDue','restUntil'].includes(key) ? Number.isSafeInteger(value) && value>=0 : ['context','sentenceRun','wordRun'].includes(key)
         ? Number.isInteger(value) && value>=0 && value<=3
@@ -390,6 +404,7 @@ export function observe(st,item,result,now=Date.now()) {
   if (result === 'recalled') { row.recalled = true; row.missed = false; }
   if (result === 'help' || result === 'miss') {
     delete row.mastered;
+    delete row.difficultWins;
     delete row.synonym;
     delete row.wordRun;
     delete row.sentenceRun;

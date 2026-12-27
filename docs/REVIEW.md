@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.77.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.77.1](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -393,7 +393,7 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Practice flow · 1.77.0
 
-- **R211 · Live · One result** — Leave the bus off. Miss a colour, recover, then tap the score twice. Mark a colour Difficile pour moi and check the delay in Réglages. Remove the mark from its entry.
+- **R211 · Live · One result** — Leave the bus off. Miss a colour, recover, then tap the score twice. Hold a flag in the results to read its meaning. Tap to flag a colour. Check the interval and removal after three spaced recalls in Réglages. Remove the flag in Mes mots.
 - **R212 · Live · Credit by meaning** — Translate a sentence with a watch. Compare the word after a successful recall with and without a lookup. Try zapatos for clothing and contrast tennis the sport. Change a small slip to À revoir. Wait for comparison in a dialogue.
 - **R213 · Live · A real rotation** — Start a guided 15-question unit. Mark familiar words. Mix choices and recall, leave midway, then resume. Verify a second independent retrieval can lead to context. Change the length for the next lesson.
 - **R214 · Live · Leave Bronze** — In Carte mark the Bronze numbers familiar. Check the rim, choose Heure et durée, and go back. Return to numbers directly for Argent. Compare the acquired count with the book.

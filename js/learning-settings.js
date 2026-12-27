@@ -72,7 +72,7 @@ export function learningControls(st,save){
     render();
     for(const preview of document.querySelectorAll('.pass-preview'))
       preview.dispatchEvent(new Event('recall-settings'));
-    for(const el of document.querySelectorAll('.word-known,.known-note,.placement-note'))
+    for(const el of document.querySelectorAll('.word-known,.word-difficult,.known-note,.placement-note'))
       el.onlearningchange?.();
   }
   mix.onchange=()=>change(mixes[mix.value]);

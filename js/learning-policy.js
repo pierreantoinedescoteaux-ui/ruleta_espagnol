@@ -8,7 +8,7 @@ const choices={
   repairSlots:[1,0,2], parkAfter:[2,1,3,4], parkMinutes:[10,0,30,60],
   retryGap:[2,1,3,4], probeEvery:[5,0,3,10], reviewOrder:['miss','due'],
   knownDays:[3,1,7,14], masteredDays:[30,14,60,90], pauseMastered:[false,true],
-  difficultDays:[3,1,2,5,7], fluentDays:[3,1,5,7], spacing:['normal','short','long','double'], autoRest:[0,3,5,8],
+  difficultDays:[3,1,2,5,7], difficultWins:[3,2,5,0], fluentDays:[3,1,5,7], spacing:['normal','short','long','double'], autoRest:[0,3,5,8],
   recallNew:[2,1,3], recallKnown:[1,0,2,3], recallMastered:[0,1,2,3],
   reviewChoices:[1,2,3], reviewMisses:[2,3,4], reviewSentences:[2,1,3,0],
   reviewFresh:[60,0,40,80], reviewShare:[25,0,10,50,75],
