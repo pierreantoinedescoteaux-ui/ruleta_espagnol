@@ -145,7 +145,8 @@ export function openWordHome(st,save,memory){
     const talk=dialogueList(topic,progression(topic,st)).length>0;
     const learn=mode==='learn';
     const cards=learn?[...row.pending,...row.start]:row.fresh.length?row.fresh:row.pending;
-    openExpress(cards,mode,st,save,{id:row.id,title:row.title,back,talk,guided:()=>guided(row),
+    const later=learn?newTargets(st,row.words).filter(c=>!cards.includes(c)):[];
+    openExpress(cards,mode,st,save,{later,id:row.id,title:row.title,back,talk,guided:()=>guided(row),
       onward(add,mode,afterMiss=false){
         const shelves=wordShelves(st);
         if(!learn)for(const r of shelves)r.pending=[];

@@ -4,6 +4,7 @@ import { eyeButton } from './known.js';
 import { pairIntroductions } from './word-links.js';
 import { keyFor } from './stars.js';
 import { retired, checksLeft, lessonRecalls, evidenceFor, memoryBand, needsMeaning, observe, availableWord, reviewDate, reviewPriority } from './review.js';
+import { lessonStage, wordLesson, wordContext } from './word-lesson.js';
 import { roundLength } from './rounds.js';
 import { reviewMix } from './practice-plan.js';
 import { wordCue } from './word-cue.js';
@@ -29,8 +30,8 @@ export function expressRate(rate,correct){
   return correct ? Math.min(4,rate+.25) : Math.max(1,rate-.5);
 }
 export function sizeFor(settings){
-  // Standalone drills use the full cap. A pass includes two attempts per
-  // meaning plus a short conversation when the topic supports it.
+  // Size of the starting selection for the review mix. The live lesson
+  // counts actual questions and can introduce additional groups.
   return ({5:4,10:6,15:8,20:10,30:15})[roundLength(settings)];
 }
 export function threshold(settings,mode){
@@ -92,10 +93,63 @@ export function selectBatch(st,{cards,pace=4,priority}, {recent=[],lastScore,now
   return ordered.map(c=>fresh.includes(c)?paired.shift():c);
 }
 
+// The first page follows the guided review mix. Future pages prefer
+// this level before borrowing fresh words from the same unit.
+export function guidedLesson(st,scope,pace,saved,lastScore){
+  const here=scope.cards.filter(c=>lessonStage(st,c));
+  const later=(scope.later || []).filter(c=>lessonStage(st,c)==='new');
+  const checks=here.filter(c=>lessonStage(st,c)==='check');
+  const seed=saved?.cards || checks.concat(selectBatch(st,{...scope,cards:here,priority:null},{lastScore})).slice(0,4);
+  const reserve=pairIntroductions(here).concat(later);
+  const lesson=wordLesson(st,seed,{reserve,pace,history:saved?.history});
+  const group={...makePass('words',lesson.cards,scope.level),...saved,
+    rolling:true,cards:lesson.cards,all:lesson.cards,history:lesson.snapshot()};
+  return {group,lesson};
+}
+
+// The position in a mixed lesson counts answers, not distinct cards.
+// Persist just the bilingual identities, spacing and aggregate counters.
+function restoreLesson(row,scope){
+  const {cursor,level,cards,xp,right,red,history}=row;
+  if(row.mode!=='words' || cursor>30 || !history || !Number.isInteger(right) || right<0 || right>cursor)return;
+  const pool=new Map(scope.cards.concat(scope.later || []).map(c=>[lessonKey(c),c]));
+  if(cards.length>pool.size || new Set(cards).size!==cards.length || cards.some(k=>!pool.has(k)))return;
+  const lookup=k=>pool.get(k);
+  const {last,failures,parked,introduced}=history;
+  for(const keys of [parked,introduced,red]){
+    if(!Array.isArray(keys) || keys.length>cards.length || new Set(keys).size!==keys.length || keys.some(k=>!cards.includes(k)))return;
+  }
+  for(const list of [last,failures]){
+    if(!Array.isArray(list) || list.length>cursor || list.some(p=>!Array.isArray(p) || p.length!==2 ||
+      !cards.includes(p[0]) || !Number.isInteger(p[1]) || p[1]<1 || p[1]>cursor) || new Map(list).size!==list.length)return;
+  }
+  const used=new Map(last);
+  if(cursor && !last.some(([,n])=>n===cursor) || red.some(k=>!used.has(k)) || failures.some(([k])=>!used.has(k)))return;
+  if(!Array.isArray(row.errors) || row.errors.length>cursor || row.errors.some(e=>!Array.isArray(e) ||
+    e.length!==2 || !used.has(e[0]) || typeof e[1]!=='boolean'))return;
+  const errors=row.errors.map(([k,context])=>{
+    const card=lookup(k),sentence=context && wordContext(card);
+    return {card,es:sentence?.example || card.es,fr:sentence?.translation || card.fr};
+  });
+  const mapped=list=>new Map(list.map(([k,n])=>[lookup(k),n]));
+  const turns={turns:cursor,last:mapped(last),failures:mapped(failures),
+    parked:new Set(parked.map(lookup)),introduced:new Set(introduced.map(lookup))};
+  return {...makePass('words',cards.map(lookup),level),rolling:true,history:turns,cursor,right,errors,
+    red:new Set(red.map(lookup)),xp:Number.isInteger(xp) && xp>=0 && xp<=5*cursor?xp:0};
+}
+
 export function savePass(st,id,pass){
   const map=st.settings.activePasses={...st.settings.activePasses};
   if(!pass){delete map[id];return}
   const {level,mode,cards,cursor,red,assisted,repair,all,xp=0}=pass;
+  if(pass.rolling){
+    const {last,failures,parked,introduced}=pass.history;
+    const pairs=map=>[...map].map(([card,n])=>[lessonKey(card),n]);
+    map[id]={level,mode,cursor,xp,right:pass.right || 0,rolling:true,cards:cards.map(lessonKey),red:[...red].map(lessonKey),
+      errors:(pass.errors || []).map(({card,es})=>[lessonKey(card),es!==card.es]),
+      history:{last:pairs(last),failures:pairs(failures),parked:[...parked].map(lessonKey),introduced:[...introduced].map(lessonKey)}};
+    return;
+  }
   map[id]={level,mode,cursor,xp,repair:!!repair,cards:cards.map(lessonKey),
     all:all.map(lessonKey),red:[...red].map(lessonKey),assisted:[...assisted].map(lessonKey)};
 }
@@ -105,7 +159,9 @@ export function makePass(mode,cards,level,all=cards,repair=false){
 export function readPass(st,id,scope,mode){
   const row=st.settings.activePasses?.[id];
   if(!row || !['words','recall'].includes(mode) || row.mode!==mode || row.level!==scope.level ||
-     !Number.isInteger(row.cursor) || row.cursor<0 || !Array.isArray(row.cards) || !row.cards.length || row.cursor>row.cards.length)return;
+     !Number.isInteger(row.cursor) || row.cursor<0 || !Array.isArray(row.cards) || !row.cards.length)return;
+  if(row.rolling===true)return restoreLesson(row,scope);
+  if(row.cursor>row.cards.length)return;
   const byId=new Map(scope.cards.map(c=>[lessonKey(c),c]));
   for(const keys of [row.cards,row.all,row.red,row.assisted]){
     if(!Array.isArray(keys) || keys.length>15 || new Set(keys).size!==keys.length || keys.some(k=>!byId.has(k)))return;
@@ -125,9 +181,9 @@ export function markPass(pass,card,outcome,solved){
 }
 export function passResult(pass,settings){
   const retry=pass.cards.filter(c=>pass.red.has(c)||pass.assisted.has(c));
-  const score=100*(pass.cards.length-retry.length)/pass.cards.length;
+  const score=pass.rolling?100*(pass.right || 0)/Math.max(1,pass.cursor):100*(pass.cards.length-retry.length)/pass.cards.length;
   const passed=score>=threshold(settings,pass.mode);
-  return {retry,score,passed,autoRetry:!passed && !pass.repair};
+  return {retry,score,passed,autoRetry:!pass.rolling && !passed && !pass.repair};
 }
 
 // The study page is deliberately a separate response-free phase. Mark only

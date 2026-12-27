@@ -45,11 +45,13 @@ test('one shared selection policy responds to all three mixes and still permits 
     assert.equal(lessonBatch(st,cards).filter(c=>hard.includes(c)).length,style.repairSlots,name);
     assert.equal(lessonBatch(st,hard).length,3);
     const lesson=wordLesson(st,[red]);
+    assert.equal(lesson.next(),red);
     for(let n=0;n<style.parkAfter;n++){
-      assert.equal(lesson.next(),red);
+      assert.ok(lesson.stage(red));
       lesson.answer(red,'miss');
+      assert.equal(lesson.next(),undefined,'an isolated miss cannot immediately loop');
     }
-    assert.equal(lesson.next(),undefined);
+    assert.equal(lesson.stage(red),undefined);
     assert.equal(recentRepair(st,red,now+style.parkMinutes*60000-1),true);
     assert.equal(recentRepair(st,red,now+style.parkMinutes*60000),false);
     st.settings.parkMinutes=0;

@@ -117,9 +117,14 @@ test('all usable vocabulary can progress even without an example. Verb meaning n
   const inventory=memorySnapshot(st).inventory.map(r=>r.card).filter(goalWord);
   let examples=0,verbsInContext=0;
   for(const card of inventory){
-    const profile=load(),lesson=wordLesson(profile,[card]);
+    const profile=load();
     observe(profile,card,'shown');
-    for(let n=0;n<4 && lesson.next();n++)answer(profile,lesson,card);
+    for(let n=0;n<4 && lessonStage(profile,card);n++){
+      const lesson=wordLesson(profile,[card]);
+      assert.equal(lesson.next(),card);
+      answer(profile,lesson,card);
+      assert.equal(lesson.next(),undefined);
+    }
     assert.ok(evidenceFor(profile,card).wordRun>=2,card.es);
     assert.equal(lessonStage(profile,card),undefined,card.es);
     const context=wordContext(card);
@@ -131,9 +136,9 @@ test('all usable vocabulary can progress even without an example. Verb meaning n
   }
   for(const c of verbs){
     observe(st,c,'shown');
-    const l=wordLesson(st,[c]);
     let n=0;
-    while(l.next()){
+    while(lessonStage(st,c)){
+      const l=wordLesson(st,[c]);
       assert.ok(++n<=4,c.es);
       if(l.stage(c)==='context')verbsInContext++;
       answer(st,l,c);

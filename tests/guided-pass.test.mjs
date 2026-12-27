@@ -6,7 +6,11 @@ import { observe, recordWord, needsMeaning } from '../js/review.js';
 import { packs } from '../js/free-data.js';
 import { translateQuiz } from '../js/directions.js';
 import { reviewMix } from '../js/practice-plan.js';
-import { sizeFor, threshold, selectBatch, makePass, savePass, readPass, markPass, passResult } from '../js/guided-pass.js';
+import { wordLesson, wordContext } from '../js/word-lesson.js';
+import { progression } from '../js/levels.js';
+import { createFlow } from '../js/flow.js';
+import { uniqueCards } from '../js/catalog.js';
+import { guidedLesson, sizeFor, threshold, selectBatch, makePass, savePass, readPass, markPass, passResult } from '../js/guided-pass.js';
 
 const now=new Date(2026,6,1,12).getTime();
 const day=86400000;
@@ -21,7 +25,7 @@ function example(weak=0){
 const fresh=(st,picked)=>picked.filter(c=>needsMeaning(st,c)).length;
 const batch=(st,options={},pool=scope)=>selectBatch(st,pool,{...fixed,...options});
 
-test('an older saved length still sizes a guided pass, with a default of eight at 15',()=>{
+test('an older saved length still sizes the starting review mix independently of total turns',()=>{
   assert.deepEqual([5,10,15,20,30].map(spins=>sizeFor({spins})),[4,6,8,10,15]);
   assert.equal(sizeFor({}),8);
   assert.equal(sizeFor({spins:17}),8);
@@ -198,5 +202,112 @@ test('a finished pass restores the checkpoint with earned XP and cannot import a
     {assisted:['missing']},{red:'invalid'},{cursor:4,red:[saved.cards[5]]}]){
     copy.settings.activePasses.run={...saved,...bad};
     assert.equal(readPass(copy,'run',scope,'recall'),undefined);
+  }
+});
+
+test('a rolling guided lesson raises intake across formats and graduates words separately',()=>{
+  const pack=packs.find(p=>p.id==='run');
+  for(const spins of [5,10,15,20,30]){
+    const st=load();
+    st.settings.spins=spins;
+    const p=progression(pack,st),scope=p.scope();
+    const flow=createFlow(pack.id,st,scope);
+    const {lesson}=guidedLesson(st,scope,p.pace);
+    const attempts=new Map(),pages=[];
+    let previous,n=0;
+    while(lesson.next()){
+      const show=lesson.cards.filter(c=>needsMeaning(st,c));
+      if(show.length)pages.push([n,show.length]);
+      for(const c of show)observe(st,c,'shown');
+      const c=lesson.next(),stage=lesson.stage(c);
+      assert.notEqual(c,previous);
+      const t=flow.next(stage==='quiz'?'words':'recall',c,false,false,true);
+      assert.equal(t.card,c);
+      const seq=attempts.get(c)||[];
+      assert.equal(stage,['quiz','recall','recall','context'][seq.length]);
+      if(stage==='context')assert.ok(wordContext(c));
+      attempts.set(c,seq.concat(stage));
+      recordWord(st,c,stage==='quiz'?'seen':'recalled',Date.now(),stage==='context');
+      assert.ok(flow.record(t,'right'));
+      const pace=flow.suggestPace();
+      if(pace){p.setPace(pace);flow.configure(p.scope())}
+      lesson.answer(c,'right');
+      previous=c;
+      assert.ok(++n<=spins);
+    }
+    assert.equal(n,spins);
+    assert.deepEqual(pages[0],[0,4]);
+    if(spins>=10){
+      assert.ok(pages.some(([turn,count])=>turn>=5 && count>=2));
+      assert.equal(p.pace(),10);
+    }
+    if(spins>=15){
+      assert.ok(attempts.size>=8);
+      assert.ok([...attempts.values()].some(seq=>seq.includes('context')));
+    }
+  }
+});
+
+test('retiring a preview refills it from the selected unit. Legacy earned numbers never fill the denominator',()=>{
+  const [one,four]=['uno','cuatro'].map(es=>uniqueCards.find(c=>c.es===es));
+  for(const guided of [true,false]){
+    const st=load();
+    recordWord(st,one,'recalled');
+    recordWord(st,four,'recalled');
+    delete st.evidence[keyFor(four)].wordRun; // Legacy save without per-attempt counters.
+    const here=[one,four,...cards.slice(0,4)],later=cards.slice(4);
+    const lesson=guided ? guidedLesson(st,{level:1,cards:here,later},()=>7).lesson :
+      wordLesson(st,here,{reserve:later,pace:()=>7});
+    const shown=lesson.cards.filter(c=>needsMeaning(st,c));
+    assert.equal(shown.length,lesson.cards.length-Number(lesson.cards.includes(one))-Number(lesson.cards.includes(four)));
+    assert.ok(shown.length>=3);
+    for(const c of shown){observe(st,c,'shown');observe(st,c,'mastered')}
+    const sequence=[];
+    while(lesson.next()){
+      const page=lesson.cards.filter(c=>needsMeaning(st,c));
+      for(const c of page)observe(st,c,'shown');
+      const c=lesson.next(),stage=lesson.stage(c);
+      if(!sequence.length)assert.ok(page.length>=2);
+      assert.notEqual(c,four);
+      assert.ok(!shown.includes(c));
+      if(c===one)assert.notEqual(stage,'quiz');
+      assert.notEqual(sequence.at(-1),c);
+      recordWord(st,c,stage==='quiz'?'seen':'recalled',Date.now(),stage==='context');
+      lesson.answer(c,'right');
+      sequence.push(c);
+    }
+    assert.equal(sequence.length,15);
+    assert.ok(sequence.filter(c=>c===one).length<=2);
+    assert.ok(new Set(sequence).size>=5);
+  }
+});
+
+test('a rolling bookmark restores the next target, errors and XP without replay or transcript',()=>{
+  const st=load(),{lesson,group}=guidedLesson(st,scope,()=>4);
+  for(const c of lesson.cards)observe(st,c,'shown');
+  for(let n=0;n<5;n++){
+    const c=lesson.next();
+    const missed=n===1;
+    recordWord(st,c,missed?'miss':lesson.stage(c)==='quiz'?'seen':'recalled');
+    lesson.answer(c,missed?'miss':'right');
+    if(missed)group.errors=[{card:c,es:c.es,fr:c.fr,answer:'private answer'}];
+  }
+  Object.assign(group,{cursor:5,right:4,xp:20,history:lesson.snapshot()});
+  savePass(st,'run',group);
+  const data=exportData(st);
+  assert.ok(!JSON.stringify(data).includes('private answer'));
+  const copy=importData(data),freshScope=structuredClone(scope);
+  const before=structuredClone(copy);
+  const restored=readPass(copy,'run',freshScope,'words');
+  const resumed=guidedLesson(copy,freshScope,()=>4,restored);
+  assert.equal(resumed.group.xp,20);
+  assert.equal(resumed.group.right,4);
+  assert.equal(resumed.group.errors[0].es,group.errors[0].es);
+  assert.equal(keyFor(resumed.lesson.next()),keyFor(lesson.next()));
+  assert.deepEqual(copy,before);
+  const saved=copy.settings.activePasses.run;
+  for(const bad of [{cursor:31},{right:6},{errors:[['missing',false]]},{history:{...saved.history,last:[['invalid',1]]}}]){
+    copy.settings.activePasses.run={...saved,...bad};
+    assert.equal(readPass(copy,'run',freshScope,'words'),undefined);
   }
 });

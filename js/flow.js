@@ -310,8 +310,8 @@ export function createFlow(id, st, options={}, customPack=null) {
   // mark or prior review in any other topic already makes this a review.
   const fresh=c=>!knownCombination(st,c) && !presented.has(c) && needsIntro(st,c) && !recalled(c) && !evidenceFor(st,c).recognized;
   const availableLater=()=>later.filter(c=>customPack || byWord.has(targetKey(c)));
-  function supply(mode='mix') {
-    if(mode==='words' || mode==='recall')return {here:wordScope().filter(fresh).length,later:0};
+  function supply(mode='mix',lesson=false) {
+    if(mode==='words' || mode==='recall')return {here:wordScope().filter(fresh).length,later:lesson?later.filter(fresh).length:0};
     return {here:mixCards().filter(fresh).length,later:availableLater().filter(fresh).length};
   }
   function ordered(cards) {
@@ -649,7 +649,7 @@ export function createFlow(id, st, options={}, customPack=null) {
     return {type:mode,card:draw(pool,mode,cards=>focusPool(cards))};
   }
 
-  function next(mode='mix', explicit, repair=false, adaptive=false) {
+  function next(mode='mix', explicit, repair=false, adaptive=false, lesson=false) {
     const needs=flowModes[mode]?.needs;
     if (!Object.hasOwn(flowModes,mode) || (needs==='rows' && (!rows.length || !pool.length)) ||
         (needs==='conversation' && !speaking?.length && !(recipe() && scope.length))) {
@@ -657,7 +657,10 @@ export function createFlow(id, st, options={}, customPack=null) {
     }
     turn++;
     const source=mode==='recall' || mode==='words' ? wordScope() : mode==='full' ? pool : mode==='talk' ? scope : [];
-    const target=explicit && source.find(c=>keyFor(c)===keyFor(explicit));
+    // A guided lesson can borrow a fresh introduction from a later
+    // tier of this unit. It never widens a manual drill or an award.
+    const target=lesson && later.includes(explicit) ? explicit :
+      explicit && source.find(c=>keyFor(c)===keyFor(explicit));
     const reviewing=adaptive && mode==='mix' && !target;
     const {type,card,due,review}=target ? {type:mode,card:target,due:repair?turn:undefined} :
       reviewing ? planner.draw(wordScope(),reserve,pace,c=>pool.includes(c) && byWord?.has(targetKey(c))) : plan(mode);
@@ -687,7 +690,7 @@ export function createFlow(id, st, options={}, customPack=null) {
       task.row=sentence(card,type);
       if (fallback) task.fallback=fallback;
     }
-    issued.set(task,{mode,filters,reviewing});
+    issued.set(task,{mode,filters,reviewing,lesson});
     return task;
   }
 
@@ -707,13 +710,14 @@ export function createFlow(id, st, options={}, customPack=null) {
     const {type,card,row}=task;
     if(type==='words' && target==='right')promoted.add(card);
     if(card && target==='miss')promoted.delete(card);
-    const mode=issuance.mode;
+    // Choices and recalls share the same pace window during a lesson.
+    const mode=issuance.lesson?'words':issuance.mode;
     pendingPace=undefined;
     // Preserve the introduction → recall → application chain. In Mix a
     // guided introduction is never a signal to interrupt pending recalls.
     if((['words','recall','full','gap'].includes(mode) || mode==='mix' && ['words','recall'].includes(type))
-       && (target==='miss' || target==='right' || mode==='words' && solved && target==='help')){
-      const {here,later}=supply(mode);
+       && (target==='miss' || target==='right' || mode==='words' && !issuance.lesson && solved && target==='help')){
+      const {here,later}=supply(mode,issuance.lesson);
       const proposal=adjust({mode,pace,solved:target==='right' || solved && mode==='words',
         retry:task.retry,available:here+later+(issuance.reviewing && st.settings?.reviewFresh!==0?reserve.filter(fresh).length:0),band:st.settings?.paceBand});
       if(proposal && !offered.has(proposal)){
@@ -741,7 +745,7 @@ export function createFlow(id, st, options={}, customPack=null) {
       if(issuance.filters===filters)planner.record(card,target);
       return true;
     }
-    if (card && issuance.filters===filters && (target==='miss'||target==='help')) {
+    if (!issuance.lesson && card && issuance.filters===filters && (target==='miss'||target==='help')) {
       const mode=issuance.mode==='mix' ? 'mix' : type;
       // The first Mots prompt shows the meaning. A correct guided response
       // already has its own unaided retry in the next step of this chain.
