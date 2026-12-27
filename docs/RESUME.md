@@ -1,8 +1,12 @@
 # Resume Ruleta
 
-**[Rumbo 1.71.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Learning controls](LEARNING-CONTROLS.md) and [R194–196](REVIEW.md#learning-controls--1710). App `44a8201`. [Full checks](test-runs/2026-12-27T024910Z-full.md) and [retest](test-runs/2026-12-27T025335Z-focused.md) together cover 254 passing suites and browser flows. [Upgrade and recovery](DELIVERY.md#rumbo--1710).
+**[Rumbo 1.72.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R197–199](REVIEW.md#grammar-and-supporting-words--1720). App `7227289`. [All 258 checks](test-runs/2026-12-27T033004Z-full.md) passed, including 98 mobile browser journeys. [Grammar in context](GRAMMAR-PRACTICE.md), [104 new meanings](LEXICAL-LIFT.md) and [supporting words](CONTEXT-PRIORITY.md).
 
-**Next** · Check whether Découvrir, doubling and five due successes suit actual learning. Try Tout ∞ with an exception on a phone. [Assess reusable verb meanings in existing phrases](WORD-PIPELINE.md#what-to-automate-next) before the next import. No new words or dialogues were authorized by the feasibility review alone.
+**Next** · Test transfer of a learned grammar choice into a fresh exchange. Compare supported choices, an unaided short answer, then a larger phrase and an unprompted sentence. Keep the 29 remaining high-frequency B1 candidates separate from the 35 early spellings without their own word cards. Of those 35, 24 now have a grammar gap. Check pronoun credit and phone dictation in Règles → Grammaire en phrase.
+
+**[Previous 1.71.0 · learning controls](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Learning controls](LEARNING-CONTROLS.md) and [R194–196](REVIEW.md#learning-controls--1710). App `44a8201`. [Full checks](test-runs/2026-12-27T024910Z-full.md) and [retest](test-runs/2026-12-27T025335Z-focused.md) together cover 254 passing suites and browser flows. [Upgrade and recovery](DELIVERY.md#rumbo--1710).
+
+**Prior phone check** · Check whether Découvrir, doubling and five due successes suit actual learning. Try Tout ∞ with an exception on a phone. [Assess reusable verb meanings in existing phrases](WORD-PIPELINE.md#what-to-automate-next) before the next import. No new words or dialogues were authorized by the feasibility review alone.
 
 **[Previous 1.70.0 · conversation and review](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R191–193](REVIEW.md#practice-and-feedback--1700) · [Coverage](CONVERSATION-BRIDGE.md) · [Pacing trials](LEARNING-TRIALS.md) · [Meaning or conjugation](DIAGNOSIS.md). App `b3d18d0`. [Full checks](test-runs/2026-12-27T020302Z-full.md) and [focused retest](test-runs/2026-12-27T020353Z-focused.md) cover 252 passing suites and browser flows on the same app. [Recovery](DELIVERY.md#rumbo--1700).
 

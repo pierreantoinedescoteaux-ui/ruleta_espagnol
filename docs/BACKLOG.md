@@ -1,8 +1,12 @@
 # Ruleta backlog
 
+**R197–199 phone check.** Compare a guided preposition with the next gap from memory and the later, longer blank. Check the spoken version of *me gustó*, the keyboard at small height and whether choosing *se lo* helps you say it in a fresh conversation. Try a deliberate missed verb in a sentence with *ella*. Compare progress on the two meanings.
+
+**Transfer after grammar.** A whole reviewed sentence can be submitted at the gap. Free production in a new conversation is a separate goal. Pair a compatible authored dialogue with a new pattern, test it with no Spanish scaffold and compare correct placement, acceptance of valid alternatives and helpfulness of the French cue. Add impersonal *se* and prepositions selected by a verb after checking which confusions recur.
+
 **R194–196 phone check.** Try Découvrir, Doubler and five due successes. Use Tout ∞ on the subject pronouns with one exception. Compare later unassisted recall, missed words and waiting reviews against Équilibré.
 
-**Proposed content work.** [Reuse reviewed context](WORD-PIPELINE.md#what-to-automate-next) for early high-frequency verbs and assess a B1 holdout. Keep ambiguous, pronominal and idiomatic uses under language review. No new content was approved by this audit.
+**Content follow-up.** [The reuse trial](LEXICAL-LIFT.md) is complete. Review the 29 remaining frequent B1 candidates using the same queue. Measure how many are useful per reviewed item. Keep required pronouns, idioms and regional variants in their actual use. Recheck all active meaning keys.
 
 **R185 phone check.** Try the new [recall settings](WORD-LESSONS.md#recall-settings--1670) on an actual lesson. Check that you can read the three targets and the pace suits you.
 

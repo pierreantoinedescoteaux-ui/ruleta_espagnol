@@ -1,5 +1,7 @@
 # Ruleta · Spanish practice for French speakers
 
+**[Rumbo 1.72.0 · Grammar in context](docs/GRAMMAR-PRACTICE.md)** · Practise 80 sentence decisions, find [104 new standalone meanings](docs/LEXICAL-LIFT.md) across 22 units and revisit [weak supporting words](docs/CONTEXT-PRIORITY.md) in suitable sentences.
+
 **[Rumbo 1.71.0 · Learning controls](docs/LEARNING-CONTROLS.md)** · Choose a mix, double the time between successful reviews or pause familiar vocabulary in bulk.
 
 **Rumbo 1.70.0** · [108 practice targets in nine units](docs/CONVERSATION-BRIDGE.md) · [Fairer review rotation](docs/LEARNING-TRIALS.md) · [Verb meaning or conjugation?](docs/DIAGNOSIS.md)

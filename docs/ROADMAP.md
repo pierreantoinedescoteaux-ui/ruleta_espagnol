@@ -1,6 +1,8 @@
 # Ruleta roadmap
 
-**1.71.0 · R194–196** · [Learning controls and selective retirement](LEARNING-CONTROLS.md). Next, evaluate [reusing the context of known phrases](WORD-PIPELINE.md#what-to-automate-next) on the A1–A2 gaps before scaling to B1. Keep the two inventories distinct.
+**1.72.0 · R197–199** · [Grammar in context](GRAMMAR-PRACTICE.md), [104 new meanings](LEXICAL-LIFT.md) and [supporting words](CONTEXT-PRIORITY.md). Next, check whether the learner can produce the same construction in a fresh exchange. Prioritize governed prepositions and impersonal *se* when the gaps are practical. Reuse the reviewed candidate queue for the 29 remaining frequent B1 spellings. Keep regional variants and source noise separate from meaningful gaps.
+
+**1.71.0 · R194–196** · [Learning controls and selective retirement](LEARNING-CONTROLS.md). Follow-up completed in 1.72 after evaluating [reusing the context of known phrases](WORD-PIPELINE.md#what-to-automate-next) on the A1–A2 gaps before scaling to B1. Keep the two inventories distinct.
 
 **1.70.0 · R191–193** · [Conversational coverage](CONVERSATION-BRIDGE.md), [simulated practice](LEARNING-TRIALS.md) and [verb diagnosis](DIAGNOSIS.md). Prioritize the 41 frequent B1 gaps and remaining usable A1–A2 senses in future content work. For review, check the real balance between repairing a mistake, the longest wait and total outstanding work. Retain the small regression tests before retuning.
 
@@ -34,7 +36,7 @@
 
 **1.55.0 features · [R134](CATEGORY-WAVE.md).** Twelve broader books and ten new ways to answer the feelings question. Next, assess whether learners want deeper coverage in a given topic. Validate individual situation and dialogue roles before expanding them.
 
-**[Public release • Rumbo 1.71.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
+**[Public release • Rumbo 1.72.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
 [Review log](REVIEW.md) · [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Agreed production priorities.** Aim for 50% practical coverage, 30% stronger examples and conversations, and 20% recurring fixes and validation. Try [the two new situations](BRONZE-GOALS.md#study-imports) with a changed detail. Use real rejected answers to decide which new rules are worthwhile. Keep word, sentence and conversation approval separate. The 1.46–1.50 trials are included in 1.51.0.

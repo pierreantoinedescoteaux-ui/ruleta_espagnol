@@ -1,5 +1,11 @@
 # How Ruleta chooses the next exercise
 
+## Grammar and sentence choices · 1.72.0
+
+[Grammar in context](GRAMMAR-PRACTICE.md) uses the same pace bounds as the vocabulary flow. A five-judgment window belongs to the individual pattern. The extra help after two early misses operates only while that window is filling. A model, choices, voluntary hints or automatic assistance cannot count as evidence of independent recall. A later retry without help can. The wider prompt hides a short phrase. Showing choices restores the shorter span for that exercise.
+
+[Supporting words](CONTEXT-PRIORITY.md) can break a tie between legal prompts. Weakness never justifies changing the intended answer, subject, saved dialogue branch or sentence difficulty. The [lexical batch](LEXICAL-LIFT.md) uses the ordinary flow. Its three checks for recognition, retrieval and sentence work apply to each meaning independently.
+
 ## Review settings · 1.71.0
 
 [Learning policy](../js/learning-policy.js) validates all panel values on load and restore. [Settings](../js/learning-settings.js) owns the single panel shared with the lesson menu. [Examples and scheduling boundaries](LEARNING-CONTROLS.md) cover presets, retry distance, selection, check marks, doubling and optional retirement. New word-review fields are step for the extended interval and streak for consecutive due successes. Only the former can inherit an old level. Infinity is represented by Number.MAX_SAFE_INTEGER in knownDue on a mastered placement so 1.70 can still read the evidence. A real lapse clears it.
