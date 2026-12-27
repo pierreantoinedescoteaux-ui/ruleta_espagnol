@@ -1,5 +1,9 @@
 # Ruleta backlog
 
+**R194–196 phone check.** Try Découvrir, Doubler and five due successes. Use Tout ∞ on the subject pronouns with one exception. Compare later unassisted recall, missed words and waiting reviews against Équilibré.
+
+**Proposed content work.** [Reuse reviewed context](WORD-PIPELINE.md#what-to-automate-next) for early high-frequency verbs and assess a B1 holdout. Keep ambiguous, pronominal and idiomatic uses under language review. No new content was approved by this audit.
+
 **R185 phone check.** Try the new [recall settings](WORD-LESSONS.md#recall-settings--1670) on an actual lesson. Check that you can read the three targets and the pace suits you.
 
 **R182–184 phone check.** Try to resume without reading setup, find a specific theme, combine two exercises and locate the extra verb or vocabulary tools. Check large text and the Android keyboard. [Routes and tap counts](SCREEN-AUDIT.md)

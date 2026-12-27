@@ -1,5 +1,7 @@
 # Mes acquis · vocabulary placement
 
+**1.71.0** adds [∞ Sans rappel](LEARNING-CONTROLS.md#keep-easy-words-out-of-automatic-practice) for individual meanings and whole groups. The previous two placement levels remain available.
+
 ## Plan
 
 1. Start from the same bilingual meanings as Mes mots. Offer a skippable starting point for new learners and reopen it later. Support numbers, colours, pronouns, units, grammatical types and personal vocabulary. Keep a separate path for conjugations. Give learners shortcuts and let them change individual exceptions before committing.
@@ -27,7 +29,7 @@ Open **Lexique → Indiquer mes acquis**. You can also start in Mots (under Autr
 | ✓ | At least 60% | After 3 days |
 | ✓✓ | 100% | After 30 days by default |
 
-To skip scheduled review for ✓✓, use **Réglages → Pratique → Rappels par mot → Mettre en pause les révisions des mots ✓✓**. This applies to all double checks. Keep ✓ for words you might forget. A real miss can bring a word back. The switch preserves the due dates and leaves manual practice and natural use in sentences available. The number of immediate checks in an introduction is a separate setting.
+To skip scheduled review for ✓✓, use **Réglages → Apprentissage et rappels → Espacer les révisions → Mettre tous les ✓✓ en pause**. This applies to all double checks. Keep ✓ for words you might forget. A real miss can bring a word back. The switch preserves the due dates and leaves manual practice and natural use in sentences available. The number of immediate checks in an introduction is a separate setting.
 
 ## Coverage and review
 

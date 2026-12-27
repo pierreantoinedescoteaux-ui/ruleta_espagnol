@@ -1,8 +1,12 @@
 # Resume Ruleta
 
-**[Rumbo 1.70.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R191–193](REVIEW.md#practice-and-feedback--1700) · [Coverage](CONVERSATION-BRIDGE.md) · [Pacing trials](LEARNING-TRIALS.md) · [Meaning or conjugation](DIAGNOSIS.md). App `b3d18d0`. [Full checks](test-runs/2026-12-27T020302Z-full.md) and [focused retest](test-runs/2026-12-27T020353Z-focused.md) cover 252 passing suites and browser flows on the same app. [Recovery](DELIVERY.md#rumbo--1700).
+**[Rumbo 1.71.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Learning controls](LEARNING-CONTROLS.md) and [R194–196](REVIEW.md#learning-controls--1710). App `44a8201`. [Full checks](test-runs/2026-12-27T024910Z-full.md) and [retest](test-runs/2026-12-27T025335Z-focused.md) together cover 254 passing suites and browser flows. [Upgrade and recovery](DELIVERY.md#rumbo--1710).
 
-**Next** · Phone check two misses at the end of a tier, the distinction between llegar and volver and an expression such as acabo de. Look at the oldest remaining reviews and total backlog together. Prioritize the remaining high-frequency gaps by practical use. Keep exact Spanish and French cues when promoting supporting vocabulary.
+**Next** · Check whether Découvrir, doubling and five due successes suit actual learning. Try Tout ∞ with an exception on a phone. [Assess reusable verb meanings in existing phrases](WORD-PIPELINE.md#what-to-automate-next) before the next import. No new words or dialogues were authorized by the feasibility review alone.
+
+**[Previous 1.70.0 · conversation and review](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R191–193](REVIEW.md#practice-and-feedback--1700) · [Coverage](CONVERSATION-BRIDGE.md) · [Pacing trials](LEARNING-TRIALS.md) · [Meaning or conjugation](DIAGNOSIS.md). App `b3d18d0`. [Full checks](test-runs/2026-12-27T020302Z-full.md) and [focused retest](test-runs/2026-12-27T020353Z-focused.md) cover 252 passing suites and browser flows on the same app. [Recovery](DELIVERY.md#rumbo--1700).
+
+**Prior phone check** · Phone check two misses at the end of a tier, the distinction between llegar and volver and an expression such as acabo de. Look at the oldest remaining reviews and total backlog together. Prioritize the remaining high-frequency gaps by practical use. Keep exact Spanish and French cues when promoting supporting vocabulary.
 
 **[Previous 1.69.0 · vocabulary placement](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R187–190](REVIEW.md#vocabulary-placement--1690) · [Plan, mobile screenshots and independent review](WORD-START.md). App `9594205`. [247 checks passed](test-runs/2026-12-27T010033Z-full.md). [Upgrade and recovery](DELIVERY.md#rumbo--1690).
 
@@ -14,7 +18,7 @@
 
 **[Previous 1.67.0 · recall settings](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R185](REVIEW.md#recall-settings--1670) · [Recall settings and screenshot](WORD-LESSONS.md#recall-settings--1670). App `943842e`. [240 checks passed](test-runs/2026-12-26T235402Z-full.md). [Upgrade and recovery](DELIVERY.md#rumbo--1670).
 
-**Prior phone check** · Check the preferred counts in a real lesson. Réglages → Pratique → Rappels par mot controls immediate recalls for unmarked / ✓ / ✓✓, initially 2 / 1 / 0. Review intervals remain separate.
+**Prior phone check** · Check the preferred counts in a real lesson. Réglages → Apprentissage et rappels → Rappels à la découverte controls immediate recalls for unmarked / ✓ / ✓✓, initially 2 / 1 / 0. Review intervals remain separate.
 
 **[Previous 1.66.0 · simpler routes](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Phone walkthrough and screenshots](SCREEN-AUDIT.md) · [R182–184](REVIEW.md#simpler-routes--1660). App `e2c3780`. [Full run](test-runs/2026-12-26T231752Z-full.md) and [81 passing audit checks](test-runs/2026-12-26T232457Z-audit.md) on the same app fingerprint. [Upgrade and recovery](DELIVERY.md#rumbo--1660).
 

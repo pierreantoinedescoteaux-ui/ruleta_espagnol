@@ -1,5 +1,7 @@
 # Learner decisions
 
+- Keep [learning settings](LEARNING-CONTROLS.md) grouped, reversible and available from practice. Let learners retire pronouns and numbers together with exceptions, or pause automatically on delayed successes. Give earned credit to a clear unaided target even if another part of the sentence is wrong. Keep form and meaning distinct.
+
 - Protect time for new vocabulary when a small number of persistent errors block a tier. Keep a way to retry and respect the chosen themes. Show which verb meaning caused a clear mix-up. Let the learner distinguish meaning from conjugation on an uncertain miss. [Trial results](LEARNING-TRIALS.md)
 
 - [Vocabulary placement](WORD-START.md) is optional and repeatable. Let individual exceptions override group choices. Preserve earned progress, offer a pause for double checks and keep missing stress accents acceptable. A common word can still be difficult for one learner. Use the learner’s explicit marks to skip it.

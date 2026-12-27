@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.71.0 · R194–196** · [Learning controls and selective retirement](LEARNING-CONTROLS.md). Next, evaluate [reusing the context of known phrases](WORD-PIPELINE.md#what-to-automate-next) on the A1–A2 gaps before scaling to B1. Keep the two inventories distinct.
+
 **1.70.0 · R191–193** · [Conversational coverage](CONVERSATION-BRIDGE.md), [simulated practice](LEARNING-TRIALS.md) and [verb diagnosis](DIAGNOSIS.md). Prioritize the 41 frequent B1 gaps and remaining usable A1–A2 senses in future content work. For review, check the real balance between repairing a mistake, the longest wait and total outstanding work. Retain the small regression tests before retuning.
 
 **1.69.0 · [Mes acquis en vocabulaire](WORD-START.md)** · R187–190. Check a mixed group on a phone, confirm the next lesson and compare later recall of ✓ and ✓✓. Revisit the review schedule with this evidence. Leave estimated CEFR levels and a broader interview in R77.
@@ -32,7 +34,7 @@
 
 **1.55.0 features · [R134](CATEGORY-WAVE.md).** Twelve broader books and ten new ways to answer the feelings question. Next, assess whether learners want deeper coverage in a given topic. Validate individual situation and dialogue roles before expanding them.
 
-**[Public release • Rumbo 1.68.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
+**[Public release • Rumbo 1.71.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
 [Review log](REVIEW.md) · [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Agreed production priorities.** Aim for 50% practical coverage, 30% stronger examples and conversations, and 20% recurring fixes and validation. Try [the two new situations](BRONZE-GOALS.md#study-imports) with a changed detail. Use real rejected answers to decide which new rules are worthwhile. Keep word, sentence and conversation approval separate. The 1.46–1.50 trials are included in 1.51.0.

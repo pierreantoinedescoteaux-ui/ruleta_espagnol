@@ -1,5 +1,31 @@
 # How Ruleta turns Spanish words into practice
 
+## What to automate next
+
+**1.71.0 · read-only feasibility check.** Prioritize the missing standalone verb meanings inside existing expressions. Use the original [A1–A2 and B1 samples](CONVERSATION-BRIDGE.md#coverage-measured-on-the-same-sample). The app exercises all 547 distinct simple A1–A2 spellings in the Cervantes sample and has two situations for each of 51 tracked objectives. A spelling match can still miss the intended sense. The separate ELELex frequency check has 139 of 708 early spellings without a standalone catalogue target. This is a practical expansion list. No single inventory guarantees a level.
+
+| Check on the 1.70 catalogue, unchanged in 1.71 | Result |
+|---|---:|
+| Of the 139 gaps, a full token inside another target | 127 |
+| Of the 139 gaps, a qualifying main verb tag in ELELex | 71 |
+| Of those 71, the existing verb resolver supplies forms | 70 |
+| Of those 71, one or more Spanish verb entries in the bilingual dictionary | 67 |
+| Of those 71, two or more dictionary rows | 25 |
+| Of those 71, used as the first word in a longer Spanish target | 52 |
+| Of those 52, a dictionary verb entry | 51 |
+| Of those 52, a simple French prefix also agrees | 31 |
+
+These checks overlap. The last 31 are potential matches only. The French cue for *contar una historia* points to *raconter* instead of *compter*. The same rule cannot extract *jouer de* from a dictionary gloss about playing an instrument for *tocar la guitarra*. Treat *echar de menos* as a unit. *Sentarse* does not establish the same meaning as *sentar*. A resolver with forms still needs an appropriate French cue.
+
+### Proposed next batch
+
+1. Reuse [metadata export](../scripts/metadata.mjs), [early coverage](../scripts/early-coverage.py), the bilingual dictionary, [verb resolver](../js/verb-roster.js), [meaning links](MEANING-MAP.md) and [import tracing](../scripts/import-trace.mjs). Build one list outside the app with the existing target, French cue, paired example, unit, possible standalone senses and whether a prior bilingual key already exists.
+2. Pre-fill obvious matches. Separate one independent word from an idiom or a required reflexive form. Flag ambiguous, inflected, grammatical, regional and proper-name entries. Review every proposed standalone sense before activation. Keep already-earned word history separate from any newly taught sense.
+3. Check the first 31 candidates and a sample of the rejected ones. Compare the time and edits per approved meaning with a small comparable group using the current workflow. Verify that alternatives do not grant credit to unrelated senses. Measure failures in real prompts, duplicate keys, review, save, restore and next-lesson selection. Use the 41 frequent B1 gaps as an unseen check. Extend only if work per accepted meaning falls without raising errors. Repeated bad proposals justify a targeted matching rule. Isolated cases are cheaper to review directly.
+4. Keep dialogue approval separate. A vocabulary entry can support word and recall exercises while a sentence still needs checks for the exact sense, register, role and agreement. A new general translator or a full language graph is unnecessary for this test.
+
+**Reproduction.** Run the metadata export outside the repo. Take the difference between the ELELex candidate set and the standalone set in early-coverage.py with cutoff 20. On that difference, select VM rows with at least 20 combined A1 and A2 document hits on that row. Deduplicate spellings. Count truthy resolveVerb results and exact Spanish headwords with pos Verbe in dictionary.jsonl. Find active.jsonl entries beginning with the infinitive followed by a space. For the final row split each French dictionary string on comma, slash or semicolon, trim, lowercase and require a nonempty segment followed by a space at the start of a lowercase French target. The exercise measures possible reuse. No candidate has been published by this check.
+
 **[1.70.0 · Everyday conversation and replay instructions](CONVERSATION-BRIDGE.md#reproduce-the-comparison)**
 
 | Scripted comparison | Language review | Playable result |

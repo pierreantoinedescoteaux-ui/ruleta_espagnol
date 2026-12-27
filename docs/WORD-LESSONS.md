@@ -2,9 +2,9 @@
 
 ## Recall settings · 1.67.0
 
-<img src="images/recall-167.png" alt="Réglages, Pratique, Rappels par mot with defaults 2, 1 and 0" width="245">
+The [current learning panel](LEARNING-CONTROLS.md) keeps 2 / 1 / 0 as the defaults.
 
-Open **Réglages → Pratique → Rappels par mot** or use the lesson menu. The small line above the new words shows the three current targets. Try 3 / 1 / 1 for extra practice or 1 / 0 / 0 for a faster pass.
+Open **Réglages → Apprentissage et rappels → Rappels à la découverte** or use the lesson menu. The small line above the new words shows the three current targets. Try 3 / 1 / 1 for extra practice or 1 / 0 / 0 for a faster pass.
 
 | Mark in the introduction | Default | Choices | Quiz | Later review after placement |
 |---|---:|---|---|---|
