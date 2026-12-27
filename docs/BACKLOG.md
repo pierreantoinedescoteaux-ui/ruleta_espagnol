@@ -1,5 +1,9 @@
 # Ruleta backlog
 
+**Offline upgrade boundary** · Two simulated disconnects during the first post-upgrade load stalled a reload in Chromium. Three upgrades with an active controller and settled network passed including offline re-entry, stored progress and new learning activities. Compare abrupt network loss with the previous release and a phone before changing service worker behaviour.
+
+**R216–218 follow-up** · [Conversation choices and related words](DIALOGUE-EXPANSION.md). On a phone try transport with *autobús*, a higher-tier elective in Heure et durée and a second topic. Save false negatives and any accepted opposite with that exact prompt. Check repetition of the same structure across domains. Evaluate specialised information gaps for weather and introductions before copying choices into the 19 remaining topics. À la salle de sport, Émotions and Faire connaissance à Cali still offer only one option in at least one medal. Four broad collections have no dedicated scenarios. Three eligible vocabulary cards still lack related suggestions. Keep unrelated links out.
+
 **R211 follow-up** · Try the flag on a phone with a colour such as *morado*. Hold for the explanation, tap to flag and check it after a later scheduled recall. Observe whether the 3-day default feels useful and whether retiring after 3 successful due recalls is appropriate. Keep the settings reversible.
 
 **R211–215 phone check.** [Follow a completed unit](REVIEW.md#practice-flow--1770), compare a self-selected book with the map and check a difficult colour several days later. For future work evaluate exact-form synonym practice separately from ordinary meaning recall. Audit transfer complexity before extending the shared dialogue templates. The earlier bus visibility question is settled. Keep it off by default.

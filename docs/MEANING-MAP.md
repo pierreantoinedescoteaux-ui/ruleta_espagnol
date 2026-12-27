@@ -1,5 +1,7 @@
 # One meaning in three activities
 
+**[Current expansion · 1.78.0](DIALOGUE-EXPANSION.md#finding-alternatives)** · The original study below used a smaller inventory. The current comparison holds the course constant at 2,520 cards. It measures accepted responses separately from related suggestions.
+
 **Ruleta 1.54.0 · original study · [Checks and open questions](REVIEW.md#using-the-meaning-map--1540) · [Test history](TEST-STATUS.md) · [Earlier model study](CONCEPT-PILOT.md)**
 
 Take *el morral* in **Objets perdus**. Its meaning here is a backpack. *La mochila* names the same thing in the hiking lesson. Both belong to **Sacs**. A shopping bag belongs there too, but it cannot replace the missing backpack. Each expression keeps its own evidence.

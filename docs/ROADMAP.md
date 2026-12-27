@@ -1,8 +1,10 @@
 # Ruleta roadmap
 
+**1.78.0 · R216–218** · [Several conversation goals per medal](DIALOGUE-EXPANSION.md). Compare preference, clarification and backup decisions with the older specialist exchanges. Test whether the plots feel distinct on repeated use. Check if the reviewed alternatives cover the phrases the learner actually says.
+
 **1.77.1 · R211** · [Difficulty flags](FEEDBACK-177.md#difficulty-flags--1771). Check the return to normal spacing after three independent recalls on different due dates. There is no long-term retention result yet.
 
-**Next dialogue work** · Start with a practical situation missing from the [current inventory](FEEDBACK-177.md#what-can-be-practised). Reuse compatible roles and agreement first. A new tier needs a distinct decision to practise. For example, with time and duration, ask the learner to name a duration at Bronze, negotiate a change while keeping an appointment at Silver, and explain a delay and agree on a new plan at Gold. Verify that the reply preserves who did what, time, quantity and negation. Test a valid paraphrase and a near miss for each decision, then transfer to a second situation. Counting turns checks duration only. Expand the six Bronze-only topics as well as topics that lack dialogue.
+**Next dialogue work** · Start with the weather and introductions. Try asking for missing information and acting on the reply. Distinguish a usable short answer from an invitation to say the model sentence. Check a second setting, a near miss and an improvised paraphrase. Extend a role only when the missing detail and the outcome both make sense.
 
 **1.77.0 · R211–215** · [Finishing a unit](FEEDBACK-177.md). Observe delayed recall on a difficult word and the handoff from a completed unit. Leave the bus optional. The next dialogue expansion should start with a missing practical situation and verify that the higher tiers change what the learner has to say.
 

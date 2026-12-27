@@ -1,6 +1,10 @@
 # Resume Ruleta
 
-**[Rumbo 1.77.1 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R211](REVIEW.md#practice-flow--1770) · App `820e575`. [Full run](test-runs/2026-12-27T180653Z-full.md) passed 165 code suites and 104 mobile browser flows. [Difficulty flags and synonym scope](FEEDBACK-177.md#difficulty-flags--1771). Next, use the [roadmap](ROADMAP.md) to select a missing practical conversation and check the decision taught by each tier.
+**[Rumbo 1.78.0 · conversation choices](DIALOGUE-EXPANSION.md)** · App `1b37630`. [R216–218](REVIEW.md#conversation-choices-and-related-vocabulary--1780). [Full run](test-runs/2026-12-27T213842Z-full.md) passed 270 of 272 suites and flows. The [focused run](test-runs/2026-12-27T214030Z-focused.md) passed 29 of 29 on the same app fingerprint after updating the specialist count and waiting for history restoration. All 167 Node suites and 105 mobile flows have a pass. Three local offline upgrades from 1.77.1 worked with the first load complete. Disconnecting during load timed out twice.
+
+**Next** · Compare real replies in Heure et durée and another topic. Record any rejected paraphrase with the offered choices. Extend the conversation catalogue by decision and believable consequences. Start with La météo and Se présenter among the 19 gaps. Keep exact sense review for answers. The 566 discovery pairs do not grant credit.
+
+**[Previous 1.77.1 · difficulty flags](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R211](REVIEW.md#practice-flow--1770) · App `820e575`. [Full run](test-runs/2026-12-27T180653Z-full.md) passed 165 code suites and 104 mobile browser flows. [Difficulty flags and synonym scope](FEEDBACK-177.md#difficulty-flags--1771). Next, use the [roadmap](ROADMAP.md) to select a missing practical conversation and check the decision taught by each tier.
 
 **Next import** · [Check automatic placement](CURRICULUM-PLACEMENT.md) with `node scripts/unit-path.mjs --unit <id>`. All 249 stops and 2,720 book placements have been checked. Keep starter lists for reviewed dialogue roles. Continue from the [lexical review](LEXICAL-REUSE.md) for the next content decision.
 

@@ -1,5 +1,7 @@
 # Adding a category, subject or situation
 
+**Conversation reuse** · [Check a practical situation](DIALOGUE-EXPANSION.md#practical-boundaries) against the existing purposes before authoring another story. For compatible tasks bind complete bilingual complements, consider subject changes, prepositions, contraction and adjective agreement and give the learner a choice that changes a later turn. Prove that a correct shorter answer works and that a close but incompatible answer fails. Check the unit, the smallest eligible category, the resume entry and the automatic handoff. Use bilingual nearest neighbours for discovery only. Repeat the [replay checks](DIALOGUE-EXPANSION.md#trial-and-repeatable-checks).
+
 ## Choose the learning task first
 
 What decision makes this useful in conversation? Select the smallest meaningful target. For an independent meaning use a French cue, choices and recall. For a verb separate the meaning from person and tense. For a connector, agreement or clitic, [teach the construction](GRAMMAR-PRACTICE.md), explain the French contrast and test placement in a new sentence. Record what the answer can establish, what was visible and what a wrong neighbour should leave intact. Test an alternate valid reading and an example that must fail. Reuse an existing engine whenever the skill is the same.
