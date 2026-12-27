@@ -37,7 +37,7 @@ const common = {
   zumo:'jus (Espagne)', patatas:'pommes de terre (Espagne)', repente:'de repente = tout à coup',
   gran:'grand, grande (devant un nom)', rodear:'entourer, contourner', decirlo:'le dire', variar:'varier',
   amueblar:'meubler', cepillarse:'se brosser',
-  bomberos:'pompiers',
+  bomberos:'pompiers', turistas:'touristes',
   dime:'dis-moi (decir)', telefónica:'téléphonique', enviarte:'t’envoyer', dvd:'DVD',
   verla:'la voir', turístico:'touristique', universitaria:'universitaire',
   web:'web (site ou page Internet)', vídeo:'vidéo', eme:'nom de la lettre M', peatonal:'piétonne',
