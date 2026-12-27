@@ -16,11 +16,17 @@ import { keyFor } from '../js/stars.js';
 const cards=(...words)=>words.map(es=>({es}));
 const labels=rows=>rows.map(row=>(row.card || row).es);
 
-test('A–Z headers toggle even for verbs without a table and reopening never doubles exposure',()=>{
+test('A–Z headers toggle even for verbs without a table and reopening never doubles exposure',t=>{
+  const prior=globalThis.document;
+  globalThis.document={createElement:()=>({setAttribute(){}})};
+  t.after(()=>{if(prior)globalThis.document=prior;else delete globalThis.document;});
   for(const es of ['abrir','asistir a']){
     const item=libraryItems(verbList).find(c=>c.es===es);
     const st=load(), row=new EventTarget();
     row.dataset={};
+    const buttons=[];
+    row.querySelector=css=>buttons.find(el=>'.'+el.className===css);
+    row.append=b=>buttons.push(b);
     let writes=0;
     studyEntry(row,st,()=>writes++,item);
     assert.ok(Object.hasOwn(row.dataset,'verbEntry'));
@@ -29,6 +35,7 @@ test('A–Z headers toggle even for verbs without a table and reopening never do
       row.open=open;
       row.dispatchEvent(new Event('toggle'));
     }
+    assert.deepEqual(buttons.map(el=>el.className),['word-difficult']);
     assert.equal(writes,1);
     assert.equal(st.evidence[keyFor(item)].shown,true);
   }

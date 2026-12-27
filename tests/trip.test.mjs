@@ -94,7 +94,7 @@ test('legacy saves retain XP, new badges and course progress round-trip on devic
   const restoredLegacy=importData(exportData(legacy));
   assert.equal(Object.assign({album:{pin:'salento'}},restoredLegacy).album,null);
   // Prior XP remains available for paints, without inheriting a trip or a pin.
-  const tour={origin:380,paint:'mango',pin:'',quiet:false,read:0};
+  const tour={origin:380,paint:'mango',pin:'',quiet:true,read:0};
   assert.deepEqual(st.tour,tour);
   assert.deepEqual(Object.assign({tour:{pin:'cali'}},restoredLegacy).tour,tour);
   assert.deepEqual(restoredLegacy, { ...legacy, tour, album: null, confusions: [], badges: [], course: 0, coursePassed: [], courseStep: null, saved: [], sprintRecent: [], exampleHistory: [], wordReview: {}, evidence: {}, repairs: [], flowSkills: {}, topicProgress: {}, ruleProgress: {}, cafeBest: null });

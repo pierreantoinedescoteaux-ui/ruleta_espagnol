@@ -1162,7 +1162,7 @@ def progression(page, url):
     assert page.inner_text('.free-round h2')==answer['fr']
     page.fill('.free-say input',answer['es'])
     page.click('.free-say [type=submit]')
-    page.wait_for_selector('.level-won')
+    page.wait_for_selector('.level-won.medal-moment[data-medal="1"]')
     # The award is permanent. Finish this pass at its original difficulty.
     assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).topicProgress.run.earned===1")
     assert page.input_value('.flow-level')=='1'

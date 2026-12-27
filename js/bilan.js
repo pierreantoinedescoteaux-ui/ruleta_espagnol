@@ -47,7 +47,7 @@ import { topicArt } from './topic-art.js';
 export const tierLabels=['Libre','Bronze','Argent','Or'];
 export function medalMoment(host,pack,level){
   const won=document.createElement('div');
-  won.className='medal-moment';
+  won.className='medal-moment level-won';
   won.dataset.medal=level;
   won.setAttribute('role','status');
   const token=document.createElement('span');
