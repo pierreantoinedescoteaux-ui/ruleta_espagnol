@@ -1,5 +1,6 @@
 // Evidence belongs to one transfer task, independent of vocabulary and XP.
 import { checkWord, evidenceFor, reviewPriority } from './review.js';
+import { paceBounds } from './learning-policy.js';
 import { ruleWord } from './rule-words.js';
 
 const safe = id => /^[a-z0-9][a-z0-9-]{0,63}$/.test(id) && !Object.hasOwn(Object.prototype,id);
@@ -8,6 +9,8 @@ export function validRules(map){
   return record(map) && Object.entries(map).every(([id,entries])=>safe(id) && record(entries) &&
     Object.entries(entries).every(([key,v])=>safe(key) && record(v) &&
       ['tries','guided','solo','written','misses'].every(k=>Number.isSafeInteger(v[k]) && v[k]>=0) &&
+      (v.scaffold===undefined || typeof v.scaffold==='boolean') &&
+      (v.window===undefined || typeof v.window==='string' && /^[01]{1,5}$/.test(v.window)) &&
       typeof v.weak==='boolean' && Array.isArray(v.days) && v.days.length<=2 &&
       v.days.every(day=>typeof day==='string' && /^\d{4}-\d{2}-\d{2}$/.test(day))));
 }
@@ -20,6 +23,29 @@ export function ruleExercise(item){
   if(hits.length!==1)return item;
   const {index}=hits[0];
   return {...item,prompt:item.es.slice(0,index)+'___'+item.es.slice(index+item.answer.length)};
+}
+
+// One moving window per pattern, held on its latest independent item so
+// the existing validated rule backup stays self-contained. Never use XP.
+function history(rows){
+  return Object.values(rows || {}).find(row=>row.window)?.window || '';
+}
+export function grammarTurn(st,task){
+  const {item,lesson,guided,retry}=task;
+  if(lesson.type!=='usage')return {stage:'normal',item};
+  const rows=st.ruleProgress?.[lesson.id];
+  const recent=history(rows);
+  const band=st.settings?.paceBand;
+  const [low,high]=paceBounds(band);
+  const pct=100*recent.replaceAll('0','').length/(recent.length || 1);
+  const adapt=band!=='off' && !retry;
+  // A successful guided answer always gets a chance to transfer.
+  const lastGuided=Object.values(rows || {}).some(row=>row.scaffold);
+  if(guided || (adapt && (recent.length===5 && pct<low || recent.length<5 && recent.endsWith('00')) && !lastGuided))return {stage:'choice',item};
+  if(adapt && recent.length===5 && pct>high && !rows[item.id]?.weak){
+    return {stage:'phrase',item:{...item,...item.transfer}};
+  }
+  return {stage:'recall',item};
 }
 
 export function assessRule(item,input,spoken=false) {
@@ -35,6 +61,15 @@ export function assessRule(item,input,spoken=false) {
 export function registerRule(st,{lesson,item},result,{aided=false,spoken=false,day}) {
   const rows=((st.ruleProgress??={})[lesson.id]??={});
   const v=rows[item.id]??={tries:0,guided:0,solo:0,written:0,misses:0,weak:false,days:[]};
+  if(lesson.type==='usage'){
+    const recent=history(rows);
+    for(const row of Object.values(rows)){
+      delete row.scaffold;
+      if(!aided)delete row.window;
+    }
+    if(aided)v.scaffold=true;
+    else v.window=(recent+(result==='exact'?'1':'0')).slice(-5);
+  }
   v.tries++;
   if(result!=='exact'){
     v.weak=true;
@@ -61,7 +96,8 @@ export function ruleStats(st,lesson) {
   const days=new Set(active.flatMap(i=>rows[i.id].days));
   const applies=bases.size>=2 && active.some(i=>i.kind==='regular');
   const boundary=active.some(i=>i.kind==='limit');
-  const level=applies && boundary && days.size>=2 ? 3 : applies ? 2 : practiced.length ? 1 : 0;
+  const retained=lesson.type!=='usage' || (!weak && active.length>=4);
+  const level=applies && boundary && days.size>=2 && retained ? 3 : applies ? 2 : practiced.length ? 1 : 0;
   return {level,weak,practiced:practiced.length,active:active.length,boundary};
 }
 
@@ -78,7 +114,7 @@ export function shuffled(values,rand=Math.random){
 // use the same construction. So do two ongoing actions with different verbs.
 function contrast(lesson,item){
   if(lesson.type==='construction')return item.kind;
-  if(lesson.type==='contrast')return item.answer==='están'?'está':item.answer;
+  if(['contrast','usage'].includes(lesson.type))return item.answer==='están'?'está':item.answer;
 }
 function prefer(pool,test){
   const matches=pool.filter(test);
@@ -106,7 +142,8 @@ export function ruleRound(st,lesson,rand=Math.random,size=5) {
     pool=prefer(pool,i=>!prior.includes(contrast(lesson,i)));
     if(index)pool=prefer(pool,i=>contrast(lesson,i)!==prior.at(-1));
     const item=pool[0];
-    const guided=!index && !stats.active && !rows[item.id]?.weak;
+    const guided=!index && (lesson.type==='usage' ? !stats.practiced :
+      !stats.active && !rows[item.id]?.weak);
     items.splice(items.indexOf(item),1);
     order.push({lesson,item,guided});
   }
@@ -144,6 +181,7 @@ export function suggestedRelative(st,lesson,links,scope){
 // The two entry points are views over individual lesson records. Keep a
 // light transfer check for productive patterns and more turns for contrasts.
 export const ruleGroups=[
+  {id:'usage',title:'Grammaire en phrase',types:['usage'],size:8},
   {id:'tricks',title:'Astuces',types:['bridge','derive'],size:5},
   {id:'context',title:'Choisir en contexte',types:['construction','contrast'],size:8}
 ];
@@ -158,7 +196,7 @@ export function groupRound(st,lessons,group,rand=Math.random){
   ranked.sort((a,b)=>a.priority-b.priority || leastPlayed(a,b));
   // Reserve at least two turns per pattern. Keep the highest priority
   // lesson and rotate the others so repeated misses cannot hide new ones.
-  const capacity=Math.max(1,Math.floor(group.size/2));
+  const capacity=Math.max(1,group.id==='usage'?3:Math.floor(group.size/2));
   const selected=ranked.length<=capacity ? ranked :
     [ranked[0],...ranked.slice(1).sort(leastPlayed).slice(0,capacity-1)];
   const queues=selected.map(({lesson},i)=>ruleRound(st,lesson,rand,

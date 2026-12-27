@@ -13,6 +13,8 @@ function gap(item) {
   return { ...item, es };
 }
 
+import { grammarPatterns } from './grammar-patterns.js';
+
 export const lessons = [
   {
     type:'bridge', short:'-ité → -idad', gloss:['actividad','seguridad','seguro'], sourceEnding:'ité', ending:'idad', topics:['Du français à l’espagnol'], terms:['actividad'],
@@ -523,4 +525,5 @@ export const lessons = [
       }),
     ],
   },
+  ...grammarPatterns,
 ];

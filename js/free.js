@@ -6,10 +6,10 @@ import { attachWordLinks } from './word-links.js';
 import { batches } from './content-batches.js';
 import { tagFeedback } from './feedback.js';
 import { reviewFormat } from './adaptive-review.js';
-import { dialogueList, dialogueSuggestion, openScenario, openPass } from './topic-study.js';
+import { dialogueList, dialogueSuggestion, openScenario, openPass, dialogueOpening } from './topic-study.js';
 import { pickDialogue, unitSwipe } from './topic-view.js';
 import { afterDialogue } from './scenario-progress.js';
-import { verbPlan, practiceOrder, prepareExchange, dialoguePlan } from './verb-prep.js';
+import { verbPlan, practiceOrder, dialoguePlan } from './verb-prep.js';
 import { observeSentence } from './sentence-memory.js';
 import { showPartPractice } from './part-practice.js';
 import { priority } from './coach.js';
@@ -1181,7 +1181,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         }
       }
       const {scene}=followed || (named ? {scene:named} :
-        preflight ? prepareExchange(generate) : {scene:generate(Math.random)});
+        !journey && !pack.reviewOnly ? dialogueOpening(st,generate) : {scene:generate(Math.random)});
       dialogueLevel=definition?.level || level;
       tagFeedback(dialog,{topic:id,mode:'talk',level:dialogueLevel,
         scenario:definition?.id || planned?.role?.id,draw:sequence});

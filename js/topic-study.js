@@ -3,7 +3,7 @@
 import { keyFor } from './stars.js';
 import { metadata } from './taxonomy.js';
 import { wordStrength, needsIntro, needsMeaning } from './review.js';
-import { sentenceCards } from './sentence-memory.js';
+import { sentenceCards, contextWeights } from './sentence-memory.js';
 import { createExchange } from './exchange.js';
 import { socialExchange, socialRoles } from './social.js';
 import { prepareExchange } from './verb-prep.js';
@@ -72,10 +72,11 @@ function randomStream(state){
 // Older authored branches have no named slots. Try at most three legal
 // openings and favour a reply with fewer unfamiliar meanings. Draw only
 // when starting. Resume must use the original seed even as evidence grows.
-function opening(st,generate,previousSeed,random=Math.random){
+export function dialogueOpening(st,generate,previousSeed,random=Math.random){
   const build=seed=>prepareExchange(generate,randomStream(seed));
   if(previousSeed!=null)return {...build(previousSeed),seed:previousSeed};
-  let best;
+  let best=[];
+  const history=Object.keys(st.evidence || {}).length || Object.keys(st.wordReview || {}).length;
   for(let i=0;i<3;i++){
     const seed=Math.floor(random()*4294967296);
     const prepared=build(seed);
@@ -86,10 +87,17 @@ function opening(st,generate,previousSeed,random=Math.random){
       const cards=sentenceCards(st,line.es);
       return cards.length?cards.filter(c=>needsMeaning(st,c)).length:Infinity;
     }));
-    if(!best || gaps<best.gaps)best={...prepared,seed,gaps};
-    if(!gaps)break;
+    if(!best.length || gaps<best[0].gaps)best=[];
+    if(!best.length || gaps===best[0].gaps)best.push({...prepared,seed,gaps});
+    if(!gaps && !history)break;
   }
-  return best;
+  // A tie can revisit a shaky word on a legal learner line. The prepared
+  // intersection excludes partner cues, distractors and branch-only text.
+  // Keep the first random draw on equal weight. Never reroll a saved seed.
+  if(best.length===1 || !history)return best[0];
+  const groups=best.map(({scene})=>scene.requirements.lines.flatMap(line=>sentenceCards(st,line.es)));
+  const weights=contextWeights(st,groups);
+  return best[weights.indexOf(Math.max(...weights))];
 }
 function draw(st,def,sequence,restore,random=Math.random){
   const previous=previousDraw(st,def);
@@ -99,7 +107,7 @@ function draw(st,def,sequence,restore,random=Math.random){
   const generate=random=>def.role
     ? socialExchange([def.role],{level,sequence:n,scope:def.scope,random})
     : createExchange(def.pack,{level,sequence:3*n+def.chapter+(def.pack==='run'?1:0),initiator:n%2===0,random});
-  const {scene,forms,seed}=opening(st,generate,indices.seed,random);
+  const {scene,forms,seed}=dialogueOpening(st,generate,indices.seed,random);
   indices.seed=seed;
   return Object.assign(scene,{indices,forms});
 }
@@ -160,7 +168,7 @@ export function openScenario(st,def,sequence,resuming,save,manual=false){
 // score. Persist identifiers and a reproducible draw, never a transcript.
 export function openPass(st,pack,plan,level,sequence,generate,save,manual=false){
   const bookmarks=drafts(st.settings,manual);
-  const build=d=>opening(st,generate,d.seed);
+  const build=d=>dialogueOpening(st,generate,d.seed);
   let draft=plan.draft, prepared;
   if(draft){
     prepared=build(draft);
@@ -168,7 +176,7 @@ export function openPass(st,pack,plan,level,sequence,generate,save,manual=false)
     if(!draft.path.every(i=>scene.turn && scene.choose(i)) || !scene.turn)draft=null;
   }
   if(!draft){
-    prepared=opening(st,generate);
+    prepared=dialogueOpening(st,generate);
     draft={kind:'pass',level,sequence,seed:prepared.seed,
       batch:plan.batch.map(keyFor),tried:plan.tried?.map(keyFor),focus:keyFor(plan.cards[0]),role:plan.role?.key,path:[]};
   }

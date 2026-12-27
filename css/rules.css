@@ -113,3 +113,5 @@
 #next-step b {font:800 20px/1.05 'Baloo 2',sans-serif;overflow-wrap:anywhere}
 #next-step i {margin-left:auto;font:900 30px/1 Nunito,sans-serif}
 @media(max-width:365px){#next-step img{width:42px;height:46px} #next-step b{font-size:17px}}
+.rule-family[data-group=usage]{background:#e4dafc;box-shadow:0 3px #b597de}
+.subject-home .rule-launch{margin:12px 0 4px;width:100%;background:#e4dafc;color:var(--plum)}

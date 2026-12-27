@@ -16,6 +16,10 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  e:"et · devant le son i",
+  verlo:"le voir", levantarme:"me lever", mía:"la mienne / à moi", suya:"la sienne / à lui ou à elle",
+  solemos:"soler · nous avons l’habitude de",
+  impide:'empêche (impedir)', jueza:'juge (féminin)', audio:'audio', perú:'Pérou',
   aplaude:"applaudit (aplaudir)", emotiva:"émouvante", alegra:"réjouit (me alegra = ça me fait plaisir)", sea:"soit (ser) · o sea = c’est-à-dire",
   radiografía:'radiographie',late:'il ou elle bat (latir)',cultivos:'cultures agricoles',
   comerla:'la manger',laura:'Laura (prénom)',

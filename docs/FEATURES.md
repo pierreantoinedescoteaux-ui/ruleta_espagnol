@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Rumbo 1.71.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Rumbo 1.72.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -372,3 +372,9 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R194. [Learning controls](LEARNING-CONTROLS.md). Choose a mix, tune the rotation of difficult words, retry gap, order, guided and adaptive review, recall and progression in the same panel from settings and lessons. Preserve existing defaults and individual marks. Undo or reset without changing earned progress.
 - R195. [Spacing](LEARNING-CONTROLS.md). Offer bounded doubling, adjustable check and fluency delays and automatic suspension after actual scheduled successes. Protect early, assisted and repeated answers. Keep credit for a correct target in a partially wrong unassisted sentence.
 - R196. [Without reminders](LEARNING-CONTROLS.md). Retire a meaning, filtered selection or group with individual exceptions. Keep vocabulary in sentences and reopen it on a miss. Preserve unsuspended words, earning history and backup compatibility.
+
+## Grammar and supporting words · 1.72.0
+
+- R197. [Grammar in context](GRAMMAR-PRACTICE.md). Learn placement, agreement and meaning through French contrasts, a guided choice, independent retrieval and a longer chunk. Adapt support to recent unaided attempts using the configured success range. Protect alternatives, separate skills and retain progress across sessions.
+- R198. [Lexical expansion](LEXICAL-LIFT.md). Promote existing expressions to independent meanings where justified. Check each new word in choice, recall and sentence practice. Preserve old keys, isolate conjugation and report the remaining gaps on the same denominator.
+- R199. [Supporting words](CONTEXT-PRIORITY.md). Prefer a weaker supporting word where the intended sentence or dialogue permits it. Grant contextual credit only to supported, independently produced meanings. Check partial mistakes, ambiguity, hints and deterministic replay.

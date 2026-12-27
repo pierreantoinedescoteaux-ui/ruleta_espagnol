@@ -6,11 +6,11 @@ import { assessRule, ruleExercise } from '../js/rule-engine.js';
 const byId = new Map(lessons.map(l => [l.id, l]));
 const nonempty = value => typeof value === 'string' && !!value.trim();
 
-test('six lessons cover four groups with distinct guided, transfer and boundary examples', () => {
+test('original and contextual lessons cover five groups with distinct guided, transfer and boundary examples', () => {
   const ids = new Set();
   assert.equal(byId.size, lessons.length);
   for (const id of ['idad', 'cion', 'mente', 'llevar', 'estar', 'para']) assert.ok(byId.has(id), id);
-  assert.equal(new Set(lessons.map(l => l.group)).size, 4);
+  assert.equal(new Set(lessons.map(l => l.group)).size, 5);
   for (const l of lessons) {
     assert.ok([l.title, l.summary, l.group, l.guide, l.model.es, l.model.fr, l.boundary,
       ...l.steps, ...l.formula, ...l.aliases].every(nonempty), l.id);

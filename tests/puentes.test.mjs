@@ -30,9 +30,9 @@ test('shortcuts and contrasts share progress only with their own lessons',()=>{
   const st=fresh();
   for(const group of ruleGroups){
     const round=groupRound(st,lessons,group,()=>0);
-    assert.equal(round.length,group.id==='context'?8:5);
+    assert.equal(round.length,group.id==='tricks'?5:8);
     assert.equal(new Set(round.map(t=>t.item.id)).size,round.length);
-    assert.equal(new Set(round.map(t=>t.lesson)).size,group.id==='context'?3:2);
+    assert.equal(new Set(round.map(t=>t.lesson)).size,group.id==='tricks'?2:3);
     for(const task of round){
       assert.ok(group.types.includes(task.lesson.type));
       registerRule(st,task,'exact',{day:'2026-04-20',aided:task.guided});

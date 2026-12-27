@@ -1,5 +1,5 @@
 import { creditDialogueForm, unknownAnswer } from './flow-feedback.js';
-import { applyParts, dialogueParts, showParts } from './answer-parts.js';
+import { applyParts, dialogueParts, showParts, observeMatches } from './answer-parts.js';
 import { observeSentence } from './sentence-memory.js';
 import { promptGloss } from './prompt-gloss.js';
 import { promptHelp } from './known.js';
@@ -125,6 +125,17 @@ export function replyEvidence(st,turn,text,assisted,helped=new Set(),labels=new 
   if(!text)return;
   if(!assisted && !labels.has(turn.grammar?.inf))creditDialogueForm(st,turn.grammar,text);
   return observeSentence(st,text,{kind:assisted?'guided':'context',helped,targets});
+}
+
+// A typed correction can preserve an unchanged word even if one other
+// span was omitted. An ambiguous line, a revealed model or a blank answer
+// cannot prove it. A verb cell needs the stricter, fully identified plan.
+export function partialReply(st,turn,plan,text,guided,hints=new Set(),labels=new Set()){
+  if(!text?.trim() || !plan)return;
+  applyParts(st,plan,{dialogue:true,assisted:guided,helped:hints});
+  if(guided || (!plan.clear && !plan.aligned))return;
+  if(plan.clear && !labels.has(turn.grammar?.inf))creditDialogueForm(st,turn.grammar,text);
+  observeMatches(st,plan,text,{helped:hints,support:turn.options[plan.index]?.support});
 }
 
 // The live conversation, including speech and capture, waits for the choice.
@@ -542,11 +553,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
       const plan=!message && !spoken && dialogueParts(turn,text,st);
       const guided=helped;
       function registerParts(){
-        applyParts(st,plan,{dialogue:true,assisted:guided,helped:hints});
-        if(plan.clear && !guided){
-          if(!labels.has(turn.grammar?.inf))creditDialogueForm(st,turn.grammar,text);
-          observeSentence(st,plan.es,{kind:'context',matched:text,helped:hints});
-        }
+        partialReply(st,turn,plan,text,guided,hints,labels);
       }
       unknown.textContent='Je ne savais pas';
       unknown.onclick=()=>{

@@ -6,7 +6,7 @@ import { conjugate } from './conjugate.js';
 import { TENSES } from './verbs.js';
 import { resolveVerb, verbSense } from './verb-roster.js';
 import { acceptedAccent, compareAnswer } from './correction.js';
-import { sentenceCards, wordReading } from './sentence-memory.js';
+import { sentenceCards, wordReading, observeSentence } from './sentence-memory.js';
 import { phraseSpans, timeDifference, timeSpans } from './word-parts.js';
 import { recordWord } from './review.js';
 import { grade, itemKey } from './store.js';
@@ -200,14 +200,32 @@ export function dialogueParts(turn,text,st){
     for(const es of [option.es,...option.alternatives || []]){
       const plan=answerParts({...option,es,forms:turn.grammar?[turn.grammar]:[]},text,undefined,undefined,st);
       if(plan?.clear && !plan.changes.length)return;
-      if(plan?.clear)matches.set(signature(es),{...plan,index});
+      // Omission can align with two answers even if only one of their
+      // verbs has an unambiguous inflection. Neither can then be blamed.
+      if(plan?.clear || plan?.aligned)matches.set(signature(es),{...plan,index});
     }
   }
-  if(matches.size===1)return [...matches.values()][0];
-  if(matches.size || allowed.length!==1)return;
+  if(matches.size>1)return;
+  const [unique]=matches.values();
+  if(unique?.clear || allowed.length===1 && unique)return unique;
+  if(allowed.length!==1)return;
   const [index]=allowed;
   const plan=answerParts({...turn.options[index],forms:turn.grammar?[turn.grammar]:[]},text,undefined,undefined,st);
   if(plan?.changes.length)return {...plan,index};
+}
+
+// Scope partial credit to the intersection of the intended and supplied
+// senses. A changed support such as rojo for rojos cannot also earn a
+// successful production under its canonical label in the very same turn.
+export function observeMatches(st,plan,text,{helped,...context}={}){
+  if(!text?.trim() || (!plan.clear && !plan.aligned))return;
+  const omit=new Set(helped);
+  for(const part of plan.changes){
+    for(const card of [part.card,part.component,part.review==='meaning' && part.meaning]){
+      if(card)omit.add(keyFor(card.source || card));
+    }
+  }
+  observeSentence(st,plan.es,{...context,kind:'context',matched:text,helped:omit});
 }
 
 export function applyParts(st,plan,{repairs,assisted=false,dialogue=false,helped}={}){

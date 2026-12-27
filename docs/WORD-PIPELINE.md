@@ -1,6 +1,8 @@
 # How Ruleta turns Spanish words into practice
 
-## What to automate next
+**[Standalone meanings · 1.72.0](LEXICAL-LIFT.md)** made 104 of the 139 gaps below playable, including 68 verbs. The new candidate script expedites dictionary lookup and keeps the final meaning choice explicit. Start the next vocabulary pass with 29 frequent B1 gaps.
+
+## Prior feasibility check
 
 **1.71.0 · read-only feasibility check.** Prioritize the missing standalone verb meanings inside existing expressions. Use the original [A1–A2 and B1 samples](CONVERSATION-BRIDGE.md#coverage-measured-on-the-same-sample). The app exercises all 547 distinct simple A1–A2 spellings in the Cervantes sample and has two situations for each of 51 tracked objectives. A spelling match can still miss the intended sense. The separate ELELex frequency check has 139 of 708 early spellings without a standalone catalogue target. This is a practical expansion list. No single inventory guarantees a level.
 

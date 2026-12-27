@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.71.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.72.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -361,3 +361,9 @@ Each request counts once. Live means available in the installed release. Preview
 - **R194 · Live · Choose your pace** — Under Réglages → Apprentissage et rappels choose Découvrir. Change the pause after errors, close and reopen from a lesson. Check Sur mesure and try reset followed by Annuler.
 - **R195 · Live · Spacing and credit** — Under Espacer les révisions choose Doubler and 5 scheduled successes. Try ¿Cuándo llegas a Cali? for Quand reviens-tu à Cali ? without help. Check the credit on cuándo and the miss on volver, then check the next due date in Mes mots.
 - **R196 · Live · Pause selected words** — In Mes acquis select Les pronoms sujets → Tout ∞, set one to ✓, preview and save. Reopen Mes mots and filter Mes coches. Only the other pronouns should show ∞ and a later real error can reopen one.
+
+## Grammar and supporting words · 1.72.0
+
+- **R197 · Live · Grammar in context** — In Règles → Grammaire en phrase, try A, en ou de ? and Le, la, lui… dans quel ordre ? Compare the worked choice with a second sentence from memory. Check the position of the pronoun, the French explanation and a later round with a wider blank after five independent successes.
+- **R198 · Live · A1–A2 lexical expansion** — Open Raconter une histoire and look for contar. Check the example, a word quiz, French-to-Spanish recall and a sentence. The separate frequent-word check now has 673 of 708 spellings as standalone targets.
+- **R199 · Live · Supporting words** — Try a sentence with a known question word and an uncertain verb or colour. Confirm only the identifiable mistake is marked for review and the other words you actually supplied gain credit. A compatible fresh dialogue can favour weak words without changing a saved conversation.

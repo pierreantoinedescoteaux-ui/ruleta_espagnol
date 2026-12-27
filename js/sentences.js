@@ -3,6 +3,74 @@ import { SUBJECTS } from './verbs.js';
 // Each cue is a pair: the learner sees the same situation before and after recall.
 // A second pair adds variety without combining unrelated times and places.
 const cues = {
+  acabar: ['terminer', 'el capítulo', 'le chapitre', 'la tarea', 'le devoir'],
+  acercar: ['rapprocher', 'la silla de la mesa', 'la chaise de la table', 'el sofá de la ventana', 'le canapé de la fenêtre'],
+  alquilar: ['louer', 'un apartamento', 'un appartement', 'una habitación', 'une chambre'],
+  aparecer: ['apparaître', 'en una foto', 'sur une photo', 'en el video', 'dans la vidéo'],
+  añadir: ['ajouter', 'sal a la sopa', 'du sel à la soupe', 'agua a la mezcla', 'de l’eau au mélange'],
+  caer: ['tomber', 'al agua', 'dans l’eau', 'en la trampa', 'dans le piège'],
+  cansar: ['fatiguer', 'a los niños', 'les enfants', 'al equipo', 'l’équipe'],
+  casar: ['marier', 'a una pareja', 'un couple', 'a dos amigos', 'deux amis'],
+  celebrar: ['fêter', 'el cumpleaños de Ana', 'l’anniversaire d’Ana', 'la victoria', 'la victoire'],
+  comunicar: ['communiquer', 'la noticia', 'la nouvelle', 'los resultados', 'les résultats'],
+  conectar: ['brancher', 'el computador', 'l’ordinateur', 'el micrófono', 'le micro'],
+  conseguir: ['obtenir', 'ayuda', 'de l’aide', 'un permiso', 'une autorisation'],
+  conservar: ['préserver', 'la naturaleza', 'la nature', 'el centro histórico', 'le centre historique'],
+  construir: ['construire', 'una casa', 'une maison', 'un puente', 'un pont'],
+  contar: ['raconter', 'una historia', 'une histoire', 'una anécdota', 'une anecdote'],
+  convertir: ['convertir', 'el archivo a PDF', 'le fichier en PDF', 'el texto en audio', 'le texte en audio'],
+  crear: ['créer', 'un grupo', 'un groupe', 'una página', 'une page'],
+  dedicar: ['consacrer', 'una hora al proyecto', 'une heure au projet', 'tiempo a la lectura', 'du temps à la lecture'],
+  desear: ['souhaiter', 'buena suerte al grupo', 'bonne chance au groupe', 'un buen viaje a Ana', 'un bon voyage à Ana'],
+  dirigir: ['diriger', 'la reunión', 'la réunion', 'un equipo', 'une équipe'],
+  disfrutar: ['profiter', 'del viaje', 'du voyage', 'de la playa', 'de la plage'],
+  divertir: ['amuser', 'a los niños', 'les enfants', 'al público', 'le public'],
+  echar: ['verser', 'agua en la olla', 'de l’eau dans la casserole', 'leche en la taza', 'du lait dans la tasse'],
+  elegir: ['choisir', 'una opción', 'une option', 'el lugar', 'l’endroit'],
+  enamorar: ['séduire', 'al público', 'le public', 'a todo el mundo', 'tout le monde'],
+  esconder: ['cacher', 'la llave', 'la clé', 'el regalo', 'le cadeau'],
+  existir: ['exister', 'en el cuento', 'dans le conte', 'en la imaginación de Ana', 'dans l’imagination d’Ana'],
+  formar: ['former', 'un equipo', 'une équipe', 'un grupo', 'un groupe'],
+  freír: ['faire', 'un huevo', 'un œuf', 'las papas', 'les pommes de terre', 'frire'],
+  guardar: ['enregistrer', 'el archivo', 'le fichier', 'la foto', 'la photo'],
+  importar: ['importer', 'café de Colombia', 'du café de Colombie', 'fruta de Perú', 'des fruits du Pérou'],
+  incluir: ['inclure', 'el transporte', 'le transport', 'los gastos', 'les frais'],
+  informar: ['informer', 'al grupo', 'le groupe', 'a los clientes', 'les clients'],
+  intentar: ['essayer', 'terminar a tiempo', 'de finir à temps', 'resolver el problema', 'de résoudre le problème'],
+  interesar: ['intéresser', 'al público', 'le public', 'a los estudiantes', 'les étudiants'],
+  levantar: ['lever', 'la mano', 'la main', 'los brazos', 'les bras'],
+  mantener: ['maintenir', 'el contacto', 'le contact', 'el mismo ritmo', 'le même rythme'],
+  mostrar: ['montrer', 'una foto', 'une photo', 'un ejemplo', 'un exemple'],
+  observar: ['observer', 'las aves', 'les oiseaux', 'el paisaje', 'le paysage'],
+  ocupar: ['occuper', 'un asiento', 'une place assise', 'la primera fila', 'le premier rang'],
+  ofrecer: ['offrir', 'ayuda', 'de l’aide', 'una solución', 'une solution'],
+  parecer: ['sembler', 'de otra época', 'venir d’une autre époque', 'de aquí', 'venir d’ici'],
+  participar: ['participer', 'en la reunión', 'à la réunion', 'en el proyecto', 'au projet'],
+  preocupar: ['inquiéter', 'al equipo', 'l’équipe', 'a los vecinos', 'les voisins'],
+  preparar: ['préparer', 'el informe', 'le rapport', 'la reunión', 'la réunion'],
+  presentar: ['présenter', 'el proyecto', 'le projet', 'una propuesta', 'une proposition'],
+  producir: ['produire', 'café', 'du café', 'chocolate', 'du chocolat'],
+  proponer: ['proposer', 'una fecha', 'une date', 'otra idea', 'une autre idée'],
+  proteger: ['protéger', 'al grupo', 'le groupe', 'a los niños', 'les enfants'],
+  realizar: ['réaliser', 'una encuesta', 'un sondage', 'el proyecto', 'le projet'],
+  recoger: ['récupérer', 'un paquete', 'un colis', 'las llaves', 'les clés'],
+  relacionar: ['relier', 'las dos ideas', 'les deux idées', 'las palabras con las imágenes', 'les mots aux images'],
+  relajar: ['détendre', 'los hombros', 'les épaules', 'los músculos', 'les muscles'],
+  reservar: ['réserver', 'una mesa', 'une table', 'una habitación', 'une chambre'],
+  reír: ['rire', 'con los amigos', 'avec les amis', 'en el cine', 'au cinéma'],
+  rodear: ['faire', 'el lago', 'du lac', 'el parque', 'du parc', 'le tour'],
+  sacar: ['retirer', 'dinero', 'de l’argent', 'cien mil pesos', 'cent mille pesos'],
+  sentar: ['faire', 'al niño en la silla', 'l’enfant sur la chaise', 'a los invitados a la mesa', 'les invités à table', 'asseoir'],
+  servir: ['servir', 'la comida', 'le repas', 'el desayuno', 'le petit-déjeuner'],
+  significar: ['compter', 'mucho para el equipo', 'beaucoup pour l’équipe', 'mucho para Ana', 'beaucoup pour Ana'],
+  situar: ['situer', 'la ciudad en el mapa', 'la ville sur la carte', 'el pueblo al norte del río', 'le village au nord de la rivière'],
+  sonar: ['avoir', 'como un robot', 'une voix de robot', 'como una estrella de rock', 'une voix de star du rock'],
+  sorprender: ['surprendre', 'a los invitados', 'les invités', 'al público', 'le public'],
+  tocar: ['jouer', 'la guitarra', 'de la guitare', 'el piano', 'du piano'],
+  utilizar: ['utiliser', 'un ejemplo', 'un exemple', 'otra palabra', 'un autre mot'],
+  valer: ['valoir', 'más de lo previsto', 'plus que prévu', 'el doble en este juego', 'le double dans ce jeu'],
+  variar: ['varier', 'el ritmo', 'le rythme', 'los ejemplos', 'les exemples'],
+  vestir: ['habiller', 'al bebé', 'le bébé', 'a los niños', 'les enfants'],
   desaparecer: ['disparaître', 'entre los árboles', 'entre les arbres', 'en la niebla', 'dans le brouillard'],
   descubrir: ['découvrir', 'un lugar tranquilo', 'un endroit calme', 'una canción nueva', 'une nouvelle chanson'],
   imaginar: ['imaginer', 'otra solución', 'une autre solution', 'el viaje', 'le voyage'],
@@ -163,6 +231,24 @@ const people = {
 
 // Present, past participle, future stem. Regular -er forms are derived below.
 const verbs = {
+  apparaître: ['apparais apparais apparaît apparaissons apparaissez apparaissent', 'apparu', 'apparaîtr'],
+  obtenir: ['obtiens obtiens obtient obtenons obtenez obtiennent', 'obtenu', 'obtiendr'],
+  construire: ['construis construis construit construisons construisez construisent', 'construit', 'construir'],
+  convertir: ['convertis convertis convertit convertissons convertissez convertissent', 'converti', 'convertir'],
+  diriger: ['dirige diriges dirige dirigeons dirigez dirigent'],
+  choisir: ['choisis choisis choisit choisissons choisissez choisissent', 'choisi', 'choisir'],
+  séduire: ['séduis séduis séduit séduisons séduisez séduisent', 'séduit', 'séduir'],
+  inclure: ['inclus inclus inclut incluons incluez incluent', 'inclus', 'inclur'],
+  essayer: ['essaie essaies essaie essayons essayez essaient', 'essayé', 'essaier'],
+  lever: ['lève lèves lève levons levez lèvent', 'levé', 'lèver'],
+  maintenir: ['maintiens maintiens maintient maintenons maintenez maintiennent', 'maintenu', 'maintiendr'],
+  inquiéter: ['inquiète inquiètes inquiète inquiétons inquiétez inquiètent'],
+  produire: ['produis produis produit produisons produisez produisent', 'produit', 'produir'],
+  protéger: ['protège protèges protège protégeons protégez protègent'],
+  détendre: ['détends détends détend détendons détendez détendent', 'détendu', 'détendr'],
+  rire: ['ris ris rit rions riez rient', 'ri', 'rir'],
+  surprendre: ['surprends surprends surprend surprenons surprenez surprennent', 'surpris', 'surprendr'],
+  valoir: ['vaux vaux vaut valons valez valent', 'valu', 'vaudr'],
   disparaître: ['disparais disparais disparaît disparaissons disparaissez disparaissent', 'disparu', 'disparaîtr'],
   servir: ['sers sers sert servons servez servent', 'servi', 'servir'],
   ralentir: ['ralentis ralentis ralentit ralentissons ralentissez ralentissent', 'ralenti', 'ralentir'],
@@ -247,7 +333,7 @@ function french(inf, tense, subject, prefix) {
   } else if (tense === 'irA') {
     form = verbs.aller[0].split(' ')[i] + ' ' + reflexive + verb;
   } else if (tense === 'pret') {
-    const etre = reflexive || ['aller', 'venir', 'revenir', 'sortir', 'arriver', 'entrer', 'monter', 'descendre', 'rentrer', 'naître', 'mourir'].includes(verb);
+    const etre = reflexive || ['aller', 'venir', 'revenir', 'sortir', 'arriver', 'entrer', 'monter', 'descendre', 'rentrer', 'naître', 'mourir', 'apparaître', 'tomber'].includes(verb);
     const aux = verbs[etre ? 'être' : 'avoir'][0].split(' ')[i];
     const feminine = ['ella', 'ellas'].includes(subject) ? 'e' : '';
     const plural = ['nosotros', 'ellos', 'ellas', 'ustedes'].includes(subject) ? 's' : '';
@@ -260,7 +346,7 @@ function french(inf, tense, subject, prefix) {
   } else {
     form = reflexive + (present ? present.split(' ')[i] : stem + ['e', 'es', 'e', 'ons', 'ez', 'ent'][i]);
   }
-  return ((prefix ?? pronoun) + ' ' + form).replace(/\b(je|me|te|se) (?=[aeiouéê])/g, (_, word) => word[0] + '’');
+  return ((prefix ?? pronoun) + ' ' + form).replace(/\b(je|me|te|se) (?=[aeiouéê]|habill)/g, (_, word) => word[0] + '’');
 }
 
 // Align a Spanish form with a French word already present in a bilingual
@@ -269,7 +355,7 @@ export function frenchVerbWords(inf,tense,person) {
   if(person==null || !Object.hasOwn(cues,inf))return [];
   // The auxiliary alone in « avoir besoin de » cannot identify necesitar.
   if(inf==='necesitar')return ['besoin'];
-  if(['ser','desayunar','merendar','cuidar'].includes(inf))return [];
+  if(['ser','desayunar','merendar','cuidar','sentar','freír','rodear','sonar'].includes(inf))return [];
   const variants={llevar:['porter','emporter','apporter'],vivir:['vivre','habiter'],regresar:['rentrer','revenir']};
   const labels=variants[inf] || [cues[inf][0]];
   const people=SUBJECTS.filter(s=>s.f===person);

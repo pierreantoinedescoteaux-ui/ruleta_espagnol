@@ -1,4 +1,4 @@
-import { pref } from './learning-policy.js';
+import { pref, paceBounds } from './learning-policy.js';
 // One scheduler per open topic. Only record() writes to learner state.
 // Recognition / recall and conjugation grades still belong to review and store.
 import { adaptivePlanner, reviewFormat } from './adaptive-review.js';
@@ -12,6 +12,7 @@ import { talkWords, bestStory } from './exchange.js';
 import { offersFocus } from './intent.js';
 import { examples, variations } from './free-engine.js';
 import { evidenceFor, needsIntro, sprintReady, availableWord } from './review.js';
+import { sentenceCards, contextWeights } from './sentence-memory.js';
 import { choiceDeck } from './target-kind.js';
 import { keyFor } from './stars.js';
 import { flowModes } from './group-practice.js';
@@ -229,7 +230,7 @@ export function createFlow(id, st, options={}, customPack=null) {
     return target;
   }
 
-  function sentence(card) {
+  function sentence(card,type) {
     const options=byWord.get(targetKey(card));
     const history=(prompts.get(card) || []).filter(es=>options.some(row=>row.es===es));
     const [,previous,count]=lastExample(st,card);
@@ -257,13 +258,31 @@ export function createFlow(id, st, options={}, customPack=null) {
         return grammarHelp>=2 ? grade>=2 || form?.right>0 : grade<=1 || struggle(form);
       });
     }
-    const row=candidates[Math.floor(random()*candidates.length)];
+    // Choose only after the target, frame, complexity and grammar gates.
+    // Gaps expose supporting words and cannot test them. Keep the original
+    // draw (and RNG stream) when there is no relevant history.
+    const vary=row=>privateCard(card) ? row : varyDistance(st,varySentence(row,count),count);
+    const roll=random();
+    let row=candidates[Math.floor(roll*candidates.length)];
+    if(type==='full' && candidates.length>1 && !privateCard(card) &&
+        (Object.keys(st.evidence || {}).length || Object.keys(st.wordReview || {}).length)){
+      const focus=keyFor(card.source || card);
+      const groups=candidates.map(original=>{
+        const {es,support}=vary(original);
+        return sentenceCards(st,es,{support}).filter(c=>keyFor(c)!==focus);
+      });
+      const weights=contextWeights(st,groups);
+      if(weights.some(w=>w!==weights[0])){
+        let pick=roll*weights.reduce((a,b)=>a+b,0);
+        row=candidates.find((_,i)=>(pick-=weights[i])<0) || candidates.at(-1);
+      }
+    }
     frames.push(row.frame);
     history.push(row.es);
     if (frames.length>4) frames.shift();
     if (history.length>=options.length) history.shift();
     prompts.set(card,history);
-    const varied=privateCard(card) ? row : varyDistance(st,varySentence(row,count),count);
+    const varied=vary(row);
     return {...varied,originalLine:row.es,options:shuffle(varied.options,random)};
   }
 
@@ -665,7 +684,7 @@ export function createFlow(id, st, options={}, customPack=null) {
       task.options=deck.options(card,familiar.length>=3 ? familiar : choices);
     }
     if (type==='gap'||type==='full') {
-      task.row=sentence(card);
+      task.row=sentence(card,type);
       if (fallback) task.fallback=fallback;
     }
     issued.set(task,{mode,filters,reviewing});
@@ -753,11 +772,7 @@ export function createFlow(id, st, options={}, customPack=null) {
 
 // Adapt the intake of new meanings, not the microphone or the mastery score.
 // Require a failed retry before slowing. Keep a deliberate manual change intact.
-export function paceBounds(band){
-  if(band==='50-70')return [50,70];
-  if(band==='60-90')return [60,90];
-  return [60,80];
-}
+export { paceBounds };
 
 // The round result uses the same lower boundary as intake. A manual
 // pace disables speed changes, but still lets a low score suggest review.

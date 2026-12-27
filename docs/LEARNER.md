@@ -1,5 +1,7 @@
 # Learner decisions
 
+- Before adding any practice, identify what the learner needs to do in a real sentence. Use French contrasts, a worked choice, independent retrieval and a new transfer example. Teach placement in context for forms like *de* and *se*. Treat 60–80% as an adjustable support target. Give credit for identifiable supporting meanings the learner actually produces.
+
 - Keep [learning settings](LEARNING-CONTROLS.md) grouped, reversible and available from practice. Let learners retire pronouns and numbers together with exceptions, or pause automatically on delayed successes. Give earned credit to a clear unaided target even if another part of the sentence is wrong. Keep form and meaning distinct.
 
 - Protect time for new vocabulary when a small number of persistent errors block a tier. Keep a way to retry and respect the chosen themes. Show which verb meaning caused a clear mix-up. Let the learner distinguish meaning from conjugation on an uncertain miss. [Trial results](LEARNING-TRIALS.md)

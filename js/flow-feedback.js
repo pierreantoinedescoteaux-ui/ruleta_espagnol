@@ -6,7 +6,7 @@ import { conjugate } from './conjugate.js';
 import { resolveVerb } from './verb-roster.js';
 import { TENSES } from './verbs.js';
 import { wordCue, slot } from './word-cue.js';
-import { answerParts, applyParts, habitModel } from './answer-parts.js';
+import { answerParts, applyParts, habitModel, observeMatches } from './answer-parts.js';
 import { measureComponents } from './measures.js';
 import { observeSentence } from './sentence-memory.js';
 import { sentenceIssue, verbIssue } from './coach.js';
@@ -197,7 +197,7 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
   const {type,card}=task;
   const row=result.example || task.row;
   const helped=task.helped;
-  const context={kind:'context',exclude:card,helped};
+  const context={kind:'context',exclude:card,helped,support:row?.support};
   const confirmedTarget=result.parts?.aligned && result.parts.target?.kind==='exact' && result.parts.changes[0]?.form;
   const sentenceRecall=()=>recordWord(st,card,assisted?'guided':'recalled',Date.now(),true);
   const {text,expected,comparison,right,scope,support,supportError}=result;
@@ -212,7 +212,7 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
   }
   trackPart(st,task,result,{assisted,self,repairs});
   const model=result.parts?.es || row?.es || (card && wordCue(card).full) || card?.es || '';
-  if(model.includes(' '))observeSentence(st,model,{exclude:card});
+  if(model.includes(' '))observeSentence(st,model,{exclude:card,support:row?.support});
   if(result.equivalent){
     task.targetOutcome='self';
     if(!self)creditVariant(st,card,expected,assisted);
@@ -239,7 +239,7 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
     return right?assisted?'help':'right':'miss';
   }
   if(result.parts?.target && !self && (!result.uncertain || confirmedTarget || result.unknown)){
-    if(!assisted)observeSentence(st,expected,{...context,matched:text});
+    if(!assisted && !task.context?.gap)observeMatches(st,result.parts,text,context);
     const target=result.parts.target || {};
     applyParts(st,result.parts,{repairs,assisted,helped});
     const success=assisted?'help':'right';
@@ -261,9 +261,9 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
     task.skipForm=true;
     return 'miss';
   }
-  if(type==='recall' && !assisted && !self && text && model!==expected && checkWord(text,{es:model})==='exact')
+  if(type==='recall' && !task.context?.gap && !assisted && !self && text && model!==expected && checkWord(text,{es:model})==='exact')
     observeSentence(st,model,context);
-  else if((type==='full' || type==='recall') && !assisted && !self && text && expected?.includes(' ')){
+  else if((type==='full' || type==='recall' && !task.context?.gap) && !assisted && !self && text && expected?.includes(' ')){
     // The answer, never the whole displayed example, supplies credit.
     // Exclude the unmatched span entirely, even when it is just one letter.
     const [a,b]=comparison.expectedRange || [];

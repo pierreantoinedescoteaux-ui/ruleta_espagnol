@@ -1,0 +1,270 @@
+[
+  {
+    "unit": "theme-15",
+    "rows": [
+      ["la ruta", "l’itinéraire", "route", "¿Cuál es la ruta más corta?", "Quel est l’itinéraire le plus court ?", "Nom", "Route, itinéraire"]
+    ],
+    "tips": {}
+  },
+  {
+    "unit": "theme-32",
+    "rows": [
+      ["el estado", "l’état (condition)", "condition", "¿Cuál es el estado de salud de Ana?", "Quel est l’état de santé d’Ana ?", "Nom", "Manière d’être, état"],
+      ["la salud", "la santé", "health", "Caminar es bueno para la salud.", "Marcher est bon pour la santé.", "Nom", "Santé"]
+    ],
+    "tips": {
+      "el estado": "El estado de salud indique l’état de santé. El Estado avec une majuscule désigne l’État."
+    }
+  },
+  {
+    "unit": "theme-34",
+    "rows": [
+      ["internacional", "international", "international", "Es un encuentro internacional.", "C’est une rencontre internationale.", "Adjectif", "International"],
+      ["nacional", "national", "national", "Este parque nacional queda en Colombia.", "Ce parc national se trouve en Colombie.", "Adjectif", "National"],
+      ["oficial", "officiel", "official", "El documento oficial está listo.", "Le document officiel est prêt.", "Adjectif", "Officiel"]
+    ],
+    "tips": {}
+  },
+  {
+    "unit": "theme-35",
+    "rows": [
+      ["el calor", "la chaleur", "heat", "El calor me impide dormir.", "La chaleur m’empêche de dormir.", "Nom", "Chaleur"],
+      ["fresco", "frais (température)", "cool", "El aire está fresco esta mañana.", "L’air est frais ce matin.", "Adjectif", "Frais"]
+    ],
+    "tips": {}
+  },
+  {
+    "unit": "theme-36",
+    "rows": [
+      ["el cuarto", "la chambre (pièce)", "room", "El cuarto de Ana tiene dos ventanas.", "La chambre d’Ana a deux fenêtres.", "Nom", "Chambre à coucher"],
+      ["propio", "propre (à soi)", "own", "Quiero tener mi propio espacio.", "Je veux avoir mon propre espace.", "Adjectif", "Personnel, propre"],
+      ["acercar", "rapprocher", "move closer", "¿Puedes acercar el micrófono a la boca?", "Tu peux rapprocher le micro de ta bouche ?", "Verbe", "Approcher, rapprocher"],
+      ["alquilar", "louer", "rent", "Vamos a alquilar una casa en Cali.", "On va louer une maison à Cali.", "Verbe", "Louer, donner en location"]
+    ],
+    "tips": {
+      "el cuarto": "Dans une maison, el cuarto désigne une pièce. Pour une heure, y cuarto indique un quart d’heure."
+    }
+  },
+  {
+    "unit": "theme-37",
+    "rows": [
+      ["ocupar", "occuper (une place)", "occupy", "¿Puedo ocupar este asiento?", "Je peux occuper cette place ?", "Verbe", "Occuper"],
+      ["recoger", "aller chercher (un objet)", "pick up", "Necesito recoger un paquete.", "Je dois aller chercher un colis.", "Verbe", "Prendre, passer prendre"],
+      ["sacar", "retirer (de l’argent)", "withdraw", "Voy a sacar dinero del cajero.", "Je vais retirer de l’argent au distributeur.", "Verbe"],
+      ["valer", "valoir", "be worth", "¿Cuánto puede valer esta bicicleta?", "Combien peut valoir ce vélo ?", "Verbe", "Valoir"]
+    ],
+    "tips": {}
+  },
+  {
+    "unit": "theme-38",
+    "rows": [
+      ["electrónico", "électronique", "electronic", "Busco un aparato electrónico para leer.", "Je cherche un appareil électronique pour lire.", "Adjectif", "Électronique"],
+      ["conectar", "brancher", "connect", "Voy a conectar el cargador.", "Je vais brancher le chargeur.", "Verbe"],
+      ["convertir", "convertir", "convert", "Necesito convertir este archivo a PDF.", "Je dois convertir ce fichier en PDF.", "Verbe", "Convertir"],
+      ["guardar", "enregistrer (un fichier)", "save a file", "No olvides guardar el archivo.", "N’oublie pas d’enregistrer le fichier.", "Verbe"]
+    ],
+    "tips": {
+      "guardar": "Avec un fichier, guardar veut dire enregistrer. On peut aussi guardar una llave, ranger une clé."
+    }
+  },
+  {
+    "unit": "theme-41",
+    "rows": [
+      ["relajar", "détendre", "relax", "Este ejercicio ayuda a relajar los hombros.", "Cet exercice aide à détendre les épaules.", "Verbe", "Décontracter"]
+    ],
+    "tips": {}
+  },
+  {
+    "unit": "theme-43",
+    "rows": [
+      ["el hambre", "la faim", "hunger", "La fruta me quitó el hambre.", "Le fruit m’a coupé la faim.", "Nom", "Faim", "f"],
+      ["el vino", "le vin", "wine", "¿Me trae el vino de la casa?", "Vous m’apportez le vin de la maison ?", "Nom", "Vin"],
+      ["servir", "servir (à table)", "serve", "¿Puedes servir el café?", "Tu peux servir le café ?", "Verbe", "Servir, être utile"]
+    ],
+    "tips": {
+      "el hambre": "Hambre est féminin. Au singulier, on dit el hambre mais mucha hambre.",
+      "el vino": "Le nom el vino désigne le vin. Dans Ana vino ayer, vino est le passé du verbe venir."
+    }
+  },
+  {
+    "unit": "theme-44",
+    "rows": [
+      ["medio", "demi", "half", "Necesito medio kilo de arroz.", "Il me faut un demi-kilo de riz.", "Adjectif", "Demi"],
+      ["añadir", "ajouter", "add", "¿Puedo añadir un poco de sal?", "Je peux ajouter un peu de sel ?", "Verbe", "Ajouter quelque chose à autre chose, accroître"],
+      ["echar", "verser (un liquide)", "pour", "Hay que echar agua en la olla.", "Il faut verser de l’eau dans la casserole.", "Verbe"],
+      ["freír", "faire frire", "fry", "Voy a freír las papas.", "Je vais faire frire les pommes de terre.", "Verbe", "Frire"],
+      ["importar", "importer (des marchandises)", "import goods", "La tienda va a importar chocolate.", "Le magasin va importer du chocolat.", "Verbe"],
+      ["producir", "produire", "produce", "Aquí se puede producir buen café.", "Ici, on peut produire du bon café.", "Verbe", "Produire"]
+    ],
+    "tips": {
+      "echar": "Echar agua = verser de l’eau. Echar de menos a alguien = ressentir le manque de quelqu’un.",
+      "importar": "Pour les marchandises, importar veut dire importer. Me importa signifie ça compte pour moi."
+    }
+  },
+  {
+    "unit": "theme-45",
+    "rows": [
+      ["el zapato", "la chaussure", "shoe", "¿Dónde está el zapato derecho?", "Où est la chaussure droite ?", "Nom", "Chaussure"],
+      ["vestir", "habiller quelqu’un", "dress someone", "¿Puedes vestir al bebé?", "Tu peux habiller le bébé ?", "Verbe", "Habiller, revêtir, vêtir"]
+    ],
+    "tips": {
+      "vestir": "Vestir a alguien = habiller quelqu’un. Vestirse = s’habiller."
+    }
+  },
+  {
+    "unit": "theme-46",
+    "rows": [
+      ["disfrutar", "profiter de, apprécier", "enjoy", "Quiero disfrutar de las vacaciones.", "Je veux profiter des vacances.", "Verbe", "profiter de"],
+      ["reservar", "réserver", "reserve", "Quiero reservar una habitación doble.", "Je veux réserver une chambre double.", "Verbe", "Réserver"]
+    ],
+    "tips": {}
+  },
+  {
+    "unit": "theme-47",
+    "rows": [
+      ["cultural", "culturel", "cultural", "El festival cultural empieza mañana.", "Le festival culturel commence demain.", "Adjectif", "Culturel"],
+      ["la gracia", "la grâce (élégance)", "grace", "Me encanta la gracia de la bailarina.", "J’adore la grâce de la danseuse.", "Nom", "Grâce, caractère plaisant, agréable aux sens"],
+      ["la obra", "l’œuvre (artistique)", "work of art", "La obra del artista está en el museo.", "L’œuvre de l’artiste se trouve au musée.", "Nom", "Œuvre"],
+      ["tocar", "jouer de (un instrument)", "play an instrument", "¿Sabes tocar la guitarra?", "Tu sais jouer de la guitare ?", "Verbe", "Jouer d’un instrument de musique"]
+    ],
+    "tips": {
+      "la gracia": "On parle ici de la grâce d’une personne. No tiene gracia signifie ce n’est pas drôle.",
+      "la obra": "Une œuvre d’art se dit una obra de arte. Une pièce de théâtre se dit una obra de teatro.",
+      "tocar": "Tocar la guitarra = jouer de la guitare. Avec un objet, tocar peut aussi signifier toucher."
+    }
+  },
+  {
+    "unit": "theme-48",
+    "rows": [
+      ["el dios", "le dieu (divinité)", "god", "En la historia, el dios del mar vive en una isla.", "Dans l’histoire, le dieu de la mer vit sur une île.", "Nom", "Dieu"],
+      ["político", "politique (adjectif)", "political", "El debate político empieza a las ocho.", "Le débat politique commence à huit heures.", "Adjectif", "Politique"],
+      ["social", "social", "social", "Es un proyecto social del barrio.", "C’est un projet social du quartier.", "Adjectif", "Social"]
+    ],
+    "tips": {}
+  },
+  {
+    "unit": "theme-52",
+    "rows": [
+      ["deportivo", "sportif (lié au sport)", "sports", "El evento deportivo es el domingo.", "L’événement sportif a lieu dimanche.", "Adjectif", "Sportif"],
+      ["el paso", "l’allure / le rythme", "pace", "Mantén el paso hasta la meta.", "Garde le rythme jusqu’à la ligne d’arrivée.", "Nom", "Allure"],
+      ["divertir", "amuser quelqu’un", "entertain", "Este juego puede divertir a toda la familia.", "Ce jeu peut amuser toute la famille.", "Verbe", "Amuser"]
+    ],
+    "tips": {
+      "el paso": "En course, mantener el paso veut dire garder le rythme. À la danse, un paso est un pas.",
+      "divertir": "Divertir a alguien = amuser quelqu’un. Divertirse = s’amuser."
+    }
+  },
+  {
+    "unit": "theme-53",
+    "rows": [
+      ["junto", "juste à côté (avec a)", "right next to", "La tienda queda junto al hotel.", "Le magasin est juste à côté de l’hôtel.", "Adverbe"],
+      ["el lado", "le côté", "side", "¿Cuál es el lado derecho?", "Quel est le côté droit ?", "Nom", "Côté"],
+      ["próximo", "prochain (à venir)", "next", "El próximo mes voy a viajar.", "Le mois prochain, je vais voyager.", "Adjectif", "Prochain"]
+    ],
+    "tips": {}
+  },
+  {
+    "unit": "theme-54",
+    "rows": [
+      ["general", "général", "general", "Es un problema general.", "C’est un problème général.", "Adjectif", "Général"],
+      ["mismo", "même (identique)", "same", "Tenemos el mismo problema.", "Nous avons le même problème.", "Adjectif", "Même"],
+      ["seguro", "sûr, certain", "sure", "¿Estás seguro de la fecha?", "Tu es sûr de la date ?", "Adjectif", "Sûr"],
+      ["único", "unique", "unique", "Es un lugar único.", "C’est un endroit unique.", "Adjectif", "Unique"],
+      ["interesar", "intéresser", "interest", "Esa propuesta podría interesar al grupo.", "Cette proposition pourrait intéresser le groupe.", "Verbe", "Intéresser"],
+      ["parecer", "sembler", "seem", "Puede parecer difícil al principio.", "Ça peut sembler difficile au début.", "Verbe", "Paraître, sembler"]
+    ],
+    "tips": {}
+  },
+  {
+    "unit": "theme-55",
+    "rows": [
+      ["el fin", "la fin (terme d’une période)", "end", "Llegó el fin de las vacaciones.", "La fin des vacances est arrivée.", "Nom", "Fin"],
+      ["el sueño", "le rêve (en dormant)", "dream", "Recuerdo el sueño de anoche.", "Je me souviens du rêve de cette nuit.", "Nom", "Rêve"],
+      ["acabar", "terminer (mener à terme)", "finish", "Quiero acabar la tarea antes de salir.", "Je veux terminer le devoir avant de sortir.", "Verbe", "Achever, finir, terminer"],
+      ["aparecer", "apparaître", "appear", "No quiero aparecer en esa foto.", "Je ne veux pas apparaître sur cette photo.", "Verbe", "Apparaître"],
+      ["caer", "tomber", "fall", "Cuidado, puedes caer al agua.", "Attention, tu peux tomber à l’eau.", "Verbe", "Tomber"],
+      ["contar", "raconter", "tell a story", "¿Puedes contar una historia corta?", "Tu peux raconter une histoire courte ?", "Verbe", "Conter, raconter"],
+      ["esconder", "cacher", "hide", "Voy a esconder el regalo.", "Je vais cacher le cadeau.", "Verbe", "Cacher"],
+      ["existir", "exister", "exist", "Ese lugar podría existir de verdad.", "Cet endroit pourrait vraiment exister.", "Verbe", "Exister"],
+      ["sonar", "sonner (produire un son)", "sound", "Oí sonar el teléfono.", "J’ai entendu le téléphone sonner.", "Verbe", "Sonner, tinter"]
+    ],
+    "tips": {
+      "el fin": "El fin de las vacaciones marque leur terme. El final de una historia désigne le dénouement.",
+      "el sueño": "El sueño peut désigner un rêve. Tengo sueño signifie j’ai sommeil.",
+      "acabar": "Acabar la tarea = terminer le devoir. Acabar de + infinitif indique un passé tout récent.",
+      "contar": "Contar una historia = raconter une histoire. Contar hasta diez = compter jusqu’à dix."
+    }
+  },
+  {
+    "unit": "theme-56",
+    "rows": [
+      ["conseguir", "obtenir", "get", "Necesitamos conseguir los permisos.", "Nous devons obtenir les autorisations.", "Verbe", "Parvenir, réussir à, obtenir"],
+      ["crear", "créer", "create", "Vamos a crear un grupo de estudio.", "On va créer un groupe d’étude.", "Verbe", "Créer"],
+      ["dedicar", "consacrer", "devote", "Quiero dedicar más tiempo a este proyecto.", "Je veux consacrer plus de temps à ce projet.", "Verbe", "Consacrer, dédier"],
+      ["dirigir", "diriger", "lead", "¿Quién va a dirigir la reunión?", "Qui va diriger la réunion ?", "Verbe", "Diriger"],
+      ["elegir", "choisir", "choose", "Tenemos que elegir una fecha.", "Nous devons choisir une date.", "Verbe", "Choisir, adopter, désigner, opter"],
+      ["formar", "former (un groupe)", "form", "Podemos formar un equipo de tres personas.", "On peut former une équipe de trois personnes.", "Verbe", "Former"],
+      ["incluir", "inclure", "include", "¿Podemos incluir el transporte en el precio?", "On peut inclure le transport dans le prix ?", "Verbe", "Inclure, contenir, renfermer"],
+      ["intentar", "essayer de", "try to", "Voy a intentar llegar temprano.", "Je vais essayer d’arriver tôt.", "Verbe", "Essayer"],
+      ["mantener", "maintenir", "maintain", "Queremos mantener el contacto.", "Nous voulons maintenir le contact.", "Verbe", "Maintenir"],
+      ["ofrecer", "offrir (proposer son aide)", "offer", "Podemos ofrecer ayuda a los vecinos.", "Nous pouvons offrir de l’aide aux voisins.", "Verbe", "Offrir"],
+      ["participar", "participer", "participate", "Quiero participar en la reunión.", "Je veux participer à la réunion.", "Verbe", "Participer"],
+      ["preparar", "préparer", "prepare", "¿Quién puede preparar el informe?", "Qui peut préparer le rapport ?", "Verbe", "Préparer, apprêter"],
+      ["presentar", "présenter", "present", "Vamos a presentar el proyecto el lunes.", "Nous allons présenter le projet lundi.", "Verbe", "Présenter"],
+      ["proponer", "proposer (une idée)", "propose", "Quiero proponer una fecha para la reunión.", "Je veux proposer une date pour la réunion.", "Verbe", "Proposer"],
+      ["realizar", "réaliser (une tâche)", "carry out", "Vamos a realizar una encuesta.", "Nous allons réaliser un sondage.", "Verbe", "Réaliser"]
+    ],
+    "tips": {}
+  },
+  {
+    "unit": "theme-57",
+    "rows": [
+      ["histórico", "historique", "historic", "El edificio histórico queda en el centro.", "Le bâtiment historique est au centre-ville.", "Adjectif", "Historique"],
+      ["conservar", "préserver", "preserve", "Queremos conservar este bosque.", "Nous voulons préserver cette forêt.", "Verbe"],
+      ["construir", "construire", "build", "Van a construir un puente sobre el río.", "Ils vont construire un pont sur la rivière.", "Verbe", "Construire"],
+      ["observar", "observer", "observe", "Desde aquí podemos observar las aves.", "D’ici, on peut observer les oiseaux.", "Verbe", "Observer, regarder"],
+      ["rodear", "faire le tour de", "go around", "Podemos rodear el lago a pie.", "On peut faire le tour du lac à pied.", "Verbe"],
+      ["situar", "situer", "locate", "¿Puedes situar Cali en el mapa?", "Tu peux situer Cali sur la carte ?", "Verbe", "Situer"]
+    ],
+    "tips": {}
+  },
+  {
+    "unit": "theme-58",
+    "rows": [
+      ["la suerte", "la chance", "luck", "Hoy la suerte está de mi lado.", "Aujourd’hui, la chance est de mon côté.", "Nom", "Chance, sort favorable"],
+      ["cansar", "fatiguer quelqu’un", "make tired", "No quiero cansar a los niños.", "Je ne veux pas fatiguer les enfants.", "Verbe", "Fatiguer, lasser"],
+      ["casar", "marier deux personnes", "marry a couple", "La jueza va a casar a mis amigos.", "La juge va marier mes amis.", "Verbe", "Marier"],
+      ["celebrar", "fêter", "celebrate", "¿Dónde van a celebrar el cumpleaños de Ana?", "Où allez-vous fêter l’anniversaire d’Ana ?", "Verbe", "Fêter"],
+      ["desear", "souhaiter", "wish", "Quiero desear buena suerte al equipo.", "Je veux souhaiter bonne chance à l’équipe.", "Verbe"],
+      ["enamorar", "séduire (rendre amoureux)", "win someone over", "En la película quiere enamorar a su vecina.", "Dans le film, il veut séduire sa voisine.", "Verbe", "Enamourer, rendre amoureux, séduire"],
+      ["levantar", "lever (quelque chose)", "raise", "Hay que levantar la mano para hablar.", "Il faut lever la main pour parler.", "Verbe", "Lever, soulever, élever"],
+      ["preocupar", "inquiéter", "worry someone", "No quiero preocupar a mi familia.", "Je ne veux pas inquiéter ma famille.", "Verbe", "Préoccuper"],
+      ["proteger", "protéger", "protect", "Es importante proteger a los animales.", "C’est important de protéger les animaux.", "Verbe", "Protéger"],
+      ["reír", "rire", "laugh", "Esa historia me hace reír.", "Cette histoire me fait rire.", "Verbe", "Rire"],
+      ["sentar", "faire asseoir", "seat someone", "Voy a sentar al niño a mi lado.", "Je vais faire asseoir l’enfant à côté de moi.", "Verbe", "Asseoir"],
+      ["sorprender", "surprendre", "surprise", "Vamos a sorprender a Ana.", "Nous allons surprendre Ana.", "Verbe", "Surprendre"]
+    ],
+    "tips": {
+      "cansar": "El viaje me cansa = le voyage me fatigue. Me canso = je me fatigue.",
+      "casar": "Casar a dos personas, c’est les marier. Pour dire se marier, utilise casarse.",
+      "enamorar": "Enamorar a alguien = séduire quelqu’un. Enamorarse de alguien = tomber amoureux de quelqu’un.",
+      "levantar": "Levantar la mano = lever la main. Levantarse = se lever.",
+      "sentar": "Sentar a alguien = faire asseoir quelqu’un. Sentarse = s’asseoir."
+    }
+  },
+  {
+    "unit": "theme-59",
+    "rows": [
+      ["falso", "faux", "false", "Ese dato es falso.", "Ce renseignement est faux.", "Adjectif", "Faux"],
+      ["el tipo", "le type (sorte)", "type", "El tipo de música depende del público.", "Le type de musique dépend du public.", "Nom", "Type"],
+      ["comunicar", "communiquer (une nouvelle)", "communicate", "Tengo que comunicar el cambio al grupo.", "Je dois communiquer le changement au groupe.", "Verbe", "Communiquer, aboucher"],
+      ["informar", "informer", "inform", "Hay que informar a los vecinos.", "Il faut informer les voisins.", "Verbe", "Informer"],
+      ["mostrar", "montrer", "show", "¿Me puedes mostrar la foto?", "Tu peux me montrer la photo ?", "Verbe", "Montrer"],
+      ["relacionar", "relier (des idées)", "connect ideas", "Hay que relacionar las dos ideas.", "Il faut relier les deux idées.", "Verbe", "Lier, mettre en relation"],
+      ["significar", "signifier", "mean", "¿Qué puede significar este mensaje?", "Que peut signifier ce message ?", "Verbe", "Signifier"],
+      ["utilizar", "employer (un mot)", "use", "Puedes utilizar otra palabra.", "Tu peux utiliser un autre mot.", "Verbe", "Utiliser"],
+      ["variar", "varier", "vary", "El precio puede variar según la hora.", "Le prix peut varier selon l’heure.", "Verbe"]
+    ],
+    "tips": {}
+  }
+]

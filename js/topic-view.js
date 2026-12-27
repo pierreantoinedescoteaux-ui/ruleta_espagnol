@@ -1,3 +1,5 @@
+import { grammarPatterns } from './grammar-patterns.js';
+import { ruleButton } from './rules.js';
 import { multiSelect } from './filter-menu.js';
 import { wordStrength } from './review.js';
 import { placementDelay } from './learning-policy.js';
@@ -404,6 +406,8 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0}={})
         tier=n;
         draw();
       }});
+    const grammar=grammarPatterns.find(l=>l.topics.includes(pack.title));
+    if(grammar)body.append(ruleButton(st,save,grammar.id,grammar.title));
     if(visit)connections(body,pack,follow);
     const route=view;
     view=null;

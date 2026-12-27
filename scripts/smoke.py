@@ -2718,7 +2718,7 @@ def claves(page,url):
     more_activities(page)
     page.click('#rules-open')
     modal=page.locator('.rule-room')
-    assert modal.locator('.rule-family').count()==2
+    assert modal.locator('.rule-family').count()==3
     for rule in ['mente','cion','estar']:
         modal.locator('.rule-book').click()
         assert modal.locator('[data-lesson]').count()>=5
@@ -5596,7 +5596,63 @@ def learning_controls(page,url):
     assert state['settings']['spacing']=='double' and state['settings']['repairSlots']==2
 
 
-CHECKS = [learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def grammar_practice(page,url):
+    page.set_viewport_size({'width':320,'height':665})
+    page.emulate_media(color_scheme='dark')
+    page.goto(url)
+    page.evaluate("""localStorage['ruleta.v1']=JSON.stringify({settings:{
+                   autoMic:false,autoplay:false,advanceSeconds:0}})""")
+    page.reload()
+    def grammar():
+        more_activities(page)
+        page.click('#rules-open')
+        page.click('.rule-family[data-group=usage]')
+        assert page.locator('.rule-row').count()==11
+    grammar()
+    room=page.locator('.rule-room')
+    room.locator('[data-lesson=lieux]').click()
+    assert 'Cali' in room.inner_text()
+    room.locator('.rule-start').click()
+    def key():
+        return page.evaluate("""async()=>{
+          const lesson=(await import('./js/rule-data.js')).lessons.find(l=>l.id==='lieux')
+          const cue=document.querySelector('.rule-cue').textContent
+          return lesson.items.find(i=>i.cue===cue).answer
+        }""")
+    def stage(name):
+        room.locator('[data-stage='+name+']').wait_for()
+        assert room.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+    stage('choice')
+    assert room.locator('.quiz-choices button').count()==3
+    room.get_by_role('button',name=key(),exact=True).click()
+    assert 'avec aide' in room.inner_text()
+    room.locator('button.quiz-next').click()
+    stage('recall')
+    room.locator('.rule-form input').fill(key())
+    room.locator('.rule-check').click()
+    room.locator('button.quiz-next').click()
+    for _ in range(2):
+        stage('recall')
+        room.locator('.rule-pass').click()
+        room.locator('button.quiz-next').click()
+    stage('choice')
+    room.get_by_role('button',name=key(),exact=True).click()
+    room.locator('button.quiz-next').click()
+    room.locator('.rule-retry').click()
+    stage('recall')
+    page.reload()
+    state=page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+    rows=list(state['ruleProgress']['lieux'].values())
+    assert sum(r['solo'] for r in rows)==1 and sum(r['guided'] for r in rows)==2
+    assert sum(r['misses'] for r in rows)==2
+    assert not state['items'] and not state['wordReview']
+    grammar()
+    room.locator('.grammar-mix').click()
+    assert room.locator('.rule-progress').get_attribute('max')=='8'
+    assert room.locator('.rule-work').is_visible()
+
+
+CHECKS = [grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

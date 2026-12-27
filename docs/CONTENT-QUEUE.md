@@ -1,6 +1,8 @@
 # What would you like to talk about?
 
-**[Everyday conversation · 1.70.0](CONVERSATION-BRIDGE.md)** adds 108 direct targets to nine existing books. Review the 41 remaining frequent B1 gaps by sense before growing the course again.
+**[Standalone meanings · 1.72.0](LEXICAL-LIFT.md)** adds 104 direct targets to 22 existing books. Review the remaining 29 frequent B1 gaps by sense.
+
+**[Everyday conversation · 1.70.0](CONVERSATION-BRIDGE.md)** adds 108 direct targets to nine existing books.
 
 **[R134 preview](CATEGORY-WAVE.md)** adds 162 dictionary meanings inside 12 existing books. No additional units required. Use the grouped review lists before collecting vocabulary again.
 

@@ -33,3 +33,9 @@ export const mixes={
 export function currentMix(settings){
   return Object.keys(mixes).find(id=>Object.entries(mixes[id]).every(([key,v])=>pref(settings,key)===v)) || 'custom';
 }
+
+export function paceBounds(band){
+  if(band==='50-70')return [50,70];
+  if(band==='60-90')return [60,90];
+  return [60,80];
+}

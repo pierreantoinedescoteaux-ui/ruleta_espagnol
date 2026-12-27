@@ -55,6 +55,7 @@ def verify(check_tests=True):
     run(sys.executable,'-B','tests/acceptance_test.py')
     run(sys.executable,'-B','tests/production_trial_test.py')
     run(sys.executable,'-B','tests/concept_candidates_test.py')
+    run(sys.executable,'-B','tests/lexical_candidates_test.py')
     run(sys.executable,'-B','tests/wave_test.py')
     run(sys.executable,'-B','scripts/word_map.py','--check')
     print('Requirement tracking checks OK')

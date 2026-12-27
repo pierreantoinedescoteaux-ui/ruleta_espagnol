@@ -8,7 +8,7 @@ import { ruleWord } from './rule-words.js';
 import { observe, recordWord } from './review.js';
 import { progressiveHint } from './word-cue.js';
 import { lessons } from './rule-data.js';
-import { nextRule, ruleGroups, groupRound, otherBase, assessRule, mixedRound, registerRule, ruleRound, ruleStats, ruleExercise, ruleVocabulary, shuffled } from './rule-engine.js';
+import { grammarTurn, nextRule, ruleGroups, groupRound, otherBase, assessRule, mixedRound, registerRule, ruleRound, ruleStats, ruleExercise, ruleVocabulary, shuffled } from './rule-engine.js';
 import { voiceInput, pauseVoice } from './voice-input.js';
 import { playAnswer } from './playback.js';
 import { sfx, speak } from './audio.js';
@@ -147,15 +147,20 @@ export function openRules(st,save,id,resume){
     for(const family of ruleGroups){
       const pool=lessons.filter(l=>family.types.includes(l.type));
       if(!pool.length)continue;
-      const row=button(body,'','rule-family',()=>start(null,null,family));
+      const row=button(body,'','rule-family',()=>family.id==='usage'?library(family):start(null,null,family));
       row.dataset.group=family.id;
       visual(row,pool[0]);
       const copy=add(row,'span');
-      add(copy,'b',family.id==='tricks'?'Former des mots':'Choisir le bon mot');
-      add(copy,'small',family.id==='tricks'?'activité → actividad · -ción · -mente':'ser ou estar · por ou para · durée');
+      if(family.id==='usage'){
+        add(copy,'b',family.title);
+        add(copy,'small','Prépositions · pronoms · accords');
+      }else{
+        add(copy,'b',family.id==='tricks'?'Former des mots':'Choisir le bon mot');
+        add(copy,'small',family.id==='tricks'?'activité → actividad · -ción · -mente':'ser ou estar · por ou para · durée');
+      }
       add(row,'span','›','rule-arrow');
     }
-    button(body,'Les '+lessons.length+' règles','quiz-back rule-browse',library);
+    button(body,'Les '+lessons.length+' règles','quiz-back rule-browse',()=>library());
     if(ready.length>=2)button(body,'Mélanger · '+ready.length,'quiz-next rule-mix',()=>start());
     const attempted=lessons.flatMap(lesson=>lesson.items
       .filter(item=>st.ruleProgress?.[lesson.id]?.[item.id]?.tries)
@@ -178,16 +183,26 @@ export function openRules(st,save,id,resume){
     }
     return true;
   }
-  function library(){
-    clear('Livre des règles');
+  function library(family){
+    clear(family?.title || 'Livre des règles');
     button(body,'‹ Pratique','rule-return',hub);
-    const groups=Map.groupBy ? Map.groupBy(lessons,l=>l.group) :
-      new Map(lessons.map(l=>[l.group,lessons.filter(x=>x.group===l.group)]));
+    const groups=new Map();
+    if(family){
+      button(body,'Série variée · 8 défis','quiz-next grammar-mix',()=>start(null,null,family));
+      for(const [title,ids] of [
+        ['Prépositions',['lieux','temps','para']],
+        ['Pronoms et verbes',['objets','reflexifs','gustar','auxiliaires']],
+        ['Autres repères',['possessifs','accords','liens','expressions']]
+      ])groups.set(title,ids.map(id=>lessons.find(l=>l.id===id)));
+    }else for(const l of lessons){
+      if(!groups.has(l.group))groups.set(l.group,[]);
+      groups.get(l.group).push(l);
+    }
     for(const [group,list] of groups){
       add(body,'h3',group,'quiz-label');
       for(const l of list){
         const stats=ruleStats(st,l);
-        const row=button(body,'','rule-row',()=>sheet(l));
+        const row=button(body,'','rule-row',()=>sheet(l,family));
         row.dataset.lesson=l.id;
         visual(row,l);
         const copy=add(row,'span');
@@ -219,10 +234,10 @@ export function openRules(st,save,id,resume){
       }
     }
   }
-  function guide(host,l){
+  function guide(host,l,item){
     const box=add(host,'section','','rule-guide');
     const copy=add(box,'b');
-    explain(copy,l.guide || l.summary,l);
+    explain(copy,l.type==='usage'?item.why:l.guide || l.summary,l);
     if(comparisons[l.id]){
       for(const [es,fr,tip] of comparisons[l.id]){
         const line=add(box,'div','','rule-compare');
@@ -231,7 +246,7 @@ export function openRules(st,save,id,resume){
         if(tip)add(line,'small',tip);
       }
     }else{
-      equation(box,l,true);
+      if(l.type!=='usage')equation(box,l,true);
       const example=add(box,'small');
       add(example,'span',l.model.es).lang='es';
       example.append(' · '+l.model.fr);
@@ -239,7 +254,7 @@ export function openRules(st,save,id,resume){
     return box;
   }
   function formula(host,l){
-    if(l.type!=='contrast')equation(host,l);
+    if(!['contrast','usage'].includes(l.type))equation(host,l);
     const steps=add(host,'ol','','rule-steps');
     for(const text of l.steps)explain(add(steps,'li'),text,l);
   }
@@ -250,6 +265,7 @@ export function openRules(st,save,id,resume){
   }
   // Mark Spanish spans inside otherwise French guidance.
   function explain(host,text,l){
+    if(l.type==='usage'){host.textContent=text;return}
     const terms=[...new Set([...(l.gloss||[]),...l.items.flatMap(i=>[i.answer,l.type==='bridge'?null:i.base])].filter(Boolean))];
     const parts=text.split(/(\p{L}+)/gu);
     for(const part of parts){
@@ -260,10 +276,10 @@ export function openRules(st,save,id,resume){
       }else host.append(part);
     }
   }
-  function sheet(l){
+  function sheet(l,family){
     clear('Règles');
     tagFeedback(modal,{section:'lesson',rule:l.id});
-    button(body,'‹ Toutes les règles','rule-return',library);
+    button(body,family?'‹ Grammaire en phrase':'‹ Toutes les règles','rule-return',()=>library(family));
     const top=add(body,'div','','rule-heading');
     visual(top,l);
     add(top,'div',l.group,'quiz-label');
@@ -289,8 +305,10 @@ export function openRules(st,save,id,resume){
   function prompt(){
     if(position===round.length)return finish();
     const task=round[position];
-    const {lesson,guided}=task;
-    const item=ruleExercise(varyRule(task.item,st.ruleProgress?.[lesson.id]?.[task.item.id]?.tries || 0));
+    const {lesson}=task;
+    const turn=grammarTurn(st,task);
+    const guided=task.guided || turn.stage==='choice';
+    let item=ruleExercise(varyRule(turn.item,st.ruleProgress?.[lesson.id]?.[task.item.id]?.tries || 0));
     const card=ruleWord(lesson,item);
     const pattern=!!lesson.ending;
     clear((single?'Défi':group?'Série':'Mélange')+' · '+(position+1)+' / '+round.length);
@@ -299,8 +317,9 @@ export function openRules(st,save,id,resume){
     meter.max=round.length;
     meter.value=position;
     meter.setAttribute('aria-label','Défis terminés');
-    const intro=guided && guide(body,lesson);
-    const label=add(body,'div',guided?'À toi':'De mémoire','quiz-label');
+    const intro=guided && guide(body,lesson,item);
+    const label=add(body,'div',turn.stage==='choice'?'Choisis la bonne forme':turn.stage==='phrase'?'De mémoire · '+item.answer.split(' ').length+' mots':guided?'À toi':'De mémoire','quiz-label');
+    label.dataset.stage=turn.stage;
     if(pattern){
       label.append(lesson.type==='bridge'?' · Trouve le nom':' · Forme l’adverbe');
       const base=add(body,'div','','rule-base');
@@ -393,6 +412,7 @@ export function openRules(st,save,id,resume){
         model(body,item);
       }
       const next=button(body,position+1===round.length?'Voir le bilan':'Continuer','quiz-next',()=>{position++;prompt()});
+      if(lesson.type==='usage')next.dataset.advance='study';
       next.focus({preventScroll:true});
       if(success){
         sfx.ok();
@@ -413,8 +433,8 @@ export function openRules(st,save,id,resume){
     submit.setAttribute('aria-label','Vérifier');
     form.onsubmit=e=>{e.preventDefault();if(input.value.trim())reveal(input.value.trim())};
     const voice=add(form,'div','','rule-voice');
-    if(guided && group)playAnswer(comparisons[lesson.id]?.[0][0] || lesson.model.es);
-    stop=voiceInput(voice,(text,candidates)=>{
+    if(guided && group && lesson.type!=='usage')playAnswer(comparisons[lesson.id]?.[0][0] || lesson.model.es);
+    stop=turn.stage==='choice'?null:voiceInput(voice,(text,candidates)=>{
       input.value=text;
       const match=(candidates||[text]).find(t=>assessRule(item,t,true)==='exact');
       if(!match)return false;
@@ -428,6 +448,13 @@ export function openRules(st,save,id,resume){
       pauseVoice();
       assist.remove();
       work.querySelector('.rule-letters')?.remove();
+      if(turn.stage==='phrase'){
+        item=item.es===task.item.es?task.item:varyRule(task.item,st.ruleProgress?.[lesson.id]?.[task.item.id]?.tries || 0);
+        question.textContent=item.prompt;
+        label.textContent='Choisis la bonne forme';
+        form.remove();
+        stop?.();
+      }
       const list=add(work,'div','','quiz-choices');
       for(const option of shuffled(item.choices))button(list,option,'',()=>reveal(option)).lang='es';
       work.prepend(list);
@@ -440,6 +467,10 @@ export function openRules(st,save,id,resume){
         aided=true;
         pauseVoice();
       },offerChoices);
+    }else if(turn.stage==='choice'){
+      stop?.();
+      form.remove();
+      offerChoices();
     }else assist.onclick=offerChoices;
     button(tools,'Je ne sais pas','quiz-back rule-pass',()=>reveal(''));
     add(help,'summary','Revoir la règle');
@@ -449,14 +480,14 @@ export function openRules(st,save,id,resume){
   }
   function finish(){
     clear('Bilan');
-    const retry=misses.map(t=>({...t,guided:false}));
+    const retry=misses.map(t=>({...t,guided:false,retry:true}));
     add(body,'div','★  +'+points+' XP','rule-xp');
     add(body,'h2',correct+' / '+round.length+(correct===1?' réussi':' réussis'));
     for(const lesson of new Set(round.map(t=>t.lesson))){
       const stats=ruleStats(st,lesson);
       add(body,'b',lesson.title);
       add(body,'p',stats.active+(stats.active===1?' exemple':' exemples')+' sans aide · '+stages[stats.level],'rule-caption');
-      if(stats.level===2)add(body,'p',stats.boundary?'Reviens un autre jour pour ancrer la règle.':'Applique aussi la règle à un cas particulier.','rule-caption');
+      if(stats.level===2)add(body,'p',lesson.type==='usage' && (stats.weak || stats.active<4)?'Vise quatre exemples sans aide et reprends les erreurs.':stats.boundary?'Reviens un autre jour pour ancrer la règle.':'Applique aussi la règle à un cas particulier.','rule-caption');
     }
     if(retry.length)button(body,'Reprendre sans aide · '+retry.length,'quiz-next rule-retry',()=>start(single,retry,group));
     else if(!repairs.size)sfx.fanfare();

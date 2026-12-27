@@ -8,7 +8,7 @@ import { metadata } from './taxonomy.js';
 import { catalogVerbs } from './verb-roster.js';
 import { conjugate } from './conjugate.js';
 import { TENSES } from './verbs.js';
-import { observe, evidenceFor, noteProduction } from './review.js';
+import { observe, evidenceFor, noteProduction, needsMeaning, resting, wordStrength } from './review.js';
 import { keyFor } from './stars.js';
 
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
@@ -99,6 +99,27 @@ const questions=new Set(['para qué','para quién','para cuándo','por dónde','
 const contextualQuestions=new Set(['de quién','de qué','en qué','a quién']);
 const pronouns=new Map(uniqueCards.filter(c=>c.pos==='Pronom' &&
   /^(?:(?:me|te|se|nos) l[oa]s?|quiénes|cuáles|conmigo|contigo)$/u.test(c.es)).map(c=>[c.es,c]));
+
+// A subject pronoun is its own lexical target, even when the exercise
+// asks for something else. Keep él/el and tú/tu distinct in the model.
+const subjects=new Map(uniqueCards.filter(c=>metadata(c).category==='Sujets').map(c=>[c.es,c]));
+
+// Only the explicitly paired verbs are eligible. Require the right person
+// and a positive cue before crediting a reflexive sense such as getting up.
+const reflexiveCues={
+  levantar:/^(?:$|[.,?!]|temprano|tarde|a las? |todos los |antes de |después de |de la cama)/u,
+  lavar:/^(?:$|[.,?!]|las manos|la cara|el pelo)/u,
+  sentar:/^(?:en |a la mesa|aquí|allí|junto a )/u,
+  casar:/^(?:$|[.,?!]|con |en |el |mañana|pronto)/u,
+  probar:/^(?:el |la |los |las |esta |este |esa |ese |unos? |unas? )?(?:camisa|camiseta|pantal|falda|zapato|chaqueta|blusa|vestido)/u,
+  poner:/^(?:el |la |los |las |mi |tu |su )?(?:uniforme|camisa|camiseta|pantal|falda|zapato|chaqueta|blusa|vestido)/u
+};
+const reflexiveForms=new Map();
+for(const v of catalogVerbs.filter(v=>Object.hasOwn(reflexiveCues,v.inf))){
+  for(const t of Object.keys(TENSES))conjugate(v,t).forEach((form,i)=>{
+    if(!form.includes(' '))reflexiveForms.set(['me','te','se','nos','se'][i]+' '+form,v.inf);
+  });
+}
 
 // A destination needs a positive cue. A suffix check would also accept
 // « voy a mudarme », « voy a freír » and « voy a las dos ».
@@ -218,7 +239,19 @@ function resolve({word,before='',after=''},personal){
     if(card)return sense(card.es,card.fr,card.pos,card);
   }
   if(key==='y' && !['cuarto','media'].includes(next))return sense('y','et','Conjonction');
-  if(key==='tú')return sense('tú','tu (tutoiement)','Pronom');
+  const subject=subjects.get(key);
+  if(subject && !determiners.has(prev) && !/^(?:de|a|con|para|por|sin|entre|sobre|según)$/u.test(prev))
+    return sense(key,subject.fr,'Pronom',subject);
+  const root=reflexiveForms.get(prev+' '+key);
+  if(root){
+    if(reflexiveCues[root].test(after)){
+      const card=single(root+'se');
+      if(card)return sense(card.es,card.fr,'Verbe',card);
+    }
+    // Do not infer levantar (lift) or sentar (seat somebody) from
+    // uncertain pronominal usage. Preserve the unambiguous tap fallback.
+    if(root!=='sentar' || !/^(?:bien|mal|muy |cansad|feliz|triste)/u.test(after))return {};
+  }
   if(key==='desde' && !['hace','cuándo'].includes(next))return sense('desde','depuis (point de départ)','Préposition');
   if((key==='a' || key==='al') && goForms.has(prev) && destination(after))
     return sense('a','à (destination après ir)','Préposition');
@@ -430,7 +463,7 @@ function exampleFocus(text,translation){
   return examples.get(id(text,translation));
 }
 
-export function sentenceCards(st,text,{translation}={}){
+export function sentenceCards(st,text,{translation,support}={}){
   if(typeof text!=='string')return [];
   const personal=personalIndex(st.notebook?.cards);
   const found=new Map();
@@ -449,9 +482,22 @@ export function sentenceCards(st,text,{translation}={}){
     add(exampleFocus(text,translation));
   }
   // Keep punctuation and repeated occurrences for the same reading as a tap.
+  // A reviewed single-token slot can bind rojos → rojo without guessing a
+  // suffix or giving a homonymous notebook entry credit. Multiword slots
+  // still need the local sense resolver. Do not bind a repeated surface.
+  const bound=new Map();
+  if(support?.length){
+    const words=tokens(text);
+    for(const {surface,card} of support){
+      if(!surface || !card)continue;
+      const key=normalize(surface);
+      if(words.includes(key) && words.indexOf(key)===words.lastIndexOf(key))
+        bound.set(key,bound.has(key)?null:card);
+    }
+  }
   const timed=timeSpans(text);
   for(const token of text.matchAll(/\p{L}[\p{L}\p{M}]*/gu)){
-    add(timed.get(token.index)?.card || resolve({word:token[0],before:text.slice(0,token.index),after:text.slice(token.index+token[0].length)},personal).card);
+    add(bound.get(normalize(token[0])) || timed.get(token.index)?.card || resolve({word:token[0],before:text.slice(0,token.index),after:text.slice(token.index+token[0].length)},personal).card);
   }
   for(const clause of text.split(/[.,?!;:¡¿…]/)){
     const words=tokens(clause);
@@ -476,8 +522,8 @@ export function sentenceCards(st,text,{translation}={}){
 
 // Store no transcript. Repeated mentions within one turn count only once.
 // A supporting word earns context evidence, never an independent recall.
-export function observeSentence(st,text,{kind='shown',exclude,matched,helped,targets=[]}={}){
-  const cards=sentenceCards(st,text);
+export function observeSentence(st,text,{kind='shown',exclude,matched,helped,targets=[],support}={}){
+  const cards=sentenceCards(st,text,{support});
   // Authored slots may have an inflected surface the prose reader doesn't
   // know. Merge by bilingual identity before recording a single utterance.
   const seen=new Set(cards.map(keyFor));
@@ -487,7 +533,7 @@ export function observeSentence(st,text,{kind='shown',exclude,matched,helped,tar
   }
   // A partially correct answer can contain several independent successes.
   // Require the same reviewed sense in the model and in the actual answer.
-  const keys=matched && new Set(sentenceCards(st,matched).map(keyFor));
+  const keys=matched!=null && new Set(sentenceCards(st,matched,{support}).map(keyFor));
   const skip=exclude && (typeof exclude==='string'?exclude:keyFor(exclude.source||exclude));
   for(const card of cards){
     if(helped?.has(keyFor(card)) || keyFor(card)===skip || (keys && !keys.has(keyFor(card))))continue;
@@ -502,4 +548,24 @@ export function recordContext(st,card){
   e.context=Math.min(3,(e.context||0)+1);
   noteProduction(st,card,true);
 }
-export { wordStrength } from './review.js';
+export { wordStrength };
+
+// Weight one opportunity per alternative. Common words cannot influence
+// this choice, and longer replies don't win just for having more words.
+export function contextWeight(st,cards){
+  let best=1;
+  for(const card of cards){
+    if(needsMeaning(st,card) || resting(st,card))continue;
+    const e=evidenceFor(st,card);
+    if(e.missed && !e.knownDue)return 5;
+    best=Math.max(best,5-wordStrength(st,card)/20);
+  }
+  return best;
+}
+export function contextWeights(st,groups){
+  const counts=new Map();
+  for(const group of groups)for(const key of new Set(group.map(keyFor))){
+    counts.set(key,(counts.get(key)||0)+1);
+  }
+  return groups.map(group=>contextWeight(st,group.filter(c=>counts.get(keyFor(c))<groups.length)));
+}

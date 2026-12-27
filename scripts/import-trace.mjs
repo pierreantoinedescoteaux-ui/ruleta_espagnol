@@ -60,6 +60,16 @@ export function releaseIndex(){
   for(const {unit,rows} of read('conversation-bridge')){
     for(const row of rows)register(row,'conversation-bridge',unit,'rumbo-170-bridge');
   }
+  for(const {unit,rows} of read('lexical-lift')){
+    for(const row of rows){
+      const [es,,,,,pos,source]=row;
+      const record=register(row,'lexical-lift',unit,'rumbo-172-lexical',source?'dictionary-reviewed':'course-edited');
+      if(source){
+        const lemma=pos==='Nom'?es.replace(/^(el|la|los|las) /,''):es;
+        record.sourceKey=JSON.stringify([lemma,source,{Nom:'n',Verbe:'v',Adjectif:'a',Adverbe:'d'}[pos]]);
+      }
+    }
+  }
   return index;
 }
 
