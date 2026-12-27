@@ -104,7 +104,10 @@ export function recordWord(st, item, result, now = Date.now(), sentence=false) {
     // production grows the interval, never a quiz or an early repeat.
     const streak=Math.min(intervals.double.length,(prev?.streak || 0)+Number(scheduled));
     const mode=pref(st.settings,'spacing');
-    const step=Math.min(intervals.double.length,(prev?.step || 0)+1);
+    // An upgraded learner already earned their old interval. Carry the
+    // level forward for timing only, without inferring consecutive wins.
+    const previousStep=prev?.missed ? 0 : prev?.step ?? prev?.level ?? 0;
+    const step=Math.min(intervals.double.length,previousStep+1);
     const delay=intervals[mode][(mode==='double'?step:level)-1];
     st.wordReview[key] = {level, ...(streak?{streak}:{}), step, last:now, due:nextDay(now,delay), missed:false};
   } else if (result === 'miss' || result === 'help') {

@@ -114,6 +114,19 @@ test('doubling after due productions preserves prior dates and stops at the cap,
   assert.equal(row(st).step,1);
   assert.equal(row(st).streak,undefined);
 });
+test('pre-upgrade progress carries into doubling without inventing a run of successes',()=>{
+  const st=load(),now=midnight(Date.now(),0);
+  st.wordReview[keyFor(red)]={level:5,missed:false,due:now};
+  const after=copy(st);
+  Object.assign(after.settings,{spacing:'double',autoRest:3});
+  recordWord(after,red,'recalled',now);
+  assert.equal(reviewDate(after,red),midnight(now,32));
+  assert.equal(row(after).streak,1);
+  recordWord(after,red,'miss',now+1000);
+  recordWord(after,red,'recalled',now+2000);
+  assert.equal(reviewDate(after,red),midnight(now,1));
+  assert.equal(row(after).streak,undefined);
+});
 test('only real due successes can suspend automatically, a manual estimate or a lapse reopens the word',()=>{
   for(const threshold of [3,5,8]){
     const st=load();
