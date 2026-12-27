@@ -37,6 +37,12 @@ A second script pass flags **17 early spellings** with a frequent noun, verb, ad
 
 Of the 98 common B1 spellings, 69 still have standalone targets. Of the 29 remaining, **19** have one class-compatible local gloss, **6** have several, **3** need an authored cue and **1** is the title *san*. No B1 queue entry was activated. Prioritize single leads by frequency for review, then distinguish competing senses with context, for example *carrera* as a race or a course of study. One matching gloss only means less lookup work. The source inventory does not guarantee that gloss is right. Hand-check topic fit, examples, grammatical form and distractors before publication.
 
+## Bilingual example check
+
+The optional draft pass links the word to the Spanish example, its reviewed French sentence, and the compatible dictionary entries with their original gender and category path. A date lesson can mention a race. Its category cannot decide the meaning of *carrera*. Match a whole dictionary gloss exactly once, preserve competing senses, and reject repeated Spanish targets and incomplete matches. A match only suggests a sense for that example.
+
+In a dry run on the 29 B1 gaps, six non-held spellings already had example pairs. The script returned two leads (*conducir* and *continente*), two overlaps (*carrera* and *espacio*) and two contexts without a safe gloss (*oferta* and *oro*). The French *or* is especially short and can be a conjunction. The three examples of *conducir* all concern driving licences, so a future standalone verb lesson should also demonstrate actually driving. The other 22 non-held gaps have no reusable pair in these sources. Keep these review drafts private and separate from publishable data. Fresh examples and editorial decisions still matter.
+
 ## Reproduce locally
 
 Use the [same source files](CONVERSATION-BRIDGE.md#coverage-measured-on-the-same-sample) and run the metadata export in 1.72 at `6d6e928` and the current checkout with separate output paths. Run the audit on the current grammar in the new checkout. Both queues are optional, private and refuse overwrites. Keep all downloaded sources and exports outside the repository.
@@ -46,7 +52,7 @@ node scripts/metadata.mjs --check --out "$OUTPUT"
 # After both exports
 python3 -B scripts/bridge-audit.py "$BEFORE" "$AFTER" "$A_HTML" "$B_HTML" "$ELELEX_TSV"
 python3 -B scripts/lexical-reuse.py "$BEFORE" "$AFTER" "$A_HTML" "$B_HTML" "$ELELEX_TSV" \
-  --queue "$LOCAL/residuals.jsonl" --sense-queue "$LOCAL/cross-class.jsonl"
+  --queue "$LOCAL/residuals.jsonl" --sense-queue "$LOCAL/cross-class.jsonl" --drafts "$LOCAL/review-drafts.jsonl"
 node scripts/import-trace.mjs --lookup rumbo-173-lexical
 python3 -B tests/lexical_reuse_test.py
 node --test tests/lexical-lift.test.mjs tests/grammar-practice.test.mjs

@@ -4090,6 +4090,20 @@ def familiar_words(page,url):
     intro.click()
     assert intro.get_attribute('aria-pressed')=='true'
     assert page.locator('.pass-preview').evaluate('n=>n.scrollWidth<=n.clientWidth')
+    # Random short words can conceal a flex overflow. Probe a long label on
+    # the same rendered row, then restore the original before grading.
+    assert intro.evaluate('''button=>{
+        const row=button.parentElement,term=row.querySelector('b'),fr=row.querySelector('span');
+        const old=[term.textContent,fr.textContent];
+        try{
+            term.textContent='en el grupo de corredores';
+            fr.textContent='dans le groupe de course';
+            return row.scrollWidth<=row.clientWidth && [...row.querySelectorAll('button')].every(b=>{
+                const r=b.getBoundingClientRect();
+                return r.width>=44 && r.height>=44 && r.right<=row.getBoundingClientRect().right;
+            });
+        }finally{[term.textContent,fr.textContent]=old}
+    }''')
     while page.is_visible('.pass-preview .study-ready'):page.click('.pass-preview .study-ready')
     page.wait_for_selector('.quiz-choices button')
     data=page.evaluate("JSON.parse(localStorage['ruleta.v1'])")

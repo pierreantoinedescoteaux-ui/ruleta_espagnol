@@ -37,3 +37,22 @@ The [lexical check](LEXICAL-LIFT.md) leaves 35 of 708 common spellings without s
 ### Next patterns
 
 Extend the [template](../js/grammar-patterns.js) only after identifying a decision that transfers. Brackets specify the short answer and braces the larger chunk. Supply explicit alternatives for each size. Include a different plausible reading, a case where French misleads, a new example and an edge case. Keep lexical, conjugation and construction evidence independent. The next high-value checks are impersonal *se*, prepositions governed by verbs, and using the same pattern in a new dialogue without seeing the Spanish scaffold.
+
+## Second learner walkthrough · 1.73.0
+
+**What failed.** A perfect first series in 1.72 could consist of one guided question and four one-word answers. Repeated mixed rounds delayed longer production. The same French *à* could correspond to *a* or *en*, while *Vengo a Medellín* was marked wrong with little help distinguishing it from *Vengo de Medellín*. A wider blank also risked attributing a neighbouring verb error to the preposition. Those findings supersede the five-success warm-up and future goals above.
+
+**What to try.** Open **Règles → Grammaire en phrase**. Try *A, en ou de ?*, *Penser à, rêver de…* or *Por ou para ?*. All twelve topics use the same progression. The shelf contains 89 sentence prompts across eleven French-led patterns and nine earlier *por/para* prompts. The 12 new exchanges are separate from these 98 practice prompts.
+
+| First guided contrast | Larger chunk from memory | Bonus turn in a new context |
+|---|---|---|
+| ![Location with estar](images/guided-173.png) | ![Recall a verb with its preposition](images/wider-173.png) | ![Give the full Spanish response](images/reply-173.png) |
+
+- With default pacing, three early independent successes can open a larger gap by the end of a fresh five-question series. The recent window remains at most five. Once full, 3 or 4 of 5 holds the current short-answer practice, 5 of 5 increases the challenge and 0–2 of 5 brings back choices. Individual weak items keep the smaller gap. The target range guides support without manufacturing failures.
+- After at least two independent successes and the configured minimum share of turns outside the initial models, one eligible pattern can prompt a full reply. Its Spanish question can be replayed. The French intention stays visible and **Voir les choix** restores a small gap. The separate bonus cannot change a 5/5 to a 5/6. A guided success offers an unaided retry. Once produced independently, this exchange rests. Reopen a practised lesson and choose **En situation** to replay it. Turning off adaptive pacing keeps that manual entry point and removes the automatic challenge and its effect on readiness.
+- The question *¿De dónde vienes?* has the cue *Je viens de Cali*. *Vengo a Cali* is good Spanish for a different destination. Feedback pairs that reading with *Vengo de Cali*. Other comparisons are limited to reviewed meanings. Full-reply matching accepts curated alternatives, including selected subject and time placements. This is structured practice, not open conversation. An identifiable error outside the requested form can be repaired separately. An ambiguous rewrite still needs review.
+- *Penser à, rêver de…* teaches how verbs select their preposition. Examples include *pensar en*, *soñar con*, *depender de*, *contar con* and the fused forms *conmigo* and *contigo*. The independent mobile review caught a missing object-pronoun exchange, a duplicated explanation, a confusing denominator and a stale weak status at manual pace. Tests now check each exchange against the actual shelf, after help, a failure and recovery.
+
+**Next evidence.** Check delayed transfer on a different sentence, especially *la pasaste*, *se lo* and *me gustó*. A single successful scripted exchange does not show durable conversational ability. Use the [meaning audit](LEXICAL-REUSE.md) to distinguish a spelling, a grammar decision and a separate sense before creating another card.
+
+[Lesson sheet for verb–preposition pairs](images/pairs-173.png) · [A preserved 5/5 with the bonus to retry](images/results-173.png)

@@ -1,5 +1,11 @@
 # How Ruleta chooses the next exercise
 
+## One decision at a time · 1.73.0
+
+[Marking](ONE-CONTROL.md) reuses existing evidence and one sequence. Groups preserve individual exceptions. A filtered row can stay on screen briefly after its score updates so another tap still changes the same word. Binary choices, independent commands and the review of a bulk change keep their own semantics.
+
+[Grammar](GRAMMAR-PRACTICE.md#second-learner-walkthrough--1730) can now move to a wider gap after three strong early responses, then a reviewed exchange. The bonus has its own evidence, and stops appearing automatically on independent success. Replaying it manually is possible from the lesson sheet. [Vocabulary coverage](LEXICAL-REUSE.md) counts active meaning pairs and direct grammar targets separately from spellings found incidentally.
+
 ## Grammar and sentence choices · 1.72.0
 
 [Grammar in context](GRAMMAR-PRACTICE.md) uses the same pace bounds as the vocabulary flow. A five-judgment window belongs to the individual pattern. The extra help after two early misses operates only while that window is filling. A model, choices, voluntary hints or automatic assistance cannot count as evidence of independent recall. A later retry without help can. The wider prompt hides a short phrase. Showing choices restores the shorter span for that exercise.

@@ -1,5 +1,7 @@
 # Learning controls · 1.71.0
 
+**1.73 change.** The old placement screenshot below predates [one-button placement](ONE-CONTROL.md). Tap the same circle or Tout to reach ✓, ✓✓, ∞, then reset. Existing scores, spacing and individual exceptions carry over.
+
 ## Plan
 
 1. Put the learning decisions in one collapsible section shared by Réglages and the in-lesson menu. Offer three starting mixes, a summary, individual edits and a reversible reset. Preserve the learner’s placement choices when switching mix.

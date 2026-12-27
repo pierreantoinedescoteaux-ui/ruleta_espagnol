@@ -1,8 +1,12 @@
 # Ruleta backlog
 
+**R200–202 phone check.** Tap three times on a pronoun in a filtered list and check the fourth tap clears the estimate. Verify the new-word count and the ease of editing a group. Try an exchange in Règles without a hint. Check whether the complete reply is recognized on Android, including speech and acceptable variants.
+
+**Meaning review.** [Reproduce the queues](LEXICAL-REUSE.md) before revisiting the seven deferred reference entries. Keep the title, names and letters separate. Verify the source context for *miar*, reserve *vosotros* for a regional extension and examine *claro*, *público* and other likely second uses before mass publication. The 17 part-of-speech flags are leads and can include already covered phrases.
+
 **R197–199 phone check.** Compare a guided preposition with the next gap from memory and the later, longer blank. Check the spoken version of *me gustó*, the keyboard at small height and whether choosing *se lo* helps you say it in a fresh conversation. Try a deliberate missed verb in a sentence with *ella*. Compare progress on the two meanings.
 
-**Transfer after grammar.** A whole reviewed sentence can be submitted at the gap. Free production in a new conversation is a separate goal. Pair a compatible authored dialogue with a new pattern, test it with no Spanish scaffold and compare correct placement, acceptance of valid alternatives and helpfulness of the French cue. Add impersonal *se* and prepositions selected by a verb after checking which confusions recur.
+**Transfer after grammar.** Short prompted replies and governed prepositions are in 1.73. Compare later independent use in a different dialogue, especially impersonal *se*. Check whether errors come from missing words, pronoun placement, or a tense choice before adding practice.
 
 **R194–196 phone check.** Try Découvrir, Doubler and five due successes. Use Tout ∞ on the subject pronouns with one exception. Compare later unassisted recall, missed words and waiting reviews against Équilibré.
 

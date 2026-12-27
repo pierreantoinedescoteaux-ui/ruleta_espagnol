@@ -56,6 +56,38 @@ class Checks(unittest.TestCase):
         rows.append(dict(es='el banco del parque', fr='le banc du parc'))
         self.assertEqual(reuse['sense_check'](rows)['banco'], 2)
 
+    def test_exact_bilingual_draft_keeps_competitors_and_rejects_partial_cues(self):
+        rows = [dict(word='carrera', group='b1', state='select-sense',
+                     compatible=[('Course','Nom','n'),('Cursus','Nom','n')])]
+        def dictionary():
+            return [dict(es='carrera',fr=fr,pos=pos,code=code,topics=['sports'])
+                    for fr,pos,code in rows[0]['compatible']]
+        cards=[dict(id='date', example='La carrera es el lunes.', translation='La course a lieu lundi.')]
+        def draft():
+            return list(reuse['paired_leads'](rows,cards,dictionary(),[]))
+        first = draft()[0]
+        self.assertTrue(first['requires_review'])
+        self.assertEqual(first['state'], 'paired-lead')
+        self.assertEqual(first['frames'][0]['supports'],[0])
+        self.assertEqual(first['candidates'][0]['topics'],['sports'])
+        self.assertEqual(len(first['candidates']),2)
+        rows[0]['compatible'].append(('Course, trajet de taxi','Nom','n'))
+        self.assertEqual(draft()[0]['state'],'ambiguous')
+        cards[0]['translation']='Les courses ont lieu lundi.'
+        self.assertEqual(draft()[0]['state'],'context-only')
+        cards[0]['example']='La carrera sigue a la carrera.'
+        self.assertFalse(draft())
+        rows[0]['state']='hold'
+        self.assertFalse(list(reuse['paired_leads'](rows,[],dictionary(),[[1,1,'A2','x','Una carrera.','Une course.']])))
+
+    def test_no_automatic_cue_from_a_short_gloss_or_a_second_sense(self):
+        rows = [dict(word='oro', group='b1', state='single-lead', compatible=[('Or','Nom','n')])]
+        dictionary = [dict(es='oro', fr='Or', pos='Nom', code='n')]
+        links = [[3,1,'A2','x','Es de oro.', 'Or, cela coûte cher.']]
+        result = list(reuse['paired_leads'](rows, [], dictionary, links))
+        self.assertEqual(result[0]['state'],'context-only')
+        self.assertEqual(result[0]['frames'][0]['source'],'use-3')
+
     def test_private_queue_cannot_overwrite_or_go_in_git(self):
         with self.assertRaises(ValueError):
             reuse['write_private'](scripts/'private.jsonl', [])
