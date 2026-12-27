@@ -6,6 +6,8 @@ import { mapTopics, topicEntry } from './topics.js';
 import { topicForms } from './verb-prep.js';
 import { verbProgress } from './verb-progress.js';
 import { grammarAfter, grammarPath } from './grammar-order.js';
+import { topicScore } from './curriculum.js';
+import { batches } from './learning-batches.js';
 import { ruleStats } from './rule-engine.js';
 
 export const chapters = ['Premiers pas','Au quotidien','En ville','En mouvement','Récits','Projets'];
@@ -14,21 +16,27 @@ export const chapters = ['Premiers pas','Au quotidien','En ville','En mouvement'
 const sequence = [
   ['theme-11','theme-0','theme-27','theme-26','-ar|pres','-er|pres','-ir|pres','ser|pres','estar|pres','theme-25'],
   ['tener|pres','theme-28','theme-13','theme-4','feel','theme-30','collection-emotions'],
-  ['ir|pres','-ar|irA','-er|irA','-ir|irA','theme-15','coffee','theme-17','theme-14','theme-16'],
+  ['ir|pres','-ar|irA','-er|irA','-ir|irA','theme-15','coffee','theme-12','theme-17','theme-43','theme-51','theme-14','theme-16'],
   ['theme-19','theme-18','collection-mouvement','run','theme-20','theme-21','theme-29','collection-plein-air'],
-  ['-ar|pret','-er|pret','-ir|pret','ser|pret','ir|pret','-ar|impf','-er|impf','-ir|impf','ser|impf','ir|impf','ver|impf','theme-12','theme-5','theme-2','theme-3','theme-9'],
+  ['-ar|pret','-er|pret','-ir|pret','ser|pret','ir|pret','-ar|impf','-er|impf','-ir|impf','ser|impf','ir|impf','ver|impf','theme-5','theme-2','theme-3','theme-9'],
   ['-ar|fut','-er|fut','-ir|fut','-ar|cond','-er|cond','-ir|cond','theme-1','theme-6','theme-8','theme-10','theme-7']
 ];
+const sources=new Map(batches.filter(b=>b.kind==='new').map(b=>[b.unit,b]));
 const placement = new Map(sequence.flatMap((ids,city)=>ids.map((id,i)=>[id,city*100+i*4])));
 // Keep the original scores, including those assigned to new topics. Use
 // the gaps between stops so lesson placement never shifts another unit.
 for(const [anchor,...ids] of grammarAfter){
-  ids.forEach((id,i)=>placement.set('rule-'+id,placement.get(anchor)+i+1));
+  if(!placement.has(anchor))throw Error('Missing map anchor '+anchor);
+  const spacing=Math.min(1,4/(ids.length+1));
+  ids.forEach((id,i)=>placement.set('rule-'+id,placement.get(anchor)+(i+1)*spacing));
 }
 const after = {
   'theme-26':['theme-27'], 'theme-18':['theme-19'], run:['theme-19','theme-26'],
-  'theme-29':['theme-20','run'], 'theme-17':['coffee'], 'theme-14':['coffee'],
+  'theme-29':['theme-20','run'], 'theme-17':['coffee'], 'theme-14':['coffee','theme-51'],
   'theme-1':['-ar|cond'], 'theme-13':['ser|pres'], 'theme-30':['ser|pres','estar|pres'],
+  'theme-32':['theme-19'], 'theme-33':['theme-29'], 'theme-51':['theme-43'],
+  'theme-55':['-ar|pret','-ar|impf'], 'theme-56':['-ar|fut'],
+  'theme-60':['theme-15'], 'theme-61':['theme-15'],
   'collection-emotions':['feel'], 'collection-plein-air':['theme-20'],
 };
 const cityForTense = {pres:0,irA:2,pret:4,impf:4,fut:5,cond:5};
@@ -45,19 +53,22 @@ export function orderUnits(rows){
   const byId=new Map(rows.map(r=>[r.id,r]));
   if(byId.size!==rows.length)throw new Error('Duplicate map unit');
   const scores=new Map(), visiting=new Set();
+  const preparations=new Map(rows.map(row=>[row.id,[...new Set([
+    ...(Object.hasOwn(after,row.id)?after[row.id]:[]),...(row.after || [])
+  ])]]));
   function score(row){
     if(scores.has(row.id))return scores.get(row.id);
     if(visiting.has(row.id))throw new Error('Circular map dependency '+row.id);
     visiting.add(row.id);
-    const base=placement.get(row.id) ?? (row.kind==='skill'
-      ? (cityForTense[row.tense]??5)*100+60 : row.id==='mine:'?160:200+Math.min(370,row.count||0));
-    const deps=row.after || after[row.id] || [];
+    const base=row.base ?? placement.get(row.id) ?? (row.kind==='skill'
+      ? (cityForTense[row.tense]??5)*100+60 : row.id==='mine:'?160:topicScore(row));
+    const deps=preparations.get(row.id);
     const value=Math.max(base,...deps.filter(id=>byId.has(id)).map(id=>score(byId.get(id))+1));
     visiting.delete(row.id);
     scores.set(row.id,value);
     return value;
   }
-  return rows.map(row=>({...row,order:score(row),city:Math.min(chapters.length-1,Math.floor(score(row)/100))}))
+  return rows.map(row=>({...row,after:preparations.get(row.id),order:score(row),city:Math.min(chapters.length-1,Math.floor(score(row)/100))}))
     .sort((a,b)=>a.order-b.order || a.id.localeCompare(b.id,'es'));
 }
 
@@ -80,15 +91,21 @@ export function unitPath(st){
   const rows=mapTopics(st).map(({id,title,count})=>({
     id,title,count,kind:'topic',progress:pathProgress(st,id),medal:st.topicProgress?.[id]?.earned || 0
   }));
-  // For new subjects, use the grammatical forms already listed in the
-  // unit's book. Avoid moving the personal shelf as its owner edits it.
+  // Score shared content only. A personal addition cannot move a unit.
   const read=verbProgress(st);
   const board=skillBoard(st,read);
   for(const row of rows){
-    if(placement.has(row.id) || row.id==='mine:')continue;
+    if(row.id==='mine:')continue;
+    const source=sources.get(row.id);
+    if(placement.has(row.id)){
+      if(source?.after)row.after=source.after;
+      continue;
+    }
     const topic=topicEntry(row.id,st).topic;
+    const path=source?.path || source?.paths?.[0] || topic.path || [];
+    row.base=topicScore({path,items:topic.items,context:source?.context,cefr:source?.cefr || topic.cefr});
     const forms=topicForms(topic.rows || [],topic.items,topic.tableTense,true);
-    row.after=[...new Set(forms.map(f=>read(f.inf,f.tense,f.person)?.id).filter(id=>board.has(id)))];
+    row.after=[...new Set([...(source?.after || topic.after || []),...forms.map(f=>read(f.inf,f.tense,f.person)?.id).filter(id=>board.has(id))])];
   }
   for(const cell of board.values()){
     const {id,inf,tense,irregular,ending}=cell;

@@ -3,7 +3,7 @@ import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {entries} from '../js/dictionary-data.js';
 import {genders} from '../js/dictionary-gender.js';
-import {appendBatches} from '../js/batch-registry.js';
+import {appendBatches,placementHints} from '../js/batch-registry.js';
 import {paths as knownPaths} from '../js/connections.js';
 import {batches as prior} from '../js/content-batches.js';
 import {baseTopics} from '../js/catalog.js';
@@ -89,7 +89,7 @@ export function compile(input,drafts=trial()){
       if(paths.has(name) && paths.get(name)!==JSON.stringify(route))fail('Conflicting path '+name);
       paths.set(name,JSON.stringify(route));
     }
-    if(foundation)return {unit,title,kind,context,paths:foundation.paths,related,categories,reuse,cards:foundation.reviewed};
+    if(foundation)return placementHints({unit,title,kind,context,paths:foundation.paths,related,categories,reuse,cards:foundation.reviewed},batch);
     const leaf=path.at(-1);
     const answers=new Set();
     const reviewed=cards.map(row=>{
@@ -111,7 +111,7 @@ export function compile(input,drafts=trial()){
       }
       return {es,fr,example,translation,pos:'Nom',domain:leaf};
     });
-    return {unit,title,kind,intro,context,path,related,categories,reuse,art,reward,pattern,purpose,cards:reviewed};
+    return placementHints({unit,title,kind,intro,context,path,related,categories,reuse,art,reward,pattern,purpose,cards:reviewed},batch);
   });
   const merged=appendBatches(baseTopics,batches);
   for(const b of batches){

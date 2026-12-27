@@ -49,6 +49,7 @@ def verify(check_tests=True):
     print(run('node','scripts/audit-senses.mjs'))
     print(run('node','scripts/content-batch.mjs','--check'))
     print(run('node','scripts/foundations.mjs','--check'))
+    print(run('node','scripts/unit-path.mjs','--check'))
     print(run('node','scripts/metadata.mjs','--check'))
     print(run('node','scripts/audit-replay.mjs'))
     print(run('node','scripts/check-pilots.mjs'))

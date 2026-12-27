@@ -277,3 +277,5 @@ R205 learning-controls rule-session grammar-practice @learning_controls @grammar
 R206 rule-session search-index @simple_routes @grammar_path @claves
 R207 tour village @chiva @word_learning @verb_resume @grammar_practice @path_bridge
 R208 tour village @chiva @village @minimal_settings @backup_edges
+R209 curriculum levels content-batch foundations @word_learning @unit_routes
+R210 curriculum unit-path rule-session next-step @unit_routes @grammar_path @seguir

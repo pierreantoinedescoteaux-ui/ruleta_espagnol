@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.75.0';
+const VERSION = 'ruleta-v1.76.0';
 const FILES = [
   'js/tour.js','js/chiva.js','css/tour.css',
   'assets/tour/coffee.webp','assets/tour/drum.webp','assets/tour/flowers.webp','assets/tour/guitar.webp','assets/tour/laguna.webp','assets/tour/macaw.webp','assets/tour/mango.webp','assets/tour/maracas.webp','assets/tour/pitaya.webp',
@@ -9,7 +9,7 @@ const FILES = [
   'js/independent.js','js/independent-ui.js','js/competencies.js','js/verb-uses.js','css/independent.css',
   'js/category-slots.js','js/order-goals.js','js/batch-registry.js','js/content-batches.js','js/learning-batches.js','js/foundation-batches.js','js/bronze-goals.js','js/phrase-variants.js','js/accepted-answers.js','js/independent-cases.js','assets/topics/market.webp',
   'js/camino.js','assets/sounds/camino.mp3','assets/sounds/calma.mp3','assets/sounds/carrera.mp3',
-  'js/unit-path.js','js/notebook-exchange.js',
+  'js/curriculum.js','js/unit-path.js','js/notebook-exchange.js',
   'js/feedback.js','css/feedback.css',
   'js/adaptive-review.js','js/part-practice.js',
   'js/similar.js','js/word-home.js','js/word-parts.js','js/guided-pass.js','js/practice-plan.js','js/answer-parts.js','js/verb-attribution.js','js/measures.js',

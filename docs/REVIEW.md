@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.75.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.76.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -385,3 +385,8 @@ Each request counts once. Live means available in the installed release. Preview
 
 - **R207 · Live · The first stop** — From Accueil try Mots or a grammar lesson. Earn 15 new XP. Watch the bus on a correct answer, finish at your pace and tap the Cartagena ticket. Verify that nothing interrupts the lesson. Check the same destination on Carte.
 - **R208 · Live · Your bus** — Tap the bus at Accueil. Try a colour, open a souvenir, pin it and reload. After six stops check the night sky and revisit Cartagena for a phrase. Hide the bus from Réglages → Pratique and reach it from Mon voyage.
+
+## Curriculum placement · 1.76.0
+
+- **R209 · Live · Word tiers** — Open the book for a topic you have started. Compare Bronze, Argent and Or with your earlier progress. Check that the list and earned medals are intact. Use the [import check](CURRICULUM-PLACEMENT.md) to rehearse a new batch and inspect each tier.
+- **R210 · Live · Curriculum order** — In Carte check Se présenter under Premiers pas and Raconter une histoire under Récits. In En ville find object pronouns before the combined pronoun rule and À la carte → Choisir son plat → Au restaurant. Compare the topic sequence in Mots.

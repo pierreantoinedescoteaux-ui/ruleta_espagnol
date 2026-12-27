@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { baseTopics } from '../js/catalog.js';
 import { batches as first } from '../js/content-batches.js';
 import { foundations as installed } from '../js/foundation-batches.js';
-import { appendBatches } from '../js/batch-registry.js';
+import { appendBatches, placementHints } from '../js/batch-registry.js';
 import { variants } from '../js/phrase-variants.js';
 import { slot } from '../js/word-cue.js';
 import { exactSenses } from '../js/dictionary.js';
@@ -250,7 +250,7 @@ export function compile(groups){
     }
     if(options.art)batch.art=options.art;
     if(options.pattern)batch.pattern=options.pattern;
-    out.push(batch);
+    out.push(placementHints(batch,options));
     cards.forEach(add);
   }
   const merged=appendBatches(prior,out);

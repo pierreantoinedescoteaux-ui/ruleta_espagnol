@@ -32,3 +32,27 @@ export function appendBatches(base,batches) {
   }
   return topics;
 }
+
+// Both production compilers use this optional editorial input. No metadata
+// is required for automatic ranking, and a link is not a prerequisite.
+export function placementHints(batch,{after,cefr,bands}){
+  const band=value=>typeof value==='string' && /^[ABC][12]$/.test(value);
+  if(after!==undefined){
+    if(batch.kind!=='new' || !Array.isArray(after) || after.some(id=>typeof id!=='string' || !id.trim() || id===batch.unit))
+      throw Error('Invalid preparation for '+batch.unit);
+    batch.after=[...new Set(after)];
+  }
+  if(cefr!==undefined){
+    if(batch.kind!=='new' || !band(cefr))throw Error('Invalid unit level '+batch.unit);
+    batch.cefr=cefr;
+  }
+  if(bands!==undefined){
+    if(!bands || typeof bands!=='object' || Array.isArray(bands))throw Error('Invalid levels '+batch.unit);
+    for(const [es,value] of Object.entries(bands)){
+      const matches=batch.cards.filter(card=>card.es===es);
+      if(matches.length!==1 || !band(value))throw Error('Check level for '+batch.unit+' / '+es);
+      matches[0].cefr=value;
+    }
+  }
+  return batch;
+}

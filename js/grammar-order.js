@@ -2,7 +2,7 @@
 // stop, never a prerequisite. Reuse this order for standalone suggestions.
 import { lessons } from './rule-data.js';
 
-export const grammarAfter=[
+const anchors=[
   // Premiers pas
   ['theme-26','questions','articles'],
   ['-ir|pres','negation'],
@@ -16,7 +16,7 @@ export const grammarAfter=[
   // En ville
   ['ir|pres','lieux','futur'],
   ['theme-15','para'],
-  ['coffee','objets'],
+  ['theme-12','objets'],
   ['theme-14','impersonnel'],
   // En mouvement
   ['theme-19','regime'],
@@ -32,8 +32,24 @@ export const grammarAfter=[
   ['theme-10','mente']
 ];
 
-const byId=new Map(lessons.map(lesson=>[lesson.id,lesson]));
-export const grammarPath=grammarAfter.flatMap(([, ...ids])=>ids.map(id=>byId.get(id))).filter(Boolean);
+// Unlisted lessons join both the map and standalone suggestions. Choose
+// an existing anchor explicitly only when a dependency calls for it.
+export function placeGrammar(all){
+  const groups=new Map(anchors.map(([id,...ids])=>[id,ids]));
+  const placed=new Set(anchors.flatMap(([, ...ids])=>ids));
+  const byId=new Map(all.map(l=>[l.id,l]));
+  if(byId.size!==all.length)throw Error('Duplicate grammar lesson');
+  for(const lesson of all){
+    if(placed.has(lesson.id))continue;
+    const anchor=lesson.anchor || (lesson.type==='bridge'?'theme-8':
+      lesson.cefr==='A1'?'theme-26':lesson.cefr==='B1'?'theme-5':'theme-30');
+    if(!groups.has(anchor))throw Error('Unknown grammar anchor '+anchor);
+    groups.get(anchor).push(lesson.id);
+  }
+  const after=[...groups].map(([id,ids])=>[id,...ids.filter(k=>byId.has(k))]);
+  return {after,path:after.flatMap(([, ...ids])=>ids.map(id=>byId.get(id)))};
+}
+export const {after:grammarAfter,path:grammarPath}=placeGrammar(lessons);
 
 const fold=text=>text.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,' ').trim();
 const label=text=>text.replace(/\b(?:vs|versus|ou)\b/g,' ').replace(/ +/g,' ').trim();

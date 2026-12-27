@@ -1,11 +1,11 @@
 export const levelNames=['Libre','Niveau 1','Niveau 2','Niveau 3'];
 // Membership is local to a topic. Recall history and review stay global.
+import { syllabus } from './curriculum.js';
 import { keyFor } from './stars.js';
 import { evidenceFor, wordStrength } from './review.js';
 import { knownCombination } from './measures.js';
 
-// A pack may specify only its first useful senses. Remaining items follow in
-// author order. Labels resolve once to stable ES/FR keys, never array indices.
+// Explicit starter senses outrank estimates. Resolve them to stable bilingual keys.
 const starters = {
   run: ['correr','salir','después del trabajo','por el parque','caminar','preferir',
     'a un ritmo suave','a tu ritmo','un poco más rápido','dos kilómetros','hacer',
@@ -51,10 +51,11 @@ export function levelSizes(n) {
   return [first, Math.min(n,Math.max(Math.min(n-1,Math.round(.7*n)),first+1)), n];
 }
 
+function plan(pack){
+  return syllabus(pack,pack.starters || starters[pack.id] || [],levelSizes);
+}
 function fresh(pack) {
-  const lead=pack.starters || starters[pack.id] || [];
-  const byName=new Map(pack.items.map(c=>[c.es,c]));
-  const order=[...new Set([...lead.map(es=>byName.get(es)).filter(Boolean),...pack.items].map(keyFor))];
+  const order=plan(pack);
   const [a,b]=levelSizes(order.length);
   return {earned:0,sequence:0,choice:null,tiers:[order.slice(0,a),order.slice(a,b),order.slice(b)],
     records:{},stages:rank.map(()=>({days:[],scores:{}}))};
@@ -84,7 +85,8 @@ export function progression(pack,st) {
   const p=st.topicProgress?.[pack.id] || fresh(pack);
   const cards=new Map(pack.items.map(c=>[keyFor(c),c]));
   const enrolled=new Set(p.tiers.flat());
-  const additions=[...cards.keys()].filter(k=>!enrolled.has(k));
+  const additions=cards.size>enrolled.size || [...cards.keys()].some(k=>!enrolled.has(k))
+    ? plan(pack).filter(k=>!enrolled.has(k)) : [];
   if(additions.length) {
     // Fill future stages up to their new proportional size. A jump into a
     // later stage freezes all earlier lists too, since stages are cumulative.

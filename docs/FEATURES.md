@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Rumbo 1.75.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Rumbo 1.76.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -396,3 +396,8 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 
 - R207. [Earn the road trip](TOUR.md). Project six stops from existing XP awards. Keep established profiles, earned colours, lessons and chapter order intact. Show an optional moving bus during XP practice, on the map and at checkpoints. Never block an answer or spend XP.
 - R208. [Make it yours](TOUR.md). Choose a paint, collect city souvenirs, travel at night and pin or detach a roof decoration. Restore choices after reload or backup. Keep Mon voyage available even when the bus is hidden.
+
+## Curriculum placement · 1.76.0
+
+- R209. [Assign new meanings](CURRICULUM-PLACEMENT.md) to Bronze, Argent or Or by default. Use reviewed starters first, then level evidence, frequency and phrase length. Preserve stable bilingual keys, saved grades and started lists. Keep later additions in Libre after all three lists are frozen.
+- R210. [Place new destinations](CURRICULUM-PLACEMENT.md) automatically. Use a shared order for Carte and Mots, respect reviewed preparation links, include unlisted grammar lessons, and reject orphan, duplicate or cyclic placements during release checks. Keep practice open and medals independent.
