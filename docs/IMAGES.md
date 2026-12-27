@@ -1,5 +1,9 @@
 # Reusable 3D art
 
+## La chiva · 1.75.0
+
+[Original 3D artwork](../assets/tour) for the [bus trip](TOUR.md). [The Blender script](../scripts/render-chiva.py) reuses the village studio from render-rumbo.py. Run `blender -b -t 2 --factory-startup --python-exit-code 1 -P scripts/render-chiva.py -- mango` from the repository root. Replace mango with laguna or pitaya for a different paint, or drum, flowers, coffee, maracas, guitar or macaw for the roof pieces. The nine transparent WebP renders total 169,010 bytes. The existing city miniatures and landscape images provide the rest of the scene.
+
 ## Mon voyage · 1.63.0
 
 [Salento](../assets/salento.webp), [Medellín](../assets/medellin.webp), [Cartagena](../assets/cartagena.webp) and [Noche de las Velitas](../assets/velitas.webp) are original Blender 4.3.2 scenes from [render-postcards.py](../scripts/render-postcards.py). They share the original village geometry and lighting tools, with a custom jeep, coffee hills, athletics track, runner, seaside, lanterns and candles. The four new 1100 × 640 WebPs total 749,656 bytes. They work offline without a 3D runtime. The yellow butterflies and fireflies use CSS. The five route icons reuse the existing city models.

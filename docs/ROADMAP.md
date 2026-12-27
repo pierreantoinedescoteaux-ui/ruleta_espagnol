@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.75.0 · R207–208** · [A trip during practice](TOUR.md). The painted chiva carries souvenirs through the six existing cities. Before building another region, check how often the bus draws attention away from an answer, whether the first stop arrives at a satisfying time and whether a second circuit is worth replaying.
+
 **1.74.0 · R203–206** · [Grammar on the path](GRAMMAR-PATH.md). Next, compare the two replies in real use. Prioritize verified gaps in acceptable paraphrases and a small set of new, genuinely different situations before adding more controls.
 
 **1.73.0 · R200–202** · [One control](ONE-CONTROL.md), [dictionary and grammar audit](LEXICAL-REUSE.md), [verb–preposition pairings and twelve exchanges](GRAMMAR-PRACTICE.md#second-learner-walkthrough--1730). Next, sample delayed production with a different speaker cue. Use the 17 sense leads and 29 B1 spelling leads to prioritize actual gaps. Preserve already playable senses. Keep outside reference exports private.

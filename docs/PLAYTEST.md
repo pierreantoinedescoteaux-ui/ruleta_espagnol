@@ -1,5 +1,7 @@
 # Simulated learner review
 
+**1.75.0** · [Independent learner simulation and phone screenshots](TOUR.md#what-we-checked). Verified the first earned souvenir in Mots and addressed a 320 px overlap. Check real device comfort separately.
+
 **1.74.0** · [Three independent beginner simulations](GRAMMAR-PATH.md#independent-simulated-learners) prompted fixes to search, grammar discovery, map return and teaching the plural of estar. Human follow-up concerns later recall and accepted replies.
 
 ## 1.62.0 · ordinary learner routes

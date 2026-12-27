@@ -1,5 +1,7 @@
 # Mon voyage · Ruleta 1.63
 
+The [chiva](TOUR.md) now has its own ticket under the postcard. Opening the bus keeps the chosen landscape, stamps and picture hunt intact.
+
 [Open Ruleta](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) · [What to try](REVIEW.md#mon-voyage--1630) · [Test history](TEST-STATUS.md)
 
 Tap **Mon voyage** on the village, then listen to the clue and tap the detail you see. **Un indice** gives the French translation. **Montrer où** adds a circle. A first find dates your stamp. **Chercher encore** offers two optional details per place. Pick any stop from the top row or swipe the card.

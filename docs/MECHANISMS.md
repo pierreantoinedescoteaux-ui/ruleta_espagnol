@@ -1,5 +1,9 @@
 # How Ruleta chooses the next exercise
 
+## Optional travel · 1.75.0
+
+[La chiva](TOUR.md) reads the same XP earned during practice. Lifetime XP unlocks paint. New XP moves the bus with no spending. The first souvenir takes 15 new XP, the next ones 40 apiece. Six stops unlock a night tour. A cosmetic choice cannot change a lesson, score or recall interval. The [projection](../js/tour.js) and [display](../js/chiva.js) are independent.
+
 ## Grammar on the path · 1.74.0
 
 [Shared rule decisions](GRAMMAR-PATH.md) use the same pace band as word learning. Five independent attempts form the moving window. Aided work cannot establish recall. The second conversation requires an earlier independent response on a prior day. [Rule bookmarks](../js/rule-session.js) store references to the actual remaining questions. The map, home and practice hub read the same evidence.

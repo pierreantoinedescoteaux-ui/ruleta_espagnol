@@ -1,5 +1,7 @@
 # Ruleta · Spanish practice for French speakers
 
+**[Rumbo 1.75.0 · La chiva](docs/TOUR.md)** · Earn souvenirs on a six-city trip, change the paint and hear a line of Spanish at each night stop.
+
 **[Rumbo 1.74.0 · Grammar on the path](docs/GRAMMAR-PATH.md)** · Six new lessons, a second conversation for each adaptive pattern, custom pace and exact resume.
 
 **[Rumbo 1.73.0 · One tap per mark](docs/ONE-CONTROL.md)** · Change how often a word comes back, [use prepositions in conversation](docs/GRAMMAR-PRACTICE.md#second-learner-walkthrough--1730), and check [which meanings can be practised](docs/LEXICAL-REUSE.md).

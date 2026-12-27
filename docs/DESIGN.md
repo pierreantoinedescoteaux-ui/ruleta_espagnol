@@ -14,6 +14,8 @@ In [1.60](JOURNEYS.md) the five Phosphor icons have matching short visible and a
 
 ## World and interface
 
+[La chiva](TOUR.md) keeps adventure alongside the lesson. Reserve taps and sound for deliberate exploration outside a question. Share the same display across XP practice, use a compact view on small phones and let people hide it. Keep reward rules independent of artwork and the scheduler.
+
 Use rounded miniatures, bold façades, Colombian landscapes and restrained motion. A city keeps its landmark across the map, unit header and home. A venue keeps its sign across the plaza, search, home and practice. See [the render guide](IMAGES.md). Keep the sky, water and flag recognizable. Remove blue framing from UI backgrounds, headers, tabs, controls, shadows and desktop gutters.
 
 ## Shared palette

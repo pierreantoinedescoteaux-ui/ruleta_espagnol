@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R207–208 phone check.** [La chiva](TOUR.md) runs alongside XP practice. Take a word lesson to Cartagena, attach the drum, and listen to a night line later. Check whether the lane is enjoyable or distracting on a real phone. Hold extra routes and currencies until then.
+
 **R203–206 phone check.** Leave after the first answer in a question lesson. Try Reprendre, select a custom pace and compare two mini-dialogues across days. [Routes](GRAMMAR-PATH.md).
 
 **R200–202 phone check.** Tap three times on a pronoun in a filtered list and check the fourth tap clears the estimate. Verify the new-word count and the ease of editing a group. Try an exchange in Règles without a hint. Check whether the complete reply is recognized on Android, including speech and acceptable variants.

@@ -21,6 +21,8 @@ Expose inexpensive, meaningful learning preferences in grouped settings with sen
 
 - Verify whole learning routes, including the points where they share progress. Prioritize repetition, accurate credit and useful personal practice when a feature is present but the wrong item comes back. Preserve earned progress. See [practice audit](PRACTICE-AUDIT.md).
 
+- Bring a little of the world into practice itself. The musicians joining Sprint are a reference for visible progress without extra taps. The picture hunt and backdrop choices should stay available. The [chiva](TOUR.md) is a design trial pending learner feedback.
+
 - Make progress visible in a bright, personal Colombian world. Keep discovery optional, with one tap to continue the lesson. Use original details and restrained celebrations. Keep the reward rules separate from the art and the use of XP so both can change without losing earned progress. [Mon voyage](VOYAGE.md)
 
 - Prefer recall and dialogue evidence over repeated recognition. Count independent hits across formats. Choose a coherent next theme, make progress visible before asking for filters, and keep Back tied to the actual entry point. Use spelling neighbours of seen words to practise contrasts and introduce related new words. Keep personal words in the regular library with a tag. Leave calm music uninterrupted across browsing screens when enabled.

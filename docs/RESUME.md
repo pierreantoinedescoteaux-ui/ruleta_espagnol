@@ -1,6 +1,10 @@
 # Resume Ruleta
 
-**[Rumbo 1.74.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R203–206](REVIEW.md#grammar-on-the-path--1740) · App `f774209`. [Full run](test-runs/2026-12-27T050435Z-full.md) passed 161 code suites and 102 mobile browser flows. [Release notes and recovery](DELIVERY.md#rumbo--1740).
+**[Rumbo 1.75.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R207–208](REVIEW.md#la-chiva--1750) · App `2d7d357`, legacy backup test `f28ef01`. [Full run](test-runs/2026-12-27T054244Z-full.md) and [backup recheck](test-runs/2026-12-27T054356Z-focused.md) cover 162 code suites and 103 mobile browser flows. [Release and recovery](DELIVERY.md#rumbo--1750).
+
+**On a phone** · [La chiva](TOUR.md). From Mots, earn 15 new XP and collect the drum. Check if the bus is pleasant in lessons and if a night trip feels worth another visit. The time between stops is a first estimate. The prior [lexical review](LEXICAL-REUSE.md) remains the next independent content task.
+
+**[Previous 1.74.0 · grammar on the path](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R203–206](REVIEW.md#grammar-on-the-path--1740) · App `f774209`. [Full run](test-runs/2026-12-27T050435Z-full.md) passed 161 code suites and 102 mobile browser flows. [Release notes and recovery](DELIVERY.md#rumbo--1740).
 
 **Try on a phone** · Parler → Poser une question. Leave after one answer and resume from home. Compare the first and subsequent replies across days. [Routes and screenshots](GRAMMAR-PATH.md). The three independent reviewers simulated beginners. Check human retention and actual spoken responses separately.
 
