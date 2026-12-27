@@ -1,5 +1,7 @@
 # Learner decisions
 
+- [Vocabulary placement](WORD-START.md) is optional and repeatable. Let individual exceptions override group choices. Preserve earned progress, offer a pause for double checks and keep missing stress accents acceptable. A common word can still be difficult for one learner. Use the learner’s explicit marks to skip it.
+
 - For a roadmap batch, state the shared learning outcome, run small boundary tests, obtain an independent review of the draft and check phone usability against the design goals. Verify the fixes before release.
 - Returning learners can mark familiar tense patterns. Leave uncertain skills in the ordinary route, preview changes, and preserve actual errors, credit and review. [Verb catch-up](VERB-CATCHUP.md)
 

@@ -1,8 +1,12 @@
 # Resume Ruleta
 
-**[Rumbo 1.68.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R75 and R186](REVIEW.md#verb-catch-up--1680) · [Plan, phone screenshots and review](VERB-CATCHUP.md). App `fd072a7`. [243 checks passed](test-runs/2026-12-27T002701Z-full.md). [Upgrade and recovery](DELIVERY.md#rumbo--1680).
+**[Rumbo 1.69.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R187–190](REVIEW.md#vocabulary-placement--1690) · [Plan, mobile screenshots and independent review](WORD-START.md). App `9594205`. [247 checks passed](test-runs/2026-12-27T010033Z-full.md). [Upgrade and recovery](DELIVERY.md#rumbo--1690).
 
-**Next** · On a phone try Verbes → Mes acquis et options → Indiquer mes acquis. Compare the preview and Continuer after selecting a known tense with a real mistake. Check later unaided recall before changing shared scheduling. Collect examples of rejected answers for the next conversation pass.
+**Next** · On a phone try Lexique → Indiquer mes acquis. Leave morado unmarked while selecting all colours, add a word type and compare the preview with the next lesson. Check list position after marking rows past Voir plus. Collect later recall feedback before changing review defaults.
+
+**[Previous 1.68.0 · verb catch-up](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R75 and R186](REVIEW.md#verb-catch-up--1680) · [Plan, phone screenshots and review](VERB-CATCHUP.md). App `fd072a7`. [243 checks passed](test-runs/2026-12-27T002701Z-full.md). [Upgrade and recovery](DELIVERY.md#rumbo--1680).
+
+**Prior phone check** · On a phone try Verbes → Mes acquis et options → Indiquer mes acquis. Compare the preview and Continuer after selecting a known tense with a real mistake. Check later unaided recall before changing shared scheduling. Collect examples of rejected answers for the next conversation pass.
 
 **[Previous 1.67.0 · recall settings](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R185](REVIEW.md#recall-settings--1670) · [Recall settings and screenshot](WORD-LESSONS.md#recall-settings--1670). App `943842e`. [240 checks passed](test-runs/2026-12-26T235402Z-full.md). [Upgrade and recovery](DELIVERY.md#rumbo--1670).
 

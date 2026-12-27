@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.69.0 · [Mes acquis en vocabulaire](WORD-START.md)** · R187–190. Check a mixed group on a phone, confirm the next lesson and compare later recall of ✓ and ✓✓. Revisit the review schedule with this evidence. Leave estimated CEFR levels and a broader interview in R77.
+
 **1.68.0 · [Mes acquis](VERB-CATCHUP.md)** · R75 and R186 connect self-placement, exact repairs and next-lesson suggestions. Try a familiar tense and one real exception. Next, check whether a later recall produces the intended Spanish without a prompt. Collect actual rejected phrases for the next conversation pass before broadening synonym rules.
 
 **1.67.0 · [R185](REVIEW.md#recall-settings--1670)** · Get phone feedback on immediate recall counts separately from later review spacing.

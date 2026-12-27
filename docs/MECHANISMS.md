@@ -1,5 +1,9 @@
 # How Ruleta chooses the next exercise
 
+## Vocabulary placement · 1.69.0
+
+[Mes acquis](WORD-START.md) groups the existing Mes mots inventory by unit, collection and grammatical type. [Draft decisions](../js/word-start.js) share the bilingual key. A group can raise marks, individual edits take priority and reset returns to saved values. [Saving](../js/memory.js) uses the existing reversible checkmarks. [Review scheduling](../js/review.js) derives an indefinite delay for paused ✓✓ marks without overwriting dates. Real mistakes can reopen practice. [Home](../js/next-step.js) checks the guided pool before proposing a finished group. Inline checks on an introduction and verb self-placement have distinct controls.
+
 ## Choosing verb lessons · 1.68.0
 
 [Mes acquis](VERB-CATCHUP.md) stores existing skill IDs in the optional settings array `familiarSkills`. The [drill planner](../js/drill.js) filters these IDs from automatic offers. An unresolved grade below 3 keeps the relevant skill eligible, even when a different verb demonstrates the same ending. A real attempt still belongs to verb, tense and person. A bookmarked round takes precedence. Manual replay, delayed review, measured dialogue readiness and the vocabulary checkmarks keep their own evidence.

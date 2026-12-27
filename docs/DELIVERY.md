@@ -246,3 +246,10 @@ R150–156 keep the bilingual keys and existing saves. The first scheduler trial
 - **Verification.** The [full run](test-runs/2026-12-27T002701Z-full.md) on `fd072a7` passed 152 Node suites and 91 mobile Chromium flows. Independent review led to fixes for narrow screens and an outstanding miss hidden by another verb. The next lesson also skips a whole familiar tense. Real phone usability and retention remain separate checks.
 - **Offline upgrade.** A cached 1.67.0 profile retained 7 of 30 responses, a three-day streak and a prior recall. All 343 cache checks passed. Offline practice advanced the streak and resumed an earlier colour round at recall. The new choices, optional test, reload and next tense worked offline.
 - **Recovery.** Previous revision `11e2f79`. Keep the profile and bump the offline cache version for a rollback. The old planner ignores the optional familiar skill IDs. No migration of earned scores.
+
+## Rumbo · 1.69.0
+
+- **R187–190.** [Vocabulary placement, screenshots and independent review](WORD-START.md). Bulk decisions, optional review pause, filtered list position and readable Lexique collections.
+- **Verification.** The [full run](test-runs/2026-12-27T010033Z-full.md) on `9594205` passed 153 Node suites and 94 mobile Chromium flows. Real phone usability and later recall remain separate checks.
+- **Offline upgrade.** A cached 1.68.0 profile retained 7 of 30 responses, a three-day streak and a prior recall. All 345 cache checks passed. Offline practice resumed a colour lesson, restored the favourite and verb catch-up, and saved numbers from 0 to 10 with ocho excluded across reload.
+- **Recovery.** Previous revision `8427fa8`. Preserve the profile and bump the offline cache version on rollback. Word marks use existing fields. An older scheduler ignores the optional pause and uses the saved dates again.
