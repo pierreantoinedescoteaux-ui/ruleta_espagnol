@@ -7,7 +7,7 @@ import { soundLink } from './pronunciation.js';
 import { wordHints } from './word-hints.js';
 import { ruleButton } from './rules.js';
 import { topicRule, wordRule } from './rule-links.js';
-import { miniature } from './topic-art.js';
+import { miniature, topicTitle } from './topic-art.js';
 import { mountVerbFilters } from './verb-filters.js';
 import { byFrequency, mountFrequency, showRank } from './frequency.js';
 import { eyeButton, masteryButton, studyEntry } from './known.js';
@@ -238,7 +238,7 @@ function sectionLink([start, [name]], open) {
 function explore(open) {
   const section = document.createElement('section');
   section.className = 'lex-explore';
-  section.innerHTML = '<h3>À explorer</h3><div></div>';
+  section.innerHTML = '<h3>Thèmes croisés</h3><div></div>';
   const choices = section.querySelector('div');
   for (const { id, title } of collections) {
     const button = document.createElement('button');
@@ -319,7 +319,9 @@ export function renderLexicon(st, persist) {
     root.querySelector('.lex-learn').onclick=()=>document.dispatchEvent(new Event('learnwords'));
     const words=el('button','Mes mots','lex-owned');
     words.onclick=()=>document.dispatchEvent(new Event('wordbook'));
-    root.querySelector('header').append(words);
+    const placement=el('button','Indiquer mes acquis  ›','word-placement');
+    placement.onclick=()=>document.dispatchEvent(new Event('placewords'));
+    root.querySelector('header').append(words,placement);
     const extra=toolsFor('Règles et prononciation','lex-extras');
     extra.append(ruleButton(progress,saveProgress,null,'Règles'),soundLink());
     root.querySelector('header').append(extra);
@@ -474,6 +476,13 @@ export function renderLexicon(st, persist) {
       if(direction)actions.append(direction);
       if(topic && quiz)actions.append(quiz);
       if(sprint)actions.append(sprint);
+      if(!state.pos && !filters.active() && !frequency.value && !input.value.trim() && (topics.includes(base) || collections.includes(base)) && group.items.some(c=>!c.base)){
+        const place=el('button','Mes acquis dans cette unité','word-placement');
+        place.onclick=()=>document.dispatchEvent(new CustomEvent('placewords',{detail:{
+          title:topicTitle('theme-'+topics.indexOf(base),selected.title),items:group.items,back:changed=>{if(changed)update()}
+        }}));
+        actions.append(place);
+      }
       extra.append(actions);
       controls.append(extra);
     }

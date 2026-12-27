@@ -14,7 +14,7 @@ import { setupJourney } from './journey-ui.js';
 import { priority } from './coach.js';
 import { suggest } from './coach-ui.js';
 import { showPath, openPath } from './path-ui.js';
-import { topicPlan, rulePlan } from './next-step.js';
+import { homeTopicPlan, rulePlan } from './next-step.js';
 import { topicArt } from './topic-art.js';
 import { openWordReview, openFree, openExpress } from './free.js';
 import { sizeFor as passSize } from './guided-pass.js';
@@ -104,6 +104,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   const memory=setupMemory(st,persist,verbs=>startGame(false,null,null,null,verbs));
   document.addEventListener('verbvocabulary',()=>memory.reviewVerbs(chooseTense));
   document.addEventListener('learnwords',()=>openWordHome(st,persist,memory));
+  $('word-placement').onclick=()=>memory.place();
+  document.addEventListener('placewords',({detail})=>memory.place(detail?.back,detail));
   document.addEventListener('wordbook',()=>memory.openWords());
   document.addEventListener('studyunit',({detail})=>{
     openTopicById(detail.id,st,persist,detail.talk?'talk':'guided');
@@ -413,7 +415,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       action.onclick=launch;
     }
     if(goal?.kind==='topic'){
-      const plan=topicPlan(st,topicEntry(goal.id,st,persist),goal);
+      const plan=homeTopicPlan(st,topicEntry(goal.id,st,persist),goal);
       if(plan)return showTopic(plan,'Reprendre');
     }
     const rule=rulePlan(goal);
@@ -454,10 +456,12 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       return showGoal(units[i].rounds[j]?.title || 'Défi · '+units[i].title,landmark(i),()=>startCourse(i,j),done?'Rejouer':'Reprendre');
     }
     const path=unitPath(st).filter(row=>row.kind==='topic' && !row.id.startsWith('mine:'));
-    const next=path.find(row=>!row.medal) || path.find(row=>row.medal<3) || path[0];
-    const first=next && topicPlan(st,topicEntry(next.id,st,persist),{mode:'words',guided:true});
-    if(first)showTopic(first,next.progress?'Reprendre':'Commencer');
-    else action.hidden=true;
+    const priority=row=>!row.medal?0:row.medal<3?1:2;
+    for(const next of path.sort((a,b)=>priority(a)-priority(b))){
+      const first=homeTopicPlan(st,topicEntry(next.id,st,persist),{mode:'words',guided:true});
+      if(first)return showTopic(first,next.progress?'Reprendre':'Commencer');
+    }
+    showGoal('Verbes',topicArt('theme-7'),chooseTense,'Continuer');
   }
   function renderGoal() {
     const previousDay=st.day;

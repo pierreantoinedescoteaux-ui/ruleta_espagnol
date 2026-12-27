@@ -1,6 +1,7 @@
 // One pointer to an attempted activity. Resolve it against today's catalog,
 // never persisted titles, URLs, callbacks or a stored learner response.
 import { flowModes, allows } from './group-practice.js';
+import { eligibleWord,readPass,selectBatch } from './guided-pass.js';
 import { progression } from './levels.js';
 import { keyFor } from './stars.js';
 import { evidenceFor, reviewDate } from './review.js';
@@ -54,6 +55,29 @@ export function topicPlan(st,entry,goal){
   if(manual && !goal.guided && manual.level!==(level || 3))
     return {topic,authored,mode:'words',selected:[],guided:true};
   return {topic,authored,mode,selected,...(goal.guided===true ? {guided:true} : manual?{manual:true}:{})};
+}
+
+// Home promises something playable. Use the same pool as the guided round,
+// including a pass still waiting for an answer. Looking ahead must never
+// award Bronze or consume a real draw.
+export function homeTopicPlan(st,entry,goal){
+  const plan=topicPlan(st,entry,goal);
+  if(!plan?.guided || !['words','recall'].includes(plan.mode))return plan;
+  const {topic,mode}=plan;
+  const progress=progression(topic,st);
+  const saved=st.settings.activePasses?.[topic.id];
+  if(saved)progress.resumePass(saved.level);
+  else{
+    const {level,stages}=progress.info();
+    if(level===1 && stages[0].ready)progress.explore(2);
+  }
+  const scope=progress.scope();
+  const pass=readPass(st,topic.id,scope,mode);
+  if(pass && (pass.cursor===pass.cards.length ||
+    pass.cards.slice(pass.cursor).some(c=>eligibleWord(st,c,mode))))return plan;
+  for(const stage of [mode,mode==='words'?'recall':'words']){
+    if(selectBatch(st,scope,{onlyReview:stage==='recall',random:()=>0}).length)return {...plan,mode:stage};
+  }
 }
 
 export function rulePlan(goal){

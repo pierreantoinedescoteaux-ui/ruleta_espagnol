@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.68.0';
+const VERSION = 'ruleta-v1.69.0';
 const FILES = [
   'js/souvenirs.js','js/postcards.js','js/voyage.js','css/voyage.css',
   'assets/salento.webp','assets/medellin.webp','assets/cartagena.webp','assets/velitas.webp',
@@ -26,7 +26,7 @@ const FILES = [
   'assets/sounds/cheers/congratulation.wav','assets/sounds/cheers/awesome.wav',
   'assets/sounds/cheers/congratulation.ogg','assets/sounds/cheers/awesome.ogg',
   'assets/sounds/cheers/CREDITS.txt','assets/sounds/cheers/COPYING.txt',
-  'js/study-cards.js','js/memory.js','js/memory-ui.js','css/memory.css',
+  'js/study-cards.js','js/memory.js','js/memory-ui.js','js/word-start.js','js/word-start-ui.js','css/memory.css',
   'js/verb-roster.js','js/extra-verbs.js','js/extra-verb-data.js',
   'js/daily.js','assets/topics/daily.webp',
   'js/quantities.js','assets/topics/quantities.webp',

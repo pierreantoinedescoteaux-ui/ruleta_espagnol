@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Rumbo 1.68.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Rumbo 1.69.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -353,3 +353,10 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 ## Recall settings · 1.67.0
 
 - R185. Configure immediate retrieval separately for new words (1–3), ✓ and ✓✓ (0–3 each). Default to 2, 1 and 0. Update the live introduction in Mots, verb meanings and guided vocabulary. Preserve review dates, independent evidence and explicit single-format drills.
+
+## Vocabulary placement · 1.69.0
+
+- R187. Offer [skippable, repeatable vocabulary placement](WORD-START.md) by unit or type on the full bilingual inventory, including private words. Preserve an individual choice across overlapping groups. Show the number of changes, preview, cancel, save or undo atomically. Keep real scores, answer counts and conjugations separate. Home must lead somewhere playable.
+- R188. Keep ✓ at a minimum of 60% and ✓✓ at 100%. Offer a reversible pause for scheduled ✓✓ reviews. Preserve due dates and leave manual practice and sentence use available. A genuine miss must bring the word back.
+- R189. Preserve loaded pages and keep the next card at the same screen position when a marked word drops out of a filtered result.
+- R190. Show all ten Lexique categories on readable tiles in dark and light themes. Distinguish the four cross-topic collections and preserve the links to the original material.

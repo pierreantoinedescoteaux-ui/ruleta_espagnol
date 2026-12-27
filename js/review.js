@@ -122,6 +122,7 @@ export function reviewDate(st,item){
   if(knownCombination(st,item))return;
   const e=evidenceFor(st,item), r=st.wordReview?.[keyFor(item.source || item)];
   if(e.missed && !e.knownDue)return r?.due;
+  if(e.known && e.mastered && st.settings?.pauseMastered===true)return Infinity;
   const until=Math.max(e.known && e.knownDue || 0,e.restUntil || 0);
   return until ? Math.max(until,r?.due || 0) : r?.due;
 }

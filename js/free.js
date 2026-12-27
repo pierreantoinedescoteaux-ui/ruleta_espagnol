@@ -1054,7 +1054,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       button(panel,'Terminer',()=>{dialog.close();back?.()},'quiz-back');
       return;
     }
-    add(panel,'p','Ces mots sont déjà connus. Ils reviendront en révision.');
+    add(panel,'p','Ces mots sont déjà connus.');
     const fresh=newTargets(st,express || pack.practiceItems || progress.scope().cards);
     if(fresh.length)button(panel,'Nouveaux mots',()=>{
       if(express){

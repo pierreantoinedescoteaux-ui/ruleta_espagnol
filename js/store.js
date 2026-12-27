@@ -44,7 +44,7 @@ export function previewSeed(keys,storage){
 const DAY = 86400000;
 
 export const DEFAULT_SETTINGS = {
-  ...lessonRecalls(),
+  ...lessonRecalls(), pauseMastered:false,
   reviewChoices:1, reviewMisses:2, reviewSentences:2, reviewFresh:60,
   shortFirst:true, contrastEvery: 3, reviewShare: 25, choiceGoal: 80, recallGoal: 75,
   paceBand: '60-80', advanceSeconds: 3, autoMic: true, worldMusic: false, worldTheme: 'calm',

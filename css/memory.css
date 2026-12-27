@@ -129,3 +129,50 @@
 .my-words.free-book .words-active button[data-excluding=true]{background:#ffe3e4;color:#8c1732}
 .my-words.free-book button.verb-select[data-excluding=true]{background:#ffe3e4;color:#8c1732}
 .my-words .words-edit{z-index:3}
+
+/* Repeatable vocabulary placement. Keep decisions and navigation within reach. */
+.word-start.lex-quiz[open]{display:flex;flex-direction:column;overflow:hidden;height:min(86dvh,740px)}
+.word-start.lex-quiz>header{flex:none}
+.word-start.lex-quiz .quiz-body{display:flex;flex-direction:column;flex:1;min-height:0;padding:0 14px}
+.word-start .place-top,.word-start .place-foot{display:grid;gap:8px;padding:12px 0;flex:none}
+.word-start .place-top{border-bottom:1px solid #e5d6c5}
+.word-start .place-top:empty{display:none}
+.word-start .place-list{overflow:auto;overscroll-behavior:contain;overflow-anchor:none;flex:1;min-height:0;padding:8px 0;scrollbar-width:thin}
+.word-start .place-foot{border-top:1px solid #e5d6c5;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+.word-start .place-foot>*:only-child{grid-column:1/-1}
+.word-start .place-foot:has(small){grid-template-columns:1fr auto}
+.word-start .place-tabs,.word-start .place-quick,.word-start .place-bulk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.word-start .place-quick{margin:4px 0 18px}
+.word-start .place-bulk{grid-template-columns:repeat(3,minmax(0,1fr))}
+.word-start .quiz-body button{background:#eee3d2;color:var(--plum);padding:6px;font:900 15px/1.15 Nunito,sans-serif;min-height:44px}
+.word-start .quiz-body .primary{background:var(--sun)}
+.word-start .quiz-body button:disabled{opacity:.55}
+.word-start .quiz-body .place-tabs button[aria-pressed=true]{background:var(--plum);color:white}
+.word-start .quiz-body .place-quick button{background:#d9f1ec;color:#035d55;padding:12px 6px}
+.word-start .quiz-body .place-quick button:nth-child(2){background:#e7ddff;color:var(--plum)}
+.word-start .quiz-body .place-quick button:nth-child(3){background:#ffdfa5;color:var(--plum)}
+.word-start .quiz-body .place-quick button:nth-child(4){background:#ffdfdf;color:var(--plum)}
+.word-start small{display:block;font:700 14px/1.28 Nunito,sans-serif}
+.word-start .place-quick small{margin-top:4px;font-size:13px}
+.word-start .quiz-body h3{font:800 20px/1.1 'Baloo 2',sans-serif;margin:0}
+.word-start .quiz-body input{width:100%;min-width:0;background:white;border:1px solid #dbcab8;border-radius:14px;padding:7px 12px;color:var(--plum);font:700 16px Nunito,sans-serif;min-height:44px}
+.word-start .quiz-body button.place-group,.word-start .place-line,.word-start .place-levels{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:6px;width:100%;padding:10px 1px;min-height:52px;background:none;border-radius:0;border-bottom:1px solid #e5d6c5}
+.word-start .place-group small,.word-start .place-levels{flex:none;color:var(--teal);font:900 14px/1.2 Nunito,sans-serif}
+.word-start .place-levels{min-height:0;padding:0;border:0}
+.word-start .place-line div{min-width:0;margin-right:auto}
+.word-start .place-line button{flex:0 0 44px;font:700 18px/1 system-ui;letter-spacing:-3px;text-indent:-3px}
+.word-start .place-line button[aria-pressed=true],.word-start .place-bulk button[data-level]{background:#bcefe5;color:#005a4d}
+.word-start .place-line [data-level=mastered][aria-pressed=true],.word-start .place-bulk button[data-level=mastered]{background:var(--teal);color:white}
+.word-start .place-list>button{width:100%;margin-top:6px}
+.word-start .place-count{font-size:13px}
+.word-start .place-list details p{border-top:1px solid #e7d7c6;margin:0;padding:9px 0;line-height:1.25;font-size:15px}
+.word-start .place-list details p:first-of-type{margin-top:4px}
+.word-start summary{padding:13px 4px;font-weight:900;cursor:pointer}
+.word-start details{border-bottom:1px solid #e5d6c5}
+.word-start .place-error{color:#9a1643}
+.word-start .place-error:empty,#quick-settings #word-placement{display:none}
+@media(max-height:500px){.word-start.lex-quiz[open]{overflow:auto}.word-start.lex-quiz .quiz-body,.word-start .place-list{flex:none;overflow:visible}}
+#word-placement{width:100%;background:none;display:flex;justify-content:space-between;min-height:46px;border:0;font-weight:800;align-items:center;color:var(--ink);padding:8px 0}
+.word-home .quiz-body .word-placement,:is(.my-words,.tier-book).free-book .quiz-body .word-placement{width:100%;background:#d9f1ec;color:#005d55;min-height:44px;margin:8px 0 0;border-radius:14px;font:900 16px/1.2 Nunito,sans-serif}
+.my-words.lex-quiz[open]>.quiz-body{padding-top:0;overflow-anchor:none}
+.my-words .words-tools{padding-top:10px}

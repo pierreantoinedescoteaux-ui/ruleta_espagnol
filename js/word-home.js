@@ -114,6 +114,7 @@ export function openWordHome(st,save,memory){
         <button class="word-similar">Mots proches</button>
       </div>
       <button class="word-infinitives">Sens des verbes <span aria-hidden="true">›</span></button>
+      <button class="word-placement">Indiquer mes acquis <span aria-hidden="true">›</span></button>
       <button class="word-library">Voir le lexique <span aria-hidden="true">›</span></button>
       <details class="word-chapters"><summary>Progression par chapitre</summary></details>
     </details>
@@ -229,6 +230,9 @@ export function openWordHome(st,save,memory){
   }
   draw();
   get('.word-infinitives').onclick=open(()=>memory.reviewVerbs(back));
+  const placement=get('.word-placement');
+  if(!items.length)body.querySelector('.word-more').before(placement);
+  placement.onclick=open(()=>memory.place(back));
   get('.word-library').onclick=open(()=>memory.openWords({back}));
   dialog.showModal();
   return dialog;

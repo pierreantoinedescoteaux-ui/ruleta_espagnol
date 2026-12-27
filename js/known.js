@@ -21,7 +21,7 @@ export function eyeButton(st,save,item,rule=false,high=false) {
       button.classList.add('master-word');
       button.textContent='✓✓';
     }
-    button.title=high?'Je maîtrise · rappel dans 30 jours':'Je connais assez bien · rappel dans 3 jours';
+    button.title=high?(st.settings?.pauseMastered?'Je maîtrise · révisions en pause':'Je maîtrise · rappel dans 30 jours'):'Je connais assez bien · rappel dans 3 jours';
     button.setAttribute('aria-label',button.title+' · '+item.es);
   }
   const pressed=(master=high)=>{

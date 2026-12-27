@@ -345,3 +345,14 @@
 #v-lexicon .lex-pinned .lex-search{position:relative;padding:5px 0}
 #v-lexicon .lex-pinned :is(.frequency-filter,.verb-filters){margin:0 0 5px}
 #v-lexicon .lex-results :is(details,summary,button){scroll-margin-top:min(244px,41dvh)}
+
+#v-lexicon .lex-section{background:var(--tile,#e6dcff);box-shadow:0 4px var(--shade,#b6a0ef)}
+.lex-section[data-section="22"]{--tile:#ffdec7;--shade:#eaa475}
+.lex-section[data-section="32"]{--tile:#c9ecff;--shade:#8bbede}
+.lex-section[data-section="39"]{--tile:#fff0b6;--shade:#ebbf50}
+.lex-section[data-section="46"]{--tile:#c2f2df;--shade:#79c4ad}
+#v-lexicon .lex-explore div{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+#v-lexicon .lex-explore button{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;background:#e6ddff;color:var(--plum);border:0;box-shadow:0 4px #b6a0ef;border-radius:22px;font:800 18px/1.05 'Baloo 2',sans-serif;text-wrap:balance;overflow-wrap:anywhere}
+#v-lexicon .lex-explore button:nth-child(2),#v-lexicon .lex-explore button:nth-child(3){background:#c8efe2;box-shadow:0 4px #85cbb2}
+#v-lexicon .lex-explore .topic-model{width:62px;height:62px}
+#v-lexicon header button.word-placement{grid-column:1/-1;background:light-dark(#d9f1ec,#423044);border-radius:14px;color:var(--ink);font:900 16px Nunito,sans-serif}

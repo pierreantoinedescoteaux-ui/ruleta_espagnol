@@ -1,3 +1,4 @@
+import { wordStart } from './word-start-ui.js';
 import { needsMeaning } from './review.js';
 import { toolsFor } from './choices.js';
 import { multiSelect } from './verb-filters.js';
@@ -85,6 +86,8 @@ export function setupMemory(st,save,conjugate){
       dialog.scrollTop=body.scrollTop=0;
       toggle.setAttribute('aria-expanded',String(!filters.hidden));
     };
+    const onboard=add(body,'button','Indiquer mes acquis par groupe  ›','word-placement');
+    onboard.onclick=()=>place(changed=>{if(changed && dialog.open)refreshInventory()});
     const active=add(body,'div','','words-active');
     const menus=new Map();
     const extra=toolsFor('Autres filtres','more-filters');
@@ -201,13 +204,11 @@ export function setupMemory(st,save,conjugate){
         inventory=memorySnapshot(st).inventory;
         feedback.replaceChildren();
         add(feedback,'span',change.count+(change.count===1?' fiche modifiée':' fiches modifiées'));
-        add(feedback,'button','↶ Annuler','words-undo').onclick=()=>{
-          const restored=change.undo();
+        const undo=add(feedback,'button','↶ Annuler','words-undo');
+        undo.onclick=()=>{
+          const restored=change.undo(save);
+          if(restored===false){undo.textContent='Réessayer l’annulation';return}
           feedback.textContent=restored===change.count ? 'Modification annulée.' : restored+' sur '+change.count+' rétablies. Les changements plus récents sont conservés.';
-          if(save()===false){
-            feedback.textContent='Annulation non enregistrée.';
-            add(feedback,'button','Réessayer').onclick=()=>{if(save()!==false)feedback.textContent='Annulation enregistrée.'};
-          }
           inventory=memorySnapshot(st).inventory;
           render();
         };
@@ -217,12 +218,13 @@ export function setupMemory(st,save,conjugate){
       render();
       dialog.scrollTop=body.scrollTop=0;
     }
-    function render(){
+    function render(limit=40){
+      if(!Number.isInteger(limit))limit=40;
       chips();
       for(const button of views.children)button.setAttribute('aria-pressed',String(view===button.dataset.view));
       const editing=!!selection;
       if(editing && !filters.hidden)toggle.click();
-      tools.hidden=active.hidden=head.hidden=editing;
+      onboard.hidden=tools.hidden=active.hidden=head.hidden=editing;
       edit.hidden=!editing;
       feedback.hidden=editing;
       const {scope,band,...facets}=Object.fromEntries([...menus].map(([key,{menu}])=>[key,menu.values()]));
@@ -307,6 +309,18 @@ export function setupMemory(st,save,conjugate){
             continue;
           }
           const key=keyFor(card);
+          // Keep the next result under the same fingertip when a mark
+          // changes the sort order or removes a filtered card. Keep every
+          // loaded page, even at a page boundary with more matches beyond.
+          function redraw(){
+            const index=Array.prototype.indexOf.call(list.children,entry);
+            const y=entry.getBoundingClientRect().top;
+            const position=body.scrollTop;
+            render(cursor);
+            body.scrollTop=position;
+            const anchor=list.children[index];
+            if(anchor)body.scrollTop+=anchor.getBoundingClientRect().top-y;
+          }
           function describe(){
             const context=[row.pos,row.category,...row.units];
             if(row.due!=null && Number.isFinite(new Date(row.due).getTime()))context.push('Rappel le '+date.format(row.due));
@@ -332,14 +346,14 @@ export function setupMemory(st,save,conjugate){
           for(const eye of summary.querySelectorAll('.word-known'))eye.addEventListener('click',()=>{
             update();
             if(band.length || facets.score.length || facets.mark.length || sort.value ||
-              !listWords([row],scope,search.value,band,{...options,view}).length)render();
+              !listWords([row],scope,search.value,band,{...options,view}).length)redraw();
           });
           entry.querySelector('.save-word').addEventListener('click',()=>{
             update();
-            if(scope.includes('favorite') || exclude.scope.includes('favorite'))render();
+            if(scope.includes('favorite') || exclude.scope.includes('favorite'))redraw();
           });
           entry.addEventListener('toggle',()=>{
-            if(!entry.open && !listWords([row],scope,search.value,band,{...options,view}).length)render();
+            if(entry.isConnected && !entry.open && !listWords([row],scope,search.value,band,{...options,view}).length)redraw();
           });
           paintStatus(status,row);
         }
@@ -347,7 +361,7 @@ export function setupMemory(st,save,conjugate){
         more.hidden=cursor>=shown.length;
       }
       more.onclick=append;
-      append();
+      do{append()}while(cursor<limit && cursor<shown.length);
     }
     refreshInventory();
     document.addEventListener('inventorychange',refreshInventory);
@@ -413,7 +427,8 @@ export function setupMemory(st,save,conjugate){
     if(items.length)openExpress(items,'learn',st,save,{title:'Sens des verbes',infinitives:true,back});
     else openWords({view:'all',pos:'Verbe',back});
   }
-  return {refresh,open,openWords,review,reviewVerbs};
+  const place=(back,group)=>wordStart(st,save,back,group);
+  return {refresh,open,openWords,review,reviewVerbs,place};
 }
 
 // A selection is scoped to one frozen result, including rows past the

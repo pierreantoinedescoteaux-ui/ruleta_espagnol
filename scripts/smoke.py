@@ -5326,7 +5326,137 @@ def verb_start_repair(page,url):
     assert page.inner_text('#r-subj b')=='nosotros'
 
 
-CHECKS = [verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def word_placement(page,url):
+    page.set_viewport_size({'width':320,'height':660})
+    page.goto(url)
+    page.click('#memory-play')
+    page.click('.word-home .word-placement')
+    page.click('.word-start .place-foot button')
+    page.wait_for_selector('.word-home[open]')
+    page.click('.word-home .shell-back')
+    page.click('#tabs [data-v=settings]')
+    page.click('[aria-controls=prefs-practice]')
+    page.click('.recall-options summary')
+    page.check('[data-k=pauseMastered]')
+    page.click('#word-placement')
+    page.click('[data-group="quick|Les pronoms sujets"]')
+    page.click('.place-bulk [data-level=mastered]')
+    page.click('.place-foot button:first-child')
+    page.click('[data-group="quick|Les couleurs"]')
+    page.click('.place-bulk [data-level=mastered]')
+    page.locator('.place-line').filter(has_text='morado').locator('[data-level=mastered]').click()
+    page.click('.place-foot button:first-child')
+    page.click('.place-tabs button:last-child')
+    page.click('[data-group="type|Adjectif"]')
+    page.click('.place-bulk [data-level=known]')
+    page.fill('.place-top input','morado')
+    assert not page.locator('.place-line [aria-pressed=true]').count()
+    assert page.locator('.word-start .quiz-body').evaluate('n=>n.scrollWidth<=n.clientWidth')
+    page.click('.place-foot .primary')
+    page.click('.place-foot button:first-child')
+    assert page.input_value('.place-top input')=='morado'
+    page.click('.place-foot .primary')
+    def fail():
+        page.evaluate("()=>{window.oldSet=Storage.prototype.setItem; Storage.prototype.setItem=()=>{throw Error('quota')}}")
+    def restore():
+        page.evaluate("()=>{Storage.prototype.setItem=window.oldSet}")
+    def count():
+        return page.evaluate("Object.values(JSON.parse(localStorage['ruleta.v1']).evidence||{}).filter(e=>e.known).length")
+    fail()
+    page.click('.place-foot .primary')
+    assert 'impossible' in page.inner_text('.place-error') and count()==0
+    restore()
+    page.click('.place-foot .primary')
+    before=count()
+    assert before>100
+    fail()
+    page.get_by_text('Annuler les changements',exact=True).click()
+    assert count()==before
+    restore()
+    page.get_by_text('Réessayer l’annulation',exact=True).click()
+    assert count()==0
+    page.click('.place-tabs button:first-child')
+    page.click('[data-group="quick|Les pronoms sujets"]')
+    page.click('.place-bulk [data-level=mastered]')
+    page.click('.place-foot .primary')
+    page.click('.place-foot .primary')
+    page.click('.place-foot .primary')
+    assert count()==10
+    page.reload()
+    page.click('#tabs [data-v=home]')
+    assert 'Les pronoms sujets' not in page.inner_text('#next-step')
+    page.click('#next-step')
+    page.wait_for_selector('.pass-preview b')
+    assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.pauseMastered")
+
+
+def word_scroll(page,url):
+    page.set_viewport_size({'width':360,'height':740})
+    page.goto(url)
+    page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const {memorySnapshot}=await import('./js/memory.js');
+      const {observe}=await import('./js/review.js');
+      const s=load();
+      for(const r of memorySnapshot(s).inventory.filter(r=>r.kind==='word'&&!r.card.base).slice(0,142))observe(s,r.card,'shown');
+      save(s);
+    }""")
+    page.reload()
+    page.click('#tabs [data-v=lexicon]')
+    page.click('.lex-owned')
+    page.click('.words-toggle')
+    practice_filter(page,'words-score','0','25')
+    page.click('.words-toggle')
+    page.click('.words-more')
+    body=page.locator('.my-words .quiz-body')
+    rows=page.locator('.words-list details')
+    assert rows.count()==80
+    rows.nth(56).evaluate('n=>n.scrollIntoView({block:"center"})')
+    for mark in ['.master-word','.place-word','.master-word']:
+        line=rows.nth(56)
+        old=line.locator('.word-copy>b').inner_text()
+        y=line.bounding_box()['y']
+        line.locator(mark).click()
+        assert rows.count()==80 and body.evaluate('n=>n.scrollTop')>2000
+        assert line.locator('.word-copy>b').inner_text()!=old
+        assert abs(line.bounding_box()['y']-y)<4
+    page.click('.words-more')
+    assert rows.count()==120
+
+
+def lexicon_tiles(page,url):
+    page.set_viewport_size({'width':320,'height':645})
+    page.emulate_media(color_scheme='dark')
+    page.goto(url+'#lexique')
+    tiles=page.locator('.lex-section, .lex-explore button')
+    page.wait_for_selector('.lex-section')
+    assert tiles.count()==14
+    assert tiles.evaluate_all("""bs=>bs.every(b=>!b.disabled && getComputedStyle(b).backgroundColor!=='rgba(0, 0, 0, 0)' &&
+      b.scrollWidth<=b.clientWidth && b.getBoundingClientRect().right<=innerWidth)""")
+    for i in range(6,14):
+        name=tiles.nth(i).inner_text()
+        tiles.nth(i).click()
+        page.wait_for_selector('.lex-back')
+        assert name.strip()==page.inner_text('#v-lexicon header h1').strip()
+        page.click('.lex-back')
+        page.wait_for_selector('.lex-section')
+    page.click('.lex-owned')
+    page.click('.my-words .word-placement')
+    page.click('[data-group="quick|De 0 à 10"]')
+    page.click('.place-bulk [data-level=known]')
+    for _ in range(3):page.click('.place-foot .primary')
+    assert page.locator('.words-list details').count()==11
+    page.click('.my-words .shell-back')
+    page.click('#tabs [data-v=home]')
+    page.click('#memory-play')
+    page.click('.word-current')
+    page.click('.lobby-book')
+    page.click('.tier-book .word-placement')
+    page.wait_for_selector('.place-line')
+    assert page.inner_text('.place-top h3')==page.inner_text('.tier-book header strong')
+
+
+CHECKS = [word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

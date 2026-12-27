@@ -127,7 +127,12 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
   const secure=c=>wordStrength(st,c)>=85;
   const frequency=pack.id==='theme-7' && mountFrequency(bar,()=>{render();body.scrollTop=0});
   if(frequency)bar.after(frequency.parentNode.querySelector('small'));
-  const note=node(body,'p','✓ Assez bien · 3 j     ✓✓ Maîtrisé · 30 j','known-note');
+  const note=node(body,'p','✓ Assez bien · 3 j     ✓✓ Maîtrisé · '+(st.settings.pauseMastered?'en pause':'30 j'),'known-note');
+  const place=button(body,'Indiquer mes acquis · toute l’unité',()=>{
+    document.dispatchEvent(new CustomEvent('placewords',{detail:{title:pack.title,items:pack.items.concat(pack.extraWords || []),back:changed=>{
+      if(changed && dialog.open){progress.placement();render()}
+    }}}));
+  },'word-placement');
   const page=node(body,'div','','tier-sections');
   unitSwipe(dialog,direction=>{
     const selected=levels.values();
@@ -146,6 +151,7 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
     page.replaceChildren();
     const wanted=groupsByType.filter(([key])=>kind.matches(key));
     mastery.button.hidden=note.hidden=!wanted.some(([key])=>key!=='scenarios');
+    place.hidden=note.hidden || !groups.some(g=>[...g.words,...g.verbs].some(r=>!r.card.base && !r.card.contextOnly));
     const visible=groups.filter(group=>levels.matches(String(group.level)))
       .map(group=>{
         const include=row=>mastery.matches(secure(row.card)?'secure':'pending');

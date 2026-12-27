@@ -352,12 +352,15 @@
       <label><span>Questions par série<small id="pass-length"></small></span><select data-k="spins"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select></label>
       <label>Révisions par lot<select data-k="reviewShare"><option value="0">0 % · nouveaux en priorité</option><option value="10">10 % · rapide</option><option value="25">¼ · adaptatif</option><option value="50">½ · adaptatif</option><option value="75">¾ · adaptatif</option></select></label>
       <button id="goal-setting" type="button" aria-haspopup="dialog">Mon objectif <b id="goal-value"></b><span aria-hidden="true">›</span></button>
+      <button id="word-placement" type="button" aria-haspopup="dialog">Mes acquis en vocabulaire <span aria-hidden="true">›</span></button>
       <details class="pick-tools recall-options">
         <summary>Rappels par mot</summary>
         <p>À la découverte du mot, seuls les rappels sans aide comptent. Choisis 0 pour passer le mot.</p>
         <label>Sans coche<select data-k="recallNew"><option>1</option><option>2</option><option>3</option></select></label>
         <label>✓ Assez bien<select data-k="recallKnown"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
         <label>✓✓ Maîtrisé<select data-k="recallMastered"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+        <label>Mettre en pause les révisions des mots ✓✓<input type="checkbox" data-k="pauseMastered"></label>
+        <p>Les mots restent disponibles dans les phrases. Une erreur les remet en révision.</p>
       </details>
       <details class="pick-tools pace-options"><summary>Rythme et progression</summary>
       <label>Choix → mémoire<select data-k="choiceGoal"><option value="70">70 %</option><option value="80">80 %</option><option value="90">90 %</option></select></label>
@@ -419,7 +422,7 @@
     </div>
     <p id="save-msg" role="status" class="sub"></p>
     <div id="feedback-settings"></div>
-    <p class="release">Ruleta · Rumbo · 1.68.0</p>
+    <p class="release">Ruleta · Rumbo · 1.69.0</p>
   </div>
 </section>
 

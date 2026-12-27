@@ -168,10 +168,15 @@ export function verbVocabulary(st,now=Date.now(),learning=false){
 // and never reinstate a mark that a newer answer or manual change removed.
 export function placeWords(st,cards,level,now=Date.now()){
   if(!['known','mastered','clear'].includes(level))throw new RangeError('Niveau inconnu');
+  return placeLevels(st,Array.from(cards,c=>[c,level]),now);
+}
+
+export function placeLevels(st,pairs,now=Date.now()){
+  if(pairs.some(([,level])=>!['known','mastered','clear'].includes(level)))throw new RangeError('Niveau inconnu');
   const changes=new Map();
   const fields=['known','mastered','knownDue','verify'];
   const read=row=>fields.map(k=>row[k]);
-  for(const card of cards){
+  for(const [card,level] of pairs){
     if(card.base || card.contextOnly)continue;
     const key=keyFor(card), row=st.evidence[key];
     const old=!row?.known ? 'clear' : row.mastered ? 'mastered' : 'known';
@@ -180,20 +185,24 @@ export function placeWords(st,cards,level,now=Date.now()){
     observe(st,card,level==='clear' ? old : level,now);
     changes.set(key,{before,after:read(st.evidence[key]),last:st.wordReview[key]?.last});
   }
-  return {count:changes.size,undo(){
-    let restored=0;
+  return {count:changes.size,undo(save){
+    const restored=new Map();
     for(const [key,{before,after,last}] of changes){
       const row=st.evidence[key];
       if(!row || st.wordReview[key]?.last!==last || !fields.every((k,i)=>row[k]===after[i]))continue;
+      restored.set(key,{...row});
       fields.forEach((k,i)=>{
         if(before?.[i]===undefined)delete row[k];
         else row[k]=before[i];
       });
       if(!before && !Object.keys(row).length)delete st.evidence[key];
-      restored++;
+    }
+    if(save && save()===false){
+      for(const [key,row] of restored)st.evidence[key]=row;
+      return false;
     }
     changes.clear();
-    return restored;
+    return restored.size;
   }};
 }
 
