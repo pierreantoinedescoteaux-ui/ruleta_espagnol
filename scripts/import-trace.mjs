@@ -60,6 +60,9 @@ export function releaseIndex(){
   for(const {unit,rows} of read('conversation-bridge')){
     for(const row of rows)register(row,'conversation-bridge',unit,'rumbo-170-bridge');
   }
+  for(const {unit,rows} of read('lexical-reuse')){
+    for(const row of rows)register(row,'lexical-reuse',unit,'rumbo-173-lexical');
+  }
   for(const {unit,rows} of read('lexical-lift')){
     for(const row of rows){
       const [es,,,,,pos,source]=row;

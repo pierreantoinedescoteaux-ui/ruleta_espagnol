@@ -11,7 +11,7 @@ import { practicePack, relatedLists, allows, scenes, filteredLines } from './gro
 import { miniature, topicTitle } from './topic-art.js';
 import { mountVerbFilters } from './verb-filters.js';
 import { byFrequency, mountFrequency, showRank } from './frequency.js';
-import { eyeButton, masteryButton, studyEntry } from './known.js';
+import { eyeButton, studyEntry } from './known.js';
 // One shelf for the vocabulary sets, places and authored conversations.
 // Catalog indices are stable (also used by search and saved navigation).
 import { topics } from './catalog.js';
@@ -341,7 +341,6 @@ export function openTopic(group,st,save,view='overview') {
       if(progress.weak(item))add(copy,'small','À revoir');
       const rule=wordGroups.includes(group);
       title.append(eyeButton(st,save,item,rule));
-      if(!rule)title.append(masteryButton(st,save,item));
       if(item.example) add(row,'p',item.example).lang='es';
       if(item.translation) add(row,'p',item.translation);
       const tools=add(row,'div');

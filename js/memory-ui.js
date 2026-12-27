@@ -1,3 +1,4 @@
+import { settleMarks } from './mark-cycle.js';
 import { wordStart } from './word-start-ui.js';
 import { needsMeaning, reviewDate } from './review.js';
 import { toolsFor } from './choices.js';
@@ -168,7 +169,7 @@ export function setupMemory(st,save,conjugate){
     edit.setAttribute('aria-label','Modifier le niveau des mots');
     const feedback=add(body,'div','','words-result');
     feedback.setAttribute('role','status');
-    const note=add(body,'div','✓ Assez bien   ·   ✓✓ Maîtrisé','words-note');
+    const note=add(body,'div','✓ Assez bien · ✓✓ Maîtrisé · ∞ Sans rappel','words-note');
     const list=add(body,'div','','words-list');
     const more=add(body,'button','Voir plus','words-more');
     function chips(){
@@ -346,7 +347,7 @@ export function setupMemory(st,save,conjugate){
           for(const eye of summary.querySelectorAll('.word-known'))eye.addEventListener('click',()=>{
             update();
             if(band.length || facets.score.length || facets.mark.length || sort.value ||
-              !listWords([row],scope,search.value,band,{...options,view}).length)redraw();
+              !listWords([row],scope,search.value,band,{...options,view}).length)settleMarks(list,()=>{if(entry.isConnected)redraw()});
           });
           entry.querySelector('.save-word').addEventListener('click',()=>{
             update();

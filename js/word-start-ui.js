@@ -1,10 +1,11 @@
+import { nextMark, paintMark, labels } from './mark-cycle.js';
 import { placementDelay } from './learning-policy.js';
 import { keyFor } from './stars.js';
 import { shell } from './free.js';
 import { placement, marks } from './word-start.js';
 
 const normal=s=>s.normalize('NFD').replace(/\p{M}/gu,'').trim().toLowerCase();
-const labels=['Sans coche','✓ Assez bien','✓✓ Maîtrisé','∞ Sans rappel'];
+
 function add(parent,tag,text='',cls=''){
   const el=document.createElement(tag);
   el.className=cls;
@@ -117,15 +118,19 @@ export function wordStart(st,save,back,initial){
     add(top,'h3',group.title);
     levels();
     const bulk=add(top,'div','','place-bulk');
-    let visible=group.rows;
-    for(const [value,label] of [['known','Tout ✓'],['mastered','Tout ✓✓'],['retired','Tout ∞']]){
-      const b=button(bulk,label,()=>{
-        draft.bulk({rows:visible},value);
-        refresh();
-      });
-      b.dataset.level=value;
-    }
+    let visible=group.rows, level='', baseline;
+    const all=button(bulk,'',()=>{
+      // A group tap must not erase a previous overlapping group's estimate.
+      if(!level)baseline=new Map(visible.map(row=>[row.key,draft.mark(row)]));
+      level=nextMark(level);
+      if(level)draft.bulk({rows:visible},level);
+      else for(const row of visible){
+        if(!draft.overrides.has(row.key))draft.set(row,baseline.get(row.key),false);
+      }
+      refresh();
+    },'cycle-group');
     button(bulk,'Rétablir',()=>{
+      level='';
       draft.reset(visible);
       refresh();
     });
@@ -133,6 +138,7 @@ export function wordStart(st,save,back,initial){
     const filtered=q=>group.rows.filter(({card})=>normal(card.es+' '+card.fr).includes(normal(q)));
     let query='';
     if(group.rows.length>25)search('Filtrer ces mots','',q=>{
+      level='';
       query=q;
       visible=filtered(q);
       list.scrollTop=0;
@@ -140,19 +146,24 @@ export function wordStart(st,save,back,initial){
     });
     button(foot,'Autre groupe',browse);
     const next=button(foot,'',()=>{
-      const y=list.scrollTop,loaded=painted.length/(marks.length-1);
+      const y=list.scrollTop,loaded=painted.length;
       fromPreview=()=>edit(group,{query,y,loaded});
       preview();
     },'primary');
     let painted=[];
     function refresh(){
-      for(const {row,b,value} of painted)b.setAttribute('aria-pressed',String(draft.mark(row)===value));
+      for(const {row,b} of painted){
+        const value=draft.mark(row);
+        if(b.dataset.level!==(value || 'none'))paintMark(b,value,row.card.es+' · '+row.card.fr);
+      }
       next.disabled=!draft.pending.size;
       next.textContent='Aperçu · '+draft.pending.size;
       const kept=visible.filter(r=>draft.overrides.has(r.key)).length;
       count.textContent=visible.length+(visible.length===1?' fiche':' fiches')+
         (kept===1?' · 1 choix individuel conservé':kept?' · '+kept+' choix individuels conservés':'');
-      for(const b of bulk.children)b.disabled=!visible.length;
+      bulk.lastChild.disabled=!visible.length;
+      all.disabled=kept===visible.length;
+      paintMark(all,level,'Tout le groupe',{bulk:true});
     }
     function render(limit=50){
       painted=[];
@@ -165,15 +176,11 @@ export function wordStart(st,save,back,initial){
           const text=add(line,'div');
           add(text,'strong',row.card.es).lang='es';
           add(text,'small',row.card.fr);
-          for(const [value,label] of [['known','✓'],['mastered','✓✓'],['retired','∞']]){
-            const b=button(line,label,()=>{
-              draft.set(row,draft.mark(row)===value?'':value);
-              refresh();
-            });
-            b.dataset.level=value;
-            b.setAttribute('aria-label',labels[marks.indexOf(value)]+' · '+row.card.es+' · '+row.card.fr);
-            painted.push({row,b,value});
-          }
+          const b=button(line,'',()=>{
+            draft.set(row,nextMark(draft.mark(row)));
+            refresh();
+          },'place-word');
+          painted.push({row,b});
         }
         i+=size;
         if(i<visible.length){

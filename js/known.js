@@ -1,11 +1,12 @@
-import { pref } from './learning-policy.js';
+import { placementDelay } from './learning-policy.js';
+import { nextMark, paintMark } from './mark-cycle.js';
 import { playAnswer } from './playback.js';
 import { retired, evidenceFor, observe, recordWord } from './review.js';
 import { keyFor } from './stars.js';
 import { metadata } from './taxonomy.js';
 
 // Placement is provisional. Only an actual answer counts as recall.
-export function eyeButton(st,save,item,rule=false,high=false) {
+export function eyeButton(st,save,item,rule=false) {
   const key=rule ? 'rule:'+item.es : keyFor(item.source || item);
   const button=document.createElement('button');
   button.type='button';
@@ -14,46 +15,40 @@ export function eyeButton(st,save,item,rule=false,high=false) {
   button.title=rule?'Règle acquise':'Je connais';
   button.setAttribute('aria-label',button.title+' · '+item.es);
   button.innerHTML='<svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-check" d="m9 12 2 2 4-4"/></svg>';
-  if(!rule){
-    button.classList.add('place-word');
-    button.innerHTML='<span aria-hidden="true">✓</span>';
-    if(high){
-      button.classList.remove('place-word');
-      button.classList.add('master-word');
-      button.textContent='✓✓';
-    }
-    button.onlearningchange=()=>{
-      const days=pref(st.settings,high?'masteredDays':'knownDays');
-      const pause=high && (st.settings?.pauseMastered || retired(evidenceFor(st,item)));
-      button.title=(high?'Je maîtrise':'Je connais assez bien')+' · '+
-        (pause?'révisions en pause':'rappel dans '+days+(days===1?' jour':' jours'));
-      button.setAttribute('aria-label',button.title+' · '+item.es);
-    };
-    button.onlearningchange();
-  }
-  const pressed=(master=high)=>{
-    if(rule)return !!st.settings[key];
+  const current=()=>{
     const row=evidenceFor(st,item);
-    return !!row.known && !!row.mastered===master;
+    return !row.known?'':retired(row)?'retired':row.mastered?'mastered':'known';
   };
-  button.setAttribute('aria-pressed',String(pressed()));
+  if(!rule)button.classList.add('place-word');
+  button.onlearningchange=()=>{
+    if(rule)return button.setAttribute('aria-pressed',String(!!st.settings[key]));
+    const value=current();
+    const delay=value && value!=='retired'?placementDelay(st.settings,value==='mastered'):'';
+    paintMark(button,value,item.es+' · '+item.fr,{delay});
+  };
+  button.onlearningchange();
+  let release;
   button.onclick=e=>{
     e.preventDefault();
     e.stopPropagation();
-    if(rule)st.settings[key]=!pressed();
-    else observe(st,item,high?'mastered':'known');
-    save();
-    for(const peer of document.querySelectorAll('button.word-known')){
-      if(peer.dataset.knownKey===key){
-        peer.setAttribute('aria-pressed',String(pressed(peer.classList.contains('master-word'))));
-        peer.onlearningchange?.();
+    if(rule)st.settings[key]=!st.settings[key];
+    else{
+      // Toggling a mastered mark off also clears the explicit pause.
+      observe(st,item,nextMark(current()) || 'mastered');
+      if(button.closest('.pass-preview,.new-cue')){
+        clearTimeout(release);
+        button.dataset.advanceHold='';
+        release=setTimeout(()=>delete button.dataset.advanceHold,1500);
       }
+    }
+    save();
+    button.onlearningchange();
+    for(const peer of document.querySelectorAll('button.word-known')){
+      if(peer!==button && peer.dataset.knownKey===key)peer.onlearningchange?.();
     }
   };
   return button;
 }
-
-export const masteryButton=(st,save,item)=>eyeButton(st,save,item,false,true);
 
 // A lookup affects that meaning once. A separate supporting verb should
 // never turn an independently produced question word into a guided answer.

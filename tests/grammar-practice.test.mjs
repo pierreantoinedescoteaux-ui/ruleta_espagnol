@@ -16,9 +16,9 @@ function run(sequence,lesson=lessons[0],paceBand){
 }
 
 test('every pattern is reachable and both sizes of gap work with the same reviewed sentence',()=>{
-  assert.equal(lessons.length,10);
+  assert.equal(lessons.length,11);
   for(const lesson of lessons){
-    assert.equal(lesson.items.length,8);
+    assert.equal(lesson.items.length,lesson.id==="accords"?9:8);
     assert(lesson.topics.every(title=>topics.some(t=>t.title===title)));
     assert(suggestions(lesson.title).some(s=>s.lesson===lesson.id),lesson.title);
     const st=run('11111',lesson);
@@ -60,7 +60,7 @@ test('placement and meaning matter, including local Colombian and other legitima
 
 test('inclusive thresholds, early help, optional manual pace and no help loop across saves',()=>{
   const lesson=lessons[0],task=sample(lesson,7);
-  for(const [sequence,stage,band] of [['00','choice'],['1111','recall'],['11010','recall'],
+  for(const [sequence,stage,band] of [['00','choice'],['11','recall'],['111','phrase'],['1111','phrase'],['11010','recall'],
     ['11000','choice'],['01111','recall'],['11111','phrase'],['11110','phrase','50-70'],
     ['11111','recall','off'],['00000','recall','off'],['11100','recall']]){
     const st=run(sequence,lesson,band);
@@ -100,4 +100,64 @@ test('one pattern never certifies another and a couple of correct examples canno
     registerRule(tries,turn,'exact',{day,aided:turn.guided});
   }
   assert.equal(visited.size,lessons.length);
+});
+
+import {lessons as allLessons} from '../js/rule-data.js';
+import {adaptiveRule, finalExchange} from '../js/rule-engine.js';
+import {exchangeFor, otherReading} from '../js/grammar-use.js';
+import {gapError} from '../js/correction.js';
+
+test('all twelve shelf entries reach a distinct full reply, with help, retry and a safe pace switch',()=>{
+  const shelf=allLessons.filter(adaptiveRule);
+  assert.equal(shelf.length,12);
+  for(const lesson of shelf){
+    const round=ruleRound({},lesson);
+    const solo=round.slice(1).map(t=>t.lesson);
+    assert.equal(finalExchange({},round,solo.slice(0,2)),undefined);
+    assert.equal(finalExchange({settings:{paceBand:'off'}},round,solo),undefined);
+    const t=finalExchange({},round,solo);
+    assert(t?.item.partner,lesson.id);
+    assert(!lesson.items.some(i=>i.es===t.item.es));
+    assert.equal(finalExchange({},[...round,t],solo),undefined);
+    assert.equal(finalExchange({},[{...t,retry:true}],solo),undefined);
+    const {item,stage}=grammarTurn({},t);
+    assert.equal(stage,'exchange');
+    for(const reply of [item.es,...item.replies])assert.equal(assessRule(item,reply),'exact',item.id);
+    for(const choice of item.choices)assert.equal(assessRule(item,choice),'miss',item.id);
+    assert.equal(assessRule(t.item,t.item.answer),'exact');
+    const st=run('11111',lesson);
+    registerRule(st,t,'miss',{day});
+    assert.equal(ruleStats(st,lesson).weak,1);
+    st.settings.paceBand='off';
+    assert.equal(ruleStats(st,lesson).weak,0);
+    st.settings.paceBand='60-80';
+    registerRule(st,t,'exact',{day,aided:true});
+    assert.equal(ruleStats(st,lesson).weak,1);
+    registerRule(st,t,'exact',{day});
+    assert.equal(ruleStats(st,lesson).weak,0);
+    assert(validRules(st.ruleProgress));
+    assert.equal(finalExchange(st,round,solo),undefined,'a learned exchange rests');
+    assert.equal(ruleStats(st,lesson).active,5);
+    for(const source of lesson.items){
+      assert.equal(grammarTurn(st,{lesson,item:source}).stage,'recall'); // 4 of 5
+      const wide=grammarTurn(run('11111',lesson),{lesson,item:source});
+      assert.equal(wide.stage,'phrase',source.id);
+      assert.equal(wide.item.prompt.replace('___',wide.item.answer).toLowerCase(),source.es.toLowerCase());
+    }
+  }
+});
+
+test('origin and destination are meaningful alternatives, subject and time order are flexible',()=>{
+  const lesson=lessons[0];
+  const exchange=exchangeFor(lesson);
+  assert.match(otherReading(exchange.item,'Vengo a Cali').fr,/destination/);
+  assert(!otherReading(exchange.item,'en'));
+  const source=lesson.items[0];
+  const wide=grammarTurn(run('111'),sample(lesson)).item;
+  for(const target of [source,wide]){
+    for(const reply of ['Yo voy a Bogotá mañana','Mañana voy a Bogotá'])assert.equal(assessRule(target,reply),'exact');
+    assert.equal(assessRule(target,'Mañana voy en Bogotá'),'miss');
+  }
+  assert(gapError('Vamos a Bogotá mañana',{gap:source.prompt,full:wide.es}));
+  assert(!gapError('Voy de Bogotá mañana',{gap:source.prompt,full:wide.es}));
 });

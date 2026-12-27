@@ -53,7 +53,6 @@ dialog header:has(.lookup-open) > button.lookup-open {order:0}
 .lookup-hits small {display:block; margin-top:6px}
 .lookup-list a {color:var(--teal-ink); text-underline-offset:2px}
 .lookup-actions {flex:none; display:flex; gap:4px}
-#word-lookup .lookup-actions .master-word {font:bold 19px/1 system-ui}
 @media(max-width:365px) {
   .lookup-hits article {flex-wrap:wrap}
   .lookup-actions {margin-inline-start:auto}

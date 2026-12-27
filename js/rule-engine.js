@@ -1,6 +1,7 @@
 // Evidence belongs to one transfer task, independent of vocabulary and XP.
 import { checkWord, evidenceFor, reviewPriority } from './review.js';
 import { paceBounds } from './learning-policy.js';
+import { exchangeFor } from './grammar-use.js';
 import { ruleWord } from './rule-words.js';
 
 const safe = id => /^[a-z0-9][a-z0-9-]{0,63}$/.test(id) && !Object.hasOwn(Object.prototype,id);
@@ -30,9 +31,29 @@ export function ruleExercise(item){
 function history(rows){
   return Object.values(rows || {}).find(row=>row.window)?.window || '';
 }
+export const adaptiveRule=lesson=>lesson.type==='usage' || lesson.id==='para';
+
+// An exchange is a separate opportunity. Never let it fill in a gap's score,
+// extend a retry loop, or interrupt a learner who needs more support.
+export function finalExchange(st,round,independent){
+  const band=st.settings?.paceBand;
+  if(band==='off' || round.some(t=>t.retry || t.item.partner) || independent.length<2)return;
+  const [low]=paceBounds(band);
+  if(100*independent.length<low*round.filter(t=>!t.guided).length)return;
+  const options=[...new Set(independent.filter(adaptiveRule))].map(exchangeFor).filter(Boolean);
+  const score=({item,lesson})=>{
+    const row=st.ruleProgress?.[lesson.id]?.[item.id];
+    return row?.weak?-1:row?.tries || 0;
+  };
+  return options.filter(({lesson,item})=>{
+    const row=st.ruleProgress?.[lesson.id]?.[item.id];
+    return !row?.solo || row.weak;
+  }).sort((a,b)=>score(a)-score(b))[0];
+}
 export function grammarTurn(st,task){
   const {item,lesson,guided,retry}=task;
-  if(lesson.type!=='usage')return {stage:'normal',item};
+  if(item.partner)return {stage:'exchange',item:{...item,answer:item.es,accept:item.replies}};
+  if(!adaptiveRule(lesson))return {stage:'normal',item};
   const rows=st.ruleProgress?.[lesson.id];
   const recent=history(rows);
   const band=st.settings?.paceBand;
@@ -42,7 +63,7 @@ export function grammarTurn(st,task){
   // A successful guided answer always gets a chance to transfer.
   const lastGuided=Object.values(rows || {}).some(row=>row.scaffold);
   if(guided || (adapt && (recent.length===5 && pct<low || recent.length<5 && recent.endsWith('00')) && !lastGuided))return {stage:'choice',item};
-  if(adapt && recent.length===5 && pct>high && !rows[item.id]?.weak){
+  if(adapt && recent.length>=3 && pct>high && !rows[item.id]?.weak){
     return {stage:'phrase',item:{...item,...item.transfer}};
   }
   return {stage:'recall',item};
@@ -50,6 +71,11 @@ export function grammarTurn(st,task){
 
 export function assessRule(item,input,spoken=false) {
   const solutions=[item.answer,...(item.accept||[])];
+  if(item.id==='lieux-aller')solutions.push('Mañana voy a Bogotá','Mañana yo voy a Bogotá','Yo voy a Bogotá mañana');
+  // Only allow explicit subjects where the verb unambiguously supplies one.
+  if(/^(Voy|Vengo|Estoy|Vivo|Salgo|Veo|Trabajo|Espero|Llegué|Pienso|Sueño|Empiezo|Cuento|Necesito|Pagué|Paso) /u.test(item.es))
+    solutions.push('yo '+item.es);
+  if(item.es.startsWith('Vamos '))solutions.push('nosotros '+item.es,'nosotras '+item.es);
   // Optional articles on an isolated noun must not double the article in a sentence.
   if(item.prompt.includes('___'))solutions.push(item.es);
   const results=solutions.map(es=>checkWord(input,{es}));
@@ -61,7 +87,7 @@ export function assessRule(item,input,spoken=false) {
 export function registerRule(st,{lesson,item},result,{aided=false,spoken=false,day}) {
   const rows=((st.ruleProgress??={})[lesson.id]??={});
   const v=rows[item.id]??={tries:0,guided:0,solo:0,written:0,misses:0,weak:false,days:[]};
-  if(lesson.type==='usage'){
+  if(adaptiveRule(lesson)){
     const recent=history(rows);
     for(const row of Object.values(rows)){
       delete row.scaffold;
@@ -91,12 +117,12 @@ export function ruleStats(st,lesson) {
   const rows=st.ruleProgress?.[lesson.id]||{};
   const practiced=lesson.items.filter(i=>rows[i.id]?.tries);
   const active=practiced.filter(i=>rows[i.id].solo && !rows[i.id].weak);
-  const weak=practiced.filter(i=>rows[i.id].weak).length;
+  const weak=practiced.filter(i=>rows[i.id].weak).length+Number(st.settings?.paceBand!=='off' && !!rows[lesson.id+'-dialogo']?.weak);
   const bases=new Set(active.map(i=>i.base || i.id));
   const days=new Set(active.flatMap(i=>rows[i.id].days));
   const applies=bases.size>=2 && active.some(i=>i.kind==='regular');
   const boundary=active.some(i=>i.kind==='limit');
-  const retained=lesson.type!=='usage' || (!weak && active.length>=4);
+  const retained=!adaptiveRule(lesson) || (!weak && active.length>=4);
   const level=applies && boundary && days.size>=2 && retained ? 3 : applies ? 2 : practiced.length ? 1 : 0;
   return {level,weak,practiced:practiced.length,active:active.length,boundary};
 }
@@ -181,12 +207,12 @@ export function suggestedRelative(st,lesson,links,scope){
 // The two entry points are views over individual lesson records. Keep a
 // light transfer check for productive patterns and more turns for contrasts.
 export const ruleGroups=[
-  {id:'usage',title:'Grammaire en phrase',types:['usage'],size:8},
+  {id:'usage',title:'Grammaire en phrase',types:['usage','contrast'],size:8},
   {id:'tricks',title:'Astuces',types:['bridge','derive'],size:5},
   {id:'context',title:'Choisir en contexte',types:['construction','contrast'],size:8}
 ];
 export function groupRound(st,lessons,group,rand=Math.random){
-  const ranked=shuffled(lessons.filter(l=>group.types.includes(l.type)),rand).map(lesson=>{
+  const ranked=shuffled(lessons.filter(l=>group.id==='usage'?adaptiveRule(l):group.types.includes(l.type)),rand).map(lesson=>{
     const s=ruleStats(st,lesson);
     const attempts=lesson.items.reduce((n,i)=>n+(st.ruleProgress?.[lesson.id]?.[i.id]?.tries||0),0);
     return {lesson,attempts,priority:s.weak ? -1 : s.level*10+s.practiced};

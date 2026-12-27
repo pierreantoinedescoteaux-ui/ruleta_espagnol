@@ -12,6 +12,11 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def cycle_mark(button,count):
+    for _ in range(count):
+        button.click()
+
+
 def more_activities(page):
     page.wait_for_selector('#more-paths')
     if not page.locator('#more-paths').evaluate('el=>el.open'):
@@ -1629,7 +1634,7 @@ def seleccion(page,url):
     page.click('#my-words')
     page.click('.my-words .lookup-open')
     page.fill('#word-lookup input','correr')
-    page.click('#word-lookup button[aria-label="Je connais assez bien · rappel dans 3 jours · correr"]')
+    page.locator('#word-lookup .place-word[aria-label^="correr ·"]').first.click()
     page.click('#word-lookup .lookup-head button')
     page.wait_for_function("document.querySelector('.words-total strong').textContent==='1 mot'")
     assert 'correr' in page.inner_text('.words-list')
@@ -4075,7 +4080,7 @@ def familiar_words(page,url):
     page.click('#free-topics [data-free=run]')
     page.click('.lobby-book')
     assert field.get_attribute('aria-pressed')=='true'
-    field.click()
+    cycle_mark(field,3)
     assert field.get_attribute('aria-pressed')=='false'
     page.click('.tier-book .shell-back')
     page.click('.lobby-modes')
@@ -4360,11 +4365,11 @@ def targeted_progress(page,url):
     page.goto(url)
     page.click('#free-topics [data-free=run]')
     page.click('.lobby-book')
-    item=page.locator('.tier-book .master-word').first
+    item=page.locator('.tier-book .place-word').first
     key=item.get_attribute('data-known-key')
-    item.click()
+    cycle_mark(item,2)
     assert item.get_attribute('aria-pressed')=='true'
-    assert page.locator('.tier-book .place-word').first.get_attribute('aria-pressed')=='false'
+    assert item.get_attribute('data-level')=='mastered'
     assert page.locator('.tier-book').evaluate('n=>n.scrollWidth<=n.clientWidth')
     page.goto(url+'#carte')
     page.reload()
@@ -4983,7 +4988,7 @@ def word_learning(page,url):
     assert len(shown)==4
     (known,_,one),(master,_,two),*learning=shown
     page.locator('.pass-preview .place-word').first.click()
-    page.locator('.pass-preview .master-word').nth(1).click()
+    cycle_mark(page.locator('.pass-preview .place-word').nth(1),2)
     page.click('.study-ready')
     words={fr:es for fr,es,_ in shown}
     def data():
@@ -5012,7 +5017,7 @@ def word_learning(page,url):
         # New cards may fill the seat freed by the mastered card.
         for _,_,key in preview():
             assert key not in [one,two,*[k for _,_,k in learning]]
-        for mark in page.locator('.pass-preview .master-word').all():mark.click()
+        for mark in page.locator('.pass-preview .place-word').all():cycle_mark(mark,2)
         page.click('.study-ready')
     for i in range(5):
         assert page.is_visible('.free-round form input')
@@ -5144,7 +5149,7 @@ def recall_settings(page,url):
     shown=rows.evaluate_all("rs=>rs.map(r=>[r.querySelector('span').textContent,r.querySelector('b').textContent,r.querySelector('.place-word').dataset.knownKey])")
     answers={fr:es for fr,es,_ in shown}
     rows.nth(0).locator('.place-word').click()
-    rows.nth(1).locator('.master-word').click()
+    cycle_mark(rows.nth(1).locator('.place-word'),2)
     page.click('.free-round .quick-gear')
     assert controls()==['3','0','0']
     page.select_option('[data-k=recallMastered]','2')
@@ -5183,7 +5188,7 @@ def guided_checks(page,url):
         rows=page.locator('.pass-preview>div:has(b)')
         assert rows.count()==4
         answers[rows.first.locator('span').first.text_content()]=rows.first.locator('b').text_content()
-        rows.first.locator('.master-word').click()
+        cycle_mark(rows.first.locator('.place-word'),2)
         for j in range(1,4):rows.nth(j).locator('.place-word').click()
         page.click('.study-ready')
     assert len(answers)==2
@@ -5341,15 +5346,15 @@ def word_placement(page,url):
     page.check('[data-k=pauseMastered]')
     page.click('#word-placement')
     page.click('[data-group="quick|Les pronoms sujets"]')
-    page.click('.place-bulk [data-level=mastered]')
+    cycle_mark(page.locator('.place-bulk .cycle-group'),2)
     page.click('.place-foot button:first-child')
     page.click('[data-group="quick|Les couleurs"]')
-    page.click('.place-bulk [data-level=mastered]')
-    page.locator('.place-line').filter(has_text='morado').locator('[data-level=mastered]').click()
+    cycle_mark(page.locator('.place-bulk .cycle-group'),2)
+    cycle_mark(page.locator('.place-line').filter(has_text='morado').locator('.place-word'),2)
     page.click('.place-foot button:first-child')
     page.click('.place-tabs button:last-child')
     page.click('[data-group="type|Adjectif"]')
-    page.click('.place-bulk [data-level=known]')
+    cycle_mark(page.locator('.place-bulk .cycle-group'),1)
     page.fill('.place-top input','morado')
     assert not page.locator('.place-line [aria-pressed=true]').count()
     assert page.locator('.word-start .quiz-body').evaluate('n=>n.scrollWidth<=n.clientWidth')
@@ -5378,7 +5383,7 @@ def word_placement(page,url):
     assert count()==0
     page.click('.place-tabs button:first-child')
     page.click('[data-group="quick|Les pronoms sujets"]')
-    page.click('.place-bulk [data-level=mastered]')
+    cycle_mark(page.locator('.place-bulk .cycle-group'),2)
     page.click('.place-foot .primary')
     page.click('.place-foot .primary')
     page.click('.place-foot .primary')
@@ -5413,11 +5418,14 @@ def word_scroll(page,url):
     rows=page.locator('.words-list details')
     assert rows.count()==80
     rows.nth(56).evaluate('n=>n.scrollIntoView({block:"center"})')
-    for mark in ['.master-word','.place-word','.master-word']:
+    for taps in [2,1,3]:
         line=rows.nth(56)
         old=line.locator('.word-copy>b').inner_text()
         y=line.bounding_box()['y']
-        line.locator(mark).click()
+        cycle_mark(line.locator('.place-word'),taps)
+        assert line.locator('.word-copy>b').inner_text()==old
+        assert line.locator('.place-word').get_attribute('data-level')==['none','known','mastered','retired'][taps]
+        page.wait_for_function("old=>document.querySelectorAll('.words-list details .word-copy>b')[56].textContent!==old",arg=old)
         assert rows.count()==80 and body.evaluate('n=>n.scrollTop')>2000
         assert line.locator('.word-copy>b').inner_text()!=old
         assert abs(line.bounding_box()['y']-y)<4
@@ -5444,7 +5452,7 @@ def lexicon_tiles(page,url):
     page.click('.lex-owned')
     page.click('.my-words .word-placement')
     page.click('[data-group="quick|De 0 à 10"]')
-    page.click('.place-bulk [data-level=known]')
+    cycle_mark(page.locator('.place-bulk .cycle-group'),1)
     for _ in range(3):page.click('.place-foot .primary')
     # HTMLDialogElement closes before its queued close handler refreshes Mes mots.
     rows=page.locator('.my-words .words-list details')
@@ -5559,8 +5567,8 @@ def learning_controls(page,url):
     page.click('.word-placement:visible')
     page.click('[data-group="quick|Les pronoms sujets"]')
     assert '60 j' in page.inner_text('.placement-note')
-    page.click('.place-bulk [data-level=retired]')
-    page.locator('.place-line').first.locator('[data-level=mastered]').click()
+    cycle_mark(page.locator('.place-bulk .cycle-group'),3)
+    cycle_mark(page.locator('.place-line').first.locator('.place-word'),3)
     page.click('.word-start .quick-gear')
     page.click('#quick-settings [aria-controls=prefs-learning]')
     assert page.input_value('#learning-mix')=='custom'
@@ -5607,7 +5615,7 @@ def grammar_practice(page,url):
         more_activities(page)
         page.click('#rules-open')
         page.click('.rule-family[data-group=usage]')
-        assert page.locator('.rule-row').count()==11
+        assert page.locator('.rule-row').count()==12
     grammar()
     room=page.locator('.rule-room')
     room.locator('[data-lesson=lieux]').click()
@@ -5652,7 +5660,95 @@ def grammar_practice(page,url):
     assert room.locator('.rule-work').is_visible()
 
 
-CHECKS = [grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def mark_cycle(page,url):
+    page.set_viewport_size({'width':335,'height':699})
+    page.goto(url)
+    page.click('#free-topics [data-free=run]')
+    page.click('.lobby-book')
+    row=page.locator('.tier-book .place-word').first
+    count=page.locator('.express-open:visible').first
+    previous=int(count.inner_text().split('·')[-1])
+    key=row.get_attribute('data-known-key')
+    for level in ['known','mastered','retired','none']:
+        row.tap()
+        assert row.get_attribute('data-known-key')==key
+        assert row.get_attribute('data-level')==level
+        assert int(count.inner_text().split('·')[-1])==previous-int(level!='none')
+        assert row.bounding_box()['width']>=44 and row.bounding_box()['height']>=44
+    cycle_mark(row,3)
+    page.reload()
+    page.click('#free-topics [data-free=run]')
+    page.click('.lobby-book')
+    marked=page.locator('.tier-book .place-word[data-level=retired]')
+    assert marked.count()==1 and marked.get_attribute('data-known-key')==key
+    marked.press('Enter')
+    assert not marked.count()
+    page.reload()
+    page.click('#tabs [data-v=lexicon]')
+    page.click('.word-placement:visible')
+    page.click('[data-group="quick|Les couleurs"]')
+    tile=page.locator('.place-line .place-word').first
+    tile.tap()
+    bulk=page.locator('.cycle-group')
+    for level in ['known','mastered','retired','none']:
+        bulk.tap()
+        assert tile.get_attribute('data-level')=='known'
+        assert page.locator('.place-line .place-word').nth(1).get_attribute('data-level')==level
+    assert page.locator('.place-line [aria-pressed=true]').count()==1
+    assert page.locator('.word-start .quiz-body').evaluate('b=>b.scrollWidth<=b.clientWidth')
+
+
+def grammar_exchange(page,url):
+    page.set_viewport_size({'width':320,'height':665})
+    page.goto(url)
+    page.evaluate("""localStorage['ruleta.v1']=JSON.stringify({settings:{
+                   autoMic:false,autoplay:false,advanceSeconds:0}})""")
+    page.reload()
+    more_activities(page)
+    page.click('#rules-open')
+    page.click('.rule-family[data-group=usage]')
+    page.click('[data-lesson=lieux]')
+    page.evaluate("""()=>{const r=Math.random;try{Math.random=()=>.1;
+       document.querySelector('.rule-start').click()}finally{Math.random=r}}""")
+    room=page.locator('.rule-room')
+    def submit(text):
+        room.locator('.rule-form input').fill(text)
+        room.locator('.rule-check').click()
+    def advance():
+        room.locator('button.quiz-next').click()
+    room.get_by_role('button',name='en',exact=True).click()
+    advance()
+    for answer in ['de','a','al','vivo en']:
+        if ' ' in answer:assert room.locator('[data-stage=phrase]').count()
+        submit(answer)
+        assert not room.locator('.retry').count()
+        advance()
+    assert '¿De dónde vienes?' in room.inner_text()
+    assert room.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+    assert 'Vengo' not in room.inner_text()
+    submit('Vengo a Cali')
+    assert 'destination' in room.inner_text() and 'Vengo de Cali' in room.inner_text()
+    advance()
+    assert '5 / 5' in room.inner_text() and 'À reprendre' in room.inner_text()
+    room.locator('.rule-retry').click()
+    room.get_by_role('button',name='Voir les choix').click()
+    room.get_by_role('button',name='de',exact=True).click()
+    advance()
+    room.locator('.rule-retry').click()
+    submit('Yo vengo de Cali')
+    advance()
+    assert not room.locator('.rule-retry').count()
+    room.get_by_role('button',name='Toutes les règles').click()
+    room.locator('.rule-family[data-group=usage]').click()
+    room.locator('[data-lesson=lieux]').click()
+    room.locator('.rule-exchange').click()
+    assert '¿De dónde vienes?' in room.inner_text()
+    page.reload()
+    record=page.evaluate("JSON.parse(localStorage['ruleta.v1']).ruleProgress.lieux['lieux-dialogo']")
+    assert record['solo']==record['guided']==record['misses']==1 and not record['weak']
+
+
+CHECKS = [mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

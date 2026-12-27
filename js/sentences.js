@@ -20,6 +20,7 @@ const cues = {
   contar: ['raconter', 'una historia', 'une histoire', 'una anécdota', 'une anecdote'],
   convertir: ['convertir', 'el archivo a PDF', 'le fichier en PDF', 'el texto en audio', 'le texte en audio'],
   crear: ['créer', 'un grupo', 'un groupe', 'una página', 'une page'],
+  culpabilizar: ['blâmer', 'al equipo por el error', 'l’équipe pour cette erreur', 'a Ana por el retraso', 'Ana pour ce retard'],
   dedicar: ['consacrer', 'una hora al proyecto', 'une heure au projet', 'tiempo a la lectura', 'du temps à la lecture'],
   desear: ['souhaiter', 'buena suerte al grupo', 'bonne chance au groupe', 'un buen viaje a Ana', 'un bon voyage à Ana'],
   dirigir: ['diriger', 'la reunión', 'la réunion', 'un equipo', 'une équipe'],

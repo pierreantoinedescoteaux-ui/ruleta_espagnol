@@ -5,6 +5,7 @@
 #rules-open span{margin-left:auto;font-size:13px;line-height:1.1;font-weight:800}
 #rules-open i{font:900 27px/1 Nunito,sans-serif;margin-left:1px}
 #v-lexicon .rule-launch,.topic-hub .rule-launch{margin:8px 0;width:100%;font-size:16px}
+.topic-grammar summary{color:var(--teal);font-weight:900;padding:12px 0;cursor:pointer}
 .rule-room{width:min(95vw,480px)}
 .rule-room header strong{flex:1;font:800 20px 'Baloo 2',sans-serif}
 .rule-room .quiz-body{outline:0;padding:15px 19px 22px}
@@ -48,6 +49,9 @@
 .rule-base{font-weight:700;font-size:16px;margin:4px 0 7px}
 .rule-base b{font:800 23px/1.1 'Baloo 2',sans-serif;color:var(--teal)}
 .rule-room h2.rule-question{margin:7px 0;font-size:23px;text-wrap:balance}
+.rule-room .rule-question.partner{display:flow-root;color:var(--teal);background:#daf3ee;border-radius:18px 18px 18px 3px;padding:10px 9px 10px 14px;text-align:left}
+.rule-question.partner .rule-listen{margin:-6px 0}
+.rule-question.partner+.rule-cue{margin:10px 0 15px auto;padding:10px 14px;background:#ffedc3;border-radius:18px 18px 3px;max-width:88%;width:fit-content}
 .rule-cue{font-size:16px;line-height:1.32;font-weight:700;margin:7px 0 13px}
 .rule-form{display:grid;grid-template-columns:1fr 52px;gap:7px}
 .rule-form input{min-width:0;width:100%;background:white;border:2px solid #cebfb4;border-radius:14px;padding:10px;font:700 17px Nunito;color:var(--plum)}

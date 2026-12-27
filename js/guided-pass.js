@@ -1,9 +1,9 @@
 // A guided pass owns a small list of bilingual identities, never an answer
 // transcript. Manual exercises and timed rounds keep their own format.
-import { eyeButton, masteryButton } from './known.js';
+import { eyeButton } from './known.js';
 import { pairIntroductions } from './word-links.js';
 import { keyFor } from './stars.js';
-import { checksLeft, lessonRecalls, evidenceFor, memoryBand, needsMeaning, observe, availableWord, reviewDate, reviewPriority } from './review.js';
+import { retired, checksLeft, lessonRecalls, evidenceFor, memoryBand, needsMeaning, observe, availableWord, reviewDate, reviewPriority } from './review.js';
 import { roundLength } from './rounds.js';
 import { reviewMix } from './practice-plan.js';
 import { wordCue } from './word-cue.js';
@@ -143,14 +143,14 @@ export function showStudyPage(parent,pass,st,save,ready,pair,verify=false){
   block.className='pass-preview';
   const label=document.createElement('div');
   label.className='quiz-label';
-  label.textContent=pair?'À distinguer':'✓ Assez bien · ✓✓ Maîtrisé';
+  label.textContent=pair?'À distinguer':'✓ Assez bien · ✓✓ Maîtrisé · ∞ Sans rappel';
   if(verify){
     function refresh(){
       const {recallNew,recallKnown,recallMastered}=lessonRecalls(st.settings);
-      label.textContent='Rappels · Sans coche '+recallNew+' · ✓ '+recallKnown+' · ✓✓ '+recallMastered;
+      label.textContent='Rappels · Sans coche '+recallNew+' · ✓ '+recallKnown+' · ✓✓ '+recallMastered+' · ∞ 0';
       for(const card of fresh){
         const e=evidenceFor(st,card);
-        if(e.known && (e.mastered?recallMastered:recallKnown))e.verify=true;
+        if(e.known && !retired(e) && (e.mastered?recallMastered:recallKnown))e.verify=true;
         else delete e.verify;
       }
     }
@@ -179,7 +179,7 @@ export function showStudyPage(parent,pass,st,save,ready,pair,verify=false){
       if(verify)block.dispatchEvent(new Event('recall-settings'));
       save();
     };
-    row.append(eyeButton(st,saveMark,card),masteryButton(st,saveMark,card));
+    row.append(eyeButton(st,saveMark,card));
     block.append(row);
     observe(st,card,'shown');
     if(pass.mode==='recall')pass.assisted.add(card);

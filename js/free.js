@@ -29,7 +29,7 @@ import { allows, flowModes, feedbackExample } from './group-practice.js';
 import { wordHints } from './word-hints.js';
 import { socialExchange, socialRoles } from './social.js';
 import { wordGroups } from './word-building.js';
-import { eyeButton, masteryButton, studyEntry, promptHelp } from './known.js';
+import { eyeButton, studyEntry, promptHelp } from './known.js';
 import { relatedCard } from './rule-links.js';
 import { shuffle, createFlow, activeFilters, stageSuggestion, paceTracker, reviewFirst } from './flow.js';
 import { sentenceTarget } from './free-engine.js';
@@ -54,7 +54,7 @@ import { sprintAvailability } from './sprint-plan.js';
 import { openSprint } from './sprint.js';
 import { pauseVoice, choiceIndex, voiceInput, voiceChoices, quickWord } from './voice-input.js';
 import { knownCombination } from './measures.js';
-import { resting, needsMeaning, needsArticle, recordWord, sprintReady, observe } from './review.js';
+import { evidenceFor, resting, needsMeaning, needsArticle, recordWord, sprintReady, observe } from './review.js';
 import { afterIntro, introduce } from './introduce.js';
 import { sfx, speak, hasVoice } from './audio.js';
 import { openRepairs, openRecall, repairButton } from './recall.js';
@@ -324,7 +324,6 @@ export function bookEntry(body,item,st,save,{title,tense='pres',weak=false,draw,
   const rule=wordGroups.some(group=>group.items.includes(item)) && !onPlace;
   const placed=()=>{onPlace?.();save()};
   summary.append(eyeButton(st,placed,item,rule));
-  if(!rule)summary.append(masteryButton(st,placed,item));
   const label=add(copy,'b',item.es);
   label.lang='es';
   const gender=wordHints(item,{compact:true});
@@ -359,10 +358,8 @@ export function openWordReview(st,save,items,title='Révision',onAttempt,back){
   return openFree(pack.id,st,save,'mix',pack,{review:true,manual:true,limit:items.length,onAttempt,back});
 }
 export function expressPicker(parent,cards,st,save,close){
-  const fresh=newTargets(st,cards);
-  if(!fresh.length)return;
   const menu=add(parent,'div','','express-picker');
-  const toggle=button(menu,'⚡ Nouveaux mots · '+fresh.length,()=>{
+  const toggle=button(menu,'',()=>{
     row.hidden=!row.hidden;
     toggle.setAttribute('aria-expanded',String(!row.hidden));
   },'express-open');
@@ -377,6 +374,19 @@ export function expressPicker(parent,cards,st,save,close){
       openExpress(available,mode,st,save);
     },'express-'+mode);
   }
+  menu.refresh=()=>{
+    const count=newTargets(st,cards).length;
+    // Keep the last row still while the learner cycles or removes a mark.
+    toggle.textContent=count?'⚡ Nouveaux mots · '+count:'Tous les mots sont connus ou déjà vus';
+    toggle.disabled=!count;
+    if(count)menu.hidden=false;
+    if(!count){
+      row.hidden=true;
+      toggle.setAttribute('aria-expanded','false');
+    }
+  };
+  menu.refresh();
+  if(toggle.disabled)menu.hidden=true;
   return menu;
 }
 
@@ -1265,19 +1275,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       line.hidden=whole;
     }
     const taught=journey && row ? false : introduce(panel,card,st,save,false);
-    if(taught){
-      assisted=true;
-      if(!journey && !group && !row){
-        for(const familiar of panel.querySelectorAll('.new-cue .word-known'))familiar.addEventListener('click',()=>{
-          if(familiar.getAttribute('aria-pressed')!=='true')return;
-          progress.placement?.();save();
-          window.speechSynthesis?.cancel();
-          const pool=pack.practiceItems || progress.scope().cards;
-          if(pool.every(c=>st.evidence?.[keyFor(c)]?.known))return knownEnd();
-          ask();
-        });
-      }
-    }
+    if(taught)assisted=true;
     if(row?.inf){
       const {inf,tense,person}=row;
       const tools=add(panel,'div','','free-grammar');
@@ -1292,7 +1290,14 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     }
     const work=add(panel,'div','');
     if(journey)journey.actions(panel,()=>{assisted=true});
-    if(taught)afterIntro(panel,null,respond,type==='recall');
+    if(taught)afterIntro(panel,null,()=>{
+      if(!journey && !group && !row && evidenceFor(st,card).known){
+        progress.placement?.();save();
+        const pool=pack.practiceItems || progress.scope().cards;
+        return pool.every(c=>evidenceFor(st,c).known)?knownEnd():ask();
+      }
+      respond();
+    },type==='recall');
     else respond();
 
     function respond(){

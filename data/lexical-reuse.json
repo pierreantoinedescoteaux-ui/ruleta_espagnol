@@ -1,0 +1,38 @@
+[
+  {
+    "unit": "theme-39",
+    "rows": [
+      ["contar hasta diez", "compter jusqu’à dix", "count to ten", "En clase aprendí a contar hasta diez.", "En classe, j’ai appris à compter jusqu’à dix.", "Expression"]
+    ],
+    "examples": {"contar hasta diez": ["¿Puedes contar hasta diez en español?", "Tu peux compter jusqu’à dix en espagnol ?"]},
+    "tips": {"contar hasta diez": "Contar hasta diez = compter jusqu’à dix. Contar una historia = raconter une histoire."}
+  },
+  {
+    "unit": "theme-53",
+    "rows": [
+      ["llegar tarde", "arriver en retard", "be late", "Voy a llegar tarde a la reunión.", "Je vais arriver en retard à la réunion.", "Expression"]
+    ],
+    "examples": {"llegar tarde": ["No quiero llegar tarde a clase.", "Je ne veux pas arriver en retard en cours."]},
+    "tips": {"llegar tarde": "Llegar tarde = arriver en retard. Llegar por la tarde = arriver dans l’après-midi."}
+  },
+  {
+    "unit": "theme-57",
+    "rows": [
+      ["el banco del parque", "le banc du parc", "the park bench", "Te espero en el banco del parque.", "Je t’attends sur le banc du parc.", "Expression"]
+    ],
+    "examples": {"el banco del parque": ["El banco del parque está a la sombra.", "Le banc du parc est à l’ombre."]},
+    "tips": {"el banco del parque": "Un banco peut désigner un banc pour s’asseoir ou une banque pour changer de l’argent."}
+  },
+  {
+    "unit": "theme-58",
+    "rows": [
+      ["culpabilizar", "blâmer (rejeter la faute sur quelqu’un)", "blame someone", "No quiero culpabilizar a nadie por el error.", "Je ne veux blâmer personne pour cette erreur.", "Verbe"],
+      ["vivir solo", "vivre seul (au masculin)", "live alone", "¿Prefieres vivir solo?", "Tu préfères vivre seul ?", "Expression"]
+    ],
+    "examples": {"vivir solo": ["Mi hermano prefiere vivir solo.", "Mon frère préfère vivre seul."]},
+    "tips": {
+      "culpabilizar": "Culpabilizar a alguien por algo = rejeter la faute sur quelqu’un. Dans la conversation, on dit aussi echarle la culpa a alguien.",
+      "vivir solo": "Solo = seul, sola = seule. Dans solo tengo dos minutos, solo signifie « seulement »."
+    }
+  }
+]

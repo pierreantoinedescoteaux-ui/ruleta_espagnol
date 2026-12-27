@@ -8,7 +8,7 @@ import { pauseVoice } from './voice-input.js';
 import { speak, hasVoice } from './audio.js';
 import { classes, createCard, updateNotebook } from './notebook.js';
 import { wordHints } from './word-hints.js';
-import { eyeButton, masteryButton } from './known.js';
+import { eyeButton } from './known.js';
 import { lookupWords } from './lookup-index.js';
 import { mountFrequency, showRank } from './frequency.js';
 
@@ -152,7 +152,6 @@ export function setupLookup(st,persist,pauseMic) {
         document.dispatchEvent(new Event('reviewchange'));
       };
       actions.append(eyeButton(st,place,card,!!card.base));
-      if(!card.base)actions.append(masteryButton(st,place,card));
     }
     const origin = source==='personal' ? 'Mes ajouts' : source==='lexicon' ? 'Lexique' : 'Dico';
     sourceLine.textContent = origin+' · '+(card.pos || metadata(card).pos);

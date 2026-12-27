@@ -17,19 +17,20 @@ import {sentenceCards} from '../js/sentence-memory.js';
 import {releaseIndex,withdraw} from '../scripts/import-trace.mjs';
 import {genderFor} from '../js/word-hints.js';
 
-const lifted=uniqueCards.filter(c=>c.wave===172);
-const verbs=lifted.filter(c=>c.pos==='Verbe');
+const verbs=uniqueCards.filter(c=>[172,173].includes(c.wave)&&c.pos==='Verbe');
 const find=es=>uniqueCards.find(c=>c.es===es);
 
-test('one independent choice, two unaided recalls and a context for every new lexical target',()=>{
+for(const [wave,count,units] of [[172,104,22],[173,5,4]])
+test('one independent choice, two unaided recalls and a context for every target in wave '+wave,()=>{
+  const lifted=uniqueCards.filter(c=>c.wave===wave);
   const draft=placement(load());
-  const batch='rumbo-172-lexical';
+  const batch='rumbo-'+wave+'-lexical';
   const index=releaseIndex();
-  assert.equal(lifted.length,104);
+  assert.equal(lifted.length,count);
   assert.equal(index.size-withdraw(index,batch).size,lifted.length);
   const route=new Set();
   for(const [i,t] of topics.entries()){
-    const items=t.items.filter(c=>c.wave===172);
+    const items=t.items.filter(c=>c.wave===wave);
     if(!items.length)continue;
     const unit='theme-'+i,pack=practicePack(t,unit,scenes[i]);
     route.add(unit);
@@ -67,12 +68,12 @@ test('one independent choice, two unaided recalls and a context for every new le
       assert.ok(evidenceFor(st,card).sentenceRun,card.es);
     }
   }
-  assert.equal(route.size,22);
+  assert.equal(route.size,units);
   assert.equal(genderFor(find('el hambre')),'f');
 });
 
 test('the verb vocabulary, form model and two bilingual contexts agree in every tense',()=>{
-  assert.equal(verbs.length,68);
+  assert.equal(verbs.length,69);
   const words=new Set(verbVocabulary(load(),Date.now(),true).map(keyFor));
   for(const card of verbs){
     assert.ok(words.has(keyFor(card)),card.es);
@@ -95,6 +96,7 @@ test('the verb vocabulary, form model and two bilingual contexts agree in every 
     ['vestir','pres','yo','Visto al bebé.','J’habille le bébé.'],
     ['caer','pret','ellas','Ellas cayeron al agua.','Elles sont tombées dans l’eau.'],
     ['conseguir','pres','yo','Consigo ayuda.','J’obtiens de l’aide.'],
+    ['culpabilizar','pret','yo','Culpabilicé al equipo por el error.','J’ai blâmé l’équipe pour cette erreur.'],
     ['mantener','cond','yo','Mantendría el contacto.','Je maintiendrais le contact.'],
     ['reír','impf','nosotros','Reíamos con los amigos.','Nous riions avec les amis.'],
     ['proteger','pres','nosotros','Protegemos al grupo.','Nous protégeons le groupe.'],
@@ -107,7 +109,8 @@ test('the verb vocabulary, form model and two bilingual contexts agree in every 
 });
 
 test('an idiom, a reflexive and a different verb meaning stay separate after backup and restore',()=>{
-  for(const [es,other] of [['echar','echar de menos'],['sentar','sentarse'],['levantar','levantarse'],
+  for(const [es,other] of [['solo','vivir solo'],['la tarde','llegar tarde'],['el banco','el banco del parque'],
+    ['contar','contar hasta diez'],['culpabilizar','la culpa'],['echar','echar de menos'],['sentar','sentarse'],['levantar','levantarse'],
     ['casar','casarse'],['contar','contar una historia'],['el sueño','tengo sueño']]){
     const a=find(es),b=find(other),st=load();
     assert.ok(a && b,es+' / '+other);

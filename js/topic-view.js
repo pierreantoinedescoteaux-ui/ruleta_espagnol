@@ -1,3 +1,4 @@
+import { settleMarks } from './mark-cycle.js';
 import { grammarPatterns } from './grammar-patterns.js';
 import { ruleButton } from './rules.js';
 import { multiSelect } from './filter-menu.js';
@@ -131,7 +132,7 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
   const frequency=pack.id==='theme-7' && mountFrequency(bar,()=>{render();body.scrollTop=0});
   if(frequency)bar.after(frequency.parentNode.querySelector('small'));
   const note=node(body,'p','','known-note');
-  note.onlearningchange=()=>note.textContent='✓ Assez bien · '+placementDelay(st.settings,false)+'     ✓✓ Maîtrisé · '+placementDelay(st.settings,true);
+  note.onlearningchange=()=>note.textContent='✓ Assez bien · '+placementDelay(st.settings,false)+'     ✓✓ Maîtrisé · '+placementDelay(st.settings,true)+' · ∞ Sans rappel';
   note.onlearningchange();
   const place=button(body,'Indiquer mes acquis · toute l’unité',()=>{
     document.dispatchEvent(new CustomEvent('placewords',{detail:{title:pack.title,items:pack.items.concat(pack.extraWords || []),back:changed=>{
@@ -171,7 +172,7 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
       verbNudge(page,st,save,topicForms(rows,cards,pack.tableTense,true),{inventory:true,resume});
     }
     const selectable=visible.flatMap(g=>wanted.flatMap(([k])=>k==='scenarios'?[]:g[k].map(row=>row.card)));
-    if(selectable.length)expressPicker(page,selectable,st,save,()=>dialog.close());
+    const picker=selectable.length && expressPicker(page,selectable,st,save,()=>dialog.close());
     const additions=wanted.some(([k])=>k==='words')
       ? visible.flatMap(g=>g.words.map(item=>item.card)).filter(c=>c.wave===155 || c.wave===157) : [];
     if(additions.length)button(page,'Pratiquer les ajouts · '+additions.length,()=>{
@@ -196,8 +197,9 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
           }else{
             const update=()=>{
               progress.placement();
-              if(mastery.active())return render();
+              picker.refresh();
               refresh();
+              if(mastery.active())settleMarks(page,()=>{if(row.isConnected)render()});
             };
             const {entry:row,copy}=bookEntry(box,item.card,st,save,{title:label,weak:progress.weak(item.card) && !secure(item.card),onPlace:update});
             const score=node(copy,'small','','word-score');
@@ -406,8 +408,10 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0}={})
         tier=n;
         draw();
       }});
-    const grammar=grammarPatterns.find(l=>l.topics.includes(pack.title));
-    if(grammar)body.append(ruleButton(st,save,grammar.id,grammar.title));
+    const grammar=grammarPatterns.filter(l=>l.topics.includes(pack.title));
+    const shelf=grammar.length>1?node(body,'details','','topic-grammar'):body;
+    if(shelf!==body)node(shelf,'summary','Grammaire en phrase · '+grammar.length);
+    for(const lesson of grammar)shelf.append(ruleButton(st,save,lesson.id,lesson.title));
     if(visit)connections(body,pack,follow);
     const route=view;
     view=null;

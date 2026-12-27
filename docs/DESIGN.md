@@ -4,6 +4,8 @@
 
 ## Everyday controls
 
+**One decision, one control.** For a few ordered, reversible states, show the current state on one stable target. Advance one step per tap or keyboard activation. Make the next action clear, including how to clear the state. Use symbols plus accessible names and avoid time-sensitive gestures. Preserve focus, hit area and list position. Apply this pattern to [word estimates](ONE-CONTROL.md) and the existing inclusion/exclusion filters. Keep independent actions, destructive operations and incomparable alternatives explicit.
+
 Reserve screen space for practice. Use a top-right magnifier, a plus for new cards and a book for reference. Give icon buttons French accessible names, visible focus and at least 44 × 44 px touch targets. Use a short label where an icon alone could be ambiguous. Show search fields on demand. Avoid a second shortcut for the same action on the same screen. Check 320 px with long labels.
 
 In [1.60](JOURNEYS.md) the five Phosphor icons have matching short visible and accessible French names. Keep the help button separate. Mark the current page with a yellow background and `aria-current`. Keep touch areas at least 48 px tall. In settings, use a switch for a single on/off choice, a native picker for one value and visible pressed states for multiple tenses. Check active states and keyboard focus in light and dark mode. Reference [mobile interaction guidance](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/ux-guidelines.csv).

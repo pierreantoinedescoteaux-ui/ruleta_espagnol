@@ -8,7 +8,8 @@ import { ruleWord } from './rule-words.js';
 import { observe, recordWord } from './review.js';
 import { progressiveHint } from './word-cue.js';
 import { lessons } from './rule-data.js';
-import { grammarTurn, nextRule, ruleGroups, groupRound, otherBase, assessRule, mixedRound, registerRule, ruleRound, ruleStats, ruleExercise, ruleVocabulary, shuffled } from './rule-engine.js';
+import { exchangeFor, otherReading } from './grammar-use.js';
+import { adaptiveRule, finalExchange, grammarTurn, nextRule, ruleGroups, groupRound, otherBase, assessRule, mixedRound, registerRule, ruleRound, ruleStats, ruleExercise, ruleVocabulary, shuffled } from './rule-engine.js';
 import { voiceInput, pauseVoice } from './voice-input.js';
 import { playAnswer } from './playback.js';
 import { sfx, speak } from './audio.js';
@@ -91,7 +92,7 @@ export function openRules(st,save,id,resume){
   close.setAttribute('aria-label','Fermer');
   const body=add(modal,'div','','quiz-body');
   body.tabIndex=-1;
-  let stop,round,position,points,misses,repairs,single,markHelp,correct,group;
+  let stop,round,position,points,misses,repairs,single,markHelp,correct,group,independent;
   const book=button(header,'','rule-book',()=>library());
   book.setAttribute('aria-label','Livre des règles');
   icon(book,'book-open');
@@ -123,6 +124,13 @@ export function openRules(st,save,id,resume){
     add(box,'span',item.fr);
   }
   function compareChoice(host,lesson,item,input){
+    const reading=otherReading(item,input);
+    if(reading){
+      const note=add(host,'div','','rule-alternative');
+      add(note,'b',reading.es).lang='es';
+      note.append(' '+reading.fr);
+      return;
+    }
     const word=input.toLowerCase();
     if(lesson.type!=='contrast' || !item.choices.includes(word))return;
     const sample=comparisons[lesson.id]?.find(([es])=>es.toLowerCase().match(/\p{L}+/gu).includes(word));
@@ -145,7 +153,7 @@ export function openRules(st,save,id,resume){
     button(card,'Voir la règle','rule-preview',()=>sheet(chosen));
     const ready=lessons.filter(l=>ruleStats(st,l).level>=2);
     for(const family of ruleGroups){
-      const pool=lessons.filter(l=>family.types.includes(l.type));
+      const pool=lessons.filter(l=>family.id==='usage'?adaptiveRule(l):family.types.includes(l.type));
       if(!pool.length)continue;
       const row=button(body,'','rule-family',()=>family.id==='usage'?library(family):start(null,null,family));
       row.dataset.group=family.id;
@@ -190,7 +198,7 @@ export function openRules(st,save,id,resume){
     if(family){
       button(body,'Série variée · 8 défis','quiz-next grammar-mix',()=>start(null,null,family));
       for(const [title,ids] of [
-        ['Prépositions',['lieux','temps','para']],
+        ['Prépositions',['lieux','temps','para','regime']],
         ['Pronoms et verbes',['objets','reflexifs','gustar','auxiliaires']],
         ['Autres repères',['possessifs','accords','liens','expressions']]
       ])groups.set(title,ids.map(id=>lessons.find(l=>l.id===id)));
@@ -290,6 +298,11 @@ export function openRules(st,save,id,resume){
     const stats=ruleStats(st,l);
     if(stats.practiced)add(body,'small',stats.active+' / '+l.items.length+' sans aide · '+stages[stats.level],'rule-caption');
     button(body,'Pratiquer · 5 défis','quiz-next rule-start',()=>start(l));
+    if(stats.practiced && adaptiveRule(l)){
+      const task=exchangeFor(l);
+      const row=st.ruleProgress?.[l.id]?.[task.item.id];
+      button(body,row?.weak?'Reprendre en situation':'En situation','quiz-back rule-exchange',()=>start(l,[task]));
+    }
     playAnswer(l.model.es);
   }
   function start(lesson,repeat,family){
@@ -299,6 +312,7 @@ export function openRules(st,save,id,resume){
     if(!round.length)return hub();
     position=points=correct=0;
     misses=[];
+    independent=[];
     repairs=new Set();
     prompt();
   }
@@ -309,16 +323,18 @@ export function openRules(st,save,id,resume){
     const turn=grammarTurn(st,task);
     const guided=task.guided || turn.stage==='choice';
     let item=ruleExercise(varyRule(turn.item,st.ruleProgress?.[lesson.id]?.[task.item.id]?.tries || 0));
+    const exchange=turn.stage==='exchange';
+    const narrow=item.es===task.item.es?task.item:varyRule(task.item,st.ruleProgress?.[lesson.id]?.[task.item.id]?.tries || 0);
     const card=ruleWord(lesson,item);
     const pattern=!!lesson.ending;
-    clear((single?'Défi':group?'Série':'Mélange')+' · '+(position+1)+' / '+round.length);
+    clear(exchange?'Défi final':(single?'Défi':group?'Série':'Mélange')+' · '+(position+1)+' / '+round.length);
     tagFeedback(modal,{section:'practice',rule:lesson.id,exercise:task.item.id,turn:position+1});
     const meter=add(body,'progress','','rule-progress');
     meter.max=round.length;
     meter.value=position;
     meter.setAttribute('aria-label','Défis terminés');
     const intro=guided && guide(body,lesson,item);
-    const label=add(body,'div',turn.stage==='choice'?'Choisis la bonne forme':turn.stage==='phrase'?'De mémoire · '+item.answer.split(' ').length+' mots':guided?'À toi':'De mémoire','quiz-label');
+    const label=add(body,'div',exchange?'En situation · Réponds en une phrase':turn.stage==='choice'?'Choisis la bonne forme':turn.stage==='phrase'?'De mémoire · '+item.answer.split(' ').length+' mots':guided?'À toi':'De mémoire','quiz-label');
     label.dataset.stage=turn.stage;
     if(pattern){
       label.append(lesson.type==='bridge'?' · Trouve le nom':' · Forme l’adverbe');
@@ -326,8 +342,15 @@ export function openRules(st,save,id,resume){
       add(base,'b',item.base).lang=lesson.type==='bridge'?'fr':'es';
       if(lesson.type==='derive' && card)base.append(' · '+card.fr);
     }
-    const question=add(body,'h2',item.prompt,'rule-question');
+    const question=add(body,'h2',item.partner || item.prompt,'rule-question');
     question.lang='es';
+    if(exchange){
+      question.classList.add('partner');
+      const sound=button(question,'','rule-listen',()=>speak(item.partner,st.settings.rate));
+      icon(sound,'speaker-high');
+      sound.setAttribute('aria-label','Écouter la question');
+      playAnswer(item.partner);
+    }
     const cue=add(body,'p','','rule-cue');
     if(pattern)cue.textContent=item.fr;
     else explain(cue,item.cue,lesson);
@@ -369,8 +392,13 @@ export function openRules(st,save,id,resume){
       st.settings.lastGoal={kind:'rules',lesson:single?.id,group:group?.id,mixed:!single && !group};
       // Only an identifiable error outside the requested form can bypass
       // scoring. The repair keeps this turn’s exact duration and meaning.
+      // Reinsert a short chunk into its own frame before checking which word
+      // failed. Do not infer a right answer from a lone fragment.
+      const attempted=turn.stage==='phrase' && !aided &&
+        input.trim().split(/\s+/).length===item.answer.split(' ').length
+        ? item.prompt.replace('___',()=>input) : input;
       const other=!success && !spoken && item.prompt.includes('___') &&
-        gapError(input,{gap:item.prompt,full:item.es});
+        gapError(attempted,{gap:narrow.prompt,full:item.es});
       if(other){
         queueRepair(st,item.es,other.comparison,item.fr,repairs);
       }
@@ -381,7 +409,16 @@ export function openRules(st,save,id,resume){
       if(card)observe(st,card,'shown');
       st.xp+=xp;
       points+=xp;
-      if(success)correct++;
+      if(exchange){
+        task.passed=success || !!other;
+        task.withHelp=aided;
+      }
+      else if(success || other)correct++;
+      if(success && !aided && !spelling)independent.push(lesson);
+      if(position+1===round.length){
+        const bonus=finalExchange(st,round,independent);
+        if(bonus)round.push(bonus);
+      }
       if(!other && (!success || (aided && !guided)))misses.push(task);
       save();
       work.remove();
@@ -394,7 +431,7 @@ export function openRules(st,save,id,resume){
       status.setAttribute('role','status');
       if(other){
         add(status,'strong','Règle juste · phrase à revoir');
-        renderCorrection(status,input,item.es);
+        renderCorrection(status,attempted,item.es);
         add(status,'p',item.fr);
       }else{
         if(spelling)status.classList.add('accent-pass');
@@ -402,6 +439,7 @@ export function openRules(st,save,id,resume){
         if(input && !success)add(status,'small','Ta réponse · '+input);
         const solution=add(status,'b','','rule-solution');
         spanishTerm(solution,lesson,item.answer);
+        if(exchange)solution.hidden=true;
         const end=lesson.ending;
         if(end && item.answer.endsWith(end)){
           solution.append(item.answer.slice(0,-end.length));
@@ -411,8 +449,8 @@ export function openRules(st,save,id,resume){
         if(!success)compareChoice(status,lesson,item,input);
         model(body,item);
       }
-      const next=button(body,position+1===round.length?'Voir le bilan':'Continuer','quiz-next',()=>{position++;prompt()});
-      if(lesson.type==='usage')next.dataset.advance='study';
+      const next=button(body,position+1===round.length?'Voir le bilan':round[position+1].item.partner?'Défi bonus · En situation':'Continuer','quiz-next',()=>{position++;prompt()});
+      if(adaptiveRule(lesson))next.dataset.advance='study';
       next.focus({preventScroll:true});
       if(success){
         sfx.ok();
@@ -426,8 +464,8 @@ export function openRules(st,save,id,resume){
     input.autocomplete='off';
     input.autocapitalize='off';
     input.spellcheck=false;
-    input.placeholder='Mot ou phrase';
-    input.setAttribute('aria-label','Complète en espagnol avec le mot ou la phrase');
+    input.placeholder=exchange?'Ta réponse en espagnol':'Mot ou phrase';
+    input.setAttribute('aria-label',exchange?input.placeholder:'Complète en espagnol avec le mot ou la phrase');
     const submit=button(form,'→','rule-check',null);
     submit.type='submit';
     submit.setAttribute('aria-label','Vérifier');
@@ -448,8 +486,9 @@ export function openRules(st,save,id,resume){
       pauseVoice();
       assist.remove();
       work.querySelector('.rule-letters')?.remove();
-      if(turn.stage==='phrase'){
-        item=item.es===task.item.es?task.item:varyRule(task.item,st.ruleProgress?.[lesson.id]?.[task.item.id]?.tries || 0);
+      if(turn.stage==='phrase' || exchange){
+        item=narrow;
+        question.classList.remove('partner');
         question.textContent=item.prompt;
         label.textContent='Choisis la bonne forme';
         form.remove();
@@ -482,12 +521,15 @@ export function openRules(st,save,id,resume){
     clear('Bilan');
     const retry=misses.map(t=>({...t,guided:false,retry:true}));
     add(body,'div','★  +'+points+' XP','rule-xp');
-    add(body,'h2',correct+' / '+round.length+(correct===1?' réussi':' réussis'));
+    const main=round.filter(t=>!t.item.partner);
+    const bonus=round.find(t=>t.item.partner);
+    if(main.length)add(body,'h2',correct+' / '+main.length+(correct===1?' réussi':' réussis'));
+    if(bonus)add(body,'b','En situation · '+(bonus.passed?(bonus.withHelp?'Avec aide':'Réussi'):'À reprendre'),'rule-caption');
     for(const lesson of new Set(round.map(t=>t.lesson))){
       const stats=ruleStats(st,lesson);
-      add(body,'b',lesson.title);
+      add(body,'h3',lesson.title,'quiz-label');
       add(body,'p',stats.active+(stats.active===1?' exemple':' exemples')+' sans aide · '+stages[stats.level],'rule-caption');
-      if(stats.level===2)add(body,'p',lesson.type==='usage' && (stats.weak || stats.active<4)?'Vise quatre exemples sans aide et reprends les erreurs.':stats.boundary?'Reviens un autre jour pour ancrer la règle.':'Applique aussi la règle à un cas particulier.','rule-caption');
+      if(stats.level===2)add(body,'p',adaptiveRule(lesson) && stats.weak?'Reprends les erreurs sans aide.':adaptiveRule(lesson) && stats.active<4?'Vise quatre exemples sans aide.':stats.boundary?'Reviens un autre jour pour ancrer la règle.':'Applique aussi la règle à un cas particulier.','rule-caption');
     }
     if(retry.length)button(body,'Reprendre sans aide · '+retry.length,'quiz-next rule-retry',()=>start(single,retry,group));
     else if(!repairs.size)sfx.fanfare();

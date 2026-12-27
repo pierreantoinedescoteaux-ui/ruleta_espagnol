@@ -33,6 +33,20 @@ export const grammarPatterns=[
     ['!cafe','{Salgo [del]} café.','Je sors du café.','de el|al','Pour quitter el café, combine de et el en del.'],
     ['!ana','{Veo [a]} Ana en la plaza.','Je vois Ana sur la place.','en|de','Ana est une personne précise. Ici, ajoute a même si le français ne met rien.']
   ]),
+  usage('regime','Penser à, rêver de…', 'link',['pensar en','soñar con','depender de','contar con','prépositions'],['Relier les idées'],[
+    'Apprends le verbe avec sa préposition. « Penser à toi » se dit pensar en ti, « rêver de toi » se dit soñar contigo.',
+    'Pour dire « commencer à » ou « aider à » faire quelque chose, garde a devant l’infinitif.'
+  ],'Pour « compter sur moi », dis contar conmigo. Après con, mí et ti deviennent conmigo et contigo.',
+  ['Pienso en mi familia.','Je pense à ma famille.'],[
+    ['penser','{Pienso [en]} mis amigos.','Je pense à mes amis.','a|de','Pour dire ce qui occupe tes pensées, associe pensar et en.'],
+    ['rever','{Sueño [con]} un viaje a Cali.','Je rêve d’un voyage à Cali.','de|en','En français tu rêves de quelque chose. En espagnol, dis soñar con.'],
+    ['dependre','Todo {depende [de]} ti.','Tout dépend de toi.','a|con','Ici le français t’aide. Depender et dépendre prennent tous deux de.'],
+    ['commencer','{Empiezo [a]} trabajar mañana.','Je commence à travailler demain.','de|en','Pour commencer à faire quelque chose, utilise empezar a puis l’infinitif.'],
+    ['aider','Te {ayudo [a]} buscar las llaves.','Je t’aide à chercher les clés.','de|con','Devant une action, pense à ayudar a puis à l’infinitif.'],
+    ['compter','{Cuento [con]} mi hermana.','Je compte sur ma sœur.','sobre|de','Pour compter sur une personne, utilise contar con, même si le français dit « sur ».'],
+    ['!moi','Puedes {contar [conmigo]}.','Tu peux compter sur moi.','con mí|sobre mí','Avec moi se dit conmigo, en un seul mot.'],
+    ['!toi','A veces {sueño [contigo]}.','Parfois, je rêve de toi.','con ti|de ti','Avec toi se dit contigo. Garde le con de soñar con dans contigo.']
+  ]),
   usage('temps','Depuis, de… à, jusqu’à','clock',['desde','hasta','hace','durante','horaire'],['Quand et où ?'],[
     'Pour « depuis », distingue le début (desde enero) de la durée écoulée (desde hace dos meses).',
     'Pour les bornes, associe de… a ou desde… hasta. Une heure se dit la una, les autres prennent las.'
@@ -103,11 +117,12 @@ export const grammarPatterns=[
     ['!moi','Este regalo es {para [mí]}.','Ce cadeau est pour moi.','yo|me','Après para, emploie mí avec l’accent.'],
     ['!toi','Tengo algo {para [ti]}.','J’ai quelque chose pour toi.','tú|te','Après para, le tutoiement donne ti, sans accent.']
   ]),
-  usage('accords','Chaque, tout, le même','agreement',['cada','todo','mismo','gran','ese','propio','accords'],['Les adjectifs et les accords'],[
+  usage('accords','Chaque, tout, le même','agreement',['cada','todo','mismo','gran','este','ese','propio','accords'],['Les adjectifs et les accords'],[
     'Regarde le nom qui suit. Cada reste tel quel. Todo, mismo et les démonstratifs changent avec le nom.',
     'Grande avant un nom singulier devient gran, au masculin comme au féminin. La position peut changer le sens.'
   ],'Una gran casa peut être une maison remarquable. Una casa grande insiste sur sa taille.',
   ['Cada día aprendo algo.','Chaque jour, j’apprends quelque chose.'],[
+    ['este','Quiero {[este] mapa}.','Je veux cette carte-ci.','esta|estos','Mapa est masculin malgré sa terminaison. Pour montrer cette carte près de toi, dis este mapa.'],
     ['jour','Corro {[cada] mañana}.','Je cours chaque matin.','otras|todas','Chaque matin se dit cada mañana. Cada ne varie pas.'],
     ['tous','Trabajo {[todo] el día}.','Je travaille toute la journée.','toda|todos','El día est masculin singulier, donc todo.'],
     ['meme','Tomamos el {[mismo] bus}.','Nous prenons le même bus.','misma|mismos','Mismo reprend le genre et le nombre de bus.'],

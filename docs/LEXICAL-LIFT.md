@@ -1,5 +1,7 @@
 # From familiar phrases to usable words · 1.72.0
 
+See the [1.73 follow-up](LEXICAL-REUSE.md) for the 35 residual spellings and the separate B1 queue.
+
 Search **contar** in **Raconter une histoire**. Practise *raconter*, recall *contar* twice, then use it in a sentence. The related phrase *contar una historia* keeps its own history. For another contrast, look for *sentar* (faire asseoir) and *sentarse* (s’asseoir). *Echar* here means *verser*. The idiom *echar de menos* has its own meaning.
 
 ## What the learner gets

@@ -1,5 +1,7 @@
 # Learner decisions
 
+- Prefer one cycling control to several buttons for the same adjustment. Apply the [familiarity sequence](ONE-CONTROL.md) everywhere, including first encounters and group placement. Preserve separate commands that have different effects.
+
 - Before adding any practice, identify what the learner needs to do in a real sentence. Use French contrasts, a worked choice, independent retrieval and a new transfer example. Teach placement in context for forms like *de* and *se*. Treat 60–80% as an adjustable support target. Give credit for identifiable supporting meanings the learner actually produces.
 
 - Keep [learning settings](LEARNING-CONTROLS.md) grouped, reversible and available from practice. Let learners retire pronouns and numbers together with exceptions, or pause automatically on delayed successes. Give earned credit to a clear unaided target even if another part of the sentence is wrong. Keep form and meaning distinct.

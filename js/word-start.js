@@ -6,7 +6,8 @@ import { topicTitle } from './topic-art.js';
 import { collections } from './taxonomy.js';
 import { libraryItems } from './library.js';
 
-export const marks=['','known','mastered','retired'];
+import { marks } from './mark-cycle.js';
+export { marks };
 export function placement(st){
   const rows=memorySnapshot(st).inventory.filter(r=>!r.card.base && !r.card.contextOnly && r.kind!=='sentence');
   const titles=new Map(topics.map((t,i)=>[t.title,topicTitle('theme-'+i,t.title)]));

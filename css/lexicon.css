@@ -9,7 +9,6 @@
 .frequency-note span {display:flex;align-items:center;flex-wrap:wrap;column-gap:12px}
 .frequency-note a {display:inline-flex;align-items:center;min-height:44px;color:var(--teal-ink);text-underline-offset:2px}
 .frequency-filter select:focus-visible {outline:3px solid var(--mulberry);outline-offset:1px}
-#v-lexicon summary button.master-word {font:bold 19px/1 system-ui;letter-spacing:-5px;text-indent:-5px}
 #v-lexicon {
   --paper: var(--bg);
   --red: var(--berry);

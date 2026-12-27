@@ -1,5 +1,7 @@
 # Instructions for AI assistants working on this repo
 
+Use one visible control for a short, ordered set of mutually exclusive states when the current state and the next action stay obvious. Make each tap reversible and accessible. Check related screens, filtered rows and automatic transitions before hiding an action. See [design](docs/DESIGN.md#everyday-controls).
+
 For every new learning task, first identify the decision the learner needs to make, the likely French interference, the right exercise and what an answer actually proves. Check a different transfer example. See [grammar practice](docs/GRAMMAR-PRACTICE.md).
 
 Ruleta is a French-first Spanish practice app for Colombia. Claude Code imports these instructions through CLAUDE.md. On resume, read [the current checkpoint](docs/RESUME.md), [learner decisions](docs/LEARNER.md) and [the short roadmap](docs/ROADMAP.md). Run `python3 scripts/checkpoint.py` to see branch, local changes and commits. Preserve concurrent work. Reopen only the relevant references below.

@@ -1,5 +1,7 @@
 # How Ruleta turns Spanish words into practice
 
+**[Review existing exercises first · 1.73](LEXICAL-REUSE.md)** separates 24 grammar answers and three reviewed forms from the previous 35 gaps. One new verb and four contrasting uses are playable. A local queue ranks possible B1 work without activating it.
+
 **[Standalone meanings · 1.72.0](LEXICAL-LIFT.md)** made 104 of the 139 gaps below playable, including 68 verbs. The new candidate script expedites dictionary lookup and keeps the final meaning choice explicit. Start the next vocabulary pass with 29 frequent B1 gaps.
 
 ## Prior feasibility check

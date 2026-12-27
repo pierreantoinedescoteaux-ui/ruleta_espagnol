@@ -10,7 +10,7 @@ import { topicRule, wordRule } from './rule-links.js';
 import { miniature, topicTitle } from './topic-art.js';
 import { mountVerbFilters } from './verb-filters.js';
 import { byFrequency, mountFrequency, showRank } from './frequency.js';
-import { eyeButton, masteryButton, studyEntry } from './known.js';
+import { eyeButton, studyEntry } from './known.js';
 import { createCard, personalGroups, updateNotebook } from './notebook.js';
 import { collections, sections, facets, metadata, wordClass } from './taxonomy.js';
 import { cafe } from './cafe-data.js';
@@ -209,7 +209,6 @@ function entry(item, expanded, rule, tense) {
   if(linked)box.append(ruleButton(progress,saveProgress,linked,'Voir la règle'));
   details.querySelector('summary').append(eyeButton(progress,saveProgress,item,rule));
   if (!rule) {
-    details.querySelector('summary').append(masteryButton(progress,saveProgress,item));
     const status=el('small','','word-status');
     details.querySelector('summary > span').append(status);
     function draw(){

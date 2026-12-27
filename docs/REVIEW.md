@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.72.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.73.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -364,6 +364,12 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Grammar and supporting words · 1.72.0
 
-- **R197 · Live · Grammar in context** — In Règles → Grammaire en phrase, try A, en ou de ? and Le, la, lui… dans quel ordre ? Compare the worked choice with a second sentence from memory. Check the position of the pronoun, the French explanation and a later round with a wider blank after five independent successes.
+- **R197 · Live · Grammar in context** — In Règles → Grammaire en phrase, try A, en ou de ? and Le, la, lui… dans quel ordre ? Compare the worked choice with a second sentence from memory. Check the position of the pronoun, the French explanation and a wider blank after three independent successes in a fresh round.
 - **R198 · Live · A1–A2 lexical expansion** — Open Raconter une histoire and look for contar. Check the example, a word quiz, French-to-Spanish recall and a sentence. The separate frequent-word check now has 673 of 708 spellings as standalone targets.
 - **R199 · Live · Supporting words** — Try a sentence with a known question word and an uncertain verb or colour. Confirm only the identifiable mistake is marked for review and the other words you actually supplied gain credit. A compatible fresh dialogue can favour weak words without changing a saved conversation.
+
+## One control and grammar transfer · 1.73.0
+
+- **R200 · Live · One control** — Under Lexique → Mes acquis choose Les couleurs and tap Tout three times. Change one exception, preview, save and check it in Mes mots. Cycle the same row through ○, ✓, ✓✓, ∞ and back.
+- **R201 · Live · Meaning check** — Contrast *contar* and *contar hasta diez* through search. Mark one meaning, confirm the other is unchanged and try both independently. The [inventory](LEXICAL-REUSE.md) keeps seven early entries on hold and B1 in review.
+- **R202 · Live · Prepositions in use** — Open Règles → Grammaire en phrase → A, en ou de ? Get three responses right without hints. In the bonus try *Vengo a Cali* for « Je viens de Cali », compare the two meanings and retry with *Vengo de Cali*. Also try *Penser à, rêver de…* and check that a missed verb does not penalize a correct preposition.

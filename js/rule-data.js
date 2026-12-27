@@ -10,6 +10,10 @@ function adverb(item) {
 
 function gap(item) {
   const es = item.prompt.replace('___', item.answer).replace(/^([¿¡]?)(.)/, (_, mark, first) => mark + first.toUpperCase());
+  if(item.id.startsWith('para-')){
+    const phrase=es.match(/(?:por|para) (?:el |la |tu |mi |los dos )?\p{L}+/iu)[0];
+    return {...item,es,transfer:{prompt:es.replace(phrase,'___'),answer:phrase.toLowerCase()}};
+  }
   return { ...item, es };
 }
 

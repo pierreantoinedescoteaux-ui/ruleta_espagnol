@@ -84,12 +84,18 @@ export function inputs(lines=uses,expansion=additions){
       if(pos==='Expression')(group.frames??=new Set()).add(es);
     }
   }
-  for(const {unit,rows,tips} of JSON.parse(read('../data/lexical-lift.json'))){
-    const group=groups.find(g=>g.unit===unit);
-    check(group?.path && rows.length,'Missing lexical destination '+unit);
-    group.rows.push(...rows);
-    Object.assign(group.tips??={},tips);
-    for(const [es] of rows)(group.wave??=new Map()).set(es,172);
+  for(const [slug,wave] of [['lexical-lift',172],['lexical-reuse',173]]){
+    for(const {unit,rows,tips,examples} of JSON.parse(read('../data/'+slug+'.json'))){
+      const group=groups.find(g=>g.unit===unit);
+      check(group?.path && rows.length,'Missing lexical destination '+unit);
+      group.rows.push(...rows);
+      Object.assign(group.tips??={},tips);
+      Object.assign(group.examples??={},examples);
+      for(const [es,,,,,pos] of rows){
+        (group.wave??=new Map()).set(es,wave);
+        if(pos==='Expression')(group.frames??=new Set()).add(es);
+      }
+    }
   }
   return groups;
 }

@@ -143,7 +143,6 @@
 .word-start .place-foot:has(small){grid-template-columns:1fr auto}
 .word-start .place-tabs,.word-start .place-quick,.word-start .place-bulk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .word-start .place-quick{margin:4px 0 18px}
-.word-start .place-bulk{grid-template-columns:repeat(3,minmax(0,1fr))}
 .word-start .quiz-body button{background:#eee3d2;color:var(--plum);padding:6px;font:900 15px/1.15 Nunito,sans-serif;min-height:44px}
 .word-start .quiz-body .primary{background:var(--sun)}
 .word-start .quiz-body button:disabled{opacity:.55}
@@ -160,7 +159,7 @@
 .word-start .place-group small,.word-start .place-levels{flex:none;color:var(--teal);font:900 14px/1.2 Nunito,sans-serif}
 .word-start .place-levels{min-height:0;padding:0;border:0}
 .word-start .place-line div{min-width:0;margin-right:auto}
-.word-start .place-line button{flex:0 0 44px;font:700 18px/1 system-ui;letter-spacing:-3px;text-indent:-3px}
+.word-start .place-line button{flex:0 0 44px;font:700 18px/1 system-ui;letter-spacing:normal}
 .word-start .place-line button[aria-pressed=true],.word-start .place-bulk button[data-level]{background:#bcefe5;color:#005a4d}
 .word-start .place-line [data-level=mastered][aria-pressed=true],.word-start .place-bulk button[data-level=mastered]{background:var(--teal);color:white}
 .word-start .place-list>button{width:100%;margin-top:6px}
@@ -176,7 +175,6 @@
 .word-home .quiz-body .word-placement,:is(.my-words,.tier-book).free-book .quiz-body .word-placement{width:100%;background:#d9f1ec;color:#005d55;min-height:44px;margin:8px 0 0;border-radius:14px;font:900 16px/1.2 Nunito,sans-serif}
 .my-words.lex-quiz[open]>.quiz-body{padding-top:0;overflow-anchor:none}
 .my-words .words-tools{padding-top:10px}
-.word-start .place-bulk{grid-template-columns:repeat(4,minmax(0,1fr))}
 .word-start .place-bulk button{font-size:14px;padding-inline:2px}
 .word-start .place-line [data-level=retired][aria-pressed=true],.word-start .place-bulk button[data-level=retired]{background:var(--plum);color:var(--cream)}
 .word-start .placement-note{flex-wrap:wrap;justify-content:flex-start;gap:3px 12px;line-height:1.4}
