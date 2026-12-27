@@ -5445,7 +5445,12 @@ def lexicon_tiles(page,url):
     page.click('[data-group="quick|De 0 à 10"]')
     page.click('.place-bulk [data-level=known]')
     for _ in range(3):page.click('.place-foot .primary')
-    assert page.locator('.words-list details').count()==11
+    # HTMLDialogElement closes before its queued close handler refreshes Mes mots.
+    rows=page.locator('.my-words .words-list details')
+    rows.nth(10).wait_for(state='attached')
+    assert rows.count()==11
+    assert set(rows.locator('.word-copy>b').all_inner_texts())==set('cero uno dos tres cuatro cinco seis siete ocho nueve diez'.split())
+    assert rows.locator('.word-status').filter(has_text='60 %').count()==11
     page.click('.my-words .shell-back')
     page.click('#tabs [data-v=home]')
     page.click('#memory-play')
