@@ -360,7 +360,7 @@ export const lessons = [
     steps: [
       'Pour dire ce que c’est, utilise ser. Es una farmacia signifie « C’est une pharmacie ».',
       'Pour dire qu’il y en a une, utilise hay. Hay una farmacia signifie « Il y a une pharmacie ».',
-      'Pour situer celle que tu connais, utilise estar. La farmacia está aquí signifie « La pharmacie est ici ».',
+      'Pour dire où se trouve une chose, dis está. Pour plusieurs, dis están. La llave está aquí = la clé est ici. Las llaves están aquí = les clés sont ici.',
     ],
     model: { es: 'Hay una farmacia en mi barrio.', fr: 'Il y a une pharmacie dans mon quartier.' },
     boundary: 'La durée ne décide pas du verbe. Pour situer un bâtiment, emploie estar. Pour dire où un événement a lieu, emploie ser.',

@@ -11,10 +11,10 @@ import { supplemental } from '../js/rule-words.js';
 import { moves } from '../js/intent-data.js';
 import { packs } from '../js/free-data.js';
 import { examples,variations } from '../js/free-engine.js';
-const lines=lessons.flatMap(l=>[...(l.gloss||[]),l.model.es,...l.items.flatMap(i=>[i.es,i.prompt.includes('___')?i.prompt:null,...i.choices,l.type==='bridge'?null:i.base])]);
-for(const l of lessons){
-  const t=exchangeFor(l);
-  if(t)lines.push(t.item.partner,t.item.es,...t.item.choices);
+const lines=lessons.flatMap(l=>[...(l.gloss||[]),l.model.es,...l.items.flatMap(i=>[i.es,i.prompt.includes('___')?i.prompt:null,...i.choices,...(i.accept||[]),...(i.transfer?.accept||[]),l.type==='bridge'?null:i.base])]);
+for(const l of lessons)for(const variant of ['first','later']){
+  const t=exchangeFor(l,variant);
+  if(t)lines.push(t.item.partner,t.item.es,...t.item.choices,...t.item.replies);
 }
 const rules=lines.length;
 for(const c of [...uniqueCards,...supplemental])lines.push(c.es,c.example,...(c.moreExamples||[]).map(x=>x[0]));

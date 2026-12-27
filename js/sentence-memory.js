@@ -221,6 +221,22 @@ function resolve({word,before='',after=''},personal){
   // Punctuation distinguishes a standalone reply from negation or
   // description. One reading serves both tap hints and sentence credit.
   const reply=(!before || /[¿¡.,!?…:;]$/u.test(before)) && (!after || /^[.,!?…:;]/u.test(after));
+  // Resolve the construction before generic pronouns or verb homographs.
+  if(key==='se' && /^(?:vive bien|dice eso|come temprano|vende una|venden libros|alquilan dos|ayuda a los|atiende a los|aceptan tarjetas|duerme bien)\b/u.test(after))
+    return sense('se','on · ici, sans préciser qui agit','Pronom');
+  if(key==='nada' && (/(?:^| )no (?:quiero|veo|funciona|hay)$/u.test(before) || next==='funciona'))
+    return sense('nada','rien','Pronom');
+  if(key==='como' && /(?:^| )(?:tan|tant[oa]s?) \p{L}+$/u.test(before))
+    return sense('como','que · deuxième terme de la comparaison','Conjonction');
+  if(['ya','todavía','aún'].includes(key) && next==='no')
+    return sense(key+' no',key==='ya'?'ne… plus':'pas encore','Expression');
+  if(key==='a' && ['voy','vas','va','vamos','van'].includes(prev) &&
+      (['llover','comprarla','llamarte'].includes(next) || catalogVerbs.some(v=>v.inf===next)))
+    return sense('ir a','aller + infinitif · futur proche','Expression');
+  if(key==='el' && next==='agua')return sense('el agua','l’eau · féminin malgré el','Nom');
+  if(key==='qué' && next==='hora' && prev==='a')return sense('a qué hora','à quelle heure','Expression');
+  if(key==='qué' && next==='bus')return sense('qué','quel','Interrogatif');
+  if(key==='que' && prev==='hay')return sense('hay que','il faut','Expression');
   if(key==='no' && !reply)return sense('no','ne… pas','Adverbe');
   if(key==='claro' && !reply){
     if(next==='que')return sense('claro que','bien sûr que','Expression');

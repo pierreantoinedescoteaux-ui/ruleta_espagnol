@@ -1,5 +1,7 @@
 # Design
 
+Expose inexpensive, meaningful learning preferences in grouped settings with sensible defaults. Keep the main path usable in one tap. Share the policy across screens, validate imported values, and test defaults, overrides and reset. Keep internal scoring details out of the way.
+
 > Historical brief. Follow [current learner decisions](LEARNER.md) and [roadmap](ROADMAP.md) when guidance differs.
 
 ## Everyday controls

@@ -173,5 +173,89 @@ export const grammarPatterns=[
     ['!jour','Nos vemos {[el] lunes}.','On se voit lundi.','los|en','El lunes désigne ici un lundi précis. Los lunes serait chaque lundi.'],
     ['!aie','¡{[Ay], me duele} el pie!','Aïe, j’ai mal au pied !','ah|hay','Pour ce cri de douleur, dis ay. Hay signifie « il y a ».'],
     ['!ah','¡{[Ah], ya entiendo}!','Ah, je comprends maintenant !','ay|hay','Ah signale que tu viens de comprendre.']
+  ]),
+  usage('impersonnel','Comment dire « on » ?', 'market',['se','se vende','se venden','impersonnel','passif'],['Se faire comprendre'],[
+    'Pour une habitude générale, pense à se avec un verbe au singulier. Aquí se vive bien signifie « Ici, on vit bien ».',
+    'Sur une annonce, regarde ce qui est proposé. Se vende una casa, mais se venden dos casas. En français, « on vend » ne change pas.'
+  ],'Devant une personne introduite par a, garde le singulier. Se ayuda a los niños signifie « On aide les enfants ».',
+  ['Se alquilan dos habitaciones.','On loue deux chambres.'],[
+    ['vivre','Aquí {[se] vive} bien.','Ici, on vit bien.','me|te','On parle des gens en général, sans dire qui. Utilise se vive.',['se vive bien aquí','acá se vive bien'],['se vive bien aquí','acá se vive bien']],
+    ['dire','¿Cómo {[se] dice} eso en español?','Comment dit-on ça en espagnol ?','te|nos','Pour demander comment on dit quelque chose, retiens ¿Cómo se dice…?'],
+    ['manger','En esta casa {se [come]} temprano.','Dans cette maison, on mange tôt.','comen|comemos','On décrit une habitude. Il n’y a rien à accorder au pluriel.'],
+    ['velo','{Se [vende]} una bicicleta.','On vend un vélo.','venden|vender','Une seule chose est à vendre. Le verbe reste au singulier.'],
+    ['livres','Aquí {se [venden]} libros usados.','Ici, on vend des livres d’occasion.','vende|vendemos','Les livres sont à vendre. Avec libros, le verbe passe au pluriel.'],
+    ['maisons','{Se [alquilan]} dos casas.','On loue deux maisons.','alquila|alquilar','Dos casas appelle le pluriel. Sur une annonce, tu verras se alquilan.',['arriendan','se arriendan dos casas'],['se arriendan','se arriendan dos casas']],
+    ['!aider','Aquí {se [ayuda]} a los niños.','Ici, on aide les enfants.','ayudan|ayudamos','Le a de a los niños introduit les personnes aidées. Le verbe reste au singulier.'],
+    ['!accueil','{Se [atiende]} a los clientes por la mañana.','On reçoit les clients le matin.','atienden|atender','Les clients sont introduits par a. Même avec los clientes, dis se atiende.']
+  ]),
+  usage('negation','Rien, personne, jamais','daily',['no','nada','nadie','nunca','tampoco','négation'],['Relier les idées'],[
+    'Après le verbe, rien et personne vont avec no. « Je ne vois rien » se dit no veo nada.',
+    'Si le mot négatif vient en premier, il suffit. Nadie viene et no viene nadie veulent tous deux dire « Personne ne vient ».'
+  ],'Ya no veut dire « ne… plus ». Todavía no veut dire « pas encore ».',
+  ['Nunca voy en carro.','Je n’y vais jamais en voiture.'],[
+    ['rien','No {quiero [nada]}.','Je ne veux rien.','algo|nadie','Pour une chose, associe no et nada.'],
+    ['personne','No veo {a [nadie]}.','Je ne vois personne.','alguien|nada','Après veo, garde a devant la personne. Nadie signifie « personne ».'],
+    ['avant','{[Nadie] responde}.','Personne ne répond.','alguien|nadie no','Nadie vient avant le verbe. N’ajoute pas no.',['no responde nadie','nadie contesta'],['no responde nadie','nadie contesta','no contesta nadie']],
+    ['apres','{[No] funciona} nada.','Rien ne fonctionne.','nada|nadie','Nada suit le verbe. Commence par no.',['nada funciona'],['nada funciona']],
+    ['jamais','No {corro [nunca]} de noche.','Je ne cours jamais la nuit.','siempre|ya','Nunca suit le verbe. On garde no au début.',['jamás','nunca corro de noche','jamás corro de noche','no corro jamás de noche'],['corro jamás','nunca corro de noche','jamás corro de noche','no corro jamás de noche']],
+    ['!nonplus','Yo {[tampoco] tomo} café.','Moi non plus, je ne bois pas de café.','también|tampoco no','Pour une réponse négative en écho, utilise tampoco sans no devant tomo.',['tampoco tomo café','yo tampoco bebo café'],['tampoco bebo','tampoco tomo café','yo tampoco bebo café']],
+    ['!plus','{[Ya] no} vivo aquí.','Je n’habite plus ici.','todavía|aún','Ya no marque la fin d’une situation.',['ya no vivo acá','yo ya no vivo aquí'],['ya no vivo acá','yo ya no vivo aquí']],
+    ['!encore','{[Todavía] no} tengo el boleto.','Je n’ai pas encore le billet.','ya|siempre','Le billet peut encore arriver. Todavía no et aún no conviennent.',['aún','aún no tengo el boleto','todavía no tengo el pasaje','todavía no tengo el tiquete'],['aún no','aún no tengo el boleto','todavía no tengo el pasaje','todavía no tengo el tiquete']]
+  ]),
+  usage('questions','Qué, cuál ou quién ?', 'questions',['qué','cuál','quién','cuáles','questions','interrogatifs'],['Poser des questions'],[
+    'Pour demander une définition, dis ¿Qué es…? Pour identifier une réponse ou choisir parmi plusieurs possibilités, pense à cuál.',
+    'Pour une personne, choisis quién. Au pluriel, quiénes signifie « qui » et cuáles signifie « lesquels » ou « lesquelles ».'
+  ],'Devant un nom, qué est très courant. En Colombie, tu entendras aussi ¿Cuál bus…? Pour demander à qui appartient un objet, utilise de quién.',
+  ['¿Cuál es tu número?','Quel est ton numéro ?'],[
+    ['quoi','¿{[Qué] es} eso?','Qu’est-ce que c’est ?','quién|cuándo','Tu demandes ce que c’est. Pour une définition ou une explication, choisis qué.'],
+    ['nom','¿{[Cuál] es} tu apellido?','Quel est ton nom de famille ?','quién|dónde','Tu attends le nom lui-même. Dis cuál es.'],
+    ['choix','De estos dos, ¿{[cuál] prefieres}?','De ces deux-là, lequel préfères-tu ?','quién|cuáles','Tu choisis un seul élément parmi les deux. Utilise cuál.'],
+    ['personne','¿{[Quién] llama}?','Qui appelle ?','qué|cuándo','Tu veux identifier la personne qui appelle.'],
+    ['ami','¿{Con [quién]} viajas?','Avec qui voyages-tu ?','qué|cuándo','Con vient avant quién, comme « avec » avant « qui ». Pour plusieurs personnes, quiénes convient aussi.',['quiénes','con quiénes viajas'],['con quiénes','con quiénes viajas']],
+    ['!billets','¿{[Cuáles] son} tus boletos?','Quels sont tes billets ?','cuál|quiénes','On identifie plusieurs billets. Cuál devient cuáles.',['cuáles son tus tiquetes','cuáles son tus pasajes'],['cuáles son tus tiquetes','cuáles son tus pasajes']],
+    ['!proprietaire','¿{De [quién]} es esta maleta?','À qui appartient cette valise ?','qué|cuándo','Le français dit « à qui ». Pour le propriétaire, dis de quién.'],
+    ['!bus','¿{[Qué] bus} va al centro?','Quel bus va au centre-ville ?','quién|cuánto','Devant bus, qué convient. En Colombie, cuál bus est également courant.',['cuál','cuál bus va al centro','qué autobús va al centro'],['cuál bus','qué autobús','cuál bus va al centro','qué autobús va al centro']]
+  ]),
+  usage('articles','El agua, la mano…', 'objects',['el','la','los','las','genre','articles','féminin'],['Les adjectifs et les accords'],[
+    'Apprends le nom avec son article. Une terminaison ne suffit pas. Dis el día et el problema, mais la mano et la foto.',
+    'Certains noms féminins commencent par un a accentué à l’oral. Juste devant eux, au singulier, dis el agua ou el hambre.'
+  ],'Agua reste féminin. On dit el agua fría, esta agua et, au pluriel, las aguas.',
+  ['El agua está limpia.','L’eau est propre.'],[
+    ['jour','Es {[el] día} de la fiesta.','C’est le jour de la fête.','la|los','Même avec sa terminaison en a, día est masculin.'],
+    ['probleme','¿Cuál es {[el] problema}?','Quel est le problème ?','la|lo','Apprends le groupe el problema au masculin.'],
+    ['main','Levanta {[la] mano}.','Lève la main.','el|las','Mano est féminin malgré le o final.'],
+    ['photo','¿Dónde está {[la] foto}?','Où est la photo ?','el|lo','Foto est la forme courte de fotografía. Elle garde le féminin.'],
+    ['eau','¿Dónde está {[el] agua}?','Où est l’eau ?','la|lo','Le premier a est accentué à l’oral. Juste devant agua au singulier, utilise el.'],
+    ['!froide','El agua {está [fría]}.','L’eau est froide.','frío|frías','Le mot agua reste féminin. L’adjectif s’accorde au féminin singulier.'],
+    ['!pluriel','{[Las] aguas} del río están claras.','Les eaux de la rivière sont claires.','los|el','Au pluriel, l’article féminin ordinaire revient. Dis las aguas.'],
+    ['!cette','{[Esta] agua} es para ti.','Cette eau est pour toi.','este|estos','La forme spéciale el ne change pas le genre. Devant agua, choisis esta.',['esa','esa agua es para ti'],['esa agua','esa agua es para ti']]
+  ]),
+  usage('comparer','Aussi, autant, mieux','quantities',['tan','tanto','como','menos','mejor','peor','comparaison'],['Donner son avis'],[
+    'Aussi… que devient tan… como devant un adjectif ou un adverbe. Pour comparer des quantités, utilise tanto, tanta, tantos ou tantas selon le nom.',
+    'Pour une différence, utilise menos… que. « Mieux » se dit mejor et « pire » se dit peor.'
+  ],'Devant un nom, mejor et peor peuvent se mettre au pluriel. Avec un verbe, garde mejor ou peor. Ellos corren mejor signifie « Ils courent mieux ».',
+  ['Ana corre tan rápido como yo.','Ana court aussi vite que moi.'],[
+    ['aussi','Este café es {[tan] bueno} como el otro.','Ce café est aussi bon que l’autre.','tanto|muy','Bueno est un adjectif. Pour dire « aussi bon », utilise tan bueno.'],
+    ['vite','Camino tan rápido {[como] tú}.','Je marche aussi vite que toi.','que|de','Après tan, introduis le deuxième terme avec como.',['yo camino tan rápido como tú'],['yo camino tan rápido como tú']],
+    ['temps','Tengo {[tanto] tiempo} como tú.','J’ai autant de temps que toi.','tan|tantos','Tiempo est un nom masculin singulier, donc tanto tiempo.',['yo tengo tanto tiempo como tú'],['yo tengo tanto tiempo como tú']],
+    ['questions','Tengo {[tantas] preguntas} como tú.','J’ai autant de questions que toi.','tan|tantos','Accorde « autant de » avec preguntas, féminin pluriel.'],
+    ['moins','El bus es {[menos] caro} que el taxi.','Le bus est moins cher que le taxi.','más|tan','Moins cher se dit menos caro. On peut aussi dire más barato.',['el bus es más barato que el taxi'],['más barato','el bus es más barato que el taxi']],
+    ['!mieux','Ahora {duermo [mejor]} que antes.','Maintenant, je dors mieux qu’avant.','peor|más mejor','Mejor exprime déjà l’idée de mieux. Inutile d’ajouter más.'],
+    ['!pire','El tráfico {es [peor]} que ayer.','La circulation est pire qu’hier.','mejor|más peor','Peor suffit pour dire « pire ».',['el tráfico está peor que ayer'],['está peor','el tráfico está peor que ayer']],
+    ['!accord','Son {[mejores] opciones} para viajar.','Ce sont de meilleures options pour voyager.','mejor|mejoras','Mejor décrit ici plusieurs options. Passe au pluriel avec mejores.']
+  ]),
+  usage('futur','Je vais… + infinitif','time',['ir a','voy a','vas a','vamos a','futur proche','projets'],['Quel temps choisir ?'],[
+    'En français, tu dis « je vais partir ». En espagnol, glisse a entre le verbe ir et l’infinitif. Voy a salir.',
+    'Seul ir change selon la personne. Voy, vas, va, vamos, van. Garde ensuite a et le verbe à l’infinitif.'
+  ],'« Je vais t’appeler » se dit te voy a llamar ou voy a llamarte. Le pronom se place avant voy ou se colle à l’infinitif.',
+  ['Vamos a viajar mañana.','On va voyager demain.'],[
+    ['je','Mañana {[voy] a viajar}.','Demain, je vais voyager.','vas|va','Pour yo, prends voy. Viajar reste à l’infinitif.',['voy a viajar mañana','mañana yo voy a viajar','yo voy a viajar mañana'],['voy a viajar mañana','mañana yo voy a viajar','yo voy a viajar mañana']],
+    ['tu','¿A qué hora {[vas] a salir}?','À quelle heure vas-tu partir ?','voy|vamos','Avec tú, dis vas a salir.'],
+    ['pluie','Esta noche {va [a] llover}.','Ce soir, il va pleuvoir.','de|que','Même avec la météo, garde a avant l’infinitif.',['va a llover esta noche'],['va a llover esta noche']],
+    ['nous','Hoy {[vamos] a cocinar}.','Aujourd’hui, nous allons cuisiner.','van|voy','Pour nous, choisis vamos a.',['vamos a cocinar hoy','hoy nosotros vamos a cocinar'],['vamos a cocinar hoy','hoy nosotros vamos a cocinar']],
+    ['amis','Mis amigos {[van] a venir}.','Mes amis vont venir.','va|vas','Avec plusieurs amis, ir prend la forme van.'],
+    ['!infinitif','No voy {a [trabajar]} mañana.','Je ne vais pas travailler demain.','trabajo|trabajando','Voy indique déjà qui parle. Après a, garde trabajar à l’infinitif.',['mañana no voy a trabajar'],['mañana no voy a trabajar']],
+    ['!avant','{[Te] voy a llamar} esta tarde.','Je vais t’appeler cet après-midi.','me|nos','Le pronom te peut venir avant voy. Autre possibilité, voy a llamarte.',['voy a llamarte esta tarde','esta tarde te voy a llamar','esta tarde voy a llamarte'],['voy a llamarte','voy a llamarte esta tarde','esta tarde te voy a llamar','esta tarde voy a llamarte']],
+    ['!fin','¿La mochila? Voy {a [comprarla]} mañana.','Le sac à dos ? Je vais l’acheter demain.','comprarlo|comprarlas','Mochila est féminin. Colle la à comprar ou dis la voy a comprar.',['la voy a comprar mañana','voy a comprarla mañana','la mochila la voy a comprar mañana'],['la voy a comprar mañana','voy a comprarla mañana','la mochila la voy a comprar mañana']]
   ])
 ];

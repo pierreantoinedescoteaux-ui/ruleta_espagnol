@@ -215,19 +215,21 @@ export function openGate(st, start, i, j) {
 }
 
 // Keep the original 24 rounds on their own route. This view only reads the
-// existing topic and conjugation records and opens their normal screens.
-import { unitPath, routeView } from './unit-path.js';
+// existing topic, conjugation and rule records and opens their normal screens.
+import { unitPath, routeView, returnStop } from './unit-path.js';
 import { topicArt } from './topic-art.js';
 
 const medals=['','Bronze','Argent','Or'];
-function unitButton(unit,next){
+function unitButton(unit,next,grammarOnly){
   const button=document.createElement('button');
   button.type='button';
   button.className='path-unit';
   button.dataset.path=unit.id;
+  button.dataset.kind=unit.kind;
   button.dataset.medal=unit.medal;
   button.setAttribute('aria-haspopup','dialog');
-  const art=unit.kind==='topic' && topicArt(unit.id);
+  const grammar=unit.kind==='grammar';
+  const art=grammar ? 'assets/topics/'+unit.art+'.webp' : unit.kind==='topic' && topicArt(unit.id);
   button.innerHTML='<span class="path-token" aria-hidden="true"></span><span class="path-label"></span><span class="path-arrow" aria-hidden="true">›</span>';
   const token=button.firstChild;
   if(art){
@@ -240,6 +242,12 @@ function unitButton(unit,next){
   }else token.innerHTML=icon('book');
   const label=button.querySelector('.path-label');
   label.textContent=unit.title;
+  if(grammar && !grammarOnly){
+    const kind=document.createElement('small');
+    kind.className='path-kind';
+    kind.textContent='Grammaire';
+    label.prepend(kind);
+  }
   if(unit.medal){
     const badge=document.createElement('small');
     badge.className='path-medal';
@@ -248,12 +256,20 @@ function unitButton(unit,next){
     token.append(badge);
   }
   let status=medals[unit.medal] || 'Sans médaille';
-  if(unit.progress){
-    const {done,seen,total,level}=unit.progress;
-    const part=level ? seen+' / '+total+' vus · '+medals[level] : done+' %';
+  if(unit.progress?.exchange){
     const note=document.createElement('small');
     note.className='path-progress';
-    note.textContent='En cours · '+part;
+    note.textContent='En situation · '+(unit.progress.weak?'à revoir':unit.progress.solo?'sans aide':'avec aide');
+    label.append(note);
+    status+=' · '+note.textContent;
+  }else if(unit.progress){
+    const {done,seen,total,level}=unit.progress;
+    const part=grammar ? done+' / '+total+' sans aide' :
+      level ? seen+' / '+total+' vus · '+medals[level] : done+' %';
+    const note=document.createElement('small');
+    note.className='path-progress';
+    note.textContent=grammar?part:'En cours · '+part;
+    if(grammar && unit.progress.weak)note.textContent+=' · '+unit.progress.weak+'\u00a0à\u00a0revoir';
     const meter=document.createElement('progress');
     meter.max=total;meter.value=seen ?? done;
     meter.setAttribute('aria-label',part);
@@ -261,7 +277,7 @@ function unitButton(unit,next){
     label.append(note);
     status+=' · '+note.textContent;
   }
-  button.setAttribute('aria-label',unit.title+' · '+status);
+  button.setAttribute('aria-label',(grammar?'Grammaire · ':'')+unit.title+' · '+status);
   if(next===unit)button.setAttribute('aria-current','step');
   return button;
 }
@@ -271,19 +287,23 @@ export function renderUnitMap(st,select,chooseTense,view){
   // repaint this view without triggering the router that normally moves it.
   const search=map.querySelector('#app-search');
   const rows=unitPath(st);
-  const {groups,next,shown}=routeView(rows,view.filter,view.omit);
+  const {groups,next:recommended,shown}=routeView(rows,view.filter,view.omit);
+  const pending=st.settings.ruleSession?.goal?.lesson;
+  const next=shown.find(unit=>unit.kind==='grammar' && unit.lesson===pending) ||
+    shown.find(unit=>unit.kind==='grammar' && unit.id===view.anchor && !unit.medal) || recommended;
   const current=next?.city ?? groups.findIndex(g=>g.units.length);
   const scores=groups.map((g,i)=>rows.some(r=>r.city===i && r.medal<3)?0:4);
   map.innerHTML=overview({current:Math.max(current,0)*4,scores},groups)+
     `<div class="map-head unit-head">
       <button id="map-top" aria-label="Revenir à la carte">↑ Carte</button>
-      <select name="map-filter" aria-label="Filtrer les unités"><option value="">Toutes</option><option value="topic">Thèmes</option><option value="skill">Conjugaison</option><option value="started">En cours</option><option value="new">Sans médaille</option><option value="unfinished">À finir</option><option value="gold">Or</option></select>
+      <select name="map-filter" aria-label="Filtrer les unités"><option value="">Toutes</option><option value="topic">Thèmes</option><option value="skill">Conjugaison</option><option value="grammar">Grammaire</option><option value="started">En cours</option><option value="new">Sans médaille</option><option value="unfinished">À finir</option><option value="gold">Or</option></select>
       <button id="map-resume">Suite ↓</button>
     </div>
     <details class="map-key"><summary>Mes médailles · ${rows.filter(r=>r.medal).length} / ${rows.length}</summary>
       <p>Une unité reprend tes résultats. Tu peux ouvrir chaque étape dans l’ordre de ton choix.</p>
       <p><b>Thèmes</b> · Bronze, Argent et Or suivent les niveaux validés.</p>
       <p><b>Verbes</b> · Bronze quand tu peux avancer, Argent après rappel de chaque personne, Or après mémorisation durable.</p>
+      <p><b>Grammaire</b> · Bronze après un exemple réussi sans aide, Argent pour la règle en autonomie, Or quand elle est ancrée.</p>
       <p>À finir regroupe les unités sans médaille d’or.</p>
     </details>`;
   if(search)map.querySelector('.atlas > div').append(search);
@@ -304,9 +324,10 @@ export function renderUnitMap(st,select,chooseTense,view){
     el.focus({preventScroll:true});
     el.scrollIntoView({block,behavior:'instant'});
   }
+  const grammarOnly=picker.values().length===1 && picker.matches('grammar');
   const targets=new Map();
   function add(parent,unit){
-    const button=unitButton(unit,next);
+    const button=unitButton(unit,next,grammarOnly);
     targets.set(unit.id,button);
     button.onclick=()=>{
       view.anchor=unit.id;
@@ -323,7 +344,7 @@ export function renderUnitMap(st,select,chooseTense,view){
     section.className='map-unit path-city';
     section.dataset.unit=i;
     const earned=group.main.filter(r=>r.medal).length;
-    const count=group.main.length ? earned+' / '+group.main.length+' médailles' : 'Autres verbes';
+    const count=group.main.length ? earned+' / '+group.main.length+(group.main.length===1?' médaille':' médailles') : 'Autres verbes';
     section.innerHTML=`<header tabindex="-1"><div><small>${i+1} / ${groups.length} · ${count}</small>
         <h2 lang="es">${cities[i][0]}</h2><b>${group.title}</b></div>${stamp(i,'unit-stamp')}</header>
         <div class="unit-road"></div>`;
@@ -343,12 +364,12 @@ export function renderUnitMap(st,select,chooseTense,view){
   if(!shown.length){
     const empty=document.createElement('p');
     empty.className='map-finish';
-    empty.textContent='¡Bravo! Toutes ces étapes sont faites.';
+    empty.textContent='Aucune étape avec ces filtres.';
     map.append(empty);
   }
   const end=document.createElement('div');
   end.className='route-tools';
-  end.innerHTML='<button id="map-tense">Choisir un temps</button><a class="route-swap" href="#rondes">24 rondes de grammaire ›</a>';
+  end.innerHTML='<button id="map-tense">Choisir un temps</button><a class="route-swap" href="#rondes">24 rondes de conjugaison ›</a>';
   map.append(end);
   end.firstChild.onclick=chooseTense;
   controls.querySelector('#map-top').onclick=()=>{
@@ -356,7 +377,11 @@ export function renderUnitMap(st,select,chooseTense,view){
     map.scrollIntoView({block:'start'});
   };
   const resume=controls.querySelector('#map-resume');
+  if(next && next!==recommended)resume.textContent='Reprendre';
   resume.disabled=!next;
   resume.onclick=()=>jump(targets.get(next.id));
-  if(view.anchor)jump(targets.get(view.anchor) || targets.get(next?.id) || picker.button);
+  if(view.anchor){
+    const stop=returnStop(rows,shown,view.anchor) || next;
+    jump(targets.get(stop?.id) || picker.button);
+  }
 }

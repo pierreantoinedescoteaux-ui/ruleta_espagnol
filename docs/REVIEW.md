@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.73.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.74.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -373,3 +373,10 @@ Each request counts once. Live means available in the installed release. Preview
 - **R200 · Live · One control** — Under Lexique → Mes acquis choose Les couleurs and tap Tout three times. Change one exception, preview, save and check it in Mes mots. Cycle the same row through ○, ✓, ✓✓, ∞ and back.
 - **R201 · Live · Meaning check** — Contrast *contar* and *contar hasta diez* through search. Mark one meaning, confirm the other is unchanged and try both independently. The [inventory](LEXICAL-REUSE.md) keeps seven early entries on hold and B1 in review.
 - **R202 · Live · Prepositions in use** — Open Règles → Grammaire en phrase → A, en ou de ? Get three responses right without hints. In the bonus try *Vengo a Cali* for « Je viens de Cali », compare the two meanings and retry with *Vengo de Cali*. Also try *Penser à, rêver de…* and check that a missed verb does not penalize a correct preposition.
+
+## Grammar on the path · 1.74.0
+
+- **R203 · Live · A second conversation** — Search for *me gusta*. Answer the first full reply independently. On another day, try a good series again and respond to the different question. Check the person and plural with *Me gustan las empanadas*.
+- **R204 · Live · Map and resume** — Filter Carte to Grammaire. Choose a question lesson, miss the first item, leave during the second and reopen from Accueil. Finish and check that the first error comes back in the retry.
+- **R205 · Live · Personal pace** — In Réglages → Apprentissage et rappels → Rythme et grammaire choose 65–85 and guided practice. Try two turns, switch to memory, then restore your previous preferences.
+- **R206 · Live · Find a rule** — Open Parler → Poser une question. Search *por vs para*, *quiz por para*, *de mémoire me gusta* and *dialogue se lo*. Check that the lesson or requested exercise opens directly.

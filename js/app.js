@@ -20,6 +20,8 @@ import { topicArt } from './topic-art.js';
 import { openWordReview, openFree, openExpress } from './free.js';
 import { sizeFor as passSize } from './guided-pass.js';
 import { openRules } from './rules.js';
+import { grammarPath } from './grammar-order.js';
+import { adaptiveRule } from './rule-engine.js';
 import { setupLookup } from './lookup.js';
 import { repairModel } from './repairs.js';
 import { setupGloss } from './gloss.js';
@@ -94,7 +96,11 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   function conversations(inShelf){
     const host=document.querySelector(inShelf?'.talk-links':'.all-talk');
     const rows=conversationShelves(st);
-    conversationMenu(host,inShelf?rows.slice(0,3):rows,id=>{
+    const situations=grammarPath.filter(l=>adaptiveRule(l) && (!inShelf || l.id==='questions'))
+      .map(l=>({rule:l.id,title:l.id==='questions'?'Poser une question':l.title,
+        art:'assets/topics/'+l.art+'.webp',terms:l.aliases.join(' ')}));
+    conversationMenu(host,[...(inShelf?rows.slice(0,3):rows),...situations],(id,rule)=>{
+      if(rule)return openRules(st,persist,rule);
       if(inShelf)shelf.close();
       openTopicById(id,st,persist,'talk');
     });
@@ -201,6 +207,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   const unitView={filter:'all',anchor:null};
   function showUnits(){
     renderUnitMap(st,unit=>{
+      if(unit.kind==='grammar')return openRules(st,persist,unit.lesson);
       if(unit.kind==='topic')return openTopicById(unit.id,st,persist);
       const plan=unit.irregular?verbPlan(st,unit.inf,unit.tense):regularPlan(unit.tense,false,unit.ending);
       openDrill(st, chosen=>startGame(false,null,null,{...chosen,fromMap:true}),{...plan,lesson:true});
@@ -238,7 +245,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   });
   const updateSearch = setupSearch({
     startTopic:(id,view)=>openTopicById(id,st,persist,view),
-    st,route,startCourse,startMeeting,startSession:sessions.open,startPath:()=>openPath(st,persist),startRules:id=>openRules(st,persist,id),startMemory:memory.open,startWords:memory.openWords,startPhrases:(id,mode)=>openPractice(id,st,persist,mode),startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
+    st,route,startCourse,startMeeting,startSession:sessions.open,startPath:()=>openPath(st,persist),startRules:(id,mode)=>openRules(st,persist,id,null,mode),startMemory:memory.open,startWords:memory.openWords,startPhrases:(id,mode)=>openPractice(id,st,persist,mode),startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
   });
 
   // Re-tapping the active Lexique tab returns to the category shelf.
@@ -308,7 +315,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     if (v === 'map') {
       if(location.hash==='#rondes')renderMap(st,startCourse,chooseTense,mapReturn);
       else showUnits();
-    } else if(v!=='play' && v!=='done')unitView.anchor=null;
+    } // Keep the map anchor with its filters while switching tabs.
     if (v !== 'play' && v !== 'done') mapReturn = null;
     updateSearch(v);
   }

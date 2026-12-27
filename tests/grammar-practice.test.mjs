@@ -16,7 +16,7 @@ function run(sequence,lesson=lessons[0],paceBand){
 }
 
 test('every pattern is reachable and both sizes of gap work with the same reviewed sentence',()=>{
-  assert.equal(lessons.length,11);
+  assert.equal(lessons.length,17);
   for(const lesson of lessons){
     assert.equal(lesson.items.length,lesson.id==="accords"?9:8);
     assert(lesson.topics.every(title=>topics.some(t=>t.title===title)));
@@ -107,9 +107,9 @@ import {adaptiveRule, finalExchange} from '../js/rule-engine.js';
 import {exchangeFor, otherReading} from '../js/grammar-use.js';
 import {gapError} from '../js/correction.js';
 
-test('all twelve shelf entries reach a distinct full reply, with help, retry and a safe pace switch',()=>{
+test('all eighteen shelf entries reach a distinct full reply, with help, retry and a safe pace switch',()=>{
   const shelf=allLessons.filter(adaptiveRule);
-  assert.equal(shelf.length,12);
+  assert.equal(shelf.length,18);
   for(const lesson of shelf){
     const round=ruleRound({},lesson);
     const solo=round.slice(1).map(t=>t.lesson);

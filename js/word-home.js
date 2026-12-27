@@ -56,9 +56,14 @@ export function conversationMenu(host,rows,open){
     const image=document.createElement('img');
     image.alt='';
     image.src=row.art;
-    button.dataset.say=row.id;
+    if(row.rule){
+      button.dataset.rule=row.rule;
+      if(row.rule!=='questions')button.dataset.searchOnly='';
+      button.dataset.terms=row.terms;
+      button.setAttribute('aria-description','Grammaire en phrase');
+    }else button.dataset.say=row.id;
     button.append(image,document.createTextNode(row.title));
-    button.onclick=()=>open(row.id);
+    button.onclick=()=>open(row.id,row.rule);
     host.append(button);
   }
 }

@@ -1,10 +1,12 @@
 import { accepts } from './filter-menu.js';
-// The map projects live topic awards and verb cells. Its positions are never
+// The map projects live topic, grammar and verb results. Its positions are never
 // written to a save. Existing catalog IDs stay stable as the route changes.
 import { focus, skillBoard } from './drill.js';
 import { mapTopics, topicEntry } from './topics.js';
 import { topicForms } from './verb-prep.js';
 import { verbProgress } from './verb-progress.js';
+import { grammarAfter, grammarPath } from './grammar-order.js';
+import { ruleStats } from './rule-engine.js';
 
 export const chapters = ['Premiers pas','Au quotidien','En ville','En mouvement','Récits','Projets'];
 // Base chapter, rank within it, preferred preparation. These are suggestions,
@@ -18,6 +20,11 @@ const sequence = [
   ['-ar|fut','-er|fut','-ir|fut','-ar|cond','-er|cond','-ir|cond','theme-1','theme-6','theme-8','theme-10','theme-7']
 ];
 const placement = new Map(sequence.flatMap((ids,city)=>ids.map((id,i)=>[id,city*100+i*4])));
+// Keep the original scores, including those assigned to new topics. Use
+// the gaps between stops so lesson placement never shifts another unit.
+for(const [anchor,...ids] of grammarAfter){
+  ids.forEach((id,i)=>placement.set('rule-'+id,placement.get(anchor)+i+1));
+}
 const after = {
   'theme-26':['theme-27'], 'theme-18':['theme-19'], run:['theme-19','theme-26'],
   'theme-29':['theme-20','run'], 'theme-17':['coffee'], 'theme-14':['coffee'],
@@ -26,7 +33,7 @@ const after = {
 };
 const cityForTense = {pres:0,irA:2,pret:4,impf:4,fut:5,cond:5};
 
-// Topics use their actual level. For a grammar skill the milestones are
+// Topics use their actual level. For a verb skill the milestones are
 // drill readiness, unaided production for all persons, and full retention.
 export function skillMedal(cell){
   if(cell.score===100)return 3;
@@ -94,17 +101,48 @@ export function unitPath(st){
       extra:irregular && !placement.has(id), medal:skillMedal(cell),
       title:(irregular?inf:family.toUpperCase())+' · '+focus[tense][0]});
   }
+  for(const lesson of grammarPath){
+    const stats=ruleStats(st,lesson);
+    // The first dot in the book indicates exposure. A miss or a guided
+    // answer starts the stop but cannot earn a medal.
+    const medal=stats.active?stats.level:0;
+    let progress=null;
+    if(stats.practiced && medal<3){
+      progress={done:stats.active,total:lesson.items.length,weak:stats.weak};
+    }else if(!stats.practiced){
+      // A learner can start directly in En situation. This is evidence of
+      // activity, but never substitute a reply for a graded rule example.
+      const replies=st.ruleProgress?.[lesson.id];
+      const reply=replies?.[lesson.id+'-rappel'] || replies?.[lesson.id+'-dialogo'];
+      if(reply?.tries)progress={exchange:true,weak:reply.weak,solo:!!reply.solo};
+    }
+    rows.push({id:'rule-'+lesson.id,kind:'grammar',lesson:lesson.id,
+      title:lesson.title,art:lesson.art,medal,progress});
+  }
   return orderUnits(rows);
 }
 
 export function routeView(rows,filter='all',omit=[]){
   const include=Array.isArray(filter)?filter:filter==='all'?[]:[filter];
   const shown=rows.filter(r=>accepts(key=>key==='new'?r.medal===0:key==='unfinished'?r.medal<3:
-    key==='started'?!!r.progress:key==='topic'||key==='skill'?r.kind===key:key==='gold' && r.medal===3,include,omit));
+    key==='started'?!!r.progress:key==='gold'?r.medal===3:r.kind===key,include,omit));
   const groups=chapters.map((title,i)=>{
     const units=shown.filter(r=>r.city===i);
     return {title,units,main:units.filter(r=>!r.extra),extra:units.filter(r=>r.extra)};
   });
   const next=shown.filter(r=>r.medal<3).sort((a,b)=>Number(!!a.extra)-Number(!!b.extra) || a.medal-b.medal)[0];
   return {groups,next,shown};
+}
+
+// Finishing a filtered stop can remove it from the list. Prefer a nearby
+// visible neighbour over jumping back to the start of the whole route.
+export function returnStop(rows,shown,id){
+  const index=rows.findIndex(r=>r.id===id);
+  if(index<0)return;
+  const visible=new Set(shown.map(r=>r.id));
+  for(let distance=0;distance<rows.length;distance++){
+    for(const row of [rows[index+distance],rows[index-distance]]){
+      if(row && visible.has(row.id) && !!row.extra===!!rows[index].extra)return row;
+    }
+  }
 }

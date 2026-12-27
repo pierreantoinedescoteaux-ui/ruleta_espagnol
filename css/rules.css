@@ -119,3 +119,13 @@
 @media(max-width:365px){#next-step img{width:42px;height:46px} #next-step b{font-size:17px}}
 .rule-family[data-group=usage]{background:#e4dafc;box-shadow:0 3px #b597de}
 .subject-home .rule-launch{margin:12px 0 4px;width:100%;background:#e4dafc;color:var(--plum)}
+
+.rule-room .rule-more{margin:8px 0 0;text-align:left}
+.rule-room .rule-more summary{font:900 17px Nunito,sans-serif;color:var(--teal);cursor:pointer;padding:14px 4px}
+.rule-room .rule-more[open] summary{margin-bottom:6px}
+.rule-room .rule-filter{display:block;width:100%;min-height:48px;border:2px solid #dacaba;border-radius:16px;padding:8px 12px;color:var(--plum);background:white;font:700 16px Nunito,sans-serif;margin:6px 0 12px}
+.rule-room .rule-filter::placeholder{color:#705c67}
+.rule-room :is(.rule-row,.quiz-label,.grammar-mix,.rule-caption)[hidden]{display:none}
+.rule-room .rule-heading h2{text-wrap:balance;line-height:1.12}
+.rule-room .rule-more .quiz-back{width:100%;margin:4px 0}
+.rule-room .rule-heading{display:flow-root}

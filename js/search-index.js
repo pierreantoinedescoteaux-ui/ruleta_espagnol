@@ -1,3 +1,4 @@
+import { grammarShortcut } from './grammar-order.js';
 import { journeys } from './journey-data.js';
 import { topicTitle } from './topic-art.js';
 import { lessons } from './rule-data.js';
@@ -42,8 +43,8 @@ add({kind:'path',title:'Parler à Cali',subtitle:'Rencontre · course · heure �
 add({kind:'memory',title:'Mémoire',subtitle:'Tous mes mots vus'},
   'mémoire|mots vus|mes mots vus|révision globale|réviser mes mots|memory|all seen words|repaso global','',7);
 
-add({kind:'rules',section:8,title:'Règles',subtitle:'Formation, constructions et contrastes'},
-  'règles|règles et astuces|rules|astuces|raccourcis|reglas|tips|trucs|hacks', '', 10);
+add({kind:'rules',section:8,title:'Règles',subtitle:'Grammaire · quiz, mémoire et dialogues'},
+  'règles|grammaire|grammar|règles et astuces|rules|astuces|raccourcis|reglas|tips|trucs|hacks', '', 10);
 for(const lesson of lessons)add({kind:'rules',lesson:lesson.id,title:lesson.title,subtitle:lesson.group},
   lesson.aliases.join('|'),lesson.summary,4);
 
@@ -103,7 +104,7 @@ places.forEach(place => {
 });
 
 for (const [hash, title, aliases] of [
-  ['#carte','Carte de Colombie','carte|aventure|parcours|map|adventure|leçons|grammaire|grammar'],
+  ['#carte','Carte de Colombie','carte|aventure|parcours|map|adventure|leçons'],
   ['#plaza','La plaza','plaza|situations|lieux|places'],
   ['#lexique','Lexique','vocabulaire|vocabulary|dictionary|dictionnaire|lexicon'],
   ['#erreurs','Mes erreurs','erreurs|mistakes|errors|fautes'],
@@ -363,11 +364,13 @@ function wordJump(results, text) {
 export function suggestions(query,cards) {
   const text = clean(query || '');
   if (!text) return [];
+  const rule=grammarShortcut(text);
+  if(rule?.mode)return [rule];
   const filtered = typedTopic(text);
   if (filtered) return [filtered];
   const results = ranked(query,cards);
   const jump = wordJump(results, text);
-  const shortlist = [];
+  const shortlist = rule?[rule]:[];
   const add = hit => {
     if (shortlist.length >= 4) return;
     // An exact word and its topic can share a book but open different views.

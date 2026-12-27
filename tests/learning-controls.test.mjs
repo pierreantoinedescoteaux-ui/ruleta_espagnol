@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { load, exportData, importData } from '../js/store.js';
-import { mixes, currentMix, learningSettings, intervals } from '../js/learning-policy.js';
+import { mixes, currentMix, learningSettings, intervals, pref, paceBounds, paceSteps, canOfferGrammarBonus } from '../js/learning-policy.js';
 import { reviewMix } from '../js/practice-plan.js';
 import { lessonBatch, wordLesson, recentRepair, lessonStage } from '../js/word-lesson.js';
 import { uniqueCards } from '../js/catalog.js';
@@ -11,7 +11,7 @@ import { drillDeck, reviewPlan } from '../js/drill.js';
 import { selectBatch } from '../js/guided-pass.js';
 import { placement } from '../js/word-start.js';
 import { placeWords } from '../js/memory.js';
-import { createFlow } from '../js/flow.js';
+import { createFlow, paceTracker, reviewFirst, stageSuggestion } from '../js/flow.js';
 import { recordWord, reviewDate, dueWords, wordStrength, evidenceFor, resting } from '../js/review.js';
 import { exampleLines } from '../js/group-practice.js';
 import { applyTurn, assessTurn } from '../js/flow-feedback.js';
@@ -200,5 +200,58 @@ test('correct French to Spanish target earns credit in a partially wrong sentenc
     assert.equal(evidenceFor(st,card).sentenceRun||0,Number(!assisted));
     assert.deepEqual(st.items,{});
     if(!assisted)assert.equal(row(st,find('volver')).errors,1);
+  }
+});
+
+test('all ordered pace pairs share the same validated thresholds, with old profiles and manual mode intact',()=>{
+  assert.deepEqual(paceSteps,[30,35,40,45,50,55,60,65,70,75,80,85,90,95]);
+  for(const lo of paceSteps)for(const hi of paceSteps){
+    const value=lo+'-'+hi;
+    assert.equal(pref({paceBand:value},'paceBand'),lo<hi ? value : '60-80');
+    assert.deepEqual(paceBounds(value),lo<hi ? [lo,hi] : [60,80]);
+  }
+  for(const band of ['50-70','60-80','60-90','off','65-85','30-95','90-95']){
+    for(const support of ['auto','guided','recall']){
+      const st=load();
+      Object.assign(st.settings,{paceBand:band,grammarSupport:support,grammarBonus:false});
+      const {settings}=copy(st);
+      assert.equal(settings.paceBand,band);
+      assert.equal(settings.grammarSupport,support);
+      assert.equal(settings.grammarBonus,false);
+      assert.equal(canOfferGrammarBonus(settings),band!=='off' && support!=='guided');
+      assert.equal(currentMix(settings),'balanced');
+    }
+  }
+  assert.equal(pref({},'grammarBonus'),true);
+  assert.equal(pref({},'grammarSupport'),'auto');
+  for(const paceBand of ['custom','','0-95','60-100','60-81','60-70-80',[60,80],null,0]){
+    const st=load();
+    Object.assign(st.settings,{paceBand,grammarSupport:'unexpected',grammarBonus:'false',recallGoal:90});
+    assert.deepEqual(learningSettings(copy(st).settings),{...learningSettings(),recallGoal:90});
+  }
+});
+
+test('custom pace changes actual review, stage and intake decisions only outside the band',()=>{
+  const band='65-75';
+  assert.equal(reviewFirst(65,100,band),false);
+  assert.equal(reviewFirst(64,100,band),true);
+  assert.equal(reviewFirst(64,100,'60-80'),false);
+  const suggestion=correct=>stageSuggestion({mode:'words',correct,total:8,distinct:8,band});
+  assert.equal(suggestion(6),'');
+  assert.equal(suggestion(7),'recall');
+  const step=(n,retry=false)=>{
+    const track=paceTracker();
+    const attempt=(solved,retry=false)=>track({mode:'words',pace:4,solved,retry,available:5,band:n});
+    const changes=[true,true,true,!retry,false].map(ok=>attempt(ok));
+    return retry?attempt(false,true):changes.at(-1);
+  };
+  assert.equal(step(band),7);
+  assert.equal(step('60-80'),undefined);
+  assert.equal(step(band,true),2);
+  assert.equal(step('off'),undefined);
+  assert.equal(step('off',true),undefined);
+  const track=paceTracker();
+  for(const key of [band,band,band,band,'60-80']){
+    assert.equal(track({mode:'words',pace:4,solved:true,available:5,band:key}),undefined);
   }
 });

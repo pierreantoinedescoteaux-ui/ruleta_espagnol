@@ -1,5 +1,7 @@
 # Learner decisions
 
+Expose inexpensive, meaningful learning preferences in grouped settings with sensible defaults. Keep the main path usable in one tap. Share the policy across screens, validate imported values, and test defaults, overrides and reset. Keep internal scoring details out of the way.
+
 - Prefer one cycling control to several buttons for the same adjustment. Apply the [familiarity sequence](ONE-CONTROL.md) everywhere, including first encounters and group placement. Preserve separate commands that have different effects.
 
 - Before adding any practice, identify what the learner needs to do in a real sentence. Use French contrasts, a worked choice, independent retrieval and a new transfer example. Teach placement in context for forms like *de* and *se*. Treat 60–80% as an adjustable support target. Give credit for identifiable supporting meanings the learner actually produces.

@@ -10,7 +10,7 @@ const icons = {
   session:'path',path:'path',rules:'lightbulb',mywords:'book-open',memory:'arrow-counter-clockwise',sounds:'speaker-high',free:'chats',venue:'path', section:'books', topic:'notebook', collection:'heart',
   unit:'compass', page:'map-trifold', verb:'clock-countdown', drill:'pencil', mode:'chats', roulette:'shuffle',
 };
-const suggested = ['émotions','gym','conjugaison','corps'].map(q=>suggestions(q)[0]);
+const suggested = ['émotions','gym','conjugaison','grammaire'].map(q=>suggestions(q)[0]);
 const layers = ['meeting','session','path','rules','sounds','verb','unit','drill'];
 
 // Store navigation only in session history. The search does not send a query
@@ -54,7 +54,7 @@ export function setupSearch({st,route,startMeeting,startSession,startPath,startR
     if(hit.kind==='meeting')startMeeting();
     else if(hit.kind==='session') startSession(hit.id,hit.stage);
     else if(hit.kind==='path') startPath();
-    else if (hit.kind==='rules') startRules(hit.lesson);
+    else if (hit.kind==='rules') startRules(hit.lesson,hit.mode);
     else if (hit.kind==='sounds') openSounds();
     else if (hit.kind==='verb') verbButton(hit.inf,{card:hit.card,tense:hit.tense,person:hit.person}).click();
     else if (hit.kind==='drill') openDrill(st,startDrill,hit);

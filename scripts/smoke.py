@@ -2403,8 +2403,11 @@ def seguir(page,url):
     exit_subject(page)
     more_activities(page)
     page.click('#rules-open')
+    page.click('.rule-more summary')
     page.click('[data-group="context"]')
-    page.get_by_role('button',name='Voir les choix',exact=True).click()
+    aid=page.get_by_role('button',name='Voir les choix',exact=True)
+    if aid.is_visible():
+        aid.click()
     page.locator('.rule-room .quiz-choices button').first.click()
     page.wait_for_selector('.rule-room .rule-result')
     page.click('.rule-room header [aria-label=Fermer]')
@@ -2665,6 +2668,7 @@ def puentes(page,url):
 
     more_activities(page)
     page.click('#rules-open')
+    page.click('.rule-more summary')
     page.click('.rule-family[data-group=context]')
     assert page.locator('.rule-progress').get_attribute('max')=='8'
     page.click('.rule-room header [aria-label=Fermer]')
@@ -2768,6 +2772,7 @@ def claves(page,url):
             modal.locator('.quiz-next').click()
         assert 'En autonomie' in modal.inner_text()
         modal.get_by_role('button',name='Toutes les règles',exact=True).click()
+    modal.locator('.rule-more summary').click()
     modal.locator('.rule-mix').click()
     modal.locator('.rule-tools button').first.click()
     modal.locator('.rule-pass').click()
@@ -2776,6 +2781,7 @@ def claves(page,url):
     more_activities(page)
     page.click('#rules-open')
     assert modal.locator('.rule-vocab').count()==1
+    modal.locator('.rule-more summary').click()
     modal.locator('.rule-vocab').click()
     page.wait_for_selector('.free-round .flow-compose[aria-pressed=true]')
     page.click('.free-round header [aria-label=Fermer]')
@@ -3688,6 +3694,9 @@ def unit_routes(page,url):
         if(item.kind==='skill'){
           if(dialog.id!=='drill'||dialog.querySelector('h2').textContent!==item.title||!dialog.querySelector('.wall .go'))
             throw Error('Incorrect lesson '+item.id);
+        }else if(item.kind==='grammar'){
+          if(!dialog.querySelector('.rule-start') || dialog.querySelector('.rule-heading h2')?.textContent!==item.title)
+            throw Error('Incorrect rule '+item.id);
         }else if(!dialog.querySelector('.lobby-start')||!dialog.querySelector('header strong').textContent.includes(item.title)){
           throw Error('Incorrect topic '+item.id);
         }
@@ -5118,8 +5127,15 @@ def simple_routes(page,url):
         assert current['topicBookmarks']['run']==saved['topicBookmarks']['run']
     exit_subject(page)
     page.click('#speaking')
-    assert page.locator('.talk-links button:visible').count()==3
+    assert page.locator('.talk-links [data-say]:visible').count()==3
+    page.click('.talk-links [data-rule=questions]')
+    assert 'Qué, cuál' in page.inner_text('.rule-heading')
+    page.click('.rule-room header [aria-label=Fermer]')
     page.click('#speech-shelf a[href="#plaza"]')
+    page.fill('#talk-search','questions')
+    assert page.is_visible('.all-talk [data-rule=questions]')
+    page.fill('#talk-search','me gusta')
+    assert page.is_visible('.all-talk [data-rule=gustar]')
     page.fill('#talk-search','emotions')
     assert page.is_visible('.all-talk [data-say=feel]')
     page.fill('#talk-search','inconnuuu')
@@ -5635,7 +5651,7 @@ def grammar_practice(page,url):
         more_activities(page)
         page.click('#rules-open')
         page.click('.rule-family[data-group=usage]')
-        assert page.locator('.rule-row').count()==12
+        assert page.locator('.rule-row').count()==18
     grammar()
     room=page.locator('.rule-room')
     room.locator('[data-lesson=lieux]').click()
@@ -5761,6 +5777,7 @@ def grammar_exchange(page,url):
     room.get_by_role('button',name='Toutes les règles').click()
     room.locator('.rule-family[data-group=usage]').click()
     room.locator('[data-lesson=lieux]').click()
+    room.locator('.rule-more summary').click()
     room.locator('.rule-exchange').click()
     assert '¿De dónde vienes?' in room.inner_text()
     page.reload()
@@ -5768,7 +5785,119 @@ def grammar_exchange(page,url):
     assert record['solo']==record['guided']==record['misses']==1 and not record['weak']
 
 
-CHECKS = [mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def grammar_path(page,url):
+    page.set_viewport_size({'width':330,'height':705})
+    page.goto(url+'#carte')
+    page.evaluate("""localStorage['ruleta.v1']=JSON.stringify({settings:{
+                   autoMic:false,autoplay:false,advanceSeconds:0}})""")
+    page.reload()
+    practice_filter(page,'map-filter','grammar')
+    assert page.locator('.path-unit').count()==23
+    stop='[data-path=rule-questions]'
+    page.click(stop)
+    page.click('.rule-start')
+    page.click('.rule-pass')
+    page.click('.rule-room .quiz-next')
+    before=page.inner_text('.rule-question')
+    page.click('.rule-room header [aria-label=Fermer]')
+    page.wait_for_selector(stop+':focus .path-progress')
+    page.click('#tabs [data-v=home]')
+    page.click('#tabs [data-v=map]')
+    page.wait_for_selector(stop+'[aria-current=step]:focus')
+    page.click('#tabs [data-v=home]')
+    page.reload()
+    page.click('#next-step')
+    assert '2 / 5' in page.inner_text('.rule-room header')
+    assert before==page.inner_text('.rule-question')
+    for i in range(4):
+        page.click('.rule-pass')
+        page.click('.rule-room .quiz-next')
+    assert '5' in page.inner_text('.rule-retry')
+    page.click('.rule-retry')
+    page.click('.rule-pass')
+    page.reload()
+    page.click('#next-step')
+    assert '2 / 5' in page.inner_text('.rule-room header')
+    assert page.inner_text('.rule-question')==before
+    rows=page.evaluate("Object.values(JSON.parse(localStorage['ruleta.v1']).ruleProgress.questions)")
+    assert sum(r['tries'] for r in rows)==6
+    page.click('.rule-room header [aria-label=Fermer]')
+    page.click('#app-search')
+    page.fill('#global-query','por vs para')
+    page.locator('#search-content button').first.click()
+    assert 'Por ou para' in page.inner_text('.rule-heading')
+    page.click('.rule-more summary')
+    page.click('.rule-more [data-mode=guided]')
+    for _ in range(2):
+        page.locator('.rule-room .quiz-choices button').first.click()
+        page.click('.rule-room .quiz-next')
+    assert page.locator('.rule-room [data-stage=choice]').count()==1
+    page.click('.rule-room header [aria-label=Fermer]')
+    page.wait_for_selector('#global-query')
+    page.fill('#global-query','de mémoire me gusta')
+    page.locator('#search-content button').first.click()
+    page.wait_for_selector('.rule-room [data-stage=recall]')
+    page.click('.rule-room header [aria-label=Fermer]')
+    page.wait_for_selector('#global-query')
+    page.fill('#global-query','dialogue se lo')
+    page.locator('#search-content button').first.click()
+    page.wait_for_selector('.rule-room [data-stage=exchange]')
+    assert page.locator('.rule-room').evaluate('d=>d.scrollWidth<=d.clientWidth+1')
+    page.click('.rule-room header [aria-label=Fermer]')
+    page.wait_for_selector('#global-query')
+    page.fill('#global-query','quiz ser vs estar')
+    page.locator('#search-content button').first.click()
+    page.wait_for_selector('.rule-guide')
+    assert 'están' in page.inner_text('.rule-guide')
+    assert page.locator('.rule-room .quiz-choices button').count()==3
+
+
+def grammar_settings(page,url):
+    page.set_viewport_size({'width':320,'height':685})
+    page.goto(url+'#reglages')
+    page.click('[aria-controls=prefs-learning]:visible')
+    page.click('.pace-options > summary')
+    page.locator('.pace-options').evaluate('p=>p.scrollIntoView({block:"center"})')
+    def pref(k):
+     return page.evaluate("key=>JSON.parse(localStorage['ruleta.v1']).settings[key]",k)
+    page.select_option('#pace-low','65')
+    assert page.input_value('[data-k=paceBand]')=='65-80'
+    assert pref('paceBand')=='65-80'
+    page.select_option('#pace-high','85')
+    assert page.input_value('[data-k=paceBand]')=='65-85'
+    assert page.locator('#pace-high option[value="65"]').evaluate('option=>option.disabled')
+    assert page.locator('#pace-low option[value="90"]').evaluate('option=>option.disabled')
+    assert page.is_checked('[data-k=grammarBonus]')
+    page.uncheck('[data-k=grammarBonus]')
+    assert not pref('grammarBonus')
+    page.select_option('[data-k=grammarSupport]','guided')
+    assert not page.is_visible('[data-k=grammarBonus]')
+    page.locator('.pace-options').evaluate('p=>p.scrollIntoView({block:"center"})')
+    page.select_option('[data-k=paceBand]','off')
+    assert not page.is_visible('#pace-low')
+    page.click('#learning-undo')
+    assert page.input_value('[data-k=paceBand]')=='65-85'
+    page.click('#learning-reset')
+    assert pref('paceBand')=='60-80' and pref('grammarBonus') and pref('grammarSupport')=='auto'
+    page.click('#learning-undo')
+    page.reload()
+    page.click('#tabs [data-v=lexicon]')
+    page.click('.word-placement:visible')
+    page.click('.word-start .quick-gear')
+    page.click('#quick-settings [aria-controls=prefs-learning]')
+    page.click('.pace-options > summary')
+    assert page.input_value('#pace-low')=='65' and page.input_value('#pace-high')=='85'
+    assert not page.is_checked('[data-k=grammarBonus]')
+    assert page.input_value('[data-k=grammarSupport]')=='guided'
+    page.select_option('[data-k=grammarSupport]','recall')
+    page.check('[data-k=grammarBonus]')
+    page.select_option('[data-k=paceBand]','60-90')
+    assert pref('paceBand')=='60-90' and pref('grammarSupport')=='recall' and pref('grammarBonus')
+    assert page.locator('.learning-options').evaluate('p=>p.scrollWidth<=p.clientWidth+1')
+    assert page.locator('.learning-options select').evaluate_all('xs=>xs.filter(x=>x.clientWidth>0).every(x=>x.scrollWidth<=x.clientWidth+1)')
+
+
+CHECKS = [grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

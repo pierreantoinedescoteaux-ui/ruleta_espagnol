@@ -81,3 +81,9 @@ dialog header button.quick-gear {padding:0; flex:none; display:grid; place-items
 .learning-options .mix-actions {display:flex;align-items:center;justify-content:space-between;gap:8px}
 .learning-options .mix-actions button {background:transparent;font:800 14px Nunito,sans-serif;color:var(--mute);min-height:46px;padding:4px 0;border:0}
 .learning-options #learning-undo {color:var(--teal-ink)}
+.learning-options #pace-limits {
+  padding:1px 12px; background:light-dark(#e1f3ee,#254340); border-radius:13px;
+  margin-bottom:8px;
+}
+.learning-options #pace-limits label+label {border-top:1px solid var(--line)}
+.learning-options #pace-limits label {min-height:44px}

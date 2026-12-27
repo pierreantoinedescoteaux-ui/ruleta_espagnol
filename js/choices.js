@@ -22,8 +22,9 @@ export function filterTiles(search,host,empty){
         section.hidden=true;
         continue;
       }
-      const title=fold((section?.textContent || '')+' '+tile.textContent);
-      tile.hidden=!parts.every(word=>title.includes(word));
+      const title=fold((section?.textContent || '')+' '+tile.textContent+' '+(tile.dataset.terms || ''));
+      tile.hidden=tile.hasAttribute('data-search-only') && !search.value.trim() ||
+        !parts.every(word=>title.includes(word));
       if(!tile.hidden){
         if(section)section.hidden=false;
         count++;

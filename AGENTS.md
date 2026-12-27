@@ -1,5 +1,7 @@
 # Instructions for AI assistants working on this repo
 
+Expose inexpensive, meaningful learning preferences in grouped settings with sensible defaults. Keep the main path usable in one tap. Share the policy across screens, validate imported values, and test defaults, overrides and reset. Keep internal scoring details out of the way.
+
 Use one visible control for a short, ordered set of mutually exclusive states when the current state and the next action stay obvious. Make each tap reversible and accessible. Check related screens, filtered rows and automatic transitions before hiding an action. See [design](docs/DESIGN.md#everyday-controls).
 
 For every new learning task, first identify the decision the learner needs to make, the likely French interference, the right exercise and what an answer actually proves. Check a different transfer example. See [grammar practice](docs/GRAMMAR-PRACTICE.md).

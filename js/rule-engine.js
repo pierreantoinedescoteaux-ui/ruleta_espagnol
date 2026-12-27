@@ -1,6 +1,6 @@
 // Evidence belongs to one transfer task, independent of vocabulary and XP.
 import { checkWord, evidenceFor, reviewPriority } from './review.js';
-import { paceBounds } from './learning-policy.js';
+import { paceBounds, pref, canOfferGrammarBonus } from './learning-policy.js';
 import { exchangeFor } from './grammar-use.js';
 import { ruleWord } from './rule-words.js';
 
@@ -35,12 +35,23 @@ export const adaptiveRule=lesson=>lesson.type==='usage' || lesson.id==='para';
 
 // An exchange is a separate opportunity. Never let it fill in a gap's score,
 // extend a retry loop, or interrupt a learner who needs more support.
-export function finalExchange(st,round,independent){
+function allowBonus(settings){
+  return canOfferGrammarBonus(settings) && pref(settings,'grammarBonus');
+}
+export function conversationTask(st,lesson,day){
+  const first=exchangeFor(lesson);
+  if(!first)return;
+  const row=st.ruleProgress?.[lesson.id]?.[first.item.id];
+  // The second reply changes the context. Never count it on the same day.
+  if(day && row?.solo && !row.weak && row.days.some(d=>d<day))return exchangeFor(lesson,'later');
+  return first;
+}
+export function finalExchange(st,round,independent,day){
   const band=st.settings?.paceBand;
-  if(band==='off' || round.some(t=>t.retry || t.item.partner) || independent.length<2)return;
+  if(!allowBonus(st.settings) || round.some(t=>t.retry || t.item.partner) || independent.length<2)return;
   const [low]=paceBounds(band);
   if(100*independent.length<low*round.filter(t=>!t.guided).length)return;
-  const options=[...new Set(independent.filter(adaptiveRule))].map(exchangeFor).filter(Boolean);
+  const options=[...new Set(independent.filter(adaptiveRule))].map(l=>conversationTask(st,l,day)).filter(Boolean);
   const score=({item,lesson})=>{
     const row=st.ruleProgress?.[lesson.id]?.[item.id];
     return row?.weak?-1:row?.tries || 0;
@@ -53,7 +64,9 @@ export function finalExchange(st,round,independent){
 export function grammarTurn(st,task){
   const {item,lesson,guided,retry}=task;
   if(item.partner)return {stage:'exchange',item:{...item,answer:item.es,accept:item.replies}};
-  if(!adaptiveRule(lesson))return {stage:'normal',item};
+  const support=task.mode && task.mode!=='auto'?task.mode:pref(st.settings,'grammarSupport');
+  if(!retry && support==='guided')return {stage:'choice',item};
+  if(!adaptiveRule(lesson))return {stage:support==='recall'?'recall':'normal',item};
   const rows=st.ruleProgress?.[lesson.id];
   const recent=history(rows);
   const band=st.settings?.paceBand;
@@ -62,7 +75,7 @@ export function grammarTurn(st,task){
   const adapt=band!=='off' && !retry;
   // A successful guided answer always gets a chance to transfer.
   const lastGuided=Object.values(rows || {}).some(row=>row.scaffold);
-  if(guided || (adapt && (recent.length===5 && pct<low || recent.length<5 && recent.endsWith('00')) && !lastGuided))return {stage:'choice',item};
+  if(support==='auto' && (guided || (adapt && (recent.length===5 && pct<low || recent.length<5 && recent.endsWith('00')) && !lastGuided)))return {stage:'choice',item};
   if(adapt && recent.length>=3 && pct>high && !rows[item.id]?.weak){
     return {stage:'phrase',item:{...item,...item.transfer}};
   }
@@ -117,7 +130,7 @@ export function ruleStats(st,lesson) {
   const rows=st.ruleProgress?.[lesson.id]||{};
   const practiced=lesson.items.filter(i=>rows[i.id]?.tries);
   const active=practiced.filter(i=>rows[i.id].solo && !rows[i.id].weak);
-  const weak=practiced.filter(i=>rows[i.id].weak).length+Number(st.settings?.paceBand!=='off' && !!rows[lesson.id+'-dialogo']?.weak);
+  const weak=practiced.filter(i=>rows[i.id].weak).length+(allowBonus(st.settings)?['-dialogo','-rappel'].filter(key=>rows[lesson.id+key]?.weak).length:0);
   const bases=new Set(active.map(i=>i.base || i.id));
   const days=new Set(active.flatMap(i=>rows[i.id].days));
   const applies=bases.size>=2 && active.some(i=>i.kind==='regular');
@@ -171,7 +184,7 @@ export function ruleRound(st,lesson,rand=Math.random,size=5) {
     const guided=!index && (lesson.type==='usage' ? !stats.practiced :
       !stats.active && !rows[item.id]?.weak);
     items.splice(items.indexOf(item),1);
-    order.push({lesson,item,guided});
+    order.push({lesson,item,guided:pref(st.settings,'grammarSupport')==='recall'?false:guided});
   }
   return order;
 }

@@ -1,3 +1,7 @@
+// Keep a single value for persistence, the pace tracker and grammar. Two
+// selectors cannot create a reversed, equal or unsupported pair.
+export const paceSteps=Array.from({length:14},(_,i)=>30+5*i);
+const bands=new Set(['60-80',...paceSteps.flatMap((lo,i)=>paceSteps.slice(i+1).map(hi=>lo+'-'+hi))]);
 // The first value is the current default. A damaged backup can only reset
 // the affected field. These are preferences, never earned learning evidence.
 const choices={
@@ -8,7 +12,8 @@ const choices={
   recallNew:[2,1,3], recallKnown:[1,0,2,3], recallMastered:[0,1,2,3],
   reviewChoices:[1,2,3], reviewMisses:[2,3,4], reviewSentences:[2,1,3,0],
   reviewFresh:[60,0,40,80], reviewShare:[25,0,10,50,75],
-  choiceGoal:[80,70,90], recallGoal:[75,60,90], paceBand:['60-80','50-70','60-90','off']
+  choiceGoal:[80,70,90], recallGoal:[75,60,90], paceBand:[...bands,'off'],
+  grammarSupport:['auto','guided','recall'], grammarBonus:[true,false]
 };
 export function pref(settings,key){
   const value=settings?.[key],allowed=choices[key];
@@ -34,8 +39,13 @@ export function currentMix(settings){
   return Object.keys(mixes).find(id=>Object.entries(mixes[id]).every(([key,v])=>pref(settings,key)===v)) || 'custom';
 }
 
+// Eligibility of the current mode only. Keep the switch accessible when
+// an eligible learner has opted out and wants to turn it back on.
+export function canOfferGrammarBonus(settings){
+  return pref(settings,'paceBand')!=='off' && pref(settings,'grammarSupport')!=='guided';
+}
+
 export function paceBounds(band){
-  if(band==='50-70')return [50,70];
-  if(band==='60-90')return [60,90];
-  return [60,80];
+  // Manual pace still uses the standard lower bound for review advice.
+  return bands.has(band) ? band.split('-').map(Number) : [60,80];
 }

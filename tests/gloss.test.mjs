@@ -135,3 +135,15 @@ test('an invitation to come closer differs from seeing someone, and passing a nu
   assert.match(read('¿Me pasas tu número?','pasas').lines[0],/tu me donnes/);
   assert.match(read('Pasas por el parque.','pasas').lines[0],/passer/);
 });
+
+test('grammar decisions have the right reading without stealing a verb or a pronoun',()=>{
+  for(const [text,word,fr] of [
+    ['Aquí se vive bien.','se',/^on ·/],['Se alquilan dos casas.','se',/^on ·/],
+    ['Se lo mandé.','se',/le lui/],['No quiero nada.','nada',/^rien$/],
+    ['Ana nada en el río.','nada',/^nadar/],['Camino tan rápido como tú.','como',/^que ·/],
+    ['Como pan.','como',/^comer/],['Todavía no tengo el boleto.','todavía',/pas encore/],
+    ['Ya no vivo aquí.','ya',/plus/],['Vamos a correr.','a',/futur proche/],
+    ['El agua está fría.','fría',/froide/],['Hay que reservar.','que',/il faut/]
+  ])assert.match(read(text,word,text==='Vamos a correr.'?6:undefined).lines[0],fr,text);
+  for(const place of ['Cali','Santander'])assert.doesNotMatch(read('Voy a '+place+'.','a').lines[0],/futur/);
+});

@@ -69,7 +69,7 @@
       <button id="search-back" aria-label="Retour" type="button">‹</button>
       <label>
         <svg aria-hidden="true"><use href="assets/symbols.svg#magnifying-glass"/></svg>
-        <input type="search" id="global-query" placeholder="Thème, lieu ou verbe…" aria-label="Chercher un thème, un lieu ou un verbe" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <input type="search" id="global-query" placeholder="Thème, verbe, règle…" aria-label="Chercher un thème, un lieu, un verbe ou une règle" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
       </label>
     </form>
   </header>
@@ -126,7 +126,7 @@
       <button id="speaking" aria-haspopup="dialog"><img alt="" src="assets/topics/meet.webp"><b>Parler</b></button>
     </nav>
     <details id="more-paths" class="pick-tools">
-      <summary>Autres activités</summary>
+      <summary>Règles et autres activités</summary>
     <div id="memory" role="group" aria-label="Mémoire">
       <button id="my-words" aria-haspopup="dialog">
         <svg aria-hidden="true" width="22" height="22"><use href="assets/symbols.svg#book-open"/></svg>Mes mots
@@ -404,10 +404,27 @@
         <label>Arrêter les rappels après<select data-k="autoRest"><option value="0">Jamais</option><option value="3">3 réussites</option><option value="5">5 réussites</option><option value="8">8 réussites</option></select></label>
         <p>Seuls les rappels dus réussis de suite sans aide comptent, à partir de cette version. Pour choisir les mots, utilise ∞ dans Mes acquis. Ils restent dans les phrases et reviennent en cas d’erreur.</p>
       </details>
-      <details class="pick-tools pace-options"><summary>Passage au rappel et aux phrases</summary>
-      <label>Parcours · choix → mémoire<select data-k="choiceGoal"><option value="70">70 %</option><option value="80">80 %</option><option value="90">90 %</option></select></label>
-      <label>Parcours · mémoire → dialogue<select data-k="recallGoal"><option value="60">60 %</option><option value="75">75 %</option><option value="90">90 %</option></select></label>
-      <label>Rythme adaptatif<select data-k="paceBand"><option value="50-70">50–70 %</option><option value="60-80">60–80 %</option><option value="60-90">60–90 %</option><option value="off">Manuel</option></select></label>
+      <details class="pick-tools pace-options"><summary>Rythme et grammaire</summary>
+        <label>Rythme adaptatif<select data-k="paceBand" aria-describedby="pace-preview">
+          <option value="50-70">50–70 %</option><option value="60-80">60–80 %</option>
+          <option value="60-90">60–90 %</option><option id="pace-custom" hidden></option>
+          <option value="off">Manuel</option>
+        </select></label>
+        <div id="pace-limits">
+          <label>Ralentir sous<select id="pace-low"></select></label>
+          <label>Accélérer au-delà de<select id="pace-high"></select></label>
+        </div>
+        <p id="pace-preview" role="status"></p>
+        <label>Grammaire<select data-k="grammarSupport" aria-describedby="grammar-preview">
+          <option value="auto">Automatique</option><option value="guided">Avec choix</option>
+          <option value="recall">De mémoire</option>
+        </select></label>
+        <p id="grammar-preview" role="status"></p>
+        <label>Proposer un mini-dialogue<input type="checkbox" role="switch" data-k="grammarBonus"></label>
+      </details>
+      <details class="pick-tools route-options"><summary>Passage au rappel et aux phrases</summary>
+        <label>Parcours · choix → mémoire<select data-k="choiceGoal"><option value="70">70 %</option><option value="80">80 %</option><option value="90">90 %</option></select></label>
+        <label>Parcours · mémoire → dialogue<select data-k="recallGoal"><option value="60">60 %</option><option value="75">75 %</option><option value="90">90 %</option></select></label>
 
         <label>Révision · choix réussis avant rappel<select data-k="reviewChoices"><option>1</option><option>2</option><option>3</option></select></label>
         <label>Retour aux choix après<select data-k="reviewMisses"><option value="2">2 erreurs</option><option value="3">3 erreurs</option><option value="4">4 erreurs</option></select></label>
@@ -458,7 +475,7 @@
     </div>
     <p id="save-msg" role="status" class="sub"></p>
     <div id="feedback-settings"></div>
-    <p class="release">Ruleta · Rumbo · 1.73.0</p>
+    <p class="release">Ruleta · Rumbo · 1.74.0</p>
   </div>
 </section>
 
