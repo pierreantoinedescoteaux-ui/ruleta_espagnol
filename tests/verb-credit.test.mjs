@@ -15,7 +15,11 @@ import { keyFor } from '../js/stars.js';
 function mastered(){
   const st=load();
   for(const inf of ['llegar','hablar'])for(let f=0;f<5;f++){
-    grade(st,inf+'|pres|'+f,3).recallDays=['2026-01-01','2026-01-02'];
+    // These two days of prior practice must precede the answer under test.
+    // Ten synchronous grades can otherwise share a millisecond with it.
+    const prior=grade(st,inf+'|pres|'+f,3);
+    prior.recallDays=['2026-01-01','2026-01-02'];
+    prior.s=Date.UTC(2026,0,2);
   }
   const v=resolveVerb('llegar'), card=verbSense(st,v);
   recordWord(st,card,'recalled');
@@ -57,6 +61,7 @@ test('the requested verb at a different person, tense, or with an incorrect endi
   assert.equal(frenchMiss(st,{...turn,tense:'irA'},{typed:'voy a hablar'}),'word');
   assert.equal(frenchMiss(st,{...turn,tense:'irA'},{typed:'vas a llegar'}),undefined);
   scoreRoulette(st,turn,0);
+  assert.ok(st.items[turn.key].s>st.items['hablar|pres|0'].s);
   assert.equal(verbReadiness(st,'hablar','pres').score,94);
   assert.deepEqual(mistakes(st).forms.map(f=>f.key),[turn.key]);
   assert.deepEqual(mistakes(st).words,[]);

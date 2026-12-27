@@ -337,7 +337,7 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Recall settings · 1.67.0
 
-- **R185 · Live · Rappels par mot** — In Réglages → Pratique, set Sans coche to 3 and ✓ to 0. Open Mots and mark one new word ✓ and another ✓✓. In the lesson menu change ✓✓ to 2. Confirm the counts on the same preview. After correct answers the unmarked words need three recalls after choices, ✓ skips and ✓✓ needs two. Reopen to verify the settings. Try a guided unit and Sens des verbes, then restore 2 / 1 / 0.
+- **R185 · Live · Rappels par mot** — In Réglages → Apprentissage et rappels → Rappels à la découverte, set Sans coche to 3 and ✓ to 0. Open Mots and mark one new word ✓ and another ✓✓. In the lesson menu change ✓✓ to 2. Confirm the counts on the same preview. After correct answers the unmarked words need three recalls after choices, ✓ skips and ✓✓ needs two. Reopen to verify the settings. Try a guided unit and Sens des verbes, then restore 2 / 1 / 0.
 
 ## Verb suggestions · 1.68.0
 
@@ -346,7 +346,7 @@ Each request counts once. Live means available in the installed release. Preview
 ## Vocabulary placement · 1.69.0
 
 - **R187 · Live · Mes acquis by group** — Open Lexique → Indiquer mes acquis. Mark Les couleurs ✓✓, leave morado blank and add Adjectif ✓ under Par type. Check the exception, preview, save and undo. Try the same tool from a unit book. Check that Home can move beyond a completely marked unit.
-- **R188 · Live · Optional pause for ✓✓** — Enable the pause in Réglages → Pratique → Rappels par mot. Mark numbers ✓✓ and a less certain colour ✓. Check only the second returns on schedule. An actual miss should reopen practice even for a paused number.
+- **R188 · Live · Optional pause for ✓✓** — Enable the pause in Réglages → Apprentissage et rappels → Espacer les révisions. Mark numbers ✓✓ and a less certain colour ✓. Check only the second returns on schedule. An actual miss should reopen practice even for a paused number.
 - **R189 · Live · Keep my place** — In Mes mots filter seen words to scores below 50%, use Voir plus, then check several words. More rows should move into reach at the same height, with earlier pages still loaded.
 - **R190 · Live · Lexique tiles** — Scroll to the last four categories in dark mode. Check their labels, tap each, return and try each of the four Thèmes croisés below them.
 

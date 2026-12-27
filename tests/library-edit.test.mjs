@@ -111,6 +111,8 @@ test('undo changes only placement and respects a newer manual decision or real a
   recordWord(st,machine,'miss',now);
   const misses=structuredClone(st.wordReview);
   const batch=placeWords(st,[water,run,happy,machine],'mastered',now);
+  const planned=reviewDate(st,run,now);
+  assert.equal(planned,new Date(2026,2,12).getTime());
   observe(st,water,'shown',now+10);
   observe(st,happy,'known',now+10);
   recordWord(st,run,'recalled',now+20);
@@ -119,7 +121,16 @@ test('undo changes only placement and respects a newer manual decision or real a
   assert.equal(evidenceFor(st,happy).known,true);
   assert.ok(!evidenceFor(st,happy).mastered);
   assert.ok(sprintReady(st,run));
+  // Since 1.71 an early answer earns recall credit without cancelling
+  // the longer placement delay. Undo must preserve both.
+  assert.equal(evidenceFor(st,run).knownDue,planned);
+  assert.equal(reviewDate(st,run),planned);
+  assert.equal(evidenceFor(st,run).wordRun,1);
+  assert.equal(st.wordReview[keyFor(run)].streak,undefined);
+  assert.equal(st.wordReview[keyFor(run)].last,now+20);
+  recordWord(st,run,'recalled',planned);
   assert.equal(evidenceFor(st,run).knownDue,undefined);
+  assert.equal(st.wordReview[keyFor(run)].streak,1);
   assert.deepEqual(st.wordReview[keyFor(machine)],misses[keyFor(machine)]);
   assert.ok(evidenceFor(st,machine).missed);
   assert.throws(()=>placeWords(st,[water],'invalid'),RangeError);
