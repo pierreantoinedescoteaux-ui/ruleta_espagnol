@@ -1,6 +1,6 @@
 # Resume Ruleta
 
-**[Rumbo 1.76.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R209–210](REVIEW.md#curriculum-placement--1760) · App `ea53c22`. [Full run](test-runs/2026-12-27T062414Z-full.md) passed 163 code suites and 103 mobile browser flows. [Verification and recovery](DELIVERY.md#rumbo--1760).
+**[Rumbo 1.77.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R211–215](REVIEW.md#practice-flow--1770) · App `5cf283e`. [Full run](test-runs/2026-12-27T172436Z-full.md) passed 165 code suites and 104 mobile browser flows. [Practice changes and review](FEEDBACK-177.md). Check delayed recall and path handoff before tuning these defaults again.
 
 **Next import** · [Check automatic placement](CURRICULUM-PLACEMENT.md) with `node scripts/unit-path.mjs --unit <id>`. All 249 stops and 2,720 book placements have been checked. Keep starter lists for reviewed dialogue roles. Continue from the [lexical review](LEXICAL-REUSE.md) for the next content decision.
 

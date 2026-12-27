@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R211–215 phone check.** [Follow a completed unit](REVIEW.md#practice-flow--1770), compare a self-selected book with the map and check a difficult colour several days later. For future work evaluate exact-form synonym practice separately from ordinary meaning recall. Audit transfer complexity before extending the shared dialogue templates. The earlier bus visibility question is settled. Keep it off by default.
+
 **R209–210 phone check.** Compare a familiar book with its prior tiers and medals, then follow the menu and object pronoun sequences in En ville. Confirm that the new chapter order works for a returning learner as well as a beginner.
 
 **R207–208 phone check.** [La chiva](TOUR.md) runs alongside XP practice. Take a word lesson to Cartagena, attach the drum, and listen to a night line later. Check whether the lane is enjoyable or distracting on a real phone. Hold extra routes and currencies until then.

@@ -1,5 +1,7 @@
 # Learner decisions
 
+- Preserve one progress bar as the default. Prefer one confirmation with editable per-word decisions. Credit independent supporting words and keep future difficulty separate from today’s success. Continue according to how practice began. [Examples](FEEDBACK-177.md).
+
 Expose inexpensive, meaningful learning preferences in grouped settings with sensible defaults. Keep the main path usable in one tap. Share the policy across screens, validate imported values, and test defaults, overrides and reset. Keep internal scoring details out of the way.
 
 - Prefer one cycling control to several buttons for the same adjustment. Apply the [familiarity sequence](ONE-CONTROL.md) everywhere, including first encounters and group placement. Preserve separate commands that have different effects.

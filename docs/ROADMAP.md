@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.77.0 · R211–215** · [Finishing a unit](FEEDBACK-177.md). Observe delayed recall on a difficult word and the handoff from a completed unit. Leave the bus optional. The next dialogue expansion should start with a missing practical situation and verify that the higher tiers change what the learner has to say.
+
 **1.76.0 · R209–210** · [Automatic placement](CURRICULUM-PLACEMENT.md) for tiers, grammar and map chapters. During the next real content wave inspect prerequisite order and the first 20 words of each new book before adjusting any scoring weights.
 
 **1.75.0 · R207–208** · [A trip during practice](TOUR.md). The painted chiva carries souvenirs through the six existing cities. Before building another region, check how often the bus draws attention away from an answer, whether the first stop arrives at a satisfying time and whether a second circuit is worth replaying.
