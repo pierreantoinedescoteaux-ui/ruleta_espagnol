@@ -31,7 +31,7 @@ test('subtitle rank, form length and bilingual identities when there is no curat
   assert.ok(cardScore(card('la casa'))<cardScore(card('la casa al final de la calle')));
   assert.ok(cardScore(card('yo'))<cardScore(card('sinrango')));
   const bank=card('el banco','B1','le banc'),money=card('el banco','A1','la banque');
-  const p=progression({id:'new',items:[bank,money,bank,...set('A1',24)]},load());
+  const p=progression({id:'theme-999',items:[bank,money,bank,...set('A1',24)]},load());
   assert.ok(p.rankOf(money)<p.rankOf(bank));
   p.explore(3);
   assert.equal(p.scope().cards.length,26);
@@ -102,5 +102,15 @@ test('optional levels and preparation IDs pass through both compilers without ch
     delete group.bands;
     group.after=[id];
     assert.throws(find,/preparation/);
+  }
+});
+
+test('a borrowed dialogue subset keeps the reviewed order while a full unit ranks the same items',()=>{
+  const items=[...set('B1',2),...set('A1',2)];
+  for(const id of ['facet-category-Oiseaux','mine:','session']){
+    assert.deepEqual(progression({id,items},load()).scope().cards,items.slice(0,2));
+  }
+  for(const id of ['theme-999','collection-new']){
+    assert.deepEqual(progression({id,items},load()).scope().cards,items.slice(2));
   }
 });

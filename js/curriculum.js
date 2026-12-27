@@ -41,6 +41,10 @@ export function syllabus(pack,lead,sizes){
     return true;
   });
   const fixed=unique(first);
+  // A facet, private filter or ad hoc practice set borrows a topic's
+  // dialogue roles. Re-ranking its small pool can remove the only replies.
+  const unit=/^theme-\d+$|^collection-/.test(pack.id) || pack.frames || Object.hasOwn(reviewed,pack.id);
+  if(!unit)return [...fixed,...unique(pack.items)].map(keyFor);
   const n=Object.hasOwn(reviewed,pack.id)?reviewed[pack.id]:0;
   const previous=unique(pack.items.slice(0,n));
   const additions=unique(pack.items.slice(n));
