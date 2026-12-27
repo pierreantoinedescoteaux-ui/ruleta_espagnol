@@ -93,11 +93,11 @@ test('a returning learner keeps the old Bronze syllabus and earned medal across 
 });
 
 for(const n of [14,31]){
-  const p=pack(n),definitions=scenariosFor(p.id);
+  const p=pack(n),definitions=scenariosFor(p.id).filter(d=>!d.task);
   test(p.title+' · follow recall into a named dialogue and resume the actual choice',()=>{
     const st=load(),progress=progression(p,st);
     const {production}=brief({title:p.title,kind:'situation',keywords:[],goal:'Acheter et rectifier.'});
-    assert.equal(production.scenarios.length,3);
+    assert.equal(production.scenarios.length,scenariosFor(p.id).length);
     assert.equal(production.cached,true);
     assert.deepEqual(production.uncovered,[]);
     assert.deepEqual(definitions.map(d=>d.steps.length),[2,4,6]);
@@ -224,8 +224,8 @@ for(const i of [19,20]){
   test(group.title+' · translated examples, search, targeted practice and independent review use the same meanings',()=>{
     const st=load(), course=progression(group,st);
     assert.equal(incoming.length,12);
-    assert.equal(allows(group,group.items,'talk'),false);
-    assert.deepEqual(scenariosFor(group.id),[]);
+    assert.ok(allows(group,group.items,'talk'));
+    assert.equal(scenariosFor(group.id).filter(d=>d.task).length,6);
     assert.equal(unitPath(st).filter(u=>u.id===group.id).length,1);
     const route=i===19?'Corps et mouvement':'Ciel et météo';
     assert.equal(suggestions(route)[0].collection,'category-'+route);
@@ -254,8 +254,12 @@ for(const i of [19,20]){
     const first=incoming.slice(0,4);
     const flow=createFlow(group.id,st,{cards:first,level:1},group);
     const follow=flow.followUp('recall',first);
-    assert.equal(follow.mode,'full');
-    assert.deepEqual(follow.cards,first);
+    if(follow.mode==='talk'){
+      assert.ok(follow.scenario.allowed.every(i=>first.includes(follow.scenario.slots.x[i].source)));
+    }else{
+      assert.equal(follow.mode,'full');
+      assert.deepEqual(follow.cards,first);
+    }
     for(const c of first)observe(st,c,'seen');
     assert.equal(sprintAvailability(incoming,st).timed,false);
     for(const c of first)observe(st,c,'recalled');

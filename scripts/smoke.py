@@ -3173,6 +3173,41 @@ def verb_wall(page,url):
     assert page.is_hidden('.book-related')
 
 
+def task_dialogues(page,url):
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+      settings:{mode:'type',autoMic:false,autoplay:false,sound:false,advanceSeconds:0}})""")
+    page.goto(url)
+    page.click('[data-free=theme-26]')
+    page.click('.lobby-talk')
+    for level in [1,2,3]:
+        choices=page.locator(f'.scenario-list [data-tier="{level}"] .scenario-entry')
+        assert choices.count()==3
+        assert choices.evaluate_all('els=>els.every(el=>el.scrollWidth<=el.clientWidth+1)')
+    choose_scenario(page,'theme-26-task-compromise')
+    def turn():
+        return page.inner_text('.exchange-current .exchange-prompt')
+    def pick(index):
+        page.click('.exchange-choices-toggle')
+        page.locator('.exchange-options .exchange-option').nth(index).click()
+    assert 'descansar' in turn()
+    pick(0)
+    assert 'mañana' in turn()
+    pick(1)
+    midway=turn()
+    assert 'descansar' in midway
+    page.reload()
+    page.click('[data-free=theme-26]')
+    assert 'Bronze' in page.inner_text('.lobby-start')
+    page.click('.lobby-talk')
+    saved=page.locator('.scenario-list [data-scenario=theme-26-task-compromise]')
+    assert 'Reprendre' in saved.inner_text()
+    saved.click()
+    assert turn()==midway
+    pick(0)
+    assert 'Ana' in turn()
+    pick(1)
+    page.wait_for_selector('.exchange-reply')
+
 def enlaces(page,url):
     page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
       settings:{mode:'type',autoMic:false,autoplay:false,sound:false,advanceSeconds:0}})""")
@@ -3180,7 +3215,8 @@ def enlaces(page,url):
     page.click('[data-free=theme-26]')
     assert 'Choisir un itinéraire · 4 fiches' in page.inner_text('[data-relation=categories]')
     page.click('.lobby-type[data-type=scenarios]')
-    assert page.locator('.tier-book .scenario-entry').count()==3
+    assert page.locator('.tier-book .scenario-entry').count()==9
+    assert page.locator('.tier-book [data-scenario^=theme-26-task-]').count()==6
     assert 'Vocabulaire lié' in page.inner_text('.book-links')
     page.click('.tier-book header button[aria-label=Fermer]')
     page.click('.lobby-talk')
@@ -6145,7 +6181,7 @@ def unit_finish(page,url):
     assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).topicProgress['theme-27'].earned===1")
 
 
-CHECKS = [unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+CHECKS = [task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

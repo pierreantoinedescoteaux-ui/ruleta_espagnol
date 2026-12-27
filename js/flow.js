@@ -7,7 +7,8 @@ import { lastExample, rememberExample, varySentence } from './example-rotation.j
 import { varyDistance, knownCombination } from './measures.js';
 import { paces, defaultPace, validPace } from './levels.js';
 import { packs } from './free-data.js';
-import { scenariosFor } from './scenario-engine.js';
+import { scenariosFor, scopedTask } from './scenario-engine.js';
+import { suggestScenario } from './scenario-progress.js';
 import { talkWords, bestStory } from './exchange.js';
 import { offersFocus } from './intent.js';
 import { examples, variations } from './free-engine.js';
@@ -116,7 +117,20 @@ export function createFlow(id, st, options={}, customPack=null) {
   // Keep manual Mix and social exchanges on their existing planners.
   const recipes=customPack && !customPack.reviewOnly && !customPack.practiceItems
     ? scenariosFor(id).filter(d=>d.focusSlot) : [];
-  const recipe=()=>level ? recipes.find(d=>d.level===level) : recipes.at(-1);
+  function recipe(targets){
+    if(!recipes.length)return;
+    const keys=new Set(scope.map(keyFor));
+    const ready=recipes.filter(d=>!level || d.level===level)
+      .map(d=>scopedTask(d,c=>keys.has(keyFor(c)))).filter(Boolean);
+    if(!targets)return ready[0];
+    const wanted=new Set(targets.map(keyFor));
+    const matching=ready.filter(d=>d.slots[d.focusSlot].some(({source},i)=>
+      (!d.allowed || d.allowed.includes(i)) && wanted.has(keyFor(source))));
+    // Keep an authored task first on its original route. Let subsequent
+    // rounds surface other purposes that genuinely exercise the same cue.
+    const available=level?matching:matching.filter(d=>d.level===Math.max(...matching.map(m=>m.level)));
+    return available.length?suggestScenario(st,available):undefined;
+  }
   const offered=new Set();
   let mixTurn=0, introduced=0, relatedUsed=false, fasterRequested=false, later, pending;
   const presented=new Set(), intake=new Map();
@@ -422,10 +436,10 @@ export function createFlow(id, st, options={}, customPack=null) {
     if(!practiced.length)return;
     if(mode==='words')return {mode:'recall',cards:practiced};
     if(mode==='recall' || mode==='full'){
-      const def=recipe();
+      const def=recipe(practiced);
       if(def){
         const slot=def.slots[def.focusSlot];
-        const hits=practiced.map(c=>slot.findIndex(o=>keyFor(o.source)===keyFor(c))).filter(i=>i>=0);
+        const hits=practiced.map(c=>slot.findIndex((o,i)=>(!def.allowed || def.allowed.includes(i)) && keyFor(o.source)===keyFor(c))).filter(i=>i>=0);
         if(hits.length){
           const forced={[def.focusSlot]:hits[0]};
           if(hits.length>1)forced[def.focusSlot+'2']=hits[1];

@@ -28,10 +28,13 @@ test('import uses the exact meaning and respects explicit personal categories af
   const meanings=lookup('loro').filter(c=>c.es==='loro');
   const bird=meanings.find(c=>c.fr==='Perroquet');
   assert.deepEqual(enrichmentFor(bird).path,['Nature','Animaux','Oiseaux']);
-  assert.deepEqual(enrichmentFor(bird).slots,['wildlife']);
+  const birdSlots=enrichmentFor(bird).slots;
+  assert.ok(birdSlots.includes('wildlife'));
+  assert.equal(birdSlots.filter(k=>k.startsWith('theme-21-task-')).length,6);
   const leg=enrichmentFor(lookup('pierna').find(c=>c.fr==='Jambe'));
   assert.deepEqual(leg.contexts.sort(),['run','theme-18']);
-  assert.deepEqual(leg.slots.sort(),['run-pain:part','theme-18-pain:part']);
+  assert.deepEqual(leg.slots.filter(k=>!k.includes('-task-')).sort(),['run-pain:part','theme-18-pain:part']);
+  assert.equal(leg.slots.filter(k=>k.startsWith('theme-19-task-')).length,6);
   for(const other of meanings.filter(c=>c!==bird))assert.notEqual(categoryHint(other),'Oiseaux');
   assert.equal(enrichmentFor({...bird,pos:'Verbe'}),undefined);
   const vulture=lookup('buitre')[0];

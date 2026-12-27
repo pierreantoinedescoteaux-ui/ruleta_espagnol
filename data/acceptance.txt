@@ -284,3 +284,6 @@ R212 accepted-answers context-attribution flow-feedback strength review @continu
 R213 guided-pass word-lesson pace learning-controls @guided_pass @guided_retry @guided_checks @word_learning
 R214 continuity levels unit-path next-step @unit_finish @unit_routes @next_level
 R215 dialogue-availability verb-prep exchange-ui @enlaces @ritmo @brujula @next_level
+R216 accepted-answers dialogue-tasks exchange-ui @meaning_answers
+R217 nearby discovery @enlaces
+R218 dialogue-tasks dialogue-availability scenario-engine content-batch metadata @task_dialogues @enlaces

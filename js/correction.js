@@ -166,9 +166,11 @@ export function sentenceVariant(st,row,answer,card,helped){
   if(!row?.fr || !answer || row.es===answer)return helped;
   const plain=s=>' '+s.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' ';
   const given=plain(answer),model=plain(row.es);
-  if(!variants(row.es,row.fr).some(v=>plain(v)===given))return helped;
+  const bound=row.bindings?.filter(({forms})=>forms?.some(v=>given.includes(plain(v))));
+  const slot=bound?.length && row.alternatives?.some(v=>plain(v)===given);
+  if(!slot && !variants(row.es,row.fr).some(v=>plain(v)===given))return helped;
   const exclude=new Set(helped);
-  const before=sentenceCards(st,row.es,{support:row.support});
+  const before=slot ? bound.map(b=>b.source) : sentenceCards(st,row.es,{support:row.support});
   if(card && !row.inf)before.push(card);
   if(generalShoes(row.es,row.fr))before.push({es:'los tenis',fr:'les chaussures'});
   const after=sentenceCards(st,answer);

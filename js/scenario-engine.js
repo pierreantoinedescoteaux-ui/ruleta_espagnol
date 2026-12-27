@@ -8,8 +8,29 @@ import { prepareExchange } from './verb-prep.js';
 
 const definitions=goals.flatMap(({pack,scenarios})=>scenarios.map(s=>({...s,pack})));
 
+import { facets } from './taxonomy.js';
+import { keyFor } from './stars.js';
+
+// Keep the original indices for bookmarks even when an earlier tier or a
+// narrower book excludes a term. A category is a route into a reviewed
+// task, never permission to feed the task every word in the category.
+export function scopedTask(def,eligible){
+  if(!def.task)return def;
+  const pool=def.slots[def.focusSlot];
+  const allowed=(def.allowed || pool.map((_,i)=>i)).filter(i=>eligible(pool[i].source));
+  return allowed.length<2?null:{...def,allowed};
+}
+const categories=new Map(facets.filter(f=>f.field==='category').map(f=>['facet-'+f.id,f]));
+const derived=new Map();
 export function scenariosFor(packId) {
-  return definitions.filter(d=>d.pack===packId);
+  const group=categories.get(packId);
+  if(!group)return definitions.filter(d=>d.pack===packId);
+  if(!derived.has(packId)){
+    const keys=new Set(group.items.map(keyFor));
+    const matches=definitions.filter(d=>d.task).map(d=>scopedTask(d,c=>keys.has(keyFor(c)))).filter(Boolean);
+    derived.set(packId,matches.map(d=>({...d,id:packId+'-'+d.id,pack:packId})));
+  }
+  return [...derived.get(packId)];
 }
 
 // Prefer a weak meaning without repeating the previous lead fact. With
@@ -33,7 +54,12 @@ function sampler({previous,indices:restore,random=Math.random,weight=()=>1}) {
     const n=weight(item.key || item.es,item.key && item.key!==item.es ? undefined : item.fr);
     return Number.isFinite(n) && n>0 ? n : 1;
   }
-  function pair(key,pool) {
+  function pair(key,pool,allowed) {
+    if(allowed){
+      const skip=pool.map((_,i)=>i).filter(i=>!allowed.includes(i));
+      const first=draw(key,pool,skip,priority);
+      return [first,draw(key+'2',pool,[...skip,indices[key]],priority)];
+    }
     const skipOld=pool.length>=4 && !restore;
     const first=draw(key,pool,skipOld?[previous?.[key+'2']]:[],priority);
     const skip=[indices[key]];
@@ -55,7 +81,7 @@ const fill=(text,language,facts)=>text.replace(/\{(\w+)\}/g,(_,key)=>{
 const normalize=s=>s.normalize().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 function render(v,facts) {
   const es=fill(v.es,'es',facts);
-  const fr=fill(v.fr,'fr',facts).replace(/\bde (?=un\b)/gu,'d’');
+  const fr=fill(v.fr,'fr',facts).replace(/\bde (?=[aeiouéèêî])/gu,'d’');
   const labels=new Map();
   for(const template of [v.es,...(v.alternatives || [])]){
     const resolved=fill(template,'es',facts);
@@ -70,7 +96,14 @@ function render(v,facts) {
     }
   }
   labels.delete(normalize(es));
-  return line(es,fr,...labels.values());
+  const option=line(es,fr,...labels.values());
+  // Tie contractions and inflected colours to their source only inside
+  // this approved reply. Never infer that every "roja" means this card.
+  for(const [,key] of v.es.matchAll(/\{(\w+)\}/g)){
+    const value=facts[key];
+    if(value?.binding)(option.bindings??=[]).push(value.binding);
+  }
+  return option;
 }
 
 // Draw every slot and phrasing before turn one. Tapping help, an invalid
@@ -79,7 +112,7 @@ export function generateScenario(def,options={}) {
   const {draw,pair,indices,priority}=sampler(options);
   const facts={};
   for (const [key,pool] of Object.entries(def.slots)) {
-    const [first,other]=pair(key,pool);
+    const [first,other]=pair(key,pool,key===def.focusSlot?def.allowed:null);
     if(first.variants){
       // A landmark can take several relations. Never offer both choices
       // at the same landmark, even if a single noun has high priority.
@@ -130,7 +163,7 @@ export function generateScenario(def,options={}) {
   }
   const forms=turns.flat().map(t=>t.grammar).filter((g,i,a)=>g && a.findIndex(v=>
     v && v.inf===g.inf && v.person===g.person && v.tense===g.tense)===i);
-  const pack=packs.find(p=>p.id===def.pack) || sources.find(s=>s.id===def.pack)?.group;
+  const pack=categories.get(def.pack) || packs.find(p=>p.id===def.pack) || sources.find(s=>s.id===def.pack)?.group;
   const {scene}=prepareExchange(()=>exchangeSequence(conversation({...facts}),{pack,level:def.level}));
   // The two branches can need the same noun inside different sentences.
   // Include just the realized forms in preparation, never unused synonyms.

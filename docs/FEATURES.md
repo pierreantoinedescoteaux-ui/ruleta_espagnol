@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Rumbo 1.77.1** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Rumbo 1.78.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -412,3 +412,9 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R213. Refill guided lessons as words are placed, respect the chosen question budget and change the rotation within the lesson. Move each word through recognition, unaided retrieval and available context. Preserve unfinished rounds across a reload and a change of length.
 - R214. Carry global ability into Bronze and show earned rims. A path lesson can continue ahead or fill a gap. A manual visit can continue in its unit. Keep the two routes distinct and allow a later deliberate review for higher medals.
 - R215. List playable conversations including duration. Show actionable missing vocabulary and forms before speaking, with independent placement and hint attribution. Offer limited guided dialogue continuation and elective replays.
+
+## Conversation choices and related vocabulary · 1.78.0
+
+- R216. Accept reviewed alternatives on the right bilingual prompts. Keep contrasts, hinted words and a verbatim recall separate. Apply reviewed substitutions to compatible replies.
+- R217. Use offline bilingual neighbours for useful connections in the lexicon and unit books. Preserve earlier theme options and keep discovery separate from accepted answers.
+- R218. Offer several purposes per medal in compatible topics. Vary actors, actions, objects, agreement and outcomes with exact bindings. Keep specialist entries, category boundaries, resume, assisted credit and the next suggestion consistent.

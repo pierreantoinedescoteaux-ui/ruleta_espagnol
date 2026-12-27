@@ -1,11 +1,11 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.77.1';
+const VERSION = 'ruleta-v1.78.0';
 const FILES = [
   'js/tour.js','js/chiva.js','css/tour.css',
   'assets/tour/coffee.webp','assets/tour/drum.webp','assets/tour/flowers.webp','assets/tour/guitar.webp','assets/tour/laguna.webp','assets/tour/macaw.webp','assets/tour/mango.webp','assets/tour/maracas.webp','assets/tour/pitaya.webp',
   'js/souvenirs.js','js/postcards.js','js/voyage.js','css/voyage.css',
   'assets/salento.webp','assets/medellin.webp','assets/cartagena.webp','assets/velitas.webp',
-  'js/meaning-map.js','js/word-links.js','css/word-links.css',
+  'js/meaning-map.js','js/nearby-data.js','js/word-links.js','css/word-links.css',
   'js/independent.js','js/independent-ui.js','js/competencies.js','js/verb-uses.js','css/independent.css',
   'js/category-slots.js','js/order-goals.js','js/batch-registry.js','js/content-batches.js','js/learning-batches.js','js/foundation-batches.js','js/bronze-goals.js','js/phrase-variants.js','js/accepted-answers.js','js/independent-cases.js','assets/topics/market.webp',
   'js/camino.js','assets/sounds/camino.mp3','assets/sounds/calma.mp3','assets/sounds/carrera.mp3',
@@ -13,7 +13,7 @@ const FILES = [
   'js/feedback.js','css/feedback.css',
   'js/adaptive-review.js','js/part-practice.js',
   'js/similar.js','js/word-home.js','js/word-parts.js','js/guided-pass.js','js/practice-plan.js','js/answer-parts.js','js/verb-attribution.js','js/measures.js',
-  'js/dictionary-forms.js','js/metadata-enrichment.js','js/topic-study.js','js/topic-lobby.js','js/topic-view.js','js/connections.js','css/connections.css','js/scenario-progress.js','js/scenario-data.js','js/scenario-engine.js','css/topic-lobby.css','css/topic-study.css',
+  'js/dictionary-forms.js','js/metadata-enrichment.js','js/topic-study.js','js/topic-lobby.js','js/topic-view.js','js/connections.js','css/connections.css','js/scenario-progress.js','js/dialogue-tasks.js','js/dialogue-domains.js','js/scenario-data.js','js/scenario-engine.js','css/topic-lobby.css','css/topic-study.css',
   'js/meeting.js','js/meeting-engine.js','js/verb-progress.js','js/roulette-recall.js','js/verb-wall.js','js/verb-start.js','js/related-books.js','js/verb-prep.js','js/sense-context.js','js/sentence-memory.js','js/sentence-terms.js',
   'js/journey-data.js','js/journey.js','js/journey-ui.js','css/journey.css',
   'js/coach.js','js/coach-ui.js','js/blocks.js','css/coach.css',

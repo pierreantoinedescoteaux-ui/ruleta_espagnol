@@ -53,6 +53,78 @@ test('Neutral prompts admit variants. Regional, register, grammar and alternate 
   }
 });
 
+test('A reviewed neighbour keeps the sense, qualifiers, agreement, timing and speaker',()=>{
+  for(const [es,answer,wrong] of [
+    ['ir andando','ir a pie','ir en taxi'],
+    ['navegar por la red','navegar por internet','conectar a internet'],
+    ['el aguacate','la palta','el palta'],
+    ['la tarjeta de estudiante','el carné de estudiante','el carné de identidad'],
+    ['el pasaje de avión','el boleto de avión','el boleto de bus'],
+    ['los ojos marrones','los ojos cafés','los ojos azules'],
+    ['cansada','fatigada','fatigado'],
+    ['ricos','deliciosos','delicioso'],
+    ['los domingos','cada domingo','el domingo'],
+    ['antes del almuerzo','antes de almorzar','después de almorzar'],
+    ['todavía no','aún no','aún'],
+    ['no te quiero preocupar','no quiero inquietarte','no quiero inquietarme'],
+    ['la asistencia','el soporte técnico','la ayuda']
+  ]){
+    const c=card(es);
+    assert.ok(recall(c,answer).equivalent,es);
+    assert.ok(!recall(c,wrong).right,es+' → '+wrong);
+  }
+  // A neutral prompt can accept a regional expression without weakening
+  // the corresponding request for a particular country or register.
+  for(const [neutral,specific] of [
+    ['el dinero','la plata'],['tomar el metro','coger el metro'],
+    ['la lista de compras','la lista de la compra'],['los ojos marrones','los ojos cafés']
+  ]){
+    assert.ok(recall(card(neutral),specific).equivalent,neutral);
+    assert.ok(!recall(card(specific),neutral).right,specific);
+  }
+  assert.deepEqual(variants('plata','Argent'),[]);
+  assert.deepEqual(variants('encantado','Enchanté'),[]);
+  assert.ok(!recall(card('aprender'),'enseñar').right);
+});
+
+test('Only the produced meaning receives recall after a reviewed replacement',()=>{
+  for(const [es,said,transfer] of [
+    ['ir a pie','ir andando',true],['ir andando','ir a pie',true],
+    ['el sitio','el lugar',true],['la exmujer','la exesposa',true],
+    ['la cuadra','la manzana',false],['el periódico','el diario',false],
+    ['mostrar','enseñar',false],['la manera','la forma',false]
+  ]){
+    const c=card(es),other=card(said),st=load(),task={type:'recall',card:c};
+    assert.equal(applyTurn(st,task,assessTurn(task,said)),'right',es);
+    const restored=importData(exportData(st));
+    assert.equal(evidenceFor(restored,c).synonym,said,es);
+    assert.ok(!evidenceFor(restored,c).recalled,es);
+    assert.equal(!!evidenceFor(restored,other).recalled,transfer,said);
+    if(!transfer)assert.ok(!recall(other,es).right,said);
+  }
+});
+
+test('A sentence preserves the speaker, object, gender and time even when a verb or noun changes',()=>{
+  const c=card('mostrar'),row={es:c.example,fr:c.translation,answer:c.es},st=load();
+  const task={type:'full',card:c,row};
+  const answer='¿Me puedes enseñar la foto?';
+  assert.equal(applyTurn(st,task,assessTurn(task,answer,st)),'right');
+  assert.equal(evidenceFor(st,c).synonym,'enseñar');
+  assert.deepEqual(evidenceFor(st,card('enseñar')),{});
+  for(const wrong of ['¿Te puedo enseñar la foto?','¿Me puedes enseñar el ejemplo?','¿Me podías enseñar la foto?'])
+    assert.ok(!assessTurn(task,wrong).right,wrong);
+  assert.deepEqual(variants('Quiero enseñar español.','Je veux enseigner l’espagnol.'),[]);
+  assert.deepEqual(variants('Voy a tomar el tren.','Je vais prendre le train en Espagne.'),[]);
+  assert.deepEqual(variants('Quiero tomar el tren.','Je veux prendre le métro.'),[]);
+  const options=[
+    {es:'Estoy cansada después del viaje.',fr:'Je suis fatiguée après le voyage.'},
+    {es:'Estoy cansada antes del viaje.',fr:'Je suis fatiguée avant le voyage.'}
+  ];
+  assert.equal(matchIntent({options},'Estoy fatigada después del viaje.'),0);
+  assert.equal(matchIntent({options},'Estoy fatigada antes del viaje.'),1);
+  assert.equal(matchIntent({options},'Estoy fatigado antes del viaje.'),-1);
+});
+
 test('A correct alternative counts once, transfers to the produced sense only and survives export',()=>{
   for(const assisted of [false,true]){
     const st=load(),c=card('el carro'),other=card('el coche'),t={type:'recall',card:c};
@@ -118,7 +190,7 @@ test('Every licensed vocabulary card and example works through the real grader, 
       }
     }
   }
-  assert.ok(words>=128 && prompts.size>=200);
+  assert.ok(words>=390 && prompts.size>=350);
   for(const [es,fr] of entries)for(const answer of acceptedWords(es,fr)){
     assert.ok(recall({es,fr},answer).equivalent,es+' '+fr);
   }

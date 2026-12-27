@@ -7,7 +7,7 @@ import { sentenceCards, contextWeights } from './sentence-memory.js';
 import { createExchange } from './exchange.js';
 import { socialExchange, socialRoles } from './social.js';
 import { prepareExchange } from './verb-prep.js';
-import { scenariosFor, generateScenario } from './scenario-engine.js';
+import { scenariosFor, generateScenario, scopedTask } from './scenario-engine.js';
 import { scenarioStatus, suggestScenario, previousDraw, startScenario, finishScenario, scenarioWeight } from './scenario-progress.js';
 
 export const metals=['En plus','Bronze','Argent','Or'];
@@ -18,7 +18,10 @@ const chapters={
 };
 export function dialogueList(pack,progress){
   if(pack.reviewOnly || pack.practiceItems)return [];
-  const defs=scenariosFor(pack.id);
+  const defs=scenariosFor(pack.id).map(d=>scopedTask(d,c=>{
+    const rank=progress.rankOf(c);
+    return rank>0 && rank<=d.level;
+  })).filter(Boolean);
   for(const [index,title] of (chapters[pack.id] || []).entries()){
     defs.push({id:pack.id+'-chapter-'+index,title,level:index+1,chapter:index,pack:pack.id});
   }
@@ -31,7 +34,7 @@ export function dialogueList(pack,progress){
       if(scope.length>=2)defs.push({id:pack.id+'-'+role.key+'-'+level,level,title,role,scope,pack:pack.id});
     }
   }
-  return defs;
+  return [...defs.filter(d=>!d.task),...defs.filter(d=>d.task)];
 }
 
 export function topicGroups(pack,st,progress,defs=dialogueList(pack,progress)){

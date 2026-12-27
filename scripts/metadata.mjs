@@ -33,7 +33,7 @@ function matchKey(es,fr,pos){
   }
   return JSON.stringify([es,fr,pos]);
 }
-import { paths as parents, senseFor, topicGraph } from '../js/connections.js';
+import { paths as parents, senseFor, topicGraph, sources } from '../js/connections.js';
 
 function activeRows(){
   const slots=new Map();
@@ -94,7 +94,14 @@ export function templateGraph(active){
       }
     }
   }
-  return {...topicGraph(),extra,templates,bindings};
+  const graph=topicGraph();
+  // A book can now host a conversation without becoming a place in the
+  // navigation graph. Keep these contexts local to the template export.
+  for(const {pack} of goals)if(!graph.contexts.some(c=>c.id===pack)){
+    const book=sources.find(s=>s.id===pack);
+    graph.contexts.push({id:pack,title:book.group.title,bookOnly:true,categories:[],contexts:[]});
+  }
+  return {...graph,extra,templates,bindings};
 }
 
 export function validatePatches(text,active=activeRows()){

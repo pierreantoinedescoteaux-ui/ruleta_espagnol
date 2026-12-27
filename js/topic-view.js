@@ -101,6 +101,14 @@ export function pickDialogue(pack,st,progress,launch,words){
         dialog.close();
         launch({...d,preview:{sequence,indices:sample.indices}});
       });
+      // An elective visit to a later medal keeps the guided path intact.
+      // Offer its saved turn here, where the learner chose that visit.
+      const draft=st.settings.manualScenes?.[pack.id];
+      if(draft?.id===def.id && draft.path?.length){
+        node(control.firstChild,'small','Reprendre');
+        control.dataset.resume='true';
+        continue;
+      }
       const ready=dialogueReady(st,sample);
       control.dataset.ready=String(ready);
       if(!ready)node(control.firstChild,'small','À préparer');

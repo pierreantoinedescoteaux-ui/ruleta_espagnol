@@ -38,7 +38,7 @@ test('shared exchanges launch, resume and save separate scores in the topic and 
   for(const id of ['theme-26','facet-category-Durées','facet-family-Repères temporels','theme-27','theme-21','facet-category-Oiseaux']){
     const {topic}=topicEntry(id,st);
     const p=progression(topic,st);
-    const list=dialogueList(topic,p);
+    const list=dialogueList(topic,p).filter(d=>d.role);
     assert.deepEqual(list.map(d=>d.level),[1,2,3],id);
     const [def,other]=list;
     assert.equal(scenarioStatus(st,def).seen,false);
