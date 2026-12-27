@@ -1,5 +1,7 @@
 # Ruleta · Spanish practice for French speakers
 
+**Rumbo 1.70.0** · [108 practice targets in nine units](docs/CONVERSATION-BRIDGE.md) · [Fairer review rotation](docs/LEARNING-TRIALS.md) · [Verb meaning or conjugation?](docs/DIAGNOSIS.md)
+
 **[Rumbo 1.69.0 · Vocabulary placement](docs/WORD-START.md)** · Mark familiar vocabulary by unit or type, keep exceptions and choose whether mastered words return for review.
 
 **[Rumbo 1.68.0 · Mes acquis](docs/VERB-CATCHUP.md)** · Tell Verbes which tenses you already know. Preview the next lesson and keep your actual scores and missed forms.

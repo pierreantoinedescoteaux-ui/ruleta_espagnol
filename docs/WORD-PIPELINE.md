@@ -1,5 +1,14 @@
 # How Ruleta turns Spanish words into practice
 
+**[1.70.0 · Everyday conversation and replay instructions](CONVERSATION-BRIDGE.md#reproduce-the-comparison)**
+
+| Scripted comparison | Language review | Playable result |
+|---|---|---|
+| Compare identical Cervantes and ELELex samples before and after the batch | Pick high-value senses and phrase frames by situation, check articles, French cues and alternate examples | 108 study targets in nine existing units, with 147 bilingual examples |
+| Compare prior bilingual IDs and replay each target after saving | Separate standalone replies from negation and idioms from literal terms | Two prior support entries retain their history, 106 additional entries in Mes acquis |
+
+[Review the sample sizes and remaining gaps](CONVERSATION-BRIDGE.md#coverage-measured-on-the-same-sample). Reference matches and app additions count different things.
+
 **[1.55.0 preview · category-first selection](CATEGORY-WAVE.md)**
 
 | Scripted retrieval | Language review | Playable result |

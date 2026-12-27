@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.70.0 · R191–193** · [Conversational coverage](CONVERSATION-BRIDGE.md), [simulated practice](LEARNING-TRIALS.md) and [verb diagnosis](DIAGNOSIS.md). Prioritize the 41 frequent B1 gaps and remaining usable A1–A2 senses in future content work. For review, check the real balance between repairing a mistake, the longest wait and total outstanding work. Retain the small regression tests before retuning.
+
 **1.69.0 · [Mes acquis en vocabulaire](WORD-START.md)** · R187–190. Check a mixed group on a phone, confirm the next lesson and compare later recall of ✓ and ✓✓. Revisit the review schedule with this evidence. Leave estimated CEFR levels and a broader interview in R77.
 
 **1.68.0 · [Mes acquis](VERB-CATCHUP.md)** · R75 and R186 connect self-placement, exact repairs and next-lesson suggestions. Try a familiar tense and one real exception. Next, check whether a later recall produces the intended Spanish without a prompt. Collect actual rejected phrases for the next conversation pass before broadening synonym rules.

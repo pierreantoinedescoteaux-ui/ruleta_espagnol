@@ -1,5 +1,9 @@
 # How Ruleta chooses the next exercise
 
+## Review rotation and diagnosis · 1.70.0
+
+[Word lessons](../js/word-lesson.js) rotate persistent errors by last attempt and [Mots](../js/word-home.js) can offer another tier after two recent misses. [Review selection](../js/practice-plan.js) accepts deadlines for adaptive and guided vocabulary. Other consumers retain their existing priorities. [Answer parts](../js/answer-parts.js) resolve unambiguous inflected example slots, while separate word and form records handle the corrections. [Reproduce the trials](LEARNING-TRIALS.md) before changing priorities. [Review examples](DIAGNOSIS.md) when expanding contexts.
+
 ## Vocabulary placement · 1.69.0
 
 [Mes acquis](WORD-START.md) groups the existing Mes mots inventory by unit, collection and grammatical type. [Draft decisions](../js/word-start.js) share the bilingual key. A group can raise marks, individual edits take priority and reset returns to saved values. [Saving](../js/memory.js) uses the existing reversible checkmarks. [Review scheduling](../js/review.js) derives an indefinite delay for paused ✓✓ marks without overwriting dates. Real mistakes can reopen practice. [Home](../js/next-step.js) checks the guided pool before proposing a finished group. Inline checks on an introduction and verb self-placement have distinct controls.

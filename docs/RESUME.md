@@ -1,8 +1,12 @@
 # Resume Ruleta
 
-**[Rumbo 1.69.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R187–190](REVIEW.md#vocabulary-placement--1690) · [Plan, mobile screenshots and independent review](WORD-START.md). App `9594205`. [247 checks passed](test-runs/2026-12-27T010033Z-full.md). [Upgrade and recovery](DELIVERY.md#rumbo--1690).
+**[Rumbo 1.70.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R191–193](REVIEW.md#practice-and-feedback--1700) · [Coverage](CONVERSATION-BRIDGE.md) · [Pacing trials](LEARNING-TRIALS.md) · [Meaning or conjugation](DIAGNOSIS.md). App `b3d18d0`. [Full checks](test-runs/2026-12-27T020302Z-full.md) and [focused retest](test-runs/2026-12-27T020353Z-focused.md) cover 252 passing suites and browser flows on the same app. [Recovery](DELIVERY.md#rumbo--1700).
 
-**Next** · On a phone try Lexique → Indiquer mes acquis. Leave morado unmarked while selecting all colours, add a word type and compare the preview with the next lesson. Check list position after marking rows past Voir plus. Collect later recall feedback before changing review defaults.
+**Next** · Phone check two misses at the end of a tier, the distinction between llegar and volver and an expression such as acabo de. Look at the oldest remaining reviews and total backlog together. Prioritize the remaining high-frequency gaps by practical use. Keep exact Spanish and French cues when promoting supporting vocabulary.
+
+**[Previous 1.69.0 · vocabulary placement](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R187–190](REVIEW.md#vocabulary-placement--1690) · [Plan, mobile screenshots and independent review](WORD-START.md). App `9594205`. [247 checks passed](test-runs/2026-12-27T010033Z-full.md). [Upgrade and recovery](DELIVERY.md#rumbo--1690).
+
+**Prior phone check** · On a phone try Lexique → Indiquer mes acquis. Leave morado unmarked while selecting all colours, add a word type and compare the preview with the next lesson. Check list position after marking rows past Voir plus. Collect later recall feedback before changing review defaults.
 
 **[Previous 1.68.0 · verb catch-up](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R75 and R186](REVIEW.md#verb-catch-up--1680) · [Plan, phone screenshots and review](VERB-CATCHUP.md). App `fd072a7`. [243 checks passed](test-runs/2026-12-27T002701Z-full.md). [Upgrade and recovery](DELIVERY.md#rumbo--1680).
 

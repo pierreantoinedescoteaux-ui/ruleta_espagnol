@@ -63,3 +63,10 @@ node --test tests/conversation-bridge.test.mjs
 ```
 
 The comparison rejects missing or rewritten IDs, as checked by reversing the two exports. Review a future wave from its own source file and trace ID. Recompile the catalogue and refresh the frequency and metadata tables before retesting.
+
+## Regression checks after integration
+
+The [first release run](test-runs/2026-12-27T014238Z-full.md) exposed two failed suites. The remaining browser checks on that revision were stopped when the fixes were ready.
+
+- A new short reply can be present inside another construction. *No puedo* uses negation. *No, prefiero esperar* starts with the answer *no*. [Context resolution](../js/sentence-memory.js) now distinguishes these in both lookups and automatic practice credit. Check nearby adjective and noun readings too, including *azul claro* and *la cerca*. Check idioms such as *a pesar de* against unrelated literal verbs.
+- When a supporting term gains its own study card, an old example can mask the new one in review. Use the original bilingual key and give the complete catalogue object precedence. [Component tests](../tests/word-parts.test.mjs) still demand that the phrase, original sentence and tap lookup return the exact same object. They now resolve a promoted term through its bilingual key first. [Integration tests](../tests/conversation-bridge.test.mjs) verify saved evidence, the richer example and excluded readings.
