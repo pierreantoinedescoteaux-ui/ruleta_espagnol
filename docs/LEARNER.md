@@ -1,5 +1,8 @@
 # Learner decisions
 
+- For a roadmap batch, state the shared learning outcome, run small boundary tests, obtain an independent review of the draft and check phone usability against the design goals. Verify the fixes before release.
+- Returning learners can mark familiar tense patterns. Leave uncertain skills in the ordinary route, preview changes, and preserve actual errors, credit and review. [Verb catch-up](VERB-CATCHUP.md)
+
 - Design for a tired learner. Keep the next action obvious and aim for up to three common choices at each decision. Group specialist options under one clear disclosure. Prefer recognisable illustrations with short labels. Reuse menus across routes and preserve direct continuation and custom practice.
 
 - Preserve fast choices as a deliberate option. The normal word route must ask for production, even after a perfect quiz. Introduce verb meanings in groups like other words. Keep lessons short and skippable. Allow separate immediate recall targets during the preview for unmarked, ✓ and ✓✓ words. The original 2 / 1 / 0 remain the defaults. Keep the single and double check review intervals separate from this choice. [R185](REVIEW.md#recall-settings--1670)

@@ -239,3 +239,10 @@ R150–156 keep the bilingual keys and existing saves. The first scheduler trial
 - **Verification.** [Full run](test-runs/2026-12-26T235402Z-full.md) on `943842e`. All 151 Node suites and 89 mobile flows passed. The narrow mixed lesson used 3 / 0 / 2. The guided running unit used 0 for ✓ and 3 for ✓✓. Both counted the expected answers.
 - **Offline upgrade.** Mobile Chromium updated from cached 1.66.0 with 7 of 30 responses, the three-day streak and a prior recall. The old colour quiz resumed at recall offline. The goal shortcut, vocabulary quiz, verb meanings, mixed practice and filters worked without a network.
 - **Recovery.** Previous live revision `34aa1a6`. Keep the stored profile and use a new cache version when rolling back. The old reader ignores the new setting keys and will revert to its original single verification behavior.
+
+## Rumbo · 1.68.0
+
+- **R75 and R186.** [Verb catch-up and design review](VERB-CATCHUP.md). Verbes, the next drill and returning from a verb goal use the same familiar choices. Keep an interrupted round and the exact forms that still need work.
+- **Verification.** The [full run](test-runs/2026-12-27T002701Z-full.md) on `fd072a7` passed 152 Node suites and 91 mobile Chromium flows. Independent review led to fixes for narrow screens and an outstanding miss hidden by another verb. The next lesson also skips a whole familiar tense. Real phone usability and retention remain separate checks.
+- **Offline upgrade.** A cached 1.67.0 profile retained 7 of 30 responses, a three-day streak and a prior recall. All 343 cache checks passed. Offline practice advanced the streak and resumed an earlier colour round at recall. The new choices, optional test, reload and next tense worked offline.
+- **Recovery.** Previous revision `11e2f79`. Keep the profile and bump the offline cache version for a rollback. The old planner ignores the optional familiar skill IDs. No migration of earned scores.

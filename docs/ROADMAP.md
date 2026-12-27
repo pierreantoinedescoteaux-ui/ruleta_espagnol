@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.68.0 · [Mes acquis](VERB-CATCHUP.md)** · R75 and R186 connect self-placement, exact repairs and next-lesson suggestions. Try a familiar tense and one real exception. Next, check whether a later recall produces the intended Spanish without a prompt. Collect actual rejected phrases for the next conversation pass before broadening synonym rules.
+
 **1.67.0 · [R185](REVIEW.md#recall-settings--1670)** · Get phone feedback on immediate recall counts separately from later review spacing.
 
 **1.66.0 · [R182–184](REVIEW.md#simpler-routes--1660)** · [Phone walkthrough and screenshots](SCREEN-AUDIT.md). Check discoverability of specialised exercises, particularly on a tired day.
@@ -26,7 +28,7 @@
 
 **1.55.0 features · [R134](CATEGORY-WAVE.md).** Twelve broader books and ten new ways to answer the feelings question. Next, assess whether learners want deeper coverage in a given topic. Validate individual situation and dialogue roles before expanding them.
 
-**[Public release • Ritmo 1.59.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
+**[Public release • Rumbo 1.68.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) • `main`**
 [Review log](REVIEW.md) · [Learning grid](LEARNING-GRID.md) · [Content queue](CONTENT-QUEUE.md) · [Prioritized backlog](BACKLOG.md) · [Resume work](RESUME.md) · [Earlier releases](ROADMAP-ARCHIVE.md) · [Technical handoff](project.md)
 
 **Agreed production priorities.** Aim for 50% practical coverage, 30% stronger examples and conversations, and 20% recurring fixes and validation. Try [the two new situations](BRONZE-GOALS.md#study-imports) with a changed detail. Use real rejected answers to decide which new rules are worthwhile. Keep word, sentence and conversation approval separate. The 1.46–1.50 trials are included in 1.51.0.
@@ -124,7 +126,7 @@ Extend R123 with sense-specific relationships, region, register and a short Fren
 
 ## After this phone review
 
-Validate [R61–74](REVIEW.md#third-phone-review--ritmo-1440) first. Compare later unaided recall with same-day results before tuning the [shared decisions](MECHANISMS.md). Optional verb catch-up for existing learners (R75) can come earlier and must preserve real answers. [New learner onboarding by speaking task](FEATURES.md#onboarding-ideas) (R77) needs its own design discussion before a friends-and-family trial. A separate timed recall experiment (R76) can follow without removing choice-based Sprint.
+Validate [R61–74](REVIEW.md#third-phone-review--ritmo-1440) first. Compare later unaided recall with same-day results before tuning the [shared decisions](MECHANISMS.md). [Verb catch-up](VERB-CATCHUP.md) is available independently of onboarding. [New learner onboarding by speaking task](FEATURES.md#onboarding-ideas) (R77) needs its own design discussion before a friends-and-family trial. A separate timed recall experiment (R76) can follow without removing choice-based Sprint.
 
 ## Advanced dialogue beyond Level 3
 

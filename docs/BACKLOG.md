@@ -51,7 +51,7 @@
 - [ ] R78–82. On a real phone try **? → 👎** during practice and at the bottom of settings use **Mes retours → Télécharger**. Review shared feedback using the [content checks](CONTENT-CHECKS.md). Web Share file support varies by browser.
 
 - [ ] R61–74. Phone-check the [release](REVIEW.md#third-phone-review--ritmo-1440), especially accent transcription, reading time before automatic continuation, mixed-tense preparation, gesture conflicts and supported vocabulary. Retry the same scenario after a changed draw. Keep the older preview available.
-- [ ] R75. Earlier standalone verb catch-up for existing learners by family and tense, selected irregulars or unknown. Preview proposed changes. Preserve measured weak points and actual recall history. Offer a test for stronger evidence.
+- [x] R75. [Mes acquis](VERB-CATCHUP.md) is available in Verbes. Phone check the preview, an irregular verb and the first suggestion after saving. R186 keeps an unresolved answer available even after a similar success.
 - [ ] R76. Test a separately chosen timed recall variant once ordinary adaptive review is validated. Keep explicit choice-based Sprint available.
 - [ ] R77. Save [new learner onboarding examples](FEATURES.md#onboarding-ideas) for a dedicated design discussion before inviting friends and family. No current implementation request.
 

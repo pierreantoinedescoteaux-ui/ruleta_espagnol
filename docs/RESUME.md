@@ -1,8 +1,12 @@
 # Resume Ruleta
 
-**[Rumbo 1.67.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R185](REVIEW.md#recall-settings--1670) · [Recall settings and screenshot](WORD-LESSONS.md#recall-settings--1670). App `943842e`. [240 checks passed](test-runs/2026-12-26T235402Z-full.md). [Upgrade and recovery](DELIVERY.md#rumbo--1670).
+**[Rumbo 1.68.0 · installed app](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R75 and R186](REVIEW.md#verb-catch-up--1680) · [Plan, phone screenshots and review](VERB-CATCHUP.md). App `fd072a7`. [243 checks passed](test-runs/2026-12-27T002701Z-full.md). [Upgrade and recovery](DELIVERY.md#rumbo--1680).
 
-**Next** · Check the preferred counts in a real lesson. Réglages → Pratique → Rappels par mot controls immediate recalls for unmarked / ✓ / ✓✓, initially 2 / 1 / 0. Review intervals remain separate.
+**Next** · On a phone try Verbes → Mes acquis et options → Indiquer mes acquis. Compare the preview and Continuer after selecting a known tense with a real mistake. Check later unaided recall before changing shared scheduling. Collect examples of rejected answers for the next conversation pass.
+
+**[Previous 1.67.0 · recall settings](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [R185](REVIEW.md#recall-settings--1670) · [Recall settings and screenshot](WORD-LESSONS.md#recall-settings--1670). App `943842e`. [240 checks passed](test-runs/2026-12-26T235402Z-full.md). [Upgrade and recovery](DELIVERY.md#rumbo--1670).
+
+**Prior phone check** · Check the preferred counts in a real lesson. Réglages → Pratique → Rappels par mot controls immediate recalls for unmarked / ✓ / ✓✓, initially 2 / 1 / 0. Review intervals remain separate.
 
 **[Previous 1.66.0 · simpler routes](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Phone walkthrough and screenshots](SCREEN-AUDIT.md) · [R182–184](REVIEW.md#simpler-routes--1660). App `e2c3780`. [Full run](test-runs/2026-12-26T231752Z-full.md) and [81 passing audit checks](test-runs/2026-12-26T232457Z-audit.md) on the same app fingerprint. [Upgrade and recovery](DELIVERY.md#rumbo--1660).
 

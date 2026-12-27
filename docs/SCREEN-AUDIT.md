@@ -30,7 +30,7 @@ Count taps from the indicated screen in a fresh visit, before typing, answering,
 | Learn vocabulary from Accueil | Mots → Apprendre or Continuer | 2 | Kept direct |
 | Practise every regular family from Accueil | Verbes → Pratiquer les 3 familles | 2 | Kept the tense picker optional |
 | Find another activity from Accueil | Autres activités → Règles, Sprint, Roulette or Mes mots | 2 | Rules and the personal list moved down one level. The latter also lives on Lexique. |
-| Pick particular verbs and tenses from Verbes | Séance sur mesure → Choisir mes verbes et mes temps | 2 | The selection lives together with other specialised verb exercises |
+| Pick particular verbs and tenses from Verbes | Mes acquis et options → Choisir mes verbes et mes temps (1.68) | 2 | The selection lives together with other specialised verb exercises |
 | Practise a custom pair from a unit | Séance sur mesure → Quiz → De mémoire → Pratiquer | 4 | No need to start an unrelated exercise before choosing a mix |
 | See progress during a lesson | Tap the ring or current level beside the answer counter | 1 | The level picker sits inside the same panel |
 | Find a topic from Accueil | Thèmes → Tout voir, type, tap the tile | 2 | The expanded catalogue opens with search in view |

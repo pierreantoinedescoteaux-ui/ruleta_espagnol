@@ -1,5 +1,7 @@
 # Ruleta · Spanish practice for French speakers
 
+**[Rumbo 1.68.0 · Mes acquis](docs/VERB-CATCHUP.md)** · Tell Verbes which tenses you already know. Preview the next lesson and keep your actual scores and missed forms.
+
 **[Rumbo 1.67.0 · Recall settings](docs/WORD-LESSONS.md)** · Choose the number of independent recalls for a new word, ✓ or ✓✓ in Réglages → Pratique → Rappels par mot.
 
 **[Rumbo 1.66.0 · Simpler routes](docs/SCREEN-AUDIT.md)** · Keep the next lesson one tap away, find a theme by name and combine practice formats in a unit.

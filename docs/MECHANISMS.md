@@ -1,5 +1,9 @@
 # How Ruleta chooses the next exercise
 
+## Choosing verb lessons · 1.68.0
+
+[Mes acquis](VERB-CATCHUP.md) stores existing skill IDs in the optional settings array `familiarSkills`. The [drill planner](../js/drill.js) filters these IDs from automatic offers. An unresolved grade below 3 keeps the relevant skill eligible, even when a different verb demonstrates the same ending. A real attempt still belongs to verb, tense and person. A bookmarked round takes precedence. Manual replay, delayed review, measured dialogue readiness and the vocabulary checkmarks keep their own evidence.
+
 ## Learning words · 1.67.0
 
 [Apprendre](WORD-LESSONS.md) draws up to four meanings from one selection. The preview uses [three targets](WORD-LESSONS.md#recall-settings--1670). A checked word with a positive target keeps a verification flag until enough independent answers, a miss, help or a change in placement. Score only actual answers. The library keeps ordinary placement. Apart from this optional flag, lesson selection reuses the existing progress records. Quiz speed uses the existing multiplier. Spaced review, goal credit and recall streaks still have distinct jobs. Two independent productions are the typical minimum for a new target, followed by a contextual check where available. A real mistake clears the run, an assisted answer cannot advance it and a skipped card can return. The original session cap stays in effect.
@@ -119,7 +123,7 @@ A test of recognition tells us what you have seen. A successful guess cannot est
 | Verb practice | Learn a pattern by tense and person. A regular person transfers within the family. An exceptional form needs its own evidence. Mix in regular contrasts, normally one in three. | Pratique → Formes régulières parmi les exceptions |
 | First verb round | Cap an unseen single-tense lesson at the smaller of 10 and your usual length. For a named verb, check that verb and tense. For a family lesson, check the family and tense. A mixed selection with familiar skills uses your usual length. | Pratique → Nouveau temps |
 | Verb assistance | A correct answer after opening Tableau earns 2 XP, or 4 after an ordinary hint. A new supported form starts at 10% for that person. Repeating with help adds no recall days and preserves prior independent evidence. | Open Tableau or Indice on the current prompt |
-| Verb progression | Try all 15 regular forms. At 14 independent answers, move on and retain the missed form for review. Normal drills suggest progression from 80% independent target answers. Prioritize the present, completed past and near future. A later day confirms retention. | Verbes → Tester mes acquis or Réviser mes verbes |
+| Verb progression | Try all 15 regular forms. At 14 independent answers, move on and retain the missed form for review. Normal drills suggest progression from 80% independent target answers. Prioritize the present, completed past and near future. A later day confirms retention. | Verbes → Tableau et test de niveau → Test de niveau |
 | Similar choices | Prefer plausible grammatical and semantic peers as familiarity grows. Remove duplicates and known equivalent answers. A shorter safe list is possible. | Automatic in compatible word exercises and Sprint |
 | Conversation | Filter for compatible levels, meanings, grammar and context first. Suggest an unfinished or weak scenario, then weight eligible meanings inside it. Use a short introduction for supported unfamiliar terms. | Topic → Dialogues |
 | Corrections | Credit identifiable parts separately. A light correction has a smaller impact than a real miss. An uncertain interpretation can be corrected by the learner. A single known noun cannot prove the conjugation beside it. | Feedback after a sentence |
