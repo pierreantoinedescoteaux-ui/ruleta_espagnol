@@ -1,3 +1,4 @@
+import { tourTicket } from './chiva.js';
 import { multiSelect } from './filter-menu.js';
 import { courseProgress, units } from './course.js';
 import { passedRound } from './store.js';
@@ -308,6 +309,7 @@ export function renderUnitMap(st,select,chooseTense,view){
     </details>`;
   if(search)map.querySelector('.atlas > div').append(search);
   const controls=map.querySelector('.unit-head');
+  tourTicket(map,controls);
   const filter=controls.querySelector('select');
   const picker=multiSelect(filter,view.filter,(values,omit)=>{
     view.filter=values;

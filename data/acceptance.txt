@@ -275,3 +275,5 @@ R203 grammar-practice rule-data rule-engine rule-session gloss context-attributi
 R204 unit-path rule-session next-step @unit_routes @grammar_path @seguir
 R205 learning-controls rule-session grammar-practice @learning_controls @grammar_settings
 R206 rule-session search-index @simple_routes @grammar_path @claves
+R207 tour village @chiva @word_learning @verb_resume @grammar_practice @path_bridge
+R208 tour village @chiva @village @minimal_settings @backup_edges

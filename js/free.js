@@ -1,3 +1,4 @@
+import { tourLane, tourTicket } from './chiva.js';
 import { verbSwap, recordSwap, swapNote } from './verb-attribution.js';
 import { showContrast } from './similar.js';
 import { transferInfinitive } from './transfer.js';
@@ -553,6 +554,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     },
     onSettings:()=>flow.configure(filters())
   });
+  tourLane(body);
   const panel=add(body,'section','');
   const speedLabel=express && add(body.querySelector('.flow-bar'),'strong','','express-rate');
   if(express){
@@ -756,6 +758,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       add(card,'p','Série terminée');
       add(card,'strong',right+' / '+n+'   ·   +'+xp+' XP');
     }
+    tourTicket(card);
     // An exchange records one verdict for all turns. Help is not a failed
     // session, and the lifetime scenario score is not this run's accuracy.
     const poor=talk ? gate.outcome==='miss' : reviewFirst(right,n,st.settings.paceBand);

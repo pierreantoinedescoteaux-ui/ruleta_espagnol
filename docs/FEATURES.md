@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Rumbo 1.74.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Rumbo 1.75.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -391,3 +391,8 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R204. [Keep your place](GRAMMAR-PATH.md). Place every rule across the six chapters. Return to the right map stop, restore an unfinished series by stable IDs, carry misses to retry and never score the same turn twice.
 - R205. [Choose the pace](GRAMMAR-PATH.md). Support valid custom bounds, quiz and memory preferences, optional bonus, manual pace, reset and undo. Keep older settings usable.
 - R206. [Find a specific exercise](GRAMMAR-PATH.md). Search in French or Spanish. Launch a specific quiz, recall or conversation. Keep three topic suggestions and a question shortcut in Parler. Preserve the simplified rules screen and secondary tools.
+
+## La chiva · 1.75.0
+
+- R207. [Earn the road trip](TOUR.md). Project six stops from existing XP awards. Keep established profiles, earned colours, lessons and chapter order intact. Show an optional moving bus during XP practice, on the map and at checkpoints. Never block an answer or spend XP.
+- R208. [Make it yours](TOUR.md). Choose a paint, collect city souvenirs, travel at night and pin or detach a roof decoration. Restore choices after reload or backup. Keep Mon voyage available even when the bus is hidden.

@@ -1,3 +1,4 @@
+import { tourLane, tourTicket } from './chiva.js';
 import { tagFeedback } from './feedback.js';
 import { stops, progressAt, pathState, pathTask, pathMatch, pathSolution, rememberPathAttempt, advancePath } from './path.js';
 import { shell } from './free.js';
@@ -72,6 +73,7 @@ export function openPath(st,save,index){
     const {bits,es,fr,stop:scene}=task;
     tagFeedback(dialog,{topic:scene.topic,scenario:scene.id,turn:turn+1});
     dialog.querySelector('header strong').textContent=scene.title+' · '+(turn+1)+'/3';
+    tourLane(body);
     const partner=add(body,'div','','partner');
     add(partner,'p',scene.prompt[0]).lang='es';
     add(partner,'small',scene.prompt[1]);
@@ -140,6 +142,7 @@ export function openPath(st,save,index){
         ask();
       },'quiz-next');
       if(last){
+        tourTicket(body);
         go.dataset.advance='off';
         if(!solo && next!==pos)button(body,'Autre phrase de mémoire',()=>{({turn,cycle}=progressAt(st,pos));ask()},'quiz-back');
         button(body,'Terminer',()=>dialog.close(),'quiz-back');

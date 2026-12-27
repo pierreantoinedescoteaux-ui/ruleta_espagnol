@@ -498,7 +498,7 @@ def minimal_settings(page, url):
         if key=='pool':practice_filter(page,'verb-pool',value)
         else:page.select_option(f'.prefs [data-k="{key}"]',value)
     switches = page.get_by_role('switch')
-    assert switches.count() == 8
+    assert switches.count() == 9
     for switch in switches.all():
         state = switch.is_checked()
         switch.click()
@@ -3618,6 +3618,7 @@ def verb_resume(page,url):
     assert '-ER / -IR' in page.inner_text('#drill .conjugation[open] thead')
     page.click('#drill .wall .go')
     page.wait_for_selector('#r-subj.land')
+    assert page.is_visible("#v-play .tour-lane")
     assert page.locator('#dots i').count()==10
     page.click('#v-play .quick-gear')
     assert page.locator('#quick-settings .pref-toggle').first.inner_text().strip()=='Pratique'
@@ -5035,6 +5036,7 @@ def word_learning(page,url):
         page.locator('.free-round .quiz-next').filter(has_text='Continuer').first.click()
     for i in range(2):
         assert page.is_visible('.free-round .quiz-choices')
+        assert page.is_visible(".free-round .tour-lane")
         answer()
     # Recognition survives leaving and the next round still requires production.
     assert all(data()['evidence'][k].get('recognized') for _,_,k in learning)
@@ -5897,7 +5899,93 @@ def grammar_settings(page,url):
     assert page.locator('.learning-options select').evaluate_all('xs=>xs.filter(x=>x.clientWidth>0).every(x=>x.scrollWidth<=x.clientWidth+1)')
 
 
-CHECKS = [grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def chiva(page,url):
+    page.set_viewport_size({'width':320,'height':640})
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+      xp:200,settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0,grammarBonus:false}})""")
+    def stored():
+        return page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+    def fits():
+        assert page.locator('.tour-scroll').evaluate('e=>e.scrollWidth<=e.clientWidth')
+        assert page.locator('.tour-garage button').evaluate_all('buttons=>buttons.every(b=>b.offsetWidth>=44&&b.offsetHeight>=44)')
+        assert page.locator('.tour-destination').evaluate("""sign=>{
+            const a=sign.getBoundingClientRect();
+            return a.left>=document.querySelector('.tour-vehicle').getBoundingClientRect().right
+        }""")
+    page.goto(url)
+    page.click('.tour-home')
+    fits()
+    assert '15 XP' in page.inner_text('.tour-destination')
+    page.click('.tour-swatch:last-child')
+    assert stored()['xp']==200 and stored()['tour']['paint']=='pitaya'
+    page.click('.tour-close')
+    more_activities(page)
+    page.click('#rules-open')
+    room=page.locator('.rule-room')
+    room.locator('.rule-family[data-group=usage]').click()
+    room.locator('[data-lesson=lieux]').click()
+    room.locator('.rule-start').click()
+    assert '15 XP' in room.inner_text() and room.locator('.tour-lane').count()==1
+    for n in range(5):
+        answer=page.evaluate("""async()=>{
+          const lesson=(await import('./js/rule-data.js')).lessons.find(l=>l.id==='lieux')
+          return lesson.items.find(i=>i.cue===document.querySelector('.rule-cue').textContent).answer
+        }""")
+        if room.locator('.quiz-choices button').count():
+            room.get_by_role('button',name=answer,exact=True).click()
+        else:
+            room.locator('.rule-form input').fill(answer)
+            room.locator('.rule-check').click()
+        if n==0:assert '13 XP' in room.locator('.tour-lane').inner_text()
+        room.locator('button.quiz-next').click()
+    assert stored()['xp']>=215 and stored()['tour']['read']==0
+    room.locator('.tour-ticket[data-fresh=true]').click()
+    fits()
+    assert 'tambor' in page.inner_text('.tour-story')
+    page.click('.tour-equip')
+    snapshot=stored()
+    assert snapshot['tour']['pin']=='cartagena' and snapshot['tour']['read']==1
+    page.click('.tour-close')
+    assert room.locator('.tour-ticket[data-fresh=false]').count()==1
+    page.reload()
+    page.click('.tour-home')
+    assert stored()['xp']==snapshot['xp'] and stored()['ruleProgress']==snapshot['ruleProgress']
+    assert page.locator('#voyage-open').evaluate("""sign=>{
+        const label=sign.querySelector('span'),previous=label.textContent;
+        label.textContent='Nouvelle escale';
+        const fits=sign.getBoundingClientRect().right+3<=document.querySelector('.tour-home').getBoundingClientRect().left;
+        label.textContent=previous;
+        return fits;
+    }""")
+    assert page.locator('.tour-vehicle .tour-paint').get_attribute('src').endswith('pitaya.webp')
+    page.click('.tour-close')
+    page.click('#tabs [data-v=map]')
+    page.click('#v-map .tour-ticket')
+    assert page.locator('.tour-equip[aria-pressed=true]').count()==1
+    page.click('.tour-close')
+    page.click('#tabs [data-v=settings]')
+    page.click('[aria-controls=prefs-practice]')
+    page.click('#tour-show')
+    assert stored()['tour']['quiet']
+    page.click('#tabs [data-v=home]')
+    page.reload()
+    page.click('#voyage-open')
+    assert not page.is_visible('.tour-home')
+    page.click('.voyage .tour-ticket')
+    page.click('.tour-equip')
+    assert not stored()['tour']['pin']
+    page.evaluate("""()=>{const s=JSON.parse(localStorage['ruleta.v1']);s.xp=s.tour.origin+455;
+       s.tour.quiet=false;localStorage['ruleta.v1']=JSON.stringify(s)}""")
+    page.reload()
+    page.click('.tour-home')
+    for tab in page.locator('.tour-stop').all():
+        tab.click()
+        assert page.is_visible('.tour-line')
+    assert 'guacamaya' in page.inner_text('.tour-story')
+    assert stored()['tour']['read']==12
+
+
+CHECKS = [chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

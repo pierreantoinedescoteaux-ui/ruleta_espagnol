@@ -1,3 +1,4 @@
+import { tourTicket } from './chiva.js';
 import { playAnswer } from './playback.js';
 import { observeSentence } from './sentence-memory.js';
 import { today } from './store.js';
@@ -182,6 +183,7 @@ function guidedSession(plan,st,save,replay,reviewing,revisit){
     const card=add(panel,'div','round-result session-score');
     const xp=5*earned+2*sum('helped');
     if(xp)add(card,'div','round-stars','★ +'+xp+' XP');
+    tourTicket(card);
     const finished=stages.filter((_,n)=>sceneDone(plan,n)).length;
     const count=(n,noun)=>n+' '+noun+(n>1?'s':'');
     add(card,'strong','',reviewing?'En situation':final?'Bilan de la séance':count(finished,'étape')+' sur '+stages.length);

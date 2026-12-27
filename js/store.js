@@ -1,4 +1,5 @@
 import { pairLimit } from './word-evidence.js';
+import { restoreTour } from './tour.js';
 import { validAlbum } from './souvenirs.js';
 import { today, rollDay, earnDay, validPlan } from './goal-calendar.js';
 export { today, rollDay };
@@ -152,6 +153,7 @@ function profile(s) {
     ...Object.fromEntries(counters.map(k=>[k,count(s[k]) ? s[k] : 0])),
     lastGoalDay: validDay(s.lastGoalDay) ? s.lastGoalDay : '', day: validDay(s.day) ? s.day : today(),
     settings: settingsWithCurrentPool(s.settings),
+    tour: restoreTour(s.tour,s.xp),
     album: validAlbum(s.album) ? s.album : null,
     notebook: restoreNotebook(s.notebook) || {cards:[],notes:{}},
     topicProgress: localRecords(s.topicProgress,validProgress),
@@ -366,6 +368,7 @@ export function importData(text) {
       o.data.settings?.tenses!==undefined && !record(o.data.settings.tenses)) throw new Error('Fichier invalide');
   if (o.data.album!=null && !validAlbum(o.data.album)) throw new Error('Album invalide');
   o.data.album ??= null;
+  o.data.tour=restoreTour(o.data.tour,o.data.xp);
   if (o.data.settings?.learningGoal!==undefined && !validPlan(o.data.settings.learningGoal)) throw new Error('Objectif invalide');
   if (o.data.notebook !== undefined) {
     o.data.notebook=restoreNotebook(o.data.notebook);

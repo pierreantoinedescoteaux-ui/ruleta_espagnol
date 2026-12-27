@@ -1,3 +1,4 @@
+import { tourLane, tourTicket } from './chiva.js';
 import { rememberPair } from './similar.js';
 import { tagFeedback } from './feedback.js';
 import { gapError, renderCorrection } from './correction.js';
@@ -389,6 +390,7 @@ export function openRules(st,save,id,resume,requested){
     const pattern=!!lesson.ending;
     clear(exchange?'Défi final':(single?'Défi':group?'Série':'Mélange')+' · '+(position+1)+' / '+round.length);
     tagFeedback(modal,{section:'practice',rule:lesson.id,exercise:task.item.id,turn:position+1});
+    tourLane(body);
     const meter=add(body,'progress','','rule-progress');
     meter.max=round.length;
     meter.value=position;
@@ -580,6 +582,7 @@ export function openRules(st,save,id,resume,requested){
     clear('Bilan');
     const retry=misses.map(t=>({...t,guided:false,retry:true}));
     add(body,'div','★  +'+points+' XP','rule-xp');
+    tourTicket(body);
     const main=round.filter(t=>!t.item.partner);
     const bonus=round.find(t=>t.item.partner);
     if(main.length)add(body,'h2',correct+' / '+main.length+(correct===1?' réussi':' réussis'));

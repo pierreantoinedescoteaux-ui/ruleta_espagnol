@@ -1,3 +1,4 @@
+import { tourTicket } from './chiva.js';
 import { today } from './goal-calendar.js';
 import { backdrop, pin, stamp } from './souvenirs.js';
 import { campaign, places, stops, remaining, detailCount, metrics } from './postcards.js';
@@ -77,6 +78,7 @@ export function mountVoyage(st,save,lesson){
     const sheet=add(content,'section','postcard');
     sheet.setAttribute('aria-live','polite');
     const tools=add(content,'div','voyage-tools');
+    tourTicket(content);
     const notice=add(content,'div','voyage-notice');
     notice.setAttribute('role','status');
     let failed=false;

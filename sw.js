@@ -1,6 +1,8 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.74.0';
+const VERSION = 'ruleta-v1.75.0';
 const FILES = [
+  'js/tour.js','js/chiva.js','css/tour.css',
+  'assets/tour/coffee.webp','assets/tour/drum.webp','assets/tour/flowers.webp','assets/tour/guitar.webp','assets/tour/laguna.webp','assets/tour/macaw.webp','assets/tour/mango.webp','assets/tour/maracas.webp','assets/tour/pitaya.webp',
   'js/souvenirs.js','js/postcards.js','js/voyage.js','css/voyage.css',
   'assets/salento.webp','assets/medellin.webp','assets/cartagena.webp','assets/velitas.webp',
   'js/meaning-map.js','js/word-links.js','css/word-links.css',

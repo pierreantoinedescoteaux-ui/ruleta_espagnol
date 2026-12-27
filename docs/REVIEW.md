@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.74.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.75.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -380,3 +380,8 @@ Each request counts once. Live means available in the installed release. Preview
 - **R204 · Live · Map and resume** — Filter Carte to Grammaire. Choose a question lesson, miss the first item, leave during the second and reopen from Accueil. Finish and check that the first error comes back in the retry.
 - **R205 · Live · Personal pace** — In Réglages → Apprentissage et rappels → Rythme et grammaire choose 65–85 and guided practice. Try two turns, switch to memory, then restore your previous preferences.
 - **R206 · Live · Find a rule** — Open Parler → Poser une question. Search *por vs para*, *quiz por para*, *de mémoire me gusta* and *dialogue se lo*. Check that the lesson or requested exercise opens directly.
+
+## La chiva · 1.75.0
+
+- **R207 · Live · The first stop** — From Accueil try Mots or a grammar lesson. Earn 15 new XP. Watch the bus on a correct answer, finish at your pace and tap the Cartagena ticket. Verify that nothing interrupts the lesson. Check the same destination on Carte.
+- **R208 · Live · Your bus** — Tap the bus at Accueil. Try a colour, open a souvenir, pin it and reload. After six stops check the night sky and revisit Cartagena for a phrase. Hide the bus from Réglages → Pratique and reach it from Mon voyage.

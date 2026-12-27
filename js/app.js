@@ -1,3 +1,4 @@
+import { mountTour, refreshTour } from './chiva.js';
 import { learningControls } from './learning-settings.js';
 import { filterTiles } from './choices.js';
 import { swapNote } from './verb-attribution.js';
@@ -72,10 +73,12 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   configureAudio(st.settings);
   const persist = () => {
     if(updateAlbum(st).length)voyage.refresh();
+    refreshTour();
     if(store.save(st))return true;
     $('save-msg').textContent='Attention : ce navigateur ne peut pas sauvegarder. Exporte ta progression.';
     return false;
   };
+  mountTour(st,persist);
   const voyage=mountVoyage(st,persist,()=>$('next-step').click());
   updateAlbum(st);
   $('goal-open').onclick=()=>editGoal(st,persist,renderGoal);
@@ -1390,6 +1393,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
         return;
       }
       Object.assign(st, next);
+      refreshTour();
       learning.clearUndo();
       configureAudio(st.settings);
       worldSound();
