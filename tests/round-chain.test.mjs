@@ -134,6 +134,11 @@ test('a single recalled target reaches a matching sentence or a chance to say it
             if(turn.target!=null && turn.target!==k)continue;
             const cue=normalized(card.es);
             const line=normalized(o.es);
+            // When a el contracts to al, require the actual contraction
+            // in the spoken line, and the exact sense in the binding.
+            if(/^el /.test(card.es) && line.includes(cue.replace(/^ el /,' al ')) &&
+              o.bindings?.some(({source,form})=>source.es===card.es && source.fr===card.fr &&
+                normalized(form)===cue.replace(/^ el /,' al ')))offered=true;
             if(o.word===card.es || line.includes(cue) ||
               (line.includes(' sentí ') && line.includes(cue.replace(/^ (el|la) /,' '))))offered=true;
           }

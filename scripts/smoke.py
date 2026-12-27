@@ -3191,7 +3191,7 @@ def task_dialogues(page,url):
         page.locator('.exchange-options .exchange-option').nth(index).click()
     assert 'descansar' in turn()
     pick(0)
-    assert 'mañana' in turn()
+    assert 'Luis' in turn() and 'mañana' not in turn()
     pick(1)
     midway=turn()
     assert 'descansar' in midway

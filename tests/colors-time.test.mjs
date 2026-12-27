@@ -36,7 +36,14 @@ test('each color has four reviewed contexts with choices that fit the same noun'
     ['Llevo los tenis marrones.', 'Je porte les chaussures marron.'],
     ['¿Tienes medias amarillas?', 'Tu as des chaussettes jaunes ?'],
   ])assert.equal(colors.rows.find(r=>r.es===es).fr,fr);
-  assert.equal(allows(colors,colors.items,'talk'),false);
+  // Two reviewed colours support a shop choice. One cannot.
+  const pair=colors.items.filter(c=>['azul','rojo'].includes(c.es));
+  assert.equal(pair.length,2);
+  for(const level of [1,2,3]){
+    assert.equal(allows(colors,colors.items,'talk',level),true);
+    assert.equal(allows(colors,pair,'talk',level),true);
+    assert.equal(allows(colors,pair.slice(0,1),'talk',level),false);
+  }
 });
 
 test('clock times and parts of the day have contexts of their own outside duration dialogue',()=>{

@@ -110,7 +110,7 @@ function options(context){
 function message(context){
   return {
     prompts:start(context,[
-      ['Ana me dejó un mensaje. ¿Qué quiere hacer? ¿{x} o {x2}?','Ana m’a laissé un message. Elle veut {x} ou {x2} ?'],
+      ['Ana me dejó un mensaje. ¿Quiere {x} o {x2}?','Ana m’a laissé un message. Elle veut {x} ou {x2} ?'],
       ['No escuché bien a Ana. ¿Va a {x} o a {x2}?','J’ai mal entendu Ana. Elle va {x} ou {x2} ?'],
       ['¿Qué dijo Ana? ¿Quiere {x} o prefiere {x2}?','Qu’a dit Ana ? Elle veut {x} ou elle préfère {x2} ?']]),
     cue:'Joue le rôle de son ami. Choisis son projet et réponds pour elle.',
@@ -138,6 +138,18 @@ const constraint={
   answers:[[l('Podemos esperar hasta mañana para {plan}.','On peut attendre demain pour {plan}.'),
     l('Podemos {other} hoy.','On peut {other} aujourd’hui.')]],grammar:g('poder',3),
   select:swap,reactions:[l('Mañana tengo tiempo.','Demain, j’ai le temps.'),l('Eso sí se puede hacer hoy.','Ça, on peut le faire aujourd’hui.')]
+};
+// Amounts, colours and durations have no inherent scheduling constraint.
+// Give another participant a different preference instead.
+const negotiate={
+  prompts:[l('Tú quieres {plan}, pero Luis prefiere {other}. ¿Qué hacemos?',
+    'Tu veux {plan}, mais Luis préfère {other}. On fait quoi ?'),
+    l('Luis propone {other}. ¿Cambiamos de idea?','Luis propose de {other}. On change d’avis ?')],
+  cue:'Défends ton choix ou accepte la proposition de Luis.',
+  answers:[[l('Podemos {plan}, como dijimos.','On peut {plan}, comme prévu.','Prefiero {plan}.'),
+    l('Bueno, podemos {other}.','Bon, on peut {other}.','Podemos {other}.')]],
+  grammar:g('poder',3),select:swap,
+  reactions:[l('Entiendo.','Je comprends.'),l('Bueno, como dice Luis.','D’accord, comme le dit Luis.')]
 };
 const delegate={
   prompts:[l('¿Quién va a avisarle a Ana?','Qui va prévenir Ana ?'),l('Ana todavía no sabe nada. ¿Quién le cuenta?','Ana n’est pas au courant. Qui le lui dit ?')],
@@ -195,7 +207,7 @@ const again={
   grammar:me('preferir','cond'),select:swap
 };
 const advice={
-  prompts:[l('Ana y Luis tienen el mismo problema. ¿Qué les aconsejas?','Ana et Luis ont le même problème. Que leur conseilles-tu ?')],
+  prompts:[l('Ana y Luis también tienen que elegir. ¿Qué les aconsejas?','Ana et Luis doivent choisir aussi. Que leur conseilles-tu ?')],
   cue:'Conseille-leur une option ou propose-leur d’attendre.',
   answers:[[l('Ellos deberían {plan}.','Ils devraient {plan}.'),l('Deberían esperar un poco.','Ils devraient attendre un peu.')]],
   grammar:g('deber',4,'cond'),reactions:[l('Les voy a proponer eso.','Je vais leur proposer ça.'),l('Les diré que no hay prisa.','Je leur dirai que ça ne presse pas.')]
@@ -207,6 +219,15 @@ const fallback={
     l('Podríamos pedir ayuda para {plan}.','On pourrait demander de l’aide pour {plan}.')]],
   grammar:g('poder',3,'cond'),select:{backup:['other','help']},
   reactions:[l('Anoto la segunda opción.','Je note la deuxième option.'),l('Podemos llamar a Luis.','On peut appeler Luis.')]
+};
+const groupBackup={
+  prompts:[l('Y si los demás no quieren {plan}, ¿qué hacemos?',
+    'Et si les autres ne veulent pas {plan}, on fait quoi ?')],
+  cue:'Change de proposition ou suggère de voter.',
+  answers:[[l('En ese caso, podríamos {other}.','Dans ce cas, on pourrait {other}.'),
+    l('Podríamos votar.','On pourrait voter.')]],
+  grammar:g('poder',3,'cond'),select:{backup:['other','vote']},
+  reactions:[l('Anoto la segunda opción.','Je note la deuxième option.'),l('Así todos pueden opinar.','Comme ça, chacun peut donner son avis.')]
 };
 const decide={
   prompts:[l('Entonces, si hay un problema, podemos {backup}. ¿Qué les digo a los demás?',
@@ -220,13 +241,15 @@ const decide={
 
 function purposes(context){
   const pick=options(context), relay=message(context);
+  const scheduled=['tomar','enviar','confirmar','reservar','visitar','llamar'].includes(context.verb);
+  const needsHelp=['tomar','revisar','limpiar','buscar','enviar','grabar','describir','repasar'].includes(context.verb);
   return [
     ['prefer','Exprimer une préférence',1,[pick,followUp(context.verb)]],
     ['relay','Transmettre un message',1,[relay,join]],
-    ['compromise','Trouver un compromis',2,[pick,constraint,check,delegate]],
+    ['compromise','Trouver un compromis',2,[pick,scheduled?constraint:negotiate,check,delegate]],
     ['clarify','Lever un malentendu',2,[relay,reported,why,join]],
     ['account','Raconter un changement',3,[past(),change,result,again,advice]],
-    ['backup','Prévoir un plan B',3,[pick,times,check,fallback,decide]]
+    ['backup','Prévoir un plan B',3,[pick,times,check,needsHelp?fallback:groupBackup,decide]]
   ];
 }
 
@@ -266,6 +289,7 @@ export function domainGoals([i,title,es,fr,verb,verbFr,terms]){
     return {es:a,fr:b,key:a,source,forms};
   });
   const wording=variant=>facts=>{
+    facts.vote=l('votar','voter');
     facts.help=l('pedir ayuda','demander de l’aide');
     for(const k of ['x','x2']){
       const {source,forms}=facts[k];

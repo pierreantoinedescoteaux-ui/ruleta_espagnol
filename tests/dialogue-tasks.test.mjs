@@ -85,6 +85,13 @@ test('negotiation and fallback persist actual choices across interruptions',()=>
   assert.match(scene.turn.options[0].es,/tomar el metro/);
   scene.choose(0);
   assert.match(scene.choose(1).reply.es,/tomar el metro/);
+  const walk=draw(26,'compromise',{q1_0:0});
+  walk.choose(0);
+  assert.match(walk.turn.prompt.es,/diez minutos.*Luis.*quince minutos/);
+  assert.doesNotMatch(walk.turn.prompt.es,/mañana/);
+  const vote=draw(27,'backup');
+  for(const n of [0,1,0,1])vote.choose(n);
+  assert.match(vote.turn.prompt.es,/votar/);
   const gold=draw(15,'backup');
   for(const n of [0,1,0,1])gold.choose(n);
   assert.match(gold.turn.prompt.es,/pedir ayuda/);
