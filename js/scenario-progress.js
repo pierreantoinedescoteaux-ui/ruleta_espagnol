@@ -7,6 +7,8 @@ import { today } from './store.js';
 
 const plain=value=>!!value && typeof value==='object' && !Array.isArray(value);
 const safe=key=>typeof key==='string' && /^[a-zA-Z0-9_.:-]{1,100}$/.test(key) && !Object.hasOwn(Object.prototype,key);
+// Category IDs include French names, unlike generated slot keys.
+const scenarioId=key=>safe(key) || typeof key==='string' && /^facet-[\p{L}\p{N} ._-]{1,94}$/u.test(key);
 const validDay=day=>typeof day==='string' && /^\d{4}-\d\d-\d\d$/.test(day) &&
   Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0,10)===day;
 const results=['right','miss','help','self'];
@@ -17,7 +19,7 @@ function validDraw(indices){
 
 function read(st,{id}){
   const log=st.settings?.scenarioProgress;
-  const row=plain(log) && safe(id) && Object.hasOwn(log,id) && log[id];
+  const row=plain(log) && scenarioId(id) && Object.hasOwn(log,id) && log[id];
   if(!plain(row) || !validDraw(row.indices) || !Array.isArray(row.days) || row.days.length>3 ||
      !row.days.every(validDay) || new Set(row.days).size!==row.days.length ||
      ![null,...results].includes(row.last) || typeof row.fast!=='boolean' ||
@@ -38,7 +40,7 @@ export function previousDraw(st,def){
 }
 
 export function startScenario(st,def,indices){
-  if(!safe(def.id) || !validDraw(indices))return;
+  if(!scenarioId(def.id) || !validDraw(indices))return;
   const prev=read(st,def);
   if(!plain(st.settings))st.settings={};
   if(!plain(st.settings.scenarioProgress))st.settings.scenarioProgress={};

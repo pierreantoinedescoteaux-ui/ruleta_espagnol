@@ -9,12 +9,21 @@ export function relatedBooks(source) {
   return subjectLinks(source).categories;
 }
 
+export function vocabularyLabel({title,target},st){
+  const count=libraryItems(target,st.notebook.cards).length;
+  return title+' · '+count+(count===1?' fiche':' fiches');
+}
+
 export function mountRelatedBooks(dialog,body,source,st,save,bookEntry,practice) {
   const books=relatedBooks(source);
   if(!books.length)return;
   const nav=document.createElement('nav');
   nav.className='book-links';
-  nav.setAttribute('aria-label','Thèmes liés');
+  const labelText='Vocabulaire lié';
+  nav.setAttribute('aria-label',labelText);
+  const category=document.createElement('strong');
+  category.textContent=labelText;
+  nav.append(category);
   body.append(nav);
   const heading=dialog.querySelector('header strong');
   const original=heading.textContent, label=dialog.getAttribute('aria-label');
@@ -33,7 +42,7 @@ export function mountRelatedBooks(dialog,body,source,st,save,bookEntry,practice)
   // favorites, familiarity, open rows and the review filter stay in sync.
   for(const related of books){
     const {title,target}=related;
-    const link=action(nav,title);
+    const link=action(nav,vocabularyLabel(related,st));
     link.setAttribute('aria-label',title);
     link.onclick=()=>{
       silence();

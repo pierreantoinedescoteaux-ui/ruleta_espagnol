@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { load, grade } from '../js/store.js';
+import { load, grade, exportData, importData } from '../js/store.js';
 import { createExchange, exchangeSequence, grammar, line } from '../js/exchange.js';
 import { socialExchange } from '../js/social.js';
 import { topics } from '../js/catalog.js';
 import { practicePack } from '../js/group-practice.js';
-import { prepareExchange, topicForms, verbPlan, practiceOrder, dialoguePlan, dialogueReady } from '../js/verb-prep.js';
+import { prepareExchange, topicForms, verbPlan, practiceOrder, dialoguePlan, dialogueReady, previewKeys } from '../js/verb-prep.js';
 import { generateScenario, scenariosFor } from '../js/scenario-engine.js';
-import { openScenario, openPass, sampleDialogue } from '../js/topic-study.js';
+import { openScenario, openPass, sampleDialogue, dialogueList } from '../js/topic-study.js';
+import { progression } from '../js/levels.js';
 import { flowForms } from '../js/flow.js';
 import { packs } from '../js/free-data.js';
 import { createMeeting, meetingGrammar } from '../js/meeting-engine.js';
@@ -227,4 +228,71 @@ test('preparation follows the actual generated branch without playing it or chan
   const run=level=>prepareExchange(random=>createExchange('run',{random,level,sequence:2}));
   assert.equal(run(1).forms.some(g=>g.tense==='pret'),false);
   assert.ok(run(3).forms.some(g=>g.tense==='pret' && g.inf==='decir'));
+});
+
+test('Heure et durée skips a known no and a marked quiero without changing the grade or the infinitive',()=>{
+  const st=load(),pack=practicePack(topics[26],'theme-26');
+  const [def]=dialogueList(pack,progression(pack,st));
+  const scene=sampleDialogue(st,def);
+  const {rows:[{placement,card}],terms}=dialoguePlan(st,scene);
+  const no=terms.find(c=>c.es==='no');
+  assert.ok(no);
+  assert.equal(placement.es,'quiero');
+  assert.ok(terms.some(c=>c.es==='quince minutos'));
+  assert.ok(!terms.some(c=>c.es==='el minuto'),'keep the complete duration');
+  for(const word of terms)observe(st,word,'known');
+  assert.equal(dialogueReady(st,scene),false);
+  for(const mark of ['known','mastered','retired']){
+    observe(st,placement,mark);
+    const next=importData(exportData(st));
+    assert.equal(dialogueReady(next,scene),true);
+    assert.equal(next.evidence[keyFor(card)],undefined);
+    assert.deepEqual(next.items,{});
+    assert.deepEqual(next.wordReview,{});
+  }
+  observe(st,placement,'mastered'); // remove ∞
+  assert.equal(dialogueReady(st,scene),false);
+  observe(st,card,'mastered');
+  assert.equal(dialogueReady(st,scene),false);
+  observe(st,placement,'known',1); // an expired estimate can be checked again
+  assert.equal(dialogueReady(st,scene),false);
+  grade(st,'querer|pres|0',3);
+  assert.equal(dialogueReady(st,scene),true);
+  grade(st,'querer|pres|0',0);
+  st.settings.familiarSkills=['querer|pres'];
+  assert.equal(dialogueReady(st,scene),false,'an actual miss beats a general declaration');
+});
+
+test('one exact form estimate leaves the other subjects and tenses available',()=>{
+  function* story(){
+    yield {grammar:grammar('querer',0),options:[line('Quiero.','Je veux.')]};
+    yield {grammar:grammar('querer',1),options:[line('¿Quieres?','Tu veux ?')]};
+    yield {grammar:grammar('querer',0,'pret'),options:[line('Quise.','J’ai voulu.')]};
+  }
+  const st=load(),{scene}=prepareExchange(()=>exchangeSequence(story()));
+  const forms=()=>dialoguePlan(st,scene).rows.map(r=>r.placement);
+  assert.deepEqual(forms().map(r=>r.es),['quiero','quieres','quise']);
+  observe(st,forms()[0],'retired');
+  assert.deepEqual(forms().map(r=>r.es),['quieres','quise']);
+  grade(st,'querer|pres|1',3);
+  assert.deepEqual(forms().map(r=>r.es),['quise']);
+  assert.deepEqual(Object.keys(st.items),['querer|pres|1']);
+});
+
+test('an interrupted preview keeps the exposed form and word keys but never the generated reply',()=>{
+  const st=load(),pack=practicePack(topics[26],'theme-26');
+  const [def]=dialogueList(pack,progression(pack,st));
+  const sample=sampleDialogue(st,def);
+  const live=openScenario(st,{...def,preview:{sequence:0,indices:sample.indices}},0,false,()=>{},true);
+  const preview=previewKeys(dialoguePlan(st,live));
+  assert.ok(preview.includes('form:querer|pres|0'));
+  assert.ok(!preview.includes('form:querer|pres|1'));
+  assert.ok(preview.includes(keyFor({es:'el minuto',fr:'la minute'})));
+  live.checkpoint(null,{prepared:true,preview});
+  const restored=importData(exportData(st));
+  const replay=openScenario(restored,def,1,true,()=>{},true);
+  assert.deepEqual(replay.resume.preview,preview);
+  assert.equal(replay.resume.reviewed,false);
+  assert.equal(replay.resume.index,0);
+  assert.ok(!JSON.stringify(restored.settings).includes(live.turn.options[0].es));
 });

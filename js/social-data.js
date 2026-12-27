@@ -27,12 +27,14 @@ export const roles = {
   // The conversation itself supplies the sentence, so these roles use
   // the catalog's authored cloze examples rather than infinitive frames.
   hiking:{
+    title:'Préparer la randonnée',
     openings:['route','group','weekend'],side:'views',
     terms:[['la ruta corta','l’itinéraire court'],['la cascada','la cascade'],['el sendero','le sentier'],
       ['hacer una caminata','faire une randonnée'],['la subida','la montée'],
       ['¿Me puedo unir al grupo?','Je peux me joindre au groupe ?'],['vi un colibrí','j’ai vu un colibri']],
   },
   meeting:{
+    title:'Faire connaissance',
     openings:['meet','name'],side:'neighborhood',
     // The dedicated invitation list has its own cue. Never infer romantic
     // interest merely because someone selected the broader introductions topic.
@@ -42,10 +44,12 @@ export const roles = {
       ['prefiero que seamos amigos','je préfère qu’on reste amis'],['no, gracias','non, merci']],
   },
   transit:{
+    title:'Trouver son trajet',
     openings:['seat'],side:'neighborhood',tone:'polite',
     terms:[['el asiento','le siège'],['el equipaje','les bagages']],
   },
   introductions:{
+    title:'Se présenter',
     terms:people.map(row=>row.slice(0,2)),
     surface:Object.fromEntries(people.map(row=>[row[0],row.slice(2,4)])),
     introduce:Object.fromEntries(people.map(row=>[row[0],row.slice(4)])),
@@ -89,6 +93,7 @@ export const roles = {
     question:['¿Eres de aquí?', 'Tu es du coin ?', 'Soy de Cali, pero vivo aquí desde hace años.', 'Je viens de Cali, mais j’habite ici depuis des années.'],
   },
   duration:{
+    title:'Durée de l’entraînement',
     ...timeRole,
     opening:['¿Cuánto tiempo quieres entrenar?', 'Tu veux t’entraîner combien de temps ?', '¿Cuánto tiempo quiere entrenar?', 'Combien de temps voulez-vous vous entraîner ?'],
     advice:['¿Cuánto tiempo me recomiendas entrenar?', 'Tu me conseilles de m’entraîner combien de temps ?', '¿Cuánto tiempo me recomienda entrenar?', 'Combien de temps me conseillez-vous de m’entraîner ?'],
@@ -103,6 +108,7 @@ export const roles = {
     }],
   },
   sets:{
+    title:'Choisir le nombre de séries',
     ...setsRole,
     opening:['¿Cuántas series quieres hacer?', 'Tu veux faire combien de séries ?', '¿Cuántas series quiere hacer?', 'Combien de séries voulez-vous faire ?'],
     advice:['¿Cuántas series me recomiendas?', 'Tu me conseilles combien de séries ?', '¿Cuántas series me recomienda?', 'Combien de séries me conseillez-vous ?'],
@@ -118,6 +124,7 @@ export const roles = {
     alternative:['en el centro deportivo','au centre sportif'],
   },
   drink:{
+    title:'Choisir une boisson',
     openings:['order','weekend'],
     terms:[['un tinto','un café noir'],['el jugo','le jus'],['el agua','l’eau'],
       ['un chocolate caliente','un chocolat chaud'],['un café con leche','un café au lait'],
@@ -156,6 +163,7 @@ export const roles = {
     question:['¿Qué sueles pedir?', 'Tu commandes quoi d’habitude ?', 'Casi siempre pido un tinto.', 'Je commande presque toujours un café noir.'],
   },
   steps:{
+    title:'Sur la piste',
     terms:[['el paso básico','le pas de base'],['la vuelta','le tour sur soi-même'],['el ritmo','le rythme']],
     actions:{
       'el paso básico':[['practicar','travailler'],['repasar','revoir']],
@@ -186,6 +194,7 @@ export const roles = {
     question:['¿Desde cuándo bailas?', 'Tu danses depuis quand ?', 'Empecé hace dos años.', 'J’ai commencé il y a deux ans.'],
   },
   wildlife:{
+    title:'Observer les animaux',
     terms:wildlife.map(row=>row.slice(0,2)),
     surface:Object.fromEntries(wildlife.map(row=>[row[0],row.slice(2)])),
     opening:['¿Qué animal te gustaría ver?', 'Quel animal aimerais-tu voir ?', '¿Qué animal le gustaría ver?', 'Quel animal aimeriez-vous voir ?'],
@@ -221,6 +230,7 @@ export const roles = {
     question:['¿Te gusta caminar?', 'Tu aimes marcher ?', 'Sí, sobre todo por el bosque.', 'Oui, surtout en forêt.'],
   },
   equipment: {
+    title:'Partager la salle',
     openings:['training','bench'],
     cues:[['¿y tú?','et toi ?'],['entreno piernas','je travaille les jambes'],
       ['¿Entrenas aquí?','Tu t’entraînes ici ?'],['tres veces por semana','trois fois par semaine']],

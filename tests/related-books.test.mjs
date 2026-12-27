@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { topics, places } from '../js/catalog.js';
 import { libraryItems } from '../js/library.js';
 import { createCard } from '../js/notebook.js';
-import { relatedBooks } from '../js/related-books.js';
+import { relatedBooks, vocabularyLabel } from '../js/related-books.js';
 import { subjectLinks } from '../js/connections.js';
 import { facets } from '../js/taxonomy.js';
 import { scenes, practicePack } from '../js/group-practice.js';
@@ -23,6 +23,8 @@ test('running, gym and its exercise subgroup share one complete optional body bo
     const [link]=relatedBooks(source);
     assert.equal(link.title,'Parties du corps');
     assert.equal(link.target,body);
+    assert.equal(vocabularyLabel(link,{notebook:{cards:[elbow,forearm]}}),
+      'Parties du corps · '+(body.items.length+1)+' fiches');
     assert.deepEqual(libraryItems(link.target,[forearm]),[...body.items,forearm]);
     const augmented=libraryItems(link.target,[elbow,forearm]);
     assert.deepEqual(augmented,[...body.items.map(c=>c.es==='el codo'?elbow:c),forearm]);

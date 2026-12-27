@@ -300,7 +300,7 @@ export function openTopic(group,st,save,view='overview') {
     }
     if(filtered && tenses.length)mix.textContent='Infinitifs';
     mix.onclick=()=>launch(filtered && tenses.length?'recall':'mix');
-    if(!filtered && allows(topic,cards,'talk'))add(actions,'button','Dialogue','topic-talk').onclick=()=>launch('talk');
+    if(!filtered && allows(topic,cards,'talk',level))add(actions,'button','Dialogue','topic-talk').onclick=()=>launch('talk');
     if(allows(pack,cards,'gap')) add(actions,'button','Phrases','topic-phrases').onclick=()=>launch('gap');
     if(filtered && tenses.length && !pack.rows.length)add(panel,'small','Pas encore de phrase vérifiée pour ce temps.');
     const {pool,ready,available,timed}=sprintAvailability(cards,st);

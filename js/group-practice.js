@@ -174,14 +174,14 @@ export const flowModes = {
 
 // Eligibility follows the active level. A mode that requires an example
 // or a conversation must stay inside the chosen meanings.
-export function allows(pack,cards,mode){
+export function allows(pack,cards,mode,level){
   if(!cards.length || !Object.hasOwn(flowModes,mode))return false;
   switch(flowModes[mode].needs){
     case 'conversation': {
       if(pack.social?.some(r=>r.pool.filter(c=>cards.includes(c)).length>=2))return true;
       if(pack.reviewOnly || pack.practiceItems)return false;
       const keys=new Set(cards.map(keyFor));
-      return scenariosFor(pack.id).some(d=>d.focusSlot &&
+      return scenariosFor(pack.id).some(d=>(!level || d.level===level) && d.focusSlot &&
         d.slots[d.focusSlot].filter(c=>keys.has(keyFor(c.source))).length>=2);
     }
     case 'rows': {

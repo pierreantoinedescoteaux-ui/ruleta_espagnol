@@ -6,7 +6,9 @@ import { resolveVerb, verbSense } from './verb-roster.js';
 import { conjugate } from './conjugate.js';
 import { sentenceCards } from './sentence-memory.js';
 import { metadata } from './taxonomy.js';
-import { needsMeaning } from './review.js';
+import { needsMeaning, resting, wordStrength } from './review.js';
+import { wordParts } from './word-parts.js';
+import { itemKey } from './store.js';
 import { keyFor } from './stars.js';
 
 const order=Object.keys(TENSES);
@@ -134,7 +136,7 @@ function vocabulary(st,lines,forms) {
   const skip=new Set(['sí',...forms.map(f=>f.inf)]);
   const cards=new Map();
   for(const {es:text,fr} of lines) {
-    const terms=sentenceCards(st,text).filter(c=>{
+    const terms=sentenceCards(st,text,{translation:fr}).filter(c=>{
       if(skip.has(c.es) || !c.fr || c.fr.includes('?'))return false;
       if(forms.some(f=>f.example && words(c.es).includes(words(f.example.form))))return false;
       // « Manejar » in « manejar el estrés » means gérer.
@@ -145,21 +147,40 @@ function vocabulary(st,lines,forms) {
     });
     for(const c of terms){
       const term=words(c.es.replace(/^(?:el|la|los|las|un|una) /,''));
-      if(terms.some(other=>other!==c && other.es.length>c.es.length && words(other.es).includes(term)))continue;
-      if(needsMeaning(st,c))cards.set(keyFor(c),c);
+      if(terms.some(other=>other!==c && (wordParts(other).some(part=>keyFor(part)===keyFor(c)) ||
+        other.es.length>c.es.length && words(other.es).includes(term))))continue;
+      if(needsMeaning(st,c) && wordStrength(st,c)<60)cards.set(keyFor(c),c);
     }
   }
   return [...cards.values()];
 }
 
+// A declaration about « quiero » cannot grade querer or its other people.
+// Reuse placement intervals, keeping this key out of the graded verb ledger.
+export const formKey=({inf,tense,person})=>'form:'+itemKey(inf,tense,person);
+
 export function dialoguePlan(st,scene) {
   const {forms=[],lines=[]}=scene?.requirements || {};
-  const rows=targetsFor(st,forms).filter(row=>
-    !row.ready && !['recalled','retained'].includes(row.state) ||
-    row.card && needsMeaning(st,row.card)
-  ).sort((a,b)=>order.indexOf(a.tense)-order.indexOf(b.tense));
+  const familiar=st.settings?.familiarSkills;
+  const rows=targetsFor(st,forms).filter(row=>{
+    if(!row.example?.form || row.ready || ['recalled','retained'].includes(row.state))return false;
+    if(row.state==='new' && Array.isArray(familiar) && familiar.includes(row.id))return false;
+    row.placement={id:formKey(row),es:row.example.form,fr:[row.inf,row.fr].filter(Boolean).join(' · ')};
+    return !resting(st,row.placement);
+  }).sort((a,b)=>order.indexOf(a.tense)-order.indexOf(b.tense));
   const terms=vocabulary(st,lines,forms);
   return {rows,terms};
+}
+
+// Only the exposed senses and conjugations lose independent recall. Retain
+// keys across a reload, never the phrase, typed response or recording.
+export function previewKeys({rows,terms}){
+  const keys=terms.flatMap(c=>[c,...wordParts(c)]).map(keyFor);
+  for(const row of rows){
+    keys.push(formKey(row));
+    if(row.card)keys.push(keyFor(row.card));
+  }
+  return [...new Set(keys)];
 }
 
 export function dialogueReady(st,scene) {
