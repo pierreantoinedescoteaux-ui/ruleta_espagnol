@@ -70,3 +70,30 @@ test('promoting sentence and rule vocabulary preserves both histories across a p
   }
   assert.ok(!evidenceFor(restored,cards.find(c=>c.es==='hoy')).recalled);
 });
+
+test('a supporting sense keeps its catalogue example in review after being encountered in a longer phrase',async()=>{
+  const {studyCards}=await import('../js/study-cards.js');
+  const st=load(),ayer=sentenceTerms.find(c=>c.es==='ayer');
+  recordWord(st,ayer,'recalled');
+  const restored=importData(exportData(st));
+  assert.equal(studyCards(restored).get(keyFor(ayer)),cards.find(c=>c.es==='ayer'));
+});
+
+test('an isolated reply and an idiom never award the unrelated literal sense',async()=>{
+  const {wordReading}=await import('../js/sentence-memory.js');
+  for(const [line,word,unrelated] of [
+    ['No puedo.','No','no'],['No me acuerdo.','acuerdo','el acuerdo'],
+    ['Estoy a punto de salir.','punto','el punto'],['A pesar de todo.','pesar','pesar'],
+    ['En vez de salir.','vez','la vez'],['Un azul claro.','claro','claro'],
+    ['La cerca está rota.','cerca','cerca']
+  ]){
+    const i=line.indexOf(word);
+    const reading=wordReading({word,before:line.slice(0,i),after:line.slice(i+word.length)});
+    assert.notEqual(reading.card?.es,unrelated,line);
+    assert.ok(!sentenceCards({},line).some(c=>c.es===unrelated),line);
+  }
+  for(const es of ['no','claro','cerca']){
+    const card=cards.find(c=>c.es===es);
+    assert.ok(sentenceCards({},card.example).includes(card),card.example);
+  }
+});

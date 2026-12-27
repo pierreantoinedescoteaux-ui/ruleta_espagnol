@@ -197,6 +197,22 @@ function resolve({word,before='',after=''},personal){
   const prev=before.match(/\p{L}+$/u)?.[0],next=after.match(/^\p{L}+/u)?.[0];
   // Local readings only. A duration, route and destination cannot stand
   // in for ordinary hacer, por (cause) or another use of the preposition.
+  // Punctuation distinguishes a standalone reply from negation or
+  // description. One reading serves both tap hints and sentence credit.
+  const reply=(!before || /[¿¡.,!?…:;]$/u.test(before)) && (!after || /^[.,!?…:;]/u.test(after));
+  if(key==='no' && !reply)return sense('no','ne… pas','Adverbe');
+  if(key==='claro' && !reply){
+    if(next==='que')return sense('claro que','bien sûr que','Expression');
+    if(prev==='está')return sense('está claro','c’est clair','Expression');
+    return sense('claro','clair','Adjectif');
+  }
+  if(key==='cerca' && ['la','una','esa'].includes(prev))return sense('la cerca','la clôture');
+  if(key==='acuerdo' && /(?:^| )no me$/u.test(before))return sense('no me acuerdo','je ne me souviens pas','Expression');
+  if(key==='punto' && prev==='a' && next==='de')return before.endsWith('estoy a')
+    ? sense('estoy a punto de','je suis sur le point de','Expression')
+    : sense('a punto de','sur le point de','Expression');
+  if(key==='pesar' && prev==='a' && next==='de')return sense('a pesar de','malgré','Expression',single('a pesar de'));
+  if(key==='vez' && prev==='en' && next==='de')return sense('en vez de','au lieu de','Expression',single('en vez de'));
   if(key==='de' || key==='del'){
     const card=nounLink(before,after,key);
     if(card)return sense(card.es,card.fr,card.pos,card);

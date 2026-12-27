@@ -23,7 +23,12 @@ for(const {slug} of places)for(const time of Object.keys(TENSES)){
 
 export function studyCards(st){
   const cards=new Map(catalog);
-  for(const card of sentenceTerms)if(st.evidence?.[keyFor(card)] || st.wordReview?.[keyFor(card)] || st.saved?.includes(keyFor(card)))cards.set(keyFor(card),card);
+  // A supporting term can later receive a full practice card. Keep the
+  // richer catalogue entry and its example under the original review ID.
+  for(const card of sentenceTerms){
+    const key=keyFor(card);
+    if(!cards.has(key) && (st.evidence?.[key] || st.wordReview?.[key] || st.saved?.includes(key)))cards.set(key,card);
+  }
   for(const card of st.notebook.cards)cards.set(keyFor(card),card);
   return cards;
 }

@@ -57,6 +57,10 @@ test('a point in time, ongoing duration and elapsed time use distinct frames',()
     assert.deepEqual(parts(es),[]);
 });
 
+// Once a support word has its own unit, both readers must return that
+// exact catalogue object. Continue testing the original example too.
+const canonical=term=>uniqueCards.find(c=>keyFor(c)===keyFor(term)) || term;
+
 test('the new supporting meanings each have a bilingual example and a limited set of reviewed uses',()=>{
   for(const [es,fr,targets] of [
     ['y','et',['¿y tú?']],['ayer','hier',['desde ayer']],['enero','janvier',['desde enero']],
@@ -65,7 +69,7 @@ test('the new supporting meanings each have a bilingual example and a limited se
   ]){
     const term=sentenceTerms.find(c=>c.es===es && c.fr===fr);
     assert.ok(term?.example.includes(es) && term?.translation,es);
-    const uses=uniqueCards.filter(c=>wordParts(c).includes(term)).map(c=>c.es);
+    const uses=uniqueCards.filter(c=>wordParts(c).includes(canonical(term))).map(c=>c.es);
     assert.deepEqual(uses.sort(),targets.sort(),es);
   }
   const cause=find('por');
@@ -159,8 +163,8 @@ test('every reviewed component is discoverable in its bilingual card and the new
   }
   for(const term of sentenceTerms.filter(c=>['y','enero','ayer','por','la pista','hace','de'].includes(c.es))){
     assert.ok(components.has(keyFor(term)),term.es);
-    assert.ok(sentenceCards({},term.example).includes(term),term.example);
-    assert.equal(tap(term.example,term.es==='la pista'?'pista':term.es),term,term.example);
+    assert.ok(sentenceCards({},term.example).includes(canonical(term)),term.example);
+    assert.equal(tap(term.example,term.es==='la pista'?'pista':term.es),canonical(term),term.example);
   }
 });
 
