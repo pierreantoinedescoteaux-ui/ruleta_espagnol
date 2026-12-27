@@ -1,5 +1,6 @@
 import { multiSelect } from './filter-menu.js';
 import { wordStrength } from './review.js';
+import { placementDelay } from './learning-policy.js';
 import { knownCombination } from './measures.js';
 import { tagFeedback } from './feedback.js';
 import { byFrequency, mountFrequency, showRank } from './frequency.js';
@@ -127,7 +128,9 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
   const secure=c=>wordStrength(st,c)>=85;
   const frequency=pack.id==='theme-7' && mountFrequency(bar,()=>{render();body.scrollTop=0});
   if(frequency)bar.after(frequency.parentNode.querySelector('small'));
-  const note=node(body,'p','✓ Assez bien · 3 j     ✓✓ Maîtrisé · '+(st.settings.pauseMastered?'en pause':'30 j'),'known-note');
+  const note=node(body,'p','','known-note');
+  note.onlearningchange=()=>note.textContent='✓ Assez bien · '+placementDelay(st.settings,false)+'     ✓✓ Maîtrisé · '+placementDelay(st.settings,true);
+  note.onlearningchange();
   const place=button(body,'Indiquer mes acquis · toute l’unité',()=>{
     document.dispatchEvent(new CustomEvent('placewords',{detail:{title:pack.title,items:pack.items.concat(pack.extraWords || []),back:changed=>{
       if(changed && dialog.open){progress.placement();render()}

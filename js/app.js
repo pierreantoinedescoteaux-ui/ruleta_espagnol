@@ -1,3 +1,4 @@
+import { learningControls } from './learning-settings.js';
 import { filterTiles } from './choices.js';
 import { swapNote } from './verb-attribution.js';
 import { updateAlbum } from './postcards.js';
@@ -1288,7 +1289,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   function showPassLength(){
     $('pass-length').textContent='Parcours · '+passSize(st.settings)+' mots par étape';
   }
-  const prefs = document.querySelectorAll('#v-settings [data-k]');
+  const learning=learningControls(st,persist);
+  const prefs = document.querySelectorAll('#v-settings [data-k]:not(.learning-options *)');
   const tenseButtons = document.querySelectorAll('#v-settings [data-tense]');
   for (const field of prefs) {
     field.onchange = () => {
@@ -1296,10 +1298,6 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
         /^\d+$/.test(field.value) ? Number(field.value) : field.value;
       st.settings[field.dataset.k] = value;
       if(field.dataset.k==='spins')showPassLength();
-      if(field.closest('.recall-options')){
-        for(const preview of document.querySelectorAll('.pass-preview'))
-          preview.dispatchEvent(new Event('recall-settings'));
-      }
       if(field.dataset.k==='sound')syncSamples();
       configureAudio(st.settings);
       if(['worldMusic','worldTheme','sessionMusic'].includes(field.dataset.k))worldSound();
@@ -1332,6 +1330,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     poolMenu.refresh(values);
   }
   function renderSettings() {
+    learning.render();
     renderGoal();
     showPassLength();
     syncSamples();
@@ -1384,6 +1383,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
         return;
       }
       Object.assign(st, next);
+      learning.clearUndo();
       configureAudio(st.settings);
       worldSound();
       renderSettings();

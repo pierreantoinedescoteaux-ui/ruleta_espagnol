@@ -1,3 +1,4 @@
+import { pref } from './learning-policy.js';
 // One scheduler per open topic. Only record() writes to learner state.
 // Recognition / recall and conjugation grades still belong to review and store.
 import { adaptivePlanner, reviewFormat } from './adaptive-review.js';
@@ -736,7 +737,7 @@ export function createFlow(id, st, options={}, customPack=null) {
         chain=chain.filter(t=>t.card!==card);
       }
       retries=retries.filter(r=>r.card!==card || r.mode!==mode);
-      retries.push({type,card,mode,due:turn+3,failed:target==='miss'});
+      retries.push({type,card,mode,due:turn+1+pref(st.settings,'retryGap'),failed:target==='miss'});
     }
     return true;
   }

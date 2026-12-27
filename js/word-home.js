@@ -91,7 +91,7 @@ export function shelfCounts(rows,inventory){
 
 export function openWordHome(st,save,memory){
   const {dialog,body}=shell('Mots','word-home');
-  const rows=wordShelves(st);
+  let rows=wordShelves(st);
   const {inventory,items}=memorySnapshot(st);
   const {include,exclude}=shelfPlan(rows,st.settings);
   body.innerHTML=`
@@ -232,6 +232,10 @@ export function openWordHome(st,save,memory){
     };
   }
   draw();
+  dialog.addEventListener('learningchange',()=>{
+    rows=wordShelves(st);
+    draw();
+  });
   get('.word-infinitives').onclick=open(()=>memory.reviewVerbs(back));
   const placement=get('.word-placement');
   if(!items.length)body.querySelector('.word-more').before(placement);

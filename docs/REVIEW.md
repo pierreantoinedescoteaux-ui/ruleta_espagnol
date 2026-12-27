@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.70.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.71.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -355,3 +355,9 @@ Each request counts once. Live means available in the installed release. Preview
 - **R191 · Live · Everyday Spanish** — In Lexique search for acabo de, quiero decir or me parece que. Open the unit, listen and try recalling it. Check that the French cue and Spanish example teach the same use.
 - **R192 · Live · Make room to move on** — In Mots miss the same remaining word twice with other work available. Try Suite or reopen Mots. Check that new work is available and the missed word can still be reviewed. Check a filtered lesson without leaving your chosen themes.
 - **R193 · Live · Meaning or ending** — For ¿Cuándo vuelves a Cali? try Cuando llegas a Cali. Look for the contrast in Mots proches and check that cuándo and the conjugation stay protected. On a missed verb, try choosing Sens du verbe instead of Conjugaison.
+
+## Learning controls · 1.71.0
+
+- **R194 · Live · Choose your pace** — Under Réglages → Apprentissage et rappels choose Découvrir. Change the pause after errors, close and reopen from a lesson. Check Sur mesure and try reset followed by Annuler.
+- **R195 · Live · Spacing and credit** — Under Espacer les révisions choose Doubler and 5 scheduled successes. Try ¿Cuándo llegas a Cali? for Quand reviens-tu à Cali ? without help. Check the credit on cuándo and the miss on volver, then check the next due date in Mes mots.
+- **R196 · Live · Pause selected words** — In Mes acquis select Les pronoms sujets → Tout ∞, set one to ✓, preview and save. Reopen Mes mots and filter Mes coches. Only the other pronouns should show ∞ and a later real error can reopen one.

@@ -1,5 +1,6 @@
 // Learning is derived from the existing bilingual evidence. A preview or
 // quiz can leave a meaning pending even when its next spaced test is later.
+import { pref } from './learning-policy.js';
 import { keyFor } from './stars.js';
 import { availableWord, evidenceFor, needsMeaning, lessonRecalls, checksLeft, productions, reviewPolicy } from './review.js';
 import { slot, normalized, wordCue } from './word-cue.js';
@@ -50,12 +51,12 @@ export function lessonStage(st,card,now=Date.now()){
   if(!e.sentenceRun && wordContext(card))return 'context';
 }
 
-// After two failed attempts, give the learner a break on the automatic
+// After repeated failed attempts, give the learner a break on the automatic
 // path. The word stays available in review and explicit repair.
-const parkAfter=2;
 export function recentRepair(st,c,now=Date.now()){
   const row=st.wordReview?.[key(c)];
-  return !!(row?.missed && row.errors>=parkAfter && row.last>now-600000);
+  return !!(row?.missed && row.errors>=pref(st.settings,'parkAfter') &&
+    pref(st.settings,'parkMinutes')>0 && row.last>now-pref(st.settings,'parkMinutes')*60000);
 }
 
 // A wave never crosses the caller's scope. Start interrupted rounds first,
@@ -72,6 +73,7 @@ export function lessonBatch(st,items,shuffle=xs=>xs){
   // Repeated misses deserve a slot, not the entire next lesson. Rotate
   // by last actual attempt, including after leaving and reopening Mots.
   const persistent=[],recent=[];
+  const parkAfter=pref(st.settings,'parkAfter');
   for(const c of missed){
     const row=st.wordReview?.[key(c)];
     (row?.errors>=parkAfter?persistent:recent).push(c);
@@ -79,8 +81,9 @@ export function lessonBatch(st,items,shuffle=xs=>xs){
   const oldest=(a,b)=>latest(b,a);
   recent.sort(oldest);
   persistent.sort(oldest);
-  const batch=recent.splice(0,1).concat(persistent.splice(0,1));
-  if(batch.length<2 && recent.length)batch.push(recent.shift());
+  const slots=pref(st.settings,'repairSlots');
+  const batch=recent.splice(0,Math.min(1,2-slots)).concat(persistent.splice(0,slots));
+  batch.push(...recent.splice(0,2-batch.length));
   const repairs=recent.concat(persistent);
   batch.push(...started.sort(latest).slice(0,4-batch.length));
   if(batch.length<4)batch.push(...pairIntroductions(shuffle(fresh)).slice(0,4-batch.length));
@@ -110,7 +113,7 @@ export function wordLesson(st,cards){
     const cost=c=>{
       const type=stage(c);
       if(c===previous)return 100;
-      if(last.has(c) && turns-last.get(c)<2)return 50;
+      if(last.has(c) && turns-last.get(c)<pref(st.settings,'retryGap'))return 50;
       if(tried.has(c) && evidenceFor(st,c).missed)return -1;
       if(type==='new' || type==='quiz')return 0;
       if(type==='context')return tried.has(c)?30:1;
@@ -126,7 +129,7 @@ export function wordLesson(st,cards){
     if(outcome!=='right'){
       const n=(failures.get(card)||0)+1;
       failures.set(card,n);
-      if(n>=parkAfter)parked.add(card);
+      if(n>=pref(st.settings,'parkAfter'))parked.add(card);
     }
   }
   function length(){

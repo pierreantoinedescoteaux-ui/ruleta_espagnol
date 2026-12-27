@@ -262,3 +262,6 @@ R190 lexicon @lexicon_tiles @category_search
 R191 conversation-bridge content-review word-lesson @category_search @word_placement @unit_routes
 R192 learner-trials word-lesson adaptive-review guided-pass review @rotate_words @word_learning @mixed_recall
 R193 diagnosis flow-feedback practice-audit similar @meaning_or_form @lookalikes @focused_repair @targeted_progress
+R194 learning-controls learner-trials word-lesson adaptive-review guided-pass flow @learning_controls @recall_settings @paso_small
+R195 learning-controls review diagnosis practice-audit @learning_controls @meaning_or_form
+R196 learning-controls word-start library-edit review @learning_controls @word_placement @word_scroll

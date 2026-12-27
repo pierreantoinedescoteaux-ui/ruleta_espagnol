@@ -1,9 +1,10 @@
+import { placementDelay } from './learning-policy.js';
 import { keyFor } from './stars.js';
 import { shell } from './free.js';
 import { placement, marks } from './word-start.js';
 
 const normal=s=>s.normalize('NFD').replace(/\p{M}/gu,'').trim().toLowerCase();
-const labels=['Sans coche','✓ Assez bien','✓✓ Maîtrisé'];
+const labels=['Sans coche','✓ Assez bien','✓✓ Maîtrisé','∞ Sans rappel'];
 function add(parent,tag,text='',cls=''){
   const el=document.createElement(tag);
   el.className=cls;
@@ -52,9 +53,14 @@ export function wordStart(st,save,back,initial){
   }
   function levels(){
     const hints=add(top,'div','','place-levels');
-    add(hints,'span','✓ 60 % · 3 j');
-    hints.setAttribute('title','Score de départ et délai avant révision');
-    add(hints,'span',st.settings.pauseMastered?'✓✓ 100 % · en pause':'✓✓ 100 % · 30 j');
+    hints.classList.add('placement-note');
+    hints.onlearningchange=()=>{
+      hints.replaceChildren();
+      add(hints,'span','✓ 60 % · '+placementDelay(st.settings,false));
+      add(hints,'span','✓✓ 100 % · '+placementDelay(st.settings,true));
+      add(hints,'span','∞ Sans rappel');
+    };
+    hints.onlearningchange();
   }
   function confirmExit(){
     if(!draft.pending.size)return stay();
@@ -112,7 +118,7 @@ export function wordStart(st,save,back,initial){
     levels();
     const bulk=add(top,'div','','place-bulk');
     let visible=group.rows;
-    for(const [value,label] of [['known','Tout ✓'],['mastered','Tout ✓✓']]){
+    for(const [value,label] of [['known','Tout ✓'],['mastered','Tout ✓✓'],['retired','Tout ∞']]){
       const b=button(bulk,label,()=>{
         draft.bulk({rows:visible},value);
         refresh();
@@ -134,7 +140,7 @@ export function wordStart(st,save,back,initial){
     });
     button(foot,'Autre groupe',browse);
     const next=button(foot,'',()=>{
-      const y=list.scrollTop,loaded=painted.length/2;
+      const y=list.scrollTop,loaded=painted.length/(marks.length-1);
       fromPreview=()=>edit(group,{query,y,loaded});
       preview();
     },'primary');
@@ -159,7 +165,7 @@ export function wordStart(st,save,back,initial){
           const text=add(line,'div');
           add(text,'strong',row.card.es).lang='es';
           add(text,'small',row.card.fr);
-          for(const [value,label] of [['known','✓'],['mastered','✓✓']]){
+          for(const [value,label] of [['known','✓'],['mastered','✓✓'],['retired','∞']]){
             const b=button(line,label,()=>{
               draft.set(row,draft.mark(row)===value?'':value);
               refresh();
@@ -188,7 +194,7 @@ export function wordStart(st,save,back,initial){
   function preview(){
     screen('Aperçu',fromPreview);
     levels();
-    add(top,'small','Un même mot garde sa coche dans chaque unité. Le délai indique quand le revoir. Aucun XP ajouté.');
+    add(top,'small','Un même mot garde sa coche dans chaque unité. Avec ∞, il reste dans les phrases et revient en cas d’erreur. Aucun XP ajouté.');
     const error=add(top,'small','','place-error');
     error.setAttribute('role','alert');
     for(const value of marks){

@@ -1,5 +1,5 @@
 import { lessonStage } from './word-lesson.js';
-import { needsMeaning } from './review.js';
+import { retired, needsMeaning } from './review.js';
 // A cross-topic view of existing progress. It never owns a second set of grades.
 import { topics, uniqueCards } from './catalog.js';
 import { studyCards } from './study-cards.js';
@@ -100,7 +100,7 @@ export function memorySnapshot(st,now=Date.now()){
       gender:pos==='Nom' ? genderFor(card) : '', family,category,
       score:seen || score ? score : null,
       due:seen ? reviewDate(st,card) : undefined,last:st.wordReview[key]?.last,
-      sprint:seen && sprintReady(st,card),mark:!known || card.base ? '' : e.mastered ? 'mastered' : 'known',
+      sprint:seen && sprintReady(st,card),mark:!known || card.base ? '' : retired(e) ? 'retired' : e.mastered ? 'mastered' : 'known',
       sortable:!seen && kind!=='sentence' && !card.base});
     if(kind==='sentence')continue;
     if(!seen){
@@ -167,22 +167,24 @@ export function verbVocabulary(st,now=Date.now(),learning=false){
 // check. Undo owns only the placement fields. Preserve intervening study,
 // and never reinstate a mark that a newer answer or manual change removed.
 export function placeWords(st,cards,level,now=Date.now()){
-  if(!['known','mastered','clear'].includes(level))throw new RangeError('Niveau inconnu');
+  if(!['known','mastered','retired','clear'].includes(level))throw new RangeError('Niveau inconnu');
   return placeLevels(st,Array.from(cards,c=>[c,level]),now);
 }
 
 export function placeLevels(st,pairs,now=Date.now()){
-  if(pairs.some(([,level])=>!['known','mastered','clear'].includes(level)))throw new RangeError('Niveau inconnu');
+  if(pairs.some(([,level])=>!['known','mastered','retired','clear'].includes(level)))throw new RangeError('Niveau inconnu');
   const changes=new Map();
   const fields=['known','mastered','knownDue','verify'];
   const read=row=>fields.map(k=>row[k]);
   for(const [card,level] of pairs){
     if(card.base || card.contextOnly)continue;
     const key=keyFor(card), row=st.evidence[key];
-    const old=!row?.known ? 'clear' : row.mastered ? 'mastered' : 'known';
+    const old=!row?.known ? 'clear' : retired(row) ? 'retired' : row.mastered ? 'mastered' : 'known';
     if(old===level)continue;
     const before=row && read(row);
-    observe(st,card,level==='clear' ? old : level,now);
+    if(old==='retired')observe(st,card,'mastered',now);
+    if(level!=='clear')observe(st,card,level,now);
+    else if(old!=='retired')observe(st,card,old,now);
     changes.set(key,{before,after:read(st.evidence[key]),last:st.wordReview[key]?.last});
   }
   return {count:changes.size,undo(save){

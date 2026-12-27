@@ -176,3 +176,9 @@
 .word-home .quiz-body .word-placement,:is(.my-words,.tier-book).free-book .quiz-body .word-placement{width:100%;background:#d9f1ec;color:#005d55;min-height:44px;margin:8px 0 0;border-radius:14px;font:900 16px/1.2 Nunito,sans-serif}
 .my-words.lex-quiz[open]>.quiz-body{padding-top:0;overflow-anchor:none}
 .my-words .words-tools{padding-top:10px}
+.word-start .place-bulk{grid-template-columns:repeat(4,minmax(0,1fr))}
+.word-start .place-bulk button{font-size:14px;padding-inline:2px}
+.word-start .place-line [data-level=retired][aria-pressed=true],.word-start .place-bulk button[data-level=retired]{background:var(--plum);color:var(--cream)}
+.word-start .placement-note{flex-wrap:wrap;justify-content:flex-start;gap:3px 12px;line-height:1.4}
+.word-start .placement-note span{white-space:nowrap}
+.word-start .place-line div{overflow-wrap:anywhere}

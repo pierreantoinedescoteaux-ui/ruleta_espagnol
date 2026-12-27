@@ -38,6 +38,7 @@ export function setupQuickSettings(st, _persist, { pauseMic, renderSettings, ren
   const groups = [...page.querySelectorAll('.prefs')].map(panel => {
     const heading = panel.previousElementSibling;
     const key = panel.querySelector('[data-k=spins]') ? 'practice'
+      : panel.matches('.learning-options') ? 'learning'
       : panel.querySelector('[data-k=musicVolume]') ? 'audio' : 'voice';
     panel.dataset.group = key;
     const toggle=document.createElement('button');
@@ -100,6 +101,11 @@ export function setupQuickSettings(st, _persist, { pauseMic, renderSettings, ren
       after.before(heading,panel);
     }
     modal.remove();
+    if(modal.dataset.learningChanged){
+      delete modal.dataset.learningChanged;
+      for(const dialog of document.querySelectorAll('dialog[open]'))
+        dialog.dispatchEvent(new Event('learningchange'));
+    }
     // Keep Sprint's local rhythm switch in sync if sound was just toggled.
     const rhythm = document.querySelector('.sprint[open] .sprint-bar button[aria-pressed]');
     if (rhythm) {

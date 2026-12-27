@@ -350,30 +350,8 @@
     <h3>Pratique</h3>
     <div class="prefs">
       <label><span>Questions par série<small id="pass-length"></small></span><select data-k="spins"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select></label>
-      <label>Révisions par lot<select data-k="reviewShare"><option value="0">0 % · nouveaux en priorité</option><option value="10">10 % · rapide</option><option value="25">¼ · adaptatif</option><option value="50">½ · adaptatif</option><option value="75">¾ · adaptatif</option></select></label>
       <button id="goal-setting" type="button" aria-haspopup="dialog">Mon objectif <b id="goal-value"></b><span aria-hidden="true">›</span></button>
       <button id="word-placement" type="button" aria-haspopup="dialog">Mes acquis en vocabulaire <span aria-hidden="true">›</span></button>
-      <details class="pick-tools recall-options">
-        <summary>Rappels par mot</summary>
-        <p>À la découverte du mot, seuls les rappels sans aide comptent. Choisis 0 pour passer le mot.</p>
-        <label>Sans coche<select data-k="recallNew"><option>1</option><option>2</option><option>3</option></select></label>
-        <label>✓ Assez bien<select data-k="recallKnown"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
-        <label>✓✓ Maîtrisé<select data-k="recallMastered"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
-        <label>Mettre en pause les révisions des mots ✓✓<input type="checkbox" data-k="pauseMastered"></label>
-        <p>Les mots restent disponibles dans les phrases. Une erreur les remet en révision.</p>
-      </details>
-      <details class="pick-tools pace-options"><summary>Rythme et progression</summary>
-      <label>Choix → mémoire<select data-k="choiceGoal"><option value="70">70 %</option><option value="80">80 %</option><option value="90">90 %</option></select></label>
-      <label>Mémoire → dialogue<select data-k="recallGoal"><option value="60">60 %</option><option value="75">75 %</option><option value="90">90 %</option></select></label>
-      <label>Rythme adaptatif<select data-k="paceBand"><option value="50-70">50–70 % · Plus vite</option><option value="60-80">60–80 %</option><option value="60-90">60–90 % · Consolider</option><option value="off">Manuel</option></select></label>
-      <details class="review-options">
-        <summary>Révision adaptative</summary>
-        <label>Choix réussis avant rappel<select data-k="reviewChoices"><option>1</option><option>2</option><option>3</option></select></label>
-        <label>Retour aux choix après<select data-k="reviewMisses"><option value="2">2 erreurs</option><option value="3">3 erreurs</option><option value="4">4 erreurs</option></select></label>
-        <label>Phrase après<select data-k="reviewSentences"><option value="1">1 rappel dû</option><option value="2">2 rappels dus</option><option value="3">3 rappels dus</option><option value="0">Jamais</option></select></label>
-        <label>Nouveautés dès<select data-k="reviewFresh"><option value="40">40 % prêts</option><option value="60">60 % prêts</option><option value="80">80 % prêts</option><option value="0">Jamais</option></select></label>
-      </details>
-      </details>
       <details class="pick-tools roulette-options"><summary>Verbes et temps</summary>
       <label>Nouveau temps · 10 max.<input type="checkbox" role="switch" data-k="shortFirst"></label>
       <label>Formes régulières parmi les exceptions<select data-k="contrastEvery"><option value="3">1 sur 3</option><option value="4">1 sur 4</option><option value="0">Aucune</option></select></label>
@@ -383,6 +361,64 @@
         <button data-tense="irA">Ir a + inf.</button><button data-tense="impf">Imparfait</button><button data-tense="fut">Futur</button><button data-tense="cond">Conditionnel</button>
       </div>
       </details>
+    </div>
+    <h3>Apprentissage et rappels</h3>
+    <div class="prefs learning-options">
+      <label>Mon rythme<select id="learning-mix">
+        <option value="explore">Découvrir</option><option value="balanced">Équilibré</option>
+        <option value="focus">Consolider</option><option value="custom" disabled>Sur mesure</option>
+      </select></label>
+      <p id="mix-description" role="status"></p>
+      <details class="pick-tools mix-options"><summary>Nouveautés et révisions</summary>
+        <label>Mots difficiles par groupe de 4<select data-k="repairSlots"><option value="0">0</option><option value="1">1</option><option value="2">2</option></select></label>
+        <p>Dans Mots, ce sont les erreurs répétées. S’il reste peu de mots, on complète avec ceux à revoir.</p>
+        <label>Révisions en parcours guidé<select data-k="reviewShare"><option value="0">0 %</option><option value="10">10 %</option><option value="25">25 %</option><option value="50">50 %</option><option value="75">75 %</option></select></label>
+        <p>Le parcours renforce la révision en cas de difficulté, sauf à 0 % tant qu’il reste des nouveautés.</p>
+        <label>En révision, ajouter des mots dès<select data-k="reviewFresh"><option value="40">40 % prêts</option><option value="60">60 % prêts</option><option value="80">80 % prêts</option><option value="0">Jamais</option></select></label>
+        <label>Priorité<select data-k="reviewOrder"><option value="miss">Erreurs</option><option value="due">Retard</option></select></label>
+        <label>Vérifier un acquis<select data-k="probeEvery"><option value="0">Sans priorité</option><option value="3">1 sur 3</option><option value="5">1 sur 5</option><option value="10">1 sur 10</option></select></label>
+        <p>Si disponible, en révision de mots et de conjugaisons.</p>
+      </details>
+      <details class="pick-tools error-options"><summary>Après une erreur</summary>
+        <label>Autres mots avant de réessayer<select data-k="retryGap"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+        <p>Dans Mots et les unités, si la série est assez longue.</p>
+        <label>Mettre un mot de côté après<select data-k="parkAfter"><option value="1">1 échec</option><option value="2">2 échecs</option><option value="3">3 échecs</option><option value="4">4 échecs</option></select></label>
+        <label>Si le niveau bloque, le quitter pour<select data-k="parkMinutes"><option value="0">Non</option><option value="10">10 min</option><option value="30">30 min</option><option value="60">1 h</option></select></label>
+        <p>Dans Mots, la suite peut passer à un autre niveau pendant ce délai. Tu peux toujours réessayer.</p>
+      </details>
+      <details class="pick-tools recall-options">
+        <summary>Rappels à la découverte</summary>
+        <p>À la découverte du mot, seuls les rappels sans aide comptent. Choisis 0 pour passer le mot.</p>
+        <label>Sans coche<select data-k="recallNew"><option>1</option><option>2</option><option>3</option></select></label>
+        <label>✓ Assez bien<select data-k="recallKnown"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+        <label>✓✓ Maîtrisé<select data-k="recallMastered"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+      </details>
+      <details class="pick-tools spacing-options"><summary>Espacer les révisions</summary>
+        <label>Après un rappel réussi<select data-k="spacing"><option value="short">Rapproché</option><option value="normal">Habituel</option><option value="long">Espacé</option><option value="double">Doubler</option></select></label>
+        <p id="spacing-preview" role="status"></p>
+        <label>Pause après 3 réussites sans aide<select data-k="fluentDays"><option value="1">1 jour</option><option value="3">3 jours</option><option value="5">5 jours</option><option value="7">7 jours</option></select></label>
+        <label>✓ Assez bien<select data-k="knownDays"><option value="1">1 jour</option><option value="3">3 jours</option><option value="7">7 jours</option><option value="14">14 jours</option></select></label>
+        <label>✓✓ Maîtrisé<select data-k="masteredDays"><option value="14">14 jours</option><option value="30">30 jours</option><option value="60">60 jours</option><option value="90">90 jours</option></select></label>
+        <p>Les nouveaux délais s’appliquent aux prochaines réponses et coches. Le délai le plus long prévaut.</p>
+        <label>Mettre tous les ✓✓ en pause<input type="checkbox" data-k="pauseMastered"></label>
+        <label>Arrêter les rappels après<select data-k="autoRest"><option value="0">Jamais</option><option value="3">3 réussites</option><option value="5">5 réussites</option><option value="8">8 réussites</option></select></label>
+        <p>Seuls les rappels dus réussis de suite sans aide comptent, à partir de cette version. Pour choisir les mots, utilise ∞ dans Mes acquis. Ils restent dans les phrases et reviennent en cas d’erreur.</p>
+      </details>
+      <details class="pick-tools pace-options"><summary>Passage au rappel et aux phrases</summary>
+      <label>Parcours · choix → mémoire<select data-k="choiceGoal"><option value="70">70 %</option><option value="80">80 %</option><option value="90">90 %</option></select></label>
+      <label>Parcours · mémoire → dialogue<select data-k="recallGoal"><option value="60">60 %</option><option value="75">75 %</option><option value="90">90 %</option></select></label>
+      <label>Rythme adaptatif<select data-k="paceBand"><option value="50-70">50–70 %</option><option value="60-80">60–80 %</option><option value="60-90">60–90 %</option><option value="off">Manuel</option></select></label>
+
+        <label>Révision · choix réussis avant rappel<select data-k="reviewChoices"><option>1</option><option>2</option><option>3</option></select></label>
+        <label>Retour aux choix après<select data-k="reviewMisses"><option value="2">2 erreurs</option><option value="3">3 erreurs</option><option value="4">4 erreurs</option></select></label>
+        <label>Phrase après<select data-k="reviewSentences"><option value="1">1 rappel dû</option><option value="2">2 rappels dus</option><option value="3">3 rappels dus</option><option value="0">Jamais</option></select></label>
+
+      </details>
+      <div class="mix-actions">
+        <button type="button" id="learning-reset">Rétablir les réglages</button>
+        <button type="button" id="learning-undo" hidden>Annuler</button>
+      </div>
+      <p id="learning-status" role="status"></p>
     </div>
     <h3>Voix</h3>
     <div class="prefs">
@@ -422,7 +458,7 @@
     </div>
     <p id="save-msg" role="status" class="sub"></p>
     <div id="feedback-settings"></div>
-    <p class="release">Ruleta · Rumbo · 1.70.0</p>
+    <p class="release">Ruleta · Rumbo · 1.71.0</p>
   </div>
 </section>
 

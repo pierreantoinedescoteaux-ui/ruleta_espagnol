@@ -3,6 +3,7 @@
 import { pairIntroductions } from './word-links.js';
 import { keyFor } from './stars.js';
 import { reviewPolicy, evidenceFor, needsMeaning, availableWord as available, reviewDate, reviewPriority, sprintReady } from './review.js';
+import { pref } from './learning-policy.js';
 import { reviewMix } from './practice-plan.js';
 
 
@@ -94,7 +95,7 @@ export function adaptivePlanner(st,random=Math.random){
       // retention slot when enough alternatives remain. Recognition is
       // still eligible for its first recall, as is any actual miss.
       const other=seen.filter(c=>!evidenceFor(st,c).recalled || reviewPriority(st,c,now)>0);
-      const old=reviewMix(other.length>=size-n ? other : seen,{
+      const old=reviewMix(other.length>=size-n ? other : seen,{settings:st.settings,
         size:size-n,random,
         weak:c=>!!(evidenceFor(st,c).missed ?? st.wordReview?.[key(c)]?.missed),
         due:c=>reviewDate(st,c)<=now,dueAt:c=>reviewDate(st,c),
@@ -121,7 +122,7 @@ export function adaptivePlanner(st,random=Math.random){
   function record(card,outcome){
     if(!card)return;
     retry=retry.filter(r=>r.card!==card);
-    if(outcome==='miss')retry.push({card,at:turn+3});
+    if(outcome==='miss')retry.push({card,at:turn+1+pref(st.settings,'retryGap')});
   }
   // Count each eligible meaning once, including any introduced from
   // the reserve. Stop early when checking for an exhausted round.

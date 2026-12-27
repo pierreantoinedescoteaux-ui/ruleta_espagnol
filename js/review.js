@@ -1,3 +1,4 @@
+import { pref, intervals } from './learning-policy.js';
 import { practiced, evidenceFor } from './word-evidence.js';
 export { evidenceFor, practiced } from './word-evidence.js';
 import { firstWord } from './goal-words.js';
@@ -11,37 +12,42 @@ import { wordCue } from './word-cue.js';
 // when due can lengthen the interval. A retry never erases the first miss.
 import { keyFor } from './stars.js';
 
-const option=(value,allowed,fallback)=>allowed.includes(value) ? value : fallback;
 // Placement in a learning preview requests immediate retrieval. Spaced
 // review dates and placement in the library are independent of these counts.
 export function lessonRecalls(settings={}){
   return {
-    recallNew:option(settings.recallNew,[1,2,3],2),
-    recallKnown:option(settings.recallKnown,[0,1,2,3],1),
-    recallMastered:option(settings.recallMastered,[0,1,2,3],0)
+    recallNew:pref(settings,'recallNew'),
+    recallKnown:pref(settings,'recallKnown'),
+    recallMastered:pref(settings,'recallMastered')
   };
 }
 export const productions=e=>(e.wordRun||0)+(e.sentenceRun||0);
+// JSON cannot store Infinity. Keep the existing reversible placement
+// timestamp valid for earlier clients and translate at the scheduler boundary.
+const indefinite=Number.MAX_SAFE_INTEGER;
+export const retired=e=>!!(e?.mastered && e.knownDue===indefinite);
 export function checksLeft(st,row){
-  if(!row.known || !row.verify)return 0;
+  if(!row.known || !row.verify || retired(row))return 0;
   const {recallKnown,recallMastered}=lessonRecalls(st.settings);
   return Math.max(0,(row.mastered?recallMastered:recallKnown)-productions(row));
 }
 export function reviewPolicy(settings={}){
   return {
-    recognition:option(settings.reviewChoices,[1,2,3],1),
-    misses:option(settings.reviewMisses,[2,3,4],2),
-    sentences:option(settings.reviewSentences,[1,2,3,0],2),
-    fresh:option(settings.reviewFresh,[0,40,60,80],60)
+    recognition:pref(settings,'reviewChoices'),
+    misses:pref(settings,'reviewMisses'),
+    sentences:pref(settings,'reviewSentences'),
+    fresh:pref(settings,'reviewFresh')
   };
 }
 
-const days = [1, 3, 7, 14, 30];
+const days = intervals.normal;
 const tenMinutes = 600000;
 export function validReviews(records) {
   return !!records && typeof records === 'object' && !Array.isArray(records) &&
     Object.values(records).every(row => row && Number.isInteger(row.level) &&
-      row.level >= 0 && row.level <= days.length && Number.isSafeInteger(row.due) &&
+      row.level >= 0 && row.level <= days.length &&
+      ['step','streak'].every(k=>row[k]==null || Number.isInteger(row[k]) && row[k]>=1 && row[k]<=intervals.double.length) &&
+      Number.isSafeInteger(row.due) &&
       row.due >= 0 && (row.last==null || Number.isSafeInteger(row.last) && row.last>=0) && typeof row.missed === 'boolean' &&
       (row.produced==null || typeof row.produced==='boolean') &&
       ['choices','errors'].every(k=>row[k]==null || Number.isInteger(row[k]) && row[k]>=0 && row[k]<=10));
@@ -58,6 +64,11 @@ export function recordWord(st, item, result, now = Date.now(), sentence=false) {
   const prev = st.wordReview[key];
   const prior=evidenceFor(st,item);
   firstWord(st,item,result,now);
+  // Check the actual schedule before a production clears knownDue or
+  // starts a fluency pause. A same-day repair is not a spaced success.
+  const deadline=result==='recalled'?reviewDate(st,item):undefined;
+  const scheduled=deadline!=null && deadline<=now && !prev?.missed;
+  const placement=prior.knownDue;
   const priorMiss=!!(prior.missed && prev?.missed);
   const produced=!!(prior.sentenceRun>=3 || prior.recalled || (prior.known && !prior.missed) || prev?.level || prev?.produced);
   const choices=prev?.choices ?? Number(!!prior.recognized);
@@ -80,7 +91,8 @@ export function recordWord(st, item, result, now = Date.now(), sentence=false) {
     // Keep starred cards due while recording successive recognition attempts.
     st.wordReview[key] = { level:0, last:now, due:starred && result==='seen'?now:nextDay(now,1), missed:false, ...(result==='seen'?{choices:Math.min(10,choices+1)}:{}) };
   } else if (result === 'recalled') {
-    if(prev && prev.due>now){
+    if(placement>now)prior.knownDue=placement;
+    if(prev && (prev.due>now || deadline>now)){
       // An unaided answer resolves a hint even inside its short interval.
       // Keep the due date and level until a genuinely spaced attempt.
       prev.missed=false;
@@ -88,7 +100,13 @@ export function recordWord(st, item, result, now = Date.now(), sentence=false) {
       return;
     }
     const level = Math.min((prev?.level || 0) + 1, days.length);
-    st.wordReview[key] = {level, last:now, due:nextDay(now,days[level-1]), missed:false};
+    // Keep the five original evidence levels. Only a successful due
+    // production grows the interval, never a quiz or an early repeat.
+    const streak=Math.min(intervals.double.length,(prev?.streak || 0)+Number(scheduled));
+    const mode=pref(st.settings,'spacing');
+    const step=Math.min(intervals.double.length,(prev?.step || 0)+1);
+    const delay=intervals[mode][(mode==='double'?step:level)-1];
+    st.wordReview[key] = {level, ...(streak?{streak}:{}), step, last:now, due:nextDay(now,delay), missed:false};
   } else if (result === 'miss' || result === 'help') {
     const level=result==='miss' && !prev?.missed && prev?.level>=2 ? prev.level-1 : 0;
     // A genuine lapse and a hint are different events. Retain the prior
@@ -125,13 +143,18 @@ export function reviewDate(st,item){
   if(knownCombination(st,item))return;
   const e=evidenceFor(st,item), r=st.wordReview?.[keyFor(item.source || item)];
   if(e.missed && !e.knownDue)return r?.due;
-  if(e.known && e.mastered && st.settings?.pauseMastered===true)return Infinity;
+  if(e.known && e.mastered && (retired(e) || st.settings?.pauseMastered===true))return Infinity;
+  const stop=pref(st.settings,'autoRest');
+  if(stop && !e.knownDue && r?.streak>=stop && !r.missed && !e.missed)return Infinity;
   const until=Math.max(e.known && e.knownDue || 0,e.restUntil || 0);
   return until ? Math.max(until,r?.due || 0) : r?.due;
 }
 export function resting(st,item,now=Date.now()){
   const e=evidenceFor(st,item);
-  return !!((e.known || e.restUntil) && (!e.missed || e.knownDue) && reviewDate(st,item)>now);
+  if(e.missed && !e.knownDue)return false;
+  if(!e.known && !e.restUntil && !pref(st.settings,'autoRest'))return false;
+  const due=reviewDate(st,item);
+  return due===Infinity || !!((e.known || e.restUntil) && due>now);
 }
 
 const fluent=e=>productions(e)>=3;
@@ -157,7 +180,7 @@ export function noteProduction(st,item,sentence,now=Date.now()){
   }
   const both=row.wordRun===3 && row.sentenceRun===3;
   if(!row.missed && fluent(row) && (both || !(row.restUntil>now)))
-    row.restUntil=Math.max(row.restUntil||0,nextDay(now,both?7:3));
+    row.restUntil=Math.max(row.restUntil||0,nextDay(now,both?7:pref(st.settings,'fluentDays')));
 }
 
 export function dueWords(st, items, now = Date.now()) {
@@ -172,7 +195,8 @@ export function dueWords(st, items, now = Date.now()) {
     if (due!=null ? due>now : !stars.has(key)) continue;
     waiting.push({item, rank:row?.missed ? 0 : stars.has(key) ? 1 : 2, due:due || 0});
   }
-  return waiting.sort((a,b)=>a.rank-b.rank || a.due-b.due).map(x=>x.item);
+  const oldest=pref(st.settings,'reviewOrder')==='due';
+  return waiting.sort((a,b)=>oldest ? a.due-b.due || a.rank-b.rank : a.rank-b.rank || a.due-b.due).map(x=>x.item);
 }
 
 // In a topic or Mes mots, mix in cards that haven't come up recently.
@@ -304,13 +328,14 @@ export function observe(st,item,result,now=Date.now()) {
   const key = keyFor(item.source || item);
   const evidence = st.evidence ??= {};
   const row = evidence[key] ??= {};
-  if(result==='known' || result==='mastered'){
+  if(result==='known' || result==='mastered' || result==='retired'){
     delete row.verify;
-    const high=result==='mastered';
-    row.known=!(row.known && !!row.mastered===high);
+    const high=result!=='known';
+    row.known=result==='retired' || !(row.known && !!row.mastered===high);
     if(row.known && high)row.mastered=true;
     else delete row.mastered;
-    if(row.known)row.knownDue=nextDay(now,high?30:3);
+    if(result==='retired')row.knownDue=indefinite;
+    else if(row.known)row.knownDue=nextDay(now,pref(st.settings,high?'masteredDays':'knownDays'));
     else delete row.knownDue;
     return;
   }
@@ -349,9 +374,10 @@ export function memoryBand(st,item,now=Date.now()){
   const row=st.wordReview[keyFor(item.source || item)];
   const evidence=evidenceFor(st,item);
   if(knownCombination(st,item))return wordStrength(st,item)>=85?3:2;
-  if(evidence.mastered && resting(st,item,now))return 3;
+  const due=reviewDate(st,item);
+  if(due===Infinity || evidence.mastered && due>now)return 3;
   if(evidence.missed && evidence.knownDue>now)return 1;
-  if((evidence.missed ?? row?.missed) || reviewDate(st,item)<=now)return 0;
+  if((evidence.missed ?? row?.missed) || due<=now)return 0;
   if(wordStrength(st,item)>=85)return 3;
   if(!sprintReady(st,item))return 1;
   return row?.level>=2 ? 3 : 2;

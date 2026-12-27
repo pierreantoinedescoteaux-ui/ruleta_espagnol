@@ -210,8 +210,9 @@ export function reviewPlan(st) {
 
 function reviewDeck(st) {
   const now=Date.now();
-  const selected=reviewMix(seenForms(st),{
+  const selected=reviewMix(seenForms(st),{settings:st.settings,
     weak:r=>r.record.g<3, due:r=>r.record.d<=now,
+    dueAt:st.settings.reviewOrder==='due'?r=>r.record.d:undefined,
     strength:r=>(r.record.g<3 ? r.record.g*10+15 : r.record.recallDays?.length>=2 ? 100 : 60)
       -(r.exception ? 10 : 0),
     size:roundLength(st.settings)

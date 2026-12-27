@@ -70,3 +70,14 @@ dialog header button.quick-gear {padding:0; flex:none; display:grid; place-items
 .flow-options button:not(.apply-modes){color:var(--plum)}
 .flow-options .test-modes {grid-column:1/-1;justify-content:center}
 #pass-length {display:block;font-size:14px;font-weight:600;opacity:.8}
+
+.learning-options {padding-block:4px;color:var(--ink)}
+.learning-options p {font-size:14px;line-height:1.35;margin:2px 0 12px;color:var(--mute)}
+.learning-options p:empty,.learning-options label[hidden] {display:none}
+.learning-options #mix-description {background:light-dark(#e1f3ee,#254340);border-radius:13px;padding:11px 13px;color:var(--teal-ink);font-weight:750}
+#quick-settings .learning-options .pick-tools>summary {color:var(--teal-ink)}
+.learning-options .pick-tools label {font-size:15px;line-height:1.22;padding-block:3px}
+.learning-options select {padding:2px 0}
+.learning-options .mix-actions {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.learning-options .mix-actions button {background:transparent;font:800 14px Nunito,sans-serif;color:var(--mute);min-height:46px;padding:4px 0;border:0}
+.learning-options #learning-undo {color:var(--teal-ink)}

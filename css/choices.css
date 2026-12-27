@@ -41,6 +41,7 @@
 #v-settings .wrap>h3 .pref-toggle {min-height:60px}
 .pref-toggle::before {content:'';background:var(--tool-img) center/contain no-repeat;width:34px;height:34px;flex:none;margin-right:10px}
 .pref-toggle[aria-controls=prefs-practice] {--tool-img:url('../assets/topics/writing.webp')}
+.pref-toggle[aria-controls=prefs-learning] {--tool-img:url('../assets/topics/clock.webp')}
 .pref-toggle[aria-controls=prefs-voice] {--tool-img:url('../assets/topics/meet.webp')}
 .pref-toggle[aria-controls=prefs-audio] {--tool-img:url('../assets/topics/speed.webp')}
 .topic-lobby .lobby-modes {border-top:1px solid #e7d9cd;border-radius:0;justify-content:start;gap:8px;font-size:16px;padding-inline:2px}

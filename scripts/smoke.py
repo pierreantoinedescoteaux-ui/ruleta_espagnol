@@ -3237,7 +3237,7 @@ def paso_pilots(page,url):
 
 def paso_small(page,url):
     page.goto(url+'#reglages')
-    page.click('.pref-toggle[aria-controls=prefs-practice]:visible')
+    page.click('.pref-toggle[aria-controls=prefs-learning]:visible')
     page.click('.pace-options > summary')
     page.select_option('[data-k=paceBand]','off')
     page.click('.pref-toggle[aria-controls=prefs-voice]:visible')
@@ -5127,7 +5127,7 @@ def recall_settings(page,url):
       settings:{autoMic:false,sound:false,autoplay:false,advanceSeconds:0,wordThemes:['theme-25']}})""")
     page.goto(url)
     def controls():
-        page.click('[aria-controls=prefs-practice]')
+        page.click('[aria-controls=prefs-learning]')
         page.click('.recall-options summary')
         assert page.locator('.recall-options').evaluate('e=>e.scrollWidth<=e.clientWidth')
         return page.locator('.recall-options select').evaluate_all('els=>els.map(e=>e.value)')
@@ -5336,7 +5336,8 @@ def word_placement(page,url):
     page.click('.word-home .shell-back')
     page.click('#tabs [data-v=settings]')
     page.click('[aria-controls=prefs-practice]')
-    page.click('.recall-options summary')
+    page.click('[aria-controls=prefs-learning]')
+    page.click('.spacing-options summary')
     page.check('[data-k=pauseMastered]')
     page.click('#word-placement')
     page.click('[data-group="quick|Les pronoms sujets"]')
@@ -5531,7 +5532,71 @@ def rotate_words(page,url):
     assert page.evaluate("""JSON.parse(localStorage['ruleta.v1']).wordReview['["yo","je"]'].missed""")
 
 
-CHECKS = [rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def learning_controls(page,url):
+    page.set_viewport_size({'width':320,'height':685})
+    page.emulate_media(color_scheme='dark')
+    page.goto(url)
+    page.click('#tabs [data-v=settings]')
+    page.click('[aria-controls=prefs-learning]')
+    assert page.input_value('#learning-mix')=='balanced'
+    page.select_option('#learning-mix','explore')
+    assert '10 %' in page.inner_text('#mix-description')
+    page.click('.error-options summary')
+    page.select_option('[data-k=parkAfter]','4')
+    assert page.input_value('#learning-mix')=='custom'
+    page.click('.spacing-options summary')
+    page.select_option('[data-k=knownDays]','7')
+    page.select_option('[data-k=masteredDays]','60')
+    page.select_option('[data-k=spacing]','double')
+    page.select_option('[data-k=autoRest]','3')
+    assert '128 → 256' in page.inner_text('#spacing-preview')
+    page.click('#learning-reset')
+    assert page.input_value('#learning-mix')=='balanced'
+    assert page.input_value('[data-k=autoRest]')=='0'
+    page.click('#learning-undo')
+    page.reload()
+    page.click('#tabs [data-v=lexicon]')
+    page.click('.word-placement:visible')
+    page.click('[data-group="quick|Les pronoms sujets"]')
+    assert '60 j' in page.inner_text('.placement-note')
+    page.click('.place-bulk [data-level=retired]')
+    page.locator('.place-line').first.locator('[data-level=mastered]').click()
+    page.click('.word-start .quick-gear')
+    page.click('#quick-settings [aria-controls=prefs-learning]')
+    assert page.input_value('#learning-mix')=='custom'
+    assert page.input_value('[data-k=parkAfter]')=='4'
+    page.select_option('#learning-mix','focus')
+    assert page.input_value('[data-k=autoRest]')=='3'
+    for item in page.locator('.learning-options summary').all():
+        item.click()
+        assert page.locator('.learning-options').evaluate("p=>p.scrollWidth<=p.clientWidth+1")
+    page.select_option('[data-k=masteredDays]','90')
+    page.click('#quick-settings header button')
+    assert '90 j' in page.inner_text('.placement-note')
+    assert page.locator('.place-line [data-level=retired][aria-pressed=true]').count()==9
+    page.click('.place-foot .primary')
+    assert 'Sans rappel · 9' in page.inner_text('.place-list')
+    page.click('.place-foot .primary')
+    page.reload()
+    page.click('#tabs [data-v=lexicon]')
+    page.click('.lex-owned')
+    page.wait_for_selector('.words-list .word-status')
+    def pauses():
+        return page.locator('.words-list .word-status').filter(has_text='∞').count()
+    assert pauses()==9
+    page.click('.my-words .quick-gear')
+    page.click('#quick-settings [aria-controls=prefs-learning]')
+    page.click('.spacing-options summary')
+    page.check('[data-k=pauseMastered]')
+    page.click('#quick-settings header button')
+    page.wait_for_function("document.querySelectorAll('.words-list .word-status').length===10 && [...document.querySelectorAll('.words-list .word-status')].every(n=>n.textContent.includes('∞'))")
+    assert pauses()==10
+    state=page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+    assert not state['wordReview'] and not state['items'] and not state['xp']
+    assert state['settings']['spacing']=='double' and state['settings']['repairSlots']==2
+
+
+CHECKS = [learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

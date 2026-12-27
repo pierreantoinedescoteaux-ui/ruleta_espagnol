@@ -1,5 +1,6 @@
+import { pref } from './learning-policy.js';
 import { playAnswer } from './playback.js';
-import { evidenceFor, observe, recordWord } from './review.js';
+import { retired, evidenceFor, observe, recordWord } from './review.js';
 import { keyFor } from './stars.js';
 import { metadata } from './taxonomy.js';
 
@@ -21,8 +22,14 @@ export function eyeButton(st,save,item,rule=false,high=false) {
       button.classList.add('master-word');
       button.textContent='✓✓';
     }
-    button.title=high?(st.settings?.pauseMastered?'Je maîtrise · révisions en pause':'Je maîtrise · rappel dans 30 jours'):'Je connais assez bien · rappel dans 3 jours';
-    button.setAttribute('aria-label',button.title+' · '+item.es);
+    button.onlearningchange=()=>{
+      const days=pref(st.settings,high?'masteredDays':'knownDays');
+      const pause=high && (st.settings?.pauseMastered || retired(evidenceFor(st,item)));
+      button.title=(high?'Je maîtrise':'Je connais assez bien')+' · '+
+        (pause?'révisions en pause':'rappel dans '+days+(days===1?' jour':' jours'));
+      button.setAttribute('aria-label',button.title+' · '+item.es);
+    };
+    button.onlearningchange();
   }
   const pressed=(master=high)=>{
     if(rule)return !!st.settings[key];
@@ -37,7 +44,10 @@ export function eyeButton(st,save,item,rule=false,high=false) {
     else observe(st,item,high?'mastered':'known');
     save();
     for(const peer of document.querySelectorAll('button.word-known')){
-      if(peer.dataset.knownKey===key)peer.setAttribute('aria-pressed',String(pressed(peer.classList.contains('master-word'))));
+      if(peer.dataset.knownKey===key){
+        peer.setAttribute('aria-pressed',String(pressed(peer.classList.contains('master-word'))));
+        peer.onlearningchange?.();
+      }
     }
   };
   return button;

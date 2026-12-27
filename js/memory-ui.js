@@ -1,5 +1,5 @@
 import { wordStart } from './word-start-ui.js';
-import { needsMeaning } from './review.js';
+import { needsMeaning, reviewDate } from './review.js';
 import { toolsFor } from './choices.js';
 import { multiSelect } from './verb-filters.js';
 import { mountFrequency, showRank } from './frequency.js';
@@ -112,7 +112,7 @@ export function setupMemory(st,save,conjugate){
     select('band','Progression',[...wordStates.slice(0,4).map((name,i)=>[i,name]),['known','Je connais'],['sprint','Prêt pour le Sprint']]);
     select('scope','Collection',[['owned','Vus, ajouts et favoris'],['favorite','★ Favoris'],['personal','Mes ajouts'],
       ['course','Cours'],['conjugable','Verbes à conjuguer']]);
-    select('mark','Mes coches',[['known','✓ Assez bien'],['mastered','✓✓ Maîtrisé'],['none','Sans coche']]);
+    select('mark','Mes coches',[['known','✓ Assez bien'],['mastered','✓✓ Maîtrisé'],['retired','∞ Sans rappel'],['none','Sans coche']]);
     select('family','Domaine');
     select('theme','Thème');
     select('kind','Format',[['word','Mot'],['chunk','Expression'],['sentence','Phrase']]);
@@ -295,7 +295,7 @@ export function setupMemory(st,save,conjugate){
       function paintStatus(status,row){
         status.dataset.band=row.band;
         const score=row.score==null ? '' : row.score+(row.seen?' % · ':' % estimé · ');
-        status.textContent=score+wordStates[row.band]+(row.sprint?' · Sprint':'');
+        status.textContent=score+(row.due===Infinity?'∞ Sans rappel':wordStates[row.band])+(row.sprint?' · Sprint':'');
         status.title=row.sprint?'Rappel réussi sans aide. Admis au Sprint.':wordStates[row.band];
       }
       let cursor=0;
@@ -364,6 +364,14 @@ export function setupMemory(st,save,conjugate){
       do{append()}while(cursor<limit && cursor<shown.length);
     }
     refreshInventory();
+    dialog.addEventListener('learningchange',()=>{
+      const top=body.scrollTop,loaded=list.childElementCount;
+      // Preserve the exact rows in a pending bulk edit.
+      if(!selection)inventory=memorySnapshot(st).inventory;
+      else for(const row of inventory)row.due=reviewDate(st,row.card);
+      render(loaded);
+      body.scrollTop=top;
+    });
     document.addEventListener('inventorychange',refreshInventory);
     dialog.addEventListener('close',()=>{
       document.removeEventListener('inventorychange',refreshInventory);
@@ -441,7 +449,7 @@ function editWords(host,st,rows,selection,finish,rules){
   const actions=add(host,'div');
   const level=add(actions,'select');
   level.setAttribute('aria-label','Niveau à appliquer');
-  for(const [value,label] of [['known','✓ Assez bien'],['mastered','✓✓ Maîtrisé'],['clear','Retirer les coches']])
+  for(const [value,label] of [['known','✓ Assez bien'],['mastered','✓✓ Maîtrisé'],['retired','∞ Sans rappel'],['clear','Retirer les coches']])
     add(level,'option',label).value=value;
   const apply=add(actions,'button','','words-apply');
   const summary=add(host,'small');
@@ -478,7 +486,7 @@ function editWords(host,st,rows,selection,finish,rules){
     const copy=add(label,'span','','word-copy');
     add(copy,'b',card.es).lang='es';
     add(copy,'span',wordCue(card).prompt);
-    if(mark)add(label,'strong',mark==='known'?'✓':'✓✓');
+    if(mark)add(label,'strong',mark==='known'?'✓':mark==='retired'?'∞':'✓✓');
     return copy;
   };
 }
