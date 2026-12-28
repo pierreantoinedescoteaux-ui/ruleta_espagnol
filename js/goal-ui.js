@@ -215,7 +215,7 @@ export function editGoal(st,save,render,settings=false){
         st.settings.goal=plan.count;
         delete st.settings.learningGoal;
       }else st.settings.learningGoal=plan;
-      if(save()===false){
+      if(save({staged:true})===false){
         st.settings.goal=amount;
         if(before)st.settings.learningGoal=before;
         else delete st.settings.learningGoal;

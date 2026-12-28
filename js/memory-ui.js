@@ -195,7 +195,7 @@ export function setupMemory(st,save,conjugate){
       clear.disabled=!active.childElementCount && !search.value;
     }
     function finishSelection(change){
-      if(change?.count && save()===false){
+      if(change?.count && save({staged:true})===false){
         change.undo();
         edit.querySelector('small').textContent='Sauvegarde impossible. Libère de la place et réessaie.';
         return;

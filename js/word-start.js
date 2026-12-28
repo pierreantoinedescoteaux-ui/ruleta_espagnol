@@ -59,7 +59,7 @@ export function placement(st){
   function apply(save){
     const pairs=Array.from(pending,([key,value])=>[entries.get(key).card,value || 'clear']);
     const {undo}=placeLevels(st,pairs);
-    if(save()===false){undo();return}
+    if(save({staged:true})===false){undo();return}
     return undo;
   }
   return {groups:[...groups.values()],entries,pending,overrides,mark,set,bulk,reset,apply};

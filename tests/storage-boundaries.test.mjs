@@ -227,3 +227,22 @@ test('the live session protects a newer tab, malformed data and a failed read',t
   assert.equal(messages.at(-1),'blocked');
   assert.equal(load().xp,90);
 });
+
+test('failed draft edits keep their own retry, real practice still warns, stale drafts cannot overwrite',t=>{
+  const storage=device(t,{xp:12});
+  const notices=[];
+  const st=load(reason=>notices.push(reason));
+  const write=storage.setItem;
+  storage.setItem=()=>{throw Error('quota')};
+  assert.equal(save({...st,xp:50},{staged:true}),false);
+  assert.equal(notices.length,0);
+  assert.equal(save(st),false);
+  assert.deepEqual(notices,['full']);
+  storage.setItem=write;
+  assert.ok(save(st));
+  assert.equal(notices.at(-1),'');
+  write(key,'{"xp":92}');
+  assert.equal(save(st,{staged:true}),false);
+  assert.equal(notices.at(-1),'conflict');
+  assert.equal(load().xp,92);
+});

@@ -665,7 +665,7 @@ export function openDrill(st,start,preset,suggested=[],saved) {
         interrupted:!!saved?.drill,
         test:t=>begin(regularPlan(t,true)),
         apply:ids=>{
-          if(!save({...st,settings:{...st.settings,familiarSkills:ids}}))return false;
+          if(!save({...st,settings:{...st.settings,familiarSkills:ids}},{staged:true}))return false;
           st.settings.familiarSkills=ids;
           board=skillBoard(st,read);
           document.dispatchEvent(new Event('verb-start-changed'));

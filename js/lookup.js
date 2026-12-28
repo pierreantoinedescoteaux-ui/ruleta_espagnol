@@ -102,7 +102,7 @@ export function setupLookup(st,persist,pauseMic) {
       catch (e) { return e.message; }
       const old = st.notebook;
       st.notebook = updateNotebook(old,[...old.cards,...(old.drafts || []),card]);
-      if (persist()===false) {
+      if (persist({staged:true})===false) {
         st.notebook = old;
         return 'Sauvegarde impossible. Vérifie l’espace disponible et réessaie.';
       }

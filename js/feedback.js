@@ -185,7 +185,7 @@ export function connectNotebook(st,persist){
       const result=reviewAdditions(previous,file);
       if(!result.changes.length)return false;
       st.notebook=result.updated;
-      if(!persist()){
+      if(!persist({staged:true})){
         st.notebook=previous;
         return false;
       }

@@ -199,7 +199,7 @@ export function placeLevels(st,pairs,now=Date.now()){
       });
       if(!before && !Object.keys(row).length)delete st.evidence[key];
     }
-    if(save && save()===false){
+    if(save && save({staged:true})===false){
       for(const [key,row] of restored)st.evidence[key]=row;
       return false;
     }

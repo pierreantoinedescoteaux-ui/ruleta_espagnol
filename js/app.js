@@ -102,10 +102,10 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   window.addEventListener('storage',store.checkSession);
   store.rollDay(st);
   configureAudio(st.settings);
-  const persist = () => {
+  const persist = options => {
     if(updateAlbum(st).length)voyage.refresh();
     refreshTour();
-    return store.save(st);
+    return store.save(st,{staged:options?.staged===true});
   };
   mountTour(st,persist);
   const voyage=mountVoyage(st,persist,()=>$('next-step').click());

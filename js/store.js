@@ -198,7 +198,7 @@ export function checkSession(event){
   }catch{session.onStatus('full');}
 }
 
-export function save(st,{restore=false}={}) {
+export function save(st,{restore=false,staged=false}={}) {
   let reason='';
   try {
     const text=JSON.stringify(st);
@@ -210,8 +210,9 @@ export function save(st,{restore=false}={}) {
       if(session){session.raw=text;session.problem='';session.written=true;}
     }
   }catch{reason='full';}
-  // Failed imports leave the running profile untouched.
-  if(!restore || !reason || reason==='conflict')session?.onStatus(reason);
+  // Draft editors roll back and keep their own retry button. A global retry
+  // would save the original state instead of those edits. Never hide conflicts.
+  if(reason!=='full' || !(restore || staged))session?.onStatus(reason);
   return !reason;
 }
 

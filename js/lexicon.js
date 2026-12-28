@@ -49,7 +49,7 @@ function el(tag, text, cls) {
 function saveChanges(changes) {
   const old = {notebook:progress.notebook, saved:progress.saved, wordReview:progress.wordReview, evidence:progress.evidence};
   Object.assign(progress,changes);
-  if (saveProgress() === false) {
+  if (saveProgress({staged:true}) === false) {
     Object.assign(progress,old);
     return 'Sauvegarde impossible. Vérifie l’espace disponible et réessaie.';
   }

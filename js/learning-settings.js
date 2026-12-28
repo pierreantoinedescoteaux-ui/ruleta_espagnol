@@ -59,7 +59,7 @@ export function learningControls(st,save){
   function change(values,message='',restore=false){
     const before=learningSettings(st.settings);
     Object.assign(st.settings,learningSettings({...before,...values}));
-    if(save()===false){
+    if(save({staged:true})===false){
       Object.assign(st.settings,before);
       status.textContent='Enregistrement impossible. Réglages conservés.';
       render();
