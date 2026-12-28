@@ -200,3 +200,30 @@ test('ignore one broken report, keep progress separate and retry after a failed 
   assert.doesNotMatch(exportData(load()),/new detail/);
   assert.doesNotMatch(reportText(readReports(storage)),/237/);
 });
+
+test('the live session protects a newer tab, malformed data and a failed read',t=>{
+  const storage=device(t,{xp:5});
+  const messages=[];
+  const status=reason=>messages.push(reason);
+  const stale=load(status);
+  storage.setItem(key,'{"xp":171}');
+  assert.equal(load().xp,171); // a lookup cannot rebase this lesson
+  assert.equal(save(stale),false);
+  assert.equal(messages.at(-1),'conflict');
+  assert.equal(save({...stale},{restore:true}),false);
+  assert.equal(load().xp,171);
+  storage.setItem(key,'{');
+  const fresh=load(status);
+  assert.equal(save(fresh),false);
+  assert.equal(messages.at(-1),'damaged');
+  assert.equal(storage.getItem(key),'{');
+  assert.ok(save({...fresh,xp:90},{restore:true}));
+  assert.equal(load().xp,90);
+  const read=storage.getItem;
+  storage.getItem=()=>{throw new Error('unavailable')};
+  const blank=load(status);
+  storage.getItem=read;
+  assert.equal(save(blank),false);
+  assert.equal(messages.at(-1),'blocked');
+  assert.equal(load().xp,90);
+});

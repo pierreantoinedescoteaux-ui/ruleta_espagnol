@@ -408,3 +408,8 @@ Each request counts once. Live means available in the installed release. Preview
 ## Offline installation · 1.79.0
 
 - **R219 · Live · Ready before a flight** — Install from the browser menu. Open the icon with Internet. In Réglages wait for « Prêt hors ligne ». Enable airplane mode, close the app, reopen, try a new lesson, look up a word and check your answer is still saved after reopening. Test a downloaded Spanish voice separately from dictation.
+
+## Offline recovery · 1.79.1
+
+- **R220 · Preview · Verify a download** — Check Hors ligne → Vérifier before a trip. Reject missing, mixed or damaged files, repair them online and confirm a failed upgrade leaves the previous course playable.
+- **R221 · Preview · Protect progress** — If saving fails, export the open session before closing. Retry after freeing space. An older tab must leave a newer save intact, including a backup imported offline.

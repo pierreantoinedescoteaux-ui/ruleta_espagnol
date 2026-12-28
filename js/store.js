@@ -126,9 +126,23 @@ function settingsWithCurrentPool(settings) {
     tenses};
 }
 
-export function load() {
-  let s = null;
-  try { s = JSON.parse(localStorage.getItem(KEY) ?? previewSeed(PREVIEW_SEEDS,localStorage)); } catch (e) { /* no storage */ }
+// Only the live app owns the write baseline. Read-only lookups also call load()
+// and must never silently rebase an older tab onto another tab's progress.
+let session;
+export function load(onStatus) {
+  let raw, s, problem='';
+  try {
+    raw=localStorage.getItem(KEY);
+    const text=raw ?? previewSeed(PREVIEW_SEEDS,localStorage);
+    if(text!=null){
+      try{s=JSON.parse(text);}catch{}
+      if(!record(s))problem='damaged';
+    }
+  }catch{problem='blocked';}
+  if(onStatus){
+    session={raw,problem,onStatus};
+    if(problem)onStatus(problem);
+  }
   return profile(record(s) ? s : {});
 }
 
@@ -175,8 +189,30 @@ function profile(s) {
   };
 }
 
-export function save(st) {
-  try { localStorage.setItem(KEY, JSON.stringify(st)); return true; } catch (e) { return false; }
+// Two tabs can read the same baseline in the instant before either writes.
+// Recheck on cross-window notifications so the displaced session can export.
+export function checkSession(event){
+  if(!session?.written || (event.key!==KEY && event.key!==null))return;
+  try{
+    if(localStorage.getItem(KEY)!==session.raw)session.onStatus('conflict');
+  }catch{session.onStatus('full');}
+}
+
+export function save(st,{restore=false}={}) {
+  let reason='';
+  try {
+    const text=JSON.stringify(st);
+    if(session?.problem==='blocked')reason='blocked';
+    else if(session && localStorage.getItem(KEY)!==session.raw)reason='conflict';
+    else if(session?.problem==='damaged' && !restore)reason='damaged';
+    else {
+      localStorage.setItem(KEY,text);
+      if(session){session.raw=text;session.problem='';session.written=true;}
+    }
+  }catch{reason='full';}
+  // Failed imports leave the running profile untouched.
+  if(!restore || !reason || reason==='conflict')session?.onStatus(reason);
+  return !reason;
 }
 
 // Call once at the point of submission. One answer may update several

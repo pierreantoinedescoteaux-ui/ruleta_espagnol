@@ -1,6 +1,6 @@
 // Only the worker controlling this page can confirm that its complete
 // package is available. A signal indicator or a registration is insufficient.
-function inspect(worker,repair){
+function inspect(worker,repair,verify){
   return new Promise((resolve,reject)=>{
     const {port1,port2}=new MessageChannel();
     function finish(status){
@@ -9,9 +9,9 @@ function inspect(worker,repair){
       if(status?.total>0 && Number.isInteger(status.missing))resolve(status);
       else reject(new Error('Offline package unavailable'));
     }
-    const timeout=setTimeout(()=>finish(),repair?120000:8000);
+    const timeout=setTimeout(()=>finish(),repair || verify?120000:8000);
     port1.onmessage=e=>finish(e.data);
-    try{worker.postMessage({type:'ruleta-offline',repair},[port2]);}
+    try{worker.postMessage({type:'ruleta-offline',repair,verify},[port2]);}
     catch{finish();}
   });
 }
@@ -41,7 +41,7 @@ function installation(){
   window.addEventListener('appinstalled',()=>{panel.hidden=true});
 }
 
-export function setupOffline(){
+export function setupOffline(refresh){
   const kit=document.getElementById('offline-kit');
   const info=document.getElementById('offline-info');
   const label=document.getElementById('offline-status');
@@ -85,7 +85,7 @@ export function setupOffline(){
     reg.addEventListener('updatefound',()=>{track(reg.installing);check()});
     track(reg.installing || reg.waiting || reg.active);
   }
-  async function check(repair=false){
+  async function check(repair=false,verify=kit.open){
     if(repairing)return;
     const current=++step;
     const worker=sw.controller;
@@ -102,11 +102,11 @@ export function setupOffline(){
     repairing=repair;
     show('pending',repair?'Réparation…':'Vérification…',repair?download:'Vérification des fichiers sur cet appareil.');
     try{
-      const status=await inspect(worker,repair);
+      const status=await inspect(worker,repair,verify);
       if(current!==step || worker!==sw.controller)return;
       if(status.missing){
         show('missing','Téléchargement incomplet',
-          (status.total-status.missing)+' / '+status.total+' fichiers disponibles. Reconnecte-toi pour récupérer les fichiers manquants.','Réparer');
+          (status.total-status.missing)+' / '+status.total+' fichiers valides. Répare le téléchargement avec Internet.','Réparer');
       }else if(status.version!==version){
         show('update','Nouvelle version prête','Rouvre Ruleta pour utiliser la version téléchargée.','Actualiser');
       }else{
@@ -137,9 +137,9 @@ export function setupOffline(){
   }
   action.onclick=()=>{
     switch(kit.dataset.state){
-      case 'update': location.reload();break;
+      case 'update': refresh();break;
       case 'missing': if(navigator.onLine)check(true);else disconnected();break;
-      case 'ready': check();break;
+      case 'ready': check(false,true);break;
       default: start();
     }
   };

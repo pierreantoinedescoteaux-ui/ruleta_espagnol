@@ -5,6 +5,7 @@ import json
 import re
 from shutil import copy2, copytree
 from tempfile import TemporaryDirectory
+from offline_integrity import refresh
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -47,6 +48,7 @@ def main():
         text = text.replace(key, f"const KEY = '{args.name}.ruleta.v1';")
         store.write_text(text.replace(seeds, f'const PREVIEW_SEEDS = {json.dumps(fallback)};'))
         worker.write_text(cache.replace('ruleta-v', args.name + '-ruleta-v'))
+        refresh(stage)
         stage.rename(target)
     print(f'Staged {target}')
 

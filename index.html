@@ -76,6 +76,14 @@
   </header>
   <div id="search-content"></div>
 </section>
+<button id="save-alert" hidden>Progression non enregistrée · Exporter</button>
+<dialog id="save-warning" aria-labelledby="save-title" aria-describedby="save-reason">
+  <strong id="save-title">Progression non enregistrée</strong>
+  <p id="save-reason"></p>
+  <button class="chip" id="save-download">Exporter ma progression</button>
+  <button class="chip" id="save-retry">Réessayer</button>
+  <button class="chip" id="save-back">Fermer</button>
+</dialog>
 <!-- HOME -->
 <section id="v-home" class="view">
   <div id="home-world">
@@ -364,7 +372,7 @@
           <p id="install-guide"></p>
         </div>
         <p class="sub">Le micro et certaines voix peuvent nécessiter Internet. Tu peux toujours écrire.</p>
-        <p class="sub">Ta progression reste sur cet appareil. Avant de changer de navigateur ou d’effacer ses données, utilise Sauvegarde → Exporter.</p>
+        <p class="sub">Ta progression reste sur cet appareil. Avant l’installation ou un changement de navigateur, utilise Sauvegarde → Exporter. Si l’icône ouvre une copie vide, importe ce fichier.</p>
       </div>
     </details>
     <h3>Pratique</h3>
@@ -499,7 +507,7 @@
     </div>
     <p id="save-msg" role="status" class="sub"></p>
     <div id="feedback-settings"></div>
-    <p class="release">Ruleta · Rumbo · 1.79.0</p>
+    <p class="release">Ruleta · Rumbo · 1.79.1</p>
   </div>
 </section>
 
@@ -511,6 +519,36 @@
   <a href="#reglages" data-v="settings" aria-label="Réglages" title="Réglages"><svg width="28" height="28" aria-hidden="true"><use href="assets/symbols.svg#gear-six"/></svg><span>Réglages</span></a>
 </nav>
 
+<dialog id="startup-error" aria-label="Démarrage interrompu">
+  <strong>Impossible d’ouvrir Ruleta</strong>
+  <p>Reconnecte-toi à Internet et réessaie. N’efface pas les données du navigateur.</p>
+  <button class="chip" id="startup-retry">Réessayer</button>
+</dialog>
+<script>
+  // Deferred module scripts finish before DOMContentLoaded. Parse errors
+  // can fire a window error without triggering the script's error handler.
+  document.addEventListener('DOMContentLoaded',()=>{
+    if(!document.documentElement.hasAttribute('data-started')){
+      document.getElementById('startup-error').showModal();
+    }
+  },{once:true});
+  // A missing module can prevent the normal repair controls from loading.
+  document.getElementById('startup-retry').onclick=async function(){
+    this.disabled=true;
+    this.textContent='Vérification…';
+    try{
+      const worker=navigator.serviceWorker?.controller;
+      if(worker && navigator.onLine){
+        await new Promise(resolve=>{
+          const {port1,port2}=new MessageChannel();
+          const timer=setTimeout(resolve,30000);
+          port1.onmessage=()=>{clearTimeout(timer);port1.close();resolve()};
+          worker.postMessage({type:'ruleta-offline',repair:true},[port2]);
+        });
+      }
+    }finally{location.reload();}
+  };
+</script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

@@ -6242,7 +6242,82 @@ def await_local_files(page):
     }""")
 
 
-CHECKS = [offline_kit, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def offline_progress(page,url):
+    import json
+    page.goto(url+'#reglages')
+    page.click('#offline-kit summary')
+    page.click('#offline-action')
+    ready='#offline-kit[data-state=ready]'
+    page.wait_for_selector(ready,timeout=45000)
+    # A stale dependency can have the right URL and HTTP status.
+    page.evaluate("""async()=>{
+        const cache=await caches.open((await caches.keys()).find(k=>k.endsWith('@'+location.origin+'/')));
+        await cache.put('js/app.js',new Response('old build',{headers:{'Content-Type':'text/javascript'}}));
+    }""")
+    page.click('#offline-action')
+    page.wait_for_selector('#offline-kit[data-state=missing]')
+    page.click('#offline-action')
+    page.wait_for_selector(ready,timeout=30000)
+    page.context.set_offline(True)
+    page.reload()
+    page.wait_for_selector(ready)
+    page.click('[aria-controls=prefs-practice]')
+    field='#prefs-practice [data-k=spins]'
+    page.select_option(field,'20')
+    before=page.evaluate("localStorage['ruleta.v1']")
+    page.evaluate("""()=>{
+        window.write=Storage.prototype.setItem;
+        Storage.prototype.setItem=function(key,value){
+            if(key==='ruleta.v1')throw new DOMException('Full','QuotaExceededError');
+            return write.call(this,key,value);
+        }
+    }""")
+    page.select_option(field,'5')
+    page.wait_for_selector('#save-warning[open]')
+    assert page.evaluate("localStorage['ruleta.v1']")==before
+    with page.expect_download() as exported:
+        page.click('#save-download')
+    assert json.loads(exported.value.path().read_text())['data']['settings']['spins']==5
+    page.evaluate('()=>{Storage.prototype.setItem=window.write}')
+    page.click('#save-retry')
+    assert page.is_hidden('#save-alert')
+    assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.spins")==5
+    with page.expect_popup() as popup:
+        page.evaluate("()=>{window.open('./#reglages','_blank')}")
+    other=popup.value
+    try:
+        other.wait_for_selector(ready)
+        payload={'app':'ruleta','v':1,'data':{'xp':171,'items':{'ser|pres|0':{'g':3}}}}
+        other.set_input_files('#imp',{'name':'sample.json','mimeType':'application/json','buffer':json.dumps(payload).encode()})
+        other.wait_for_function("document.querySelector('#save-msg').textContent.includes('171 XP')")
+        page.wait_for_selector('#save-warning[open]')
+        page.click('#save-back')
+        page.select_option(field,'10')
+        page.click('#save-alert')
+        page.wait_for_selector('#save-warning[open]')
+        assert 'autre fenêtre' in page.inner_text('#save-reason')
+        assert page.is_hidden('#save-retry')
+        page.click('#save-back')
+        assert page.is_visible('#save-alert')
+        page.reload()
+        assert page.is_hidden('#save-alert')
+        data=page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+        assert data['xp']==171 and data['items']==payload['data']['items']
+    finally:
+        other.close()
+    assert page.evaluate("""async()=>{
+      const cache=await caches.open((await caches.keys()).find(k=>k.endsWith('@'+location.origin+'/')));
+      return cache.delete('js/app.js');
+    }""")
+    page.reload()
+    page.wait_for_selector('#startup-error[open]')
+    page.context.set_offline(False)
+    page.click('#startup-retry')
+    page.wait_for_selector(ready,timeout=45000)
+    assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).xp")==171
+
+
+CHECKS = [offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

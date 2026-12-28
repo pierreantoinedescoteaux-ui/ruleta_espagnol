@@ -106,3 +106,9 @@ dialog header button.quick-gear {padding:0; flex:none; display:grid; place-items
 #offline-kit [hidden] {display:none}
 #offline-install {margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
 #offline-install strong {display:block;margin-bottom:4px}
+#save-warning,#startup-error {width:min(90vw,360px);border:0;border-radius:20px;background:#fff8e9;color:#392039;padding:22px;line-height:1.45}
+#save-warning::backdrop,#startup-error::backdrop {background:#281724aa}
+#save-warning button,#startup-error button {width:100%;margin-top:6px;min-height:44px;color:#392039;background:#f3e6db;border:0}
+#save-warning #save-download,#startup-error button {background:#ffce45}
+#save-alert {position:fixed;top:env(safe-area-inset-top,0px);left:0;width:100%;z-index:2000;min-height:44px;background:#922148;color:white;border:0;font-weight:800}
+#save-warning [hidden],#save-alert[hidden] {display:none}

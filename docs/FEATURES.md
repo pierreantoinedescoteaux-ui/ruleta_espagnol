@@ -422,3 +422,8 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 ## Offline installation · 1.79.0
 
 - R219. Install the complete course in the browser, including dictionary, music and 3D assets. Show verified readiness and missing-file repair in settings and search. Protect the last successful version, saved practice and separate installations. Launch and practise offline, using a local Spanish voice when available.
+
+## Offline recovery · 1.79.1
+
+- R220. Verify release contents and script types on installation, explicit verification and repair. After a broken download, keep the previous version usable. Recover from a missing launch route.
+- R221. Prevent an older window or a failed read from overwriting a saved profile. Warn immediately on write failure and allow export and retry without regrading.

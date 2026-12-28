@@ -10,6 +10,12 @@ const version=script.match(/const VERSION = '([^']+)'/)[1];
 const current=version+'@'+root;
 const legacy='ruleta-v1.78.0';
 
+function file(url){
+  const path=url.slice(root.length)||'index.html';
+  const type=path.endsWith('.js')?'text/javascript':path.endsWith('.css')?'text/css':'text/html';
+  return new Response(readFileSync(path),{headers:{'Content-Type':type}});
+}
+
 function harness(){
   const handlers={};
   const db=new Map([[legacy,new Map([[root,'prior']])],
@@ -25,30 +31,36 @@ function harness(){
       if(!db.has(name))db.set(name,new Map());
       const data=db.get(name);
       return {
+        async match(url){
+          if(data.get(url)==='local')return file(url);
+          return data.get(url)?.clone();
+        },
+        async put(url){data.set(url,'local')},
         async keys(){return [...data.keys()].map(url=>({url}))},
         async addAll(requests){
           counts.lastSize=requests.length;
           for(const r of requests){
             assert.ok(r.url.startsWith(root));
             assert.equal(r.cache,'reload');
+            assert.match(r.integrity,/^sha256-/);
             assert.ok(existsSync(r.url.slice(root.length)||'index.html'),r.url);
             if(r.url===counts.interrupt)throw new Error('Interrupted');
           }
-          for(const r of requests)data.set(r.url,'local');
+          for(const r of requests)data.set(r.url,r.url===counts.bad?new Response('wrong release'):'local');
         }
       };
     }
   };
-  runInNewContext(script,{self,caches,URL,Request,fetch:()=>{counts.requests++;return 'network'}});
+  runInNewContext(script,{self,caches,URL,Request,Response,crypto,btoa,fetch:r=>{counts.requests++;return file(r.url)}});
   const run=type=>new Promise((resolve,reject)=>handlers[type]({waitUntil:p=>p.then(resolve,reject)}));
   function request(path,method='GET'){
     let result;
     handlers.fetch({request:new Request(new URL(path,root),{method}),respondWith:p=>result=p});
     return result;
   }
-  async function inspect(repair=false){
+  async function inspect(repair=false,verify=false){
     let pending,result;
-    handlers.message({data:{type:'ruleta-offline',repair},ports:[{postMessage:v=>result=v}],waitUntil:p=>pending=p});
+    handlers.message({data:{type:'ruleta-offline',repair,verify},ports:[{postMessage:v=>result=v}],waitUntil:p=>pending=p});
     await pending;
     return result;
   }
@@ -85,8 +97,12 @@ test('local package wins for cold starts, query links and assets. Unrelated requ
   assert.equal(request('https://example.org/another/js/app.js'),undefined);
   assert.equal(request('https://outside.example/link'),undefined);
   db.get(current).delete(app);
-  assert.equal(await request(app),'network');
+  assert.equal(await request(app),'local'); // alternate start URL
+  assert.equal(counts.requests,0);
+  db.get(current).delete(root);
+  assert.equal(await (await request(app)).text(),readFileSync('index.html','utf8'));
   assert.equal(counts.requests,1);
+  assert.equal(await request(app),'local');
 });
 
 test('verify and retry recover just the missing file, never an unwritten or unrelated resource',async()=>{
@@ -104,4 +120,26 @@ test('verify and retry recover just the missing file, never an unwritten or unre
   assert.equal((await inspect(true)).missing,0);
   assert.equal(counts.lastSize,1);
   assert.equal((await inspect()).total,before.total);
+});
+
+test('a 200 error page or a stale module cannot certify a new package or a repair',async()=>{
+  const {db,counts,run,inspect}=harness();
+  const url=root+'js/app.js';
+  counts.bad=url;
+  await assert.rejects(run('install'),/Incomplete/);
+  assert.ok(!counts.skipped);
+  assert.ok(!db.has(current));
+  assert.equal(db.get(legacy).get(root),'prior');
+  delete counts.bad;
+  await run('install');
+  const cache=db.get(current);
+  cache.set(url,new Response(readFileSync('js/app.js'),{headers:{'Content-Type':'text/html'}}));
+  assert.equal((await inspect(false,true)).missing,1);
+  cache.set(url,new Response('old release',{headers:{'Content-Type':'text/javascript'}}));
+  assert.equal((await inspect(false,true)).missing,1);
+  counts.bad=url;
+  assert.equal((await inspect(true)).missing,1);
+  delete counts.bad;
+  assert.equal((await inspect(true)).missing,0);
+  assert.equal(counts.lastSize,1);
 });

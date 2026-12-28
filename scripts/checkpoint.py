@@ -33,6 +33,7 @@ def verify(check_tests=True):
             raise SystemExit(f'Agent instructions disagree for {name}')
     print(f'{len(codex)} paired roles OK')
     worker = (ROOT/'sw.js').read_text()
+    run(sys.executable,"scripts/offline_integrity.py","--check")
     paths = set(re.findall(r"'((?:js|css|assets|vendor)/[^']+)'",worker))
     files = {p.relative_to(ROOT).as_posix() for folder in ['js','css','assets','vendor']
              for p in (ROOT/folder).rglob('*') if p.is_file() and not p.name.startswith('.')}

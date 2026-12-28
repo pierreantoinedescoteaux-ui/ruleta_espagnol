@@ -70,15 +70,42 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
 
 {
   const $ = (id) => document.getElementById(id);
-  const st = store.load();
+  const warning=$('save-warning');
+  let unsaved='';
+  function saveStatus(reason){
+    if(unsaved===reason)return;
+    unsaved=reason;
+    $('save-alert').hidden=!reason;
+    if(!reason){
+      warning.close();
+      $('save-msg').textContent='';
+      return;
+    }
+    const message={
+      conflict:'Une autre fenêtre a modifié la sauvegarde. Exporte cette séance avant de rouvrir Ruleta. Les deux versions restent séparées.',
+      full:'Espace insuffisant ou stockage bloqué. Libère de la place sans effacer les données de Ruleta, puis réessaie.',
+      damaged:'Sauvegarde illisible. Elle est protégée. Importe une copie valide dans Réglages pour la remplacer.',
+      blocked:'Stockage inaccessible. Exporte cette séance avant de rouvrir Ruleta hors navigation privée.'
+    }[reason];
+    $('save-reason').textContent=message;
+    $('save-msg').textContent=message;
+    $('save-retry').hidden=reason!=='full';
+    if(!warning.open)warning.showModal();
+  }
+  $('save-alert').onclick=()=>warning.showModal();
+  $('save-back').onclick=()=>warning.close();
+  $('save-download').onclick=()=>$('btn-export').click();
+  $('save-retry').onclick=()=>{
+    if(!store.save(st))$('save-reason').textContent='Toujours impossible. Exporte ta progression avant de fermer Ruleta.';
+  };
+  const st = store.load(saveStatus);
+  window.addEventListener('storage',store.checkSession);
   store.rollDay(st);
   configureAudio(st.settings);
   const persist = () => {
     if(updateAlbum(st).length)voyage.refresh();
     refreshTour();
-    if(store.save(st))return true;
-    $('save-msg').textContent='Attention : ce navigateur ne peut pas sauvegarder. Exporte ta progression.';
-    return false;
+    return store.save(st);
   };
   mountTour(st,persist);
   const voyage=mountVoyage(st,persist,()=>$('next-step').click());
@@ -1415,7 +1442,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       next.saved = normalizeSaved(next.saved);
       recoverRepairs(next);
       updateAlbum(next);
-      if (!store.save(next)) {
+      if (!store.save(next,{restore:true})) {
         $('save-msg').textContent = 'Import impossible. Vérifie le stockage. Ta progression reste intacte.';
         return;
       }
@@ -1472,7 +1499,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   $('ex').onclick = () => speak(cur.cue.es, st.settings.rate);
   document.querySelectorAll('.grades button').forEach((b) => { b.onclick = () => gradeIt(+b.dataset.g); });
 
-  setupOffline();
+  setupOffline(()=>{if(unsaved)warning.showModal();else location.reload();});
 
   setupGloss(st,persist);
   function pauseMic() {
@@ -1484,4 +1511,6 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   setupLookup(st,persist,pauseMic);
   $('feedback-settings').append(feedbackTools($('v-settings')));
   route();
+  document.documentElement.setAttribute('data-started','');
+  if(unsaved && !warning.open)warning.showModal();
 }
