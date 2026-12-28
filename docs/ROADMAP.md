@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**Local 1.85.0 · R230–233** · [Private backup](CLOUD-BACKUP.md) awaits a live project. Check [verb practice](LEARNING-TRIAL.md) after returning and try the [four new dialogue topics](CONVERSATION-TRIAL.md). Back should stay on the words menu. Keep help clear of feedback on small screens.
+
 **Local preview 1.84.0 · R227–229** · [Today and the calendar](GOALS.md#daily-calendar--local-preview-1840). Check that a learner can predict tomorrow’s star and streak after finishing ahead, and find an overdue lesson from Home. Keep the first action available without opening the calendar.
 
 **Local preview 1.83.0 · R77 and R226** · [First-use guide and return paths](ONBOARDING.md). Check one beginner and one returning learner on a phone. Keep placement optional and watch whether the learner can resume Cali without help.

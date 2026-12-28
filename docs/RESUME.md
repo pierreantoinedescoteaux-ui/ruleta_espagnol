@@ -1,6 +1,8 @@
 # Resume Ruleta
 
-**R230 · Hands-free backup required** · Answer 1 recorded. Provider and setup remain open. See [personal cloud backup](OFFLINE.md#personal-cloud-backup--r230--proposal). Manual file export and restore verified locally from 1.81.0 to both 1.81.0 and 1.84.0 using a synthetic profile. No change to app code or storage. Keep private files off GitHub.
+**R230 · Partial · 1.85.0** · [Cloud recovery](CLOUD-BACKUP.md) passed Firebase emulator tests. Awaiting an authorized Firebase connection for live setup and the iPhone sign-in and restore checks. Keep exports private. No live save has been verified.
+
+**Local 1.85.0 · R230–233** · App `41012d7`. [Full run](test-runs/2026-12-28T233118Z-full.md) passed all 174 Node suites and 114 mobile Chromium flows. Separate Firebase emulator checks passed in Chromium and WebKit. Check [dialogues](CONVERSATION-TRIAL.md) and [returning verb practice](LEARNING-TRIAL.md) on the phone when released. Back stays in the words menu and help clears feedback on narrow screens. Public 1.81.0 unchanged.
 
 **Local preview 1.84.0 · [R227–229](GOALS.md#daily-calendar--local-preview-1840)** · App `ecd8d55`. [Full run](test-runs/2026-12-28T223241Z-full.md) passed 172 Node suites and 113 mobile Chromium flows. Independent review verified the new start, overdue status and deadline fix. WebKit reopened offline across a simulated year boundary. Next try a real early finish on a phone. Check tomorrow’s badge and actual streak separately, then change the deadline and verify today’s completed list. Older plans begin recording specific assignments on the next qualifying success. Public 1.81.0 remains unchanged. Keep R225 open for learner feedback.
 

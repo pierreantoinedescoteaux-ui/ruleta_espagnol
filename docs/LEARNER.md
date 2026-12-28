@@ -1,5 +1,7 @@
 # Learner decisions
 
+- Automatic private backup matters more than reminders. Keep the existing shareable app and free hosting, with an optional one-time sign-in for recovery. Retain offline practice and manual export. See [backup](CLOUD-BACKUP.md).
+
 - Separate [daily assignments](GOALS.md#daily-calendar--local-preview-1840) from actual practice. Let the learner finish early and carry credit to the assigned date. Keep partial days legible, show overdue titles on demand and leave a clear stopping point alongside continuing or choosing a different activity.
 
 - Keep a replayable [first-use guide](ONBOARDING.md) separate from bulk vocabulary or verb placement. A newcomer can try a useful task before choosing a level. Keep the ordinary next lesson one tap away. Verify the handoff, the way back and the returning experience with an independent reviewer.

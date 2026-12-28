@@ -1,6 +1,6 @@
 # Ruleta backlog
 
-**R230 · Personal backup** · [Choose the storage route](OFFLINE.md#personal-cloud-backup--r230--proposal). Check recovery after clearing a synthetic profile and opening a new installation. Keep manual export available even if the cloud destination is unreachable.
+**R230 · Partial** · [Connect a dedicated Firebase project](CLOUD-BACKUP.md) and verify Google authentication and recovery on the installed phone. Keep the fallback export. Before wider access, check quotas, privacy, deletion, account isolation and orphan cleanup.
 
 **R227–229 phone check** · Once the [daily calendar](GOALS.md#daily-calendar--local-preview-1840) is on the device, finish today, advance one lesson and open tomorrow. Verify each assigned date and the practice outline. Reopen the installed app offline the next day, check the regular path if already done, then extend the deadline. Preserve the earned day. Confirm the star animation with Reduce Motion on and off.
 
