@@ -24,7 +24,7 @@ function link(text,url) {
 
 // A modal stacked above the active question holds the automatic advance clock.
 // Returning to the question never submits a reply or silently restarts the mic.
-export function setupLookup(st,persist,pauseMic) {
+export function setupLookup(st,persist,pauseMic,welcome) {
   const cards = () => st.notebook.cards.concat(uniqueCards,supplemental,sentenceTerms);
   const box = document.createElement('dialog');
   box.id = 'word-lookup';
@@ -42,6 +42,11 @@ export function setupLookup(st,persist,pauseMic) {
   const input = box.querySelector('input');
   const hint=document.createElement('p');
   hint.className='lookup-hint';
+  const guideLink=document.createElement('button');
+  guideLink.className='welcome-help';
+  guideLink.innerHTML='Découvrir Ruleta <span aria-hidden="true">›</span>';
+  guideLink.setAttribute('aria-haspopup','dialog');
+  guideLink.onclick=()=>{box.close();welcome()};
   box.querySelector('.lookup-list').prepend(hint);
   const results = box.querySelector('.lookup-hits');
   const status = box.querySelector('[role=status]');
@@ -168,6 +173,7 @@ export function setupLookup(st,persist,pauseMic) {
     const term = input.value.trim();
     const all=!!frequency.value || pos.active();
     hint.hidden=!!term || all || !box.dataset.guide;
+    guideLink.hidden=hint.hidden;
     const rows = term || all ? lookupWords(term,cards(),dictionary?.lookup(term,{all}),frequency.value,{pos:pos.values(),exclude:pos.exclusions()}) : [];
     status.textContent='';
     if (all && rows.length) status.textContent=rows.length.toLocaleString('fr-FR')+' résultat'+(rows.length>1?'s':'');
@@ -190,7 +196,9 @@ export function setupLookup(st,persist,pauseMic) {
   async function open(owner,guide=false,query='') {
     if (box.open) return;
     box.querySelector('.feedback-tools')?.remove();
+    guideLink.remove();
     if (guide) hint.after(feedbackTools(owner));
+    if (guide && owner===document.body && welcome) hint.before(guideLink);
     pauseVoice();
     pauseMic?.();
     window.speechSynthesis?.cancel();

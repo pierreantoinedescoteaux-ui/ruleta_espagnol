@@ -135,7 +135,6 @@ Each request counts once. Live means available in the installed release. Preview
 ### Later
 
 - **R76 · Requested · Sprint** — Explore timed production while retaining the option to play with choices.
-- **R77 · Requested · New learner onboarding** — Later, before inviting friends and family, run a separate design discussion. Combine an editable level estimate with concrete speaking tasks to suggest starting proficiencies. [Examples and open decisions](FEATURES.md#onboarding-ideas).
 
 ## Ritmo 1.45.0
 
@@ -426,3 +425,8 @@ Each request counts once. Live means available in the installed release. Preview
 ## Trip planning · Local preview 1.82.1
 
 - **R225 · Preview · Plan toward a deadline** — [Choose a scope and a date](GOALS.md#trip-planner--r225--discovery). Show the date, remaining study days, daily sessions and minutes, then optional conversation time. Reprendre opens the scheduled activity while work is due and preserves the prior path. Open Plan in the local draft, adjust the date and try a delayed mini-bilan. Keep Speak separate and confirm criteria before release.
+
+## Discover Ruleta · Local preview 1.83.0
+
+- **R77 · Preview · New learner onboarding** — Try Découvrir Ruleta on a new profile, choose the bill then the coffee and practise with blocks. In Mon départ change just one suggested answer and check the suggested speaking exercise changes without awarding progress. Reopen via Réglages or ? and check Mots and Verbes lead to independent placement tools. [Design and boundaries](ONBOARDING.md).
+- **R226 · Preview · Find tools and resume a phrase** — Search for aide, acquis or objectif, open a result and close it to recover the query. Leave Cali after one answer and check Parler offers phrase two first. On a new guided word lesson look for the instruction above the circles and check recall counts after changing a setting.

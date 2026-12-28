@@ -29,15 +29,20 @@ export function showPath(st,save){
   const {pos,steps,turn,helped}=pathState(st);
   const route=document.getElementById('cali-route');
   const speaking=document.getElementById('speaking');
-  speaking.classList.toggle('in-progress',!!(turn || helped));
+  const heading=document.getElementById('cali-heading');
+  const resume=!!(turn || helped);
+  heading.textContent=resume?'Reprendre à Cali':'Parcours en phrases';
+  if(resume)route.parentElement.prepend(heading,route);
+  else document.getElementById('meeting-start').before(heading,route);
+  speaking.classList.toggle('in-progress',resume);
   speaking.ariaLabel=turn || helped?'Parler · Reprendre '+stops[pos].title:'Parler';
   route.replaceChildren();
   const start=button(route,'',()=>openPath(st,save),'cali-start');
   const top=add(start,'span');
-  add(top,'small','Parcours · Cali · '+steps.filter(s=>s.done).length+' / '+stops.length);
+  add(top,'small',resume?'Phrase '+(turn+1)+' / 3':'Parcours · Cali · '+steps.filter(s=>s.done).length+' / '+stops.length);
   add(top,'b',stops[pos].title);
-  const action=turn || helped?'Reprendre':'Parler';
-  add(start,'i',action+' ›');
+  const action=resume?'Reprendre':'Parler';
+  add(start,'i',resume?'Suite ›':action+' ›');
   const list=add(route,'div','','cali-list');
   stops.forEach((s,i)=>{
     const b=button(list,'',()=>openPath(st,save,i));
@@ -53,7 +58,7 @@ export function showPath(st,save){
   start.setAttribute('aria-label',action+' · '+stops[pos].title+' · Parcours de Cali');
 }
 
-export function openPath(st,save,index){
+export function openPath(st,save,index,{guided=false}={}){
   const state=pathState(st);
   let pos=index??state.pos;
   let {turn,cycle}=progressAt(st,pos);
@@ -177,7 +182,7 @@ export function openPath(st,save,index){
         }
         answer(gap && pathMatch(gap,match,true)?es:match,true);
         return true;
-      },'es',true,{targets:gap?[gap.es,es]:[es]});
+      },'es',!guided,{targets:gap?[gap.es,es]:[es]});
     }
     function produce(gap,model){
       label.textContent='Réponds en espagnol';
@@ -214,7 +219,7 @@ export function openPath(st,save,index){
       };
       listen(form,input,gap);
     }
-    choose('De mémoire');
+    choose(guided && turn===0?'Blocs':'De mémoire');
   }
   ask();
   return dialog;

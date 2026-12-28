@@ -653,7 +653,7 @@ export function openDrill(st,start,preset,suggested=[],saved) {
     host.hidden=false;
     const review=reviewPlan(st);
     const next=saved?.drill || continueDrill(st,board);
-    showWall(host,st,board,{title,study,compose,suggested,preferred:suggestedTense(board),
+    const options={title,study,compose,suggested,preferred:suggestedTense(board),
       next:next && {label:saved?.drill?'Reprendre':'Continuer',detail:(next.title || focus[next.tense]?.[0] || 'Verbes')+
         (saved?.drill?' · '+saved.n+'/'+saved.len:''),run:()=>{dialog.close();start(next,saved)}},
       editStart:()=>editVerbStart(host,board,{
@@ -677,7 +677,9 @@ export function openDrill(st,start,preset,suggested=[],saved) {
       playRegular:(selected,ending)=>begin(regularPlan(selected,false,ending)),
       startRegular:(selected,back,test,ending)=>test ? begin(regularPlan(selected,true)) :
         preparePlan(regularPlan(selected,false,ending),back),
-      startVerb:(inf,tense,back)=>preparePlan(verbPlan(st,inf,tense),back)});
+      startVerb:(inf,tense,back)=>preparePlan(verbPlan(st,inf,tense),back)};
+    showWall(host,st,board,options);
+    return options;
   }
   function begin(plan) {
     dialog.close();
@@ -805,6 +807,7 @@ export function openDrill(st,start,preset,suggested=[],saved) {
   }
   get('.composer .go').onclick=()=>launch(selection());
   if (preset?.lesson && restored?.length)preparePlan(preset,wall);
+  else if (preset?.placement) wall().editStart();
   else if (preset) compose();
   else wall();
   dialog.showModal();

@@ -85,7 +85,7 @@
 - [ ] R61–74. Phone-check the [release](REVIEW.md#third-phone-review--ritmo-1440), especially accent transcription, reading time before automatic continuation, mixed-tense preparation, gesture conflicts and supported vocabulary. Retry the same scenario after a changed draw. Keep the older preview available.
 - [x] R75. [Mes acquis](VERB-CATCHUP.md) is available in Verbes. Phone check the preview, an irregular verb and the first suggestion after saving. R186 keeps an unresolved answer available even after a similar success.
 - [ ] R76. Test a separately chosen timed recall variant once ordinary adaptive review is validated. Keep explicit choice-based Sprint available.
-- [ ] R77. Save [new learner onboarding examples](FEATURES.md#onboarding-ideas) for a dedicated design discussion before inviting friends and family. [Optional word placement](WORD-START.md) covers R187 independently. The interview about spoken tasks and CEFR estimates remains future work.
+- [x] R77 and R226. [First-use guide](ONBOARDING.md) in local preview. Check the trial, recommendation, return to Cali and search on a phone. Keep broader CEFR estimates separate pending learner evidence.
 - [ ] Consider opt-in stricter stress accents for a later pronunciation or spelling pass. Keep ordinary missing stress accents accepted by default. Preserve ñ as a distinct letter.
 
 [R56–60 practice follow-up](REVIEW.md#practice-follow-up--ritmo-1430) · 5 shipped in 1.45.0. Verify leaving after Tableau, at feedback, and halfway through multiple selected tenses on a phone. Check the perceived length of a new lesson against the usual setting.

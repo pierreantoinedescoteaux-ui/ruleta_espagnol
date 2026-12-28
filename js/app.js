@@ -1,3 +1,4 @@
+import { setupWelcome } from './welcome.js';
 import { setupOffline } from './offline.js';
 import { scoreDetails } from './bilan.js';
 import { mountTour, refreshTour } from './chiva.js';
@@ -138,7 +139,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     });
     if(!inShelf)filterTiles($('talk-search'),host,$('talk-empty'));
   }
-  $('speaking').onclick=()=>{conversations(true);shelf.showModal()};
+  $('speaking').onclick=()=>{conversations(true);shelf.showModal();shelf.scrollTop=0};
   shelf.querySelector('header button').onclick=()=>shelf.close();
   const memory=setupMemory(st,persist,verbs=>startGame(false,null,null,null,verbs));
   document.addEventListener('verbvocabulary',()=>memory.reviewVerbs(chooseTense));
@@ -268,10 +269,10 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     });
   },true);
   let topicSkills=[];
-  const chooseTense = () => {
+  function chooseTense(placement=false) {
     const saved=st.settings.lastGoal?.kind==='drill' && readRound(st,st.settings.lastGoal);
     openDrill(st,(plan,round)=>startGame(false,null,null,{...plan,fromMap:sceneView==='map'},null,round),
-      sceneView==='map' ? {compose:true} : undefined,topicSkills,saved || undefined);
+      placement===true ? {placement:true} : sceneView==='map' ? {compose:true} : undefined,topicSkills,saved || undefined);
   };
   function repeatDrill(plan) {
     if (plan.skills?.length && needsPrimer(st,plan)) {
@@ -287,7 +288,9 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       startGame(false,null,null,{...plan,resume:detail.resume});
     },detail);
   });
+  const welcome=setupWelcome(store.newProfile(),index=>openPath(st,persist,index,{guided:true}),startMeeting,()=>chooseTense(true));
   const updateSearch = setupSearch({
+    tools:{welcome:()=>welcome(),words:()=>memory.place(),verbs:()=>chooseTense(true),goal:()=>$('goal-open').click()},
     startTopic:(id,view)=>openTopicById(id,st,persist,view),
     st,route,startCourse,startMeeting,startSession:sessions.open,startPath:()=>openPath(st,persist),startRules:(id,mode)=>openRules(st,persist,id,null,mode),startMemory:memory.open,startWords:memory.openWords,startPhrases:(id,mode)=>openPractice(id,st,persist,mode),startDrill:plan=>startGame(false,null,null,plan),startFree:()=>startGame()
   });
@@ -1523,7 +1526,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     mic.ready(!busy && game?.mode === 'voice' && !$('ask').hidden && !$('v-play').hidden);
   }
   setupQuickSettings(st, persist, {renderSettings, renderHome, pauseMic});
-  setupLookup(st,persist,pauseMic);
+  setupLookup(st,persist,pauseMic,welcome);
   $('feedback-settings').append(feedbackTools($('v-settings')));
   route();
   document.documentElement.setAttribute('data-started','');

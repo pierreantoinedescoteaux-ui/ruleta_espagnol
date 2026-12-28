@@ -63,3 +63,5 @@ summary > .word-copy > span {display:block}
 :is(dialog,#v-lexicon,#word-lookup) button.place-word[data-level=mastered]{letter-spacing:-4px;text-indent:-4px;background:#00685f;color:white}
 :is(dialog,#v-lexicon,#word-lookup) button.place-word[data-level=retired]{background:var(--plum);color:var(--cream);font-size:24px}
 .word-start .cycle-group{touch-action:manipulation}
+.pass-preview .quiz-label.study-hint{font:800 13px/1.4 Nunito,sans-serif;letter-spacing:normal;text-transform:none}
+.study-hint strong{display:block;color:var(--ink);font-size:15px}

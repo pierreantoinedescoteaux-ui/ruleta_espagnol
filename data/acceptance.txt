@@ -115,7 +115,7 @@ R73 part-practice repairs
 R74 pace flow @round_chain @puentes
 R75 verb-start verb-path verb-credit verb-wall @verb_start @verb_wall @verb_resume @simple_routes @backup_edges
 R76 !later
-R77 !later
+R77 welcome @welcome
 R78 feedback @feedback_log @sprint
 R79 storage-boundaries feedback @feedback_log
 R80 content-review topic-brief metadata
@@ -294,3 +294,4 @@ R222 audio search-index @offline_speech @offline_kit
 R223 speech-packs mic voice-input @offline_speech @dialogue_lookup @voice_phrases
 R224 offline speech-packs @offline_download @offline_speech @offline_kit @offline_progress
 R225 trip-plan objective-transfer learning-goals @trip_planner @learning_goals @independent
+R226 search-index @guide_routes @recall_settings @search_navigation @seguir

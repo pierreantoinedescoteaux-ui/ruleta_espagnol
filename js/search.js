@@ -15,7 +15,7 @@ const layers = ['meeting','session','path','rules','sounds','verb','unit','drill
 
 // Store navigation only in session history. The search does not send a query
 // to a server or include it in the URL, progress record or backup.
-export function setupSearch({st,route,startMeeting,startSession,startPath,startRules,startCourse,startDrill,startFree,startPhrases,startMemory,startWords,startTopic}) {
+export function setupSearch({st,route,tools,startMeeting,startSession,startPath,startRules,startCourse,startDrill,startFree,startPhrases,startMemory,startWords,startTopic}) {
   const root = document.getElementById('v-search');
   const input = document.getElementById('global-query');
   const content = document.getElementById('search-content');
@@ -77,6 +77,7 @@ export function setupSearch({st,route,startMeeting,startSession,startPath,startR
     }
     const state = {fromSearch:true};
     switch (hit.kind) {
+      case 'tool': return tools[hit.id]();
       case 'page':
         if(hit.offline)document.getElementById('offline-kit').open=true;
         return page(hit.hash,state);
@@ -136,7 +137,7 @@ export function setupSearch({st,route,startMeeting,startSession,startPath,startR
       }
       btn.querySelector('b').textContent=hit.title;
       btn.querySelector('small').textContent=hit.subtitle;
-      if (hit.topicId || layers.includes(hit.kind) || hit.kind==='memory' || hit.kind==='mywords') btn.setAttribute('aria-haspopup','dialog');
+      if (hit.kind==='tool' || hit.topicId || layers.includes(hit.kind) || hit.kind==='memory' || hit.kind==='mywords') btn.setAttribute('aria-haspopup','dialog');
       btn.onclick=()=>choose(hit,i);
       content.append(btn);
     });

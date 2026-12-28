@@ -122,12 +122,14 @@ The original first-review checks still apply. A guided pass may use a sentence f
 
 **R75 · [Verb catch-up](VERB-CATCHUP.md) · 1.68.0.** Select one or all regular families per tense and individual or grouped irregular forms. Leave uncertain skills clear. Preview the automatic next lesson, adjust, save, undo and optionally test the three families. A shortcut cannot earn scores, medals or independent recall. Keep measured difficulties eligible and resume interrupted drills before taking a new suggestion.
 
-**R77 · Before a friends-and-family trial, give new learner onboarding its own design session.** Preserve these examples for that discussion.
+**R77 · [Découvrir Ruleta](ONBOARDING.md) · Local preview 1.83.0.** An optional score-free café trial, an editable speaking suggestion and a replayable guide. Keep the direct Home lesson and existing placement tools available.
 
-1. Describe each broad level in a few everyday sentences. A learner might choose “I know some basics, but I’m still a beginner.”
-2. Let people select subjects they feel comfortable speaking about. Ask concrete questions such as “Can you introduce yourself?” and “Can you say where you’re from?” Offer **Yes / No / Unsure** for each, so someone can know one skill without the other.
-3. For an intermediate learner, suggest editable answers. For example, ask whether they already know the regular present, past and future. Let them confirm together or change just the exceptions.
-4. Use confirmed answers to estimate a starting point for related words and potentially dialogues and verb tenses. Keep estimates distinct from demonstrated recall. Decide later how much to infer, how to handle uncertainty and when practice should replace an estimate.
+1. A new learner can dismiss, try, or go directly to practice. Existing and imported profiles skip the invitation. Réglages and global ? reopen the guide.
+2. Try all three plain-language levels. Adjust Non, Oui or Pas sûr separately for five skills. Saying your name and saying where you come from are separate choices. Suggest the first unsettled speaking task. All yes opens Se revoir.
+3. The sample and level choices never record an answer. The real guided activity starts with blocks on the first phrase and requires an explicit tap for the mic. Give assisted credit for block use. Preserve normal settings outside the guide.
+4. Words and verb tenses use their existing editable placement screens. Do not infer proficiency, a CEFR level, medals, or completed lessons from a self-description. A broader assessment remains separate.
+
+**R226 · Finding the next action.** Aide, acquis and objectif open tools from search. Leave the results available on close. Lead with the unfinished phrase in Parler when one exists. Explain the word circle during the first guided preview and keep the actual recall counts.
 
 ## What the tests protect
 

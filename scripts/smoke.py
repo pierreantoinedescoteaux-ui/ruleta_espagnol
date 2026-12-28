@@ -6607,7 +6607,121 @@ def trip_planner(page,url):
     assert root.locator('.goals-body').get_attribute('data-task')=='a1-humeur'
 
 
-CHECKS = [trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def welcome(page,url):
+    page.set_viewport_size({'width':320,'height':659})
+    page.add_init_script("""window.micStarts=0
+        window.SpeechRecognition=window.webkitSpeechRecognition=class {
+          start(){window.micStarts++} abort(){} stop(){}
+        }""")
+    page.goto(url)
+    page.wait_for_selector('#first-visit')
+    assert page.is_visible('#next-step')
+    progress=lambda:page.evaluate("localStorage.getItem('ruleta.v1')")
+    initial=progress()
+    page.click('.welcome-open')
+    pane=page.locator('#welcome')
+    tabs=pane.locator('nav button')
+    choices=pane.locator('.welcome-choice')
+    choices.last.click()
+    assert 'addition' in pane.inner_text() and not pane.locator('.welcome-go').is_visible()
+    retry=choices.last.evaluate('e=>getComputedStyle(e).backgroundColor')
+    choices.first.click()
+    assert retry!=choices.first.evaluate('e=>getComputedStyle(e).backgroundColor')
+    tabs.nth(1).click()
+    pane.locator('.welcome-link').last.click()
+    go=pane.locator('.welcome-go')
+    assert 'Se revoir' in go.inner_text()
+    assert go.evaluate('e=>e.getBoundingClientRect().bottom<=innerHeight')
+    pane.locator('fieldset').nth(2).locator('button').last.click()
+    assert 'Inviter' in go.inner_text()
+    assert pane.evaluate('e=>e.scrollWidth<=e.clientWidth')
+    tabs.first.click()
+    assert progress()==initial
+    go.click()
+    page.wait_for_selector('.cali-tray')
+    for part in ['¿Te pido','un café con leche','y','una galleta?']:
+        page.locator('.cali-tray').get_by_text(part,exact=True).click()
+    page.click('.cali-work .quiz-next')
+    assert 'Avec aide' in page.inner_text('.cali .quiz-panel')
+    assert not page.evaluate('window.micStarts')
+    page.go_back()
+    page.wait_for_selector('.cali[open]',state='detached')
+    assert pane.is_visible()
+    page.keyboard.press('Escape')
+    page.wait_for_function("!history.state?.welcome")
+    saved=progress()
+    page.reload()
+    page.wait_for_selector('[data-started]',state='attached')
+    assert not page.is_visible('#first-visit')
+    page.click('#tabs [data-v=settings]')
+    page.click('#welcome-settings')
+    assert tabs.last.get_attribute('aria-pressed')=='true'
+    page.go_back()
+    page.wait_for_selector('#welcome',state='detached')
+    assert page.url.endswith('#reglages') and progress()==saved
+    page.click('#tabs .lookup-open')
+    page.click('.welcome-help')
+    pane.locator('summary').click()
+    assert 'Sans rappel' in pane.inner_text()
+    tabs.nth(1).click()
+    pane.locator('.welcome-acquired button').last.click()
+    page.wait_for_selector('#drill .catchup')
+    assert progress()==saved
+    page.keyboard.press('Escape')
+    page.click('#welcome-settings')
+    tabs.nth(1).click()
+    pane.locator('.welcome-acquired button').first.click()
+    page.wait_for_selector('.word-start[open]')
+    assert progress()==saved
+    page.evaluate("localStorage.removeItem('ruleta.guide.v1')")
+    page.goto(url)
+    page.reload()
+    page.wait_for_selector('[data-started]',state='attached')
+    assert not page.is_visible('#first-visit')
+    page.evaluate("localStorage.clear()")
+    page.reload()
+    page.click('.welcome-skip')
+    page.reload()
+    page.wait_for_selector('[data-started]',state='attached')
+    assert not page.is_visible('#first-visit') and page.is_visible('#next-step')
+
+
+def guide_routes(page,url):
+    page.set_viewport_size({'width':375,'height':770})
+    page.goto(url+'#recherche')
+    page.wait_for_selector('[data-started]',state='attached')
+    assert not page.is_visible('#first-visit')
+    for query,title,selector in [
+        ('aide','Découvrir Ruleta','#welcome[open]'),
+        ('acquis','conjugaison','#drill .catchup'),
+        ('acquis','vocabulaire','.word-start[open]'),
+        ('objectif','Mon objectif','.daily-editor')]:
+        page.fill('#global-query',query)
+        page.locator('.find-result').filter(has_text=title).first.click()
+        page.wait_for_selector(selector)
+        page.keyboard.press('Escape')
+        page.wait_for_selector(selector,state='hidden')
+        page.wait_for_function('!history.state?.welcome')
+        assert page.input_value('#global-query')==query
+    page.goto(url+'#accueil')
+    page.click('#speaking')
+    assert 'Dialogues' in page.locator('#speech-shelf h3').first.inner_text()
+    page.click('.cali-start')
+    page.locator('.cali-steps').get_by_text('Blocs').click()
+    page.click('.cali header [aria-label="Fermer"]')
+    page.reload()
+    page.click('#speaking')
+    assert 'Reprendre' in page.locator('#speech-shelf h3').first.inner_text()
+    assert '1 / 3' in page.inner_text('.cali-start')
+    assert page.is_visible('#speech-shelf a[href="#plaza"]')
+    page.keyboard.press('Escape')
+    page.click('#next-step')
+    hint=page.locator('.pass-preview .study-hint')
+    assert 'Touche le cercle' in hint.inner_text()
+    assert hint.evaluate('e=>e.scrollWidth<=e.clientWidth')
+
+
+CHECKS = [guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

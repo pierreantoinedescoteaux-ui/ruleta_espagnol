@@ -110,6 +110,12 @@ for (const [hash, title, aliases] of [
   ['#erreurs','Mes erreurs','erreurs|mistakes|errors|fautes'],
   ['#reglages','Réglages','paramètres|settings|son|musique de fond|audio|micro|options'],
 ]) add({kind:'page', hash, title, subtitle:'Navigation'}, aliases, '', 13);
+for(const [id,title,subtitle,icon,aliases] of [
+  ['welcome','Découvrir Ruleta','Essai et point de départ','lightbulb','guide|aide|bienvenue|comment ça marche|onboarding|démarrer'],
+  ['words','Mes acquis en vocabulaire','Indiquer les mots déjà connus','book-open','acquis|acquis mots|mots connus|coches'],
+  ['verbs','Mes acquis en conjugaison','Choisir les temps déjà connus','pencil','acquis|acquis verbes|temps connus'],
+  ['goal','Mon objectif','Choisir un rythme ou une date','clock-countdown','objectif|mon plan|plan de voyage|objectif quotidien']
+]) add({kind:'tool',id,title,subtitle,icon},aliases,'',6);
 add({kind:'page',hash:'#reglages',offline:true,title:'Hors ligne',subtitle:'Réglages · Télécharger et installer Ruleta'},
   'hors connexion|sans internet|hors ligne|mode avion|offline|installer|installer ruleta|télécharger ruleta|mode hors ligne|voix hors ligne|micro hors ligne|dictée|télécharger une voix|reconnaissance vocale','',2);
 add({kind:'roulette', title:'Roulette libre', subtitle:'Conjugaison au hasard'}, 'roulette|ruleta|free play|jeu libre|exercices|practice|pratiquer', '', 10);

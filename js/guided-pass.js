@@ -207,7 +207,10 @@ export function showStudyPage(parent,pass,st,save,ready,pair,verify=false){
   if(verify){
     function refresh(){
       const {recallNew,recallKnown,recallMastered}=lessonRecalls(st.settings);
-      label.textContent='Rappels · Sans coche '+recallNew+' · ✓ '+recallKnown+' · ✓✓ '+recallMastered+' · ∞ 0';
+      const tip=document.createElement('strong');
+      tip.textContent='Déjà connu ? Touche le cercle ○';
+      label.classList.add('study-hint');
+      label.replaceChildren(tip,'Rappels · ○ '+recallNew+' · ✓ '+recallKnown+' · ✓✓ '+recallMastered+' · ∞ 0');
       for(const card of fresh){
         const e=evidenceFor(st,card);
         if(e.known && !retired(e) && (e.mastered?recallMastered:recallKnown))e.verify=true;

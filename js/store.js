@@ -133,6 +133,7 @@ function settingsWithCurrentPool(settings) {
 // Only the live app owns the write baseline. Read-only lookups also call load()
 // and must never silently rebase an older tab onto another tab's progress.
 let session;
+export const newProfile=()=>session?.newProfile===true;
 export function load(onStatus) {
   let raw, s, problem='';
   try {
@@ -144,7 +145,7 @@ export function load(onStatus) {
     }
   }catch{problem='blocked';}
   if(onStatus){
-    session={raw,problem,onStatus};
+    session={raw,problem,onStatus,newProfile:raw===null && !problem && !s};
     if(problem)onStatus(problem);
   }
   return profile(record(s) ? s : {});

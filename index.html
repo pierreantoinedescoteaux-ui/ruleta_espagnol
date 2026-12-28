@@ -60,6 +60,7 @@
 <link rel="stylesheet" href="css/voyage.css">
 <link rel="stylesheet" href="css/tour.css">
 <link rel="stylesheet" href="css/choices.css">
+<link rel="stylesheet" href="css/welcome.css">
 </head>
 <body>
 
@@ -113,6 +114,10 @@
     </button>
   </div>
   <div class="ticket">
+    <div id="first-visit" hidden>
+      <button class="welcome-open" aria-haspopup="dialog"><img alt="" src="assets/topics/coffee.webp"><span>Découvrir Ruleta <small>Une phrase à Cali · 30 s</small></span></button>
+      <button class="welcome-skip" aria-label="Passer la découverte">×</button>
+    </div>
     <button type="button" class="goal" id="goal-open" aria-haspopup="dialog">
       <span class="goal-top">
         <span id="goal-label">Aujourd’hui</span>
@@ -199,7 +204,7 @@
     <h3>Dialogues par thème</h3>
     <div class="talk-links"></div>
     <a href="#plaza" class="quiz-back">Toutes les situations ›</a>
-    <h3>Parcours en phrases</h3>
+    <h3 id="cali-heading">Parcours en phrases</h3>
     <div id="cali-route" role="group" aria-label="Parcours en phrases"></div>
     <button id="meeting-start"><img alt="" src="assets/topics/meet.webp"><span>Se revoir</span><i aria-hidden="true">›</i></button>
   </div>
@@ -357,6 +362,7 @@
 <section id="v-settings" class="view" hidden>
   <div class="wrap">
     <div class="view-heading"><h2>Réglages</h2></div>
+    <button id="welcome-settings" aria-haspopup="dialog"><img src="assets/topics/coffee.webp" alt="">Découvrir Ruleta <span aria-hidden="true">›</span></button>
     <details id="offline-kit">
       <summary>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -533,7 +539,7 @@
     </div>
     <p id="save-msg" role="status" class="sub"></p>
     <div id="feedback-settings"></div>
-    <p class="release">Ruleta · Rumbo · 1.82.1</p>
+    <p class="release">Ruleta · Rumbo · 1.83.0</p>
   </div>
 </section>
 

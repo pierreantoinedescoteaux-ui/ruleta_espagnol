@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**Local preview 1.83.0 · R77 and R226** · [First-use guide and return paths](ONBOARDING.md). Check one beginner and one returning learner on a phone. Keep placement optional and watch whether the learner can resume Cali without help.
+
 **Local preview 1.82.1 · [Oral A2](GOALS.md#oral-plan--local-draft-1821)** · Compare observed minutes per situation, number of retries and time spent in supporting map lessons with the forecast. Keep free conversation separate. Pilot a roleplay alongside the actual stage reached before considering an automatic Speak handoff. The destination is real improvisation. Completion of a short plan alone cannot predict it.
 
 **Local preview 1.82.0 · R225** · [Conversation plan](GOALS.md#trip-planner--r225--discovery). Confirm the meaning of delayed mastery and compare estimated minutes with a real week. Validate spontaneous conversation separately. Consider optional [Speak](SPEAK.md) milestones only if creating the roleplay takes little time and the exchange actually requires improvisation.
@@ -34,7 +36,7 @@
 
 **1.70.0 · R191–193** · [Conversational coverage](CONVERSATION-BRIDGE.md), [simulated practice](LEARNING-TRIALS.md) and [verb diagnosis](DIAGNOSIS.md). Prioritize the 41 frequent B1 gaps and remaining usable A1–A2 senses in future content work. For review, check the real balance between repairing a mistake, the longest wait and total outstanding work. Retain the small regression tests before retuning.
 
-**1.69.0 · [Mes acquis en vocabulaire](WORD-START.md)** · R187–190. Check a mixed group on a phone, confirm the next lesson and compare later recall of ✓ and ✓✓. Revisit the review schedule with this evidence. Leave estimated CEFR levels and a broader interview in R77.
+**1.69.0 · [Mes acquis en vocabulaire](WORD-START.md)** · R187–190. Check a mixed group on a phone, confirm the next lesson and compare later recall of ✓ and ✓✓. Revisit the review schedule with this evidence. R77 now suggests a speaking activity. Broader CEFR placement remains open.
 
 **1.68.0 · [Mes acquis](VERB-CATCHUP.md)** · R75 and R186 connect self-placement, exact repairs and next-lesson suggestions. Try a familiar tense and one real exception. Next, check whether a later recall produces the intended Spanish without a prompt. Collect actual rejected phrases for the next conversation pass before broadening synonym rules.
 
@@ -162,7 +164,7 @@ Extend R123 with sense-specific relationships, region, register and a short Fren
 
 ## After this phone review
 
-Validate [R61–74](REVIEW.md#third-phone-review--ritmo-1440) first. Compare later unaided recall with same-day results before tuning the [shared decisions](MECHANISMS.md). [Verb catch-up](VERB-CATCHUP.md) is available independently of onboarding. [New learner onboarding by speaking task](FEATURES.md#onboarding-ideas) (R77) needs its own design discussion before a friends-and-family trial. A separate timed recall experiment (R76) can follow without removing choice-based Sprint.
+Validate [R61–74](REVIEW.md#third-phone-review--ritmo-1440) first. Compare later unaided recall with same-day results before tuning the [shared decisions](MECHANISMS.md). [Verb catch-up](VERB-CATCHUP.md) is available independently of onboarding. [New learner onboarding by speaking task](FEATURES.md#onboarding-ideas) (R77) is in local preview for a first-use check. A separate timed recall experiment (R76) can follow without removing choice-based Sprint.
 
 ## Advanced dialogue beyond Level 3
 
