@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.79.1](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.80.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -416,5 +416,5 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Voice readiness · 1.80.0
 
-- **R222 · Preview · Listen offline** — In Réglages → Hors ligne, check for an installed Spanish voice. If needed follow the device guidance, return and play the example. Confirm you hear it in airplane mode.
-- **R223 · Preview · Dictate offline** — Check the language under Dicter mes réponses. Where supported activate the pack and try the microphone. Otherwise try the phone keyboard in airplane mode, then test a dialogue. Voice tests should leave practice scores unchanged.
+- **R222 · Live · Listen offline** — In Réglages → Hors ligne, check for an installed Spanish voice. If needed follow the device guidance, return and play the example. Confirm you hear it in airplane mode.
+- **R223 · Live · Dictate offline** — Check the language under Dicter mes réponses. Where supported activate the pack and try the microphone. Otherwise try the phone keyboard in airplane mode, then test a dialogue. Voice tests should leave practice scores unchanged.

@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.80.0 · R222–223** · [Voice readiness](OFFLINE.md). Compare the checker with actual airplane-mode playback and dictation on the learner’s installed phone before considering embedded models.
+
 **1.79.1 · R220–221** · [Offline recovery and sharing](OFFLINE.md). Verify on a real installed phone. Keep the small trial local. Revisit optional recovery when switching phones or restoring without a file becomes a learner need.
 
 **1.79.0 · R219** · [Complete offline package](OFFLINE.md). Verify installation, relaunch and downloaded Spanish voices on a phone. Preserve the ordinary URL for friends, device-local saves and the existing release workflow.

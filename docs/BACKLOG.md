@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R222–223 device check** · On a phone check [voice readiness](OFFLINE.md) before and after adding Spanish. Confirm the spoken sample by ear, try a short microphone reply and try a real dialogue after an offline restart. Check the Spanish keyboard separately when the browser cannot report local recognition. No speech pack is bundled with the course.
+
 **R220–221 device check** · Verify the [download and backup](OFFLINE.md) from the home-screen icon. Use airplane mode and reopen twice after practice. Confirm that an export reaches Files. Keep one active tab. Simultaneous writes cannot be merged safely without a separate synchronization design.
 
 **R219 phone check** · [Offline installation](OFFLINE.md). Verify a relaunch from the installed icon in airplane mode after the readiness check. Try a downloaded Spanish voice and a typed answer. The 1.78.0 loading stall led to a local-first launch and explicit readiness in 1.79.0. Keep physical-phone behavior open.

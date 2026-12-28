@@ -13,6 +13,12 @@ The site checks only the browser's speech capabilities. A device check never ins
 
 References for maintainers · [language pack checks](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition/available_static), [activation and download](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition/install_static), [Apple speech settings](https://support.apple.com/fr-ca/guide/iphone/iph96b214f0/ios), [Android voices](https://support.google.com/accessibility/android/answer/6006983?hl=fr).
 
+### Validation
+
+An isolated reviewer reproduced misleading indicators after a local voice or an installed recognizer failed. The checker keeps failures visible on return, offers the keyboard and allows a download recheck. The [mobile test](../scripts/smoke.py) simulates voice list changes, a refused installation, successful activation, failure on actual use, cancellation, language switching and a local Spanish response in a dialogue. The [full run](test-runs/2026-12-28T182100Z-full.md) passed all 277 checks. An upgrade from 1.79.1 retained the existing Bronze list, progress and settings. A separate iPhone-sized WebKit simulation reopened offline with the test server stopped. Browser simulations do not establish actual microphone quality, device language availability or successful installation of third-party speech data.
+
+The [release checks](test-runs/2026-12-28T182327Z-focused.md) passed. On the public URL 11 changed responses matched `723353d` and Chromium cached 372 entries. On a clean browser with no local Spanish voice and a downloadable dictation pack, the panel showed setup guidance online and prompted reconnection offline. No real pack installation or microphone access was requested.
+
 ## Recovery and sharing · 1.79.1
 
 1. Protect the working course before switching releases. Reject incorrect contents even on a successful HTTP status. Test an interrupted install, a stale module, a missing startup file and retry.

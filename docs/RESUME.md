@@ -1,6 +1,8 @@
 # Resume Ruleta
 
-**Rumbo 1.79.1 · Offline resilience** · App `2194bfc`. [R220–221](REVIEW.md#offline-recovery--1791). The [full run](test-runs/2026-12-28T174957Z-full.md) passed all 168 Node suites and 107 Chromium flows. Check physical phone installation, a local backup and reopening from the icon. Use one window at a time. Regenerate integrity metadata with `python3 scripts/offline_integrity.py` after editing packaged files.
+**Rumbo 1.80.0 · Voice readiness** · App `723353d`. [R222–223](REVIEW.md#voice-readiness--1800). Check Réglages → Hors ligne on the installed phone. Play the sample and try a spoken response with Wi-Fi off. The keyboard, local speech recognition and reading voices are independent. The [full run](test-runs/2026-12-28T182100Z-full.md) passed 169 Node suites and 108 mobile flows.
+
+**Previous 1.79.1 · Offline resilience** · App `2194bfc`. [R220–221](REVIEW.md#offline-recovery--1791). The [full run](test-runs/2026-12-28T174957Z-full.md) passed all 168 Node suites and 107 Chromium flows. Check physical phone installation, a local backup and reopening from the icon. Use one window at a time. Regenerate integrity metadata with `python3 scripts/offline_integrity.py` after editing packaged files.
 
 **[Previous 1.79.0 · offline installation](OFFLINE.md)** · App `0a312a1`. [R219](REVIEW.md#offline-installation--1790). All 168 Node suites and 106 mobile flows passed in the [full run](test-runs/2026-12-28T165351Z-full.md). Reopen the installed icon online and wait for Réglages → Hors ligne → Prêt hors ligne before travelling. Check actual device installation and voice availability. Continue with the conversation priorities below.
 
