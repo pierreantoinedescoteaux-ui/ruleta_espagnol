@@ -1,3 +1,4 @@
+import { creditSlot,recordPractice } from './plan-days.js';
 import { results, proofDays } from './objective-evidence.js';
 export { results };
 import { tripPace } from './trip-plan.js';
@@ -35,16 +36,18 @@ export function taskCorrection(task,answer){
 }
 export const matchTask=(task,answer)=>taskCorrection(task,answer).match;
 
-export function recordTask(st,id,outcome,now=Date.now()){
+export function recordTask(st,id,outcome,now=Date.now(),attempted=outcome!=='help'){
   if(!['solo','self','help','again'].includes(outcome))throw Error('Unknown outcome');
   const row=results(st,id);
   const first=st.settings.objectives?.[id]?.firstPass;
   const date=new Date(now);
+  if(attempted)recordPractice(st,today(date),id);
   const eligible=outcome==='solo' || outcome==='self';
   const base=baseByTask.get(id);
   const plan=st.settings.learningGoal;
-  const before=eligible && plan?.type==='trip' && pairedIds.has(id) && today(date)<=plan.by?
-    tripPace(st,plan,today(date)):null;
+  const trip=plan?.type==='trip'?plan:st.settings.savedTrip;
+  const before=eligible && trip && pairedIds.has(id)?
+    tripPace(st,trip,today(date)):null;
   const newSkill=eligible && base && !achieved(st,base);
   if(validDate(first))row.firstPass=first;
   else if(newSkill)row.firstPass=today(date);
@@ -55,8 +58,13 @@ export function recordTask(st,id,outcome,now=Date.now()){
   const old=st.settings.objectives;
   st.settings.objectives={...(old && typeof old==='object' && !Array.isArray(old)?old:{}),[id]:row};
   if(before){
-    const after=tripPace(st,plan,today(date));
-    if(after.credit>before.credit && after.done>=after.total)earnDay(st,date);
+    const after=tripPace(st,trip,today(date));
+    creditSlot(trip,before,after,id,today(date));
+    if(plan===trip && after.credit>before.credit){
+      const updated=tripPace(st,trip,today(date));
+      if(today(date)<=plan.by && updated.done>=updated.total)earnDay(st,date);
+      if(!before.agenda?.info.complete && updated.agenda?.info.complete)return true;
+    }
   }
   if(newSkill && plan?.type==='level' && bands.indexOf(base.band)<=bands.indexOf(plan.band)){
     const {done,total}=levelPace(st,plan,today(date));

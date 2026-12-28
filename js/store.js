@@ -1,7 +1,8 @@
+import { recordPractice } from './plan-days.js';
 import { pairLimit } from './word-evidence.js';
 import { restoreTour } from './tour.js';
 import { validAlbum } from './souvenirs.js';
-import { today, rollDay, earnDay, validPlan } from './goal-calendar.js';
+import { today, rollDay, earnDay, validPlan, validActivity } from './goal-calendar.js';
 export { today, rollDay };
 
 import { defaultLength, roundLength } from './rounds.js';
@@ -110,6 +111,10 @@ export function advanceCourse(st, i, j, score) {
 // catalog size (originally 67) for “Tous”, which must grow with the catalog.
 function settingsWithCurrentPool(settings) {
   if(!record(settings))settings={};
+  if(settings.practiceDays!==undefined && !validActivity(settings.practiceDays)){
+    settings={...settings};
+    delete settings.practiceDays;
+  }
   if(settings.savedTrip!==undefined && (settings.savedTrip?.type!=='trip' || !validPlan(settings.savedTrip))){
     settings={...settings};
     delete settings.savedTrip;
@@ -226,6 +231,7 @@ export function save(st,{restore=false,staged=false}={}) {
 export function countPractice(st, now = new Date()) {
   rollDay(st,now);
   st.dayCount++;
+  recordPractice(st,st.day);
   return !st.settings.learningGoal && st.dayCount>=st.settings.goal && earnDay(st,now);
 }
 
@@ -411,6 +417,7 @@ export function importData(text) {
   if (o.data.album!=null && !validAlbum(o.data.album)) throw new Error('Album invalide');
   o.data.album ??= null;
   o.data.tour=restoreTour(o.data.tour,o.data.xp);
+  if(o.data.settings?.practiceDays!==undefined && !validActivity(o.data.settings.practiceDays))throw Error('Calendrier invalide');
   const trip=o.data.settings?.savedTrip;
   if(trip!==undefined && (trip?.type!=='trip' || !validPlan(trip)))throw new Error('Plan invalide');
   if (o.data.settings?.learningGoal!==undefined && !validPlan(o.data.settings.learningGoal)) throw new Error('Objectif invalide');

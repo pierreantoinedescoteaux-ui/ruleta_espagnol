@@ -442,3 +442,9 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 ## Deadline planning · Local draft 1.82.1
 
 - R225. Keep one Home bar with target date, remaining practice days, sessions, estimated minutes and separate adjustable conversation time. Default to speaking, interaction and listening. Reprendre opens the next scheduled situation until the day is complete. Looking at a transcript before leaving earns no independent credit after reload. Set a target date and sections. Show the daily estimate against a frozen plan, adjust the remaining work after missed days and retain earlier successes on date changes. Confirm 70% of all selected skills in distinct unaided situations at least two calendar days apart after a first pass of each. Personal reminders never count as Spanish ability. Switching to a different goal keeps the plan recoverable.
+
+## Daily calendar · Local preview 1.84.0
+
+- R227. A saved Plan has a dated list of tasks. Separate due, adjusted and late work. Keep the original assignment visible when a prompt needs replacement. A late task stays visible even when aggregate credit catches up.
+- R228. At most one dated assignment per credited success. A star belongs to the assigned date. A teal outline belongs to the actual practice date. Keep partial counts, original and alternate task names and late or early dates available. Leave previously earned days intact when changing the deadline. No invented activity on days with no attempts.
+- R229. Show the completion animation at the end of the qualifying planned batch. Respect reduced motion. Choose another eligible task, free practice or stop. Leave Home’s normal next lesson in place after the day closes.

@@ -471,13 +471,14 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     }
     delete action.dataset.trip;
     if(st.settings.learningGoal?.type==='trip'){
-      const [task]=progressToday(st).queue;
+      const pace=progressToday(st);
+      const [task]=pace.queue;
       if(task){
         action.dataset.trip=task.id;
         return showGoal(task.title,'assets/topics/meet.webp',()=>resumePlan(st,()=>{
           renderGoal();
           $('goal-open').click();
-        }),'Reprendre');
+        }),pace.agenda?.catchup.includes(task)?'Rattraper':pace.credit?'Reprendre':'Commencer');
       }
     }
     if(goal?.kind==='path'){

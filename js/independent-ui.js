@@ -1,3 +1,4 @@
+import { tripPace } from './trip-plan.js';
 import { extension } from './trip-sections.js';
 import { today } from './goal-calendar.js';
 import { competencies } from './competencies.js';
@@ -31,6 +32,7 @@ function spanish(text){
 }
 export function openObjectives(st,verbs=false,plan=null,trip=null){
   const marks=[];
+  let dayWon=false;
   const dialog=el('dialog',null,'goals');
   dialog.id='objectives';
   dialog.setAttribute('aria-labelledby','goal-title');
@@ -45,7 +47,7 @@ export function openObjectives(st,verbs=false,plan=null,trip=null){
   const byBand=b=>competencies.filter(t=>t.band===b);
   let goBack,band=['A1','A2','B1'].find(b=>!objectivePlan(st,byBand(b)).done)||'B1';
   const close=()=>dialog.close();
-  dialog.onclose=()=>{window.speechSynthesis?.cancel();dialog.remove();trip?.back()};
+  dialog.onclose=()=>{window.speechSynthesis?.cancel();dialog.remove();trip?.back?.()};
   dialog.oncancel=e=>{e.preventDefault();back.click()};
   function page(name,prev,section){
     title.textContent=name;
@@ -216,7 +218,8 @@ export function openObjectives(st,verbs=false,plan=null,trip=null){
         if(marked)return;
         marked=true;
         if(pending)delete st.settings.objectives[t.id].shownOn;
-        recordTask(st,t.id,outcome);
+        const earned=recordTask(st,t.id,outcome,Date.now(),spoken || !!answer);
+        dayWon ||= !!earned;
         if(outcome==='solo'&&!receptive)observeSentence(st,model,{kind:'context',matched:answer});
         if(!save(st))result.append(el('small','Sauvegarde impossible sur cet appareil.'));
         // Réessayer follows the revealed model, including for open responses.
@@ -231,12 +234,53 @@ export function openObjectives(st,verbs=false,plan=null,trip=null){
             result.append(practice);
           }
           marks.push({title:t.title,ok:outcome==='solo'||outcome==='self'});
-          const next=tasks[marks.length];
+          const next=!dayWon && tasks[marks.length];
           const finishTrip=()=>{
             page(trip.exam?'Mini-bilan':'Mon plan',close,'trip-results');
-            body.append(el('h3',marks.filter(m=>m.ok).length+' / '+marks.length+' sans aide'));
-            for(const mark of marks)body.append(el('p',(mark.ok?'✓ ':'À revoir · ')+mark.title));
-            body.append(button('Voir mon plan',close,'start'));
+            const pace=tripPace(st,st.settings.learningGoal);
+            const complete=pace.agenda?.info.complete;
+            if(dayWon){
+              const prize=el('div',null,'day-prize');
+              prize.setAttribute('role','status');
+              prize.append(el('b','★'),el('h3','Bravo, journée réussie !'),
+                el('p',pace.finished?'Ton plan est terminé.':'Toutes tes séances du jour sont faites.'));
+              body.append(prize);
+            }
+            const review=el('details',null,'day-review');
+            const score=marks.filter(m=>m.ok).length+' / '+marks.length+' sans aide';
+            review.append(el('summary',score));
+            for(const mark of marks)review.append(el('p',(mark.ok?'✓ ':'À revoir · ')+mark.title));
+            review.open=!dayWon && !complete;
+            body.append(review);
+            if(complete || dayWon || trip.ahead){
+              const leave=fn=>{
+                trip.back=null;
+                close();
+                fn?.();
+              };
+              const ahead=pace.agenda?.next;
+              if(ahead)body.append(button((pace.agenda.catchup.includes(ahead)?'Rattraper':'Avancer')+' · '+ahead.title,()=>{
+                marks.length=0;dayWon=false;
+                trip.ahead=true;trip.exam=false;
+                tryTask([ahead],ahead,close);
+              },'start'));
+              else body.append(button('Continuer mon parcours',()=>leave(()=>document.getElementById('next-step').click()),'start'));
+              const options=el('div',null,'goal-tabs');
+              for(const [id,name] of [['memory-play','Mots'],['choose','Verbes'],['speaking','Parler']]){
+                options.append(button(name,()=>leave(()=>document.getElementById(id).click())));
+              }
+              options.hidden=true;
+              const free=button('Pratique libre',()=>{
+                options.hidden=!options.hidden;
+                free.setAttribute('aria-expanded',String(!options.hidden));
+                if(!options.hidden)options.scrollIntoView({block:'nearest'});
+              });
+              free.setAttribute('aria-expanded','false');
+              body.append(free,options,button('Arrêter ici',()=>leave()));
+            }
+            const view=button('Voir mon plan',close,complete?'day-link':'start');
+            if(complete)body.querySelector('.day-prize')?.append(view);
+            if(!view.parentNode)body.append(view);
           };
           actions.replaceChildren(result,button(next?'Suivant  ›':'Résultats',next?
             ()=>tryTask(tasks,next,close):finishTrip,'start'));

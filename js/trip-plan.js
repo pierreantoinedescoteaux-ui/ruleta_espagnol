@@ -1,3 +1,4 @@
+import { makeSlots,dailyAgenda,dayInfo } from './plan-days.js';
 import { today, daysLeft } from './goal-calendar.js';
 import { sections, defaultSections, sessionOrder } from './trip-sections.js';
 import { results, proofDays } from './objective-evidence.js';
@@ -36,13 +37,18 @@ export function draftTrip(st,{by,groups,minutes=5,notes=[],extra},previous,day=t
     plan.initial=previous.initial;
     plan.start=previous.start;
     plan.milestones=previous.milestones;
+    if(previous.slots)plan.slots=previous.slots;
   }else if(by>=day){
     const row=tripPace(st,plan,day);
     plan.initial=row.credit;
     let target=row.credit;
-    plan.milestones=tripPace(st,plan,day).schedule.map(slot=>({
+    // Keep an earned day closed if the learner changes the deadline.
+    const won=dayInfo(st,previous?.slots || [],day).complete;
+    const schedule=tripPace(st,plan,won?addDays(day,1):day).schedule;
+    plan.milestones=schedule.map(slot=>({
       by:slot.day,target:target+=slot.tasks.length
     }));
+    plan.slots=makeSlots(schedule);
   }
   return plan;
 }
@@ -78,7 +84,9 @@ export function tripPace(st,plan,day=today()){
   const earliest=[...reviews.map(r=>r.due),...pending.map(r=>addDays(r.due,gap))].sort();
   const readyBy=[day,...pending.map(r=>r.due),...earliest.slice(0,left)].sort().at(-1);
   const firstToday=Math.min(done,passes.filter(r=>r.pass===day).length);
-  const schedule=project(pending,reviews,left,day,plan.by,done,firstToday);
+  const closed=plan.slots && dayInfo(st,plan.slots,day).complete;
+  const schedule=closed?project(pending,reviews,left,addDays(day,1),plan.by,0,0):
+    project(pending,reviews,left,day,plan.by,done,firstToday);
   const slot=schedule[0];
   const quota=slot?.day===day ? slot.tasks.length : 0;
   const total=quota+done;
@@ -90,10 +98,19 @@ export function tripPace(st,plan,day=today()){
   const oral=plan.groups.length===defaultSections.length && plan.groups.every(g=>defaultSections.includes(g));
   const cap=oral?'Oral A2':plan.groups.length===sections.length?'Parcours A2':'Mon plan';
   const date=plan.by.slice(8)+'/'+plan.by.slice(5,7);
-  return {groups,passed:passes.length,size,checked:checks.length,required,credit,target,remaining,days,done,total,
+  const pace={groups,passed:passes.length,size,checked:checks.length,required,credit,target,remaining,days,done,total,
     schedule,timeline,queue,exam,fresh,nextDue,balance,readyBy,finished,status,
     label:date+' · '+cap,description:cap+' · '+plan.by.split('-').reverse().join('/'),
     unit:'défis'};
+  if(plan.slots){
+    const agenda=dailyAgenda(st,plan,pace,day);
+    pace.queue=agenda.list.slice(0,6);
+    pace.done=Math.max(done,agenda.info.done);
+    pace.total=pace.done+agenda.list.length;
+    pace.agenda=agenda;
+    if(agenda.late.length && !finished && days && readyBy<=plan.by)pace.status=agenda.late.length+' à rattraper';
+  }
+  return pace;
 }
 
 // Revisit prior struggles and more demanding situations first.

@@ -6721,7 +6721,61 @@ def guide_routes(page,url):
     assert hint.evaluate('e=>e.scrollWidth<=e.clientWidth')
 
 
-CHECKS = [guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def plan_calendar(page,url):
+    page.set_viewport_size({'width':320,'height':670})
+    page.goto(url)
+    page.wait_for_selector('[data-started]',state='attached')
+    dates=page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js')
+      const {today}=await import('./js/goal-calendar.js')
+      const {defaultSections}=await import('./js/trip-sections.js')
+      const {addDays,draftTrip}=await import('./js/trip-plan.js')
+      const st=load()
+      st.settings.learningGoal=draftTrip(st,{by:addDays(today(),60),groups:defaultSections})
+      save(st)
+      return [today(),addDays(today(),1)]
+    }""")
+    page.reload()
+    page.click('#goal-open')
+    page.wait_for_selector('.plan-day button.plan-item')
+    page.click('.calendar-open')
+    dialog=page.locator('.plan-calendar')
+    date=lambda i:dialog.locator(f'[data-day="{dates[i]}"]')
+    assert date(0).inner_text().endswith('0/1')
+    assert dialog.evaluate('e=>e.scrollWidth<=e.clientWidth')
+    dialog.locator('.calendar-month button').last.click()
+    dialog.locator('.calendar-head button').first.click()
+    dialog.locator('.calendar-detail button.plan-item').click()
+    root=page.locator('#objectives')
+    def answer():
+        for name in ['J’ai répondu à voix haute','Objectif atteint','Résultats']:
+            root.get_by_text(name,exact=True).click()
+    answer()
+    root.locator('.day-prize').wait_for()
+    assert root.locator('.day-prize b').evaluate('e=>getComputedStyle(e).animationName')=='none'
+    root.locator('.goals-body .start').click()
+    assert root.locator('.goals-body').get_attribute('data-task')=='a1-proche'
+    answer()
+    assert not root.locator('.day-prize').count()
+    root.get_by_text('Pratique libre',exact=True).click()
+    root.get_by_text('Mots',exact=True).click()
+    page.wait_for_selector('.word-home[open]')
+    page.reload()
+    page.wait_for_selector('#goal-open.day-won')
+    assert '1'==page.inner_text('#goal-fire')
+    assert not page.locator('#next-step').get_attribute('data-trip')
+    page.click('#goal-open')
+    page.click('.calendar-open')
+    assert 'won' in date(0).get_attribute('class') and 'practised' in date(0).get_attribute('class')
+    assert 'Présenter un proche' in dialog.locator('.calendar-detail').inner_text()
+    if dates[0][:7]!=dates[1][:7]:
+        dialog.locator('.calendar-month button').last.click()
+    date(1).click()
+    assert 'won' in date(1).get_attribute('class') and 'practised' not in date(1).get_attribute('class')
+    assert 'En avance' in dialog.locator('.calendar-detail').inner_text()
+
+
+CHECKS = [plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

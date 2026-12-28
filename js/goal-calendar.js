@@ -12,6 +12,22 @@ export function daysLeft(day,by){
   if(!validDate(day)||!validDate(by))return 0;
   return Math.max(0,1+(Date.parse(by)-Date.parse(day))/86400000);
 }
+const pairs=sections.flatMap(s=>s.goals);
+const tasks=new Map(pairs.flatMap(({first,other})=>[[first.id,first],[other.id,other]]));
+export const taskById=id=>tasks.get(id);
+const obj=v=>v && typeof v==='object' && !Array.isArray(v);
+export function validSlots(slots){
+  return Array.isArray(slots) && slots.length<=tasks.size &&
+    slots.every(x=>obj(x) && validDate(x.day) && tasks.has(x.id) && typeof x.review==='boolean' && (x.original===undefined || tasks.has(x.original)) &&
+      (x.done===undefined || validDate(x.done) && tasks.has(x.via)));
+}
+export function validActivity(log){
+  return obj(log) && Object.entries(log).every(([d,row])=>validDate(d) && obj(row) &&
+    (row.answers===undefined || Number.isSafeInteger(row.answers) && row.answers>0) &&
+    (row.archive===undefined || validSlots(row.archive) && row.archive.every(x=>x.day===d)) &&
+    (row.tasks===undefined || obj(row.tasks) && Object.entries(row.tasks).every(([id,n])=>
+      tasks.has(id) && Number.isSafeInteger(n) && n>0)));
+}
 export const bands=['A1','A2','B1'];
 export function validPlan(plan){
   if(!plan || typeof plan!=='object' || Array.isArray(plan))return false;
@@ -23,6 +39,12 @@ export function validPlan(plan){
       new Set(groups).size!==groups.length || !groups.every(id=>sections.some(s=>s.id===id)))return false;
     const n=sections.filter(s=>groups.includes(s.id)).reduce((a,s)=>a+s.goals.length,0);
     const target=n+Math.ceil(n*0.7), points=plan.milestones;
+    if(plan.slots!==undefined){
+      const ids=new Set(sections.filter(s=>groups.includes(s.id)).flatMap(s=>s.goals.flatMap(g=>[g.first.id,g.other.id])));
+      if(!validSlots(plan.slots) || plan.slots.length>target ||
+        new Set(plan.slots.map(x=>x.id)).size!==plan.slots.length ||
+        !plan.slots.every(x=>x.day>=start && ids.has(x.id) && (!x.done || x.done>=start && ids.has(x.via))))return false;
+    }
     if(!Array.isArray(points) || points.length>target || !points.every((pt,i)=>
       pt && validDate(pt.by) && pt.by>=start && (!i || pt.by>points[i-1].by) &&
       Number.isInteger(pt.target) && pt.target>(i?points[i-1].target:initial)) ||

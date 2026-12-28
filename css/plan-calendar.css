@@ -1,0 +1,61 @@
+.plan-top,.calendar-head,.calendar-month,.calendar-key,.plan-item{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.plan-top{font-size:16px;color:var(--ink)}
+.daily-editor .calendar-open,.daily-editor .day-ahead{background:var(--card);border:1px solid var(--line);color:var(--teal-ink);font-size:14px;padding:5px 12px}
+.plan-list{margin:7px 0;max-height:220px;overflow:auto}
+.plan-late{color:light-dark(#883556,#ffbbce)}
+.plan-day .day-ahead{width:100%;margin-top:6px}
+.plan-item,.plan-day button.plan-item,.plan-calendar button.plan-item{display:flex;align-items:center;gap:10px;padding:9px 4px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;background:none;min-height:46px;color:var(--ink);font:800 15px/1.25 Nunito,sans-serif}
+.plan-item span{flex:1}
+.plan-item small{display:block;font-size:13px;color:var(--mute);font-weight:700}
+.plan-item b,.plan-item i{font-size:19px;color:var(--teal-ink);font-style:normal}
+.plan-calendar{width:min(420px,100vw);max-width:100vw;max-height:92svh;border:0;border-radius:23px;background:var(--bg);color:var(--ink);padding:0;overflow:hidden}
+.plan-calendar[open]{display:flex;flex-direction:column}
+.plan-calendar::backdrop{background:#2b132b9c}
+.plan-calendar button{color:inherit;font:900 16px Nunito,sans-serif;background:none;min-width:44px;min-height:44px;box-shadow:none;border:0;padding:0}
+.calendar-head{background:var(--plum);color:var(--cream);padding:10px 12px 10px 17px}
+.calendar-head strong{font:800 21px 'Baloo 2',sans-serif;margin-right:auto}
+.calendar-head button:first-of-type{font-size:14px}
+.calendar-head button:last-child,.calendar-month button{font-size:24px;border-radius:50%;background:#ffffff19}
+.calendar-month button{background:var(--card)}
+.calendar-scroll{overflow:auto;padding:10px clamp(3px,calc((100vw - 308px)/2),14px) 16px;overscroll-behavior:contain}
+.calendar-month{font:800 21px 'Baloo 2',sans-serif;margin:0 0 10px;text-transform:capitalize}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;row-gap:3px}
+.calendar-grid>span{color:var(--mute);font-size:13px;font-weight:800}
+.calendar-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;border-radius:14px;min-width:0;height:50px;border:2px solid var(--bg);background:var(--card)}
+.calendar-grid button small{color:var(--mute);font:800 12px/1.1 Nunito,sans-serif}
+.calendar-grid button[aria-current=date] b{text-decoration:underline;text-underline-offset:2px}
+.calendar-grid button.practised{box-shadow:inset 0 0 0 3px var(--teal-ink)}
+.calendar-grid button.won small,.star-key:before,#goal-open.day-won #goal-trip:before{color:#72400c;display:inline-grid;place-items:center;background:linear-gradient(140deg,#ffef89,#ffb01c);border-radius:50%;width:19px;height:19px;font-size:13px;border:1px solid #d59728;line-height:1;box-sizing:border-box}
+.calendar-grid button[aria-pressed=true]{background:var(--plum);color:var(--cream)}
+.calendar-grid button[aria-pressed=true] small:not(.won small){color:#ffe9cc}
+.calendar-grid button.practised[aria-pressed=true]{box-shadow:inset 0 0 0 3px #39c2ac}
+.calendar-key{justify-content:center;gap:16px;margin:12px 0;font-size:13px;font-weight:800}
+.calendar-key span{display:flex;align-items:center;gap:5px}
+.star-key:before,#goal-open.day-won #goal-trip:before{content:'★'}
+#goal-open.day-won #goal-trip:before{margin-right:5px}
+.ring-key:before{content:'';border:3px solid var(--teal-ink);border-radius:6px;width:12px;height:12px}
+.calendar-detail{padding:14px;background:var(--card);border-radius:18px}
+.calendar-detail h3{font:800 21px/1.25 'Baloo 2',sans-serif;margin:0}
+.calendar-detail h3:first-letter{text-transform:uppercase}
+.calendar-detail strong{display:block;color:var(--teal-ink);margin-top:12px;font-size:14px}
+.calendar-detail p{margin:4px 0;font-weight:700;font-size:14px}
+.day-prize{text-align:center;background:#ffedb3;border-radius:22px;padding:17px 10px;color:#432530}
+.day-prize b{display:grid;place-items:center;border-radius:50%;background:linear-gradient(140deg,#ffed86,#ffb01c);width:78px;height:78px;color:#8a4b11;font-size:45px;margin:5px auto 15px;box-shadow:inset 0 0 0 4px #ffde5b,0 5px #db8d26,0 6px 0 8px #ffdb73}
+.day-prize h3{font:800 25px/1.2 'Baloo 2',sans-serif}
+.day-prize p{font-size:15px;line-height:1.35}
+@media(prefers-reduced-motion:no-preference){
+.day-prize b{animation:day-win .78s cubic-bezier(.23,.9,.35,1.3) both}
+@keyframes day-win{0%{opacity:0;transform:scale(.24) rotateY(180deg)}75%{transform:scale(1.12) rotateY(0)}100%{opacity:1;transform:scale(1)}}
+}
+.trip.scheduled .trip-date{order:1}
+.trip.scheduled>details{order:2}
+.trip.scheduled .trip-today strong{font-size:18px}
+.trip.scheduled .trip-today{padding:11px 13px}
+.trip.scheduled .trip-today small:empty{display:none}
+.plan-extra{padding:9px 12px;border-radius:13px;font-size:14px;background:var(--card);color:var(--teal-ink)}
+.plan-extra p{margin:2px 0}
+.daily-editor .activity-history{color:var(--teal-ink);margin-top:6px;width:100%}
+.day-review summary{min-height:44px;display:list-item;font-weight:900;cursor:pointer;padding:10px 0}
+.day-review p{margin:4px 0}
+.goals-body button.day-link{background:none;text-decoration:underline;font-size:15px;padding:0 8px}
+.goals-body .day-prize{padding-bottom:5px}

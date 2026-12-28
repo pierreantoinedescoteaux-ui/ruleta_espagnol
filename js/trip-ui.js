@@ -1,3 +1,4 @@
+import { drawDay } from './plan-calendar.js';
 import { defaultSections, sections } from './trip-sections.js';
 import { draftTrip } from './trip-plan.js';
 import { today, validPlan } from './goal-calendar.js';
@@ -18,8 +19,9 @@ export function tripEditor(st,dialog,current,update,start){
       <strong></strong><p></p><small></small>
       <button type="button" class="trip-test"></button>
     </div>
+    <div class="plan-day"></div>
     <details class="trip-scope"><summary></summary></details>
-    <details class="trip-dates"><summary>Calendrier et étapes</summary>
+    <details class="trip-dates"><summary>Prévisions et repères</summary>
       <h3>Programme estimé</h3><div class="trip-agenda"></div>
 
       <h3>Plan initial · cumul</h3><ol></ol>
@@ -68,6 +70,10 @@ export function tripEditor(st,dialog,current,update,start){
   },plan);
   function render(value,row,dirty){
     const test=get('.trip-test'), headline=get('strong'), caption=get('.trip-today p'), detail=get('small');
+    const daily=get('.plan-day');
+    daily.hidden=!row || dirty;
+    root.classList.toggle('scheduled',!daily.hidden);
+    if(!daily.hidden)drawDay(daily,st,value,row,start);
     test.hidden=true;
     caption.textContent=detail.textContent='';
     get('.trip-scope summary').textContent='Sections · '+selection().length;
@@ -79,13 +85,14 @@ export function tripEditor(st,dialog,current,update,start){
     }
     const quota=Math.max(0,row.total-row.done);
     const paused=!row.done && !row.queue.length && !row.finished;
+    const waiting=row.agenda?.info.items.some(x=>!x.done) && !quota;
     headline.textContent=row.finished?'Objectif atteint':paused?'Prochain rappel · '+date(row.nextDue):
-      quota?'Aujourd’hui · '+quota+' séance'+(quota>1?'s':'')+' ≈ '+quota*value.minutes+' min':'Journée réussie';
+      quota?'Aujourd’hui · '+quota+' séance'+(quota>1?'s':'')+' ≈ '+quota*value.minutes+' min':waiting?'Suite en attente':'Journée réussie';
     caption.textContent=tripSummary(row)+' · '+row.status+(value.extra && !row.finished?' · + '+value.extra+' min de conversation':'');
     get('.trip-method summary').textContent='Rythme et validation · '+Math.min(row.required,row.checked)+'/'+row.required;
     detail.textContent=(!row.finished && row.readyBy>value.by?'Reporte au moins au '+date(row.readyBy)+' pour laisser le temps aux rappels. ':
-      row.balance<0?'Rythme ajusté sans retirer de défi. Tu peux changer la date. ':'')+
-      (row.queue.length?'Suite · '+row.queue[0].title:'');
+      row.agenda?.late.length || row.balance<0?'Rythme ajusté sans retirer de défi. Tu peux changer la date. ':'')+
+      (dirty && row.queue.length?'Suite · '+row.queue[0].title:'');
     if(!dirty && !row.finished && row.exam.length){
       test.hidden=false;
       test.textContent='Mini-bilan · '+row.exam.length+' situation'+(row.exam.length>1?'s':'');
@@ -117,7 +124,7 @@ export function tripEditor(st,dialog,current,update,start){
       timeline.append(li);
     }
     if(!row.timeline.length)timeline.append(node('li','Tous les repères étaient déjà atteints.'));
-    if(!dirty && row.queue.length && row.queue[0]===row.exam[0] && row.queue.length===row.exam.length)test.hidden=true;
+    if(!dirty && row.queue.length && row.queue.length===row.exam.length && row.queue.every((t,i)=>t===row.exam[i]))test.hidden=true;
   }
   return {draft,render,changed:value=>JSON.stringify(value)!==JSON.stringify(plan),
     enable:active=>{

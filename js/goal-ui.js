@@ -1,3 +1,5 @@
+import { openCalendar } from './plan-calendar.js';
+import { archiveDays,practiceRun } from './plan-days.js';
 import { tripPace } from './trip-plan.js';
 import { tripEditor, tripSummary } from './trip-ui.js';
 // Home, the Android shortcut and the settings drawer share one editor.
@@ -54,20 +56,25 @@ export function drawGoal(st){
     const left=Math.max(0,r.total-r.done);
     badge.hidden=false;
     const {minutes,extra}=st.settings.learningGoal;
-    const work=r.finished?'Objectif atteint':!r.done && !left?'Prochaine séance · '+r.nextDue.slice(8)+'/'+r.nextDue.slice(5,7):!left?'Journée terminée':
+    const won=r.agenda?.info.complete;
+    const waiting=r.agenda?.info.items.some(x=>!x.done);
+    const work=won?'Journée réussie':r.finished?'Objectif atteint':!r.done && !left?'Prochaine séance · '+r.nextDue.slice(8)+'/'+r.nextDue.slice(5,7):!left?(waiting?'Suite en attente':'Journée terminée'):
       left+' séance'+(left>1?'s':'')+' aujourd’hui · ≈ '+left*minutes+' min';
     const details=[r.finished?'':r.status,extra && !r.finished?'+'+extra+' min de conversation':''].filter(Boolean);
+    byId('goal-open').classList.toggle('day-won',!!won);
     badge.textContent=[work,details.join(' · ')].filter(Boolean).join('\n');
     byId('goal-label').textContent=r.label+(r.days && !r.finished?' · '+r.days+' j':'');
     byId('goal-txt').textContent=r.credit+' / '+r.target;
-    byId('goal-fire').textContent=byId('st-streak').textContent=st.streak;
+    const streak=practiceRun(st);
+    byId('goal-fire').textContent=byId('st-streak').textContent=streak;
     byId('goal-open').classList.toggle('met',r.finished);
-    byId('goal-open').setAttribute('aria-label',r.description+' · '+r.days+' jours de pratique restants · '+tripSummary(r)+' · '+badge.textContent+' · Série de '+st.streak+' jours');
+    byId('goal-open').setAttribute('aria-label',r.description+' · '+r.days+' jours de pratique restants · '+tripSummary(r)+' · '+badge.textContent+' · Série de '+streak+' jours');
     byId('goal-bar').style.width=100*r.credit/r.target+'%';
     byId('goal-value').textContent=r.description;
     byId('done-goal').textContent=tripSummary(r)+' · '+r.status;
     return r;
   }
+  byId('goal-open').classList.remove('day-won');
   byId('goal-trip').hidden=true;
   const complete=r.finished || r.total>0 && r.done>=r.total;
   byId('goal-label').textContent=r.label;
@@ -136,6 +143,7 @@ export function editGoal(st,save,render,settings=false){
         <div class="trip" hidden></div>
         <div class="goal-preview" aria-live="polite"><strong></strong><p></p></div>
         <p class="goal-note"></p>
+        <button class="activity-history" type="button">Calendrier de pratique  ›</button>
       </div>
       <footer><small role="alert"></small><button type="submit" class="big go"></button></footer>
     </form>`;
@@ -146,6 +154,7 @@ export function editGoal(st,save,render,settings=false){
   const submit=get('[type=submit]'),alert=get('[role=alert]');
   const current=st.settings.learningGoal;
   const mode=current?.type || 'answers';
+  get('.activity-history').onclick=()=>openCalendar(st,(mode==='trip'?current:st.settings.savedTrip)?.slots);
   let type=mode;
   const values={answers:st.settings.goal,words:current?.count || 20};
   const chosen=new Set(current?.themes || []);
@@ -202,6 +211,7 @@ export function editGoal(st,save,render,settings=false){
     const plan=draft();
     const isTrip=type==='trip';
     get('.goal-preview').hidden=get('.goal-note').hidden=isTrip;
+    get('.activity-history').hidden=isTrip || !st.settings.practiceDays;
     if(isTrip){
       const valid=trip.valid(plan);
       const row=valid?tripPace(st,plan):null;
@@ -209,7 +219,7 @@ export function editGoal(st,save,render,settings=false){
       trip.render(plan,row,dirty);
       submit.disabled=!valid;
       submit.textContent=dirty?'Enregistrer':!row?.queue.length?'Fermer':
-        row.queue.length===row.exam.length && row.queue[0]===row.exam[0]?'Mini-bilan · '+row.queue.length:
+        row.queue.length===row.exam.length && row.queue.every((t,i)=>t===row.exam[i])?'Mini-bilan · '+row.queue.length:
         'Commencer · '+row.queue.length+' séance'+(row.queue.length>1?'s':'');
       return;
     }
@@ -265,7 +275,15 @@ export function editGoal(st,save,render,settings=false){
     if(changed(plan)){
       const before=st.settings.learningGoal,amount=st.settings.goal;
       const stored=st.settings.savedTrip;
-      if(type==='trip')delete st.settings.savedTrip;
+      const history=st.settings.practiceDays;
+      if(type==='trip'){
+        const old=before?.type==='trip'?before:stored;
+        if(old?.slots && old.slots!==plan.slots){
+          st.settings.practiceDays=structuredClone(history || {});
+          archiveDays(st,old,plan);
+        }
+        delete st.settings.savedTrip;
+      }
       else if(before?.type==='trip')st.settings.savedTrip=before;
       if(type==='answers'){
         st.settings.goal=plan.count;
@@ -273,6 +291,8 @@ export function editGoal(st,save,render,settings=false){
       }else st.settings.learningGoal=plan;
       if(save({staged:true})===false){
         st.settings.goal=amount;
+        if(history)st.settings.practiceDays=history;
+        else delete st.settings.practiceDays;
         if(stored)st.settings.savedTrip=stored;
         else delete st.settings.savedTrip;
         if(before)st.settings.learningGoal=before;
@@ -286,7 +306,7 @@ export function editGoal(st,save,render,settings=false){
     }
     if(type==='trip'){
       const {queue,exam}=tripPace(st,plan);
-      if(queue.length)launchTrip(queue,queue.length===exam.length && queue[0]===exam[0]);
+      if(queue.length)launchTrip(queue,queue.length===exam.length && queue.every((t,i)=>t===exam[i]));
       else close();
       return;
     }
