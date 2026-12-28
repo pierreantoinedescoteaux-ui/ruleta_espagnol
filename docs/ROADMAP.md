@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**Local preview 1.82.1 · [Oral A2](GOALS.md#oral-plan--local-draft-1821)** · Compare observed minutes per situation, number of retries and time spent in supporting map lessons with the forecast. Keep free conversation separate. Pilot a roleplay alongside the actual stage reached before considering an automatic Speak handoff. The destination is real improvisation. Completion of a short plan alone cannot predict it.
+
 **Local preview 1.82.0 · R225** · [Conversation plan](GOALS.md#trip-planner--r225--discovery). Confirm the meaning of delayed mastery and compare estimated minutes with a real week. Validate spontaneous conversation separately. Consider optional [Speak](SPEAK.md) milestones only if creating the roleplay takes little time and the exchange actually requires improvisation.
 
 **1.81.0 · R224** · [One download](OFFLINE.md). Check the installed icon in airplane mode. Keep the browser pack optional. Revisit a bundled dictation model only if native speech falls short on actual devices and a trial passes both offline relaunch and representative speech checks.
