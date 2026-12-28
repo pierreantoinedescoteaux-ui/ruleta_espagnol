@@ -1,6 +1,6 @@
 # Private recovery · R230
 
-**1.85.0 local build.** The app works without an account. The Firebase adapter is optional and disabled while `firebaseConfig` is null. The emulator tests used synthetic profiles. No production database or phone backup has been verified. Until then use **Réglages → Sauvegarde → Exporter** on the device with the progress and check that the file reached a private destination.
+**1.85.0 deployed with cloud backup disabled.** The app works without an account. The Firebase adapter is optional and disabled while `firebaseConfig` is null. The emulator tests used synthetic profiles. No production database or phone backup has been verified. Until then use **Réglages → Sauvegarde → Exporter** on the device with the progress and check that the file reached a private destination.
 
 ## Learner flow after setup
 

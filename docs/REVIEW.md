@@ -422,22 +422,22 @@ Each request counts once. Live means available in the installed release. Preview
 
 - **R224 · Live · Prepare for a trip** — In Réglages → Hors ligne tap Télécharger pour le mode hors ligne once. Check the course and request a missing dictation pack for the selected language where supported. If permission is denied or the device controls speech, keep the course available and show the next step.
 
-## Trip planning · Local preview 1.82.1
+## Trip planning · Tested in 1.82.1 · Released with 1.85.0
 
 - **R225 · Preview · Plan toward a deadline** — [Choose a scope and a date](GOALS.md#trip-planner--r225--discovery). Show the date, remaining study days, daily sessions and minutes, then optional conversation time. Reprendre opens the scheduled activity while work is due and preserves the prior path. Open Plan in the local draft, adjust the date and try a delayed mini-bilan. Keep Speak separate and confirm criteria before release.
 
-## Discover Ruleta · Local preview 1.83.0
+## Discover Ruleta · Tested in 1.83.0 · Released with 1.85.0
 
 - **R77 · Preview · New learner onboarding** — Try Découvrir Ruleta on a new profile, choose the bill then the coffee and practise with blocks. In Mon départ change just one suggested answer and check the suggested speaking exercise changes without awarding progress. Reopen via Réglages or ? and check Mots and Verbes lead to independent placement tools. [Design and boundaries](ONBOARDING.md).
 - **R226 · Preview · Find tools and resume a phrase** — Search for aide, acquis or objectif, open a result and close it to recover the query. Leave Cali after one answer and check Parler offers phrase two first. On a new guided word lesson look for the instruction above the circles and check recall counts after changing a setting.
 
-## Daily calendar · Local preview 1.84.0
+## Daily calendar · Tested in 1.84.0 · Released with 1.85.0
 
 - **R227 · Preview · Daily lessons and catch-up** — Tap the Home goal bar with Plan active. Check today’s titles and expand À rattraper to practise an overdue lesson. A delayed check stays protected until eligible.
 - **R228 · Preview · Assigned versus practised** — Open Calendrier, tap a date and compare its assignment with actual practice. Check partial fractions, a star for completion and a teal ring for practice. Work ahead, miss a day, catch up, change the deadline after earning a badge and restore a backup.
 - **R229 · Preview · Finish the day** — Finish today’s Plan and open Résultats. Check the animated star, Home badge and choices to continue, practise freely or stop. Reopen after finishing early and check the badge without an artificial streak.
 
-## Recovery and practice · 1.85.0
+## Recovery and practice · R231–233 released with 1.85.0 · R230 pending
 
 - **R230 · Partial · Private backup** — Emulated accounts only. Disconnect during practice and reconnect. Restore a previous version on a fresh device and check a second phone cannot overwrite newer work. Live provider and iPhone checks pending.
 - **R231 · Preview · Four more topics** — Try a new conversation at each medal. Check a different valid phrasing and resume mid-dialogue. See [trial](CONVERSATION-TRIAL.md).
