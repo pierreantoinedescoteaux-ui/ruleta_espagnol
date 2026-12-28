@@ -298,3 +298,4 @@ R226 search-index @guide_routes @recall_settings @search_navigation @seguir
 R227 plan-days trip-plan @trip_planner @plan_calendar
 R228 plan-days daily-goal @plan_calendar
 R229 plan-days @plan_calendar @trip_planner
+R230 !later

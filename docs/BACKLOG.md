@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R230 · Personal backup** · [Choose the storage route](OFFLINE.md#personal-cloud-backup--r230--proposal). Check recovery after clearing a synthetic profile and opening a new installation. Keep manual export available even if the cloud destination is unreachable.
+
 **R227–229 phone check** · Once the [daily calendar](GOALS.md#daily-calendar--local-preview-1840) is on the device, finish today, advance one lesson and open tomorrow. Verify each assigned date and the practice outline. Reopen the installed app offline the next day, check the regular path if already done, then extend the deadline. Preserve the earned day. Confirm the star animation with Reduce Motion on and off.
 
 **R224 device check** · From the installed phone icon on Wi-Fi open Réglages → Hors ligne. If a pack is offered, accept the browser’s download. If the course is already present and only Vérifier appears, check the device guidance for Spanish playback and dictation. Reopen in airplane mode and try a typed and a spoken reply. Note the device, browser, voice, dictation language and any prompts. [Limits and test results](OFFLINE.md).

@@ -448,3 +448,7 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R227. A saved Plan has a dated list of tasks. Separate due, adjusted and late work. Keep the original assignment visible when a prompt needs replacement. A late task stays visible even when aggregate credit catches up.
 - R228. At most one dated assignment per credited success. A star belongs to the assigned date. A teal outline belongs to the actual practice date. Keep partial counts, original and alternate task names and late or early dates available. Leave previously earned days intact when changing the deadline. No invented activity on days with no attempts.
 - R229. Show the completion animation at the end of the qualifying planned batch. Respect reduced motion. Choose another eligible task, free practice or stop. Leave Home’s normal next lesson in place after the day closes.
+
+## Personal backup · Requested
+
+- R230. Preserve a dated private copy off-device with the learner’s chosen provider. Distinguish a verified save from an export attempt. Test lost connectivity, empty profiles, older versions and recovery on a fresh installation.

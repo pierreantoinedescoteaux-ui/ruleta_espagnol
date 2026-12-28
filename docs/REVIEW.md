@@ -436,3 +436,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R227 · Preview · Daily lessons and catch-up** — Tap the Home goal bar with Plan active. Check today’s titles and expand À rattraper to practise an overdue lesson. A delayed check stays protected until eligible.
 - **R228 · Preview · Assigned versus practised** — Open Calendrier, tap a date and compare its assignment with actual practice. Check partial fractions, a star for completion and a teal ring for practice. Work ahead, miss a day, catch up, change the deadline after earning a badge and restore a backup.
 - **R229 · Preview · Finish the day** — Finish today’s Plan and open Résultats. Check the animated star, Home badge and choices to continue, practise freely or stop. Reopen after finishing early and check the badge without an artificial streak.
+
+## Personal backup · Awaiting storage choice
+
+- **R230 · Requested · Periodic private backup** — Keep a restorable copy outside this phone before introducing multi-device accounts. [Storage choice and proposed checks](OFFLINE.md#personal-cloud-backup--r230--proposal). The existing file route passed a synthetic restore across versions. No cloud service has been connected.

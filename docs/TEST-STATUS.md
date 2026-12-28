@@ -38,7 +38,7 @@ Aucun résultat confirmé pour cette version.
 
 | Area | Tracked | Automated passes | Device or review pending | Future |
 |---|---:|---:|---:|---:|
-| Phone requests | 222 | 210 | 8 | 8 |
+| Phone requests | 223 | 210 | 8 | 9 |
 | Core app journeys | 24 | 24 | 0 | 0 |
 | Practice and dialogue · answers 4–8 | 16 | 16 | 0 | 0 |
 | Data and generation | 5 | 5 | 0 | 0 |
@@ -204,6 +204,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R228](REVIEW.md?plain=1#L437) · Assigned versus practised | Preview | [2026-12-28 · Pass](test-runs/2026-12-28T223241Z-full.md#R228) | — |
 | [R229](REVIEW.md?plain=1#L438) · Finish the day | Preview | [2026-12-28 · Pass](test-runs/2026-12-28T223241Z-full.md#R229) | — |
 | [R23](REVIEW.md?plain=1#L51) · Libre after mastery | Requested | — | — |
+| [R230](REVIEW.md?plain=1#L442) · Periodic private backup | Requested | — | — |
 | [R24](REVIEW.md?plain=1#L52) · Placement | Requested | — | — |
 | [R25](REVIEW.md?plain=1#L53) · Progress overview | Live | [2026-12-28 · Pass](test-runs/2026-12-28T223241Z-full.md#R25) | — |
 | [R26](REVIEW.md?plain=1#L54) · Level book | Live | [2026-12-28 · Pass](test-runs/2026-12-28T223241Z-full.md#R26) | — |

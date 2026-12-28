@@ -84,3 +84,17 @@ Rumbo 1.79.0 has about 13 MB of local files and 370 cache entries including the 
 - In an independent French-language mobile simulation, interrupting the download gave an incomplete status. Reconnecting restored the package. The learner could close the tab, reopen offline, answer *elle → ella* and recover the 1/20 session. The review prompted the search shortcut and a fix for unsolicited HTTP development installs after reconnecting.
 - A simulated upgrade from 1.78.0 retained the 2,520 meanings, saved Bronze, prior evidence, a Silver medal, XP, streak and the flag on *comprender*. The [upgrade test](../scripts/check-learning-update.py) now verifies the active worker’s complete scoped package before disconnecting. A separate local fault injection served an HTTP 503 for the 3D library during a simulated next release. The old package reopened offline and supplied that library. Removing the failure installed the next package successfully.
 - WebKit with the iPhone 13 browser profile displayed the French Safari instructions and readiness. Playwright’s network emulation produced an internal navigation error on reopening. In a separate test with the origin server shut down, WebKit reopened in a new tab, retained a changed setting and started a time dialogue. These simulations leave hardware installation, storage eviction and device speech services for a phone check.
+
+## Personal cloud backup · R230 · Proposal
+
+The released app stores progress locally. Open **Réglages → Sauvegarde → Exporter** in the installation that shows the correct progress. Keep the dated JSON file in a private location such as iCloud Drive. Confirm the file has finished syncing. **Importer** replaces progress, so keep a copy of the current profile before restoring an older one. The file can contain private notes.
+
+A local mobile Chromium check exported a synthetic profile from release revision `8ea0413`. Fresh profiles on 1.81.0 and 1.84.0 both recovered the XP and a graded verb form after reload. The backup edge check rejected malformed files and a failed write while retaining existing progress. This verifies the file route only.
+
+### Question for the learner
+
+1. Which would you prefer for Ruleta — **A. Automatic Google Drive backups** after a one-time connection, **B. A weekly reminder to save to iCloud Drive** with a tap to start the export, or **C. Another private cloud provider**?
+
+### Proposed acceptance criteria
+
+Keep a single device as the source of progress. For automatic backups, request permission only for app data and provide disconnect. Upload a changed save when Ruleta is open and online, at most once daily by default. Retry interrupted saves on the next connected visit. Keep multiple dated restore points. Show the last verified upload and any action required in Réglages. An offline day, storage failure or empty new installation must never overwrite the only good save. Validate the file before an explicit restore, then check the restored state after reload. Keep credentials out of progress exports and keep private data and secrets out of the release. A reminder must distinguish requesting an export from verifying a cloud save. No account system or two-way merge is required.
