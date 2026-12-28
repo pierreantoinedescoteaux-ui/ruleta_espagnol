@@ -1,5 +1,7 @@
 # Daily practice in Ruleta
 
+[First visit and return paths in the 1.83.0 local preview](ONBOARDING.md#plan-3--reduce-friction-on-the-next-visit) supersede older steps for finding the guide, recording prior skills and resuming a Cali phrase.
+
 [Try it](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) · [Phone checks R157–164](REVIEW.md#everyday-vocabulary--1600) · [Scoring](MECHANISMS.md)
 
 | 1.59 | 1.60 |
