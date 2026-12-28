@@ -2130,9 +2130,11 @@ def foco(page,url):
 
 
 def supporting_words(page,url):
+    # Start each synthetic learner with empty storage before the app reads it.
+    # Clearing a live profile mid-session must trigger the save guard.
+    page.add_init_script("localStorage.removeItem('ruleta.v1')")
     for mode in ['recall','placement','free']:
         page.goto(url)
-        page.evaluate('localStorage.clear()')
         page.wait_for_selector('#memory-play')
         page.evaluate("""async mode=>{
           const {load,save}=await import('./js/store.js');
