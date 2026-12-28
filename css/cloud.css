@@ -1,0 +1,15 @@
+#cloud-panel{margin:10px 0 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);overflow-wrap:anywhere}
+#cloud-panel summary{cursor:pointer;min-height:44px;padding:12px 15px;font-weight:900;color:var(--teal-ink)}
+#cloud-panel small{display:block;font-size:14px;color:var(--mute);font-weight:700}
+#cloud-panel>div,#cloud-panel>p{padding:0 14px 12px;margin:0}
+#cloud-panel p:empty,#cloud-panel small:empty{display:none}
+#cloud-panel a{color:var(--teal-ink);font-weight:800}
+#cloud-panel .chip{width:100%;margin:4px 0}
+#cloud-panel .chip:disabled{opacity:.6;cursor:wait}
+#cloud-panel #cloud-out{background:none;border:0;font-size:14px;text-decoration:underline}
+#cloud-panel #cloud-keep,#cloud-panel #cloud-google{background:var(--sun);color:var(--plum);border-color:transparent}
+#cloud-panel #cloud-status{padding-left:18px}
+#cloud-panel #cloud-note{font-weight:700}
+#cloud-panel #cloud-account{font-weight:800}
+#tabs .backup-warning{position:relative}
+#tabs .backup-warning::after{content:"!";position:absolute;top:1px;right:3px;width:17px;line-height:17px;border-radius:50%;color:white;background:#ae1646;font-weight:900}

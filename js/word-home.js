@@ -109,7 +109,7 @@ export function openWordHome(st,save,memory){
         <button class="word-current"><span></span><small></small></button>
         <select id="word-unit" aria-label="Thèmes"><option value="">Thèmes</option></select>
       </div>
-      <button class="quiz-next word-fast">Apprendre</button>
+      <button class="quiz-next word-fast" data-advance="off">Apprendre</button>
       <button class="word-review">Réviser</button>
     </section>
     <details class="word-more pick-tools">

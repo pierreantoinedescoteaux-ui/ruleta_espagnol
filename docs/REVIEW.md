@@ -437,6 +437,9 @@ Each request counts once. Live means available in the installed release. Preview
 - **R228 · Preview · Assigned versus practised** — Open Calendrier, tap a date and compare its assignment with actual practice. Check partial fractions, a star for completion and a teal ring for practice. Work ahead, miss a day, catch up, change the deadline after earning a badge and restore a backup.
 - **R229 · Preview · Finish the day** — Finish today’s Plan and open Résultats. Check the animated star, Home badge and choices to continue, practise freely or stop. Reopen after finishing early and check the badge without an artificial streak.
 
-## Personal backup · Awaiting storage choice
+## Recovery and practice · 1.85.0
 
-- **R230 · Requested · Periodic private backup** — Keep a restorable copy outside this phone before introducing multi-device accounts. [Storage choice and proposed checks](OFFLINE.md#personal-cloud-backup--r230--proposal). The existing file route passed a synthetic restore across versions. No cloud service has been connected.
+- **R230 · Partial · Private backup** — Emulated accounts only. Disconnect during practice and reconnect. Restore a previous version on a fresh device and check a second phone cannot overwrite newer work. Live provider and iPhone checks pending.
+- **R231 · Preview · Four more topics** — Try a new conversation at each medal. Check a different valid phrasing and resume mid-dialogue. See [trial](CONVERSATION-TRIAL.md).
+- **R232 · Preview · Verb meanings** — Read a line with a new verb, reopen and find it in Sens des verbes. Compare [six simulated learners](LEARNING-TRIAL.md).
+- **R233 · Preview · Back and help** — Return to the words menu and wait five seconds. Verify help stays clear of pause and answer controls after a wrong verb on a 320 px phone.

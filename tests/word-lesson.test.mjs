@@ -1,13 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { wordLesson, lessonBatch, lessonStage, wordContext } from '../js/word-lesson.js';
-import { load, importData, exportData } from '../js/store.js';
-import { recordWord, observe, evidenceFor, resting } from '../js/review.js';
+import { grade, load, importData, exportData } from '../js/store.js';
+import { recordWord, observe, evidenceFor, resting, reviewDate, setDifficult } from '../js/review.js';
 import { wordShelves,shelfPlan } from '../js/word-home.js';
 import { memorySnapshot, verbVocabulary, placeWords } from '../js/memory.js';
 import { keyFor } from '../js/stars.js';
 import { applyTurn,assessTurn } from '../js/flow-feedback.js';
 import { uniqueCards } from '../js/catalog.js';
+import { observeSentence } from '../js/sentence-memory.js';
+import { topicEntry } from '../js/topics.js';
+import { progression } from '../js/levels.js';
+import { newTargets } from '../js/guided-pass.js';
 import { goalWord } from '../js/goal-words.js';
 const copy=st=>importData(exportData(st));
 const one=es=>uniqueCards.find(c=>c.es===es);
@@ -233,4 +237,82 @@ test('a marked word can be produced in a sentence, but help never passes verific
   recordWord(st,a,'recalled');
   assert.equal(lessonStage(st,a),undefined);
   assert.ok(!evidenceFor(st,a).verify);
+});
+
+test('hearing an infinitive in a sentence cannot remove it from Sens des verbes',()=>{
+  const st=load(),now=Date.now();
+  const learn=profile=>verbVocabulary(profile,now,true);
+  const keys=cards=>new Set(cards.map(keyFor));
+  const baseline=keys(learn(st));
+  for(const line of ['Me gusta correr.', 'Voy a llegar mañana.', 'Necesito comer y beber algo.',
+    'Quiero comprar una botella de agua.'])observeSentence(st,line);
+  const reopened=copy(st), pool=keys(learn(reopened));
+  for(const es of ['correr','llegar','comer','beber','comprar']){
+    const card=one(es);
+    assert.ok(evidenceFor(reopened,card).incidental);
+    assert.equal(lessonStage(reopened,card),'new');
+    assert.deepEqual(newTargets(reopened,[card]),[card]);
+    assert.ok(pool.has(keyFor(card)),es);
+  }
+  assert.deepEqual(pool,baseline);
+  assert.deepEqual(reopened.wordReview,{});
+  assert.deepEqual(reopened.items,{});
+  // Exhaust the synthetic profile. The same rule applies to the full
+  // inventory rather than a whitelist of verbs from these examples.
+  for(const c of learn(load()))observe(st,c,'mention');
+  assert.deepEqual(keys(learn(copy(st))),baseline);
+});
+
+test('a form-only record still needs a lexical lesson. Its grade is preserved through repair and graduation',()=>{
+  const st=load(),now=Date.now(),c=one('correr'),key=keyFor(c);
+  grade(st,'correr|pres|0',3);
+  const forms=structuredClone(st.items);
+  const eligible=()=>verbVocabulary(copy(st),now,true).some(c=>keyFor(c)===key);
+  assert.ok(eligible());
+  assert.equal(lessonStage(st,c),'new');
+  observe(st,c,'shown');
+  recordWord(st,c,'seen',now);
+  assert.ok(eligible());
+  assert.equal(lessonStage(st,c),'recall');
+  recordWord(st,c,'miss',now);
+  assert.equal(lessonStage(st,c),'repair');
+  assert.ok(eligible());
+  for(let i=0;i<2;i++)recordWord(st,c,'recalled',now);
+  if(lessonStage(st,c)==='context')recordWord(st,c,'recalled',now,true);
+  assert.equal(eligible(),false);
+  assert.deepEqual(st.items,forms);
+});
+
+test('a delayed difficulty flag on an unintroduced item cannot advertise an empty lesson',()=>{
+  const st=load(),now=Date.now(),[c,other]=['beber','llegar'].map(one);
+  setDifficult(st,c,true,now);
+  assert.equal(lessonStage(st,c,now),undefined);
+  assert.deepEqual(newTargets(st,[c,other]),[other]);
+  const has=(when)=>verbVocabulary(st,when,true).some(v=>keyFor(v)===keyFor(c));
+  const due=reviewDate(st,c);
+  assert.equal(has(due-1),false);
+  assert.equal(has(due),true);
+  placeWords(st,[c],'retired',now);
+  assert.equal(has(due),false);
+  assert.deepEqual(newTargets(st,[c]),[]);
+});
+
+test('older production records still protect a learned meaning until a new miss',()=>{
+  const st=load(),progress=progression(topicEntry('theme-34',st).topic,st);
+  const c=progress.scope().cards.find(c=>c.es==='nacer');
+  progress.place(c,true);
+  const edited={id:'mine-1',es:'saludar',fr:'saluer'};
+  st.flowSkills['full|mine-1']={right:1,miss:0,help:0,self:0};
+  assert.deepEqual(newTargets(st,[edited]),[edited]);
+  const older=one('beber');
+  st.flowSkills['recall|'+keyFor(older)]={right:1,miss:0,help:0,self:0};
+  const profile=copy(st);
+  const has=card=>verbVocabulary(profile,Date.now(),true).some(v=>keyFor(v)===keyFor(card));
+  for(const card of [c,older]){
+    assert.equal(has(card),false);
+    assert.deepEqual(newTargets(profile,[card]),[]);
+    recordWord(profile,card,'miss');
+    assert.equal(lessonStage(profile,card),'repair');
+    assert.ok(has(card));
+  }
 });

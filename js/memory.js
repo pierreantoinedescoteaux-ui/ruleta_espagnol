@@ -1,5 +1,5 @@
 import { lessonStage } from './word-lesson.js';
-import { retired, needsMeaning } from './review.js';
+import { retired } from './review.js';
 // A cross-topic view of existing progress. It never owns a second set of grades.
 import { topics, uniqueCards } from './catalog.js';
 import { studyCards } from './study-cards.js';
@@ -158,8 +158,11 @@ export function listWords(inventory,scope='owned',query='',band='',filters={}){
 export function verbVocabulary(st,now=Date.now(),learning=false){
   const {inventory}=memorySnapshot(st,now);
   return listWords(inventory,'all','','',{pos:'Verbe',kind:'word'})
-    .filter(({card,unseen,band})=>unseen || learning && !!lessonStage(st,card,now) && !needsMeaning(st,card) || band===0 && !resting(st,card,now) &&
-      (evidenceFor(st,card).missed ?? st.wordReview[keyFor(card)]?.missed))
+    // A mention or a conjugated form makes a word visible in Mes mots.
+    // Sens des verbes follows its actual lexical stage across both routes.
+    .filter(({card,unseen,band})=>learning ? !!lessonStage(st,card,now) :
+      unseen || band===0 && !resting(st,card,now) &&
+        (evidenceFor(st,card).missed ?? st.wordReview[keyFor(card)]?.missed))
     .map(row=>row.card);
 }
 

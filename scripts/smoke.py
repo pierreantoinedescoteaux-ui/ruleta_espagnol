@@ -6775,7 +6775,47 @@ def plan_calendar(page,url):
     assert 'En avance' in dialog.locator('.calendar-detail').inner_text()
 
 
-CHECKS = [plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def manual_return(page,url):
+    page.set_viewport_size({'width':320,'height':670})
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+      settings:{autoMic:false,sound:false,autoplay:false,mode:'type',advanceSeconds:3,wordTheme:'theme-25',wordThemes:['theme-25']}})""")
+    page.goto(url)
+    page.click('#memory-play')
+    page.click('.word-fast')
+    page.wait_for_selector('.pass-preview .advance-pause')
+    page.click('.express-round header .shell-back')
+    page.wait_for_selector('.word-home[open]')
+    assert page.inner_text('.word-fast')=='Continuer'
+    page.wait_for_timeout(3550)
+    assert page.is_visible('.word-home[open] .word-fast') and not page.is_visible('.word-home .advance-pause')
+    page.click('.word-fast')
+    page.wait_for_selector('.express-round .quiz-choices')
+    page.keyboard.press('Escape')
+    page.wait_for_selector('.word-home[open]')
+    page.keyboard.press('Escape')
+    page.click('#choose')
+    page.click('.verb-continue')
+    page.wait_for_selector('#r-subj.land')
+    page.fill('#answer','dibujáis')
+    page.click('#type-ask [type=submit]')
+    pause=page.locator('#v-play .advance-pause')
+    pause.wait_for()
+    pause.click()
+    assert pause.get_attribute('aria-pressed')=='true'
+    for width in (320,390,412):
+        page.set_viewport_size({'width':width,'height':670})
+        pause.scroll_into_view_if_needed()
+        assert page.locator('#v-play .playbar').evaluate('e=>e.scrollWidth<=e.clientWidth')
+        assert page.locator('#v-play .playbar button, #v-play .advance-pause').evaluate_all("""buttons=>buttons.every(b=>{
+          const r=b.getBoundingClientRect();
+          return b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+        })""")
+    page.click('#v-play .corner-help')
+    page.wait_for_selector('#word-lookup[open]')
+
+
+
+CHECKS = [manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

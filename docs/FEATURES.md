@@ -449,6 +449,9 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R228. At most one dated assignment per credited success. A star belongs to the assigned date. A teal outline belongs to the actual practice date. Keep partial counts, original and alternate task names and late or early dates available. Leave previously earned days intact when changing the deadline. No invented activity on days with no attempts.
 - R229. Show the completion animation at the end of the qualifying planned batch. Respect reduced motion. Choose another eligible task, free practice or stop. Leave Home’s normal next lesson in place after the day closes.
 
-## Personal backup · Requested
+## Recovery and practice · 1.85.0
 
-- R230. Preserve a dated private copy off-device with the learner’s chosen provider. Distinguish a verified save from an export attempt. Test lost connectivity, empty profiles, older versions and recovery on a fresh installation.
+- R230. Offer an optional account for automatic private backups. Verify new versions and offer a choice before replacing local work. Protect against empty installs, loss of connection, stale writes and cross-account access.
+- R231. Offer dialogues in questions, introductions, weather and opinions. Include two scenarios per medal in each area and accept equivalent replies.
+- R232. Keep a verb eligible for meaning practice after passive exposure or a conjugation exercise. Respect explicit mastery, old correct answers and scheduled breaks.
+- R233. Keep the words menu idle after Back. Prevent help from covering feedback and media controls on small phones.

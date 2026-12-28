@@ -298,4 +298,7 @@ R226 search-index @guide_routes @recall_settings @search_navigation @seguir
 R227 plan-days trip-plan @trip_planner @plan_calendar
 R228 plan-days daily-goal @plan_calendar
 R229 plan-days @plan_calendar @trip_planner
-R230 !later
+R230 cloud-backup storage-boundaries @backup_edges @offline_progress !device
+R231 conversation-goals dialogue-availability dialogue-tasks @task_dialogues
+R232 word-lesson memory learner-trials @word_learning @guided_pass
+R233 advance @manual_return

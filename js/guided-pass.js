@@ -4,7 +4,7 @@ import { eyeButton } from './known.js';
 import { pairIntroductions } from './word-links.js';
 import { keyFor } from './stars.js';
 import { retired, checksLeft, lessonRecalls, evidenceFor, memoryBand, needsMeaning, observe, availableWord, reviewDate, reviewPriority } from './review.js';
-import { lessonStage, wordLesson, wordContext } from './word-lesson.js';
+import { lessonStage, priorProduction, wordLesson, wordContext } from './word-lesson.js';
 import { roundLength } from './rounds.js';
 import { reviewMix } from './practice-plan.js';
 import { wordCue } from './word-cue.js';
@@ -21,7 +21,7 @@ export function newTargets(st,items){
   const seen=new Set();
   return pairIntroductions(items.filter(card=>{
     const key=lessonKey(card);
-    if(!card.fr || seen.has(key) || !needsMeaning(st,card) || knownCombination(st,card))return false;
+    if(!card.fr || seen.has(key) || !needsMeaning(st,card) || !availableWord(st,card) || priorProduction(st,card))return false;
     seen.add(key);
     return true;
   }));

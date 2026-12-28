@@ -71,6 +71,14 @@ dialog[open] button.corner-help,.view button.corner-help {
   position:fixed; z-index:12; right:max(12px,env(safe-area-inset-right));
   bottom:max(9px,env(safe-area-inset-bottom));margin:0;
 }
+#v-play .playbar .corner-help {position:static;flex:none}
+#v-play .playbar:has(.corner-help) {gap:5px;flex-wrap:wrap;justify-content:space-between}
+/* Keep every dot legible, including the 30-question setting on a phone. */
+#v-play .playbar:has(.corner-help) .dots:has(i:nth-child(16)) {order:1;flex:0 0 100%;margin:0 0 4px}
+@media(max-width:380px) {
+  #v-play .playbar:has(.corner-help) .dots {order:1;flex:0 0 100%;margin:0 0 4px}
+}
+#v-done > button.corner-help {position:absolute;top:max(12px,env(safe-area-inset-top));bottom:auto;left:14px}
 dialog[open]:has(.practice-header .corner-help){
   max-height:calc(100dvh - 76px - env(safe-area-inset-bottom));
   margin-block:auto max(62px,calc(54px + env(safe-area-inset-bottom)));

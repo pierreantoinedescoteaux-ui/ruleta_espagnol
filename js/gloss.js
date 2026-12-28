@@ -16,6 +16,11 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  repetirlo:'repetir + lo · le répéter', avisarles:'avisar + les · les prévenir',
+  conocerlo:'conocer + lo · le rencontrer ou le connaître', comprarlos:'comprar + los · les acheter',
+  buscarte:'buscar + te · te chercher', dejarlo:'dejar + lo · le laisser, le reporter (para mañana)',
+  volvamos:'volver · rentrons, revenons', presentártelo:'presentar + te + lo · te le présenter',
+  salúdalo:'saludar + lo · salue-le', mandarle:'mandar + le · lui envoyer',
   e:"et · devant le son i",
   verlo:"le voir", levantarme:"me lever", mía:"la mienne / à moi", suya:"la sienne / à lui ou à elle",
   solemos:"soler · nous avons l’habitude de",

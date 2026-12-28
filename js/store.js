@@ -137,7 +137,14 @@ function settingsWithCurrentPool(settings) {
 
 // Only the live app owns the write baseline. Read-only lookups also call load()
 // and must never silently rebase an older tab onto another tab's progress.
-let session;
+let session,afterSave;
+export function onProgressSaved(listener){afterSave=listener}
+export function savedProfile(){
+  try{
+    if(session && !session.problem && session.raw===localStorage.getItem(KEY))return session.raw;
+  }catch{}
+  return null;
+}
 export const newProfile=()=>session?.newProfile===true;
 export function load(onStatus) {
   let raw, s, problem='';
@@ -223,6 +230,7 @@ export function save(st,{restore=false,staged=false}={}) {
   // Draft editors roll back and keep their own retry button. A global retry
   // would save the original state instead of those edits. Never hide conflicts.
   if(reason!=='full' || !(restore || staged))session?.onStatus(reason);
+  if(!reason && afterSave)queueMicrotask(afterSave);
   return !reason;
 }
 
@@ -405,6 +413,13 @@ export function rank(xp) {
 }
 
 export function exportData(st) { return JSON.stringify({ app: 'ruleta', v: 1, at: new Date().toISOString(), data: st }); }
+// Restore a complete profile. Optional preferences, notes and history absent
+// from the source must never be inherited from this browser's previous user.
+export function restoredProfile(text) {
+  const next=profile(importData(text));
+  next.settings.autoMic=false;
+  return next;
+}
 export function importData(text) {
   const o = JSON.parse(text);
   if (o?.app !== 'ruleta' || o.v!==1 || !record(o.data) || Object.hasOwn(o.data,'__proto__') ||

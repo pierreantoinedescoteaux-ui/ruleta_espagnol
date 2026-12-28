@@ -1,3 +1,4 @@
+import { conversationGoals } from './conversation-goals.js';
 import { sharedGoals } from './dialogue-tasks.js';
 import { bronzeGoals } from './bronze-goals.js';
 import { batches } from './content-batches.js';
@@ -297,4 +298,4 @@ function pain(pack){
 }
 
 export const goals=[running,coffee,feelings,pain('run'),pain('theme-18'),
-  ...batches.filter(b=>b.pattern==='order').map(b=>orderGoals(b,hours)),...bronzeGoals,...sharedGoals];
+  ...batches.filter(b=>b.pattern==='order').map(b=>orderGoals(b,hours)),...bronzeGoals,...sharedGoals,...conversationGoals];

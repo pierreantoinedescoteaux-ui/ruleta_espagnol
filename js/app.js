@@ -65,6 +65,7 @@ import { VERBS, TENSES } from './verbs.js';
 import { conjugate, explain, hint } from './conjugate.js';
 import { example } from './sentences.js';
 import * as store from './store.js';
+import {mountCloud} from './cloud-backup.js';
 import { multiSelect } from './verb-filters.js';
 import { repeatedMiss, gradeFor, keepRound, logAttempt, readRound } from './verb-round.js';
 import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, stopSessionMusic, setMicActive, sfx, speak, unlock, voiceName, pickVoice, hasVoice } from './audio.js';
@@ -1448,16 +1449,9 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     try { await navigator.clipboard.writeText(store.exportData(st)); $('save-msg').textContent = 'Copié ! Colle-le dans une note pour le garder.'; }
     catch (e) { $('save-msg').textContent = 'Impossible de copier ici.'; }
   };
-  $('imp').onchange = async (ev) => {
-    const f = ev.target.files[0];
-    if (!f) return;
+  function restoreProfile(text) {
     try {
-      const d = store.importData(await f.text());
-      // Prepare a separate profile. A failed write must leave the running
-      // session and its export in sync with the previous save.
-      const next = {...st, ...d, settings:{...st.settings, ...d.settings, autoMic:false}};
-      if(!d.settings?.savedTrip)delete next.settings.savedTrip;
-      if(!d.settings?.learningGoal)delete next.settings.learningGoal;
+      const next=store.restoredProfile(text);
       next.saved = normalizeSaved(next.saved);
       recoverRepairs(next);
       updateAlbum(next);
@@ -1472,7 +1466,15 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       worldSound();
       renderSettings();
       $('save-msg').textContent = `Progression importée : ${Object.keys(st.items).length} cartes, ${st.xp} XP. Micro automatique désactivé après import.`;
+      return true;
     } catch (e) { $('save-msg').textContent = 'Ce fichier n’est pas une sauvegarde Ruleta.'; }
+  }
+  mountCloud(restoreProfile);
+  $('imp').onchange = async (ev) => {
+    const f = ev.target.files[0];
+    if (!f) return;
+    try { restoreProfile(await f.text()); }
+    catch { $('save-msg').textContent = 'Lecture du fichier impossible.'; }
     finally { ev.target.value = ''; }
   };
   $('btn-test-voice').onclick = () => speak('Hola parce, ¿qué más? ¿Bailamos salsa esta noche?', st.settings.rate);

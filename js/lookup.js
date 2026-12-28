@@ -244,7 +244,10 @@ export function setupLookup(st,persist,pauseMic,welcome) {
   for (const id of ['v-play','v-done']) {
     const view = document.getElementById(id);
     view.querySelector('.quick-gear')?.before(launcher(view));
-    view.append(launcher(view,true));
+    // The full-page exercise scrolls underneath a fixed corner button.
+    // Keep help with the other tools so answers and pause stay tappable.
+    const tools=view.querySelector('.playbar') || view;
+    tools.append(launcher(view,true));
   }
   // Exercise headers can be replaced between questions. Attach by the
   // existing gear instead of floating over a possible answer or a timer.

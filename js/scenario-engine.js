@@ -164,7 +164,10 @@ export function generateScenario(def,options={}) {
   const forms=turns.flat().map(t=>t.grammar).filter((g,i,a)=>g && a.findIndex(v=>
     v && v.inf===g.inf && v.person===g.person && v.tense===g.tense)===i);
   const pack=categories.get(def.pack) || packs.find(p=>p.id===def.pack) || sources.find(s=>s.id===def.pack)?.group;
-  const {scene}=prepareExchange(()=>exchangeSequence(conversation({...facts}),{pack,level:def.level}));
+  // A dialogue about « por qué » must not award a second target hit for
+  // « qué ». Supporting words still use the common sentence resolver.
+  const evidence=def.exactFocus ? {items:def.slots[def.focusSlot].map(item=>item.source)} : pack;
+  const {scene}=prepareExchange(()=>exchangeSequence(conversation({...facts}),{pack:evidence,level:def.level}));
   // The two branches can need the same noun inside different sentences.
   // Include just the realized forms in preparation, never unused synonyms.
   for(const key of def.sharedTerms || []){

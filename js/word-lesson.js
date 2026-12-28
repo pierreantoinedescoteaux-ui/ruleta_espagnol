@@ -35,12 +35,21 @@ export function wordContext(card){
   return fallback;
 }
 
+// Older profiles can retain a successful production without a wordReview
+// row. Respect that exact meaning unless newer lexical evidence says otherwise.
+export function priorProduction(st,card){
+  const id=key(card);
+  if(id.startsWith('mine-'))return false; // Private card IDs can survive edits.
+  return !!(st.flowSkills?.['recall|'+id]?.right || st.flowSkills?.['full|'+id]?.right ||
+    Object.values(st.topicProgress || {}).some(p=>p.records?.[id]==='active'));
+}
+
 export function lessonStage(st,card,now=Date.now()){
   if(!card?.fr || card.base || card.contextOnly)return;
   const e=evidenceFor(st,card);
   if(checksLeft(st,e))return 'check';
   if(!availableWord(st,card,now))return;
-  if(needsMeaning(st,card))return 'new';
+  if(needsMeaning(st,card))return priorProduction(st,card)?undefined:'new';
   const r=st.wordReview?.[key(card)];
   if(e.missed || r?.missed && !e.recalled)return 'repair';
   if(e.known || r?.level>=2 || productions(e)>=3)return;

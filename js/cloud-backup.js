@@ -1,0 +1,214 @@
+import {firebaseConfig,appleEnabled} from './cloud-config.js';
+import {hasWork,inspectSave,decodeCopy,publish,problem} from './backup-data.js';
+import {onProgressSaved,savedProfile} from './store.js';
+
+const date=at=>new Date(at).toLocaleString('fr-CA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const message={
+  'auth/popup-blocked':'Autorise les fenêtres de connexion, puis réessaie.',
+  'auth/popup-closed-by-user':'Connexion annulée. Ta progression reste sur cet appareil.',
+  'auth/unauthorized-domain':'Connexion indisponible sur cette adresse.',
+  'auth/account-exists-with-different-credential':'Reconnecte-toi avec le fournisseur utilisé au départ.',
+  'permission-denied':'Accès refusé. Vérifie ton compte ou reconnecte-toi.',
+  'resource-exhausted':'Quota du nuage atteint. Ruleta réessaiera plus tard.',
+  invalid:'Copie illisible. Essaie une autre date. Tes données restent intactes.',
+  unsupported:'Mets à jour ton navigateur pour lire cette copie.',
+  large:'Copie trop volumineuse. Utilise Exporter pour la conserver.',
+  changed:'Progression modifiée. Vérification en attente.',
+  conflict:'Une autre copie existe. Choisis celle à garder.',
+  empty:'Aucun exercice enregistré sur cet appareil.',
+  local:'Vérifie le stockage de cet appareil avant de continuer.'
+};
+const gap=5*60*1000;
+
+export async function mountCloud(restore){
+  if(!firebaseConfig)return;
+  const el=id=>document.getElementById('cloud-'+id);
+  const panel=el('panel'),status=el('status'),note=el('note'),list=el('list');
+  panel.hidden=false;
+  let service;
+  try{
+    service=(await import('./cloud-provider.js')).provider(firebaseConfig);
+  }catch{status.textContent='Connexion indisponible. Export local disponible.';return}
+  let account,vault,cursor,entries=[],busy=false,paused=false,pending=false,timer,failures=0;
+  const settings=document.querySelector('#tabs [data-v=settings]');
+  function attention(on){
+    settings.classList.toggle('backup-warning',on);
+    settings.ariaLabel=on?'Réglages · sauvegarde à vérifier':'Réglages';
+  }
+  const key=()=> 'ruleta.backup.'+firebaseConfig.projectId+'.'+account.uid;
+  const mark=(row,restored)=>{
+    cursor={id:row.id,hash:row.hash,at:row.at,xp:row.xp,restored};
+    try{localStorage.setItem(key(),JSON.stringify(cursor))}
+    catch{cursor=null;throw problem('local')}
+  };
+  function schedule(delay=0){
+    if(!account || paused)return;
+    pending=true;
+    if(timer!=null && delay)return;
+    clearTimeout(timer);
+    timer=setTimeout(()=>{timer=null;run('auto')},delay);
+  }
+  function controls(){
+    const head=entries[0];
+    el('save').hidden=!account || paused;
+    const local=savedProfile();
+    const progress=local && hasWork(JSON.parse(local));
+    el('keep').hidden=!account || !paused || !!(head && !progress);
+    el('keep').textContent=head?'Garder ma progression locale':'Activer la sauvegarde';
+    el('history').hidden=!entries.length;
+    panel.querySelectorAll('button').forEach(b=>b.disabled=busy);
+    el('account').textContent=account?.email || account?.displayName || '';
+    el('connected').hidden=!account;
+    el('login').hidden=!!account;
+    el('apple').hidden=!appleEnabled;
+    el('last').textContent=cursor?.at && !status.textContent.startsWith('À jour') && !cursor.restored?'Dernière copie vérifiée sur cet appareil · '+date(cursor.at):'';
+  }
+  function report(text,detail=''){
+    status.textContent=text;
+    note.textContent=detail;
+  }
+  function choose(){
+    paused=true;
+    const head=entries[0];
+    if(head){
+      if(cursor)attention(true);
+      report('Choisis une sauvegarde','Copie en ligne du '+date(head.at)+' · '+head.xp+' XP. Aucun remplacement automatique.');
+      el('history').open=true;
+    }else report('Activer sur cet appareil ?','Ce compte recevra la progression de ce téléphone, son carnet et ses réglages. Utilise uniquement ton propre profil.');
+  }
+  function history(){
+    list.replaceChildren();
+    for(const row of entries){
+      const button=document.createElement('button');
+      button.type='button';button.className='chip';
+      button.textContent=date(row.at)+' · '+row.xp+' XP';
+      button.onclick=()=>run('restore',row);
+      list.append(button);
+    }
+  }
+  async function run(action,row){
+    if(!account || busy || (paused && action==='auto'))return;
+    const prior=[status.textContent,note.textContent],waiting=pending;
+    pending=false;
+    clearTimeout(timer);timer=null;
+    const owner=account,source=vault,raw=savedProfile();
+    const current=()=>owner===account && raw===savedProfile();
+    if(!navigator.onLine){
+      report('Hors ligne · en attente','Reprise automatique à la prochaine connexion.');
+      pending=true;return;
+    }
+    busy=true;
+    controls();
+    try{
+      report('Vérification…');
+      const old=entries[0]?.id||null;
+      const remote=await source.list();
+      if(owner!==account)return;
+      entries=remote;history();
+      const head=entries[0];
+      if(action==='restore'){
+        if(!entries.some(x=>x.id===row.id))return choose();
+        const text=await decodeCopy(await source.get(row.id),row);
+        if(!current())throw problem('changed');
+        if(!confirm('Restaurer la copie du '+date(row.at)+' ('+row.xp+' XP) ? Elle remplacera la progression de cet appareil.')){
+          if(paused || !cursor || cursor.id!==head?.id)return choose();
+          report(...prior);
+          if(waiting)schedule(3000);
+          return;
+        }
+        if(!current() || !restore(text))throw problem('local');
+        // Reload all in-memory exercises and settings from the restored profile.
+        const local=await inspectSave(savedProfile());
+        if(owner!==account || !local)throw problem('changed');
+        mark(head,{hash:local.hash,xp:local.xp,at:row.at});
+        location.reload();return;
+      }
+      const info=await inspectSave(raw);
+      if(!current())throw problem('changed');
+      if(action==='keep'){
+        if((head?.id||null)!==old)return choose();
+        if(!info){if(head)return choose()}
+        else if(head && !confirm('Utiliser les '+info.xp+' XP de cet appareil pour les prochaines sauvegardes ? La copie de '+head.xp+' XP reste dans l’historique.'))return choose();
+        paused=false;
+        if(!head && !info){
+          localStorage.setItem(key(),JSON.stringify({id:null}));
+          cursor={id:null};
+        }
+      }else if(!cursor || cursor.id!==(head?.id||null) ||
+        (head && (!info || info.xp<(cursor.restored?.xp??head.xp))))return choose();
+      if(!info){attention(false);report('En attente de ta première séance');return}
+      if(action==='auto' && cursor?.restored?.hash===info.hash){
+        attention(false);report('Copie restaurée · '+date(cursor.restored.at));return;
+      }
+      if(action==='auto' && head && head.hash===info.hash && cursor?.hash===info.hash){
+        attention(false);report('À jour · '+date(head.at));return;
+      }
+      report('Sauvegarde en cours…');
+      const result=await publish(source,raw,head?.id||null,current);
+      if(owner!==account)return;
+      entries=result;mark(entries[0]);history();failures=0;
+      attention(false);report('À jour · '+date(cursor.at));
+    }catch(err){
+      if(owner!==account)return;
+      const code=err.code;
+      if(code==='conflict'){choose();return}
+      const retry=!['invalid','large','unsupported','local','empty'].includes(code);
+      report(retry?'Sauvegarde en attente':'Sauvegarde interrompue',message[code] || 'Nouvel essai automatique dès que possible.');
+      if(!retry || failures>=2)attention(true);
+      if(retry){
+        paused=false;
+        schedule(code==='changed'?3000:Math.min(1800000,30000*2**Math.min(failures++,6)));
+      }
+    }finally{
+      if(owner===account){
+        busy=false;
+        controls();
+        if(pending && !timer && navigator.onLine && !paused)schedule(3000);
+      }
+    }
+  }
+  function login(apple){
+    report('Connexion…');
+    service.signIn(apple).catch(err=>report('Connexion interrompue',message[err.code]||'Vérifie ta connexion et réessaie.'));
+  }
+  el('google').onclick=()=>login(false);
+  el('apple').onclick=()=>login(true);
+  el('save').onclick=()=>run('manual');
+  el('keep').onclick=()=>run('keep');
+  el('out').onclick=async()=>{
+    try{
+      if(!confirm('Arrêter les sauvegardes sur cet appareil ? Tes copies en ligne et les progrès sur ce téléphone seront conservés.'))return;
+      const k=key();
+      await service.signOut();
+      localStorage.removeItem(k);
+    }catch{report('Déconnexion impossible. Réessaie.')}
+  };
+  service.listen(user=>{
+    clearTimeout(timer);timer=null;
+    attention(false);failures=0;
+    account=user;busy=false;pending=false;paused=false;cursor=null;entries=[];history();
+    if(!user){
+      report('Sur cet appareil uniquement');
+      controls();return;
+    }
+    vault=service.vault(user.uid);
+    try{cursor=JSON.parse(localStorage.getItem(key()))}catch{}
+    if(!cursor)panel.open=true;
+    controls();
+    run('auto');
+  });
+  onProgressSaved(()=>{
+    if(!account || paused)return;
+    const age=Math.max(0,Date.now()-(cursor?.at||0));
+    if(!busy)report('Modifications en attente');
+    schedule(Math.max(5000,gap-age));
+  });
+  const resume=()=>{if(!document.hidden && (pending || !cursor || !entries.length))schedule()};
+  window.addEventListener('online',resume);
+  document.addEventListener('visibilitychange',()=>{
+    // Best effort only. Mobile browsers can suspend immediately. A fresh
+    // launch always compares the durable local state against the cloud.
+    if(document.hidden && pending && !busy && !paused && !failures)run('auto');
+    else resume();
+  });
+}
