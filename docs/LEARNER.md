@@ -1,5 +1,7 @@
 # Learner decisions
 
+- Keep the whole learning app installable from the same shareable link. Protect device-local progress, check readiness before travel, and keep working without Internet. Make speech service limitations clear. See [offline use](OFFLINE.md).
+
 - Treat the medal as difficulty and the purpose of the dialogue as a separate choice. Reuse practical patterns across topics. Give more than one purpose per medal when the vocabulary supports it. Vary participants, actions, complements and agreement within reviewed limits. Keep special situations and existing progress. Use [bilingual neighbours](DIALOGUE-EXPANSION.md) for discovery and review alternatives in context before grading.
 
 - A hard word can become easy. Keep its flag reversible, explain it on hold, and let successful spaced recall end the extra reminders. Make the threshold adjustable including manual-only removal. [Current behavior](FEEDBACK-177.md#difficulty-flags--1771).

@@ -1,5 +1,7 @@
 # Ruleta · Spanish practice for French speakers
 
+**[Rumbo 1.79.0 · Offline installation](docs/OFFLINE.md)** · Open the installed icon online once. Look for **Réglages → Hors ligne → ✓ Prêt hors ligne** before travelling. Use the same [app link](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) for friends.
+
 **[Rumbo 1.78.0 · Conversation choices](docs/DIALOGUE-EXPANSION.md)** · Try different goals within one medal, answer in more ways and explore nearby words. Open Heure et durée → Dialogues to compare all three levels.
 
 **[Rumbo 1.77.1 · Difficult words](docs/FEEDBACK-177.md#difficulty-flags--1771)** · Hold the flag for a hint. Tap to add extra memory practice. After three successful spaced recalls, normal scheduling resumes.
@@ -52,9 +54,9 @@
 
 **[Objets perdus](docs/BRONZE-GOALS.md#lost-property)** · Try the two reports and check [which alternatives count](docs/WORD-PIPELINE.md#where-synonyms-help).
 
-**[Install Ruleta · Rumbo 1.63.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)**
+**[Install Ruleta](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)**
 
-Open the link in Chrome on Android and select **⋮ → Add to Home screen → Install**. In Safari on iPhone, select **Share → Add to Home Screen**. Wait for the first online load to finish before trying it offline.
+Open the link in Chrome on Android and select **⋮ → Add to Home screen → Install**. In Safari on iPhone, select **Share → Add to Home Screen**. Open the icon online and wait for **Prêt hors ligne** in Réglages.
 
 **Report a problem or a useful feature** · Tap **?** or the exercise menu **☰**, then **👎** or **👍**. Add a note if useful. The rating and edits save immediately on this device, even offline. Tap **Terminé** to return. From **Réglages → Mes retours**, search by word, topic or ID. Tap a report to edit or remove it. Expand **Repères** to see the page and available exercise identifiers. **Télécharger** exports the visible reports as one text file. Clear the search to export everything. **Copier** and, on supported phones, **Partager** are also available.
 
@@ -93,7 +95,7 @@ Spin three reels (verb · tense · subject), say a full sentence out loud (or ty
 the rule behind it and an example sentence, then grade yourself. Mistakes come back more often (spaced repetition).
 
 **Play it:** https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/
-On Android Chrome: open the link, menu ⋮ → *Add to home screen* / *Install app*. Works offline after the first visit.
+On Android Chrome: open the link, menu ⋮ → *Add to home screen* / *Install app*. Check **Prêt hors ligne** in the installed copy.
 
 - No account, no server, no AI, no build step. Plain HTML + CSS + JavaScript modules.
 - Progress is stored in the browser's `localStorage` on the device. Export/import a backup file in *Réglages*.

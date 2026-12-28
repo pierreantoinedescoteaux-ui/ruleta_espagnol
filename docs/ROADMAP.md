@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.79.0 · R219** · [Complete offline package](OFFLINE.md). Verify installation, relaunch and downloaded Spanish voices on a phone. Preserve the ordinary URL for friends, device-local saves and the existing release workflow.
+
 **1.78.0 · R216–218** · [Several conversation goals per medal](DIALOGUE-EXPANSION.md). Compare preference, clarification and backup decisions with the older specialist exchanges. Test whether the plots feel distinct on repeated use. Check if the reviewed alternatives cover the phrases the learner actually says.
 
 **1.77.1 · R211** · [Difficulty flags](FEEDBACK-177.md#difficulty-flags--1771). Check the return to normal spacing after three independent recalls on different due dates. There is no long-term retention result yet.

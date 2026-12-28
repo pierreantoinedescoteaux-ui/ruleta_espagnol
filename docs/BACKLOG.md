@@ -1,6 +1,6 @@
 # Ruleta backlog
 
-**Offline upgrade boundary** · Two simulated disconnects during the first post-upgrade load stalled a reload in Chromium. Three upgrades with an active controller and settled network passed including offline re-entry, stored progress and new learning activities. Compare abrupt network loss with the previous release and a phone before changing service worker behaviour.
+**R219 phone check** · [Offline installation](OFFLINE.md). Verify a relaunch from the installed icon in airplane mode after the readiness check. Try a downloaded Spanish voice and a typed answer. The 1.78.0 loading stall led to a local-first launch and explicit readiness in 1.79.0. Keep physical-phone behavior open.
 
 **R216–218 follow-up** · [Conversation choices and related words](DIALOGUE-EXPANSION.md). On a phone try transport with *autobús*, a higher-tier elective in Heure et durée and a second topic. Save false negatives and any accepted opposite with that exact prompt. Check repetition of the same structure across domains. Evaluate specialised information gaps for weather and introductions before copying choices into the 19 remaining topics. À la salle de sport, Émotions and Faire connaissance à Cali still offer only one option in at least one medal. Four broad collections have no dedicated scenarios. Three eligible vocabulary cards still lack related suggestions. Keep unrelated links out.
 
