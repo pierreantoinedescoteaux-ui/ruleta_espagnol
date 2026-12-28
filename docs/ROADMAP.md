@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**Local preview 1.84.0 · R227–229** · [Today and the calendar](GOALS.md#daily-calendar--local-preview-1840). Check that a learner can predict tomorrow’s star and streak after finishing ahead, and find an overdue lesson from Home. Keep the first action available without opening the calendar.
+
 **Local preview 1.83.0 · R77 and R226** · [First-use guide and return paths](ONBOARDING.md). Check one beginner and one returning learner on a phone. Keep placement optional and watch whether the learner can resume Cali without help.
 
 **Local preview 1.82.1 · [Oral A2](GOALS.md#oral-plan--local-draft-1821)** · Compare observed minutes per situation, number of retries and time spent in supporting map lessons with the forecast. Keep free conversation separate. Compare a [standalone Speak scenario and a one-unit course](SPEAK.md#single-paste-course-trial) at the same difficulty before considering an optional handoff. The destination is real improvisation. Completion of a short plan alone cannot predict it.

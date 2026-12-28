@@ -74,3 +74,28 @@ A new plan selects those 21 objectives and ten listening goals, interleaved by t
 - **Reprendre** starts scheduled work while available. Leaving, editing, switching goals and completing the day recalculate the action without overwriting the regular path bookmark.
 - **Rythme et validation** allows 1–60 minutes per session and 0–120 minutes of separate conversation per day. Zero hides the extra line. The optional time has no effect on credit or streaks. The rest of the map, retries and open-ended conversation remain outside guided minutes.
 - The review on isolated mobile profiles reproduced a listening shortcut. Previously reading a transcript and backing out before submission allowed a fresh answer on return. A reveal is now saved immediately. The regression leaves after reading, reloads, checks zero credit and confirms the next independent task changed. Also check audio access on the phone. If a local voice is missing, the transcript is help.
+
+## Daily calendar · Local preview 1.84.0
+
+[Review R227–229](REVIEW.md#daily-calendar--local-preview-1840) · [Calendar checks](../tests/plan-days.test.mjs)
+
+With **Plan** active, Home names the next lesson. Tap the goal bar to see today’s assignments and any catch-up included in the session. Expand **À rattraper** for the full backlog. For example, if two lessons are due today and two are late, a three-lesson session can include both due lessons and one older lesson. The other late lesson stays visible. Select a ready lesson to start it directly. Open **Calendrier** and tap a date to see its original program, changes and practice.
+
+| Mark | Meaning |
+|---|---|
+| 1/3 | One of three assignments has earned credit so far. |
+| Gold star | All lessons assigned to that date have earned credit, including early or late work. |
+| Teal outline | At least one answer recorded on that local date, including a mistake. Opening an exercise or revealing the answer alone does nothing. |
+| Flame on Home in Plan | Consecutive practice days through today or yesterday. Other goal types retain their own target streak. |
+
+Do Tuesday’s work on Monday and Tuesday can have a star without a ring. Tuesday opens on the normal path if the day is already won. No session is required for that star. An answer on Tuesday can still extend the practice streak. Make up a Wednesday lesson on Friday and the calendar records Friday as the practice day and Wednesday as the assignment. A missed retry does not erase a previously earned star. The separate progress measure can still detect a need to review.
+
+At the end of a successful daily batch, **Résultats** reveals a star with reduced-motion support. Expand the score for the individual outcomes. The main button offers catch-up, an eligible next challenge, or the regular path. **Pratique libre** reveals Mots, Verbes and Parler. **Arrêter ici** leaves the regular path available on Home.
+
+### Timing and history
+
+- Credit requires a new independent success, including a self-assessed spoken success. Each success can fill one assignment. The two-day spacing for a delayed check still applies. A different eligible check may count toward the 70% confirmation target. When a blocked prompt is replaced, the initial title stays visible.
+- Editing the deadline or included sections rebuilds remaining work. Keep past assignments and an already completed today. Previously assigned future dates may change, including work done ahead. A note or minutes change preserves the current schedule.
+- Older plans stored cumulative milestones. The first qualifying success creates the detailed schedule from available evidence. Do not reconstruct a history that was never recorded. Planned situations have names and attempt counts. Other practice appears as daily answer counts. No response text is needed for the calendar.
+- Local independent review caught a confusing **Reprendre** on a fresh start, hidden catch-up after making progress elsewhere, and a lost same-day star when extending the deadline. Retesting verified the corrected states after reopening. A targeted test also caught a substitute prompt earning credit on a future day while leaving today open. The current rule swaps the blocked and replacement assignments and credits only the one achieved.
+- With the origin stopped, an iPhone-sized WebKit profile completed the 31 December and 1 January sessions on 31 December. Reopening on 1 January showed a star, no practice outline and the regular path. Reopening on 2 January showed a new scheduled lesson and zero practice streak after skipping 1 January. This was a simulated clock on desktop WebKit. Check the installed app on a physical phone separately.

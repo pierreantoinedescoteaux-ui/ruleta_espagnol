@@ -4,6 +4,12 @@ Expose inexpensive, meaningful learning preferences in grouped settings with sen
 
 > Historical brief. Follow [current learner decisions](LEARNER.md) and [roadmap](ROADMAP.md) when guidance differs.
 
+## Showing detail when it helps
+
+The [calendar](GOALS.md#daily-calendar--local-preview-1840) uses three levels of detail. Home offers one immediate next lesson, with time and urgency visible. Tapping the goal bar shows the named work for today. Pick a date only to compare the plan and actual practice. A deadline change happens in the plan editor and never requires moving individual lessons.
+
+For other screens, try this as a design hypothesis. Show the next useful action and its scope. Offer one visible way to change the intention, then optional fine adjustments. For example, let someone resume colours directly, switch to recall or new words under **Changer**, and choose a custom mix only on request. Surface any active restriction near the start button and make it easy to clear. Keep search, correction and exit reachable at any experience level. Test both a quick start and a deliberate detour with a return to the same place.
+
 ## Everyday controls
 
 **One decision, one control.** For a few ordered, reversible states, show the current state on one stable target. Advance one step per tap or keyboard activation. Make the next action clear, including how to clear the state. Use symbols plus accessible names and avoid time-sensitive gestures. Preserve focus, hit area and list position. Apply this pattern to [word estimates](ONE-CONTROL.md) and the existing inclusion/exclusion filters. Keep independent actions, destructive operations and incomparable alternatives explicit.
