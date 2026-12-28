@@ -422,3 +422,7 @@ Each request counts once. Live means available in the installed release. Preview
 ## One download · 1.81.0
 
 - **R224 · Live · Prepare for a trip** — In Réglages → Hors ligne tap Télécharger pour le mode hors ligne once. Check the course and request a missing dictation pack for the selected language where supported. If permission is denied or the device controls speech, keep the course available and show the next step.
+
+## Trip planning · Discovery
+
+- **R225 · Preview · Plan toward a deadline** — [Choose a scope and a date](GOALS.md#trip-planner--r225--discovery). Show daily actions, dated milestones and progress against the original plan without changing the rest of Home. Open Plan in the local draft, adjust the date and try a delayed mini-bilan. Keep Speak separate and confirm criteria before release.

@@ -110,6 +110,10 @@ export function advanceCourse(st, i, j, score) {
 // catalog size (originally 67) for “Tous”, which must grow with the catalog.
 function settingsWithCurrentPool(settings) {
   if(!record(settings))settings={};
+  if(settings.savedTrip!==undefined && (settings.savedTrip?.type!=='trip' || !validPlan(settings.savedTrip))){
+    settings={...settings};
+    delete settings.savedTrip;
+  }
   if(settings.learningGoal!==undefined && !validPlan(settings.learningGoal)){
     settings={...settings};
     delete settings.learningGoal;
@@ -406,6 +410,8 @@ export function importData(text) {
   if (o.data.album!=null && !validAlbum(o.data.album)) throw new Error('Album invalide');
   o.data.album ??= null;
   o.data.tour=restoreTour(o.data.tour,o.data.xp);
+  const trip=o.data.settings?.savedTrip;
+  if(trip!==undefined && (trip?.type!=='trip' || !validPlan(trip)))throw new Error('Plan invalide');
   if (o.data.settings?.learningGoal!==undefined && !validPlan(o.data.settings.learningGoal)) throw new Error('Objectif invalide');
   if (o.data.notebook !== undefined) {
     o.data.notebook=restoreNotebook(o.data.notebook);

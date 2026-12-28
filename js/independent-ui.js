@@ -1,3 +1,4 @@
+import { today } from './goal-calendar.js';
 import { competencies } from './competencies.js';
 import { applications } from './independent-cases.js';
 import { uses } from './verb-uses.js';
@@ -27,7 +28,8 @@ function spanish(text){
   p.lang='es';
   return p;
 }
-export function openObjectives(st,verbs=false,plan=null){
+export function openObjectives(st,verbs=false,plan=null,trip=null){
+  const marks=[];
   const dialog=el('dialog',null,'goals');
   dialog.id='objectives';
   dialog.setAttribute('aria-labelledby','goal-title');
@@ -42,7 +44,7 @@ export function openObjectives(st,verbs=false,plan=null){
   const byBand=b=>competencies.filter(t=>t.band===b);
   let goBack,band=['A1','A2','B1'].find(b=>!objectivePlan(st,byBand(b)).done)||'B1';
   const close=()=>dialog.close();
-  dialog.onclose=()=>{window.speechSynthesis?.cancel();dialog.remove()};
+  dialog.onclose=()=>{window.speechSynthesis?.cancel();dialog.remove();trip?.back()};
   dialog.oncancel=e=>{e.preventDefault();back.click()};
   function page(name,prev,section){
     title.textContent=name;
@@ -131,12 +133,13 @@ export function openObjectives(st,verbs=false,plan=null){
     const form=t.skill==='form', listen=t.skill==='listen',receptive=listen||t.skill==='read';
     const oral=['interact','speak'].includes(t.skill);
     const activity=uses.find(u=>u.tasks.includes(t));
-    page(form?t.title:band+' · '+skills[t.skill],prev,t.id);
+    page(trip?(trip.exam?'Mini-bilan':'Mon plan')+' · '+(marks.length+1)+' / '+tasks.length:form?t.title:band+' · '+skills[t.skill],prev,t.id);
     body.dataset.task=t.id;
     const box=el('div',null,'question');
     body.append(box);
     box.append(el('h3',t.task));
-    let helped=repeat;
+    const previous=st.settings.objectives?.[t.id];
+    let helped=repeat || (!form && (previous?.shownOn===today() || previous?.assistedOn===today()));
     if(t.input){
       if(!listen){
         const prompt=spanish(t.input);
@@ -189,16 +192,38 @@ export function openObjectives(st,verbs=false,plan=null){
         result.append(el('p',t.check,'criterion'));
       }
       actions.replaceChildren(result);
+      // An open response exposes the example before self-assessment. Closing
+      // the sheet must not turn an immediate copy into independent evidence.
+      const pending=!form && !known && !helped;
+      if(pending){
+        const history=st.settings.objectives ??= {};
+        history[t.id]={...previous,shownOn:today()};
+        if(!save(st))result.append(el('small','Sauvegarde impossible sur cet appareil.'));
+      }
       let marked=false;
       function finish(outcome){
         if(marked)return;
         marked=true;
+        if(pending)delete st.settings.objectives[t.id].shownOn;
         recordTask(st,t.id,outcome);
         if(outcome==='solo'&&!receptive)observeSentence(st,model,{kind:'context',matched:answer});
         if(!save(st))result.append(el('small','Sauvegarde impossible sur cet appareil.'));
         // Réessayer follows the revealed model, including for open responses.
         const again=()=>tryTask(tasks,t,prev,true,scheduled);
         document.dispatchEvent(new Event('wordschange'));
+        if(trip){
+          marks.push({title:t.title,ok:outcome==='solo'||outcome==='self'});
+          const next=tasks[marks.length];
+          const finishTrip=()=>{
+            page(trip.exam?'Mini-bilan':'Mon plan',close,'trip-results');
+            body.append(el('h3',marks.filter(m=>m.ok).length+' / '+marks.length+' sans aide'));
+            for(const mark of marks)body.append(el('p',(mark.ok?'✓ ':'À revoir · ')+mark.title));
+            body.append(button('Voir mon plan',close,'start'));
+          };
+          actions.replaceChildren(result,button(next?'Suivant  ›':'Résultats',next?
+            ()=>tryTask(tasks,next,close):finishTrip,'start'));
+          return;
+        }
         const scheduledTasks=scheduled && levelPace(st,plan);
         const {next,done}=scheduled ? {
           next:nextTask(st,scheduledTasks.todo,t.id),
@@ -229,7 +254,8 @@ export function openObjectives(st,verbs=false,plan=null){
     }
   }
   const pace=plan && levelPace(st,plan);
-  if(pace?.todo.length)tryTask(pace.todo,nextTask(st,pace.todo),close,false,true);
+  if(trip)tryTask(trip.tasks,trip.tasks[0],close);
+  else if(pace?.todo.length)tryTask(pace.todo,nextTask(st,pace.todo),close,false,true);
   else if(verbs)verbList();else hub();
   dialog.showModal();
 }

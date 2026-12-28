@@ -1,0 +1,136 @@
+import { today, daysLeft } from './goal-calendar.js';
+import { sections, defaultSections } from './trip-sections.js';
+import { results, proofDays } from './objective-evidence.js';
+
+// Work in local calendar labels, including across daylight saving and flights.
+export const addDays=(day,n)=>new Date(Date.parse(day)+86400000*n).toISOString().slice(0,10);
+const gap=2;
+const byDate=(a,b)=>a.localeCompare(b);
+
+function inspect(st,{first,other},day){
+  const now=+new Date(day+'T23:59:59.999');
+  const pair=[first,other].map(task=>{
+    const row=results(st,task.id);
+    const {days,blocked}=proofDays(st,task.id,now);
+    return {task,row,days:row.retry || st.settings.objectives?.[task.id]?.assistedOn || (!row.self && !row.solo)?[]:days,blocked};
+  });
+  // Either version can come first. A same-day copy or a later missed
+  // answer never proves transfer. Prefer the opposite situation for a recheck.
+  const ordered=pair.filter(p=>p.days.length).sort((a,b)=>byDate(a.days[0],b.days[0]));
+  const [a,b]=ordered;
+  const pass=a?.days[0];
+  const check=b?.days.find(d=>daysLeft(pass,d)>gap);
+  const next=a?pair.find(p=>p!==a):pair[0];
+  const available=next.blocked===day || (next.row.retry && today(new Date(next.row.last))===day) ? addDays(day,1) : day;
+  const due=pass?addDays(pass,gap):day;
+  return {first,pass,check,alternate:other,next:next.task,due:due>available?due:available,retry:next.row.retry};
+}
+
+export function draftTrip(st,{by,groups,minutes=5,notes=[]},previous,day=today()){
+  const plan={type:'trip',start:day,by,groups,minutes,notes,initial:0};
+  // A note, checkoff or time estimate edit cannot erase a backlog.
+  if(previous?.type==='trip' && previous.by===by && groups.length===previous.groups.length &&
+    groups.every(g=>previous.groups.includes(g))){
+    plan.initial=previous.initial;
+    plan.start=previous.start;
+    plan.milestones=previous.milestones;
+  }else if(by>=day){
+    const row=tripPace(st,plan,day);
+    plan.initial=row.credit;
+    let target=row.credit;
+    plan.milestones=tripPace(st,plan,day).schedule.map(slot=>({
+      by:slot.day,target:target+=slot.tasks.length
+    }));
+  }
+  return plan;
+}
+
+export function tripPace(st,plan,day=today()){
+  const groups=sections.filter(g=>plan.groups.includes(g.id)).map(g=>({
+    id:g.id,title:g.title,rows:g.goals.map(pair=>inspect(st,pair,day))
+  }));
+  const rows=groups.flatMap(g=>g.rows);
+  const size=rows.length, required=Math.ceil(.7*size);
+  const passes=rows.filter(r=>r.pass);
+  const checks=rows.filter(r=>r.check).sort((a,b)=>byDate(a.check,b.check));
+  const counted=checks.slice(0,required);
+  const credit=passes.length+counted.length, target=size+required;
+  const remaining=target-credit;
+  const done=Math.min(Math.max(0,credit-plan.initial),passes.filter(r=>r.pass===day).length+
+    counted.filter(r=>r.check===day).length);
+  const days=daysLeft(day,plan.by);
+  // Freeze the original cumulative milestones. Completing today's work
+  // avoids a deficit. Only work beyond it puts the learner ahead.
+  const timeline=plan.milestones || [];
+  const before=timeline.filter(p=>p.by<day).at(-1)?.target ?? plan.initial;
+  const tonight=timeline.find(p=>p.by===day)?.target ?? before;
+  const balance=credit<before?credit-before:Math.max(0,credit-tonight);
+  const pending=rows.filter(r=>!r.pass).sort((a,b)=>Number(b.retry)-Number(a.retry));
+  const reviews=passes.filter(r=>!r.check).sort(reviewOrder);
+  const left=required-counted.length;
+  const exam=reviews.filter(r=>r.due<=day).slice(0,Math.min(left,3)).map(r=>r.next);
+  const fresh=pending.filter(r=>r.due<=day).map(r=>r.next);
+
+  // Reserve time for delayed checks. If there are too few eligible situations,
+  // surface the constraint instead of assigning a same-day re-test.
+  const earliest=[...reviews.map(r=>r.due),...pending.map(r=>addDays(r.due,gap))].sort();
+  const readyBy=[day,...pending.map(r=>r.due),...earliest.slice(0,left)].sort().at(-1);
+  const firstToday=Math.min(done,passes.filter(r=>r.pass===day).length);
+  const schedule=project(pending,reviews,left,day,plan.by,done,firstToday);
+  const slot=schedule[0];
+  const quota=slot?.day===day ? slot.tasks.length : 0;
+  const total=quota+done;
+  const queue=quota?slot.tasks.slice(0,6):[];
+  const nextDue=slot?.day;
+  const finished=remaining===0;
+  const status=finished?'Objectif atteint':!days?'Date dépassée':readyBy>plan.by?'Délai trop court':
+    balance===0?'Dans les temps':Math.abs(balance)+(balance>0?' d’avance':' de retard');
+  return {groups,passed:passes.length,size,checked:checks.length,required,credit,target,remaining,days,done,total,
+    schedule,timeline,queue,exam,fresh,nextDue,balance,readyBy,finished,status,
+    label:(plan.groups.length===defaultSections.length && plan.groups.every(g=>defaultSections.includes(g))?'Conversation':'Plan')+' · '+plan.by.slice(8)+'/'+plan.by.slice(5,7),description:'Plan · '+plan.by.split('-').reverse().join('/'),
+    unit:'défis'};
+}
+
+// Revisit prior struggles and more demanding situations first.
+function reviewOrder(a,b){
+  return Number(b.retry)-Number(a.retry) || b.next.band.localeCompare(a.next.band) || byDate(a.due,b.due);
+}
+
+// Forecast a successful run, re-evaluated after each actual result. Charge a
+// fresh pass once. Never let it also satisfy today's delayed check. Each loop
+// either schedules a task or jumps directly to the next eligible local day.
+function project(pending,reviews,left,day,by,done,firstToday){
+  const schedule=[];
+  let fresh=pending.slice(),later=reviews.slice();
+  while(fresh.length || left){
+    const days=Math.max(1,daysLeft(day,by));
+    const needed=Math.max(0,left-later.length+firstToday);
+    const firstQuota=Math.max(0,Math.ceil(needed/Math.max(1,days-gap))-firstToday);
+    const quota=Math.max(firstQuota,Math.ceil((fresh.length+left+done)/days)-done);
+    if(!quota){
+      day=addDays(day,1);
+      done=firstToday=0;
+      continue;
+    }
+    const ready=fresh.filter(r=>r.due<=day);
+    // Keep checks for later sections instead of using all of them on the
+    // opening topics. Lift that reservation near the deadline or on a retry.
+    const available=later.filter(r=>r.due<=day).sort(reviewOrder);
+    const reserve=days>gap && ready.length && !available[0]?.retry ? Math.floor(ready.length*.65) : 0;
+    const due=available.slice(0,Math.max(0,Math.min(left-reserve,quota-firstQuota)));
+    const learn=ready.slice(0,quota-due.length);
+    if(!learn.length && !due.length){
+      day=[...fresh,...(left?later:[])].map(r=>r.due).filter(d=>d>day).sort()[0];
+      done=firstToday=0;
+      continue;
+    }
+    schedule.push({day,tasks:[...due,...learn].map(r=>r.next),reviews:due.length});
+    fresh=fresh.filter(r=>!learn.includes(r));
+    later=later.filter(r=>!due.includes(r));
+    left-=due.length;
+    for(const r of learn)later.push({due:addDays(day,gap),next:r.alternate,retry:false});
+    day=addDays(day,1);
+    done=firstToday=0;
+  }
+  return schedule;
+}

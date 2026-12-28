@@ -1,3 +1,5 @@
+import { tripPace } from './trip-plan.js';
+import { tripEditor, tripSummary } from './trip-ui.js';
 // Home, the Android shortcut and the settings drawer share one editor.
 // Drafts live only in the sheet. A preview is never a learning event.
 import { today, validPlan, rollDay } from './goal-calendar.js';
@@ -16,6 +18,7 @@ const shortDate=day=>new Date(day+'T12:00:00').toLocaleDateString('fr-FR',{day:'
 const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 
 export function progressToday(st,plan=st.settings.learningGoal,day=today()){
+  if(plan?.type==='trip')return tripPace(st,plan,day);
   if(plan?.type==='level'){
     const pace=levelPace(st,plan,day);
     const finished=pace.covered===pace.size;
@@ -39,6 +42,23 @@ function summary(row){
 }
 export function drawGoal(st){
   const r=progressToday(st);
+  if(st.settings.learningGoal?.type==='trip'){
+    const badge=byId('goal-trip');
+    const left=Math.max(0,r.total-r.done);
+    badge.hidden=false;
+    badge.textContent=r.status+' · '+(r.finished?'Bravo !':!left?'Fait pour aujourd’hui':
+      !r.queue.length?'Rappel à venir':'≈ '+left*st.settings.learningGoal.minutes+' min aujourd’hui');
+    byId('goal-label').textContent=r.label;
+    byId('goal-txt').textContent=tripSummary(r);
+    byId('goal-fire').textContent=byId('st-streak').textContent=st.streak;
+    byId('goal-open').classList.toggle('met',r.finished);
+    byId('goal-open').setAttribute('aria-label',r.description+' · '+tripSummary(r)+' · '+badge.textContent+' · Série de '+st.streak+' jours');
+    byId('goal-bar').style.width=100*r.credit/r.target+'%';
+    byId('goal-value').textContent=r.description;
+    byId('done-goal').textContent=tripSummary(r)+' · '+r.status;
+    return;
+  }
+  byId('goal-trip').hidden=true;
   const complete=r.finished || r.total>0 && r.done>=r.total;
   byId('goal-label').textContent=r.label;
   byId('goal-txt').textContent=summary(r);
@@ -84,6 +104,7 @@ export function editGoal(st,save,render,settings=false){
           <button type="button" value="answers">Réponses</button>
           <button type="button" value="words">Mots</button>
           <button type="button" value="level">Niveau</button>
+          <button type="button" value="trip">Plan</button>
         </div>
         <section class="quantity-goal">
           <label for="daily-number"></label>
@@ -102,6 +123,7 @@ export function editGoal(st,save,render,settings=false){
           <input type="search" placeholder="Chercher un thème" aria-label="Chercher un thème">
           <div class="theme-items"></div>
         </details>
+        <div class="trip" hidden></div>
         <div class="goal-preview" aria-live="polite"><strong></strong><p></p></div>
         <p class="goal-note"></p>
       </div>
@@ -127,6 +149,11 @@ export function editGoal(st,save,render,settings=false){
   get('.daily-head button').onclick=close;
   dialog.onclose=()=>dialog.remove();
 
+  function launchTrip(tasks,exam=false){
+    close();
+    import('./independent-ui.js').then(m=>m.openObjectives(st,false,null,{tasks,exam,back:()=>editGoal(st,save,render,settings)}));
+  }
+  const trip=tripEditor(st,dialog,current?.type==='trip'?current:st.settings.savedTrip,update,launchTrip);
   function choices(){
     if(rows)return;
     rows=mapTopics(st).filter(r=>subjectWords(st,r.id).some(goalWord))
@@ -150,10 +177,11 @@ export function editGoal(st,save,render,settings=false){
     };
   }
   themes.ontoggle=()=>{if(dialog.open && type==='words')update()};
-  const draft=()=>type==='level'?{type,band:level.value,by:deadline.value}
+  const draft=()=>type==='trip'?trip.draft():type==='level'?{type,band:level.value,by:deadline.value}
     :type==='words'?{type,count:qty.valueAsNumber,themes:[...chosen].sort()}:{type,count:qty.valueAsNumber};
   function changed(plan){
     if(type!==mode)return true;
+    if(type==='trip')return trip.changed(plan);
     if(type==='level')return plan.band!==current.band || plan.by!==current.by;
     if(type==='answers')return plan.count!==st.settings.goal;
     return plan.count!==current.count || plan.themes.length!==current.themes.length ||
@@ -162,6 +190,19 @@ export function editGoal(st,save,render,settings=false){
   function update(){
     alert.textContent='';
     const plan=draft();
+    const isTrip=type==='trip';
+    get('.goal-preview').hidden=get('.goal-note').hidden=isTrip;
+    if(isTrip){
+      const valid=trip.valid(plan);
+      const row=valid?tripPace(st,plan):null;
+      const dirty=changed(plan);
+      trip.render(plan,row,dirty);
+      submit.disabled=!valid;
+      submit.textContent=dirty?'Enregistrer':!row?.queue.length?'Fermer':
+        row.queue.length===row.exam.length && row.queue[0]===row.exam[0]?'Mini-bilan · '+row.queue.length:
+        'Commencer · '+row.queue.length+' défi'+(row.queue.length>1?'s':'');
+      return;
+    }
     if(type==='words'){
       choices();
       for(const box of list.querySelectorAll('input'))box.checked=box.value?chosen.has(box.value):!chosen.size;
@@ -190,11 +231,12 @@ export function editGoal(st,save,render,settings=false){
     type=next;
     const timed=type==='level';
     for(const b of dialog.querySelectorAll('.goal-method button'))b.setAttribute('aria-pressed',String(b.value===type));
-    get('.quantity-goal').hidden=qty.disabled=timed;
+    trip.enable(type==='trip');
+    get('.quantity-goal').hidden=qty.disabled=timed || type==='trip';
     get('.level-goal').hidden=level.disabled=deadline.disabled=!timed;
     themes.hidden=type!=='words';
     if(themes.hidden)themes.open=false;
-    if(!timed)qty.value=values[type];
+    if(!qty.disabled)qty.value=values[type];
     get('[for=daily-number]').textContent=type==='answers'?'Réponses par jour':'Nouveaux mots par jour';
     update();
   }
@@ -209,14 +251,20 @@ export function editGoal(st,save,render,settings=false){
     if(document.activeElement===search || submit.disabled)return;
     const plan=draft();
     if(type==='level' && plan.by<today()){update();return}
+    if(type==='trip' && !trip.valid(plan)){update();return}
     if(changed(plan)){
       const before=st.settings.learningGoal,amount=st.settings.goal;
+      const stored=st.settings.savedTrip;
+      if(type==='trip')delete st.settings.savedTrip;
+      else if(before?.type==='trip')st.settings.savedTrip=before;
       if(type==='answers'){
         st.settings.goal=plan.count;
         delete st.settings.learningGoal;
       }else st.settings.learningGoal=plan;
       if(save({staged:true})===false){
         st.settings.goal=amount;
+        if(stored)st.settings.savedTrip=stored;
+        else delete st.settings.savedTrip;
         if(before)st.settings.learningGoal=before;
         else delete st.settings.learningGoal;
         alert.textContent='Sauvegarde impossible. Réessaie.';
@@ -224,6 +272,12 @@ export function editGoal(st,save,render,settings=false){
       }
       render();
       close();
+      return;
+    }
+    if(type==='trip'){
+      const {queue,exam}=tripPace(st,plan);
+      if(queue.length)launchTrip(queue,queue.length===exam.length && queue[0]===exam[0]);
+      else close();
       return;
     }
     close();

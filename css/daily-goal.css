@@ -48,3 +48,39 @@
   .daily-options{padding:12px 12px 0}
   .daily-editor footer{padding-inline:12px}
 }
+
+/* A single progress bar with one short pace line underneath. */
+#goal-trip{font-size:13px;font-weight:800;color:var(--teal-ink);line-height:1.3}
+#goal-trip:not([hidden]){display:block;margin-top:5px}
+.daily-editor .trip{display:grid;gap:10px;margin-top:14px}
+.daily-editor .trip[hidden]{display:none}
+.trip label,.trip-notes>div>div{display:flex;align-items:center;gap:8px;min-height:46px;font-weight:800}
+.trip-date,.trip-method label{justify-content:space-between}
+.trip input[type=date]{min-width:0;max-width:64%}
+.trip input[type=number]{width:72px}
+.trip input[type=text]{flex:1;width:0;min-width:0}
+.trip input[type=checkbox]{width:21px;height:21px;min-height:0;flex:none;accent-color:var(--teal-ink)}
+.trip-today{border-radius:17px;background:light-dark(#def4ec,#164b44);color:var(--teal-ink);padding:14px}
+.trip-today strong{font:800 20px/1.15 'Baloo 2',Nunito,sans-serif}
+.trip p,.trip small,.trip-notes b,.trip ol{font-size:14px;line-height:1.4}
+.trip-today p{margin:4px 0;font-weight:900}
+.trip small{font-weight:700;display:block}
+.trip-method p{color:var(--mute)}
+.daily-editor .trip-test{background:var(--card);width:100%;margin-top:9px}
+.trip h3{font-size:17px;margin:12px 0 4px}
+.trip-notes b{display:block;padding:6px 0}
+.trip-notes>div{margin-bottom:10px}
+.trip ol{padding:0;list-style:none;margin:0 0 12px}
+.trip li{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:6px 0;border-bottom:1px solid var(--line)}
+.trip li span{min-width:30%}
+.trip li span:last-child{text-align:right;font-weight:800;color:var(--teal-ink)}
+@media(max-width:380px){.daily-editor .goal-method button{font-size:13px}}
+.trip-agenda{max-height:min(34svh,240px);overflow:auto}
+.trip-agenda p{margin:5px 0 12px}
+.trip-agenda span{display:block}
+.trip-notes input[type=checkbox]{width:44px;height:44px;margin:0;transform:none}
+#goal-open:has(#goal-trip:not([hidden])) #goal-label{font-size:14px}
+@media(max-width:370px){
+  #goal-open:has(#goal-trip:not([hidden])) .goal-top{gap:4px}
+  #goal-open:has(#goal-trip:not([hidden])) :is(#goal-label,#goal-txt){font-size:12px}
+}

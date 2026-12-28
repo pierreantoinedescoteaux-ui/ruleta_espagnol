@@ -1,3 +1,4 @@
+import { sections } from './trip-sections.js';
 // Goal days are local calendar days. UTC is used only to count the dates
 // between two labels without a 23/25-hour clock change affecting the pace.
 export function today(d=new Date()){
@@ -14,6 +15,21 @@ export function daysLeft(day,by){
 export const bands=['A1','A2','B1'];
 export function validPlan(plan){
   if(!plan || typeof plan!=='object' || Array.isArray(plan))return false;
+  if(plan.type==='trip'){
+    const {start,by,minutes,groups,initial,notes}=plan;
+    if(!validDate(start) || !validDate(by) || start>by || !Number.isInteger(minutes) || minutes<1 || minutes>60 ||
+      !Array.isArray(groups) || !groups.length || groups.length>sections.length ||
+      new Set(groups).size!==groups.length || !groups.every(id=>sections.some(s=>s.id===id)))return false;
+    const n=sections.filter(s=>groups.includes(s.id)).reduce((a,s)=>a+s.goals.length,0);
+    const target=n+Math.ceil(n*0.7), points=plan.milestones;
+    if(!Array.isArray(points) || points.length>target || !points.every((pt,i)=>
+      pt && validDate(pt.by) && pt.by>=start && (!i || pt.by>points[i-1].by) &&
+      Number.isInteger(pt.target) && pt.target>(i?points[i-1].target:initial)) ||
+      (points.at(-1)?.target ?? initial)!==target)return false;
+    return Number.isInteger(initial) && initial>=0 && initial<=target &&
+      Array.isArray(notes) && notes.length<=sections.length && new Set(notes.map(r=>r?.id)).size===notes.length &&
+      notes.every(r=>r && sections.some(s=>s.id===r.id) && typeof r.text==='string' && r.text.length<=180 && typeof r.checked==='boolean');
+  }
   if(plan.type==='level')return bands.includes(plan.band) && validDate(plan.by);
   return plan.type==='words' && Number.isInteger(plan.count) && plan.count>=1 && plan.count<=999 &&
     Array.isArray(plan.themes) && plan.themes.length<=500 &&

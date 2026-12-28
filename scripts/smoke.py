@@ -4793,7 +4793,7 @@ def learning_goals(page,url):
     assert '20 réponses' in page.inner_text('#goal-txt')
     page.click('#goal-open')
     sheet.locator('[value=words]').click()
-    sheet.locator('summary').click()
+    sheet.locator('.theme-goal summary').click()
     search=sheet.locator('input[type=search]')
     search.fill('couleurs')
     sheet.locator('[value=theme-25]').check()
@@ -4802,7 +4802,7 @@ def learning_goals(page,url):
     sheet.locator('[value=feel]').check()
     assert sheet.locator('.theme-items [type=checkbox]:checked').count()==2
     sheet.locator('[value=feel]').uncheck()
-    sheet.locator('summary').click()
+    sheet.locator('.theme-goal summary').click()
     field.fill('1')
     submit.click()
     assert page.inner_text('#goal-txt')=='0 / 1 mot'
@@ -6494,7 +6494,87 @@ def offline_download(page,url):
     assert await_local_files(page)
 
 
-CHECKS = [offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def trip_planner(page,url):
+    page.set_viewport_size({'width':320,'height':670})
+    page.goto(url+'#objectif')
+    page.click('.goal-method [value=trip]')
+    dates=page.evaluate("""async()=>{
+      const {today}=await import('./js/goal-calendar.js')
+      const {addDays}=await import('./js/trip-plan.js')
+      return [-1,60,22].map(d=>addDays(today(),d))
+    }""")
+    sheet=page.locator('.daily-editor')
+    deadline=sheet.locator('.trip-date input')
+    deadline.fill(dates[0])
+    assert 'date' in sheet.locator('.trip-today strong').inner_text()
+    deadline.fill(dates[1])
+    assert '1 défi ≈ 5 min' in sheet.locator('.trip-today').inner_text()
+    sheet.locator('.trip-dates summary').click()
+    agenda=sheet.locator('.trip-agenda p')
+    end=agenda.last.inner_text()
+    deadline.fill(dates[2])
+    assert agenda.last.inner_text()!=end
+    deadline.fill(dates[1])
+    sheet.locator('.trip-dates summary').click()
+    sheet.locator('.trip-custom summary').click()
+    note=sheet.locator('.trip-notes input[type=text]').first
+    note.fill('Essai <b>privé</b>')
+    sheet.locator('.trip-notes input[type=checkbox]').first.check()
+    submit=sheet.locator('[type=submit]')
+    submit.click()
+    page.wait_for_selector('#goal-trip')
+    assert '0 / 36' in page.inner_text('#goal-txt')
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    assert page.evaluate("document.querySelector('#goal-label').clientWidth >= document.querySelector('#goal-label').scrollWidth")
+    page.reload()
+    page.click('#goal-open')
+    sheet.locator('[value=answers]').click()
+    submit.click()
+    page.reload()
+    page.click('#goal-open')
+    sheet.locator('[value=trip]').click()
+    assert note.input_value()=='Essai <b>privé</b>'
+    submit.click()
+    page.click('#goal-open')
+    assert sheet.locator('.trip-notes input[type=checkbox]').first.is_checked()
+    submit.click()
+    root=page.locator('#objectives')
+    root.locator('textarea').fill('no')
+    root.get_by_text('Vérifier',exact=True).click()
+    root.get_by_text('Objectif atteint',exact=True).wait_for()
+    root.locator('.shell-back').click()
+    sheet.wait_for()
+    page.reload()
+    page.click('#goal-open')
+    submit.click()
+    assert root.locator('.goals-body').get_attribute('data-task')!='a1-origine'
+    root.get_by_text('J’ai répondu à voix haute',exact=True).click()
+    root.get_by_text('Objectif atteint',exact=True).click()
+    root.get_by_text('Résultats',exact=True).click()
+    assert '1 / 1 sans aide' in root.inner_text()
+    root.get_by_text('Voir mon plan',exact=True).click()
+    assert 'Journée réussie' in sheet.locator('.trip-today').inner_text()
+    submit.click()
+    assert page.inner_text('#goal-fire')=='1'
+    assert '1 / 36' in page.inner_text('#goal-txt')
+    page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const {recordTask}=await import('./js/independent.js');
+      const st=load(), when=new Date();
+      when.setDate(when.getDate()-3)
+      recordTask(st,'a1-ami','solo',+when)
+      save(st)
+    }""")
+    page.reload()
+    page.click('#goal-open')
+    sheet.get_by_text('Mini-bilan',exact=False).first.click()
+    assert root.locator('.goals-body').get_attribute('data-task')=='a1-ami-bis'
+    root.get_by_text('Voir un exemple',exact=True).click()
+    root.get_by_text('Résultats',exact=True).click()
+    assert '0 / 1 sans aide' in root.inner_text()
+
+
+CHECKS = [trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

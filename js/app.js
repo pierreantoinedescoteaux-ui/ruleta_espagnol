@@ -1438,6 +1438,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       // Prepare a separate profile. A failed write must leave the running
       // session and its export in sync with the previous save.
       const next = {...st, ...d, settings:{...st.settings, ...d.settings, autoMic:false}};
+      if(!d.settings?.savedTrip)delete next.settings.savedTrip;
       if(!d.settings?.learningGoal)delete next.settings.learningGoal;
       next.saved = normalizeSaved(next.saved);
       recoverRepairs(next);

@@ -436,3 +436,7 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 ## One download · 1.81.0
 
 - R224. One explicit download checks and repairs the course and requests a missing supported dictation pack. Never install a second copy, request microphone access or block typed practice on speech support. Show unresolved voice and dictation needs independently and recheck on return.
+
+## Deadline planning · Local draft 1.82.0
+
+- R225. Keep one Home bar. Set a target date and sections. Show the daily estimate against a frozen plan, adjust the remaining work after missed days and retain earlier successes on date changes. Confirm 70% of all selected skills in distinct unaided situations at least two calendar days apart after a first pass of each. Personal reminders never count as Spanish ability. Switching to a different goal keeps the plan recoverable.

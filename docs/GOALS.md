@@ -27,3 +27,30 @@ A limited selection caps today's quota to today's qualifying words plus those st
 ## Phone access
 
 The goal and its progress stay in this browser's local profile, including offline. After installing or updating, long-press the app icon and look for **Mon objectif**. Availability of [web app shortcuts](https://web.dev/articles/web-apps/shortcuts) depends on the launcher. The shortcut opens the same in-app widget. A [live Android widget](https://developer.android.com/develop/ui/views/appwidgets) would also require Android app code and a way to share these local progress records. No external sync is active.
+
+## Trip planner · R225 · Discovery
+
+Keep the existing home goal strip. Proposal only, pending the learner’s replies. No change to the installed app or learning records.
+
+- Choose a date, available study days and a scope. Reuse the map, level objectives and existing mastery evidence, skipping prior wins and counting shared skills once. Estimate available sessions first. Reserve time for spaced checks. Flag unachievable targets before saving.
+- Give today one action and a dated weekly outcome. Show the original cumulative target and actual work against it, plus a separate forecast based on recent completed study days. Avoid false precision at cold start. Replan future work after a miss without silently moving deadlines, inflating streaks or changing proficiency. Keep edits explicit and reversible.
+- Example week with fictional progress. Practise questions, prices, times and transport in Ruleta. On Friday buy a ticket and handle an unexpected change in Spanish. [Speak custom courses](https://help.speak.com/en/articles/15176053-what-are-custom-courses) can supply optional speaking tasks. No documented public personal-progress API or verified exhaustive Spanish unit list was found. Use the learner’s course outline if offered, with no inferred credit for unseen lessons.
+- Verify early completion, uneven scope, missed days, partial weeks, impossible dates, review-only work, late rechecks, course updates, device-local days and offline restart. Compare the preview with actual mobile flows and an independent learner before shipping.
+
+### Questions for the learner
+
+1. **What’s the trip date, and what would you love to do comfortably in Spanish by then?** Two or three real situations would help. A target level or specific units also work.
+2. **How much time should the plan assume?** Give me minutes per day, days per week, and whether that includes Speak.
+3. **What should count as mastered?** A medal, unaided recall on a later day, or handling a new situation? I’d use later recall for words and a new situation for conversations.
+4. **Where should the plan live?** I’d open it from the existing goal bar, with Today and a weekly timeline. Would you also want a calendar or markers on the map?
+5. **If you fall behind, what should give?** Keep the date and trim optional work, increase daily practice, or move the finish date? I’d protect your daily time and show the trade-off before changing anything.
+6. **How should Speak fit in?** Optional speaking prompts, a combined schedule based on your Speak course screenshots, or Ruleta only?
+
+### Responses received · local working draft
+
+The learner wants spontaneous conversation beyond basic transactions. Use a deadline and derive the daily effort, with an editable estimate. Show the goal, deadline, progress and pace in at most three lines on the existing bar. A missed day raises the estimate. Keep scope and deadline unless explicitly edited. Redistribute the schedule when the date changes. Use short transfer checks, delayed recall and approximately 70% mastery. Permit personal milestone notes and optional checkoffs. Keep Speak separate until the pilot is validated. No date, private notes or external account data in the public defaults.
+
+Draft plan
+1. Reuse paired objectives and local evidence. Derive a fixed cumulative schedule, a live catch-up target, estimated minutes and feasible review dates. Preview edits without mutating the saved plan.
+2. Add an opt-in Plan alongside current goals. Surface the next step on Home. Run short checks through existing task correction and save personal notes separately from evidence.
+3. Test the calendar, missed days, changing dates, assistance, repeated prompts, imports, mobile layouts and offline use. Independently review the local draft. Keep the discovery interview open pending confirmation.

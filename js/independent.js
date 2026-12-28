@@ -1,3 +1,6 @@
+import { results, proofDays } from './objective-evidence.js';
+export { results };
+import { tripPace } from './trip-plan.js';
 import { today, bands, daysLeft, earnDay, validDate } from './goal-calendar.js';
 import { competencies } from './competencies.js';
 import { applications } from './independent-cases.js';
@@ -32,12 +35,6 @@ export function taskCorrection(task,answer){
 }
 export const matchTask=(task,answer)=>taskCorrection(task,answer).match;
 
-export function results(st,id){
-  const data=st.settings.objectives?.[id];
-  const count=k=>Number.isSafeInteger(data?.[k]) && data[k]>0 ? data[k] : 0;
-  return {solo:count('solo'),self:count('self'),help:count('help'),again:count('again'),
-    last:count('last'),retry:data?.retry===true};
-}
 export function recordTask(st,id,outcome,now=Date.now()){
   if(!['solo','self','help','again'].includes(outcome))throw Error('Unknown outcome');
   const row=results(st,id);
@@ -45,6 +42,9 @@ export function recordTask(st,id,outcome,now=Date.now()){
   const date=new Date(now);
   const eligible=outcome==='solo' || outcome==='self';
   const base=baseByTask.get(id);
+  const plan=st.settings.learningGoal;
+  const before=eligible && plan?.type==='trip' && pairedIds.has(id) && today(date)<=plan.by?
+    tripPace(st,plan,today(date)):null;
   const newSkill=eligible && base && !achieved(st,base);
   if(validDate(first))row.firstPass=first;
   else if(newSkill)row.firstPass=today(date);
@@ -54,7 +54,10 @@ export function recordTask(st,id,outcome,now=Date.now()){
   row.retry=outcome==='again'||outcome==='help';
   const old=st.settings.objectives;
   st.settings.objectives={...(old && typeof old==='object' && !Array.isArray(old)?old:{}),[id]:row};
-  const plan=st.settings.learningGoal;
+  if(before){
+    const after=tripPace(st,plan,today(date));
+    if(after.credit>before.credit && after.done>=after.total)earnDay(st,date);
+  }
   if(newSkill && plan?.type==='level' && bands.indexOf(base.band)<=bands.indexOf(plan.band)){
     const {done,total}=levelPace(st,plan,today(date));
     if(total && done>=total)earnDay(st,date);
@@ -77,21 +80,6 @@ export function nextTask(st,tasks,previous){
 // cannot supply the second day, even after a reload. No transcript is stored.
 const variants=new Map(applications.map(t=>[t.goal,t]));
 const pairedIds=new Set(applications.flatMap(t=>[t.goal,t.id]));
-function proofDays(st,id,timestamp){
-  const raw=st.settings.objectives?.[id],r=results(st,id);
-  const day=today(new Date(timestamp));
-  const valid=d=>typeof d==='string' && /^\d{4}-\d\d-\d\d$/.test(d) &&
-    d<=day && today(new Date(d+'T12:00:00'))===d;
-  const blocked=valid(raw?.assistedOn)?raw.assistedOn:null;
-  const days=Array.isArray(raw?.days) ? raw.days.filter(valid) : [];
-  // A profile from before the second situations has evidence for only the
-  // prompt it actually saw. Do not treat a help date as an independent day.
-  if(raw?.days===undefined && r.last && r.last<=timestamp && !r.retry && (r.self || r.solo)){
-    const legacy=today(new Date(r.last));
-    if(valid(legacy))days.push(legacy);
-  }
-  return {days:[...new Set(days)].sort(),blocked,day};
-}
 function recordDays(st,id,row,outcome,timestamp){
   const {days,blocked,day}=proofDays(st,id,timestamp);
   if(outcome==='again'||outcome==='help')row.assistedOn=day;
