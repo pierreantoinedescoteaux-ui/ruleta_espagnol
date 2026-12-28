@@ -17,6 +17,7 @@ export function validPlan(plan){
   if(!plan || typeof plan!=='object' || Array.isArray(plan))return false;
   if(plan.type==='trip'){
     const {start,by,minutes,groups,initial,notes}=plan;
+    if(plan.extra!==undefined && (!Number.isInteger(plan.extra) || plan.extra<0 || plan.extra>120))return false;
     if(!validDate(start) || !validDate(by) || start>by || !Number.isInteger(minutes) || minutes<1 || minutes>60 ||
       !Array.isArray(groups) || !groups.length || groups.length>sections.length ||
       new Set(groups).size!==groups.length || !groups.every(id=>sections.some(s=>s.id===id)))return false;

@@ -28,14 +28,16 @@ export function tripEditor(st,dialog,current,update,start){
       <small>Un par section. Les coches restent séparées du score.</small><div class="trip-notes"></div>
     </details>
     <details class="trip-method"><summary>Rythme et validation</summary>
-      <label>Min par défi ≈ <input type="number" min="1" max="60" required step="1" inputmode="numeric"></label>
-      <p>Estimation par défi réussi, essais inclus. Le rythme s’ajuste au travail restant. Seul un changement de date ou de sélection recalcule les repères.</p>
+      <label>Min par séance ≈ <input type="number" min="1" max="60" required step="1" inputmode="numeric"></label>
+      <label>Conversation en plus (min)<input class="trip-extra" type="number" min="0" max="120" required step="1" inputmode="numeric"></label>
+      <p>Une séance = une situation, sa correction et une variante à improviser. Durée indicative, non chronométrée. Les autres leçons de la carte restent séparées. La conversation libre est facultative (0 pour la masquer). Le rythme s’ajuste au travail restant. Seul un changement de date ou de sélection recalcule les repères.</p>
       <p></p>
     </details>`;
-  const deadline=get('[type=date]'),minutes=get('[type=number]');
+  const deadline=get('[type=date]'),minutes=get('[type=number]'),extra=get('.trip-extra');
   const d=new Date(); d.setDate(d.getDate()+30);
   deadline.value=plan?.by || today(d);
   minutes.value=plan?.minutes || 5;
+  extra.value=plan?(plan.extra??0):15;
   const controls=sections.map(group=>{
     const label=node('label',''),box=document.createElement('input');
     box.type='checkbox';
@@ -60,6 +62,7 @@ export function tripEditor(st,dialog,current,update,start){
   root.oninput=update;
   const selection=()=>controls.filter(c=>c.box.checked);
   const draft=()=>draftTrip(st,{by:deadline.value,minutes:minutes.valueAsNumber,
+    ...(plan?.extra===undefined && plan && extra.valueAsNumber===0?{}:{extra:extra.valueAsNumber}),
     groups:selection().map(c=>c.group.id),
     notes:controls.filter(c=>c.note.value.trim()).map(c=>({id:c.group.id,text:c.note.value,checked:c.tick.checked}))
   },plan);
@@ -71,14 +74,14 @@ export function tripEditor(st,dialog,current,update,start){
     get('.trip-dates').hidden=get('.trip-custom').hidden=!row;
     if(!row){
       headline.textContent=!selection().length?'Choisis au moins une section.':!deadline.value || deadline.value<today()?
-        'Choisis une date à partir d’aujourd’hui.':'Indique 1 à 60 min par défi.';
+        'Choisis une date à partir d’aujourd’hui.':'Indique 1 à 60 min par séance et 0 à 120 min de conversation.';
       return;
     }
     const quota=Math.max(0,row.total-row.done);
     const paused=!row.done && !row.queue.length && !row.finished;
     headline.textContent=row.finished?'Objectif atteint':paused?'Prochain rappel · '+date(row.nextDue):
-      quota?'Aujourd’hui · '+quota+' défi'+(quota>1?'s':'')+' ≈ '+quota*value.minutes+' min':'Journée réussie';
-    caption.textContent=tripSummary(row)+' · '+row.status;
+      quota?'Aujourd’hui · '+quota+' séance'+(quota>1?'s':'')+' ≈ '+quota*value.minutes+' min':'Journée réussie';
+    caption.textContent=tripSummary(row)+' · '+row.status+(value.extra && !row.finished?' · + '+value.extra+' min de conversation':'');
     get('.trip-method summary').textContent='Rythme et validation · '+Math.min(row.required,row.checked)+'/'+row.required;
     detail.textContent=(!row.finished && row.readyBy>value.by?'Reporte au moins au '+date(row.readyBy)+' pour laisser le temps aux rappels. ':
       row.balance<0?'Rythme ajusté sans retirer de défi. Tu peux changer la date. ':'')+
@@ -103,7 +106,7 @@ export function tripEditor(st,dialog,current,update,start){
         node('span',slot.tasks.map((task,i)=>(i<slot.reviews?'↻ ':'')+task.title).join(' · ')));
       agenda.append(line);
     }
-    if(!row.finished)agenda.append(node('small','↻ Rappel dans une autre situation. Les dates à venir supposent une réussite sans aide.'));
+    if(!row.finished)agenda.append(node('small','↻ Rappel dans une autre situation. Les dates supposent une réussite sans aide. Durées hors conversation libre.'));
     else agenda.append(node('p','Tous les défis sont validés.'));
     const timeline=get('ol');
     timeline.replaceChildren();

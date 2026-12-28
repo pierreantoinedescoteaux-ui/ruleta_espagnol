@@ -40,23 +40,33 @@ export function progressToday(st,plan=st.settings.learningGoal,day=today()){
 function summary(row){
   return row.status || row.done+' / '+row.total+' '+row.unit;
 }
+export function resumePlan(st,back){
+  const plan=st.settings.learningGoal;
+  if(plan?.type!=='trip')return;
+  const {queue}=tripPace(st,plan);
+  if(!queue.length)return byId('goal-open').click();
+  import('./independent-ui.js').then(m=>m.openObjectives(st,false,null,{tasks:queue,exam:false,back}));
+}
 export function drawGoal(st){
   const r=progressToday(st);
   if(st.settings.learningGoal?.type==='trip'){
     const badge=byId('goal-trip');
     const left=Math.max(0,r.total-r.done);
     badge.hidden=false;
-    badge.textContent=r.status+' · '+(r.finished?'Bravo !':!left?'Fait pour aujourd’hui':
-      !r.queue.length?'Rappel à venir':'≈ '+left*st.settings.learningGoal.minutes+' min aujourd’hui');
-    byId('goal-label').textContent=r.label;
-    byId('goal-txt').textContent=tripSummary(r);
+    const {minutes,extra}=st.settings.learningGoal;
+    const work=r.finished?'Objectif atteint':!r.done && !left?'Prochaine séance · '+r.nextDue.slice(8)+'/'+r.nextDue.slice(5,7):!left?'Journée terminée':
+      left+' séance'+(left>1?'s':'')+' aujourd’hui · ≈ '+left*minutes+' min';
+    const details=[r.finished?'':r.status,extra && !r.finished?'+'+extra+' min de conversation':''].filter(Boolean);
+    badge.textContent=[work,details.join(' · ')].filter(Boolean).join('\n');
+    byId('goal-label').textContent=r.label+(r.days && !r.finished?' · '+r.days+' j':'');
+    byId('goal-txt').textContent=r.credit+' / '+r.target;
     byId('goal-fire').textContent=byId('st-streak').textContent=st.streak;
     byId('goal-open').classList.toggle('met',r.finished);
-    byId('goal-open').setAttribute('aria-label',r.description+' · '+tripSummary(r)+' · '+badge.textContent+' · Série de '+st.streak+' jours');
+    byId('goal-open').setAttribute('aria-label',r.description+' · '+r.days+' jours de pratique restants · '+tripSummary(r)+' · '+badge.textContent+' · Série de '+st.streak+' jours');
     byId('goal-bar').style.width=100*r.credit/r.target+'%';
     byId('goal-value').textContent=r.description;
     byId('done-goal').textContent=tripSummary(r)+' · '+r.status;
-    return;
+    return r;
   }
   byId('goal-trip').hidden=true;
   const complete=r.finished || r.total>0 && r.done>=r.total;
@@ -200,7 +210,7 @@ export function editGoal(st,save,render,settings=false){
       submit.disabled=!valid;
       submit.textContent=dirty?'Enregistrer':!row?.queue.length?'Fermer':
         row.queue.length===row.exam.length && row.queue[0]===row.exam[0]?'Mini-bilan · '+row.queue.length:
-        'Commencer · '+row.queue.length+' défi'+(row.queue.length>1?'s':'');
+        'Commencer · '+row.queue.length+' séance'+(row.queue.length>1?'s':'');
       return;
     }
     if(type==='words'){

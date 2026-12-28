@@ -1,3 +1,4 @@
+import { extension } from './trip-sections.js';
 import { today } from './goal-calendar.js';
 import { competencies } from './competencies.js';
 import { applications } from './independent-cases.js';
@@ -140,10 +141,23 @@ export function openObjectives(st,verbs=false,plan=null,trip=null){
     box.append(el('h3',t.task));
     const previous=st.settings.objectives?.[t.id];
     let helped=repeat || (!form && (previous?.shownOn===today() || previous?.assistedOn===today()));
+    // A revealed transcript, translation or example stays assisted even
+    // when the learner exits before submitting the answer.
+    function noteExposure(container){
+      const history=st.settings.objectives ??= {};
+      history[t.id]={...previous,shownOn:today()};
+      if(!save(st))container.append(el('small','Sauvegarde impossible sur cet appareil.'));
+    }
+    let comparing=false;
+    function useHelp(){
+      if(form || comparing || helped)return;
+      helped=true;
+      noteExposure(box);
+    }
     if(t.input){
       if(!listen){
         const prompt=spanish(t.input);
-        prompt.addEventListener('click',()=>{if(!form)helped=true});
+        prompt.addEventListener('click',useHelp);
         box.append(prompt);
       }
       if(form)box.append(el('small',t.lemma));
@@ -153,7 +167,7 @@ export function openObjectives(st,verbs=false,plan=null,trip=null){
         if(listen && play.hidden)box.append(el('small','Voix indisponible. La transcription reste accessible.'));
         if(listen && !play.hidden)play.click();
         const help=button(listen?'Transcription':'Traduction',()=>{
-          helped=true;
+          useHelp();
           help.replaceWith(listen?spanish(t.input):el('p',t.translation));
         });
         box.append(help);
@@ -175,6 +189,7 @@ export function openObjectives(st,verbs=false,plan=null,trip=null){
     actions.append(button('Voir un exemple',()=>{helped=true;compare(false)}));
     body.append(input,actions);
     function compare(spoken){
+      comparing=true;
       const answer=input.value.trim();
       const {match,model}=taskCorrection(t,answer);
       const known=!spoken && match!=='compare';
@@ -195,11 +210,7 @@ export function openObjectives(st,verbs=false,plan=null,trip=null){
       // An open response exposes the example before self-assessment. Closing
       // the sheet must not turn an immediate copy into independent evidence.
       const pending=!form && !known && !helped;
-      if(pending){
-        const history=st.settings.objectives ??= {};
-        history[t.id]={...previous,shownOn:today()};
-        if(!save(st))result.append(el('small','Sauvegarde impossible sur cet appareil.'));
-      }
+      if(pending)noteExposure(result);
       let marked=false;
       function finish(outcome){
         if(marked)return;
@@ -212,6 +223,13 @@ export function openObjectives(st,verbs=false,plan=null,trip=null){
         const again=()=>tryTask(tasks,t,prev,true,scheduled);
         document.dispatchEvent(new Event('wordschange'));
         if(trip){
+          const prompt=extension(t);
+          if(prompt && !trip.exam){
+            const practice=el('div',null,'trip-extension');
+            practice.append(el('b','À toi de varier'),el('p',prompt));
+            if(listen)practice.append(audio(t.input));
+            result.append(practice);
+          }
           marks.push({title:t.title,ok:outcome==='solo'||outcome==='self'});
           const next=tasks[marks.length];
           const finishTrip=()=>{

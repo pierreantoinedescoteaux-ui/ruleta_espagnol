@@ -84,3 +84,8 @@
   #goal-open:has(#goal-trip:not([hidden])) .goal-top{gap:4px}
   #goal-open:has(#goal-trip:not([hidden])) :is(#goal-label,#goal-txt){font-size:12px}
 }
+
+#goal-trip{white-space:pre-line;line-height:1.42}
+#goal-trip::first-line{font-size:15px;font-weight:900;color:var(--ink)}
+.trip-extension{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.trip-extension p{font-size:15px;line-height:1.35}

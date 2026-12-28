@@ -6508,12 +6508,20 @@ def trip_planner(page,url):
     deadline.fill(dates[0])
     assert 'date' in sheet.locator('.trip-today strong').inner_text()
     deadline.fill(dates[1])
-    assert '1 défi ≈ 5 min' in sheet.locator('.trip-today').inner_text()
+    assert '1 séance ≈ 5 min' in sheet.locator('.trip-today').inner_text()
     sheet.locator('.trip-dates summary').click()
     agenda=sheet.locator('.trip-agenda p')
     end=agenda.last.inner_text()
     deadline.fill(dates[2])
     assert agenda.last.inner_text()!=end
+    assert '3 séances ≈ 15 min' in sheet.locator('.trip-today').inner_text()
+    assert '+ 15 min de conversation' in sheet.locator('.trip-today').inner_text()
+    sheet.locator('.trip-method summary').click()
+    extra=sheet.locator('.trip-extra')
+    extra.fill('0')
+    assert 'conversation' not in sheet.locator('.trip-today').inner_text()
+    extra.fill('12')
+    sheet.locator('.trip-method summary').click()
     deadline.fill(dates[1])
     sheet.locator('.trip-dates summary').click()
     sheet.locator('.trip-custom summary').click()
@@ -6523,13 +6531,17 @@ def trip_planner(page,url):
     submit=sheet.locator('[type=submit]')
     submit.click()
     page.wait_for_selector('#goal-trip')
-    assert '0 / 36' in page.inner_text('#goal-txt')
+    assert '0 / 53' in page.inner_text('#goal-txt')
+    assert 'Oral A2 · 61 j' in page.inner_text('#goal-label')
+    assert '+12 min de conversation' in page.inner_text('#goal-trip')
+    assert page.locator('#next-step').get_attribute('data-trip')=='a1-origine'
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     assert page.evaluate("document.querySelector('#goal-label').clientWidth >= document.querySelector('#goal-label').scrollWidth")
     page.reload()
     page.click('#goal-open')
     sheet.locator('[value=answers]').click()
     submit.click()
+    assert not page.locator('#next-step').get_attribute('data-trip')
     page.reload()
     page.click('#goal-open')
     sheet.locator('[value=trip]').click()
@@ -6545,18 +6557,19 @@ def trip_planner(page,url):
     root.locator('.shell-back').click()
     sheet.wait_for()
     page.reload()
-    page.click('#goal-open')
-    submit.click()
+    page.click('#next-step')
     assert root.locator('.goals-body').get_attribute('data-task')!='a1-origine'
     root.get_by_text('J’ai répondu à voix haute',exact=True).click()
     root.get_by_text('Objectif atteint',exact=True).click()
+    root.locator('.trip-extension').wait_for()
     root.get_by_text('Résultats',exact=True).click()
     assert '1 / 1 sans aide' in root.inner_text()
     root.get_by_text('Voir mon plan',exact=True).click()
     assert 'Journée réussie' in sheet.locator('.trip-today').inner_text()
     submit.click()
     assert page.inner_text('#goal-fire')=='1'
-    assert '1 / 36' in page.inner_text('#goal-txt')
+    assert '1 / 53' in page.inner_text('#goal-txt')
+    assert not page.locator('#next-step').get_attribute('data-trip')
     page.evaluate("""async()=>{
       const {load,save}=await import('./js/store.js');
       const {recordTask}=await import('./js/independent.js');
@@ -6572,6 +6585,26 @@ def trip_planner(page,url):
     root.get_by_text('Voir un exemple',exact=True).click()
     root.get_by_text('Résultats',exact=True).click()
     assert '0 / 1 sans aide' in root.inner_text()
+    # A transcript read before exiting cannot be copied for a listening win.
+    page.evaluate('''async()=>{
+      const {load,save}=await import('./js/store.js')
+      const {draftTrip}=await import('./js/trip-plan.js')
+      const st=load()
+      st.settings.learningGoal=draftTrip(st,{...st.settings.learningGoal,groups:['listen']})
+      save(st)
+    }''')
+    page.reload()
+    page.click('#next-step')
+    assert root.locator('.goals-body').get_attribute('data-task')=='a1-famille'
+    root.get_by_text('Transcription',exact=True).click()
+    assert 'hermana' in root.inner_text()
+    root.locator('.shell-back').click()
+    sheet.wait_for()
+    page.reload()
+    assert '0 / 17' in page.inner_text('#goal-txt')
+    assert page.locator('#next-step').get_attribute('data-trip')=='a1-humeur'
+    page.click('#next-step')
+    assert root.locator('.goals-body').get_attribute('data-task')=='a1-humeur'
 
 
 CHECKS = [trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]

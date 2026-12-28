@@ -1,5 +1,5 @@
 import { today, daysLeft } from './goal-calendar.js';
-import { sections, defaultSections } from './trip-sections.js';
+import { sections, defaultSections, sessionOrder } from './trip-sections.js';
 import { results, proofDays } from './objective-evidence.js';
 
 // Work in local calendar labels, including across daylight saving and flights.
@@ -26,8 +26,10 @@ function inspect(st,{first,other},day){
   return {first,pass,check,alternate:other,next:next.task,due:due>available?due:available,retry:next.row.retry};
 }
 
-export function draftTrip(st,{by,groups,minutes=5,notes=[]},previous,day=today()){
+export function draftTrip(st,{by,groups,minutes=5,notes=[],extra},previous,day=today()){
   const plan={type:'trip',start:day,by,groups,minutes,notes,initial:0};
+  if(extra!==undefined)plan.extra=extra;
+  else if(previous?.extra!==undefined)plan.extra=previous.extra;
   // A note, checkoff or time estimate edit cannot erase a backlog.
   if(previous?.type==='trip' && previous.by===by && groups.length===previous.groups.length &&
     groups.every(g=>previous.groups.includes(g))){
@@ -65,7 +67,7 @@ export function tripPace(st,plan,day=today()){
   const before=timeline.filter(p=>p.by<day).at(-1)?.target ?? plan.initial;
   const tonight=timeline.find(p=>p.by===day)?.target ?? before;
   const balance=credit<before?credit-before:Math.max(0,credit-tonight);
-  const pending=rows.filter(r=>!r.pass).sort((a,b)=>Number(b.retry)-Number(a.retry));
+  const pending=rows.filter(r=>!r.pass).sort((a,b)=>Number(b.retry)-Number(a.retry) || sessionOrder(a)-sessionOrder(b));
   const reviews=passes.filter(r=>!r.check).sort(reviewOrder);
   const left=required-counted.length;
   const exam=reviews.filter(r=>r.due<=day).slice(0,Math.min(left,3)).map(r=>r.next);
@@ -85,9 +87,12 @@ export function tripPace(st,plan,day=today()){
   const finished=remaining===0;
   const status=finished?'Objectif atteint':!days?'Date dépassée':readyBy>plan.by?'Délai trop court':
     balance===0?'Dans les temps':Math.abs(balance)+(balance>0?' d’avance':' de retard');
+  const oral=plan.groups.length===defaultSections.length && plan.groups.every(g=>defaultSections.includes(g));
+  const cap=oral?'Oral A2':plan.groups.length===sections.length?'Parcours A2':'Mon plan';
+  const date=plan.by.slice(8)+'/'+plan.by.slice(5,7);
   return {groups,passed:passes.length,size,checked:checks.length,required,credit,target,remaining,days,done,total,
     schedule,timeline,queue,exam,fresh,nextDue,balance,readyBy,finished,status,
-    label:(plan.groups.length===defaultSections.length && plan.groups.every(g=>defaultSections.includes(g))?'Conversation':'Plan')+' · '+plan.by.slice(8)+'/'+plan.by.slice(5,7),description:'Plan · '+plan.by.split('-').reverse().join('/'),
+    label:date+' · '+cap,description:cap+' · '+plan.by.split('-').reverse().join('/'),
     unit:'défis'};
 }
 

@@ -3,20 +3,21 @@ import assert from 'node:assert/strict';
 import { load, exportData, importData } from '../js/store.js';
 import { validPlan } from '../js/goal-calendar.js';
 import { draftTrip, tripPace, addDays } from '../js/trip-plan.js';
-import { sections,defaultSections } from '../js/trip-sections.js';
+import { sections,defaultSections,extension } from '../js/trip-sections.js';
 import { recordTask } from '../js/independent.js';
 import { progressToday } from '../js/goal-ui.js';
 const start='2026-12-28';
 const when=(i=0)=>addDays(start,i);
 const score=(st,t,i=0,result='solo')=>recordTask(st,t.id,result,+new Date(when(i)+'T12:00:00'));
 const get=(st,i=0)=>progressToday(st,st.settings.learningGoal,when(i));
+const original=defaultSections.slice(0,4);
 function setup(n=23,groups=defaultSections){
   const st=load();
   st.settings.learningGoal=draftTrip(st,{by:when(n-1),groups},null,start);
   return st;
 }
 test('recalculate from saved evidence, protect original pace when behind, validate backup',()=>{
-  const st=setup(),p=st.settings.learningGoal;
+  const st=setup(23,original),p=st.settings.learningGoal;
   const r=get(st);
   assert.deepEqual([r.size,r.required,r.target,r.total],[21,15,36,2]);
   const late=get(st,14);
@@ -85,7 +86,7 @@ test('projected pace closes each day, feasible scopes finish, no hidden extra qu
   }
 });
 test('impossible dates keep the workload, expose the gap and never prescribe immediate repeats',()=>{
-  const st=setup(1),r=get(st);
+  const st=setup(1,original),r=get(st);
   assert.equal(r.total,21);
   assert.equal(r.readyBy,when(2));
   assert.equal(r.status,'Délai trop court');
@@ -95,4 +96,26 @@ test('impossible dates keep the workload, expose the gap and never prescribe imm
   assert.equal(get(st,1).exam.length,0);
   assert.equal(get(st,2).exam.length,3);
   assert.equal(get(st,2).remaining,15);
+});
+
+test('oral target includes listening, editable extra time never changes evidence or credits',()=>{
+  const st=setup(),r=get(st),p=st.settings.learningGoal;
+  assert.deepEqual([r.size,r.required,r.target,r.days,r.total],[31,22,53,23,3]);
+  assert.deepEqual(r.queue.map(t=>t.id),['a1-origine','a1-proche','a1-famille']);
+  assert.ok(r.label.includes('Oral A2'));
+  for(const group of sections)for(const pair of group.goals){
+    for(const task of [pair.first,pair.other])assert.ok(extension(task));
+  }
+  for(const extra of [0,15,120]){
+    const a=draftTrip(st,{...p,extra},p,start);
+    assert.ok(validPlan(a));
+    assert.deepEqual(a.milestones,p.milestones);
+    assert.equal(tripPace(st,a,start).credit,0);
+    assert.equal(tripPace(st,a,start).total,3);
+  }
+  for(const extra of [-1,121,'5',.4,null])assert.equal(validPlan({...p,extra}),false);
+  const old=setup(23,original);
+  assert.deepEqual([get(old).target,get(old).total],[36,2]);
+  assert.ok(!get(old).label.includes('Oral A2'));
+  assert.equal(get(setup(23,['meet'])).label.includes('A2'),false);
 });

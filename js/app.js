@@ -6,7 +6,7 @@ import { filterTiles } from './choices.js';
 import { swapNote } from './verb-attribution.js';
 import { updateAlbum } from './postcards.js';
 import { mountVoyage } from './voyage.js';
-import { editGoal, drawGoal } from './goal-ui.js';
+import { editGoal, drawGoal, progressToday, resumePlan } from './goal-ui.js';
 import { verbTransfer } from './transfer.js';
 import { memoryPack } from './memory.js';
 import { unitPath, pathOptions } from './unit-path.js';
@@ -466,6 +466,17 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       action.querySelector('img').src=image || 'assets/topics/bridge.webp';
       action.onclick=launch;
     }
+    delete action.dataset.trip;
+    if(st.settings.learningGoal?.type==='trip'){
+      const [task]=progressToday(st).queue;
+      if(task){
+        action.dataset.trip=task.id;
+        return showGoal(task.title,'assets/topics/meet.webp',()=>resumePlan(st,()=>{
+          renderGoal();
+          $('goal-open').click();
+        }),'Reprendre');
+      }
+    }
     if(goal?.kind==='path'){
       const {next}=pathOptions(unitPath(st),goal.after);
       if(next)return showGoal(next.title,next.art?'assets/topics/'+next.art+'.webp':topicArt(next.id),()=>followStop(next.id),'Suite');
@@ -523,7 +534,10 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const previousDay=st.day;
     store.rollDay(st);
     if(previousDay!==st.day && sceneView==='home')sessions.refresh();
-    drawGoal(st);
+    const pace=drawGoal(st);
+    const step=$('next-step');
+    const planned=pace?.queue[0]?.id;
+    if(step.dataset.trip!==planned)renderNext();
   }
   function renderHome() {
     voyage.refresh();
