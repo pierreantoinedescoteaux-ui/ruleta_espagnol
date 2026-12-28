@@ -4,11 +4,11 @@ import { checkPack, packOptions } from './speech-packs.js';
 
 const sample={'es-CO':'Hola, ¿cómo estás?', 'fr-CA':'Bonjour, comment ça va ?', 'en-US':'Hello, how are you?'};
 
-export function setupDeviceSpeech(kit){
+export function setupDeviceSpeech(kit,notify){
   const get=id=>document.getElementById(id);
   const voice=get('device-voice'), play=get('device-play'), guide=get('voice-guide');
   const language=get('pack-language'), status=get('pack-status'), result=get('pack-result');
-  const install=get('pack-install'), test=get('pack-test'), trial=get('dictation-trial');
+  const test=get('pack-test'), trial=get('dictation-trial');
   const keyboard=get('keyboard-test'), recheck=get('pack-recheck');
   // These messages are session-only. Never remember the test phrase.
   const failures=new Map();
@@ -18,7 +18,16 @@ export function setupDeviceSpeech(kit){
     (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
   const android=/Android/.test(navigator.userAgent);
   const Recognition=window.SpeechRecognition || window.webkitSpeechRecognition;
-  let pending=false, revision=0, pack, listening, timer;
+  let pending=false, revision=0, pack, listening, timer, poll, polls=0;
+  function publish(){
+    notify({
+      state:pending?'installing':pack?.state,
+      canInstall:!pending && pack?.state==='downloadable' && typeof Recognition?.install==='function',
+      language:language.selectedOptions[0].textContent.toLowerCase(),
+      failed:failures.has(language.value),
+      voiceReady:!play.hidden && guide.hidden
+    });
+  }
   const visible=()=>kit.open && !kit.closest('[hidden]') && !document.hidden && !document.querySelector('dialog[open]');
   guide.textContent=ios
     ? 'Télécharge une voix dans Réglages → Accessibilité → Lire et énoncer (ou Contenu énoncé) → Voix → Espagnol.'
@@ -26,7 +35,7 @@ export function setupDeviceSpeech(kit){
       ? 'Dans les paramètres Android, cherche « Synthèse vocale ». Ouvre les réglages du moteur, puis Installer les données vocales → Espagnol. Reviens ici.'
       : 'Dans les réglages de voix de ton appareil, installe une voix espagnole puis rouvre Ruleta.';
   get('keyboard-guide').textContent=(ios
-    ? 'Réglages → Général → Clavier. Ajoute la langue et active la dictée. '
+    ? 'Réglages → Général → Clavier → Claviers → Ajouter un clavier. Choisis la langue, puis active la dictée dans Clavier. '
     : 'Ajoute la langue dans les réglages du clavier. ')+
     'Teste le micro du clavier ici. Il peut fonctionner même si celui de Ruleta ne marche pas.';
 
@@ -39,6 +48,7 @@ export function setupDeviceSpeech(kit){
       : local ? 'Voix locale détectée · '+local.name+' ('+local.lang+')'
       : !hasVoice() ? 'Lecture vocale indisponible dans ce navigateur.'
       : 'Aucune voix espagnole locale détectée.';
+    publish();
   }
   play.onclick=()=>{
     if(listening)stop();
@@ -65,11 +75,16 @@ export function setupDeviceSpeech(kit){
   }
   function show(info){
     pack=info;
-    install.hidden=true;
     test.hidden=true;
     keyboard.hidden=true;
     const {lang,state}=info;
+    clearTimeout(poll);
     recheck.hidden=state!=='downloading';
+    if(state!=='downloading')polls=0;
+    else if(visible() && navigator.onLine && polls++<40){
+      // Only watch while the panel is visible. Never retry an install here.
+      poll=setTimeout(refresh,3000);
+    }
     const prior=failures.get(language.value);
     if(prior && (prior.lang!==lang || prior.state!==state))failures.delete(language.value);
     if(state==='available'){
@@ -78,9 +93,8 @@ export function setupDeviceSpeech(kit){
     }else if(state==='downloadable' && typeof Recognition.install==='function'){
       keyboard.hidden=navigator.onLine;
       status.textContent=navigator.onLine
-        ? 'Le navigateur peut télécharger un module ('+lang+'). Wi-Fi conseillé.'
+        ? 'Module disponible ('+lang+'). Utilise le bouton de téléchargement en haut.'
         : 'Reconnecte-toi pour activer la dictée locale ('+lang+').';
-      install.hidden=!navigator.onLine;
     }else if(state==='downloading'){
       status.textContent='Téléchargement en cours…';
       keyboard.hidden=false;
@@ -94,19 +108,23 @@ export function setupDeviceSpeech(kit){
       keyboard.hidden=false;
       result.textContent=prior.message;
     }
+    publish();
   }
   function reportFailure(message){
     failures.set(language.value,{...pack,message});
     stop(message);
     keyboard.hidden=false;
+    publish();
   }
   async function refresh(){
     if(!visible())return;
+    if(pending || listening){voices();return;}
+    clearTimeout(poll);
+    pack=null;
     voices();
-    if(pending || listening)return;
     const token=++revision;
     stop();
-    install.hidden=test.hidden=recheck.hidden=keyboard.hidden=true;
+    test.hidden=recheck.hidden=keyboard.hidden=true;
     trial.lang=language.value;
     trial.placeholder=sample[language.value];
     status.textContent='Vérification de la dictée…';
@@ -114,15 +132,16 @@ export function setupDeviceSpeech(kit){
     if(token===revision)show(info);
   }
   recheck.onclick=refresh;
-  install.onclick=async()=>{
-    if(pending || !navigator.onLine || pack?.state!=='downloadable')return;
+  async function prepare(){
+    if(pending || !visible())return;
+    if(!navigator.onLine || pack?.state!=='downloadable' || typeof Recognition?.install!=='function')return refresh();
     ++revision;
     pending=true;
     failures.delete(language.value);
-    install.hidden=true;
     language.disabled=true;
     result.textContent='';
     status.textContent='Activation de la dictée…';
+    publish();
     let installed=false;
     let timeout;
     try{
@@ -137,10 +156,11 @@ export function setupDeviceSpeech(kit){
     pending=false;
     language.disabled=false;
     show(info);
-    if(!installed && !['available','downloading'].includes(info.state)){
-      reportFailure('Activation interrompue. Vérifie ta connexion et réessaie.');
+    if(!['available','downloading'].includes(info.state)){
+      reportFailure(installed?'Module non confirmé. Réessaie ou utilise le clavier.'
+        :'Activation interrompue. Vérifie ta connexion et réessaie.');
     }
-  };
+  }
   test.onclick=()=>{
     if(listening)return stop();
     if(pack?.state!=='available' || !visible())return;
@@ -161,6 +181,7 @@ export function setupDeviceSpeech(kit){
         failures.delete(language.value);
         keyboard.hidden=true;
         stop('Entendu sur cet appareil · « '+text+' »');
+        publish();
       }
     });
     timer=setTimeout(()=>failed('timeout'),12000);
@@ -168,12 +189,12 @@ export function setupDeviceSpeech(kit){
   };
   function leave(){
     revision++;
+    clearTimeout(poll);
     stop();
     trial.value='';
   }
   language.onchange=()=>{leave();refresh();};
   kit.addEventListener('toggle',()=>kit.open?refresh():leave());
-  get('offline-action').addEventListener('click',refresh);
   window.speechSynthesis?.addEventListener?.('voiceschanged',voices);
   for(const event of ['online','offline','pageshow','focus'])window.addEventListener(event,refresh);
   window.addEventListener('pagehide',leave);
@@ -183,4 +204,5 @@ export function setupDeviceSpeech(kit){
   // as the settings screen closes, and recheck an already-open panel on return.
   new MutationObserver(()=>visible()?refresh():leave())
     .observe(get('v-settings'),{attributes:true,attributeFilter:['hidden']});
+  return prepare;
 }

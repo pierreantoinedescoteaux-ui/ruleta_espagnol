@@ -418,3 +418,7 @@ Each request counts once. Live means available in the installed release. Preview
 
 - **R222 · Live · Listen offline** — In Réglages → Hors ligne, check for an installed Spanish voice. If needed follow the device guidance, return and play the example. Confirm you hear it in airplane mode.
 - **R223 · Live · Dictate offline** — Check the language under Dicter mes réponses. Where supported activate the pack and try the microphone. Otherwise try the phone keyboard in airplane mode, then test a dialogue. Voice tests should leave practice scores unchanged.
+
+## One download · 1.81.0
+
+- **R224 · Preview · Prepare for a trip** — In Réglages → Hors ligne tap Télécharger pour le mode hors ligne once. Check the course and request a missing dictation pack for the selected language where supported. If permission is denied or the device controls speech, keep the course available and show the next step.

@@ -102,7 +102,7 @@ dialog header button.quick-gear {padding:0; flex:none; display:grid; place-items
 .offline-body p {margin:0 0 10px}
 .offline-body .sub {margin:12px 0 0;text-align:left}
 #offline-kit button {width:100%;margin:4px 0 8px;color:var(--plum);background:var(--sun);border:none}
-#offline-kit[data-state=ready] #offline-action {background:#cef2e5;color:#004f46}
+#offline-kit #offline-action.verify {background:#cef2e5;color:#004f46}
 #offline-kit [hidden] {display:none}
 #offline-install {margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
 #offline-install strong {display:block;margin-bottom:4px}
@@ -120,4 +120,6 @@ dialog header button.quick-gear {padding:0; flex:none; display:grid; place-items
 #device-speech p {margin:6px 0 0;font-size:15px}
 #device-speech p:empty {display:none}
 #offline-kit #device-speech button {margin:10px 0 0;background:white;color:#392039}
-#offline-kit #pack-install {background:var(--sun)}
+#offline-kit #offline-action {white-space:normal;min-height:48px;height:auto;padding:12px;line-height:1.2}
+#offline-plan {font-size:15px;font-weight:800;color:var(--teal-ink)}
+#offline-plan:empty {display:none}

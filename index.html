@@ -365,7 +365,8 @@
       </summary>
       <div class="offline-body">
         <p id="offline-info"></p>
-        <button class="chip" type="button" id="offline-action">Télécharger</button>
+        <p id="offline-plan" role="status"></p>
+        <button class="chip" type="button" id="offline-action" aria-describedby="offline-plan">Télécharger pour le mode hors ligne</button>
         <section id="device-speech" aria-label="Voix et micro hors ligne">
           <div class="speech-card">
             <strong>Écouter l’espagnol</strong>
@@ -381,7 +382,6 @@
               <option value="en-US">Anglais</option>
             </select>
             <p id="pack-status" role="status"></p>
-            <button class="chip" type="button" id="pack-install" hidden>Activer la dictée hors ligne</button>
             <button class="chip" type="button" id="pack-test" hidden>Tester le micro</button>
             <button class="chip" type="button" id="pack-recheck" hidden>Vérifier le téléchargement</button>
             <p id="pack-result" role="status"></p>
@@ -532,7 +532,7 @@
     </div>
     <p id="save-msg" role="status" class="sub"></p>
     <div id="feedback-settings"></div>
-    <p class="release">Ruleta · Rumbo · 1.80.0</p>
+    <p class="release">Ruleta · Rumbo · 1.81.0</p>
   </div>
 </section>
 

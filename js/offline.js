@@ -48,18 +48,45 @@ export function setupOffline(refresh){
   const label=document.getElementById('offline-status');
   const action=document.getElementById('offline-action');
   const version=document.querySelector('.release').textContent.split(' ').at(-1);
+  const plan=document.getElementById('offline-plan');
+  let speech={}, courseAction;
+  function render(){
+    const state=kit.dataset.state;
+    const {canInstall,language,failed,voiceReady}=speech;
+    const ready=state==='ready';
+    const downloading=speech.state==='downloading' || speech.state==='installing';
+    const pack=canInstall && navigator.onLine;
+    const speechOnly=state==='unsupported';
+    const update=state==='update';
+    action.hidden=!courseAction && !pack;
+    action.disabled=!update && (!speech.state || speech.state==='installing');
+    action.textContent=update?courseAction
+      : speech.state==='installing'?'Téléchargement de la dictée…'
+      : pack?(speechOnly?'Télécharger la dictée':'Télécharger pour le mode hors ligne')
+      : courseAction || '';
+    action.classList.toggle('verify',ready && !pack);
+    plan.textContent=!speech.state || update?''
+      : downloading?'Dictée en '+language+' en cours de téléchargement…'
+      : pack && failed?'Dictée en '+language+' à réessayer.'
+      : pack?(ready || speechOnly?'Dictée en ':'Inclut la dictée en ')+language+'. Wi-Fi conseillé.'
+      : failed?'Dictée à vérifier. Tu peux répondre au clavier.'
+      : speech.state!=='available'?(voiceReady?'Dictée à vérifier sur ton appareil.':'Voix et dictée à vérifier sur ton appareil.')
+      : !voiceReady?'Dictée détectée. Vérifie la voix espagnole ci-dessous.'
+      : 'Voix et dictée détectées. Essaie-les en mode avion.';
+  }
   function show(state,title,text,button){
     kit.dataset.state=state;
     label.textContent=title;
     info.textContent=text;
-    action.hidden=!button;
-    if(button)action.textContent=button;
+    courseAction=button;
+    render();
   }
   installation();
-  setupDeviceSpeech(kit);
+  const prepareSpeech=setupDeviceSpeech(kit,value=>{speech=value;render()});
   let sw;
   try{sw=navigator.serviceWorker;}catch{ /* Storage is blocked. */ }
   if(!sw || !window.isSecureContext){
+    action.onclick=prepareSpeech;
     show('unsupported','Indisponible ici','Ouvre le lien sécurisé dans Safari ou Chrome, hors navigation privée.');
     return;
   }
@@ -98,11 +125,12 @@ export function setupOffline(refresh){
     }
     if(!worker){
       if(!navigator.onLine)return disconnected();
-      show('empty','À télécharger',download,'Télécharger');
+      show('empty','À télécharger',download,'Télécharger pour le mode hors ligne');
       return;
     }
     repairing=repair;
-    show('pending',repair?'Réparation…':'Vérification…',repair?download:'Vérification des fichiers sur cet appareil.');
+    const fixing=repair && kit.dataset.state==='missing';
+    show('pending',fixing?'Réparation…':'Vérification…',fixing?download:'Vérification des fichiers sur cet appareil.');
     try{
       const status=await inspect(worker,repair,verify);
       if(current!==step || worker!==sw.controller)return;
@@ -112,7 +140,7 @@ export function setupOffline(refresh){
       }else if(status.version!==version){
         show('update','Nouvelle version prête','Rouvre Ruleta pour utiliser la version téléchargée.','Actualiser');
       }else{
-        show('ready','✓ Prêt hors ligne','Leçons, lexique, carte et musique téléchargés. La voix et le micro dépendent de ton appareil.','Vérifier');
+        show('ready','✓ Prêt hors ligne · cours','Leçons, lexique, carte et musique sur cet appareil.','Vérifier le mode hors ligne');
       }
     }catch{
       if(current===step)navigator.onLine?retry():disconnected();
@@ -138,12 +166,14 @@ export function setupOffline(refresh){
     }
   }
   action.onclick=()=>{
-    switch(kit.dataset.state){
-      case 'update': refresh();break;
-      case 'missing': if(navigator.onLine)check(true);else disconnected();break;
-      case 'ready': check(false,true);break;
-      default: start();
-    }
+    if(kit.dataset.state==='update')return refresh();
+    // Keep the browser's user activation. Refusing a speech pack must not
+    // cancel the lesson download, and a course retry must not reinstall it.
+    prepareSpeech();
+    // On a first HTTPS visit the course may already be downloading.
+    if(kit.dataset.state==='pending' && !sw.controller)return;
+    if(sw.controller)check(navigator.onLine,true);
+    else start();
   };
   sw.addEventListener('controllerchange',()=>check());
   kit.addEventListener('toggle',()=>{if(kit.open && (registration || sw.controller))check()});

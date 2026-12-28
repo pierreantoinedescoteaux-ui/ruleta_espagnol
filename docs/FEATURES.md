@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Rumbo 1.79.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Rumbo 1.80.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -432,3 +432,7 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 
 - R222. Keep course readiness separate from device speech. Use an installed Spanish voice for the sample and offline lessons. Recheck the voice list on return, show device instructions when missing and keep online Colombian preference.
 - R223. Detect local recognition per language. Request installation and microphone access only on the corresponding explicit action in the checker. Handle unavailable, rejected, pending and unverified checks. Cancel tests on exit, keep rehearsal out of saved data, use local recognition for offline lessons on compatible browsers and preserve typed answers.
+
+## One download · 1.81.0
+
+- R224. One explicit download checks and repairs the course and requests a missing supported dictation pack. Never install a second copy, request microphone access or block typed practice on speech support. Show unresolved voice and dictation needs independently and recheck on return.

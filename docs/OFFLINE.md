@@ -1,5 +1,12 @@
 # Take Ruleta offline
 
+## One download · 1.81.0
+
+Plan for R224
+1. Check the selected language while the panel is open. Keep the first start automatic for course files. Request any optional browser pack only from an explicit download tap.
+2. Run course verification and repair independently of dictation permissions. Explain remaining device steps and keep a usable keyboard. Never count a detected pack as a successful recording.
+3. Verify a clean install, cancellation, interrupted download, recovery, missing voices and a cold offline launch. Check the result independently before release.
+
 ## Voice and microphone · 1.80.0
 
 Open **Réglages → Hors ligne** or search for *micro hors ligne*. The course, spoken examples and dictation use three independent resources. The course can be complete without either speech service.

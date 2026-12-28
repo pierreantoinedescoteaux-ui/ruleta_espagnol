@@ -6193,6 +6193,7 @@ def unit_finish(page,url):
 
 
 def offline_kit(page,url):
+    page.add_init_script('window.SpeechRecognition=class {}')
     # Installed on a phone, then launched at a deep link with no network.
     page.set_viewport_size({'width':320,'height':690})
     page.goto(url)
@@ -6210,7 +6211,11 @@ def offline_kit(page,url):
         const cache=await caches.open((await caches.keys()).find(k=>k.endsWith('@'+location.origin+'/')));
         return cache.delete('vendor/three.module.min.js');
     }""")
-    page.click('#offline-action')
+    # Reopening the panel verifies without downloading. Repair needs a tap.
+    page.click('#offline-kit summary')
+    page.wait_for_function("!document.querySelector('#offline-kit').open")
+    page.wait_for_timeout(100)
+    page.click('#offline-kit summary')
     page.wait_for_selector('#offline-kit[data-state=missing]')
     assert 'Réparer' in page.inner_text('#offline-action')
     page.click('#offline-action')
@@ -6245,6 +6250,7 @@ def await_local_files(page):
 
 
 def offline_progress(page,url):
+    page.add_init_script('window.SpeechRecognition=class {}')
     import json
     page.goto(url+'#reglages')
     page.click('#offline-kit summary')
@@ -6256,7 +6262,11 @@ def offline_progress(page,url):
         const cache=await caches.open((await caches.keys()).find(k=>k.endsWith('@'+location.origin+'/')));
         await cache.put('js/app.js',new Response('old build',{headers:{'Content-Type':'text/javascript'}}));
     }""")
-    page.click('#offline-action')
+    # Reopening the panel verifies without downloading. Repair needs a tap.
+    page.click('#offline-kit summary')
+    page.wait_for_function("!document.querySelector('#offline-kit').open")
+    page.wait_for_timeout(100)
+    page.click('#offline-kit summary')
     page.wait_for_selector('#offline-kit[data-state=missing]')
     page.click('#offline-action')
     page.wait_for_selector(ready,timeout=30000)
@@ -6351,7 +6361,7 @@ def offline_speech(page,url):
     page.click('#app-search')
     page.fill('#global-query','micro hors ligne')
     page.locator('#search-content button').first.click()
-    page.wait_for_selector('#pack-install')
+    page.wait_for_selector('#offline-action:enabled')
     assert 'Aucune voix' in page.inner_text('#device-voice')
     assert page.is_hidden('#device-play')
     assert page.evaluate('installs===0 && captures===0')
@@ -6365,10 +6375,12 @@ def offline_speech(page,url):
     assert 'impossible' in page.inner_text('#device-voice')
     page.click('#device-play')
     assert 'México' in page.inner_text('#device-voice')
-    page.click('#pack-install')
+    page.click('#offline-action',timeout=45000)
     page.wait_for_selector('#keyboard-test')
     assert 'interrompue' in page.inner_text('#pack-result')
-    page.click('#pack-install')
+    page.wait_for_selector('#offline-kit[data-state=ready]',timeout=45000)
+    assert 'réessayer' in page.inner_text('#offline-plan')
+    page.click('#offline-action',timeout=45000)
     page.wait_for_selector('#pack-test')
     assert page.evaluate('installs===2 && captures===0')
     assert 'es-MX' in page.inner_text('#pack-status')
@@ -6419,7 +6431,70 @@ def offline_speech(page,url):
     assert '2/4' in page.inner_text('.dialogue h2')
 
 
-CHECKS = [offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def offline_download(page,url):
+    # One gesture on a clean install. The browser reports an in-progress
+    # pack, then finishes without another tap. No microphone permission.
+    page.add_init_script("""(()=>{
+      window.attempts=[];
+      window.state='downloadable';
+      window.SpeechRecognition=class {
+        static async available({langs}){
+          return langs[0]==='es-ES'?state:'unavailable';
+        }
+        static async install({langs,processLocally}){
+          attempts.push([langs,processLocally,navigator.userActivation.isActive]);
+          state='downloading';
+          return true;
+        }
+        start(){throw Error('Unexpected microphone request')}
+      };
+    })()""")
+    page.goto(url+'#reglages')
+    page.click('#offline-kit summary')
+    page.wait_for_selector('#offline-action:enabled')
+    assert page.evaluate('attempts.length===0')
+    assert 'dictée en espagnol' in page.inner_text('#offline-plan')
+    assert 'Télécharger pour le mode hors ligne' in page.inner_text('#offline-action')
+    page.click('#offline-action')
+    page.wait_for_selector('#pack-recheck')
+    page.evaluate("window.state='available'")
+    page.wait_for_selector('#pack-test')
+    ready='#offline-kit[data-state=ready]'
+    page.wait_for_selector(ready,timeout=45000)
+    assert page.evaluate("attempts")==[[['es-ES'],True,True]]
+    # A recheck should repair a new gap in the same tap, with no pack prompt.
+    assert page.evaluate("""async()=>{
+      const cache=await caches.open((await caches.keys()).find(k=>k.endsWith('@'+location.origin+'/')));
+      return cache.delete('assets/icon-192.png');
+    }""")
+    page.click('#offline-action')
+    page.wait_for_selector(ready,timeout=45000)
+    assert page.evaluate("attempts.length===1")
+    assert page.evaluate("caches.match('assets/icon-192.png').then(Boolean)")
+    # Reopening online with an installed pack must not suggest a second download.
+    page.reload()
+    page.wait_for_selector(ready)
+    page.evaluate("window.state='available'")
+    page.click('#offline-kit summary')
+    page.wait_for_selector('#pack-test')
+    page.wait_for_selector('#offline-action:enabled')
+    assert 'Vérifier' in page.inner_text('#offline-action')
+    assert page.evaluate('attempts.length===0')
+    # Simulate a device that cannot inspect or install browser speech data.
+    page.context.set_offline(True)
+    page.add_init_script("Object.defineProperty(window,'SpeechRecognition',{get:()=>null,configurable:true});Object.defineProperty(window,'webkitSpeechRecognition',{get:()=>null,configurable:true})")
+    page.reload()
+    page.wait_for_selector(ready)
+    page.click('#offline-kit summary')
+    page.wait_for_selector('#keyboard-test')
+    assert 'clavier' in page.inner_text('#keyboard-guide')
+    assert page.is_hidden('#pack-test')
+    page.wait_for_selector('#offline-action:enabled')
+    assert 'Vérifier' in page.inner_text('#offline-action')
+    assert await_local_files(page)
+
+
+CHECKS = [offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():
