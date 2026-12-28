@@ -1,6 +1,8 @@
 # Resume Ruleta
 
-**Rumbo 1.80.0 · Voice readiness** · App `723353d`. [R222–223](REVIEW.md#voice-readiness--1800). Check Réglages → Hors ligne on the installed phone. Play the sample and try a spoken response with Wi-Fi off. The keyboard, local speech recognition and reading voices are independent. The [full run](test-runs/2026-12-28T182100Z-full.md) passed 169 Node suites and 108 mobile flows.
+**Rumbo 1.81.0 · One download** · App `8ea0413`. [R224](REVIEW.md#one-download--1810) is live. [Full run](test-runs/2026-12-28T185320Z-full.md) passed all 169 Node suites and 109 mobile flows. The public app stored 372 entries and opened a fresh tab with a dialogue offline. On a real phone test Réglages → Hors ligne once on Wi-Fi, then reopen the installed app in airplane mode and check voice playback and a spoken reply. Keep system setup guidance where the browser cannot install a speech pack. See the [separate model trial](OFFLINE.md) before considering another speech engine.
+
+**Previous 1.80.0 · Voice readiness** · App `723353d`. [R222–223](REVIEW.md#voice-readiness--1800). Check Réglages → Hors ligne on the installed phone. Play the sample and try a spoken response with Wi-Fi off. The keyboard, local speech recognition and reading voices are independent. The [full run](test-runs/2026-12-28T182100Z-full.md) passed 169 Node suites and 108 mobile flows.
 
 **Previous 1.79.1 · Offline resilience** · App `2194bfc`. [R220–221](REVIEW.md#offline-recovery--1791). The [full run](test-runs/2026-12-28T174957Z-full.md) passed all 168 Node suites and 107 Chromium flows. Check physical phone installation, a local backup and reopening from the icon. Use one window at a time. Regenerate integrity metadata with `python3 scripts/offline_integrity.py` after editing packaged files.
 

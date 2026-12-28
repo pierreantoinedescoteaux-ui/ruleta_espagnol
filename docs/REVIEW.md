@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.80.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.81.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -421,4 +421,4 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## One download · 1.81.0
 
-- **R224 · Preview · Prepare for a trip** — In Réglages → Hors ligne tap Télécharger pour le mode hors ligne once. Check the course and request a missing dictation pack for the selected language where supported. If permission is denied or the device controls speech, keep the course available and show the next step.
+- **R224 · Live · Prepare for a trip** — In Réglages → Hors ligne tap Télécharger pour le mode hors ligne once. Check the course and request a missing dictation pack for the selected language where supported. If permission is denied or the device controls speech, keep the course available and show the next step.

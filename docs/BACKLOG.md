@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R224 device check** · From the installed phone icon on Wi-Fi open Réglages → Hors ligne. If a pack is offered, accept the browser’s download. If the course is already present and only Vérifier appears, check the device guidance for Spanish playback and dictation. Reopen in airplane mode and try a typed and a spoken reply. Note the device, browser, voice, dictation language and any prompts. [Limits and test results](OFFLINE.md).
+
 **R222–223 device check** · On a phone check [voice readiness](OFFLINE.md) before and after adding Spanish. Confirm the spoken sample by ear, try a short microphone reply and try a real dialogue after an offline restart. Check the Spanish keyboard separately when the browser cannot report local recognition. No speech pack is bundled with the course.
 
 **R220–221 device check** · Verify the [download and backup](OFFLINE.md) from the home-screen icon. Use airplane mode and reopen twice after practice. Confirm that an export reaches Files. Keep one active tab. Simultaneous writes cannot be merged safely without a separate synchronization design.

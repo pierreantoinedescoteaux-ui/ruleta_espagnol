@@ -2,17 +2,24 @@
 
 ## One download · 1.81.0
 
-Plan for R224
-1. Check the selected language while the panel is open. Keep the first start automatic for course files. Request any optional browser pack only from an explicit download tap.
-2. Run course verification and repair independently of dictation permissions. Explain remaining device steps and keep a usable keyboard. Never count a detected pack as a successful recording.
-3. Verify a clean install, cancellation, interrupted download, recovery, missing voices and a cold offline launch. Check the result independently before release.
+**Réglages → Hors ligne** checks your installed copy. The public site starts downloading the course automatically. Tap **Télécharger pour le mode hors ligne** if offered. The same tap requests the selected dictation language if your browser offers a download. Spanish is selected initially. Use Wi-Fi. Your browser might ask for permission or confirmation. The download does not open the microphone.
+
+- **✓ Prêt hors ligne · cours** covers lessons, the dictionary, the map and music. If there is nothing else Ruleta can install, the button becomes **Vérifier le mode hors ligne**. A tap with Internet verifies and restores missing course files. Declining speech access leaves typed practice available.
+- **Voix et dictée** have separate checks. A browser pack is for understanding your speech. Your phone controls the voice that reads examples. Use the steps shown on your device for anything missing. Check **Écouter un exemple** and **Tester le micro** or the keyboard in airplane mode.
+- Choose French or English separately if you answer in those languages. Ruleta never queues extra languages automatically. During a browser download the open panel checks again for up to two minutes. After that, tap **Vérifier le téléchargement** or return to the panel.
+
+**Verification** · A fresh Chromium profile simulated an available download, confirmed activation during the same tap, detected asynchronous completion, repaired a deleted icon and performed zero extra installations. A second run declined dictation, retained the course and retried successfully. An independent learner noticed an unnecessary download prompt after reopening with an installed pack. The button now follows current device status and the regression reopens online and offline. WebKit reopened after the local server stopped, retained settings and entered a real branching dialogue. Upgrading from 1.80.0 retained the Bronze list and all 2,520 meanings. Physical devices, real browser pack installation and microphone accuracy remain unverified.
+
+**Published build** · [Full run](test-runs/2026-12-28T185320Z-full.md) passed all 278 checks. Six public responses matched `8ea0413`. Chromium cached 372 entries, reopened in a fresh offline tab and entered a dialogue from the map. The live checker offered a Spanish download when connected and a course check offline. No operating-system pack or live mic was used.
+
+**Separate feasibility trial** · Kept the [Spanish Vosk 0.42 small model](https://alphacephei.com/vosk/models) and vosk-browser 0.0.8 outside the release. The source archive alone was 39.8 MB. In a local trial with eSpeak NG synthetic Latin American Spanish at 148 words per minute, trailing silence and streamed audio, both desktop browser engines transcribed 3 of 12 short utterances exactly ignoring punctuation and case. *Quiero caminar media hora* became *quiero cambiar media hora*. After the test page was loaded again and the network disabled, Chromium reopened the stored model. WebKit exceeded the 15-second wait. This small synthetic stress test does not measure human accuracy. Require real learner recordings with consent and a reliable offline restart before considering this extra download.
 
 ## Voice and microphone · 1.80.0
 
 Open **Réglages → Hors ligne** or search for *micro hors ligne*. The course, spoken examples and dictation use three independent resources. The course can be complete without either speech service.
 
 1. **Écouter l’espagnol** checks the browser’s list of local Spanish voices. Tap **Écouter un exemple**. If none is visible, install a Spanish voice in the device settings and return. Ruleta cannot install system voices itself. In airplane mode the lesson selects a local Spanish voice, preferring Colombia. A device can hide its voices or report one as local even when its data still needs downloading. Confirm the sound by ear.
-2. **Dicter mes réponses** checks the language you select. Use **Activer la dictée hors ligne** on Wi-Fi when offered. The browser can require a separate permission and language pack. Try **Tester le micro**, say the displayed phrase and check what was heard. A pack check alone does not test access to the microphone. The trial has no effect on your score.
+2. **Dicter mes réponses** checks the language you select. Use the shared download button on Wi-Fi when offered. The browser can require a separate permission and language pack. Try **Tester le micro**, say the displayed phrase and check what was heard. A pack check alone does not test access to the microphone. The trial has no effect on your score.
 3. If the browser cannot confirm on-device dictation, try the phone’s own keyboard microphone in the practice field. Add the Spanish keyboard in system settings. If dictation works there you can use that keyboard in text answers. This does not establish browser microphone support. Typing works independently.
 4. Repeat with Wi-Fi off in airplane mode, including a real dialogue after reopening the icon. Check French or English separately for exercises that ask for responses in those languages.
 
@@ -32,7 +39,7 @@ The [release checks](test-runs/2026-12-28T182327Z-focused.md) passed. On the pub
 2. Protect the local profile before writing. Handle blocked reads, malformed data, full storage and an older window. Test retry and export without awarding a second grade.
 3. Check the same version on Chromium and WebKit with isolated learners. Keep installed-device checks separate.
 
-**Before travel** · Open the installed icon with Internet. In Réglages → Hors ligne, tap Vérifier and wait for ✓ Prêt hors ligne. If needed tap Réparer. If launch itself fails, reconnect and tap Réessayer. Keep a private copy from Réglages → Sauvegarde → Exporter outside the browser. Avoid clearing website data to fix an installation.
+**Before travel** · Open the installed icon with Internet. In Réglages → Hors ligne, use the download or verification button and wait for ✓ Prêt hors ligne · cours. If launch itself fails, reconnect and tap Réessayer. Keep a private copy from Réglages → Sauvegarde → Exporter outside the browser. Avoid clearing website data to fix an installation.
 
 **If saving fails** · Export the current session from the warning before leaving. For lack of space, free space elsewhere and retry. The export contains the session currently open, which can differ from the last save. A conflict means another window changed that save. Keep both copies separately if needed. Reopen to load the last saved version. Import replaces progress and does not merge it. A damaged or blocked profile is protected from normal writes.
 
@@ -52,7 +59,7 @@ Share [the ordinary Ruleta link](https://pierreantoinedescoteaux-ui.github.io/ru
 - On Android open the link in Chrome, use **⋮ → Add to Home screen → Install**, or use the install button in Ruleta if Chrome offers it.
 - On iPhone open the link in Safari, then **Share → Add to Home Screen → Add**. Enable **Open as Web App** when offered.
 - Open the installed icon once with Internet. Wait for **Réglages → Hors ligne → ✓ Prêt hors ligne** before disconnecting. Search for *hors ligne* or *installer* to go straight there. The same check works in a regular browser.
-- **Vérifier** asks the active worker to check its full file list. **Réparer** downloads missing files after you reconnect. **Réessayer** retries an incomplete installation. **Actualiser** reopens a newly installed version. There is no forced reload during a lesson.
+- **Vérifier le mode hors ligne** checks the full file list and repairs missing files when connected. **Réparer** also works after you reconnect. **Réessayer** retries an incomplete installation. **Actualiser** reopens a newly installed version. There is no forced reload during a lesson.
 - To check before a trip, switch on airplane mode, close and reopen Ruleta. Look up a word, practise and reopen to check your progress. The app can run entirely from this device. A downloaded Spanish system voice can work when disconnected. Device dictation, online voices and external source links can require a connection. Typed answers remain available.
 - Browser storage can be cleared manually or reclaimed under storage pressure. Avoid private browsing. Verify the package before a trip and keep a separate progress export. A fresh download will restore the course. Only a private backup can restore deleted local progress.
 
