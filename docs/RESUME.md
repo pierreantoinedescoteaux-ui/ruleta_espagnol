@@ -1,5 +1,7 @@
 # Resume Ruleta
 
+**Local draft 1.82.0 · [R225](GOALS.md#trip-planner--r225--discovery)** · App `27050a3`. [Full run](test-runs/2026-12-28T194535Z-full.md) passed 170 Node suites and 110 mobile flows. No public update. The learner has answered in part and requested a prototype. Keep the interview open until they explicitly finish. Reopen Mon objectif → Plan, change the date, add a note, save and start today's challenges. Check whether the 70% interpretation and effort estimate suit the learner. [Speak](SPEAK.md) remains a separate manual pilot.
+
 **Rumbo 1.81.0 · One download** · App `8ea0413`. [R224](REVIEW.md#one-download--1810) is live. [Full run](test-runs/2026-12-28T185320Z-full.md) passed all 169 Node suites and 109 mobile flows. The public app stored 372 entries and opened a fresh tab with a dialogue offline. On a real phone test Réglages → Hors ligne once on Wi-Fi, then reopen the installed app in airplane mode and check voice playback and a spoken reply. Keep system setup guidance where the browser cannot install a speech pack. See the [separate model trial](OFFLINE.md) before considering another speech engine.
 
 **Previous 1.80.0 · Voice readiness** · App `723353d`. [R222–223](REVIEW.md#voice-readiness--1800). Check Réglages → Hors ligne on the installed phone. Play the sample and try a spoken response with Wi-Fi off. The keyboard, local speech recognition and reading voices are independent. The [full run](test-runs/2026-12-28T182100Z-full.md) passed 169 Node suites and 108 mobile flows.

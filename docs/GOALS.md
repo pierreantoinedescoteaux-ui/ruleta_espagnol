@@ -30,7 +30,7 @@ The goal and its progress stay in this browser's local profile, including offlin
 
 ## Trip planner · R225 · Discovery
 
-Keep the existing home goal strip. Proposal only, pending the learner’s replies. No change to the installed app or learning records.
+Initial options discussed before the prototype. See the local draft below for current behavior. The installed release remains unchanged.
 
 - Choose a date, available study days and a scope. Reuse the map, level objectives and existing mastery evidence, skipping prior wins and counting shared skills once. Estimate available sessions first. Reserve time for spaced checks. Flag unachievable targets before saving.
 - Give today one action and a dated weekly outcome. Show the original cumulative target and actual work against it, plus a separate forecast based on recent completed study days. Avoid false precision at cold start. Replan future work after a miss without silently moving deadlines, inflating streaks or changing proficiency. Keep edits explicit and reversible.
@@ -48,9 +48,18 @@ Keep the existing home goal strip. Proposal only, pending the learner’s replie
 
 ### Responses received · local working draft
 
-The learner wants spontaneous conversation beyond basic transactions. Use a deadline and derive the daily effort, with an editable estimate. Show the goal, deadline, progress and pace in at most three lines on the existing bar. A missed day raises the estimate. Keep scope and deadline unless explicitly edited. Redistribute the schedule when the date changes. Use short transfer checks, delayed recall and approximately 70% mastery. Permit personal milestone notes and optional checkoffs. Keep Speak separate until the pilot is validated. No date, private notes or external account data in the public defaults.
+The learner wants spontaneous conversation beyond basic transactions. Use a deadline and derive the daily effort, with an editable estimate. Show the goal, deadline, progress and pace in at most three lines on the existing bar. A missed day recalculates the estimate, which can stay the same when rounded to whole challenges. Keep scope and deadline unless explicitly edited. Redistribute the schedule when the date changes. Use short transfer checks, delayed recall and approximately 70% mastery. Permit personal milestone notes and optional checkoffs. Keep Speak separate until the pilot is validated. No date, private notes or external account data in the public defaults.
 
 Draft plan
 1. Reuse paired objectives and local evidence. Derive a fixed cumulative schedule, a live catch-up target, estimated minutes and feasible review dates. Preview edits without mutating the saved plan.
 2. Add an opt-in Plan alongside current goals. Surface the next step on Home. Run short checks through existing task correction and save personal notes separately from evidence.
 3. Test the calendar, missed days, changing dates, assistance, repeated prompts, imports, mobile layouts and offline use. Independently review the local draft. Keep the discovery interview open pending confirmation.
+
+
+### Local prototype · 1.82.0
+
+Open **Mon objectif → Plan**. The deadline is the last practice day, inclusive. Choose the conversation sections or add listening, reading and writing. Check **Calendrier et étapes** to compare the next tasks with the original cumulative milestones. A new date or scope rebuilds future work from the successes already recorded. Changing minutes or a note keeps any deficit visible. One challenge per active day is the minimum, so a long plan can finish early. The draft assumes daily availability. Estimates use five editable minutes per successful challenge. Misses and free conversation can take extra time.
+
+The conversation preset uses 21 existing paired A1–A2 objectives. Try each independently and succeed on a different prompt at least two local calendar days later for 15 of them, rounding 70% up. These are contextual checks, including self-assessed production. They cannot certify a CEFR level or real-time fluency. **Mini-bilan** offers up to three eligible rechecks. If today's challenges already cover that exact list, the primary button handles them. Revealing a model blocks same-day credit for that task. One note and optional checkoff per section stay separate from assessment. Other goal modes retain the saved plan.
+
+The independent review identified two risks. Rechecking the daily quota after each answer could extend a short session unexpectedly. A learner could also back out after seeing an answer and reuse it. [Plan regressions](../tests/trip-plan.test.mjs) check daily limits, delayed prompts, imports, missed days and infeasible deadlines. The mobile flow covers a small screen, editing, switching goals, notes, assistance and a mini-bilan. In a separate iPhone-sized WebKit check, simulated offline navigation failed inside Playwright. With the origin server shut down instead, a fresh tab recovered the plan, restored a note and opened the first challenge. Physical device behavior still needs verification.

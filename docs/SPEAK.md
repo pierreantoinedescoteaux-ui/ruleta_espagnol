@@ -20,3 +20,12 @@ The learner wants to see related words and grammar together and draw on French. 
 ## What to test next
 
 Can the learner find a half-remembered form in a few seconds? Can they form a new question without choices the next day? Use this feedback to prioritize better search, more examples, or targeted review.
+
+
+## Conversation pilot · separate from R225
+
+[Free Talk](https://help.speak.com/en/articles/13182402-free-talk-immersive-roleplay) supports **Create Your Own**. [Custom Courses](https://help.speak.com/en/articles/15176053-what-are-custom-courses) allows a sample preview on Free and Premium. Taking the course lessons requires Premium Plus according to the help page. No public personal learning-path API was identified. No credentials or conversation records are needed for this pilot.
+
+The separate prompt sheet offers a café introduction, changing a plan, telling an unexpected story and a three-part custom course. Browser checks covered copying all four prompts and selecting text when clipboard permission is unavailable. The actual lesson generation, availability in the learner’s account and setup time remain unverified.
+
+First try the café conversation. Aim for under one minute to start, five minutes speaking, two unexpected follow-ups and a reply improvised without reading. If that works, compare the custom course with another roleplay for setup effort and genuinely new turns. Keep personal notes optional and separate from assessment. Revisit integration only after this comparison.
