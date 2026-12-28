@@ -77,7 +77,9 @@ export function setupSearch({st,route,startMeeting,startSession,startPath,startR
     }
     const state = {fromSearch:true};
     switch (hit.kind) {
-      case 'page': return page(hit.hash,state);
+      case 'page':
+        if(hit.offline)document.getElementById('offline-kit').open=true;
+        return page(hit.hash,state);
       case 'venue': return page('#situations/'+hit.slug,{...state,round:hit.round});
       case 'mode': {
         const {slug}=readPlace(st.settings,st.settings.lastPlace);

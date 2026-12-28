@@ -110,6 +110,8 @@ for (const [hash, title, aliases] of [
   ['#erreurs','Mes erreurs','erreurs|mistakes|errors|fautes'],
   ['#reglages','Réglages','paramètres|settings|son|musique de fond|audio|micro|options'],
 ]) add({kind:'page', hash, title, subtitle:'Navigation'}, aliases, '', 13);
+add({kind:'page',hash:'#reglages',offline:true,title:'Hors ligne',subtitle:'Réglages · Télécharger et installer Ruleta'},
+  'hors connexion|sans internet|hors ligne|mode avion|offline|installer|installer ruleta|télécharger ruleta|mode hors ligne','',2);
 add({kind:'roulette', title:'Roulette libre', subtitle:'Conjugaison au hasard'}, 'roulette|ruleta|free play|jeu libre|exercices|practice|pratiquer', '', 10);
 
 for (const [section,[title,icon,aliases]] of sections) {

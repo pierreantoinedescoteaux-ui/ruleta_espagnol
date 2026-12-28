@@ -50,6 +50,21 @@ INSPECT = """async seed=>{
 }"""
 
 
+def await_complete(page,cache_name):
+    return page.evaluate("""async name=>{
+        const worker=navigator.serviceWorker.controller;
+        const cache=await caches.open(name);
+        const files=await cache.keys();
+        const status=await new Promise(resolve=>{
+            const channel=new MessageChannel();
+            channel.port1.onmessage=e=>resolve(e.data);
+            worker.postMessage({type:'ruleta-offline'},[channel.port2]);
+            setTimeout(()=>resolve(null),5000);
+        });
+        return status?.missing===0 && status.total===files.length;
+    }""",cache_name)
+
+
 def upgrade(browser, prior):
     previous, target = release(prior), release(ROOT)
     if previous == target:
@@ -67,7 +82,8 @@ def upgrade(browser, prior):
             # HTTP loopback permits service workers. Production registers on HTTPS.
             page.evaluate('navigator.serviceWorker.register("sw.js").then(()=>true)')
             page.wait_for_function("navigator.serviceWorker.controller?.state==='activated'")
-            assert previous in page.evaluate('caches.keys()')
+            suffix='@'+page.url
+            assert any(k in (previous,previous+suffix) for k in page.evaluate('caches.keys()'))
             old = page.evaluate(INSPECT, True)
             page.evaluate("""()=>{window.changed=false;
               navigator.serviceWorker.addEventListener('controllerchange',()=>window.changed=true)}""")
@@ -76,7 +92,10 @@ def upgrade(browser, prior):
             # Cache creation precedes activation. Wait for actual control before disconnecting.
             page.wait_for_function("window.changed && navigator.serviceWorker.controller?.state==='activated'")
             caches = page.evaluate('caches.keys()')
-            assert target in caches and previous not in caches, caches
+            assert target+suffix in caches and previous+suffix not in caches, caches
+            # An old fetch can recreate an empty legacy cache. Only the
+            # scoped current package should be used on the next launch.
+            assert await_complete(page,target+suffix)
             page.context.set_offline(True)
             page.reload()
             page.wait_for_selector('#app-search')

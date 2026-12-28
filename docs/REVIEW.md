@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.78.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.79.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -404,3 +404,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R216 · Live · Other answers** — In Dans les transports, try « Quiero tomar el autobús » when the choice includes el bus. Contrast el tren when it is absent. Check the word in the book after using a hint.
 - **R217 · Live · Related words** — In Lexique look up el tren, then el paso. Open Autres mots liés, go to the next page and save one word. Check that neither word becomes an accepted answer for the other.
 - **R218 · Live · Conversation choices** — In Heure et durée open Dialogues. Try the compromise under Argent, change plans, leave and return. Check the reply remembers your change. Compare a meal and a purchase in Bronze, then try a backup plan in Or.
+
+## Offline installation · 1.79.0
+
+- **R219 · Live · Ready before a flight** — Install from the browser menu. Open the icon with Internet. In Réglages wait for « Prêt hors ligne ». Enable airplane mode, close the app, reopen, try a new lesson, look up a word and check your answer is still saved after reopening. Test a downloaded Spanish voice separately from dictation.

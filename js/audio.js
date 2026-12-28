@@ -428,7 +428,9 @@ const RATES = { lent: 0.6, normal: 0.92, natif: 1.2 };
 let voice = null;
 export function pickVoice() {
   if (!('speechSynthesis' in browser)) return null;
-  const vs = browser.speechSynthesis.getVoices();
+  const all = browser.speechSynthesis.getVoices();
+  const vs = browser.navigator?.onLine===false ? all.filter(v=>v.localService) : all;
+  voice=null;
   const pref = ['es-CO', 'es-419', 'es-US', 'es-MX', 'es-AR', 'es'];
   for (const p of pref) {
     const v = vs.find((x) => x.lang.replace('_', '-').startsWith(p));
@@ -442,6 +444,7 @@ export function voiceName() { return voice ? `${voice.name} (${voice.lang})` : '
 
 export function speak(texts, rate = 'normal') {
   if (!hasVoice() || mic || hidden()) return;
+  pickVoice();
   prepareSpeech();
   browser.speechSynthesis.cancel();
   [].concat(texts).forEach((t) => {

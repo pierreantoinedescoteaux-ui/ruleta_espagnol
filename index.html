@@ -348,6 +348,25 @@
 <section id="v-settings" class="view" hidden>
   <div class="wrap">
     <div class="view-heading"><h2>Réglages</h2></div>
+    <details id="offline-kit">
+      <summary>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M12 3v12m-5-5 5 5 5-5"/>
+        </svg>
+        <span>Hors ligne<small id="offline-status" role="status">Vérification…</small></span>
+      </summary>
+      <div class="offline-body">
+        <p id="offline-info"></p>
+        <button class="chip" type="button" id="offline-action">Télécharger</button>
+        <div id="offline-install">
+          <strong>Sur l’écran d’accueil</strong>
+          <button type="button" class="chip" id="install-app" hidden>Installer Ruleta</button>
+          <p id="install-guide"></p>
+        </div>
+        <p class="sub">Le micro et certaines voix peuvent nécessiter Internet. Tu peux toujours écrire.</p>
+        <p class="sub">Ta progression reste sur cet appareil. Avant de changer de navigateur ou d’effacer ses données, utilise Sauvegarde → Exporter.</p>
+      </div>
+    </details>
     <h3>Pratique</h3>
     <div class="prefs">
       <label><span>Questions par série<small id="pass-length"></small></span><select data-k="spins"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select></label>
@@ -480,7 +499,7 @@
     </div>
     <p id="save-msg" role="status" class="sub"></p>
     <div id="feedback-settings"></div>
-    <p class="release">Ruleta · Rumbo · 1.78.0</p>
+    <p class="release">Ruleta · Rumbo · 1.79.0</p>
   </div>
 </section>
 

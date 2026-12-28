@@ -1,3 +1,4 @@
+import { setupOffline } from './offline.js';
 import { scoreDetails } from './bilan.js';
 import { mountTour, refreshTour } from './chiva.js';
 import { learningControls } from './learning-settings.js';
@@ -1471,10 +1472,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   $('ex').onclick = () => speak(cur.cue.es, st.settings.rate);
   document.querySelectorAll('.grades button').forEach((b) => { b.onclick = () => gradeIt(+b.dataset.g); });
 
-  // Offline + installable when hosted (GitHub Pages). Ignored where not allowed.
-  if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  }
+  setupOffline();
 
   setupGloss(st,persist);
   function pauseMic() {

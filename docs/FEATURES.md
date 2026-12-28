@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Rumbo 1.78.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Rumbo 1.79.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -418,3 +418,7 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R216. Accept reviewed alternatives on the right bilingual prompts. Keep contrasts, hinted words and a verbatim recall separate. Apply reviewed substitutions to compatible replies.
 - R217. Use offline bilingual neighbours for useful connections in the lexicon and unit books. Preserve earlier theme options and keep discovery separate from accepted answers.
 - R218. Offer several purposes per medal in compatible topics. Vary actors, actions, objects, agreement and outcomes with exact bindings. Keep specialist entries, category boundaries, resume, assisted credit and the next suggestion consistent.
+
+## Offline installation · 1.79.0
+
+- R219. Install the complete course in the browser, including dictionary, music and 3D assets. Show verified readiness and missing-file repair in settings and search. Protect the last successful version, saved practice and separate installations. Launch and practise offline, using a local Spanish voice when available.

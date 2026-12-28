@@ -6189,7 +6189,60 @@ def unit_finish(page,url):
     assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).topicProgress['theme-27'].earned===1")
 
 
-CHECKS = [task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+
+def offline_kit(page,url):
+    # Installed on a phone, then launched at a deep link with no network.
+    page.set_viewport_size({'width':320,'height':690})
+    page.goto(url)
+    page.click('#app-search')
+    page.fill('#global-query','hors ligne')
+    page.locator('#search-content button').first.click()
+    page.wait_for_selector('#offline-kit[open]')
+    page.click('#offline-action')
+    ready='#offline-kit[data-state=ready]'
+    page.wait_for_selector(ready,timeout=35000)
+    assert 'Prêt hors ligne' in page.inner_text('#offline-status')
+    assert page.locator('#offline-action').bounding_box()['height']>=44
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert page.evaluate("""async()=>{
+        const cache=await caches.open((await caches.keys()).find(k=>k.endsWith('@'+location.origin+'/')));
+        return cache.delete('vendor/three.module.min.js');
+    }""")
+    page.click('#offline-action')
+    page.wait_for_selector('#offline-kit[data-state=missing]')
+    assert 'Réparer' in page.inner_text('#offline-action')
+    page.click('#offline-action')
+    page.wait_for_selector(ready)
+    page.context.set_offline(True)
+    page.goto(url+'?source=avion#reglages',wait_until='domcontentloaded')
+    page.wait_for_selector(ready)
+    assert await_local_files(page)
+    page.click('[aria-controls=prefs-practice]')
+    page.select_option('[data-k=spins]','20')
+    page.reload(wait_until='domcontentloaded')
+    page.wait_for_selector(ready)
+    assert page.input_value('#prefs-practice [data-k=spins]')=='20'
+    page.goto(url+'index.html#carte')
+    page.locator('[data-path=theme-26]').click()
+    page.click('.lobby-talk')
+    choose_scenario(page,'theme-26-task-compromise')
+    page.click('.exchange-choices-toggle')
+    page.locator('.exchange-options .exchange-option').first.click()
+    assert 'Luis' in page.inner_text('.exchange-current .exchange-prompt')
+
+
+def await_local_files(page):
+    return page.evaluate("""async()=>{
+      const files=['vendor/three.module.min.js','js/dictionary-data.js',
+        'assets/sounds/calma.mp3','assets/icon-192.png','manifest.webmanifest'];
+      return (await Promise.all(files.map(async f=>{
+        const r=await fetch(f);
+        return r.ok && (await r.arrayBuffer()).byteLength>200;
+      }))).every(Boolean);
+    }""")
+
+
+CHECKS = [offline_kit, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

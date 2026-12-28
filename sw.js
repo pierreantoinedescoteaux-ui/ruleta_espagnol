@@ -1,6 +1,7 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.78.0';
+const VERSION = 'ruleta-v1.79.0';
 const FILES = [
+  'js/offline.js','vendor/three.module.min.js',
   'js/tour.js','js/chiva.js','css/tour.css',
   'assets/tour/coffee.webp','assets/tour/drum.webp','assets/tour/flowers.webp','assets/tour/guitar.webp','assets/tour/laguna.webp','assets/tour/macaw.webp','assets/tour/mango.webp','assets/tour/maracas.webp','assets/tour/pitaya.webp',
   'js/souvenirs.js','js/postcards.js','js/voyage.js','css/voyage.css',
@@ -60,10 +61,70 @@ const FILES = [
   'assets/topics/run.webp','assets/topics/feel.webp','assets/topics/coffee.webp','assets/terrain.webp',
   'assets/cities/bogota.webp','assets/cities/bus.webp','assets/cities/cafe.webp','assets/cities/cali.webp','assets/cities/cartagena.webp','assets/cities/gym.webp','assets/cities/leticia.webp','assets/cities/medellin.webp','assets/cities/salento.webp','assets/cities/salsa.webp',
   'js/notebook.js','js/library.js','js/notebook-ui.js','css/notebook.css','js/dictionary.js','js/dictionary-data.js','assets/symbols.svg','vendor/phosphor.LICENSE','css/search.css','js/search.js','js/search-index.js','js/nature.js','js/taxonomy.js','js/route-plan.js','js/verb-sheet.js','css/verb-sheet.css','js/lesson.js','js/catalog.js','js/review.js','js/learning-policy.js','js/learning-settings.js','js/recall.js','css/recall.css','assets/cafe.webp','assets/bus.webp','assets/salsa.webp','assets/gym.webp','assets/band.png','assets/sounds/nylon36.wav','assets/sounds/nylon40.wav','assets/sounds/nylon45.wav','assets/sounds/nylon48.wav','assets/sounds/nylon53.wav','assets/sounds/nylon60.wav','assets/sounds/nylon64.wav','assets/sounds/nylon67.wav','assets/sounds/nylon72.wav','assets/sounds/nylon76.wav','assets/sounds/nylon79.wav','vendor/nunito.woff2','vendor/baloo-2.woff2','vendor/three.LICENSE','vendor/nunito.LICENSE','vendor/baloo-2.LICENSE','js/voice-input.js','js/drill.js','js/verb-round.js','js/rewards.js','css/aventura.css','css/voice-input.css','assets/cup.png','assets/compass.png','assets/colombia.svg','assets/plaza.png', 'js/situations.js', 'assets/sounds/clave.wav', 'assets/sounds/conga.wav', 'assets/sounds/bongo.wav', 'assets/sounds/maracas.wav', 'assets/sounds/muted.wav', 'js/plaza.js','js/contexts.js','js/dialogue.js','js/sprint.js','css/plaza.css','css/contexts.css','css/dialogue.css','css/sprint.css','js/cafe.js', 'js/cafe-data.js', 'js/stars.js', 'js/directions.js', 'js/vocab.js', 'js/word-building.js', 'css/cafe.css', './', 'index.html', 'css/style.css', 'js/app.js', 'js/lexicon.js', 'js/grammar-groups.js', 'js/lexicon-data.js', 'js/quiz.js', 'css/lexicon.css', 'css/quiz.css', 'js/course.js', 'js/map.js', 'js/mic.js', 'js/spoken.js', 'css/mic.css', 'css/map.css', 'js/verbs.js', 'js/conjugate.js', 'js/sentences.js', 'js/store.js', 'js/audio.js', 'manifest.webmanifest', 'assets/cocora.webp', 'js/trip.js', 'js/chapters.js', 'js/itinerary.js', 'css/itinerary.css', 'assets/stop1.webp', 'assets/stop2.webp', 'assets/stop3.webp', 'assets/stop4.webp', 'assets/icon.svg', 'assets/icon-192.png', 'assets/icon-512.png'];
-self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES).then(() => c.add('vendor/three.module.min.js').catch(() => {}))).then(() => self.skipWaiting())); });
-self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('ruleta-v') && k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
-// Network first (fresh code when online), cache as fallback (offline). Fonts cached as they load.
-self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(fetch(e.request).then((r) => { const copy = r.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)); return r; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
+
+// CacheStorage belongs to an origin. Isolate other apps and previews on the
+// same host, and never serve their responses to this installation.
+const prefix='ruleta-v';
+const scope=self.registration.scope;
+const cacheName=VERSION+'@'+scope;
+const files=new Set(FILES.map(path=>new URL(path,scope).href));
+const requestFor=url=>new Request(url,{cache:'reload',credentials:'same-origin'});
+
+self.addEventListener('install',event=>{
+  event.waitUntil((async()=>{
+    const cache=await caches.open(cacheName);
+    // addAll commits together. A failed refresh must leave the active worker
+    // and its entire older package available, including the start URL.
+    await cache.addAll([...files].map(requestFor));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate',event=>{
+  event.waitUntil((async()=>{
+    await self.clients.claim();
+    for(const name of await caches.keys()){
+      if(name===cacheName || !name.startsWith(prefix))continue;
+      const legacy=/^\d+\.\d+\.\d+$/.test(name.slice(prefix.length));
+      if(name.endsWith('@'+scope) || (legacy && await caches.match(scope,{cacheName:name}))){
+        await caches.delete(name);
+      }
+    }
+  })());
+});
+
+async function inspect(repair){
+  const cache=await caches.open(cacheName);
+  const present=new Set((await cache.keys()).map(r=>r.url));
+  const missing=[...files].filter(url=>!present.has(url));
+  if(repair && missing.length){
+    await cache.addAll(missing.map(requestFor));
+    return inspect(false);
+  }
+  return {version:VERSION.slice(prefix.length),total:files.size,missing:missing.length};
+}
+self.addEventListener('message',event=>{
+  const port=event.ports[0];
+  if(!port || event.data?.type!=='ruleta-offline')return;
+  event.waitUntil(inspect(event.data.repair===true).then(
+    status=>port.postMessage(status),()=>port.postMessage({error:true})
+  ));
+});
+
+self.addEventListener('fetch',event=>{
+  const request=event.request;
+  if(request.method!=='GET')return;
+  const url=new URL(request.url);
+  url.search='';
+  url.hash='';
+  if(!files.has(url.href))return;
+  event.respondWith((async()=>{
+    // The browser checks sw.js separately for updates. Neither a spotty
+    // connection nor an HTTP error should replace a working lesson.
+    try{
+      const cached=await caches.match(url.href,{cacheName});
+      if(cached)return cached;
+    }catch{ /* The browser may have removed local storage. */ }
+    return fetch(request);
+  })());
 });

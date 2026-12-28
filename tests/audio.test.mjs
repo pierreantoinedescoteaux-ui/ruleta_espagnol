@@ -508,3 +508,16 @@ test('the classic Sprint is available if Carrera cannot decode', async t=>{
   assert.ok(hits.includes('clave.wav') && hits.includes('conga.wav'));
   audio.stopSprintMusic();
 });
+
+test('airplane mode switches a cloud voice to an installed Spanish voice and back',async t=>{
+  const {audio,browser,speech}=await fixture(t);
+  const remote={lang:'es-CO',name:'Colombia',localService:false};
+  const local={lang:'es-MX',name:'México',localService:true};
+  speech.getVoices=()=>[remote,local];
+  browser.navigator.onLine=false;
+  audio.speak('¿Cuánto tiempo?');
+  assert.equal(speech.last.voice,local);
+  browser.navigator.onLine=true;
+  audio.speak('Un minuto.');
+  assert.equal(speech.last.voice,remote);
+});

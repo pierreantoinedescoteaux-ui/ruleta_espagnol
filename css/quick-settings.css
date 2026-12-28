@@ -87,3 +87,22 @@ dialog header button.quick-gear {padding:0; flex:none; display:grid; place-items
 }
 .learning-options #pace-limits label+label {border-top:1px solid var(--line)}
 .learning-options #pace-limits label {min-height:44px}
+
+/* One compact status row. Install help stays inside it. */
+#offline-kit {margin:12px 0 16px; border-radius:18px; background:var(--card); border:1px solid var(--line)}
+#offline-kit summary {display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:52px;list-style:none;cursor:pointer;font:800 19px/1.15 'Baloo 2',Nunito,sans-serif}
+#offline-kit summary::-webkit-details-marker {display:none}
+#offline-kit summary::after {content:'›';margin-left:auto;font:900 24px/1 Nunito,sans-serif}
+#offline-kit[open] summary::after {transform:rotate(90deg)}
+#offline-kit summary svg {color:var(--teal-ink);flex:none}
+#offline-status {display:block;font:800 14px/1.35 Nunito,sans-serif;color:var(--mute)}
+#offline-kit[data-state=ready] #offline-status {color:var(--teal-ink)}
+#offline-kit[data-state=retry] #offline-status {color:var(--berry)}
+.offline-body {padding:0 16px 14px;line-height:1.4}
+.offline-body p {margin:0 0 10px}
+.offline-body .sub {margin:12px 0 0;text-align:left}
+#offline-kit button {width:100%;margin:4px 0 8px;color:var(--plum);background:var(--sun);border:none}
+#offline-kit[data-state=ready] #offline-action {background:#cef2e5;color:#004f46}
+#offline-kit [hidden] {display:none}
+#offline-install {margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+#offline-install strong {display:block;margin-bottom:4px}
