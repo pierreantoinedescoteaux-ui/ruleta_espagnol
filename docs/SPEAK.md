@@ -26,7 +26,7 @@ Can the learner find a half-remembered form in a few seconds? Can they form a ne
 
 [Free Talk](https://help.speak.com/en/articles/13182402-free-talk-immersive-roleplay) supports **Create Your Own**. [Custom Courses](https://help.speak.com/en/articles/15176053-what-are-custom-courses) allows a sample preview on Free and Premium. Taking the course lessons requires Premium Plus according to the help page. No public personal learning-path API was identified. No credentials or conversation records are needed for this pilot.
 
-The separate prompt sheet offers a café introduction, changing a plan, telling an unexpected story and a three-part custom course. Browser checks covered copying all four prompts and selecting text when clipboard permission is unavailable. The actual lesson generation, availability in the learner’s account and setup time remain unverified.
+The separate prompt sheet offers a café introduction, changing a plan, telling an unexpected story and a three-part custom course. Browser checks covered copying all four prompts and selecting text when clipboard permission is unavailable. These were clipboard checks. See the [subsequent phone trial](#single-paste-course-trial) for actual generation. Setup time remains unmeasured.
 
 First try the café conversation. Aim for under one minute to start, five minutes speaking, two unexpected follow-ups and a reply improvised without reading. If that works, compare the custom course with another roleplay for setup effort and genuinely new turns. Keep personal notes optional and separate from assessment. Revisit integration only after this comparison.
 
@@ -38,4 +38,19 @@ The example generated 23 distinct prompts. Chromium checks compared each copied 
 
 ## Single-paste course trial
 
-Use one prompt in Courses → Create a course. The six scenes cover introductions, describing a friend, ordering with a substitution, confirming a changed departure, explaining a new skill and renegotiating plans. Check for six distinct lessons in sequence. Try changing the breakfast order to see if the next turn follows the learner. The separate prompt file passed clipboard and text selection tests with simulated clipboard availability in Chromium and WebKit. Actual course creation, lesson access and response quality remain unverified. No account or progress data is exchanged.
+The original pilot requested six scenes in one paste. The learner tested this on a phone and shared the outcome on 2026-12-28. The observations below describe this trial. Speak may vary by version and account.
+
+### What happened
+
+- **One unit at a time.** Speak generated the running situation. The course offered **Create next unit**. The initial A1 preview showed three grouped activities and a total of 10 lessons. The first two groups each had Tutor → Vocab Builder → Tutor Q&A. The third added Roleplay as a fourth part. Count parts separately from topics when planning a unit.
+- **Difficulty.** The initial introductions were too basic. The generator appeared to ignore the learner’s level and previous work elsewhere in Speak. Tapping **Harder** twice produced a more natural post-run conversation mixing past, present and future. This is a useful starting experiment for this learner. It does not establish a CEFR level or a universal setting.
+- **Editing.** A lesson can be made harder or easier after creation. Ask for an extra line, more follow-ups or a different tone, such as smoother, casual, natural or flirty. The learner could add Roleplay to the final lesson.
+- **Practice.** Roleplay improvised with varying quality, sometimes for roughly eight exchanges. Speak can use mistakes to create personalized follow-up lessons. This is separate from the level context used to generate a new unit.
+- **Possible capacity limit.** Asking for more roleplay displaced extra sentences and vocabulary. About 15 parts per unit is a hypothesis. The screenshot confirms a 10-part example. It does not establish an upper limit or prove what caused the replacement.
+
+### Implications for a future Ruleta handoff
+
+1. Offer one self-contained situation per paste. Include the relevant Ruleta skills, what has already been practised, the intended challenge and tone, and one reason to improvise. Use a simple time contrast, such as what happened on the last run, how it feels today and what to do next weekend. Avoid assuming Speak can read prior progress.
+2. For structured review, plan around the recurring three-part format and reserve the final roleplay before adding optional lines. Inspect the preview after edits and check what was displaced. Keep the adjacent unit as a separate request.
+3. For spontaneous practice, compare **Free Talk → Create Your Own** with the custom unit’s final Roleplay on the same situation. These are distinct entry points. Compare time to start, genuinely responsive follow-ups and how often familiar material must be repeated. The separate custom scenario route still needs this trial.
+4. To investigate the capacity hypothesis, count parts before and after a single addition near 15. Repeat on another disposable unit and record any substitutions. Keep the limit configurable if verified. No automatic credit, account linking or sharing of personal data.
