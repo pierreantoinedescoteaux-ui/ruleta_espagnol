@@ -112,3 +112,12 @@ dialog header button.quick-gear {padding:0; flex:none; display:grid; place-items
 #save-warning #save-download,#startup-error button {background:#ffce45}
 #save-alert {position:fixed;top:env(safe-area-inset-top,0px);left:0;width:100%;z-index:2000;min-height:44px;background:#922148;color:white;border:0;font-weight:800}
 #save-warning [hidden],#save-alert[hidden] {display:none}
+#device-speech {margin:12px 0 16px;overflow-wrap:anywhere}
+#device-speech .speech-card {margin:10px 0;padding:13px 14px;border-radius:16px;background:#e4f5ef;color:#164c48}
+#device-speech .speech-card + .speech-card {background:#f1e9fe;color:#392039}
+#device-speech strong,#device-speech label {font:800 18px/1.2 'Baloo 2',Nunito,sans-serif}
+#device-speech select,#device-speech input {display:block;width:100%;min-height:44px;font:700 16px Nunito,sans-serif;padding:8px 10px;margin-top:8px;color:#392039;background:white;border:1px solid #cebfd8;border-radius:12px}
+#device-speech p {margin:6px 0 0;font-size:15px}
+#device-speech p:empty {display:none}
+#offline-kit #device-speech button {margin:10px 0 0;background:white;color:#392039}
+#offline-kit #pack-install {background:var(--sun)}

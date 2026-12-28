@@ -366,12 +366,37 @@
       <div class="offline-body">
         <p id="offline-info"></p>
         <button class="chip" type="button" id="offline-action">Télécharger</button>
+        <section id="device-speech" aria-label="Voix et micro hors ligne">
+          <div class="speech-card">
+            <strong>Écouter l’espagnol</strong>
+            <p id="device-voice" role="status"></p>
+            <button class="chip" type="button" id="device-play" hidden>Écouter un exemple</button>
+            <p id="voice-guide" hidden></p>
+          </div>
+          <div class="speech-card">
+            <label for="pack-language">Dicter mes réponses</label>
+            <select id="pack-language">
+              <option value="es-CO">Espagnol</option>
+              <option value="fr-CA">Français</option>
+              <option value="en-US">Anglais</option>
+            </select>
+            <p id="pack-status" role="status"></p>
+            <button class="chip" type="button" id="pack-install" hidden>Activer la dictée hors ligne</button>
+            <button class="chip" type="button" id="pack-test" hidden>Tester le micro</button>
+            <button class="chip" type="button" id="pack-recheck" hidden>Vérifier le téléchargement</button>
+            <p id="pack-result" role="status"></p>
+            <div id="keyboard-test" hidden>
+              <p id="keyboard-guide"></p>
+              <input type="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Essai de dictée du clavier" id="dictation-trial">
+            </div>
+          </div>
+          <p class="sub">Essaie en mode avion, Wi-Fi coupé. Tu peux toujours écrire.</p>
+        </section>
         <div id="offline-install">
           <strong>Sur l’écran d’accueil</strong>
           <button type="button" class="chip" id="install-app" hidden>Installer Ruleta</button>
           <p id="install-guide"></p>
         </div>
-        <p class="sub">Le micro et certaines voix peuvent nécessiter Internet. Tu peux toujours écrire.</p>
         <p class="sub">Ta progression reste sur cet appareil. Avant l’installation ou un changement de navigateur, utilise Sauvegarde → Exporter. Si l’icône ouvre une copie vide, importe ce fichier.</p>
       </div>
     </details>
@@ -507,7 +532,7 @@
     </div>
     <p id="save-msg" role="status" class="sub"></p>
     <div id="feedback-settings"></div>
-    <p class="release">Ruleta · Rumbo · 1.79.1</p>
+    <p class="release">Ruleta · Rumbo · 1.80.0</p>
   </div>
 </section>
 

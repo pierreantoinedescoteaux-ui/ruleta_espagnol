@@ -1,3 +1,4 @@
+import { setupDeviceSpeech } from './device-speech.js';
 // Only the worker controlling this page can confirm that its complete
 // package is available. A signal indicator or a registration is insufficient.
 function inspect(worker,repair,verify){
@@ -55,6 +56,7 @@ export function setupOffline(refresh){
     if(button)action.textContent=button;
   }
   installation();
+  setupDeviceSpeech(kit);
   let sw;
   try{sw=navigator.serviceWorker;}catch{ /* Storage is blocked. */ }
   if(!sw || !window.isSecureContext){
@@ -110,7 +112,7 @@ export function setupOffline(refresh){
       }else if(status.version!==version){
         show('update','Nouvelle version prête','Rouvre Ruleta pour utiliser la version téléchargée.','Actualiser');
       }else{
-        show('ready','✓ Prêt hors ligne','Leçons, dialogues, lexique, carte et musique sont sur cet appareil.','Vérifier');
+        show('ready','✓ Prêt hors ligne','Leçons, lexique, carte et musique téléchargés. La voix et le micro dépendent de ton appareil.','Vérifier');
       }
     }catch{
       if(current===step)navigator.onLine?retry():disconnected();

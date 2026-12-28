@@ -521,3 +521,25 @@ test('airplane mode switches a cloud voice to an installed Spanish voice and bac
   audio.speak('Un minuto.');
   assert.equal(speech.last.voice,remote);
 });
+
+test('the device voice test uses only local Spanish, even online or when the list changes',async t=>{
+  const {audio,speech}=await fixture(t);
+  const cloud={name:'Bogotá',lang:'es-CO',localService:false};
+  const other={name:'French',lang:'fr-FR',localService:true};
+  const local={name:'México',lang:'ES_mx',localService:true};
+  speech.getVoices=()=>[other,cloud];
+  let failed=0;
+  const options={localOnly:true,onError:()=>failed++};
+  audio.speak('Hola','normal',options);
+  assert.equal(speech.last,undefined);
+  assert.equal(failed,1);
+  speech.getVoices=()=>[other,cloud,local];
+  audio.speak('Hola','normal',options);
+  assert.equal(speech.last.voice,local);
+  speech.last.onerror({error:'network'});
+  assert.equal(failed,2);
+  audio.speak('Buenas');
+  assert.equal(speech.last.voice,cloud);
+  speech.getVoices=()=>{throw Error('blocked')};
+  assert.equal(audio.spanishVoice(true),null);
+});

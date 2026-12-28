@@ -426,31 +426,38 @@ if (typeof document !== 'undefined') document.addEventListener('visibilitychange
 // ---------- Voice ----------
 const RATES = { lent: 0.6, normal: 0.92, natif: 1.2 };
 let voice = null;
-export function pickVoice() {
-  if (!('speechSynthesis' in browser)) return null;
-  const all = browser.speechSynthesis.getVoices();
-  const vs = browser.navigator?.onLine===false ? all.filter(v=>v.localService) : all;
-  voice=null;
-  const pref = ['es-CO', 'es-419', 'es-US', 'es-MX', 'es-AR', 'es'];
-  for (const p of pref) {
-    const v = vs.find((x) => x.lang.replace('_', '-').startsWith(p));
-    if (v) { voice = v; return v; }
+export function spanishVoice(localOnly=false) {
+  let voices;
+  try{voices=browser.speechSynthesis?.getVoices() || [];}catch{return null;}
+  const vs=voices.filter(v=>!localOnly || v.localService===true);
+  for(const lang of ['es-co','es-419','es-us','es-mx','es-ar','es']){
+    const v=vs.find(item=>{
+      const code=item.lang?.replaceAll('_','-').toLowerCase();
+      return code===lang || code?.startsWith(lang+'-');
+    });
+    if(v)return v;
   }
   return null;
 }
-if ('speechSynthesis' in browser) { pickVoice(); browser.speechSynthesis.onvoiceschanged = pickVoice; }
-export const hasVoice = () => 'speechSynthesis' in browser;
+export function pickVoice(){
+  voice=spanishVoice(browser.navigator?.onLine===false);
+  return voice;
+}
+if(browser.speechSynthesis){pickVoice();browser.speechSynthesis.onvoiceschanged=pickVoice;}
+export const hasVoice = () => !!browser.speechSynthesis && typeof SpeechSynthesisUtterance!=='undefined';
 export function voiceName() { return voice ? `${voice.name} (${voice.lang})` : 'voix espagnole par défaut'; }
 
-export function speak(texts, rate = 'normal') {
+export function speak(texts, rate = 'normal', {localOnly=false,onError}={}) {
   if (!hasVoice() || mic || hidden()) return;
-  pickVoice();
+  const selected=localOnly?spanishVoice(true):pickVoice();
+  if(localOnly && !selected){onError?.();return;}
   prepareSpeech();
   browser.speechSynthesis.cancel();
   [].concat(texts).forEach((t) => {
     const u = new SpeechSynthesisUtterance(t);
-    u.lang = voice ? voice.lang : 'es-CO';
-    if (voice) u.voice = voice;
+    u.lang = selected ? selected.lang.replaceAll('_','-') : 'es-CO';
+    if (selected) u.voice = selected;
+    if(onError)u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))onError()};
     u.rate = RATES[rate] || 0.92;
     browser.speechSynthesis.speak(u);
   });

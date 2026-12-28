@@ -1,5 +1,18 @@
 # Take Ruleta offline
 
+## Voice and microphone · 1.80.0
+
+Open **Réglages → Hors ligne** or search for *micro hors ligne*. The course, spoken examples and dictation use three independent resources. The course can be complete without either speech service.
+
+1. **Écouter l’espagnol** checks the browser’s list of local Spanish voices. Tap **Écouter un exemple**. If none is visible, install a Spanish voice in the device settings and return. Ruleta cannot install system voices itself. In airplane mode the lesson selects a local Spanish voice, preferring Colombia. A device can hide its voices or report one as local even when its data still needs downloading. Confirm the sound by ear.
+2. **Dicter mes réponses** checks the language you select. Use **Activer la dictée hors ligne** on Wi-Fi when offered. The browser can require a separate permission and language pack. Try **Tester le micro**, say the displayed phrase and check what was heard. A pack check alone does not test access to the microphone. The trial has no effect on your score.
+3. If the browser cannot confirm on-device dictation, try the phone’s own keyboard microphone in the practice field. Add the Spanish keyboard in system settings. If dictation works there you can use that keyboard in text answers. This does not establish browser microphone support. Typing works independently.
+4. Repeat with Wi-Fi off in airplane mode, including a real dialogue after reopening the icon. Check French or English separately for exercises that ask for responses in those languages.
+
+The site checks only the browser's speech capabilities. A device check never installs anything or records audio. The explicit local mic test requires on-device processing and displays its result temporarily. Regular lessons request on-device recognition when the browser reports offline and exposes that control. The browser may still rely on network services for normal online sessions or on older implementations. The phone's keyboard uses its own privacy settings. Test by disconnecting before a trip.
+
+References for maintainers · [language pack checks](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition/available_static), [activation and download](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition/install_static), [Apple speech settings](https://support.apple.com/fr-ca/guide/iphone/iph96b214f0/ios), [Android voices](https://support.google.com/accessibility/android/answer/6006983?hl=fr).
+
 ## Recovery and sharing · 1.79.1
 
 1. Protect the working course before switching releases. Reject incorrect contents even on a successful HTTP status. Test an interrupted install, a stale module, a missing startup file and retry.

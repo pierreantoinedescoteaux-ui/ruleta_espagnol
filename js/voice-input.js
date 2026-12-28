@@ -1,5 +1,5 @@
 import { spokenNumber } from './quantities.js';
-import { canAutoListen, captureAnswer, micButton, playingSpeech } from './mic.js';
+import { canAutoListen, captureAnswer, micButton, offlineMicTip, playingSpeech } from './mic.js';
 import { load } from './store.js';
 import { setMicActive } from './audio.js';
 
@@ -136,6 +136,7 @@ export function voiceInput(container, onTranscript, lang = 'es', auto = true, {q
       fail(error) {
         if (error==='interrupted') return pause();
         if (error==='no-speech') return pause(retry);
+        if (error==='local-unavailable' || (error==='network' && window.navigator?.onLine===false)) return pause(offlineMicTip);
         if (['not-allowed', 'service-not-allowed', 'NotAllowedError'].includes(error)) {
           denied = true;
           window.dispatchEvent(new Event('mic-denied'));

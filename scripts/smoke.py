@@ -6319,7 +6319,107 @@ def offline_progress(page,url):
     assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).xp")==171
 
 
-CHECKS = [offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def offline_speech(page,url):
+    # A phone with a remote Colombian voice, then a local Mexican voice.
+    # Never download a real model, open a real mic or send an utterance.
+    page.set_viewport_size({'width':320,'height':700})
+    page.add_init_script("""(()=>{
+      window.installs=0; window.captures=0; window.packState='downloadable';
+      window.voiceList=[{lang:'es-CO',name:'Bogotá',localService:false}];
+      speechSynthesis.getVoices=()=>voiceList;
+      speechSynthesis.speak=u=>{window.lastVoice=u.voice.name;window.lastSample=u};
+      window.SpeechSynthesisUtterance=class{constructor(text){this.text=text}};
+      window.SpeechRecognition=class {
+        processLocally=false;
+        static async available({langs,processLocally}){
+          if(!processLocally)throw Error('Expected local query');
+          if(langs[0]==='fr-CA')return 'available';
+          if(langs[0].startsWith('en'))throw Error('blocked');
+          return langs[0]==='es-MX'?window.packState:'unavailable';
+        }
+        static async install({langs,processLocally}){
+          if(!processLocally || langs[0]!=='es-MX')return false;
+          if(++window.installs===1)throw Error('cancelled');
+          window.packState='available';
+          return true;
+        }
+        start(){window.captures++;window.rec=this}
+        abort(){window.rec=null}
+      };
+    })()""")
+    page.goto(url)
+    page.click('#app-search')
+    page.fill('#global-query','micro hors ligne')
+    page.locator('#search-content button').first.click()
+    page.wait_for_selector('#pack-install')
+    assert 'Aucune voix' in page.inner_text('#device-voice')
+    assert page.is_hidden('#device-play')
+    assert page.evaluate('installs===0 && captures===0')
+    page.evaluate("""()=>{
+      voiceList.push({lang:'es-MX',name:'México',localService:true});
+      speechSynthesis.dispatchEvent(new Event('voiceschanged'));
+    }""")
+    page.click('#device-play')
+    assert page.evaluate('lastVoice')=='México'
+    page.evaluate("()=>{lastSample.onerror({error:'voice-unavailable'});window.dispatchEvent(new Event('focus'))}")
+    assert 'impossible' in page.inner_text('#device-voice')
+    page.click('#device-play')
+    assert 'México' in page.inner_text('#device-voice')
+    page.click('#pack-install')
+    page.wait_for_selector('#keyboard-test')
+    assert 'interrompue' in page.inner_text('#pack-result')
+    page.click('#pack-install')
+    page.wait_for_selector('#pack-test')
+    assert page.evaluate('installs===2 && captures===0')
+    assert 'es-MX' in page.inner_text('#pack-status')
+    before=page.evaluate("localStorage.getItem('ruleta.v1')")
+    page.click('#pack-test')
+    assert page.evaluate("rec.processLocally && rec.lang==='es-MX'")
+    page.evaluate("()=>{rec.onerror({error:'service-not-allowed'});window.dispatchEvent(new Event('focus'))}")
+    page.wait_for_selector('#keyboard-test')
+    assert 'ne fonctionne pas' in page.inner_text('#pack-result')
+    page.click('#pack-test')
+    page.evaluate("rec.onresult({results:[[{transcript:'hola'}]]})")
+    assert 'hola' in page.inner_text('#pack-result')
+    assert page.is_hidden('#keyboard-test')
+    assert page.evaluate('!rec')
+    page.evaluate("()=>{window.packState='downloading';window.dispatchEvent(new Event('focus'))}")
+    page.wait_for_selector('#pack-recheck')
+    page.evaluate("window.packState='available'")
+    page.click('#pack-recheck')
+    page.wait_for_selector('#pack-test')
+    page.select_option('#pack-language','fr-CA')
+    page.click('#pack-test')
+    assert page.evaluate("rec.processLocally && rec.lang==='fr-CA'")
+    page.click('#offline-kit summary')
+    page.wait_for_function('!window.rec')
+    page.click('#offline-kit summary')
+    page.select_option('#pack-language','en-US')
+    page.wait_for_selector('#dictation-trial')
+    page.fill('#dictation-trial','private example')
+    assert 'ne confirme pas' in page.inner_text('#pack-status')
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.click('#offline-kit summary')
+    page.wait_for_function("document.getElementById('dictation-trial').value===''")
+    assert page.evaluate("localStorage.getItem('ruleta.v1')")==before
+    # Offline dictation must also be used in real lessons after a fresh launch.
+    page.click('#offline-kit summary')
+    page.click('#offline-action')
+    page.wait_for_selector('#offline-kit[data-state=ready]',timeout=45000)
+    page.context.set_offline(True)
+    page.goto(url+'#situations/gym')
+    page.evaluate("window.packState='available'")
+    page.click('[data-mode=talk]')
+    if not page.evaluate("!!window.rec"):
+        page.click('.dialogue .voice-input button')
+    page.wait_for_function('!!window.rec')
+    assert page.evaluate("rec.processLocally && rec.lang==='es-MX'")
+    page.evaluate("rec.onresult({results:[[{transcript:'Hoy voy a correr.'}]]})")
+    page.click('.dialogue .next')
+    assert '2/4' in page.inner_text('.dialogue h2')
+
+
+CHECKS = [offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

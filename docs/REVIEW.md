@@ -413,3 +413,8 @@ Each request counts once. Live means available in the installed release. Preview
 
 - **R220 · Live · Verify a download** — Check Hors ligne → Vérifier before a trip. Reject missing, mixed or damaged files, repair them online and confirm a failed upgrade leaves the previous course playable.
 - **R221 · Live · Protect progress** — If saving fails, export the open session before closing. Retry after freeing space. An older tab must leave a newer save intact, including a backup imported offline.
+
+## Voice readiness · 1.80.0
+
+- **R222 · Preview · Listen offline** — In Réglages → Hors ligne, check for an installed Spanish voice. If needed follow the device guidance, return and play the example. Confirm you hear it in airplane mode.
+- **R223 · Preview · Dictate offline** — Check the language under Dicter mes réponses. Where supported activate the pack and try the microphone. Otherwise try the phone keyboard in airplane mode, then test a dialogue. Voice tests should leave practice scores unchanged.

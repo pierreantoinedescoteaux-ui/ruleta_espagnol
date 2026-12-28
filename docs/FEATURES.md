@@ -427,3 +427,8 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 
 - R220. Verify release contents and script types on installation, explicit verification and repair. After a broken download, keep the previous version usable. Recover from a missing launch route.
 - R221. Prevent an older window or a failed read from overwriting a saved profile. Warn immediately on write failure and allow export and retry without regrading.
+
+## Voice readiness · 1.80.0
+
+- R222. Keep course readiness separate from device speech. Use an installed Spanish voice for the sample and offline lessons. Recheck the voice list on return, show device instructions when missing and keep online Colombian preference.
+- R223. Detect local recognition per language. Request installation and microphone access only on the corresponding explicit action in the checker. Handle unavailable, rejected, pending and unverified checks. Cancel tests on exit, keep rehearsal out of saved data, use local recognition for offline lessons on compatible browsers and preserve typed answers.

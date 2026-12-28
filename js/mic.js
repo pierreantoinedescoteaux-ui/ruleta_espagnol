@@ -1,3 +1,4 @@
+import { checkPack } from './speech-packs.js';
 // A URL, including a direct link into an exercise, is not a gesture.
 // Older browsers without userActivation use trusted in-page actions.
 let interacted = false;
@@ -47,10 +48,13 @@ function utterance(parts) {
 
 // One answer can span a short pause, but cannot continue into a different
 // question. A few browsers end before the learner has even begun speaking.
-export function captureAnswer({Recognition, lang, usable, canRetry, submit, fail, quick, settleMs}) {
+export function captureAnswer({Recognition, lang, usable, canRetry, submit, fail, quick, settleMs, localLang}) {
   const parts = [];
   const backoff = [300, 850, 1700, 2400];
   let current, restart, settle, watchdog, idle, stopped = false;
+  // Pin the recognition mode for the entire turn, including automatic retries.
+  const offline=window.navigator?.onLine===false;
+  let deviceLang=localLang;
   let started, retries = 0, speaking = false, resumed = false;
   function abort() {
     if (stopped) return;
@@ -94,7 +98,12 @@ export function captureAnswer({Recognition, lang, usable, canRetry, submit, fail
     started ??= Date.now();
     try {
       const session = current = new Recognition();
-      session.lang = lang;
+      if(deviceLang || (offline && 'processLocally' in session)){
+        if(!('processLocally' in session))return fail('local-unavailable');
+        session.processLocally=true;
+        if(!session.processLocally)return fail('local-unavailable');
+      }
+      session.lang = deviceLang || lang;
       session.continuous = true;
       session.interimResults = true;
       session.maxAlternatives = 3;
@@ -149,15 +158,25 @@ export function captureAnswer({Recognition, lang, usable, canRetry, submit, fail
         restart = setTimeout(start, Math.min(remaining,backoff[retries++]));
       }
       session.onend = () => ended();
-      session.onerror = event => ended(event.error);
+      session.onerror = event => ended(session.processLocally &&
+        ['service-not-allowed','language-not-supported','network'].includes(event.error)
+          ? 'local-unavailable' : event.error);
       session.start();
     } catch (error) { failed(error.name); }
   }
   return {abort, start() {
     watchdog = setInterval(live, 150);
-    start();
+    if(offline && !deviceLang && typeof Recognition.available==='function'){
+      checkPack(Recognition,lang).then(pack=>{
+        if(!live())return;
+        if(pack.state==='available')deviceLang=pack.lang;
+        start();
+      });
+    }else start();
   }};
 }
+
+export const offlineMicTip='Dictée hors ligne indisponible. Utilise le clavier ou vérifie Réglages → Hors ligne.';
 
 // Each tap owns its recognition instance. Late events from an old turn are ignored.
 export function setupMic(onResult, activeChanged = () => {}, replyDelay) {
@@ -229,6 +248,7 @@ export function setupMic(onResult, activeChanged = () => {}, replyDelay) {
 
   const retry = 'Je n’ai pas compris. Réessaie ou vérifie ta réponse toi-même.';
   const errors = {
+    'local-unavailable': offlineMicTip,
     'not-allowed': 'Accès au micro refusé. Autorise-le dans ton navigateur ou vérifie ta réponse toi-même.',
     'service-not-allowed': 'Transcription bloquée. Vérifie ta réponse toi-même.',
     'audio-capture': 'Micro indisponible. Vérifie ta réponse toi-même.',
@@ -255,6 +275,7 @@ export function setupMic(onResult, activeChanged = () => {}, replyDelay) {
           denied = true;
           window.dispatchEvent?.(new Event('mic-denied'));
         }
+        if(error==='network' && window.navigator?.onLine===false)return clear(offlineMicTip);
         clear(errors[error] || (error==='no-speech' ? retry : errors['audio-capture']));
       },
     });
