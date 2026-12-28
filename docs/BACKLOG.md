@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R220–221 device check** · Verify the [download and backup](OFFLINE.md) from the home-screen icon. Use airplane mode and reopen twice after practice. Confirm that an export reaches Files. Keep one active tab. Simultaneous writes cannot be merged safely without a separate synchronization design.
+
 **R219 phone check** · [Offline installation](OFFLINE.md). Verify a relaunch from the installed icon in airplane mode after the readiness check. Try a downloaded Spanish voice and a typed answer. The 1.78.0 loading stall led to a local-first launch and explicit readiness in 1.79.0. Keep physical-phone behavior open.
 
 **R216–218 follow-up** · [Conversation choices and related words](DIALOGUE-EXPANSION.md). On a phone try transport with *autobús*, a higher-tier elective in Heure et durée and a second topic. Save false negatives and any accepted opposite with that exact prompt. Check repetition of the same structure across domains. Evaluate specialised information gaps for weather and introductions before copying choices into the 19 remaining topics. À la salle de sport, Émotions and Faire connaissance à Cali still offer only one option in at least one medal. Four broad collections have no dedicated scenarios. Three eligible vocabulary cards still lack related suggestions. Keep unrelated links out.

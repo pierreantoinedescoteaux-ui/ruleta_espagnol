@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.79.1 · R220–221** · [Offline recovery and sharing](OFFLINE.md). Verify on a real installed phone. Keep the small trial local. Revisit optional recovery when switching phones or restoring without a file becomes a learner need.
+
 **1.79.0 · R219** · [Complete offline package](OFFLINE.md). Verify installation, relaunch and downloaded Spanish voices on a phone. Preserve the ordinary URL for friends, device-local saves and the existing release workflow.
 
 **1.78.0 · R216–218** · [Several conversation goals per medal](DIALOGUE-EXPANSION.md). Compare preference, clarification and backup decisions with the older specialist exchanges. Test whether the plots feel distinct on repeated use. Check if the reviewed alternatives cover the phrases the learner actually says.

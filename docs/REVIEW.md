@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.79.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.79.1](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -411,5 +411,5 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Offline recovery · 1.79.1
 
-- **R220 · Preview · Verify a download** — Check Hors ligne → Vérifier before a trip. Reject missing, mixed or damaged files, repair them online and confirm a failed upgrade leaves the previous course playable.
-- **R221 · Preview · Protect progress** — If saving fails, export the open session before closing. Retry after freeing space. An older tab must leave a newer save intact, including a backup imported offline.
+- **R220 · Live · Verify a download** — Check Hors ligne → Vérifier before a trip. Reject missing, mixed or damaged files, repair them online and confirm a failed upgrade leaves the previous course playable.
+- **R221 · Live · Protect progress** — If saving fails, export the open session before closing. Retry after freeing space. An older tab must leave a newer save intact, including a backup imported offline.

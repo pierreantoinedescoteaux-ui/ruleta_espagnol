@@ -1,6 +1,8 @@
 # Resume Ruleta
 
-**[Rumbo 1.79.0 · offline installation](OFFLINE.md)** · App `0a312a1`. [R219](REVIEW.md#offline-installation--1790). All 168 Node suites and 106 mobile flows passed in the [full run](test-runs/2026-12-28T165351Z-full.md). Reopen the installed icon online and wait for Réglages → Hors ligne → Prêt hors ligne before travelling. Check actual device installation and voice availability. Continue with the conversation priorities below.
+**Rumbo 1.79.1 · Offline resilience** · App `2194bfc`. [R220–221](REVIEW.md#offline-recovery--1791). The [full run](test-runs/2026-12-28T174957Z-full.md) passed all 168 Node suites and 107 Chromium flows. Check physical phone installation, a local backup and reopening from the icon. Use one window at a time. Regenerate integrity metadata with `python3 scripts/offline_integrity.py` after editing packaged files.
+
+**[Previous 1.79.0 · offline installation](OFFLINE.md)** · App `0a312a1`. [R219](REVIEW.md#offline-installation--1790). All 168 Node suites and 106 mobile flows passed in the [full run](test-runs/2026-12-28T165351Z-full.md). Reopen the installed icon online and wait for Réglages → Hors ligne → Prêt hors ligne before travelling. Check actual device installation and voice availability. Continue with the conversation priorities below.
 
 **[Previous 1.78.0 · conversation choices](DIALOGUE-EXPANSION.md)** · App `1b37630`. [R216–218](REVIEW.md#conversation-choices-and-related-vocabulary--1780). [Full run](test-runs/2026-12-27T213842Z-full.md) passed 270 of 272 suites and flows. The [focused run](test-runs/2026-12-27T214030Z-focused.md) passed 29 of 29 on the same app fingerprint after updating the specialist count and waiting for history restoration. All 167 Node suites and 105 mobile flows have a pass. Three local offline upgrades from 1.77.1 worked with the first load complete. Disconnecting during load timed out twice.
 

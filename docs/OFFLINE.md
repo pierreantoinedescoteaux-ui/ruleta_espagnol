@@ -1,6 +1,18 @@
 # Take Ruleta offline
 
-## Plan for 1.79.0
+## Recovery and sharing · 1.79.1
+
+1. Protect the working course before switching releases. Reject incorrect contents even on a successful HTTP status. Test an interrupted install, a stale module, a missing startup file and retry.
+2. Protect the local profile before writing. Handle blocked reads, malformed data, full storage and an older window. Test retry and export without awarding a second grade.
+3. Check the same version on Chromium and WebKit with isolated learners. Keep installed-device checks separate.
+
+**Before travel** · Open the installed icon with Internet. In Réglages → Hors ligne, tap Vérifier and wait for ✓ Prêt hors ligne. If needed tap Réparer. If launch itself fails, reconnect and tap Réessayer. Keep a private copy from Réglages → Sauvegarde → Exporter outside the browser. Avoid clearing website data to fix an installation.
+
+**If saving fails** · Export the current session from the warning before leaving. For lack of space, free space elsewhere and retry. The export contains the session currently open, which can differ from the last save. A conflict means another window changed that save. Keep both copies separately if needed. Reopen to load the last saved version. Import replaces progress and does not merge it. A damaged or blocked profile is protected from normal writes.
+
+**Sharing decision** · For a small trial send only the public URL. Separate phones or browser profiles have separate local progress. Two tabs in the same profile share one save. Use one at a time. The app checks the previously read value before writing, then listens for changes made by other windows. Local storage does not provide a transaction across windows. Simultaneous writers can still displace one session. Avoid editing on two tabs even when offline. Consider optional account-backed recovery once learners need a restore after device loss or continuity across devices. Offline practice must keep working without sign-in. Any future sync needs a conflict policy for simultaneous offline changes and must never upload a notebook by default.
+
+## Original plan for 1.79.0
 
 1. Keep the installable website, public link and device storage. No accounts or native build. The previous release tried every request online before falling back to cache. It could install without the 3D library. Two earlier abrupt disconnects timed out.
 2. Download the complete version as one package in the browser. Serve the verified copy locally, keep the previous working release on a failed update and let missing files be repaired. Leave external links and unrelated requests alone.
@@ -22,9 +34,18 @@ Share [the ordinary Ruleta link](https://pierreantoinedescoteaux-ui.github.io/ru
 
 The same static HTML, CSS, modules and assets run online and offline. There is one published installation URL. Each release still needs a new version in the worker and UI. Add new local assets to the worker inventory. Run the existing checkpoint and acceptance tools. Preview cache names and site scope separate builds. On an HTTP loopback development server use the explicit download button when testing offline, so local changes normally remain immediately visible.
 
-Rumbo 1.79.0 has about 13 MB of local files and 370 cache entries including the launch routes. The script checks the inventory against the filesystem. At runtime the active service worker checks cached URLs, not file hashes or a hardware guarantee. Installation fetches the full set with fresh requests before replacing the worker. An unsuccessful update leaves the last successful copy available. The current worker serves only package URLs from its own cache. Unknown URLs, writes and external links pass through. Progress and user exports stay separate from course content.
+Rumbo 1.79.0 has about 13 MB of local files and 370 cache entries including the launch routes. The script checks the inventory against the filesystem. Since 1.79.1, run `python3 scripts/offline_integrity.py` after changing any packaged file, including index.html, before acceptance. The checkpoint rejects stale hashes. Preview staging recalculates them after renaming the save key. The browser checks the release bytes on installation and repair. Opening Hors ligne or tapping Vérifier reads the cached responses in small batches and checks their SHA-256 and web script, page and stylesheet types. Background startup uses a lightweight file inventory. A missing page can use its equivalent launch URL. Missing assets can recover through a validated network response from the same release. An unavailable older asset may require waiting for the entire next release to download. Installation fetches the full set with fresh requests before replacing the worker. An unsuccessful update leaves the last successful copy available. The current worker serves only package URLs from its own cache. Unknown URLs, writes and external links pass through. Progress and user exports stay separate from course content.
 
-## Evidence
+## Recovery evidence · 1.79.1
+
+- Published app `2194bfc`. All 16 changed public responses matched the release. A fresh 412 × 915 Chromium profile cached all 370 entries from the public link. It passed offline reload, flag persistence, dictionary and scenario checks, then reopened a new tab offline and answered a dialogue from the map.
+
+- An independent reviewer reproduced the old silent overwrite using two windows and a synthetic 171 XP backup. An old window then saved a preference with zero XP. On the new release the save remains at 171 XP, a conflict warning opens and a private export is available. With a simultaneous write in two Chromium windows, the losing window was warned. A separate browser profile started at zero. The test does not guarantee atomic writes or automatic recovery of a closed window.
+- Forcing a quota error left the last save intact. Export included the pending change and retry succeeded without regrading. Blocking reads left an existing synthetic 171 XP save untouched. A malformed profile stayed intact until an explicit 128 XP import restored it. Clearing a profile while the app was open prevented the old tab from silently repopulating it.
+- The reviewer also reproduced a false-ready state on HTTP 200 with an HTML page instead of a module. Local fault injection on the release rejected stale JavaScript at HTTP 200, kept 1.79.0 playable offline and installed 1.79.1 after retry. A deliberately damaged startup script opened the recovery prompt, which restored it on reconnect. Upgrading retained the 20 Bronze cards and evidence. WebKit with a simulated iPhone profile opened a dialogue with the server stopped and kept the selected lesson length.
+- The [initial run](test-runs/2026-12-28T173043Z-full.md) exposed two redundant warnings on failed draft submissions and one test clearing storage after startup. Rechecked [local rollback](test-runs/2026-12-28T172417Z-focused.md) and [fresh learner setup](test-runs/2026-12-28T172234Z-focused.md). The [final run](test-runs/2026-12-28T174957Z-full.md) passed all 275 suites and flows. These tests use isolated profiles. Real storage eviction and physical phone installation remain device checks.
+
+## Installation evidence · 1.79.0
 
 - [Offline regression tests](../tests/offline.test.mjs) cover interrupted installation, activation, launch routes, missing files, partial repair, scoped caches and unrelated requests. [Mobile flow](../scripts/smoke.py) searches for the setting, removes and restores the 3D library in a synthetic profile, disconnects, reopens through a link with a query, checks content and settings, then starts a conversation.
 - In an independent French-language mobile simulation, interrupting the download gave an incomplete status. Reconnecting restored the package. The learner could close the tab, reopen offline, answer *elle → ella* and recover the 1/20 session. The review prompted the search shortcut and a fix for unsolicited HTTP development installs after reconnecting.
