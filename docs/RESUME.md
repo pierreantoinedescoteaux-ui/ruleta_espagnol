@@ -1,6 +1,6 @@
 # Resume Ruleta
 
-**R230 · Awaiting storage choice** · See [personal cloud backup](OFFLINE.md#personal-cloud-backup--r230--proposal). Manual file export and restore verified locally from 1.81.0 to both 1.81.0 and 1.84.0 using a synthetic profile. No change to app code or storage. Keep private files off GitHub.
+**R230 · Hands-free backup required** · Answer 1 recorded. Provider and setup remain open. See [personal cloud backup](OFFLINE.md#personal-cloud-backup--r230--proposal). Manual file export and restore verified locally from 1.81.0 to both 1.81.0 and 1.84.0 using a synthetic profile. No change to app code or storage. Keep private files off GitHub.
 
 **Local preview 1.84.0 · [R227–229](GOALS.md#daily-calendar--local-preview-1840)** · App `ecd8d55`. [Full run](test-runs/2026-12-28T223241Z-full.md) passed 172 Node suites and 113 mobile Chromium flows. Independent review verified the new start, overdue status and deadline fix. WebKit reopened offline across a simulated year boundary. Next try a real early finish on a phone. Check tomorrow’s badge and actual streak separately, then change the deadline and verify today’s completed list. Older plans begin recording specific assignments on the next qualifying success. Public 1.81.0 remains unchanged. Keep R225 open for learner feedback.
 

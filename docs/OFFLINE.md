@@ -95,6 +95,10 @@ A local mobile Chromium check exported a synthetic profile from release revision
 
 1. Which would you prefer for Ruleta — **A. Automatic Google Drive backups** after a one-time connection, **B. A weekly reminder to save to iCloud Drive** with a tap to start the export, or **C. Another private cloud provider**?
 
+**Answer received for 1.** Backups must run automatically without learner action. A weekly export reminder fails this requirement. The provider, initial connection and permission for a separate service are still open. No account is connected and the interview remains open.
+
+**Feasibility check.** The static app has no cloud authorization or private server. [Google’s browser token flow](https://developers.google.com/identity/oauth2/web/guides/use-token-model) requires a user gesture to obtain a new token after expiry. The [server flow](https://developers.google.com/identity/oauth2/web/guides/use-code-model) handles refresh credentials on a backend after initial consent. This changes the original estimate for Google Drive and would require revisiting the project’s no-backend rule. A connected assistant cannot grant the phone access. Verify any proposed route beyond token expiry, when returning after offline practice, and after a restart. Avoid relying on a closed iPhone web app waking up at a specific time.
+
 ### Proposed acceptance criteria
 
 Keep a single device as the source of progress. For automatic backups, request permission only for app data and provide disconnect. Upload a changed save when Ruleta is open and online, at most once daily by default. Retry interrupted saves on the next connected visit. Keep multiple dated restore points. Show the last verified upload and any action required in Réglages. An offline day, storage failure or empty new installation must never overwrite the only good save. Validate the file before an explicit restore, then check the restored state after reload. Keep credentials out of progress exports and keep private data and secrets out of the release. A reminder must distinguish requesting an export from verifying a cloud save. No account system or two-way merge is required.
