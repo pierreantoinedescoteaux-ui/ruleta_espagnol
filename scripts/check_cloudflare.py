@@ -3,6 +3,11 @@ No live OAuth client, Google script, learner data or remote backend is used.
 """
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from subprocess import Popen
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from functools import partial
+from shutil import copy2, copytree
+from offline_integrity import refresh
 import re
 import sys
 from threading import Thread
@@ -40,16 +45,6 @@ class Handler(SimpleHTTPRequestHandler):
     def log_message(self,*args):
         pass
 
-    def do_GET(self):
-        if self.path!='/js/cloud-config.js':
-            return super().do_GET()
-        data=CONFIG.encode()
-        self.send_response(200)
-        self.send_header('Content-type','text/javascript')
-        self.send_header('Content-length',str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
-
 def sign_in(p,name='alice'):
     p.click('#cloud-google')
     p.locator('#cloud-gis button',has_text=name).click()
@@ -65,6 +60,52 @@ def save(p,xp):
         const {load,save}=await import('./js/store.js');
         const s=load();s.xp=xp;if(!save(s))throw Error('Write failed');
     }""",xp)
+
+def check_installed(browser):
+    # The service worker must be able to serve the configured release offline.
+    # The browser's real cache and IndexedDB survive both offline navigations.
+    callbacks=[]
+    class Installed:
+        def new_page(self,**opts):
+            opts['service_workers']='allow'
+            page=browser.new_context(**opts).new_page()
+            def fake(route):
+                callbacks.append(1)
+                route.fulfill(status=200,content_type='application/javascript',body=BUTTON)
+            page.context.route(GIS,fake)
+            return page
+
+    page=learner(Installed(),URL,260)
+    page.evaluate("navigator.serviceWorker.register('sw.js').then(()=>true)")
+    page.wait_for_function('!!navigator.serviceWorker.controller',timeout=90000)
+    page.wait_for_function("document.querySelector('#offline-kit').dataset.state==='ready'",timeout=90000)
+    sign_in(page)
+    status(page,'Activer')
+    page.click('#cloud-keep')
+    status(page,'À jour')
+    page.context.set_offline(True)
+    page.reload()
+    save(page,350)
+    status(page,'en attente')
+    page.reload()
+    assert page.evaluate("JSON.parse(localStorage.getItem('ruleta.v1')).xp===350")
+    page.context.set_offline(False)
+    status(page,'À jour')
+    open_panel(page)
+    page.click('#cloud-history summary')
+    assert '350 XP' in page.locator('#cloud-list button').first.text_content()
+    assert len(callbacks)==1
+    print('Installed course, two offline reloads and automatic save after reconnect passed')
+
+def test_server(temp):
+    app=Path(temp)
+    for folder in ('assets','js','css','vendor'):
+        copytree(folder,app/folder)
+    for name in ('index.html','sw.js','manifest.webmanifest'):
+        copy2(name,app/name)
+    (app/'js/cloud-config.js').write_text(CONFIG)
+    refresh(app)
+    return ThreadingHTTPServer(('127.0.0.1',8790),partial(Handler,directory=app))
 
 def check(browser):
     requests=[]
@@ -220,7 +261,7 @@ def check(browser):
     print('A manual file import pauses previous upload consent across reloads')
 
 if __name__=='__main__':
-    with ThreadingHTTPServer(('127.0.0.1',8790),Handler) as server,sync_playwright() as w:
+    with TemporaryDirectory() as temp, test_server(temp) as server, sync_playwright() as w:
         Thread(target=server.serve_forever,daemon=True).start()
         worker=Popen(['node','worker/dev.mjs'])
         try:
@@ -237,7 +278,10 @@ if __name__=='__main__':
             browser=(w.webkit.launch(executable_path=w.webkit.executable_path) if '--webkit' in sys.argv
                      else w.chromium.launch(executable_path=which('chromium')))
             try:
-                check(browser)
+                if '--installed' in sys.argv:
+                    check_installed(browser)
+                else:
+                    check(browser)
             finally:
                 browser.close()
         finally:

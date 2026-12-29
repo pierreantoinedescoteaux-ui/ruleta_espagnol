@@ -1,6 +1,6 @@
 # Ruleta backlog
 
-**R230 · Partial** · [Connect a dedicated Firebase project](CLOUD-BACKUP.md) and verify Google authentication and recovery on the installed phone. Keep the fallback export. Before wider access, check quotas, privacy, deletion, account isolation and orphan cleanup.
+**R230 · Partial** · [Complete Cloudflare activation](CLOUD-BACKUP.md) with a real Google client, private allowlist and an owner-selected workers.dev name. Confirm free tier, isolation, revocation, offline save and explicit recovery on disposable progress before opening access. Preserve file export. Test a real installed iPhone. Keep [learning experiments](NEXT-SPRINT.md) separate.
 
 **R227–229 phone check** · Once the [daily calendar](GOALS.md#daily-calendar--local-preview-1840) is on the device, finish today, advance one lesson and open tomorrow. Verify each assigned date and the practice outline. Reopen the installed app offline the next day, check the regular path if already done, then extend the deadline. Preserve the earned day. Confirm the star animation with Reduce Motion on and off.
 
@@ -12,7 +12,7 @@
 
 **R219 phone check** · [Offline installation](OFFLINE.md). Verify a relaunch from the installed icon in airplane mode after the readiness check. Try a downloaded Spanish voice and a typed answer. The 1.78.0 loading stall led to a local-first launch and explicit readiness in 1.79.0. Keep physical-phone behavior open.
 
-**R216–218 follow-up** · [Conversation choices and related words](DIALOGUE-EXPANSION.md). On a phone try transport with *autobús*, a higher-tier elective in Heure et durée and a second topic. Save false negatives and any accepted opposite with that exact prompt. Check repetition of the same structure across domains. Evaluate specialised information gaps for weather and introductions before copying choices into the 19 remaining topics. À la salle de sport, Émotions and Faire connaissance à Cali still offer only one option in at least one medal. Four broad collections have no dedicated scenarios. Three eligible vocabulary cards still lack related suggestions. Keep unrelated links out.
+**R216–218 follow-up** · [Conversation choices and related words](DIALOGUE-EXPANSION.md). On a phone try transport with *autobús*, a higher-tier elective in Heure et durée and a second topic. Save false negatives and any accepted opposite with that exact prompt. Check repetition of the same structure across domains. Evaluate specialised information gaps for weather and introductions before copying choices into the 15 remaining topics. À la salle de sport, Émotions and Faire connaissance à Cali still offer only one option in at least one medal. Four broad collections have no dedicated scenarios. Three eligible vocabulary cards still lack related suggestions. Keep unrelated links out.
 
 **R211 follow-up** · Try the flag on a phone with a colour such as *morado*. Hold for the explanation, tap to flag and check it after a later scheduled recall. Observe whether the 3-day default feels useful and whether retiring after 3 successful due recalls is appropriate. Keep the settings reversible.
 

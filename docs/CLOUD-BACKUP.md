@@ -1,6 +1,35 @@
 # Private recovery · R230
 
-**1.85.0 deployed with cloud backup disabled.** The app works without an account. The Firebase adapter is optional and disabled while `firebaseConfig` is null. The emulator tests used synthetic profiles. No production database or phone backup has been verified. Until then use **Réglages → Sauvegarde → Exporter** on the device with the progress and check that the file reached a private destination.
+**Current status** · The published app, 1.85.0, saves locally. The 1.86.0 candidate can use Cloudflare. Its production config stays null. The dedicated Cloudflare Worker has ENABLED set to no, no public route or preview URL, and an empty D1 database. No learner has a verified remote backup from this work. Continue to use **Réglages → Sauvegarde → Exporter** from the installation with the right progress. Store the file privately and verify it reached the destination. Keep the app installed.
+
+## One-time owner setup before activation
+
+1. Use [Google Auth Platform → Clients](https://console.cloud.google.com/auth/clients) and select or create a project for Ruleta. If prompted, complete the brand and support contact. Use the external audience for a personal Gmail test and add the intended tester to the test audience. Create a **Web application** OAuth client.
+2. Add the exact authorized JavaScript origin `https://pierreantoinedescoteaux-ui.github.io` with no path. The app uses [Google Identity Services](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid) in popup mode. It does not request Google Drive permissions. The developer needs the public client ID ending in `.apps.googleusercontent.com`. Keep client secrets, passwords and verification codes private.
+3. In [Cloudflare](https://dash.cloudflare.com/) select **Workers & Pages → ruleta-backup-v1 → Settings → Variables and Secrets**. Add a **Secret** called `ALLOWED_EMAILS` containing the intended Gmail or Google Workspace email. Start with one account. Keep ENABLED set to no. If prompted to register the account's first workers.dev subdomain, choose a public name you want to keep for that account. No paid plan, custom domain or API token is needed. The developer can finish configuring the specific Worker URL after this step.
+4. Follow the [Worker release checks](../worker/README.md). Match the client ID at both ends. Verify account restrictions, sign-out, real Google login and recovery using disposable progress, including an iPhone installation. Only then enable the adapter at the existing Pages origin, regenerate offline hashes and repeat release checks. Do not ship emulator configuration or test identity code.
+
+## What the learner will do after activation
+
+On the iPhone with the correct progress, open **Réglages → Sauvegarde automatique → Afficher la connexion Google**. Use Google, confirm the displayed account and tap **Activer la sauvegarde**. A read-back must complete before **À jour** appears. On a replacement phone sign in with the same account and choose a dated copy. Confirm replacement only after protecting any independent local progress.
+
+- Changed profiles normally save within five minutes while the app is active. A move into the background can prompt an earlier attempt. Offline changes stay local pending reconnect or the next launch. A closed iPhone web app cannot guarantee background uploads.
+- **Sauvegarder maintenant** requests a verified copy. Keep the portable file too. Cloudflare holds the export including the learner's notes, vocabulary, plan and preferences. No voice recordings, authentication credentials or device consent markers are included in the export.
+- An empty installation or a different server revision prompts a choice. Each device has one local learner. There is no cross-device merge. A file import pauses cloud uploads until the user chooses again. Restoring a cloud copy replaces local progress and explicitly resumes backups. No automatic duplicate is made just for restoring.
+- Switching accounts requires fresh consent. Disconnecting leaves the local profile and remote copies intact. A second person should use a separate browser profile. After an extended absence or revoked session the learner must reconnect. Google credentials stay with Google except for the sign-in assertion verified by the Worker. See the [security boundaries](../worker/README.md#security-boundaries).
+- Up to 12 dated versions, including the preceding copy, remain available. The client uses gzip when available. The stored binary limit is 950,000 bytes, before base64. The decoded limit is 16 MiB. Larger files need manual export. A digest checks integrity. The backups are private to the account and authorized administrators, without end-to-end encryption.
+
+## Free usage and rollback
+
+The [Workers free allowance](https://developers.cloudflare.com/workers/platform/limits/) is 100,000 requests per day. [D1 free](https://developers.cloudflare.com/d1/platform/pricing/) includes 100,000 rows written and 5 million rows read per day, with 5 GB across the account. A [single free database](https://developers.cloudflare.com/d1/platform/limits/) has a lower limit of 500 MB. The earlier 85,392-byte sample is about 114 KB in base64. At eleven copies each for 100 learners, bodies alone would use about 125 MB before staging, indexes, history and sessions. A changed backup uses several requests and writes. Monitor actual size, errors and CPU before admitting more people. Quota exhaustion may delay uploads. No billing change was made.
+
+## Candidate checks and limits
+
+Synthetic Google callbacks against a local Worker and D1 passed in mobile Chromium and WebKit. An additional installed-course Chromium check verified a first save, two offline reloads around a changed local score, and automatic read-back with the newer score once online. A simulated upgrade from 1.85.0 to the disconnected 1.86.0 preserved the profile, streak and medal, and launched offline. Real Google popups, mobile Safari storage retention, the live Worker and a physical device restore still need a controlled pilot. The connector could provision and inspect the Worker and database, but subscription details were unavailable. Confirm the free tier before activation. [Reproduction steps](../worker/README.md).
+
+## Previous Firebase evaluation · 1.85.0
+
+The Firebase implementation below is a historical fallback. Do not mix its provider configuration or deployment steps with Cloudflare. No Firebase account was connected.
 
 ## Learner flow after setup
 

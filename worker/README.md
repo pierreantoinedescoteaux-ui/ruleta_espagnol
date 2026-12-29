@@ -10,9 +10,10 @@ npm run build
 cd ..
 python3 -B scripts/check_cloudflare.py
 python3 -B scripts/check_cloudflare.py --webkit
+python3 -B scripts/check_cloudflare.py --installed
 ```
 
-The last two commands need Python Playwright and the appropriate browsers. Run them sequentially. The test service binds only to loopback, with disposable D1 storage, a simulated Google callback and identities. Never deploy dev.mjs, test-server.mjs, *.test.mjs or the static website as the Worker. Only deploy dist/worker.js built from index.js. The test identity implementation is absent from that bundle.
+The last three commands need Python Playwright and the appropriate browsers. Run them sequentially. The installed check generates hashes in a disposable directory and exercises the service worker, two offline reloads and reconnection in Chromium. The test service binds only to loopback, with disposable D1 storage, a simulated Google callback and identities. Never deploy dev.mjs, test-server.mjs, *.test.mjs or the static website as the Worker. Only deploy dist/worker.js built from index.js. The test identity implementation is absent from that bundle.
 
 ## Provisioning and rollback
 

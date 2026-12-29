@@ -95,9 +95,9 @@ A local mobile Chromium check exported a synthetic profile from release revision
 
 1. Which would you prefer for Ruleta — **A. Automatic Google Drive backups** after a one-time connection, **B. A weekly reminder to save to iCloud Drive** with a tap to start the export, or **C. Another private cloud provider**?
 
-**Answer received for 1.** The learner wants automatic backups after setup and asked about Google or Apple login on free hosting. Keep the app local by default. The original Drive and reminder ideas are superseded. Google login identifies a private Firestore history in the [optional Firebase build](CLOUD-BACKUP.md). No production connection yet.
+**Answer received for 1.** The learner wants automatic backups after setup and asked about Google or Apple login on free hosting. Keep the app local by default. The original Drive and reminder ideas are superseded. The [Cloudflare backup candidate](CLOUD-BACKUP.md) uses Google login to identify a private D1 history. The deployed service remains closed while Google setup is outstanding.
 
-**Reason for the choice.** [Drive's browser flow](https://developers.google.com/identity/oauth2/web/guides/use-token-model) requires a user gesture after token expiry. Ruleta can use a persistent Firebase login instead. A phone may suspend the app before an upload finishes. Check the timestamp after reconnecting.
+**Reason for the choice.** [Drive's browser flow](https://developers.google.com/identity/oauth2/web/guides/use-token-model) requires a user gesture after token expiry. Ruleta can use a persistent, revocable session instead. A phone may suspend the app before an upload finishes. Check the timestamp after reconnecting.
 
 ### Acceptance criteria
 
