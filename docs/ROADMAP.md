@@ -1,6 +1,8 @@
 # Ruleta roadmap
 
-**1.87.0 · R234–238** · [Meeting after a run and returning a bag](DECISIONS-187.md) bring dialogue to 50 of 63 subjects. Check whether the learner can resume without losing the time, owner or selected scope. Preserve the [recall setting](REPAIR-187.md) across a break. Follow the [phone queue](BACKLOG.md) before expanding the next thin topic.
+**1.88.0 · R239–241** · [Conversations across the full path](CONVERSATIONS-188.md) cover all 63 main subjects at every medal. Check whether searching in either language leads to the expected exchange and whether a changed answer changes the next question. The next content priority is transfer from recall to conversation. Of 1,226 Bronze placements, 883 currently lead to a sentence. Prioritize situations where the learner can affect a real outcome.
+
+**Previous release 1.87.0 · R234–238** · [Meeting after a run and returning a bag](DECISIONS-187.md) bring dialogue to 50 of 63 subjects. Check whether the learner can resume without losing the time, owner or selected scope. Preserve the [recall setting](REPAIR-187.md) across a break. Follow the [phone queue](BACKLOG.md) before expanding the next thin topic.
 
 **Previous release 1.85.0 · R77, R225–229 and R231–233** · [Private backup](CLOUD-BACKUP.md) awaits Google configuration and release checks. Check [verb practice](LEARNING-TRIAL.md) after returning and try the [four new dialogue topics](CONVERSATION-TRIAL.md). Back should stay on the words menu. Keep help clear of feedback on small screens.
 

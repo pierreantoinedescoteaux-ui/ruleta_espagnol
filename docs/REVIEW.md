@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.81.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.88.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -452,7 +452,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R237 · Preview · Leave and return** — Pause after the first reply. Open Parler, resume, check Échanges précédents and finish. Reopen before viewing the result and check that the last answer has been saved once.
 - **R238 · Preview · Small-screen speaking** — At 320 px open the keyboard, type a correction and open the recap. Verify the submit control, topic score, choices and current task remain reachable.
 
-## Conversations for the full path · 1.88.0
+## Conversations for the full path · R239–241 released with 1.88.0 · phone review pending
 
 - **R239 · Preview · Every topic** — Choose Parler → Toutes les situations. Try an arrival mix-up, identifying a friend or a neighbourhood decision. Check all three medals in every topic and the [recall routes](CONVERSATIONS-188.md).
 - **R240 · Preview · Find an exchange** — Search for « estacionamiento », « hébergement » or « garder une place ». Start a scene directly, leave after answering and return via the same search. Check the filter, prompt and earlier decision.

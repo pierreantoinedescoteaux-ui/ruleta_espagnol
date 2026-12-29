@@ -4,7 +4,9 @@
 
 **R234–238 · Device checks** · After updating in place, resume an Or time correction from Parler and compare the original time. Verify the actual iPhone keyboard, Back and earlier lines. Try the [difficult colours](JOURNEYS-187.md) with two flagged words. With three recalls selected, check a delayed unaided answer after two prior productions, and compare with a lookup. Do not infer real retention from a replay.
 
-**Next independent content work** · Try a new decision for an existing thin medal in [Faire connaissance à Cali, Émotions or À la salle de sport](DECISIONS-187.md). Keep it only if it changes the partner’s reaction, survives blind answers and contradictory controls, and adds a useful route from vocabulary. Keep Décrire une personne as a reserve. Vivre ensemble needs a specific civic situation. Leave grammar-only gaps in contextual practice until they support an independent decision.
+**R239–241 · Device checks** · On an installed phone, open [the parking, concert and stage scenes](CONVERSATIONS-188.md). Repeat one with a natural paraphrase and one with a change of fact. Verify the resumed reply, keyboard and offline return. Record which prompt, answer and turn led to comparison. Device speech and retention remain unmeasured.
+
+**Next independent content work** · Group the 883 sentence routes by conversational need. Look for repeated requests, clarifications and changes of plan where two alternatives really change the response. Measure the gain in exact single-card routes on the same 1,226 placements, keep all prior multi-word drills, and challenge alternatives against changed facts before extending coverage. Keep grammar in a sentence if a conversation adds no useful decision.
 
 **R227–229 phone check** · Once the [daily calendar](GOALS.md#daily-calendar--local-preview-1840) is on the device, finish today, advance one lesson and open tomorrow. Verify each assigned date and the practice outline. Reopen the installed app offline the next day, check the regular path if already done, then extend the deadline. Preserve the earned day. Confirm the star animation with Reduce Motion on and off.
 
