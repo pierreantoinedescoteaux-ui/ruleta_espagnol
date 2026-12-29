@@ -99,6 +99,12 @@ def check(browser):
     status(p,'Activer')
     assert 'put' not in requests and 'commit' not in requests
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    p.context.set_offline(True)
+    p.click('#cloud-keep')
+    status(p,'Connexion nécessaire')
+    assert 'confirme de nouveau' in p.inner_text('#cloud-note')
+    p.context.set_offline(False)
+    assert requests.count('commit')==0
     p.click('#cloud-keep')
     status(p,'À jour')
     assert requests.count('commit')==1
@@ -126,6 +132,12 @@ def check(browser):
     status(new,'Choisis')
     assert not new.is_visible('#cloud-keep')
     assert '350 XP' in new.locator('#cloud-list button').first.inner_text()
+    new.context.set_offline(True)
+    new.locator('#cloud-list button').first.click()
+    status(new,'Connexion nécessaire')
+    assert 'choisis de nouveau' in new.inner_text('#cloud-note')
+    new.context.set_offline(False)
+    assert new.evaluate("JSON.parse(localStorage.getItem('ruleta.v1')||'{}').xp!==350")
     new.locator('#cloud-list button').first.click()
     status(new,'Copie restaurée')
     assert new.evaluate("JSON.parse(localStorage['ruleta.v1']).xp===350")

@@ -130,6 +130,14 @@ export async function mountCloud(restore){
     const owner=account,source=vault,raw=savedProfile();
     const current=()=>owner===account && raw===savedProfile();
     if(!navigator.onLine){
+      // Restore and consent are explicit choices. Only ordinary saves retry.
+      if(action==='restore' || action==='keep'){
+        pending=waiting;
+        report('Connexion nécessaire',action==='restore'
+          ? 'Reconnecte-toi puis choisis de nouveau la copie à restaurer.'
+          : 'Reconnecte-toi puis confirme de nouveau ton choix de sauvegarde.');
+        return;
+      }
       report('Hors ligne · en attente','Reprise automatique à la prochaine connexion.');
       pending=true;return;
     }
