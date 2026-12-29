@@ -97,6 +97,9 @@ function render(v,facts) {
   }
   labels.delete(normalize(es));
   const option=line(es,fr,...labels.values());
+  const slot=v.es.match(/^\{(\w+)\}$/);
+  const note=v.note || (slot && facts[slot[1]].note);
+  if(note)option.note=note.map(s=>fill(s,'es',facts));
   // Tie contractions and inflected colours to their source only inside
   // this approved reply. Never infer that every "roja" means this card.
   for(const [,key] of v.es.matchAll(/\{(\w+)\}/g)){
@@ -145,12 +148,13 @@ export function generateScenario(def,options={}) {
   function* conversation(facts) {
     let response,choice=0;
     for (const branches of turns) {
-      const {prompt,cue,options,grammar,select,reactions}=branches.length===1?branches[0]:branches[choice];
+      const {prompt,cue,options,grammar,select,reactions,recallFact,ambiguous}=branches.length===1?branches[0]:branches[choice];
       const prefix=response?render(response,facts):null;
       const question=render(prompt,facts);
       choice=yield {
         prompt:prefix ? line(prefix.es+' '+question.es,prefix.fr+' '+question.fr) : question,
         instruction:fill(cue,'fr',facts),options:options.map(o=>render(o,facts)),grammar,
+        ...(recallFact && {recallFact}),...(ambiguous && {ambiguous}),
       };
       // Resolve references before assigning them, so swaps (counteroffers)
       // always use the original pair of suggestions.
@@ -166,7 +170,10 @@ export function generateScenario(def,options={}) {
   const pack=categories.get(def.pack) || packs.find(p=>p.id===def.pack) || sources.find(s=>s.id===def.pack)?.group;
   // A dialogue about « por qué » must not award a second target hit for
   // « qué ». Supporting words still use the common sentence resolver.
-  const evidence=def.exactFocus ? {items:def.slots[def.focusSlot].map(item=>item.source)} : pack;
+  // Opposite decisions may share tokens (ya llegué / ya casi llego).
+  // A bound pair grants only the selected slot, and only when spoken.
+  const evidence=def.boundFocus ? {items:[]} :
+    def.exactFocus ? {items:def.slots[def.focusSlot].map(item=>item.source)} : pack;
   const {scene}=prepareExchange(()=>exchangeSequence(conversation({...facts}),{pack:evidence,level:def.level}));
   // The two branches can need the same noun inside different sentences.
   // Include just the realized forms in preparation, never unused synonyms.

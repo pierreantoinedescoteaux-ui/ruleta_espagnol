@@ -113,11 +113,12 @@ function flagTip(button,text){
   setTimeout(()=>{tip.remove();if(activeTip===tip)activeTip=null},3200);
 }
 
+export const flagIcon='<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21V4"/><path d="M5 5c5-5 9 4 15-1v10c-6 5-10-4-15 1Z"/></svg>';
 export function difficultButton(st,save,item){
   const b=document.createElement('button');
   b.type='button';
   b.className='word-difficult';
-  b.innerHTML='<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21V4"/><path d="M5 5c5-5 9 4 15-1v10c-6 5-10-4-15 1Z"/></svg>';
+  b.innerHTML=flagIcon;
   let message,timer,held=false;
   function paint(){
     const e=evidenceFor(st,item);
@@ -152,6 +153,7 @@ export function difficultButton(st,save,item){
     save();
     for(const flag of document.querySelectorAll('.word-difficult'))flag.onlearningchange?.();
     flagTip(b,enabled?message:'Drapeau retiré · Rythme habituel');
+    b.dispatchEvent(new Event('difficultychange',{bubbles:true}));
   };
   paint();
   return b;

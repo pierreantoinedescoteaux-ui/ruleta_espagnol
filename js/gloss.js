@@ -16,6 +16,15 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  dejémoslo:'dejar + lo · laissons-le', guardémoslo:'guardar + lo · gardons-le',
+  reunieron:'reunirse · ils ou elles se sont retrouvés',
+  averiguar:'se renseigner, chercher à savoir', preguntarle:'preguntar + le · lui demander',
+  mismito:'ici même · ici, forme familière de mismo dans aquí mismito',
+  entregarlo:'entregar + lo · le remettre', recogerlo:'recoger + lo · le récupérer',
+  déjalo:'dejar + lo · laisse-le', guardarlo:'guardar + lo · le garder',
+  guárdalo:'guardar + lo · garde-le', tenga:'tener · que je l’aie, qu’il ou elle ait',
+  llevársela:'llevar + se + la · la lui apporter', llevárselo:'llevar + se + lo · le lui apporter',
+  escribámosle:'escribir + le · écrivons-lui',
   repetirlo:'repetir + lo · le répéter', avisarles:'avisar + les · les prévenir',
   conocerlo:'conocer + lo · le rencontrer ou le connaître', comprarlos:'comprar + los · les acheter',
   buscarte:'buscar + te · te chercher', dejarlo:'dejar + lo · le laisser, le reporter (para mañana)',

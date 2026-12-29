@@ -1,15 +1,16 @@
+import { flagIcon } from './known.js';
 import { keyFor } from './stars.js';
 import { personalPair, similarGroup } from './similar.js';
 import { goalWord } from './goal-words.js';
 import { memorySnapshot, memoryPack, reviewableWords } from './memory.js';
 import { multiSelect, accepts, valid } from './filter-menu.js';
-import { shell, openExpress, openFree, openSimilar } from './free.js';
+import { shell, openExpress, openFlagged, openFree, openSimilar } from './free.js';
 import { lessonStage, recentRepair } from './word-lesson.js';
 import { newTargets } from './guided-pass.js';
 import { openTopicById, topicEntry } from './topics.js';
 import { unitPath, chapters } from './unit-path.js';
 import { progression } from './levels.js';
-import { dialogueList } from './topic-study.js';
+import { dialogueList, manualContinuation } from './topic-study.js';
 import { topicArt } from './topic-art.js';
 import { tagFeedback } from './feedback.js';
 
@@ -43,7 +44,11 @@ export function conversationShelves(st){
     if(unit.kind!=='topic')continue;
     const {topic}=topicEntry(unit.id,st);
     const defs=dialogueList(topic,progression(topic,st));
-    if(defs.length)rows.push({...unit,count:defs.length,art:topicArt(topic.artId || unit.id)});
+    if(defs.length){
+      const resume=defs.find(d=>d.id===st.settings.manualScenes?.[topic.id]?.id);
+      rows.push({...unit,count:defs.length,art:topicArt(topic.artId || unit.id),
+        continuation:resume && manualContinuation(st,resume)});
+    }
   }
   const recent=st.settings.recentTopics;
   const rank=r=>Array.isArray(recent) && recent.includes(r.id)?recent.indexOf(r.id):Infinity;
@@ -120,6 +125,7 @@ export function openWordHome(st,save,memory){
         <button class="word-guided">Parcours guidé</button>
         <button class="word-similar">Mots proches</button>
       </div>
+      <button class="word-flags" hidden></button>
       <button class="word-infinitives">Sens des verbes <span aria-hidden="true">›</span></button>
       <button class="word-placement">Indiquer mes acquis <span aria-hidden="true">›</span></button>
       <button class="word-library">Voir le lexique <span aria-hidden="true">›</span></button>
@@ -218,6 +224,19 @@ export function openWordHome(st,save,memory){
     const message=get('.word-message');
     message.textContent='';
     const scope=inventory.filter(r=>eligible(r.card));
+    // A deliberate recall of the learner's flags never changes the automatic
+    // review queue. Scope by actual card keys, including shared/private senses.
+    const flags=get('.word-flags');
+    const difficult=scope.filter(r=>r.difficult && r.kind==='word').map(r=>r.card);
+    flags.hidden=!difficult.length;
+    flags.innerHTML=flagIcon;
+    flags.append('Mots difficiles · '+difficult.length);
+    flags.setAttribute('aria-label','De mémoire · '+difficult.length+(difficult.length===1?' mot difficile':' mots difficiles'));
+    flags.onclick=open(()=>openFlagged(difficult,st,save,back));
+    get('.word-library').onclick=open(()=>{
+      const shelf=filter.active()?{keys,label:scoped.length===1?pick.title:scoped.length+' thèmes'}:null;
+      memory.openWords({back,shelf,view:shelf?'all':'seen'});
+    });
     const similar=get('.word-similar');
     similar.textContent=personalPair(st,scope) ? 'Mots proches · À revoir' : filter.active() || scope.some(r=>r.seen && r.kind==='word') ? 'Mots proches':'Mots proches · essai';
     similar.onclick=()=>{
@@ -246,7 +265,6 @@ export function openWordHome(st,save,memory){
   const placement=get('.word-placement');
   if(!items.length)body.querySelector('.word-more').before(placement);
   placement.onclick=open(()=>memory.place(back));
-  get('.word-library').onclick=open(()=>memory.openWords({back}));
   dialog.showModal();
   return dialog;
 }

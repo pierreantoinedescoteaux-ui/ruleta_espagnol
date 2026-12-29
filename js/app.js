@@ -139,6 +139,24 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       openTopicById(id,st,persist,'talk');
     });
     if(!inShelf)filterTiles($('talk-search'),host,$('talk-empty'));
+    else{
+      shelf.querySelector('.talk-continue')?.remove();
+      const pending=rows.find(r=>r.continuation);
+      if(!pending)return;
+      const {id,title,turn}=pending.continuation;
+      const button=document.createElement('button');
+      button.className='talk-continue';
+      const hint=document.createElement('small');
+      hint.textContent='Reprendre · Réplique '+turn;
+      button.append(hint,pending.title+' ›');
+      button.setAttribute('aria-label',hint.textContent+' · '+pending.title+' · '+title);
+      button.onclick=()=>{
+        shelf.close();
+        openTopicById(pending.id,st,persist,{resumeDialogue:id,back:()=>$('speaking').click()});
+      };
+      // A paused Cali phrase keeps its familiar position at the top.
+      host.previousElementSibling.before(button);
+    }
   }
   $('speaking').onclick=()=>{conversations(true);shelf.showModal();shelf.scrollTop=0};
   shelf.querySelector('header button').onclick=()=>shelf.close();

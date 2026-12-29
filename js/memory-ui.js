@@ -15,7 +15,7 @@ import { speak,hasVoice } from './audio.js';
 import { sortDeck, placeWords, verbVocabulary, listWords, wordStates, memoryPack, memorySnapshot, reviewableWords } from './memory.js';
 import { openSprint } from './sprint.js';
 import { sprintAvailability } from './sprint-plan.js';
-import { openExpress, expressPicker, book, bookEntry, openFree, shell } from './free.js';
+import { openExpress, openFlagged, expressPicker, book, bookEntry, openFree, shell } from './free.js';
 import { pauseVoice } from './voice-input.js';
 
 function add(parent,tag,text='',cls=''){
@@ -61,6 +61,8 @@ export function setupMemory(st,save,conjugate){
     const views=add(tools,'div','','words-view');
     views.setAttribute('role','group');
     views.setAttribute('aria-label','Mots à afficher');
+    let shelf=initial?.shelf;
+    const restore=initial?.restore;
     const request=initial?.view || initial;
     let view=['all','unseen'].includes(request)?request:'seen';
     let inventory,selection=null;
@@ -112,7 +114,7 @@ export function setupMemory(st,save,conjugate){
     select('score','Score',[['0','0 à 24 %'],['25','25 à 49 %'],['50','50 à 74 %'],['75','75 à 99 %'],['100','100 %']]);
     select('band','Progression',[...wordStates.slice(0,4).map((name,i)=>[i,name]),['known','Je connais'],['sprint','Prêt pour le Sprint']]);
     select('scope','Collection',[['owned','Vus, ajouts et favoris'],['favorite','★ Favoris'],['personal','Mes ajouts'],
-      ['course','Cours'],['conjugable','Verbes à conjuguer']]);
+      ['difficult','Mots difficiles'],['course','Cours'],['conjugable','Verbes à conjuguer']]);
     select('mark','Mes coches',[['known','✓ Assez bien'],['mastered','✓✓ Maîtrisé'],['retired','∞ Sans rappel'],['none','Sans coche']]);
     select('family','Domaine');
     select('theme','Thème');
@@ -122,7 +124,7 @@ export function setupMemory(st,save,conjugate){
     const frequency=mountFrequency(secondary,value=>{
       if(value==='rank')sort.value='';
       render();
-    });
+    },restore?.frequency);
     const sort=field('sort','Trier par',[['','Tri automatique'],['es','Espagnol A → Z'],['fr','Français A → Z'],
       ['weak','Score croissant'],['strong','Score décroissant'],['due','Prochain rappel'],['recent','Dernier essai']]);
     sort.onchange=()=>{
@@ -132,6 +134,7 @@ export function setupMemory(st,save,conjugate){
     const clear=add(filters,'button','Tout effacer','words-clear');
     clear.onclick=()=>{
       for(const {menu} of menus.values())menu.refresh([]);
+      shelf=null;
       search.value=sort.value=frequency.value='';
       frequency.onchange();
     };
@@ -180,6 +183,7 @@ export function setupMemory(st,save,conjugate){
         button.setAttribute('aria-label',(negative?'Réinclure · ':'Retirer · ')+label);
         button.onclick=remove;
       }
+      if(shelf)chip(shelf.label,()=>{shelf=null;render()});
       for(const {el,menu} of menus.values()){
         const included=menu.values(),excluded=menu.exclusions();
         for(const value of included.concat(excluded)){
@@ -230,7 +234,7 @@ export function setupMemory(st,save,conjugate){
       feedback.hidden=editing;
       const {scope,band,...facets}=Object.fromEntries([...menus].map(([key,{menu}])=>[key,menu.values()]));
       const exclude=Object.fromEntries([...menus].map(([key,{menu}])=>[key,menu.exclusions()]));
-      const options={...facets,exclude,frequency:frequency.value,sort:sort.value};
+      const options={...facets,exclude,frequency:frequency.value,sort:sort.value,shelf:shelf?.keys};
       const singles=facets.kind.length===1 && facets.kind[0]==='word' && !exclude.kind.length;
       const narrowed=active.childElementCount>Number(singles);
       const rows=listWords(inventory,scope,search.value,band,{...options,view});
@@ -242,14 +246,18 @@ export function setupMemory(st,save,conjugate){
         fresh=listWords(inventory,scope,search.value,band,{...options,view:'unseen'}).filter(r=>r.sortable);
         fast.replaceChildren();
         launch.hidden=editing || !fresh.length || (view==='seen' && !narrowed && !search.value);
-        if(!launch.hidden)expressPicker(fast,fresh.map(r=>r.card),st,save,()=>dialog.close());
+        if(!launch.hidden)expressPicker(fast,fresh.map(r=>r.card),st,save,()=>dialog.close(),returnToList);
         quick.hidden=!fresh.length;
         source.textContent='Non vus · '+fresh.length;
       }
       updatePool();
       quick.onclick=()=>{
         const deck=sortDeck(st,fresh);
-        const view=triage(deck,st,save,items=>{dialog.close();start(memoryPack(st,items,'Mes ajouts'),'recall')});
+        const view=triage(deck,st,save,items=>{
+          const back=returnToList();
+          dialog.close();
+          start({...memoryPack(st,items,'Mes ajouts'),back},'recall');
+        });
         view.addEventListener('close',()=>{
           inventory=memorySnapshot(st).inventory;
           if(dialog.open)render();
@@ -269,15 +277,35 @@ export function setupMemory(st,save,conjugate){
       const targets=automatic?reviewableWords(st,items):items;
       practise.hidden=!targets.length;
       const studyPool=automatic ? fresh.map(row=>row.card) : [];
+      // Only a deliberate Back reopens this filtered list. Keep identifiers
+      // and controls, then recompute scores and membership on return.
+      function returnToList(){
+        const restore={query:search.value,sort:sort.value,frequency:frequency.value,
+          include:{scope,band,...facets},exclude,top:body.scrollTop,limit:cursor};
+        const parent=initial?.back;
+        return ()=>openWords({back:parent,shelf,view,restore});
+      }
       practise.onclick=()=>{
+        const back=returnToList();
         dialog.close();
+        if(scope.length===1 && scope[0]==='difficult'){
+          openFlagged(targets,st,save,back);
+          return;
+        }
         const verbs=rows.every(row=>row.pos==='Verbe' && !row.card.es.includes(' '));
         if(!automatic && targets.some(c=>needsMeaning(st,c) && !c.base)){
-          openExpress(targets,'learn',st,save,{title:'Mes mots',infinitives:verbs});
-        }else start({...memoryPack(st,targets,'Mes mots'),studyPool,...(verbs?{infinitives:true,rows:[],social:[]}:{})});
+          openExpress(targets,'learn',st,save,{title:'Mes mots',infinitives:verbs,back});
+        }else start({...memoryPack(st,targets,'Mes mots'),studyPool,back,...(verbs?{infinitives:true,rows:[],social:[]}:{})});
       };
       sprint.hidden=editing || !sprintAvailability(items,st).available;
-      sprint.onclick=()=>{dialog.close();openSprint({title:'Mes mots',items,studyPool},st,save)};
+      sprint.onclick=()=>{
+        const back=returnToList();
+        dialog.close();
+        const round=openSprint({title:'Mes mots',items,studyPool},st,save);
+        const leave=()=>{round.close();back()};
+        round.querySelector('header [aria-label="Fermer le sprint"]').onclick=leave;
+        round.oncancel=event=>{event.preventDefault();leave()};
+      };
       list.replaceChildren();
       if(!rows.length){
         add(list,'p',view==='seen' && !search.value && !narrowed ?
@@ -353,6 +381,10 @@ export function setupMemory(st,save,conjugate){
             update();
             if(scope.includes('favorite') || exclude.scope.includes('favorite'))redraw();
           });
+          entry.addEventListener('difficultychange',()=>{
+            update();
+            if(scope.includes('difficult') || exclude.scope.includes('difficult'))redraw();
+          });
           entry.addEventListener('toggle',()=>{
             if(entry.isConnected && !entry.open && !listWords([row],scope,search.value,band,{...options,view}).length)redraw();
           });
@@ -365,6 +397,12 @@ export function setupMemory(st,save,conjugate){
       do{append()}while(cursor<limit && cursor<shown.length);
     }
     refreshInventory();
+    if(restore){
+      for(const [key,{menu}] of menus)menu.refresh(restore.include[key],restore.exclude[key]);
+      search.value=restore.query;
+      sort.value=restore.sort;
+      render(restore.limit);
+    }
     dialog.addEventListener('learningchange',()=>{
       const top=body.scrollTop,loaded=list.childElementCount;
       // Preserve the exact rows in a pending bulk edit.
@@ -379,6 +417,7 @@ export function setupMemory(st,save,conjugate){
       refresh();
     });
     dialog.showModal();
+    if(restore)body.scrollTop=restore.top;
   }
   function open(){
     pauseVoice();

@@ -455,3 +455,11 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R231. Offer dialogues in questions, introductions, weather and opinions. Include two scenarios per medal in each area and accept equivalent replies.
 - R232. Keep a verb eligible for meaning practice after passive exposure or a conjugation exercise. Respect explicit mastery, old correct answers and scheduled breaks.
 - R233. Keep the words menu idle after Back. Prevent help from covering feedback and media controls on small phones.
+
+## Keeping the thread · 1.87.0
+
+- R234. Offer two choices per medal in Quand et où ? and Parler des autres. A reply changes what the other speaker says. Keep the original time, object and recipient through an interruption. Link each opening sense to recall and avoid giving credit for an unspoken word.
+- R235. Honour an explicit three-recall setting after two recalls on separate days. Keep the default, personal exemptions, delayed reviews and verb skills separate.
+- R236. Practise a chosen topic’s difficult words directly from memory. Keep the selection through the lexicon and a deliberate Back. Allow an explicit practice without changing due dates merely by opening the list.
+- R237. Reopen a valid pending dialogue from Parler. Rebuild previous model lines without saving transcripts. Count rereading a requested fact as help. Save completion once at the final response. Distinguish progress in the level from the just-finished dialogue.
+- R238. Keep dialogue instructions, inputs, scores and actions legible on narrow screens with and without the keyboard.

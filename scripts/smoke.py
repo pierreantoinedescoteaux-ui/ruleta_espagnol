@@ -6815,7 +6815,85 @@ def manual_return(page,url):
 
 
 
-CHECKS = [manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def decision_dialogues(page,url):
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+      settings:{mode:'type',autoMic:false,autoplay:false,sound:false,advanceSeconds:0}})""")
+    page.set_viewport_size({'width':320,'height':650})
+    page.goto(url)
+    def conversation(group,query,task):
+        page.click('#speaking')
+        page.click('#speech-shelf a[href="#plaza"]')
+        page.fill('#talk-search',query)
+        page.click(f'.all-talk [data-say=theme-{group}]')
+        for level in (1,2,3):
+            choices=page.locator(f'.scenario-list [data-tier="{level}"] .scenario-entry')
+            assert choices.count()==2
+            assert choices.evaluate_all('els=>els.every(el=>el.scrollWidth<=el.clientWidth+1)')
+        choose_scenario(page,f'theme-{group}-task-{task}')
+    def turn():
+        return page.inner_text('.exchange-current .exchange-prompt')
+    def answer(text):
+        page.fill('.exchange-input',text)
+        page.click('.exchange-submit')
+    def note():
+        page.click('.exchange-current .exchange-local summary')
+        assert page.locator('.free-round').evaluate('d=>d.scrollWidth<=d.clientWidth+1')
+        line=page.inner_text('.exchange-current .exchange-local')
+        page.click('.exchange-current .exchange-local summary')
+        return line
+    conversation(58,'parler des autres','witness')
+    answer('No veo a nadie')
+    assert 'en otro lado' in turn()
+    assert 'Nadie pasó' in note()
+    answer('Era rojo')
+    page.wait_for_selector('.exchange-reply')
+    page.goto(url)
+    page.reload()
+    conversation(53,'quand','meeting')
+    answer('Acabo de terminar')
+    assert 'a las seis' in turn()
+    answer('El parque')
+    answer('Vamos despacio')
+    assert 'a las ocho' in turn()
+    page.reload()
+    page.goto(url)
+    page.click('#speaking')
+    page.click('#speech-shelf .talk-continue')
+    assert page.inner_text('.exchange-current .exchange-prompt')
+    page.click('.exchange-earlier summary')
+    assert 'a las seis' in page.inner_text('.exchange-earlier')
+    page.wait_for_function("JSON.parse(localStorage.getItem('ruleta.v1')).settings.manualScenes['theme-53'].helped")
+    page.click('.exchange-earlier summary')
+    assert 'a las ocho' in turn()
+    answer('No, a las ocho')
+    assert page.is_visible('.exchange-compare')
+    assert 'a las ocho' in turn()
+    answer('No, quedamos a las seis')
+    assert 'a las seis' in turn()
+    answer('Yo les aviso')
+    page.wait_for_selector('.exchange-reply')
+    page.goto(url)
+    page.reload()
+    conversation(58,'parler des autres','return')
+    answer('Es de Laura')
+    answer('Un libro')
+    answer('Está en casa')
+    assert 'la mochila' in turn()
+    answer('Se lo llevo mañana')
+    assert page.is_visible('.exchange-compare')
+    answer('Se la llevo mañana')
+    assert 'El morral' in note()
+    answer('Le escribo')
+    page.wait_for_selector('.exchange-reply')
+    page.click('.exchange-next')
+    page.wait_for_selector('.round-summary .talk-coverage')
+    assert '0 %' not in page.inner_text('.scene-progress')
+    assert 'Progression du niveau' in page.inner_text('.talk-coverage')
+    page.click('.talk-coverage summary')
+    assert 'Mots utilisés' in page.inner_text('.talk-coverage')
+
+
+CHECKS = [decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

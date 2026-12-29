@@ -9,7 +9,7 @@ import { placementDelay } from './learning-policy.js';
 import { knownCombination } from './measures.js';
 import { tagFeedback } from './feedback.js';
 import { byFrequency, mountFrequency, showRank } from './frequency.js';
-import { dialogueList, dialogueSuggestion, sampleDialogue, topicGroups, metals } from './topic-study.js';
+import { dialogueList, dialogueSuggestion, sampleDialogue, manualContinuation, topicGroups, metals } from './topic-study.js';
 import { allows, flowModes, practicePack, filteredLines } from './group-practice.js';
 import { topicPlan } from './next-step.js';
 import { mountLobby } from './topic-lobby.js';
@@ -77,7 +77,7 @@ function entry(parent,def,state,suggested,launch){
   if(suggested?.id===def.id)buttonEl.classList.add('suggested');
   const copy=node(buttonEl,'span',def.title);
   if(def.steps)node(copy,'small',def.steps.length+' répliques');
-  node(buttonEl,'b',state.mastered?'✓':state.seen?state.score+' %':'›');
+  node(buttonEl,'b',state.mastered?'✓':state.score?state.score+' %':'›');
   return buttonEl;
 }
 
@@ -103,9 +103,9 @@ export function pickDialogue(pack,st,progress,launch,words){
       });
       // An elective visit to a later medal keeps the guided path intact.
       // Offer its saved turn here, where the learner chose that visit.
-      const draft=st.settings.manualScenes?.[pack.id];
-      if(draft?.id===def.id && draft.path?.length){
-        node(control.firstChild,'small','Reprendre');
+      const continuation=manualContinuation(st,def);
+      if(continuation){
+        node(control.firstChild,'small','Reprendre · Réplique '+continuation.turn);
         control.dataset.resume='true';
         continue;
       }
@@ -339,9 +339,9 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0,line
       const settings={...plan,linear:linear && !plan.manual,reopen:restoreHome,leave:()=>dialog.close()};
       return watch(openFree(pack.id,st,save,mode,authored?null:pack,settings),focus);
     }
-    function scenario(def){
+    function scenario(def,back){
       const restore=st.settings.manualScenes?.[pack.id]?.id===def.id;
-      play('talk',{scenario:def,level:def.level,restore,manual:true,testing:level!==def.level},'.lobby-talk');
+      play('talk',{scenario:def,level:def.level,restore,manual:true,testing:level!==def.level && !restore,back},'.lobby-talk');
     }
     function learn(n){
       if(n && activeLevel!==n){progress.choose(n);save()}
@@ -459,7 +459,11 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0,line
       const plan=resume?.guided ? resume : {mode:'words',guided:true};
       start(null,{...plan,back:()=>{dialog.close();route.back()}});
     }else if(route==='guided')start(null,resume?.guided ? resume : {mode:'words',guided:true});
-    else if(route==='talk' && talks)talks();
+    else if(route?.resumeDialogue && talks){
+      const def=defs.find(d=>d.id===route.resumeDialogue && manualContinuation(st,d));
+      if(def)scenario(def,()=>{dialog.close();route.back()});
+      else talks();
+    }else if(route==='talk' && talks)talks();
     else if(route?.plan)start(null,route.plan);
   }
   unitSwipe(dialog);

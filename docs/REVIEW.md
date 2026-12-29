@@ -443,3 +443,11 @@ Each request counts once. Live means available in the installed release. Preview
 - **R231 · Preview · Four more topics** — Try a new conversation at each medal. Check a different valid phrasing and resume mid-dialogue. See [trial](CONVERSATION-TRIAL.md).
 - **R232 · Preview · Verb meanings** — Read a line with a new verb, reopen and find it in Sens des verbes. Compare [six simulated learners](LEARNING-TRIAL.md).
 - **R233 · Preview · Back and help** — Return to the words menu and wait five seconds. Verify help stays clear of pause and answer controls after a wrong verb on a 320 px phone.
+
+## Keeping the thread · 1.87.0
+
+- **R234 · Preview · Two new conversation topics** — From Parler choose Quand et où ? and contradict a suggested time in Or. In Parler des autres, try returning a mochila and then a morral. Check the pronouns, partner reaction and [first-try alternatives](DECISIONS-187.md).
+- **R235 · Preview · Third recall** — Select three under Rappels à la découverte → Sans coche. After a quiz and two recalls on different days, check that the [next unaided production](REPAIR-187.md) completes discovery.
+- **R236 · Preview · Difficult words** — Mark violet and orange, select Les couleurs in Mots, open Autres options and recall those two. Open the lexicon and check the selection after a detour.
+- **R237 · Preview · Leave and return** — Pause after the first reply. Open Parler, resume, check Échanges précédents and finish. Reopen before viewing the result and check that the last answer has been saved once.
+- **R238 · Preview · Small-screen speaking** — At 320 px open the keyboard, type a correction and open the recap. Verify the submit control, topic score, choices and current task remain reachable.

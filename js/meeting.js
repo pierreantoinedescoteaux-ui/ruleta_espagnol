@@ -63,7 +63,7 @@ export function openMeeting(st,save) {
         dispose=mountExchange(body,scene,st,(_outcome,_hits,_misses,attempted)=>{
           if(attempted)countPractice(st);
           save();
-          configure(true);
+          return ()=>configure(true);
         },undefined,undefined,save);
       }
       if(!offerPreparation(body,scene,st,save,begin))begin();

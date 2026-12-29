@@ -306,13 +306,14 @@ const cancel=step(
    l('Podríamos preguntar si alguien cancela.','On pourrait demander si quelqu’un se désiste.','¿Y si alguien cancela?')],
   [l('Pregunto por otra fecha.','Je demande une autre date.'),l('Voy a dejar mi número por si acaso.','Je laisse mon numéro au cas où.')]);
 function correctPlan(es,fr){
-  return step(l('Un momento. Aquí dice que '+es+' {wrong}. ¿Es correcto?',
+  const repair=step(l('Un momento. Aquí dice que '+es+' {wrong}. ¿Es correcto?',
       'Un instant. Ici, il est écrit qu’'+fr+' {wrong}. C’est bien ça ?'),
     'Rectifie le détail de départ ou demande une nouvelle vérification.',g('poder',1),
     [l('No, '+es+' {detail}.','Non, '+fr+' {detail}.','No, {detail}.','{detail}.','No, dijiste que '+es+' {detail}.'),
      l('¿Lo puedes confirmar, por favor?','Tu peux vérifier, s’il te plaît ?','¿Puedes confirmar?','¿Lo puedes confirmar?')],
     [l('Tienes razón. Voy a corregir el mensaje.','Tu as raison. Je corrige le message.'),
      l('Acabo de preguntar. Sí, '+es+' {detail}.','Je viens de demander. Oui, '+fr+' {detail}.')]);
+  return {...repair,recallFact:true};
 }
 const correctionMeet=correctPlan('nos vemos','on se voit');
 const correctionTrip=correctPlan('vamos','on part');

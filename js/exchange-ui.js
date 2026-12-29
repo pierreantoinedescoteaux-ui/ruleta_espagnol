@@ -32,6 +32,7 @@ function button(parent,name,label,action) {
 // A speech alternative can resolve to the same intent. Never use a secondary
 // guess to commit a different plan, or infer a new fact from unknown prose.
 export function matchIntent(turn,text,candidates=[]) {
+  if(turn.ambiguous && [text,...candidates].some(s=>turn.ambiguous.test(s.trim())))return -1;
   const labels=turn.options.map(replyForms);
   function matches(phrase){
     const exact=labels.map(variants=>choiceIndex(phrase,variants)>=0);
@@ -245,6 +246,10 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
   const dialog=panel.closest('dialog');
   const root=add(panel,'div','exchange');
   const history=[];
+  for(const {prompt,model} of scene.earlier || []){
+    if(prompt)history.push([prompt,'exchange-prompt']);
+    history.push([model,'exchange-mine']);
+  }
   function observe(lines,kind='shown') {
     const cards=lines.flatMap(line=>observeSentence(st,line,{kind}));
     save?.();
@@ -266,8 +271,24 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
     if ([...document.querySelectorAll('dialog[open]')].at(-1)===dialog) restoreMic?.();
   }
   document.addEventListener('close',onClose,true);
+  // On mobile the keyboard can shrink just the visual viewport, after the
+  // browser's initial focus scroll. Only reposition the active answer row.
+  function revealEntry(){
+    const field=document.activeElement;
+    if(!field?.matches('.exchange-input') || !root.contains(field) || !dialog?.open)return;
+    const viewport=window.visualViewport;
+    const bounds=dialog.getBoundingClientRect(), row=field.getBoundingClientRect();
+    const top=Math.max(viewport?.offsetTop || 0,dialog.querySelector('header')?.getBoundingClientRect().bottom || bounds.top)+8;
+    const bottom=Math.min(bounds.bottom,viewport?viewport.offsetTop+viewport.height:innerHeight)-8;
+    if(row.bottom>bottom)dialog.scrollTop+=row.bottom-bottom;
+    else if(row.top<top)dialog.scrollTop-=top-row.top;
+  }
+  window.addEventListener('resize',revealEntry);
+  window.visualViewport?.addEventListener('resize',revealEntry);
   function dispose() {
     if (stopped) return;
+    window.removeEventListener('resize',revealEntry);
+    window.visualViewport?.removeEventListener('resize',revealEntry);
     stopped=true;
     document.removeEventListener('close',onClose,true);
     dialog?.removeEventListener('studyhelp',markHelp);
@@ -288,6 +309,12 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
     if (node.classList.contains('exchange-equivalent')) add(words,'b','','Autre façon de le dire');
     add(words,'span','',line.es).lang='es';
     add(words,'small','',line.fr);
+    if(line.note){
+      const note=add(words,'details','exchange-local');
+      add(note,'summary','',line.note[0]);
+      add(note,'div','',line.note[1]);
+      note.ontoggle=()=>{if(note.open && note.isConnected)pauseVoice()};
+    }
     if(line.local){
       const local=line.local;
       const note=add(words,'details','exchange-local');
@@ -325,10 +352,13 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
   function finish() {
     const outcome=missed ? 'miss' : self ? 'self' : assisted ? 'help' : 'right';
     if (outcome==='right') window.dispatchEvent(new CustomEvent('answer-feedback',{detail:{right:true}}));
+    // Commit once with the final answer. The button only advances the UI,
+    // so closing this screen cannot replay a finished turn or lose the win.
+    const proceed=done(outcome,[...hits].filter(es=>!misses.has(es)),[...misses],attempted);
     const next=button(root,'exchange-next quiz-next',scene.length?'Voir le bilan':'Continuer',()=>{
       if (stopped) return;
       dispose();
-      done(outcome,[...hits].filter(es=>!misses.has(es)),[...misses],attempted);
+      proceed();
     });
     next.dataset.advance='normal';
     next.focus({preventScroll:true});
@@ -345,7 +375,11 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
     if (history.length) {
       const fold=add(root,'details','exchange-earlier');
       add(fold,'summary','','Échanges précédents');
-      fold.ontoggle=()=>{if (fold.open && fold.isConnected) pauseVoice()};
+      fold.ontoggle=()=>{
+        if(!fold.open || !fold.isConnected)return;
+        pauseVoice();
+        if(turn?.recallFact && scene.turn===turn)markHelp();
+      };
       for (const [item,who] of history) bubble(fold,item,who);
     }
     const log=add(root,'div','exchange-current');
@@ -400,6 +434,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
     const field=add(entry,'input','exchange-input');
     field.lang='es';
     field.placeholder='En espagnol…';
+    field.onfocus=()=>requestAnimationFrame(revealEntry);
     field.setAttribute('aria-label','Ta réponse en espagnol');
     field.setAttribute('autocorrect','off');
     field.autocapitalize='off';
@@ -544,7 +579,7 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
         }
       }
       const label=accented ? ' exchange-accent' : corrected ? ' exchange-correction' : validated ? ' exchange-model' : equivalent ? ' exchange-equivalent' : '';
-      const lines=[[accented?{es:accented,fr:option.fr}:option,'exchange-mine'+label]];
+      const lines=[[accented?{es:accented,fr:option.fr,note:option.note}:option,'exchange-mine'+label]];
       if (result.reply) lines.push([result.reply,'exchange-reply']);
       scene.checkpoint?.(index,{assisted,missed,self});
       show(lines);

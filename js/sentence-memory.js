@@ -221,6 +221,13 @@ function resolve({word,before='',after=''},personal){
   // Punctuation distinguishes a standalone reply from negation or
   // description. One reading serves both tap hints and sentence credit.
   const reply=(!before || /[¿¡.,!?…:;]$/u.test(before)) && (!after || /^[.,!?…:;]/u.test(after));
+  if(key==='acabo' && next==='de' && /^de (?:\p{L}+(?:ar|er|ir)|ir)\b/u.test(after))
+    return sense('acabo de','je viens de (faire quelque chose)','Expression');
+  if(key==='ya' && next==='casi')
+    return sense('ya casi','presque · ya casi llego = j’arrive dans un instant','Adverbe',null);
+  if(key==='mismo' && prev==='aquí')return sense('aquí mismo','ici même','Expression');
+  if(key==='se' && /^(?:la|lo) llev(?:o|as)\b/u.test(after))
+    return sense('se','à lui ou à elle · le devient se devant lo ou la','Pronom',null);
   // Resolve the construction before generic pronouns or verb homographs.
   if(key==='se' && /^(?:vive bien|dice eso|come temprano|vende una|venden libros|alquilan dos|ayuda a los|atiende a los|aceptan tarjetas|duerme bien)\b/u.test(after))
     return sense('se','on · ici, sans préciser qui agit','Pronom');

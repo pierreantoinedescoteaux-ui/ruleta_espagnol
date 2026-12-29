@@ -1,3 +1,5 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
 const root=new URL('../js/',import.meta.url).href;
 const {grade,load,exportData,importData}=await import(root+'store.js');
 const {verbVocabulary,placeWords,memorySnapshot}=await import(root+'memory.js');
@@ -11,7 +13,19 @@ const all=verbVocabulary(load(),noon(0),true).filter(c=>validForms.has(keyFor(c)
 const exposed=load();
 for (const text of ['Me gusta correr.', 'Voy a llegar mañana.', 'Necesito comer y beber algo.', 'Quiero comprar una botella de agua.'])observeSentence(exposed,text);
 const passive=all.filter(c=>evidenceFor(exposed,c).incidental);
-const sample=[...new Set([...passive,...all])].slice(0,30);
+// Persist the actual bilingual targets. A new selector must never silently
+// fill a gap with a different verb and still report perfect coverage.
+const option=name=>process.argv[process.argv.indexOf(name)+1];
+const keys=process.argv.includes('--deck')?JSON.parse(readFileSync(option('--deck'))):
+  [...new Set([...passive,...all])].slice(0,30).map(keyFor);
+assert.equal(new Set(keys).size,30);
+assert.equal(keys.length,30);
+if(process.argv.includes('--save-deck'))writeFileSync(option('--save-deck'),JSON.stringify(keys));
+const sample=keys.map(key=>{
+ const c=all.find(c=>keyFor(c)===key);
+ assert.ok(c,'Missing verb '+key);
+ return c;
+});
 const sampleKeys=new Set(sample.map(keyFor));
 for(const shape of ['beginner','advanced','recognizes','inflection','return','highError']){
  Date.now=()=>noon(0);let s=load();
@@ -51,6 +65,10 @@ for(const shape of ['beginner','advanced','recognizes','inflection','return','hi
    l.answer(c,submit(c,l.stage(c)));
   }
   s=importData(exportData(s));
+ }
+ if(process.argv.includes('--deck')){
+  assert.deepEqual(touched,new Set(keys.filter(k=>!blocked.has(k))),shape+' verb coverage');
+  assert.equal(retired,0,shape+' protected prompts');
  }
  console.log(shape, 'targets',sample.length-blocked.size,'prompted',touched.size,'passive',passive.filter(c=>touched.has(keyFor(c))).length,'attempts',total,'miss',miss,'paused',paused,'retired',retired);
 }

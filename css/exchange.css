@@ -51,7 +51,7 @@
   background:transparent; color:var(--plum); --symbol-fill:white;
 }
 .exchange-heading {display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:10px 0}
-.free-round .exchange-goal {font-size:21px; margin:0; flex:1 1 155px; outline:0; text-wrap:balance}
+.free-round .exchange-goal {font-size:21px; margin:0; flex:1 1 155px; outline:0; text-wrap:pretty}
 .lex-quiz .exchange-grammar .verb-button {background:white; color:var(--teal); padding:8px; gap:6px; min-height:44px}
 .exchange-entry {display:flex; gap:6px}
 .exchange-input {
@@ -124,3 +124,9 @@
 .meeting-length :focus-visible + span {outline:3px solid var(--mulberry);outline-offset:2px}
 .meeting .quiz-back {width:100%;margin-top:8px}
 .meeting .form-nudge .quiz-back {width:auto;margin-top:0}
+
+/* Retain the same named conjugation control without squeezing narrow cues. */
+@media(max-width:380px) {
+  .lex-quiz .exchange-grammar .verb-button {font-size:0;gap:0;width:44px;justify-content:center}
+  .free-round .exchange-goal {font-size:17px}
+}

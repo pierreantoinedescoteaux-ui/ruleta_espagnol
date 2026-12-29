@@ -117,8 +117,11 @@ function draw(st,def,sequence,restore,random=Math.random){
 // consume a live draw, start a scene or move either practice bookmark.
 export function sampleDialogue(st,def,sequence=0){
   const draft=st.settings.manualScenes?.[def.pack];
-  const pending=draft?.id===def.id && validDraw(def,draft.indices) ? draft.indices : null;
-  return draw(st,def,sequence,pending,randomStream(sequence+1));
+  if(draft?.id===def.id && draft.level===def.level && validDraw(def,draft.indices)){
+    const preview=draw(st,def,sequence,draft.indices,randomStream(sequence+1));
+    if(sameDraw(draft.indices,preview.indices))return preview;
+  }
+  return draw(st,def,sequence,null,randomStream(sequence+1));
 }
 
 function drafts(settings,manual){
@@ -130,6 +133,40 @@ function validDraw(def,indices){
     Object.keys(indices).length<=100 && Object.values(indices).every(n=>Number.isSafeInteger(n) && n>=0) &&
     (!!def.steps || Number.isSafeInteger(indices.seed) && Number.isSafeInteger(indices.sequence));
 }
+// Rebuild prior model lines only in memory. Reading the recap must never
+// record another attempt or put raw speech into a saved profile.
+function replayChoices(scene,path){
+  if(!Array.isArray(path) || path.length>24)return false;
+  const earlier=[];
+  for(const index of path){
+    const turn=scene.turn;
+    if(!Number.isSafeInteger(index) || !turn?.options[index] || !scene.choose(index))return false;
+    earlier.push({prompt:turn.prompt,model:turn.options[index]});
+  }
+  if(!scene.turn)return false;
+  scene.earlier=earlier;
+  return true;
+}
+// Resolve saved choices without advancing either bookmark or consuming a
+// random live draw. A stale scenario must not advertise a fresh first turn.
+function sameDraw(saved,drawn){
+  // A missing slot can silently redraw a fact. Only the previously implicit
+  // first wording may be filled in on an older bookmark.
+  return Object.entries(saved).every(([k,v])=>drawn[k]===v) &&
+    Object.entries(drawn).every(([k,v])=>saved[k]===v || k==='wording' && v===0 && !Object.hasOwn(saved,k));
+}
+function replay(st,def,sequence,stored){
+  const indices=stored?.indices ?? (st.settings.scenarioProgress?.[def.id]?.pending && previousDraw(st,def));
+  if(stored?.id!==def.id || stored.level!==def.level || !validDraw(def,indices))return;
+  const scene=draw(st,def,sequence,indices,randomStream(sequence+1));
+  if(sameDraw(indices,scene.indices) && replayChoices(scene,stored.path))
+    return {scene,indices};
+}
+export function manualContinuation(st,def){
+  const draft=st.settings.manualScenes?.[def.pack];
+  if(!draft?.path?.length || !replay(st,def,0,draft))return;
+  return {id:def.id,title:def.title,turn:draft.path.length+1};
+}
 export function openScenario(st,def,sequence,resuming,save,manual=false){
   const settings=st.settings;
   const bookmarks=drafts(settings,manual);
@@ -139,16 +176,13 @@ export function openScenario(st,def,sequence,resuming,save,manual=false){
   // ledger. Preserve the old draw too when resuming a pre-upgrade save.
   if(other?.id===def.id && !other.indices)other.indices=previousDraw(st,def);
   let draft,scene;
-  const indices=stored?.indices ?? (settings.scenarioProgress?.[def.id]?.pending && previousDraw(st,def));
-  if(resuming && stored?.id===def.id && validDraw(def,indices) &&
-    Array.isArray(stored.path) && stored.path.length<=24 && stored.path.every(i=>Number.isSafeInteger(i) && i>=0)){
-    scene=draw(st,def,sequence,indices);
-    if(stored.path.every(index=>scene.turn?.options[index] && scene.choose(index)) && scene.turn){
-      draft=stored;
-      const prior=settings.scenarioProgress?.[def.id];
-      if(!prior?.pending || Object.keys(indices).some(k=>prior.indices?.[k]!==indices[k]))
-        startScenario(st,def.steps?def:{...def,slots:{}},scene.indices);
-    }
+  const restored=resuming && replay(st,def,sequence,stored);
+  if(restored){
+    scene=restored.scene;
+    draft=stored;
+    const prior=settings.scenarioProgress?.[def.id];
+    if(!prior?.pending || Object.entries(restored.indices).some(([k,v])=>prior.indices?.[k]!==v))
+      startScenario(st,def.steps?def:{...def,slots:{}},scene.indices);
   }
   if(!draft){
     // The selector evaluated this precise draw. Only the immediate launch
@@ -174,7 +208,7 @@ export function openPass(st,pack,plan,level,sequence,generate,save,manual=false)
   if(draft){
     prepared=build(draft);
     const {scene}=prepared;
-    if(!draft.path.every(i=>scene.turn && scene.choose(i)) || !scene.turn)draft=null;
+    if(!replayChoices(scene,draft.path))draft=null;
   }
   if(!draft){
     prepared=dialogueOpening(st,generate);

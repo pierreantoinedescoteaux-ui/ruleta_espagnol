@@ -52,11 +52,19 @@ export function lessonStage(st,card,now=Date.now()){
   if(needsMeaning(st,card))return priorProduction(st,card)?undefined:'new';
   const r=st.wordReview?.[key(card)];
   if(e.missed || r?.missed && !e.recalled)return 'repair';
-  if(e.known || r?.level>=2 || productions(e)>=3)return;
+  const hits=productions(e);
+  if(e.known || hits>=3)return;
   // Prior spaced records without per-attempt counters are not new lessons.
-  if((e.recalled || r?.level) && !productions(e))return;
-  if(!e.recognized && !productions(e) && !r?.choices)return 'quiz';
-  if(productions(e)<lessonRecalls(st.settings).recallNew)return 'recall';
+  if((e.recalled || r?.level) && !hits)return;
+  // A first quiz and two recalls on separate days can already yield level 2.
+  // Finish the requested third recall in that case. Keep old or stronger
+  // histories, incidental answers and completed goals out of discovery.
+  if(r?.level>=2){
+    if(e.recognized && hits>=r.level && hits<lessonRecalls(st.settings).recallNew)return 'recall';
+    return;
+  }
+  if(!e.recognized && !hits && !r?.choices)return 'quiz';
+  if(hits<lessonRecalls(st.settings).recallNew)return 'recall';
   if(!e.sentenceRun && wordContext(card))return 'context';
 }
 

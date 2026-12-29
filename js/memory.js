@@ -96,7 +96,7 @@ export function memorySnapshot(st,now=Date.now()){
     const band=seen ? memoryBand(st,card,now) : 4;
     const score=seen || wordParts(card).length ? wordStrength(st,card,now) : 0;
     inventory.push({card,personal,favorite,known,pos,themes,units,kind,band,seen,unseen:!seen,
-      course:!!original,conjugable,owned:seen || personal || favorite,
+      course:!!original,conjugable,owned:seen || personal || favorite,difficult:e.difficultSince!=null,
       gender:pos==='Nom' ? genderFor(card) : '', family,category,
       score:seen || score ? score : null,
       due:seen ? reviewDate(st,card) : undefined,last:st.wordReview[key]?.last,
@@ -146,6 +146,7 @@ export function listWords(inventory,scope='owned',query='',band='',filters={}){
   // Search both labels for that same key without creating a duplicate.
   const contains=card=>lookupLabels(card).some(label=>fold(label).includes(q));
   const rows=inventory.filter(row=>(view==='all' || row[view]) &&
+    (!filters.shelf || filters.shelf.has(keyFor(row.card))) &&
     facets.every(([key,yes,no])=>accepts(value=>matches(row,key,value),yes,no)) &&
     (!q || contains(row.card) || row.card.catalogKey && course.has(row.card.catalogKey) && contains(course.get(row.card.catalogKey))))
     .sort(sorts.es);

@@ -302,3 +302,8 @@ R230 cloud-backup storage-boundaries @backup_edges @offline_progress !device
 R231 conversation-goals dialogue-availability dialogue-tasks @task_dialogues
 R232 word-lesson memory learner-trials @word_learning @guided_pass
 R233 advance @manual_return
+R234 decision-replies conversation-goals dialogue-availability @decision_dialogues
+R235 repair-retention word-lesson memory @word_learning @guided_pass
+R236 journeys memory @express_words @manual_return
+R237 journeys decision-replies @decision_dialogues @task_dialogues
+R238 @decision_dialogues @manual_return @exercise_dialogue
