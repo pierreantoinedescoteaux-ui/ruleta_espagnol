@@ -1,5 +1,6 @@
 // A guided pass owns a small list of bilingual identities, never an answer
 // transcript. Manual exercises and timed rounds keep their own format.
+import { meaningLabel } from './word-building.js';
 import { eyeButton } from './known.js';
 import { pairIntroductions } from './word-links.js';
 import { keyFor } from './stars.js';
@@ -276,8 +277,8 @@ export function studyHelp(st,save,instruction,turn,markHelp){
   for(const c of targets.slice(0,3)){
     const help=document.createElement('button');
     help.type='button';help.dataset.studyTerm='';
-    help.meaning=c;help.textContent=c.fr;
-    help.setAttribute('aria-label','Traduire et écouter · '+c.fr);
+    help.meaning=c;help.textContent=meaningLabel(c);
+    help.setAttribute('aria-label','Traduire et écouter · '+help.textContent);
     help.onclick=()=>{markHelp({card:c,es:c.es});observe(st,c,'shown');save()};
     wrap.append(help);
   }

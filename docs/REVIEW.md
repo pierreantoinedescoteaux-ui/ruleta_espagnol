@@ -451,3 +451,9 @@ Each request counts once. Live means available in the installed release. Preview
 - **R236 · Preview · Difficult words** — Mark violet and orange, select Les couleurs in Mots, open Autres options and recall those two. Open the lexicon and check the selection after a detour.
 - **R237 · Preview · Leave and return** — Pause after the first reply. Open Parler, resume, check Échanges précédents and finish. Reopen before viewing the result and check that the last answer has been saved once.
 - **R238 · Preview · Small-screen speaking** — At 320 px open the keyboard, type a correction and open the recap. Verify the submit control, topic score, choices and current task remain reachable.
+
+## Conversations for the full path · 1.88.0
+
+- **R239 · Preview · Every topic** — Choose Parler → Toutes les situations. Try an arrival mix-up, identifying a friend or a neighbourhood decision. Check all three medals in every topic and the [recall routes](CONVERSATIONS-188.md).
+- **R240 · Preview · Find an exchange** — Search for « estacionamiento », « hébergement » or « garder une place ». Start a scene directly, leave after answering and return via the same search. Check the filter, prompt and earlier decision.
+- **R241 · Preview · Meaning and uncertainty** — Correct an appointment with « No, estará lista a las dos ». Omitting the comma from this correction should open comparison. Check that an alternate answer can advance without granting a missing target.

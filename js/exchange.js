@@ -494,8 +494,10 @@ export function exchangeSequence(scene,{pack,level,focus}={}) {
       // Reviewed alternatives can preserve the decision but change the words.
       const used=spoken && replyForms(option).find(s=>surface(s)===surface(spoken));
       const hits=pack ? evidence(pack,used ? {es:used} : option) : [];
-      for(const {form,source} of option.bindings || []){
-        if(surface(used || option.es).includes(surface(form)) && !hits.includes(source.es))hits.push(source.es);
+      for(const {form,source,also=[]} of option.bindings || []){
+        // A contraction is valid only for this slot and this accepted reply.
+        const words=surface(used || option.es);
+        if([form,...also].some(f=>words.includes(surface(f))) && !hits.includes(source.es))hits.push(source.es);
       }
       current = scene.next(index);
       const result = current.done ? {reply:current.value} : {};

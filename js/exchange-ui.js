@@ -1,3 +1,4 @@
+import { meaningLabel } from './word-building.js';
 import { creditDialogueForm } from './flow-feedback.js';
 import { applyParts, dialogueParts, showParts, observeMatches } from './answer-parts.js';
 import { observeSentence } from './sentence-memory.js';
@@ -31,6 +32,17 @@ function button(parent,name,label,action) {
 
 // A speech alternative can resolve to the same intent. Never use a secondary
 // guess to commit a different plan, or infer a new fact from unknown prose.
+// Speech recognition often drops punctuation. A leading "no" can
+// reverse a fact when a pause or a question mark disappears. Let an
+// explicit negative model stand, otherwise leave the turn for comparison.
+function unclearNegative(input,variants){
+  const said=input.trim();
+  if(!/^no\s/iu.test(said) || said.endsWith('?'))return false;
+  if(/^no\s+(?:no|gracias|por favor|todavía no|ya no)\b/iu.test(said))return false;
+  const matched=variants.filter(model=>choiceIndex(said,[model])===0 || acceptedAccent(said,model));
+  return matched.length>0 && matched.every(model=>/^(?:no,|¿no\s)/iu.test(model));
+}
+
 export function matchIntent(turn,text,candidates=[]) {
   if(turn.ambiguous && [text,...candidates].some(s=>turn.ambiguous.test(s.trim())))return -1;
   const labels=turn.options.map(replyForms);
@@ -38,6 +50,8 @@ export function matchIntent(turn,text,candidates=[]) {
     const exact=labels.map(variants=>choiceIndex(phrase,variants)>=0);
     return exact.some(Boolean) ? exact : labels.map(variants=>variants.some(model=>acceptedAccent(phrase,model)));
   }
+  if([text,...candidates].some(s=>/^no\s/iu.test(s.trim()) &&
+      labels.some(variants=>unclearNegative(s,variants))))return -1;
   const main=matches(text);
   const index=main.indexOf(true);
   if(index<0 || main.lastIndexOf(true)!==index)return -1;
@@ -176,7 +190,7 @@ export function prepareDialogue(panel,scene,st,save,{rows,terms},practice,start)
   }
   const marks=[];
   function card(item,row){
-    const {es,fr}=item;
+    const es=item.es,fr=meaningLabel(item);
     const block=add(host,'div','prep-card');
     const copy=add(block,'button','prep-copy');
     copy.type='button';
@@ -545,15 +559,15 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
         compare('Cette réponse exprime une autre intention.');
         return;
       }
-      const result=scene.choose(index,text);
+      const option=turn.options[index];
+      const variants=replyForms(option);
+      const accented=text && choiceIndex(text,variants)<0 && variants.find(model=>acceptedAccent(text,model));
+      const result=scene.choose(index,accented || text);
       if (!result) return;
       settled=true;
       if (corrected && !tried) recordMiss();
       else if (validated) self=true;
       else sfx.ok();
-      const option=turn.options[index];
-      const variants=replyForms(option);
-      const accented=text && choiceIndex(text,variants)<0 && variants.find(model=>acceptedAccent(text,model));
       const equivalent=text && choiceIndex(text,[option.es])<0;
       if(accented){
         markHelp();

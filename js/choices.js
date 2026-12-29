@@ -11,11 +11,11 @@ export function toolsFor(label,cls){
 
 // Filter the existing links in place, including a heading in the search
 // when the catalogue is grouped. Closing the catalogue restores its order.
-const fold=text=>text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
-export function filterTiles(search,host,empty){
+export const fold=text=>text.normalize('NFD').replace(/\p{M}/gu,'').replace(/[’‘ʼʻ]/gu,"'").toLowerCase();
+export function filterTiles(search,host,empty,additional){
   search.oninput=()=>{
     const parts=fold(search.value).trim().split(/\s+/);
-    let count=0,section;
+    let count=additional?.(parts) || 0,section;
     for(const tile of host.children){
       if(tile.tagName==='H3'){
         section=tile;

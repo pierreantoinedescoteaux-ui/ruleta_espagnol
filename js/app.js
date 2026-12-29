@@ -46,7 +46,7 @@ import { cheer, recordings } from './rewards.js';
 import { stopVoice } from './voice-input.js';
 import { renderContexts } from './contexts.js';
 import { studyCards } from './study-cards.js';
-import { conversationShelves, conversationMenu, openWordHome } from './word-home.js';
+import { conversationShelves, conversationMenu, searchDialogues, openWordHome } from './word-home.js';
 import { setupMemory } from './memory-ui.js';
 import { dueWords, recordWord } from './review.js';
 import { openRecall, openRepairs } from './recall.js';
@@ -138,7 +138,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       if(inShelf)shelf.close();
       openTopicById(id,st,persist,'talk');
     });
-    if(!inShelf)filterTiles($('talk-search'),host,$('talk-empty'));
+    if(!inShelf)filterTiles($('talk-search'),host,$('talk-empty'),
+      searchDialogues($('talk-matches'),rows,(id,dialogue,back)=>openTopicById(id,st,persist,{dialogue,back})));
     else{
       shelf.querySelector('.talk-continue')?.remove();
       const pending=rows.find(r=>r.continuation);

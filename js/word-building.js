@@ -1,5 +1,12 @@
 // A base can yield more than one word. Give a precise French target so the
 // learner can choose the meaning as well as the form. See docs/WORD-BUILDING.md.
+// A dialogue hint names the meaning. The isolated lesson still asks the
+// learner to derive a word from its base. Neither display changes the key.
+export function meaningLabel(card){
+  return card.base && typeof card.target==='string' ?
+    card.target.replace(/[«»]/g,'').replace(/ +/g,' ').trim() || card.fr : card.fr;
+}
+
 function card(base, target, es, example, translation, tip) {
   return { base, target, es, fr: `À partir de « ${base} », comment dire ${target} ?`, example, translation, tip };
 }

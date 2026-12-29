@@ -459,8 +459,8 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0,line
       const plan=resume?.guided ? resume : {mode:'words',guided:true};
       start(null,{...plan,back:()=>{dialog.close();route.back()}});
     }else if(route==='guided')start(null,resume?.guided ? resume : {mode:'words',guided:true});
-    else if(route?.resumeDialogue && talks){
-      const def=defs.find(d=>d.id===route.resumeDialogue && manualContinuation(st,d));
+    else if((route?.resumeDialogue || route?.dialogue) && talks){
+      const def=defs.find(d=>d.id===route.dialogue || (d.id===route.resumeDialogue && manualContinuation(st,d)));
       if(def)scenario(def,()=>{dialog.close();route.back()});
       else talks();
     }else if(route==='talk' && talks)talks();

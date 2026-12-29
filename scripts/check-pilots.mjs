@@ -86,5 +86,5 @@ for(const {pack,scenarios} of goals)for(const def of scenarios){
   }
   assert.ok(starts.size>4,def.id+' insufficient opening variety');
 }
-assert.deepEqual(new Set(report.bronze),new Set(['run','coffee','feel','theme-0','theme-35','theme-42','theme-54','theme-53','theme-58',...domains.map(([i])=>'theme-'+i),...batches.filter(b=>b.pattern).map(b=>b.unit)]));
+assert.deepEqual(new Set(report.bronze),new Set(['run','coffee','feel','theme-0','theme-35','theme-42','theme-54','theme-53','theme-58',...[1,2,3,5,6,8,9,10,11,12,13,18,30,48,50].map(i=>'theme-'+i),...domains.map(([i])=>'theme-'+i),...batches.filter(b=>b.pattern).map(b=>b.unit)]));
 console.log('Pilot checks',JSON.stringify({...report,pools:pools.size,bilingualValues:values.size,identifiedSenses:senses.size}));

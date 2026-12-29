@@ -95,3 +95,14 @@
 #v-lexicon .drill-actions :is(select,button:only-of-type) {grid-column:1/-1}
 #v-lexicon .lex-drills select {min-height:44px}
 #v-lexicon .lex-practice button {min-width:0;overflow-wrap:anywhere}
+
+/* A direct result keeps its subject and medal visible before a tap. */
+#talk-matches:empty { display:none }
+#talk-matches { display:grid; gap:8px; margin:10px 0 }
+#talk-matches button {
+  background:var(--card); color:var(--ink); border:1px solid var(--line);
+  text-align:left; border-radius:15px; padding:10px 38px 10px 14px;
+  position:relative; font:900 16px/1.2 Nunito,sans-serif; overflow-wrap:anywhere
+}
+#talk-matches small { display:block; font:750 14px/1.25 Nunito,sans-serif; margin-top:3px }
+#talk-matches button::after { content:"›"; position:absolute; right:14px; top:50%; transform:translateY(-50%); font-size:24px }

@@ -24,7 +24,7 @@ test('each category can use a scoped flow and keeps the source sense throughout 
       const scope=progress.scope();
       flow.configure(scope);
       for(const mode of ['mix','words','recall','gap','full','talk']){
-        if(mode==='talk' && !allows(pack,scope.cards,mode))continue;
+        if(mode==='talk' && !allows(pack,scope.cards,mode,scope.level))continue;
         const task=flow.next(mode);
         if(mode==='talk')assert.ok(scope.cards.some(c=>c.es===task.focus));
         else assert.ok(scope.cards.includes(task.card),f.id+' '+mode);

@@ -1,3 +1,5 @@
+import { meaningLabel } from './word-building.js';
+import { fold } from './choices.js';
 import { flagIcon } from './known.js';
 import { keyFor } from './stars.js';
 import { personalPair, similarGroup } from './similar.js';
@@ -10,7 +12,7 @@ import { newTargets } from './guided-pass.js';
 import { openTopicById, topicEntry } from './topics.js';
 import { unitPath, chapters } from './unit-path.js';
 import { progression } from './levels.js';
-import { dialogueList, manualContinuation } from './topic-study.js';
+import { dialogueList, manualContinuation, metals } from './topic-study.js';
 import { topicArt } from './topic-art.js';
 import { tagFeedback } from './feedback.js';
 
@@ -46,13 +48,49 @@ export function conversationShelves(st){
     const defs=dialogueList(topic,progression(topic,st));
     if(defs.length){
       const resume=defs.find(d=>d.id===st.settings.manualScenes?.[topic.id]?.id);
-      rows.push({...unit,count:defs.length,art:topicArt(topic.artId || unit.id),
+      rows.push({...unit,defs,count:defs.length,art:topicArt(topic.artId || unit.id),
         continuation:resume && manualContinuation(st,resume)});
     }
   }
   const recent=st.settings.recentTopics;
   const rank=r=>Array.isArray(recent) && recent.includes(r.id)?recent.indexOf(r.id):Infinity;
   return rows.sort((a,b)=>rank(a)-rank(b));
+}
+// Search only the available dialogues, including their eligible opening
+// meanings. Never create a second curriculum or persist an index in a save.
+export function dialogueFinder(rows){
+  const entries=rows.flatMap(row=>row.defs.map(def=>{
+    const pool=def.slots?.[def.focusSlot] || [];
+    const terms=pool.filter((_,i)=>!def.allowed || def.allowed.includes(i)).flatMap(x=>x.source?[x.source.es,meaningLabel(x.source)]:[]);
+    const topic=fold(row.title);
+    const title=fold(def.title);
+    return {topic,title,all:[topic,title,fold(metals[def.level]),...terms.filter(Boolean).map(fold)].join(' '),
+      row,def};
+  }));
+  return parts=>{
+    if(parts.join('').length<3)return [];
+    return entries.filter(({topic,title,all})=>parts.every(p=>all.includes(p)) &&
+      (!parts.every(p=>topic.includes(p)) || title===parts.join(' ')))
+      .sort((a,b)=>Number(parts.every(p=>b.title.includes(p)))-Number(parts.every(p=>a.title.includes(p))));
+  };
+}
+
+export function searchDialogues(host,rows,open){
+  const find=dialogueFinder(rows);
+  return parts=>{
+    host.replaceChildren();
+    for(const {row,def} of find(parts)){
+      const button=document.createElement('button');
+      button.type='button';
+      button.dataset.dialogue=def.id;
+      const sub=document.createElement('small');
+      sub.textContent=row.title+' · '+metals[def.level];
+      button.append(def.title,sub);
+      button.onclick=()=>open(row.id,def.id,()=>button.focus({preventScroll:true}));
+      host.append(button);
+    }
+    return host.childElementCount;
+  };
 }
 export function conversationMenu(host,rows,open){
   host.replaceChildren();

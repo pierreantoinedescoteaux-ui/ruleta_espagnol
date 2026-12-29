@@ -50,12 +50,15 @@ test('gym, its narrower selections and Mémoire share the exact reviewed pair',(
     assert.deepEqual(plan.role.pool,pair);
     assert.equal(flow.next('talk',plan.cards[0]).focus,pair[0].es);
   }
-  const other=gym.items.find(c=>!gym.social.some(r=>r.pool.includes(c)));
+  // The old first non-social item (el gimnasio) now has a named Or
+  // booking. Exercise both that route and a genuinely sentence-only one.
+  const other=select(gym.items,'la toalla');
   const narrow=createFlow(gym.id,st,{level:1,cards:[pair[0],other]},gym);
   assert.notEqual(narrow.followUp('recall',[pair[0]])?.mode,'talk');
   const privateCopy=createCard({es:pair[0].es,fr:'autre sens',pos:'Nom'},null,[]);
   const free=createFlow(gym.id,st,{extraWords:[privateCopy]},gym);
   assert.equal(free.followUp('recall',[privateCopy]),undefined);
+  assert.equal(free.followUp('recall',[select(gym.items,'el gimnasio')]).scenario.id,'theme-18-task-booking');
   const phrase=free.followUp('recall',[other]);
   assert.equal(phrase.mode,'full');
   assert.equal(free.next('full',phrase.cards[0]).card,other);

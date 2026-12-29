@@ -20,7 +20,9 @@ function book(pack,settings,recipes){
     Object.assign(facts,setting);
     for(const key of ['x','x2']){
       const {answer,reply,source}=facts[key];
-      facts[key+'Answer']={...answer,otherForms:answer.alternatives,binding:{source,form:source.es}};
+      const binding={source,form:answer.realized || source.es};
+      if(answer.also)binding.also=answer.also;
+      facts[key+'Answer']={...answer,otherForms:answer.alternatives,binding};
       facts[key+'Reply']=reply;
     }
   });
@@ -312,3 +314,5 @@ const peopleGoals=book(people,[
 ]);
 
 export const decisionGoals=[timeGoals,peopleGoals];
+
+export {book,pair,step};

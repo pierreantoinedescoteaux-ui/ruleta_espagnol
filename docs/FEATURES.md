@@ -463,3 +463,9 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R236. Practise a chosen topic’s difficult words directly from memory. Keep the selection through the lexicon and a deliberate Back. Allow an explicit practice without changing due dates merely by opening the list.
 - R237. Reopen a valid pending dialogue from Parler. Rebuild previous model lines without saving transcripts. Count rereading a requested fact as help. Save completion once at the final response. Distinguish progress in the level from the just-finished dialogue.
 - R238. Keep dialogue instructions, inputs, scores and actions legible on narrow screens with and without the keyboard.
+
+## Conversations for the full path · 1.88.0
+
+- R239. Offer at least one playable situation per medal across all 63 main subjects, with different purposes and contextual feedback. Route eligible opening meanings from a single recall. Preserve shared two-word drills, manual bookmarks, assisted practice and private boundaries.
+- R240. Search by situation, topic, eligible Spanish opening or French meaning within Parler. Support accents, launch a chosen dialogue directly and return to results. Reuse existing topic art, rules, scores, saved facts and offline behavior.
+- R241. Replay independent examples, counterexamples, question and statement collisions and negative corrections against the exact turn. An ambiguous response goes to comparison. Credit only the spoken meaning, including explicitly reviewed contractions.

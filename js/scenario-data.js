@@ -1,3 +1,6 @@
+import {grammarDecisions} from './grammar-decisions.js';
+import {socialDecisions} from './social-decisions.js';
+import {cityDecisions} from './city-decisions.js';
 import { decisionGoals } from './decisions.js';
 import { conversationGoals } from './conversation-goals.js';
 import { sharedGoals } from './dialogue-tasks.js';
@@ -299,4 +302,4 @@ function pain(pack){
 }
 
 export const goals=[running,coffee,feelings,pain('run'),pain('theme-18'),
-  ...batches.filter(b=>b.pattern==='order').map(b=>orderGoals(b,hours)),...bronzeGoals,...sharedGoals,...conversationGoals,...decisionGoals];
+  ...batches.filter(b=>b.pattern==='order').map(b=>orderGoals(b,hours)),...bronzeGoals,...sharedGoals,...conversationGoals,...decisionGoals,...cityDecisions,...socialDecisions,...grammarDecisions];

@@ -115,8 +115,8 @@ export function createFlow(id, st, options={}, customPack=null) {
   let level, scope, priority, supported, speaking, pace, preview=[];
   // Named recipes can be the only conversation in an imported topic.
   // Keep manual Mix and social exchanges on their existing planners.
-  const recipes=customPack && !customPack.reviewOnly && !customPack.practiceItems
-    ? scenariosFor(id).filter(d=>d.focusSlot) : [];
+  const recipes=customPack?.reviewOnly || customPack?.practiceItems ? []
+    : scenariosFor(id).filter(d=>d.focusSlot && (customPack || d.boundFocus));
   function recipe(targets){
     if(!recipes.length)return;
     const keys=new Set(scope.map(keyFor));
@@ -436,7 +436,20 @@ export function createFlow(id, st, options={}, customPack=null) {
     if(!practiced.length)return;
     if(mode==='words')return {mode:'recall',cards:practiced};
     if(mode==='recall' || mode==='full'){
-      const def=recipe(practiced);
+      const matches=social.flatMap(role=>{
+        const pool=role.pool.filter(c=>scope.includes(c));
+        const used=pool.filter(c=>practiced.includes(c));
+        if(pool.length<2 || !used.length)return [];
+        const candidate={...role,pool:used.length>1?used:pool};
+        const usable=used.filter(c=>offersFocus(candidate,c.es,level));
+        return usable.length ? [{...candidate,used:usable}] : [];
+      }).sort((a,b)=>b.used.length-a.used.length);
+      const role=matches[0];
+      // A single recalled meaning can use a named decision on an authored
+      // shelf too. Keep the multi-word story planner for authored batches.
+      // Preserve a shared two-word drill when a new scene would only
+      // exercise one item and silently drop the other from this batch.
+      const def=(customPack || practiced.length===1) && !(role?.used.length>=2) && recipe(practiced);
       if(def){
         const slot=def.slots[def.focusSlot];
         const hits=practiced.map(c=>slot.findIndex((o,i)=>(!def.allowed || def.allowed.includes(i)) && keyFor(o.source)===keyFor(c))).filter(i=>i>=0);
@@ -447,15 +460,6 @@ export function createFlow(id, st, options={}, customPack=null) {
           return {mode:'talk',cards:[focus],scenario:{...def,forced}};
         }
       }
-      const matches=social.flatMap(role=>{
-        const pool=role.pool.filter(c=>scope.includes(c));
-        const used=pool.filter(c=>practiced.includes(c));
-        if(pool.length<2 || !used.length)return [];
-        const candidate={...role,pool:used.length>1?used:pool};
-        const usable=used.filter(c=>offersFocus(candidate,c.es,level));
-        return usable.length ? [{...candidate,used:usable}] : [];
-      }).sort((a,b)=>b.used.length-a.used.length);
-      const role=matches[0];
       const story=!customPack && bestStory(id,practiced.filter(c=>items.includes(c) && supported.has(c.es)));
       if(story && !(role?.used.length>=2))return {mode:'talk',cards:[story],batch:practiced};
       if(role)return {mode:'talk',cards:[role.used[0]],role,batch:practiced};
