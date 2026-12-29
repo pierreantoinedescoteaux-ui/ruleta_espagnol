@@ -65,7 +65,7 @@ import { VERBS, TENSES } from './verbs.js';
 import { conjugate, explain, hint } from './conjugate.js';
 import { example } from './sentences.js';
 import * as store from './store.js';
-import {mountCloud} from './cloud-backup.js';
+import {mountCloud,importedFile} from './cloud-backup.js';
 import { multiSelect } from './verb-filters.js';
 import { repeatedMiss, gradeFor, keepRound, logAttempt, readRound } from './verb-round.js';
 import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, stopSessionMusic, setMicActive, sfx, speak, unlock, voiceName, pickVoice, hasVoice } from './audio.js';
@@ -1449,7 +1449,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     try { await navigator.clipboard.writeText(store.exportData(st)); $('save-msg').textContent = 'Copié ! Colle-le dans une note pour le garder.'; }
     catch (e) { $('save-msg').textContent = 'Impossible de copier ici.'; }
   };
-  function restoreProfile(text) {
+  function restoreProfile(text,fromFile=false) {
     try {
       const next=store.restoredProfile(text);
       next.saved = normalizeSaved(next.saved);
@@ -1459,6 +1459,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
         $('save-msg').textContent = 'Import impossible. Vérifie le stockage. Ta progression reste intacte.';
         return;
       }
+      if(fromFile)importedFile();
       Object.assign(st, next);
       refreshTour();
       learning.clearUndo();
@@ -1473,7 +1474,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   $('imp').onchange = async (ev) => {
     const f = ev.target.files[0];
     if (!f) return;
-    try { restoreProfile(await f.text()); }
+    try { restoreProfile(await f.text(),true); }
     catch { $('save-msg').textContent = 'Lecture du fichier impossible.'; }
     finally { ev.target.value = ''; }
   };

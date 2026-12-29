@@ -1,7 +1,8 @@
-import {firebaseConfig,appleEnabled} from './cloud-config.js';
+import * as config from './cloud-config.js';
 import {hasWork,inspectSave,decodeCopy,publish,problem} from './backup-data.js';
 import {onProgressSaved,savedProfile} from './store.js';
 
+const {firebaseConfig,appleEnabled,cloudflareConfig}=config;
 const date=at=>new Date(at).toLocaleString('fr-CA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const message={
   'auth/popup-blocked':'Autorise les fenêtres de connexion, puis réessaie.',
@@ -10,6 +11,10 @@ const message={
   'auth/account-exists-with-different-credential':'Reconnecte-toi avec le fournisseur utilisé au départ.',
   'permission-denied':'Accès refusé. Vérifie ton compte ou reconnecte-toi.',
   'resource-exhausted':'Quota du nuage atteint. Ruleta réessaiera plus tard.',
+  expired:'Session expirée. Reconnecte-toi pour reprendre la sauvegarde.',
+  google:'Google est indisponible. Vérifie ta connexion et réessaie.',
+  offline:'Reviens en ligne pour te connecter.',
+  missing:'Copie introuvable. Essaie une autre date.',
   invalid:'Copie illisible. Essaie une autre date. Tes données restent intactes.',
   unsupported:'Mets à jour ton navigateur pour lire cette copie.',
   large:'Copie trop volumineuse. Utilise Exporter pour la conserver.',
@@ -20,14 +25,31 @@ const message={
 };
 const gap=5*60*1000;
 
+// A file may represent another learner. Forget consent even if the provider
+// hasn't finished initializing or this installation is currently offline.
+export function importedFile(){
+  for(let i=localStorage.length-1;i>=0;i--){
+    const k=localStorage.key(i);
+    if(k?.startsWith('ruleta.backup.'))localStorage.removeItem(k);
+  }
+  window.dispatchEvent(new Event('ruleta-file-import'));
+}
+
 export async function mountCloud(restore){
-  if(!firebaseConfig)return;
+  if(!cloudflareConfig && !firebaseConfig)return;
   const el=id=>document.getElementById('cloud-'+id);
   const panel=el('panel'),status=el('status'),note=el('note'),list=el('list');
   panel.hidden=false;
   let service;
+  const gis=el('gis'),google=el('google');
+  if(cloudflareConfig){
+    el('intro').textContent='Google vérifie ton identité. Après activation, Ruleta garde des copies privées de ta progression, de ton carnet et de tes réglages sur Cloudflare.';
+    google.textContent='Afficher la connexion Google';
+  }
   try{
-    service=(await import('./cloud-provider.js')).provider(firebaseConfig);
+    service=cloudflareConfig
+      ? (await import('./cloudflare-provider.js')).provider(cloudflareConfig)
+      : (await import('./cloud-provider.js')).provider(firebaseConfig);
   }catch{status.textContent='Connexion indisponible. Export local disponible.';return}
   let account,vault,cursor,entries=[],busy=false,paused=false,pending=false,timer,failures=0;
   const settings=document.querySelector('#tabs [data-v=settings]');
@@ -35,7 +57,9 @@ export async function mountCloud(restore){
     settings.classList.toggle('backup-warning',on);
     settings.ariaLabel=on?'Réglages · sauvegarde à vérifier':'Réglages';
   }
-  const key=()=> 'ruleta.backup.'+firebaseConfig.projectId+'.'+account.uid;
+  // Consent belongs to this specific installation and sign-in. A new Worker
+  // grant requires a new choice, even after signing back into the same account.
+  const key=()=> 'ruleta.backup.'+(cloudflareConfig?'worker.'+account.grant:firebaseConfig.projectId)+'.'+account.uid;
   const mark=(row,restored)=>{
     cursor={id:row.id,hash:row.hash,at:row.at,xp:row.xp,restored};
     try{localStorage.setItem(key(),JSON.stringify(cursor))}
@@ -60,7 +84,7 @@ export async function mountCloud(restore){
     el('account').textContent=account?.email || account?.displayName || '';
     el('connected').hidden=!account;
     el('login').hidden=!!account;
-    el('apple').hidden=!appleEnabled;
+    el('apple').hidden=!!cloudflareConfig || !appleEnabled;
     el('last').textContent=cursor?.at && !status.textContent.startsWith('À jour') && !cursor.restored?'Dernière copie vérifiée sur cet appareil · '+date(cursor.at):'';
   }
   function report(text,detail=''){
@@ -86,6 +110,18 @@ export async function mountCloud(restore){
       list.append(button);
     }
   }
+  function resetConsent(){
+    if(!account)return;
+    // Invalidate in-flight checks before any of them can write a new cursor.
+    account={...account};
+    clearTimeout(timer);timer=null;
+    cursor=null;pending=false;busy=false;
+    choose();attention(true);controls();
+  }
+  window.addEventListener('ruleta-file-import',resetConsent);
+  window.addEventListener('storage',e=>{
+    if(account && e.key===key() && e.newValue===null)resetConsent();
+  });
   async function run(action,row){
     if(!account || busy || (paused && action==='auto'))return;
     const prior=[status.textContent,note.textContent],waiting=pending;
@@ -110,7 +146,7 @@ export async function mountCloud(restore){
         if(!entries.some(x=>x.id===row.id))return choose();
         const text=await decodeCopy(await source.get(row.id),row);
         if(!current())throw problem('changed');
-        if(!confirm('Restaurer la copie du '+date(row.at)+' ('+row.xp+' XP) ? Elle remplacera la progression de cet appareil.')){
+        if(!confirm('Restaurer la copie du '+date(row.at)+' ('+row.xp+' XP) ? Elle remplacera la progression de cet appareil, y compris les changements non sauvegardés. Les sauvegardes automatiques reprendront ensuite.')){
           if(paused || !cursor || cursor.id!==head?.id)return choose();
           report(...prior);
           if(waiting)schedule(3000);
@@ -130,10 +166,17 @@ export async function mountCloud(restore){
         if(!info){if(head)return choose()}
         else if(head && !confirm('Utiliser les '+info.xp+' XP de cet appareil pour les prochaines sauvegardes ? La copie de '+head.xp+' XP reste dans l’historique.'))return choose();
         paused=false;
-        if(!head && !info){
+        if(!head){
           localStorage.setItem(key(),JSON.stringify({id:null}));
           cursor={id:null};
         }
+      }else if(cursor && info && head && cursor.id!==head.id && info.hash===head.hash){
+        // The server may have committed just as the connection dropped.
+        // Verify the bytes before adopting a matching revision.
+        await decodeCopy(await source.get(head.id),head);
+        if(!current())throw problem('changed');
+        mark(head);attention(false);failures=0;
+        report('À jour · '+date(head.at));return;
       }else if(!cursor || cursor.id!==(head?.id||null) ||
         (head && (!info || info.xp<(cursor.restored?.xp??head.xp))))return choose();
       if(!info){attention(false);report('En attente de ta première séance');return}
@@ -147,12 +190,12 @@ export async function mountCloud(restore){
       const result=await publish(source,raw,head?.id||null,current);
       if(owner!==account)return;
       entries=result;mark(entries[0]);history();failures=0;
-      attention(false);report('À jour · '+date(cursor.at));
+      attention(false);report(current()?'À jour · '+date(cursor.at):'Modifications en attente');
     }catch(err){
       if(owner!==account)return;
       const code=err.code;
       if(code==='conflict'){choose();return}
-      const retry=!['invalid','large','unsupported','local','empty'].includes(code);
+      const retry=!['invalid','missing','large','unsupported','local','empty'].includes(code);
       report(retry?'Sauvegarde en attente':'Sauvegarde interrompue',message[code] || 'Nouvel essai automatique dès que possible.');
       if(!retry || failures>=2)attention(true);
       if(retry){
@@ -167,9 +210,21 @@ export async function mountCloud(restore){
       }
     }
   }
-  function login(apple){
+  async function login(apple){
+    function fail(err){
+      if(account)return;
+      gis.hidden=true;gis.replaceChildren();
+      google.hidden=false;
+      report('Connexion interrompue',message[err.code]||'Vérifie ta connexion et réessaie.');
+    }
     report('Connexion…');
-    service.signIn(apple).catch(err=>report('Connexion interrompue',message[err.code]||'Vérifie ta connexion et réessaie.'));
+    try{
+      if(!cloudflareConfig)return await service.signIn(apple);
+      google.hidden=true;
+      gis.hidden=false;
+      await service.signIn(gis,fail);
+      if(!account && !gis.hidden)report('Choisis ton compte Google');
+    }catch(err){fail(err)}
   }
   el('google').onclick=()=>login(false);
   el('apple').onclick=()=>login(true);
@@ -183,12 +238,25 @@ export async function mountCloud(restore){
       localStorage.removeItem(k);
     }catch{report('Déconnexion impossible. Réessaie.')}
   };
-  service.listen(user=>{
+  try{await service.listen((user,reason)=>{
+    if(!user && reason==='expired' && account){
+      try{localStorage.removeItem(key())}catch{}
+    }
+    gis.hidden=true;gis.replaceChildren();
+    google.hidden=false;
     clearTimeout(timer);timer=null;
     attention(false);failures=0;
     account=user;busy=false;pending=false;paused=false;cursor=null;entries=[];history();
     if(!user){
-      report('Sur cet appareil uniquement');
+      if(reason==='switched'){
+        report('Compte modifié dans un autre onglet','Recharge cette page avant de continuer.');
+        attention(true);
+        controls();el('login').hidden=true;return;
+      }
+      if(reason==='expired'){
+        report('Reconnecte-toi',message.expired);
+        attention(true);
+      }else report('Sur cet appareil uniquement');
       controls();return;
     }
     vault=service.vault(user.uid);
@@ -196,7 +264,10 @@ export async function mountCloud(restore){
     if(!cursor)panel.open=true;
     controls();
     run('auto');
-  });
+  })}catch{
+    report('Connexion indisponible',message.local);
+    return;
+  }
   onProgressSaved(()=>{
     if(!account || paused)return;
     const age=Math.max(0,Date.now()-(cursor?.at||0));

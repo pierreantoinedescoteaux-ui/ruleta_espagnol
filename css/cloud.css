@@ -13,3 +13,4 @@
 #cloud-panel #cloud-account{font-weight:800}
 #tabs .backup-warning{position:relative}
 #tabs .backup-warning::after{content:"!";position:absolute;top:1px;right:3px;width:17px;line-height:17px;border-radius:50%;color:white;background:#ae1646;font-weight:900}
+#cloud-gis:not([hidden]){display:grid;justify-items:center;padding:4px 0;min-height:48px}

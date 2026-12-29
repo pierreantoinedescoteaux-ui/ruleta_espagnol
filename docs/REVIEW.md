@@ -439,7 +439,7 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Recovery and practice · R231–233 released with 1.85.0 · R230 pending
 
-- **R230 · Partial · Private backup** — Emulated accounts only. Disconnect during practice and reconnect. Restore a previous version on a fresh device and check a second phone cannot overwrite newer work. Live provider and iPhone checks pending.
+- **R230 · Partial · Private backup** — Cloudflare Worker deployed with public access disabled. Disconnect during practice and reconnect in the local test. Restore a previous version on a fresh device and check a second phone cannot overwrite newer work. Live provider and iPhone checks pending.
 - **R231 · Preview · Four more topics** — Try a new conversation at each medal. Check a different valid phrasing and resume mid-dialogue. See [trial](CONVERSATION-TRIAL.md).
 - **R232 · Preview · Verb meanings** — Read a line with a new verb, reopen and find it in Sens des verbes. Compare [six simulated learners](LEARNING-TRIAL.md).
 - **R233 · Preview · Back and help** — Return to the words menu and wait five seconds. Verify help stays clear of pause and answer controls after a wrong verb on a 320 px phone.
