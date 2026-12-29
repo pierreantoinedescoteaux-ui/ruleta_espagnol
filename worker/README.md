@@ -1,5 +1,7 @@
 # Ruleta backup Worker
 
+**1.89.0** · The dedicated workers.dev route is enabled with a private email list, D1 and a rate limit. Preview URLs are off. The disabled configuration below describes initial provisioning. See [first use, invitations and remaining phone checks](../docs/CLOUD-BACKUP.md).
+
 This is a separate optional service. The GitHub Pages app remains static. Use a recent Node 24 installation for local checks. Only the Worker bundle requires npm.
 
 ```sh

@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.88.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.89.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -458,7 +458,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R240 · Preview · Find an exchange** — Search for « estacionamiento », « hébergement » or « garder une place ». Start a scene directly, leave after answering and return via the same search. Check the filter, prompt and earlier decision.
 - **R241 · Preview · Meaning and uncertainty** — Correct an appointment with « No, estará lista a las dos ». Omitting the comma from this correction should open comparison. Check that an alternate answer can advance without granting a missing target.
 
-## Applying recalled vocabulary · 1.89.0 · phone review pending
+## Applying recalled vocabulary · R242–243 released with 1.89.0 · phone review pending
 
 - **R242 · Preview · Word to decision** — After recalling a transport, shopping or school term, try a [two-turn conversation](TRANSFER-189.md). Change the answer on a later visit and compare the partner’s reply. Try a narrow selection with just one eligible term.
 - **R243 · Preview · Specific search and flexible replies** — Search for « manzana » in Parler, ask for an apple and back out. Search again for « naranja » in the same scene and check that the merchant remembers the apple. Try « Un esfero » for a pen. Check the outcome and the specific word credited separately.

@@ -1,12 +1,14 @@
 # Ruleta backlog
 
-**R230 · Partial** · [Complete Cloudflare activation](CLOUD-BACKUP.md) with a real Google client, private allowlist and an owner-selected workers.dev name. Confirm free tier, isolation, revocation, offline save and explicit recovery on disposable progress before opening access. Preserve file export. Test a real installed iPhone. Keep [learning experiments](NEXT-SPRINT.md) separate.
+**R242–243 · Device checks** · Try the [fruit, transport and classroom choices](TRANSFER-189.md) on an installed phone. Compare the next line after changing the answer. Return to the same search offline.
+
+**R230 · Partial** · [Private Cloudflare backup](CLOUD-BACKUP.md) is configured. Confirm the first Google sign-in, dated read-back and separate-device restore with explicit consent on an actual phone. Do not replace the only local profile or invite other accounts without approval.
 
 **R234–238 · Device checks** · After updating in place, resume an Or time correction from Parler and compare the original time. Verify the actual iPhone keyboard, Back and earlier lines. Try the [difficult colours](JOURNEYS-187.md) with two flagged words. With three recalls selected, check a delayed unaided answer after two prior productions, and compare with a lookup. Do not infer real retention from a replay.
 
 **R239–241 · Device checks** · On an installed phone, open [the parking, concert and stage scenes](CONVERSATIONS-188.md). Repeat one with a natural paraphrase and one with a change of fact. Verify the resumed reply, keyboard and offline return. Record which prompt, answer and turn led to comparison. Device speech and retention remain unmeasured.
 
-**Next independent content work** · Group the 883 sentence routes by conversational need. Look for repeated requests, clarifications and changes of plan where two alternatives really change the response. Measure the gain in exact single-card routes on the same 1,226 placements, keep all prior multi-word drills, and challenge alternatives against changed facts before extending coverage. Keep grammar in a sentence if a conversation adds no useful decision.
+**Next independent content work** · Review the 541 remaining Bronze sentence placements by conversational need, starting with the neighborhood and expressing an opinion. Keep pronouns inside useful clauses. Repeat the [route comparison](TRANSFER-189.md) before expanding.
 
 **R227–229 phone check** · Once the [daily calendar](GOALS.md#daily-calendar--local-preview-1840) is on the device, finish today, advance one lesson and open tomorrow. Verify each assigned date and the practice outline. Reopen the installed app offline the next day, check the regular path if already done, then extend the deadline. Preserve the earned day. Confirm the star animation with Reduce Motion on and off.
 
