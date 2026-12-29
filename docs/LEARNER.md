@@ -1,6 +1,6 @@
 # Learner decisions
 
-- Prefer optional Google access on free Cloudflare Workers and D1 for [automatic backups](CLOUD-BACKUP.md). Retain the current origin and no-account local mode. The [next autonomous learning sprint](NEXT-SPRINT.md) is a plan only. Pair each result with a baseline, an independent challenge and a stop rule.
+- Prefer optional Google access on free Cloudflare Workers and D1 for [automatic backups](CLOUD-BACKUP.md). Retain the current origin and no-account local mode. The [autonomous learning sprint](NEXT-SPRINT.md) was authorized independently of account setup. Pair each result with a baseline, an independent challenge and a stop rule.
 
 - Automatic private backup matters more than reminders. Keep the existing shareable app and free hosting, with an optional one-time sign-in for recovery. Retain offline practice and manual export. See [backup](CLOUD-BACKUP.md).
 

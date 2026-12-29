@@ -1,6 +1,6 @@
 # Private recovery · R230
 
-**Current status** · The published app, 1.85.0, saves locally. The 1.86.0 candidate can use Cloudflare. Its production config stays null. The dedicated Cloudflare Worker has ENABLED set to no, no public route or preview URL, and an empty D1 database. No learner has a verified remote backup from this work. Continue to use **Réglages → Sauvegarde → Exporter** from the installation with the right progress. Store the file privately and verify it reached the destination. Keep the app installed.
+**Current status** · Versions 1.85.0 through 1.87.0 save locally. The Cloudflare adapter introduced in 1.86.0 stays disconnected with a null production configuration. The dedicated Cloudflare Worker has ENABLED set to no, no public route or preview URL, and an empty D1 database. No learner has a verified remote backup from this work. Continue to use **Réglages → Sauvegarde → Exporter** from the installation with the right progress. Store the file privately and verify it reached the destination. Keep the app installed.
 
 ## One-time owner setup before activation
 

@@ -444,7 +444,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R232 · Preview · Verb meanings** — Read a line with a new verb, reopen and find it in Sens des verbes. Compare [six simulated learners](LEARNING-TRIAL.md).
 - **R233 · Preview · Back and help** — Return to the words menu and wait five seconds. Verify help stays clear of pause and answer controls after a wrong verb on a 320 px phone.
 
-## Keeping the thread · 1.87.0
+## Keeping the thread · R234–238 released with 1.87.0 · phone review pending
 
 - **R234 · Preview · Two new conversation topics** — From Parler choose Quand et où ? and contradict a suggested time in Or. In Parler des autres, try returning a mochila and then a morral. Check the pronouns, partner reaction and [first-try alternatives](DECISIONS-187.md).
 - **R235 · Preview · Third recall** — Select three under Rappels à la découverte → Sans coche. After a quiz and two recalls on different days, check that the [next unaided production](REPAIR-187.md) completes discovery.

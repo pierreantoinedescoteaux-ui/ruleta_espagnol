@@ -8,6 +8,8 @@ A pass applies only to the linked checks. **Retest** marks older evidence after 
 
 **[Last full run · 2026-12-29](test-runs/2026-12-29T021038Z-full.md)** · 291 suites and browser flows · 289 passed · 2 failed · 0 incomplete
 
+[Latest audit run · 2026-12-29](test-runs/2026-12-29T021631Z-audit.md) · 87 suites and browser flows · 87 passed · 0 failed · 0 incomplete
+
 ## À tester sur le téléphone
 
 Utilise l’application installée. Envoie le numéro du test, la version et le résultat dans le chat. Précise ce qui a fonctionné ou ce qui a bloqué. Un essai partiel reste dans la liste.
@@ -38,12 +40,10 @@ Aucun résultat confirmé pour cette version.
 
 **Review needed** · [R102](REVIEW.md?plain=1#L186), [R128](REVIEW.md?plain=1#L230), [R133](REVIEW.md?plain=1#L244), [R84](REVIEW.md?plain=1#L153), [R85](REVIEW.md?plain=1#L154), [R86](REVIEW.md?plain=1#L155), [R87](REVIEW.md?plain=1#L156), [R88](REVIEW.md?plain=1#L157), [R89](REVIEW.md?plain=1#L158), [R90](REVIEW.md?plain=1#L159)
 
-**Needs attention** · A12, R10, R150
-
 | Area | Tracked | Automated passes | Device or review pending | Future |
 |---|---:|---:|---:|---:|
-| Phone requests | 231 | 217 | 9 | 8 |
-| Core app journeys | 24 | 23 | 0 | 0 |
+| Phone requests | 231 | 219 | 9 | 8 |
+| Core app journeys | 24 | 24 | 0 | 0 |
 | Practice and dialogue · answers 4–8 | 16 | 16 | 0 | 0 |
 | Data and generation | 5 | 5 | 0 | 0 |
 | Verbs · answers 1–3 | 13 | 13 | 0 | 0 |
@@ -64,11 +64,11 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R07](REVIEW.md?plain=1#L21) · Sprint variety | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R07) | — |
 | [R08](REVIEW.md?plain=1#L22) · Rules | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R08) | — |
 | [R09](REVIEW.md?plain=1#L23) · Skip ahead | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R09) | — |
-| [R10](REVIEW.md?plain=1#L24) · Review across topics | Live | [2026-12-29 · Fail](test-runs/2026-12-29T021038Z-full.md#R10) | — |
+| [R10](REVIEW.md?plain=1#L24) · Review across topics | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R10) | — |
 | [R100](REVIEW.md?plain=1#L181) · Conversation templates | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R100) | — |
 | [R101](REVIEW.md?plain=1#L182) · Visual workflow | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R101) | — |
 | [R102](REVIEW.md?plain=1#L186) · Intermediate curriculum | Documented | — | **Retest** · [2026-12-23 · Pass](test-runs/2026-12-23T180454Z-review.md#R102) |
-| [R103](REVIEW.md?plain=1#L187) · Category foundations | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R103) | — |
+| [R103](REVIEW.md?plain=1#L187) · Category foundations | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R103) | — |
 | [R104](REVIEW.md?plain=1#L188) · Word difficulty evidence | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R104) | — |
 | [R105](REVIEW.md?plain=1#L189) · Stable meaning IDs | Requested | — | — |
 | [R106](REVIEW.md?plain=1#L190) · Growing foundations | Requested | — | — |
@@ -76,25 +76,25 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R108](REVIEW.md?plain=1#L192) · Bilingual verb explanations | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R108) | — |
 | [R109](REVIEW.md?plain=1#L193) · Verb coverage | Partial | [2026-12-29 · Examples passed](test-runs/2026-12-29T021038Z-full.md#R109) | — |
 | [R11](REVIEW.md?plain=1#L42) · Keep the same words | Partial | [2026-12-29 · Examples passed](test-runs/2026-12-29T021038Z-full.md#R11) | — |
-| [R110](REVIEW.md?plain=1#L194) · Expansion sequence | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R110) | — |
+| [R110](REVIEW.md?plain=1#L194) · Expansion sequence | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R110) | — |
 | [R111](REVIEW.md?plain=1#L195) · Meaning counts | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R111) | — |
 | [R112](REVIEW.md?plain=1#L196) · A1 and A2, then B1 | Partial | [2026-12-29 · Examples passed](test-runs/2026-12-29T021038Z-full.md#R112) | — |
 | [R113](REVIEW.md?plain=1#L200) · Multiple meanings | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R113) | — |
 | [R114](REVIEW.md?plain=1#L201) · Review and assistance | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R114) | — |
 | [R115](REVIEW.md?plain=1#L202) · Failed restore | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R115) | — |
-| [R116](REVIEW.md?plain=1#L203) · Default edge checks | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R116) | — |
-| [R117](REVIEW.md?plain=1#L207) · Practical vocabulary | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R117) | — |
+| [R116](REVIEW.md?plain=1#L203) · Default edge checks | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R116) | — |
+| [R117](REVIEW.md?plain=1#L207) · Practical vocabulary | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R117) | — |
 | [R118](REVIEW.md?plain=1#L208) · Two Bronze exchanges | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R118) | — |
 | [R119](REVIEW.md?plain=1#L209) · A second situation | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R119) | — |
 | [R12](REVIEW.md?plain=1#L43) · Related vocabulary | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R12) | — |
 | [R120](REVIEW.md?plain=1#L210) · Putting words together | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R120) | — |
-| [R121](REVIEW.md?plain=1#L214) · Everyday words and meanings | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R121) | — |
+| [R121](REVIEW.md?plain=1#L214) · Everyday words and meanings | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R121) | — |
 | [R122](REVIEW.md?plain=1#L215) · Reusable import checks | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R122) | — |
 | [R123](REVIEW.md?plain=1#L216) · Which meaning did I use? | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R123) | — |
 | [R124](REVIEW.md?plain=1#L217) · Share a project | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R124) | — |
 | [R125](REVIEW.md?plain=1#L221) · Objets perdus | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R125) | — |
 | [R126](REVIEW.md?plain=1#L225) · Using another word | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R126) | — |
-| [R127](REVIEW.md?plain=1#L226) · Two new situations | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R127) | — |
+| [R127](REVIEW.md?plain=1#L226) · Two new situations | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R127) | — |
 | [R128](REVIEW.md?plain=1#L230) · Multilingual meaning test | Documented | — | **Retest** · [2026-12-23 · Pass](test-runs/2026-12-23T180454Z-review.md#R128) |
 | [R129](REVIEW.md?plain=1#L234) · Spanish synonyms | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R129) | — |
 | [R13](REVIEW.md?plain=1#L44) · Replayable conversations | Partial | [2026-12-29 · Examples passed](test-runs/2026-12-29T021038Z-full.md#R13) | — |
@@ -113,26 +113,26 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R141](REVIEW.md?plain=1#L262) · Stop repeating successful words | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R141) | — |
 | [R142](REVIEW.md?plain=1#L263) · Review before new words | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R142) | — |
 | [R143](REVIEW.md?plain=1#L264) · A chance to retry | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R143) | — |
-| [R144](REVIEW.md?plain=1#L265) · Progress on the map | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R144) | — |
+| [R144](REVIEW.md?plain=1#L265) · Progress on the map | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R144) | — |
 | [R145](REVIEW.md?plain=1#L266) · Shoes and tennis | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R145) | — |
 | [R146](REVIEW.md?plain=1#L267) · Similar verbs | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R146) | — |
 | [R147](REVIEW.md?plain=1#L268) · A–Z second tap | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R147) | — |
 | [R148](REVIEW.md?plain=1#L269) · Frequency of use | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R148) | — |
 | [R149](REVIEW.md?plain=1#L273) · Accept the intended meaning | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R149) | — |
 | [R15](REVIEW.md?plain=1#L25) · Fair grading | Partial | [2026-12-29 · Examples passed](test-runs/2026-12-29T021038Z-full.md#R15) | — |
-| [R150](REVIEW.md?plain=1#L277) · One lexicon | Live | [2026-12-29 · Fail](test-runs/2026-12-29T021038Z-full.md#R150) | — |
+| [R150](REVIEW.md?plain=1#L277) · One lexicon | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R150) | — |
 | [R151](REVIEW.md?plain=1#L278) · Faster shared scores | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R151) | — |
 | [R152](REVIEW.md?plain=1#L279) · Reusable word parts | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R152) | — |
 | [R153](REVIEW.md?plain=1#L280) · Learn by theme | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R153) | — |
-| [R154](REVIEW.md?plain=1#L281) · Unit and map progress | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R154) | — |
+| [R154](REVIEW.md?plain=1#L281) · Unit and map progress | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R154) | — |
 | [R155](REVIEW.md?plain=1#L282) · Verb actions | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R155) | — |
 | [R156](REVIEW.md?plain=1#L283) · Verb or ending | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R156) | — |
-| [R157](REVIEW.md?plain=1#L287) · Reusable times | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R157) | — |
+| [R157](REVIEW.md?plain=1#L287) · Reusable times | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R157) | — |
 | [R158](REVIEW.md?plain=1#L288) · List filters | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R158) | — |
 | [R159](REVIEW.md?plain=1#L289) · Synonyms and contrasts | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R159) | — |
 | [R16](REVIEW.md?plain=1#L26) · Tap to translate | Partial | [2026-12-29 · Examples passed](test-runs/2026-12-29T021038Z-full.md#R16) | — |
 | [R160](REVIEW.md?plain=1#L290) · Lesson pace | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R160) | — |
-| [R161](REVIEW.md?plain=1#L294) · Home and map | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R161) | — |
+| [R161](REVIEW.md?plain=1#L294) · Home and map | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R161) | — |
 | [R162](REVIEW.md?plain=1#L295) · Learning words | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R162) | — |
 | [R163](REVIEW.md?plain=1#L296) · Rules | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R163) | — |
 | [R164](REVIEW.md?plain=1#L297) · Next steps | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R164) | — |
@@ -156,7 +156,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R180](REVIEW.md?plain=1#L328) · Recall after a quiz | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R180) | — |
 | [R181](REVIEW.md?plain=1#L329) · Verb meanings in context | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R181) | — |
 | [R182](REVIEW.md?plain=1#L333) · Home and practice menus | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R182) | — |
-| [R183](REVIEW.md?plain=1#L334) · Custom practice by unit | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R183) | — |
+| [R183](REVIEW.md?plain=1#L334) · Custom practice by unit | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R183) | — |
 | [R184](REVIEW.md?plain=1#L335) · Find and refine | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R184) | — |
 | [R185](REVIEW.md?plain=1#L339) · Rappels par mot | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R185) | — |
 | [R186](REVIEW.md?plain=1#L343) · Exact form after catch-up | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R186) | — |
@@ -165,32 +165,32 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R189](REVIEW.md?plain=1#L349) · Keep my place | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R189) | — |
 | [R19](REVIEW.md?plain=1#L28) · Sprint music | Phone check | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R19) | Device needed |
 | [R190](REVIEW.md?plain=1#L350) · Lexique tiles | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R190) | — |
-| [R191](REVIEW.md?plain=1#L354) · Everyday Spanish | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R191) | — |
+| [R191](REVIEW.md?plain=1#L354) · Everyday Spanish | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R191) | — |
 | [R192](REVIEW.md?plain=1#L355) · Make room to move on | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R192) | — |
 | [R193](REVIEW.md?plain=1#L356) · Meaning or ending | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R193) | — |
 | [R194](REVIEW.md?plain=1#L360) · Choose your pace | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R194) | — |
 | [R195](REVIEW.md?plain=1#L361) · Spacing and credit | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R195) | — |
 | [R196](REVIEW.md?plain=1#L362) · Pause selected words | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R196) | — |
 | [R197](REVIEW.md?plain=1#L366) · Grammar in context | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R197) | — |
-| [R198](REVIEW.md?plain=1#L367) · A1–A2 lexical expansion | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R198) | — |
+| [R198](REVIEW.md?plain=1#L367) · A1–A2 lexical expansion | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R198) | — |
 | [R199](REVIEW.md?plain=1#L368) · Supporting words | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R199) | — |
 | [R20](REVIEW.md?plain=1#L46) · Coverage by level | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R20) | — |
 | [R200](REVIEW.md?plain=1#L372) · One control | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R200) | — |
-| [R201](REVIEW.md?plain=1#L373) · Meaning check | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R201) | — |
+| [R201](REVIEW.md?plain=1#L373) · Meaning check | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R201) | — |
 | [R202](REVIEW.md?plain=1#L374) · Prepositions in use | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R202) | — |
 | [R203](REVIEW.md?plain=1#L378) · A second conversation | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R203) | — |
-| [R204](REVIEW.md?plain=1#L379) · Map and resume | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R204) | — |
+| [R204](REVIEW.md?plain=1#L379) · Map and resume | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R204) | — |
 | [R205](REVIEW.md?plain=1#L380) · Personal pace | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R205) | — |
 | [R206](REVIEW.md?plain=1#L381) · Find a rule | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R206) | — |
 | [R207](REVIEW.md?plain=1#L385) · The first stop | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R207) | — |
 | [R208](REVIEW.md?plain=1#L386) · Your bus | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R208) | — |
-| [R209](REVIEW.md?plain=1#L390) · Word tiers | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R209) | — |
+| [R209](REVIEW.md?plain=1#L390) · Word tiers | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R209) | — |
 | [R21](REVIEW.md?plain=1#L29) · Dialogue playback | Phone check | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R21) | Device needed |
-| [R210](REVIEW.md?plain=1#L391) · Curriculum order | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R210) | — |
+| [R210](REVIEW.md?plain=1#L391) · Curriculum order | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R210) | — |
 | [R211](REVIEW.md?plain=1#L395) · One result | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R211) | — |
 | [R212](REVIEW.md?plain=1#L396) · Credit by meaning | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R212) | — |
 | [R213](REVIEW.md?plain=1#L397) · A real rotation | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R213) | — |
-| [R214](REVIEW.md?plain=1#L398) · Leave Bronze | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R214) | — |
+| [R214](REVIEW.md?plain=1#L398) · Leave Bronze | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R214) | — |
 | [R215](REVIEW.md?plain=1#L399) · Dialogue preparation | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R215) | — |
 | [R216](REVIEW.md?plain=1#L403) · Other answers | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R216) | — |
 | [R217](REVIEW.md?plain=1#L404) · Related words | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R217) | — |
@@ -277,7 +277,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R81](REVIEW.md?plain=1#L144) · Installed app | Live | — | Device needed |
 | [R82](REVIEW.md?plain=1#L145) · Searchable references | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R82) | — |
 | [R83](REVIEW.md?plain=1#L149) · Audio-only dialogue | Requested | — | — |
-| [R91](REVIEW.md?plain=1#L163) · Unit map | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R91) | — |
+| [R91](REVIEW.md?plain=1#L163) · Unit map | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R91) | — |
 | [R92](REVIEW.md?plain=1#L164) · Personal sheets | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R92) | — |
 | [R93](REVIEW.md?plain=1#L165) · Practise my words | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R93) | — |
 | [R94](REVIEW.md?plain=1#L166) · Complete missing fields | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R94) | — |
@@ -285,7 +285,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R96](REVIEW.md?plain=1#L174) · Guitar theme | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R96) | — |
 | [R97](REVIEW.md?plain=1#L175) · Sprint guitar | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R97) | — |
 | [R98](REVIEW.md?plain=1#L179) · Import safeguards | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R98) | — |
-| [R99](REVIEW.md?plain=1#L180) · Units and map | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#R99) | — |
+| [R99](REVIEW.md?plain=1#L180) · Units and map | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#R99) | — |
 
 ## Core app journeys
 
@@ -302,7 +302,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [A09](FEATURES.md?plain=1#L156) · Lexique | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#A09) | — |
 | [A10](FEATURES.md?plain=1#L157) · Private notebook | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#A10) | — |
 | [A11](FEATURES.md?plain=1#L158) · Mode availability | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#A11) | — |
-| [A12](FEATURES.md?plain=1#L159) · Mes mots | Live | [2026-12-29 · Fail](test-runs/2026-12-29T021038Z-full.md#A12) | — |
+| [A12](FEATURES.md?plain=1#L159) · Mes mots | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021631Z-audit.md#A12) | — |
 | [A13](FEATURES.md?plain=1#L160) · Word placement | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#A13) | — |
 | [A14](FEATURES.md?plain=1#L161) · Corrections | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#A14) | — |
 | [A15](FEATURES.md?plain=1#L162) · R and RR | Live | [2026-12-29 · Pass](test-runs/2026-12-29T021038Z-full.md#A15) | — |

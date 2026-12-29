@@ -2,6 +2,10 @@
 
 **R230 · Partial** · [Complete Cloudflare activation](CLOUD-BACKUP.md) with a real Google client, private allowlist and an owner-selected workers.dev name. Confirm free tier, isolation, revocation, offline save and explicit recovery on disposable progress before opening access. Preserve file export. Test a real installed iPhone. Keep [learning experiments](NEXT-SPRINT.md) separate.
 
+**R234–238 · Device checks** · After updating in place, resume an Or time correction from Parler and compare the original time. Verify the actual iPhone keyboard, Back and earlier lines. Try the [difficult colours](JOURNEYS-187.md) with two flagged words. With three recalls selected, check a delayed unaided answer after two prior productions, and compare with a lookup. Do not infer real retention from a replay.
+
+**Next independent content work** · Try a new decision for an existing thin medal in [Faire connaissance à Cali, Émotions or À la salle de sport](DECISIONS-187.md). Keep it only if it changes the partner’s reaction, survives blind answers and contradictory controls, and adds a useful route from vocabulary. Keep Décrire une personne as a reserve. Vivre ensemble needs a specific civic situation. Leave grammar-only gaps in contextual practice until they support an independent decision.
+
 **R227–229 phone check** · Once the [daily calendar](GOALS.md#daily-calendar--local-preview-1840) is on the device, finish today, advance one lesson and open tomorrow. Verify each assigned date and the practice outline. Reopen the installed app offline the next day, check the regular path if already done, then extend the deadline. Preserve the earned day. Confirm the star animation with Reduce Motion on and off.
 
 **R224 device check** · From the installed phone icon on Wi-Fi open Réglages → Hors ligne. If a pack is offered, accept the browser’s download. If the course is already present and only Vérifier appears, check the device guidance for Spanish playback and dictation. Reopen in airplane mode and try a typed and a spoken reply. Note the device, browser, voice, dictation language and any prompts. [Limits and test results](OFFLINE.md).

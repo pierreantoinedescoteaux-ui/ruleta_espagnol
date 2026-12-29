@@ -1,6 +1,6 @@
 # Ruleta · From knowing a word to using it in Cali
 
-**Proposed 4 h 45 min autonomous build.** The learner should be able to open Ruleta, practise something useful, respond when a plan changes and leave knowing what comes next. Planning is complete when the work is measurable. Building these learning changes requires a separate start. Keep account setup off the critical path. Use synthetic progress only.
+**Executed for 1.87.0.** The 4 h 45 min budget was a ceiling. See the [conversation results](DECISIONS-187.md), [controlled recall trial](REPAIR-187.md) and [mobile journeys](JOURNEYS-187.md). The original plan follows for reproducibility. Keep account setup off the critical path and use synthetic progress only.
 
 ## Why these three priorities
 
