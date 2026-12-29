@@ -5,7 +5,7 @@ import { batches } from '../js/learning-batches.js';
 import { domains } from '../js/dialogue-domains.js';
 import { goals } from '../js/scenario-data.js';
 import { generateScenario } from '../js/scenario-engine.js';
-import { sentenceCards } from '../js/sentence-memory.js';
+import { slotCards } from './slot-cards.mjs';
 import { senseFor } from '../js/connections.js';
 import { keyFor } from '../js/stars.js';
 import { resolveVerb } from '../js/verb-roster.js';
@@ -22,7 +22,7 @@ function checkLine(pair,where){
 }
 function checkValue(value,where){
   checkLine(value,where);
-  const keys=sentenceCards({},value.es,{translation:value.fr}).map(senseFor).filter(Boolean);
+  const keys=slotCards(value).map(senseFor).filter(Boolean);
   assert.ok(keys.length,where+' has no identifiable meaning');
   if(value.source)assert.ok(keys.some(k=>k.id===keyFor(value.source)),where+' changed sense');
   for(const {id,pos,paths,contexts} of keys){
@@ -86,5 +86,5 @@ for(const {pack,scenarios} of goals)for(const def of scenarios){
   }
   assert.ok(starts.size>4,def.id+' insufficient opening variety');
 }
-assert.deepEqual(new Set(report.bronze),new Set(['run','coffee','feel','theme-0','theme-35','theme-42','theme-54','theme-53','theme-58',...[1,2,3,5,6,8,9,10,11,12,13,18,30,48,50].map(i=>'theme-'+i),...domains.map(([i])=>'theme-'+i),...batches.filter(b=>b.pattern).map(b=>b.unit)]));
+assert.deepEqual(new Set(report.bronze),new Set([...goals.filter(b=>b.scenarios.some(s=>s.transfer)).map(b=>b.pack),'run','coffee','feel','theme-0','theme-35','theme-42','theme-54','theme-53','theme-58',...[1,2,3,5,6,8,9,10,11,12,13,18,30,48,50].map(i=>'theme-'+i),...domains.map(([i])=>'theme-'+i),...batches.filter(b=>b.pattern).map(b=>b.unit)]));
 console.log('Pilot checks',JSON.stringify({...report,pools:pools.size,bilingualValues:values.size,identifiedSenses:senses.size}));

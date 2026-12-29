@@ -80,6 +80,25 @@ export async function inspectSave(raw){
   if(!hasWork(data))return null;
   return {hash:await fingerprint(JSON.stringify(data)),xp:data.xp||0};
 }
+// Validate the real account's private round trip before accepting upload
+// consent. Only a disposable profile is staged. Never publish a test entry,
+// read the learner's local state, or replace any progress during this test.
+export async function verifyRecovery(vault,current){
+  const id=vault.newId(),at=Date.now(),data={xp:1,items:{},settings:{}};
+  const row={id,at,hash:await fingerprint(JSON.stringify(data))};
+  const text=JSON.stringify({app:'ruleta',v:1,at:new Date(at).toISOString(),data});
+  const payload=await encode(text);
+  if(!current())throw problem('changed');
+  await vault.put(id,payload);
+  try{
+    const restored=await decodeCopy(await vault.get(id),row);
+    if(importData(restored).xp!==data.xp)throw problem('invalid');
+  }finally{
+    await vault.drop(id);
+  }
+  if(!current())throw problem('changed');
+}
+
 // Remote storage is append-only until the copy has passed a full read-back.
 // A transaction serializes publication against the previous revision.
 export async function publish(vault,raw,expected,current,now=new Date()){

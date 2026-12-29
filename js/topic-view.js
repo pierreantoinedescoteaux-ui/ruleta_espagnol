@@ -461,7 +461,11 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0,line
     }else if(route==='guided')start(null,resume?.guided ? resume : {mode:'words',guided:true});
     else if((route?.resumeDialogue || route?.dialogue) && talks){
       const def=defs.find(d=>d.id===route.dialogue || (d.id===route.resumeDialogue && manualContinuation(st,d)));
-      if(def)scenario(def,()=>{dialog.close();route.back()});
+      if(def){
+        const i=route.focus,key=def.focusSlot;
+        const pinned=Number.isInteger(i) && def.slots?.[key]?.[i] && (!def.allowed || def.allowed.includes(i));
+        scenario(pinned?{...def,forced:{[key]:i}}:def,()=>{dialog.close();route.back()});
+      }
       else talks();
     }else if(route==='talk' && talks)talks();
     else if(route?.plan)start(null,route.plan);

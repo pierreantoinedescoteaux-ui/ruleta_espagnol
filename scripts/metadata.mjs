@@ -10,7 +10,7 @@ import { keyFor } from '../js/stars.js';
 import { metadata } from '../js/taxonomy.js';
 import { matchRoles } from '../js/social.js';
 import { goals } from '../js/scenario-data.js';
-import { sentenceCards } from '../js/sentence-memory.js';
+import { slotCards } from './slot-cards.mjs';
 import { supplemental } from '../js/rule-words.js';
 import { sentenceTerms } from '../js/sentence-terms.js';
 import { progression } from '../js/levels.js';
@@ -87,7 +87,7 @@ export function templateGraph(active){
     templates.push({id,title,level,context:pack,slots:Object.keys(slots),steps,end});
     for(const [role,pool] of Object.entries(slots))for(const [index,item] of pool.entries()){
       for(const [variant,value] of [item,...(item.variants || [])].entries()){
-        const senses=sentenceCards({},value.es,{translation:value.fr}).map(keyFor).filter(k=>byId.has(k));
+        const senses=slotCards(value).map(keyFor).filter(k=>byId.has(k));
         const source=item.source && keyFor(item.source);
         if(!senses.length || source && !senses.includes(source))throw Error('Unresolved slot '+id+'/'+role+'/'+value.es);
         bindings.push({template:id,role,index,variant,es:value.es,fr:value.fr,source,senses});

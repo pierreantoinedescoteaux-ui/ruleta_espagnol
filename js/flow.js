@@ -117,15 +117,18 @@ export function createFlow(id, st, options={}, customPack=null) {
   // Keep manual Mix and social exchanges on their existing planners.
   const recipes=customPack?.reviewOnly || customPack?.practiceItems ? []
     : scenariosFor(id).filter(d=>d.focusSlot && (customPack || d.boundFocus));
-  function recipe(targets){
+  function recipe(targets,includeTransfer=true){
     if(!recipes.length)return;
     const keys=new Set(scope.map(keyFor));
     const ready=recipes.filter(d=>!level || d.level===level)
       .map(d=>scopedTask(d,c=>keys.has(keyFor(c)))).filter(Boolean);
     if(!targets)return ready[0];
     const wanted=new Set(targets.map(keyFor));
-    const matching=ready.filter(d=>d.slots[d.focusSlot].some(({source},i)=>
+    const eligible=ready.filter(d=>(includeTransfer || !d.transfer) && d.slots[d.focusSlot].some(({source},i)=>
       (!d.allowed || d.allowed.includes(i)) && wanted.has(keyFor(source))));
+    // New transfer scenes fill gaps without displacing a familiar task.
+    const original=eligible.filter(d=>!d.transfer);
+    const matching=original.length?original:eligible;
     // Keep an authored task first on its original route. Let subsequent
     // rounds surface other purposes that genuinely exercise the same cue.
     const available=level?matching:matching.filter(d=>d.level===Math.max(...matching.map(m=>m.level)));
@@ -449,10 +452,16 @@ export function createFlow(id, st, options={}, customPack=null) {
       // shelf too. Keep the multi-word story planner for authored batches.
       // Preserve a shared two-word drill when a new scene would only
       // exercise one item and silently drop the other from this batch.
-      const def=(customPack || practiced.length===1) && !(role?.used.length>=2) && recipe(practiced);
+      // Preserve shared drills even when just one card matches the role.
+      // A fallback can use two compatible recalled senses in either pack.
+      const dedicated=customPack || practiced.length===1;
+      const story=!customPack && bestStory(id,practiced.filter(c=>items.includes(c) && supported.has(c.es)));
+      const def=!(role?.used.length>=2) && (dedicated
+        ? recipe(practiced,!role || practiced.length===1)
+        : !role && !story && recipe(practiced));
       if(def){
         const slot=def.slots[def.focusSlot];
-        const hits=practiced.map(c=>slot.findIndex((o,i)=>(!def.allowed || def.allowed.includes(i)) && keyFor(o.source)===keyFor(c))).filter(i=>i>=0);
+        const hits=practiced.map(c=>slot.findIndex((o,i)=>(!def.allowed || def.allowed.includes(i)) && keyFor(o.source)===keyFor(c))).filter((i,n,a)=>i>=0 && a.indexOf(i)===n);
         if(hits.length){
           const forced={[def.focusSlot]:hits[0]};
           if(hits.length>1)forced[def.focusSlot+'2']=hits[1];
@@ -460,7 +469,6 @@ export function createFlow(id, st, options={}, customPack=null) {
           return {mode:'talk',cards:[focus],scenario:{...def,forced}};
         }
       }
-      const story=!customPack && bestStory(id,practiced.filter(c=>items.includes(c) && supported.has(c.es)));
       if(story && !(role?.used.length>=2))return {mode:'talk',cards:[story],batch:practiced};
       if(role)return {mode:'talk',cards:[role.used[0]],role,batch:practiced};
     }

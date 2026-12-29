@@ -17,6 +17,19 @@ import { wordHints } from './word-hints.js';
 const normalize = word => word.toLowerCase().normalize('NFC').trim();
 const subjects = ['yo','tú','él / ella / usted','nosotros','ellos / ellas / ustedes'];
 const common = {
+  // Conversation choices and callbacks
+  revisa:'vérifie · vérifie-le',ronda:'série · tour',ubicación:'emplacement',calentamiento:'échauffement',muestre:'que je montre',
+  demostración:'démonstration',posición:'position',pies:'pieds',detalles:'détails',
+  whatsapp:'WhatsApp · messagerie',acompáñame:'accompagne-moi',espérame:'attends-moi',
+  presencial:'en personne',pedirle:'lui demander',profe:'prof · familier',logo:'logo',retratos:'portraits',
+  trescientas:'trois cents · féminin',muéstrales:'montre-leur',cucharadita:'petite cuillerée',quedarnos:'rester · nous',
+  verduras:'légumes',chalet:'villa',ducharme:'prendre ma douche',afeitarme:'me raser',lavarme:'me laver',
+  peinarme:'me coiffer',manguera:'tuyau souple',mandarte:'t’envoyer',videollamada:'appel vidéo',
+  tubo:'tube · tuyau',manojo:'botte · bouquet',yogurt:'yaourt',probarme:'essayer un vêtement',
+  quitarme:'enlever un vêtement',probadores:'cabines d’essayage',pesarla:'la peser',escojas:'que tu choisisses',
+  marrano:'cochon',mostrarte:'te montrer',oaxaca:'Oaxaca · ville du Mexique',tatacoa:'Tatacoa · désert de Colombie',
+  material:'matériel',balón:'ballon',gradas:'gradins',llámenme:'appelez-moi',puedas:'que tu puisses',
+  imprimirla:'l’imprimer',invitemos:'invitons',llamemos:'appelons',
   // Spoken forms for the neighborhood, social and grammar conversations.
   alta:'haute · en voz alta, à voix haute',
   andrés:'Andrés · prénom',

@@ -139,7 +139,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       openTopicById(id,st,persist,'talk');
     });
     if(!inShelf)filterTiles($('talk-search'),host,$('talk-empty'),
-      searchDialogues($('talk-matches'),rows,(id,dialogue,back)=>openTopicById(id,st,persist,{dialogue,back})));
+      searchDialogues($('talk-matches'),rows,(id,dialogue,back,focus)=>openTopicById(id,st,persist,{dialogue,back,focus})));
     else{
       shelf.querySelector('.talk-continue')?.remove();
       const pending=rows.find(r=>r.continuation);

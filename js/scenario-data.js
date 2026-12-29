@@ -1,3 +1,7 @@
+import {transferBooks} from './transfer-dialogue.js';
+import {city} from './transfer-city.js';
+import {everyday} from './transfer-everyday.js';
+import {outings} from './transfer-outings.js';
 import {grammarDecisions} from './grammar-decisions.js';
 import {socialDecisions} from './social-decisions.js';
 import {cityDecisions} from './city-decisions.js';
@@ -302,4 +306,4 @@ function pain(pack){
 }
 
 export const goals=[running,coffee,feelings,pain('run'),pain('theme-18'),
-  ...batches.filter(b=>b.pattern==='order').map(b=>orderGoals(b,hours)),...bronzeGoals,...sharedGoals,...conversationGoals,...decisionGoals,...cityDecisions,...socialDecisions,...grammarDecisions];
+  ...batches.filter(b=>b.pattern==='order').map(b=>orderGoals(b,hours)),...bronzeGoals,...sharedGoals,...conversationGoals,...decisionGoals,...cityDecisions,...socialDecisions,...grammarDecisions,...transferBooks([...city,...everyday,...outings])];

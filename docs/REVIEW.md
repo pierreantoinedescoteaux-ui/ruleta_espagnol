@@ -439,7 +439,7 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Recovery and practice · R231–233 released with 1.85.0 · R230 pending
 
-- **R230 · Partial · Private backup** — Cloudflare Worker deployed with public access disabled. Disconnect during practice and reconnect in the local test. Restore a previous version on a fresh device and check a second phone cannot overwrite newer work. Live provider and iPhone checks pending.
+- **R230 · Partial · Private backup** — Invite-only Google backup on Cloudflare. Verify the first temporary recovery check, then a dated copy. Disconnect, practise, reconnect and check the update. Restore on a separate installation. Check that an older device cannot overwrite newer progress. Real account and iPhone evidence still needed.
 - **R231 · Preview · Four more topics** — Try a new conversation at each medal. Check a different valid phrasing and resume mid-dialogue. See [trial](CONVERSATION-TRIAL.md).
 - **R232 · Preview · Verb meanings** — Read a line with a new verb, reopen and find it in Sens des verbes. Compare [six simulated learners](LEARNING-TRIAL.md).
 - **R233 · Preview · Back and help** — Return to the words menu and wait five seconds. Verify help stays clear of pause and answer controls after a wrong verb on a 320 px phone.
@@ -457,3 +457,8 @@ Each request counts once. Live means available in the installed release. Preview
 - **R239 · Preview · Every topic** — Choose Parler → Toutes les situations. Try an arrival mix-up, identifying a friend or a neighbourhood decision. Check all three medals in every topic and the [recall routes](CONVERSATIONS-188.md).
 - **R240 · Preview · Find an exchange** — Search for « estacionamiento », « hébergement » or « garder une place ». Start a scene directly, leave after answering and return via the same search. Check the filter, prompt and earlier decision.
 - **R241 · Preview · Meaning and uncertainty** — Correct an appointment with « No, estará lista a las dos ». Omitting the comma from this correction should open comparison. Check that an alternate answer can advance without granting a missing target.
+
+## Applying recalled vocabulary · 1.89.0 · phone review pending
+
+- **R242 · Preview · Word to decision** — After recalling a transport, shopping or school term, try a [two-turn conversation](TRANSFER-189.md). Change the answer on a later visit and compare the partner’s reply. Try a narrow selection with just one eligible term.
+- **R243 · Preview · Specific search and flexible replies** — Search for « manzana » in Parler, ask for an apple and back out. Search again for « naranja » in the same scene and check that the merchant remembers the apple. Try « Un esfero » for a pen. Check the outcome and the specific word credited separately.

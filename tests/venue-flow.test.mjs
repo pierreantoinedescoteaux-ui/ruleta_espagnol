@@ -46,7 +46,7 @@ for (const [index,slug] of [[18,'gym'],[16,'salsa']]) {
         const plan=flow.followUp('recall',[card]);
         assert.equal(plan.scenario?.id,'theme-18-task-turn');
         assert.equal(plan.cards[0],card);
-        const partial=start({cards:pack.items.filter(c=>c!==card),level:1});
+        const partial=start({cards:[card],level:1});
         assert.throws(()=>partial.flow.next('talk'),RangeError);
       }
     }else assert.throws(()=>flow.next('talk'),RangeError);

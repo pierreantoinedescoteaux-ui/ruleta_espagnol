@@ -137,6 +137,10 @@ test('a single recalled target reaches a matching sentence or a chance to say it
             if(turn.target!=null && turn.target!==k)continue;
             const cue=normalized(card.es);
             const line=normalized(o.es);
+            // Reviewed article changes and inflections must match a real
+            // surface form, and belong to this exact card in this topic.
+            if(plan.scenario?.transfer && o.bindings?.some(({source,form,also=[]})=>
+              keyFor(source)===keyFor(card) && [form,...also].some(f=>line.includes(normalized(f)))))offered=true;
             // When a el contracts to al, require the actual contraction
             // in the spoken line, and the exact sense in the binding.
             if(/^el /.test(card.es) && line.includes(cue.replace(/^ el /,' al ')) &&

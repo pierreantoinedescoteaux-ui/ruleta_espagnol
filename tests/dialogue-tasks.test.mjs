@@ -19,7 +19,7 @@ const draw=(i,name,indices={})=>generateScenario(task(i,name),{indices:{x:0,x2:1
 test('every reviewed domain exposes distinct purposes within each medal, and its exact vocabulary can lead',()=>{
   for(const [i,,,,,,terms] of domains){
     const st=load(),topic=topicEntry('theme-'+i,st).topic;
-    const defs=dialogueList(topic,progression(topic,st)).filter(d=>d.task);
+    const defs=dialogueList(topic,progression(topic,st)).filter(d=>d.task && !d.transfer);
     assert.deepEqual(defs.map(d=>d.level),[1,1,2,2,3,3],topic.title);
     assert.equal(new Set(defs.map(d=>d.task)).size,6);
     for(const [x,[es]] of terms.entries()){

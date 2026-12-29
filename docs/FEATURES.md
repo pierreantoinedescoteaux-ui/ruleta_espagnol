@@ -469,3 +469,8 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R239. Offer at least one playable situation per medal across all 63 main subjects, with different purposes and contextual feedback. Route eligible opening meanings from a single recall. Preserve shared two-word drills, manual bookmarks, assisted practice and private boundaries.
 - R240. Search by situation, topic, eligible Spanish opening or French meaning within Parler. Support accents, launch a chosen dialogue directly and return to results. Reuse existing topic art, rules, scores, saved facts and offline behavior.
 - R241. Replay independent examples, counterexamples, question and statement collisions and negative corrections against the exact turn. An ambiguous response goes to comparison. Credit only the spoken meaning, including explicitly reviewed contractions.
+
+## Apply recalled vocabulary · 1.89.0
+
+- R242. Use a reviewed decision and a consequence after recall across topics. Preserve shared drills, sentence practice and previous progress. Only offer roles with two eligible meanings. Keep explicit grammar and sense bindings for each choice.
+- R243. A unique opening word in search should be there when the learner starts. Preserve an unfinished choice when resuming. Try a natural reply, a regional alternative and the opposite fact. Credit only the realized meaning.

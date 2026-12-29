@@ -21,7 +21,7 @@ test('R231 · all four books expose two roles per medal and hand off exact bilin
   assert.deepEqual(conversationGoals.map(g=>g.pack),groups);
   for(const id of groups){
     const st=load(),{topic}=topicEntry(id,st),progress=progression(topic,st);
-    const defs=dialogueList(topic,progress).filter(d=>d.exactFocus);
+    const defs=dialogueList(topic,progress).filter(d=>d.exactFocus && !d.transfer);
     assert.deepEqual(defs.map(d=>d.level),[1,1,2,2,3,3]);
     assert.equal(new Set(defs.map(d=>d.title)).size,6);
     for(const def of defs){

@@ -1,5 +1,5 @@
 import * as config from './cloud-config.js';
-import {hasWork,inspectSave,decodeCopy,publish,problem} from './backup-data.js';
+import {hasWork,inspectSave,decodeCopy,publish,verifyRecovery,problem} from './backup-data.js';
 import {onProgressSaved,savedProfile} from './store.js';
 
 const {firebaseConfig,appleEnabled,cloudflareConfig}=config;
@@ -43,7 +43,7 @@ export async function mountCloud(restore){
   let service;
   const gis=el('gis'),google=el('google');
   if(cloudflareConfig){
-    el('intro').textContent='Google vérifie ton identité. Après activation, Ruleta garde des copies privées de ta progression, de ton carnet et de tes réglages sur Cloudflare.';
+    el('intro').textContent='Sur invitation · Google vérifie ton identité. Après activation, Ruleta garde des copies privées de ta progression, de ton carnet et de tes réglages sur Cloudflare.';
     google.textContent='Afficher la connexion Google';
   }
   try{
@@ -173,6 +173,10 @@ export async function mountCloud(restore){
         if((head?.id||null)!==old)return choose();
         if(!info){if(head)return choose()}
         else if(head && !confirm('Utiliser les '+info.xp+' XP de cet appareil pour les prochaines sauvegardes ? La copie de '+head.xp+' XP reste dans l’historique.'))return choose();
+        if(cloudflareConfig){
+          report('Test de récupération…','Vérification avec une copie temporaire sans tes données.');
+          await verifyRecovery(source,current);
+        }
         paused=false;
         if(!head){
           localStorage.setItem(key(),JSON.stringify({id:null}));
@@ -203,6 +207,12 @@ export async function mountCloud(restore){
       if(owner!==account)return;
       const code=err.code;
       if(code==='conflict'){choose();return}
+      // An interrupted consent check must leave the profile paused.
+      // Automatic retries are reserved for already-authorized uploads.
+      if(paused || action==='restore'){
+        report('Vérification interrompue',message[code] || 'Vérifie la connexion puis réessaie.');
+        return;
+      }
       const retry=!['invalid','missing','large','unsupported','local','empty'].includes(code);
       report(retry?'Sauvegarde en attente':'Sauvegarde interrompue',message[code] || 'Nouvel essai automatique dès que possible.');
       if(!retry || failures>=2)attention(true);

@@ -149,6 +149,7 @@ def check(browser):
     p.click('#cloud-keep')
     status(p,'À jour')
     assert requests.count('commit')==1
+    assert [x for x in requests if x in ('put','get','drop','commit')]==['put','get','drop','put','get','commit']
     assert p.evaluate("""()=>!Object.values(localStorage).some(x=>/test-alice|"token"|credential/.test(x))""")
     print('Explicit Google sign-in, activation and verified first copy passed')
     p.context.set_offline(True)

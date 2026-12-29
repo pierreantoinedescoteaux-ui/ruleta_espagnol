@@ -310,3 +310,5 @@ R238 @decision_dialogues @manual_return @exercise_dialogue
 R239 city-practice decision-replies round-chain group-practice scenario-engine dialogue-availability @city_dialogues @task_dialogues
 R240 city-practice journeys @city_dialogues @decision_dialogues
 R241 city-practice decision-replies @city_dialogues @decision_dialogues
+R242 transfer-dialogue round-chain scenario-engine group-practice @city_dialogues @task_dialogues
+R243 transfer-dialogue city-practice decision-replies @city_dialogues

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {publish,checkedEntries,decodeCopy,inspectSave,keepHistory} from '../js/backup-data.js';
+import {verifyRecovery,publish,checkedEntries,decodeCopy,inspectSave,keepHistory} from '../js/backup-data.js';
 import {load,grade,importData,exportData} from '../js/store.js';
 import {draftTrip} from '../js/trip-plan.js';
 import {defaultSections} from '../js/trip-sections.js';
@@ -104,4 +104,22 @@ test('restoring one user never imports the previous browser profile’s absent o
   assert.equal(next.settings.practiceDays,undefined);
   assert.equal(next.settings.autoMic,false);
   assert.ok(next.items['dar|pret|3']);
+});
+
+test('private first activation tests recovery without publishing or retaining a test profile',async()=>{
+  const v=memory();
+  await publish(v,raw(70),null,yes);
+  const before=structuredClone(v.entries);
+  await verifyRecovery(v,yes);
+  assert.deepEqual(v.entries,before);
+  assert.equal(v.body.size,1);
+  const read=v.get.bind(v);
+  v.get=async()=>({format:'json',bytes:new Uint8Array(5)});
+  await assert.rejects(verifyRecovery(v,yes),{code:'invalid'});
+  assert.equal(v.body.size,1);
+  v.get=read;
+  let runs=0;
+  await assert.rejects(verifyRecovery(v,()=>++runs===1),{code:'changed'});
+  assert.equal(v.body.size,1);
+  assert.deepEqual(v.entries,before);
 });

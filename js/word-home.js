@@ -61,16 +61,25 @@ export function conversationShelves(st){
 export function dialogueFinder(rows){
   const entries=rows.flatMap(row=>row.defs.map(def=>{
     const pool=def.slots?.[def.focusSlot] || [];
-    const terms=pool.filter((_,i)=>!def.allowed || def.allowed.includes(i)).flatMap(x=>x.source?[x.source.es,meaningLabel(x.source)]:[]);
+    const slots=pool.flatMap((x,i)=>x.source && (!def.allowed || def.allowed.includes(i))
+      ? [{i,text:fold([x.source.es,meaningLabel(x.source),x.cue?.fr].filter(Boolean).join(' '))}]:[]);
     const topic=fold(row.title);
     const title=fold(def.title);
-    return {topic,title,all:[topic,title,fold(metals[def.level]),...terms.filter(Boolean).map(fold)].join(' '),
+    const medal=fold(metals[def.level]);
+    return {topic,title,medal,slots,all:[topic,title,medal,...slots.map(s=>s.text)].join(' '),
       row,def};
   }));
   return parts=>{
     if(parts.join('').length<3)return [];
     return entries.filter(({topic,title,all})=>parts.every(p=>all.includes(p)) &&
       (!parts.every(p=>topic.includes(p)) || title===parts.join(' ')))
+      .map(entry=>{
+        // A search for a specific meaning should actually exercise it. Only
+        // pin an unambiguous eligible slot. Resumes keep their saved draw.
+        const words=parts.filter(p=>p!==entry.medal);
+        const found=entry.slots.filter(s=>words.length && words.every(p=>s.text.includes(p)));
+        return found.length===1?{...entry,focus:found[0].i}:entry;
+      })
       .sort((a,b)=>Number(parts.every(p=>b.title.includes(p)))-Number(parts.every(p=>a.title.includes(p))));
   };
 }
@@ -79,14 +88,14 @@ export function searchDialogues(host,rows,open){
   const find=dialogueFinder(rows);
   return parts=>{
     host.replaceChildren();
-    for(const {row,def} of find(parts)){
+    for(const {row,def,focus} of find(parts)){
       const button=document.createElement('button');
       button.type='button';
       button.dataset.dialogue=def.id;
       const sub=document.createElement('small');
       sub.textContent=row.title+' · '+metals[def.level];
       button.append(def.title,sub);
-      button.onclick=()=>open(row.id,def.id,()=>button.focus({preventScroll:true}));
+      button.onclick=()=>open(row.id,def.id,()=>button.focus({preventScroll:true}),focus);
       host.append(button);
     }
     return host.childElementCount;

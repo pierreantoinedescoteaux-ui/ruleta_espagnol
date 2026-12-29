@@ -225,7 +225,7 @@ for(const i of [19,20]){
     const st=load(), course=progression(group,st);
     assert.equal(incoming.length,12);
     assert.ok(allows(group,group.items,'talk'));
-    assert.equal(scenariosFor(group.id).filter(d=>d.task).length,6);
+    assert.equal(scenariosFor(group.id).filter(d=>d.task && !d.transfer).length,6);
     assert.equal(unitPath(st).filter(u=>u.id===group.id).length,1);
     const route=i===19?'Corps et mouvement':'Ciel et météo';
     assert.equal(suggestions(route)[0].collection,'category-'+route);
