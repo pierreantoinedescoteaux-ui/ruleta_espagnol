@@ -1,5 +1,7 @@
 # Learner decisions
 
+- Diagnose the exact word or grammatical choice that went wrong and let the learner retry it in another meaningful context across topics. Keep unrelated knowledge intact. Diagnose [browser and keyboard dictation](OFFLINE.md) separately, offer supported installation and give a concrete phone test.
+
 - Carry recalled vocabulary into conversations where the learner’s choice changes the partner’s next line. Prefer reusable structures with reviewed combinations and keep a useful sentence when a forced dialogue would add little.
 
 - Prefer optional Google access on free Cloudflare Workers and D1 for [automatic backups](CLOUD-BACKUP.md). Retain the current origin and no-account local mode. The [autonomous learning sprint](NEXT-SPRINT.md) was authorized independently of account setup. Pair each result with a baseline, an independent challenge and a stop rule.

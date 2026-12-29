@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.90.0 · R244–246** · [Specific corrections](PRACTICE-190.md) and [offline speech setup](OFFLINE.md). Next, prioritize frequent unsupported uses from real error reports, test them against a held-out context and measure recall on another day. Keep the original prompt when meaning is uncertain.
+
 **1.89.0 · R242–243** · [Vocabulary in decisions](TRANSFER-189.md) brings 685 of 1,226 Bronze placements directly into a situation. Check whether an unscripted reply preserves the same intent. Follow up on the [first personal backup](CLOUD-BACKUP.md) separately.
 
 **Previous release 1.88.0 · R239–241** · [Conversations across the full path](CONVERSATIONS-188.md) cover all 63 main subjects at every medal. Check whether searching in either language leads to the expected exchange and whether a changed answer changes the next question. The next content priority is transfer from recall to conversation. Of 1,226 Bronze placements, 883 currently lead to a sentence. Prioritize situations where the learner can affect a real outcome.
