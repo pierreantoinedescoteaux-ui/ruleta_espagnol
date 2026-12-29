@@ -3194,7 +3194,9 @@ def task_dialogues(page,url):
     page.click('.lobby-talk')
     for level in [1,2,3]:
         choices=page.locator(f'.scenario-list [data-tier="{level}"] .scenario-entry')
-        assert choices.count()==3
+        ids=choices.evaluate_all('els=>els.map(el=>el.dataset.scenario)')
+        assert len([key for key in ids if '-task-use-' not in key])==3,ids
+        assert [key for key in ids if '-task-use-' in key]==(['theme-26-task-use-ride'] if level==1 else []),ids
         assert choices.evaluate_all('els=>els.every(el=>el.scrollWidth<=el.clientWidth+1)')
     choose_scenario(page,'theme-26-task-compromise')
     def turn():
@@ -3228,8 +3230,10 @@ def enlaces(page,url):
     page.click('[data-free=theme-26]')
     assert 'Choisir un itinéraire · 4 fiches' in page.inner_text('[data-relation=categories]')
     page.click('.lobby-type[data-type=scenarios]')
-    assert page.locator('.tier-book .scenario-entry').count()==9
-    assert page.locator('.tier-book [data-scenario^=theme-26-task-]').count()==6
+    assert page.locator('.tier-book .scenario-entry:not([data-scenario*="-task-use-"])').count()==9
+    assert page.locator('.tier-book [data-scenario^=theme-26-task-]:not([data-scenario*="-task-use-"])').count()==6
+    added=page.locator('.tier-book [data-scenario*="-task-use-"]')
+    assert added.count()==1 and added.get_attribute('data-scenario')=='theme-26-task-use-ride'
     assert 'Vocabulaire lié' in page.inner_text('.book-links')
     page.click('.tier-book header button[aria-label=Fermer]')
     page.click('.lobby-talk')
@@ -4109,8 +4113,12 @@ def batch_orders(page,url):
         page.wait_for_selector('.scenario-list')
         # Keep all three specialist exchanges beside the six shared ones.
         entries=page.locator(f'.scenario-list [data-scenario^="{topic}-"]')
-        assert entries.count()==9
-        ids={row.get_attribute('data-scenario') for row in entries.all()}
+        additions=('missed','serving','bill') if topic=='theme-14' else ('shopping','market-pay','queue')
+        all_ids={row.get_attribute('data-scenario') for row in entries.all()}
+        assert len(all_ids)==entries.count()==9+len(additions)
+        extra={key for key in all_ids if '-task-use-' in key}
+        assert extra=={f'{topic}-task-use-{name}' for name in additions}
+        ids=all_ids-extra
         assert {f'{topic}-{name}' for name in ('order','change','correct')} <= ids
         assert len([key for key in ids if key.startswith(topic+'-task-')])==6
         page.click('[data-scenario="'+topic+'-'+level+'"]')
