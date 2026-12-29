@@ -312,6 +312,6 @@ R240 city-practice journeys @city_dialogues @decision_dialogues
 R241 city-practice decision-replies @city_dialogues @decision_dialogues
 R242 transfer-dialogue round-chain scenario-engine group-practice @city_dialogues @task_dialogues
 R243 transfer-dialogue city-practice decision-replies @city_dialogues
-R244 precision repairs time-parts flow-feedback answer-parts @precise_repairs @focused_repair
+R244 precision quantities repairs time-parts flow-feedback answer-parts @precise_repairs @focused_repair
 R245 repair-variants repair-practice part-practice placement @precise_repairs @pistas
 R246 speech-packs mic voice-input @offline_download @offline_speech @dialogue_lookup !device

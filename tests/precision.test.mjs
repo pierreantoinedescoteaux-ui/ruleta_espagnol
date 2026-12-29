@@ -225,3 +225,19 @@ test('uncontracted articles align only when the rest of the answer is intact',()
     assert.equal(compareAnswer('Voy '+prep+' él parque.',es).expectedWord,'');
   }
 });
+
+test('a dictated numeral stays separate from a missed article or quarter, including on other topics',async()=>{
+  const {spokenNumber}=await import('../js/quantities.js');
+  for(const [text,target] of [['Son los 3 y cuarto','las'],['Son las 3 y media','cuarto']]){
+    const st=load(), task={type:'recall',card:clock};
+    const heard=spokenNumber(text,[clock.es]);
+    const result=assessTurn(task,heard,st);
+    assert.equal(result.right,false);
+    applyTurn(st,task,result);
+    assert.deepEqual(st.repairs.map(r=>r.target),[target]);
+    assert.equal(evidenceFor(st,hour).context,1);
+  }
+  assert.equal(spokenNumber('Hacemos 3 serie',['Hacemos tres series']),'Hacemos tres serie');
+  for(const text of ['Son los 4 y cuarto','Son los 03 y cuarto','Son las 3:15','Son los 3 y media'])
+    assert.equal(spokenNumber(text,[clock.es]),text);
+});

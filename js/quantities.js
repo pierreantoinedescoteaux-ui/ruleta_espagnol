@@ -128,7 +128,22 @@ export function spokenNumber(text,targets) {
     (digits,offset)=>digits==='1' && /^ (kilómetro|minuto)\b/iu.test(text.slice(offset+1))
       ? 'un' : numerals.get(Number(digits.replace(/[. ]/g,''))) || digits);
   const clean=s=>s.normalize('NFC').toLowerCase().replace(/[¿?¡!.,]/g,'').trim();
-  return targets.some(target=>clean(target)===clean(expanded)) ? expanded : text;
+  if(targets.some(target=>clean(target)===clean(expanded)))return expanded;
+  // A phone may return « Son los 3 y cuarto ». Spell out a *matching*
+  // number without fixing the learner’s actual mistake. Never substitute
+  // the target number, infer a currency or reinterpret a timestamp.
+  if(!/^[\p{L}\p{M}\d\s¿?¡!.,]+$/u.test(text) || /\d/u.test(expanded))return text;
+  const source=clean(text).split(/\s+/u);
+  const said=clean(expanded).split(/\s+/u);
+  if(source.length!==said.length)return text;
+  for(const target of targets){
+    const model=clean(target).split(/\s+/u);
+    if(model.length!==said.length || model.length<3)continue;
+    const differences=said.filter((s,i)=>s!==model[i]);
+    if(differences.length!==1)continue;
+    if(source.every((s,i)=>s===said[i] || said[i]===model[i]))return expanded;
+  }
+  return text;
 }
 
 // A reviewed slot. Count exercise sets with ordinary plural forms only.
