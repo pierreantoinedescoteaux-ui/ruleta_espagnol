@@ -1699,6 +1699,11 @@ def seleccion(page,url):
     assert page.inner_text('.free-round .flow-mode option:checked')=='De mémoire'
     assert not page.evaluate("Object.keys(JSON.parse(localStorage['ruleta.v1']).wordReview).length")
     page.click('.free-round header [aria-label=Fermer]')
+    # Back returns to the filtered list. Verify the scope before leaving it.
+    page.wait_for_selector('.my-words[open]')
+    assert 'Verbe' in page.inner_text('.words-active')
+    page.click('.my-words[open] .shell-back')
+    page.wait_for_selector('.my-words[open]',state='detached')
     exit_subject(page)
     page.click('#app-search')
     page.fill('#global-query','¿Cómo la pasaste?')
@@ -1902,6 +1907,12 @@ def palabras(page,url):
     page.click('[aria-label="Pratiquer ces mots"]')
     assert page.inner_text('.free-round h2')=='la machine'
     page.click('.free-round header [aria-label=Fermer]')
+    # Back returns to the filtered list. Verify the scope before leaving it.
+    page.wait_for_selector('.my-words[open]')
+    assert 'la máquina' in page.inner_text('.words-list')
+    assert page.inner_text('.words-total strong')=='1 mot'
+    page.click('.my-words[open] .shell-back')
+    page.wait_for_selector('.my-words[open]',state='detached')
     exit_subject(page)
     more_activities(page)
     page.click('#my-words')
