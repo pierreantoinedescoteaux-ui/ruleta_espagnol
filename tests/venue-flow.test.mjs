@@ -37,7 +37,19 @@ for (const [index,slug] of [[18,'gym'],[16,'salsa']]) {
 
   test(slug+' • each dedicated mode reaches every card and records the exact sense once',()=>{
     const {flow,st}=start({cards:pack.items,level:1,pace:10});
-    assert.throws(()=>flow.next('talk'),RangeError);
+    if(slug==='gym'){
+      // The two original equipment cards now support a named Bronze scene
+      // even in the base pack without any shared social roles.
+      assert.equal(flow.next('talk').type,'talk');
+      for(const es of ['las pesas','la caminadora']){
+        const card=pack.items.find(c=>c.es===es);
+        const plan=flow.followUp('recall',[card]);
+        assert.equal(plan.scenario?.id,'theme-18-task-turn');
+        assert.equal(plan.cards[0],card);
+        const partial=start({cards:pack.items.filter(c=>c!==card),level:1});
+        assert.throws(()=>partial.flow.next('talk'),RangeError);
+      }
+    }else assert.throws(()=>flow.next('talk'),RangeError);
     for (const mode of modes) {
       const seen=new Set();
       for (let i=0;i<pack.items.length*2;i++) {
