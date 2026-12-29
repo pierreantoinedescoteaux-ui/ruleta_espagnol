@@ -5,9 +5,9 @@ const validId=id=>typeof id==='string' && /^[A-Za-z0-9]{20}$/.test(id);
 const record=x=>!!x && typeof x==='object' && !Array.isArray(x);
 const natural=n=>Number.isSafeInteger(n) && n>=0;
 const stageLife=24*60*60*1000;
-const maxBytes=950000;
+const maxOwnerBytes=950000,maxMemberBytes=160000;
 
-function validateBody(format,body){
+function validateBody(format,body,maxBytes){
   if(!['json','gzip'].includes(format) || typeof body!=='string' || !body.length)fail('invalid');
   if(body.length>Math.ceil(maxBytes/3)*4)fail('large');
   if(body.length%4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(body))fail('invalid');
@@ -85,7 +85,7 @@ async function commit(db,uid,{expected,entries},cutoff){
   return {ok:true};
 }
 
-export async function storage(db,uid,action,data){
+export async function storage(db,uid,action,data,member=false){
   if(typeof uid!=='string' || !uid.length || uid.length>255 || !record(data))fail('invalid');
   const now=Date.now(),cutoff=now-stageLife;
   if(action==='list')return {entries:(await current(db,uid)).entries};
@@ -93,7 +93,7 @@ export async function storage(db,uid,action,data){
   const {id,format,body}=data;
   if(!validId(id))fail('invalid');
   if(action==='put'){
-    validateBody(format,body);
+    validateBody(format,body,member?maxMemberBytes:maxOwnerBytes);
     const [,,,put]=await db.batch([
       db.prepare('INSERT INTO ruleta_state(uid) VALUES (?) ON CONFLICT(uid) DO NOTHING').bind(uid),
       db.prepare('DELETE FROM ruleta_snapshots WHERE uid=? AND published=0 AND created<=?').bind(uid,cutoff),
