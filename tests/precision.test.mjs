@@ -241,3 +241,16 @@ test('a dictated numeral stays separate from a missed article or quarter, includ
   for(const text of ['Son los 4 y cuarto','Son los 03 y cuarto','Son las 3:15','Son los 3 y media'])
     assert.equal(spokenNumber(text,[clock.es]),text);
 });
+
+test('a doubled article after switching from choices is protected, the independent version queues only the article',async()=>{
+  const {examples,variations}=await import('../js/free-engine.js');
+  const row=[...examples('run'),...variations('run')].find(r=>r.es==='¿Dónde dejaste la botella de agua?');
+  for(const assisted of [true,false]){
+    const st=load(),task={type:'full',card:find(row.answer),row};
+    const result=assessTurn(task,'¿Dónde dejaste lla botella de agua?',st);
+    assert.equal(result.parts.changes[0].kind,'slip');
+    applyTurn(st,task,result,{assisted});
+    assert.deepEqual(st.repairs.map(r=>r.target),assisted?[]:['la']);
+    assert.deepEqual(missed(st),[]);
+  }
+});

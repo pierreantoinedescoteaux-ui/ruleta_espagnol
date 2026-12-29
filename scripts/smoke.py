@@ -1070,6 +1070,10 @@ def continuous_modes(page, url):
 
 def voice_phrases(page, url):
     mock_speech(page)
+    # Switching a gap to full production marks the line assisted. Use the
+    # stable verb example for this dictation test. A displayed article
+    # deliberately creates no lapse (covered separately in precision).
+    page.add_init_script("Math.random=()=>0.35")
     page.goto(url)
     page.click('#app-search')
     page.fill('#global-query','générateur')
