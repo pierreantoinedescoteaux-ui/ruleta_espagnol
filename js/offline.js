@@ -70,6 +70,8 @@ export function setupOffline(refresh){
       : pack && failed?'Dictée en '+language+' à réessayer.'
       : pack?(ready || speechOnly?'Dictée en ':'Inclut la dictée en ')+language+'. Wi-Fi conseillé.'
       : failed?'Dictée à vérifier. Tu peux répondre au clavier.'
+      : canInstall?'Reconnecte-toi pour télécharger la dictée en '+language+'.'
+      : ['absent','unavailable','blocked','downloadable'].includes(speech.state)?'Ruleta ne peut pas installer la dictée ici. Essaie le clavier ci-dessous.'
       : speech.state!=='available'?(voiceReady?'Dictée à vérifier sur ton appareil.':'Voix et dictée à vérifier sur ton appareil.')
       : !voiceReady?'Dictée détectée. Vérifie la voix espagnole ci-dessous.'
       : 'Voix et dictée détectées. Essaie-les en mode avion.';

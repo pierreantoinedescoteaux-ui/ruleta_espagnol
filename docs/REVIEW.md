@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.89.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.90.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -462,3 +462,9 @@ Each request counts once. Live means available in the installed release. Preview
 
 - **R242 · Preview · Word to decision** — After recalling a transport, shopping or school term, try a [two-turn conversation](TRANSFER-189.md). Change the answer on a later visit and compare the partner’s reply. Try a narrow selection with just one eligible term.
 - **R243 · Preview · Specific search and flexible replies** — Search for « manzana » in Parler, ask for an apple and back out. Search again for « naranja » in the same scene and check that the merchant remembers the apple. Try « Un esfero » for a pen. Check the outcome and the specific word credited separately.
+
+## Precise practice and speech · R244–246 · 1.90.0 · phone review pending
+
+- **R244 · Preview · One missed article** — Type « Son los tres y cuarto » for 3:15. Check the two highlighted articles. Inspect the saved error and the time components. Try a missing article and a mistaken quarter hour separately.
+- **R245 · Preview · Change the example** — Open Erreurs → Phrases à compléter. Try an answer with a hint and return to the same error. Check the French cue and the hour have changed. Answer unaided and compare singular and plural. Try a preposition outside the time unit too.
+- **R246 · Preview · Dictate without a connection** — In Réglages → Hors ligne check what the browser supports. Prepare while online. Try the Spanish test in airplane mode, then compare with the Spanish keyboard microphone in Notes. Report the phone, browser, and which test succeeded.

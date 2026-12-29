@@ -1,10 +1,11 @@
 // An extra try belongs to one authored word at one position. A correct
 // repetition is guided practice, never evidence for the whole expression.
+import { repairCards, recordRepair } from './repair-practice.js';
 import { readingGloss } from './gloss.js';
 import { queueRepair, repairModel } from './repairs.js';
 import { keyFor } from './stars.js';
-import { phraseSpans, timeDifference } from './word-parts.js';
-import { recordContext } from './sentence-memory.js';
+import { componentChange, contractionIndex, grammarWord, timeSpans } from './word-parts.js';
+import { observeSentence, recordContext } from './sentence-memory.js';
 import { checkWord, reviewPolicy, recordWord } from './review.js';
 import { hasVoice, speak } from './audio.js';
 
@@ -12,7 +13,8 @@ const normalize=s=>s.normalize('NFC').toLowerCase();
 const tokens=s=>Array.from(s.matchAll(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu),m=>({
   word:m[0],value:normalize(m[0]),index:m.index
 }));
-const structural=/^(el|la|los|las|un|una|unos|unas|de|del|al|a|por|para|en|con|o|y|que|no|nunca|jamás|sin|nadie|nada|tampoco|yo|tú|él|ella|usted|ustedes|nosotros|ellos|ellas|me|te|le|se|nos)$/;
+const trailingLetter=(said,target)=>said.startsWith(target) && said.length===target.length+1;
+const structural=word=>grammarWord(word) || /^(no|nunca|jamás|nadie|nada|tampoco|yo|tú|él|ella|usted|ustedes|nosotros|ellos|ellas|me|te|le|se|nos)$/.test(word);
 
 // Require the rest of the expression to match in order. Leave ambiguous
 // readings and conjugated forms to the existing sentence and verb drills.
@@ -21,18 +23,21 @@ function isolatedMeaning({expected,text,comparison}) {
   const model=tokens(expected), actual=tokens(text);
   const target=normalize(comparison.expectedWord);
   if(model.length<2 || !actual.length || model.filter(t=>t.value===target).length!==1)return;
-  if(!model.some(t=>t.value!==target && !structural.test(t.value)))return;
+  if(!model.some(t=>t.value!==target && !structural(t.value)))return;
   const i=model.findIndex(t=>t.value===target);
   const missing=comparison.kind==='missing';
   const said=actual[i]?.value;
   // A stray final letter can be a typo even when grading conservatively
   // counts it as a mismatch. Do not create a second vocabulary exercise.
-  if(!missing && (!said || structural.test(said) ||
-    (said.startsWith(target) && said.length===target.length+1)))return;
-  if(structural.test(target) || !/^\p{L}+$/u.test(target))return;
+  if(!missing && (!said || structural(said) ||
+    trailingLetter(said,target)))return;
+  if(structural(target) || !/^\p{L}+$/u.test(target))return;
   if(missing)actual.splice(i,0,{value:target});
   if(actual.length!==model.length || model.some(({value},j)=>j!==i && actual[j].value!==value))return;
   const {word,index}=model[i];
+  // « y cuarto » is one clock ending. Asking for « cuarto » in isolation
+  // would lose the context that distinguishes a quarter hour from a room.
+  if(timeSpans(expected).get(index)?.card.es.includes(' '))return;
   const {lines,hint}=readingGloss({word,before:expected.slice(0,index),after:expected.slice(index+word.length)});
   if(hint?.pos==='Verbe' || lines.length!==1 || /[·,;/]|\bou\b/iu.test(lines[0]))return;
   return lines[0];
@@ -43,6 +48,11 @@ export function trackPart(st,task,result,{assisted=false,self=false,repairs}={})
   const {type,card,row}=task;
   if(type!=='recall' && type!=='full' && !(type==='gap' && (task.produced || row?.options?.length===1)))return;
   const {expected,text,comparison,parts}=result;
+  // A previous queued blank must not accrue another miss for a hinted
+  // component, even if the surrounding phrase was produced unaided.
+  const change=parts?.changes[0];
+  if(result.componentHelped || [card,change?.card,change?.affected]
+    .some(c=>c && task.helped?.has(keyFor(c.source || c))))return;
   if(!text?.trim() || !expected?.includes(' ') || row?.measure || expected.length>500 || text.length>600)return;
   if(result.right){
     for(const repair of st.repairs){
@@ -56,28 +66,44 @@ export function trackPart(st,task,result,{assisted=false,self=false,repairs}={})
   if(parts && (parts.changes.length!==1 || parts.changes[0].review!=='error' ||
     parts.changes[0].repair?.expectedWord!==comparison.expectedWord))return;
   const meaning=isolatedMeaning(result);
-  if(!meaning)return;
-  const french=type==='full' ? row?.fr : result.scope==='other' ? card?.translation : card?.fr;
+  const french=result.example?.fr || (type==='full' ? row?.fr : result.scope==='other' ? card?.translation : card?.fr);
+  // An uncertain reading must never create a translation quiz. A known
+  // clock / grammar position can still be practised in a different line.
+  const position=comparison?.expectedRange?.[0];
+  const contextual=!meaning && (result.localized || parts?.changes[0]?.localized) &&
+    ['mismatch','missing'].includes(comparison?.kind) && result.review!=='slip' &&
+    (comparison.grammar || timeSpans(expected).has(position));
+  if(!meaning && !contextual)return;
   if(!french)return;
   const matches=new Set();
+  if(contextual && !change?.localized && !st.repairs.some(r=>repairModel(r)===expected && r.target===comparison.expectedWord))return;
   queueRepair(st,expected,comparison,french,matches);
   const [repair]=matches;
   if(!repair || repair.fr!==french.trim())return;
   repair.misses=Math.min(4,(repair.misses || 0)+1);
   if(repair.misses<reviewPolicy(st.settings).misses)return;
   repairs?.add(repair);
-  result.partPractice={repair,meaning};
+  const [prompt]=repairCards(st,[repair]);
+  const varied=prompt && prompt.cue!==repair.cue ? prompt : undefined;
+  if(!meaning && !varied)return;
+  result.partPractice={repair,meaning,varied};
   return result.partPractice;
 }
 
 export function showPartPractice(parent,st,result,persist) {
   if(!result.partPractice)return false;
-  const {repair,meaning}=result.partPractice;
+  const {repair,meaning,varied}=result.partPractice;
   const form=document.createElement('form');
   form.className='part-practice';
   form.setAttribute('aria-label','Réessayer le mot');
   const label=document.createElement('label');
-  label.textContent='Un seul mot · '+meaning;
+  if(varied){
+    label.textContent=varied.translation;
+    const example=document.createElement('strong');
+    example.lang='es';
+    example.textContent=varied.cue;
+    label.append(example);
+  }else label.textContent='Un seul mot · '+meaning;
   const field=document.createElement('input');
   field.lang='es';
   field.autocomplete='off';
@@ -105,9 +131,12 @@ export function showPartPractice(parent,st,result,persist) {
     event.preventDefault();
     if(!field.value.trim() || field.disabled)return;
     const correct=checkWord(field.value,{es:repair.target})==='exact';
-    message.textContent=(correct?'¡Muy bien! · ':'À réessayer · ')+repair.target+' · '+meaning;
+    message.textContent=(correct?'¡Muy bien! · ':'À réessayer · ')+(varied?.example || repair.target+' · '+meaning);
     if(correct){
       delete repair.misses;
+      // Just shown in feedback. Rotate the example but leave independent
+      // retrieval pending in Erreurs.
+      if(varied)recordRepair(st,varied,false);
       persist();
       field.disabled=true;
       submit.disabled=true;
@@ -127,28 +156,34 @@ export function showPartPractice(parent,st,result,persist) {
 // A reviewed composition can attribute one precise substitution or omission
 // to a constituent. Keep the surrounding words as evidence, never a second
 // incorrect answer on the entire phrase. Ambiguous rewrites stay unassigned.
-export function gradeComponent(st,card,result,helped){
+export function gradeComponent(st,card,result,helped,repairs){
   const {expected,text,comparison}=result;
   if(!card || expected!==card.es || !text || result.right || result.uncertain || result.amber ||
-     !['mismatch','missing'].includes(comparison?.kind))return;
-  const spans=phraseSpans(card);
-  if(!spans.length)return;
+     result.review==='ignore' || result.issue?.kind==='order' ||
+     !['mismatch','missing','article','typo'].includes(comparison?.kind))return;
   const [from,to]=comparison.expectedRange || [];
   const model=tokens(expected),actual=tokens(text);
-  const i=model.findIndex(t=>t.index===from);
-  const changed=timeDifference(card,text);
-  const target=spans.find(p=>changed?p.card===changed:p.start<=from && p.end>=to);
-  if(!target)return;
-  if(!changed){
-    if(i<0 || !actual.length || model.filter(t=>t.value===model[i].value).length!==1)return;
-    if(comparison.kind==='missing')actual.splice(i,0,{value:''});
-    if(model.length!==actual.length || model.some((t,j)=>j!==i && t.value!==actual[j].value))return;
+  if(model.length<2 || !actual.length)return;
+  const i=model.findIndex(t=>t.word===comparison.expectedWord && t.index<=from && t.index+t.word.length>=to);
+  if(i>=0 && contractionIndex(actual,model)===i)actual.splice(i,2,{value:actual[i].value+' el'});
+  if(i>=0 && model.length===actual.length+1)actual.splice(i,0,{value:''});
+  const isolated=i>=0 && model.filter(t=>t.value===model[i].value).length===1 &&
+    model.length===actual.length && model.every((t,j)=>j===i || t.value===actual[j].value);
+  const focus=card.source?.es===expected?card.source:card;
+  const change=componentChange(focus,text,isolated?i:undefined);
+  if(!change)return;
+  result.localized=true;
+  const {component,affected,intact}=change;
+  if(helped?.has(keyFor(focus)) || affected && helped?.has(keyFor(affected)))result.componentHelped=true;
+  else{
+    const slip=result.review==='slip' || comparison.kind==='typo' && result.review!=='error';
+    if(component)recordWord(st,component,slip?'corrected':'miss');
+    if(isolated && !slip && (grammarWord(actual[i].value) || !trailingLetter(actual[i].value,model[i].value)))
+      queueRepair(st,expected,comparison,card.fr,repairs);
   }
-  if(helped?.has(keyFor(target.card)))return;
-  recordWord(st,target.card,'miss');
-  for(const part of spans){
-    if(part===target || helped?.has(keyFor(part.card)))continue;
-    recordContext(st,part.card);
-  }
-  return target.card;
+  // Without a recipe, use only senses independently recognized in both
+  // lines. Never infer new words by splitting the model around the error.
+  if(!affected)observeSentence(st,expected,{kind:'context',exclude:card,matched:text,helped});
+  for(const part of intact)if(!helped?.has(keyFor(part)))recordContext(st,part);
+  return component || true;
 }

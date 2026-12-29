@@ -701,6 +701,8 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     }else changePace(flow.suggestPace());
     const count=counter();
     if(task.card)count.cards.add(task.card);
+    if(task.localized)(count.localized??=new Set()).add(task.card);
+    else count.localized?.delete(task.card);
     if(task.card){
       if((task.targetOutcome || outcome)==='miss')count.missed.add(task.card);
       else if(solved)count.missed.delete(task.card);
@@ -819,6 +821,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         launch.dataset.advance='off';
         first=false;
       }
+      if(gate.repairs.size)repairButton(card,st,save,gate.repairs);
       if(pack.flags){
         if(pack.flags.rest.length)next('Mots suivants',()=>openFlagged(pack.flags.rest,st,save,back));
         next('Terminer',()=>back?.());
@@ -890,6 +893,9 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     const route=!focus && !toRecall.length && !words && !talk && pathNudge(st,pack,gate,mode);
     const result=group && passResult(group,st.settings);
     if(result){
+      // Keep the actual session score, but route a localized lapse to
+      // its own cloze instead of an automatic retry of the whole card.
+      if(gate.repairs.size && gate.localized)result.retry=result.retry.filter(c=>!gate.localized.has(c));
       const history=st.settings.batchScores={...st.settings.batchScores};
       if(!group.repair)history[id+'|'+group.level]=Math.round(result.score);
     }
@@ -904,7 +910,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     // Only continue with outstanding retrievals. A failed repair never
     // schedules another automatic retry.
     const consolidate=group && !manual && mode==='recall' && result.passed
-      ? group.cards.filter(c=>!(group.repair && result.retry.includes(c)) &&
+      ? group.cards.filter(c=>!gate.localized?.has(c) && !(group.repair && result.retry.includes(c)) &&
           ['recall','repair','check'].includes(lessonStage(st,c))) : [];
     const end=rolling || talk || !consolidate.length && !suggested && (words || mode==='full' && planned) && (!result || result.passed);
     const lastLevel=talk?dialogueLevel:group?.level ?? progress.info().level;
@@ -972,8 +978,9 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       resume?.leave?.();
       document.getElementById('app-search').click();
     }
-    if(!group && !words && !manualFocus && poor){
-      if(gate.repairs.size)option('Revoir les phrases',()=>{
+    const focusRepair=poor && [...gate.repairs].some(r=>st.repairs.includes(r));
+    if(focusRepair || !group && !words && !manualFocus && poor){
+      if(focusRepair)option('Revoir les phrases',()=>{
         const view=openRepairs(st,save,[...gate.repairs]);
         view?.addEventListener('close',()=>{if(dialog.open)dialog.close()},{once:true});
       });
@@ -1030,14 +1037,14 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       }else option('Autre dialogue',()=>changeMode('talk'));
     }
     if(manualFocus)option('Revoir · '+focus.title,review);
-    if(group && !rolling && !result.passed){
+    if(group && !rolling && !result.passed && result.retry.length){
       // A single targeted repair can run automatically. Further attempts
       // remain a deliberate choice so a missed form cannot trap a learner.
       option('Revoir · '+result.retry.length,()=>changeMode(mode,result.retry,[],{
         group:makePass(mode,result.retry,group.level,group.all,true),retry:true
       }),result.autoRetry);
     }
-    if(!group && weakRound && !focus){
+    if(!group && weakRound && !focus && (!focusRepair || gate.missed.size)){
       const missed=gate.missed.size?[...gate.missed]:[...gate.cards];
       option(gate.missed.size?'Revoir mes erreurs':'Réviser les mots',()=>changeMode(mode,missed,[],{retry:true}));
     }
@@ -1105,7 +1112,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       const phrase=flow.followUp('gap',gate.cards);
       if(phrase)option('Phrase entière',()=>changeMode('full',phrase.cards,[],phrase));
     }
-    repairButton(inside,st,save,gate.repairs);
+    if(!focusRepair)repairButton(inside,st,save,gate.repairs);
     if(!end && !words)option(suggested?'Encore · '+flowModes[mode].label:'Continuer',()=>ask());
     if(pack.openParent)option('‹ '+pack.parentTitle,()=>{dialog.close();pack.openParent()});
     option('Terminer',()=>{
@@ -1515,7 +1522,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         if(result.scope==='other')line.remove();
         else line.textContent=cue.full;
       }
-      if(production && text && (!right || result.amber) && !compare){
+      if(production && text && (!right || result.amber) && (!compare || result.parts?.aligned)){
         if(type==='recall' && result.scope==='other')add(panel,'b',contextNotice);
         renderCorrection(panel,text,expected,result.amber,result.parts);
         if(result.supportError){

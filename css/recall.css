@@ -81,3 +81,5 @@ form.part-practice button[type=button] {background:#fff;color:#00695c}
 form.part-practice button:disabled {opacity:.65}
 form.part-practice p {width:100%;margin:0;overflow-wrap:anywhere;font-weight:800}
 form.part-practice p:empty {display:none}
+
+form.part-practice label strong{display:block;margin-top:6px;color:var(--plum);font-size:1.15em;overflow-wrap:anywhere}

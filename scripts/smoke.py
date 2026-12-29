@@ -1115,7 +1115,7 @@ def voice_phrases(page, url):
     page.click('#repair-review')
     page.wait_for_function('!!window.rec')
     assert '___' in page.inner_text('.recall h2')
-    assert page.inner_text('.recall .repair-meaning')==row['fr']
+    assert_repair_translation(page,row['fr'])
     target=page.evaluate("JSON.parse(localStorage.getItem('ruleta.v1')).repairs[0].target")
     assert target==row['answer'].split()[0]
     page.evaluate("a=>rec.onresult({results:[[{transcript:a}]]})",target)
@@ -1714,6 +1714,17 @@ def seleccion(page,url):
     assert 'La pasé muy bien.' in page.inner_text('.verb-sample')
 
 
+def assert_repair_translation(page, original):
+    # Check the displayed pair against the source or one of its same-sense
+    # alternatives. The stored French prompt must survive rotation intact.
+    pairs=page.evaluate("""async fr=>{
+      const {repairVariants}=await import('./js/repair-variants.js');
+      const source=JSON.parse(localStorage['ruleta.v1']).repairs.find(r=>r.fr===fr);
+      return [source,...repairVariants(source)].map(r=>[r.cue,r.fr]);
+    }""",original)
+    assert [page.inner_text('.recall h2'),page.inner_text('.recall .repair-meaning')] in pairs
+
+
 def pistas(page,url):
     page.goto(url+'#erreurs')
     page.wait_for_selector('#review-empty')
@@ -1737,9 +1748,9 @@ def pistas(page,url):
     # capture groups
     page.click('#weak-phrases .review-play')
     assert 'café noir' in page.inner_text('.recall .repair-meaning')
-    assert page.inner_text('.recall h2')=='Quiero un ___, por favor.'
+    assert page.inner_text('.recall h2')=='Tomo un ___.'
     # capture cue
-    page.fill('.recall input','Quiero un tinto, por favor')
+    page.fill('.recall input','Tomo un tinto')
     page.press('.recall input','Enter')
     page.click('.recall .quiz-next')
     assert 'mi sombrerito' in page.inner_text('.recall h2')
@@ -2132,7 +2143,7 @@ def foco(page,url):
     assert page.locator('.rule-retry').count()==0
     assert page.inner_text('.review-phrases')=='Phrases à revoir · 1'
     page.click('.review-phrases')
-    assert page.inner_text('.repair-meaning')==row['fr']
+    assert_repair_translation(page,row['fr'])
     page.fill('.recall input',row['target'])
     page.press('.recall input','Enter')
     page.click('.recall header button')
@@ -6983,7 +6994,72 @@ def city_dialogues(page,url):
     assert page.locator('#talk-matches button').count()==0
 
 
-CHECKS = [city_dialogues, decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def precise_repairs(page,url):
+    page.set_viewport_size({'width':360,'height':724})
+    page.add_init_script("""if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({
+      settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0}})""")
+    page.goto(url+'#erreurs')
+    page.wait_for_selector('#review-empty')
+    page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const {uniqueCards}=await import('./js/catalog.js');
+      const {openRecall}=await import('./js/recall.js');
+      const st=load();
+      openRecall(st,()=>save(st),[uniqueCards.find(c=>c.es==='son las tres y cuarto')]);
+    }""")
+    def answer(value):
+        field=page.locator('.recall form:not(.part-practice) input')
+        field.fill(value)
+        field.press('Enter')
+    def close():
+        page.click('.recall header [aria-label=Fermer]')
+        page.wait_for_selector('.recall',state='detached')
+    def state():
+        return page.evaluate("JSON.parse(localStorage['ruleta.v1'])")
+    answer('Son los tres y cuarto')
+    assert page.inner_text('.recall .correction .target mark')=='las'
+    assert page.inner_text('.recall .correction-attempt mark')=='los'
+    assert [r['target'] for r in state()['repairs']]==['las']
+    assert all('el cuarto' not in key for key,row in state()['evidence'].items() if row.get('context'))
+    assert 'remplacer les' not in page.inner_text('.recall .quiz-panel')
+    assert page.evaluate("""async()=>{
+        const {renderCorrection}=await import('./js/correction.js');
+        for(const [input,target] of [['Son las tres y cuatro','Son las tres y cuarto'],['cuatro','cuarto']]){
+            const node=document.createElement('section');
+            renderCorrection(node,input,target,false,undefined,'Son las tres y cuarto');
+            if(node.textContent.includes('chambre'))return false;
+        }
+        return true;
+    }""")
+    # capture precision
+    close()
+    page.reload()
+    page.click('#weak-phrases .review-play')
+    assert 'Son ___ cinco' in page.inner_text('.recall h2')
+    assert 'cinq heures' in page.inner_text('.repair-meaning')
+    assert page.locator('.recall').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+    # capture plural
+    first=page.inner_text('.recall h2')
+    page.click('.recall .recall-actions button:first-child')
+    answer('las')
+    assert len(state()['repairs'])==1
+    close()
+    page.reload()
+    page.click('#weak-phrases .review-play')
+    assert page.inner_text('.recall h2')!=first
+    before=state()['wordReview']
+    answer('las')
+    assert not state()['repairs']
+    page.click('.recall .quiz-next')
+    assert 'Es ___ una' in page.inner_text('.recall h2')
+    # capture singular
+    answer('la')
+    assert state()['wordReview']==before
+    close()
+    page.wait_for_selector('#weak-phrases',state='hidden')
+
+
+CHECKS = [precise_repairs, city_dialogues, decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

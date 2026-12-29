@@ -417,11 +417,15 @@
             <button class="chip" type="button" id="pack-recheck" hidden>Vérifier le téléchargement</button>
             <p id="pack-result" role="status"></p>
             <div id="keyboard-test" hidden>
+              <label for="dictation-trial">Essayer le micro du clavier</label>
               <p id="keyboard-guide"></p>
-              <input type="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Essai de dictée du clavier" id="dictation-trial">
+              <input type="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="keyboard-guide" id="dictation-trial">
+              <p>Si le texte apparaît, utilise ce même clavier dans les réponses écrites.</p>
+              <p id="keyboard-help"></p>
+              <p id="keyboard-setup"></p>
             </div>
           </div>
-          <p class="sub">Essaie en mode avion, Wi-Fi coupé. Tu peux toujours écrire.</p>
+          <p class="sub">Teste en mode avion, Wi-Fi coupé. Pas de dictée ? Tu peux toujours écrire.</p>
         </section>
         <div id="offline-install">
           <strong>Sur l’écran d’accueil</strong>
@@ -563,7 +567,7 @@
     </div>
     <p id="save-msg" role="status" class="sub"></p>
     <div id="feedback-settings"></div>
-    <p class="release">Ruleta · Rumbo · 1.89.0</p>
+    <p class="release">Ruleta · Rumbo · 1.90.0</p>
   </div>
 </section>
 

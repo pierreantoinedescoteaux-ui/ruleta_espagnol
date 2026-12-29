@@ -1,4 +1,4 @@
-import { checkPack } from './speech-packs.js';
+import { checkPack, recognitionEngine } from './speech-packs.js';
 // A URL, including a direct link into an exercise, is not a gesture.
 // Older browsers without userActivation use trusted in-page actions.
 let interacted = false;
@@ -48,11 +48,11 @@ function utterance(parts) {
 
 // One answer can span a short pause, but cannot continue into a different
 // question. A few browsers end before the learner has even begun speaking.
-export function captureAnswer({Recognition, lang, usable, canRetry, submit, fail, quick, settleMs, localLang}) {
+export function captureAnswer({Recognition, lang, usable, canRetry, submit, fail, quick, settleMs, localLang, onLocalRetry}) {
   const parts = [];
   const backoff = [300, 850, 1700, 2400];
   let current, restart, settle, watchdog, idle, stopped = false;
-  // Pin the recognition mode for the entire turn, including automatic retries.
+  // Never switch a local session back to a network service.
   const offline=window.navigator?.onLine===false;
   let deviceLang=localLang;
   let started, retries = 0, speaking = false, resumed = false;
@@ -90,6 +90,23 @@ export function captureAnswer({Recognition, lang, usable, canRetry, submit, fail
     // settled phrase is still usable unless access itself was denied.
     if (resumed && !speaking && !['not-allowed','service-not-allowed','NotAllowedError'].includes(error)) return;
     fail(error);
+  }
+  async function localStart(afterNetwork=false) {
+    const pack = await checkPack(Recognition,lang);
+    if (!live()) return;
+    if (afterNetwork && !canRetry()) return fail('network');
+    if (pack.state==='available') deviceLang=pack.lang;
+    else if (pack.state==='downloadable' && typeof Recognition.install==='function') return fail('local-missing');
+    else if (pack.state==='downloading') return fail('local-downloading');
+    else if (afterNetwork || pack.state!=='unknown') return fail('local-unavailable');
+    // Some older engines have no pack query. Keep their usual offline
+    // attempt, requiring local processing whenever that switch exists.
+    if (afterNetwork) {
+      started=Date.now();
+      retries=0;
+      onLocalRetry?.();
+    }
+    start();
   }
   function start() {
     if (!live()) return;
@@ -142,6 +159,10 @@ export function captureAnswer({Recognition, lang, usable, canRetry, submit, fail
         if (!own() || !live()) return;
         current = null;
         clearTimeout(idle);
+        // A phone can report online without reaching the speech service.
+        // Retry once locally, never mixing parts of two different replies.
+        if (error==='network' && !offline && !deviceLang && !speaking && !parts.length &&
+            canRetry() && typeof Recognition.available==='function') return localStart(true);
         if (error !== 'no-speech') return failed(error);
         // Some mobile engines ignore continuous and close after a single
         // final segment. Try once to hear the rest within the same pause.
@@ -158,7 +179,7 @@ export function captureAnswer({Recognition, lang, usable, canRetry, submit, fail
         restart = setTimeout(start, Math.min(remaining,backoff[retries++]));
       }
       session.onend = () => ended();
-      session.onerror = event => ended(session.processLocally &&
+      session.onerror = event => ended((session.processLocally || offline) &&
         ['service-not-allowed','language-not-supported','network'].includes(event.error)
           ? 'local-unavailable' : event.error);
       session.start();
@@ -166,21 +187,22 @@ export function captureAnswer({Recognition, lang, usable, canRetry, submit, fail
   }
   return {abort, start() {
     watchdog = setInterval(live, 150);
-    if(offline && !deviceLang && typeof Recognition.available==='function'){
-      checkPack(Recognition,lang).then(pack=>{
-        if(!live())return;
-        if(pack.state==='available')deviceLang=pack.lang;
-        start();
-      });
-    }else start();
+    if(offline && !deviceLang && typeof Recognition.available==='function') localStart();
+    else start();
   }};
 }
 
-export const offlineMicTip='Dictée hors ligne indisponible. Utilise le clavier ou vérifie Réglages → Hors ligne.';
+export const localRetryTip='Connexion interrompue. Répète ta réponse, je t’écoute hors ligne.';
+export const micTips={
+  'local-unavailable':'Dictée hors ligne indisponible. Essaie le clavier dans Réglages → Hors ligne.',
+  'local-missing':'Télécharge la dictée avec Internet dans Réglages → Hors ligne.',
+  'local-downloading':'Dictée en cours de téléchargement. Réponds sans le micro pour le moment.',
+  network:'Connexion au service vocal impossible. Vérifie la dictée dans Réglages → Hors ligne.',
+};
 
 // Each tap owns its recognition instance. Late events from an old turn are ignored.
 export function setupMic(onResult, activeChanged = () => {}, replyDelay) {
-  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const Recognition = recognitionEngine(window);
   const root = document.getElementById('mic');
   const status = document.createElement('div');
   status.setAttribute('role', 'status');
@@ -248,12 +270,11 @@ export function setupMic(onResult, activeChanged = () => {}, replyDelay) {
 
   const retry = 'Je n’ai pas compris. Réessaie ou vérifie ta réponse toi-même.';
   const errors = {
-    'local-unavailable': offlineMicTip,
+    ...micTips,
     'not-allowed': 'Accès au micro refusé. Autorise-le dans ton navigateur ou vérifie ta réponse toi-même.',
     'service-not-allowed': 'Transcription bloquée. Vérifie ta réponse toi-même.',
     'audio-capture': 'Micro indisponible. Vérifie ta réponse toi-même.',
     'language-not-supported': 'Espagnol indisponible. Vérifie ta réponse toi-même.',
-    network: 'Connexion impossible. Réessaie ou vérifie ta réponse toi-même.',
   };
   button.onclick = () => {
     clearTimeout(timer);
@@ -262,6 +283,7 @@ export function setupMic(onResult, activeChanged = () => {}, replyDelay) {
     if (active) return clear('Écoute annulée.');
     active = captureAnswer({
       Recognition, lang:'es-CO', usable, canRetry:() => !denied,
+      onLocalRetry:()=>{status.textContent=localRetryTip;},
       quick: candidates => replyDelay?.(candidates[0]) === 0,
       settleMs: candidates => replyDelay?.(candidates[0]),
       submit(candidates) {
@@ -275,7 +297,6 @@ export function setupMic(onResult, activeChanged = () => {}, replyDelay) {
           denied = true;
           window.dispatchEvent?.(new Event('mic-denied'));
         }
-        if(error==='network' && window.navigator?.onLine===false)return clear(offlineMicTip);
         clear(errors[error] || (error==='no-speech' ? retry : errors['audio-capture']));
       },
     });

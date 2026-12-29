@@ -114,7 +114,7 @@ export function mountPlacement({dialog,body},pack,st,save,progress,onPractice,sh
       const feedback=add(body,'section','','quiz-panel'+(result==='right'?'':' revise'));
       feedback.setAttribute('role','status');
       if(result!=='amber')add(feedback,'b',labels[result]);
-      if(result==='context')renderCorrection(feedback,text,cue.full);
+      if(result==='context')renderCorrection(feedback,text,cue.full || card.es);
       else if(result==='amber')renderCorrection(feedback,text,recallResult(text,card).expected,true);
       else if(result==='miss' && text)renderCorrection(feedback,text,card.es);
       else if(!cue.gap)add(feedback,'strong',card.es,'target').lang='es';
@@ -155,7 +155,7 @@ export function mountPlacement({dialog,body},pack,st,save,progress,onPractice,sh
     list('Acquis',known,'known');
     if(corrected.length)list('Acceptés avec correction',corrected,'corrected');
     list('Fragiles',weak,'weak');
-    if(context.length)repairButton(body,st,save,plan.repairs);
+    if(plan.repairs.size)repairButton(body,st,save,plan.repairs);
     list('Non testés',untested,'untested');
     if(pending.length<weak.length+untested.length)
       add(body,'small','Les mots déjà rappelés attendent leur prochaine révision.');

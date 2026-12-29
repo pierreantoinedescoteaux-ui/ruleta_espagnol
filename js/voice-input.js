@@ -1,5 +1,6 @@
 import { spokenNumber } from './quantities.js';
-import { canAutoListen, captureAnswer, micButton, offlineMicTip, playingSpeech } from './mic.js';
+import { canAutoListen, captureAnswer, micButton, micTips, localRetryTip, playingSpeech } from './mic.js';
+import { recognitionEngine } from './speech-packs.js';
 import { load } from './store.js';
 import { setMicActive } from './audio.js';
 
@@ -67,13 +68,13 @@ export function voiceChoices(container, buttons, lang = 'es', auto = true, expec
 // cleanup function belongs to this turn and cannot cancel its successor.
 export function voiceInput(container, onTranscript, lang = 'es', auto = true, {quick,settleMs,targets} = {}) {
   stopVoice();
-  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const Recognition = recognitionEngine(window);
   if (!locales[lang]) return noop;
   const root = document.createElement('div');
   root.className = 'voice-input';
   if (!Recognition) {
     root.classList.add('unavailable');
-    root.textContent = 'Micro indisponible dans ce navigateur. Tu peux répondre sans le micro.';
+    root.textContent = 'Micro indisponible dans ce navigateur. Essaie le clavier dans Réglages → Hors ligne.';
     container.append(root);
     const release = () => {
       if (dispose === release) dispose = noop;
@@ -125,6 +126,7 @@ export function voiceInput(container, onTranscript, lang = 'es', auto = true, {q
       ? answers.map(text=>spokenNumber(text,targets)) : answers;
     active = captureAnswer({
       Recognition, lang:locales[lang], usable, quick:quick && (answers=>quick(normalize(answers))), settleMs, canRetry:() => !denied,
+      onLocalRetry:()=>{status.textContent=localRetryTip;},
       submit(raw,immediate) {
         const candidates=normalize(raw);
         const text = candidates[0];
@@ -136,7 +138,7 @@ export function voiceInput(container, onTranscript, lang = 'es', auto = true, {q
       fail(error) {
         if (error==='interrupted') return pause();
         if (error==='no-speech') return pause(retry);
-        if (error==='local-unavailable' || (error==='network' && window.navigator?.onLine===false)) return pause(offlineMicTip);
+        if (micTips[error]) return pause(micTips[error]);
         if (['not-allowed', 'service-not-allowed', 'NotAllowedError'].includes(error)) {
           denied = true;
           window.dispatchEvent(new Event('mic-denied'));

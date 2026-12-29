@@ -405,9 +405,9 @@ export function renderContexts(root, requested, st, persist) {
       const swap=answer.swap || answer.parts?.target?.swap;
       if(swap)add(result,'small',swapNote(swap));
       if(answer.amber){
-        renderCorrection(result,text,answer.expected,true);
+        renderCorrection(result,text,answer.expected,true,answer.parts);
       } else if(task.type==='full' && !ok && text) {
-        renderCorrection(result,text,answer.expected);
+        renderCorrection(result,text,answer.expected,false,answer.parts);
         if(answer.issue && answer.issue.kind!=='spelling')showIssue(result,answer.issue);
         if(!answer.uncertain && !answer.parts && !answer.comparison.expectedWord && answer.scope!=='primary' && answer.issue?.kind!=='order')reportChoice(venueReview(row,true),false);
       } else {

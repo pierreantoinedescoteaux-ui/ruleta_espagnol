@@ -1,8 +1,16 @@
 import { hasVoice, setMicActive, spanishVoice, speak } from './audio.js';
 import { captureAnswer } from './mic.js';
-import { checkPack, packOptions } from './speech-packs.js';
+import { checkPack, installPack, recognitionEngine } from './speech-packs.js';
 
 const sample={'es-CO':'Hola, ¿cómo estás?', 'fr-CA':'Bonjour, comment ça va ?', 'en-US':'Hello, how are you?'};
+
+const activationMessages={
+  blocked:'Téléchargement bloqué par le navigateur. Ouvre Ruleta directement et autorise le téléchargement si proposé.',
+  interrupted:'Activation interrompue. Reconnecte-toi au Wi-Fi et réessaie.',
+  timeout:'Délai dépassé. Vérifie le téléchargement avant de réessayer.',
+  declined:'Activation interrompue. Vérifie la connexion et accepte le téléchargement si proposé.',
+  requested:'Module non confirmé. Vérifie le téléchargement ou utilise le clavier.'
+};
 
 export function setupDeviceSpeech(kit,notify){
   const get=id=>document.getElementById(id);
@@ -17,13 +25,14 @@ export function setupDeviceSpeech(kit,notify){
   const ios=/iPhone|iPod|iPad/.test(navigator.userAgent) ||
     (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
   const android=/Android/.test(navigator.userAgent);
-  const Recognition=window.SpeechRecognition || window.webkitSpeechRecognition;
+  const Recognition=recognitionEngine(window);
+  const selectedLanguage=()=>language.selectedOptions[0].textContent;
   let pending=false, revision=0, pack, listening, timer, poll, polls=0;
   function publish(){
     notify({
       state:pending?'installing':pack?.state,
       canInstall:!pending && pack?.state==='downloadable' && typeof Recognition?.install==='function',
-      language:language.selectedOptions[0].textContent.toLowerCase(),
+      language:selectedLanguage().toLowerCase(),
       failed:failures.has(language.value),
       voiceReady:!play.hidden && guide.hidden
     });
@@ -34,10 +43,19 @@ export function setupDeviceSpeech(kit,notify){
     : android
       ? 'Dans les paramètres Android, cherche « Synthèse vocale ». Ouvre les réglages du moteur, puis Installer les données vocales → Espagnol. Reviens ici.'
       : 'Dans les réglages de voix de ton appareil, installe une voix espagnole puis rouvre Ruleta.';
-  get('keyboard-guide').textContent=(ios
-    ? 'Réglages → Général → Clavier → Claviers → Ajouter un clavier. Choisis la langue, puis active la dictée dans Clavier. '
-    : 'Ajoute la langue dans les réglages du clavier. ')+
-    'Teste le micro du clavier ici. Il peut fonctionner même si celui de Ruleta ne marche pas.';
+  function keyboardGuide(){
+    const name=selectedLanguage();
+    const notes=android?'Keep ou Notes':'Notes';
+    get('keyboard-guide').textContent='En mode avion, Wi-Fi coupé, touche le champ. Sélectionne le clavier « '+name+' » et dicte la phrase avec son micro.';
+    get('keyboard-help').textContent='Sinon, essaie dans '+notes+'. Si ça échoue aussi, règle ton clavier en Wi-Fi puis refais le test. Seul ton appareil peut installer la dictée du clavier.';
+    get('keyboard-setup').textContent=ios
+      ? 'Réglages → Général → Clavier → Claviers → Ajouter un clavier → '+name+'. Dans Clavier, active la dictée. Maintiens le globe pour changer de langue.'
+      : android
+        ? 'Dans Gboard, ouvre Paramètres → Langues → Ajouter un clavier → '+name+'. Active la saisie vocale avancée si proposée. Autorise le micro. Maintiens la barre d’espace pour changer de langue.'
+        : 'Ajoute « '+name+' » dans les réglages du clavier et active la dictée. Selon ton appareil, elle peut nécessiter Internet.';
+    trial.lang=language.value;
+    trial.placeholder=sample[language.value];
+  }
 
   function voices(){
     const local=hasVoice() && spanishVoice(true);
@@ -79,7 +97,8 @@ export function setupDeviceSpeech(kit,notify){
     keyboard.hidden=true;
     const {lang,state}=info;
     clearTimeout(poll);
-    recheck.hidden=state!=='downloading';
+    recheck.hidden=state!=='downloading' && !(state==='unknown' && typeof Recognition?.available==='function');
+    recheck.textContent=state==='downloading'?'Vérifier le téléchargement':'Vérifier la dictée';
     if(state!=='downloading')polls=0;
     else if(visible() && navigator.onLine && polls++<40){
       // Only watch while the panel is visible. Never retry an install here.
@@ -88,7 +107,7 @@ export function setupDeviceSpeech(kit,notify){
     const prior=failures.get(language.value);
     if(prior && (prior.lang!==lang || prior.state!==state))failures.delete(language.value);
     if(state==='available'){
-      status.textContent='Module local détecté · '+lang;
+      status.textContent='Module local détecté ('+lang+'). Teste le micro en mode avion.';
       test.hidden=false;
     }else if(state==='downloadable' && typeof Recognition.install==='function'){
       keyboard.hidden=navigator.onLine;
@@ -100,8 +119,12 @@ export function setupDeviceSpeech(kit,notify){
       keyboard.hidden=false;
     }else{
       status.textContent=state==='absent'?'Micro de Ruleta indisponible dans ce navigateur.'
-        : state==='unavailable'?'Dictée locale indisponible dans ce navigateur.'
+        : state==='blocked'?'Vérification bloquée. Ouvre le lien de Ruleta directement dans ton navigateur.'
+        : state==='unavailable'?'Aucun module local proposé par ce navigateur pour cette langue.'
+        : state==='downloadable'?'Module détecté ('+lang+'), mais ce navigateur ne permet pas à Ruleta de le télécharger.'
         : 'Ce navigateur ne confirme pas si le micro fonctionne sans Internet.';
+      // Some implementations expose local-only capture without a pack query.
+      test.hidden=state!=='unknown' || !Recognition?.prototype || !('processLocally' in Recognition.prototype);
       keyboard.hidden=false;
     }
     if(failures.has(language.value)){
@@ -125,8 +148,7 @@ export function setupDeviceSpeech(kit,notify){
     const token=++revision;
     stop();
     test.hidden=recheck.hidden=keyboard.hidden=true;
-    trial.lang=language.value;
-    trial.placeholder=sample[language.value];
+    keyboardGuide();
     status.textContent='Vérification de la dictée…';
     const info=await checkPack(Recognition,language.value);
     if(token===revision)show(info);
@@ -142,28 +164,18 @@ export function setupDeviceSpeech(kit,notify){
     result.textContent='';
     status.textContent='Activation de la dictée…';
     publish();
-    let installed=false;
-    let timeout;
-    try{
-      // Keep installation inside the click so the browser can ask permission.
-      installed=await Promise.race([
-        Recognition.install(packOptions(pack.lang)),
-        new Promise(resolve=>{timeout=setTimeout(()=>resolve(false),120000);})
-      ]);
-    }catch{ /* A denied download must leave the keyboard available. */ }
-    finally{clearTimeout(timeout);}
+    const activation=await installPack(Recognition,pack.lang);
     const info=await checkPack(Recognition,language.value);
     pending=false;
     language.disabled=false;
     show(info);
     if(!['available','downloading'].includes(info.state)){
-      reportFailure(installed?'Module non confirmé. Réessaie ou utilise le clavier.'
-        :'Activation interrompue. Vérifie ta connexion et réessaie.');
+      reportFailure(activationMessages[activation]);
     }
   }
   test.onclick=()=>{
     if(listening)return stop();
-    if(pack?.state!=='available' || !visible())return;
+    if(!pack || test.hidden || !visible())return;
     setMicActive(true);
     result.textContent='Dis « '+sample[language.value]+' »';
     test.textContent='Arrêter le micro';
@@ -171,7 +183,8 @@ export function setupDeviceSpeech(kit,notify){
       reportFailure(error==='local-unavailable'
         ? 'Le module ne fonctionne pas hors ligne. Réessaie ou utilise le clavier.'
         : error==='not-allowed'||error==='NotAllowedError'
-        ? 'Autorise le micro dans le navigateur pour faire le test.'
+        ? 'Autorise le micro pour Ruleta dans ton navigateur et vérifie son accès au micro dans les réglages de ton appareil.'
+        : error==='audio-capture'?'Micro inaccessible. Ferme les autres applis qui utilisent le micro puis réessaie.'
         : 'Aucune dictée reçue. Réessaie ou utilise le clavier.');
     };
     listening=captureAnswer({

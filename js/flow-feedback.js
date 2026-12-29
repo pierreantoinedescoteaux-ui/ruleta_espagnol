@@ -14,6 +14,7 @@ import { sentenceTarget } from './free-engine.js';
 import { sentenceVariant, creditVariant, compareAnswer, acceptedAccent, recallResult } from './correction.js';
 import { checkWord, recordWord } from './review.js';
 import { gradeComponent, trackPart } from './part-practice.js';
+import { grammarMiss } from './repair-practice.js';
 import { queueRepair } from './repairs.js';
 import { grade, itemKey, countPractice, today } from './store.js';
 
@@ -103,14 +104,20 @@ export function assessTurn({type,row,card,produced,context},text,st) {
     const recall=recallResult(text,card);
     // A learner can answer a word prompt with its complete example. Retain
     // the existing stricter policy for cloze pronouns and prepositions.
-    if(recall.right || !card.example || wordCue(card).full ||
-       words(text).length<=words(card.es).length)return recall;
+    if(recall.right || !card.example || wordCue(card).full)return recall;
+    // A single omission in a longer example can be exactly as long as
+    // the requested phrase. Require the remaining context to match.
+    const compact=words(text).length<=words(card.es).length;
+    if(compact && (words(card.example).length!==words(text).length+1 ||
+        compareAnswer(text,card.example).kind!=='missing'))return recall;
     const focus=slot(card,0);
     // Verbs can surface as a verified inflection in their own example.
     // Only the full, aligned example can exercise that extra form.
     if(!focus || (focus.pos!=='Verbe' && phrase(focus.answer)!==phrase(card.es)))return recall;
     row={...focus,es:card.example,fr:card.translation};
     const answer=assessTurn({type:'full',row,card},text,st);
+    if(answer.parts?.aligned && answer.parts.target?.localized)return {...answer,example:row};
+    if(compact)return recall;
     if(answer.comparison.exact || answer.parts?.clear || (answer.parts?.aligned && answer.parts.target?.kind==='exact'))return {...answer,example:row};
     if(!phrase(text).includes(phrase(card.es)))return recall;
     return {...answer,example:row,uncertain:true,scope:'unknown'};
@@ -150,7 +157,7 @@ export function assessTurn({type,row,card,produced,context},text,st) {
     if(issue?.kind!=='order' && !row.measure){
       const parts=answerParts(row,text,card,expected,st);
       if(parts?.clear && parts.target && parts.changes.length &&
-        (parts.changes.length>1 || parts.changes.some(p=>p.form || p.kind==='slip' || p.card))){
+        (parts.changes.length>1 || parts.changes.some(p=>p.form || p.kind==='slip' || p.card || p.localized))){
         result.parts=parts;
         result.uncertain=false;
         const focus=parts.target.kind;
@@ -167,7 +174,7 @@ export function assessTurn({type,row,card,produced,context},text,st) {
           // correction of the sentence. Keep imperfect speech editable.
           if(!row.inf)result.right=result.amber=false;
         }
-      } else if(parts && !amber && (result.uncertain || parts.aligned && parts.target?.kind==='exact')){
+      } else if(parts && !amber && (result.uncertain || parts.aligned && (parts.target?.kind==='exact' || parts.target?.localized))){
         result.parts=parts;
         result.uncertain=true;
       }
@@ -209,6 +216,16 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
   if(text?.trim())countPractice(st);
   if(independent && !self && (type==='full' || result.example) && row?.es!==expected)
     context.helped=sentenceVariant(st,row,expected,card,helped);
+  const producedSlot=type==='recall' || type==='gap' && (task.produced || row?.options?.length===1);
+  if(!self && !assisted && producedSlot && !row?.measure && !result.example){
+    grammarMiss(st,task,result,repairs);
+    if(gradeComponent(st,card,result,helped,repairs)){
+      trackPart(st,task,result,{assisted,self,repairs});
+      task.localized=true;
+      task.targetOutcome='self';
+      return result.review==='slip' || (comparison.kind==='typo' && result.review!=='error')?'self':'miss';
+    }
+  }
   if(result.review==='slip'){
     task.skipForm=true;
     task.targetOutcome='self';
@@ -232,11 +249,6 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
     if(!self)creditVariant(st,card,expected,assisted,helped);
     return self?'self':assisted?'help':'right';
   }
-  if(!self && !assisted && !row?.measure && (type==='recall' || type==='gap' && task.produced)
-      && gradeComponent(st,card,result,helped)){
-    task.targetOutcome='self';
-    return 'miss';
-  }
   if(row?.measure){
     // A varied distance is tested as two independent meanings. Never apply
     // the result to the original fixed phrase in the source frame.
@@ -259,7 +271,8 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
     const success=assisted?'help':'right';
     const meaningMiss=target.lexical && (target.review==='meaning' ||
       target.review==='error' && target.swap?.kind==='word');
-    const miss=target.lexical ? meaningMiss : target.review==='error' && !target.component && !target.swap;
+    const miss=target.lexical ? meaningMiss : target.review==='error' && !target.localized && !target.component && !target.swap;
+    if(target.localized)task.localized=result.localized=true;
     task.targetOutcome=target.kind==='exact'?success:miss?'miss':'self';
     if(target.kind==='exact' && !row.inf && card)sentenceRecall();
     if(row.inf)task.skipForm=task.targetOutcome==='self';

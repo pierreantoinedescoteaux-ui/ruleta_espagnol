@@ -1,3 +1,5 @@
+import { grammarMiss } from './repair-practice.js';
+import { gradeComponent } from './part-practice.js';
 import { rememberChoice } from './similar.js';
 import { creditVariant, recallResult } from './correction.js';
 import { queueRepair } from './repairs.js';
@@ -63,6 +65,14 @@ export function placementPlan(pack,st,progress,random=Math.random) {
     // An unconfirmed transcript or another valid translation is ungraded.
     if(!right && (spoken || (text && cards.some(c=>clean(c.fr)===clean(card.fr) && checkWord(text,c)==='exact'))))return;
     if(text.trim())countPractice(st);
+    if(!choice && !assisted && !spoken && text){
+      grammarMiss(st,{type:'recall',card},assessment,repairs);
+      if(gradeComponent(st,card,assessment,undefined,repairs)){
+        results.set(card,'context');
+        index++;
+        return 'context';
+      }
+    }
     const other=assessment.scope==='other' && assessment;
     if(other){
       // The phrase needs work, with no new evidence for the target itself.

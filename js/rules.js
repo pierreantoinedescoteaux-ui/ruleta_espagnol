@@ -3,6 +3,7 @@ import { tourLane, tourTicket } from './chiva.js';
 import { rememberPair } from './similar.js';
 import { tagFeedback } from './feedback.js';
 import { gapError, renderCorrection } from './correction.js';
+import { queueSlot } from './repair-practice.js';
 import { queueRepair } from './repairs.js';
 import { repairButton } from './recall.js';
 import { varyRule } from './example-rotation.js';
@@ -463,6 +464,9 @@ export function openRules(st,save,id,resume,requested){
         gapError(attempted,{gap:narrow.prompt,full:item.es});
       if(other){
         queueRepair(st,item.es,other.comparison,item.fr,repairs);
+      }else if(!aided && !success && !spoken && input.trim() && !exchange &&
+          item.es===narrow.es && item.prompt===narrow.prompt && item.choices?.includes(input.trim().toLowerCase())){
+        queueSlot(st,narrow.prompt,item.es,item.fr,repairs);
       }
       const xp=other?0:registerRule(st,task,spelling?'exact':grade,{aided:aided||spelling,spoken,day:today()});
       if(input?.trim())countPractice(st);

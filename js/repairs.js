@@ -22,7 +22,7 @@ export function queueRepair(st, expected, result, french, batch) {
   const cue = expected.slice(0,word.index)+'___'+expected.slice(word.index+target.length);
   // Vocabulary review already knows the meaning and checks the article.
   // Never turn a lone noun into an impossible prompt like « la ___ ».
-  if (/^(?:el|la|los|las|un|una|unos|unas)\s+[\p{L}\p{M}\p{N}]+[.!?]?$/iu.test(expected.trim()))return false;
+  if (word.index!==0 && /^(?:el|la|los|las|un|una|unos|unas)\s+[\p{L}\p{M}\p{N}]+[.!?]?$/iu.test(expected.trim()))return false;
   const fr=french?.trim();
   const row=fr ? {target,cue,fr} : {target,cue};
   if (!validRepairs([row])) return false;

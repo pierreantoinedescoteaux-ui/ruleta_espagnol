@@ -1335,7 +1335,12 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
           const box=document.createElement('span');
           const word=document.createElement('b');
           word.lang='es';
-          word.textContent=es;
+          if(id==='weak-phrases'){
+            const [left,right]=item.cue.split('___');
+            const mark=document.createElement('mark');
+            mark.textContent=item.target;
+            word.append(left,mark,right);
+          }else word.textContent=es;
           const meaning=document.createElement('small');
           meaning.textContent=fr;
           box.append(word,meaning);
@@ -1350,7 +1355,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     }
     group('weak-words','Mots et expressions','Traduire en espagnol','writing',words,
       items=>openWordReview(st,persist,items),item=>[item.es,item.fr]);
-    group('weak-phrases','Phrases à compléter','Retrouver le mot manquant','link',repairs,
+    group('weak-phrases','Phrases à compléter','Un mot en contexte','link',repairs,
       items=>openRepairs(st,persist,items),row=>[repairModel(row),row.fr || 'À mémoriser']);
     const {all}=roster(st);
     group('weak-forms','Conjugaisons','Conjuguer au temps indiqué','verbs',forms,

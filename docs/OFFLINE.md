@@ -1,5 +1,22 @@
 # Take Ruleta offline
 
+## When the microphone stops away from Wi-Fi · 1.90.0
+
+**Phone report** · The learner lost access to dictation away from Wi-Fi. The exact installed build, mobile data state and result of a separate Notes test remain unconfirmed. The course, the voice that reads Spanish, browser recognition and keyboard dictation are independent. A working example voice or keyboard cannot confirm that Ruleta’s microphone works.
+
+**Try on the installed phone**
+
+1. With Internet, open **Réglages → Hors ligne → Dicter mes réponses → Espagnol**. If a browser download is offered, tap **Télécharger pour le mode hors ligne** once and accept the browser prompt. Wait for the module check. A browser may expose no installation method, even if the keyboard understands Spanish. Declining the module leaves the course and written answers available.
+2. Enable airplane mode, explicitly turn Wi-Fi off and reopen the icon. Tap **Tester le micro** where offered. Say *Hola, ¿cómo estás?* and compare the temporary transcript. Then try a Spanish reply in a dialogue. Check microphone access for both the site and the browser if permission fails. Never infer offline readiness just from switching off Wi-Fi while mobile data is active.
+3. If the browser cannot use a local recognizer, try the keyboard field using the Spanish keyboard’s own microphone. If it works, use that keyboard in written answers. If it fails, repeat in Notes or Keep with the same keyboard and airplane mode. A failure there too points to the keyboard, device or language support. Ruleta cannot read your Notes or Keep test or install a system keyboard pack.
+4. Reconnect to Wi-Fi for setup. On iPhone, add Spanish under **Réglages → Général → Clavier → Claviers** and enable dictation under **Clavier**. On Android with Gboard, add Spanish under **Paramètres → Langues → Ajouter un clavier**, enable voice typing, allow the microphone and wait for any offered updates. Retry the airplane-mode test. A particular phone, language or keyboard may still require Internet. See [Apple dictation](https://support.apple.com/fr-ca/guide/iphone/iph2c0651d2/ios), [Gboard languages](https://support.google.com/gboard/answer/2842292?hl=fr) and [Gboard voice typing](https://support.google.com/gboard/answer/11197787?hl=fr).
+
+**Regression checks** · One unresponsive locale used to hide an installed Spanish alternative. A network error also ended an answer even if the phone still reported a connection and had a local pack. [Speech tests](../tests/speech-packs.test.mjs) cover both failures, simultaneous locale results, blocked checks, download errors, cancellation and stale transcripts. During an online lesson, if the speech service fails before speech starts, the shared microphone can ask for one repeat with a confirmed local pack. It cannot join partial answers across services, trigger a download or retry a local session remotely. The explicit settings test always requires local processing, including when a browser exposes that control without a pack query. See [browser checks](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition/available_static) and [installation behavior](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition/install_static).
+
+**Local checks** · All 41 cases in the speech pack, mic and voice input suites passed. The Chromium `offline_download` and `offline_speech` flows passed in a separate local copy with fresh cache hashes. A fresh Chromium 156 profile offered Colombian Spanish without requesting a download. Simulated service failure switched to local Mexican Spanish and advanced once in a Gym dialogue and once in an isolated roulette control. With recognition disabled, a 412 × 915 Android profile in Chromium and a 320 × 670 iPhone profile in Linux WebKit showed the right keyboard setup, cleared text on language change and fit without horizontal scrolling.
+
+**Device limits** · Simulated browsers cannot establish real Spanish transcription quality, the installed phone’s permissions or the availability of operating-system downloads. Keep the physical phone checks open.
+
 ## One download · 1.81.0
 
 **Réglages → Hors ligne** checks your installed copy. The public site starts downloading the course automatically. Tap **Télécharger pour le mode hors ligne** if offered. The same tap requests the selected dictation language if your browser offers a download. Spanish is selected initially. Use Wi-Fi. Your browser might ask for permission or confirmation. The download does not open the microphone.

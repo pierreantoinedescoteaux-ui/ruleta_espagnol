@@ -6,6 +6,7 @@ import { wordCue } from './word-cue.js';
 import { uniqueCards } from './catalog.js';
 import { variants, synonymGroupOf } from './phrase-variants.js';
 import { keyFor } from './stars.js';
+import { contractionIndex, grammarWord, timeSpans } from './word-parts.js';
 import { sentenceCards } from './sentence-memory.js';
 import { difficultDue, observe, recordWord, evidenceFor, checkWord, recallModel, recallText } from './review.js';
 
@@ -79,7 +80,7 @@ export function compareAnswer(input,expected) {
   let {inputRange,expectedRange}=change;
   const from=a[change.start], to=b[change.start];
   const onePair=change.a===1 && change.b===1;
-  const expectedWord=a.length && change.b===1 && change.a<=1 ? to.raw : '';
+  const expectedWord=a.length && change.b===1 && (change.a<=1 || contractionIndex(a,b)===change.start) ? to.raw : '';
   let kind='mismatch';
   if (rating==='article') kind='article';
   else if (rating==='accent') kind='accent';
@@ -89,12 +90,13 @@ export function compareAnswer(input,expected) {
   // Two different verbs can be one letter apart. Only annotate reviewed
   // pairs in matching forms. Never turn every one-letter typo into a lapse.
   const contrast=onePair && verbContrast(from.raw,to.raw);
+  const grammar=!!expectedWord && grammarWord(expectedWord);
   if (onePair && kind!=='article') {
     const actual=tokens(from.raw,letters,from.start);
     const model=tokens(to.raw,letters,to.start);
     const diff=difference(actual,model);
-    if (!contrast && kind==='mismatch' && spelling(actual,model,diff)) kind='typo';
-    if (kind==='accent' || kind==='typo' || (diff.a===1 && diff.b===1)) {
+    if (!contrast && kind==='mismatch' && !(grammar && grammarWord(from.raw)) && spelling(actual,model,diff)) kind='typo';
+    if (kind==='accent' || kind==='typo' || (!grammar && diff.a===1 && diff.b===1)) {
       inputRange=diff.inputRange;
       expectedRange=diff.expectedRange;
     }
@@ -102,7 +104,7 @@ export function compareAnswer(input,expected) {
   const close=kind==='accent' || kind==='article' || kind==='typo' ||
     ((kind==='missing' || kind==='extra') && b.length>=4);
   return {exact:false,status:close?'close':'wrong',kind,message:contrast || messages[kind],
-    inputRange,expectedRange,expectedWord};
+    inputRange,expectedRange,expectedWord,...grammar && {grammar}};
 }
 
 // Only a missing Spanish acute accent is forgiven. Do not strip ñ, ü,
@@ -250,16 +252,22 @@ function highlight(parent,text,[start,end]) {
 // Keep raw scoring offsets intact. In a confirmed one-slot contrast, a
 // missing acute elsewhere must not cross out the learner's correct words.
 export function correctionRanges(input,expected,plan,comparison=compareAnswer(input,expected)){
-  if(!plan?.clear)return comparison;
+  if(!plan?.clear && !plan?.aligned)return comparison;
   const changes=plan.changes.filter(part=>!part.accent);
-  if(changes.length!==1 || !changes[0].swap)return comparison;
-  const {i,end}=changes[0];
+  if(changes.length!==1)return comparison;
+  const {i,end,swap,repair}=changes[0];
+  if(!swap && !(repair && plan.changes.length>1))return comparison;
   const a=tokens(input,words),b=tokens(expected,words);
   if(a.length!==b.length || !a[end-1])return comparison;
+  if(!swap){
+    const j=b.findIndex(t=>t.start===repair.expectedRange[0]);
+    if(j<i || j>=end)return comparison;
+    return {inputRange:[a[j].start,a[j].end],expectedRange:repair.expectedRange};
+  }
   return {inputRange:[a[i].start,a[end-1].end],expectedRange:[b[i].start,b[end-1].end]};
 }
 
-export function renderCorrection(parent,input,expected,accepted=false,plan) {
+export function renderCorrection(parent,input,expected,accepted=false,plan,context=expected) {
   const result=compareAnswer(input,expected);
   const ranges=correctionRanges(input,expected,plan,result);
   const block=document.createElement('div');
@@ -284,7 +292,13 @@ export function renderCorrection(parent,input,expected,accepted=false,plan) {
   highlight(target,expected,ranges.expectedRange);
   block.append(target);
   parent.append(block);
-  if(!accepted && !result.exact && !verbContrast(input,expected) && !showContrast(parent,input,expected)){
+  // Standalone dictionary glosses are unsafe for articles, contractions
+  // and clock positions (cuarto can otherwise become a bedroom).
+  const slot=timeSpans(context);
+  const contextual=result.grammar || (context!==expected ? slot.size>0 :
+    tokens(expected,words).some(t=>slot.has(t.start) && t.end>=ranges.expectedRange[0] && t.start<=ranges.expectedRange[1])) ||
+    /^(?:y|menos) cuarto[.!?]?$/iu.test(context);
+  if(!contextual && !accepted && !result.exact && !verbContrast(input,expected) && !showContrast(parent,input,expected)){
     const a=tokens(input,words),b=tokens(expected,words),diff=difference(a,b);
     if(diff.a===1 && diff.b===1)showContrast(parent,a[diff.start].raw,b[diff.start].raw);
   }

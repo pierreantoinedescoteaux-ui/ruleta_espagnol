@@ -301,3 +301,41 @@ export function timeDifference(card,text){
   const changes=model.components.filter((part,i)=>part!==actual.components[i]);
   if(changes.length===1)return changes[0];
 }
+
+// A learner can write two words where Spanish requires a contraction.
+// Preserve raw spans for feedback. Only collapse a unique, isolated pair.
+export function contractionIndex(attempt,model){
+  if(attempt.length!==model.length+1)return -1;
+  const i=model.findIndex((t,j)=>t.value!==attempt[j].value);
+  if(i<0 || attempt[i+1].value!=='el' ||
+     !((model[i].value==='al' && attempt[i].value==='a') ||
+       (model[i].value==='del' && attempt[i].value==='de')))return -1;
+  return model.every((t,j)=>j<=i || t.value===attempt[j+1].value)?i:-1;
+}
+
+// Inside a larger expression these words need their own cloze. The spelling
+// alone cannot identify a sense of « por », a noun or a direct object.
+const grammar=/^(el|la|los|las|un|una|unos|unas|a|al|con|contra|de|del|desde|durante|en|entre|hacia|hasta|para|por|sin|sobre|tras|o|y|que)$/iu;
+export const grammarWord=word=>grammar.test(word);
+
+// The caller has aligned one token by position, or two complete reviewed
+// time models. Translate that position back to the card, independently of
+// capitalization, punctuation, spacing and the width of the highlighted diff.
+export function componentChange(card,text,index){
+  const spans=phraseSpans(card);
+  const changed=spans.length && timeDifference(card,text);
+  if(!changed && (index==null || !card.es.includes(' ') || frames.has(card)))return;
+  const tokens=[...card.es.matchAll(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu)];
+  const token=tokens[index];
+  const slot=spans.find(s=>changed ? s.card===changed :
+    token && s.start<=token.index && s.end>=token.index+token[0].length);
+  // An article inside « el parque » does not test the noun. In contrast,
+  // « las » in « son las » tests the reviewed clock frame, and « al » in
+  // « ir al hospital » has a specific one-word destination reading.
+  const componentSurface=slot && card.es.slice(slot.start,slot.end);
+  const repairOnly=!changed && token && tokens.length>1 && grammarWord(token[0]) &&
+    (!slot || (!frames.has(slot.card) && componentSurface.includes(' ')));
+  if(!slot && !repairOnly)return;
+  return {localized:true,repairOnly:!!repairOnly,componentSurface,component:repairOnly?undefined:slot.card,
+    intact:spans.filter(s=>s!==slot).map(s=>s.card),affected:slot?.card};
+}

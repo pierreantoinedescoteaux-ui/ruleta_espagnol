@@ -12,7 +12,8 @@ import { observeSentence } from './sentence-memory.js';
 import { countPractice } from './store.js';
 import { feedbackExample } from './group-practice.js';
 import { wordCue, showGap, progressiveHint } from './word-cue.js';
-import { repairModel, queueRepair } from './repairs.js';
+import { grammarMiss, repairCards, recordRepair, retryRepairs } from './repair-practice.js';
+import { queueRepair } from './repairs.js';
 import { creditVariant, acceptedAccent, contextNotice, renderCorrection } from './correction.js';
 import { playAnswer } from './playback.js';
 import { checkWord, needsArticle, reviewDate, recordWord } from './review.js';
@@ -35,9 +36,7 @@ export function observeRecall(st,card,model,sample,answer,helped) {
 // This short queue drills one word in context. It cannot award recall for
 // the full sentence or feed another repair into the same queue.
 export function openRepairs(st,persist,rows=st.repairs) {
-  const cards = rows.slice(0,5).map(row=>({
-    es:row.target, cue:row.cue, example:repairModel(row), translation:row.fr,
-  }));
+  const cards=repairCards(st,rows);
   return openRecall(st,persist,cards,true);
 }
 
@@ -108,15 +107,17 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       heading(repair?'Bilan':'Sans indice',correct+' / '+queue.length);
       scoreDetails(body.querySelector('h2'),again.map(item=>repair?{es:item.example,fr:item.translation}:item));
       repairButton(body,st,persist,phrases);
-      if (again.length) {
-        add(body,'p',repair ? 'Encore à revoir' : 'À reprendre dans 10 minutes');
+      if (again.length || correct<queue.length) {
+        add(body,'p',repair ? 'Encore à revoir' : phrases.size?'Revois le mot manquant.':'À reprendre dans 10 minutes');
       } else if(!phrases.size) {
         add(body,'p',repair ? '¡Bravo! · Série réussie' : 'Bravo ! Les mots réussis reviendront à intervalles espacés.');
         sfx.fanfare();
       }
       const weak=again.length && reviewFirst(correct,queue.length,st.settings.paceBand);
       if(weak)add(body,'button','Revoir mes erreurs · '+again.length,'quiz-next').onclick=()=>{
-        queue.splice(0,queue.length,...again.splice(0));
+        const failed=again.splice(0);
+        const retry=repair && retryRepairs(st,failed);
+        queue.splice(0,queue.length,...(retry?.length?retry:failed));
         correct=bar.value=0;
         bar.max=queue.length;
         next();
@@ -136,7 +137,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       return;
     }
     const cue=repair ? null : wordCue(card);
-    heading((bar.value+1)+' / '+queue.length+(repair ? ' · Mot manquant' : ''),repair ? card.cue : cue.prompt);
+    heading((bar.value+1)+' / '+queue.length+(repair ? ' · '+card.label : ''),repair ? card.cue : cue.prompt);
     if(cue)showGap(body,cue);
     if (repair) {
       const title=body.querySelector('h2');
@@ -169,7 +170,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
     const task={type:'recall',card};
     const prompt=body.querySelector(repair?'.repair-meaning':'h2');
     if(prompt)promptGloss(prompt,repair?card.example:cue.full || card.es,{card,onHelp:hit=>{
-      if(!answered && promptHelp(st,persist,task,hit))helped=true;
+      if(!answered && (repair || promptHelp(st,persist,task,hit)))helped=true;
     }});
     const reveal = (text, result, immediate=false,self=false) => {
       if (answered) return;
@@ -190,27 +191,27 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
         if ((right || other) && !helped) correct++;
         else if(!other && !amber)again.push(card);
         if (text.trim()) countPractice(st);
-        if(!repair)trackPart(st,{type:'recall',card},result,{assisted:helped,repairs:phrases});
+        if(!repair && !helped && !self)grammarMiss(st,task,result,phrases);
         if(other){
           queueRepair(st,other.expected,other.comparison,card.translation,phrases);
         } else if(result.equivalent){
           creditVariant(st,card,result.expected,helped,task.helped);
         } else if(amber){
           if(!repair)recordWord(st,card,'corrected');
-        } else if(!repair && !helped && !self && gradeComponent(st,card,result,task.helped)){
+        } else if(!repair && !helped && !self && gradeComponent(st,card,result,task.helped,phrases)){
+          if(again.at(-1)===card)again.pop();
           onAttempt?.('recall',card,'self');
         } else if (!repair) {
           recordWord(st,card,unaided ? 'recalled' : !right && !helped && text.trim() ? 'miss' : 'help',
             Date.now(),!!cue.full && checkWord(text,{es:cue.full})==='exact');
           onAttempt?.('recall', card, unaided ? 'right' : helped || !text ? 'help' : 'miss');
-        } else if (unaided) {
-          st.repairs = st.repairs.filter(row=>row.target!==card.es || row.cue!==card.cue);
-        }
+        } else recordRepair(st,card,unaided);
+        if(!repair)trackPart(st,task,result,{assisted:helped,self,repairs:phrases});
       }
-      if(!repair && !right && !self && !helped && !result.example && !result.uncertain && result.scope!=='other')
+      if(!repair && !right && !self && !helped && !result.example && !result.localized && !result.uncertain && result.scope!=='other')
         rememberChoice(st,card,text);
       const model=result.example?.es || (repair || cue.full ? card.example : card.es);
-      if(!result.example)observeRecall(st,card,model,sample.example,unaided && !studied ? text : '',task.helped);
+      if(!repair && !result.example && !result.localized)observeRecall(st,card,model,sample.example,unaided && !studied ? text : '',task.helped);
       persist();
       bar.value++;
       form.remove();
@@ -221,7 +222,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
         renderCorrection(feedback,text,other.expected);
       } else if (text && !exact) {
         const correction=result.expected || (repair && /\s/.test(text.trim()) ? card.example : card.es);
-        renderCorrection(feedback,text,correction,amber,result.parts);
+        renderCorrection(feedback,text,correction,amber,result.parts,repair ? card.example : undefined);
       } else {
         add(feedback,'b',exact ? (helped ? 'Trouvé avec un indice' : '¡Muy bien! · Très bien !') : 'À retenir');
         if(!cue?.gap)add(feedback,'strong',result.equivalent?result.expected:card.es,'target').lang = 'es';
@@ -233,13 +234,13 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
         if (sample.example) add(feedback,'p',sample.example).lang = 'es';
         if (!repair && sample.translation) add(feedback,'p',sample.translation);
       }
-      if (card.tip && !exact && !other) add(feedback,'p',card.tip,'recall-tip');
+      if (card.tip && (repair || !exact) && !other) add(feedback,'p',card.tip,'recall-tip');
       if (hasVoice()) add(feedback,'button','Écouter').onclick = () => speak(cue?.full || [card.es,sample.example].filter(Boolean),st.settings.rate);
       if(!repair && !card.contextOnly) feedback.append(starButton(card));
       if(result.note)add(feedback,'p',result.note);
       // An equivalent may have its own schedule, or no course card at all.
       const due = reviewDate(st,card);
-      if (!repair && !other && !amber && !result.example && !result.equivalent && Number.isFinite(due)) {
+      if (!repair && !other && !amber && !result.localized && !result.example && !result.equivalent && Number.isFinite(due)) {
         const date = new Date(due).toDateString() === new Date().toDateString()
           ? new Date(due).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})
           : new Date(due).toLocaleDateString('fr-CA',{day:'numeric',month:'short'});
@@ -273,7 +274,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
         stop();
         form.hidden=true;
         const options=add(body,'div','','flow-decide');
-        if(result.uncertain)add(options,'p',result.expected).lang='es';
+        if(result.uncertain && !result.parts?.aligned)add(options,'p',result.expected).lang='es';
         else renderCorrection(options,text,result.expected,false,result.parts);
         reviewAnswer(options,result);
         const go=add(options,'button','Continuer','quiz-next');

@@ -6,8 +6,8 @@ import { conjugate } from './conjugate.js';
 import { TENSES } from './verbs.js';
 import { resolveVerb, verbSense } from './verb-roster.js';
 import { acceptedAccent, compareAnswer } from './correction.js';
-import { sentenceCards, wordReading, observeSentence } from './sentence-memory.js';
-import { phraseSpans, timeDifference, timeSpans } from './word-parts.js';
+import { sentenceCards, wordReading, observeSentence, recordContext } from './sentence-memory.js';
+import { componentChange, contractionIndex, timeSpans } from './word-parts.js';
 import { recordWord } from './review.js';
 import { grade, itemKey } from './store.js';
 import { keyFor } from './stars.js';
@@ -114,6 +114,11 @@ export function answerParts(row,text,card,es=row.es,st){
   if(!text || !es || text.length>600 || es.length>500)return;
   const model=tokens(es),attempt=tokens(text);
   if(model.length<2 || !attempt.length || model.length>65)return;
+  const contracted=contractionIndex(attempt,model);
+  if(contracted>=0){
+    const a=attempt[contracted],b=attempt[contracted+1];
+    attempt.splice(contracted,2,{raw:text.slice(a.start,b.end),value:a.value+' el',start:a.start,end:b.end});
+  }
   const parts=spans(row,es,card,model);
   // « Nada » may be an explicit form of nadar. Only the authored verb
   // slot can override a polarity check. Preserve negation everywhere else.
@@ -156,16 +161,15 @@ export function answerParts(row,text,card,es=row.es,st){
       const offsets=omitted ? [model[gaps[0]]] : model.slice(i,end).filter((t,j)=>t.value!==actual[j]?.value);
       // A repair is always one token from the original bilingual model.
       const focus=part.card?.source || part.card || part.time;
-      if(focus && signature(focus.es)===signature(surface))part.component=timeDifference(focus,part.actual);
-      if(offsets.length===1){
-        const t=offsets[0];
-        part.repair={expectedWord:t.raw,expectedRange:[t.start,t.end]};
-        // A reviewed multiword slot may contain just one wrong component.
-        // Require the same surface and order. Only the correction chosen
-        // below can turn an uncertain substitution into an actual miss.
-        if(!part.component && focus && signature(focus.es)===signature(surface)){
-          const token=tokens(focus.es)[model.indexOf(t)-i];
-          part.component=phraseSpans(focus).find(s=>s.start<=token.start && s.end>=token.end)?.card;
+      const token=offsets.length===1 && (omitted || actual.length===end-i) && offsets[0];
+      if(token)part.repair={expectedWord:token.raw,expectedRange:[token.start,token.end]};
+      if(focus && !part.form && signature(focus.es)===signature(surface)){
+        const index=token ? model.indexOf(token)-i : undefined;
+        const change=componentChange(focus,part.actual,index);
+        if(change){
+          Object.assign(part,change);
+          // Only a unique gap with the entire remainder intact is certain.
+          if(omitted && (part.primary || part.time))part.kind='error';
         }
       }
       if(part.time)part.card=part.component;
@@ -224,10 +228,20 @@ export function dialogueParts(turn,text,st){
 export function observeMatches(st,plan,text,{helped,...context}={}){
   if(!text?.trim() || (!plan.clear && !plan.aligned))return;
   const omit=new Set(helped);
+  const exclude=context.exclude;
+  if(exclude)omit.add(typeof exclude==='string'?exclude:keyFor(exclude.source || exclude));
   for(const part of plan.changes){
-    for(const card of [part.card,part.component,part.meaning]){
+    for(const card of [part.card,part.affected,part.meaning]){
       if(card)omit.add(keyFor(card.source || card));
     }
+  }
+  // A malformed frame can make the prose reader lose the clock entirely.
+  // Intact reviewed constituents keep their original senses. Count each once
+  // even if the same number or noun also occurs in the surrounding sentence.
+  for(const part of plan.changes)for(const card of part.intact || []){
+    if(omit.has(keyFor(card)))continue;
+    recordContext(st,card);
+    omit.add(keyFor(card));
   }
   observeSentence(st,plan.es,{...context,kind:'context',matched:text,helped:omit});
 }
@@ -237,7 +251,8 @@ export function applyParts(st,plan,{repairs,assisted=false,dialogue=false,helped
   const {es,fr,parts,clear}=plan;
   for(const part of parts){
     const {review,form}=part;
-    const card=part.component || part.card;
+    const card=part.repairOnly?undefined:part.component || part.card;
+    if(part.localized && (assisted || [part.card,part.affected].some(c=>c && helped?.has(keyFor(c.source || c)))))continue;
     if(part.kind==='exact'){
       // Correct supporting words get context in observeMatches(). Do not
       // promote an inferred verb, a choice, or a sentence seen with help.
@@ -281,7 +296,8 @@ export function reviewAnswer(parent,result){
     if(box){plan.reviewed=true;return box;}
   }
   if(!result.uncertain && result.comparison?.kind!=='typo')return;
-  const part={surface:result.expected,kind:result.comparison.kind==='typo'?'slip':'error',whole:true};
+  const slip=result.comparison.kind==='typo';
+  const part={surface:slip && result.comparison.expectedWord || result.expected,kind:slip?'slip':'error',whole:true};
   const box=showParts(parent,{changes:[part]});
   const update=()=>{result.review=part.review};
   box.addEventListener('change',update);
@@ -300,7 +316,7 @@ export function showParts(parent,plan){
     const label=document.createElement('label');
     const word=document.createElement('span');
     word.lang='es';
-    word.textContent=part.surface;
+    word.textContent=part.form ? part.surface : part.repair?.expectedWord || part.componentSurface || part.surface;
     if(part.swap)word.textContent+=' · '+swapNote(part.swap);
     const select=document.createElement('select');
     const distinguish=part.meaning && !part.swap;

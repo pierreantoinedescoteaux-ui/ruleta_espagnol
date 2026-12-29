@@ -6,7 +6,7 @@ import { promptGloss } from './prompt-gloss.js';
 import { eyeButton, promptHelp } from './known.js';
 import { formKey, previewKeys } from './verb-prep.js';
 import { keyFor } from './stars.js';
-import { acceptedAccent, compareAnswer, sentenceVariant } from './correction.js';
+import { acceptedAccent, compareAnswer, renderCorrection, sentenceVariant } from './correction.js';
 import { hasVoice, speak, sfx } from './audio.js';
 import { playAnswer } from './playback.js';
 import { replyForms } from './phrase-variants.js';
@@ -672,7 +672,9 @@ export function mountExchange(panel,scene,st,done,onMiss,onLeave,save) {
           };
           if(answers.length===1){
             const reference=add(intents,'div','exchange-reference');
-            add(reference,'span','',option.es).lang='es';
+            if(plan?.aligned && plan.index===index && plan.changes.length===1)
+              renderCorrection(reference,text,plan.es,false,plan);
+            else add(reference,'span','',option.es).lang='es';
             add(reference,'small','',option.fr);
             button(intents,'exchange-continue','Continuer',accept);
           }else optionButton(intents,option,accept);

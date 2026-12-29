@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Rumbo 1.81.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Rumbo 1.90.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -474,3 +474,8 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 
 - R242. Use a reviewed decision and a consequence after recall across topics. Preserve shared drills, sentence practice and previous progress. Only offer roles with two eligible meanings. Keep explicit grammar and sense bindings for each choice.
 - R243. A unique opening word in search should be there when the learner starts. Preserve an unfinished choice when resuming. Try a natural reply, a regional alternative and the opposite fact. Credit only the realized meaning.
+
+## Precise practice and speech · 1.90.0
+- R244. Locate a single missed article, preposition or time component in a supported answer. Preserve intact knowledge. A hint or an uncertain alternative must not create a false miss.
+- R245. Try the missed word again in another French and Spanish context when one matches its use. A contrasting answer, preview or hint must not clear the original error.
+- R246. Detect browser support for local Spanish dictation. Offer the browser’s pack installer where available, a test and device guidance. Preserve typed entry after a failure.
