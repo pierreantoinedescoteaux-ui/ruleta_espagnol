@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.91.0 · R247** · [Google accounts](CLOUD-BACKUP.md) with a waiting list. Measure first external sign-in, recovery from a second device and the size of real exports before increasing capacity. Consider a clearer update indicator outside Settings when a new course is ready.
+
 **1.90.0 · R244–246** · [Specific corrections](PRACTICE-190.md) and [offline speech setup](OFFLINE.md). Next, prioritize frequent unsupported uses from real error reports, test them against a held-out context and measure recall on another day. Keep the original prompt when meaning is uncertain.
 
 **1.89.0 · R242–243** · [Vocabulary in decisions](TRANSFER-189.md) brings 685 of 1,226 Bronze placements directly into a situation. Check whether an unscripted reply preserves the same intent. Follow up on the [first personal backup](CLOUD-BACKUP.md) separately.

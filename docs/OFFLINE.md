@@ -1,5 +1,11 @@
 # Take Ruleta offline
 
+## Still seeing 1.88.0 or an earlier release
+
+Keep the existing app and its storage. If possible export a safety copy before troubleshooting. With Internet available, close Ruleta fully, then reopen the same home-screen icon and leave it in the foreground. Check **Réglages → Hors ligne**. During **Mise à jour…** keep it open. When **Nouvelle version prête** appears, tap **Actualiser** and check the version at the bottom of Settings. A first launch can show the older version while the download finishes. Verifying a cached course alone does not force a browser update. If the course still shows the old number, reopen after the host cache has had time to refresh.
+
+A local HTTPS fixture installed 1.88.0 and relaunched after switching the files to 1.90.0. Both mobile Chromium and Linux WebKit found the update on startup and retained the progress sample. WebKit’s emulated offline toggle returned an internal reload error, so the follow-up shut down the web server and relaunched successfully from cache. The public 1.90.0 course cached 402 entries and relaunched offline in Chromium. The physical iPhone is a separate check.
+
 ## When the microphone stops away from Wi-Fi · 1.90.0
 
 **Phone report** · The learner lost access to dictation away from Wi-Fi. The exact installed build, mobile data state and result of a separate Notes test remain unconfirmed. The course, the voice that reads Spanish, browser recognition and keyboard dictation are independent. A working example voice or keyboard cannot confirm that Ruleta’s microphone works.

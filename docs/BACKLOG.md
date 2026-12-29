@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R247 · Phone check** · From [the shared link](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/#compte), install on a separate device. Check Google sign-in with a non-owner account, explicit activation, one dated save and recovery on a clean installation. Monitor free D1 quotas. Confirm real offline dictation and the [upgrade steps](OFFLINE.md) on the original iPhone. Do not clear storage.
+
 **R244–246 · Phone checks and remaining coverage** · Try [an article and a quarter hour](PRACTICE-190.md) in typed and dictated answers. Compare the browser and the Spanish keyboard with Wi-Fi off and airplane mode on. Confirm a real device pack download where supported. Check natural paraphrases separately from single-word substitutions.
 
 **Follow-up content** · Use the two [practice audits](PRACTICE-190.md) to review the 406 unchanged prompts, unresolved readings and repeated *de* in *la fiesta de fin de curso*. Investigate the legacy article on *calabacín* before adding it to the model bank. Preserve existing review keys if correcting source data.

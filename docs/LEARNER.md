@@ -1,5 +1,7 @@
 # Learner decisions
 
+- Give friends and family the same offline course and online updates. Use a shareable link and optional Google sign-in with a 100-account total, followed by a waiting list. Reserve the original owner’s place. Local practice, export and updates remain available to everyone.
+
 - Diagnose the exact word or grammatical choice that went wrong and let the learner retry it in another meaningful context across topics. Keep unrelated knowledge intact. Diagnose [browser and keyboard dictation](OFFLINE.md) separately, offer supported installation and give a concrete phone test.
 
 - Carry recalled vocabulary into conversations where the learner’s choice changes the partner’s next line. Prefer reusable structures with reviewed combinations and keep a useful sentence when a forced dialogue would add little.
