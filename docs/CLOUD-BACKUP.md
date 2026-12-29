@@ -1,35 +1,47 @@
-# Private recovery · R230
+# Private recovery and the 100-account beta · R230, R247
 
-**1.89.0 · Invitation only** · The [app link](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) works without a login. Anyone can practice locally. Only authorized Google accounts can activate cloud recovery. Each learner needs a separate device or browser profile. Sharing a link does not grant access to any backup. No verified personal copy is implied by deployment.
+**1.91.0** · [Open the install and account link](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/#compte). Everyone gets the same app, offline lessons and updates. Each installation saves its own progress. A Google account adds optional private backup and recovery. This is one local profile per browser, including after logout. On a shared device, use separate browser profiles.
+
+## Sharing with a friend
+
+1. Send only the link above. Anyone who receives or forwards it can apply. For iPhone, open in Safari and choose Share → Add to Home Screen. On Android, use the install button or Chrome menu. If a messaging app opens its own browser, first open the link in Safari or Chrome.
+2. Open the new icon while online. Use **Réglages → Compte et sauvegarde** in that installation. With a verified Gmail or Google Workspace account, sign in, check the address and activate backups if desired. Confirm **À jour** after the first saved activity. Installing and signing in are separate actions. Safari and the home-screen app can have different storage.
+3. In **Réglages → Hors ligne**, wait for **Prêt hors ligne · cours** before switching off the connection. Check [voice and microphone support](OFFLINE.md) separately. Future versions use the same icon. The app checks and downloads when opened online. **Actualiser** or reopening can be needed to switch versions. A version change never requires deleting the app.
+
+## Places and privacy
+
+One place is reserved for the owner, and 99 others are available in order. Returning with the same Google identity does not take another place. Signing in can put you on the waiting list. A waiting person sees a position, can practise and install as usual, and receives no backup session. The queue stores a stable Google identifier and order. No waiting-list email or automatic invitation is sent. Use the same sign-in to check again. When an active place is released, the next registration check admits the earliest waiting person first.
+
+To leave the queue, use **Quitter la liste d’attente** and confirm with the same Google account. Rejoining starts at the back. Leaving the queue cannot remove an active account. Signing out of an active account leaves both local data and dated backups intact. To request account erasure, contact the person running the beta privately. Do not send a password, code, Google credential or progress file.
 
 ## First use
 
 Keep the existing app installed. Before the first sign-in, export a safety copy from **Réglages → Sauvegarde → Exporter** in the installation with your progress. Store it privately. The app uses [Google Identity Services](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid) in popup mode. It does not request Google Drive access.
 
-On the iPhone with the correct progress, open **Réglages → Sauvegarde automatique → Afficher la connexion Google**. Use Google, confirm the displayed account and tap **Activer la sauvegarde**. A read-back must complete before **À jour** appears. On a replacement phone sign in with the same account and choose a dated copy. Confirm replacement only after protecting any independent local progress.
+On the iPhone with the correct progress, open **Réglages → Compte et sauvegarde → Afficher la connexion Google**. Use Google, confirm the displayed account and tap **Activer la sauvegarde**. A read-back must complete before **À jour** appears. On a replacement phone sign in with the same account and choose a dated copy. Confirm replacement only after protecting any independent local progress.
 
 - On first activation a disposable profile is staged privately, downloaded, verified and decoded in memory. The app requests its removal before saving consent. Failed verification requires an explicit retry. Staging does not publish a dated restore point.
 - Changed profiles normally save within five minutes while the app is active. A move into the background can prompt an earlier attempt. Offline changes stay local pending reconnect or the next launch. A closed iPhone web app cannot guarantee background uploads.
 - **Sauvegarder maintenant** requests a verified copy. Keep the portable file too. Cloudflare holds the export including the learner's notes, vocabulary, plan and preferences. No voice recordings, authentication credentials or device consent markers are included in the export.
 - An empty installation or a different server revision prompts a choice. Each device has one local learner. There is no cross-device merge. A file import pauses cloud uploads until the user chooses again. Restoring a cloud copy replaces local progress and explicitly resumes backups. No automatic duplicate is made just for restoring.
 - Switching accounts requires fresh consent. Disconnecting leaves the local profile and remote copies intact. A second person should use a separate browser profile. After an extended absence or revoked session the learner must reconnect. Google credentials stay with Google except for the sign-in assertion verified by the Worker. See the [security boundaries](../worker/README.md#security-boundaries).
-- Up to 12 dated versions, including the preceding copy, remain available. The client uses gzip when available. The stored binary limit is 950,000 bytes, before base64. The decoded limit is 16 MiB. Larger files need manual export. A digest checks integrity. The backups are private to the account and authorized administrators, without end-to-end encryption.
+- Up to 12 dated versions, including the preceding copy, remain available. The client uses gzip when available. The per-copy limit before base64 is 160,000 bytes for members and 950,000 bytes for the owner. The decoded limit is 16 MiB. Larger files need manual export. A digest checks integrity. The backups are private to the account and authorized administrators, without end-to-end encryption.
 
 ## Free usage and rollback
 
 The [Workers free allowance](https://developers.cloudflare.com/workers/platform/limits/) is 100,000 requests per day. [D1 free](https://developers.cloudflare.com/d1/platform/pricing/) includes 100,000 rows written and 5 million rows read per day, with 5 GB across the account. A [single free database](https://developers.cloudflare.com/d1/platform/limits/) has a lower limit of 500 MB. The earlier 85,392-byte sample is about 114 KB in base64. At eleven copies each for 100 learners, bodies alone would use about 125 MB before staging, indexes, history and sessions. A changed backup uses several requests and writes. Monitor actual size, errors and CPU before admitting more people. Quota exhaustion may delay uploads. No billing change was made.
 
-## Inviting another learner
+## Sign-in troubleshooting
 
-1. With the owner’s approval, open **Cloudflare → Workers & Pages → ruleta-backup-v1 → Settings → Variables and Secrets**. Update the existing **ALLOWED_EMAILS** secret to include the complete comma-separated list of intended Google addresses, retaining the owner. Deploy that change. The dashboard will not reveal the previous secret.
-2. If the Google OAuth app is restricted to testers, also add the address in [Google Auth Platform → Audience](https://console.cloud.google.com/auth/audience) for the same project. Leave the Web client’s authorized JavaScript origin at `https://pierreantoinedescoteaux-ui.github.io`.
-3. Share the normal Pages link. The invited person signs in from their own installation and chooses whether to activate. No invite code or developer credential is needed. Never share an export, password, session or verification code.
+The Google client uses basic identity only. Google [documents an exception](https://support.google.com/cloud/answer/15549945?hl=en) for this sign-in to the usual testing user list. The 100-account cap is enforced by Ruleta. If external Gmail accounts are blocked by Google, check [Audience](https://console.cloud.google.com/auth/audience) is External for the project, and confirm the Web client’s authorized JavaScript origin is `https://pierreantoinedescoteaux-ui.github.io`. A school or employer can restrict sign-ins separately. Do not add learners to the Worker owner secret. [Sign in with Apple](https://developer.apple.com/help/account/capabilities/configure-sign-in-with-apple-for-the-web/) needs an associated primary app identifier and Services ID. It is not enabled.
 
 ## Checks and remaining pilot
 
-The configured Worker matches the tested bundle. Unauthenticated lists, an invalid Google assertion and a foreign origin were rejected. The allowed preflight succeeded. Synthetic Google callbacks against a local Worker and D1 passed in mobile Chromium and Linux WebKit. Installed Chromium saved after two offline reloads and reconnect. A failed synthetic recovery read left local edits intact without publishing after reconnect or reload. Explicit retry published exactly once. Upgrading from 1.88.0 retained progress and launched offline.
+The [service tests](../worker/signup.test.mjs) exercise the 100-seat boundary, simultaneous enrollments, identity spoofing, order after withdrawal, owner access, replay, session expiry, member size limits and cross-account isolation. All 15 Worker tests passed. Run `npm test` in `worker/` and use the [deployment guide](../worker/README.md) for migration and rollback.
 
-The actual Google popup and first dated copy still need owner confirmation. Verify a restore on a separate clean installation before relying on the service. Keep Safari storage and account retention under review. See [Worker checks and rollback](../worker/README.md).
+Using only synthetic identities against disposable D1 databases, [phone-sized tests](../scripts/check_cloudflare.py) passed in Chromium and WebKit. Both browsers exercised sign-in, backup, lost response, a stale writer, history restore, manual import and a full cohort with withdrawal. The installed Chromium test saved after two offline reloads and reconnect. A separate installer test upgraded from 1.89.0 and reopened offline with the same local progress.
+
+The public origin must pass preflight, reject foreign origins and reject unauthenticated backup requests and invalid Google credentials. A real Google popup, live learner upload, physical phone restore and operating-system privacy prompts still require a device check. No synthetic account is created on the live service.
 
 ## Previous Firebase evaluation · 1.85.0
 

@@ -1,5 +1,7 @@
 # Ruleta backup Worker
 
+**1.91.0** · [Google accounts and recovery](../docs/CLOUD-BACKUP.md) use the 100-account policy below.
+
 **Previous 1.89.0** · The dedicated workers.dev route is enabled with a private email list, D1 and a rate limit. Preview URLs are off. The disabled configuration below describes initial provisioning. See [first use, invitations and remaining phone checks](../docs/CLOUD-BACKUP.md).
 
 This is a separate optional service. The GitHub Pages app remains static. Use a recent Node 24 installation for local checks. Only the Worker bundle requires npm.
@@ -42,7 +44,7 @@ Use the Cloudflare management API on the intended free account. Verify the names
 
 Before activation verify the provider setup in [the recovery guide](../docs/CLOUD-BACKUP.md). Set GOOGLE_CLIENT_ID to the public client ID, set ALLOWED_EMAILS privately as a comma-separated secret for approved Google accounts and set ENABLED to yes only after reviewing the release. Preserve existing secrets when replacing a script. Confirm the intended endpoint and account subdomain with the owner before choosing a shared account name. Verify unauthorized requests fail first. Do a disposable end-to-end trial with an allowed real account before opening learner access. Keep an explicit onboarding choice per install.
 
-To pause the service set ENABLED to no, disable its public route and keep D1 intact. Roll back the Worker only to a tested compatible version. Disable the app adapter on the next static release if needed. Local learning and export remain available. Revoking Google access does not revoke existing app sessions. To revoke an account, first remove its address from ALLOWED_EMAILS and invalidate its ruleta_sessions rows. For approved erasure, verify the Google sub and use a single parameterized D1 batch to delete only that user's sessions, snapshots, commit IDs and finally state. Keep service deletion separate from erasure of local files.
+To pause the service set ENABLED to no, disable its public route and keep D1 intact. Roll back the Worker only to a tested compatible version. Disable the app adapter on the next static release if needed. Local learning and export remain available. Revoking Google access does not revoke existing app sessions. For the invitation-only rollback policy, remove a revoked address from ALLOWED_EMAILS before revoking sessions. In the beta never add members to the single owner secret. For an authorized erasure first verify the requester’s Google identity and resolve the exact subject. Revoke that subject’s sessions, preserving nonce replay protection, then delete only that subject’s snapshots, commit IDs, state and signup record in a transactional batch. Expired session records are cleaned at login. This releases the member seat. A later application can join again. To withdraw a waiting ticket, use the in-app Google confirmation.
 
 ## Security boundaries
 
