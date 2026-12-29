@@ -390,6 +390,22 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     stopVoice();
     document.querySelectorAll('dialog[open]').forEach(d=>d.close());
     window.speechSynthesis?.cancel();
+    // Surface the existing device-specific install guide on the shared
+    // account link. On other routes keep it with the offline checks.
+    const install=$('offline-install'),join=$('join-install');
+    const direct=location.hash==='#compte';
+    if(direct)join.append(install);
+    else if(join.contains(install))$('device-speech').after(install);
+    join.hidden=!direct;
+    if(direct){
+      show('settings');
+      const panel=$('cloud-panel');
+      if(!panel.hidden){
+        panel.open=true;
+        (install.hidden ? panel : join).scrollIntoView({block:'start'});
+      }
+      return;
+    }
     if(location.hash==='#objectif'){
       history.replaceState({},'','#accueil');
       show('home');

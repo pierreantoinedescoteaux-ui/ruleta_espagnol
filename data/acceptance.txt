@@ -315,3 +315,4 @@ R243 transfer-dialogue city-practice decision-replies @city_dialogues
 R244 precision quantities repairs time-parts flow-feedback answer-parts @precise_repairs @focused_repair
 R245 repair-variants repair-practice part-practice placement @precise_repairs @pistas
 R246 speech-packs mic voice-input @offline_download @offline_speech @dialogue_lookup !device
+R247 cloud-backup storage-boundaries @account_link @backup_edges @offline_progress !device

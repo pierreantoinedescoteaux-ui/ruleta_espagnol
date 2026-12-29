@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.90.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.91.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -468,3 +468,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R244 · Preview · One missed article** — Type « Son los tres y cuarto » for 3:15. Check the two highlighted articles. Inspect the saved error and the time components. Try a missing article and a mistaken quarter hour separately.
 - **R245 · Preview · Change the example** — Open Erreurs → Phrases à compléter. Try an answer with a hint and return to the same error. Check the French cue and the hour have changed. Answer unaided and compare singular and plural. Try a preposition outside the time unit too.
 - **R246 · Preview · Dictate without a connection** — In Réglages → Hors ligne check what the browser supports. Prepare while online. Try the Spanish test in airplane mode, then compare with the Spanish keyboard microphone in Notes. Report the phone, browser, and which test succeeded.
+
+## Google account pilot · R247 · 1.91.0 · phone review pending
+
+- **R247 · Preview · Join or wait** — On a clean device, open [Compte et sauvegarde](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/#compte). Try Google sign-in. Identify the account before choosing whether to back up. With a full cohort use a test server to verify the waiting position and the link to continue locally. No real test registration is needed to open this screen.

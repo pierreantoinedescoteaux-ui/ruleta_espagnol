@@ -14,3 +14,14 @@
 #tabs .backup-warning{position:relative}
 #tabs .backup-warning::after{content:"!";position:absolute;top:1px;right:3px;width:17px;line-height:17px;border-radius:50%;color:white;background:#ae1646;font-weight:900}
 #cloud-gis:not([hidden]){display:grid;justify-items:center;padding:4px 0;min-height:48px}
+#cloud-panel{scroll-margin-top:14px}
+#cloud-login #cloud-intro{margin:0 0 8px}
+#cloud-panel #cloud-terms{margin:0 0 12px;line-height:1.4}
+#cloud-practice:not([hidden]){display:grid;min-height:44px;place-items:center;text-align:center;margin:0 12px 10px}
+#cloud-panel>summary:focus-visible{outline-offset:-3px;border-radius:16px}
+#join-install:has(#offline-install[hidden]){display:none}
+#join-install{scroll-margin-top:14px}
+#join-install #offline-install{background:#dff6f1;color:#144744;border:0;border-radius:18px;padding:14px 16px}
+#join-install #offline-install strong{color:#004f46}
+#join-install #install-guide{font-size:15px;margin:0;line-height:1.4}
+#join-install #install-app{width:100%;background:#00584e;color:white;margin:4px 0 10px}

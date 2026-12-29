@@ -7059,7 +7059,31 @@ def precise_repairs(page,url):
     page.wait_for_selector('#weak-phrases',state='hidden')
 
 
-CHECKS = [precise_repairs, city_dialogues, decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def account_link(page,url):
+    # Loading the public link alone is not consent to sign up or load Google.
+    requests=[]
+    def intercept(route):
+        requests.append(route.request.url)
+        route.abort()
+    page.context.route('https://accounts.google.com/**',intercept)
+    page.context.route('https://*.workers.dev/**',intercept)
+    page.goto(url+'#compte')
+    page.wait_for_selector('#cloud-google')
+    assert '100 places' in page.inner_text('#cloud-terms')
+    assert page.is_visible('#join-install #install-guide')
+    assert page.is_visible('#cloud-practice') and not page.is_visible('#cloud-apple')
+    assert page.evaluate("document.querySelector('#cloud-panel').open")
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    # capture signup
+    page.click('#cloud-practice')
+    page.wait_for_selector('#v-home')
+    assert page.locator('#offline-kit #install-guide').count()==1
+    page.go_back()
+    page.wait_for_selector('#cloud-google')
+    assert not requests
+
+
+CHECKS = [account_link, precise_repairs, city_dialogues, decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

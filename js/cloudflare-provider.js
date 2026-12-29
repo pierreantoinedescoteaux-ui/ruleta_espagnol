@@ -94,6 +94,9 @@ export function provider({endpoint,clientId}){
       });
       if(!response.ok){
         const result=await response.json().catch(()=>({}));
+        if(action==='login' && response.status===403 && result.code==='waitlisted' &&
+           Number.isSafeInteger(result.position) && result.position>0)
+          throw Object.assign(problem('waitlisted'),{position:result.position});
         if(response.status===401)throw problem('expired');
         if(response.status===429)throw problem('resource-exhausted');
         throw problem(result.code||'network');
@@ -118,7 +121,7 @@ export function provider({endpoint,clientId}){
       window.addEventListener('pageshow',refresh);
       document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
     },
-    async signIn(target,onError){
+    async signIn(target,onError,onWithdraw){
       if(!navigator.onLine)throw problem('offline');
       const turn=++attempt;
       const api=await gis();
@@ -132,8 +135,14 @@ export function provider({endpoint,clientId}){
           submitted=true;
           try{
             if(!credential)throw problem('google');
-            const session=await request('login',{credential,nonce});
+            const registration=onWithdraw?'withdraw':'beta100';
+            const session=await request('login',{credential,nonce,registration});
             if(turn!==attempt || active)return;
+            if(onWithdraw){
+              if(typeof session.withdrawn!=='boolean')throw problem('invalid');
+              onWithdraw(session.withdrawn);
+              return;
+            }
             if(!session.uid || !session.token || !session.email)throw problem('invalid');
             session.grant=hex(16);
             await access(null,session);

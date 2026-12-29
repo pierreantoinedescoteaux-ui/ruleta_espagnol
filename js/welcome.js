@@ -41,7 +41,7 @@ export function setupWelcome(firstVisit,openStop,openMeeting,openVerbs){
     invite.hidden=true;
     try{localStorage.setItem(seenKey,'1')}catch{}
   };
-  if(firstVisit && ['', '#accueil'].includes(location.hash)){
+  if(firstVisit && ['', '#accueil', '#compte'].includes(location.hash)){
     try{invite.hidden=!!localStorage.getItem(seenKey)}catch{}
   }
   invite.querySelector('.welcome-skip').onclick=()=>{

@@ -1,9 +1,10 @@
+import {beta,signup,betaSession} from './signup.js';
 import {storage} from './storage.js';
 
 const day=86400000;
 const sessionLife=30*day;
 const endpoints=new Set(['login','logout','me','list','put','get','commit','drop']);
-const status={invalid:400, expired:401, 'permission-denied':403, missing:404,
+const status={waitlisted:403, invalid:400, expired:401, 'permission-denied':403, missing:404,
   conflict:409, large:413, 'resource-exhausted':429, quota:429, unavailable:503};
 const reject=code=>{throw Object.assign(new Error(code),{code})};
 const hex=buf=>Array.from(new Uint8Array(buf),n=>n.toString(16).padStart(2,'0')).join('');
@@ -33,10 +34,18 @@ async function login(env,data,verify){
   let user;
   try{user=await verify(credential,nonce,env.GOOGLE_CLIENT_ID)}
   catch{reject('permission-denied')}
-  if(!allowed(env,user.email))reject('permission-denied');
+  const owner=allowed(env,user.email),withdraw=data.registration==='withdraw';
+  if((withdraw && !beta(env)) ||
+      (!owner && (!beta(env) || !withdraw && data.registration!=='beta100')))reject('permission-denied');
   const now=Date.now(), expiresAt=now+sessionLife;
   const token=hex(crypto.getRandomValues(new Uint8Array(32)));
   const db=env.DB;
+  if(beta(env)){
+    const result=await signup(db,user,owner,now,await hash(token),await hash(nonce),expiresAt,withdraw);
+    if(result?.code)throw Object.assign(new Error(result.code),result);
+    if(withdraw)return result;
+    return {...user,token,expiresAt};
+  }
   const [,insert]=await db.batch([
     db.prepare('DELETE FROM ruleta_sessions WHERE expires<=?').bind(now),
     db.prepare('INSERT OR IGNORE INTO ruleta_sessions(digest,uid,email,nonce,expires) VALUES(?,?,?,?,?)')
@@ -55,9 +64,11 @@ async function session(env,auth,action){
     return;
   }
   const now=Date.now();
-  const row=await db.prepare('SELECT uid,email,expires FROM ruleta_sessions WHERE digest=? AND revoked=0 AND expires>?')
+  const row=beta(env)?await betaSession(db,digest,now):await db.prepare('SELECT uid,email,expires FROM ruleta_sessions WHERE digest=? AND revoked=0 AND expires>?')
     .bind(digest,now).first();
-  if(!row || !allowed(env,row.email))reject('expired');
+  if(!row)reject('expired');
+  if(row.kind!=='member' && (!allowed(env,row.email) ||
+      (beta(env) && (row.kind==='waiting' || row.owner && row.owner!==row.uid))))reject('expired');
   if(row.expires<now+sessionLife-day){
     row.expires=now+sessionLife;
     const updated=await db.prepare('UPDATE ruleta_sessions SET expires=max(expires,?) WHERE digest=? AND revoked=0 AND expires>?')
@@ -84,6 +95,8 @@ export function service(origin,verify){
       return send({code:'invalid'},400);
     if(env.ENABLED!=='yes'||!env.GOOGLE_CLIENT_ID||!env.ALLOWED_EMAILS||!env.DB||!env.LIMIT)
       return send({code:'unavailable'},503);
+    if(beta(env) && !/^[^@,\s]+@[^@,\s]+$/.test(env.ALLOWED_EMAILS.trim()))
+      return send({code:'unavailable'},503);
     try{
       const auth=request.headers.get('Authorization')||'';
       const key=request.headers.get('CF-Connecting-IP')||'local';
@@ -94,11 +107,14 @@ export function service(origin,verify){
       if(action==='logout')return send({ok:true});
       if(action==='me')return send(user);
       const data=await read(request,action==='put'?1280000:16384);
-      return send(await storage(env.DB,user.uid,action,data));
+      // Reserve room in the free D1 database for all 100 histories. The
+      // private owner retains the existing larger export limit.
+      const member=beta(env) && !allowed(env,user.email);
+      return send(await storage(env.DB,user.uid,action,data,member));
     }catch(e){
       const code=Object.hasOwn(status,e?.code)?e.code:'unavailable';
       if(code==='unavailable')console.error(JSON.stringify({action,code}));
-      return send({code},status[code]);
+      return send(code==='waitlisted'?{code,position:e.position}:{code},status[code]);
     }
   }};
 }

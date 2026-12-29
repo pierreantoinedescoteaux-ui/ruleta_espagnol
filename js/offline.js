@@ -30,7 +30,7 @@ function installation(){
   guide.textContent=(ios
     ? 'Sur iPhone ou iPad, ouvre Ruleta dans Safari. Touche Partager → Sur l’écran d’accueil → Ajouter.'
     : 'Dans Chrome, ouvre le menu ⋮ puis « Ajouter à l’écran d’accueil » ou « Installer Ruleta ».')+
-    ' Ouvre ensuite l’icône avec Internet et vérifie ici que tout est prêt.';
+    ' Ouvre l’icône avec Internet. Dans Réglages, connecte-toi si tu veux, puis vérifie « Prêt hors ligne ».';
   window.addEventListener('beforeinstallprompt',event=>{
     event.preventDefault();
     button.hidden=false;
