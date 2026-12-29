@@ -366,15 +366,19 @@
   <div class="wrap">
     <div class="view-heading"><h2>Réglages</h2></div>
     <button id="welcome-settings" aria-haspopup="dialog"><img src="assets/topics/coffee.webp" alt="">Découvrir Ruleta <span aria-hidden="true">›</span></button>
+    <div id="join-install" hidden></div>
     <details id="cloud-panel" hidden>
-      <summary>Sauvegarde automatique<small id="cloud-status" role="status">Connexion…</small></summary>
+      <summary>Compte et sauvegarde<small id="cloud-status" role="status">Connexion…</small></summary>
       <p class="sub" id="cloud-note"></p>
       <div id="cloud-login" hidden>
         <p id="cloud-intro" class="sub">Retrouve tes progrès avec le même compte. Après activation, Ruleta conserve des copies privées de ta progression, de ton carnet et de tes réglages dans Google Firebase.</p>
+        <small id="cloud-terms" hidden></small>
         <button type="button" id="cloud-google" class="chip">Continuer avec Google</button>
         <div id="cloud-gis" hidden></div>
+        <button type="button" id="cloud-withdraw" class="chip" hidden>Quitter la liste d’attente</button>
         <button type="button" id="cloud-apple" class="chip" hidden>Continuer avec Apple</button>
       </div>
+      <a id="cloud-practice" href="#accueil" hidden>Continuer sur cet appareil →</a>
       <div id="cloud-connected" hidden>
         <span id="cloud-account"></span>
         <small id="cloud-last"></small>
@@ -428,7 +432,7 @@
           <p class="sub">Teste en mode avion, Wi-Fi coupé. Pas de dictée ? Tu peux toujours écrire.</p>
         </section>
         <div id="offline-install">
-          <strong>Sur l’écran d’accueil</strong>
+          <strong>Installer Ruleta sur ton écran d’accueil</strong>
           <button type="button" class="chip" id="install-app" hidden>Installer Ruleta</button>
           <p id="install-guide"></p>
         </div>
@@ -567,7 +571,7 @@
     </div>
     <p id="save-msg" role="status" class="sub"></p>
     <div id="feedback-settings"></div>
-    <p class="release">Ruleta · Rumbo · 1.90.0</p>
+    <p class="release">Ruleta · Rumbo · 1.91.0</p>
   </div>
 </section>
 

@@ -107,6 +107,49 @@ def test_server(temp):
     refresh(app)
     return ThreadingHTTPServer(('127.0.0.1',8790),partial(Handler,directory=app))
 
+def check_waitlist(browser):
+    calls=[]
+    p=browser.new_page(viewport={'width':360,'height':740},is_mobile=True,has_touch=True,service_workers='block')
+    def intercept(route):
+        url=route.request.url
+        if url==GIS:
+            calls.append('gis')
+            route.fulfill(status=200,content_type='application/javascript',body=BUTTON)
+        elif url.startswith(API+'/v1/'):
+            calls.append(url.split('/')[-1])
+            route.continue_()
+        else:
+            route.abort()
+    p.context.route(re.compile(r'^https?://(?!127\.0\.0\.1:8790/)'),intercept)
+    p.goto(URL+'#compte')
+    p.wait_for_selector('#cloud-google')
+    assert not calls and '100 places' in p.inner_text('#cloud-terms')
+    assert not p.is_visible('#cloud-apple')
+    save(p,217)
+    for i in range(2):
+        if i:p.reload()
+        p.click('#cloud-google')
+        p.locator('#cloud-gis button',has_text='bob').click()
+        status(p,'Liste d’attente · nº 1')
+        assert p.is_visible('#cloud-practice') and not p.is_visible('#cloud-connected')
+        assert p.evaluate("JSON.parse(localStorage['ruleta.v1']).xp===217")
+        assert all(x in ('gis','login') for x in calls)
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    p.click('#cloud-withdraw')
+    status(p,'Quitter la liste')
+    p.locator('#cloud-gis button',has_text='bob').click()
+    status(p,'Inscription annulée')
+    assert all(x in ('gis','login') for x in calls)
+    p.click('#cloud-practice')
+    p.wait_for_selector('#v-home')
+    p.go_back()
+    sign_in(p,'alice')
+    status(p,'Activer')
+    assert not p.is_visible('#cloud-practice') and not p.is_visible('#cloud-terms')
+    assert 'put' not in calls
+    print('Full beta, no upload, preserved rank on reload, local mode and owner access passed')
+
+
 def check(browser):
     requests=[]
     # Install the interception before navigation in every isolated profile.
@@ -264,9 +307,9 @@ def check(browser):
 if __name__=='__main__':
     with TemporaryDirectory() as temp, test_server(temp) as server, sync_playwright() as w:
         Thread(target=server.serve_forever,daemon=True).start()
-        worker=Popen(['node','worker/dev.mjs'])
+        worker=Popen(['node','worker/dev.mjs','--beta']+(['--full'] if '--full' in sys.argv else []))
         try:
-            for i in range(100):
+            for i in range(500):
                 if worker.poll() is not None:
                     raise RuntimeError('Cannot start the test worker')
                 try:
@@ -279,7 +322,9 @@ if __name__=='__main__':
             browser=(w.webkit.launch(executable_path=w.webkit.executable_path) if '--webkit' in sys.argv
                      else w.chromium.launch(executable_path=which('chromium')))
             try:
-                if '--installed' in sys.argv:
+                if '--full' in sys.argv:
+                    check_waitlist(browser)
+                elif '--installed' in sys.argv:
                     check_installed(browser)
                 else:
                     check(browser)

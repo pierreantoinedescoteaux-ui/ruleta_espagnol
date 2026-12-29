@@ -43,7 +43,9 @@ export async function mountCloud(restore){
   let service;
   const gis=el('gis'),google=el('google');
   if(cloudflareConfig){
-    el('intro').textContent='Sur invitation · Google vérifie ton identité. Après activation, Ruleta garde des copies privées de ta progression, de ton carnet et de tes réglages sur Cloudflare.';
+    el('intro').textContent='Utilise Gmail ou Google Workspace. Avec ton accord, Ruleta sauvegarde tes progrès, ton carnet et tes réglages sur Cloudflare.';
+    el('terms').hidden=false;
+    el('terms').textContent='100 places. Si tout est pris, ton identifiant Google rejoint la liste d’attente. Tu peux jouer sans compte.';
     google.textContent='Afficher la connexion Google';
   }
   try{
@@ -84,6 +86,8 @@ export async function mountCloud(restore){
     el('account').textContent=account?.email || account?.displayName || '';
     el('connected').hidden=!account;
     el('login').hidden=!!account;
+    el('practice').hidden=!cloudflareConfig || !!account && (paused || !cursor);
+    el('practice').textContent=account?'Retour à l’accueil →':'Continuer sans compte →';
     el('apple').hidden=!!cloudflareConfig || !appleEnabled;
     el('last').textContent=cursor?.at && !status.textContent.startsWith('À jour') && !cursor.restored?'Dernière copie vérifiée sur cet appareil · '+date(cursor.at):'';
   }
@@ -94,11 +98,14 @@ export async function mountCloud(restore){
   function choose(){
     paused=true;
     const head=entries[0];
+    const local=savedProfile();
+    const shared='Ce navigateur garde un seul profil, même après déconnexion. Sur un appareil partagé, utilise un profil de navigateur distinct.';
+    const progress='Ici · '+(local && JSON.parse(local).xp || 0)+' XP. ';
     if(head){
       if(cursor)attention(true);
-      report('Choisis une sauvegarde','Copie en ligne du '+date(head.at)+' · '+head.xp+' XP. Aucun remplacement automatique.');
+      report('Choisis une sauvegarde','Copie en ligne du '+date(head.at)+' · '+head.xp+' XP. '+progress+shared);
       el('history').open=true;
-    }else report('Activer sur cet appareil ?','Ce compte recevra la progression de ce téléphone, son carnet et ses réglages. Utilise uniquement ton propre profil.');
+    }else report('Activer sur cet appareil ?',progress+'Vérifie ton adresse avant l’envoi. '+shared);
   }
   function history(){
     list.replaceChildren();
@@ -228,22 +235,47 @@ export async function mountCloud(restore){
       }
     }
   }
-  async function login(apple){
+  const withdraw=el('withdraw');
+  async function login(apple,leaving=false){
+    withdraw.hidden=true;
+    function leave(removed){
+      gis.hidden=true;gis.replaceChildren();
+      google.hidden=false;
+      el('intro').hidden=el('terms').hidden=false;
+      report(removed?'Inscription annulée':'Aucune place en attente pour ce compte','Tes progrès restent sur cet appareil.');
+    }
     function fail(err){
       if(account)return;
       gis.hidden=true;gis.replaceChildren();
       google.hidden=false;
+      if(err.code==='waitlisted'){
+        el('intro').hidden=el('terms').hidden=true;
+        withdraw.hidden=false;
+        google.textContent='Vérifier ma place avec Google';
+        report('Liste d’attente · nº '+err.position,'Tes progrès restent sur cet appareil. Reconnecte-toi avec le même compte pour vérifier ta place. Aucun courriel ne sera envoyé.');
+        return;
+      }
       report('Connexion interrompue',message[err.code]||'Vérifie ta connexion et réessaie.');
+    }
+    if(cloudflareConfig){
+      el('intro').hidden=el('terms').hidden=false;
+      google.textContent='Afficher la connexion Google';
     }
     report('Connexion…');
     try{
       if(!cloudflareConfig)return await service.signIn(apple);
       google.hidden=true;
       gis.hidden=false;
-      await service.signIn(gis,fail);
-      if(!account && !gis.hidden)report('Choisis ton compte Google');
+      await service.signIn(gis,fail,leaving?leave:undefined);
+      if(!account && !gis.hidden){
+        if(leaving){
+          el('intro').hidden=el('terms').hidden=true;
+          report('Quitter la liste','Confirme avec le même compte Google. Tu perdras ta place dans la file.');
+        }else report('Choisis ton compte Google');
+      }
     }catch(err){fail(err)}
   }
+  withdraw.onclick=()=>login(false,true);
   el('google').onclick=()=>login(false);
   el('apple').onclick=()=>login(true);
   el('save').onclick=()=>run('manual');
@@ -262,6 +294,11 @@ export async function mountCloud(restore){
     }
     gis.hidden=true;gis.replaceChildren();
     google.hidden=false;
+    if(cloudflareConfig){
+      el('intro').hidden=el('terms').hidden=false;
+      google.textContent='Afficher la connexion Google';
+    }
+    withdraw.hidden=true;
     clearTimeout(timer);timer=null;
     attention(false);failures=0;
     account=user;busy=false;pending=false;paused=false;cursor=null;entries=[];history();
@@ -269,7 +306,7 @@ export async function mountCloud(restore){
       if(reason==='switched'){
         report('Compte modifié dans un autre onglet','Recharge cette page avant de continuer.');
         attention(true);
-        controls();el('login').hidden=true;return;
+        controls();el('login').hidden=el('practice').hidden=true;return;
       }
       if(reason==='expired'){
         report('Reconnecte-toi',message.expired);

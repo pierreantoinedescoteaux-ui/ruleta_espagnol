@@ -2,7 +2,7 @@
 
 **[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md)
 
-**Installed · Rumbo 1.90.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
+**Installed · Rumbo 1.91.0** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)
 
 This is the short product requirements document for Ruleta. The [review log](REVIEW.md) holds the individual phone requests. This page adds the detailed checks, core app journeys and changes to earlier decisions. Each line describes what a learner should be able to do. **Live** means available on the installed release, and **Partial** means at least one stated condition is missing. A **Phone check** needs the device. Only the learner can approve an item.
 
@@ -479,3 +479,6 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R244. Locate a single missed article, preposition or time component in a supported answer. Preserve intact knowledge. A hint or an uncertain alternative must not create a false miss.
 - R245. Try the missed word again in another French and Spanish context when one matches its use. A contrasting answer, preview or hint must not clear the original error.
 - R246. Detect browser support for local Spanish dictation. Offer the browser’s pack installer where available, a test and device guidance. Preserve typed entry after a failure.
+
+## Optional cloud account · 1.91.0
+- R247. The account link makes the 100-account limit and waiting list clear. A member can choose to back up. A waiting learner can keep playing locally. Keep real Google sign-in and recovery as separate phone checks.
