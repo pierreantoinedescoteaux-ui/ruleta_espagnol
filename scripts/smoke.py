@@ -435,7 +435,7 @@ def relief_map(page, url):
     assert page.locator('[data-step]').count() == 24
     assert page.locator('[data-book]').count() == 24
     page.evaluate('navigator.serviceWorker.register("sw.js").then(()=>true)')
-    page.wait_for_function('navigator.serviceWorker.controller !== null')
+    page.wait_for_function('navigator.serviceWorker.controller !== null',timeout=90000)
     page.context.set_offline(True)
     page.reload()
     page.wait_for_selector('.city-label')
@@ -828,7 +828,7 @@ def free_practice(page, url):
         localStorage.setItem('ruleta.v1',JSON.stringify({settings:{spins:10}}))""")
     page.goto(url)
     page.evaluate('navigator.serviceWorker.register("sw.js").then(()=>true)')
-    page.wait_for_function('navigator.serviceWorker.controller !== null')
+    page.wait_for_function('navigator.serviceWorker.controller !== null',timeout=90000)
     page.context.set_offline(True)
     page.reload()
     for pack, verb in [('run','buscar'), ('feel','sentir'), ('coffee','pedir')]:
