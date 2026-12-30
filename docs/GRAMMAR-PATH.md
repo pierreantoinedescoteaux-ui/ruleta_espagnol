@@ -68,3 +68,41 @@ The learner chose dedicated and embedded practice, progression from choices thro
 2. Join per-use evidence across grammar, ordinary sentences, dialogue and correction. Reject ambiguous evidence, separate help, stop repetitions inflating readiness and protect unrelated vocabulary. Retain historical rule results.
 3. Surface mixed, determiner, preposition and focused practice with a simple progress view. Weave short contextual challenges into ordinary learning without disrupting intentional custom practice. Provide a switch. Test restart, hints, skip, selection and full responses.
 4. Review a narrow touch layout, use an isolated reviewer and correct the draft. Run acceptance, check upgrade and offline resources. Revert to 1.91 with the existing learner profile if needed. A later unaided answer on a real phone remains the retention test.
+
+## 1.92 · Practise a decision
+
+Open **Règles → Grammaire en phrase**. Choose Déterminants, Prépositions, Mélanger les deux, or Mélanger toute la grammaire. Open **Mes acquis par usage** to pick a family or focus on a single distinction. The search narrows the list. Family sessions have eight prompts. A focused session has up to five and interleaves nearby decisions so that picking *al* does not tell you every answer. A suitable full reply can follow the score. Grammar lessons are still on the map and the original rule cards remain available.
+
+Try these three intentions with the same place. In French the first two prompts include « à l’hôtel ». In Spanish the verb and the article decide what fills the gap.
+
+| What you mean | Spanish | Decision |
+|---|---|---|
+| Je vais à l’hôtel. | Voy ___ hotel. | *Al* combines *a* and *el* for this destination. |
+| Je suis à l’hôtel. | Estoy ___ el hotel. | *En* marks location. The article is already supplied. |
+| Je cherche l’hôtel. | Busco ___ hotel. | *El* introduces the object. Compare *Busco a Juan*. |
+
+**Evidence.** Use scores attach to a grammatical choice. The same spelling can count separately for a destination, a person or an infinitive. A family percentage averages all its uses equally, with a dash for an untouched individual use. A first independent success yields 33% when there are no recent misses. Three successes on one day cap at 75%. Reaching 100% needs three independent successes, two dates and a clean recent window. The last five independent results determine the accuracy factor. An open weakness caps the score at 45%. These are practice indicators. The existing map medals still require their own activities. Older rule records seed the new view conservatively. The app cannot reconstruct the grammatical decisions behind earlier vocabulary percentages.
+
+The record stores bounded model identifiers, counts and dates inside rule progress. A repeated answer in the recent set of twelve models per use on the same day cannot prove a recovery, even after a guided answer. Only the missing part of a gap is eligible. A different accepted reply counts only for recognized forms. A spelling-only acute accent difference cannot create a grammar weakness. Unknown readings, competing intentions, help, or several edits can leave no evidence. These checks do not interpret arbitrary Spanish.
+
+**Pacing.** In adaptive mixed practice, a strong simple use can move to a meaningful phrase on the next example after one independent success. After two, an eligible new prompt can ask for a whole sentence. More complex uses have higher thresholds. Incorrect answers can bring choices back. The unit lesson keeps its own established pace when there is enough recent evidence. A fresh in-scope exchange is offered when independent production meets the configured lower bound and a reviewed question is available. Already successful questions rest.
+
+**Ordinary learning.** Relevant weak uses can influence sentence and conversation selection within the original topic. A guided rolling vocabulary lesson can also insert a short grammar turn using one of its actual word examples after at least four word attempts. This requires a matching weak use, a fresh example and a compatible choice set. The default limit is one, adjustable to zero or two. A second challenge requires eight word attempts and a different weakness. Skip with Back or answer and resume. It does not consume a word turn, alter the vocabulary score or replace the grammar bookmark. Manual and timed practice do not receive this interruption.
+
+**Settings.** In Réglages → Apprentissage et rappels → Rythme et grammaire, adjust Accélérer les formes simples, Évaluer la grammaire en contexte or Défis dans les leçons de mots independently. The second controls passive evidence and sentence preference. The third controls explicit challenges. A learner can keep either one enabled. Existing support, difficulty band and mini-dialogue options still apply.
+
+### Measured coverage
+
+Run `node scripts/audit-grammar-context.mjs`. The inventory reuses 146 authored practice prompts, adds 91 and keeps the existing dialogues separate.
+
+| Family | Tracked uses | Practice prompts |
+|---|---:|---:|
+| Prepositions | 32 | 81 |
+| Determiners and agreement | 12 | 47 |
+| Pronouns | 10 | 34 |
+| Verbal structures | 10 | 31 |
+| Connections | 7 | 27 |
+| Other constructions | 4 | 17 |
+| Total | 75 | 237 |
+
+The audit recognized at least one use in 2,765 of 3,229 distinct Spanish example texts, covering 59 uses. The remaining 16 have dedicated practice but were absent from this scan. With every use artificially marked weak, 2,143 of 2,520 cards have at least one eligible example, with candidates in all 63 topics. This upper bound measures the pool, not the likelihood of an interruption. All 711 authored gap choices matched their expected result. Four sets of 100 simulated strong first sessions each had an available conversation. These simulations do not establish speech recognition quality, retention or the correctness of every inferred reading.

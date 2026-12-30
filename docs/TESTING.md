@@ -1,5 +1,7 @@
 # How to check Ruleta
 
+**Contextual grammar.** Run `node scripts/audit-grammar-context.mjs` for the bilingual inventory, embedded opportunities, distractors and first-session reply coverage. Use `python3 scripts/acceptance.py run R248 R249 R250 R251` to replay the learning and mobile checks.
+
 Open **[Test status](TEST-STATUS.md)**. The first list gives the checks to try on a phone. Expand the archive underneath for confirmed results. In the tables, select an ID for the expected behavior or a date for the evidence. [Requirements](FEATURES.md) explain the product decisions. [The review log](REVIEW.md) gives phone routes and known limitations.
 
 A result answers “did these examples work on this build?” A partially delivered feature can pass its examples. A pending Android check stays open even if the browser passed. Future requests have no test date. Only the learner can approve a feature.

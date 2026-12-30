@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R248–251 · Phone and retention checks** · Try the [grammar contrast](GRAMMAR-PATH.md#192--practise-a-decision) on a Pixel, then check the same decision the next day without looking. Record confusing alternatives, false penalties and stale prompts separately. Distinguish the 16 uses absent from the catalogue scan from missing dedicated exercises.
+
 **R247 · Phone check** · From [the shared link](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/#compte), install on a separate device. Check Google sign-in with a non-owner account, explicit activation, one dated save and recovery on a clean installation. Monitor free D1 quotas. Confirm real offline dictation and the [upgrade steps](OFFLINE.md) on the original iPhone. Do not clear storage.
 
 **R244–246 · Phone checks and remaining coverage** · Try [an article and a quarter hour](PRACTICE-190.md) in typed and dictated answers. Compare the browser and the Spanish keyboard with Wi-Fi off and airplane mode on. Confirm a real device pack download where supported. Check natural paraphrases separately from single-word substitutions.
