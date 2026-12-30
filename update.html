@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#291825">
+<title>Mettre Ruleta à jour</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#291825;color:#392039;font:17px/1.45 system-ui,sans-serif}
+main{background:#fff8e9;border-radius:24px;padding:24px;width:min(92%,390px)}
+b{color:#00645a}
+h1{font-size:1.5rem;line-height:1.15;margin:12px 0}
+p{margin:12px 0}
+progress,button,a{display:block;width:100%;accent-color:#00645a}
+a,button{margin-top:16px;padding:13px;border:0;border-radius:16px;background:#ffcf48;color:inherit;text-align:center;font:inherit;font-weight:750;text-decoration:none}
+small{display:block;margin-top:14px}
+[hidden]{display:none}
+</style>
+<main>
+<b>Ruleta · Colombia</b>
+<h1 id="heading">Mise à jour</h1>
+<progress aria-label="Installation"></progress>
+<p id="status" role="status">Vérification de la version disponible…</p>
+<button id="retry" hidden>Réessayer</button>
+<a id="open" href="./#reglages" hidden>Ouvrir Ruleta</a>
+<small>Utilise le même navigateur et le même profil que pour tes leçons. Garde les données de Ruleta sur ton appareil.</small>
+</main>
+<script>
+// Deliberately outside the course cache. This address works even when the
+// installed HTML predates the automatic switch. Never clear or unregister.
+const sw=navigator.serviceWorker;
+const retry=document.querySelector('#retry'),openApp=document.querySelector('#open');
+const heading=document.querySelector('#heading'),statusText=document.querySelector('#status');
+const bar=document.querySelector('progress');
+function verify(worker){
+  return new Promise((resolve,reject)=>{
+    const {port1,port2}=new MessageChannel();
+    const timeout=setTimeout(()=>{port1.close();reject()},45000);
+    port1.onmessage=e=>{clearTimeout(timeout);port1.close();resolve(e.data)};
+    worker.postMessage({type:'ruleta-offline',verify:true},[port2]);
+  });
+}
+async function install(){
+  if(!sw)throw Error('Ouvre ce lien directement dans Chrome ou Safari, hors navigation privée.');
+  const res=await fetch('sw.js?check='+Date.now(),{cache:'no-store',redirect:'error'});
+  const code=await res.text();
+  const version=code.match(/const VERSION = 'ruleta-v([\d.]+)'/)?.[1];
+  if(!res.ok || !version)throw Error();
+  const target=new URL('./',location.href).href;
+  statusText.textContent='Installation de Ruleta '+version+'… Garde cette page ouverte.';
+  let reg=await sw.getRegistration(target);
+  if(!reg || reg.scope!==target)reg=await sw.register('sw.js',{updateViaCache:'none'});
+  else if(!reg.installing && !reg.waiting)await reg.update();
+  const worker=reg.installing || reg.waiting || reg.active;
+  while(worker && worker.state!=='activated' && worker.state!=='redundant'){
+    await new Promise(resolve=>setTimeout(resolve,500));
+  }
+  if(!worker || worker.state!=='activated' || worker!==reg.active)throw Error();
+  statusText.textContent='Vérification du cours hors ligne…';
+  const result=await verify(worker);
+  if(!result?.total || result.missing!==0)throw Error();
+  if(result.version!==version)throw Error('Version installée '+result.version+' · Version attendue '+version+'. Réessaie dans quelques minutes.');
+  if(sw.controller!==worker)throw Error();
+  return version;
+}
+async function run(){
+  let timer;
+  retry.hidden=openApp.hidden=true;
+  bar.hidden=false;
+  heading.textContent='Mise à jour';
+  statusText.textContent='Vérification de la version disponible…';
+  try{
+    const version=await Promise.race([install(),new Promise((_,reject)=>{timer=setTimeout(reject,150000)})]);
+    heading.textContent='Ruleta est à jour';
+    statusText.textContent='Version '+version+' · Prêt hors ligne. Si Ruleta est déjà ouvert, ferme puis rouvre l’application.';
+    openApp.hidden=false;
+  }catch(e){
+    heading.textContent='Mise à jour interrompue';
+    statusText.textContent=e?.message?.match(/^(Ouvre ce lien|Version installée)/)?e.message:
+      'Vérifie ta connexion et l’espace disponible. Réessaie sans désinstaller Ruleta.';
+    retry.hidden=false;
+  }finally{clearTimeout(timer);bar.hidden=true;}
+}
+retry.onclick=()=>location.reload();
+run();
+</script>
+</html>

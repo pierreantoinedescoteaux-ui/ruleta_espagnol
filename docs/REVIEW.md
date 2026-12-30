@@ -410,7 +410,7 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Offline recovery · 1.79.1
 
-- **R220 · Live · Verify a download** — Check Hors ligne → Vérifier before a trip. Reject missing, mixed or damaged files, repair them online and confirm a failed upgrade leaves the previous course playable.
+- **R220 · Live · Verify a download** — Check Hors ligne → Vérifier before a trip. Reject missing, mixed or damaged files, repair them online and confirm a failed upgrade leaves the previous course playable. Let a successful update apply at home after an exercise. Test the separate update link from 1.88.
 - **R221 · Live · Protect progress** — If saving fails, export the open session before closing. Retry after freeing space. An older tab must leave a newer save intact, including a backup imported offline.
 
 ## Voice readiness · 1.80.0

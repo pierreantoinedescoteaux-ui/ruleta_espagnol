@@ -427,7 +427,7 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 
 ## Offline recovery · 1.79.1
 
-- R220. Verify release contents and script types on installation, explicit verification and repair. After a broken download, keep the previous version usable. Recover from a missing launch route.
+- R220. Verify release contents and script types on installation, explicit verification and repair. After a broken download, keep the previous version usable. Recover from a missing launch route. Reuse verified files, check online at startup and on reconnect, then apply the update on an idle home screen. Keep an explicit update check and an online recovery link for older installations.
 - R221. Prevent an older window or a failed read from overwriting a saved profile. Warn immediately on write failure and allow export and retry without regrading.
 
 ## Voice readiness · 1.80.0

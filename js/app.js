@@ -1561,7 +1561,10 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   $('ex').onclick = () => speak(cur.cue.es, st.settings.rate);
   document.querySelectorAll('.grades button').forEach((b) => { b.onclick = () => gradeIt(+b.dataset.g); });
 
-  setupOffline(()=>{if(unsaved)warning.showModal();else location.reload();});
+  setupOffline(()=>{
+    if(unsaved)warning.showModal();
+    else location.reload();
+  },()=>!unsaved && sceneView==='home' && !document.querySelector('dialog[open]'));
 
   setupGloss(st,persist);
   function pauseMic() {

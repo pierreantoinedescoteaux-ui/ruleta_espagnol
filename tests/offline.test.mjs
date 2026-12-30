@@ -20,7 +20,7 @@ function harness(){
   const handlers={};
   const db=new Map([[legacy,new Map([[root,'prior']])],
     ['ruleta-v1.20.0',new Map([['https://example.org/another/','different app']])]]);
-  const counts={claims:0,requests:0};
+  const counts={claims:0,requests:0,urls:[]};
   const self={registration:{scope:root},clients:{claim:async()=>counts.claims++},
     addEventListener:(type,fn)=>handlers[type]=fn,skipWaiting:async()=>counts.skipped=true};
   const caches={
@@ -51,7 +51,17 @@ function harness(){
       };
     }
   };
-  runInNewContext(script,{self,caches,URL,Request,Response,crypto,btoa,fetch:r=>{counts.requests++;return file(r.url)}});
+  runInNewContext(script,{self,caches,URL,Request,Response,AbortSignal,crypto,btoa,fetch:r=>{
+    counts.requests++;
+    counts.urls.push(r.url);
+    const url=r.url.split('?')[0];
+    assert.ok(url.startsWith(root));
+    assert.equal(r.cache,'reload');
+    assert.equal(r.redirect,'error');
+    assert.match(r.integrity,/^sha256-/);
+    if(url===counts.interrupt || counts.once===r.url)throw new Error('Interrupted');
+    return url===counts.bad?new Response('wrong release'):file(url);
+  }});
   const run=type=>new Promise((resolve,reject)=>handlers[type]({waitUntil:p=>p.then(resolve,reject)}));
   function request(path,method='GET'){
     let result;
@@ -87,6 +97,7 @@ test('interrupted package never replaces an older install, including when only 3
 test('local package wins for cold starts, query links and assets. Unrelated requests stay outside the cache',async()=>{
   const {db,counts,run,request}=harness();
   await run('install');
+  counts.requests=0; // from here count only requests made while using the installed app
   const manifest=JSON.parse(readFileSync('manifest.webmanifest'));
   for(const target of [manifest.start_url,...manifest.shortcuts.map(s=>s.url),...manifest.icons.map(i=>i.src),
     '?from=friend#carte',app,'js/dictionary-data.js','assets/sounds/calma.mp3','vendor/three.module.min.js']){
@@ -142,4 +153,22 @@ test('a 200 error page or a stale module cannot certify a new package or a repai
   delete counts.bad;
   assert.equal((await inspect(true)).missing,0);
   assert.equal(counts.lastSize,1);
+});
+
+
+test('a scoped upgrade reuses verified files and retries only unavailable or changed ones',async()=>{
+  const {db,counts,run,inspect,request}=harness();
+  const previous='ruleta-v1.88.0@'+root;
+  const url=root+'js/app.js',other=root+'vendor/three.module.min.js';
+  db.set(previous,new Map([[other,'local'],[url,new Response('wrong release')]]));
+  counts.once=url;
+  await run('install');
+  assert.ok(counts.skipped);
+  assert.equal(counts.urls.includes(other),false);
+  assert.equal(counts.urls.filter(s=>s.startsWith(url)).length,2);
+  assert.equal((await inspect(false,true)).missing,0);
+  assert.ok(db.has(previous));
+  assert.equal(request('update.html'),undefined);
+  await run('activate');
+  assert.equal(db.has(previous),false);
 });

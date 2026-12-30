@@ -6239,6 +6239,10 @@ def offline_kit(page,url):
     ready='#offline-kit[data-state=ready]'
     page.wait_for_selector(ready,timeout=35000)
     assert 'Prêt hors ligne' in page.inner_text('#offline-status')
+    page.click('#course-update')
+    page.wait_for_function("document.querySelector('#course-update-note').textContent.includes('Aucune mise à jour')")
+    page.wait_for_selector(ready)
+    assert page.locator('#course-update').bounding_box()['height']>=44
     assert page.locator('#offline-action').bounding_box()['height']>=44
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     assert page.evaluate("""async()=>{
@@ -6254,6 +6258,14 @@ def offline_kit(page,url):
     assert 'Réparer' in page.inner_text('#offline-action')
     page.click('#offline-action')
     page.wait_for_selector(ready)
+    # The online recovery link works while the installed course controls the page.
+    version=page.text_content('.release').split()[-1]
+    page.goto(url+'update.html')
+    page.wait_for_selector('#open',timeout=60000)
+    assert version in page.inner_text('#status')
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.click('#open')
+    page.wait_for_selector('#course-update')
     page.context.set_offline(True)
     page.goto(url+'?source=avion#reglages',wait_until='domcontentloaded')
     page.wait_for_selector(ready)

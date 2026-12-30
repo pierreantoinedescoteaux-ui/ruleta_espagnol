@@ -42,7 +42,9 @@ function installation(){
   window.addEventListener('appinstalled',()=>{panel.hidden=true});
 }
 
-export function setupOffline(refresh){
+export function setupOffline(refresh,canReload){
+  const updateButton=document.getElementById('course-update');
+  const note=document.getElementById('course-update-note');
   const kit=document.getElementById('offline-kit');
   const info=document.getElementById('offline-info');
   const label=document.getElementById('offline-status');
@@ -58,7 +60,7 @@ export function setupOffline(refresh){
     const pack=canInstall && navigator.onLine;
     const speechOnly=state==='unsupported';
     const update=state==='update';
-    action.hidden=!courseAction && !pack;
+    action.hidden=update || (!courseAction && !pack);
     action.disabled=!update && (!speech.state || speech.state==='installing');
     action.textContent=update?courseAction
       : speech.state==='installing'?'Téléchargement de la dictée…'
@@ -88,6 +90,7 @@ export function setupOffline(refresh){
   let sw;
   try{sw=navigator.serviceWorker;}catch{ /* Storage is blocked. */ }
   if(!sw || !window.isSecureContext){
+    updateButton.hidden=true;
     action.onclick=prepareSpeech;
     show('unsupported','Indisponible ici','Ouvre le lien sécurisé dans Safari ou Chrome, hors navigation privée.');
     return;
@@ -99,10 +102,68 @@ export function setupOffline(refresh){
     'Reconnecte-toi pour finir le téléchargement.','Réessayer');
   let registration,step=0,repairing=false,requested=location.protocol==='https:';
   const watched=new WeakSet();
+  let failed=false,checking=false,manual=false,readyVersion='',timer,lastCheck=0;
+  const busy=()=>[registration?.installing,registration?.waiting].some(w=>w && w.state!=='redundant');
+  function updateUI(){
+    updateButton.textContent=readyVersion?'Actualiser · '+readyVersion
+      : busy()?'Mise à jour en cours…':checking?'Vérification…':'Vérifier les mises à jour';
+    updateButton.disabled=!readyVersion && (busy() || checking);
+    note.textContent=readyVersion?'La mise à jour s’appliquera à l’accueil.'
+      : !navigator.onLine?'Version '+version+' · Reconnecte-toi pour vérifier.'
+      : busy()?'Version '+version+' · Garde Ruleta ouvert.'
+      : failed?'Mise à jour interrompue. Version '+version+' conservée. Réessaie avec une connexion stable.'
+      : manual && !checking?'Version '+version+' · Aucune mise à jour détectée.':'';
+  }
+  function applyWhenIdle(){
+    clearTimeout(timer);
+    if(!readyVersion || document.hidden)return;
+    timer=setTimeout(()=>{
+      if(!readyVersion || document.hidden || !canReload() || busy() ||
+        document.activeElement?.matches('input,textarea,select,[contenteditable]'))return;
+      // One automatic reload per transition, even if a browser restores stale HTML.
+      try{
+        const key='ruleta.autoUpdate',transition=version+'>'+readyVersion;
+        if(sessionStorage.getItem(key)===transition)return;
+        sessionStorage.setItem(key,transition);
+      }catch{return;}
+      refresh();
+    },2200);
+  }
+  addEventListener('hashchange',applyWhenIdle);
+  document.addEventListener('close',applyWhenIdle,true);
+  for(const type of ['pointerdown','keydown','focusout'])document.addEventListener(type,applyWhenIdle,true);
+  async function findUpdate(explicit=false){
+    if(!navigator.onLine || checking || busy())return updateUI();
+    if(!explicit && !requested)return;
+    if(readyVersion)return applyWhenIdle();
+    if(!registration){
+      if(!sw.controller)return start();
+      try{const reg=await sw.getRegistration();if(reg)watch(reg);}catch{}
+      if(!registration){failed=true;return updateUI();}
+    }
+    checking=true;
+    failed=false;
+    manual=explicit;
+    lastCheck=Date.now();
+    updateUI();
+    try{
+      await registration.update();
+      // An update can start and finish before update() resolves.
+      if(!busy() && !failed)await check();
+    }catch{failed=true;}
+    finally{checking=false;updateUI();}
+  }
+  updateButton.onclick=()=>readyVersion?refresh():findUpdate(true);
+  updateUI();
   function track(worker){
     if(!worker || watched.has(worker))return;
     watched.add(worker);
+    const candidate=worker.state!=='activated';
     worker.addEventListener('statechange',()=>{
+      if(candidate && worker.state==='redundant' && worker!==sw.controller && !busy() && !readyVersion){
+        failed=true;
+        updateUI();
+      }
       if(worker.state==='redundant' && !sw.controller){
         step++;
         retry();
@@ -113,8 +174,9 @@ export function setupOffline(refresh){
     registration=reg;
     if(watched.has(reg))return;
     watched.add(reg);
-    reg.addEventListener('updatefound',()=>{track(reg.installing);check()});
+    reg.addEventListener('updatefound',()=>{failed=false;track(reg.installing);updateUI();check()});
     track(reg.installing || reg.waiting || reg.active);
+    updateUI();
   }
   async function check(repair=false,verify=kit.open){
     if(repairing)return;
@@ -136,17 +198,22 @@ export function setupOffline(refresh){
     try{
       const status=await inspect(worker,repair,verify);
       if(current!==step || worker!==sw.controller)return;
+      readyVersion='';
       if(status.missing){
         show('missing','Téléchargement incomplet',
           (status.total-status.missing)+' / '+status.total+' fichiers valides. Répare le téléchargement avec Internet.','Réparer');
       }else if(status.version!==version){
-        show('update','Nouvelle version prête','Rouvre Ruleta pour utiliser la version téléchargée.','Actualiser');
+        readyVersion=status.version;
+        failed=false;
+        show('update','Nouvelle version prête','Installation automatique au retour à l’accueil.','Actualiser');
+        applyWhenIdle();
       }else{
         show('ready','✓ Prêt hors ligne · cours','Leçons, lexique, carte et musique sur cet appareil.','Vérifier le mode hors ligne');
       }
     }catch{
       if(current===step)navigator.onLine?retry():disconnected();
     }finally{
+      updateUI();
       if(repair){
         repairing=false;
         if(worker!==sw.controller)check();
@@ -177,11 +244,16 @@ export function setupOffline(refresh){
     if(sw.controller)check(navigator.onLine,true);
     else start();
   };
-  sw.addEventListener('controllerchange',()=>check());
+  sw.addEventListener('controllerchange',()=>{failed=false;check();});
   kit.addEventListener('toggle',()=>{if(kit.open && (registration || sw.controller))check()});
-  window.addEventListener('online',()=>{if(sw.controller || !requested)check();else start()});
-  window.addEventListener('offline',()=>check());
-  window.addEventListener('pageshow',e=>{if(e.persisted)check()});
+  window.addEventListener('online',()=>{check();findUpdate()});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)return;
+    applyWhenIdle();
+    if(failed || Date.now()-lastCheck>60000)findUpdate();
+  });
+  window.addEventListener('offline',()=>{updateUI();check()});
+  window.addEventListener('pageshow',e=>{if(e.persisted){check();findUpdate();}});
   // Leave local HTTP development servers uncached until explicitly requested.
   if(sw.controller){
     check();
@@ -190,7 +262,7 @@ export function setupOffline(refresh){
       watch(reg);
       check();
       // Older installations may still answer using the previous protocol.
-      if(requested && navigator.onLine && !reg.installing)reg.update().catch(()=>{});
+      findUpdate();
     }).catch(()=>{});
   }else if(requested)start();
   else check();

@@ -125,3 +125,7 @@ dialog header button.quick-gear {padding:0; flex:none; display:grid; place-items
 #offline-kit #offline-action {white-space:normal;min-height:48px;height:auto;padding:12px;line-height:1.2}
 #offline-plan {font-size:15px;font-weight:800;color:var(--teal-ink)}
 #offline-plan:empty {display:none}
+
+#course-update {width:100%;min-height:48px;height:auto;padding:10px;white-space:normal}
+#course-update-note {text-align:center;margin:6px 0}
+#course-update-note:empty {display:none}

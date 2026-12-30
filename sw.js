@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.92.0';
+const VERSION = 'ruleta-v1.92.1';
 const FILES = [
   'js/repair-practice.js','js/repair-variants.js',
   'js/transfer-dialogue.js','js/transfer-city.js','js/transfer-everyday.js','js/transfer-outings.js',
@@ -101,7 +101,7 @@ const integrity = {
   "css/welcome.css": "sha256-dvvH/NhdV7Qh8wnNEqjS2GanYSV8+OjtsxTbNI6XAPA=",
   "js/device-speech.js": "sha256-N1jVraoyDaVcOgCdL6B+2EVg/OXzjtJyfmJvvNfH+BI=",
   "js/speech-packs.js": "sha256-DCldv/dq44Ydj1rm4vnCmaNhS/qZ+6Kfda/0ZKkwNqM=",
-  "js/offline.js": "sha256-Tk4NQA+QKGarhpfgdjKm0FtCpWpZQXWdnzd+YzoJv/w=",
+  "js/offline.js": "sha256-lXWnsl11LHTesc8tOh/2Z0q0PGl7WILjP6QZ/r2Nzd4=",
   "vendor/three.module.min.js": "sha256-PmkKx9GAsKrfCJG+o57sZD4p4tPnXJmxholRhmX2m6Y=",
   "js/tour.js": "sha256-jNiMzG13U3ImeYDlbpOJ1XRMUpFSI7EHT/jU1er3lDw=",
   "js/chiva.js": "sha256-O56dpzT8BZX50b33nqIX17icxP+aMW+FIT/YB/yBE+I=",
@@ -346,7 +346,7 @@ const integrity = {
   "js/quick-settings.js": "sha256-RqawrMSrWPYwKd0yZr24KVb53EH+sgRTZqiMWol/IV4=",
   "css/correction.css": "sha256-+1TKPZPR0x+T0A8iDfahV8x3tkfZfreEw0E3/c0CBH0=",
   "css/gloss.css": "sha256-d4jXb9RwHLv7Bvj+h9ei6yS3Ddjbb3X8bwQoAjw7WD4=",
-  "css/quick-settings.css": "sha256-TvkEVCjUI8P0vuO5pxFrtZ6KFI8FnJk7CK6Xq07vFvc=",
+  "css/quick-settings.css": "sha256-13e5C+hNdxRjwQf9gM07SQdhOnDOBw8kXPygughb/y4=",
   "assets/pair.webp": "sha256-lmqtdcK0iZTzYS6Zap5jhrgp3vhnKv1EPaU67QlUaL4=",
   "assets/lift.webp": "sha256-QD5PW+WFiVsbwUm9CdTCyGI16sbtTf3Z9SVc36ZV4yg=",
   "css/lift.css": "sha256-LPApCVCqfkTChCqTDUW9KdpgyupLAfu8ft05LdxqHF4=",
@@ -446,10 +446,10 @@ const integrity = {
   "js/vocab.js": "sha256-VStA4UjGs052pKKBHvB9nxX8iyw8Q9FvGWOazV4qbhE=",
   "js/word-building.js": "sha256-lD8OCvylkLlcvp2GpKOz7Uw4E3YamXyTroZFC0uPh1U=",
   "css/cafe.css": "sha256-asnNCD5karSdaBVupK4623VIG4b7NpsNy0NyHu8psz4=",
-  "./": "sha256-aWBjC1T2bY07NkM+GrjyVLzvB6ncWqcGI12gnKbExzo=",
-  "index.html": "sha256-aWBjC1T2bY07NkM+GrjyVLzvB6ncWqcGI12gnKbExzo=",
+  "./": "sha256-BEsB0hbQ9ecqA4Ey0R/7CvmvdkWk59F4hhKr9S2Qi1U=",
+  "index.html": "sha256-BEsB0hbQ9ecqA4Ey0R/7CvmvdkWk59F4hhKr9S2Qi1U=",
   "css/style.css": "sha256-0efHvA3w+us6uqUD1E9i1YkFbj5jkVePp1vuFgf09bM=",
-  "js/app.js": "sha256-FW4Hk+pWFJeAl7TuKugrpvjes5lNztK2HLkb2u3xMH4=",
+  "js/app.js": "sha256-Qwukg+/TyspNU/oapW9Fwu6Z3ZmPnYwYunBwCZRPKwA=",
   "js/lexicon.js": "sha256-aH5NWxCMuJMhS0MH6AGEU3QJFtE7mlGcUv8Y9wCXjk4=",
   "js/grammar-groups.js": "sha256-V+jC097u/mvZxyiOtqLi2uuKHafFuh8msYgJyf/uaIE=",
   "js/lexicon-data.js": "sha256-pbo+q9bR0ApJWingnUJ+uNEfl3/6xvjEqG2BQvchRl0=",
@@ -518,15 +518,60 @@ async function invalid(cache,urls){
   return missing;
 }
 
+// Stage the new course separately. On a slow connection one stale response
+// must not force hundreds of unchanged requests on the next launch.
+async function stage(cache){
+  const previous=(await caches.keys()).find(name=>name!==cacheName &&
+    name.startsWith(prefix) && name.endsWith('@'+scope));
+  const old=previous && await caches.open(previous);
+  const queue=files.values();
+  let failure;
+  async function copy(url){
+    if(old){
+      try{
+        const response=await old.match(url);
+        if(response && await valid(url,response.clone())){
+          await cache.put(url,response);
+          return;
+        }
+      }catch(error){
+        if(error.name==='QuotaExceededError')throw error;
+        // A damaged local file must not prevent fetching a clean replacement.
+      }
+    }
+    for(let attempt=0;attempt<3;attempt++){
+      try{
+        const request=requestFor(url);
+        const target=attempt ? url+'?release='+VERSION+'&retry='+attempt : url;
+        const response=await fetch(new Request(target,{
+          cache:request.cache,credentials:request.credentials,redirect:request.redirect,
+          integrity:request.integrity,signal:AbortSignal.timeout?.(30000)
+        }));
+        if(!await valid(url,response.clone()))throw new Error('Incomplete Ruleta package');
+        await cache.put(url,response);
+        return;
+      }catch(error){
+        if(attempt===2 || error.name==='QuotaExceededError')throw error;
+      }
+    }
+  }
+  async function load(){
+    for(const url of queue){
+      if(failure)return;
+      try{await copy(url);}catch(error){failure=error;return;}
+    }
+  }
+  // Wait for every in-flight write before discarding a failed staging cache.
+  await Promise.all(Array.from({length:6},load));
+  if(failure)throw failure;
+  if((await invalid(cache,files)).length)throw new Error('Incomplete Ruleta package');
+}
+
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(cacheName);
-    // addAll commits together. A failed refresh must leave the active worker
-    // and its entire older package available, including the start URL.
-    try{
-      await cache.addAll([...files].map(requestFor));
-      if((await invalid(cache,files)).length)throw new Error('Incomplete Ruleta package');
-    }catch(error){
+    try{await stage(cache);}
+    catch(error){
       await caches.delete(cacheName);
       throw error;
     }
