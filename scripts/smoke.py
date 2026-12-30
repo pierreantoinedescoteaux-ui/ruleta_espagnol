@@ -2146,7 +2146,7 @@ def foco(page,url):
             assert row['fr']==item['fr'] and row['cue'].replace('___',row['target'])==item['es']
         page.click('.rule-room .quiz-next')
     assert page.locator('.rule-retry').count()==0
-    assert page.inner_text('.review-phrases')=='Phrases à revoir · 1'
+    assert page.inner_text('.review-phrases')=='Réessayer en contexte'
     page.click('.review-phrases')
     assert_repair_translation(page,row['fr'])
     page.fill('.recall input',row['target'])
@@ -2192,7 +2192,7 @@ def supporting_words(page,url):
         }""")
         if mode!='free':
             page.click('dialog[open] .quiz-next')
-            assert 'Phrases à revoir' in page.inner_text('dialog[open]')
+            assert 'Réessayer en contexte' in page.inner_text('dialog[open]')
             page.click('.review-phrases')
             assert 'entrada' not in page.inner_text('dialog.recall[open] h2')
             assert page.inner_text('.repair-meaning')
@@ -4994,8 +4994,10 @@ def mixed_recall(page,url):
     assert 'vert' in page.inner_text('.free-round h2')
     assert page.inner_text('.free-round .flow-progress b')=='0 / 1'
     page.locator('.free-round .quiz-choices').get_by_text('verde',exact=True).click()
+    assert 'de mémoire' in page.inner_text('.free-round .quiz-next')
     page.click('.free-round .quiz-next')
     assert page.inner_text('.free-round .flow-progress b')=='1 / 2'
+    assert 'MÊME MOT · DE MÉMOIRE' == page.inner_text('.free-round .quiz-label')
     assert 'vert' in page.inner_text('.free-round h2')
 
 
@@ -5182,7 +5184,7 @@ def word_learning(page,url):
       settings:{autoMic:false,sound:false,autoplay:false,advanceSeconds:0,wordTheme:'theme-25',wordThemes:['theme-25']}})""")
     page.goto(url)
     page.click('#memory-play')
-    assert page.inner_text('.word-fast')=='Apprendre'
+    assert page.inner_text('.word-fast').startswith('Découvrir · ') and not page.is_visible('.word-fresh')
     assert not page.is_visible('.word-quiz') and not page.is_visible('.word-similar')
     assert page.locator('.word-home').evaluate('n=>n.scrollWidth<=n.clientWidth')
     page.click('.word-fast')
@@ -5209,7 +5211,7 @@ def word_learning(page,url):
     assert all(data()['evidence'][k].get('recognized') for _,_,k in learning)
     page.reload()
     page.click('#memory-play')
-    assert page.inner_text('.word-fast')=='Continuer'
+    assert page.inner_text('.word-fast')=='Continuer · mixte'
     page.click('.word-fast')
     for i in range(15):
         if page.is_visible('.pass-preview'):
@@ -6588,6 +6590,8 @@ def trip_planner(page,url):
     assert page.evaluate("document.querySelector('#goal-label').clientWidth >= document.querySelector('#goal-label').scrollWidth")
     page.reload()
     page.click('#goal-open')
+    assert not sheet.locator('.goal-method').is_visible()
+    sheet.locator('.plan-edit').click()
     sheet.locator('[value=answers]').click()
     submit.click()
     assert not page.locator('#next-step').get_attribute('data-trip')
@@ -6834,7 +6838,7 @@ def manual_return(page,url):
     page.wait_for_selector('.pass-preview .advance-pause')
     page.click('.express-round header .shell-back')
     page.wait_for_selector('.word-home[open]')
-    assert page.inner_text('.word-fast')=='Continuer'
+    assert page.inner_text('.word-fast')=='Continuer · mixte'
     page.wait_for_timeout(3550)
     assert page.is_visible('.word-home[open] .word-fast') and not page.is_visible('.word-home .advance-pause')
     page.click('.word-fast')

@@ -3,7 +3,7 @@
 // Neither a displayed sentence nor a contrast is new vocabulary evidence.
 import { uniqueCards } from './catalog.js';
 import { lastExample, rememberExample } from './example-rotation.js';
-import { repairModel, queueRepair } from './repairs.js';
+import { repairModel, queueRepair, repairSlot } from './repairs.js';
 import { repairRole, repairFamily, repairVariants, repairContrasts } from './repair-variants.js';
 import { wordCue } from './word-cue.js';
 
@@ -45,10 +45,17 @@ export function grammarMiss(st,task,result,repairs){
   if(cue.gap && cue.answer===model)return queueSlot(st,cue.gap,cue.full,cue.prompt,repairs);
 }
 
+export function correctionTip(expected,comparison){
+  if(!expected.includes(' ') || !['mismatch','missing','article'].includes(comparison.kind))return;
+  const row=repairSlot(expected,comparison);
+  if(row)return explanation(repairFamily(row),row);
+}
+
 function explanation(family,row){
   const key=lower(row.target);
   if(family==='clock'){
-    if(key==='las' || key==='la')return 'Une heure → la una. De deux à douze heures → las.';
+    if(key==='las' || key==='la')return key==='la'?'Une seule heure, au singulier. On dit la una.':
+      'Horas est féminin pluriel. À partir de deux heures, on dit las dos, las tres…';
     if(key==='cuarto' || repairRole(row)?.endsWith(':quarter'))return 'Y cuarto ajoute 15 minutes. Menos cuarto enlève 15 minutes à l’heure suivante.';
     if(key==='media')return 'Y media ajoute 30 minutes à l’heure.';
   }

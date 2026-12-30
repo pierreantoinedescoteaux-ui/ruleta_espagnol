@@ -83,6 +83,8 @@
 .word-home .quiz-body .word-more>*+* {margin-top:8px}
 .word-home .quiz-body .word-more>.word-routes {margin-top:0}
 .word-home .word-message:empty,.word-home .word-review[hidden] {display:none}
+.word-home .word-theme .word-fresh[hidden] {display:none}
+.word-home .word-theme .word-fresh {background:var(--card);border:1px solid var(--teal);color:var(--teal-ink)}
 .word-home .word-theme .word-review {background:#def3ee;color:#07584e}
 .word-home .word-more .word-similar {background:#ffe1ca;color:#73351f}
 .word-home .word-more .word-chapters {margin-bottom:6px}

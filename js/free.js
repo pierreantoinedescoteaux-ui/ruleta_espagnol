@@ -755,7 +755,10 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       // on the real attempt count instead of forcing a resting term back.
       if(count.reviewSize && !flow.reviewCount(1))count.reviewSize=count.n;
       else if(count.n===1 && seriesSize()===1 && task.type==='words' && solved &&
-          outcome==='right' && reviewFormat(st,task.card)==='recall')limit=2;
+          outcome==='right' && reviewFormat(st,task.card)==='recall'){
+        limit=2;
+        count.recallCheck=true;
+      }
     }
     if(!lesson && !group && count.n>=seriesSize() && !count.check){
       count.check=flow.paceCheck(mode);
@@ -1247,7 +1250,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         showStudyPage(panel,makePass('words',lesson.cards,0),st,save,()=>{
           if(group?.rolling){progress.placement?.();flow.configure(filters());save()}
           ask();
-        },null,true)){
+        },null,true,counter().n===0?pack.subject?.discover:0)){
         task=undefined;
         showProgress();
         return;
@@ -1413,7 +1416,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
     const whole=type==='full',production=whole || type==='recall' || (type==='gap' && row.options.length===1);
     const context=row?.aim || targetLabel(card);
     const eyebrow=lesson ? (type==='words'?'Quiz':task.checkKnown?'Vérification':task.context?.infinitive?'Quel verbe à l’infinitif ?':task.context?'En contexte':'De mémoire') :
-      journey ? task.section : task.paceCheck ? 'Encore un essai' : task.scheduled ? 'Rappel · '+flowModes[type].label : row?.aim || (mode==='mix'?flowModes[type].label:context);
+      journey ? task.section : counter().recallCheck && type==='recall' ? 'Même mot · de mémoire' : task.paceCheck ? 'Encore un essai' : task.scheduled ? 'Rappel · '+flowModes[type].label : row?.aim || (mode==='mix'?flowModes[type].label:context);
     const title=add(panel,'div',eyebrow,'quiz-label');
     title.tabIndex=-1;
     title.focus({preventScroll:true});
@@ -1565,7 +1568,7 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
       if(type==='full' && !right && result.parts?.target?.kind==='exact')add(panel,'b',contextNotice);
       if(result.note)add(panel,'p',result.note,'support-error');
       if(result.issue && result.issue.kind!=='spelling' && !result.supportError)showIssue(panel,result.issue);
-      const reviewParts=!result.amber && (compare || result.parts || type==='recall' && result.comparison?.kind==='typo' && result.scope!=='other') && reviewAnswer(panel,result);
+      const reviewParts=!result.amber && (compare || result.parts || type==='recall' && (result.comparison?.kind==='typo' || result.comparison?.pronoun) && result.scope!=='other') && reviewAnswer(panel,result);
       const feedback=add(panel,'div','','quiz-panel');
       feedback.setAttribute('role','status');
       if(!production && !right) {
@@ -1635,7 +1638,8 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         const gate=commit();
         const isolated=showPartPractice(panel,st,result,save);
         if(!gate)announce();
-        const go=button(panel,'Continuer',()=>advance(gate),'quiz-next');
+        const follow=!gate && counter().recallCheck && type==='words';
+        const go=button(panel,follow?'Encore une fois de mémoire':'Continuer',()=>advance(gate),'quiz-next');
         if(express && right)go.dataset.expressRate=String(rate);
         if(isolated)go.dataset.advance='normal';
         else if(right && immediate && !result.amber)go.dataset.advance='spoken';

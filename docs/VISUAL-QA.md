@@ -79,3 +79,7 @@ When changing a screen, extend its journey in `scripts/visual_gallery.py` with a
 - **Keep** the direct home start and the café trial’s wrong-answer recovery. The day view opens an eligible scheduled task. Calendar completion and practice on a given date stay separate.
 - **Revisit** the two first steps, a shared sign-in link without a visible page title, a disabled action after the last known colour and the first filtered word starting at 48% of the 412 px screen’s height. See [backlog](BACKLOG.md).
 - **Additional checks** included an intentionally changed screenshot, a 320 px offline viewer, omission and scope fixtures, duplicate and small controls, and four existing mobile flows (`plan_calendar`, `signed_filters`, `precise_repairs`, `practice_routes`). No live sign-in or learner data was used. No independent approval is claimed.
+
+## Second round
+
+See [the follow-up review](REVIEW-ROUND-2.md) for the observed failures and decisions. Track changes only over matching routes. New paths cover plan editing, discovery, leaving a finished selection without changing it, resuming late work, and contrast grading after a reload. The gallery flags mid-word wraps in visible actions, even when the label fits its box, and a hidden study action. Verify each alert in the images. A long but readable word or a secondary action below the fold may be acceptable.

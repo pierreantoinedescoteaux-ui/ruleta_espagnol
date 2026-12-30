@@ -306,6 +306,7 @@ export function flowControls({dialog,body,pack,st,save,topic,vocabularyOnly,adap
   const meter = add(levels || controls,'div','flow-progress');
   const track = add(meter,'progress','');
   track.setAttribute('aria-label','Progression vers le prochain palier');
+  add(meter,'span','meter-unit','Questions');
   const tally = add(meter,'b','');
   function applicable(){
     return !chosen.length || chosen.some(m=>['words','recall'].includes(m));

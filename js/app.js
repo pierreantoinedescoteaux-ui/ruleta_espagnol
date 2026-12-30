@@ -27,7 +27,7 @@ import { openRules } from './rules.js';
 import { grammarPath } from './grammar-order.js';
 import { adaptiveRule } from './rule-engine.js';
 import { setupLookup } from './lookup.js';
-import { repairModel } from './repairs.js';
+import { repairModel, sharedExpression } from './repairs.js';
 import { setupGloss } from './gloss.js';
 import { setupQuickSettings } from './quick-settings.js';
 import { acceptedAccent, compareAnswer, renderCorrection, verbContrast } from './correction.js';
@@ -499,8 +499,10 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       link.onclick=()=>openTopicById(topic.id,st,persist);
     }
     action.hidden=false;
+    let optional=false;
     function showGoal(title,image,launch,verb='Reprendre'){
-      action.querySelector('small').textContent=verb;
+      action.toggleAttribute('data-optional',optional);
+      action.querySelector('small').textContent=optional?'En bonus':verb;
       action.querySelector('b').textContent=title;
       action.querySelector('img').src=image || 'assets/topics/bridge.webp';
       action.onclick=launch;
@@ -508,6 +510,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     delete action.dataset.trip;
     if(st.settings.learningGoal?.type==='trip'){
       const pace=progressToday(st);
+      optional=!!(pace.agenda?.info.complete || pace.finished);
       const [task]=pace.queue;
       if(task){
         action.dataset.trip=task.id;
@@ -577,7 +580,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const pace=drawGoal(st);
     const step=$('next-step');
     const planned=pace?.queue[0]?.id;
-    if(step.dataset.trip!==planned)renderNext();
+    if(step.dataset.trip!==planned || step.hasAttribute('data-optional')!==!!(pace?.agenda?.info.complete || pace?.finished))renderNext();
   }
   function renderHome() {
     voyage.refresh();
@@ -1369,9 +1372,12 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       details.ontoggle=draw;
       draw();
     }
-    group('weak-words','Mots et expressions','Traduire en espagnol','writing',words,
+    // A single turn can leave a short expression and a slot inside it.
+    // Name the two exercises only when the highlighted token really overlaps.
+    const linked=words.length===1 && repairs.length===1 && sharedExpression(words[0].es,repairs[0]);
+    group('weak-words',linked?'Traduire l’expression':'Mots et expressions',linked?'De mémoire':'Traduire en espagnol','writing',words,
       items=>openWordReview(st,persist,items),item=>[item.es,item.fr]);
-    group('weak-phrases','Phrases à compléter','Un mot en contexte','link',repairs,
+    group('weak-phrases',linked?'Compléter la phrase':'Phrases à compléter',linked?'Même expression en contexte':'Un mot en contexte','link',repairs,
       items=>openRepairs(st,persist,items),row=>[repairModel(row),row.fr || 'À mémoriser']);
     const {all}=roster(st);
     group('weak-forms','Conjugaisons','Conjuguer au temps indiqué','verbs',forms,

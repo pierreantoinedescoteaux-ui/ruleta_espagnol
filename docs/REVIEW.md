@@ -483,3 +483,9 @@ Each request counts once. Live means available in the installed release. Preview
 ## Visual acceptance
 
 - **R252 · Live · Mobile journey gallery** — Run the [gallery](VISUAL-QA.md) with synthetic learners from first visit through an error, progress and offline recovery. Check the contact sheet, surrounding screens, action count, Back and status clarity. Keep automatic route results separate from independent visual review. Record scope, findings and retests. A passing run cannot approve the design.
+
+## Learner decisions
+
+- **R253 · Live · Explain and retry the changed word** — In an unaided time answer, enter los for las. Explain the article and retry it in another time after a reload. Contrast nosotros and nosotras or ellos and ellas in both directions with a true typo. Check the proposed rating, an override and the saved queue.
+- **R254 · Live · Pick the next useful word** — Return to a partially studied theme. Start a fresh batch or resume mixed work. Explain any extra recall after a one-item quiz. With all colours mastered, try the next eligible theme and return with the original filters intact. Honour exclusions.
+- **R255 · Live · Read today's plan and optional work** — Open a saved plan from home, see the assigned task and calendar, change the deadline through the editor, and return. Check a late task by name, distinguish bonus work after the badge and ensure an early finish earns no future practice streak.

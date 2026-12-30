@@ -139,10 +139,25 @@ class Tour:
             tap('.calendar-detail button.plan-item')
             shot('scheduled-lesson','#objectives[open]',budget=3)
             self.start()
+            tap('#goal-open')
+            tap('.plan-edit')
+            shot('edit','.trip-date input','Can you tell the month without guessing the browser locale?')
+            if 'sept.' not in p.inner_text('.trip-date'): raise ValueError('Missing French date')
+            self.start()
             tap('#memory-play')
             shot('words','.word-fast')
+            tap('.word-fresh')
+            shot('discover','.pass-preview .study-ready',budget=2)
+            if '3 sur 5' not in p.inner_text('.study-hint') or not p.is_visible('.flow-progress .meter-unit'):
+                raise ValueError('Batch or question count not explained')
+            tap('.free-round .shell-back')
+            p.wait_for_selector('.word-current')
+            if 'couleurs' not in p.inner_text('.word-current'): raise ValueError('New batch lost theme')
+            # Measure the next destination from Home, without the previous detour.
+            self.start()
+            tap('#memory-play')
             tap('.word-more summary')
-            shot('choices','.word-library')
+            shot('choices','.word-library',budget=2)
             tap('.word-library')
             shot('filtered-list','.my-words','How far down is the first editable word?',3)
             self.start()
@@ -200,8 +215,18 @@ class Tour:
         if profile=='mastered':
             tap('#memory-play')
             shot('known','.word-current')
+            if 'Pays et langues' not in p.inner_text('.word-fast'): raise ValueError('Missing next theme')
+            tap('.word-fast')
+            shot('next','.pass-preview .study-ready',budget=2)
+            if 'Pays et langues' not in p.inner_text('.free-round'): raise ValueError('Wrong next theme')
+            tap('.free-round .shell-back')
+            p.wait_for_selector('.word-current')
+            if 'couleurs' not in p.inner_text('.word-current'): raise ValueError('Next theme changed filter')
+            # Measure the next destination from Home, without the previous detour.
+            self.start()
+            tap('#memory-play')
             tap('.word-current')
-            shot('completed-unit','.lobby-modes','Check progress with previously mastered words')
+            shot('completed-unit','.lobby-modes','Check progress with previously mastered words',budget=2)
             self.start()
             tap('#more-paths summary')
             tap('#my-words')
@@ -223,12 +248,14 @@ class Tour:
             if (p.inner_text('.correction .target mark')!='las' or
                     p.inner_text('.correction-attempt mark')!='los'):
                 raise ValueError('Incorrect error span')
+            if 'féminin pluriel' not in p.inner_text('.recall-tip'): raise ValueError('Wrong article explanation')
             def check_saved():
                 targets=p.evaluate("JSON.parse(localStorage['ruleta.v1']).repairs.map(r=>r.target)")
                 if targets!=['las']: raise ValueError(f'Wrong persisted repair targets {targets}')
             check_saved()
             tap('.recall .quiz-next')
             shot('results','.recall :text("Terminer")')
+            if not p.is_visible('.recall .review-phrases.quiz-next'): raise ValueError('Retry is hidden')
             tap('.recall button:text-is("Terminer")')
             p.wait_for_selector('.recall',state='detached')
             p.reload(wait_until='domcontentloaded')
@@ -236,18 +263,45 @@ class Tour:
             shot('review','#weak-phrases .review-play')
             check_saved()
             if p.is_visible('#review-empty'): raise ValueError('Saved repair missing after reload')
-            if p.locator('#review-groups .review-play:visible').count()>1:
-                self.rows[-1]['notes'].append('One answer appears in multiple review groups')
+            if 'Même expression' not in p.inner_text('#weak-phrases'):
+                raise ValueError('Two reviews appear unrelated')
             tap('#weak-phrases .review-play')
             shot('retry','.recall .repair-meaning')
             if 'Son ___ cinco' not in p.inner_text('.recall h2'):
                 raise ValueError('Expected a new time with the same article gap')
             self.contrasts()
+            self.start('#erreurs')
+            p.evaluate("""async()=>{
+              const {load,save}=await import('./js/store.js');
+              const {uniqueCards}=await import('./js/catalog.js');
+              const {openRecall}=await import('./js/recall.js');
+              const st=load();
+              openRecall(st,()=>save(st),[uniqueCards.find(c=>c.es==='nosotras')]);
+            }""")
+            field.fill('nosotros')
+            field.press('Enter')
+            shot('subject','.flow-decide select','Do you understand the difference and the proposed rating?')
+            if p.input_value('.flow-decide select')!='error': raise ValueError('Subject not marked for review')
+            tap('.flow-decide .quiz-next')
+            self.start('#erreurs')
+            if not p.evaluate("""async()=>{
+              const {load}=await import('./js/store.js');
+              const {mistakes}=await import('./js/mistakes.js');
+              return mistakes(load()).words.some(c=>c.es==='nosotras');
+            }"""): raise ValueError('Subject review did not survive reopening')
+            check_saved()
         if profile=='behind':
             shot('late-home','#next-step')
+            if 'Faire connaissance' not in p.inner_text('#goal-trip'): raise ValueError('Unnamed catch-up')
             tap('#goal-open')
-            tap('.plan-late summary')
+            if not p.is_visible('.plan-late .plan-item'): tap('.plan-late summary')
             shot('overdue','.plan-late .plan-item')
+            if 'Présenter un proche' not in p.inner_text('.daily-editor footer .big'):
+                raise ValueError('Unclear scheduled action')
+            tap('.plan-late button.plan-item')
+            shot('catchup','#objectives[open]',budget=2)
+            if p.get_attribute('#objectives .goals-body','data-task')!='a1-origine':
+                raise ValueError('Late task opened the wrong lesson')
         if profile=='ahead':
             tap('#next-step')
             root=p.locator('#objectives')
@@ -261,6 +315,7 @@ class Tour:
             root.get_by_text('Arrêter ici',exact=True).click()
             self.start()
             shot('early-home','#next-step')
+            if 'bonus' not in p.inner_text('#next-step').lower(): raise ValueError('Optional work looks assigned')
             tap('#goal-open')
             tap('.calendar-open')
             shot('early-calendar','.plan-calendar [data-day="2026-07-16"].won')
@@ -289,13 +344,13 @@ class Tour:
             const card=uniqueCards.find(c=>c.es===es);
             const answer=es.slice(0,-2)+(es.endsWith('as')?'os':'as');
             const grade=text=>assessTurn({type:'recall',card},text).comparison.kind;
-            return {es,answer,contrast:grade(answer),typo:grade(es.slice(0,-1)+'x')};
+            return {es,answer,contrast:grade(answer),typo:grade(es.slice(0,-2)+'xs')};
           });
         }''')
         row=next(r for r in reversed(self.rows) if r['name']=='feedback' and r['profile']==self.profile and r['width']==self.width)
         row['checks']=cases
-        slips=[c['answer']+' → '+c['es'] for c in cases if c['contrast']=='typo']
-        if slips: row['notes'].append('Separate grading probe · valid pronoun treated as typo · '+', '.join(slips))
+        slips=[c['answer']+' → '+c['es'] for c in cases if c['contrast']!='mismatch' or c['typo']!='typo']
+        if slips: raise ValueError('Grading failed subject or typo control · '+', '.join(slips))
 
 
 def capture(browser,url,out,widths=SIZES,profiles=PROFILES):

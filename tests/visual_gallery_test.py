@@ -51,6 +51,10 @@ class VisualChecks(unittest.TestCase):
               document.querySelector('button').hidden=true
             }""")
             self.assertFalse(p.evaluate(METRICS)['orient'])
+            p.set_content('<button style="font:18px monospace;width:68px;overflow-wrap:anywhere">pronoms sujets</button>')
+            self.assertTrue(any('Split word' in s for s in p.evaluate(METRICS)['orient']))
+            p.evaluate("document.querySelector('button').style.width='110px'")
+            self.assertFalse(any('Split word' in s for s in p.evaluate(METRICS)['orient']))
             self.check_viewer(p)
             browser.close()
 

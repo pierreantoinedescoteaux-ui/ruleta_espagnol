@@ -295,7 +295,7 @@ export function reviewAnswer(parent,result){
     const box=showParts(parent,plan);
     if(box){plan.reviewed=true;return box;}
   }
-  if(!result.uncertain && result.comparison?.kind!=='typo')return;
+  if(!result.uncertain && !result.comparison?.pronoun && result.comparison?.kind!=='typo')return;
   const slip=result.comparison.kind==='typo';
   const part={surface:slip && result.comparison.expectedWord || result.expected,kind:slip?'slip':'error',whole:true};
   const box=showParts(parent,{changes:[part]});

@@ -101,3 +101,9 @@
 :is(.express-round,.free-round) .lesson-verb {font-weight:800;color:var(--teal)}
 .express-picker .express-learn {grid-column:1/-1;background:var(--sun,#ffcb3d);color:var(--plum)}
 .topic-lobby .tier-next {background:#d8f2ea;color:#075d56;min-height:44px;padding:8px 12px;line-height:1.25}
+/* Keep a four-word introduction and its action together on short phones. */
+@media(max-height:720px){
+  .free-round .pass-preview{gap:6px}
+  .free-round .pass-preview>div:not(.quiz-label){padding:4px 10px;gap:4px;line-height:1.26}
+  .free-round .pass-preview b{font-size:1.1rem}
+}

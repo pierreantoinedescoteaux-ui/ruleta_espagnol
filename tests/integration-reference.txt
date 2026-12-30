@@ -22,7 +22,7 @@
 - part-practice ← flow-feedback, free, placement-plan, recall
 - quiz ← contexts, lexicon, sprint, topics
 - recall ← app, contexts, free, journey-ui, lexicon, placement, quiz, rules, sprint, topics
-- repair-practice ← flow-feedback, part-practice, placement-plan, recall, rules
+- repair-practice ← correction, flow-feedback, part-practice, placement-plan, recall, rules
 - word-lesson ← free, guided-pass, memory, topic-view, word-home
 - Also inspect · advance, bilan, blocks, coach-ui, exchange-ui, feedback, grammar-menu, introduce, meeting, path-ui, related-books
 - Suggested checks · R160 R179 R251

@@ -4,7 +4,7 @@ import { tripPace } from './trip-plan.js';
 import { tripEditor, tripSummary } from './trip-ui.js';
 // Home, the Android shortcut and the settings drawer share one editor.
 // Drafts live only in the sheet. A preview is never a learning event.
-import { today, validPlan, rollDay } from './goal-calendar.js';
+import { today, validPlan, rollDay, taskById } from './goal-calendar.js';
 import { goalWord, alreadyLearned, wordPace, subjectWords } from './goal-words.js';
 import { levelPace } from './independent.js';
 import { mapTopics } from './topics.js';
@@ -60,10 +60,13 @@ export function drawGoal(st){
     const waiting=r.agenda?.info.items.some(x=>!x.done);
     const work=won?'Journée réussie':r.finished?'Objectif atteint':!r.done && !left?'Prochaine séance · '+r.nextDue.slice(8)+'/'+r.nextDue.slice(5,7):!left?(waiting?'Suite en attente':'Journée terminée'):
       left+' séance'+(left>1?'s':'')+' aujourd’hui · ≈ '+left*minutes+' min';
-    const details=[r.finished?'':r.status,extra && !r.finished?'+'+extra+' min de conversation':''].filter(Boolean);
+    const late=r.agenda?.late || [];
+    const catchup=late.length && r.status.endsWith('à rattraper')
+      ? (late.length===1?'À rattraper':late.length+' à rattraper')+' · '+taskById(late[0].id).title+' ›' : '';
+    const details=[r.finished?'':catchup || r.status,extra && !r.finished?'+'+extra+' min de conversation':''].filter(Boolean);
     byId('goal-open').classList.toggle('day-won',!!won);
     badge.textContent=[work,details.join(' · ')].filter(Boolean).join('\n');
-    byId('goal-label').textContent=r.label+(r.days && !r.finished?' · '+r.days+' j':'');
+    byId('goal-label').textContent=r.label.replace(/^\d+\/\d+/,shortDate(st.settings.learningGoal.by).replace(/ \d{4}$/,''))+(r.days && !r.finished?' · '+r.days+' j':'');
     byId('goal-txt').textContent=r.credit+' / '+r.target;
     const streak=practiceRun(st);
     byId('goal-fire').textContent=byId('st-streak').textContent=streak;
@@ -141,6 +144,7 @@ export function editGoal(st,save,render,settings=false){
           <div class="theme-items"></div>
         </details>
         <div class="trip" hidden></div>
+        <button type="button" class="plan-edit" hidden></button>
         <div class="goal-preview" aria-live="polite"><strong></strong><p></p></div>
         <p class="goal-note"></p>
         <button class="activity-history" type="button">Calendrier de pratique  ›</button>
@@ -220,7 +224,8 @@ export function editGoal(st,save,render,settings=false){
       submit.disabled=!valid;
       submit.textContent=dirty?'Enregistrer':!row?.queue.length?'Fermer':
         row.queue.length===row.exam.length && row.queue.every((t,i)=>t===row.exam[i])?'Mini-bilan · '+row.queue.length:
-        'Commencer · '+row.queue.length+' séance'+(row.queue.length>1?'s':'');
+        row.queue.length===1?(row.agenda?.catchup.includes(row.queue[0])?'Rattraper':'Commencer')+' · '+row.queue[0].title:
+        'Commencer · '+row.queue.length+' séances';
       return;
     }
     if(type==='words'){
@@ -318,5 +323,20 @@ export function editGoal(st,save,render,settings=false){
   };
   rollDay(st);
   choose(mode);
+  if(mode==='trip' && !settings && !get('.plan-day').hidden){
+    const edit=get('.plan-edit');
+    const title=get('#daily-heading');
+    dialog.classList.add('agenda-only');
+    title.textContent='Mon programme';
+    edit.hidden=false;
+    edit.textContent='Modifier le plan · '+shortDate(current.by);
+    edit.onclick=()=>{
+      dialog.classList.remove('agenda-only');
+      edit.hidden=true;
+      title.textContent='Mon objectif';
+      get('.daily-options').scrollTop=0;
+      get('.goal-method [aria-pressed=true]').focus();
+    };
+  }
   dialog.showModal();
 }

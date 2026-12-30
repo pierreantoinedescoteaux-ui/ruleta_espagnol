@@ -1,12 +1,11 @@
 # Ruleta backlog
 
-**Visual review and integration follow-up · 1.92.1** · [Reference workflow](VISUAL-QA.md). Keep these findings open until corrected and checked in rendered journeys.
+**Visual review and integration follow-up · 1.93.0** · [Results of round two](REVIEW-ROUND-2.md).
 
-- [Independent review](BLIND-REVIEW.md). Prioritize meaningful one-letter contrasts. Test *nosotros* for *nosotras* against a genuine typo, the learner override and the next queue after reload. Explain the added typed check when 0/1 becomes 1/2. Distinguish optional practice after a daily win from work still due. Compare offline sign-in and local practice under connection loss.
+- Check the new [learner decisions](REVIEW-ROUND-2.md) on a phone. Compare offline sign-in and local practice under connection loss. Review more meaning-changing pairs with unambiguous French prompts before extending the subject rule.
 - First visit and shared account link. Compare a short guided first action and skippable slides. The café trial already works. A new profile sees competing starts. The shared link lands inside settings with the page heading offscreen. Establish orientation, local use, optional sign-in and recovery. Keep replay and ordinary resume.
 - [Calendar and shared units](INTEGRATION.md). The full month, selectable dates, completion ticks and eligible task launch exist. Add explicit task-to-unit relationships where valid. Reuse a compact unit component with artwork, a text/icon state and an accessible in-progress cue. Check pending, finished, unavailable and early-completion states. Return to the selected day and keep calendar completion separate from unit credit.
-- A mastered, filtered topic can leave a disabled « Aucun nouveau mot » without a clear next destination. Offer a next action that respects the restriction. Keep opt-in practice. Test with all colours known, a partially known unit and an unfiltered route.
-- Keep the rest of the audit open. Check los/las feedback against the actual tip and two visible queues, explain differing Bronze and word counts, consolidate duplicate practice controls and reduce the filtered-list header. Verify the mixed grammar route, conversation labels and the four-location plaza. Preserve intentional options, visual identity and direct return.
+- Keep the rest of the audit open. Explain differing Bronze and word counts, consolidate duplicate practice controls and reduce the filtered-list header. Verify the mixed grammar route, conversation labels and the four-location plaza. Preserve intentional options, visual identity and direct return.
 
 **R248–251 · Phone and retention checks** · Try the [grammar contrast](GRAMMAR-PATH.md#192--practise-a-decision) on a Pixel, then check the same decision the next day without looking. Record confusing alternatives, false penalties and stale prompts separately. Distinguish the 16 uses absent from the catalogue scan from missing dedicated exercises.
 

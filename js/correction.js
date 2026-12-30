@@ -1,3 +1,4 @@
+import { correctionTip } from './repair-practice.js';
 import { showContrast } from './similar.js';
 import { classify } from './meaning-map.js';
 import { creditForm, acceptedWords, shoesNote, generalShoes } from './accepted-answers.js';
@@ -69,6 +70,16 @@ export function verbContrast(input,expected){
     return 'Llegar = arriver · llevar = porter, apporter';
 }
 
+// Contrast only attested subject pairs. This must not turn every novel
+// spelling or an inflected adjective into an automatic vocabulary miss.
+const groupPronouns=new Map([
+  ['nosotros','nous · groupe masculin ou mixte'],['nosotras','nous · groupe féminin'],
+  ['ellos','ils'],['ellas','elles']
+]);
+function subjectContrast(from,to){
+  if(!groupPronouns.has(from) || !groupPronouns.has(to) || from.slice(0,-2)!==to.slice(0,-2))return;
+  return to+' = '+groupPronouns.get(to)+' · '+from+' = '+groupPronouns.get(from);
+}
 export function compareAnswer(input,expected) {
   // Keep existing accepted variants such as « a dónde » for « adónde ».
   const rating=checkWord(input,{es:expected});
@@ -89,14 +100,15 @@ export function compareAnswer(input,expected) {
 
   // Two different verbs can be one letter apart. Only annotate reviewed
   // pairs in matching forms. Never turn every one-letter typo into a lapse.
-  const contrast=onePair && verbContrast(from.raw,to.raw);
+  const pronoun=onePair && subjectContrast(from.value,to.value);
+  const contrast=pronoun || onePair && verbContrast(from.raw,to.raw);
   const grammar=!!expectedWord && grammarWord(expectedWord);
   if (onePair && kind!=='article') {
     const actual=tokens(from.raw,letters,from.start);
     const model=tokens(to.raw,letters,to.start);
     const diff=difference(actual,model);
     if (!contrast && kind==='mismatch' && !(grammar && grammarWord(from.raw)) && spelling(actual,model,diff)) kind='typo';
-    if (kind==='accent' || kind==='typo' || (!grammar && diff.a===1 && diff.b===1)) {
+    if (kind==='accent' || kind==='typo' || (!grammar && !pronoun && diff.a===1 && diff.b===1)) {
       inputRange=diff.inputRange;
       expectedRange=diff.expectedRange;
     }
@@ -104,7 +116,7 @@ export function compareAnswer(input,expected) {
   const close=kind==='accent' || kind==='article' || kind==='typo' ||
     ((kind==='missing' || kind==='extra') && b.length>=4);
   return {exact:false,status:close?'close':'wrong',kind,message:contrast || messages[kind],
-    inputRange,expectedRange,expectedWord,...grammar && {grammar}};
+    inputRange,expectedRange,expectedWord,...grammar && {grammar},...pronoun && {pronoun:true}};
 }
 
 // Only a missing Spanish acute accent is forgiven. Do not strip ñ, ü,
@@ -292,13 +304,20 @@ export function renderCorrection(parent,input,expected,accepted=false,plan,conte
   highlight(target,expected,ranges.expectedRange);
   block.append(target);
   parent.append(block);
+  const why=!accepted && correctionTip(expected,result);
+  if(why){
+    const tip=document.createElement('p');
+    tip.className='recall-tip';
+    tip.textContent=why;
+    block.append(tip);
+  }
   // Standalone dictionary glosses are unsafe for articles, contractions
   // and clock positions (cuarto can otherwise become a bedroom).
   const slot=timeSpans(context);
   const contextual=result.grammar || (context!==expected ? slot.size>0 :
     tokens(expected,words).some(t=>slot.has(t.start) && t.end>=ranges.expectedRange[0] && t.start<=ranges.expectedRange[1])) ||
     /^(?:y|menos) cuarto[.!?]?$/iu.test(context);
-  if(!contextual && !accepted && !result.exact && !verbContrast(input,expected) && !showContrast(parent,input,expected)){
+  if(!why && !result.pronoun && !contextual && !accepted && !result.exact && !verbContrast(input,expected) && !showContrast(parent,input,expected)){
     const a=tokens(input,words),b=tokens(expected,words),diff=difference(a,b);
     if(diff.a===1 && diff.b===1)showContrast(parent,a[diff.start].raw,b[diff.start].raw);
   }

@@ -60,10 +60,13 @@ export function drawDay(host,st,plan,pace,start){
   host.append(list);
   if(agenda?.late.length){
     const late=node('details','','plan-late');
+    late.open=agenda.late.length<=2;
     late.append(node('summary','À rattraper · '+agenda.late.length));
     for(const x of agenda.late){
       const item=lesson(x,now,agenda,start);
-      item.querySelector('small').prepend(date(x.day)+' · ');
+      const note=item.querySelector('small');
+      if(item.matches('button'))note.textContent=note.textContent.replace('En retard','Rattraper');
+      note.prepend(date(x.day)+' · ');
       late.append(item);
     }
     host.append(late);

@@ -32,6 +32,25 @@ async () => {
   }
   // Report a likely orientation problem even when the button works after scrolling.
   const orient = [];
+  // overflow-wrap can break a word without increasing scrollWidth. Check
+  // rendered lines of individual words, allowing normal multi-line labels.
+  const split=new Set(), range=document.createRange();
+  for(const action of actions){
+    const walker=document.createTreeWalker(action,NodeFilter.SHOW_TEXT);
+    for(let node=walker.nextNode();node;node=walker.nextNode()){
+      if(!visible(node.parentElement))continue;
+      for(const match of node.data.matchAll(/\p{L}{4,}/gu)){
+        const word=match[0],i=match.index;
+        range.setStart(node,i);
+        range.setEnd(node,i+word.length);
+        const lines=Array.from(range.getClientRects()).filter(r=>r.width>1 && r.height>1);
+        if(lines.length>1 && lines.at(-1).top-lines[0].top>3)split.add(word);
+      }
+    }
+  }
+  if(split.size)orient.push('Split word in action · '+[...split].slice(0,3).join(', '));
+  const ready=root.querySelector('.pass-preview .study-ready');
+  if(ready && !visible(ready))orient.push('Study action outside view');
   for (const [selector,task] of [
     ['#cloud-login:not([hidden]) #cloud-google','Account'],
     ['.words-list details','First word'], ['#first-visit .welcome-open','Discovery'],

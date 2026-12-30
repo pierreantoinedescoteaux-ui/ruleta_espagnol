@@ -14,7 +14,7 @@ export function tripEditor(st,dialog,current,update,start){
   const plan=current?.type==='trip'?current:null;
   const get=sel=>root.querySelector(sel);
   root.innerHTML=`
-    <label class="trip-date">Échéance<input type="date" required></label>
+    <label class="trip-date"><span>Échéance<br><b></b></span><input type="date" required></label>
     <div class="trip-today">
       <strong></strong><p></p><small></small>
       <button type="button" class="trip-test"></button>
@@ -71,6 +71,7 @@ export function tripEditor(st,dialog,current,update,start){
   function render(value,row,dirty){
     const test=get('.trip-test'), headline=get('strong'), caption=get('.trip-today p'), detail=get('small');
     const daily=get('.plan-day');
+    get('.trip-date b').textContent=deadline.value?date(deadline.value):'';
     daily.hidden=!row || dirty;
     root.classList.toggle('scheduled',!daily.hidden);
     if(!daily.hidden)drawDay(daily,st,value,row,start);

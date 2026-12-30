@@ -195,7 +195,7 @@ export function passResult(pass,settings){
 
 // The study page is deliberately a separate response-free phase. Mark only
 // the page actually shown. A gloss in someone else's line is not that page.
-export function showStudyPage(parent,pass,st,save,ready,pair,verify=false){
+export function showStudyPage(parent,pass,st,save,ready,pair,verify=false,discover=0){
   const upcoming=pass.cards.slice(pass.cursor);
   if(pair && pass.compared)return false;
   const fresh=pair || upcoming.filter(c=>needsMeaning(st,c) && !knownCombination(st,c)).slice(0,4);
@@ -211,7 +211,9 @@ export function showStudyPage(parent,pass,st,save,ready,pair,verify=false){
     function refresh(){
       const {recallNew,recallKnown,recallMastered}=lessonRecalls(st.settings);
       const tip=document.createElement('strong');
-      tip.textContent='Déjà connu ? Touche le cercle ○';
+      tip.textContent=discover>fresh.length
+        ? fresh.length+' sur '+discover+' à découvrir · déjà connu ? ○'
+        : 'Déjà connu ? Touche le cercle ○';
       label.classList.add('study-hint');
       label.replaceChildren(tip,'Rappels · ○ '+recallNew+' · ✓ '+recallKnown+' · ✓✓ '+recallMastered+' · ∞ 0');
       for(const card of fresh){

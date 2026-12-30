@@ -89,3 +89,14 @@
 #goal-trip::first-line{font-size:15px;font-weight:900;color:var(--ink)}
 .trip-extension{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 .trip-extension p{font-size:15px;line-height:1.35}
+
+.daily-editor.agenda-only .goal-method,
+.daily-editor.agenda-only .trip>.trip-date,
+.daily-editor.agenda-only .trip>details {display:none}
+.daily-editor .plan-edit:not([hidden]) {width:100%;font-size:14px;padding:8px;color:var(--teal-ink);background:var(--card)}
+
+.trip-today strong{display:block;text-wrap:balance}
+@media(max-width:370px){
+  .daily-editor .trip.scheduled .trip-today strong{font-size:16px}
+}
+.daily-editor footer .big{font-size:18px;line-height:1.15;min-height:50px;height:auto;text-wrap:balance}

@@ -139,6 +139,14 @@ export function shelfPlan(rows,settings){
   const pick=hasWork(recent) && !recent.cooling ? recent : firstShelf(scoped) || recent || scoped[0];
   return {include,exclude,scoped,pick};
 }
+// When a selection runs out, offer the next eligible shelf in path order.
+// Taking this one session never resets a learner's saved filters.
+export function nextShelf(rows,pick,exclude){
+  const at=rows.indexOf(pick);
+  if(at<0)return;
+  const options=rows.slice(at+1).concat(rows.slice(0,at));
+  return options.find(row=>!exclude.includes(row.id) && !row.cooling && hasWork(row));
+}
 export function shelfCounts(rows,inventory){
   const keys=new Set(rows.flatMap(r=>r.words.map(c=>keyFor(c.source || c))));
   const entries=inventory.filter(r=>keys.has(keyFor(r.card)));
@@ -162,6 +170,7 @@ export function openWordHome(st,save,memory){
         <select id="word-unit" aria-label="Thèmes"><option value="">Thèmes</option></select>
       </div>
       <button class="quiz-next word-fast" data-advance="off">Apprendre</button>
+      <button class="word-fresh" hidden></button>
       <button class="word-review">Réviser</button>
     </section>
     <details class="word-more pick-tools">
@@ -193,13 +202,13 @@ export function openWordHome(st,save,memory){
   const back=()=>openWordHome(st,save,memory);
   const open=run=>()=>{dialog.close();run()};
   const guided=row=>openTopicById(row.id,st,save,{guided:true,back});
-  function express(row,mode){
+  function express(row,mode,freshOnly=false){
     const {topic}=topicEntry(row.id,st);
     const talk=dialogueList(topic,progression(topic,st)).length>0;
     const learn=mode==='learn';
-    const cards=learn?[...row.pending,...row.start]:row.fresh.length?row.fresh:row.pending;
+    const cards=freshOnly?row.fresh:learn?[...row.pending,...row.start]:row.fresh.length?row.fresh:row.pending;
     const later=learn?newTargets(st,row.words).filter(c=>!cards.includes(c)):[];
-    openExpress(cards,mode,st,save,{later,id:row.id,title:row.title,back,talk,guided:()=>guided(row),
+    openExpress(cards,mode,st,save,{later,discover:freshOnly?cards.length+later.length:0,id:row.id,title:row.title,back,talk,guided:()=>guided(row),
       onward(add,mode,afterMiss=false){
         const shelves=wordShelves(st);
         if(!learn)for(const r of shelves)r.pending=[];
@@ -228,7 +237,7 @@ export function openWordHome(st,save,memory){
     get('.word-chapters').append(button);
   }
   function draw(){
-    const {pick,scoped}=shelfPlan(rows,st.settings);
+    const {pick,scoped,exclude}=shelfPlan(rows,st.settings);
     const counts=shelfCounts(filter.active()?scoped:[{words:inventory.map(r=>r.card).filter(goalWord)}],inventory);
     get('.word-totals b').textContent=counts.seen+' / '+counts.total;
     get('.word-strong').textContent=counts.secure+(counts.secure===1?' solide':' solides');
@@ -241,10 +250,20 @@ export function openWordHome(st,save,memory){
     const themeButton=get('.word-heading .verb-select');
     themeButton.textContent=filter.active()?'Thèmes · '+scoped.length:'Thèmes';
     themeButton.setAttribute('aria-label','Filtrer les thèmes · '+scoped.length);
-    fast.disabled=!hasWork(pick);
+    const pending=pick?.pending.length, fresh=pick?newTargets(st,pick.words).length:0;
+    const next=!hasWork(pick) && nextShelf(rows,pick,exclude);
+    const discover='Découvrir · '+fresh+(fresh===1?' mot':' mots');
+    const freshButton=get('.word-fresh');
+    freshButton.hidden=!(pending && fresh);
+    freshButton.textContent=discover;
+    freshButton.onclick=open(()=>express(pick,'learn',true));
     get('.word-quiz').disabled=get('.word-recall').disabled=!hasWork(pick);
     current.disabled=get('.word-guided').disabled=!pick;
-    fast.textContent=fast.disabled?'Aucun nouveau mot':pick.pending.length?'Continuer':'Apprendre';
+    fast.disabled=false;
+    fast.textContent=pending?'Continuer · mixte':fresh?discover:
+      next?'Suite · '+next.title:'Choisir un thème';
+    fast.onclick=hasWork(pick)?open(()=>express(pick,'learn')):
+      next?open(()=>express(next,'learn')):()=>themeButton.click();
     if(pick){
       current.onclick=open(()=>{
         const home=openTopicById(pick.id,st,save);
@@ -252,7 +271,6 @@ export function openWordHome(st,save,memory){
         home.querySelector('header [aria-label="Fermer"]').onclick=leave;
         home.addEventListener('cancel',e=>{e.preventDefault();leave()});
       });
-      fast.onclick=open(()=>express(pick,'learn'));
       get('.word-quiz').onclick=open(()=>express(pick,'words'));
       get('.word-recall').onclick=open(()=>express(pick,'recall'));
       get('.word-guided').onclick=open(()=>guided(pick));

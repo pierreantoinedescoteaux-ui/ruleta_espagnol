@@ -43,7 +43,7 @@ export function openRepairs(st,persist,rows=st.repairs) {
 
 // Limit the shortcut to repairs from this series, even when older rows are
 // in Mes erreurs. Re-check after closing a partial drill or an interruption.
-export function repairButton(parent,st,persist,batch){
+export function repairButton(parent,st,persist,batch,onEmpty){
   if(!batch.size)return;
   const pending=()=>st.repairs.filter(row=>batch.has(row));
   const button=document.createElement('button');
@@ -51,8 +51,8 @@ export function repairButton(parent,st,persist,batch){
   button.type='button';
   function refresh(){
     const count=pending().length;
-    if(count)button.textContent='Phrases à revoir · '+count;
-    else button.remove();
+    if(count)button.textContent=count===1?'Réessayer en contexte':'Réessayer en contexte · '+count;
+    else {button.remove();onEmpty?.()}
   }
   button.onclick=()=>openRepairs(st,persist,pending())?.addEventListener('close',refresh,{once:true});
   parent.append(button);
@@ -107,14 +107,20 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
     if (!card) {
       heading(repair?'Bilan':'Sans indice',correct+' / '+queue.length);
       scoreDetails(body.querySelector('h2'),again.map(item=>repair?{es:item.example,fr:item.translation}:item));
-      repairButton(body,st,persist,phrases);
+      const weak=again.length && reviewFirst(correct,queue.length,st.settings.paceBand);
+      const end=document.createElement('button');
+      end.type='button';
+      end.textContent='Terminer';
+      end.className=weak?'quiz-back':'quiz-next';
+      end.onclick=()=>modal.close();
+      repairButton(body,st,persist,phrases,()=>{if(!weak)end.className='quiz-next'});
+      const retry=body.querySelector('.review-phrases');
       if (again.length || correct<queue.length) {
-        add(body,'p',repair ? 'Encore à revoir' : phrases.size?'Revois le mot manquant.':'À reprendre dans 10 minutes');
+        if(!retry)add(body,'p',repair ? 'Encore à revoir':'À reprendre dans 10 minutes');
       } else if(!phrases.size) {
         add(body,'p',repair ? '¡Bravo! · Série réussie' : 'Bravo ! Les mots réussis reviendront à intervalles espacés.');
         sfx.fanfare();
       }
-      const weak=again.length && reviewFirst(correct,queue.length,st.settings.paceBand);
       if(weak)add(body,'button','Revoir mes erreurs · '+again.length,'quiz-next').onclick=()=>{
         const failed=again.splice(0);
         replay=true;
@@ -124,7 +130,11 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
         bar.max=queue.length;
         next();
       };
-      add(body,'button','Terminer',weak?'quiz-back':'quiz-next').onclick = () => modal.close();
+      if(retry && !weak){
+        retry.className='quiz-next review-phrases';
+        end.className='quiz-back';
+      }
+      body.append(end);
       return;
     }
     // Pre-translation saves can lack a reliable meaning. Teach the
@@ -240,7 +250,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
         if (sample.example) add(feedback,'p',sample.example).lang = 'es';
         if (!repair && sample.translation) add(feedback,'p',sample.translation);
       }
-      if (card.tip && (repair || !exact) && !other) add(feedback,'p',card.tip,'recall-tip');
+      if (card.tip && (repair || !exact) && !other && !feedback.querySelector('.recall-tip')) add(feedback,'p',card.tip,'recall-tip');
       if (hasVoice()) add(feedback,'button','Écouter').onclick = () => speak(cue?.full || [card.es,sample.example].filter(Boolean),st.settings.rate);
       if(!repair && !card.contextOnly) feedback.append(starButton(card));
       if(result.note)add(feedback,'p',result.note);
@@ -275,7 +285,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       const text = field.value.trim();
       if(!text)return;
       const result=rate(text);
-      if(!repair && !result.right && result.scope!=='other' && (result.comparison?.kind==='typo' ||
+      if(!repair && !result.right && result.scope!=='other' && (result.comparison?.kind==='typo' || result.comparison?.pronoun ||
           result.example && (result.uncertain || result.parts?.changes.some(p=>p.form)))){
         stop();
         form.hidden=true;

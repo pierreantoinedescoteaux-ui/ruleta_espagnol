@@ -10,19 +10,29 @@ export function validRepairs(rows) {
     row.cue.split('___').length === 2 && /[\p{L}\p{N}]/u.test(row.cue));
 }
 
-export function queueRepair(st, expected, result, french, batch) {
-  if (!Array.isArray(st?.repairs) || !result?.expectedWord || result.exact) return false;
+// Both the immediate explanation and the delayed repair use the same
+// authored position, even when only one letter was highlighted.
+export function repairSlot(expected,result){
+  if(!result?.expectedWord || result.exact)return;
   // For a spelling slip the highlighted range can be a single letter or
   // even an insertion point. Expand that range to the entire token.
   const [start,end] = result.expectedRange;
   const word = Array.from(expected.matchAll(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu))
     .find(m => m.index <= start && m.index+m[0].length >= end && m[0] === result.expectedWord);
-  if (!word) return false;
+  if (!word) return;
   const target = word[0];
   const cue = expected.slice(0,word.index)+'___'+expected.slice(word.index+target.length);
+  return {target,cue};
+}
+
+export function queueRepair(st, expected, result, french, batch) {
+  if(!Array.isArray(st?.repairs))return false;
+  const slot=repairSlot(expected,result);
+  if(!slot)return false;
+  const {target,cue}=slot;
   // Vocabulary review already knows the meaning and checks the article.
   // Never turn a lone noun into an impossible prompt like « la ___ ».
-  if (word.index!==0 && /^(?:el|la|los|las|un|una|unos|unas)\s+[\p{L}\p{M}\p{N}]+[.!?]?$/iu.test(expected.trim()))return false;
+  if (!cue.startsWith('___') && /^(?:el|la|los|las|un|una|unos|unas)\s+[\p{L}\p{M}\p{N}]+[.!?]?$/iu.test(expected.trim()))return false;
   const fr=french?.trim();
   const row=fr ? {target,cue,fr} : {target,cue};
   if (!validRepairs([row])) return false;
@@ -39,3 +49,14 @@ export function queueRepair(st, expected, result, french, batch) {
 
 
 export const repairModel = row=>row.cue.replace('___',row.target);
+
+// Link only complete tokens spanning the repair position. Display only.
+export function sharedExpression(es,row){
+  const tokens=s=>s.normalize('NFC').toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+  const phrase=tokens(es),model=tokens(repairModel(row));
+  const at=tokens(row.cue.split('___')[0]).length;
+  for(let i=Math.max(0,at-phrase.length+1);i<=at;i++){
+    if(phrase.every((w,j)=>model[i+j]===w))return true;
+  }
+  return false;
+}

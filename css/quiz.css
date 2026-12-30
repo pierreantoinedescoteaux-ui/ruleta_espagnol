@@ -67,4 +67,5 @@
 .lex-quiz .quiz-panel p { margin: 6px 0 }
 .lex-quiz .quiz-panel strong { display: block; margin-top: 10px; color: var(--teal) }
 .lex-quiz .quiz-next { width: 100%; margin-top: 16px; background: var(--sun); color: var(--plum) }
+.lex-quiz .quiz-back.review-phrases {background:#d8f2eb;color:#07584e;border:1px solid #83c6bb}
 .lex-quiz .quiz-back { width: 100%; background: transparent; color: var(--plum) }
