@@ -1,3 +1,4 @@
+import { grammarAttempt } from './grammar-evidence.js';
 import { grammarMiss } from './repair-practice.js';
 import { gradeComponent } from './part-practice.js';
 import { rememberChoice } from './similar.js';
@@ -65,6 +66,7 @@ export function placementPlan(pack,st,progress,random=Math.random) {
     // An unconfirmed transcript or another valid translation is ungraded.
     if(!right && (spoken || (text && cards.some(c=>clean(c.fr)===clean(card.fr) && checkWord(text,c)==='exact'))))return;
     if(text.trim())countPractice(st);
+    if(!choice && !assisted)grammarAttempt(st,{type:'recall',card},assessment);
     if(!choice && !assisted && !spoken && text){
       grammarMiss(st,{type:'recall',card},assessment,repairs);
       if(gradeComponent(st,card,assessment,undefined,repairs)){

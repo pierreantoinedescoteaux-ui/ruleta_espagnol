@@ -1,3 +1,5 @@
+import { grammarWeights } from './grammar-evidence.js';
+import { hasGrammarFocus } from './grammar-memory.js';
 // Project an existing topic onto one book, a practice bookmark and a catalogue
 // of actual playable conversations. The book never changes membership or scores.
 import { keyFor } from './stars.js';
@@ -70,6 +72,13 @@ export function dialogueSuggestion(st,defs,level){
 function randomStream(state){
   return ()=>((state=(Math.imul(1664525,state)+1013904223)>>>0)/4294967296);
 }
+function openingGaps(st,turn){
+  const options=turn.target==null?turn.options:[turn.options[turn.target]];
+  return Math.min(...options.map(line=>{
+    const cards=sentenceCards(st,line.es);
+    return cards.length?cards.filter(c=>needsMeaning(st,c)).length:Infinity;
+  }));
+}
 // Older authored branches have no named slots. Try at most three legal
 // openings and favour a reply with fewer unfamiliar meanings. Draw only
 // when starting. Resume must use the original seed even as evidence grows.
@@ -77,17 +86,13 @@ export function dialogueOpening(st,generate,previousSeed,random=Math.random){
   const build=seed=>prepareExchange(generate,randomStream(seed));
   if(previousSeed!=null)return {...build(previousSeed),seed:previousSeed};
   let best=[];
-  const history=Object.keys(st.evidence || {}).length || Object.keys(st.wordReview || {}).length;
+  const history=Object.keys(st.evidence || {}).length || Object.keys(st.wordReview || {}).length || hasGrammarFocus(st);
   for(let i=0;i<3;i++){
     const seed=Math.floor(random()*4294967296);
     const prepared=build(seed);
     const {turn}=prepared.scene;
     if(!turn?.options?.length)return {...prepared,seed};
-    const options=turn.target==null?turn.options:[turn.options[turn.target]];
-    const gaps=Math.min(...options.map(line=>{
-      const cards=sentenceCards(st,line.es);
-      return cards.length?cards.filter(c=>needsMeaning(st,c)).length:Infinity;
-    }));
+    const gaps=openingGaps(st,turn);
     if(!best.length || gaps<best[0].gaps)best=[];
     if(!best.length || gaps===best[0].gaps)best.push({...prepared,seed,gaps});
     if(!gaps && !history)break;
@@ -96,13 +101,29 @@ export function dialogueOpening(st,generate,previousSeed,random=Math.random){
   // intersection excludes partner cues, distractors and branch-only text.
   // Keep the first random draw on equal weight. Never reroll a saved seed.
   if(best.length===1 || !history)return best[0];
-  const groups=best.map(({scene})=>scene.requirements.lines.flatMap(line=>sentenceCards(st,line.es)));
-  const weights=contextWeights(st,groups);
+  const lines=best.map(({scene})=>scene.requirements.lines);
+  const groups=lines.map(group=>group.flatMap(line=>sentenceCards(st,line.es)));
+  const weights=grammarWeights(st,contextWeights(st,groups),lines);
   return best[weights.indexOf(Math.max(...weights))];
 }
 function draw(st,def,sequence,restore,random=Math.random){
   const previous=previousDraw(st,def);
-  if(def.steps)return generateScenario(def,{previous,indices:restore || def.forced,random,weight:(es,fr)=>scenarioWeight(st,es,fr)});
+  if(def.steps){
+    const indices=restore || def.forced;
+    const make=()=>generateScenario(def,{previous,indices,random,weight:(es,fr)=>scenarioWeight(st,es,fr)});
+    const first=make();
+    if(indices || !hasGrammarFocus(st))return first;
+    // Named slots can belong to either speaker. Only compare the rendered
+    // learner lines, excluding shared preparation terms. Spend at most one
+    // extra draw and never increase the unfamiliar opening vocabulary.
+    const second=make();
+    const lines=[first,second].map(scene=>{
+      const all=scene.requirements.lines;
+      return def.sharedTerms?.length ? all.slice(0,-def.sharedTerms.length) : all;
+    });
+    const [a,b]=grammarWeights(st,[0,0],lines);
+    return b>a && openingGaps(st,second.turn)<=openingGaps(st,first.turn) ? second : first;
+  }
   const indices=restore?{...restore}:{sequence};
   const n=indices.sequence,level=def.level;
   const generate=random=>def.role

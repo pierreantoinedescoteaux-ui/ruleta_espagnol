@@ -1,3 +1,6 @@
+import {decisionFor} from './grammar-context.js';
+import {drillExchange,drillTurn} from './grammar-drills.js';
+import {noteRule} from './grammar-memory.js';
 // Evidence belongs to one transfer task, independent of vocabulary and XP.
 import { checkWord, evidenceFor, reviewPriority } from './review.js';
 import { paceBounds, pref, canOfferGrammarBonus } from './learning-policy.js';
@@ -10,6 +13,8 @@ export function validRules(map){
   return record(map) && Object.entries(map).every(([id,entries])=>safe(id) && record(entries) &&
     Object.entries(entries).every(([key,v])=>safe(key) && record(v) &&
       ['tries','guided','solo','written','misses'].every(k=>Number.isSafeInteger(v[k]) && v[k]>=0) &&
+      (v.date===undefined || typeof v.date==='string' && /^\d{4}-\d{2}-\d{2}$/.test(v.date)) &&
+      (v.recent===undefined || Array.isArray(v.recent) && v.recent.length<=12 && v.recent.every(n=>Number.isInteger(n) && n>=0 && n<=4294967295)) &&
       (v.scaffold===undefined || typeof v.scaffold==='boolean') &&
       (v.window===undefined || typeof v.window==='string' && /^[01]{1,5}$/.test(v.window)) &&
       typeof v.weak==='boolean' && Array.isArray(v.days) && v.days.length<=2 &&
@@ -46,11 +51,12 @@ export function conversationTask(st,lesson,day){
   if(day && row?.solo && !row.weak && row.days.some(d=>d<day))return exchangeFor(lesson,'later');
   return first;
 }
-export function finalExchange(st,round,independent,day){
+export function finalExchange(st,round,independent,day,scope){
   const band=st.settings?.paceBand;
   if(!allowBonus(st.settings) || round.some(t=>t.retry || t.item.partner) || independent.length<2)return;
   const [low]=paceBounds(band);
   if(100*independent.length<low*round.filter(t=>!t.guided).length)return;
+  if(scope)return drillExchange(st,round,scope,day);
   const options=[...new Set(independent.filter(adaptiveRule))].map(l=>conversationTask(st,l,day)).filter(Boolean);
   const score=({item,lesson})=>{
     const row=st.ruleProgress?.[lesson.id]?.[item.id];
@@ -75,6 +81,14 @@ export function grammarTurn(st,task){
   const adapt=band!=='off' && !retry;
   // A successful guided answer always gets a chance to transfer.
   const lastGuided=Object.values(rows || {}).some(row=>row.scaffold);
+  // Evidence from another unit can replace the first guided model and
+  // accelerate a simple form. Preserve this lesson’s own recent failures.
+  const shared=st.ruleProgress?.uses?.[decisionFor(lesson,item)];
+  if(adapt && support==='auto' && shared && !rows?.[item.id] &&
+    !recent){
+    if(shared.weak)return drillTurn(st,{...task,guided:false});
+    if(shared.solo && pref(st.settings,'grammarFast'))return drillTurn(st,{...task,guided:false});
+  }
   if(support==='auto' && (guided || (adapt && (recent.length===5 && pct<low || recent.length<5 && recent.endsWith('00')) && !lastGuided)))return {stage:'choice',item};
   if(adapt && recent.length>=3 && pct>high && !rows[item.id]?.weak){
     return {stage:'phrase',item:{...item,...item.transfer}};
@@ -98,6 +112,7 @@ export function assessRule(item,input,spoken=false) {
 }
 
 export function registerRule(st,{lesson,item},result,{aided=false,spoken=false,day}) {
+  noteRule(st,lesson,item,result==='exact',{day,aided});
   const rows=((st.ruleProgress??={})[lesson.id]??={});
   const v=rows[item.id]??={tries:0,guided:0,solo:0,written:0,misses:0,weak:false,days:[]};
   if(adaptiveRule(lesson)){
@@ -172,7 +187,10 @@ export function ruleRound(st,lesson,rand=Math.random,size=5) {
   while(order.length<size && items.length){
     const index=order.length;
     let pool=prefer(items,i=>!i.base || !order.some(t=>t.item.base===i.base));
-    if(!index)pool=prefer(pool,i=>rows[i.id]?.weak);
+    if(!index){
+      pool=prefer(pool,i=>rows[i.id]?.weak);
+      if(adaptiveRule(lesson))pool=prefer(pool,i=>st.ruleProgress?.uses?.[decisionFor(lesson,i)]?.weak);
+    }
     const least=attempts(pool[0]);
     pool=pool.filter(i=>attempts(i)===least);
     const kind=index===boundary && !order.some(t=>t.item.kind==='limit')?'limit':'regular';

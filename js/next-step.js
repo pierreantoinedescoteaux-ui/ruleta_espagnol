@@ -6,6 +6,7 @@ import { progression } from './levels.js';
 import { keyFor } from './stars.js';
 import { evidenceFor, reviewDate } from './review.js';
 import { lessons } from './rule-data.js';
+import { drillGroup } from './grammar-drills.js';
 import { ruleGroups } from './rule-engine.js';
 
 // Early guided passes used the ordinary topic bookmark for their dialogue.
@@ -85,7 +86,7 @@ export function rulePlan(goal){
   if(goal.mixed===true)return {title:'Règles mélangées'};
   const lesson=lessons.find(l=>l.id===goal.lesson);
   if(lesson)return {lesson,title:lesson.short || lesson.title};
-  const group=ruleGroups.find(g=>g.id===goal.group);
+  const group=ruleGroups.find(g=>g.id===goal.group) || drillGroup(goal.group);
   if(group)return {group,title:group.title};
 }
 

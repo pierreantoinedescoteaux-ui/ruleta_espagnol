@@ -1,3 +1,5 @@
+import { grammarWeights } from './grammar-evidence.js';
+import { hasGrammarFocus } from './grammar-memory.js';
 import { pref, paceBounds } from './learning-policy.js';
 // One scheduler per open topic. Only record() writes to learner state.
 // Recognition / recall and conjugation grades still belong to review and store.
@@ -282,13 +284,11 @@ export function createFlow(id, st, options={}, customPack=null) {
     const roll=random();
     let row=candidates[Math.floor(roll*candidates.length)];
     if(type==='full' && candidates.length>1 && !privateCard(card) &&
-        (Object.keys(st.evidence || {}).length || Object.keys(st.wordReview || {}).length)){
+        (Object.keys(st.evidence || {}).length || Object.keys(st.wordReview || {}).length || hasGrammarFocus(st))){
       const focus=keyFor(card.source || card);
-      const groups=candidates.map(original=>{
-        const {es,support}=vary(original);
-        return sentenceCards(st,es,{support}).filter(c=>keyFor(c)!==focus);
-      });
-      const weights=contextWeights(st,groups);
+      const lines=candidates.map(vary);
+      const groups=lines.map(({es,support})=>sentenceCards(st,es,{support}).filter(c=>keyFor(c)!==focus));
+      const weights=grammarWeights(st,contextWeights(st,groups),lines.map(line=>[line]));
       if(weights.some(w=>w!==weights[0])){
         let pick=roll*weights.reduce((a,b)=>a+b,0);
         row=candidates.find((_,i)=>(pick-=weights[i])<0) || candidates.at(-1);

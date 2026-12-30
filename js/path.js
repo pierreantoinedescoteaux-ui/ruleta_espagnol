@@ -1,3 +1,4 @@
+import { observeGrammar } from './grammar-memory.js';
 // Curated frames. Each pair of columns can be recombined without changing
 // the other column's agreement, intent or French meaning.
 import { uniqueCards } from './catalog.js';
@@ -114,6 +115,7 @@ export function advancePath(st,pos,turn,cycle,solo,solution){
   const accepted=tokens(line);
   const targets=[...new Map(task.cards.filter(c=>accepted.includes(tokens(c.es))).map(c=>[keyFor(c),c])).values()];
   countPractice(st);
+  if(solo && solution)observeGrammar(st,line,solution);
   observeSentence(st,line,{kind:solo?'context':'guided',targets});
   // The sentence already counted each target once. Only schedule it here.
   if(solo)for(const card of targets)recordWord(st,card,'recalled',Date.now(),null);

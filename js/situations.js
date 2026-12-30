@@ -94,7 +94,7 @@ export function venueReview(row, full) {
 export function assessPhrase(text,row,full,st){
   const words=text.trim().split(/\s+/u);
   const sentence=full || words.length>row.form.split(' ').length;
-  const task={type:sentence?'full':'gap',row,produced:true};
+  const task={type:sentence?'full':'gap',row,produced:true,visibleGap:!full};
   const result=assessTurn(task,text,st);
   // A venue asks for a specific object. If only its final word differs,
   // revisit that slot without penalizing a possible synonym or grading

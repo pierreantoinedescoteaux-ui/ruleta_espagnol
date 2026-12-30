@@ -1,3 +1,4 @@
+import { grammarAttempt, grammarGap } from './grammar-evidence.js';
 import { scoreDetails } from './bilan.js';
 import { rememberChoice } from './similar.js';
 import { reviewAnswer } from './answer-parts.js';
@@ -71,7 +72,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
   const bar = modal.querySelector('progress');
   bar.max = queue.length;
   bar.value = 0;
-  let stop, correct = 0, helped = false;
+  let stop, correct = 0, helped = false, replay=false;
   modal.addEventListener('studyhelp',()=>{helped=true});
   const again = [];
   const phrases=new Set();
@@ -116,6 +117,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
       const weak=again.length && reviewFirst(correct,queue.length,st.settings.paceBand);
       if(weak)add(body,'button','Revoir mes erreurs · '+again.length,'quiz-next').onclick=()=>{
         const failed=again.splice(0);
+        replay=true;
         const retry=repair && retryRepairs(st,failed);
         queue.splice(0,queue.length,...(retry?.length?retry:failed));
         correct=bar.value=0;
@@ -167,7 +169,7 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
     submit.type = 'submit';
     helped=false;
     let answered=false;
-    const task={type:'recall',card};
+    const task={type:'recall',card,grammarRetry:replay};
     const prompt=body.querySelector(repair?'.repair-meaning':'h2');
     if(prompt)promptGloss(prompt,repair?card.example:cue.full || card.es,{card,onHelp:hit=>{
       if(!answered && (repair || promptHelp(st,persist,task,hit)))helped=true;
@@ -191,6 +193,10 @@ export function openRecall(st, persist, cards, repair = false, onAttempt, limit 
         if ((right || other) && !helped) correct++;
         else if(!other && !amber)again.push(card);
         if (text.trim()) countPractice(st);
+        if(!helped && !self && !studied && !replay){
+          if(repair)grammarGap(st,card.example,card.cue,text);
+          else grammarAttempt(st,task,result);
+        }
         if(!repair && !helped && !self)grammarMiss(st,task,result,phrases);
         if(other){
           queueRepair(st,other.expected,other.comparison,card.translation,phrases);

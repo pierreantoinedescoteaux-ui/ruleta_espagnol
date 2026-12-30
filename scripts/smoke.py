@@ -7087,7 +7087,87 @@ def account_link(page,url):
     assert not requests
 
 
-CHECKS = [account_link, precise_repairs, city_dialogues, decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+def grammar_families(page,url):
+    page.set_viewport_size({'width':412,'height':915})
+    page.goto(url)
+    page.evaluate("""localStorage['ruleta.v1']=JSON.stringify({settings:{
+        autoMic:false,autoplay:false,sound:false,advanceSeconds:0}})""")
+    page.reload()
+    more_activities(page)
+    page.click('#rules-open')
+    page.click('.rule-family[data-group=usage]')
+    room=page.locator('.rule-room')
+    assert room.locator('.decision-card').count()==2
+    assert room.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+    room.locator('.rule-filter').fill('aller au')
+    room.locator('[data-drill=destination-al]').click()
+    assert '___' in room.locator('.rule-question').inner_text()
+    room.get_by_role('button',name='al',exact=True).click()
+    room.locator('.quiz-next').click()
+    before=room.locator('.rule-question').inner_text()
+    page.reload()
+    more_activities(page)
+    page.click('#rules-open')
+    room.locator('.rule-practice').click()
+    assert before==room.locator('.rule-question').inner_text()
+    def answer():
+        es=page.evaluate("""async()=>{
+          const {pendingRules}=await import('./js/rule-session.js')
+          const s=pendingRules(JSON.parse(localStorage['ruleta.v1']).settings)
+          return s.round[s.position].item.es
+        }""")
+        room.locator('.rule-form input').fill(es)
+        room.locator('.rule-check').click()
+        assert 'À retenir' not in room.inner_text()
+        room.locator('.quiz-next').click()
+    for _ in range(4):
+        answer()
+    assert room.locator('[data-stage=exchange]').is_visible()
+    answer()
+    assert '5 / 5' in room.inner_text()
+    room.get_by_text('Choisir une famille').click()
+    room.locator('[data-drill=duo]').click()
+    assert room.locator('.rule-progress').get_attribute('max')=='8'
+    assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).ruleProgress.uses['destination-al'].solo")>=2
+
+
+def grammar_in_lesson(page,url):
+    page.goto(url)
+    page.evaluate("""async()=>{
+      const {load}=await import('./js/store.js')
+      const {noteUse}=await import('./js/grammar-memory.js')
+      const {skillKeys}=await import('./js/grammar-drills.js')
+      const st=load()
+      Object.assign(st.settings,{autoMic:false,autoplay:false,sound:false,advanceSeconds:0})
+      for(const k of skillKeys)noteUse(st,k,'Autre exemple.',false)
+      localStorage['ruleta.v1']=JSON.stringify(st)
+    }""")
+    page.reload()
+    page.click('#free-topics [data-free=run]')
+    page.click('.lobby-start')
+    meanings={}
+    for _ in range(9):
+        if page.is_visible('.rule-room'):break
+        if page.is_visible('.pass-preview'):study_lesson(page,meanings)
+        if page.is_visible('.rule-room'):break
+        answer_lesson(page,meanings)
+    room=page.locator('.rule-room')
+    assert 'Défi bonus' in room.inner_text(),page.inner_text('body')[-300:]
+    state="JSON.parse(localStorage['ruleta.v1'])"
+    before=page.evaluate(state)
+    assert len(before['settings']['activePasses']['run']['decisions'])==1
+    room.locator('.rule-pass').click()
+    room.get_by_text('Reprendre les mots').click()
+    page.wait_for_selector('.free-round h2')
+    after=page.evaluate(state)
+    for key in ['items','wordReview','xp']:
+        assert after[key]==before[key],key
+    assert after['settings']['lastGoal']==before['settings']['lastGoal']
+    assert after['settings']['activePasses']['run']['cursor']==before['settings']['activePasses']['run']['cursor']
+    assert not page.is_visible('.rule-room')
+
+
+CHECKS = [grammar_families, grammar_in_lesson, account_link, precise_repairs, city_dialogues, decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

@@ -1,3 +1,6 @@
+import { embeddedItem } from './grammar-drills.js';
+import { openRules } from './rules.js';
+import { pref as learningPref } from './learning-policy.js';
 import { pathOptions, unitPath } from './unit-path.js';
 import { scoreDetails, tierLabels, medalMoment, foldActions } from './bilan.js';
 import { tourLane, tourTicket } from './chiva.js';
@@ -1248,6 +1251,23 @@ export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
         task=undefined;
         showProgress();
         return;
+      }
+      // Borrow one decision from a sentence in this lesson. No vocabulary
+      // turn is consumed. Returning or dismissing resumes the same word.
+      if(group?.rolling && !manual && !pack.reviewOnly && !pack.flags &&
+         group.cursor>=4){
+        const seen=new Set(group.decisions || []);
+        if(seen.size<learningPref(st.settings,'grammarInsert') && group.cursor>=4*(1+seen.size)){
+          const item=embeddedItem(st,[...group.history.last.keys()],seen);
+          if(item){
+            group.decisions=[...seen,item.key];
+            savePass(st,id,group);
+            task=undefined;
+            showProgress();
+            openRules(st,save,null,null,null,{item,done:()=>{if(dialog.open)ask()}});
+            return;
+          }
+        }
       }
       const stage=lesson.stage(next);
       const type=stage==='quiz'?'words':'recall';

@@ -129,3 +129,24 @@
 .rule-room .rule-heading h2{text-wrap:balance;line-height:1.12}
 .rule-room .rule-more .quiz-back{width:100%;margin:4px 0}
 .rule-room .rule-heading{display:flow-root}
+
+/* Keep the two most common contrasts in reach. Individual decisions and
+   their scores stay behind one disclosure, including on narrow phones. */
+.decision-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}
+.rule-room .decision-card{display:grid;gap:5px;padding:12px 6px;border-radius:16px;justify-items:center;font:800 clamp(14px,4vw,18px)/1.2 Nunito,sans-serif;background:#c9f1e6;color:#005b51}
+.rule-room .decision-card + .decision-card{background:#e9e0ff;color:#482e61}
+.decision-card small{font-size:12px}
+.decision-progress{width:86%;height:7px;accent-color:currentColor}
+.decision-progress::-webkit-progress-bar{background:#ffffffb3;border-radius:6px}
+.decision-progress::-webkit-progress-value{background:currentColor;border-radius:6px}
+.rule-room .decision-detail{margin-bottom:14px}
+.rule-room .decision-title,.rule-room .decision-line{width:100%;min-height:46px;text-align:left;padding:8px 10px;line-height:1.25;font-size:15px;color:var(--plum);background:#fff;box-shadow:none}
+.rule-room .decision-title{background:#cfefe6;color:#00564c;margin-top:8px}
+.rule-room .decision-line{display:flex;align-items:center;justify-content:space-between;gap:6px;border-radius:0;border-bottom:1px solid #ede1d3}
+.rule-room .decision-line b{white-space:nowrap}
+.decision-line.is-weak b{color:#a62649}
+.decision-line.is-weak span:before{content:'↻ ';color:#a62649}
+.decision-menu [hidden]{display:none}
+.rule-room .rule-question.sentence{font-size:23px}
+.rule-room .decision-all{width:100%;margin:2px 0}
+.decision-menu .grammar-mix{margin-top:3px}

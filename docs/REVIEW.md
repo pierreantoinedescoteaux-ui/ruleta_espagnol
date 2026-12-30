@@ -472,3 +472,10 @@ Each request counts once. Live means available in the installed release. Preview
 ## Google account pilot · R247 · 1.91.0 · phone review pending
 
 - **R247 · Preview · Join or wait** — On a clean device, open [Compte et sauvegarde](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/#compte). Try Google sign-in. Identify the account before choosing whether to back up. With a full cohort use a test server to verify the waiting position and the link to continue locally. No real test registration is needed to open this screen.
+
+## Grammar in context · 1.92.0
+
+- **R248 · Preview · Practise confusable forms** — Règles → Grammaire en phrase offers determiners, prepositions, both or the full mix. Open Mes acquis par usage and pick Al to practise both destinations and contrasting decisions, then resume the interrupted round.
+- **R249 · Preview · One score per use** — Check the difference between going to a place, being there and seeing a person. An independent reply anywhere can count for a recognized use. A revealed answer or its immediate copy cannot.
+- **R250 · Preview · Grammar inside ordinary practice** — A weak article or preposition can return inside a relevant guided word lesson. Check that dismissing the challenge and answering it each return to the same word count. Settings can change or disable these prompts.
+- **R251 · Preview · Adaptive grammar transfer** — Recall an easy form correctly, then supply the larger phrase or a sentence in a new example. Strong rounds can offer a short conversation. Try the override in Réglages → Apprentissage et rappels.

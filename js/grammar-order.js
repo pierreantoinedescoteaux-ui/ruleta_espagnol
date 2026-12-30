@@ -62,8 +62,8 @@ export function ruleMatches(l,query,section=''){
 // Resolve an explicit practice mode only when the target is unambiguous.
 // Leave topic dialogues, verb drills and ordinary dictionary queries alone.
 export function grammarShortcut(text){
-  if(['prepositions','grammaire en phrase'].includes(text))
-    return {kind:'rules',mode:'library',title:'Grammaire en phrase',subtitle:'Prépositions, pronoms et accords'};
+  if(['prepositions','determinants','articles','grammaire en phrase','articles et prepositions','determinants et prepositions'].includes(text))
+    return {kind:'rules',mode:'library',title:'Grammaire en phrase',subtitle:'Déterminants, prépositions et autres usages'};
   const match=text.match(/^(quiz|qcm|de memoire|rappel|dialogue|en situation|pratiquer) (.+)$/);
   const [,request,raw]=match || [null,null,text];
   const question=/^(?:comment )?poser (?:une question|des questions)$/.test(raw);

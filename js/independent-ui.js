@@ -1,3 +1,5 @@
+import { observeGrammar } from './grammar-memory.js';
+import { grammarGap } from './grammar-evidence.js';
 import { tripPace } from './trip-plan.js';
 import { extension } from './trip-sections.js';
 import { today } from './goal-calendar.js';
@@ -220,7 +222,11 @@ export function openObjectives(st,verbs=false,plan=null,trip=null){
         if(pending)delete st.settings.objectives[t.id].shownOn;
         const earned=recordTask(st,t.id,outcome,Date.now(),spoken || !!answer);
         dayWon ||= !!earned;
-        if(outcome==='solo'&&!receptive)observeSentence(st,model,{kind:'context',matched:answer});
+        if(outcome==='solo'&&!receptive){
+          if(form)grammarGap(st,model,t.input,answer);
+          else observeGrammar(st,answer,answer); // submitted alternative already verified
+          observeSentence(st,model,{kind:'context',matched:answer});
+        }
         if(!save(st))result.append(el('small','Sauvegarde impossible sur cet appareil.'));
         // Réessayer follows the revealed model, including for open responses.
         const again=()=>tryTask(tasks,t,prev,true,scheduled);

@@ -139,7 +139,9 @@ function restoreLesson(row,scope){
   const mapped=list=>new Map(list.map(([k,n])=>[lookup(k),n]));
   const turns={cap:history.cap,turns:cursor,last:mapped(last),failures:mapped(failures),
     parked:new Set(parked.map(lookup)),introduced:new Set(introduced.map(lookup))};
+  const decisions=Array.isArray(row.decisions)?row.decisions.slice(0,2).filter(k=>typeof k==='string' && /^[a-z-]{1,50}$/.test(k)):[];
   return {...makePass('words',cards.map(lookup),level),rolling:true,history:turns,cursor,right,errors,
+    ...(decisions.length?{decisions}:{}),
     red:new Set(red.map(lookup)),xp:Number.isInteger(xp) && xp>=0 && xp<=5*cursor?xp:0};
 }
 
@@ -150,7 +152,7 @@ export function savePass(st,id,pass){
   if(pass.rolling){
     const {last,failures,parked,introduced}=pass.history;
     const pairs=map=>[...map].map(([card,n])=>[lessonKey(card),n]);
-    map[id]={level,mode,cursor,xp,right:pass.right || 0,rolling:true,cards:cards.map(lessonKey),red:[...red].map(lessonKey),
+    map[id]={level,mode,cursor,xp,...(pass.decisions?.length?{decisions:pass.decisions}:{}),right:pass.right || 0,rolling:true,cards:cards.map(lessonKey),red:[...red].map(lessonKey),
       errors:(pass.errors || []).map(({card,es})=>[lessonKey(card),es!==card.es]),
       history:{cap:pass.history.cap,last:pairs(last),failures:pairs(failures),parked:[...parked].map(lessonKey),introduced:[...introduced].map(lessonKey)}};
     return;

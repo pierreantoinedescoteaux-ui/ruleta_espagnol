@@ -59,3 +59,12 @@ Captured in a 412 × 915 Chromium profile. The settings image uses a custom 65�
 Run `python3 -B scripts/check-grammar.py` in a checkout with Playwright and Chromium. A fresh state exercises five choice and five recall turns in each lesson. Every adaptive pattern gets one first and one later reply. The latter simulates success on a previous date. For this release the 320 px run covered 115 guided answers, 115 recall answers and 36 replies. The script draws the same five-example samples as the learner UI. The [catalogue tests](../tests/grammar-practice.test.mjs) check each authored prompt. [Resume and transfer checks](../tests/rule-session.test.mjs) cover mistakes, hints, invalid saves and switching support.
 
 **Search regression.** When an exact vocabulary unit and a French grammar intent overlap, keep the existing unit first. For example, [Poser des questions](images/grammar-search-174.png) shows the 33-card unit followed by the lesson. Explicit mode searches can still open a grammar challenge directly.
+
+## Plan · 1.92
+
+The learner chose dedicated and embedded practice, progression from choices through replies, shared evidence per grammatical use and by family, incidental assessment, concise explanations and extensibility beyond articles and prepositions. Easy forms should accelerate into a different contrast. Compare « Voy al parque » and « Estoy en el parque » with an explicit French intention. A recurring slip should direct practice without treating every occurrence of a spelling alike.
+
+1. Reuse the bilingual lesson inventory, correction queue, rule session, offline progress store and adaptive settings. Author missing contrasts. Verify the target, context and choices for every new row.
+2. Join per-use evidence across grammar, ordinary sentences, dialogue and correction. Reject ambiguous evidence, separate help, stop repetitions inflating readiness and protect unrelated vocabulary. Retain historical rule results.
+3. Surface mixed, determiner, preposition and focused practice with a simple progress view. Weave short contextual challenges into ordinary learning without disrupting intentional custom practice. Provide a switch. Test restart, hints, skip, selection and full responses.
+4. Review a narrow touch layout, use an isolated reviewer and correct the draft. Run acceptance, check upgrade and offline resources. Revert to 1.91 with the existing learner profile if needed. A later unaided answer on a real phone remains the retention test.

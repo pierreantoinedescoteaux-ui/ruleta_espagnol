@@ -1,3 +1,4 @@
+import { grammarAttempt } from './grammar-evidence.js';
 import { recordSwap, swapNote, verbSwap } from './verb-attribution.js';
 import { rememberChoice } from './similar.js';
 import { keyFor } from './stars.js';
@@ -214,6 +215,7 @@ export function applyTurn(st,task,result,{assisted=false,self=false,repairs}={})
   const sentenceRecall=()=>recordWord(st,card,assisted?'guided':'recalled',Date.now(),true);
   const {text,expected,comparison,right,scope,support,supportError}=result;
   if(text?.trim())countPractice(st);
+  if(!assisted && !self)grammarAttempt(st,task,result);
   if(independent && !self && (type==='full' || result.example) && row?.es!==expected)
     context.helped=sentenceVariant(st,row,expected,card,helped);
   const producedSlot=type==='recall' || type==='gap' && (task.produced || row?.options?.length===1);

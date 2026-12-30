@@ -1,7 +1,9 @@
+import { observeGrammar } from './grammar-memory.js';
+import { grammarCorrection } from './grammar-evidence.js';
 import { meaningLabel } from './word-building.js';
 import { creditDialogueForm } from './flow-feedback.js';
 import { applyParts, dialogueParts, showParts, observeMatches } from './answer-parts.js';
-import { observeSentence } from './sentence-memory.js';
+import { sentenceCards, observeSentence } from './sentence-memory.js';
 import { promptGloss } from './prompt-gloss.js';
 import { eyeButton, promptHelp } from './known.js';
 import { formKey, previewKeys } from './verb-prep.js';
@@ -137,11 +139,27 @@ export function dialogueTargets(items,terms){
   return [...byLabel.values()].filter(Boolean);
 }
 
+// Preview keys are shared by the entire scene. Seeing the word for a
+// later reply does not expose the first one. Explicit lookups and labels
+// still suppress the current answer, as does any aligned preview term.
+function grammarHidden(st,model,hints,labels){
+  if(labels.size)return false;
+  if(!hints.size)return true;
+  if([...hints].some(key=>key.startsWith('hint:')))return false;
+  return !sentenceCards(st,model).some(card=>hints.has(keyFor(card)));
+}
 export function replyEvidence(st,turn,text,assisted,helped=new Set(),labels=new Set(),targets=[]) {
   if(!text)return;
   if(!assisted && !labels.has(turn.grammar?.inf))creditDialogueForm(st,turn.grammar,text);
   if(!assisted && turn.options){
-    const option=turn.options[matchIntent(turn,text)];
+    const index=matchIntent(turn,text);
+    const option=turn.options[index];
+    if(option && (turn.target==null || turn.target===index)){
+      // Score the reviewed utterance actually supplied, including a valid
+      // alternative that omits the grammatical form in the first model.
+      const model=replyForms(option).find(es=>choiceIndex(text,[es])===0);
+      if(model && grammarHidden(st,model,helped,labels))observeGrammar(st,model,text);
+    }
     helped=sentenceVariant(st,option,text,null,helped);
   }
   return observeSentence(st,text,{kind:assisted?'guided':'context',helped,targets});
@@ -154,6 +172,7 @@ export function partialReply(st,turn,plan,text,guided,hints=new Set(),labels=new
   if(!text?.trim() || !plan)return;
   applyParts(st,plan,{dialogue:true,assisted:guided,helped:hints});
   if(guided || (!plan.clear && !plan.aligned))return;
+  if(grammarHidden(st,plan.es,hints,labels))grammarCorrection(st,plan,text);
   if(plan.clear && !labels.has(turn.grammar?.inf))creditDialogueForm(st,turn.grammar,text);
   observeMatches(st,plan,text,{helped:hints,support:turn.options[plan.index]?.support});
 }

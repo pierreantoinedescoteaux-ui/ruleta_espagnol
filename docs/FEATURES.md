@@ -482,3 +482,10 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 
 ## Optional cloud account · 1.91.0
 - R247. The account link makes the 100-account limit and waiting list clear. A member can choose to back up. A waiting learner can keep playing locally. Keep real Google sign-in and recovery as separate phone checks.
+
+## Grammar decisions · 1.92
+
+- R248. Reach both families together, each separately, the general mix and individual contrasts. Interrupt a series and check the exact cue after reopening.
+- R249. Separate meaning, conjugation and grammar. Count independent use across contexts and dates, ignore exposed material and preserve existing rule progress on import.
+- R250. Reuse an eligible sentence from the actual lesson. Prefer appropriate weak uses in existing dialogue and sentence choices. Keep the current topic and the saved draw.
+- R251. Simple decisions can skip ahead. Widen a useful chunk, then test unaided production. Preserve manual support and only offer an in-scope reply.
