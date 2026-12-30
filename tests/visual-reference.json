@@ -1,0 +1,665 @@
+{
+  "app": "8f332ca251c6aab68161",
+  "browser": "156.0.8078.79",
+  "revision": "742d710",
+  "rows": [
+    {
+      "id": "412-new-first-visit",
+      "profile": "new",
+      "width": 412,
+      "digest": "7ea3361a2f8cd8a9c8b276737b8f35f2309f93ee272f2c3e4f3165436d63d856",
+      "taps": 0
+    },
+    {
+      "id": "412-new-trial",
+      "profile": "new",
+      "width": 412,
+      "digest": "e4f4db1ee757e0498aed24773f13a6bd00dadbc320faed8bba78f5b3736d7c80",
+      "taps": 1
+    },
+    {
+      "id": "412-new-retry",
+      "profile": "new",
+      "width": 412,
+      "digest": "7c675d3d3c01f76c7590ce4c3a08719ba316e634b9e2ea5a8426209025b0cfd0",
+      "taps": 2
+    },
+    {
+      "id": "412-new-success",
+      "profile": "new",
+      "width": 412,
+      "digest": "596a5c65d4606573ac2b35272d99689160f23fa9dcdd83453e935215706c9e27",
+      "taps": 3
+    },
+    {
+      "id": "412-new-placement",
+      "profile": "new",
+      "width": 412,
+      "digest": "a163c57c8cba2abefc0831eaf5091e5cec47fbaf71469bfb76ad095fa8627fec",
+      "taps": 4
+    },
+    {
+      "id": "412-new-settings",
+      "profile": "new",
+      "width": 412,
+      "digest": "97218868deed2b373c58eecf98c557ce388b641cffe63ecb79e574206e211120",
+      "taps": 1
+    },
+    {
+      "id": "412-new-guide-replay",
+      "profile": "new",
+      "width": 412,
+      "digest": "5593b30ab8145b42e00b62f26ee3cc5d96a0979ea1e1b8b3fc8919868fbf4cdc",
+      "taps": 2
+    },
+    {
+      "id": "412-new-account",
+      "profile": "new",
+      "width": 412,
+      "digest": "0d7113dced6b10a10bda39986fc2b6be5b4f6219230feeb1a4e5a1e6256966ed",
+      "taps": 4
+    },
+    {
+      "id": "412-new-shared-link",
+      "profile": "new",
+      "width": 412,
+      "digest": "2eff463b5c81b174006459a813da1c7033ed2d826c4b6183842a0f1b5144974f",
+      "taps": 0
+    },
+    {
+      "id": "412-new-local-start",
+      "profile": "new",
+      "width": 412,
+      "digest": "873faf8025ba0f835ca25bfd0e3da0f2bdb109add8366827c39f51d6939949a0",
+      "taps": 1
+    },
+    {
+      "id": "412-returning-home",
+      "profile": "returning",
+      "width": 412,
+      "digest": "ef87441e73039ec837aa5095727189f139b64bb3d4e644d403069b999ed87ec2",
+      "taps": 0
+    },
+    {
+      "id": "412-returning-resume",
+      "profile": "returning",
+      "width": 412,
+      "digest": "69c6c15554ea47cb747fd7e96b6bfbef81cff4dda87d71fa027b369882213658",
+      "taps": 1
+    },
+    {
+      "id": "412-returning-today",
+      "profile": "returning",
+      "width": 412,
+      "digest": "9010298c2437cf0e8720b7ec242eb6429761e9a68f6f817094e1ae42f6bb66ec",
+      "taps": 1
+    },
+    {
+      "id": "412-returning-calendar",
+      "profile": "returning",
+      "width": 412,
+      "digest": "646888ad1507a580e90e195f8383f3441febbc2f55537e61c124acc45a89da0d",
+      "taps": 2
+    },
+    {
+      "id": "412-returning-words",
+      "profile": "returning",
+      "width": 412,
+      "digest": "149af26d5baec0b8f73b7a287ac89e5959dd03afce70aeb0bfdadbe133a5806d",
+      "taps": 1
+    },
+    {
+      "id": "412-returning-choices",
+      "profile": "returning",
+      "width": 412,
+      "digest": "0629451ac8f2c07999de3b9f0fc359204fd787d310d3d4121e7374f59435a919",
+      "taps": 2
+    },
+    {
+      "id": "412-returning-filtered-list",
+      "profile": "returning",
+      "width": 412,
+      "digest": "ed082e4e811ca0842e0f8ae39297b329ab1642bed6d85c3700a5b86b80ffbccd",
+      "taps": 3
+    },
+    {
+      "id": "412-returning-recall",
+      "profile": "returning",
+      "width": 412,
+      "digest": "0f0479b4ebcc7d20591608cacaae6f61fea7f8e2d2b0c50787ac027f94fe4f1c",
+      "taps": 2
+    },
+    {
+      "id": "412-returning-return",
+      "profile": "returning",
+      "width": 412,
+      "digest": "149af26d5baec0b8f73b7a287ac89e5959dd03afce70aeb0bfdadbe133a5806d",
+      "taps": 3
+    },
+    {
+      "id": "412-returning-map",
+      "profile": "returning",
+      "width": 412,
+      "digest": "22ea3933aca8cf2fcd87084c7d1439dfbf0a4a5beb3feae5f76f3e370baf97b6",
+      "taps": 1
+    },
+    {
+      "id": "412-returning-unit",
+      "profile": "returning",
+      "width": 412,
+      "digest": "b31cbbe24fecd1476e1ff1b8a48bdf311682a4b7b315735997f7f3f66b12a742",
+      "taps": 2
+    },
+    {
+      "id": "412-returning-custom",
+      "profile": "returning",
+      "width": 412,
+      "digest": "4112ac0351c1ffef209930f2bcb42458c199690c33ecc5cfbc768809ba02c23f",
+      "taps": 3
+    },
+    {
+      "id": "412-returning-lexicon",
+      "profile": "returning",
+      "width": 412,
+      "digest": "e8232422ad7be194ab16eb6724ca90d971867795c5f268a0faa7c01d4a294c82",
+      "taps": 1
+    },
+    {
+      "id": "412-returning-preferences",
+      "profile": "returning",
+      "width": 412,
+      "digest": "f994a66f6a9404b099f88fb971bea0df27c81b14d3d13bc02f3944850f4229ae",
+      "taps": 3
+    },
+    {
+      "id": "412-intermediate-verbs",
+      "profile": "intermediate",
+      "width": 412,
+      "digest": "573b1873d1c8c3640d7bf1aaeaf3a74b780c0beb9ec3961e40faf891c1bbabe8",
+      "taps": 1
+    },
+    {
+      "id": "412-intermediate-tense",
+      "profile": "intermediate",
+      "width": 412,
+      "digest": "c5f1c78406a1ec63fd276c3b799548224f3d943e9b039d22d55e685e6555c3b0",
+      "taps": 2
+    },
+    {
+      "id": "412-intermediate-speak",
+      "profile": "intermediate",
+      "width": 412,
+      "digest": "d67e4ef6782006c1b0663e6be05123b61aefd81feef59703961e0bdfd6468229",
+      "taps": 1
+    },
+    {
+      "id": "412-intermediate-situations",
+      "profile": "intermediate",
+      "width": 412,
+      "digest": "b2e1875bf6ae4533f3cfa6b377ef7685a4510aa0489f59aa76478530e75c2e98",
+      "taps": 2
+    },
+    {
+      "id": "412-intermediate-conversation",
+      "profile": "intermediate",
+      "width": 412,
+      "digest": "b371b66a9eec54f71bc650ee9f56ca76adab124e058dbc60fe52e8c3d707e5a2",
+      "taps": 2
+    },
+    {
+      "id": "412-intermediate-activities",
+      "profile": "intermediate",
+      "width": 412,
+      "digest": "c1234d6dd2bf30ec3842d22ba94f9296b6a4803c78b8cb89928f50fba88a3516",
+      "taps": 1
+    },
+    {
+      "id": "412-intermediate-rules",
+      "profile": "intermediate",
+      "width": 412,
+      "digest": "c5c8dc8dd4d47af3bde5a89db0ba4328eeca4d5712b39150a72fe4b5b844f594",
+      "taps": 2
+    },
+    {
+      "id": "412-intermediate-grammar",
+      "profile": "intermediate",
+      "width": 412,
+      "digest": "88aaf2594a6116f4d49d9ca0dc85476c6e2d1919f0fba01349ed252ea33e0b36",
+      "taps": 3
+    },
+    {
+      "id": "412-intermediate-challenge",
+      "profile": "intermediate",
+      "width": 412,
+      "digest": "81d7be56a572c7d7fe382a028fdda4b4db25dac907bdf50f32487dfba5c02b77",
+      "taps": 4
+    },
+    {
+      "id": "412-mastered-known",
+      "profile": "mastered",
+      "width": 412,
+      "digest": "f78c28d707e1dfe0f9d16eaf308df6021adf8032ea55288cfbb37ff0bece9860",
+      "taps": 1
+    },
+    {
+      "id": "412-mastered-completed-unit",
+      "profile": "mastered",
+      "width": 412,
+      "digest": "d82f630f898669a3b6a67904037f6cd864a3f99a825aa1a02230037bad2cb83b",
+      "taps": 2
+    },
+    {
+      "id": "412-mastered-long-library",
+      "profile": "mastered",
+      "width": 412,
+      "digest": "8d0e0190edbd0dd61e4fa653ff19fc1e4bcdc610ffbcfe2e21cc9dc0c14f8be7",
+      "taps": 2
+    },
+    {
+      "id": "412-mistake-empty",
+      "profile": "mistake",
+      "width": 412,
+      "digest": "358d25bd43dcd81dd6b2d59e938dd829d52cd25771bdc4f3dad917ad23a06acb",
+      "taps": 0
+    },
+    {
+      "id": "412-mistake-feedback",
+      "profile": "mistake",
+      "width": 412,
+      "digest": "cea027a315d349c9619dee72385523c36d3476ade3378e2f723f3087deaab13c",
+      "taps": 0
+    },
+    {
+      "id": "412-mistake-results",
+      "profile": "mistake",
+      "width": 412,
+      "digest": "487f7370038420d9422feb45f4d3d8cd05f606f22980c4906c633aaa370c1cb7",
+      "taps": 1
+    },
+    {
+      "id": "412-mistake-review",
+      "profile": "mistake",
+      "width": 412,
+      "digest": "358d25bd43dcd81dd6b2d59e938dd829d52cd25771bdc4f3dad917ad23a06acb",
+      "taps": 0
+    },
+    {
+      "id": "412-behind-late-home",
+      "profile": "behind",
+      "width": 412,
+      "digest": "ffbfe413f9250f7a925aac4239e095ad42b19cb7e5f4bd30670cbe9a17bf533e",
+      "taps": 0
+    },
+    {
+      "id": "412-behind-overdue",
+      "profile": "behind",
+      "width": 412,
+      "digest": "bc682262bf8e7a3fd9501cde4dc5fcc15c8ae5a97c030f85bf7236e715e2f9df",
+      "taps": 2
+    },
+    {
+      "id": "412-ahead-daily-win",
+      "profile": "ahead",
+      "width": 412,
+      "digest": "e5a8ee8a3ae0935f057192e418f31e5597bb37c8b3bed203a0cf50f8b78757fd",
+      "taps": 4
+    },
+    {
+      "id": "412-ahead-early-home",
+      "profile": "ahead",
+      "width": 412,
+      "digest": "aa034d367ef1aab0a4fbf6892c4edf264d7502e6d33f87457db0b2a9d01c8201",
+      "taps": 0
+    },
+    {
+      "id": "412-ahead-early-calendar",
+      "profile": "ahead",
+      "width": 412,
+      "digest": "914e2a1fc2258c7cf1f30c305546a0b2282d6955449270a5f95fb1f890fd4095",
+      "taps": 2
+    },
+    {
+      "id": "412-offline-offline-status",
+      "profile": "offline",
+      "width": 412,
+      "digest": "415b34a179ba35fcdf0b0e66da37a352dc00089cadb9780979fac6c9b452a2d7",
+      "taps": 2
+    },
+    {
+      "id": "412-offline-offline-account",
+      "profile": "offline",
+      "width": 412,
+      "digest": "fd4e749fbe9dcaf82b68c86d2747bc985e7626d452d3a5aa56705cafaaf5bc79",
+      "taps": 4
+    },
+    {
+      "id": "320-new-first-visit",
+      "profile": "new",
+      "width": 320,
+      "digest": "56b560889aed5a4ed9175b52beb2a3937e470e04cc931cb6d39244e0e5eb486c",
+      "taps": 0
+    },
+    {
+      "id": "320-new-trial",
+      "profile": "new",
+      "width": 320,
+      "digest": "9fdf3b0098fc4775cddd1b7c14772a95bc7c9051310ff7f5d7397eb298ba3577",
+      "taps": 1
+    },
+    {
+      "id": "320-new-retry",
+      "profile": "new",
+      "width": 320,
+      "digest": "478aaed35502b651a91f78e8d9e9f8b237cea54c848bccdbe99939d56ce00521",
+      "taps": 2
+    },
+    {
+      "id": "320-new-success",
+      "profile": "new",
+      "width": 320,
+      "digest": "38df9501c36c58afd1cea28d88b54be04d4130ec4e9420ea53b0a74b35717df8",
+      "taps": 3
+    },
+    {
+      "id": "320-new-placement",
+      "profile": "new",
+      "width": 320,
+      "digest": "d7b62d22d017a49382a20b117aa001e3ba516e380ec6981c0943e79db708a99c",
+      "taps": 4
+    },
+    {
+      "id": "320-new-settings",
+      "profile": "new",
+      "width": 320,
+      "digest": "a88e9e4f9a52fc97078d4f81270cd864758623033061fba4412872778a700b4e",
+      "taps": 1
+    },
+    {
+      "id": "320-new-guide-replay",
+      "profile": "new",
+      "width": 320,
+      "digest": "8afb6d1cfccada37a83645cd2ee753f2c54d543ab4adbc78c9c429b45bfb3aa8",
+      "taps": 2
+    },
+    {
+      "id": "320-new-account",
+      "profile": "new",
+      "width": 320,
+      "digest": "2a181c4e33b7bd7f57ba8f00ed07c59211a4d55cc3b62a205b85ae5a0b6e562b",
+      "taps": 4
+    },
+    {
+      "id": "320-new-shared-link",
+      "profile": "new",
+      "width": 320,
+      "digest": "3b846d51a0c1bdf3b2e99211e0c186f5d92705156f3c10762d87f09a998e6e49",
+      "taps": 0
+    },
+    {
+      "id": "320-new-local-start",
+      "profile": "new",
+      "width": 320,
+      "digest": "6049eb230ed80adb5cc0495d68108ab61d30b84d82bd439ff33ef6f477aa0f95",
+      "taps": 1
+    },
+    {
+      "id": "320-returning-home",
+      "profile": "returning",
+      "width": 320,
+      "digest": "31fd3cee03241fd2fc073dd31c08de8e658644f151f2c04f0dba41d438137db1",
+      "taps": 0
+    },
+    {
+      "id": "320-returning-resume",
+      "profile": "returning",
+      "width": 320,
+      "digest": "528f89f507db4d0ee24aa34d3dbe5ebe8c5f6444a223c6202cd8a54f7cd6567a",
+      "taps": 1
+    },
+    {
+      "id": "320-returning-today",
+      "profile": "returning",
+      "width": 320,
+      "digest": "609051e06ec0564d529fb2c58e5fc325be74acdd322ec16d1d6683cc50f011d5",
+      "taps": 1
+    },
+    {
+      "id": "320-returning-calendar",
+      "profile": "returning",
+      "width": 320,
+      "digest": "40ff32562a32402580a78c56d455226d751810d2eb7b3398fb434d201b60d920",
+      "taps": 2
+    },
+    {
+      "id": "320-returning-words",
+      "profile": "returning",
+      "width": 320,
+      "digest": "12f52543605c34bd48c68495f0ba9b75834e6e466190a54c56e51bc226d83167",
+      "taps": 1
+    },
+    {
+      "id": "320-returning-choices",
+      "profile": "returning",
+      "width": 320,
+      "digest": "fe41ca3187039e804ba5451b6866cc8bf7b791baa910acaad1a44b27a9788d41",
+      "taps": 2
+    },
+    {
+      "id": "320-returning-filtered-list",
+      "profile": "returning",
+      "width": 320,
+      "digest": "b33c84a0c6a12640e386edf1e9a8bda79806c5c81e13f05e8968bc358dfba7c9",
+      "taps": 3
+    },
+    {
+      "id": "320-returning-recall",
+      "profile": "returning",
+      "width": 320,
+      "digest": "417086a49da4eaddeca63757a284e922086af952a00e03140f382c11ab2596f4",
+      "taps": 2
+    },
+    {
+      "id": "320-returning-return",
+      "profile": "returning",
+      "width": 320,
+      "digest": "12f52543605c34bd48c68495f0ba9b75834e6e466190a54c56e51bc226d83167",
+      "taps": 3
+    },
+    {
+      "id": "320-returning-map",
+      "profile": "returning",
+      "width": 320,
+      "digest": "68d7394851f4b218a2918917bd4d1cf6b7a07c4f6b33ce23e143caacdced93c5",
+      "taps": 1
+    },
+    {
+      "id": "320-returning-unit",
+      "profile": "returning",
+      "width": 320,
+      "digest": "24d2452ad532aeed043c660ffc517196417c727e888e75da92c953f705a0849d",
+      "taps": 2
+    },
+    {
+      "id": "320-returning-custom",
+      "profile": "returning",
+      "width": 320,
+      "digest": "230892d6198595797b39f110f403e0d0b8b53e02eb7566e48ee1aaae262dab06",
+      "taps": 3
+    },
+    {
+      "id": "320-returning-lexicon",
+      "profile": "returning",
+      "width": 320,
+      "digest": "1b0b08e666afce5d5ba464a9f629999bc7bba84d4872d1efbf0d9295e0ccd807",
+      "taps": 1
+    },
+    {
+      "id": "320-returning-preferences",
+      "profile": "returning",
+      "width": 320,
+      "digest": "fab4f36e1aaa8e46d01f553cc4bf01c2fb562d8624b209da81336afa0bce106a",
+      "taps": 3
+    },
+    {
+      "id": "320-intermediate-verbs",
+      "profile": "intermediate",
+      "width": 320,
+      "digest": "219f350efa0f5d9e68ee1d5e0f596d3fc0d333754901ffccc9f9c8654274c7aa",
+      "taps": 1
+    },
+    {
+      "id": "320-intermediate-tense",
+      "profile": "intermediate",
+      "width": 320,
+      "digest": "49c6a2b435d0c0c45140ee2ae0f7a37536be508cf3e111440a45c34afc07e2c2",
+      "taps": 2
+    },
+    {
+      "id": "320-intermediate-speak",
+      "profile": "intermediate",
+      "width": 320,
+      "digest": "e71e5a95488d6e8de9bf49d036eb36d5076e63fa319a8db34f1ff7bc2e509cd6",
+      "taps": 1
+    },
+    {
+      "id": "320-intermediate-situations",
+      "profile": "intermediate",
+      "width": 320,
+      "digest": "2a4a5c0d1c2060625d0a5e9d1e6eb80f53212c5b2c9dd6144aa6559c113ff62c",
+      "taps": 2
+    },
+    {
+      "id": "320-intermediate-conversation",
+      "profile": "intermediate",
+      "width": 320,
+      "digest": "8fbbcb920bd496c191fcc453065585e39fe31553aabd1b6b4e4d6d09754513d3",
+      "taps": 2
+    },
+    {
+      "id": "320-intermediate-activities",
+      "profile": "intermediate",
+      "width": 320,
+      "digest": "23dc49c7c60ef0b34e28734ae2f2d5dd13a9f2bb14445b6450a76de864720e28",
+      "taps": 1
+    },
+    {
+      "id": "320-intermediate-rules",
+      "profile": "intermediate",
+      "width": 320,
+      "digest": "fd3d63864aac77b5d0ff993fc42b8f057e507ed34557a32bb339dd40385b385b",
+      "taps": 2
+    },
+    {
+      "id": "320-intermediate-grammar",
+      "profile": "intermediate",
+      "width": 320,
+      "digest": "8fb0fac41f869847dce28a7ffbb6c9c7c5c19893f9556c490a485c70f94f110f",
+      "taps": 3
+    },
+    {
+      "id": "320-intermediate-challenge",
+      "profile": "intermediate",
+      "width": 320,
+      "digest": "7fb6b750a6a85b66495918c58e56d9812de1e7d4c24088bd40fef54553421ff0",
+      "taps": 4
+    },
+    {
+      "id": "320-mastered-known",
+      "profile": "mastered",
+      "width": 320,
+      "digest": "a019a48740569254492de466e06952b766a4d06cfb572fb9da40cc29ae7b180d",
+      "taps": 1
+    },
+    {
+      "id": "320-mastered-completed-unit",
+      "profile": "mastered",
+      "width": 320,
+      "digest": "cdc3083c95e14b5a42ea9e5551245c5421c147b8930fcaa3d933bc3bb1be467a",
+      "taps": 2
+    },
+    {
+      "id": "320-mastered-long-library",
+      "profile": "mastered",
+      "width": 320,
+      "digest": "2f9cf5dadc17ff3802a7e93f971dde13fc7039e26317ea8d77cd6038cb69d0af",
+      "taps": 2
+    },
+    {
+      "id": "320-mistake-empty",
+      "profile": "mistake",
+      "width": 320,
+      "digest": "c6abccfef089ebce4315e8cfa62c343ede5597800c869caa0a6117b94396c43a",
+      "taps": 0
+    },
+    {
+      "id": "320-mistake-feedback",
+      "profile": "mistake",
+      "width": 320,
+      "digest": "a3db8ff0e92e9718f33c1b4e5020c9ed471673e2f9c3c42480945168a2be8476",
+      "taps": 0
+    },
+    {
+      "id": "320-mistake-results",
+      "profile": "mistake",
+      "width": 320,
+      "digest": "f1ffe02c898f4ecf8789e5f57b4c073cfe73c9dc00aa52eea9b7cc275c3eef02",
+      "taps": 1
+    },
+    {
+      "id": "320-mistake-review",
+      "profile": "mistake",
+      "width": 320,
+      "digest": "c6abccfef089ebce4315e8cfa62c343ede5597800c869caa0a6117b94396c43a",
+      "taps": 0
+    },
+    {
+      "id": "320-behind-late-home",
+      "profile": "behind",
+      "width": 320,
+      "digest": "eecdc28208cbf621bc1346e6477251334194d660a1aec6e32927e615d5fc217d",
+      "taps": 0
+    },
+    {
+      "id": "320-behind-overdue",
+      "profile": "behind",
+      "width": 320,
+      "digest": "3a172d37fa4200577628131f135e8622996aba78856bab181a229d81a1b43266",
+      "taps": 2
+    },
+    {
+      "id": "320-ahead-daily-win",
+      "profile": "ahead",
+      "width": 320,
+      "digest": "1b019169721781d2f1590767b3f4c32615e30a880ff8149a76d9b34b2d5b6eb8",
+      "taps": 4
+    },
+    {
+      "id": "320-ahead-early-home",
+      "profile": "ahead",
+      "width": 320,
+      "digest": "c9406c19691019a89c451b006a94b343f3cc2f9d1591c89da6fe59485a4964c4",
+      "taps": 0
+    },
+    {
+      "id": "320-ahead-early-calendar",
+      "profile": "ahead",
+      "width": 320,
+      "digest": "c77f2ef3102f2f804cd2736126e5de5ae8c636854e2b74e3746d93b746ecfd38",
+      "taps": 2
+    },
+    {
+      "id": "320-offline-offline-status",
+      "profile": "offline",
+      "width": 320,
+      "digest": "fda70af4fb59d65816e78744021de49bfd6b8b681b25d509c54a8e906c26b134",
+      "taps": 2
+    },
+    {
+      "id": "320-offline-offline-account",
+      "profile": "offline",
+      "width": 320,
+      "digest": "5ee1c10dbe463cfdeb48e2a5076eb93dc5825bb6aa3682cd51b4d8b65b9cc300",
+      "taps": 4
+    }
+  ]
+}

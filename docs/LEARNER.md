@@ -1,5 +1,11 @@
 # Learner decisions
 
+- Aim for the clarity and finish expected of a paid mobile product. A feature can be functional and still unnecessary. Challenge its existence, default visibility and maintenance burden. Keep useful customization accessible while minimizing choices on the main path.
+
+- Treat [integration](INTEGRATION.md) as part of every feature. Look for an existing home, component, artwork and policy first. General improvements to filters, exercises and corrections should reach every relevant mode. Require a learner-facing reason for exceptions. The calendar should lead from a date to a recognizable task and the correct unit where a real mapping exists, with accessible progress and return to the same day.
+
+- Require [visual and journey checks](VISUAL-QA.md) on UI work. Prefer an autonomous, scripted contact sheet and review only relevant changes in depth. Test for polish, navigation and discoverability. The current first-use, account and settings experience feels overly technical. Compare a short real interaction, guided highlights and slides as alternatives. Keep the scope proportional to the risk.
+
 - Prioritize the underlying grammar choice. Mix confusable forms inside a meaningful sentence, let easy forms accelerate and track uses separately across the path, lessons, corrections and dialogue. Keep a combined practice mode. Use a Pixel-sized Android profile for mobile checks.
 
 - Give friends and family the same offline course and online updates. Use a shareable link and optional Google sign-in with a 100-account total, followed by a waiting list. Reserve the original owner’s place. Local practice, export and updates remain available to everyone.

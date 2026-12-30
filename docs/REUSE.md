@@ -1,5 +1,7 @@
 # Ruleta · Research and reuse audit
 
+For app behavior, navigation and artwork use the [integration inventory](INTEGRATION.md) before building. The research notes below cover content reuse.
+
 Companion to [the proposed first playable session](NEXT.md). Counts below measure candidate supply in retrieved snapshots. They do not represent approved curriculum. The analysis used temporary files outside the repository. Individual imports are documented with their sources and licenses.
 
 ## Production cost per 100 approved meanings

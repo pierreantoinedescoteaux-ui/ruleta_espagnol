@@ -1,0 +1,75 @@
+# Visual acceptance for Ruleta
+
+A working control can still be in the wrong place. Judge the whole trip from an ordinary entry to a useful result and back. Use this process in every chat that changes the learner experience. Keep it proportional. A small copy fix can use a focused before/after. A new destination deserves alternatives.
+
+## Design before implementation
+
+Begin with [necessity and integration](INTEGRATION.md). A technically correct screen can still be unnecessary.
+
+1. Write one learner goal and the starting state, including what the person can reasonably know. Trace discovery, first useful action, help, wrong answer, interruption, finish and Back. Inspect the screen before and after the one being changed. List what can be removed, redesigned, linked or merged and name the destination of each moved action.
+2. For substantial changes, compare two or three distinct layouts or routes using the same task and data. Start with sketches or disposable local HTML, existing assets and simulated progress. For a navigation change make the leading version clickable before integrating the engine. Compare an ordinary day with one awkward case. Avoid maintaining a second app.
+3. Choose the simplest route that preserves deliberate practice, discovery and progress. Explain the tradeoff briefly. Try the first integrated version as a draft. Reproduce credible findings, fix shared causes, rerun the affected paths and inspect the final render. Keep the test and reference decision with the project.
+4. For meaningful UI changes, use the [blind review](PLAYTEST.md) when permitted. Give a reviewer only a goal, a starting profile and a candidate. Withhold implementation notes, directions, intended button names, expected results and flagged screenshots until their first attempt. Prefer a fresh context and rotate perspectives. If independent review is unavailable, report that gap and run a fresh self-check. A script never signs off on taste or human understanding.
+
+## Design checks
+
+- **Momentum.** A returning learner can resume the intended session in one tap. Aim for two or three taps to an ordinary drill. Count from a named origin. A reasonable exception is a deliberate review before applying a bulk edit.
+- **Hierarchy.** One clear main action per decision. Aim for three common choices and one path to customization. Answer choices, alphabet lists and independent settings have different purposes. Avoid repeated headings, near-identical destinations and multiple rival progress bars. Keep the current subject, next format and type of progress understandable.
+- **Fit.** Check 412 × 915 dark and 320 × 660 light. Inspect the keyboard, long strings, focus, scroll, contrast, reduced motion, 44 px hit areas and the bottom navigation. Preserve search, help, exit, state and the place in long lists. For visual work compare both themes at a common width as needed.
+- **First use.** Can someone do something useful before reading instructions? Test a short, skippable interaction in context, recovery from a wrong answer, a familiar learner bypass, and replay from help or settings. Compare a guided first action with brief slides or a spotlight on actual controls before choosing a redesign. Avoid a forced tutorial on return. Check that trying the example leaves existing scores alone.
+- **Accounts and settings.** Test a shared link and the in-app route. Check orientation, sign-in, guest entry and how to return. Verify whether someone can distinguish local progress, backup health, install status, updates and offline speech. Keep manual export and recovery easy to find. Avoid a cut-off heading, a generic settings wall or an instruction paragraph as the only route.
+- **Learning.** Correct the actual mistake. Check the hint, next exercise, independent credit and saved state. Verify one missed word, a completed topic, a skipped lesson and an early day. Preserve the art, optional exploration, speed controls and direct paths the learner likes.
+
+## Running the gallery
+
+Use Python 3, Playwright and Chromium as for the existing mobile checks. From the repository root run:
+
+```sh
+python3 -B scripts/visual_gallery.py --only new --widths 412
+python3 -B scripts/visual_gallery.py --only mistake returning
+python3 -B scripts/acceptance.py run R252
+```
+
+The last command runs the full visual matrix and dates the automatic evidence. Full acceptance always runs it. Audits reuse a recent pass on the same app and tests, and rerun when stale, changed, failed or missing. Use the first two for cheaper iterations. No external model, account, real save, screenshot upload or API key is involved. Synthetic, isolated Chromium contexts use loopback, blocked external network access, a fixed date in Colombia, seeded random choices and reduced motion. The offline case disconnects **after** launch. Installed PWA, keyboard, microphone, Google and real device checks remain separate. The gallery does not measure retention.
+
+| Profile | What to inspect |
+|---|---|
+| new | First visit, trial, retry, success, placement, dismissal, settings, replay, account link and local start |
+| returning | Partly learned colours, today's recommendation, calendar, practice, Back, filtered list, unit, customization, map, lexicon and preferences |
+| intermediate | Familiar vocabulary, verbs, tenses, conversation discovery, rules and mixed grammar |
+| mastered | Many familiar words and an exhausted topic |
+| mistake | Exact los/las substitution, tip, results, review queue |
+| behind / ahead | Missed day, celebration and early completion without inventing a streak |
+| offline | Connection loss in settings and the backup panel |
+
+## What to inspect automatically
+
+Open the path printed at the end or read `.visual-qa/latest.txt`. Each run has a standalone **index.html** contact sheet, original PNGs, **results.json** and a small **delta.json**. Start with the delta, open a flagged screen and its neighbors, and sample an unchanged route. Click a thumbnail for larger images. Only local references contain before images. Missing views are listed within the requested scope. Compare at matching browser versions and fonts. A pixel change can be harmless. Identical pixels may still hide a broken interaction.
+
+- **Failures** include a missing journey step, uncaught page exception, empty surface, broken visible image, horizontal overflow or an explicit state assertion. Investigate the application and the test. Do not replace a valid failing requirement just to obtain a pass.
+- **Review prompts** include possible small targets, clipped labels, repeated names, multiple wide yellow actions, deep controls, dense copy, extra dialogs, long paths, competing first steps and disabled primary actions. The control count uses visible center points. The word count covers the active surface including scrollable material. Tap counts cover scripted clicks since the last load, excluding typing, scrolling and internal test setup. These heuristics can miss visual hierarchy or flag legitimate lists. Italic questions are editorial reminders.
+- **Judgment** includes whether the screen feels polished and coherent, whether a learner understands what happens next and whether the lesson teaches the right thing. Inspect first, then record what worked, the strongest remaining concern, action taken, evidence after changes and device-only unknowns. A green route alone cannot close this review.
+
+## Comparing versions safely
+
+The tracked reference contains IDs, taps, build information and image hashes only. It records what the build looked like, including known rough spots. For before/after comparisons, capture a full local run before editing, inspect it, then use its printed directory name:
+
+```sh
+python3 -B scripts/visual_gallery.py
+python3 -B scripts/visual_gallery.py --baseline run-EXAMPLE
+python3 -B scripts/visual_gallery.py --only new returning
+```
+
+Use `--out PATH` for a separate local comparison. Existing local baselines are protected. Archive the baseline before intentionally changing it. After review, use `--baseline run-EXAMPLE --portable` only to refresh the tracked technical reference from a full successful run. Explain the accepted differences in the change. Never promote a failed capture or commit private screenshots. Remove old ignored run directories when no longer needed.
+
+## Extend the suite
+
+When changing a screen, extend its journey in `scripts/visual_gallery.py` with a stable name, a readiness check and the relevant boundary. Add focused checks to the normal functional tests for stored credit, retry, data loss and accessibility. Keep heuristic tests in `tests/visual_gallery_test.py`. Run affected profiles first, then the standard release process. A new route should be reachable through its real entry and tested with Back. Document internal fixtures, such as opening a precise recall example directly. The gallery is a sample of important decisions, not a census of every possible state.
+
+## First run on 1.92.1
+
+[Recorded check](test-runs/2026-12-30T200105Z-focused.md). Two complete passes covered 47 states at each of two sizes on the same app. All 94 PNG fingerprints and scripted tap counts matched. No capture failed. The second pass marked 37 states for inspection, including legitimate long lists and stacked dialogs. This establishes repeatability in this environment. It does not establish that the app is easy to use. The first draft of the test selected a hidden quiz checkbox before the recall field. The final test waits for the visible field.
+
+- **Keep** the direct home start and the café trial’s wrong-answer recovery. The day view opens an eligible scheduled task. Calendar completion and practice on a given date stay separate.
+- **Revisit** the two first steps, a shared sign-in link without a visible page title, a disabled action after the last known colour and the first filtered word starting at 48% of the 412 px screen’s height. See [backlog](BACKLOG.md).
+- **Additional checks** included an intentionally changed screenshot, a 320 px offline viewer, omission and scope fixtures, duplicate and small controls, and four existing mobile flows (`plan_calendar`, `signed_filters`, `precise_repairs`, `practice_routes`). No live sign-in or learner data was used. No independent approval is claimed.

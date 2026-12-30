@@ -1,5 +1,11 @@
 # Design
 
+**Product quality.** For each change ask whether a tired learner would understand the value and know what to do next without a developer explaining it. Prefer existing defaults, local controls and removal of obsolete steps. Require a reason for each new persistent choice. Review the full [necessity and integration checklist](INTEGRATION.md), including what to retire.
+
+**Reuse first.** Before adding a destination, identify its existing home. Check shared components, art, status indicators, links and common rules. Design the return path and secondary consumers with the first screen. Use the [integration record](INTEGRATION.md).
+
+**Current design gate.** Follow [visual acceptance](VISUAL-QA.md) for sketches, task comparisons, mobile captures and retesting. Aim for one clear next step and up to three common choices. Compare before adding another entry. Preserve the useful functionality behind a consistent customization path. Make first use interactive and skippable, offer replay and keep account setup understandable away from unrelated preferences.
+
 Expose inexpensive, meaningful learning preferences in grouped settings with sensible defaults. Keep the main path usable in one tap. Share the policy across screens, validate imported values, and test defaults, overrides and reset. Keep internal scoring details out of the way.
 
 > Historical brief. Follow [current learner decisions](LEARNER.md) and [roadmap](ROADMAP.md) when guidance differs.

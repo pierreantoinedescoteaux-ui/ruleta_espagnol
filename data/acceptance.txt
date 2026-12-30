@@ -320,3 +320,4 @@ R248 grammar-context grammar-drills rule-session @grammar_families @grammar_prac
 R249 grammar-drills grammar-incidental grammar-context @grammar_families @precise_repairs
 R250 grammar-incidental grammar-drills @grammar_in_lesson @guided_pass
 R251 grammar-drills grammar-practice learning-controls @grammar_exchange @grammar_settings @grammar_families
+R252 @visual_gallery !review

@@ -1,5 +1,11 @@
 # How to check Ruleta
 
+**Product usefulness.** State what would become harder if a proposed control were absent. Prefer a good default or contextual action over a new permanent setting. Check lifecycle, exceptions, offline progress, accessibility and retirement. `scripts/integration_map.py --check` flags new, missing or repeated static preference keys and surface drift at the project checkpoint.
+
+**Integration before implementation.** Start with the [reuse and coverage check](INTEGRATION.md). Inspect existing screens, artwork, entry points and state. Test all relevant consumers or record a specific exception. The checkpoint flags changed direct callers and possible parallel implementations. The inventory cannot certify integration.
+
+**Visual acceptance · R252.** Use the [mobile journey gallery](VISUAL-QA.md) before and after learner-facing changes. Full acceptance runs include it automatically. Audits reuse a recent matching pass. Use `python3 scripts/checkpoint.py --history` only when you need earlier handoffs. Read the delta and inspect the actual screen with its surrounding steps. Record independent review separately. Use `python3 -B scripts/visual_gallery.py --only new` to iterate on first use, sign-in and settings.
+
 **Contextual grammar.** Run `node scripts/audit-grammar-context.mjs` for the bilingual inventory, embedded opportunities, distractors and first-session reply coverage. Use `python3 scripts/acceptance.py run R248 R249 R250 R251` to replay the learning and mobile checks.
 
 Open **[Test status](TEST-STATUS.md)**. The first list gives the checks to try on a phone. Expand the archive underneath for confirmed results. In the tables, select an ID for the expected behavior or a date for the evidence. [Requirements](FEATURES.md) explain the product decisions. [The review log](REVIEW.md) gives phone routes and known limitations.

@@ -50,6 +50,8 @@ def main(): return CHECKS
             c.stamp='same'
         checks['R01'].suites=('@unit_routes',)
         checks['R02'].state='Partial'
+        # Keep a recent matching gallery pass. A changed app or harness needs a new capture.
+        checks['R02'].suites=checks['R06'].suites=('@visual_gallery',)
         current='2026-03-08T120000Z'
         latest={(k,'auto'):(current,'Pass','same','run.md') for k in checks}
         latest['R02','auto']=('2026-03-01T120001Z.0001','Pass','same','a.md')

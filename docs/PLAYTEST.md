@@ -1,5 +1,18 @@
 # Simulated learner review
 
+## Independent visual review
+
+Use [R252](VISUAL-QA.md) to capture the candidate. The coordinator keeps the route, flags, previous critique and expected controls out of the initial brief. When permitted, use a fresh reviewer. Choose the relevant roles, rather than running four reviews on every edit. Ask for the first intended tap, what happens next, any wrong turn and a simpler alternative. A static gallery supports a first-impression review. Verify interactions in an isolated live test before reporting behavior.
+
+| Perspective | Blind task |
+|---|---|
+| First visit | A friend sent this link. Try Spanish and decide whether to save progress. |
+| Tired returning learner | You have ten minutes. Learn something new and leave your previous lesson intact. |
+| Experienced learner | Skip familiar colours except purple. Practise the rest from memory and return. |
+| Designer | Identify the primary action, progress meaning, competing elements and likely wrong first tap. |
+
+Record results as observations, separate from hypotheses. Include an easy step, up to three issues and what changed after verification. Capture which alternatives were rejected. Never label a self-check independent.
+
 **1.76.0** · [Independent learner review and temporary import](CURRICULUM-PLACEMENT.md#review-of-this-release). Kept a short menu progression and placed individual object pronouns immediately before combining them.
 
 **1.75.0** · [Independent learner simulation and phone screenshots](TOUR.md#what-we-checked). Verified the first earned souvenir in Mots and addressed a 320 px overlap. Check real device comfort separately.

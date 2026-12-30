@@ -1,5 +1,13 @@
 # Instructions for AI assistants working on this repo
 
+## Before design or code
+
+Ask what the learner needs, what can be removed or reused, and how to tell it helped. Prefer the smallest effective change, including a better default or no addition. Give new UI a reason to exist. Keep the method flexible.
+
+- Small edits need a focused check. Skip unrelated paperwork, prototypes and extra reviewers.
+- For shared changes, [trace consumers](docs/INTEGRATION.md), reuse components, art and policy, and check every relevant path. Explain intentional differences. Test a second entry, Back and saved credit.
+- For significant UI, compare lightweight alternatives. [Inspect mobile journeys](docs/VISUAL-QA.md) including neighboring screens and failure states. Request a blind [task review](docs/PLAYTEST.md) when permitted. Revise and retest. Scripts run without AI. Keep visual judgment distinct from automated results.
+
 Expose inexpensive, meaningful learning preferences in grouped settings with sensible defaults. Keep the main path usable in one tap. Share the policy across screens, validate imported values, and test defaults, overrides and reset. Keep internal scoring details out of the way.
 
 Use one visible control for a short, ordered set of mutually exclusive states when the current state and the next action stay obvious. Make each tap reversible and accessible. Check related screens, filtered rows and automatic transitions before hiding an action. See [design](docs/DESIGN.md#everyday-controls).

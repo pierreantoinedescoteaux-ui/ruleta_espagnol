@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**Before expanding the UI** · Follow [integration](INTEGRATION.md) and [visual review](VISUAL-QA.md). First compare lightweight entry designs against a friend’s first visit and a returning learner’s one-tap resume. See the [open integration gaps](BACKLOG.md).
+
 **1.92.0 · R248–251** · [Grammar contrasts](GRAMMAR-PATH.md#192--practise-a-decision) share evidence with guided lessons, sentences and dialogue. Next, compare delayed transfer in two units and check real learner examples before expanding uncertain readings.
 
 **1.91.0 · R247** · [Google accounts](CLOUD-BACKUP.md) with a waiting list. Measure first external sign-in, recovery from a second device and the size of real exports before increasing capacity. Consider a clearer update indicator outside Settings when a new course is ready.

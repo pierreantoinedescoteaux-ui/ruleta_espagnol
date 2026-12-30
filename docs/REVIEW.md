@@ -479,3 +479,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R249 · Preview · One score per use** — Check the difference between going to a place, being there and seeing a person. An independent reply anywhere can count for a recognized use. A revealed answer or its immediate copy cannot.
 - **R250 · Preview · Grammar inside ordinary practice** — A weak article or preposition can return inside a relevant guided word lesson. Check that dismissing the challenge and answering it each return to the same word count. Settings can change or disable these prompts.
 - **R251 · Preview · Adaptive grammar transfer** — Recall an easy form correctly, then supply the larger phrase or a sentence in a new example. Strong rounds can offer a short conversation. Try the override in Réglages → Apprentissage et rappels.
+
+## Visual acceptance
+
+- **R252 · Live · Mobile journey gallery** — Run the [gallery](VISUAL-QA.md) with synthetic learners from first visit through an error, progress and offline recovery. Check the contact sheet, surrounding screens, action count, Back and status clarity. Keep automatic route results separate from independent visual review. Record scope, findings and retests. A passing run cannot approve the design.

@@ -489,3 +489,7 @@ A retry cannot block the rest of a review, erase assistance or award duplicate p
 - R249. Separate meaning, conjugation and grammar. Count independent use across contexts and dates, ignore exposed material and preserve existing rule progress on import.
 - R250. Reuse an eligible sentence from the actual lesson. Prefer appropriate weak uses in existing dialogue and sentence choices. Keep the current topic and the saved draw.
 - R251. Simple decisions can skip ahead. Widen a useful chunk, then test unaided production. Preserve manual support and only offer an in-scope reply.
+
+## Design and review workflow
+
+- R252. [Visual review](VISUAL-QA.md) accompanies changes to learner-facing screens. Use realistic states, small and standard phones, a changed-screen comparison and an independent task-based review for meaningful changes. Keep the scripted gallery local, deterministic and free of live accounts.

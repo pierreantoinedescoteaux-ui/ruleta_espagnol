@@ -1,0 +1,70 @@
+## calendar
+- goal-calendar ← backup-data, goal-ui, goal-words, grammar-drills, grammar-memory, independent, independent-ui, objective-evidence, plan-calendar, plan-days, review, souvenirs, store, trip-plan, trip-ui, voyage
+- plan-calendar ← goal-ui, trip-ui
+- plan-days ← goal-ui, independent, plan-calendar, store, trip-plan
+- trip-plan ← goal-ui, independent, independent-ui, plan-calendar, trip-ui
+- trip-ui ← goal-ui
+- Also inspect · app
+- Suggested checks · R227 R228 R229
+## units
+- topic-art ← app, bilan, flow-controls, lexicon, map, path-ui, search-index, topic-view, topics, word-home, word-start
+- topic-view ← free, topics, voyage
+- unit-path ← app, free, map, topic-view, word-home
+- Also inspect · coach-ui, index.html, journey-ui, rules, search, welcome
+- Suggested checks · R161
+## filters
+- filter-menu ← frequency, lookup, lookup-index, map, memory, topic-view, unit-path, verb-filters, word-home
+- verb-filters ← app, contexts, flow-controls, lexicon, memory-ui, topics, verb-wall
+- Also inspect · advance, answer-parts, chiva, drill, feedback, free, goal-ui, independent-ui, index.html, known, mark-cycle, mic, notebook-ui, path-ui, plan-calendar, pronunciation, quick-settings, sprint, stars, topic-lobby, verb-sheet, verb-start, voyage, welcome, word-start-ui
+- Suggested checks · R158 R184
+## exercises
+- flow-controls ← free, topics
+- part-practice ← flow-feedback, free, placement-plan, recall
+- quiz ← contexts, lexicon, sprint, topics
+- recall ← app, contexts, free, journey-ui, lexicon, placement, quiz, rules, sprint, topics
+- repair-practice ← flow-feedback, part-practice, placement-plan, recall, rules
+- word-lesson ← free, guided-pass, memory, topic-view, word-home
+- Also inspect · advance, bilan, blocks, coach-ui, exchange-ui, feedback, grammar-menu, introduce, meeting, path-ui, related-books
+- Suggested checks · R160 R179 R251
+## corrections
+- accepted-answers ← correction, flow-feedback, phrase-variants, verb-attribution, word-links
+- answer-parts ← exchange-ui, flow-feedback, free, recall
+- correction ← answer-parts, app, coach, coach-ui, contexts, exchange-ui, flow-feedback, free, independent, path-ui, placement, placement-plan, recall, rules, spoken
+- Also inspect · choices, dictionary, feedback, filter-menu, free-engine, goal-ui, grammar-memory, grammar-menu, grammar-order, grammar-use, lexicon, library, lookup-index, memory, notebook, notebook-ui, part-practice, path, review, rule-engine, search-index, similar, taxonomy, verb-round, verb-start, word-start-ui
+- Suggested checks · R244 R245 R249
+## preferences
+- learning-policy ← adaptive-review, flow, free, grammar-drills, grammar-memory, known, learning-settings, practice-plan, review, rule-engine, store, topic-view, word-lesson, word-start-ui
+- learning-settings ← app
+- quick-settings ← app, flow-controls
+- Also inspect · index.html, quiz, recall
+- Suggested checks · R194 R205
+## navigation
+- advance ← app
+- search ← app
+- search-index ← lookup-index, search
+- Also inspect · contexts, free, lexicon, lookup, mic, voice-input, welcome
+- Suggested checks · R226 R233 R236
+## progress
+- review ← adaptive-review, answer-parts, app, coach-ui, contexts, correction, dialogue, exchange-ui, flow, flow-feedback, free, free-engine, gloss, guided-pass, introduce, journey, journey-ui, known, levels, lexicon, measures, memory, memory-ui, mistakes, next-step, part-practice, path, placement, placement-plan, quiz, recall, roulette-recall, rule-engine, rules, scenario-progress, sentence-memory, similar, sprint, sprint-plan, store, topic-study, topic-view, topics, verb-attribution, verb-prep, word-lesson, word-links
+- scenario-progress ← flow, free, topic-study, topic-view
+- verb-progress ← drill, group-practice, lesson, roulette-recall, unit-path, verb-prep, verb-sheet
+- Also inspect · backup-data, cafe, coach, goal-words, independent, independent-ui, meeting, path-ui, plan-days, postcards, study-cards, word-evidence
+- Suggested checks · R158 R195 R249
+## recovery
+- backup-data ← cloud-backup, cloud-provider, cloudflare-provider
+- cloud-backup ← app
+- offline ← app
+- Also inspect · feedback, index.html, store, welcome
+- Suggested checks · R220 R221 R230
+## audio
+- device-speech ← offline
+- speech-packs ← device-speech, mic, voice-input
+- voice-input ← app, blocks, cafe, coach-ui, contexts, dialogue, exchange-ui, flow-controls, free, gloss, guided-pass, introduce, journey-ui, lookup, memory-ui, path-ui, placement, playback, pronunciation, quick-settings, quiz, recall, related-books, rules, sprint, verb-sheet
+- Also inspect · advance, audio, chiva, independent-ui, index.html, map, store, topics, voyage
+- Suggested checks · R223 R224
+## entry
+- goal-ui ← app
+- quick-settings ← app, flow-controls
+- welcome ← app
+- Also inspect · flow, free, independent-ui, index.html, topic-view, topics, verb-wall
+- Suggested checks · R247 R252

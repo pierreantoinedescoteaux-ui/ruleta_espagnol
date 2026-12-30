@@ -1,0 +1,61 @@
+// Evaluated only by the local Playwright gallery. Keep closed drawers,
+// background dialogs and controls outside a scrolling viewport out of counts.
+async () => {
+  await document.fonts.ready;
+  await Promise.all([...document.images].filter(img => img.getClientRects().length)
+    .map(img => img.decode().catch(() => {})));
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  const root = [...document.querySelectorAll('dialog[open]')].find(d => d.matches(':modal') && d.contains(document.activeElement))
+    || [...document.querySelectorAll('dialog[open]')].at(-1)
+    || document.querySelector('section.view:not([hidden])') || document.body;
+  const cut = s => s.trim().replace(/\s+/g,' ').slice(0,64);
+  const name = el => cut(el.getAttribute('aria-label') || el.innerText || el.placeholder || el.id || el.tagName);
+  function visible(el) {
+    if (!el) return false;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height || !el.checkVisibility({opacityProperty:true,visibilityProperty:true})) return false;
+    const x = r.left + r.width/2, y = r.top + r.height/2;
+    return el.contains(document.elementFromPoint(x,y));
+  }
+  const actions = [...root.querySelectorAll('button, a[href], summary, input, textarea, select, [role="button"]')].filter(visible);
+  const small = [], labels = [], primaries = [], clips = [];
+  for (const el of actions) {
+    const label = name(el);
+    let r = el.getBoundingClientRect();
+    const wrapper = el.labels?.[0];
+    if (wrapper && wrapper.contains(el)) r = wrapper.getBoundingClientRect();
+    if (r.width<43.9 || r.height<43.9) small.push(label);
+    if (el.clientWidth && el.scrollWidth>el.clientWidth+2 && !el.matches('input,select,textarea')) clips.push(label);
+    if (label.length>2 && !el.matches('input,textarea,select')) labels.push(label);
+    const bg = getComputedStyle(el).backgroundColor;
+    if (r.width>innerWidth*.32 && bg==='rgb(255, 203, 66)' && !el.disabled) primaries.push(label);
+  }
+  // Report a likely orientation problem even when the button works after scrolling.
+  const orient = [];
+  for (const [selector,task] of [
+    ['#cloud-login:not([hidden]) #cloud-google','Account'],
+    ['.words-list details','First word'], ['#first-visit .welcome-open','Discovery'],
+    ['#welcome .welcome-choice','Trial answer'], ['#welcome .welcome-go','Start practice'],
+    ['#next-step','Continue'], ['#talk-search','Find a scene']]) {
+    const el=root.querySelector(selector);
+    if (!el || !el.checkVisibility({opacityProperty:true,visibilityProperty:true}) || !el.getClientRects().length) continue;
+    const top=el.getBoundingClientRect().top;
+    if (top>innerHeight*(task==='First word' ? .38 : .78)) orient.push(task+' starts at '+Math.round(100*top/innerHeight)+'% of screen height');
+  }
+  if (root.querySelector('.word-fast:disabled') && visible(root.querySelector('.word-fast')))
+    orient.push('Disabled primary action · is there a clear next topic?');
+  if (root.id==='v-home' && visible(root.querySelector('.welcome-open')) && visible(root.querySelector('#next-step')))
+    orient.push('Two first steps visible');
+  if (root.id==='v-settings' && document.querySelector('#cloud-panel[open]') &&
+      document.querySelector('#cloud-practice:not([hidden])')) {
+    if (!visible(root.querySelector('h1,h2') || root)) orient.push('Account entry lacks a visible page title');
+    if (visible(root.querySelector('#cloud-google')) && [...root.querySelectorAll('.pref-toggle')].some(visible)) orient.push('Sign-in shares the viewport with preferences');
+  }
+  const copy = root.innerText.trim();
+  return {surface:root.id || root.className, controls:actions.length, orient, small, clips, primaries,
+    duplicates:[...new Set(labels.filter((s,i)=>labels.indexOf(s)!==i))],
+    words:copy ? copy.split(/\s+/).length : 0,
+    overlay:document.querySelectorAll('dialog[open]').length,
+    broken:[...root.querySelectorAll('img')].filter(i=>visible(i) && !i.naturalWidth).length,
+    overflow:Math.max(0, document.documentElement.scrollWidth-innerWidth, root.scrollWidth-root.clientWidth)};
+}

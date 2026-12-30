@@ -8,7 +8,7 @@ A pass applies only to the linked checks. **Retest** marks older evidence after 
 
 **[Last full run · 2026-12-30](test-runs/2026-12-30T181721Z-full.md)** · 304 suites and browser flows · 301 passed · 3 failed · 0 incomplete
 
-[Latest focused run · 2026-12-30](test-runs/2026-12-30T182650Z-focused.md) · 50 suites and browser flows · 50 passed · 0 failed · 0 incomplete
+[Latest focused run · 2026-12-30](test-runs/2026-12-30T200105Z-focused.md) · 1 suites and browser flows · 1 passed · 0 failed · 0 incomplete
 
 ## À tester sur le téléphone
 
@@ -42,11 +42,11 @@ Aucun résultat confirmé pour cette version.
 
 **Partial delivery** · [R109](REVIEW.md?plain=1#L193), [R11](REVIEW.md?plain=1#L42), [R112](REVIEW.md?plain=1#L196), [R13](REVIEW.md?plain=1#L44), [R131](REVIEW.md?plain=1#L236), [R14](REVIEW.md?plain=1#L45), [R15](REVIEW.md?plain=1#L25), [R16](REVIEW.md?plain=1#L26), [R168](REVIEW.md?plain=1#L304), [R230](REVIEW.md?plain=1#L442), [R29](REVIEW.md?plain=1#L57), [R33](REVIEW.md?plain=1#L61), [R36](REVIEW.md?plain=1#L71), [R50](REVIEW.md?plain=1#L91), [R53](REVIEW.md?plain=1#L94)
 
-**Review needed** · [R102](REVIEW.md?plain=1#L186), [R128](REVIEW.md?plain=1#L230), [R133](REVIEW.md?plain=1#L244), [R84](REVIEW.md?plain=1#L153), [R85](REVIEW.md?plain=1#L154), [R86](REVIEW.md?plain=1#L155), [R87](REVIEW.md?plain=1#L156), [R88](REVIEW.md?plain=1#L157), [R89](REVIEW.md?plain=1#L158), [R90](REVIEW.md?plain=1#L159)
+**Review needed** · [R102](REVIEW.md?plain=1#L186), [R128](REVIEW.md?plain=1#L230), [R133](REVIEW.md?plain=1#L244), [R252](REVIEW.md?plain=1#L485), [R84](REVIEW.md?plain=1#L153), [R85](REVIEW.md?plain=1#L154), [R86](REVIEW.md?plain=1#L155), [R87](REVIEW.md?plain=1#L156), [R88](REVIEW.md?plain=1#L157), [R89](REVIEW.md?plain=1#L158), [R90](REVIEW.md?plain=1#L159)
 
 | Area | Tracked | Automated passes | Device or review pending | Future |
 |---|---:|---:|---:|---:|
-| Phone requests | 244 | 232 | 11 | 8 |
+| Phone requests | 245 | 233 | 12 | 8 |
 | Core app journeys | 24 | 24 | 0 | 0 |
 | Practice and dialogue · answers 4–8 | 16 | 16 | 0 | 0 |
 | Data and generation | 5 | 5 | 0 | 0 |
@@ -236,6 +236,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R25](REVIEW.md?plain=1#L53) · Progress overview | Live | [2026-12-30 · Pass](test-runs/2026-12-30T181721Z-full.md#R25) | — |
 | [R250](REVIEW.md?plain=1#L480) · Grammar inside ordinary practice | Preview | [2026-12-30 · Pass](test-runs/2026-12-30T181721Z-full.md#R250) | — |
 | [R251](REVIEW.md?plain=1#L481) · Adaptive grammar transfer | Preview | [2026-12-30 · Pass](test-runs/2026-12-30T181721Z-full.md#R251) | — |
+| [R252](REVIEW.md?plain=1#L485) · Mobile journey gallery | Live | [2026-12-30 · Pass](test-runs/2026-12-30T200105Z-focused.md#R252) | Review needed |
 | [R26](REVIEW.md?plain=1#L54) · Level book | Live | [2026-12-30 · Pass](test-runs/2026-12-30T181721Z-full.md#R26) | — |
 | [R27](REVIEW.md?plain=1#L55) · Scenario progress | Live | [2026-12-30 · Pass](test-runs/2026-12-30T181721Z-full.md#R27) | — |
 | [R28](REVIEW.md?plain=1#L56) · Reuse | Live | [2026-12-30 · Pass](test-runs/2026-12-30T181721Z-full.md#R28) | — |

@@ -1,0 +1,12 @@
+{
+  "Session length and pace": ["spins", "shortFirst", "advanceSeconds", "paceBand"],
+  "Verb selection in context": ["contrastEvery", "pool"],
+  "New versus review mix": ["repairSlots", "reviewShare", "reviewFresh", "reviewOrder", "probeEvery"],
+  "Advanced retry policy": ["retryGap", "parkAfter", "parkMinutes"],
+  "Advanced first recall counts": ["recallNew", "recallKnown", "recallMastered"],
+  "Review spacing and difficult words": ["spacing", "difficultDays", "difficultWins", "fluentDays", "knownDays", "masteredDays", "pauseMastered", "autoRest"],
+  "Grammar assistance": ["grammarSupport", "grammarFast", "grammarContext", "grammarInsert", "grammarBonus"],
+  "Advanced exercise transitions": ["choiceGoal", "recallGoal", "reviewChoices", "reviewMisses", "reviewSentences"],
+  "Speaking and listening": ["mode", "autoMic", "autoplay", "rate"],
+  "Music and effects": ["worldMusic", "worldTheme", "sprintGuitar", "sessionMusic", "musicVolume", "sound", "spokenCheers"]
+}

@@ -55,6 +55,9 @@ def verify(check_tests=True):
     print(run('node','scripts/audit-replay.mjs'))
     print(run('node','scripts/check-pilots.mjs'))
     run(sys.executable,'-B','tests/acceptance_test.py')
+    run(sys.executable,'-B','tests/visual_gallery_test.py')
+    run(sys.executable,'-B','tests/integration_map_test.py')
+    print(run(sys.executable,'-B','scripts/integration_map.py','--check'), flush=True)
     run(sys.executable,'-B','tests/production_trial_test.py')
     run(sys.executable,'-B','tests/concept_candidates_test.py')
     run(sys.executable,'-B','tests/lexical_candidates_test.py')
@@ -75,11 +78,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true',help='verify agents, offline files, data and tests')
     parser.add_argument('--mobile',action='store_true',help='also run the local Playwright flows')
+    parser.add_argument('--history',action='store_true',help='also print earlier release notes')
     args = parser.parse_args()
     print(run('git','status','--short','--branch'))
     print(run('git','log','-2','--oneline'))
-    print((ROOT/'docs/RESUME.md').read_text().strip(), flush=True)
+    resume=(ROOT/'docs/RESUME.md').read_text()
+    print((resume if args.history else resume.partition('## Earlier handoffs')[0]).strip(), flush=True)
     check = args.check or args.mobile
+    if not check:
+        print(run(sys.executable,'-B','scripts/integration_map.py','--check'), flush=True)
     print(run('node', 'scripts/content-review.mjs', *(['--check'] if check else [])), flush=True)
     validation = subprocess.run([sys.executable,'-B','scripts/acceptance.py','check'],cwd=ROOT)
     if check:
