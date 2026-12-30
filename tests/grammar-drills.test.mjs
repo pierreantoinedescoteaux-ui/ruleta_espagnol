@@ -144,3 +144,14 @@ test('a prior sentence accelerates a new lesson without overriding established l
   st.settings.grammarFast=false;
   assert.equal(grammarTurn(st,{...task,guided:true}).stage,'choice');
 });
+test('the exact reviewed gap recognizes all authored distractors, even when only part of a chunk changes',()=>{
+  for(const {key,item} of inventory){
+    const start=item.prompt.indexOf('___'),slot={start,end:start+item.answer.length};
+    for(const choice of item.choices){
+      const st={};
+      observeGrammar(st,item.es,item.prompt.replace('___',choice),slot);
+      assert.deepEqual(Object.keys(useRecords(st)),[key],item.es);
+      assert.equal(useRecords(st)[key].weak,choice!==item.answer,item.es);
+    }
+  }
+});

@@ -76,11 +76,15 @@ export function drillRound(st,scope,rand=Math.random){
     const rank=({key,item,dice})=>{
       const r=uses[key];
       const contrast=order.length%2 && partner(key,prior.key);
+      // Compare matching nouns when both intentions use them naturally,
+      // e.g. Voy al hotel / Estoy en el hotel.
+      const tail=s=>s.toLowerCase().match(/\p{L}+/gu)?.at(-1);
+      const paired=contrast && tail(item.es)===tail(prior.item.es);
       const focus=focused?(key===scope && !(order.length%2)?-150:partner(key,scope)?-20:0):0;
       // Both families should appear even after many misses on one side.
       const balance=scope==='duo' && !seenFamily.has(families[key])?-110:0;
       return balance+focus+dice+(recent(r,item)?80:0)+(r?.weak?-18:useScore(r)/10)+(keys.has(key)?24:0)
-        +(prior?.item.answer===item.answer?12:0)+(contrast?-10:0)
+        +(prior?.item.answer===item.answer?12:0)+(paired?-15:contrast?-10:0)
         +(scope==='all' && !(order.length%2) && seenFamily.has(families[key])?12:0)
         +Math.min(6,r?.tries||0);
     };

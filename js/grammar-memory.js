@@ -1,6 +1,6 @@
 // One record per grammatical decision. No learner text, XP, tense or word
 // schedule here. The records travel with the existing validated rule backup.
-import {decisions,decisionFor,labels,families} from './grammar-context.js';
+import {decisions,decisionFor,labels,families,reviewedGap} from './grammar-context.js';
 import {lessons} from './rule-data.js';
 import {exchangeFor} from './grammar-use.js';
 import {pref} from './learning-policy.js';
@@ -114,6 +114,15 @@ export function observeGrammar(st,es,actual,slot){
   if(!pref(st.settings,'grammarContext') || !es || !actual?.trim())return;
   const model=tokens(es),said=tokens(actual);
   if(!said.length || model.length<2)return;
+  const authored=slot && reviewedGap(es,slot);
+  if(authored){
+    const before=es.slice(0,slot.start),after=es.slice(slot.end);
+    const same=words=>words.length===said.length && words.every((t,i)=>t.value===said[i].value);
+    if(authored.choices.some(choice=>same(tokens(before+choice+after)))){
+      noteUse(st,authored.key,es,same(model));
+      return;
+    }
+  }
   let left=0,right=0;
   while(left<model.length && model[left].value===said[left]?.value)left++;
   while(left+right<model.length && left+right<said.length &&

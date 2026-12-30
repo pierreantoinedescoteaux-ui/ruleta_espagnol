@@ -226,10 +226,18 @@ line('desire','Tengo ganas [de] nadar.','J’ai envie de nager.','a|en','Devant 
 // Preserve the exact span of every authored prompt. Resolve the catalogue
 // lazily so importing the scorer does not initialize the full app at startup.
 let models,nouns;
+const options=new Map();
+// Only an authored contrast can establish a mistake such as "le lo"
+// for "se lo" where a plain text diff would identify half the decision.
+export function reviewedGap(es,{start,end}){
+  if(!models)prepare();
+  return options.get(es+'|'+start+'|'+end);
+}
 const lower=s=>s.normalize('NFC').toLowerCase();
 function prepare(){
   models=new Map();
-  function remember(es,key,start,end){
+  function remember(es,key,start,end,choices){
+    options.set(es+'|'+start+'|'+end,{key,choices});
     const rows=models.get(es.toLowerCase()) || [];
     rows.push({key,start,end});
     models.set(es.toLowerCase(),rows);
@@ -240,10 +248,10 @@ function prepare(){
       const key=decisionFor(lesson,item);
       if(!key)continue;
       const start=item.prompt.indexOf('___');
-      remember(item.es,key,start,start+item.answer.length);
+      remember(item.es,key,start,start+item.answer.length,item.choices);
     }
   }
-  for(const row of contrasts)remember(row.es,row.key,row.start,row.end);
+  for(const row of contrasts)remember(row.es,row.key,row.start,row.end,row.choices);
   // Only recognize reviewed noun heads, never infer gender from the suffix.
   nouns=new Set();
   for(const {es} of uniqueCards){
