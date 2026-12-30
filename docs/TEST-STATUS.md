@@ -8,7 +8,7 @@ A pass applies only to the linked checks. **Retest** marks older evidence after 
 
 **[Last full run · 2026-12-30](test-runs/2026-12-30T222227Z-full.md)** · 306 suites and browser flows · 306 passed · 0 failed · 0 incomplete
 
-[Latest focused run · 2026-12-30](test-runs/2026-12-30T223524Z-focused.md) · 15 suites and browser flows · 15 passed · 0 failed · 0 incomplete
+[Latest focused run · 2026-12-30](test-runs/2026-12-30T232122Z-focused.md) · 15 suites and browser flows · 15 passed · 0 failed · 0 incomplete
 
 ## À tester sur le téléphone
 
@@ -42,11 +42,11 @@ Aucun résultat confirmé pour cette version.
 
 **Partial delivery** · [R109](REVIEW.md?plain=1#L193), [R11](REVIEW.md?plain=1#L42), [R112](REVIEW.md?plain=1#L196), [R13](REVIEW.md?plain=1#L44), [R131](REVIEW.md?plain=1#L236), [R14](REVIEW.md?plain=1#L45), [R15](REVIEW.md?plain=1#L25), [R16](REVIEW.md?plain=1#L26), [R168](REVIEW.md?plain=1#L304), [R230](REVIEW.md?plain=1#L442), [R29](REVIEW.md?plain=1#L57), [R33](REVIEW.md?plain=1#L61), [R36](REVIEW.md?plain=1#L71), [R50](REVIEW.md?plain=1#L91), [R53](REVIEW.md?plain=1#L94)
 
-**Review needed** · [R102](REVIEW.md?plain=1#L186), [R128](REVIEW.md?plain=1#L230), [R133](REVIEW.md?plain=1#L244), [R252](REVIEW.md?plain=1#L485), [R84](REVIEW.md?plain=1#L153), [R85](REVIEW.md?plain=1#L154), [R86](REVIEW.md?plain=1#L155), [R87](REVIEW.md?plain=1#L156), [R88](REVIEW.md?plain=1#L157), [R89](REVIEW.md?plain=1#L158), [R90](REVIEW.md?plain=1#L159)
+**Review needed** · [R102](REVIEW.md?plain=1#L186), [R128](REVIEW.md?plain=1#L230), [R133](REVIEW.md?plain=1#L244), [R252](REVIEW.md?plain=1#L485), [R256](REVIEW.md?plain=1#L493), [R84](REVIEW.md?plain=1#L153), [R85](REVIEW.md?plain=1#L154), [R86](REVIEW.md?plain=1#L155), [R87](REVIEW.md?plain=1#L156), [R88](REVIEW.md?plain=1#L157), [R89](REVIEW.md?plain=1#L158), [R90](REVIEW.md?plain=1#L159)
 
 | Area | Tracked | Automated passes | Device or review pending | Future |
 |---|---:|---:|---:|---:|
-| Phone requests | 248 | 236 | 12 | 8 |
+| Phone requests | 249 | 237 | 13 | 8 |
 | Core app journeys | 24 | 24 | 0 | 0 |
 | Practice and dialogue · answers 4–8 | 16 | 16 | 0 | 0 |
 | Data and generation | 5 | 5 | 0 | 0 |
@@ -236,10 +236,11 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R25](REVIEW.md?plain=1#L53) · Progress overview | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#R25) | — |
 | [R250](REVIEW.md?plain=1#L480) · Grammar inside ordinary practice | Preview | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#R250) | — |
 | [R251](REVIEW.md?plain=1#L481) · Adaptive grammar transfer | Preview | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#R251) | — |
-| [R252](REVIEW.md?plain=1#L485) · Mobile journey gallery | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222814Z-focused.md#R252) | Review needed |
-| [R253](REVIEW.md?plain=1#L489) · Explain and retry the changed word | Live | [2026-12-30 · Pass](test-runs/2026-12-30T223524Z-focused.md#R253) | — |
-| [R254](REVIEW.md?plain=1#L490) · Pick the next useful word | Live | [2026-12-30 · Pass](test-runs/2026-12-30T223524Z-focused.md#R254) | — |
-| [R255](REVIEW.md?plain=1#L491) · Read today's plan and optional work | Live | [2026-12-30 · Pass](test-runs/2026-12-30T223524Z-focused.md#R255) | — |
+| [R252](REVIEW.md?plain=1#L485) · Mobile journey gallery | Live | [2026-12-30 · Pass](test-runs/2026-12-30T232122Z-focused.md#R252) | Review needed |
+| [R253](REVIEW.md?plain=1#L489) · Explain and retry the changed word | Live | [2026-12-30 · Pass](test-runs/2026-12-30T232122Z-focused.md#R253) | — |
+| [R254](REVIEW.md?plain=1#L490) · Pick the next useful word | Live | [2026-12-30 · Pass](test-runs/2026-12-30T232122Z-focused.md#R254) | — |
+| [R255](REVIEW.md?plain=1#L491) · Read today's plan and optional work | Live | [2026-12-30 · Pass](test-runs/2026-12-30T232122Z-focused.md#R255) | — |
+| [R256](REVIEW.md?plain=1#L493) · Focused mobile reviews and persistent UI board | Live | [2026-12-30 · Pass](test-runs/2026-12-30T232122Z-focused.md#R256) | Review needed |
 | [R26](REVIEW.md?plain=1#L54) · Level book | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#R26) | — |
 | [R27](REVIEW.md?plain=1#L55) · Scenario progress | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#R27) | — |
 | [R28](REVIEW.md?plain=1#L56) · Reuse | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#R28) | — |
@@ -312,79 +313,79 @@ Some checks overlap. For example, the verb wall is one request with separate che
 
 | Feature | Delivery | Last automated check | Other evidence |
 |---|---|---|---|
-| [A01](FEATURES.md?plain=1#L150) · Home | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A01) | — |
-| [A02](FEATURES.md?plain=1#L151) · Daily goal | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A02) | — |
-| [A03](FEATURES.md?plain=1#L152) · Guided scenes | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A03) | — |
-| [A04](FEATURES.md?plain=1#L153) · Search and dictionary | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A04) | — |
-| [A05](FEATURES.md?plain=1#L154) · Map and story | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A05) | — |
-| [A06](FEATURES.md?plain=1#L155) · Places | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A06) | — |
-| [A07](FEATURES.md?plain=1#L156) · Cali | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A07) | — |
-| [A08](FEATURES.md?plain=1#L157) · Meeting someone | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A08) | — |
-| [A09](FEATURES.md?plain=1#L158) · Lexique | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A09) | — |
-| [A10](FEATURES.md?plain=1#L159) · Private notebook | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A10) | — |
-| [A11](FEATURES.md?plain=1#L160) · Mode availability | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A11) | — |
-| [A12](FEATURES.md?plain=1#L161) · Mes mots | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A12) | — |
-| [A13](FEATURES.md?plain=1#L162) · Word placement | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A13) | — |
-| [A14](FEATURES.md?plain=1#L163) · Corrections | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A14) | — |
-| [A15](FEATURES.md?plain=1#L164) · R and RR | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A15) | — |
-| [A16](FEATURES.md?plain=1#L165) · Voice input | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A16) | — |
-| [A17](FEATURES.md?plain=1#L166) · Rewards | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A17) | — |
-| [A18](FEATURES.md?plain=1#L167) · Conjugations | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A18) | — |
-| [A19](FEATURES.md?plain=1#L168) · Sentence practice | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A19) | — |
-| [A20](FEATURES.md?plain=1#L169) · Conversation roles | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A20) | — |
-| [A21](FEATURES.md?plain=1#L170) · Word formation | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A21) | — |
-| [A22](FEATURES.md?plain=1#L171) · Themed vocabulary | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A22) | — |
-| [A23](FEATURES.md?plain=1#L172) · Content authoring | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A23) | — |
-| [A24](FEATURES.md?plain=1#L173) · Progress and backup | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A24) | — |
+| [A01](FEATURES.md?plain=1#L152) · Home | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A01) | — |
+| [A02](FEATURES.md?plain=1#L153) · Daily goal | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A02) | — |
+| [A03](FEATURES.md?plain=1#L154) · Guided scenes | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A03) | — |
+| [A04](FEATURES.md?plain=1#L155) · Search and dictionary | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A04) | — |
+| [A05](FEATURES.md?plain=1#L156) · Map and story | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A05) | — |
+| [A06](FEATURES.md?plain=1#L157) · Places | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A06) | — |
+| [A07](FEATURES.md?plain=1#L158) · Cali | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A07) | — |
+| [A08](FEATURES.md?plain=1#L159) · Meeting someone | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A08) | — |
+| [A09](FEATURES.md?plain=1#L160) · Lexique | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A09) | — |
+| [A10](FEATURES.md?plain=1#L161) · Private notebook | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A10) | — |
+| [A11](FEATURES.md?plain=1#L162) · Mode availability | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A11) | — |
+| [A12](FEATURES.md?plain=1#L163) · Mes mots | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A12) | — |
+| [A13](FEATURES.md?plain=1#L164) · Word placement | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A13) | — |
+| [A14](FEATURES.md?plain=1#L165) · Corrections | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A14) | — |
+| [A15](FEATURES.md?plain=1#L166) · R and RR | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A15) | — |
+| [A16](FEATURES.md?plain=1#L167) · Voice input | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A16) | — |
+| [A17](FEATURES.md?plain=1#L168) · Rewards | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A17) | — |
+| [A18](FEATURES.md?plain=1#L169) · Conjugations | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A18) | — |
+| [A19](FEATURES.md?plain=1#L170) · Sentence practice | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A19) | — |
+| [A20](FEATURES.md?plain=1#L171) · Conversation roles | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A20) | — |
+| [A21](FEATURES.md?plain=1#L172) · Word formation | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A21) | — |
+| [A22](FEATURES.md?plain=1#L173) · Themed vocabulary | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A22) | — |
+| [A23](FEATURES.md?plain=1#L174) · Content authoring | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A23) | — |
+| [A24](FEATURES.md?plain=1#L175) · Progress and backup | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#A24) | — |
 
 ## Practice and dialogue · answers 4–8
 
 | Feature | Delivery | Last automated check | Other evidence |
 |---|---|---|---|
-| [D01](FEATURES.md?plain=1#L61) · Choices → recall | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D01) | — |
-| [D02](FEATURES.md?plain=1#L62) · Automatic transition | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D02) | — |
-| [D03](FEATURES.md?plain=1#L63) · Recall → dialogue | Partial | [2026-12-30 · Examples passed](test-runs/2026-12-30T222227Z-full.md#D03) | — |
-| [D04](FEATURES.md?plain=1#L64) · Return to words | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D04) | — |
-| [D05](FEATURES.md?plain=1#L65) · Adaptive pace | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D05) | — |
-| [D06](FEATURES.md?plain=1#L66) · Level progression | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D06) | — |
-| [D07](FEATURES.md?plain=1#L67) · Three levels | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D07) | — |
-| [D08](FEATURES.md?plain=1#L68) · Replay variety | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D08) | — |
-| [D09](FEATURES.md?plain=1#L69) · Branching | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D09) | — |
-| [D10](FEATURES.md?plain=1#L70) · Weak vocabulary | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D10) | — |
-| [D11](FEATURES.md?plain=1#L71) · Scenario progress | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D11) | — |
-| [D12](FEATURES.md?plain=1#L72) · Reusable templates | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D12) | — |
-| [D13](FEATURES.md?plain=1#L73) · Free replies | Partial | [2026-12-30 · Examples passed](test-runs/2026-12-30T222227Z-full.md#D13) | — |
-| [D14](FEATURES.md?plain=1#L74) · Sentence credit | Partial | [2026-12-30 · Examples passed](test-runs/2026-12-30T222227Z-full.md#D14) | — |
-| [D15](FEATURES.md?plain=1#L75) · Resume and browse | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D15) | — |
-| [D16](FEATURES.md?plain=1#L76) · Coverage | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D16) | — |
+| [D01](FEATURES.md?plain=1#L63) · Choices → recall | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D01) | — |
+| [D02](FEATURES.md?plain=1#L64) · Automatic transition | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D02) | — |
+| [D03](FEATURES.md?plain=1#L65) · Recall → dialogue | Partial | [2026-12-30 · Examples passed](test-runs/2026-12-30T222227Z-full.md#D03) | — |
+| [D04](FEATURES.md?plain=1#L66) · Return to words | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D04) | — |
+| [D05](FEATURES.md?plain=1#L67) · Adaptive pace | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D05) | — |
+| [D06](FEATURES.md?plain=1#L68) · Level progression | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D06) | — |
+| [D07](FEATURES.md?plain=1#L69) · Three levels | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D07) | — |
+| [D08](FEATURES.md?plain=1#L70) · Replay variety | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D08) | — |
+| [D09](FEATURES.md?plain=1#L71) · Branching | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D09) | — |
+| [D10](FEATURES.md?plain=1#L72) · Weak vocabulary | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D10) | — |
+| [D11](FEATURES.md?plain=1#L73) · Scenario progress | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D11) | — |
+| [D12](FEATURES.md?plain=1#L74) · Reusable templates | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D12) | — |
+| [D13](FEATURES.md?plain=1#L75) · Free replies | Partial | [2026-12-30 · Examples passed](test-runs/2026-12-30T222227Z-full.md#D13) | — |
+| [D14](FEATURES.md?plain=1#L76) · Sentence credit | Partial | [2026-12-30 · Examples passed](test-runs/2026-12-30T222227Z-full.md#D14) | — |
+| [D15](FEATURES.md?plain=1#L77) · Resume and browse | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D15) | — |
+| [D16](FEATURES.md?plain=1#L78) · Coverage | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#D16) | — |
 
 ## Data and generation
 
 | Feature | Delivery | Last automated check | Other evidence |
 |---|---|---|---|
-| [M01](FEATURES.md?plain=1#L82) · Related categories | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#M01) | — |
-| [M02](FEATURES.md?plain=1#L83) · Dialogue filters | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#M02) | — |
-| [M03](FEATURES.md?plain=1#L84) · Generated scenarios | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#M03) | — |
-| [M04](FEATURES.md?plain=1#L85) · Metadata coverage | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#M04) | — |
-| [M05](FEATURES.md?plain=1#L86) · Meanings in context | Partial | [2026-12-30 · Examples passed](test-runs/2026-12-30T222227Z-full.md#M05) | — |
+| [M01](FEATURES.md?plain=1#L84) · Related categories | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#M01) | — |
+| [M02](FEATURES.md?plain=1#L85) · Dialogue filters | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#M02) | — |
+| [M03](FEATURES.md?plain=1#L86) · Generated scenarios | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#M03) | — |
+| [M04](FEATURES.md?plain=1#L87) · Metadata coverage | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#M04) | — |
+| [M05](FEATURES.md?plain=1#L88) · Meanings in context | Partial | [2026-12-30 · Examples passed](test-runs/2026-12-30T222227Z-full.md#M05) | — |
 
 ## Verbs · answers 1–3
 
 | Feature | Delivery | Last automated check | Other evidence |
 |---|---|---|---|
-| [V01](FEATURES.md?plain=1#L41) · Recommendations | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V01) | — |
-| [V02](FEATURES.md?plain=1#L42) · Trophy wall | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V02) | — |
-| [V03](FEATURES.md?plain=1#L43) · Pronoun progress | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V03) | — |
-| [V04](FEATURES.md?plain=1#L44) · Irregular verbs | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V04) | — |
-| [V05](FEATURES.md?plain=1#L45) · Exceptions | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V05) | — |
-| [V06](FEATURES.md?plain=1#L46) · Mixed drills | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V06) | — |
-| [V07](FEATURES.md?plain=1#L47) · Table first | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V07) | — |
-| [V08](FEATURES.md?plain=1#L48) · Spanish cues | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V08) | — |
-| [V09](FEATURES.md?plain=1#L49) · French → Spanish | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V09) | — |
-| [V10](FEATURES.md?plain=1#L50) · Skill transfer | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V10) | — |
-| [V11](FEATURES.md?plain=1#L51) · Prerequisites | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V11) | — |
-| [V12](FEATURES.md?plain=1#L52) · Return to dialogue | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V12) | — |
-| [V13](FEATURES.md?plain=1#L53) · Sentence examples | Partial | [2026-12-30 · Examples passed](test-runs/2026-12-30T222227Z-full.md#V13) | — |
+| [V01](FEATURES.md?plain=1#L43) · Recommendations | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V01) | — |
+| [V02](FEATURES.md?plain=1#L44) · Trophy wall | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V02) | — |
+| [V03](FEATURES.md?plain=1#L45) · Pronoun progress | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V03) | — |
+| [V04](FEATURES.md?plain=1#L46) · Irregular verbs | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V04) | — |
+| [V05](FEATURES.md?plain=1#L47) · Exceptions | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V05) | — |
+| [V06](FEATURES.md?plain=1#L48) · Mixed drills | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V06) | — |
+| [V07](FEATURES.md?plain=1#L49) · Table first | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V07) | — |
+| [V08](FEATURES.md?plain=1#L50) · Spanish cues | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V08) | — |
+| [V09](FEATURES.md?plain=1#L51) · French → Spanish | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V09) | — |
+| [V10](FEATURES.md?plain=1#L52) · Skill transfer | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V10) | — |
+| [V11](FEATURES.md?plain=1#L53) · Prerequisites | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V11) | — |
+| [V12](FEATURES.md?plain=1#L54) · Return to dialogue | Live | [2026-12-30 · Pass](test-runs/2026-12-30T222227Z-full.md#V12) | — |
+| [V13](FEATURES.md?plain=1#L55) · Sentence examples | Partial | [2026-12-30 · Examples passed](test-runs/2026-12-30T222227Z-full.md#V13) | — |
 
 ## Project workflow
 

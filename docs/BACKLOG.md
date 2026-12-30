@@ -1,11 +1,8 @@
 # Ruleta backlog
 
-**Visual review and integration follow-up · 1.93.0** · [Results of round two](REVIEW-ROUND-2.md).
+**UI and UX** · [One board by page and shared system](UI-BOARD.md) holds the follow-up work from [the first review](BLIND-REVIEW.md) and [the second review](REVIEW-ROUND-2.md). Carry new findings there. Check [untested actions](UI-ACTIONS.md) before expanding coverage.
 
-- Check the new [learner decisions](REVIEW-ROUND-2.md) on a phone. Compare offline sign-in and local practice under connection loss. Review more meaning-changing pairs with unambiguous French prompts before extending the subject rule.
-- First visit and shared account link. Compare a short guided first action and skippable slides. The café trial already works. A new profile sees competing starts. The shared link lands inside settings with the page heading offscreen. Establish orientation, local use, optional sign-in and recovery. Keep replay and ordinary resume.
-- [Calendar and shared units](INTEGRATION.md). The full month, selectable dates, completion ticks and eligible task launch exist. Add explicit task-to-unit relationships where valid. Reuse a compact unit component with artwork, a text/icon state and an accessible in-progress cue. Check pending, finished, unavailable and early-completion states. Return to the selected day and keep calendar completion separate from unit credit.
-- Keep the rest of the audit open. Explain differing Bronze and word counts, consolidate duplicate practice controls and reduce the filtered-list header. Verify the mixed grammar route, conversation labels and the four-location plaza. Preserve intentional options, visual identity and direct return.
+Review more meaning-changing pairs with unambiguous French prompts before extending the subject rule.
 
 **R248–251 · Phone and retention checks** · Try the [grammar contrast](GRAMMAR-PATH.md#192--practise-a-decision) on a Pixel, then check the same decision the next day without looking. Record confusing alternatives, false penalties and stale prompts separately. Distinguish the 16 uses absent from the catalogue scan from missing dedicated exercises.
 

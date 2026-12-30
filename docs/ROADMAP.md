@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**UI and UX · [live board](UI-BOARD.md) · [click coverage](UI-ACTIONS.md)** · For an autonomous run, group the highest priority issues by shared system. Reproduce, fix, retest the relevant journeys, record proof, then choose the next open item. Leave ambiguous, device-only or blocked items visible. [Review commands](VISUAL-QA.md).
+
 **1.93.0 · R253–255** · [Second mobile review](REVIEW-ROUND-2.md). Test the changed journeys with a real learner. Keep the distinction between a completed tap sequence and understanding what the app is asking.
 
 **Before expanding the UI** · Follow [integration](INTEGRATION.md) and [visual review](VISUAL-QA.md). First compare lightweight entry designs against a friend’s first visit and a returning learner’s one-tap resume. See the [open integration gaps](BACKLOG.md).

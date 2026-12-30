@@ -16,6 +16,12 @@ For every new learning task, first identify the decision the learner needs to ma
 
 Ruleta is a French-first Spanish practice app for Colombia. Claude Code imports these instructions through CLAUDE.md. On resume, read [the current checkpoint](docs/RESUME.md), [learner decisions](docs/LEARNER.md) and [the short roadmap](docs/ROADMAP.md). Run `python3 scripts/checkpoint.py` to see branch, local changes and commits. Preserve concurrent work. Reopen only the relevant references below.
 
+## Focused UI and UX work
+
+For a UI run, read the [board](docs/UI-BOARD.md) first. Pick a shared problem with the greatest learner impact. Start with `python3 -B scripts/ui_review.py --issue UX04` (replace the ID) or preview the current diff without arguments. Use `--run --sync` for affected profiles. The script runs locally without AI. Read triage.json first, then review.json for exact differences. Inspect only changed pictures, new risks and necessary context. Reuse captures with `--report` and `--against`. Log unresolved findings by page and shared system. Keep a failure or missing path open. Recheck the trigger, the intended destination, Back and saved state. Verify a shared fix through another entry point. Record evidence before closing a row. See [the review loop](docs/VISUAL-QA.md).
+
+For ordinary edits, iterate with the selected visual journeys and related functional checks. Do not run every browser or request a full image review for each small tweak. The explicit release check in step 5 still applies once per integrated app delivery. Use a complete interaction inventory only for a requested audit, broad navigation work or a baseline refresh. No arbitrary clicks, production accounts or destructive operations. Treat exercised controls, correct behavior and usability as separate claims.
+
 ## Content review on every resume
 
 Use [recurring content checks](docs/CONTENT-CHECKS.md) for every vocabulary addition, including one form or sense, and both sections for new or expanded subjects. When the learner shares Mes retours, follow the report steps there. Separate local mistakes from reusable failure patterns. Add the regression to the relevant workflow and never commit private exports or notes.

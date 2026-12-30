@@ -4,6 +4,8 @@
 
 **Integration before implementation.** Start with the [reuse and coverage check](INTEGRATION.md). Inspect existing screens, artwork, entry points and state. Test all relevant consumers or record a specific exception. The checkpoint flags changed direct callers and possible parallel implementations. The inventory cannot certify integration.
 
+**Focused QA · R256.** Preview a change with `python3 -B scripts/ui_review.py`. Use `--issue UX04 --run --sync` to reproduce one [board item](UI-BOARD.md) at both sizes. The [instructions](VISUAL-QA.md) cover image selection, untested controls and the autonomous loop. Small iterations do not need full app acceptance. Whole-app release evidence is still collected at the delivery boundary.
+
 **Visual acceptance · R252.** Use the [mobile journey gallery](VISUAL-QA.md) before and after learner-facing changes. Full acceptance runs include it automatically. Audits reuse a recent matching pass. Use `python3 scripts/checkpoint.py --history` only when you need earlier handoffs. Read the delta and inspect the actual screen with its surrounding steps. Record independent review separately. Use `python3 -B scripts/visual_gallery.py --only new` to iterate on first use, sign-in and settings.
 
 **Contextual grammar.** Run `node scripts/audit-grammar-context.mjs` for the bilingual inventory, embedded opportunities, distractors and first-session reply coverage. Use `python3 scripts/acceptance.py run R248 R249 R250 R251` to replay the learning and mobile checks.

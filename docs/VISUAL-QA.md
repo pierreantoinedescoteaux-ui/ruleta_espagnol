@@ -2,6 +2,44 @@
 
 A working control can still be in the wrong place. Judge the whole trip from an ordinary entry to a useful result and back. Use this process in every chat that changes the learner experience. Keep it proportional. A small copy fix can use a focused before/after. A new destination deserves alternatives.
 
+## Low-cost review loop · R256
+
+The default is a plan. No new watcher, scheduled job, model call or automatic full suite. Work from the [board](UI-BOARD.md) and use the existing script for each layer.
+
+```sh
+python3 -B scripts/ui_review.py --queue
+python3 -B scripts/ui_review.py                         # unstaged, staged and untracked vs HEAD
+python3 -B scripts/ui_review.py --since HEAD^          # include the last commit
+python3 -B scripts/ui_review.py --issue UX04           # inspect selection only
+python3 -B scripts/ui_review.py --issue UX04 --run --sync
+python3 -B scripts/action_audit.py --only word_scroll lexicon_tiles
+python3 -B scripts/ui_review.py --report latest --against run-EXAMPLE
+```
+
+1. Pick a P1 learner problem or one shared system. Check that it matters before changing the interface. `--area` and `--issue` select the explicit scope instead of the diff. File matching uses shared owners and known page styles. Shared shell files and unmapped app files widen to the visual gallery. Inspect the printed scope. It is a hint, not a dependency proof. The recommended functional flows are separate. Include cross-cutting callers when a change can affect them.
+2. Capture before editing or reuse a matching run. `--run` exercises the selected profiles at both phone sizes. No AI is invoked. For an even smaller first pass use the one-width command below. Work in isolated synthetic contexts. Keep the same profile for comparisons. `--against` accepts an earlier successful run covering the requested profiles and widths, even a partial run. The comparison directory is separate from both originals.
+3. Start with `triage.json`. With Pillow and matching local captures the script sets aside tiny rendering noise on an identical app and browser only. It requires identical taps, metrics, warnings and errors, changes of at most two per RGB channel, at most 25 differing pixels and at most one pixel per ten thousand. All other differences stay in the queue. No Pillow or no previous PNG means exact matching only. Read `review.json` for missing captures, failures, new warnings, extra taps, changed images and nearby IDs. A missing step blocks closure. A changed browser may cause widespread pixel noise. `changed.html` contains only new or changed PNGs, once per exact image. The number in the sheet maps to `sheetNumber` in the small report. No file is created for identical pictures. Tap changes and new warnings can still require a check even when every PNG is identical. Open the original image and neighbors only where needed. Keep blind reviewers free of the warning list. Inspect a sample of unchanged states on broad reviews. Exact hashes can flag harmless changes and cannot detect an invisible broken handler.
+4. `--sync` retains new signals under stable IDs. The same route and warning category are grouped across widths. A returned signal on a Fixed issue marks Recheck. A partial run cannot auto-close anything. Update issue text, priority, system and status after judgment. Add qualitative findings with the next UX number and a dash in Signals. Preserve prior evidence when updating. Keep a short reason on accepted exceptions. Stop a cycle when only hardware or product decisions remain, a fix has twice failed the same check, or further changes would require unrelated redesign. Record the blocker and continue independent work.
+5. On retest verify actual destinations, saved credit, cancellation and Back. Repeat the smaller loop for the next shared problem. Keep full acceptance for a coordinated release or explicit full test. A focused result never renews untested routes. The default checkpoint reports stale evidence without starting every test.
+
+## What the action counts mean
+
+`actions.json` records control groups seen at captures and before trusted clicks or changes in the synthetic browser. The active dialog or underlying page includes offscreen rendered items, excludes hidden drawers and keeps disabled-only targets separate. The observer cannot activate anything. Browser tests themselves use existing fixtures. A passed route credits observed interaction, not every variant's correctness. Identical markup can merge distinct actions, and dynamic markup can split one. Unvisited states, gestures, Canvas regions, custom handlers lacking control markup and native dialogs may be absent. The inventory is a lower bound on route discovery. It is not proof of exhaustive coverage.
+
+Use `python3 -B scripts/action_report.py latest` for a local filterable list, including control groups absent from the tracked reference. Add `--focused .visual-qa/focused-interactions.json` to include a targeted run of the same build. Read the run’s `action-review.json` for new controls, failed journeys and representative checks. The short queue groups dictionary rows separately by page and status. The full list is in `controls.json`. Search the HTML or turn grouping off to see individual matches. A new label can change a key even when its handler stayed the same. The focused command above records only its selected checks in `.visual-qa/focused-interactions.json`. Never treat these as full evidence. For an explicit census only, reuse a full, successful visual run of the same build. Run these sequentially on small machines. The navigation checks compare the conversation directory and grammar topics to the catalogue, verify exits, and check learner credit. The extra routes exercise practice controls and file recovery with a disposable clipboard and local data. The settings probes replace the provider with in-memory storage and simulate browser installation and speech. These checks exercise the surrounding controls only. Actual identity, storage, voice and installation need their own acceptance checks.
+
+```sh
+python3 -Bu scripts/action_audit.py --all
+python3 -Bu scripts/navigation_audit.py
+python3 -Bu scripts/navigation_audit.py --extras
+python3 -Bu scripts/navigation_audit.py --settings
+python3 -B scripts/action_report.py run-EXAMPLE --publish --extra .visual-qa/navigation.json .visual-qa/navigation-extras.json .visual-qa/navigation-settings.json
+```
+
+For an isolated failure, inspect the log first. Repeat just the failed names with `scripts/action_audit.py --only` and append `--retest .visual-qa/focused-interactions.json` to the publication command. It requires the exact failed set to pass on the same app build after the sweep. It retains the original log and lists the retries. For a targeted menu check use `scripts/navigation_audit.py --only` with topic or grammar IDs. Keep file and production operations isolated.
+
+Review the [coverage report](UI-ACTIONS.md) and the ignored `.visual-qa/controls.html` before committing the new reference. Keep unverified controls on the board by surface. Avoid paying to recapture the full set for small changes.
+
 ## Design before implementation
 
 Begin with [necessity and integration](INTEGRATION.md). A technically correct screen can still be unnecessary.

@@ -2,6 +2,8 @@
 
 **[1.93.0 · R253–255](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Second mobile review](REVIEW-ROUND-2.md). Corrections and retry, new words after a partial or exhausted topic, and a task-first agenda. [306 checks passed](test-runs/2026-12-30T222227Z-full.md). The gallery now captures 114 states with independent tap counts. A simulated 1.92.1 upgrade retained seeded evidence on offline reopen. Real Pixel use and learner acceptance remain open.
 
+**R256 · Review tools** · [Board](UI-BOARD.md), [action inventory](UI-ACTIONS.md) and [review loop](VISUAL-QA.md). Start with `python3 -B scripts/ui_review.py --queue`. Preview a focused run by issue ID, then use `--run --sync` to capture and retain findings. Read triage.json before any images. The exact list remains in review.json. No app change for R256. [15 focused checks passed](test-runs/2026-12-30T232122Z-focused.md). In the separate click audit, 114 of 120 browser journeys passed first try. Six hit the 11-second service worker startup limit during concurrent checks. The exact six passed alone with unchanged timeouts. Run the census sequentially. Supplemental checks covered all 63 conversation menus and 18 grammar topics, local files, practice, settings and simulated account controls. Of 79 named HTML controls, only the hidden Apple provider was absent. Start coverage follow-ups at UX19–22. UX18 records a real navigation problem.
+
 **Next UI work** · [First visit, account, progression and calendar gaps](BACKLOG.md). Compare first actions before expanding the interface. Keep the main return action and optional practice visible.
 
 ## Earlier handoffs

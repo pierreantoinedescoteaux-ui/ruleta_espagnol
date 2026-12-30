@@ -324,3 +324,4 @@ R252 @visual_gallery !review
 R253 learner-decisions precision correction repair-practice @precise_repairs @visual_gallery
 R254 learner-decisions word-lesson @mixed_recall @word_learning @manual_return @visual_gallery
 R255 trip-plan plan-days @trip_planner @plan_calendar @learning_goals @visual_gallery
+R256 @visual_gallery !review

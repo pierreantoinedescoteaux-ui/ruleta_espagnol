@@ -56,6 +56,7 @@ def verify(check_tests=True):
     print(run('node','scripts/check-pilots.mjs'))
     run(sys.executable,'-B','tests/acceptance_test.py')
     run(sys.executable,'-B','tests/visual_gallery_test.py')
+    run(sys.executable,'-B','tests/ui_review_test.py')
     run(sys.executable,'-B','tests/integration_map_test.py')
     print(run(sys.executable,'-B','scripts/integration_map.py','--check'), flush=True)
     run(sys.executable,'-B','tests/production_trial_test.py')

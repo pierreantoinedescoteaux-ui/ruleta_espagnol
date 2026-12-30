@@ -10,9 +10,12 @@ def compare(rows, old, scope):
     previous = {r['id']:r for r in old if (r['width'],r['profile']) in scope}
     for r in rows:
         before = previous.pop(r['id'],None)
+        r['picture']='new' if not before else 'same' if before['digest']==r['digest'] else 'changed'
+        r['tapDelta']=r['taps']-before['taps'] if before else None
+        r['newFlags']=[x for x in r.get('notes',[]) if x not in (before or {}).get('notes',[])] if not before or 'notes' in before else []
         keys = ('digest','taps','metrics','errors','notes') if before and 'metrics' in before else ('digest','taps')
         r['change'] = 'new' if not before else 'changed' if any(
-            r[k]!=before[k] for k in keys) else 'same'
+            r[k]!=before[k] for k in keys) or any(before[k]!=r.get(k,[]) for k in ('notes','errors') if k in before) else 'same'
     return sorted(previous)
 
 
@@ -31,8 +34,12 @@ def blind(out):
     manifest=json.loads((out/'results.json').read_text())
     if manifest['failures'] or not manifest['rows']:
         raise ValueError('Choose a successful capture')
+    sheet(out,manifest,manifest['rows'],'blind.html')
+
+
+def sheet(out,manifest,rows,filename):
     cards=[]
-    for number,row in enumerate(manifest['rows'],1):
+    for number,row in enumerate(rows,1):
         width=int(row['width'])
         img=src(out,row['id'],row['digest'])
         cards.append(f'''<article data-width="{width}"><header><b>#{number:02d} · {width} px</b></header>
@@ -40,8 +47,8 @@ def blind(out):
     html=HEAD+'''<h1>Ruleta</h1><nav><select aria-label="Size" id="size">
     <option value="">All sizes</option>'''+''.join(f'<option>{int(w)}</option>' for w in manifest['widths'])+'''
     </select><span id="count" aria-live="polite"></span></nav><main>'''+''.join(cards)+'</main>'+VIEWER
-    (out/'blind.html').write_text(html)
-    print(out/'blind.html')
+    (out/filename).write_text(html)
+    if filename=='blind.html':print(out/filename)
 
 
 def build(out, manifest, reference=None):
@@ -64,6 +71,38 @@ def build(out, manifest, reference=None):
             prompts.setdefault(text,[]).append(i)
     summary=dict(app=manifest['app'],views=len(rows),review=len(flagged),changes=changed,
                  removed=removed,failures=manifest['failures'],prompts=prompts)
+    # The review queue is intentionally independent of general metric changes.
+    # Retain all changed IDs, but a repeated PNG needs only one visual read.
+    focus=[]
+    unique={}
+    for i,row in enumerate(rows):
+        reasons=[]
+        if row['errors']:reasons.append('error')
+        if row['newFlags']:reasons.append('new warning')
+        if row['tapDelta'] and row['tapDelta']>0:reasons.append('extra taps')
+        if row['picture']!='same':reasons.append(row['picture']+' picture')
+        if reasons:
+            adjacent=[a['id'] for a in rows[max(0,i-1):i+2] if a!=row and a['profile']==row['profile'] and a['width']==row['width']]
+            focus.append(dict(id=row['id'],reasons=reasons,nearby=adjacent))
+    pictures=[r for r in rows if r['picture']!='same']
+    for row in pictures: unique.setdefault(row['digest'],row)
+    summary.update(pictures=[r['id'] for r in pictures],focus=focus,
+                   sheet=[r['id'] for r in unique.values()],
+                   browserChanged=bool(old and old['browser']!=manifest['browser']))
+    if unique:
+        sheet(out,manifest,unique.values(),'changed.html')
+    else:
+        (out/'changed.html').unlink(missing_ok=True)
+    # Existing rough spots stay on the board. The shortlist prioritizes new
+    # evidence and links adjacent states by filename without attaching them.
+    focus.sort(key=lambda item:next((i for i,k in enumerate(['error','new warning','extra taps','new picture']) if k in item['reasons']),4))
+    for item in focus:
+        row=next(r for r in rows if r['id']==item['id'])
+        item['details']=row['errors']+row['newFlags']
+        item['tapDelta']=row['tapDelta']
+        if row['picture']!='same':item['sheetNumber']=summary['sheet'].index(unique[row['digest']]['id'])+1
+    (out/'review.json').write_text(json.dumps(dict(failures=manifest['failures'],missing=removed,
+            browserChanged=summary['browserChanged'],inspect=focus),ensure_ascii=False,indent=2))
     (out/'delta.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
     def card(number,r):
         key=r['id']
@@ -87,6 +126,8 @@ def build(out, manifest, reference=None):
     ref='Compared to '+old['app'] if old else 'First capture · no reference'
     if old and not reference: ref+=' · stored fingerprints only'
     if old and old['browser']!=manifest['browser']:alerts+='<p>Browser version changed. Expect rendering differences.</p>'
+    if unique:
+        alerts+=f'<p><a href="changed.html">Inspect {len(unique)} unique new or changed images</a></p>'
     options=''.join(f'<option>{h(p)}</option>' for p in manifest['profiles'])
     html=HEAD+f'''<div class="brand">RULETA　 /　 MOBILE REVIEW</div>
     <h1>Practice journeys</h1><p>{h(manifest["revision"])} · {manifest['app']} · Chromium {h(manifest["browser"])}</p>

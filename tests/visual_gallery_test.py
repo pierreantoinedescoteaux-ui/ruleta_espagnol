@@ -141,7 +141,7 @@ class VisualChecks(unittest.TestCase):
         with TemporaryDirectory() as base:
             out=Path(base)
             (out/'demo.png').write_bytes(b'fake')
-            row=dict(id='demo',name='sample',width=412,profile='new',digest='abc',taps=1,
+            row=dict(id='demo',name='sample',width=412,profile='new',digest=sha256(b'fake').hexdigest(),taps=1,
                      metrics={'controls':1},notes=['<b>warning</b>'],errors=[])
             build(out,dict(rows=[row],app='test',revision='abc',browser='test',
                            failures=[],widths=[412],profiles=['new']))

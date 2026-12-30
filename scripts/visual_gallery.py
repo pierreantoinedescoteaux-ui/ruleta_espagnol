@@ -10,6 +10,7 @@ from pathlib import Path
 
 from qa_run import ROOT, app_id
 from visual_report import build, blind
+from action_audit import Trace, summarize, stats
 
 HERE = Path(__file__).parent
 METRICS = (HERE/'visual_metrics.js').read_text()
@@ -65,6 +66,7 @@ class Tour:
     def __init__(self, page, url, profile, folder, rows):
         self.p, self.url, self.profile, self.folder, self.rows = page,url,profile,folder,rows
         self.width = page.viewport_size['width']
+        self.trace = Trace(page)
         self.taps = 0
 
     def start(self, fragment=''):
@@ -84,6 +86,7 @@ class Tour:
         p = self.p
         target = p.locator(ready).first
         target.wait_for(state='visible')
+        self.trace.snapshot()
         m = p.evaluate(METRICS)
         errors, notes = assess(m)
         if budget and self.taps>budget: notes.append(f'Route exceeds {budget} taps')
@@ -354,7 +357,7 @@ class Tour:
 
 
 def capture(browser,url,out,widths=SIZES,profiles=PROFILES):
-    rows, failures = [], []
+    rows, failures, traces = [], [], {}
     for width in widths:
         height,theme=SIZES[width]
         for profile in profiles:
@@ -370,8 +373,10 @@ def capture(browser,url,out,widths=SIZES,profiles=PROFILES):
             p.on('pageerror',lambda err:errors.append(str(err)[:150]))
             p.clock.set_fixed_time(datetime(2026,7,15,17,tzinfo=timezone.utc))
             count=len(rows)
+            tour=None
             try:
-                Tour(p,url,profile,out,rows).run()
+                tour=Tour(p,url,profile,out,rows)
+                tour.run()
             except Exception as exc:
                 import traceback
                 traceback.print_exc(limit=3)
@@ -381,10 +386,13 @@ def capture(browser,url,out,widths=SIZES,profiles=PROFILES):
                 except Exception:
                     pass
             finally:
+                if tour:traces[f'{width}-{profile}']=tour.trace.report(not errors and len(rows)>count and not any(r['errors'] for r in rows[count:]))
                 context.close()
             if count==len(rows): errors.append('No captures')
             failures.extend(f'{width} {profile} · {s}' for s in errors)
             print(f'{width} {profile} · {len(rows)-count} views',errors or '',flush=True)
+    actions=summarize(traces)
+    (out/'actions.json').write_text(json.dumps(dict(summary=stats(actions),runs=traces),ensure_ascii=False))
     return rows, failures
 
 
@@ -403,7 +411,7 @@ def baseline(base, name, portable=False):
         raise ValueError('Reference must be a full run without failures')
     if portable:
         minimal={key:data[key] for key in ('app','browser','revision')}
-        minimal['rows']=[{k:r[k] for k in ('id','profile','width','digest','taps')} for r in data['rows']]
+        minimal['rows']=[{k:r[k] for k in ('id','profile','width','digest','taps','notes','errors')} for r in data['rows']]
         PORTABLE.write_text(json.dumps(minimal,indent=2)+'\n')
         return
     dest=base/'baseline'
@@ -424,7 +432,7 @@ def run(browser,base=DEFAULT,widths=SIZES,profiles=PROFILES):
     with ThreadingHTTPServer(('127.0.0.1',0),Local) as server:
         Thread(target=server.serve_forever,daemon=True).start()
         try:
-            render(browser,f'http://127.0.0.1:{server.server_port}/',base,widths,profiles)
+            return render(browser,f'http://127.0.0.1:{server.server_port}/',base,widths,profiles)
         finally:
             server.shutdown()
 
@@ -442,8 +450,11 @@ def render(browser,url,base,widths,profiles):
     ref=base/'baseline'
     build(out,manifest,ref if (ref/'results.json').is_file() else None)
     (base/'latest.txt').write_text(out.name+'\n')
+    delta=json.loads((out/'delta.json').read_text())
+    print('Changed pictures',len(delta['pictures']),'· unique',len(delta['sheet']),'· review',len(delta['focus']),flush=True)
     print(out/'index.html',flush=True)
     if failures: raise RuntimeError(f'{len(failures)} visual checks failed')
+    return out
 
 
 if __name__=='__main__':
