@@ -8,7 +8,7 @@ A pass applies only to the linked checks. **Retest** marks older evidence after 
 
 **[Last full run · 2026-12-30](test-runs/2026-12-30T181721Z-full.md)** · 304 suites and browser flows · 301 passed · 3 failed · 0 incomplete
 
-[Latest focused run · 2026-12-30](test-runs/2026-12-30T200105Z-focused.md) · 1 suites and browser flows · 1 passed · 0 failed · 0 incomplete
+[Latest focused run · 2026-12-30](test-runs/2026-12-30T203052Z-focused.md) · 1 suites and browser flows · 1 passed · 0 failed · 0 incomplete
 
 ## À tester sur le téléphone
 
@@ -236,7 +236,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R25](REVIEW.md?plain=1#L53) · Progress overview | Live | [2026-12-30 · Pass](test-runs/2026-12-30T181721Z-full.md#R25) | — |
 | [R250](REVIEW.md?plain=1#L480) · Grammar inside ordinary practice | Preview | [2026-12-30 · Pass](test-runs/2026-12-30T181721Z-full.md#R250) | — |
 | [R251](REVIEW.md?plain=1#L481) · Adaptive grammar transfer | Preview | [2026-12-30 · Pass](test-runs/2026-12-30T181721Z-full.md#R251) | — |
-| [R252](REVIEW.md?plain=1#L485) · Mobile journey gallery | Live | [2026-12-30 · Pass](test-runs/2026-12-30T200105Z-focused.md#R252) | Review needed |
+| [R252](REVIEW.md?plain=1#L485) · Mobile journey gallery | Live | [2026-12-30 · Pass](test-runs/2026-12-30T203052Z-focused.md#R252) | Review needed |
 | [R26](REVIEW.md?plain=1#L54) · Level book | Live | [2026-12-30 · Pass](test-runs/2026-12-30T181721Z-full.md#R26) | — |
 | [R27](REVIEW.md?plain=1#L55) · Scenario progress | Live | [2026-12-30 · Pass](test-runs/2026-12-30T181721Z-full.md#R27) | — |
 | [R28](REVIEW.md?plain=1#L56) · Reuse | Live | [2026-12-30 · Pass](test-runs/2026-12-30T181721Z-full.md#R28) | — |

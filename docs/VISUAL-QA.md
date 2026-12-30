@@ -34,20 +34,26 @@ The last command runs the full visual matrix and dates the automatic evidence. F
 
 | Profile | What to inspect |
 |---|---|
-| new | First visit, trial, retry, success, placement, dismissal, settings, replay, account link and local start |
-| returning | Partly learned colours, today's recommendation, calendar, practice, Back, filtered list, unit, customization, map, lexicon and preferences |
+| new | First visit, trial, retry, success, placement, dismissal, settings and file recovery, replay, account link and local start |
+| returning | Partly learned colours, today's recommendation, calendar, calendar launch, recall and quiz, Back, filtered list, unit, customization, map, lexicon and preferences |
 | intermediate | Familiar vocabulary, verbs, tenses, conversation discovery, rules and mixed grammar |
 | mastered | Many familiar words and an exhausted topic |
-| mistake | Exact los/las substitution, tip, results, review queue |
+| mistake | Exact los/las substitution, tip, saved repair after reload, review groups, changed time and a separate pronoun grading probe |
 | behind / ahead | Missed day, celebration and early completion without inventing a streak |
-| offline | Connection loss in settings and the backup panel |
+| offline | Connection loss, backup panel, sign-in response and retry availability |
+
+## Independent first impressions
+
+After a capture, run `python3 -B scripts/visual_gallery.py --blind latest` or give a specific run name. Use the same `--out` directory if customized. This verifies and reuses the existing images locally. Share only **blind.html** and a learner goal with the reviewer. Each number corresponds to the same card in **index.html** from that run. Names, hints, routes, flags and comparison images stay out of the blind sheet. The sheet may contain several journeys. Adjacent images do not prove a navigation path.
+
+Once the first impressions are recorded, compare them with the grouped prompts in **delta.json** or **index.html**, then replay the riskiest disagreement. Count a prompt only if the script observed something specific. A general density flag or a question copied from a prior critique gets no credit for a semantic finding. See [the independent comparison](BLIND-REVIEW.md).
 
 ## What to inspect automatically
 
 Open the path printed at the end or read `.visual-qa/latest.txt`. Each run has a standalone **index.html** contact sheet, original PNGs, **results.json** and a small **delta.json**. Start with the delta, open a flagged screen and its neighbors, and sample an unchanged route. Click a thumbnail for larger images. Only local references contain before images. Missing views are listed within the requested scope. Compare at matching browser versions and fonts. A pixel change can be harmless. Identical pixels may still hide a broken interaction.
 
 - **Failures** include a missing journey step, uncaught page exception, empty surface, broken visible image, horizontal overflow or an explicit state assertion. Investigate the application and the test. Do not replace a valid failing requirement just to obtain a pass.
-- **Review prompts** include possible small targets, clipped labels, repeated names, multiple wide yellow actions, deep controls, dense copy, extra dialogs, long paths, competing first steps and disabled primary actions. The control count uses visible center points. The word count covers the active surface including scrollable material. Tap counts cover scripted clicks since the last load, excluding typing, scrolling and internal test setup. These heuristics can miss visual hierarchy or flag legitimate lists. Italic questions are editorial reminders.
+- **Review prompts** include possible small targets, clipped labels, repeated names, multiple wide yellow actions, deep controls, dense copy, extra dialogs, long paths, competing first steps and disabled primary actions. The control count uses visible center points. The word count covers the active surface including scrollable material. Tap counts cover scripted clicks since the last load, excluding typing, scrolling and internal test setup. These heuristics can miss visual hierarchy or flag legitimate lists. Italic questions are editorial reminders. Similar French labels, a tip missing the corrected word, competing scopes, offline actions and pronouns graded as typos are prompts for review. A good explanation may paraphrase a rule. A count across two lists does not prove a double charge.
 - **Judgment** includes whether the screen feels polished and coherent, whether a learner understands what happens next and whether the lesson teaches the right thing. Inspect first, then record what worked, the strongest remaining concern, action taken, evidence after changes and device-only unknowns. A green route alone cannot close this review.
 
 ## Comparing versions safely

@@ -1,7 +1,7 @@
 {
   "app": "8f332ca251c6aab68161",
   "browser": "156.0.8078.79",
-  "revision": "742d710",
+  "revision": "50951d0",
   "rows": [
     {
       "id": "412-new-first-visit",
@@ -46,6 +46,13 @@
       "taps": 1
     },
     {
+      "id": "412-new-settings-files",
+      "profile": "new",
+      "width": 412,
+      "digest": "97218868deed2b373c58eecf98c557ce388b641cffe63ecb79e574206e211120",
+      "taps": 1
+    },
+    {
       "id": "412-new-guide-replay",
       "profile": "new",
       "width": 412,
@@ -70,7 +77,7 @@
       "id": "412-new-local-start",
       "profile": "new",
       "width": 412,
-      "digest": "873faf8025ba0f835ca25bfd0e3da0f2bdb109add8366827c39f51d6939949a0",
+      "digest": "7ea3361a2f8cd8a9c8b276737b8f35f2309f93ee272f2c3e4f3165436d63d856",
       "taps": 1
     },
     {
@@ -100,6 +107,13 @@
       "width": 412,
       "digest": "646888ad1507a580e90e195f8383f3441febbc2f55537e61c124acc45a89da0d",
       "taps": 2
+    },
+    {
+      "id": "412-returning-scheduled-lesson",
+      "profile": "returning",
+      "width": 412,
+      "digest": "69c6c15554ea47cb747fd7e96b6bfbef81cff4dda87d71fa027b369882213658",
+      "taps": 3
     },
     {
       "id": "412-returning-words",
@@ -170,6 +184,13 @@
       "width": 412,
       "digest": "f994a66f6a9404b099f88fb971bea0df27c81b14d3d13bc02f3944850f4229ae",
       "taps": 3
+    },
+    {
+      "id": "412-returning-quiz",
+      "profile": "returning",
+      "width": 412,
+      "digest": "6396ec7b706f54ab501b5a25e2d105c55eb5f5ae34f0154a952fdbc8ff68ad5d",
+      "taps": 4
     },
     {
       "id": "412-intermediate-verbs",
@@ -280,8 +301,15 @@
       "id": "412-mistake-review",
       "profile": "mistake",
       "width": 412,
-      "digest": "358d25bd43dcd81dd6b2d59e938dd829d52cd25771bdc4f3dad917ad23a06acb",
+      "digest": "bb2894fafab3ec06ec4e6e67e98d076b07669dad14212fed5623f4f82c42853f",
       "taps": 0
+    },
+    {
+      "id": "412-mistake-retry",
+      "profile": "mistake",
+      "width": 412,
+      "digest": "3df3d1a7c5167029e7d3532609d6f05de60ea015cf8dc516133972e9762699e3",
+      "taps": 1
     },
     {
       "id": "412-behind-late-home",
@@ -333,6 +361,13 @@
       "taps": 4
     },
     {
+      "id": "412-offline-offline-response",
+      "profile": "offline",
+      "width": 412,
+      "digest": "d521df9b8964b9e1cf473061abc6cd71218e308f3f8ba7fc8211979f7db4bf75",
+      "taps": 5
+    },
+    {
       "id": "320-new-first-visit",
       "profile": "new",
       "width": 320,
@@ -375,6 +410,13 @@
       "taps": 1
     },
     {
+      "id": "320-new-settings-files",
+      "profile": "new",
+      "width": 320,
+      "digest": "4d81890d7b6eb709d12326a68b577b29c9d543dce30fd9c075b2e3bf24259081",
+      "taps": 1
+    },
+    {
       "id": "320-new-guide-replay",
       "profile": "new",
       "width": 320,
@@ -392,14 +434,14 @@
       "id": "320-new-shared-link",
       "profile": "new",
       "width": 320,
-      "digest": "3b846d51a0c1bdf3b2e99211e0c186f5d92705156f3c10762d87f09a998e6e49",
+      "digest": "7cdb1ee285f09b85386245eee899d7c686fcdb82fd394465b1679863f2dfc3ff",
       "taps": 0
     },
     {
       "id": "320-new-local-start",
       "profile": "new",
       "width": 320,
-      "digest": "6049eb230ed80adb5cc0495d68108ab61d30b84d82bd439ff33ef6f477aa0f95",
+      "digest": "56b560889aed5a4ed9175b52beb2a3937e470e04cc931cb6d39244e0e5eb486c",
       "taps": 1
     },
     {
@@ -429,6 +471,13 @@
       "width": 320,
       "digest": "40ff32562a32402580a78c56d455226d751810d2eb7b3398fb434d201b60d920",
       "taps": 2
+    },
+    {
+      "id": "320-returning-scheduled-lesson",
+      "profile": "returning",
+      "width": 320,
+      "digest": "0d81efa3e355228c6009aeabd7508f480de2ba1116c3c1f8439d0eb76d41ffb7",
+      "taps": 3
     },
     {
       "id": "320-returning-words",
@@ -499,6 +548,13 @@
       "width": 320,
       "digest": "fab4f36e1aaa8e46d01f553cc4bf01c2fb562d8624b209da81336afa0bce106a",
       "taps": 3
+    },
+    {
+      "id": "320-returning-quiz",
+      "profile": "returning",
+      "width": 320,
+      "digest": "f84fcb1ffd0d6d93163c4d4c0abe8f26fa2793b9e7e8c65ac1ae3a7a2b2c3ec7",
+      "taps": 4
     },
     {
       "id": "320-intermediate-verbs",
@@ -609,8 +665,15 @@
       "id": "320-mistake-review",
       "profile": "mistake",
       "width": 320,
-      "digest": "c6abccfef089ebce4315e8cfa62c343ede5597800c869caa0a6117b94396c43a",
+      "digest": "6cb761ebae3d230cad95128c7e1d2d8f077577fec946604e95ad0a7d47d3beb9",
       "taps": 0
+    },
+    {
+      "id": "320-mistake-retry",
+      "profile": "mistake",
+      "width": 320,
+      "digest": "9a36eee004c4cf9619ff3c7c50dd06f0715928758621d8b37a5da893e32ee048",
+      "taps": 1
     },
     {
       "id": "320-behind-late-home",
@@ -651,7 +714,7 @@
       "id": "320-offline-offline-status",
       "profile": "offline",
       "width": 320,
-      "digest": "fda70af4fb59d65816e78744021de49bfd6b8b681b25d509c54a8e906c26b134",
+      "digest": "aa9da32624ea7510d201b1a5d765894c30bc1fe605095c1931535b61a545e3a0",
       "taps": 2
     },
     {
@@ -660,6 +723,13 @@
       "width": 320,
       "digest": "5ee1c10dbe463cfdeb48e2a5076eb93dc5825bb6aa3682cd51b4d8b65b9cc300",
       "taps": 4
+    },
+    {
+      "id": "320-offline-offline-response",
+      "profile": "offline",
+      "width": 320,
+      "digest": "4b8f8238c94da8fd4a5baa0610b6fbdaa9e43d2401a7dab713d767aa850b5f5d",
+      "taps": 5
     }
   ]
 }

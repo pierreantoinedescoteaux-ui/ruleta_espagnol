@@ -4,7 +4,7 @@
 
 **Next UI work** · Start with a real learner problem, check for a smaller fix and reuse what exists. [First visit, account, progression and calendar gaps](BACKLOG.md). Compare intervention only where it changes the decision. No redesign shipped in this testing change.
 
-**R252 workflow** · [Evidence](test-runs/2026-12-30T200105Z-focused.md) for 94 captures, 37 review prompts and zero changed or missing screens on a repeat of 1.92.1. [Visual checks](VISUAL-QA.md) and [integration review](INTEGRATION.md) are part of the project. The reference records the existing rough spots. Optional Google recovery, offline speech, learner approval and physical-device tests remain open.
+**R252 workflow** · [Independent review and comparison](BLIND-REVIEW.md) and [retest](test-runs/2026-12-30T203052Z-focused.md). The updated 104-screen gallery checks a real reload and the repair exercise. Give a reviewer the [numbered sheet](VISUAL-QA.md#independent-first-impressions) before sharing the grouped prompts. Prioritize pronoun grading, retry totals and the post-badge next step. The app remains 1.92.1. Learner approval and physical-device checks remain open.
 
 ## Earlier handoffs
 

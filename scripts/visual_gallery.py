@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from qa_run import ROOT, app_id
-from visual_report import build
+from visual_report import build, blind
 
 HERE = Path(__file__).parent
 METRICS = (HERE/'visual_metrics.js').read_text()
@@ -68,6 +68,10 @@ class Tour:
         self.taps = 0
 
     def start(self, fragment=''):
+        # Navigating to the same fragment can reuse the old in-memory state.
+        # A start must actually reopen the saved learner.
+        if fragment and self.p.url.startswith(self.url):
+            self.p.goto('about:blank')
         self.p.goto(self.url+fragment, wait_until='domcontentloaded')
         self.p.wait_for_selector('[data-started]',state='attached')
         self.taps = 0
@@ -107,11 +111,15 @@ class Tour:
             if p.is_visible('.welcome-open'): raise ValueError('Dismissed guide reappeared')
             tap('#tabs [data-v=settings]')
             shot('settings','#welcome-settings','Are cloud and file backup visibly related?')
+            p.locator('#btn-export').scroll_into_view_if_needed()
+            shot('settings-files','#btn-export')
             tap('#welcome-settings')
             shot('guide-replay','#welcome[open]','Is the first useful action visible without reading a manual?',2)
             tap('#welcome .welcome-heading button')
             tap('#cloud-panel summary')
             shot('account','#cloud-google','Find sign-in, local progress and recovery')
+            # Test the invitation as a first launch, independently of the guide replay.
+            p.evaluate('localStorage.clear()')
             self.start('#compte')
             shot('shared-link','#cloud-practice','Can a friend start without an account?')
             tap('#cloud-practice')
@@ -128,6 +136,8 @@ class Tour:
             shot('today','.calendar-open','Is today separate from editing the plan?')
             tap('.calendar-open')
             shot('calendar','.plan-calendar',budget=2)
+            tap('.calendar-detail button.plan-item')
+            shot('scheduled-lesson','#objectives[open]',budget=3)
             self.start()
             tap('#memory-play')
             shot('words','.word-fast')
@@ -155,6 +165,14 @@ class Tour:
             tap('#tabs [data-v=settings]')
             tap('[aria-controls=prefs-learning]')
             shot('preferences','#prefs-learning')
+            self.start()
+            tap('#memory-play')
+            tap('.word-more summary')
+            tap('.word-quiz')
+            p.wait_for_selector('.pass-preview .study-ready, .free-round .quiz-choices button')
+            if p.is_visible('.pass-preview .study-ready'):
+                tap('.pass-preview .study-ready')
+            shot('quiz','.free-round .quiz-choices button')
         if profile=='intermediate':
             tap('#choose')
             shot('verbs','.verb-tile')
@@ -202,12 +220,29 @@ class Tour:
             field.fill('Son los tres y cuarto')
             field.press('Enter')
             shot('feedback','.correction .target mark','Does the tip explain las rather than cuarto?')
-            if p.inner_text('.correction .target mark')!='las': raise ValueError('Incorrect error span')
+            if (p.inner_text('.correction .target mark')!='las' or
+                    p.inner_text('.correction-attempt mark')!='los'):
+                raise ValueError('Incorrect error span')
+            def check_saved():
+                targets=p.evaluate("JSON.parse(localStorage['ruleta.v1']).repairs.map(r=>r.target)")
+                if targets!=['las']: raise ValueError(f'Wrong persisted repair targets {targets}')
+            check_saved()
             tap('.recall .quiz-next')
             shot('results','.recall :text("Terminer")')
-            tap('.recall header .shell-back')
-            self.start('#erreurs')
-            shot('review','#v-errors','One mistake. Check for double counting across queues.')
+            tap('.recall button:text-is("Terminer")')
+            p.wait_for_selector('.recall',state='detached')
+            p.reload(wait_until='domcontentloaded')
+            self.taps=0
+            shot('review','#weak-phrases .review-play')
+            check_saved()
+            if p.is_visible('#review-empty'): raise ValueError('Saved repair missing after reload')
+            if p.locator('#review-groups .review-play:visible').count()>1:
+                self.rows[-1]['notes'].append('One answer appears in multiple review groups')
+            tap('#weak-phrases .review-play')
+            shot('retry','.recall .repair-meaning')
+            if 'Son ___ cinco' not in p.inner_text('.recall h2'):
+                raise ValueError('Expected a new time with the same article gap')
+            self.contrasts()
         if profile=='behind':
             shot('late-home','#next-step')
             tap('#goal-open')
@@ -239,6 +274,28 @@ class Tour:
             tap('#offline-kit summary')
             tap('#cloud-panel summary')
             shot('offline-account','#cloud-panel[open]')
+            if p.is_enabled('#cloud-google') and p.is_visible('#cloud-google'):
+                tap('#cloud-google')
+                shot('offline-response','#cloud-status:text("Connexion interrompue")')
+                if not p.is_visible('#cloud-google'): raise ValueError('Missing sign-in retry')
+
+    def contrasts(self):
+        # Compare valid one-letter substitutions against genuine misspellings.
+        # Read production cards and grading without changing the queued exercise.
+        cases=self.p.evaluate('''async()=>{
+          const {assessTurn}=await import('./js/flow-feedback.js');
+          const {uniqueCards}=await import('./js/catalog.js');
+          return ['nosotras','nosotros','ellas','ellos'].map(es=>{
+            const card=uniqueCards.find(c=>c.es===es);
+            const answer=es.slice(0,-2)+(es.endsWith('as')?'os':'as');
+            const grade=text=>assessTurn({type:'recall',card},text).comparison.kind;
+            return {es,answer,contrast:grade(answer),typo:grade(es.slice(0,-1)+'x')};
+          });
+        }''')
+        row=next(r for r in reversed(self.rows) if r['name']=='feedback' and r['profile']==self.profile and r['width']==self.width)
+        row['checks']=cases
+        slips=[c['answer']+' → '+c['es'] for c in cases if c['contrast']=='typo']
+        if slips: row['notes'].append('Separate grading probe · valid pronoun treated as typo · '+', '.join(slips))
 
 
 def capture(browser,url,out,widths=SIZES,profiles=PROFILES):
@@ -276,10 +333,15 @@ def capture(browser,url,out,widths=SIZES,profiles=PROFILES):
     return rows, failures
 
 
-def baseline(base, name, portable=False):
+def run_dir(base, name):
     folder=base/name
     if folder.parent!=base or not name.startswith('run-') or folder.is_symlink():
         raise ValueError('Choose a gallery run directory by name')
+    return folder
+
+
+def baseline(base, name, portable=False):
+    folder=run_dir(base,name)
     data=json.loads((folder/'results.json').read_text())
     actual={(r['width'],r['profile']) for r in data.get('rows',[])}
     if data['failures'] or actual!={(w,p) for w in SIZES for p in PROFILES}:
@@ -330,19 +392,24 @@ def render(browser,url,base,widths,profiles):
 
 
 if __name__=='__main__':
-    from smoke import which, sync_playwright
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--widths',nargs='+',type=int,choices=list(SIZES),default=list(SIZES))
     parser.add_argument('--only',nargs='+',choices=PROFILES,default=PROFILES)
     parser.add_argument('--out',type=Path,default=DEFAULT)
-    parser.add_argument('--baseline',metavar='RUN',help='Save a reviewed full run as reference')
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--blind',metavar='RUN',help='Create a standalone numbered sheet from a run or latest, without recapture')
+    mode.add_argument('--baseline',metavar='RUN',help='Save a reviewed full run as reference')
     parser.add_argument('--portable',action='store_true',help='With --baseline, update the tracked technical reference instead')
     args=parser.parse_args()
     if args.portable and not args.baseline:
         parser.error('--portable requires --baseline')
-    if args.baseline:
+    if args.blind:
+        name=(args.out/'latest.txt').read_text().strip() if args.blind=='latest' else args.blind
+        blind(run_dir(args.out,name))
+    elif args.baseline:
         baseline(args.out,args.baseline,args.portable)
     else:
+        from smoke import which, sync_playwright
         with sync_playwright() as pw:
             browser=pw.chromium.launch(executable_path=which('chromium'),args=['--enable-unsafe-swiftshader'])
             run(browser,args.out,args.widths,args.only)

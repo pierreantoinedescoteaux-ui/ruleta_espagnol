@@ -2,6 +2,8 @@
 from base64 import b64encode
 from html import escape as h
 import json
+import re
+from hashlib import sha256
 
 
 def compare(rows, old, scope):
@@ -12,6 +14,34 @@ def compare(rows, old, scope):
         r['change'] = 'new' if not before else 'changed' if any(
             r[k]!=before[k] for k in keys) else 'same'
     return sorted(previous)
+
+
+def src(base,key,expected=None):
+    path=base/(key+'.png')
+    if not re.fullmatch(r'[a-zA-Z0-9_-]+',key) or path.is_symlink():
+        raise ValueError('Invalid image name')
+    data=path.read_bytes()
+    if expected and sha256(data).hexdigest()!=expected:
+        raise ValueError('Image differs from capture')
+    return 'data:image/png;base64,'+b64encode(data).decode('ascii')
+
+
+def blind(out):
+    """Share numbered pictures only. Keep the key in the original report."""
+    manifest=json.loads((out/'results.json').read_text())
+    if manifest['failures'] or not manifest['rows']:
+        raise ValueError('Choose a successful capture')
+    cards=[]
+    for number,row in enumerate(manifest['rows'],1):
+        width=int(row['width'])
+        img=src(out,row['id'],row['digest'])
+        cards.append(f'''<article data-width="{width}"><header><b>#{number:02d} · {width} px</b></header>
+        <button class="open"><img alt="Screen {number}" src="{img}"></button></article>''')
+    html=HEAD+'''<h1>Ruleta</h1><nav><select aria-label="Size" id="size">
+    <option value="">All sizes</option>'''+''.join(f'<option>{int(w)}</option>' for w in manifest['widths'])+'''
+    </select><span id="count" aria-live="polite"></span></nav><main>'''+''.join(cards)+'</main>'+VIEWER
+    (out/'blind.html').write_text(html)
+    print(out/'blind.html')
 
 
 def build(out, manifest, reference=None):
@@ -27,12 +57,15 @@ def build(out, manifest, reference=None):
     (out/'results.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
     changed=[r['id'] for r in rows if r['change']!='same']
     flagged=[r['id'] for r in rows if r['errors'] or r['notes']]
+    # Keep repeats across sizes and return visits together for triage.
+    prompts={}
+    for i,r in enumerate(rows,1):
+        for text in dict.fromkeys(r['notes']):
+            prompts.setdefault(text,[]).append(i)
     summary=dict(app=manifest['app'],views=len(rows),review=len(flagged),changes=changed,
-                 removed=removed,failures=manifest['failures'])
+                 removed=removed,failures=manifest['failures'],prompts=prompts)
     (out/'delta.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
-    def src(base,key):
-        return 'data:image/png;base64,'+b64encode((base/(key+'.png')).read_bytes()).decode('ascii')
-    def card(r):
+    def card(number,r):
         key=r['id']
         meta=r['metrics']
         name=h(r['name'].replace('-',' ').capitalize())
@@ -42,11 +75,13 @@ def build(out, manifest, reference=None):
         flag='error' if r['errors'] else 'review' if r['notes'] else 'plain'
         issues=''.join(f'<li>{h(s)}</li>' for s in r['errors']+r['notes'])
         if r.get('question'): issues+=f'<li><em>{h(r["question"])}</em></li>'
-        return f'''<article class="{flag}" data-profile="{h(r['profile'])}" data-width="{r['width']}" data-change="{r['change']}">
-        <header><small>{h(r['profile'])} · {r['width']} px</small><b>{name}</b></header>
+        return f'''<article id="shot-{number}" class="{flag}" data-profile="{h(r['profile'])}" data-width="{r['width']}" data-change="{r['change']}">
+        <header><small>#{number:02d} · {h(r['profile'])} · {r['width']} px</small><b>{name}</b></header>
         <button aria-label="Inspect {name}" class="open">{before}<img alt="{name}" src="{src(out,key)}"></button>
         <footer><b>{r['change']}</b> · {r['taps']} taps · {meta['controls']} controls</footer>
         <ul>{issues}</ul></article>'''
+    links=''.join(f'<li>{h(note)} '+', '.join(
+        f'<a href="#shot-{i}">#{i:02d}</a>' for i in ids)+'</li>' for note,ids in prompts.items())
     alerts=''.join(f'<p>{h(s)}</p>' for s in manifest['failures'])
     if removed: alerts+='<p>Missing from this capture · '+h(', '.join(removed))+'</p>'
     ref='Compared to '+old['app'] if old else 'First capture · no reference'
@@ -63,7 +98,8 @@ def build(out, manifest, reference=None):
     <select aria-label="View" id="result"><option value="">All screens</option><option value="delta">New or changed</option>
     <option value="flag">Review flags</option><option value="error">Layout errors</option></select><span id="count" aria-live="polite"></span></nav>
     <p>Open any image to inspect it. Taps count scripted clicks since the last page load. Flags call for inspection. Italics mark design questions.</p>
-    <main>{''.join(map(card,rows))}</main>'''+TAIL
+    <details><summary>Review prompts grouped by wording · {len(prompts)}</summary><ul>{links}</ul></details>
+    <main>{''.join(card(i,r) for i,r in enumerate(rows,1))}</main>'''+TAIL
     (out/'index.html').write_text(html)
     print(f"Gallery · {len(rows)} screens · {len(flagged)} to inspect · {len(changed)} new or changed · {len(removed)} missing",flush=True)
 
@@ -75,7 +111,7 @@ HEAD="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewpor
 .stats,nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0;font-weight:bold}nav{position:sticky;top:0;background:#fffaf0;z-index:1}
 select,button{font:inherit;font-weight:650;border:none;background:#392039;color:white;border-radius:13px;min-height:44px;padding:6px 12px;cursor:pointer}
 main{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(225px,100%),1fr));align-items:start}
-article{background:white;border:1px solid #e6dfd6;border-top:5px solid #a6d8ce;border-radius:16px;overflow:hidden}
+article:target{outline:3px solid #00695c}summary{cursor:pointer;font-weight:700;padding:12px 0}article{scroll-margin-top:130px;background:white;border:1px solid #e6dfd6;border-top:5px solid #a6d8ce;border-radius:16px;overflow:hidden}
 .review{border-top-color:#ffcb42}.error{border-top-color:#ae1646}[role=alert]{color:#ae1646}
 header,footer,ul{padding:10px 14px}small,header b{display:block}small,footer b{color:#00695c;text-transform:uppercase;font-size:11px;letter-spacing:.06em;font-weight:800}
 header b{font-size:18px}button.open{width:100%;padding:0;background:white;display:block;border-radius:0}img{width:100%;display:block}article .before{display:none}
@@ -83,17 +119,25 @@ footer,li{font-size:13px}ul{margin:0 0 0 12px;padding-top:0}ul:empty{display:non
 dialog::backdrop{background:#281325dd}dialog button{float:right;margin:0 0 8px 8px}section{display:flex;clear:both;gap:10px;flex-wrap:wrap}section img{max-width:min(85vw,390px);width:auto;max-height:80vh}
 @media print{nav,dialog{display:none}article{break-inside:avoid}main{display:grid;grid-template-columns:repeat(3,1fr)}}
 </style><body>"""
-TAIL="""<dialog><button onclick="this.parentNode.close()">Close</button><b></b><section></section></dialog><script>
+COMMON="""<dialog><button onclick="this.parentNode.close()">Close</button><b></b><section></section></dialog><script>
 const q=s=>document.querySelector(s),modal=q('dialog'),cards=[...document.querySelectorAll('article')];
 for(const a of cards)a.querySelector('button').onclick=()=>{
  const images=[...a.querySelectorAll('img')];
  modal.querySelector('b').textContent=a.querySelector('header b').textContent+(images.length>1?' · Before / current':'');
  modal.querySelector('section').replaceChildren(...images.map(img=>img.cloneNode()));modal.showModal()};
+"""
+END=""" q('#count').textContent=cards.filter(a=>!a.hidden).length+' visible'}
+document.querySelectorAll('select').forEach(s=>s.onchange=show);show()
+</script></body></html>"""
+VIEWER=COMMON+"""function show(){
+ for(const a of cards)a.hidden=!!(q('#size').value && a.dataset.width!==q('#size').value);
+"""+END
+TAIL=COMMON+"""document.querySelectorAll('details a').forEach(a=>a.onclick=()=>{
+ for(const s of document.querySelectorAll('select'))s.value='';
+ show()});
 function show(){
  const filter=q('#result').value;
  for(const a of cards)a.hidden=!!((q('#profile').value && a.dataset.profile!==q('#profile').value) ||
  (q('#size').value && a.dataset.width!==q('#size').value) || (filter==='delta' && a.dataset.change==='same') ||
  (filter==='flag' && a.classList.contains('plain')) || (filter==='error' && !a.classList.contains('error')));
- q('#count').textContent=cards.filter(a=>!a.hidden).length+' visible'}
-document.querySelectorAll('select').forEach(s=>s.onchange=show);show()
-</script></body></html>"""
+"""+END

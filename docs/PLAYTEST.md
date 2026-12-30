@@ -11,6 +11,8 @@ Use [R252](VISUAL-QA.md) to capture the candidate. The coordinator keeps the rou
 | Experienced learner | Skip familiar colours except purple. Practise the rest from memory and return. |
 | Designer | Identify the primary action, progress meaning, competing elements and likely wrong first tap. |
 
+Give the reviewer only a task and the numbered `--blind` sheet first. For substantial work, let them try one unprompted variation, then compare the affected surfaces side by side. Useful pairs include quiz and typed recall, today and overdue, or a real typo and a different valid word. Verify disputed outcomes through the UI and the saved result after reopening. See the [1.92.1 comparison](BLIND-REVIEW.md).
+
 Record results as observations, separate from hypotheses. Include an easy step, up to three issues and what changed after verification. Capture which alternatives were rejected. Never label a self-check independent.
 
 **1.76.0** · [Independent learner review and temporary import](CURRICULUM-PLACEMENT.md#review-of-this-release). Kept a short menu progression and placed individual object pronouns immediately before combining them.

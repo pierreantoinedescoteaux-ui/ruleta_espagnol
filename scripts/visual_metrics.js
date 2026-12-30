@@ -51,6 +51,41 @@ async () => {
     if (!visible(root.querySelector('h1,h2') || root)) orient.push('Account entry lacks a visible page title');
     if (visible(root.querySelector('#cloud-google')) && [...root.querySelectorAll('.pref-toggle')].some(visible)) orient.push('Sign-in shares the viewport with preferences');
   }
+  // Advisory evidence only. Similar visible labels can be legitimate.
+  const shown = selector => visible(root.querySelector(selector));
+  const choices = new Map();
+  for(const el of actions){
+    if(!el.matches('button,a[href]') || el.disabled) continue;
+    const text=cut(el.innerText);
+    if(!/^[\p{L} ’'-]+$/u.test(text)) continue;
+    const key=text.toLowerCase().split(' ').filter(t=>!['le','la','les','un','une','des'].includes(t))
+      .map(t=>t.replace(/([a-z]{3})s$/u,'$1')).join(' ');
+    if(!key.includes(' ')) continue;
+    const first=choices.get(key);
+    if(first && first!==text) orient.push('Similar actions · '+first+' / '+text);
+    else choices.set(key,text);
+  }
+  const target=root.querySelector('.correction .target mark'), tip=root.querySelector('.recall-tip');
+  if(target && tip){
+    const words=el=>el.innerText.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+    if(words(target).length && !words(target).some(t=>words(tip).includes(t)))
+      orient.push('Tip does not mention the marked answer · '+cut(target.innerText));
+  }
+  if(shown('#goal-open.day-won') && shown('#next-step') && /^Commencer\b/i.test(root.querySelector('#next-step').innerText))
+    orient.push('Start action after a completed day · is extra practice clear?');
+  if(shown('.trip-date input') && shown('.goal-method button') && root.querySelector('.plan-day .plan-item'))
+    orient.push('Goal editing and scheduled work share the same screen');
+  if(shown('.lobby-all[aria-pressed=true]') && shown('.lobby-start') &&
+      /\b(bronze|argent|or)\b/i.test(root.querySelector('.lobby-start').innerText))
+    orient.push('All levels selected with a single-level start');
+  if(shown('#session-start') && shown('#btn-course'))
+    orient.push('Multiple practice starts in the activities menu');
+  if(shown('.word-fast') && root.querySelector('.word-fast').innerText.trim()==='Continuer')
+    orient.push('Generic continue action · can I predict the exercise format?');
+  if(shown('.verb-continue') && shown('.play-regular') && /réguliers/.test(root.querySelector('.verb-continue').innerText))
+    orient.push('Two regular verb starts · compare destinations');
+  if(!navigator.onLine && shown('#cloud-google:enabled'))
+    orient.push('Sign-in enabled offline · inspect the recovery action');
   const copy = root.innerText.trim();
   return {surface:root.id || root.className, controls:actions.length, orient, small, clips, primaries,
     duplicates:[...new Set(labels.filter((s,i)=>labels.indexOf(s)!==i))],
