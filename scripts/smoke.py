@@ -114,7 +114,8 @@ def adventure(page, url):
     page.click('a[data-v="home"]')
     page.wait_for_function("document.getElementById('stage').textContent.includes('Medellín')")
     page.evaluate('navigator.serviceWorker.register("sw.js").then(()=>true)')
-    page.wait_for_function('navigator.serviceWorker.controller !== null')
+    # Wait for the entire release to install before disconnecting, as in relief_map.
+    page.wait_for_function('navigator.serviceWorker.controller !== null',timeout=90000)
     page.context.set_offline(True)
     page.reload()
     more_activities(page)
@@ -4308,7 +4309,8 @@ def category_wave(page,url):
       settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0}})""")
     page.goto(url)
     page.evaluate('navigator.serviceWorker.register("sw.js").then(()=>true)')
-    page.wait_for_function('navigator.serviceWorker.controller !== null')
+    # Wait for the entire release to install before disconnecting, as in relief_map.
+    page.wait_for_function('navigator.serviceWorker.controller !== null',timeout=90000)
     page.context.set_offline(True)
     for width,title,group,size in [(320,'Animaux de Colombie',21,30),(412,'Émotions',23,10),(320,'Sports et jeux',52,17)]:
         page.set_viewport_size({'width':width,'height':740})
@@ -4339,7 +4341,8 @@ def foundation_rounds(page,url):
       settings:{autoMic:false,autoplay:false,sound:false,advanceSeconds:0}})""")
     page.goto(url)
     page.evaluate('navigator.serviceWorker.register("sw.js").then(()=>true)')
-    page.wait_for_function('navigator.serviceWorker.controller !== null')
+    # Wait for the entire release to install before disconnecting, as in relief_map.
+    page.wait_for_function('navigator.serviceWorker.controller !== null',timeout=90000)
     page.context.set_offline(True)
     for width,title,lesson in [(320,'À la pharmacie','theme-32-directions'),
                                (412,'Un sentier fermé','theme-33-detour'),
