@@ -4,7 +4,7 @@ import {norm} from './bank.mjs'
 
 export function start({quiet=true}={}){
   return {version:1,quiet,seq:0,cursor:0,turns:0,lastNew:0,lastRepair:-10,
-    facts:{},events:[],seen:{},shown:{},pending:null,focus:null,goal:null,queue:[],samples:[]}
+    facts:{},events:[],seen:{},shown:{},reveals:[],pending:null,focus:null,goal:null,queue:[],samples:[]}
 }
 export function save(s){return JSON.stringify(s)}
 export function restore(text){
@@ -22,7 +22,17 @@ const choices=(b,k)=>(b.choices.get(k)||[]).filter(t=>available(b,t)&&mandatory(
 const compare=(a,b)=>a.due-b.due||a.last-b.last
 const band=s=>s.samples.length<8?.7:s.samples.filter(Boolean).length/s.samples.length
 const content=t=>norm(t.model)
-const fresh=(s,t)=>!get(s.seen,content(t))
+const cue=t=>'cue/'+norm(t.cue)
+const fresh=(s,t)=>!get(s.seen,content(t))&&!get(s.seen,cue(t))
+function displayed(s,t){
+  put(s.seen,content(t),true)
+  put(s.seen,cue(t),true)
+}
+function expose(s,b,r){
+  s.reveals.push(r)
+  for(const k of r.keys)put(s.shown,k,r.day)
+  displayed(s,b.tasks.get(r.task))
+}
 const productive=t=>['reply','production'].includes(t.format)
 
 export function abandon(s){
@@ -44,22 +54,24 @@ export function intent(s,b,id){
 export function offer(s,b,t,day,reason='chosen',target=mandatory(t)[0],mode='practice'){
   if(s.pending)return s.pending
   if(!available(b,t)||!mandatory(t).includes(target))throw Error('unavailable request')
-  if(!Number.isInteger(day)||day<1||day<(s.events.at(-1)?.day||0))throw Error('date')
+  if(!Number.isInteger(day)||day<1||day<Math.max(s.events.at(-1)?.day||0,s.reveals.at(-1)?.day||0))throw Error('date')
   const f=get(s.facts,target)
   const p=s.pending={id:++s.seq,task:t.id,target,day,reason,mode,scope:s.focus?.scope||'guided',
     help:[],optionalHelp:!!(f?.trouble>=2),new:!f,quiet:s.quiet}
-  if(mode==='introduce')reveal(s,b)
+  // A quoted Spanish prompt needs a C-supplied span map. Without one
+  // defer judgment. Same-date copies remain supported even on another screen.
+  const fixed=t.supplied??(/«[^»]+»/.test(t.cue)&&productive(t)?t.skills:[])
+  if(fixed.length&&!s.preview)expose(s,b,{id:p.id,task:t.id,keys:fixed,day})
+  p.help=t.skills.filter(k=>get(s.shown,k)===day)
+  if(mode==='introduce'&&!s.preview)reveal(s,b)
   return p
 }
 export function reveal(s,b,keys=['full']){
   const p=s.pending,t=b.tasks.get(p.task)
-  for(const k of keys.includes('full')?t.skills:keys){
-    if(!t.skills.includes(k))throw Error('outside demand')
-    if(!p.help.includes(k))p.help.push(k)
-    put(s.shown,k,p.day)
-  }
-  // An abandoned display must still count as seen, including across undo.
-  put(s.seen,content(t),true)
+  if(keys.some(k=>k!=='full'&&!t.skills.includes(k)))throw Error('outside demand')
+  // This renderer can reveal only an entire model. Charge everything visible.
+  p.help=[...t.skills]
+  expose(s,b,{id:p.id,task:t.id,day:p.day,keys:p.help})
   return t.model
 }
 function pick(s,b,k,day,{contrast=false,avoid,solo=false}={}){
@@ -78,7 +90,7 @@ function pick(s,b,k,day,{contrast=false,avoid,solo=false}={}){
   }
   return options.sort((a,b)=>weight(b)-weight(a))[0]
 }
-export function next(s,b,day,policy='capacity'){
+export function next(s,b,day,policy='reserve'){
   if(s.pending)return s.pending
   const ask=(t,why,k,mode)=>offer(s,b,t,day,why,k,mode)
   if(s.focus){
@@ -90,7 +102,7 @@ export function next(s,b,day,policy='capacity'){
   const goal=b.tasks.get(s.goal)
   if(available(b,goal)){
     const missing=mandatory(goal).find(k=>!independent(s,k)&&available(b,first(b,k)))
-    if(missing){
+    if(missing&&get(s.facts,missing)?.last!==day&&(get(s.facts,missing)?.trouble||0)<3){
       const t=first(b,missing)
       return ask(t,'préparer un élément de la conversation',missing,
         get(s.facts,missing)?'practice':'introduce')
@@ -116,7 +128,15 @@ export function next(s,b,day,policy='capacity'){
   due.sort(compare)
   const interval=band(s)<.6?8:band(s)>.8?4:6
   const load=soon>Math.max(4,s.turns/(1+(s.events.at(-1)?.day||0))*4)
-  const inject=s.turns-s.lastNew>=(policy==='greedy'?3:interval+(load?4:0))
+  // Estimate service from observed turns on active dates. At >2 active
+  // days of debt buy one curriculum slot per four study dates. Start
+  // charging when future obligations exceed service, before a miss cascade.
+  const service=Math.max(1,s.turns/(s.dates||1))
+  const pressure=Math.max(due.length/service,soon/service-3)
+  const reserve=['reserve','clock'].includes(policy)
+  const window=reserve?Math.ceil(Math.max(interval,Math.min(4*service+10,pressure*5))):
+    policy==='greedy'?3:interval+(load?4:0)
+  const inject=s.turns-s.lastNew>=window
   if(k&&(inject||!due.length))return ask(first(b,k),due.length?'place réservée au nouveau':'suite du parcours',k,'introduce')
   const urgent=recent.length&&s.turns-s.lastRepair>=4
   for(const f of urgent?[...recent.sort(compare),...due]:due){
@@ -141,14 +161,17 @@ export function observe(t,text){
 const labels=['independent','miss','shown','probe','bypassed','unknown']
 function record(p,t,o){
   const evidence={}
+  const help=new Set(p.help)
+  if(o?.help===true||Array.isArray(o?.help)&&o.help.includes('full'))for(const k of t.skills)help.add(k)
+  for(const k of t.skills)if(o?.help?.includes?.(k)||o?.evidence?.[k]==='shown')help.add(k)
   for(const k of t.skills){
     let mark=get(o?.evidence||{},k)
     if(!mark&&t.optional?.includes(k))continue
     if(!labels.includes(mark)||o?.confidence<.95||o?.conflict||o?.message==='changed')mark='unknown'
-    if(p.help.includes(k)||o?.help?.includes('full')||o?.help?.includes(k))mark='shown'
+    if(help.has(k))mark='shown'
     put(evidence,k,mark)
   }
-  return {...p,evidence,message:['met','changed'].includes(o?.message)?o.message:'unknown'}
+  return {...p,help:[...help],evidence,message:['met','changed'].includes(o?.message)?o.message:'unknown'}
 }
 function apply(s,b,e){
   const t=b.tasks.get(e.task)
@@ -190,7 +213,7 @@ function apply(s,b,e){
       if(s.samples.length>16)s.samples.shift()
     }
   }
-  put(s.seen,content(t),true)
+  displayed(s,t)
   if(mode==='focus'){
     if(s.focus&&++s.focus.at>=s.focus.count)s.focus=null
   }else{
@@ -209,6 +232,7 @@ function apply(s,b,e){
     }
     while(s.cursor<b.order.length&&get(s.facts,b.order[s.cursor]))s.cursor++
   }
+  if(s.events.at(-1)?.day!==day)s.dates=(s.dates||0)+1
   s.turns++
   s.events.push(e)
   return {credit,penalty,travel,probes,message:e.message}
@@ -217,16 +241,29 @@ export function submit(s,b,id,o){
   const p=s.pending
   if(!p||id!==p.id)return {ignored:true}
   s.pending=null
-  return apply(s,b,record(p,b.tasks.get(p.task),o))
+  const e=record(p,b.tasks.get(p.task),o)
+  if(e.help.length>p.help.length)expose(s,b,{id,task:e.task,day:e.day,keys:e.help})
+  return apply(s,b,e)
 }
 export function revise(s,b,id,replacement){
   if(!s.events.some(e=>e.id===id))return false
   const z=start(s)
+  let i=0
+  const replayTo=limit=>{
+    while(i<s.reveals.length&&s.reveals[i].id<=limit)expose(z,b,s.reveals[i++])
+  }
   for(const e of s.events){
-    if(e.id!==id)apply(z,b,e)
-    else if(replacement)apply(z,b,record(e,b.tasks.get(e.task),replacement))
+    replayTo(e.id)
+    if(e.id!==id||replacement){
+      const t=b.tasks.get(e.task)
+      const event=record({...e,help:[...new Set([...e.help,...t.skills.filter(k=>get(z.shown,k)===e.day)])]},t,
+        e.id===id?replacement:e)
+      if(event.help.length>e.help.length)expose(z,b,{id:e.id,task:t.id,day:e.day,keys:event.help})
+      apply(z,b,event)
+    }
   }
   // Prior exposures cannot be undone. Do not revive a stale pending attempt.
+  replayTo(Infinity)
   Object.assign(z.seen,s.seen)
   for(const [k,d] of Object.entries(s.shown))put(z.shown,k,Math.max(d,get(z.shown,k)||0))
   Object.assign(s,z,{seq:s.seq,focus:s.focus,goal:s.goal})

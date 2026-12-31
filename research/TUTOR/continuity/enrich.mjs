@@ -14,12 +14,12 @@ export function contexts(b,t,v,form,i){
 export function expand(b,card,k,links,task){
   if(links==='missing')return
   const {es,fr}=card
-  if(!/^(?:la|el|los|las) [\p{L} ]+$/u.test(es)||card.pos!=='Nom'||
+  if(!/^(?:la|el|los|las) [\p{L} ]+$/u.test(es)||links==='catalog'&&card.pos!=='Nom'||
     !/^(?:(?:le|la|les) |l[’'])[\p{L} ’'-]+$/u.test(fr))return
   const plural=/^l[ao]s /.test(es), pluralFr=fr.startsWith('les ')
   const add=(id,opening,cue,model,parts)=>{
     const q=task(id+'/'+k,id,opening,cue,model,[k,...parts])
-    q.source='surface'
+    q.source=links==='catalog'?'catalog':'surface'
     b.add(q)
   }
   add('report','¿Cuál va a ser el tema de tu reportaje?',

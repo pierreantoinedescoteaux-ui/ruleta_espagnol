@@ -1,0 +1,110 @@
+[
+  {
+    "id": "frame",
+    "context": "Réouverture d’une galerie",
+    "opening": "¿Cuándo podremos entrar en la sala?",
+    "cue": "Dis que vous pourrez entrer quand la restauratrice aura fini de vernir le cadre. Commence par «Podremos entrar cuando».",
+    "model": "Podremos entrar cuando la restauradora haya terminado de barnizar el marco.",
+    "skills": ["future_time_subjunctive", "perfect_subjunctive"],
+    "format": "reply"
+  },
+  {
+    "id": "hatch",
+    "context": "Éclosion dans une réserve de tortues",
+    "opening": "¿Cuándo quitarán la valla?",
+    "cue": "Réponds au nom de l’équipe que vous enlèverez la clôture quand toutes les tortues seront sorties du nid. Commence par «Quitaremos la valla cuando».",
+    "model": "Quitaremos la valla cuando todas las tortugas hayan salido del nido.",
+    "skills": ["future_time_subjunctive", "perfect_subjunctive", "plural_subject_agreement"],
+    "format": "reply"
+  },
+  {
+    "id": "locks",
+    "context": "Ancien canal de navigation",
+    "opening": "¿Cómo era el canal antes de las obras?",
+    "cue": "Dis qu’avant les travaux il y avait trois écluses sur ce tronçon du canal. Utilise «haber».",
+    "model": "Antes de las obras había tres esclusas en este tramo del canal.",
+    "skills": ["impersonal_haber", "background_imperfect"],
+    "format": "reply"
+  },
+  {
+    "id": "encore",
+    "context": "Festival de marionnettes",
+    "opening": "¿Qué se ha previsto para el domingo?",
+    "cue": "Dis que dimanche il y aura deux représentations supplémentaires. Emploie le futur simple de «haber».",
+    "model": "El domingo habrá dos funciones más.",
+    "skills": ["impersonal_haber", "irregular_future"],
+    "format": "reply"
+  },
+  {
+    "id": "tuning",
+    "context": "Accord d’un violoncelle",
+    "opening": "¿Por qué has dejado de tocar?",
+    "cue": "Dis que deux cordes ont cassé pendant que tu accordais le violoncelle. Commence par «Se me» et emploie le passé simple pour l’incident.",
+    "model": "Se me rompieron dos cuerdas mientras afinaba el violonchelo.",
+    "skills": ["accidental_se", "plural_subject_agreement", "background_imperfect"],
+    "format": "reply"
+  },
+  {
+    "id": "wheel",
+    "context": "Atelier de poterie",
+    "opening": "¿Qué pasó con el cuenco?",
+    "cue": "Dis que le bol t’a glissé des mains et est tombé pendant que tu le peignais. Utilise «caerse de las manos» au passé simple.",
+    "model": "Se me cayó el cuenco de las manos mientras lo pintaba.",
+    "skills": ["accidental_se", "background_imperfect", "direct_object_clitic"],
+    "format": "reply"
+  },
+  {
+    "id": "relay",
+    "context": "Course de relais",
+    "opening": "¿Le diste el testigo a tu compañera?",
+    "cue": "Confirme que tu le lui as donné juste avant le virage. Remplace le témoin et ta coéquipière par deux pronoms.",
+    "model": "Sí, se lo di justo antes de la curva.",
+    "skills": ["dative_before_accusative", "direct_object_clitic"],
+    "format": "reply"
+  },
+  {
+    "id": "stencils",
+    "context": "Impression en sérigraphie",
+    "opening": "¿Les enseñaste las plantillas a los aprendices?",
+    "cue": "Dis que tu les leur as montrées hier. Remplace les pochoirs et les apprentis par deux pronoms.",
+    "model": "Se las enseñé ayer.",
+    "skills": ["dative_before_accusative", "direct_object_clitic"],
+    "format": "reply"
+  },
+  {
+    "id": "eclipse",
+    "context": "Observation d’une éclipse",
+    "opening": "¿Por qué no vieron el eclipse?",
+    "cue": "Dis que si vous étiez arrivés plus tôt, vous l’auriez vu. Réponds au nom du groupe avec «si» et un pronom pour l’éclipse.",
+    "model": "Si hubiéramos llegado antes, lo habríamos visto.",
+    "skills": ["past_counterfactual", "conditional_perfect", "direct_object_clitic"],
+    "format": "reply"
+  },
+  {
+    "id": "proof",
+    "context": "Correction d’un atlas",
+    "opening": "¿Cómo se les escapó ese error?",
+    "cue": "Dis que si tu avais relu la légende, tu aurais détecté l’erreur. Utilise «si» et «volver a leer».",
+    "model": "Si hubiera vuelto a leer la leyenda, habría detectado el error.",
+    "skills": ["past_counterfactual", "conditional_perfect"],
+    "format": "reply"
+  },
+  {
+    "id": "gears",
+    "context": "Réparation d’une horloge",
+    "opening": "¿Qué necesita la relojera para acabar?",
+    "cue": "Dis qu’il manque encore deux engrenages à l’horlogère. Commence par «A la relojera» et utilise «faltar».",
+    "model": "A la relojera todavía le faltan dos engranajes.",
+    "skills": ["dative_doubling", "plural_subject_agreement", "reverse_subject_faltar"],
+    "format": "reply"
+  },
+  {
+    "id": "permits",
+    "context": "Tournage en haute montagne",
+    "opening": "¿Por qué no pueden empezar a rodar los documentalistas?",
+    "cue": "Dis qu’il manque encore une autorisation aux documentaristes. Commence par «A los documentalistas» et utilise «faltar».",
+    "model": "A los documentalistas todavía les falta un permiso.",
+    "skills": ["dative_doubling", "reverse_subject_faltar"],
+    "format": "reply"
+  }
+]
