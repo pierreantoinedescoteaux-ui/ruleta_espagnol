@@ -10,6 +10,7 @@ python3 -B research/scale/test_transfer.py
 node --test tests/adaptive-review.test.mjs tests/verb-credit.test.mjs tests/repair-retention.test.mjs >"$out/services.log"
 node "$here/checks.mjs" >"$out/weeks.json"
 node "$here/attacks.mjs"
+node "$here/integrity.mjs"
 node "$here/expansion.mjs" >"$out/expansion.json"
 cmp "$here/evidence/expansion.json" "$out/expansion.json"
 node "$here/audit.mjs" >"$out/inputs.json"

@@ -1,7 +1,8 @@
+import {surface,unseen} from './novelty.mjs'
 import {combine,column,scaffold} from './conversation.mjs'
 // Pure request selection over a synthetic event projection. No transcripts or app writes.
 export function start(options={}){
-  return {v:1,options,exposure:Object.create(null),log:[],seen:{},memory:Object.create(null),turn:0,bookmark:0,
+  return {v:1,options,encountered:{},displays:{},withdrawn:{},exposure:Object.create(null),log:[],seen:{},memory:Object.create(null),turn:0,bookmark:0,
     scores:[],lastNew:-10,lastDue:0,lastRepair:0,lastChallenge:0,lastFirst:0}
 }
 export function focus(s,targets,label='focus'){
@@ -27,6 +28,8 @@ function result(t,o={}){
 function project(s,e){
   s.seen['#'+e.id]=true
   s.log.push(e)
+  const novel=e.production&&e.fresh&&e.surface&&!s.encountered[e.surface]
+  if(e.surface)s.encountered[e.surface]=true
   for(const k of e.exposed??[])s.exposure[k]=Math.max(e.day,s.exposure[k]??0)
   if(e.scope!=='guided'){
     if(s.focus)s.focus.targets.splice(0,s.focus.targets.indexOf(e.target)+1)
@@ -56,7 +59,7 @@ function project(s,e){
     if(hit)delete m.diagnostic
     if(hit){
       const spaced=!e.recent?.includes(k)&&m.hitDay!=null&&day-m.hitDay>=7&&day-m.lastDay>=7
-      if(spaced&&e.production&&!m.used.includes(context)&&m.productionDay!=null)m.transfers=(m.transfers??0)+1
+      if(spaced&&novel&&context&&!m.used.includes(context)&&m.identifiedDay!=null)m.transfers=(m.transfers??0)+1
       if(m.hitDay!==day){
         m.dates=(m.dates??0)+1
         m.hitDay=day
@@ -64,6 +67,7 @@ function project(s,e){
         m.streak++
       }
       if(e.production)m.productionDay=day
+      if(e.surface&&context)m.identifiedDay=day
       m.hits++
       m.struggle=0
       delete m.issue
@@ -107,7 +111,7 @@ function project(s,e){
   }
 }
 export function submit(s,t,o,id,day){
-  if(!t||!id||s.seen['#'+id]||!Number.isSafeInteger(day)||day<0||day<(s.log.at(-1)?.day??0))return
+  if(!t||!id||s.withdrawn['#'+id]||s.seen['#'+id]||!Number.isSafeInteger(day)||day<0||day<Math.max(s.log.at(-1)?.day??0,s.displayDay??0))return
   if(s.focus&&(t.scope!==s.focus.label||!s.focus.targets.includes(t.target)))return
   if(t.skip||!Array.isArray(t.skills)||!t.skills.includes(t.target)||!o)return
   // Mask any same-day echo. A later corrected interpretation cannot remove help.
@@ -119,8 +123,10 @@ export function submit(s,t,o,id,day){
   // attempt so a replay cannot turn a near echo into delayed transfer.
   const recent=t.skills.filter(k=>s.exposure[k]!=null&&day-s.exposure[k]<7)
   const supportedByModel=s.reveals?.[JSON.stringify([t.redirected??t.target,t.context])]===day||undefined
+  const production=['reply','sentence'].includes(t.format)
   const e={id,day,diagnostic,supportedByModel,redirected:t.redirected,recent:recent.length?recent:undefined,exposed:t.exposed,focusBefore:s.focus?structuredClone(s.focus):undefined,endFocus:s.focus?.targets.at(-1)===t.target,target:t.target,scope:t.scope??'guided',context:t.context,object:t.object,other:t.other,
-    format:t.format,production:['reply','sentence'].includes(t.format),lane:t.lane,
+    format:t.format,production,lane:t.lane,
+    ...production?{surface:surface(t.models?.[0]),fresh:unseen(s,t)}:{},
     returnTo:t.returnTo,new:t.new,position:t.position,message:o.message,delay:o.delay,
     skills:t.skills,supplied,...result({...t,supplied,supportedByModel},o)}
   project(s,e)
@@ -133,10 +139,13 @@ export function restore(json){
   for(const e of raw.log)if(!s.seen['#'+e.id])project(s,e)
   for(const [k,d] of Object.entries(raw.exposure??{}))s.exposure[k]=Math.max(d,s.exposure[k]??0)
   s.reveals=raw.reveals
+  s.withdrawn=raw.withdrawn??{}
+  s.displays=raw.displays??{}
+  s.displayDay=raw.displayDay
   s.focus=raw.focus
   return s
 }
-export const save=s=>JSON.stringify({v:s.v,options:s.options,log:s.log,focus:s.focus,exposure:s.exposure,reveals:s.reveals})
+export const save=s=>JSON.stringify({v:s.v,options:s.options,log:s.log,focus:s.focus,withdrawn:s.withdrawn,displays:s.displays,displayDay:s.displayDay,exposure:s.exposure,reveals:s.reveals})
 export function revise(s,id,observation){
   const raw=JSON.parse(save(s))
   const i=raw.log.findIndex(e=>e.id===id)
@@ -161,6 +170,9 @@ export function revise(s,id,observation){
   }
   else {
     if(i===raw.log.length-1&&raw.log[i].focusBefore)raw.focus=raw.log[i].focusBefore
+    raw.withdrawn['#'+id]=true
+    // Undo the judgment, not the learner's encounter with this exercise.
+    if(raw.log[i].surface)raw.displays[raw.log[i].surface]=true
     raw.log.splice(i,1)
   }
   return restore(JSON.stringify(raw))
@@ -215,7 +227,7 @@ export function request(bank,s,k,lane,day,{hard=false,soft=false,links}={}){
   }
   const advanced=hard||lane==='transfer'||(m.hits&&(!m.issue||lane==='due'&&m.struggle<2))
   if(advanced&&candidates.length){
-    const novel=candidates.filter(t=>!m.used.includes(t.context))
+    const novel=candidates.filter(t=>!m.used.includes(t.context)&&unseen(s,t))
     let t=changed(novel.length?novel:candidates,m)
     if(!t.assisted&&lane!=='focus'&&(lane==='transfer'||t.open&&m.hits||t.fact&&m.productionDay!=null&&day-m.lastDay>=7)){
       if(t.format==='reply')t={...t,open:true,
@@ -265,7 +277,7 @@ export function next(bank,s,day,options={}){
     if(m.due<=day&&earlier(k,due))due=k
     if(reserve&&m.redirectDay==null&&m.productionDay!=null&&day-(s.exposure[k]??-Infinity)>=7&&day-m.lastDay>=7&&m.due<=day&&!m.issue&&
         earlier(k,challenge)&&
-        byKey.get(k).full.some(t=>t.format==='reply'&&!m.used.includes(t.context)&&t.skills.every(x=>s.memory[x]?.hits)))challenge=k
+        byKey.get(k).full.some(t=>t.format==='reply'&&!m.used.includes(t.context)&&unseen(s,t)&&t.skills.every(x=>s.memory[x]?.hits)))challenge=k
     if(m.issue&&(!reserve||m.issue==='miss'&&m.struggle<=2)&&day-m.lastDay<=2&&(!repair||m.lastDay<s.memory[repair].lastDay))repair=k
   }
   const rate=s.scores.length>=10?s.scores.reduce((x,y)=>x+y,0)/s.scores.length:.7
