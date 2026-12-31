@@ -2,7 +2,7 @@ import { dayInfo,slotsFor } from './plan-days.js';
 import { today,taskById } from './goal-calendar.js';
 import { companionTopic } from './trip-sections.js';
 import { miniature } from './topic-art.js';
-import { addDays } from './trip-plan.js';
+import { addDays,tripPace } from './trip-plan.js';
 
 const node=(tag,text='',cls='')=>{
   const n=document.createElement(tag);
@@ -101,14 +101,27 @@ export function drawDay(host,st,plan,pace,start,links){
 }
 
 export function openCalendar(st,slots=[],agenda,start,links,initialDay){
-  const now=today();
-  let selected=now;
+  let now=today(),selected=now;
+  function refreshDate(){
+    if(today()===now)return;
+    const follow=selected===now;
+    now=today();
+    // Only the active trip can launch assignments. A saved history stays read-only.
+    const plan=st.settings.learningGoal;
+    if(start && plan?.type==='trip'){
+      const pace=tripPace(st,plan,now);
+      slots=slotsFor(plan,pace);
+      agenda=pace.agenda;
+    }
+    draw(follow?now:selected,grid.contains(document.activeElement));
+  }
   const dialog=node('dialog','','plan-calendar');
   dialog.ariaLabel='Calendrier de pratique';
+  dialog.addEventListener('daychange',refreshDate);
   const head=node('div','','calendar-head');
   const close=button('×',()=>dialog.close());
   close.ariaLabel='Fermer le calendrier';
-  head.append(node('strong','Mon calendrier'),button('Aujourd’hui',()=>draw(now,true)),close);
+  head.append(node('strong','Mon calendrier'),button('Aujourd’hui',()=>{refreshDate();draw(now,true)}),close);
   const main=node('div','','calendar-scroll');
   const nav=node('div','','calendar-month');
   const month=node('b');

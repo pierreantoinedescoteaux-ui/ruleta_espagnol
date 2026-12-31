@@ -16,7 +16,7 @@ A local HTTPS fixture installed 1.88.0 and relaunched after switching the files 
 
 **Try on the installed phone**
 
-1. With Internet, open **Réglages → Hors ligne → Dicter mes réponses → Espagnol**. If a browser download is offered, tap **Télécharger pour le mode hors ligne** once and accept the browser prompt. Wait for the module check. A browser may expose no installation method, even if the keyboard understands Spanish. Declining the module leaves the course and written answers available.
+1. With Internet, open **Réglages → Hors ligne → Voix et micro → Dicter mes réponses → Espagnol**. If a browser download is offered, tap **Télécharger pour le mode hors ligne** once and accept the browser prompt. Wait for the module check. A browser may expose no installation method, even if the keyboard understands Spanish. Declining the module leaves the course and written answers available.
 2. Enable airplane mode, explicitly turn Wi-Fi off and reopen the icon. Tap **Tester le micro** where offered. Say *Hola, ¿cómo estás?* and compare the temporary transcript. Then try a Spanish reply in a dialogue. Check microphone access for both the site and the browser if permission fails. Never infer offline readiness just from switching off Wi-Fi while mobile data is active.
 3. If the browser cannot use a local recognizer, try the keyboard field using the Spanish keyboard’s own microphone. If it works, use that keyboard in written answers. If it fails, repeat in Notes or Keep with the same keyboard and airplane mode. A failure there too points to the keyboard, device or language support. Ruleta cannot read your Notes or Keep test or install a system keyboard pack.
 4. Reconnect to Wi-Fi for setup. On iPhone, add Spanish under **Réglages → Général → Clavier → Claviers** and enable dictation under **Clavier**. On Android with Gboard, add Spanish under **Paramètres → Langues → Ajouter un clavier**, enable voice typing, allow the microphone and wait for any offered updates. Retry the airplane-mode test. A particular phone, language or keyboard may still require Internet. See [Apple dictation](https://support.apple.com/fr-ca/guide/iphone/iph2c0651d2/ios), [Gboard languages](https://support.google.com/gboard/answer/2842292?hl=fr) and [Gboard voice typing](https://support.google.com/gboard/answer/11197787?hl=fr).
@@ -129,3 +129,16 @@ A local mobile Chromium check exported a synthetic profile from release revision
 ### Acceptance criteria
 
 Verify the previous version survives an interrupted save and a fresh installation. Require an explicit restore. Keep sign-in credentials out of exports. Group changes over five minutes while active, retry failed saves, and preserve older versions. Check sign-in, expiry, return from offline practice, restore and disconnect on the deployed origin before claiming live recovery.
+
+
+## Rehearse a recent upgrade without a real account
+
+Use a trusted local copy of the previous release as the starting point. From the repository root, replace the revision below with the last published app revision. The example checks 1.94.0 as the prior version. The optional flag assumes the prior release already supports the trip plan and automatic updates. For legacy builds omit it.
+
+```sh
+prior=$(mktemp -d)
+git archive f3c20e4 -- js css assets vendor index.html update.html sw.js manifest.webmanifest | tar -x -C "$prior"
+python3 -B scripts/check-learning-update.py --automatic "$prior"
+```
+
+The browser starts on loopback with synthetic progress. It requests a worker update in Settings and waits for the page to update automatically on Home. It then reloads offline and checks both the saved state and an actual search destination. The release under test must stay unchanged. A passing rehearsal does not verify Play Store updates, real accounts or the installed phone.

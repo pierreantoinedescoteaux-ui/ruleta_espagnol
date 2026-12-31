@@ -1,6 +1,6 @@
 # Ruleta backlog
 
-**R257–260 · Installed phone** · [New review](REVIEW-194.md). Check the corrected time expression with the Pixel keyboard open, then open the missed exercise. Compare today’s task with an overdue one. Complete tomorrow’s task early and confirm tomorrow has a completion mark without a practice streak until the learner actually practises. Keep real account recovery separate from simulated failure checks.
+**R261–262 · Installed phone** · [Open checks UX16–17](UI-BOARD.md). In 1.94.1 the keyboard and calendar cases have scripted regressions. Hardware verification remains. Check the corrected time expression with the Pixel keyboard open, then open the missed exercise. Compare today’s task with an overdue one. Complete tomorrow’s task early and confirm tomorrow has a completion mark without a practice streak until the learner actually practises. Keep real account recovery separate from simulated failure checks.
 
 **UI and UX** · [One board by page and shared system](UI-BOARD.md) holds the follow-up work from [the first review](BLIND-REVIEW.md) and [the second review](REVIEW-ROUND-2.md). Carry new findings there. Check [untested actions](UI-ACTIONS.md) before expanding coverage.
 

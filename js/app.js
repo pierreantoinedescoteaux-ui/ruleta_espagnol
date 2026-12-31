@@ -44,7 +44,7 @@ import { continueDrill, verbPlan, compareFamilies, openDrill, drillDeck, focus, 
 import { rememberChoice } from './similar.js';
 import { roulettePrompt, showInfinitive, supplyInfinitive, rouletteSwap, frenchMiss, attemptsForm, scoreRoulette } from './roulette-recall.js';
 import { cheer, recordings } from './rewards.js';
-import { stopVoice } from './voice-input.js';
+import { fitAnswerSheets, stopVoice } from './voice-input.js';
 import { renderContexts } from './contexts.js';
 import { studyCards } from './study-cards.js';
 import { conversationShelves, conversationMenu, searchDialogues, openWordHome } from './word-home.js';
@@ -222,9 +222,35 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     else refreshTopicRings(st);
   });
   document.addEventListener('wordschange',refreshReview);
-  document.addEventListener('visibilitychange',()=>{if (!document.hidden) refreshReview()});
+  // Keep open agendas in sync with the home button, including after mobile sleep.
+  // st.day can already have changed when a lesson finishes across midnight.
+  let displayedDay=store.today(),midnightTimer;
+  function refreshDay(){
+    const day=store.today();
+    if(document.hidden || day===displayedDay)return false;
+    displayedDay=day;
+    refreshReview();
+    for(const sheet of document.querySelectorAll('dialog[open].daily-editor,dialog[open].plan-calendar')){
+      sheet.dispatchEvent(new Event('daychange'));
+    }
+    return true;
+  }
+  function watchMidnight(){
+    clearTimeout(midnightTimer);
+    if(document.hidden)return;
+    const next=new Date();
+    next.setHours(24,0,0,0);
+    midnightTimer=setTimeout(()=>{refreshDay();watchMidnight()},Math.max(50,next-Date.now()+50));
+  }
+  watchMidnight();
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden && !refreshDay())refreshReview();
+    watchMidnight();
+  });
+  window.addEventListener('pageshow',()=>{refreshDay();watchMidnight()});
+  window.addEventListener('focus',refreshDay);
   setInterval(()=>{
-    if (document.hidden) return;
+    if (document.hidden || refreshDay()) return;
     if (sceneView==='done') renderGoal();
     else if (sceneView==='home' || sceneView==='lexicon') refreshReview();
   },60000);
@@ -588,7 +614,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const pace=drawGoal(st);
     const step=$('next-step');
     const planned=pace?.queue[0]?.id;
-    if(step.dataset.trip!==planned || step.hasAttribute('data-optional')!==!!(pace?.agenda?.info.complete || pace?.finished))renderNext();
+    if(previousDay!==st.day || step.dataset.trip!==planned || step.hasAttribute('data-optional')!==!!(pace?.agenda?.info.complete || pace?.finished))renderNext();
   }
   function renderHome() {
     voyage.refresh();
@@ -1582,6 +1608,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     else location.reload();
   },()=>!unsaved && sceneView==='home' && !document.querySelector('dialog[open]'));
 
+  fitAnswerSheets();
   setupGloss(st,persist);
   function pauseMic() {
     pauseSpinMic = true;

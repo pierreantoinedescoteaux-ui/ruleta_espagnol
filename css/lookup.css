@@ -86,6 +86,14 @@ dialog[open]:has(.practice-header .corner-help){
 @media(min-height:580px){
   dialog[open]:has(.practice-header .corner-help){margin-block:auto;bottom:48px}
 }
+/* The keyboard already covers the fixed help area. */
+dialog.lex-quiz.keyboard-open[open] {
+  top: calc(var(--answer-top) + 6px);
+  bottom: auto;
+  margin-block: 0;
+  max-height: calc(var(--answer-height) - 12px);
+  overflow-y: auto;
+}
 dialog[open] .practice-header {
   position:sticky; top:0; z-index:4; min-height:58px; flex-shrink:0;
   gap:5px; padding:7px 10px; align-items:center;

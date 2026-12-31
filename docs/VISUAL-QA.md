@@ -2,6 +2,19 @@
 
 A working control can still be in the wrong place. Judge the whole trip from an ordinary entry to a useful result and back. Use this process in every chat that changes the learner experience. Keep it proportional. A small copy fix can use a focused before/after. A new destination deserves alternatives.
 
+## Parallel review during a release
+
+**Keep parallel work useful.** While a full release check runs, inspect its existing screenshots, triage click coverage, prepare documentation and stage the live file comparison. Leave the candidate and its checks unchanged. The [upgrade rehearsal](OFFLINE.md#rehearse-a-recent-upgrade-without-a-real-account) can run separately on an isolated profile when capacity permits. On two-core machines avoid overlapping it with the offline installation checks. Watch for contention before diagnosing a slow reload. Never publish until all affected checks pass.
+
+If there is more work in the queue, **start the next item in a separate directory**. Use a detached Git worktree for a committed candidate, or stage the intended candidate files and export the index as shown below. Keep that copy for experiments only. Bring reviewed changes back after the current release and check them against their own build. A full run already executes the checkpoint preflight and all Node suites. Avoid repeating those checks for the same build.
+
+```sh
+# The copy contains the index, excluding unstaged changes, profiles and prior captures.
+trial=$(mktemp -d)
+git checkout-index --all --prefix="$trial/"
+printf 'Experiment directory %s\n' "$trial"
+```
+
 ## Low-cost review loop · R256
 
 The default is a plan. No new watcher, scheduled job, model call or automatic full suite. Work from the [board](UI-BOARD.md) and use the existing script for each layer.

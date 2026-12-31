@@ -6916,6 +6916,117 @@ def guide_routes(page,url):
     assert hint.evaluate('e=>e.scrollWidth<=e.clientWidth')
 
 
+def answer_keyboard(page,url):
+    # Mobile Chromium usually shrinks only the visual viewport. Keep the layout
+    # viewport untouched, then pan it as a keyboard or suggestion row can do.
+    page.set_viewport_size({'width':360,'height':800})
+    page.goto(url+'#erreurs')
+    page.wait_for_selector('#review-empty')
+    page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const {uniqueCards}=await import('./js/catalog.js');
+      const {openRecall}=await import('./js/recall.js');
+      const st=load();
+      Object.assign(st.settings,{autoMic:false,autoplay:false,sound:false,advanceSeconds:0});
+      openRecall(st,()=>save(st),['son las tres y cuarto','nosotras'].map(es=>uniqueCards.find(c=>c.es===es)));
+    }""")
+    field=page.locator('.recall form:not(.part-practice) input')
+    def viewport(height,offset):
+        page.evaluate("""([h,y])=>{
+          for(const [name,value] of Object.entries({height:h,offsetTop:y})){
+            if(h)Object.defineProperty(visualViewport,name,{value,configurable:true});
+            else delete visualViewport[name];
+          }
+          visualViewport.dispatchEvent(new Event('resize'));
+        }""",[height,offset])
+        if not height:
+            page.wait_for_selector('.recall.keyboard-open',state='detached')
+            return
+        page.wait_for_function("""([height,y])=>{
+          const sheet=document.querySelector('.recall.keyboard-open');
+          if(!sheet)return false;
+          const rect=el=>el.getBoundingClientRect();
+          const top=rect(sheet.querySelector('header')).bottom;
+          return rect(sheet).top>=y && rect(sheet).bottom<=y+height &&
+            [...sheet.querySelectorAll('form input, form button[type=submit]')].every(el=>{
+              const r=rect(el);
+              return r.top>=top && r.bottom<=y+height && document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===el;
+            });
+        }""",arg=[height,offset])
+    field.fill('Son los tres y cuarto')
+    viewport(380,0)
+    viewport(290,45)
+    assert field.input_value()=='Son los tres y cuarto'
+    page.click('.recall form button[type=submit]')
+    viewport(0,0)
+    assert page.inner_text('.correction .target mark')=='las'
+    assert 'féminin pluriel' in page.inner_text('.recall-tip')
+    page.click('.recall .quiz-next')
+    field.fill('nosotros')
+    viewport(330,0)
+    field.press('Enter')
+    viewport(0,0)
+    assert page.input_value('.flow-decide select')=='error'
+    page.click('.flow-decide .quiz-next')
+    assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).repairs.map(r=>r.target)")==['las']
+
+
+def overnight_plan(page,url):
+    # Real local calendar labels, independent of the host time zone.
+    def at(day,hour):
+        page.clock.set_fixed_time(page.evaluate('([d,h])=>new Date(2026,6,d,h,1).toISOString()',[day,hour]))
+    def advance(day,event):
+        at(day,0)
+        page.evaluate("event=>(event==='visibilitychange'?document:window).dispatchEvent(new Event(event))",event)
+    at(31,23)
+    page.goto(url)
+    page.wait_for_selector('[data-started]',state='attached')
+    page.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const {today}=await import('./js/goal-calendar.js');
+      const {defaultSections}=await import('./js/trip-sections.js');
+      const {addDays,draftTrip}=await import('./js/trip-plan.js');
+      const st=load();
+      Object.assign(st.settings,{autoMic:false,sound:false,autoplay:false,advanceSeconds:0});
+      st.settings.learningGoal=draftTrip(st,{by:addDays(today(),60),groups:defaultSections});
+      save(st);
+    }""")
+    page.reload()
+    page.click('#goal-open')
+    page.click('.calendar-open')
+    cal=page.locator('.plan-calendar')
+    def current():
+        return cal.locator('[aria-current=date]').get_attribute('data-day')
+    assert current()=='2026-07-31'
+    advance(32,'visibilitychange')
+    assert current()=='2026-08-01'
+    assert 'Présenter un proche' in cal.locator('.calendar-detail').inner_text()
+    assert not cal.locator('.practised,.won').count()
+    cal.locator('[data-day="2026-08-06"]').click()
+    advance(33,'pageshow')
+    assert current()=='2026-08-02'
+    assert cal.locator('[aria-pressed=true]').get_attribute('data-day')=='2026-08-06'
+    cal.locator('.calendar-head button').first.click()
+    assert cal.locator('[aria-pressed=true]').get_attribute('data-day')==current()
+    page.keyboard.press('Escape')
+    page.wait_for_selector('.daily-editor[open]')
+    assert page.locator('.plan-late .plan-row').count()==2
+    advance(34,'focus')
+    assert page.locator('.plan-late .plan-row').count()==3
+    assert page.inner_text('#next-step b') in page.inner_text('.plan-day')
+    page.click('.plan-late summary')
+    page.locator('.plan-late button.plan-item').first.click()
+    page.wait_for_selector('#objectives .goals-body[data-task="a1-origine"]')
+    assert not page.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.practiceDays")
+    page.click('#objectives .shell-back')
+    page.wait_for_selector('.daily-editor[open]')
+    page.click('.plan-edit')
+    page.fill('.trip-date input','2026-12-05')
+    advance(35,'visibilitychange')
+    assert page.input_value('.trip-date input')=='2026-12-05'
+    assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.learningGoal.by")!='2026-12-05'
+
+
 def plan_calendar(page,url):
     page.set_viewport_size({'width':320,'height':670})
     page.goto(url)
@@ -6990,6 +7101,16 @@ def plan_calendar(page,url):
     assert 'En avance' in dialog.locator('.calendar-detail').inner_text()
     assert not dialog.locator('.calendar-detail button.plan-item').count()
     assert dialog.locator('.plan-row[data-state=done] .plan-unit').is_visible()
+    # A task done ahead must still be complete when its assigned day arrives.
+    # Reading the app on that day is not a second practice session.
+    page.clock.set_fixed_time(page.evaluate("d=>new Date(d+'T00:03:00').toISOString()",dates[1]))
+    page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    assert date(1).get_attribute('aria-current')=='date'
+    assert 'won' in date(1).get_attribute('class') and 'practised' not in date(1).get_attribute('class')
+    assert 'Aujourd’hui' in dialog.locator('.calendar-detail h3').inner_text()
+    assert 'Journée réussie' in page.inner_text('#goal-trip')
+    assert page.inner_text('#goal-fire')=='1'
+    assert page.locator('#next-step[data-optional]').count()==1
 
 
 def manual_return(page,url):
@@ -7376,7 +7497,7 @@ def visual_gallery(page, url):
     run(page.context.browser)
 
 
-CHECKS = [visual_gallery, grammar_families, grammar_in_lesson, account_link, precise_repairs, city_dialogues, decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
+CHECKS = [visual_gallery, answer_keyboard, overnight_plan, grammar_families, grammar_in_lesson, account_link, precise_repairs, city_dialogues, decision_dialogues, manual_return, plan_calendar, guide_routes, welcome, trip_planner, offline_download, offline_speech, offline_kit, offline_progress, task_dialogues, unit_finish, chiva, grammar_path, grammar_settings, mark_cycle, grammar_exchange, grammar_practice, learning_controls, rotate_words, meaning_or_form, word_placement, word_scroll, lexicon_tiles, verb_start, verb_start_repair, recall_settings, guided_checks, simple_routes, word_learning, personal_practice, village, lookalikes, mixed_recall, learning_goals, practice_routes, signed_filters, shared_mastery, meaning_answers, targeted_progress, focused_repair, frequency_browse, express_words, familiar_words, category_wave, meaning_map, foundation_rounds, sense_edges, backup_edges, independent, batch_orders, map_music, personal_words, unit_routes, notebook_handoff, feedback_log, return_review, verb_resume, guided_pass, guided_retry, claves, vuelta, rumba, session_search, puentes, cadencia, rumbo, seguir, pista, advice_round, hilo, path_bridge, foco, supporting_words, rituales, seleccion, pistas, exercise_dialogue, shared_talk, venue_forms, palabras, memoria, rotacion, familias, sonidos, agil, subject_connections, brujula, encuentro, mosaico, impulso, progression, voice_phrases, free_practice, continuous_modes, relief_map, course_jumps, minimal_settings, compact_navigation, notebook, category_search, dialogue_lookup, search_navigation, practice, adventure, sprint, recall, ritmo, verb_wall, round_chain, enlaces, shared_pain, paso_pilots, paso_small, next_level]
 
 
 def main():

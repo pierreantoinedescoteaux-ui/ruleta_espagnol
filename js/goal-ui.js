@@ -184,7 +184,7 @@ export function editGoal(st,save,render,settings=false,returnDay){
     }
   };
   function showCalendar(slots,agenda,start){
-    const origin=document.activeElement;
+    const origin=document.activeElement,opened=today();
     suspended=true;
     close();
     const calendar=openCalendar(st,slots,agenda,start,links,returnDay);
@@ -192,8 +192,10 @@ export function editGoal(st,save,render,settings=false,returnDay){
     calendar.addEventListener('close',()=>{
       if(!dialog.isConnected)return;
       suspended=false;
+      if(opened!==today())refreshDate();
       dialog.showModal();
-      if(origin && dialog.contains(origin))origin.focus({preventScroll:true});
+      const target=dialog.contains(origin)?origin:get('.calendar-open');
+      target?.focus({preventScroll:true});
     });
   }
 
@@ -353,6 +355,13 @@ export function editGoal(st,save,render,settings=false,returnDay){
     else if(type==='words')startWords(st,save,plan);
     else import('./independent-ui.js').then(m=>m.openObjectives(st,false,plan));
   };
+  function refreshDate(){
+    rollDay(st);
+    deadline.min=today();
+    // Recalculate from the current inputs, keeping any unsubmitted draft.
+    update();
+  }
+  dialog.addEventListener('daychange',refreshDate);
   rollDay(st);
   choose(mode);
   function setAgenda(show){

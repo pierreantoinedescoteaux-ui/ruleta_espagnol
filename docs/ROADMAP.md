@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.94.1 · R261–262** · [Keyboard and overnight checks](UI-BOARD.md). Confirm real keyboard insets, tapping Vérifier and a long-suspended calendar on Android. Keep the planned-day badge separate from the practice streak.
+
 **1.94.0 · R257–260** · [Independent mobile review and changes](REVIEW-194.md). Check a learner’s first choice, offline guest entry and the return from an optional unit to the right day. Confirm corrections and late or early work on an installed phone before closing UX16–17.
 
 **UI and UX · [live board](UI-BOARD.md) · [click coverage](UI-ACTIONS.md)** · For an autonomous run, group the highest priority issues by shared system. Reproduce, fix, retest the relevant journeys, record proof, then choose the next open item. Leave ambiguous, device-only or blocked items visible. [Review commands](VISUAL-QA.md).

@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.94.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.94.1](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -498,3 +498,9 @@ Each request counts once. Live means available in the installed release. Preview
 - **R258 · Live · Find practice and come back** — Try grammar from activities and through rules. Choose a verb tense and a custom session. From Parler and filtered Situations, close the chooser in one step and preserve the source. Confirm the two exercises for a shared mistake and undo a pace change with an open question.
 - **R259 · Live · Consistent word and unit progress** — Check partial, earned and manually selected medals. Practice another level without replacing the guided bookmark. Keep the word, sense, proficiency, scroll position and selected filters consistent across the library and unit.
 - **R260 · Live · From the day to the unit** — Distinguish the daily plan from scenery and the next action from catch-up work. Open a scheduled item and its related unit. Return to the selected date. Verify that a visit or an early finish never earns a false practice streak.
+
+
+## Overnight plans and mobile answers · 1.94.1
+
+- **R261 · Live · Keyboard space** — Keep the Spanish input and submit button visible together when the on-screen keyboard reduces the available height. Verify a corrected article by tapping and a pronoun by pressing Enter. Confirm the actual Pixel keyboard separately.
+- **R262 · Live · Keep the current day in sync** — Leave the agenda and calendar open across a local date change. Follow today across a month boundary, preserve a deliberately selected other day and keep an unfinished edit. A lesson done early can earn a badge without a second practice day.

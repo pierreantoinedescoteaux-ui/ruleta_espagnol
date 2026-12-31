@@ -1,5 +1,9 @@
 # Resume Ruleta
 
+**[1.94.1 · R261–262](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [UX16–17](UI-BOARD.md). The 1.94.0 static gallery passed but did not simulate the keyboard covering a button or the calendar staying open as the date changed. Use `python3 -B scripts/smoke.py --only answer_keyboard overnight_plan plan_calendar` to reproduce these transitions. Hardware checks remain separate from scripted mobile Chromium. The [reusable upgrade check](OFFLINE.md#rehearse-a-recent-upgrade-without-a-real-account) preserved the plan, eight reviews, Bronze evidence, the chosen topic and 20-question setting across automatic activation and offline reopening.
+
+[Full run](test-runs/2026-12-31T030829Z-full.md) · 309 passed. Follow-up from parallel testing on a separate copy: the café introduction uses a different sheet with an implicit submit button. Bring it under the same keyboard behavior and test the first “tomo” answer.
+
 **[1.94.0 · R257–260](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Independent reviews and retest routes](REVIEW-194.md) · [Open device checks](UI-BOARD.md). Recheck the invitation, first lesson, filtered chooser, unit badge and selected calendar date from a phone. Run `python3 -B scripts/ui_review.py --queue` to pick up work. Keep the earlier action inventory separate from this release’s journey results.
 
 [Full run](test-runs/2026-12-31T011052Z-full.md) · [Audit](test-runs/2026-12-31T013717Z-audit.md) · [Final nine checks](test-runs/2026-12-31T014616Z-focused.md). All automated results current after the offline panel retest. The synthetic 1.93 → 1.94 offline update retained saved progress. No real account or device verification is implied.

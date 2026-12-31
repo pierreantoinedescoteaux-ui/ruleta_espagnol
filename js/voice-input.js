@@ -13,6 +13,48 @@ let pauseCurrent = noop;
 let denied = false, noticeId = 0;
 if (typeof window !== 'undefined') window.addEventListener('mic-denied', () => { denied = true; });
 
+// On Android the keyboard can cover a fixed dialog without changing dvh.
+// Fit only an active Spanish answer sheet, leaving zoom and manual scroll alone.
+export function fitAnswerSheets(){
+  const view=window.visualViewport;
+  if(!view)return;
+  let sheet,frame;
+  function clear(){
+    if(!sheet)return;
+    sheet.style.removeProperty('--answer-top');
+    sheet.style.removeProperty('--answer-height');
+    sheet.classList.remove('keyboard-open');
+    sheet=undefined;
+  }
+  function fit(){
+    frame=0;
+    const field=document.activeElement;
+    const dialog=field?.matches('input[lang=es],textarea[lang=es]') && field.form?.closest('dialog.lex-quiz[open]');
+    if(view.scale!==1 || innerHeight-view.height<90)return clear();
+    // Don't move a button between pointerdown (input blur) and click.
+    if(!dialog)return;
+    if(sheet!==dialog)clear();
+    sheet=dialog;
+    sheet.style.setProperty('--answer-top',view.offsetTop+'px');
+    sheet.style.setProperty('--answer-height',view.height+'px');
+    sheet.classList.add('keyboard-open');
+    const bounds=sheet.getBoundingClientRect();
+    const header=sheet.querySelector(':scope > header');
+    const top=Math.max(bounds.top,header?.getBoundingClientRect().bottom || 0)+8;
+    const bottom=bounds.bottom-8;
+    const input=field.getBoundingClientRect();
+    const submit=field.form.querySelector('button[type=submit]')?.getBoundingClientRect();
+    const end=submit && submit.bottom-input.top<=bottom-top?Math.max(submit.bottom,input.bottom):input.bottom;
+    if(end>bottom)sheet.scrollTop+=end-bottom;
+    else if(input.top<top)sheet.scrollTop-=top-input.top;
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(fit)}
+  view.addEventListener('resize',schedule);
+  view.addEventListener('scroll',schedule);
+  document.addEventListener('focusin',schedule);
+  document.addEventListener('close',e=>{if(e.target===sheet)clear()},true);
+}
+
 export function pauseVoice() { pauseCurrent(); }
 export function stopVoice() { dispose(); }
 
