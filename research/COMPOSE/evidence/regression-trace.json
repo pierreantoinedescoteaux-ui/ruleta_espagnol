@@ -1,0 +1,549 @@
+{
+  "trace": {
+    "front": {
+      "prompt": "Nous habitons à Cali depuis trois mois.",
+      "reply": "En Cali vivimos desde hace tres meses.",
+      "result": {
+        "meaning": "yes",
+        "target_desde_hace": true
+      },
+      "observation": {
+        "message": "met",
+        "grammar": "ok",
+        "evidence": {
+          "place": "independent",
+          "actor": "independent",
+          "duration": "independent",
+          "quantity": "independent"
+        },
+        "locations": [
+          {
+            "part": "place",
+            "at": 0,
+            "end": 2,
+            "observed": [
+              "place"
+            ]
+          },
+          {
+            "part": "ongoing",
+            "at": 2,
+            "end": 3,
+            "observed": [
+              "actor"
+            ]
+          },
+          {
+            "part": "duration",
+            "at": 3,
+            "end": 7,
+            "observed": [
+              "duration",
+              "quantity"
+            ]
+          }
+        ],
+        "next": "transfer"
+      }
+    },
+    "filler": {
+      "prompt": "Je vais mettre les bottes.",
+      "reply": "Bueno, me voy a poner las botas.",
+      "result": {
+        "meaning": "yes",
+        "target_ir_a": true
+      },
+      "observation": {
+        "message": "met",
+        "grammar": "ok",
+        "evidence": {
+          "plan": "independent",
+          "pronoun": "independent",
+          "lexeme": "independent"
+        },
+        "locations": [
+          {
+            "part": "plan",
+            "at": 1,
+            "end": 5,
+            "observed": [
+              "plan",
+              "pronoun"
+            ]
+          },
+          {
+            "part": "object",
+            "at": 5,
+            "end": 7,
+            "observed": [
+              "lexeme"
+            ]
+          }
+        ],
+        "next": "transfer"
+      }
+    },
+    "attached": {
+      "prompt": "Je vais mettre les bottes.",
+      "reply": "Voy a ponerme las botas.",
+      "result": {
+        "meaning": "yes",
+        "target_ir_a": true
+      },
+      "observation": {
+        "message": "met",
+        "grammar": "ok",
+        "evidence": {
+          "plan": "independent",
+          "pronoun": "independent",
+          "lexeme": "independent"
+        },
+        "locations": [
+          {
+            "part": "plan",
+            "at": 0,
+            "end": 3,
+            "observed": [
+              "plan",
+              "pronoun"
+            ]
+          },
+          {
+            "part": "object",
+            "at": 3,
+            "end": 5,
+            "observed": [
+              "lexeme"
+            ]
+          }
+        ],
+        "next": "transfer"
+      }
+    },
+    "actor": {
+      "prompt": "Je vais mettre les bottes.",
+      "reply": "Te vas a poner las botas.",
+      "result": {
+        "meaning": "no",
+        "award_requested_response": false
+      },
+      "observation": {
+        "message": "changed",
+        "grammar": "unknown",
+        "evidence": {
+          "lexeme": "unknown"
+        },
+        "locations": [
+          {
+            "part": "plan",
+            "at": 0,
+            "end": 4,
+            "observed": []
+          },
+          {
+            "part": "object",
+            "at": 4,
+            "end": 6,
+            "observed": [
+              "lexeme"
+            ]
+          }
+        ],
+        "next": "clarify"
+      }
+    },
+    "bypass": {
+      "prompt": "Je vais mettre les bottes.",
+      "reply": "Me pondré las botas.",
+      "result": {
+        "meaning": "yes",
+        "target_ir_a": false
+      },
+      "observation": {
+        "message": "met",
+        "grammar": "ok",
+        "evidence": {
+          "plan": "bypassed",
+          "pronoun": "bypassed",
+          "lexeme": "independent"
+        },
+        "locations": [
+          {
+            "part": "plan",
+            "at": 0,
+            "end": 2,
+            "observed": [
+              "plan",
+              "pronoun"
+            ]
+          },
+          {
+            "part": "object",
+            "at": 2,
+            "end": 4,
+            "observed": [
+              "lexeme"
+            ]
+          }
+        ],
+        "next": "plan"
+      }
+    },
+    "negative": {
+      "prompt": "Je vais mettre les bottes.",
+      "reply": "No voy a ponerme las botas.",
+      "result": {
+        "meaning": "no",
+        "award_requested_response": false
+      },
+      "observation": {
+        "message": "changed",
+        "grammar": "unknown",
+        "evidence": {
+          "plan": "unknown",
+          "pronoun": "unknown",
+          "lexeme": "unknown"
+        },
+        "locations": [
+          {
+            "part": "plan",
+            "at": 1,
+            "end": 4,
+            "observed": [
+              "plan",
+              "pronoun"
+            ]
+          },
+          {
+            "part": "object",
+            "at": 4,
+            "end": 6,
+            "observed": [
+              "lexeme"
+            ]
+          }
+        ],
+        "next": "clarify"
+      }
+    },
+    "socks-a": {
+      "prompt": "Je vais mettre les chaussettes blanches.",
+      "reply": "Me voy a poner los calcetines blancos.",
+      "result": {
+        "meaning": "yes",
+        "agreement": true
+      },
+      "observation": {
+        "message": "met",
+        "grammar": "ok",
+        "evidence": {
+          "plan": "independent",
+          "pronoun": "independent",
+          "lexeme": "independent",
+          "color": "independent"
+        },
+        "locations": [
+          {
+            "part": "plan",
+            "at": 0,
+            "end": 4,
+            "observed": [
+              "plan",
+              "pronoun"
+            ]
+          },
+          {
+            "part": "object",
+            "at": 4,
+            "end": 6,
+            "observed": [
+              "lexeme"
+            ]
+          },
+          {
+            "part": "description",
+            "at": 6,
+            "end": 7,
+            "observed": [
+              "color"
+            ]
+          }
+        ],
+        "next": "transfer"
+      }
+    },
+    "socks-b": {
+      "prompt": "Je vais mettre les chaussettes blanches.",
+      "reply": "Me voy a poner las medias blancas.",
+      "result": {
+        "meaning": "yes",
+        "agreement": true
+      },
+      "observation": {
+        "message": "met",
+        "grammar": "ok",
+        "evidence": {
+          "plan": "independent",
+          "pronoun": "independent",
+          "lexeme": "independent",
+          "color": "independent"
+        },
+        "locations": [
+          {
+            "part": "plan",
+            "at": 0,
+            "end": 4,
+            "observed": [
+              "plan",
+              "pronoun"
+            ]
+          },
+          {
+            "part": "object",
+            "at": 4,
+            "end": 6,
+            "observed": [
+              "lexeme"
+            ]
+          },
+          {
+            "part": "description",
+            "at": 6,
+            "end": 7,
+            "observed": [
+              "color"
+            ]
+          }
+        ],
+        "next": "transfer"
+      }
+    },
+    "odd": {
+      "prompt": "Je vais acheter une mangue blanche.",
+      "reply": "Voy a comprar un mango blanco.",
+      "result": {
+        "meaning": "yes",
+        "agreement": true
+      },
+      "observation": {
+        "message": "met",
+        "grammar": "ok",
+        "evidence": {
+          "plan": "independent",
+          "lexeme": "independent",
+          "color": "independent"
+        },
+        "locations": [
+          {
+            "part": "plan",
+            "at": 0,
+            "end": 3,
+            "observed": [
+              "plan"
+            ]
+          },
+          {
+            "part": "object",
+            "at": 3,
+            "end": 5,
+            "observed": [
+              "lexeme"
+            ]
+          },
+          {
+            "part": "description",
+            "at": 5,
+            "end": 6,
+            "observed": [
+              "color"
+            ]
+          }
+        ],
+        "next": "transfer"
+      }
+    },
+    "number": {
+      "prompt": "J’aime les bottes rouges.",
+      "reply": "Me gusta las botas rojas.",
+      "result": {
+        "verb_agreement": false,
+        "color_agreement": true
+      },
+      "observation": {
+        "message": "met",
+        "grammar": "error",
+        "evidence": {
+          "number": "miss",
+          "recipient": "independent",
+          "lexeme": "independent",
+          "color": "independent"
+        },
+        "locations": [
+          {
+            "part": "preference",
+            "at": 0,
+            "end": 2,
+            "observed": [
+              "number",
+              "recipient"
+            ]
+          },
+          {
+            "part": "object",
+            "at": 2,
+            "end": 4,
+            "observed": [
+              "lexeme"
+            ]
+          },
+          {
+            "part": "description",
+            "at": 4,
+            "end": 5,
+            "observed": [
+              "color"
+            ]
+          }
+        ],
+        "next": "number"
+      }
+    },
+    "timing": {
+      "result": {
+        "gusta_required": true,
+        "gustan_required": true,
+        "gusto_past_required": true,
+        "gustaron_required": true
+      },
+      "prompts": [
+        [
+          "J’aime le manteau.",
+          "Me ___ el abrigo.",
+          "gusta"
+        ],
+        [
+          "Hier, j’ai aimé le manteau.",
+          "Ayer me ___ el abrigo.",
+          "gustó"
+        ],
+        [
+          "J’aime les bottes.",
+          "Me ___ las botas.",
+          "gustan"
+        ],
+        [
+          "Hier, j’ai aimé les bottes.",
+          "Ayer me ___ las botas.",
+          "gustaron"
+        ]
+      ]
+    },
+    "loop": {
+      "result": {
+        "new_context_second_round": true,
+        "pads_with_repeats": false,
+        "returns_to_path": true
+      },
+      "rounds": [
+        [
+          {
+            "context": "un mango",
+            "es": "Ayer comimos un mango."
+          },
+          {
+            "context": "una piña",
+            "es": "El sábado pasado comimos una piña."
+          },
+          {
+            "context": "una papaya",
+            "es": "El mes pasado comimos una papaya."
+          }
+        ],
+        [
+          {
+            "context": "una guayaba",
+            "es": "Ayer comimos una guayaba."
+          },
+          {
+            "context": "una sandía",
+            "es": "El sábado pasado comimos una sandía."
+          },
+          {
+            "context": "una mandarina",
+            "es": "El mes pasado comimos una mandarina."
+          }
+        ],
+        [
+          {
+            "context": "la manzana",
+            "es": "Ayer comimos la manzana."
+          },
+          {
+            "context": "la naranja",
+            "es": "El sábado pasado comimos la naranja."
+          },
+          {
+            "context": "la zanahoria",
+            "es": "El mes pasado comimos la zanahoria."
+          }
+        ]
+      ]
+    }
+  },
+  "second": {
+    "result": {
+      "new_context_second_round": true,
+      "pads_with_repeats": false,
+      "returns_to_path": true
+    },
+    "rounds": [
+      [
+        {
+          "context": "la blusa",
+          "es": "Ayer compramos la blusa."
+        },
+        {
+          "context": "la cazadora",
+          "es": "El sábado pasado compramos la cazadora."
+        },
+        {
+          "context": "las botas",
+          "es": "El mes pasado compramos las botas."
+        }
+      ],
+      [
+        {
+          "context": "la bufanda",
+          "es": "Ayer compramos la bufanda."
+        },
+        {
+          "context": "los guantes",
+          "es": "El sábado pasado compramos los guantes."
+        },
+        {
+          "context": "el sombrero",
+          "es": "El mes pasado compramos el sombrero."
+        }
+      ],
+      [
+        {
+          "context": "el pañuelo",
+          "es": "Ayer compramos el pañuelo."
+        },
+        {
+          "context": "el bolso",
+          "es": "El sábado pasado compramos el bolso."
+        },
+        {
+          "context": "las gafas",
+          "es": "El mes pasado compramos las gafas."
+        }
+      ]
+    ]
+  },
+  "closed": {
+    "true": "Si mañana llueve, voy a ponerme el paraguas porque me gusta.",
+    "false": "no affirmative role",
+    "null": "no affirmative role"
+  }
+}

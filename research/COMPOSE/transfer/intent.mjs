@@ -1,9 +1,10 @@
+import {needsArgument,controlledFr} from './predicate.mjs'
 import {part,finish,condition,choice,people,words} from './parts.mjs'
 
 // Reducing a card to a noun discards many complete predicates. Recognize
 // two-sided infinitive complements, keeping the whole argument structure.
 export function predicate(c) {
-  if(!/^[a-záéíóúñ]+[aiíe]r (?!.*\b(?:mi|mis|me|te|su|sus|nos|mañana)\b).+/u.test(c.es) ||
+  if(needsArgument(c)||!/^[a-záéíóúñ]*[aiíe]r (?!.*\b(?:mi|mis|me|te|su|sus|nos|mañana)\b).+/u.test(c.es) ||
       / (a|con|de|en|para|por)$|^(?:estar|tener|ser|haber) /.test(c.es))return false
   if(!/^[a-zàâéèêëîïôùûç]+(?:er|ir|re|oir) /u.test(c.fr)||
     /[()?,/«»]|\b(mon|ma|mes|son|sa|ses|se|ou)\b|s’/.test(c.fr))return false
@@ -17,7 +18,7 @@ const modalForms={
 export function modal(item,mode,context,basis) {
   const [es,fr,alt]=modalForms[mode]
   const nodes=[part(mode,es,fr,{modal:'independent'},[choice(alt,{modal:'bypassed'})]),
-    part('activity',item.es,item.fr,{lexeme:'independent'})]
+    part('activity',item.es,controlledFr(item.fr,mode==='advice'?'nous':'je'),{lexeme:'independent'})]
   if(context)nodes.unshift(condition(context))
   return finish({item,context:context||'negotiation',person:mode==='advice'?'nous':'je',
     basis,target:'modal',keys:[item.key],topic:item.topics[0]},nodes,

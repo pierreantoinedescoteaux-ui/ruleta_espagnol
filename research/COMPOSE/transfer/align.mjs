@@ -25,11 +25,13 @@ function expanded(t) {
         if(role==='wear')forms.push(choice(go+' a usar',{...mark,pronoun:'bypassed'}))
       }
     }
+    if(n.id==='time'&&n.es==='ahora')forms.push(choice('ahora mismo',mark))
     if(n.id==='desire'){
       forms.push(choice(n.es.replace(' ganas ',' muchas ganas '),mark))
     }
     if(n.id==='preference'&&!t.parts.includes('comparison')&&!t.spec.pastLike){
       forms.push(choice(n.es+' mucho',mark))
+      if(person==='je')forms.push(choice('a mí sí '+n.es,mark))
       if(/^\w+ gustan?$/.test(n.es))forms.push(choice(n.es.replace('gusta','encanta'),{number:'bypassed'}))
     }
     if(n.id==='description'&&mark.color)forms.push(choice('de color '+t.spec.colors[0],{color:'bypassed'}))
@@ -66,6 +68,31 @@ function* reorder(t,seq) {
     const right=seq[link].es.split(' ').at(-1)
     yield [...seq.slice(0,why+1),part('article',right,''),seq[link+1],seq[why+1],
       part('comparison','menos','',{comparison:yes})]
+  }
+  // Transitive plans can resume either a left-dislocated object or a
+  // predicate description with a matching direct object clitic.
+  if(p===0&&['carry','buy','eat'].includes(t.spec.role)&&seq[1]?.id==='object'&&
+     (seq.length===2||seq.length===3&&seq[2].id==='description')){
+    const n=features(t.spec.item)
+    if(!n||t.spec.qty)return
+    const [refl,go,,,,,,subject]=people[t.spec.person]
+    const pro=(n.sg==='f'?'la':'lo')+(n.sp?'s':'')
+    const marks={plan:yes}
+    const head=seq[0].es
+    const resume=part('plan',pro+' '+head,'',marks,[choice(head+pro,marks)])
+    yield [...seq.slice(1),resume]
+    yield [...seq.slice(1),resume,part('actor',subject,'')]
+    if(t.spec.role==='eat')yield [part('plan',refl+' '+head,'',marks,[choice(head+refl,marks)]),...seq.slice(1)]
+    if(seq[2]){
+      const clause=[seq[1],part('copula',n.sp?'son':'es',''),seq[2]]
+      yield [...clause,resume]
+      yield [...clause,part('join','y',''),resume]
+      yield [...clause,part('join','y',''),seq[0],seq[1]]
+    }
+  }
+  if(seq[0].id==='preference'&&seq[1]?.id==='object'&&seq.length===3&&seq[2].id==='description'){
+    const n=features(t.spec.item)
+    yield [seq[1],part('copula',n.sp?'son':'es',''),seq[2],part('join','y',''),seq[0]]
   }
   // Front the direct object. Its clitic, like the adjective, depends on
   // the chosen noun. Never authorize a new actor or negation by moving it.

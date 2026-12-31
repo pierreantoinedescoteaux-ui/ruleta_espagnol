@@ -3,7 +3,7 @@ import {build,features,adj,people,part,choice,norm} from './parts.mjs'
 const valid='independent'
 const socks=['las medias','los calcetines']
 function* readings(t) {
-  const {item,colors,person}=t.spec
+  const {item}=t.spec
   yield t.nodes
   if(socks.includes(item?.es) && /^les chaussettes( \(Colombie\))?$/.test(item.fr)){
     const es=socks.find(x=>x!==item.es)
@@ -46,8 +46,8 @@ function read(seq,tokens,person) {
   let status='met',i=0,subject=null
   for(const n of seq) {
     if(['plan','desire','ongoing','focus'].includes(n.id)){
-      if(['yo','tú','nosotros','nosotras'].includes(tokens[i]))subject=tokens[i++]
-      if(tokens[i]==='sí')i++
+      if(seq[0].id!=='actor'&&['yo','tú','nosotros','nosotras'].includes(tokens[i]))subject=tokens[i++]
+      if(tokens[i]==='sí'){i++;if(tokens[i]==='que')i++}
       if(tokens[i]==='no') {status='changed';i++}
     }
     const hit=n.forms.map(f=>({...f,a:norm(f.s).split(' ')}))
@@ -63,11 +63,12 @@ function read(seq,tokens,person) {
 }
 const neutral=()=>({message:'unknown',grammar:'unknown',evidence:{},locations:[],next:'clarify'})
 export function observe(t,answer,help=[]) {
-  if(!t?.nodes||typeof answer!=='string'||answer.length>800||/[¿?]/.test(answer))return neutral()
+  if(!t?.nodes||typeof answer!=='string'||answer.length>800||(!t.question&&/[¿?]/.test(answer)))return neutral()
   // A discourse response and a negator have different scope.
   if(/[«»“”"]/.test(answer))return neutral()
   const lead=/^\s*no[.,!;]\s+/iu.test(answer)
-  const raw=norm(answer)
+  if(t.question&&!answer.trim().endsWith('?'))return neutral()
+  const raw=norm(t.question?answer.trim().replace(/^¿|\?$/g,''):answer)
   if(!raw)return neutral()
   const all=raw.split(' ')
   let start=lead?1:0

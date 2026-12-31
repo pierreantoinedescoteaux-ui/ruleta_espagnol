@@ -1,4 +1,4 @@
-import {build,people,part,finish,plan,condition,features,norm} from './parts.mjs'
+import {build,people,norm} from './parts.mjs'
 import {interpret} from './lab.mjs'
 
 // Paired productive reflexive verbs, including a complement after the clitic.
@@ -6,22 +6,14 @@ import {interpret} from './lab.mjs'
 export function routine(c,person='je',when=null,context='home') {
   const parsed=/^([a-záéíóúñ]+[aei]r)se( .+)?$/u.exec(c.es)
   if(!parsed||!people[person]||!(/^(se |s’|prendre (un|une) |déménager$|divorcer$)/.test(c.fr)))return
-  const [,base,rest='']=parsed
-  const fr=c.fr.replace(/^se /,people[person][5]+' ').replace(/^s’/,{je:'m’',tu:'t’',nous:'nous '}[person])
-  const core=plan(person,[base,fr,true])
-  if(rest){
-    core.es+=rest
-    core.forms.forEach(f=>f.s+=rest)
-  }
-  const nodes=[core]
-  if(when)nodes.push(part('time',when.es,when.fr,{time:'independent'}))
-  if(context!=='home')nodes.unshift(condition(context))
-  return finish({person,item:c,context,keys:[c.key],topic:c.topics?.[0],basis:'reflexive pair',target:'pronoun',role:'routine'},
-    nodes,{action:c.es,person,...(when?{time:when.es}:{}),...(context==='home'?{}:{condition:nodes[0].es})})
+  const t=build({person,item:c,context,keys:c.key?[c.key]:[],topic:c.topics?.[0],basis:'reflexive pair',
+    target:'pronoun',role:'activity',time:when,parts:context==='home'?['plan']:['condition','plan']})
+  if(!t.es)return
+  return {...t,spec:{...t.spec,role:'routine'}}
 }
 // Late binding. The speaker picks the argument. Never give a planned
 // response credit just because an expected noun occurred somewhere.
-export function freeReply(pool,answer,help=[]) {
+export function freeReply(pool,answer,help=[],unrestricted=true) {
   // In a general plan exchange these roles constrain generation, not what
   // the speaker is allowed to imagine. Recombine only at the same valency.
   const candidates=[]
@@ -29,7 +21,7 @@ export function freeReply(pool,answer,help=[]) {
   const plain=pool.filter(t=>t?.spec?.parts?.length===1&&t.spec.parts[0]==='plan'&&
     ['buy','carry','wear','eat','drink'].includes(t.spec.role)&&!t.spec.qty&&!t.spec.time&&!t.spec.place)
   const decoded=norm(answer)
-  const roots=new Map(plain.map(t=>[t.spec.role+' '+t.spec.person,t]))
+  const roots=new Map((unrestricted?plain:[]).map(t=>[t.spec.role+' '+t.spec.person,t]))
   const choices=new Map(plain.map(t=>[t.spec.item.es,t]))
   const inventory=[...pool]
   for(const root of roots.values())for(const option of choices.values()){

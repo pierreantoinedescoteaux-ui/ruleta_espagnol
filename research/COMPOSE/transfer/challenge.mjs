@@ -1,10 +1,13 @@
+import {withParadigm} from './bind.mjs'
+import {load} from './batch.mjs'
 import {readFileSync} from 'node:fs'
 import {build} from './parts.mjs'
 import {freeReply,routine} from './open.mjs'
 import {interpret} from './lab.mjs'
 
+const dictionary=load(63)
 function probe(spec){
-  return spec.routine?routine(...spec.routine):build(spec)
+  return spec.routine?routine(...spec.routine):build({...spec,item:withParadigm(spec.item,dictionary)})
 }
 export function attack(rows) {
   const results={}
@@ -30,6 +33,6 @@ export function attack(rows) {
   return results
 }
 if(process.argv[1]===new URL(import.meta.url).pathname){
-  const rows=readFileSync(new URL('../evidence/attacks.jsonl',import.meta.url),'utf8').trim().split('\n').map(s=>JSON.parse(s))
+  const rows=readFileSync(new URL(process.argv[2]||'../evidence/attacks.jsonl',import.meta.url),'utf8').trim().split('\n').map(s=>JSON.parse(s))
   console.log(JSON.stringify({sealed:attack(rows.slice(0,96)),explored:attack(rows.slice(96)),both:attack(rows)},null,2))
 }

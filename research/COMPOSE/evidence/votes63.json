@@ -1,0 +1,882 @@
+[
+  {
+    "id": 1,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Escriben, escribir and escritor in succession sound contrived, though the topic is clear."
+  },
+  {
+    "id": 2,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The French repeats question as its own reason. The specific joy needs context."
+  },
+  {
+    "id": 3,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Llevar can mean take along. Vaqueros sounds Spanish from Spain and packing jeans for class needs context."
+  },
+  {
+    "id": 4,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A T-shirt is possible as a layer, though chilly weather is a weak reason for choosing it."
+  },
+  {
+    "id": 5,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A useful way to point out the boundary of a park."
+  },
+  {
+    "id": 6,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Six minutes works as a timed walk."
+  },
+  {
+    "id": 7,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Cauliflower could come up in a food interview. Preparing during the interview is puzzling."
+  },
+  {
+    "id": 8,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Packing a favorite blouse for a trip is natural."
+  },
+  {
+    "id": 9,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Getting fresh air after work is plausible."
+  },
+  {
+    "id": 10,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A natural description of a neighborhood."
+  },
+  {
+    "id": 11,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The reason repeats the offer of help. A specific farmer is a possible subject of research."
+  },
+  {
+    "id": 12,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "The price description matches."
+  },
+  {
+    "id": 13,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A library search about a particular dress needs context, such as fashion history."
+  },
+  {
+    "id": 14,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A public speaking event is possible, though speaking in public sounds less spontaneous than this condition suggests."
+  },
+  {
+    "id": 15,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A guide might know about a food allergy on a tour. The link is implicit."
+  },
+  {
+    "id": 16,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The shower topic needs a setting. Preparing during the interview sounds backwards."
+  },
+  {
+    "id": 17,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The connection to a meeting is vague. Lo can refer to the whole matter, as in tout ça."
+  },
+  {
+    "id": 18,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Mentioning dirty hair sounds blunt without a report or description to put it in."
+  },
+  {
+    "id": 19,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A direct way to state a change in running plans."
+  },
+  {
+    "id": 20,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The indefinite article sounds unusual for a specific ringing phone, but the pair works as general advice."
+  },
+  {
+    "id": 21,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A discount is a plausible question for a guide."
+  },
+  {
+    "id": 22,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Relief as an isolated topic needs an implied experience or account."
+  },
+  {
+    "id": 23,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "An IT specialist could be the topic. The preparation goal needs a later event."
+  },
+  {
+    "id": 24,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A natural suggestion in both languages."
+  },
+  {
+    "id": 25,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Taking boots along is a plausible travel choice."
+  },
+  {
+    "id": 26,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "An everyday constraint expressed accurately."
+  },
+  {
+    "id": 27,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The guide needs some implied connection to the technician."
+  },
+  {
+    "id": 28,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The surprise is a plausible subject, but the French repeats question as the reason for asking."
+  },
+  {
+    "id": 29,
+    "grammar": true,
+    "meaning": false,
+    "odd": false,
+    "useful": false,
+    "reason": "De la visite specifies which itinerary. The standalone Spanish drops this information."
+  },
+  {
+    "id": 30,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A guide would need a special connection to weight training to discuss the bench press."
+  },
+  {
+    "id": 31,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The connection between the meeting and a former spouse is missing. Lo can refer to the situation."
+  },
+  {
+    "id": 32,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "The conditional expresses the same enthusiasm in both languages."
+  },
+  {
+    "id": 33,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A practical way to confirm a visit."
+  },
+  {
+    "id": 34,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A practical report of a recurring connection problem."
+  },
+  {
+    "id": 35,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Packing a sweater is possible. Suéter is more familiar in Colombia than jersey for this garment."
+  },
+  {
+    "id": 36,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "La paz que mencionaste is vague without an agreement or event in mind."
+  },
+  {
+    "id": 37,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Mentioning joy without saying whose or why sounds like an outline for a speech."
+  },
+  {
+    "id": 38,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The town square is clear. The French justification repeats question."
+  },
+  {
+    "id": 39,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Bringing gloves for rain needs some context such as a cold-weather trip."
+  },
+  {
+    "id": 40,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Researching a particular elbow suggests an unstated injury. The purpose repeats help."
+  },
+  {
+    "id": 41,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "The completed trip and mode of transport match."
+  },
+  {
+    "id": 42,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Teaching on Saturday is plausible for a tutor."
+  },
+  {
+    "id": 43,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A natural five-minute walking plan."
+  },
+  {
+    "id": 44,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Researching a specific wallet in a library needs an unusual backstory."
+  },
+  {
+    "id": 45,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A natural expression of a weekend running plan."
+  },
+  {
+    "id": 46,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "El peso muerto and le soulevé de terre match in a fitness discussion."
+  },
+  {
+    "id": 47,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A historic bench could be researched, though this is an unlikely everyday library search."
+  },
+  {
+    "id": 48,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The French parenthesis gives the gender cue for nosotras. It reads like a teaching note."
+  },
+  {
+    "id": 49,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A guide can answer questions about a local ballet performance."
+  },
+  {
+    "id": 50,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Filing a complaint for pleasure sounds flippant. It is intelligible but I would avoid it as routine advice."
+  },
+  {
+    "id": 51,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Te toca is a natural Colombian way to ask when a dose is due."
+  },
+  {
+    "id": 52,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Making time to answer an email is plausible."
+  },
+  {
+    "id": 53,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A useful question when setting up a service."
+  },
+  {
+    "id": 54,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Bonjour is a conventional afternoon greeting and the formal address is preserved."
+  },
+  {
+    "id": 55,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Wanting to receive a fax on a specific day sounds dated and unusually dependent on someone else."
+  },
+  {
+    "id": 56,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A plausible plan to send a postcard."
+  },
+  {
+    "id": 57,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The feeling can be discussed, though an interview already underway is a strange time to prepare."
+  },
+  {
+    "id": 58,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Trotar and trottiner both allow a light running pace. Faire un footing is more typical for exercise."
+  },
+  {
+    "id": 59,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "An interface tab is a plausible help topic. The reason repeats help."
+  },
+  {
+    "id": 60,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A prime minister is a plausible subject for writing."
+  },
+  {
+    "id": 61,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "An interview about an interface tab needs a technical setting. The preparation goal remains unclear."
+  },
+  {
+    "id": 62,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Indignation as a bare topic sounds like a speech outline. The words match."
+  },
+  {
+    "id": 63,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The outrage needs context, and the French repeats question as its own motivation."
+  },
+  {
+    "id": 64,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Shame could be discussed. The timing of the preparation is unclear."
+  },
+  {
+    "id": 65,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A plausible four-minute interval."
+  },
+  {
+    "id": 66,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Building a whole house in spare time on Saturday is implausible in most contexts. A prefab project could fit."
+  },
+  {
+    "id": 67,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The guide needs some link to the frustration, such as a tour problem."
+  },
+  {
+    "id": 68,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A chapter could be discussed in an interview, but preparing during it needs a later event."
+  },
+  {
+    "id": 69,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "An ordinary twenty-minute walking plan."
+  },
+  {
+    "id": 70,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Vista and vue can both refer to a view, for example in a hotel review."
+  },
+  {
+    "id": 71,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A plausible subject to mention when discussing utilities."
+  },
+  {
+    "id": 72,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A realistic longer run. The written number quatre-vingts is correct."
+  },
+  {
+    "id": 73,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "An ordinary component to mention, for example when reporting a problem."
+  },
+  {
+    "id": 74,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A wastebasket is a peculiar writing topic, but both languages could also refer to a software bin."
+  },
+  {
+    "id": 75,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A library search about a particular officer suggests archives or local history."
+  },
+  {
+    "id": 76,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A practical question about a household item."
+  },
+  {
+    "id": 77,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A musical genre can be the focus of a factual debate."
+  },
+  {
+    "id": 78,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Researching a face sounds vague without an identification problem. The reason repeats help."
+  },
+  {
+    "id": 79,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Basketball is clear, though the French justification repeats question."
+  },
+  {
+    "id": 80,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Information on veal could help a cook. The reason simply repeats help."
+  },
+  {
+    "id": 81,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Present-tense rail travel matches."
+  },
+  {
+    "id": 82,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Without an object, the verb can suggest alcohol in both languages. I would specify the drink in routine practice."
+  },
+  {
+    "id": 83,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A useful map question. Spanish permits the place phrase before the direct object."
+  },
+  {
+    "id": 84,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A straightforward plan to go walking without the listener."
+  },
+  {
+    "id": 85,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A plausible training duration, even though one hour would be shorter to say."
+  },
+  {
+    "id": 86,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A plausible two-minute running interval."
+  },
+  {
+    "id": 87,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "The guide can be asked about the schedule."
+  },
+  {
+    "id": 88,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A particular summer needs context. The preparation goal during the interview is unclear."
+  },
+  {
+    "id": 89,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "In Colombia bolso can refer to a handbag, matching the cue."
+  },
+  {
+    "id": 90,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A duration without its event makes an abstract writing topic, but both versions allow context."
+  },
+  {
+    "id": 91,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The mayor’s office is a possible topic. The purpose of preparing during the interview is unclear."
+  },
+  {
+    "id": 92,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Verifying facts by discussing an emotion requires an implied claim about pride."
+  },
+  {
+    "id": 93,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A natural description of a village."
+  },
+  {
+    "id": 94,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A scientist is a plausible subject, though preparing during the interview needs another event."
+  },
+  {
+    "id": 95,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A landline is a plausible item to mention when discussing contact options."
+  },
+  {
+    "id": 96,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Singular advice to walk matches."
+  },
+  {
+    "id": 97,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The research topic is coherent, though the reason repeats help."
+  },
+  {
+    "id": 98,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A particular musical rhythm is a plausible library research topic."
+  },
+  {
+    "id": 99,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Going dancing after work is a plausible evening plan."
+  },
+  {
+    "id": 100,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Planning today to relax only one’s shoulders tomorrow sounds artificial without a scheduled exercise."
+  },
+  {
+    "id": 101,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A bus stop could be the topic of a civic debate."
+  },
+  {
+    "id": 102,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "The future trip and transport match."
+  },
+  {
+    "id": 103,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "One hundred Colombian pesos is unusually low for race registration. The amount is correctly rendered."
+  },
+  {
+    "id": 104,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A natural question about a running partner."
+  },
+  {
+    "id": 105,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Working for enjoyment on a free Saturday is possible."
+  },
+  {
+    "id": 106,
+    "grammar": true,
+    "meaning": false,
+    "odd": false,
+    "useful": false,
+    "reason": "À quelqu’un specifies a recipient. Escribir una nota alone also allows a private reminder. Escribirle una nota a alguien preserves the cue."
+  },
+  {
+    "id": 107,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A short weekend trip is a plausible wish."
+  },
+  {
+    "id": 108,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A natural forty-minute walking plan."
+  },
+  {
+    "id": 109,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Science as a bare topic is rather broad for a conversational remark."
+  },
+  {
+    "id": 110,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Two thousand Colombian pesos sounds low for registration, but a local subsidized event is possible."
+  }
+]

@@ -82,6 +82,21 @@ with sync_playwright() as pw:
         assert state()['focus']=='comprar|pret|3'
         tap('Retour au parcours')
         assert 'trouver' in p.locator('h1').inner_text()
+        say('Voy a llevar el mapa para encontrar el camino.')
+        tap('Continuer')
+        tap('Essayer')
+        for day,first,second in [(12,'Voy a hablar del tucán.','Porque me interesa el tema.'),
+                                 (15,'Tengo ganas de hacer una caminata.','Esta noche.')]:
+            tap('Passer au jour')
+            say(first)
+            assert state()['history'][-1]['message']=='met',state()['history'][-1]
+            tap('Continuer')
+            p.reload()
+            assert state()['follow']['referent']==state()['history'][-1]['keys']
+            say(second)
+            assert state()['history'][-1]['message']=='met'
+            tap('Continuer')
+        assert 'terminé' in p.locator('h1').inner_text()
         print(width,'offline, mobile, flag safety, repair, support, transfer and reload passed')
         p.close()
     browser.close()

@@ -1,0 +1,53 @@
+{
+  "front": {
+    "meaning": "yes",
+    "target_desde_hace": true
+  },
+  "filler": {
+    "meaning": "yes",
+    "target_ir_a": true
+  },
+  "attached": {
+    "meaning": "yes",
+    "target_ir_a": true
+  },
+  "actor": {
+    "meaning": "no",
+    "award_requested_response": false
+  },
+  "bypass": {
+    "meaning": "yes",
+    "target_ir_a": false
+  },
+  "negative": {
+    "meaning": "no",
+    "award_requested_response": false
+  },
+  "socks-a": {
+    "meaning": "yes",
+    "agreement": true
+  },
+  "socks-b": {
+    "meaning": "yes",
+    "agreement": true
+  },
+  "odd": {
+    "meaning": "yes",
+    "agreement": true
+  },
+  "number": {
+    "verb_agreement": false,
+    "color_agreement": true
+  },
+  "timing": {
+    "gusta_required": true,
+    "gustan_required": true,
+    "gusto_past_required": true,
+    "gustaron_required": true
+  },
+  "loop": {
+    "new_context_second_round": true,
+    "pads_with_repeats": false,
+    "returns_to_path": true
+  }
+}

@@ -1,3 +1,4 @@
+import {operators,practice,support} from './functions.mjs'
 import {routine} from './open.mjs'
 import {predicate,modal,connective} from './intent.mjs'
 import {topics} from '../../../js/catalog.js'
@@ -25,7 +26,7 @@ export const aims={
   library:['research','learn'],tour:['ask','curiosity']
 }
 const topicsForRole={'Vêtements et boutiques':'wear','Au marché':'eat','Dans les transports':'ride'}
-const safeActivities=/^(caminar|correr|trotar|dormir|bailar|nadar|viajar|cantar|cocinar|trabajar|estudiar|leer|jugar|escribir|salir|pagar|dibujar)$/
+const safeActivities=/^(caminar|correr|trotar|dormir|beber|entrenar|pasear|bailar|nadar|viajar|cantar|cocinar|trabajar|estudiar|leer|jugar|escribir|salir|pagar|dibujar)$/
 export function factsFor(c,arm,external={}) {
   const n=features(c)
   const prior=topicsForRole[c.topics[0]]
@@ -33,7 +34,7 @@ export function factsFor(c,arm,external={}) {
   if(arm==='missing') return {roles,source:'missing'}
   if(arm==='declared'||arm==='hybrid') {
     if(n&&c.pos==='Nom'){roles.nominal=true;source.push('catalog POS')}
-    if(c.pos==='Verbe'&&safeActivities.test(c.es)&&!/[(),]/.test(c.fr)){
+    if(['Verbe','untyped'].includes(c.pos)&&safeActivities.test(c.es)&&!/[(),]/.test(c.fr)){
       roles.activity=true;source.push('reviewed activity class')
     }
     if(n&&['wear','eat'].includes(prior)) {
@@ -49,6 +50,7 @@ export function factsFor(c,arm,external={}) {
     }
   }
   if(arm==='hybrid'){
+    if(operators(c))roles.operator=operators(c)
     if(routine(c)){ roles.routine=true;source.push('reflexive predicate') }
     if(predicate(c)){ roles.activity=true;source.push('infinitive phrase') }
     if(/^(?:porque|para|pero|aunque)$/.test(c.es))roles.link=true
@@ -56,6 +58,9 @@ export function factsFor(c,arm,external={}) {
     // A lexicon sense alone doesn't identify the card's sense.
     if(c.topics[0]==='Le corps en mouvement'||c.topics[0]==='Animaux de Colombie') delete roles.eat
     if(c.topics[0]==='Chez moi') delete roles.drink
+    // Transfer only to a drafting queue. A wearable article can commonly be
+    // carried. A catalog sense can explicitly veto the suggestion on import.
+    if(roles.wear||roles.eat||roles.drink){roles.carry=true;source.push('portable proposal')}
   }
   return {roles,source:source.join(' + ')||'none'}
 }
@@ -74,11 +79,12 @@ export function physical(c,role,context,basis){
 // Deterministic balancing. Select a purpose from semantic settings, independently
 // of label, record order or the example containing this sense.
 export const hash = text=>Array.from(text).reduce((h,x)=>(Math.imul(31,h)+x.codePointAt(0))>>>0,0)
-export function* offers(c,facts,known=[]){
+export function* offers(c,facts,known=[],bank=null){
   if(facts.roles.routine===true){
     yield routine(c,'je',{es:'mañana',fr:'demain'})
     yield routine(c,'nous',null,'weekend')
   }
+  if(facts.roles.operator&&bank)yield* practice(c,facts.roles.operator,bank)
   if(facts.roles.link===true){
     for(const activity of known.filter(k=>k.es==='correr'||k.es==='caminar')){
       const t=connective(c,activity)
@@ -110,10 +116,12 @@ export function* offers(c,facts,known=[]){
 // A manual goal narrows the pool. It never silently relaxes constraints.
 export function select(cards,{unit,known,newKeys=[],goal,context,facts,limit=1,avoid=[]}){
   const out=[]
+  const familiar=cards.filter(x=>known.includes(x.key))
+  const bank=support(familiar,k=>facts?.[k.key]??factsFor(k,'declared'))
   for(const c of cards){
     if(unit&&!c.topics.includes(unit)||!known.includes(c.key)&&!newKeys.includes(c.key))continue
     const f=facts ? facts[c.key]??{roles:{}} : factsFor(c,'declared')
-    for(const t of offers(c,f,cards.filter(x=>known.includes(x.key)))){
+    for(const t of offers(c,f,familiar,bank)){
       if(t.skip||!t.skills.includes(goal)||context&&context!==t.context||avoid.includes(norm(t.es)))continue
       out.push({...t,goal,newKeys:newKeys.filter(k=>t.keys.includes(k)),rank:f.rank?.[t.context]??0})
     }

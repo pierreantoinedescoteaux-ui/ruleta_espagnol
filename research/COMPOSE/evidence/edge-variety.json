@@ -1,0 +1,65 @@
+{
+  "stage": 63,
+  "scope": "VARIETY",
+  "results": {
+    "counts": {
+      "attempts": 1000,
+      "four_or_more_parts": 1000
+    },
+    "distinct_candidates": 1000,
+    "after_surface_slot_controls": 1000,
+    "topics": {
+      "vêtements et boutiques": 112,
+      "au marché": 14,
+      "heure et durée": 10,
+      "course à pied": 11,
+      "dans les transports": 43,
+      "en classe": 42,
+      "quand et où": 1,
+      "mon quartier et mes proches": 59,
+      "objets perdus": 10,
+      "pays et langues": 6,
+      "les faux amis": 4,
+      "animaux de colombie": 51,
+      "se présenter": 15,
+      "du jardin à la mer": 44,
+      "arts et sorties": 55,
+      "les services en ville": 31,
+      "faire les courses": 65,
+      "au café": 14,
+      "une soirée salsa à cali": 6,
+      "les verbes de a à z": 20,
+      "sports et jeux": 26,
+      "monter un projet": 21,
+      "la météo": 3,
+      "se faire comprendre": 5,
+      "vacances et loisirs": 64,
+      "un sentier fermé": 21,
+      "chez moi": 44,
+      "au restaurant": 14,
+      "vivre ensemble": 25,
+      "raconter une histoire": 14,
+      "du français à l espagnol": 3,
+      "à la carte": 43,
+      "paysages et sentiers": 18,
+      "au travail": 32,
+      "parler des autres": 6,
+      "nombres et quantités": 1,
+      "au café à cartagena": 9,
+      "choisir son plat": 32,
+      "à la pharmacie": 6
+    },
+    "topics_per_part": {
+      "condition": 39,
+      "plan": 39,
+      "object": 37,
+      "past": 39,
+      "reason": 39
+    },
+    "by_target": {
+      "plan": 1000
+    },
+    "inspect": "Review meaning slots, implementation reuse, grammar and cost independently."
+  },
+  "status": "Diagnostic only. Review failures, omissions and fresh topics."
+}

@@ -1,3 +1,4 @@
+import {support} from './functions.mjs'
 import {readFileSync,writeFileSync,mkdtempSync,mkdirSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {join} from 'node:path'
@@ -41,9 +42,11 @@ export function batch(stage,out,signals){
     const start=performance.now()
     const rows=[],coverage=[],seen=new Set(),byTopic={},byPart={},byPos={},byRole={},failures={}
     let added=0,novel=0,physical=0,extension=0
+    const available=new Map(cards.map(c=>[c.key,factsFor(c,arm,external.get(c.key))]))
+    const bank=support(cards,c=>available.get(c.key))
     for(const c of cards){
-      const fact=factsFor(c,arm,external.get(c.key))
-      const tasks=arm==='local'?[local(c)].filter(Boolean):Array.from(offers(c,fact,cards)).filter(t=>t.es)
+      const fact=available.get(c.key)
+      const tasks=arm==='local'?[local(c)].filter(Boolean):Array.from(offers(c,fact,cards,bank)).filter(t=>t.es)
       const key={key:c.key,batch:c.stage}
       const topic=c.topics[0]
       const cell=byTopic[topic]??={keys:0,served:0,candidates:0,skips:{}}
@@ -58,13 +61,13 @@ export function batch(stage,out,signals){
           if(obs.message!=='met'||obs.evidence[t.target]!=='independent'||t.spans.some(s=>s.start<0))throw Error(JSON.stringify(t))
         }
         if(!seen.has(norm(t.es))&&!result){
-          result={...key,family:t.spec.role||t.parts[0],target:t.target,output:t.es}
+          result={...key,family:t.family||t.spec.role||t.parts[0],target:t.target,output:t.es}
           seen.add(norm(t.es))
         }
         if(t.parts.includes('plan')&&t.parts.includes('past'))extension++
         if(t.parts.includes('plan')&&!t.parts.includes('past')&&t.parts.includes('condition'))physical++
         cell.candidates++
-        inc(byRole,t.spec.role||t.parts[0])
+        inc(byRole,t.family||t.spec.role||t.parts[0])
         for(const p of t.parts)inc(byPart,p)
         rows.push({...flat(t),batch:c.stage,novel:fresh.has(c.key)})
       }

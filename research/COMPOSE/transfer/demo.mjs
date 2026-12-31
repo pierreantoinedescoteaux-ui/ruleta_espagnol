@@ -6,7 +6,7 @@ import {course} from './course.mjs'
 import {load} from './batch.mjs'
 const read=f=>readFileSync(new URL(f,import.meta.url),'utf8')
 const data=JSON.stringify(course(load(63))).replaceAll('<','\\u003c')
-const modules=['extend','parts','read','align','lab','open','session','client']
+const modules=['extend','predicate','parts','read','align','lab','open','dialogue','session','client']
 function inline(name){
   const source=read(name+'.mjs')
   const exports=[...source.matchAll(/^export (?:function|const) (\w+)/gm)].map(m=>m[1])

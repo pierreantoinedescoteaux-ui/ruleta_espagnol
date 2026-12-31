@@ -1,3 +1,4 @@
+import {exchange} from './dialogue.mjs'
 import {freeReply} from './open.mjs'
 import {interpret} from './lab.mjs'
 import {norm} from './parts.mjs'
@@ -12,12 +13,13 @@ export function restore(raw){
 }
 export function current(s,c){
   if(s.focus)return c.focus[s.focus]?.[s.cursors[s.focus]||0]
+  if(s.follow)return s.follow
   if(s.repair)return c.repairs[s.repair]
   return c.steps[s.at]
 }
 export function enter(s,c,scope){
   if(scope&&(!c.focus[scope]||s.last===s.turn))return
-  if(!s.focus&&scope){s.savedHelp=s.help;s.savedResult=s.last===s.turn}
+  if(!s.focus&&scope)s.savedHelp=s.help
   s.focus=scope
   s.help=scope?[]:(s.savedHelp||[])
   s.turn++
@@ -33,14 +35,15 @@ export function submit(s,c,id,text) {
     const match=norm(text)===norm(t.expected)
     const known=t.target==='gustar-time-number'&&['gusta','gustan','gustó','gustaron'].includes(norm(text))
     result={message:match?'met':'unknown',grammar:'unknown',evidence:{[t.target]:helped?'shown':match?'independent':known?'miss':'probe'}}
-  }else if(t.mode==='free')result=freeReply(t.pool,text,help)
+  }else if(t.mode==='mission')result=exchange(c.dictionary,t,text,help)
+  else if(t.mode==='free')result=freeReply(t.pool,text,help)
   else result=interpret(t,text,help)
   const {message,grammar,evidence,locations,keys,model}=result
   s.last=id
-  const e={v:2,kind:'observation',task:t.es,id:'synthetic-'+id,day:s.day,mode:t.mode||'production',
+  const e={v:2,kind:'observation',task:t.mode==='mission'?t.goal:t.es,id:'synthetic-'+id,day:s.day,mode:t.mode||'production',
     context:t.context,keys:keys||t.keys,target:t.target,help:[...help],message,grammar,evidence,locations}
   s.history.push(e)
-  return {...e,model:model||t.es}
+  return {...e,model:model||t.es,follow:result.follow}
 }
 export function advance(s,c){
   const t=current(s,c)
@@ -55,6 +58,11 @@ export function advance(s,c){
     return
   }
   if(s.repair){s.repair=null;s.repaired=s.at;return}
+  if(t?.mode==='mission'&&e?.message==='met'&&!s.follow){
+    s.follow={...c.follow[t.goal],referent:e.keys}
+    return
+  }
+  if(s.follow){s.follow=null;s.at++;return}
   const fault=e&&Object.keys(e.evidence).find(k=>c.repairs[k]&&['miss','probe','bypassed'].includes(e.evidence[k]))
   if(fault&&s.repaired!==s.at){
     s.repair=fault

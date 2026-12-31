@@ -38,7 +38,7 @@ function render(){
   const paused=t?.day>s.day
   const done=s.last===s.turn
   for(const k of ['card','actions','model','feedback','modes','reports'])$(k).replaceChildren()
-  const mode=s.focus?labels[s.focus]:s.repair?'Petit détour':t?.mode==='free'?'À toi de choisir':t?.mode==='reply'?'En conversation':t?.mode==='gap'?'Complète':'Parcours'
+  const mode=s.focus?labels[s.focus]:s.repair?'Petit détour':['free','mission'].includes(t?.mode)?'À toi de choisir':t?.mode==='reply'?'En conversation':t?.mode==='gap'?'Complète':'Parcours'
   $('kicker').textContent='Jour '+s.day+' · '+mode
   const next=()=>{draft='';advance(s,courseData);if(!s.focus){draft=boxed;boxed=''}render()}
   if(paused){
@@ -57,6 +57,7 @@ function render(){
   }else{
     if(t.opening)append('card','blockquote',t.opening,'es')
     append('card','h1',t.fr||t.body)
+    if(t.referent?.length)append('card','small','À propos de ton choix précédent')
     if(t.gap)append('card','p',t.gap,'es')
     if(s.help.length)$('model').textContent=t.es
     if(done){
@@ -64,7 +65,7 @@ function render(){
       const issue=Object.keys(e.evidence).find(k=>['miss','probe','bypassed'].includes(e.evidence[k]))
       const message=e.message==='met'?'Le sens est là.':e.message==='changed'?'Le message a changé.':'Lecture incertaine. Pas de pénalité.'
       append('feedback','p',message+' '+(e.help.length?'Avec aide. ':'' )+(issue?(explanations[issue]||'Essaie cette autre façon de le dire.'):''))
-      if(e.message!=='met'||issue||t.mode!=='free')append('feedback','p',t.es,'es')
+      if(e.message!=='met'||issue||!['free','mission'].includes(t.mode))append('feedback','p',t.es,'es')
       if(e.message==='unknown')append('feedback','p','Compare ton idée avec cet exemple. Tu peux préciser ton intention dans la suite.')
       button('actions',s.focus&&s.cursors[s.focus]===courseData.focus[s.focus].length-1?'Reprendre le parcours':'Continuer',next,true)
     }else{

@@ -1,0 +1,867 @@
+[
+  {
+    "key": "[\"la gripe\",\"la grippe\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el vendedor\",\"le vendeur\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"situar en el mapa\",\"situer sur la carte\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"por la mañana temprano\",\"tôt le matin\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el parcero\",\"le pote\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"conseguir ayuda\",\"obtenir de l’aide\"]",
+    "roles": [
+      "activity"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"cerrar\",\"fermer\"]",
+    "roles": [],
+    "uncertain": [
+      "activity"
+    ]
+  },
+  {
+    "key": "[\"el juez\",\"le juge\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"buscar\",\"chercher\"]",
+    "roles": [],
+    "uncertain": [
+      "activity"
+    ]
+  },
+  {
+    "key": "[\"la lluvia\",\"la pluie\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"probarse\",\"essayer un vêtement\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"plateado\",\"argenté\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el hermano\",\"le frère\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"conseguir\",\"obtenir\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"tomar aire fresco\",\"prendre l’air\"]",
+    "roles": [
+      "activity"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"pues\",\"eh bien\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"genial\",\"génial\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"hermoso\",\"magnifique\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la repetición\",\"la répétition\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"cada vez\",\"chaque fois\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"a tu ritmo\",\"à ton rythme\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"tan\",\"si, tellement\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"caminar\",\"marcher\"]",
+    "roles": [
+      "activity"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"entrenar\",\"s’entraîner\"]",
+    "roles": [
+      "activity"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el tendón\",\"le tendon\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": [
+      "eat"
+    ]
+  },
+  {
+    "key": "[\"suspender\",\"échouer à un examen (Espagne)\"]",
+    "roles": [],
+    "uncertain": [
+      "activity"
+    ]
+  },
+  {
+    "key": "[\"vacío\",\"vide\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la escultura\",\"la sculpture\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": [
+      "carry"
+    ]
+  },
+  {
+    "key": "[\"las manos limpias\",\"les mains propres\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la zona\",\"la zone\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el sujetador\",\"le soutien-gorge (Espagne)\"]",
+    "roles": [
+      "wear",
+      "carry",
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la ropa de vestir\",\"les vêtements habillés\"]",
+    "roles": [
+      "wear",
+      "carry",
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la llamada\",\"l’appel (téléphonique)\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el garaje\",\"le garage (pour stationner)\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la autopista\",\"l’autoroute\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"me presento\",\"je me présente\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"tengo sed\",\"j’ai soif\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"quinientos metros\",\"cinq cents mètres\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el dependiente\",\"le vendeur en magasin (Espagne)\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la alergia\",\"l’allergie\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"seguro\",\"sûr, certain\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el texto\",\"le texte\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": [
+      "carry"
+    ]
+  },
+  {
+    "key": "[\"la contraseña\",\"le mot de passe\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la capital\",\"la capitale d’un pays\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el quiosco\",\"le kiosque\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la página web\",\"la page web\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"los anuncios\",\"les petites annonces\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": [
+      "carry"
+    ]
+  },
+  {
+    "key": "[\"la papelera\",\"la corbeille\"]",
+    "roles": [
+      "carry",
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el almuerzo\",\"le repas du midi\"]",
+    "roles": [
+      "eat",
+      "carry",
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el episodio\",\"l’épisode\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"pedir la carta\",\"demander la carte du restaurant\"]",
+    "roles": [
+      "activity"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el DVD\",\"le DVD\"]",
+    "roles": [
+      "carry",
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"te vas a cansar\",\"tu vas te fatiguer\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"proteger a los niños\",\"protéger les enfants\"]",
+    "roles": [
+      "activity"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"un cuarto de kilo\",\"un quart de kilo\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el banco\",\"la banque\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el hueso\",\"l’os\"]",
+    "roles": [
+      "carry",
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la arquitectura\",\"l’architecture\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"escribir una nota\",\"écrire un mot à quelqu’un\"]",
+    "roles": [
+      "activity"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el pulmón\",\"le poumon\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": [
+      "eat"
+    ]
+  },
+  {
+    "key": "[\"las medias\",\"les chaussettes (Colombie)\"]",
+    "roles": [
+      "wear",
+      "carry",
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"hasta cuándo\",\"jusqu’à quand\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el peso muerto\",\"le soulevé de terre\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"un gran parque\",\"un grand parc\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"alegre\",\"joyeux\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"ir\",\"aller\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"todavía no\",\"pas encore\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el socio\",\"l’associé\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el perejil\",\"le persil\"]",
+    "roles": [
+      "eat",
+      "carry",
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"para\",\"afin de\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la televisión\",\"la télévision\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": [
+      "carry"
+    ]
+  },
+  {
+    "key": "[\"la tristeza\",\"la tristesse\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la noticia\",\"la nouvelle\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el ordenador\",\"l’ordinateur (en Espagne)\"]",
+    "roles": [
+      "carry",
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"judío\",\"juif\"]",
+    "roles": [],
+    "uncertain": [
+      "nominal"
+    ]
+  },
+  {
+    "key": "[\"el estadio\",\"le stade\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la reencarnación\",\"la réincarnation\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"viajar en tren\",\"voyager en train\"]",
+    "roles": [
+      "activity"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"gustar\",\"plaire\"]",
+    "roles": [],
+    "uncertain": [
+      "activity"
+    ]
+  },
+  {
+    "key": "[\"la manzana\",\"la pomme\"]",
+    "roles": [
+      "eat",
+      "carry",
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"deberías\",\"tu devrais\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"preocupada\",\"inquiète\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"me siento bien\",\"je me sens bien\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el champán\",\"le champagne\"]",
+    "roles": [
+      "drink",
+      "carry",
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la gorra\",\"la casquette\"]",
+    "roles": [
+      "wear",
+      "carry",
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el cable\",\"le câble\"]",
+    "roles": [
+      "carry",
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la niebla\",\"le brouillard\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"histórico\",\"historique\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"me duele el costado\",\"j’ai mal au côté\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"ir al hospital\",\"aller à l’hôpital\"]",
+    "roles": [
+      "activity"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"afeitarse\",\"se raser\"]",
+    "roles": [
+      "activity"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la tarjeta telefónica\",\"la carte téléphonique\"]",
+    "roles": [
+      "carry",
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"mantener el contacto\",\"rester en contact\"]",
+    "roles": [
+      "activity"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"¿y tú?\",\"et toi ?\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la firma\",\"la signature\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"qué alivio\",\"quel soulagement\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el traje\",\"le costume\"]",
+    "roles": [
+      "wear",
+      "carry",
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el llavero\",\"le porte-clés\"]",
+    "roles": [
+      "carry",
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"sin hielo\",\"sans glaçons\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la instalación\",\"l’installation\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la capucha\",\"la capuche\"]",
+    "roles": [
+      "wear",
+      "nominal"
+    ],
+    "uncertain": [
+      "carry"
+    ]
+  },
+  {
+    "key": "[\"el chaleco\",\"le gilet\"]",
+    "roles": [
+      "wear",
+      "carry",
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"¿podrías…?\",\"pourrais-tu… ?\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"entender\",\"comprendre\"]",
+    "roles": [],
+    "uncertain": [
+      "activity"
+    ]
+  },
+  {
+    "key": "[\"la parada de autobús\",\"l’arrêt de bus\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"beber\",\"boire\"]",
+    "roles": [
+      "activity"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la bufanda\",\"l’écharpe\"]",
+    "roles": [
+      "wear",
+      "carry",
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"para ti\",\"pour toi\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"devolver un producto\",\"retourner un produit\"]",
+    "roles": [
+      "activity"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la ropa de niño\",\"les vêtements pour enfants\"]",
+    "roles": [
+      "wear",
+      "carry",
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el hombre\",\"l’homme\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el espectáculo\",\"le spectacle\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"tu apoyo\",\"ton soutien\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"caro\",\"cher\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el templo\",\"le temple\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la poesía\",\"la poésie\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"cerradas\",\"fermées (féminin pluriel)\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"pude\",\"j’ai réussi à\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la gente\",\"les gens\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"tres veces por semana\",\"trois fois par semaine\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"por favor\",\"s’il vous plaît\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"en la clasificación\",\"dans le classement\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la tienda de ropa\",\"le magasin de vêtements\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"al mismo ritmo que ayer\",\"à la même allure qu’hier\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"el parchís\",\"le jeu de petits chevaux (Espagne)\"]",
+    "roles": [
+      "carry",
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la exposición\",\"l’exposition\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  },
+  {
+    "key": "[\"guardar\",\"enregistrer (un fichier)\"]",
+    "roles": [],
+    "uncertain": []
+  },
+  {
+    "key": "[\"la cuadra\",\"le pâté de maisons\"]",
+    "roles": [
+      "nominal"
+    ],
+    "uncertain": []
+  }
+]

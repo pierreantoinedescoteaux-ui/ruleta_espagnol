@@ -1,0 +1,1988 @@
+{
+  "missing": {
+    "totals": {
+      "cards": 128,
+      "reviewed": 883,
+      "roles": 116,
+      "granted": 0,
+      "wrong": 0,
+      "uncertain": 0,
+      "realized": 0,
+      "unsupported": 0,
+      "extra": 0,
+      "missed": 116,
+      "settings": 0
+    },
+    "failures": [
+      [
+        "el vendedor",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el dependiente",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la bufanda",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la bufanda",
+        "wear",
+        "missed"
+      ],
+      [
+        "la bufanda",
+        "carry",
+        "missed"
+      ],
+      [
+        "las medias",
+        "nominal",
+        "missed"
+      ],
+      [
+        "las medias",
+        "wear",
+        "missed"
+      ],
+      [
+        "las medias",
+        "carry",
+        "missed"
+      ],
+      [
+        "el sujetador",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el sujetador",
+        "wear",
+        "missed"
+      ],
+      [
+        "el sujetador",
+        "carry",
+        "missed"
+      ],
+      [
+        "la ropa de vestir",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la ropa de vestir",
+        "wear",
+        "missed"
+      ],
+      [
+        "la ropa de vestir",
+        "carry",
+        "missed"
+      ],
+      [
+        "la tienda de ropa",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la ropa de niño",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la ropa de niño",
+        "wear",
+        "missed"
+      ],
+      [
+        "la ropa de niño",
+        "carry",
+        "missed"
+      ],
+      [
+        "devolver un producto",
+        "activity",
+        "missed"
+      ],
+      [
+        "el chaleco",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el chaleco",
+        "wear",
+        "missed"
+      ],
+      [
+        "el chaleco",
+        "carry",
+        "missed"
+      ],
+      [
+        "la capucha",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la capucha",
+        "wear",
+        "missed"
+      ],
+      [
+        "la manzana",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la manzana",
+        "carry",
+        "missed"
+      ],
+      [
+        "la manzana",
+        "eat",
+        "missed"
+      ],
+      [
+        "quinientos metros",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la gorra",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la gorra",
+        "wear",
+        "missed"
+      ],
+      [
+        "la gorra",
+        "carry",
+        "missed"
+      ],
+      [
+        "caminar",
+        "activity",
+        "missed"
+      ],
+      [
+        "el garaje",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la autopista",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la gente",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el hermano",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la lluvia",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el hombre",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el llavero",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el llavero",
+        "carry",
+        "missed"
+      ],
+      [
+        "la capital",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la exposición",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la poesía",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el espectáculo",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el episodio",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el banco",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el quiosco",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la firma",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el perejil",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el perejil",
+        "carry",
+        "missed"
+      ],
+      [
+        "el perejil",
+        "eat",
+        "missed"
+      ],
+      [
+        "un cuarto de kilo",
+        "nominal",
+        "missed"
+      ],
+      [
+        "beber",
+        "activity",
+        "missed"
+      ],
+      [
+        "el estadio",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el parchís",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el parchís",
+        "carry",
+        "missed"
+      ],
+      [
+        "conseguir ayuda",
+        "activity",
+        "missed"
+      ],
+      [
+        "mantener el contacto",
+        "activity",
+        "missed"
+      ],
+      [
+        "el tendón",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el hueso",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el hueso",
+        "carry",
+        "missed"
+      ],
+      [
+        "el pulmón",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la niebla",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el texto",
+        "nominal",
+        "missed"
+      ],
+      [
+        "viajar en tren",
+        "activity",
+        "missed"
+      ],
+      [
+        "la parada de autobús",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el juez",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la reencarnación",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el champán",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el champán",
+        "carry",
+        "missed"
+      ],
+      [
+        "el champán",
+        "drink",
+        "missed"
+      ],
+      [
+        "pedir la carta",
+        "activity",
+        "missed"
+      ],
+      [
+        "el traje",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el traje",
+        "wear",
+        "missed"
+      ],
+      [
+        "el traje",
+        "carry",
+        "missed"
+      ],
+      [
+        "el socio",
+        "nominal",
+        "missed"
+      ],
+      [
+        "proteger a los niños",
+        "activity",
+        "missed"
+      ],
+      [
+        "entrenar",
+        "activity",
+        "missed"
+      ],
+      [
+        "la repetición",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el peso muerto",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el ordenador",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el ordenador",
+        "carry",
+        "missed"
+      ],
+      [
+        "los anuncios",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la llamada",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la página web",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la televisión",
+        "nominal",
+        "missed"
+      ],
+      [
+        "escribir una nota",
+        "activity",
+        "missed"
+      ],
+      [
+        "la tarjeta telefónica",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la tarjeta telefónica",
+        "carry",
+        "missed"
+      ],
+      [
+        "el DVD",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el DVD",
+        "carry",
+        "missed"
+      ],
+      [
+        "la papelera",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la papelera",
+        "carry",
+        "missed"
+      ],
+      [
+        "el templo",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la arquitectura",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la escultura",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la tristeza",
+        "nominal",
+        "missed"
+      ],
+      [
+        "tu apoyo",
+        "nominal",
+        "missed"
+      ],
+      [
+        "tomar aire fresco",
+        "activity",
+        "missed"
+      ],
+      [
+        "la noticia",
+        "nominal",
+        "missed"
+      ],
+      [
+        "afeitarse",
+        "activity",
+        "missed"
+      ],
+      [
+        "la gripe",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la alergia",
+        "nominal",
+        "missed"
+      ],
+      [
+        "ir al hospital",
+        "activity",
+        "missed"
+      ],
+      [
+        "las manos limpias",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el almuerzo",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el almuerzo",
+        "carry",
+        "missed"
+      ],
+      [
+        "el almuerzo",
+        "eat",
+        "missed"
+      ],
+      [
+        "la cuadra",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el parcero",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la instalación",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el cable",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el cable",
+        "carry",
+        "missed"
+      ],
+      [
+        "la contraseña",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la zona",
+        "nominal",
+        "missed"
+      ],
+      [
+        "un gran parque",
+        "nominal",
+        "missed"
+      ]
+    ]
+  },
+  "declared": {
+    "totals": {
+      "cards": 128,
+      "reviewed": 883,
+      "roles": 116,
+      "granted": 65,
+      "wrong": 0,
+      "uncertain": 0,
+      "realized": 65,
+      "unsupported": 0,
+      "extra": 0,
+      "missed": 51,
+      "settings": 193
+    },
+    "failures": [
+      [
+        "el dependiente",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la bufanda",
+        "carry",
+        "missed"
+      ],
+      [
+        "las medias",
+        "carry",
+        "missed"
+      ],
+      [
+        "el sujetador",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el sujetador",
+        "wear",
+        "missed"
+      ],
+      [
+        "el sujetador",
+        "carry",
+        "missed"
+      ],
+      [
+        "la ropa de vestir",
+        "carry",
+        "missed"
+      ],
+      [
+        "la ropa de niño",
+        "carry",
+        "missed"
+      ],
+      [
+        "devolver un producto",
+        "activity",
+        "missed"
+      ],
+      [
+        "el chaleco",
+        "carry",
+        "missed"
+      ],
+      [
+        "la manzana",
+        "carry",
+        "missed"
+      ],
+      [
+        "quinientos metros",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la gorra",
+        "wear",
+        "missed"
+      ],
+      [
+        "la gorra",
+        "carry",
+        "missed"
+      ],
+      [
+        "el garaje",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el llavero",
+        "carry",
+        "missed"
+      ],
+      [
+        "el perejil",
+        "carry",
+        "missed"
+      ],
+      [
+        "el perejil",
+        "eat",
+        "missed"
+      ],
+      [
+        "un cuarto de kilo",
+        "nominal",
+        "missed"
+      ],
+      [
+        "beber",
+        "activity",
+        "missed"
+      ],
+      [
+        "el parchís",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el parchís",
+        "carry",
+        "missed"
+      ],
+      [
+        "conseguir ayuda",
+        "activity",
+        "missed"
+      ],
+      [
+        "mantener el contacto",
+        "activity",
+        "missed"
+      ],
+      [
+        "el hueso",
+        "carry",
+        "missed"
+      ],
+      [
+        "viajar en tren",
+        "activity",
+        "missed"
+      ],
+      [
+        "el champán",
+        "carry",
+        "missed"
+      ],
+      [
+        "el champán",
+        "drink",
+        "missed"
+      ],
+      [
+        "pedir la carta",
+        "activity",
+        "missed"
+      ],
+      [
+        "el traje",
+        "wear",
+        "missed"
+      ],
+      [
+        "el traje",
+        "carry",
+        "missed"
+      ],
+      [
+        "proteger a los niños",
+        "activity",
+        "missed"
+      ],
+      [
+        "entrenar",
+        "activity",
+        "missed"
+      ],
+      [
+        "la repetición",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el peso muerto",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el ordenador",
+        "carry",
+        "missed"
+      ],
+      [
+        "escribir una nota",
+        "activity",
+        "missed"
+      ],
+      [
+        "la tarjeta telefónica",
+        "carry",
+        "missed"
+      ],
+      [
+        "el DVD",
+        "carry",
+        "missed"
+      ],
+      [
+        "la papelera",
+        "carry",
+        "missed"
+      ],
+      [
+        "tu apoyo",
+        "nominal",
+        "missed"
+      ],
+      [
+        "tomar aire fresco",
+        "activity",
+        "missed"
+      ],
+      [
+        "afeitarse",
+        "activity",
+        "missed"
+      ],
+      [
+        "ir al hospital",
+        "activity",
+        "missed"
+      ],
+      [
+        "el almuerzo",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el almuerzo",
+        "carry",
+        "missed"
+      ],
+      [
+        "el almuerzo",
+        "eat",
+        "missed"
+      ],
+      [
+        "la cuadra",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el parcero",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el cable",
+        "carry",
+        "missed"
+      ],
+      [
+        "un gran parque",
+        "nominal",
+        "missed"
+      ]
+    ]
+  },
+  "inferred": {
+    "totals": {
+      "cards": 128,
+      "reviewed": 883,
+      "roles": 116,
+      "granted": 71,
+      "wrong": 3,
+      "uncertain": 0,
+      "realized": 71,
+      "unsupported": 0,
+      "extra": 3,
+      "missed": 45,
+      "settings": 212
+    },
+    "failures": [
+      [
+        "el vendedor",
+        "wear",
+        "wrong role"
+      ],
+      [
+        "el dependiente",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la bufanda",
+        "carry",
+        "missed"
+      ],
+      [
+        "las medias",
+        "carry",
+        "missed"
+      ],
+      [
+        "el sujetador",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el sujetador",
+        "wear",
+        "missed"
+      ],
+      [
+        "el sujetador",
+        "carry",
+        "missed"
+      ],
+      [
+        "la ropa de vestir",
+        "carry",
+        "missed"
+      ],
+      [
+        "la tienda de ropa",
+        "wear",
+        "wrong role"
+      ],
+      [
+        "la ropa de niño",
+        "carry",
+        "missed"
+      ],
+      [
+        "devolver un producto",
+        "activity",
+        "missed"
+      ],
+      [
+        "el chaleco",
+        "carry",
+        "missed"
+      ],
+      [
+        "la manzana",
+        "carry",
+        "missed"
+      ],
+      [
+        "quinientos metros",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la gorra",
+        "wear",
+        "missed"
+      ],
+      [
+        "la gorra",
+        "carry",
+        "missed"
+      ],
+      [
+        "caminar",
+        "activity",
+        "missed"
+      ],
+      [
+        "el garaje",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la autopista",
+        "ride",
+        "wrong role"
+      ],
+      [
+        "el llavero",
+        "carry",
+        "missed"
+      ],
+      [
+        "el perejil",
+        "carry",
+        "missed"
+      ],
+      [
+        "el perejil",
+        "eat",
+        "missed"
+      ],
+      [
+        "beber",
+        "activity",
+        "missed"
+      ],
+      [
+        "el parchís",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el parchís",
+        "carry",
+        "missed"
+      ],
+      [
+        "conseguir ayuda",
+        "activity",
+        "missed"
+      ],
+      [
+        "mantener el contacto",
+        "activity",
+        "missed"
+      ],
+      [
+        "el hueso",
+        "carry",
+        "missed"
+      ],
+      [
+        "viajar en tren",
+        "activity",
+        "missed"
+      ],
+      [
+        "el champán",
+        "carry",
+        "missed"
+      ],
+      [
+        "el champán",
+        "drink",
+        "missed"
+      ],
+      [
+        "pedir la carta",
+        "activity",
+        "missed"
+      ],
+      [
+        "el traje",
+        "wear",
+        "missed"
+      ],
+      [
+        "el traje",
+        "carry",
+        "missed"
+      ],
+      [
+        "proteger a los niños",
+        "activity",
+        "missed"
+      ],
+      [
+        "entrenar",
+        "activity",
+        "missed"
+      ],
+      [
+        "el ordenador",
+        "carry",
+        "missed"
+      ],
+      [
+        "escribir una nota",
+        "activity",
+        "missed"
+      ],
+      [
+        "la tarjeta telefónica",
+        "carry",
+        "missed"
+      ],
+      [
+        "el DVD",
+        "carry",
+        "missed"
+      ],
+      [
+        "la papelera",
+        "carry",
+        "missed"
+      ],
+      [
+        "tu apoyo",
+        "nominal",
+        "missed"
+      ],
+      [
+        "tomar aire fresco",
+        "activity",
+        "missed"
+      ],
+      [
+        "afeitarse",
+        "activity",
+        "missed"
+      ],
+      [
+        "ir al hospital",
+        "activity",
+        "missed"
+      ],
+      [
+        "el almuerzo",
+        "carry",
+        "missed"
+      ],
+      [
+        "el almuerzo",
+        "eat",
+        "missed"
+      ],
+      [
+        "el cable",
+        "carry",
+        "missed"
+      ]
+    ]
+  },
+  "hybrid": {
+    "totals": {
+      "cards": 128,
+      "reviewed": 883,
+      "roles": 116,
+      "granted": 84,
+      "wrong": 1,
+      "uncertain": 0,
+      "realized": 84,
+      "unsupported": 0,
+      "extra": 1,
+      "missed": 32,
+      "settings": 240
+    },
+    "failures": [
+      [
+        "el dependiente",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la bufanda",
+        "carry",
+        "missed"
+      ],
+      [
+        "las medias",
+        "carry",
+        "missed"
+      ],
+      [
+        "el sujetador",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el sujetador",
+        "wear",
+        "missed"
+      ],
+      [
+        "el sujetador",
+        "carry",
+        "missed"
+      ],
+      [
+        "la ropa de vestir",
+        "carry",
+        "missed"
+      ],
+      [
+        "la ropa de niño",
+        "carry",
+        "missed"
+      ],
+      [
+        "el chaleco",
+        "carry",
+        "missed"
+      ],
+      [
+        "la manzana",
+        "carry",
+        "missed"
+      ],
+      [
+        "quinientos metros",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la gorra",
+        "carry",
+        "missed"
+      ],
+      [
+        "el garaje",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el llavero",
+        "carry",
+        "missed"
+      ],
+      [
+        "el perejil",
+        "carry",
+        "missed"
+      ],
+      [
+        "el perejil",
+        "eat",
+        "missed"
+      ],
+      [
+        "beber",
+        "activity",
+        "missed"
+      ],
+      [
+        "el parchís",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el parchís",
+        "carry",
+        "missed"
+      ],
+      [
+        "el hueso",
+        "carry",
+        "missed"
+      ],
+      [
+        "el champán",
+        "carry",
+        "missed"
+      ],
+      [
+        "el traje",
+        "carry",
+        "missed"
+      ],
+      [
+        "entrenar",
+        "activity",
+        "missed"
+      ],
+      [
+        "el ordenador",
+        "carry",
+        "missed"
+      ],
+      [
+        "la tarjeta telefónica",
+        "carry",
+        "missed"
+      ],
+      [
+        "el DVD",
+        "carry",
+        "missed"
+      ],
+      [
+        "la papelera",
+        "carry",
+        "missed"
+      ],
+      [
+        "tu apoyo",
+        "nominal",
+        "missed"
+      ],
+      [
+        "ir al hospital",
+        "activity",
+        "missed"
+      ],
+      [
+        "el almuerzo",
+        "carry",
+        "missed"
+      ],
+      [
+        "el almuerzo",
+        "eat",
+        "missed"
+      ],
+      [
+        "el cable",
+        "carry",
+        "missed"
+      ],
+      [
+        "situar en el mapa",
+        "activity",
+        "wrong role"
+      ]
+    ]
+  },
+  "wide": {
+    "totals": {
+      "cards": 128,
+      "reviewed": 883,
+      "roles": 116,
+      "granted": 74,
+      "wrong": 0,
+      "uncertain": 0,
+      "realized": 74,
+      "unsupported": 0,
+      "extra": 0,
+      "missed": 42,
+      "settings": 219
+    },
+    "failures": [
+      [
+        "el dependiente",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la bufanda",
+        "carry",
+        "missed"
+      ],
+      [
+        "las medias",
+        "carry",
+        "missed"
+      ],
+      [
+        "el sujetador",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el sujetador",
+        "wear",
+        "missed"
+      ],
+      [
+        "el sujetador",
+        "carry",
+        "missed"
+      ],
+      [
+        "la ropa de vestir",
+        "wear",
+        "missed"
+      ],
+      [
+        "la ropa de vestir",
+        "carry",
+        "missed"
+      ],
+      [
+        "la ropa de niño",
+        "carry",
+        "missed"
+      ],
+      [
+        "devolver un producto",
+        "activity",
+        "missed"
+      ],
+      [
+        "el chaleco",
+        "carry",
+        "missed"
+      ],
+      [
+        "la manzana",
+        "carry",
+        "missed"
+      ],
+      [
+        "quinientos metros",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la gorra",
+        "carry",
+        "missed"
+      ],
+      [
+        "caminar",
+        "activity",
+        "missed"
+      ],
+      [
+        "el garaje",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el llavero",
+        "carry",
+        "missed"
+      ],
+      [
+        "el perejil",
+        "carry",
+        "missed"
+      ],
+      [
+        "el perejil",
+        "eat",
+        "missed"
+      ],
+      [
+        "beber",
+        "activity",
+        "missed"
+      ],
+      [
+        "el parchís",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el parchís",
+        "carry",
+        "missed"
+      ],
+      [
+        "conseguir ayuda",
+        "activity",
+        "missed"
+      ],
+      [
+        "mantener el contacto",
+        "activity",
+        "missed"
+      ],
+      [
+        "el hueso",
+        "carry",
+        "missed"
+      ],
+      [
+        "viajar en tren",
+        "activity",
+        "missed"
+      ],
+      [
+        "el champán",
+        "carry",
+        "missed"
+      ],
+      [
+        "pedir la carta",
+        "activity",
+        "missed"
+      ],
+      [
+        "el traje",
+        "carry",
+        "missed"
+      ],
+      [
+        "proteger a los niños",
+        "activity",
+        "missed"
+      ],
+      [
+        "entrenar",
+        "activity",
+        "missed"
+      ],
+      [
+        "el ordenador",
+        "carry",
+        "missed"
+      ],
+      [
+        "escribir una nota",
+        "activity",
+        "missed"
+      ],
+      [
+        "la tarjeta telefónica",
+        "carry",
+        "missed"
+      ],
+      [
+        "el DVD",
+        "carry",
+        "missed"
+      ],
+      [
+        "la papelera",
+        "carry",
+        "missed"
+      ],
+      [
+        "tu apoyo",
+        "nominal",
+        "missed"
+      ],
+      [
+        "tomar aire fresco",
+        "activity",
+        "missed"
+      ],
+      [
+        "afeitarse",
+        "activity",
+        "missed"
+      ],
+      [
+        "ir al hospital",
+        "activity",
+        "missed"
+      ],
+      [
+        "el almuerzo",
+        "carry",
+        "missed"
+      ],
+      [
+        "el cable",
+        "carry",
+        "missed"
+      ]
+    ]
+  },
+  "shared": {
+    "totals": {
+      "cards": 128,
+      "reviewed": 883,
+      "roles": 116,
+      "granted": 70,
+      "wrong": 0,
+      "uncertain": 0,
+      "realized": 70,
+      "unsupported": 0,
+      "extra": 0,
+      "missed": 46,
+      "settings": 208
+    },
+    "failures": [
+      [
+        "el dependiente",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la bufanda",
+        "carry",
+        "missed"
+      ],
+      [
+        "las medias",
+        "wear",
+        "missed"
+      ],
+      [
+        "las medias",
+        "carry",
+        "missed"
+      ],
+      [
+        "el sujetador",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el sujetador",
+        "wear",
+        "missed"
+      ],
+      [
+        "el sujetador",
+        "carry",
+        "missed"
+      ],
+      [
+        "la ropa de vestir",
+        "wear",
+        "missed"
+      ],
+      [
+        "la ropa de vestir",
+        "carry",
+        "missed"
+      ],
+      [
+        "la ropa de niño",
+        "wear",
+        "missed"
+      ],
+      [
+        "la ropa de niño",
+        "carry",
+        "missed"
+      ],
+      [
+        "devolver un producto",
+        "activity",
+        "missed"
+      ],
+      [
+        "el chaleco",
+        "carry",
+        "missed"
+      ],
+      [
+        "la capucha",
+        "wear",
+        "missed"
+      ],
+      [
+        "la manzana",
+        "carry",
+        "missed"
+      ],
+      [
+        "quinientos metros",
+        "nominal",
+        "missed"
+      ],
+      [
+        "la gorra",
+        "carry",
+        "missed"
+      ],
+      [
+        "caminar",
+        "activity",
+        "missed"
+      ],
+      [
+        "el garaje",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el llavero",
+        "carry",
+        "missed"
+      ],
+      [
+        "el perejil",
+        "carry",
+        "missed"
+      ],
+      [
+        "el perejil",
+        "eat",
+        "missed"
+      ],
+      [
+        "beber",
+        "activity",
+        "missed"
+      ],
+      [
+        "el parchís",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el parchís",
+        "carry",
+        "missed"
+      ],
+      [
+        "conseguir ayuda",
+        "activity",
+        "missed"
+      ],
+      [
+        "mantener el contacto",
+        "activity",
+        "missed"
+      ],
+      [
+        "el hueso",
+        "carry",
+        "missed"
+      ],
+      [
+        "viajar en tren",
+        "activity",
+        "missed"
+      ],
+      [
+        "el champán",
+        "carry",
+        "missed"
+      ],
+      [
+        "pedir la carta",
+        "activity",
+        "missed"
+      ],
+      [
+        "el traje",
+        "carry",
+        "missed"
+      ],
+      [
+        "proteger a los niños",
+        "activity",
+        "missed"
+      ],
+      [
+        "entrenar",
+        "activity",
+        "missed"
+      ],
+      [
+        "el ordenador",
+        "carry",
+        "missed"
+      ],
+      [
+        "escribir una nota",
+        "activity",
+        "missed"
+      ],
+      [
+        "la tarjeta telefónica",
+        "carry",
+        "missed"
+      ],
+      [
+        "el DVD",
+        "carry",
+        "missed"
+      ],
+      [
+        "la papelera",
+        "carry",
+        "missed"
+      ],
+      [
+        "tu apoyo",
+        "nominal",
+        "missed"
+      ],
+      [
+        "tomar aire fresco",
+        "activity",
+        "missed"
+      ],
+      [
+        "afeitarse",
+        "activity",
+        "missed"
+      ],
+      [
+        "ir al hospital",
+        "activity",
+        "missed"
+      ],
+      [
+        "el almuerzo",
+        "carry",
+        "missed"
+      ],
+      [
+        "el almuerzo",
+        "eat",
+        "missed"
+      ],
+      [
+        "el cable",
+        "carry",
+        "missed"
+      ]
+    ]
+  },
+  "sibling": {
+    "totals": {
+      "cards": 128,
+      "reviewed": 883,
+      "roles": 116,
+      "granted": 98,
+      "wrong": 1,
+      "uncertain": 0,
+      "realized": 92,
+      "unsupported": 6,
+      "extra": 1,
+      "missed": 18,
+      "settings": 262
+    },
+    "failures": [
+      [
+        "el dependiente",
+        "nominal",
+        "no realization"
+      ],
+      [
+        "el sujetador",
+        "nominal",
+        "no realization"
+      ],
+      [
+        "el sujetador",
+        "wear",
+        "no realization"
+      ],
+      [
+        "el sujetador",
+        "carry",
+        "no realization"
+      ],
+      [
+        "la capucha",
+        "wear",
+        "missed"
+      ],
+      [
+        "la manzana",
+        "carry",
+        "missed"
+      ],
+      [
+        "quinientos metros",
+        "nominal",
+        "missed"
+      ],
+      [
+        "el garaje",
+        "nominal",
+        "no realization"
+      ],
+      [
+        "el llavero",
+        "carry",
+        "missed"
+      ],
+      [
+        "el perejil",
+        "carry",
+        "missed"
+      ],
+      [
+        "el parchís",
+        "nominal",
+        "no realization"
+      ],
+      [
+        "el parchís",
+        "carry",
+        "missed"
+      ],
+      [
+        "conseguir ayuda",
+        "activity",
+        "missed"
+      ],
+      [
+        "el hueso",
+        "carry",
+        "missed"
+      ],
+      [
+        "el champán",
+        "carry",
+        "missed"
+      ],
+      [
+        "el ordenador",
+        "carry",
+        "missed"
+      ],
+      [
+        "la tarjeta telefónica",
+        "carry",
+        "missed"
+      ],
+      [
+        "el DVD",
+        "carry",
+        "missed"
+      ],
+      [
+        "la papelera",
+        "carry",
+        "missed"
+      ],
+      [
+        "tu apoyo",
+        "nominal",
+        "missed"
+      ],
+      [
+        "tomar aire fresco",
+        "activity",
+        "missed"
+      ],
+      [
+        "afeitarse",
+        "activity",
+        "missed"
+      ],
+      [
+        "el almuerzo",
+        "carry",
+        "missed"
+      ],
+      [
+        "el cable",
+        "carry",
+        "missed"
+      ],
+      [
+        "situar en el mapa",
+        "activity",
+        "wrong role"
+      ]
+    ]
+  },
+  "reviewed": {
+    "totals": {
+      "cards": 128,
+      "reviewed": 883,
+      "roles": 116,
+      "granted": 116,
+      "wrong": 0,
+      "uncertain": 0,
+      "realized": 107,
+      "unsupported": 9,
+      "extra": 0,
+      "missed": 0,
+      "settings": 304
+    },
+    "failures": [
+      [
+        "el dependiente",
+        "nominal",
+        "no realization"
+      ],
+      [
+        "el sujetador",
+        "nominal",
+        "no realization"
+      ],
+      [
+        "el sujetador",
+        "wear",
+        "no realization"
+      ],
+      [
+        "el sujetador",
+        "carry",
+        "no realization"
+      ],
+      [
+        "quinientos metros",
+        "nominal",
+        "no realization"
+      ],
+      [
+        "el garaje",
+        "nominal",
+        "no realization"
+      ],
+      [
+        "el parchís",
+        "nominal",
+        "no realization"
+      ],
+      [
+        "el parchís",
+        "carry",
+        "no realization"
+      ],
+      [
+        "tu apoyo",
+        "nominal",
+        "no realization"
+      ]
+    ]
+  }
+}
