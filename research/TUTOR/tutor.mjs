@@ -1,7 +1,7 @@
 // Pure request selection over a synthetic event projection. No transcripts or app writes.
 export function start(options={}){
   return {v:1,options,log:[],seen:{},memory:Object.create(null),turn:0,bookmark:0,
-    scores:[],lastNew:-10,lastDue:0,lastRepair:0}
+    scores:[],lastNew:-10,lastDue:0,lastRepair:0,lastChallenge:0}
 }
 export function focus(s,targets,label='focus'){
   s.focus={targets:[...new Set(targets)],label}
@@ -31,8 +31,9 @@ function project(s,e){
     s.turn++
     if(e.new||e.lane==='fade'){s.lastNew=s.turn;s.resume=false}
     if(e.lane==='due')s.lastDue=s.turn
+    if(e.lane==='transfer')s.lastChallenge=s.turn
     if(e.lane==='repair')s.lastRepair=s.turn
-    if(e.position!=null)s.bookmark=Math.max(s.bookmark,e.position+1)
+    if(e.position!=null)s.bookmark=e.position+1
   }
   const {target,day,context,credit,penalty,shown,pending}=e
   for(const k of unique([target,...credit,...penalty,...shown,...pending.map(p=>p[0])])){
@@ -40,6 +41,9 @@ function project(s,e){
     const hit=credit.includes(k), miss=penalty.includes(k), aided=shown.includes(k)
     const issue=pending.find(p=>p[0]===k)?.[1]
     if(aided)m.shownDay=day
+    if(e.new)m.taught=true
+    if(e.diagnostic?.includes(k))m.diagnostic=true
+    if(hit)delete m.diagnostic
     if(hit){
       const spaced=m.hitDay!=null&&day-m.hitDay>=7&&day-m.lastDay>=7
       if(spaced&&e.production&&!m.used.includes(context)&&m.productionDay!=null)m.transfers=(m.transfers??0)+1
@@ -74,7 +78,7 @@ function project(s,e){
   // A bounded detour. Rejoin even if the contrast itself required a hint.
   if(e.returnTo)s.follow={kind:'return',...e.returnTo}
   else if(e.lane!=='return'){
-    const k=penalty[0]??pending[0]?.[0]??shown[0]??(!credit.length?target:null)
+    const k=penalty[0]??e.diagnostic?.[0]??pending[0]?.[0]??shown[0]??(!credit.length?target:null)
     if(k&&e.format==='reply'){
       s.follow={kind:'contrast',key:k,goal:target,context,object:e.object}
     }else if(k&&e.new)s.follow={kind:'fade',key:k}
@@ -86,7 +90,8 @@ export function submit(s,t,o,id,day){
   // Mask any same-day echo. A later corrected interpretation cannot remove help.
   const supplied=unique([...(t.supplied??[]),...(o.help??[]),
     ...t.skills.filter(k=>s.memory[k]?.shownDay===day)])
-  const e={id,day,endFocus:s.focus?.targets.length===1,target:t.target,scope:t.scope??'guided',context:t.context,object:t.object,
+  const diagnostic=supplied.filter(k=>t.skills.includes(k)&&o.evidence?.[k]==='miss')
+  const e={id,day,diagnostic,endFocus:s.focus?.targets.length===1,target:t.target,scope:t.scope??'guided',context:t.context,object:t.object,
     format:t.format,production:['reply','sentence'].includes(t.format),lane:t.lane,
     returnTo:t.returnTo,new:t.new,position:t.position,message:o.message,delay:o.delay,
     skills:t.skills,supplied,...result({...t,supplied},o)}
@@ -123,7 +128,7 @@ export function request(bank,s,k,lane,day,{hard=false,soft=false,links}={}){
   const {basic,gaps,full,tip}=row
   const m=s.memory[k]??{attempts:0,used:[]}
   const gap=changed(gaps,m)??basic
-  const teach=lane==='new'&&!m.attempts
+  const teach=lane==='new'&&!m.taught&&!m.hits
   if(teach){
     const near=links?.get(k)
     const related=near&&near!==k&&bank.byKey.has(near)&&s.memory[near]?.hits
@@ -133,7 +138,7 @@ export function request(bank,s,k,lane,day,{hard=false,soft=false,links}={}){
   }
   const offer=m.struggle>=2&&s.options.help!=='off'
   const extra=offer?{offer:tip}:{}
-  if(lane==='contrast'||soft){
+  if(lane==='contrast'||soft||m.diagnostic){
     const probe=m.issue==='probe'
     return decorate(gap,lane,probe?'Précise le sens avant de conclure.':
       m.issue==='bypassed'?'Message compris. Essaie la tournure.':'Isole la difficulté avec un autre exemple.',extra)
@@ -161,8 +166,9 @@ export function next(bank,s,day,options={}){
     const q=request(bank,s,k,'focus',day,options)
     return q?{...q,scope:s.focus.label,why:'Révision choisie.'}:undefined
   }
-  let i=s.bookmark
-  while(i<path.length&&(!byKey.has(path[i])||s.memory[path[i]]))i++
+  // Reconcile the frontier by identity, even after insertion, removal or undo.
+  let i=0
+  while(i<path.length&&(!byKey.has(path[i])||s.memory[path[i]]?.taught||s.memory[path[i]]?.hits))i++
   const fresh=()=>i<path.length?{...request(bank,s,path[i],'new',day,options),position:i}:undefined
   if(s.resume&&i<path.length)return fresh()
   const f=s.follow
@@ -176,18 +182,31 @@ export function next(bank,s,day,options={}){
       return q
     }
   }
-  let due,repair
+  const reserve=options.policy==='reserve'||!options.policy
+  let due,repair,challenge
   for(const k of Object.keys(s.memory)){
     const m=s.memory[k]
     if(!byKey.has(k)||m.lastDay===day)continue
     if(m.due<=day&&(!due||m.due<s.memory[due].due))due=k
-    if(m.issue&&day-m.lastDay<=2&&(!repair||m.lastDay<s.memory[repair].lastDay))repair=k
+    if(reserve&&m.productionDay!=null&&day-m.lastDay>=7&&m.due<=day&&!m.issue&&
+        (!challenge||m.due<s.memory[challenge].due)&&
+        byKey.get(k).full.some(t=>t.format==='reply'&&!m.used.includes(t.context)&&t.skills.every(x=>s.memory[x]?.hits)))challenge=k
+    if(m.issue&&(!reserve||m.issue==='miss'&&m.struggle<=2)&&day-m.lastDay<=2&&(!repair||m.lastDay<s.memory[repair].lastDay))repair=k
   }
   const rate=s.scores.length>=10?s.scores.reduce((x,y)=>x+y,0)/s.scores.length:.7
-  const spacing=options.fixed?5:rate>.8?3:rate<.6?7:5
+  const backlog=due?day-s.memory[due].due:0
+  const spacing=reserve?(backlog>14?8:rate>.8?4:rate<.6?7:5):options.fixed?5:rate>.8?3:rate<.6?7:5
   if(i<path.length&&(!due||s.turn-s.lastNew>=spacing-1))return fresh()
+  if(challenge&&s.turn-s.lastChallenge>=6&&s.turn-s.lastDue<3)
+    return request(bank,s,challenge,'transfer',day,options)
   if(repair&&s.turn-s.lastRepair>=3&&s.turn-s.lastDue<3)
     return request(bank,s,repair,'repair',day,options)
-  if(due)return request(bank,s,due,'due',day,options)
+  if(due){
+    const m=s.memory[due]
+    // Preserve a new speech act until a delayed probe is possible.
+    if(reserve&&m.productionDay!=null&&!m.issue&&day-m.lastDay<7)
+      return decorate(byKey.get(due).basic,'due','Rappel court avant une nouvelle situation.')
+    return request(bank,s,due,'due',day,options)
+  }
   return fresh()
 }
