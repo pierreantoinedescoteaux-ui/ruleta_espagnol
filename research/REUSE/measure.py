@@ -36,7 +36,7 @@ TOPIC = {'wear':'Vêtements et boutiques','ride':'Dans les transports','eat':'Au
          'activity':'Les verbes de A à Z','carry':'Objets perdus'}
 METHODS = ['trusted','missing','corrupt','masked','topic','lookup','corpus','graph',
            'embedding','trained','withoutVectors','withoutGraph','withoutLookup',
-           'broad','strict','hybrid']
+           'broad','strict','withoutGloss','hybrid']
 
 def substitute(f,c,gold,method):
     if method=='hybrid':

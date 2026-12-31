@@ -40,3 +40,12 @@ bash research/REUSE/expand.sh 57 "$REUSE_DATA/a57" "$REUSE_DATA/a51-new"
 9b307c73cc6c1e3b267d666dba5a1fba5db57c70. 142 new keys, 140 with neither exact surface seen. 11.801 s wall, 17.375 s CPU, 657340 KiB peak Python process. Saved first snapshot SHA256 3841141706f048206300cc7711caa2c66819527ad4ab47cc1fe35809514a3cec, common trace d22db3b5aa6676a3cde4942df32a5c47c1d02b83074384041eca79ddf0fa517a. Blind review of all 142 before scoring. See evidence/first57.tsv. 52 role-matched drafts, 20 role disagreements, 6 blocked forms, 74 missing-role opportunities vs 114 trusted drafts. Strict stem exclusion retained just 20 keys and 10 matches. *Voy a entrenar* exposed a separate French error, *je vais s’entraîner*. Another is *Si il*. Literal equipment was misclassified as human. Four entire grammar topics had no activity slots. On the positive side, *convertir un archivo* reached both plan and desire without an example.
 
 Keep the first comparator. Next add independent French agreement and elision, challenge the shared-sense assumption with a second source, and let non-noun units supply the frame rather than only its object. Test the additions separately. Replay with the two commands above and run `"$REUSE_DATA/env/bin/python" -B research/REUSE/inspect_batch.py "$REUSE_DATA/a57"` using the saved blind labels. Do not open 63 before freeze B.
+
+## Freeze B · partial, final six topics still sealed
+
+Shared repairs in A’s activities, no new role in their comparison. Added gloss competition, graph subtrees and explicit medium qualifiers. Kept a cheaper graph configuration. At 57 the same 142 now yield 78 matches and 6 disagreements (vs 52/20). Removing gloss competition gives 80/10. *Recibir un fax* may express a desire even though a person cannot fully control receipt. Never penalize it. New separate trial joins price, capacity and other properties, modals and connectors to existing verbs and roles. Derivation is an independent form lookup, not evidence of a role. Earlier disclosures apply. Next run from root
+```sh
+bash research/REUSE/expand.sh 57 "$REUSE_DATA/b57-new"
+bash research/REUSE/expand.sh 63 "$REUSE_DATA/b63" "$REUSE_DATA/b57-new"
+```
+Preserve those predictions, then assess unseen material. No 63 vocabulary seen, no per-scene edits or topic signals in discovery.

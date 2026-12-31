@@ -8,13 +8,14 @@ def de(fr):
 
 def slot(f,role,edge):
     es,fr = f['es'],f['fr'].replace("'",'’')
-    fr = re.sub(r' \((?:Colombie|Espagne|récipient|langue|masculin|féminin)\)$','',fr)
+    fr = re.sub(r' \((?:Colombie|Espagne|récipient|langue|masculin|féminin|message|presse écrite|téléphonique)\)$','',fr)
     if re.search(r'[/;()…?!]|\b(?:quelqu’un|quelque chose|alguien|algo)\b',es+' '+fr):
         return None
     if role in ('activity','duration'):
         if role=='activity' and f['features'].get('attached'):
             es = re.sub(r'^([a-záéíóúñ]+r)se\b',r'\1me',es)
-            fr = re.sub('^se ','me ',fr).replace('s’','m’',1) if fr.startswith(('se ','s’')) else fr
+        if role=='activity':
+            fr = re.sub('^s’','m’',re.sub('^se ','me ',fr))
     elif not f['features'].get('frHead'):
         return None
     a,b = edge['action']
@@ -53,6 +54,7 @@ def request(f,role,mode):
         es,fr = f'Tengo ganas de {x}. ¿Y tú?',f'J’ai envie {de(y)}. Et toi ?'
     else:
         raise ValueError(mode)
+    fr = re.sub("^Si (il[s]? )",r"S’\1",fr)
     return dict(key=f['key'],mode=mode,role=role,es=es,fr=fr,edge=edge,credit=None)
 
 def emit(f):
@@ -109,5 +111,35 @@ def paint(f,colors,role,move=False):
     agr = ('e' if gender=='f' else '')+('s' if pl else '')
     pron = ('elle' if gender=='f' else 'il')+('s' if pl else '')
     det = 'les' if pl else 'la' if gender=='f' else 'le'
-    return dict(es=f"Si {p}, {plan} {f['es']} {a} que compré ayer porque me gusta{n} más que {art} {c}.",
-                fr=f"Si {q}, je vais {y} {f['fr']} {b} que j’ai acheté{agr} hier parce qu’{pron} me {'plaisent' if pl else 'plaît'} plus que {det} {d}.",credit=None)
+    past,participle=('vi','vu') if role=='buy' else ('compré','acheté')
+    return dict(es=f"Si {p}, {plan} {f['es']} {a} que {past} ayer porque me gusta{n} más que {art} {c}.",
+                fr=f"Si {q}, je vais {y} {f['fr']} {b} que j’ai {participle}{agr} hier parce qu’{pron} me {'plaisent' if pl else 'plaît'} plus que {det} {d}.",credit=None)
+
+def transfer(link,known,new,role):
+    """Evidence-free handoff. Keep the hidden response OUT of the partner turn.
+    The caller selects a target and familiar anchors. Nothing below updates progress.
+    """
+    from parts import join
+    if link['kind']!='modal' or link['features']['link']!='tengo ganas de':
+        return {'skip':'outside lesson'}
+    if known['key']==new['key'] or known['es']==new['es'] or known['fr']==new['fr']:
+        return {'skip':'same example'}
+    lesson=join(link,known,'activity')
+    reply=join(link,new,role)
+    if 'skip' in lesson or 'skip' in reply:
+        return {'skip':'missing argument'}
+    positions={'drink':'¿Qué se te antoja tomar?', 'eat':'¿Qué se te antoja comer?',
+               'read':'¿Qué te gustaría leer?', 'visit':'¿Qué quieres visitar?',
+               'activity':'¿Qué te apetece hacer el fin de semana?'}
+    if role not in positions:
+        return {'skip':'partner'}
+    return dict(introduce={'fr':'Pour dire « avoir envie de », garde de avant l’infinitif.',
+                           'model':lesson},
+                focus={'cue':lesson['fr'],'gap':lesson['es'].replace(' de ',' ___ ',1)},
+                later={'partner':positions[role],'cue':reply['fr']},
+                lessSupport={'partner':positions[role]},privateModel=reply,
+                target=link['key'],credit=None)
+
+def contrast(f, prop):
+    from parts import reason
+    return [task for r in f['edges'] if 'skip' not in (task:=reason(f,prop,r))]

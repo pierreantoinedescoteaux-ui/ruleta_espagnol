@@ -17,12 +17,12 @@ ROOTS = {
     'edible': '00021265 07557434 07705931 07707451',
     'transport': '04524313 04019101 02834778 03757138 04530566',
     'guide': '03720163',
-    'text': '06410904 02870092 03217458 06470073 06492939 06788785 06627006 06558678',
-    'portable': '03489162 03241496 03438257 03265032 03832673 04381994 04516672 02773037 02773838 02774152 02876657 03613294 04608567 06258852',
+    'text': '06410904 02870092 03217458 06470073 06492939 06788785 06627006 06558678 06253690 06279326 06504462 06508816 06589574 06746580 06268096 06623614',
+    'portable': '03489162 03241496 03438257 03265032 03832673 04381994 04516672 02773037 02773838 02774152 02876657 03613294 04608567 06258852 03985232 02992529 04459362 03739693 04571088',
     'site': '02913152 03953020 04105893 02914991 03315023 04602044 08574314 09225146 09287968 04096066',
     'person': '00007846 08179689', 'animal': '00015388', 'body': '05220461',
     'furniture': '03405725', 'plant': '00017222', 'event': '00029378',
-    'other': '00021939 00033020 00002137',
+    'other': '06566077 00021939 00033020 00002137',
 }
 # Class descriptors, no bilingual evaluation pairs or examples. Competitors matter.
 PROMPTS = {
@@ -265,3 +265,22 @@ def classify(encoder, pairs, model):
     left,right = np.split(encoder.encode([s for lang in zip(*pairs) for s in lang],size=1),2)
     scores = np.column_stack([(left+right)*.5,np.ones(len(pairs))]) @ model
     return [sorted(zip(CHOICES,row),key=lambda x:-x[1])[:3] for row in scores.round(4).tolist()]
+
+def grounding(graph, pairs):
+    """Check sense definitions, stripped of usage examples. Bilingual vs English cosine."""
+    import numpy as np
+    encoder=Encoder()
+    hits=[graph.lookup(*p)['senses'] for p in pairs]
+    needed=sorted({s for options in hits for ids in options.values() for s in ids})
+    if not needed:
+        return [{} for _ in pairs]
+    gloss={}
+    with ZipFile(DATA/'wordnet.zip') as z:
+        for line in z.read('wordnet/data.noun').decode().splitlines():
+            if line[0].isdigit():
+                gloss[line[:8]]=line.split('|',1)[1].split(';')[0].strip()
+    vectors=encoder.encode([gloss[s] for s in needed],size=1)
+    refs=dict(zip(needed,vectors))
+    es,fr=np.split(encoder.encode([s for language in zip(*pairs) for s in language],size=1),2)
+    return [{k:round(max(float(refs[s]@v) for s in ids),4) for k,ids in options.items()}
+            for v,options in zip((es+fr)*.5,hits)]

@@ -5,6 +5,7 @@ from pathlib import Path
 import json
 import re
 import subprocess
+from parts import patterns
 from signals import ART, clean, DATA
 
 @lru_cache(None)
@@ -105,6 +106,9 @@ def language(es,fr):
     first,*tail = es.split()
     root = first.removesuffix('se')
     features = noun_parts(es,fr)
+    part=patterns(es,fr,forms)
+    if part:
+        return part
     if re.fullmatch(SPAN,es):
         return 'duration',features
     if PALETTE.get(es) == fr:

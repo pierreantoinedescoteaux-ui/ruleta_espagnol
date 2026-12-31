@@ -7,7 +7,7 @@ import sqlite3
 import sys
 from time import perf_counter
 from unicodedata import normalize
-from sources import classify, fit_english, DATA, Graph, Corpus, Encoder, Judge, CHOICES, ROOTS, PROMPTS, CONTEXT
+from sources import grounding, classify, fit_english, DATA, Graph, Corpus, Encoder, Judge, CHOICES, ROOTS, PROMPTS, CONTEXT
 
 def clean(s):
     return ' '.join(normalize('NFC',s).casefold().replace("'",'’').split())
@@ -22,7 +22,7 @@ def strip_article(s):
 def signals(labels, lm=False, light=False):
     if not DATA:
         return {k:{} for k in labels}
-    kinds = [('wn3',ROOTS),('opus1',Corpus.anchors),('mini2',[PROMPTS,CONTEXT]),('ridge2',[ROOTS,list(CHOICES)])]
+    kinds = [('wn3',ROOTS),('opus1',Corpus.anchors),('mini2',[PROMPTS,CONTEXT]),('ridge2',[ROOTS,list(CHOICES)]),('gloss1',ROOTS)]
     if light:
         kinds = kinds[:1]
     if lm:
@@ -49,6 +49,8 @@ def signals(labels, lm=False, light=False):
                 if not file.exists():
                     np.save(file,fit_english(Graph(),encoder))
                 results = classify(encoder,[tuple(strip_article(s) for s in pair) for pair in pending],np.load(file))
+            elif name == 'gloss1':
+                results = grounding(Graph(),[tuple(strip_article(s) for s in pair) for pair in pending])
             elif name == 'mini2':
                 results = Encoder().infer([tuple(strip_article(s) for s in pair) for pair in pending])
             elif name == 'qwen3':

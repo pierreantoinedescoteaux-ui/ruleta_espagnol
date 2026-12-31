@@ -10,14 +10,14 @@ from sources import coarse
 
 HERE = Path(__file__).parent
 VERSION = hashlib.sha256(b''.join((HERE/n).read_bytes() for n in (
-    'engine.py','frames.py','signals.py','language.py','sources.py','forms.mjs'))).hexdigest()[:12]
+    'engine.py','parts.py','frames.py','signals.py','language.py','sources.py','forms.mjs'))).hexdigest()[:12]
 # One ordinary literal class may participate in several independent frames.
 TYPES = {
     'wearable': 'wear carry', 'warm':'wear carry', 'boots':'wear carry',
     'rainGear':'carry', 'guide':'carry consult', 'portable':'carry',
     'beverage':'drink', 'edible':'eat', 'transport':'ride',
     'site':'visit photograph', 'animal':'photograph', 'person':'talk',
-    'body':'pain', 'text':'read', 'document':'carry read', 'container':'carry', 'activity':'activity',
+    'printed':'carry read','body':'pain', 'text':'read', 'document':'carry read', 'container':'carry', 'activity':'activity',
     'duration':'duration','color':'color',
 }
 ROLES = sorted({r for roles in TYPES.values() for r in roles.split()})
@@ -35,7 +35,7 @@ HEADS = {
 }
 LOOKUP = {h:k for k,v in HEADS.items() for h in v.split()}
 
-def choose(es,fr,obs,method):
+def propose(es,fr,obs,method):
     graph = obs.get('wn3',{})
     senses = graph.get('senses',{})
     candidates = [k for k in senses if k not in ('other','event','plant')]
@@ -70,6 +70,16 @@ def choose(es,fr,obs,method):
     # A modifier may change the sense. Never infer the content from its container,
     # the vehicle from a stop, the bearer from a nationality, or a place from an address.
     if method!='withoutLookup':
+        if re.search(r'\b(?:mobile|portatif|portable|de poche)\b',fr):
+            return 'portable','portable qualifier','supported'
+        if re.match(r'^(magazine|journal|brochure|dépliant|livre|manuel|cahier de texte)\b',strip_article(fr)):
+            return 'printed','printed medium','draft'
+        if re.search(r'\b(?:courriel|e-mail|texte|page web|message|annonces|logiciel)\b',fr):
+            return ('other' if 'logiciel' in fr else 'text'),'medium qualifier','draft'
+        if re.search(r'\b(?:ordenador|computador|máquina|impresora|aparato|dispositivo)\b',es):
+            return None,'appliance size unknown','unknown'
+        if 'telefónica' in es and head in ('tarjeta','carte'):
+            return 'portable','calling instrument','draft'
         if '(langue' in fr or re.search(r'\b(?:langue|idioma)\b',fr):
             return 'other','language qualifier','supported'
         if re.search(r'\b(?:automático|eléctrica|eléctrico|numérique|électrique|automatique)\b',es+' '+fr):
@@ -107,6 +117,23 @@ def choose(es,fr,obs,method):
     if method=='broad':
         return top or near,'low margin','draft'
     return None,'insufficient evidence','unknown'
+
+def choose(es,fr,obs,method):
+    kind,source,level=propose(es,fr,obs,method)
+    if method not in ('hybrid','strict','withoutLookup'):
+        return kind,source,level
+    gloss=obs.get('gloss1',{})
+    # A cross-language dictionary match can be an archaic or figurative sense.
+    # Require independent definition support for weak graph-only decisions.
+    if source in ('ancestor','common ancestor') and kind in ('person','site','body','text'):
+        if gloss.get(kind,0)<.40 or gloss.get('other',0)>gloss.get(kind,0)+.04:
+            return None,'competing definition','unknown'
+    if not kind and source in ('insufficient evidence','associated concept','weak argument'):
+        candidates=sorted(gloss,key=lambda k:-gloss[k])
+        if candidates and candidates[0] in TYPES and gloss[candidates[0]]>=.52:
+            return candidates[0],'definition','draft'
+    return kind,source,level
+
 
 def confidence(kind, source):
     if source == 'observed pair':
@@ -187,3 +214,20 @@ def diagnostic(snapshot, word):
     roots = {p[0] for p in parses['analyses']}
     cards = [c for c in snapshot['index'].values() if c['features'].get('lemma') in roots]
     return dict(**parses,related=[c['key'] for c in cards],credit=None)
+
+def adjudicate(snapshot, decisions):
+    """Explicit, reversible editorial overlay scoped to a version and an exact sense."""
+    from copy import deepcopy
+    from frames import FRAMES
+    updated=deepcopy(snapshot)
+    for entry in decisions:
+        f=updated['index'][entry['key']]
+        if any(f[k]!=entry[k] for k in ('es','fr','source')):
+            raise ValueError('stale decision')
+        role=entry['role']
+        if role not in FRAMES or entry['value'] not in (True,False,None):
+            raise ValueError('unsupported role or value')
+        f['roles'][role]=entry['value']
+        f.setdefault('review',{})[role]=dict(reason=entry['reason'],status='reviewed')
+        updated['index'][entry['key']]=bind(f)
+    return updated
