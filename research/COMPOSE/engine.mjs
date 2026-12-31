@@ -13,7 +13,11 @@ const people={
 const times={'-':'',ahora:'maintenant',mañana:'demain',hoy:'aujourd’hui',después:'ensuite',
   'esta noche':'ce soir','si llueve':'s’il pleut','si hace frío':'s’il fait froid'};
 const pluralGloss={'los libros':'les livres','los conciertos':'les concerts','las arepas':'les arepas'};
-const gloss=es=>pluralGloss[es]??topics.flatMap(t=>t.items).find(c=>c.es===es)?.fr;
+function gloss(es) {
+  const labels=new Set(topics.flatMap(t=>t.items.filter(c=>c.es===es).map(c=>c.fr)));
+  const fr=pluralGloss[es]??(labels.size===1?[...labels][0]:undefined);
+  return fr?.replace(/ \(Colombie\)$/,'');
+}
 const regular=new Set(['gustar','encantar','probar','quitar','correr','entrenar','viajar','caminar','bailar','nadar','cocinar','descansar']);
 export function inflect(inf,tense,index) {
   const verb=VERBS.find(v=>v.inf===inf)??(regular.has(inf)?{inf}:null);
@@ -28,7 +32,11 @@ function describe(es,color) {
   if(color==='-')return {es,fr};
   if(!shades[color])return;
   const feminine=/^(la|las|una) /.test(es);
-  const femFr=/^(la|une) /.test(fr)||['les chaussures','les bottes'].includes(fr);
+  // Neither a plural nor an elided article reveals the French gender.
+  const reviewed={'les chaussures':'f','les bottes':'f','les chaussettes':'f',
+    'les gants':'m','l’oignon':'m'};
+  if(!/^(le|la|une|un) /.test(fr)&&!reviewed[fr])return;
+  const femFr=/^(la|une) /.test(fr)||reviewed[fr]==='f';
   const esColor=(feminine?color.slice(0,-1)+'a':color)+(plural(es)?'s':'');
   const adj=shades[color];
   const frColor=(femFr&&!adj.endsWith('e')?adj==='blanc'?'blanche':adj+'e':adj)+(fr.startsWith('les ')?'s':'');
@@ -57,12 +65,22 @@ function plan(row,p) {
   const go=inflect(base,'irA',p.index);
   const segments=personal?[p.pronoun+' '+go,go+p.pronoun]:[go];
   const future=words(personal?p.pronoun:'',inflect(base,'fut',p.index));
-  const reason=row.id.startsWith('c');
+  if(verb==='comer')segments.push(p.pronoun+' '+go,go+p.pronoun);
+  if(row.reason&&row.reason!=='gustar')return;
+  const reason=row.reason==='gustar';
   const es=reason?words('porque',p.pronoun,plural(argument)?'gustan':'gusta'):'';
-  const fr=reason?'parce que '+(row.person==='je'?'j’aime':row.person+' '+(row.person==='tu'?'aimes':'aimons'))+' ça':'';
-  const forms=phrases=>timed(row,p,phrases.map(v=>words(v,item.es,es)));
+  const likes=/^un(a)? /.test(argument)?{je:'j’aime ça',tu:'tu aimes ça',nous:'nous aimons ça'}:
+    plural(argument)?{je:'je les aime bien',tu:'tu les aimes bien',nous:'nous les aimons bien'}:
+    {je:'je l’aime bien',tu:'tu l’aimes bien',nous:'nous l’aimons bien'};
+  const fr=reason?'parce que '+likes[row.person]:'';
+  const forms=phrases=>timed(row,p,phrases.map(v=>words(v,item.es))).map(s=>words(s,es));
+  const models=forms(segments);
+  if(['mañana','ahora','hoy','después'].includes(time)) {
+    for(const subject of p.subject)for(const segment of segments)
+      models.push(words(subject,segment,time,item.es,es));
+  }
   return {skill:personal?'reflexive':'future',
-    fr:cue(time,words(p.go,action,item.fr,fr)),models:forms(segments),bypass:forms([future]),
+    fr:cue(time,words(p.go,action,item.fr,fr)),models,bypass:forms([future]),
     // A perfectly possible transitive use of poner is not a proved grammar mistake.
     clarify:personal?forms([go]):[],badAgreement:[],
     contrast:personal?{gap:words('___',go,item.es,es),answer:p.pronoun,options:['me','te','nos']}:null};
@@ -74,7 +92,8 @@ function preference(row,p) {
   const form=number=>inflect(verb,past?'pret':'pres',number?4:2);
   const render=v=>{
     const clause=words(p.pronoun,v,argument);
-    const parts=[clause,words(p.strong,clause),words(argument,p.pronoun,v)];
+    const parts=[clause,words(p.strong,clause),words(argument,p.pronoun,v),
+      words(p.strong,'sí',clause),clause+' mucho',words(argument,p.pronoun,v,'mucho')];
     return past?parts.flatMap(a=>['ayer '+a,a+' ayer']):parts;
   };
   const love=verb==='encantar';
@@ -90,9 +109,14 @@ function desire(row,p) {
   const {argument,time}=row;
   if(!(time in times)||!gloss(argument))return;
   const activity=argument==='descansar'?{je:'me reposer',tu:'te reposer',nous:'nous reposer'}[row.person]:gloss(argument);
-  const core=words(inflect('tener','pres',p.index),'ganas de',argument);
-  return {skill:'desire',fr:cue(time,words(p.want,'envie de',activity)),
-    models:timed(row,p,[core]),bypass:timed(row,p,[words(p.pronoun,'dan ganas de',argument)]),
+  const have=inflect('tener','pres',p.index);
+  const core=words(have,'ganas de',argument);
+  const phrases=[core,'sí '+core,words(have,'muchas ganas de',argument)];
+  const later=['mañana','esta noche'].includes(time);
+  const models=later?phrases.flatMap(v=>p.subject.map(s=>words(s,v,time))):timed(row,p,phrases);
+  const bypass=later?[]:timed(row,p,[words(p.pronoun,'dan ganas de',argument)]);
+  return {skill:'desire',fr:words(p.want,'envie de',activity,times[time]),
+    models,bypass,
     clarify:[],badAgreement:[]};
 }
 export function realize(row,extension) {

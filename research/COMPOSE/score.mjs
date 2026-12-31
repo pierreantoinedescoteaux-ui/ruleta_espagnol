@@ -26,7 +26,7 @@ export function linked(job,method='union') {
   return suggestions[method](match);
 }
 export const methods=['author','search','compose','linked'];
-export const sample=read('challenge.psv');
+export const sample=[...read('challenge.psv'),...read('fresh-answers.psv')];
 export function trial(examples=jobs,cases=sample){
   return examples.map(job=>{
     const id=job.row.id;

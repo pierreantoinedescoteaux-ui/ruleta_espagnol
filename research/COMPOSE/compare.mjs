@@ -35,8 +35,8 @@ function retrieve(fr) {
   }
   return {...best,score:+score.toFixed(3)};
 }
-const authored=read('authored.psv');
-export const jobs=intentions.map((row,i)=>{
+const authored=[...read('authored.psv'),...read('fresh-authored.psv')];
+export const jobs=[...intentions,...read('fresh.psv')].map((row,i)=>{
   const a=authored[i];
   if(row.id!==a.id)throw Error(row.id);
   const generated=compile(row,duration);
@@ -46,7 +46,7 @@ export const jobs=intentions.map((row,i)=>{
 
 export function blind({row,authored:a,generated:g,retrieved:r}){
   function entry(fr,es,alt='-') {
-    const line=[row.context,row.opening||'-',[row.person,row.verb,row.argument,row.modifier,row.time,row.id.startsWith('c')?'because liked':''].join(' ' ).trim(),fr,es,alt].map(x=>{
+    const line=[row.context,row.opening||'-',[row.person,row.verb,row.argument,row.modifier,row.time,row.reason?'because liked':''].join(' ').trim(),fr,es,alt].map(x=>{
       const s=x.replace(/\.$/,'');
       return s[0].toUpperCase()+s.slice(1);
     }).join('|');

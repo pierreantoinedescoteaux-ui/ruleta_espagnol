@@ -1,0 +1,37 @@
+id|answer|message|grammar|target|note
+p7|Ahora mismo me voy a poner el casco blanco.|y|y|y|Mismo precisa el momento de la acción.
+p7|Ahora voy a me poner el casco blanco.|y|n|n|Me queda entre la preposición y el infinitivo.
+p7|El blanco.|?|y|n|El color es claro pero la pregunta no identifica el objeto.
+p8|El anillo te lo vas a quitar hoy antes de dormir.|y|y|y|Lo retoma el objeto y la hora encaja con el contexto.
+p8|Hoy te vas a quitar el anillo, pero yo no.|y|y|y|La negación se refiere al hablante y conserva el plan de tú.
+p8|Hoy te voy a quitar el anillo.|n|y|n|El hablante quita el anillo a su interlocutor.
+m7|Mañana me voy a comer una papaya en el jardín.|y|y|y|Uso natural de comerse con una fruta entera.
+m7|Mañana voy ha comer una papaya.|y|n|n|Ha ocupa por error el lugar de la preposición.
+m7|Mañana voy a comer papaya.|?|y|?|Se nombra la fruta sin precisar si es una unidad.
+m8|Esta noche sí vamos a comprar la zanahoria.|y|y|y|Sí da énfasis a la compra.
+m8|Vamos a comprar las zanahoria esta noche.|?|n|?|El artículo y el sustantivo no permiten saber cuántas se compran.
+m8|La zanahoria, esta noche.|y|y|n|La pregunta permite omitir sujeto y verbo.
+g7|Las galletas sí que te gustan.|y|y|y|La expresión enfática mantiene la concordancia.
+g7|A tú te gustan las galletas.|y|n|y|Tras a corresponde ti pero te gustan concuerda bien.
+g7|Te gustan las galletas, ¿o no?|?|y|?|La petición de confirmación deja el gusto en duda.
+g8|A mí el zoológico me gustó mucho ayer.|y|y|y|El tema precede al verbo en pretérito.
+g8|Ayer me gustó el zoologico.|y|n|y|El nombre lleva tilde y la forma verbal es correcta.
+g8|Ayer me gustó más el parque que el zoológico.|?|y|?|La comparación deja abierto si me gustó el zoológico.
+x7|Tenemos unas ganas enormes de salir esta noche.|y|y|y|El artículo y el adjetivo intensifican el deseo.
+x7|Esta noche tenemos ganas de no salir.|n|y|n|La negación afecta a la salida.
+x7|Esta noche tenemos ganas que salir.|y|n|n|El enlace con salir debe ser de.
+x8|Ahora lo que tengo ganas de hacer es leer.|y|y|y|La frase destaca la actividad deseada.
+x8|Ahora tengo ganas del leer.|y|n|n|En esta construcción sobra el artículo el.
+x8|De leer.|y|y|n|La pregunta aporta el resto de la expresión.
+d7|Yo canto en el grupo desde hace ya dos meses.|y|y|y|Ya destaca la duración transcurrida.
+d7|Desde hace dos meses yo canta en el grupo.|y|n|n|El presente debe concordar con yo para indicar quién sigue cantando.
+d7|Hace dos meses empecé a cantar.|?|y|n|Solo asegura cuándo empecé.
+d8|En Cali vivimos desde hace tres meses.|y|y|y|El lugar se presenta al principio.
+d8|Vivimos en Cali desde hace tres años.|n|y|n|Cambia meses por años.
+d8|Ya van tres meses que vivimos en Cali.|y|y|n|Giro coloquial que indica duración sin desde hace.
+c5|Hoy vamos a ponernos las medias negras porque nos gustan mucho.|y|y|y|Nos identifica al grupo en ambas partes.
+c5|Hoy nos vamos a poner las medias negras porque nos gusta.|y|n|n|Para referirse a las medias se requiere gustan.
+c5|Hoy nos vamos a poner las medias negras porque nos gusta bailar.|n|y|n|El gusto se refiere al baile.
+c6|Porque me gusta, mañana voy a comprar una sandía.|y|y|y|La razón puede preceder al plan.
+c6|Mañana voy a comprar una sandía aunque no me gusta.|n|y|n|La concesión niega el gusto y cambia la relación causal.
+c6|Una sandía, porque me gusta.|y|y|n|La pregunta aporta la compra y el momento. Falta demostrar ir a.
