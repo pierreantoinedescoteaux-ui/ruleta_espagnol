@@ -2,7 +2,7 @@ import {combine,column} from './conversation.mjs'
 // Pure request selection over a synthetic event projection. No transcripts or app writes.
 export function start(options={}){
   return {v:1,options,exposure:Object.create(null),log:[],seen:{},memory:Object.create(null),turn:0,bookmark:0,
-    scores:[],lastNew:-10,lastDue:0,lastRepair:0,lastChallenge:0}
+    scores:[],lastNew:-10,lastDue:0,lastRepair:0,lastChallenge:0,lastFirst:0}
 }
 export function focus(s,targets,label='focus'){
   s.focus={targets:[...new Set(targets)],label}
@@ -25,14 +25,16 @@ function result(t,o={}){
 function project(s,e){
   s.seen['#'+e.id]=true
   s.log.push(e)
+  for(const k of e.exposed??[])s.exposure[k]=Math.max(e.day,s.exposure[k]??0)
   if(e.scope!=='guided'){
-    s.focus?.targets.shift()
+    if(s.focus)s.focus.targets.splice(0,s.focus.targets.indexOf(e.target)+1)
     if(e.endFocus){back(s);s.resume=true}
   }else{
     s.turn++
     if(e.new||e.lane==='fade'){s.lastNew=s.turn;s.resume=false}
     if(e.lane==='due')s.lastDue=s.turn
     if(e.lane==='transfer')s.lastChallenge=s.turn
+    if(e.lane==='first')s.lastFirst=s.turn
     if(e.lane==='repair')s.lastRepair=s.turn
     if(e.position!=null)s.bookmark=e.position+1
   }
@@ -42,7 +44,8 @@ function project(s,e){
     const hit=credit.includes(k), miss=penalty.includes(k), aided=shown.includes(k)
     const issue=pending.find(p=>p[0]===k)?.[1]
     if(aided){m.shownDay=day;s.exposure[k]=Math.max(day,s.exposure[k]??0)}
-    if(e.new)m.taught=true
+    if(e.new){m.taught=true;m.awaiting=true}
+    if(!e.new&&e.lane!=='fade'&&k===target)m.awaiting=false
     if(e.diagnostic?.includes(k))m.diagnostic=true
     if(hit)delete m.diagnostic
     if(hit){
@@ -62,7 +65,9 @@ function project(s,e){
       if(miss){m.misses++;m.streak=0}
       if(miss||aided)m.struggle=(m.struggle??0)+1
       m.issue=miss?'miss':aided?'shown':issue??'probe'
-      m.due=Math.min(m.due,day+1)
+      // Re-enter tomorrow after a real attempt. Keeping a date in the past
+      // forever lets a small set of aided cards monopolize the oldest queue.
+      m.due=s.options.keepDeadline?Math.min(m.due,day+1):day+1
     }
     if((hit||miss)&&e.scope==='guided'&&k===target&&e.format==='recall'){
       s.scores.push(+hit)
@@ -81,7 +86,7 @@ function project(s,e){
   else if(e.lane!=='return'){
     const k=penalty[0]??e.diagnostic?.[0]??pending[0]?.[0]??shown[0]??(!credit.length?target:null)
     if(k&&e.format==='reply'&&!penalty.length&&!pending.length&&!credit.length&&!shown.length){
-      s.follow={kind:'clarify',key:target,context,object:e.object}
+      s.follow={kind:'clarify',key:target,context,object:e.object,other:e.other}
     }else if(k&&e.format==='reply'){
       s.follow={kind:'contrast',key:k,goal:target,context,object:e.object,other:e.other}
     }else if(k&&e.new)s.follow={kind:'fade',key:k}
@@ -89,12 +94,13 @@ function project(s,e){
 }
 export function submit(s,t,o,id,day){
   if(!t||!id||s.seen['#'+id]||!Number.isSafeInteger(day)||day<0||day<(s.log.at(-1)?.day??0))return
-  if(s.focus&&s.focus.targets[0]!==t.target)return
+  if(s.focus&&(t.scope!==s.focus.label||!s.focus.targets.includes(t.target)))return
+  if(t.skip||!Array.isArray(t.skills)||!t.skills.includes(t.target)||!o)return
   // Mask any same-day echo. A later corrected interpretation cannot remove help.
   const supplied=unique([...(t.supplied??[]),...(o.help??[]),
     ...t.skills.filter(k=>s.exposure[k]===day)])
   const diagnostic=supplied.filter(k=>t.skills.includes(k)&&o.evidence?.[k]==='miss')
-  const e={id,day,diagnostic,focusBefore:s.focus?structuredClone(s.focus):undefined,endFocus:s.focus?.targets.length===1,target:t.target,scope:t.scope??'guided',context:t.context,object:t.object,other:t.other,
+  const e={id,day,diagnostic,exposed:t.exposed,focusBefore:s.focus?structuredClone(s.focus):undefined,endFocus:s.focus?.targets.at(-1)===t.target,target:t.target,scope:t.scope??'guided',context:t.context,object:t.object,other:t.other,
     format:t.format,production:['reply','sentence'].includes(t.format),lane:t.lane,
     returnTo:t.returnTo,new:t.new,position:t.position,message:o.message,delay:o.delay,
     skills:t.skills,supplied,...result({...t,supplied},o)}
@@ -154,7 +160,7 @@ export function request(bank,s,k,lane,day,{hard=false,soft=false,links}={}){
     const related=near&&near!==k&&bank.byKey.has(near)&&s.memory[near]?.hits
     return decorate(basic,lane,related?'Compare avec un acquis.':'Nouvelle étape du parcours.',
       {new:true,model:[tip,basic.cue.replace('___',basic.models[0]),basic.format==='gap'?'':basic.models[0],row.example].filter(Boolean).join(' · '),
-       bridge:related?near:undefined,supplied:[k],help:[k]})
+       exposed:row.incidental,bridge:related?near:undefined,supplied:[k],help:[k]})
   }
   const offer=m.struggle>=2&&s.options.help!=='off'
   const extra=offer?{offer:tip}:{}
@@ -175,7 +181,8 @@ export function request(bank,s,k,lane,day,{hard=false,soft=false,links}={}){
     const novel=candidates.filter(t=>!m.used.includes(t.context))
     let t=changed(novel.length?novel:candidates,m)
     if(lane!=='focus'&&(lane==='transfer'||t.open&&m.hits||t.fact&&m.productionDay!=null&&day-m.lastDay>=7)){
-      if(t.format==='reply')t={...t,open:true,cue:'Réponds librement. Donne une raison si possible.'}
+      if(t.format==='reply')t={...t,open:true,
+        cue:(t.theme?'Thème · '+t.theme+'. ':'')+'Réponds avec tes mots.'}
     }
     return decorate(t,lane,'Réutilise ce que tu connais dans une situation.',extra)
   }
@@ -186,9 +193,10 @@ export function request(bank,s,k,lane,day,{hard=false,soft=false,links}={}){
 export function next(bank,s,day,options={}){
   const {byKey,path}=bank
   if(s.focus){
-    const k=s.focus.targets[0]
+    const k=s.focus.targets.find(k=>byKey.has(k))
     const q=request(bank,s,k,'focus',day,options)
-    return q?{...q,scope:s.focus.label,why:'Révision choisie.'}:undefined
+    return q?{...q,scope:s.focus.label,why:'Révision choisie.'}:
+      {skip:'Sélection indisponible. Reviens au parcours.',scope:s.focus.label,why:'Sélection indisponible.',cue:'Reviens au parcours.'}
   }
   // Reconcile the frontier by identity, even after insertion, removal or undo.
   let i=0
@@ -207,11 +215,13 @@ export function next(bank,s,day,options={}){
       return q
     }
   }
-  const reserve=options.policy==='reserve'||!options.policy
-  let due,repair,challenge
+  const protect=!options.policy||options.policy==='protect'
+  const reserve=options.policy==='reserve'||protect
+  let due,repair,challenge,first
   for(const k of Object.keys(s.memory)){
     const m=s.memory[k]
     if(!byKey.has(k)||m.lastDay===day)continue
+    if(protect&&m.awaiting&&(!first||m.lastDay<s.memory[first].lastDay))first=k
     if(m.due<=day&&(!due||m.due<s.memory[due].due))due=k
     if(reserve&&m.productionDay!=null&&day-m.lastDay>=7&&m.due<=day&&!m.issue&&
         (!challenge||m.due<s.memory[challenge].due)&&
@@ -222,9 +232,13 @@ export function next(bank,s,day,options={}){
   const backlog=due?day-s.memory[due].due:0
   const spacing=reserve?(backlog>14?8:rate>.8?4:rate<.6?7:5):options.fixed?5:rate>.8?3:rate<.6?7:5
   if(i<path.length&&(!due||s.turn-s.lastNew>=spacing-1))return fresh()
+  // A presentation should buy a real opportunity after the model disappears.
+  // Limit the lane to keep serving the oldest deadlines.
+  if(first&&s.turn-s.lastFirst>=4&&s.turn-s.lastDue<4)
+    return request(bank,s,first,'first',day,options)
   if(challenge&&s.turn-s.lastChallenge>=6&&s.turn-s.lastDue<3)
     return request(bank,s,challenge,'transfer',day,options)
-  if(repair&&s.turn-s.lastRepair>=3&&s.turn-s.lastDue<3)
+  if(repair&&s.turn-s.lastRepair>=(protect?2:3)&&s.turn-s.lastDue<3)
     return request(bank,s,repair,'repair',day,options)
   if(due){
     const m=s.memory[due]

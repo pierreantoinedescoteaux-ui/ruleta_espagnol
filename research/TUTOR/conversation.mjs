@@ -21,8 +21,7 @@ function gloss(fr){
 function action(c){
   if(!/^[a-záéíóúñ]+(?:ar|er|ir|ír)$/u.test(c.es))return
   const pairs=[[c.example,c.translation],...c.moreExamples??[]]
-  const frames=[['Quiero ','Je veux '],['Voy a ','Je vais '],['Me gusta ','J’aime '],
-    ['Vamos a ','On va '],['Vamos a ','Nous allons ']]
+  const frames=[['Quiero ','Je veux '],['Voy a ','Je vais '],['Me gusta ','J’aime ']]
   for(const [es,fr] of pairs)for(const [a,b] of frames){
     if(!es?.startsWith(a+c.es+' ')||!fr?.startsWith(b)||!es.endsWith('.')||!fr.endsWith('.'))continue
     const verb=es.slice(a.length,-1),phrase=fr.slice(b.length,-1)
@@ -34,8 +33,9 @@ function activities(c,{verb,phrase,given,...info}){
   if(!info.source||!verb.startsWith(c.es+' ')||!phrase)return []
   const k=c.key,fact={verb,phrase,given,...info}
   const de=/^[aeiouéêèâîôùû]/i.test(phrase)?'d’':'de '
+  const desire=/^h/i.test(phrase)?'Ce qui me tente, c’est ':'J’ai envie '+de
   const rows=[
-    task(k,'envie','J’ai envie '+de+phrase+'.','Tengo ganas de '+verb+'.',
+    task(k,'envie',desire+phrase+'.','Tengo ganas de '+verb+'.',
       {opening:'¿Qué te gustaría hacer?',format:'reply',skills:[k,'desire'],fact,
        variants:[{text:'Quiero '+verb,message:'met',evidence:{[k]:'independent',desire:'bypassed'}}]}),
     task(k,'projet','Je vais '+phrase+'.','Voy a '+verb+'.',
@@ -43,7 +43,7 @@ function activities(c,{verb,phrase,given,...info}){
     task(k,'préférence','J’aime '+phrase+'.','Me gusta '+verb+'.',
       {opening:'¿Qué disfrutas hacer?',format:'reply',skills:[k,'number'],fact})
   ]
-  return rows.filter(t=>!t.models[0].startsWith(given)&&!(t.context==='préférence'&&/\bel (lunes|martes|miércoles|jueves|viernes|sábado|domingo)\b/.test(verb)))
+  return rows.filter(t=>!t.models[0].startsWith(given)&&!(t.context==='préférence'&&/\b(mañana|hoy|ayer|esta noche|el (lunes|martes|miércoles|jueves|viernes|sábado|domingo))\b/.test(verb)))
 }
 export function conversations(c,fact){
   if(typeof fact?.verb==='string')return activities(c,fact)
@@ -51,20 +51,21 @@ export function conversations(c,fact){
     fact.plural!==/^(las|los) /.test(c.es)||!fact.source)return []
   const k=c.key, {plural}=fact, fr=gloss(c.fr)
   if(norm(fr)===norm(c.es))return []
+  const theme=c.topics?.[0]
   const result=[]
   for(const past of [false,true]){
     const skill=past?'gustar-past':'number'
     const verb=past?['gustó','gustaron']:['gusta','gustan']
     const es=(past?'Ayer me ':'Me ')+verb[+plural]+' '+c.es+'.'
     const cue=(past?'Hier, j’ai aimé ':'J’aime ')+fr+'.'
-    const opening=past?'¿Qué disfrutaste ayer en la exposición?':'¿Qué destacarías del dibujo?'
+    const opening=past?'¿Qué disfrutaste ayer en la exposición?':'¿Qué destacarías de esta historia?'
     const wrong=es.replace(verb[+plural],verb[+!plural])
-    result.push(task(k,past?'exposition':'illustration',cue,es,{opening,format:'reply',
-      skills:[k,skill],fact,variants:[{text:wrong,message:'unknown',evidence:{[k]:'independent',[skill]:'miss'}}]}))
+    result.push(task(k,past?'exposition':'récit',cue,es,{opening,format:'reply',
+      skills:[k,skill],fact,theme,variants:[{text:wrong,message:'unknown',evidence:{[k]:'independent',[skill]:'miss'}}]}))
   }
   result.push(task(k,'rédaction','Je vais écrire un article sur '+fr+'.',
     'Voy a escribir un artículo sobre '+c.es+'.',{format:'reply',opening:'¿Qué tienes pensado publicar?',
-      skills:[k,'plan'],fact,variants:[{text:'Escribiré un artículo sobre '+c.es,
+      skills:[k,'plan'],fact,theme,variants:[{text:'Escribiré un artículo sobre '+c.es,
         message:'met',evidence:{[k]:'independent',plan:'bypassed'}}]}))
   return [result[0],result[2],result[1]]
 }
@@ -87,7 +88,9 @@ export function interpret(index,t,answer,help=[]){
   if(t.fact&&t.open){
     const match=index.get(t.context+'|'+norm(answer))
     if(!match)return [t,{message:'unknown',evidence:{},help}]
-    return [{...match,open:true,scope:t.scope,lane:t.lane,supplied:t.supplied},observe(match,answer,help)]
+    const disclosed=help.includes('full')?t.skills:help.filter(k=>t.skills.includes(k))
+    return [{...match,open:true,scope:t.scope,lane:t.lane,supplied:t.supplied,
+      exposed:[...t.exposed??[],...disclosed]},observe(match,answer,help)]
   }
   return [t,observe(t,answer,help)]
 }
@@ -118,13 +121,13 @@ export function column(bank,k,other){
 }
 export function combine(bank,s,k,day){
   const m=s.memory[k]
-  if(!m?.productionDay||m.used.includes('chronique')||m.issue||day-m.lastDay<7)return
+  if(m?.productionDay==null||m.used.includes('chronique')||m.issue||day-m.lastDay<7)return
   if(!bank.byKey.get(k)?.full.some(t=>t.fact?.noun))return
   for(const key of ['condition','plan','number','comparison','gustar-past'])
     if(!s.memory[key]?.hits||s.memory[key].issue)return
   for(const other of Object.keys(s.memory)){
     const b=s.memory[other]
-    if(b.issue||!b.productionDay||day-b.lastDay<7)continue
+    if(b.issue||b.productionDay==null||day-b.lastDay<7)continue
     const q=column(bank,k,other)
     if(q)return q
   }

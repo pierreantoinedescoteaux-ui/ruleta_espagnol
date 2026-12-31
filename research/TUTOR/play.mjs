@@ -23,6 +23,7 @@ function pick(){
 function show(){
   const t=pick()
   console.log('\nJour',day,'·',s.options.practice==='spoken'?'oral simulé':'silence','·',s.focus?'révision':'parcours')
+  if(t?.skip){console.log(t.skip,'/retour');return}
   if(!t){console.log('Fin de série. Reviens plus tard ou choisis une révision.');return}
   console.log(t.why??'Conversation choisie.',t.model??'',t.opening??'',t.cue)
   if(t.offer)console.log('Un indice est disponible avec /aide.')
@@ -34,7 +35,7 @@ show()
 for await(const line of createInterface({input:process.stdin})){
   const action=line.trim(),t=pick()
   if(action==='/quitter')break
-  if(action==='/aide'&&t)help=['full']
+  if(action==='/aide'&&t&&!t.skip)help=['full']
   else if(action==='/sans')s.options.help='off'
   else if(action==='/silence')s.options.practice=s.options.practice==='spoken'?'quiet':'spoken'
   else if(action==='/annuler'&&s.log.length)s=revise(s,s.log.at(-1).id)
@@ -47,7 +48,7 @@ for await(const line of createInterface({input:process.stdin})){
     if(action==='/jour')day++
     if(action==='/semaine')day+=7
     help=[]
-  }else if(t&&(action||t.new)){
+  }else if(t&&!t.skip&&(action||t.new)){
     const [actual,o]=interpret(index,t,action,help)
     const e=submit(s,actual,o,String(++seq),day)
     if(!e){console.log('Réponse hors série.');continue}

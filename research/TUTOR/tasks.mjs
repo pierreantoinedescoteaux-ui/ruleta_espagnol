@@ -21,8 +21,8 @@ const guidance={
   condition:'Pour cette condition possible, emploie si avec le présent.'
 }
 const contrasts={
-  number:[['librairie','Complète avec gustar. Me ___ los libros.','gustan','gusta'],
-          ['musée','Complète avec gustar. Me ___ el cuadro.','gusta','gustan']],
+  number:[['librairie','Au présent, complète avec gustar. Me ___ los libros.','gustan','gusta'],
+          ['musée','Au présent, complète avec gustar. Me ___ el cuadro.','gusta','gustan']],
   color:[['papeterie','Les cahiers rouges · los cuadernos ___','rojos','rojas'],
          ['cuisine','Les tasses rouges · las tazas ___','rojas','rojos']],
   pronoun:[['départ','Tu vas enfiler la veste, pas la poser. ___ vas a poner la chaqueta.','te','me'],
@@ -191,6 +191,7 @@ export function form(inf,tense,person){
 
 // Fixed path. Incoming units append stable keys. One policy also serves external exercises.
 export function course(cards=[],extras=[],discover=infer){
+  const rejected=[]
   const replies=families()
   const patterns=Object.keys(guidance).map(k=>grammar(k,replies))
   const forms=['abrir','comprar','salir','correr','tener','hacer'].flatMap(v=>
@@ -199,7 +200,12 @@ export function course(cards=[],extras=[],discover=infer){
   const byKey=new Map(entries.map(x=>[x.key,x]))
   const path=[...patterns.map(x=>x.key)]
   for(const [i,c] of cards.entries()){
-    const e=word(c,discover(c))
+    if(![c?.key,c?.es,c?.fr].every(x=>typeof x==='string'&&x.trim())||byKey.has(c.key)){
+      rejected.push({key:c?.key,reason:'missing bilingual identity or duplicate'})
+      continue
+    }
+    const source=Array.isArray(c.topics)&&c.topics[0]?c:{...c,topics:['Lexique']}
+    const e=word(source,discover(source))
     byKey.set(c.key,e)
     path.push(c.key)
     if(i%5===0&&forms[i/5])path.push(forms[i/5].key)
@@ -222,5 +228,33 @@ export function course(cards=[],extras=[],discover=infer){
       else if(entry.gaps.length)entry.full=[entry.gaps[0]]
     }
   }
-  return {byKey,path,replies}
+  // Index reusable spans once. Incidental display is a disclosure, never
+  // a lesson, a review event or evidence of familiarity.
+  const lexicon=new Map()
+  let longest=0
+  for(const row of byKey.values()){
+    const labels=row.card?[row.card.es,row.card.es.replace(/^(el|la|los|las|un|una) /,'')]:
+      row.gaps.map(q=>q.models[0])
+    for(const label of labels){
+      const span=norm(label)
+      if(span.length<2)continue
+      if(!lexicon.has(span))lexicon.set(span,new Set())
+      lexicon.get(span).add(row.key)
+      longest=Math.max(longest,span.split(' ').length)
+    }
+  }
+  function exposed(text){
+    const tokens=norm(text).replace(/[«»·]/g,' ').split(/\s+/)
+    const keys=new Set()
+    for(let i=0;i<tokens.length;i++){
+      let span=''
+      for(let j=i;j<Math.min(tokens.length,i+longest);j++){
+        span+=(span?' ':'')+tokens[j]
+        for(const k of lexicon.get(span)??[])keys.add(k)
+      }
+    }
+    return [...keys]
+  }
+  for(const row of byKey.values())if(row.card)row.incidental=exposed([row.card.es,row.card.example,row.tip].join(' '))
+  return {byKey,path,replies,rejected,exposed}
 }

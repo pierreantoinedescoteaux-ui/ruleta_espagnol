@@ -3,7 +3,7 @@ export function task(target,context,cue,model,extra={}){
   return {target,context,cue,models:[model],skills:[target],format:'recall',supplied:[],...extra}
 }
 export function observe(t,answer,help=[]){
-  const same=x=>norm(x)===norm(answer)
+  const same=x=>norm(x)===norm(answer)&&(!/[¿?]/.test(answer)||/[¿?]/.test(x))
   const evidence={}
   let message='unknown'
   if(t.models.some(same)){

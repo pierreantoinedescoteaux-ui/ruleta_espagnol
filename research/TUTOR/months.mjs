@@ -9,14 +9,14 @@ process.env.TZ='UTC'
 const [stage,seedArg,file,mode='quick',folder]=process.argv.slice(2)
 const seed=+seedArg, cards=catalog(stage),bank=course(cards), {path,byKey}=bank
 const fsrs=folder?await fsrsClock(folder):null
-const policies=process.env.POLICIES?.split(',')??['app','split','fixed','adaptive','reserve',...(fsrs?['fsrs','combined']:[])]
+const policies=process.env.POLICIES?.split(',')??['app','split','fixed','adaptive','reserve','renew','protect',...(fsrs?['fsrs','combined','hybrid']:[])]
 const percentile=(xs,p)=>xs.sort((a,b)=>a-b)[Math.floor((xs.length-1)*p)]??0
 const round=x=>Math.round(x*1000)/1000
 function replay(profile,world,policy,budget){
-  let s=start()
+  let s=start({keepDeadline:!['renew','hybrid','protect'].includes(policy)})
   const user=learner(profile,world,seed)
   const app=['app','split'].includes(policy)?appQueue(bank,policy,seed):null
-  const clock=['fsrs','combined'].includes(policy)?fsrs():null
+  const clock=['fsrs','combined','hybrid'].includes(policy)?fsrs():null
   const late=profile==='late',limit=profile==='low'?4:12
   const stats={profile,world,policy,budget,turns:0,new:0,seconds:0,miss:0,prompt:0,delayed:0,transfer:0,
     help:0,columns:0,repeats:0,abab:0,wrongCredit:0,scopeErrors:0,replies:0,multi:0,active:0,never:0}
@@ -40,7 +40,7 @@ function replay(profile,world,policy,budget){
     let seconds=0,turns=0,fresh=0
     while(budget==='turns'?turns<limit:seconds<limit*12){
       const at=performance.now(),chosen=s.focus
-      const q=!chosen&&app?app.pick(s,day):next(bank,s,day,{fixed:policy==='fixed',policy:policy==='combined'?'reserve':policy})
+      const q=!chosen&&app?app.pick(s,day):next(bank,s,day,{fixed:policy==='fixed',policy:['combined','renew','hybrid'].includes(policy)?'reserve':policy})
       lat.push(performance.now()-at)
       if(!q)break
       const cost=q.context==='chronique'?40:q.new?12:q.format==='reply'?24:q.format==='sentence'?20:q.format==='recognition'?6:9
@@ -93,6 +93,10 @@ function replay(profile,world,policy,budget){
   stats.bytes=Buffer.byteLength(json)
   if(restored.log.length!==s.log.length)throw Error('lost events')
   const touched=s.log.slice(startIndex)
+  const uniqueAttempts=new Set(touched.filter(e=>e.credit.includes(e.target)||e.penalty.includes(e.target)).map(e=>e.target))
+  stats.attemptedTargets=uniqueAttempts.size
+  stats.noIndependent=touched.filter(e=>e.new&&!uniqueAttempts.has(e.target)).length
+  stats.afterHalf=touched.filter(e=>e.new&&e.day>90).length
   const reached=new Set(touched.map(e=>e.target))
   const observed=new Set(touched.flatMap(e=>e.credit))
   const byStage={}
