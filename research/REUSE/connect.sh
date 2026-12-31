@@ -16,4 +16,5 @@ if test -f "$edges/edges.py" && test -f "$edges/edges.mjs"; then
     node research/scale/catalog.mjs 63 "$out/raw"
     "$py" -B "$edges/edges.py" . "$out/trace" "$out/raw" > "$out/requests"
     node "$edges/edges.mjs" "$out/requests" "$out" > "$out/edges.json"
+    "$py" -B research/REUSE/linked.py "$out" > "$out/sample.tsv"
 fi

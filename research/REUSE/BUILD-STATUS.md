@@ -77,3 +77,9 @@ Cold independent 63 build and 5 → 20 → 51 → 57 → 63 incremental build at
 bash research/REUSE/repeat.sh "$REUSE_DATA/e"
 bash research/REUSE/connect.sh "$COMPOSE" "$TUTOR" "$REUSE_DATA/join-e"
 ```
+
+## F · after the second consumer
+
+The larger sibling vocabulary covered previously blocked parenthetical glosses, including a human guide assigned to reading and music assigned to a place. A sense note now has priority over a generic head. New person, animal and building pairs checked independently of the main catalog. Keep soft context and do not create a photo use solely from a period qualifier. One outstanding French elision error belongs to the real sibling. Flag the outgoing draft for review, leave that checkout untouched. Replay the exact same sibling pair after repair, then the newer compatible snapshot, separately from the original fixtures. Include blind review of the actual frozen A and B drafts by digest. A current-surface replay alone would hide 12 French errors on the first 57 expansion.
+
+Next clean run with the commands above in new output folders. Check the fixed 245 as well as newly sampled sibling outputs. Inspect unit cost, all skips, versioned rollback and README before handoff.

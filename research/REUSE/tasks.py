@@ -17,6 +17,8 @@ def surface(f):
 def slot(f, role, edge):
     f = surface(f)
     es, fr = f["es"], f["fr"].replace("'", "’")
+    if f["features"].get("senseNote"):
+        fr = re.sub(r" \([^()]+\)$", "", fr)
     fr = re.sub(
         r" \((?:Colombie|Espagne|récipient|langue|masculin|féminin|message|presse écrite|téléphonique)\)$",
         "",

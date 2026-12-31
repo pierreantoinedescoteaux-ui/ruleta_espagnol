@@ -32,3 +32,26 @@ if __name__ == "__main__":
         print(h, c["es"], c["fr"], t["es"], t["fr"], sep="\t")
         totals[existing.get(h, "unseen")] += 1
     print(totals, file=sys.stderr)
+    # Compare the entire output to the fixed blind sample as well as drawing a
+    # refreshed sample. A missing hash is retired, never an automatic repair.
+    import re
+
+    folder = Path(sys.argv[1])
+    rows = list(map(json.loads, open(folder / "inferred-edges.jsonl")))
+    retained = {code(t) for t in rows} & existing.keys()
+    flags = [
+        t for t in rows if re.search(r"\b(?:de [aeiouéèêâîôûœ]|[Ss]i ils? )", t["fr"])
+    ]
+    info = dict(
+        fixed=Counter(existing.values()),
+        surviving=Counter(existing[k] for k in retained),
+        removed=Counter(existing[k] for k in existing.keys() - retained),
+        regenerated=totals,
+        elisionAlerts=len(flags),
+    )
+    (folder / "linked.json").write_text(
+        json.dumps(info, indent=2, sort_keys=True) + "\n"
+    )
+    with (folder / "inspect.jsonl").open("w") as file:
+        for t in flags:
+            print(json.dumps(t, ensure_ascii=False), file=file)

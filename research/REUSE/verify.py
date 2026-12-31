@@ -117,6 +117,8 @@ def verify(rows, state):
         assert "talk" not in get(es)["edges"]
     for es in ("la aventura", "la estación seca", "el loro"):
         assert "photograph" in get(es)["edges"]
+    assert "talk" in get("el guía turístico")["edges"]
+    assert "visit" not in get("la ópera")["edges"]
     assert not get("una más")["edges"]
     assert "d’être" in request(get("ser rico"), "activity", "desire")["fr"]
     from tasks import exchange, related

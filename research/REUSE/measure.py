@@ -90,7 +90,7 @@ def substitute(f, c, gold, method):
 def account(f, truth):
     out = Counter()
     roles = defaultdict(Counter)
-    for r in set(f["edges"]) | truth:
+    for r in {r for r, v in f["roles"].items() if v} | truth:
         want = r in truth
         got = f["roles"].get(r) is True
         if not want and not got:

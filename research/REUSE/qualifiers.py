@@ -139,3 +139,27 @@ def ambiguity(kind, source, obs):
     ):
         return "animal metaphor"
     return None
+
+
+# A supplied sense note is stronger than a model guess. Never treat a register
+# or region note as a sense, or a property of an answer as learner evidence.
+NOTES = {
+    "personne": "person",
+    "la personne": "person",
+    "profession": "person",
+    "animal": "animal",
+    "animal vivant": "animal",
+    "récipient": "container",
+    "musique": "other",
+    "matière scolaire": "other",
+    "sport": "event",
+    "boisson": "beverage",
+    "aliment": "edible",
+    "bâtiment": "site",
+}
+
+
+def note(fr):
+    m = re.search(r" \(([^()]+)\)$", fr)
+    if m:
+        return NOTES.get(m[1])

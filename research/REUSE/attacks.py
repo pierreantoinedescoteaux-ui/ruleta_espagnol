@@ -15,6 +15,9 @@ def replay():
             cases.extend(csv.reader(data, delimiter="\t"))
     # Post-review transfer checks in a new setting. No hand links in the builder.
     for es, fr in [
+        ("el modelo", "le modèle (personne)"),
+        ("el pato", "le canard (animal vivant)"),
+        ("la escuela", "l’école (bâtiment)"),
         ("la estación lluviosa", "la saison des pluies"),
         ("la estación de bomberos", "la caserne de pompiers"),
         ("la tristeza", "la tristesse"),
@@ -66,6 +69,9 @@ def replay():
         (f,) = [x for (a, b), x in facts.items() if a == es and (not fr or b == fr)]
         return f
 
+    assert "la personne" not in request(item("el modelo"), "talk", "plan")["fr"]
+    assert "photograph" in item("el pato")["edges"]
+    assert "visit" in item("la escuela")["edges"]
     assert "visit" not in item("la estación del año")["edges"]
     assert "visit" not in item("la estación lluviosa")["edges"]
     assert "visit" in item("la estación de bomberos")["edges"]

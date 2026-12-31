@@ -4,7 +4,7 @@ import hashlib
 from pathlib import Path
 import re
 from frames import bind
-from qualifiers import qualification, purpose, ambiguity
+from qualifiers import qualification, purpose, ambiguity, note
 from language import language, analyze, normalize_labels
 from signals import clean, signals, strip_article, DATA
 from sources import coarse
@@ -292,6 +292,13 @@ def confidence(kind, source):
 
 
 def infer(card, obs, method="hybrid"):
+    if method == "withoutGraph":
+        # The ridge classifier is still trained externally on English classes.
+        obs = {k: v for k, v in obs.items() if k not in ("wn3", "gloss1")}
+    elif method == "withoutVectors":
+        obs = {k: v for k, v in obs.items() if k == "wn3"}
+    elif method == "withoutGloss":
+        obs = {k: v for k, v in obs.items() if k != "gloss1"}
     es, fr = normalize_labels(card["es"], card["fr"])
     family, features = language(es, fr)
     if es != clean(card["es"]):
@@ -338,6 +345,14 @@ def infer(card, obs, method="hybrid"):
         "broad",
     ):
         rule = qualification(es, fr)
+        if rule and rule[0] == "season" and kind != "site":
+            # Keep a licensed photograph but don't invent a new activity
+            # solely from a time qualifier.
+            rule = ("event", "temporal complement")
+        explicit = note(fr)
+        if explicit and (not rule or rule[0] != "unfit"):
+            rule = (explicit, "explicit sense note")
+            features["senseNote"] = explicit
         if (
             rule
             and (
@@ -361,6 +376,8 @@ def infer(card, obs, method="hybrid"):
                 kind, source, level = "occasion", conflict, "draft"
             else:
                 kind, source, level = None, conflict, "unknown"
+    if method == "strict" and family == "noun" and level != "supported":
+        kind, level = None, "unknown"
     if family == "unknown":
         kind, level = None, "unknown"
     positive = set(TYPES.get(kind, "").split())
