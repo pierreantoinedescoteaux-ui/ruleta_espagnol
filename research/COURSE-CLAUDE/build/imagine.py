@@ -8,7 +8,11 @@ ANG=["des questions qu'il poserait et des demandes ou ordres qu'il donnerait","c
 def ask(a):
     t,j=a
     b=dict(model='gemma3:4b',stream=False,options=dict(temperature=1.0,num_predict=560,seed=j),prompt=f"Un francophone apprend l'espagnol pour parler de : {Q[t]}.\nÉcris 40 phrases courtes et très différentes (3 à 10 mots), en espagnol d'Amérique latine : {ANG[j]}. Varie les verbes, les personnes, les temps et le vocabulaire. Une phrase par ligne, sans numéro ni traduction.")
-    r=json.load(urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:11434/api/generate',json.dumps(b).encode()),timeout=1500))
+    for n in range(5):
+        try: r=json.load(urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:11434/api/generate',json.dumps(b).encode()),timeout=900)); break
+        except OSError:
+            if n==4: raise
+            time.sleep(20)
     L=[re.sub(r'^[\d\W]*?(?=[¿¡\w])','',re.sub(r'^\s*\d+[.)]\s*','',l)).strip() for l in r['response'].split('\n')[:-1]]
     return t,[l for l in L if 2<=len(l.split())<=14]
 t0=time.time(); jobs=[(t,j) for t in Q if t not in D for j in(0,1)]; got={}

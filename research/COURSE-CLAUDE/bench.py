@@ -78,13 +78,19 @@ def near(E,qi,top=40,sharp=15.):
     for j in range(S.shape[1]):
         k=np.argpartition(-S[:,j],top)[:top]; x=np.exp(sharp*(S[k,j]-1)); t[k]+=x/x.sum()
     return t
-def demand(w,E,topic,text=None,share=.6,img=0.,smooth=0.,ret=1.,top=1500,cut=None):
+def checked(w,topic,i,keep):
+    """Mined messages must also resemble what someone would say about the interest. Catches 'course à pied' -> 'curso'."""
+    from demand import embed
+    j=np.flatnonzero(w.tag[w.n0+w.nr:]==topic)+w.n0+w.nr
+    if not len(j): return i
+    S=embed([w.train[a]['es'] for a in i])@embed([w.train[a]['es'] for a in j]).T; s=np.sort(S,1)[:,-3:].mean(1); return i[np.argsort(-s)[:int(keep*len(i))]]
+def demand(w,E,topic,text=None,share=.6,img=0.,smooth=0.,ret=1.,top=1500,cut=None,check=0.):
     """Weights over all messages for an interest: everyday use + mined + imagined messages."""
     from demand import interest
     b=w.w/w.w.sum(); parts=[]
     if ret=='os': parts.append((1.,interest(E,text,np.maximum(w.w,1e-9),1.,top)))
     elif ret:
-        i=np.flatnonzero(w.tag[w.n0:w.n0+w.nr]==topic)+w.n0; i=i[:cut]; t=np.zeros(len(b)); t[i]=1; parts.append((ret,t/t.sum()))
+        i=np.flatnonzero(w.tag[w.n0:w.n0+w.nr]==(topic if ret!='x' else 'x'+topic))+w.n0; i=i[:cut]; i=checked(w,topic,i,check) if check else i; t=np.zeros(len(b)); t[i]=1; parts.append((1. if ret=='x' else ret,t/t.sum()))
     if img or smooth:
         i=np.flatnonzero(w.tag[w.n0+w.nr:]==topic)+w.n0+w.nr
         if len(i):
@@ -250,29 +256,29 @@ if __name__=='__main__':
             top=[W[j] for j in np.argsort(-(WE@embed(TX[t])[0])*(fq>=3))[:150]]; o=[]
             for a,b in zip(fr,top+[None]*len(fr)): o+=[a]+([b] if b is not None else [])
             return w.seq([o])
-        D=lambda t,**k:demand(w,None,t,share=.6,**k); eng={t:w.planw(D(t,img=1),1700,'soft',**S1) for t in T}
-        M=[('course',lambda t:w.course(True)),('course, 5 closest units first',near_units),('item frequency',lambda t:fr),('item frequency + nearest words',words),('engine, no interest',lambda t:so),('engine, mined only',lambda t:w.planw(D(t),1700,'soft',**S1)),('engine, imagined only',lambda t:w.planw(D(t,ret=0,img=1),1700,'soft',**S1)),('engine, both',lambda t:eng[t]),('  both, plain frequency order',lambda t:w.planw(D(t,img=1),1700,'freq'))]
+        D=lambda t,**k:demand(w,None,t,share=.6,**k); eng={t:w.planw(D(t,img=1,check=.5),1700,'soft',**S1) for t in T}
+        M=[('course',lambda t:w.course(True)),('course, 5 closest units first',near_units),('item frequency',lambda t:fr),('item frequency + nearest words',words),('engine, no interest',lambda t:so),('engine, mined only',lambda t:w.planw(D(t),1700,'soft',**S1)),('engine, imagined only',lambda t:w.planw(D(t,ret=0,img=1),1700,'soft',**S1)),('engine, both (first freeze)',lambda t:w.planw(D(t,img=1),1700,'soft',**S1)),('engine, both, checked',lambda t:eng[t]),('  same, plain frequency order',lambda t:w.planw(D(t,img=1,check=.5),1700,'freq'))]
         for g,name in(('s','assistant requests'),('v','travel phrasebooks')):
             TT=[t for t in T if t[0]==g]
             if not TT: continue
             print(f'\n{name}: mean over {len(TT)} interests  '+' '.join(f'{b:6d}' for b in B)+'   per interest @400:',[t[2:] for t in TT]); R={}
             for n,fn in M: R[n]=np.array([w.curve(np.asarray(fn(t),int),{t:f1[t]},budgets=B)[t] for t in TT]); print(f'{n:44}'+''.join(f'{100*x:7.1f}' for x in R[n].mean(0))+'   '+' '.join(f'{100*x:.0f}' for x in R[n][:,2]),flush=True)
-            for a in('course, 5 closest units first','item frequency','item frequency + nearest words'): print('  engine ahead of',a,'at 400 in',int((R['engine, both'][:,2]>R[a][:,2]).sum()),'of',len(TT))
+            for a in('course, 5 closest units first','item frequency','item frequency + nearest words'): print('  engine ahead of',a,'at 400 in',int((R['engine, both, checked'][:,2]>R[a][:,2]).sum()),'of',len(TT))
         c=np.mean([[w.curve(eng[t],{'e':fs['everyday']},budgets=B)['e']] for t in T],0)[0]; print('\neveryday messages reached by the interest-led plans (price of the detour):',' '.join(f'{100*x:.1f}' for x in c))
         sys.exit()
     if ex=='interest2':
         from demand import cached
-        E=cached([m['es'] for m in w.train],w.W+f'/all{len(w.train)}.npy'); T=[t for t in w.scen[part=='test'::2]]; done=set(w.tag[w.n0+w.nr:]); T=[t for t in T if not done or 's:'+t in done]
+        E=None; T=[t for t in w.scen[part=='test'::2]]; done=set(w.tag[w.n0+w.nr:]); T=[t for t in T if not done or 's:'+t in done]
         f1={t:w.fast([m for m in w.sets[part]['assistant'] if m['g'].startswith(t+'/')]) for t in T}; B[:]=B[:5]; w.lean()
         def go(n,fn):
             c=np.array([w.curve(np.asarray(fn(t),int),{t:f1[t]})[t] for t in T]); print(f'{n:44}'+''.join(f'{100*x:7.1f}' for x in c.mean(0)),' @400:',' '.join(f'{100*x:.0f}' for x in c[:,2]),flush=True)
         print('interests:',T); fr=w.planw(w.w,2000,'freq'); go('frequency',lambda t:fr)
-        opt={'250k subtitles':dict(ret='os',top=1000),'mined 17M':dict(),'imagined':dict(ret=0,img=1),'imagined, spread':dict(ret=0,img=1,smooth=1),'mined + imagined':dict(img=1),'mined + imagined x2 + spread':dict(img=2,smooth=1)}
+        opt={'mined + imagined':dict(img=1),'checked 50%':dict(check=.5),'checked 50% + imagined':dict(check=.5,img=1),'checked 30% + imagined':dict(check=.3,img=1),'checked 70% + imagined':dict(check=.7,img=1)}
         for n,o in opt.items():
-            for share in ((.6,.85) if 'mined +' in n or n=='imagined' else (.85,)):
+            for share in (.6,):
                 c={t:demand(w,E,'s:'+t,[INTEREST[t]],share=share,**o) for t in T}
                 for m,k in(('freq',{}),('soft',dict(lam=.4,gamma=.5))):
-                    if m=='soft' or n in('mined 17M','imagined'): go(f'{n} {share} {m}',lambda t:w.planw(c[t],2000,m,**k))
+                    if m=='soft': go(f'{n} {share} {m}',lambda t:w.planw(c[t],2000,m,**k))
         sys.exit()
     if ex=='interest':
         from demand import cached,interest,embed

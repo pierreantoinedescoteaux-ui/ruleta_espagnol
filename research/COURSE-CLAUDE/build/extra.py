@@ -18,6 +18,7 @@ if __name__=='__main__':
     pickle.dump((kb['names'],vf),open(W+'/names.pkl','wb')); keep,ph,D=kb['keep'],kb['ph'],kb['D']; del kb
     S=pickle.load(open(W+'/space.pkl','rb')); idx={n:i for i,n in enumerate(S['names'])}
     T=pickle.load(open(W+'/topical.pkl','rb')) if os.path.exists(W+'/topical.pkl') else {}
+    if os.path.exists(W+'/topical2.pkl'): T.update({'x'+t:v for t,v in pickle.load(open(W+'/topical2.pkl','rb')).items()})   # mined with imagined sentences as the query
     I=json.load(open(W+'/imagined.json')) if os.path.exists(W+'/imagined.json') else {}
     cache=W+'/extra_parse.pkl'; P=pickle.load(open(cache,'rb')) if os.path.exists(cache) else {}
     new=sorted({x[1] for v in T.values() for x in v}|{x for v in I.values() for x in v}-set(P)); new=[x for x in new if x not in P]; print('to parse',len(new),flush=True)

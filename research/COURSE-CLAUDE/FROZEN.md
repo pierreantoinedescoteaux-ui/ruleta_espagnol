@@ -18,3 +18,11 @@ item frequency, and item frequency alternated with the words nearest to the inte
 
 **Predictions.** General: engine at least 2x the course at 400 units, within 20% of item frequency. Interest: at least 3x
 item frequency at 400 units. I expect phrasebook travel to be lowest because of place-specific nouns.
+
+## Second freeze, still before the final test
+
+Reading real output exposed a flaw no score had shown: the phrase "Course à pied" was mined by spelling and returned *curso*,
+*piedra* and *pésimo*. Two repairs were tried on development interests at 400 units (first freeze 10.3%).
+- Mining with imagined sentences as the query: worse, 8.8%. Those queries are too generic. Rejected.
+- Keeping only the half of the mined messages that resembles the imagined ones: 10.7%, but 18.2% instead of 19.6% at 800.
+  Adopted, because it removes the wrong-sense failure. The first freeze is reported next to it.
