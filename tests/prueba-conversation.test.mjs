@@ -6,6 +6,16 @@ import { proof, turnsFor, detour, status, weak } from '../prueba/path.js';
 const all = Object.fromEntries([...store.turns, ...cafe.turns, ...Object.values(cafe.extra), cafe.whole, cafe.last].map(t => [t.id, t]));
 // id | reply | expected: skill=value..., or unsure. "~text" asks for a note.
 const cases = `
+whole|si llueve me voy a poner las botas rojas que compré ayer porque me gustan menos que las negras|ponerse=ok color=ok pasado=ok gustar=ok ~menos = moins
+whole|si llueve me voy a poner las botas rojas que compré anteayer porque me gustan más|ponerse=ok color=ok pasado=ok gustar=ok ~avant-hier
+whole|si hoy llueve me voy a poner las botas rojas que compré ayer porque me gustan más|ponerse=ok color=ok pasado=ok gustar=ok ~mañana
+whole|si llueve me voy a poner las botas rojas que compré ayer porque las negras me gustan menos|ponerse=ok color=ok pasado=ok gustar=ok
+why|me gustan menos las rojas|gustar=ok color=ok ~menos = moins
+why|me gustan menos las negras|gustar=ok
+fit|sí y me quedan mal|quedar=ok ~bien
+when|las compré hoy|pasado=ok ~ayer
+when|las compré anoche|pasado=ok ~hier soir
+juice|me gustan poco los jugos de mango|gustar=ok ~mucho
 plan|Me voy a poner las botas rojas|ponerse=ok color=ok
 plan|voy a ponerme mis botas rojas mañana|ponerse=ok color=ok
 plan|Sí, me pondré las botas rojas.|ponerse=ok color=ok
@@ -491,10 +501,11 @@ for (const pair of Object.values(drills)) for (const d of pair) if (d) {
 
 // Credit. Help and a same-day model never count as found alone.
 const why = all.why, ok = read(why, why.model), miss = read(why, 'me gusta más las rojas');
-assert.deepEqual(proof(why, ok, null), { gustar: 'solo', color: 'solo' });
+// The partner has just said "las rojas", so repeating the colour proves nothing on its own.
+assert.deepEqual(proof(why, ok, null), { gustar: 'solo', color: 'model' });
 assert.deepEqual(proof(why, ok, 'hint'), { gustar: 'help', color: 'help' });
 assert.deepEqual(proof(all.fit, read(all.fit, all.fit.model), null), { quedar: 'model' });
-assert.deepEqual(proof(why, miss, null), { gustar: 'miss', color: 'solo' });
+assert.deepEqual(proof(why, miss, null), { gustar: 'miss', color: 'model' });
 assert.equal(detour(miss, null, why, 1).es, 'Me ___ estos libros.');
 assert.equal(detour(ok, null, why, 1), null);
 

@@ -43,6 +43,10 @@ function slots(turn) {
   return out;
 }
 
+// A fact the cue gives, swapped for one that contradicts it.
+const swapped = { mas: ['menos'], bien: ['mal'], muy: ['poco'], mucho: ['poco', 'menos'], ayer: ['anteayer', 'antier', 'hoy'], manana: ['hoy'] };
+const swapFr = { menos: 'moins', mal: 'pas bien', poco: 'peu', anteayer: 'avant-hier', antier: 'avant-hier', hoy: 'aujourd’hui' };
+
 const plain = t => t === 'sé' ? t : fold(t);         // sé is a verb, se a pronoun
 
 // ---- the learner's words, with verbs kept together: "me voy a poner"
@@ -158,7 +162,14 @@ export function match(turn, text) {
   for (const slot of list) if (slot.type === 'verb') for (const p of said) { const f = fits(p, slot); if (f) pairs.push({ slot, p, ...f, score: f.score - 4 * Math.abs(p.at / w.length - slot.i / list.length) }); }
   pairs.sort((a, b) => b.score - a.score || Math.abs(a.p.at / w.length - a.slot.i / list.length) - Math.abs(b.p.at / w.length - b.slot.i / list.length));
   for (const x of pairs) if (!got.has(x.slot) && free.has(x.p)) { got.set(x.slot, x); free.delete(x.p); }
-  for (const slot of list) if (slot.type === 'word' || slot.type === 'filler') {
+  const blacksLess = /\bnegr\w+(?: \w+){0,3} menos\b|\bmenos las (?:botas )?negr/.test(all);   // true: the red ones please more
+  w.forEach((t, i) => {
+    const slot = list.filter(s => swapped[s.w]?.includes(t) && !w.includes(s.w) && !got.has(s)).sort((a, b) => Math.abs(i / w.length - a.i / list.length) - Math.abs(i / w.length - b.i / list.length))[0];
+    if (!slot || t === 'menos' && blacksLess) return;
+    const p = [...free].find(p => p.at === i && p.end === i); if (p) free.delete(p);
+    got.set(slot, { at: i, w: t, swap: raw[i] });
+  });
+  for (const slot of list) if (!got.has(slot) && (slot.type === 'word' || slot.type === 'filler')) {
     let i = w.indexOf(slot.w); const heard = i < 0 && slot.type === 'word' ? w.findIndex(t => t !== slot.w && sound(t) === sound(slot.w)) : -1;
     if (heard >= 0) { const p = [...free].find(p => p.at === heard && p.end === heard); if (p) { got.set(slot, { at: heard, w: w[heard], p, slip: true }); free.delete(p); continue; } }
     if (i < 0) i = w.findIndex(t => slot.type === 'word' && stem(t) === stem(slot.w));
@@ -222,6 +233,7 @@ export function match(turn, text) {
   for (const slot of list) {
     if (skipped.has(slot)) continue;
     const g = got.get(slot);
+    if (g?.swap) { errors.push([g.swap, slot.right, `${g.swap} = ${swapFr[g.w]}`]); continue; }
     if (slot.type === 'verb') {
       if (!g) { note(slot, 'miss', '', slot.right, 'Il manque le verbe.'); continue; }
       const { p, r } = g;
@@ -236,7 +248,7 @@ export function match(turn, text) {
         else note(slot, j.value, clean, j.right, j.value === 'miss' ? reason(slot, p, r, clean, j.right) : explain(p));
       }
     } else if (slot.type === 'word') {
-      if (slot.skill === 'color' && noun?.guess) continue;   // it agrees with another thing
+      if (slot.skill === 'color' && (noun?.guess || blacksLess && /^negr/.test(g?.p?.w ?? ''))) continue;   // it agrees with another thing
       if (!g) { if (slot.skill === 'color' && head && noun) note(slot, 'miss', '', slot.right, slot.fr); continue; }
       if (g.guess) note(slot, 'check', g.p.said, slot.right, explain(g.p));
       else if (g.slip) note(slot, 'miss', g.p.said, slot.right, near(g.p.w, slot.w) || sound(g.p.w) === sound(slot.w) ? 'Orthographe.' : 'Mot français.');

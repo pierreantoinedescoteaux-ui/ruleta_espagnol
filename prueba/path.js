@@ -3,7 +3,7 @@
 import { store, cafe, drills } from './scenes.js';
 export const order = ['gustar', 'ponerse', 'quedar', 'pasado', 'color'];
 
-// solo: found alone. model: shown earlier the same day. help: hint or answer
+// solo: found alone. model: shown earlier the same day, or said by the partner. help: hint or answer
 // opened. after: right, but corrected earlier the same day. other: a valid
 // way round it. miss: tried, wrong form.
 export function proof(turn, result, help, log = [], day) {
@@ -11,7 +11,7 @@ export function proof(turn, result, help, log = [], day) {
   for (const [skill, value] of Object.entries(result.skills)) {
     if (value === 'check') continue;              // not understood: no evidence
     if (value === 'miss' || value === 'other') out[skill] = value;
-    else out[skill] = help ? 'help' : turn.taught?.includes(skill) ? 'model' :
+    else out[skill] = help ? 'help' : turn.taught?.includes(skill) || !turn.tests.includes(skill) ? 'model' :
       log.some(e => e.day === day && ['miss', 'help'].includes(e.proof?.[skill])) ? 'after' : 'solo';
   }
   return out;
