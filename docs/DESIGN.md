@@ -1,5 +1,7 @@
 # Design
 
+**Keep learning choices simple.** [Four learner intentions](LEARNING-DESIGN.md#what-the-learner-sees) guide the next action. Preserve a direct route to a specific exercise and the exact choice on return. Use the existing practice surface for the relevant explanation or contrast. The internal taxonomy does not need a matching set of menus.
+
 **Product quality.** For each change ask whether a tired learner would understand the value and know what to do next without a developer explaining it. Prefer existing defaults, local controls and removal of obsolete steps. Require a reason for each new persistent choice. Review the full [necessity and integration checklist](INTEGRATION.md), including what to retire.
 
 **Reuse first.** Before adding a destination, identify its existing home. Check shared components, art, status indicators, links and common rules. Design the return path and secondary consumers with the first screen. Use the [integration record](INTEGRATION.md).

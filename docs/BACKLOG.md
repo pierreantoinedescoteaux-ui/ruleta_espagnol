@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R268–271 · [Learning trial](LEARNING-DESIGN.md#first-trial)** · Reproduce the mismatched grammar target and exhausted verb handoff with synthetic profiles. Check direct practice, corrections and later independent use before extending the curriculum. See [the evidence](LINGUISTICS.md#ruleta-baseline) for scope and [the review log](REVIEW.md#learning-design-and-practice) for distinct outcomes. Keep the existing daily credit and phone checks separate.
+
 **R261–262 · Installed phone** · [Open checks UX16–17](UI-BOARD.md). In 1.94.1 the keyboard and calendar cases have scripted regressions. Hardware verification remains. Check the corrected time expression with the Pixel keyboard open, then open the missed exercise. Compare today’s task with an overdue one. Complete tomorrow’s task early and confirm tomorrow has a completion mark without a practice streak until the learner actually practises. Keep real account recovery separate from simulated failure checks.
 
 **UI and UX** · [One board by page and shared system](UI-BOARD.md) holds the follow-up work from [the first review](BLIND-REVIEW.md) and [the second review](REVIEW-ROUND-2.md). Carry new findings there. Check [untested actions](UI-ACTIONS.md) before expanding coverage.

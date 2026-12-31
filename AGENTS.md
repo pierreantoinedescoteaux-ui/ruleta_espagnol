@@ -12,7 +12,7 @@ Expose inexpensive, meaningful learning preferences in grouped settings with sen
 
 Use one visible control for a short, ordered set of mutually exclusive states when the current state and the next action stay obvious. Make each tap reversible and accessible. Check related screens, filtered rows and automatic transitions before hiding an action. See [design](docs/DESIGN.md#everyday-controls).
 
-For every new learning task, first identify the decision the learner needs to make, the likely French interference, the right exercise and what an answer actually proves. Check a different transfer example. See [grammar practice](docs/GRAMMAR-PRACTICE.md).
+Before changing lessons, generation, scoring, recommendations or practice navigation, read the [learning design](docs/LEARNING-DESIGN.md). Start with what the learner wants to say or understand. Choose the explanation and exercise for that particular decision. Check a plausible alternative, a changed context and the next saved recommendation. A relationship can suggest practice. Only observed performance can earn evidence. Preserve direct practice of a chosen verb, tense or topic. Keep the complexity inside the engine. Use the relevant examples in the guide without requiring a new form for each edit.
 
 Ruleta is a French-first Spanish practice app for Colombia. Claude Code imports these instructions through CLAUDE.md. On resume, read [the current checkpoint](docs/RESUME.md), [learner decisions](docs/LEARNER.md) and [the short roadmap](docs/ROADMAP.md). Run `python3 scripts/checkpoint.py` to see branch, local changes and commits. Preserve concurrent work. Reopen only the relevant references below.
 

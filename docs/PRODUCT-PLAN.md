@@ -1,6 +1,12 @@
 # Ruleta · From the plan to real practice
 
-Baseline 1.94.3 · [Original audit proposals](UI-BOARD.md#original-1921-audit-scope) · [Roadmap](ROADMAP.md) · [Review register](REVIEW.md) · [Mobile evidence](REVIEW-194.md)
+## Learning design across every delivery
+
+[Read the shared decisions](LEARNING-DESIGN.md) before planning the next block. Design the explanation, the exact decision being practised, a different situation that tests it and the resulting next action together. Reuse the existing practice surfaces. Keep manual scope authoritative. [Evidence and limits](LINGUISTICS.md) · [Rule review](TRANSFER-GUIDE.md)
+
+The first proposed learning trial connects existing exercises through one decision. Compare direct, sentence and dialogue routes, including what survives a mistake and what changes on another day. Keep the two known failures as controls. The investigation authorizes no score migration, layout change or rollout. Daily activity credit remains a separate open decision under R265.
+
+Original baseline 1.94.3 · [1.94.4 unit routes and remaining gaps](RESUME.md) · [Original audit proposals](UI-BOARD.md#original-1921-audit-scope) · [Roadmap](ROADMAP.md) · [Review register](REVIEW.md) · [Mobile evidence](REVIEW-194.md)
 
 ## Feedback intake
 

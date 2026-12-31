@@ -514,3 +514,14 @@ Each request counts once. Live means available in the installed release. Preview
 
 - **R265 · Requested · Learn through the units** — The existing daily plan still expects a separate demonstration, sometimes self-assessed. Decide what completed unit practice should earn and how to keep the independent level check distinct. Verify partial, early and overdue work through Home, the calendar and the unit before calling this complete.
 - **R266 · Live · Test the destination of the obvious tap** — Exercise each visible way to open a scheduled unit. Compare its actual title with an independently specified target, check the selected date on Back, and compare saved assignments, attempts and activity. Test the Défi action separately against its exact task.
+
+## Project workflow
+
+- **R267 · Documented · Learning design for future builds** — Read [the guide](LEARNING-DESIGN.md) from the agent instructions. Verify that a new contributor can trace the research, French explanation, task choice, scoring limit and transfer check without a chat transcript.
+
+## Learning design and practice
+
+- **R268 · Requested · Test the promised distinction** — The named gustar lesson can spend most turns on pronouns. Check that both time choices and meaningful number contrasts are required when promised, including a fresh prompt without the solution visible.
+- **R269 · Requested · Continue into varied sentences** — A single qualifying past form can alternate two prompts across two ten-turn rounds. Verify useful variation with eligible forms and a graceful end when exhausted. Keep the invitation to use complete sentences.
+- **R270 · Requested · Carry knowledge across exercise types** — Use the same decision in a lesson, correction and later conversation. Keep prompted and independent answers distinct, accept valid alternatives and verify that older profiles gain no invented mastery.
+- **R271 · Requested · Preserve focused practice during simplification** — Start a specific verb and tense from Verbes or search, inspect a rule and return. Keep the original scope through Continue and Back, offer a mixed path separately and check the guided bookmark.

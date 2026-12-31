@@ -1,5 +1,7 @@
 # Learner decisions
 
+- **Teach for independent use.** Combine a teacher’s short French explanations with practice that builds on prior knowledge. Decide how to test each ability individually. Keep the guided next step simple and direct, focused practice equally available, including a specific verb or tense. Continuing, choosing a focus, conversing and exploring progress are learner intentions. Their names and layout remain open. See [learning design](LEARNING-DESIGN.md).
+
 - Follow [feedback intake and delivery blocks](PRODUCT-PLAN.md). Save each concern, preserve examples and dependencies and return a receipt. Judge the whole learner journey, including the most likely first tap and actual learning credit. Keep underlying requests open when only part ships.
 
 - Aim for the clarity and finish expected of a paid mobile product. A feature can be functional and still unnecessary. Challenge its existence, default visibility and maintenance burden. Keep useful customization accessible while minimizing choices on the main path.

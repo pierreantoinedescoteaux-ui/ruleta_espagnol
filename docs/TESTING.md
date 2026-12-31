@@ -1,5 +1,7 @@
 # How to check Ruleta
 
+**Learning checks.** Apply the [practice and transfer checks](LEARNING-DESIGN.md#what-must-pass) when a lesson, generator, score or recommendation changes. Inspect what the learner had to supply across a full round, Continue and a later attempt. Keep exercise delivery, evidence attribution and human learning outcomes separate.
+
 **Product usefulness.** State what would become harder if a proposed control were absent. Prefer a good default or contextual action over a new permanent setting. Check lifecycle, exceptions, offline progress, accessibility and retirement. `scripts/integration_map.py --check` flags new, missing or repeated static preference keys and surface drift at the project checkpoint.
 
 **Integration before implementation.** Start with the [reuse and coverage check](INTEGRATION.md). Inspect existing screens, artwork, entry points and state. Test all relevant consumers or record a specific exception. The checkpoint flags changed direct callers and possible parallel implementations. The inventory cannot certify integration.

@@ -335,3 +335,9 @@ R263 plan-days trip-plan @plan_calendar @overnight_plan @trip_planner @visual_ga
 R264 @answer_keyboard @visual_gallery !device
 R265 !later
 R266 plan-links @plan_calendar @overnight_plan @visual_gallery !review
+
+R267 !review
+R268 !later
+R269 !later
+R270 !later
+R271 !later
