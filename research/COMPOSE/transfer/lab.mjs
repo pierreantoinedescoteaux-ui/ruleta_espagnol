@@ -33,7 +33,7 @@ export function trial(byEs,spans) {
 // labels are consulted. Suppress credit on a unique but contradicted reading.
 export function interpret(t,answer,help=[]) {
   const direct=observe(t,answer,help)
-  if(direct.locations.length)return direct
+  if(!t?.nodes||typeof answer!=='string'||direct.locations.length)return direct
   if(t.spec.span){
     const [v,place,d]=t.nodes
     const qty=t.spec.span.es

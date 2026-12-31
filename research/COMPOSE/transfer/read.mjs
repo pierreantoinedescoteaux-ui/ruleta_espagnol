@@ -5,7 +5,7 @@ const socks=['las medias','los calcetines']
 function* readings(t) {
   const {item,colors,person}=t.spec
   yield t.nodes
-  if(!t.expanded&&socks.includes(item?.es) && /^les chaussettes( \(Colombie\))?$/.test(item.fr)){
+  if(socks.includes(item?.es) && /^les chaussettes( \(Colombie\))?$/.test(item.fr)){
     const es=socks.find(x=>x!==item.es)
     const alt=build({...t.spec,item:{es,fr:'les chaussettes'}})
     if(alt.nodes) yield alt.nodes
@@ -27,6 +27,11 @@ function* orders(t,nodes) {
   }
   for(const seq of versions){
     yield seq
+    if(seq[0].id==='preference'&&seq.at(-2)?.id==='comparison'){
+      const link=seq.at(-2)
+      yield [seq[0],part('comparison','más','',{comparison:valid}),...seq.slice(1,-2),
+        part('contrast',link.es.slice(4),''),seq.at(-1)]
+    }
     for(const id of ['time','condition','duration','place']){
       const k=seq.findIndex(n=>n.id===id)
       if(k>0) yield [seq[k],...seq.slice(0,k),...seq.slice(k+1)]
@@ -42,6 +47,7 @@ function read(seq,tokens,person) {
   for(const n of seq) {
     if(['plan','desire','ongoing','focus'].includes(n.id)){
       if(['yo','tú','nosotros','nosotras'].includes(tokens[i]))subject=tokens[i++]
+      if(tokens[i]==='sí')i++
       if(tokens[i]==='no') {status='changed';i++}
     }
     const hit=n.forms.map(f=>({...f,a:norm(f.s).split(' ')}))
@@ -58,10 +64,13 @@ function read(seq,tokens,person) {
 const neutral=()=>({message:'unknown',grammar:'unknown',evidence:{},locations:[],next:'clarify'})
 export function observe(t,answer,help=[]) {
   if(!t?.nodes||typeof answer!=='string'||answer.length>800||/[¿?]/.test(answer))return neutral()
+  // A discourse response and a negator have different scope.
+  if(/[«»“”"]/.test(answer))return neutral()
+  const lead=/^\s*no[.,!;]\s+/iu.test(answer)
   const raw=norm(answer)
   if(!raw)return neutral()
   const all=raw.split(' ')
-  let start=0
+  let start=lead?1:0
   while(['bueno','pues','claro','vale','listo','sí','mira','eh','entonces'].includes(all[start])) start++
   const tokens=all.slice(start)
   for(const nodes of readings(t))for(const seq of orders(t,nodes)){

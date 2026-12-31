@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruleta · D’une situation à l’autre</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f3e8;color:#133836;font:17px/1.5 system-ui,sans-serif}
+main{max-width:36rem;margin:auto;padding:24px 16px}header,nav,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:30px}strong{font-size:1.4rem;letter-spacing:-.05em}
+small,#kicker{font-size:14px;color:#435d57}#kicker{letter-spacing:.06em;text-transform:uppercase;font-weight:bold}
+h1{font:600 27px/1.25 Georgia,serif;margin:12px 0}article{background:#fffefb;padding:20px;border-radius:18px;border:1px solid #e1dccd}
+blockquote{margin:18px 0;padding:12px 16px;border-left:4px solid #ca6835;background:#fff3db;font-size:18px}
+button,textarea{font:inherit;border-radius:12px;padding:10px 12px;min-height:46px;color:inherit}
+button{font-size:16px;font-weight:600;cursor:pointer;border:1px solid #99aaa0;background:transparent}
+button:hover{background:#e6efe7}button.primary{background:#06635d;color:white;border:1px solid #06635d;flex-grow:1}
+button:disabled{opacity:.5;cursor:auto}textarea{width:100%;resize:vertical;background:white;border:1px solid #81928a;margin:8px 0}
+:focus-visible{outline:3px solid #ca6835;outline-offset:3px}summary{padding:14px 0;cursor:pointer}
+#feedback{background:#ecf5ee;border-radius:12px;padding:14px;margin:12px 0}
+#feedback:empty,#warning:empty,#model:empty{display:none}#model{font-weight:600}#warning{color:#852f13}
+section{padding-top:16px}p{margin:.6rem 0}#flag{font-weight:500;border-color:transparent;text-decoration:underline}
+</style>
+<main>
+<header><strong>ruleta</strong><small>Atelier hors ligne · FR → ES</small></header>
+<div id="warning" role="status"></div>
+<article>
+<div id="kicker"></div><div id="card"></div>
+<p id="model" lang="es"></p><div role="status" id="feedback"></div><div class="row" id="actions"></div>
+</article>
+<div class="row"><button id="flag">Signaler la phrase</button><small id="flagged"></small></div>
+<section><nav id="modes"></nav>
+<details><summary>Mes signalements</summary>
+<p>Seuls les exemples proposés sont enregistrés. Aucun envoi automatique.</p>
+<div id="reports"></div><button id="export">Exporter les exemples</button></details>
+<p><small>Exercice de recherche sans note. La progression de cet atelier reste sur cet appareil. Les jours de reprise sont simulés.</small></p>
+</section>
+</main>
+<script type="module">
+// SOURCE
+</script>
+</html>

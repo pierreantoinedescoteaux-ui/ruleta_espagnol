@@ -20,11 +20,16 @@ function expanded(t) {
       if(mark.pronoun&&n.es.startsWith(go+' a ')){
         const suffix=n.es.slice((go+' a ').length)
         const bare=suffix.replace(new RegExp(cl+'(?= |$)'),'')
-        forms.push(choice(go+' a '+cl+' '+bare,{...mark,pronoun:'miss'}))
+        for(const faulty of [go+' a '+cl+' '+bare,go+' '+cl+' a '+bare,go+' a '+bare+' '+cl])
+          forms.push(choice(faulty,{...mark,pronoun:'miss'}))
         if(role==='wear')forms.push(choice(go+' a usar',{...mark,pronoun:'bypassed'}))
       }
     }
+    if(n.id==='desire'){
+      forms.push(choice(n.es.replace(' ganas ',' muchas ganas '),mark))
+    }
     if(n.id==='preference'&&!t.parts.includes('comparison')&&!t.spec.pastLike){
+      forms.push(choice(n.es+' mucho',mark))
       if(/^\w+ gustan?$/.test(n.es))forms.push(choice(n.es.replace('gusta','encanta'),{number:'bypassed'}))
     }
     if(n.id==='description'&&mark.color)forms.push(choice('de color '+t.spec.colors[0],{color:'bypassed'}))

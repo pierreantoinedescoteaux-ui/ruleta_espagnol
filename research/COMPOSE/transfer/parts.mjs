@@ -12,6 +12,7 @@ export const people = {
 const genders = {
   'les bottes':'f','les chaussures':'f','les gants':'m','les chaussettes':'f','les lunettes':'f',
   'l’écharpe':'f','les livres':'m','l’oignon':'m','l’eau':'f','l’eau minérale':'f','l’ananas':'m',
+  'l’algue':'f','l’aigle':'m','l’arme':'f','l’âme':'f','l’aire':'f','les échantillons d’eau':'m',
   'les vêtements':'m','les œufs':'m','les biscuits':'m'
 }
 export function features({es,fr,gender={}}) {
@@ -21,7 +22,7 @@ export function features({es,fr,gender={}}) {
   const sp = /^(el|la|los|las|un|una) (.+)$/u.exec(es)
   const fp = /^(le |la |les |un |une |l[’'])(.+)$/u.exec(clean)
   if (!sp || !fp || /[()?,/«»]/.test(es+clean)) return null
-  const fem = /^(la|las|una)$/.test(sp[1]) || /^(el|un) (agua|aula|águila|arma|área|hambre|alma|hacha)\b/.test(es)
+  const fem = /^(la|las|una)$/.test(sp[1]) || /^(el|un) (agua|aula|águila|arma|área|hambre|alma|hacha|haba|arpa|alga|ancla|ala|hada|acta|ágora|águila|hampa|ave|asa|haya|arca|aura|arma|asta|aula|ágata)\b/.test(es)
   const f = fp[1].trim()
   const fg = gender.fr ?? (['le','un'].includes(f)?'m':['la','une'].includes(f)?'f':genders[clean])
   const sg = gender.es ?? (fem?'f':'m')
@@ -44,8 +45,9 @@ function adjective(n,root,label='color') {
   const es=adj(root,n.sg,n.sp)
   const variants = new Set(['m','f'].flatMap(g=>[false,true].map(p=>adj(root,g,p))))
   variants.delete(es)
+  const ambiguous=/ de | del | con /.test(n.head)
   return part('description',es,frAdj(root,n.fg,n.fp),{[label]:yes},
-    [...variants].map(v=>choice(v,{[label]:'miss'})))
+    [...variants].map(v=>choice(v,{[label]:ambiguous?'probe':'miss'},ambiguous?'unknown':'met')))
 }
 function article(n) {
   return [n.sg==='f'?'la':'el',n.fg==='f'?'la':'le'].map((d,i)=>
@@ -171,7 +173,7 @@ export function build(s) {
   const {item,role,context='rain',person='je',parts,colors=[],qty,action=role}=s
   const has=k=>parts.includes(k)
   const who=people[person]
-  if(!who || !item?.es || !item?.fr) return {skip:'missing actor or lexeme'}
+  if(!Array.isArray(parts)||!who || !item?.es || !item?.fr) return {skip:'missing actor or lexeme'}
   const n=features(item), activity=role==='activity'
   const [color,other]=colors
   const describe=has('description')||has('comparison'), compare=has('comparison'), like=has('preference')||compare
@@ -228,12 +230,12 @@ export function build(s) {
   }
   if(has('purpose')){
     if(!s.purpose?.es||!s.purpose?.fr||!wantsAction) return {skip:'purpose needs controlled infinitive'}
-    add(purpose(s.purpose))
+    add(purpose(s.purpose,part,choice))
   }
   if(trigger&&s.tail) add({...trigger,es:trigger.es.slice(0,-1),fr:trigger.fr.slice(0,-1)})
   const meaning={object:item.es,person,action:has('desire')?'desire':has('plan')?action:like?'like':describe?'describe':'purchase',
     ...(has('purpose')?{purpose:s.purpose.es}:{}),...(s.place?{place:s.place.es}:{}),
-    ...(trigger?{condition:situations[context][0]}:{}),...(color?{color:colors.join(' vs ')}:{}),
+    ...(trigger?{condition:situations[context][0]}:{}),...(describe?{color:compare?colors.join(' vs '):color}:{}),
     ...(qty?{quantity:qty.es}:{}),...(s.time?{time:s.time.es}:{}),
     ...(has('past')?{reference:s.bought===false?'mentioned':'purchased'}:{}),
     ...(has('reason')?{reason:s.motive|| (compare?'comparison':'liking')}:{}),
