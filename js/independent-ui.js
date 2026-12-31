@@ -284,7 +284,10 @@ export function openObjectives(st,verbs=false,plan=null,trip=null){
               free.setAttribute('aria-expanded','false');
               body.append(free,options,button('Arrêter ici',()=>leave()));
             }
-            const view=button('Voir mon plan',close,complete?'day-link':'start');
+            const view=button('Voir mon plan',()=>{
+              if(trip.viewPlan)trip.back=trip.viewPlan;
+              close();
+            },complete?'day-link':'start');
             if(complete)body.querySelector('.day-prize')?.append(view);
             if(!view.parentNode)body.append(view);
           };

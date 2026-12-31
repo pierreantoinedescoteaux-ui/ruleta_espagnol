@@ -1,10 +1,10 @@
 import { openCalendar } from './plan-calendar.js';
 import { archiveDays,practiceRun } from './plan-days.js';
-import { tripPace } from './trip-plan.js';
+import { addDays, tripPace } from './trip-plan.js';
 import { tripEditor, tripSummary } from './trip-ui.js';
 // Home, the Android shortcut and the settings drawer share one editor.
 // Drafts live only in the sheet. A preview is never a learning event.
-import { today, validPlan, rollDay, taskById } from './goal-calendar.js';
+import { today, validPlan, rollDay } from './goal-calendar.js';
 import { goalWord, alreadyLearned, wordPace, subjectWords } from './goal-words.js';
 import { levelPace } from './independent.js';
 import { mapTopics,openTopicById } from './topics.js';
@@ -42,15 +42,21 @@ export function progressToday(st,plan=st.settings.learningGoal,day=today()){
 function summary(row){
   return row.status || row.done+' / '+row.total+' '+row.unit;
 }
-export function resumePlan(st,back){
+export function resumePlan(st,back,lateId){
   const plan=st.settings.learningGoal;
   if(plan?.type!=='trip')return;
-  const {queue}=tripPace(st,plan);
-  if(!queue.length)return byId('goal-open').click();
-  import('./independent-ui.js').then(m=>m.openObjectives(st,false,null,{tasks:queue,exam:false,back}));
+  const pace=tripPace(st,plan);
+  // Recheck eligibility at launch. An old shortcut must never start a different lesson.
+  const queue=lateId?(pace.agenda?.catchup || []).filter(t=>t.id===lateId):pace.queue;
+  if(pace.finished || !queue.length)return byId('goal-open').click();
+  import('./independent-ui.js').then(m=>m.openObjectives(st,false,null,{tasks:queue,exam:false,back,
+    viewPlan:()=>byId('goal-open').click()}));
 }
 export function drawGoal(st){
   const r=progressToday(st);
+  const shortcut=byId('goal-catchup');
+  shortcut.hidden=true;
+  delete shortcut.dataset.task;
   if(st.settings.learningGoal?.type==='trip'){
     const badge=byId('goal-trip');
     const left=Math.max(0,r.total-r.done);
@@ -60,10 +66,22 @@ export function drawGoal(st){
     const waiting=r.agenda?.info.items.some(x=>!x.done);
     const work=won?'Journée réussie':r.finished?'Objectif atteint':!r.done && !left?'Prochaine séance · '+r.nextDue.slice(8)+'/'+r.nextDue.slice(5,7):!left?(waiting?'Suite en attente':'Journée terminée'):
       left+' séance'+(left>1?'s':'')+' aujourd’hui · ≈ '+left*minutes+' min';
-    const late=r.agenda?.late || [];
-    const catchup=late.length && r.status.endsWith('à rattraper')
-      ? (late.length===1?'À rattraper':late.length+' à rattraper')+' · '+taskById(late[0].id).title : '';
-    const details=[r.finished?'':catchup || r.status,extra && !r.finished?'+'+extra+' min de conversation':''].filter(Boolean);
+    const late=r.agenda?.catchup[0];
+    if(!r.finished && late && late!==r.queue[0]){
+      shortcut.hidden=false;
+      shortcut.dataset.task=late.id;
+      shortcut.textContent='Rattraper · '+late.title;
+    }
+    let status=r.status;
+    if(!shortcut.hidden && r.agenda.late.length===1 && r.days && r.readyBy<=st.settings.learningGoal.by)status='';
+    // The overall credit balance does not tell us whether tomorrow is free.
+    if(won && !r.finished && r.days && r.readyBy<=st.settings.learningGoal.by && !r.agenda.late.length){
+      const tomorrow=addDays(today(),1);
+      const assigned=r.agenda.slots.filter(x=>x.day===tomorrow);
+      const todo=assigned.filter(x=>!x.done).length;
+      status=!assigned.length?'Demain · repos':todo?'Demain · '+todo+' '+plural(todo,'séance')+' à faire':'Demain · déjà fait';
+    }
+    const details=[r.finished?'':status,extra && !r.finished?'+'+extra+' min de conversation':''].filter(Boolean);
     byId('goal-open').classList.toggle('day-won',!!won);
     badge.textContent=[work,details.join(' · ')].filter(Boolean).join('\n');
     byId('goal-label').textContent='Mon plan › '+r.label.replace(/^\d+\/\d+/,shortDate(st.settings.learningGoal.by).replace(/ \d{4}$/,''))+(r.days && !r.finished?' · '+r.days+' j':'');

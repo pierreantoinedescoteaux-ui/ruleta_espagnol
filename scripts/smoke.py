@@ -6947,8 +6947,9 @@ def answer_keyboard(page,url):
           if(!sheet)return false;
           const rect=el=>el.getBoundingClientRect();
           const top=rect(sheet.querySelector('header')).bottom;
-          return rect(sheet).top>=y && rect(sheet).bottom<=y+height &&
-            [...sheet.querySelectorAll('form input, form button[type=submit],form button:not([type])')].every(el=>{
+          const controls=sheet.querySelectorAll('form input, form button[type=submit],form button:not([type]), .goals-body > :is(input,textarea), .goal-actions .start');
+          return controls.length>=2 && rect(sheet).top>=y && rect(sheet).bottom<=y+height &&
+            [...controls].every(el=>{
               const r=rect(el);
               return r.top>=top && r.bottom<=y+height && document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===el;
             });
@@ -6978,9 +6979,37 @@ def answer_keyboard(page,url):
     page.fill('#cafe-answer','tomo')
     viewport(380,0)
     viewport(290,74)
+    assert page.locator('.cafe-line').first.evaluate('el=>el.getBoundingClientRect().top>=74')
     page.tap('.cafe-lesson form .go')
     viewport(0,0)
     assert 'Tomo un tinto.' in page.inner_text('.cafe-lesson')
+    # The plan, mini-exam and reading tasks scroll a nested pane, without a form.
+    page.evaluate("""async()=>{
+      document.querySelector('dialog.cafe-lesson').close();
+      const {load}=await import('./js/store.js');
+      const {competencies}=await import('./js/competencies.js');
+      const {openObjectives}=await import('./js/independent-ui.js');
+      window.openKeyboardTask=id=>openObjectives(load(),false,null,{tasks:[competencies.find(t=>t.id===id)],exam:true});
+    }""")
+    for code,tag,answer in [('a1-origine','textarea[lang=es]','Hola, soy Ana.'),('a1-catalogue','input[lang=fr]','le t-shirt')]:
+        page.evaluate("id=>{window.openKeyboardTask(id)}",code)
+        page.fill('#objectives '+tag,answer)
+        viewport(380,0)
+        viewport(290,74)
+        assert page.input_value('#objectives '+tag)==answer
+        if code=='a1-origine':
+            # Secondary actions remain reachable with the keyboard up.
+            last=page.locator('#objectives .goal-actions button').last
+            last.evaluate("e=>e.scrollIntoView({block:'end'})")
+            assert last.evaluate("e=>e.getBoundingClientRect().bottom<=364 && document.activeElement.tagName==='TEXTAREA'")
+            page.locator('#objectives .goal-actions .start').evaluate("e=>e.scrollIntoView({block:'center'})")
+            page.tap('#objectives .goal-actions .start')
+        else:
+            page.press('#objectives '+tag,'Enter')
+        viewport(0,0)
+        page.wait_for_selector('#objectives .comparison')
+        page.click('#objectives .shell-back')
+        page.wait_for_selector('#objectives',state='detached')
 
 
 def overnight_plan(page,url):
@@ -7091,6 +7120,7 @@ def plan_calendar(page,url):
     answer()
     root.locator('.day-prize').wait_for()
     assert root.locator('.day-prize b').evaluate('e=>getComputedStyle(e).animationName')=='none'
+    assert 'Demain · 1 séance à faire' in page.inner_text('#goal-trip')
     root.locator('.goals-body .start').click()
     assert root.locator('.goals-body').get_attribute('data-task')=='a1-proche'
     answer()
@@ -7100,6 +7130,7 @@ def plan_calendar(page,url):
     page.wait_for_selector('.word-home[open]')
     page.reload()
     page.wait_for_selector('#goal-open.day-won')
+    assert 'Demain · déjà fait' in page.inner_text('#goal-trip')
     assert '1'==page.inner_text('#goal-fire')
     assert not page.locator('#next-step').get_attribute('data-trip')
     page.click('#goal-open')
@@ -7121,6 +7152,7 @@ def plan_calendar(page,url):
     assert 'won' in date(1).get_attribute('class') and 'practised' not in date(1).get_attribute('class')
     assert 'Aujourd’hui' in dialog.locator('.calendar-detail h3').inner_text()
     assert 'Journée réussie' in page.inner_text('#goal-trip')
+    assert 'Demain · 1 séance à faire' in page.inner_text('#goal-trip')
     assert page.inner_text('#goal-fire')=='1'
     assert page.locator('#next-step[data-optional]').count()==1
 

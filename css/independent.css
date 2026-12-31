@@ -35,3 +35,11 @@ dialog.goals {
 .goals-body .source{padding:12px;border-radius:14px;background:#d7f2ec;font-size:1.06rem;font-weight:700}
 .goals-body .sound{background:var(--mint,#006c60);color:white}
 .goals-body .criterion{border-left:4px solid var(--sun);padding-left:10px}
+dialog.goals.keyboard-open[open]{overflow:hidden}
+.goals.keyboard-open .goals-body{padding:10px 14px;gap:7px}
+.goals.keyboard-open .goals-body textarea{min-height:66px;height:66px}
+.goals.keyboard-open .question{display:flex;flex-wrap:wrap;gap:6px;line-height:1.25}
+.goals.keyboard-open .question button{flex:auto}
+.goals.keyboard-open .question :is(p,h3,small){flex-basis:100%}
+.goals.keyboard-open .question h3{font-size:1rem}
+.goals.keyboard-open .source{padding:8px}

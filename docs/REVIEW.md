@@ -504,3 +504,8 @@ Each request counts once. Live means available in the installed release. Preview
 
 - **R261 · Live · Keyboard space** — Keep the Spanish input and submit button visible together when the on-screen keyboard reduces the available height. Verify a corrected article by tapping and a pronoun by pressing Enter. Include the introductory café lesson with its default submit button. Confirm the actual Pixel keyboard separately.
 - **R262 · Live · Keep the current day in sync** — Leave the agenda and calendar open across a local date change. Follow today across a month boundary, preserve a deliberately selected other day and keep an unfinished edit. A lesson done early can earn a badge without a second practice day.
+
+## From Home to the right lesson · 1.94.3
+
+- **R263 · Live · Catch up from Home** — Open a named late task in one tap. Back returns to Home without credit. Try it again through the agenda and check the assigned date, the actual practice date and the remaining lesson after a reload. After today's work, compare tomorrow's assignment with the calendar.
+- **R264 · Live · Scheduled answers** — Type in the Spanish answer and the French reading task. Keep Vérifier above the keyboard, reach the last optional action by scrolling, and submit by tap or Enter. Also check the café cue above the field. Confirm keyboard behavior on the installed phone.

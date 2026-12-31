@@ -318,16 +318,32 @@ class Tour:
             check_saved()
         if profile=='behind':
             shot('late-home','#next-step')
-            if 'Faire connaissance' not in p.inner_text('#goal-trip'): raise ValueError('Unnamed catch-up')
+            if 'Faire connaissance' not in p.inner_text('#goal-catchup'): raise ValueError('Unnamed catch-up')
+            tap('#goal-catchup')
+            shot('catchup','#objectives .goals-body[data-task="a1-origine"]',budget=1)
+            tap('#objectives .shell-back')
+            p.wait_for_selector('#objectives',state='detached')
+            p.wait_for_selector('#goal-catchup:focus')
+            if p.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.practiceDays"):
+                raise ValueError('Back without an answer counted as practice')
             tap('#goal-open')
             if not p.is_visible('.plan-late .plan-item'): tap('.plan-late summary')
             shot('overdue','.plan-late .plan-item')
             if 'Présenter un proche' not in p.inner_text('.daily-editor footer .big'):
                 raise ValueError('Unclear scheduled action')
             tap('.plan-late button.plan-item')
-            shot('catchup','#objectives[open]',budget=2)
-            if p.get_attribute('#objectives .goals-body','data-task')!='a1-origine':
-                raise ValueError('Late task opened the wrong lesson')
+            p.wait_for_selector('#objectives .goals-body[data-task="a1-origine"]')
+            for label in ['J’ai répondu à voix haute','Objectif atteint','Résultats','Voir mon plan']:
+                p.locator('#objectives').get_by_text(label,exact=True).click()
+            p.wait_for_selector('.daily-editor[open]')
+            self.start()
+            if p.is_visible('#goal-catchup') or p.get_attribute('#next-step','data-trip')!='a1-proche':
+                raise ValueError('Catch-up displaced today’s lesson')
+            if not p.evaluate("""()=>{
+              const s=JSON.parse(localStorage['ruleta.v1']).settings;
+              return s.learningGoal.slots.some(x=>x.day==='2026-07-14' && x.done==='2026-07-15')
+                && s.practiceDays['2026-07-15']?.tasks['a1-origine']===1;
+            }"""): raise ValueError('Catch-up assigned to the wrong day')
         if profile=='ahead':
             tap('#next-step')
             root=p.locator('#objectives')
@@ -341,6 +357,7 @@ class Tour:
             root.get_by_text('Arrêter ici',exact=True).click()
             self.start()
             shot('early-home','#next-step')
+            if 'Demain · déjà fait' not in p.inner_text('#goal-trip'): raise ValueError('Missing early completion')
             if 'bonus' not in p.inner_text('#next-step').lower(): raise ValueError('Optional work looks assigned')
             tap('#goal-open')
             tap('.calendar-open')

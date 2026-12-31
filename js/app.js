@@ -114,6 +114,14 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   const voyage=mountVoyage(st,persist,()=>$('next-step').click());
   updateAlbum(st);
   $('goal-open').onclick=()=>editGoal(st,persist,renderGoal);
+  const startScheduled=event=>{
+    const origin=event.currentTarget;
+    resumePlan(st,()=>{
+      renderGoal();
+      (origin.hidden ? $('goal-open') : origin).focus({preventScroll:true});
+    },origin.dataset.task);
+  };
+  $('goal-catchup').onclick=startScheduled;
   $('goal-setting').onclick=()=>editGoal(st,persist,renderGoal,true);
   $('objectives-open').onclick=()=>import('./independent-ui.js').then(m=>m.openObjectives(st));
   connectNotebook(st,persist);
@@ -548,10 +556,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       const [task]=pace.queue;
       if(task){
         action.dataset.trip=task.id;
-        return showGoal(task.title,topicArt(companionTopic(task)),()=>resumePlan(st,()=>{
-          renderGoal();
-          $('goal-open').click();
-        }),pace.agenda?.catchup.includes(task)?'Rattraper':pace.agenda?.late.length?'Séance du jour':pace.credit?'Reprendre':'Commencer');
+        return showGoal(task.title,topicArt(companionTopic(task)),startScheduled,pace.agenda?.catchup.includes(task)?'Rattraper':pace.agenda?.late.length?'Séance du jour':pace.credit?'Reprendre':'Commencer');
       }
     }
     if(goal?.kind==='path'){

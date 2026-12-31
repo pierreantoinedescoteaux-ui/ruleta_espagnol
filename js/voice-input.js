@@ -14,7 +14,7 @@ let denied = false, noticeId = 0;
 if (typeof window !== 'undefined') window.addEventListener('mic-denied', () => { denied = true; });
 
 // On Android the keyboard can cover a fixed dialog without changing dvh.
-// Fit only an active Spanish answer sheet, leaving zoom and manual scroll alone.
+// Fit only an active answer sheet, leaving zoom and manual scroll alone.
 export function fitAnswerSheets(){
   const view=window.visualViewport;
   if(!view)return;
@@ -29,7 +29,8 @@ export function fitAnswerSheets(){
   function fit(){
     frame=0;
     const field=document.activeElement;
-    const dialog=field?.matches('input[lang=es],textarea[lang=es]') && field.form?.closest('dialog:is(.lex-quiz,.cafe-lesson)[open]');
+    const dialog=field?.matches(':is(input,textarea):is([lang=es],[lang=fr])') &&
+      field.closest('dialog:is(.lex-quiz,.cafe-lesson,.goals)[open]');
     if(view.scale!==1 || innerHeight-view.height<90)return clear();
     // Don't move a button between pointerdown (input blur) and click.
     if(!dialog)return;
@@ -38,15 +39,18 @@ export function fitAnswerSheets(){
     sheet.style.setProperty('--answer-top',view.offsetTop+'px');
     sheet.style.setProperty('--answer-height',view.height+'px');
     sheet.classList.add('keyboard-open');
-    const bounds=sheet.getBoundingClientRect();
+    // Objectives scroll inside a fixed header, quizzes scroll the dialog itself.
+    const pane=field.closest('.goals-body') || sheet;
+    const bounds=pane.getBoundingClientRect();
     const header=sheet.querySelector(':scope > header');
     const top=Math.max(bounds.top,header?.getBoundingClientRect().bottom || 0)+8;
     const bottom=bounds.bottom-8;
     const input=field.getBoundingClientRect();
-    const submit=field.form.querySelector('button[type=submit],button:not([type])')?.getBoundingClientRect();
+    const submit=(field.form?.querySelector('button[type=submit],button:not([type])') ||
+      pane.querySelector('.goal-actions .start'))?.getBoundingClientRect();
     const end=submit && submit.bottom-input.top<=bottom-top?Math.max(submit.bottom,input.bottom):input.bottom;
-    if(end>bottom)sheet.scrollTop+=end-bottom;
-    else if(input.top<top)sheet.scrollTop-=top-input.top;
+    if(end>bottom)pane.scrollTop+=end-bottom;
+    else if(input.top<top)pane.scrollTop-=top-input.top;
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(fit)}
   view.addEventListener('resize',schedule);

@@ -331,3 +331,5 @@ R259 @unit_finish @word_scroll @shared_mastery @seleccion @manual_return @visual
 R260 plan-links trip-plan plan-days @trip_planner @plan_calendar @learning_goals @visual_gallery !review
 R261 @answer_keyboard @precise_repairs @visual_gallery !device
 R262 plan-days trip-plan @overnight_plan @plan_calendar @visual_gallery !device
+R263 plan-days trip-plan @plan_calendar @overnight_plan @trip_planner @visual_gallery !device
+R264 @answer_keyboard @visual_gallery !device

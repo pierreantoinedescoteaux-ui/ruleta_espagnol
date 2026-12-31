@@ -6,6 +6,8 @@
 
 [R257–260 · Clear first steps, practice choices, word progress and the daily calendar](UI-BOARD.md). Use the [journey review](REVIEW-194.md) for remaining device checks.
 
+[R263–264 · Catch up and answer on mobile](UI-BOARD.md). Start the named late lesson from Home and return there with Back. Check tomorrow against actual assignments. Keep typed answers and Vérifier together in plan lessons and mini-exams.
+
 [R261–262 · Mobile corrections and daily plan rollover](UI-BOARD.md). Keep a typed answer and its action visible above the keyboard. Update the open calendar and agenda together when the local date changes.
 
 **Rumbo 1.94.1** · [Review log and test routes](REVIEW.md) · [Worked dialogue examples](CONNECTIONS.md)

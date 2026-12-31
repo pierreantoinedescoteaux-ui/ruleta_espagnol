@@ -81,3 +81,8 @@
 .calendar-grid button[aria-current=date] b{text-decoration:none}
 .calendar-grid button[aria-current=date] b:after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;vertical-align:middle;margin-left:3px}
 #v-home #goal-open:has(#goal-trip:not([hidden])) #goal-label{white-space:normal;line-height:1.15;text-wrap:balance}
+#v-home .resume-card:has(+ #goal-catchup:not([hidden])){margin-bottom:10px}
+#goal-catchup:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;
+  background:light-dark(#d7f2ec,#15483f);color:var(--teal-ink);border:0;border-radius:14px;
+  margin:0 0 14px;padding:6px 14px;text-align:left;font:800 15px/1.2 Nunito,sans-serif;overflow-wrap:anywhere}
+#goal-catchup::after{content:'›';font-size:22px}

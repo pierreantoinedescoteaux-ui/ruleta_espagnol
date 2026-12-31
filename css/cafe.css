@@ -67,3 +67,8 @@
 .cafe-hint { margin: 8px 0 12px; color: var(--mute); font-size: 15px }
 .cafe-lesson .challenge { margin: 4px 4px 4px 0 }
 .cafe-heard { overflow-wrap: anywhere }
+.cafe-lesson.keyboard-open section:has(form){display:flex;flex-direction:column;padding:9px 15px;gap:5px}
+.cafe-lesson.keyboard-open section:has(form) h2{font-size:19px;line-height:1.15;margin:0}
+.cafe-lesson.keyboard-open .cafe-line{margin:0;padding:7px;font-size:19px}
+.cafe-lesson.keyboard-open :is(.cafe-reference,.cafe-hint,details,.skip){order:1;margin:0}
+.cafe-lesson.keyboard-open form :is(input,.go){margin-top:5px;min-height:44px;font-size:18px;padding:6px}
