@@ -87,7 +87,7 @@ function interpret(variantLists, text, strict) {
     correct && !(strict && suggestion) ? [i] : []));
 }
 function dialogue([theme, attempts]) {
-  const def = scenariosFor('theme-'+theme).find(d=>d.task==='prefer');
+  const def = scenariosFor('theme-'+theme).find(d=>d.task==='compromise');
   const draw = () => generateScenario(def,{indices:{x:0,x2:1},random:()=>0});
   const {turn} = draw();
   const forms = turn.options.map(replyForms);
@@ -103,17 +103,20 @@ function dialogue([theme, attempts]) {
   });
 
   // Ink receives the same two-turn content, no Spanish matching or scoring rules.
-  // Compile a real choice and branch on the first decision, with a saved variable.
+  // Compile the first two decisions of a compromise scenario, then check whether
+  // the retained plan agrees with the app's third turn after a counteroffer.
   const follow = forms.map((_,i)=>{
     const scene=draw();
     scene.choose(i);
     return scene.turn;
   });
+  assert.notEqual(follow[0].prompt.es,follow[1].prompt.es);
   const choices = (t,fn)=>t.options.map((o,i)=>'* ['+o.es+']\n    '+fn(i)).join('\n');
   const source = ['VAR fact = -1',turn.prompt.es,
     choices(turn,i=>'~ fact = '+i+'\n    -> next'+i),
-    ...follow.map((t,i)=>'=== next'+i+' ===\n'+t.prompt.es+'\n'+choices(t,()=>'-> END'))].join('\n');
+    ...follow.map((t,i)=>'=== next'+i+' ===\n'+t.prompt.es+'\n'+choices(t,j=>j?'~ fact = 1 - fact\n    -> END':'-> END'))].join('\n');
   const story = new Compiler(source).Compile();
+  story.state.storySeed = 42; // A clock-derived seed otherwise changes the saved byte count.
   const program = story.ToJson();
   const advance = s=>s.ContinueMaximally().trim();
   assert.equal(advance(story),turn.prompt.es);
@@ -134,13 +137,22 @@ function dialogue([theme, attempts]) {
     assert.equal(resumed.variablesState.$('fact'),i);
     assert.deepEqual(resumed.currentChoices.map(c=>c.text),t.options.map(o=>o.es));
     const terminal = resumed.state.ToJson();
+    const retained=[];
     for (const j of [0,1]) {
       const end=load(terminal);
       end.ChooseChoiceIndex(j);
       advance(end);
       assert.equal(end.currentChoices.length,0);
+      const app=draw();
+      app.choose(i);
+      app.choose(j);
+      const fact=end.variablesState.$('fact');
+      assert.equal(fact,j ? 1-i : i);
+      const action=turn.options[fact].es.replace(/^Prefiero /,'').replace(/\.$/,'');
+      assert.equal(app.turn.options[0].es,'No, quiero '+action+'.');
+      retained.push({swap:Boolean(j),fact,confirmation:app.turn.options[0].es});
     }
-    replay.push({choice:i,prompt:t.prompt.es,bytes:Buffer.byteLength(saved)});
+    replay.push({choice:i,prompt:t.prompt.es,retained,bytes:Buffer.byteLength(saved)});
   }
   // Retry from a saved first turn. Only unambiguous decisions can advance.
   for (const r of rows) {
@@ -172,6 +184,7 @@ if (input.challenge) {
   };
 }
 if (input.confirm) {
+  output.author=input.author.map(p=>[covered(p),localCount(p)]);
   output.confirm = {
     parts:input.confirm.parts.map(([word])=>({...glossary(word),split:suffix(word)})),
     pairs:input.confirm.pairs.map(p=>[covered(p),localCount(p)]),

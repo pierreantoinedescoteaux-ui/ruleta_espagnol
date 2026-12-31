@@ -42,14 +42,18 @@ for (const [theme,unit,a,b,wrong] of [
     const expected=candidates[i];
     assert(es.includes(expected.es) && fr.includes(expected.fr));
     assert.equal(matchIntent(turn,es),i);
+    const alternative=es.replace(/^Prefiero /u,"Quiero ");
+    assert.notEqual(alternative,es);
+    assert.equal(matchIntent(turn,alternative),i);
     const resumed=draw(JSON.parse(saved));
     resumed.choose(i,es);
     assert(resumed.turn.prompt.es);
-    return {es,fr,next:resumed.turn.prompt.es};
+    return {es,fr,alternative,observedChoice:matchIntent(turn,alternative),next:resumed.turn.prompt.es};
   });
   // The live task's original terms must still be available.
   assert.equal(original.slots.x[0].source.es,domain[6][0][0]);
-  examples.push({task:original.id,fixture:true,registered:false,opening:turn.prompt.es,
-    cue:turn.instruction,wrong,replies,credit:null});
+  examples.push({goal:"REUSE",task:original.id,skill:"quantity agreement",fixture:true,
+    registered:false,amounts:[a,b],unit,supplied:["Spanish options","French cue"],opening:turn.prompt.es,
+    cue:turn.instruction,wrong,wrongChoice:matchIntent(turn,wrong),replies,credit:null});
 }
 console.log(JSON.stringify(examples));

@@ -10,6 +10,10 @@ from pathlib import Path
 
 from counts import draft, realize, units
 
+# Load only the pure-Python API. The docopt CLI is outside the comparison.
+sys.path.insert(0, str(Path.cwd() / "num2words-0.5.14-py3-none-any.whl"))
+from num2words import num2words
+
 logging.disable(logging.INFO)
 from rapidfuzz import fuzz
 from verbecc import CompleteConjugator
@@ -116,7 +120,7 @@ def fuzzy(forms, text, threshold):
 
 
 def compare(group, local, engine, nlp, work):
-    verbs, lemmas, pairs = [], [], []
+    verbs, lemmas = [], []
     for (v, t, p, expected), (base, split) in zip(group["verbs"], local["verbs"], strict=True):
         bare, adapted = inflect(engine, v, t, p)
         verbs.append(dict(case=f"{v} {t} {p}", expected=expected, ruleta=base,
@@ -147,12 +151,30 @@ def compare(group, local, engine, nlp, work):
                 replies=dialog.pop("rows"), ink=dialog)
 
 
+def alternative(unit, n, adapt):
+    if unit not in units or type(n) is not int or not 1 <= n <= 999:
+        return None
+    es, fr = num2words(n, lang="es_CO"), num2words(n, lang="fr")
+    (sg, s, ss), (fg, f, fs) = units[unit]
+    if adapt:
+        if sg == "feminine":
+            es = re.sub(r"ientos(?= |$)", "ientas", es)
+            es = re.sub("uno$", "una", es)
+        else:
+            es = re.sub("veintiuno$", "veintiún", es)
+            es = re.sub("uno$", "un", es)
+        if fg == "feminine":
+            fr = re.sub("un$", "une", fr)
+    return [es + " " + (s if n == 1 else ss), fr + " " + (f if n == 1 else fs)]
+
+
 def check_counts(requests, local):
     pairs = []
     for (unit, n, es, fr), (base, extension) in zip(requests, local, strict=True):
         result = draft(unit, n)
         pairs.append(dict(case=[unit, n], expected=[es, fr] if es else None, ruleta=base,
-                          localCount=extension, default=realize(unit, n, gendered=False),
+                          localCount=extension, num2words=alternative(unit, n, False),
+                          adjusted=alternative(unit, n, True), default=realize(unit, n, gendered=False),
                           gendered=realize(unit, n),
                           clean=[result["es"], result["fr"]] if result else None))
     return pairs
@@ -186,7 +208,7 @@ def challenge_run(group, local, nlp, work):
 
 
 methods = dict(verbs="ruleta localSplit bare verbecc", lemmas="ruleta first unique fallback glossary suffix combined",
-               pairs="ruleta localCount default gendered clean", relations="bag spacy revised",
+               pairs="ruleta localCount num2words adjusted default gendered clean", relations="bag spacy revised",
                replies="ruleta libre strict ratio90 ratio100", parts="suffix attached strict surface",
                choices="ruleta libre strict")
 
@@ -198,20 +220,44 @@ def matches(group, actual, expected):
     return actual == expected
 
 
+def positive(value):
+    # Zero is the first dialogue choice.
+    return value is not None and value is not False
+
+
 def summarize(results):
+    lines = ["split\ttask\tmethod\tpositive\tnegative\thit\twrong\tmiss\twithheld"]
     for split, report in results.items():
-        print(split)
         for group, names in methods.items():
             if group not in report:
                 continue
             rows = report[group]
-            counts = []
+            pos = sum(positive(r["expected"]) for r in rows)
             for name in names.split():
-                correct = sum(matches(group, row[name], row["expected"]) for row in rows)
-                wrong = sum(not matches(group, row[name], row["expected"]) and row[name] is not None and row[name] is not False
-                            for row in rows)
-                counts.append(f"{name} {correct}/{wrong}/{len(rows)-correct-wrong}")
-            print(f"  {group} ({len(rows)})", ", ".join(counts))
+                hit = wrong = miss = withheld = 0
+                for row in rows:
+                    actual, expected = row[name], row["expected"]
+                    if positive(actual):
+                        if matches(group, actual, expected):
+                            hit += 1
+                        else:
+                            wrong += 1
+                    elif positive(expected):
+                        miss += 1
+                    else:
+                        withheld += 1
+                lines.append("\t".join(map(str, [split, group, name, pos, len(rows)-pos,
+                                                 hit, wrong, miss, withheld])))
+    return "\n".join(lines) + "\n"
+
+
+def crosscheck():
+    # Agreement between tools is only a discrepancy check, not a language score.
+    for unit in units:
+        for n in range(1, 1000):
+            row = draft(unit, n)
+            assert matches("pairs", [row["es"], row["fr"]], alternative(unit, n, True)), row
+    print("ICU and adapted num2words agree on 2,997 in-scope phrases.")
 
 
 def main():
@@ -222,10 +268,11 @@ def main():
     cases = {name: groups[name] for name in sys.argv[2:]} if sys.argv[2:] else groups
     challenge = json.loads((here / "challenge.json").read_text()) if not sys.argv[2:] else None
     confirm = json.loads((here / "confirm.json").read_text()) if challenge else None
+    author = json.loads((here / "author.json").read_text()) if challenge else None
     start = time.monotonic()
     local = json.loads(subprocess.check_output(
         ["node", work / "dialogue.mjs", root], text=True,
-        input=dump(dict(cases=cases, units=units, challenge=challenge, confirm=confirm))))
+        input=dump(dict(cases=cases, units=units, challenge=challenge, confirm=confirm, author=author))))
     # Same inflector, exclude prediction on unknowns and training on first use.
     config.ENABLE_ML_PREDICTION = False
     engine = CompleteConjugator(Lang.es)
@@ -234,14 +281,17 @@ def main():
     if challenge:
         results["challenge"] = challenge_run(challenge, local["challenge"], nlp, work)
         results["confirm"] = challenge_run(confirm, local["confirm"], nlp, work)
+        results["author"] = dict(pairs=check_counts(author, local["author"]))
+        crosscheck()
         drafts = [draft(u, n) for split in [*cases.values(), confirm] for u, n, *_ in split["pairs"]]
         export = work / "drafts.jsonl"
         export.write_text("".join(json.dumps(d, ensure_ascii=False) + "\n" for d in drafts if d))
         examples = subprocess.check_output(["node", here / "export_check.mjs", export], text=True)
         (work / "examples.json").write_text(dump(json.loads(examples)))
     (work / "results.json").write_text(dump(results))
-    print("Correct / wrong proposal / missing answer (including correct abstentions in correct)")
-    summarize(results)
+    table = summarize(results)
+    (work / "results.tsv").write_text(table)
+    print(table, end="")
     print(f"Results in {work}, {time.monotonic()-start:.2f}s after imports")
 
 
