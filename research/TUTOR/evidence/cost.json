@@ -1,0 +1,49 @@
+{
+  "rates": [
+    5,
+    15,
+    60
+  ],
+  "cost": [
+    {
+      "batch": 57,
+      "keys": 142,
+      "opportunities": 75,
+      "usable": 75,
+      "inspections": 82,
+      "repairs": 4,
+      "policyEditsPerTopic": 0,
+      "checksPer100": 114.66666666666667,
+      "auditSecondsPer100": [
+        573.3333333333334,
+        1720,
+        6880
+      ],
+      "breakEvenOutputsAt600sSetup": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "batch": 63,
+      "keys": 196,
+      "opportunities": 94,
+      "usable": 91,
+      "inspections": 70,
+      "repairs": 5,
+      "policyEditsPerTopic": 0,
+      "checksPer100": 82.41758241758242,
+      "auditSecondsPer100": [
+        412.0879120879121,
+        1236.2637362637363,
+        4945.054945054945
+      ],
+      "breakEvenOutputsAt600sSetup": [
+        683,
+        null,
+        null
+      ]
+    }
+  ]
+}

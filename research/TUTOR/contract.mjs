@@ -18,4 +18,3 @@ export function observe(t,answer,help=[]){
   }
   return {evidence,message,help,basis:'finite'}
 }
-

@@ -82,15 +82,36 @@ export function indexAnswers(bank){
       }
     }
   }
+  // A free clothing or supplies question has no single secret object.
+  // Match an actual response within this partner's question. Reusing a
+  // familiar scene is valid, but cannot establish a change of context.
+  for(const t of bank.replies??[]){
+    if(!t.role)continue
+    for(const text of [...t.models,...t.variants.map(v=>v.text)]){
+      const label=t.opening+'|'+norm(text)
+      if(!index.has(label))index.set(label,t)
+      else if(index.get(label)!==t)index.set(label,null)
+    }
+  }
   return index
 }
 export function interpret(index,t,answer,help=[]){
-  if(t.fact&&t.open){
-    const match=index.get(t.context+'|'+norm(answer))
-    if(!match)return [t,{message:'unknown',evidence:{},help}]
+  if(t.open&&(t.fact||t.role)){
+    const option=index.get((t.fact?t.context:t.opening)+'|'+norm(answer))
+    if(!option)return [t,{message:'unknown',evidence:{},help}]
+    const match=t.role&&option.skills.includes(t.target)?{...option,target:t.target}:option
     const disclosed=help.includes('full')?t.skills:help.filter(k=>t.skills.includes(k))
+    // A displayed complete answer prevents independent scoring on this
+    // turn. A different noun in the learner's response was never shown.
+    // Keep that use as supported without inventing a need for remediation.
+    const full=help.includes('full')
+    const o=observe(match,answer,full?disclosed:help)
+    if(full)for(const k of match.skills){
+      if(!disclosed.includes(k)&&o.evidence[k]==='independent')o.evidence[k]='supported'
+    }
     return [{...match,open:true,scope:t.scope,lane:t.lane,supplied:t.supplied,
-      exposed:[...t.exposed??[],...disclosed]},observe(match,answer,help)]
+      redirected:match.target!==t.target?t.target:undefined,
+      exposed:[...t.exposed??[],...disclosed]},o]
   }
   return [t,observe(t,answer,help)]
 }
@@ -123,12 +144,25 @@ export function combine(bank,s,k,day){
   const m=s.memory[k]
   if(m?.productionDay==null||m.used.includes('chronique')||m.issue||day-m.lastDay<7)return
   if(!bank.byKey.get(k)?.full.some(t=>t.fact?.noun))return
-  for(const key of ['condition','plan','number','comparison','gustar-past'])
-    if(!s.memory[key]?.hits||s.memory[key].issue)return
+  const missing=['condition','plan','number','comparison','gustar-past'].filter(key=>
+    !s.memory[key]?.hits||s.memory[key].issue)
+  if(missing.length>2||missing.some(key=>!bank.byKey.has(key)||!s.memory[key]?.taught))return
+  if(missing.length&&(s.options.help==='off'||s.options.scaffold===false))return
+  if(s.options.scaffold!=='always'&&missing.some(k=>s.memory[k].hits&&s.memory[k].struggle<2))return
   for(const other of Object.keys(s.memory)){
     const b=s.memory[other]
-    if(b.issue||b.productionDay==null||day-b.lastDay<7)continue
+    if(b.issue||b.redirectDay!=null||day-(s.exposure[other]??-Infinity)<7||b.productionDay==null||day-b.lastDay<7)continue
     const q=column(bank,k,other)
-    if(q)return q
+    if(!q)continue
+    if(!missing.length)return q
+    return scaffold(bank,q,missing)
   }
+}
+
+export function scaffold(bank,q,missing){
+  // A supplied rule or model can support another productive decision, but
+  // never becomes a hit for the decision it supplies.
+  const hints=missing.map(k=>bank.byKey.get(k).tip)
+  return {...q,assisted:true,supplied:[...q.supplied,...missing],
+    cue:q.cue+' · '+hints.join(' · ')}
 }

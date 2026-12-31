@@ -3,6 +3,7 @@
 // including a safe save, a missed turn, a change of intent and an opt-out.
 import assert from 'node:assert/strict'
 import {course,observe} from './tasks.mjs'
+import {present} from './present.mjs'
 import {catalog} from './catalog.mjs'
 import {indexAnswers,interpret} from './conversation.mjs'
 import {start,submit,focus,save,restore,next} from './tutor.mjs'
@@ -31,6 +32,7 @@ function run(offset,pathTies=false,stagger=false){
       const was=s.memory[q.target]
       const prior=was?.transfers??0
       const help=id%53===0?['full']:[]
+      present(bank,s,q,day,help)
       const wrong=q.variants?.find(v=>Object.values(v.evidence).includes('miss'))
       const alternative=q.variants?.find(v=>Object.values(v.evidence).includes('bypassed'))
       const answer=id%71===0?'Quizá mañana, no sé.':id%7===0&&wrong?wrong.text:

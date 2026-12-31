@@ -1,4 +1,4 @@
-import {combine,column} from './conversation.mjs'
+import {combine,column,scaffold} from './conversation.mjs'
 // Pure request selection over a synthetic event projection. No transcripts or app writes.
 export function start(options={}){
   return {v:1,options,exposure:Object.create(null),log:[],seen:{},memory:Object.create(null),turn:0,bookmark:0,
@@ -10,17 +10,19 @@ export function focus(s,targets,label='focus'){
 export function back(s){delete s.focus}
 const unique=a=>[...new Set(a)]
 function result(t,o={}){
-  const credit=[],penalty=[],pending=[],shown=[]
+  const credit=[],penalty=[],pending=[],shown=[],supported=[]
   const help=[...t.supplied??[],...o.help??[]]
   for(const k of unique(t.skills)){
     const signal=o.evidence?.[k]
     if(help.includes('full')||help.includes(k)||signal==='shown')shown.push(k)
     else if(o.uncertain||o.message==='changed'||o.basis==='inferred'&&!o.checked)pending.push([k,'probe'])
+    else if(signal==='independent'&&t.supportedByModel&&k===t.target)supported.push(k)
     else if(signal==='independent')credit.push(k)
+    else if(signal==='supported')supported.push(k)
     else if(signal==='miss')penalty.push(k)
     else if(signal==='probe'||signal==='bypassed')pending.push([k,signal])
   }
-  return {credit,penalty,pending,shown}
+  return {credit,penalty,pending,shown,...supported.length?{supported}:{}}
 }
 function project(s,e){
   s.seen['#'+e.id]=true
@@ -39,6 +41,10 @@ function project(s,e){
     if(e.position!=null)s.bookmark=e.position+1
   }
   const {target,day,context,credit,penalty,shown,pending}=e
+  // A learner can choose another object on an open turn. Remember the
+  // invitation without inventing a review or a miss for the intended one.
+  if(e.redirected&&s.memory[e.redirected])s.memory[e.redirected].redirectDay=day
+  if(s.memory[target])delete s.memory[target].redirectDay
   for(const k of unique([target,...credit,...penalty,...shown,...pending.map(p=>p[0])])){
     const m=s.memory[k]??={hits:0,misses:0,streak:0,attempts:0,used:[],due:day+1}
     const hit=credit.includes(k), miss=penalty.includes(k), aided=shown.includes(k)
@@ -49,7 +55,7 @@ function project(s,e){
     if(e.diagnostic?.includes(k))m.diagnostic=true
     if(hit)delete m.diagnostic
     if(hit){
-      const spaced=m.hitDay!=null&&day-m.hitDay>=7&&day-m.lastDay>=7
+      const spaced=!e.recent?.includes(k)&&m.hitDay!=null&&day-m.hitDay>=7&&day-m.lastDay>=7
       if(spaced&&e.production&&!m.used.includes(context)&&m.productionDay!=null)m.transfers=(m.transfers??0)+1
       if(m.hitDay!==day){
         m.dates=(m.dates??0)+1
@@ -61,7 +67,7 @@ function project(s,e){
       m.hits++
       m.struggle=0
       delete m.issue
-    }else if(miss||aided||issue||k===target){
+    }else if(miss||aided||issue||k===target&&!e.supported?.includes(k)){
       if(miss){m.misses++;m.streak=0}
       if(miss||aided)m.struggle=(m.struggle??0)+1
       m.issue=miss?'miss':aided?'shown':issue??'probe'
@@ -79,13 +85,21 @@ function project(s,e){
     m.lastContext=context
     if(!m.used.includes(context))m.used.push(context)
   }
+  // An unknown answer earns no judgment. The fixed exercise is still
+  // familiar on a retry, including for a second noun or rule. Do not give
+  // those untouched participants attempts, a due date or a success.
+  for(const k of e.skills){
+    const m=s.memory[k]
+    if(m&&!m.used.includes(context))m.used.push(context)
+  }
   if(e.scope!=='guided')return
   delete s.follow
   // A bounded detour. Rejoin even if the contrast itself required a hint.
   if(e.returnTo)s.follow={kind:'return',...e.returnTo}
   else if(e.lane!=='return'){
     const k=penalty[0]??e.diagnostic?.[0]??pending[0]?.[0]??shown[0]??(!credit.length?target:null)
-    if(k&&e.format==='reply'&&!penalty.length&&!pending.length&&!credit.length&&!shown.length){
+    if(k&&e.format==='reply'&&!penalty.length&&!pending.length&&!credit.length&&
+        !e.diagnostic?.length&&!e.supported?.length&&shown.length<e.skills.length){
       s.follow={kind:'clarify',key:target,context,object:e.object,other:e.other}
     }else if(k&&e.format==='reply'){
       s.follow={kind:'contrast',key:k,goal:target,context,object:e.object,other:e.other}
@@ -101,10 +115,14 @@ export function submit(s,t,o,id,day){
     ...(['recognition','choice'].includes(t.format)?t.skills:[]),
     ...t.skills.filter(k=>s.exposure[k]===day)])
   const diagnostic=supplied.filter(k=>t.skills.includes(k)&&o.evidence?.[k]==='miss')
-  const e={id,day,diagnostic,exposed:t.exposed,focusBefore:s.focus?structuredClone(s.focus):undefined,endFocus:s.focus?.targets.at(-1)===t.target,target:t.target,scope:t.scope??'guided',context:t.context,object:t.object,other:t.other,
+  // Help may have been viewed and abandoned. Save its effect on this
+  // attempt so a replay cannot turn a near echo into delayed transfer.
+  const recent=t.skills.filter(k=>s.exposure[k]!=null&&day-s.exposure[k]<7)
+  const supportedByModel=t.redirected&&s.reveals?.[JSON.stringify([t.redirected,t.context])]===day
+  const e={id,day,diagnostic,supportedByModel,redirected:t.redirected,recent:recent.length?recent:undefined,exposed:t.exposed,focusBefore:s.focus?structuredClone(s.focus):undefined,endFocus:s.focus?.targets.at(-1)===t.target,target:t.target,scope:t.scope??'guided',context:t.context,object:t.object,other:t.other,
     format:t.format,production:['reply','sentence'].includes(t.format),lane:t.lane,
     returnTo:t.returnTo,new:t.new,position:t.position,message:o.message,delay:o.delay,
-    skills:t.skills,supplied,...result({...t,supplied},o)}
+    skills:t.skills,supplied,...result({...t,supplied,supportedByModel},o)}
   project(s,e)
   return e
 }
@@ -114,10 +132,11 @@ export function restore(json){
   const s=start(raw.options)
   for(const e of raw.log)if(!s.seen['#'+e.id])project(s,e)
   for(const [k,d] of Object.entries(raw.exposure??{}))s.exposure[k]=Math.max(d,s.exposure[k]??0)
+  s.reveals=raw.reveals
   s.focus=raw.focus
   return s
 }
-export const save=s=>JSON.stringify({v:s.v,options:s.options,log:s.log,focus:s.focus,exposure:s.exposure})
+export const save=s=>JSON.stringify({v:s.v,options:s.options,log:s.log,focus:s.focus,exposure:s.exposure,reveals:s.reveals})
 export function revise(s,id,observation){
   const raw=JSON.parse(save(s))
   const i=raw.log.findIndex(e=>e.id===id)
@@ -125,14 +144,18 @@ export function revise(s,id,observation){
   if(observation){
     const event=raw.log[i]
     event.supplied=unique([...event.supplied,...event.shown,...observation.help??[]])
+    delete event.supported
     Object.assign(event,result(event,observation),{message:observation.message,diagnostic:[]})
     // Reproject subsequent same-day echoes if a correction adds a disclosure.
     for(const later of raw.log.slice(i+1)){
-      if(later.day!==event.day)break
+      if(later.day-event.day>=7)break
       const masked=later.skills.filter(k=>event.shown.includes(k))
+      if(masked.length)later.recent=unique([...(later.recent??[]),...masked])
+      if(later.day!==event.day)continue
       later.shown=unique([...later.shown,...masked])
       later.supplied=unique([...later.supplied,...masked])
       for(const field of ['credit','penalty'])later[field]=later[field].filter(k=>!masked.includes(k))
+      if(later.supported)later.supported=later.supported.filter(k=>!masked.includes(k))
       later.pending=later.pending.filter(([k])=>!masked.includes(k))
     }
   }
@@ -165,6 +188,8 @@ export function request(bank,s,k,lane,day,{hard=false,soft=false,links}={}){
       {new:true,model:[related?'Compare avec '+peer.basic.models[0]+'.':'',tip,basic.cue.replace('___',basic.models[0]),basic.format==='gap'?'':basic.models[0],row.example].filter(Boolean).join(' · '),
        exposed:related?[...row.incidental??[],near]:row.incidental,bridge:related?near:undefined,supplied:[k],help:[k]})
   }
+  if(m.redirectDay!=null&&lane!=='focus')
+    return decorate(basic,lane,'Essaie aussi ce mot du même thème.')
   const offer=m.struggle>=2&&s.options.help!=='off'
   const extra=offer?{offer:tip}:{}
   if(lane==='contrast'||soft||m.diagnostic){
@@ -179,11 +204,20 @@ export function request(bank,s,k,lane,day,{hard=false,soft=false,links}={}){
   }
   const ready=t=>t.skills.every(x=>x===k||s.memory[x]?.hits)
   const candidates=full.filter(ready)
+  // A single persistent gap must not suppress every combined reply.
+  if(!candidates.length&&m.hits&&s.options.help!=='off'&&s.options.scaffold!==false&&
+    lane!=='focus'&&lane!=='transfer'&&row.type==='construction'){
+    for(const t of full){
+      const missing=t.skills.filter(x=>x!==k&&!s.memory[x]?.hits)
+      if(missing.length>2||missing.some(x=>!bank.byKey.has(x)||!s.memory[x]?.taught))continue
+      candidates.push(scaffold(bank,t,missing))
+    }
+  }
   const advanced=hard||lane==='transfer'||(m.hits&&(!m.issue||lane==='due'&&m.struggle<2))
   if(advanced&&candidates.length){
     const novel=candidates.filter(t=>!m.used.includes(t.context))
     let t=changed(novel.length?novel:candidates,m)
-    if(lane!=='focus'&&(lane==='transfer'||t.open&&m.hits||t.fact&&m.productionDay!=null&&day-m.lastDay>=7)){
+    if(!t.assisted&&lane!=='focus'&&(lane==='transfer'||t.open&&m.hits||t.fact&&m.productionDay!=null&&day-m.lastDay>=7)){
       if(t.format==='reply')t={...t,open:true,
         cue:(t.theme?'Thème · '+t.theme+'. ':'')+'Réponds avec tes mots.'}
     }
@@ -226,10 +260,10 @@ export function next(bank,s,day,options={}){
     (disperse&&s.memory[k].due===s.memory[other].due&&bank.tie.get(k)<bank.tie.get(other))
   for(const k of Object.keys(s.memory)){
     const m=s.memory[k]
-    if(!byKey.has(k)||m.lastDay===day)continue
+    if(!byKey.has(k)||m.lastDay===day||m.redirectDay===day)continue
     if(protect&&m.awaiting&&(!first||m.lastDay<s.memory[first].lastDay))first=k
     if(m.due<=day&&earlier(k,due))due=k
-    if(reserve&&m.productionDay!=null&&day-m.lastDay>=7&&m.due<=day&&!m.issue&&
+    if(reserve&&m.redirectDay==null&&m.productionDay!=null&&day-(s.exposure[k]??-Infinity)>=7&&day-m.lastDay>=7&&m.due<=day&&!m.issue&&
         earlier(k,challenge)&&
         byKey.get(k).full.some(t=>t.format==='reply'&&!m.used.includes(t.context)&&t.skills.every(x=>s.memory[x]?.hits)))challenge=k
     if(m.issue&&(!reserve||m.issue==='miss'&&m.struggle<=2)&&day-m.lastDay<=2&&(!repair||m.lastDay<s.memory[repair].lastDay))repair=k

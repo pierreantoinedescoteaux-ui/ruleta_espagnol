@@ -3,6 +3,7 @@ import {readFileSync,existsSync,writeFileSync,renameSync} from 'node:fs'
 import {createInterface} from 'node:readline'
 import {catalog} from './catalog.mjs'
 import {course} from './tasks.mjs'
+import {present,disclose} from './present.mjs'
 import {mission} from './mission.mjs'
 import {indexAnswers,interpret} from './conversation.mjs'
 import {start,next,focus,back,restore,save,submit,revise} from './tutor.mjs'
@@ -35,9 +36,7 @@ function show(t){
   if(t.offer)console.log('Un indice est disponible avec /indice.')
   if(help.includes('full'))console.log('Modèle consulté.',t.models[0])
   else if(help.length)console.log('Indice',bank.byKey.get(t.target)?.tip)
-  // Display can be abandoned before submit. Save disclosure, not an attempt.
-  for(const k of new Set([...(t.exposed??[]),...t.supplied,
-    ...(help.includes('full')?t.skills:help)]))s.exposure[k]=day
+  present(bank,s,t,day,help)
   persist()
   console.log(t.new?'Entrée pour essayer sans modèle.':'Ta réponse en espagnol')
 }
@@ -70,7 +69,7 @@ for await(const line of createInterface({input:process.stdin})){
       const problem=e.penalty[0]??e.diagnostic[0]
       const feedback=problem?bank.byKey.get(problem)?.tip:
         e.message==='met'?'Message compris.':'Je ne peux pas vérifier cette réponse.'
-      if(problem)s.exposure[problem]=day
+      if(problem)disclose(bank,s,day,[problem],feedback)
       console.log(feedback??'Revois la forme.',e.shown.length?'À revoir sans aide.':'')
     }
     if(!challenge||t.lane==='mission'||t.lane==='transfer')active=undefined

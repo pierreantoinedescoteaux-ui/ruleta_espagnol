@@ -233,6 +233,9 @@ export function course(cards=[],extras=[],discover=infer){
   const lexicon=new Map()
   let longest=0
   for(const row of byKey.values()){
+    // Grammar evidence needs aligned decisions. A surface like me, que or
+    // hace can play several unrelated roles. Keep exact verb forms indexed.
+    if(row.type==='construction')continue
     const labels=row.card?[row.card.es,row.card.es.replace(/^(el|la|los|las|un|una) /,'')]:
       row.gaps.map(q=>q.models[0])
     for(const label of labels){

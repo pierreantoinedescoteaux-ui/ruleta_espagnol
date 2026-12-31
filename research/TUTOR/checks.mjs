@@ -147,3 +147,78 @@ for(let i=0;i<20;i++){
 assert.ok(whole)
 const recognise=attempt(start(),{...rain,format:'choice'},1)
 assert.deepEqual(recognise.credit,[])
+
+// A hidden missing prerequisite used to suppress every magazine assignment.
+// Teach it once. An assisted combination must leave it due and unearned.
+const pairBank=course([{key:'lens',es:'la lente',fr:'la lentille',topics:['Optique'],pos:'Nom'},
+  {key:'stones',es:'las piedras',fr:'les pierres',topics:['Minéraux'],pos:'Nom'}])
+const supported=start()
+for(const k of ['number','plan','condition','gustar-past','lens','stones'])
+  attempt(supported,pairBank.byKey.get(k).basic,1)
+for(const k of ['lens','stones'])attempt(supported,pairBank.byKey.get(k).full[0],1)
+attempt(supported,request(pairBank,supported,'comparison','new',1),1)
+const blocked=restore(save(supported))
+blocked.options.help='off'
+assert.ok(!request(pairBank,blocked,'lens','transfer',9).assisted)
+const join=request(pairBank,supported,'lens','transfer',9)
+assert.equal(join.context,'chronique')
+assert.deepEqual(join.supplied,['comparison'])
+const assisted=attempt(supported,join,9)
+assert.ok(!assisted.credit.includes('comparison')&&assisted.credit.includes('lens'))
+const retry=next(pairBank,supported,9)
+assert.equal(retry.target,'comparison')
+assert.ok(!attempt(supported,retry,9).credit.length)
+assert.equal(supported.memory.comparison.hits,0)
+const rejoin=next(pairBank,supported,9)
+assert.ok(!attempt(supported,rejoin,9).credit.includes('comparison'))
+const naked=request(pairBank,supported,'comparison','due',10)
+assert.ok(!naked.supplied.length)
+assert.ok(attempt(supported,naked,10).credit.includes('comparison'))
+
+// Same open clothing question. Accept an unusual choice, but do not turn
+// a repeated rain condition into evidence of independent use in the cold.
+const history=prior(rain)
+attempt(history,rain,1)
+const coat=bank.replies[1]
+const [choice,meaning]=interpret(index,coat,dress.models[1])
+assert.equal(choice.object,'el vestido')
+assert.equal(choice.context,'rain')
+assert.equal(meaning.message,'met')
+assert.ok(submit(history,choice,meaning,'odd',10).credit.includes('pronoun'))
+assert.equal(history.memory.number.transfers,undefined)
+const [actualCold,response]=interpret(index,coat,coat.models[1])
+submit(history,actualCold,response,'new',20)
+assert.equal(history.memory.number.transfers,1)
+assert.equal(interpret(index,rain,dress.models[1])[1].message,'unknown')
+const [sheets,paper]=bank.replies.slice(4,6)
+const [different,read]=interpret(index,{...sheets,target:'past'},paper.models[0])
+assert.equal(different.target,'past')
+assert.equal(different.context,paper.context)
+assert.equal(read.message,'met')
+
+// Inconclusive first attempt, including after a partial scaffold. Retrying
+// a now familiar fixed exchange cannot certify transfer on any participant.
+for(const [group,x,y] of [
+  [bank,'["los tenis de correr","les chaussures de course"]','["la tienda","le magasin"]'],
+  [pairBank,'lens','stones']
+]){
+  const state=start()
+  for(const k of [x,y])attempt(state,group.byKey.get(k).full.find(t=>t.fact),1)
+  for(const k of ['condition','comparison','plan','gustar-past'])
+    attempt(state,request(group,state,k,['condition','comparison'].includes(k)?'new':'due',1),1)
+  const q=request(group,state,x,'transfer',9)
+  assert.equal(q.assisted,true)
+  const before=state.memory[y].attempts
+  const event=attempt(state,q,9,'Ayer me gustó la tienda, pero mañana voy a escribir sobre mi familia.')
+  assert.deepEqual([event.credit,event.penalty],[[],[]])
+  assert.equal(state.memory[y].attempts,before)
+  const restored=restore(save(state))
+  const response=next(group,restored,9)
+  assert.equal(response.lane,'return')
+  assert.equal(response.context,'chronique')
+  const e=attempt(restored,response,9)
+  for(const k of [x,y,'number']){
+    assert.ok(e.credit.includes(k))
+    assert.equal(restored.memory[k].transfers,undefined)
+  }
+}
