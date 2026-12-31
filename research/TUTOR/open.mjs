@@ -40,7 +40,22 @@ export function indexParts(bank){
       heads.set((art==='el'?'los':'las')+' '+head+suffix,true)
     }
   }
-  return {nouns,heads,activities,durations}
+  const mentions=new Map()
+  let width=0
+  function add(x,k){
+    width=Math.max(width,x.split(' ').length)
+    mentions.set(x,mentions.has(x)&&mentions.get(x)!==k?null:k)
+  }
+  for(const row of bank.byKey.values()){
+    if(!row.card)continue
+    const x=norm(row.card.es)
+    if(!/^(el|la|los|las) /.test(x))continue
+    const k=row.basic.format==='recall'&&!row.basic.supplied.length?row.key:null
+    add(x,k)
+    const m=x.match(/^(el|la) ([a-záéíóúñ]+[aeioulrnd])$/u)
+    if(m)add((m[1]==='el'?'los ':'las ')+m[2]+(/[aeiou]$/.test(m[2])?'s':'es'),k)
+  }
+  return {nouns,heads,activities,durations,mentions,width}
 }
 
 function intent(parts,t,text){
@@ -118,4 +133,23 @@ export function openReading(parts,t,answer){
     return narrative(parts,t,norm(first))
   }
   if(t.skills.length===1)return intent(parts,t,text)
+}
+
+// Suggest a separate lexical check on an otherwise unresolved open
+// response. Inflection is a search hint, never an interpretation.
+export function suggest(parts,answer){
+  if(!parts?.mentions||answer.length>280)return
+  const words=norm(answer).split(' ')
+  const matches=new Set()
+  for(let i=0;i<words.length;i++){
+    if(!/^(?:el|la|las|los)$/.test(words[i]))continue
+    let found
+    for(let j=i+2;j<=Math.min(i+parts.width,words.length);j++){
+      const phrase=words.slice(i,j).join(' ')
+      if(parts.mentions.has(phrase))found=parts.mentions.get(phrase)
+    }
+    if(!found)return
+    matches.add(found)
+  }
+  if(matches.size===1)return matches.values().next().value
 }

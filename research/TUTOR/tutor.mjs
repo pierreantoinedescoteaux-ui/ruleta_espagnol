@@ -103,7 +103,10 @@ function project(s,e){
   if(e.returnTo)s.follow={kind:'return',...e.returnTo,reference:e.reference}
   else if(e.lane!=='return'){
     const k=penalty[0]??e.diagnostic?.[0]??pending.find(([,v])=>v==='bypassed')?.[0]??pending[0]?.[0]??shown[0]??(!credit.length?target:null)
-    if(k&&e.format==='reply'&&!penalty.length&&!pending.length&&!credit.length&&
+    if(e.check&&e.format==='reply'&&!penalty.length&&!e.diagnostic?.length&&!shown.length&&
+       !pending.length&&!e.supportedByModel){
+      s.follow={kind:'meaning',key:e.check,day}
+    }else if(k&&e.format==='reply'&&!penalty.length&&!pending.length&&!credit.length&&
         !e.diagnostic?.length&&!e.supported?.length&&shown.length<e.skills.length){
       s.follow={kind:'clarify',key:target,context,object:e.object,other:e.other}
     }else if(e.unbound?.includes(k)&&pending.some(([x])=>x===k)){
@@ -135,6 +138,7 @@ export function submit(s,t,o,id,day){
   const supportedByModel=o.fullModel||s.reveals?.[invitationId(t)]===day||undefined
   const production=['reply','sentence'].includes(t.format)
   const e={id,day,diagnostic,supportedByModel,redirected:t.redirected,recent:recent.length?recent:undefined,exposed:t.exposed,focusBefore:s.focus?structuredClone(s.focus):undefined,endFocus:s.focus?.targets.at(-1)===t.target,target:t.target,scope:t.scope??'guided',context:t.context,object:t.object,other:t.other,
+    check:t.open&&typeof o.check==='string'?o.check:undefined,
     clarification:['referent','complement'].includes(o.clarification)?o.clarification:undefined,
     reference:t.clarify&&['action','objects'].includes(o.reference)?o.reference:undefined,
     identity:t.identity,format:t.format,production,lane:t.lane,
@@ -301,6 +305,12 @@ export function next(bank,s,day,options={}){
   if(s.resume&&!s.follow&&i<path.length)return fresh()
   const f=s.follow
   if(f&&byKey.has(f.key)){
+    if(f.kind==='meaning'){
+      // No mastery from echoing a word just used in an unresolved reply.
+      const basic=byKey.get(f.key).basic
+      return decorate(basic,'contrast','Vérifions un sens possible.',{
+        supplied:day===f.day?[f.key]:basic.supplied})
+    }
     if(f.kind==='return'||f.kind==='clarify'){
       const r=f.other?column(bank,f.key,f.other):byKey.get(f.key).full.find(t=>t.context===f.context&&t.object===f.object&&(!f.identity||t.identity===f.identity))
       if(r&&f.kind==='clarify')return decorate(r,'return','Je ne peux pas vérifier cette réponse. Reformule ou passe.')

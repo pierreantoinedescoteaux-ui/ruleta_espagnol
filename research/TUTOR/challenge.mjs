@@ -51,6 +51,19 @@ const predictions=load(questions).map(({answer})=>{
   const s=start()
   const [t,o]=interpret(index,{...open,open:true},answer)
   const e=submit(s,t,o,'reply',170)
-  return {answer,credit:e.credit,penalty:e.penalty,pending:e.pending,next:next(bank,s,170)?.target}
+  const immediate=next(bank,s,170)
+  const details={answer,credit:e.credit,penalty:e.penalty,pending:e.pending,next:immediate?.target}
+  if(s.follow?.kind==='meaning'){
+    const check=(day,help=[])=>{
+      const p=restore(save(s)),q=next(bank,p,day)
+      present(bank,p,q,day,help)
+      const [,reading]=interpret(index,q,q.models[0],help)
+      return submit(p,q,reading,'separate',day).credit
+    }
+    if(check(170).length||check(171,['full']).length||!check(171).includes(immediate.target))
+      throw Error('Diagnostic exposure or unobservable question')
+    details.check=immediate.cue
+  }
+  return details
 })
 console.log(JSON.stringify({pairs,predictions},null,1))

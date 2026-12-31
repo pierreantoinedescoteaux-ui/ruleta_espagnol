@@ -1,5 +1,5 @@
 import {surface} from './novelty.mjs'
-import {indexParts,openReading} from './open.mjs'
+import {indexParts,openReading,suggest} from './open.mjs'
 // A low-dependency alternative to themed action selection. Almost any referent
 // can be the subject of an article or a detail someone liked in an illustration.
 import {norm,task,observe} from './contract.mjs'
@@ -123,7 +123,8 @@ export function interpret(index,t,answer,help=[]){
     if(!keyed&&observe(t,answer).member>=0)return [{...t,invitation},observe(t,answer,help)]
     const reading=!exact?openReading(index.parts,t,answer):undefined
     const option=exact??reading?.task
-    if(!option)return [{...t,invitation},keyed?{message:'unknown',evidence:{},help}:observe(t,answer,help)]
+    const check=!help.length&&t.fact?.noun&&!option?.fact?suggest(index.parts,answer):undefined
+    if(!option)return [{...t,invitation},keyed?{message:'unknown',evidence:{},help,check}:observe(t,answer,help)]
     const match=t.role&&option.skills.includes(t.target)?{...option,target:t.target}:option
     const disclosed=help.includes('full')?t.skills:help.filter(k=>t.skills.includes(k))
     // A displayed complete answer prevents independent scoring on this
@@ -136,6 +137,7 @@ export function interpret(index,t,answer,help=[]){
     const grounded=t.target===match.target&&t.anchor===t.target&&
       t.cue.includes(match.fact?.fr)
     const unbound=match.fact?.noun&&!grounded?[match.target]:undefined
+    if(check)o.check=check
     if(unbound&&o.message==='met')o.message='unknown'
     if(full)o.fullModel=true
     if(full)for(const k of match.skills){
