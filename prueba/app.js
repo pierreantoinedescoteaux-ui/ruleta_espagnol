@@ -1,4 +1,4 @@
-import { read, fills, split, joined, kept, readBoxes } from './reader.js';
+import { read, fills, split, joined, readBoxes } from './reader.js';
 import { store, cafe, skills } from './scenes.js';
 import { proof, status, weak, turnsFor, detour, order } from './path.js';
 
@@ -23,8 +23,8 @@ function el(tag, props = {}, ...kids) {
 }
 const go = (text, fn, cls = 'go') => el('button', { type: 'button', className: cls, textContent: text, onclick: fn });
 function icon(kind) {
-  const paths = { ok: 'M8 14.5l4 4 8-9', miss: 'M9.500 9.500l9 9m0-9l-9 9', other: 'M8 14h12m-5-5l5 5-5 5', help: 'M8 14h12' };
-  const fill = { ok: 'var(--teal)', miss: 'var(--berry)', other: 'var(--teal)', help: 'var(--mute)' }[kind];
+  const paths = { ok: 'M8 14.5l4 4 8-9', miss: 'M9.500 9.500l9 9m0-9l-9 9', other: 'M8 14h12m-5-5l5 5-5 5', help: 'M8 14h12', ask: 'M10.5 11.5a3.500 3.500 0 1 1 5 3.200c-1 .5-1.500 1-1.500 2.300m0 3v.2' };
+  const fill = { ok: 'var(--teal)', miss: 'var(--berry)', other: 'var(--teal)', help: 'var(--mute)', ask: 'var(--mute)' }[kind];
   const box = el('span', { ariaHidden: 'true' });
   box.innerHTML = `<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="${fill}"/><path d="${paths[kind]}" fill="none" stroke="var(--bg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   return box;
@@ -64,9 +64,9 @@ function to(step, more = {}) { Object.assign(s, { step, draft: '', gaps: null, b
 function answer(text, values) {
   const t = turn(), r = values ? readBoxes(t, values) : read(t, text);
   if (r.status === 'empty') return $('reply').focus();
-  if (!values && (r.status === 'unsure' || Object.values(r.skills).includes('unread'))) {
+  if (!values && r.status === 'unsure') {
     s.log.push({ day: s.day, id: t.id, text: text.trim(), status: 'unsure' });  // no evidence either way
-    Object.assign(s, { boxed: true, tried: text.trim(), gaps: kept(t, r) }); save(); return draw(true);
+    Object.assign(s, { boxed: true, tried: text.trim(), gaps: null }); save(); return draw(true);
   }
   const helped = s.help;
   const entry = { day: s.day, id: t.id, text: text.trim(), boxes: !!values, status: r.status, help: helped, proof: r.status === 'read' ? proof(t, r, helped, s.log, s.day) : null };
@@ -133,14 +133,15 @@ const screens = {
           go(free ? 'Avec cases' : 'Sans cases', () => { s.boxed = free; if (s.tried) s.draft = s.tried; s.tried = null; save(); draw(true); }, 'soft')))];
   },
   result: () => {
-    const t = turn(), { read: r, text, help } = s.last, list = r.errors ?? [];
+    const t = turn(), { read: r, text, help } = s.last, list = r.errors ?? [], ask = r.checks ?? [];
     const mine = text && el('div', { className: 'mine', textContent: text, lang: 'es' });
     const other = Object.values(r.skills).includes('other');
-    const title = r.status === 'shown' ? 'La réponse' : list.length ? `${list.length} erreur${list.length > 1 ? 's' : ''}` : '¡Eso es!';
-    const rows = list.map(([said, right, why]) => el('li', {}, icon('miss'), el('div', {}, el('b', { lang: 'es' }, ...(said ? [el('s', { textContent: said }), ' → '] : ['+ ']), right), why && el('small', { textContent: why }))));
+    const title = r.status === 'shown' ? 'La réponse' : list.length ? `${list.length} erreur${list.length > 1 ? 's' : ''}` : ask.length ? 'Autre sens ?' : '¡Eso es!';
+    const row = kind => ([said, right, why]) => el('li', {}, icon(kind), el('div', {}, el('b', { lang: 'es' }, ...(said ? [el(kind === 'miss' ? 's' : 'span', { textContent: said }), ' → '] : ['+ ']), right), why && el('small', { textContent: why })));
+    const rows = [...list.map(row('miss')), ...ask.map(row('ask'))];
     const fixed = rows.length || r.status === 'shown';
     return [mine, el('h2', { textContent: title }), rows.length && el('ul', { className: 'got' }, ...rows),
-      (fixed || other) && el('div', { className: 'model' }, !fixed && el('span', { textContent: 'On dit aussi' }), el('p', { lang: 'es' }, ...lit(t.model, list.map(e => e[1])))),
+      (fixed || other) && el('div', { className: 'model' }, !fixed && el('span', { textContent: 'On dit aussi' }), el('p', { lang: 'es' }, ...lit(t.model, rows.length ? [...list, ...ask].map(e => e[1]) : []))),
       r.notes.length && !fixed && el('p', { className: 'soft', textContent: `Accent : ${r.notes.join(', ')}` }),
       go(detour(r, help, t, s.day) ? 'Pratiquer' : 'Continuer', after, 'go push')];
   },
@@ -176,7 +177,8 @@ const screens = {
       catch { copied.textContent = report; copied.style.whiteSpace = 'pre-wrap'; copied.style.userSelect = 'text'; }
     };
     return [el('h2', { textContent: 'Résultat' }), table(),
-      el('div', { className: 'push' }, go('Copier mes réponses', copy), copied, el('div', { className: 'row' }, go('Recommencer à zéro', restart, 'soft')))];
+      el('div', { className: 'push' }, go('Copier mes réponses', copy), copied, el('div', { className: 'row' }, go('Recommencer à zéro', restart, 'soft'))),
+      el('p', { className: 'soft' }, 'Sens des mots : ', el('a', { href: 'https://fr.wiktionary.org/', target: '_blank', rel: 'noopener', textContent: 'Wiktionnaire' }), ', CC BY-SA 4.0')];
   },
 };
 function table() {
@@ -209,6 +211,6 @@ function draw(moved) {
 
 // A new version of a hosted preview reloads the page. Keep the place.
 const hot = window.claude?.hot;
-const start = kept => { s = (kept?.v === 1 && kept) || load() || fresh(); if (s.step === 'result' && s.last?.text) s.last.read = s.last.values ? readBoxes(turn(), s.last.values) : read(turn(), s.last.text); if (s.step === 'result' && (s.last?.read?.status === 'unsure' || Object.values(s.last?.read?.skills ?? {}).includes('unread'))) Object.assign(s, { step: 'ask', boxed: true, tried: s.last.text, gaps: kept(turn(), s.last.read) }); try { draw(); } catch { restart(); } };
+const start = kept => { s = (kept?.v === 1 && kept) || load() || fresh(); if (s.step === 'result' && s.last?.text) s.last.read = s.last.values ? readBoxes(turn(), s.last.values) : read(turn(), s.last.text); if (s.step === 'result' && s.last?.read?.status === 'unsure') Object.assign(s, { step: 'ask', boxed: true, tried: s.last.text, gaps: null }); try { draw(); } catch { restart(); } };
 hot?.snapshot?.(() => s);
 if (hot?.ready) hot.ready(start); else start(hot?.data);

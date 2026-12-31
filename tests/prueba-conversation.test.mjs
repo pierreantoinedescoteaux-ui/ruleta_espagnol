@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { read, fills, split, joined, kept, readBoxes } from '../prueba/reader.js';
+import { read, fills, split, joined, readBoxes } from '../prueba/reader.js';
 import { store, cafe, drills } from '../prueba/scenes.js';
 import { proof, turnsFor, detour, status, weak } from '../prueba/path.js';
 
@@ -16,7 +16,7 @@ plan|voy a poner los botas rojo|ponerse=miss color=miss ~las botas
 plan|Voy a llevar las botas rojas|ponerse=other color=ok
 plan|Las botas rojas|ponerse=other
 plan|No me voy a poner las botas rojas|unsure
-plan|Me voy a poner las botas negras|unsure
+plan|Me voy a poner las botas negras|ponerse=ok color=check ~negras = noir
 plan|Me voy a poner un vestido|unsure
 plan|Camila se va a poner las botas rojas|unsure
 plan|rojas botas las poner voy|ponerse=miss color=ok
@@ -32,7 +32,7 @@ why|gustan más las rojas|gustar=miss color=ok
 why|Prefiero las rojas|gustar=other
 why|Son más bonitas|gustar=other
 why|No me gustan las rojas|unsure
-why|Me gustan más las negras|unsure
+why|Me gustan más las negras|gustar=ok color=check ~negras = noir
 fit|Sí, y me quedan muy bien|quedar=ok
 fit|Sí, me quedan perfectas|quedar=ok
 fit|Sí, me queda muy bien|quedar=miss
@@ -46,27 +46,27 @@ when|Los compré ayer|pasado=ok ~las
 when|Las he comprado ayer|pasado=miss
 when|las compró ayer|pasado=miss
 when|Ayer|pasado=other
-when|Las compré hoy|unsure
+when|Las compré hoy|pasado=ok ~aujourd
 whole|Si mañana llueve, me voy a poner las botas rojas que compré ayer porque me gustan más que las negras.|ponerse=ok color=ok pasado=ok gustar=ok
 whole|Si llueve mañana, voy a ponerme las botas rojas que compré ayer, porque me gustan más que las negras|ponerse=ok color=ok pasado=ok gustar=ok
 whole|Me voy a poner las botas rojas que compré ayer si llueve porque me gustan más que las negras|ponerse=ok color=ok pasado=ok gustar=ok
-whole|Mañana si llueve me voy a poner las botas rojas que compré ayer porque las prefiero|ponerse=ok color=ok pasado=ok
+whole|Mañana si llueve me voy a poner las botas rojas que compré ayer porque las prefiero|ponerse=ok color=ok pasado=ok gustar=other
 whole|si mañana llueve voy a poner las botas rojos que compré ayer porque me gusta más que las negras|ponerse=miss color=miss pasado=ok gustar=miss
-whole|Si llueve me voy a poner las botas rojas|ponerse=ok color=ok
-whole|Si lloverá mañana, me voy a poner las botas rojas que compré ayer porque me gustan más que las negras|ponerse=ok color=ok pasado=ok gustar=ok ~si llueve
+whole|Si llueve me voy a poner las botas rojas|ponerse=ok color=ok ~que compré ayer
+whole|Si lloverá mañana, me voy a poner las botas rojas que compré ayer porque me gustan más que las negras|ponerse=ok color=ok pasado=ok gustar=ok ~llueve
 juice|Me gustan mucho los jugos de mango|gustar=ok
 juice|Porque me encantan los jugos de mango|gustar=ok
 juice|Los jugos de mango me gustan mucho|gustar=ok
 juice|me gusta mucho los jugos de mango|gustar=miss
 juice|Me gusta mucho el jugo de mango|gustar=other
-juice|Me gustan mucho las empanadas|unsure
+juice|Me gustan mucho las empanadas|gustar=ok ~empanadas
 jacket|Sí, la compré ayer y me queda muy bien|pasado=ok quedar=ok
 jacket|Sí, la compré ayer. Me queda super bien.|pasado=ok quedar=ok
 jacket|sí la compré ayer y me quedan muy bien|pasado=ok quedar=miss
-jacket|Sí, la compré ayer|pasado=ok
+jacket|Sí, la compré ayer|pasado=ok ~y me queda
 gloves|Me voy a poner los guantes negros|ponerse=ok color=ok
 gloves|voy a poner los guantes negras|ponerse=miss color=miss
-gloves|Me voy a quitar los guantes negros|ponerse=unread color=ok
+gloves|Me voy a quitar los guantes negros|ponerse=check color=ok ~quitar
 x-gustar|Sí, me gustan mucho estas canciones|gustar=ok
 x-gustar|si, me gusta mucho estas canciones|gustar=miss
 x-ponerse|Entonces me voy a poner las gafas|ponerse=ok
@@ -89,7 +89,7 @@ for (const row of cases) {
   const [id, text, want] = row.split('|'), [facts, note] = want.split(' ~');
   const r = read(all[id], text);
   const got = r.status === 'unsure' ? 'unsure' : Object.entries(r.skills).map(([k, v]) => `${k}=${v}`).sort().join(' ');
-  const said = [...r.notes, ...(r.also ?? []).flat()].join(' ');
+  const said = [...r.notes, ...(r.checks ?? []).flat(), ...(r.errors ?? []).filter(e => !Object.values(r.fixes).some(f => f[1] === e[1])).flat()].join(' ');
   const goal = facts.split(' ').sort().join(' ');
   if (got !== goal || (note && !said.includes(note)) || (!note && said)) { bad++; console.log(`${id} | ${text}\n   want ${want}\n   got  ${got} ${said}`); }
 }
@@ -226,10 +226,10 @@ for (const row of fresh) {
   const [kind, id, want, text] = row.split('|'), r = read(all[id], text);
   const named = Object.keys(r.fixes).sort().join(' ');
   if (kind === 'B') assert.equal(named, want.split(' ').sort().join(' '), row);
-  else assert(!Object.values(r.skills).includes('miss') && !r.also?.length, row);
+  else assert(!Object.values(r.skills).includes('miss') && !r.errors.length, row);
 }
 const rain = read(all.whole, broken.find(r => r.includes('si llover')).split('|')[1]);
-assert.deepEqual(rain.also.map(a => a.slice(0, 2)), [['si llover', 'si llueve']]);
+assert.deepEqual(rain.errors.map(e => e[1]), ['llueve', 'me voy a poner', 'compré', 'me gustan']);
 assert.deepEqual(rain.fixes, { ponerse: ['voy a poner', 'me voy a poner'], pasado: ['comprar', 'compré'], gustar: ['me gusta', 'me gustan'] });
 // What the screen lists: every mistake once, the small missing word included.
 const list = (id, text) => read(all[id], text).errors.map(e => `${e[0]}>${e[1]}`).join(' ');
@@ -241,7 +241,7 @@ assert.equal(list('when', 'las compré ayer'), '');
 assert.equal(list('plan', 'voy poner los botas roja'), 'voy poner>me voy a poner los>las roja>rojas');
 assert.equal(list('jacket', 'si compro ayer y me queda bien'), '>la compro>compré');
 assert.equal(list('whole', 'si llueve me voy a poner las botas rojas'), '>que compré ayer >porque me gustan más');
-assert.deepEqual(proof(all.plan, read(all.plan, 'debo ponerme las botas rojas'), null), { color: 'solo' });
+assert.deepEqual(proof(all.plan, read(all.plan, 'debo ponerme las botas rojas'), null), { ponerse: 'other', color: 'solo' });
 
 // Every model must pass its own turn with nothing left out.
 for (const t of Object.values(all)) {
@@ -330,13 +330,143 @@ trap|x-pasado|bien, peleé con ella ayer
 trap|x-pasado|bien, comí con ella ayer`.trim().split('\n');
 for (const row of meant) {
   const [kind, id, text] = row.split('|'), r = read(all[id], text), values = Object.values(r.skills);
-  const boxes = r.status === 'unsure' || values.includes('unread');
+  const boxes = r.status === 'unsure' || r.checks.length > 0;
   if (kind === 'fine') assert(boxes || !r.errors.length, row);
-  else if (kind === 'err') assert(r.errors.length && !boxes, row);
+  else if (kind === 'err') assert(r.errors.length && r.status === 'read', row);
   else assert(boxes, row);
 }
 assert.equal(list('why', 'las rojas me fascina'), 'me fascina>me fascinan');
-assert.equal(list('when', 'las consiguió ayer'), 'consiguio>conseguí');
+assert.equal(list('when', 'las consiguió ayer'), 'consiguió>conseguí');
+
+// Spelling, wrong form, both, a missing word, or another word.
+// B: exactly these corrections. G: correct Spanish. W: another meaning, never
+// called an error and never credited as the expected one.
+const mixed = `
+B|plan|me boy a poner las botas rojas|me voy a poner
+B|plan|me voy a ponner las botas rojas|me voy a poner
+B|plan|me voy a poner las votas rojas|botas
+B|plan|me voy a poner los botas rojos|las rojas
+B|plan|yo mettre las botas rouges|me voy a poner rojas
+B|plan|voy usar las botas rojas mañana|voy a usar
+B|plan|me voy a poner las botas|rojas
+B|plan|me pondrás las botas rojas|me voy a poner
+B|plan|las botas rojas yo me poner|me voy a poner
+B|why|me gustán mas los rojos|las rojas
+B|why|me gutan mas las rojas|me gustan
+B|why|me encanta mas las rojas|me encantan
+B|why|me gustan mas rojas|las
+B|why|me gustas las rojas|me gustan
+B|why|mas las rojas|me gustan
+B|fit|si, me cuedan muy bien|me quedan
+B|fit|me quedaste muy bien|me quedan
+B|fit|si muy bien quedan|me quedan
+B|when|las conpre ayer|compré
+B|when|las comprado ayer|compré
+B|when|lo compré ayer|las
+B|when|compraste ayer|las compré
+B|when|yo las e comprado ayer|compré
+B|when|ayer las compramos|compré
+B|whole|si llueve me voy a poner las botas rojas que compriaste ayer porque me gusta mas que las negras|compré me gustan
+B|whole|mañana si llueva yo pongo las botas rojas que las compré ayer porque me gustan mas|llueve me voy a poner
+B|whole|voy a poner mis botas rojas que he comprado ayer si llueve porque me encanta|me voy a poner compré me encantan
+B|whole|si lluve mañana me voy a poner las botas rojas que compré ayer|llueve porque me gustan más
+B|juice|me gustan mucho las jugos de mango|los
+B|juice|mi gusta mucho los jugos de mango|me gustan
+B|juice|me gustan mucho jugos de mango|los
+B|jacket|si, la comprare ayer y me quedo muy bien|compré me queda
+B|jacket|si lo compre ayer y me queda bien|la
+B|jacket|si la compré ayer|y me queda muy bien
+B|gloves|me voy a poner las guantes negras|los negros
+B|gloves|voy a ponerse los guantes negros|me voy a poner
+B|x-pasado|bien, hablo con ella ayer|hablé
+B|x-pasado|bien, hablé a ella ayer|
+B|crave|me provoco dos empanadas|me provocan
+B|crave|yo provocan dos empanadas|me provocan
+G|plan|claro, mañana voy con mis botas rojas|
+G|plan|seguro me pongo las botas rojas, las nuevas|
+G|plan|las rojas, me las voy a poner mañana|
+G|why|a mí las rojas me encantan|
+G|why|no sé, me gustan más las rojas|
+G|why|porque me gustan mucho más las botas rojas que las negras|
+G|fit|sí, ya me las probé y me quedan muy bien|
+G|fit|sí, me quedan súper lindas|
+G|when|fue ayer, las compré en el centro|
+G|when|ayer mismo las compré|
+G|whole|si mañana llueve me pongo las botas rojas que compré ayer, es que me encantan, mucho más que las negras|
+G|whole|dile a tu mamá que mañana, si llueve, me voy a poner las botas rojas que compré ayer porque me gustan más que las negras|
+G|juice|sí, vengo mucho porque me encantan los jugos de mango|
+G|juice|es que me gustan muchísimo los jugos de mango de este café|
+G|jacket|sí, es nueva, la compré ayer y me queda perfecta|
+G|gloves|me voy a poner los guantes negros que tengo aquí|
+G|x-pasado|está muy bien, ayer hablé con ella por teléfono|
+G|crave|me provocan dos empanadas, por favor|
+W|plan|me voy a poner un sombrero rojo|
+W|plan|voy a llevar un paraguas|
+W|why|son muy baratas|
+W|when|las compré el sábado|
+W|when|me las regaló mi hermana|
+W|gloves|voy a tomar un café|
+W|juice|me gustan mucho las arepas|
+W|gloves|me voy a casa|
+B|plan|voi a poner las botas roxas|me voy a poner rojas
+B|plan|me voy ponerme las botas rojas|me voy a poner
+B|plan|quiero me poner las botas rojas|me voy a poner
+B|plan|las botas rojo me pongo|rojas
+B|why|las rojas me gustar mas que las negras|me gustan
+B|why|yo me gusto las rojas mas|me gustan
+B|why|me fasina mas las rojas|me fascinan
+B|why|prefero las rojas|prefiero
+B|fit|si, me qeda super bien|me quedan
+B|fit|y yo quedo muy bien|me quedan
+B|when|ayer compre|las
+B|when|yo comprare las botas ayer|compré
+B|when|la conseguio ayer|las conseguí
+B|whole|si yueve voy a poner las botas rojas que yo compra ayer porque las rojas me gusta mas|llueve me voy a poner compré me gustan
+B|whole|mañana me voy a poner las botas rojas que compré ayer porque me gustan mas que las negras|si mañana llueve
+B|whole|si llueve mañana me voy a poner las botas rojas porque me gusta mas que las negras|que compré ayer me gustan
+B|juice|los jugos de mango me gusta mucho|me gustan
+B|juice|me encanta los jugo de mango|me encantan jugos
+B|jacket|si la compro ayer y me queda muy bien|compré
+B|jacket|si, la compré ayer y me quedo perfecto|me queda
+B|gloves|me voy a pone los guantes negros|me voy a poner
+B|gloves|yo voy a llevo los guantes negros|voy a llevar
+B|x-pasado|bien, ayer hablo con ella|hablé
+G|crave|me provoca comer dos empanadas|
+G|plan|pues me pondré mis botas rojas|
+G|plan|mañana llevo las botas rojas|
+G|why|las rojas me gustan más, son más alegres|
+G|why|es que me encantan las rojas|
+G|fit|sí, me quedan muy bien, son de mi talla|
+G|when|las compré ayer por la noche|
+G|when|ayer, en el mercado|
+G|whole|si llueve mañana voy a usar las botas rojas que compré ayer porque son más bonitas que las negras|
+G|whole|me voy a poner las botas rojas que me compré ayer si mañana llueve, porque me gustan más que las negras|
+G|juice|sí, me encantan los jugos de mango|
+G|juice|porque los jugos de mango de aquí son deliciosos|
+G|jacket|sí, me la compré ayer y me queda muy bien|
+B|gloves|voy a ponerme los guantes|negros
+G|gloves|me pongo los guantes negros y ya|
+G|crave|quiero dos empanadas de queso|
+W|plan|voy a quedarme en casa|
+W|why|las negras son feas|
+W|when|las compré hace un mes|
+W|fit|me quedan grandes|
+W|gloves|voy a comprar un café caliente|
+W|juice|me gusta el café|`.trim().split('\n');
+for (const row of mixed) {
+  const [kind, id, text, want] = row.split('|'), r = read(all[id], text), sorted = x => x.split(' ').sort().join(' ');
+  if (kind === 'B') assert.equal(sorted(r.errors.map(e => e[1]).join(' ')), sorted(want), row);
+  else if (kind === 'G') assert(!r.errors.length && !r.checks.length, row);
+  else assert(!r.errors.length && (r.checks.length || r.status === 'unsure'), row);
+}
+// The matcher holds no rule about boots: sentences from elsewhere work from
+// their boxes alone.
+const bus = { article: 'el', model: 'Ayer perdí el pasaporte en un taxi.', boxes: 'Ayer {:perdí|j’ai perdu} el pasaporte en un taxi.' };
+const work = { model: 'Trabajo en un hospital y vivo cerca del parque.', boxes: '{:Trabajo|je travaille} en un hospital y {:vivo|j’habite} cerca del parque.' };
+const pets = { model: 'Me gustan los perros pero prefiero los gatos.', boxes: '{:Me gustan|j’aime} {:los|les} perros pero {:prefiero|je préfère} los gatos.' };
+for (const [t, text, want] of [[bus, 'perdi mi pasaporte ayer en el taxi', ''], [bus, 'ayer yo perdio el pasaporto en un taxi', 'perdí pasaporte'], [bus, 'ayer el pasaporte en un taxi', 'perdí'],
+  [work, 'vivo cerca del parque y trabajo en un hospital', ''], [work, 'trabajar en un ospital y bibo cerca del parque', 'trabajo hospital vivo'],
+  [pets, 'adoro los perros pero prefiero los gatos', ''], [pets, 'me gusta perros pero yo prefiere los gatos', 'me gustan los prefiero']]) assert.equal(read(t, text).errors.map(e => e[1]).join(' '), want, text);
 
 // Boxes. The right answers rebuild the model; any other text is still judged.
 for (const t of Object.values(all)) {
@@ -354,9 +484,6 @@ assert.equal(boxed('plan', 'voy poner', 'negras'), 'voy poner>me voy a poner neg
 assert.equal(boxed('plan', 'me pondré', 'ROJAS '), '');
 assert.equal(readBoxes(all.plan, ['voy a llevar', 'rojas']).skills.ponerse, 'other');
 assert.equal(boxed('whole', 'llover', 'me voy a poner', 'rojas', 'compré', 'me gusta', 'negras'), 'llover>llueve me gusta>me gustan');
-// A half-understood reply fills its boxes with the learner's own words.
-assert.deepEqual(kept(all.plan, read(all.plan, 'voy a metir las botas rojo')), ['', 'rojo']);
-assert.deepEqual(kept(all.plan, read(all.plan, 'No me voy a poner las botas rojas')), ['', '']);
 for (const pair of Object.values(drills)) for (const d of pair) if (d) {
   assert(fills(d, d.answer) && fills(d, d.es.replace('___', d.answer)));
   assert(!fills(d, 'gusta') && !fills(d, ''));
@@ -381,4 +508,4 @@ assert.equal(status(healed, 'gustar', 1), 'solo');
 assert.deepEqual(weak(healed), ['gustar']);
 assert.equal(proof(why, ok, null, log(miss), 1).gustar, 'after');
 assert.equal(proof(all.juice, read(all.juice, all.juice.model), null, log(miss), 8).gustar, 'solo');
-console.log(`${cases.length + broken.length + fresh.length + meant.length} replies read as expected`);
+console.log(`${cases.length + broken.length + fresh.length + meant.length + mixed.length} replies read as expected`);
