@@ -6,7 +6,12 @@ import {request,next} from './tutor.mjs'
 export function mission(bank,s,goal,day,options={}){
   if(s.focus||s.follow||s.resume)return next(bank,s,day,options)
   if(!goal?.skills?.length)return next(bank,s,day,options)
-  const weak=goal.skills.filter(k=>!s.memory[k]?.hits||s.memory[k]?.issue)
+  // A disclosed decision can be rehearsed today. Hold the next independent
+  // check until later rather than looping on a guided success.
+  const weak=goal.skills.filter(k=>{
+    const m=s.memory[k]
+    return !(m?.lastDay===day&&(m.taught||m.attempts>=2))&&(!m?.hits||m.issue)
+  })
   if(weak.length){
     const k=weak.find(k=>s.memory[k]?.issue)??weak[0]
     const m=s.memory[k]
@@ -17,7 +22,7 @@ export function mission(bank,s,goal,day,options={}){
     return request(bank,s,k,'new',day,options)
   }
   if(options.soft)return request(bank,s,goal.target,'contrast',day,options)
-  const ready=goal.skills.every(k=>s.memory[k].productionDay!=null)
+  const ready=goal.skills.every(k=>s.memory[k]?.productionDay!=null)
   if(ready&&goal.skills.every(k=>day-s.memory[k].lastDay>=7)){
     const changed=request(bank,s,goal.target,'transfer',day,options)
     if(changed?.context!==goal.context&&changed?.format==='reply')return changed

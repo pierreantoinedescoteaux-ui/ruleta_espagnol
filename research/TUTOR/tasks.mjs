@@ -256,5 +256,8 @@ export function course(cards=[],extras=[],discover=infer){
     return [...keys]
   }
   for(const row of byKey.values())if(row.card)row.incidental=exposed([row.card.es,row.card.example,row.tip].join(' '))
-  return {byKey,path,replies,rejected,exposed}
+  // Stable dispersion only for exactly tied deadlines. Course order itself
+  // never changes. Large restored batches shouldn't favor the earliest unit.
+  const tie=new Map(path.map((k,i)=>[k,((i+1)*0.6180339887498949)%1]))
+  return {byKey,path,replies,rejected,exposed,tie}
 }

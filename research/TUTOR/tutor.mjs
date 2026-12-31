@@ -15,7 +15,7 @@ function result(t,o={}){
   for(const k of unique(t.skills)){
     const signal=o.evidence?.[k]
     if(help.includes('full')||help.includes(k)||signal==='shown')shown.push(k)
-    else if(o.uncertain||o.message==='changed')pending.push([k,'probe'])
+    else if(o.uncertain||o.message==='changed'||o.basis==='inferred'&&!o.checked)pending.push([k,'probe'])
     else if(signal==='independent')credit.push(k)
     else if(signal==='miss')penalty.push(k)
     else if(signal==='probe'||signal==='bypassed')pending.push([k,signal])
@@ -97,7 +97,8 @@ export function submit(s,t,o,id,day){
   if(s.focus&&(t.scope!==s.focus.label||!s.focus.targets.includes(t.target)))return
   if(t.skip||!Array.isArray(t.skills)||!t.skills.includes(t.target)||!o)return
   // Mask any same-day echo. A later corrected interpretation cannot remove help.
-  const supplied=unique([...(t.supplied??[]),...(o.help??[]),
+  const supplied=unique([...(t.supplied??[]),...(t.help??[]),...(o.help??[]),
+    ...(['recognition','choice'].includes(t.format)?t.skills:[]),
     ...t.skills.filter(k=>s.exposure[k]===day)])
   const diagnostic=supplied.filter(k=>t.skills.includes(k)&&o.evidence?.[k]==='miss')
   const e={id,day,diagnostic,exposed:t.exposed,focusBefore:s.focus?structuredClone(s.focus):undefined,endFocus:s.focus?.targets.at(-1)===t.target,target:t.target,scope:t.scope??'guided',context:t.context,object:t.object,other:t.other,
@@ -157,10 +158,12 @@ export function request(bank,s,k,lane,day,{hard=false,soft=false,links}={}){
   const teach=lane==='new'&&!m.taught&&!m.hits
   if(teach){
     const near=links?.get(k)
-    const related=near&&near!==k&&bank.byKey.has(near)&&s.memory[near]?.hits
+    const peer=bank.byKey.get(near)
+    const sameFamily=peer?.type===row.type&&(!basic.inf||peer.basic.inf===basic.inf)
+    const related=near&&near!==k&&sameFamily&&s.memory[near]?.hits
     return decorate(basic,lane,related?'Compare avec un acquis.':'Nouvelle étape du parcours.',
-      {new:true,model:[tip,basic.cue.replace('___',basic.models[0]),basic.format==='gap'?'':basic.models[0],row.example].filter(Boolean).join(' · '),
-       exposed:row.incidental,bridge:related?near:undefined,supplied:[k],help:[k]})
+      {new:true,model:[related?'Compare avec '+peer.basic.models[0]+'.':'',tip,basic.cue.replace('___',basic.models[0]),basic.format==='gap'?'':basic.models[0],row.example].filter(Boolean).join(' · '),
+       exposed:related?[...row.incidental??[],near]:row.incidental,bridge:related?near:undefined,supplied:[k],help:[k]})
   }
   const offer=m.struggle>=2&&s.options.help!=='off'
   const extra=offer?{offer:tip}:{}
@@ -218,13 +221,16 @@ export function next(bank,s,day,options={}){
   const protect=!options.policy||options.policy==='protect'
   const reserve=options.policy==='reserve'||protect
   let due,repair,challenge,first
+  const disperse=bank.tie&&!s.options.pathTies&&protect
+  const earlier=(k,other)=>!other||s.memory[k].due<s.memory[other].due||
+    (disperse&&s.memory[k].due===s.memory[other].due&&bank.tie.get(k)<bank.tie.get(other))
   for(const k of Object.keys(s.memory)){
     const m=s.memory[k]
     if(!byKey.has(k)||m.lastDay===day)continue
     if(protect&&m.awaiting&&(!first||m.lastDay<s.memory[first].lastDay))first=k
-    if(m.due<=day&&(!due||m.due<s.memory[due].due))due=k
+    if(m.due<=day&&earlier(k,due))due=k
     if(reserve&&m.productionDay!=null&&day-m.lastDay>=7&&m.due<=day&&!m.issue&&
-        (!challenge||m.due<s.memory[challenge].due)&&
+        earlier(k,challenge)&&
         byKey.get(k).full.some(t=>t.format==='reply'&&!m.used.includes(t.context)&&t.skills.every(x=>s.memory[x]?.hits)))challenge=k
     if(m.issue&&(!reserve||m.issue==='miss'&&m.struggle<=2)&&day-m.lastDay<=2&&(!repair||m.lastDay<s.memory[repair].lastDay))repair=k
   }

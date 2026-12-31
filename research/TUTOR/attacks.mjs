@@ -10,8 +10,8 @@ const cards=[
   make('C','la lupa','la loupe','Enquête'),make('D','la radio','la radio','Diffusion'),
   make('E','alquilar','louer','Logement','Voy a alquilar una habitación.','Je vais louer une chambre.')
 ]
-function replay(cards){
-  const bank=course(cards),index=indexAnswers(bank),s=start()
+function replay(cards,pathTies=false){
+  const bank=course(cards),index=indexAnswers(bank),s=start({pathTies})
   const play=(s,t,day)=>submit(s,t,observe(t,t.models[0]),'event'+s.log.length,day)
   for(const day of [1,2,4,11,18,32,48,78]){
     for(let i=0;i<120;i++){
@@ -42,7 +42,7 @@ function replay(cards){
   }
   throw Error('never exercised the disclosed alternate')
 }
-console.log(replay(cards))
+console.log(replay(cards,true))
 const fresh=[
   make('A','los fósiles','les fossiles','Géologie','Encontré los fósiles en la cueva.','J’ai trouvé les fossiles dans la grotte.'),
   make('B','la cueva','la grotte','Randonnée','Vimos la cueva desde el río.','On a vu la grotte depuis la rivière.'),

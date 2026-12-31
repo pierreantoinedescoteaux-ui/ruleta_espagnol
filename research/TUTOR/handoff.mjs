@@ -26,7 +26,7 @@ export function receive(t,o){
     if(skill==='comparison'&&!spans.some(p=>p.part==='comparison'))continue
     evidence[key]=status
   }
-  return {q,o:{message:o.message,help,evidence,uncertain:o.uncertain}}
+  return {q,o:{message:o.message,help,evidence,uncertain:o.uncertain,basis:o.basis}}
 }
 export function consume(bank,s,t,observation,id,day){
   const input=receive(t,observation)
@@ -38,4 +38,19 @@ export function consume(bank,s,t,observation,id,day){
   return {v:2,kind:'next',observation:id,task:t.context,basis:t.basis,scope:follow?.scope,
     credit:e.credit,penalty:e.penalty,skill:follow?.target,mode:follow?.format,reason:follow?.why,
     cue:follow?.cue,opening:follow?.opening,context:follow?.context}
+}
+
+// Optional two-reader gate. Require agreement per decision. A conflict
+// becomes a question, never a vote to penalize the learner.
+export function corroborate(candidate,independent){
+  const evidence={}
+  for(const [k,v] of Object.entries(candidate.evidence??{})){
+    const alt=independent?.evidence?.[k]
+    evidence[k]=v==='shown'||alt==='shown'?'shown':v===alt?v:'probe'
+  }
+  return {checked:true,basis:'inferred',evidence,
+    help:[...new Set([...candidate.help??[],...independent?.help??[]])],
+    uncertain:!!(candidate.uncertain||independent?.uncertain),
+    message:[candidate.message,independent?.message].includes('changed')?'changed':
+      candidate.message===independent?.message?candidate.message:'unknown'}
 }

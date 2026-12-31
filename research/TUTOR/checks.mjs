@@ -133,3 +133,17 @@ focus(chosen,['abrir|pret|0','abrir|pret|1'])
 const chosenQ=next(bank,chosen,1)
 const done=attempt(chosen,chosenQ,1)
 assert.equal(next(bank,revise(chosen,done.id),1).target,chosenQ.target)
+
+// Guided practice can reach the whole intention even when every introduction
+// was disclosed today. Demonstration must still wait.
+const novice=start()
+let whole=false
+for(let i=0;i<20;i++){
+  const q=mission(bank,novice,rain,1)
+  const e=attempt(novice,q,1)
+  assert.deepEqual(e.credit,[])
+  if(q.lane==='mission'){whole=true;break}
+}
+assert.ok(whole)
+const recognise=attempt(start(),{...rain,format:'choice'},1)
+assert.deepEqual(recognise.credit,[])
