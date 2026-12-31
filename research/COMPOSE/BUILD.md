@@ -2,6 +2,10 @@
 
 Build a reusable offline engine that turns meaning and vocabulary into varied French-to-Spanish practice and interprets learners’ answers. Work backward from serving all 2,520 entries across 63 topics cheaply. Combine Grammatical Framework and other approaches where they help. Prove what carries over to untouched topics and what each expansion costs.
 
+**Before starting, read [the depth and exit checks](../scale/DEPTH.md) and [your regression cases](regressions.json).** The earlier report is a starting point. Run `python3 -B research/scale/depth.py COMPOSE` before your final review.
+
+The hardest claim is expansion without a human choosing each intent, plus robust interpretation. As well as the public checks, ask an independent author for unfamiliar replies and a whole new setting before revealing your grammar. Measure ordinary replies and adversarial paraphrases separately. Try to make GF earn its place on real imported vocabulary. Compare with a genuinely different engine. Inspect a fresh skill beyond duration and a second verb after exhausting comimos. Do not count a drafting win as a grading win.
+
 **Active assignment.** Read [the shared scale and cost instructions](../scale/README.md) and follow them with this brief. They replace the first experiment's scope and stopping rule. Use `python3 -B scripts/areas.py COMPOSE` for the relevant project context. Write only under `research/COMPOSE/`. The original REPORT.md remains a baseline. Start with BUILD-STATUS.md if it exists.
 
 ## What the learner should experience

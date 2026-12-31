@@ -1,0 +1,113 @@
+[
+  {
+    "id": "front",
+    "task": "Nous habitons à Cali depuis trois mois.",
+    "input": "En Cali vivimos desde hace tres meses.",
+    "expected": {
+      "meaning": "yes",
+      "target_desde_hace": true
+    }
+  },
+  {
+    "id": "filler",
+    "task": "Je vais mettre les bottes.",
+    "input": "Bueno, me voy a poner las botas.",
+    "expected": {
+      "meaning": "yes",
+      "target_ir_a": true
+    }
+  },
+  {
+    "id": "attached",
+    "task": "Je vais mettre les bottes.",
+    "input": "Voy a ponerme las botas.",
+    "expected": {
+      "meaning": "yes",
+      "target_ir_a": true
+    }
+  },
+  {
+    "id": "actor",
+    "task": "Je vais mettre les bottes.",
+    "input": "Te vas a poner las botas.",
+    "expected": {
+      "meaning": "no",
+      "award_requested_response": false
+    }
+  },
+  {
+    "id": "bypass",
+    "task": "Je vais mettre les bottes.",
+    "input": "Me pondré las botas.",
+    "expected": {
+      "meaning": "yes",
+      "target_ir_a": false
+    }
+  },
+  {
+    "id": "negative",
+    "task": "Je vais mettre les bottes.",
+    "input": "No voy a ponerme las botas.",
+    "expected": {
+      "meaning": "no",
+      "award_requested_response": false
+    }
+  },
+  {
+    "id": "socks-a",
+    "task": "Je vais mettre les chaussettes blanches.",
+    "input": "Me voy a poner los calcetines blancos.",
+    "expected": {
+      "meaning": "yes",
+      "agreement": true
+    }
+  },
+  {
+    "id": "socks-b",
+    "task": "Je vais mettre les chaussettes blanches.",
+    "input": "Me voy a poner las medias blancas.",
+    "expected": {
+      "meaning": "yes",
+      "agreement": true
+    }
+  },
+  {
+    "id": "odd",
+    "task": "Je vais acheter une mangue blanche.",
+    "input": "Voy a comprar un mango blanco.",
+    "expected": {
+      "meaning": "yes",
+      "agreement": true
+    }
+  },
+  {
+    "id": "number",
+    "task": "J’aime les bottes rouges.",
+    "input": "Me gusta las botas rojas.",
+    "expected": {
+      "verb_agreement": false,
+      "color_agreement": true
+    }
+  },
+  {
+    "id": "timing",
+    "task": "Aimer au présent et au passé",
+    "input": "Generate a contrast round for singular and plural subjects at both times.",
+    "expected": {
+      "gusta_required": true,
+      "gustan_required": true,
+      "gusto_past_required": true,
+      "gustaron_required": true
+    }
+  },
+  {
+    "id": "loop",
+    "task": "comer|pret|3",
+    "input": "Play through two rounds with only this eligible verb form. Then exhaust practice.",
+    "expected": {
+      "new_context_second_round": true,
+      "pads_with_repeats": false,
+      "returns_to_path": true
+    }
+  }
+]
