@@ -11,3 +11,7 @@ Base aa4dee4747dcf163b8a9bc444f534cb70071691d, app 1.94.4. No earlier report in 
 ### Core freeze
 
 Independent author supplied 34 pairs plus alternatives. A second agent reserved 102 unseen responses. Neither saw the engine. The word-level experiment froze before mining. GF reproduced both positions including optional subjects (168 positive, 144 excluded, 36 changed). The core rendered the clothing, liking and desire families. Next run the frozen core on all market rows and compare duration before and after one extension. Do not inspect the challenge until the first predictions are frozen.
+
+### First comparison
+
+At b8deb9c, the frozen market slots worked for 8/8 intentions. Duration produced 0/6 until the new renderer, then 6/6. The union suggested 37/50 wearable items and 12/12 produce, with 0/19 nonmembers suggested. Boots were missed. Real retrieval scored three exact French hits in 3,519 pairs. Of 77 communicative replies in 102 challenges the authored matcher accepts 12, composition 16 and the joined path 15. Composition abstains on 85/102 messages. One listed duration paraphrase falsely signals the target under blanket credit. The remaining cost is reviewing alternatives. Test aspectual pronouns, progressive duration and temporal attachment as rules, with 12 more settings reserved before revision. Await blind cue judgments for restrictions on adoption.
