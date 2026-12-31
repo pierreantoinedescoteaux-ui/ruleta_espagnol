@@ -1,5 +1,7 @@
 # Ruleta · From the plan to real practice
 
+**Ordering update** · [Investigate the shared engine](ENGINE-RESEARCH.md) before building dependent navigation or expanding one exercise at a time. Use the earlier first trial as a regression case. Keep the delivery checks and unrelated fixes below.
+
 ## Learning design across every delivery
 
 [Read the shared decisions](LEARNING-DESIGN.md) before planning the next block. Design the explanation, the exact decision being practised, a different situation that tests it and the resulting next action together. Reuse the existing practice surfaces. Keep manual scope authoritative. [Evidence and limits](LINGUISTICS.md) · [Rule review](TRANSFER-GUIDE.md)

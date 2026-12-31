@@ -1,5 +1,7 @@
 # Resume Ruleta
 
+**Next priority · [Engine research · R272–275](ENGINE-RESEARCH.md)**. A prepared Goal, reproducible corpus scan and offline composition demo are in the brief. Next compare unseen constructions and review costs once requested. It supersedes starting with a narrow lesson trial. Keep the path, manual practice and independent UI fixes. Hold dependent redesigns. Check the actual Goal status separately.
+
 **Learning research · Documentation only, following 1.94.4.** Read [learning design](LEARNING-DESIGN.md) first for practice work. [R267–271](REVIEW.md#learning-design-and-practice) distinguish the brief from future builds. On authorization, compare the named gustar lesson with a new situation and repeat the verb-to-sentence handoff across Continue. Protect manual scope and all existing records. Check [the open decisions](LEARNING-DESIGN.md#first-trial) before expanding. Keep R265 and the UI board open. No learner history or production app changed in this research pass.
 
 **[1.94.4 · R260 and R266](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Parallel checks](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/52902511681) · [Full report](test-runs/2026-12-31T044158Z-full.md) · [UX10, UX17 and UX25–27](UI-BOARD.md)

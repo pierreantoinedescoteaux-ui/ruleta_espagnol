@@ -1,5 +1,7 @@
 # Teach Spanish the learner can reuse
 
+**Read [the engine research brief](ENGINE-RESEARCH.md) before choosing a build.** Prioritize production across the curriculum. The first trial below is a diagnostic within that wider study. Keep direct practice available.
+
 **Project direction · R267.** Start with something the learner wants to understand or say. Give the smallest useful explanation in French, let them practise the decision, then see whether they can use it when the situation changes. Preserve direct, focused practice. Put the work of choosing a good next task in the engine.
 
 This guide applies to lessons, generation, assessment, scheduling and navigation. It supersedes a fixed exercise sequence when the decision calls for a different task. **Status** — design guidance after 1.94.4. The trials, scoring refinements and navigation ideas below are proposals. [Research and current evidence](LINGUISTICS.md) · [Which shortcuts travel](TRANSFER-GUIDE.md) · [Review IDs](REVIEW.md#learning-design-and-practice).

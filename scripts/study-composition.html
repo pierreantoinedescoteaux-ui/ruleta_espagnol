@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruleta · Une phrase, plusieurs possibilités</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#26172b;color:#fff8e7;font:16px/1.45 system-ui,sans-serif}
+main{max-width:540px;margin:auto;padding:13px 14px 24px}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+header{margin-bottom:11px} header b{font-size:21px;letter-spacing:-.6px} header span,small{font-size:12px;font-weight:750;letter-spacing:.075em;text-transform:uppercase} header span{color:#ffc84a}
+article{padding:16px;background:#fffaee;color:#2d1c30;border-radius:22px}
+h1{margin:5px 0 14px;font-size:clamp(21px,5.6vw,26px);line-height:1.21}
+p{font-size:17px;margin:5px 0 12px} small{color:#06685f}
+#answer{margin-top:10px;padding-top:10px;border-top:1px solid #d8cdb9}
+#es{font-weight:650;color:#075f57} mark{background:#ffe39b;color:#302036;border-radius:4px}
+button{cursor:pointer;min-height:46px;font:inherit;font-size:14px;font-weight:740;border:none;background:#533751;color:#fff9eb;border-radius:14px;padding:10px 9px;flex:1}
+button:focus-visible{outline:3px solid #2e95ed;outline-offset:2px}
+#show{width:100%;background:#ffcd48;color:#302036}
+#alt{background:#ceeee7;color:#005e57;width:100%;margin-bottom:12px}
+.row{margin-top:12px} #next{width:100%;background:#a1e9dc;color:#144d48;margin-top:10px}
+footer{font-size:14px;color:#dacbd8;margin-top:15px;text-align:center}
+#tip{font-size:14px;line-height:1.4;color:#4c3c4c}
+</style>
+<main>
+<header><b>Ruleta</b><span>Atelier · prototype</span></header>
+<article aria-live="polite">
+<small>On te demande</small><h1 id="q" lang="es"></h1>
+<small>À toi de le dire en espagnol</small><p id="fr"></p>
+<div id="answer" hidden><small>Une réponse possible</small><p id="es" lang="es"></p>
+<button id="alt">Déplacer le pronom</button><p id="tip"></p></div>
+<button id="show" aria-controls="answer" aria-expanded="false">Voir une réponse</button>
+</article>
+<div class="row"><button id="noun">Changer l’objet</button><button id="colors">Autres couleurs</button></div>
+<button id="next">Autre situation →</button>
+<footer>Le jaune montre les accords liés à l’objet.<br>Essai hors ligne · Aucun progrès enregistré</footer>
+</main>
+<script>
+const rows=/*DATA*/[];
+const el=id=>document.getElementById(id);
+let row=rows.find(r=>r.i===0&&r.c==='rojo'&&r.d==='negro'),version=0;
+function paint(){
+  el('q').textContent=row.q;
+  el('fr').textContent=row.fr;
+  el('es').replaceChildren();
+  const parts=row.answers[version].split(/ (que (?:compré|vi) ayer porque me) /);
+  const idx=parts[0].lastIndexOf(' ',parts[0].lastIndexOf(' ',parts[0].lastIndexOf(' ')-1)-1);
+  const marked=t=>{const m=document.createElement('mark');m.textContent=t;return m};
+  const [v,other]=parts[2].split(' más que ');
+  el('es').append(parts[0].slice(0,idx+1),marked(parts[0].slice(idx+1)),' '+parts[1]+' ',marked(v),' más que ',marked(other));
+  el('alt').hidden=row.answers.length<2;
+  el('tip').textContent=(row.pl?'Plusieurs objets → gustan.':'Un seul objet → gusta.')+
+    (row.answers.length>1?' « Me voy a poner » et « voy a ponerme » expriment ici la même chose.':' Ici, le choix du verbe change avec la situation.');
+}
+function reveal(yes){
+  el('answer').hidden=!yes;
+  el('show').textContent=yes?'Masquer la réponse':'Voir une réponse';
+  el('show').setAttribute('aria-expanded',String(yes));
+}
+function draw(filter){
+ const options=rows.filter(filter);
+ row=options[Math.floor(Math.random()*options.length)];
+ version=0;paint();
+}
+el('show').onclick=()=>reveal(el('answer').hidden);
+el('alt').onclick=()=>{version=1-version;paint()};
+el('noun').onclick=()=>{
+ const change=r=>r.q===row.q&&r.i!==row.i&&r.c===row.c&&r.d===row.d;
+ const toggle=rows.some(r=>change(r)&&r.pl!==row.pl);
+ draw(r=>change(r)&&(!toggle||row.pl!==r.pl));
+};
+el('colors').onclick=()=>draw(r=>r.i===row.i&&r.q===row.q&&r.c!==row.c&&r.d!==row.d);
+el('next').onclick=()=>{reveal(false);draw(r=>r.q!==row.q)};
+paint();
+</script>
+</html>

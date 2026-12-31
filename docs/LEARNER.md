@@ -1,5 +1,7 @@
 # Learner decisions
 
+- **Use what I know to say more.** Prioritize varied full French → Spanish production, including a Spanish question and French reply cue. Use brief rule checks and test application across situations. Weight shortcuts by everyday payoff, preserve manual practice and the path. Investigate conditional transfer across related forms. See [priorities and examples](ENGINE-RESEARCH.md).
+
 - **Teach for independent use.** Combine a teacher’s short French explanations with practice that builds on prior knowledge. Decide how to test each ability individually. Keep the guided next step simple and direct, focused practice equally available, including a specific verb or tense. Continuing, choosing a focus, conversing and exploring progress are learner intentions. Their names and layout remain open. See [learning design](LEARNING-DESIGN.md).
 
 - Follow [feedback intake and delivery blocks](PRODUCT-PLAN.md). Save each concern, preserve examples and dependencies and return a receipt. Judge the whole learner journey, including the most likely first tap and actual learning credit. Keep underlying requests open when only part ships.
