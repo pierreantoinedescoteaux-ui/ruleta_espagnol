@@ -2,6 +2,10 @@
 
 **On every resume, read the [learning north star](docs/LEARNING-DESIGN.md#north-star).** Teach new Spanish and help learners combine it with what they know. Check both curriculum advancement and transfer. Preserve deliberate focused review. Before any learning experiment, build or handoff, identify the reusable decision, the change of context and the evidence. Keep grammar and intended meaning distinct from soft preferences. Preserve the finding and its limits in the [research record](docs/ENGINE-RESEARCH.md#evidence-for-the-north-star) before context is lost. Never infer success from sentence counts.
 
+## Research wave 3
+
+For INTEGRATE, REUSE, COMPOSE, TUTOR or a request to continue a wave branch, follow [the current wave](research/waves/README.md) and its role brief. This supersedes old Goal routing and local-only research instructions below for these four assignments. A coordinator uses [the comparison and handoff procedure](research/waves/COORDINATE.md). Read prior failures as evidence, not as architectural constraints.
+
 ## Find the responsible area
 
 For a blind learner review, try the task before reading guides or flagged issues. Otherwise, before scoping work, use the [area index](docs/areas/README.md). Run `python3 -B scripts/areas.py TARGET` with the area letter, Goal name or outcome ID and read the lead guide plus relevant dependencies. Choose by the decision being changed. A label like “verbs” or “calendar” alone cannot tell you who owns it. Keep small edits with one owner. Use [coordination](docs/areas/X.md) for shared contracts and cross-area verification. Identify the decision that must wait, the input and who supplies it. Use fixtures for other work. When registering new outcomes, add their lead and consumers once in `data/areas.txt`. Record durable discoveries and counterexamples in the relevant guide or linked reference. Isolated research assignments return their findings for integration instead of editing shared files.

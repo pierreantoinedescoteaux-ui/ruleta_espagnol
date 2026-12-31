@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**Active research path · R272–277** — [Build and compare one complete learning journey](../research/waves/README.md) while improving meaning, bilingual practice and progression in parallel. [Decide what carries over](../research/waves/COORDINATE.md) before redesign or production adoption.
+
 [Browse by area A–G](areas/README.md) · `python3 -B scripts/areas.py E --history` lists plan-related outcomes and references. Substitute any area or ID.
 
 **Follow the [learning north star](LEARNING-DESIGN.md#north-star) · R276–277.** Guided learning must [advance into new content](LEARNING-DESIGN.md#learning-something-new) and check independent use later. [Continue](LEARNING-DESIGN.md#what-continue-means) should move learners along an ordered path with adaptive pacing, including after a successful review. The next research priority is automatic discovery of reusable relationships. Test [extension after freezing the design](ENGINE-RESEARCH.md#extending-the-engine), compare a new category and a new construction, then check varied difficulty and transfer across units. [What counts as evidence](ENGINE-RESEARCH.md#evidence-for-the-north-star)

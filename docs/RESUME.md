@@ -1,5 +1,7 @@
 # Resume Ruleta
 
+**On research wave 3 branches**, resume [your current Goal](../research/waves/README.md) from its GitHub checkpoint. It supersedes the local-only notes below. Earlier claims and exposed tests are indexed in [wave evidence](../research/waves/EVIDENCE.md).
+
 **Area handoff · R84.** Use [A–G](areas/README.md) and `python3 -B scripts/areas.py <Goal or ID>`. The [coordinator](areas/X.md) reconciles cross-area work. R260 navigation and R265 daily credit are distinct. The research Goals still use isolated local folders.
 
 **Start here · R276–277** · Read the [learning north star](LEARNING-DESIGN.md#north-star) and [evidence](ENGINE-RESEARCH.md#evidence-for-the-north-star) in a fresh chat. Test [Continue across sessions](LEARNING-DESIGN.md#what-continue-means). A completed review returns to the ordered path. Adapt the mix of new material, retrieval and targeted practice. Read [how to choose questions](LEARNING-DESIGN.md#choosing-the-question) and the [research index](ENGINE-RESEARCH.md#research-index). See [upstream runtime results](ENGINE-RESEARCH.md#first-runtime-checks) and [how to test new knowledge types](ENGINE-RESEARCH.md#extending-the-engine). The prototype hand-picks compatible objects. Next test whether relationships can be discovered and reused across units with less review. Preserve unusual but valid combinations. No engine rollout or research Goal activation in this handoff.

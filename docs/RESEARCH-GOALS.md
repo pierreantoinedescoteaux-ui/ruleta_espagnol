@@ -1,5 +1,13 @@
 # Ruleta research goals
 
+## Current assignment on wave 3 branches
+
+**[Start here](../research/waves/README.md)** for INTEGRATE, REUSE, COMPOSE and TUTOR. Use the new brief, branch and checkpoint rules in place of all earlier assignment, local-only, stop, exposure and publication rules below. INTEGRATE uses X for area routing. CONNECT is the existing diagnostic. Keep the earlier tests as baselines.
+
+---
+
+The remaining sections are the historical instructions for earlier rounds.
+
 ## Active build goals on the research branches
 
 **R273–277 · Research only, still open.** Start from [the North Star experiment](../research/scale/TRANSFER.md) on these branches. REUSE tests whether raw vocabulary unlocks multiple activities. COMPOSE tests whether independent parts combine and travel. TUTOR tests whether a learner can advance and use the new idea later. CONNECT compares their real outputs with controlled inputs. Run the affected tests on every resume. Ignore the old stopping instructions below.

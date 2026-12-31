@@ -4,6 +4,8 @@
 
 **Teach new Spanish words and patterns. Help learners combine them with what they already know to say something new.**
 
+**[Research wave 3 · start or resume a Goal](research/waves/README.md)** · [Outcomes, failures and next tests](research/waves/EVIDENCE.md). This shared research checkout includes three earlier prototypes. It is separate from the deployed app.
+
 You know *las botas rojas*. Today you learn how the thing you like changes the verb, as in *me gusta el abrigo* and *me gustan las botas*. Then someone asks *¿Qué vas a ponerte si llueve mañana?* Can you put those pieces together to answer, then adapt when the situation changes?
 
 | What you want to say | One way to say it |

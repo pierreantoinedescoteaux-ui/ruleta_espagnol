@@ -1,0 +1,9 @@
+# REUSE · Teach the intended meaning in a new topic
+
+Own research/REUSE/ only. Read [wave rules](README.md), [the baseline](../REUSE/TRANSFER-RESULTS.md), [A](../../docs/areas/A.md) and [the external experiment](EVIDENCE.md). Run `python3 -B scripts/areas.py REUSE`.
+
+**Deliver a runnable data builder and a small portable output consumed by at least two different exercise types.** Find the cheapest way to infer reliable sense-specific actions, properties and contextual preferences from raw bilingual items without per-word programming. Reuse or replace the current hybrid. The French gloss and topic are separate evidence, sometimes conflicting. Compare Spanish only, bilingual only, topic only and the best combination. Keep the original no-topic bridge control intact. Never infer a hard prohibition from low frequency.
+
+- Trace la vela as a sail vs candle, llevar as physically carrying vs bearing a name and a legitimate odd combination. Then move beyond them. Include unfamiliar senses, short function words or expressions, sparse nouns, pronominal uses, wrong topic, misleading French cognates, regional variants and missing metadata. Vary the relation type. Test if the same mechanism generalizes, including an ordinary cause or purpose where word association is insufficient.
+- Measure what downstream COMPOSE can actually ask using changed contexts and different constructions. Report meaningful additions, losses, omissions, conflicting evidence and checks needed per 100 retained uses. Test an alternative that needs less review. Treat uncertain readings as explicit options. An editor correction must be scoped to one versioned sense and survive unrelated updates.
+- Provide a stable sense ID, bilingual label, source, uncertainty, limits and an example consumer. Use the optional external signals only when supplied. Missing external data leaves the existing offline path available. No imported training tables or automatic learning credit.

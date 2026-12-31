@@ -1,0 +1,9 @@
+# TUTOR · Make Continue advance a real learning path
+
+Own research/TUTOR/ only. Read [wave rules](README.md), [previous results](../TUTOR/RESULTS-A.md), [curriculum boundary](../../docs/areas/B.md) and run `python3 -B scripts/areas.py TUTOR`.
+
+**Deliver a persistent offline tutor usable from the integrated client.** Consume actual task and observation records in addition to controlled histories. Expose a minimal start, answer, next, save and restore interface. Keep curriculum order replaceable and fixed across the policy comparison. Separate curriculum eligibility from challenge, language support and evidence.
+
+- Teach new material, combine it, detect an isolated error, practice the decision in another context and return to the original intention. Probe a different topic after a delay with fewer clues. A learner who succeeds and only sees familiar permutations has stalled. Continue after a completed review should advance. Respect deliberate tense, word and topic practice until the learner finishes or leaves.
+- Vary novices, advanced learners, missing prerequisites, overused hints, long absences, repeated failure, exhaustion, limited time and stable success over months. Compare targeted and simpler policies under equal turn and equal time budgets. Treat 60–80% as a rough pacing idea. Measure delayed independent opportunities, missed reviews, new content, recovery and worst waits by profile. Challenge the simulated response assumptions. Simulation is not retention in people.
+- Include silent practice and optional fallback to choices. Track what was given away. Never propagate mastery automatically. Verify stable IDs, idempotent attempts, interrupted saves, rollback, changed content and two profiles. Preserve a chosen exercise and its exact return point. Demonstrate that one incorrect word cannot erase a separate correct skill.
