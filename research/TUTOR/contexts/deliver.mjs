@@ -7,7 +7,9 @@ export function deliver(bank,t,{free=false}={}){
   if(!t?.fact?.carrier)return t
   const source=bank.byKey.get(t.target)?.full.find(q=>q.fact?.carrier===t.fact.carrier)
   if(!source)throw Error('No reviewed carrier for this intention')
-  const bound={...t,...source}
+  // Binding an intent must retain disclosures already attached by a caller.
+  const supplied=[...new Set([...source.supplied??[],...t.supplied??[]])]
+  const bound={...t,...source,supplied}
   if(!t.open)return bound
   if(free)return {...bound,cue:'Choisis ton sujet. Réponds avec tes mots.'}
   const intent={reportage:'Information à transmettre',enquête:'Question à poser',découverte:'Ce que tu viens de découvrir'}
@@ -23,7 +25,7 @@ export function deliver(bank,t,{free=false}={}){
 // away the word. Short practice still honors the selected deadline. Allow
 // focused work, help and explicit retries to go through unchanged.
 export function protect(bank,s,t,day){
-  if(!t?.fact?.carrier||!['first','due','transfer','repair'].includes(t.lane))return t
+  if(!t?.fact?.carrier||t.supplied?.length||t.help?.length||!['first','due','transfer','repair'].includes(t.lane))return t
   const k=t.target,row=bank.byKey.get(k)
   const [first,last]=row.full.filter(q=>q.fact?.carrier)
   if(!last||last.object!==t.object||s.memory[k]?.used.includes(t.context))return t
@@ -42,7 +44,7 @@ export function protect(bank,s,t,day){
 // lesson, a focused choice, a repair or a first independent opportunity.
 export function reserve(bank,choices,s,t,day){
   const ordinary=protect(bank,s,t,day)
-  if(s.focus||s.follow||!t||t.lane!=='due'||t.fact?.carrier||
+  if(s.focus||s.follow||!t||t.supplied?.length||t.help?.length||t.lane!=='due'||t.fact?.carrier||
      s.memory[t.target]?.issue||!(s.memory[t.target]?.hits>=2)||
      s.turn-s.lastChallenge<4||s.turn-s.lastDue>=3)return ordinary
   let best

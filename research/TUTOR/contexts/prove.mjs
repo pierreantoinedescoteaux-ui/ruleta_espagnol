@@ -54,6 +54,16 @@ function trace(k,turns){
   assert(good.credit.includes(k),'free cue '+later.cue)
   assert.equal(restore(save(s)).memory[k].transfers,1)
   assert(!revise(s,good.id,{help:['full'],message:'met',evidence:{[k]:'independent'}}).memory[k].transfers)
+  const supplied=restore(before)
+  const partial=deliver(bank,{...requested,supplied:[k]})
+  const aided=take(supplied,partial,127)
+  assert(aided.shown.includes(k)&&!aided.credit.includes(k)&&!supplied.memory[k].transfers)
+  const exposesPlan=bank.exposed(bank.byKey.get(k).card.es).includes('plan')
+  assert.equal(aided.credit.includes('plan'),!exposesPlan)
+  if(exposesPlan){
+    const paraphrase=take(restore(before),partial,127,partial.variants[0].text)
+    assert(!paraphrase.credit.includes('plan'))
+  }
   const copy=restore(before)
   assert.deepEqual(take(copy,later,127,later.models[0],['full']).credit,[])
   assert(!copy.memory[k].transfers)
