@@ -1,4 +1,4 @@
-import {guarded} from "./display.mjs"
+import {material} from "./dependencies.mjs"
 import {catalog} from '../catalog.mjs'
 import {course,observe} from '../tasks.mjs'
 import {indexAnswers,interpret} from '../conversation.mjs'
@@ -8,7 +8,7 @@ import {invite} from './invitation.mjs'
 import {speaker} from './speaker.mjs'
 import assert from 'node:assert/strict'
 
-const cards=catalog(process.argv[2]),bank=guarded(course(cards)),index=indexAnswers(bank)
+const cards=catalog(process.argv[2]),bank=material(course(cards)),index=indexAnswers(bank)
 for(const preference of ['first','last']){
   const speak=speaker(cards,preference)
   for(const mode of ['free','adaptive']){

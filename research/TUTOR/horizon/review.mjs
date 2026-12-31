@@ -89,3 +89,30 @@ for(const [condition,noun,french] of [['Si hace frío mañana','el abrigo rojo',
     assert(!e.credit.length)
   }
 }
+
+for(const [es,list] of [
+  ['la raqueta','Me gustan la raqueta, la pelota, el casco…'],
+  ['el caballo','Me gustan el caballo, la vaca, el perro…']
+]){
+  const user=operator(bank),k=key(es)
+  user.act('goal',k)
+  for(let i=0;i<12&&user.current().lane!=='mission';i++)
+    user.submit(user.current().new?'':user.current().models[0])
+  user.submit(user.current().models[0])
+  user.act('advance',8)
+  user.act('goal',k)
+  for(let i=0;i<12&&!(user.current().open&&user.current().fact?.noun);i++){
+    user.submit(user.current().new?'':user.current().models[0])
+    if(user.current()?.lane==='return')user.act('pass')
+    if(!user.current()?.open)user.act('goal',k)
+  }
+  const prompt=user.current()
+  assert.ok(prompt.open&&prompt.fact?.noun&&prompt.skills.includes('number'))
+  const e=user.submit(list)
+  assert.equal(e.credit.length+e.penalty.length,0)
+  assert.equal(user.current().lane,'return')
+  user.act('pass');user.reload()
+  assert.notEqual(user.current().lane,'return')
+  user.act('goal','duration')
+  assert.equal(user.current().target,'duration')
+}

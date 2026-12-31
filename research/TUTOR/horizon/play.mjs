@@ -17,7 +17,7 @@ const tutor=session(bank,raw.snapshot)
 let seq=raw.seq??0
 const ops=new Map(Object.entries({
   '/pluie':['goal','number'],'/envie':['goal','desire'],'/durée':['goal','duration'],
-  '/passé':['focus',['abrir|pret|0','abrir|pret|1']],'/retour':['back'],
+  '/passé':['focus',['abrir|pret|0','abrir|pret|1']],'/retour':['back'],'/passer':['pass'],
   '/jour':['advance',1],'/semaine':['advance',7],'/aide':['model'],'/indice':['hint'],
   '/sans':['decline'],'/silence':['quiet'],'/annuler':['undo']
 }))

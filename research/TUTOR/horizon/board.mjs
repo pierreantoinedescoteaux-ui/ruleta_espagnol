@@ -34,16 +34,35 @@ export function picture(board,k,other){
   const opening='¿Qué dos detalles recuerdas del dibujo?'
   const shown=board.bank.exposed(cue+' '+opening)
   if([k,other].some(z=>shown.includes(z)))return
-  const say=(a,b)=>'Recuerdo '+a+' y '+b+'.'
-  return task(k,'dibujo',cue,say(x.noun,y.noun),{format:'reply',opening,other,
-    skills:[k,other],models:[say(x.noun,y.noun),say(y.noun,x.noun)]})
+  const of=noun=>noun.startsWith('el ')?'del '+noun.slice(3):'de '+noun
+  const say=(a,b)=>['Recuerdo '+a+' y '+b+'.',a+' y '+b+'.',
+    'Me acuerdo '+of(a)+' y '+of(b)+'.']
+  const models=[...say(x.noun,y.noun),...say(y.noun,x.noun)]
+  return task(k,'dibujo',cue,models[0],{format:'reply',opening,other,skills:[k,other],models})
 }
 const decorate=(q,lane,why)=>({...q,lane,scope:'guided',help:[],new:false,why})
 const ready=(m,day)=>m?.hits&&!m.issue&&m.lastDay<day&&m.redirectDay==null
 const free=(s,k,day)=>day-(s.exposure[k]??-Infinity)>=7
 const rested=(s,k,day)=>free(s,k,day)&&day-s.memory[k].lastDay>=7
 
-export function choose(board,s,day,{pair=true,links}={}){
+// The short history depends on comparable independent attempts. No
+// access to learner profiles, predictions or answer-model parameters.
+function pressure(s,day){
+  let graded=0,hits=0,aided=0,previous=day,back=false
+  for(const e of s.log.slice(-24).reverse()){
+    if(e.scope!=='guided')continue
+    if(previous-e.day>14)back=true
+    previous=e.day
+    if(e.new)continue
+    if(e.shown.includes(e.target)){aided++;continue}
+    if(e.credit.includes(e.target)||e.penalty.includes(e.target)){
+      graded++
+      if(e.credit.includes(e.target))hits++
+    }
+  }
+  return {back,struggle:graded>=10&&hits/graded<.5,dependent:aided>=10&&graded<4}
+}
+export function choose(board,s,day,{pair=true,links,policy='balanced'}={}){
   const {bank,nouns}=board
   const f=s.follow
   if(s.focus)return next(bank,s,day,{links})
@@ -76,7 +95,8 @@ export function choose(board,s,day,{pair=true,links}={}){
   }
   const rate=s.scores.length>=10?s.scores.reduce((a,b)=>a+b)/s.scores.length:.7
   const backlog=old?day-old.due:0
-  const spacing=backlog>14?8:rate>.8?4:rate<.6?7:5
+  const load=policy==='balanced'?pressure(s,day):{}
+  const spacing=load.dependent?14:backlog>14?8:rate>.8?4:rate<.6?7:5
   if(fresh&&(!old||s.turn-s.lastNew>=spacing)){
     return {...request(bank,s,fresh.k,'new',day,{links}),position:fresh.i}
   }
@@ -88,6 +108,10 @@ export function choose(board,s,day,{pair=true,links}={}){
     else if(change&&s.turn-s.lastChallenge>=5){a=change;lane='transfer'}
   }
   const k=a.k,m=s.memory[k]
+  // A gap alone doesn't erase previous work. Begin with a shorter
+  // retrieval, preserving fresh situations until evidence recovers.
+  if(lane==='due'&&m.hits&&!m.issue&&(load.back||load.struggle&&m.productionDay!=null))
+    return decorate(bank.byKey.get(k).basic,lane,'Retrouve ce point avant de le combiner.')
   if(pair&&nouns.has(k)&&ready(m,day)&&pool.length>1){
     let best
     const topics=nouns.get(k).topics

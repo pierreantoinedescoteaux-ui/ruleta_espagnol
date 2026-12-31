@@ -1,4 +1,4 @@
-import {guarded} from "./display.mjs"
+import {material} from "./dependencies.mjs"
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {catalog} from '../catalog.mjs'
@@ -13,7 +13,7 @@ const data=JSON.parse(readFileSync(trace))
 const {interpret:read}=await import(path+'/research/COMPOSE/transfer/lab.mjs')
 const cards=catalog(stage)
 for(const source of ['reference','discovered','absent','misleading','unknown']){
-  const bank=guarded(course(cards))
+  const bank=material(course(cards))
   const feed=source==='reference'?data.reference_propagation:data.discovered_propagation
   const rows=source==='absent'?feed.map(([r,t])=>[{...r,facts:{}},t]):
     source==='misleading'?feed.map(([r,t])=>[r,{...t,keys:['unrelated']} ]):feed

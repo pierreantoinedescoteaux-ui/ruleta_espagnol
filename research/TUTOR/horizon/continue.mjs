@@ -1,4 +1,5 @@
-import {guarded} from "./display.mjs"
+import {reconsider} from './return.mjs'
+import {material} from "./dependencies.mjs"
 // One route for practice and replay. Render the public prompt only. The
 // caller supplies dates, unique event ids and synthetic storage.
 import {choose,prepare} from './board.mjs'
@@ -9,13 +10,18 @@ import {present,disclose} from '../present.mjs'
 import {invite} from './invitation.mjs'
 
 export function route(board,s,day,options={}){
-  const t=choose(board,s,day,options)
+  const follow=(!options.policy||options.policy==='balanced')&&s.turn-s.lastNew<8&&
+    reconsider(board.bank,s,day)
+  const t=follow||choose(board,s,day,options)
   if(options.policy==='joint'||options.policy==='solo')return t
   return invite(board.bank,s,t)
 }
 
 export function read(index,q,text,help=[]){
   const [a,o]=interpret(index,q,text,help)
+  // Partial heads can stand for coordinated lists or a second clause.
+  // They invite clarification. Don't judge the learner from one head.
+  if(o.basis==='partial')return [q,{message:'unknown',help,evidence:{}}]
   // A valid volunteered alternative does not complete a named constraint.
   // Keep direct observations and retry the requested idea later.
   if(q.constraint&&a.target!==q.target)return [a,{...o,message:'unknown',redirect:true}]
@@ -23,15 +29,20 @@ export function read(index,q,text,help=[]){
 }
 
 export function session(bank,json){
-  bank=guarded(bank)
+  bank=material(bank)
   const board=prepare(bank),index=indexAnswers(bank)
   const data=json?JSON.parse(json):{}
   let s=json?restore(data.state):start(),day=data.day??1,help=data.help??[]
   // Retain the authored exercise, never a learner answer. Re-picking after
   // disclosure could move the pending model or its help to another task.
-  let wanted=data.wanted,active=data.active
+  let wanted=data.wanted,active=data.active,passed=data.passed
+  const followId=()=>s.log.findLast(e=>e.scope==='guided')?.id
+  const skipDetour=()=>{
+    if(s.follow){passed=followId();delete s.follow}
+  }
+  if(passed&&passed===followId())delete s.follow
   if(active&&!active.skills?.every(k=>bank.byKey.has(k))){active=undefined;help=[]}
-  const snapshot=()=>JSON.stringify({state:save(s),day,help,wanted,active})
+  const snapshot=()=>JSON.stringify({state:save(s),day,help,wanted,active,passed})
   const goal=()=>{
     const row=bank.byKey.get(wanted?.target)
     return row?.full.find(t=>t.context===wanted.context&&t.object===wanted.object)
@@ -61,7 +72,7 @@ export function session(bank,json){
     const [actual,o]=read(index,q,text,help)
     const e=submit(s,actual,o,id,day)
     if(!e)return
-    if(!s.focus&&q.scope==='guided'&&(q.lane==='mission'||q.lane==='transfer'))wanted=undefined
+    if(!s.focus&&q.scope==='guided'&&(q.lane==='mission'||q.lane==='transfer'||q.lane==='revisit'))wanted=undefined
     const problem=e.penalty[0]??e.diagnostic?.[0]
     const tip=bank.byKey.get(problem)?.tip
     if(tip)disclose(bank,s,day,[problem],tip)
@@ -84,11 +95,15 @@ export function session(bank,json){
       else if(action==='focus'){
         if(!value?.length||!value.every(k=>bank.byKey.has(k)))throw Error('Sélection indisponible')
         focus(s,value,'révision')
-      }else if(action==='back'){if(s.focus)back(s);else wanted=undefined}
+      }else if(action==='back'||action==='pass'){
+        if(s.focus)back(s)
+        else{wanted=undefined;skipDetour()}
+      }
       else if(action==='goal'){
         if(!bank.byKey.get(value)?.full.length)throw Error('Situation indisponible')
         back(s)
         const {context,object}=bank.byKey.get(value).full[0]
+        if(s.follow&&(s.follow.context!==context||s.follow.object!==object))skipDetour()
         wanted={target:value,context,object}
       }
       reset()
