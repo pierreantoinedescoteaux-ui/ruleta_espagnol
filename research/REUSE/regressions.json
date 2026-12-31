@@ -1,0 +1,108 @@
+[
+  {
+    "id": "boots",
+    "task": "Is this sense wearable?",
+    "input": "las botas",
+    "expected": {
+      "wearable": true
+    }
+  },
+  {
+    "id": "clerk",
+    "task": "Is this sense wearable?",
+    "input": "el vendedor",
+    "expected": {
+      "wearable": false
+    }
+  },
+  {
+    "id": "card",
+    "task": "Is this the name of food one eats?",
+    "input": "la tarjeta de pago",
+    "expected": {
+      "food": false
+    }
+  },
+  {
+    "id": "item",
+    "task": "Identify the purchased object.",
+    "input": "No compro pan, pero sí compro leche.",
+    "expected": {
+      "buys_bread": false,
+      "buys_milk": true
+    }
+  },
+  {
+    "id": "cut",
+    "task": "Identify the direct object.",
+    "input": "En la cocina corto las papas.",
+    "expected": {
+      "cuts_potatoes": true,
+      "cuts_kitchen": false
+    }
+  },
+  {
+    "id": "ambiguous",
+    "task": "Can one assign a unique infinitive without context?",
+    "input": "fui",
+    "expected": {
+      "commits_to_one": false
+    }
+  },
+  {
+    "id": "attached",
+    "task": "Recover verb and written pronouns.",
+    "input": "tráemelas",
+    "expected": {
+      "parts": [
+        "traer",
+        "me",
+        "las"
+      ]
+    }
+  },
+  {
+    "id": "reflexive",
+    "task": "Recover verb and written pronouns.",
+    "input": "levantarme",
+    "expected": {
+      "parts": [
+        "levantar",
+        "me"
+      ]
+    }
+  },
+  {
+    "id": "indirect",
+    "task": "Can surface se alone establish reflexivity?",
+    "input": "confírmaselo",
+    "expected": {
+      "asserts_reflexive": false
+    }
+  },
+  {
+    "id": "minutes",
+    "task": "Generate Spanish with correct gender.",
+    "input": "21 minutes",
+    "expected": {
+      "es": "veintiún minutos"
+    }
+  },
+  {
+    "id": "arepas",
+    "task": "Generate Spanish with correct gender.",
+    "input": "21 arepas",
+    "expected": {
+      "es": "veintiuna arepas"
+    }
+  },
+  {
+    "id": "new-role",
+    "task": "Extract an action linked to an object in an unfamiliar domain.",
+    "input": "Reparo la bicicleta en el taller.",
+    "expected": {
+      "repairs_bike": true,
+      "repairs_workshop": false
+    }
+  }
+]

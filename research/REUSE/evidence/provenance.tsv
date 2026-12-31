@@ -1,0 +1,37 @@
+stage	source	level	blocked.bilingual form	blocked.role	broken	fn	fp	matched	tp
+57	ancestor	draft	0	0	0	0	0	4	2
+57	appliance size unknown	unknown	0	4	0	2	0	0	0
+57	associated concept	unknown	0	18	0	9	0	0	0
+57	calling instrument	draft	0	0	0	0	0	2	1
+57	common ancestor	draft	0	2	0	1	0	10	5
+57	competing definition	unknown	0	4	0	2	0	0	0
+57	competing senses	unknown	0	2	0	1	0	0	0
+57	forms	structural	2	8	0	4	0	20	11
+57	forms	unknown	0	0	0	0	0	0	0
+57	graph + ridge	supported	0	0	0	0	0	12	6
+57	insufficient evidence	unknown	0	6	0	3	0	0	0
+57	medium qualifier	draft	0	2	0	1	0	12	6
+57	portable qualifier	supported	0	0	0	0	0	8	4
+57	printed medium	draft	0	0	0	0	0	8	4
+57	ridge	draft	0	4	2	2	1	4	2
+57	spoken or written	unknown	0	0	0	0	0	0	0
+63	ancestor	draft	0	0	0	0	0	2	1
+63	appliance size unknown	unknown	0	2	0	1	0	0	0
+63	associated concept	unknown	0	4	0	2	0	0	0
+63	associated with event	unknown	0	2	0	1	0	0	0
+63	clarify application or food	unknown	0	8	0	4	0	0	0
+63	common ancestor	draft	2	0	0	0	0	2	2
+63	competing definition	unknown	0	12	0	6	0	0	0
+63	cosmetic qualifier	draft	0	0	0	0	0	16	8
+63	document qualifier	draft	0	0	0	0	0	8	4
+63	event or place	unknown	0	0	0	0	0	0	0
+63	forms	structural	0	8	0	4	0	48	24
+63	forms	unknown	0	2	0	1	0	0	0
+63	graph + ridge	supported	0	2	4	1	2	36	18
+63	head	draft	0	2	0	1	0	0	0
+63	insufficient evidence	unknown	0	4	0	2	0	0	0
+63	multiple translations	unknown	0	0	0	0	0	0	0
+63	ridge	draft	0	8	0	4	0	22	11
+63	route qualifier	draft	0	0	0	0	0	4	2
+63	temporal complement	draft	0	0	0	0	0	0	0
+63	unconfirmed person	unknown	0	0	0	0	0	0	0

@@ -1,0 +1,9 @@
+{
+  "name": "reuse-probes",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "inkjs": "2.4.1",
+    "leven": "4.1.0"
+  }
+}

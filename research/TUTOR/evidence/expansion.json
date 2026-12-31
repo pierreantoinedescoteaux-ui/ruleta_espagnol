@@ -1,0 +1,145 @@
+{
+ "records": 4,
+ "added": 3,
+ "construction": "obligation",
+ "pairedActions": 24,
+ "excluded": "[\"cosechar\",\"récolter\"]",
+ "earlierHits": 1,
+ "changed": "obligation · refus",
+ "transfers": 1,
+ "traces": [
+  {
+   "day": 102,
+   "why": "Nouvelle étape du parcours.",
+   "question": "Retiens le sens dans cette situation. · Dis en espagnol « broder ». · bordar · Je vais broder une fleur. → Voy a bordar una flor.",
+   "target": "[\"bordar\",\"broder\"]",
+   "credit": [],
+   "penalty": [],
+   "shown": [
+    "[\"bordar\",\"broder\"]"
+   ]
+  },
+  {
+   "day": 102,
+   "why": "Nouvelle étape du parcours.",
+   "question": "Retiens le sens dans cette situation. · Dis en espagnol « poncer ». · lijar · Je veux poncer la porte. → Quiero lijar la puerta.",
+   "target": "[\"lijar\",\"poncer\"]",
+   "credit": [],
+   "penalty": [],
+   "shown": [
+    "[\"lijar\",\"poncer\"]"
+   ]
+  },
+  {
+   "day": 103,
+   "why": "Vérifie le point resté ouvert.",
+   "question": "Dis en espagnol « broder ».",
+   "answer": "bordar",
+   "target": "[\"bordar\",\"broder\"]",
+   "credit": [
+    "[\"bordar\",\"broder\"]"
+   ],
+   "penalty": [],
+   "shown": []
+  },
+  {
+   "day": 103,
+   "why": "Vérifie le point resté ouvert.",
+   "question": "Dis en espagnol « poncer ».",
+   "answer": "lijar",
+   "target": "[\"lijar\",\"poncer\"]",
+   "credit": [
+    "[\"lijar\",\"poncer\"]"
+   ],
+   "penalty": [],
+   "shown": []
+  },
+  {
+   "day": 104,
+   "why": "Nouvelle étape du parcours.",
+   "question": "Pour une obligation, conjugue tener et ajoute que avant l’infinitif. · Je dois réparer la chaise. Tengo que reparar la silla.",
+   "target": "obligation",
+   "credit": [],
+   "penalty": [],
+   "shown": [
+    "obligation"
+   ]
+  },
+  {
+   "day": 105,
+   "why": "Vérifie le point resté ouvert.",
+   "question": "Je dois réparer la chaise. Tengo ___ reparar la silla.",
+   "answer": "que",
+   "target": "obligation",
+   "credit": [
+    "obligation"
+   ],
+   "penalty": [],
+   "shown": []
+  },
+  {
+   "day": 105,
+   "why": "Combine les éléments déjà pratiqués.",
+   "opening": "¿Qué te queda por hacer?",
+   "question": "Je dois broder une fleur.",
+   "answer": "Debo bordar una flor.",
+   "target": "obligation",
+   "credit": [
+    "[\"bordar\",\"broder\"]"
+   ],
+   "penalty": [],
+   "shown": []
+  },
+  {
+   "day": 105,
+   "why": "Message compris. Essaie la tournure.",
+   "question": "Je dois réparer la chaise. Tengo ___ reparar la silla.",
+   "answer": "que",
+   "target": "obligation",
+   "credit": [
+    "obligation"
+   ],
+   "penalty": [],
+   "shown": []
+  },
+  {
+   "day": 105,
+   "why": "Reprends la conversation.",
+   "opening": "¿Qué te queda por hacer?",
+   "question": "Je dois broder une fleur.",
+   "answer": "Tengo que bordar una flor.",
+   "target": "obligation",
+   "credit": [
+    "obligation",
+    "[\"bordar\",\"broder\"]"
+   ],
+   "penalty": [],
+   "shown": []
+  },
+  {
+   "day": 119,
+   "why": "Réutilise ce que tu connais dans une situation.",
+   "opening": "¿Por qué no vienes con nosotros?",
+   "question": "Réponds avec tes mots.",
+   "answer": "No puedo ir porque tengo que lijar la puerta.",
+   "target": "obligation",
+   "credit": [
+    "obligation",
+    "[\"lijar\",\"poncer\"]"
+   ],
+   "penalty": [],
+   "shown": []
+  },
+  {
+   "day": 102,
+   "question": "Je dois réparer la chaise. Tengo ___ reparar la silla.",
+   "answer": "que",
+   "target": "obligation",
+   "credit": [
+    "obligation"
+   ],
+   "penalty": [],
+   "shown": []
+  }
+ ]
+}

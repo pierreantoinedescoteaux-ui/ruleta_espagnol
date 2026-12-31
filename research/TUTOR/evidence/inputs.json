@@ -1,0 +1,354 @@
+{
+ "rows": [
+  {
+   "key": "[\"las botas\",\"les bottes\"]",
+   "report": {
+    "verified": {
+     "tasks": 3,
+     "offered": "J’aime les bottes.",
+     "agreement": true
+    },
+    "inferred": {
+     "tasks": 3,
+     "offered": "J’aime les bottes.",
+     "agreement": true
+    },
+    "absent": {
+     "tasks": 0,
+     "offered": "Dis en espagnol « les bottes ».",
+     "agreement": false
+    },
+    "corrupt": {
+     "tasks": 0,
+     "offered": "Dis en espagnol « les bottes ».",
+     "agreement": false
+    }
+   }
+  },
+  {
+   "key": "[\"el vestido\",\"la robe\"]",
+   "report": {
+    "verified": {
+     "tasks": 3,
+     "offered": "J’aime la robe.",
+     "agreement": true
+    },
+    "inferred": {
+     "tasks": 3,
+     "offered": "J’aime la robe.",
+     "agreement": true
+    },
+    "absent": {
+     "tasks": 0,
+     "offered": "Dis en espagnol « la robe ».",
+     "agreement": false
+    },
+    "corrupt": {
+     "tasks": 0,
+     "offered": "Dis en espagnol « la robe ».",
+     "agreement": false
+    }
+   }
+  },
+  {
+   "key": "[\"el paraguas\",\"le parapluie\"]",
+   "report": {
+    "verified": {
+     "tasks": 3,
+     "offered": "J’aime le parapluie.",
+     "agreement": true
+    },
+    "inferred": {
+     "tasks": 3,
+     "offered": "J’aime le parapluie.",
+     "agreement": true
+    },
+    "absent": {
+     "tasks": 0,
+     "offered": "Dis en espagnol « le parapluie ».",
+     "agreement": false
+    },
+    "corrupt": {
+     "tasks": 0,
+     "offered": "Dis en espagnol « le parapluie ».",
+     "agreement": false
+    }
+   }
+  },
+  {
+   "key": "[\"la máquina\",\"la machine\"]",
+   "report": {
+    "verified": {
+     "tasks": 3,
+     "offered": "J’aime la machine.",
+     "agreement": true
+    },
+    "inferred": {
+     "tasks": 3,
+     "offered": "J’aime la machine.",
+     "agreement": true
+    },
+    "absent": {
+     "tasks": 0,
+     "offered": "Dis en espagnol « la machine ».",
+     "agreement": false
+    },
+    "corrupt": {
+     "tasks": 0,
+     "offered": "Dis en espagnol « la machine ».",
+     "agreement": false
+    }
+   }
+  },
+  {
+   "key": "[\"las pesas\",\"les poids\"]",
+   "report": {
+    "verified": {
+     "tasks": 3,
+     "offered": "J’aime les poids.",
+     "agreement": true
+    },
+    "inferred": {
+     "tasks": 3,
+     "offered": "J’aime les poids.",
+     "agreement": true
+    },
+    "absent": {
+     "tasks": 0,
+     "offered": "Dis en espagnol « les poids ».",
+     "agreement": false
+    },
+    "corrupt": {
+     "tasks": 0,
+     "offered": "Dis en espagnol « les poids ».",
+     "agreement": false
+    }
+   }
+  },
+  {
+   "key": "[\"el fax\",\"le fax\"]",
+   "report": {
+    "verified": {
+     "tasks": 3,
+     "offered": "J’aime le fax.",
+     "agreement": true
+    },
+    "inferred": {
+     "tasks": 3,
+     "offered": "J’aime le fax.",
+     "agreement": true
+    },
+    "absent": {
+     "tasks": 0,
+     "offered": "Complète. La clínica todavía usa ___.",
+     "agreement": false
+    },
+    "corrupt": {
+     "tasks": 0,
+     "offered": "Complète. La clínica todavía usa ___.",
+     "agreement": false
+    }
+   }
+  },
+  {
+   "key": "[\"la vergüenza\",\"la honte\"]",
+   "report": {
+    "verified": {
+     "tasks": 3,
+     "offered": "J’aime la honte.",
+     "agreement": true
+    },
+    "inferred": {
+     "tasks": 3,
+     "offered": "J’aime la honte.",
+     "agreement": true
+    },
+    "absent": {
+     "tasks": 0,
+     "offered": "Dis en espagnol « la honte ».",
+     "agreement": false
+    },
+    "corrupt": {
+     "tasks": 0,
+     "offered": "Dis en espagnol « la honte ».",
+     "agreement": false
+    }
+   }
+  },
+  {
+   "key": "[\"el cable\",\"le câble\"]",
+   "report": {
+    "verified": {
+     "tasks": 3,
+     "offered": "J’aime le câble.",
+     "agreement": true
+    },
+    "inferred": {
+     "tasks": 3,
+     "offered": "J’aime le câble.",
+     "agreement": true
+    },
+    "absent": {
+     "tasks": 0,
+     "offered": "Dis en espagnol « le câble ».",
+     "agreement": false
+    },
+    "corrupt": {
+     "tasks": 0,
+     "offered": "Dis en espagnol « le câble ».",
+     "agreement": false
+    }
+   }
+  },
+  {
+   "key": "[\"el desodorante\",\"le déodorant\"]",
+   "report": {
+    "verified": {
+     "tasks": 3,
+     "offered": "J’aime le déodorant.",
+     "agreement": true
+    },
+    "inferred": {
+     "tasks": 3,
+     "offered": "J’aime le déodorant.",
+     "agreement": true
+    },
+    "absent": {
+     "tasks": 0,
+     "offered": "Dis en espagnol « le déodorant ».",
+     "agreement": false
+    },
+    "corrupt": {
+     "tasks": 0,
+     "offered": "Dis en espagnol « le déodorant ».",
+     "agreement": false
+    }
+   }
+  },
+  {
+   "key": "[\"el cartel\",\"l’affiche\"]",
+   "report": {
+    "verified": {
+     "tasks": 3,
+     "offered": "J’aime l’affiche.",
+     "agreement": true
+    },
+    "inferred": {
+     "tasks": 3,
+     "offered": "J’aime l’affiche.",
+     "agreement": true
+    },
+    "absent": {
+     "tasks": 0,
+     "offered": "Dis en espagnol « l’affiche ».",
+     "agreement": false
+    },
+    "corrupt": {
+     "tasks": 0,
+     "offered": "Dis en espagnol « l’affiche ».",
+     "agreement": false
+    }
+   }
+  }
+ ],
+ "snapshots": {
+  "verified": {
+   "credit": [
+    "color",
+    "pronoun"
+   ],
+   "penalty": [
+    "number"
+   ],
+   "next": "Au présent, complète avec gustar. Me ___ los libros.",
+   "corrected": "Au présent, complète avec gustar. Me ___ los libros."
+  },
+  "finite": {
+   "credit": [
+    "color",
+    "pronoun",
+    "plan",
+    "comparison",
+    "past",
+    "condition"
+   ],
+   "penalty": [
+    "number"
+   ],
+   "next": "Au présent, complète avec gustar. Me ___ los libros.",
+   "corrected": "Au présent, complète avec gustar. Me ___ los libros."
+  },
+  "flagged": {
+   "credit": [],
+   "penalty": [],
+   "next": "Au présent, complète avec gustar. Me ___ los libros.",
+   "corrected": "Au présent, complète avec gustar. Me ___ los libros."
+  },
+  "absent": {
+   "credit": [],
+   "penalty": [],
+   "next": "Si demain il pleut, je vais mettre les bottes rouges que j’ai achetées hier parce qu’elles me plaisent plus que les noires.",
+   "corrected": "Au présent, complète avec gustar. Me ___ los libros."
+  },
+  "wrong": {
+   "credit": [
+    "number"
+   ],
+   "penalty": [
+    "color"
+   ],
+   "next": "Les cahiers rouges · los cuadernos ___",
+   "corrected": "Au présent, complète avec gustar. Me ___ los libros."
+  },
+  "conflict": {
+   "credit": [],
+   "penalty": [],
+   "next": "Au présent, complète avec gustar. Me ___ los libros.",
+   "corrected": "Au présent, complète avec gustar. Me ___ los libros."
+  },
+  "unconfirmed": {
+   "credit": [],
+   "penalty": [],
+   "next": "Au présent, complète avec gustar. Me ___ los libros.",
+   "corrected": "Au présent, complète avec gustar. Me ___ los libros."
+  },
+  "confirmed": {
+   "credit": [
+    "color",
+    "pronoun"
+   ],
+   "penalty": [
+    "number"
+   ],
+   "next": "Au présent, complète avec gustar. Me ___ los libros.",
+   "corrected": "Au présent, complète avec gustar. Me ___ los libros."
+  }
+ },
+ "relation": {
+  "correct": {
+   "bridge": "abrir|pres|0",
+   "why": "Compare avec un acquis.",
+   "credit": []
+  },
+  "bad": {
+   "why": "Nouvelle étape du parcours.",
+   "credit": []
+  },
+  "missing": {
+   "why": "Nouvelle étape du parcours.",
+   "credit": []
+  },
+  "dangling": {
+   "why": "Nouvelle étape du parcours.",
+   "credit": []
+  }
+ },
+ "grades": {
+  "quiet": [
+   "duration"
+  ],
+  "spoken": [
+   "duration"
+  ]
+ }
+}

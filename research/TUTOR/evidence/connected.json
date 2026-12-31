@@ -1,0 +1,182 @@
+{
+  "stage": 63,
+  "scope": "CONNECT",
+  "results": {
+    "REUSE": {
+      "public_controls": {
+        "wear": {
+          "positive": 7,
+          "negative": 5
+        },
+        "activity": {
+          "negative": 4,
+          "positive": 4
+        },
+        "carry": {
+          "positive": 6,
+          "negative": 3
+        },
+        "color": {
+          "negative": 4,
+          "positive": 6
+        },
+        "ride": {
+          "negative": 4,
+          "positive": 4
+        },
+        "duration": {
+          "positive": 3,
+          "negative": 3
+        },
+        "eat": {
+          "positive": 5,
+          "negative": 5
+        },
+        "drink": {
+          "negative": 3,
+          "positive": 3
+        }
+      },
+      "differences": [],
+      "soft_preferences": {
+        "rain": "preferred",
+        "cold": "preferred",
+        "thirst": "preferred",
+        "navigate": "preferred"
+      },
+      "unverified_positive_offers_by_first_batch": {
+        "5": {
+          "wear": 48,
+          "carry": 54,
+          "activity": 9,
+          "eat": 11,
+          "duration": 10,
+          "ride": 9
+        },
+        "20": {
+          "carry": 15,
+          "activity": 20,
+          "ride": 2,
+          "drink": 1,
+          "eat": 4,
+          "color": 13
+        },
+        "51": {
+          "activity": 124,
+          "carry": 60,
+          "ride": 4,
+          "eat": 85,
+          "drink": 36,
+          "wear": 4
+        },
+        "57": {
+          "activity": 11,
+          "carry": 13
+        },
+        "63": {
+          "carry": 10,
+          "activity": 24,
+          "wear": 4,
+          "drink": 1,
+          "eat": 1
+        }
+      },
+      "offers_without_source": 0,
+      "positive_control_roles_lost": [],
+      "offers_beyond_positive_controls_to_audit": 521,
+      "unverified_scene_slots": {
+        "rain": 208,
+        "cold": 56,
+        "run": 94,
+        "hike": 152,
+        "travel": 167,
+        "market": 101,
+        "restaurant": 101,
+        "work": 15,
+        "weekend": 188,
+        "after-work": 188,
+        "cafe": 38
+      }
+    },
+    "propagation/reference": {
+      "by_role": {
+        "wear": {
+          "requested": 21,
+          "candidate": 21
+        },
+        "carry": {
+          "requested": 18,
+          "candidate": 18
+        },
+        "eat": {
+          "requested": 10,
+          "candidate": 10
+        },
+        "ride": {
+          "requested": 8,
+          "candidate": 8
+        },
+        "activity": {
+          "requested": 8,
+          "candidate": 8
+        },
+        "drink": {
+          "requested": 6,
+          "candidate": 6
+        }
+      },
+      "candidates_in_multiple_contexts": 29
+    },
+    "COMPOSE/reference": {
+      "supported": 12,
+      "investigate": [],
+      "answer_differences": []
+    },
+    "propagation/discovered": {
+      "by_role": {
+        "wear": {
+          "requested": 168,
+          "candidate": 150,
+          "unsupported": 18
+        },
+        "carry": {
+          "requested": 456,
+          "candidate": 393,
+          "unsupported": 51,
+          "repeated_surface": 12
+        },
+        "eat": {
+          "requested": 202,
+          "candidate": 186,
+          "unsupported": 16
+        },
+        "ride": {
+          "requested": 30,
+          "candidate": 26,
+          "unsupported": 4
+        },
+        "activity": {
+          "requested": 376,
+          "candidate": 374,
+          "repeated_surface": 2
+        },
+        "drink": {
+          "requested": 76,
+          "candidate": 66,
+          "repeated_surface": 2,
+          "unsupported": 8
+        }
+      },
+      "candidates_in_multiple_contexts": 507
+    },
+    "COMPOSE/discovered": {
+      "supported": 12,
+      "investigate": [],
+      "answer_differences": []
+    },
+    "TUTOR/fixture": [],
+    "TUTOR/reference": [],
+    "TUTOR/discovered": []
+  },
+  "status": "Diagnostic only. Review failures, omissions and fresh topics."
+}

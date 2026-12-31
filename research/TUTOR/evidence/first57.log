@@ -1,0 +1,14 @@
+persistent spacing app turns 2160 753 555/558 0/130/144 0/0 91 3.385 941215
+persistent spacing split turns 2160 763 348/587 28/77/84 6/8 135 2.534 927975
+persistent spacing fixed turns 2160 354 787/807 1/88/106 5/22 54 0.163 940819
+persistent spacing adaptive turns 2160 327 798/818 1/87/101 8/32 60 0.116 932927
+persistent spacing reserve turns 2160 256 927/951 0/68/81 50/76 62 0.191 926747
+persistent spacing fsrs turns 2160 318 449/755 11/43/47 29/66 92 0.214 920187
+persistent spacing combined turns 2160 285 283/691 13/29/31 53/82 102 0.184 919340
+strong spacing app turns 2160 1800 5/5 74/142/150 3/3 1785 5.875 996593
+strong spacing split turns 2160 1800 0/6 74/142/149 2/2 1785 4.985 996583
+strong spacing fixed turns 2160 378 12/12 5/24/27 188/190 374 0.167 922936
+strong spacing adaptive turns 2160 545 7/7 17/65/70 120/120 539 0.185 936149
+strong spacing reserve turns 2160 368 13/13 11/16/18 240/243 364 0.211 920672
+strong spacing fsrs turns 2160 547 7/7 6/37/41 73/73 541 0.456 938017
+strong spacing combined turns 2160 459 9/11 2/11/12 214/216 454 0.522 928825

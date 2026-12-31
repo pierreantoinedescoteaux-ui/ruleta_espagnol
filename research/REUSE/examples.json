@@ -1,0 +1,76 @@
+[
+  {
+    "goal": "REUSE",
+    "task": "theme-26-task-prefer",
+    "skill": "quantity agreement",
+    "fixture": true,
+    "registered": false,
+    "amounts": [
+      21,
+      41
+    ],
+    "unit": "min",
+    "supplied": [
+      "Spanish options",
+      "French cue"
+    ],
+    "opening": "Podemos hacer una pausa. ¿Qué prefieres: descansar veintiún minutos o descansar cuarenta y un minutos?",
+    "cue": "Choisis entre « faire une pause de vingt-et-une minutes » et « faire une pause de quarante-et-une minutes ».",
+    "wrong": "Prefiero descansar veintiuno minutos.",
+    "wrongChoice": -1,
+    "replies": [
+      {
+        "es": "Prefiero descansar veintiún minutos.",
+        "fr": "Je préfère faire une pause de vingt-et-une minutes.",
+        "alternative": "Quiero descansar veintiún minutos.",
+        "observedChoice": 0,
+        "next": "¿Dónde paramos?"
+      },
+      {
+        "es": "Prefiero descansar cuarenta y un minutos.",
+        "fr": "Je préfère faire une pause de quarante-et-une minutes.",
+        "alternative": "Quiero descansar cuarenta y un minutos.",
+        "observedChoice": 1,
+        "next": "¿Dónde paramos?"
+      }
+    ],
+    "credit": null
+  },
+  {
+    "goal": "REUSE",
+    "task": "theme-27-task-prefer",
+    "skill": "quantity agreement",
+    "fixture": true,
+    "registered": false,
+    "amounts": [
+      21,
+      32
+    ],
+    "unit": "arepa",
+    "supplied": [
+      "Spanish options",
+      "French cue"
+    ],
+    "opening": "Hay que pedir arepas para el grupo. ¿Qué prefieres: pedir veintiuna arepas o pedir treinta y dos arepas?",
+    "cue": "Choisis entre « commander vingt-et-une arepas » et « commander trente-deux arepas ».",
+    "wrong": "Prefiero pedir veintiún arepas.",
+    "wrongChoice": -1,
+    "replies": [
+      {
+        "es": "Prefiero pedir veintiuna arepas.",
+        "fr": "Je préfère commander vingt-et-une arepas.",
+        "alternative": "Quiero pedir veintiuna arepas.",
+        "observedChoice": 0,
+        "next": "¿Es para llevar?"
+      },
+      {
+        "es": "Prefiero pedir treinta y dos arepas.",
+        "fr": "Je préfère commander trente-deux arepas.",
+        "alternative": "Quiero pedir treinta y dos arepas.",
+        "observedChoice": 1,
+        "next": "¿Es para llevar?"
+      }
+    ],
+    "credit": null
+  }
+]

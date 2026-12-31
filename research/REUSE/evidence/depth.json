@@ -1,0 +1,119 @@
+{
+  "all_keys": 2520,
+  "missing": 0,
+  "distinct_candidates": 1923,
+  "repeated_or_copied": 0,
+  "topics_with_candidates": 63,
+  "new_key_coverage": {
+    "5": [
+      180,
+      231
+    ],
+    "20": [
+      404,
+      593
+    ],
+    "51": [
+      1071,
+      1358
+    ],
+    "57": [
+      121,
+      142
+    ],
+    "63": [
+      147,
+      196
+    ]
+  },
+  "families": [
+    [
+      "agreement",
+      675
+    ],
+    [
+      "verb morphology",
+      232
+    ],
+    [
+      "photograph",
+      214
+    ],
+    [
+      "activity",
+      184
+    ],
+    [
+      "carry",
+      152
+    ],
+    [
+      "talk",
+      130
+    ],
+    [
+      "eat",
+      97
+    ],
+    [
+      "read",
+      43
+    ],
+    [
+      "derivation",
+      37
+    ],
+    [
+      "drink",
+      36
+    ],
+    [
+      "pain",
+      32
+    ],
+    [
+      "attribute",
+      19
+    ],
+    [
+      "ride",
+      13
+    ],
+    [
+      "modifier",
+      13
+    ],
+    [
+      "color",
+      13
+    ]
+  ],
+  "top_omissions": [
+    [
+      "no supported relation or diagnostic",
+      597
+    ]
+  ],
+  "unrepresented_topics": [],
+  "investigate": [],
+  "status": "READY FOR REVIEW",
+  "regressions": {
+    "matched": [
+      "boots",
+      "clerk",
+      "card",
+      "item",
+      "cut",
+      "ambiguous",
+      "attached",
+      "reflexive",
+      "indirect",
+      "minutes",
+      "arepas",
+      "new-role"
+    ],
+    "unknown": [],
+    "different": [],
+    "missing": []
+  }
+}

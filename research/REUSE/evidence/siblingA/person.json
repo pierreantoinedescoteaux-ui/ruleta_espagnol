@@ -1,0 +1,51 @@
+{
+  "coverage": {
+    "changed": 36,
+    "before": 36,
+    "after": 36
+  },
+  "examples": [
+    {
+      "source": {
+        "es": "parar",
+        "fr": "s’arrêter"
+      },
+      "before": [
+        "Si tengo tiempo el sábado, voy a parar porque me gusta.",
+        "Si j’ai le temps samedi, je vais m’arrêter parce que ça me plaît."
+      ],
+      "after": [
+        "Si tengo tiempo el sábado, voy a parar porque me gusta.",
+        "Si j’ai le temps samedi, je vais m’arrêter parce que ça me plaît."
+      ]
+    },
+    {
+      "source": {
+        "es": "descansar",
+        "fr": "se reposer"
+      },
+      "before": [
+        "Si tengo tiempo el sábado, voy a descansar porque me gusta.",
+        "Si j’ai le temps samedi, je vais me reposer parce que ça me plaît."
+      ],
+      "after": [
+        "Si tengo tiempo el sábado, voy a descansar porque me gusta.",
+        "Si j’ai le temps samedi, je vais me reposer parce que ça me plaît."
+      ]
+    },
+    {
+      "source": {
+        "es": "casarse",
+        "fr": "se marier"
+      },
+      "before": [
+        "Si tengo tiempo el sábado, voy a casarme porque me gusta.",
+        "Si j’ai le temps samedi, je vais me marier parce que ça me plaît."
+      ],
+      "after": [
+        "Si tengo tiempo el sábado, voy a casarme porque me gusta.",
+        "Si j’ai le temps samedi, je vais me marier parce que ça me plaît."
+      ]
+    }
+  ]
+}

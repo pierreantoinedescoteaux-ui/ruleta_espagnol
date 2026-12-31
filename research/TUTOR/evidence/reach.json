@@ -1,0 +1,792 @@
+{
+ "metrics": {
+  "5": {
+   "keys": 231,
+   "lexical": 231,
+   "gap": 230,
+   "sentence": 225,
+   "reply": 113,
+   "open": 113,
+   "permissive": 134,
+   "novel": 231
+  },
+  "20": {
+   "keys": 593,
+   "lexical": 592,
+   "gap": 589,
+   "sentence": 578,
+   "reply": 270,
+   "open": 270,
+   "permissive": 315,
+   "novel": 592
+  },
+  "51": {
+   "keys": 1358,
+   "lexical": 1358,
+   "gap": 1358,
+   "sentence": 1322,
+   "reply": 652,
+   "open": 650,
+   "permissive": 743,
+   "novel": 1340
+  },
+  "57": {
+   "keys": 142,
+   "lexical": 142,
+   "gap": 141,
+   "sentence": 131,
+   "reply": 71,
+   "open": 70,
+   "permissive": 84,
+   "novel": 136
+  },
+  "63": {
+   "keys": 196,
+   "lexical": 196,
+   "gap": 196,
+   "sentence": 189,
+   "reply": 93,
+   "open": 92,
+   "permissive": 99,
+   "novel": 187
+  }
+ },
+ "topics": {
+  "Vêtements et boutiques": {
+   "keys": 73,
+   "lexical": 73,
+   "gap": 72,
+   "sentence": 71,
+   "reply": 59,
+   "open": 59,
+   "permissive": 66,
+   "novel": 73
+  },
+  "Au marché": {
+   "keys": 20,
+   "lexical": 20,
+   "gap": 20,
+   "sentence": 19,
+   "reply": 8,
+   "open": 8,
+   "permissive": 9,
+   "novel": 20
+  },
+  "Heure et durée": {
+   "keys": 34,
+   "lexical": 34,
+   "gap": 34,
+   "sentence": 34,
+   "reply": 0,
+   "open": 0,
+   "permissive": 2,
+   "novel": 34
+  },
+  "Course à pied": {
+   "keys": 57,
+   "lexical": 57,
+   "gap": 57,
+   "sentence": 56,
+   "reply": 8,
+   "open": 8,
+   "permissive": 10,
+   "novel": 57
+  },
+  "Dans les transports": {
+   "keys": 47,
+   "lexical": 47,
+   "gap": 47,
+   "sentence": 45,
+   "reply": 38,
+   "open": 38,
+   "permissive": 47,
+   "novel": 47
+  },
+  "En classe": {
+   "keys": 83,
+   "lexical": 83,
+   "gap": 82,
+   "sentence": 82,
+   "reply": 53,
+   "open": 53,
+   "permissive": 60,
+   "novel": 82
+  },
+  "Quand et où ?": {
+   "keys": 57,
+   "lexical": 57,
+   "gap": 57,
+   "sentence": 56,
+   "reply": 3,
+   "open": 3,
+   "permissive": 7,
+   "novel": 57
+  },
+  "Mon quartier et mes proches": {
+   "keys": 115,
+   "lexical": 115,
+   "gap": 115,
+   "sentence": 113,
+   "reply": 70,
+   "open": 70,
+   "permissive": 77,
+   "novel": 115
+  },
+  "Objets perdus": {
+   "keys": 27,
+   "lexical": 27,
+   "gap": 27,
+   "sentence": 27,
+   "reply": 10,
+   "open": 10,
+   "permissive": 13,
+   "novel": 27
+  },
+  "Pays et langues": {
+   "keys": 47,
+   "lexical": 47,
+   "gap": 47,
+   "sentence": 47,
+   "reply": 10,
+   "open": 10,
+   "permissive": 17,
+   "novel": 47
+  },
+  "Les faux amis": {
+   "keys": 9,
+   "lexical": 9,
+   "gap": 9,
+   "sentence": 9,
+   "reply": 2,
+   "open": 2,
+   "permissive": 4,
+   "novel": 9
+  },
+  "De l’adjectif à l’adverbe": {
+   "keys": 10,
+   "lexical": 10,
+   "gap": 10,
+   "sentence": 9,
+   "reply": 0,
+   "open": 0,
+   "permissive": 0,
+   "novel": 10
+  },
+  "Quel temps choisir ?": {
+   "keys": 7,
+   "lexical": 7,
+   "gap": 7,
+   "sentence": 7,
+   "reply": 0,
+   "open": 0,
+   "permissive": 0,
+   "novel": 7
+  },
+  "Qui, quoi ou quel lieu ?": {
+   "keys": 10,
+   "lexical": 10,
+   "gap": 10,
+   "sentence": 10,
+   "reply": 10,
+   "open": 10,
+   "permissive": 10,
+   "novel": 10
+  },
+  "Animaux de Colombie": {
+   "keys": 54,
+   "lexical": 54,
+   "gap": 54,
+   "sentence": 52,
+   "reply": 50,
+   "open": 50,
+   "permissive": 54,
+   "novel": 54
+  },
+  "Décrire une personne": {
+   "keys": 39,
+   "lexical": 39,
+   "gap": 39,
+   "sentence": 38,
+   "reply": 6,
+   "open": 6,
+   "permissive": 11,
+   "novel": 39
+  },
+  "Les pronoms compléments": {
+   "keys": 24,
+   "lexical": 23,
+   "gap": 21,
+   "sentence": 19,
+   "reply": 0,
+   "open": 0,
+   "permissive": 0,
+   "novel": 24
+  },
+  "Les couleurs": {
+   "keys": 13,
+   "lexical": 13,
+   "gap": 13,
+   "sentence": 13,
+   "reply": 0,
+   "open": 0,
+   "permissive": 0,
+   "novel": 13
+  },
+  "Se présenter": {
+   "keys": 49,
+   "lexical": 49,
+   "gap": 49,
+   "sentence": 48,
+   "reply": 14,
+   "open": 14,
+   "permissive": 15,
+   "novel": 49
+  },
+  "Du jardin à la mer": {
+   "keys": 49,
+   "lexical": 49,
+   "gap": 49,
+   "sentence": 48,
+   "reply": 42,
+   "open": 42,
+   "permissive": 47,
+   "novel": 49
+  },
+  "Arts et sorties": {
+   "keys": 78,
+   "lexical": 78,
+   "gap": 78,
+   "sentence": 76,
+   "reply": 55,
+   "open": 55,
+   "permissive": 62,
+   "novel": 77
+  },
+  "Les services en ville": {
+   "keys": 55,
+   "lexical": 55,
+   "gap": 55,
+   "sentence": 55,
+   "reply": 38,
+   "open": 38,
+   "permissive": 41,
+   "novel": 55
+  },
+  "Faire les courses": {
+   "keys": 93,
+   "lexical": 93,
+   "gap": 93,
+   "sentence": 92,
+   "reply": 67,
+   "open": 67,
+   "permissive": 75,
+   "novel": 92
+  },
+  "Au café": {
+   "keys": 35,
+   "lexical": 35,
+   "gap": 35,
+   "sentence": 31,
+   "reply": 0,
+   "open": 0,
+   "permissive": 3,
+   "novel": 35
+  },
+  "Une soirée salsa à Cali": {
+   "keys": 28,
+   "lexical": 28,
+   "gap": 28,
+   "sentence": 22,
+   "reply": 19,
+   "open": 18,
+   "permissive": 26,
+   "novel": 28
+  },
+  "Les verbes de A à Z": {
+   "keys": 67,
+   "lexical": 67,
+   "gap": 67,
+   "sentence": 67,
+   "reply": 0,
+   "open": 0,
+   "permissive": 0,
+   "novel": 65
+  },
+  "Sports et jeux": {
+   "keys": 57,
+   "lexical": 57,
+   "gap": 57,
+   "sentence": 54,
+   "reply": 46,
+   "open": 46,
+   "permissive": 50,
+   "novel": 57
+  },
+  "Monter un projet": {
+   "keys": 52,
+   "lexical": 52,
+   "gap": 52,
+   "sentence": 51,
+   "reply": 17,
+   "open": 17,
+   "permissive": 18,
+   "novel": 52
+  },
+  "Faire connaissance à Cali": {
+   "keys": 18,
+   "lexical": 18,
+   "gap": 18,
+   "sentence": 18,
+   "reply": 0,
+   "open": 0,
+   "permissive": 0,
+   "novel": 18
+  },
+  "Le corps en mouvement": {
+   "keys": 40,
+   "lexical": 40,
+   "gap": 40,
+   "sentence": 40,
+   "reply": 38,
+   "open": 38,
+   "permissive": 40,
+   "novel": 40
+  },
+  "La météo": {
+   "keys": 38,
+   "lexical": 38,
+   "gap": 38,
+   "sentence": 38,
+   "reply": 26,
+   "open": 26,
+   "permissive": 28,
+   "novel": 38
+  },
+  "Se faire comprendre": {
+   "keys": 54,
+   "lexical": 54,
+   "gap": 54,
+   "sentence": 51,
+   "reply": 9,
+   "open": 9,
+   "permissive": 11,
+   "novel": 53
+  },
+  "Les pronoms sujets": {
+   "keys": 10,
+   "lexical": 10,
+   "gap": 10,
+   "sentence": 10,
+   "reply": 0,
+   "open": 0,
+   "permissive": 0,
+   "novel": 10
+  },
+  "Vacances et loisirs": {
+   "keys": 79,
+   "lexical": 79,
+   "gap": 79,
+   "sentence": 78,
+   "reply": 38,
+   "open": 38,
+   "permissive": 48,
+   "novel": 76
+  },
+  "Un sentier fermé": {
+   "keys": 20,
+   "lexical": 20,
+   "gap": 20,
+   "sentence": 20,
+   "reply": 16,
+   "open": 15,
+   "permissive": 17,
+   "novel": 19
+  },
+  "Chez moi": {
+   "keys": 84,
+   "lexical": 84,
+   "gap": 84,
+   "sentence": 84,
+   "reply": 56,
+   "open": 56,
+   "permissive": 62,
+   "novel": 84
+  },
+  "Au restaurant": {
+   "keys": 18,
+   "lexical": 18,
+   "gap": 18,
+   "sentence": 18,
+   "reply": 10,
+   "open": 10,
+   "permissive": 12,
+   "novel": 18
+  },
+  "Vivre ensemble": {
+   "keys": 47,
+   "lexical": 47,
+   "gap": 47,
+   "sentence": 46,
+   "reply": 31,
+   "open": 31,
+   "permissive": 35,
+   "novel": 47
+  },
+  "Raconter une histoire": {
+   "keys": 51,
+   "lexical": 51,
+   "gap": 51,
+   "sentence": 50,
+   "reply": 22,
+   "open": 22,
+   "permissive": 25,
+   "novel": 51
+  },
+  "Poser des questions": {
+   "keys": 30,
+   "lexical": 30,
+   "gap": 30,
+   "sentence": 30,
+   "reply": 0,
+   "open": 0,
+   "permissive": 0,
+   "novel": 27
+  },
+  "Randonnée en groupe": {
+   "keys": 11,
+   "lexical": 11,
+   "gap": 11,
+   "sentence": 11,
+   "reply": 1,
+   "open": 1,
+   "permissive": 2,
+   "novel": 11
+  },
+  "Donner son avis": {
+   "keys": 71,
+   "lexical": 71,
+   "gap": 71,
+   "sentence": 65,
+   "reply": 4,
+   "open": 4,
+   "permissive": 5,
+   "novel": 70
+  },
+  "Du français à l’espagnol": {
+   "keys": 7,
+   "lexical": 7,
+   "gap": 7,
+   "sentence": 7,
+   "reply": 4,
+   "open": 4,
+   "permissive": 4,
+   "novel": 5
+  },
+  "À la carte": {
+   "keys": 46,
+   "lexical": 46,
+   "gap": 46,
+   "sentence": 40,
+   "reply": 28,
+   "open": 28,
+   "permissive": 33,
+   "novel": 46
+  },
+  "Paysages et sentiers": {
+   "keys": 11,
+   "lexical": 11,
+   "gap": 11,
+   "sentence": 11,
+   "reply": 10,
+   "open": 10,
+   "permissive": 11,
+   "novel": 11
+  },
+  "Au travail": {
+   "keys": 50,
+   "lexical": 50,
+   "gap": 50,
+   "sentence": 50,
+   "reply": 36,
+   "open": 36,
+   "permissive": 42,
+   "novel": 50
+  },
+  "Parler des autres": {
+   "keys": 64,
+   "lexical": 64,
+   "gap": 64,
+   "sentence": 64,
+   "reply": 15,
+   "open": 15,
+   "permissive": 17,
+   "novel": 63
+  },
+  "Nombres et quantités": {
+   "keys": 44,
+   "lexical": 44,
+   "gap": 44,
+   "sentence": 44,
+   "reply": 0,
+   "open": 0,
+   "permissive": 1,
+   "novel": 44
+  },
+  "Au café à Cartagena": {
+   "keys": 13,
+   "lexical": 13,
+   "gap": 13,
+   "sentence": 13,
+   "reply": 9,
+   "open": 9,
+   "permissive": 9,
+   "novel": 12
+  },
+  "Choisir son plat": {
+   "keys": 57,
+   "lexical": 57,
+   "gap": 57,
+   "sentence": 56,
+   "reply": 34,
+   "open": 34,
+   "permissive": 39,
+   "novel": 56
+  },
+  "À la pharmacie": {
+   "keys": 30,
+   "lexical": 30,
+   "gap": 30,
+   "sentence": 30,
+   "reply": 23,
+   "open": 23,
+   "permissive": 27,
+   "novel": 30
+  },
+  "À la salle de sport": {
+   "keys": 25,
+   "lexical": 25,
+   "gap": 25,
+   "sentence": 25,
+   "reply": 14,
+   "open": 13,
+   "permissive": 14,
+   "novel": 23
+  },
+  "Les adjectifs et les accords": {
+   "keys": 10,
+   "lexical": 10,
+   "gap": 10,
+   "sentence": 8,
+   "reply": 0,
+   "open": 0,
+   "permissive": 0,
+   "novel": 6
+  },
+  "Would, could et should": {
+   "keys": 10,
+   "lexical": 10,
+   "gap": 10,
+   "sentence": 10,
+   "reply": 0,
+   "open": 0,
+   "permissive": 0,
+   "novel": 10
+  },
+  "Du verbe au nom": {
+   "keys": 9,
+   "lexical": 9,
+   "gap": 9,
+   "sentence": 9,
+   "reply": 9,
+   "open": 9,
+   "permissive": 9,
+   "novel": 9
+  },
+  "Relier les idées": {
+   "keys": 10,
+   "lexical": 10,
+   "gap": 10,
+   "sentence": 10,
+   "reply": 0,
+   "open": 0,
+   "permissive": 0,
+   "novel": 10
+  },
+  "Écrans et messages": {
+   "keys": 78,
+   "lexical": 78,
+   "gap": 77,
+   "sentence": 69,
+   "reply": 48,
+   "open": 48,
+   "permissive": 61,
+   "novel": 78
+  },
+  "Visite guidée": {
+   "keys": 24,
+   "lexical": 24,
+   "gap": 24,
+   "sentence": 24,
+   "reply": 18,
+   "open": 18,
+   "permissive": 19,
+   "novel": 23
+  },
+  "Émotions": {
+   "keys": 42,
+   "lexical": 42,
+   "gap": 42,
+   "sentence": 42,
+   "reply": 22,
+   "open": 22,
+   "permissive": 22,
+   "novel": 41
+  },
+  "La toilette et les soins": {
+   "keys": 40,
+   "lexical": 40,
+   "gap": 40,
+   "sentence": 38,
+   "reply": 19,
+   "open": 19,
+   "permissive": 21,
+   "novel": 40
+  },
+  "Au quotidien en Colombie": {
+   "keys": 28,
+   "lexical": 28,
+   "gap": 28,
+   "sentence": 24,
+   "reply": 5,
+   "open": 5,
+   "permissive": 6,
+   "novel": 24
+  },
+  "Dépannage Internet": {
+   "keys": 24,
+   "lexical": 24,
+   "gap": 24,
+   "sentence": 24,
+   "reply": 21,
+   "open": 20,
+   "permissive": 21,
+   "novel": 23
+  },
+  "Décrire un lieu": {
+   "keys": 38,
+   "lexical": 38,
+   "gap": 38,
+   "sentence": 37,
+   "reply": 8,
+   "open": 8,
+   "permissive": 10,
+   "novel": 36
+  }
+ },
+ "types": {
+  "Nom": {
+   "keys": 1269,
+   "lexical": 1269,
+   "gap": 1267,
+   "sentence": 1226,
+   "reply": 1072,
+   "open": 1070,
+   "permissive": 1223,
+   "novel": 1256
+  },
+  "Verbe": {
+   "keys": 145,
+   "lexical": 145,
+   "gap": 144,
+   "sentence": 141,
+   "reply": 22,
+   "open": 22,
+   "permissive": 22,
+   "novel": 144
+  },
+  "Expression": {
+   "keys": 497,
+   "lexical": 497,
+   "gap": 497,
+   "sentence": 491,
+   "reply": 0,
+   "open": 0,
+   "permissive": 15,
+   "novel": 494
+  },
+  "lexique": {
+   "keys": 307,
+   "lexical": 306,
+   "gap": 304,
+   "sentence": 297,
+   "reply": 105,
+   "open": 103,
+   "permissive": 115,
+   "novel": 293
+  },
+  "Adverbe": {
+   "keys": 56,
+   "lexical": 56,
+   "gap": 56,
+   "sentence": 54,
+   "reply": 0,
+   "open": 0,
+   "permissive": 0,
+   "novel": 54
+  },
+  "Préposition": {
+   "keys": 5,
+   "lexical": 5,
+   "gap": 5,
+   "sentence": 4,
+   "reply": 0,
+   "open": 0,
+   "permissive": 0,
+   "novel": 5
+  },
+  "Conjonction": {
+   "keys": 5,
+   "lexical": 5,
+   "gap": 5,
+   "sentence": 3,
+   "reply": 0,
+   "open": 0,
+   "permissive": 0,
+   "novel": 5
+  },
+  "Adjectif": {
+   "keys": 180,
+   "lexical": 180,
+   "gap": 180,
+   "sentence": 173,
+   "reply": 0,
+   "open": 0,
+   "permissive": 0,
+   "novel": 179
+  },
+  "Pronom": {
+   "keys": 16,
+   "lexical": 16,
+   "gap": 16,
+   "sentence": 16,
+   "reply": 0,
+   "open": 0,
+   "permissive": 0,
+   "novel": 16
+  },
+  "Numéral": {
+   "keys": 40,
+   "lexical": 40,
+   "gap": 40,
+   "sentence": 40,
+   "reply": 0,
+   "open": 0,
+   "permissive": 0,
+   "novel": 40
+  }
+ },
+ "reasons": {
+  "visible target or unverified span": 1,
+  "ambiguous repeated cue": 3
+ }
+}

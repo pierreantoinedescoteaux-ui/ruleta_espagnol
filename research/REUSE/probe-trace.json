@@ -1,0 +1,108 @@
+{
+  "boots": [
+    "boots",
+    "specific ancestor@4e1e1078efa6"
+  ],
+  "clerk": [
+    "person",
+    "graph + ridge@4e1e1078efa6"
+  ],
+  "card": [
+    "document",
+    "document type@4e1e1078efa6"
+  ],
+  "item": [
+    {
+      "verb": "comprar",
+      "head": "pan",
+      "positive": false,
+      "surface": "compro"
+    },
+    {
+      "verb": "comprar",
+      "head": "leche",
+      "positive": true,
+      "surface": "compro"
+    }
+  ],
+  "cut": [
+    {
+      "verb": "cortar",
+      "head": "papas",
+      "positive": true,
+      "surface": "corto"
+    }
+  ],
+  "ambiguous": {
+    "analyses": [
+      [
+        "ir"
+      ],
+      [
+        "ser"
+      ]
+    ],
+    "unique": false,
+    "reflexive": null
+  },
+  "attached": {
+    "analyses": [
+      [
+        "traer",
+        "me",
+        "las"
+      ]
+    ],
+    "unique": true,
+    "reflexive": null
+  },
+  "reflexive": {
+    "analyses": [
+      [
+        "levantar",
+        "me"
+      ]
+    ],
+    "unique": true,
+    "reflexive": null
+  },
+  "indirect": {
+    "analyses": [
+      [
+        "confirmar",
+        "se",
+        "lo"
+      ]
+    ],
+    "unique": true,
+    "reflexive": null
+  },
+  "minutes": {
+    "unit": "min",
+    "number": 21,
+    "es": "veintiún minutos",
+    "fr": "vingt-et-une minutes",
+    "source": "ICU 76 es_CO + fr_FR",
+    "status": "needs_review",
+    "senseId": null,
+    "credit": null
+  },
+  "arepas": {
+    "unit": "arepa",
+    "number": 21,
+    "es": "veintiuna arepas",
+    "fr": "vingt-et-une arepas",
+    "source": "ICU 76 es_CO + fr_FR",
+    "status": "needs_review",
+    "senseId": null,
+    "credit": null
+  },
+  "new-role": [
+    {
+      "verb": "reparar",
+      "head": "bicicleta",
+      "positive": true,
+      "surface": "reparo"
+    }
+  ]
+}

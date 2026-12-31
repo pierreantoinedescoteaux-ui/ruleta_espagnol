@@ -1,0 +1,79 @@
+
+added 2 packages in 923ms
+FSRS-7
+case | current verb grade | direct FSRS | guarded FSRS
+miss 10m 1m 1m
+hesitant 1.00d 0.60d 0.60d
+review 2.00d 4.78d 4.78d
+easy 4.00d 53.87d 4.78d
+correction 4.00d 1.00d overdue
+delayed 10.20d 108.26d 50.23d
+lapse 10m 0.20d 58m
+helped 0m 1.00d overdue
+firstHint 10m 53.87d unrated
+late 10.20d 120.00d 104.20d
+FSRS-6
+case | current verb grade | direct FSRS | guarded FSRS
+miss 10m 1m 1m
+hesitant 1.00d 6m 6m
+review 2.00d 10m 10m
+easy 4.00d 8.00d 10m
+correction 4.00d 1.00d overdue
+delayed 10.20d 42.00d 28.00d
+lapse 10m 10m 10m
+helped 0m 1.00d overdue
+firstHint 10m 8.00d unrated
+late 10.20d 120.00d 75.00d
+✔ recognition promotes a sense to recall without awarding mastery, then only real mistakes lower the floor (245.942237ms)
+✔ preferences and history survive export. A hint cannot count as a second actual mistake (2.714603ms)
+✔ a reviewed sentence is an earned extension. Same-day repetition is insufficient (93.369486ms)
+✔ ten turns can add new words before mastery, but never outside an explicit collection (90.799135ms)
+✔ one review uses distinct exercises for the weakest word and a previously recalled one (16.182831ms)
+✔ repeat assistance follows the person and skill and resets after a correct attempt (0.518222ms)
+✔ a starred word and a returning word both respect a custom two-choice threshold (1.070104ms)
+✔ reviewing a newly opened subject does not force nine new words on the learner with one miss (58.684312ms)
+✔ two recalls and one dialogue answer retire a meaning, with a real miss reopening it immediately (5.651572ms)
+✔ queued targets can retire in another answer, including a partner word repeated inside the same line (136.640509ms)
+✔ an early retention probe cannot reselect a just-produced colour before untouched alternatives (40.448782ms)
+✔ a tier and cross-topic review count useful targets only, including eligible reserve, with an explicit override (75.617267ms)
+✔ a three-recall preference survives a multi-day break in Mots and a guided map unit (548.100247ms)
+✔ a delayed third verb recall stays lexical and respects personal pauses (129.583113ms)
+✔ old, already learned and independently spaced meanings do not reopen by default (1.619942ms)
+✔ a third independent use in dialogue resolves the same lesson, with no credit for a lookup (26.558717ms)
+✔ one unresolved meaning stays recoverable without forcing another immediate prompt (3.455122ms)
+✔ all single-word meanings use the same count after upgrading and importing (137.32514ms)
+✔ a different conjugated verb sends only the target infinitive to Mes erreurs and keeps the ring intact (24.626711ms)
+✔ the requested verb at a different person, tense, or with an incorrect ending remains a form error (6.616411ms)
+✔ revealing the infinitive records one word miss, then a real form can be earned after restoration (14.637689ms)
+✔ an ambiguous answer survives as a pending choice, without input text or a retry on the conjugation (9.812822ms)
+✔ a reviewed alternative is neither a lapse nor proof of the requested form (0.663946ms)
+✔ an imported verb keeps the selected private meaning and its irregular form separate (29.961446ms)
+✔ Continue follows the regular sequence and a valid next-lesson bookmark. Lower review presets surface new skills (22.521094ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2347.239641
+Decision replay [{"id":"plan","next":"change context","decisions":{"ir|pres|0":"hit","ir-a":"hit"}},{"id":"missing","next":"contrast reflexive","decisions":{"ir|pres|0":"hit","ir-a":"hit","reflexive":"miss"}},{"id":"hint","next":"remove support","decisions":{"reflexive":"guided","ir-a":"guided","ir|pres|0":"guided"}},{"id":"copy","next":"remove support","decisions":{"reflexive":"guided"}},{"id":"alternate","next":"change context","decisions":{"reflexive":"hit","ir|pres|0":"hit","ir-a":"hit"}},{"id":"bypass","next":"ask for target later","decisions":{"ir-a":"unused","salir|fut|0":"hit"}},{"id":"ambiguous","next":"diagnose gustar-number","decisions":{"gustar-number":"uncertain","color-agreement":"hit","botas":"hit"}},{"id":"noun","next":"contrast gustar-number","decisions":{"manzanas":"hit","gustar-number":"miss"}},{"id":"number","next":"contrast manzanas","decisions":{"manzanas":"miss","gustar-number":"hit"}},{"id":"recipient","next":"change context","decisions":{"gustar":"hit","gustar-past":"guided"}},{"id":"unknown","next":"diagnose gustar-past","decisions":{"gustar-past":"uncertain"}}]
+Reload, duplicate, undo, repeated prompt and real verb grade round trips passed
+Support offers on 11 fixed histories 1 [ 0, 7, 7 ]
+Support offers on 11 fixed histories 2 [ 0, 5, 5 ]
+Support offers on 11 fixed histories 3 [ 0, 1, 1 ]
+64 gaps, pace boundaries, recovery, quiet and voluntary support checks passed
+Matched queue, scoped relationship and both taxi contexts passed
+One recent miss respects capacity, scope and cutoff
+280 replays. Each aggregate covers 28 histories.
+policy,worstWait,improvedWait,worseWait,slots,used,introduced,due,skipped,repeat,cycles,independent,correct,transfer,passed,retries,unaided,nextDay,misses,retryWithinTwo,offers,probes,untouched
+current,26,0,0,3704,3664,896,16706,13943,41,4,1819,1505,387,386,0,0,0,314,300,0,0,245
+due,10,20,0,3704,3664,896,16308,13540,5,0,1942,1663,449,444,0,0,0,279,1,0,0,162
+split,10,20,0,3704,3664,896,16414,13646,6,0,1912,1643,437,432,0,0,0,269,177,0,0,169
+fixed,9,25,0,3704,3540,890,13372,10730,0,0,1874,1619,399,385,0,0,0,255,28,0,0,171
+band,9,25,0,3704,3529,887,13775,11136,0,0,1859,1601,375,362,0,0,0,258,34,0,0,164
+guard,8,28,0,3704,3562,822,8216,5493,0,0,1917,1659,533,515,0,0,0,258,103,0,0,217
+hint,8,28,0,3704,3562,822,8182,5459,0,0,1959,1680,518,500,206,50,206,279,124,217,0,214
+choice,8,28,0,3704,3562,822,8182,5459,0,0,1959,1680,518,500,206,50,206,279,124,217,0,214
+direct,8,28,0,3704,3563,822,8185,5459,0,0,1960,1681,777,709,206,50,206,279,124,217,0,214
+related,8,28,0,3704,3563,822,8185,5459,0,0,1960,1681,749,685,206,50,206,279,124,217,35,214

@@ -1,0 +1,171 @@
+index	muñeca	poignet	noun	0	abstain
+index	muñeca	poupée	noun	0	abstain
+index	lengua	langue	noun	0	abstain
+index	lengua	idiome	noun	0	abstain
+index	planta	plante verte	noun	0	abstain
+index	planta	plante du pied	noun	0	abstain
+index	gemelo	mollet	noun	0	abstain
+index	gemelo	jumeau	noun	0	abstain
+index	gemelo	bouton de manchette	noun	0	abstain
+index	banco	banc	noun	0	abstain
+index	banco	banque	noun	0	abstain
+index	gato	cric	noun	0	abstain
+index	gato	chat	noun	0	abstain
+index	bota	botte	noun	0	abstain
+index	bota	gourde en peau	noun	0	abstain
+index	carta	lettre	noun	0	abstain
+index	carta	carte du restaurant	noun	0	abstain
+index	carta	carte marine	noun	0	abstain
+index	carta	carte à jouer	noun	0	abstain
+index	vela	bougie	noun	0	abstain
+index	vela	voile	noun	0	abstain
+index	cola	queue du chat	noun	0	abstain
+index	cola	colle	noun	0	abstain
+index	cola	soda au cola	noun	0	abstain
+index	pie	pied	noun	0	abstain
+index	pie	légende de photo	noun	0	abstain
+index	granada	grenade à main	noun	0	abstain
+index	granada	fruit du grenadier	noun	0	abstain
+index	sierra	scie	noun	0	abstain
+index	sierra	chaîne de montagnes	noun	0	abstain
+index	muletas	béquilles	noun	0	abstain
+index	orejeras	cache-oreilles	noun	0	abstain
+index	impermeable	imperméable	noun	0	abstain
+index	gafas de buceo	lunettes de plongée	noun	0	abstain
+index	agua con gas	eau gazeuse	noun	0	abstain
+index	batido de fresa	milk-shake à la fraise	noun	0	abstain
+index	tortilla de patatas	omelette aux pommes de terre	noun	0	abstain
+index	guía de viajes	guide de voyage	noun	0	abstain
+index	guía turística	guide touristique	noun	0	abstain
+index	patinete eléctrico	trottinette électrique	noun	0	abstain
+index	caballito de mar	hippocampe	noun	0	abstain
+index	caballo de madera	cheval de bois	noun	0	abstain
+index	coche de bebé	landau	noun	0	abstain
+index	silla de ruedas	fauteuil roulant	noun	0	abstain
+index	dentista	dentiste	noun	0	abstain
+index	hospital de campaña	hôpital de campagne	noun	0	abstain
+index	hacer senderismo	faire de la randonnée	action	2	plausible
+index	ponerse de pie	se mettre debout	action	2	odd
+index	darse prisa	se dépêcher	action	2	odd
+index	cepillarse los dientes	se brosser les dents	action	2	plausible
+index	ir en bici	faire du vélo	action	2	plausible
+index	echar de menos	manquer à	action	2	grammar
+index	¡Ni hablar!	Pas question !	reply	0	abstain
+index	¿Y tú?	Et toi ?	reply	0	abstain
+index	tengo sed	j’ai soif	reply	0	abstain
+index	manzana	médecin	noun	0	abstain
+index	correr	manger	action	2	mismatch
+index	enchufe	prise électrique	noun	0	abstain
+index	azul	bleu	modifier	0	modifier
+index	blanco	blanc	modifier	0	modifier
+index	ligero	léger	modifier	0	modifier
+index	frío	froid	modifier	0	modifier
+index	pepino	concombre	noun	0	abstain
+index	ambulancia	ambulance	noun	0	abstain
+index	agua de colonia	eau de Cologne	noun	0	abstain
+index	libro de cocina	livre de cuisine	noun	0	abstain
+index	sacacorchos	tire-bouchon	noun	0	abstain
+index	rodillas	genoux	noun	0	abstain
+articleindex	la muñeca	le poignet	noun	2	plausible
+articleindex	la muñeca	la poupée	noun	2	odd
+articleindex	la lengua	la langue	noun	0	abstain
+articleindex	la lengua	l’idiome	noun	0	abstain
+articleindex	la planta	la plante verte	noun	0	abstain
+articleindex	la planta	la plante du pied	noun	0	abstain
+articleindex	el gemelo	le mollet	noun	0	abstain
+articleindex	el gemelo	le jumeau	noun	0	abstain
+articleindex	el gemelo	le bouton de manchette	noun	0	abstain
+articleindex	el banco	le banc	noun	0	abstain
+articleindex	el banco	la banque	noun	4	plausible
+articleindex	el gato	le cric	noun	2	odd
+articleindex	el gato	le chat	noun	2	plausible
+articleindex	la bota	la botte	noun	4	plausible
+articleindex	la bota	la gourde en peau	noun	2	plausible
+articleindex	la carta	la lettre	noun	2	plausible
+articleindex	la carta	la carte du restaurant	noun	2	plausible
+articleindex	la carta	la carte marine	noun	2	plausible
+articleindex	la carta	la carte à jouer	noun	2	odd
+articleindex	la vela	la bougie	noun	0	abstain
+articleindex	la vela	la voile	noun	0	abstain
+articleindex	la cola	la queue du chat	noun	0	abstain
+articleindex	la cola	la colle	noun	0	abstain
+articleindex	la cola	le soda au cola	noun	2	plausible
+articleindex	el pie	le pied	noun	0	abstain
+articleindex	el pie	la légende de photo	noun	0	abstain
+articleindex	la granada	la grenade à main	noun	2	sense
+articleindex	la granada	le fruit du grenadier	noun	0	abstain
+articleindex	la sierra	la scie	noun	2	plausible
+articleindex	la sierra	la chaîne de montagnes	noun	4	plausible
+articleindex	las muletas	les béquilles	noun	0	abstain
+articleindex	las orejeras	les cache-oreilles	noun	0	abstain
+articleindex	el impermeable	l’imperméable	noun	4	plausible
+articleindex	las gafas de buceo	les lunettes de plongée	noun	4	odd
+articleindex	el agua con gas	l’eau gazeuse	noun	2	plausible
+articleindex	el batido de fresa	le milk-shake à la fraise	noun	2	plausible
+articleindex	la tortilla de patatas	l’omelette aux pommes de terre	noun	2	plausible
+articleindex	la guía de viajes	le guide de voyage	noun	2	plausible
+articleindex	la guía turística	la guide touristique	noun	2	sense
+articleindex	el patinete eléctrico	la trottinette électrique	noun	2	plausible
+articleindex	el caballito de mar	l’hippocampe	noun	0	abstain
+articleindex	el caballo de madera	le cheval de bois	noun	2	plausible
+articleindex	el coche de bebé	le landau	noun	2	odd
+articleindex	la silla de ruedas	le fauteuil roulant	noun	0	abstain
+articleindex	el dentista	le dentiste	noun	2	plausible
+articleindex	el hospital de campaña	l’hôpital de campagne	noun	4	plausible
+articleindex	hacer senderismo	faire de la randonnée	action	2	plausible
+articleindex	ponerse de pie	se mettre debout	action	2	odd
+articleindex	darse prisa	se dépêcher	action	2	odd
+articleindex	cepillarse los dientes	se brosser les dents	action	2	plausible
+articleindex	ir en bici	faire du vélo	action	2	plausible
+articleindex	echar de menos	manquer à	action	2	grammar
+articleindex	¡Ni hablar!	Pas question !	reply	0	abstain
+articleindex	¿Y tú?	Et toi ?	reply	0	abstain
+articleindex	tengo sed	j’ai soif	reply	0	abstain
+articleindex	la manzana	le médecin	noun	2	mismatch
+articleindex	correr	manger	action	2	mismatch
+articleindex	el enchufe	la prise électrique	noun	0	abstain
+articleindex	azul	bleu	modifier	0	modifier
+articleindex	blanco	blanc	modifier	0	modifier
+articleindex	ligero	léger	modifier	0	modifier
+articleindex	frío	froid	modifier	0	modifier
+articleindex	el pepino	le concombre	noun	0	abstain
+articleindex	la ambulancia	l’ambulance	noun	2	odd
+articleindex	el agua de colonia	l’eau de Cologne	noun	2	plausible
+articleindex	el libro de cocina	le livre de cuisine	noun	4	plausible
+articleindex	el sacacorchos	le tire-bouchon	noun	2	plausible
+articleindex	las rodillas	les genoux	noun	2	plausible
+verbindex	acostarse temprano	se coucher tôt	action	2	plausible
+verbindex	levantarse al amanecer	se lever à l’aube	action	2	plausible
+verbindex	quedarse en casa	rester à la maison	action	2	plausible
+verbindex	desvestirse	se déshabiller	action	2	plausible
+verbindex	aburrirse	s’ennuyer	action	2	odd
+verbindex	entrenarse	s’entraîner	action	2	plausible
+verbindex	ponerse el abrigo	mettre son manteau	action	2	ownership
+verbindex	peinarse	se coiffer	action	2	plausible
+verbindex	conocer a sus vecinos	faire connaissance avec ses voisins	action	2	plausible
+verbindex	lavarse las manos	se laver les mains	action	2	plausible
+verbindex	irse a dormir	aller se coucher	action	2	grammar
+verbindex	ir a bañarse	aller se baigner	action	2	grammar
+verbindex	quitarse los zapatos	enlever ses chaussures	action	2	ownership
+verbindex	enamorarse de alguien	tomber amoureux de quelqu’un	action	0	abstain
+verbindex	hacerse daño	se faire mal	action	2	odd
+verbindex	tener dolor de cabeza	avoir mal à la tête	action	2	odd
+verbindex	llover	pleuvoir	action	0	abstain
+verbindex	hacer frío	faire froid	action	2	grammar
+verbindex	haber niebla	y avoir du brouillard	action	0	abstain
+verbindex	gustar la música	aimer la musique	action	2	grammar
+verbindex	pasárselo bien	s’amuser	action	0	abstain
+verbindex	tomar el pelo a alguien	se moquer de quelqu’un	action	0	abstain
+verbindex	hacer una foto de sí mismo	se prendre en photo	action	2	grammar
+verbindex	sentarse a leer	s’asseoir pour lire	action	2	plausible
+verbindex	volver a casa	rentrer chez soi	action	2	grammar
+verbindex	dormir la siesta	faire la sieste	action	2	plausible
+verbindex	dar un paseo	se promener	action	2	plausible
+verbindex	salir a correr	aller courir	action	2	plausible
+verbindex	ver una película	regarder un film	action	2	plausible
+verbindex	beber agua	boire de l’eau	action	2	plausible
+verbindex	poner la mesa	mettre la table	action	2	plausible
+verbindex	descansar	se reposer	action	2	plausible
+verbindex	leer en voz alta	lire à voix haute	action	2	plausible
+verbindex	bailar	danser	action	2	plausible
+verbindex	nadar en el río	nager dans la rivière	action	2	plausible

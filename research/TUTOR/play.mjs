@@ -1,0 +1,87 @@
+// Synthetic profiles only. Never persist a typed answer.
+import {readFileSync,existsSync,writeFileSync,renameSync} from 'node:fs'
+import {createInterface} from 'node:readline'
+import {extend} from './extend.mjs'
+import {catalog} from './catalog.mjs'
+import {course} from './tasks.mjs'
+import {present,disclose} from './present.mjs'
+import {mission} from './mission.mjs'
+import {indexAnswers,interpret} from './conversation.mjs'
+import {start,next,focus,back,restore,save,submit,revise} from './tutor.mjs'
+
+const [file,stage='63',addition]=process.argv.slice(2)
+const base=catalog(stage)
+const extra=addition?extend(base,readFileSync(addition,'utf8')):undefined
+const bank=extra?.bank??course(base),index=indexAnswers(bank)
+const loaded=file&&existsSync(file)?JSON.parse(readFileSync(file,'utf8')):null
+let s=loaded?restore(loaded.state):start(),day=loaded?.day??1,seq=loaded?.seq??0
+let active=loaded?.active,help=loaded?.help??[],challenge=loaded?.challenge
+const goals={'/pluie':bank.replies[0],'/envie':bank.byKey.get('desire').full[0],
+  '/durée':bank.byKey.get('duration').full[0]}
+if(extra){
+  const first=extra.extras[0]?.full.find(t=>extra.added.some(c=>c.key===t.object))??extra.extras[0]?.full[0]
+  if(first){goals['/atelier']=first;console.log('/atelier · situation ajoutée')}
+}
+function persist(){
+  if(!file)return
+  writeFileSync(file+'.new',JSON.stringify({state:save(s),day,seq,active,help,challenge}),{flag:'wx'})
+  renameSync(file+'.new',file)
+}
+function pick(){
+  if(s.focus)return next(bank,s,day)
+  if(active&&goals[active]){
+    const goal=goals[active]
+    return challenge?mission(bank,s,goal,day):goal
+  }
+  return next(bank,s,day)
+}
+function show(t){
+  console.log('\nJour',day,'·',s.options.practice==='spoken'?'oral simulé':'silence','·',s.focus?'révision':'parcours')
+  if(t?.skip){console.log(t.skip,'/retour');return}
+  if(!t){console.log('Fin de série. Reviens plus tard ou choisis une révision.');return}
+  console.log(t.why??'Conversation choisie.',t.opening??'',t.model??t.cue)
+  if(t.offer)console.log('Un indice est disponible avec /indice.')
+  if(help.includes('full'))console.log('Modèle consulté.',t.models[0])
+  else if(help.length)console.log('Indice',bank.byKey.get(t.target)?.tip)
+  present(bank,s,t,day,help)
+  persist()
+  console.log(t.new?'Entrée pour essayer sans modèle.':'Ta réponse en espagnol')
+}
+console.log('Profil fictif. /pluie · /envie · /durée · /préparer · /passé · /retour · /jour · /semaine · /indice · /aide · /sans · /annuler · /silence · /quitter')
+show(pick())
+for await(const line of createInterface({input:process.stdin})){
+  const action=line.trim(),t=pick()
+  if(action==='/quitter')break
+  if(action==='/aide'&&t&&!t.skip)help=['full']
+  else if(action==='/indice'&&t&&!t.skip)help=[t.target]
+  else if(action==='/sans'){s.options.help='off';help=[]}
+  else if(action==='/silence')s.options.practice=s.options.practice==='spoken'?'quiet':'spoken'
+  else if(action==='/annuler'&&s.log.length){s=revise(s,s.log.at(-1).id);help=[]}
+  else if(action.startsWith('/')){
+    if(action==='/retour'){back(s);active=undefined}
+    if(action==='/passé')focus(s,['abrir|pret|0','abrir|pret|1'],'focused-past')
+    if(goals[action]||action==='/préparer'){
+      back(s)
+      challenge=action==='/préparer'||action==='/atelier'
+      active=action==='/préparer'?'/pluie':action
+    }
+    if(action==='/jour')day++
+    if(action==='/semaine')day+=7
+    help=[]
+  }else if(t&&!t.skip&&(action||t.new)){
+    const [actual,o]=interpret(index,t,action,help)
+    const e=submit(s,actual,o,String(++seq),day)
+    if(!e){console.log('Réponse hors série.');continue}
+    if(!t.new){
+      const problem=e.penalty[0]??e.diagnostic[0]
+      const feedback=problem?bank.byKey.get(problem)?.tip:
+        e.message==='met'?'Message compris.':'Je ne peux pas vérifier cette réponse.'
+      if(problem)disclose(bank,s,day,[problem],feedback)
+      console.log(feedback??'Revois la forme.',e.shown.length?'À revoir sans aide.':'')
+    }
+    if(!challenge||t.lane==='mission'||t.lane==='transfer')active=undefined
+    help=[]
+  }
+  persist()
+  show(pick())
+}
