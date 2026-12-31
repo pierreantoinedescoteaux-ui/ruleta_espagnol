@@ -11,7 +11,18 @@ export function compose({role,item,lexeme,context,parts,colors:keys=[],facts={}}
   const shades=keys.map(k=>colors.get(k))
   if(shades.some(c=>!Object.hasOwn(palette,c)))return {skip:'no color paradigm'}
   if(!['wear','carry','eat','ride','activity','drink'].includes(role))return {skip:'unsupported action'}
-  return build({item:lexeme,role,context,parts,colors:shades,keys:[item,...keys],basis:facts[item].source||'supplied'})
+  const record=facts[item]
+  const reading=record.reading
+  if(reading){
+    // A caller may disambiguate an existing catalog gloss for one role.
+    // No permission to inject a replacement phrase or silently relabel a key.
+    const senses=lexeme.fr.split(/, | ou | \/ /u)
+    if(reading.reviewed!==true||reading.complete!==true||reading.role!==role||!reading.source||
+        !senses.includes(reading.fr)||reading.es!==lexeme.es)return {skip:'unverified reading'}
+  }
+  const selected=reading?{...lexeme,fr:reading.fr}:lexeme
+  return build({item:selected,role,context,parts,colors:shades,keys:[item,...keys],
+    basis:reading?.source||record.source||'supplied'})
 }
 const methods={compose,observe:({task,answer,help})=>{
   const {message,evidence}=interpret(task,answer,help)

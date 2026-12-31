@@ -81,3 +81,18 @@ assert.deepEqual(ranked.map(t=>t.keys[0]),[c1.key,c2.key])
 assert.equal(interpret(ranked[1],ranked[1].es).message,'met')
 assert.equal(interpret(ranked[0],ranked[1].es).message,'unknown')
 console.log('Agreement, speech acts, scope, non-noun requirements, ranking, neutral retry, zero/one/two and rollback boundaries passed.')
+// A sibling review found "de être". Test productive elision without
+// erasing the distinction between h aspiré and h muet or de + article.
+for(const [es,fr,link] of [
+  ['ser rico','être riche','d’'],['escribir','écrire','d’'],['gritar','hurler','de '],
+  ['vivir aquí','habiter ici','d’'],['abrir','ouvrir','d’'],['escuchar','écouter','d’']
+]){
+  const r=build({item:{es,fr},role:'activity',parts:['desire']})
+  assert.equal(r.fr,'J’ai envie '+link+fr+'.')
+  assert.equal(interpret(r,r.es).message,'met')
+}
+const coffee=build({item:{es:'el café',fr:'le café'},role:'drink',parts:['desire']})
+assert.equal(coffee.es,'Tengo ganas del café.')
+assert.equal(coffee.fr,'J’ai envie du café.')
+assert.equal(interpret(coffee,'Quiero el café.').evidence.desire,'bypassed')
+assert.equal(interpret(coffee,'Quiero del café.').message,'unknown')

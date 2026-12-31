@@ -31,6 +31,7 @@ stats=[run(stage,folder) for stage in (5,20,51,57,63)]
 (folder/'runs.json').write_text(json.dumps(stats,indent=1))
 node('probes')
 node('boundaries')
+node('feedback',file='sense-feedback.json')
 node('drafts',folder,file='drafts.json')
 node('use',file='consumed.json')
 node('teach',folder,file='teaching.json')

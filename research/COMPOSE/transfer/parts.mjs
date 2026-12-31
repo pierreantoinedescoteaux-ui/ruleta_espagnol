@@ -156,11 +156,17 @@ export function desire(who,complement) {
   const noun=plural||/^(el|un|una|la) /.test(complement.es)
   const fr=noun?complement.fr.replace(/^le /,'du ').replace(/^les /,'des '):complement.fr
   const contracted=noun&&fr!==complement.fr
-  const elision=/^[aâeéèhiouy]/i.test(fr)
+  const elision=/^[aàâäeéèêëiîïoôöœuùûüy]/iu.test(fr)||/^h(?:abit|ésit|onor|éberg)/iu.test(fr)
   const es=complement.es.replace(/^el /,'del ')
-  return [part('desire',p[8]+(es!==complement.es?' ganas':' ganas de'),p[4]+' envie'+(contracted?'':elision?' d’':' de'),
-    {desire:yes},[...(es!==complement.es?[]:[choice(p[9],{desire:'bypassed'}),choice(p[8]+' ganas',{desire:'miss'}),
-      choice(p[0]+(plural?' apetecen':' apetece'),{desire:'bypassed'}),choice(p[0]+(plural?' gustarían':' gustaría'),{desire:'bypassed'})])]),part('object',es,fr,{lexeme:yes})]
+  // A Spanish contraction changes the boundary of the following noun.
+  // The uncontracted bypasses are parsed as a pair in align.mjs.
+  const variants=es!==complement.es?[]:[
+    choice(p[9],{desire:'bypassed'}),choice(p[8]+' ganas',{desire:'miss'}),
+    choice(p[0]+(plural?' apetecen':' apetece'),{desire:'bypassed'}),
+    choice(p[0]+(plural?' gustarían':' gustaría'),{desire:'bypassed'})]
+  const link=contracted?'':elision?' d’':' de'
+  return [part('desire',p[8]+(es!==complement.es?' ganas':' ganas de'),p[4]+' envie'+link,
+    {desire:yes},variants),part('object',es,fr,{lexeme:yes})]
 }
 export function finish(spec,nodes,meaning,extra={}) {
   const line = lang=>sentence(nodes.map(n=>n[lang]).join(' ').replace(/’ /gu,'’').replace(/,(?=$)/,''))
