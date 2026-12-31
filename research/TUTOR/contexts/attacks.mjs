@@ -26,11 +26,15 @@ for(const cards of probes)assert.equal(candidates(cards).choices.size,0)
 const unseen=[
   sample('morado','violet',['El sombrero morado cuesta cinco euros.','Le chapeau violet coûte cinq euros.'],
     ['Hay un banco morado en el jardín.','Il y a un banc violet dans le jardin.']),
-  sample('gris','grisâtre',['¿Cuánto cuesta el guante gris?','Combien coûte le gant grisâtre ?'],
-    ['El cielo está gris.','Le ciel est grisâtre.'])
+  sample('barato','bon marché',['¿Dónde venden pan barato?','Où vend-on du pain bon marché ?'],
+    ['El billete es barato.','Le billet est bon marché.'])
 ]
 for(const cards of unseen){
-  assert.equal(candidates(cards).choices.size,1)
+  const ts=candidates(cards).choices.get('test0')
+  assert.equal(ts.length,2)
+  const say=speaker(cards)
+  const later=ts[1]
+  assert.equal(say(later.opening,'Information à transmettre · '+later.cueFromSource),later.models[0])
   assert.equal(compile(cards).excluded.test0,'needs review')
   assert.equal(candidates(cards.slice(0,-1)).choices.size,0)
 }
@@ -61,5 +65,7 @@ for(const [k,[,t]] of choices){
   const other=deliver(bank,{...t,open:true},{free:true})
   if(say(other.opening,other.cue))free++
 }
+assert.deepEqual(failures,[])
+assert.equal(free,0)
 console.log(JSON.stringify({negatives:probes.length,proposals:unseen.length,afterMutation:smaller.choices.size,
   visible:choices.size-failures.length,free,failures}))
