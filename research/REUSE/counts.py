@@ -58,3 +58,24 @@ def realize(unit, n, *, gendered=True):
         return None
     return [cardinal(n, lang, gender if gendered else None) + " " + (one if n == 1 else many)
             for lang, (gender, one, many) in zip(("es_CO", "fr_FR"), units[unit])]
+
+
+def draft(unit, number):
+    """Produce an editor candidate only. Keep provenance and credit status explicit."""
+    pair = realize(unit, number)
+    if pair is None:
+        return None
+    es, fr = (s.replace("\u00ad", "") for s in pair)
+    return dict(unit=unit, number=number, es=es, fr=fr, source="ICU 76 es_CO + fr_FR",
+                status="needs_review", senseId=None, credit=None)
+
+
+if __name__ == "__main__":
+    import argparse
+    import json
+    parser = argparse.ArgumentParser(description="Export bilingual count candidates as JSONL")
+    parser.add_argument("unit", choices=units)
+    parser.add_argument("numbers", nargs="+", type=int)
+    args = parser.parse_args()
+    for n in args.numbers:
+        print(json.dumps(draft(args.unit, n), ensure_ascii=False))

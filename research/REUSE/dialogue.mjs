@@ -171,4 +171,10 @@ if (input.challenge) {
     choices:choices.map(([theme,text,expected])=>dialogue([theme,[[text,expected]]]).rows[0]),
   };
 }
+if (input.confirm) {
+  output.confirm = {
+    parts:input.confirm.parts.map(([word])=>({...glossary(word),split:suffix(word)})),
+    pairs:input.confirm.pairs.map(p=>[covered(p),localCount(p)]),
+  };
+}
 console.log(JSON.stringify(output));

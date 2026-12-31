@@ -2,12 +2,13 @@
 import json
 import logging
 import os
+import re
 import subprocess
 import sys
 import time
 from pathlib import Path
 
-from counts import realize, units
+from counts import draft, realize, units
 
 logging.disable(logging.INFO)
 from rapidfuzz import fuzz
@@ -43,6 +44,26 @@ def attached(analyses):
         return None
     sequences = {tuple(s.split("<")[0] for s in a.split("+")) for a in analyses}
     return list(next(iter(sequences))) if len(sequences) == 1 else None
+
+
+def surface(word, analyses):
+    """Apertium supplies boundaries by analysis count, but +lo can surface as las.
+    Recover only an unambiguous written suffix. Do not infer its referent.
+    """
+    if not analyses or not all("<enc>" in a for a in analyses):
+        return None
+    counts = {a.count("<enc>") for a in analyses}
+    root = only(lemmas_for(analyses))
+    if len(counts) != 1 or not root:
+        return None
+    tokens = []
+    for _ in range(counts.pop()):
+        suffix = re.search(r"(nos|me|te|se|les?|l[oa]s?)$", word)
+        if not suffix:
+            return None
+        tokens.insert(0, suffix[0])
+        word = word[:suffix.start()]
+    return [root, *tokens] if word else None
 
 
 def only(items):
@@ -108,17 +129,15 @@ def compare(group, local, engine, nlp, work):
         gap = not lookup["roots"] and not gloss
         candidates = lemmas_for(readings)
         parts = attached(readings)
+        written = surface(word, readings)
         fallback = parts[0] if parts and not current and not gloss else only(current)
         lemmas.append(dict(case=word, expected=expected, current=current, candidates=candidates,
-                           hasGloss=gloss, parts=parts, ruleta=only(current),
+                           hasGloss=gloss, parts=parts, surface=written, ruleta=only(current),
                            first=candidates[0] if candidates else None,
                            unique=only(candidates), fallback=fallback, glossary=combined,
                            suffix=lookup["split"][0] if gap and lookup["split"] else combined,
-                           combined=parts[0] if gap and parts else combined))
-    for (unit, n, es, fr), (base, extension) in zip(group["pairs"], local["pairs"], strict=True):
-        pairs.append(dict(case=[unit, n], expected=[es, fr] if es else None, ruleta=base,
-                          localCount=extension, default=realize(unit, n, gendered=False),
-                          gendered=realize(unit, n)))
+                           combined=written[0] if gap and written else combined))
+    pairs = check_counts(group["pairs"], local["pairs"])
     relations = links(group["relations"], local["relations"], nlp, work)
     dialog = local["dialogue"]
     for row in dialog["rows"]:
@@ -126,6 +145,17 @@ def compare(group, local, engine, nlp, work):
             row["ratio" + str(threshold)] = fuzzy(dialog["forms"], row["text"], threshold)
     return dict(verbs=verbs, lemmas=lemmas, pairs=pairs, relations=relations,
                 replies=dialog.pop("rows"), ink=dialog)
+
+
+def check_counts(requests, local):
+    pairs = []
+    for (unit, n, es, fr), (base, extension) in zip(requests, local, strict=True):
+        result = draft(unit, n)
+        pairs.append(dict(case=[unit, n], expected=[es, fr] if es else None, ruleta=base,
+                          localCount=extension, default=realize(unit, n, gendered=False),
+                          gendered=realize(unit, n),
+                          clean=[result["es"], result["fr"]] if result else None))
+    return pairs
 
 
 def links(rows, baseline, nlp, work):
@@ -148,14 +178,16 @@ def challenge_run(group, local, nlp, work):
             transducer(work, words), transducer(work, words, "strict.bin"), strict=True):
         gap = not (info["roots"] or info["hasGloss"])
         rows.append(dict(case=word, expected=gold, gap=gap, suffix=info["split"],
-                         attached=attached(normal), strict=attached(strict)))
+                         attached=attached(normal), strict=attached(strict), surface=surface(word, normal)))
+    if "pairs" in group:
+        return dict(parts=rows, pairs=check_counts(group["pairs"], local["pairs"]))
     return dict(parts=rows, relations=links(group["links"], local["links"], nlp, work),
                 choices=local["choices"])
 
 
 methods = dict(verbs="ruleta localSplit bare verbecc", lemmas="ruleta first unique fallback glossary suffix combined",
-               pairs="ruleta localCount default gendered", relations="bag spacy revised",
-               replies="ruleta libre strict ratio90 ratio100", parts="suffix attached strict",
+               pairs="ruleta localCount default gendered clean", relations="bag spacy revised",
+               replies="ruleta libre strict ratio90 ratio100", parts="suffix attached strict surface",
                choices="ruleta libre strict")
 
 
@@ -189,10 +221,11 @@ def main():
     groups = json.loads((here / "cases.json").read_text())
     cases = {name: groups[name] for name in sys.argv[2:]} if sys.argv[2:] else groups
     challenge = json.loads((here / "challenge.json").read_text()) if not sys.argv[2:] else None
+    confirm = json.loads((here / "confirm.json").read_text()) if challenge else None
     start = time.monotonic()
     local = json.loads(subprocess.check_output(
         ["node", work / "dialogue.mjs", root], text=True,
-        input=dump(dict(cases=cases, units=units, challenge=challenge))))
+        input=dump(dict(cases=cases, units=units, challenge=challenge, confirm=confirm))))
     # Same inflector, exclude prediction on unknowns and training on first use.
     config.ENABLE_ML_PREDICTION = False
     engine = CompleteConjugator(Lang.es)
@@ -200,6 +233,12 @@ def main():
     results = {name: compare(group, local[name], engine, nlp, work) for name, group in cases.items()}
     if challenge:
         results["challenge"] = challenge_run(challenge, local["challenge"], nlp, work)
+        results["confirm"] = challenge_run(confirm, local["confirm"], nlp, work)
+        drafts = [draft(u, n) for split in [*cases.values(), confirm] for u, n, *_ in split["pairs"]]
+        export = work / "drafts.jsonl"
+        export.write_text("".join(json.dumps(d, ensure_ascii=False) + "\n" for d in drafts if d))
+        examples = subprocess.check_output(["node", here / "export_check.mjs", export], text=True)
+        (work / "examples.json").write_text(dump(json.loads(examples)))
     (work / "results.json").write_text(dump(results))
     print("Correct / wrong proposal / missing answer (including correct abstentions in correct)")
     summarize(results)

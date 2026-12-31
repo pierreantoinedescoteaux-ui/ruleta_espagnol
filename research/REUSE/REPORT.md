@@ -25,3 +25,7 @@ Minute pairs 9/9 valid, both unsupported cases withheld. Earlier gloss compariso
 ### Fresh transfer · in progress
 
 The glossary plus Apertium recovered the six missing lemmas but lexical clitic labels lose surface agreement (*tráemelas* ends in *las*, despite the lemma *lo*). Raw extraction gave 4 wrong sequences on 18 stress cases. Dropping ACX made no difference. ICU emitted a soft hyphen inside *doscientas*. Keep these failures visible, derive observed suffixes from the original text and remove U+00AD from draft counts. Recheck all splits and [unseen confirmation cases](confirm.json). Limit the parser to authoring evidence. A broad negation filter missed an affirmative second clause and the plural guard still missed *guantes*. No growing exception list.
+
+### Export · in progress
+
+The written clitic adapter recovers 9/10 real sequences on the stress set (voseo missed) and 6/6 on confirmation. No proposals for the 12 unrelated or malformed strings. Clean ICU passed its five new numeric confirmations. Two editor fixtures run the existing scenario engine and matcher with drafted minutes and arepas. Actual catalogue registration rejects the new roles. Challenge with the smaller num2words library and [independent author answers](author.json), verify a clean replay and report decisions.
