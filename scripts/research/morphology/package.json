@@ -1,0 +1,9 @@
+{
+  "name": "ruleta-morphology-trial",
+  "private": true,
+  "dependencies": {
+    "spanish-adjectives": "3.4.0",
+    "spanish-verbs": "3.4.0",
+    "spanish-words": "3.4.0"
+  }
+}

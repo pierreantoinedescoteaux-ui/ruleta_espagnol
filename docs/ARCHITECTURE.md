@@ -2,6 +2,24 @@
 
 Static site, no build. `index.html` loads `js/app.js` as an ES module. `sw.js` caches files for offline use.
 
+## Independent work across Ruleta
+
+**Product map, proposed boundaries.** At the highest level we build the course, teach a person and run the app. A library can do useful work in just one of these places. Independence means a team can demonstrate a result with fixed inputs from the neighbors. It does not require separate apps, servers or copies of progress.
+
+| Work area | Owns | Can work independently with | Must agree on |
+|---|---|---|---|
+| Language resources and editing | Importing, licensing, checking and linking Spanish and French meanings, expressions, grammar, examples and context | A held-out list of meanings and counterexamples | Stable IDs, sources, constraints and uncertainties |
+| Course and curriculum | Communicative outcomes, prerequisites, subject and skill sequence, usefulness and frequency | A frozen catalog and equal learning budgets | Target IDs, alternatives and milestones. Course priority must survive gaps in the generator. |
+| Practice and conversation | Constructing activities, roles, dialogue turns, accepted alternatives and explanations | A supplied task request and sample answers, without a learner database | What the prompt gave away, intended meaning and observations. Test generation and grading separately. |
+| Personal tutor | Memory, evidence, spaced review, diagnosis, pacing, challenge and what Continue requests next | Scripted histories and a fixed task bank | Learner intent, bookmark, target, allowed support and one saved observation per attempt |
+| Goals and calendar | Allocating lessons over dates, estimates, catch-up, completed work and actual practice days | A sample course, dates and a completion history | Stable lesson links, historical completion and credit for work done early |
+| Experience and navigation | Home, map, search, reference, onboarding, settings, exercise controls, feedback and Back | Mock lessons, synthetic states and actual click paths | The chosen destination, return point, draft, visible next action and accessibility |
+| Device and data services | Offline content and updates, speech capabilities, profile storage, sign-in, backup and recovery | Synthetic profiles, device states and version changes | Versioned data, isolation, restore, failure and fallback behavior |
+
+**A test for the boundaries.** Move a trip date. The plan changes, the language facts and learner evidence stay fixed. Replace a grammar library. Its outputs must pass a shared set of task checks without changing the calendar. Disable speech. Typed practice keeps the same target. Start a lesson from a calendar day. Its unit, return destination and earned evidence must survive a restart. These cross-area checks complement the [integration review](INTEGRATION.md).
+
+**Parallel work.** The [reuse experiments](ENGINE-RESEARCH.md#small-reuse-trials) support any row. Keep them independent of the team building the product. While a component is tested, the curriculum can be compared on a fixed catalog, the tutor replayed on synthetic histories, and existing broken destinations or update loops checked against the current app. Wait for the teaching decisions before redesigning what Continue promises. Bring the parts together through a short learner journey before expanding the feature.
+
 ## Learning systems
 
 **Design proposal for R273–275 and R277.** The [north star](LEARNING-DESIGN.md#north-star) is one learner experience. These are decisions we can test and change independently inside the offline app. Some already have implementations. The full loop remains experimental.

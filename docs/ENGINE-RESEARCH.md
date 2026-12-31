@@ -69,7 +69,7 @@ These checks supersede the source-only status in the initial survey. They used t
 
 | Project and version | Actual run | Boundary and next test |
 |---|---|---|
-| [GF 3.12](https://github.com/GrammaticalFramework/gf-core/releases/tag/release-3.12) and [RGL 20260403](https://github.com/GrammaticalFramework/gf-rgl/releases/tag/20260403) | Verified official archive digests. Compiled one shared grammar with both languages. 96 meaning trees each produced distinct French and Spanish strings and parsed back after tokenization. Four pairs had separate expected strings, including *la robe blanche / el vestido blanco*. | This tests the same grammar in both directions. It does not independently validate 96 translations. Our restricted grammar accepts *yo compro las botas rojas* but misses *compro las botas rojas*. Both are valid. It also rejects *yo compro las botas rojos*. Test broader alternatives and omissions separately before judging learners. |
+| [GF 3.12](https://github.com/GrammaticalFramework/gf-core/releases/tag/release-3.12) and [RGL 20260403](https://github.com/GrammaticalFramework/gf-rgl/releases/tag/20260403) | Verified official archive digests. Compiled one shared grammar with both languages. 96 meaning trees each produced distinct French and Spanish strings and parsed back after tokenization. Four pairs had separate expected strings, including *la robe blanche / el vestido blanco*. | This tests the same grammar in both directions. It does not independently validate 96 translations. The initial restricted grammar accepted *yo compro las botas rojas* but missed *compro las botas rojas*. Both are valid. The [follow-up](#small-reuse-trials) fixes this gap in the prototype. |
 | [Immergo 0affcef](https://github.com/ZackAkil/immersive-language-learning-with-live-api/tree/0affcef69b8c327aa3ba7ab6a15d254936bd5134) | Installed locked frontend dependencies with lifecycle scripts disabled. Built Vite. In a fresh Chromium mobile viewport, verified all nine cards, selected French → Spanish and opened Order a Coffee. | Tested through Start Mission with external requests and sockets blocked. No live Gemini, speech, scoring or feedback test. Compare a reusable mission controller with our current dialogue tasks. |
 | [Babblr 89d931d](https://github.com/pkuppens/babblr/tree/89d931d3835add12c7c94e2efd044b85b96df991) | Used the upstream tutor prompt builder with all nine Immergo role descriptions and six CEFR levels, French support, Spanish target and a synthetic mistake. 54 distinct instruction sets. | Prompt assembly only. No inference or proof of teaching quality. Try profiles with identical level but different mistakes. Avoid importing AGPL code into the shipped app without license review. |
 
@@ -79,6 +79,33 @@ Reproduce from the repo root with a trusted GF compiler on PATH and an extracted
 python3 -IB scripts/research/grammar/check_gf.py /path/to/gf-rgl-20260403
 python3 -IB scripts/research/check_missions.py /path/to/babblr /path/to/immersive-language-learning-with-live-api
 ```
+
+### Small reuse trials
+
+**Evidence levels.** Mark each result as inspected, run unchanged, adapted and retested, integrated locally or shipped. Keep source-only leads separate from running software. In the current app [Three.js](../js/plaza.js) is a bundled library. The [verb importer](VERB-DATA.md) instead converts upstream results into compact rules for 9,896 infinitives. [Subtitle ranks](FREQUENCY.md) are an adapted dataset. The trials below affect research only.
+
+1. Pick one [work area](ARCHITECTURE.md#independent-work-across-ruleta) and one capability. Freeze a small set of valid, invalid, ambiguous and unfamiliar cases before trying a candidate. Include the current app as a comparator where relevant.
+2. Run the upstream implementation directly, with no private data. For a miss, locate the cause in our inputs, settings, adapter, missing data or upstream behavior. Try a documented option or small local adapter before ruling it out. Avoid a growing list of one-off string fixes.
+3. Rerun the same controls plus unseen cases from a second context. Show what passed, what broke, what received no answer and what still requires human correction. Measure installation and review effort before claiming savings. Favor supported upstream APIs and versioned dependencies over maintaining a copy.
+4. Decide where it belongs. A powerful authoring tool can export checked data without installing on a phone. A runtime dependency must also work within offline, size, update, privacy and licensing constraints. Reject or defer weak options. Never promote an experiment to grading by default.
+
+**GF follow-up — adapted and retested.** The original failure came from our grammar requiring an overt subject. Kept GF 3.12 and RGL 20260403 unchanged. [The Spanish grammar](../scripts/research/grammar/RuletaSpa.gf) now uses the library's `ProDrop` and `weFem_Pron`. [Standalone utterances](../scripts/research/grammar/RuletaI.gf) restrict generation to statements. Asking for every variant of an embedded sentence also yielded *compremos* for “we buy”. That form can express a suggestion. It changes the task here.
+
+- The [rerun](../scripts/research/grammar/check_gf.py) generated and parsed 240 Spanish statements for 96 meaning trees. Those comprise 96 original strings, 96 with omitted subjects and 48 with *nosotras*. All 96 French originals still round-trip.
+- 96 changes of speaker mapped to the other meaning. 290 deliberately mismatched forms failed to parse, including agreement and mood controls. These synthetic checks cover two speakers, two actions, four nouns and three colors. A failed parse of a real response remains inconclusive. The grammar still lacks free paraphrases, most verbs, object pronouns and the knowledge of which objects suit a situation.
+- Keep GF as an authoring candidate. Next compare a genuinely new construction such as *me voy a poner / voy a ponerme* and ensure a required *me* cannot be silently dropped. Measure the work to support the next category and inspect translations independently.
+
+**Independent npm trials — run unchanged and combined.** [Reproduction with locked versions](../scripts/research/morphology/README.md). All three libraries are deprecated. No code from them ships.
+
+| Component at 3.4.0 | Selected cases | Decision |
+|---|---|---|
+| spanish-words | 20/22 genders and 19/20 plurals. The French sense of *cometa* distinguishes a kite from a comet. With Ruleta's gender lookup, 5/8 correct phrases became 6/8. | Preserve meaning-specific records and abstain on gaps. |
+| spanish-adjectives | 17/18. It gave *andaluces* for feminine plural *andaluzas*. | Consider reviewed authoring suggestions only. Test maintained alternatives. |
+| spanish-verbs | 9/18 chosen forms versus Ruleta's 18/18. It echoed all four reflexive infinitives. | Keep the existing conjugator for these cases. The package agreed with Ruleta on 2,071 of 2,200 outputs across 88 entries, five tenses and five persons. The comparison cannot establish which implementation is right. |
+
+**Prompt for a separate chat**
+
+> Run a focused open-source reuse study for Ruleta. Read AGENTS.md, docs/RESUME.md and the sections “Independent work across Ruleta” and “Small reuse trials”. Choose several promising working components across the open gaps in language resources, dialogue and learner scheduling. Prefer maintained candidates. For each, run small reproducible trials against our baseline with synthetic inputs, try a minimal adaptation for near misses and test unseen examples and false positives. Keep useful upstream functionality intact. Separate authoring from offline runtime. Record versions, licenses, costs, failures, evidence and a recommendation per component. Compare review effort on a second use case for the strongest candidate. Save runnable probes and update the handoff. No production changes, real profiles, paid services or new dependencies in the app.
 
 ## Evidence for the north star
 
