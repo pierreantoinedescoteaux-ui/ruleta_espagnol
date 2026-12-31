@@ -73,6 +73,8 @@ def patterns(es,fr,forms):
 
 def reason(f,p,role):
     """Use one new property, over a different sense. Gender is language local."""
+    from tasks import surface
+    f=surface(f)
     a,b=f['features'],p['features']
     edge=f['edges'].get(role)
     if p['kind']!='property' or not edge or role not in b['compatible']:

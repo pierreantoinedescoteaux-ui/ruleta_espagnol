@@ -6,22 +6,31 @@ import re
 def de(fr):
     return ('d’' if fr[0].lower() in 'aeiouéèêâîôûœ' else 'de ')+fr
 
+def surface(f):
+    pair=f['features'].get('suppliedArticles')
+    return dict(f,es=pair[0],fr=pair[1]) if pair else f
+
 def slot(f,role,edge):
+    f=surface(f)
     es,fr = f['es'],f['fr'].replace("'",'’')
     fr = re.sub(r' \((?:Colombie|Espagne|récipient|langue|masculin|féminin|message|presse écrite|téléphonique)\)$','',fr)
     if re.search(r'[/;()…?!]|\b(?:quelqu’un|quelque chose|alguien|algo)\b',es+' '+fr):
         return None
     if role in ('activity','duration'):
-        if role=='activity' and f['features'].get('attached'):
-            es = re.sub(r'^([a-záéíóúñ]+r)se\b',r'\1me',es)
         if role=='activity':
-            fr = re.sub('^s’','m’',re.sub('^se ','me ',fr))
+            es = re.sub(r'\b([a-záéíóúñ]+r)se\b',r'\1me',es)
+            fr = re.sub(r'\bs’','m’',re.sub(r'\bse ','me ',fr))
+            es = re.sub(r'\bsí (mism[oa])\b',r'mí \1',es)
+            fr = re.sub(r'\bchez soi\b','chez moi',fr)
+            if f['features'].get('attached') and not re.search(r'\bsus?\b',es):
+                fr=re.sub(r'\b(son|sa|ses)\b',lambda m:{'son':'mon','sa':'ma','ses':'mes'}[m[0]],fr)
     elif not f['features'].get('frHead'):
         return None
     a,b = edge['action']
     return (a+' '+es).strip(),(b+' '+fr).strip()
 
 def request(f,role,mode):
+    f=surface(f)
     if f['roles'].get(role) is not True:
         return {'skip':'role'}
     edge = f.get('edges',{}).get(role,{})
@@ -62,6 +71,7 @@ def emit(f):
 
 # A genuinely new operation on a frozen property. No membership edits.
 def pack(f):
+    f=surface(f)
     edge = f.get('edges',{}).get('carry',{})
     if edge.get('property') not in ('portable','orientation','shelter') or not slot(f,'carry',edge):
         return {'skip':'packable object'}
@@ -70,6 +80,7 @@ def pack(f):
 def paint(f,colors,role,move=False):
     if role not in ('wear','carry','buy'):
         return {'skip':'unsupported role'}
+    f=surface(f)
     use = 'carry' if role=='buy' else role
     edge = f.get('edges',{}).get(use)
     if not edge or not edge.get('condition') or not edge.get('action') or not f['roles'].get(use):
@@ -105,7 +116,7 @@ def paint(f,colors,role,move=False):
     if role=='buy':
         x,y,p,q='comprar','acheter','la tienda está abierta','le magasin est ouvert'
     plan = 'me voy a poner' if move and role=='wear' else 'voy a '+x
-    art = fs['esArticle']
+    art = 'la' if fs['esGender']=='f' and fs['esNumber']=='s' else fs['esArticle']
     n = 'n' if fs['esNumber']=='p' else ''
     pl = fs['frNumber']=='p'
     agr = ('e' if gender=='f' else '')+('s' if pl else '')
@@ -113,7 +124,7 @@ def paint(f,colors,role,move=False):
     det = 'les' if pl else 'la' if gender=='f' else 'le'
     past,participle=('vi','vu') if role=='buy' else ('compré','acheté')
     return dict(es=f"Si {p}, {plan} {f['es']} {a} que {past} ayer porque me gusta{n} más que {art} {c}.",
-                fr=f"Si {q}, je vais {y} {f['fr']} {b} que j’ai {participle}{agr} hier parce qu’{pron} me {'plaisent' if pl else 'plaît'} plus que {det} {d}.",credit=None)
+                fr=f"Si {q}, je vais {y} {f['fr']} {b} que j’ai {participle}{agr} hier parce qu’{pron} me {'plaisent' if pl else 'plaît'} plus que {det} {d}.".replace("Si il ","S’il "),credit=None)
 
 def transfer(link,known,new,role):
     """Evidence-free handoff. Keep the hidden response OUT of the partner turn.

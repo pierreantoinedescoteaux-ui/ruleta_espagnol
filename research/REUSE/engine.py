@@ -3,7 +3,7 @@ import hashlib
 from pathlib import Path
 import re
 from frames import bind
-from language import language, analyze
+from language import language, analyze, normalize_labels
 from signals import clean, signals, strip_article, DATA
 from sources import coarse
 
@@ -69,6 +69,22 @@ def propose(es,fr,obs,method):
     # A modifier may change the sense. Never infer the content from its container,
     # the vehicle from a stop, the bearer from a nationality, or a place from an address.
     if method!='withoutLookup':
+        if re.search(r'\b(?:poupée|jouet|peluche|figurine)\b',fr):
+            return 'portable','toy qualifier','draft'
+        if re.search(r'\b(?:plante du pied|mollet|poignet|cheville)\b',fr) and 'body' in senses:
+            return 'body','body qualifier','draft'
+        # A qualifier can override the noun altogether. Ambiguous heads alone
+        # are insufficient evidence for a literal action on a compound.
+        if re.search(r'\b(?:à main|arme|explosif|de juguete|en juguete|de madera|pour bébé|de bebé|à jouer)\b',es+' '+fr):
+            return None,'nonliteral head or special use','unknown'
+        if re.search(r'\b(?:fruit du|fruit de|fruta de)\b',fr) and 'edible' in groups:
+            return 'edible','food qualifier','draft'
+        if re.match(r'^(?:la|une) guide\b',fr):
+            return 'person','feminine agent','draft'
+        if re.search(r'\b(?:marine|géographique|routière)\b',fr) and 'carte' in fr:
+            return 'guide','orientation qualifier','draft'
+        if re.search(r'\b(?:cologne|toilette|parfumée)\b',fr):
+            return 'topical','cosmetic qualifier','draft'
         if re.search(r'\b(?:billet|ticket|permis|diplôme)\b',strip_article(fr)):
             return 'document','document qualifier','draft'
         if re.match(r'^(?:champú|jabón|desodorante|perfume|colonia|gel|crema|loción|aceite)\b',head):
@@ -157,8 +173,10 @@ def confidence(kind, source):
     return 'inferred' if kind else 'unknown'
 
 def infer(card,obs,method='hybrid'):
-    es,fr = clean(card['es']), clean(card['fr'])
+    es,fr = normalize_labels(card['es'],card['fr'])
     family,features = language(es,fr)
+    if es!=clean(card['es']):
+        features['suppliedArticles']=[es,fr]
     kind,source,level = family,'forms','structural'
     if family=='noun':
         kind,source,level = choose(es,fr,obs,method)
@@ -168,6 +186,13 @@ def infer(card,obs,method='hybrid'):
         kind,source,level=None,'check bilingual sense','unknown'
     if family=='noun' and ('comment dire' in fr or '?' in fr):
         kind,source,level=None,'metalinguistic prompt','unknown'
+    if family=='noun' and method in ('hybrid','strict','broad') and obs:
+        evidence=obs.get('wn3',{})
+        alignment=obs.get('mini2',{}).get('alignment',1)
+        if not evidence.get('shared') and alignment<.40 and len(evidence.get('senses',{}))>=3 and source not in ('container head','head + class'):
+            kind,source,level=None,'competing senses','unknown'
+    if family=='noun' and kind=='text' and re.search(r'\b(?:téléphonique|appel)\b',fr):
+        kind,source,level=None,'spoken or written','unknown'
     if family=='noun' and (',' in fr or ' ou ' in fr):
         kind,source,level=None,'multiple translations','unknown'
     if family=='unknown':
@@ -218,7 +243,7 @@ def build(rows,previous=None,method='hybrid'):
             reuse[c['key']] = before
         else:
             delta.append(c)
-    labels = [(clean(r['es']),clean(r['fr'])) for r in delta]
+    labels = [normalize_labels(r['es'],r['fr']) for r in delta]
     evidence = signals(labels,method=='qwen',method=='withoutVectors')
     for c,pair in zip(delta,labels):
         reuse[c['key']] = infer(c,evidence[pair],method)

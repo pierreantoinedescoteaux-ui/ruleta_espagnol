@@ -19,10 +19,10 @@ def resources():
         for v in variants[:3]:
             if v:
                 inverse[v].add(root)
-    return forms,inverse,data['pos']
+    return forms,inverse,data['pos'],data['dictionary']
 
 def analyze(text):
-    forms,rev,_ = resources()
+    forms,rev,_,_ = resources()
     word = clean(text)
     parses = []
     # Include unsplit readings. A bare se is only a spelling observation.
@@ -44,7 +44,7 @@ def analyze(text):
 
 def direct(text):
     """Restricted affirmative/negated active clauses. Skip relative/embedded structures."""
-    _,rev,pos = resources()
+    _,rev,_,_ = resources()
     edges = []
     for part in re.split(r'[,.;!?]|\b(?:pero|sino)\b',clean(text)):
         words = part.split()
@@ -73,6 +73,51 @@ def french():
                     forms[word,n].add(g)
     return forms
 
+STRESSED = set('agua águila alma arma área aula ama ala acta hambre hacha haba hada ave ancla arpa ágora asma alba aura alga'.split())
+
+@lru_cache(maxsize=8192)
+def normalize_labels(es,fr):
+    # Bare noun discovery is deliberately stricter than reading an explicit article.
+    # Use both dictionaries. Keep original surface labels and uncertain gender.
+    es,fr=clean(es),clean(fr)
+    if re.match(ART,es) or not es or not fr or re.fullmatch(SPAN,es) or es in ('caliente','frío','tibio','helado','fresco','cálido'):
+        return es,fr
+    forms,_,pos,dictionary=resources()
+    if patterns(es,fr,forms) or grammatical(es,fr,forms):
+        return es,fr
+    head=es.split()[0]
+    if head in forms or head in PALETTE or not re.fullmatch(r'[a-záéíóúüñ]+',head):
+        return es,fr
+    frhead=re.sub(r"^(?:(?:la|le|les|une?|des) |l’)",'',fr).split()[0]
+    readings={(g,n) for n in ('s','p') for g in french().get((frhead,n),())}
+    if len(readings)>1 and len(set(n for g,n in readings))==1:
+        # Elision sometimes allows a noun despite a missing gender. Here we
+        # require one French gender to avoid later agreement guesses.
+        return es,fr
+    if len(readings)!=1:
+        return es,fr
+    (fg,fn),=readings
+    variants=[head]
+    if fn=='p' and head.endswith('s'):
+        variants+=[head[:-1]]
+        if head.endswith('es'):
+            variants+=[head[:-2]]
+    matches=[]
+    for lemma in variants:
+        matches.extend((g,label) for tag,g,label in dictionary.get(lemma,[]) if tag=='n')
+    if not matches or 'a' in pos.get(head,[]) and not any(frhead == label for g,label in matches):
+        return es,fr
+    genders={g for g,label in matches if frhead in label} or {g for g,label in matches}
+    if len(genders)!=1 or '-' in genders:
+        return es,fr
+    g=next(iter(genders))
+    det=('las' if g=='f' else 'los') if fn=='p' else 'la' if g=='f' and head not in STRESSED else 'el'
+    if not re.match(r"^(?:(?:la|le|les|une?|des) |l’)",fr):
+        if frhead.startswith('h') and fn=='s':
+            return es,fr
+        fr=('les ' if fn=='p' else 'l’' if frhead[0] in 'aâeiouéèêœî' else 'la ' if fg=='f' else 'le ')+fr
+    return det+' '+es,fr
+
 def noun_parts(es,fr):
     esmatch = re.fullmatch(ART,es)
     frmatch = re.fullmatch(r'(le |la |les |un |une |des |du |de la |de l’|l’)(.+)',fr)
@@ -81,7 +126,7 @@ def noun_parts(es,fr):
     a,h = esmatch.groups()
     features = dict(esHead=h,esArticle=a,esNumber='p' if a.endswith('s') else 's',
                     esGender='f' if a in ('la','las','una','unas') else 'm')
-    if h.split()[0] in ('agua','águila','aula','hambre','arma','alma','área','hacha','arte'):
+    if h.split()[0] in STRESSED or h=='arte':
         features['esGender'] = None if h=='arte' else 'f'
     if frmatch:
         det,head = frmatch.groups()
@@ -102,8 +147,17 @@ SPAN = r'(?:un[ao]?|media?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once
 FREE = set('pagar cobrar cerrar merendar conversar conducir atender hablar viajar salir pasear entrar salir andar caminar trotar correr nadar bailar entrenar descansar viajar cantar dormir cocinar salir jugar trabajar leer estudiar escribir llegar esquiar patinar almorzar cenar desayunar pasear comer beber charlar bucear trabajar explorar volver regresar esperar ayudar aprender practicar saltar meditar dibujar pintar montar pedalear volar respirar competir subir bajar reír jugar visitar parar acampar descansar nadar remar'.split())
 REFLEX = set('levantarse ducharse vestirse sentarse acostarse bañarse despertarse acostarse relajarse entrenarse irse divertirse mudarse prepararse quedarse'.split())
 
+@lru_cache(None)
+def reverse_verb():
+    index=defaultdict(set)
+    for root,entries in resources()[-1].items():
+        for tag,_,fr in entries:
+            if tag=='v' and re.fullmatch(r'\w+',fr):
+                index[fr].add(root)
+    return index
+
 def language(es,fr):
-    forms,_,pos = resources()
+    forms,_,pos,dictionary = resources()
     first,*tail = es.split()
     root = first.removesuffix('se')
     features = noun_parts(es,fr)
@@ -124,6 +178,16 @@ def language(es,fr):
         reflex = first!=root
         features.update(lemma=root,attached='se' if reflex else None,
                         yo=forms.get(root,[None])[0],tail=' '.join(tail))
+        if (root in {'gustar','encantar','interesar','doler','faltar','haber','llover','nevar'} or
+                re.match(r'^hacer (?:frío|calor|viento|sol|buen tiempo|mal tiempo)\b',es) or
+                re.search(r'\b(?:à|de|pour|avec|par|contre)$',fr)):
+            return 'verb',features
+        if not tail:
+            translations=[translation for tag,_,translation in dictionary.get(root,[]) if tag=='v']
+            target=re.sub('^(?:se |s’)','',fr).split()[0]
+            if translations and fr in reverse_verb() and not any(re.search(r'\b'+re.escape(target)+r'\b',gloss) for gloss in translations):
+                features['review']='unconfirmed translation'
+                return 'verb',features
         if (first in REFLEX or first in FREE or
             (reflex and re.match('^(se |s’)',fr) and not tail) or
             tail and
