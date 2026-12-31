@@ -4,7 +4,7 @@ import {uniqueCards} from '../../js/catalog.js'
 import {selectBatch} from '../../js/guided-pass.js'
 import {reviewFormat} from '../../js/adaptive-review.js'
 import {recordWord, reviewDate, validReviews, validEvidence} from '../../js/review.js'
-import {keyFor} from '../../js/stars.js'
+import {slot,letterHints} from '../../js/word-cue.js'
 import {paceBounds} from '../../js/learning-policy.js'
 
 process.env.TZ='UTC'
@@ -21,23 +21,32 @@ export const cards=labels.replaceAll('\n','').split('|').map(es=>{
   return c
 })
 const peer={'la hija':'el hijo','la vecina':'el vecino'}
-export const profiles=['beginner','fast','recurring','returning','focused','aided']
+export const profiles=['beginner','fast','recurring','returning','focused','aided','recovery']
+const current={pace:'app',help:'app',exercise:'app'}
+const due={...current,order:'due'}
+const direct={...due,pace:'guard',help:'hint',exercise:'rotate'}
 export const variants={
-  current:{pace:'app',help:'app',exercise:'app'},
-  fixed:{pace:'fixed',help:'app',exercise:'app'},
-  band:{pace:'band',help:'app',exercise:'app'},
-  direct:{pace:'band',help:'hint',exercise:'rotate'},
-  related:{pace:'band',help:'hint',exercise:'related'}
+  current, due,
+  fixed:{...due,pace:'fixed'},
+  band:{...due,pace:'band'},
+  guard:{...due,pace:'guard'},
+  hint:{...direct,exercise:'app'},
+  choice:{...direct,exercise:'app',help:'choice'},
+  direct,
+  related:{...direct,exercise:'related'}
 }
 function randomFrom(seed){
   return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32)
 }
 // Potential response by learner, target and unaided opportunity. No score feedback.
-function script(profile,index,attempt,seed,afterBreak){
+function script(profile,index,attempt,seed,afterBreak,day){
+  if(profile==='recovery')return day<=12?'help':'recalled'
   if(profile==='fast' || profile==='focused')return 'recalled'
   if(profile==='aided')return 'help'
   if(profile==='recurring' && index%3===0)return attempt%3===0?'help':'miss'
-  const roll=randomFrom(seed+index*31841+attempt*97003)()
+  const rng=randomFrom(seed+index*31841+attempt*97003)
+  rng()
+  const roll=rng()
   const chance=profile==='beginner'?(attempt===1?.45:.72):
     profile==='returning' && afterBreak?.35:.88
   return roll<chance?'recalled':roll<chance+.10?'help':'miss'
@@ -49,10 +58,12 @@ export function pace(samples,policy,band='60-80'){
   const score=recent.filter(Boolean).length*10
   return score<low?1:score>high?3:2
 }
-function batch(s,policy,now,size,random){
+function batch(s,policy,now,size,random,recent){
+  if(size===0)return []
+
   const {app,bookmark}=s
   const scope={cards,pace:4}
-  const options={now,random,lastScore:s.score}
+  const options={now,random,lastScore:s.score,recent}
   if(policy.pace==='app'){
     const chosen=selectBatch(app,scope,options).slice(0,size)
     // Keep the shuffled positions, but preserve course order within the fresh set.
@@ -60,7 +71,11 @@ function batch(s,policy,now,size,random){
     return chosen.map(c=>cards.indexOf(c)<bookmark?c:cards[next++])
   }
   const old=selectBatch(app,scope,{...options,onlyReview:true})
-  const n=Math.min(size,pace(s.samples,policy.pace),cards.length-bookmark)
+  // selectBatch shuffles its six picks. Protect deadlines when trimming that batch.
+  old.sort((a,b)=>reviewDate(app,a)-reviewDate(app,b))
+  let limit=pace(s.samples,policy.pace)
+  if(policy.pace==='guard' && old.filter(c=>reviewDate(app,c)<=now).length>=size)limit=1
+  const n=Math.min(size,limit,cards.length-bookmark)
   return [...old.slice(0,size-n),...cards.slice(bookmark,bookmark+n),
     ...old.slice(size-n)].slice(0,size)
 }
@@ -78,20 +93,43 @@ export function request(s,c,policy,manual=false){
   let type=standard, reason='reviewFormat'
   if(fresh){type='words';reason='introduce'}
   else if(help && !policy.decline){type=help;reason='repeated difficulty'}
-  else if(policy.help!=='app' && (standard==='words' || last.support)){
-    type='recall';reason='remove support'
-  }else if(related){type='full';reason='probe via '+peer[c.es]}
+  else if(related){type='full';reason='probe via '+peer[c.es]}
+  else if(policy.help!=='app' && (last.type==='choice' || last.type==='hint')){
+    type='gap';reason='remove support in changed cue'
+  }else if(policy.help!=='app' && standard==='words'){
+    type='recall';reason='unaided retry'
+  }
   else if(policy.exercise!=='app' && last.result==='recalled'){
     type='full';reason='change context'
   }
   const support=['words','hint','choice'].includes(type)
-  const index=h.filter(e=>e.type==='full').length%2
-  const [answer,cue]=type==='full'?c.moreExamples[index]:[c.es,c.fr]
-  return {type,reason,help,support,cue,answer}
+  let [answer,cue]=[c.es,c.fr]
+  let supplied=[],frame=null
+  if(type==='full' || type==='gap'){
+    // Don't count a previously scaffolded sentence as an unseen context.
+    const contexts=h.filter(e=>e.frame!=null)
+    frame=contexts.length ? 1-contexts.at(-1).frame : 0
+    const [es,fr]=c.moreExamples[frame]
+    if(type==='full')[answer,cue]=[es,fr]
+    else {
+      const match=slot({...c,example:es,translation:fr},frame+1)
+      assert.ok(match,es)
+      answer=match.answer
+      supplied=[match.before+'___'+match.after]
+      cue=fr+' / '+supplied[0]
+    }
+  }else if(type==='hint'){
+    supplied=letterHints(c.es)
+  }else if(type==='choice' || type==='words'){
+    const other=cards[(cards.indexOf(c)+1)%cards.length]
+    supplied=[c.es,other.es]
+    if((cards.indexOf(c)+h.length)%2)supplied.reverse()
+  }
+  return {type,reason,help,support,cue,answer,supplied,frame}
 }
-function apply(s,id,day,c,policy,profile,seed,manual,now){
+export function apply(s,id,day,c,policy,profile,seed,manual,now){
+  if(Object.values(s.history).some(h=>h.some(e=>e.id===id)))return
   const prior=s.history[c.es]??=[]
-  if(prior.some(e=>e.id===id))return
   const q=request(s,c,policy,manual)
   const {type,reason,help,support,cue,answer}=q
   const attempt=prior.filter(e=>!e.support).length+1
@@ -99,14 +137,16 @@ function apply(s,id,day,c,policy,profile,seed,manual,now){
   const due=reviewDate(s.app,c)
   const late=due<=now?Math.floor((now-due)/dayMs):null
   const result=support?(type==='hint'?'guided':'seen'):
-    script(profile,cards.indexOf(c),attempt,seed,day-prior.at(-1).day>7)
+    script(profile,cards.indexOf(c),attempt,seed,day-prior.at(-1).day>7,day)
   const independent=!support && result!=='help'
-  const unseen=!prior.some(e=>e.cue===cue)
+  const unseen=!prior.some(e=>e.frame===q.frame)
   const event={id,day,scope:manual?'travel':'path',bookmark:s.bookmark,target:c.es,
-    type,reason,help,support,cue,answer,result,independent,late,
+    type,reason,help,support,cue,answer,supplied:result==='help'?[...q.supplied,answer]:q.supplied,
+    result,independent,late,frame:q.frame,
     transfer:type==='full' && independent && unseen && late!==null &&
       prior.some(e=>e.day<day && e.result==='recalled'),
     ...(fresh?{model:[c.example,c.translation]}:{})}
+  // Only lexical retrieval is scripted. No article, sentence or grammar score.
   recordWord(s.app,c,result,now,type==='full')
   if(fresh){
     assert.equal(c,cards[s.bookmark])
@@ -120,7 +160,7 @@ function apply(s,id,day,c,policy,profile,seed,manual,now){
 }
 const copy=x=>JSON.parse(JSON.stringify(x))
 export function replay(profile,policy,{seed=71,size=6,breakDays=10,days=28,focusSize=3}={}){
-  let s={app:{settings:{spins:10},saved:[],evidence:{},wordReview:{}},history:{},bookmark:0,samples:[]}
+  let s={app:{settings:{spins:size===4?5:10,reviewOrder:policy.order??'miss'},saved:[],evidence:{},wordReview:{}},history:{},bookmark:0,samples:[]}
   const trace=[],daily=[]
   const wait=new Map()
   let longestWait=0, starvation=0,run=0
@@ -129,7 +169,7 @@ export function replay(profile,policy,{seed=71,size=6,breakDays=10,days=28,focus
     const now=epoch+day*dayMs,random=randomFrom(seed+day)
     const chosen=profile==='focused' && day===6?cards.slice(0,focusSize):[]
     const due=cards.filter(c=>reviewDate(s.app,c)<=now)
-    const before=s.bookmark
+    const before=s.bookmark, samples=s.samples.slice(-10),priorScore=s.score??null
     const submit=(c,manual)=>{
       const row=apply(s,profile+'-'+day+'-'+trace.length,day,c,policy,profile,seed,manual,now)
       trace.push(row)
@@ -137,7 +177,12 @@ export function replay(profile,policy,{seed=71,size=6,breakDays=10,days=28,focus
     }
     for(const c of chosen)submit(c,true)
     assert.equal(before,s.bookmark)
-    const plan=batch(s,policy,now,size-chosen.length,random).filter(c=>!chosen.includes(c))
+    const plan=batch(s,policy,now,size-chosen.length,random,chosen)
+    // A new session can start with yesterday's final prompt. Rotate within the
+    // selected reviews only, never reorder the curriculum or a manual selection.
+    if(policy.pace!=='app' && plan[0]?.es===trace.at(-1)?.target && plan.length>1){
+      plan.push(plan.shift())
+    }
     const rows=plan.map(c=>submit(c,false))
     if(rows.length)s.score=Math.round(100*rows.filter(e=>['seen','recalled'].includes(e.result)).length/rows.length)
     assert.equal(new Set([...chosen,...plan]).size,chosen.length+plan.length)
@@ -149,7 +194,8 @@ export function replay(profile,policy,{seed=71,size=6,breakDays=10,days=28,focus
     const intake=s.bookmark-before
     run=before<cards.length && !intake && size>chosen.length?run+1:0
     starvation=Math.max(starvation,run)
-    daily.push({day,before,intake,due:due.length,skipped:due.filter(c=>wait.get(c)).length,
+    daily.push({day,before,intake,selection:policy.pace,order:policy.order??'miss',
+      priorRecall:samples,priorBatch:priorScore,due:due.length,skipped:due.filter(c=>wait.get(c)).length,
       next:cards[s.bookmark]?.es??'end',score:s.score})
     s=copy(s)
     assert.ok(validReviews(s.app.wordReview) && validEvidence(s.app.evidence))
@@ -164,6 +210,9 @@ export function replay(profile,policy,{seed=71,size=6,breakDays=10,days=28,focus
   const total=k=>daily.reduce((a,d)=>a+d[k],0)
   const independent=count(e=>e.independent)
   const introduced=s.bookmark
+  const offers=trace.filter(e=>e.help)
+  const retries=offers.map(e=>trace.find(x=>x.target===e.target && x.day>e.day)).filter(Boolean)
+  if(!policy.decline)assert.ok(retries.every(e=>e.type==='gap'))
   const metrics={profile,slots:daily.length*size,used:trace.length,introduced,
     finish:daily.find(d=>d.next==='end')?.day??'-',starvation,
     due:total('due'),skipped:total('skipped'),longestWait,
@@ -171,6 +220,8 @@ export function replay(profile,policy,{seed=71,size=6,breakDays=10,days=28,focus
     cycles:count((e,i)=>i>=3 && e.cue===trace[i-2].cue && trace[i-1].cue===trace[i-3].cue),
     independent,correct:count(e=>e.result==='recalled'),
     transfer:count(e=>e.transfer),passed:count(e=>e.transfer && e.result==='recalled'),
+    retries:retries.length,unaided:retries.filter(e=>e.independent).length,
+    nextDay:retries.filter(e=>offers.some(o=>o.target===e.target && o.day===e.day-1)).length,
     offers:count(e=>e.help),probes:count(e=>e.reason.startsWith('probe')),
     untouched:Object.values(s.history).filter(h=>!h.some(e=>e.independent)).length}
   return {metrics,daily,trace}
