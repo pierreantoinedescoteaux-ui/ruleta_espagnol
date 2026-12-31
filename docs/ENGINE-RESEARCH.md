@@ -6,6 +6,8 @@
 
 The learner wants Ruleta to **teach new material and use it alongside earlier knowledge**. Speak’s generator and adjustable difficulty are useful references. The added challenge here is choosing what this particular learner should encounter next and knowing which decisions they actually supplied. A fluent-looking transcript does not settle either question.
 
+Use the [learning systems map](ARCHITECTURE.md#learning-systems) to isolate the decision under study. The [curriculum comparison](CURRICULUM-PLACEMENT.md#comparing-curricula) records which signals already reach the scorer.
+
 | When iterating on… | Read and update | Keep the distinction |
 |---|---|---|
 | Curriculum and personalization | [Introducing new material](LEARNING-DESIGN.md#learning-something-new) · [Choosing the question](LEARNING-DESIGN.md#choosing-the-question) · [Current app connections](LEARNING-DESIGN.md#how-to-connect-the-current-app) | New knowledge, combining familiar material and deliberate review serve different needs. |
@@ -176,7 +178,7 @@ node scripts/study-transfer.mjs /tmp/ruleta-es-fr.zip --inspect
 
 ## Ready-to-use research Goal
 
-> Start with the [confirmed direction](LEARNING-DESIGN.md#north-star) and [relationship discovery comparison](#next-comparison). Test [new learning, transfer and deliberate review](#comparison-cases) over repeated [Continue](LEARNING-DESIGN.md#what-continue-means) decisions on a stable path with adaptive pacing. Run the [extension test](#extending-the-engine) and [evaluate working upstream components](#working-with-open-source). Determine whether Ruleta can make verified, varied French-to-Spanish production substantially cheaper to author and better targeted across the curriculum. Read this brief and R268–277. Compare alternatives on unseen material, including a new topic and a genuinely new construction. Deliver a reproducible benchmark, an offline prototype using synthetic profiles, inspected successes and failures, a cost table, a reasoned decision and the resulting curriculum and UI changes. A justified decision to stop or narrow scope is a valid result. Do not change production, use private data, spend money, import unlicensed content or migrate scores.
+> Follow the [research order](ARCHITECTURE.md#research-order). Hold other inputs fixed when testing data, composition, assessment, pacing or task difficulty. Keep course ranking a separate comparison. Reconnect the parts in one journey. Start with the [confirmed direction](LEARNING-DESIGN.md#north-star) and [relationship discovery comparison](#next-comparison). Test [new learning, transfer and deliberate review](#comparison-cases) over repeated [Continue](LEARNING-DESIGN.md#what-continue-means) decisions on a stable path with adaptive pacing. Run the [extension test](#extending-the-engine) and [evaluate working upstream components](#working-with-open-source). Determine whether Ruleta can make verified, varied French-to-Spanish production substantially cheaper to author and better targeted across the curriculum. Read this brief and R268–277. Compare alternatives on unseen material, including a new topic and a genuinely new construction. Deliver a reproducible benchmark, an offline prototype using synthetic profiles, inspected successes and failures, a cost table, a reasoned decision and the resulting curriculum and UI changes. A justified decision to stop or narrow scope is a valid result. Do not change production, use private data, spend money, import unlicensed content or migrate scores.
 
 ### How to run it
 

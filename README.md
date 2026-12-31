@@ -17,6 +17,8 @@ You know *las botas rojas*. Today you learn how the thing you like changes the v
 
 [Open Ruleta](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) · [Install for offline practice](docs/OFFLINE.md) · [Read the learning principles](docs/LEARNING-DESIGN.md#north-star)
 
+[How the curriculum, adaptive practice and sentence generation fit together](docs/ARCHITECTURE.md#learning-systems) · Design proposal
+
 ## What works today
 
 Ruleta teaches Latin American Spanish through a French interface, with a focus on Colombia. Follow the map and your daily plan, choose a verb and tense, practise vocabulary, revisit mistakes or try a guided dialogue. Those choices stay valuable. The curriculum gives you a destination, focused practice helps with a sticking point, and conversations give you a reason to use it.

@@ -2,6 +2,48 @@
 
 Static site, no build. `index.html` loads `js/app.js` as an ES module. `sw.js` caches files for offline use.
 
+## Learning systems
+
+**Design proposal for R273–275 and R277.** The [north star](LEARNING-DESIGN.md#north-star) is one learner experience. These are decisions we can test and change independently inside the offline app. Some already have implementations. The full loop remains experimental.
+
+### Three views of the same lesson
+
+1. **Design the course.** Describe what Spanish makes possible and decide which abilities are worth teaching in what order. The course can exist before anyone signs in.
+2. **Teach one person.** Use their goal, history and place in that course to choose the next target, how to practise it and how much support to give. Create a task, interpret their answer and remember what they demonstrated.
+3. **Deliver the experience.** Continue, a calendar day, a selected verb and a dialogue can all use that loop. The calendar budgets work over dates. The interface carries the learner's intent, where to return and the next action. Offline storage and backup preserve that state. A change of date, screen or device should never create evidence of learning.
+
+### Who decides what
+
+| Decision | What it passes on | How to test it in isolation |
+|---|---|---|
+| Language knowledge | Stable IDs for meanings, forms, patterns and relationships, with sources and confidence. Separate grammatical requirements and intended meaning from preferences such as what people wear in the rain. | Hide whole families and situations. Check discovered links, missing links, exceptions and review time against independent judgments. |
+| Curriculum | Ordered communicative goals, prerequisites, useful vocabulary and alternative paths. See [how to compare sources](CURRICULUM-PLACEMENT.md#comparing-curricula). | Rank the same reviewed catalog several ways. Inspect what a learner can actually say at each milestone. |
+| Learner memory | Evidence by skill, context, time and help received. Keep meaning, inflection and independent use distinguishable. Links suggest possibilities for practice. | Replay identical observations. A revealed answer, a duplicate save or a related word must never create independent recall. |
+| Next activity and pacing | One goal and a reason to introduce, retrieve, contrast or combine it. Read the course, learner memory, bookmark and explicit scope. | Replay successive [Continue decisions](LEARNING-DESIGN.md#what-continue-means) with a fixed bank. Check advancement, recovery from difficulty and return from chosen review. |
+| Teaching method and difficulty | A request specifying what the learner has to supply, the kind of question, familiar context, cues and allowed variation. | Hold the goal fixed. Compare a short explanation, discrimination, recall and full production. Check that help leaves the intended decision for the learner or is recorded as help. |
+| Task generation | An authored or composed prompt, intended meaning, expected decisions, accepted alternatives and what the prompt already reveals. Report unsupported requests so the caller can choose another example. | Supply requests by hand. Inspect unseen combinations for meaning, grammar, varied situations, repeated pairs and accidental difficulty. |
+| Assessment | Observations for learner memory. Distinguish communicative success, demonstrated choices, specific errors and uncertainty. | Feed in reviewed paraphrases, partial answers and ambiguous mistakes without a generator. Check false credit and false rejection separately. |
+
+Only learner memory applies an observation to progress, once. Use shared identifiers and small examples at these boundaries. A new relation, source, exercise or generator should be replaceable without rewriting every consumer. Keep [the extension test](ENGINE-RESEARCH.md#extending-the-engine) and a working fallback for gaps.
+
+### What changes independently
+
+Consider a learner who knows *botas* and *manzanas* and is learning to express likes. The course introduces agreement with the thing liked. The scheduler chooses that target today. Teaching might begin with *Me ___ las botas* and a choice between *gusta* and *gustan*. A later French cue, *J’aime les pommes*, requires the learner to supply the whole reply. Generation changes the situation and checks the article and number. Assessment of *Me gusta las manzanas* can isolate the agreement mismatch while preserving evidence for *manzanas*. One slip leaves uncertainty about the cause. A later contrast with a singular noun helps check it. A suitable paraphrase can communicate the preference while leaving *gustar* untested.
+
+- **New material** could be *encantar* in a short, supported example. **Greater difficulty** could mean using only familiar words to explain a preference without a cue. Test the teaching method separately by keeping the same reply and support while comparing a brief explanation before practice with feedback after an attempt. **Transfer** changes the situation in which a known decision is required. All three can vary separately.
+- **Pace** changes how often new targets enter. Treat roughly 60–80% success as a hypothesis about sustained challenge. Compare similar independent attempts over time. Do not aim for errors or hold back a successful learner to hit a percentage. Preserve chosen drills and give completed review a way forward.
+- **Longer-term progress** needs evidence across time and contexts. A harder prompt, a later curriculum position, a completed task and a stable skill are different facts.
+
+### Research order
+
+Start with one shared pack of reviewed goals, vocabulary, example requests, answers and synthetic histories. Agree on the intended meaning and what would count as evidence. Then separate the investigations.
+
+- **Language data and composition** are the first feasibility risk. Can we reuse a relationship in a new unit without hand-picking every combination? Compare data discovery on fixed examples and generation on verified data before joining them.
+- **Curriculum ordering** can proceed in parallel on the current catalog. Freeze task difficulty and learner history. Do not let the easiest words to generate determine what deserves teaching.
+- **Assessment and adaptation** can use hand-checked replies and scripted histories before generation is reliable. First vary assessment with the same answers, then vary scheduling with the same observations, then vary support for the same target.
+
+Join the parts early in one offline journey through introduction, practice, a different unit, a delayed check and the next Continue. Trace the reason for each choice, the exact credit, the return destination and any fallback. Compare with the existing path. A passing simulation establishes behavior. Whether people remember more requires later learner evidence. Save failures by the decision that caused them in the [research record](ENGINE-RESEARCH.md#evidence-for-the-north-star). Keep broad UI changes dependent on that evidence.
+
 ## Conjugation engine (`js/conjugate.js`)
 Forms are arrays of 5: `[yo, tú, él/ella/usted, nosotros, ellos/ellas/ustedes]`.
 - Present: regular endings; `sc` stem change (e→ie, o→ue, e→i, jugar u→ue) except nosotros; `yo` override; `pres` full override.

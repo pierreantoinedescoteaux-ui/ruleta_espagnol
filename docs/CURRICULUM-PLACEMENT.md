@@ -2,6 +2,33 @@
 
 [Check it on a phone](REVIEW.md#curriculum-placement--1760) · [Content workflow](TOPIC-WORKFLOW.md) · [Verification history](TEST-STATUS.md)
 
+## Comparing curricula
+
+**Research question for R277.** What would let someone say the most useful things by the next milestone? Keep the shared course order independent of today's practice selection and the difficulty of the question. See [learning systems](ARCHITECTURE.md#learning-systems).
+
+**Measured baseline at `2ab9849`.** Of 2,520 entries in `uniqueCards`, 1,710 have a direct [subtitle rank](FREQUENCY.md), 810 have no direct match and zero expose a recognized `cefr || band` to [cardScore](../js/curriculum.js). This measures the input available on these objects. The app also has levels and reviewed sequences elsewhere. The scorer uses optional level, surface frequency and length for eligible placements. Reviewed openings and existing order constrain its effect. Run this from the repository root to repeat the measurement.
+
+```sh
+node --input-type=module <<'JS'
+import { uniqueCards } from './js/catalog.js'
+import { frequencyRank } from './js/frequency.js'
+const ranked = uniqueCards.filter(c => frequencyRank(c) !== null).length
+const levels = uniqueCards.filter(c => /^[ABC][12]$/.test(c.cefr || c.band)).length
+console.log({ cards: uniqueCards.length, ranked, missing: uniqueCards.length - ranked, levels })
+JS
+```
+
+Compare these signals separately before choosing weights.
+
+| Source | Useful question | Limitation to check |
+|---|---|---|
+| CEFR A1 through B2 and the [Instituto Cervantes Spanish inventories](REUSE.md) | What should I be able to accomplish at each stage? Which functions, grammar, topics and expressions support that? | A broad level descriptor leaves many valid word orders and teaching sequences. Keep the basis for any level assigned to a particular sense. |
+| Film and TV subtitles, then spoken and Colombian sources where licensed | Which verbs, nouns and phrases recur across different conversations? | Compare by part of speech, lemma, meaning and spread across sources. *Voy* and *ir* have separate spelling counts. A missing phrase rank is unknown. Check regional bias. |
+| Prerequisites and reuse | Which building blocks unlock many useful tasks? | Compare the payoff of *ir* and *ir a* + infinitive. Keep separate evidence for going somewhere and expressing an intention. |
+| Learner goals and exposure | Should a runner encounter specialist vocabulary sooner? | Let a personal route or explicit choice adjust the next selection while keeping a predictable shared course and bookmark. |
+
+Freeze the catalog and compare the present order, level-led order, frequency-led order and a combination with prerequisites. Use equal study budgets. Audit early coverage of everyday verbs and nouns, unmet prerequisites, topic diversity, missing data and how many held-out everyday intentions become expressible. Inspect concrete reversals such as *hacer*, *oír* and *afeitarse*. Compare a general learner with a runner separately. Preserve editorial exceptions with a reason. Check the effort to add another topic. No reordering or score migration is authorized by this comparison.
+
 ## What the learner sees
 
 **Carte** and the chapters in **Mots** follow the same order. Each topic opens its existing book. A card can appear in several books with the same bilingual learning key. The tier indicates when that card enters the lesson. A medal on the map records what the learner has achieved. Moving a unit cannot award or revoke a medal.

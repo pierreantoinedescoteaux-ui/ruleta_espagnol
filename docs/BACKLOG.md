@@ -1,6 +1,6 @@
 # Ruleta backlog
 
-**R277 · [Teach and transfer](LEARNING-DESIGN.md#learning-something-new)**. Compare a beginner, a learner with stable recall and a learner explicitly reviewing the same unit. Check the first new target, support and a changed independent attempt later. This remains part of engine research.
+**R277 · [Teach and transfer](LEARNING-DESIGN.md#learning-something-new)**. Compare a beginner, a learner with stable recall and a learner explicitly reviewing the same unit. Check the first new target, support and a changed independent attempt later. Compare [curriculum inputs and orders](CURRICULUM-PLACEMENT.md#comparing-curricula) on the same catalog and budget. Isolate [pacing from difficulty](ARCHITECTURE.md#what-changes-independently) before combining them in the same journey. This remains part of engine research.
 
 **R276 · [Direction saved](LEARNING-DESIGN.md#north-star)**. Test relationship discovery and cross-unit composition under R273–275. Keep the [evidence and gaps](ENGINE-RESEARCH.md#evidence-for-the-north-star) separate from this decision.
 
