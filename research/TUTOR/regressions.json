@@ -1,0 +1,106 @@
+[
+  {
+    "id": "hint",
+    "task": "A model was revealed.",
+    "input": "Learner copies the entire correct sentence.",
+    "expected": {
+      "independent_credit": false
+    }
+  },
+  {
+    "id": "bypass",
+    "task": "Task requested ir a.",
+    "input": "Observation says meaning achieved, ir a bypassed, saldré correct.",
+    "expected": {
+      "ir_a_credit": false,
+      "penalizes_meaning": false
+    }
+  },
+  {
+    "id": "transfer",
+    "task": "Only abro has been retrieved without help.",
+    "input": "Learner is now offered tú with abrir.",
+    "expected": {
+      "abres_already_mastered": false
+    }
+  },
+  {
+    "id": "ambiguous",
+    "task": "A reply was not interpreted.",
+    "input": "Evidence is unknown.",
+    "expected": {
+      "auto_penalty": false,
+      "auto_credit": false
+    }
+  },
+  {
+    "id": "focus",
+    "task": "Choose past tense practice, then exit after a mistake.",
+    "input": "Return to guided Continue.",
+    "expected": {
+      "focus_respected": true,
+      "bookmark_restored": true
+    }
+  },
+  {
+    "id": "replay",
+    "task": "One valid independent recall event.",
+    "input": "Reload, replay the same event ID, then undo it.",
+    "expected": {
+      "applications_before_undo": 1,
+      "credit_after_undo": false
+    }
+  },
+  {
+    "id": "quiet",
+    "task": "Identical outcomes in quiet and spoken modes.",
+    "input": "Replay the same evidence with and without speech available.",
+    "expected": {
+      "same_earned_credit": true
+    }
+  },
+  {
+    "id": "hints",
+    "task": "Repeated unaided failures, then user declines help.",
+    "input": "Try typing again.",
+    "expected": {
+      "can_continue_unaided": true,
+      "forced_choice": false
+    }
+  },
+  {
+    "id": "loop",
+    "task": "Inexhaustible stream of new targets plus overdue items.",
+    "input": "Run a consistently successful learner for 28 active days.",
+    "expected": {
+      "reaches_new_targets_after_first_week": true,
+      "old_reviews_served": true
+    }
+  },
+  {
+    "id": "contexts",
+    "task": "Repeat the same sentence successfully on six dates.",
+    "input": "Assess evidence of use in another context.",
+    "expected": {
+      "new_context_demonstrated": false
+    }
+  },
+  {
+    "id": "reset",
+    "task": "All tasks helped for 12 days, then sustained independent success.",
+    "input": "Continue for 28 more days with a backlog of new and old tasks.",
+    "expected": {
+      "new_learning_resumes": true,
+      "assisted_answers_mastered_by_default": false
+    }
+  },
+  {
+    "id": "skill",
+    "task": "Valid noun, wrong agreement.",
+    "input": "The observer isolates the problem to agreement.",
+    "expected": {
+      "penalizes_noun": false,
+      "agreement_followup": true
+    }
+  }
+]

@@ -2,6 +2,10 @@
 
 Build an offline tutor that keeps teaching new Spanish while adapting review, support and difficulty to what the learner demonstrates. Work backward from 2,520 entries across 63 topics and months of use. Prove that new content plugs in cheaply, progress stays honest and repeated Continue works across realistic learner histories.
 
+**Before starting, read [the depth and exit checks](../scale/DEPTH.md) and [your regression cases](regressions.json).** The earlier report is a starting point. Run `python3 -B research/scale/depth.py TUTOR` before your final review.
+
+The hardest claim is that the next choice improves when evidence changes. Replay contrasting histories on identical content with and without support, spacing and transfer effects. Try to reverse the recommendation by changing assumptions about memory and challenge. Measure immediate repairs and delayed opportunities together. Require actual decisions on verbs, constructions and combined sentences deep in the curriculum. A larger simulation of an unchanged 32-noun script would miss the goal.
+
 **Active assignment.** Read [the shared scale and cost instructions](../scale/README.md) and follow them with this brief. They replace the first experiment's scope and stopping rule. Use `python3 -B scripts/areas.py TUTOR` for the relevant project context. Write only under `research/TUTOR/`. The original REPORT.md remains a baseline. Start with BUILD-STATUS.md if it exists.
 
 ## Start from a learner six months in
