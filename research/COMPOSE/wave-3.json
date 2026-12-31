@@ -1,7 +1,10 @@
 {
-  "wave":3,"owner":"COMPOSE","base":"8f39d59d08e990c7d143a46a01bee8689474814a",
-  "state":"partial","inputs":{},
-  "finding":"The workshop contrast function binds gustar to two nouns and four prompts. A subject's Spanish number should survive changes of situation and predicate without teaching a separate rule per example.",
-  "limit":"Existing reviewed vocabulary roles do not certify that every combination sounds natural.",
-  "next":"Build and replay a focused contrast, repair and cross-topic production loop under research/COMPOSE/reactions."
+  "wave": 3,
+  "owner": "COMPOSE",
+  "base": "8f39d59d08e990c7d143a46a01bee8689474814a",
+  "state": "partial",
+  "inputs": {},
+  "finding": "Scope correction after learner feedback. The target is a fundamental capability across the engine. A single construction is insufficient. No exercise code changed.",
+  "limit": "The opening scope note at 808df23 was withdrawn. No research result or single-skill implementation is being submitted.",
+  "next": "Judge the pipeline by whether new vocabulary and reusable structures create meaningful opportunities across unfamiliar topics at measured marginal cost. Preserve the Wave 2 baseline."
 }
