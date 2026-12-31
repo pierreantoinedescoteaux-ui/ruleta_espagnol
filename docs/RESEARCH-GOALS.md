@@ -1,5 +1,11 @@
 # Ruleta research goals
 
+## Active build goals on the research branches
+
+When the named folder contains `research/NAME/BUILD.md`, **Build 2** there is the assignment for “continue NAME” and “run NAME”. Read it before the completed REPORT.md. Its build, evidence, handoff and stopping instructions supersede the original experiment below for that goal. Use the same ownership table and product direction. The first reports remain historical evidence. A missing build on main is expected. If asked for Build 2, fetch the corresponding research branch first.
+
+## First experiments and their original instructions
+
 **Start with COMPOSE.** It works alone. Add REUSE in a second chat to look for shortcuts. COURSE and TUTOR can also run independently. Run CONNECT only after the chosen results are accessible in one checkout. Each goal is a separate research assignment. The product direction stays the same across chats.
 
 Use the same starting commit in separate worktrees for simultaneous work. Give each chat the corresponding line below. One chat can work on one goal without any other chat running.
