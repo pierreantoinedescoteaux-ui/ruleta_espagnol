@@ -1,0 +1,50 @@
+[
+  {
+    "key": "castelet-gaine",
+    "reply": "Hablaré del títere de guante que mencionaste ayer."
+  },
+  {
+    "key": "castelet-fils",
+    "reply": "En la radio voy a hablar de la marioneta de hilos que mencionaste ayer."
+  },
+  {
+    "key": "castelet-tiges",
+    "reply": "Hablaré de los títeres de varilla que mencionaste ayer."
+  },
+  {
+    "key": "castelet-doigt",
+    "reply": "Hoy voy a hablar de las marionetas de dedo que ayer mencionaste."
+  },
+  {
+    "key": "castelet-ombres",
+    "reply": "Hablaré del teatro de sombras que mencionaste ayer."
+  },
+  {
+    "key": "castelet-silhouettes",
+    "reply": "Yo voy a hablar de las siluetas de cartón que mencionaste ayer."
+  },
+  {
+    "key": "castelet-aile",
+    "reply": "Explicaré cómo se mueve el ala articulada que mencionaste ayer."
+  },
+  {
+    "key": "castelet-scene",
+    "reply": "Hablaré del retablo de títeres que mencionaste ayer."
+  },
+  {
+    "key": "castelet-manipulation",
+    "reply": "Mi tema será la manipulación a la vista, que mencionaste ayer."
+  },
+  {
+    "key": "castelet-marionnettiste",
+    "reply": "Voy a hablar de la titiritera que mencionaste ayer."
+  },
+  {
+    "key": "castelet-nylon",
+    "reply": "Hablaré de los hilos de nailon que mencionaste ayer, los del dragón."
+  },
+  {
+    "key": "castelet-art",
+    "reply": "En la radio hablaré del arte de las marionetas que mencionaste ayer."
+  }
+]

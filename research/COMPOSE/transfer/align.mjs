@@ -1,4 +1,4 @@
-import {topicOrders} from './topic.mjs'
+import {topicOrders,recall} from './topic.mjs'
 import {inflections} from './paraphrase.mjs'
 import {people,choice,part,features} from './parts.mjs'
 import {observe} from './read.mjs'
@@ -122,6 +122,11 @@ function* reorder(t,seq) {
 }
 export function aligned(t,answer,help) {
   if(!t?.nodes||answer.length>800)return
+  const pairing=recall(t,answer)
+  if(pairing){
+    const r=observe({...t,nodes:pairing.nodes},pairing.assertion,help)
+    if(r.locations.length)return r
+  }
   const seq=expanded(t)
   for(const nodes of reorder(t,seq)) {
     const r=observe({...t,nodes},answer,help)

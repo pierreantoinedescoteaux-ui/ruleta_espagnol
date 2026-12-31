@@ -121,7 +121,7 @@ export function plan(who,act,climb=false) {
       choice(go+' a '+inf,{plan:yes,pronoun:'probe'},'unknown'),
       choice(cl+' '+go+' a '+inf+cl,{plan:yes,pronoun:'miss'}))
   }
-  const future={poner:'pondr',devolver:'devolver',comprar:'comprar',llevar:'llevar',correr:'correr',comer:'comer',quitar:'quitar',probar:'probar'}[inf] || (reflexive&&/^[a-záéíóúñ]+ar$/.test(inf)?inf:null)
+  const future={hablar:'hablar',escribir:'escribir',preguntar:'preguntar',poner:'pondr',devolver:'devolver',comprar:'comprar',llevar:'llevar',correr:'correr',comer:'comer',quitar:'quitar',probar:'probar'}[inf] || (reflexive&&/^[a-záéíóúñ]+ar$/.test(inf)?inf:null)
   if(future) variants.push(choice((reflexive?cl+' ':'')+future+either(who,'é','ás','emos'),
     {plan:'bypassed',...(reflexive?{pronoun:'bypassed'}:{})}))
   return part('plan',es(people[who],climb),aller+' '+fr,marks,variants)

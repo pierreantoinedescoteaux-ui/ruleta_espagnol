@@ -1,0 +1,110 @@
+[
+  {
+    "key": "castelet-gaine",
+    "es": "el títere de guante",
+    "fr": "la marionnette à gaine",
+    "topics": ["Les coulisses du théâtre de marionnettes"],
+    "roles": {"nominal": true, "carry": true},
+    "reply": "Voy a hablar del títere de guante que mencionaste ayer.",
+    "foil": "Voy a hablar del títere de guante que mencionaste anteayer."
+  },
+  {
+    "key": "castelet-fils",
+    "es": "la marioneta de hilos",
+    "fr": "la marionnette à fils",
+    "topics": ["Les coulisses du théâtre de marionnettes"],
+    "roles": {"nominal": true, "carry": true},
+    "reply": "¿Te acuerdas de la marioneta de hilos que mencionaste ayer? Pues de ella voy a hablar en la radio.",
+    "foil": "¿Te acuerdas de la marioneta de hilos que mencioné ayer? Pues de ella voy a hablar en la radio."
+  },
+  {
+    "key": "castelet-tiges",
+    "es": "los títeres de varilla",
+    "fr": "les marionnettes à tiges",
+    "topics": ["Les coulisses du théâtre de marionnettes"],
+    "roles": {"nominal": true, "carry": true},
+    "reply": "En la radio hablaré de los títeres de varilla que mencionaste ayer.",
+    "foil": "En la radio hablaré de los títeres de guante que mencionaste ayer."
+  },
+  {
+    "key": "castelet-doigt",
+    "es": "las marionetas de dedo",
+    "fr": "les marionnettes à doigt",
+    "topics": ["Les coulisses du théâtre de marionnettes"],
+    "roles": {"nominal": true, "carry": true},
+    "reply": "Ayer mencionaste las marionetas de dedo y hoy voy a hablar de ellas. ¡Me caben todas en una mano!",
+    "foil": "Ayer mencionaste las marionetas de dedo y hoy no voy a hablar de ellas. ¡Me caben todas en una mano!"
+  },
+  {
+    "key": "castelet-ombres",
+    "es": "el teatro de sombras",
+    "fr": "le théâtre d’ombres",
+    "topics": ["Les coulisses du théâtre de marionnettes"],
+    "roles": {"nominal": true},
+    "reply": "Mi tema será el teatro de sombras, que tú mencionaste ayer.",
+    "foil": "Mi tema será el teatro de sombras, que tú mencionaste hoy."
+  },
+  {
+    "key": "castelet-silhouettes",
+    "es": "las siluetas de cartón",
+    "fr": "les silhouettes en carton",
+    "topics": ["Les coulisses du théâtre de marionnettes"],
+    "roles": {"nominal": true, "carry": true},
+    "reply": "De las siluetas de cartón que mencionaste ayer voy a hablar yo. ¡A ver si consigo que se vean por la radio!",
+    "foil": "De las siluetas de cartón que mencionaste ayer va a hablar Ana. ¡A ver si consigo que se vean por la radio!"
+  },
+  {
+    "key": "castelet-aile",
+    "es": "el ala articulada",
+    "fr": "l’aile articulée",
+    "topics": ["Les coulisses du théâtre de marionnettes"],
+    "roles": {"nominal": true, "carry": true},
+    "reply": "Voy a hablar del ala articulada que mencionaste ayer y a contar cómo se mueve.",
+    "foil": "Voy a hablar del ala articulada que mencionaste anteayer y a contar cómo se mueve."
+  },
+  {
+    "key": "castelet-scene",
+    "es": "el retablo de títeres",
+    "fr": "le castelet",
+    "topics": ["Les coulisses du théâtre de marionnettes"],
+    "roles": {"nominal": true},
+    "reply": "Pienso hablar del retablo de títeres que mencionaste ayer.",
+    "foil": "No pienso hablar del retablo de títeres que mencionaste ayer."
+  },
+  {
+    "key": "castelet-manipulation",
+    "es": "la manipulación a la vista",
+    "fr": "la manipulation à vue",
+    "topics": ["Les coulisses du théâtre de marionnettes"],
+    "roles": {"nominal": true},
+    "reply": "Voy a dedicar mi intervención a la manipulación a la vista. La mencionaste ayer y me diste la idea.",
+    "foil": "Voy a dedicar mi intervención a la manipulación a la vista. La mencionaste anteayer y me diste la idea."
+  },
+  {
+    "key": "castelet-marionnettiste",
+    "es": "la titiritera",
+    "fr": "la marionnettiste",
+    "topics": ["Les coulisses du théâtre de marionnettes"],
+    "roles": {"nominal": true},
+    "reply": "Por una vez, la protagonista será la titiritera que mencionaste ayer. Voy a hablar de ella.",
+    "foil": "Por una vez, la protagonista será la titiritera que mencioné ayer. Voy a hablar de ella."
+  },
+  {
+    "key": "castelet-nylon",
+    "es": "los hilos de nailon",
+    "fr": "les fils de nylon",
+    "topics": ["Les coulisses du théâtre de marionnettes"],
+    "roles": {"nominal": true, "carry": true},
+    "reply": "Voy a hablar de los hilos de nailon que mencionaste ayer. Son los que hacen bailar al dragón.",
+    "foil": "Voy a hablar de los hilos de seda que mencionaste ayer. Son los que hacen bailar al dragón."
+  },
+  {
+    "key": "castelet-art",
+    "es": "el arte de las marionetas",
+    "fr": "l’art de la marionnette",
+    "topics": ["Les coulisses du théâtre de marionnettes"],
+    "roles": {"nominal": true},
+    "reply": "Ayer mencionaste el arte de las marionetas. Ese va a ser el tema de mi charla en la radio.",
+    "foil": "Ayer mencionaste el arte de las marionetas. Ese no va a ser el tema de mi charla en la radio."
+  }
+]

@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs'
 import {topics} from '../../js/catalog.js'
 import {keyFor} from '../../js/stars.js'
 import {build,palette} from './transfer/parts.mjs'
-import {observe} from './transfer/read.mjs'
+import {interpret} from './transfer/lab.mjs'
 
 // Only the color lexicon (in stage 20) is needed. Never decode a catalog ID.
 const colors=new Map(topics.find(t=>t.title==='Les couleurs').items.map(c=>[keyFor(c),c.es]))
@@ -14,7 +14,7 @@ export function compose({role,item,lexeme,context,parts,colors:keys=[],facts={}}
   return build({item:lexeme,role,context,parts,colors:shades,keys:[item,...keys],basis:facts[item].source||'supplied'})
 }
 const methods={compose,observe:({task,answer,help})=>{
-  const {message,evidence}=observe(task,answer,help)
+  const {message,evidence}=interpret(task,answer,help)
   return {message,evidence:Object.fromEntries(['number','color','pronoun'].map(k=>[k,evidence[k]||'unknown']))}
 }}
 if(process.argv[1]===new URL(import.meta.url).pathname)

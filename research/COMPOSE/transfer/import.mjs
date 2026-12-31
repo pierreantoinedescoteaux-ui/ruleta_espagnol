@@ -15,8 +15,9 @@ for(const choices of Object.values(packs))for(const option of choices){
 const output=rows.map(c=>{
   const p=built.get(c.key)
   const reply=c.reply?exchange(dictionary,{goal:'information',context:'radio',requirePast:true},c.reply):null
+  const foil=c.foil?exchange(dictionary,{goal:'information',context:'radio',requirePast:true},c.foil):null
   const t=p?.steps.find(t=>t.mode==='reply')
   return {key:c.key,...(t?{fr:t.fr,es:t.es}:{skip:'unresolved input'}),
-    message:reply?.message,selected:reply?.keys,past:reply?.evidence.past}
+    foil:foil?.message,foilTarget:foil?.evidence.past,message:reply?.message,selected:reply?.keys,past:reply?.evidence.past}
 })
 console.log(JSON.stringify(output,null,1))

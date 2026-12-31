@@ -80,13 +80,14 @@ function render(){
       const message=e.message==='met'?'Le sens est là.':e.message==='changed'?'Le message a changé.':'Lecture incertaine. Pas de pénalité.'
       append('feedback','p',message+' '+(e.help.length?'Avec aide. ':'' )+(issue?(explanations[issue]||'Essaie cette autre façon de le dire.'):''))
       if(e.transferred)append('feedback','p','Tu as repris la tournure dans un autre thème sans aide.')
-      if(e.message!=='met'||issue||!['free','mission'].includes(t.mode))append('feedback','p',t.es,'es')
-      if(e.message==='unknown')append('feedback','p','Compare ton idée avec cet exemple. Plusieurs réponses sont possibles.')
+      const retry=t.requirePast&&e.message==='unknown'&&!s.rephrase&&!e.help.length
+      if(!retry&&(e.message!=='met'||issue||!['free','mission'].includes(t.mode)))append('feedback','p',t.es,'es')
+      if(e.message==='unknown'&&!retry)append('feedback','p','Compare ton idée avec cet exemple. Plusieurs réponses sont possibles.')
       if(issue&&Object.values(e.evidence).includes('independent')){
         const ok=Object.entries(e.evidence).filter(([,v])=>v==='independent').map(([k])=>({color:'l’accord de la couleur',pronoun:'le pronom',number:'l’accord de gustar',plan:'le projet avec ir a'})[k]).filter(Boolean)
         if(ok.length)append('feedback','p','Tu as bien utilisé '+ok.join(' et ')+'.')
       }
-      button('actions',s.focus&&s.cursors[s.focus]===active.focus[s.focus].length-1?'Reprendre le parcours':'Continuer',next,true)
+      button('actions',retry?'Reformuler':s.focus&&s.cursors[s.focus]===active.focus[s.focus].length-1?'Reprendre le parcours':'Continuer',next,true)
     }else{
       const input=append('card','textarea','','es')
       input.id='answer';input.rows=t.gap?1:3;input.value=draft

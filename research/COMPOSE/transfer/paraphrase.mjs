@@ -37,6 +37,7 @@ export function inflections(t,n) {
   }
   if(n.id==='past'&&n.es==='que mencionaste ayer'){
     same('que ayer mencionaste')
+    same('que tú mencionaste ayer')
     same('que me mencionaste ayer')
     changed('que mencioné ayer')
     changed('que mencionaste hoy')

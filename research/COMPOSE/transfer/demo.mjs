@@ -13,7 +13,7 @@ const data=JSON.stringify({...course(cards),reviewed}).replaceAll('<','\\u003c')
 const modules=['extend','predicate','sense','parts','read','paraphrase','topic','align','lab','open','dialogue','expand','session','client']
 function inline(name){
   const source=read(name+'.mjs')
-  const exports=[...source.matchAll(/^export (?:function|const) (\w+)/gm)].map(m=>m[1])
+  const exports=[...source.matchAll(/^export (?:function\*?|const) (\w+)/gm)].map(m=>m[1])
   const code=source.replace(/^import (\{.*?\}) from '\.\/(\w+)\.mjs'$/gm,'const $1 = module_$2').replace(/^export /gm,'')
   return 'const module_'+name+'=(()=>{\n'+code+'\nreturn {'+exports.join(',')+'}\n})();'
 }

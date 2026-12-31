@@ -1,0 +1,94 @@
+[
+ {
+  "key": "castelet-gaine",
+  "fr": "Si on part en voyage, je vais emporter la marionnette à gaine dont tu m’as parlé hier parce que ça peut me servir.",
+  "es": "Si salimos de viaje, voy a llevar el títere de guante que mencionaste ayer porque me puede servir.",
+  "foil": "unknown",
+  "message": "met",
+  "selected": [
+   "castelet-gaine"
+  ],
+  "past": "independent"
+ },
+ {
+  "key": "castelet-fils",
+  "fr": "Si on part en voyage, je vais emporter la marionnette à fils dont tu m’as parlé hier parce que ça peut me servir.",
+  "es": "Si salimos de viaje, voy a llevar la marioneta de hilos que mencionaste ayer porque me puede servir.",
+  "foil": "unknown",
+  "message": "unknown"
+ },
+ {
+  "key": "castelet-tiges",
+  "fr": "Si on part en voyage, je vais emporter les marionnettes à tiges dont tu m’as parlé hier parce que ça peut me servir.",
+  "es": "Si salimos de viaje, voy a llevar los títeres de varilla que mencionaste ayer porque me pueden servir.",
+  "foil": "unknown",
+  "message": "unknown"
+ },
+ {
+  "key": "castelet-doigt",
+  "fr": "Si on part en voyage, je vais emporter les marionnettes à doigt dont tu m’as parlé hier parce que ça peut me servir.",
+  "es": "Si salimos de viaje, voy a llevar las marionetas de dedo que mencionaste ayer porque me pueden servir.",
+  "foil": "unknown",
+  "message": "unknown"
+ },
+ {
+  "key": "castelet-ombres",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur le théâtre d’ombres dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "es": "Si voy a la biblioteca, voy a buscar información sobre el teatro de sombras que mencionaste ayer porque quiero aprender más.",
+  "foil": "unknown",
+  "message": "unknown"
+ },
+ {
+  "key": "castelet-silhouettes",
+  "fr": "Si on part en voyage, je vais emporter les silhouettes en carton dont tu m’as parlé hier parce que ça peut me servir.",
+  "es": "Si salimos de viaje, voy a llevar las siluetas de cartón que mencionaste ayer porque me pueden servir.",
+  "foil": "unknown",
+  "message": "unknown"
+ },
+ {
+  "key": "castelet-aile",
+  "fr": "Si on part en voyage, je vais emporter l’aile articulée dont tu m’as parlé hier parce que ça peut me servir.",
+  "es": "Si salimos de viaje, voy a llevar el ala articulada que mencionaste ayer porque me puede servir.",
+  "foil": "unknown",
+  "message": "unknown"
+ },
+ {
+  "key": "castelet-scene",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur le castelet dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "es": "Si voy a la biblioteca, voy a buscar información sobre el retablo de títeres que mencionaste ayer porque quiero aprender más.",
+  "foil": "unknown",
+  "message": "met",
+  "selected": [
+   "castelet-scene"
+  ],
+  "past": "independent"
+ },
+ {
+  "key": "castelet-manipulation",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur la manipulation à vue dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "es": "Si voy a la biblioteca, voy a buscar información sobre la manipulación a la vista que mencionaste ayer porque quiero aprender más.",
+  "foil": "unknown",
+  "message": "unknown"
+ },
+ {
+  "key": "castelet-marionnettiste",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur la marionnettiste dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "es": "Si voy a la biblioteca, voy a buscar información sobre la titiritera que mencionaste ayer porque quiero aprender más.",
+  "foil": "unknown",
+  "message": "unknown"
+ },
+ {
+  "key": "castelet-nylon",
+  "fr": "Si on part en voyage, je vais emporter les fils de nylon dont tu m’as parlé hier parce que ça peut me servir.",
+  "es": "Si salimos de viaje, voy a llevar los hilos de nailon que mencionaste ayer porque me pueden servir.",
+  "foil": "unknown",
+  "message": "unknown"
+ },
+ {
+  "key": "castelet-art",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur l’art de la marionnette dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "es": "Si voy a la biblioteca, voy a buscar información sobre el arte de las marionetas que mencionaste ayer porque quiero aprender más.",
+  "foil": "unknown",
+  "message": "unknown"
+ }
+]

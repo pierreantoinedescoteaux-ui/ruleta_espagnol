@@ -15,7 +15,11 @@ export function current(s,c){
   if(s.focus)return c.focus[s.focus]?.[s.cursors[s.focus]||0]
   if(s.follow)return s.follow
   if(s.repair)return c.repairs[s.repair]
-  return c.steps[s.at]
+  const base=c.steps[s.at]
+  if(s.rephrase&&base?.requirePast)return {...base,
+    opening:'Perdón, ¿puedes resumirlo en una sola frase? Di de qué vas a hablar y recuerda que yo lo mencioné ayer.',
+    body:'Reprends ton idée en une phrase. Ton premier essai reste sans note.'}
+  return base
 }
 export function enter(s,c,scope){
   if(scope&&(!c.focus[scope]||s.last===s.turn||s.cursors[scope]>=c.focus[scope].length||!c.focus[scope].length))return
@@ -41,7 +45,8 @@ export function submit(s,c,id,text) {
   const {message,grammar,evidence,locations,keys,model}=result
   s.last=id
   const e={v:2,kind:'observation',task:t.mode==='mission'?t.goal:t.es,id:'synthetic-'+id,day:s.day,mode:t.mode||'production',
-    context:t.context,transferred:result.transferred,keys:keys||t.keys,target:t.target,help:[...help],message,grammar,evidence,locations}
+    context:t.context,rephrased:s.rephrase||undefined,
+    transferred:s.rephrase?false:result.transferred,keys:keys||t.keys,target:t.target,help:[...help],message,grammar,evidence,locations}
   s.history.push(e)
   return {...e,model:model||t.es,follow:result.follow}
 }
@@ -58,6 +63,11 @@ export function advance(s,c){
     return
   }
   if(s.repair){s.repair=null;s.repaired=s.at;return}
+  if(t?.requirePast&&!s.rephrase&&e?.message==='unknown'&&!e.help.length){
+    s.rephrase=true
+    return
+  }
+  if(t?.requirePast)s.rephrase=false
   if(t?.mode==='mission'&&e?.message==='met'&&!s.follow){
     s.follow={...c.follow[t.goal],referent:e.keys}
     return

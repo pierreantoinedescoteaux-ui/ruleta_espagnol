@@ -113,8 +113,15 @@ with sync_playwright() as pw:
         tap('Continuer')
         p.reload()
         tap('Passer au jour')
+        say('Una idea que todavía no sé explicar.')
+        assert state()['history'][-1]['message']=='unknown'
+        assert 'Voy a hablar' not in p.locator('#feedback').inner_text()
+        tap('Reformuler')
+        p.reload()
+        assert state()['rephrase']
         say('Voy a hablar del tucán del que me hablaste ayer.')
-        assert state()['history'][-1]['transferred']
+        ev=state()['history'][-1]
+        assert not ev['transferred'] and ev['rephrased'] and ev['evidence']['past']=='independent'
         tap('Continuer')
         say('Porque me interesa el tema.')
         tap('Continuer')
