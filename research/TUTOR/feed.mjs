@@ -56,7 +56,7 @@ export function register(cards,pairs){
 export function readTurn(index,reader,q,answer,help=[]){
   if(!q.registered)return interpret(index,q,answer,help)
   const raw=reader(q.registered,answer,help)
-  const result=receive({...q.registered,target:'lexeme'},{...raw,help})
+  const result=receive({...q.registered,target:'lexeme'},{...raw,help},answer,q)
   if(!result)return [q,{message:'unknown',help,evidence:{}}]
   return [q,result.o]
 }

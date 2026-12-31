@@ -20,7 +20,7 @@ for(const basis of ['reference','discovered']){
     stats.tasks++
     function replay(text,help=[]){
       const o=observe(t,text,help)
-      return consume(bank,start(),t,{...o,help},'check',1)
+      return consume(bank,start(),t,{...o,help},'check',1,text)
     }
     const full=replay(t.es)
     if(full.skip){stats.invalid++;continue}
@@ -52,7 +52,7 @@ for(const basis of ['reference','discovered']){
   const prior=bank.byKey.get(later.keys[0]).basic
   submit(s,prior,check(prior,prior.models[0]),'previous-unit',0)
   const bad=first.es.replace(/\bgusta(n?)\b/,(word,n)=>n?'gusta':'gustan')
-  const diagnosis=consume(bank,s,first,observe(first,bad),'spoken-1',1)
+  const diagnosis=consume(bank,s,first,observe(first,bad),'spoken-1',1,bad)
   send({basis,goal:first.fr,answer:bad,diagnosis})
   const repair=next(bank,s,1)
   if(repair?.target!=='number'||!diagnosis.penalty.includes('number'))continue
@@ -66,7 +66,7 @@ for(const basis of ['reference','discovered']){
   const rejoin=next(bank,restore(save(s)),1)
   assert.equal(rejoin.cue,q.cue)
   const answer='Pues, '+first.es
-  const a=consume(bank,s,first,observe(first,answer),'spoken-2',1)
+  const a=consume(bank,s,first,observe(first,answer),'spoken-2',1,answer)
   // The intended follow-up decision is number. Register the new activity
   // as an option and require the actual tutor to choose it without its model.
   const transfer={...later,target:'number'}
@@ -77,7 +77,7 @@ for(const basis of ['reference','discovered']){
   assert.ok(open.open&&!open.help.length&&!open.supplied.length)
   assert.equal(open.context,later.context)
   assert.ok(!open.cue.includes(later.fr))
-  const b=consume(bank,s,transfer,observe(later,later.es),'spoken-3',10)
+  const b=consume(bank,s,transfer,observe(later,later.es),'spoken-3',10,later.es)
   assert.equal(s.memory.number.transfers,1)
   offers.shift()
   send({basis,return:rejoin.cue,answer,credit:a.credit,changed:later.context,

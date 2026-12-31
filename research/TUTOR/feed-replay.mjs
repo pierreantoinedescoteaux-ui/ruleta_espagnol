@@ -50,9 +50,7 @@ function play(source,pairs,visible=false){
             text=spoken??'No sé qué decir.'
             if(spoken)result.produced++
             else result.unavailable++
-          }else
-          // Vary support and output independently of content and lesson.
-          if(result.imported%8===1)text=candidate.replace(/\bgusta(n?)\b/,(_,n)=>n?'gusta':'gustan')
+          }else if(result.imported%8===1)text=candidate.replace(/\bgusta(n?)\b/,(_,n)=>n?'gusta':'gustan')
           else if(result.imported%8===3)help=['full']
           else if(result.imported%8===5)text='No sé qué decir.'
           else text='Pues, '+candidate
@@ -83,11 +81,11 @@ function play(source,pairs,visible=false){
         last={repair:'number',identity:q.identity}
         s=restore(save(s))
       }
-      if(delayed){
-        result.delayed++
-        if(q.open&&e.message==='met'&&!e.shown.length&&!e.penalty.length)result.strict++
-      }
-      const label=e.penalty.length?'miss':delayed&&q.open&&!e.shown.length&&e.message==='met'?'changed':q.lane==='return'?'return':help.length?'hint':!e.credit.length?'unknown':'use'
+      const strict=delayed&&q.open&&e.message==='met'&&!e.shown.length&&!e.penalty.length&&
+        !e.pending.length&&q.skills.every(k=>e.credit.includes(k))
+      if(delayed)result.delayed++
+      if(strict)result.strict++
+      const label=e.penalty.length?'miss':strict?'changed':q.lane==='return'?'return':help.length?'hint':!e.credit.length?'unknown':'use'
       if(!result.examples.some(x=>x.label===label)){
         const follow=next(bank,s,d)
         result.examples.push({label,day:d,opening:q.opening,cue:q.cue,text,credit:e.credit,
@@ -99,6 +97,10 @@ function play(source,pairs,visible=false){
       s=restore(save(s))
     }
   }
+  assert.ok(result.introduced&&result.after90&&result.local)
+  assert.equal(result.repair,result.rejoined)
+  if(pairs.length)assert.ok(result.strict&&result.repair&&result.masked)
+  if(visible)assert.equal(result.produced+result.unavailable,result.short)
   result.bytes=Buffer.byteLength(save(s))
   result.turns=s.turn
   result.other=s.log.filter(e=>e.production&&!e.identity).length

@@ -244,7 +244,7 @@
     "reason": "Isole la difficulté avec un autre exemple."
    }
   ],
-  "bytes": 1102709,
+  "bytes": 1102701,
   "turns": 2038
  },
  {
@@ -450,8 +450,8 @@
   "delayed": 105,
   "strict": 52,
   "local": 138,
-  "repair": 22,
-  "rejoined": 22,
+  "repair": 21,
+  "rejoined": 21,
   "other": 634,
   "masked": 44,
   "activities": {
@@ -614,7 +614,7 @@
     "reason": "Réutilise ce que tu connais dans une situation."
    }
   ],
-  "bytes": 1116105,
+  "bytes": 1116107,
   "turns": 2038
  },
  {

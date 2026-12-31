@@ -51,6 +51,16 @@ function activities(c,{verb,phrase,given,...info}){
   return rows.filter(t=>!t.models[0].startsWith(given)&&!(t.context==='préférence'&&/\b(mañana|hoy|ayer|esta noche|el (lunes|martes|miércoles|jueves|viernes|sábado|domingo))\b/.test(verb)))
 }
 export function conversations(c,fact){
+  if(fact?.plan&&fact.source&&fact.plan===norm(c.es)&&fact.fr===norm(c.fr)){
+    const k=c.key
+    return [
+      task(k,'temps libre','Si j’ai le temps, '+fact.fr+'.','Si tengo tiempo, '+fact.plan+'.',
+        {format:'reply',skills:[k,'condition'],opening:'¿Cuál es tu plan?',fact}),
+      task(k,'décliner','Je ne peux pas venir parce que '+fact.fr+'.',
+        'No puedo ir porque '+fact.plan+'.',
+        {format:'reply',opening:'¿Por qué no vienes a la reunión?',fact})
+    ]
+  }
   if(typeof fact?.verb==='string')return activities(c,fact)
   if(!fact||fact.noun!==c.es||typeof fact.plural!=='boolean'||
     fact.plural!==/^(las|los) /.test(c.es)||!fact.source)return []

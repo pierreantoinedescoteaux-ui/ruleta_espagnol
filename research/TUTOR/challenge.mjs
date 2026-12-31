@@ -1,4 +1,5 @@
 // Prediction only. Never read the reference judgments in the scoring process.
+import {imported} from './import-forms.mjs'
 import {readFileSync} from 'node:fs'
 import {catalog} from './catalog.mjs'
 import {course,observe,norm} from './tasks.mjs'
@@ -7,11 +8,13 @@ import {present} from './present.mjs'
 import {next,start,submit,request,save,restore} from './tutor.mjs'
 import {keyFor} from '../../js/stars.js'
 const [pack,questions]=process.argv.slice(2)
-const load=p=>readFileSync(p,'utf8').trim().split('\n').map(x=>JSON.parse(x))
+const load=p=>readFileSync(p,'utf8').trim().split('\n').filter(Boolean).map(x=>JSON.parse(x))
 const old=catalog(63)
 const rows=load(pack).map(c=>({...c,key:keyFor(c),topics:[c.topic]}))
 const seen=new Set(old.flatMap(c=>[c.es,c.fr,c.example].filter(Boolean).map(norm)))
-const bank=course([...old,...rows]),index=indexAnswers(bank)
+const fresh=new Set(rows)
+const discover=c=>fresh.has(c)&&!process.env.BASIC_ONLY?imported(c):infer(c)
+const bank=course([...old,...rows],[],discover),index=indexAnswers(bank)
 const pairs=[]
 for(const c of rows){
   const k=c.key, row=bank.byKey.get(k)
@@ -24,7 +27,7 @@ for(const c of rows){
     const [a,o]=interpret(index,q,q.models[0],help)
     return submit(s,a,o,'event'+s.log.length,d)
   }
-  for(const skill of ['number','plan','desire','gustar-past'])play(bank.byKey.get(skill).basic,127)
+  for(const skill of ['number','plan','desire','gustar-past','condition'])play(bank.byKey.get(skill).basic,127)
   play(request(bank,s,k,'new',128),128)
   log.recall=play(request(bank,s,k,'due',129),129).credit.includes(k)
   const a=request(bank,s,k,'due',134), first=play(a,134)

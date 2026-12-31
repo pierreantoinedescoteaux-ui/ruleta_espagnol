@@ -1,0 +1,81 @@
+{
+ "count": 1297,
+ "open": 68,
+ "unclear": 22,
+ "explicit": 46,
+ "aliases": 6,
+ "examples": {
+  "explicit": {
+   "cue": "Si demain il pleut, je vais mettre les bottes parce qu’elles me plaisent.",
+   "answer": "Si mañana llueve, voy a ponerme las botas porque me gusta.",
+   "credit": [
+    "condition",
+    "plan",
+    "pronoun",
+    "[\"las botas\",\"les bottes\"]",
+    "reason",
+    "recipient"
+   ],
+   "penalty": [
+    "number"
+   ],
+   "pending": []
+  },
+  "open": {
+   "cue": "Si demain il pleut… · les bottes",
+   "answer": "Si mañana llueve, voy a ponerme las botas porque me gusta.",
+   "credit": [
+    "condition",
+    "plan",
+    "pronoun",
+    "[\"las botas\",\"les bottes\"]",
+    "reason",
+    "recipient"
+   ],
+   "penalty": [],
+   "pending": [
+    [
+     "number",
+     "probe"
+    ]
+   ]
+  },
+  "alias": {
+   "requested": "los calcetines",
+   "synonym": "Si mañana llueve, voy a ponerme las medias porque me gustan.",
+   "credit": [
+    "condition",
+    "plan",
+    "pronoun",
+    "reason",
+    "number",
+    "recipient"
+   ],
+   "pending": [
+    [
+     "[\"los calcetines\",\"les chaussettes\"]",
+     "bypassed"
+    ]
+   ]
+  },
+  "unclear": {
+   "cue": "Si demain il pleut, je vais mettre les bas en nylon parce que ça me plaît.",
+   "answer": "Si mañana llueve, voy a ponerme las medias de nailon porque me gusta.",
+   "credit": [
+    "condition",
+    "plan",
+    "pronoun",
+    "[\"las medias de nailon\",\"les bas en nylon (Espagne)\"]",
+    "reason",
+    "recipient"
+   ],
+   "penalty": [],
+   "pending": [
+    [
+     "number",
+     "probe"
+    ]
+   ]
+  }
+ }
+}

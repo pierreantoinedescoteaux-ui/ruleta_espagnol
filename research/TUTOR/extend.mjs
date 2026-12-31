@@ -1,3 +1,5 @@
+import {imported} from './import-forms.mjs'
+import {infer} from './conversation.mjs'
 // A small author-side importer for reviewed first-person frames. No evaluation
 // of code and no scheduling instructions in the file. New infinitives must
 // retain their arguments and actor in a previously aligned bilingual example.
@@ -13,7 +15,9 @@ export function extend(cards,lines){
     return {...c,key:keyFor(c),topics:[c.topic]}
   })
   const more=[...cards,...added]
-  const bank=course(more)
+  const fresh=new Set(added)
+  const discover=c=>fresh.has(c)?imported(c):infer(c)
+  const bank=course(more,[],discover)
   if(bank.rejected.length)throw Error('Invalid or duplicate key')
   const actions=[]
   for(const row of bank.byKey.values()){
@@ -44,5 +48,5 @@ export function extend(cards,lines){
     }
     extras.push({key:k,type:'construction',basic,tip:r.tip,gaps:[basic],full})
   }
-  return {bank:course(more,extras),added,extras}
+  return {bank:course(more,extras,discover),added,extras}
 }
