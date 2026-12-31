@@ -4,7 +4,7 @@ import {readFileSync,writeFileSync,existsSync,renameSync} from 'node:fs'
 import {createInterface} from 'node:readline'
 import {uniqueCards} from '../../../js/catalog.js'
 import {keyFor} from '../../../js/stars.js'
-import {start,next,submit,choose,abandon,reveal,exit,observe,intent,save,restore,revise} from './tutor.mjs'
+import {start,next,offer,submit,choose,abandon,reveal,exit,observe,intent,save,restore,revise} from './tutor.mjs'
 import {course} from './bank.mjs'
 
 const path=process.argv[2]
@@ -14,7 +14,7 @@ s.today??=1
 const say=console.log
 const help=`Profil fictif · Joue hors ligne sans données personnelles.
 Écris ta réponse en espagnol. Entrée valide une introduction.
-? modèle · /jour ou /7 avancer · /pluie ou /sport préparer un échange
+? modèle · /jour ou /7 avancer · /pluie ou /sport préparer un échange · /essai répondre directement
 /passé 4 formes · /révision 3 rappels · /suite sortir du choix
 /retour abandonner · /annuler retirer le dernier essai · /calme changer le mode
 /bilan mémoire · /fin enregistrer et sortir`
@@ -42,8 +42,9 @@ for await(const line of createInterface({input:process.stdin,terminal:false})){
   if(cmd==='/fin')break
   if(cmd==='/aide')say(help)
   else if(cmd==='/calme')s.quiet=!s.quiet
-  else if(cmd==='/retour')abandon(s)
-  else if(cmd==='/suite'){exit(s);s.goal=null}
+  else if(cmd==='/retour'){abandon(s);s.goal=null;s.queue=[];exit(s)}
+  else if(cmd==='/suite'){exit(s);s.goal=null;s.queue=[]}
+  else if(cmd==='/essai'){const t=b.tasks.get(s.goal||'rain');exit(s);s.goal=null;s.queue=[];offer(s,b,t,s.today,'réponse libre')}
   else if(cmd==='/pluie'||cmd==='/sport'){exit(s);intent(s,b,cmd==='/pluie'?'rain':'after')}
   else if(cmd==='/passé')choose(s,b,{scope:'focused-past',keys:b.order.filter(k=>k.includes('|pret|')),count:4})
   else if(cmd==='/révision'){
@@ -66,9 +67,12 @@ for await(const line of createInterface({input:process.stdin,terminal:false})){
     const o=observe(t,p.mode==='introduce'?t.model:cmd)
     const r=submit(s,b,p.id,o)
     if(p.help.length)say('Avec aide · nouvel essai prévu.')
+    if(p.help.some(k=>o.evidence[k]==='miss'))say('Avec le modèle, compare ·',
+      p.help.filter(k=>o.evidence[k]==='miss').map(k=>b.tasks.get('unit/'+k)?.tip||k).join(' '))
     if(r.credit.length)say('Sans aide ·',r.credit.join(', '))
     if(r.penalty.length)say('À revoir ·',r.penalty.map(k=>b.tasks.get('unit/'+k)?.tip||k).join(' '))
-    if(r.probes.some(k=>!r.penalty.includes(k)))say('Je ne peux pas confirmer cette formulation. Aucun point retiré.')
+    if(r.bypass.length)say('Le message passe. À essayer autrement ·',r.bypass.join(', '))
+    if(r.probes.some(k=>!r.penalty.includes(k)&&!r.bypass.includes(k)))say('Je ne peux pas confirmer cette formulation. Aucun point retiré.')
     if(r.travel.length)say('Réemploi différé ·',r.travel.join(', '))
   }
   display()

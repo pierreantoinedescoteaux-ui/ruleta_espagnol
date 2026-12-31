@@ -1,7 +1,7 @@
 import {pathToFileURL} from 'node:url'
 import {writeFileSync} from 'node:fs'
 import {course,readRows} from './bank.mjs'
-import {start,next,submit,save,abandon,choose,reveal} from './tutor.mjs'
+import {start,next,submit,save,abandon,choose,reveal,seconds} from './tutor.mjs'
 import {learner} from './learner.mjs'
 import {appPlanner,intervals} from './comparators.mjs'
 
@@ -9,7 +9,6 @@ const sum=xs=>xs.reduce((a,x)=>a+x,0)
 const percentile=(xs,p)=>xs.length?xs.slice().sort((a,b)=>a-b)[Math.ceil(p*xs.length)-1]:0
 const round=x=>+x.toFixed(2)
 const count=(m,k)=>m[k]=(m[k]||0)+1
-export const seconds=(t,p)=>p.mode==='introduce'?19:Math.round(7+t.model.split(' ').length*1.6+(t.opening?5:0))
 export function simulate(bank,config={}){
   const {days=180,turns=6,budget=0,seed=82,policy='economy',offset=0,habit='normal',scope=false}=config
   const b=offset?{...bank,order:[...bank.order.slice(offset),...bank.order.slice(0,offset)]}:bank
@@ -18,27 +17,28 @@ export function simulate(bank,config={}){
   const latency=[],wait=[],retry=[],open=new Map(),months=[],sample=[],types={},modalities={},late={},changes={}
   let active=0,elapsed=0,offered=0,loop=0,miss=0,supported=0,credit=0,falseCredit=0,attempts=0
   let repeated=0,sinceNew=0,longest=0,empty=0,old=0,changed=0,focusErrors=0
-  const dates=new Map(),novel=new Set(),debt=new Map(),daysOf=[]
+  const debt=new Map(),contexts={}
+  let brief=0,partner=0,partnerTransfer=0,pair=0,timeStops=0
   const current=()=>Object.values(s.facts)
   for(let d=1;d<=days;d++){
     if(habit==='gap'&&d>35&&d<=93||habit==='weekend'&&d%7>1)continue
-    daysOf.push(d)
-    dates.set(d,++active)
+    ++active
     for(const f of current())if(f.due<=d&&!debt.has(f.k))debt.set(f.k,active)
     if(scope&&d%28===1)choose(s,b,{keys:b.order.filter(k=>k.includes('|pret|')).slice(-4),scope:'focused-past',count:3})
     let time=0
     for(let turn=0;turn<(budget?100:turns);turn++){
       const ts=performance.now()
       s.preview=true
-      const p=s.focus?next(s,b,d):plans.select?plans.select(s,d):next(s,b,d,policy)
+      const p=s.focus?next(s,b,d):plans.select?plans.select(s,d):next(s,b,d,policy,budget&&policy==='economy'?budget-time:Infinity)
       delete s.preview
       latency.push(performance.now()-ts)
-      if(p.stop){empty++;break}
+      if(p.stop){if(p.stop==='time')timeStops++;break}
       const t=b.tasks.get(p.task)
       if(s.focus&&!p.target.includes('|pret|'))focusErrors++
       const cost=seconds(t,p)
       if(budget&&time+cost>budget){abandon(s);break}
-      if(p.mode==='introduce')reveal(s,b)
+      if(p.mode==='brief')brief++
+      if(['introduce','brief'].includes(p.mode))reveal(s,b)
       time+=cost
       const answer=person.respond(t,p)
       const result=submit(s,b,p.id,answer)
@@ -48,11 +48,13 @@ export function simulate(bank,config={}){
       count(modalities,t.format)
       if(d>120)count(late,b.types.get(p.target))
       if((d===1||d===90||d===179)&&turn===0)sample.push([d,p.target,p.mode,t.cue,t.model,p.reason])
-      if(p.new){sinceNew=0;novel.add(p.target)}
+      if(p.new){sinceNew=0}
       else{longest=Math.max(longest,++sinceNew);old++}
       if(s.events.at(-2)?.task===p.task)loop++
       if(!p.new&&s.events.slice(-6,-1).some(x=>x.task===p.task))repeated++
       if(['production','reply'].includes(t.format))offered++
+      if(t.opening){partner++;count(contexts,t.context);if(result.travel.length)partnerTransfer++}
+      if(t.pair)pair++
       if(result.travel.length)changed++
       for(const k of result.travel)count(changes,b.types.get(k))
       for(const [k,m] of Object.entries(e.evidence)){
@@ -74,6 +76,7 @@ export function simulate(bank,config={}){
         if(e.help.includes(k)||answer.evidence[k]!=='independent')falseCredit++
       }
     }
+    if(!time)empty++
     elapsed+=time
     if(d%30===0)months.push([d,current().length,current().filter(f=>f.hits).length,debt.size,changed])
   }
@@ -87,11 +90,11 @@ export function simulate(bank,config={}){
     backlog:backlog.length,maxOpen:percentile(backlog,1),abandonedMiss:open.size,
     prompt:retry.filter(x=>x[0]<=2).length,calendar:retry.filter(x=>x[1]<=2).length,
     promptRate:round(retry.filter(x=>x[0]<=2).length/(miss||1)),offered,changed,transferred:facts.filter(f=>f.transfers).length,
-    loop,repeated,longest,empty,types,modalities,late,changes,months,sample,bytes:Buffer.byteLength(save(s)),
+    loop,repeated,longest,empty,brief,timeStops,partner,partnerTransfer,pair,contexts,types,modalities,late,changes,months,sample,bytes:Buffer.byteLength(save(s)),
     median:round(percentile(latency,.5)),p95:round(percentile(latency,.95)),p99:round(percentile(latency,.99)),
     probe:person.probe(b.order,days+7)}
 }
-if(import.meta.url===pathToFileURL(process.argv[1]).href){
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const [path,out,mode='main']=process.argv.slice(2)
   if(!path)throw Error('months.mjs catalog.jsonl measures.json [main|pilot|challenge|stress]')
   const b=course(readRows(path))

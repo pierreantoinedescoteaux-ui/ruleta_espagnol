@@ -1,0 +1,76 @@
+{
+  "all_keys": 2520,
+  "missing": 0,
+  "distinct_candidates": 2516,
+  "repeated_or_copied": 4,
+  "topics_with_candidates": 63,
+  "new_key_coverage": {
+    "5": [
+      231,
+      231
+    ],
+    "20": [
+      593,
+      593
+    ],
+    "51": [
+      1356,
+      1358
+    ],
+    "57": [
+      142,
+      142
+    ],
+    "63": [
+      194,
+      196
+    ]
+  },
+  "families": [
+    [
+      "mise en situation",
+      1413
+    ],
+    [
+      "taste",
+      382
+    ],
+    [
+      "report",
+      372
+    ],
+    [
+      "read",
+      342
+    ],
+    [
+      "recall",
+      7
+    ]
+  ],
+  "top_omissions": [],
+  "unrepresented_topics": [],
+  "investigate": [
+    "Check repeated outputs and unchanged labels. These received no coverage."
+  ],
+  "status": "INVESTIGATE",
+  "regressions": {
+    "matched": [
+      "hint",
+      "bypass",
+      "transfer",
+      "ambiguous",
+      "focus",
+      "replay",
+      "quiet",
+      "hints",
+      "loop",
+      "contexts",
+      "reset",
+      "skill"
+    ],
+    "unknown": [],
+    "different": [],
+    "missing": []
+  }
+}

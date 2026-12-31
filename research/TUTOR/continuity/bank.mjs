@@ -1,4 +1,4 @@
-import {contexts,expand} from './enrich.mjs'
+import {contexts,expand,pairUses} from './enrich.mjs'
 // Frozen course adapter. This file supplies fixtures in the absence of live C and B.
 // Skills are opaque strings. Decisions below this layer use no topic names.
 import {uniqueCards} from '../../../js/catalog.js'
@@ -13,6 +13,7 @@ export function task(id,context,opening,cue,model,skills,format='reply',extra={}
   return {id,context,opening,cue,model,skills,format,...extra}
 }
 export function index(){
+  const echoes=new Map(),surfaces=new Map()
   const tasks=new Map(), choices=new Map(), types=new Map(), order=[], cards=new Map()
   function add(t){
     if(!t.cue||!t.model||tasks.has(t.id)||!t.skills.length)throw Error(t.id)
@@ -25,9 +26,16 @@ export function index(){
   }
   function teach(k,kind,cue,model,tip=''){
     types.set(k,kind)
+    // Repeated surface IDs share disclosure risk only. They do not earn
+    // each other's scores (homographs and distinct roles remain separate).
+    const word=norm(model)
+    if(!surfaces.has(word))surfaces.set(word,[])
+    const group=surfaces.get(word)
+    group.push(k)
+    echoes.set(k,group)
     return add(task('unit/'+k,'study','',cue,model,[k],'recall',{tip}))
   }
-  return {tasks,choices,types,order,cards,add,teach}
+  return {echoes,surfaces,tasks,choices,types,order,cards,add,teach}
 }
 export function conversations(b){
   const parts=[
@@ -45,7 +53,7 @@ export function conversations(b){
   for(const [k,c,a,tip] of parts)b.teach(k,['boots','run'].includes(k)?'word':'pattern',c,a,tip)
   const reply=(...args)=>b.add(task(...args))
   const wear=['condition','plan','pronoun','color','past','reason','number','compare']
-  const rain=reply('rain','rain','¿Qué vas a ponerte mañana si llueve?',
+  const rain=reply('rain','rain','¿Cómo piensas vestirte mañana en caso de lluvia?',
     'Si demain il pleut, je vais mettre les bottes rouges que j’ai achetées hier parce qu’elles me plaisent plus que les noires.',
     'Si mañana llueve, voy a ponerme las botas rojas que compré ayer porque me gustan más que las negras.',
     [...wear,'boots'])
@@ -53,17 +61,17 @@ export function conversations(b){
   rain.variants=[swap('voy a ponerme','me voy a poner'),swap('gustan','gusta',{number:'miss'}),
     swap('rojas','rojos',{color:'miss'}),swap('ponerme','poner',{pronoun:'probe'}),
     swap('me gustan más que las negras','prefiero las rojas a las negras',{number:'bypassed',compare:'bypassed'})]
-  reply('pencils','school','¿Qué vas a comprar si hay descuentos?',
+  reply('pencils','school','¿Qué necesitas para la escuela?',
     'S’il y a des réductions, je vais acheter les crayons jaunes que j’ai vus hier parce qu’ils me plaisent plus que les bleus.',
     'Si hay descuentos, voy a comprar los lápices amarillos que vi ayer porque me gustan más que los azules.',
     ['condition','plan','color','reason','number','compare'])
-  reply('coat','trip','¿Qué vas a ponerte para el viaje?',
+  reply('coat','trip','¿Qué ropa escoges para el viaje?',
     'S’il fait froid, je vais mettre le manteau noir que j’ai acheté hier parce qu’il me plaît plus que le rouge.',
     'Si hace frío, voy a ponerme el abrigo negro que compré ayer porque me gusta más que el rojo.',wear)
-  reply('dress','walk','¿Qué vas a ponerte para el paseo?',
+  reply('dress','walk','¿Cómo piensas vestirte para el paseo?',
     'S’il pleut, je vais mettre la robe blanche que j’ai achetée hier parce qu’elle me plaît plus que la verte.',
     'Si llueve, voy a ponerme el vestido blanco que compré ayer porque me gusta más que el verde.',wear)
-  reply('umbrella','race','¿Qué vas a llevar a la carrera?',
+  reply('umbrella','race','¿Qué necesitas para la carrera?',
     'S’il pleut, je vais emporter le parapluie rouge que j’ai acheté hier.',
     'Si llueve, voy a llevar el paraguas rojo que compré ayer.', ['condition','plan','color','past'])
   reply('hike','mountain','¿Qué necesitas para la caminata?',
@@ -79,12 +87,22 @@ export function conversations(b){
     'Nous avons envie de nager pendant une heure.','Tenemos ganas de nadar durante una hora.',['desire','link','duration'])
   reply('bus','commute','¿Cuánto tiempo esperaste el bus ayer?',
     'Hier, j’ai attendu le bus pendant vingt minutes.','Ayer esperé el bus durante veinte minutos.',['duration','tense'])
-  reply('leave','outdoors','¿Cuándo vas a salir?','Je vais sortir demain.','Voy a salir mañana.',['plan','future'],'reply',
+  reply('leave','outdoors','¿Cuándo sales?','Je vais sortir demain.','Voy a salir mañana.',['plan','future'],'reply',
     {optional:['future'],variants:[{answer:'Saldré mañana.',overrides:{plan:'bypassed',future:'independent'}}]})
-  reply('contrast','taste','¿Te gustan las manzanas?', 'Oui, les pommes me plaisent.','Sí, me gustan las manzanas.',['number'])
+  reply('contrast','taste','¿Qué fruta prefieres?', 'Les pommes me plaisent.','Me gustan las manzanas.',['number'])
   reply('paint','painting','¿Cómo son las paredes?', 'Elles sont jaunes.','Son amarillas.',['color'])
-  reply('shoes','gym','¿Qué vas a ponerte para entrenar?', 'Je vais mettre mes chaussures.','Me voy a poner los zapatos.',['pronoun','plan'])
+  reply('shoes','gym','¿Qué necesitas para entrenar?', 'Je vais mettre mes chaussures.','Me voy a poner los zapatos.',['pronoun','plan'])
   reply('yesterday','shop','¿Qué compraste ayer?', 'Hier, j’ai acheté une chemise.','Ayer compré una camisa.',['tense'])
+  for(const [k,keys] of Object.entries({desire:['link'],link:['desire'],pronoun:['plan']})){
+    b.tasks.get('unit/'+k).alsoShows=keys
+  }
+  // The miniature fixture promises both positions for this pronoun.
+  for(const t of b.choices.get('pronoun')){
+    const answer=t.model.replace(/voy a ponerme|me voy a poner/i,m=>
+      m.toLowerCase()==='voy a ponerme'?'me voy a poner':'voy a ponerme')
+    if(answer!==t.model&&!t.variants?.some(v=>norm(v.answer)===norm(answer)))
+      (t.variants??=[]).push({answer,overrides:{}})
+  }
   return parts.map(p=>p[0])
 }
 function verbs(b,n){
@@ -112,7 +130,12 @@ export function course(rows=[],links='inferred'){
   const byKey=new Map(uniqueCards.map(c=>[keyFor(c),c]).filter(([k])=>allow.has(k)))
   const keys=new Map(), sentences=[]
   for(const row of rows){
-    const {key:k,es,fr}=row,c=byKey.get(k)??row
+    const {key:k,fr}=row
+    const raw=byKey.get(k)??row
+    // One reviewed input repair. Preserve the opaque curriculum identity.
+    const c=raw.es==='la calabacín'?{...raw,es:'el calabacín',
+      example:raw.example?.replace('la calabacín','el calabacín')}:raw
+    const {es}=c
     b.cards.set(k,c)
     b.teach(k,'lexical',fr,es,c.tip||'')
     expand(b,c,k,links,task)
@@ -124,13 +147,17 @@ export function course(rows=[],links='inferred'){
       const s=slot({...c,example:a,translation:f},i)
       if(!s)return
       const stem=k+'/'+i
-      b.add(task('gap/'+stem,'gap','',f+' · '+s.before+'___'+s.after,s.answer,[k],'gap'))
+      b.add(task('gap/'+stem,'gap','',f+' · '+s.before+'___'+s.after,s.answer,[k],'gap',{frame:a}))
       sentences.push(task('say/'+stem,'usage '+i,'',f,a,[k],'production'))
     })
   }
   // A second lexical decision needs an unambiguous phrase in both languages.
   // Inferred links can propose practice but are quarantined for credit.
+  // If one French line invites two different target decisions, prefer
+  // another production or isolate the desired span. Never rename the same cue.
+  const byCue=Map.groupBy(sentences,t=>norm(t.cue))
   for(const t of sentences){
+    t.collision=byCue.get(norm(t.cue)).length>1
     const es=norm(t.model).split(' '),fr=' '+norm(t.cue)+' '
     const candidates=[]
     if(links!=='missing')for(let i=0;i<es.length;i++){
@@ -143,6 +170,7 @@ export function course(rows=[],links='inferred'){
     if(links instanceof Set)t.skills.push(...t.links.filter(k=>links.has(JSON.stringify([t.id,k]))))
     b.add(t)
   }
+  if(links!=='missing')pairUses(b,task)
   let f=0,p=0
   for(let i=0;i<rows.length;i++){
     if(i%5===0&&p<parts.length)b.order.push(parts[p++])
@@ -150,6 +178,9 @@ export function course(rows=[],links='inferred'){
     b.order.push(rows[i].key)
   }
   b.order.push(...parts.slice(p),...forms.slice(f))
+  // Rank teachable prerequisites by the opportunities they unlock across the
+  // actual pool. Entry halfway through a course cannot assume prior knowledge.
+  b.support=parts.filter(k=>b.types.get(k)==='pattern').sort((a,c)=>b.choices.get(c).length-b.choices.get(a).length)
   return b
 }
 export const readRows=file=>readFileSync(file,'utf8').trim().split('\n').map(JSON.parse)

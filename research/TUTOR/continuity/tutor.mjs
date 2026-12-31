@@ -26,12 +26,20 @@ const cue=t=>'cue/'+norm(t.cue)
 const fresh=(s,t)=>!get(s.seen,content(t))&&!get(s.seen,cue(t))
 function displayed(s,t){
   put(s.seen,content(t),true)
+  if(t.frame)put(s.seen,norm(t.frame),true)
   put(s.seen,cue(t),true)
 }
 function expose(s,b,r){
   s.reveals.push(r)
-  for(const k of r.keys)put(s.shown,k,r.day)
-  displayed(s,b.tasks.get(r.task))
+  for(const k of [...r.keys,...b.tasks.get(r.task).alsoShows||[]])for(const id of b.echoes.get(k)||[k])put(s.shown,id,r.day)
+  const t=b.tasks.get(r.task)
+  if(r.full){
+    // Also block verbatim recall of a subphrase on a different exercise.
+    const words=norm(t.model).split(' ')
+    for(let i=0;i<words.length;i++)for(let j=i+1;j<=words.length;j++)
+      for(const key of b.surfaces.get(words.slice(i,j).join(' '))||[])put(s.shown,key,r.day)
+  }
+  displayed(s,t)
 }
 const productive=t=>['reply','production'].includes(t.format)
 const supplied=t=>t.supplied??(/«[^»]+»/.test(t.cue)&&t.format!=='recall'?t.skills:[])
@@ -42,7 +50,7 @@ export function abandon(s){
 export function choose(s,b,{keys,count=keys.length,scope='review'}){
   if(!keys.length||!Number.isInteger(count)||count<1||keys.some(k=>!b.choices.has(k)))throw Error('empty or unavailable scope')
   abandon(s)
-  s.focus={keys:[...keys],count,at:0,scope}
+  s.focus={keys:[...keys],count,at:0,scope,session:s.seq+1}
 }
 export function exit(s){abandon(s);s.focus=null}
 export function intent(s,b,id){
@@ -64,7 +72,8 @@ export function offer(s,b,t,day,reason='chosen',target=mandatory(t)[0],mode='pra
   const fixed=supplied(t)
   if(fixed.length&&!s.preview)expose(s,b,{id:p.id,task:t.id,keys:fixed,day})
   p.help=t.skills.filter(k=>get(s.shown,k)===day)
-  if(mode==='introduce'&&!s.preview)reveal(s,b)
+  if(s.focus)p.focusBefore=structuredClone(s.focus)
+  if(['introduce','brief'].includes(mode)&&!s.preview)reveal(s,b)
   return p
 }
 export function reveal(s,b,keys=['full']){
@@ -72,20 +81,23 @@ export function reveal(s,b,keys=['full']){
   if(keys.some(k=>k!=='full'&&!t.skills.includes(k)))throw Error('outside demand')
   // This renderer can reveal only an entire model. Charge everything visible.
   p.help=[...t.skills]
-  expose(s,b,{id:p.id,task:t.id,day:p.day,keys:p.help})
+  expose(s,b,{id:p.id,task:t.id,day:p.day,keys:p.help,full:true})
   return t.model
 }
-function pick(s,b,k,day,{contrast=false,avoid,solo=false}={}){
+export const seconds=(t,p)=>p.mode==='brief'?Math.min(18,8+t.model.split(' ').length):p.mode==='introduce'?19:Math.round(7+t.model.split(' ').length*1.6+(t.opening?5:0))
+function pick(s,b,k,day,{contrast=false,avoid,solo=false,remaining=Infinity}={}){
   const f=get(s.facts,k)
-  const ready=f?.hits&&day-Math.max(f.first,get(s.shown,k)||0)>=7
-  const options=choices(b,k).filter(t=>t.id!==avoid&&(!solo||mandatory(t).length===1))
+  const ready=f?.hits&&day-Math.max(f.last,get(s.shown,k)||0)>=7
+  const options=choices(b,k).filter(t=>t.id!==avoid&&seconds(t,{})<=remaining&&(!solo||mandatory(t).length===1))
   function weight(t){
     const others=mandatory(t).filter(x=>x!==k)
     if(supplied(t).includes(k)||others.some(x=>get(s.shown,x)===day))return -25
     if(contrast)return (others.length?-8:5)+(t.format==='recall'?2:0)+(f?.task!==t.id?4:0)
     if(t.format==='reply'&&others.some(x=>!independent(s,x)))return -20
     const due=others.filter(x=>get(s.facts,x)?.due<=day).length
+    if(t.collision)return 2
     if(ready&&productive(t)&&fresh(s,t))return 12+due*3+(t.format==='reply'?1:0)
+    if(t.pair&&!due)return -3
     if(due&&!solo)return 7+due
     if(!f?.hits)return t.format==='recall'?6:t.format==='gap'?4:0
     return (t.format==='gap'?5:productive(t)?4:1)+(f.task!==t.id?2:0)
@@ -97,7 +109,7 @@ function pick(s,b,k,day,{contrast=false,avoid,solo=false}={}){
   }
   return best
 }
-export function next(s,b,day,policy='economy'){
+export function next(s,b,day,policy='economy',remaining=Infinity){
   if(s.pending)return s.pending
   const ask=(t,why,k,mode)=>offer(s,b,t,day,why,k,mode)
   if(s.focus){
@@ -108,7 +120,8 @@ export function next(s,b,day,policy='economy'){
   }
   const goal=b.tasks.get(s.goal)
   if(available(b,goal)){
-    const missing=mandatory(goal).find(k=>!independent(s,k)&&available(b,first(b,k)))
+    const needed=mandatory(goal).filter(k=>!independent(s,k)&&available(b,first(b,k)))
+    const missing=needed.find(k=>!get(s.facts,k))||needed.find(k=>get(s.facts,k).last<day)
     if(missing&&get(s.facts,missing)?.last!==day&&(get(s.facts,missing)?.trouble||0)<3){
       const t=first(b,missing)
       return ask(t,'préparer un élément de la conversation',missing,
@@ -116,7 +129,7 @@ export function next(s,b,day,policy='economy'){
     }
     return ask(goal,'à toi de répondre',undefined,'exchange')
   }
-  const queue=s.queue.find(q=>q.day<=day&&available(b,b.tasks.get(q.task)))
+  const queue=s.queue.find(q=>q.day<=day&&available(b,b.tasks.get(q.task))&&seconds(b.tasks.get(q.task),{})<=remaining)
   if(queue&&s.turns-s.lastRepair>=1){
     return ask(b.tasks.get(queue.task),queue.reason,queue.target,queue.mode)
   }
@@ -124,6 +137,9 @@ export function next(s,b,day,policy='economy'){
   while(at<b.order.length&&get(s.facts,b.order[at]))at++
   for(;at<b.order.length;at++)if(available(b,first(b,b.order[at]))){k=b.order[at];break}
   const due=[],recent=[],total=Object.values(s.facts)
+  if(policy==='economy'&&b.support&&k&&s.intake%5===1&&b.types.get(k)!=='pattern'){
+    k=b.support.find(x=>!get(s.facts,x)&&available(b,first(b,x))&&b.order.includes(x))||k
+  }
   let soon=0
   for(const f of total){
     if(f.due<=day+3)soon++
@@ -144,16 +160,20 @@ export function next(s,b,day,policy='economy'){
   const window=reserve?Math.ceil(Math.max(interval,Math.min(4*service+10,pressure*5))):
     policy==='greedy'?3:interval+(load?4:0)
   const inject=s.turns-s.lastNew>=window
-  if(k&&(inject||!due.length))return ask(first(b,k),due.length?'place réservée au nouveau':'suite du parcours',k,'introduce')
+  const intro=remaining>=19?'introduce':'brief'
+  const fits=k&&seconds(first(b,k),{mode:intro})<=remaining
+  if(fits&&(inject||!due.length))return ask(first(b,k),due.length?'place réservée au nouveau':'suite du parcours',k,intro)
   const urgent=recent.length&&s.turns-s.lastRepair>=4
   for(const f of urgent?[...recent.sort(compare),...due]:due){
     const short=policy==='economy'&&f.transfers&&f.hits%3!==0&&pressure>=1
-    const t=short&&available(b,first(b,f.k))?first(b,f.k):pick(s,b,f.k,day,{solo:policy==='solo'})
+    const t=short&&available(b,first(b,f.k))&&seconds(first(b,f.k),{})<=remaining?first(b,f.k):pick(s,b,f.k,day,{solo:policy==='solo',remaining})
     if(!t)continue
     const reason=urgent&&recent.includes(f)?'reprendre après une difficulté':
       productive(t)&&fresh(s,t)?'réutiliser sans aide':'rappel arrivé à échéance'
     return ask(t,reason,f.k,urgent?'retry':'review')
   }
+  if(fits)return ask(first(b,k),'suite du parcours',k,intro)
+  if(Number.isFinite(remaining)&&(due.length||k))return {stop:'time'}
   return {stop:due.length?'missing review task':total.length?'rest':'empty',
     until:total.length?Math.min(...total.map(f=>f.due)):null}
 }
@@ -188,16 +208,20 @@ function apply(s,b,e){
   const novel=fresh(s,t)
   for(const [k,mark] of Object.entries(e.evidence)){
     let f=get(s.facts,k)
+    if(!f&&['unknown','probe','bypassed'].includes(mark)){
+      probes.push(k)
+      continue
+    }
     if(!f){
       f={k,hits:0,trouble:0,streak:0,shown:0,miss:0,transfers:0}
       put(s.facts,k,f)
     }
+    const gap=day-Math.max(f.last??day,get(s.shown,k)||0)
     f.last=day
     f.task=t.id
     if(mark==='independent'){
       credit.push(k)
       if(day!==f.success){
-        const gap=day-Math.max(f.first||day,get(s.shown,k)||0)
         if(novel&&productive(t)&&!e.help.length&&e.message==='met'&&gap>=7&&f.success<day){
           travel.push(k)
           f.transfers++
@@ -225,7 +249,7 @@ function apply(s,b,e){
   if(mode==='focus'){
     if(s.focus&&++s.focus.at>=s.focus.count)s.focus=null
   }else{
-    if(mode==='introduce')s.lastNew=s.turns
+    if(['introduce','brief'].includes(mode)){s.lastNew=s.turns;s.intake=(s.intake||0)+1}
     if(['contrast','rejoin','retry'].includes(mode))s.lastRepair=s.turns
     if(mode==='exchange')s.goal=null
     s.queue=s.queue.filter(q=>!(q.task===e.task&&q.target===target))
@@ -243,18 +267,22 @@ function apply(s,b,e){
   if(s.events.at(-1)?.day!==day)s.dates=(s.dates||0)+1
   s.turns++
   s.events.push(e)
-  return {credit,penalty,travel,probes,message:e.message}
+  const bypass=Object.keys(e.evidence).filter(k=>e.evidence[k]==='bypassed')
+  return {credit,penalty,travel,probes,bypass,message:e.message}
 }
 export function submit(s,b,id,o){
   const p=s.pending
   if(!p||id!==p.id)return {ignored:true}
   s.pending=null
   const e=record(p,b.tasks.get(p.task),o)
-  if(e.help.length>p.help.length)expose(s,b,{id,task:e.task,day:e.day,keys:e.help})
+  if(e.help.length>p.help.length)expose(s,b,{id,task:e.task,day:e.day,keys:e.help,full:e.help.length===b.tasks.get(e.task).skills.length})
   return apply(s,b,e)
 }
 export function revise(s,b,id,replacement){
+  const last=s.events.at(-1)
   if(!s.events.some(e=>e.id===id))return false
+  const focus=!replacement&&last?.id===id&&last.focusBefore&&(!s.focus||s.focus.session===last.focusBefore.session)?
+    structuredClone(last.focusBefore):s.focus
   const z=start(s)
   let i=0
   const replayTo=limit=>{
@@ -266,7 +294,7 @@ export function revise(s,b,id,replacement){
       const t=b.tasks.get(e.task)
       const event=record({...e,help:[...new Set([...e.help,...t.skills.filter(k=>get(z.shown,k)===e.day)])]},t,
         e.id===id?replacement:e)
-      if(event.help.length>e.help.length)expose(z,b,{id:e.id,task:t.id,day:e.day,keys:event.help})
+      if(event.help.length>e.help.length)expose(z,b,{id:e.id,task:t.id,day:e.day,keys:event.help,full:event.help.length===t.skills.length})
       apply(z,b,event)
     }
   }
@@ -274,6 +302,6 @@ export function revise(s,b,id,replacement){
   replayTo(Infinity)
   Object.assign(z.seen,s.seen)
   for(const [k,d] of Object.entries(s.shown))put(z.shown,k,Math.max(d,get(z.shown,k)||0))
-  Object.assign(s,z,{seq:s.seq,focus:s.focus,goal:s.goal})
+  Object.assign(s,z,{seq:s.seq,focus,goal:s.goal})
   return true
 }

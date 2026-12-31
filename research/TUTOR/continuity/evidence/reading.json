@@ -1,0 +1,1937 @@
+{
+  "started_utc": "2026-12-31T18:19:15Z",
+  "finished_utc": "2026-12-31T18:21:18+00:00",
+  "scope": "Independent qualitative reading of supplied learner-facing strings only. No implementation, scoring, audio, live UI or behavior checked. No rate estimate. No second review of identical lines across stage 63 files. Counts use rendered rows and include both sides of four pairs.",
+  "sources": {
+    "stage51/catalog.jsonl": {
+      "rows": 1358,
+      "sha256": "02979f915b77f0c0250a61db13f3d043057b1dcf3db592ce7bbe5ad7a4b9550b"
+    },
+    "stage57/catalog.jsonl": {
+      "rows": 142,
+      "sha256": "9a64a58976dbc2249b8ccdf1e1aa31632fcf18a5f2dff4602f2be16ba994ee18"
+    },
+    "stage63/catalog.jsonl": {
+      "rows": 196,
+      "sha256": "479ff00ec4f9727d6668d1d3788883e0b5994ca21e64ec05b7ad47ae119432ed"
+    },
+    "stage63/inferred.jsonl": {
+      "rows": 196,
+      "sha256": "7b3bb93b7f79d6c3c42ebd2ee7e8c395d3990ce669be0a46ec478879487e65e4"
+    }
+  },
+  "method": {
+    "systematic": "Within each stage catalog and each of mise en situation, taste, read and report, keep observed=true rows in file order. Take zero-based offsets floor(j*n/4), j=1,2,3. Equal allocation across families. Sources were screened for probes, so the sample is reproducible but not blind or random.",
+    "all-unobserved-catalog": "Every observed=false catalog row. The same four stage 63 gaps occur unchanged in inferred. Field observed is source metadata, not a reviewer confidence score.",
+    "all-changed-pairs": "Every same-key stage 63 row differing between catalog and inferred, with both versions.",
+    "targeted": "Purposeful probes and counterexamples for odd topics, gender, visibility, ambiguity, register, specificity and agreement. Use catalog lines 218,249,291,559,1338 of stage 51 and 79,91,100,112 of stage 57. Stage 63 inferred lines 12,26,59,85,94,98,103,109,142,153,160 are identical in catalog.",
+    "line": "One-based physical line in the file under tutor-data. The stored k string, cue (output), spanish (model), family, observed and help fields are verbatim."
+  },
+  "rubric": {
+    "cue": "clear if a usable reading is evident without requiring a unique translation. ambiguous for materially different readings or missing context that changes the expected form. supplied if the cue quotes the target or its headword.",
+    "grammar": "Both languages. Evaluate gaps in the supplied sentence. Preserve strange grammatical answers.",
+    "meaning": "faithful for a valid reading, underspecified for lost specificity or unresolved sense, shift for a different proposition.",
+    "target_in_model": "present for the intended phrase ignoring case and surrounding punctuation, varied for normal article or number changes. A wrong source target can still be present.",
+    "target_in_cue": "hidden when the target content is withheld. shared and shared-part for incidental matching French spellings of the full expression or its headword. supplied and supplied-part for explicit foreign-language examples. This assesses the prompt text only.",
+    "conversation": "natural for usable in ordinary context, conditional if a specific background would help, strained for contrived or dissonant turns, recall-only for a single word or phrase without a situation. This is separate from formal correctness."
+  },
+  "counts": {
+    "all": {
+      "n": 72,
+      "families": {
+        "mise en situation": 19,
+        "taste": 22,
+        "read": 14,
+        "report": 12,
+        "gap": 4,
+        "recall": 1
+      },
+      "cue": {
+        "clear": 58,
+        "ambiguous": 12,
+        "supplied": 2
+      },
+      "grammar": {
+        "correct": 71,
+        "error": 1
+      },
+      "meaning": {
+        "faithful": 64,
+        "underspecified": 7,
+        "shift": 1
+      },
+      "target_in_model": {
+        "present": 69,
+        "varied": 3
+      },
+      "target_in_cue": {
+        "hidden": 66,
+        "shared-part": 2,
+        "supplied": 1,
+        "supplied-part": 1,
+        "shared": 2
+      },
+      "conversation": {
+        "natural": 29,
+        "conditional": 26,
+        "strained": 16,
+        "recall-only": 1
+      }
+    },
+    "systematic": {
+      "n": 36,
+      "families": {
+        "mise en situation": 9,
+        "taste": 9,
+        "read": 9,
+        "report": 9
+      },
+      "cue": {
+        "clear": 33,
+        "ambiguous": 3
+      },
+      "grammar": {
+        "correct": 36
+      },
+      "meaning": {
+        "faithful": 34,
+        "underspecified": 2
+      },
+      "target_in_model": {
+        "present": 36
+      },
+      "target_in_cue": {
+        "hidden": 34,
+        "shared-part": 2
+      },
+      "conversation": {
+        "natural": 16,
+        "conditional": 15,
+        "strained": 5
+      }
+    },
+    "all-unobserved-catalog": {
+      "n": 8,
+      "families": {
+        "gap": 4,
+        "recall": 1,
+        "mise en situation": 3
+      },
+      "cue": {
+        "ambiguous": 3,
+        "clear": 3,
+        "supplied": 2
+      },
+      "grammar": {
+        "correct": 8
+      },
+      "meaning": {
+        "faithful": 7,
+        "shift": 1
+      },
+      "target_in_model": {
+        "present": 8
+      },
+      "target_in_cue": {
+        "hidden": 6,
+        "supplied": 1,
+        "supplied-part": 1
+      },
+      "conversation": {
+        "natural": 4,
+        "recall-only": 1,
+        "conditional": 3
+      }
+    },
+    "all-changed-pairs": {
+      "n": 8,
+      "families": {
+        "mise en situation": 4,
+        "taste": 1,
+        "report": 2,
+        "read": 1
+      },
+      "cue": {
+        "clear": 7,
+        "ambiguous": 1
+      },
+      "grammar": {
+        "correct": 8
+      },
+      "meaning": {
+        "faithful": 7,
+        "underspecified": 1
+      },
+      "target_in_model": {
+        "present": 6,
+        "varied": 2
+      },
+      "target_in_cue": {
+        "hidden": 8
+      },
+      "conversation": {
+        "natural": 5,
+        "conditional": 1,
+        "strained": 2
+      }
+    },
+    "targeted": {
+      "n": 20,
+      "families": {
+        "taste": 12,
+        "read": 4,
+        "mise en situation": 3,
+        "report": 1
+      },
+      "cue": {
+        "clear": 15,
+        "ambiguous": 5
+      },
+      "grammar": {
+        "error": 1,
+        "correct": 19
+      },
+      "meaning": {
+        "faithful": 16,
+        "underspecified": 4
+      },
+      "target_in_model": {
+        "present": 19,
+        "varied": 1
+      },
+      "target_in_cue": {
+        "hidden": 18,
+        "shared": 2
+      },
+      "conversation": {
+        "conditional": 7,
+        "natural": 4,
+        "strained": 9
+      }
+    },
+    "systematic_by_stage": {
+      "51": {
+        "n": 12,
+        "families": {
+          "mise en situation": 3,
+          "taste": 3,
+          "read": 3,
+          "report": 3
+        },
+        "cue": {
+          "clear": 11,
+          "ambiguous": 1
+        },
+        "grammar": {
+          "correct": 12
+        },
+        "meaning": {
+          "faithful": 12
+        },
+        "target_in_model": {
+          "present": 12
+        },
+        "target_in_cue": {
+          "hidden": 12
+        },
+        "conversation": {
+          "natural": 7,
+          "conditional": 4,
+          "strained": 1
+        }
+      },
+      "57": {
+        "n": 12,
+        "families": {
+          "mise en situation": 3,
+          "taste": 3,
+          "read": 3,
+          "report": 3
+        },
+        "cue": {
+          "clear": 10,
+          "ambiguous": 2
+        },
+        "grammar": {
+          "correct": 12
+        },
+        "meaning": {
+          "faithful": 11,
+          "underspecified": 1
+        },
+        "target_in_model": {
+          "present": 12
+        },
+        "target_in_cue": {
+          "hidden": 10,
+          "shared-part": 2
+        },
+        "conversation": {
+          "natural": 4,
+          "conditional": 6,
+          "strained": 2
+        }
+      },
+      "63": {
+        "n": 12,
+        "families": {
+          "mise en situation": 3,
+          "taste": 3,
+          "read": 3,
+          "report": 3
+        },
+        "cue": {
+          "clear": 12
+        },
+        "grammar": {
+          "correct": 12
+        },
+        "meaning": {
+          "faithful": 11,
+          "underspecified": 1
+        },
+        "target_in_model": {
+          "present": 12
+        },
+        "target_in_cue": {
+          "hidden": 12
+        },
+        "conversation": {
+          "natural": 5,
+          "conditional": 5,
+          "strained": 2
+        }
+      }
+    },
+    "systematic_by_family": {
+      "mise en situation": {
+        "n": 9,
+        "families": {
+          "mise en situation": 9
+        },
+        "cue": {
+          "clear": 9
+        },
+        "grammar": {
+          "correct": 9
+        },
+        "meaning": {
+          "faithful": 9
+        },
+        "target_in_model": {
+          "present": 9
+        },
+        "target_in_cue": {
+          "hidden": 9
+        },
+        "conversation": {
+          "natural": 9
+        }
+      },
+      "taste": {
+        "n": 9,
+        "families": {
+          "taste": 9
+        },
+        "cue": {
+          "clear": 9
+        },
+        "grammar": {
+          "correct": 9
+        },
+        "meaning": {
+          "faithful": 8,
+          "underspecified": 1
+        },
+        "target_in_model": {
+          "present": 9
+        },
+        "target_in_cue": {
+          "hidden": 9
+        },
+        "conversation": {
+          "conditional": 5,
+          "strained": 2,
+          "natural": 2
+        }
+      },
+      "read": {
+        "n": 9,
+        "families": {
+          "read": 9
+        },
+        "cue": {
+          "clear": 7,
+          "ambiguous": 2
+        },
+        "grammar": {
+          "correct": 9
+        },
+        "meaning": {
+          "faithful": 9
+        },
+        "target_in_model": {
+          "present": 9
+        },
+        "target_in_cue": {
+          "hidden": 8,
+          "shared-part": 1
+        },
+        "conversation": {
+          "natural": 3,
+          "strained": 2,
+          "conditional": 4
+        }
+      },
+      "report": {
+        "n": 9,
+        "families": {
+          "report": 9
+        },
+        "cue": {
+          "clear": 8,
+          "ambiguous": 1
+        },
+        "grammar": {
+          "correct": 9
+        },
+        "meaning": {
+          "faithful": 8,
+          "underspecified": 1
+        },
+        "target_in_model": {
+          "present": 9
+        },
+        "target_in_cue": {
+          "hidden": 8,
+          "shared-part": 1
+        },
+        "conversation": {
+          "natural": 2,
+          "conditional": 6,
+          "strained": 1
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "stage": 63,
+      "k": "[\"bailar delante de los demás\",\"danser devant les autres\"]",
+      "source": "stage63/catalog.jsonl",
+      "line": 66,
+      "selection": "systematic",
+      "family": "mise en situation",
+      "observed": true,
+      "help": [],
+      "cue": "J’ai peur de danser devant les autres.",
+      "spanish": "Me da miedo bailar delante de los demás.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "The fear construction and the activity fit each other."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"¡Qué chévere!\",\"Comme c’est cool !\"]",
+      "source": "stage63/catalog.jsonl",
+      "line": 112,
+      "selection": "systematic",
+      "family": "mise en situation",
+      "observed": true,
+      "help": [],
+      "cue": "C’est super de te revoir !",
+      "spanish": "¡Qué chévere verte otra vez!",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "The exclamation works in a reunion. Its punctuation expands to include the infinitive phrase."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"lindo\",\"joli\"]",
+      "source": "stage63/catalog.jsonl",
+      "line": 170,
+      "selection": "systematic",
+      "family": "mise en situation",
+      "observed": true,
+      "help": [],
+      "cue": "C’est un très joli village.",
+      "spanish": "Es un pueblo muy lindo.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "The adjective agrees with pueblo and the intensifier is preserved."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"el entusiasmo\",\"l’enthousiasme\"]",
+      "source": "stage63/catalog.jsonl",
+      "line": 33,
+      "selection": "systematic",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — L’enthousiasme me plaît.",
+      "spanish": "Me gusta el entusiasmo.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "The enthusiasm of staff or visitors is plausible. The speaker leaves whose enthusiasm implicit."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"el lavabo\",\"le lavabo\"]",
+      "source": "stage63/catalog.jsonl",
+      "line": 82,
+      "selection": "systematic",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — Le lavabo me plaît.",
+      "spanish": "Me gusta el lavabo.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "A sink could be a feature in a hotel or bathroom review. No room is specified."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"el aparato\",\"l’appareil\"]",
+      "source": "stage63/catalog.jsonl",
+      "line": 138,
+      "selection": "systematic",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — L’appareil me plaît.",
+      "spanish": "Me gusta el aparato.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "Which device and why it defines this place are both left open."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"la ansiedad\",\"l’anxiété\"]",
+      "source": "stage63/catalog.jsonl",
+      "line": 35,
+      "selection": "systematic",
+      "family": "read",
+      "observed": true,
+      "help": [],
+      "cue": "¿Por qué vas a la biblioteca? — Parce que j’ai envie de lire quelque chose sur l’anxiété.",
+      "spanish": "Porque tengo ganas de leer algo sobre la ansiedad.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "Anxiety is a plausible topic to research at the library."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"el cepillo de dientes\",\"la brosse à dents\"]",
+      "source": "stage63/catalog.jsonl",
+      "line": 83,
+      "selection": "systematic",
+      "family": "read",
+      "observed": true,
+      "help": [],
+      "cue": "¿Por qué vas a la biblioteca? — Parce que j’ai envie de lire quelque chose sur la brosse à dents.",
+      "spanish": "Porque tengo ganas de leer algo sobre el cepillo de dientes.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "strained",
+        "note": "A history of the toothbrush could motivate this. The bare object is a weak reason to visit the library."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"el usuario\",\"l’utilisateur\"]",
+      "source": "stage63/catalog.jsonl",
+      "line": 146,
+      "selection": "systematic",
+      "family": "read",
+      "observed": true,
+      "help": [],
+      "cue": "¿Por qué vas a la biblioteca? — Parce que j’ai envie de lire quelque chose sur l’utilisateur.",
+      "spanish": "Porque tengo ganas de leer algo sobre el usuario.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "strained",
+        "note": "The reader is left guessing which user and why library material would cover that person."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"la tristeza\",\"la tristesse\"]",
+      "source": "stage63/catalog.jsonl",
+      "line": 27,
+      "selection": "systematic",
+      "family": "report",
+      "observed": true,
+      "help": [],
+      "cue": "¿Cuál va a ser el tema de tu reportaje? — Si j’ai le temps, je vais faire un reportage sur la tristesse.",
+      "spanish": "Si tengo tiempo, voy a hacer un reportaje sobre la tristeza.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "Sadness can be a recognizable feature topic."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"la ducha\",\"la douche\"]",
+      "source": "stage63/catalog.jsonl",
+      "line": 74,
+      "selection": "systematic",
+      "family": "report",
+      "observed": true,
+      "help": [],
+      "cue": "¿Cuál va a ser el tema de tu reportaje? — Si j’ai le temps, je vais faire un reportage sur la douche.",
+      "spanish": "Si tengo tiempo, voy a hacer un reportaje sobre la ducha.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "A report about a shower needs an angle, such as water use."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"la línea\",\"la ligne téléphonique\"]",
+      "source": "stage63/catalog.jsonl",
+      "line": 137,
+      "selection": "systematic",
+      "family": "report",
+      "observed": true,
+      "help": [],
+      "cue": "¿Cuál va a ser el tema de tu reportaje? — Si j’ai le temps, je vais faire un reportage sur la ligne téléphonique.",
+      "spanish": "Si tengo tiempo, voy a hacer un reportaje sobre la línea.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "underspecified",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "The French specifies a telephone line. The standalone Spanish could refer to any line."
+      }
+    },
+    {
+      "stage": 57,
+      "k": "[\"las sentadillas\",\"les squats\"]",
+      "source": "stage57/catalog.jsonl",
+      "line": 23,
+      "selection": "systematic",
+      "family": "mise en situation",
+      "observed": true,
+      "help": [],
+      "cue": "On fait les squats avec une charge ?",
+      "spanish": "¿Hacemos las sentadillas con peso?",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "The speaker asks a partner about adding weight during squats."
+      }
+    },
+    {
+      "stage": 57,
+      "k": "[\"debí haber\",\"j’aurais dû\"]",
+      "source": "stage57/catalog.jsonl",
+      "line": 45,
+      "selection": "systematic",
+      "family": "mise en situation",
+      "observed": true,
+      "help": [],
+      "cue": "J’aurais dû réserver plus tôt.",
+      "spanish": "Debí haber reservado antes.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "A conventional expression of regret about the timing of a booking."
+      }
+    },
+    {
+      "stage": 57,
+      "k": "[\"la nota\",\"la note (message)\"]",
+      "source": "stage57/catalog.jsonl",
+      "line": 95,
+      "selection": "systematic",
+      "family": "mise en situation",
+      "observed": true,
+      "help": [],
+      "cue": "Lis la note que j’ai laissée sur la table.",
+      "spanish": "Lee la nota que dejé en la mesa.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "The table and the act of leaving a note clarify its sense."
+      }
+    },
+    {
+      "stage": 57,
+      "k": "[\"la ciencia\",\"la science\"]",
+      "source": "stage57/catalog.jsonl",
+      "line": 83,
+      "selection": "systematic",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — La science me plaît.",
+      "spanish": "Me gusta la ciencia.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "A science museum might make this work. Without that setting the place does little to support the answer."
+      }
+    },
+    {
+      "stage": 57,
+      "k": "[\"la arroba\",\"l’arobase\"]",
+      "source": "stage57/catalog.jsonl",
+      "line": 93,
+      "selection": "systematic",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — L’arobase me plaît.",
+      "spanish": "Me gusta la arroba.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "strained",
+        "note": "The at sign is an implausible favorite feature of a place without an exceptional context."
+      }
+    },
+    {
+      "stage": 57,
+      "k": "[\"el guion\",\"le trait d’union\"]",
+      "source": "stage57/catalog.jsonl",
+      "line": 102,
+      "selection": "systematic",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — Le trait d’union me plaît.",
+      "spanish": "Me gusta el guion.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "underspecified",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "strained",
+        "note": "A hyphen is a poor answer to a general question about a place. Guion also means script."
+      }
+    },
+    {
+      "stage": 57,
+      "k": "[\"el computador\",\"l’ordinateur\"]",
+      "source": "stage57/catalog.jsonl",
+      "line": 77,
+      "selection": "systematic",
+      "family": "read",
+      "observed": true,
+      "help": [],
+      "cue": "¿Por qué vas a la biblioteca? — Parce que j’ai envie de lire quelque chose sur l’ordinateur.",
+      "spanish": "Porque tengo ganas de leer algo sobre el computador.",
+      "judgments": {
+        "cue": "ambiguous",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "Both languages allow a device reading as well as a topic reading. Reading on a computer and reading about a computer are different intentions."
+      }
+    },
+    {
+      "stage": 57,
+      "k": "[\"el teléfono fijo\",\"le téléphone fixe\"]",
+      "source": "stage57/catalog.jsonl",
+      "line": 98,
+      "selection": "systematic",
+      "family": "read",
+      "observed": true,
+      "help": [],
+      "cue": "¿Por qué vas a la biblioteca? — Parce que j’ai envie de lire quelque chose sur le téléphone fixe.",
+      "spanish": "Porque tengo ganas de leer algo sobre el teléfono fijo.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "A history of the landline is a plausible library topic, though a research context would help."
+      }
+    },
+    {
+      "stage": 57,
+      "k": "[\"el DVD\",\"le DVD\"]",
+      "source": "stage57/catalog.jsonl",
+      "line": 131,
+      "selection": "systematic",
+      "family": "read",
+      "observed": true,
+      "help": [],
+      "cue": "¿Por qué vas a la biblioteca? — Parce que j’ai envie de lire quelque chose sur le DVD.",
+      "spanish": "Porque tengo ganas de leer algo sobre el DVD.",
+      "judgments": {
+        "cue": "ambiguous",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "shared-part",
+        "conversation": "conditional",
+        "note": "The French could be read as referring to material stored on the DVD or information about it."
+      }
+    },
+    {
+      "stage": 57,
+      "k": "[\"el archivo\",\"le fichier\"]",
+      "source": "stage57/catalog.jsonl",
+      "line": 75,
+      "selection": "systematic",
+      "family": "report",
+      "observed": true,
+      "help": [],
+      "cue": "¿Cuál va a ser el tema de tu reportaje? — Si j’ai le temps, je vais faire un reportage sur le fichier.",
+      "spanish": "Si tengo tiempo, voy a hacer un reportaje sobre el archivo.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "The report assumes a specific file has already been introduced."
+      }
+    },
+    {
+      "stage": 57,
+      "k": "[\"la página web\",\"la page web\"]",
+      "source": "stage57/catalog.jsonl",
+      "line": 94,
+      "selection": "systematic",
+      "family": "report",
+      "observed": true,
+      "help": [],
+      "cue": "¿Cuál va a ser el tema de tu reportaje? — Si j’ai le temps, je vais faire un reportage sur la page web.",
+      "spanish": "Si tengo tiempo, voy a hacer un reportaje sobre la página web.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "A report about a particular web page makes sense if it has been mentioned."
+      }
+    },
+    {
+      "stage": 57,
+      "k": "[\"el PC\",\"le PC\"]",
+      "source": "stage57/catalog.jsonl",
+      "line": 128,
+      "selection": "systematic",
+      "family": "report",
+      "observed": true,
+      "help": [],
+      "cue": "¿Cuál va a ser el tema de tu reportaje? — Si j’ai le temps, je vais faire un reportage sur le PC.",
+      "spanish": "Si tengo tiempo, voy a hacer un reportaje sobre el PC.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "shared-part",
+        "conversation": "natural",
+        "note": "A feature on the PC is plausible. PC has the same letters in both languages."
+      }
+    },
+    {
+      "stage": 51,
+      "k": "[\"esta semana\",\"cette semaine\"]",
+      "source": "stage51/catalog.jsonl",
+      "line": 428,
+      "selection": "systematic",
+      "family": "mise en situation",
+      "observed": true,
+      "help": [],
+      "cue": "Tu as le temps cette semaine ?",
+      "spanish": "¿Tienes tiempo esta semana?",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "A usable invitation opener with a clear time reference."
+      }
+    },
+    {
+      "stage": 51,
+      "k": "[\"acercar la silla\",\"rapprocher la chaise\"]",
+      "source": "stage51/catalog.jsonl",
+      "line": 764,
+      "selection": "systematic",
+      "family": "mise en situation",
+      "observed": true,
+      "help": [],
+      "cue": "Tu peux rapprocher la chaise de la table ?",
+      "spanish": "¿Puedes acercar la silla a la mesa?",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "A request to move a chair toward the table is clear and idiomatic."
+      }
+    },
+    {
+      "stage": 51,
+      "k": "[\"general\",\"général\"]",
+      "source": "stage51/catalog.jsonl",
+      "line": 1031,
+      "selection": "systematic",
+      "family": "mise en situation",
+      "observed": true,
+      "help": [],
+      "cue": "C’est un problème général.",
+      "spanish": "Es un problema general.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "The adjective describes the same scope in both languages."
+      }
+    },
+    {
+      "stage": 51,
+      "k": "[\"el escenario\",\"la scène de spectacle\"]",
+      "source": "stage51/catalog.jsonl",
+      "line": 289,
+      "selection": "systematic",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — La scène de spectacle me plaît.",
+      "spanish": "Me gusta el escenario.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "The stage is a concrete feature of a venue. The Spanish sense is clear in a performance setting."
+      }
+    },
+    {
+      "stage": 51,
+      "k": "[\"la agencia de viajes\",\"l’agence de voyages\"]",
+      "source": "stage51/catalog.jsonl",
+      "line": 652,
+      "selection": "systematic",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — L’agence de voyages me plaît.",
+      "spanish": "Me gusta la agencia de viajes.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "A travel agency could be a feature of a neighborhood or mall, but the setting is missing."
+      }
+    },
+    {
+      "stage": 51,
+      "k": "[\"el restaurante\",\"le restaurant\"]",
+      "source": "stage51/catalog.jsonl",
+      "line": 1044,
+      "selection": "systematic",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — Le restaurant me plaît.",
+      "spanish": "Me gusta el restaurante.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "A restaurant is a plausible feature of a place."
+      }
+    },
+    {
+      "stage": 51,
+      "k": "[\"la carne de ternera\",\"la viande de veau\"]",
+      "source": "stage51/catalog.jsonl",
+      "line": 175,
+      "selection": "systematic",
+      "family": "read",
+      "observed": true,
+      "help": [],
+      "cue": "¿Por qué vas a la biblioteca? — Parce que j’ai envie de lire quelque chose sur la viande de veau.",
+      "spanish": "Porque tengo ganas de leer algo sobre la carne de ternera.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "Possible for culinary research. Asking for a book on cooking veal would give it a purpose."
+      }
+    },
+    {
+      "stage": 51,
+      "k": "[\"el viento\",\"le vent\"]",
+      "source": "stage51/catalog.jsonl",
+      "line": 527,
+      "selection": "systematic",
+      "family": "read",
+      "observed": true,
+      "help": [],
+      "cue": "¿Por qué vas a la biblioteca? — Parce que j’ai envie de lire quelque chose sur le vent.",
+      "spanish": "Porque tengo ganas de leer algo sobre el viento.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "Wind is a reasonable subject for reading at a library."
+      }
+    },
+    {
+      "stage": 51,
+      "k": "[\"la religión\",\"la religion\"]",
+      "source": "stage51/catalog.jsonl",
+      "line": 843,
+      "selection": "systematic",
+      "family": "read",
+      "observed": true,
+      "help": [],
+      "cue": "¿Por qué vas a la biblioteca? — Parce que j’ai envie de lire quelque chose sur la religion.",
+      "spanish": "Porque tengo ganas de leer algo sobre la religión.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "Religion is a plausible subject for research."
+      }
+    },
+    {
+      "stage": 51,
+      "k": "[\"el apio\",\"le céleri\"]",
+      "source": "stage51/catalog.jsonl",
+      "line": 213,
+      "selection": "systematic",
+      "family": "report",
+      "observed": true,
+      "help": [],
+      "cue": "¿Cuál va a ser el tema de tu reportaje? — Si j’ai le temps, je vais faire un reportage sur le céleri.",
+      "spanish": "Si tengo tiempo, voy a hacer un reportaje sobre el apio.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "A food or farming feature could work, though the context gives little motivation."
+      }
+    },
+    {
+      "stage": 51,
+      "k": "[\"el turista\",\"le touriste\"]",
+      "source": "stage51/catalog.jsonl",
+      "line": 635,
+      "selection": "systematic",
+      "family": "report",
+      "observed": true,
+      "help": [],
+      "cue": "¿Cuál va a ser el tema de tu reportaje? — Si j’ai le temps, je vais faire un reportage sur le touriste.",
+      "spanish": "Si tengo tiempo, voy a hacer un reportaje sobre el turista.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "A report about a particular tourist needs an antecedent or a story."
+      }
+    },
+    {
+      "stage": 51,
+      "k": "[\"la manera\",\"la manière\"]",
+      "source": "stage51/catalog.jsonl",
+      "line": 997,
+      "selection": "systematic",
+      "family": "report",
+      "observed": true,
+      "help": [],
+      "cue": "¿Cuál va a ser el tema de tu reportaje? — Si j’ai le temps, je vais faire un reportage sur la manière.",
+      "spanish": "Si tengo tiempo, voy a hacer un reportaje sobre la manera.",
+      "judgments": {
+        "cue": "ambiguous",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "strained",
+        "note": "Both languages leave the manner of doing what unspecified. No usable topic emerges."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"buenos días\",\"bonjour (le matin)\"]",
+      "source": "stage63/catalog.jsonl",
+      "line": 116,
+      "selection": "all-unobserved-catalog",
+      "family": "gap",
+      "observed": false,
+      "help": [],
+      "cue": "Bonjour, comment allez-vous ? · ___, ¿cómo está?",
+      "spanish": "Buenos días",
+      "judgments": {
+        "cue": "ambiguous",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "Bonjour alone gives no time of day. Buenos días works, as does buenas tardes in the afternoon. Judge the completed sentence."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"¿Cómo está usted?\",\"Comment allez-vous ? (au singulier)\"]",
+      "source": "stage63/catalog.jsonl",
+      "line": 120,
+      "selection": "all-unobserved-catalog",
+      "family": "gap",
+      "observed": false,
+      "help": [],
+      "cue": "Bonjour. Comment allez-vous ? · Buenas tardes. ¿___?",
+      "spanish": "Cómo está usted",
+      "judgments": {
+        "cue": "ambiguous",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "The supplied punctuation belongs to the surrounding sentence. French vous permits plural and does not require an explicit usted."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"por favor\",\"s’il vous plaît\"]",
+      "source": "stage63/catalog.jsonl",
+      "line": 123,
+      "selection": "all-unobserved-catalog",
+      "family": "gap",
+      "observed": false,
+      "help": [],
+      "cue": "Un verre d’eau, s’il vous plaît. · Un vaso de agua, ___.",
+      "spanish": "por favor",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "A common polite request with a clean phrase boundary."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"no entiendo\",\"je ne comprends pas\"]",
+      "source": "stage63/catalog.jsonl",
+      "line": 128,
+      "selection": "all-unobserved-catalog",
+      "family": "gap",
+      "observed": false,
+      "help": [],
+      "cue": "Je ne comprends pas la question. · ___ la pregunta.",
+      "spanish": "No entiendo",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "The gap tests a coherent first-person response."
+      }
+    },
+    {
+      "stage": 57,
+      "k": "[\"el ordenador\",\"l’ordinateur (en Espagne)\"]",
+      "source": "stage57/catalog.jsonl",
+      "line": 78,
+      "selection": "all-unobserved-catalog",
+      "family": "recall",
+      "observed": false,
+      "help": [],
+      "cue": "Rappel sans modèle · l’ordinateur (en Espagne)",
+      "spanish": "el ordenador",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "recall-only",
+        "note": "The Spain hint makes the requested noun appropriate. This is a vocabulary recall item without a conversational turn."
+      }
+    },
+    {
+      "stage": 51,
+      "k": "[\"la patata\",\"la pomme de terre (Espagne)\"]",
+      "source": "stage51/catalog.jsonl",
+      "line": 139,
+      "selection": "all-unobserved-catalog",
+      "family": "mise en situation",
+      "observed": false,
+      "help": [
+        "[\"la patata\",\"la pomme de terre (Espagne)\"]"
+      ],
+      "cue": "En Colombie, on appelle la pomme de terre « papa ».",
+      "spanish": "En Colombia, a la patata le decimos papa.",
+      "judgments": {
+        "cue": "ambiguous",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "The contrast with papa is informative. The French does not itself require the Spain variant patata."
+      }
+    },
+    {
+      "stage": 51,
+      "k": "[\"el camarero\",\"le serveur (Espagne)\"]",
+      "source": "stage51/catalog.jsonl",
+      "line": 1046,
+      "selection": "all-unobserved-catalog",
+      "family": "mise en situation",
+      "observed": false,
+      "help": [
+        "[\"el camarero\",\"le serveur (Espagne)\"]"
+      ],
+      "cue": "En Espagne, on dit « el camarero » et ici « el mesero » pour le serveur.",
+      "spanish": "En España se dice «el camarero» y aquí, «el mesero».",
+      "judgments": {
+        "cue": "supplied",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "supplied",
+        "conversation": "conditional",
+        "note": "The French cue prints both Spanish alternatives in full. This can teach the distinction but supplies the answer."
+      }
+    },
+    {
+      "stage": 51,
+      "k": "[\"las gambas\",\"les crevettes (Espagne)\"]",
+      "source": "stage51/catalog.jsonl",
+      "line": 1065,
+      "selection": "all-unobserved-catalog",
+      "family": "mise en situation",
+      "observed": false,
+      "help": [
+        "[\"las gambas\",\"les crevettes (Espagne)\"]"
+      ],
+      "cue": "En Espagne, on appelle certaines crevettes « gambas ».",
+      "spanish": "En España, las gambas son un tipo de camarón.",
+      "judgments": {
+        "cue": "supplied",
+        "grammar": "correct",
+        "meaning": "shift",
+        "target_in_model": "present",
+        "target_in_cue": "supplied-part",
+        "conversation": "conditional",
+        "note": "The cue gives gambas and asserts a naming convention. The Spanish asserts a type relationship instead. These statements are related but distinct."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"el almuerzo\",\"le repas du midi\"]",
+      "source": "stage63/catalog.jsonl",
+      "line": 108,
+      "selection": "all-changed-pairs",
+      "family": "mise en situation",
+      "observed": true,
+      "help": [],
+      "cue": "Qu’est-ce qui est compris dans le repas du midi ?",
+      "spanish": "¿Qué incluye el almuerzo?",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "A practical question about what is included in lunch."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"el almuerzo\",\"le repas du midi\"]",
+      "source": "stage63/inferred.jsonl",
+      "line": 108,
+      "selection": "all-changed-pairs",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — Le repas du midi me plaît.",
+      "spanish": "Me gusta el almuerzo.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "Lunch is a plausible feature of a venue and the reply makes sense."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"la cuadra\",\"le pâté de maisons\"]",
+      "source": "stage63/catalog.jsonl",
+      "line": 110,
+      "selection": "all-changed-pairs",
+      "family": "mise en situation",
+      "observed": true,
+      "help": [],
+      "cue": "L’hôtel est à deux pâtés de maisons.",
+      "spanish": "El hotel queda a dos cuadras.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "varied",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "A natural distance in blocks. Dos cuadras correctly changes number and omits the dictionary article."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"la cuadra\",\"le pâté de maisons\"]",
+      "source": "stage63/inferred.jsonl",
+      "line": 110,
+      "selection": "all-changed-pairs",
+      "family": "report",
+      "observed": true,
+      "help": [],
+      "cue": "¿Cuál va a ser el tema de tu reportaje? — Si j’ai le temps, je vais faire un reportage sur le pâté de maisons.",
+      "spanish": "Si tengo tiempo, voy a hacer un reportaje sobre la cuadra.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "underspecified",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "A local feature could cover a particular block, but the block needs context. Cuadra can also mean stable."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"el parcero\",\"le pote\"]",
+      "source": "stage63/catalog.jsonl",
+      "line": 111,
+      "selection": "all-changed-pairs",
+      "family": "mise en situation",
+      "observed": true,
+      "help": [],
+      "cue": "Je vais sortir avec un pote.",
+      "spanish": "Voy a salir con un parcero.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "varied",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "Un parcero is an idiomatic indefinite reference to a friend. The French supports the informal register."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"el parcero\",\"le pote\"]",
+      "source": "stage63/inferred.jsonl",
+      "line": 111,
+      "selection": "all-changed-pairs",
+      "family": "report",
+      "observed": true,
+      "help": [],
+      "cue": "¿Cuál va a ser el tema de tu reportaje? — Si j’ai le temps, je vais faire un reportage sur le pote.",
+      "spanish": "Si tengo tiempo, voy a hacer un reportaje sobre el parcero.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "strained",
+        "note": "The bare definite le pote and el parcero presume an identified friend and give no reason for a news story."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"el banco del parque\",\"le banc du parc\"]",
+      "source": "stage63/catalog.jsonl",
+      "line": 196,
+      "selection": "all-changed-pairs",
+      "family": "mise en situation",
+      "observed": true,
+      "help": [],
+      "cue": "Je t’attends sur le banc du parc.",
+      "spanish": "Te espero en el banco del parque.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "A rendezvous on a park bench is concrete. The location makes the bench reading likely."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"el banco del parque\",\"le banc du parc\"]",
+      "source": "stage63/inferred.jsonl",
+      "line": 196,
+      "selection": "all-changed-pairs",
+      "family": "read",
+      "observed": true,
+      "help": [],
+      "cue": "¿Por qué vas a la biblioteca? — Parce que j’ai envie de lire quelque chose sur le banc du parc.",
+      "spanish": "Porque tengo ganas de leer algo sobre el banco del parque.",
+      "judgments": {
+        "cue": "ambiguous",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "strained",
+        "note": "The French naturally allows sitting on a park bench to read, which clashes with going to the library. Reading about that bench needs an exceptional context."
+      }
+    },
+    {
+      "stage": 51,
+      "k": "[\"la calabacín\",\"la courgette\"]",
+      "source": "stage51/catalog.jsonl",
+      "line": 218,
+      "selection": "targeted",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — La courgette me plaît.",
+      "spanish": "Me gusta la calabacín.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "error",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "Calabacín is masculine. The supplied target and answer both repeat the wrong article. The correct model is Me gusta el calabacín."
+      }
+    },
+    {
+      "stage": 51,
+      "k": "[\"la salsa\",\"la salsa\"]",
+      "source": "stage51/catalog.jsonl",
+      "line": 249,
+      "selection": "targeted",
+      "family": "read",
+      "observed": true,
+      "help": [],
+      "cue": "¿Por qué vas a la biblioteca? — Parce que j’ai envie de lire quelque chose sur la salsa.",
+      "spanish": "Porque tengo ganas de leer algo sobre la salsa.",
+      "judgments": {
+        "cue": "ambiguous",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "shared",
+        "conversation": "conditional",
+        "note": "La salsa is spelled identically. The cue gives no way to distinguish a dance or music topic from sauce."
+      }
+    },
+    {
+      "stage": 51,
+      "k": "[\"almorzar\",\"dîner (midi)\"]",
+      "source": "stage51/catalog.jsonl",
+      "line": 291,
+      "selection": "targeted",
+      "family": "mise en situation",
+      "observed": true,
+      "help": [],
+      "cue": "Je dîne avec des amis.",
+      "spanish": "Almuerzo con amigos.",
+      "judgments": {
+        "cue": "ambiguous",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "Dîner can mean the midday meal in some French varieties and the evening meal in others. Midi is in the key only. Almuerzo presumes the midday interpretation."
+      }
+    },
+    {
+      "stage": 51,
+      "k": "[\"la inundación\",\"l’inondation\"]",
+      "source": "stage51/catalog.jsonl",
+      "line": 559,
+      "selection": "targeted",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — L’inondation me plaît.",
+      "spanish": "Me gusta la inundación.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "strained",
+        "note": "Enjoying a flood as the highlight of a place is jarring. Both languages express the same idea."
+      }
+    },
+    {
+      "stage": 51,
+      "k": "[\"el dolor\",\"la douleur\"]",
+      "source": "stage51/catalog.jsonl",
+      "line": 1338,
+      "selection": "targeted",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — La douleur me plaît.",
+      "spanish": "Me gusta el dolor.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "strained",
+        "note": "Enjoying pain is a peculiar answer to a question about a place. The sentence itself is grammatical."
+      }
+    },
+    {
+      "stage": 57,
+      "k": "[\"el virus\",\"le virus informatique\"]",
+      "source": "stage57/catalog.jsonl",
+      "line": 79,
+      "selection": "targeted",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — Le virus informatique me plaît.",
+      "spanish": "Me gusta el virus.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "underspecified",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "strained",
+        "note": "The computer qualifier disappears. A virus of any kind is an implausible selling point of a place."
+      }
+    },
+    {
+      "stage": 57,
+      "k": "[\"los anuncios\",\"les petites annonces\"]",
+      "source": "stage57/catalog.jsonl",
+      "line": 91,
+      "selection": "targeted",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — Les petites annonces me plaisent.",
+      "spanish": "Me gustan los anuncios.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "underspecified",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "The plural agreement is correct in both languages. Anuncios alone can mean advertisements generally, while petites annonces refers to classifieds."
+      }
+    },
+    {
+      "stage": 57,
+      "k": "[\"la revista\",\"le magazine\"]",
+      "source": "stage57/catalog.jsonl",
+      "line": 100,
+      "selection": "targeted",
+      "family": "read",
+      "observed": true,
+      "help": [],
+      "cue": "¿Por qué vas a la biblioteca? — Parce que j’ai envie de lire quelque chose sur le magazine.",
+      "spanish": "Porque tengo ganas de leer algo sobre la revista.",
+      "judgments": {
+        "cue": "ambiguous",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "Reading something about a magazine differs from reading the magazine. Sur can also suggest a physical position."
+      }
+    },
+    {
+      "stage": 57,
+      "k": "[\"la radio\",\"la radio\"]",
+      "source": "stage57/catalog.jsonl",
+      "line": 112,
+      "selection": "targeted",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — La radio me plaît.",
+      "spanish": "Me gusta la radio.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "shared",
+        "conversation": "conditional",
+        "note": "A working radio could be a feature of a room. The complete target is also ordinary French."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"el muelle\",\"le quai du port\"]",
+      "source": "stage63/inferred.jsonl",
+      "line": 12,
+      "selection": "targeted",
+      "family": "read",
+      "observed": true,
+      "help": [],
+      "cue": "¿Por qué vas a la biblioteca? — Parce que j’ai envie de lire quelque chose sur le quai du port.",
+      "spanish": "Porque tengo ganas de leer algo sobre el muelle.",
+      "judgments": {
+        "cue": "ambiguous",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "Sur le quai du port strongly invites a location reading. Reading there does not explain going to the library. The topic reading is possible."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"la rabia\",\"la colère\"]",
+      "source": "stage63/inferred.jsonl",
+      "line": 26,
+      "selection": "targeted",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — La colère me plaît.",
+      "spanish": "Me gusta la rabia.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "strained",
+        "note": "Enjoying anger as a quality of this place is peculiar even with a valid intended sense of rabia."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"el miedo a equivocarme\",\"la peur de me tromper\"]",
+      "source": "stage63/inferred.jsonl",
+      "line": 59,
+      "selection": "targeted",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — La peur de me tromper me plaît.",
+      "spanish": "Me gusta el miedo a equivocarme.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "strained",
+        "note": "The reflexive and agreement work. A fear of making a mistake is a strikingly odd thing to like about a place."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"la gripe\",\"la grippe\"]",
+      "source": "stage63/inferred.jsonl",
+      "line": 85,
+      "selection": "targeted",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — La grippe me plaît.",
+      "spanish": "Me gusta la gripe.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "strained",
+        "note": "Both sentences express enjoyment of influenza as a feature of a place. A learner would rarely intend this."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"estar malo\",\"être malade (Espagne)\"]",
+      "source": "stage63/inferred.jsonl",
+      "line": 94,
+      "selection": "targeted",
+      "family": "mise en situation",
+      "observed": true,
+      "help": [],
+      "cue": "Je n’ai pas assisté au cours parce que j’étais malade.",
+      "spanish": "No fui a clase por estar malo.",
+      "judgments": {
+        "cue": "ambiguous",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "The Spain expression is acceptable for a male speaker. The cue does not specify gender or variety and other forms are legitimate."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"el dolor de espalda\",\"le mal de dos\"]",
+      "source": "stage63/inferred.jsonl",
+      "line": 98,
+      "selection": "targeted",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — Le mal de dos me plaît.",
+      "spanish": "Me gusta el dolor de espalda.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "strained",
+        "note": "Back pain is a highly implausible favorite feature of a place. The Spanish construction is correct."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"el pelo sucio\",\"les cheveux sales\"]",
+      "source": "stage63/inferred.jsonl",
+      "line": 103,
+      "selection": "targeted",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — Les cheveux sales me plaisent.",
+      "spanish": "Me gusta el pelo sucio.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "strained",
+        "note": "French plural cheveux and Spanish singular mass noun pelo agree correctly with their verbs. Dirty hair remains a peculiar attraction."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"la plata\",\"l’argent (familier)\"]",
+      "source": "stage63/inferred.jsonl",
+      "line": 109,
+      "selection": "targeted",
+      "family": "mise en situation",
+      "observed": true,
+      "help": [],
+      "cue": "Tu me prêtes de l’argent pour le bus ? (familier)",
+      "spanish": "¿Me prestas plata para el bus?",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "varied",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "The informal bus-fare request fits plata without an article."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"la asistencia\",\"l’assistance technique\"]",
+      "source": "stage63/inferred.jsonl",
+      "line": 142,
+      "selection": "targeted",
+      "family": "read",
+      "observed": true,
+      "help": [],
+      "cue": "¿Por qué vas a la biblioteca? — Parce que j’ai envie de lire quelque chose sur l’assistance technique.",
+      "spanish": "Porque tengo ganas de leer algo sobre la asistencia.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "underspecified",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "conditional",
+        "note": "French specifies technical support. Asistencia alone can refer to attendance or general assistance and the library setting gives no technical context."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"la clave\",\"le code du Wi-Fi\"]",
+      "source": "stage63/inferred.jsonl",
+      "line": 153,
+      "selection": "targeted",
+      "family": "report",
+      "observed": true,
+      "help": [],
+      "cue": "¿Cuál va a ser el tema de tu reportaje? — Si j’ai le temps, je vais faire un reportage sur le code du Wi-Fi.",
+      "spanish": "Si tengo tiempo, voy a hacer un reportaje sobre la clave.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "underspecified",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "strained",
+        "note": "A report on a particular Wi-Fi code needs context and the answer loses the Wi-Fi reference. Clave has many meanings."
+      }
+    },
+    {
+      "stage": 63,
+      "k": "[\"la vista\",\"la vue\"]",
+      "source": "stage63/inferred.jsonl",
+      "line": 160,
+      "selection": "targeted",
+      "family": "taste",
+      "observed": true,
+      "help": [],
+      "cue": "¿Qué te gusta de este lugar? — La vue me plaît.",
+      "spanish": "Me gusta la vista.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_model": "present",
+        "target_in_cue": "hidden",
+        "conversation": "natural",
+        "note": "A view is a natural feature to like about a place."
+      }
+    }
+  ]
+}
