@@ -62,7 +62,7 @@ function pressure(s,day){
   }
   return {back,struggle:graded>=10&&hits/graded<.5,dependent:aided>=10&&graded<4}
 }
-export function choose(board,s,day,{pair=true,links,policy='balanced'}={}){
+export function choose(board,s,day,{pair=true,links,policy='rehearse'}={}){
   const {bank,nouns}=board
   const f=s.follow
   if(s.focus)return next(bank,s,day,{links})
@@ -95,7 +95,11 @@ export function choose(board,s,day,{pair=true,links,policy='balanced'}={}){
   }
   const rate=s.scores.length>=10?s.scores.reduce((a,b)=>a+b)/s.scores.length:.7
   const backlog=old?day-old.due:0
-  const load=policy==='balanced'?pressure(s,day):{}
+  const load=['balanced','rehearse'].includes(policy)?pressure(s,day):{}
+  if(policy==='rehearse'&&!old&&f?.kind==='fade'&&s.memory[f.key]?.lastDay===day&&bank.byKey.has(f.key)){
+    const q=request(bank,s,f.key,'fade',day)
+    return {...q,why:'À toi de jouer. On le vérifiera un autre jour.'}
+  }
   const spacing=load.dependent?14:backlog>14?8:rate>.8?4:rate<.6?7:5
   if(fresh&&(!old||s.turn-s.lastNew>=spacing)){
     return {...request(bank,s,fresh.k,'new',day,{links}),position:fresh.i}

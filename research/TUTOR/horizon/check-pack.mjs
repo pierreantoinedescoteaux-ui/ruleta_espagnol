@@ -5,7 +5,7 @@ import {catalog} from '../catalog.mjs'
 import {course,observe} from '../tasks.mjs'
 import {start,submit,request,restore,save} from '../tutor.mjs'
 import {present} from '../present.mjs'
-import {compile,attach} from './pack.mjs'
+import {compile,attach,sameAction} from './pack.mjs'
 import {prepare} from './board.mjs'
 import {route} from './continue.mjs'
 const [stage,trace,path]=process.argv.slice(2)
@@ -18,10 +18,25 @@ for(const source of ['reference','discovered','absent','misleading','unknown']){
   const rows=source==='absent'?feed.map(([r,t])=>[{...r,facts:{}},t]):
     source==='misleading'?feed.map(([r,t])=>[r,{...t,keys:['unrelated']} ]):feed
   const pack=compile(bank,rows,source==='unknown'?null:read)
+  let aligned=0
+  if(source==='discovered'||source==='reference'){
+    for(const [,t] of rows){
+      if(!t.es||t.meaning.action!=='activity')continue
+      const alt=t.es.replace('voy a ','pienso ')
+      const o=read(t,alt)
+      if(!sameAction(t,o,alt))continue
+      aligned++
+      // Try the old confident observation with a different predicate.
+      // The action may not be recovered from the auxiliary alone.
+      assert(!sameAction(t,o,alt.replace(/pienso \S+/,alt.includes('pienso nadar ')?'pienso saltar':'pienso nadar')))
+      assert(!sameAction(t,{...o,help:['lexeme']},alt))
+      assert(!sameAction(t,{...o,locations:[]},alt))
+    }
+  }
   const n=pack.tasks.length
   assert.equal(attach(bank,pack),0)
   if(!['reference','discovered'].includes(source))assert.equal(n,0)
-  const stats={stage,source,rows:rows.length,admitted:n,reject:pack.reject,conditional:attach(bank,pack,{syntheticCeiling:true}),
+  const stats={stage,source,aligned,rows:rows.length,admitted:n,reject:pack.reject,conditional:attach(bank,pack,{syntheticCeiling:true}),
     keys:new Set(pack.tasks.map(t=>t.target)).size,bytes:Buffer.byteLength(JSON.stringify(pack)),hidden:0,neutral:0,
     exposureErrors:0,delayed:0,alternative:0,sample:[]}
   const board=prepare(bank)

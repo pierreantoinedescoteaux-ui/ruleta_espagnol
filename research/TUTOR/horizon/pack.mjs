@@ -13,6 +13,21 @@ const prompts=new Map([
   ['activity','¿Qué tienes en mente y por qué?']
 ])
 
+// COMPOSE can locate the infinitive and its auxiliaries in one node.
+// Require an independent lexical reading AND the exact realized predicate
+// within that span. Never use the lemma as a verdict on an inflected form.
+export function sameAction(t,reading,answer){
+  if(t.meaning?.action!=='activity'||reading?.message!=='met'||reading.uncertain||
+      reading.evidence?.plan!=='bypassed'||reading.evidence.lexeme!=='independent'||
+      reading.help?.length||t.supplied?.length)return false
+  const source=t.nodes?.find(n=>n.id==='plan')?.es
+  const at=reading.locations?.filter(p=>p.part==='plan'&&p.observed?.includes('lexeme'))
+  if(!source?.startsWith('voy a ')||at?.length!==1)return false
+  const {at:i,end:j}=at[0],words=norm(answer).split(' ')
+  if(!Number.isInteger(i)||!Number.isInteger(j)||i<0||j>words.length||j<=i+1)return false
+  return words[i]==='pienso'&&words.slice(i+1,j).join(' ')===norm(source.slice(6))
+}
+
 export function compile(bank,rows,observe){
   const tasks=[],reject={},seen=new Set()
   function check(r,t){
@@ -30,9 +45,10 @@ export function compile(bank,rows,observe){
     if(t.supplied?.length||bank.exposed(opening+' '+t.fr).some(x=>skills.includes(x)))return 'visible answer'
     const aligned=(answer,help=[])=>{
       const o=observe(t,answer,help)
-      const input=receive(t,{...o,help})
+      const input=receive(t,{...o,help},answer)
       if(!input||o.uncertain||!Array.isArray(o.locations)||o.locations.some(p=>
         !Number.isInteger(p.end)||p.end>norm(answer).split(' ').length))return
+      if(!help.length&&sameAction(t,o,answer))input.o.evidence[k]='independent'
       return input.o
     }
     const model=aligned(t.es)

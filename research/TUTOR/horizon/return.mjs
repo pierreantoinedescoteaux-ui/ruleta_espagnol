@@ -11,7 +11,7 @@ const prompts={
   past:'Précise ce que tu as acheté hier.',
   'gustar-past':'Dis ce qui t’a plu hier.'
 }
-export function reconsider(bank,s,day,goal){
+export function reconsider(bank,s,day){
   if(s.focus||s.follow||s.resume)return
   const considered=new Set()
   // A bounded look-back across active turns. An unresolved attempt remains
@@ -20,7 +20,6 @@ export function reconsider(bank,s,day,goal){
     const e=s.log[i],k=e.target,via=e.returnTo
     if(e.lane==='revisit')considered.add(k)
     if(e.lane!=='contrast'||!via||considered.has(k)||day-e.day<7)continue
-    if(goal&&!goal.skills.includes(k))continue
     considered.add(k)
     const m=s.memory[k],row=bank.byKey.get(k)
     if(!row||!m?.hits||m.issue||day-m.lastDay<7||day-(s.exposure[k]??-Infinity)<7)continue
@@ -29,11 +28,13 @@ export function reconsider(bank,s,day,goal){
       t.opening&&t.skills.includes(k)&&t.skills.every(x=>s.memory[x]?.hits&&s.exposure[x]!==day))
     if(!choices.length)continue
     const isFresh=t=>!m.used.includes(t.context)&&unseen(s,t)
-    const score=t=>4*Number(isFresh(t))+2*Number(t.opening!==original?.opening)+Number(t.role!==original?.role)
+    const score=t=>8*Number(isFresh(t))+4*Number(t.opening!==original?.opening)+
+      2*Number(t.role!==original?.role)+Number(t.object!=null&&t.object!==via.object)
     const q=choices.reduce((a,b)=>score(a)>score(b)?a:b)
+    const activity=q.fact?.verb&&q.object&&q.fact?.phrase
     const free=prompts[k]&&q.role
-    return {...q,scope:'guided',new:false,help:[],lane:'revisit',open:free?true:q.open,
-      cue:free?prompts[k]:q.cue,why:isFresh(q)?'Réutilise le point travaillé dans une autre situation.':
+    return {...q,scope:'guided',new:false,help:[],lane:'revisit',open:free||activity?true:q.open,
+      cue:activity?'Utilise cette idée · '+activity+'.':free?prompts[k]:q.cue,why:isFresh(q)?'Réutilise le point travaillé dans une autre situation.':
         'Reprends ce point dans une situation déjà vue.'}
   }
 }

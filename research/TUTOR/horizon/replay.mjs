@@ -172,7 +172,7 @@ const profiles=process.env.PROFILES?.split(',')??(mode==='full'?
   ['strong','persistent','returning','recover','low','assisted','late','typed','typedLate']:['persistent','strong'])
 for(const profile of profiles){
   const worlds=mode==='full'&&['recover','persistent'].includes(profile)?['spacing','flat','local','rapid']:['spacing']
-  const policies=process.env.POLICIES?.split(',')??['protected','solo','joint','guided',...dir&&!profile.startsWith('typed')?['hybrid']:[]]
+  const policies=process.env.POLICIES?.split(',')??['protected','solo','joint','guided','balanced','rehearse',...dir&&!profile.startsWith('typed')?['hybrid']:[]]
   for(const world of worlds)for(const budget of mode==='full'?['turns','time']:['turns'])
     for(const policy of policies)console.log(JSON.stringify(replay(profile,policy,budget,world)))
 }

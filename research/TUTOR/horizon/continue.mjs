@@ -10,7 +10,7 @@ import {present,disclose} from '../present.mjs'
 import {invite} from './invitation.mjs'
 
 export function route(board,s,day,options={}){
-  const follow=(!options.policy||options.policy==='balanced')&&s.turn-s.lastNew<8&&
+  const follow=(!options.policy||['balanced','rehearse'].includes(options.policy))&&s.turn-s.lastNew<8&&
     reconsider(board.bank,s,day)
   const t=follow||choose(board,s,day,options)
   if(options.policy==='joint'||options.policy==='solo')return t

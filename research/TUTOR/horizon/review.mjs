@@ -42,7 +42,7 @@ for(const examples of [
   assert.equal(current().cue,q.cue)
   assert.deepEqual(current().skills,q.skills)
   act('model');act('decline');reload()
-  assert.deepEqual(submit(q.models[1]).credit,[])
+  assert.deepEqual(submit(q.models.at(-1)).credit,[])
   console.log(q.cue,'·',q.models[1])
 }
 const bank=course(catalog(63))
@@ -115,4 +115,22 @@ for(const [es,list] of [
   assert.notEqual(user.current().lane,'return')
   user.act('goal','duration')
   assert.equal(user.current().target,'duration')
+}
+
+// First day, no backlog. Try a different exercise with the solution hidden.
+// This is practice, never independent retrieval of the just-introduced item.
+{
+  const trial=operator(bank)
+  trial.act('quiet')
+  for(let i=0;i<6;i++){
+    const intro=trial.current()
+    assert(intro.new)
+    trial.submit('')
+    const check=trial.current()
+    assert.equal(check.lane,'fade')
+    assert.equal(check.target,intro.target)
+    const e=trial.submit(check.models[0])
+    assert(!e.credit.includes(check.target))
+    assert(e.shown.includes(check.target))
+  }
 }

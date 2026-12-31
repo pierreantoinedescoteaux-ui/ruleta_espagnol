@@ -6,6 +6,7 @@ H=research/TUTOR/horizon
 mkdir -p "$D/adapter/research/TUTOR"
 ln -s "$PWD/$H/bridge.mjs" "$D/adapter/research/TUTOR/bridge.mjs"
 node "$H/review.mjs" > "$D/review.txt"
+node "$H/expansion.mjs" > "$D/expansion.json"
 node "$H/same.mjs" > "$D/same.jsonl"
 for n in 5 20 51 57 63; do
   mkdir "$D/$n"
@@ -25,7 +26,7 @@ printf '%s\n' abriste /passer /quitter | node "$H/play.mjs" "$D/local.json" 5 >>
 grep -q 'Hier · tú · abrir' "$D/demo.log"
 grep -q '¿Qué hacemos después del trabajo?' "$D/demo.log"
 if [ "${2:-}" = months ]; then
-  POLICIES=protected,balanced node "$H/replay.mjs" 63 891737 full > "$D/months.jsonl"
+  POLICIES=protected,balanced,rehearse node "$H/replay.mjs" 63 891737 full > "$D/months.jsonl"
   python3 -B "$H/report.py" "$D/months.jsonl" > "$D/months.csv"
 fi
 printf 'Horizon evidence in %s\n' "$D"
