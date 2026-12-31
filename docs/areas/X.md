@@ -23,3 +23,9 @@ R84–90 track the shared workflow. R260 and UX10 exposed a wrong primary tap de
 [Product plan](../PRODUCT-PLAN.md) · [Areas and handoffs](README.md) · [Architecture](../ARCHITECTURE.md) · [Integration checks](../INTEGRATION.md) · [Testing](../TESTING.md) · [Research Goals](../RESEARCH-GOALS.md)
 
 Run `python3 -B scripts/areas.py R260` and `python3 -B scripts/areas.py UX25` for a worked comparison. Use the affected tests first and follow the repository release workflow once per integrated delivery. CONNECT evaluates experimental work only. It gives no permission to merge or deploy.
+
+## Routing feedback
+
+Own intake for any message that crosses areas. Look up the learner need and adjacent settings before assigning an ID. Record each independent need once in REVIEW, link it to the roadmap and backlog, and add its lead and consumers in data/areas.txt. Give each lead a concrete question and evidence to return. Update shared status from verified work. An isolated chat proposes changes in its report. Use the latest common commit or supplied patches. Separate chats are not a shared message queue.
+
+R278 is about willingness to speak, even with a working microphone. F owns the common choice, G enforces it on start and resume, C provides a non-speaking attempt, D preserves the correct evidence and E checks the plan. R279 is about recovery from difficult recall. D owns support timing, C supplies a meaningful alternative, F preserves control and E checks credit. Test both options together and separately, with a skilled learner who simply wants quiet and a struggling learner who still wants to speak.

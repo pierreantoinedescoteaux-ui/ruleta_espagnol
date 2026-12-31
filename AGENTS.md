@@ -6,6 +6,8 @@
 
 For a blind learner review, try the task before reading guides or flagged issues. Otherwise, before scoping work, use the [area index](docs/areas/README.md). Run `python3 -B scripts/areas.py TARGET` with the area letter, Goal name or outcome ID and read the lead guide plus relevant dependencies. Choose by the decision being changed. A label like “verbs” or “calendar” alone cannot tell you who owns it. Keep small edits with one owner. Use [coordination](docs/areas/X.md) for shared contracts and cross-area verification. Identify the decision that must wait, the input and who supplies it. Use fixtures for other work. When registering new outcomes, add their lead and consumers once in `data/areas.txt`. Record durable discoveries and counterexamples in the relevant guide or linked reference. Isolated research assignments return their findings for integration instead of editing shared files.
 
+For “Continue COMPOSE”, REUSE, COURSE, TUTOR or CONNECT follow the named assignment and shared resume rules in [research Goals](docs/RESEARCH-GOALS.md). For “Continue area E” or another letter, check the current area and its own outstanding handoff within the existing authorization. A coordinator [routes new feedback](docs/areas/X.md#routing-feedback) by learner need across all consumers. Do not assume separate chats share progress.
+
 ## Before design or code
 
 Ask what the learner needs, what can be removed or reused, and how to tell it helped. Prefer the smallest effective change, including a better default or no addition. Give new UI a reason to exist. Keep the method flexible.

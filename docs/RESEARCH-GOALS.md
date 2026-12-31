@@ -14,6 +14,10 @@ Run CONNECT in docs/RESEARCH-GOALS.md as your autonomous Goal. Follow the shared
 
 ## Shared instructions
 
+**Resume from the repo.** A short request such as “Continue TUTOR” names the assignment in this file. In the same chat “Keep going” keeps the same scope. Read your own research/NAME/REPORT.md and work on the highest-value unresolved question first. If the report lives on another branch, recover the available commit or patch before repeating work. When none is available record the gap. Maintain a short local roadmap inside that report with completed evidence, next experiment, dependency and what unlocks it. Write it at the first checkpoint and each material change. Use in-progress, blocked or finished accurately. Stop at the Goal's completion criteria. An already completed assignment needs a new concrete question before further work.
+
+**Feedback.** Send proposed changes to shared records in the report for X. See [feedback routing](areas/X.md#routing-feedback). When comparing hints or choices in TUTOR include R279. Keep speech preference separate from recall support. No production UI change in these trials.
+
 First run `python3 -B scripts/areas.py NAME` with the Goal name. Read the lead guide and relevant dependencies in the [area index](areas/README.md). The first letter leads. The IDs below provide context, not a request to fix every issue.
 
 | Goal | Areas | Reference outcomes | What can proceed independently | What waits |
@@ -21,7 +25,7 @@ First run `python3 -B scripts/areas.py NAME` with the Goal name. Read the lead g
 | COMPOSE | CA | R268–269 R273 R275 | Reviewed vocabulary, authored replies and held-out topics | Claims of automatic discovery require a second category without hand-picking every slot. |
 | REUSE | XA | R105 R128 R273 | Isolated probes. Read the area for each capability. | Adoption needs rights, realistic costs and an integration check by the affected owner. |
 | COURSE | B | R104 R112 R209–210 R277 | Compare orders on a frozen catalog. | Live reordering needs compatible IDs, prerequisite checks, bookmark and plan replay. |
-| TUTOR | D | R195 R249 R270 R274 R277 | Replay a fixed course and synthetic histories. | Real credit needs validated C observations, D policy and G migration checks. |
+| TUTOR | D | R195 R249 R270 R274 R277 R279 | Replay a fixed course and synthetic histories. | Real credit needs validated C observations, D policy and G migration checks. |
 | CONNECT | XABCDEFG | R260 R265–266 R271–272 UX10 UX25 | Compare available artifacts and test labeled fixtures for gaps. | Integrated claims require reproducing the contributing results together. |
 
 Bounded research stays in its own folder. Return proposed knowledge updates to the coordinator in REPORT.md with the area, reusable finding, counterexample, unresolved dependency and release condition. Use existing fixtures when another result is pending. A promised future output cannot serve as integration evidence.
