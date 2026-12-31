@@ -110,6 +110,9 @@ class Tour:
             tap('.welcome-alt')
             shot('placement','.welcome-body')
             tap('#welcome .welcome-heading button')
+            # Closing the tour calls history.back() asynchronously. Confirm
+            # the old entry is gone before starting the next navigation.
+            p.wait_for_function("!document.querySelector('#welcome') && !history.state?.welcome")
             self.start()
             if p.is_visible('.welcome-open'): raise ValueError('Dismissed guide reappeared')
             tap('#tabs [data-v=settings]')
@@ -117,6 +120,9 @@ class Tour:
             tap('#welcome-settings')
             shot('guide-replay','#welcome[open]','Is the first useful action visible without reading a manual?',2)
             tap('#welcome .welcome-heading button')
+            # Closing the tour calls history.back() asynchronously. Confirm
+            # the old entry is gone before starting the next navigation.
+            p.wait_for_function("!document.querySelector('#welcome') && !history.state?.welcome")
             self.start()
             tap('#tabs [data-v=settings]')
             tap('#backup-files summary')

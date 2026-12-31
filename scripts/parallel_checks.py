@@ -55,7 +55,7 @@ def schedule():
     checks=acceptance.catalog()
     if expected!={n for c in checks.values() for n in c.suites}:
         raise ValueError('Acceptance inventory mismatch')
-    timing=ROOT/'data'/'qa-times.json'
+    timing=ROOT/'tests'/'qa-times.json'
     return {'preflight':[],**partition(expected,seconds=json.loads(timing.read_text()) if timing.exists() else {})}
 
 
@@ -78,7 +78,8 @@ def main():
     if options.group=='preflight':
         print(checkpoint.run('node','scripts/content-review.mjs','--check'))
         checkpoint.verify(check_tests=False)
-        subprocess.run([sys.executable,'-B','tests/parallel_checks_test.py'],cwd=ROOT,check=True)
+        for name in ('parallel_checks','record_parallel'):
+            subprocess.run([sys.executable,'-B',f'tests/{name}_test.py'],cwd=ROOT,check=True)
     else:
         names=groups[options.group]
         result=collect(set(names))

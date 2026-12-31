@@ -1,0 +1,16 @@
+# Faster feedback for Ruleta
+
+For one small change start with `python3 -B scripts/ui_review.py`. Run the selected journeys with `--flows`, or narrow to a board issue such as `--issue UX16 --flows`. Use `--run` for screenshots and inspect the delta. These commands leave release evidence alone.
+
+## One complete check for the combined release
+
+Use the [parallel workflow](../.github/workflows/parallel-checks.yml) or the [local full check](TESTING.md#full-verification) once for a batch. Do not launch both by default. Keep the candidate still while working on the next item in a separate checkout. Keep at least one local gallery for visual judgment. Remote jobs run the gallery checks but do not publish pictures.
+
+The workflow runs only on demand or on a push to the dedicated `qa/parallel-validation` branch. Keep it on standard runners in the public repository. Do not change billing, upload profiles, publish an app or use real account credentials from these jobs. If the project becomes private or Actions is unavailable, use the local check.
+
+1. Commit the intended app, rules, checks and offline integrity metadata together. Check `git status --short`, `git diff --check` and `python3 -B scripts/parallel_checks.py`. Check the remote branch before advancing it. A new push to the same QA branch cancels its prior run. Never overwrite someone else's candidate. Use `git push origin HEAD:refs/heads/qa/parallel-validation` only for an authorized publication of the candidate source.
+2. Follow [Ruleta parallel checks](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/workflows/parallel-checks.yml) for that commit. The inventory is read afresh. Preflight, two groups of Node tests, a gallery and six isolated groups of mobile journeys can run at the same time. The phone groups use rounded durations from [the first trial](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/52894206438) in `tests/qa-times.json` to spread slow cases across runners. A new check is always scheduled, even without timing data. Each job checks its own result. Every group must pass. A missing group, timeout, failure or incomplete result blocks acceptance. Inspect failures and log the cause before fixing and checking a new commit.
+3. From the clean, reviewed candidate checkout with GitHub CLI read access, run `python3 -B scripts/record_parallel.py RUN_ID` using the numeric run ID. This verifies the project, workflow, exact revision, inventory, successful jobs and execution steps. A group reports success only after checking every assigned result. The importer rejects mixed attempts. Use the same command with `--record` once to write the normal report and dated log. Check `python3 -B scripts/acceptance.py check`. Include the GitHub run link in the delivery notes. With missing evidence, use a fresh complete check.
+4. Review the resulting diff and commit the evidence. Release the tested app only through the normal authorized path. Preserve offline data. Confirm the published page, worker and changed assets. Keep Pixel, real account and learner checks open until observed.
+
+The remote workflow has read-only repository access. It never promotes a branch or changes a learner profile. A green run covers the assigned automated checks, not all possible taps or every phone.

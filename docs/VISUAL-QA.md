@@ -4,6 +4,8 @@ A working control can still be in the wrong place. Judge the whole trip from an 
 
 ## Parallel review during a release
 
+For a release, see [how to split the full check across independent machines](PARALLEL-QA.md). Keep focused feedback local.
+
 **Keep parallel work useful.** While a full release check runs, inspect its existing screenshots, triage click coverage, prepare documentation and stage the live file comparison. Leave the candidate and its checks unchanged. The [upgrade rehearsal](OFFLINE.md#rehearse-a-recent-upgrade-without-a-real-account) can run separately on an isolated profile when capacity permits. On two-core machines avoid overlapping it with the offline installation checks. Watch for contention before diagnosing a slow reload. Never publish until all affected checks pass.
 
 If there is more work in the queue, **start the next item in a separate directory**. Use a detached Git worktree for a committed candidate, or stage the intended candidate files and export the index as shown below. Keep that copy for experiments only. Bring reviewed changes back after the current release and check them against their own build. A full run already executes the checkpoint preflight and all Node suites. Avoid repeating those checks for the same build.
