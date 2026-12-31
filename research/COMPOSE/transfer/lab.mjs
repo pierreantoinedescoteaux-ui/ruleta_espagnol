@@ -1,3 +1,4 @@
+import {aligned} from './align.mjs'
 import {build,part,choice,finish,norm} from './parts.mjs'
 import {observe} from './read.mjs'
 
@@ -46,5 +47,5 @@ export function interpret(t,answer,help=[]) {
       if(r.locations.length)return r
     }
   }
-  return direct
+  return aligned(t,answer,help)||direct
 }

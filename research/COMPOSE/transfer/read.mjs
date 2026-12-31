@@ -5,7 +5,7 @@ const socks=['las medias','los calcetines']
 function* readings(t) {
   const {item,colors,person}=t.spec
   yield t.nodes
-  if(socks.includes(item?.es) && /^les chaussettes( \(Colombie\))?$/.test(item.fr)){
+  if(!t.expanded&&socks.includes(item?.es) && /^les chaussettes( \(Colombie\))?$/.test(item.fr)){
     const es=socks.find(x=>x!==item.es)
     const alt=build({...t.spec,item:{es,fr:'les chaussettes'}})
     if(alt.nodes) yield alt.nodes
@@ -69,7 +69,7 @@ export function observe(t,answer,help=[]) {
     if(!result)continue
     const {status,marks,traces}=result
     const uncertainty=Object.values(marks).includes('probe')
-    const grammar=status==='changed'||uncertainty?'unknown':Object.values(marks).includes('miss')?'error':'ok'
+    const grammar=status==='changed'?'unknown':Object.values(marks).includes('miss')?'error':uncertainty?'unknown':'ok'
     const evidence={}
     for(const [skill,value] of Object.entries(marks)){
       const supplied=[...help,...(t.supplied||[])]

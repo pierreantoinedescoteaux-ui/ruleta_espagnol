@@ -1,0 +1,274 @@
+[
+ {
+  "stage": 57,
+  "keys": 2324,
+  "added": 142,
+  "novel": 128,
+  "arms": {
+   "local": {
+    "served": 2155,
+    "added": 132,
+    "novel": 121,
+    "activities": 0,
+    "information": 0,
+    "candidates": 2157,
+    "ms": 62,
+    "bytes": 718368
+   },
+   "missing": {
+    "served": 0,
+    "added": 0,
+    "novel": 0,
+    "activities": 0,
+    "information": 0,
+    "candidates": 0,
+    "ms": 14,
+    "bytes": 2
+   },
+   "declared": {
+    "served": 1071,
+    "added": 60,
+    "novel": 60,
+    "activities": 165,
+    "information": 2130,
+    "candidates": 3378,
+    "ms": 235,
+    "bytes": 1885739
+   },
+   "inferred": {
+    "served": 1201,
+    "added": 83,
+    "novel": 74,
+    "activities": 285,
+    "information": 2402,
+    "candidates": 3888,
+    "ms": 186,
+    "bytes": 2187932
+   },
+   "wide": {
+    "served": 1201,
+    "added": 83,
+    "novel": 74,
+    "activities": 338,
+    "information": 2402,
+    "candidates": 3941,
+    "ms": 331,
+    "bytes": 2224622
+   },
+   "shared": {
+    "served": 1201,
+    "added": 83,
+    "novel": 74,
+    "activities": 256,
+    "information": 2402,
+    "candidates": 3859,
+    "ms": 155,
+    "bytes": 2175437
+   },
+   "hybrid": {
+    "served": 1319,
+    "added": 98,
+    "novel": 89,
+    "activities": 525,
+    "information": 2400,
+    "candidates": 4478,
+    "ms": 245,
+    "bytes": 2541647
+   }
+  },
+  "rssKiB": 220048,
+  "signalSeconds": 0.852,
+  "engineSeconds": 2.345,
+  "rev": "ace0ecf84b3f5059054d30cca5e0308201902695",
+  "input": "0cc0e3b8982be4ea2b3a2f995e97e17c05999da08d5bc8866debfb49087b13b0",
+  "control": {
+   "propagation/reference": {
+    "by_role": {
+     "wear": {
+      "requested": 21,
+      "candidate": 21
+     },
+     "carry": {
+      "requested": 18,
+      "candidate": 18
+     },
+     "eat": {
+      "requested": 10,
+      "candidate": 10
+     },
+     "ride": {
+      "requested": 8,
+      "candidate": 8
+     },
+     "activity": {
+      "requested": 8,
+      "candidate": 8
+     },
+     "drink": {
+      "requested": 6,
+      "candidate": 6
+     }
+    },
+    "candidates_in_multiple_contexts": 29
+   },
+   "COMPOSE/reference": {
+    "supported": 12,
+    "investigate": [],
+    "answer_differences": []
+   }
+  },
+  "stress": [
+   1000,
+   1000
+  ],
+  "other": [
+   2062,
+   2062
+  ],
+  "combined": [
+   3062,
+   3062
+  ],
+  "hybrid": [
+   4452,
+   4452
+  ],
+  "peakChildrenKiB": 220176
+ },
+ {
+  "stage": 63,
+  "keys": 2520,
+  "added": 196,
+  "novel": 186,
+  "arms": {
+   "local": {
+    "served": 2333,
+    "added": 178,
+    "novel": 169,
+    "activities": 0,
+    "information": 0,
+    "candidates": 2336,
+    "ms": 44,
+    "bytes": 778492
+   },
+   "missing": {
+    "served": 0,
+    "added": 0,
+    "novel": 0,
+    "activities": 0,
+    "information": 0,
+    "candidates": 0,
+    "ms": 16,
+    "bytes": 2
+   },
+   "declared": {
+    "served": 1162,
+    "added": 91,
+    "novel": 87,
+    "activities": 165,
+    "information": 2312,
+    "candidates": 3651,
+    "ms": 250,
+    "bytes": 2037996
+   },
+   "inferred": {
+    "served": 1300,
+    "added": 99,
+    "novel": 94,
+    "activities": 285,
+    "information": 2600,
+    "candidates": 4185,
+    "ms": 204,
+    "bytes": 2354825
+   },
+   "wide": {
+    "served": 1300,
+    "added": 99,
+    "novel": 94,
+    "activities": 340,
+    "information": 2600,
+    "candidates": 4240,
+    "ms": 240,
+    "bytes": 2392724
+   },
+   "shared": {
+    "served": 1300,
+    "added": 99,
+    "novel": 94,
+    "activities": 256,
+    "information": 2600,
+    "candidates": 4156,
+    "ms": 157,
+    "bytes": 2342330
+   },
+   "hybrid": {
+    "served": 1433,
+    "added": 114,
+    "novel": 108,
+    "activities": 555,
+    "information": 2598,
+    "candidates": 4850,
+    "ms": 234,
+    "bytes": 2750102
+   }
+  },
+  "rssKiB": 222532,
+  "signalSeconds": 0.752,
+  "engineSeconds": 1.862,
+  "rev": "ace0ecf84b3f5059054d30cca5e0308201902695",
+  "input": "ff3893925577125b6ce439d050a058e7179faf56767dac86d788708f7cdf0f45",
+  "control": {
+   "propagation/reference": {
+    "by_role": {
+     "wear": {
+      "requested": 21,
+      "candidate": 21
+     },
+     "carry": {
+      "requested": 18,
+      "candidate": 18
+     },
+     "eat": {
+      "requested": 10,
+      "candidate": 10
+     },
+     "ride": {
+      "requested": 8,
+      "candidate": 8
+     },
+     "activity": {
+      "requested": 8,
+      "candidate": 8
+     },
+     "drink": {
+      "requested": 6,
+      "candidate": 6
+     }
+    },
+    "candidates_in_multiple_contexts": 29
+   },
+   "COMPOSE/reference": {
+    "supported": 12,
+    "investigate": [],
+    "answer_differences": []
+   }
+  },
+  "stress": [
+   1000,
+   1000
+  ],
+  "other": [
+   2233,
+   2233
+  ],
+  "combined": [
+   3233,
+   3233
+  ],
+  "hybrid": [
+   4819,
+   4819
+  ],
+  "peakChildrenKiB": 222532
+ }
+]

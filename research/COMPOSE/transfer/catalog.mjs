@@ -1,3 +1,4 @@
+import {routine} from './open.mjs'
 import {predicate,modal,connective} from './intent.mjs'
 import {topics} from '../../../js/catalog.js'
 import {keyFor} from '../../../js/stars.js'
@@ -48,6 +49,7 @@ export function factsFor(c,arm,external={}) {
     }
   }
   if(arm==='hybrid'){
+    if(routine(c)){ roles.routine=true;source.push('reflexive predicate') }
     if(predicate(c)){ roles.activity=true;source.push('infinitive phrase') }
     if(/^(?:porque|para|pero|aunque)$/.test(c.es))roles.link=true
     if(c.es==='la calabacín')return {roles:{},source:'article conflict'}
@@ -73,6 +75,10 @@ export function physical(c,role,context,basis){
 // of label, record order or the example containing this sense.
 export const hash = text=>Array.from(text).reduce((h,x)=>(Math.imul(31,h)+x.codePointAt(0))>>>0,0)
 export function* offers(c,facts,known=[]){
+  if(facts.roles.routine===true){
+    yield routine(c,'je',{es:'mañana',fr:'demain'})
+    yield routine(c,'nous',null,'weekend')
+  }
   if(facts.roles.link===true){
     for(const activity of known.filter(k=>k.es==='correr'||k.es==='caminar')){
       const t=connective(c,activity)
