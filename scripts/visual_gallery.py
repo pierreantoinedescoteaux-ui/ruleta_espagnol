@@ -100,6 +100,19 @@ class Tour:
         tap, shot = self.tap, self.snap
         self.start()
         if profile=='new':
+            def close_guide():
+                tap('#welcome .welcome-heading button')
+                p.locator('#welcome').wait_for(state='detached')
+                # history.back() completes after the close event. The gallery
+                # serves a strict CSP, so wait on popstate without string eval.
+                p.evaluate("""async()=>{
+                    if (!history.state?.welcome) return;
+                    await new Promise((resolve,reject)=>{
+                        const timer=setTimeout(()=>reject(Error('Guide history did not close')),5000);
+                        addEventListener('popstate',()=>{clearTimeout(timer);resolve()},{once:true});
+                    });
+                    if (history.state?.welcome) throw Error('Guide still active');
+                }""")
             shot('first-visit','.welcome-open','Check competition between discovery and starting the path')
             tap('.welcome-open')
             shot('trial','.welcome-choice')
@@ -109,20 +122,14 @@ class Tour:
             shot('success','.welcome-go')
             tap('.welcome-alt')
             shot('placement','.welcome-body')
-            tap('#welcome .welcome-heading button')
-            # Closing the tour calls history.back() asynchronously. Confirm
-            # the old entry is gone before starting the next navigation.
-            p.wait_for_function("!document.querySelector('#welcome') && !history.state?.welcome")
+            close_guide()
             self.start()
             if p.is_visible('.welcome-open'): raise ValueError('Dismissed guide reappeared')
             tap('#tabs [data-v=settings]')
             shot('settings','#welcome-settings','Are cloud and file backup visibly related?')
             tap('#welcome-settings')
             shot('guide-replay','#welcome[open]','Is the first useful action visible without reading a manual?',2)
-            tap('#welcome .welcome-heading button')
-            # Closing the tour calls history.back() asynchronously. Confirm
-            # the old entry is gone before starting the next navigation.
-            p.wait_for_function("!document.querySelector('#welcome') && !history.state?.welcome")
+            close_guide()
             self.start()
             tap('#tabs [data-v=settings]')
             tap('#backup-files summary')

@@ -44,7 +44,9 @@ An audit runs the union of the selected checks once. Its log counts just those e
 
 ### Full verification
 
-Use `run` without IDs for delivery. It always checks content, data, offline files, role consistency and the tracking rules. It then runs every Node suite and mobile Chromium flow once, regardless of age. A failed preflight or interrupted run cannot renew a passing date. A completed run keeps failures and incomplete results in [the history](test-runs/) before reporting problems. Run one writer at a time. Commit the report and new logs with the change.
+For a public release, the [parallel workflow](PARALLEL-QA.md) runs the same inventory on independent machines and records matching successful jobs from the exact commit. Use the local full check for private work or when the remote evidence cannot be verified. Keep focused edits on the [short loop](VISUAL-QA.md).
+
+For the local full check, use `run` without IDs. It always checks content, data, offline files, role consistency and the tracking rules. It then runs every Node suite and mobile Chromium flow once, regardless of age. A failed preflight or interrupted run cannot renew a passing date. A completed run keeps failures and incomplete results in [the history](test-runs/) before reporting problems. Run one writer at a time. Commit the report and new logs with the change.
 
 **On a failure**, check the example against the latest decision and reproduce it. Fix the product or a demonstrably obsolete test. Add a short explanation and link both attempts in [delivery notes](DELIVERY.md). Rerun every affected ID. A failing shared test flags every dependent outcome. A successful subset renews only the requested outcomes. Older evidence stays in the history.
 
