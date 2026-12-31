@@ -34,3 +34,9 @@ Next command with prepared REUSE_DATA and clean destination paths, in root
 bash research/REUSE/expand.sh 51 "$REUSE_DATA/a51-new"
 bash research/REUSE/expand.sh 57 "$REUSE_DATA/a57" "$REUSE_DATA/a51-new"
 ```
+
+## A at 57 · partial, prior to fixes
+
+9b307c73cc6c1e3b267d666dba5a1fba5db57c70. 142 new keys, 140 with neither exact surface seen. 11.801 s wall, 17.375 s CPU, 657340 KiB peak Python process. Saved first snapshot SHA256 3841141706f048206300cc7711caa2c66819527ad4ab47cc1fe35809514a3cec, common trace d22db3b5aa6676a3cde4942df32a5c47c1d02b83074384041eca79ddf0fa517a. Blind review of all 142 before scoring. See evidence/first57.tsv. 52 role-matched drafts, 20 role disagreements, 6 blocked forms, 74 missing-role opportunities vs 114 trusted drafts. Strict stem exclusion retained just 20 keys and 10 matches. *Voy a entrenar* exposed a separate French error, *je vais s’entraîner*. Another is *Si il*. Literal equipment was misclassified as human. Four entire grammar topics had no activity slots. On the positive side, *convertir un archivo* reached both plan and desire without an example.
+
+Keep the first comparator. Next add independent French agreement and elision, challenge the shared-sense assumption with a second source, and let non-noun units supply the frame rather than only its object. Test the additions separately. Replay with the two commands above and run `"$REUSE_DATA/env/bin/python" -B research/REUSE/inspect_batch.py "$REUSE_DATA/a57"` using the saved blind labels. Do not open 63 before freeze B.
