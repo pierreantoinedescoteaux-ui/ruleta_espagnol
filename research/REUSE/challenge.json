@@ -1,0 +1,27 @@
+{
+  "parts": [
+    ["cuéntamelo", ["contar","me","lo"]], ["confírmaselo", ["confirmar","se","lo"]],
+    ["escríbemelo", ["escribir","me","lo"]], ["devuélvemela", ["devolver","me","la"]],
+    ["pidiéndoselo", ["pedir","se","lo"]], ["explicárnoslo", ["explicar","nos","lo"]],
+    ["reservarlo", ["reservar","lo"]], ["verla", ["ver","la"]],
+    ["dámela", ["dar","me","la"]], ["llevátelo", ["llevar","te","lo"]],
+    ["caramelo", null], ["modelo", null], ["pelo", null], ["silla", null],
+    ["confirmárlelo", null], ["zzárnoslo", null], ["darmelo", null], ["dimelo", null]
+  ],
+  "choices": [
+    [25, "El azul… no, perdón, el rojo.",0],
+    [25, "Prefiero el bolso rojo.",0],
+    [15, "No voy en metro.",null],
+    [15, "Voy en metro todos los días.",null],
+    [27, "Mejor tres.",1],
+    [27, "Dos o tres.",null]
+  ],
+  "links": [
+    ["Él vino a comprar vino.","comprar","vino",true],
+    ["Él vino a comprar vino.","venir","vino",false],
+    ["Cocinamos las papas.","cocinar","papa",true],
+    ["Los corredores compran zapatos.","comprar","zapato",true],
+    ["Me gustan los zapatos.","gustar","zapato",false],
+    ["No compro pan, pero sí compro leche.","comprar","leche",true]
+  ]
+}
