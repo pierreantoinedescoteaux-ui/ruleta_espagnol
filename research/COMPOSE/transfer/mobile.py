@@ -97,6 +97,29 @@ with sync_playwright() as pw:
             assert state()['history'][-1]['message']=='met'
             tap('Continuer')
         assert 'terminé' in p.locator('h1').inner_text()
+        tap('Recommencer')
+        p.select_option('#choices',label='Vêtements et boutiques')
+        tap('Créer une leçon')
+        assert state()['unit']=='Vêtements et boutiques'
+        tap('Essayer')
+        say('Voy a llevar el regalo.')
+        assert state()['history'][-1]['message']=='met'
+        tap('Continuer')
+        tap('Essayer')
+        say('que')
+        tap('Continuer')
+        say('Si salimos de viaje, voy a llevar el regalo que mencionaste ayer porque me puede servir.')
+        assert state()['history'][-1]['evidence']['past']=='independent'
+        tap('Continuer')
+        p.reload()
+        tap('Passer au jour')
+        say('Voy a hablar del tucán del que me hablaste ayer.')
+        assert state()['history'][-1]['transferred']
+        tap('Continuer')
+        say('Porque me interesa el tema.')
+        tap('Continuer')
+        tap('Retour à l’atelier')
+        assert state()['at']==0 and len(state()['visited'])==1
         print(width,'offline, mobile, flag safety, repair, support, transfer and reload passed')
         p.close()
     browser.close()

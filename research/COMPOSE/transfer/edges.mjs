@@ -83,9 +83,10 @@ if(process.argv[1]===new URL(import.meta.url).pathname){
     results[arm]=counts
     if(arm==='inferred'){
       const seenES=new Set(),seenFR=new Set()
+      const surface=s=>norm(s).replace(/[^\p{L}\p{N}]+/gu,' ').trim()
       const tasks=samples.filter(t=>{
-        if(t.meaning.stance!=='plan'||seenES.has(norm(t.es))||seenFR.has(norm(t.fr)))return false
-        seenES.add(norm(t.es));seenFR.add(norm(t.fr))
+        if(t.meaning.stance!=='plan'||seenES.has(surface(t.es))||seenFR.has(surface(t.fr)))return false
+        seenES.add(surface(t.es));seenFR.add(surface(t.fr))
         return true
       })
       jsonl(join(out,'edge-stress.jsonl'),tasks.slice(0,1000))

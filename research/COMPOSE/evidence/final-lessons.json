@@ -1,0 +1,242 @@
+[
+ {
+  "id": 1,
+  "es": "Si salimos de viaje, voy a llevar el juego de mesa que mencionaste ayer porque me gusta.",
+  "fr": "Si on part en voyage, je vais emporter le jeu de société dont tu m’as parlé hier parce qu’il me plaît."
+ },
+ {
+  "id": 2,
+  "es": "Si tengo que ir a la oficina, voy a tomar la ambulancia que mencionaste ayer porque me gusta.",
+  "fr": "Si je dois aller au bureau, je vais prendre l’ambulance dont tu m’as parlé hier parce que ça me plaît."
+ },
+ {
+  "id": 3,
+  "es": "Si tengo que ir a la oficina, voy a tomar la moto que mencionaste ayer porque me gusta.",
+  "fr": "Si je dois aller au bureau, je vais prendre la moto dont tu m’as parlé hier parce qu’elle me plaît."
+ },
+ {
+  "id": 4,
+  "es": "Si hay mesa, voy a comer la carne de res que mencionaste ayer porque me gusta.",
+  "fr": "Si une table est libre, je vais manger la viande de bœuf dont tu m’as parlé hier parce qu’elle me plaît."
+ },
+ {
+  "id": 5,
+  "es": "Si vamos al café, voy a tomar el vino que mencionaste ayer porque me gusta.",
+  "fr": "Si on va au café, je vais prendre le vin dont tu m’as parlé hier parce qu’il me plaît."
+ },
+ {
+  "id": 6,
+  "es": "Si vamos al café, voy a tomar una limonada de coco que mencionaste ayer porque me gusta.",
+  "fr": "Si on va au café, je vais prendre une limonade à la noix de coco dont tu m’as parlé hier parce qu’elle me plaît."
+ },
+ {
+  "id": 7,
+  "es": "Si hay mesa, voy a comer el ajo que mencionaste ayer porque me gusta.",
+  "fr": "Si une table est libre, je vais manger l’ail dont tu m’as parlé hier parce que ça me plaît."
+ },
+ {
+  "id": 8,
+  "es": "Si voy a la biblioteca, voy a buscar información sobre la vida sana que mencionaste ayer porque quiero aprender más.",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur la vie saine dont tu m’as parlé hier parce que je veux en apprendre davantage."
+ },
+ {
+  "id": 9,
+  "es": "Si hay mesa, voy a comer la harina que mencionaste ayer porque me gusta.",
+  "fr": "Si une table est libre, je vais manger la farine dont tu m’as parlé hier parce qu’elle me plaît."
+ },
+ {
+  "id": 10,
+  "es": "Si voy a la biblioteca, voy a buscar información sobre el número de la casa que mencionaste ayer porque quiero aprender más.",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur le numéro de la maison dont tu m’as parlé hier parce que je veux en apprendre davantage."
+ },
+ {
+  "id": 11,
+  "es": "Si mañana llueve, voy a ponerme la sudadera que mencionaste ayer porque me gusta.",
+  "fr": "Si demain il pleut, je vais mettre le sweat-shirt dont tu m’as parlé hier parce qu’il me plaît."
+ },
+ {
+  "id": 12,
+  "es": "Si tengo que ir a la oficina, voy a tomar el caballo que mencionaste ayer porque me gusta.",
+  "fr": "Si je dois aller au bureau, je vais prendre le cheval dont tu m’as parlé hier parce qu’il me plaît."
+ },
+ {
+  "id": 13,
+  "es": "Si vamos al café, voy a tomar un café con leche que mencionaste ayer porque me gusta.",
+  "fr": "Si on va au café, je vais prendre un café au lait dont tu m’as parlé hier parce qu’il me plaît."
+ },
+ {
+  "id": 14,
+  "es": "Si salimos de viaje, voy a llevar la cédula que mencionaste ayer porque me gusta.",
+  "fr": "Si on part en voyage, je vais emporter la carte d’identité dont tu m’as parlé hier parce qu’elle me plaît."
+ },
+ {
+  "id": 15,
+  "es": "Si mañana llueve, voy a ponerme las gafas que mencionaste ayer porque me gustan.",
+  "fr": "Si demain il pleut, je vais mettre les lunettes dont tu m’as parlé hier parce qu’elles me plaisent."
+ },
+ {
+  "id": 16,
+  "es": "Si mañana llueve, voy a ponerme el sujetador que mencionaste ayer porque me gusta.",
+  "fr": "Si demain il pleut, je vais mettre le soutien-gorge dont tu m’as parlé hier parce qu’il me plaît."
+ },
+ {
+  "id": 17,
+  "es": "Si mañana llueve, voy a ponerme el delantal que mencionaste ayer porque me gusta.",
+  "fr": "Si demain il pleut, je vais mettre le tablier dont tu m’as parlé hier parce qu’il me plaît."
+ },
+ {
+  "id": 18,
+  "es": "Si vamos al café, voy a tomar el champán que mencionaste ayer porque me gusta.",
+  "fr": "Si on va au café, je vais prendre le champagne dont tu m’as parlé hier parce qu’il me plaît."
+ },
+ {
+  "id": 19,
+  "es": "Si salimos de viaje, voy a llevar la carta que mencionaste ayer porque me gusta.",
+  "fr": "Si on part en voyage, je vais emporter la carte des plats dont tu m’as parlé hier parce qu’elle me plaît."
+ },
+ {
+  "id": 20,
+  "es": "Si voy a la biblioteca, voy a buscar información sobre el empresario que mencionaste ayer porque quiero aprender más.",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur le chef d’entreprise dont tu m’as parlé hier parce que je veux en apprendre davantage."
+ },
+ {
+  "id": 21,
+  "es": "Si tengo que ir a la oficina, voy a tomar el burro que mencionaste ayer porque me gusta.",
+  "fr": "Si je dois aller au bureau, je vais prendre l’âne dont tu m’as parlé hier parce que ça me plaît."
+ },
+ {
+  "id": 22,
+  "es": "Si tengo que ir a la oficina, voy a tomar el tren que mencionaste ayer porque me gusta.",
+  "fr": "Si je dois aller au bureau, je vais prendre le train dont tu m’as parlé hier parce qu’il me plaît."
+ },
+ {
+  "id": 23,
+  "es": "Si hay mesa, voy a comer la zanahoria que mencionaste ayer porque me gusta.",
+  "fr": "Si une table est libre, je vais manger la carotte dont tu m’as parlé hier parce qu’elle me plaît."
+ },
+ {
+  "id": 24,
+  "es": "Si hay mesa, voy a comer el pato que mencionaste ayer porque me gusta.",
+  "fr": "Si une table est libre, je vais manger le canard dont tu m’as parlé hier parce qu’il me plaît."
+ },
+ {
+  "id": 25,
+  "es": "Si tengo que ir a la oficina, voy a tomar el metro que mencionaste ayer porque me gusta.",
+  "fr": "Si je dois aller au bureau, je vais prendre le métro dont tu m’as parlé hier parce qu’il me plaît."
+ },
+ {
+  "id": 26,
+  "es": "Si hay mesa, voy a comer el paquete de arroz que mencionaste ayer porque me gusta.",
+  "fr": "Si une table est libre, je vais manger le paquet de riz dont tu m’as parlé hier parce qu’il me plaît."
+ },
+ {
+  "id": 27,
+  "es": "Si mañana llueve, voy a ponerme el cinturón que mencionaste ayer porque me gusta.",
+  "fr": "Si demain il pleut, je vais mettre la ceinture dont tu m’as parlé hier parce qu’elle me plaît."
+ },
+ {
+  "id": 28,
+  "es": "Si voy a la biblioteca, voy a buscar información sobre los ojos grandes que mencionaste ayer porque quiero aprender más.",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur les grands yeux dont tu m’as parlé hier parce que je veux en apprendre davantage."
+ },
+ {
+  "id": 29,
+  "es": "Si tengo que ir a la oficina, voy a tomar el bus que mencionaste ayer porque me gusta.",
+  "fr": "Si je dois aller au bureau, je vais prendre le bus dont tu m’as parlé hier parce qu’il me plaît."
+ },
+ {
+  "id": 30,
+  "es": "Si mañana llueve, voy a ponerme el morral que mencionaste ayer porque me gusta.",
+  "fr": "Si demain il pleut, je vais mettre le sac à dos dont tu m’as parlé hier parce qu’il me plaît."
+ },
+ {
+  "id": 31,
+  "es": "Si salimos de viaje, voy a llevar el CD-ROM que mencionaste ayer porque me gusta.",
+  "fr": "Si on part en voyage, je vais emporter le CD-ROM dont tu m’as parlé hier parce qu’il me plaît."
+ },
+ {
+  "id": 32,
+  "es": "Si hay mesa, voy a comer la carne de cerdo que mencionaste ayer porque me gusta.",
+  "fr": "Si une table est libre, je vais manger la viande de porc dont tu m’as parlé hier parce qu’elle me plaît."
+ },
+ {
+  "id": 33,
+  "es": "Si vamos al café, voy a tomar un jugo de guayaba que mencionaste ayer porque me gusta.",
+  "fr": "Si on va au café, je vais prendre un jus de goyave dont tu m’as parlé hier parce qu’il me plaît."
+ },
+ {
+  "id": 34,
+  "es": "Si vamos al café, voy a tomar el aperitivo que mencionaste ayer porque me gusta.",
+  "fr": "Si on va au café, je vais prendre l’apéritif dont tu m’as parlé hier parce que ça me plaît."
+ },
+ {
+  "id": 35,
+  "es": "Si vamos al café, voy a tomar el jugo que mencionaste ayer porque me gusta.",
+  "fr": "Si on va au café, je vais prendre le jus dont tu m’as parlé hier parce qu’il me plaît."
+ },
+ {
+  "id": 36,
+  "es": "Si mañana llueve, voy a ponerme las botas que mencionaste ayer porque me gustan.",
+  "fr": "Si demain il pleut, je vais mettre les bottes dont tu m’as parlé hier parce qu’elles me plaisent."
+ },
+ {
+  "id": 37,
+  "es": "Si salimos de viaje, voy a llevar el gallo que mencionaste ayer porque me gusta.",
+  "fr": "Si on part en voyage, je vais emporter le coq dont tu m’as parlé hier parce qu’il me plaît."
+ },
+ {
+  "id": 38,
+  "es": "Si tengo que ir a la oficina, voy a tomar el carro que mencionaste ayer porque me gusta.",
+  "fr": "Si je dois aller au bureau, je vais prendre la voiture dont tu m’as parlé hier parce qu’elle me plaît."
+ },
+ {
+  "id": 39,
+  "es": "Si voy a la biblioteca, voy a buscar información sobre las sentadillas que mencionaste ayer porque quiero aprender más.",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur les squats dont tu m’as parlé hier parce que je veux en apprendre davantage."
+ },
+ {
+  "id": 40,
+  "es": "Si salimos de viaje, voy a llevar la cremallera que mencionaste ayer porque me gusta.",
+  "fr": "Si on part en voyage, je vais emporter la fermeture éclair dont tu m’as parlé hier parce qu’elle me plaît."
+ },
+ {
+  "id": 41,
+  "es": "Si hay mesa, voy a comer el cordero que mencionaste ayer porque me gusta.",
+  "fr": "Si une table est libre, je vais manger l’agneau dont tu m’as parlé hier parce que ça me plaît."
+ },
+ {
+  "id": 42,
+  "es": "Si voy a la biblioteca, voy a buscar información sobre el guía turístico que mencionaste ayer porque quiero aprender más.",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur le guide touristique dont tu m’as parlé hier parce que je veux en apprendre davantage."
+ },
+ {
+  "id": 43,
+  "es": "Si mañana llueve, voy a ponerme la medalla que mencionaste ayer porque me gusta.",
+  "fr": "Si demain il pleut, je vais mettre la médaille dont tu m’as parlé hier parce qu’elle me plaît."
+ },
+ {
+  "id": 44,
+  "es": "Si salimos de viaje, voy a llevar las cartas que mencionaste ayer porque me gustan.",
+  "fr": "Si on part en voyage, je vais emporter les cartes à jouer dont tu m’as parlé hier parce que ça me plaît."
+ },
+ {
+  "id": 45,
+  "es": "Si salimos de viaje, voy a llevar el equipaje que mencionaste ayer porque me gusta.",
+  "fr": "Si on part en voyage, je vais emporter les bagages dont tu m’as parlé hier parce que ça me plaît."
+ },
+ {
+  "id": 46,
+  "es": "Si voy a la biblioteca, voy a buscar información sobre la salsa que mencionaste ayer porque quiero aprender más.",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur la salsa dont tu m’as parlé hier parce que je veux en apprendre davantage."
+ },
+ {
+  "id": 47,
+  "es": "Si voy a la biblioteca, voy a buscar información sobre el sudeste que mencionaste ayer porque quiero aprender más.",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur le sud-est dont tu m’as parlé hier parce que je veux en apprendre davantage."
+ },
+ {
+  "id": 48,
+  "es": "Si vamos al café, voy a tomar el cava que mencionaste ayer porque me gusta.",
+  "fr": "Si on va au café, je vais prendre le cava dont tu m’as parlé hier parce qu’il me plaît."
+ }
+]

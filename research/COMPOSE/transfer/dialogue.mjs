@@ -42,10 +42,10 @@ export function exchange(index,mission,answer,help=[]){
         pool.push(build({...params,role:'activity',time,parts:['desire'],target:'desire'}))
       }
     }
-    for(const role of offers[mission.goal]||[]){
+    for(const role of (mission.requirePast?['discuss']:offers[mission.goal]||[])){
       if(!c.roles[authorize[role]||'nominal'])continue
-      for(const parts of [['plan'],['condition','plan']]){
-        const t=build({...params,role,parts,target:'plan'})
+      for(const parts of (mission.requirePast?[['plan','past']]:[['plan'],['condition','plan']])){
+        const t=build({...params,role,parts,bought:false,target:mission.requirePast?'past':'plan'})
         if(t.es)pool.push(t)
       }
     }
@@ -56,5 +56,7 @@ export function exchange(index,mission,answer,help=[]){
   const ref=hit.meaning.object
   const next=mission.goal==='information'?'¿Por qué te interesa este tema?':
     mission.goal==='desire'?'¿Cuándo te gustaría hacerlo?':'¿Por qué elegiste eso?'
-  return {...hit,referent:ref,follow:next}
+  const chosen=pool.find(t=>hit.keys?.includes(t.keys[0]))
+  const transferred=mission.requirePast&&chosen?.topic!==mission.previousTopic&&hit.evidence.past==='independent'&&hit.evidence.lexeme==='independent'
+  return {...hit,referent:ref,follow:next,...(mission.requirePast?{transferred}: {})}
 }

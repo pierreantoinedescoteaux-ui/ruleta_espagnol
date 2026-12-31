@@ -86,6 +86,8 @@ export const situations = {
   class:['hay clase','on a cours'],market:['abre el mercado','le marché ouvre'],
   restaurant:['hay mesa','une table est libre'],weekend:['tengo tiempo el sábado','j’ai le temps samedi'],
   'after-work':['salgo temprano del trabajo','je sors tôt du travail'],cafe:['vamos al café','on va au café'],
+  photo:['hacemos una foto','on prend une photo'],
+  kitchen:['cocinamos juntos','on cuisine ensemble'],
   interview:['confirman la entrevista','on confirme l’entretien'],
   call:['me llaman','on m’appelle'],team:['tenemos una reunión','on a une réunion'],
   help:['me lo piden','on me le demande'],letter:['me escriben','on m’écrit'],
@@ -99,7 +101,7 @@ export function condition(key) {
 export const actions = {
   wear:['poner','mettre',true],try:['probar','essayer',true],remove:['quitar','enlever',true],
   carry:['llevar','emporter'],eat:['comer','manger'],drink:['tomar','prendre'],
-  ride:['tomar','prendre'],buy:['comprar','acheter'],return:['devolver','rendre'],
+  use:['usar','utiliser'],ride:['tomar','prendre'],buy:['comprar','acheter'],return:['devolver','rendre'],
   mention:['mencionar','mentionner'],discuss:['hablar','parler','de'],
   ask:['preguntar','poser une question','sobre'],research:['buscar información','chercher des renseignements','sobre'],
   write:['escribir','écrire','sobre']
@@ -132,6 +134,8 @@ export function reference(n,who,bought) {
     {past:yes},[choice('que ayer '+b,{past:yes})])
 }
 export const motives={
+  handyPlural:['me pueden servir','ça peut me servir'],
+  handy:['me puede servir','ça peut me servir'],
   available:['por fin tengo tiempo','j’ai enfin le temps'],
   necessary:['tengo que hacerlo hoy','je dois le faire aujourd’hui'],
   curiosity:['quiero saber más','je veux en savoir plus'],

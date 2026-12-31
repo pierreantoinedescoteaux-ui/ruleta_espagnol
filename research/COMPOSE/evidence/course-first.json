@@ -1,0 +1,388 @@
+[
+ {
+  "source": "missing",
+  "topics": 0,
+  "candidates": 0,
+  "lessons": 0,
+  "different": 0,
+  "neutral": 0,
+  "ambiguous": 0,
+  "errors": 0,
+  "disputed": 0,
+  "byRole": {},
+  "byStage": {},
+  "newSettings": {},
+  "uniqueReplies": 0
+ },
+ {
+  "source": "declared",
+  "topics": 45,
+  "candidates": 1246,
+  "lessons": 1246,
+  "different": 1246,
+  "neutral": 0,
+  "ambiguous": 0,
+  "errors": 0,
+  "disputed": 0,
+  "byRole": {
+   "wear": 50,
+   "research": 1184,
+   "eat": 12
+  },
+  "byStage": {
+   "5": {
+    "lessons": 129,
+    "transfer": 129,
+    "disputed": 0
+   },
+   "20": {
+    "lessons": 281,
+    "transfer": 281,
+    "disputed": 0
+   },
+   "51": {
+    "lessons": 684,
+    "transfer": 684,
+    "disputed": 0
+   },
+   "57": {
+    "lessons": 61,
+    "transfer": 61,
+    "disputed": 0
+   },
+   "63": {
+    "lessons": 91,
+    "transfer": 91,
+    "disputed": 0
+   }
+  },
+  "newSettings": {
+   "Dans les transports": 54,
+   "Au marché": 66,
+   "Heure et durée": 7,
+   "Course à pied": 10,
+   "Vêtements et boutiques": 378,
+   "Animaux de Colombie": 36,
+   "Mon quartier et mes proches": 74,
+   "Se présenter": 16,
+   "Quand et où ?": 10,
+   "Du jardin à la mer": 31,
+   "Objets perdus": 11,
+   "En classe": 53,
+   "Décrire une personne": 9,
+   "Faire les courses": 48,
+   "Choisir son plat": 28,
+   "Raconter une histoire": 18,
+   "Les services en ville": 28,
+   "Chez moi": 56,
+   "La météo": 22,
+   "Au travail": 27,
+   "Pays et langues": 16,
+   "Vivre ensemble": 20,
+   "Vacances et loisirs": 28,
+   "Un sentier fermé": 10,
+   "Sports et jeux": 28,
+   "À la carte": 21,
+   "Le corps en mouvement": 16,
+   "Monter un projet": 10,
+   "Au restaurant": 6,
+   "Arts et sorties": 33,
+   "Au café": 16,
+   "Randonnée en groupe": 4,
+   "Paysages et sentiers": 4,
+   "Se faire comprendre": 9,
+   "Donner son avis": 3,
+   "À la pharmacie": 16,
+   "Une soirée salsa à Cali": 9,
+   "Parler des autres": 6,
+   "Visite guidée": 1,
+   "La toilette et les soins": 3,
+   "Écrans et messages": 3,
+   "Émotions": 2
+  },
+  "uniqueReplies": 579
+ },
+ {
+  "source": "inferred",
+  "topics": 51,
+  "candidates": 1392,
+  "lessons": 1392,
+  "different": 1383,
+  "neutral": 0,
+  "ambiguous": 9,
+  "errors": 0,
+  "disputed": 57,
+  "byRole": {
+   "wear": 66,
+   "eat": 15,
+   "research": 1264,
+   "ride": 47
+  },
+  "byStage": {
+   "5": {
+    "lessons": 146,
+    "transfer": 146,
+    "disputed": 57
+   },
+   "20": {
+    "lessons": 311,
+    "transfer": 310,
+    "disputed": 0
+   },
+   "51": {
+    "lessons": 751,
+    "transfer": 745,
+    "disputed": 0
+   },
+   "57": {
+    "lessons": 84,
+    "transfer": 84,
+    "disputed": 0
+   },
+   "63": {
+    "lessons": 100,
+    "transfer": 98,
+    "disputed": 0
+   }
+  },
+  "newSettings": {
+   "Au marché": 78,
+   "Heure et durée": 9,
+   "Vêtements et boutiques": 412,
+   "Dans les transports": 48,
+   "Mon quartier et mes proches": 53,
+   "Pays et langues": 17,
+   "Course à pied": 10,
+   "Se présenter": 14,
+   "Animaux de Colombie": 54,
+   "Qui, quoi ou quel lieu ?": 6,
+   "Du jardin à la mer": 38,
+   "En classe": 46,
+   "Objets perdus": 13,
+   "Quand et où ?": 9,
+   "Les faux amis": 6,
+   "Vivre ensemble": 31,
+   "Faire les courses": 55,
+   "Choisir son plat": 32,
+   "Paysages et sentiers": 13,
+   "Une soirée salsa à Cali": 17,
+   "Un sentier fermé": 17,
+   "Décrire une personne": 7,
+   "À la carte": 23,
+   "Sports et jeux": 35,
+   "Au café": 12,
+   "Chez moi": 50,
+   "Au travail": 28,
+   "Les services en ville": 31,
+   "À la pharmacie": 16,
+   "La météo": 19,
+   "Parler des autres": 13,
+   "Raconter une histoire": 22,
+   "Le corps en mouvement": 20,
+   "Du français à l’espagnol": 5,
+   "Arts et sorties": 38,
+   "Au restaurant": 10,
+   "Vacances et loisirs": 28,
+   "Écrans et messages": 10,
+   "Monter un projet": 11,
+   "Donner son avis": 4,
+   "Randonnée en groupe": 3,
+   "Au café à Cartagena": 4,
+   "Se faire comprendre": 10,
+   "Au quotidien en Colombie": 3,
+   "Dépannage Internet": 1,
+   "Visite guidée": 1,
+   "Décrire un lieu": 1
+  },
+  "uniqueReplies": 646
+ },
+ {
+  "source": "hybrid",
+  "topics": 51,
+  "candidates": 1392,
+  "lessons": 1392,
+  "different": 1383,
+  "neutral": 0,
+  "ambiguous": 9,
+  "errors": 0,
+  "disputed": 0,
+  "byRole": {
+   "wear": 50,
+   "research": 1330,
+   "eat": 12
+  },
+  "byStage": {
+   "5": {
+    "lessons": 146,
+    "transfer": 146,
+    "disputed": 0
+   },
+   "20": {
+    "lessons": 311,
+    "transfer": 310,
+    "disputed": 0
+   },
+   "51": {
+    "lessons": 751,
+    "transfer": 745,
+    "disputed": 0
+   },
+   "57": {
+    "lessons": 84,
+    "transfer": 84,
+    "disputed": 0
+   },
+   "63": {
+    "lessons": 100,
+    "transfer": 98,
+    "disputed": 0
+   }
+  },
+  "newSettings": {
+   "Au marché": 78,
+   "Heure et durée": 9,
+   "Vêtements et boutiques": 412,
+   "Dans les transports": 48,
+   "Mon quartier et mes proches": 53,
+   "Pays et langues": 17,
+   "Course à pied": 10,
+   "Se présenter": 14,
+   "Animaux de Colombie": 54,
+   "Qui, quoi ou quel lieu ?": 6,
+   "Du jardin à la mer": 38,
+   "En classe": 46,
+   "Objets perdus": 13,
+   "Quand et où ?": 9,
+   "Les faux amis": 6,
+   "Vivre ensemble": 31,
+   "Faire les courses": 55,
+   "Choisir son plat": 32,
+   "Paysages et sentiers": 13,
+   "Une soirée salsa à Cali": 17,
+   "Un sentier fermé": 17,
+   "Décrire une personne": 7,
+   "À la carte": 23,
+   "Sports et jeux": 35,
+   "Au café": 12,
+   "Chez moi": 50,
+   "Au travail": 28,
+   "Les services en ville": 31,
+   "À la pharmacie": 16,
+   "La météo": 19,
+   "Parler des autres": 13,
+   "Raconter une histoire": 22,
+   "Le corps en mouvement": 20,
+   "Du français à l’espagnol": 5,
+   "Arts et sorties": 38,
+   "Au restaurant": 10,
+   "Vacances et loisirs": 28,
+   "Écrans et messages": 10,
+   "Monter un projet": 11,
+   "Donner son avis": 4,
+   "Randonnée en groupe": 3,
+   "Au café à Cartagena": 4,
+   "Se faire comprendre": 10,
+   "Au quotidien en Colombie": 3,
+   "Dépannage Internet": 1,
+   "Visite guidée": 1,
+   "Décrire un lieu": 1
+  },
+  "uniqueReplies": 646
+ },
+ {
+  "source": "reviewed",
+  "topics": 51,
+  "candidates": 1392,
+  "lessons": 1392,
+  "different": 1384,
+  "neutral": 0,
+  "ambiguous": 8,
+  "errors": 0,
+  "disputed": 0,
+  "byRole": {
+   "carry": 212,
+   "wear": 60,
+   "research": 939,
+   "eat": 121,
+   "ride": 18,
+   "drink": 42
+  },
+  "byStage": {
+   "5": {
+    "lessons": 146,
+    "transfer": 146,
+    "disputed": 0
+   },
+   "20": {
+    "lessons": 311,
+    "transfer": 310,
+    "disputed": 0
+   },
+   "51": {
+    "lessons": 751,
+    "transfer": 744,
+    "disputed": 0
+   },
+   "57": {
+    "lessons": 84,
+    "transfer": 84,
+    "disputed": 0
+   },
+   "63": {
+    "lessons": 100,
+    "transfer": 100,
+    "disputed": 0
+   }
+  },
+  "newSettings": {
+   "Au marché": 78,
+   "Heure et durée": 9,
+   "Vêtements et boutiques": 412,
+   "Dans les transports": 48,
+   "Qui, quoi ou quel lieu ?": 6,
+   "Course à pied": 10,
+   "Mon quartier et mes proches": 53,
+   "Pays et langues": 17,
+   "Se présenter": 14,
+   "Animaux de Colombie": 54,
+   "Les faux amis": 6,
+   "Du jardin à la mer": 38,
+   "En classe": 46,
+   "Objets perdus": 13,
+   "Quand et où ?": 9,
+   "Vivre ensemble": 31,
+   "Faire les courses": 55,
+   "Choisir son plat": 32,
+   "Paysages et sentiers": 13,
+   "Une soirée salsa à Cali": 16,
+   "Un sentier fermé": 19,
+   "Décrire une personne": 7,
+   "Au café": 12,
+   "Les services en ville": 31,
+   "Parler des autres": 13,
+   "À la carte": 23,
+   "Sports et jeux": 35,
+   "Chez moi": 50,
+   "Au travail": 28,
+   "À la pharmacie": 16,
+   "La météo": 19,
+   "Raconter une histoire": 22,
+   "Le corps en mouvement": 20,
+   "Du français à l’espagnol": 5,
+   "Arts et sorties": 38,
+   "Au restaurant": 10,
+   "Vacances et loisirs": 28,
+   "Écrans et messages": 10,
+   "Monter un projet": 11,
+   "Donner son avis": 4,
+   "Randonnée en groupe": 3,
+   "Au café à Cartagena": 4,
+   "Se faire comprendre": 10,
+   "Au quotidien en Colombie": 3,
+   "Dépannage Internet": 1,
+   "Visite guidée": 1,
+   "Décrire un lieu": 1
+  },
+  "uniqueReplies": 646
+ }
+]

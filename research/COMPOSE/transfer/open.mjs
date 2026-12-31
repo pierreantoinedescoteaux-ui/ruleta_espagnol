@@ -56,5 +56,13 @@ export function freeReply(pool,answer,help=[],unrestricted=true) {
   const meanings=new Set(candidates.map(({task})=>JSON.stringify(task.meaning)))
   if(meanings.size!==1)return {message:'unknown',grammar:'unknown',evidence:{},next:'clarify',locations:[]}
   const {task,reading}=candidates[0]
+  const identities=new Set(candidates.map(({task})=>JSON.stringify(task.keys)))
+  if(identities.size>1){
+    // Homographs do not establish a catalog sense. Preserve the audible
+    // construction, withhold lexical attribution, and ask about the referent.
+    const evidence={...reading.evidence}
+    if(evidence.lexeme==='independent')evidence.lexeme='probe'
+    return {...reading,evidence,keys:[],meaning:task.meaning,model:task.es,next:'clarify'}
+  }
   return {...reading,meaning:task.meaning,keys:task.keys,model:task.es}
 }

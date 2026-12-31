@@ -41,7 +41,7 @@ export function submit(s,c,id,text) {
   const {message,grammar,evidence,locations,keys,model}=result
   s.last=id
   const e={v:2,kind:'observation',task:t.mode==='mission'?t.goal:t.es,id:'synthetic-'+id,day:s.day,mode:t.mode||'production',
-    context:t.context,keys:keys||t.keys,target:t.target,help:[...help],message,grammar,evidence,locations}
+    context:t.context,transferred:result.transferred,keys:keys||t.keys,target:t.target,help:[...help],message,grammar,evidence,locations}
   s.history.push(e)
   return {...e,model:model||t.es,follow:result.follow}
 }

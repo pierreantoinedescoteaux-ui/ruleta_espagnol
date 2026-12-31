@@ -2,11 +2,15 @@
 // decoder and synthetic sequence as the batch tests, no online imports.
 import {readFileSync,writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
+import {labels} from './role-audit.mjs'
+import {indexSenses} from './dialogue.mjs'
 import {course} from './course.mjs'
 import {load} from './batch.mjs'
 const read=f=>readFileSync(new URL(f,import.meta.url),'utf8')
-const data=JSON.stringify(course(load(63))).replaceAll('<','\\u003c')
-const modules=['extend','predicate','sense','parts','read','paraphrase','align','lab','open','dialogue','session','client']
+const cards=load(63)
+const reviewed=indexSenses(cards.map(c=>({...c,roles:Object.fromEntries(Object.entries(labels(c)).filter(([k,v])=>v===true&&k!=='activity'))})))
+const data=JSON.stringify({...course(cards),reviewed}).replaceAll('<','\\u003c')
+const modules=['extend','predicate','sense','parts','read','paraphrase','align','lab','open','dialogue','expand','session','client']
 function inline(name){
   const source=read(name+'.mjs')
   const exports=[...source.matchAll(/^export (?:function|const) (\w+)/gm)].map(m=>m[1])

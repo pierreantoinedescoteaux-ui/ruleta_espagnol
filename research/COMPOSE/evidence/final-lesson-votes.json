@@ -1,0 +1,386 @@
+[
+  {
+    "id": 1,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A favorite board game travels well."
+  },
+  {
+    "id": 2,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": false,
+    "reason": "Personal preference cannot normally justify an ambulance commute."
+  },
+  {
+    "id": 3,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A preferred motorcycle is a clear transport choice."
+  },
+  {
+    "id": 4,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Both versions describe choosing beef at a restaurant."
+  },
+  {
+    "id": 5,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A café can serve a recommended wine."
+  },
+  {
+    "id": 6,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Both name a specific coconut lemonade."
+  },
+  {
+    "id": 7,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Garlic can be served on its own, especially roasted."
+  },
+  {
+    "id": 8,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Healthy living is a clear research topic."
+  },
+  {
+    "id": 9,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": false,
+    "reason": "Flour alone makes little sense as a restaurant order."
+  },
+  {
+    "id": 10,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": false,
+    "reason": "A house number alone gives little scope for further study."
+  },
+  {
+    "id": 11,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A sweatshirt is a plausible extra layer in rain."
+  },
+  {
+    "id": 12,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Riding a preferred horse to work is conceivable."
+  },
+  {
+    "id": 13,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Both describe a particular milky coffee."
+  },
+  {
+    "id": 14,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": false,
+    "reason": "Liking an ID is a weak reason to carry it."
+  },
+  {
+    "id": 15,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": false,
+    "reason": "The link between rain and ordinary eyeglasses is unclear."
+  },
+  {
+    "id": 16,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": false,
+    "reason": "Rain gives no clear reason to select this bra."
+  },
+  {
+    "id": 17,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": false,
+    "reason": "A kitchen or work activity would explain the apron."
+  },
+  {
+    "id": 18,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Ordering champagne at a café is plausible."
+  },
+  {
+    "id": 19,
+    "grammar": true,
+    "meaning": false,
+    "odd": true,
+    "useful": false,
+    "reason": "French selects a restaurant menu where travel suggests a letter."
+  },
+  {
+    "id": 20,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Researching a business owner is coherent."
+  },
+  {
+    "id": 21,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A donkey is an unusual but possible rural mount."
+  },
+  {
+    "id": 22,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Choosing a particular train is natural."
+  },
+  {
+    "id": 23,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A single featured carrot is unusual but edible."
+  },
+  {
+    "id": 24,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Duck is a natural menu choice."
+  },
+  {
+    "id": 25,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Both convey the same subway commute."
+  },
+  {
+    "id": 26,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": false,
+    "reason": "A package of rice sounds like a grocery purchase."
+  },
+  {
+    "id": 27,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": false,
+    "reason": "The weather has no apparent bearing on a belt."
+  },
+  {
+    "id": 28,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Large eyes are a possible anatomy topic, albeit vague."
+  },
+  {
+    "id": 29,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A bus is a natural commuting option."
+  },
+  {
+    "id": 30,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A backpack leaves a hand free for an umbrella."
+  },
+  {
+    "id": 31,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A favorite disc can still be packed for travel."
+  },
+  {
+    "id": 32,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Both languages identify pork as the dish."
+  },
+  {
+    "id": 33,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "The drinks match and fit the setting."
+  },
+  {
+    "id": 34,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Both allow an aperitif as a café order."
+  },
+  {
+    "id": 35,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A particular juice is a plausible choice."
+  },
+  {
+    "id": 36,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Rain motivates boots and both plural forms agree."
+  },
+  {
+    "id": 37,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Transporting a favorite rooster is unusual but feasible."
+  },
+  {
+    "id": 38,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Carro and voiture fit the same commute."
+  },
+  {
+    "id": 39,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Exercise technique is a reasonable library topic."
+  },
+  {
+    "id": 40,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": false,
+    "reason": "A loose zipper needs a repair or sewing context."
+  },
+  {
+    "id": 41,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Lamb works as a restaurant dish."
+  },
+  {
+    "id": 42,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Both can refer to the person leading a tour."
+  },
+  {
+    "id": 43,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": false,
+    "reason": "No link is evident between rain and a medal."
+  },
+  {
+    "id": 44,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Playing cards fit the trip and the Spanish plural."
+  },
+  {
+    "id": 45,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Preference can motivate choosing a particular luggage set."
+  },
+  {
+    "id": 46,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Both support researching salsa music or dance."
+  },
+  {
+    "id": 47,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A southeastern region is a workable geographical topic."
+  },
+  {
+    "id": 48,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Both refer to the sparkling wine."
+  }
+]
