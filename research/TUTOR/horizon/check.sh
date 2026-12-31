@@ -28,5 +28,13 @@ grep -q '¿Qué hacemos después del trabajo?' "$D/demo.log"
 if [ "${2:-}" = months ]; then
   POLICIES=protected,balanced,rehearse node "$H/replay.mjs" 63 891737 full > "$D/months.jsonl"
   python3 -B "$H/report.py" "$D/months.jsonl" > "$D/months.csv"
+  python3 -B "$H/snapshots.py" "$D/months.jsonl" > "$D/profiles.json"
 fi
-printf 'Horizon evidence in %s\n' "$D"
+printf '%s\n' '/présent abrir' abro '/passé salir' salí /quitter |
+  node "$H/play.mjs" "$D/formes.json" 5 > "$D/formes.log"
+grep -q 'Aujourd’hui · tú · abrir' "$D/formes.log"
+grep -q 'Hier · tú · salir' "$D/formes.log"
+printf '%s\n' '/thème Vêtements et boutiques' /quitter |
+  node "$H/play.mjs" "$D/formes.json" 5 >> "$D/formes.log"
+grep -q 'révision.*le magasin' "$D/formes.log"
+printf "Horizon evidence in %s\n" "$D"

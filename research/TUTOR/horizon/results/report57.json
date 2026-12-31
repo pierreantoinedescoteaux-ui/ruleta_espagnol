@@ -1,0 +1,174 @@
+{
+  "stage": 57,
+  "scope": "CONNECT",
+  "results": {
+    "REUSE": {
+      "public_controls": {
+        "wear": {
+          "positive": 7,
+          "negative": 5
+        },
+        "activity": {
+          "negative": 4,
+          "positive": 4
+        },
+        "carry": {
+          "positive": 6,
+          "negative": 3
+        },
+        "color": {
+          "negative": 4,
+          "positive": 6
+        },
+        "ride": {
+          "negative": 4,
+          "positive": 4
+        },
+        "duration": {
+          "positive": 3,
+          "negative": 3
+        },
+        "eat": {
+          "positive": 5,
+          "negative": 5
+        },
+        "drink": {
+          "negative": 3,
+          "positive": 3
+        }
+      },
+      "differences": [],
+      "soft_preferences": {
+        "rain": "preferred",
+        "cold": "preferred",
+        "thirst": "preferred",
+        "navigate": "preferred"
+      },
+      "unverified_positive_offers_by_first_batch": {
+        "5": {
+          "wear": 48,
+          "carry": 53,
+          "activity": 9,
+          "eat": 11,
+          "duration": 10,
+          "ride": 9
+        },
+        "20": {
+          "carry": 15,
+          "activity": 19,
+          "ride": 2,
+          "drink": 1,
+          "eat": 4,
+          "color": 13
+        },
+        "51": {
+          "activity": 122,
+          "carry": 63,
+          "ride": 4,
+          "eat": 85,
+          "drink": 34,
+          "wear": 4
+        },
+        "57": {
+          "activity": 11,
+          "carry": 13
+        }
+      },
+      "offers_without_source": 0,
+      "positive_control_roles_lost": [],
+      "offers_beyond_positive_controls_to_audit": 478,
+      "unverified_scene_slots": {
+        "rain": 196,
+        "cold": 52,
+        "run": 87,
+        "hike": 144,
+        "travel": 159,
+        "market": 100,
+        "restaurant": 100,
+        "work": 15,
+        "weekend": 161,
+        "after-work": 161,
+        "cafe": 35
+      }
+    },
+    "propagation/reference": {
+      "by_role": {
+        "wear": {
+          "requested": 21,
+          "candidate": 21
+        },
+        "carry": {
+          "requested": 18,
+          "candidate": 18
+        },
+        "eat": {
+          "requested": 10,
+          "candidate": 10
+        },
+        "ride": {
+          "requested": 8,
+          "candidate": 8
+        },
+        "activity": {
+          "requested": 8,
+          "candidate": 8
+        },
+        "drink": {
+          "requested": 6,
+          "candidate": 6
+        }
+      },
+      "candidates_in_multiple_contexts": 29
+    },
+    "COMPOSE/reference": {
+      "supported": 12,
+      "investigate": [],
+      "answer_differences": []
+    },
+    "propagation/discovered": {
+      "by_role": {
+        "wear": {
+          "requested": 156,
+          "candidate": 153,
+          "repeated_surface": 3
+        },
+        "carry": {
+          "requested": 432,
+          "candidate": 402,
+          "repeated_surface": 30
+        },
+        "eat": {
+          "requested": 200,
+          "candidate": 198,
+          "repeated_surface": 2
+        },
+        "ride": {
+          "requested": 30,
+          "candidate": 28,
+          "repeated_surface": 2
+        },
+        "activity": {
+          "requested": 322,
+          "candidate": 318,
+          "unsupported": 2,
+          "repeated_surface": 2
+        },
+        "drink": {
+          "requested": 70,
+          "candidate": 64,
+          "repeated_surface": 6
+        }
+      },
+      "candidates_in_multiple_contexts": 489
+    },
+    "COMPOSE/discovered": {
+      "supported": 12,
+      "investigate": [],
+      "answer_differences": []
+    },
+    "TUTOR/fixture": [],
+    "TUTOR/reference": [],
+    "TUTOR/discovered": []
+  },
+  "status": "Diagnostic only. Review failures, omissions and fresh topics."
+}

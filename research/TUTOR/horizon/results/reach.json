@@ -1,0 +1,632 @@
+{
+ "totals": {
+  "5": {
+   "cards": 231,
+   "first": 231,
+   "unique": 231,
+   "reply": 113,
+   "changed": 113,
+   "withoutExactOverlap": 113
+  },
+  "20": {
+   "cards": 593,
+   "first": 592,
+   "unique": 592,
+   "reply": 270,
+   "changed": 270,
+   "withoutExactOverlap": 270
+  },
+  "51": {
+   "cards": 1358,
+   "first": 1358,
+   "unique": 1356,
+   "reply": 652,
+   "changed": 652,
+   "withoutExactOverlap": 650
+  },
+  "57": {
+   "cards": 142,
+   "first": 142,
+   "unique": 142,
+   "reply": 71,
+   "changed": 71,
+   "withoutExactOverlap": 70
+  },
+  "63": {
+   "cards": 196,
+   "first": 196,
+   "unique": 195,
+   "reply": 93,
+   "changed": 93,
+   "withoutExactOverlap": 91
+  }
+ },
+ "topics": {
+  "Vêtements et boutiques": {
+   "cards": 73,
+   "first": 73,
+   "unique": 73,
+   "reply": 59,
+   "changed": 59,
+   "withoutExactOverlap": 59
+  },
+  "Au marché": {
+   "cards": 20,
+   "first": 20,
+   "unique": 20,
+   "reply": 8,
+   "changed": 8,
+   "withoutExactOverlap": 8
+  },
+  "Heure et durée": {
+   "cards": 34,
+   "first": 34,
+   "unique": 34,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  },
+  "Course à pied": {
+   "cards": 57,
+   "first": 57,
+   "unique": 57,
+   "reply": 8,
+   "changed": 8,
+   "withoutExactOverlap": 8
+  },
+  "Dans les transports": {
+   "cards": 47,
+   "first": 47,
+   "unique": 47,
+   "reply": 38,
+   "changed": 38,
+   "withoutExactOverlap": 38
+  },
+  "En classe": {
+   "cards": 83,
+   "first": 83,
+   "unique": 83,
+   "reply": 53,
+   "changed": 53,
+   "withoutExactOverlap": 53
+  },
+  "Quand et où ?": {
+   "cards": 57,
+   "first": 57,
+   "unique": 57,
+   "reply": 3,
+   "changed": 3,
+   "withoutExactOverlap": 3
+  },
+  "Mon quartier et mes proches": {
+   "cards": 115,
+   "first": 115,
+   "unique": 115,
+   "reply": 70,
+   "changed": 70,
+   "withoutExactOverlap": 70
+  },
+  "Objets perdus": {
+   "cards": 27,
+   "first": 27,
+   "unique": 27,
+   "reply": 10,
+   "changed": 10,
+   "withoutExactOverlap": 10
+  },
+  "Pays et langues": {
+   "cards": 47,
+   "first": 47,
+   "unique": 47,
+   "reply": 10,
+   "changed": 10,
+   "withoutExactOverlap": 10
+  },
+  "Les faux amis": {
+   "cards": 9,
+   "first": 9,
+   "unique": 9,
+   "reply": 2,
+   "changed": 2,
+   "withoutExactOverlap": 2
+  },
+  "De l’adjectif à l’adverbe": {
+   "cards": 10,
+   "first": 10,
+   "unique": 10,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  },
+  "Quel temps choisir ?": {
+   "cards": 7,
+   "first": 7,
+   "unique": 7,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  },
+  "Qui, quoi ou quel lieu ?": {
+   "cards": 10,
+   "first": 10,
+   "unique": 10,
+   "reply": 10,
+   "changed": 10,
+   "withoutExactOverlap": 10
+  },
+  "Animaux de Colombie": {
+   "cards": 54,
+   "first": 54,
+   "unique": 54,
+   "reply": 50,
+   "changed": 50,
+   "withoutExactOverlap": 50
+  },
+  "Décrire une personne": {
+   "cards": 39,
+   "first": 39,
+   "unique": 39,
+   "reply": 6,
+   "changed": 6,
+   "withoutExactOverlap": 6
+  },
+  "Les pronoms compléments": {
+   "cards": 24,
+   "first": 23,
+   "unique": 23,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  },
+  "Les couleurs": {
+   "cards": 13,
+   "first": 13,
+   "unique": 13,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  },
+  "Se présenter": {
+   "cards": 49,
+   "first": 49,
+   "unique": 49,
+   "reply": 14,
+   "changed": 14,
+   "withoutExactOverlap": 14
+  },
+  "Du jardin à la mer": {
+   "cards": 49,
+   "first": 49,
+   "unique": 49,
+   "reply": 42,
+   "changed": 42,
+   "withoutExactOverlap": 42
+  },
+  "Arts et sorties": {
+   "cards": 78,
+   "first": 78,
+   "unique": 78,
+   "reply": 55,
+   "changed": 55,
+   "withoutExactOverlap": 55
+  },
+  "Les services en ville": {
+   "cards": 55,
+   "first": 55,
+   "unique": 55,
+   "reply": 38,
+   "changed": 38,
+   "withoutExactOverlap": 38
+  },
+  "Faire les courses": {
+   "cards": 93,
+   "first": 93,
+   "unique": 93,
+   "reply": 67,
+   "changed": 67,
+   "withoutExactOverlap": 67
+  },
+  "Au café": {
+   "cards": 35,
+   "first": 35,
+   "unique": 33,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  },
+  "Une soirée salsa à Cali": {
+   "cards": 28,
+   "first": 28,
+   "unique": 28,
+   "reply": 19,
+   "changed": 19,
+   "withoutExactOverlap": 19
+  },
+  "Les verbes de A à Z": {
+   "cards": 67,
+   "first": 67,
+   "unique": 67,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  },
+  "Sports et jeux": {
+   "cards": 57,
+   "first": 57,
+   "unique": 57,
+   "reply": 46,
+   "changed": 46,
+   "withoutExactOverlap": 46
+  },
+  "Monter un projet": {
+   "cards": 52,
+   "first": 52,
+   "unique": 52,
+   "reply": 17,
+   "changed": 17,
+   "withoutExactOverlap": 17
+  },
+  "Faire connaissance à Cali": {
+   "cards": 18,
+   "first": 18,
+   "unique": 18,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  },
+  "Le corps en mouvement": {
+   "cards": 40,
+   "first": 40,
+   "unique": 40,
+   "reply": 38,
+   "changed": 38,
+   "withoutExactOverlap": 38
+  },
+  "La météo": {
+   "cards": 38,
+   "first": 38,
+   "unique": 38,
+   "reply": 26,
+   "changed": 26,
+   "withoutExactOverlap": 26
+  },
+  "Se faire comprendre": {
+   "cards": 54,
+   "first": 54,
+   "unique": 54,
+   "reply": 9,
+   "changed": 9,
+   "withoutExactOverlap": 9
+  },
+  "Les pronoms sujets": {
+   "cards": 10,
+   "first": 10,
+   "unique": 10,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  },
+  "Vacances et loisirs": {
+   "cards": 79,
+   "first": 79,
+   "unique": 79,
+   "reply": 38,
+   "changed": 38,
+   "withoutExactOverlap": 37
+  },
+  "Un sentier fermé": {
+   "cards": 20,
+   "first": 20,
+   "unique": 20,
+   "reply": 16,
+   "changed": 16,
+   "withoutExactOverlap": 16
+  },
+  "Chez moi": {
+   "cards": 84,
+   "first": 84,
+   "unique": 84,
+   "reply": 56,
+   "changed": 56,
+   "withoutExactOverlap": 56
+  },
+  "Au restaurant": {
+   "cards": 18,
+   "first": 18,
+   "unique": 18,
+   "reply": 10,
+   "changed": 10,
+   "withoutExactOverlap": 10
+  },
+  "Vivre ensemble": {
+   "cards": 47,
+   "first": 47,
+   "unique": 47,
+   "reply": 31,
+   "changed": 31,
+   "withoutExactOverlap": 31
+  },
+  "Raconter une histoire": {
+   "cards": 51,
+   "first": 51,
+   "unique": 51,
+   "reply": 22,
+   "changed": 22,
+   "withoutExactOverlap": 22
+  },
+  "Poser des questions": {
+   "cards": 30,
+   "first": 30,
+   "unique": 30,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  },
+  "Randonnée en groupe": {
+   "cards": 11,
+   "first": 11,
+   "unique": 11,
+   "reply": 1,
+   "changed": 1,
+   "withoutExactOverlap": 1
+  },
+  "Donner son avis": {
+   "cards": 71,
+   "first": 71,
+   "unique": 71,
+   "reply": 4,
+   "changed": 4,
+   "withoutExactOverlap": 4
+  },
+  "Du français à l’espagnol": {
+   "cards": 7,
+   "first": 7,
+   "unique": 7,
+   "reply": 4,
+   "changed": 4,
+   "withoutExactOverlap": 4
+  },
+  "À la carte": {
+   "cards": 46,
+   "first": 46,
+   "unique": 46,
+   "reply": 28,
+   "changed": 28,
+   "withoutExactOverlap": 28
+  },
+  "Paysages et sentiers": {
+   "cards": 11,
+   "first": 11,
+   "unique": 11,
+   "reply": 10,
+   "changed": 10,
+   "withoutExactOverlap": 10
+  },
+  "Au travail": {
+   "cards": 50,
+   "first": 50,
+   "unique": 50,
+   "reply": 36,
+   "changed": 36,
+   "withoutExactOverlap": 36
+  },
+  "Parler des autres": {
+   "cards": 64,
+   "first": 64,
+   "unique": 64,
+   "reply": 15,
+   "changed": 15,
+   "withoutExactOverlap": 15
+  },
+  "Nombres et quantités": {
+   "cards": 44,
+   "first": 44,
+   "unique": 44,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  },
+  "Au café à Cartagena": {
+   "cards": 13,
+   "first": 13,
+   "unique": 13,
+   "reply": 9,
+   "changed": 9,
+   "withoutExactOverlap": 8
+  },
+  "Choisir son plat": {
+   "cards": 57,
+   "first": 57,
+   "unique": 57,
+   "reply": 34,
+   "changed": 34,
+   "withoutExactOverlap": 34
+  },
+  "À la pharmacie": {
+   "cards": 30,
+   "first": 30,
+   "unique": 30,
+   "reply": 23,
+   "changed": 23,
+   "withoutExactOverlap": 23
+  },
+  "À la salle de sport": {
+   "cards": 25,
+   "first": 25,
+   "unique": 25,
+   "reply": 14,
+   "changed": 14,
+   "withoutExactOverlap": 13
+  },
+  "Les adjectifs et les accords": {
+   "cards": 10,
+   "first": 10,
+   "unique": 10,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  },
+  "Would, could et should": {
+   "cards": 10,
+   "first": 10,
+   "unique": 10,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  },
+  "Du verbe au nom": {
+   "cards": 9,
+   "first": 9,
+   "unique": 9,
+   "reply": 9,
+   "changed": 9,
+   "withoutExactOverlap": 9
+  },
+  "Relier les idées": {
+   "cards": 10,
+   "first": 10,
+   "unique": 10,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  },
+  "Écrans et messages": {
+   "cards": 78,
+   "first": 78,
+   "unique": 78,
+   "reply": 48,
+   "changed": 48,
+   "withoutExactOverlap": 48
+  },
+  "Visite guidée": {
+   "cards": 24,
+   "first": 24,
+   "unique": 24,
+   "reply": 18,
+   "changed": 18,
+   "withoutExactOverlap": 17
+  },
+  "Émotions": {
+   "cards": 42,
+   "first": 42,
+   "unique": 42,
+   "reply": 22,
+   "changed": 22,
+   "withoutExactOverlap": 22
+  },
+  "La toilette et les soins": {
+   "cards": 40,
+   "first": 40,
+   "unique": 40,
+   "reply": 19,
+   "changed": 19,
+   "withoutExactOverlap": 19
+  },
+  "Au quotidien en Colombie": {
+   "cards": 28,
+   "first": 28,
+   "unique": 28,
+   "reply": 5,
+   "changed": 5,
+   "withoutExactOverlap": 5
+  },
+  "Dépannage Internet": {
+   "cards": 24,
+   "first": 24,
+   "unique": 24,
+   "reply": 21,
+   "changed": 21,
+   "withoutExactOverlap": 20
+  },
+  "Décrire un lieu": {
+   "cards": 38,
+   "first": 38,
+   "unique": 37,
+   "reply": 8,
+   "changed": 8,
+   "withoutExactOverlap": 8
+  }
+ },
+ "types": {
+  "Nom": {
+   "cards": 1269,
+   "first": 1269,
+   "unique": 1266,
+   "reply": 1072,
+   "changed": 1072,
+   "withoutExactOverlap": 1070
+  },
+  "Verbe": {
+   "cards": 145,
+   "first": 145,
+   "unique": 145,
+   "reply": 22,
+   "changed": 22,
+   "withoutExactOverlap": 21
+  },
+  "Expression": {
+   "cards": 497,
+   "first": 497,
+   "unique": 497,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  },
+  "lexique": {
+   "cards": 307,
+   "first": 306,
+   "unique": 306,
+   "reply": 105,
+   "changed": 105,
+   "withoutExactOverlap": 103
+  },
+  "Adverbe": {
+   "cards": 56,
+   "first": 56,
+   "unique": 56,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  },
+  "Préposition": {
+   "cards": 5,
+   "first": 5,
+   "unique": 5,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  },
+  "Conjonction": {
+   "cards": 5,
+   "first": 5,
+   "unique": 5,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  },
+  "Adjectif": {
+   "cards": 180,
+   "first": 180,
+   "unique": 180,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  },
+  "Pronom": {
+   "cards": 16,
+   "first": 16,
+   "unique": 16,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  },
+  "Numéral": {
+   "cards": 40,
+   "first": 40,
+   "unique": 40,
+   "reply": 0,
+   "changed": 0,
+   "withoutExactOverlap": 0
+  }
+ }
+}

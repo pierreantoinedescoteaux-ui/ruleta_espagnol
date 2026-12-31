@@ -1,0 +1,12 @@
+persistent spacing app turns 2160 806 508/511 0/136/157 0/0 99 2.451 1202275
+persistent spacing split turns 2160 777 333/578 29/80/87 3/5 131 2.571 1141289
+persistent spacing protect turns 2160 280 282/579 7/36/40 94/129 107 0.319 1029104
+persistent spacing targeted turns 2160 280 282/579 7/36/40 94/129 107 0.204 1029103
+persistent spacing fsrs turns 2160 328 447/732 10/47/50 24/62 89 0.337 1056341
+persistent spacing hybrid turns 2160 286 239/651 11/27/28 75/108 102 0.187 1019452
+strong spacing app turns 2160 1800 1/1 74/142/150 3/3 1776 6.525 1409630
+strong spacing split turns 2160 1800 0/1 74/142/149 3/3 1776 7.05 1408959
+strong spacing protect turns 2160 357 11/14 9/17/19 274/276 357 0.254 1061438
+strong spacing targeted turns 2160 357 11/14 9/17/19 274/276 357 0.304 1061437
+strong spacing fsrs turns 2160 547 7/7 6/48/53 70/70 547 0.238 1117424
+strong spacing hybrid turns 2160 461 10/12 2/11/12 206/206 461 0.311 1102228

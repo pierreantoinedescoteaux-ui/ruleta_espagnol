@@ -1,0 +1,3482 @@
+[
+ {
+  "profile": "strong",
+  "world": "spacing",
+  "budget": "turns",
+  "turns": 2160,
+  "monthly": [
+   [
+    30,
+    88,
+    85,
+    37,
+    2,
+    11
+   ],
+   [
+    60,
+    158,
+    155,
+    103,
+    5,
+    17
+   ],
+   [
+    90,
+    228,
+    224,
+    129,
+    9,
+    61
+   ],
+   [
+    120,
+    292,
+    289,
+    160,
+    12,
+    85
+   ],
+   [
+    150,
+    353,
+    352,
+    222,
+    14,
+    123
+   ],
+   [
+    180,
+    398,
+    397,
+    314,
+    22,
+    114
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 10,
+    "changed": 2,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 20,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 231,
+    "tried": 231,
+    "success": 231,
+    "changed": 110,
+    "untouched": 0
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 137,
+    "tried": 136,
+    "success": 136,
+    "changed": 45,
+    "untouched": 456
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 396,
+   "demonstrated": 395,
+   "attempted": 398,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "strong",
+  "world": "spacing",
+  "budget": "time",
+  "turns": 1446,
+  "monthly": [
+   [
+    30,
+    73,
+    71,
+    30,
+    2,
+    14
+   ],
+   [
+    60,
+    119,
+    115,
+    91,
+    4,
+    26
+   ],
+   [
+    90,
+    167,
+    162,
+    121,
+    7,
+    45
+   ],
+   [
+    120,
+    216,
+    211,
+    143,
+    10,
+    61
+   ],
+   [
+    150,
+    254,
+    253,
+    170,
+    10,
+    82
+   ],
+   [
+    180,
+    277,
+    276,
+    223,
+    12,
+    97
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 10,
+    "changed": 2,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 20,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 231,
+    "tried": 231,
+    "success": 231,
+    "changed": 95,
+    "untouched": 0
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 16,
+    "tried": 15,
+    "success": 15,
+    "changed": 0,
+    "untouched": 577
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 275,
+   "demonstrated": 274,
+   "attempted": 277,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "persistent",
+  "world": "spacing",
+  "budget": "turns",
+  "turns": 2160,
+  "monthly": [
+   [
+    30,
+    65,
+    53,
+    7,
+    83,
+    25
+   ],
+   [
+    60,
+    112,
+    85,
+    21,
+    198,
+    72
+   ],
+   [
+    90,
+    153,
+    119,
+    33,
+    304,
+    110
+   ],
+   [
+    120,
+    192,
+    156,
+    43,
+    392,
+    126
+   ],
+   [
+    150,
+    231,
+    191,
+    50,
+    493,
+    178
+   ],
+   [
+    180,
+    269,
+    221,
+    54,
+    589,
+    205
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 9,
+    "changed": 2,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 15,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 231,
+    "tried": 231,
+    "success": 192,
+    "changed": 41,
+    "untouched": 0
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 8,
+    "tried": 7,
+    "success": 5,
+    "changed": 0,
+    "untouched": 585
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 117,
+   "demonstrated": 113,
+   "attempted": 269,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "persistent",
+  "world": "spacing",
+  "budget": "time",
+  "turns": 1676,
+  "monthly": [
+   [
+    30,
+    56,
+    45,
+    7,
+    71,
+    25
+   ],
+   [
+    60,
+    88,
+    67,
+    15,
+    162,
+    49
+   ],
+   [
+    90,
+    116,
+    91,
+    22,
+    243,
+    79
+   ],
+   [
+    120,
+    143,
+    110,
+    30,
+    330,
+    98
+   ],
+   [
+    150,
+    173,
+    137,
+    34,
+    419,
+    124
+   ],
+   [
+    180,
+    206,
+    164,
+    35,
+    493,
+    152
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 9,
+    "changed": 2,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 13,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 176,
+    "tried": 175,
+    "success": 142,
+    "changed": 29,
+    "untouched": 55
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 593
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 85,
+   "demonstrated": 83,
+   "attempted": 206,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "persistent",
+  "world": "flat",
+  "budget": "turns",
+  "turns": 2160,
+  "monthly": [
+   [
+    30,
+    70,
+    58,
+    12,
+    69,
+    29
+   ],
+   [
+    60,
+    125,
+    100,
+    29,
+    152,
+    70
+   ],
+   [
+    90,
+    169,
+    140,
+    49,
+    227,
+    93
+   ],
+   [
+    120,
+    215,
+    181,
+    56,
+    295,
+    122
+   ],
+   [
+    150,
+    254,
+    211,
+    71,
+    371,
+    156
+   ],
+   [
+    180,
+    292,
+    243,
+    95,
+    446,
+    185
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 9,
+    "changed": 2,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 15,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 231,
+    "tried": 231,
+    "success": 198,
+    "changed": 66,
+    "untouched": 0
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 31,
+    "tried": 30,
+    "success": 21,
+    "changed": 0,
+    "untouched": 562
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 186,
+   "demonstrated": 185,
+   "attempted": 292,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "persistent",
+  "world": "flat",
+  "budget": "time",
+  "turns": 1641,
+  "monthly": [
+   [
+    30,
+    61,
+    52,
+    13,
+    58,
+    27
+   ],
+   [
+    60,
+    102,
+    80,
+    29,
+    126,
+    55
+   ],
+   [
+    90,
+    134,
+    113,
+    41,
+    193,
+    89
+   ],
+   [
+    120,
+    161,
+    135,
+    50,
+    275,
+    97
+   ],
+   [
+    150,
+    191,
+    162,
+    53,
+    334,
+    114
+   ],
+   [
+    180,
+    220,
+    187,
+    59,
+    390,
+    145
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 10,
+    "changed": 3,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 15,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 190,
+    "tried": 188,
+    "success": 162,
+    "changed": 47,
+    "untouched": 41
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 593
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 143,
+   "demonstrated": 141,
+   "attempted": 220,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "persistent",
+  "world": "local",
+  "budget": "turns",
+  "turns": 2160,
+  "monthly": [
+   [
+    30,
+    63,
+    45,
+    2,
+    105,
+    40
+   ],
+   [
+    60,
+    103,
+    62,
+    3,
+    276,
+    78
+   ],
+   [
+    90,
+    140,
+    89,
+    6,
+    414,
+    114
+   ],
+   [
+    120,
+    179,
+    118,
+    7,
+    530,
+    146
+   ],
+   [
+    150,
+    217,
+    148,
+    7,
+    659,
+    185
+   ],
+   [
+    180,
+    256,
+    185,
+    8,
+    765,
+    227
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 9,
+    "changed": 1,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 14,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 226,
+    "tried": 225,
+    "success": 162,
+    "changed": 6,
+    "untouched": 5
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 593
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 35,
+   "demonstrated": 33,
+   "attempted": 256,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "persistent",
+  "world": "local",
+  "budget": "time",
+  "turns": 1715,
+  "monthly": [
+   [
+    30,
+    50,
+    36,
+    1,
+    104,
+    34
+   ],
+   [
+    60,
+    82,
+    54,
+    1,
+    212,
+    64
+   ],
+   [
+    90,
+    111,
+    67,
+    3,
+    319,
+    89
+   ],
+   [
+    120,
+    140,
+    85,
+    5,
+    417,
+    117
+   ],
+   [
+    150,
+    171,
+    110,
+    5,
+    505,
+    147
+   ],
+   [
+    180,
+    203,
+    142,
+    5,
+    598,
+    175
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 9,
+    "changed": 0,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 14,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 173,
+    "tried": 172,
+    "success": 119,
+    "changed": 5,
+    "untouched": 58
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 593
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 26,
+   "demonstrated": 25,
+   "attempted": 203,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "persistent",
+  "world": "rapid",
+  "budget": "turns",
+  "turns": 2160,
+  "monthly": [
+   [
+    30,
+    59,
+    46,
+    4,
+    87,
+    35
+   ],
+   [
+    60,
+    103,
+    70,
+    13,
+    223,
+    72
+   ],
+   [
+    90,
+    140,
+    89,
+    18,
+    367,
+    103
+   ],
+   [
+    120,
+    179,
+    111,
+    24,
+    473,
+    142
+   ],
+   [
+    150,
+    218,
+    151,
+    26,
+    571,
+    186
+   ],
+   [
+    180,
+    257,
+    183,
+    28,
+    671,
+    219
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 9,
+    "changed": 1,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 14,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 227,
+    "tried": 226,
+    "success": 160,
+    "changed": 22,
+    "untouched": 4
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 593
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 67,
+   "demonstrated": 64,
+   "attempted": 257,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "persistent",
+  "world": "rapid",
+  "budget": "time",
+  "turns": 1712,
+  "monthly": [
+   [
+    30,
+    54,
+    41,
+    5,
+    89,
+    36
+   ],
+   [
+    60,
+    86,
+    62,
+    8,
+    192,
+    65
+   ],
+   [
+    90,
+    113,
+    81,
+    16,
+    279,
+    89
+   ],
+   [
+    120,
+    140,
+    94,
+    24,
+    380,
+    119
+   ],
+   [
+    150,
+    170,
+    121,
+    27,
+    470,
+    139
+   ],
+   [
+    180,
+    203,
+    149,
+    28,
+    556,
+    172
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 9,
+    "changed": 2,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 14,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 173,
+    "tried": 171,
+    "success": 126,
+    "changed": 22,
+    "untouched": 58
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 593
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 52,
+   "demonstrated": 50,
+   "attempted": 203,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "returning",
+  "world": "spacing",
+  "budget": "turns",
+  "turns": 1740,
+  "monthly": [
+   [
+    30,
+    75,
+    70,
+    12,
+    57,
+    31
+   ],
+   [
+    95,
+    118,
+    94,
+    35,
+    146,
+    68
+   ],
+   [
+    125,
+    158,
+    139,
+    46,
+    228,
+    101
+   ],
+   [
+    155,
+    197,
+    186,
+    54,
+    302,
+    129
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 10,
+    "changed": 1,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 20,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 200,
+    "tried": 198,
+    "success": 192,
+    "changed": 44,
+    "untouched": 31
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 593
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 124,
+   "demonstrated": 123,
+   "attempted": 230,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "returning",
+  "world": "spacing",
+  "budget": "time",
+  "turns": 1241,
+  "monthly": [
+   [
+    30,
+    61,
+    54,
+    16,
+    43,
+    26
+   ],
+   [
+    95,
+    90,
+    69,
+    23,
+    112,
+    63
+   ],
+   [
+    125,
+    118,
+    101,
+    38,
+    172,
+    71
+   ],
+   [
+    155,
+    143,
+    120,
+    59,
+    232,
+    94
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 10,
+    "changed": 5,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 15,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 133,
+    "tried": 132,
+    "success": 116,
+    "changed": 46,
+    "untouched": 98
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 593
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 84,
+   "demonstrated": 80,
+   "attempted": 163,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "recover",
+  "world": "spacing",
+  "budget": "turns",
+  "turns": 2160,
+  "monthly": [
+   [
+    30,
+    58,
+    51,
+    8,
+    32,
+    20
+   ],
+   [
+    60,
+    108,
+    96,
+    39,
+    105,
+    48
+   ],
+   [
+    90,
+    154,
+    140,
+    66,
+    185,
+    86
+   ],
+   [
+    120,
+    194,
+    186,
+    85,
+    263,
+    99
+   ],
+   [
+    150,
+    233,
+    224,
+    101,
+    350,
+    145
+   ],
+   [
+    180,
+    272,
+    265,
+    118,
+    427,
+    189
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 10,
+    "changed": 4,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 20,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 231,
+    "tried": 231,
+    "success": 226,
+    "changed": 66,
+    "untouched": 0
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 11,
+    "tried": 10,
+    "success": 9,
+    "changed": 0,
+    "untouched": 582
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 152,
+   "demonstrated": 151,
+   "attempted": 272,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "recover",
+  "world": "spacing",
+  "budget": "time",
+  "turns": 1595,
+  "monthly": [
+   [
+    30,
+    54,
+    47,
+    2,
+    25,
+    30
+   ],
+   [
+    60,
+    88,
+    74,
+    26,
+    81,
+    45
+   ],
+   [
+    90,
+    115,
+    106,
+    46,
+    131,
+    69
+   ],
+   [
+    120,
+    139,
+    127,
+    68,
+    194,
+    91
+   ],
+   [
+    150,
+    165,
+    154,
+    81,
+    249,
+    89
+   ],
+   [
+    180,
+    194,
+    186,
+    87,
+    304,
+    135
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 10,
+    "changed": 4,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 20,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 164,
+    "tried": 163,
+    "success": 156,
+    "changed": 54,
+    "untouched": 67
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 593
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 96,
+   "demonstrated": 96,
+   "attempted": 194,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "recover",
+  "world": "flat",
+  "budget": "turns",
+  "turns": 2160,
+  "monthly": [
+   [
+    30,
+    61,
+    58,
+    12,
+    17,
+    8
+   ],
+   [
+    60,
+    127,
+    117,
+    58,
+    58,
+    36
+   ],
+   [
+    90,
+    189,
+    171,
+    93,
+    119,
+    108
+   ],
+   [
+    120,
+    230,
+    228,
+    111,
+    165,
+    93
+   ],
+   [
+    150,
+    273,
+    272,
+    135,
+    223,
+    138
+   ],
+   [
+    180,
+    312,
+    311,
+    175,
+    292,
+    156
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 10,
+    "changed": 2,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 20,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 231,
+    "tried": 231,
+    "success": 231,
+    "changed": 99,
+    "untouched": 0
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 51,
+    "tried": 50,
+    "success": 50,
+    "changed": 0,
+    "untouched": 542
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 266,
+   "demonstrated": 265,
+   "attempted": 312,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "recover",
+  "world": "flat",
+  "budget": "time",
+  "turns": 1553,
+  "monthly": [
+   [
+    30,
+    56,
+    52,
+    10,
+    11,
+    14
+   ],
+   [
+    60,
+    98,
+    86,
+    44,
+    47,
+    37
+   ],
+   [
+    90,
+    138,
+    128,
+    79,
+    77,
+    62
+   ],
+   [
+    120,
+    164,
+    161,
+    98,
+    121,
+    75
+   ],
+   [
+    150,
+    192,
+    190,
+    115,
+    153,
+    85
+   ],
+   [
+    180,
+    218,
+    217,
+    130,
+    182,
+    105
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 10,
+    "changed": 6,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 20,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 188,
+    "tried": 187,
+    "success": 187,
+    "changed": 70,
+    "untouched": 43
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 593
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 187,
+   "demonstrated": 186,
+   "attempted": 218,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "recover",
+  "world": "local",
+  "budget": "turns",
+  "turns": 2160,
+  "monthly": [
+   [
+    30,
+    54,
+    45,
+    3,
+    56,
+    25
+   ],
+   [
+    60,
+    98,
+    69,
+    7,
+    195,
+    70
+   ],
+   [
+    90,
+    136,
+    88,
+    12,
+    322,
+    111
+   ],
+   [
+    120,
+    175,
+    111,
+    16,
+    427,
+    137
+   ],
+   [
+    150,
+    214,
+    159,
+    18,
+    532,
+    177
+   ],
+   [
+    180,
+    253,
+    210,
+    18,
+    641,
+    220
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 10,
+    "changed": 2,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 17,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 223,
+    "tried": 221,
+    "success": 183,
+    "changed": 16,
+    "untouched": 8
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 593
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 39,
+   "demonstrated": 39,
+   "attempted": 253,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "recover",
+  "world": "local",
+  "budget": "time",
+  "turns": 1670,
+  "monthly": [
+   [
+    30,
+    52,
+    42,
+    1,
+    49,
+    28
+   ],
+   [
+    60,
+    78,
+    50,
+    3,
+    147,
+    63
+   ],
+   [
+    90,
+    106,
+    71,
+    4,
+    240,
+    79
+   ],
+   [
+    120,
+    133,
+    89,
+    6,
+    329,
+    108
+   ],
+   [
+    150,
+    160,
+    101,
+    8,
+    411,
+    134
+   ],
+   [
+    180,
+    189,
+    118,
+    10,
+    493,
+    152
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 10,
+    "changed": 0,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 15,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 159,
+    "tried": 146,
+    "success": 93,
+    "changed": 9,
+    "untouched": 72
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 593
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 28,
+   "demonstrated": 27,
+   "attempted": 189,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "recover",
+  "world": "rapid",
+  "budget": "turns",
+  "turns": 2160,
+  "monthly": [
+   [
+    30,
+    53,
+    47,
+    6,
+    42,
+    20
+   ],
+   [
+    60,
+    98,
+    73,
+    21,
+    136,
+    55
+   ],
+   [
+    90,
+    139,
+    105,
+    37,
+    224,
+    93
+   ],
+   [
+    120,
+    177,
+    139,
+    47,
+    315,
+    130
+   ],
+   [
+    150,
+    216,
+    183,
+    49,
+    394,
+    169
+   ],
+   [
+    180,
+    256,
+    222,
+    56,
+    494,
+    221
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 10,
+    "changed": 4,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 18,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 226,
+    "tried": 224,
+    "success": 194,
+    "changed": 39,
+    "untouched": 5
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 593
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 81,
+   "demonstrated": 81,
+   "attempted": 256,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "recover",
+  "world": "rapid",
+  "budget": "time",
+  "turns": 1677,
+  "monthly": [
+   [
+    30,
+    51,
+    46,
+    3,
+    33,
+    25
+   ],
+   [
+    60,
+    81,
+    63,
+    13,
+    103,
+    49
+   ],
+   [
+    90,
+    109,
+    80,
+    23,
+    168,
+    79
+   ],
+   [
+    120,
+    137,
+    100,
+    31,
+    240,
+    103
+   ],
+   [
+    150,
+    166,
+    125,
+    43,
+    300,
+    135
+   ],
+   [
+    180,
+    195,
+    158,
+    46,
+    362,
+    164
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 10,
+    "changed": 3,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 17,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 165,
+    "tried": 163,
+    "success": 131,
+    "changed": 33,
+    "untouched": 66
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 593
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 64,
+   "demonstrated": 61,
+   "attempted": 195,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "low",
+  "world": "spacing",
+  "budget": "turns",
+  "turns": 240,
+  "monthly": [
+   [
+    88,
+    22,
+    17,
+    7,
+    9,
+    9
+   ],
+   [
+    178,
+    35,
+    30,
+    19,
+    23,
+    23
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 10,
+    "changed": 3,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 4,
+    "tried": 4,
+    "success": 3,
+    "changed": 0,
+    "untouched": 16
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 21,
+    "tried": 21,
+    "success": 17,
+    "changed": 10,
+    "untouched": 210
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 593
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 24,
+   "demonstrated": 23,
+   "attempted": 35,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "low",
+  "world": "spacing",
+  "budget": "time",
+  "turns": 156,
+  "monthly": [
+   [
+    88,
+    16,
+    13,
+    2,
+    5,
+    6
+   ],
+   [
+    178,
+    24,
+    21,
+    11,
+    8,
+    16
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 10,
+    "changed": 2,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 3,
+    "tried": 3,
+    "success": 2,
+    "changed": 0,
+    "untouched": 17
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 11,
+    "tried": 11,
+    "success": 9,
+    "changed": 6,
+    "untouched": 220
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 593
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 15,
+   "demonstrated": 15,
+   "attempted": 24,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "assisted",
+  "world": "spacing",
+  "budget": "turns",
+  "turns": 2160,
+  "monthly": [
+   [
+    30,
+    32,
+    0,
+    0,
+    0,
+    32
+   ],
+   [
+    60,
+    57,
+    0,
+    0,
+    0,
+    56
+   ],
+   [
+    90,
+    81,
+    0,
+    0,
+    0,
+    80
+   ],
+   [
+    120,
+    105,
+    0,
+    0,
+    0,
+    104
+   ],
+   [
+    150,
+    129,
+    0,
+    0,
+    0,
+    128
+   ],
+   [
+    180,
+    153,
+    0,
+    0,
+    0,
+    152
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 123,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 108
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 593
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 82,
+   "demonstrated": 0,
+   "attempted": 153,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "assisted",
+  "world": "spacing",
+  "budget": "time",
+  "turns": 2698,
+  "monthly": [
+   [
+    30,
+    41,
+    0,
+    0,
+    0,
+    40
+   ],
+   [
+    60,
+    70,
+    0,
+    0,
+    0,
+    69
+   ],
+   [
+    90,
+    100,
+    0,
+    0,
+    0,
+    99
+   ],
+   [
+    120,
+    130,
+    0,
+    0,
+    0,
+    129
+   ],
+   [
+    150,
+    160,
+    0,
+    0,
+    0,
+    159
+   ],
+   [
+    180,
+    190,
+    0,
+    0,
+    0,
+    189
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 160,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 71
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 593
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  },
+  "retention": {
+   "retained": 100,
+   "demonstrated": 0,
+   "attempted": 190,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "late",
+  "world": "spacing",
+  "budget": "turns",
+  "turns": 2160,
+  "monthly": [
+   [
+    30,
+    51,
+    42,
+    29,
+    84,
+    635
+   ],
+   [
+    60,
+    89,
+    71,
+    57,
+    180,
+    1301
+   ],
+   [
+    90,
+    100,
+    90,
+    84,
+    302,
+    1899
+   ],
+   [
+    120,
+    100,
+    90,
+    104,
+    441,
+    2499
+   ],
+   [
+    150,
+    100,
+    90,
+    115,
+    587,
+    2507
+   ],
+   [
+    180,
+    100,
+    91,
+    129,
+    735,
+    2508
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 0,
+    "tried": 10,
+    "success": 10,
+    "changed": 6,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 0,
+    "tried": 5,
+    "success": 3,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 0,
+    "tried": 74,
+    "success": 64,
+    "changed": 6,
+    "untouched": 0
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 158,
+    "success": 129,
+    "changed": 14,
+    "untouched": 0
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 385,
+    "success": 337,
+    "changed": 43,
+    "untouched": 0
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 34,
+    "success": 32,
+    "changed": 9,
+    "untouched": 0
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 100,
+    "tried": 134,
+    "success": 122,
+    "changed": 7,
+    "untouched": 0
+   }
+  },
+  "retention": {
+   "retained": 628,
+   "demonstrated": 238,
+   "attempted": 2550,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "late",
+  "world": "spacing",
+  "budget": "time",
+  "turns": 1322,
+  "monthly": [
+   [
+    30,
+    35,
+    29,
+    18,
+    58,
+    634
+   ],
+   [
+    60,
+    59,
+    48,
+    40,
+    119,
+    1279
+   ],
+   [
+    90,
+    83,
+    73,
+    60,
+    182,
+    1901
+   ],
+   [
+    120,
+    100,
+    91,
+    81,
+    247,
+    2518
+   ],
+   [
+    150,
+    100,
+    92,
+    91,
+    325,
+    2515
+   ],
+   [
+    180,
+    100,
+    92,
+    102,
+    406,
+    2521
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 0,
+    "tried": 10,
+    "success": 10,
+    "changed": 6,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 0,
+    "tried": 3,
+    "success": 3,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 0,
+    "tried": 43,
+    "success": 38,
+    "changed": 9,
+    "untouched": 0
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 89,
+    "success": 73,
+    "changed": 12,
+    "untouched": 0
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 213,
+    "success": 173,
+    "changed": 34,
+    "untouched": 0
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 18,
+    "success": 17,
+    "changed": 6,
+    "untouched": 0
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 100,
+    "tried": 119,
+    "success": 109,
+    "changed": 3,
+    "untouched": 0
+   }
+  },
+  "retention": {
+   "retained": 606,
+   "demonstrated": 147,
+   "attempted": 2550,
+   "total": 2550
+  }
+ },
+ {
+  "profile": "typed",
+  "world": "spacing",
+  "budget": "turns",
+  "turns": 2160,
+  "monthly": [
+   [
+    30,
+    87,
+    82,
+    35,
+    3,
+    13
+   ],
+   [
+    60,
+    156,
+    151,
+    96,
+    5,
+    26
+   ],
+   [
+    90,
+    227,
+    220,
+    126,
+    7,
+    60
+   ],
+   [
+    120,
+    298,
+    289,
+    165,
+    7,
+    74
+   ],
+   [
+    150,
+    366,
+    359,
+    231,
+    9,
+    151
+   ],
+   [
+    180,
+    404,
+    402,
+    285,
+    17,
+    160
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 10,
+    "changed": 6,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 20,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 231,
+    "tried": 231,
+    "success": 231,
+    "changed": 113,
+    "untouched": 0
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 143,
+    "tried": 141,
+    "success": 141,
+    "changed": 32,
+    "untouched": 450
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  }
+ },
+ {
+  "profile": "typed",
+  "world": "spacing",
+  "budget": "time",
+  "turns": 1451,
+  "monthly": [
+   [
+    30,
+    66,
+    64,
+    26,
+    6,
+    14
+   ],
+   [
+    60,
+    115,
+    112,
+    80,
+    6,
+    22
+   ],
+   [
+    90,
+    154,
+    150,
+    102,
+    10,
+    57
+   ],
+   [
+    120,
+    202,
+    197,
+    123,
+    11,
+    59
+   ],
+   [
+    150,
+    242,
+    241,
+    147,
+    13,
+    90
+   ],
+   [
+    180,
+    265,
+    262,
+    195,
+    15,
+    93
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 10,
+    "tried": 10,
+    "success": 10,
+    "changed": 6,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 20,
+    "tried": 20,
+    "success": 20,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 231,
+    "tried": 230,
+    "success": 230,
+    "changed": 90,
+    "untouched": 0
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 4,
+    "tried": 2,
+    "success": 2,
+    "changed": 0,
+    "untouched": 589
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 1358
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 142
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 0,
+    "tried": 0,
+    "success": 0,
+    "changed": 0,
+    "untouched": 196
+   }
+  }
+ },
+ {
+  "profile": "typedLate",
+  "world": "spacing",
+  "budget": "turns",
+  "turns": 2160,
+  "monthly": [
+   [
+    30,
+    63,
+    61,
+    24,
+    2,
+    607
+   ],
+   [
+    60,
+    100,
+    100,
+    45,
+    3,
+    1246
+   ],
+   [
+    90,
+    100,
+    100,
+    101,
+    8,
+    1803
+   ],
+   [
+    120,
+    100,
+    100,
+    144,
+    17,
+    2392
+   ],
+   [
+    150,
+    100,
+    100,
+    191,
+    27,
+    2400
+   ],
+   [
+    180,
+    100,
+    100,
+    239,
+    34,
+    2412
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 0,
+    "tried": 10,
+    "success": 10,
+    "changed": 8,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 0,
+    "tried": 10,
+    "success": 10,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 0,
+    "tried": 138,
+    "success": 138,
+    "changed": 26,
+    "untouched": 0
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 337,
+    "success": 337,
+    "changed": 36,
+    "untouched": 0
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 805,
+    "success": 805,
+    "changed": 108,
+    "untouched": 0
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 86,
+    "success": 86,
+    "changed": 15,
+    "untouched": 0
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 100,
+    "tried": 150,
+    "success": 150,
+    "changed": 24,
+    "untouched": 0
+   }
+  }
+ },
+ {
+  "profile": "typedLate",
+  "world": "spacing",
+  "budget": "time",
+  "turns": 1218,
+  "monthly": [
+   [
+    30,
+    36,
+    34,
+    18,
+    1,
+    610
+   ],
+   [
+    60,
+    60,
+    58,
+    45,
+    6,
+    1239
+   ],
+   [
+    90,
+    83,
+    80,
+    74,
+    8,
+    1870
+   ],
+   [
+    120,
+    100,
+    98,
+    102,
+    10,
+    2475
+   ],
+   [
+    150,
+    100,
+    98,
+    114,
+    10,
+    2471
+   ],
+   [
+    180,
+    100,
+    98,
+    145,
+    10,
+    2481
+   ]
+  ],
+  "families": {
+   "construction": {
+    "pool": 10,
+    "introduced": 0,
+    "tried": 9,
+    "success": 9,
+    "changed": 7,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "pool": 20,
+    "introduced": 0,
+    "tried": 6,
+    "success": 6,
+    "changed": 0,
+    "untouched": 0
+   },
+   "stage5": {
+    "pool": 231,
+    "introduced": 0,
+    "tried": 87,
+    "success": 87,
+    "changed": 18,
+    "untouched": 0
+   },
+   "stage20": {
+    "pool": 593,
+    "introduced": 0,
+    "tried": 199,
+    "success": 199,
+    "changed": 19,
+    "untouched": 0
+   },
+   "stage51": {
+    "pool": 1358,
+    "introduced": 0,
+    "tried": 488,
+    "success": 488,
+    "changed": 63,
+    "untouched": 0
+   },
+   "stage57": {
+    "pool": 142,
+    "introduced": 0,
+    "tried": 42,
+    "success": 42,
+    "changed": 11,
+    "untouched": 0
+   },
+   "stage63": {
+    "pool": 196,
+    "introduced": 100,
+    "tried": 140,
+    "success": 140,
+    "changed": 15,
+    "untouched": 0
+   }
+  }
+ }
+]

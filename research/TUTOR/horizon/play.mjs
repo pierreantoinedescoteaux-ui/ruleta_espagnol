@@ -21,7 +21,19 @@ const ops=new Map(Object.entries({
   '/jour':['advance',1],'/semaine':['advance',7],'/aide':['model'],'/indice':['hint'],
   '/sans':['decline'],'/silence':['quiet'],'/annuler':['undo']
 }))
-console.log('Profil fictif.',...ops.keys(),'/quitter')
+console.log('Profil fictif.',...ops.keys(),'/présent abrir · /passé salir · /thème … · /quitter')
+function review(cmd){
+  const split=cmd.indexOf(' ')
+  const key=cmd.slice(0,split),filter=cmd.slice(split+1).trim()
+  const tense=key==='/présent'?'pres':'pret'
+  const keys=bank.path.filter(k=>{
+    const row=bank.byKey.get(k)
+    return key==='/thème'?row.card?.topics.includes(filter):
+      row.basic.inf===filter&&row.basic.tense===tense
+  })
+  if(!keys.length){console.log('Sélection indisponible.');return}
+  show(tutor.act('focus',keys))
+}
 function show(q){
   console.log('\nJour '+q.day,q.end??q.scope,q.why??'',q.opening??'',q.cue??'',q.tip??'')
   if(q.teach)console.log('Entrée pour continuer.')
@@ -34,7 +46,8 @@ show(tutor.show())
 for await(const line of createInterface({input:process.stdin})){
   const cmd=line.trim()
   if(cmd==='/quitter')break
-  if(ops.has(cmd))show(tutor.act(...ops.get(cmd)))
+  if(/^\/(présent|passé|thème) /.test(cmd))review(cmd)
+  else if(ops.has(cmd))show(tutor.act(...ops.get(cmd)))
   else if(!cmd.startsWith('/')){
     const result=tutor.answer(cmd,'turn'+(++seq))
     if(result)console.log(result.feedback)
