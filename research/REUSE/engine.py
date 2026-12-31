@@ -1,6 +1,5 @@
 """A versioned local sense index. Facts suggest exercises, never mark answers."""
 import hashlib
-import json
 from pathlib import Path
 import re
 from frames import bind
@@ -10,14 +9,14 @@ from sources import coarse
 
 HERE = Path(__file__).parent
 VERSION = hashlib.sha256(b''.join((HERE/n).read_bytes() for n in (
-    'engine.py','parts.py','frames.py','signals.py','language.py','sources.py','forms.mjs'))).hexdigest()[:12]
+    'engine.py','derivation.py','parts.py','frames.py','signals.py','language.py','sources.py','forms.mjs'))).hexdigest()[:12]
 # One ordinary literal class may participate in several independent frames.
 TYPES = {
     'wearable': 'wear carry', 'warm':'wear carry', 'boots':'wear carry',
     'rainGear':'carry', 'guide':'carry consult', 'portable':'carry',
     'beverage':'drink', 'edible':'eat', 'transport':'ride',
     'site':'visit photograph', 'animal':'photograph', 'person':'talk',
-    'printed':'carry read','body':'pain', 'text':'read', 'document':'carry read', 'container':'carry', 'activity':'activity',
+    'topical':'carry wear','itinerary':'consult read','printed':'carry read','body':'pain', 'text':'read', 'document':'carry read', 'container':'carry', 'activity':'activity',
     'duration':'duration','color':'color',
 }
 ROLES = sorted({r for roles in TYPES.values() for r in roles.split()})
@@ -48,7 +47,7 @@ def propose(es,fr,obs,method):
     prior = preferred or (candidates[0] if len(groups)==1 else None)
     top,score = train[0] if train else (None,0)
     near,cos = vector['nearest'][0] if vector else (None,0)
-    if method=='lookup' or not obs:
+    if method=='lookup':
         return match,'lexicon','draft'
     if method=='graph':
         return prior,'graph','draft'
@@ -70,6 +69,21 @@ def propose(es,fr,obs,method):
     # A modifier may change the sense. Never infer the content from its container,
     # the vehicle from a stop, the bearer from a nationality, or a place from an address.
     if method!='withoutLookup':
+        if re.search(r'\b(?:billet|ticket|permis|diplôme)\b',strip_article(fr)):
+            return 'document','document qualifier','draft'
+        if re.match(r'^(?:champú|jabón|desodorante|perfume|colonia|gel|crema|loción|aceite)\b',head):
+            if re.search(r'\b(?:cheveux|visage|peau|mains|savon|shampoing|parfum|déodorant|cologne|corporel|solaire)\b',fr):
+                return 'topical','cosmetic qualifier','draft'
+            if re.search(r'\b(?:cuisine|liquide entière|dessert|pâtissière|comestible)\b',fr):
+                return 'edible','food qualifier','draft'
+            return None,'clarify application or food','unknown'
+        if re.search(r'\b(?:entrée|plat|soupe)\b',fr) and 'premier plat' in fr:
+            return 'edible','dish qualifier','draft'
+        if re.match(r'^(itinéraire|plan de voyage)\b',strip_article(fr)):
+            return 'itinerary','route qualifier','draft'
+        if re.search(r'\b(?:visita|instalación|manifestación|construcción|conservación)\b',head) and 'event' in senses:
+            return None,'event or place','unknown'
+
         if re.search(r'\b(?:mobile|portatif|portable|de poche)\b',fr):
             return 'portable','portable qualifier','supported'
         if re.match(r'^(magazine|journal|brochure|dépliant|livre|manuel|cahier de texte)\b',strip_article(fr)):
@@ -125,6 +139,8 @@ def choose(es,fr,obs,method):
     gloss=obs.get('gloss1',{})
     # A cross-language dictionary match can be an archaic or figurative sense.
     # Require independent definition support for weak graph-only decisions.
+    if kind=='body' and ' ' in strip_article(es) and 'body' in gloss and obs.get('ridge2',[[None]])[0][0]=='body':
+        return kind,source,level
     if source in ('ancestor','common ancestor') and kind in ('person','site','body','text'):
         if gloss.get(kind,0)<.40 or gloss.get('other',0)>gloss.get(kind,0)+.04:
             return None,'competing definition','unknown'
@@ -152,6 +168,8 @@ def infer(card,obs,method='hybrid'):
         kind,source,level=None,'check bilingual sense','unknown'
     if family=='noun' and ('comment dire' in fr or '?' in fr):
         kind,source,level=None,'metalinguistic prompt','unknown'
+    if family=='noun' and (',' in fr or ' ou ' in fr):
+        kind,source,level=None,'multiple translations','unknown'
     if family=='unknown':
         kind,level = None,'unknown'
     positive = set(TYPES.get(kind,'').split())
@@ -179,7 +197,8 @@ def infer(card,obs,method='hybrid'):
                   'transport':{'travel':.9},'edible':{'hunger':.85},'animal':{'wildlife':.95},
                   'text':{'read':.8}}
         rank.update(boosts.get(kind,{}))
-    return bind(dict(key=card['key'],es=card['es'],fr=card['fr'],family=family,kind=kind,
+    options=['edible','topical'] if source=='clarify application or food' else []
+    return bind(dict(clarify=options,key=card['key'],es=card['es'],fr=card['fr'],family=family,kind=kind,
                 features=features,roles=roles,rank=rank,source=source+'@'+VERSION,
                 status=confidence(kind,level),reliability=level,
                 limits='literal draft only, never credit or reject',evidence=obs))
@@ -231,3 +250,11 @@ def adjudicate(snapshot, decisions):
         f.setdefault('review',{})[role]=dict(reason=entry['reason'],status='reviewed')
         updated['index'][entry['key']]=bind(f)
     return updated
+
+
+def clarify(f, reading):
+    """Interpret an explicit user/editor choice for this prompt only. No stored credit."""
+    if reading not in f['clarify']:
+        raise ValueError('not a proposed sense')
+    roles={r:True for r in TYPES[reading].split()}
+    return bind(dict(f,kind=reading,roles=roles,clarify=[],status='selected for prompt',reliability='draft'))

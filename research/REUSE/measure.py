@@ -1,14 +1,13 @@
 """Evaluation only. The compiler and task consumer do not import this module."""
 from collections import Counter, defaultdict
-from copy import deepcopy
 import csv
 import hashlib
 import json
 from pathlib import Path
 import sys
-from engine import infer, query, build, TYPES, HERE
+from engine import infer, build, HERE
 from frames import bind, FRAMES
-from tasks import request, emit, pack, paint
+from tasks import request, emit
 
 def digest(card):
     return hashlib.sha256((card['es']+'\t'+card['fr']).encode()).hexdigest()[:16]

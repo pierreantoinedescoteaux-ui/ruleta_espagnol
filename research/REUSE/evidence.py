@@ -1,11 +1,9 @@
 """Generate public depth observations and representative, inspectable claims."""
 from pathlib import Path
-from collections import Counter
 import json
-import re
 import sys
 from counts import draft
-from engine import HERE, infer, build
+from engine import HERE, infer
 from language import analyze, direct
 from tasks import emit
 
@@ -20,6 +18,12 @@ def assertion(c):
     fs=c['features']
     if k in ('verb','activity') and fs.get('yo'):
         return 'verb morphology',f"{sense} → {fs['lemma']} · yo {fs['yo']} (base only)"
+    if k=='subject':
+        return 'agreement',f"{sense} → {es} {fs['example']} · present"
+    if k=='conjugated':
+        return 'verb morphology',f"{sense} → {fs['lemma']} · yo · {fs['tense']}"
+    if k=='question' and 'answerType' in fs:
+        return 'reply slot',f"{sense} → response slot · {fs['answerType']}"
     if k=='derivation':
         return 'derivation',f"{fs['lemma']} → {es} · {fs['stem']} + {fs['suffix']}"
     if k=='property':

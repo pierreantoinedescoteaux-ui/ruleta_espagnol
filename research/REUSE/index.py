@@ -3,10 +3,9 @@ import argparse
 import json
 from pathlib import Path
 import resource
-import sys
 from time import perf_counter, process_time
 from engine import build, diagnostic, query
-from tasks import emit, pack
+from tasks import emit
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

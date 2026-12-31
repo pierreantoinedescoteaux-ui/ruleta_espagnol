@@ -2,7 +2,6 @@
 import json
 import sys
 from pathlib import Path
-from collections import Counter
 from measure import digest, evaluate
 from tasks import emit
 from signals import strip_article,clean

@@ -3,12 +3,10 @@ from copy import deepcopy
 from pathlib import Path
 import json
 import sys
-from engine import *
+from engine import build, adjudicate, diagnostic, analyze, clarify
 from language import direct
 from parts import join,reason
 from tasks import emit,request,pack,paint,transfer
-from inspect_batch import fresh
-from measure import digest
 
 
 def verify(rows,state):
@@ -79,6 +77,10 @@ def verify(rows,state):
     assert 'pain' not in get('el guion')['edges']
     assert 'drink' not in get('el waterpolo')['edges']
     assert 'ride' not in get('la entrada del metro')['edges']
+    if any(r["stage"]==63 for r in rows):
+        cream=get("la crema")
+        assert not cream["edges"] and "eat" in clarify(cream,"edible")["edges"]
+        assert "wear" in clarify(cream,"topical")["edges"] and not cream["edges"]
     return intro
 
 def joins(rows,state,stage):

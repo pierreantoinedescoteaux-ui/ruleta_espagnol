@@ -6,6 +6,7 @@ import json
 import re
 import subprocess
 from parts import patterns
+from derivation import grammatical
 from signals import ART, clean, DATA
 
 @lru_cache(None)
@@ -15,7 +16,7 @@ def resources():
     forms = data['forms']
     inverse = defaultdict(set)
     for root,variants in forms.items():
-        for v in variants:
+        for v in variants[:3]:
             if v:
                 inverse[v].add(root)
     return forms,inverse,data['pos']
@@ -106,7 +107,7 @@ def language(es,fr):
     first,*tail = es.split()
     root = first.removesuffix('se')
     features = noun_parts(es,fr)
-    part=patterns(es,fr,forms)
+    part=patterns(es,fr,forms) or grammatical(es,fr,forms)
     if part:
         return part
     if re.fullmatch(SPAN,es):
@@ -123,9 +124,11 @@ def language(es,fr):
         reflex = first!=root
         features.update(lemma=root,attached='se' if reflex else None,
                         yo=forms.get(root,[None])[0],tail=' '.join(tail))
-        if (first in REFLEX or first in FREE or tail and
+        if (first in REFLEX or first in FREE or
+            (reflex and re.match('^(se |s’)',fr) and not tail) or
+            tail and
             (tail[0] in 'un una el la los las al en por de con a'.split() and len(tail)>1 or 'n' in pos.get(tail[0],[]))) and (
-            not re.search(r'[/();…]|\b(?:algo|alguien|alguien|usted|ustedes|tu|tus)\b',es+' '+fr)
+            root not in ('situar','recibir','cometer') and not re.search(r'[/();…]|\b(?:algo|alguien|alguien|usted|ustedes|tu|tus)\b',es+' '+fr)
             and es.split()[-1] not in 'a de por para en con que'.split()
             and re.match(r"^(?:se |s’)?\w+(?:er|re|ir|oir)\b",fr)):
             return 'activity',features

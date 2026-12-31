@@ -16,6 +16,7 @@ FRAMES = {
     'pain':('anatomy','me duele','j’ai mal','sigue el dolor','la douleur continue','necesito descansar','je dois me reposer'),
 }
 SPECIAL = {
+    ('topical','wear'):('skin-care','tengo tiempo','j’ai le temps','quiero cuidarme','je veux prendre soin de moi'),
     ('warm','wear'):('insulation','hace frío','il fait froid','quiero abrigarme','je veux rester au chaud'),
     ('boots','wear'):('foot-cover','mañana llueve','demain il pleut','quiero protegerme los pies','je veux protéger mes pieds'),
     ('rainGear','carry'):('shelter','mañana llueve','demain il pleut','no quiero mojarme','je ne veux pas me mouiller'),

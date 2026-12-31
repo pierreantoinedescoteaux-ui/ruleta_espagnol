@@ -11,7 +11,7 @@ for (const v of VERBS) verbs.set(v.inf,v)
 const forms = {}
 for (const [inf, v] of verbs) {
   const pres = conjugate(v,'pres')
-  forms[inf] = [pres[0],pres[2],conjugate(v,'pret')[0]]
+  forms[inf] = [pres[0],pres[2],conjugate(v,'pret')[0],...['impf','fut','cond'].map(t=>conjugate(v,t)[0])]
 }
 const pos = {}
 for (const [word,,code] of entries) {

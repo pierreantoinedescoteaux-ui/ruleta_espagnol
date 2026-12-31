@@ -6,7 +6,7 @@
     "wearable": false
   },
   "card": {
-    "food": null
+    "food": false
   },
   "item": {
     "buys_bread": false,
