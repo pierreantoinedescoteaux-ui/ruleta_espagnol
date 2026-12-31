@@ -1,5 +1,17 @@
 # TUTOR transfer A · engineering handoff
 
+
+## Horizon • before testing · R270/274/277/279
+
+**Partial.** Isolated continuation from fresh 930aef42650fbf4f6c2f3815f09908f5a47fb6be, preserving the existing linear TUTOR work through 1f93787. This experiment lives in [horizon](horizon/). Earlier catalog exposure includes REUSE and both previous reserves. Reproduce 5→20→51→57→63 with fixed inputs and use genuinely new histories and independent challenges after each freeze. No app or sibling edits.
+
+**Work backwards.** A learner with a year of unfinished reviews should still acquire and independently reuse a new decision in a different intention, including after an interruption. Need stable identities, displayed spans, actual observed responses, dates, unmet needs, return address and a short record of which changed uses were genuinely attempted. A seven-day public follow-up alone cannot rule out starvation or prompted recall. The costly part may be serving the backlog, even with perfect data. Try eliminating separate reviews by selecting a real reply that checks multiple overdue decisions together. Compare the inherited queue and an independent allocation method under identical workloads. Count due decisions actually tested, delays (including unfinished waits), first use, introduction, false transfer, immediate repairs, missing inputs and edited exceptions. Target no unit scheduling edits, ≤10 new review judgments/100 usable results versus checking all, estimated 5/15/60 s each. Test zero paid calls, p95 decision <50 ms and synthetic save <5 MB on this host. These are hypotheses.
+
+* If B/COURSE supplies a stable path with prerequisites, D can choose among taught items and next lessons per turn. Change if new study, fragile learners or late units starve in matched months. Preserve small controlled tasks and shorten the planning horizon if necessary.
+* If C/COMPOSE supplies scoped tasks, disclosures and observations, D can combine retrieval at one response per bundle. Change on a single invented gain or false penalty, isolate a decision when uncertain. Run the real adapter, adverse evidence and independent review. If A/REUSE supplies scoped relations, vary the situation by indexed lookup. Compare frozen 230fc70/f1958f2, inferred, misleading and missing separately before refreshed exports. Fall back to a narrower task. Oddness alone is neutral.
+* If G can restore synthetic state at bounded cost, F can resume focus and the ordered path. Disprove by round trips, abandonment, correction or duplicate effects. No E credit. Simulated time, forgetting, interference and learning gains remain hypotheses.
+
+First run `sh research/TUTOR/verify-transfer.sh`, then challenge the largest uncovered learner need. Compare equal time and turn budgets. Freeze, review independently, repair, rerun unseen materials and check a clean export. Evidence and next commands in the linked folder as measured.
 **Current result.** Demonstrated for the bounded offline tutor on synthetic histories. See [results and limitations](RESULTS-A.md) and [clean reproduction](REPLAY-A.md). Use `sh research/TUTOR/verify-transfer.sh` or `node research/TUTOR/play.mjs /tmp/ruleta-fictif.json 63 research/TUTOR/workshop.jsonl` at the repository root. Earlier partial checkpoints and the pre-test predictions below are chronological.
 
 ## Before testing · 1698487
