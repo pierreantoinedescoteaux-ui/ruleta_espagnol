@@ -1,6 +1,6 @@
 // Pure request selection over a synthetic event projection. No transcripts or app writes.
 export function start(options={}){
-  return {v:1,options,log:[],seen:{},memory:Object.create(null),turn:0,bookmark:0,
+  return {v:1,options,exposure:Object.create(null),log:[],seen:{},memory:Object.create(null),turn:0,bookmark:0,
     scores:[],lastNew:-10,lastDue:0,lastRepair:0,lastChallenge:0}
 }
 export function focus(s,targets,label='focus'){
@@ -40,7 +40,7 @@ function project(s,e){
     const m=s.memory[k]??={hits:0,misses:0,streak:0,attempts:0,used:[],due:day+1}
     const hit=credit.includes(k), miss=penalty.includes(k), aided=shown.includes(k)
     const issue=pending.find(p=>p[0]===k)?.[1]
-    if(aided)m.shownDay=day
+    if(aided){m.shownDay=day;s.exposure[k]=Math.max(day,s.exposure[k]??0)}
     if(e.new)m.taught=true
     if(e.diagnostic?.includes(k))m.diagnostic=true
     if(hit)delete m.diagnostic
@@ -79,7 +79,9 @@ function project(s,e){
   if(e.returnTo)s.follow={kind:'return',...e.returnTo}
   else if(e.lane!=='return'){
     const k=penalty[0]??e.diagnostic?.[0]??pending[0]?.[0]??shown[0]??(!credit.length?target:null)
-    if(k&&e.format==='reply'){
+    if(k&&e.format==='reply'&&!penalty.length&&!pending.length&&!credit.length&&!shown.length){
+      s.follow={kind:'clarify',key:target,context,object:e.object}
+    }else if(k&&e.format==='reply'){
       s.follow={kind:'contrast',key:k,goal:target,context,object:e.object}
     }else if(k&&e.new)s.follow={kind:'fade',key:k}
   }
@@ -89,9 +91,9 @@ export function submit(s,t,o,id,day){
   if(s.focus&&s.focus.targets[0]!==t.target)return
   // Mask any same-day echo. A later corrected interpretation cannot remove help.
   const supplied=unique([...(t.supplied??[]),...(o.help??[]),
-    ...t.skills.filter(k=>s.memory[k]?.shownDay===day)])
+    ...t.skills.filter(k=>s.exposure[k]===day)])
   const diagnostic=supplied.filter(k=>t.skills.includes(k)&&o.evidence?.[k]==='miss')
-  const e={id,day,diagnostic,endFocus:s.focus?.targets.length===1,target:t.target,scope:t.scope??'guided',context:t.context,object:t.object,
+  const e={id,day,diagnostic,focusBefore:s.focus?structuredClone(s.focus):undefined,endFocus:s.focus?.targets.length===1,target:t.target,scope:t.scope??'guided',context:t.context,object:t.object,
     format:t.format,production:['reply','sentence'].includes(t.format),lane:t.lane,
     returnTo:t.returnTo,new:t.new,position:t.position,message:o.message,delay:o.delay,
     skills:t.skills,supplied,...result({...t,supplied},o)}
@@ -103,16 +105,33 @@ export function restore(json){
   if(raw.v!==1||!Array.isArray(raw.log))throw Error('Version de profil inconnue')
   const s=start(raw.options)
   for(const e of raw.log)if(!s.seen['#'+e.id])project(s,e)
+  for(const [k,d] of Object.entries(raw.exposure??{}))s.exposure[k]=Math.max(d,s.exposure[k]??0)
   s.focus=raw.focus
   return s
 }
-export const save=s=>JSON.stringify({v:s.v,options:s.options,log:s.log,focus:s.focus})
+export const save=s=>JSON.stringify({v:s.v,options:s.options,log:s.log,focus:s.focus,exposure:s.exposure})
 export function revise(s,id,observation){
   const raw=JSON.parse(save(s))
   const i=raw.log.findIndex(e=>e.id===id)
   if(i<0)return s
-  if(observation)Object.assign(raw.log[i],result(raw.log[i],observation),{message:observation.message})
-  else raw.log.splice(i,1)
+  if(observation){
+    const event=raw.log[i]
+    event.supplied=unique([...event.supplied,...event.shown,...observation.help??[]])
+    Object.assign(event,result(event,observation),{message:observation.message,diagnostic:[]})
+    // Reproject subsequent same-day echoes if a correction adds a disclosure.
+    for(const later of raw.log.slice(i+1)){
+      if(later.day!==event.day)break
+      const masked=later.skills.filter(k=>event.shown.includes(k))
+      later.shown=unique([...later.shown,...masked])
+      later.supplied=unique([...later.supplied,...masked])
+      for(const field of ['credit','penalty'])later[field]=later[field].filter(k=>!masked.includes(k))
+      later.pending=later.pending.filter(([k])=>!masked.includes(k))
+    }
+  }
+  else {
+    if(i===raw.log.length-1&&raw.log[i].focusBefore)raw.focus=raw.log[i].focusBefore
+    raw.log.splice(i,1)
+  }
   return restore(JSON.stringify(raw))
 }
 
@@ -133,7 +152,7 @@ export function request(bank,s,k,lane,day,{hard=false,soft=false,links}={}){
     const near=links?.get(k)
     const related=near&&near!==k&&bank.byKey.has(near)&&s.memory[near]?.hits
     return decorate(basic,lane,related?'Compare avec un acquis.':'Nouvelle étape du parcours.',
-      {new:true,model:[tip,basic.cue,basic.models[0],row.example].filter(Boolean).join(' · '),
+      {new:true,model:[tip,basic.cue.replace('___',basic.models[0]),basic.format==='gap'?'':basic.models[0],row.example].filter(Boolean).join(' · '),
        bridge:related?near:undefined,supplied:[k],help:[k]})
   }
   const offer=m.struggle>=2&&s.options.help!=='off'
@@ -150,7 +169,7 @@ export function request(bank,s,k,lane,day,{hard=false,soft=false,links}={}){
   if(advanced&&candidates.length){
     const novel=candidates.filter(t=>!m.used.includes(t.context))
     let t=changed(novel.length?novel:candidates,m)
-    if(lane==='transfer'||t.open&&m.hits||t.fact&&m.productionDay!=null&&day-m.lastDay>=7){
+    if(lane!=='focus'&&(lane==='transfer'||t.open&&m.hits||t.fact&&m.productionDay!=null&&day-m.lastDay>=7)){
       if(t.format==='reply')t={...t,open:true,cue:'Réponds librement. Donne une raison si possible.'}
     }
     return decorate(t,lane,'Réutilise ce que tu connais dans une situation.',extra)
@@ -170,11 +189,12 @@ export function next(bank,s,day,options={}){
   let i=0
   while(i<path.length&&(!byKey.has(path[i])||s.memory[path[i]]?.taught||s.memory[path[i]]?.hits))i++
   const fresh=()=>i<path.length?{...request(bank,s,path[i],'new',day,options),position:i}:undefined
-  if(s.resume&&i<path.length)return fresh()
+  if(s.resume&&!s.follow&&i<path.length)return fresh()
   const f=s.follow
   if(f&&byKey.has(f.key)){
-    if(f.kind==='return'){
+    if(f.kind==='return'||f.kind==='clarify'){
       const r=byKey.get(f.key).full.find(t=>t.context===f.context&&t.object===f.object)
+      if(r&&f.kind==='clarify')return decorate(r,'return','Je ne peux pas vérifier cette réponse. Reformule ou passe.')
       if(r)return decorate(r,'return','Reprends la conversation.')
     }else{
       const q=request(bank,s,f.key,f.kind,day,options)

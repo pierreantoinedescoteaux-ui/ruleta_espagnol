@@ -58,7 +58,12 @@ const contrasts={
 }
 
 function gap(k,[context,cue,answer,wrong]){
-  return task(k,context,cue,answer,{format:'gap',variants:wrong?
+  const models=[answer]
+  if(cue.includes('___')){
+    const line=cue.slice(cue.indexOf('. ')+2).replace('___',answer)
+    if(k==='pronoun')models.push(line,line.replace(/^(me|te) (voy|vas) a poner /,'$2 a poner$1 '))
+  }
+  return task(k,context,cue,answer,{format:'gap',models,variants:wrong?
     [{text:wrong,message:'unknown',evidence:{[k]:'miss'}}]:[]})
 }
 
@@ -82,11 +87,14 @@ export function exchange([es,fr,g,h,role],context,open=false){
   const p=g[1]==='p', plural=h[1]==='p', fem=h[0]==='f'
   const tail=(g[0]==='f'?'a':'o')+(p?'s':'')
   const end=(fem?'e':'')+(plural?'s':'')
-  const art=es.split(' ')[0],det=fr.split(' ')[0]
-  const [ifEs,ifFr]=({
+  const art=({ms:'el',mp:'los',fs:'la',fp:'las'})[g],det=({ms:'le',mp:'les',fs:'la',fp:'les'})[h]
+  const condition=({
     rain:['llueve','il pleut'],cold:['hace frío','il fait froid'],
     school:['tenemos clase','on a cours'],trip:['salimos','on sort']
-  })[context]??['vamos a la oficina','on va au bureau']
+    ,office:['vamos a la oficina','on va au bureau']
+  })[context]
+  if(!Array.isArray(condition)||!art||!det)return
+  const [ifEs,ifFr]=condition
   const obj=es+' roj'+tail, other=art+' negr'+tail
   const likes='me gusta'+(p?'n':'')+' más que '+other
   const line='Si mañana '+ifEs+', voy a '+a+' '+obj+' que compré ayer porque '+likes+'.'
@@ -100,16 +108,25 @@ export function exchange([es,fr,g,h,role],context,open=false){
   for(const model of models){
     const add=(str,replacement,k,signal,message='unknown')=>{
       const evidence=Object.fromEntries(skills.map(x=>[x,x===k?signal:'independent']))
+      if(signal==='bypassed')evidence.comparison='bypassed'
       variants.push({text:model.replace(str,replacement),message,evidence})
     }
     add(likes,likes.replace(p?'gustan':'gusta',p?'gusta':'gustan'),'number','miss')
     add(obj,es+' roj'+(g[0]==='f'?'o':'a')+(p?'s':''),'color','miss')
-    add(likes,'prefiero '+art+' roj'+tail+' a '+other,'number','bypassed','met')
+    add(likes,'prefiero '+art+' roj'+tail+(art==='el'?' al '+other.slice(3):' a '+other),'number','bypassed','met')
   }
   if(role==='wear')variants.push({text:line.replace('ponerme','poner'),message:'unknown',
     evidence:{number:'independent',color:'independent',pronoun:'probe'}})
-  // The question avoids giving the target clitic or the plan construction.
-  const opening='¿Qué harás si mañana '+ifEs+'?'
+  // Elicit the condition without saying it in Spanish.
+  const opening=role==='wear'?'¿Qué ropa elegirás para mañana?':role==='carry'?'¿Qué necesitas para salir?':'¿Qué materiales necesitas?'
+  for(const line of [...models]){
+    const moved=line.replace('Si mañana '+ifEs,'Si '+ifEs+' mañana')
+    models.push(moved)
+    for(const version of [line,moved]){
+      const paraphrase=version.replace('voy a ','pienso ').replace(' porque ',' pues ')
+      variants.push({text:paraphrase,message:'met',evidence:Object.fromEntries(skills.map(k=>[k,k==='plan'?'bypassed':'independent']))})
+    }
+  }
   return task('number',context,open?'Réponds librement. Explique ton choix.':cue,line,
     {format:'reply',opening,models,skills,variants,open,role,object:es})
 }
