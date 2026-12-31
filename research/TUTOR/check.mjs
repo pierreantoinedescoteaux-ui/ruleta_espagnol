@@ -157,3 +157,35 @@ const recovery=replay('recovery',variants.direct)
 assert.ok(recovery.trace.some(e=>e.day>12 && e.type==='gap' && e.result==='recalled'))
 assert.ok(recovery.daily.some(d=>d.day>12 && d.intake))
 console.log('64 gaps, pace boundaries, recovery, quiet and voluntary support checks passed')
+
+// With an identical history, due order trades fast rechecks for old deadlines.
+const {selectBatch}=await import('../../js/guided-pass.js')
+const sample=blank()
+sample.settings.spins=5
+const pool=cards.slice(0,5)
+for(const c of pool.slice(0,4))recordWord(sample,c,'seen',now-4*86400000)
+recordWord(sample,pool[4],'miss',now-60000)
+for(const reviewOrder of ['miss','due']){
+  const copy=restore(sample)
+  copy.settings.reviewOrder=reviewOrder
+  const selected=selectBatch(copy,{cards:pool},{now,onlyReview:true,random:()=>.3})
+  assert.equal(selected.length,4)
+  assert.equal(selected.includes(pool[4]),reviewOrder==='miss')
+  assert.deepEqual(copy.wordReview,sample.wordReview)
+}
+
+// The same directly observed state permits different requests, never inferred credit.
+const sibling=cards.find(c=>c.es==='la vecina')
+const neighbor={app:blank(),history:{'el vecino':[{result:'recalled'}],'la vecina':[{result:'seen'}]}}
+recordWord(neighbor.app,sibling,'seen',now)
+const snapshot=reload(neighbor)
+assert.equal(request(neighbor,sibling,variants.direct).type,'recall')
+assert.equal(request(neighbor,sibling,variants.related).type,'full')
+assert.equal(request(neighbor,sibling,variants.related,true).type,'recall')
+assert.deepEqual(neighbor,snapshot)
+const taxi=replay('beginner',variants.direct).trace.filter(e=>e.target==='el taxi')
+for(const frame of [0,1]){
+  const miss=taxi.find(t=>t.frame===frame && t.result==='miss')
+  assert.ok(miss && taxi.some(t=>t.frame===frame && t.day>miss.day && t.result==='recalled'))
+}
+console.log('Matched queue, scoped relationship and both taxi contexts passed')

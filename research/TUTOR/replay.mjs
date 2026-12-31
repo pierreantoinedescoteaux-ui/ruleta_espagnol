@@ -1,6 +1,7 @@
 // Synthetic, one batch per active UTC date. No app storage or real learner data.
 import assert from 'node:assert/strict'
 import {uniqueCards} from '../../js/catalog.js'
+import {keyFor} from '../../js/stars.js'
 import {selectBatch} from '../../js/guided-pass.js'
 import {reviewFormat} from '../../js/adaptive-review.js'
 import {recordWord, reviewDate, validReviews, validEvidence} from '../../js/review.js'
@@ -47,8 +48,8 @@ function script(profile,index,attempt,seed,afterBreak,day){
   const rng=randomFrom(seed+index*31841+attempt*97003)
   rng()
   const roll=rng()
-  const chance=profile==='beginner'?(attempt===1?.45:.72):
-    profile==='returning' && afterBreak?.35:.88
+  const chance=profile==='beginner' ? (attempt===1 ? .45 : .72):
+    profile==='returning' && afterBreak ? .35 : .88
   return roll<chance?'recalled':roll<chance+.10?'help':'miss'
 }
 export function pace(samples,policy,band='60-80'){
@@ -140,7 +141,9 @@ export function apply(s,id,day,c,policy,profile,seed,manual,now){
     script(profile,cards.indexOf(c),attempt,seed,day-prior.at(-1).day>7,day)
   const independent=!support && result!=='help'
   const unseen=!prior.some(e=>e.frame===q.frame)
-  const event={id,day,scope:manual?'travel':'path',bookmark:s.bookmark,target:c.es,
+  const event={id,day,scope:manual?'travel':'path',bookmark:s.bookmark,target:c.es,key:keyFor(c),
+    selection:manual?'chosen travel review':fresh?'next in course':late===null?'early practice':
+      policy.order==='due'?'due, oldest first':'due, mistakes first',
     type,reason,help,support,cue,answer,supplied:result==='help'?[...q.supplied,answer]:q.supplied,
     result,independent,late,frame:q.frame,
     transfer:type==='full' && independent && unseen && late!==null &&
@@ -180,8 +183,11 @@ export function replay(profile,policy,{seed=71,size=6,breakDays=10,days=28,focus
     const plan=batch(s,policy,now,size-chosen.length,random,chosen)
     // A new session can start with yesterday's final prompt. Rotate within the
     // selected reviews only, never reorder the curriculum or a manual selection.
-    if(policy.pace!=='app' && plan[0]?.es===trace.at(-1)?.target && plan.length>1){
-      plan.push(plan.shift())
+    const repeatsPair=plan.length>=3 && plan[0].es===trace.at(-2)?.target &&
+      plan[1].es===trace.at(-1)?.target
+    if(policy.pace!=='app' && plan.length>1){
+      if(plan[0].es===trace.at(-1)?.target)plan.push(plan.shift())
+      else if(repeatsPair)plan.push(...plan.splice(0,2))
     }
     const rows=plan.map(c=>submit(c,false))
     if(rows.length)s.score=Math.round(100*rows.filter(e=>['seen','recalled'].includes(e.result)).length/rows.length)
@@ -213,6 +219,9 @@ export function replay(profile,policy,{seed=71,size=6,breakDays=10,days=28,focus
   const offers=trace.filter(e=>e.help)
   const retries=offers.map(e=>trace.find(x=>x.target===e.target && x.day>e.day)).filter(Boolean)
   if(!policy.decline)assert.ok(retries.every(e=>e.type==='gap'))
+  const misses=trace.filter(e=>e.result==='miss')
+  const retryWithinTwo=misses.filter(e=>trace.some(x=>x.target===e.target &&
+    x.day>e.day && x.day<=e.day+2))
   const metrics={profile,slots:daily.length*size,used:trace.length,introduced,
     finish:daily.find(d=>d.next==='end')?.day??'-',starvation,
     due:total('due'),skipped:total('skipped'),longestWait,
@@ -222,6 +231,7 @@ export function replay(profile,policy,{seed=71,size=6,breakDays=10,days=28,focus
     transfer:count(e=>e.transfer),passed:count(e=>e.transfer && e.result==='recalled'),
     retries:retries.length,unaided:retries.filter(e=>e.independent).length,
     nextDay:retries.filter(e=>offers.some(o=>o.target===e.target && o.day===e.day-1)).length,
+    misses:misses.length,retryWithinTwo:retryWithinTwo.length,
     offers:count(e=>e.help),probes:count(e=>e.reason.startsWith('probe')),
     untouched:Object.values(s.history).filter(h=>!h.some(e=>e.independent)).length}
   return {metrics,daily,trace}
