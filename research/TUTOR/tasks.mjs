@@ -5,26 +5,8 @@ import {slot} from '../../js/word-cue.js'
 import {VERBS} from '../../js/verbs.js'
 import {conjugate} from '../../js/conjugate.js'
 
-export const norm=s=>s.normalize('NFC').toLowerCase().replace(/[¡!¿?.,…"]/gu,' ').trim().replace(/\s+/g,' ')
-export function task(target,context,cue,model,extra={}){
-  return {target,context,cue,models:[model],skills:[target],format:'recall',supplied:[],...extra}
-}
-export function observe(t,answer,help=[]){
-  const same=x=>norm(x)===norm(answer)
-  const evidence={}
-  let message='unknown'
-  if(t.models.some(same)){
-    message='met'
-    for(const k of t.skills)evidence[k]='independent'
-  }else{
-    const alt=t.variants?.find(v=>same(v.text))
-    if(alt){
-      message=alt.message
-      Object.assign(evidence,alt.evidence)
-    }
-  }
-  return {evidence,message,help,basis:'finite'}
-}
+import {norm,task} from './contract.mjs'
+export {norm,task,observe} from './contract.mjs'
 
 const guidance={
   number:'Ce qui plaît commande le verbe. Une chose, gusta. Plusieurs, gustan.',
@@ -164,7 +146,9 @@ function grammar(k,replies){
 
 export function word(c,fact){
   const {key,es,fr,topics}=c
-  const basic=task(key,topics[0]+' · lexique','Dis en espagnol « '+fr+' ».',es)
+  const identical=norm(fr)===norm(es)||norm(fr).startsWith(norm(es)+' (')
+  const basic=task(key,topics[0]+' · lexique','Dis en espagnol « '+fr+' ».',es,
+    identical?{supplied:[key]}:{})
   const gaps=[],full=conversations(c,fact)
   const examples=[[c.example,c.translation],...c.moreExamples??[]]
   for(const [i,[example,translation]] of examples.entries()){
@@ -172,13 +156,22 @@ export function word(c,fact){
     const part=slot({...c,example,translation},i)
     if(!part)continue
     const {before,answer,after}=part
-    if(norm(before+' '+after).includes(norm(answer))||!norm(answer))continue
+    const contains=(text,span)=>(' '+norm(text).replace(/[«»]/g,' ')+' ').replace(/ +/g,' ').includes(' '+norm(span)+' ')
+    if(contains(before+' '+after,answer)||!norm(answer)||contains(translation,answer)||contains(translation,es))continue
     const context=topics[0]+' · '+translation
     const cue=translation+' · '+before+'___'+after
     gaps.push(task(key,context,cue,answer,{format:'gap',models:[answer,example]}))
     full.push(task(key,context,translation,example,{format:'sentence'}))
   }
-  return {key,basic,full,gaps,tip:c.tip??'Retiens le sens dans cette situation.',
+  // If the translation prints the target, elicit it from a Spanish sentence
+  // alone. The task checks contextual completion, not unprompted translation.
+  if(identical&&!gaps.length&&c.example&&c.translation){
+    const p=slot(c,0)
+    if(p&&!norm(p.before+' '+p.after).split(' ').includes(norm(p.answer)))
+      gaps.push(task(key,topics[0]+' · contexte','Complète en espagnol. '+p.before+'___'+p.after,p.answer,
+        {format:'gap',models:[p.answer,c.example]}))
+  }
+  return {key,basic:identical&&gaps.length?gaps[0]:basic,full,gaps,tip:c.tip??'Retiens le sens dans cette situation.',
     example:c.example&&c.translation?c.translation+' → '+c.example:'',type:c.pos||'lexique',card:c}
 }
 
@@ -212,5 +205,22 @@ export function course(cards=[],extras=[],discover=infer){
     if(i%5===0&&forms[i/5])path.push(forms[i/5].key)
   }
   for(const e of [...forms,...extras])if(!path.includes(e.key))path.push(e.key)
+  // Ambiguous translations should not silently turn synonyms into errors.
+  // Prefer the catalog's situated cue on both sides of each collision.
+  const labels=new Map()
+  for(const entry of byKey.values())if(entry.card){
+    for(const t of entry.full){
+      const label=norm(t.cue)
+      if(!labels.has(label))labels.set(label,[])
+      labels.get(label).push([entry,t])
+    }
+  }
+  for(const matches of labels.values())if(matches.length>1){
+    for(const [entry,t] of matches){
+      if(t.fact)entry.full=entry.full.filter(x=>x!==t)
+      else if(entry.full.length>1)entry.full.push(...entry.full.splice(entry.full.indexOf(t),1))
+      else if(entry.gaps.length)entry.full=[entry.gaps[0]]
+    }
+  }
   return {byKey,path,replies}
 }

@@ -18,7 +18,7 @@ for(const c of cards){
   const {key,stage:batch}=c,topic=c.topics[0]
   const row=bank.byKey.get(key)
   const s=start()
-  for(const k of ['number','plan','gustar-past']){
+  for(const k of ['number','plan','gustar-past','desire']){
     const q=bank.byKey.get(k).basic
     submit(s,q,observe(q,q.models[0]),k,1)
   }
@@ -42,7 +42,7 @@ for(const c of cards){
     for(const k in counts)g[k]+=counts[k]
   const family=combined.format
   const output=[combined.opening,combined.cue].filter(Boolean).join(' ')
-  const reason=!counts.lexical?'unverified span':used.has(norm(output))?'ambiguous repeated cue':null
+  const reason=!counts.lexical?'visible target or unverified span':used.has(norm(output))?'ambiguous repeated cue':null
   rows.push(reason?{key,batch,skip:reason}:{key,batch,family,output})
   used.add(norm(output))
   if(reason)reasons[reason]=(reasons[reason]??0)+1

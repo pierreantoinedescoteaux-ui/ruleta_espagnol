@@ -1,3 +1,4 @@
+import {combine,column} from './conversation.mjs'
 // Pure request selection over a synthetic event projection. No transcripts or app writes.
 export function start(options={}){
   return {v:1,options,exposure:Object.create(null),log:[],seen:{},memory:Object.create(null),turn:0,bookmark:0,
@@ -82,7 +83,7 @@ function project(s,e){
     if(k&&e.format==='reply'&&!penalty.length&&!pending.length&&!credit.length&&!shown.length){
       s.follow={kind:'clarify',key:target,context,object:e.object}
     }else if(k&&e.format==='reply'){
-      s.follow={kind:'contrast',key:k,goal:target,context,object:e.object}
+      s.follow={kind:'contrast',key:k,goal:target,context,object:e.object,other:e.other}
     }else if(k&&e.new)s.follow={kind:'fade',key:k}
   }
 }
@@ -93,7 +94,7 @@ export function submit(s,t,o,id,day){
   const supplied=unique([...(t.supplied??[]),...(o.help??[]),
     ...t.skills.filter(k=>s.exposure[k]===day)])
   const diagnostic=supplied.filter(k=>t.skills.includes(k)&&o.evidence?.[k]==='miss')
-  const e={id,day,diagnostic,focusBefore:s.focus?structuredClone(s.focus):undefined,endFocus:s.focus?.targets.length===1,target:t.target,scope:t.scope??'guided',context:t.context,object:t.object,
+  const e={id,day,diagnostic,focusBefore:s.focus?structuredClone(s.focus):undefined,endFocus:s.focus?.targets.length===1,target:t.target,scope:t.scope??'guided',context:t.context,object:t.object,other:t.other,
     format:t.format,production:['reply','sentence'].includes(t.format),lane:t.lane,
     returnTo:t.returnTo,new:t.new,position:t.position,message:o.message,delay:o.delay,
     skills:t.skills,supplied,...result({...t,supplied},o)}
@@ -163,6 +164,10 @@ export function request(bank,s,k,lane,day,{hard=false,soft=false,links}={}){
       m.issue==='bypassed'?'Message compris. Essaie la tournure.':'Isole la difficulté avec un autre exemple.',extra)
   }
   if(lane==='fade')return decorate(gap,lane,'Essaie sans le modèle.',extra)
+  if(lane==='transfer'){
+    const composed=combine(bank,s,k,day)
+    if(composed)return decorate(composed,lane,'Relie deux sujets que tu as déjà utilisés.')
+  }
   const ready=t=>t.skills.every(x=>x===k||s.memory[x]?.hits)
   const candidates=full.filter(ready)
   const advanced=hard||lane==='transfer'||(m.hits&&(!m.issue||lane==='due'&&m.struggle<2))
@@ -193,12 +198,12 @@ export function next(bank,s,day,options={}){
   const f=s.follow
   if(f&&byKey.has(f.key)){
     if(f.kind==='return'||f.kind==='clarify'){
-      const r=byKey.get(f.key).full.find(t=>t.context===f.context&&t.object===f.object)
+      const r=f.other?column(bank,f.key,f.other):byKey.get(f.key).full.find(t=>t.context===f.context&&t.object===f.object)
       if(r&&f.kind==='clarify')return decorate(r,'return','Je ne peux pas vérifier cette réponse. Reformule ou passe.')
       if(r)return decorate(r,'return','Reprends la conversation.')
     }else{
       const q=request(bank,s,f.key,f.kind,day,options)
-      if(f.goal)q.returnTo={key:f.goal,context:f.context,object:f.object}
+      if(f.goal)q.returnTo={key:f.goal,context:f.context,object:f.object,other:f.other}
       return q
     }
   }

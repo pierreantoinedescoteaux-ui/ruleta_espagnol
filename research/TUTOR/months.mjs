@@ -9,7 +9,7 @@ process.env.TZ='UTC'
 const [stage,seedArg,file,mode='quick',folder]=process.argv.slice(2)
 const seed=+seedArg, cards=catalog(stage),bank=course(cards), {path,byKey}=bank
 const fsrs=folder?await fsrsClock(folder):null
-const policies=['app','split','fixed','adaptive','reserve',...(fsrs?['fsrs','combined']:[])]
+const policies=process.env.POLICIES?.split(',')??['app','split','fixed','adaptive','reserve',...(fsrs?['fsrs','combined']:[])]
 const percentile=(xs,p)=>xs.sort((a,b)=>a-b)[Math.floor((xs.length-1)*p)]??0
 const round=x=>Math.round(x*1000)/1000
 function replay(profile,world,policy,budget){
@@ -19,7 +19,7 @@ function replay(profile,world,policy,budget){
   const clock=['fsrs','combined'].includes(policy)?fsrs():null
   const late=profile==='late',limit=profile==='low'?4:12
   const stats={profile,world,policy,budget,turns:0,new:0,seconds:0,miss:0,prompt:0,delayed:0,transfer:0,
-    help:0,repeats:0,abab:0,wrongCredit:0,scopeErrors:0,replies:0,multi:0,active:0,never:0}
+    help:0,columns:0,repeats:0,abab:0,wrongCredit:0,scopeErrors:0,replies:0,multi:0,active:0,never:0}
   const lat=[],wait=[],waiting=new Map(),last=[],missed=new Map(),events=[],byType={},months=[]
   const initial=late?Math.max(0,path.length-100):0
   for(let i=0;i<initial;i++){
@@ -43,7 +43,7 @@ function replay(profile,world,policy,budget){
       const q=!chosen&&app?app.pick(s,day):next(bank,s,day,{fixed:policy==='fixed',policy:policy==='combined'?'reserve':policy})
       lat.push(performance.now()-at)
       if(!q)break
-      const cost=q.new?12:q.format==='reply'?24:q.format==='sentence'?20:q.format==='recognition'?6:9
+      const cost=q.context==='chronique'?40:q.new?12:q.format==='reply'?24:q.format==='sentence'?20:q.format==='recognition'?6:9
       if(budget==='time'&&seconds+cost>limit*12)break
       const k=q.target,m=s.memory[k],prev=m?.transfers??0
       if(chosen&&q.tense!=='pret')stats.scopeErrors++
@@ -51,13 +51,15 @@ function replay(profile,world,policy,budget){
       const o=user.answer(q,day)
       if(o.help.length)stats.help++
       if(q.format==='reply')stats.replies++
+      if(q.context==='chronique')stats.columns++
       if(q.skills.length>=3)stats.multi++
-      if(m?.productionDay!=null&&day-m.lastDay>=7&&!m.used.includes(q.context)&&
-        ['reply','sentence'].includes(q.format)&&!o.help.length)stats.delayed++
+      const delayed=m?.productionDay!=null&&day-m.lastDay>=7&&!m.used.includes(q.context)&&
+        ['reply','sentence'].includes(q.format)&&!o.help.includes(k)
+      if(delayed)stats.delayed++
       const e=submit(s,q,o,'answer'+seq++,day)
       if(!e)throw Error('uncommitted attempt')
       if(e.credit.some(x=>o.evidence[x]!=='independent'||o.help.includes(x)))stats.wrongCredit++
-      if((s.memory[k].transfers??0)>prev)stats.transfer++
+      if(delayed&&(s.memory[k].transfers??0)>prev)stats.transfer++
       if(clock)clock(e,s)
       if(app)s.memory[k].due=app.record(e)
       for(const x of new Set([k,...e.credit,...e.penalty,...e.shown])){
@@ -93,7 +95,15 @@ function replay(profile,world,policy,budget){
   const touched=s.log.slice(startIndex)
   const reached=new Set(touched.map(e=>e.target))
   const observed=new Set(touched.flatMap(e=>e.credit))
-  return {...stats,active,initial,maxStale,never:path.length-Object.keys(s.memory).length,
+  const byStage={}
+  for(const c of cards){
+    const r=byStage[c.stage]??={available:0,reached:0,unaided:0,untouched:0}
+    r.available++
+    if(reached.has(c.key))r.reached++
+    if(observed.has(c.key))r.unaided++
+    if(!s.memory[c.key])r.untouched++
+  }
+  return {...stats,active,initial,byStage,maxStale,never:path.length-Object.keys(s.memory).length,
     reached:reached.size,unaided:observed.size,
     eligible:path.length,probe:user.probe(path,187),wait:[.5,.95,1].map(p=>percentile(wait,p)),
     latency:[.5,.95,.99,1].map(p=>round(percentile(lat,p))),byType,months,events}

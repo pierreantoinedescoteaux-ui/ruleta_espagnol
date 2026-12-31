@@ -1,0 +1,77 @@
+{
+  "revision": "44791f6",
+  "stage": "57",
+  "metrics": {
+    "keys": 142,
+    "lexical": 142,
+    "gap": 141,
+    "sentence": 141,
+    "reply": 53,
+    "open": 53,
+    "permissive": 84,
+    "novel": 136
+  },
+  "topics": [
+    [
+      "À la salle de sport",
+      25,
+      0,
+      0,
+      0
+    ],
+    [
+      "Les adjectifs et les accords",
+      10,
+      0,
+      0,
+      0
+    ],
+    [
+      "Would, could et should",
+      10,
+      0,
+      0,
+      0
+    ],
+    [
+      "Du verbe au nom",
+      9,
+      0,
+      0,
+      0
+    ],
+    [
+      "Relier les idées",
+      10,
+      0,
+      0,
+      0
+    ],
+    [
+      "Écrans et messages",
+      78,
+      53,
+      53,
+      0
+    ]
+  ],
+  "unseenOpen": 53,
+  "raw": [
+    [
+      "coverage.jsonl",
+      "e949212ae37d7acc2c0df781e324f91fa5805861607b021bf8098fe496a0f9c8"
+    ],
+    [
+      "observations.json",
+      "d5d1499a1f19bc1c36d19d4cc5ed4c69c28b5e93a1bc3c6c5bae3fab6b13e5b0"
+    ],
+    [
+      "samples.jsonl",
+      "fd891cfbcc67d5f13f20d910dcd928796d8fe602b0aa07b13e400bf5d4b32f88"
+    ],
+    [
+      "transfer.json",
+      "8e1948e9050793cf5833e20c665ed52ef32fabe9a509f91071c0599cc7316476"
+    ]
+  ]
+}

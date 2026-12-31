@@ -1,0 +1,21 @@
+export const norm=s=>s.normalize('NFC').toLowerCase().replace(/[¡!¿?.,…"]/gu,' ').trim().replace(/\s+/g,' ')
+export function task(target,context,cue,model,extra={}){
+  return {target,context,cue,models:[model],skills:[target],format:'recall',supplied:[],...extra}
+}
+export function observe(t,answer,help=[]){
+  const same=x=>norm(x)===norm(answer)
+  const evidence={}
+  let message='unknown'
+  if(t.models.some(same)){
+    message='met'
+    for(const k of t.skills)evidence[k]='independent'
+  }else{
+    const alt=t.variants?.find(v=>same(v.text))
+    if(alt){
+      message=alt.message
+      Object.assign(evidence,alt.evidence)
+    }
+  }
+  return {evidence,message,help,basis:'finite'}
+}
+
