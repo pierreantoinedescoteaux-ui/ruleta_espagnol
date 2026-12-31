@@ -21,3 +21,7 @@ Checkpoint before opening the reserved splits. Inspecting development parses sho
 ### Holdout · in progress
 
 Minute pairs 9/9 valid, both unsupported cases withheld. Earlier gloss comparison understated Ruleta. forms in js/gloss.js include *oí*, *durmieron*, both *fui*. Add that baseline. The parser missed *guardar → guante* through a shared first-person plural and a wrong noun lemma. Try plural context and a unique analysis, rerun existing cases, then freeze and open fresh. [Extra controls](challenge.json) include the reviewer's self-correction and *vino* plus attachment and accent traps. Keep the split before these revisions distinguishable.
+
+### Fresh transfer · in progress
+
+The glossary plus Apertium recovered the six missing lemmas but lexical clitic labels lose surface agreement (*tráemelas* ends in *las*, despite the lemma *lo*). Raw extraction gave 4 wrong sequences on 18 stress cases. Dropping ACX made no difference. ICU emitted a soft hyphen inside *doscientas*. Keep these failures visible, derive observed suffixes from the original text and remove U+00AD from draft counts. Recheck all splits and [unseen confirmation cases](confirm.json). Limit the parser to authoring evidence. A broad negation filter missed an affirmative second clause and the plural guard still missed *guantes*. No growing exception list.

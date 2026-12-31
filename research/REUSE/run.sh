@@ -29,6 +29,7 @@ else
         fetch spa.acx "$root/apertium-spa.spa.acx" e0e719ded6ad0902fd97734d6fb55e0218acf6ad9b2cfe0dfc2d422ed9a2c461
         python3 -IB convert.py spa.xml spa.dix
         LD_LIBRARY_PATH="$work/lt/usr/lib/x86_64-linux-gnu" lt/usr/bin/lt-comp lr spa.dix spa.bin spa.acx
+        LD_LIBRARY_PATH="$work/lt/usr/lib/x86_64-linux-gnu" lt/usr/bin/lt-comp lr spa.dix strict.bin
         python3 -m venv env
         env/bin/python -m pip install -q --disable-pip-version-check --no-cache-dir --only-binary=:all: --require-hashes -r "$here/requirements.txt"
         touch ready

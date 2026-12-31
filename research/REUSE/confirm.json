@@ -1,0 +1,16 @@
+{
+  "pairs": [
+    ["km",301,"trescientos un kilómetros","trois cent un kilomètres"],
+    ["min",421,"cuatrocientos veintiún minutos","quatre cent vingt et une minutes"],
+    ["min",900,"novecientos minutos","neuf cents minutes"],
+    ["arepa",821,"ochocientas veintiuna arepas","huit cent vingt et une arepas"],
+    ["arepa",999,"novecientas noventa y nueve arepas","neuf cent quatre-vingt-dix-neuf arepas"],
+    ["arepa",true,null,null], ["km",1000,null,null]
+  ],
+  "parts": [
+    ["pásamelos", ["pasar","me","los"]], ["cómpralas", ["comprar","las"]],
+    ["díselo", ["decir","se","lo"]], ["mostrándosela", ["mostrar","se","la"]],
+    ["cántame", ["cantar","me"]], ["comerlas", ["comer","las"]],
+    ["espejo", null], ["cancelo", null], ["damelas", null], ["frumírmela",null]
+  ]
+}

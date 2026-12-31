@@ -9,10 +9,12 @@ const app = file => import(pathToFileURL(process.argv[2]+'/js/'+file+'.js'));
 const {generateScenario, scenariosFor} = await app('scenario-engine');
 const {matchIntent} = await app('exchange-ui');
 const {replyForms} = await app('phrase-variants');
-const {resolveVerb} = await app('verb-roster');
+const {resolveVerb,catalogVerbs} = await app('verb-roster');
 const {conjugate} = await app('conjugate');
 const {exactSenses, translatedForms} = await app('dictionary');
-const {readingGloss} = await app('gloss');
+const {readingGloss,glossForms} = await app('gloss');
+const {places} = await app('catalog');
+const {sentenceTerms} = await app('sentence-terms');
 const {quantityTopic, spokenNumber} = await app('quantities');
 const {wordParts} = await app('word-parts');
 const {domains} = await app('dialogue-domains');
@@ -20,6 +22,17 @@ const {domains} = await app('dialogue-domains');
 const input = JSON.parse(readFileSync(0, 'utf8'));
 const unique = values => [...new Set(values)];
 const senses = word => [...exactSenses(word), ...translatedForms(word)];
+const verbs = unique([...catalogVerbs.map(v=>v.inf), ...places.map(p=>p.verb),
+  ...sentenceTerms.filter(c=>c.pos==='Verbe').map(c=>c.es)]);
+function glossary(word) {
+  const forms = verbs.filter(v=>glossForms(word,v).length);
+  return {roots:unique([...senses(word).map(s=>s.es),...forms]),
+    hasGloss:readingGloss({word}).lines.length>0};
+}
+function suffix(word) {
+  const match = word.match(/^(.+[aeií]r)(me|te|se|nos|lo|la|los|las|le|les)$/u);
+  return match && resolveVerb(match[1]) ? match.slice(1) : null;
+}
 function localForm([inf, tense, person], split) {
   const reflexive = split && inf.endsWith('se');
   const v = resolveVerb(reflexive ? inf.slice(0,-2) : inf);
@@ -144,10 +157,18 @@ for (const [name,group] of Object.entries(input.cases)) {
   output[name]={
     verbs:group.verbs.map(v=>[localForm(v,false),localForm(v,true)]),
     lemmas:group.lemmas.map(([w])=>unique(senses(w).map(s=>s.es))),
-    hasGloss:group.lemmas.map(([word])=>readingGloss({word}).lines.length>0),
+    lookup:group.lemmas.map(([word])=>({...glossary(word),split:suffix(word)})),
     pairs:group.pairs.map(p=>[covered(p),localCount(p)]),
     relations:group.relations.map(cooccurs),
     dialogue:dialogue(group.turn),
+  };
+}
+if (input.challenge) {
+  const {choices,parts,links} = input.challenge;
+  output.challenge = {
+    parts:parts.map(([word])=>({...glossary(word),split:suffix(word)})),
+    links:links.map(cooccurs),
+    choices:choices.map(([theme,text,expected])=>dialogue([theme,[[text,expected]]]).rows[0]),
   };
 }
 console.log(JSON.stringify(output));

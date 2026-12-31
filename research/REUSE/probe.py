@@ -2,7 +2,6 @@
 import json
 import logging
 import os
-import re
 import subprocess
 import sys
 import time
@@ -23,9 +22,9 @@ def dump(value):
     return json.dumps(value, ensure_ascii=False, indent=2) + "\n"
 
 
-def transducer(work, words):
+def transducer(work, words, binary='spa.bin'):
     stream = subprocess.check_output(
-        [work / "lt/usr/bin/lt-proc", work / "spa.bin"], input="\n".join(words) + "\n",
+        [work / "lt/usr/bin/lt-proc", work / binary], input="\n".join(words) + "\n",
         env={**os.environ, "LD_LIBRARY_PATH": str(work / "lt/usr/lib/x86_64-linux-gnu")},
         text=True)
     for word, line in zip(words, stream.splitlines(), strict=True):
@@ -68,20 +67,25 @@ def parse_objects(doc):
             if token.dep_ == "obj" and token.pos_ == "NOUN" and token.head.pos_ == "VERB"}
 
 
-def revised(doc, initial, nlp):
+def revised(doc, morph, nlp):
     # A capitalized verb in a short utterance can be parsed as a proper name.
-    # Inject a subject for analysis only, when all readings support 1st singular.
+    # Inject a subject for analysis only, when all readings agree.
     if any(t.lower_ in {"no", "nunca", "jamás", "si", "¿", "?"} for t in doc):
         return set()
+    initial = morph.get(doc[0].lower_, [])
     lemma = only(lemmas_for(initial))
-    supply = lemma and all("<p1><sg>" in a and "<v" in a for a in initial)
+    subjects = {"<p1><sg>": "Yo ", "<p1><pl>": "Nosotros "}
+    supply = lemma and only([subj for tag, subj in subjects.items()
+                             if all(tag in a and "<v" in a for a in initial)])
     if supply:
-        doc = nlp("Yo " + doc.text[0].lower() + doc.text[1:])
+        doc = nlp(supply + doc.text[0].lower() + doc.text[1:])
     pairs = set()
     for token in doc:
         obj = token.head if token.dep_ == "conj" else token
         if token.pos_ == "NOUN" and obj.dep_ == "obj" and obj.head.pos_ == "VERB":
-            pairs.add((lemma if supply and obj.head.i == 1 else obj.head.lemma_, token.lemma_))
+            nouns = [a for a in morph[token.lower_] if "<n>" in a]
+            noun = only(lemmas_for(nouns)) or token.lemma_
+            pairs.add((lemma if supply and obj.head.i == 1 else obj.head.lemma_, noun))
     return pairs
 
 
@@ -91,34 +95,31 @@ def fuzzy(forms, text, threshold):
 
 
 def compare(group, local, engine, nlp, work):
-    verbs, lemmas, pairs, relations = [], [], [], []
+    verbs, lemmas, pairs = [], [], []
     for (v, t, p, expected), (base, split) in zip(group["verbs"], local["verbs"], strict=True):
         bare, adapted = inflect(engine, v, t, p)
         verbs.append(dict(case=f"{v} {t} {p}", expected=expected, ruleta=base,
                           localSplit=split, bare=bare, verbecc=adapted))
     words = [w for w, _ in group["lemmas"]]
-    for (word, expected), current, gloss, readings in zip(group["lemmas"], local["lemmas"],
-            local["hasGloss"], transducer(work, words), strict=True):
+    for (word, expected), current, lookup, readings in zip(
+            group["lemmas"], local["lemmas"], local["lookup"], transducer(work, words), strict=True):
+        gloss = lookup["hasGloss"]
+        combined = only(lookup["roots"])
+        gap = not lookup["roots"] and not gloss
         candidates = lemmas_for(readings)
         parts = attached(readings)
         fallback = parts[0] if parts and not current and not gloss else only(current)
         lemmas.append(dict(case=word, expected=expected, current=current, candidates=candidates,
                            hasGloss=gloss, parts=parts, ruleta=only(current),
                            first=candidates[0] if candidates else None,
-                           unique=only(candidates), fallback=fallback))
+                           unique=only(candidates), fallback=fallback, glossary=combined,
+                           suffix=lookup["split"][0] if gap and lookup["split"] else combined,
+                           combined=parts[0] if gap and parts else combined))
     for (unit, n, es, fr), (base, extension) in zip(group["pairs"], local["pairs"], strict=True):
         pairs.append(dict(case=[unit, n], expected=[es, fr] if es else None, ruleta=base,
                           localCount=extension, default=realize(unit, n, gendered=False),
                           gendered=realize(unit, n)))
-    docs = nlp.pipe([r[0] for r in group["relations"]])
-    initials = transducer(work, [re.search(r"\w+", r[0]).group().lower() for r in group["relations"]])
-    for (text, verb, noun, expected), baseline, doc, initial in zip(
-            group["relations"], local["relations"], docs, initials, strict=True):
-        candidates = parse_objects(doc)
-        changed = revised(doc, initial, nlp)
-        relations.append(dict(case=[text, verb, noun], expected=expected, bag=baseline,
-                              extracted=sorted(candidates), spacy=(verb, noun) in candidates,
-                              revisedPairs=sorted(changed), revised=(verb, noun) in changed))
+    relations = links(group["relations"], local["relations"], nlp, work)
     dialog = local["dialogue"]
     for row in dialog["rows"]:
         for threshold in (90, 100):
@@ -127,9 +128,35 @@ def compare(group, local, engine, nlp, work):
                 replies=dialog.pop("rows"), ink=dialog)
 
 
-methods = dict(verbs="ruleta localSplit bare verbecc", lemmas="ruleta first unique fallback",
+def links(rows, baseline, nlp, work):
+    docs = list(nlp.pipe([r[0] for r in rows]))
+    words = sorted({t.lower_ for doc in docs for t in doc if t.is_alpha})
+    morph = dict(zip(words, transducer(work, words), strict=True))
+    results = []
+    for (text, verb, noun, expected), bag, doc in zip(rows, baseline, docs, strict=True):
+        raw, changed = parse_objects(doc), revised(doc, morph, nlp)
+        results.append(dict(case=[text, verb, noun], expected=expected, bag=bag,
+                            extracted=sorted(raw), spacy=(verb, noun) in raw,
+                            revisedPairs=sorted(changed), revised=(verb, noun) in changed))
+    return results
+
+
+def challenge_run(group, local, nlp, work):
+    words = [w for w, _ in group["parts"]]
+    rows = []
+    for (word, gold), info, normal, strict in zip(group["parts"], local["parts"],
+            transducer(work, words), transducer(work, words, "strict.bin"), strict=True):
+        gap = not (info["roots"] or info["hasGloss"])
+        rows.append(dict(case=word, expected=gold, gap=gap, suffix=info["split"],
+                         attached=attached(normal), strict=attached(strict)))
+    return dict(parts=rows, relations=links(group["links"], local["links"], nlp, work),
+                choices=local["choices"])
+
+
+methods = dict(verbs="ruleta localSplit bare verbecc", lemmas="ruleta first unique fallback glossary suffix combined",
                pairs="ruleta localCount default gendered", relations="bag spacy revised",
-               replies="ruleta libre strict ratio90 ratio100")
+               replies="ruleta libre strict ratio90 ratio100", parts="suffix attached strict",
+               choices="ruleta libre strict")
 
 
 def matches(group, actual, expected):
@@ -143,6 +170,8 @@ def summarize(results):
     for split, report in results.items():
         print(split)
         for group, names in methods.items():
+            if group not in report:
+                continue
             rows = report[group]
             counts = []
             for name in names.split():
@@ -159,15 +188,18 @@ def main():
     root = here.parents[1]
     groups = json.loads((here / "cases.json").read_text())
     cases = {name: groups[name] for name in sys.argv[2:]} if sys.argv[2:] else groups
+    challenge = json.loads((here / "challenge.json").read_text()) if not sys.argv[2:] else None
     start = time.monotonic()
     local = json.loads(subprocess.check_output(
         ["node", work / "dialogue.mjs", root], text=True,
-        input=dump(dict(cases=cases, units=units))))
+        input=dump(dict(cases=cases, units=units, challenge=challenge))))
     # Same inflector, exclude prediction on unknowns and training on first use.
     config.ENABLE_ML_PREDICTION = False
     engine = CompleteConjugator(Lang.es)
     nlp = es_core_news_sm.load()
     results = {name: compare(group, local[name], engine, nlp, work) for name, group in cases.items()}
+    if challenge:
+        results["challenge"] = challenge_run(challenge, local["challenge"], nlp, work)
     (work / "results.json").write_text(dump(results))
     print("Correct / wrong proposal / missing answer (including correct abstentions in correct)")
     summarize(results)
