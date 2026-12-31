@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { read, fills } from '../prueba/reader.js';
+import { read, fills, split, joined, kept, readBoxes } from '../prueba/reader.js';
 import { store, cafe, drills } from '../prueba/scenes.js';
 import { proof, turnsFor, detour, status, weak } from '../prueba/path.js';
 
@@ -42,7 +42,7 @@ when|Las compré ayer|pasado=ok
 when|Ayer las compré|pasado=ok
 when|las compre ayer|pasado=ok ~compré
 when|Compré las botas ayer|pasado=ok
-when|Los compré ayer|pasado=ok ~las compré
+when|Los compré ayer|pasado=ok ~las
 when|Las he comprado ayer|pasado=miss
 when|las compró ayer|pasado=miss
 when|Ayer|pasado=other
@@ -53,7 +53,7 @@ whole|Me voy a poner las botas rojas que compré ayer si llueve porque me gustan
 whole|Mañana si llueve me voy a poner las botas rojas que compré ayer porque las prefiero|ponerse=ok color=ok pasado=ok
 whole|si mañana llueve voy a poner las botas rojos que compré ayer porque me gusta más que las negras|ponerse=miss color=miss pasado=ok gustar=miss
 whole|Si llueve me voy a poner las botas rojas|ponerse=ok color=ok
-whole|Si lloverá mañana, me voy a poner las botas rojas que compré ayer porque me gustan más que las negras|ponerse=ok color=ok pasado=ok gustar=ok ~Après si
+whole|Si lloverá mañana, me voy a poner las botas rojas que compré ayer porque me gustan más que las negras|ponerse=ok color=ok pasado=ok gustar=ok ~si llueve
 juice|Me gustan mucho los jugos de mango|gustar=ok
 juice|Porque me encantan los jugos de mango|gustar=ok
 juice|Los jugos de mango me gustan mucho|gustar=ok
@@ -89,8 +89,9 @@ for (const row of cases) {
   const [id, text, want] = row.split('|'), [facts, note] = want.split(' ~');
   const r = read(all[id], text);
   const got = r.status === 'unsure' ? 'unsure' : Object.entries(r.skills).map(([k, v]) => `${k}=${v}`).sort().join(' ');
+  const said = [...r.notes, ...(r.also ?? []).flat()].join(' ');
   const goal = facts.split(' ').sort().join(' ');
-  if (got !== goal || (note && !r.notes.join(' ').includes(note)) || (!note && r.notes.length)) { bad++; console.log(`${id} | ${text}\n   want ${want}\n   got  ${got} ${r.notes.join(' ')}`); }
+  if (got !== goal || (note && !said.includes(note)) || (!note && said)) { bad++; console.log(`${id} | ${text}\n   want ${want}\n   got  ${got} ${said}`); }
 }
 assert.equal(bad, 0, `${bad} of ${cases.length} replies misread`);
 
@@ -230,6 +231,16 @@ for (const row of fresh) {
 const rain = read(all.whole, broken.find(r => r.includes('si llover')).split('|')[1]);
 assert.deepEqual(rain.also.map(a => a.slice(0, 2)), [['si llover', 'si llueve']]);
 assert.deepEqual(rain.fixes, { ponerse: ['voy a poner', 'me voy a poner'], pasado: ['comprar', 'compré'], gustar: ['me gusta', 'me gustan'] });
+// What the screen lists: every mistake once, the small missing word included.
+const list = (id, text) => read(all[id], text).errors.map(e => `${e[0]}>${e[1]}`).join(' ');
+assert.equal(list('when', 'compriaste ayer'), '>las compriaste>compré');
+assert.equal(list('when', 'los compriaste ayer'), 'los>las compriaste>compré');
+assert.equal(list('when', 'compré ayer'), '>las');
+assert.equal(list('when', 'compriaste las botas ayer'), 'compriaste>compré');
+assert.equal(list('when', 'las compré ayer'), '');
+assert.equal(list('plan', 'voy poner los botas roja'), 'voy poner>me voy a poner los>las roja>rojas');
+assert.equal(list('jacket', 'si compro ayer y me queda bien'), '>la compro>compré');
+assert.equal(list('whole', 'si llueve me voy a poner las botas rojas'), '>que compré ayer >porque me gustan más');
 assert.deepEqual(proof(all.plan, read(all.plan, 'debo ponerme las botas rojas'), null), { color: 'solo' });
 
 // Every model must pass its own turn with nothing left out.
@@ -237,8 +248,27 @@ for (const t of Object.values(all)) {
   const r = read(t, t.model);
   assert.equal(r.status, 'read', t.id);
   for (const k of t.tests) assert.equal(r.skills[k], 'ok', `${t.id} ${k}`);
-  assert.deepEqual([r.missing, r.notes], [[], []], t.id);
+  assert.deepEqual([r.errors, r.notes], [[], []], t.id);
 }
+// Boxes. The right answers rebuild the model; any other text is still judged.
+for (const t of Object.values(all)) {
+  const answers = split(t).filter(b => b.answer).map(b => b.answer), good = readBoxes(t, answers);
+  assert.equal(joined(t, answers), t.model); assert.deepEqual([good.errors, good.notes], [[], []], t.id);
+  for (const k of t.tests) assert.equal(good.skills[k], 'ok', `${t.id} ${k}`);
+  const junk = readBoxes(t, answers.map(() => 'xx')), blank = readBoxes(t, ['']);
+  assert.equal(junk.errors.length, answers.length); assert.equal(blank.errors.length, answers.length);
+  assert(t.tests.every(k => junk.skills[k] === 'miss'));
+}
+const boxed = (id, ...v) => readBoxes(all[id], v).errors.map(e => `${e[0]}>${e[1]}`).join(' ');
+assert.equal(boxed('when', '', 'compriaste'), '>las compriaste>compré');
+assert.equal(boxed('when', 'las', 'compre'), '');
+assert.equal(boxed('plan', 'voy poner', 'negras'), 'voy poner>me voy a poner negras>rojas');
+assert.equal(boxed('plan', 'me pondré', 'ROJAS '), '');
+assert.equal(readBoxes(all.plan, ['voy a llevar', 'rojas']).skills.ponerse, 'other');
+assert.equal(boxed('whole', 'llover', 'me voy a poner', 'rojas', 'compré', 'me gusta', 'negras'), 'llover>llueve me gusta>me gustan');
+// A half-understood reply fills its boxes with the learner's own words.
+assert.deepEqual(kept(all.plan, read(all.plan, 'voy a metir las botas rojo')), ['', 'rojo']);
+assert.deepEqual(kept(all.plan, read(all.plan, 'No me voy a poner las botas rojas')), ['', '']);
 for (const pair of Object.values(drills)) for (const d of pair) if (d) {
   assert(fills(d, d.answer) && fills(d, d.es.replace('___', d.answer)));
   assert(!fills(d, 'gusta') && !fills(d, ''));

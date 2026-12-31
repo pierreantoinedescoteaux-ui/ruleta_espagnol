@@ -25,7 +25,7 @@ export const weak = log => order.filter(k => log.some(e => e.day === 1 && ['miss
 
 export function turnsFor(day, log) {
   if (day === 1) return store.turns;
-  const extra = weak(log).slice(0, 2).map(k => ({ ...cafe.extra[k], because: k }));
+  const extra = weak(log).slice(0, 2).map(k => cafe.extra[k]);
   return [...cafe.turns, ...(extra.length ? extra : [cafe.whole])];
 }
 

@@ -1,4 +1,4 @@
-import { read, fills } from './reader.js';
+import { read, fills, split, joined, kept, readBoxes } from './reader.js';
 import { store, cafe, skills } from './scenes.js';
 import { proof, status, weak, turnsFor, detour, order } from './path.js';
 
@@ -34,6 +34,14 @@ function mark(line) {                             // highlight the taught form
   if (!hit) return [line];
   return [line.slice(0, hit.index), el('mark', { textContent: hit[0] }), line.slice(hit.index + hit[0].length)];
 }
+function lit(model, rights) {                     // the full sentence, corrected words marked
+  const plain = model.normalize('NFC').toLowerCase(), hits = [];
+  for (const r of rights) { const i = plain.indexOf(r.toLowerCase()); if (i >= 0) hits.push([i, i + r.length]); }
+  hits.sort((a, b) => a[0] - b[0]);
+  const out = []; let at = 0;
+  for (const [i, j] of hits) if (i >= at) { out.push(model.slice(at, i), el('mark', { textContent: model.slice(i, j) })); at = j; }
+  return [...out, model.slice(at)];
+}
 function speak(text) {
   const synth = window.speechSynthesis;
   if (!synth) return;
@@ -52,15 +60,19 @@ function bubble(t, tools = true) {
 const hint = t => t.model.replace(/[\p{L}]+/gu, w => w[0] + '·'.repeat(Math.min(w.length - 1, 6)));
 
 // ---- moves
-function to(step, more = {}) { Object.assign(s, { step, draft: '', help: null }, more); save(); draw(true); }
-function answer(text) {
-  const t = turn(), r = read(t, text);
+function to(step, more = {}) { Object.assign(s, { step, draft: '', gaps: null, boxed: false, tried: null, help: null }, more); save(); draw(true); }
+function answer(text, values) {
+  const t = turn(), r = values ? readBoxes(t, values) : read(t, text);
   if (r.status === 'empty') return $('reply').focus();
+  if (!values && (r.status === 'unsure' || Object.values(r.skills).includes('unread'))) {
+    s.log.push({ day: s.day, id: t.id, text: text.trim(), status: 'unsure' });  // no evidence either way
+    Object.assign(s, { boxed: true, tried: text.trim(), gaps: kept(t, r) }); save(); return draw(true);
+  }
   const helped = s.help;
-  const entry = { day: s.day, id: t.id, text: text.trim(), status: r.status, help: helped, proof: r.status === 'read' ? proof(t, r, helped, s.log, s.day) : null };
+  const entry = { day: s.day, id: t.id, text: text.trim(), boxes: !!values, status: r.status, help: helped, proof: r.status === 'read' ? proof(t, r, helped, s.log, s.day) : null };
   s.log.push(entry);
-  s.last = { text: entry.text, read: r, proof: entry.proof, help: helped };
-  s.step = 'result'; s.draft = ''; save(); draw(true);
+  s.last = { text: entry.text, values, read: r, proof: entry.proof, help: helped };
+  s.step = 'result'; s.draft = ''; s.gaps = null; s.tried = null; save(); draw(true);
 }
 function giveUp() {
   const t = turn(), seen = Object.fromEntries(t.tests.map(k => [k, 'help']));
@@ -69,7 +81,7 @@ function giveUp() {
   s.step = 'result'; save(); draw(true);
 }
 function after() {                                // from a result to a detour or onward
-  const d = s.last.read.status === 'unsure' ? null : detour(s.last.read, s.last.help, turn(), s.day);
+  const d = detour(s.last.read, s.last.help, turn(), s.day);
   if (d) return to('drill', { drill: d });
   onward();
 }
@@ -82,57 +94,55 @@ function onward() {
 function restart() { s = fresh(); save(); draw(true); }
 
 // ---- screens
-const words = { solo: 'sans aide', after: 'après correction', model: 'avec modèle', help: 'avec aide', other: 'autrement', miss: 'à revoir' };
 const screens = {
-  intro: () => [el('h2', { textContent: s.day === 1 ? 'Réponds en espagnol, avec tes mots' : 'Et maintenant, sans filet' }),
-    el('p', { textContent: sheet().intro }),
-    el('p', { className: 'soft', textContent: s.day === 1 ? 'On te dit en français ce que tu veux répondre. Il y a souvent plusieurs bonnes façons de le dire. Tu peux dicter avec le micro de ton clavier.' : 'La semaine est simulée. Les phrases, les objets et la personne changent.' }),
-    go(s.day === 1 ? 'Commencer' : 'Entrer au café', () => to(s.day === 1 ? 'teach' : 'ask', { turn: 0 }), 'go push')],
+  intro: () => [el('h2', { textContent: sheet().intro }), go('Commencer', () => to(s.day === 1 ? 'teach' : 'ask', { turn: 0 }), 'go push')],
   teach: () => {
     const t = sheet().teach;
     return [el('div', { className: 'teach' }, el('h2', { textContent: t.title }),
       el('ul', {}, ...t.lines.map(([es, fr]) => el('li', {}, el('b', { lang: 'es' }, ...mark(es)), fr))), el('p', { textContent: t.rule })),
-      go(s.day === 1 ? 'Rejoindre Camila' : 'Répondre à Andrés', () => to('ask', s.day === 1 ? { turn: 0 } : { step2: 'last' }), 'go push')];
+      go('Continuer', () => to('ask', s.day === 1 ? { turn: 0 } : { step2: 'last' }), 'go push')];
   },
   ask: () => {
-    const t = turn();
-    const box = el('textarea', { id: 'reply', rows: t.whole ? 4 : 2, value: s.draft, lang: 'es', autocapitalize: 'sentences', spellcheck: false, enterKeyHint: 'send' });
-    box.setAttribute('aria-label', 'Ta réponse en espagnol'); box.setAttribute('autocomplete', 'off'); box.setAttribute('autocorrect', 'off');
-    box.placeholder = 'En espagnol…';
-    box.oninput = () => { s.draft = box.value; save(); };
-    box.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); answer(box.value); } };
+    const t = turn(), free = !s.boxed;
     const tip = el('p', { className: 'why', id: 'tip', hidden: !s.help, textContent: hint(t), lang: 'es' });
-    return [bubble(t), el('div', { className: 'cue' }, el('span', { textContent: 'Ce que tu veux dire' }), el('p', { textContent: t.cue })),
-      box, tip, el('div', { className: 'push' }, go('Répondre', () => answer(box.value)),
-        el('div', { className: 'row' }, go('Un indice', () => { s.help = 'hint'; tip.hidden = false; save(); }, 'soft'), go('Je ne sais pas', giveUp, 'soft')))];
+    let field, send;
+    if (free) {
+      field = el('textarea', { id: 'reply', rows: t.whole ? 4 : 2, value: s.draft, lang: 'es', autocapitalize: 'sentences', spellcheck: false, enterKeyHint: 'send', placeholder: 'En espagnol…' });
+      field.setAttribute('aria-label', 'Ta réponse en espagnol'); field.setAttribute('autocomplete', 'off'); field.setAttribute('autocorrect', 'off');
+      field.oninput = () => { s.draft = field.value; save(); };
+      send = () => answer(field.value);
+      field.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); } };
+    } else {
+      const gaps = [], values = () => gaps.map(g => g.value);
+      send = () => { const v = values(); if (!v.some(x => x.trim())) return gaps[0].focus(); answer(joined(t, v), v); };
+      field = el('p', { className: 'gap', lang: 'es' }, ...split(t).map(b => {
+        if (typeof b === 'string') return b;
+        const i = gaps.length, box = el('input', { value: s.gaps?.[i] ?? '', placeholder: b.fr, autocapitalize: 'none', spellcheck: false });
+        box.style.width = `${Math.max(b.fr.length, b.answer.length, 4) * .62 + 1.7}em`;
+        box.setAttribute('aria-label', b.fr); box.setAttribute('autocomplete', 'off'); box.setAttribute('autocorrect', 'off');
+        box.oninput = () => { s.gaps = values(); save(); };
+        box.onkeydown = e => { if (e.key !== 'Enter' || e.isComposing) return; e.preventDefault(); const next = gaps.find((g, k) => k > i && !g.value.trim()); next ? next.focus() : send(); };
+        gaps.push(box); box.enterKeyHint = 'next'; return box;
+      }));
+      gaps.at(-1).enterKeyHint = 'send';
+    }
+    return [bubble(t), s.tried && el('div', { className: 'mine', textContent: s.tried, lang: 'es' }), s.tried && el('h2', { textContent: 'Pas tout compris. Complète :' }),
+      !s.tried && el('div', { className: 'cue' }, el('p', { textContent: t.cue })), field, tip,
+      el('div', { className: 'push' }, go('Répondre', send),
+        el('div', { className: 'row' }, go('Indice', () => { s.help = 'hint'; tip.hidden = false; save(); }, 'soft'), go('Je ne sais pas', giveUp, 'soft'),
+          go(free ? 'Avec cases' : 'Sans cases', () => { s.boxed = free; if (s.tried) s.draft = s.tried; s.tried = null; save(); draw(true); }, 'soft')))];
   },
   result: () => {
-    const t = turn(), { read: r, proof: p, text, help } = s.last;
+    const t = turn(), { read: r, text, help } = s.last, list = r.errors ?? [];
     const mine = text && el('div', { className: 'mine', textContent: text, lang: 'es' });
-    if (r.status === 'unsure') return [bubble(t, false), mine, el('h2', { textContent: 'Là, je ne sais pas te lire' }),
-      el('p', { textContent: (r.negative ? 'Ta phrase est à la forme négative, ou dit autre chose que prévu. ' : 'Ta phrase est peut-être bonne, mais je n’ai pas appris à la lire. ') + 'Rien n’est compté contre toi.' }),
-      el('div', { className: 'push' }, go('Le dire autrement', () => { const d = text; to('ask'); s.draft = d; save(); draw(true); }), el('div', { className: 'row' }, go('Voir un exemple', giveUp, 'soft')))];
-    const values = Object.values(r.skills), missed = values.includes('miss') || !!r.also?.length;
-    const count = values.filter(v => v === 'miss').length + (r.also?.length ?? 0), unread = values.includes('unread');
-    const title = r.status === 'shown' ? 'Voici une façon de le dire' : missed ? `On te comprend. ${['', 'Un point', 'Deux points', 'Trois points', 'Quatre points', 'Cinq points'][count]} à reprendre.` : unread ? 'Il me reste un mot à comprendre' : r.missing.length ? 'Bien parti !' : values.includes('other') ? 'Bien dit, autrement' : '¡Eso es!';
-    const rows = Object.entries(r.skills).map(([k, v]) => {
-      const [said, right] = r.fixes[k] ?? [];
-      const b = el('b'), small = el('small');
-      if (v === 'miss') { b.append(...(said ? [el('s', { textContent: said }), ' → '] : []), right); small.textContent = (said ? '' : 'Il manque ce verbe. ') + skills[k].rule; }
-      else if (v === 'unread') { b.append(`«\u00a0${said}\u00a0» ?`); small.textContent = `Je ne sais pas juger ces mots ici. Une façon sûre : ${right}. Rien n’est compté.`; }
-      else { b.textContent = skills[k].name; small.textContent = v === 'other' ? 'Pas utilisé ici. Ta façon marche aussi.' : { solo: 'Trouvé sans aide.', after: 'Juste, après la correction d’aujourd’hui.', model: 'Juste, avec le modèle du jour. À revoir sans.', help: 'Juste, avec l’indice.' }[p[k]]; }
-      return el('li', {}, icon(v === 'unread' ? 'help' : v), el('div', {}, b, small));
-    });
-    for (const [said, right, why] of r.also ?? []) rows.push(el('li', {}, icon('miss'), el('div', {}, el('b', {}, el('s', { textContent: said }), ' → ', right), el('small', { textContent: why }))));
-    const notes = [...new Set(r.notes)];
-    if (r.missing.length) notes.push('Il manquait : ' + r.missing.join(', ') + '.');
-    const same = text && text.toLowerCase().replace(/[^\p{L}]/gu, '') === t.model.toLowerCase().replace(/[^\p{L}]/gu, '');
-    return [bubble(t, false), mine, el('h2', { textContent: title }), rows.length && el('ul', { className: 'got' }, ...rows),
-      notes.length && el('p', { textContent: notes.join(' ') }),
-      !same && el('div', { className: 'model' }, el('span', { textContent: r.status === 'shown' ? 'Modèle' : missed || unread || r.missing.length ? 'La phrase complète' : 'Une autre façon' }), el('p', { textContent: t.model, lang: 'es' })),
-      r.status === 'shown' && el('p', { className: 'why', textContent: skills[t.tests[0]].rule }),
-      t.because && el('p', { className: 'why', textContent: `Andrés a posé cette question exprès : «\u00a0${skills[t.because].name}\u00a0» n’était pas encore solide avec Camila.` }),
-      go(detour(r, help, t, s.day) ? 'Un petit détour' : 'Continuer', after, 'go push')];
+    const other = Object.values(r.skills).includes('other');
+    const title = r.status === 'shown' ? 'La réponse' : list.length ? `${list.length} erreur${list.length > 1 ? 's' : ''}` : '¡Eso es!';
+    const rows = list.map(([said, right, why]) => el('li', {}, icon('miss'), el('div', {}, el('b', { lang: 'es' }, ...(said ? [el('s', { textContent: said }), ' → '] : ['+ ']), right), why && el('small', { textContent: why }))));
+    const fixed = rows.length || r.status === 'shown';
+    return [mine, el('h2', { textContent: title }), rows.length && el('ul', { className: 'got' }, ...rows),
+      (fixed || other) && el('div', { className: 'model' }, !fixed && el('span', { textContent: 'On dit aussi' }), el('p', { lang: 'es' }, ...lit(t.model, list.map(e => e[1])))),
+      r.notes.length && !fixed && el('p', { className: 'soft', textContent: `Accent : ${r.notes.join(', ')}` }),
+      go(detour(r, help, t, s.day) ? 'Pratiquer' : 'Continuer', after, 'go push')];
   },
   drill: () => {
     const d = s.drill, [before, end] = d.es.split('___');
@@ -146,37 +156,38 @@ const screens = {
       to('drilled', { drill: { ...d, said: box.value.trim(), ok } });
     };
     box.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); check(); } };
-    return [el('h2', { textContent: 'Le même point, ailleurs' }),
-      el('div', { className: 'cue' }, el('p', { textContent: d.fr })), el('p', { className: 'gap', lang: 'es' }, before, box, end), go('Vérifier', check, 'go push')];
+    return [el('div', { className: 'cue' }, el('p', { textContent: d.fr })), el('p', { className: 'gap', lang: 'es' }, before, box, end), go('Vérifier', check, 'go push')];
   },
   drilled: () => {
-    const d = s.drill, last = s.step2 === 'last' || (s.turn + 1 >= list().length);
-    return [el('h2', { textContent: d.ok ? 'C’est ça' : 'Pas encore' }), el('p', { className: 'gap', textContent: d.es.replace('___', d.answer).replace(/^./, c => c.toUpperCase()), lang: 'es' }),
-      el('p', { textContent: d.ok ? 'On y reviendra dans une autre situation, sans prévenir.' : skills[d.skill].rule + ' Ça reviendra plus tard.' }),
-      go(last ? 'Continuer' : `Retourner voir ${sheet().who}`, onward, 'go push')];
+    const d = s.drill;
+    return [el('h2', { textContent: d.ok ? '¡Eso es!' : '1 erreur' }), !d.ok && el('ul', { className: 'got' }, el('li', {}, icon('miss'), el('div', {}, el('b', { lang: 'es' }, el('s', { textContent: d.said }), ' → ', d.answer), el('small', { textContent: skills[d.skill].rule })))),
+      el('p', { className: 'gap', textContent: d.es.replace('___', d.answer).replace(/^./, c => c.toUpperCase()), lang: 'es' }), go('Continuer', onward, 'go push')];
   },
   between: () => {
-    return [el('h2', { textContent: 'Première scène terminée' }), table(false),
-      el('p', { textContent: weak(s.log).length ? 'La semaine prochaine, quelqu’un d’autre te fera réutiliser tout ça, surtout ce qui t’a échappé.' : 'La semaine prochaine, quelqu’un d’autre te fera réutiliser tout ça dans une phrase plus longue.' }),
-      go('Avancer d’une semaine', () => to('intro', { day: 8, turn: 0 }), 'go push')];
+    const again = weak(s.log);
+    return [el('h2', { textContent: again.length ? 'À revoir' : '¡Eso es!' }), again.length && el('ul', { className: 'got' }, ...again.map(k => el('li', {}, icon('miss'), el('b', { textContent: skills[k].name, lang: 'es' })))),
+      go('Une semaine plus tard', () => to('intro', { day: 8, turn: 0 }), 'go push')];
   },
   end: () => {
     const copied = el('p', { className: 'soft', role: 'status' });
-    const report = s.log.map(e => `J${e.day} ${e.id}${e.drill ? ' ' + e.drill + (e.ok ? ' ok' : ' non') : ''} | ${e.text || '(réponse montrée)'} | ${e.proof ? Object.entries(e.proof).map(([k, v]) => k + '=' + v).join(' ') : e.status ?? ''}${e.help === 'hint' ? ' | indice' : ''}`).join('\n');
+    const report = s.log.map(e => `J${e.day} ${e.id}${e.drill ? ' ' + e.drill + (e.ok ? ' ok' : ' non') : ''} | ${e.text || '(réponse montrée)'}${e.boxes ? ' (cases)' : ''} | ${e.proof ? Object.entries(e.proof).map(([k, v]) => k + '=' + v).join(' ') : e.status ?? ''}${e.help === 'hint' ? ' | indice' : ''}`).join('\n');
     const copy = async () => {
       try { await navigator.clipboard.writeText(report); copied.textContent = 'Copié. Colle-le dans la discussion.'; }
       catch { copied.textContent = report; copied.style.whiteSpace = 'pre-wrap'; copied.style.userSelect = 'text'; }
     };
-    return [el('h2', { textContent: 'Ce que tu sais dire maintenant' }), table(true),
-      el('p', { className: 'soft', textContent: '«\u00a0Sans aide\u00a0» veut dire sans modèle, sans indice et sans correction le même jour. Une seule réussite ne prouve pas que c’est acquis pour de bon.' }),
+    return [el('h2', { textContent: 'Résultat' }), table(),
       el('div', { className: 'push' }, go('Copier mes réponses', copy), copied, el('div', { className: 'row' }, go('Recommencer à zéro', restart, 'soft')))];
   },
 };
-function table(both) {
-  const cell = v => el('td', { className: v === 'solo' ? 'solo' : v === 'miss' ? 'miss' : v ? '' : 'none', textContent: v ? words[v] : 'pas vu' });
-  const keys = both ? [...order, 'provocar'] : order;
-  return el('table', {}, el('thead', {}, el('tr', {}, el('th', { textContent: 'En contexte' }), el('th', { textContent: 'Camila' }), both && el('th', { textContent: 'Andrés' }))),
-    el('tbody', {}, ...keys.map(k => el('tr', {}, el('th', { scope: 'row', textContent: skills[k].name }), cell(status(s.log, k, 1)), both && cell(status(s.log, k, 8))))));
+function table() {
+  const say = { ok: 'juste', miss: 'erreur', help: 'avec aide' };
+  const cell = v => {
+    if (!v) return el('td');
+    const kind = v === 'miss' || v === 'help' ? v : 'ok', c = el('td', {}, icon(kind));
+    c.setAttribute('aria-label', say[kind]); return c;
+  };
+  return el('table', {}, el('thead', {}, el('tr', {}, el('td'), el('th', { textContent: 'Camila' }), el('th', { textContent: 'Andrés' }))),
+    el('tbody', {}, ...[...order, 'provocar'].map(k => el('tr', {}, el('th', { scope: 'row', textContent: skills[k].name, lang: 'es' }), cell(status(s.log, k, 1)), cell(status(s.log, k, 8))))));
 }
 
 function draw(moved) {
@@ -192,12 +203,12 @@ function draw(moved) {
   if (!moved) return;
   window.speechSynthesis?.cancel();
   scrollTo(0, 0);
-  const field = main.querySelector('textarea,#gap');
+  const field = main.querySelector('textarea,.gap input');
   if (field && matchMedia('(pointer:fine)').matches) field.focus(); else main.focus({ preventScroll: true });
 }
 
 // A new version of a hosted preview reloads the page. Keep the place.
 const hot = window.claude?.hot;
-const start = kept => { s = (kept?.v === 1 && kept) || load() || fresh(); try { draw(); } catch { restart(); } };
+const start = kept => { s = (kept?.v === 1 && kept) || load() || fresh(); if (s.step === 'result' && s.last?.text) s.last.read = s.last.values ? readBoxes(turn(), s.last.values) : read(turn(), s.last.text); if (s.step === 'result' && (s.last?.read?.status === 'unsure' || Object.values(s.last?.read?.skills ?? {}).includes('unread'))) Object.assign(s, { step: 'ask', boxed: true, tried: s.last.text, gaps: kept(turn(), s.last.read) }); try { draw(); } catch { restart(); } };
 hot?.snapshot?.(() => s);
 if (hot?.ready) hot.ready(start); else start(hot?.data);

@@ -37,6 +37,10 @@ function grade(rules, groups) {
 
 // turn: {forms:[regex source], rules, other:{skill:[regex]}, notes, parts}
 export function read(turn, text) {
+  const r = judge(turn, text);
+  return r.status === 'read' ? { ...r, errors: errors(turn, r) } : r;
+}
+function judge(turn, text) {
   const all = clean(text);
   if (!all) return { status: 'empty' };
   const body = trim(all);
@@ -44,19 +48,19 @@ export function read(turn, text) {
     const m = new RegExp(`^(?:${source})$`).exec(body);
     if (!m) continue;
     const g = m.groups ?? {};
-    const result = { status: 'read', ...grade(turn.rules, g), notes: [], missing: [] };
-    for (const [name, ok, note] of turn.notes ?? []) {
+    const result = { status: 'read', ...grade(turn.rules, g), notes: [], missing: [], also: [] };
+    for (const [name, ok, right, why] of turn.notes ?? []) {
       const said = Object.entries(g).find(([k, v]) => v !== undefined && k.replace(/\d$/, '') === name)?.[1];
-      if (said !== undefined && !ok.test(said)) result.notes.push(note);
+      if (said !== undefined && !ok.test(said)) result.also.push([said.replace(/ ?manana ?/, ''), right, why]);
     }
-    for (const [name, label] of turn.parts ?? [])
+    for (const [name, ...label] of turn.parts ?? [])
       if (!Object.entries(g).some(([k, v]) => k.replace(/\d$/, '') === name && v !== undefined)) result.missing.push(label);
     accents(text, result);
     return result;
   }
   for (const [source, skills] of turn.other ?? []) {
     if (!new RegExp(`^(?:${source})$`).test(body)) continue;
-    return { status: 'read', skills: Object.fromEntries(skills.map(k => [k, 'other'])), fixes: {}, notes: [], missing: [] };
+    return { status: 'read', skills: Object.fromEntries(skills.map(k => [k, 'other'])), fixes: {}, notes: [], missing: [], also: [] };
   }
   const parts = bySkill(turn, body, all);
   if (parts) accents(text, parts);
@@ -123,21 +127,76 @@ function bySkill(turn, body, all) {
     if (value === 'miss' || value === 'unread') out.fixes[skill] = [said, right];
   }
   const rain = w.findIndex(t => weather.test(t));
-  if (rain >= 0 && turn.whole && !/^(?:llueve|lluvia)$/.test(w[rain]) && !/va a llover/.test(body)) out.also.push([/va|si/.test(w[rain - 1] ?? '') ? `${w[rain - 1] === 'va' ? 'si va' : 'si'} ${w[rain]}` : w[rain], 'si llueve', 'Après si, on garde le présent : si llueve.']);
+  if (rain >= 0 && turn.whole && !/^(?:llueve|lluvia)$/.test(w[rain]) && !/va a llover/.test(body)) out.also.push([/va|si/.test(w[rain - 1] ?? '') ? `${w[rain - 1] === 'va' ? 'si va' : 'si'} ${w[rain]}` : w[rain], 'si llueve', 'Après si : le présent.']);
+  // The small word: wrong article before the noun, wrong pronoun before the verb.
+  for (const [name, ok, right, why] of turn.notes ?? []) {
+    const at = name === 'art' ? w.findIndex(t => /^(?:botas|guantes|jugos|chaqueta)$/.test(t)) : name === 'obj' ? w.findIndex(t => heads.pasado.test(t)) : -1;
+    let i = at - 1;
+    while (name === 'obj' && /^(?:he|ha|has|voy|a)$/.test(w[i])) i--;
+    if (i >= 0 && /^(?:las|los|la|lo|el|les|le|un|una|unos|unas)$/.test(w[i]) && !ok.test(w[i])) out.also.push([w[i], right, why]);
+  }
   const verbsSeen = Object.keys(out.skills).filter(k => k !== 'color');
   if (!verbsSeen.length && !turn.rules.every(r => r[0] === 'color')) return null;
-  for (const [name, label] of turn.parts ?? []) {
-    const has = { cond: /\bsi\b|cuando/, rel: /compr|ayer/, why: /porque|por que|ya que|pues/, obj: /\b(?:las|los|la|lo) (?:he |ha )?compr|botas|chaqueta/, and: /qued|bien/ }[name];
+  for (const [name, ...label] of turn.parts ?? []) {
+    const has = { cond: /\bsi\b|cuando/, rel: /compr|ayer/, why: /porque|por que|ya que|pues/, obj: /\b(?:las|los|la|lo|les|le) (?:(?:he|ha|has|voy a) )?compr|compr[a-z]* ?(?:las|los|la|lo)\b|botas|chaqueta/, and: /qued|bien/ }[name];
     if (has && !has.test(body)) out.missing.push(label);
   }
   return out;
+}
+
+// One flat list for the screen, in the order of the sentence.
+function errors(turn, r) {
+  const model = clean(turn.model).split(' '), list = [];
+  for (const [skill, [said, right]] of Object.entries(r.fixes)) if (r.skills[skill] === 'miss') list.push([said, right, reason(skill, said, right)]);
+  for (const row of r.also) list.push(row);
+  for (const [right, why] of r.missing) list.push(['', right, why]);
+  const place = ([, right]) => { const i = model.indexOf(clean(right).split(' ').at(-1)); return i < 0 ? 99 : i; };
+  return list.sort((a, b) => place(a) - place(b));
+}
+function reason(skill, said, right) {
+  const many = /n$/.test(right);
+  if (!said) return 'Il manque le verbe.';
+  if (skill === 'ponerse') return !/\bme\b|rme$/.test(said) ? 'Sur soi : me.' : 'voy a + infinitif';
+  if (skill === 'pasado') return `Moi, hier : ${right}.`;
+  if (skill === 'color') return 'Comme le nom.';
+  if (said.split(' ').at(-1) === right.split(' ').at(-1)) return 'À moi : me.';
+  return many ? 'Plusieurs choses : -n.' : 'Une seule chose : sans -n.';
 }
 
 // A missing written accent never costs a success. Show it once.
 function accents(text, result) {
   const raw = text.toLowerCase().normalize('NFC');
   for (const [plain, right] of [['compre', 'compré'], ['hable', 'hablé'], ['camine', 'caminé'], ['pondre', 'pondré'], ['mas', 'más']])
-    if (new RegExp(`(^|[^a-zà-ü])${plain}(?![a-zà-ü])`).test(raw)) result.notes.push(`Avec l’accent : ${right}.`);
+    if (new RegExp(`(^|[^a-zà-ü])${plain}(?![a-zà-ü])`).test(raw)) result.notes.push(right);
+}
+
+// Boxes: '{skill:answer|french}' inside the sentence. The structure is given,
+// so every box can be judged. A box without a skill earns no evidence.
+export const split = turn => turn.boxes.split(/(\{[^}]+\})/).filter(Boolean).map(bit => {
+  const m = /^\{(\w*):([^|]+)\|(.+)\}$/.exec(bit);
+  return m ? { skill: m[1], answer: m[2], fr: m[3] } : bit;
+});
+export const joined = (turn, values) => { let i = 0; return split(turn).map(b => typeof b === 'string' ? b : values[i++]?.trim() || '…').join(''); };
+// What a free reply already said, put back in its boxes as written. Only the
+// part that was not understood stays empty.
+export const kept = (turn, r) => split(turn).filter(b => b.answer).map(b =>
+  r.skills[b.skill] === 'ok' ? b.answer : r.skills[b.skill] === 'miss' ? r.fixes[b.skill][0] : '');
+export function readBoxes(turn, values) {
+  const r = { status: 'read', skills: {}, fixes: {}, notes: [], missing: [], also: [], errors: [] };
+  split(turn).filter(b => b.answer).forEach((b, i) => {
+    const raw = (values[i] ?? '').trim(), said = clean(raw), rule = turn.rules.find(x => x[0] === b.skill);
+    const right = clean(b.answer);
+    const value = said === right || (b.skill && b.skill !== 'color' && rule[2].test(said)) ? 'ok'
+      : b.skill === 'ponerse' && putOther.test(said) && goodPut.test(said) ? 'other' : 'miss';
+    if (b.skill) r.skills[b.skill] = value;
+    if (value !== 'miss') return;
+    const answer = /encant/.test(said) ? b.answer.replace('gust', 'encant') : b.answer;
+    const shown = i && /^[A-Z]/.test(answer) ? answer : answer[0].toLowerCase() + answer.slice(1);
+    if (b.skill) r.fixes[b.skill] = [raw, shown];
+    r.errors.push([raw, shown, !raw ? '' : b.skill ? reason(b.skill, said, clean(answer) === 'compre' || clean(answer) === 'hable' ? shown : clean(answer)) : /^llueve|^hace/.test(right) ? 'Après si : le présent.' : '']);
+  });
+  accents(values.join(' '), r);
+  return r;
 }
 
 // The gap of a short detour. Accents and capitals are ignored here too.
