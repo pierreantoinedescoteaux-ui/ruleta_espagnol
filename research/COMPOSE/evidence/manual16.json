@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "fr": "Si on me le demande, je vais chercher des renseignements sur l’organisation que tu as mentionnée hier parce que je veux aider.",
+    "es": "Si me lo piden, voy a buscar información sobre la organización que mencionaste ayer porque quiero ayudar.",
+    "alt": "Si me lo piden, voy a averiguar sobre la organización que mencionaste ayer porque quiero ayudar.",
+    "foil": "Si me lo piden, voy a buscar información sobre la organización que mencioné ayer porque quiero ayudar."
+  },
+  {
+    "id": 2,
+    "fr": "Si le guide vient, je vais poser une question sur la crème dont tu as parlé hier parce que je veux en savoir plus.",
+    "es": "Si viene el guía, voy a hacer una pregunta sobre la crema que mencionaste ayer porque quiero saber más.",
+    "alt": "Si viene el guía, voy a preguntar por la crema de la que hablaste ayer porque quiero saber más.",
+    "foil": "Si viene el guía, voy a hacer una pregunta sobre la crema que mencionaste ayer porque quiero ayudar."
+  },
+  {
+    "id": 3,
+    "fr": "Si le guide vient, je vais poser une question sur la satisfaction dont tu as parlé hier parce que je veux en savoir plus.",
+    "es": "Si viene el guía, voy a preguntar sobre la satisfacción que mencionaste ayer porque quiero saber más.",
+    "alt": "Si el guía viene, voy a hacer una pregunta acerca de la satisfacción que mencionaste ayer porque quiero saber más del tema.",
+    "foil": "Si no viene el guía, voy a preguntar sobre la satisfacción que mencionaste ayer porque quiero saber más."
+  },
+  {
+    "id": 4,
+    "fr": "Si je vais à la bibliothèque, je vais chercher des informations sur la batterie que tu as mentionnée hier parce que je veux en apprendre davantage.",
+    "es": "Si voy a la biblioteca, voy a buscar información sobre la batería que mencionaste ayer porque quiero aprender más.",
+    "alt": "Si voy a la biblioteca, voy a buscar datos acerca de la batería que mencionaste ayer porque quiero aprender más sobre el tema.",
+    "foil": "Si voy a la biblioteca, voy a buscar información sobre la batería que mencionaste hoy porque quiero aprender más."
+  },
+  {
+    "id": 5,
+    "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur le fichier dont tu as parlé hier parce que je veux en apprendre davantage.",
+    "es": "Si voy a la biblioteca, voy a buscar información sobre el archivo que mencionaste ayer porque quiero aprender más.",
+    "alt": "Si voy a la biblioteca, voy a averiguar sobre el archivo del que hablaste ayer porque quiero aprender más.",
+    "foil": "Si voy a la biblioteca, voy a escribir sobre el archivo que mencionaste ayer porque quiero aprender más."
+  },
+  {
+    "id": 6,
+    "fr": "Si on me le demande, je vais chercher des informations sur la technologie que tu as mentionnée hier parce que je veux aider.",
+    "es": "Si me lo piden, voy a buscar información sobre la tecnología que mencionaste ayer porque quiero ayudar.",
+    "alt": "Si me lo piden, voy a investigar sobre la tecnología que mencionaste ayer porque quiero dar una mano.",
+    "foil": "Si me llaman, voy a buscar información sobre la tecnología que mencionaste ayer porque quiero ayudar."
+  },
+  {
+    "id": 7,
+    "fr": "Si on a une réunion, je vais rédiger un texte sur le téléphone fixe dont tu as parlé hier parce que je tiens à bien expliquer le sujet.",
+    "es": "Si tenemos una reunión, voy a escribir sobre el teléfono fijo que mencionaste ayer porque quiero explicar bien el tema.",
+    "alt": "Si tenemos una reunión, voy a redactar un texto acerca del teléfono fijo del que hablaste ayer porque quiero explicarlo bien.",
+    "foil": "Si tenemos una reunión, voy a escribir sobre el teléfono celular que mencionaste ayer porque quiero explicar bien el tema."
+  },
+  {
+    "id": 8,
+    "fr": "Si on confirme l’interview, je vais parler de la fatigue que tu as mentionnée hier parce que je veux me préparer.",
+    "es": "Si confirman la entrevista, voy a hablar del cansancio que mencionaste ayer porque quiero prepararme.",
+    "alt": "Si confirman la entrevista, voy a hablar sobre el cansancio del que hablaste ayer porque me quiero preparar.",
+    "foil": "Si cancelan la entrevista, voy a hablar del cansancio que mencionaste ayer porque quiero prepararme."
+  },
+  {
+    "id": 9,
+    "fr": "Si on m’appelle, je vais poser une question sur la note que tu as mentionnée hier parce que je veux dissiper un doute.",
+    "es": "Si me llaman, voy a preguntar por la nota que mencionaste ayer porque quiero aclarar una duda.",
+    "alt": "Si me llaman, voy a hacer una pregunta sobre la nota que mencionaste ayer porque quiero salir de una duda.",
+    "foil": "Si me llaman, voy a preguntar por la nota que mencionaste ayer porque quiero prepararme."
+  },
+  {
+    "id": 10,
+    "fr": "Si le guide vient, je vais poser une question sur le fax que tu as mentionné hier parce que je veux en savoir plus.",
+    "es": "Si viene el guía, voy a preguntar por el fax que mencionaste ayer porque quiero saber más.",
+    "alt": "Si el guía viene, voy a hacer una pregunta sobre el fax del que hablaste ayer porque quiero saber más al respecto.",
+    "foil": "Si viene el guía, voy a preguntar por el fax que mencionó el guía ayer porque quiero saber más."
+  },
+  {
+    "id": 11,
+    "fr": "Si on a une réunion, je vais rédiger un texte sur l’interview que tu as mentionnée hier parce que je tiens à bien expliquer le sujet.",
+    "es": "Si tenemos una reunión, voy a escribir sobre la entrevista que mencionaste ayer porque quiero explicar bien el tema.",
+    "alt": "Si tenemos una reunión, voy a redactar un texto sobre la entrevista que mencionaste ayer porque quiero explicar el tema con claridad.",
+    "foil": "Si tenemos una reunión, voy a hablar sobre la entrevista que mencionaste ayer porque quiero explicar bien el tema."
+  },
+  {
+    "id": 12,
+    "fr": "Si on me le demande, je vais chercher des renseignements sur le présentateur que tu as mentionné hier parce que je veux aider.",
+    "es": "Si me lo piden, voy a buscar información sobre el presentador que mencionaste ayer porque quiero ayudar.",
+    "alt": "Si me lo piden, voy a averiguar sobre el presentador del que hablaste ayer porque quiero ayudar.",
+    "foil": "Si me lo piden, voy a buscar información sobre el presentador que mencionaste ayer porque quiero aprender más."
+  },
+  {
+    "id": 13,
+    "fr": "Si on m’appelle, je vais poser une question sur le courriel que tu as mentionné hier parce que je veux lever un doute.",
+    "es": "Si me llaman, voy a preguntar por el correo electrónico que mencionaste ayer porque quiero aclarar una duda.",
+    "alt": "Si me llaman, voy a hacer una pregunta acerca del correo electrónico que mencionaste ayer porque quiero salir de una duda.",
+    "foil": "Si me escriben, voy a preguntar por el correo electrónico que mencionaste ayer porque quiero aclarar una duda."
+  },
+  {
+    "id": 14,
+    "fr": "Si on a une réunion, je vais rédiger un texte sur la revue dont tu as parlé hier parce que je tiens à bien expliquer le sujet.",
+    "es": "Si tenemos una reunión, voy a escribir sobre la revista que mencionaste ayer porque quiero explicar bien el tema.",
+    "alt": "Si tenemos una reunión, voy a escribir acerca de la revista de la que hablaste ayer porque quiero explicar el tema con claridad.",
+    "foil": "Si tenemos una reunión, voy a escribir sobre la revista que mencionaste anteayer porque quiero explicar bien el tema."
+  },
+  {
+    "id": 15,
+    "fr": "Si on confirme l’interview, je vais parler des annonces que tu as mentionnées hier parce que je veux me préparer.",
+    "es": "Si confirman la entrevista, voy a hablar de los anuncios que mencionaste ayer porque quiero prepararme.",
+    "alt": "Si confirman la entrevista, voy a hablar sobre los anuncios de los que hablaste ayer porque me quiero preparar.",
+    "foil": "Si confirman la entrevista, voy a hablar del anuncio que mencionaste ayer porque quiero prepararme."
+  },
+  {
+    "id": 16,
+    "fr": "S’il y a un débat, je vais parler de la confirmation que tu as mentionnée hier parce que je veux vérifier l’information.",
+    "es": "Si hay un debate, voy a hablar de la confirmación que mencionaste ayer porque quiero verificar la información.",
+    "alt": "Si hay un debate, voy a hablar sobre la confirmación de la que hablaste ayer porque quiero comprobar la información.",
+    "foil": "Si hay un debate, voy a hablar de la confirmación que mencionaste ayer porque quiero explicar la información."
+  }
+]

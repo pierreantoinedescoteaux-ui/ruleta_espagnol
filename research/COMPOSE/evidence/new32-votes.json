@@ -1,0 +1,322 @@
+[
+  {
+    "id": 1,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "The request conditions the tendon research. Fronting the reason presents helping as an existing motive. Negation can deny the plan or the motive, either of which changes the answer."
+  },
+  {
+    "id": 2,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": true,
+    "reason": "The bracelet needs an interview context such as fashion. Even with the reason first, confirmation still governs the discussion. The refusal changes that plan."
+  },
+  {
+    "id": 3,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "Researching a credit card on request is natural. The alternative still requires a request, and the foil no longer asserts research motivated by helping."
+  },
+  {
+    "id": 4,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "Bocadillo can indeed mean guava paste in Colombia. The repeated writing verbs are awkward but clear. The foil could deny interest as the motive instead of denying the writing itself."
+  },
+  {
+    "id": 5,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "A call as an occasion to clear up a point about the sandwich is plausible. Como puts the motive before the call condition. The negative changes the proposed answer."
+  },
+  {
+    "id": 6,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "A sports interview is a natural setting. Confirmation remains the trigger for talking. The foil allows declining to discuss the sport in order to prepare."
+  },
+  {
+    "id": 7,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "The library visit remains a condition on looking up the drought. The foil can deny learning as the reason for doing so, which still changes the meaning."
+  },
+  {
+    "id": 8,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": true,
+    "reason": "Écrire sur l’enveloppe and escribir sobre el sobre both strongly suggest writing on its surface. The topic reading is possible but would be clearer with acerca de. The foil negates the writing or its purpose."
+  },
+  {
+    "id": 9,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": true,
+    "reason": "An antibiotic is an unexpected interview subject without medical context. The alternative keeps the discussion conditional on confirmation. The negative changes the commitment."
+  },
+  {
+    "id": 10,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": true,
+    "reason": "An interview about a mountain makes sense with some background. Wanting to prepare is the stated motive in either order. The foil no longer makes the same conditional promise."
+  },
+  {
+    "id": 11,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "The household topic supports couverture as a blanket. Looking up a product on request is plausible. The negative can reject either the helpful motive or the search."
+  },
+  {
+    "id": 12,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "Repartición and répartition work for a previously discussed allocation. Fronting the motive retains the request condition. The foil changes the proposed research or why it is done."
+  },
+  {
+    "id": 13,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "The historic center is a plausible topic for a commissioned piece. Interest is foregrounded in the alternative. Negation could focus on that interest, but the original claim is still lost."
+  },
+  {
+    "id": 14,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "The library and temple research fit. In both versions the visit conditions the research. A denial of either the search or the learning motive is a meaningful change."
+  },
+  {
+    "id": 15,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "Attestation works for a school certificate. The call still governs the question in the alternative. The foil need not imply silence, but it changes the question or its motive."
+  },
+  {
+    "id": 16,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "The tradition is the writing topic. The two writing verbs have different subjects. Putting interest first leaves the incoming message as the condition and negation changes the claim."
+  },
+  {
+    "id": 17,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "A call about an order could prompt a question about the prawns. A prior wish for clarification fits that conditional. The negative changes the plan or its purpose."
+  },
+  {
+    "id": 18,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": true,
+    "reason": "Looking up a particular ex-husband at a library is unusual, though possible for biographical research. The conditional and motivation survive the reordering. The foil changes the claim."
+  },
+  {
+    "id": 19,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "The clothing topic supports the jacket sense of cazadora. Interest motivates a response if someone writes. The negative could deny this motive while leaving writing possible."
+  },
+  {
+    "id": 20,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "The work topic selects CV. Researching details of a specific CV to help someone is plausible. The request still governs the research and the foil denies part of that commitment."
+  },
+  {
+    "id": 21,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "The lost-property setting selects theft for vol. A call is a natural occasion to ask. The negative could deny the motive alone, which still differs from the requested meaning."
+  },
+  {
+    "id": 22,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "A tourism debate could prompt discussion to check facts. The reason in first position leaves the debate conditional. The foil can naturally mean withholding comment until facts are checked."
+  },
+  {
+    "id": 23,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": true,
+    "reason": "A debate as a way to verify information about a sports shop needs context. The alternative retains that condition. Avoiding the topic to verify facts is a distinct position."
+  },
+  {
+    "id": 24,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": true,
+    "reason": "A guide discussing athletics is plausible on a stadium tour but unexpected without that setting. The question stays conditional on the guide arriving. The negative changes its assertion."
+  },
+  {
+    "id": 25,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "The arts topic supports the theatrical sense of drame. The alternative keeps the call as the occasion to ask and the foil denies the question or its stated purpose."
+  },
+  {
+    "id": 26,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "The anatomy topic and poignet select wrist for muñeca. The visit is still conditional. Negation can affect the wish to learn as a reason or the research plan."
+  },
+  {
+    "id": 27,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "A visitor asking a guide about a local flood is natural. The alternative foregrounds curiosity while leaving the arrival condition intact. The foil changes the intended answer."
+  },
+  {
+    "id": 28,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": true,
+    "reason": "A meeting leading to writing about a particular age needs background. Lo can stand for the issue in general, as in tout ça. The negative changes the writing plan or why it is undertaken."
+  },
+  {
+    "id": 29,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": true,
+    "reason": "The air someone mentioned is a vague subject for checking data. Air quality would make the debate easier to picture. The condition is preserved in the alternative and the foil changes the claim."
+  },
+  {
+    "id": 30,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "A record shop suits the shopping topic. Lo can refer to the wider matter, although the fronted version leaves that implicit. The negative changes the plan or its purpose."
+  },
+  {
+    "id": 31,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "Morral can mean backpack in Colombia. A written exchange about lost property is plausible. The condition still applies to writing and negation can target the interest as a reason."
+  },
+  {
+    "id": 32,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "Television is a plausible meeting topic. Lo refers broadly to the issue. Fronting the explanation motive preserves the conditional writing plan, which the foil no longer affirms for that reason."
+  }
+]

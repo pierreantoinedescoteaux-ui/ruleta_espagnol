@@ -1,4 +1,5 @@
-import {people,choice,part,features,adj,norm} from './parts.mjs'
+import {inflections} from './paraphrase.mjs'
+import {people,choice,part,features} from './parts.mjs'
 import {observe} from './read.mjs'
 
 // A second, syntax-sensitive path. Change one constituency at a time,
@@ -9,7 +10,7 @@ function expanded(t) {
   const {person,item,role}=t.spec
   const [cl,go]=people[person]||[]
   return t.nodes.map(n=>{
-    const forms=n.forms.slice()
+    const forms=n.forms.concat(inflections(t,n))
     const mark=forms[0].marks
     if(n.id==='plan'&&go){
       for(const f of n.forms){
@@ -27,10 +28,10 @@ function expanded(t) {
     }
     if(n.id==='time'&&n.es==='ahora')forms.push(choice('ahora mismo',mark))
     if(n.id==='desire'){
-      forms.push(choice(n.es.replace(' ganas ',' muchas ganas '),mark))
+      for(const degree of ['muchas','muchísimas'])forms.push(choice(n.es.replace(' ganas ',' '+degree+' ganas '),mark))
     }
     if(n.id==='preference'&&!t.parts.includes('comparison')&&!t.spec.pastLike){
-      forms.push(choice(n.es+' mucho',mark))
+      forms.push(choice(n.es+' mucho',mark),choice('no '+n.es,{},'changed'))
       if(person==='je')forms.push(choice('a mí sí '+n.es,mark))
       if(/^\w+ gustan?$/.test(n.es))forms.push(choice(n.es.replace('gusta','encanta'),{number:'bypassed'}))
     }
@@ -49,6 +50,12 @@ function expanded(t) {
 }
 function* reorder(t,seq) {
   yield seq
+  if(seq[0].id==='desire'&&seq[1]?.es.startsWith('del ')){
+    const who=people[t.spec.person]
+    const marks={desire:'bypassed'}
+    const alt=part('desire',who[9],'',marks,[choice(who[0]+' gustaría',marks),choice(who[0]+' apetece',marks)])
+    yield [alt,part('object',t.spec.item.es,'',{lexeme:yes}),...seq.slice(2)]
+  }
   if(seq[0].id==='preference'&&!t.parts.includes('comparison')&&!t.spec.pastLike&&seq[1]?.id==='object'){
     const first=seq[0]
     const focus={...first,forms:first.forms.flatMap(f=>[f,...['sí','sí que'].map(h=>choice(h+' '+f.s,f.marks,f.status))])}
@@ -59,6 +66,11 @@ function* reorder(t,seq) {
   const when=seq.find(n=>n.id==='time')
   if(p>=0&&when)yield [...seq.slice(0,p+1),when,...seq.slice(p+1).filter(n=>n!==when)]
   const why=seq.findIndex(n=>n.id==='reason')
+  if(why===seq.length-1&&seq[why].es.startsWith('porque ')){
+    const n=seq[why]
+    const head={...n,forms:n.forms.map(f=>({...f,s:f.s.replace(/^porque /,'como ')}))}
+    yield [head,...seq.slice(0,why)]
+  }
   if(why>0&&seq[why].es==='porque'){
     const reason=part('reason','como','comme',{reason:yes})
     yield [reason,...seq.slice(why+1),...seq.slice(0,why)]
@@ -85,6 +97,7 @@ function* reorder(t,seq) {
     if(t.spec.role==='eat')yield [part('plan',refl+' '+head,'',marks,[choice(head+refl,marks)]),...seq.slice(1)]
     if(seq[2]){
       const clause=[seq[1],part('copula',n.sp?'son':'es',''),seq[2]]
+      yield [seq[1],part('relative','que',''),seq[0],clause[1],seq[2]]
       yield [...clause,resume]
       yield [...clause,part('join','y',''),resume]
       yield [...clause,part('join','y',''),seq[0],seq[1]]

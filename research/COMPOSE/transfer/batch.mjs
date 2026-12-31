@@ -104,6 +104,8 @@ export function batch(stage,out,signals){
       const stress=distinct(primary.sort((a,b)=>hash(a.fr)-hash(b.fr)),1000)
       jsonl(join(out,'stress.jsonl'),stress)
       jsonl(join(out,'other.jsonl'),other)
+      jsonl(join(out,'desire.jsonl'),other.filter(r=>r.parts.includes('desire')))
+      jsonl(join(out,'physical.jsonl'),other.filter(r=>r.parts.includes('plan')&&r.parts.includes('condition')))
       jsonl(join(out,'combined.jsonl'),[...stress,...other])
     }
   }

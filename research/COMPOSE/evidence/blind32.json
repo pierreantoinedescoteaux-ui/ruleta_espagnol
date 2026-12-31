@@ -1,0 +1,514 @@
+[
+ {
+  "id": 1,
+  "es": "Si tenemos una reunión, voy a escribir sobre la revista que mencionaste ayer porque quiero explicarlo bien.",
+  "fr": "Si on a une réunion, je vais écrire sur le magazine dont tu m’as parlé hier parce que je veux bien expliquer tout ça.",
+  "alt": "Si tenemos una reunión, yo voy a escribir sobre la revista que mencionaste ayer porque quiero explicarlo bien.",
+  "foil": "Si tenemos una reunión, no voy a escribir sobre la revista que mencionaste ayer porque quiero explicarlo bien.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "la revista",
+   "person": "je",
+   "action": "write",
+   "condition": "tenemos una reunión",
+   "reference": "mentioned",
+   "reason": "explain"
+  }
+ },
+ {
+  "id": 2,
+  "es": "Si me lo piden, voy a buscar información sobre el presentador que mencionaste ayer porque quiero ayudar.",
+  "fr": "Si on me le demande, je vais chercher des renseignements sur le présentateur dont tu m’as parlé hier parce que je veux aider.",
+  "alt": "Si me lo piden, yo voy a buscar información sobre el presentador que mencionaste ayer porque quiero ayudar.",
+  "foil": "Si me lo piden, no voy a buscar información sobre el presentador que mencionaste ayer porque quiero ayudar.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "el presentador",
+   "person": "je",
+   "action": "research",
+   "condition": "me lo piden",
+   "reference": "mentioned",
+   "reason": "help"
+  }
+ },
+ {
+  "id": 3,
+  "es": "Si viene el guía, voy a hacer una pregunta sobre la crema que mencionaste ayer porque quiero saber más.",
+  "fr": "Si le guide vient, je vais poser une question sur la crème dont tu as parlé hier parce que je veux en savoir plus.",
+  "alt": "Si viene el guía, voy a preguntar por la crema de la que hablaste ayer porque quiero saber más.",
+  "foil": "Si viene el guía, voy a hacer una pregunta sobre la crema que mencionaste ayer porque quiero ayudar.",
+  "topic": "La toilette et les soins",
+  "meaning": {
+   "object": "la crema",
+   "person": "je",
+   "action": "ask",
+   "condition": "viene el guía",
+   "reference": "mentioned",
+   "reason": "curiosity"
+  }
+ },
+ {
+  "id": 4,
+  "es": "Si viene el guía, voy a preguntar sobre el fax que mencionaste ayer porque quiero saber más.",
+  "fr": "Si le guide vient, je vais poser une question sur le fax dont tu m’as parlé hier parce que je veux en savoir plus.",
+  "alt": "Si viene el guía, yo voy a preguntar sobre el fax que mencionaste ayer porque quiero saber más.",
+  "foil": "Si viene el guía, no voy a preguntar sobre el fax que mencionaste ayer porque quiero saber más.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "el fax",
+   "person": "je",
+   "action": "ask",
+   "condition": "viene el guía",
+   "reference": "mentioned",
+   "reason": "curiosity"
+  }
+ },
+ {
+  "id": 5,
+  "es": "Si voy a la biblioteca, voy a buscar información sobre el archivo que mencionaste ayer porque quiero aprender más.",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur le fichier dont tu as parlé hier parce que je veux en apprendre davantage.",
+  "alt": "Si voy a la biblioteca, voy a averiguar sobre el archivo del que hablaste ayer porque quiero aprender más.",
+  "foil": "Si voy a la biblioteca, voy a escribir sobre el archivo que mencionaste ayer porque quiero aprender más.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "el archivo",
+   "person": "je",
+   "action": "research",
+   "condition": "voy a la biblioteca",
+   "reference": "mentioned",
+   "reason": "learn"
+  }
+ },
+ {
+  "id": 6,
+  "es": "Si viene el guía, voy a preguntar sobre la satisfacción que mencionaste ayer porque quiero saber más.",
+  "fr": "Si le guide vient, je vais poser une question sur la satisfaction dont tu as parlé hier parce que je veux en savoir plus.",
+  "alt": "Si el guía viene, voy a hacer una pregunta acerca de la satisfacción que mencionaste ayer porque quiero saber más del tema.",
+  "foil": "Si no viene el guía, voy a preguntar sobre la satisfacción que mencionaste ayer porque quiero saber más.",
+  "topic": "Émotions",
+  "meaning": {
+   "object": "la satisfacción",
+   "person": "je",
+   "action": "ask",
+   "condition": "viene el guía",
+   "reference": "mentioned",
+   "reason": "curiosity"
+  }
+ },
+ {
+  "id": 7,
+  "es": "Si viene el guía, voy a preguntar sobre la crema que mencionaste ayer porque quiero saber más.",
+  "fr": "Si le guide vient, je vais poser une question sur la crème dont tu m’as parlé hier parce que je veux en savoir plus.",
+  "alt": "Si viene el guía, yo voy a preguntar sobre la crema que mencionaste ayer porque quiero saber más.",
+  "foil": "Si viene el guía, no voy a preguntar sobre la crema que mencionaste ayer porque quiero saber más.",
+  "topic": "La toilette et les soins",
+  "meaning": {
+   "object": "la crema",
+   "person": "je",
+   "action": "ask",
+   "condition": "viene el guía",
+   "reference": "mentioned",
+   "reason": "curiosity"
+  }
+ },
+ {
+  "id": 8,
+  "es": "Si me lo piden, voy a buscar información sobre la tecnología que mencionaste ayer porque quiero ayudar.",
+  "fr": "Si on me le demande, je vais chercher des renseignements sur la technologie dont tu m’as parlé hier parce que je veux aider.",
+  "alt": "Si me lo piden, yo voy a buscar información sobre la tecnología que mencionaste ayer porque quiero ayudar.",
+  "foil": "Si me lo piden, no voy a buscar información sobre la tecnología que mencionaste ayer porque quiero ayudar.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "la tecnología",
+   "person": "je",
+   "action": "research",
+   "condition": "me lo piden",
+   "reference": "mentioned",
+   "reason": "help"
+  }
+ },
+ {
+  "id": 9,
+  "es": "Si me llaman, voy a preguntar sobre el correo electrónico que mencionaste ayer porque quiero aclarar una duda.",
+  "fr": "Si on m’appelle, je vais poser une question sur le courriel dont tu m’as parlé hier parce que je veux éclaircir un point.",
+  "alt": "Si me llaman, yo voy a preguntar sobre el correo electrónico que mencionaste ayer porque quiero aclarar una duda.",
+  "foil": "Si me llaman, no voy a preguntar sobre el correo electrónico que mencionaste ayer porque quiero aclarar una duda.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "el correo electrónico",
+   "person": "je",
+   "action": "ask",
+   "condition": "me llaman",
+   "reference": "mentioned",
+   "reason": "clarification"
+  }
+ },
+ {
+  "id": 10,
+  "es": "Si me llaman, voy a preguntar sobre la nota que mencionaste ayer porque quiero aclarar una duda.",
+  "fr": "Si on m’appelle, je vais poser une question sur la note dont tu m’as parlé hier parce que je veux éclaircir un point.",
+  "alt": "Si me llaman, yo voy a preguntar sobre la nota que mencionaste ayer porque quiero aclarar una duda.",
+  "foil": "Si me llaman, no voy a preguntar sobre la nota que mencionaste ayer porque quiero aclarar una duda.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "la nota",
+   "person": "je",
+   "action": "ask",
+   "condition": "me llaman",
+   "reference": "mentioned",
+   "reason": "clarification"
+  }
+ },
+ {
+  "id": 11,
+  "es": "Si viene el guía, voy a preguntar sobre la satisfacción que mencionaste ayer porque quiero saber más.",
+  "fr": "Si le guide vient, je vais poser une question sur la satisfaction dont tu m’as parlé hier parce que je veux en savoir plus.",
+  "alt": "Si viene el guía, yo voy a preguntar sobre la satisfacción que mencionaste ayer porque quiero saber más.",
+  "foil": "Si viene el guía, no voy a preguntar sobre la satisfacción que mencionaste ayer porque quiero saber más.",
+  "topic": "Émotions",
+  "meaning": {
+   "object": "la satisfacción",
+   "person": "je",
+   "action": "ask",
+   "condition": "viene el guía",
+   "reference": "mentioned",
+   "reason": "curiosity"
+  }
+ },
+ {
+  "id": 12,
+  "es": "Si hay un debate, voy a hablar de la confirmación que mencionaste ayer porque quiero verificar la información.",
+  "fr": "S’il y a un débat, je vais parler de la confirmation que tu as mentionnée hier parce que je veux vérifier l’information.",
+  "alt": "Si hay un debate, voy a hablar sobre la confirmación de la que hablaste ayer porque quiero comprobar la información.",
+  "foil": "Si hay un debate, voy a hablar de la confirmación que mencionaste ayer porque quiero explicar la información.",
+  "topic": "Du verbe au nom",
+  "meaning": {
+   "object": "la confirmación",
+   "person": "je",
+   "action": "discuss",
+   "condition": "hay un debate",
+   "reference": "mentioned",
+   "reason": "check"
+  }
+ },
+ {
+  "id": 13,
+  "es": "Si tenemos una reunión, voy a escribir sobre la entrevista que mencionaste ayer porque quiero explicar bien el tema.",
+  "fr": "Si on a une réunion, je vais écrire sur l’interview que tu as mentionnée hier parce que je veux bien expliquer le sujet.",
+  "alt": "Si tenemos una reunión, voy a redactar un texto sobre la entrevista que mencionaste ayer porque quiero explicarlo bien.",
+  "foil": "Si tenemos una reunión, voy a hablar sobre la entrevista que mencionaste ayer porque quiero explicar bien el tema.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "la entrevista",
+   "person": "je",
+   "action": "write",
+   "condition": "tenemos una reunión",
+   "reference": "mentioned",
+   "reason": "explain"
+  }
+ },
+ {
+  "id": 14,
+  "es": "Si tenemos una reunión, voy a escribir sobre el teléfono fijo que mencionaste ayer porque quiero explicarlo bien.",
+  "fr": "Si on a une réunion, je vais écrire sur le téléphone fixe dont tu m’as parlé hier parce que je veux bien expliquer tout ça.",
+  "alt": "Si tenemos una reunión, yo voy a escribir sobre el teléfono fijo que mencionaste ayer porque quiero explicarlo bien.",
+  "foil": "Si tenemos una reunión, no voy a escribir sobre el teléfono fijo que mencionaste ayer porque quiero explicarlo bien.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "el teléfono fijo",
+   "person": "je",
+   "action": "write",
+   "condition": "tenemos una reunión",
+   "reference": "mentioned",
+   "reason": "explain"
+  }
+ },
+ {
+  "id": 15,
+  "es": "Si me llaman, voy a preguntar por el correo electrónico que mencionaste ayer porque quiero aclarar una duda.",
+  "fr": "Si on m’appelle, je vais poser une question sur le courriel que tu as mentionné hier parce que je veux lever un doute.",
+  "alt": "Si me llaman, voy a hacer una pregunta acerca del correo electrónico que mencionaste ayer porque quiero salir de una duda.",
+  "foil": "Si me escriben, voy a preguntar por el correo electrónico que mencionaste ayer porque quiero aclarar una duda.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "el correo electrónico",
+   "person": "je",
+   "action": "ask",
+   "condition": "me llaman",
+   "reference": "mentioned",
+   "reason": "clarification"
+  }
+ },
+ {
+  "id": 16,
+  "es": "Si voy a la biblioteca, voy a buscar información sobre el archivo que mencionaste ayer porque quiero aprender más.",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur le fichier dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "alt": "Si voy a la biblioteca, yo voy a buscar información sobre el archivo que mencionaste ayer porque quiero aprender más.",
+  "foil": "Si voy a la biblioteca, no voy a buscar información sobre el archivo que mencionaste ayer porque quiero aprender más.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "el archivo",
+   "person": "je",
+   "action": "research",
+   "condition": "voy a la biblioteca",
+   "reference": "mentioned",
+   "reason": "learn"
+  }
+ },
+ {
+  "id": 17,
+  "es": "Si confirman la entrevista, voy a hablar de los anuncios que mencionaste ayer porque quiero prepararme.",
+  "fr": "Si on confirme l’entretien, je vais parler des petites annonces dont tu m’as parlé hier parce que je veux me préparer.",
+  "alt": "Si confirman la entrevista, yo voy a hablar de los anuncios que mencionaste ayer porque quiero prepararme.",
+  "foil": "Si confirman la entrevista, no voy a hablar de los anuncios que mencionaste ayer porque quiero prepararme.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "los anuncios",
+   "person": "je",
+   "action": "discuss",
+   "condition": "confirman la entrevista",
+   "reference": "mentioned",
+   "reason": "prepare"
+  }
+ },
+ {
+  "id": 18,
+  "es": "Si confirman la entrevista, voy a hablar del cansancio que mencionaste ayer porque quiero prepararme.",
+  "fr": "Si on confirme l’entretien, je vais parler de la fatigue dont tu m’as parlé hier parce que je veux me préparer.",
+  "alt": "Si confirman la entrevista, yo voy a hablar del cansancio que mencionaste ayer porque quiero prepararme.",
+  "foil": "Si confirman la entrevista, no voy a hablar del cansancio que mencionaste ayer porque quiero prepararme.",
+  "topic": "Émotions",
+  "meaning": {
+   "object": "el cansancio",
+   "person": "je",
+   "action": "discuss",
+   "condition": "confirman la entrevista",
+   "reference": "mentioned",
+   "reason": "prepare"
+  }
+ },
+ {
+  "id": 19,
+  "es": "Si hay un debate, voy a hablar de la confirmación que mencionaste ayer porque quiero verificar los datos.",
+  "fr": "S’il y a un débat, je vais parler de la confirmation dont tu m’as parlé hier parce que je veux vérifier les informations.",
+  "alt": "Si hay un debate, yo voy a hablar de la confirmación que mencionaste ayer porque quiero verificar los datos.",
+  "foil": "Si hay un debate, no voy a hablar de la confirmación que mencionaste ayer porque quiero verificar los datos.",
+  "topic": "Du verbe au nom",
+  "meaning": {
+   "object": "la confirmación",
+   "person": "je",
+   "action": "discuss",
+   "condition": "hay un debate",
+   "reference": "mentioned",
+   "reason": "check"
+  }
+ },
+ {
+  "id": 20,
+  "es": "Si me llaman, voy a preguntar por la nota que mencionaste ayer porque quiero aclarar una duda.",
+  "fr": "Si on m’appelle, je vais poser une question sur la note que tu as mentionnée hier parce que je veux dissiper un doute.",
+  "alt": "Si me llaman, voy a hacer una pregunta sobre la nota que mencionaste ayer porque quiero salir de una duda.",
+  "foil": "Si me llaman, voy a preguntar por la nota que mencionaste ayer porque quiero prepararme.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "la nota",
+   "person": "je",
+   "action": "ask",
+   "condition": "me llaman",
+   "reference": "mentioned",
+   "reason": "clarification"
+  }
+ },
+ {
+  "id": 21,
+  "es": "Si tenemos una reunión, voy a escribir sobre la entrevista que mencionaste ayer porque quiero explicarlo bien.",
+  "fr": "Si on a une réunion, je vais écrire sur l’interview dont tu m’as parlé hier parce que je veux bien expliquer tout ça.",
+  "alt": "Si tenemos una reunión, yo voy a escribir sobre la entrevista que mencionaste ayer porque quiero explicarlo bien.",
+  "foil": "Si tenemos una reunión, no voy a escribir sobre la entrevista que mencionaste ayer porque quiero explicarlo bien.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "la entrevista",
+   "person": "je",
+   "action": "write",
+   "condition": "tenemos una reunión",
+   "reference": "mentioned",
+   "reason": "explain"
+  }
+ },
+ {
+  "id": 22,
+  "es": "Si viene el guía, voy a preguntar por el fax que mencionaste ayer porque quiero saber más.",
+  "fr": "Si le guide vient, je vais poser une question sur le fax que tu as mentionné hier parce que je veux en savoir plus.",
+  "alt": "Si el guía viene, voy a hacer una pregunta sobre el fax del que hablaste ayer porque quiero saber más al respecto.",
+  "foil": "Si viene el guía, voy a preguntar por el fax que mencionó ayer porque quiero saber más.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "el fax",
+   "person": "je",
+   "action": "ask",
+   "condition": "viene el guía",
+   "reference": "mentioned",
+   "reason": "curiosity"
+  }
+ },
+ {
+  "id": 23,
+  "es": "Si tenemos una reunión, voy a escribir sobre el teléfono fijo que mencionaste ayer porque quiero explicar bien el tema.",
+  "fr": "Si on a une réunion, je vais écrire sur le téléphone fixe dont tu as parlé hier parce que je veux bien expliquer le sujet.",
+  "alt": "Si tenemos una reunión, voy a redactar un texto acerca del teléfono fijo del que hablaste ayer porque quiero explicarlo bien.",
+  "foil": "Si tenemos una reunión, voy a escribir sobre el teléfono celular que mencionaste ayer porque quiero explicar bien el tema.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "el teléfono fijo",
+   "person": "je",
+   "action": "write",
+   "condition": "tenemos una reunión",
+   "reference": "mentioned",
+   "reason": "explain"
+  }
+ },
+ {
+  "id": 24,
+  "es": "Si voy a la biblioteca, voy a buscar información sobre la batería que mencionaste ayer porque quiero aprender más.",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des informations sur la batterie que tu as mentionnée hier parce que je veux en apprendre davantage.",
+  "alt": "Si voy a la biblioteca, voy a buscar datos acerca de la batería que mencionaste ayer porque quiero aprender más sobre el tema.",
+  "foil": "Si voy a la biblioteca, voy a buscar información sobre la batería que mencionaste hoy porque quiero aprender más.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "la batería",
+   "person": "je",
+   "action": "research",
+   "condition": "voy a la biblioteca",
+   "reference": "mentioned",
+   "reason": "learn"
+  }
+ },
+ {
+  "id": 25,
+  "es": "Si confirman la entrevista, voy a hablar del cansancio que mencionaste ayer porque quiero prepararme.",
+  "fr": "Si on confirme l’interview, je vais parler de la fatigue que tu as mentionnée hier parce que je veux me préparer.",
+  "alt": "Si confirman la entrevista, voy a hablar sobre el cansancio del que hablaste ayer porque me quiero preparar.",
+  "foil": "Si cancelan la entrevista, voy a hablar del cansancio que mencionaste ayer porque quiero prepararme.",
+  "topic": "Émotions",
+  "meaning": {
+   "object": "el cansancio",
+   "person": "je",
+   "action": "discuss",
+   "condition": "confirman la entrevista",
+   "reference": "mentioned",
+   "reason": "prepare"
+  }
+ },
+ {
+  "id": 26,
+  "es": "Si me lo piden, voy a buscar información sobre el presentador que mencionaste ayer porque quiero ayudar.",
+  "fr": "Si on me le demande, je vais chercher des renseignements sur le présentateur que tu as mentionné hier parce que je veux aider.",
+  "alt": "Si me lo piden, voy a averiguar sobre el presentador del que hablaste ayer porque quiero ayudar.",
+  "foil": "Si me lo piden, voy a buscar información sobre el presentador que mencionaste ayer porque quiero aprender más.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "el presentador",
+   "person": "je",
+   "action": "research",
+   "condition": "me lo piden",
+   "reference": "mentioned",
+   "reason": "help"
+  }
+ },
+ {
+  "id": 27,
+  "es": "Si me lo piden, voy a buscar información sobre la tecnología que mencionaste ayer porque quiero ayudar.",
+  "fr": "Si on me le demande, je vais chercher des informations sur la technologie que tu as mentionnée hier parce que je veux aider.",
+  "alt": "Si me lo piden, voy a investigar sobre la tecnología que mencionaste ayer porque quiero dar una mano.",
+  "foil": "Si me llaman, voy a buscar información sobre la tecnología que mencionaste ayer porque quiero ayudar.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "la tecnología",
+   "person": "je",
+   "action": "research",
+   "condition": "me lo piden",
+   "reference": "mentioned",
+   "reason": "help"
+  }
+ },
+ {
+  "id": 28,
+  "es": "Si me lo piden, voy a buscar información sobre la organización que mencionaste ayer porque quiero ayudar.",
+  "fr": "Si on me le demande, je vais chercher des renseignements sur l’organisation dont tu m’as parlé hier parce que je veux aider.",
+  "alt": "Si me lo piden, yo voy a buscar información sobre la organización que mencionaste ayer porque quiero ayudar.",
+  "foil": "Si me lo piden, no voy a buscar información sobre la organización que mencionaste ayer porque quiero ayudar.",
+  "topic": "Du verbe au nom",
+  "meaning": {
+   "object": "la organización",
+   "person": "je",
+   "action": "research",
+   "condition": "me lo piden",
+   "reference": "mentioned",
+   "reason": "help"
+  }
+ },
+ {
+  "id": 29,
+  "es": "Si tenemos una reunión, voy a escribir sobre la revista que mencionaste ayer porque quiero explicar bien el tema.",
+  "fr": "Si on a une réunion, je vais écrire sur la revue dont tu as parlé hier parce que je veux bien expliquer le sujet.",
+  "alt": "Si tenemos una reunión, voy a escribir acerca de la revista de la que hablaste ayer porque quiero explicarme bien.",
+  "foil": "Si tenemos una reunión, voy a escribir sobre la revista que mencionaste anoche porque quiero explicar bien el tema.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "la revista",
+   "person": "je",
+   "action": "write",
+   "condition": "tenemos una reunión",
+   "reference": "mentioned",
+   "reason": "explain"
+  }
+ },
+ {
+  "id": 30,
+  "es": "Si me lo piden, voy a buscar información sobre la organización que mencionaste ayer porque quiero ayudar.",
+  "fr": "Si on me le demande, je vais chercher des renseignements sur l’organisation que tu as mentionnée hier parce que je veux aider.",
+  "alt": "Si me lo piden, voy a averiguar sobre la organización que mencionaste ayer porque quiero ayudar.",
+  "foil": "Si me lo piden, voy a buscar información sobre la organización que mencioné ayer porque quiero ayudar.",
+  "topic": "Du verbe au nom",
+  "meaning": {
+   "object": "la organización",
+   "person": "je",
+   "action": "research",
+   "condition": "me lo piden",
+   "reference": "mentioned",
+   "reason": "help"
+  }
+ },
+ {
+  "id": 31,
+  "es": "Si confirman la entrevista, voy a hablar de los anuncios que mencionaste ayer porque quiero prepararme.",
+  "fr": "Si on confirme l’interview, je vais parler des annonces que tu as mentionnées hier parce que je veux me préparer.",
+  "alt": "Si confirman la entrevista, voy a hablar sobre los anuncios de los que hablaste ayer porque me quiero preparar.",
+  "foil": "Si confirman la entrevista, voy a hablar del anuncio que mencionaste ayer porque quiero prepararme.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "los anuncios",
+   "person": "je",
+   "action": "discuss",
+   "condition": "confirman la entrevista",
+   "reference": "mentioned",
+   "reason": "prepare"
+  }
+ },
+ {
+  "id": 32,
+  "es": "Si voy a la biblioteca, voy a buscar información sobre la batería que mencionaste ayer porque quiero aprender más.",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur la batterie dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "alt": "Si voy a la biblioteca, yo voy a buscar información sobre la batería que mencionaste ayer porque quiero aprender más.",
+  "foil": "Si voy a la biblioteca, no voy a buscar información sobre la batería que mencionaste ayer porque quiero aprender más.",
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "la batería",
+   "person": "je",
+   "action": "research",
+   "condition": "voy a la biblioteca",
+   "reference": "mentioned",
+   "reason": "learn"
+  }
+ }
+]

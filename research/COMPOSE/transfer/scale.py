@@ -33,7 +33,7 @@ def run(stage,d,source=None):
         def test(owner,*args):
             return json.loads(command('python3','-B','research/scale/transfer.py',owner,'--stage',str(stage),*args))['results']
         stats['control']=test('COMPOSE','--out',folder/'trace.json')
-        for group in ['stress','other','combined','hybrid']:
+        for group in ['stress','desire','physical','other','combined','hybrid']:
             results=test('VARIETY','--rows',folder/(group+'.jsonl'))
             (folder/(group+'-variety.json')).write_text(json.dumps(results,ensure_ascii=False,indent=1))
             stats[group]=[results[k] for k in ('distinct_candidates','after_surface_slot_controls')]

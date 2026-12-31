@@ -1,0 +1,194 @@
+[
+ {
+  "id": 1,
+  "topic": "Du verbe au nom",
+  "meaning": {
+   "object": "la organización",
+   "person": "je",
+   "action": "research",
+   "condition": "me lo piden",
+   "reference": "mentioned",
+   "reason": "help"
+  }
+ },
+ {
+  "id": 2,
+  "topic": "La toilette et les soins",
+  "meaning": {
+   "object": "la crema",
+   "person": "je",
+   "action": "ask",
+   "condition": "viene el guía",
+   "reference": "mentioned",
+   "reason": "curiosity"
+  }
+ },
+ {
+  "id": 3,
+  "topic": "Émotions",
+  "meaning": {
+   "object": "la satisfacción",
+   "person": "je",
+   "action": "ask",
+   "condition": "viene el guía",
+   "reference": "mentioned",
+   "reason": "curiosity"
+  }
+ },
+ {
+  "id": 4,
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "la batería",
+   "person": "je",
+   "action": "research",
+   "condition": "voy a la biblioteca",
+   "reference": "mentioned",
+   "reason": "learn"
+  }
+ },
+ {
+  "id": 5,
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "el archivo",
+   "person": "je",
+   "action": "research",
+   "condition": "voy a la biblioteca",
+   "reference": "mentioned",
+   "reason": "learn"
+  }
+ },
+ {
+  "id": 6,
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "la tecnología",
+   "person": "je",
+   "action": "research",
+   "condition": "me lo piden",
+   "reference": "mentioned",
+   "reason": "help"
+  }
+ },
+ {
+  "id": 7,
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "el teléfono fijo",
+   "person": "je",
+   "action": "write",
+   "condition": "tenemos una reunión",
+   "reference": "mentioned",
+   "reason": "explain"
+  }
+ },
+ {
+  "id": 8,
+  "topic": "Émotions",
+  "meaning": {
+   "object": "el cansancio",
+   "person": "je",
+   "action": "discuss",
+   "condition": "confirman la entrevista",
+   "reference": "mentioned",
+   "reason": "prepare"
+  }
+ },
+ {
+  "id": 9,
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "la nota",
+   "person": "je",
+   "action": "ask",
+   "condition": "me llaman",
+   "reference": "mentioned",
+   "reason": "clarification"
+  }
+ },
+ {
+  "id": 10,
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "el fax",
+   "person": "je",
+   "action": "ask",
+   "condition": "viene el guía",
+   "reference": "mentioned",
+   "reason": "curiosity"
+  }
+ },
+ {
+  "id": 11,
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "la entrevista",
+   "person": "je",
+   "action": "write",
+   "condition": "tenemos una reunión",
+   "reference": "mentioned",
+   "reason": "explain"
+  }
+ },
+ {
+  "id": 12,
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "el presentador",
+   "person": "je",
+   "action": "research",
+   "condition": "me lo piden",
+   "reference": "mentioned",
+   "reason": "help"
+  }
+ },
+ {
+  "id": 13,
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "el correo electrónico",
+   "person": "je",
+   "action": "ask",
+   "condition": "me llaman",
+   "reference": "mentioned",
+   "reason": "clarification"
+  }
+ },
+ {
+  "id": 14,
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "la revista",
+   "person": "je",
+   "action": "write",
+   "condition": "tenemos una reunión",
+   "reference": "mentioned",
+   "reason": "explain"
+  }
+ },
+ {
+  "id": 15,
+  "topic": "Écrans et messages",
+  "meaning": {
+   "object": "los anuncios",
+   "person": "je",
+   "action": "discuss",
+   "condition": "confirman la entrevista",
+   "reference": "mentioned",
+   "reason": "prepare"
+  }
+ },
+ {
+  "id": 16,
+  "topic": "Du verbe au nom",
+  "meaning": {
+   "object": "la confirmación",
+   "person": "je",
+   "action": "discuss",
+   "condition": "hay un debate",
+   "reference": "mentioned",
+   "reason": "check"
+  }
+ }
+]

@@ -1,0 +1,322 @@
+[
+  {
+    "id": 1,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": false,
+    "odd": false,
+    "reason": "The magazine and reason are clear. Lo can refer to the whole matter. Adding yo only emphasizes the writer."
+  },
+  {
+    "id": 2,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": false,
+    "odd": false,
+    "reason": "The research and offer of help match. The alternative just adds the subject pronoun."
+  },
+  {
+    "id": 3,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": true,
+    "reason": "The guide and skin cream make an unusual pair, but asking about it works. Preguntar por and de la que give another construction."
+  },
+  {
+    "id": 4,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": false,
+    "odd": true,
+    "reason": "The guide and fax need context. The question remains clear. Explicit yo adds little and the foil negates asking."
+  },
+  {
+    "id": 5,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "Averiguar sobre is idiomatic in parts of Latin America. Del que hablaste also changes the construction. Writing is a different task."
+  },
+  {
+    "id": 6,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": true,
+    "reason": "It is unclear what satisfaction a guide would discuss, but the reference makes it possible. The alternative recasts the question and changes word order."
+  },
+  {
+    "id": 7,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": false,
+    "odd": true,
+    "reason": "Asking a guide about cream is unexpected but coherent. The only alternative change is yo."
+  },
+  {
+    "id": 8,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": false,
+    "odd": false,
+    "reason": "Useful, direct request to research the technology. Yo alone adds emphasis. Negation changes the decision."
+  },
+  {
+    "id": 9,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": false,
+    "odd": false,
+    "reason": "The email and wish for clarification match in both languages. Explicit yo contributes little extra practice."
+  },
+  {
+    "id": 10,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": false,
+    "odd": false,
+    "reason": "The topic supports reading nota as a message. The alternative repeats the same construction with yo."
+  },
+  {
+    "id": 11,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": false,
+    "odd": true,
+    "reason": "The abstract feeling is an unusual thing to ask a guide about. Both Spanish forms work, with only yo distinguishing them."
+  },
+  {
+    "id": 12,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": true,
+    "reason": "The link between debating a confirmation and checking information is vague but possible. De la que is a useful change and explaining differs from checking."
+  },
+  {
+    "id": 13,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "Redactar un texto recasts escribir with an explicit object. Lo can refer to the subject matter. The foil switches to speaking."
+  },
+  {
+    "id": 14,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": false,
+    "odd": true,
+    "reason": "Writing about a particular landline if a meeting happens needs context. The Spanish is sound. Yo adds emphasis only."
+  },
+  {
+    "id": 15,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "Preguntar por can mean inquire about here. Hacer una pregunta acerca de and salir de una duda are useful. The foil switches calls to writing."
+  },
+  {
+    "id": 16,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": false,
+    "odd": false,
+    "reason": "The file and library research fit. Yo makes no substantial structural change. Negation reverses the research plan."
+  },
+  {
+    "id": 17,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": false,
+    "odd": false,
+    "reason": "Petites annonces is a narrower but plausible reading of anuncios in an interview context. The Spanish alternative just stresses the speaker."
+  },
+  {
+    "id": 18,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": false,
+    "odd": true,
+    "reason": "An interview about fatigue would make this work. Without that context the connection to preparing feels unusual. Yo is the only change."
+  },
+  {
+    "id": 19,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": false,
+    "odd": true,
+    "reason": "The confirmation and debate are loosely connected. Checking the data fits, but the alternative only adds yo."
+  },
+  {
+    "id": 20,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "The clarification can be expressed with either construction. Hacer una pregunta adds practice and the foil changes the purpose."
+  },
+  {
+    "id": 21,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": false,
+    "odd": false,
+    "reason": "The interview suits a meeting about writing. Lo can refer to the general issue. The sole alternative change is yo."
+  },
+  {
+    "id": 22,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": false,
+    "varied": true,
+    "odd": true,
+    "reason": "A guide and fax make an unusual pair. The alternative recasts the question. Mencionó could address the same listener as usted, so the foil is ambiguous."
+  },
+  {
+    "id": 23,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": true,
+    "reason": "A meeting prompting a piece about a landline feels unusual but works. Redactar un texto and del que vary the syntax. A mobile changes the object."
+  },
+  {
+    "id": 24,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": false,
+    "odd": false,
+    "reason": "The battery research is clear. The changes largely swap synonyms and expand the topic while retaining buscar plus a noun. Hoy changes the reference."
+  },
+  {
+    "id": 25,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": true,
+    "reason": "Discussing fatigue to prepare for an interview needs context. The relative clause and clitic position vary usefully. Cancellation changes the condition."
+  },
+  {
+    "id": 26,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "The Latin American averiguar sobre and del que hablaste both fit. Learning replaces helping in the foil."
+  },
+  {
+    "id": 27,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "Investigar replaces the verb and object, and dar una mano is a natural idiom. Calling does not entail a request."
+  },
+  {
+    "id": 28,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": false,
+    "odd": false,
+    "reason": "The organization is the stated research subject and the reason matches. Adding yo leaves the construction intact."
+  },
+  {
+    "id": 29,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": false,
+    "varied": true,
+    "odd": false,
+    "reason": "Explicarme bien stresses expressing oneself clearly and still fits the broad aim. Anoche can be the same event as ayer, so it is a weak foil."
+  },
+  {
+    "id": 30,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "Averiguar sobre is a regional way to replace buscar información sobre. Mencioné switches the speaker of the earlier remark."
+  },
+  {
+    "id": 31,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": true,
+    "odd": false,
+    "reason": "The relative clause and pronoun placement give useful alternatives. One announcement changes the requested plural."
+  },
+  {
+    "id": 32,
+    "cue": true,
+    "model": true,
+    "alt": true,
+    "foil": true,
+    "varied": false,
+    "odd": false,
+    "reason": "The technology topic supports the battery reading. Yo alone adds little. The foil reverses the plan."
+  }
+]

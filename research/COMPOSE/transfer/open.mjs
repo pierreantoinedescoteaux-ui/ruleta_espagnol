@@ -35,6 +35,24 @@ export function freeReply(pool,answer,help=[],unrestricted=true) {
     const p=interpret(t,answer,help)
     if(p.message==='met') candidates.push({task:t,reading:p})
   }
+  // In a choice, an explicitly rejected option can be followed by a
+  // positive answer. Both halves must resolve in the same bounded pool.
+  if(!candidates.length&&pool.every(t=>t.spec?.parts?.includes('desire'))){
+    const clauses=/^(no [^.,;!?]+)[,;.] (?:pero )?([^,;!?]+)$/iu.exec(answer.trim())
+    if(clauses){
+      const [,negative,positive]=clauses
+      const rejected=pool.filter(t=>/^no /i.test(negative)&&interpret(t,negative.slice(3)).message==='met')
+      if(rejected.length===1)for(const task of pool){
+        if(task.spec.item.es===rejected[0].spec.item.es)continue
+        const reading=interpret(task,positive,help)
+        if(reading.message==='met'){
+          const offset=norm(negative).split(' ').length+Number(/[,;.] pero /i.test(answer))
+          reading.locations=reading.locations.map(p=>({...p,at:p.at+offset,end:p.end+offset}))
+          candidates.push({task,reading})
+        }
+      }
+    }
+  }
   const meanings=new Set(candidates.map(({task})=>JSON.stringify(task.meaning)))
   if(meanings.size!==1)return {message:'unknown',grammar:'unknown',evidence:{},next:'clarify',locations:[]}
   const {task,reading}=candidates[0]

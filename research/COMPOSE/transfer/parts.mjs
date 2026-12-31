@@ -119,7 +119,7 @@ export function plan(who,act,climb=false) {
       choice(go+' a '+inf,{plan:yes,pronoun:'probe'},'unknown'),
       choice(cl+' '+go+' a '+inf+cl,{plan:yes,pronoun:'miss'}))
   }
-  const future={poner:'pondr',devolver:'devolver',comprar:'comprar',llevar:'llevar',correr:'correr',comer:'comer',quitar:'quitar',probar:'probar'}[inf]
+  const future={poner:'pondr',devolver:'devolver',comprar:'comprar',llevar:'llevar',correr:'correr',comer:'comer',quitar:'quitar',probar:'probar'}[inf] || (reflexive&&/^[a-záéíóúñ]+ar$/.test(inf)?inf:null)
   if(future) variants.push(choice((reflexive?cl+' ':'')+future+either(who,'é','ás','emos'),
     {plan:'bypassed',...(reflexive?{pronoun:'bypassed'}:{})}))
   return part('plan',es(people[who],climb),aller+' '+fr,marks,variants)
@@ -148,9 +148,15 @@ export function reason(pair) {
 }
 export function desire(who,complement) {
   const p=people[who]
-  return [part('desire',p[8]+' ganas de',p[4]+' envie'+(/^[aâeéèhiouy]/i.test(complement.fr)?' d’':' de'),
-    {desire:yes},[choice(p[9],{desire:'bypassed'}),choice(p[8]+' ganas',{desire:'miss'}),
-      choice(p[0]+' apetece',{desire:'bypassed'})]),part('object',complement.es,complement.fr,{lexeme:yes})]
+  const plural=complement.sp??/^(las|los) /.test(complement.es)
+  const noun=plural||/^(el|un|una|la) /.test(complement.es)
+  const fr=noun?complement.fr.replace(/^le /,'du ').replace(/^les /,'des '):complement.fr
+  const contracted=noun&&fr!==complement.fr
+  const elision=/^[aâeéèhiouy]/i.test(fr)
+  const es=complement.es.replace(/^el /,'del ')
+  return [part('desire',p[8]+(es!==complement.es?' ganas':' ganas de'),p[4]+' envie'+(contracted?'':elision?' d’':' de'),
+    {desire:yes},[...(es!==complement.es?[]:[choice(p[9],{desire:'bypassed'}),choice(p[8]+' ganas',{desire:'miss'}),
+      choice(p[0]+(plural?' apetecen':' apetece'),{desire:'bypassed'}),choice(p[0]+(plural?' gustarían':' gustaría'),{desire:'bypassed'})])]),part('object',es,fr,{lexeme:yes})]
 }
 export function finish(spec,nodes,meaning,extra={}) {
   const line = lang=>sentence(nodes.map(n=>n[lang]).join(' ').replace(/’ /gu,'’').replace(/,(?=$)/,''))
