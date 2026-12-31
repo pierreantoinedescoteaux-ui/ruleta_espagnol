@@ -1,6 +1,54 @@
 # Ruleta · Spanish practice for French speakers
 
-**Our [learning north star](docs/LEARNING-DESIGN.md#north-star)** · Help learners combine familiar Spanish in new situations. [Research and open questions](docs/ENGINE-RESEARCH.md#evidence-for-the-north-star)
+## Our north star
+
+**Teach new Spanish words and patterns. Help learners combine them with what they already know to say something new.**
+
+You know *las botas rojas*. Today you learn how the thing you like changes the verb, as in *me gusta el abrigo* and *me gustan las botas*. Then someone asks *¿Qué vas a ponerte si llueve mañana?* Can you put those pieces together to answer, then adapt when the situation changes?
+
+| What you want to say | One way to say it |
+|---|---|
+| Describe the boots | Las botas son rojas. |
+| Explain a preference | Me gustan más las botas rojas que las negras. |
+| Make a plan and give a reason | Si mañana llueve, voy a ponerme las botas rojas porque me gustan más que las negras. |
+| Reuse that pattern at the market | Voy a comprar la manzana roja porque me gusta más que la verde. |
+
+**Two questions guide us.** What did you learn today? Can you use it a few days later in another unit, without seeing the answer?
+
+[Open Ruleta](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) · [Install for offline practice](docs/OFFLINE.md) · [Read the learning principles](docs/LEARNING-DESIGN.md#north-star)
+
+## What works today
+
+Ruleta teaches Latin American Spanish through a French interface, with a focus on Colombia. Follow the map and your daily plan, choose a verb and tense, practise vocabulary, revisit mistakes or try a guided dialogue. Those choices stay valuable. The curriculum gives you a destination, focused practice helps with a sticking point, and conversations give you a reason to use it.
+
+On Android, open the app in Chrome and choose **Install app** or **Add to home screen**. Check **Réglages → Hors ligne** before travelling. Progress is saved on your device. You can export a backup in **Réglages**. Speech features depend on your device and browser.
+
+## What we’re exploring next
+
+We want the same small patterns to work together across units. New vocabulary should open up new things to say in activities you already use. The path should keep introducing new words, meanings and patterns. The engine should decide how much to combine, when to isolate a difficulty and when to let you try again in a fresh situation.
+
+- **Meaning guides the choices.** Rain makes boots a likely suggestion. A dress in the rain is still possible. A surprising answer can be grammatical and useful.
+- **Feedback follows what you showed.** If you say *me gusta las botas rojas*, you got the color right. The next prompt should check whether you can use *gustan* with a different plural subject.
+- **The next research question** is whether we can discover and reuse those relationships with less hand-editing. The [offline prototype](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/raw/refs/heads/main/docs/Ruleta-atelier.html) still uses hand-picked combinations. Automatic discovery and adaptive practice across the curriculum remain open work.
+
+[How we teach](docs/LEARNING-DESIGN.md#learning-something-new) · [Types of questions](docs/LEARNING-DESIGN.md#choosing-the-question) · [Research index](docs/ENGINE-RESEARCH.md#research-index) · [Evidence and open questions](docs/ENGINE-RESEARCH.md#evidence-for-the-north-star) · [Roadmap](docs/ROADMAP.md)
+
+## Working on Ruleta
+
+Read the [project instructions](AGENTS.md) and [current handoff](docs/RESUME.md) first. For any learning change, identify what is new, what the learner can reuse and what a response in a changed situation actually demonstrates.
+
+Run the app locally with plain HTML, CSS and JavaScript modules. From the repository root, run the following command and open [localhost:8000](http://localhost:8000).
+
+```bash
+python3 -m http.server 8000
+```
+
+[Design](docs/DESIGN.md) · [Architecture](docs/ARCHITECTURE.md) · [Testing](docs/TESTING.md) · [Artwork](docs/IMAGES.md)
+
+<details>
+<summary>Earlier releases and design history through 1.79.0</summary>
+
+These notes describe past builds. For current priorities, see the [roadmap](docs/ROADMAP.md). The [original vision](docs/VISION.md) and [early feedback](docs/CONTEXT.md) are preserved for context.
 
 **[Rumbo 1.79.0 · Offline installation](docs/OFFLINE.md)** · Open the installed icon online once. Look for **Réglages → Hors ligne → ✓ Prêt hors ligne** before travelling. Use the same [app link](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) for friends.
 
@@ -92,31 +140,4 @@ Read [the handoff](docs/project.md) and [test priorities](docs/ROADMAP.md). Use 
 
 **v1.3** · Open [Carte](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/#carte) for a six-unit grammar path. Tap any stop to preview its tables. Optional browser speech recognition checks transcripts and may send audio to a transcription service. Manual practice and keyboard checks work offline.
 
-A small, gamified, mobile-first web app for drilling Spanish verb conjugations, with a Colombian / salsa theme.
-Spin three reels (verb · tense · subject), say a full sentence out loud (or type the form), reveal the answer with
-the rule behind it and an example sentence, then grade yourself. Mistakes come back more often (spaced repetition).
-
-**Play it:** https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/
-On Android Chrome: open the link, menu ⋮ → *Add to home screen* / *Install app*. Check **Prêt hors ligne** in the installed copy.
-
-- No account, no server, no AI, no build step. Plain HTML + CSS + JavaScript modules.
-- Progress is stored in the browser's `localStorage` on the device. Export/import a backup file in *Réglages*.
-- Interface language: French. Content: Latin American Spanish (no *vosotros*; *usted/ustedes* included).
-
-## Run locally
-
-```bash
-python3 -m http.server 8000   # then open http://localhost:8000
-```
-
-## Docs
-
-| File | What it is |
-|---|---|
-| [AGENTS.md](AGENTS.md) | **Start here if you are an AI assistant** (ChatGPT, Codex, Claude…) continuing this project |
-| [docs/VISION.md](docs/VISION.md) | Who it's for, goals, learning principles |
-| [docs/CONTEXT.md](docs/CONTEXT.md) | Everything the learner said, in detail, incl. ideas not built yet |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | Phases 1 to 5, what's done and what's next |
-| [docs/DESIGN.md](docs/DESIGN.md) | Look & feel, colours, sounds, UX rules |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Files, data model, conjugation engine, spaced repetition |
-| [docs/IMAGES.md](docs/IMAGES.md) | Image prompt pack + where generated images go |
+</details>

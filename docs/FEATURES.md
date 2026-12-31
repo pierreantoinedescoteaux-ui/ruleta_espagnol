@@ -1,6 +1,6 @@
 # Ruleta feature checklist
 
-**[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md) · [Learning design and transfer checks · R267–271](LEARNING-DESIGN.md#what-must-pass) · [Engine research · R272–275](ENGINE-RESEARCH.md) · [North star · R276](LEARNING-DESIGN.md#north-star)
+**[Last test, result and evidence by feature](TEST-STATUS.md)** · [How to verify a release](TESTING.md) · [Learning design and transfer checks · R267–271](LEARNING-DESIGN.md#what-must-pass) · [Engine research · R272–275](ENGINE-RESEARCH.md) · [North star · R276](LEARNING-DESIGN.md#north-star) · [New learning · R277](LEARNING-DESIGN.md#learning-something-new)
 
 [R256 · UI backlog and click checks](UI-BOARD.md). Keep automation separate from the app and from learner approval.
 

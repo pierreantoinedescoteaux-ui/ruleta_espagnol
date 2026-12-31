@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R277 · [Teach and transfer](LEARNING-DESIGN.md#learning-something-new)**. Compare a beginner, a learner with stable recall and a learner explicitly reviewing the same unit. Check the first new target, support and a changed independent attempt later. This remains part of engine research.
+
 **R276 · [Direction saved](LEARNING-DESIGN.md#north-star)**. Test relationship discovery and cross-unit composition under R273–275. Keep the [evidence and gaps](ENGINE-RESEARCH.md#evidence-for-the-north-star) separate from this decision.
 
 **R273–275 · [Engine feasibility](ENGINE-RESEARCH.md)**. Follow up on the first scan. Reproduce alternate-answer credit (for example, debo trabajar for tengo que trabajar) and detector ambiguity (hace … que). Measure unseen reach and review cost, compare evidence policies, then check guided production and the next action against the current path. Reassess dependent UI work using those results. Retain R268–271 as checks.

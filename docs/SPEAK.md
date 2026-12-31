@@ -1,5 +1,9 @@
 # Ruleta alongside Speak
 
+## What to learn from the comparison
+
+The learner especially values the generated situations and the ability to raise or lower difficulty. Preserve those qualities in the [engine comparisons](ENGINE-RESEARCH.md#comparison-cases). Ruleta should also choose what to teach next from the curriculum, distinguish missing vocabulary from a missing construction and use prior evidence across activities. The learner’s observations about custom units do not establish what Speak knows about users elsewhere in its app. The Google Translate practice beta is another reference for simple goals, scenario choices and follow-ups. Neither product is a dependency.
+
 ## What Speak documents
 
 [Speak's method](https://www.speak.com/) moves from everyday phrases through repetition to conversation. [Speak Tutor](https://help.speak.com/en/articles/11396739-what-is-speak-tutor) answers grammar and vocabulary questions, creates lessons and offers word games. [Free Talk](https://help.speak.com/en/articles/13182402-free-talk-immersive-roleplay) adds situations with hints and corrections.

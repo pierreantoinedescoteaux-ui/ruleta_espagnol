@@ -8,10 +8,11 @@ This guide applies to lessons, generation, assessment, scheduling and navigation
 
 ## North star
 
-**Help learners use what they already know to say something new.** Start with an intention in a unit, compose a meaningful situation from reusable patterns and vocabulary, then vary the challenge across units as the learner grows. The engine should do the combining so the learner can concentrate on speaking.
+**Teach new Spanish words and patterns. Help learners combine them with what they already know to say something new.** Start with an intention in a unit, compose a meaningful situation from reusable patterns and vocabulary, then vary the challenge across units as the learner grows. The engine should do the combining so the learner can concentrate on speaking.
 
 **Learner decision · R276.** This direction survives changes of chat, model, UI and experiment. It supersedes treating the game world, a larger bank of complete sentences or a fixed number of templates as the goal. Keep the curriculum, the world, chosen drills and good authored examples. Use them to support transfer. The [research brief](ENGINE-RESEARCH.md) records what is and is not working.
 
+- **Keep teaching.** Identify what the learner will learn next and what can support it. Introduce it, choose a [question that tests it](#choosing-the-question) and check for [continued progress](#learning-something-new) in guided practice.
 - **Compose meanings.** A lesson can ask for a weather condition, an intention, a compatible action and object, a description, a past reference and a reason for a preference. Each part should also work on its own or in another unit. A single answer can exercise many skills together. The learner should be able to say it from French, reply to a Spanish partner with a French cue, then try with less support.
 - **Discover relationships once and reuse them.** Identify senses, categories, grammatical behavior, ordinary actions and contextual associations. Let new vocabulary open up existing activities. Test how much of that knowledge can be inferred and checked in batches. Curate exceptions and inspect samples, including omissions. Hand-authored building blocks are welcome. Measure the work to add a new category and a new construction separately.
 - **Separate requirements from preferences.** A color exercise needs a color. Spanish agreement and the intended meaning must hold. Rain can favor boots, but a dress in the rain is possible. A funny, understandable sentence is welcome. Never mark someone wrong for an unlikely choice alone. Changing the action can make the same scene work with an umbrella. Check *llevar un paraguas* as well as *ponerse las botas*.
@@ -20,11 +21,49 @@ This guide applies to lessons, generation, assessment, scheduling and navigation
 
 **Before handing off learning work**, preserve the changed decision, evidence, counterexample, limitation and next useful test in the [research record](ENGINE-RESEARCH.md#evidence-for-the-north-star) or the existing linked study. State what the learner can now do in a fresh situation. A negative finding is useful. If a result covers only mechanics, say so. Use one relevant check for a small change.
 
+## Learning something new
+
+**Learner clarification · R277.** The curriculum must keep opening new ground. Familiar material gives a learner a way into an unfamiliar word, meaning, form, pattern, expression or social move. Recombining known material is one valuable kind of practice. A recommendation loop that can only do that has failed, even with perfect scores.
+
+**Example.** A learner knows *quiero*, *correr* and *mañana*. Introduce *tener ganas de* with « avoir envie de ». Show *Tengo ganas de correr mañana*. Let the learner check the meaning and try the link *de*. Then hide the model. Ask « J’ai envie de marcher ce soir » using familiar *caminar*. Later, over coffee, ask *¿Qué se te antoja?* with « J’ai envie d’un café ». An appropriate *Quiero un café* communicates the request. It leaves independent use of the new expression unverified.
+
+**How to choose the next task.** These are proposals to test. Keep user-selected scope and review-only sessions intact.
+
+| What the learner has shown | What to do next | What to avoid |
+|---|---|---|
+| Starting from scratch or little recorded history | Use the path, introduce a useful example with a short French explanation and make it possible to indicate prior knowledge. | Assuming no record means failure, or requiring known words before teaching begins. |
+| Knows the idea but lacks a word | Teach the word with a familiar pattern. Later change the setting and conceal the word. | Blaming the grammar for a lexical gap. |
+| Knows the words but lacks a construction | Show the smallest useful contrast and use familiar words for the first attempt. | Teaching a whole list of new words alongside the distinction being tested. |
+| Recognises the pattern or succeeds with help | Remove the relevant support, change the example and try independent production. | Calling a copied reply recall, or making the learner repeat every easier stage. |
+| Consistently succeeds independently | Advance to new curriculum content, a new use of a familiar form or a more demanding exchange. Mix earlier material back in after a delay. | Endless variations of a mastered lesson, a blocked path until every item appears in dialogue, or a silent jump outside manual scope. |
+| Struggles with one dependency | Reduce unrelated demands, contrast a useful pair, then return to the same conversation. Keep unrelated successes. | Halting all acquisition because of one minor error or inflating recall through same-session repetitions. |
+
+**Difficulty and novelty are separate.** A short sentence can teach something new. A long sentence can be all review. Adjust one or more of the following when useful: unfamiliar content, grammatical decisions combined, similarity of competing answers, how much is supplied, and how much the learner must improvise. Let a learner ask for a harder or easier version while keeping their situation and progress. No mandatory quota of new words per turn. Watch for starvation of either new learning or delayed review across a guided sequence.
+
+## Choosing the question
+
+Use the [twelve lenses](#twelve-lenses-on-a-single-task) to decide what matters and the options below to decide how to elicit it. The same construction can need different questions on different days. These are reusable teaching moves within existing practice, not a request for separate modes.
+
+| Decision to observe | Example the learner could get | What counts and what to change next |
+|---|---|---|
+| Understand a new meaning | Which speaker gets up, *levanto la maleta* or *me levanto*? | Interpretation only. Change the person and ask them to produce the pronoun. |
+| Notice or predict a rule | What changes from *la bota roja* to *las botas …*? Try *azul* next. | Explain the limit. *Azules* tests number without a gender contrast. |
+| Choose between plausible readings | « Hier, le concert m’a plu » or « J’aime les concerts » with *gustó / gusta / gustan*. | Control time and number independently before mixing. Ensure no constant response solves a named contrast. |
+| Supply one hidden dependency | *A mis amigos ___ gusta viajar.* | Only *les* is hidden. Do not credit the visible verb. Next change who likes what. |
+| Transform or repair | Change *abres* to first person. Correct *tú abras* in a simple affirmative present statement. | Preserve tense and context. *Abras* is valid in *no abras*. Only explain a rule when it applies. |
+| Retrieve a word and inflect it | Start with *abrir*, later use « ouvrir » with person and time. Offer a tap for the infinitive. | Revealing the infinitive limits meaning recall. The ending may still be independent. Accept a complete sentence when supported. |
+| Generate a whole sentence | « Il est cinq heures et quart. » Then change the hour or ask for a quarter to six. | Vary the number without creating a new proficiency for every clock time. Check *y cuarto* separately from *menos cuarto*. |
+| Reply to a speaker with a French cue | *¿Qué vas a hacer mañana?* → « Je vais me lever tôt. » | Allow both pronoun positions. Reduce support later and change the situation. |
+| Choose register, ask back or repair a misunderstanding | Invite a friend. They decline. Propose another time, then rephrase for someone you have just met. | Accept context-appropriate variants. Unsupported improvisation can receive a model without a fabricated grade. |
+| Check transfer after a delay | Revisit a pattern with a new topic, no visible solution and no tense label. | Distinguish delayed use, first exposure and immediate repair. Let familiar units lead with dialogue where supported. |
+
+**Working example of adjustable challenge.** Combine description, preference, comparison, intention, condition, a past reference and a reason in whichever order serves the learner. *Las botas son rojas* → *Me gustan las botas rojas* → *Me gustan más las botas rojas que las negras* → *Voy a ponerme las botas rojas que compré ayer* → [a full reply about the weather](ENGINE-RESEARCH.md#try-one-difficult-reply). Adding a new noun, switching to another unit and asking a follow-up without a French cue are three different tests. The engine should know which it chose and why.
+
 ## Before a build
 
 Use these questions in the existing brief or test. A small edit needs only the relevant check.
 
-1. What real exchange should get easier? What distinction would a listener hear or a speaker have to make? Give one plausible wrong answer and another natural way to succeed.
+1. What is new, what is familiar and what is deliberately being reviewed? What real exchange should get easier? What distinction would a listener hear or a speaker have to make? Give one plausible wrong answer and another natural way to succeed.
 2. What can the learner already reuse? Is a short explanation, comparison with French, demonstration, sound or whole expression most helpful? Where does the shortcut break?
 3. What action would reveal understanding? Could a learner get every answer right by repeating one response, relying on the prompt, or spotting a formatting clue? Change the task if so.
 4. What was supplied, looked up, recognised or produced independently? What can safely change after this answer? What remains unknown?
@@ -139,6 +178,7 @@ These are expected teaching decisions for review, not a claim that every answer 
 
 | Check | Observable failure that should block the affected change |
 |---|---|
+| Learning progression | A guided learner with independent successes gets only variations of familiar material, or a beginner is tested on untaught content without help. Compare both against a user-selected review session. |
 | Actual decision | A fresh or returning learner can complete a promised comparison without encountering both sides, or a constant answer solves it. Count the required response, including the gap, rather than words elsewhere in the prompt. |
 | Transfer | A substituted example leaks the answer, repeats the same cue or adds an unrelated unknown. Hold out a changed context. Include a natural alternative and a near miss. |
 | Variation | An ordinary round and Continue silently recycle a depleted pool. Compare target coverage, wording and communicative purpose. Vary across turns and sessions. Check a one-item scope too. |

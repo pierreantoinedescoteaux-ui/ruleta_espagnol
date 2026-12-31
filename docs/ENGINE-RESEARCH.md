@@ -1,13 +1,59 @@
-# Can Ruleta teach more with what you already know?
+# How can Ruleta teach new Spanish and help learners reuse it?
 
-**R272 · Research brief prepared.** R273–275 remain open. No app change, new score or learning outcome is implied. Read with the [twelve lenses](LEARNING-DESIGN.md), [research](LINGUISTICS.md), [transfer guide](TRANSFER-GUIDE.md) and [original UI findings](UI-BOARD.md). This document is the handoff if chat history is unavailable.
+**R272 · Research brief prepared.** R273–275 and R277 remain open. No app change, new score or learning outcome is implied. Read with the [twelve lenses](LEARNING-DESIGN.md), [research](LINGUISTICS.md), [transfer guide](TRANSFER-GUIDE.md) and [original UI findings](UI-BOARD.md). This document is the handoff if chat history is unavailable.
+
+## Research index
+
+The learner wants Ruleta to **teach new material and use it alongside earlier knowledge**. Speak’s generator and adjustable difficulty are useful references. The added challenge here is choosing what this particular learner should encounter next and knowing which decisions they actually supplied. A fluent-looking transcript does not settle either question.
+
+| When iterating on… | Read and update | Keep the distinction |
+|---|---|---|
+| Curriculum and personalization | [Introducing new material](LEARNING-DESIGN.md#learning-something-new) · [Choosing the question](LEARNING-DESIGN.md#choosing-the-question) · [Current app connections](LEARNING-DESIGN.md#how-to-connect-the-current-app) | New knowledge, combining familiar material and deliberate review serve different needs. |
+| Types of knowledge | [Twelve lenses with example tasks](LEARNING-DESIGN.md#twelve-lenses-on-a-single-task) · [49 transfer shortcuts](TRANSFER-GUIDE.md) · [Linguistic evidence](LINGUISTICS.md) | A clue, an exception, a productive rule and a conventional expression deserve different teaching and testing. |
+| Relationships and data | [Relationship examples](#relationship-examples) · [Four approaches](#next-comparison) · [Translation and sense pilot](CONCEPT-PILOT.md) · [External code](#open-source-leads) | Treat a likely relationship as a candidate. Track which sense, source, confidence, exception and use it supports. |
+| Generation and interaction | [Bilingual composition demo](#try-one-difficult-reply) · [Generation audit](GENERATOR-AUDIT.md) · [Speak trial](SPEAK.md#single-paste-course-trial) | Keep authored dialogue and specialized situations. Measure what can be recombined across units with the same parts. |
+| Assessment | [Evidence rules](LEARNING-DESIGN.md#connections-and-evidence) · [Current failures](#external-data-and-engine-checks) · [Comparison cases](#comparison-cases) | Communicative success, a specific demonstrated ability and a recommendation are separate judgments. |
+| Decisions after a trial | [Baseline and gaps](#evidence-for-the-north-star) · [Research Goal](#ready-to-use-research-goal) · [Tracked requests](REVIEW.md#learning-design-and-practice) | Preserve the earlier result and append what changed, the counterexample, next test and limits. Keep measurement separate from release claims. |
+
+### Relationship examples
+
+| Relationship | Example | What it can support | Where it can fail |
+|---|---|---|---|
+| Sense, category and properties | *Las botas* are footwear. Color, size, condition and material describe different properties. | Narrow the slot to a color when that is the exercise. | Size adjectives cannot fill a color slot. The noun’s sense matters. |
+| Function, action and argument roles | Boots protect feet. A person can *ponerse, quitarse, comprar* or *probarse las botas*. | Reuse one item while changing the action and required pronouns. | The action and object must make sense together. An umbrella usually calls for *llevar* or *abrir*. |
+| Situation and typicality | Boots for rain or hiking, a coat for cold, sunglasses in sunshine, all potentially for shopping. | Rank likely situations, include surprising combinations and let personal interests affect selection. | An unlikely outfit is not a language error. A prompt explicitly asking for boots still constrains the answer. |
+| Inflection, dependencies and word families | *Rojo → rojas*, *comer → comimos*, *decidir → decisión*, *rápida → rápidamente*. | Reuse predictable agreement and reviewed family links. | Distinguish inflection from derivation. Missing or uncommon relatives can stay absent. Gender can differ across languages. |
+| Construction, reference and meaning | *Me gustan las botas / me encantan las botas*. *Poner / ponerse*. | Bridge to a new verb through a familiar decision. Accept legitimate clitic positions. | Shared syntax does not ensure identical meaning. *Me* can serve other functions. |
+| Chunks, register and local use | *Tener ganas de*, *¿Me ayudas?*, *¿Me podría ayudar?* | Model a natural way to act in a particular relationship or setting. | Multiple expressions can work. Check regional usage before treating a preference as a rule. |
+| Learning relationships | Prerequisite, similar form, useful contrast, confusable neighbor, verified equivalent or independent evidence. | Choose a hint, introduction, contrast, next question or review interval. | Similarity does not grant linked mastery. New knowledge needs its own opportunity to be demonstrated. |
+
+### Comparison cases
+
+Run only the relevant cases for a small change. For a shared engine decision, compare the same goal with different histories and the same history in different situations.
+
+1. **New learning.** Choose a useful, previously untaught sense, expression or rule in the path. Check that a beginner receives an understandable introduction and an opportunity to retrieve it, a returning learner can skip known parts, and a learner who has mastered the unit can progress. Log what actually had to be learned. Include an explicit review-only control.
+2. **Personalization.** Give two synthetic learners the same aggregate score. One knows the noun but misses number agreement. The other knows agreement but lacks the noun. The next cue, help or explanation should differ for a reason. With only an ambiguous answer, elicit a diagnostic contrast before changing mastery. Compare direct-only with relationship-informed recommendations.
+3. **Adjustable difficulty.** Replay one mission easier and harder. Change support, uncertainty, tense or a follow-up while preserving the situation. Test a familiar construction with a new word and a new construction with familiar words. Track whether support is removed for independent production. Respect a manual verb or tense choice. The [Speak observation](SPEAK.md#what-happened) describes a learner trial, not a claim about its internal model.
+4. **Composability.** Add a previously withheld category, then a new construction. Count genuinely expanded activities without hand-editing every scene, and the cost of new exceptions. Exercise a changed noun, an action change, a cross-unit reply, a playful valid answer, a broken agreement, a changed message and an unknown paraphrase. Include a tiny depleted pool and a constant-answer shortcut.
+5. **Value.** Compare reviewed useful practice opportunities per hour at matched quality, with setup, rights checks, review and repair included. Also track false penalties, omitted useful choices, exposure to new content, delayed independent use and retrieval burden separately. Synthetic checks can falsify mechanics. Only learner evidence can support faster learning.
+
+### Open-source leads
+
+A quick independent review inspected source and licenses. No third-party code or models were installed, run or adopted. These are candidates to compare against existing Ruleta tools, not commitments to a stack.
+
+| Candidate | Smallest useful comparison | Constraints |
+|---|---|---|
+| [Grammatical Framework Resource Grammar Library](https://github.com/GrammaticalFramework/gf-rgl) | Use [one grammatical representation](https://github.com/GrammaticalFramework/gf-rgl/blob/master/src/api/Constructors.gf) with [French](https://github.com/GrammaticalFramework/gf-rgl/blob/master/src/api/SyntaxFre.gf) and [Spanish](https://github.com/GrammaticalFramework/gf-rgl/blob/master/src/api/SyntaxSpa.gf) at authoring time. Compare with our handwritten renderers on a held-out category, clitic placement and different noun genders. Export checked results for offline use. | Supplies grammar tools. Still requires domain vocabulary, situational knowledge and learning evidence. [LGPL and BSD terms](https://github.com/GrammaticalFramework/gf-rgl/blob/master/LICENSE) distinguish application grammars built via the API from the library and separate lexicons. |
+| [Immergo](https://github.com/ZackAkil/immersive-language-learning-with-live-api) | Compare the [mission descriptions](https://github.com/ZackAkil/immersive-language-learning-with-live-api/blob/main/src/data/missions.json) and [tutor and immersion behavior](https://github.com/ZackAkil/immersive-language-learning-with-live-api/blob/main/src/components/view-chat.js) with a Ruleta situation, partner role and communicative goal. | [Apache 2.0](https://github.com/ZackAkil/immersive-language-learning-with-live-api/blob/main/LICENSE). Live interaction uses Google cloud services. Some feedback assumes English. Study the nine mission definitions separately. No link to Google Translate’s proprietary implementation is assumed. |
+| [Babblr](https://github.com/pkuppens/babblr) | Inspect the [prompt builder](https://github.com/pkuppens/babblr/blob/main/backend/app/services/modular_prompt_builder.py) and [level settings](https://github.com/pkuppens/babblr/blob/main/backend/templates/prompt_components/levels/a1.json). Separate tutor instructions, level constraints, roleplay, correction and personal context. Compare level alone with the two different learner histories above. | Local model services differ from offline mobile web practice. [AGPL-3.0 or commercial terms](https://github.com/pkuppens/babblr/blob/main/LICENSE). Keep as a design reference pending any separate adoption decision. |
 
 ## Evidence for the north star
 
-Read the [learning north star](LEARNING-DESIGN.md#north-star) first. R276 records the decision. R273–275 remain open. Track each research claim separately.
+Read the [learning north star](LEARNING-DESIGN.md#north-star) first. R276 records the direction. R277 adds the requirement to keep teaching new material. R273–275 and R277 remain open. Track each research claim separately.
 
 | Test of reuse | Evidence so far | What would change the decision |
 |---|---|---|
+| Keep teaching | The demo renders variations of one comparison. It cannot choose a new curriculum target. | Compare a novice, a learner ready to progress and an explicit review session. Check new material, support and delayed independent use. |
 | Discover relationships | The corpus study finds candidate sentences. The demo supplies its own lists of allowed objects and colors. | Freeze those lists, hold back a category and infer useful objects, actions and properties without editing each scene. Audit misses, false matches and review time. |
 | Compose across units | The demo changes vocabulary in five scenes sharing a comparison. | Add a new use case by combining existing parts, then add a new part and reuse it in two units. Record what had to be written by hand. |
 | Rank plausible choices | The original demo blocks a dress in rain. This illustrates a limit of its curated lists. | Rank boots highly for rain. Allow a dress with a coherent cue. Reject broken agreement and changed intent separately. |
@@ -31,7 +77,7 @@ Track missing useful options, broken grammar, changed meaning, awkward but under
 
 Resolve the learning design before committing to a new Home, practice menus, progress displays or continuation flow. Keep the curriculum. It defines useful destinations, order, prerequisites and familiar contexts. The engine should decide which evidence is missing and how to practise it on the way there. The interface should show one good next action and preserve intentional choices. Prototype the experience during research so the engine can be challenged by the UI. Keep fixing issues independent of that decision, especially data safety, broken destinations, accessibility and offline reliability.
 
-- Highest priority is combining knowledge in production (lens 12). Start with complete French → Spanish sentences, also as replies to a Spanish partner with a suggested meaning in French. Make improvisation possible over time. Free conversation, live AI and a new backend are optional. Keep focused verb, tense and topic practice.
+- Prioritize acquiring new Spanish and combining it with earlier knowledge in production (lens 12). Start with complete French → Spanish sentences, also as replies to a Spanish partner with a suggested meaning in French. Make improvisation possible over time. Free conversation, live AI and a new backend are optional. Keep focused verb, tense and topic practice.
 - Prefer expressions people actually use (9). Teach politeness, repair and register through situations here (11), with optional outside practice such as Speak. Leave dedicated listening and pronunciation work (10) on the roadmap for later. Preserve existing audio and dictation.
 - Teach transferable shortcuts to accelerate use. Prefer showing and practising a useful contrast over lengthy theory. Check understanding briefly, then test application in different sentences and situations. Preserve other kinds of learning. Spend effort in proportion to usefulness and reach. Even a recurring por/para slip can use a shared contrast exercise.
 - Investigate one proficiency policy with different rules for different relationships. A missed pronoun might implicate a shared rule. Check before diagnosing it. Similar constructions can travel between verbs. Word-family gaps, everyday usage, lexical meaning and exceptions matter. Test whether grouping helps or confuses.
@@ -99,7 +145,7 @@ node scripts/study-transfer.mjs /tmp/ruleta-es-fr.zip --inspect
 
 ## Ready-to-use research Goal
 
-> Start with the [confirmed direction](LEARNING-DESIGN.md#north-star) and [relationship discovery comparison](#next-comparison). Determine whether Ruleta can make verified, varied French-to-Spanish production substantially cheaper to author and better targeted across the curriculum. Read this brief and R268–275. Compare alternatives on unseen material, including a new topic and a genuinely new construction. Deliver a reproducible benchmark, an offline prototype using synthetic profiles, inspected successes and failures, a cost table, a reasoned decision and the resulting curriculum and UI changes. A justified decision to stop or narrow scope is a valid result. Do not change production, use private data, spend money, import unlicensed content or migrate scores.
+> Start with the [confirmed direction](LEARNING-DESIGN.md#north-star) and [relationship discovery comparison](#next-comparison). Test [new learning, transfer and deliberate review](#comparison-cases). Determine whether Ruleta can make verified, varied French-to-Spanish production substantially cheaper to author and better targeted across the curriculum. Read this brief and R268–277. Compare alternatives on unseen material, including a new topic and a genuinely new construction. Deliver a reproducible benchmark, an offline prototype using synthetic profiles, inspected successes and failures, a cost table, a reasoned decision and the resulting curriculum and UI changes. A justified decision to stop or narrow scope is a valid result. Do not change production, use private data, spend money, import unlicensed content or migrate scores.
 
 ### How to run it
 

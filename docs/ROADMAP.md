@@ -1,6 +1,6 @@
 # Ruleta roadmap
 
-**Follow the [learning north star](LEARNING-DESIGN.md#north-star) · R276.** The next research priority is automatic discovery of reusable relationships. Compare a new category and a new construction, then check varied difficulty and transfer across units. [What counts as evidence](ENGINE-RESEARCH.md#evidence-for-the-north-star)
+**Follow the [learning north star](LEARNING-DESIGN.md#north-star) · R276–277.** Guided learning must [advance into new content](LEARNING-DESIGN.md#learning-something-new) and check independent use later. The next research priority is automatic discovery of reusable relationships. Compare a new category and a new construction, then check varied difficulty and transfer across units. [What counts as evidence](ENGINE-RESEARCH.md#evidence-for-the-north-star)
 
 **First · [Prove scalable transfer](ENGINE-RESEARCH.md)**. Before reorganizing practice and Home, test how one engine can combine existing knowledge in new French → Spanish replies. Retain the curriculum and targeted drills. Teach useful chunks and register in context. Dedicated listening and pronunciation work comes later. Keep independent reliability work moving.
 

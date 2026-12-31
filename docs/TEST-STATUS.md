@@ -52,7 +52,7 @@ Aucun résultat confirmé pour cette version.
 
 | Area | Tracked | Automated passes | Device or review pending | Future |
 |---|---:|---:|---:|---:|
-| Phone requests | 268 | 246 | 22 | 16 |
+| Phone requests | 269 | 246 | 22 | 17 |
 | Core app journeys | 24 | 24 | 0 | 0 |
 | Practice and dialogue · answers 4–8 | 16 | 16 | 0 | 0 |
 | Data and generation | 5 | 5 | 0 | 0 |
@@ -268,6 +268,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R274](REVIEW.md?plain=1#L531) · Test conditional transfer | Requested | — | — |
 | [R275](REVIEW.md?plain=1#L532) · Combine knowledge in replies | Requested | — | — |
 | [R276](REVIEW.md?plain=1#L533) · Keep the learning north star across chats | Documented | — | [2026-12-31 · Pass](test-runs/2026-12-31T054946Z-review.md#R276) |
+| [R277](REVIEW.md?plain=1#L534) · Teach new Spanish alongside transfer | Requested | — | — |
 | [R28](REVIEW.md?plain=1#L56) · Reuse | Live | [2026-12-31 · Pass](test-runs/2026-12-31T044158Z-full.md#R28) | — |
 | [R29](REVIEW.md?plain=1#L57) · Dictionary classification | Partial | [2026-12-31 · Examples passed](test-runs/2026-12-31T044158Z-full.md#R29) | — |
 | [R30](REVIEW.md?plain=1#L58) · Form lookup | Live | [2026-12-31 · Pass](test-runs/2026-12-31T044158Z-full.md#R30) | — |

@@ -22,8 +22,8 @@ def learning_direction(root):
     """Surface the decision even if the handoff grows. Check links, not pedagogy."""
     guide = 'LEARNING-DESIGN.md#north-star'
     evidence = 'ENGINE-RESEARCH.md#evidence-for-the-north-star'
-    for name in ['AGENTS.md', 'docs/RESUME.md', 'docs/ENGINE-RESEARCH.md', 'docs/TESTING.md']:
-        prefix = 'docs/' if name == 'AGENTS.md' else ''
+    for name in ['README.md', 'AGENTS.md', 'docs/RESUME.md', 'docs/ENGINE-RESEARCH.md', 'docs/TESTING.md']:
+        prefix = 'docs/' if '/' not in name else ''
         text = (root / name).read_text().partition('## Earlier handoffs')[0]
         targets = [guide] if name == 'docs/ENGINE-RESEARCH.md' else [guide, evidence]
         for target in targets:
@@ -38,7 +38,15 @@ def learning_direction(root):
         return section
 
     section_for(evidence, 'Evidence for the north star')
-    return section_for(guide, 'North star').split('\n\n', 1)[0]
+    section_for(guide, 'Learning something new')
+    section_for(guide, 'Choosing the question')
+    section_for(evidence, 'Research index')
+    direction = section_for(guide, 'North star').split('\n\n', 1)[0]
+    headline = direction.removeprefix('**').partition('**')[0].strip()
+    opening = (root / 'README.md').read_text().split('\n\n', 3)[:3]
+    if not headline or not any(headline in block for block in opening):
+        raise SystemExit('Keep the README opening aligned with the learning north star')
+    return direction
 
 
 def verify(check_tests=True):

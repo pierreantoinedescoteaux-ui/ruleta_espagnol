@@ -1,6 +1,6 @@
 # Instructions for AI assistants working on this repo
 
-**On every resume, read the [learning north star](docs/LEARNING-DESIGN.md#north-star).** Help learners combine familiar knowledge in new situations. Before any learning experiment, build or handoff, identify the reusable decision, the change of context and the evidence. Keep grammar and intended meaning distinct from soft preferences. Preserve the finding and its limits in the [research record](docs/ENGINE-RESEARCH.md#evidence-for-the-north-star) before context is lost. Never infer success from sentence counts.
+**On every resume, read the [learning north star](docs/LEARNING-DESIGN.md#north-star).** Teach new Spanish and help learners combine it with what they know. Check both curriculum advancement and transfer. Preserve deliberate focused review. Before any learning experiment, build or handoff, identify the reusable decision, the change of context and the evidence. Keep grammar and intended meaning distinct from soft preferences. Preserve the finding and its limits in the [research record](docs/ENGINE-RESEARCH.md#evidence-for-the-north-star) before context is lost. Never infer success from sentence counts.
 
 ## Before design or code
 

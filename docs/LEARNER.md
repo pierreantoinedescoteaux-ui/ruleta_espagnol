@@ -1,6 +1,6 @@
 # Learner decisions
 
-- **Confirmed [learning north star](LEARNING-DESIGN.md#north-star) · R276.** Build scenarios from reusable parts. A sentence can be silly and still teach a lot when it is grammatical and understandable. Rank everyday fits higher, allow unusual valid answers and adjust complexity as I learn.
+- **Confirmed [learning north star](LEARNING-DESIGN.md#north-star) · R276–277.** Keep teaching me new vocabulary, expressions and patterns. Use what I know to make them easier to learn. Preserve deliberate review. Build scenarios from reusable parts. A sentence can be silly and still teach a lot when it is grammatical and understandable. Rank everyday fits higher, allow unusual valid answers and adjust complexity as I learn.
 
 - **Use what I know to say more.** Prioritize varied full French → Spanish production, including a Spanish question and French reply cue. Use brief rule checks and test application across situations. Weight shortcuts by everyday payoff, preserve manual practice and the path. Investigate conditional transfer across related forms. See [priorities and examples](ENGINE-RESEARCH.md).
 
