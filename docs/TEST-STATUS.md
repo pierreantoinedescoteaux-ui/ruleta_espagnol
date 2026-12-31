@@ -267,7 +267,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R273](REVIEW.md?plain=1#L530) · Measure scalable reuse | Requested | — | — |
 | [R274](REVIEW.md?plain=1#L531) · Test conditional transfer | Requested | — | — |
 | [R275](REVIEW.md?plain=1#L532) · Combine knowledge in replies | Requested | — | — |
-| [R276](REVIEW.md?plain=1#L533) · Keep the learning north star across chats | Documented | — | [2026-12-31 · Pass](test-runs/2026-12-31T054946Z-review.md#R276) |
+| [R276](REVIEW.md?plain=1#L533) · Keep the learning north star across chats | Documented | — | [2026-12-31 · Pass](test-runs/2026-12-31T055528Z-review.md#R276) |
 | [R277](REVIEW.md?plain=1#L534) · Teach new Spanish alongside transfer | Requested | — | — |
 | [R28](REVIEW.md?plain=1#L56) · Reuse | Live | [2026-12-31 · Pass](test-runs/2026-12-31T044158Z-full.md#R28) | — |
 | [R29](REVIEW.md?plain=1#L57) · Dictionary classification | Partial | [2026-12-31 · Examples passed](test-runs/2026-12-31T044158Z-full.md#R29) | — |
