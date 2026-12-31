@@ -1,5 +1,13 @@
 # Resume Ruleta
 
+**[1.94.4 · R260 and R266](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Parallel checks](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/52902511681) · [Full report](test-runs/2026-12-31T044158Z-full.md) · [UX10, UX17 and UX25–27](UI-BOARD.md)
+
+The unit picture, name and situation on the plan open the matching map unit. Défi starts a separate assessment. The reviewer distinguished those destinations and asked which date a late challenge validates. The catch-up list now states that it counts for the original date. Try tomorrow’s lesson and a completed day, then go Back. The same date should stay selected and a visit alone should earn nothing.
+
+On 2026-12-31 the [first candidate](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/52901792217) passed [309 checks](test-runs/2026-12-31T043413Z-full.md). Visual review found a 42 px Home target at 320 px. A new regression reproduced it. The final run passed all 309 checks with a 44 px minimum. All 48 views at 320 and 412 px matched the first candidate, and the short-target warning cleared. The [optional calendar sweep](VISUAL-QA.md#calendar-links) opened and returned from 102 scheduled situations across 35 units.
+
+Next, reconcile feedback before deciding how practice earns a day (R265). Eight situations share **Se présenter**, including Faire connaissance and À la réception. Completing one unit session cannot demonstrate all eight skills. Preserve independent assessment records. Keep learner verification, real keyboard behavior and overnight wake on a Pixel open.
+
 **[1.94.3 · R263–264](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Parallel checks](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/52897038349) · [Full report](test-runs/2026-12-31T035728Z-full.md) · [UX16–17](UI-BOARD.md)
 
 Home now separates the eligible missed lesson from today's task. Back restores the originating control. Voir mon plan still opens the agenda. A blind reviewer mistook the old balance for a completed day. Tomorrow now reflects actual assigned slots. A three-session simulation counted down from three to zero. A blocked task lost its shortcut and switching goals cleared it. The first planner test still expected an unsolicited detour after a transcript. Its replacement checks focus, the next eligible task and persistence across reload.

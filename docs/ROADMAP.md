@@ -1,6 +1,6 @@
 # Ruleta roadmap
 
-**Current delivery order** · [Integrated product plan](PRODUCT-PLAN.md). Start with the calendar destination and separate the decision about earning a day. Reconcile incoming feedback before the next block.
+**1.94.4 · R260 and R266** · [2026-12-31 checks](test-runs/2026-12-31T044158Z-full.md) · [Release run](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/52902511681). The calendar now opens the named unit and offers Défi separately. Verify the return to the selected date on a phone. Reconcile feedback on practice credit before [block 1B](PRODUCT-PLAN.md).
 
 **1.94.3 · R263–264** · [Phone checks](UI-BOARD.md). Try the catch-up shortcut and the daily lesson separately. Confirm tomorrow’s count after early work. Check a typed answer and the last optional action with the Android keyboard open.
 

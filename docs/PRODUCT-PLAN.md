@@ -8,6 +8,8 @@ Keep one register in REVIEW. Give each independently testable concern a stable I
 
 Reconcile each batch against the register, the ten original proposals, roadmap and open board rows. Return a short receipt listing IDs and priorities, including anything deferred or still unclear. A shared root cause can have one implementation and several acceptance checks. A passing script does not close the learner's complaint.
 
+After each incoming message, save the concerns and return a brief receipt. After the end marker, recommend which work belongs together, what needs an independent Cloud task and where a verifiable Goal would help. Supply ready-to-paste instructions where useful. Start a Goal only on explicit request. Separate workspaces require an accessible, public-safe brief.
+
 ## Delivery order
 
 Each block ends in a usable journey and can ship independently. Change the order for lost work, a blocked lesson, a misleading result or stronger learner evidence.
