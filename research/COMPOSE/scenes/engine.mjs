@@ -115,11 +115,20 @@ function clause(x,env,subject){
   return {nodes:nodes.concat(tail),who,slot,edge,role,used:[slot],meaning:{...x,role,key:item.key}}
 }
 function joined(a,b,x,j){
-  return {...a,nodes:[...a.nodes,pair('link',j),...b.nodes],used:a.used.concat(b.used),
+  const connector=pair(x.relation,j)
+  return {...a,nodes:[...a.nodes,connector,...b.nodes],used:a.used.concat(b.used),
     meaning:{relation:x.relation,left:a.meaning,right:b.meaning}}
 }
 function compile(x,env,subject){
   if(x.op==='act')return clause(x,env,subject)
+  if(x.op==='given'){
+    requireThat(!subject&&x.test.op==='act'&&['can','must'].includes(x.test.mode),'conditional needs a present premise')
+    const a=compile(x.test,env), b=compile(x.body,env)
+    const test=a.nodes.slice(), last=test.at(-1)
+    test[test.length-1]={...last,es:last.es+',',fr:last.fr+','}
+    return {...b,nodes:[pair('condition',['si','si']),...test,...b.nodes],
+      used:a.used.concat(b.used),meaning:{op:'given',test:a.meaning,body:b.meaning}}
+  }
   if(x.op==='link'){
     const j=joiners[x.relation]
     requireThat(j&&!subject,'unsupported join')
@@ -234,9 +243,9 @@ export function check(task,answer,help=[]){
     if(!result)continue
     if(task.draft)return {...unsure(),draftMatch:result.message}
     // Another word can express the meaning without demonstrating the target lexeme.
-    if(index&&result.evidence.lexeme){
+    if(index&&result.evidence.lexeme==='independent'){
       result.evidence.lexeme='bypassed'
-      for(const l of result.locations)if(l.marks.lexeme)l.marks.lexeme='bypassed'
+      for(const l of result.locations)if(l.marks.lexeme&&nodes[l.index].es!==task.nodes[l.index].es)l.marks.lexeme='bypassed'
       if(result.next==='transfer')result.next='lexeme'
     }
     return {...result,alternate:index}
