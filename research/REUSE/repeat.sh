@@ -31,3 +31,11 @@ done
 "$py" -B research/REUSE/index.py build "$p/raw" "$run/rebuild"
 cmp "$p/index" "$run/rebuild"
 "$py" -B research/REUSE/index.py export "$p/index" > "$run/relations.jsonl"
+"$py" -B research/REUSE/index.py compact "$p/index" "$run/runtime"
+"$py" -B research/REUSE/index.py review "$p/index" triage --previous "$run/57/index" > "$run/review.jsonl"
+"$py" -B research/REUSE/attacks.py "$run/attacks.json" > "$run/attacks"
+"$py" -B research/REUSE/outcomes.py "$p"
+"$py" -B research/REUSE/summary.py "$run"
+# Check that the learner-facing projection works with all model paths absent.
+env -u REUSE_DATA python3 -B research/REUSE/index.py exchange "$run/runtime" entrenar drink thirst
+"$py" -B research/REUSE/history.py

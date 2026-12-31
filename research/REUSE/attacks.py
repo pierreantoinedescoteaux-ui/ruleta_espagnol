@@ -15,6 +15,14 @@ def replay():
             cases.extend(csv.reader(data, delimiter="\t"))
     # Post-review transfer checks in a new setting. No hand links in the builder.
     for es, fr in [
+        ("la estación lluviosa", "la saison des pluies"),
+        ("la estación de bomberos", "la caserne de pompiers"),
+        ("la tristeza", "la tristesse"),
+        ("una menos", "une de moins"),
+        ("el libro de botánica", "le livre de botanique"),
+        ("la opinión", "l’opinion"),
+        ("el pasaporte diplomático", "le passeport diplomatique"),
+        ("el cuchillo de cocina", "le couteau de cuisine"),
         ("la leche caducada", "le lait périmé"),
         ("el pan contaminado", "le pain contaminé"),
         ("la flor comestible", "la fleur comestible"),
@@ -58,6 +66,21 @@ def replay():
         (f,) = [x for (a, b), x in facts.items() if a == es and (not fr or b == fr)]
         return f
 
+    assert "visit" not in item("la estación del año")["edges"]
+    assert "visit" not in item("la estación lluviosa")["edges"]
+    assert "visit" in item("la estación de bomberos")["edges"]
+    assert "talk" not in item("la tristeza")["edges"]
+    assert not item("una menos")["edges"]
+    from parts import merchandise
+
+    assert merchandise(item("el libro de botánica")) and not merchandise(
+        item("la opinión")
+    )
+    assert not merchandise(item("el pasaporte diplomático"))
+    assert (
+        item("el pasaporte diplomático")["rank"]["travel"]
+        > item("el cuchillo de cocina")["rank"]["travel"]
+    )
     for es in [
         "correr",
         "la manzana",
@@ -66,7 +89,6 @@ def replay():
         "acabar de llegar",
         "echar de menos",
         "el guía de montaña",
-        "la estación del año",
     ]:
         assert not item(es)["edges"], es
     assert "eat" not in item("la granada", "la grenade à main")["edges"]

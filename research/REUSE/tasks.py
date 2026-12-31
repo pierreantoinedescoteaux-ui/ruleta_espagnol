@@ -112,6 +112,10 @@ def paint(f, colors, role, move=False):
     if role not in ("wear", "carry", "buy"):
         return {"skip": "unsupported role"}
     f = surface(f)
+    from parts import merchandise
+
+    if role == "buy" and not merchandise(f):
+        return {"skip": "purchase requires merchandise"}
     use = "carry" if role == "buy" else role
     edge = f.get("edges", {}).get(use)
     if (
@@ -242,5 +246,73 @@ def precaution(f):
     return dict(
         es="Por seguridad, voy a evitar " + f["es"] + ".",
         fr="Par précaution, je vais éviter " + f["fr"] + ".",
+        credit=None,
+    )
+
+
+def exchange(snapshot, known, role, context=""):
+    """Unscored handoff. The caller supplies a familiar Spanish action.
+    Show the model once. Return two partner turns without leaking the answer.
+    """
+    from engine import query
+
+    facts = snapshot["index"].values()
+    links = [
+        f
+        for f in facts
+        if f["kind"] == "modal" and f["features"].get("link") == "tengo ganas de"
+    ]
+    anchors = [f for f in facts if f["es"] == known and "activity" in f["edges"]]
+    if len(links) != 1 or len(anchors) != 1:
+        return {"skip": "need an unambiguous supported action and target"}
+    for f in query(snapshot, role, context, len(facts)):
+        trial = transfer(links[0], anchors[0], f, role)
+        if "skip" not in trial:
+            trial.pop("privateModel")
+            trial["source"] = f["source"]
+            # The least supported turn takes a second, different complement.
+            for target, setting in [
+                ("eat", "hunger"),
+                ("visit", "travel"),
+                ("read", "read"),
+            ]:
+                if target == role:
+                    continue
+                for other in query(snapshot, target, setting):
+                    if other["key"] == f["key"]:
+                        continue
+                    extra = transfer(links[0], anchors[0], other, target)
+                    if "skip" not in extra:
+                        trial["lessSupport"] = extra["lessSupport"]
+                        trial["laterSource"] = other["source"]
+                        return trial
+            return trial
+    return {"skip": "missing new setting"}
+
+
+def related(f):
+    """An explicit derivative supports form recall and asking for more information.
+    Preserve ambiguity in both languages. No deduction about the underlying event.
+    """
+    if f["kind"] != "derivation":
+        return {"skip": "no attested derivative"}
+    fs = f["features"]
+    if not f["es"].startswith(("el ", "la ")) or not fs["gloss"].startswith(
+        ("le ", "la ", "l’")
+    ):
+        return {"skip": "unsupported determiner"}
+    es = "del " + f["es"][3:] if f["es"].startswith("el ") else "de " + f["es"]
+    fr = (
+        "du " + fs["gloss"][3:]
+        if fs["gloss"].startswith("le ")
+        else "de " + fs["gloss"]
+    )
+    return dict(
+        anchor=fs["lemma"],
+        stem=fs["stem"],
+        gloss=fs["gloss"],
+        partner="Cuéntame, ¿qué te interesa?",
+        cue="Je veux en savoir plus à propos " + fr + ".",
+        privateModel="Quiero saber más " + es + ".",
         credit=None,
     )

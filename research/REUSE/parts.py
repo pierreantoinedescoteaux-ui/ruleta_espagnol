@@ -110,6 +110,23 @@ def patterns(es, fr, forms):
     return None
 
 
+def merchandise(f):
+    # Readability alone does not establish a sellable object. A printed edition
+    # can supply a second, physical role. Even a portable credential needs review.
+    return f["kind"] in (
+        "printed",
+        "portable",
+        "container",
+        "wearable",
+        "warm",
+        "boots",
+        "rainGear",
+        "topical",
+        "edible",
+        "beverage",
+    )
+
+
 def reason(f, p, role):
     """Use one new property, over a different sense. Gender is language local."""
     from tasks import surface
@@ -142,6 +159,8 @@ def reason(f, p, role):
     pron = ("elle" if a["frGender"] == "f" else "il") + ("s" if plural_fr else "")
     x, y = edge["action"]
     if b["property"] == "price":
+        if not merchandise(f):
+            return {"skip": "price requires merchandise"}
         x, y = "comprar", "acheter"
     neg = b["base"] in ("caro", "costoso", "cerrado", "lleno", "pesado")
     a1 = "no voy a" if neg else "voy a"

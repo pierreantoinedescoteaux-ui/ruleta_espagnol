@@ -4,7 +4,7 @@ import hashlib
 from pathlib import Path
 import re
 from frames import bind
-from qualifiers import qualification, purpose
+from qualifiers import qualification, purpose, ambiguity
 from language import language, analyze, normalize_labels
 from signals import clean, signals, strip_article, DATA
 from sources import coarse
@@ -40,6 +40,8 @@ TYPES = {
     "transport": "ride",
     "site": "visit photograph",
     "animal": "photograph",
+    "season": "photograph",
+    "occasion": "photograph",
     "person": "talk",
     "topical": "carry wear",
     "itinerary": "consult read",
@@ -351,6 +353,14 @@ def infer(card, obs, method="hybrid"):
         ):
             kind, source = rule
             level = "draft" if kind else "unknown"
+    if family == "noun" and method in ("hybrid", "strict", "withoutLookup"):
+        conflict = ambiguity(kind, source, obs)
+        if conflict:
+            if conflict == "recordable event":
+                # A holiday can be documented without being a destination.
+                kind, source, level = "occasion", conflict, "draft"
+            else:
+                kind, source, level = None, conflict, "unknown"
     if family == "unknown":
         kind, level = None, "unknown"
     positive = set(TYPES.get(kind, "").split())
@@ -491,7 +501,9 @@ def adjudicate(snapshot, decisions):
         if any(f[k] != entry[k] for k in ("es", "fr", "source")):
             raise ValueError("stale decision")
         role = entry["role"]
-        if role not in FRAMES or entry["value"] not in (True, False, None):
+        if role not in FRAMES or (
+            entry["value"] is not None and type(entry["value"]) is not bool
+        ):
             raise ValueError("unsupported role or value")
         f["roles"][role] = entry["value"]
         f.setdefault("review", {})[role] = dict(

@@ -8,8 +8,16 @@ import os
 
 
 def discover(rows):
-    # Use opaque request identities, including repeated senses in one batch.
-    raw = [dict(key=str(i), es=r["es"], fr=r["fr"]) for i, r in enumerate(rows)]
+    # Only use the request identity for alignment. Repeated labels share work.
+    identities = [
+        json.dumps([r.get("key"), r["es"], r["fr"]], ensure_ascii=False) for r in rows
+    ]
+    raw = list(
+        {
+            k: dict(key=k, es=r["es"], fr=r["fr"])
+            for k, r in zip(identities, rows, strict=True)
+        }.values()
+    )
     method = "withoutVectors" if os.getenv("REUSE_LIGHT") == "1" else "hybrid"
     snapshot, _ = build(raw, method=method)
     for f in snapshot["index"].values():
@@ -19,7 +27,8 @@ def discover(rows):
                 f["firstPerson"] = dict(zip(("es", "fr"), pair))
     return [
         {k: v for k, v in c.items() if k not in ("es", "fr", "key", "evidence")}
-        for c in snapshot["index"].values()
+        for key in identities
+        for c in [snapshot["index"][key]]
     ]
 
 

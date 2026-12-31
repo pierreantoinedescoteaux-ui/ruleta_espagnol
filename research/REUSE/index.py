@@ -5,14 +5,27 @@ import json
 from pathlib import Path
 import resource
 from time import perf_counter, process_time
-from engine import build, diagnostic, query
-from tasks import emit
+from engine import build, diagnostic, query, adjudicate
+from review import queue
+from tasks import emit, exchange, related
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
-        "operation", choices=["build", "query", "diagnose", "export", "tasks"]
+        "operation",
+        choices=[
+            "build",
+            "query",
+            "diagnose",
+            "export",
+            "tasks",
+            "review",
+            "apply",
+            "compact",
+            "exchange",
+            "related",
+        ],
     )
     p.add_argument("file", type=Path)
     p.add_argument("args", nargs="*")
@@ -41,7 +54,36 @@ def main():
         )
         return
     snapshot = json.loads(args.file.read_text())
-    if args.operation == "diagnose":
+    if args.operation == "apply":
+        path, dest = args.args
+        with open(path) as src:
+            updated = adjudicate(snapshot, list(map(json.loads, src)))
+        with open(dest, "x") as file:
+            json.dump(updated, file, ensure_ascii=False, separators=(",", ":"))
+        return
+    if args.operation == "compact":
+        (dest,) = args.args
+        # Runtime projection supports the existing task and lookup interfaces.
+        # Never use this as the source for another authoring update.
+        for f in snapshot["index"].values():
+            f.pop("evidence", None)
+        snapshot["config"] = ["runtime", *snapshot["config"]]
+        with open(dest, "x") as file:
+            json.dump(snapshot, file, ensure_ascii=False, separators=(",", ":"))
+        return
+    if args.operation == "review":
+        old = json.loads(args.previous.read_text()) if args.previous else {"index": {}}
+        out = queue(
+            [v for k, v in snapshot["index"].items() if v != old["index"].get(k)],
+            *args.args,
+        )
+    elif args.operation == "exchange":
+        out = [exchange(snapshot, *args.args)]
+    elif args.operation == "related":
+        out = [
+            related(f) for f in snapshot["index"].values() if f["kind"] == "derivation"
+        ]
+    elif args.operation == "diagnose":
         out = [diagnostic(snapshot, *args.args)]
     elif args.operation == "query":
         out = query(snapshot, *args.args)

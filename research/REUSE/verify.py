@@ -102,6 +102,30 @@ def verify(rows, state):
         cream = get("la crema")
         assert not cream["edges"] and "eat" in clarify(cream, "edible")["edges"]
         assert "wear" in clarify(cream, "topical")["edges"] and not cream["edges"]
+    assert "skip" in reason(get("el acuerdo"), get("barato"), "read")
+    assert "es" in reason(get("el libro"), get("barato"), "read")
+    for es in (
+        "el turismo",
+        "el senderismo",
+        "las vacaciones",
+        "la estación seca",
+        "la calefacción central",
+        "la aventura",
+    ):
+        assert "visit" not in get(es)["edges"], es
+    for es in ("el amor", "el éxito"):
+        assert "talk" not in get(es)["edges"]
+    for es in ("la aventura", "la estación seca", "el loro"):
+        assert "photograph" in get(es)["edges"]
+    assert not get("una más")["edges"]
+    assert "d’être" in request(get("ser rico"), "activity", "desire")["fr"]
+    from tasks import exchange, related
+
+    handoff = exchange(state, "entrenar", "drink", "thirst")
+    assert "privateModel" not in handoff and "cue" not in handoff["lessSupport"]
+    assert handoff["lessSupport"]["partner"] != handoff["later"]["partner"]
+    assert "del aterrizaje" in related(get("el aterrizaje"))["privateModel"]
+    assert "de la confirmación" in related(get("la confirmación"))["privateModel"]
     return intro
 
 
