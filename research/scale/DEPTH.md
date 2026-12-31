@@ -1,5 +1,7 @@
 # When to keep building
 
+**Required for every owner · [North Star experiment](TRANSFER.md).** Begin with the assumption that the complete learner outcome is achievable. Run the shared transfer checks alongside the breadth checks. Claims about the whole system require the real chain.
+
 **The first working version is a draft.** Continue until a user can run the assigned capability on new material cheaply or you have demonstrated a concrete limit. Treat “finished” in the initial REPORT.md as historical. No time target, candidate count, benchmark pass or output count is sufficient.
 
 ## Begin at the end

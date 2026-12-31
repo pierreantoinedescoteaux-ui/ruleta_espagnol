@@ -2,6 +2,8 @@
 
 ## Active build goals on the research branches
 
+**R273–277 · Research only, still open.** Start from [the North Star experiment](../research/scale/TRANSFER.md) on these branches. REUSE tests whether raw vocabulary unlocks multiple activities. COMPOSE tests whether independent parts combine and travel. TUTOR tests whether a learner can advance and use the new idea later. CONNECT compares their real outputs with controlled inputs. Run the affected tests on every resume. Ignore the old stopping instructions below.
+
 When the named folder contains `research/NAME/BUILD.md`, **Build 2** there is the assignment for “continue NAME” and “run NAME”. Read it before the completed REPORT.md. Its build, evidence, handoff and stopping instructions supersede the original experiment below for that goal. Use the same ownership table and product direction. The first reports remain historical evidence. A missing build on main is expected. If asked for Build 2, fetch the corresponding research branch first.
 
 ## First experiments and their original instructions
