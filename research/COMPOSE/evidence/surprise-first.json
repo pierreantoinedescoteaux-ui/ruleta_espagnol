@@ -1,0 +1,106 @@
+[
+ {
+  "key": "new-1",
+  "fr": "Si une table est libre, je vais manger le miel d’abeille dont tu m’as parlé hier parce qu’il me plaît.",
+  "es": "Si hay mesa, voy a comer la miel de abejas que mencionaste ayer porque me gusta.",
+  "message": "met",
+  "selected": [
+   "new-1"
+  ],
+  "past": "independent"
+ },
+ {
+  "key": "new-2",
+  "fr": "Si on prend une photo, je vais mettre le voile d’apiculteur dont tu m’as parlé hier parce qu’il me plaît.",
+  "es": "Si hacemos una foto, voy a ponerme el velo de apicultor que mencionaste ayer porque me gusta.",
+  "message": "unknown"
+ },
+ {
+  "key": "new-3",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur les essaims dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "es": "Si voy a la biblioteca, voy a buscar información sobre los enjambres que mencionaste ayer porque quiero aprender más.",
+  "message": "met",
+  "selected": [
+   "new-3"
+  ],
+  "past": "independent"
+ },
+ {
+  "key": "new-4",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur les abeilles ouvrières dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "es": "Si voy a la biblioteca, voy a buscar información sobre las abejas obreras que mencionaste ayer porque quiero aprender más.",
+  "message": "unknown"
+ },
+ {
+  "key": "new-5",
+  "fr": "Si on part en voyage, je vais emporter les enfumoirs dont tu m’as parlé hier parce que ça peut me servir.",
+  "es": "Si salimos de viaje, voy a llevar los ahumadores que mencionaste ayer porque me pueden servir.",
+  "message": "unknown"
+ },
+ {
+  "key": "new-6",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur le vol nuptial de la reine dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "es": "Si voy a la biblioteca, voy a buscar información sobre el vuelo nupcial de la reina que mencionaste ayer porque quiero aprender más.",
+  "message": "unknown"
+ },
+ {
+  "key": "new-7",
+  "fr": "Si une table est libre, je vais manger la gelée royale dont tu m’as parlé hier parce qu’elle me plaît.",
+  "es": "Si hay mesa, voy a comer la jalea real que mencionaste ayer porque me gusta.",
+  "message": "unknown"
+ },
+ {
+  "key": "new-8",
+  "skip": "unresolved input"
+ },
+ {
+  "key": "new-9",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur les stalactites dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "es": "Si voy a la biblioteca, voy a buscar información sobre las estalactitas que mencionaste ayer porque quiero aprender más.",
+  "message": "unknown"
+ },
+ {
+  "key": "new-10",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur la rivière souterraine dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "es": "Si voy a la biblioteca, voy a buscar información sobre el río subterráneo que mencionaste ayer porque quiero aprender más.",
+  "message": "unknown"
+ },
+ {
+  "key": "new-11",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur l’obscurité totale dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "es": "Si voy a la biblioteca, voy a buscar información sobre la oscuridad total que mencionaste ayer porque quiero aprender más.",
+  "message": "unknown"
+ },
+ {
+  "key": "new-12",
+  "fr": "Si on prend une photo, je vais mettre les harnais dont tu m’as parlé hier parce que ça me plaît.",
+  "es": "Si hacemos una foto, voy a ponerme los arneses que mencionaste ayer porque me gustan.",
+  "message": "unknown"
+ },
+ {
+  "key": "new-13",
+  "fr": "Si on prend une photo, je vais mettre les lampes frontales dont tu m’as parlé hier parce que ça me plaît.",
+  "es": "Si hacemos una foto, voy a ponerme las linternas frontales que mencionaste ayer porque me gustan.",
+  "message": "unknown"
+ },
+ {
+  "key": "new-14",
+  "fr": "Si je dois aller au bureau, je vais prendre le canot gonflable dont tu m’as parlé hier parce qu’il me plaît.",
+  "es": "Si tengo que ir a la oficina, voy a tomar el bote inflable que mencionaste ayer porque me gusta.",
+  "message": "met",
+  "selected": [
+   "new-14"
+  ],
+  "past": "independent"
+ },
+ {
+  "key": "new-15",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur le guano de chauve-souris dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "es": "Si voy a la biblioteca, voy a buscar información sobre el guano de murciélago que mencionaste ayer porque quiero aprender más.",
+  "message": "unknown"
+ },
+ {
+  "key": "new-16",
+  "skip": "unresolved input"
+ }
+]

@@ -24,6 +24,8 @@ export function candidates(dictionary){
 }
 // Change the default purpose, never what a speaker is allowed to say.
 function prefer(c,role){
+  if(c.topic==='Animaux de Colombie'||/^(el bebé|la comida rápida|el teléfono fijo)$/.test(c.es))return 'research'
+  if(/^(?:un|medio|dos|tres) (litros?|kilos?) de /.test(c.es))return 'ask'
   if(role==='eat'&&(['Faire les courses','Au marché'].includes(c.topic)||/azúcar|especias|ají|salsa de tomate/.test(c.es)))return 'use'
   if(role==='ride'&&/ambulancia|caballo|burro/.test(c.es))return 'ask'
   if(role==='carry'&&/carte des plats/.test(c.fr))return 'ask'

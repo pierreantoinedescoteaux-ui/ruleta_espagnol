@@ -34,6 +34,7 @@ node('boundaries')
 node('drafts',folder,file='drafts.json')
 node('use',file='consumed.json')
 node('teach',folder,file='teaching.json')
+node('import',dest/'evidence/surprise.json',file='surprise.json')
 call(sys.executable,'-B','research/scale/transfer.py','VARIETY','--stage','63','--rows',folder/'reviewed-courses.jsonl',file='reviewed-variety.json')
 node('judge',folder/'63/catalog.jsonl',dest/'evidence/replies.json',file='responses.json')
 for name in ['attacks','fresh','workshop']:

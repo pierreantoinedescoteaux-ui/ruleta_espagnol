@@ -1,0 +1,7 @@
+{"seconds": 4.122, "modelBytes": 118308126, "rssKiB": 544216}
+0.6 {'met': 45, 'changed': 12, 'unknown': 1}
+0.75 {'met': 42, 'changed': 11, 'unknown': 1}
+0.85 {'met': 32, 'changed': 8, 'unknown': 0}
+0.9 {'met': 23, 'changed': 6, 'unknown': 0}
+0.95 {'met': 16, 'changed': 1, 'unknown': 0}
+highest changed (0.964, 'Hace tres meses vivíamos en Cali.')

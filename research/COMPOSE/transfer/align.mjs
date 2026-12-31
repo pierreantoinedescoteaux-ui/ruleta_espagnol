@@ -1,3 +1,4 @@
+import {topicOrders} from './topic.mjs'
 import {inflections} from './paraphrase.mjs'
 import {people,choice,part,features} from './parts.mjs'
 import {observe} from './read.mjs'
@@ -50,6 +51,7 @@ function expanded(t) {
 }
 function* reorder(t,seq) {
   yield seq
+  yield* topicOrders(t,seq)
   if(seq[0].id==='desire'&&seq[1]?.es.startsWith('del ')){
     const who=people[t.spec.person]
     const marks={desire:'bypassed'}

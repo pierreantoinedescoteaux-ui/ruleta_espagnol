@@ -3,7 +3,8 @@
 export function separate(item){
   const fr=item.fr.match(/comment dire « ([^»]+) »/u)?.[1]??item.fr
   const pair=/^([^()]+) \(([^()]+)\)$/.exec(fr)
-  const surface=(pair?.[1]||fr).replace(/^l’itinéraire de la visite$/,'l’itinéraire')
+  const gloss=item.es==='el número de referencia'&&fr==='le numéro de dossier'?'le numéro de référence':fr
+  const surface=(pair?.[1]||gloss).replace(/^l’itinéraire de la visite$/,'l’itinéraire')
   return {fr:surface,usage:pair?.[2]||null}
 }
 export function referent(item){

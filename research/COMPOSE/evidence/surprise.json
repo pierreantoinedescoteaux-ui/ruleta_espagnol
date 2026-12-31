@@ -1,0 +1,130 @@
+[
+  {
+    "key": "new-1",
+    "es": "la miel de abejas",
+    "fr": "le miel d’abeille",
+    "topics": ["Apiculture"],
+    "roles": {"nominal": true, "carry": true, "eat": true},
+    "reply": "Voy a hablar de la miel de abejas que mencionaste ayer."
+  },
+  {
+    "key": "new-2",
+    "es": "el velo de apicultor",
+    "fr": "le voile d’apiculteur",
+    "topics": ["Apiculture"],
+    "roles": {"nominal": true, "wear": true, "carry": true},
+    "reply": "En la radio voy a hablar del velo de apicultor del que me hablaste ayer."
+  },
+  {
+    "key": "new-3",
+    "es": "los enjambres",
+    "fr": "les essaims",
+    "topics": ["Apiculture"],
+    "roles": {"nominal": true},
+    "reply": "Voy a hablar sobre los enjambres que mencionaste ayer."
+  },
+  {
+    "key": "new-4",
+    "es": "las abejas obreras",
+    "fr": "les abeilles ouvrières",
+    "topics": ["Apiculture"],
+    "roles": {"nominal": true},
+    "reply": "Voy a hablar de las abejas obreras, esas que mencionaste ayer."
+  },
+  {
+    "key": "new-5",
+    "es": "los ahumadores",
+    "fr": "les enfumoirs",
+    "topics": ["Apiculture"],
+    "roles": {"nominal": true, "carry": true},
+    "reply": "¿Te acuerdas de los ahumadores que mencionaste ayer? De eso voy a hablar."
+  },
+  {
+    "key": "new-6",
+    "es": "el vuelo nupcial de la reina",
+    "fr": "le vol nuptial de la reine",
+    "topics": ["Apiculture"],
+    "roles": {"nominal": true},
+    "reply": "Voy a hablar del vuelo nupcial de la reina, el que mencionaste ayer."
+  },
+  {
+    "key": "new-7",
+    "es": "la jalea real",
+    "fr": "la gelée royale",
+    "topics": ["Apiculture"],
+    "roles": {"nominal": true, "carry": true, "eat": true},
+    "reply": "Mi tema va a ser la jalea real que mencionaste ayer."
+  },
+  {
+    "key": "new-8",
+    "es": "cuadro",
+    "fr": "cadre",
+    "topics": ["Apiculture"],
+    "roles": {"nominal": true},
+    "reply": null
+  },
+  {
+    "key": "new-9",
+    "es": "las estalactitas",
+    "fr": "les stalactites",
+    "topics": ["Spéléologie"],
+    "roles": {"nominal": true},
+    "reply": "Voy a hablar de las estalactitas que mencionaste ayer en la conversación."
+  },
+  {
+    "key": "new-10",
+    "es": "el río subterráneo",
+    "fr": "la rivière souterraine",
+    "topics": ["Spéléologie"],
+    "roles": {"nominal": true},
+    "reply": "Voy a hablar del río subterráneo que me mencionaste ayer."
+  },
+  {
+    "key": "new-11",
+    "es": "la oscuridad total",
+    "fr": "l’obscurité totale",
+    "topics": ["Spéléologie"],
+    "roles": {"nominal": true},
+    "reply": "En el programa voy a hablar de la oscuridad total de la que hablaste ayer."
+  },
+  {
+    "key": "new-12",
+    "es": "los arneses",
+    "fr": "les harnais",
+    "topics": ["Spéléologie"],
+    "roles": {"nominal": true, "wear": true, "carry": true},
+    "reply": "Voy a hablar de esos arneses que mencionaste ayer."
+  },
+  {
+    "key": "new-13",
+    "es": "las linternas frontales",
+    "fr": "les lampes frontales",
+    "topics": ["Spéléologie"],
+    "roles": {"nominal": true, "wear": true, "carry": true},
+    "reply": "Las linternas frontales que mencionaste ayer van a ser el tema de mi charla."
+  },
+  {
+    "key": "new-14",
+    "es": "el bote inflable",
+    "fr": "le canot gonflable",
+    "topics": ["Spéléologie"],
+    "roles": {"nominal": true, "carry": true, "ride": true},
+    "reply": "Voy a hablar sobre el bote inflable que mencionaste ayer."
+  },
+  {
+    "key": "new-15",
+    "es": "el guano de murciélago",
+    "fr": "le guano de chauve-souris",
+    "topics": ["Spéléologie"],
+    "roles": {"nominal": true},
+    "reply": "Ayer mencionaste el guano de murciélago y de eso voy a hablar en la radio."
+  },
+  {
+    "key": "new-16",
+    "es": "sima",
+    "fr": "gouffre",
+    "topics": ["Spéléologie"],
+    "roles": {"nominal": true},
+    "reply": null
+  }
+]

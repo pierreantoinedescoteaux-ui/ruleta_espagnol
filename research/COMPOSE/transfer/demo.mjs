@@ -10,7 +10,7 @@ const read=f=>readFileSync(new URL(f,import.meta.url),'utf8')
 const cards=load(63)
 const reviewed=indexSenses(cards.map(c=>({...c,roles:Object.fromEntries(Object.entries(labels(c)).filter(([k,v])=>v===true&&k!=='activity'))})))
 const data=JSON.stringify({...course(cards),reviewed}).replaceAll('<','\\u003c')
-const modules=['extend','predicate','sense','parts','read','paraphrase','align','lab','open','dialogue','expand','session','client']
+const modules=['extend','predicate','sense','parts','read','paraphrase','topic','align','lab','open','dialogue','expand','session','client']
 function inline(name){
   const source=read(name+'.mjs')
   const exports=[...source.matchAll(/^export (?:function|const) (\w+)/gm)].map(m=>m[1])

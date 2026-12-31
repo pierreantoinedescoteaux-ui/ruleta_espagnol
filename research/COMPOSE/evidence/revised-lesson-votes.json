@@ -1,0 +1,386 @@
+[
+  {
+    "id": 1,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Somewhat repetitive, but a recommended lunch is plausible."
+  },
+  {
+    "id": 2,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Hake is an ordinary menu choice."
+  },
+  {
+    "id": 3,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A cap makes sense for a photo."
+  },
+  {
+    "id": 4,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A vague reference, but the body is a research topic."
+  },
+  {
+    "id": 5,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Both identify the same type of cured ham."
+  },
+  {
+    "id": 6,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A backpack can be part of a posed outfit."
+  },
+  {
+    "id": 7,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "The vest suits the photo context."
+  },
+  {
+    "id": 8,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Chocolate is a natural cooking ingredient."
+  },
+  {
+    "id": 9,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A calling card can be useful abroad."
+  },
+  {
+    "id": 10,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The eastern region is unspecified but researchable."
+  },
+  {
+    "id": 11,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A particular potato is a plausible ingredient."
+  },
+  {
+    "id": 12,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "The shrimp order works in both languages."
+  },
+  {
+    "id": 13,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Distinctive socks can be visible in a photo."
+  },
+  {
+    "id": 14,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "The gender change for onion is handled well."
+  },
+  {
+    "id": 15,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Milk is a possible café order."
+  },
+  {
+    "id": 16,
+    "grammar": false,
+    "meaning": true,
+    "odd": true,
+    "useful": false,
+    "reason": "Spanish requires al bebé. The reason treats a baby as a tool."
+  },
+  {
+    "id": 17,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A preferred taxi fits an office trip."
+  },
+  {
+    "id": 18,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Both specify red wine."
+  },
+  {
+    "id": 19,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A magazine could be useful on a trip."
+  },
+  {
+    "id": 20,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A direct train is a sensible choice."
+  },
+  {
+    "id": 21,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": false,
+    "reason": "The singular preference points to the kilo instead of the steaks."
+  },
+  {
+    "id": 22,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Both name apple tart."
+  },
+  {
+    "id": 23,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "The tram works for a commute."
+  },
+  {
+    "id": 24,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A prior numerical comparison makes the question plausible."
+  },
+  {
+    "id": 25,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Asking about a password is coherent."
+  },
+  {
+    "id": 26,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A sink could be researched in a plumbing manual."
+  },
+  {
+    "id": 27,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Both allow a question about a website address."
+  },
+  {
+    "id": 28,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": false,
+    "reason": "French il refers to the litre, leaving the preference awkward."
+  },
+  {
+    "id": 29,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A traveler could pack a dumbbell for exercise."
+  },
+  {
+    "id": 30,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Researching a route is a sensible plan."
+  },
+  {
+    "id": 31,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "An herbal infusion fits a café."
+  },
+  {
+    "id": 32,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Colombian ají can refer to chili sauce."
+  },
+  {
+    "id": 33,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A truck can take someone to work."
+  },
+  {
+    "id": 34,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Shoes are a reasonable outfit choice."
+  },
+  {
+    "id": 35,
+    "grammar": true,
+    "meaning": false,
+    "odd": true,
+    "useful": false,
+    "reason": "French makes a food service category the thing eaten."
+  },
+  {
+    "id": 36,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "The bicycle fits the commute."
+  },
+  {
+    "id": 37,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Both identify a main course."
+  },
+  {
+    "id": 38,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": false,
+    "reason": "A landline is unlikely to be useful in transit."
+  },
+  {
+    "id": 39,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A dash of milk captures cortado."
+  },
+  {
+    "id": 40,
+    "grammar": true,
+    "meaning": false,
+    "odd": false,
+    "useful": false,
+    "reason": "French narrows a generic reference number to a case file."
+  },
+  {
+    "id": 41,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "The municipal institution is a clear research topic."
+  },
+  {
+    "id": 42,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Both identify the same email address."
+  },
+  {
+    "id": 43,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Both describe coffee without milk."
+  },
+  {
+    "id": 44,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Clarifying a phone number is natural."
+  },
+  {
+    "id": 45,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A can is vague but useful for camping."
+  },
+  {
+    "id": 46,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Head anatomy is researchable despite the vague wording."
+  },
+  {
+    "id": 47,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "The elevator can be the final leg to the office."
+  },
+  {
+    "id": 48,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Menswear is coherent for a photo."
+  }
+]
