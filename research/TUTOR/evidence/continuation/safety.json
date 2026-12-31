@@ -4,7 +4,10 @@
  "unclear": 22,
  "explicit": 46,
  "aliases": 6,
- "choices": 180,
+ "choices": 244,
+ "reverse": 32,
+ "controls": 704,
+ "mixed": 168,
  "examples": {
   "explicit": {
    "cue": "Si demain il pleut, je vais mettre les bottes parce qu’elles me plaisent.",
@@ -77,6 +80,61 @@
      "probe"
     ]
    ]
+  },
+  "controls": {
+   "cue": "Si j’ai le temps samedi, je vais retourner un produit parce que ça me plaît.",
+   "answer": "Si tengo tiempo el sábado, voy a devolver un producto porque me gustan.",
+   "credit": [
+    "condition",
+    "plan",
+    "[\"devolver un producto\",\"retourner un produit\"]",
+    "reason",
+    "recipient"
+   ],
+   "penalty": [
+    "number"
+   ],
+   "pending": []
+  },
+  "reverse": {
+   "cue": "Si j’ai le temps samedi, je vais sortir avec des amis parce que ça me plaît.",
+   "answer": "Si tengo tiempo el sábado, voy a salir con amigos porque me gustan.",
+   "credit": [
+    "condition",
+    "plan",
+    "[\"salir con amigos\",\"sortir avec des amis\"]",
+    "reason",
+    "recipient"
+   ],
+   "penalty": [],
+   "pending": [
+    [
+     "number",
+     "probe"
+    ]
+   ]
   }
- }
+ },
+ "corrupt": {
+  "unbound": 5
+ },
+ "fresh": [
+  {
+   "text": "Si tengo tiempo el sábado, voy a ordenar los frascos porque me gustan.",
+   "penalty": [],
+   "pending": [
+    [
+     "number",
+     "probe"
+    ]
+   ]
+  },
+  {
+   "text": "Si tengo tiempo el sábado, voy a preparar el arroz porque me gustan.",
+   "penalty": [
+    "number"
+   ],
+   "pending": []
+  }
+ ]
 }

@@ -126,3 +126,7 @@ A third independent reviewer broke the visible arm at day 34. After *las medias 
 ## A narrower speaker • prior to removing the dictionary
 
 The follow-up now asks whether the action or the objects are pleasing. Across 90 ambiguous invitations, both branches survive reload, keep same-day answers supported and distinguish next-day agreement. Do not infer utterance identity from matched spans alone. Tightening that check reduced imported target gains from 119 to 110, without losing the 70 fully observed delayed uses. Generalize only from displayed language next. Remove the speaker’s bilingual dictionary and its access to worked phrases from an unseen answer. If a speaker knows the preference and reason pattern and can retain visible lessons verbatim, do reduced prompts still work? Test the missing-lesson counterfactual on each attempt. This remains an engineering test of elicitation.
+
+## Independent challenge to the lesson-only arm
+
+A speaker with no dictionary produced 96/98 reduced replies, with 57 strictly delayed lexical uses across 34 words. Both ablations returned zero on those cues. A new reviewer found a reverse ambiguity in *voy a relacionar las ideas porque me gustan*, exposure of *porque me gustan* across the local and external banks, and a swapped boots task accepted under a blouse key. Reproduce against 9535096. Require identity agreement through the realized part, exercise both possible antecedents including after reload, and index disclosures for the extra decisions. Recompute all handoff results before using them.

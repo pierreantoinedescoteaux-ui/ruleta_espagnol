@@ -59,7 +59,7 @@
    ]
   ],
   "examples": [],
-  "bytes": 1098648,
+  "bytes": 1098742,
   "turns": 2038
  },
  {
@@ -139,33 +139,33 @@
      "plan",
      "pronoun",
      "[\"las botas\",\"les bottes\"]",
-     "reason",
-     "recipient"
+     "reason"
     ],
     "penalty": [],
     "shown": [
-     "number"
+     "number",
+     "recipient"
     ],
-    "next": "Qu’est-ce qui te plaît ? Écris « los objetos » pour les choses ou « la acción » pour le fait de le faire.",
+    "next": "Qu’est-ce qui te plaît ? Écris « los objetos » pour plusieurs personnes ou choses ou « la acción » pour le fait de le faire.",
     "reason": "Les deux sens sont possibles."
    },
    {
     "label": "return",
     "day": 18,
     "opening": "¿Qué ropa eliges? Explica tu elección.",
-    "cue": "Si demain il pleut… · les bottes · Dis que ces choses te plaisent.",
+    "cue": "Si demain il pleut… · les bottes · Dis que tu les aimes.",
     "text": "Si mañana llueve, voy a ponerme las botas porque me gustan.",
     "credit": [
      "condition",
      "plan",
      "pronoun",
      "[\"las botas\",\"les bottes\"]",
-     "reason",
-     "recipient"
+     "reason"
     ],
     "penalty": [],
     "shown": [
-     "number"
+     "number",
+     "recipient"
     ],
     "next": "Dis en espagnol « le manteau ».",
     "reason": "Nouvelle étape du parcours."
@@ -244,7 +244,7 @@
     "reason": "Isole la difficulté avec un autre exemple."
    }
   ],
-  "bytes": 1102690,
+  "bytes": 1102773,
   "turns": 2038
  },
  {
@@ -322,7 +322,8 @@
     "credit": [],
     "penalty": [],
     "shown": [
-     "number"
+     "number",
+     "recipient"
     ],
     "next": "Si demain il pleut, je vais mettre les bottes parce qu’elles me plaisent.",
     "reason": "Je ne peux pas vérifier cette réponse. Reformule ou passe."
@@ -338,12 +339,12 @@
      "plan",
      "pronoun",
      "[\"las botas\",\"les bottes\"]",
-     "reason",
-     "recipient"
+     "reason"
     ],
     "penalty": [],
     "shown": [
-     "number"
+     "number",
+     "recipient"
     ],
     "next": "J’aime le maillot de bain.",
     "reason": "Réutilise ce que tu connais dans une situation."
@@ -428,7 +429,7 @@
     "reason": "Isole la difficulté avec un autre exemple."
    }
   ],
-  "bytes": 1103073,
+  "bytes": 1103228,
   "turns": 2038
  },
  {
@@ -614,7 +615,7 @@
     "reason": "Réutilise ce que tu connais dans une situation."
    }
   ],
-  "bytes": 1115187,
+  "bytes": 1115402,
   "turns": 2038
  },
  {
@@ -800,7 +801,7 @@
     "reason": "Je ne peux pas vérifier cette réponse. Reformule ou passe."
    }
   ],
-  "bytes": 1107157,
+  "bytes": 1107744,
   "turns": 2038
  }
 ]

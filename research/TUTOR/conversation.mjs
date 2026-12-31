@@ -160,8 +160,11 @@ export function column(bank,k,other){
   const first='Ayer me '+(y.plural?'gustaron':'gustó')+' '+y.noun
   const reason=(x.plural?'gustan':'gusta')+' más que '+y.noun
   const model=first+', pero si mañana tengo tiempo, voy a escribir sobre '+x.noun+' porque me '+reason+'.'
-  const cue='Hier, j’ai aimé '+y.fr+', mais si demain j’ai le temps, je vais écrire sur '+x.fr+
-    ' parce que j’aime mieux '+x.fr+' que '+y.fr+'.'
+  // A comma-separated gloss is a clarification, not another object
+  // in the comparison. Keep it visible to distinguish senses.
+  const phrase=fr=>fr.replace(/^([^,]+), (.+)$/u,'$1 ($2)')
+  const cue='Hier, j’ai aimé '+phrase(y.fr)+', mais si demain j’ai le temps, je vais écrire sur '+phrase(x.fr)+
+    ' parce que j’aime mieux '+phrase(x.fr)+' que '+phrase(y.fr)+'.'
   function variant(text,flags,message='unknown'){
     const evidence=Object.fromEntries(skills.map(k=>[k,'independent']))
     return {text,message,evidence:{...evidence,...flags}}

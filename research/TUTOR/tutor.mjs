@@ -135,7 +135,7 @@ export function submit(s,t,o,id,day){
   const supportedByModel=o.fullModel||s.reveals?.[invitationId(t)]===day||undefined
   const production=['reply','sentence'].includes(t.format)
   const e={id,day,diagnostic,supportedByModel,redirected:t.redirected,recent:recent.length?recent:undefined,exposed:t.exposed,focusBefore:s.focus?structuredClone(s.focus):undefined,endFocus:s.focus?.targets.at(-1)===t.target,target:t.target,scope:t.scope??'guided',context:t.context,object:t.object,other:t.other,
-    clarification:o.clarification==='referent'?'referent':undefined,
+    clarification:['referent','complement'].includes(o.clarification)?o.clarification:undefined,
     reference:t.clarify&&['action','objects'].includes(o.reference)?o.reference:undefined,
     identity:t.identity,format:t.format,production,lane:t.lane,
     ...production?{surface:response(t,o),fresh:unseen(s,t,o),member:o.member,invitation:t.invitation,unbound:t.unbound}:{},
@@ -305,9 +305,9 @@ export function next(bank,s,day,options={}){
       const r=f.other?column(bank,f.key,f.other):byKey.get(f.key).full.find(t=>t.context===f.context&&t.object===f.object&&(!f.identity||t.identity===f.identity))
       if(r&&f.kind==='clarify')return decorate(r,'return','Je ne peux pas vérifier cette réponse. Reformule ou passe.')
       if(r&&f.reference){
-        const meaning=f.reference==='action'?'Dis que tu aimes faire cela.':'Dis que ces choses te plaisent.'
+        const meaning=f.reference==='action'?'Dis que tu aimes faire cela.':'Dis que tu les aimes.'
         const cue=(r.intention??r.cue)+' · '+meaning
-        const models=f.reference==='action'?r.models.map(x=>x.replace(/gustan\.$/u,'gusta.')):r.models
+        const models=r.models.map(x=>x.replace(/gustan?\.$/u,f.reference==='action'?'gusta.':'gustan.'))
         return decorate({...r,models,cue,reference:f.reference},'return','Reprends la conversation.')
       }
       if(r)return decorate(r,'return','Reprends la conversation.')
@@ -319,10 +319,11 @@ export function next(bank,s,day,options={}){
           'return','Reprends la conversation.')
       }
     }else{
-      const q=f.clarification==='referent'&&f.key==='number'?
+      const referent=f.clarification==='complement'?'varios':'los objetos'
+      const q=f.clarification&&f.key==='number'?
         decorate({target:f.key,skills:[f.key],format:'choice',context:'référence',clarify:true,
-          cue:'Qu’est-ce qui te plaît ? Écris « los objetos » pour les choses ou « la acción » pour le fait de le faire.',
-          models:['los objetos','la acción'],supplied:[f.key]},'contrast','Les deux sens sont possibles.') :
+          cue:'Qu’est-ce qui te plaît ? Écris « '+referent+' » pour plusieurs personnes ou choses ou « la acción » pour le fait de le faire.',
+          models:[referent,'la acción'],supplied:[f.key]},'contrast','Les deux sens sont possibles.') :
         request(bank,s,f.key,f.kind,day,options)
       if(f.goal)q.returnTo={key:f.goal,context:f.context,object:f.object,other:f.other,invitation:f.invitation,identity:f.identity}
       return q

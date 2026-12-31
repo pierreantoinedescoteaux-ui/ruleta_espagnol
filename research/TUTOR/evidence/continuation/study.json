@@ -1,0 +1,179 @@
+[
+ {
+  "source": "reference",
+  "introduced": 325,
+  "terms": 290,
+  "examples": 49,
+  "short": 17,
+  "unavailable": 3,
+  "observed": 14,
+  "strict": 12,
+  "frameAlsoSpaced": 11,
+  "after90": 7,
+  "noWord": 0,
+  "noFrame": 0,
+  "distinct": 7,
+  "months": [
+   [
+    30,
+    81,
+    3,
+    2,
+    1
+   ],
+   [
+    60,
+    152,
+    10,
+    6,
+    4
+   ],
+   [
+    90,
+    183,
+    15,
+    8,
+    5
+   ],
+   [
+    120,
+    238,
+    30,
+    12,
+    8
+   ],
+   [
+    150,
+    285,
+    35,
+    17,
+    12
+   ],
+   [
+    180,
+    325,
+    49,
+    17,
+    12
+   ]
+  ],
+  "example": {
+   "lesson": {
+    "day": 20,
+    "entry": [
+     "la robe",
+     "el vestido"
+    ]
+   },
+   "prior": {
+    "day": 21,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il fait froid, je vais mettre les bottes parce qu’elles me plaisent.",
+    "shown": "Si mañana hace frío, voy a ponerme las botas porque me gustan."
+   },
+   "earlier": 62,
+   "last": 62,
+   "day": 96,
+   "opening": "¿Qué ropa eliges? Explica tu elección.",
+   "cue": "Si demain il fait froid… · la robe",
+   "answer": "Si mañana hace frío, voy a ponerme el vestido porque me gusta.",
+   "credit": [
+    "condition",
+    "plan",
+    "pronoun",
+    "[\"el vestido\",\"la robe\"]",
+    "reason",
+    "number",
+    "recipient"
+   ]
+  }
+ },
+ {
+  "source": "discovered",
+  "introduced": 293,
+  "terms": 258,
+  "examples": 219,
+  "short": 98,
+  "unavailable": 2,
+  "observed": 96,
+  "strict": 57,
+  "frameAlsoSpaced": 52,
+  "after90": 26,
+  "noWord": 0,
+  "noFrame": 0,
+  "distinct": 34,
+  "months": [
+   [
+    30,
+    81,
+    15,
+    12,
+    9
+   ],
+   [
+    60,
+    146,
+    54,
+    34,
+    24
+   ],
+   [
+    90,
+    177,
+    88,
+    50,
+    31
+   ],
+   [
+    120,
+    216,
+    141,
+    72,
+    41
+   ],
+   [
+    150,
+    254,
+    188,
+    84,
+    48
+   ],
+   [
+    180,
+    293,
+    219,
+    98,
+    57
+   ]
+  ],
+  "example": {
+   "lesson": {
+    "day": 48,
+    "entry": [
+     "la carotte",
+     "la zanahoria"
+    ]
+   },
+   "prior": {
+    "day": 83,
+    "opening": "¿Cuál es tu elección para comer? Explica tu elección.",
+    "cue": "Si le marché ouvre, je vais manger une mangue parce qu’elle me plaît.",
+    "shown": "Si abre el mercado, voy a comer un mango porque me gusta."
+   },
+   "earlier": 60,
+   "last": 60,
+   "day": 92,
+   "opening": "¿Cuál es tu elección para comer? Explica tu elección.",
+   "cue": "Si le marché ouvre… · la carotte",
+   "answer": "Si abre el mercado, voy a comer la zanahoria porque me gusta.",
+   "credit": [
+    "condition",
+    "plan",
+    "[\"la zanahoria\",\"la carotte\"]",
+    "reason",
+    "number",
+    "recipient"
+   ]
+  }
+ }
+]
