@@ -2,6 +2,7 @@
 import json
 import logging
 import os
+import re
 import subprocess
 import sys
 import time
@@ -30,7 +31,19 @@ def transducer(work, words):
     for word, line in zip(words, stream.splitlines(), strict=True):
         assert line.startswith("^" + word + "/") and line.endswith("$"), line
         analyses = line[1:-1].split("/")[1:]
-        yield sorted({a.split("<")[0] for a in analyses if not a.startswith("*")})
+        yield [a for a in analyses if not a.startswith("*")]
+
+
+def lemmas_for(analyses):
+    return list(dict.fromkeys(a.split("<")[0] for a in analyses))
+
+
+def attached(analyses):
+    """Keep the full clitic sequence. Never resolve a sense or invent a translation."""
+    if not analyses or not all("<enc>" in a for a in analyses):
+        return None
+    sequences = {tuple(s.split("<")[0] for s in a.split("+")) for a in analyses}
+    return list(next(iter(sequences))) if len(sequences) == 1 else None
 
 
 def only(items):
@@ -55,6 +68,23 @@ def parse_objects(doc):
             if token.dep_ == "obj" and token.pos_ == "NOUN" and token.head.pos_ == "VERB"}
 
 
+def revised(doc, initial, nlp):
+    # A capitalized verb in a short utterance can be parsed as a proper name.
+    # Inject a subject for analysis only, when all readings support 1st singular.
+    if any(t.lower_ in {"no", "nunca", "jamás", "si", "¿", "?"} for t in doc):
+        return set()
+    lemma = only(lemmas_for(initial))
+    supply = lemma and all("<p1><sg>" in a and "<v" in a for a in initial)
+    if supply:
+        doc = nlp("Yo " + doc.text[0].lower() + doc.text[1:])
+    pairs = set()
+    for token in doc:
+        obj = token.head if token.dep_ == "conj" else token
+        if token.pos_ == "NOUN" and obj.dep_ == "obj" and obj.head.pos_ == "VERB":
+            pairs.add((lemma if supply and obj.head.i == 1 else obj.head.lemma_, token.lemma_))
+    return pairs
+
+
 def fuzzy(forms, text, threshold):
     scores = [max(fuzz.ratio(text, model) for model in options) for options in forms]
     return only([i for i, score in enumerate(scores) if score == max(scores) and score >= threshold])
@@ -67,21 +97,28 @@ def compare(group, local, engine, nlp, work):
         verbs.append(dict(case=f"{v} {t} {p}", expected=expected, ruleta=base,
                           localSplit=split, bare=bare, verbecc=adapted))
     words = [w for w, _ in group["lemmas"]]
-    for (word, expected), current, candidates in zip(group["lemmas"], local["lemmas"],
-                                                     transducer(work, words), strict=True):
+    for (word, expected), current, gloss, readings in zip(group["lemmas"], local["lemmas"],
+            local["hasGloss"], transducer(work, words), strict=True):
+        candidates = lemmas_for(readings)
+        parts = attached(readings)
+        fallback = parts[0] if parts and not current and not gloss else only(current)
         lemmas.append(dict(case=word, expected=expected, current=current, candidates=candidates,
-                           ruleta=only(current), first=candidates[0] if candidates else None,
-                           unique=only(candidates)))
+                           hasGloss=gloss, parts=parts, ruleta=only(current),
+                           first=candidates[0] if candidates else None,
+                           unique=only(candidates), fallback=fallback))
     for (unit, n, es, fr), (base, extension) in zip(group["pairs"], local["pairs"], strict=True):
         pairs.append(dict(case=[unit, n], expected=[es, fr] if es else None, ruleta=base,
                           localCount=extension, default=realize(unit, n, gendered=False),
                           gendered=realize(unit, n)))
     docs = nlp.pipe([r[0] for r in group["relations"]])
-    for (text, verb, noun, expected), baseline, doc in zip(group["relations"], local["relations"],
-                                                          docs, strict=True):
+    initials = transducer(work, [re.search(r"\w+", r[0]).group().lower() for r in group["relations"]])
+    for (text, verb, noun, expected), baseline, doc, initial in zip(
+            group["relations"], local["relations"], docs, initials, strict=True):
         candidates = parse_objects(doc)
+        changed = revised(doc, initial, nlp)
         relations.append(dict(case=[text, verb, noun], expected=expected, bag=baseline,
-                              extracted=sorted(candidates), spacy=(verb, noun) in candidates))
+                              extracted=sorted(candidates), spacy=(verb, noun) in candidates,
+                              revisedPairs=sorted(changed), revised=(verb, noun) in changed))
     dialog = local["dialogue"]
     for row in dialog["rows"]:
         for threshold in (90, 100):
@@ -90,9 +127,16 @@ def compare(group, local, engine, nlp, work):
                 replies=dialog.pop("rows"), ink=dialog)
 
 
-methods = dict(verbs="ruleta localSplit bare verbecc", lemmas="ruleta first unique",
-               pairs="ruleta localCount default gendered", relations="bag spacy",
+methods = dict(verbs="ruleta localSplit bare verbecc", lemmas="ruleta first unique fallback",
+               pairs="ruleta localCount default gendered", relations="bag spacy revised",
                replies="ruleta libre strict ratio90 ratio100")
+
+
+def matches(group, actual, expected):
+    if group == "pairs" and actual and expected:
+        # Traditional and rectified French number spelling. Compare the entire phrase.
+        return actual[0] == expected[0] and actual[1].replace("-et-", " et ") == expected[1]
+    return actual == expected
 
 
 def summarize(results):
@@ -102,20 +146,22 @@ def summarize(results):
             rows = report[group]
             counts = []
             for name in names.split():
-                correct = sum(row[name] == row["expected"] for row in rows)
-                wrong = sum(row[name] != row["expected"] and row[name] is not None and row[name] is not False
+                correct = sum(matches(group, row[name], row["expected"]) for row in rows)
+                wrong = sum(not matches(group, row[name], row["expected"]) and row[name] is not None and row[name] is not False
                             for row in rows)
                 counts.append(f"{name} {correct}/{wrong}/{len(rows)-correct-wrong}")
             print(f"  {group} ({len(rows)})", ", ".join(counts))
 
 
 def main():
-    work = Path(sys.argv[1])
-    groups = json.loads(Path("cases.json").read_text())
+    work = Path(sys.argv[1]).resolve()
+    here = Path(__file__).resolve().parent
+    root = here.parents[1]
+    groups = json.loads((here / "cases.json").read_text())
     cases = {name: groups[name] for name in sys.argv[2:]} if sys.argv[2:] else groups
     start = time.monotonic()
     local = json.loads(subprocess.check_output(
-        ["node", work / "dialogue.mjs", Path.cwd().parents[1]], text=True,
+        ["node", work / "dialogue.mjs", root], text=True,
         input=dump(dict(cases=cases, units=units))))
     # Same inflector, exclude prediction on unknowns and training on first use.
     config.ENABLE_ML_PREDICTION = False

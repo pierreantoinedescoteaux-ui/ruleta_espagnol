@@ -36,4 +36,6 @@ else
 fi
 cp dialogue.mjs "$work"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-"$work/env/bin/python" -B probe.py "$work" "$@"
+# Run inside the disposable directory for upstream packages that open logs on import.
+cd "$work"
+env/bin/python -B "$here/probe.py" "$work" "$@"

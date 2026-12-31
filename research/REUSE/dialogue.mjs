@@ -12,6 +12,7 @@ const {replyForms} = await app('phrase-variants');
 const {resolveVerb} = await app('verb-roster');
 const {conjugate} = await app('conjugate');
 const {exactSenses, translatedForms} = await app('dictionary');
+const {readingGloss} = await app('gloss');
 const {quantityTopic, spokenNumber} = await app('quantities');
 const {wordParts} = await app('word-parts');
 const {domains} = await app('dialogue-domains');
@@ -143,6 +144,7 @@ for (const [name,group] of Object.entries(input.cases)) {
   output[name]={
     verbs:group.verbs.map(v=>[localForm(v,false),localForm(v,true)]),
     lemmas:group.lemmas.map(([w])=>unique(senses(w).map(s=>s.es))),
+    hasGloss:group.lemmas.map(([word])=>readingGloss({word}).lines.length>0),
     pairs:group.pairs.map(p=>[covered(p),localCount(p)]),
     relations:group.relations.map(cooccurs),
     dialogue:dialogue(group.turn),
