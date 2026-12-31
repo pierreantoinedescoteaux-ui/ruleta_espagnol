@@ -4,8 +4,8 @@ import {indexSenses,exchange} from './dialogue.mjs'
 import {lesson,candidates} from './expand.mjs'
 import {advance,current,start,submit,restore} from './session.mjs'
 const read=name=>JSON.parse(readFileSync(new URL('../evidence/'+name+'.json',import.meta.url)))
-const first=read('last-domain')
-const second=read('second-turn')
+const first=read(process.argv[2]||'last-domain')
+const second=process.argv[2]?first.map(t=>({key:t.key,reply:t.retry})):read('second-turn')
 const previous=read('surprise')
 const dictionary=indexSenses([...first,...previous])
 const initial=candidates(dictionary)[previous[0].topics[0]][0]

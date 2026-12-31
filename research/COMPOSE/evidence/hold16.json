@@ -1,0 +1,162 @@
+[
+  {
+    "key": "hold-1",
+    "es": "la prensa tipográfica",
+    "fr": "la presse typographique",
+    "topics": ["Imprimerie typographique"],
+    "roles": {"nominal": true},
+    "reply": "¿Te acuerdas de la prensa tipográfica que mencionaste ayer? Pues de eso voy a hablar.",
+    "foil": "¿Te acuerdas de la prensa tipográfica que mencioné ayer? Pues de eso voy a hablar.",
+    "retry": "Voy a hablar de la prensa tipográfica que mencionaste ayer."
+  },
+  {
+    "key": "hold-2",
+    "es": "el componedor",
+    "fr": "le composteur du typographe",
+    "topics": ["Imprimerie typographique"],
+    "roles": {"nominal": true, "carry": true},
+    "reply": "Mi tema para el programa va a ser el componedor que mencionaste ayer.",
+    "foil": "Mi tema para el programa va a ser el componedor que mencionaste el mes pasado.",
+    "retry": "Voy a hablar del componedor que mencionaste ayer."
+  },
+  {
+    "key": "hold-3",
+    "es": "los tipos móviles",
+    "fr": "les caractères mobiles",
+    "topics": ["Imprimerie typographique"],
+    "roles": {"nominal": true, "carry": true},
+    "reply": "En la radio voy a hablar de esos tipos móviles que me mencionaste ayer.",
+    "foil": "En la radio voy a hablar de esos tipos móviles que me mencionaste esta mañana.",
+    "retry": "Voy a hablar de los tipos móviles que mencionaste ayer."
+  },
+  {
+    "key": "hold-4",
+    "es": "las letras de plomo",
+    "fr": "les lettres en plomb",
+    "topics": ["Imprimerie typographique"],
+    "roles": {"nominal": true, "carry": true},
+    "reply": "Ayer mencionaste las letras de plomo y decidí dedicarles el programa.",
+    "foil": "Ayer mencionaste las letras de madera y decidí dedicarles el programa.",
+    "retry": "Voy a hablar de las letras de plomo que mencionaste ayer."
+  },
+  {
+    "key": "hold-5",
+    "es": "la caja de tipos",
+    "fr": "la casse d’imprimerie",
+    "topics": ["Imprimerie typographique"],
+    "roles": {"nominal": true, "carry": true},
+    "reply": "Voy a hablar sobre la caja de tipos de la que me hablaste ayer.",
+    "foil": "Voy a hablar sobre la caja de tipos de la que te hablé ayer.",
+    "retry": "Voy a hablar de la caja de tipos que mencionaste ayer."
+  },
+  {
+    "key": "hold-6",
+    "es": "los rodillos de tinta",
+    "fr": "les rouleaux encreurs",
+    "topics": ["Imprimerie typographique"],
+    "roles": {"nominal": true, "carry": true},
+    "reply": "De los rodillos de tinta. Ayer los mencionaste y me quedó sonando el tema.",
+    "foil": "De los rodillos de tinta. Ayer los mencionó mi hermano y me quedó sonando el tema.",
+    "retry": "Voy a hablar de los rodillos de tinta que mencionaste ayer."
+  },
+  {
+    "key": "hold-7",
+    "es": "el papel artesanal",
+    "fr": "le papier artisanal",
+    "topics": ["Imprimerie typographique"],
+    "roles": {"nominal": true, "carry": true},
+    "reply": "El papel artesanal que mencionaste ayer va a ser el tema de mi charla.",
+    "foil": "El papel artesanal que mencionaste ayer va a ser el tema de tu charla.",
+    "retry": "Voy a hablar del papel artesanal que mencionaste ayer."
+  },
+  {
+    "key": "hold-8",
+    "es": "la tinta de imprenta",
+    "fr": "l’encre d’imprimerie",
+    "topics": ["Imprimerie typographique"],
+    "roles": {"nominal": true, "carry": true},
+    "reply": "Ya me decidí. Voy a hablar de la tinta de imprenta que mencionaste ayer.",
+    "foil": "Ya me decidí. No voy a hablar de la tinta de imprenta que mencionaste ayer.",
+    "retry": "Voy a hablar de la tinta de imprenta que mencionaste ayer."
+  },
+  {
+    "key": "hold-9",
+    "es": "las pruebas de imprenta",
+    "fr": "les épreuves d’imprimerie",
+    "topics": ["Imprimerie typographique"],
+    "roles": {"nominal": true, "carry": true},
+    "reply": "Voy a contarles a los oyentes un poco sobre las pruebas de imprenta que mencionaste ayer.",
+    "foil": "Voy a contarles a los oyentes un poco sobre las pruebas de imprenta que mencionaste anteayer.",
+    "retry": "Voy a hablar de las pruebas de imprenta que mencionaste ayer."
+  },
+  {
+    "key": "hold-10",
+    "es": "la composición manual",
+    "fr": "la composition manuelle",
+    "topics": ["Imprimerie typographique"],
+    "roles": {"nominal": true},
+    "reply": "Voy a tocar el tema de la composición manual, que tú mencionaste ayer.",
+    "foil": "Voy a tocar el tema de la composición automática, que tú mencionaste ayer.",
+    "retry": "Voy a hablar de la composición manual que mencionaste ayer."
+  },
+  {
+    "key": "hold-11",
+    "es": "el entintado",
+    "fr": "l’encrage",
+    "topics": ["Imprimerie typographique"],
+    "roles": {"nominal": true},
+    "reply": "Ayer hablaste del entintado. Ese es el tema que voy a tratar en la radio.",
+    "foil": "Ayer hablaste del entintado. Ese es el tema que voy a evitar en la radio.",
+    "retry": "Voy a hablar del entintado que mencionaste ayer."
+  },
+  {
+    "key": "hold-12",
+    "es": "los márgenes laterales",
+    "fr": "les marges latérales",
+    "topics": ["Imprimerie typographique"],
+    "roles": {"nominal": true},
+    "reply": "Pues voy a hablar de los márgenes laterales, los que mencionaste ayer.",
+    "foil": "Pues voy a hablar de los márgenes laterales, los que mencioné ayer.",
+    "retry": "Voy a hablar de los márgenes laterales que mencionaste ayer."
+  },
+  {
+    "key": "hold-13",
+    "es": "las erratas",
+    "fr": "les coquilles typographiques",
+    "topics": ["Imprimerie typographique"],
+    "roles": {"nominal": true},
+    "reply": "¿Sabes de qué voy a hablar? De las erratas que mencionaste ayer.",
+    "foil": "¿Sabes de qué voy a hablar? De las erratas que mencionaste hace dos semanas.",
+    "retry": "Voy a hablar de las erratas que mencionaste ayer."
+  },
+  {
+    "key": "hold-14",
+    "es": "el taller de impresión",
+    "fr": "l’atelier d’impression",
+    "topics": ["Imprimerie typographique"],
+    "roles": {"nominal": true},
+    "reply": "Voy a hablar en la radio sobre el taller de impresión que ayer mencionaste.",
+    "foil": "Voy a hablar en la radio sobre el taller de impresión que ayer mencionó la locutora.",
+    "retry": "Voy a hablar del taller de impresión que mencionaste ayer."
+  },
+  {
+    "key": "hold-15",
+    "es": "los adornos tipográficos",
+    "fr": "les ornements typographiques",
+    "topics": ["Imprimerie typographique"],
+    "roles": {"nominal": true},
+    "reply": "Me diste la idea ayer cuando mencionaste los adornos tipográficos. Voy a hablar de ellos.",
+    "foil": "Me diste la idea ayer cuando mencionaste los adornos tipográficos. Al final decidí hablar de otra cosa.",
+    "retry": "Voy a hablar de los adornos tipográficos que mencionaste ayer."
+  },
+  {
+    "key": "hold-16",
+    "es": "las marcas de registro",
+    "fr": "les marques de repérage",
+    "topics": ["Imprimerie typographique"],
+    "roles": {"nominal": true},
+    "reply": "El tema que escogí para la radio es el de las marcas de registro que mencionaste ayer.",
+    "foil": "El tema que descarté para la radio es el de las marcas de registro que mencionaste ayer.",
+    "retry": "Voy a hablar de las marcas de registro que mencionaste ayer."
+  }
+]

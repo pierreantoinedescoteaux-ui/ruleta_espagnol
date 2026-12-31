@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto'
 import {join} from 'node:path'
 import {load,lines,flat,jsonl} from './batch.mjs'
 import {factsFor,contexts,discuss,physical} from './catalog.mjs'
+import {queue} from './triage.mjs'
 import {interpret} from './lab.mjs'
 const roleNames={N:'nominal',W:'wear',C:'carry',E:'eat',D:'drink',R:'ride',A:'activity'}
 const digest=c=>createHash('sha256').update('roles-v1/'+c.key).digest('hex').slice(0,16)
@@ -28,14 +29,18 @@ const init=()=>({entries:0,positive:0,negative:0,unresolved:0,offered:0,missed:0
 export function compare(out,cards,signal,live) {
   const summaries={}
   const methods=['missing','declared','inferred','hybrid',...(signal.size?['wide','shared','combined']:[]),
-    ...(live?['sibling','union']:[]),'reviewed','wrong']
+    ...(live?['sibling','union']:[]),'agreement','triaged','reviewed','wrong']
   const predictions=methods.map(arm=>[arm,{totals:init(),roles:{},stages:{},topics:{},issues:[],rows:[]}])
   for(const c of cards){
-    const want=labels(c)
     const cache={}
     const cheap=factsFor(c,'hybrid').roles
     const discovered=live&&{...live[c.key].roles,nominal:live[c.key].family==='noun'}
+    const plan=queue(c,roleSet,signal.get(c.key),discovered)
+    const want=labels(c)
+    const review=plan.filter(q=>q.disputed||q.audit)
     const inputs={
+      agreement:Object.fromEntries(plan.map(q=>[q.role,q.concur])),
+      triaged:Object.fromEntries(plan.map(q=>[q.role,q.disputed||q.audit?want[q.role]:q.concur])),
       missing:{},reviewed:want,sibling:discovered,hybrid:cheap,wrong:{[want.drink===false?'drink':'wear']:true},
       union:discovered&&Object.fromEntries(roleSet.map(r=>[r,discovered[r]===true || discovered[r]!==false&&cheap[r]===true]))
     }
@@ -44,7 +49,15 @@ export function compare(out,cards,signal,live) {
       const offered={...facts,activity:facts.activity||facts.routine}
       const key=c.topics[0]
       const stats=[report.totals,report.stages[c.stage]??=init(),report.topics[key]??=init()]
-      for(const s of stats)s.entries++
+      for(const s of stats){
+        s.entries++
+        if(arm==='triaged'){
+          s.checks=(s.checks||0)+review.length
+          s.checkedCards=(s.checkedCards||0)+Number(review.length>0)
+          s.auditOnly=(s.auditOnly||0)+review.filter(q=>!q.disputed).length
+          s.recoveredFromSilence=(s.recoveredFromSilence||0)+review.filter(q=>q.count===0&&want[q.role]===true).length
+        }
+      }
       let delivered=false
       for(const r of roleSet){
         const detail=report.roles[r]??=init()
