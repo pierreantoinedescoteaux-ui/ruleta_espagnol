@@ -1,0 +1,12 @@
+dev {'everyday': (26982, 18330), 'assistant': (8047, 7102)} 4 s
+
+beginner: knows 0 items; new things to say, % of all, after effort [25, 50, 100, 200, 400] everyday: starts 0.0 assistant: starts 0.0
+  frequency                            0.0   0.1   0.3   1.7   6.8 |   0.0   0.0   0.1   0.4   1.6
+  fixed beginner plan minus known      0.0   0.1   0.6   2.3   7.5 |   0.0   0.1   0.2   0.5   1.9
+  adaptive lam=0.05                    0.1   0.1   0.3   1.8   6.5 |   0.0   0.0   0.1   0.5   1.2
+  adaptive lam=0.2                     0.0   0.1   0.6   2.3   7.5 |   0.0   0.1   0.1   0.5   1.5
+  adaptive lam=0.4                     0.0   0.1   0.6   2.3   7.5 |   0.0   0.1   0.2   0.5   1.9
+  adaptive bundles                     0.1   0.2   0.4   2.2   7.1 |   0.1   0.1   0.1   0.5   1.5
+  best of both: bundle+look            0.0   0.2   0.6   2.3   7.5 |   0.0   0.1   0.1   0.3   1.5
+
+words only (600 nouns+adjectives, 150 infinitives): knows 750 items; new things to say, % of all, after effort [25, 50, 100, 200, 400] everyday: starts 0.1 assistant: starts 0.0

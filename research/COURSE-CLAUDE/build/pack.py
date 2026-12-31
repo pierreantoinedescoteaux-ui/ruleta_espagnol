@@ -4,12 +4,12 @@ Usage: pack.py WORK OUT.json.gz [mined messages per topic]"""
 import sys,os,re,json,gzip,hashlib,collections
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))+'/..')
 import numpy as np
-from bench import World
+from bench import World,checked
 W,out=sys.argv[1:3]; per=int(sys.argv[3]) if len(sys.argv)>3 else 350
 w=World(W); w.lean(); T=sorted({t for t in w.tag if t.startswith('t:')}); ti={t:i for i,t in enumerate(T)}
 M=[(j,0) for j in np.flatnonzero(w.w>0)]
 for t in T:
-    i=np.flatnonzero(w.tag==t); mined=[j for j in i if j<w.n0+w.nr][:1500]; h=sorted(mined,key=lambda j:hashlib.md5(w.train[j]['es'].encode()).digest())[:per]
+    i=np.flatnonzero(w.tag==t); mined=np.array([j for j in i if j<w.n0+w.nr][:1500],int); mined=checked(w,t,mined,.5); h=sorted(mined.tolist(),key=lambda j:hashlib.md5(w.train[j]['es'].encode()).digest())[:per]
     M+=[(j,2*ti[t]+1) for j in h]+[(j,2*ti[t]+2) for j in i if j>=w.n0+w.nr]
 far=lambda it:any('2PL' in w.names[i] or w.names[i]=='W:os|f' for i in it); M=[(j,g) for j,g in M if not far(w.train[j]['it'])]
 use=collections.Counter(i for j,_ in M for i in w.train[j]['it']); E=w.S['inv']; need={i for e in E for i in e['it']}

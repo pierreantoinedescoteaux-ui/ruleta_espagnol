@@ -1,0 +1,10 @@
+3407689 reviews 31155 learners
+lexemes 1197 R2 0.109
+log-odds of error per 1 sd: {'const': np.float64(-2.337), 'cog': np.float64(-0.048), 'zipf': np.float64(0.056), 'len': np.float64(-0.007), 'verb': np.float64(-0.006), 'func': np.float64(-0.017), 'past': np.float64(0.102), 'loghist': np.float64(0.141)}
+error rate percentiles 5/25/50/75/95: [0.039 0.072 0.098 0.128 0.185]
+early verb forms: 316390 mean accuracy 0.891
+  met another form of the same verb: +0.0030 (se 0.0013)
+  log(1+other verbs met in this tense+person+class): +0.0043 (se 0.0011)
+  log(1+any verb forms met): -0.0010 (se 0.0008)
+  log exposures: +0.0015 (se 0.0014)
+  learner ability: +1.0425 (se 0.0081)

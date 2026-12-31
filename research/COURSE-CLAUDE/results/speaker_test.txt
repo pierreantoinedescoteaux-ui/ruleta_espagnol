@@ -1,0 +1,27 @@
+  400 course           forms   774 | said it: everyday 4%  assistant 2%  travel 6%  | mean similarity 0.456 40
+  400 CEFR lexicon     forms  1299 | said it: everyday 10%  assistant 2%  travel 7%  | mean similarity 0.478 83
+  400 item frequency   forms  1725 | said it: everyday 17%  assistant 0%  travel 12%  | mean similarity 0.523 125
+  400 engine           forms  1654 | said it: everyday 17%  assistant 0%  travel 13%  | mean similarity 0.520 167
+  800 course           forms  1775 | said it: everyday 16%  assistant 8%  travel 18%  | mean similarity 0.622 208
+  800 CEFR lexicon     forms  2497 | said it: everyday 16%  assistant 4%  travel 15%  | mean similarity 0.518 251
+  800 item frequency   forms  3306 | said it: everyday 28%  assistant 7%  travel 16%  | mean similarity 0.623 296
+  800 engine           forms  3313 | said it: everyday 25%  assistant 8%  travel 18%  | mean similarity 0.618 340
+ 1600 course           forms  3595 | said it: everyday 42%  assistant 20%  travel 28%  | mean similarity 0.725 383
+ 1600 CEFR lexicon     forms  4321 | said it: everyday 28%  assistant 12%  travel 19%  | mean similarity 0.630 433
+ 1600 item frequency   forms  5388 | said it: everyday 46%  assistant 22%  travel 26%  | mean similarity 0.725 477
+ 1600 engine           forms  5321 | said it: everyday 44%  assistant 22%  travel 26%  | mean similarity 0.721 521
+Il m'a laissé un mot. || course: Mexicano, mexicano. Mexicano. Mexicano, mexican de 0.15 || engine: Me dejó una sola vez. 0.62
+Aimez-vous les étés frais ? || course: ¿ Quieres los cierro? 0.35 || engine: ¿ Le gustan los ver des váyase a la casa de los muy muy felice. 0.36
+J'ai acheté un très bon appareil photo. || course: Mexicano, mexicano. Mexicano, mexicano. Mexican de -0.01 || engine: He estado buscando una muy buena cámbiate. 0.39
+Ils survivront. || course: Vivimos en el marrón... y los despertamos en el marrón de la costa. 0.36 || engine: Sobre todo. 0.29
+Le fromage et le beurre sont faits à partir du lait. || course: El que se hace con la maleta. -0.00 || engine: El mamá y la mamá se hacen a la vez con la le tomándome la le . 0.20
+s'il te plaît commence clash of clans || course: Por aquí, empieza Clara de Clara. 0.06 || engine: Por favor, por favor, date la hora de los Californie. 0.11
+e-mail george brown || course: eres un eres un eres un eres un eres un eres un eres un juga. 0.20 || engine: empecé a trabajar en el empecé a trabajar. -0.01
+quelles sont les chances de pluie aujourd'hui || course: ¿ Cuáles son las probamos de la Llave? 0.18 || engine: ¿ Qué es la oportunidad de la llévate a la vida? ¿ Qué es la oportunidad de la l de 0.24
+quelle est la durée de la chanson || course: ¿ Cuál es la hora de la cansada? ¿ Qué hora es la cansada de la can. 0.41 || engine: ¿ Cuánto dura la historia? 0.56
+poursuivre orgueil et préjugé || course: Producir el alegre y el sentiste despertamos el tímido y el mal. 0.34 || engine: perdón y sentirse maldición 0.39
+Pouvez-vous changer de la monnaie ? || course: ¿ Puedes hacer un nuevo tipo de cosa? 0.36 || engine: ¿ Puede cambiar el dinero? 0.83
+vert || course: verde 0.94 || engine: ver 0.65
+A quelle heure fermez-vous ? || course: ¿ a qué hora cierra? 0.89 || engine: ¿ a qué hora se va? 0.69
+Combien ça coûte ? || course: ¿ Cuánto cuesta? ¿ Cuánto cuestan? ¿ Cuánto cuestan los jugamos? ¿  de 0.64 || engine: ¿ Cuánto es? 0.87
+A quelle heure est le petit déjeuner/dîner ? || course: ¿ A qué hora es el despertamos? 0.68 || engine: ¿ A qué hora es el des noche de de comer? 0.78

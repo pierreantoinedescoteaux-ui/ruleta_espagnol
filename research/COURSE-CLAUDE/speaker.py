@@ -39,9 +39,9 @@ if __name__=='__main__':
     F=json.load(open(W+'/forms.json')); FI=[(f,[w.id[i] for i in it if i in w.id],len(it)) for f,it in F]
     fr=w.planw(w.w,3000,'freq'); so=w.planw(w.w,3000,'soft',lam=.4,gamma=.5); form=[]; kn=set(); 
     P={'course':w.course(True),'CEFR lexicon':w.cefr(),'item frequency':fr,'engine':so}
-    rng=np.random.default_rng(9); Q=[]
+    rng=np.random.default_rng(9); Q=[]; eng_ids={id(m) for m in w.S['data']['wve']}  # the English phrasebook has no French side
     for k,ms in w.sets[part].items():
-        by={}; [by.setdefault(m['key'],m) for m in ms if m['fr'] and not (part=='test' and k=='travel' and m in w.S['data']['wve'])]; v=list(by.values()); Q+=[(k,v[i]) for i in rng.permutation(len(v))[:N]]
+        by={}; [by.setdefault(m['key'],m) for m in ms if m['fr'] and id(m) not in eng_ids]; v=list(by.values()); Q+=[(k,v[i]) for i in rng.permutation(len(v))[:N]]
     fren=[m['fr'] for _,m in Q]; qe=enc(fren); re_=enc([m['es'] for _,m in Q]); src=tk(fren,return_tensors='pt',padding=True); nm={x for f in fren for x in re.findall(r'(?<=\w )[A-ZÉ]\w+',f)}
     res={}; t0=time.time()
     def speak(words):
@@ -49,7 +49,7 @@ if __name__=='__main__':
         with torch.no_grad():
             for i in range(0,len(fren),50): g=mt.generate(input_ids=src.input_ids[i:i+50],attention_mask=src.attention_mask[i:i+50],num_beams=3,max_new_tokens=24,logits_processor=lp); out+=tk.batch_decode(g,skip_special_tokens=True)
         e=enc(out); return out,.5*(e*qe).sum(1)+.5*(e*re_).sum(1)
-    for b in(200,400,800,1600):
+    for b in(400,800,1600):
         for n,o in P.items():
             known=w.none.copy(); known[o[:np.searchsorted(np.cumsum(w.cost[o]),b,side='right')]]=True
             ws={f for f,it,c in FI if len(it)==c and known[it].all()}; ws|={x.capitalize() for x in ws}|nm

@@ -1,0 +1,15 @@
+es_core_news_md @ https://github.com/explosion/spacy-models/releases/download/es_core_news_md-3.8.0/es_core_news_md-3.8.0-py3-none-any.whl#sha256=478b8bb3f3e8eb149192f7d80e7cd64f990b7e9bccbc5329df41a57e86326be2
+faiss-cpu==1.16.1
+fr_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/fr_core_news_sm-3.8.0/fr_core_news_sm-3.8.0-py3-none-any.whl#sha256=7d6ad14cd5078e53147bfbf70fb9d433c6a3865b695fda2657140bbc59a27e29
+model2vec==0.13.0
+numba==0.68.1
+numpy==2.5.5
+pandas==3.1.2
+sacremoses==0.2.0
+scikit-learn==1.10.0
+sentence-transformers==6.3.0
+sentencepiece==0.2.3
+spacy==3.8.21
+torch==2.16.0+cpu
+transformers==5.27.1
+wordfreq==3.1.1

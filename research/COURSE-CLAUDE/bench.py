@@ -9,7 +9,7 @@ B=[100,200,400,800,1600,3000]
 half=lambda s:int(hashlib.md5(('v1'+s).encode()).hexdigest(),16)%2
 class World:
     def __init__(s,W):
-        f=W+'/space2.pkl'; s.S=S=pickle.load(open(f if os.path.exists(f) else W+'/space.pkl','rb')); s.names=S['names']; s.id={n:i for i,n in enumerate(s.names)}; s.n=len(s.names); s.cost=S['cost']; s.W=W
+        f=next((p for p in(W+'/space3.pkl',W+'/space2.pkl') if os.path.exists(p)),W+'/space.pkl'); s.S=S=pickle.load(open(f,'rb')); s.names=S['names']; s.id=S.get('alias') or {n:i for i,n in enumerate(s.names)}; s.n=len(s.names); s.cost=S['cost']; s.W=W
         s.train=S['data']['os']+S['data'].get('ret',[])+S['data'].get('img',[]); s.w=np.sqrt(np.array([m['n'] for m in s.train],float)); s.w[len(S['data']['os']):]=0; s.tag=np.array(['']*len(S['data']['os'])+[m['g'] for m in s.train[len(S['data']['os']):]]); s.n0=len(S['data']['os']); s.nr=len(S['data'].get('ret',[])); s.sp=Space([m['it'] for m in s.train],s.n,s.cost,[m['key'] for m in s.train])
         scen=sorted({m['g'].split('/')[0] for m in S['data']['mas']}); s.scen=scen; d=S['data']
         s.sets={}
@@ -101,7 +101,7 @@ class Judge:
     """Can the learner get the message across with ANY sentence they are able to say? Judged by a transformer the
     engine never uses, over real sentences. Threshold .90 was set by reading examples on the development half."""
     def __init__(s,w,sets,limit=2500,tau=.90):
-        J=pickle.load(open(w.W+'/judge.pkl','rb')); s.w=w; s.tau=tau; idx=w.id; nm=pickle.load(open(w.W+'/space.pkl','rb'))['names']; mp=np.array([idx[n] for n in nm]); s.sp=Space([mp[m['it']] for m in J['C']],w.n,w.cost); E=J['E'].astype(np.float32); s.q={}; s.C=J['C']
+        J=pickle.load(open(w.W+'/judge.pkl','rb')); s.w=w; s.tau=tau; idx=w.id; nm=pickle.load(open(w.W+'/space.pkl','rb'))['names']; mp=np.array([idx[n] for n in nm]); s.sp=Space([np.unique(mp[m['it']]) for m in J['C']],w.n,w.cost); E=J['E'].astype(np.float32); s.q={}; s.C=J['C']
         for k in sets:
             a,b=[x[:limit].astype(np.float32) for x in J['q'][k]]; S=.5*a@E.T+.5*b@E.T; r,c=np.nonzero(S>=tau); s.q[k]=(len(a),r,c,[mp[m['it']] for m in J['Q'][k][:limit]])
     def __call__(s,k,known):
