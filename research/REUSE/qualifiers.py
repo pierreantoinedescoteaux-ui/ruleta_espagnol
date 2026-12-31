@@ -163,3 +163,15 @@ def note(fr):
     m = re.search(r" \(([^()]+)\)$", fr)
     if m:
         return NOTES.get(m[1])
+
+
+def reference(card):
+    # Inspect raw case before lowercasing erases a proper institutional reading.
+    # Both the common and institutional readings may share a synset.
+    head = r"^(?:la |las |los |el |les |le |l[’'])"
+    parts = [re.sub(head, "", card[lang], flags=re.I).strip() for lang in ("es", "fr")]
+    if all(p and p[0].isupper() for p in parts):
+        return "proper name or institution"
+    if " " not in parts[0] and re.search(r"\bd[’']une? ", parts[1]):
+        return "unresolved referent"
+    return None

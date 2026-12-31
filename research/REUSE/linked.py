@@ -28,9 +28,11 @@ if __name__ == "__main__":
     existing = (
         dict(csv.reader(labels.open(), delimiter="\t")) if labels.exists() else {}
     )
+    fresh = dict(csv.reader((HERE / "audit/linked-fresh.tsv").open(), delimiter="\t"))
+    combined = existing | fresh
     for h, c, t in sample(Path(sys.argv[1])):
         print(h, c["es"], c["fr"], t["es"], t["fr"], sep="\t")
-        totals[existing.get(h, "unseen")] += 1
+        totals[combined.get(h, "unseen")] += 1
     print(totals, file=sys.stderr)
     # Compare the entire output to the fixed blind sample as well as drawing a
     # refreshed sample. A missing hash is retired, never an automatic repair.
@@ -44,6 +46,8 @@ if __name__ == "__main__":
     ]
     info = dict(
         fixed=Counter(existing.values()),
+        fresh=Counter(fresh.values()),
+        freshSurviving=Counter(fresh[code(t)] for t in rows if code(t) in fresh),
         surviving=Counter(existing[k] for k in retained),
         removed=Counter(existing[k] for k in existing.keys() - retained),
         regenerated=totals,

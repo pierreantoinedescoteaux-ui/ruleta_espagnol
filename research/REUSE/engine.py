@@ -4,7 +4,7 @@ import hashlib
 from pathlib import Path
 import re
 from frames import bind
-from qualifiers import qualification, purpose, ambiguity, note
+from qualifiers import qualification, purpose, ambiguity, note, reference
 from language import language, analyze, normalize_labels
 from signals import clean, signals, strip_article, DATA
 from sources import coarse
@@ -376,6 +376,13 @@ def infer(card, obs, method="hybrid"):
                 kind, source, level = "occasion", conflict, "draft"
             else:
                 kind, source, level = None, conflict, "unknown"
+    if (
+        kind == "site"
+        and method in ("hybrid", "strict", "withoutVectors")
+        and (caveat := reference(card))
+    ):
+        kind, source, level = None, caveat, "unknown"
+        features["review"] = caveat
     if method == "strict" and family == "noun" and level != "supported":
         kind, level = None, "unknown"
     if family == "unknown":
