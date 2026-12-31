@@ -27,7 +27,7 @@ This guide applies to lessons, generation, assessment, scheduling and navigation
 
 **Example.** A learner knows *quiero*, *correr* and *mañana*. Introduce *tener ganas de* with « avoir envie de ». Show *Tengo ganas de correr mañana*. Let the learner check the meaning and try the link *de*. Then hide the model. Ask « J’ai envie de marcher ce soir » using familiar *caminar*. Later, over coffee, ask *¿Qué se te antoja?* with « J’ai envie d’un café ». An appropriate *Quiero un café* communicates the request. It leaves independent use of the new expression unverified.
 
-**How to choose the next task.** These are proposals to test. Keep user-selected scope and review-only sessions intact.
+**How to choose the next task.** These are proposals to test. Respect the current exercise and [resume the path after a completed review](#what-continue-means).
 
 | What the learner has shown | What to do next | What to avoid |
 |---|---|---|
@@ -39,6 +39,16 @@ This guide applies to lessons, generation, assessment, scheduling and navigation
 | Struggles with one dependency | Reduce unrelated demands, contrast a useful pair, then return to the same conversation. Keep unrelated successes. | Halting all acquisition because of one minor error or inflating recall through same-session repetitions. |
 
 **Difficulty and novelty are separate.** A short sentence can teach something new. A long sentence can be all review. Adjust one or more of the following when useful: unfamiliar content, grammatical decisions combined, similarity of competing answers, how much is supplied, and how much the learner must improvise. Let a learner ask for a harder or easier version while keeping their situation and progress. No mandatory quota of new words per turn. Watch for starvation of either new learning or delayed review across a guided sequence.
+
+## What Continue means
+
+**Learner clarification · R277.** Keep a stable curriculum order and an adaptive pace. A learner should be able to keep pressing **Continuer** without choosing the next mode. The path supplies the next useful concept and its prerequisites. The engine decides how to introduce it, what to bring back, when to combine skills and when a short targeted exercise would help. Keep a saved place on the path during those detours.
+
+**A review has an end.** Respect a deliberate review while it is underway. When its work is done and understood, **Continuer** should resume the path at the next useful challenge. Further review remains available by choice. This clarifies earlier instructions to preserve review. Keep a specifically selected drill such as *abrir* in the present scoped while the learner is practising it. Make a return to the path clear. Never silently replay an exhausted set or require perfect mastery of every word to move on.
+
+**Pacing hypothesis, to test.** Treat roughly 60–80% correct as a flexible signal on comparable independent attempts. Under sustained difficulty, reduce new demands, revisit the weak point, then ease back into progression. In a productive range, mix new concepts with retrieval and application. With consistent independent success, move to the next meaningful challenge sooner while retaining spaced review. Consider hints, immediate copies, small samples and changes in task difficulty. Nine easy recognition answers do not justify the same inference as nine independent replies. The range sets no fixed ratio of review to new material, proficiency threshold, speed multiplier or requirement to engineer mistakes.
+
+**Example sequence.** A learner finishes reviewing food vocabulary. Continue introduces *tener ganas de* with a known food. The next turn asks for a new sentence. If *de* is repeatedly missing, briefly practise the whole expression with a different activity, then rejoin the exchange. When the learner succeeds, introduce the next curriculum goal. Later, retrieve the expression in a running invitation. As vocabulary grows, advancing can mean a new construction, tense contrast, conversational move or harder combination of familiar parts. If current material runs out, show that honestly and offer mixed practice.
 
 ## Choosing the question
 
@@ -75,7 +85,7 @@ These are intentions. Keep existing valuable controls and bookmarks. There is no
 
 | Intention | Default behavior | Preserve |
 |---|---|---|
-| Continue | One named next activity with a clear reason when useful, such as « Raconter hier · les verbes au passé ». | Resume the real lesson and return to its place on the plan. Distinguish unit activity, scheduled credit and independent assessment. |
+| Continue | One named next activity with a clear reason when useful, such as « Raconter hier · les verbes au passé ». | Resume the real lesson. After successful review, advance along the saved path. Distinguish unit activity, scheduled credit and independent assessment. |
 | Practise something specific | Start from Verbes, a unit, a search result, a mistake or the existing chooser. | If I choose *abrir* in the present, keep that choice through help, retry and Continue. Offer mixing explicitly. Save my separate guided bookmark. |
 | Have a conversation | Start or resume a situation with an actual goal. For a familiar unit, try dialogue first where the material supports it. | Keep the current turn. Offer a targeted repair after a misunderstanding, then return to the exchange. Keep unsupported free speech ungraded. |
 | Explore what I know | Open the existing word, form or rule with an example and a direct way to practise it. | Distinguish « Pas encore vérifié » from a recorded difficulty. Keep group marking, exceptions and specific tense selection discoverable. |

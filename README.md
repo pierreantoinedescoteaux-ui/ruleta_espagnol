@@ -25,7 +25,7 @@ On Android, open the app in Chrome and choose **Install app** or **Add to home s
 
 ## What we’re exploring next
 
-We want the same small patterns to work together across units. New vocabulary should open up new things to say in activities you already use. The path should keep introducing new words, meanings and patterns. The engine should decide how much to combine, when to isolate a difficulty and when to let you try again in a fresh situation.
+We want the same small patterns to work together across units. New vocabulary should open up new things to say in activities you already use. You should be able to keep tapping [Continuer](docs/LEARNING-DESIGN.md#what-continue-means) as the path introduces new words, meanings and patterns, brings earlier material back and moves you forward after review. The engine should decide how much to combine, when to isolate a difficulty and when to let you try again in a fresh situation.
 
 - **Meaning guides the choices.** Rain makes boots a likely suggestion. A dress in the rain is still possible. A surprising answer can be grammatical and useful.
 - **Feedback follows what you showed.** If you say *me gusta las botas rojas*, you got the color right. The next prompt should check whether you can use *gustan* with a different plural subject.
