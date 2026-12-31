@@ -4,6 +4,8 @@ Static site, no build. `index.html` loads `js/app.js` as an ES module. `sw.js` c
 
 ## Independent work across Ruleta
 
+[Area guides A–G and coordinator](areas/README.md) · [Goal instructions](RESEARCH-GOALS.md)
+
 **Product map, proposed boundaries.** At the highest level we build the course, teach a person and run the app. A library can do useful work in just one of these places. Independence means a team can demonstrate a result with fixed inputs from the neighbors. It does not require separate apps, servers or copies of progress.
 
 | Work area | Owns | Can work independently with | Must agree on |

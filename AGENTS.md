@@ -2,6 +2,10 @@
 
 **On every resume, read the [learning north star](docs/LEARNING-DESIGN.md#north-star).** Teach new Spanish and help learners combine it with what they know. Check both curriculum advancement and transfer. Preserve deliberate focused review. Before any learning experiment, build or handoff, identify the reusable decision, the change of context and the evidence. Keep grammar and intended meaning distinct from soft preferences. Preserve the finding and its limits in the [research record](docs/ENGINE-RESEARCH.md#evidence-for-the-north-star) before context is lost. Never infer success from sentence counts.
 
+## Find the responsible area
+
+For a blind learner review, try the task before reading guides or flagged issues. Otherwise, before scoping work, use the [area index](docs/areas/README.md). Run `python3 -B scripts/areas.py TARGET` with the area letter, Goal name or outcome ID and read the lead guide plus relevant dependencies. Choose by the decision being changed. A label like “verbs” or “calendar” alone cannot tell you who owns it. Keep small edits with one owner. Use [coordination](docs/areas/X.md) for shared contracts and cross-area verification. Identify the decision that must wait, the input and who supplies it. Use fixtures for other work. When registering new outcomes, add their lead and consumers once in `data/areas.txt`. Record durable discoveries and counterexamples in the relevant guide or linked reference. Isolated research assignments return their findings for integration instead of editing shared files.
+
 ## Before design or code
 
 Ask what the learner needs, what can be removed or reused, and how to tell it helped. Prefer the smallest effective change, including a better default or no addition. Give new UI a reason to exist. Keep the method flexible.
@@ -98,7 +102,7 @@ Before an interruption, handoff or long context transition, refresh RESUME with 
 - Simulated learner review → [PLAYTEST](docs/PLAYTEST.md). History and rationale → relevant heading of [project.md](docs/project.md). Historical briefs are context, superseded by current decisions.
 
 ## Hard rules
-1. **No paid AI, no backend, no accounts.** Everything is computed by rules + data tables in the browser.
+1. **Keep practice local and free of paid AI.** Core lessons work offline without an account. The existing [optional account and backup service](docs/CLOUD-BACKUP.md) has separate access and privacy constraints. No new backend, account requirement or paid service without authorization.
 2. **No build step.** Plain ES modules, no bundler, no framework. It must keep working when opened from GitHub Pages.
 3. **Never lose the learner's progress.** Progress lives in `localStorage` under key `ruleta.v1`. If you change the
    data shape, write a migration in `store.load()` and keep old keys readable. Item keys are `verb|tense|personIndex`.

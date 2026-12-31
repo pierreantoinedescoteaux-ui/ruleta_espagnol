@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.94.1](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Open Ruleta](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md) · [Areas A–G](areas/README.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -150,7 +150,7 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Project workflow
 
-- **R84 · Documented · Living requirements** — Track what the learner wants across the app and associate it with observable checks.
+- **R84 · Documented · Living requirements** — Track what the learner wants across the app and associate it with observable checks. Use the [A–G area guides](areas/README.md) to find principles, owners, earlier failures and dependencies from an ID or Goal. Check a shared journey across areas and keep one status per outcome.
 - **R85 · Documented · Test history** — Show the last test date, result and evidence for each outcome. Keep full and targeted runs separate.
 - **R86 · Documented · Regression checks** — Flag missing or stale evidence and preserve the reason when a later decision supersedes a rule.
 - **R87 · Documented · Planning habit** — Plan complex projects by default. Ask what the next experiment would change before repeating it. Stop when the evidence is enough to ship a useful lesson.

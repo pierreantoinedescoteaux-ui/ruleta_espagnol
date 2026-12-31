@@ -12,6 +12,10 @@ The first proposed learning trial connects existing exercises through one decisi
 
 Original baseline 1.94.3 · [1.94.4 unit routes and remaining gaps](RESUME.md) · [Original audit proposals](UI-BOARD.md#original-1921-audit-scope) · [Roadmap](ROADMAP.md) · [Review register](REVIEW.md) · [Mobile evidence](REVIEW-194.md)
 
+## Assigning work
+
+Use [area ownership](areas/README.md). Split decisions when the answers can be tested independently. Rejoin the learner journey before release. Research, production, acceptance and learner approval remain separate. Reuse the existing roles. The coordinator is the lead for the current outcome, with no standing authority to change scope or deploy.
+
 ## Feedback intake
 
 Keep one register in REVIEW. Give each independently testable concern a stable ID, including requests to defer, remove or keep something. Reopen an existing ID for a counterexample. Preserve the learner's intent, exact route, expected outcome, supporting examples and exceptions. Keep private originals and unredacted images out of the public repository. When a batch is in progress, acknowledge receipt and capture it before making decisions. Wait for the learner's end marker before closing the batch or asking a single numbered set of material questions. Give a recommendation and tradeoffs for each.

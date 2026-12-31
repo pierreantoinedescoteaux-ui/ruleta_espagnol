@@ -19,6 +19,8 @@ You know *las botas rojas*. Today you learn how the thing you like changes the v
 
 [How the curriculum, adaptive practice and sentence generation fit together](docs/ARCHITECTURE.md#learning-systems) · Design proposal
 
+[Find an area, its history and its dependencies](docs/areas/README.md) · [Independent research Goals](docs/RESEARCH-GOALS.md)
+
 ## What works today
 
 Ruleta teaches Latin American Spanish through a French interface, with a focus on Colombia. Follow the map and your daily plan, choose a verb and tense, practise vocabulary, revisit mistakes or try a guided dialogue. Those choices stay valuable. The curriculum gives you a destination, focused practice helps with a sticking point, and conversations give you a reason to use it.

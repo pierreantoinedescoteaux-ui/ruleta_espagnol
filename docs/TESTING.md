@@ -4,6 +4,8 @@
 
 The default checkpoint surfaces the current decision and checks the README headline, handoff links, new learning and question sections, and research index. It cannot judge the quality of the pedagogy. The full checkpoint also runs `node scripts/study-composition.mjs`. That focused probe requires the same comparison with a different number and action, rejects a color-only pool as proof of reuse and reports the limits of the original scene lists. It measures authored examples only. For new research, compare the relevant [evidence row](ENGINE-RESEARCH.md#evidence-for-the-north-star) with an unseen case and record the next uncertainty.
 
+**Area coverage · R84.** Run `python3 -B scripts/areas.py --check` to verify coverage of all tracked outcomes and board IDs. `python3 -B tests/areas_test.py` exercises missing and ambiguous assignments, reference ranges and cross-area examples. Passing the check verifies the links and assignments included in that check. Review the choice of owner and the integrated behavior separately.
+
 **Product usefulness.** State what would become harder if a proposed control were absent. Prefer a good default or contextual action over a new permanent setting. Check lifecycle, exceptions, offline progress, accessibility and retirement. `scripts/integration_map.py --check` flags new, missing or repeated static preference keys and surface drift at the project checkpoint.
 
 **Integration before implementation.** Start with the [reuse and coverage check](INTEGRATION.md). Inspect existing screens, artwork, entry points and state. Test all relevant consumers or record a specific exception. The checkpoint flags changed direct callers and possible parallel implementations. The inventory cannot certify integration.

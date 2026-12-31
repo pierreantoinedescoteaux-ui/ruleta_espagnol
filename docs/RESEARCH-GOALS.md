@@ -14,6 +14,18 @@ Run CONNECT in docs/RESEARCH-GOALS.md as your autonomous Goal. Follow the shared
 
 ## Shared instructions
 
+First run `python3 -B scripts/areas.py NAME` with the Goal name. Read the lead guide and relevant dependencies in the [area index](areas/README.md). The first letter leads. The IDs below provide context, not a request to fix every issue.
+
+| Goal | Areas | Reference outcomes | What can proceed independently | What waits |
+|---|---|---|---|---|
+| COMPOSE | CA | R268–269 R273 R275 | Reviewed vocabulary, authored replies and held-out topics | Claims of automatic discovery require a second category without hand-picking every slot. |
+| REUSE | XA | R105 R128 R273 | Isolated probes. Read the area for each capability. | Adoption needs rights, realistic costs and an integration check by the affected owner. |
+| COURSE | B | R104 R112 R209–210 R277 | Compare orders on a frozen catalog. | Live reordering needs compatible IDs, prerequisite checks, bookmark and plan replay. |
+| TUTOR | D | R195 R249 R270 R274 R277 | Replay a fixed course and synthetic histories. | Real credit needs validated C observations, D policy and G migration checks. |
+| CONNECT | XABCDEFG | R260 R265–266 R271–272 UX10 UX25 | Compare available artifacts and test labeled fixtures for gaps. | Integrated claims require reproducing the contributing results together. |
+
+Bounded research stays in its own folder. Return proposed knowledge updates to the coordinator in REPORT.md with the area, reusable finding, counterexample, unresolved dependency and release condition. Use existing fixtures when another result is pending. A promised future output cannot serve as integration evidence.
+
 Teach new Spanish and help learners combine it with what they know to say something new. Focus on everyday Latin American Spanish, especially Colombia, for French speakers. Read AGENTS.md, docs/RESUME.md, the [north star](LEARNING-DESIGN.md#north-star), [work areas](ARCHITECTURE.md#independent-work-across-ruleta) and relevant parts of [the research record](ENGINE-RESEARCH.md). Use existing evidence and reproduce the baseline relevant to your goal. Keep the other decisions fixed. Use fixtures where another goal would supply an input. Work independently without waiting on other chats.
 
 - **Scope.** Work only under research/GOAL/ in your own checkout, replacing GOAL with your uppercase assignment. Keep working notes, new scripts, fixtures, results and REPORT.md there. Use temporary directories for downloads and installations. Use synthetic data and free, appropriately licensed sources. No production or shared handoff edits, real profiles, credentials, paid APIs, deployment, merging or pushing. Preserve other work. Commit your own research locally if possible and return a commit ID or a portable patch with the files.
