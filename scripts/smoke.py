@@ -6788,7 +6788,9 @@ def trip_planner(page,url):
     root.get_by_text('Transcription',exact=True).click()
     assert 'hermana' in root.inner_text()
     root.locator('.shell-back').click()
-    sheet.wait_for()
+    page.wait_for_selector('#next-step:focus')
+    assert not sheet.is_visible()
+    assert page.locator('#next-step').get_attribute('data-trip')=='a1-humeur'
     page.reload()
     assert '0 / 17' in page.inner_text('#goal-txt')
     assert page.locator('#next-step').get_attribute('data-trip')=='a1-humeur'
