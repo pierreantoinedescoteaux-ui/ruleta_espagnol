@@ -28,6 +28,9 @@ function action(c){
     if(!es?.startsWith(a+c.es+' ')||!fr?.startsWith(b)||!es.endsWith('.')||!fr.endsWith('.'))continue
     const verb=es.slice(a.length,-1),phrase=fr.slice(b.length,-1)
     if(/[,:;?!]/.test(verb+phrase)||/\b(nos|juntos|juntas)\b/.test(verb)||/^(me |m’|nous )/.test(phrase))continue
+    // A habitual indicative after cuando may require a subjunctive under
+    // a future plan. Preserve the original example instead of transplanting it.
+    if(/\b(?:cuando|mientras|hasta que|en cuanto|apenas|tan pronto como)\b/u.test(verb))continue
     return {verb,phrase,source:'paired predicate',given:a}
   }
 }

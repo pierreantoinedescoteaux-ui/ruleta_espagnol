@@ -52,16 +52,20 @@ function intent(parts,t,text){
   }
 }
 
+// A partial parse can identify the governing number without proving which
+// sense of a noun the speaker intended. Keep that question open.
 function narrative(parts,t,text){
   if(!t.fact?.noun||!t.skills.includes('number'))return
-  // Match the syntactic governor, not the last noun in an adjunct.
-  // Coordinations, questions, quotes, repairs and competing verbs abstain.
-  if(/\b(?:y|o|ni|sino|excepto|salvo)\b/.test(text)||(text.match(/\bgustan?\b/g)??[]).length>1)return
-  const prefix='(?:(?:pues|bueno|sí|yo|a mí) )*'
-  const main='(?:no )?me (gustan?)(?: (?:mucho|muchísimo|bastante|más|nada|especialmente))?'
-  const after=text.match(new RegExp('^'+prefix+main+' (.+)$'))
-  const before=text.match(new RegExp('^'+prefix+'(.+?) '+main+'(?: por .+)?$'))
-  const alternate=text.match(new RegExp('^'+prefix+'(?:destacaría|prefiero|resaltaría|me quedo con) (.+)$'))
+  // Accept a single explicit experiencer, including a joint experiencer.
+  // Never split a coordinated subject into two independent controls.
+  const clause=text.replace(/^(?:pues |bueno |sí |yo )+/u,'')
+    .replace(/^(?:a (?:[a-záéíóúñ]+ ){1,4}(?:y a (?:[a-záéíóúñ]+ ){1,4})?|de (?:[a-záéíóúñ]+ ){1,3})(?=(?:no )?(?:me|te|le|les|nos) gustan? )/u,'')
+  if(/\b(?:y|o|ni|sino|excepto|salvo|aunque|pero)\b/.test(clause)||
+     (text.match(/\bgust(?:a|an|aba|aban|aron|ó)\b/g)??[]).length>1)return
+  const main='(?:no )?(?:me|te|le|les|nos) (gustan?)(?: (?:mucho|muchísimo|bastante|más|nada|especialmente|un montón|sobre todo))?'
+  const after=clause.match(new RegExp('^'+main+' (.+)$'))
+  const before=clause.match(new RegExp('^(.+?) '+main+'(?: por .+)?$'))
+  const alternate=clause.match(/^(?:destacaría|prefiero|resaltaría|me quedo con|me encantan?) (.+)$/)
   const subject=after?.[2]??before?.[1]??alternate?.[1]
   if(!subject)return
   const tokens=subject.split(' ')
@@ -77,7 +81,7 @@ function narrative(parts,t,text){
   const number=alternate?'bypassed':verb.endsWith('n')===match.plural?'independent':'miss'
   const actual=match.task??{...t,target:'number',skills:['number'],object:undefined}
   const evidence={number}
-  if(match.task)evidence[actual.target]='independent'
+  if(match.task)evidence[actual.target]='probe'
   // This narrow reading does not certify any extra clause, a new setting
   // or even a new sentence. Keep novel-use credit for aligned responses.
   return {task:actual,observation:{evidence,message:'unknown',basis:'partial',member:-1}}

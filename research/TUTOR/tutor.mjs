@@ -101,7 +101,7 @@ function project(s,e){
   // A bounded detour. Rejoin even if the contrast itself required a hint.
   if(e.returnTo)s.follow={kind:'return',...e.returnTo}
   else if(e.lane!=='return'){
-    const k=penalty[0]??e.diagnostic?.[0]??pending[0]?.[0]??shown[0]??(!credit.length?target:null)
+    const k=penalty[0]??e.diagnostic?.[0]??pending.find(([,v])=>v==='bypassed')?.[0]??pending[0]?.[0]??shown[0]??(!credit.length?target:null)
     if(k&&e.format==='reply'&&!penalty.length&&!pending.length&&!credit.length&&
         !e.diagnostic?.length&&!e.supported?.length&&shown.length<e.skills.length){
       s.follow={kind:'clarify',key:target,context,object:e.object,other:e.other}

@@ -34,7 +34,7 @@ for(const k of ['number','duration','desire']){
 // never the user's text, may supply a surface identity.
 import {catalog} from './catalog.mjs'
 import {indexAnswers,interpret} from './conversation.mjs'
-import {request} from './tutor.mjs'
+import {request,next} from './tutor.mjs'
 const all=course(catalog(63)), index=indexAnswers(all)
 function answer(s,q,d,text,help=[]){
   present(all,s,q,d,help)
@@ -114,3 +114,34 @@ for(const text of ['¿Me gusta el perro?', 'Me gusta el perro y la flor.', 'Me g
   assert.deepEqual([e.credit,e.penalty],[[],[]])
 }
 console.log({repeatedAlternatives:count,retroactiveRoutes:6})
+
+// Same word form, different sense. Keep number independent and ask the
+// actual lexical question before granting any evidence for the meaning.
+for(const [es,fr,reply] of [
+  ['la función','la représentation','Me gusta la función que cumple la música.'],
+  ['el banco','le banc','Me gusta mucho el banco del centro.'],
+  ['las cartas','les lettres','Me gustan las cartas de la baraja.']
+]){
+  const card={key:'meaning',es,fr,topics:['Arts']}
+  const b=course([card]), s=start(), idx=indexAnswers(b)
+  const q={...b.byKey.get(card.key).full[0],open:true}
+  const [actual,o]=interpret(idx,q,reply)
+  const e=submit(s,actual,o,'ambiguous',1)
+  assert.deepEqual(e.credit,['number'])
+  assert.deepEqual(e.penalty,[])
+  const follow=next(b,reload(s),1)
+  assert.equal(follow.target,card.key)
+  assert.match(follow.cue,new RegExp(fr))
+  assert.equal(s.memory[card.key].hits,0)
+  assert.deepEqual(submit(s,follow,observe(follow,es),'specific',1).credit,[card.key])
+}
+
+for(const [es,example,translation] of [
+  ['saludar','Me gusta saludar al portero cuando llego.','J’aime saluer le gardien quand j’arrive.'],
+  ['cantar','Me gusta cantar mientras trabajo.','J’aime chanter pendant que je travaille.']
+]){
+  const card={key:'timing',es,fr:'activité',topics:['Routines'],example,translation}
+  const r=course([card]).byKey.get(card.key)
+  assert.ok(r.full.every(t=>!t.fact))
+  assert.ok(r.full.some(t=>t.models.includes(example)))
+}
