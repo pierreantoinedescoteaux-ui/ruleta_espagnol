@@ -1,5 +1,10 @@
 # TUTOR transfer A · engineering handoff
 
+## Main tutor • verification at e4113a4
+
+**Demonstrated for the offline engineering assignment with bounded observations.** [Evidence, limits, costs and exact commands](CONTINUATION.md). The research client now serves the concurrently reviewed topics with saved profiles. Run `node research/TUTOR/play.mjs "$(mktemp -d)/synthetic.json" 63 --topics`. Try `/nouvelle diez minutos`. From a clean checkout, `sh research/TUTOR/verify-transfer.sh` and `sh research/TUTOR/verify-positions.sh` reproduce depth, shared transfer, actual choices and the two-session conversation. The [linked rerun](CONTINUATION.md#reproduce-the-linked-run) uses separate read-only archives. All three were checked at e4113a4.
+
+Six histories at each of 2,520 positions resumed the intended introduction after a selected review. Controlled delayed pairs worked for 1,286 keys in 63 topics with four extra prerequisite decisions. The lesson-only speaker produced 57 strict delayed lexical uses across 34 words on discovered inputs. **Conditional** on aligned tasks and interpretation, covered meanings, and the simulated speaker. **Failed** for tenfold total review savings and unrestricted interpretation. A bare *volante* cannot establish a watch part. **Untested** for actual learning or phone performance. Next compare a new disambiguating complement against the [separate lexical check](CONTINUATION.md#repeat-with-unseen-material). Prior checkpoints below include other concurrent work and superseded counts.
 
 ## Horizon • R270/274/277/279
 

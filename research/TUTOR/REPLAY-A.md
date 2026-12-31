@@ -1,6 +1,6 @@
 # Reproduce transfer A
 
-Use an empty output directory from the repository root. Tested with Node 24.22.3 and Python 3 on Linux. These experiments are isolated from app storage. Use only a new synthetic profile. The normal run needs no installed models, package manager or service.
+The [continuation](CONTINUATION.md) adds the reviewed topic bank, live feed, corrected credit checks and later measurements. Use an empty output directory from the repository root. Tested with Node 24.22.3 and Python 3 on Linux. These experiments are isolated from app storage. Use only a new synthetic profile. The normal run needs no installed models, package manager or service.
 
 ```sh
 T=research/TUTOR
@@ -99,6 +99,6 @@ submit(state, actual, reading, 'synthetic-1', 1)
 console.log(next(bank, restore(save(state)), 1).cue)
 ```
 
-Keep models and scoring fields private to the exercise engine. Present just the opening, cue or teaching model, explanation and requested help. Call present on display even if the learner leaves, and disclose separately displayed feedback. Use a monotone day and a unique event ID. Use revise for an amended observation or undo. Focus takes a finite list of keys and back leaves that set. request selects an exercise for a decision and mission starts from the partner's goal. Extend with reviewed data as in workshop.jsonl. A rich COMPOSE consumer can call receive/consume in handoff.mjs on a task and aligned observation. Keep the same key, supply the actual hints and register the corresponding tasks in the bank for return and later use. downstream.mjs is the executable consumer. No implicit app credit, storage migration or sibling activation.
+Keep models and scoring fields private to the exercise engine. Present just the opening, cue or teaching model, explanation and requested help. Call present on display even if the learner leaves, and disclose separately displayed feedback. Use a monotone day and a unique event ID. Use revise for an amended observation or undo. Focus takes a finite list of keys and back leaves that set. request selects an exercise for a decision and mission starts from the partner's goal. Extend with reviewed data as in workshop.jsonl. A rich COMPOSE consumer can call receive/consume in handoff.mjs on a task and aligned observation. Pass the attempted text transiently as the third argument to receive or last argument to consume for lexical validation. Keep the same key, supply the actual hints and register the corresponding tasks in the bank for return and later use. downstream.mjs is the executable consumer. No implicit app credit, storage migration or sibling activation.
 
 Repeat the later handoff in separate archives with COMPOSE 11c3b45c758c9e8b17e8a3e80c78e1b5f397e74c and REUSE dfd8aef7dc6cc1d154b89084758ce78deacfbdc7 to regenerate the three files named refresh*. Reusing the prepared REUSE_DATA directory works for these two comparisons. All fetched trees are read-only inputs. No sibling code or external resources are included here.
