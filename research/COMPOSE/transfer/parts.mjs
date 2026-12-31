@@ -88,7 +88,7 @@ export const situations = {
 }
 export function condition(key) {
   const [es,fr,...variants]=situations[key]
-  return part('condition','si '+es+',','si '+fr+',',{condition:yes},variants.map(v=>choice('si '+v,{condition:yes})))
+  return part('condition','si '+es+',',('si '+fr+',').replace(/^si il /,'s’il '),{condition:yes},variants.map(v=>choice('si '+v,{condition:yes})))
 }
 export const actions = {
   wear:['poner','mettre',true],try:['probar','essayer',true],remove:['quitar','enlever',true],
