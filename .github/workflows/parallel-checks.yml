@@ -1,0 +1,70 @@
+name: Ruleta parallel checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/parallel-validation]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ruleta-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      groups: ${{ steps.plan.outputs.groups }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - id: plan
+        run: python3 -B scripts/parallel_checks.py --matrix
+
+  check:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.groups) }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install browser for synthetic journeys
+        if: "!startsWith(matrix.group, 'code-')"
+        run: |
+          python3 -m venv "$RUNNER_TEMP/qa"
+          source "$RUNNER_TEMP/qa/bin/activate"
+          pip install playwright==1.62.0 Pillow==13.0.0
+          python -m playwright install --with-deps chromium
+          ln -s "$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" "$VIRTUAL_ENV/bin/chromium"
+          echo "$VIRTUAL_ENV/bin" >> "$GITHUB_PATH"
+      - name: Run assigned checks
+        env:
+          GROUP: ${{ matrix.group }}
+        run: python3 -Bu scripts/parallel_checks.py --group "$GROUP"
+
+  verify:
+    if: always()
+    needs: [plan, check]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require every group to pass
+        env:
+          PLAN: ${{ needs.plan.result }}
+          CHECK: ${{ needs.check.result }}
+        run: |
+          test "$PLAN" = success
+          test "$CHECK" = success

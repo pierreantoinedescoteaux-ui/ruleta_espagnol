@@ -502,5 +502,5 @@ Each request counts once. Live means available in the installed release. Preview
 
 ## Overnight plans and mobile answers · 1.94.1
 
-- **R261 · Live · Keyboard space** — Keep the Spanish input and submit button visible together when the on-screen keyboard reduces the available height. Verify a corrected article by tapping and a pronoun by pressing Enter. Confirm the actual Pixel keyboard separately.
+- **R261 · Live · Keyboard space** — Keep the Spanish input and submit button visible together when the on-screen keyboard reduces the available height. Verify a corrected article by tapping and a pronoun by pressing Enter. Include the introductory café lesson with its default submit button. Confirm the actual Pixel keyboard separately.
 - **R262 · Live · Keep the current day in sync** — Leave the agenda and calendar open across a local date change. Follow today across a month boundary, preserve a deliberately selected other day and keep an unfinished edit. A lesson done early can earn a badge without a second practice day.

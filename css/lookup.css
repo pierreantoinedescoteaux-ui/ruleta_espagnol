@@ -87,7 +87,7 @@ dialog[open]:has(.practice-header .corner-help){
   dialog[open]:has(.practice-header .corner-help){margin-block:auto;bottom:48px}
 }
 /* The keyboard already covers the fixed help area. */
-dialog.lex-quiz.keyboard-open[open] {
+dialog:is(.lex-quiz,.cafe-lesson).keyboard-open[open] {
   top: calc(var(--answer-top) + 6px);
   bottom: auto;
   margin-block: 0;

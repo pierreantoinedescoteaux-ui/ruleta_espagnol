@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.94.1';
+const VERSION = 'ruleta-v1.94.2';
 const FILES = [
   'js/repair-practice.js','js/repair-variants.js',
   'js/transfer-dialogue.js','js/transfer-city.js','js/transfer-everyday.js','js/transfer-outings.js',
@@ -274,7 +274,7 @@ const integrity = {
   "css/word-hints.css": "sha256-FZg4He1pHkBh9STm+tGZYqjIK9PYcNN1SA/opf4iJPI=",
   "js/lookup.js": "sha256-p98zalif+XFe4mJl8+DJvIx1C6WBYfpKVkUpmNlGVCI=",
   "js/lookup-index.js": "sha256-2Bx4Ep86iFkXwodoL1CB8ZKrh6WRbyKvVN2fQHIwybM=",
-  "css/lookup.css": "sha256-I7xKI8nVwkKo+NWfczj2U6Zb9hFK42KAcl9vEqf7zPI=",
+  "css/lookup.css": "sha256-hOuftkZJcMMx6V/lhF85868Og7UmPJWRPkbYvMgZHcw=",
   "js/social.js": "sha256-Ik1y/jb+QWt9YyaTWlBLCG1RaPa8jOVGhnSDLphqJY8=",
   "js/social-data.js": "sha256-OfZx+BKz+zIydHFa4+UFvmikdtEbrFIXkZYfrwSFh+A=",
   "js/trip-sections.js": "sha256-4shWbn8r9EuSs12/SzdOQ7M0MEa7trhwtREwCVaSCkQ=",
@@ -415,7 +415,7 @@ const integrity = {
   "vendor/three.LICENSE": "sha256-hS4OhpkWm/n2/ca9o+aC0HjcvHOLXTPnTfWUchv/Jx0=",
   "vendor/nunito.LICENSE": "sha256-QJkb+gKsYgquFtxSfzxHdlol5D8nDUwwHuarZjqNkBU=",
   "vendor/baloo-2.LICENSE": "sha256-Jz1LtNMNf3ARrfoR7oWLHXCmsflMronm+iYe2PG4g5o=",
-  "js/voice-input.js": "sha256-dpOyfn8t0MEGxlNVl9fjhm1a8ivLJMnW1OglkcYJrP0=",
+  "js/voice-input.js": "sha256-Tj0B7TbqH3kZz8W2fucm+HHIV3RjdLQ03iveRRPdi1E=",
   "js/drill.js": "sha256-RPMqgvBm2Qdwg0QBstTiRTSgDqD7sspP5b7Q4NODDSk=",
   "js/verb-round.js": "sha256-Y6tjsDvH8L70/octx+97EWiBLY1rAXa+jFwe2W59Mqg=",
   "js/rewards.js": "sha256-vBZe/TNRIhTFnVv9WVM5R5eSvm1/7ihV2jBiLDliNm0=",
@@ -446,8 +446,8 @@ const integrity = {
   "js/vocab.js": "sha256-VStA4UjGs052pKKBHvB9nxX8iyw8Q9FvGWOazV4qbhE=",
   "js/word-building.js": "sha256-lD8OCvylkLlcvp2GpKOz7Uw4E3YamXyTroZFC0uPh1U=",
   "css/cafe.css": "sha256-asnNCD5karSdaBVupK4623VIG4b7NpsNy0NyHu8psz4=",
-  "./": "sha256-Quq6V8xYSB4swZ3mLQblayhTU/3RqzsV/0N3/sZrt48=",
-  "index.html": "sha256-Quq6V8xYSB4swZ3mLQblayhTU/3RqzsV/0N3/sZrt48=",
+  "./": "sha256-kAJ6dz7oP2xvlb9uYiCtqqb5DrDttCQ/QxSwo4BNQ3s=",
+  "index.html": "sha256-kAJ6dz7oP2xvlb9uYiCtqqb5DrDttCQ/QxSwo4BNQ3s=",
   "css/style.css": "sha256-0efHvA3w+us6uqUD1E9i1YkFbj5jkVePp1vuFgf09bM=",
   "js/app.js": "sha256-WmhuMhjHTkt6nOP030I7dVE2VkvLMykiwnGhqlU5gOg=",
   "js/lexicon.js": "sha256-ohD899GS1IBU/K5Enf3KxrL8sxWyFqxreGQ1xNxdW8k=",

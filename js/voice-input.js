@@ -29,7 +29,7 @@ export function fitAnswerSheets(){
   function fit(){
     frame=0;
     const field=document.activeElement;
-    const dialog=field?.matches('input[lang=es],textarea[lang=es]') && field.form?.closest('dialog.lex-quiz[open]');
+    const dialog=field?.matches('input[lang=es],textarea[lang=es]') && field.form?.closest('dialog:is(.lex-quiz,.cafe-lesson)[open]');
     if(view.scale!==1 || innerHeight-view.height<90)return clear();
     // Don't move a button between pointerdown (input blur) and click.
     if(!dialog)return;
@@ -43,7 +43,7 @@ export function fitAnswerSheets(){
     const top=Math.max(bounds.top,header?.getBoundingClientRect().bottom || 0)+8;
     const bottom=bounds.bottom-8;
     const input=field.getBoundingClientRect();
-    const submit=field.form.querySelector('button[type=submit]')?.getBoundingClientRect();
+    const submit=field.form.querySelector('button[type=submit],button:not([type])')?.getBoundingClientRect();
     const end=submit && submit.bottom-input.top<=bottom-top?Math.max(submit.bottom,input.bottom):input.bottom;
     if(end>bottom)sheet.scrollTop+=end-bottom;
     else if(input.top<top)sheet.scrollTop-=top-input.top;

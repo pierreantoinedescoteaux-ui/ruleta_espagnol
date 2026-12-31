@@ -9,7 +9,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from ui_review import AREAS,BOARD,PROFILES,board_rows,compare_run,plan,reconcile
 from action_audit import Trace,stats,summarize
 from action_report import combine,write_html,document,merge_retry,shortlist
-from ui_review import prioritize
+from ui_review import prioritize,version_only,changed_plan,check_flows
 from unittest.mock import patch
 from smoke import CHECKS, sync_playwright, which
 
@@ -28,6 +28,32 @@ class Kit(unittest.TestCase):
         self.assertEqual(plan(['js/new-system.js'])['profiles'],list(PROFILES))
         self.assertIn('index.html',plan(['index.html'])['broad_or_unmapped'])
         self.assertEqual(set(plan([],AREAS)['browser_checks'])-{fn.__name__ for fn in CHECKS},set())
+
+    def test_transitions(self):
+        for f in ['css/cafe.css','js/voice-input.js','js/recall.js']:
+            self.assertIn('answer_keyboard',plan([f])['browser_checks'])
+        self.assertIn('overnight_plan',plan(['js/plan-calendar.js'])['browser_checks'])
+        tag='<p class="release">Ruleta · Rumbo · 1.94.1</p>'
+        new=tag.replace('1.94.1','1.94.2')
+        self.assertTrue(version_only(tag,new))
+        self.assertFalse(version_only(tag,new+' '))
+        self.assertFalse(version_only(tag+tag,tag+new))
+        self.assertFalse(version_only('1.94.1','1.94.2'))
+        from qa_run import ROOT
+        source=(ROOT/'scripts/smoke.py').read_text()
+        old=source.replace('def answer_keyboard(page,url):','def answer_keyboard(page,url):\n    pass')
+        with patch('ui_review.changes',return_value={'scripts/smoke.py'}),patch('ui_review.subprocess.check_output',return_value=old):
+            self.assertEqual(changed_plan('HEAD')['browser_checks'],['answer_keyboard'])
+
+    def test_focused_command(self):
+        with patch('ui_review.subprocess.run') as run:
+            for selected in [plan([]),plan(['index.html']),dict(plan([],['calendar']),removed_checks=['old']),
+                             dict(plan([]),browser_checks=['visual_gallery'])]:
+                with self.assertRaises(SystemExit):check_flows(selected)
+            run.assert_not_called()
+            check_flows(plan([],['corrections']))
+            self.assertEqual(run.call_args.args[0][2:],['scripts/smoke.py','--only','answer_keyboard','precise_repairs'])
+            self.assertTrue(run.call_args.kwargs['check'])
 
     def test_retention(self):
         board_rows(BOARD.read_text())

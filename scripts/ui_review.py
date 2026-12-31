@@ -8,9 +8,10 @@ import re
 import subprocess
 import shutil
 import tempfile
+import sys
 from visual_report import build
 
-from qa_run import ROOT,app_id
+from qa_run import ROOT,app_id,mobile_versions
 from visual_gallery import PROFILES,DEFAULT,run_dir,run
 from integration_map import FAMILIES
 
@@ -28,10 +29,10 @@ AREAS={
     'speech':('intermediate returning','dialogue contexts exchange conversation','dialogue_lookup'),
     'grammar':('intermediate mistake','rules grammar-context grammar-drills rule-session','grammar_families'),
     'vocabulary':('returning mastered','word-home guided-pass word-lesson memory topic-study','word_learning manual_return'),
-    'calendar':('returning behind ahead','daily-goal goal-ui goal-words','trip_planner plan_calendar'),
+    'calendar':('returning behind ahead','daily-goal goal-ui goal-words','trip_planner plan_calendar overnight_plan'),
     'units':('returning mastered','map path topic-lobby topics','unit_finish'),
     'settings':('new returning offline','settings learning-settings quick-settings','minimal_settings'),
-    'corrections':('mistake returning intermediate','recall repair-practice repairs','precise_repairs'),
+    'corrections':('mistake returning intermediate','recall repair-practice repairs voice-input cafe','answer_keyboard precise_repairs'),
     'navigation':('new returning intermediate','lookup itinerary plaza','compact_navigation search_navigation'),
     'exercises':('returning intermediate mistake mastered','free flow quiz','mixed_recall'),
     'audio':('offline intermediate','mic pronunciation','offline_speech'),
@@ -92,6 +93,45 @@ def plan(paths,areas=()):
     if wide:profiles.update(PROFILES)
     return dict(systems=sorted(areas),profiles=[s for s in PROFILES if s in profiles],
                 browser_checks=sorted(flows),broad_or_unmapped=wide)
+
+def version_only(before,after):
+    # A release label lives in Settings. A second edit anywhere in the shell
+    # must still widen the review, even a single class or whitespace change.
+    label=r'(<p class="release">Ruleta · Rumbo · )[0-9]+[.][0-9]+[.][0-9]+(</p>)'
+    strip=lambda text:re.subn(label,r'\1\2',text)
+    old,n=strip(before)
+    return n==1 and before!=after and strip(after)==(old,1)
+
+
+def changed_plan(since):
+    paths=changes(since)
+    areas=set()
+    def previous(path):
+        return subprocess.check_output(['git','show',since+':'+path],cwd=ROOT,text=True)
+    if 'index.html' in paths and (ROOT/'index.html').is_file():
+        if version_only(previous('index.html'),(ROOT/'index.html').read_text()):
+            paths.remove('index.html')
+            areas.add('settings')
+    selection=plan(paths,areas)
+    if 'scripts/smoke.py' in paths:
+        before=mobile_versions(previous('scripts/smoke.py'))
+        after=mobile_versions((ROOT/'scripts/smoke.py').read_text())
+        changed={key[1:] for key,v in after.items() if before.get(key)!=v}
+        selection['browser_checks']=sorted(set(selection['browser_checks'])|changed)
+        selection['removed_checks']=sorted(key[1:] for key in before.keys()-after.keys())
+    return selection
+
+
+def check_flows(selection):
+    flows=selection['browser_checks']
+    if 'visual_gallery' in flows:
+        raise SystemExit('The change includes gallery coverage. Use --run for pictures or --area for focused journeys.')
+    if selection['broad_or_unmapped'] or selection.get('removed_checks'):
+        raise SystemExit('Review the broad changes or removed checks first. Choose an explicit --area or --issue for a focused run.')
+    if not flows:
+        raise SystemExit('No matching journeys. Choose --area or --issue to run a focused check.')
+    subprocess.run([sys.executable,'-Bu','scripts/smoke.py','--only',*flows],cwd=ROOT,check=True)
+
 
 def flag(text):
     for prefix,code in SIGNALS.items():
@@ -234,6 +274,7 @@ def main():
     parser.add_argument('--since',default='HEAD',help='Compare working tree to Git revision')
     parser.add_argument('--area',nargs='+',choices=AREAS)
     parser.add_argument('--issue',nargs='+')
+    parser.add_argument('--flows',action='store_true',help='Run only the listed functional journeys, without renewing any release evidence')
     parser.add_argument('--run',action='store_true',help='Capture selected profiles on both sizes, never the full acceptance suite')
     parser.add_argument('--sync',action='store_true',help='Append new findings or reopen returned signals on the board')
     parser.add_argument('--report',help='Triage an existing gallery run or latest, without launching Chromium')
@@ -241,6 +282,8 @@ def main():
     parser.add_argument('--out',type=Path,default=DEFAULT)
     parser.add_argument('--queue',action='store_true')
     args=parser.parse_args()
+    if args.flows and (args.report or args.queue or args.run or args.against or args.sync):
+        parser.error('--flows is a separate functional pass. Omit capture and reporting options.')
     rows=board_rows(BOARD.read_text())
     if args.queue:
         for _,c in sorted(rows.values(),key=lambda row:row[1][1]):
@@ -260,13 +303,14 @@ def main():
     for key in args.issue or []:
         if key not in rows:parser.error('Unknown board ID '+key)
         areas.add(rows[key][1][4])
-    selection=plan([] if areas else changes(args.since),areas)
+    selection=plan([],areas) if areas else changed_plan(args.since)
     # Include the originating profile even for an as-yet unmapped signal.
     for key in args.issue or []:
         for route in rows[key][1][5].split():
             p=route.split('-')[0]
             if p in PROFILES and p not in selection['profiles']:selection['profiles'].append(p)
     print(json.dumps(selection,indent=2),flush=True)
+    if args.flows:return check_flows(selection)
     if not args.run or not selection['profiles']:return
     from smoke import sync_playwright,which
     last=args.out/'latest.txt'

@@ -6940,15 +6940,15 @@ def answer_keyboard(page,url):
           visualViewport.dispatchEvent(new Event('resize'));
         }""",[height,offset])
         if not height:
-            page.wait_for_selector('.recall.keyboard-open',state='detached')
+            page.wait_for_selector('dialog.keyboard-open',state='detached')
             return
         page.wait_for_function("""([height,y])=>{
-          const sheet=document.querySelector('.recall.keyboard-open');
+          const sheet=document.querySelector('dialog.keyboard-open');
           if(!sheet)return false;
           const rect=el=>el.getBoundingClientRect();
           const top=rect(sheet.querySelector('header')).bottom;
           return rect(sheet).top>=y && rect(sheet).bottom<=y+height &&
-            [...sheet.querySelectorAll('form input, form button[type=submit]')].every(el=>{
+            [...sheet.querySelectorAll('form input, form button[type=submit],form button:not([type])')].every(el=>{
               const r=rect(el);
               return r.top>=top && r.bottom<=y+height && document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===el;
             });
@@ -6969,6 +6969,18 @@ def answer_keyboard(page,url):
     assert page.input_value('.flow-decide select')=='error'
     page.click('.flow-decide .quiz-next')
     assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).repairs.map(r=>r.target)")==['las']
+    # The café introduction has its own dialog and a default submit button.
+    page.evaluate("""async()=>{
+      document.querySelector('dialog.recall[open]')?.close();
+      const {load}=await import('./js/store.js');
+      (await import('./js/cafe.js')).openCafe(load(),()=>{});
+    }""")
+    page.fill('#cafe-answer','tomo')
+    viewport(380,0)
+    viewport(290,74)
+    page.tap('.cafe-lesson form .go')
+    viewport(0,0)
+    assert 'Tomo un tinto.' in page.inner_text('.cafe-lesson')
 
 
 def overnight_plan(page,url):
