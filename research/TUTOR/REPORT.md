@@ -11,3 +11,9 @@ Next run the baseline and inspect actual decisions before choosing a change. Liv
 ## Baseline checkpoint
 
 Ran sh research/TUTOR/baseline.sh on Node 24.22.3. Locked ts-fsrs 6.0.1 (MIT) with srs-kit 1.0.1 (BSD-3-Clause), ten histories × two presets, same delays as the revisit study. First Easy 4 d current verb vs 53.87 d FSRS-7 vs 4.78 d guarded. Guarded correction after ten minutes still overdue, first hint unrated. Keep the existing scheduler. D tests 25/25. Next compare selectBatch and reviewFormat against variants using the same recordWord and reviewDate. This is a guided batch component benchmark with a simulated Continue wrapper.
+
+## First comparison checkpoint
+
+Development run, 28 dates × 6 slots (returner absent days 8–17), 32 reviewed noun cards. Current batch selection + review format introduced all 32 by day 7 even for recurring mistakes. There 642/776 due card-days went unserved and one card waited 25 active dates. Fixed two introductions reduced that maximum to 20 and delayed the last introduction to day 16. A ten-recall band with optional support and changed contexts still left 16/32 without independent attempts. Fast learner finished introductions on day 13 under that combination, 114/114 independent successes. These are preliminary results. The related arm made zero probes because support removal took precedence after every introduction. Do not infer parity. Identical word prompts after hints also need a fresh cue.
+
+Next repair probe priority and inspect the built-in oldest-due order before inventing a scheduler. Compare support and exercise separately, test assisted overload, saved credit and manual return. Blind review requested on unlabeled excerpts. Reserved cases still unused.
