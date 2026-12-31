@@ -204,3 +204,26 @@ for(const text of ['El perro, el gato, la flor me gustan.','Me gustan la flor, e
     assert.ok(!s.memory[cards.find(x=>x!==c).key])
   }
 }
+
+// Inflected heads and homonyms support an agreement decision, with no
+// inference about the underlying sense, word form or entire utterance.
+{
+  const cards=[['el farol','le lampadaire'],['el farol','le bluff'],['la calle','la rue']]
+    .map(([es,fr])=>({es,fr,key:fr,topics:['Ville']}))
+  const bank=course(cards), idx=indexAnswers(bank)
+  const t={...bank.byKey.get('la rue').full[0],open:true}
+  for(const [text,credit,penalty] of [
+    ['Me gustan los faroles del barrio.',['number'],[]],
+    ['Me gusta el farol de mi abuelo.',['number'],[]],
+    ['Me gusta los faroles del barrio.',[],['number']],
+    ['Me gustan los faroles, la calle.',[],[]],
+    ['Me gustan... perdón, me gusta la calle.',[],[]]
+  ]){
+    const s=start()
+    const [actual,o]=interpret(idx,t,text)
+    const e=submit(s,actual,o,'answer',8)
+    assert.deepEqual([e.credit,e.penalty],[credit,penalty],text)
+    if(credit.length||penalty.length)assert.equal(e.surface,undefined)
+    assert.ok(!s.memory.number?.identifiedDay&&!s.memory.number?.transfers)
+  }
+}

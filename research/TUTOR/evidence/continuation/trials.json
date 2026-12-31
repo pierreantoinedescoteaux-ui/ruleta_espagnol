@@ -1,0 +1,278 @@
+{
+ "A": {
+  "reference": "6d9eb3c2e328d02af6fd40a388b203219dc8aaecdca22685064e5d97358f3e3f",
+  "replies": 12,
+  "first": {
+   "sha256": "a2bda5c26c2e52436303ab52a4066a768982f09f85fd342347ab4a915f11418a",
+   "cards": 30,
+   "topics": 3,
+   "recall": 26,
+   "paired": 22,
+   "outsideOverlap": 22,
+   "exclusions": {
+    "unobserved": 2,
+    "no pair": 2,
+    "duplicate": 4
+   },
+   "agreement": {
+    "matched": 3,
+    "incorrectCredit": 0,
+    "falsePenalty": 0,
+    "missed": 9,
+    "decisions": {
+     "probe": 12
+    }
+   },
+   "lexical": {
+    "withheld": 11,
+    "neutral": 1
+   }
+  },
+  "retest": {
+   "sha256": "dc23ff8862a2bc570aab0ac8c950bf953e178d0d0e149e8b658ffb1faac34400",
+   "cards": 30,
+   "topics": 3,
+   "recall": 26,
+   "paired": 23,
+   "outsideOverlap": 21,
+   "exclusions": {
+    "no pair": 3,
+    "duplicate": 4
+   },
+   "agreement": {
+    "matched": 12,
+    "incorrectCredit": 0,
+    "falsePenalty": 0,
+    "missed": 0,
+    "decisions": {
+     "independent": 4,
+     "miss": 3,
+     "probe": 3,
+     "bypassed": 2
+    }
+   },
+   "lexical": {
+    "withheld": 11,
+    "neutral": 1
+   }
+  },
+  "parser": {
+   "matched": 9,
+   "incorrectCredit": 1,
+   "falsePenalty": 0,
+   "missed": 2,
+   "decisions": {
+    "independent": 5,
+    "miss": 3,
+    "probe": 4
+   }
+  }
+ },
+ "B": {
+  "reference": "34ae6ab426dea60305239d8280dea9755fe9f663f166f25430a41edf048a692e",
+  "replies": 12,
+  "first": {
+   "sha256": "8b6f67462798b6ef2c679ab51eba2e9cba9a6b1f4e0f53e52109a4593adc52bd",
+   "cards": 30,
+   "topics": 3,
+   "recall": 27,
+   "paired": 21,
+   "outsideOverlap": 20,
+   "exclusions": {
+    "no pair": 3,
+    "unobserved": 3,
+    "duplicate": 3
+   },
+   "agreement": {
+    "matched": 5,
+    "incorrectCredit": 0,
+    "falsePenalty": 0,
+    "missed": 7,
+    "decisions": {
+     "independent": 2,
+     "probe": 10
+    }
+   },
+   "lexical": {
+    "correct": 1,
+    "withheld": 10,
+    "incorrect": 1
+   }
+  },
+  "retest": {
+   "sha256": "affd649cccafb2bd69d9fe31c97ed09e6f082a4576cd5f50fa925829c12fc2a7",
+   "cards": 30,
+   "topics": 3,
+   "recall": 27,
+   "paired": 24,
+   "outsideOverlap": 23,
+   "exclusions": {
+    "no pair": 3,
+    "duplicate": 3
+   },
+   "agreement": {
+    "matched": 8,
+    "incorrectCredit": 0,
+    "falsePenalty": 0,
+    "missed": 4,
+    "decisions": {
+     "independent": 3,
+     "miss": 2,
+     "probe": 7
+    }
+   },
+   "lexical": {
+    "withheld": 11,
+    "neutral": 1
+   }
+  },
+  "parser": {
+   "matched": 6,
+   "incorrectCredit": 1,
+   "falsePenalty": 0,
+   "missed": 5,
+   "decisions": {
+    "independent": 4,
+    "probe": 7,
+    "miss": 1
+   }
+  }
+ },
+ "C": {
+  "reference": "594c67d128261eccaaedd694b11ad0b25930e14778245ba1d23685afb8a8e1db",
+  "replies": 16,
+  "first": {
+   "sha256": "e5561add3e1fa5a378d908e0fcc1d35fa6b86b9c5041c8a06012bdbfb6edb845",
+   "cards": 20,
+   "topics": 2,
+   "recall": 19,
+   "paired": 18,
+   "outsideOverlap": 16,
+   "exclusions": {
+    "unobserved": 1,
+    "duplicate": 1
+   },
+   "agreement": {
+    "matched": 5,
+    "incorrectCredit": 0,
+    "falsePenalty": 0,
+    "missed": 11,
+    "decisions": {
+     "probe": 12,
+     "independent": 2,
+     "miss": 1,
+     "bypassed": 1
+    }
+   },
+   "lexical": {
+    "withheld": 11,
+    "neutral": 5
+   }
+  },
+  "retest": {
+   "sha256": "1bbcdef7a3008c6a16c4ca69e9c4eead558a76b4345383a065c41c8f81ddcb93",
+   "cards": 20,
+   "topics": 2,
+   "recall": 19,
+   "paired": 19,
+   "outsideOverlap": 16,
+   "exclusions": {
+    "duplicate": 1
+   },
+   "agreement": {
+    "matched": 10,
+    "incorrectCredit": 0,
+    "falsePenalty": 0,
+    "missed": 6,
+    "decisions": {
+     "independent": 4,
+     "miss": 3,
+     "probe": 7,
+     "bypassed": 2
+    }
+   },
+   "lexical": {
+    "withheld": 11,
+    "neutral": 5
+   }
+  },
+  "parser": {
+   "matched": 11,
+   "incorrectCredit": 0,
+   "falsePenalty": 0,
+   "missed": 5,
+   "decisions": {
+    "independent": 7,
+    "miss": 3,
+    "probe": 6
+   }
+  }
+ },
+ "D": {
+  "reference": "5fe1de2c8d14ecae4769a777d8f4869467c8e861a2fdc844fb9539a658815203",
+  "replies": 18,
+  "first": {
+   "sha256": "975bf11e72a3a2192cae0181bdbdff44edf9ac0bd7e6dbaac08b09d0277b9773",
+   "cards": 16,
+   "topics": 2,
+   "recall": 16,
+   "paired": 9,
+   "outsideOverlap": 9,
+   "exclusions": {
+    "no pair": 7
+   },
+   "agreement": {
+    "matched": 10,
+    "incorrectCredit": 0,
+    "falsePenalty": 0,
+    "missed": 8,
+    "decisions": {
+     "independent": 5,
+     "miss": 2,
+     "probe": 10,
+     "bypassed": 1
+    }
+   },
+   "lexical": {
+    "withheld": 15,
+    "neutral": 3
+   }
+  },
+  "retest": {
+   "sha256": "22c9478490a6dd56246df6117a7fad00239706a8b8262c7908743f95751ce429",
+   "cards": 16,
+   "topics": 2,
+   "recall": 16,
+   "paired": 16,
+   "outsideOverlap": 15,
+   "exclusions": {},
+   "agreement": {
+    "matched": 11,
+    "incorrectCredit": 0,
+    "falsePenalty": 0,
+    "missed": 7,
+    "decisions": {
+     "independent": 4,
+     "miss": 4,
+     "probe": 9,
+     "bypassed": 1
+    }
+   },
+   "lexical": {
+    "withheld": 15,
+    "neutral": 3
+   }
+  },
+  "parser": {
+   "matched": 14,
+   "incorrectCredit": 0,
+   "falsePenalty": 0,
+   "missed": 4,
+   "decisions": {
+    "independent": 8,
+    "miss": 4,
+    "probe": 6
+   }
+  }
+ }
+}

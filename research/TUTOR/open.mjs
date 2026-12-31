@@ -97,7 +97,7 @@ function narrative(parts,t,text){
   }
   const verb=after?.[1]??before?.[2]
   const number=alternate?'bypassed':verb.endsWith('n')===match.plural?'independent':'miss'
-  const actual=match.task??{...t,target:'number',skills:['number'],object:undefined}
+  const actual=match.task??{...t,target:'number',skills:['number'],object:undefined,fact:undefined}
   const evidence={number}
   if(match.task)evidence[actual.target]='probe'
   // This narrow reading does not certify any extra clause, a new setting

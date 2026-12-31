@@ -130,3 +130,11 @@ The follow-up now asks whether the action or the objects are pleasing. Across 90
 ## Independent challenge to the lesson-only arm
 
 A speaker with no dictionary produced 96/98 reduced replies, with 57 strictly delayed lexical uses across 34 words. Both ablations returned zero on those cues. A new reviewer found a reverse ambiguity in *voy a relacionar las ideas porque me gustan*, exposure of *porque me gustan* across the local and external banks, and a swapped boots task accepted under a blouse key. Reproduce against 9535096. Require identity agreement through the realized part, exercise both possible antecedents including after reload, and index disclosures for the extra decisions. Recompute all handoff results before using them.
+
+## Final binding tests and a remaining omission
+
+411af46. The new reviewer checked all 69 lesson-only delayed replies across the two sources, including a bikini in the cold and pajamas for a run. No grammar or sense error identified. The last three attacks now pass, including fresh jars versus rice. The stale feed fails closed on five mismatches. The number-only fallback on *los fósiles* still treated agreement itself as an ambiguous lexical sense. Remove the inherited noun flag from a number-only reading. Test a fresh plural, competing senses, a list and a self-repair, then rescore the sealed sets as development material. Preserve the limitation on lexical inference.
+
+## Before E • can a question recover an abstention?
+
+Confusing a number-only reading with a lexical sense was suppressing independent agreement. Fresh *los faroles* and an ambiguous *el farol* now preserve number and earn zero for meaning. Development A–D matched 41/58 number labels with zero incorrect credits or penalties, but left all 48 positive word labels uncredited. Only six of these 48 prompted that exact word immediately. A scratch detector offered 17 relevant checks and seven distractions. Try using a single non-conflicting noun as a reason to request a separate production, never as a reason to accept or penalize it. Reject competing mentions. Preserve the priority of agreement repairs. Measure extra relevant questions, irrelevant checks, full help and independent response separately before revealing a fifth reviewer's new set. Keep only as an optional path if its costs reverse the gain.
