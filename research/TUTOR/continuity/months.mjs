@@ -11,7 +11,7 @@ const round=x=>+x.toFixed(2)
 const count=(m,k)=>m[k]=(m[k]||0)+1
 export const seconds=(t,p)=>p.mode==='introduce'?19:Math.round(7+t.model.split(' ').length*1.6+(t.opening?5:0))
 export function simulate(bank,config={}){
-  const {days=180,turns=6,budget=0,seed=82,policy='reserve',offset=0,habit='normal',scope=false}=config
+  const {days=180,turns=6,budget=0,seed=82,policy='economy',offset=0,habit='normal',scope=false}=config
   const b=offset?{...bank,order:[...bank.order.slice(offset),...bank.order.slice(0,offset)]}:bank
   const s=start(),person=learner(config)
   const plans=policy==='app'||policy==='split'?appPlanner(b,policy==='split',seed):['fsrs','clock'].includes(policy)?intervals():{}
@@ -95,8 +95,8 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href){
   const [path,out,mode='main']=process.argv.slice(2)
   if(!path)throw Error('months.mjs catalog.jsonl measures.json [main|pilot|challenge|stress]')
   const b=course(readRows(path))
-  const policies=mode==='stress'?['reserve']:mode==='challenge'?['greedy','solo','capacity','reserve']:
-    ['app','split','greedy','solo','capacity','reserve',...process.env.FSRS_URL?['fsrs','clock']:[]]
+  const policies=mode==='stress'?['economy']:mode==='challenge'?['greedy','solo','capacity','reserve','economy']:
+    ['app','split','greedy','solo','capacity','reserve','economy',...process.env.FSRS_URL?['fsrs','clock']:[]]
   const conditions=mode==='stress'?
     [{habit:'copy',turns:2},{habit:'stuck',turns:2},{habit:'weekend',budget:90},{habit:'gap',turns:6},
      {habit:'recover',turns:6},{habit:'decline',turns:12},{scope:true,turns:8},{ability:.9,turns:24}]:

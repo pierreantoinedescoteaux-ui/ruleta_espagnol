@@ -34,6 +34,7 @@ function expose(s,b,r){
   displayed(s,b.tasks.get(r.task))
 }
 const productive=t=>['reply','production'].includes(t.format)
+const supplied=t=>t.supplied??(/«[^»]+»/.test(t.cue)&&t.format!=='recall'?t.skills:[])
 
 export function abandon(s){
   s.pending=null
@@ -60,7 +61,7 @@ export function offer(s,b,t,day,reason='chosen',target=mandatory(t)[0],mode='pra
     help:[],optionalHelp:!!(f?.trouble>=2),new:!f,quiet:s.quiet}
   // A quoted Spanish prompt needs a C-supplied span map. Without one
   // defer judgment. Same-date copies remain supported even on another screen.
-  const fixed=t.supplied??(/«[^»]+»/.test(t.cue)&&productive(t)?t.skills:[])
+  const fixed=supplied(t)
   if(fixed.length&&!s.preview)expose(s,b,{id:p.id,task:t.id,keys:fixed,day})
   p.help=t.skills.filter(k=>get(s.shown,k)===day)
   if(mode==='introduce'&&!s.preview)reveal(s,b)
@@ -80,6 +81,7 @@ function pick(s,b,k,day,{contrast=false,avoid,solo=false}={}){
   const options=choices(b,k).filter(t=>t.id!==avoid&&(!solo||mandatory(t).length===1))
   function weight(t){
     const others=mandatory(t).filter(x=>x!==k)
+    if(supplied(t).includes(k)||others.some(x=>get(s.shown,x)===day))return -25
     if(contrast)return (others.length?-8:5)+(t.format==='recall'?2:0)+(f?.task!==t.id?4:0)
     if(t.format==='reply'&&others.some(x=>!independent(s,x)))return -20
     const due=others.filter(x=>get(s.facts,x)?.due<=day).length
@@ -88,9 +90,14 @@ function pick(s,b,k,day,{contrast=false,avoid,solo=false}={}){
     if(!f?.hits)return t.format==='recall'?6:t.format==='gap'?4:0
     return (t.format==='gap'?5:productive(t)?4:1)+(f.task!==t.id?2:0)
   }
-  return options.sort((a,b)=>weight(b)-weight(a))[0]
+  let best,score=-Infinity
+  for(const t of options){
+    const w=weight(t)
+    if(w>score){score=w;best=t}
+  }
+  return best
 }
-export function next(s,b,day,policy='reserve'){
+export function next(s,b,day,policy='economy'){
   if(s.pending)return s.pending
   const ask=(t,why,k,mode)=>offer(s,b,t,day,why,k,mode)
   if(s.focus){
@@ -133,14 +140,15 @@ export function next(s,b,day,policy='reserve'){
   // charging when future obligations exceed service, before a miss cascade.
   const service=Math.max(1,s.turns/(s.dates||1))
   const pressure=Math.max(due.length/service,soon/service-3)
-  const reserve=['reserve','clock'].includes(policy)
+  const reserve=['reserve','clock','economy'].includes(policy)
   const window=reserve?Math.ceil(Math.max(interval,Math.min(4*service+10,pressure*5))):
     policy==='greedy'?3:interval+(load?4:0)
   const inject=s.turns-s.lastNew>=window
   if(k&&(inject||!due.length))return ask(first(b,k),due.length?'place réservée au nouveau':'suite du parcours',k,'introduce')
   const urgent=recent.length&&s.turns-s.lastRepair>=4
   for(const f of urgent?[...recent.sort(compare),...due]:due){
-    const t=pick(s,b,f.k,day,{solo:policy==='solo'})
+    const short=policy==='economy'&&f.transfers&&f.hits%3!==0&&pressure>=1
+    const t=short&&available(b,first(b,f.k))?first(b,f.k):pick(s,b,f.k,day,{solo:policy==='solo'})
     if(!t)continue
     const reason=urgent&&recent.includes(f)?'reprendre après une difficulté':
       productive(t)&&fresh(s,t)?'réutiliser sans aide':'rappel arrivé à échéance'

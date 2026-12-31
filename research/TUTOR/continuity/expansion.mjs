@@ -35,7 +35,7 @@ for(const links of ['catalog','inferred','missing']){
     const t=b.tasks.get(p.task)
     const r=submit(s,b,p.id,observe(t,t.model))
     const family=t.format==='production'?'mise en situation':t.format==='reply'?t.context:t.format
-    const output=[t.opening,t.cue].filter(Boolean).join(' — ')
+    const output=[t.opening,t.format==='recall'?'Rappel sans modèle · '+t.cue:t.cue].filter(Boolean).join(' — ')
     if(t.format==='production'||t.format==='reply')m.contexts++
     if(r.credit.includes(k))m.served++
     if(r.travel.includes(k))m.traveled++
