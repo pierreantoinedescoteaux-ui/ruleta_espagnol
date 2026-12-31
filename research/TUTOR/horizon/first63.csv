@@ -1,0 +1,5 @@
+stage,seed,profile,world,policy,budget,initial,pool,pairable,turns,new,acquired,untried,due,served,pending,prompt,miss,wait,first,replies,multi,pairs,columns,opportunities,changed,novelKeys,independent,loops,help,noNew,activeTopics,minutesPerMonth,secondsPer100,bytes,clockDrift,delayedProbe,evidenced,buildMs,reloadMs,p95ms,p99ms,rssMiB
+63,170293,typed,spacing,protected,turns,0,2550,1173,2160,332,329,3,1482,1335,147,35,35,8/18/31/46,2/7/18/39,562,103,0,95,197,183,111,1426,13,789,0,22,96.81,2444,1139160,0,,,535.3,21,0.235,0.44,165.2
+63,170293,typed,spacing,guided,turns,0,2550,1173,2160,391,390,1,1800,1667,133,27,27,3/18/25/36,2/3/17/27,591,135,71,124,310,296,154,1646,13,568,0,23,103.62,2266.3,1169009,0,,,535.3,21.5,1.433,3.326,247.6
+63,170293,typedLate,spacing,protected,turns,2450,2550,1173,2160,100,100,0,4191,1750,2441,61,62,75/123/128/178,1/4/46/105,1012,98,0,95,258,247,192,1828,8,357,0,56,121.17,2386.4,2016743,0,,,535.3,42.2,2.175,3.399,278.4
+63,170293,typedLate,spacing,guided,turns,2450,2550,1173,2160,100,100,0,4701,2302,2399,16,16,66/106/110/178,1/3/88/95,808,95,391,88,313,297,223,1942,6,213,0,58,122.48,2270.4,2071684,0,,,535.3,28.7,1.821,2.698,303.8

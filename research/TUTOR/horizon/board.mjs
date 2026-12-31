@@ -30,7 +30,7 @@ export function prepare(bank){
 export function picture(board,k,other){
   const x=board.nouns.get(k),y=board.nouns.get(other)
   if(!x||!y||x.topics.some(t=>y.topics.includes(t)))return
-  const cue='Je me souviens de ces deux détails. '+x.fr+' et '+y.fr+'.'
+  const cue='Cite deux détails de mémoire · '+x.fr+' et '+y.fr+'.'
   const opening='¿Qué dos detalles recuerdas del dibujo?'
   const shown=board.bank.exposed(cue+' '+opening)
   if([k,other].some(z=>shown.includes(z)))return
@@ -46,14 +46,16 @@ const rested=(s,k,day)=>free(s,k,day)&&day-s.memory[k].lastDay>=7
 export function choose(board,s,day,{pair=true,links}={}){
   const {bank,nouns}=board
   const f=s.follow
-  if(s.focus||s.resume)return next(bank,s,day,{links})
+  if(s.focus)return next(bank,s,day,{links})
   if(f?.other&&f.context==='dibujo'&&['return','clarify'].includes(f.kind)){
     const q=picture(board,f.key,f.other)
     if(q)return decorate(q,'return','Reviens aux deux détails.')
+    // If a topic was removed, never reinterpret this address as a column.
+    return next(bank,{...s,follow:undefined},day,{links})
   }
   // An introduction is already displayed in full. Same-day shadowing can
   // be chosen, but avoid spending half the budget making copies.
-  if(f&&f.kind!=='fade')return next(bank,s,day,{links})
+  if(s.resume||f&&f.kind!=='fade')return next(bank,s,day,{links})
   let fresh,first,old,repair,change
   const pool=[]
   for(const [i,k] of bank.path.entries()){

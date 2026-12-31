@@ -1,3 +1,4 @@
+import {guarded} from "./display.mjs"
 // One route for practice and replay. Render the public prompt only. The
 // caller supplies dates, unique event ids and synthetic storage.
 import {choose,prepare} from './board.mjs'
@@ -22,6 +23,7 @@ export function read(index,q,text,help=[]){
 }
 
 export function session(bank,json){
+  bank=guarded(bank)
   const board=prepare(bank),index=indexAnswers(bank)
   const data=json?JSON.parse(json):{}
   let s=json?restore(data.state):start(),day=data.day??1,help=data.help??[]

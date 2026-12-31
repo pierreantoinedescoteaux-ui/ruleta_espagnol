@@ -1,3 +1,4 @@
+import {guarded} from "./display.mjs"
 import {route,read} from "./continue.mjs"
 // Controlled attention experiment. Policy cannot inspect the outcome model.
 // Usage: node replay.mjs STAGE SEED [quick|full] [absolute fsrs folder]
@@ -13,7 +14,7 @@ import assert from 'node:assert/strict'
 process.env.TZ='UTC'
 const [stage,seedArg,mode,dir]=process.argv.slice(2)
 const seed=Number(seedArg),cards=catalog(stage),at=performance.now()
-const bank=course(cards),board=prepare(bank),reader=indexAnswers(bank)
+const bank=guarded(course(cards)),board=prepare(bank),reader=indexAnswers(bank)
 const build=performance.now()-at
 const fsrs=dir?await fsrsClock(dir):null
 const {path,byKey}=bank

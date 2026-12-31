@@ -6,6 +6,10 @@ import {extend} from '../extend.mjs'
 import {session} from './continue.mjs'
 
 const [file,stage='63',additional]=process.argv.slice(2)
+if(file?.startsWith('-')){
+  console.log('node research/TUTOR/horizon/play.mjs [nouveau-profil-fictif.json] [63] [ajouts.jsonl]')
+  process.exit(file==='--help'?0:1)
+}
 const cards=catalog(stage)
 const bank=additional?extend(cards,readFileSync(additional,'utf8')).bank:course(cards)
 const raw=file&&existsSync(file)?JSON.parse(readFileSync(file,'utf8')):{}
