@@ -1,0 +1,4 @@
+{"v":2,"kind":"relation","id":"example-wear","key":"[\"las botas\",\"les bottes\"]","relation":"wearable","value":true,"basis":"fixture","source":"synthetic","confidence":null}
+{"v":2,"kind":"task","id":"example-boots","keys":["[\"las botas\",\"les bottes\"]"],"skills":["plan.ir-a","pronominal.ponerse"],"context":"leaving-home","mode":"reply","opening":"¿Qué vas a ponerte?","cue":"Je vais mettre les bottes.","supplied":["ponerse"],"basis":"fixture"}
+{"v":2,"kind":"observation","id":"example-answer","task":"example-boots","message":"met","help":[],"evidence":{"plan.ir-a":"bypassed","pronominal.ponerse":"shown"},"answer":"Me pondré las botas.","basis":"fixture"}
+{"v":2,"kind":"next","id":"example-follow-up","observation":"example-answer","scope":"guided","skill":"plan.ir-a","mode":"production","reason":"Check the plan construction later in a different situation. The reply already communicated the plan.","basis":"fixture"}
