@@ -1,0 +1,372 @@
+{
+  "history": "Scripted mixed answers, no persistence or learning estimate",
+  "rounds": [
+    [
+      "comimos arepas.",
+      "comimos en casa."
+    ],
+    [
+      "comimos un mango en el mercado",
+      "comimos una mandarina antes de correr"
+    ],
+    [
+      "comimos una sandía en el parque",
+      "comimos una papaya ayer"
+    ]
+  ],
+  "trajectory": [
+    {
+      "day": 1,
+      "kind": "teach",
+      "title": "Poser ou enfiler ?"
+    },
+    {
+      "id": "p5",
+      "day": 1,
+      "kind": "gap",
+      "cue": "demain, tu vas mettre la veste rouge",
+      "opening": null,
+      "supplied": {
+        "gap": "mañana ___ vas a poner la chaqueta roja",
+        "answer": "te",
+        "options": [
+          "me",
+          "te",
+          "nos"
+        ]
+      },
+      "syntheticAnswer": "me",
+      "observed": {
+        "attempt": "guide-p5",
+        "day": 1,
+        "context": "Départ pour Bogotá",
+        "exercise": "gap",
+        "skill": "reflexive:person",
+        "help": false,
+        "message": "?",
+        "grammar": "?",
+        "target": "n",
+        "independent": false,
+        "next": "comparer les formes"
+      }
+    },
+    {
+      "id": "p4",
+      "day": 1,
+      "kind": "gap",
+      "cue": "aujourd’hui, nous allons essayer les chaussures rouges",
+      "opening": null,
+      "supplied": {
+        "gap": "hoy ___ vamos a probar los zapatos rojos",
+        "answer": "nos",
+        "options": [
+          "me",
+          "te",
+          "nos"
+        ]
+      },
+      "syntheticAnswer": "nos",
+      "observed": {
+        "attempt": "guide-p4",
+        "day": 1,
+        "context": "Essayage en groupe",
+        "exercise": "gap",
+        "skill": "reflexive:person",
+        "help": false,
+        "message": "?",
+        "grammar": "?",
+        "target": "y",
+        "independent": false,
+        "next": "passer au contraste suivant"
+      }
+    },
+    {
+      "id": "p3",
+      "day": 1,
+      "kind": "full",
+      "cue": "s’il pleut, je vais mettre la robe blanche",
+      "opening": null,
+      "supplied": [],
+      "syntheticAnswer": "si llueve me voy a poner el vestido blanco",
+      "observed": {
+        "attempt": "guide-p3",
+        "day": 1,
+        "context": "Mariage sous la pluie",
+        "exercise": "full",
+        "skill": "reflexive",
+        "help": false,
+        "message": "y",
+        "grammar": "y",
+        "target": "y",
+        "independent": true,
+        "next": "changer de situation"
+      }
+    },
+    {
+      "id": "p1",
+      "day": 1,
+      "kind": "reply",
+      "cue": "je vais mettre les bottes",
+      "opening": "¿Qué vas a ponerte?",
+      "supplied": [],
+      "syntheticAnswer": "Voy a poner las botas.",
+      "observed": {
+        "attempt": "guide-p1",
+        "day": 1,
+        "context": "Avant la randonnée",
+        "exercise": "reply",
+        "skill": "reflexive",
+        "help": false,
+        "message": "?",
+        "grammar": "?",
+        "target": "?",
+        "independent": false,
+        "next": "vérifier le sens et le pronom"
+      }
+    },
+    {
+      "day": 1,
+      "kind": "teach",
+      "title": "Qu’est-ce qui plaît ?"
+    },
+    {
+      "id": "g2",
+      "day": 1,
+      "kind": "gap",
+      "cue": "j’aime les livres",
+      "opening": null,
+      "supplied": {
+        "gap": "me ___ los libros",
+        "answer": "gustan",
+        "options": [
+          "gusta",
+          "gustan",
+          "gustó",
+          "gustaron"
+        ]
+      },
+      "syntheticAnswer": "gustan",
+      "observed": {
+        "attempt": "guide-g2",
+        "day": 1,
+        "context": "Club de lecture",
+        "exercise": "gap",
+        "skill": "gustar-number",
+        "help": false,
+        "message": "?",
+        "grammar": "?",
+        "target": "y",
+        "independent": false,
+        "next": "passer au contraste suivant"
+      }
+    },
+    {
+      "id": "g4",
+      "day": 1,
+      "kind": "gap",
+      "cue": "hier, tu as aimé le film",
+      "opening": null,
+      "supplied": {
+        "gap": "ayer te ___ la película",
+        "answer": "gustó",
+        "options": [
+          "gusta",
+          "gustan",
+          "gustó",
+          "gustaron"
+        ]
+      },
+      "syntheticAnswer": "gustó",
+      "observed": {
+        "attempt": "guide-g4",
+        "day": 1,
+        "context": "Discussion après la séance",
+        "exercise": "gap",
+        "skill": "gustar-past",
+        "help": false,
+        "message": "?",
+        "grammar": "?",
+        "target": "y",
+        "independent": false,
+        "next": "passer au contraste suivant"
+      }
+    },
+    {
+      "id": "g1",
+      "day": 1,
+      "kind": "gap",
+      "cue": "j’aime la salsa",
+      "opening": null,
+      "supplied": {
+        "gap": "me ___ la salsa",
+        "answer": "gusta",
+        "options": [
+          "gusta",
+          "gustan",
+          "gustó",
+          "gustaron"
+        ]
+      },
+      "syntheticAnswer": "gusta",
+      "observed": {
+        "attempt": "guide-g1",
+        "day": 1,
+        "context": "Goûts musicaux",
+        "exercise": "gap",
+        "skill": "gustar-number",
+        "help": false,
+        "message": "?",
+        "grammar": "?",
+        "target": "y",
+        "independent": false,
+        "next": "passer au contraste suivant"
+      }
+    },
+    {
+      "id": "g3",
+      "day": 1,
+      "kind": "gap",
+      "cue": "hier, nous avons aimé les concerts",
+      "opening": null,
+      "supplied": {
+        "gap": "ayer nos ___ los conciertos",
+        "answer": "gustaron",
+        "options": [
+          "gusta",
+          "gustan",
+          "gustó",
+          "gustaron"
+        ]
+      },
+      "syntheticAnswer": "gustaron",
+      "observed": {
+        "attempt": "guide-g3",
+        "day": 1,
+        "context": "Au retour du festival",
+        "exercise": "gap",
+        "skill": "gustar-past",
+        "help": false,
+        "message": "?",
+        "grammar": "?",
+        "target": "y",
+        "independent": false,
+        "next": "passer au contraste suivant"
+      }
+    },
+    {
+      "id": "c5",
+      "day": 4,
+      "kind": "full",
+      "cue": "aujourd’hui, nous allons mettre les chaussettes noires parce que nous les aimons bien",
+      "opening": null,
+      "supplied": [],
+      "syntheticAnswer": "hoy nos vamos a poner las medias negras porque nos gustan",
+      "observed": {
+        "attempt": "guide-c5",
+        "day": 4,
+        "context": "Répétition de danse",
+        "exercise": "full",
+        "skill": "reflexive",
+        "help": false,
+        "message": "y",
+        "grammar": "y",
+        "target": "y",
+        "independent": true,
+        "next": "changer de situation"
+      }
+    },
+    {
+      "id": "c1",
+      "day": 4,
+      "kind": "reply",
+      "cue": "s’il fait froid, je vais mettre le manteau noir parce que je l’aime bien",
+      "opening": "¿Qué vas a ponerte si hace frío?",
+      "supplied": [],
+      "syntheticAnswer": "Quizá use otra cosa.",
+      "observed": {
+        "attempt": "guide-c1",
+        "day": 4,
+        "context": "Il va faire froid",
+        "exercise": "reply",
+        "skill": "reflexive",
+        "help": false,
+        "message": "?",
+        "grammar": "?",
+        "target": "?",
+        "independent": false,
+        "next": "demander une précision"
+      }
+    },
+    {
+      "day": 4,
+      "kind": "teach",
+      "title": "Depuis combien de temps ?"
+    },
+    {
+      "id": "d1",
+      "day": 4,
+      "kind": "reply",
+      "cue": "je cours depuis trois mois",
+      "opening": "¿Desde cuándo corres?",
+      "supplied": [],
+      "syntheticAnswer": "Llevo tres meses corriendo.",
+      "observed": {
+        "attempt": "guide-d1",
+        "day": 4,
+        "context": "Club de course",
+        "exercise": "reply",
+        "skill": "duration",
+        "help": false,
+        "message": "y",
+        "grammar": "y",
+        "target": "n",
+        "independent": false,
+        "next": "réessayer la tournure ailleurs"
+      }
+    },
+    {
+      "id": "d2",
+      "day": 4,
+      "kind": "full",
+      "cue": "nous nous entraînons depuis deux ans",
+      "opening": null,
+      "supplied": [],
+      "syntheticAnswer": "entrenamos desde hace dos años",
+      "observed": {
+        "attempt": "guide-d2",
+        "day": 4,
+        "context": "Préparation du marathon",
+        "exercise": "full",
+        "skill": "duration",
+        "help": true,
+        "message": "y",
+        "grammar": "y",
+        "target": "y",
+        "independent": false,
+        "next": "revoir sans aide"
+      }
+    },
+    {
+      "id": "d7",
+      "day": 8,
+      "kind": "full",
+      "cue": "je chante depuis deux mois",
+      "opening": null,
+      "supplied": [],
+      "syntheticAnswer": "canto desde hace dos meses",
+      "observed": {
+        "attempt": "guide-d7",
+        "day": 8,
+        "context": "Groupe de musique",
+        "exercise": "full",
+        "skill": "duration",
+        "help": false,
+        "message": "y",
+        "grammar": "y",
+        "target": "y",
+        "independent": true,
+        "next": "changer de situation"
+      }
+    }
+  ]
+}

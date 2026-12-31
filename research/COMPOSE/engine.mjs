@@ -83,7 +83,7 @@ function plan(row,p) {
     fr:cue(time,words(p.go,action,item.fr,fr)),models,bypass:forms([future]),
     // A perfectly possible transitive use of poner is not a proved grammar mistake.
     clarify:personal?forms([go]):[],badAgreement:[],
-    contrast:personal?{gap:words('___',go,item.es,es),answer:p.pronoun,options:['me','te','nos']}:null};
+    contrast:personal?{gap:words(time==='-'?'':time,'___',go,item.es,es),answer:p.pronoun,options:['me','te','nos']}:null};
 }
 function preference(row,p) {
   const {verb,argument,time}=row, item=gloss(argument);

@@ -1,0 +1,100 @@
+{
+  "goal": "COMPOSE",
+  "unit": "Vêtements et boutiques",
+  "target": "reflexive",
+  "context": "Avant la randonnée",
+  "supplied": {
+    "opening": "¿Qué vas a ponerte?",
+    "cue": "je vais mettre les bottes",
+    "help": false
+  },
+  "expected": {
+    "actor": "yo",
+    "action": "ponerse",
+    "object": "las botas"
+  },
+  "accepted": [
+    "me voy a poner las botas",
+    "yo me voy a poner las botas",
+    "voy a ponerme las botas",
+    "yo voy a ponerme las botas"
+  ],
+  "communicationOnly": [
+    "me pondré las botas",
+    "yo me pondré las botas"
+  ],
+  "observations": [
+    {
+      "synthetic": "Me voy a poner las botas",
+      "message": "y",
+      "grammar": "y",
+      "target": "y",
+      "independent": true,
+      "next": "changer de situation"
+    },
+    {
+      "synthetic": "Voy a ponerme las botas",
+      "message": "y",
+      "grammar": "y",
+      "target": "y",
+      "independent": true,
+      "next": "changer de situation"
+    },
+    {
+      "synthetic": "Me pondré las botas",
+      "message": "y",
+      "grammar": "y",
+      "target": "n",
+      "independent": false,
+      "next": "réessayer la tournure ailleurs"
+    },
+    {
+      "synthetic": "Voy a poner las botas",
+      "message": "?",
+      "grammar": "?",
+      "target": "?",
+      "independent": false,
+      "next": "vérifier le sens et le pronom"
+    },
+    {
+      "synthetic": "Te vas a poner las botas",
+      "message": "n",
+      "grammar": "y",
+      "target": "n",
+      "independent": false,
+      "next": "vérifier qui agit"
+    },
+    {
+      "synthetic": "Tal vez salga en sandalias",
+      "message": "?",
+      "grammar": "?",
+      "target": "?",
+      "independent": false,
+      "next": "demander une précision"
+    }
+  ],
+  "later": {
+    "id": "c5",
+    "day": 4,
+    "kind": "full",
+    "cue": "aujourd’hui, nous allons mettre les chaussettes noires parce que nous les aimons bien",
+    "opening": null,
+    "supplied": [],
+    "syntheticAnswer": "hoy nos vamos a poner las medias negras porque nos gustan",
+    "observed": {
+      "attempt": "guide-c5",
+      "day": 4,
+      "context": "Répétition de danse",
+      "exercise": "full",
+      "skill": "reflexive",
+      "help": false,
+      "message": "y",
+      "grammar": "y",
+      "target": "y",
+      "independent": true,
+      "next": "changer de situation"
+    }
+  },
+  "actualRetention": null,
+  "liveCredit": null
+}

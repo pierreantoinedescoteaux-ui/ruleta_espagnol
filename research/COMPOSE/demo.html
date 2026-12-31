@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Ruleta · Atelier de phrases</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4e9;color:#163b36;font:17px/1.45 system-ui,sans-serif}
+main{width:min(100% - 28px,590px);margin:0 auto;padding:24px 0}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin:0 4px 16px}
+.brand{font:bold 26px Georgia;letter-spacing:-1px}
+small,footer{color:#496562;font-size:.84rem}
+button,textarea{color:inherit;font:inherit;border:1px solid #b1c9bb;border-radius:12px;background:white;padding:10px 13px;min-height:46px}
+button{font-weight:650;cursor:pointer}
+button:hover{border-color:#17544b}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #da6924;outline-offset:2px}
+header button{font-size:.87rem;background:transparent}
+article{background:#fffefa;border:1px solid #dbdbca;padding:clamp(17px,5vw,28px);border-radius:21px;box-shadow:0 4px 0 #e5e3d5}
+h1{font:bold clamp(1.65rem,6vw,2.1rem)/1.12 Georgia;margin:14px 0 12px;letter-spacing:-.03em}
+p{margin:10px 0}
+.tag{color:#925022;font-weight:700;font-size:.81rem;text-transform:uppercase;letter-spacing:.055em}
+.strip{height:5px;display:flex;gap:4px;margin:0 6px 12px}
+.strip i{flex:1;background:#d7ded0;border-radius:4px}
+.strip .on{background:#258474}
+.box,.feedback{background:#edf3ea;padding:12px 15px;border-radius:14px;margin:13px 0}
+.box small{display:block;margin-top:3px}
+.feedback{background:#fff0ce}
+.main{background:#14574d;color:white;border-color:#14574d}
+button.wide,textarea{display:block;width:100%;margin-top:12px}
+textarea{resize:vertical;min-height:94px;line-height:1.4}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+nav{flex-wrap:wrap;margin-top:15px}
+nav>*{flex:1 0 auto}
+.partner{background:#dceee9;border-radius:17px 17px 17px 3px;display:inline-block;padding:10px 15px;margin-top:4px}
+footer{padding:15px 5px}
+summary{padding:14px 0;cursor:pointer;font-weight:600}
+summary+div{border-top:1px solid #bbcebf}
+li{margin:7px 0}
+button[disabled]{cursor:default;background:#eee;color:#6a7672}
+</style>
+<main>
+<header><span class="brand">Ruleta · Atelier</span><button id="switch"></button></header>
+<div class="strip" aria-hidden="true"></div>
+<article id="card" aria-live="polite"></article>
+<footer>Essai hors ligne · Jours simulés · Aucune note enregistrée.
+<details><summary>Voir le parcours et les observations</summary><div id="record"></div></details>
+<button id="reset">Recommencer la simulation</button>
+</footer>
+</main>
+<script>
+const bank={"course":{"p5":{"id":"p5","context":"Départ pour Bogotá","person":"tu","verb":"ponerse","argument":"la chaqueta","modifier":"rojo","time":"mañana","opening":"","reason":"","skill":"reflexive","fr":"demain, tu vas mettre la veste rouge","models":["mañana te vas a poner la chaqueta roja","te vas a poner la chaqueta roja mañana","mañana tú te vas a poner la chaqueta roja","tú te vas a poner la chaqueta roja mañana","mañana vas a ponerte la chaqueta roja","vas a ponerte la chaqueta roja mañana","mañana tú vas a ponerte la chaqueta roja","tú vas a ponerte la chaqueta roja mañana","te vas a poner mañana la chaqueta roja","vas a ponerte mañana la chaqueta roja","tú te vas a poner mañana la chaqueta roja","tú vas a ponerte mañana la chaqueta roja"],"bypass":["mañana te pondrás la chaqueta roja","te pondrás la chaqueta roja mañana","mañana tú te pondrás la chaqueta roja","tú te pondrás la chaqueta roja mañana"],"clarify":["mañana vas a poner la chaqueta roja","vas a poner la chaqueta roja mañana","mañana tú vas a poner la chaqueta roja","tú vas a poner la chaqueta roja mañana"],"badAgreement":[],"contrast":{"gap":"mañana ___ vas a poner la chaqueta roja","answer":"te","options":["me","te","nos"]},"changed":["mañana me voy a poner la chaqueta roja","me voy a poner la chaqueta roja mañana","mañana yo me voy a poner la chaqueta roja","yo me voy a poner la chaqueta roja mañana","mañana voy a ponerme la chaqueta roja","voy a ponerme la chaqueta roja mañana","mañana yo voy a ponerme la chaqueta roja","yo voy a ponerme la chaqueta roja mañana","me voy a poner mañana la chaqueta roja","voy a ponerme mañana la chaqueta roja","yo me voy a poner mañana la chaqueta roja","yo voy a ponerme mañana la chaqueta roja","mañana nos vamos a poner la chaqueta roja","nos vamos a poner la chaqueta roja mañana","mañana nosotros nos vamos a poner la chaqueta roja","nosotros nos vamos a poner la chaqueta roja mañana","mañana nosotras nos vamos a poner la chaqueta roja","nosotras nos vamos a poner la chaqueta roja mañana","mañana vamos a ponernos la chaqueta roja","vamos a ponernos la chaqueta roja mañana","mañana nosotros vamos a ponernos la chaqueta roja","nosotros vamos a ponernos la chaqueta roja mañana","mañana nosotras vamos a ponernos la chaqueta roja","nosotras vamos a ponernos la chaqueta roja mañana","nos vamos a poner mañana la chaqueta roja","vamos a ponernos mañana la chaqueta roja","nosotros nos vamos a poner mañana la chaqueta roja","nosotros vamos a ponernos mañana la chaqueta roja","nosotras nos vamos a poner mañana la chaqueta roja","nosotras vamos a ponernos mañana la chaqueta roja"]},"p4":{"id":"p4","context":"Essayage en groupe","person":"nous","verb":"probarse","argument":"los zapatos","modifier":"rojo","time":"hoy","opening":"","reason":"","skill":"reflexive","fr":"aujourd’hui, nous allons essayer les chaussures rouges","models":["hoy nos vamos a probar los zapatos rojos","nos vamos a probar los zapatos rojos hoy","hoy nosotros nos vamos a probar los zapatos rojos","nosotros nos vamos a probar los zapatos rojos hoy","hoy nosotras nos vamos a probar los zapatos rojos","nosotras nos vamos a probar los zapatos rojos hoy","hoy vamos a probarnos los zapatos rojos","vamos a probarnos los zapatos rojos hoy","hoy nosotros vamos a probarnos los zapatos rojos","nosotros vamos a probarnos los zapatos rojos hoy","hoy nosotras vamos a probarnos los zapatos rojos","nosotras vamos a probarnos los zapatos rojos hoy","nos vamos a probar hoy los zapatos rojos","vamos a probarnos hoy los zapatos rojos","nosotros nos vamos a probar hoy los zapatos rojos","nosotros vamos a probarnos hoy los zapatos rojos","nosotras nos vamos a probar hoy los zapatos rojos","nosotras vamos a probarnos hoy los zapatos rojos"],"bypass":["hoy nos probaremos los zapatos rojos","nos probaremos los zapatos rojos hoy","hoy nosotros nos probaremos los zapatos rojos","nosotros nos probaremos los zapatos rojos hoy","hoy nosotras nos probaremos los zapatos rojos","nosotras nos probaremos los zapatos rojos hoy"],"clarify":["hoy vamos a probar los zapatos rojos","vamos a probar los zapatos rojos hoy","hoy nosotros vamos a probar los zapatos rojos","nosotros vamos a probar los zapatos rojos hoy","hoy nosotras vamos a probar los zapatos rojos","nosotras vamos a probar los zapatos rojos hoy"],"badAgreement":[],"contrast":{"gap":"hoy ___ vamos a probar los zapatos rojos","answer":"nos","options":["me","te","nos"]},"changed":["hoy me voy a probar los zapatos rojos","me voy a probar los zapatos rojos hoy","hoy yo me voy a probar los zapatos rojos","yo me voy a probar los zapatos rojos hoy","hoy voy a probarme los zapatos rojos","voy a probarme los zapatos rojos hoy","hoy yo voy a probarme los zapatos rojos","yo voy a probarme los zapatos rojos hoy","me voy a probar hoy los zapatos rojos","voy a probarme hoy los zapatos rojos","yo me voy a probar hoy los zapatos rojos","yo voy a probarme hoy los zapatos rojos","hoy te vas a probar los zapatos rojos","te vas a probar los zapatos rojos hoy","hoy tú te vas a probar los zapatos rojos","tú te vas a probar los zapatos rojos hoy","hoy vas a probarte los zapatos rojos","vas a probarte los zapatos rojos hoy","hoy tú vas a probarte los zapatos rojos","tú vas a probarte los zapatos rojos hoy","te vas a probar hoy los zapatos rojos","vas a probarte hoy los zapatos rojos","tú te vas a probar hoy los zapatos rojos","tú vas a probarte hoy los zapatos rojos"]},"p3":{"id":"p3","context":"Mariage sous la pluie","person":"je","verb":"ponerse","argument":"el vestido","modifier":"blanco","time":"si llueve","opening":"¿Y si llueve?","reason":"","skill":"reflexive","fr":"s’il pleut, je vais mettre la robe blanche","models":["si llueve me voy a poner el vestido blanco","me voy a poner el vestido blanco si llueve","si llueve yo me voy a poner el vestido blanco","yo me voy a poner el vestido blanco si llueve","si llueve voy a ponerme el vestido blanco","voy a ponerme el vestido blanco si llueve","si llueve yo voy a ponerme el vestido blanco","yo voy a ponerme el vestido blanco si llueve"],"bypass":["si llueve me pondré el vestido blanco","me pondré el vestido blanco si llueve","si llueve yo me pondré el vestido blanco","yo me pondré el vestido blanco si llueve"],"clarify":["si llueve voy a poner el vestido blanco","voy a poner el vestido blanco si llueve","si llueve yo voy a poner el vestido blanco","yo voy a poner el vestido blanco si llueve"],"badAgreement":[],"contrast":{"gap":"si llueve ___ voy a poner el vestido blanco","answer":"me","options":["me","te","nos"]},"changed":["si llueve te vas a poner el vestido blanco","te vas a poner el vestido blanco si llueve","si llueve tú te vas a poner el vestido blanco","tú te vas a poner el vestido blanco si llueve","si llueve vas a ponerte el vestido blanco","vas a ponerte el vestido blanco si llueve","si llueve tú vas a ponerte el vestido blanco","tú vas a ponerte el vestido blanco si llueve","si llueve nos vamos a poner el vestido blanco","nos vamos a poner el vestido blanco si llueve","si llueve nosotros nos vamos a poner el vestido blanco","nosotros nos vamos a poner el vestido blanco si llueve","si llueve nosotras nos vamos a poner el vestido blanco","nosotras nos vamos a poner el vestido blanco si llueve","si llueve vamos a ponernos el vestido blanco","vamos a ponernos el vestido blanco si llueve","si llueve nosotros vamos a ponernos el vestido blanco","nosotros vamos a ponernos el vestido blanco si llueve","si llueve nosotras vamos a ponernos el vestido blanco","nosotras vamos a ponernos el vestido blanco si llueve"]},"p1":{"id":"p1","context":"Avant la randonnée","person":"je","verb":"ponerse","argument":"las botas","modifier":"-","time":"-","opening":"¿Qué vas a ponerte?","reason":"","skill":"reflexive","fr":"je vais mettre les bottes","models":["me voy a poner las botas","yo me voy a poner las botas","voy a ponerme las botas","yo voy a ponerme las botas"],"bypass":["me pondré las botas","yo me pondré las botas"],"clarify":["voy a poner las botas","yo voy a poner las botas"],"badAgreement":[],"contrast":{"gap":"___ voy a poner las botas","answer":"me","options":["me","te","nos"]},"changed":["te vas a poner las botas","tú te vas a poner las botas","vas a ponerte las botas","tú vas a ponerte las botas","nos vamos a poner las botas","nosotros nos vamos a poner las botas","nosotras nos vamos a poner las botas","vamos a ponernos las botas","nosotros vamos a ponernos las botas","nosotras vamos a ponernos las botas"]},"g2":{"id":"g2","context":"Club de lecture","person":"je","verb":"gustar","argument":"los libros","modifier":"-","time":"present","opening":"","reason":"","skill":"gustar-number","fr":"j’aime les livres","models":["me gustan los libros","a mí me gustan los libros","los libros me gustan","a mí sí me gustan los libros","me gustan los libros mucho","los libros me gustan mucho"],"bypass":[],"clarify":[],"badAgreement":["me gusta los libros","a mí me gusta los libros","los libros me gusta","a mí sí me gusta los libros","me gusta los libros mucho","los libros me gusta mucho"],"contrast":{"gap":"me ___ los libros","answer":"gustan","options":["gusta","gustan","gustó","gustaron"]},"changed":["te gustan los libros","a ti te gustan los libros","los libros te gustan","a ti sí te gustan los libros","te gustan los libros mucho","los libros te gustan mucho","nos gustan los libros","a nosotros nos gustan los libros","los libros nos gustan","a nosotros sí nos gustan los libros","nos gustan los libros mucho","los libros nos gustan mucho"]},"g4":{"id":"g4","context":"Discussion après la séance","person":"tu","verb":"gustar","argument":"la película","modifier":"-","time":"ayer","opening":"","reason":"","skill":"gustar-past","fr":"hier, tu as aimé le film","models":["ayer te gustó la película","te gustó la película ayer","ayer a ti te gustó la película","a ti te gustó la película ayer","ayer la película te gustó","la película te gustó ayer","ayer a ti sí te gustó la película","a ti sí te gustó la película ayer","ayer te gustó la película mucho","te gustó la película mucho ayer","ayer la película te gustó mucho","la película te gustó mucho ayer"],"bypass":[],"clarify":[],"badAgreement":["ayer te gustaron la película","te gustaron la película ayer","ayer a ti te gustaron la película","a ti te gustaron la película ayer","ayer la película te gustaron","la película te gustaron ayer","ayer a ti sí te gustaron la película","a ti sí te gustaron la película ayer","ayer te gustaron la película mucho","te gustaron la película mucho ayer","ayer la película te gustaron mucho","la película te gustaron mucho ayer"],"contrast":{"gap":"ayer te ___ la película","answer":"gustó","options":["gusta","gustan","gustó","gustaron"]},"changed":["ayer me gustó la película","me gustó la película ayer","ayer a mí me gustó la película","a mí me gustó la película ayer","ayer la película me gustó","la película me gustó ayer","ayer a mí sí me gustó la película","a mí sí me gustó la película ayer","ayer me gustó la película mucho","me gustó la película mucho ayer","ayer la película me gustó mucho","la película me gustó mucho ayer","ayer nos gustó la película","nos gustó la película ayer","ayer a nosotros nos gustó la película","a nosotros nos gustó la película ayer","ayer la película nos gustó","la película nos gustó ayer","ayer a nosotros sí nos gustó la película","a nosotros sí nos gustó la película ayer","ayer nos gustó la película mucho","nos gustó la película mucho ayer","ayer la película nos gustó mucho","la película nos gustó mucho ayer"]},"g1":{"id":"g1","context":"Goûts musicaux","person":"je","verb":"gustar","argument":"la salsa","modifier":"-","time":"present","opening":"","reason":"","skill":"gustar-number","fr":"j’aime la salsa","models":["me gusta la salsa","a mí me gusta la salsa","la salsa me gusta","a mí sí me gusta la salsa","me gusta la salsa mucho","la salsa me gusta mucho"],"bypass":[],"clarify":[],"badAgreement":["me gustan la salsa","a mí me gustan la salsa","la salsa me gustan","a mí sí me gustan la salsa","me gustan la salsa mucho","la salsa me gustan mucho"],"contrast":{"gap":"me ___ la salsa","answer":"gusta","options":["gusta","gustan","gustó","gustaron"]},"changed":["te gusta la salsa","a ti te gusta la salsa","la salsa te gusta","a ti sí te gusta la salsa","te gusta la salsa mucho","la salsa te gusta mucho","nos gusta la salsa","a nosotros nos gusta la salsa","la salsa nos gusta","a nosotros sí nos gusta la salsa","nos gusta la salsa mucho","la salsa nos gusta mucho"]},"g3":{"id":"g3","context":"Au retour du festival","person":"nous","verb":"gustar","argument":"los conciertos","modifier":"-","time":"ayer","opening":"¿Qué les gustó ayer?","reason":"","skill":"gustar-past","fr":"hier, nous avons aimé les concerts","models":["ayer nos gustaron los conciertos","nos gustaron los conciertos ayer","ayer a nosotros nos gustaron los conciertos","a nosotros nos gustaron los conciertos ayer","ayer los conciertos nos gustaron","los conciertos nos gustaron ayer","ayer a nosotros sí nos gustaron los conciertos","a nosotros sí nos gustaron los conciertos ayer","ayer nos gustaron los conciertos mucho","nos gustaron los conciertos mucho ayer","ayer los conciertos nos gustaron mucho","los conciertos nos gustaron mucho ayer"],"bypass":[],"clarify":[],"badAgreement":["ayer nos gustó los conciertos","nos gustó los conciertos ayer","ayer a nosotros nos gustó los conciertos","a nosotros nos gustó los conciertos ayer","ayer los conciertos nos gustó","los conciertos nos gustó ayer","ayer a nosotros sí nos gustó los conciertos","a nosotros sí nos gustó los conciertos ayer","ayer nos gustó los conciertos mucho","nos gustó los conciertos mucho ayer","ayer los conciertos nos gustó mucho","los conciertos nos gustó mucho ayer"],"contrast":{"gap":"ayer nos ___ los conciertos","answer":"gustaron","options":["gusta","gustan","gustó","gustaron"]},"changed":["ayer me gustaron los conciertos","me gustaron los conciertos ayer","ayer a mí me gustaron los conciertos","a mí me gustaron los conciertos ayer","ayer los conciertos me gustaron","los conciertos me gustaron ayer","ayer a mí sí me gustaron los conciertos","a mí sí me gustaron los conciertos ayer","ayer me gustaron los conciertos mucho","me gustaron los conciertos mucho ayer","ayer los conciertos me gustaron mucho","los conciertos me gustaron mucho ayer","ayer te gustaron los conciertos","te gustaron los conciertos ayer","ayer a ti te gustaron los conciertos","a ti te gustaron los conciertos ayer","ayer los conciertos te gustaron","los conciertos te gustaron ayer","ayer a ti sí te gustaron los conciertos","a ti sí te gustaron los conciertos ayer","ayer te gustaron los conciertos mucho","te gustaron los conciertos mucho ayer","ayer los conciertos te gustaron mucho","los conciertos te gustaron mucho ayer"]},"c5":{"id":"c5","context":"Répétition de danse","person":"nous","verb":"ponerse","argument":"las medias","modifier":"negro","time":"hoy","opening":"¿Qué van a ponerse?","reason":"gustar","skill":"reflexive","fr":"aujourd’hui, nous allons mettre les chaussettes noires parce que nous les aimons bien","models":["hoy nos vamos a poner las medias negras porque nos gustan","nos vamos a poner las medias negras hoy porque nos gustan","hoy nosotros nos vamos a poner las medias negras porque nos gustan","nosotros nos vamos a poner las medias negras hoy porque nos gustan","hoy nosotras nos vamos a poner las medias negras porque nos gustan","nosotras nos vamos a poner las medias negras hoy porque nos gustan","hoy vamos a ponernos las medias negras porque nos gustan","vamos a ponernos las medias negras hoy porque nos gustan","hoy nosotros vamos a ponernos las medias negras porque nos gustan","nosotros vamos a ponernos las medias negras hoy porque nos gustan","hoy nosotras vamos a ponernos las medias negras porque nos gustan","nosotras vamos a ponernos las medias negras hoy porque nos gustan","nos vamos a poner hoy las medias negras porque nos gustan","vamos a ponernos hoy las medias negras porque nos gustan","nosotros nos vamos a poner hoy las medias negras porque nos gustan","nosotros vamos a ponernos hoy las medias negras porque nos gustan","nosotras nos vamos a poner hoy las medias negras porque nos gustan","nosotras vamos a ponernos hoy las medias negras porque nos gustan"],"bypass":["hoy nos pondremos las medias negras porque nos gustan","nos pondremos las medias negras hoy porque nos gustan","hoy nosotros nos pondremos las medias negras porque nos gustan","nosotros nos pondremos las medias negras hoy porque nos gustan","hoy nosotras nos pondremos las medias negras porque nos gustan","nosotras nos pondremos las medias negras hoy porque nos gustan"],"clarify":["hoy vamos a poner las medias negras porque nos gustan","vamos a poner las medias negras hoy porque nos gustan","hoy nosotros vamos a poner las medias negras porque nos gustan","nosotros vamos a poner las medias negras hoy porque nos gustan","hoy nosotras vamos a poner las medias negras porque nos gustan","nosotras vamos a poner las medias negras hoy porque nos gustan"],"badAgreement":[],"contrast":{"gap":"hoy ___ vamos a poner las medias negras porque nos gustan","answer":"nos","options":["me","te","nos"]},"changed":["hoy me voy a poner las medias negras porque me gustan","me voy a poner las medias negras hoy porque me gustan","hoy yo me voy a poner las medias negras porque me gustan","yo me voy a poner las medias negras hoy porque me gustan","hoy voy a ponerme las medias negras porque me gustan","voy a ponerme las medias negras hoy porque me gustan","hoy yo voy a ponerme las medias negras porque me gustan","yo voy a ponerme las medias negras hoy porque me gustan","me voy a poner hoy las medias negras porque me gustan","voy a ponerme hoy las medias negras porque me gustan","yo me voy a poner hoy las medias negras porque me gustan","yo voy a ponerme hoy las medias negras porque me gustan","hoy te vas a poner las medias negras porque te gustan","te vas a poner las medias negras hoy porque te gustan","hoy tú te vas a poner las medias negras porque te gustan","tú te vas a poner las medias negras hoy porque te gustan","hoy vas a ponerte las medias negras porque te gustan","vas a ponerte las medias negras hoy porque te gustan","hoy tú vas a ponerte las medias negras porque te gustan","tú vas a ponerte las medias negras hoy porque te gustan","te vas a poner hoy las medias negras porque te gustan","vas a ponerte hoy las medias negras porque te gustan","tú te vas a poner hoy las medias negras porque te gustan","tú vas a ponerte hoy las medias negras porque te gustan"]},"c1":{"id":"c1","context":"Il va faire froid","person":"je","verb":"ponerse","argument":"el abrigo","modifier":"negro","time":"si hace frío","opening":"¿Qué vas a ponerte si hace frío?","reason":"gustar","skill":"reflexive","fr":"s’il fait froid, je vais mettre le manteau noir parce que je l’aime bien","models":["si hace frío me voy a poner el abrigo negro porque me gusta","me voy a poner el abrigo negro si hace frío porque me gusta","si hace frío yo me voy a poner el abrigo negro porque me gusta","yo me voy a poner el abrigo negro si hace frío porque me gusta","si hace frío voy a ponerme el abrigo negro porque me gusta","voy a ponerme el abrigo negro si hace frío porque me gusta","si hace frío yo voy a ponerme el abrigo negro porque me gusta","yo voy a ponerme el abrigo negro si hace frío porque me gusta"],"bypass":["si hace frío me pondré el abrigo negro porque me gusta","me pondré el abrigo negro si hace frío porque me gusta","si hace frío yo me pondré el abrigo negro porque me gusta","yo me pondré el abrigo negro si hace frío porque me gusta"],"clarify":["si hace frío voy a poner el abrigo negro porque me gusta","voy a poner el abrigo negro si hace frío porque me gusta","si hace frío yo voy a poner el abrigo negro porque me gusta","yo voy a poner el abrigo negro si hace frío porque me gusta"],"badAgreement":[],"contrast":{"gap":"si hace frío ___ voy a poner el abrigo negro porque me gusta","answer":"me","options":["me","te","nos"]},"changed":["si hace frío te vas a poner el abrigo negro porque te gusta","te vas a poner el abrigo negro si hace frío porque te gusta","si hace frío tú te vas a poner el abrigo negro porque te gusta","tú te vas a poner el abrigo negro si hace frío porque te gusta","si hace frío vas a ponerte el abrigo negro porque te gusta","vas a ponerte el abrigo negro si hace frío porque te gusta","si hace frío tú vas a ponerte el abrigo negro porque te gusta","tú vas a ponerte el abrigo negro si hace frío porque te gusta","si hace frío nos vamos a poner el abrigo negro porque nos gusta","nos vamos a poner el abrigo negro si hace frío porque nos gusta","si hace frío nosotros nos vamos a poner el abrigo negro porque nos gusta","nosotros nos vamos a poner el abrigo negro si hace frío porque nos gusta","si hace frío nosotras nos vamos a poner el abrigo negro porque nos gusta","nosotras nos vamos a poner el abrigo negro si hace frío porque nos gusta","si hace frío vamos a ponernos el abrigo negro porque nos gusta","vamos a ponernos el abrigo negro si hace frío porque nos gusta","si hace frío nosotros vamos a ponernos el abrigo negro porque nos gusta","nosotros vamos a ponernos el abrigo negro si hace frío porque nos gusta","si hace frío nosotras vamos a ponernos el abrigo negro porque nos gusta","nosotras vamos a ponernos el abrigo negro si hace frío porque nos gusta"]},"d1":{"id":"d1","context":"Club de course","person":"je","verb":"correr","argument":"tres meses","modifier":"-","time":"ongoing","opening":"¿Desde cuándo corres?","reason":"","fr":"je cours depuis trois mois","skill":"duration","models":["corro desde hace tres meses","desde hace tres meses corro","estoy corriendo desde hace tres meses","desde hace tres meses estoy corriendo","yo corro desde hace tres meses","desde hace tres meses yo corro","yo estoy corriendo desde hace tres meses","desde hace tres meses yo estoy corriendo"],"bypass":["hace tres meses que corro","hace tres meses que estoy corriendo","llevo tres meses corriendo","hace tres meses que yo corro","hace tres meses que yo estoy corriendo","yo llevo tres meses corriendo"],"clarify":[],"badAgreement":[],"contrast":{"gap":"corro ___ tres meses","answer":"desde hace","options":["desde hace","hasta","en"]},"changed":["corres desde hace tres meses","desde hace tres meses corres","estás corriendo desde hace tres meses","desde hace tres meses estás corriendo","tú corres desde hace tres meses","desde hace tres meses tú corres","tú estás corriendo desde hace tres meses","desde hace tres meses tú estás corriendo","corremos desde hace tres meses","desde hace tres meses corremos","estamos corriendo desde hace tres meses","desde hace tres meses estamos corriendo","nosotros corremos desde hace tres meses","desde hace tres meses nosotros corremos","nosotros estamos corriendo desde hace tres meses","desde hace tres meses nosotros estamos corriendo","nosotras corremos desde hace tres meses","desde hace tres meses nosotras corremos","nosotras estamos corriendo desde hace tres meses","desde hace tres meses nosotras estamos corriendo"]},"d2":{"id":"d2","context":"Préparation du marathon","person":"nous","verb":"entrenar","argument":"dos años","modifier":"-","time":"ongoing","opening":"","reason":"","fr":"nous nous entraînons depuis deux ans","skill":"duration","models":["entrenamos desde hace dos años","desde hace dos años entrenamos","estamos entrenando desde hace dos años","desde hace dos años estamos entrenando","nosotros entrenamos desde hace dos años","desde hace dos años nosotros entrenamos","nosotros estamos entrenando desde hace dos años","desde hace dos años nosotros estamos entrenando","nosotras entrenamos desde hace dos años","desde hace dos años nosotras entrenamos","nosotras estamos entrenando desde hace dos años","desde hace dos años nosotras estamos entrenando"],"bypass":["hace dos años que entrenamos","hace dos años que estamos entrenando","llevamos dos años entrenando","hace dos años que nosotros entrenamos","hace dos años que nosotros estamos entrenando","nosotros llevamos dos años entrenando","hace dos años que nosotras entrenamos","hace dos años que nosotras estamos entrenando","nosotras llevamos dos años entrenando"],"clarify":[],"badAgreement":[],"contrast":{"gap":"entrenamos ___ dos años","answer":"desde hace","options":["desde hace","hasta","en"]},"changed":["entreno desde hace dos años","desde hace dos años entreno","estoy entrenando desde hace dos años","desde hace dos años estoy entrenando","yo entreno desde hace dos años","desde hace dos años yo entreno","yo estoy entrenando desde hace dos años","desde hace dos años yo estoy entrenando","entrenas desde hace dos años","desde hace dos años entrenas","estás entrenando desde hace dos años","desde hace dos años estás entrenando","tú entrenas desde hace dos años","desde hace dos años tú entrenas","tú estás entrenando desde hace dos años","desde hace dos años tú estás entrenando"]},"d7":{"id":"d7","context":"Groupe de musique","person":"je","verb":"cantar","argument":"dos meses","modifier":"-","time":"ongoing","opening":"","reason":"","fr":"je chante depuis deux mois","skill":"duration","models":["canto desde hace dos meses","desde hace dos meses canto","estoy cantando desde hace dos meses","desde hace dos meses estoy cantando","yo canto desde hace dos meses","desde hace dos meses yo canto","yo estoy cantando desde hace dos meses","desde hace dos meses yo estoy cantando"],"bypass":["hace dos meses que canto","hace dos meses que estoy cantando","llevo dos meses cantando","hace dos meses que yo canto","hace dos meses que yo estoy cantando","yo llevo dos meses cantando"],"clarify":[],"badAgreement":[],"contrast":{"gap":"canto ___ dos meses","answer":"desde hace","options":["desde hace","hasta","en"]},"changed":["cantas desde hace dos meses","desde hace dos meses cantas","estás cantando desde hace dos meses","desde hace dos meses estás cantando","tú cantas desde hace dos meses","desde hace dos meses tú cantas","tú estás cantando desde hace dos meses","desde hace dos meses tú estás cantando","cantamos desde hace dos meses","desde hace dos meses cantamos","estamos cantando desde hace dos meses","desde hace dos meses estamos cantando","nosotros cantamos desde hace dos meses","desde hace dos meses nosotros cantamos","nosotros estamos cantando desde hace dos meses","desde hace dos meses nosotros estamos cantando","nosotras cantamos desde hace dos meses","desde hace dos meses nosotras cantamos","nosotras estamos cantando desde hace dos meses","desde hace dos meses nosotras estamos cantando"]}},"past":[{"id":"past0","context":"Repas terminé","fr":"Nous avons mangé des arepas.","skill":"comer|pret|3","models":["comimos arepas.","nosotros comimos arepas.","nosotras comimos arepas."],"changed":["comí arepas."],"bypass":[],"clarify":[],"badAgreement":[]},{"id":"past1","context":"Repas terminé","fr":"Nous avons mangé à la maison.","skill":"comer|pret|3","models":["comimos en casa.","nosotros comimos en casa.","nosotras comimos en casa."],"changed":["comí en casa."],"bypass":[],"clarify":[],"badAgreement":[]},{"id":"past2","context":"Retour du marché","fr":"Nous avons mangé une mangue au marché","skill":"comer|pret|3","models":["comimos un mango en el mercado","nosotros comimos un mango en el mercado","nosotras comimos un mango en el mercado"],"changed":["comí un mango en el mercado"],"bypass":[],"clarify":[],"badAgreement":[]},{"id":"past3","context":"Avant la course","fr":"Nous avons mangé une mandarine avant de courir","skill":"comer|pret|3","models":["comimos una mandarina antes de correr","nosotros comimos una mandarina antes de correr","nosotras comimos una mandarina antes de correr"],"changed":["comí una mandarina antes de correr"],"bypass":[],"clarify":[],"badAgreement":[]},{"id":"past4","context":"Repas en plein air","fr":"Nous avons mangé une pastèque dans le parc","skill":"comer|pret|3","models":["comimos una sandía en el parque","nosotros comimos una sandía en el parque","nosotras comimos una sandía en el parque"],"changed":["comí una sandía en el parque"],"bypass":[],"clarify":[],"badAgreement":[]},{"id":"past5","context":"En famille","fr":"Nous avons mangé une papaye hier","skill":"comer|pret|3","models":["comimos una papaya ayer","nosotros comimos una papaya ayer","nosotras comimos una papaya ayer"],"changed":["comí una papaya ayer"],"bypass":[],"clarify":[],"badAgreement":[]}]};
+// Exact, finite recognition. Preserve lexical accents (gustó/gusto).
+const norm=s=>s.normalize('NFC').toLowerCase().trim().replace(/[.,!¡]/g,' ').replace(/\s+/g,' ').trim();
+const has=(list,s)=>list.some(form=>norm(form)===s);
+
+function assess(task,input,help=false) {
+  const s=norm(input);
+  const answer=(message,grammar,target,next)=>({
+    message,grammar,target,independent:target==='y'&&!help,next
+  });
+  if(has(task.models,s))return answer('y','y','y',help?'revoir sans aide':'changer de situation');
+  if(has(task.bypass,s))return answer('y','y','n','réessayer la tournure ailleurs');
+  if(has(task.clarify,s))return answer('?','?','?','vérifier le sens et le pronom');
+  if(has(task.badAgreement,s))return answer('?','n','n','comparer singulier et pluriel');
+  if(has(task.changed,s))return answer('n','y','n','vérifier qui agit');
+  return answer('?','?','?','demander une précision');
+}
+
+
+
+// Fixed miniature course. A day change is a simulation, never a due-date claim.
+const path=[
+  {title:'Poser ou enfiler ?',rule:'Pour enfiler un vêtement, garde le pronom. Il change avec la personne et peut se placer à deux endroits.',examples:[
+    ['Yo → me · Tú → te · Nosotros → nos','Je, tu, nous. En espagnol, tu peux omettre le sujet.'],
+    ['Voy a poner la chaqueta en la silla.','Je vais poser la veste sur la chaise.'],
+    ['Me voy a poner la chaqueta.','Je vais mettre la veste.'],
+    ['Voy a ponerme la chaqueta.','Même idée. Le pronom se colle à l’infinitif.']
+  ]},
+  'gap:p5','gap:p4','full:p3','reply:p1',
+  {title:'Qu’est-ce qui plaît ?',rule:'Ce qui plaît commande l’accord. Pour un événement terminé, change aussi le temps.',examples:[
+    ['Me gusta el juego.','J’aime le jeu.'],['Me gustan los juegos.','J’aime les jeux.'],
+    ['Me gustó el juego.','Le jeu m’a plu.'],['Me gustaron los juegos.','Les jeux m’ont plu.']
+  ]},
+  'gap:g2','gap:g4','gap:g1','gap:g3',
+  'full:c5','reply:c1',
+  {title:'Depuis combien de temps ?',rule:'Pour une activité qui continue, utilise le présent avec desde hace et une durée.',examples:[
+    ['Bailo desde hace un mes.','Je danse depuis un mois.'],
+    ['Bailé hace un mes.','J’ai dansé il y a un mois.']
+  ]},
+  'reply:d1','full:d2','full:d7'
+];
+const start=()=>({position:0,focus:0,mode:'guide',drafts:{},seen:[],log:[],aided:{},done:{}});
+function current(s,bank) {
+  if(s.mode==='focus'){
+    const available=bank.past.filter(t=>!s.seen.includes(norm(t.models[0])));
+    if(!available.length)return {kind:'empty'};
+    if(s.focus&&s.focus%2===0&&s.boundary!==s.focus)return {kind:'round'};
+    return {kind:'full',task:available[0],day:1};
+  }
+  const step=path[s.position],day=s.position<10?1:s.position<15?4:8;
+  if(!step)return {kind:'end'};
+  if(typeof step==='object')return {kind:'teach',...step,day};
+  const [kind,id]=step.split(':');
+  return {kind,task:bank.course[id],day};
+}
+
+function submit(s,bank,value) {
+  const {kind,task:t,day}=current(s,bank);
+  if(!t||!value.trim()||s.done[t.id])return;
+  const support=!!s.aided[t.id];
+  let result;
+  if(kind==='gap'){
+    const correct=norm(value)===norm(t.contrast.answer);
+    result={message:'?',grammar:'?',target:correct?'y':'n',independent:false,
+      next:correct?'passer au contraste suivant':'comparer les formes'};
+  }else result=assess(t,value,support);
+  const event={attempt:s.mode+'-'+t.id,day,context:t.context,exercise:kind,
+    skill:kind==='gap'&&t.skill==='reflexive'?'reflexive:person':t.skill,
+    help:support,...result};
+  s.log.push(event);
+  s.done[t.id]=event;
+  return event;
+}
+
+function advance(s,bank) {
+  const {kind,task}=current(s,bank);
+  if(task&&!s.done[task.id])return;
+  if(kind==='round'){s.boundary=s.focus;return}
+  if(kind==='empty'){s.mode='guide';return}
+  if(kind==='end')return;
+  if(task)delete s.drafts[task.id];
+  if(s.mode==='focus'){s.seen.push(norm(task.models[0]));s.focus++}
+  else s.position++;
+}
+
+const $=sel=>document.querySelector(sel);
+const state=start();
+const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const sentence=s=>s[0].toUpperCase()+s.slice(1).replace(/^i (llueve|hace frío) /,'i $1, ').replace(/\.$/,'')+'.';
+const labels={teach:'Point de langue',gap:'Choisis la forme',full:'Traduis en espagnol',reply:'Réponds en espagnol'};
+function feedback(event,t,kind) {
+  if(kind==='gap')return event.target==='y'?'Bonne forme. Le reste de la phrase était donné.':
+    t.skill==='reflexive'?'Le pronom suit la personne qui agit.':'Regarde la date et le nombre de choses qui plaisent.';
+  if(event.message==='y'&&event.target==='n')return 'Le sens est là. Essaie aussi la tournure du modèle.';
+  if(event.message==='y')return event.help?'Tu as repris le modèle. Réessaie plus tard sans aide.':'Le sens et la tournure correspondent au modèle.';
+  if(event.message==='n')return 'La phrase est possible, mais la personne a changé.';
+  if(event.grammar==='n')return 'Vérifie l’accord avec ce qui plaît.';
+  if(event.next.includes('pronom'))return 'Tu veux dire que tu enfiles ou enlèves quelque chose ? Vérifie le pronom.';
+  return 'Je ne peux pas trancher. Compare avec le modèle. Une autre formulation peut convenir.';
+}
+function show(){
+  const {kind,task:t,day,title,rule,examples}=current(state,bank);
+  const guided=state.mode==='guide', card=$('#card');
+  $('#switch').textContent=guided?'Cibler comer au passé':'Reprendre le parcours';
+  $('#switch').onclick=()=>{state.mode=guided?'focus':'guide';show()};
+  $('.strip').innerHTML=Array.from({length:guided?path.length:bank.past.length},(_,i)=>
+    '<i class="'+(i<(guided?state.position:state.focus)?'on':'')+'"></i>').join('');
+  const next=(text='Continuer')=>'<button id="next" class="main wide">'+text+'</button>';
+  const tag='<div class="tag">'+(guided?'Jour '+day+' · '+labels[kind]:'Comer · Passé terminé · Nous')+'</div>';
+  if(kind==='end')card.innerHTML='<h1>Parcours terminé</h1><p>Tu as essayé les mêmes tournures dans de nouveaux contextes. Les jours étaient simulés.</p>';
+  else if(kind==='empty')card.innerHTML='<h1>Fin de la série</h1><p>Tu as vu toutes les phrases disponibles pour « nous avons mangé ». Ta place dans le parcours est gardée.</p>'+next('Retour au parcours');
+  else if(kind==='round')card.innerHTML=tag+'<h1>Deux phrases de plus</h1><p>La prochaine série garde le même verbe et le même temps dans deux autres situations.</p>'+next('Continuer avec comer');
+  else if(kind==='teach')card.innerHTML=tag+'<h1>'+title+'</h1><p>'+rule+'</p>'+examples.map(([es,fr])=>
+    '<div class="box"><strong lang="es">'+es+'</strong><small>'+fr+'</small></div>').join('')+next('Essayer');
+  else {
+    const id=t.id, event=state.done[id], gap=kind==='gap', answer=gap?t.contrast.answer:sentence(t.models[0]);
+    card.innerHTML=tag+'<h1>'+t.context+'</h1>'+
+      (kind==='reply'?'<div class="partner" lang="es">'+t.opening+'</div>':'')+
+      '<p>'+sentence(t.fr)+'</p>'+(gap?'<div class="box" lang="es">'+sentence(t.contrast.gap)+'</div>':'')+
+      (event?'<p lang="es"><b>'+escape(state.drafts[id])+'</b></p><div class="feedback">'+feedback(event,t,kind)+'</div>':
+      gap?'<div class="choices">'+t.contrast.options.map(o=>'<button lang="es">'+o+'</button>').join('')+'</div>':
+      '<textarea lang="es" aria-label="Ta phrase en espagnol" placeholder="Ta phrase en espagnol…" spellcheck="false" autocapitalize="sentences"></textarea>'+
+      '<nav><button id="help">Voir le modèle</button><button class="main" id="submit">Vérifier</button></nav>')+
+      (event||state.aided[id]?'<div class="box"><small>Un modèle possible</small><b lang="es">'+answer+'</b></div>':'')+
+      (event?next():'');
+    function send(value){
+      if(!value.trim())return $('textarea')?.focus();
+      state.drafts[id]=value;
+      submit(state,bank,value);
+      show();
+    }
+    if(!event&&gap)document.querySelectorAll('.choices button').forEach(b=>b.onclick=()=>send(b.textContent));
+    if(!event&&!gap){
+      const text=$('textarea');
+      text.value=state.drafts[id]||'';
+      text.oninput=()=>state.drafts[id]=text.value;
+      $('#submit').onclick=()=>send(text.value);
+      $('#help').onclick=()=>{state.aided[id]=true;show()};
+      if(state.aided[id])$('#help').disabled=true;
+    }
+  }
+  if($('#next'))$('#next').onclick=()=>{advance(state,bank);show();scrollTo(0,0)};
+  $('#record').innerHTML='<p>Enfiler un vêtement → parler de ses goûts → expliquer un choix → exprimer une durée.</p>'+
+    '<p>Une réponse libre non reconnue reste ouverte. Un choix ou une aide ne démontre pas un rappel autonome.</p><ol>'+
+    state.log.map(e=>'<li>'+e.context+' · '+(e.exercise==='gap'?'choix':e.help?'avec modèle':e.message==='?'?'à clarifier':e.independent?'forme produite':e.message==='y'?'autre formulation':'sens différent')+'</li>').join('')+'</ol>';
+}
+$('#reset').onclick=()=>{Object.assign(state,start(),{boundary:0});show()};
+show();
+</script>
+</html>

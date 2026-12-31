@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Ruleta · Atelier de phrases</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4e9;color:#163b36;font:17px/1.45 system-ui,sans-serif}
+main{width:min(100% - 28px,590px);margin:0 auto;padding:24px 0}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin:0 4px 16px}
+.brand{font:bold 26px Georgia;letter-spacing:-1px}
+small,footer{color:#496562;font-size:.84rem}
+button,textarea{color:inherit;font:inherit;border:1px solid #b1c9bb;border-radius:12px;background:white;padding:10px 13px;min-height:46px}
+button{font-weight:650;cursor:pointer}
+button:hover{border-color:#17544b}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #da6924;outline-offset:2px}
+header button{font-size:.87rem;background:transparent}
+article{background:#fffefa;border:1px solid #dbdbca;padding:clamp(17px,5vw,28px);border-radius:21px;box-shadow:0 4px 0 #e5e3d5}
+h1{font:bold clamp(1.65rem,6vw,2.1rem)/1.12 Georgia;margin:14px 0 12px;letter-spacing:-.03em}
+p{margin:10px 0}
+.tag{color:#925022;font-weight:700;font-size:.81rem;text-transform:uppercase;letter-spacing:.055em}
+.strip{height:5px;display:flex;gap:4px;margin:0 6px 12px}
+.strip i{flex:1;background:#d7ded0;border-radius:4px}
+.strip .on{background:#258474}
+.box,.feedback{background:#edf3ea;padding:12px 15px;border-radius:14px;margin:13px 0}
+.box small{display:block;margin-top:3px}
+.feedback{background:#fff0ce}
+.main{background:#14574d;color:white;border-color:#14574d}
+button.wide,textarea{display:block;width:100%;margin-top:12px}
+textarea{resize:vertical;min-height:94px;line-height:1.4}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+nav{flex-wrap:wrap;margin-top:15px}
+nav>*{flex:1 0 auto}
+.partner{background:#dceee9;border-radius:17px 17px 17px 3px;display:inline-block;padding:10px 15px;margin-top:4px}
+footer{padding:15px 5px}
+summary{padding:14px 0;cursor:pointer;font-weight:600}
+summary+div{border-top:1px solid #bbcebf}
+li{margin:7px 0}
+button[disabled]{cursor:default;background:#eee;color:#6a7672}
+</style>
+<main>
+<header><span class="brand">Ruleta · Atelier</span><button id="switch"></button></header>
+<div class="strip" aria-hidden="true"></div>
+<article id="card" aria-live="polite"></article>
+<footer>Essai hors ligne · Jours simulés · Aucune note enregistrée.
+<details><summary>Voir le parcours et les observations</summary><div id="record"></div></details>
+<button id="reset">Recommencer la simulation</button>
+</footer>
+</main>
+<script>
+/* COURSE */
+const $=sel=>document.querySelector(sel);
+const state=start();
+const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const sentence=s=>s[0].toUpperCase()+s.slice(1).replace(/^i (llueve|hace frío) /,'i $1, ').replace(/\.$/,'')+'.';
+const labels={teach:'Point de langue',gap:'Choisis la forme',full:'Traduis en espagnol',reply:'Réponds en espagnol'};
+function feedback(event,t,kind) {
+  if(kind==='gap')return event.target==='y'?'Bonne forme. Le reste de la phrase était donné.':
+    t.skill==='reflexive'?'Le pronom suit la personne qui agit.':'Regarde la date et le nombre de choses qui plaisent.';
+  if(event.message==='y'&&event.target==='n')return 'Le sens est là. Essaie aussi la tournure du modèle.';
+  if(event.message==='y')return event.help?'Tu as repris le modèle. Réessaie plus tard sans aide.':'Le sens et la tournure correspondent au modèle.';
+  if(event.message==='n')return 'La phrase est possible, mais la personne a changé.';
+  if(event.grammar==='n')return 'Vérifie l’accord avec ce qui plaît.';
+  if(event.next.includes('pronom'))return 'Tu veux dire que tu enfiles ou enlèves quelque chose ? Vérifie le pronom.';
+  return 'Je ne peux pas trancher. Compare avec le modèle. Une autre formulation peut convenir.';
+}
+function show(){
+  const {kind,task:t,day,title,rule,examples}=current(state,bank);
+  const guided=state.mode==='guide', card=$('#card');
+  $('#switch').textContent=guided?'Cibler comer au passé':'Reprendre le parcours';
+  $('#switch').onclick=()=>{state.mode=guided?'focus':'guide';show()};
+  $('.strip').innerHTML=Array.from({length:guided?path.length:bank.past.length},(_,i)=>
+    '<i class="'+(i<(guided?state.position:state.focus)?'on':'')+'"></i>').join('');
+  const next=(text='Continuer')=>'<button id="next" class="main wide">'+text+'</button>';
+  const tag='<div class="tag">'+(guided?'Jour '+day+' · '+labels[kind]:'Comer · Passé terminé · Nous')+'</div>';
+  if(kind==='end')card.innerHTML='<h1>Parcours terminé</h1><p>Tu as essayé les mêmes tournures dans de nouveaux contextes. Les jours étaient simulés.</p>';
+  else if(kind==='empty')card.innerHTML='<h1>Fin de la série</h1><p>Tu as vu toutes les phrases disponibles pour « nous avons mangé ». Ta place dans le parcours est gardée.</p>'+next('Retour au parcours');
+  else if(kind==='round')card.innerHTML=tag+'<h1>Deux phrases de plus</h1><p>La prochaine série garde le même verbe et le même temps dans deux autres situations.</p>'+next('Continuer avec comer');
+  else if(kind==='teach')card.innerHTML=tag+'<h1>'+title+'</h1><p>'+rule+'</p>'+examples.map(([es,fr])=>
+    '<div class="box"><strong lang="es">'+es+'</strong><small>'+fr+'</small></div>').join('')+next('Essayer');
+  else {
+    const id=t.id, event=state.done[id], gap=kind==='gap', answer=gap?t.contrast.answer:sentence(t.models[0]);
+    card.innerHTML=tag+'<h1>'+t.context+'</h1>'+
+      (kind==='reply'?'<div class="partner" lang="es">'+t.opening+'</div>':'')+
+      '<p>'+sentence(t.fr)+'</p>'+(gap?'<div class="box" lang="es">'+sentence(t.contrast.gap)+'</div>':'')+
+      (event?'<p lang="es"><b>'+escape(state.drafts[id])+'</b></p><div class="feedback">'+feedback(event,t,kind)+'</div>':
+      gap?'<div class="choices">'+t.contrast.options.map(o=>'<button lang="es">'+o+'</button>').join('')+'</div>':
+      '<textarea lang="es" aria-label="Ta phrase en espagnol" placeholder="Ta phrase en espagnol…" spellcheck="false" autocapitalize="sentences"></textarea>'+
+      '<nav><button id="help">Voir le modèle</button><button class="main" id="submit">Vérifier</button></nav>')+
+      (event||state.aided[id]?'<div class="box"><small>Un modèle possible</small><b lang="es">'+answer+'</b></div>':'')+
+      (event?next():'');
+    function send(value){
+      if(!value.trim())return $('textarea')?.focus();
+      state.drafts[id]=value;
+      submit(state,bank,value);
+      show();
+    }
+    if(!event&&gap)document.querySelectorAll('.choices button').forEach(b=>b.onclick=()=>send(b.textContent));
+    if(!event&&!gap){
+      const text=$('textarea');
+      text.value=state.drafts[id]||'';
+      text.oninput=()=>state.drafts[id]=text.value;
+      $('#submit').onclick=()=>send(text.value);
+      $('#help').onclick=()=>{state.aided[id]=true;show()};
+      if(state.aided[id])$('#help').disabled=true;
+    }
+  }
+  if($('#next'))$('#next').onclick=()=>{advance(state,bank);show();scrollTo(0,0)};
+  $('#record').innerHTML='<p>Enfiler un vêtement → parler de ses goûts → expliquer un choix → exprimer une durée.</p>'+
+    '<p>Une réponse libre non reconnue reste ouverte. Un choix ou une aide ne démontre pas un rappel autonome.</p><ol>'+
+    state.log.map(e=>'<li>'+e.context+' · '+(e.exercise==='gap'?'choix':e.help?'avec modèle':e.message==='?'?'à clarifier':e.independent?'forme produite':e.message==='y'?'autre formulation':'sens différent')+'</li>').join('')+'</ol>';
+}
+$('#reset').onclick=()=>{Object.assign(state,start(),{boundary:0});show()};
+show();
+</script>
+</html>
