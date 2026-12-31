@@ -3,7 +3,8 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {replay,profiles,variants,cards} from './replay.mjs'
 
 const trials={development:{},reserve:{seed:2027,size:4,breakDays:15,focusSize:1},
-  fresh:{seed:3981,size:4,breakDays:12,focusSize:1}}
+  fresh:{seed:3981,size:4,breakDays:12,focusSize:1},
+  challenge:{seed:6101,breakDays:8}}
 const [action,name,trial='development']=process.argv.slice(2)
 if(profiles.includes(action)){
   assert.ok(Object.hasOwn(variants,name) && Object.hasOwn(trials,trial))
@@ -40,5 +41,16 @@ if(profiles.includes(action)){
   const path=new URL('./results.csv',import.meta.url)
   if(action==='--record')writeFileSync(path,csv)
   else assert.equal(csv,readFileSync(path,'utf8'))
-  console.log(csv)
+  const baseline=rows.filter(r=>r.policy==='current')
+  console.log(rows.length+' replays. Each aggregate covers '+baseline.length+' histories.')
+  const sums=Object.keys(rows[0]).filter(k=>!['sample','policy','profile','longestWait','finish','starvation'].includes(k))
+  console.log(['policy','worstWait','improvedWait','worseWait',...sums].join(','))
+  for(const policy of Object.keys(variants)){
+    const group=rows.filter(r=>r.policy===policy)
+    const waits=group.map(r=>r.longestWait)
+    const better=waits.filter((w,i)=>w<baseline[i].longestWait).length
+    const worse=waits.filter((w,i)=>w>baseline[i].longestWait).length
+    console.log([policy,Math.max(...waits),better,worse,
+      ...sums.map(key=>group.reduce((a,r)=>a+r[key],0))].join(','))
+  }
 }

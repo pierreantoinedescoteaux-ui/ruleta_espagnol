@@ -189,3 +189,15 @@ for(const frame of [0,1]){
   assert.ok(miss && taxi.some(t=>t.frame===frame && t.day>miss.day && t.result==='recalled'))
 }
 console.log('Matched queue, scoped relationship and both taxi contexts passed')
+
+// With one review left, never steal it. Exclude selected cards and stale misses.
+const {reserveMiss}=await import('./replay.mjs')
+const split={app:sample,history:{[pool[4].es]:[{day:0,result:'miss'}]}}
+const selected=pool.slice(0,4)
+assert.equal(reserveMiss(split,[pool[0],cards[5]],now,[]),undefined)
+assert.equal(reserveMiss(split,selected,now,[pool[4]]),undefined)
+assert.equal(reserveMiss(split,selected,now+3*86400000,[]),undefined)
+assert.equal(reserveMiss(split,selected,now,[]),pool[4])
+assert.equal(new Set(selected).size,4)
+assert.equal(reserveMiss(split,selected,now,[]),undefined)
+console.log('One recent miss respects capacity, scope and cutoff')

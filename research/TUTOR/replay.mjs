@@ -27,7 +27,7 @@ const current={pace:'app',help:'app',exercise:'app'}
 const due={...current,order:'due'}
 const direct={...due,pace:'guard',help:'hint',exercise:'rotate'}
 export const variants={
-  current, due,
+  current, due, split:{...due,reserveMiss:true},
   fixed:{...due,pace:'fixed'},
   band:{...due,pace:'band'},
   guard:{...due,pace:'guard'},
@@ -58,6 +58,21 @@ export function pace(samples,policy,band='60-80'){
   const [low,high]=paceBounds(band)
   const score=recent.filter(Boolean).length*10
   return score<low?1:score>high?3:2
+}
+// Never borrow a new slot, the only review, a paused item or an explicit selection.
+export function reserveMiss(s,plan,now,recent){
+  const due=c=>reviewDate(s.app,c)
+  const reviews=plan.filter(c=>due(c)!=null)
+  if(reviews.length<2)return
+  const pending=cards.filter(c=>{
+    const last=s.history[c.es]?.at(-1)
+    return last?.result==='miss' && now-epoch-last.day*dayMs<=2*dayMs &&
+      due(c)<=now && !recent.includes(c)
+  }).sort((a,b)=>due(a)-due(b))
+  if(!pending.length || pending.some(c=>reviews.includes(c)))return
+  const latest=reviews.sort((a,b)=>due(b)-due(a))[0]
+  plan[plan.indexOf(latest)]=pending[0]
+  return pending[0]
 }
 function batch(s,policy,now,size,random,recent){
   if(size===0)return []
@@ -189,7 +204,12 @@ export function replay(profile,policy,{seed=71,size=6,breakDays=10,days=28,focus
       if(plan[0].es===trace.at(-1)?.target)plan.push(plan.shift())
       else if(repeatsPair)plan.push(...plan.splice(0,2))
     }
-    const rows=plan.map(c=>submit(c,false))
+    const repair=policy.reserveMiss && reserveMiss(s,plan,now,chosen)
+    const rows=plan.map(c=>{
+      const row=submit(c,false)
+      if(c===repair)row.selection='one recent miss'
+      return row
+    })
     if(rows.length)s.score=Math.round(100*rows.filter(e=>['seen','recalled'].includes(e.result)).length/rows.length)
     assert.equal(new Set([...chosen,...plan]).size,chosen.length+plan.length)
     for(const c of due){
