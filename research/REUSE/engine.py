@@ -1,8 +1,6 @@
 """A versioned local sense index. Facts suggest exercises, never mark answers."""
-from collections import Counter
 import hashlib
 import json
-import os
 from pathlib import Path
 import re
 from frames import bind
@@ -19,7 +17,7 @@ TYPES = {
     'rainGear':'carry', 'guide':'carry consult', 'portable':'carry',
     'beverage':'drink', 'edible':'eat', 'transport':'ride',
     'site':'visit photograph', 'animal':'photograph', 'person':'talk',
-    'body':'pain', 'text':'read', 'activity':'activity',
+    'body':'pain', 'text':'read', 'document':'carry read', 'container':'carry', 'activity':'activity',
     'duration':'duration','color':'color',
 }
 ROLES = sorted({r for roles in TYPES.values() for r in roles.split()})
@@ -69,18 +67,41 @@ def choose(es,fr,obs,method):
         top,score,near,cos = None,0,None,0
     if method=='withoutLookup':
         match = None
+    # A modifier may change the sense. Never infer the content from its container,
+    # the vehicle from a stop, the bearer from a nationality, or a place from an address.
+    if method!='withoutLookup':
+        if '(langue' in fr or re.search(r'\b(?:langue|idioma)\b',fr):
+            return 'other','language qualifier','supported'
+        if re.search(r'\b(?:automático|eléctrica|eléctrico|numérique|électrique|automatique)\b',es+' '+fr):
+            if match=='person' or prior=='person':
+                return None,'device or agent','unknown'
+        if re.match('^(?:carné|tarjeta|billete|boleta|pasaporte|licencia|permiso|receta|certificado|diploma|documento|formulario|factura)\\b',head):
+            return 'document','document type','draft'
+        if re.match('^(?:botella|vaso|copa|tarro|bote|frasco|envase|lata|taza|paquete|bolsa|caja|saco|cesta|canasta)\\b',head):
+            return 'container','container head','draft'
     if match:
         if match in groups or match==top:
             return match,'head + class','supported'
         return match,'head','draft'
+    if method!='broad' and 'plant' in senses and prior=='beverage':
+        return None,'plant or drink','unknown'
+    if prior=='body' and ' ' in strip_article(es) and not graph.get('shared'):
+        return prior,'body head','draft'
     if preferred and prior and graph.get('shared'):
         return preferred,'specific ancestor','supported'
     if top in groups and (score>=.22 or graph.get('shared')):
         return next(k for k in candidates if coarse(k)==top),'graph + ridge','supported'
+    if 'animal' in groups and 'person' in groups and len(groups)==2:
+        return 'animal','animal or metaphor','draft'
     if prior and graph.get('shared'):
         return prior,'common ancestor','draft'
+    if prior=='person' and (' ' in strip_article(es) or len(senses)>2):
+        return None,'unconfirmed person','unknown'
     if prior and (score<.36 or coarse(prior)==near):
         return prior,'ancestor','draft'
+    if method!='broad' and top in ('beverage','transport','body','person','wearable','text'):
+        if 'event' in senses or score < .50 or ' ' in strip_article(es):
+            return None,'associated concept','unknown'
     if score>=.36 or (top==near and score>=.23 and cos>.4):
         return top,'ridge','draft'
     if method=='broad':
@@ -100,6 +121,10 @@ def infer(card,obs,method='hybrid'):
         kind,source,level = choose(es,fr,obs,method)
         if method=='strict' and level!='supported':
             kind = None
+    if family=='noun' and kind and method in ('hybrid','strict','broad','withoutLookup','withoutGraph') and obs.get('mini2',{}).get('alignment',1)<.14:
+        kind,source,level=None,'check bilingual sense','unknown'
+    if family=='noun' and ('comment dire' in fr or '?' in fr):
+        kind,source,level=None,'metalinguistic prompt','unknown'
     if family=='unknown':
         kind,level = None,'unknown'
     positive = set(TYPES.get(kind,'').split())
@@ -109,6 +134,14 @@ def infer(card,obs,method='hybrid'):
     # These are grammar boundaries, not deductions from missing semantic data.
     if family=='noun':
         roles.update(activity=False,color=False)
+        if kind in ('other','event','plant','furniture') or level=='draft':
+            # Uncertain alternatives remain absent. A role violation in one task
+            # is never a claim about every possible use of a word.
+            roles={r:v for r,v in roles.items() if v or r in ('activity','color','duration')}
+            if kind in ('other','event','plant','furniture','person','container','document','text','site','animal','portable'):
+                roles.update(wear=False,ride=False,drink=False,eat=False)
+            if kind in ('other','event','plant','furniture','person','site','animal'):
+                roles.update(carry=False)
     if family in ('clock','thermal'):
         roles.update(duration=False,color=False)
     rank = {}
@@ -128,7 +161,7 @@ def build(rows,previous=None,method='hybrid'):
     """Authoritative snapshot. Removed keys disappear. Edited senses lose overrides."""
     if len({c['key'] for c in rows})!=len(rows):
         raise ValueError('duplicate identity')
-    cfg = [VERSION,method,bool(DATA)]
+    cfg = [VERSION,method,bool(DATA),bool(DATA and (DATA/'fr.tsv').exists())]
     old = {} if not previous or previous['config']!=cfg else previous['index']
     reuse,delta = {},[]
     for c in rows:
@@ -140,7 +173,7 @@ def build(rows,previous=None,method='hybrid'):
         else:
             delta.append(c)
     labels = [(clean(r['es']),clean(r['fr'])) for r in delta]
-    evidence = signals(labels,method=='qwen')
+    evidence = signals(labels,method=='qwen',method=='withoutVectors')
     for c,pair in zip(delta,labels):
         reuse[c['key']] = infer(c,evidence[pair],method)
     return dict(config=cfg,index={c['key']:reuse[c['key']] for c in rows}),len(delta)

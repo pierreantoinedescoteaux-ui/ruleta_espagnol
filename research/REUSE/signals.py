@@ -1,6 +1,5 @@
 """Build reusable raw observations, independently cached by source and bilingual text."""
 from hashlib import sha256
-from itertools import groupby
 import json
 import os
 import re
@@ -20,14 +19,16 @@ def noun(es):
 def strip_article(s):
     return re.sub(r'^((el|los|la|las|un|una|unos|unas|le|les|des|une|du|de la) |l’|de l’)', '',s)
 
-def signals(labels, lm=False):
+def signals(labels, lm=False, light=False):
     if not DATA:
         return {k:{} for k in labels}
     kinds = [('wn3',ROOTS),('opus1',Corpus.anchors),('mini2',[PROMPTS,CONTEXT]),('ridge2',[ROOTS,list(CHOICES)])]
+    if light:
+        kinds = kinds[:1]
     if lm:
         kinds.append(('qwen3',CHOICES))
     answers = {pair:{} for pair in labels}
-    with sqlite3.connect(DATA/'evidence.sqlite') as db:
+    with sqlite3.connect(DATA/'evidence.sqlite',timeout=60) as db:
         db.execute('create table if not exists fact (method, es, fr, data, primary key(method,es,fr))')
         for name,settings in kinds:
             start = perf_counter()
@@ -62,7 +63,7 @@ def signals(labels, lm=False):
             for i,(pair,data) in enumerate(zip(pending,results,strict=True)):
                 db.execute('insert or replace into fact values(?,?,?,?)',(key,*pair,json.dumps(data)))
                 answers[pair][name] = json.loads(json.dumps(data))
-                if i%40==0:
+                if i%40==0 or name=='qwen3':
                     db.commit()
             db.commit()
             print(name,len(pending),'fresh',round(perf_counter()-start,2),'s',file=sys.stderr)

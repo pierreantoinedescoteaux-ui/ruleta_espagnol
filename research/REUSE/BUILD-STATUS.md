@@ -24,3 +24,13 @@ Shared fixture and nine evaluator tests ran. The authored baseline collapses 936
 From root set `export REUSE_DATA=/absolute/path/outside/repo`, run `bash research/REUSE/prepare.sh`, then `"$REUSE_DATA/env/bin/python" -B research/scale/transfer.py REUSE --stage 51`. Without the cache setting only the cheap forms and lexical fallback apply. Next freeze consumer and a downstream loss test, try entailment to distinguish members from associated words, then freeze before stage 57. No 57 or 63 vocabulary viewed. Shared automatic verification read counts only.
 
 **First downstream comparison · partial.** A separate blind agent labelled 139 bilingual pairs (audit/gold51.tsv). See evidence/dev51.tsv. Trusted roles produced 150 matching plan/desire drafts with 30 form blocks, hybrid 100 with 24 wrong-role drafts, lookup 34 with zero observed wrong-role drafts. Numbers precede bilingual inspection. The 69 controls and four preferences passed after separating thermal properties and clock expressions. The blind sample still found 17 extra roles and 36 omissions. *La estufa de gas* acquired the human sense of *cuisinière*. The new entailment test also put *la entrada del metro* above *el tren* as transport. Reduce ambiguous inheritance, keep typed modifiers and remove parenthetical explanations from cues where safe. A masked reason should block a conditional explanation only. Re-run `"$REUSE_DATA/env/bin/python" -B research/REUSE/measure.py "$REUSE_DATA/51" "$REUSE_DATA/review"` after generating 51 with catalog.mjs.
+
+## Freeze A · partial, no access yet to 57 or 63 vocabulary
+
+Keep plan, desire, color comparison, pack, classes and relation types in this commit fixed through both expansions. Only correct shared inference and realization defects, record edits. The target is two independently useful settings, not two synonyms. Audit every new key in each reserve blind to results, including those with no applicable role. Report exact first runs before correction. New-key overlap checks use both languages and stems. External dictionaries and pretrained models may already know words. No lesson examples, no corpus observations in the hybrid, no training on catalog pairs. The blind 139 are development from here on. Changes include new graph ancestors and argument classes, qualifier/compound checks, French noun morphology, removing the unnecessary reason dependency for desire, and encoding single labels (dynamic quantization changed one embedding by 0.0139 with an unrelated second row).
+
+Next command with prepared REUSE_DATA and clean destination paths, in root
+```sh
+bash research/REUSE/expand.sh 51 "$REUSE_DATA/a51-new"
+bash research/REUSE/expand.sh 57 "$REUSE_DATA/a57" "$REUSE_DATA/a51-new"
+```

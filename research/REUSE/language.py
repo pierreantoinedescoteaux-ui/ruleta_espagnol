@@ -97,7 +97,7 @@ PALETTE = dict(rojo='rouge', azul='bleu', amarillo='jaune', verde='vert', blanco
                negro='noir', morado='violet', gris='gris', rosado='rose', anaranjado='orange',
                marrón='marron', violeta='violet', dorado='doré', plateado='argenté')
 SPAN = r'(?:un[ao]?|media?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|sesenta|\d+) (?:segundos?|minutos?|horas?|días?|semanas?|mes(?:es)?|años?)(?: y media)?'
-FREE = set('andar caminar trotar correr nadar bailar entrenar descansar viajar cantar dormir cocinar salir jugar trabajar leer estudiar escribir llegar esquiar patinar almorzar cenar desayunar pasear comer beber charlar bucear trabajar explorar volver regresar esperar ayudar aprender practicar saltar meditar dibujar pintar montar pedalear volar respirar competir subir bajar reír jugar visitar parar acampar descansar nadar remar'.split())
+FREE = set('pagar cobrar cerrar merendar conversar conducir atender hablar viajar salir pasear entrar salir andar caminar trotar correr nadar bailar entrenar descansar viajar cantar dormir cocinar salir jugar trabajar leer estudiar escribir llegar esquiar patinar almorzar cenar desayunar pasear comer beber charlar bucear trabajar explorar volver regresar esperar ayudar aprender practicar saltar meditar dibujar pintar montar pedalear volar respirar competir subir bajar reír jugar visitar parar acampar descansar nadar remar'.split())
 REFLEX = set('levantarse ducharse vestirse sentarse acostarse bañarse despertarse acostarse relajarse entrenarse irse divertirse mudarse prepararse quedarse'.split())
 
 def language(es,fr):
@@ -120,14 +120,14 @@ def language(es,fr):
         features.update(lemma=root,attached='se' if reflex else None,
                         yo=forms.get(root,[None])[0],tail=' '.join(tail))
         if (first in REFLEX or first in FREE or tail and
-            (tail[0] in 'un una el la los las al en por de con a'.split() and len(tail)>1)) and (
+            (tail[0] in 'un una el la los las al en por de con a'.split() and len(tail)>1 or 'n' in pos.get(tail[0],[]))) and (
             not re.search(r'[/();…]|\b(?:algo|alguien|alguien|usted|ustedes|tu|tus)\b',es+' '+fr)
             and es.split()[-1] not in 'a de por para en con que'.split()
             and re.match(r"^(?:se |s’)?\w+(?:er|re|ir|oir)\b",fr)):
             return 'activity',features
         return 'verb',features
     if es.startswith('¿') and es.endswith('?') and '?' in fr:
-        return 'question',dict(mode='open' if re.search('[éóáú]|cuál',es.split()[0]) else 'polar')
+        return 'question',dict(mode='open' if re.search(r'\b(qué|quién|cómo|cuándo|cuánto|cuál|dónde)\b',es) else 'polar')
     if es.endswith('mente') and fr.endswith('ment'):
         return 'adverb',dict(stem=es[:-5])
     if es.startswith(('sin ','con ')) and fr.startswith(('sans ','avec ')):

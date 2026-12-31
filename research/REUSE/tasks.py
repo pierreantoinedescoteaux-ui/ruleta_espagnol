@@ -8,6 +8,7 @@ def de(fr):
 
 def slot(f,role,edge):
     es,fr = f['es'],f['fr'].replace("'",'’')
+    fr = re.sub(r' \((?:Colombie|Espagne|récipient|langue|masculin|féminin)\)$','',fr)
     if re.search(r'[/;()…?!]|\b(?:quelqu’un|quelque chose|alguien|algo)\b',es+' '+fr):
         return None
     if role in ('activity','duration'):
@@ -23,15 +24,16 @@ def request(f,role,mode):
     if f['roles'].get(role) is not True:
         return {'skip':'role'}
     edge = f.get('edges',{}).get(role,{})
-    for field in ('action','property','condition','reason'):
+    fields = ['action','property']
+    if mode=='plan' and role!='pain':
+        fields.extend(['condition','reason'])
+    for field in fields:
         if not edge.get(field):
             return {'skip':field}
     value = slot(f,role,edge)
     if not value:
         return {'skip':'bilingual form'}
     x,y = value
-    c,d = edge['condition']
-    e,g = edge['reason']
     if role=='pain':
         det = f['features']['frArticle']
         link = {'le':'au ','la':'à la ','les':'aux ','l’':'à l’'}.get(det)
@@ -44,6 +46,8 @@ def request(f,role,mode):
         else:
             es,fr = f'No puedo ir porque {x}.',f'Je ne peux pas y aller parce que {y}.'
     elif mode=='plan':
+        c,d = edge['condition']
+        e,g = edge['reason']
         es,fr = f'Si {c}, voy a {x} porque {e}.',f'Si {d}, je vais {y} parce que {g}.'
     elif mode=='desire':
         es,fr = f'Tengo ganas de {x}. ¿Y tú?',f'J’ai envie {de(y)}. Et toi ?'
@@ -66,7 +70,7 @@ def paint(f,colors,role,move=False):
         return {'skip':'unsupported role'}
     use = 'carry' if role=='buy' else role
     edge = f.get('edges',{}).get(use)
-    if not edge or not f['roles'].get(use):
+    if not edge or not edge.get('condition') or not edge.get('action') or not f['roles'].get(use):
         return {'skip':'role'}
     if len(colors)!=2 or len({c['es'] for c in colors})!=2 or not all(c['roles'].get('color') for c in colors):
         return {'skip':'two colors'}
