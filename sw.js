@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION on every release so phones get the new files.
-const VERSION = 'ruleta-v1.94.3';
+const VERSION = 'ruleta-v1.94.4';
 const FILES = [
   'js/repair-practice.js','js/repair-variants.js',
   'js/transfer-dialogue.js','js/transfer-city.js','js/transfer-everyday.js','js/transfer-outings.js',
@@ -95,8 +95,8 @@ const integrity = {
   "js/city-decisions.js": "sha256-FA46RjzcHpeI7zl6JjnWfjJfo6WQpNy69GMswbd0YYc=",
   "js/grammar-decisions.js": "sha256-M+bOav8D2jzhaJVV+gz1xKYiQotLdzuBGRgt2ec3OYs=",
   "js/plan-days.js": "sha256-YggSD8FX/yEOjOs2xAMGkvRwIrS7XAfdO7196ziuvQI=",
-  "js/plan-calendar.js": "sha256-3NuszxcUCjSxOGHpF3MVfkms4RPVM5Z/GjuUddKdZ+w=",
-  "css/plan-calendar.css": "sha256-6ROExShsWbK6XZa1PVZe7fJyEo8CqjgX/CNM6u1VIv8=",
+  "js/plan-calendar.js": "sha256-Cq0c5strPm16apFVHbt45zfXa+AzJQ3b1Q019c2kqUM=",
+  "css/plan-calendar.css": "sha256-xcrY/3yc9hbjs6VQFBWXw0PZPUqB7p1gKpOrCyVz5R8=",
   "js/welcome.js": "sha256-ohbzW3ApGNp6TDDJJEHdG8pA9qBbQf1sX4a8f53MAKU=",
   "css/welcome.css": "sha256-GtPZrWmXTGefC86kBXxdk8N+YQFU7WsqX/Akn3P6m1Q=",
   "js/device-speech.js": "sha256-6XmdAOxA4jetvptRYTgxzVkWUjuNekxY2MQMm/ikcVU=",
@@ -285,7 +285,7 @@ const integrity = {
   "js/word-evidence.js": "sha256-wqQ9+ByDqzCbrCXimMZHmBMCoHMKfVYip4IJ1WCgoq4=",
   "js/goal-calendar.js": "sha256-BYmZmWRE7yNezw6CkjnqWusj35PT45k/fFWgyLXgFhY=",
   "js/goal-words.js": "sha256-NMATsmY2zOWLBTMaMiQ5R76tyNaj3MMsrnvuxy8VtOA=",
-  "js/goal-ui.js": "sha256-NZvVjFmYft5OfkIRGBYF4gVYALiZ4aAKP8I6cqQ8Ty4=",
+  "js/goal-ui.js": "sha256-WhmRWKelf1vTrVc2Qxs1VTNJyFP1hXKjBEmYH7qXAsw=",
   "css/rumbo.css": "sha256-ntL8+eEbL1r0BzexzHrIigaBPT2iaoPXJD2L4PEQTzc=",
   "assets/rumbo.webp": "sha256-8AboGjgS+t4zhm3CpPELZBLyRmN/7H/fIicC+W994nI=",
   "css/drill.css": "sha256-I/JdRMwUQgtsWQzWjDOZcXiXdO0JsSVhVvMZHRzS//0=",
@@ -446,10 +446,10 @@ const integrity = {
   "js/vocab.js": "sha256-VStA4UjGs052pKKBHvB9nxX8iyw8Q9FvGWOazV4qbhE=",
   "js/word-building.js": "sha256-lD8OCvylkLlcvp2GpKOz7Uw4E3YamXyTroZFC0uPh1U=",
   "css/cafe.css": "sha256-Vo+ZcCAG/qaG+DWXDAh4YuJWzUuu/6f22fRUWDniJpM=",
-  "./": "sha256-57WXUx/lFChMGjbG7fdEpwSQYUqUfSOhZQAyPo6IhW4=",
-  "index.html": "sha256-57WXUx/lFChMGjbG7fdEpwSQYUqUfSOhZQAyPo6IhW4=",
+  "./": "sha256-eLE9mnYJB2jsT00JXXc1T//UURxKM5ByxZpGnbawk14=",
+  "index.html": "sha256-eLE9mnYJB2jsT00JXXc1T//UURxKM5ByxZpGnbawk14=",
   "css/style.css": "sha256-0efHvA3w+us6uqUD1E9i1YkFbj5jkVePp1vuFgf09bM=",
-  "js/app.js": "sha256-8bCo+ky8uweeRzwNLz8T2DpVL+PYCkSdm9Z99ULSyeo=",
+  "js/app.js": "sha256-zkR8lv4ZrZvnmoazSWoLMZXbhLk7aDYtYNWIwmeD2PI=",
   "js/lexicon.js": "sha256-ohD899GS1IBU/K5Enf3KxrL8sxWyFqxreGQ1xNxdW8k=",
   "js/grammar-groups.js": "sha256-V+jC097u/mvZxyiOtqLi2uuKHafFuh8msYgJyf/uaIE=",
   "js/lexicon-data.js": "sha256-pbo+q9bR0ApJWingnUJ+uNEfl3/6xvjEqG2BQvchRl0=",

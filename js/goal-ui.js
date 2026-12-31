@@ -70,7 +70,7 @@ export function drawGoal(st){
     if(!r.finished && late && late!==r.queue[0]){
       shortcut.hidden=false;
       shortcut.dataset.task=late.id;
-      shortcut.textContent='Rattraper · '+late.title;
+      shortcut.textContent='Défi à rattraper · '+late.title;
     }
     let status=r.status;
     if(!shortcut.hidden && r.agenda.late.length===1 && r.days && r.readyBy<=st.settings.learningGoal.by)status='';
@@ -270,9 +270,9 @@ export function editGoal(st,save,render,settings=false,returnDay){
       submit.disabled=!valid;
       submit.textContent=dirty?'Enregistrer':!agendaOnly?(settings?'Fermer':'Retour au programme'):!row?.queue.length?'Fermer':
         row.queue.length===row.exam.length && row.queue.every((t,i)=>t===row.exam[i])?'Mini-bilan · '+row.queue.length:
-        row.queue.length===1?(row.agenda?.catchup.includes(row.queue[0])?'Rattraper':'Commencer')+
-          (row.agenda?.late.length || row.agenda?.info.items.length!==1?' · '+row.queue[0].title:''):
-        'Commencer · '+row.queue.length+' séances';
+        row.queue.length===1?(row.agenda?.catchup.includes(row.queue[0])?'Rattraper le défi':'Défi')+
+          ' · '+row.queue[0].title:
+        'Lancer les '+row.queue.length+' défis';
       return;
     }
     if(type==='words'){

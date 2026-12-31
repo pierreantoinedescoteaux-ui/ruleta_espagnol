@@ -157,7 +157,7 @@ def catchup(page,url):
     page.click('#goal-open')
     page.click('.plan-late summary')
     capture(page,'overdue')
-    page.locator('.plan-late button.plan-item').first.click()
+    page.locator('.plan-late button.plan-challenge').first.click()
     root=page.locator('#objectives')
     answer(root)
     assert '1 / 1' in root.inner_text()

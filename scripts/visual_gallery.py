@@ -158,7 +158,7 @@ class Tour:
             shot('today','.calendar-open','Is today separate from editing the plan?')
             tap('.calendar-open')
             shot('calendar','.plan-calendar',budget=2)
-            tap('.calendar-detail button.plan-item')
+            tap('.calendar-detail button.plan-challenge')
             shot('scheduled-lesson','#objectives[open]',budget=3)
             self.start()
             tap('#goal-open')
@@ -331,7 +331,7 @@ class Tour:
             shot('overdue','.plan-late .plan-item')
             if 'Présenter un proche' not in p.inner_text('.daily-editor footer .big'):
                 raise ValueError('Unclear scheduled action')
-            tap('.plan-late button.plan-item')
+            tap('.plan-late button.plan-challenge')
             p.wait_for_selector('#objectives .goals-body[data-task="a1-origine"]')
             for label in ['J’ai répondu à voix haute','Objectif atteint','Résultats','Voir mon plan']:
                 p.locator('#objectives').get_by_text(label,exact=True).click()

@@ -1,5 +1,7 @@
 # Learner decisions
 
+- Follow [feedback intake and delivery blocks](PRODUCT-PLAN.md). Save each concern, preserve examples and dependencies and return a receipt. Judge the whole learner journey, including the most likely first tap and actual learning credit. Keep underlying requests open when only part ships.
+
 - Aim for the clarity and finish expected of a paid mobile product. A feature can be functional and still unnecessary. Challenge its existence, default visibility and maintenance burden. Keep useful customization accessible while minimizing choices on the main path.
 
 - Treat [integration](INTEGRATION.md) as part of every feature. Look for an existing home, component, artwork and policy first. General improvements to filters, exercises and corrections should reach every relevant mode. Require a learner-facing reason for exceptions. The calendar should lead from a date to a recognizable task and the correct unit where a real mapping exists, with accessible progress and return to the same day.

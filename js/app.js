@@ -534,6 +534,9 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       const {topic}=plan;
       const art=topicArt(topic.artId || topic.id);
       showGoal(topic.title,art,()=>openTopicById(topic.id,st,persist,{plan,linear:plan.linear??true}),label);
+      showUnitLink(topic,art);
+    }
+    function showUnitLink(topic,art){
       link.hidden=false;
       link.querySelector('img').src=art;
       link.querySelector('span').textContent=topic.title;
@@ -556,7 +559,10 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       const [task]=pace.queue;
       if(task){
         action.dataset.trip=task.id;
-        return showGoal(task.title,topicArt(companionTopic(task)),startScheduled,pace.agenda?.catchup.includes(task)?'Rattraper':pace.agenda?.late.length?'Séance du jour':pace.credit?'Reprendre':'Commencer');
+        const id=companionTopic(task);
+        const topic=id && topicEntry(id,st,persist)?.topic;
+        if(topic)showUnitLink(topic,topicArt(id));
+        return showGoal(task.title,topicArt(id),startScheduled,pace.agenda?.catchup.includes(task)?'Rattraper':'Défi du jour');
       }
     }
     if(goal?.kind==='path'){

@@ -6725,7 +6725,7 @@ def trip_planner(page,url):
     assert not sheet.locator('.plan-item').count()
     assert submit.inner_text()=='Retour au programme'
     submit.click()
-    sheet.locator('button.plan-item').first.wait_for()
+    sheet.locator('button.plan-challenge').first.wait_for()
     assert not sheet.locator('.goal-method').is_visible()
     sheet.locator('.plan-edit').click()
     sheet.locator('[value=answers]').click()
@@ -7058,7 +7058,8 @@ def overnight_plan(page,url):
     assert page.locator('.plan-late .plan-row').count()==3
     assert page.inner_text('#next-step b') in page.inner_text('.plan-day')
     page.click('.plan-late summary')
-    page.locator('.plan-late button.plan-item').first.click()
+    check_unit_link(page,page.locator('.plan-late .plan-situation').first,'Se présenter',page.locator('.daily-editor[open]'))
+    page.locator('.plan-late button.plan-challenge').first.click()
     page.wait_for_selector('#objectives .goals-body[data-task="a1-origine"]')
     assert not page.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.practiceDays")
     page.click('#objectives .shell-back')
@@ -7068,6 +7069,26 @@ def overnight_plan(page,url):
     advance(35,'visibilitychange')
     assert page.input_value('.trip-date input')=='2026-12-05'
     assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.learningGoal.by")!='2026-12-05'
+
+
+def check_unit_link(page, target, expected, source):
+    # Click the visible affordance itself. A working sibling must not mask a wrong route.
+    def evidence():
+        return page.evaluate("""()=>{
+          const s=JSON.parse(localStorage['ruleta.v1']).settings;
+          return [s.learningGoal?.slots,s.practiceDays,s.objectives];
+        }""")
+    before=evidence()
+    target.tap()
+    unit=page.locator('.subject-home[open]')
+    unit.wait_for()
+    assert unit.get_attribute('aria-label')==expected
+    assert not page.locator('#objectives[open]').count()
+    unit.locator('.shell-back').tap()
+    unit.wait_for(state='hidden')
+    source.wait_for(state='visible')
+    assert target.is_visible()
+    assert before==evidence(), 'An unattempted visit changed the plan or practice record'
 
 
 def plan_calendar(page,url):
@@ -7085,8 +7106,11 @@ def plan_calendar(page,url):
       return [today(),addDays(today(),1)]
     }""")
     page.reload()
+    assert page.inner_text('#topic-link span')=='Se présenter'
+    check_unit_link(page,page.locator('#topic-link span'),'Se présenter',page.locator('#next-step'))
     page.click('#goal-open')
-    page.wait_for_selector('.plan-day button.plan-item')
+    page.wait_for_selector('.plan-day button.plan-challenge')
+    check_unit_link(page,page.locator('.plan-day').get_by_text('Faire connaissance',exact=True),'Se présenter',page.locator('.daily-editor[open]'))
     page.click('.calendar-open')
     dialog=page.locator('.plan-calendar')
     date=lambda i:dialog.locator(f'[data-day="{dates[i]}"]')
@@ -7095,15 +7119,15 @@ def plan_calendar(page,url):
     assert page.locator('dialog[open]').count()==1
     assert 'Aujourd’hui' in dialog.locator('.calendar-detail h3').inner_text()
     assert dialog.locator('.plan-unit img').get_attribute('src')==page.locator('#next-step img').get_attribute('src')
-    dialog.locator('.plan-unit').click()
-    page.wait_for_selector('.subject-home[open]')
-    assert page.get_attribute('.subject-home','aria-label')=='Se présenter'
-    page.click('.subject-home .shell-back')
-    assert date(0).get_attribute('aria-pressed')=='true'
+    for target in [dialog.locator('.plan-unit img'),dialog.get_by_text('Faire connaissance',exact=True),dialog.get_by_text('Se présenter',exact=True)]:
+        check_unit_link(page,target,'Se présenter',dialog)
+        assert date(0).get_attribute('aria-pressed')=='true'
     if dates[0][:7]!=dates[1][:7]:
         dialog.locator('.calendar-month button').last.click()
     date(1).click()
-    dialog.locator('button.plan-item').click()
+    check_unit_link(page,dialog.get_by_text('Présenter un proche',exact=True),'Parler des autres',dialog)
+    assert date(1).get_attribute('aria-pressed')=='true'
+    dialog.get_by_role('button',name='Défi · Présenter un proche',exact=False).click()
     page.wait_for_selector('#objectives .goals-body[data-task="a1-proche"]')
     page.click('#objectives .shell-back')
     date(1).wait_for()
@@ -7114,7 +7138,7 @@ def plan_calendar(page,url):
     page.click('.calendar-open')
     dialog.locator('.calendar-month button').last.click()
     dialog.locator('.calendar-head button').first.click()
-    dialog.locator('.calendar-detail button.plan-item').click()
+    dialog.locator('.calendar-detail button.plan-challenge').click()
     root=page.locator('#objectives')
     def answer():
         for name in ['J’ai répondu à voix haute','Objectif atteint','Résultats']:
@@ -7144,8 +7168,9 @@ def plan_calendar(page,url):
     date(1).click()
     assert 'won' in date(1).get_attribute('class') and 'practised' not in date(1).get_attribute('class')
     assert 'En avance' in dialog.locator('.calendar-detail').inner_text()
-    assert not dialog.locator('.calendar-detail button.plan-item').count()
+    assert not dialog.locator('.calendar-detail button.plan-challenge').count()
     assert dialog.locator('.plan-row[data-state=done] .plan-unit').is_visible()
+    check_unit_link(page,dialog.locator('.plan-row[data-state=done] .plan-unit img'),'Parler des autres',dialog)
     # A task done ahead must still be complete when its assigned day arrives.
     # Reading the app on that day is not a second practice session.
     page.clock.set_fixed_time(page.evaluate("d=>new Date(d+'T00:03:00').toISOString()",dates[1]))

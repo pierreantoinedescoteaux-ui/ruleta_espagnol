@@ -20,6 +20,8 @@ Ruleta is a French-first Spanish practice app for Colombia. Claude Code imports 
 
 For a UI run, read the [board](docs/UI-BOARD.md) first. Pick a shared problem with the greatest learner impact. Start with `python3 -B scripts/ui_review.py --issue UX04` (replace the ID) or preview the current diff without arguments. Use `--run --sync` for affected profiles. The script runs locally without AI. Read triage.json first, then review.json for exact differences. Inspect only changed pictures, new risks and necessary context. Reuse captures with `--report` and `--against`. Log unresolved findings by page and shared system. Keep a failure or missing path open. Recheck the trigger, the intended destination, Back and saved state. Verify a shared fix through another entry point. Record evidence before closing a row. See [the review loop](docs/VISUAL-QA.md).
 
+For changed links test the obvious tap on the visible label, image and any distinct secondary action. Assert the intended destination independently of the router, the way back and the saved effect. A screenshot, a click count or a working sibling control alone never verifies a route. Start with affected flows and reuse their fixtures.
+
 For ordinary edits, iterate with the selected visual journeys and related functional checks. Do not run every browser or request a full image review for each small tweak. The explicit release check in step 5 still applies once per integrated app delivery. Use a complete interaction inventory only for a requested audit, broad navigation work or a baseline refresh. No arbitrary clicks, production accounts or destructive operations. Treat exercised controls, correct behavior and usability as separate claims.
 
 ## Content review on every resume

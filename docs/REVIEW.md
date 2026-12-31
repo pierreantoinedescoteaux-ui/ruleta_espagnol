@@ -497,7 +497,7 @@ Each request counts once. Live means available in the installed release. Preview
 - **R257 · Live · First use and recovery** — Try the café, choose a starting level or skip. Reopen the guide without creating credit. Follow a shared account link offline, use the device and reconnect. Keep Google optional, file recovery available and voice diagnostics separate. Test sign-in and installation on a real phone separately.
 - **R258 · Live · Find practice and come back** — Try grammar from activities and through rules. Choose a verb tense and a custom session. From Parler and filtered Situations, close the chooser in one step and preserve the source. Confirm the two exercises for a shared mistake and undo a pace change with an open question.
 - **R259 · Live · Consistent word and unit progress** — Check partial, earned and manually selected medals. Practice another level without replacing the guided bookmark. Keep the word, sense, proficiency, scroll position and selected filters consistent across the library and unit.
-- **R260 · Live · From the day to the unit** — Distinguish the daily plan from scenery and the next action from catch-up work. Open a scheduled item and its related unit. Return to the selected date. Verify that a visit or an early finish never earns a false practice streak.
+- **R260 · Live · From the day to the unit** — Reopened after 1.94.3. Only the small companion button opened the unit. In 1.94.4 the unit art, title and situation open the actual unit from the agenda or a selected date. Home separates the unit and Défi. Return to the same date without credit for visiting. See R265 for the outstanding scoring decision.
 
 
 ## Overnight plans and mobile answers · 1.94.1
@@ -509,3 +509,8 @@ Each request counts once. Live means available in the installed release. Preview
 
 - **R263 · Live · Catch up from Home** — Open a named late task in one tap. Back returns to Home without credit. Try it again through the agenda and check the assigned date, the actual practice date and the remaining lesson after a reload. After today's work, compare tomorrow's assignment with the calendar.
 - **R264 · Live · Scheduled answers** — Type in the Spanish answer and the French reading task. Keep Vérifier above the keyboard, reach the last optional action by scrolling, and submit by tap or Enter. Also check the café cue above the field. Confirm keyboard behavior on the installed phone.
+
+## Unit destinations and the daily plan · 1.94.4
+
+- **R265 · Requested · Learn through the units** — The existing daily plan still expects a separate demonstration, sometimes self-assessed. Decide what completed unit practice should earn and how to keep the independent level check distinct. Verify partial, early and overdue work through Home, the calendar and the unit before calling this complete.
+- **R266 · Live · Test the destination of the obvious tap** — Exercise each visible way to open a scheduled unit. Compare its actual title with an independently specified target, check the selected date on Back, and compare saved assignments, attempts and activity. Test the Défi action separately against its exact task.
