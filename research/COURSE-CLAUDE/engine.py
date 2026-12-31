@@ -7,6 +7,8 @@ plan(space, known, weights, budget, method) returns an ordered list of item ids.
   freq      how often an item occurs in the messages, the usual baseline
   soft      every message shares its value among its missing items, discounted by `lam` for each other missing item.
             lam=1 is frequency, lam->0 is one-step gain. Everything between is look-ahead.
+  reach     soft, but a message is worth the meaning it newly conveys: near-paraphrases of what the learner
+            can already say are worth little, and one cheap wording can cover many expensive ones
   bundle    buys the set of missing items with the best (value of ALL messages it completes) / effort
 """
 import numpy as np
@@ -134,12 +136,64 @@ def _bundle(ptr,idx,iptr,irow,fam,fptr,frow,cost,w,known,gamma,budget,z,K,refres
                         r[k2]*=gamma
     return np.array(out,dtype=np.int64)
 
-def plan(sp,known,w,budget,method='soft',lam=.3,gamma=.7,q=None,percost=True,K=4,refresh=20,look=0.,maxlen=10**6):
+def meaning_graph(E,k=20,lo=.5,hi=.95,cells=600,probe=12):
+    """Which messages can stand in for which? Edges run from 0 (unrelated) to 1 (same meaning)."""
+    import faiss
+    q=faiss.IndexFlatIP(E.shape[1]); ix=faiss.IndexIVFFlat(q,E.shape[1],cells,faiss.METRIC_INNER_PRODUCT); ix.train(E[::4].copy()); ix.add(E); ix.nprobe=probe
+    S,J=ix.search(E,k); a=np.repeat(np.arange(len(E)),k); j=J.ravel(); v=np.clip((S.ravel()-lo)/(hi-lo),0,1); ok=(j>=0)&(v>0)&(a!=j); a,j,v=a[ok],j[ok],v[ok]
+    n=np.arange(len(E)); a,j,v=np.r_[a,j,n],np.r_[j,a,n],np.r_[v,v,np.ones(len(E))]   # symmetric, and every message conveys itself
+    key,first=np.unique(a.astype(np.int64)*len(E)+j,return_index=True); a,j,v=key//len(E),key%len(E),v[first]
+    return np.r_[0,np.cumsum(np.bincount(a,minlength=len(E)))].astype(np.int64),j.astype(np.int32),v.astype(np.float32)
+
+@njit(cache=True)
+def _reach(ptr,idx,iptr,irow,cost,w,known,lam,budget,gp,gj,gv,maxlen):
+    """Look-ahead ordering where a message is worth the MEANING it newly conveys, given everything already sayable."""
+    n=len(cost); m=len(ptr)-1; known=known.copy(); miss=np.zeros(m,np.int64); cov=np.zeros(m); r=np.zeros(m); sc=np.zeros(n); pw=lam**np.arange(64)
+    for k in range(m):
+        for a in range(ptr[k],ptr[k+1]): miss[k]+=not known[idx[a]]
+    for k in range(m):
+        if miss[k]==0:
+            for e in range(gp[k],gp[k+1]): cov[gj[e]]=max(cov[gj[e]],gv[e])
+    for k in range(m):
+        for e in range(gp[k],gp[k+1]): r[k]+=w[gj[e]]*max(0.,gv[e]-cov[gj[e]])
+        if miss[k]>0:
+            for a in range(ptr[k],ptr[k+1]):
+                if not known[idx[a]]: sc[idx[a]]+=r[k]*pw[miss[k]-1]
+    out=[]; spent=0.
+    while spent<budget and len(out)<maxlen:
+        best=-1; bv=1e-12
+        for i in range(n):
+            if not known[i] and sc[i]/cost[i]>bv: bv=sc[i]/cost[i]; best=i
+        if best<0: break
+        known[best]=True; out.append(best); spent+=cost[best]
+        for b in range(iptr[best],iptr[best+1]):
+            k=irow[b]; d=r[k]*(pw[max(miss[k]-2,0)]-pw[miss[k]-1]); miss[k]-=1
+            for a in range(ptr[k],ptr[k+1]):
+                if not known[idx[a]]: sc[idx[a]]+=d
+        for b in range(iptr[best],iptr[best+1]):
+            u=irow[b]
+            if miss[u]!=0: continue
+            for e in range(gp[u],gp[u+1]):
+                j=gj[e]; s=gv[e]
+                if s<=cov[j]: continue
+                for f in range(gp[j],gp[j+1]):
+                    d=w[j]*(max(0.,gv[f]-s)-max(0.,gv[f]-cov[j]))
+                    if d==0: continue
+                    k=gj[f]; r[k]+=d
+                    if miss[k]>0:
+                        dd=d*pw[miss[k]-1]
+                        for a in range(ptr[k],ptr[k+1]):
+                            if not known[idx[a]]: sc[idx[a]]+=dd
+                cov[j]=s
+    return np.array(out,dtype=np.int64)
+
+def plan(sp,known,w,budget,method='soft',graph=None,lam=.3,gamma=.7,q=None,percost=True,K=4,refresh=20,look=0.,maxlen=10**6):
     known=np.asarray(known,bool); w=np.asarray(w,float); a=(sp.ptr,sp.idx,sp.iptr,sp.irow,sp.fam,sp.fptr,sp.frow,sp.cost,w,known)
     if method=='freq':
         f=np.bincount(sp.idx,np.repeat(w,np.diff(sp.ptr)),sp.n); f=f/sp.cost if percost else f; f[known]=0
         o=np.argsort(-f,kind='stable'); o=o[f[o]>0]; return o[:np.searchsorted(np.cumsum(sp.cost[o]),budget)+1]
     if method=='soft': return _soft(*a,lam,gamma,budget,np.ones(sp.n) if q is None else q,percost,maxlen)
+    if method=='reach': return _reach(sp.ptr,sp.idx,sp.iptr,sp.irow,sp.cost,w,known,lam,budget,*graph,maxlen)
     if method=='bundle':
         z=np.random.default_rng(7).integers(1,2**62,sp.n); lk=None
         if look: lk=look*np.bincount(sp.idx,np.repeat(w,np.diff(sp.ptr)),sp.n)
