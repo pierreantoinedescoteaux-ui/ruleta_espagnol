@@ -1,0 +1,111 @@
+{
+  "dev": {
+    "verbs": [
+      ["comprar","pres",0,"compro"], ["pagar","pret",0,"pagué"],
+      ["probarse","pres",0,"me pruebo"], ["quitarse","pret",1,"te quitaste"],
+      ["desacelerar","pres",3,"desaceleramos"], ["zupifar","pres",0,null]
+    ],
+    "lemmas": [
+      ["compraste","comprar"], ["pagué","pagar"], ["vasos","vaso"],
+      ["cuenta",null], ["dámelo","dar"], ["pagarlo","pagar"], ["zupifé",null]
+    ],
+    "pairs": [
+      ["km",1,"un kilómetro","un kilomètre"], ["km",2,"dos kilómetros","deux kilomètres"],
+      ["km",10,"diez kilómetros","dix kilomètres"], ["km",21,"veintiún kilómetros","vingt et un kilomètres"],
+      ["km",31,"treinta y un kilómetros","trente et un kilomètres"],
+      ["km",80,"ochenta kilómetros","quatre-vingts kilomètres"], ["km",0,null,null], ["km",1.5,null,null]
+    ],
+    "relations": [
+      ["Compro una camisa para mi hermano.","comprar","camisa",true],
+      ["Quiero comprar dos camisas.","comprar","camisa",true],
+      ["La camisa cuesta cien pesos.","costar","camisa",false],
+      ["No compro esa camisa.","comprar","camisa",false],
+      ["Sirvo el café en la taza.","servir","taza",false],
+      ["Sirvo el café en la taza.","servir","café",true],
+      ["El café está listo.","servir","café",false],
+      ["El cliente paga la cuenta.","pagar","cuenta",true]
+    ],
+    "turn": [25, [
+      ["Prefiero comprar el bolso rojo.",0], ["Quiero comprar el bolso rojo.",0],
+      ["Prefiero comprar el bolso azul.",1], ["Prefiero comprar el bolso roja.",null],
+      ["No prefiero comprar el bolso rojo.",null], ["Prefiero comprar el pollo rojo.",null],
+      ["Prefiere comprar el bolso rojo.",null], ["Me quedo con el rojo.",0], ["¿Cuánto cuesta?",null]
+    ]]
+  },
+  "hold": {
+    "verbs": [
+      ["seguir","pret",2,"siguió"], ["caer","pret",4,"cayeron"],
+      ["dormirse","pret",4,"se durmieron"], ["sentarse","pres",1,"te sientas"],
+      ["divertirse","pres",3,"nos divertimos"], ["despedirse","pret",2,"se despidió"],
+      ["vestirse","pres",0,"me visto"], ["zuplirse","pres",0,null]
+    ],
+    "lemmas": [
+      ["cayeron","caer"], ["durmieron","dormir"], ["oí","oír"], ["despidiéndome","despedir"],
+      ["sentarnos","sentar"], ["visto",null], ["fui",null], ["zuplirme",null]
+    ],
+    "pairs": [
+      ["min",1,"un minuto","une minute"], ["min",15,"quince minutos","quinze minutes"],
+      ["min",20,"veinte minutos","vingt minutes"], ["min",21,"veintiún minutos","vingt et une minutes"],
+      ["min",41,"cuarenta y un minutos","quarante et une minutes"],
+      ["min",71,"setenta y un minutos","soixante et onze minutes"],
+      ["min",81,"ochenta y un minutos","quatre-vingt-une minutes"],
+      ["min",91,"noventa y un minutos","quatre-vingt-onze minutes"],
+      ["min",101,"ciento un minutos","cent une minutes"], ["min",-1,null,null], ["m",2,null,null]
+    ],
+    "relations": [
+      ["El ciclista ajusta el casco.","ajustar","casco",true],
+      ["Hay que ajustar los cascos.","ajustar","casco",true],
+      ["El casco protege la cabeza.","proteger","casco",false],
+      ["¿Quién repara la bicicleta?","reparar","bicicleta",false],
+      ["Nunca reparo mi bicicleta.","reparar","bicicleta",false],
+      ["Corro por el parque.","correr","parque",false],
+      ["Sofía corre una maratón.","correr","maratón",true],
+      ["Guardamos los guantes en la mochila.","guardar","guante",true],
+      ["Guardamos los guantes en la mochila.","guardar","mochila",false],
+      ["Limpio y guardo el casco.","guardar","casco",true]
+    ],
+    "turn": [15, [
+      ["Prefiero tomar el bus.",0], ["Quiero tomar el autobús.",0],
+      ["Prefiero tomar el metro.",1], ["Prefiero tomar el tren.",null],
+      ["Prefiero tomar el mus.",null], ["Prefiero tomar el otro.",null],
+      ["Prefiero tomar el bus y el metro.",null], ["Voy en metro.",1],
+      ["Prefiero tomar el bus.",null,["Prefiero tomar el metro."]], ["No sé.",null]
+    ]]
+  },
+  "fresh": {
+    "verbs": [
+      ["traer","pret",4,"trajeron"], ["ponerse","pret",3,"nos pusimos"],
+      ["hacer","pret",2,"hizo"], ["irse","pres",0,"me voy"],
+      ["reírse","pret",2,"se rio"], ["frumir","pret",1,null]
+    ],
+    "lemmas": [
+      ["trajeron","traer"], ["pusimos","poner"], ["haciéndolo","hacer"],
+      ["tráemelas","traer"], ["vino",null], ["frumiste",null]
+    ],
+    "pairs": [
+      ["arepa",1,"una arepa","une arepa"], ["arepa",3,"tres arepas","trois arepas"],
+      ["arepa",21,"veintiuna arepas","vingt et une arepas"],
+      ["arepa",32,"treinta y dos arepas","trente-deux arepas"],
+      ["arepa",201,"doscientas una arepas","deux cent une arepas"],
+      ["arepa",500,"quinientas arepas","cinq cents arepas"],
+      ["arepa",1000000,null,null], ["arepa","1",null,null]
+    ],
+    "relations": [
+      ["En la cocina corto las papas.","cortar","papa",true],
+      ["Traigo pan y queso.","traer","queso",true],
+      ["El pan acompaña la sopa.","acompañar","pan",false],
+      ["No quiero preparar la cena.","preparar","cena",false],
+      ["Ponemos la mesa.","poner","mesa",true],
+      ["Echo de menos la comida de casa.","echar","comida",false],
+      ["Ana compró arroz para la cena.","comprar","arroz",true],
+      ["Todavía no sé si compran arroz.","comprar","arroz",false]
+    ],
+    "turn": [27, [
+      ["Prefiero pedir dos arepas.",0], ["Quiero pedir tres arepas.",1],
+      ["Prefiero pedir tres arepas.",1], ["Prefiero pedir doS AREPAS",0],
+      ["Prefiero pedir dos arepa.",null], ["Prefiero pedir dos crepas.",null],
+      ["Prefiero pedir dos arepas.",null,["Prefiero pedir tres arepas."]],
+      ["Prefiero pedir cuatro arepas.",null], ["Para mí, dos.",0], ["Sí.",null]
+    ]]
+  }
+}
