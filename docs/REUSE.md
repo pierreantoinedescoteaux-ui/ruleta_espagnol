@@ -4,6 +4,8 @@ For app behavior, navigation and artwork use the [integration inventory](INTEGRA
 
 Companion to [the proposed first playable session](NEXT.md). Counts below measure candidate supply in retrieved snapshots. They do not represent approved curriculum. The analysis used temporary files outside the repository. Individual imports are documented with their sources and licenses.
 
+[Follow-up on previously screened tools](ENGINE-RESEARCH.md#revisiting-earlier-decisions) · [Runnable frequency and scheduling comparisons](../scripts/research/revisit/README.md)
+
 ## Production cost per 100 approved meanings
 
 **[Results and repeatable scripts](PRODUCTION-TRIAL.md) · 2026-12-23.** The production pilot was run. Timing of human review is still open.

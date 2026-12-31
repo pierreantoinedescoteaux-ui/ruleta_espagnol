@@ -37,6 +37,8 @@ Use a small JSON or JSONL example to show the boundary you own. When relevant, i
 
 **Goal — Find the most valuable existing functionality we can adopt intact.** Run a broad series of small executable comparisons. Begin with the [prior trials](ENGINE-RESEARCH.md#small-reuse-trials) and the [reuse audit](REUSE.md). Prioritize untested maintained projects for semantic relationships, bilingual realization, answer interpretation and dialogue. Consider scheduling if the strongest candidate covers it. Leave the main GF composition demonstration to COMPOSE.
 
+Start with a [retrospective](ENGINE-RESEARCH.md#revisiting-earlier-decisions) before searching for new projects. Trace earlier user suggestions, research notes, exclusions, trial scripts and history against functionality we later implemented. Record what was actually run and what remains unknown. Reopen high-value cases where only a README, metadata, default setting or narrow subset was checked. Compare the best working component and a small adaptation against our implementation. Keep useful existing work when it wins. Distinguish a missed capability from a justified choice or a tool that only became suitable later.
+
 Aim to screen about a dozen credible candidates if available and execute the most promising across several capabilities. Let evidence determine depth. Run original components in isolation, test ordinary examples, valid alternatives, near misses and unsupported cases. For a near miss, try settings, documented extensions or a small adapter. Retest controls and unseen examples. Compare with existing Ruleta behavior. Preserve whole working subsystems whenever practical.
 
 Deliver runnable probes, a ranked adoption table and a working adapter or export for the strongest viable candidate. Distinguish inspected, installed, executed, adapted and integrated. Check licenses for code and data separately, offline suitability, maintenance, accuracy, footprint and review effort on a second use case. Identify work each candidate actually eliminates. Document why any tempting shortcut failed.
@@ -47,7 +49,7 @@ Deliver runnable probes, a ranked adoption table and a working adapter or export
 
 Use licensed film, TV and spoken sources where feasible, with regional and sense ambiguity checks. Inspect *ir*, *hacer*, *oír*, *afeitarse*, frequent short words, expressions and a running interest. Separate a predictable shared course from personal priority. Compare equal study budgets on held-out everyday intentions, missed prerequisites, useful new vocabulary, topic breadth and missing evidence. Do not infer proficiency from placement.
 
-Deliver a reproducible ranking comparison, proposed early milestones leading toward A1–B2 communicative goals, concrete before-and-after lessons and a separate personal-interest example. Report which changes are robust to different weights, where human judgment matters and where available evidence is inadequate.
+Use the [wordfreq trial](../scripts/research/revisit/README.md#word-coverage) to distinguish direct matches from estimates for phrases. Deliver a reproducible ranking comparison, proposed early milestones leading toward A1–B2 communicative goals, concrete before-and-after lessons and a separate personal-interest example. Report which changes are robust to different weights, where human judgment matters and where available evidence is inadequate.
 
 ## TUTOR
 
@@ -55,7 +57,7 @@ Deliver a reproducible ranking comparison, proposed early milestones leading tow
 
 Test delayed retrieval, hints, valid paraphrases, ambiguous errors, missing pronouns, repeated successes on the same example and a learner who knows one related form but lacks another. Probe likely gaps without awarding unobserved mastery. Use 60–80% as a rough hypothesis about sustained independent challenge. Never manufacture errors to hit it. Check that successful learners reach new targets, struggling learners receive support and focused review returns to the path when complete.
 
-Deliver runnable replays with decisions and reasons, starvation and repetition checks, saved credit through reload and undo, and concrete examples where each policy fails. Assess behavior separately from human learning. Recommend the smallest policy change that survives the comparisons.
+Start with the [scheduler comparison](../scripts/research/revisit/README.md#review-intervals). Keep the decision to introduce a new target separate from when to revisit a known one. Deliver runnable replays with decisions and reasons, starvation and repetition checks, saved credit through reload and undo, and concrete examples where each policy fails. Assess behavior separately from human learning. Recommend the smallest policy change that survives the comparisons.
 
 ## CONNECT
 

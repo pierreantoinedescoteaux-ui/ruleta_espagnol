@@ -107,6 +107,19 @@ python3 -IB scripts/research/check_missions.py /path/to/babblr /path/to/immersiv
 
 > Run a focused open-source reuse study for Ruleta. Read AGENTS.md, docs/RESUME.md and the sections “Independent work across Ruleta” and “Small reuse trials”. Choose several promising working components across the open gaps in language resources, dialogue and learner scheduling. Prefer maintained candidates. For each, run small reproducible trials against our baseline with synthetic inputs, try a minimal adaptation for near misses and test unseen examples and false positives. Keep useful upstream functionality intact. Separate authoring from offline runtime. Record versions, licenses, costs, failures, evidence and a recommendation per component. Compare review effort on a second use case for the strongest candidate. Save runnable probes and update the handoff. No production changes, real profiles, paid services or new dependencies in the app.
 
+## Revisiting earlier decisions
+
+Before replacing or rebuilding a capability, check the original survey, the relevant implementation and the commit history. Find the strongest candidate previously passed over and reconstruct what was actually tried. A repository link, a metadata screen, a data comparison and a running component support different claims. Treat missing evidence as unknown. A license restriction on one dataset can leave a reusable algorithm worth testing.
+
+**First retrospective at `9af20ac`.** The [older screen](REUSE.md) looked at 105 repositories and shortlisted a few. The two leads below had notes but no executable comparison that we could find in that checkout. [Reproduction, settings and measured limitations](../scripts/research/revisit/README.md).
+
+| Earlier lead | What the history shows | What the new trial changes |
+|---|---|---|
+| wordfreq | Mentioned at `88b1c0a` before the current subtitle lookup at `617a6f4`. | 47 direct matches among 810 gaps. Consider an additional authoring signal. Most gaps are phrases and require different evidence. |
+| ts-fsrs | Verb grading already existed at `bba40af` before the scheduling survey at `54c1893`. | Two presets and a small adapter produce materially different delays on the same synthetic history. Keep as an experiment behind the evidence rules. |
+
+**Next checks.** Compare actual mlconjug3 or Verbecc inflection on a held-out family rather than relying on their shared XML. Inspect a LibreLingo exercise through a working example independently of the Spanish course's licensing conflict. Check whether Apertium's running analyzer adds anything to the [earlier dictionary comparison](PRODUCTION-TRIAL.md). These are questions, not confirmed missed opportunities. Preserve existing exclusions with clear reasons unless a new route changes the decision.
+
 ## Evidence for the north star
 
 Read the [learning north star](LEARNING-DESIGN.md#north-star) first. R276 records the direction. R277 adds the requirement to keep teaching new material. R273–275 and R277 remain open. Track each research claim separately.
