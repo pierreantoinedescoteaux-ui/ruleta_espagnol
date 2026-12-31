@@ -1,3 +1,4 @@
+import {purpose} from './extend.mjs'
 // Bilingual constituents. The decoder reads alternatives per span, never a list
 // of answer sentences. Choices may leave individual decisions unobserved.
 export const words = (...xs) => xs.filter(Boolean).join(' ')
@@ -193,12 +194,13 @@ export function build(s) {
     }
     if(!activity) add(object(prep(n,has('plan')&&typeof act[2]==='string'?act[2]:null),qty))
     if(describe){
-      if(!wantsAction&&!like) add(part('copula',n.sp?'son':'es',n.fp?'sont':'est',{copula:yes}))
+      if(s.predicative&&!wantsAction&&!like) add(part('copula',n.sp?'son':'es',n.fp?'sont':'est',{copula:yes}))
       add(adjective(n,color))
     }
     if(has('past')&&(wantsAction||like||describe)) add(reference(n,person,s.bought!==false))
     if(compare&&!wantsAction) add(...comparison(n,other))
   }
+  if(s.place) add(part('place',s.place.es,s.place.fr,{place:yes}))
   if(s.time) add(part('time',s.time.es,s.time.fr,{time:yes}))
   if(has('reason')||like&&wantsAction){
     if(like&&wantsAction){
@@ -208,14 +210,21 @@ export function build(s) {
     } else {
       const why=s.motive?motives[s.motive]:[who[0]+' gusta'+(n?.sp?'n':''),people[person][1]==='voy'?'ça me plaît':person==='tu'?'ça te plaît':'ça nous plaît']
       if(!why)return {skip:'unknown motive'}
-      if(!s.motive) {
+      if(!s.motive && n?.fg){
+        add(part('reason','porque','parce qu’',{reason:yes}),liking(n,person,false,true))
+      } else if(!s.motive) {
         const pref=liking(n||{sg:'m',sp:false},person,false,true)
         add(part('reason','porque','parce que',{reason:yes}),{...pref,fr:why[1]})
       } else add(reason(why))
     }
   }
+  if(has('purpose')){
+    if(!s.purpose?.es||!s.purpose?.fr||!wantsAction) return {skip:'purpose needs controlled infinitive'}
+    add(purpose(s.purpose))
+  }
   if(trigger&&s.tail) add({...trigger,es:trigger.es.slice(0,-1),fr:trigger.fr.slice(0,-1)})
   const meaning={object:item.es,person,action:has('desire')?'desire':has('plan')?action:like?'like':describe?'describe':'purchase',
+    ...(has('purpose')?{purpose:s.purpose.es}:{}),...(s.place?{place:s.place.es}:{}),
     ...(trigger?{condition:situations[context][0]}:{}),...(color?{color:colors.join(' vs ')}:{}),
     ...(qty?{quantity:qty.es}:{}),...(s.time?{time:s.time.es}:{}),
     ...(has('past')?{reference:s.bought===false?'mentioned':'purchased'}:{}),

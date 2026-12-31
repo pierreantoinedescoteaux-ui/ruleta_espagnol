@@ -1,0 +1,30 @@
+{"unit": "min", "number": 1, "es": "un minuto", "fr": "une minute", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "min", "number": 2, "es": "dos minutos", "fr": "deux minutes", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "min", "number": 3, "es": "tres minutos", "fr": "trois minutes", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "min", "number": 5, "es": "cinco minutos", "fr": "cinq minutes", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "min", "number": 7, "es": "siete minutos", "fr": "sept minutes", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "min", "number": 12, "es": "doce minutos", "fr": "douze minutes", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "min", "number": 21, "es": "veintiún minutos", "fr": "vingt-et-une minutes", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "min", "number": 31, "es": "treinta y un minutos", "fr": "trente-et-une minutes", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "min", "number": 41, "es": "cuarenta y un minutos", "fr": "quarante-et-une minutes", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "min", "number": 52, "es": "cincuenta y dos minutos", "fr": "cinquante-deux minutes", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "week", "number": 1, "es": "una semana", "fr": "une semaine", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "week", "number": 2, "es": "dos semanas", "fr": "deux semaines", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "week", "number": 3, "es": "tres semanas", "fr": "trois semaines", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "week", "number": 5, "es": "cinco semanas", "fr": "cinq semaines", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "week", "number": 7, "es": "siete semanas", "fr": "sept semaines", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "week", "number": 12, "es": "doce semanas", "fr": "douze semaines", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "week", "number": 21, "es": "veintiuna semanas", "fr": "vingt-et-une semaines", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "week", "number": 31, "es": "treinta y una semanas", "fr": "trente-et-une semaines", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "week", "number": 41, "es": "cuarenta y una semanas", "fr": "quarante-et-une semaines", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "week", "number": 52, "es": "cincuenta y dos semanas", "fr": "cinquante-deux semaines", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "month", "number": 1, "es": "un mes", "fr": "un mois", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "month", "number": 2, "es": "dos meses", "fr": "deux mois", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "month", "number": 3, "es": "tres meses", "fr": "trois mois", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "month", "number": 5, "es": "cinco meses", "fr": "cinq mois", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "month", "number": 7, "es": "siete meses", "fr": "sept mois", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "month", "number": 12, "es": "doce meses", "fr": "douze mois", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "month", "number": 21, "es": "veintiún meses", "fr": "vingt-et-un mois", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "month", "number": 31, "es": "treinta y un meses", "fr": "trente-et-un mois", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "month", "number": 41, "es": "cuarenta y un meses", "fr": "quarante-et-un mois", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
+{"unit": "month", "number": 52, "es": "cincuenta y dos meses", "fr": "cinquante-deux mois", "source": "ICU 76 es_CO + fr_FR", "status": "needs_review", "senseId": null, "credit": null}
