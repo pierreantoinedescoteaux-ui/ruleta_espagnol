@@ -1,5 +1,7 @@
 # Build 2 · Make the next unit cheap
 
+**Required for every owner · [North Star experiment](TRANSFER.md).** Begin with the assumption that the complete learner outcome is achievable. Run the shared transfer checks alongside the breadth checks. Claims about the whole system require the real chain.
+
 **Start from success.** Imagine a learner introduces a new interest tomorrow. What would have to be true for Ruleta to teach new Spanish in that setting, use what they already know and adapt on their next visit, offline, without an editor rewriting every sentence or a paid call per attempt? Start with a short answer before choosing a library. Estimate what must get ten times cheaper per useful result, how much manual work the target could tolerate and which assumption is most likely to break. Test that assumption first. Tenfold improvement is a design challenge, not a release threshold. Keep your method open. The named BUILD.md defines your outcome.
 
 ### How to make progress
