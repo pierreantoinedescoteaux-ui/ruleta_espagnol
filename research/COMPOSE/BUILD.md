@@ -2,6 +2,8 @@
 
 Build a reusable offline engine that turns meaning and vocabulary into varied French-to-Spanish practice and interprets learners’ answers. Work backward from serving all 2,520 entries across 63 topics cheaply. Combine Grammatical Framework and other approaches where they help. Prove what carries over to untouched topics and what each expansion costs.
 
+**First decision.** What would have to be reusable for a learner to speak about a new subject tomorrow with varied, grammatical sentences and useful feedback, without us writing the answers individually? Before choosing technology or running comparison tests, write your answer and work backward from the learner outcome through the necessary capabilities, biggest cost and riskiest assumption. Make those predictions falsifiable. Then build, test and revise them.
+
 **Before starting, read [the depth and exit checks](../scale/DEPTH.md) and [your regression cases](regressions.json).** The earlier report is a starting point. Run `python3 -B research/scale/depth.py COMPOSE` before your final review.
 
 The hardest claim is expansion without a human choosing each intent, plus robust interpretation. As well as the public checks, ask an independent author for unfamiliar replies and a whole new setting before revealing your grammar. Measure ordinary replies and adversarial paraphrases separately. Try to make GF earn its place on real imported vocabulary. Compare with a genuinely different engine. Inspect a fresh skill beyond duration and a second verb after exhausting comimos. Do not count a drafting win as a grading win.
@@ -34,3 +36,10 @@ Use the [shared runs](../scale/README.md). As engineering targets, aim for thous
 Freeze before adding a genuinely different construction. Measure the edits needed to express it across existing topics, then add unfamiliar vocabulary without editing construction code and measure both directions. Compare local authoring, the strongest new approach and a hybrid at growing sizes, including the work of choosing meanings and writing answer logic. Blind-test ordinary and deliberately difficult responses from independently prepared inputs. Publish coverage, incorrect acceptance, incorrect rejection, uncertainty, false target credit and acceptable oddness separately. Try to break your best result, repair it and repeat on untouched material.
 
 Deliver a runnable module, offline demonstration, batch command, exports of tasks and observations, and cost/quality curves. A good drafting tool can ship as a research deliverable even if open grading remains unsafe. In that case retain the best working response component, quantify its safe scope and show a usable learner fallback.
+
+
+## Flagging odd examples
+
+Try `node research/COMPOSE/flag-demo.mjs /tmp/atelier-flags.html` with a new file path and `python3 -B research/COMPOSE/flag-check.py` with Playwright and Chromium. This optional offline demonstration adds a local flag to the frozen demo. Reuse the behavior in your own working path. Preserve the exact generated cue, model, identifiers, context, generation version and, for random generation, seed or selected slots at tap time. Exclude learner text, audio, private additions and profile data. Allow undo and voluntary export. Local file storage varies by browser. A single flag must never change a grade, erase a family or disable a rule.
+
+Review exported examples under [the existing procedure](../../docs/CONTENT-CHECKS.md#when-someone-shares-a-report) whenever a new batch is voluntarily supplied. Cluster repeated failures. Correct an isolated pairing locally or a shared rule across its consumers, replay the exact example and neighboring valid cases, and retest a different topic. Retain unusual valid examples. No automatic upload, remote access to the local log or background reviewer is assumed.

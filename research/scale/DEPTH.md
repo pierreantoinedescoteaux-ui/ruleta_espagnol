@@ -2,6 +2,12 @@
 
 **The first working version is a draft.** Continue until a user can run the assigned capability on new material cheaply or you have demonstrated a concrete limit. Treat “finished” in the initial REPORT.md as historical. No time target, candidate count, benchmark pass or output count is sufficient.
 
+## Begin at the end
+
+**First ask yourself, “What would have to be true for this to work well across the whole curriculum, cheaply?”** Answer in a few lines in BUILD-STATUS.md before running experiments. Name the end experience, the assumptions that make it affordable, the mechanism that could change the economics, the biggest unknown and a result that would change your approach. Work backward to the first build. Do not ask the learner to invent the solution. After a failure, identify which assumption broke, redesign around it and test the strongest alternative. After a success, try to break it on a new topic.
+
+**Accept occasional oddness.** Separate grammaticality, intended meaning and naturalness. A strange but well-formed sentence that conveys the intended idea counts as usable. Record oddness separately. Occasional noisy suggestions can be valuable when the total benefit survives correction costs. Compare permissive and conservative settings before discarding a method. Route doubtful items to a low-risk use such as drafting or clarification. Keep choices reversible. Never use awkwardness alone to penalize the learner. Wrong grammar, changed meaning and unearned credit require separate handling. A flag is a request to inspect an example, not a verdict.
+
 ## Attack the bottleneck
 
 1. **Work backward.** Describe the successful user action and biggest recurring expense. Pick a falsifiable bet, its cheapest serious competitor and a previously untried approach that could change the economics. Keep the short plan in BUILD-STATUS.md. Get a working version running early.
