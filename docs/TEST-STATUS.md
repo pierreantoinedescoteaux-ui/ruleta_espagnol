@@ -48,11 +48,11 @@ Aucun résultat confirmé pour cette version.
 
 **Partial delivery** · [R109](REVIEW.md?plain=1#L193), [R11](REVIEW.md?plain=1#L42), [R112](REVIEW.md?plain=1#L196), [R13](REVIEW.md?plain=1#L44), [R131](REVIEW.md?plain=1#L236), [R14](REVIEW.md?plain=1#L45), [R15](REVIEW.md?plain=1#L25), [R16](REVIEW.md?plain=1#L26), [R168](REVIEW.md?plain=1#L304), [R230](REVIEW.md?plain=1#L442), [R29](REVIEW.md?plain=1#L57), [R33](REVIEW.md?plain=1#L61), [R36](REVIEW.md?plain=1#L71), [R50](REVIEW.md?plain=1#L91), [R53](REVIEW.md?plain=1#L94)
 
-**Review needed** · [R102](REVIEW.md?plain=1#L186), [R128](REVIEW.md?plain=1#L230), [R133](REVIEW.md?plain=1#L244), [R252](REVIEW.md?plain=1#L485), [R256](REVIEW.md?plain=1#L493), [R257](REVIEW.md?plain=1#L497), [R258](REVIEW.md?plain=1#L498), [R259](REVIEW.md?plain=1#L499), [R260](REVIEW.md?plain=1#L500), [R266](REVIEW.md?plain=1#L516), [R272](REVIEW.md?plain=1#L529), [R84](REVIEW.md?plain=1#L153), [R85](REVIEW.md?plain=1#L154), [R86](REVIEW.md?plain=1#L155), [R87](REVIEW.md?plain=1#L156), [R88](REVIEW.md?plain=1#L157), [R89](REVIEW.md?plain=1#L158), [R90](REVIEW.md?plain=1#L159)
+**Review needed** · [R102](REVIEW.md?plain=1#L186), [R128](REVIEW.md?plain=1#L230), [R133](REVIEW.md?plain=1#L244), [R252](REVIEW.md?plain=1#L485), [R256](REVIEW.md?plain=1#L493), [R257](REVIEW.md?plain=1#L497), [R258](REVIEW.md?plain=1#L498), [R259](REVIEW.md?plain=1#L499), [R260](REVIEW.md?plain=1#L500), [R266](REVIEW.md?plain=1#L516), [R84](REVIEW.md?plain=1#L153), [R85](REVIEW.md?plain=1#L154), [R86](REVIEW.md?plain=1#L155), [R87](REVIEW.md?plain=1#L156), [R88](REVIEW.md?plain=1#L157), [R89](REVIEW.md?plain=1#L158), [R90](REVIEW.md?plain=1#L159)
 
 | Area | Tracked | Automated passes | Device or review pending | Future |
 |---|---:|---:|---:|---:|
-| Phone requests | 267 | 246 | 23 | 16 |
+| Phone requests | 267 | 246 | 22 | 16 |
 | Core app journeys | 24 | 24 | 0 | 0 |
 | Practice and dialogue · answers 4–8 | 16 | 16 | 0 | 0 |
 | Data and generation | 5 | 5 | 0 | 0 |
@@ -263,7 +263,7 @@ Some checks overlap. For example, the verb wall is one request with separate che
 | [R27](REVIEW.md?plain=1#L55) · Scenario progress | Live | [2026-12-31 · Pass](test-runs/2026-12-31T044158Z-full.md#R27) | — |
 | [R270](REVIEW.md?plain=1#L526) · Carry knowledge across exercise types | Requested | — | — |
 | [R271](REVIEW.md?plain=1#L527) · Preserve focused practice during simplification | Requested | — | — |
-| [R272](REVIEW.md?plain=1#L529) · Engine before dependent redesign | Documented | — | Review needed |
+| [R272](REVIEW.md?plain=1#L529) · Engine before dependent redesign | Documented | — | [2026-12-31 · Pass](test-runs/2026-12-31T052947Z-review.md#R272) |
 | [R273](REVIEW.md?plain=1#L530) · Measure scalable reuse | Requested | — | — |
 | [R274](REVIEW.md?plain=1#L531) · Test conditional transfer | Requested | — | — |
 | [R275](REVIEW.md?plain=1#L532) · Combine knowledge in replies | Requested | — | — |
