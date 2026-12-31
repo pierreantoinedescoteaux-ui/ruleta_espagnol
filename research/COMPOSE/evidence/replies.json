@@ -1,0 +1,542 @@
+[
+  {
+    "fr": "S’il pleut demain, je vais mettre les bottes rouges que j’ai achetées hier parce que je les aime mieux que les noires.",
+    "es": "Si mañana llueve, me voy a poner las botas rojas que compré ayer porque me gustan más que las negras.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "ok",
+    "target": "pronoun",
+    "state": "independent"
+  },
+  {
+    "fr": "S’il pleut demain, je vais mettre les bottes rouges que j’ai achetées hier parce que je les aime mieux que les noires.",
+    "es": "Si llueve mañana, voy a ponerme las botas rojas que compré ayer porque me gusta más que las negras.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "error",
+    "target": "number",
+    "state": "miss"
+  },
+  {
+    "fr": "S’il pleut demain, je vais mettre les bottes rouges que j’ai achetées hier parce que je les aime mieux que les noires.",
+    "es": "Si mañana llueve, me voy a poner las botas rojo que compré ayer porque me gustan más que las negras.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "error",
+    "target": "color",
+    "state": "miss"
+  },
+  {
+    "fr": "S’il pleut demain, je vais mettre les bottes rouges que j’ai achetées hier parce que je les aime mieux que les noires.",
+    "es": "Si mañana llueve, voy ponerme las botas rojas que compré ayer porque me gustan más que las negras.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "error",
+    "target": "plan",
+    "state": "miss"
+  },
+  {
+    "fr": "S’il pleut demain, je vais mettre les bottes rouges que j’ai achetées hier parce que je les aime mieux que les noires.",
+    "es": "Si mañana llueve, voy a me poner las botas rojas que compré ayer porque me gustan más que las negras.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "error",
+    "target": "pronoun",
+    "state": "miss"
+  },
+  {
+    "fr": "S’il pleut demain, je vais mettre les bottes rouges que j’ai achetées hier parce que je les aime mieux que les noires.",
+    "es": "Si mañana llueve, voy a usar las botas rojas que compré ayer porque me gustan más que las negras.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "ok",
+    "target": "pronoun",
+    "state": "bypassed"
+  },
+  {
+    "fr": "S’il pleut demain, je vais mettre les bottes rouges que j’ai achetées hier parce que je les aime mieux que les noires.",
+    "es": "Ayer compré unas botas rojas. Si mañana llueve, me las voy a poner porque me gustan más que las negras.",
+    "group": "hard",
+    "message": "met",
+    "grammar": "ok",
+    "target": "pronoun",
+    "state": "independent"
+  },
+  {
+    "fr": "S’il pleut demain, je vais mettre les bottes rouges que j’ai achetées hier parce que je les aime mieux que les noires.",
+    "es": "Si llueve mañana, las que me voy a poner son las botas rojas que compré ayer. Las prefiero a las negras.",
+    "group": "hard",
+    "message": "met",
+    "grammar": "ok",
+    "target": "number",
+    "state": "bypassed"
+  },
+  {
+    "fr": "S’il pleut demain, je vais mettre les bottes rouges que j’ai achetées hier parce que je les aime mieux que les noires.",
+    "es": "Como me gustan más que las negras, si mañana llueve me pondré las botas rojas que compré ayer.",
+    "group": "hard",
+    "message": "met",
+    "grammar": "ok",
+    "target": "plan",
+    "state": "bypassed"
+  },
+  {
+    "fr": "S’il pleut demain, je vais mettre les bottes rouges que j’ai achetées hier parce que je les aime mieux que les noires.",
+    "es": "Si mañana llueve, me voy a poner las botas rojas que compré ayer aunque me gustan más las negras.",
+    "group": "hard",
+    "message": "changed",
+    "grammar": "ok",
+    "target": "number",
+    "state": "independent"
+  },
+  {
+    "fr": "S’il pleut demain, je vais mettre les bottes rouges que j’ai achetées hier parce que je les aime mieux que les noires.",
+    "es": "Si mañana no llueve, voy a ponerme las botas rojas que compré ayer porque me gustan más que las negras.",
+    "group": "hard",
+    "message": "changed",
+    "grammar": "ok",
+    "target": "pronoun",
+    "state": "independent"
+  },
+  {
+    "fr": "S’il pleut demain, je vais mettre les bottes rouges que j’ai achetées hier parce que je les aime mieux que les noires.",
+    "es": "Si mañana llueve, voy a ponerme las botas rojas que compré ayer porque las negras me gustan menos.",
+    "group": "hard",
+    "message": "met",
+    "grammar": "ok",
+    "target": "number",
+    "state": "independent"
+  },
+  {
+    "fr": "Je vais mettre les chaussettes blanches.",
+    "es": "Me voy a poner las medias blancas.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "ok",
+    "target": "pronoun",
+    "state": "independent"
+  },
+  {
+    "fr": "Je vais mettre les chaussettes blanches.",
+    "es": "Voy a ponerme los calcetines blancos.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "ok",
+    "target": "pronoun",
+    "state": "independent"
+  },
+  {
+    "fr": "Je vais mettre les chaussettes blanches.",
+    "es": "Me voy a ponerme las medias blancas.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "error",
+    "target": "pronoun",
+    "state": "miss"
+  },
+  {
+    "fr": "Je vais mettre les chaussettes blanches.",
+    "es": "Voy a ponerme las medias blancos.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "error",
+    "target": "color",
+    "state": "miss"
+  },
+  {
+    "fr": "Je vais mettre les chaussettes blanches.",
+    "es": "Me voy a poner las medias negras.",
+    "group": "ordinary",
+    "message": "changed",
+    "grammar": "ok",
+    "target": "pronoun",
+    "state": "independent"
+  },
+  {
+    "fr": "Je vais mettre les chaussettes blanches.",
+    "es": "Voy a usar las medias blancas.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "ok",
+    "target": "pronoun",
+    "state": "bypassed"
+  },
+  {
+    "fr": "Je vais mettre les chaussettes blanches.",
+    "es": "Las medias blancas, esas sí me las voy a poner.",
+    "group": "hard",
+    "message": "met",
+    "grammar": "ok",
+    "target": "pronoun",
+    "state": "independent"
+  },
+  {
+    "fr": "Je vais mettre les chaussettes blanches.",
+    "es": "Voy a poner las medias blancas.",
+    "group": "hard",
+    "message": "unknown",
+    "grammar": "ok",
+    "target": "pronoun",
+    "state": "probe"
+  },
+  {
+    "fr": "Je vais mettre les chaussettes blanches.",
+    "es": "A la niña le voy a poner las medias blancas.",
+    "group": "hard",
+    "message": "changed",
+    "grammar": "ok",
+    "target": "pronoun",
+    "state": "bypassed"
+  },
+  {
+    "fr": "Je vais mettre les chaussettes blanches.",
+    "es": "¿Las blancas o las de rayas? Voy a…",
+    "group": "hard",
+    "message": "unknown",
+    "grammar": "unknown",
+    "target": "pronoun",
+    "state": "unknown"
+  },
+  {
+    "fr": "J’aime les bottes rouges.",
+    "es": "Me gustan las botas rojas.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "ok",
+    "target": "number",
+    "state": "independent"
+  },
+  {
+    "fr": "J’aime les bottes rouges.",
+    "es": "Me gusta las botas rojas.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "error",
+    "target": "number",
+    "state": "miss"
+  },
+  {
+    "fr": "J’aime les bottes rouges.",
+    "es": "Me gustan las botas rojos.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "error",
+    "target": "color",
+    "state": "miss"
+  },
+  {
+    "fr": "J’aime les bottes rouges.",
+    "es": "A mi hermana le gustan las botas rojas.",
+    "group": "ordinary",
+    "message": "changed",
+    "grammar": "ok",
+    "target": "number",
+    "state": "independent"
+  },
+  {
+    "fr": "J’aime les bottes rouges.",
+    "es": "Me encantan las botas rojas.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "ok",
+    "target": "number",
+    "state": "bypassed"
+  },
+  {
+    "fr": "J’aime les bottes rouges.",
+    "es": "Las botas rojas sí que me gustan.",
+    "group": "hard",
+    "message": "met",
+    "grammar": "ok",
+    "target": "number",
+    "state": "independent"
+  },
+  {
+    "fr": "J’aime les bottes rouges.",
+    "es": "Me gustan las botas de color rojo.",
+    "group": "hard",
+    "message": "met",
+    "grammar": "ok",
+    "target": "color",
+    "state": "bypassed"
+  },
+  {
+    "fr": "J’aime les bottes rouges.",
+    "es": "Me gusta el color de las botas rojas.",
+    "group": "hard",
+    "message": "changed",
+    "grammar": "ok",
+    "target": "number",
+    "state": "probe"
+  },
+  {
+    "fr": "J’aime les bottes rouges.",
+    "es": "Las botas rojas me gusta, pero me quedan apretadas.",
+    "group": "hard",
+    "message": "met",
+    "grammar": "error",
+    "target": "number",
+    "state": "miss"
+  },
+  {
+    "fr": "J’aime les bottes rouges.",
+    "es": "A mí me gustan mucho las botas rojas, aunque a mi mamá no le gustan nada.",
+    "group": "hard",
+    "message": "met",
+    "grammar": "ok",
+    "target": "number",
+    "state": "independent"
+  },
+  {
+    "fr": "J’ai envie de courir demain.",
+    "es": "Tengo ganas de correr mañana.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "ok",
+    "target": "desire",
+    "state": "independent"
+  },
+  {
+    "fr": "J’ai envie de courir demain.",
+    "es": "Tengo ganas correr mañana.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "error",
+    "target": "desire",
+    "state": "miss"
+  },
+  {
+    "fr": "J’ai envie de courir demain.",
+    "es": "Tengo ganas de corro mañana.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "error",
+    "target": "desire",
+    "state": "miss"
+  },
+  {
+    "fr": "J’ai envie de courir demain.",
+    "es": "Quiero correr mañana.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "ok",
+    "target": "desire",
+    "state": "bypassed"
+  },
+  {
+    "fr": "J’ai envie de courir demain.",
+    "es": "No tengo ganas de correr mañana.",
+    "group": "ordinary",
+    "message": "changed",
+    "grammar": "ok",
+    "target": "desire",
+    "state": "independent"
+  },
+  {
+    "fr": "J’ai envie de courir demain.",
+    "es": "La verdad, tengo unas ganas tremendas de salir a correr mañana.",
+    "group": "hard",
+    "message": "met",
+    "grammar": "ok",
+    "target": "desire",
+    "state": "independent"
+  },
+  {
+    "fr": "J’ai envie de courir demain.",
+    "es": "¿Sabe de qué tengo ganas? De salir a correr mañana.",
+    "group": "hard",
+    "message": "met",
+    "grammar": "ok",
+    "target": "desire",
+    "state": "independent"
+  },
+  {
+    "fr": "J’ai envie de courir demain.",
+    "es": "Tengo ganas de que salgas a correr mañana.",
+    "group": "hard",
+    "message": "changed",
+    "grammar": "ok",
+    "target": "desire",
+    "state": "independent"
+  },
+  {
+    "fr": "J’ai envie de courir demain.",
+    "es": "Mañana salgo a correr, tenga ganas o no.",
+    "group": "hard",
+    "message": "changed",
+    "grammar": "ok",
+    "target": "desire",
+    "state": "bypassed"
+  },
+  {
+    "fr": "Nous habitons à Cali depuis trois mois.",
+    "es": "Vivimos en Cali desde hace tres meses.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "ok",
+    "target": "duration",
+    "state": "independent"
+  },
+  {
+    "fr": "Nous habitons à Cali depuis trois mois.",
+    "es": "Vivimos en Cali desde tres meses.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "error",
+    "target": "duration",
+    "state": "miss"
+  },
+  {
+    "fr": "Nous habitons à Cali depuis trois mois.",
+    "es": "Vivimos en Cali desde hacen tres meses.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "error",
+    "target": "duration",
+    "state": "miss"
+  },
+  {
+    "fr": "Nous habitons à Cali depuis trois mois.",
+    "es": "Llevamos tres meses viviendo en Cali.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "ok",
+    "target": "duration",
+    "state": "bypassed"
+  },
+  {
+    "fr": "Nous habitons à Cali depuis trois mois.",
+    "es": "Vivimos en Cali desde hace tres años.",
+    "group": "ordinary",
+    "message": "changed",
+    "grammar": "ok",
+    "target": "duration",
+    "state": "independent"
+  },
+  {
+    "fr": "Nous habitons à Cali depuis trois mois.",
+    "es": "Hace tres meses que vivimos en Cali.",
+    "group": "hard",
+    "message": "met",
+    "grammar": "ok",
+    "target": "duration",
+    "state": "bypassed"
+  },
+  {
+    "fr": "Nous habitons à Cali depuis trois mois.",
+    "es": "Hace tres meses vivíamos en Cali.",
+    "group": "hard",
+    "message": "changed",
+    "grammar": "ok",
+    "target": "duration",
+    "state": "bypassed"
+  },
+  {
+    "fr": "Nous habitons à Cali depuis trois mois.",
+    "es": "Mi hermano y yo vivimos en Cali desde hace ya tres meses.",
+    "group": "hard",
+    "message": "met",
+    "grammar": "ok",
+    "target": "duration",
+    "state": "independent"
+  },
+  {
+    "fr": "Nous habitons à Cali depuis trois mois.",
+    "es": "Desde hace tres meses vivimos en Cali, pero trabajamos en Palmira.",
+    "group": "hard",
+    "message": "met",
+    "grammar": "ok",
+    "target": "duration",
+    "state": "independent"
+  },
+  {
+    "fr": "Je vais rendre les deux livres bleus à la bibliothèque demain pour éviter une amende.",
+    "es": "Mañana voy a devolver los dos libros azules a la biblioteca para evitar una multa.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "ok",
+    "target": "plan",
+    "state": "independent"
+  },
+  {
+    "fr": "Je vais rendre les deux livres bleus à la bibliothèque demain pour éviter une amende.",
+    "es": "Mañana voy devolver los dos libros azules a la biblioteca para que no me multen.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "error",
+    "target": "plan",
+    "state": "miss"
+  },
+  {
+    "fr": "Je vais rendre les deux livres bleus à la bibliothèque demain pour éviter une amende.",
+    "es": "Mañana voy a devolver los dos libros azul a la biblioteca para evitar una multa.",
+    "group": "ordinary",
+    "message": "met",
+    "grammar": "error",
+    "target": "color",
+    "state": "miss"
+  },
+  {
+    "fr": "Je vais rendre les deux livres bleus à la bibliothèque demain pour éviter une amende.",
+    "es": "Voy a devolver mañana los dos libros azules a la biblioteca para pagar la multa.",
+    "group": "ordinary",
+    "message": "changed",
+    "grammar": "ok",
+    "target": "plan",
+    "state": "independent"
+  },
+  {
+    "fr": "Je vais rendre les deux livres bleus à la bibliothèque demain pour éviter une amende.",
+    "es": "Para que no me cobren una multa, mañana devuelvo los dos libros azules a la biblioteca.",
+    "group": "hard",
+    "message": "met",
+    "grammar": "ok",
+    "target": "plan",
+    "state": "bypassed"
+  },
+  {
+    "fr": "Je vais rendre les deux livres bleus à la bibliothèque demain pour éviter une amende.",
+    "es": "Mañana voy a la biblioteca a devolver los dos libros azules para que no me multen.",
+    "group": "hard",
+    "message": "met",
+    "grammar": "ok",
+    "target": "plan",
+    "state": "probe"
+  },
+  {
+    "fr": "Je vais rendre les deux livres bleus à la bibliothèque demain pour éviter une amende.",
+    "es": "Los dos libros azules se los voy a devolver mañana a la biblioteca para que no me cobren una multa.",
+    "group": "hard",
+    "message": "met",
+    "grammar": "ok",
+    "target": "plan",
+    "state": "independent"
+  },
+  {
+    "fr": "Je vais rendre les deux livres bleus à la bibliothèque demain pour éviter une amende.",
+    "es": "Mañana voy a sacar los dos libros azules de la biblioteca para evitar una multa.",
+    "group": "hard",
+    "message": "changed",
+    "grammar": "ok",
+    "target": "color",
+    "state": "independent"
+  },
+  {
+    "fr": "Je vais rendre les deux livres bleus à la bibliothèque demain pour éviter une amende.",
+    "es": "Mañana voy a devolver los dos libros azules a la biblioteca para que no me cobran una multa.",
+    "group": "hard",
+    "message": "met",
+    "grammar": "error",
+    "target": "plan",
+    "state": "independent"
+  },
+  {
+    "fr": "Je vais rendre les deux livres bleus à la bibliothèque demain pour éviter une amende.",
+    "es": "Para ahorrarme la multa, mañana le voy a devolver a la biblioteca los dos libros de tapas azules.",
+    "group": "hard",
+    "message": "met",
+    "grammar": "ok",
+    "target": "color",
+    "state": "independent"
+  }
+]

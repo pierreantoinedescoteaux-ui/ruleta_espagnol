@@ -15,7 +15,9 @@ const genders = {
   'les vêtements':'m','les œufs':'m','les biscuits':'m'
 }
 export function features({es,fr,gender={}}) {
-  const clean = fr.replace(/ \((?:Colombie|Espagne)\)$/u,'')
+  const clean = (fr.match(/comment dire « ([^»]+) »/u)?.[1]??fr)
+    .replace(/ \((?:Colombie|en Espagne|téléphonique|message|presse écrite|adresse électronique)\)$/u,'')
+  if(/ (?:de|à|a|en)$/.test(es)||/ (?:de|à|en)$| ou | et le /.test(clean))return null
   const sp = /^(el|la|los|las|un|una) (.+)$/u.exec(es)
   const fp = /^(le |la |les |un |une |l[’'])(.+)$/u.exec(clean)
   if (!sp || !fp || /[()?,/«»]/.test(es+clean)) return null
@@ -172,9 +174,11 @@ export function build(s) {
   if(!who || !item?.es || !item?.fr) return {skip:'missing actor or lexeme'}
   const n=features(item), activity=role==='activity'
   const [color,other]=colors
-  const describe=has('description'), compare=has('comparison'), like=has('preference')||compare
+  const describe=has('description')||has('comparison'), compare=has('comparison'), like=has('preference')||compare
   const wantsAction=has('plan') || has('desire')
   const act=activity?[item.es,item.fr]:actions[action]
+  if(parts.some(p=>!['description','comparison','preference','plan','desire','condition','past','reason','purpose'].includes(p)))return {skip:'unknown part'}
+  if(activity&&(!wantsAction||like||describe||has('past'))||has('desire')&&(has('plan')||like||describe||has('past')))return {skip:'incompatible predicate'}
   if(has('condition')&&!situations[context]) return {skip:'unknown condition'}
   if(!activity&&!n) return {skip:'unparsed determiner or gloss'}
   if((describe||compare)&&(!n?.fg||!palette[color]||compare&&(!palette[other]||other===color))) return {skip:'need distinct known colors and gender'}
@@ -184,9 +188,13 @@ export function build(s) {
   const nodes=[], add=(...xs)=>nodes.push(...xs)
   const trigger=has('condition')?condition(context):null
   if(trigger&&!s.tail) add(trigger)
-  if(has('desire')) add(...desire(person,item))
+  if(has('desire')) add(...desire(person,n||item))
   else {
-    if(has('plan')) add(plan(person,act,s.climb))
+    if(has('plan')) {
+      const predicate=plan(person,act,s.climb)
+      if(activity)predicate.forms.forEach(f=>f.marks.lexeme=f.status==='met'?yes:'unknown')
+      add(predicate)
+    }
     else if(like) add(liking(n,person,s.pastLike))
     else if(!describe&&!has('past')) return {skip:'no independent predicate'}
     if(has('past')&&!wantsAction&&!like&&!describe){

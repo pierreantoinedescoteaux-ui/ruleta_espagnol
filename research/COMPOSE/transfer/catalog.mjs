@@ -1,3 +1,4 @@
+import {predicate,modal,connective} from './intent.mjs'
 import {topics} from '../../../js/catalog.js'
 import {keyFor} from '../../../js/stars.js'
 import {fits} from '../relations.mjs'
@@ -47,6 +48,8 @@ export function factsFor(c,arm,external={}) {
     }
   }
   if(arm==='hybrid'){
+    if(predicate(c)){ roles.activity=true;source.push('infinitive phrase') }
+    if(/^(?:porque|para|pero|aunque)$/.test(c.es))roles.link=true
     if(c.es==='la calabacín')return {roles:{},source:'article conflict'}
     // A lexicon sense alone doesn't identify the card's sense.
     if(c.topics[0]==='Le corps en mouvement'||c.topics[0]==='Animaux de Colombie') delete roles.eat
@@ -69,7 +72,17 @@ export function physical(c,role,context,basis){
 // Deterministic balancing. Select a purpose from semantic settings, independently
 // of label, record order or the example containing this sense.
 export const hash = text=>Array.from(text).reduce((h,x)=>(Math.imul(31,h)+x.codePointAt(0))>>>0,0)
-export function* offers(c,facts){
+export function* offers(c,facts,known=[]){
+  if(facts.roles.link===true){
+    for(const activity of known.filter(k=>k.es==='correr'||k.es==='caminar')){
+      const t=connective(c,activity)
+      if(t)yield t
+    }
+  }
+  if(facts.roles.activity===true){
+    yield modal(c,'advice',null,facts.source)
+    yield modal(c,'proposal','weekend',facts.source)
+  }
   for(const role of Object.keys(contexts)){
     if(facts.roles[role]!==true)continue
     for(const context of contexts[role]){
@@ -93,8 +106,8 @@ export function select(cards,{unit,known,newKeys=[],goal,context,facts,limit=1,a
   const out=[]
   for(const c of cards){
     if(unit&&!c.topics.includes(unit)||!known.includes(c.key)&&!newKeys.includes(c.key))continue
-    const f=facts?.[c.key]??factsFor(c,'declared')
-    for(const t of offers(c,f)){
+    const f=facts ? facts[c.key]??{roles:{}} : factsFor(c,'declared')
+    for(const t of offers(c,f,cards.filter(x=>known.includes(x.key)))){
       if(t.skip||!t.skills.includes(goal)||context&&context!==t.context||avoid.includes(norm(t.es)))continue
       out.push({...t,goal,newKeys:newKeys.filter(k=>t.keys.includes(k)),rank:f.rank?.[t.context]??0})
     }

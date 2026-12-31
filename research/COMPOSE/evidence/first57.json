@@ -1,0 +1,442 @@
+[
+ {
+  "stage": 5,
+  "keys": 231,
+  "added": 231,
+  "novel": 231,
+  "arms": {
+   "local": {
+    "served": 212,
+    "added": 212,
+    "novel": 212,
+    "activities": 0,
+    "information": 0,
+    "candidates": 212,
+    "ms": 12,
+    "bytes": 69772
+   },
+   "missing": {
+    "served": 0,
+    "added": 0,
+    "novel": 0,
+    "activities": 0,
+    "information": 0,
+    "candidates": 0,
+    "ms": 2,
+    "bytes": 2
+   },
+   "declared": {
+    "served": 128,
+    "added": 128,
+    "novel": 128,
+    "activities": 182,
+    "information": 248,
+    "candidates": 558,
+    "ms": 48,
+    "bytes": 316245
+   },
+   "inferred": {
+    "served": 142,
+    "added": 142,
+    "novel": 142,
+    "activities": 312,
+    "information": 284,
+    "candidates": 738,
+    "ms": 80,
+    "bytes": 413295
+   },
+   "wide": {
+    "served": 142,
+    "added": 142,
+    "novel": 142,
+    "activities": 144,
+    "information": 284,
+    "candidates": 570,
+    "ms": 26,
+    "bytes": 321497
+   },
+   "shared": {
+    "served": 142,
+    "added": 142,
+    "novel": 142,
+    "activities": 116,
+    "information": 284,
+    "candidates": 542,
+    "ms": 31,
+    "bytes": 304712
+   },
+   "hybrid": {
+    "served": 146,
+    "added": 146,
+    "novel": 146,
+    "activities": 193,
+    "information": 284,
+    "candidates": 623,
+    "ms": 50,
+    "bytes": 363160
+   }
+  },
+  "rssKiB": 78072,
+  "signalSeconds": 0.942,
+  "engineSeconds": 0.642,
+  "rev": "dcd5212a39e85ccadaa04ed81f7085971324b3ae",
+  "input": "69853fbf01c47721068a0989aefda3bdbe7709fba47b7dfe84d8b6178eaaa766",
+  "peakChildrenKiB": 78456
+ },
+ {
+  "stage": 20,
+  "keys": 824,
+  "added": 593,
+  "novel": 590,
+  "arms": {
+   "local": {
+    "served": 765,
+    "added": 553,
+    "novel": 551,
+    "activities": 0,
+    "information": 0,
+    "candidates": 765,
+    "ms": 23,
+    "bytes": 248958
+   },
+   "missing": {
+    "served": 0,
+    "added": 0,
+    "novel": 0,
+    "activities": 0,
+    "information": 0,
+    "candidates": 0,
+    "ms": 6,
+    "bytes": 2
+   },
+   "declared": {
+    "served": 392,
+    "added": 264,
+    "novel": 262,
+    "activities": 182,
+    "information": 776,
+    "candidates": 1350,
+    "ms": 106,
+    "bytes": 750662
+   },
+   "inferred": {
+    "served": 424,
+    "added": 282,
+    "novel": 280,
+    "activities": 312,
+    "information": 848,
+    "candidates": 1584,
+    "ms": 153,
+    "bytes": 880626
+   },
+   "wide": {
+    "served": 424,
+    "added": 282,
+    "novel": 280,
+    "activities": 173,
+    "information": 848,
+    "candidates": 1445,
+    "ms": 78,
+    "bytes": 805572
+   },
+   "shared": {
+    "served": 424,
+    "added": 282,
+    "novel": 280,
+    "activities": 134,
+    "information": 848,
+    "candidates": 1406,
+    "ms": 94,
+    "bytes": 782347
+   },
+   "hybrid": {
+    "served": 428,
+    "added": 282,
+    "novel": 280,
+    "activities": 203,
+    "information": 848,
+    "candidates": 1479,
+    "ms": 72,
+    "bytes": 847714
+   }
+  },
+  "rssKiB": 113812,
+  "signalSeconds": 0.776,
+  "engineSeconds": 0.93,
+  "rev": "dcd5212a39e85ccadaa04ed81f7085971324b3ae",
+  "input": "64b33ade959069fbcece90bd01aa54707cb30d9ed6b86c234aecb31caa33c786",
+  "peakChildrenKiB": 113812
+ },
+ {
+  "stage": 51,
+  "keys": 2182,
+  "added": 1358,
+  "novel": 1339,
+  "arms": {
+   "local": {
+    "served": 2023,
+    "added": 1258,
+    "novel": 1242,
+    "activities": 0,
+    "information": 0,
+    "candidates": 2025,
+    "ms": 55,
+    "bytes": 662528
+   },
+   "missing": {
+    "served": 0,
+    "added": 0,
+    "novel": 0,
+    "activities": 0,
+    "information": 0,
+    "candidates": 0,
+    "ms": 12,
+    "bytes": 2
+   },
+   "declared": {
+    "served": 1050,
+    "added": 658,
+    "novel": 651,
+    "activities": 186,
+    "information": 2088,
+    "candidates": 3324,
+    "ms": 193,
+    "bytes": 1837298
+   },
+   "inferred": {
+    "served": 1148,
+    "added": 724,
+    "novel": 716,
+    "activities": 312,
+    "information": 2296,
+    "candidates": 3756,
+    "ms": 211,
+    "bytes": 2085475
+   },
+   "wide": {
+    "served": 1148,
+    "added": 724,
+    "novel": 716,
+    "activities": 355,
+    "information": 2296,
+    "candidates": 3799,
+    "ms": 204,
+    "bytes": 2116297
+   },
+   "shared": {
+    "served": 1148,
+    "added": 724,
+    "novel": 716,
+    "activities": 269,
+    "information": 2296,
+    "candidates": 3713,
+    "ms": 177,
+    "bytes": 2065312
+   },
+   "hybrid": {
+    "served": 1153,
+    "added": 725,
+    "novel": 717,
+    "activities": 332,
+    "information": 2294,
+    "candidates": 3779,
+    "ms": 181,
+    "bytes": 2155508
+   }
+  },
+  "rssKiB": 178724,
+  "signalSeconds": 0.813,
+  "engineSeconds": 1.873,
+  "rev": "dcd5212a39e85ccadaa04ed81f7085971324b3ae",
+  "input": "0ce614e419ff354771f98a4d0a9004255cc0390b21034f9feab2bade54c7f06a",
+  "control": {
+   "propagation/reference": {
+    "by_role": {
+     "wear": {
+      "requested": 21,
+      "candidate": 21
+     },
+     "carry": {
+      "requested": 18,
+      "candidate": 18
+     },
+     "eat": {
+      "requested": 10,
+      "candidate": 10
+     },
+     "ride": {
+      "requested": 8,
+      "candidate": 8
+     },
+     "activity": {
+      "requested": 8,
+      "candidate": 8
+     },
+     "drink": {
+      "requested": 6,
+      "candidate": 6
+     }
+    },
+    "candidates_in_multiple_contexts": 29
+   },
+   "COMPOSE/reference": {
+    "supported": 12,
+    "investigate": [],
+    "answer_differences": []
+   }
+  },
+  "stress": [
+   1000,
+   1000
+  ],
+  "other": [
+   1448,
+   1448
+  ],
+  "combined": [
+   2448,
+   2448
+  ],
+  "hybrid": [
+   3730,
+   3730
+  ],
+  "peakChildrenKiB": 178724
+ },
+ {
+  "stage": 57,
+  "keys": 2324,
+  "added": 142,
+  "novel": 128,
+  "arms": {
+   "local": {
+    "served": 2155,
+    "added": 132,
+    "novel": 121,
+    "activities": 0,
+    "information": 0,
+    "candidates": 2157,
+    "ms": 48,
+    "bytes": 708783
+   },
+   "missing": {
+    "served": 0,
+    "added": 0,
+    "novel": 0,
+    "activities": 0,
+    "information": 0,
+    "candidates": 0,
+    "ms": 17,
+    "bytes": 2
+   },
+   "declared": {
+    "served": 1106,
+    "added": 56,
+    "novel": 56,
+    "activities": 186,
+    "information": 2200,
+    "candidates": 3492,
+    "ms": 206,
+    "bytes": 1932543
+   },
+   "inferred": {
+    "served": 1218,
+    "added": 70,
+    "novel": 69,
+    "activities": 312,
+    "information": 2436,
+    "candidates": 3966,
+    "ms": 204,
+    "bytes": 2205097
+   },
+   "wide": {
+    "served": 1218,
+    "added": 70,
+    "novel": 69,
+    "activities": 359,
+    "information": 2436,
+    "candidates": 4013,
+    "ms": 165,
+    "bytes": 2238491
+   },
+   "shared": {
+    "served": 1218,
+    "added": 70,
+    "novel": 69,
+    "activities": 269,
+    "information": 2436,
+    "candidates": 3923,
+    "ms": 167,
+    "bytes": 2185069
+   },
+   "hybrid": {
+    "served": 1223,
+    "added": 70,
+    "novel": 69,
+    "activities": 332,
+    "information": 2434,
+    "candidates": 3989,
+    "ms": 200,
+    "bytes": 2277610
+   }
+  },
+  "rssKiB": 175624,
+  "signalSeconds": 0.695,
+  "engineSeconds": 1.621,
+  "rev": "dcd5212a39e85ccadaa04ed81f7085971324b3ae",
+  "input": "0cc0e3b8982be4ea2b3a2f995e97e17c05999da08d5bc8866debfb49087b13b0",
+  "control": {
+   "propagation/reference": {
+    "by_role": {
+     "wear": {
+      "requested": 21,
+      "candidate": 21
+     },
+     "carry": {
+      "requested": 18,
+      "candidate": 18
+     },
+     "eat": {
+      "requested": 10,
+      "candidate": 10
+     },
+     "ride": {
+      "requested": 8,
+      "candidate": 8
+     },
+     "activity": {
+      "requested": 8,
+      "candidate": 8
+     },
+     "drink": {
+      "requested": 6,
+      "candidate": 6
+     }
+    },
+    "candidates_in_multiple_contexts": 29
+   },
+   "COMPOSE/reference": {
+    "supported": 12,
+    "investigate": [],
+    "answer_differences": []
+   }
+  },
+  "stress": [
+   1000,
+   1000
+  ],
+  "other": [
+   1516,
+   1516
+  ],
+  "combined": [
+   2516,
+   2516
+  ],
+  "hybrid": [
+   3934,
+   3934
+  ],
+  "peakChildrenKiB": 178724
+ }
+]

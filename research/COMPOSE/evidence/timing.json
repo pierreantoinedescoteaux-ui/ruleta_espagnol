@@ -1,0 +1,6 @@
+{
+  "measurement":"Synthetic model work. Elapsed seconds from shell date +%s, including writing and checking. No learner or human reviewer time measured.",
+  "review":{"start":1798728210,"finish":1798728267,"seconds":57,"pairs":86,"grammar":84,"meaning":81,"odd":50,"useful":79,"odd_and_useful":44,"excluded":[23,25,26,46,50,61,65]},
+  "authorship":{"start":1798728277,"finish":1798728314,"seconds":37,"tasks":8,"alternatives":8,"foils":8},
+  "criteria":{"grammar":"Both cue and model grammatically usable.","meaning":"French cue licenses Spanish model and ordinary action is coherent.","odd":"Context, motivation, regional wording or phrasing is marked.","useful":"Usable as practice including marked but possible cases, excluding severe local ambiguity."}
+}

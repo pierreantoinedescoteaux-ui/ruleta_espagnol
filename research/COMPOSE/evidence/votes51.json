@@ -1,0 +1,690 @@
+[
+  {
+    "id": 1,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A shirt is wearable, though the rain gives little reason for this choice."
+  },
+  {
+    "id": 2,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Idiomatic expression of feeling better in both languages."
+  },
+  {
+    "id": 3,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Los pantalones can denote one pair, matching le pantalon."
+  },
+  {
+    "id": 4,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Finding a table and eating a particular burger is coherent."
+  },
+  {
+    "id": 5,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The region lacks a geographical anchor, but the previous discussion can supply one."
+  },
+  {
+    "id": 6,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The French repeats question as its own motivation. The transit inquiry is clear."
+  },
+  {
+    "id": 7,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The meeting and coffee connection needs context. Lo can refer to the overall matter."
+  },
+  {
+    "id": 8,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Une pastèque matches una sandía."
+  },
+  {
+    "id": 9,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Running in menswear is possible. The category sounds like a store label here."
+  },
+  {
+    "id": 10,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "La salud que mencionaste sounds vague, but lo can refer to the issue as a whole."
+  },
+  {
+    "id": 11,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A blouse alone is an unusual cold-weather choice, though entirely wearable."
+  },
+  {
+    "id": 12,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Asking the guide about a particular road is natural."
+  },
+  {
+    "id": 13,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "The weekend plan and personal preference match."
+  },
+  {
+    "id": 14,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A tisane is a plausible infusión at a café."
+  },
+  {
+    "id": 15,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Chicken is a plausible menu selection."
+  },
+  {
+    "id": 16,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Both cues locate the point of interest on the far bank."
+  },
+  {
+    "id": 17,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Preparing during an interview sounds backwards. Another event could be implied."
+  },
+  {
+    "id": 18,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Trancones is particularly apt for Colombian traffic jams."
+  },
+  {
+    "id": 19,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A detached villa can be a chalé. The reason for preparing mid-interview is vague."
+  },
+  {
+    "id": 20,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The guide needs an implied link to the grandson, as on a family history tour."
+  },
+  {
+    "id": 21,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Writing about the brother as a topic is impersonal but intelligible."
+  },
+  {
+    "id": 22,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A debate about a living room needs context, such as a property dispute."
+  },
+  {
+    "id": 23,
+    "grammar": true,
+    "meaning": false,
+    "odd": false,
+    "useful": false,
+    "reason": "Tenis means sneakers. Chaussures alone does not specify that kind of shoe."
+  },
+  {
+    "id": 24,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "The cue clearly selects the plantain sense of plátano."
+  },
+  {
+    "id": 25,
+    "grammar": true,
+    "meaning": false,
+    "odd": true,
+    "useful": false,
+    "reason": "Both texts describe eating a payment card. The action lacks a plausible food object."
+  },
+  {
+    "id": 26,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": false,
+    "reason": "Piso exterior is a Spanish real-estate expression. In Colombia it readily suggests exterior flooring. Apartamento con vista a la calle avoids the ambiguity."
+  },
+  {
+    "id": 27,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A scarf in the rain is possible, though the weather connection is weak."
+  },
+  {
+    "id": 28,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A sweater is a plausible layer for running."
+  },
+  {
+    "id": 29,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The French justification repeats question. Asking about a port is clear."
+  },
+  {
+    "id": 30,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A reply about a bookstore is plausible."
+  },
+  {
+    "id": 31,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Eating butter alone sounds unusual but it is edible."
+  },
+  {
+    "id": 32,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A running skirt is possible, even if a generic skirt sounds unusual."
+  },
+  {
+    "id": 33,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A category of children’s clothing sounds odd as a specific running outfit."
+  },
+  {
+    "id": 34,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Runners can wear gloves in cold weather."
+  },
+  {
+    "id": 35,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A farm tour supplies a plausible reason to ask the guide about a cow."
+  },
+  {
+    "id": 36,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The French justification repeats question, but the record-store inquiry works."
+  },
+  {
+    "id": 37,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A carrot works as a snack from a market."
+  },
+  {
+    "id": 38,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A hat can be worn for warmth."
+  },
+  {
+    "id": 39,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Researching a particular truck at a library is specialized but plausible."
+  },
+  {
+    "id": 40,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The repeated concept of help is clumsy. Research on athletics is intelligible."
+  },
+  {
+    "id": 41,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A skirt is wearable, though its link with rain is weak."
+  },
+  {
+    "id": 42,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The part is underspecified. Lo can refer to the larger issue behind that part."
+  },
+  {
+    "id": 43,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Writing about a prime minister as a topic is plausible."
+  },
+  {
+    "id": 44,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Checking facts about an architect in a debate is plausible."
+  },
+  {
+    "id": 45,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Taking the motorcycle on a trip conveys the same choice."
+  },
+  {
+    "id": 46,
+    "grammar": true,
+    "meaning": false,
+    "odd": true,
+    "useful": false,
+    "reason": "The cue names the actual side window. Taking a pane of glass as transport is incoherent."
+  },
+  {
+    "id": 47,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Writing about a text is coherent despite the repeated verb."
+  },
+  {
+    "id": 48,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A police station can be the subject of a public debate."
+  },
+  {
+    "id": 49,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A particular promenade can be researched in a library."
+  },
+  {
+    "id": 50,
+    "grammar": true,
+    "meaning": false,
+    "odd": true,
+    "useful": false,
+    "reason": "Ponerse in this frame requires something wearable. A shopping center fails that test."
+  },
+  {
+    "id": 51,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "An accordion is an unusual debate topic but could be the subject of a factual dispute."
+  },
+  {
+    "id": 52,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Whole coconut is an unusual table order, but the food sense works."
+  },
+  {
+    "id": 53,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "The Sunday opening schedule matches."
+  },
+  {
+    "id": 54,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A cyclone is a plausible library research topic."
+  },
+  {
+    "id": 55,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Wearing gloves in the cold is straightforward."
+  },
+  {
+    "id": 56,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Braga for underwear is regionally marked. Panty is more familiar in Colombia. The intended garment is possible."
+  },
+  {
+    "id": 57,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The printer issue is implicit. Lo works for the situation as a whole."
+  },
+  {
+    "id": 58,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "One particular raspberry is a tiny market snack, but grammatical and edible."
+  },
+  {
+    "id": 59,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "An individual croissant is a plausible purchase and snack."
+  },
+  {
+    "id": 60,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Explaining the situation involving a young man requires implied background."
+  },
+  {
+    "id": 61,
+    "grammar": false,
+    "meaning": false,
+    "odd": true,
+    "useful": false,
+    "reason": "Both la mitad de que and la moitié de dont leave de without its complement. The thing halved is unclear."
+  },
+  {
+    "id": 62,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Asking a guide about a documentary is natural."
+  },
+  {
+    "id": 63,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A market can sell prepared salmon."
+  },
+  {
+    "id": 64,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Wine is a plausible café order."
+  },
+  {
+    "id": 65,
+    "grammar": false,
+    "meaning": true,
+    "odd": true,
+    "useful": false,
+    "reason": "French needs du collège ou du lycée. The school levels are left as alternatives, and preparing during the interview sounds odd."
+  },
+  {
+    "id": 66,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Question repeats in French. Terminal de buses would sound more Colombian."
+  },
+  {
+    "id": 67,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Repetitive French reason, but a clear inquiry about an image."
+  },
+  {
+    "id": 68,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The reason repeats help. A search for information about a particular student is possible."
+  },
+  {
+    "id": 69,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A suit is wearable. Rain is a weak reason for choosing one."
+  },
+  {
+    "id": 70,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "La uva suggests one grape here. A serving of grapes would more naturally be las uvas."
+  },
+  {
+    "id": 71,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Discussing a bus stop and checking facts is plausible in a civic debate."
+  },
+  {
+    "id": 72,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Horse can denote meat in a food context. Carne de caballo would make the unusual choice clearer."
+  },
+  {
+    "id": 73,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Putting on unspecified clothes because it rains feels underinformative, but ropa is correctly singular."
+  },
+  {
+    "id": 74,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Work clothing can be a meeting topic. Lo can refer to the whole matter."
+  },
+  {
+    "id": 75,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Plain celery sounds unusual as a planned market meal but is edible."
+  },
+  {
+    "id": 76,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A tomato can be eaten on its own."
+  },
+  {
+    "id": 77,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "La natación que mencionaste is stilted for the general activity, though understandable."
+  },
+  {
+    "id": 78,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Nylon stockings are an unconventional but possible running choice."
+  },
+  {
+    "id": 79,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Calcetines is understood, though medias is common in Colombia."
+  },
+  {
+    "id": 80,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Asking a guide about butter makes sense on a food tour."
+  },
+  {
+    "id": 81,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Tocar la guitarra is the right expression for playing the instrument."
+  },
+  {
+    "id": 82,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Religion can be an interview topic, though preparing during the interview needs context."
+  },
+  {
+    "id": 83,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A contract is a reasonable topic. The timing of the preparation remains unclear."
+  },
+  {
+    "id": 84,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Sala can mean salon. The French reason repeats question."
+  },
+  {
+    "id": 85,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Beer is an unusual running drink, but a post-run beer is entirely possible."
+  },
+  {
+    "id": 86,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A natural elliptical drink order in both languages."
+  }
+]

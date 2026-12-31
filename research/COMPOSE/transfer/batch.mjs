@@ -43,7 +43,7 @@ export function batch(stage,out,signals){
     let added=0,novel=0,physical=0,extension=0
     for(const c of cards){
       const fact=factsFor(c,arm,external.get(c.key))
-      const tasks=arm==='local'?[local(c)].filter(Boolean):Array.from(offers(c,fact)).filter(t=>t.es)
+      const tasks=arm==='local'?[local(c)].filter(Boolean):Array.from(offers(c,fact,cards)).filter(t=>t.es)
       const key={key:c.key,batch:c.stage}
       const topic=c.topics[0]
       const cell=byTopic[topic]??={keys:0,served:0,candidates:0,skips:{}}
@@ -58,13 +58,13 @@ export function batch(stage,out,signals){
           if(obs.message!=='met'||obs.evidence[t.target]!=='independent'||t.spans.some(s=>s.start<0))throw Error(JSON.stringify(t))
         }
         if(!seen.has(norm(t.es))&&!result){
-          result={...key,family:t.spec.role||'retrieved',target:t.target,output:t.es}
+          result={...key,family:t.spec.role||t.parts[0],target:t.target,output:t.es}
           seen.add(norm(t.es))
         }
         if(t.parts.includes('plan')&&t.parts.includes('past'))extension++
         if(t.parts.includes('plan')&&!t.parts.includes('past')&&t.parts.includes('condition'))physical++
         cell.candidates++
-        inc(byRole,t.spec.role||'retrieved')
+        inc(byRole,t.spec.role||t.parts[0])
         for(const p of t.parts)inc(byPart,p)
         rows.push({...flat(t),batch:c.stage,novel:fresh.has(c.key)})
       }
@@ -84,7 +84,7 @@ export function batch(stage,out,signals){
     jsonl(prefix+'-keys.jsonl',coverage)
     writeFileSync(prefix+'-distribution.json',JSON.stringify({byTopic,byPart,byPos,byRole,failures},null,2))
     report.arms[arm]={served:seen.size,added,novel,activities:physical,information:extension,candidates:rows.length,
-      ms:Math.round(performance.now()-start),bytes:JSON.stringify(rows).length}
+      ms:Math.round(performance.now()-start),bytes:Buffer.byteLength(JSON.stringify(rows))}
     if(arm==='hybrid'){
       const primary=rows.filter(r=>r.parts.includes('past'))
       const other=rows.filter(r=>!r.parts.includes('past'))

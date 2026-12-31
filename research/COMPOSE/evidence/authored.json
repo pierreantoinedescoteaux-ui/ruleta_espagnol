@@ -1,0 +1,90 @@
+[
+  {
+    "id": "A1",
+    "action": "reservar",
+    "subject": "una habitación",
+    "purpose": "quedarme cerca del hospital",
+    "fr": "S’il reste de la place, je vais réserver une chambre dans l’hôtel que tu m’as recommandé hier parce que je veux loger près de l’hôpital.",
+    "es": "Si hay cupo, voy a reservar una habitación en el hotel que me recomendaste ayer porque quiero quedarme cerca del hospital.",
+    "alternative": "Si hay disponibilidad, voy a reservar un cuarto en el hotel que me recomendaste ayer porque quiero alojarme cerca del hospital.",
+    "foil": "Si hay cupo, voy a reservar una habitación en el hotel que me recomendaste ayer porque quiero quedarme lejos del hospital.",
+    "change": "near → far"
+  },
+  {
+    "id": "A2",
+    "action": "imprimir",
+    "subject": "el formulario",
+    "purpose": "firmarlo antes de la cita",
+    "fr": "Si j’ai le temps ce soir, je vais imprimer le formulaire que tu m’as envoyé parce que je veux le signer avant le rendez-vous.",
+    "es": "Si tengo tiempo esta noche, voy a imprimir el formulario que me enviaste porque quiero firmarlo antes de la cita.",
+    "alternative": "Si esta noche tengo tiempo, voy a imprimir el formulario que me mandaste porque quiero firmarlo antes de la cita.",
+    "foil": "Si tengo tiempo esta noche, voy a imprimir el formulario que me enviaste porque quiero firmarlo después de la cita.",
+    "change": "before → after"
+  },
+  {
+    "id": "A3",
+    "action": "recargar",
+    "subject": "la tarjeta del bus",
+    "purpose": "evitar la fila de mañana",
+    "fr": "Si le kiosque est encore ouvert, je vais recharger ma carte de bus parce que je veux éviter la file d’attente de demain.",
+    "es": "Si el quiosco sigue abierto, voy a recargar mi tarjeta del bus porque quiero evitar la fila de mañana.",
+    "alternative": "Si el kiosco todavía está abierto, voy a recargar mi tarjeta del bus porque mañana no quiero hacer fila.",
+    "foil": "Si el quiosco sigue abierto, voy a recargar tu tarjeta del bus porque quiero evitar la fila de mañana.",
+    "change": "my card → your card"
+  },
+  {
+    "id": "A4",
+    "action": "cambiar",
+    "subject": "las pilas",
+    "purpose": "probar la linterna esta noche",
+    "fr": "Si je trouve des piles neuves, je vais changer celles de la lampe de poche parce que je veux la tester ce soir.",
+    "es": "Si encuentro pilas nuevas, voy a cambiar las de la linterna porque quiero probarla esta noche.",
+    "alternative": "Si encuentro pilas nuevas, voy a reemplazar las pilas de la linterna porque quiero probarla esta noche.",
+    "foil": "Si encuentro pilas nuevas, voy a cambiar las de la linterna porque quiero probarla mañana por la mañana.",
+    "change": "tonight → tomorrow morning"
+  },
+  {
+    "id": "A5",
+    "action": "llamar",
+    "subject": "la veterinaria",
+    "purpose": "pedir una cita para mi gata",
+    "fr": "Si ma chatte continue à boiter, je vais appeler la vétérinaire que tu connais parce que je veux prendre rendez-vous pour elle.",
+    "es": "Si mi gata sigue cojeando, voy a llamar a la veterinaria que conoces porque quiero pedir una cita para mi gata.",
+    "alternative": "Si mi gata sigue coja, voy a llamar a la veterinaria que tú conoces porque quiero sacarle una cita a mi gata.",
+    "foil": "Si mi gata sigue cojeando, voy a llamar a la veterinaria que conoces porque quiero cancelar una cita para mi gata.",
+    "change": "book → cancel"
+  },
+  {
+    "id": "A6",
+    "action": "guardar",
+    "subject": "el recibo",
+    "purpose": "pedir un reembolso",
+    "fr": "Si je paie en espèces, je vais garder le reçu que me donnera le caissier parce que je veux demander un remboursement.",
+    "es": "Si pago en efectivo, voy a guardar el recibo que me dé el cajero porque quiero pedir un reembolso.",
+    "alternative": "Si pago en efectivo, voy a conservar el recibo que me entregue el cajero porque quiero solicitar un reembolso.",
+    "foil": "Si pago con tarjeta, voy a guardar el recibo que me dé el cajero porque quiero pedir un reembolso.",
+    "change": "cash → card"
+  },
+  {
+    "id": "A7",
+    "action": "devolver",
+    "subject": "las llaves",
+    "purpose": "entregar el apartamento hoy",
+    "fr": "Si le propriétaire vient, je vais lui rendre les deux clés parce que je veux restituer l’appartement aujourd’hui.",
+    "es": "Si viene el dueño, le voy a devolver las dos llaves porque quiero entregar el apartamento hoy.",
+    "alternative": "Si viene el propietario, voy a devolverle ambas llaves porque hoy quiero entregar el apartamento.",
+    "foil": "Si viene el dueño, le voy a devolver una sola llave porque quiero entregar el apartamento hoy.",
+    "change": "both keys → just one"
+  },
+  {
+    "id": "A8",
+    "action": "apagar",
+    "subject": "el celular",
+    "purpose": "dormir sin interrupciones",
+    "fr": "Si je termine tôt ce soir, je vais éteindre mon téléphone portable parce que je veux dormir sans que personne ne me dérange.",
+    "es": "Si termino temprano esta noche, voy a apagar mi celular porque quiero dormir sin interrupciones.",
+    "alternative": "Si esta noche termino temprano, voy a apagar el celular porque quiero dormir sin que me molesten.",
+    "foil": "Si termino temprano esta noche, voy a prender mi celular porque quiero dormir sin interrupciones.",
+    "change": "switch off → switch on"
+  }
+]
