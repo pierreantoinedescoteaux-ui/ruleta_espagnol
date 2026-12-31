@@ -75,7 +75,7 @@
   "after90": 150,
   "imported": 35,
   "short": 21,
-  "delayed": 17,
+  "delayed": 14,
   "strict": 12,
   "local": 216,
   "repair": 4,
@@ -146,14 +146,14 @@
     "shown": [
      "number"
     ],
-    "next": "Au présent, complète avec gustar. Me ___ los libros.",
-    "reason": "Isole la difficulté avec un autre exemple."
+    "next": "Qu’est-ce qui te plaît ? Écris « los objetos » pour les choses ou « la acción » pour le fait de le faire.",
+    "reason": "Les deux sens sont possibles."
    },
    {
     "label": "return",
     "day": 18,
     "opening": "¿Qué ropa eliges? Explica tu elección.",
-    "cue": "Si demain il pleut, je vais mettre les bottes parce qu’elles me plaisent.",
+    "cue": "Si demain il pleut… · les bottes · Dis que ces choses te plaisent.",
     "text": "Si mañana llueve, voy a ponerme las botas porque me gustan.",
     "credit": [
      "condition",
@@ -244,7 +244,7 @@
     "reason": "Isole la difficulté avec un autre exemple."
    }
   ],
-  "bytes": 1102701,
+  "bytes": 1102690,
   "turns": 2038
  },
  {
@@ -428,7 +428,7 @@
     "reason": "Isole la difficulté avec un autre exemple."
    }
   ],
-  "bytes": 1103147,
+  "bytes": 1103073,
   "turns": 2038
  },
  {
@@ -445,21 +445,21 @@
   },
   "introduced": 323,
   "after90": 141,
-  "imported": 177,
-  "short": 88,
-  "delayed": 105,
+  "imported": 176,
+  "short": 90,
+  "delayed": 86,
   "strict": 52,
-  "local": 138,
-  "repair": 21,
-  "rejoined": 21,
-  "other": 634,
+  "local": 140,
+  "repair": 20,
+  "rejoined": 20,
+  "other": 636,
   "masked": 44,
   "activities": {
-   "wear": 168,
+   "wear": 172,
    "activity": 27,
    "eat": 29,
-   "carry": 21,
-   "ride": 18
+   "carry": 15,
+   "ride": 17
   },
   "months": [
    [
@@ -495,7 +495,7 @@
    [
     180,
     323,
-    177,
+    176,
     52
    ]
   ],
@@ -614,7 +614,7 @@
     "reason": "Réutilise ce que tu connais dans une situation."
    }
   ],
-  "bytes": 1116107,
+  "bytes": 1115187,
   "turns": 2038
  },
  {
@@ -633,7 +633,7 @@
   "after90": 147,
   "imported": 181,
   "short": 88,
-  "delayed": 119,
+  "delayed": 110,
   "strict": 70,
   "local": 153,
   "repair": 15,
@@ -800,7 +800,7 @@
     "reason": "Je ne peux pas vérifier cette réponse. Reformule ou passe."
    }
   ],
-  "bytes": 1107454,
+  "bytes": 1107157,
   "turns": 2038
  }
 ]

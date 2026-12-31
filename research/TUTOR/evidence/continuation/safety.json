@@ -4,6 +4,7 @@
  "unclear": 22,
  "explicit": 46,
  "aliases": 6,
+ "choices": 180,
  "examples": {
   "explicit": {
    "cue": "Si demain il pleut, je vais mettre les bottes parce qu’elles me plaisent.",

@@ -100,7 +100,7 @@ function project(s,e){
   if(e.scope!=='guided')return
   delete s.follow
   // A bounded detour. Rejoin even if the contrast itself required a hint.
-  if(e.returnTo)s.follow={kind:'return',...e.returnTo}
+  if(e.returnTo)s.follow={kind:'return',...e.returnTo,reference:e.reference}
   else if(e.lane!=='return'){
     const k=penalty[0]??e.diagnostic?.[0]??pending.find(([,v])=>v==='bypassed')?.[0]??pending[0]?.[0]??shown[0]??(!credit.length?target:null)
     if(k&&e.format==='reply'&&!penalty.length&&!pending.length&&!credit.length&&
@@ -112,7 +112,7 @@ function project(s,e){
       s.follow={kind:'contrast',key:k}
     }else if(k&&e.format==='reply'){
       s.follow={kind:'contrast',key:k,goal:target,context,object:e.object,other:e.other,
-        invitation:e.invitation,identity:e.identity}
+        invitation:e.invitation,identity:e.identity,clarification:e.clarification}
     }else if(k&&e.new)s.follow={kind:'fade',key:k}
   }
 }
@@ -135,6 +135,8 @@ export function submit(s,t,o,id,day){
   const supportedByModel=o.fullModel||s.reveals?.[invitationId(t)]===day||undefined
   const production=['reply','sentence'].includes(t.format)
   const e={id,day,diagnostic,supportedByModel,redirected:t.redirected,recent:recent.length?recent:undefined,exposed:t.exposed,focusBefore:s.focus?structuredClone(s.focus):undefined,endFocus:s.focus?.targets.at(-1)===t.target,target:t.target,scope:t.scope??'guided',context:t.context,object:t.object,other:t.other,
+    clarification:o.clarification==='referent'?'referent':undefined,
+    reference:t.clarify&&['action','objects'].includes(o.reference)?o.reference:undefined,
     identity:t.identity,format:t.format,production,lane:t.lane,
     ...production?{surface:response(t,o),fresh:unseen(s,t,o),member:o.member,invitation:t.invitation,unbound:t.unbound}:{},
     returnTo:t.returnTo,new:t.new,position:t.position,message:o.message,delay:o.delay,
@@ -302,6 +304,12 @@ export function next(bank,s,day,options={}){
     if(f.kind==='return'||f.kind==='clarify'){
       const r=f.other?column(bank,f.key,f.other):byKey.get(f.key).full.find(t=>t.context===f.context&&t.object===f.object&&(!f.identity||t.identity===f.identity))
       if(r&&f.kind==='clarify')return decorate(r,'return','Je ne peux pas vérifier cette réponse. Reformule ou passe.')
+      if(r&&f.reference){
+        const meaning=f.reference==='action'?'Dis que tu aimes faire cela.':'Dis que ces choses te plaisent.'
+        const cue=(r.intention??r.cue)+' · '+meaning
+        const models=f.reference==='action'?r.models.map(x=>x.replace(/gustan\.$/u,'gusta.')):r.models
+        return decorate({...r,models,cue,reference:f.reference},'return','Reprends la conversation.')
+      }
       if(r)return decorate(r,'return','Reprends la conversation.')
       // An open response can demonstrate agreement on a previously
       // unknown referent. The original invitation still exists.
@@ -311,7 +319,11 @@ export function next(bank,s,day,options={}){
           'return','Reprends la conversation.')
       }
     }else{
-      const q=request(bank,s,f.key,f.kind,day,options)
+      const q=f.clarification==='referent'&&f.key==='number'?
+        decorate({target:f.key,skills:[f.key],format:'choice',context:'référence',clarify:true,
+          cue:'Qu’est-ce qui te plaît ? Écris « los objetos » pour les choses ou « la acción » pour le fait de le faire.',
+          models:['los objetos','la acción'],supplied:[f.key]},'contrast','Les deux sens sont possibles.') :
+        request(bank,s,f.key,f.kind,day,options)
       if(f.goal)q.returnTo={key:f.goal,context:f.context,object:f.object,other:f.other,invitation:f.invitation,identity:f.identity}
       return q
     }

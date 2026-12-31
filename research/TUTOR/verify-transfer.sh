@@ -36,4 +36,8 @@ printf '%s\n' /envie 'Quiero correr.' de 'Tengo ganas de correr.' /passé abrí 
 printf '%s\n' abriste /quitter | node "$here/play.mjs" "$out/synthetic.json" 5 >>"$out/play.log"
 grep -q 'Reprends la conversation' "$out/play.log"
 grep -q 'Hier · tú · abrir' "$out/play.log"
+printf '%s\n' '/présent abrir' abro '/thème Vêtements et boutiques' /quitter |
+  node "$here/play.mjs" "$out/review.json" 63 >"$out/review.log"
+grep -q 'Aujourd’hui · tú · abrir' "$out/review.log"
+grep -q 'Révision choisie.*le magasin' "$out/review.log"
 printf 'Verified. See %s\n' "$out"

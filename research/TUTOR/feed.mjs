@@ -54,6 +54,10 @@ export function register(cards,pairs){
 }
 
 export function readTurn(index,reader,q,answer,help=[]){
+  if(q.clarify){
+    const i=q.models.findIndex(x=>norm(x)===norm(answer))
+    return [q,{message:i<0?'unknown':'met',help,evidence:{},reference:['objects','action'][i]}]
+  }
   if(!q.registered)return interpret(index,q,answer,help)
   const raw=reader(q.registered,answer,help)
   const result=receive({...q.registered,target:'lexeme'},{...raw,help},answer,q)

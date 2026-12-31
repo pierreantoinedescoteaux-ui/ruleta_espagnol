@@ -20,7 +20,12 @@ export function receive(t,o,answer,display=t){
     supplied:(t.supplied??[]).map(k=>rename(t,k)),basis:t.basis})
   const evidence={}
   const words=tokens(answer)
-  let different=false
+  // A matched span can earn its own decision. Supply a stable utterance
+  // identity only when the whole exercise wording matches (after lead-in).
+  const start=Math.min(...o.locations.map(p=>p.at))
+  const same=Number.isInteger(start)&&start>=0&&words.slice(start).join(' ')===
+    tokens(display.models?.[0]??t.es).join(' ')
+  let different=!same,clarification
   const help=(o.help??[]).map(k=>rename(t,k))
   const visible=[...q.supplied,...help]
   for(const [skill,status] of Object.entries(o.evidence??{})){
@@ -46,14 +51,19 @@ export function receive(t,o,answer,display=t){
     // With an unspecified antecedent the learner can like doing the
     // activity. Singular gusta is then defensible even with plural objects.
     if(skill==='number'&&status==='miss'&&/\bgustan\b/u.test(t.es)&&
-       (display.open||/ça me plaît/iu.test(display.cue??t.fr))&&
+       !display.reference&&(display.open||/ça me plaît/iu.test(display.cue??t.fr))&&
        spans.some(p=>words.slice(p.at,p.end).includes('gusta'))){
+      clarification='referent'
       evidence[key]='probe'
+      continue
+    }
+    if(skill==='number'&&display.reference==='action'){
+      evidence[key]=spans.some(p=>words.slice(p.at,p.end).includes('gusta'))?'bypassed':'probe'
       continue
     }
     evidence[key]=status
   }
-  return {q,o:{message:o.message,help,evidence,uncertain:o.uncertain,basis:o.basis,
+  return {q,o:{message:o.message,help,evidence,clarification,uncertain:o.uncertain,basis:o.basis,
     ...different?{member:-1}:{}}}
 }
 export function consume(bank,s,t,observation,id,day,answer){

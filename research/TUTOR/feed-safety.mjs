@@ -13,7 +13,7 @@ const {observe}=await import(root+'/research/COMPOSE/transfer/read.mjs')
 const trace=JSON.parse(readFileSync(file))
 const {bank,accepted}=register(catalog(63),trace.discovered_propagation)
 const index=indexAnswers(bank)
-const results={count:accepted.length,open:0,unclear:0,explicit:0,aliases:0,examples:{}}
+const results={count:accepted.length,open:0,unclear:0,explicit:0,aliases:0,choices:0,examples:{}}
 for(const q of accepted){
   const text=q.models[0],k=q.target
   const play=(s,t,answer,day)=>{
@@ -31,7 +31,28 @@ for(const q of accepted){
       assert.equal(probe,kind!=='explicit')
       assert.equal(e.penalty.includes('number'),kind==='explicit')
       assert.ok(!e.credit.includes('number'))
-      assert.equal(next(bank,restore(save(s)),1).target,'number')
+      const follow=next(bank,restore(save(s)),1)
+      assert.equal(follow.target,'number')
+      if(probe){
+        assert.ok(follow.clarify)
+        for(const [reply,word] of [['la acción','gusta'],['los objetos','gustan']]){
+          const branch=restore(save(s))
+          const choice=play(branch,follow,reply,1)
+          assert.deepEqual(choice.credit,[])
+          const back=next(bank,restore(save(branch)),1)
+          assert.equal(back.lane,'return')
+          assert.ok(back.models[0].endsWith(word+'.'))
+          const later=restore(save(branch))
+          const tomorrow=next(bank,later,2)
+          const delayed=play(later,tomorrow,tomorrow.models[0],2)
+          assert.ok(!delayed.penalty.length&&delayed.credit.includes(k))
+          assert.equal(delayed.credit.includes('number'),word==='gustan')
+          if(word==='gusta')assert.ok(delayed.pending.some(([x,v])=>x==='number'&&v==='bypassed'))
+          results.choices++
+          const retry=play(branch,back,back.models[0],1)
+          assert.ok(!retry.penalty.length&&!retry.credit.includes('number'))
+        }
+      }
       results.examples[kind]??={cue:t.cue,answer,credit:e.credit,penalty:e.penalty,pending:e.pending}
     }
   }
