@@ -7107,6 +7107,9 @@ def plan_calendar(page,url):
     }""")
     page.reload()
     assert page.inner_text('#topic-link span')=='Se présenter'
+    for selector in ('#topic-link','#next-step'):
+        box=page.locator(selector).bounding_box()
+        assert min(box['width'],box['height'])>=44, (selector,box)
     check_unit_link(page,page.locator('#topic-link span'),'Se présenter',page.locator('#next-step'))
     page.click('#goal-open')
     page.wait_for_selector('.plan-day button.plan-challenge')

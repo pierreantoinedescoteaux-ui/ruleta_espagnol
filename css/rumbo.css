@@ -23,7 +23,7 @@
 #v-home .goal .bar{height:6px}
 #v-home .goal .bar i{background:light-dark(#008877,#75e6c6)}
 #v-home .resume-card{margin:0 0 18px;padding:9px;background:#40203c;color:white;box-shadow:0 4px #240e28;align-items:center}
-#v-home #topic-link:not([hidden]){color:#fff8e9;font-size:clamp(17px,5.1vw,22px);gap:7px}
+#v-home #topic-link:not([hidden]){min-height:44px;color:#fff8e9;font-size:clamp(17px,5.1vw,22px);gap:7px}
 #v-home #topic-link img{width:clamp(39px,12vw,56px);filter:drop-shadow(0 2px 3px #210d27a6)}
 #v-home #topic-link i{color:#7af2dc}
 #v-home .resume-card #next-step{min-height:52px;background:#ffce46;color:var(--plum);box-shadow:0 2px #c9891d}
