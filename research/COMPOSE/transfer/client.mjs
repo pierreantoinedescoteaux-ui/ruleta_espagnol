@@ -6,9 +6,10 @@ const topics=Object.keys(packs).sort((a,b)=>a.localeCompare(b,'fr'))
 function moduleFor(s){
   if(!s.unit)return courseData
   const entry=packs[s.unit]?.find(([c])=>c.key===s.item)
-  return entry&&lesson({dictionary:courseData.reviewed,repairs:courseData.repairs,source:'agent review'},entry)
+  return entry&&lesson({dictionary:courseData.reviewed,repairs:courseData.repairs,source:courseData.additions?.includes(s.item)?'supplied':'agent review'},entry)
 }
-const slot='compose.practice.v2',flagSlot='compose.example.v2'
+const suffix=courseData.additions?'.'+versionId:''
+const slot='compose.practice.v2'+suffix,flagSlot='compose.example.v2'+suffix
 let s=start(),flags=[],draft='',boxed='',persist=true
 const warning=()=>{$('warning').textContent='Stockage indisponible. La reprise et les signalements restent en mémoire jusqu’à la fermeture.';persist=false}
 try{
@@ -103,7 +104,8 @@ function render(){
       button('actions','Voir un exemple',()=>{s.help=['full'];render()})
     }
   }
-  const generated=t&&!paused?{cue:t.fr||t.body||'',opening:t.opening||'',model:t.es||t.model,context:t.context||t.title,usage:t.usage||'',
+  const supplemental=courseData.additions?.includes(s.item)
+  const generated=t&&!paused&&!supplemental?{cue:t.fr||t.body||'',opening:t.opening||'',model:t.es||t.model,context:t.context||t.title,usage:t.usage||'',
     keys:t.keys||[],version:versionId,ref:mode+'|'+(t.es||t.title),gap:t.gap||'',slots:t.meaning||t.pool?.[0].meaning||{}}:null
   $('flag').hidden=!generated
   const existing=flags.find(f=>f.ref===generated?.ref)

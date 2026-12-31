@@ -47,9 +47,16 @@ for name in ['attacks','fresh','workshop']:
 node('role-audit',folder/'audit',file='roles.txt')
 node('reference',file='small-audit.json')
 node('demo',dest/'Atelier.html')
+examples=['surprise','last-domain','hold16']
+supplement=folder/'NewTopics.html'
+node('demo',supplement,*(dest/'evidence'/(name+'.json') for name in examples),file='package.json')
+body=supplement.read_text()
+for name in examples:
+    for row in json.loads((dest/'evidence'/(name+'.json')).read_text()):
+        assert not any(row[k] in body for k in ('reply','retry','foil') if row.get(k)),row['key']
 shutil.copyfile(folder/'63/hybrid-keys.jsonl',dest/'coverage.jsonl')
 call(sys.executable,'-B','research/scale/depth.py','COMPOSE',file='depth.json')
 call(sys.executable,'-B',here/'report.py',folder,file='results.json')
 print((folder/'depth.json').read_text(),flush=True)
 if opt.browser:
-    call(sys.executable,'-B',here/'mobile.py',dest/'Atelier.html')
+    call(sys.executable,'-B',here/'mobile.py',dest/'Atelier.html',supplement)
