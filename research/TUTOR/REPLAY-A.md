@@ -13,7 +13,7 @@ Try `/atelier`, Enter, `que`, Enter, `bordar`, then *Debo bordar una flor.* The 
 
 **Check the results.** The script verifies the common fixture, baseline, evaluator, app component tests, regressions, adversarial checks, new construction, transfer at 51, 57 and 63, the five catalog stages, depth and six-month text histories. It also answers an alternative and resumes a focused exercise through the CLI. Compare `$out/weeks.json`, `$out/s63/{traces.json,samples.jsonl,cross.json,transfer.json,timing.txt}` and `$out/play.log`. The scenario runner and predictions don't read expected answers. Rebuild the two checked-in depth inputs only with `sh research/TUTOR/export.sh`. That command also reports where the full traces were written.
 
-For each reserve's first pass, clone this branch locally, detach at 44791f6 for 57 or bb15b6e for 63 in that disposable clone and run the following with the corresponding n. The raw comparison is reproducible via hashes in evidence/first57.json and evidence/first63.json. Run snapshot.mjs from the current branch on the resulting directory. The raw material and downloaded resources stay outside the branch.
+For each reserve's first pass, clone this branch locally, detach at 44791f6 for 57 or bb15b6e for 63 in that disposable clone and run the following with the corresponding n. The raw comparison was independently regenerated from both commits and matches the hashes in evidence/first57.json and evidence/first63.json. Run snapshot.mjs from the current branch on the resulting directory. The raw material and downloaded resources stay outside the branch.
 
 ```sh
 d=$(mktemp -d)

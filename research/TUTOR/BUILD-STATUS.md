@@ -1,4 +1,8 @@
-# TUTOR transfer A · partial, pre-test plan
+# TUTOR transfer A · engineering handoff
+
+**Current result.** Demonstrated for the bounded offline tutor on synthetic histories. See [results and limitations](RESULTS-A.md) and [clean reproduction](REPLAY-A.md). Use `sh research/TUTOR/verify-transfer.sh` or `node research/TUTOR/play.mjs /tmp/ruleta-fictif.json 63 research/TUTOR/workshop.jsonl` at the repository root. Earlier partial checkpoints and the pre-test predictions below are chronological.
+
+## Before testing · 1698487
 
 Base research/TUTOR 930aef42650fbf4f6c2f3815f09908f5a47fb6be. Research only. R270/274/277/279. No tests or reserve inspection yet.
 
@@ -48,3 +52,11 @@ Added independent typed six-month replay, counterfactual weekly histories, confl
 Supplying one or two previously taught missing parts rescued 52 multi-decision turns for the persistent learner, at a cost of fully independent delayed opportunities. First test still used help labels alone. Third blind review found three serious errors. A shown model leaked a word and conjugation outside its skill list. An inconclusive two-object reply left the second referent eligible for a fictitious first use. Answering about a cap instead of running shoes caused the same open question to recur 11/18 times. Record visible spans at display, remember attempts separately from judgments and defer redirected invitations with a specific recall later. Reviewer retested the turn loop (1/18), fresh context, unknown response, disclosure, save and abandonment. Their final hidden-model counterexample is now a separate regression. Open clothing replies now follow the actual setting even for a dress in the rain.
 
 Next run `sh research/TUTOR/verify-transfer.sh`, repeat the full simulator with display effects, apply the optional sibling gate to held-out additions and report both total audit effort and marginal checks. The present evidence for timing and replay precedes this correction. Partial pending final clean verification.
+
+## Final engineering check · d736255
+
+Clean checkout reproduced the decision traces, addition, costs, CLI restore, 51/57/63 transfer and depth. Re-exported both pre-reserve commits independently and matched all eight raw hashes. Detection of visible lexical spans initially removed 43 items. Hiding the translation recovered 42, leaving one visible and three repeated cues. The final 2,516 distinct exercises cover 63 topics. 1,195 delayed open matches in the controlled census, 49 topics offering generated replies. In a separate 180-day typed run, 317 introductions, 65 joined exchanges and 213 delayed target successes. A new obligation construction transferred from embroidery to declining an invitation without a policy edit. New data can be supplied as JSONL.
+
+A full matched run at 64f1afc after disclosure repairs gave 76/113 delayed successes for persistent errors, 60 completely unassisted, against 74/101 for protect alone. The persistent learner still got 52 complex turns, versus none with protect. The late placement exposes 154-date waits under overload. The narrow admission trial inspected 60 and 86 real chains. A sampling-only plan is cheap, the full experimental audit was expensive. Three independent reviewers broke earlier versions. The final correction also preserved full-model support after hiding the model. No simulated result establishes learning in people.
+
+First-round sibling inputs remained pinned. The latest separately checked pair at 11c3b45 + dfd8aef supplied 1,302/1,304 real tasks including repetitions. Two abstentions, zero independent credit on the neutral or copied controls. A changed observer can still issue a confidently false judgment. Keep uncertain cases in clarification and require evidence provenance. For a future unseen batch repeat the admission screen and independently price its omissions before adopting the sample rate. No claims for unconstrained interpretation, every-topic free conversation or production readiness.
