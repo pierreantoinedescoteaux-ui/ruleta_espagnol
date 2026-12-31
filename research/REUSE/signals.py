@@ -23,7 +23,7 @@ def strip_article(s):
 def signals(labels, lm=False):
     if not DATA:
         return {k:{} for k in labels}
-    kinds = [('wn3',ROOTS),('opus1',Corpus.anchors),('mini1',[PROMPTS,CONTEXT]),('ridge1',[ROOTS,list(CHOICES)])]
+    kinds = [('wn3',ROOTS),('opus1',Corpus.anchors),('mini2',[PROMPTS,CONTEXT]),('ridge2',[ROOTS,list(CHOICES)])]
     if lm:
         kinds.append(('qwen3',CHOICES))
     answers = {pair:{} for pair in labels}
@@ -41,14 +41,14 @@ def signals(labels, lm=False):
                     pending.append(pair)
             if not pending:
                 continue
-            if name == 'ridge1':
+            if name == 'ridge2':
                 import numpy as np
                 file = DATA/(key+'.npy')
                 encoder = Encoder()
                 if not file.exists():
                     np.save(file,fit_english(Graph(),encoder))
                 results = classify(encoder,[tuple(strip_article(s) for s in pair) for pair in pending],np.load(file))
-            elif name == 'mini1':
+            elif name == 'mini2':
                 results = Encoder().infer([tuple(strip_article(s) for s in pair) for pair in pending])
             elif name == 'qwen3':
                 judge = Judge()

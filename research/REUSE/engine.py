@@ -5,13 +5,14 @@ import json
 import os
 from pathlib import Path
 import re
+from frames import bind
 from language import language, analyze
 from signals import clean, signals, strip_article, DATA
 from sources import coarse
 
 HERE = Path(__file__).parent
 VERSION = hashlib.sha256(b''.join((HERE/n).read_bytes() for n in (
-    'engine.py','signals.py','language.py','sources.py','forms.mjs'))).hexdigest()[:12]
+    'engine.py','frames.py','signals.py','language.py','sources.py','forms.mjs'))).hexdigest()[:12]
 # One ordinary literal class may participate in several independent frames.
 TYPES = {
     'wearable': 'wear carry', 'warm':'wear carry', 'boots':'wear carry',
@@ -41,8 +42,8 @@ def choose(es,fr,obs,method):
     senses = graph.get('senses',{})
     candidates = [k for k in senses if k not in ('other','event','plant')]
     groups = {coarse(k) for k in candidates}
-    vector = obs.get('mini1',{})
-    train = obs.get('ridge1',[])
+    vector = obs.get('mini2',{})
+    train = obs.get('ridge2',[])
     head = strip_article(es).split()[0]
     match = next((LOOKUP[h] for h in (head,head.removesuffix('s'),head.removesuffix('es')) if h in LOOKUP),None)
     preferred = next((k for k in ('guide','rainGear','boots','warm') if k in candidates),None)
@@ -105,18 +106,23 @@ def infer(card,obs,method='hybrid'):
     # Negatives only express scope within this set of literal frames.
     roles = {r:r in positive for r in ROLES} if kind and (
         positive or kind in ('other','event','plant','furniture','verb')) else {}
+    # These are grammar boundaries, not deductions from missing semantic data.
+    if family=='noun':
+        roles.update(activity=False,color=False)
+    if family in ('clock','thermal'):
+        roles.update(duration=False,color=False)
     rank = {}
     if family=='noun':
-        rank = {k:round(v*.35,4) for k,v in obs.get('mini1',{}).get('context',{}).items()}
+        rank = {k:round(v*.35,4) for k,v in obs.get('mini2',{}).get('context',{}).items()}
         boosts = {'boots':{'rain':.82,'cold':.6}, 'warm':{'cold':.92},
                   'guide':{'navigate':.9},'rainGear':{'rain':.95},'beverage':{'thirst':.8},
                   'transport':{'travel':.9},'edible':{'hunger':.85},'animal':{'wildlife':.95},
                   'text':{'read':.8}}
         rank.update(boosts.get(kind,{}))
-    return dict(key=card['key'],es=card['es'],fr=card['fr'],family=family,kind=kind,
+    return bind(dict(key=card['key'],es=card['es'],fr=card['fr'],family=family,kind=kind,
                 features=features,roles=roles,rank=rank,source=source+'@'+VERSION,
                 status=confidence(kind,level),reliability=level,
-                limits='literal draft only, never credit or reject',evidence=obs)
+                limits='literal draft only, never credit or reject',evidence=obs))
 
 def build(rows,previous=None,method='hybrid'):
     """Authoritative snapshot. Removed keys disappear. Edited senses lose overrides."""

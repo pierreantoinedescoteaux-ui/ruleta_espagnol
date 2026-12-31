@@ -150,11 +150,11 @@ class Encoder:
             for label,values in bank.items():
                 self.centers[label] = [next(vectors) for _ in values.split('|')]
 
-    def encode(self, strings):
+    def encode(self, strings, size=64):
         import numpy as np
         result = []
-        for i in range(0,len(strings),64):
-            inputs = self.tokenizer.encode_batch(strings[i:i+64])
+        for i in range(0,len(strings),size):
+            inputs = self.tokenizer.encode_batch(strings[i:i+size])
             ids = np.array([x.ids for x in inputs],dtype=np.int64)
             mask = np.array([x.attention_mask for x in inputs],dtype=np.int64)
             out, = self.session.run(None,dict(input_ids=ids,attention_mask=mask,token_type_ids=ids*0))
@@ -166,7 +166,7 @@ class Encoder:
         import numpy as np
         if not pairs:
             return []
-        left,right = np.split(self.encode([s for lang in zip(*pairs) for s in lang]),2)
+        left,right = np.split(self.encode([s for lang in zip(*pairs) for s in lang],size=1),2)
         both = (left+right)*.5
         scores = {}
         for k,vecs in self.centers.items():
@@ -262,6 +262,6 @@ def fit_english(graph, encoder):
 
 def classify(encoder, pairs, model):
     import numpy as np
-    left,right = np.split(encoder.encode([s for lang in zip(*pairs) for s in lang]),2)
+    left,right = np.split(encoder.encode([s for lang in zip(*pairs) for s in lang],size=1),2)
     scores = np.column_stack([(left+right)*.5,np.ones(len(pairs))]) @ model
     return [sorted(zip(CHOICES,row),key=lambda x:-x[1])[:3] for row in scores.round(4).tolist()]

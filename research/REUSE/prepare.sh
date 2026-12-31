@@ -33,3 +33,9 @@ if [[ ${REUSE_LM:-0} == 1 ]]; then
         touch env/lm-ready
     fi
 fi
+fetch fr.tsv https://www.lexique.org/databases/Lexique383/Lexique383.tsv 637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b
+if [[ ${REUSE_NLI:-0} == 1 ]]; then
+    base=https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-mnli-xnli/resolve/8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c
+    fetch nli.json "$base/tokenizer.json" 3aca3ce69a0a35aeb144a52c4f1d41c4246b8785f8f398315cc8fb6b24057810
+    fetch nli.onnx "$base/onnx/model_quantized.onnx" 27c39e884c14b03cf46cfc5485971b6db70ff330220d93dfe729c63fde43af0e
+fi

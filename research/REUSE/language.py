@@ -5,7 +5,7 @@ from pathlib import Path
 import json
 import re
 import subprocess
-from signals import ART, clean
+from signals import ART, clean, DATA
 
 @lru_cache(None)
 def resources():
@@ -60,6 +60,17 @@ def direct(text):
             edges.append(dict(verb=verbs[0],head=tail[0],positive='no' not in words[:i],surface=w))
     return edges
 
+@lru_cache(None)
+def french():
+    forms = defaultdict(set)
+    if DATA and (DATA/'fr.tsv').exists():
+        with (DATA/'fr.tsv').open() as src:
+            for line in src:
+                word,_,_,pos,g,n = line.split('\t',6)[:6]
+                if pos=='NOM' and g in ('m','f'):
+                    forms[word,n].add(g)
+    return forms
+
 def noun_parts(es,fr):
     esmatch = re.fullmatch(ART,es)
     frmatch = re.fullmatch(r'(le |la |les |un |une |des |du |de la |de l’|l’)(.+)',fr)
@@ -75,6 +86,10 @@ def noun_parts(es,fr):
         features.update(frArticle=det.strip(),frHead=head,
                         frNumber='p' if det in ('les ','des ') else 's',
                         frGender={'le ':'m','la ':'f','un ':'m','une ':'f'}.get(det))
+        if not features['frGender']:
+            genders = french()[head.split()[0],features['frNumber']]
+            if len(genders)==1:
+                features.update(frGender=next(iter(genders)),frSource='Lexique383')
     return features
 
 # These are productive *forms*, not inferred equivalences between catalog IDs.
@@ -94,6 +109,10 @@ def language(es,fr):
         return 'duration',features
     if PALETTE.get(es) == fr:
         return 'color',features
+    if re.match(r'^(el |los )?(lunes|martes|miércoles|jueves|viernes|sábado|domingo)$|^a la(s)? |^por la (noche|mañana|tarde)$',es):
+        return 'clock',features
+    if es in ('caliente','frío','tibio','helado','fresco','cálido') and not features:
+        return 'thermal',features
     if features:
         return 'noun',features
     if (root in forms or 'v' in pos.get(root,[]) and root.endswith(('ar','er','ir'))) and first.endswith(('r','rse')):
