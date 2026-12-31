@@ -93,12 +93,28 @@ function replay(profile,world,policy,budget){
   stats.bytes=Buffer.byteLength(json)
   if(restored.log.length!==s.log.length)throw Error('lost events')
   const touched=s.log.slice(startIndex)
+  stats.afterGap=touched.find(e=>e.day>=76)?.lane
+  stats.production=touched.filter(e=>e.production).length
+  stats.withoutAssistance=touched.filter(e=>e.credit.includes(e.target)).length
+  if(stats.wrongCredit||stats.scopeErrors)throw Error('safety invariant failed')
   const uniqueAttempts=new Set(touched.filter(e=>e.credit.includes(e.target)||e.penalty.includes(e.target)).map(e=>e.target))
   stats.attemptedTargets=uniqueAttempts.size
   stats.noIndependent=touched.filter(e=>e.new&&!uniqueAttempts.has(e.target)).length
   stats.afterHalf=touched.filter(e=>e.new&&e.day>90).length
   const reached=new Set(touched.map(e=>e.target))
   const observed=new Set(touched.flatMap(e=>e.credit))
+  const byFamily={}
+  for(const [k,row] of byKey){
+    const r=byFamily[row.type]??={available:0,reached:0,unaided:0,untouched:0}
+    r.available++
+    if(reached.has(k))r.reached++
+    if(observed.has(k))r.unaided++
+    if(!s.memory[k])r.untouched++
+  }
+  stats.estimatedMinutesPerMonth=round(stats.seconds/360)
+  stats.secondsPer100=round(stats.seconds*100/stats.turns)
+  stats.delayPerMonth=round(stats.delayed/6)
+  stats.decisionsPerMonth=round(stats.turns/6)
   const byStage={}
   for(const c of cards){
     const r=byStage[c.stage]??={available:0,reached:0,unaided:0,untouched:0}
@@ -107,9 +123,9 @@ function replay(profile,world,policy,budget){
     if(observed.has(c.key))r.unaided++
     if(!s.memory[c.key])r.untouched++
   }
-  return {...stats,active,initial,byStage,maxStale,never:path.length-Object.keys(s.memory).length,
+  return {...stats,active,initial,byStage,byFamily,maxStale,never:path.length-Object.keys(s.memory).length,
     reached:reached.size,unaided:observed.size,
-    eligible:path.length,probe:user.probe(path,187),wait:[.5,.95,1].map(p=>percentile(wait,p)),
+    eligible:path.length,probe:user.probe(path,187,observed),wait:[.5,.95,1].map(p=>percentile(wait,p)),
     latency:[.5,.95,.99,1].map(p=>round(percentile(lat,p))),byType,months,events}
 }
 const profiles=mode==='quick'?['persistent','strong']:['low','persistent','recover','returning','strong','assisted','late']

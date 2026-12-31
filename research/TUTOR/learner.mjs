@@ -47,13 +47,16 @@ export function learner(profile,world,seed){
     }
     return {evidence,help,message:Object.values(evidence).includes('miss')?'unknown':'met'}
   }
-  function probe(path,day){
-    let retained=0,attempted=0
+  function probe(path,day,observed){
+    let retained=0,attempted=0,demonstrated=0
     for(const k of path){
       if(records.has(k))attempted++
-      if(draw(k+'#test',seed)<chance(k,day,'unseen',true))retained++
+      if(draw(k+'#test',seed)<chance(k,day,'unseen',true)){
+        retained++
+        if(observed.has(k))demonstrated++
+      }
     }
-    return {retained,attempted,total:path.length}
+    return {retained,demonstrated,attempted,total:path.length}
   }
   return {answer,probe,learn}
 }
