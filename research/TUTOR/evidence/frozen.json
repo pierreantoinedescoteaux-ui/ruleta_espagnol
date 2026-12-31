@@ -1,0 +1,410 @@
+{
+  "rows": [
+    {
+      "answer": "Me gustan las botas",
+      "cue": "j’aime les bottes",
+      "want": "independent",
+      "actual": "independent",
+      "verified": {
+        "credit": [
+          "number"
+        ],
+        "penalty": [],
+        "follow": "color",
+        "exercise": "Les cahiers rouges · los cuadernos ___"
+      },
+      "inferred": {
+        "credit": [
+          "number"
+        ],
+        "penalty": [],
+        "follow": "color",
+        "exercise": "Les cahiers rouges · los cuadernos ___"
+      },
+      "missing": {
+        "credit": [],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "noisy": {
+        "credit": [],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      }
+    },
+    {
+      "answer": "Me gusta los conciertos",
+      "cue": "j’aime les concerts",
+      "want": "miss",
+      "actual": "miss",
+      "verified": {
+        "credit": [],
+        "penalty": [
+          "number"
+        ],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "inferred": {
+        "credit": [],
+        "penalty": [
+          "number"
+        ],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "missing": {
+        "credit": [],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "noisy": {
+        "credit": [],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      }
+    },
+    {
+      "answer": "Los libros me gustan",
+      "cue": "j’aime les livres",
+      "want": "independent",
+      "actual": "independent",
+      "verified": {
+        "credit": [
+          "number"
+        ],
+        "penalty": [],
+        "follow": "color",
+        "exercise": "Les cahiers rouges · los cuadernos ___"
+      },
+      "inferred": {
+        "credit": [
+          "number"
+        ],
+        "penalty": [],
+        "follow": "color",
+        "exercise": "Les cahiers rouges · los cuadernos ___"
+      },
+      "missing": {
+        "credit": [],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "noisy": {
+        "credit": [],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      }
+    },
+    {
+      "answer": "Me gustan mucho los libros",
+      "cue": "j’aime les livres",
+      "want": "independent",
+      "actual": "unknown",
+      "verified": {
+        "credit": [
+          "number"
+        ],
+        "penalty": [],
+        "follow": "color",
+        "exercise": "Les cahiers rouges · los cuadernos ___"
+      },
+      "inferred": {
+        "credit": [],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "missing": {
+        "credit": [],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "noisy": {
+        "credit": [],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      }
+    },
+    {
+      "answer": "Ayer me gustó el vestido",
+      "cue": "hier, j’ai aimé la robe",
+      "want": "independent",
+      "actual": "independent",
+      "verified": {
+        "credit": [
+          "gustar-past"
+        ],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "inferred": {
+        "credit": [
+          "gustar-past"
+        ],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "missing": {
+        "credit": [],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "noisy": {
+        "credit": [],
+        "penalty": [],
+        "follow": "gustar-past",
+        "exercise": "Hier, le concert m’a plu. Ayer me ___ el concierto."
+      }
+    },
+    {
+      "answer": "Tengo ganas de correr",
+      "cue": "j’ai envie de courir",
+      "want": "independent",
+      "actual": "independent",
+      "verified": {
+        "credit": [
+          "desire"
+        ],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "inferred": {
+        "credit": [
+          "desire"
+        ],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "missing": {
+        "credit": [],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "noisy": {
+        "credit": [],
+        "penalty": [],
+        "follow": "desire",
+        "exercise": "J’ai envie de marcher. Tengo ganas ___ caminar."
+      }
+    },
+    {
+      "answer": "Quiero correr",
+      "cue": "j’ai envie de courir",
+      "want": "bypassed",
+      "actual": "unknown",
+      "verified": {
+        "credit": [],
+        "penalty": [],
+        "follow": "desire",
+        "exercise": "J’ai envie de marcher. Tengo ganas ___ caminar."
+      },
+      "inferred": {
+        "credit": [],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "missing": {
+        "credit": [],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "noisy": {
+        "credit": [],
+        "penalty": [],
+        "follow": "desire",
+        "exercise": "J’ai envie de marcher. Tengo ganas ___ caminar."
+      }
+    },
+    {
+      "answer": "Espero desde hace veinte minutos",
+      "cue": "j’attends depuis vingt minutes",
+      "want": "independent",
+      "actual": "independent",
+      "verified": {
+        "credit": [
+          "duration"
+        ],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "inferred": {
+        "credit": [
+          "duration"
+        ],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "missing": {
+        "credit": [],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "noisy": {
+        "credit": [],
+        "penalty": [],
+        "follow": "duration",
+        "exercise": "Je travaille ici depuis un an. Trabajo aquí ___ un año."
+      }
+    },
+    {
+      "answer": "Hace veinte minutos que espero",
+      "cue": "j’attends depuis vingt minutes",
+      "want": "bypassed",
+      "actual": "bypassed",
+      "verified": {
+        "credit": [],
+        "penalty": [],
+        "follow": "duration",
+        "exercise": "Je travaille ici depuis un an. Trabajo aquí ___ un año."
+      },
+      "inferred": {
+        "credit": [],
+        "penalty": [],
+        "follow": "duration",
+        "exercise": "Je travaille ici depuis un an. Trabajo aquí ___ un año."
+      },
+      "missing": {
+        "credit": [],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "noisy": {
+        "credit": [],
+        "penalty": [],
+        "follow": "duration",
+        "exercise": "Je travaille ici depuis un an. Trabajo aquí ___ un año."
+      }
+    },
+    {
+      "answer": "Mañana me voy a poner las botas",
+      "cue": "demain, je vais mettre les bottes",
+      "want": "independent",
+      "actual": "independent",
+      "verified": {
+        "credit": [
+          "pronoun"
+        ],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "inferred": {
+        "credit": [
+          "pronoun"
+        ],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "missing": {
+        "credit": [],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "noisy": {
+        "credit": [],
+        "penalty": [],
+        "follow": "pronoun",
+        "exercise": "Tu vas enfiler la veste, pas la poser. ___ vas a poner la chaqueta."
+      }
+    },
+    {
+      "answer": "Mañana voy a poner el vestido",
+      "cue": "demain, je vais mettre la robe",
+      "want": "probe",
+      "actual": "unknown",
+      "verified": {
+        "credit": [],
+        "penalty": [],
+        "follow": "pronoun",
+        "exercise": "Tu vas enfiler la veste, pas la poser. ___ vas a poner la chaqueta."
+      },
+      "inferred": {
+        "credit": [],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "missing": {
+        "credit": [],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "noisy": {
+        "credit": [],
+        "penalty": [],
+        "follow": "pronoun",
+        "exercise": "Tu vas enfiler la veste, pas la poser. ___ vas a poner la chaqueta."
+      }
+    },
+    {
+      "answer": "Mañana voy a ponerme el abrigo",
+      "cue": "demain, je vais mettre le manteau",
+      "want": "shown",
+      "actual": "shown",
+      "verified": {
+        "credit": [],
+        "penalty": [],
+        "follow": "pronoun",
+        "exercise": "Tu vas enfiler la veste, pas la poser. ___ vas a poner la chaqueta."
+      },
+      "inferred": {
+        "credit": [],
+        "penalty": [],
+        "follow": "pronoun",
+        "exercise": "Tu vas enfiler la veste, pas la poser. ___ vas a poner la chaqueta."
+      },
+      "missing": {
+        "credit": [],
+        "penalty": [],
+        "follow": "number",
+        "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+      },
+      "noisy": {
+        "credit": [],
+        "penalty": [],
+        "follow": "pronoun",
+        "exercise": "Tu vas enfiler la veste, pas la poser. ___ vas a poner la chaqueta."
+      }
+    }
+  ],
+  "quantity": [
+    {
+      "prompt": "Podemos hacer una pausa. ¿Qué prefieres: descansar veintiún minutos o descansar cuarenta y un minutos?",
+      "credit": [],
+      "penalty": [],
+      "follow": "number",
+      "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+    },
+    {
+      "prompt": "Hay que pedir arepas para el grupo. ¿Qué prefieres: pedir veintiuna arepas o pedir treinta y dos arepas?",
+      "credit": [],
+      "penalty": [],
+      "follow": "number",
+      "exercise": "Au présent, complète avec gustar. Me ___ los libros."
+    }
+  ]
+}

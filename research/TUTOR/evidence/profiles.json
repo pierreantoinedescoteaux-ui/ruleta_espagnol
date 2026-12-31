@@ -1,0 +1,1892 @@
+[
+ {
+  "profile": "low",
+  "world": "spacing",
+  "policy": "protect",
+  "budget": "turns",
+  "turns": 240,
+  "new": 34,
+  "seconds": 3558,
+  "miss": 44,
+  "prompt": 12,
+  "delayed": 20,
+  "transfer": 9,
+  "help": 44,
+  "columns": 0,
+  "repeats": 4,
+  "abab": 0,
+  "wrongCredit": 0,
+  "scopeErrors": 0,
+  "replies": 82,
+  "multi": 17,
+  "active": 60,
+  "never": 2516,
+  "reload": 2.409,
+  "bytes": 97298,
+  "afterGap": "contrast",
+  "production": 88,
+  "withoutAssistance": 133,
+  "attemptedTargets": 33,
+  "noIndependent": 1,
+  "afterHalf": 14,
+  "estimatedMinutesPerMonth": 9.883,
+  "secondsPer100": 1482.5,
+  "delayPerMonth": 3.333,
+  "decisionsPerMonth": 40,
+  "initial": 0,
+  "byStage": {
+   "5": {
+    "available": 231,
+    "reached": 20,
+    "unaided": 18,
+    "untouched": 211
+   },
+   "20": {
+    "available": 593,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 593
+   },
+   "51": {
+    "available": 1358,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 1358
+   },
+   "57": {
+    "available": 142,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 142
+   },
+   "63": {
+    "available": 196,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 196
+   }
+  },
+  "byFamily": {
+   "construction": {
+    "available": 10,
+    "reached": 10,
+    "unaided": 10,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "available": 20,
+    "reached": 4,
+    "unaided": 4,
+    "untouched": 16
+   },
+   "Nom": {
+    "available": 1269,
+    "reached": 17,
+    "unaided": 15,
+    "untouched": 1252
+   },
+   "Verbe": {
+    "available": 145,
+    "reached": 3,
+    "unaided": 3,
+    "untouched": 142
+   },
+   "Expression": {
+    "available": 497,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 497
+   },
+   "lexique": {
+    "available": 307,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 307
+   },
+   "Adverbe": {
+    "available": 56,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 56
+   },
+   "Préposition": {
+    "available": 5,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 5
+   },
+   "Conjonction": {
+    "available": 5,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 5
+   },
+   "Adjectif": {
+    "available": 180,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 180
+   },
+   "Pronom": {
+    "available": 16,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 16
+   },
+   "Numéral": {
+    "available": 40,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 40
+   }
+  },
+  "maxStale": 2,
+  "reached": 34,
+  "unaided": 32,
+  "eligible": 2550,
+  "probe": {
+   "retained": 18,
+   "demonstrated": 18,
+   "attempted": 34,
+   "total": 2550
+  },
+  "wait": [
+   2,
+   10,
+   12
+  ],
+  "latency": [
+   0.013,
+   0.059,
+   0.471,
+   0.689
+  ],
+  "byType": {
+   "construction": {
+    "turns": 93,
+    "new": 10,
+    "unaided": 61
+   },
+   "Nom": {
+    "turns": 111,
+    "new": 17,
+    "unaided": 57
+   },
+   "conjugaison": {
+    "turns": 19,
+    "new": 4,
+    "unaided": 11
+   },
+   "Verbe": {
+    "turns": 17,
+    "new": 3,
+    "unaided": 4
+   }
+  },
+  "months": [],
+  "events": [
+   [
+    178,
+    "[\"las medias\",\"les chaussettes (Colombie)\"]",
+    "Dis en espagnol « les chaussettes (Colombie) ».",
+    "new"
+   ]
+  ]
+ },
+ {
+  "profile": "persistent",
+  "world": "spacing",
+  "policy": "protect",
+  "budget": "turns",
+  "turns": 2160,
+  "new": 280,
+  "seconds": 28599,
+  "miss": 594,
+  "prompt": 285,
+  "delayed": 108,
+  "transfer": 82,
+  "help": 411,
+  "columns": 0,
+  "repeats": 6,
+  "abab": 0,
+  "wrongCredit": 0,
+  "scopeErrors": 0,
+  "replies": 405,
+  "multi": 0,
+  "active": 180,
+  "never": 2270,
+  "reload": 32.886,
+  "bytes": 975359,
+  "afterGap": "first",
+  "production": 609,
+  "withoutAssistance": 907,
+  "attemptedTargets": 265,
+  "noIndependent": 15,
+  "afterHalf": 118,
+  "estimatedMinutesPerMonth": 79.442,
+  "secondsPer100": 1324.028,
+  "delayPerMonth": 18,
+  "decisionsPerMonth": 360,
+  "initial": 0,
+  "byStage": {
+   "5": {
+    "available": 231,
+    "reached": 231,
+    "unaided": 168,
+    "untouched": 0
+   },
+   "20": {
+    "available": 593,
+    "reached": 19,
+    "unaided": 9,
+    "untouched": 574
+   },
+   "51": {
+    "available": 1358,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 1358
+   },
+   "57": {
+    "available": 142,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 142
+   },
+   "63": {
+    "available": 196,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 196
+   }
+  },
+  "byFamily": {
+   "construction": {
+    "available": 10,
+    "reached": 10,
+    "unaided": 9,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "available": 20,
+    "reached": 20,
+    "unaided": 16,
+    "untouched": 0
+   },
+   "Nom": {
+    "available": 1269,
+    "reached": 149,
+    "unaided": 101,
+    "untouched": 1120
+   },
+   "Verbe": {
+    "available": 145,
+    "reached": 11,
+    "unaided": 10,
+    "untouched": 134
+   },
+   "Expression": {
+    "available": 497,
+    "reached": 63,
+    "unaided": 49,
+    "untouched": 434
+   },
+   "lexique": {
+    "available": 307,
+    "reached": 27,
+    "unaided": 17,
+    "untouched": 280
+   },
+   "Adverbe": {
+    "available": 56,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 56
+   },
+   "Préposition": {
+    "available": 5,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 5
+   },
+   "Conjonction": {
+    "available": 5,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 5
+   },
+   "Adjectif": {
+    "available": 180,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 180
+   },
+   "Pronom": {
+    "available": 16,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 16
+   },
+   "Numéral": {
+    "available": 40,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 40
+   }
+  },
+  "maxStale": 0,
+  "reached": 280,
+  "unaided": 202,
+  "eligible": 2550,
+  "probe": {
+   "retained": 116,
+   "demonstrated": 110,
+   "attempted": 280,
+   "total": 2550
+  },
+  "wait": [
+   13,
+   35,
+   38
+  ],
+  "latency": [
+   0.048,
+   0.397,
+   1.252,
+   4.948
+  ],
+  "byType": {
+   "construction": {
+    "turns": 142,
+    "new": 10,
+    "unaided": 86
+   },
+   "Nom": {
+    "turns": 1187,
+    "new": 149,
+    "unaided": 516
+   },
+   "conjugaison": {
+    "turns": 177,
+    "new": 20,
+    "unaided": 69
+   },
+   "Verbe": {
+    "turns": 78,
+    "new": 11,
+    "unaided": 35
+   },
+   "Expression": {
+    "turns": 418,
+    "new": 63,
+    "unaided": 146
+   },
+   "lexique": {
+    "turns": 158,
+    "new": 27,
+    "unaided": 55
+   }
+  },
+  "months": [
+   [
+    30,
+    72,
+    11,
+    43
+   ],
+   [
+    60,
+    121,
+    36,
+    83
+   ],
+   [
+    90,
+    162,
+    52,
+    122
+   ],
+   [
+    120,
+    201,
+    60,
+    173
+   ],
+   [
+    150,
+    241,
+    69,
+    228
+   ],
+   [
+    180,
+    280,
+    82,
+    285
+   ]
+  ],
+  "events": [
+   [
+    175,
+    "[\"la actividad\",\"l’activité\"]",
+    "Dis en espagnol « l’activité ».",
+    "new"
+   ],
+   [
+    175,
+    "[\"el ejercicio\",\"l’exercice\"]",
+    "Dis en espagnol « l’exercice ».",
+    "new"
+   ],
+   [
+    176,
+    "[\"la pregunta\",\"la question\"]",
+    "Dis en espagnol « la question ».",
+    "new"
+   ],
+   [
+    177,
+    "[\"el examen\",\"l’examen\"]",
+    "Dis en espagnol « l’examen ».",
+    "new"
+   ],
+   [
+    178,
+    "[\"el certificado\",\"l’attestation\"]",
+    "Dis en espagnol « l’attestation ».",
+    "new"
+   ],
+   [
+    178,
+    "[\"el diploma\",\"le diplôme\"]",
+    "Dis en espagnol « le diplôme ».",
+    "new"
+   ],
+   [
+    179,
+    "[\"el cuaderno\",\"le cahier\"]",
+    "Dis en espagnol « le cahier ».",
+    "new"
+   ],
+   [
+    180,
+    "[\"el lápiz\",\"le crayon\"]",
+    "Dis en espagnol « le crayon ».",
+    "new"
+   ]
+  ]
+ },
+ {
+  "profile": "recover",
+  "world": "spacing",
+  "policy": "protect",
+  "budget": "turns",
+  "turns": 2160,
+  "new": 278,
+  "seconds": 31132,
+  "miss": 365,
+  "prompt": 279,
+  "delayed": 164,
+  "transfer": 108,
+  "help": 473,
+  "columns": 42,
+  "repeats": 7,
+  "abab": 0,
+  "wrongCredit": 0,
+  "scopeErrors": 0,
+  "replies": 517,
+  "multi": 57,
+  "active": 180,
+  "never": 2272,
+  "reload": 48.389,
+  "bytes": 977835,
+  "afterGap": "first",
+  "production": 738,
+  "withoutAssistance": 1080,
+  "attemptedTargets": 262,
+  "noIndependent": 16,
+  "afterHalf": 118,
+  "estimatedMinutesPerMonth": 86.478,
+  "secondsPer100": 1441.296,
+  "delayPerMonth": 27.333,
+  "decisionsPerMonth": 360,
+  "initial": 0,
+  "byStage": {
+   "5": {
+    "available": 231,
+    "reached": 231,
+    "unaided": 208,
+    "untouched": 0
+   },
+   "20": {
+    "available": 593,
+    "reached": 17,
+    "unaided": 12,
+    "untouched": 576
+   },
+   "51": {
+    "available": 1358,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 1358
+   },
+   "57": {
+    "available": 142,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 142
+   },
+   "63": {
+    "available": 196,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 196
+   }
+  },
+  "byFamily": {
+   "construction": {
+    "available": 10,
+    "reached": 10,
+    "unaided": 10,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "available": 20,
+    "reached": 20,
+    "unaided": 19,
+    "untouched": 0
+   },
+   "Nom": {
+    "available": 1269,
+    "reached": 147,
+    "unaided": 128,
+    "untouched": 1122
+   },
+   "Verbe": {
+    "available": 145,
+    "reached": 11,
+    "unaided": 10,
+    "untouched": 134
+   },
+   "Expression": {
+    "available": 497,
+    "reached": 63,
+    "unaided": 60,
+    "untouched": 434
+   },
+   "lexique": {
+    "available": 307,
+    "reached": 27,
+    "unaided": 22,
+    "untouched": 280
+   },
+   "Adverbe": {
+    "available": 56,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 56
+   },
+   "Préposition": {
+    "available": 5,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 5
+   },
+   "Conjonction": {
+    "available": 5,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 5
+   },
+   "Adjectif": {
+    "available": 180,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 180
+   },
+   "Pronom": {
+    "available": 16,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 16
+   },
+   "Numéral": {
+    "available": 40,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 40
+   }
+  },
+  "maxStale": 0,
+  "reached": 278,
+  "unaided": 249,
+  "eligible": 2550,
+  "probe": {
+   "retained": 144,
+   "demonstrated": 141,
+   "attempted": 278,
+   "total": 2550
+  },
+  "wait": [
+   10,
+   38,
+   43
+  ],
+  "latency": [
+   0.042,
+   0.346,
+   1.897,
+   41.371
+  ],
+  "byType": {
+   "construction": {
+    "turns": 176,
+    "new": 10,
+    "unaided": 83
+   },
+   "Nom": {
+    "turns": 1216,
+    "new": 147,
+    "unaided": 664
+   },
+   "conjugaison": {
+    "turns": 161,
+    "new": 20,
+    "unaided": 88
+   },
+   "Verbe": {
+    "turns": 76,
+    "new": 11,
+    "unaided": 29
+   },
+   "Expression": {
+    "turns": 390,
+    "new": 63,
+    "unaided": 161
+   },
+   "lexique": {
+    "turns": 141,
+    "new": 27,
+    "unaided": 55
+   }
+  },
+  "months": [
+   [
+    30,
+    67,
+    4,
+    17
+   ],
+   [
+    60,
+    120,
+    27,
+    61
+   ],
+   [
+    90,
+    160,
+    53,
+    114
+   ],
+   [
+    120,
+    199,
+    78,
+    165
+   ],
+   [
+    150,
+    239,
+    88,
+    223
+   ],
+   [
+    180,
+    278,
+    108,
+    279
+   ]
+  ],
+  "events": [
+   [
+    175,
+    "[\"la unidad\",\"l’unité\"]",
+    "Dis en espagnol « l’unité ».",
+    "new"
+   ],
+   [
+    175,
+    "[\"la página\",\"la page\"]",
+    "Dis en espagnol « la page ».",
+    "new"
+   ],
+   [
+    176,
+    "[\"la actividad\",\"l’activité\"]",
+    "Dis en espagnol « l’activité ».",
+    "new"
+   ],
+   [
+    177,
+    "[\"el ejercicio\",\"l’exercice\"]",
+    "Dis en espagnol « l’exercice ».",
+    "new"
+   ],
+   [
+    178,
+    "[\"la pregunta\",\"la question\"]",
+    "Dis en espagnol « la question ».",
+    "new"
+   ],
+   [
+    178,
+    "[\"el examen\",\"l’examen\"]",
+    "Dis en espagnol « l’examen ».",
+    "new"
+   ],
+   [
+    179,
+    "[\"el certificado\",\"l’attestation\"]",
+    "Dis en espagnol « l’attestation ».",
+    "new"
+   ],
+   [
+    180,
+    "[\"el diploma\",\"le diplôme\"]",
+    "Dis en espagnol « le diplôme ».",
+    "new"
+   ]
+  ]
+ },
+ {
+  "profile": "returning",
+  "world": "spacing",
+  "policy": "protect",
+  "budget": "turns",
+  "turns": 1740,
+  "new": 227,
+  "seconds": 25229,
+  "miss": 316,
+  "prompt": 224,
+  "delayed": 124,
+  "transfer": 69,
+  "help": 301,
+  "columns": 24,
+  "repeats": 8,
+  "abab": 0,
+  "wrongCredit": 0,
+  "scopeErrors": 0,
+  "replies": 465,
+  "multi": 42,
+  "active": 145,
+  "never": 2323,
+  "reload": 11.394,
+  "bytes": 786566,
+  "afterGap": "first",
+  "production": 604,
+  "withoutAssistance": 904,
+  "attemptedTargets": 219,
+  "noIndependent": 8,
+  "afterHalf": 117,
+  "estimatedMinutesPerMonth": 70.081,
+  "secondsPer100": 1449.943,
+  "delayPerMonth": 20.667,
+  "decisionsPerMonth": 290,
+  "initial": 0,
+  "byStage": {
+   "5": {
+    "available": 231,
+    "reached": 197,
+    "unaided": 174,
+    "untouched": 34
+   },
+   "20": {
+    "available": 593,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 593
+   },
+   "51": {
+    "available": 1358,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 1358
+   },
+   "57": {
+    "available": 142,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 142
+   },
+   "63": {
+    "available": 196,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 196
+   }
+  },
+  "byFamily": {
+   "construction": {
+    "available": 10,
+    "reached": 10,
+    "unaided": 10,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "available": 20,
+    "reached": 20,
+    "unaided": 19,
+    "untouched": 0
+   },
+   "Nom": {
+    "available": 1269,
+    "reached": 96,
+    "unaided": 87,
+    "untouched": 1173
+   },
+   "Verbe": {
+    "available": 145,
+    "reached": 11,
+    "unaided": 10,
+    "untouched": 134
+   },
+   "Expression": {
+    "available": 497,
+    "reached": 63,
+    "unaided": 57,
+    "untouched": 434
+   },
+   "lexique": {
+    "available": 307,
+    "reached": 27,
+    "unaided": 20,
+    "untouched": 280
+   },
+   "Adverbe": {
+    "available": 56,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 56
+   },
+   "Préposition": {
+    "available": 5,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 5
+   },
+   "Conjonction": {
+    "available": 5,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 5
+   },
+   "Adjectif": {
+    "available": 180,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 180
+   },
+   "Pronom": {
+    "available": 16,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 16
+   },
+   "Numéral": {
+    "available": 40,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 40
+   }
+  },
+  "maxStale": 0,
+  "reached": 227,
+  "unaided": 203,
+  "eligible": 2550,
+  "probe": {
+   "retained": 120,
+   "demonstrated": 117,
+   "attempted": 227,
+   "total": 2550
+  },
+  "wait": [
+   8,
+   27,
+   30
+  ],
+  "latency": [
+   0.028,
+   0.114,
+   0.207,
+   3.001
+  ],
+  "byType": {
+   "construction": {
+    "turns": 138,
+    "new": 10,
+    "unaided": 93
+   },
+   "Nom": {
+    "turns": 967,
+    "new": 96,
+    "unaided": 545
+   },
+   "conjugaison": {
+    "turns": 149,
+    "new": 20,
+    "unaided": 79
+   },
+   "Verbe": {
+    "turns": 63,
+    "new": 11,
+    "unaided": 28
+   },
+   "Expression": {
+    "turns": 309,
+    "new": 63,
+    "unaided": 119
+   },
+   "lexique": {
+    "turns": 114,
+    "new": 27,
+    "unaided": 40
+   }
+  },
+  "months": [
+   [
+    30,
+    70,
+    10,
+    31
+   ],
+   [
+    90,
+    110,
+    23,
+    74
+   ],
+   [
+    120,
+    149,
+    42,
+    120
+   ],
+   [
+    150,
+    188,
+    61,
+    165
+   ],
+   [
+    180,
+    227,
+    69,
+    224
+   ]
+  ],
+  "events": [
+   [
+    175,
+    "[\"el equipaje\",\"les bagages\"]",
+    "Dis en espagnol « les bagages ».",
+    "new"
+   ],
+   [
+    176,
+    "[\"el transbordo\",\"la correspondance entre deux lignes\"]",
+    "Dis en espagnol « la correspondance entre deux lignes ».",
+    "new"
+   ],
+   [
+    177,
+    "[\"el trancón\",\"le bouchon sur la route\"]",
+    "Dis en espagnol « le bouchon sur la route ».",
+    "new"
+   ],
+   [
+    177,
+    "[\"la tarifa\",\"le tarif de la course\"]",
+    "Dis en espagnol « le tarif de la course ».",
+    "new"
+   ],
+   [
+    178,
+    "[\"el aeropuerto\",\"l’aéroport\"]",
+    "Dis en espagnol « l’aéroport ».",
+    "new"
+   ],
+   [
+    179,
+    "[\"el avión\",\"l’avion\"]",
+    "Dis en espagnol « l’avion ».",
+    "new"
+   ],
+   [
+    180,
+    "[\"el metro\",\"le métro\"]",
+    "Dis en espagnol « le métro ».",
+    "new"
+   ]
+  ]
+ },
+ {
+  "profile": "strong",
+  "world": "spacing",
+  "policy": "protect",
+  "budget": "turns",
+  "turns": 2160,
+  "new": 357,
+  "seconds": 34955,
+  "miss": 8,
+  "prompt": 4,
+  "delayed": 294,
+  "transfer": 290,
+  "help": 357,
+  "columns": 81,
+  "repeats": 20,
+  "abab": 0,
+  "wrongCredit": 0,
+  "scopeErrors": 0,
+  "replies": 548,
+  "multi": 90,
+  "active": 180,
+  "never": 2193,
+  "reload": 18.981,
+  "bytes": 1010463,
+  "afterGap": "first",
+  "production": 996,
+  "withoutAssistance": 1457,
+  "attemptedTargets": 355,
+  "noIndependent": 2,
+  "afterHalf": 145,
+  "estimatedMinutesPerMonth": 97.097,
+  "secondsPer100": 1618.287,
+  "delayPerMonth": 49,
+  "decisionsPerMonth": 360,
+  "initial": 0,
+  "byStage": {
+   "5": {
+    "available": 231,
+    "reached": 231,
+    "unaided": 231,
+    "untouched": 0
+   },
+   "20": {
+    "available": 593,
+    "reached": 96,
+    "unaided": 94,
+    "untouched": 497
+   },
+   "51": {
+    "available": 1358,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 1358
+   },
+   "57": {
+    "available": 142,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 142
+   },
+   "63": {
+    "available": 196,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 196
+   }
+  },
+  "byFamily": {
+   "construction": {
+    "available": 10,
+    "reached": 10,
+    "unaided": 10,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "available": 20,
+    "reached": 20,
+    "unaided": 20,
+    "untouched": 0
+   },
+   "Nom": {
+    "available": 1269,
+    "reached": 188,
+    "unaided": 188,
+    "untouched": 1081
+   },
+   "Verbe": {
+    "available": 145,
+    "reached": 19,
+    "unaided": 19,
+    "untouched": 126
+   },
+   "Expression": {
+    "available": 497,
+    "reached": 81,
+    "unaided": 81,
+    "untouched": 416
+   },
+   "lexique": {
+    "available": 307,
+    "reached": 27,
+    "unaided": 27,
+    "untouched": 280
+   },
+   "Adverbe": {
+    "available": 56,
+    "reached": 7,
+    "unaided": 6,
+    "untouched": 49
+   },
+   "Préposition": {
+    "available": 5,
+    "reached": 3,
+    "unaided": 2,
+    "untouched": 2
+   },
+   "Conjonction": {
+    "available": 5,
+    "reached": 2,
+    "unaided": 2,
+    "untouched": 3
+   },
+   "Adjectif": {
+    "available": 180,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 180
+   },
+   "Pronom": {
+    "available": 16,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 16
+   },
+   "Numéral": {
+    "available": 40,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 40
+   }
+  },
+  "maxStale": 0,
+  "reached": 357,
+  "unaided": 355,
+  "eligible": 2550,
+  "probe": {
+   "retained": 355,
+   "demonstrated": 353,
+   "attempted": 357,
+   "total": 2550
+  },
+  "wait": [
+   9,
+   17,
+   19
+  ],
+  "latency": [
+   0.076,
+   0.21,
+   0.358,
+   3.221
+  ],
+  "byType": {
+   "construction": {
+    "turns": 74,
+    "new": 10,
+    "unaided": 44
+   },
+   "Nom": {
+    "turns": 1164,
+    "new": 188,
+    "unaided": 790
+   },
+   "conjugaison": {
+    "turns": 145,
+    "new": 20,
+    "unaided": 109
+   },
+   "Verbe": {
+    "turns": 109,
+    "new": 19,
+    "unaided": 74
+   },
+   "Expression": {
+    "turns": 468,
+    "new": 81,
+    "unaided": 314
+   },
+   "lexique": {
+    "turns": 167,
+    "new": 27,
+    "unaided": 114
+   },
+   "Adverbe": {
+    "turns": 19,
+    "new": 7,
+    "unaided": 8
+   },
+   "Préposition": {
+    "turns": 8,
+    "new": 3,
+    "unaided": 2
+   },
+   "Conjonction": {
+    "turns": 6,
+    "new": 2,
+    "unaided": 2
+   }
+  },
+  "months": [
+   [
+    30,
+    83,
+    31,
+    1
+   ],
+   [
+    60,
+    155,
+    91,
+    1
+   ],
+   [
+    90,
+    212,
+    137,
+    1
+   ],
+   [
+    120,
+    261,
+    173,
+    3
+   ],
+   [
+    150,
+    315,
+    215,
+    3
+   ],
+   [
+    180,
+    357,
+    290,
+    4
+   ]
+  ],
+  "events": [
+   [
+    175,
+    "[\"lejos\",\"loin\"]",
+    "Dis en espagnol « loin ».",
+    "new"
+   ],
+   [
+    176,
+    "[\"entre\",\"entre\"]",
+    "Complète en espagnol. El parque queda ___ dos calles.",
+    "new"
+   ],
+   [
+    177,
+    "[\"hacia\",\"en direction de\"]",
+    "Dis en espagnol « en direction de ».",
+    "new"
+   ],
+   [
+    177,
+    "[\"donde\",\"là où\"]",
+    "Dis en espagnol « là où ».",
+    "new"
+   ],
+   [
+    178,
+    "[\"cuando\",\"quand, lorsque\"]",
+    "Dis en espagnol « quand, lorsque ».",
+    "new"
+   ],
+   [
+    179,
+    "[\"mientras\",\"pendant que\"]",
+    "Dis en espagnol « pendant que ».",
+    "new"
+   ],
+   [
+    180,
+    "[\"durante\",\"pendant\"]",
+    "Dis en espagnol « pendant ».",
+    "new"
+   ],
+   [
+    180,
+    "[\"pronto\",\"bientôt\"]",
+    "Dis en espagnol « bientôt ».",
+    "new"
+   ]
+  ]
+ },
+ {
+  "profile": "assisted",
+  "world": "spacing",
+  "policy": "protect",
+  "budget": "turns",
+  "turns": 2160,
+  "new": 287,
+  "seconds": 20301,
+  "miss": 0,
+  "prompt": 0,
+  "delayed": 0,
+  "transfer": 0,
+  "help": 2160,
+  "columns": 0,
+  "repeats": 4,
+  "abab": 0,
+  "wrongCredit": 0,
+  "scopeErrors": 0,
+  "replies": 0,
+  "multi": 0,
+  "active": 180,
+  "never": 2263,
+  "reload": 15.34,
+  "bytes": 983007,
+  "afterGap": "fade",
+  "production": 0,
+  "withoutAssistance": 0,
+  "attemptedTargets": 0,
+  "noIndependent": 287,
+  "afterHalf": 120,
+  "estimatedMinutesPerMonth": 56.392,
+  "secondsPer100": 939.861,
+  "delayPerMonth": 0,
+  "decisionsPerMonth": 360,
+  "initial": 0,
+  "byStage": {
+   "5": {
+    "available": 231,
+    "reached": 231,
+    "unaided": 0,
+    "untouched": 0
+   },
+   "20": {
+    "available": 593,
+    "reached": 26,
+    "unaided": 0,
+    "untouched": 567
+   },
+   "51": {
+    "available": 1358,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 1358
+   },
+   "57": {
+    "available": 142,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 142
+   },
+   "63": {
+    "available": 196,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 196
+   }
+  },
+  "byFamily": {
+   "construction": {
+    "available": 10,
+    "reached": 10,
+    "unaided": 0,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "available": 20,
+    "reached": 20,
+    "unaided": 0,
+    "untouched": 0
+   },
+   "Nom": {
+    "available": 1269,
+    "reached": 156,
+    "unaided": 0,
+    "untouched": 1113
+   },
+   "Verbe": {
+    "available": 145,
+    "reached": 11,
+    "unaided": 0,
+    "untouched": 134
+   },
+   "Expression": {
+    "available": 497,
+    "reached": 63,
+    "unaided": 0,
+    "untouched": 434
+   },
+   "lexique": {
+    "available": 307,
+    "reached": 27,
+    "unaided": 0,
+    "untouched": 280
+   },
+   "Adverbe": {
+    "available": 56,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 56
+   },
+   "Préposition": {
+    "available": 5,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 5
+   },
+   "Conjonction": {
+    "available": 5,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 5
+   },
+   "Adjectif": {
+    "available": 180,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 180
+   },
+   "Pronom": {
+    "available": 16,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 16
+   },
+   "Numéral": {
+    "available": 40,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 40
+   }
+  },
+  "maxStale": 0,
+  "reached": 287,
+  "unaided": 0,
+  "eligible": 2550,
+  "probe": {
+   "retained": 105,
+   "demonstrated": 0,
+   "attempted": 287,
+   "total": 2550
+  },
+  "wait": [
+   15,
+   28,
+   30
+  ],
+  "latency": [
+   0.05,
+   0.181,
+   1.365,
+   7.8
+  ],
+  "byType": {
+   "construction": {
+    "turns": 179,
+    "new": 10,
+    "unaided": 0
+   },
+   "Nom": {
+    "turns": 1130,
+    "new": 156,
+    "unaided": 0
+   },
+   "conjugaison": {
+    "turns": 211,
+    "new": 20,
+    "unaided": 0
+   },
+   "Verbe": {
+    "turns": 90,
+    "new": 11,
+    "unaided": 0
+   },
+   "Expression": {
+    "turns": 403,
+    "new": 63,
+    "unaided": 0
+   },
+   "lexique": {
+    "turns": 147,
+    "new": 27,
+    "unaided": 0
+   }
+  },
+  "months": [
+   [
+    30,
+    65,
+    0,
+    0
+   ],
+   [
+    60,
+    125,
+    0,
+    0
+   ],
+   [
+    90,
+    167,
+    0,
+    0
+   ],
+   [
+    120,
+    207,
+    0,
+    0
+   ],
+   [
+    150,
+    247,
+    0,
+    0
+   ],
+   [
+    180,
+    287,
+    0,
+    0
+   ]
+  ],
+  "events": [
+   [
+    175,
+    "[\"el lápiz\",\"le crayon\"]",
+    "Dis en espagnol « le crayon ».",
+    "new"
+   ],
+   [
+    176,
+    "[\"el bolígrafo\",\"le stylo\"]",
+    "Dis en espagnol « le stylo ».",
+    "new"
+   ],
+   [
+    177,
+    "[\"la goma\",\"la gomme\"]",
+    "Dis en espagnol « la gomme ».",
+    "new"
+   ],
+   [
+    177,
+    "[\"el papel\",\"le papier\"]",
+    "Dis en espagnol « le papier ».",
+    "new"
+   ],
+   [
+    178,
+    "[\"la hoja\",\"la feuille de papier\"]",
+    "Dis en espagnol « la feuille de papier ».",
+    "new"
+   ],
+   [
+    179,
+    "[\"la regla\",\"la règle\"]",
+    "Dis en espagnol « la règle ».",
+    "new"
+   ],
+   [
+    180,
+    "[\"la pizarra\",\"le tableau de classe\"]",
+    "Dis en espagnol « le tableau de classe ».",
+    "new"
+   ],
+   [
+    180,
+    "[\"la fotocopia\",\"la photocopie\"]",
+    "Dis en espagnol « la photocopie ».",
+    "new"
+   ]
+  ]
+ },
+ {
+  "profile": "late",
+  "world": "spacing",
+  "policy": "protect",
+  "budget": "turns",
+  "turns": 2160,
+  "new": 100,
+  "seconds": 40234,
+  "miss": 673,
+  "prompt": 593,
+  "delayed": 243,
+  "transfer": 76,
+  "help": 138,
+  "columns": 213,
+  "repeats": 1,
+  "abab": 0,
+  "wrongCredit": 0,
+  "scopeErrors": 0,
+  "replies": 889,
+  "multi": 225,
+  "active": 180,
+  "never": 0,
+  "reload": 26.04,
+  "bytes": 1958393,
+  "afterGap": "repair",
+  "production": 1230,
+  "withoutAssistance": 1257,
+  "attemptedTargets": 653,
+  "noIndependent": 17,
+  "afterHalf": 0,
+  "estimatedMinutesPerMonth": 111.761,
+  "secondsPer100": 1862.685,
+  "delayPerMonth": 40.5,
+  "decisionsPerMonth": 360,
+  "initial": 2450,
+  "byStage": {
+   "5": {
+    "available": 231,
+    "reached": 61,
+    "unaided": 57,
+    "untouched": 0
+   },
+   "20": {
+    "available": 593,
+    "reached": 129,
+    "unaided": 118,
+    "untouched": 0
+   },
+   "51": {
+    "available": 1358,
+    "reached": 312,
+    "unaided": 273,
+    "untouched": 0
+   },
+   "57": {
+    "available": 142,
+    "reached": 27,
+    "unaided": 24,
+    "untouched": 0
+   },
+   "63": {
+    "available": 196,
+    "reached": 127,
+    "unaided": 99,
+    "untouched": 0
+   }
+  },
+  "byFamily": {
+   "construction": {
+    "available": 10,
+    "reached": 10,
+    "unaided": 10,
+    "untouched": 0
+   },
+   "conjugaison": {
+    "available": 20,
+    "reached": 4,
+    "unaided": 3,
+    "untouched": 0
+   },
+   "Nom": {
+    "available": 1269,
+    "reached": 296,
+    "unaided": 279,
+    "untouched": 0
+   },
+   "Verbe": {
+    "available": 145,
+    "reached": 43,
+    "unaided": 36,
+    "untouched": 0
+   },
+   "Expression": {
+    "available": 497,
+    "reached": 174,
+    "unaided": 134,
+    "untouched": 0
+   },
+   "lexique": {
+    "available": 307,
+    "reached": 74,
+    "unaided": 62,
+    "untouched": 0
+   },
+   "Adverbe": {
+    "available": 56,
+    "reached": 22,
+    "unaided": 20,
+    "untouched": 0
+   },
+   "Préposition": {
+    "available": 5,
+    "reached": 2,
+    "unaided": 2,
+    "untouched": 0
+   },
+   "Conjonction": {
+    "available": 5,
+    "reached": 2,
+    "unaided": 1,
+    "untouched": 0
+   },
+   "Adjectif": {
+    "available": 180,
+    "reached": 34,
+    "unaided": 28,
+    "untouched": 0
+   },
+   "Pronom": {
+    "available": 16,
+    "reached": 9,
+    "unaided": 9,
+    "untouched": 0
+   },
+   "Numéral": {
+    "available": 40,
+    "reached": 0,
+    "unaided": 0,
+    "untouched": 0
+   }
+  },
+  "maxStale": 114,
+  "reached": 670,
+  "unaided": 584,
+  "eligible": 2550,
+  "probe": {
+   "retained": 621,
+   "demonstrated": 185,
+   "attempted": 2550,
+   "total": 2550
+  },
+  "wait": [
+   85,
+   146,
+   153
+  ],
+  "latency": [
+   1.402,
+   6.241,
+   11.788,
+   61.25
+  ],
+  "byType": {
+   "Nom": {
+    "turns": 1267,
+    "new": 35,
+    "unaided": 828
+   },
+   "Pronom": {
+    "turns": 19,
+    "new": 0,
+    "unaided": 10
+   },
+   "Expression": {
+    "turns": 375,
+    "new": 31,
+    "unaided": 155
+   },
+   "Adverbe": {
+    "turns": 42,
+    "new": 0,
+    "unaided": 22
+   },
+   "lexique": {
+    "turns": 225,
+    "new": 8,
+    "unaided": 131
+   },
+   "Verbe": {
+    "turns": 93,
+    "new": 9,
+    "unaided": 41
+   },
+   "construction": {
+    "turns": 41,
+    "new": 0,
+    "unaided": 34
+   },
+   "Adjectif": {
+    "turns": 85,
+    "new": 17,
+    "unaided": 30
+   },
+   "conjugaison": {
+    "turns": 7,
+    "new": 0,
+    "unaided": 3
+   },
+   "Conjonction": {
+    "turns": 3,
+    "new": 0,
+    "unaided": 1
+   },
+   "Préposition": {
+    "turns": 3,
+    "new": 0,
+    "unaided": 2
+   }
+  },
+  "months": [
+   [
+    30,
+    53,
+    11,
+    53
+   ],
+   [
+    60,
+    92,
+    28,
+    122
+   ],
+   [
+    90,
+    100,
+    39,
+    230
+   ],
+   [
+    120,
+    100,
+    55,
+    350
+   ],
+   [
+    150,
+    100,
+    68,
+    471
+   ],
+   [
+    180,
+    100,
+    76,
+    593
+   ]
+  ],
+  "events": [
+   [
+    1,
+    "[\"el dolor de cabeza\",\"le mal de tête\"]",
+    "Dis en espagnol « le mal de tête ».",
+    "new"
+   ],
+   [
+    1,
+    "[\"el dolor de cabeza\",\"le mal de tête\"]",
+    "Le mal de tête a commencé en sortant de cours. · ___ empezó al salir de clase.",
+    "fade"
+   ],
+   [
+    1,
+    "[\"quiénes\",\"qui (plusieurs personnes)\"]",
+    "Lesquels d’entre vous vont danser ce soir ?",
+    "due"
+   ]
+  ]
+ }
+]

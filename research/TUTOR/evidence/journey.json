@@ -1,0 +1,2275 @@
+[
+ {
+  "offset": 0,
+  "pathTies": false,
+  "stagger": false,
+  "totals": {
+   "attempts": 2028,
+   "exposed": 650,
+   "open": 222,
+   "delayed": 226,
+   "novel": 316,
+   "columns": 69,
+   "repairs": 88,
+   "returns": 95,
+   "unknown": 24
+  },
+  "months": [
+   {
+    "day": 30,
+    "attempts": 360,
+    "exposed": 155,
+    "open": 32,
+    "delayed": 30,
+    "novel": 80,
+    "columns": 0,
+    "repairs": 10,
+    "returns": 12,
+    "unknown": 4
+   },
+   {
+    "day": 60,
+    "attempts": 720,
+    "exposed": 291,
+    "open": 85,
+    "delayed": 83,
+    "novel": 147,
+    "columns": 4,
+    "repairs": 25,
+    "returns": 29,
+    "unknown": 8
+   },
+   {
+    "day": 120,
+    "attempts": 1308,
+    "exposed": 458,
+    "open": 158,
+    "delayed": 151,
+    "novel": 227,
+    "columns": 28,
+    "repairs": 53,
+    "returns": 57,
+    "unknown": 16
+   },
+   {
+    "day": 150,
+    "attempts": 1668,
+    "exposed": 551,
+    "open": 185,
+    "delayed": 186,
+    "novel": 272,
+    "columns": 51,
+    "repairs": 70,
+    "returns": 76,
+    "unknown": 21
+   },
+   {
+    "day": 180,
+    "attempts": 2028,
+    "exposed": 650,
+    "open": 222,
+    "delayed": 226,
+    "novel": 316,
+    "columns": 69,
+    "repairs": 88,
+    "returns": 95,
+    "unknown": 24
+   }
+  ],
+  "byStage": {
+   "5": {
+    "new": 231,
+    "reply": 465,
+    "credit": 1061
+   },
+   "20": {
+    "new": 55,
+    "reply": 34,
+    "credit": 85
+   }
+  },
+  "events": [
+   {
+    "day": 3,
+    "lane": "new",
+    "cue": "Dis en espagnol « le magasin ».",
+    "context": "Vêtements et boutiques · lexique",
+    "shown": [
+     "[\"la tienda\",\"le magasin\"]"
+    ],
+    "credit": [],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 3,
+    "lane": "new",
+    "cue": "Aujourd’hui · yo · abrir",
+    "context": "forme",
+    "shown": [
+     "abrir|pres|0"
+    ],
+    "credit": [],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 5,
+    "lane": "contrast",
+    "cue": "J’ai envie de marcher. Tengo ganas ___ caminar.",
+    "context": "soir",
+    "shown": [],
+    "credit": [
+     "desire"
+    ],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 5,
+    "lane": "return",
+    "opening": "¿Qué hacemos después del trabajo?",
+    "cue": "J’ai envie de courir.",
+    "context": "training",
+    "shown": [],
+    "credit": [
+     "desire"
+    ],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 13,
+    "lane": "transfer",
+    "opening": "¿Qué tienes pensado publicar?",
+    "cue": "Thème · Vêtements et boutiques. Réponds avec tes mots.",
+    "context": "rédaction",
+    "shown": [],
+    "credit": [
+     "[\"el regalo\",\"le cadeau\"]",
+     "plan"
+    ],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 42,
+    "lane": "focus",
+    "cue": "Ayer, yo ___ la puerta. (abrir)",
+    "context": "emploi · la puerta",
+    "shown": [],
+    "credit": [
+     "abrir|pret|0"
+    ],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 51,
+    "lane": "transfer",
+    "opening": "¿Qué te pareció la exposición? ¿Qué tema escogerás para la revista y por qué?",
+    "cue": "Hier, j’ai aimé l’argent liquide, mais si demain j’ai le temps, je vais écrire sur les vêtements parce que j’aime mieux les vêtements que l’argent liquide.",
+    "context": "chronique",
+    "shown": [],
+    "credit": [
+     "[\"la ropa\",\"les vêtements\"]",
+     "cafe.efectivo",
+     "condition",
+     "plan",
+     "number",
+     "comparison",
+     "gustar-past"
+    ],
+    "penalty": [],
+    "message": "met"
+   }
+  ],
+  "decisions": [
+   {
+    "day": 30,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Dis en espagnol « le pull (Espagne) »."
+   },
+   {
+    "day": 30,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 30,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 30,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 60,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Je préfère une papaye."
+   },
+   {
+    "day": 60,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 60,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 60,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 120,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Je dois payer l’addition."
+   },
+   {
+    "day": 120,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 120,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 120,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 150,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "J’ai envie d’un café."
+   },
+   {
+    "day": 150,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 150,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 150,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 180,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Tu vas enfiler la veste, pas la poser. ___ vas a poner la chaqueta."
+   },
+   {
+    "day": 180,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 180,
+    "label": "miss",
+    "credit": [
+     "color",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 180,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   }
+  ]
+ },
+ {
+  "offset": 2430,
+  "pathTies": true,
+  "stagger": false,
+  "totals": {
+   "attempts": 2028,
+   "exposed": 355,
+   "open": 202,
+   "delayed": 240,
+   "novel": 120,
+   "columns": 53,
+   "repairs": 165,
+   "returns": 173,
+   "unknown": 23
+  },
+  "months": [
+   {
+    "day": 30,
+    "attempts": 360,
+    "exposed": 128,
+    "open": 31,
+    "delayed": 28,
+    "novel": 58,
+    "columns": 0,
+    "repairs": 19,
+    "returns": 20,
+    "unknown": 2
+   },
+   {
+    "day": 60,
+    "attempts": 720,
+    "exposed": 221,
+    "open": 64,
+    "delayed": 67,
+    "novel": 97,
+    "columns": 9,
+    "repairs": 40,
+    "returns": 42,
+    "unknown": 6
+   },
+   {
+    "day": 120,
+    "attempts": 1308,
+    "exposed": 301,
+    "open": 139,
+    "delayed": 141,
+    "novel": 120,
+    "columns": 10,
+    "repairs": 85,
+    "returns": 89,
+    "unknown": 14
+   },
+   {
+    "day": 150,
+    "attempts": 1668,
+    "exposed": 332,
+    "open": 151,
+    "delayed": 190,
+    "novel": 120,
+    "columns": 53,
+    "repairs": 125,
+    "returns": 130,
+    "unknown": 18
+   },
+   {
+    "day": 180,
+    "attempts": 2028,
+    "exposed": 355,
+    "open": 202,
+    "delayed": 240,
+    "novel": 120,
+    "columns": 53,
+    "repairs": 165,
+    "returns": 173,
+    "unknown": 23
+   }
+  ],
+  "byStage": {
+   "5": {
+    "new": 0,
+    "reply": 332,
+    "credit": 432
+   },
+   "20": {
+    "new": 0,
+    "reply": 417,
+    "credit": 708
+   },
+   "51": {
+    "new": 0,
+    "reply": 205,
+    "credit": 264
+   },
+   "63": {
+    "new": 120,
+    "reply": 13,
+    "credit": 136
+   }
+  },
+  "events": [
+   {
+    "day": 1,
+    "lane": "new",
+    "cue": "Dis en espagnol « le shampoing ».",
+    "context": "La toilette et les soins · lexique",
+    "shown": [
+     "[\"el champú\",\"le shampoing\"]"
+    ],
+    "credit": [],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 2,
+    "lane": "contrast",
+    "cue": "Au présent, complète avec gustar. Me ___ el cuadro.",
+    "context": "musée",
+    "shown": [],
+    "credit": [],
+    "penalty": [
+     "number"
+    ],
+    "message": "unknown"
+   },
+   {
+    "day": 2,
+    "lane": "return",
+    "opening": "¿Qué ropa elegirás para mañana?",
+    "cue": "Si demain il pleut, je vais mettre les bottes rouges que j’ai achetées hier parce qu’elles me plaisent plus que les noires.",
+    "context": "rain",
+    "shown": [],
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 3,
+    "lane": "due",
+    "cue": "Hoy, yo ___ la puerta. (abrir)",
+    "context": "emploi · la puerta",
+    "shown": [],
+    "credit": [
+     "abrir|pres|0"
+    ],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 10,
+    "lane": "transfer",
+    "opening": "¿Qué tienes pensado publicar?",
+    "cue": "Thème · Vêtements et boutiques. Réponds avec tes mots.",
+    "context": "rédaction",
+    "shown": [],
+    "credit": [
+     "[\"la tienda\",\"le magasin\"]",
+     "plan"
+    ],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 33,
+    "lane": "transfer",
+    "opening": "¿Qué te pareció la exposición? ¿Qué tema escogerás para la revista y por qué?",
+    "cue": "Hier, j’ai aimé l’argent liquide, mais si demain j’ai le temps, je vais écrire sur le magasin parce que j’aime mieux le magasin que l’argent liquide.",
+    "context": "chronique",
+    "shown": [],
+    "credit": [
+     "[\"la tienda\",\"le magasin\"]",
+     "cafe.efectivo",
+     "condition",
+     "plan",
+     "number",
+     "comparison",
+     "gustar-past"
+    ],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 42,
+    "lane": "focus",
+    "cue": "Ayer, yo ___ la ventana. (abrir)",
+    "context": "emploi · la ventana",
+    "shown": [],
+    "credit": [
+     "abrir|pret|0"
+    ],
+    "penalty": [],
+    "message": "met"
+   }
+  ],
+  "decisions": [
+   {
+    "day": 30,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Ayer, tú ___ ejercicio. (hacer)"
+   },
+   {
+    "day": 30,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 30,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 30,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 60,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "J’aime la feuille de papier."
+   },
+   {
+    "day": 60,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 60,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 60,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 120,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "J’aime le papillon."
+   },
+   {
+    "day": 120,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 120,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 120,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 150,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "J’aime l’église."
+   },
+   {
+    "day": 150,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 150,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 150,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 180,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Je demande l’addition."
+   },
+   {
+    "day": 180,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 180,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 180,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   }
+  ]
+ },
+ {
+  "offset": 2430,
+  "pathTies": false,
+  "stagger": false,
+  "totals": {
+   "attempts": 2028,
+   "exposed": 353,
+   "open": 183,
+   "delayed": 237,
+   "novel": 120,
+   "columns": 87,
+   "repairs": 155,
+   "returns": 166,
+   "unknown": 26
+  },
+  "months": [
+   {
+    "day": 30,
+    "attempts": 360,
+    "exposed": 113,
+    "open": 7,
+    "delayed": 27,
+    "novel": 57,
+    "columns": 31,
+    "repairs": 25,
+    "returns": 26,
+    "unknown": 5
+   },
+   {
+    "day": 60,
+    "attempts": 720,
+    "exposed": 207,
+    "open": 44,
+    "delayed": 66,
+    "novel": 96,
+    "columns": 34,
+    "repairs": 40,
+    "returns": 42,
+    "unknown": 9
+   },
+   {
+    "day": 120,
+    "attempts": 1308,
+    "exposed": 286,
+    "open": 112,
+    "delayed": 141,
+    "novel": 120,
+    "columns": 45,
+    "repairs": 82,
+    "returns": 88,
+    "unknown": 18
+   },
+   {
+    "day": 150,
+    "attempts": 1668,
+    "exposed": 318,
+    "open": 132,
+    "delayed": 190,
+    "novel": 120,
+    "columns": 87,
+    "repairs": 126,
+    "returns": 134,
+    "unknown": 22
+   },
+   {
+    "day": 180,
+    "attempts": 2028,
+    "exposed": 353,
+    "open": 183,
+    "delayed": 237,
+    "novel": 120,
+    "columns": 87,
+    "repairs": 155,
+    "returns": 166,
+    "unknown": 26
+   }
+  ],
+  "byStage": {
+   "5": {
+    "new": 0,
+    "reply": 82,
+    "credit": 130
+   },
+   "20": {
+    "new": 0,
+    "reply": 216,
+    "credit": 340
+   },
+   "51": {
+    "new": 0,
+    "reply": 527,
+    "credit": 812
+   },
+   "57": {
+    "new": 0,
+    "reply": 69,
+    "credit": 96
+   },
+   "63": {
+    "new": 120,
+    "reply": 46,
+    "credit": 182
+   }
+  },
+  "events": [
+   {
+    "day": 1,
+    "lane": "new",
+    "cue": "Dis en espagnol « le shampoing ».",
+    "context": "La toilette et les soins · lexique",
+    "shown": [
+     "[\"el champú\",\"le shampoing\"]"
+    ],
+    "credit": [],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 3,
+    "lane": "contrast",
+    "cue": "Au présent, complète avec gustar. Me ___ el cuadro.",
+    "context": "musée",
+    "shown": [],
+    "credit": [
+     "number"
+    ],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 3,
+    "lane": "return",
+    "opening": "¿Qué destacarías de esta historia?",
+    "cue": "J’aime la promenade du bord de mer.",
+    "context": "récit",
+    "shown": [],
+    "credit": [
+     "[\"el paseo marítimo\",\"la promenade du bord de mer (Espagne)\"]",
+     "number"
+    ],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 9,
+    "lane": "transfer",
+    "opening": "¿Qué te pareció la exposición? ¿Qué tema escogerás para la revista y por qué?",
+    "cue": "Hier, j’ai aimé le pilote, mais si demain j’ai le temps, je vais écrire sur le réfrigérateur parce que j’aime mieux le réfrigérateur que le pilote.",
+    "context": "chronique",
+    "shown": [],
+    "credit": [
+     "[\"la nevera\",\"le réfrigérateur\"]",
+     "[\"el piloto\",\"le pilote\"]",
+     "condition",
+     "plan",
+     "number",
+     "comparison",
+     "gustar-past"
+    ],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 10,
+    "lane": "transfer",
+    "opening": "¿Qué tienes pensado publicar?",
+    "cue": "Thème · Du jardin à la mer. Réponds avec tes mots.",
+    "context": "rédaction",
+    "shown": [],
+    "credit": [
+     "[\"el paseo marítimo\",\"la promenade du bord de mer (Espagne)\"]"
+    ],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 27,
+    "lane": "due",
+    "cue": "Ayer, tú ___ hambre. (tener)",
+    "context": "emploi · hambre",
+    "shown": [],
+    "credit": [
+     "tener|pret|1"
+    ],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 42,
+    "lane": "focus",
+    "cue": "Ayer, yo ___ la puerta. (abrir)",
+    "context": "emploi · la puerta",
+    "shown": [],
+    "credit": [
+     "abrir|pret|0"
+    ],
+    "penalty": [],
+    "message": "met"
+   }
+  ],
+  "decisions": [
+   {
+    "day": 30,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "J’aime l’ouragan."
+   },
+   {
+    "day": 30,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 30,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 30,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 60,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "J’aime la serviette de table."
+   },
+   {
+    "day": 60,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 60,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 60,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 120,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "C’est difficile de trouver la station."
+   },
+   {
+    "day": 120,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 120,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 120,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 150,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "J’aime la poire."
+   },
+   {
+    "day": 150,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 150,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 150,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 180,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Thème · En classe. Réponds avec tes mots."
+   },
+   {
+    "day": 180,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 180,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 180,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   }
+  ]
+ },
+ {
+  "offset": 2430,
+  "pathTies": true,
+  "stagger": true,
+  "totals": {
+   "attempts": 2028,
+   "exposed": 334,
+   "open": 127,
+   "delayed": 259,
+   "novel": 120,
+   "columns": 146,
+   "repairs": 142,
+   "returns": 151,
+   "unknown": 23
+  },
+  "months": [
+   {
+    "day": 30,
+    "attempts": 360,
+    "exposed": 121,
+    "open": 8,
+    "delayed": 27,
+    "novel": 58,
+    "columns": 26,
+    "repairs": 13,
+    "returns": 16,
+    "unknown": 5
+   },
+   {
+    "day": 60,
+    "attempts": 720,
+    "exposed": 213,
+    "open": 47,
+    "delayed": 68,
+    "novel": 97,
+    "columns": 26,
+    "repairs": 31,
+    "returns": 34,
+    "unknown": 7
+   },
+   {
+    "day": 120,
+    "attempts": 1308,
+    "exposed": 285,
+    "open": 100,
+    "delayed": 148,
+    "novel": 120,
+    "columns": 53,
+    "repairs": 69,
+    "returns": 75,
+    "unknown": 14
+   },
+   {
+    "day": 150,
+    "attempts": 1668,
+    "exposed": 303,
+    "open": 110,
+    "delayed": 204,
+    "novel": 120,
+    "columns": 103,
+    "repairs": 102,
+    "returns": 109,
+    "unknown": 18
+   },
+   {
+    "day": 180,
+    "attempts": 2028,
+    "exposed": 334,
+    "open": 127,
+    "delayed": 259,
+    "novel": 120,
+    "columns": 146,
+    "repairs": 142,
+    "returns": 151,
+    "unknown": 23
+   }
+  ],
+  "byStage": {
+   "5": {
+    "new": 0,
+    "reply": 75,
+    "credit": 134
+   },
+   "20": {
+    "new": 0,
+    "reply": 166,
+    "credit": 304
+   },
+   "51": {
+    "new": 0,
+    "reply": 492,
+    "credit": 772
+   },
+   "57": {
+    "new": 0,
+    "reply": 62,
+    "credit": 75
+   },
+   "63": {
+    "new": 120,
+    "reply": 116,
+    "credit": 289
+   }
+  },
+  "events": [
+   {
+    "day": 1,
+    "lane": "new",
+    "cue": "Dis en espagnol « le shampoing ».",
+    "context": "La toilette et les soins · lexique",
+    "shown": [
+     "[\"el champú\",\"le shampoing\"]"
+    ],
+    "credit": [],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 1,
+    "lane": "contrast",
+    "cue": "La grand-mère de Luis a soixante-dix ans. · ___ de Luis tiene setenta años.",
+    "context": "Mon quartier et mes proches · La grand-mère de Luis a soixante-dix ans.",
+    "shown": [
+     "[\"la abuela\",\"la grand-mère\"]"
+    ],
+    "credit": [],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 1,
+    "lane": "return",
+    "opening": "¿Qué destacarías de esta historia?",
+    "cue": "J’aime la grand-mère.",
+    "context": "récit",
+    "shown": [
+     "[\"la abuela\",\"la grand-mère\"]",
+     "number"
+    ],
+    "credit": [],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 8,
+    "lane": "transfer",
+    "opening": "¿Qué te pareció la exposición? ¿Qué tema escogerás para la revista y por qué?",
+    "cue": "Hier, j’ai aimé l’arrêt en cours de trajet, mais si demain j’ai le temps, je vais écrire sur la tomate parce que j’aime mieux la tomate que l’arrêt en cours de trajet.",
+    "context": "chronique",
+    "shown": [],
+    "credit": [
+     "[\"el tomate\",\"la tomate\"]",
+     "[\"la parada\",\"l’arrêt en cours de trajet\"]",
+     "condition",
+     "plan",
+     "number",
+     "comparison",
+     "gustar-past"
+    ],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 12,
+    "lane": "transfer",
+    "opening": "¿Qué tienes pensado publicar?",
+    "cue": "Thème · Écrans et messages. Réponds avec tes mots.",
+    "context": "rédaction",
+    "shown": [],
+    "credit": [
+     "[\"la extensión\",\"le poste téléphonique\"]",
+     "plan"
+    ],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 27,
+    "lane": "due",
+    "cue": "Ayer, tú ___ ejercicio. (hacer)",
+    "context": "emploi · ejercicio",
+    "shown": [],
+    "credit": [
+     "hacer|pret|1"
+    ],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 42,
+    "lane": "focus",
+    "cue": "Ayer, yo ___ la puerta. (abrir)",
+    "context": "emploi · la puerta",
+    "shown": [],
+    "credit": [
+     "abrir|pret|0"
+    ],
+    "penalty": [],
+    "message": "met"
+   }
+  ],
+  "decisions": [
+   {
+    "day": 30,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "C’est le dernier train de la journée ?"
+   },
+   {
+    "day": 30,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 30,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 30,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 60,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Dis en espagnol « merveilleux »."
+   },
+   {
+    "day": 60,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 60,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 60,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 120,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Je porte les chaussures vertes."
+   },
+   {
+    "day": 120,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 120,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 120,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 150,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "C’est le dernier train de la journée ?"
+   },
+   {
+    "day": 150,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 150,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 150,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 180,
+    "label": "exact",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 180,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 180,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 180,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Je préfère les pommes aux poires. Me gustan más las manzanas ___ las peras."
+   }
+  ]
+ },
+ {
+  "offset": 2430,
+  "pathTies": false,
+  "stagger": true,
+  "totals": {
+   "attempts": 2028,
+   "exposed": 333,
+   "open": 165,
+   "delayed": 252,
+   "novel": 120,
+   "columns": 113,
+   "repairs": 152,
+   "returns": 161,
+   "unknown": 29
+  },
+  "months": [
+   {
+    "day": 30,
+    "attempts": 360,
+    "exposed": 114,
+    "open": 8,
+    "delayed": 26,
+    "novel": 52,
+    "columns": 30,
+    "repairs": 27,
+    "returns": 28,
+    "unknown": 4
+   },
+   {
+    "day": 60,
+    "attempts": 720,
+    "exposed": 206,
+    "open": 47,
+    "delayed": 67,
+    "novel": 92,
+    "columns": 32,
+    "repairs": 44,
+    "returns": 46,
+    "unknown": 10
+   },
+   {
+    "day": 120,
+    "attempts": 1308,
+    "exposed": 279,
+    "open": 96,
+    "delayed": 142,
+    "novel": 120,
+    "columns": 63,
+    "repairs": 82,
+    "returns": 86,
+    "unknown": 19
+   },
+   {
+    "day": 150,
+    "attempts": 1668,
+    "exposed": 306,
+    "open": 114,
+    "delayed": 197,
+    "novel": 120,
+    "columns": 113,
+    "repairs": 123,
+    "returns": 128,
+    "unknown": 23
+   },
+   {
+    "day": 180,
+    "attempts": 2028,
+    "exposed": 333,
+    "open": 165,
+    "delayed": 252,
+    "novel": 120,
+    "columns": 113,
+    "repairs": 152,
+    "returns": 161,
+    "unknown": 29
+   }
+  ],
+  "byStage": {
+   "5": {
+    "new": 0,
+    "reply": 71,
+    "credit": 131
+   },
+   "20": {
+    "new": 0,
+    "reply": 171,
+    "credit": 310
+   },
+   "51": {
+    "new": 0,
+    "reply": 486,
+    "credit": 753
+   },
+   "57": {
+    "new": 0,
+    "reply": 67,
+    "credit": 77
+   },
+   "63": {
+    "new": 120,
+    "reply": 110,
+    "credit": 285
+   }
+  },
+  "events": [
+   {
+    "day": 1,
+    "lane": "new",
+    "cue": "Dis en espagnol « le shampoing ».",
+    "context": "La toilette et les soins · lexique",
+    "shown": [
+     "[\"el champú\",\"le shampoing\"]"
+    ],
+    "credit": [],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 3,
+    "lane": "contrast",
+    "cue": "Au présent, complète avec gustar. Me ___ el cuadro.",
+    "context": "musée",
+    "shown": [],
+    "credit": [
+     "number"
+    ],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 4,
+    "lane": "return",
+    "opening": "¿Qué destacarías de esta historia?",
+    "cue": "J’aime la tomate.",
+    "context": "récit",
+    "shown": [],
+    "credit": [
+     "[\"el tomate\",\"la tomate\"]",
+     "number"
+    ],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 8,
+    "lane": "transfer",
+    "opening": "¿Qué te pareció la exposición? ¿Qué tema escogerás para la revista y por qué?",
+    "cue": "Hier, j’ai aimé la grand-mère, mais si demain j’ai le temps, je vais écrire sur la tisane parce que j’aime mieux la tisane que la grand-mère.",
+    "context": "chronique",
+    "shown": [],
+    "credit": [
+     "[\"la infusión\",\"la tisane\"]",
+     "[\"la abuela\",\"la grand-mère\"]",
+     "condition",
+     "plan",
+     "comparison",
+     "gustar-past"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "message": "unknown"
+   },
+   {
+    "day": 11,
+    "lane": "transfer",
+    "opening": "¿Qué tienes pensado publicar?",
+    "cue": "Thème · Un sentier fermé. Réponds avec tes mots.",
+    "context": "rédaction",
+    "shown": [],
+    "credit": [
+     "[\"el sendero\",\"le sentier\"]",
+     "plan"
+    ],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 32,
+    "lane": "due",
+    "cue": "Ayer, tú ___ ejercicio. (hacer)",
+    "context": "emploi · ejercicio",
+    "shown": [],
+    "credit": [
+     "hacer|pret|1"
+    ],
+    "penalty": [],
+    "message": "met"
+   },
+   {
+    "day": 42,
+    "lane": "focus",
+    "cue": "Ayer, yo ___ la puerta. (abrir)",
+    "context": "emploi · la puerta",
+    "shown": [],
+    "credit": [
+     "abrir|pret|0"
+    ],
+    "penalty": [],
+    "message": "met"
+   }
+  ],
+  "decisions": [
+   {
+    "day": 30,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Dis en espagnol « à plus tard »."
+   },
+   {
+    "day": 30,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 30,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 30,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 60,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Le passeport ? Je l’ai ici."
+   },
+   {
+    "day": 60,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 60,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 60,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 120,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "J’aime le chapeau."
+   },
+   {
+    "day": 120,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 120,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 120,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 150,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "J’aime le zoo."
+   },
+   {
+    "day": 150,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 150,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 150,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 180,
+    "label": "exact",
+    "credit": [
+     "number",
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Tu as le pull en rouge ?"
+   },
+   {
+    "day": 180,
+    "label": "revealed",
+    "credit": [],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 180,
+    "label": "miss",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "comparison",
+     "past",
+     "condition"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   },
+   {
+    "day": 180,
+    "label": "alternative",
+    "credit": [
+     "color",
+     "pronoun",
+     "plan",
+     "past",
+     "condition"
+    ],
+    "penalty": [],
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+   }
+  ]
+ }
+]

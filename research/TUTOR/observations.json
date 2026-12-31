@@ -1,0 +1,46 @@
+{
+ "hint": {
+  "independent_credit": false
+ },
+ "bypass": {
+  "ir_a_credit": false,
+  "penalizes_meaning": false
+ },
+ "transfer": {
+  "abres_already_mastered": false
+ },
+ "ambiguous": {
+  "auto_penalty": false,
+  "auto_credit": false
+ },
+ "focus": {
+  "focus_respected": true,
+  "bookmark_restored": true
+ },
+ "replay": {
+  "applications_before_undo": 1,
+  "credit_after_undo": false
+ },
+ "quiet": {
+  "same_earned_credit": true
+ },
+ "hints": {
+  "can_continue_unaided": true,
+  "forced_choice": false
+ },
+ "loop": {
+  "reaches_new_targets_after_first_week": true,
+  "old_reviews_served": true
+ },
+ "contexts": {
+  "new_context_demonstrated": false
+ },
+ "reset": {
+  "new_learning_resumes": true,
+  "assisted_answers_mastered_by_default": false
+ },
+ "skill": {
+  "penalizes_noun": false,
+  "agreement_followup": true
+ }
+}
