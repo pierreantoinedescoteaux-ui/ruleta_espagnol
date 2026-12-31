@@ -250,6 +250,94 @@ for (const t of Object.values(all)) {
   for (const k of t.tests) assert.equal(r.skills[k], 'ok', `${t.id} ${k}`);
   assert.deepEqual([r.errors, r.notes], [[], []], t.id);
 }
+// Another verb, same meaning. fine: never called wrong (boxes are allowed).
+// err: the mistake is named. trap: another meaning must reach the boxes.
+const meant = `
+fine|plan|voy a calzarme las botas rojas
+fine|plan|usaría las botas rojas
+fine|plan|mañana me visto con las botas rojas
+fine|plan|mis botas rojas, obvio
+fine|plan|me voy a colocar las botas rojas
+fine|why|adoro las rojas
+fine|why|amo más las rojas
+fine|why|las rojas me fascinan
+err|why|las rojas me fascina
+fine|why|porque las rojas son más alegres
+fine|fit|me sirven perfecto
+fine|fit|me sientan genial
+fine|fit|sí y son muy cómodas
+fine|when|las adquirí ayer
+fine|when|las conseguí ayer en el centro
+err|when|las consigue ayer
+fine|when|ayer fui a la tienda y las compré
+err|when|las compriaste ayer noche
+fine|juice|adoro los jugos de mango de aquí
+fine|juice|los jugos de mango me fascinan
+fine|juice|porque tienen jugos de mango muy ricos
+fine|juice|aquí hacen buenos jugos de mango
+fine|jacket|sí, la conseguí ayer y me sienta muy bien
+fine|gloves|voy a calzarme los guantes negros
+fine|x-pasado|bien, charlé con ella ayer
+fine|x-pasado|bien, conversé con ella ayer
+trap|jacket|sí, me la regalaron ayer
+trap|gloves|voy a buscar mis guantes negros
+trap|gloves|me voy a quitar los guantes negros
+trap|plan|voy a lavar las botas rojas
+trap|why|odio las rojas
+trap|when|las vendí ayer
+trap|when|las perdí ayer
+trap|x-pasado|bien, la llamé ayer
+trap|juice|detesto los jugos de mango
+trap|plan|voy a comprar las botas rojas
+fine|plan|quiero usar las botas rojas
+fine|plan|calzaré las botas rojas
+err|plan|voy calzar las botas rojas
+err|plan|me voy a visto las botas rojas
+fine|plan|me pondría las botas rojas
+fine|why|es que adoro las botas rojas
+fine|why|me atraen más las rojas
+err|why|me atrae más las rojas
+err|why|yo adorar las rojas
+fine|why|me interesan más las rojas
+err|why|prefiere las rojas
+fine|why|quiero más las rojas
+fine|fit|sí, y me sirven muy bien
+err|fit|sí, me sirve muy bien
+err|fit|sí y me sienta genial
+fine|when|las obtuve ayer
+err|when|las adquirió ayer
+fine|whole|si llueve mañana usaré las botas rojas que conseguí ayer porque me fascinan más que las negras
+err|whole|si llueve mañana usaré las botas rojas que consiguió ayer porque me fascina más que las negras
+fine|whole|mañana si llueve voy a usar las botas rojas que adquirí ayer porque las adoro
+fine|juice|me agradan mucho los jugos de mango
+err|juice|me fascina los jugos de mango
+fine|jacket|sí, la adquirí ayer y me sirve perfecto
+err|jacket|sí, la conseguí ayer y me sientan muy bien
+fine|gloves|voy a colocarme los guantes negros
+fine|gloves|usaré mis guantes negros
+fine|x-pasado|muy bien, ayer charlé con ella
+err|x-pasado|bien, charlo con ella ayer
+trap|plan|voy a vender las botas rojas
+trap|plan|voy a buscar las botas rojas
+trap|why|me aburren las rojas
+trap|why|me molestan las rojas
+trap|when|las devolví ayer
+trap|when|las encontré ayer
+trap|gloves|voy a guardar los guantes negros
+trap|gloves|me voy a comprar los guantes negros
+trap|juice|me enferman los jugos de mango
+trap|x-pasado|bien, peleé con ella ayer
+trap|x-pasado|bien, comí con ella ayer`.trim().split('\n');
+for (const row of meant) {
+  const [kind, id, text] = row.split('|'), r = read(all[id], text), values = Object.values(r.skills);
+  const boxes = r.status === 'unsure' || values.includes('unread');
+  if (kind === 'fine') assert(boxes || !r.errors.length, row);
+  else if (kind === 'err') assert(r.errors.length && !boxes, row);
+  else assert(boxes, row);
+}
+assert.equal(list('why', 'las rojas me fascina'), 'me fascina>me fascinan');
+assert.equal(list('when', 'las consiguió ayer'), 'consiguio>conseguí');
+
 // Boxes. The right answers rebuild the model; any other text is still judged.
 for (const t of Object.values(all)) {
   const answers = split(t).filter(b => b.answer).map(b => b.answer), good = readBoxes(t, answers);
@@ -293,4 +381,4 @@ assert.equal(status(healed, 'gustar', 1), 'solo');
 assert.deepEqual(weak(healed), ['gustar']);
 assert.equal(proof(why, ok, null, log(miss), 1).gustar, 'after');
 assert.equal(proof(all.juice, read(all.juice, all.juice.model), null, log(miss), 8).gustar, 'solo');
-console.log(`${cases.length + broken.length + fresh.length} replies read as expected`);
+console.log(`${cases.length + broken.length + fresh.length + meant.length} replies read as expected`);

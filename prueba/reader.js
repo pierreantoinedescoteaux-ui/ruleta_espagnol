@@ -1,3 +1,4 @@
+import { synonyms } from './synonyms.js';
 // Reads one reply to one known question. A pattern must explain every word.
 // Anything else is "unsure": no credit and no mistake recorded.
 // Each skill gets: ok, miss, other (said another valid way) or nothing.
@@ -12,8 +13,8 @@ function trim(s) {
 }
 
 // ---- reusable pieces. Each keeps the wrong forms a learner may produce.
-const PUT = '(?<put>me voy a poner|voy a ponerme|me voy a ponerme|me pondre|me pongo|me quiero poner|quiero ponerme|pienso ponerme|(?:te |se |le )?voy a poner(?:se|te)?|quiero poner|pondre|pongo|me voy poner|voy ponerme|voy a llevar|voy a usar|voy a vestir|llevare|usare|llevo|uso|quiero llevar|quiero usar)';
-const putOK = /^(me voy a poner|voy a ponerme|me pondre|me pongo|me quiero poner|quiero ponerme|pienso ponerme)$/;
+const PUT = '(?<put>me voy a poner|voy a ponerme|me voy a ponerme|me pondre|me pondria|me pongo|me quiero poner|quiero ponerme|pienso ponerme|(?:te |se |le )?voy a poner(?:se|te)?|quiero poner|pondre|pongo|me voy poner|voy ponerme|voy a llevar|voy a usar|voy a vestir|llevare|usare|llevo|uso|quiero llevar|quiero usar)';
+const putOK = /^(me voy a poner|voy a ponerme|me pondre|me pondria|me pongo|me quiero poner|quiero ponerme|pienso ponerme)$/;
 const putOther = /llev|us(?:ar|are|o)$|vestir/;
 const LIKE = n => `(?<like${n}>(?:me |las |los |la |les |se )?(?:gust(?:an|a|o|as)|encant(?:an|a|o)))`;
 const FIT = '(?<fit>(?:me |las |los |la |se |yo )?qued(?:an|a|o|as))';
@@ -78,6 +79,34 @@ const heads = {
   ponerse: /^(?:pon|pus|pued?ner|lle?v(?!i)|us(?:ar|o|e|a)|vestir|vist[oe]$)/, gustar: /^(?:gust|encant|prefier|prefer)/, quedar: /^qued/,
   pasado: /^(?:compr|habl)/, provocar: /^provoc/,
 };
+// Another verb with the same meaning. The form still has to fit: me fascinan, not me fascina.
+const slip = (a, b) => {                          // one letter off, long words only
+  if (a === b) return 0;
+  if (b.length < 6 || Math.abs(a.length - b.length) > 1) return 9;
+  let i = 0; while (a[i] === b[i]) i++;
+  return [[1, 1], [1, 0], [0, 1]].some(([x, y]) => a.slice(i + x) === b.slice(i + y)) ? 1 : 9;
+};
+function synonym(skill, turn, t) {
+  const slot = skill === 'pasado' ? (/habl/i.test(turn.model) ? 'hablar' : 'comprar') : skill;
+  let best = null;
+  for (const [inf, v] of Object.entries(synonyms)) {
+    if (v.slot !== slot) continue;
+    const forms = [[inf, 'inf', 0], [`${inf}me`, 'inf', 0], ...['pres', 'pret', 'impf', 'fut', 'cond'].flatMap(k => v[k].map((f, i) => [clean(f), k, i]))];
+    for (const [form, tense, person] of forms) { const d = slip(t, form); if (d < (best?.d ?? 9)) best = { d, inf, tense, person, v }; }
+  }
+  return best;
+}
+// What that verb should look like here, and whether it does.
+function fitting(skill, { d, inf, tense, person, v }, said, right) {
+  if (v.kind === 'thing') {
+    const who = /n$/.test(right) ? 4 : 2;
+    return { good: d === 0 && person === who && ['pres', 'pret', 'impf'].includes(tense) && /^me /.test(said), right: `me ${v.pres[who]}` };
+  }
+  if (skill === 'pasado') return { good: d === 0 && tense === 'pret' && person === 0, right: v.pret[0] };
+  if (skill === 'gustar') return { good: d === 0 && tense === 'pres' && person === 0, right: v.pres[0] };
+  const plan = tense === 'inf' ? /\bvoy a (?:me )?\S+$/.test(said) : ['pres', 'fut', 'cond'].includes(tense) && person === 0 && !/voy/.test(said);
+  return { good: d === 0 && plan, right: ['usar', 'llevar'].includes(inf) ? `voy a ${inf}` : `me voy a ${inf}` };
+}
 const near = { ponerse: /^(?:botas|guantes|chaqueta|gafas|lentes)$/, gustar: /^(?:mas|porque|jugos|canciones|rojas)$/, quedar: /^bien$/, pasado: /^ayer$/, provocar: /^empanadas$/ };
 const goodPut = new RegExp(`^(?:${PUT}|(?:pienso|quiero|voy a) (?:llevar|usar)|ponerme)$`);
 const weather = /^(?:ll[ou]+[ev]|lluv)/;
@@ -88,9 +117,10 @@ function bySkill(turn, body, all) {
   if (!turn.whole) body = body.replace(/ que (?:las |los |la )?negr(?:as|os|a|o)$/, '');
   const w = body.split(' '), model = clean(turn.model).split(' ');
   const verbs = turn.rules.map(r => heads[r[0]]).filter(Boolean);
-  const isVerb = t => verbs.some(h => h.test(t));
+  const same = Object.fromEntries(turn.rules.filter(r => heads[r[0]]).map(([k]) => [k, w.map(t => small.test(t) || helper.test(t) ? null : synonym(k, turn, t))]));
+  const isVerb = t => verbs.some(h => h.test(t)) || Object.values(same).some(list => list[w.indexOf(t)]);
   const anchors = model.filter(t => (!small.test(t) || t === 'ayer') && !helper.test(t) && !isVerb(t) && !weather.test(t)).map(stem);
-  const known = t => small.test(t) || helper.test(t) || isVerb(t) || weather.test(t) || /^(?:frio|hace|haga|hacer|hacia)$/.test(t) || anchors.includes(stem(t)) || /^(?:botas|rojas|chaqueta|sol)$/.test(t);
+  const known = t => small.test(t) || helper.test(t) || isVerb(t) || weather.test(t) || /^(?:frio|hace|haga|hacer|hacia)$/.test(t) || anchors.includes(stem(t)) || /^(?:botas|rojas|chaqueta|sol|genial|perfecto|perfectas|aqui|noche|tienda|centro)$/.test(t);
   const strange = w.map((t, i) => known(t) ? -1 : i).filter(i => i >= 0);
   const found = anchors.filter(a => w.some(t => stem(t) === a)).length;
   // Something else was said, or too little of this sentence is here.
@@ -104,7 +134,8 @@ function bySkill(turn, body, all) {
       if (c) { out.skills.color = c === right0 ? 'ok' : 'miss'; if (c !== right0) out.fixes.color = [c, right0]; }
       continue;
     }
-    const at = w.findIndex(t => heads[skill].test(t)), mark = w.findIndex(t => near[skill].test(t));
+    const twin = same[skill].findIndex(Boolean);
+    const at = twin >= 0 ? twin : w.findIndex(t => heads[skill].test(t)), mark = w.findIndex(t => near[skill].test(t));
     const around = i => { let a = i, b = i; while (a && helper.test(w[a - 1])) a--; while (b + 1 < w.length && (heads[skill].test(w[b + 1]) || /^(?:voy|me)$/.test(w[b + 1]))) b++; return [a, b]; };
     let said = '', value = 'miss', right = right0;
     if (at >= 0) {
@@ -112,7 +143,11 @@ function bySkill(turn, body, all) {
       said = w.slice(a, b + 1).join(' ').replace(/^(?:yo |las |los |la |lo )+/, '');
       if (skill === 'pasado') said = said.replace(/^(?:me |le |les )/, '');
       if (/encant/.test(said)) right = right.replace('gust', 'encant');
-      if (ok.test(said)) value = 'ok';
+      if (twin >= 0) {
+        const fit = fitting(skill, same[skill][twin], said, right0);
+        if (fit.good || (skill === 'ponerse' && goodPut.test(said))) value = 'other'; else right = fit.right;
+        if (value === 'miss' && strange.includes(a - 1)) value = 'unread';
+      } else if (ok.test(said)) value = 'ok';
       else if (skill === 'ponerse' ? (other.test(said) || said === 'ponerme' && !w.includes('yo') && !strange.includes(at - 1) && !/^(?:que|es)$/.test(w[at - 1])) && goodPut.test(said) : /^(?:prefiero|me (?:gust|encant|qued)a(?:ro|ba)n)$/.test(said) && (said === 'prefiero' || /n$/.test(right))) value = 'other';
       // "debo ponerme", "había comprado": maybe right, so never call it wrong.
       else if (strange.includes(a - 1) || (skill === 'ponerse' && a && /^(?:que|es)$/.test(w[a - 1])) || /^fui a |comprar(?:las|la)$/.test(said)) { value = 'unread'; said = `${w[a - 1]} ${said}`; }
@@ -120,7 +155,8 @@ function bySkill(turn, body, all) {
       if (mark < 0 || /\bde ayer\b/.test(body) && skill === 'pasado') continue;                      // that part of the message is absent
       const odd = strange.find(i => Math.abs(i - mark) <= 3);
       const aux = w.findIndex(t => t === 'voy');
-      if (odd !== undefined) { const [a] = around(odd); value = 'unread'; said = w.slice(a, odd + 1).join(' '); }
+      if (skill === 'gustar' && w.includes('quiero')) { value = 'unread'; said = 'quiero'; }
+      else if (odd !== undefined) { const [a] = around(odd); value = 'unread'; said = w.slice(a, odd + 1).join(' '); }
       else if (skill === 'ponerse' && aux >= 0) { const [a] = around(aux); said = w.slice(a, aux + (w[aux + 1] === 'a' ? 2 : 1)).join(' '); }
     }
     out.skills[skill] = value;
@@ -128,9 +164,10 @@ function bySkill(turn, body, all) {
   }
   const rain = w.findIndex(t => weather.test(t));
   if (rain >= 0 && turn.whole && !/^(?:llueve|lluvia)$/.test(w[rain]) && !/va a llover/.test(body)) out.also.push([/va|si/.test(w[rain - 1] ?? '') ? `${w[rain - 1] === 'va' ? 'si va' : 'si'} ${w[rain]}` : w[rain], 'si llueve', 'Après si : le présent.']);
+  const bought = w.findIndex((t, i) => heads.pasado.test(t) || same.pasado?.[i]);
   // The small word: wrong article before the noun, wrong pronoun before the verb.
   for (const [name, ok, right, why] of turn.notes ?? []) {
-    const at = name === 'art' ? w.findIndex(t => /^(?:botas|guantes|jugos|chaqueta)$/.test(t)) : name === 'obj' ? w.findIndex(t => heads.pasado.test(t)) : -1;
+    const at = name === 'art' ? w.findIndex(t => /^(?:botas|guantes|jugos|chaqueta)$/.test(t)) : name === 'obj' ? bought : -1;
     let i = at - 1;
     while (name === 'obj' && /^(?:he|ha|has|voy|a)$/.test(w[i])) i--;
     if (i >= 0 && /^(?:las|los|la|lo|el|les|le|un|una|unos|unas)$/.test(w[i]) && !ok.test(w[i])) out.also.push([w[i], right, why]);
@@ -138,11 +175,16 @@ function bySkill(turn, body, all) {
   const verbsSeen = Object.keys(out.skills).filter(k => k !== 'color');
   if (!verbsSeen.length && !turn.rules.every(r => r[0] === 'color')) return null;
   for (const [name, ...label] of turn.parts ?? []) {
-    const has = { cond: /\bsi\b|cuando/, rel: /compr|ayer/, why: /porque|por que|ya que|pues/, obj: /\b(?:las|los|la|lo|les|le) (?:(?:he|ha|has|voy a) )?compr|compr[a-z]* ?(?:las|los|la|lo)\b|botas|chaqueta/, and: /qued|bien/ }[name];
-    if (has && !has.test(body)) out.missing.push(label);
+    const has = { cond: /\bsi\b|cuando/, rel: /compr|ayer/, why: /porque|por que|ya que|pues/, obj: null, and: /qued|bien|sient|sirv|perfect/ }[name];
+    if (name === 'obj' ? !objectSaid(w, bought) : has && !has.test(body)) out.missing.push(label);
   }
   return out;
 }
+
+const objectSaid = (w, verb) => {                 // las compré, las he comprado, comprarlas, compré las botas
+  let i = verb - 1; while (/^(?:he|ha|has|voy|a)$/.test(w[i])) i--;
+  return verb < 0 || /^(?:las|los|la|lo|les|le)$/.test(w[i] ?? '') || /(?:las|los|la|lo)$/.test(w[verb].slice(5)) || /^(?:las|los|la|lo)$/.test(w[verb + 1] ?? '') || w.some(t => /^(?:botas|chaqueta)$/.test(t));
+};
 
 // One flat list for the screen, in the order of the sentence.
 function errors(turn, r) {
