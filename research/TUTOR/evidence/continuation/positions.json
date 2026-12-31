@@ -1,0 +1,457 @@
+{
+ "keys": 2520,
+ "prerequisites": 4,
+ "extraTurns": 12,
+ "reviewedAdditions": 87,
+ "rejoined": 12600,
+ "resumed": 15120,
+ "hidden": 2519,
+ "paired": 1286,
+ "copied": 1286,
+ "branches": {
+  "ready": {
+   "credit": [
+    "number",
+    "color",
+    "pronoun",
+    "plan",
+    "comparison",
+    "past",
+    "condition"
+   ],
+   "penalty": [],
+   "steps": [
+    "Hier · yo · abrir",
+    "Hier · tú · abrir"
+   ]
+  },
+  "number": {
+   "credit": [
+    "color",
+    "pronoun",
+    "plan",
+    "comparison",
+    "past",
+    "condition"
+   ],
+   "penalty": [
+    "number"
+   ],
+   "steps": [
+    "Hier · yo · abrir",
+    "Hier · tú · abrir"
+   ],
+   "repair": "Au présent, complète avec gustar. Me ___ el cuadro."
+  },
+  "color": {
+   "credit": [
+    "number",
+    "pronoun",
+    "plan",
+    "comparison",
+    "past",
+    "condition"
+   ],
+   "penalty": [
+    "color"
+   ],
+   "steps": [
+    "Hier · yo · abrir",
+    "Hier · tú · abrir"
+   ],
+   "repair": "Les tasses rouges · las tazas ___"
+  },
+  "action": {
+   "credit": [
+    "number",
+    "color"
+   ],
+   "penalty": [],
+   "steps": [
+    "Hier · yo · abrir",
+    "Hier · tú · abrir"
+   ],
+   "repair": "Je vais enfiler le pull. ___ voy a poner el suéter."
+  },
+  "bypass": {
+   "credit": [
+    "color",
+    "pronoun",
+    "plan",
+    "past",
+    "condition"
+   ],
+   "penalty": [],
+   "steps": [
+    "Hier · yo · abrir",
+    "Hier · tú · abrir"
+   ],
+   "repair": "Au présent, complète avec gustar. Me ___ el cuadro."
+  },
+  "copy": {
+   "credit": [],
+   "penalty": [],
+   "steps": [
+    "Hier · yo · abrir",
+    "Hier · tú · abrir"
+   ],
+   "repair": "Au présent, complète avec gustar. Me ___ el cuadro."
+  }
+ },
+ "topics": {
+  "Vêtements et boutiques": {
+   "keys": 73,
+   "hidden": 73,
+   "paired": 59
+  },
+  "Au marché": {
+   "keys": 20,
+   "hidden": 20,
+   "paired": 10
+  },
+  "Heure et durée": {
+   "keys": 34,
+   "hidden": 34,
+   "paired": 3
+  },
+  "Course à pied": {
+   "keys": 57,
+   "hidden": 57,
+   "paired": 17
+  },
+  "Dans les transports": {
+   "keys": 47,
+   "hidden": 47,
+   "paired": 38
+  },
+  "En classe": {
+   "keys": 83,
+   "hidden": 83,
+   "paired": 53
+  },
+  "Quand et où ?": {
+   "keys": 57,
+   "hidden": 57,
+   "paired": 15
+  },
+  "Mon quartier et mes proches": {
+   "keys": 115,
+   "hidden": 115,
+   "paired": 76
+  },
+  "Objets perdus": {
+   "keys": 27,
+   "hidden": 27,
+   "paired": 10
+  },
+  "Pays et langues": {
+   "keys": 47,
+   "hidden": 47,
+   "paired": 11
+  },
+  "Les faux amis": {
+   "keys": 9,
+   "hidden": 9,
+   "paired": 2
+  },
+  "De l’adjectif à l’adverbe": {
+   "keys": 10,
+   "hidden": 10,
+   "paired": 1
+  },
+  "Quel temps choisir ?": {
+   "keys": 7,
+   "hidden": 7,
+   "paired": 2
+  },
+  "Qui, quoi ou quel lieu ?": {
+   "keys": 10,
+   "hidden": 10,
+   "paired": 10
+  },
+  "Animaux de Colombie": {
+   "keys": 54,
+   "hidden": 54,
+   "paired": 50
+  },
+  "Décrire une personne": {
+   "keys": 39,
+   "hidden": 39,
+   "paired": 6
+  },
+  "Les pronoms compléments": {
+   "keys": 24,
+   "hidden": 23,
+   "paired": 1
+  },
+  "Les couleurs": {
+   "keys": 13,
+   "hidden": 13,
+   "paired": 1
+  },
+  "Se présenter": {
+   "keys": 49,
+   "hidden": 49,
+   "paired": 15
+  },
+  "Du jardin à la mer": {
+   "keys": 49,
+   "hidden": 49,
+   "paired": 42
+  },
+  "Arts et sorties": {
+   "keys": 78,
+   "hidden": 78,
+   "paired": 55
+  },
+  "Les services en ville": {
+   "keys": 55,
+   "hidden": 55,
+   "paired": 38
+  },
+  "Faire les courses": {
+   "keys": 93,
+   "hidden": 93,
+   "paired": 67
+  },
+  "Au café": {
+   "keys": 35,
+   "hidden": 35,
+   "paired": 5
+  },
+  "Une soirée salsa à Cali": {
+   "keys": 28,
+   "hidden": 28,
+   "paired": 20
+  },
+  "Les verbes de A à Z": {
+   "keys": 67,
+   "hidden": 67,
+   "paired": 16
+  },
+  "Sports et jeux": {
+   "keys": 57,
+   "hidden": 57,
+   "paired": 46
+  },
+  "Monter un projet": {
+   "keys": 52,
+   "hidden": 52,
+   "paired": 17
+  },
+  "Faire connaissance à Cali": {
+   "keys": 18,
+   "hidden": 18,
+   "paired": 1
+  },
+  "Le corps en mouvement": {
+   "keys": 40,
+   "hidden": 40,
+   "paired": 38
+  },
+  "La météo": {
+   "keys": 38,
+   "hidden": 38,
+   "paired": 26
+  },
+  "Se faire comprendre": {
+   "keys": 54,
+   "hidden": 54,
+   "paired": 9
+  },
+  "Les pronoms sujets": {
+   "keys": 10,
+   "hidden": 10,
+   "paired": 1
+  },
+  "Vacances et loisirs": {
+   "keys": 79,
+   "hidden": 79,
+   "paired": 39
+  },
+  "Un sentier fermé": {
+   "keys": 20,
+   "hidden": 20,
+   "paired": 16
+  },
+  "Chez moi": {
+   "keys": 84,
+   "hidden": 84,
+   "paired": 57
+  },
+  "Au restaurant": {
+   "keys": 18,
+   "hidden": 18,
+   "paired": 10
+  },
+  "Vivre ensemble": {
+   "keys": 47,
+   "hidden": 47,
+   "paired": 31
+  },
+  "Raconter une histoire": {
+   "keys": 51,
+   "hidden": 51,
+   "paired": 22
+  },
+  "Poser des questions": {
+   "keys": 30,
+   "hidden": 30,
+   "paired": 5
+  },
+  "Randonnée en groupe": {
+   "keys": 11,
+   "hidden": 11,
+   "paired": 1
+  },
+  "Donner son avis": {
+   "keys": 71,
+   "hidden": 71,
+   "paired": 6
+  },
+  "Du français à l’espagnol": {
+   "keys": 7,
+   "hidden": 7,
+   "paired": 4
+  },
+  "À la carte": {
+   "keys": 46,
+   "hidden": 46,
+   "paired": 29
+  },
+  "Paysages et sentiers": {
+   "keys": 11,
+   "hidden": 11,
+   "paired": 11
+  },
+  "Au travail": {
+   "keys": 50,
+   "hidden": 50,
+   "paired": 36
+  },
+  "Parler des autres": {
+   "keys": 64,
+   "hidden": 64,
+   "paired": 15
+  },
+  "Nombres et quantités": {
+   "keys": 44,
+   "hidden": 44,
+   "paired": 6
+  },
+  "Au café à Cartagena": {
+   "keys": 13,
+   "hidden": 13,
+   "paired": 11
+  },
+  "Choisir son plat": {
+   "keys": 57,
+   "hidden": 57,
+   "paired": 34
+  },
+  "À la pharmacie": {
+   "keys": 30,
+   "hidden": 30,
+   "paired": 23
+  },
+  "À la salle de sport": {
+   "keys": 25,
+   "hidden": 25,
+   "paired": 14
+  },
+  "Les adjectifs et les accords": {
+   "keys": 10,
+   "hidden": 10,
+   "paired": 1
+  },
+  "Would, could et should": {
+   "keys": 10,
+   "hidden": 10,
+   "paired": 1
+  },
+  "Du verbe au nom": {
+   "keys": 9,
+   "hidden": 9,
+   "paired": 9
+  },
+  "Relier les idées": {
+   "keys": 10,
+   "hidden": 10,
+   "paired": 3
+  },
+  "Écrans et messages": {
+   "keys": 78,
+   "hidden": 78,
+   "paired": 48
+  },
+  "Visite guidée": {
+   "keys": 24,
+   "hidden": 24,
+   "paired": 18
+  },
+  "Émotions": {
+   "keys": 42,
+   "hidden": 42,
+   "paired": 22
+  },
+  "La toilette et les soins": {
+   "keys": 40,
+   "hidden": 40,
+   "paired": 19
+  },
+  "Au quotidien en Colombie": {
+   "keys": 28,
+   "hidden": 28,
+   "paired": 5
+  },
+  "Dépannage Internet": {
+   "keys": 24,
+   "hidden": 24,
+   "paired": 21
+  },
+  "Décrire un lieu": {
+   "keys": 38,
+   "hidden": 38,
+   "paired": 8
+  }
+ },
+ "samples": [
+  {
+   "topic": "Au marché",
+   "first": [
+    "Dis ce que tu viens de découvrir. Je vais à la poste acheter un timbre.",
+    "Acabo de descubrir que voy a la oficina de correos a comprar un sello."
+   ],
+   "later": [
+    "¿Qué deberían saber tus amigos?",
+    "Information à transmettre · Je veux acheter ce produit pour ma boutique.",
+    "Voy a contarles que quiero comprar este producto para mi tienda."
+   ]
+  },
+  {
+   "topic": "Heure et durée",
+   "first": [
+    "Dis ce que tu viens de découvrir. Le train arrive dans dix minutes.",
+    "Acabo de descubrir que el tren llega en diez minutos."
+   ],
+   "later": [
+    "¿Qué deberían saber tus amigos?",
+    "Information à transmettre · La pièce de théâtre commence dans dix minutes.",
+    "Voy a contarles que la obra de teatro empieza en diez minutos."
+   ]
+  },
+  {
+   "topic": "Course à pied",
+   "first": [
+    "Dis ce que tu viens de découvrir. Je peux attendre ici même.",
+    "Acabo de descubrir que puedo esperar aquí mismo."
+   ],
+   "later": [
+    "¿Qué deberían saber tus amigos?",
+    "Information à transmettre · On va attendre que l’orage passe.",
+    "Voy a contarles que vamos a esperar a que pase la tormenta."
+   ]
+  }
+ ],
+ "withPairs": 63
+}

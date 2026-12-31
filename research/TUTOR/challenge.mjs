@@ -39,6 +39,7 @@ for(const c of rows){
   log.cue=a.cue
   log.model=a.models[0]
   log.opening=b.opening
+  log.intention=b.cue
   log.reply=b.models[0]
   log.loose=!!infer(c,'loose')
   if(assisted.credit.length)throw Error('copy credited')

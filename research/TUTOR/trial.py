@@ -29,6 +29,7 @@ def summarize(path, truth):
     kept = [r for r in rows if not r.get('skip')]
     numbers = []
     lexical = Counter()
+    probes = Counter()
     for r, ref in zip(predictions['predictions'], truth, strict=True):
         if r['answer'] != ref['answer']:
             raise ValueError('Response and sealed label do not correspond')
@@ -36,6 +37,13 @@ def summarize(path, truth):
         numbers.append('independent' if 'number' in r['credit'] else
                        'miss' if 'number' in r['penalty'] else
                        'bypassed' if pending.get('number') == 'bypassed' else 'probe')
+        key = r.get('next', '')
+        aligned = (key.startswith('[') and json.loads(key)[0] == ref['es']
+                   and ref['word'] == 'independent')
+        if aligned:
+            probes['sameTerm'] += 1
+        if r.get('check'):
+            probes['newRelevant' if aligned else 'newTangential'] += 1
         words = [json.loads(k)[0] for k in r['credit'] if k.startswith('[')]
         if words:
             correct = ref['word'] == 'independent' and words == [ref['es']]
@@ -46,7 +54,7 @@ def summarize(path, truth):
                 recall=sum(bool(r.get('recall')) for r in rows), paired=len(kept),
                 outsideOverlap=sum(not r['overlap'] for r in kept),
                 exclusions=dict(Counter(r['skip'] for r in rows if r.get('skip'))),
-                agreement=counts([r['number'] for r in truth], numbers), lexical=dict(lexical))
+                agreement=counts([r['number'] for r in truth], numbers), lexical=dict(lexical), immediateChecks=dict(probes))
 
 
 if __name__ == '__main__':

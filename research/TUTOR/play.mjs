@@ -14,21 +14,31 @@ import {start,next,focus,back,restore,save,submit,revise} from './tutor.mjs'
 
 const [file,stage='63',addition,trace,provider]=process.argv.slice(2)
 if(file?.startsWith('-')){
-  console.log('node research/TUTOR/play.mjs [profil-fictif.json] [5|20|51|57|63] [ajouts.jsonl | --feed chaîne.json dossier-COMPOSE]')
+  console.log('node research/TUTOR/play.mjs [profil-fictif.json] [5|20|51|57|63] [ajouts.jsonl | --topics | --feed chaîne.json dossier-COMPOSE]')
   process.exit(file==='--help'?0:1)
 }
 const base=catalog(stage)
 const linked=addition==='--feed'
-const extra=addition&&!linked?extend(base,readFileSync(addition,'utf8')):undefined
+const reviewed=addition==='--topics'?(await import('./contexts/bank.mjs')).compile(base):undefined
+const render=reviewed?await import('./contexts/deliver.mjs'):undefined
+const display=reviewed?(await import('./contexts/session.mjs')).present:present
+const extra=addition&&!linked&&!reviewed?extend(base,readFileSync(addition,'utf8')):undefined
 const feed=linked?register(base,JSON.parse(readFileSync(trace,'utf8')).discovered_propagation):undefined
 // Explicit opt-in to a reviewed checkout. Never execute code named by a data record.
 const reader=linked?(await import(pathToFileURL(join(provider,'research/COMPOSE/transfer/read.mjs')))).observe:null
-const bank=feed?.bank??extra?.bank??course(base),index=indexAnswers(bank)
+const bank=reviewed?.bank??feed?.bank??extra?.bank??course(base),index=indexAnswers(bank)
 const loaded=file&&existsSync(file)?JSON.parse(readFileSync(file,'utf8')):null
 let s=loaded?restore(loaded.state):start(),day=loaded?.day??1,seq=loaded?.seq??0
 let active=loaded?.active,help=loaded?.help??[],challenge=loaded?.challenge
 const goals={'/pluie':bank.replies[0],'/envie':bank.byKey.get('desire').full[0],
   '/durée':bank.byKey.get('duration').full[0]}
+if(reviewed){
+  for(const [k,turns] of reviewed.choices){
+    goals['/nouvelle-'+k]=turns[0]
+    goals['/suite-'+k]=turns[1]
+  }
+  console.log('/nouvelle puis /suite + expression espagnole, par exemple /nouvelle diez minutos')
+}
 if(feed){
   for(const q of feed.accepted)goals['/situation-'+q.identity]=q
   console.log('/situation + sujet en français, par exemple /situation les bottes')
@@ -42,15 +52,21 @@ function persist(){
   writeFileSync(file+'.new',JSON.stringify({state:save(s),day,seq,active,help,challenge}),{flag:'wx'})
   renameSync(file+'.new',file)
 }
-function pick(){
+function choose(){
   if(s.focus)return next(bank,s,day)
   if(active&&goals[active]){
     const goal=goals[active]
-    return challenge?mission(bank,s,goal,day):goal
+    const q=challenge?mission(bank,s,goal,day):goal
+    if(active.startsWith('/suite-')&&q?.lane==='mission')return {...q,open:true}
+    return q
   }
-  return next(bank,s,day)
+  const q=next(bank,s,day)
+  return reviewed&&q?render.reserve(bank,reviewed.choices,s,q,day):q
 }
+let current
 function show(t){
+  current=reviewed&&t?render.deliver(bank,t):t
+  t=current
   console.log('\nJour',day,'·',s.options.practice==='spoken'?'oral simulé':'silence','·',s.focus?'révision':'parcours')
   if(t?.skip){console.log(t.skip,'/retour');return}
   if(!t){console.log('Fin de série. Reviens plus tard ou choisis une révision.');return}
@@ -58,14 +74,14 @@ function show(t){
   if(t.offer)console.log('Un indice est disponible avec /indice.')
   if(help.includes('full'))console.log('Modèle consulté.',t.models[0])
   else if(help.length)console.log('Indice',bank.byKey.get(t.target)?.tip)
-  present(bank,s,t,day,help)
+  display(bank,s,t,day,help)
   persist()
   console.log(t.new?'Entrée pour essayer sans modèle.':'Ta réponse en espagnol')
 }
 console.log('Profil fictif. /pluie · /envie · /durée · /préparer · /passé · /présent + verbe · /thème + titre · /retour · /jour · /semaine · /indice · /aide · /sans · /annuler · /silence · /quitter')
-show(pick())
+show(choose())
 for await(const line of createInterface({input:process.stdin})){
-  const action=line.trim(),t=pick()
+  const action=line.trim(),t=current
   if(action==='/quitter')break
   if(action==='/aide'&&t&&!t.skip)help=['full']
   else if(action==='/indice'&&t&&!t.skip)help=[t.target]
@@ -86,6 +102,12 @@ for await(const line of createInterface({input:process.stdin})){
       const keys=base.filter(c=>c.topics.some(t=>norm(t)===norm(action.slice(7)))).map(c=>c.key)
       if(keys.length)focus(s,keys,'focused-topic')
       else console.log('Ce thème est indisponible.')
+    }
+    const chosen=action.match(/^\/(nouvelle|suite) (.+)$/u)
+    if(reviewed&&chosen){
+      const key=[...reviewed.choices.keys()].find(k=>norm(bank.byKey.get(k).card.es)===norm(chosen[2]))
+      if(key){back(s);active='/'+chosen[1]+'-'+key;challenge=true}
+      else console.log('Cette expression est indisponible.')
     }
     if(feed&&action.startsWith('/situation ')){
       const q=feed.accepted.find(t=>norm(bank.byKey.get(t.target).card.fr)===norm(action.slice(11)))
@@ -116,5 +138,5 @@ for await(const line of createInterface({input:process.stdin})){
     help=[]
   }
   persist()
-  show(pick())
+  show(['/aide','/indice','/silence'].includes(action)?t:choose())
 }
