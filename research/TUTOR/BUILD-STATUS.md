@@ -1,9 +1,13 @@
 # TUTOR transfer A · engineering handoff
 
 
-## Horizon • before testing · R270/274/277/279
+## Horizon • R270/274/277/279
 
-**Partial.** Isolated continuation from fresh 930aef42650fbf4f6c2f3815f09908f5a47fb6be, preserving the existing linear TUTOR work through 1f93787. This experiment lives in [horizon](horizon/). Earlier catalog exposure includes REUSE and both previous reserves. Reproduce 5→20→51→57→63 with fixed inputs and use genuinely new histories and independent challenges after each freeze. No app or sibling edits.
+**Demonstrated within the offline research boundary.** [Results, manual work, failures and commands](horizon/RESULTS.md) · [Chronology](horizon/README.md). Clean research checkpoint be38554, then focused topic and tense selection with shared-branch retest at 67151cb. Run `sh research/TUTOR/horizon/check.sh "$(mktemp -d)" months` or `node research/TUTOR/horizon/play.mjs "$(mktemp -d)/fictif.json" 63`. In 180 days at equal modeled time, the synthetic typed comparison went from 247 to 265 introductions and 144 to 195 successful changed turns. Four candidates were excluded at depth. Only 49 of 63 topics have this particular changed dialogue. Persistent difficulty can reverse the gain. A large restored queue stayed overdue. Human benefit and the cost of quality assurance at release remain unverified. Independent reviewers broke disclosure, focus return, a plural list and pass. Fixes and new counterexamples are in horizon/review.mjs. No app or sibling edits.
+
+### Before testing
+
+**Initial plan.** Isolated continuation from fresh 930aef42650fbf4f6c2f3815f09908f5a47fb6be, preserving the existing linear TUTOR work through 1f93787. This experiment lives in [horizon](horizon/). Earlier catalog exposure includes REUSE and both previous reserves. Reproduce 5→20→51→57→63 with fixed inputs and use genuinely new histories and independent challenges after each freeze. No app or sibling edits.
 
 **Work backwards.** A learner with a year of unfinished reviews should still acquire and independently reuse a new decision in a different intention, including after an interruption. Need stable identities, displayed spans, actual observed responses, dates, unmet needs, return address and a short record of which changed uses were genuinely attempted. A seven-day public follow-up alone cannot rule out starvation or prompted recall. The costly part may be serving the backlog, even with perfect data. Try eliminating separate reviews by selecting a real reply that checks multiple overdue decisions together. Compare the inherited queue and an independent allocation method under identical workloads. Count due decisions actually tested, delays (including unfinished waits), first use, introduction, false transfer, immediate repairs, missing inputs and edited exceptions. Target no unit scheduling edits, ≤10 new review judgments/100 usable results versus checking all, estimated 5/15/60 s each. Test zero paid calls, p95 decision <50 ms and synthetic save <5 MB on this host. These are hypotheses.
 
@@ -12,6 +16,9 @@
 * If G can restore synthetic state at bounded cost, F can resume focus and the ordered path. Disprove by round trips, abandonment, correction or duplicate effects. No E credit. Simulated time, forgetting, interference and learning gains remain hypotheses.
 
 First run `sh research/TUTOR/verify-transfer.sh`, then challenge the largest uncovered learner need. Compare equal time and turn budgets. Freeze, review independently, repair, rerun unseen materials and check a clean export. Evidence and next commands in the linked folder as measured.
+
+## Original transfer study
+
 **Current result.** Demonstrated for the bounded offline tutor on synthetic histories. See [results and limitations](RESULTS-A.md) and [clean reproduction](REPLAY-A.md). Use `sh research/TUTOR/verify-transfer.sh` or `node research/TUTOR/play.mjs /tmp/ruleta-fictif.json 63 research/TUTOR/workshop.jsonl` at the repository root. Earlier partial checkpoints and the pre-test predictions below are chronological.
 
 ## Before testing · 1698487

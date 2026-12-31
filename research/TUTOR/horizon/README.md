@@ -1,4 +1,6 @@
-# Horizon • draft
+# Horizon • experiment log
+
+[Results, costs and clean replay](RESULTS.md). The entries below preserve earlier failures and checkpoints.
 
 On the pre-registered 6c44754 run, verify-transfer.sh matched all controls and depth. The 51-topic 48210 quick simulation on the persistent profile gave app / split / protected / hybrid 0 / 3 / 94 / 75 simulated delayed hits. Respective p95 waits 136 / 80 / 36 / 27 active dates. App made 806 introductions in 2,160 attempts, with no delayed hit. The isolated locked ts-fsrs 6.0.1 trial reproduced the unguarded 53.87-day Easy. Clock changes alone did not restore the lost transfer. Frozen 230fc70 + f1958f2 matched evidence/frozen.json. Next test the joint due board in board.mjs against the same history, then stress the assumptions without the original transfer counter.
 

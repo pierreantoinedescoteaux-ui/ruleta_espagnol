@@ -13,6 +13,7 @@ import {prepare} from './board.mjs'
 import assert from 'node:assert/strict'
 process.env.TZ='UTC'
 const [stage,seedArg,mode,dir]=process.argv.slice(2)
+const followup=mode==='threeWeeks'
 const seed=Number(seedArg),cards=catalog(stage),at=performance.now()
 const bank=material(course(cards)),board=prepare(bank),reader=indexAnswers(bank)
 const build=performance.now()-at
@@ -163,7 +164,7 @@ function replay(profile,policy,budget,world){
   }
   return {...r,activeTopics:topics.size,acquired:acquired.size,untried:first.size,
     pending:waiting.size,novelKeys:later.size,wait:distribution(wait),first:distribution(waitFirst),
-    noNew:longest,retention:typed?undefined:user.probe(path,187,observed),
+    noNew:longest,retention:typed?undefined:user.probe(path,followup?201:187,observed),
     minutesPerMonth:+(r.seconds/360).toFixed(2),secondsPer100:r.independent?+(100*r.seconds/r.independent).toFixed(1):null,
     bytes:Buffer.byteLength(json),build:+build.toFixed(1),reload:+reload.toFixed(1),
     latency:distribution(latency),rss:process.memoryUsage().rss,monthly,families,traces}
@@ -171,8 +172,8 @@ function replay(profile,policy,budget,world){
 const profiles=process.env.PROFILES?.split(',')??(mode==='full'?
   ['strong','persistent','returning','recover','low','assisted','late','typed','typedLate']:['persistent','strong'])
 for(const profile of profiles){
-  const worlds=mode==='full'&&['recover','persistent'].includes(profile)?['spacing','flat','local','rapid']:['spacing']
+  const worlds=followup?['local']:mode==='full'&&['recover','persistent'].includes(profile)?['spacing','flat','local','rapid']:['spacing']
   const policies=process.env.POLICIES?.split(',')??['protected','solo','joint','guided','balanced','rehearse',...dir&&!profile.startsWith('typed')?['hybrid']:[]]
-  for(const world of worlds)for(const budget of mode==='full'?['turns','time']:['turns'])
+  for(const world of worlds)for(const budget of followup?['time']:mode==='full'?['turns','time']:['turns'])
     for(const policy of policies)console.log(JSON.stringify(replay(profile,policy,budget,world)))
 }
