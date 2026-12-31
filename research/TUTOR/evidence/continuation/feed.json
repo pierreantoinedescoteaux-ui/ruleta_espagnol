@@ -1,0 +1,806 @@
+[
+ {
+  "source": "missing",
+  "visible": false,
+  "produced": 0,
+  "unavailable": 0,
+  "unreadable": 0,
+  "input": 0,
+  "registered": 0,
+  "skips": {},
+  "introduced": 342,
+  "after90": 156,
+  "imported": 0,
+  "short": 0,
+  "delayed": 0,
+  "strict": 0,
+  "local": 249,
+  "repair": 0,
+  "rejoined": 0,
+  "other": 891,
+  "masked": 0,
+  "activities": {},
+  "months": [
+   [
+    30,
+    82,
+    0,
+    0
+   ],
+   [
+    60,
+    154,
+    0,
+    0
+   ],
+   [
+    90,
+    186,
+    0,
+    0
+   ],
+   [
+    120,
+    247,
+    0,
+    0
+   ],
+   [
+    150,
+    294,
+    0,
+    0
+   ],
+   [
+    180,
+    342,
+    0,
+    0
+   ]
+  ],
+  "examples": [],
+  "bytes": 1098648,
+  "turns": 2038
+ },
+ {
+  "source": "reference",
+  "visible": false,
+  "produced": 0,
+  "unavailable": 0,
+  "unreadable": 0,
+  "input": 71,
+  "registered": 71,
+  "skips": {},
+  "introduced": 335,
+  "after90": 150,
+  "imported": 35,
+  "short": 21,
+  "delayed": 17,
+  "strict": 12,
+  "local": 216,
+  "repair": 4,
+  "rejoined": 4,
+  "other": 840,
+  "masked": 9,
+  "activities": {
+   "wear": 24,
+   "eat": 12,
+   "activity": 8,
+   "ride": 8,
+   "carry": 1
+  },
+  "months": [
+   [
+    30,
+    82,
+    2,
+    1
+   ],
+   [
+    60,
+    153,
+    11,
+    3
+   ],
+   [
+    90,
+    185,
+    13,
+    4
+   ],
+   [
+    120,
+    243,
+    19,
+    5
+   ],
+   [
+    150,
+    286,
+    29,
+    9
+   ],
+   [
+    180,
+    335,
+    35,
+    12
+   ]
+  ],
+  "examples": [
+   {
+    "label": "use",
+    "day": 18,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il pleut… · les bottes",
+    "text": "Si mañana llueve, voy a ponerme las botas porque me gusta.",
+    "credit": [
+     "condition",
+     "plan",
+     "pronoun",
+     "[\"las botas\",\"les bottes\"]",
+     "reason",
+     "recipient"
+    ],
+    "penalty": [],
+    "shown": [
+     "number"
+    ],
+    "next": "Au présent, complète avec gustar. Me ___ los libros.",
+    "reason": "Isole la difficulté avec un autre exemple."
+   },
+   {
+    "label": "return",
+    "day": 18,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il pleut, je vais mettre les bottes parce qu’elles me plaisent.",
+    "text": "Si mañana llueve, voy a ponerme las botas porque me gustan.",
+    "credit": [
+     "condition",
+     "plan",
+     "pronoun",
+     "[\"las botas\",\"les bottes\"]",
+     "reason",
+     "recipient"
+    ],
+    "penalty": [],
+    "shown": [
+     "number"
+    ],
+    "next": "Dis en espagnol « le manteau ».",
+    "reason": "Nouvelle étape du parcours."
+   },
+   {
+    "label": "changed",
+    "day": 20,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il pleut… · les gants",
+    "text": "Pues, Si mañana llueve, voy a ponerme los guantes porque me gustan.",
+    "credit": [
+     "condition",
+     "plan",
+     "pronoun",
+     "[\"los guantes\",\"les gants\"]",
+     "reason",
+     "number",
+     "recipient"
+    ],
+    "penalty": [],
+    "shown": [],
+    "next": "Dis en espagnol « la chemise ».",
+    "reason": "Vérifie le point resté ouvert."
+   },
+   {
+    "label": "hint",
+    "day": 33,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il pleut… · le manteau",
+    "text": "Si mañana llueve, voy a ponerme el abrigo porque me gusta.",
+    "credit": [],
+    "penalty": [],
+    "shown": [
+     "condition",
+     "plan",
+     "pronoun",
+     "[\"el abrigo\",\"le manteau\"]",
+     "reason",
+     "number",
+     "recipient"
+    ],
+    "next": "S’il fait froid… Si ___ frío…",
+    "reason": "Isole la difficulté avec un autre exemple."
+   },
+   {
+    "label": "unknown",
+    "day": 37,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il pleut… · les chaussures",
+    "text": "No sé qué decir.",
+    "credit": [],
+    "penalty": [],
+    "shown": [],
+    "next": "Si demain il pleut, je vais mettre les chaussures parce qu’elles me plaisent.",
+    "reason": "Je ne peux pas vérifier cette réponse. Reformule ou passe."
+   },
+   {
+    "label": "miss",
+    "day": 51,
+    "opening": "¿Cuál es tu elección para comer? Explica tu elección.",
+    "cue": "Si le marché ouvre, je vais manger la tomate parce qu’elle me plaît.",
+    "text": "Si abre el mercado, voy a comer el tomate porque me gustan.",
+    "credit": [
+     "condition",
+     "plan",
+     "reason",
+     "recipient"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "shown": [
+     "[\"el tomate\",\"la tomate\"]"
+    ],
+    "next": "Au présent, complète avec gustar. Me ___ los libros.",
+    "reason": "Isole la difficulté avec un autre exemple."
+   }
+  ],
+  "bytes": 1102709,
+  "turns": 2038
+ },
+ {
+  "source": "reference",
+  "visible": true,
+  "produced": 14,
+  "unavailable": 7,
+  "unreadable": 0,
+  "input": 71,
+  "registered": 71,
+  "skips": {},
+  "introduced": 341,
+  "after90": 155,
+  "imported": 35,
+  "short": 21,
+  "delayed": 17,
+  "strict": 13,
+  "local": 226,
+  "repair": 2,
+  "rejoined": 2,
+  "other": 846,
+  "masked": 11,
+  "activities": {
+   "wear": 21,
+   "eat": 12,
+   "activity": 11,
+   "ride": 7,
+   "carry": 2
+  },
+  "months": [
+   [
+    30,
+    82,
+    2,
+    1
+   ],
+   [
+    60,
+    154,
+    11,
+    6
+   ],
+   [
+    90,
+    186,
+    14,
+    7
+   ],
+   [
+    120,
+    246,
+    21,
+    7
+   ],
+   [
+    150,
+    296,
+    28,
+    9
+   ],
+   [
+    180,
+    341,
+    35,
+    13
+   ]
+  ],
+  "examples": [
+   {
+    "label": "unknown",
+    "day": 18,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il pleut… · les bottes",
+    "text": "No sé qué decir.",
+    "credit": [],
+    "penalty": [],
+    "shown": [
+     "number"
+    ],
+    "next": "Si demain il pleut, je vais mettre les bottes parce qu’elles me plaisent.",
+    "reason": "Je ne peux pas vérifier cette réponse. Reformule ou passe."
+   },
+   {
+    "label": "return",
+    "day": 18,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il pleut, je vais mettre les bottes parce qu’elles me plaisent.",
+    "text": "Si mañana llueve, voy a ponerme las botas porque me gustan.",
+    "credit": [
+     "condition",
+     "plan",
+     "pronoun",
+     "[\"las botas\",\"les bottes\"]",
+     "reason",
+     "recipient"
+    ],
+    "penalty": [],
+    "shown": [
+     "number"
+    ],
+    "next": "J’aime le maillot de bain.",
+    "reason": "Réutilise ce que tu connais dans une situation."
+   },
+   {
+    "label": "changed",
+    "day": 20,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il pleut… · les gants",
+    "text": "Si mañana llueve, voy a ponerme los guantes porque me gustan.",
+    "credit": [
+     "condition",
+     "plan",
+     "pronoun",
+     "[\"los guantes\",\"les gants\"]",
+     "reason",
+     "number",
+     "recipient"
+    ],
+    "penalty": [],
+    "shown": [],
+    "next": "Dis en espagnol « la chemise ».",
+    "reason": "Vérifie le point resté ouvert."
+   },
+   {
+    "label": "use",
+    "day": 36,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il fait froid, je vais mettre les bottes parce qu’elles me plaisent.",
+    "text": "Pues, Si mañana hace frío, voy a ponerme las botas porque me gustan.",
+    "credit": [
+     "condition",
+     "plan",
+     "pronoun",
+     "[\"las botas\",\"les bottes\"]",
+     "reason",
+     "number",
+     "recipient"
+    ],
+    "penalty": [],
+    "shown": [],
+    "next": "Dis en espagnol « le déguisement ».",
+    "reason": "Vérifie le point resté ouvert."
+   },
+   {
+    "label": "miss",
+    "day": 55,
+    "opening": "¿Cuál es tu elección para comer? Explica tu elección.",
+    "cue": "Si le marché ouvre, je vais manger une mangue parce qu’elle me plaît.",
+    "text": "Si abre el mercado, voy a comer un mango porque me gustan.",
+    "credit": [
+     "condition",
+     "plan",
+     "[\"un mango\",\"une mangue\"]",
+     "reason",
+     "recipient"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "shown": [],
+    "next": "Au présent, complète avec gustar. Me ___ los libros.",
+    "reason": "Isole la difficulté avec un autre exemple."
+   },
+   {
+    "label": "hint",
+    "day": 112,
+    "opening": "¿Cuál es tu plan? Explica tu elección.",
+    "cue": "Si j’ai le temps samedi, je vais courir parce que ça me plaît.",
+    "text": "Si tengo tiempo el sábado, voy a correr porque me gusta.",
+    "credit": [],
+    "penalty": [],
+    "shown": [
+     "condition",
+     "plan",
+     "[\"correr\",\"courir\"]",
+     "reason",
+     "number",
+     "recipient"
+    ],
+    "next": "S’il fait froid… Si ___ frío…",
+    "reason": "Isole la difficulté avec un autre exemple."
+   }
+  ],
+  "bytes": 1103147,
+  "turns": 2038
+ },
+ {
+  "source": "discovered",
+  "visible": false,
+  "produced": 0,
+  "unavailable": 0,
+  "unreadable": 0,
+  "input": 1304,
+  "registered": 1297,
+  "skips": {
+   "repeated": 5,
+   "missing": 2
+  },
+  "introduced": 323,
+  "after90": 141,
+  "imported": 177,
+  "short": 88,
+  "delayed": 105,
+  "strict": 52,
+  "local": 138,
+  "repair": 22,
+  "rejoined": 22,
+  "other": 634,
+  "masked": 44,
+  "activities": {
+   "wear": 168,
+   "activity": 27,
+   "eat": 29,
+   "carry": 21,
+   "ride": 18
+  },
+  "months": [
+   [
+    30,
+    80,
+    17,
+    8
+   ],
+   [
+    60,
+    150,
+    64,
+    24
+   ],
+   [
+    90,
+    182,
+    91,
+    27
+   ],
+   [
+    120,
+    238,
+    116,
+    33
+   ],
+   [
+    150,
+    284,
+    143,
+    46
+   ],
+   [
+    180,
+    323,
+    177,
+    52
+   ]
+  ],
+  "examples": [
+   {
+    "label": "miss",
+    "day": 16,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il pleut, je vais mettre les chaussettes parce qu’elles me plaisent.",
+    "text": "Si mañana llueve, voy a ponerme los calcetines porque me gusta.",
+    "credit": [
+     "condition",
+     "plan",
+     "pronoun",
+     "[\"los calcetines\",\"les chaussettes\"]",
+     "reason",
+     "recipient"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "shown": [],
+    "next": "Au présent, complète avec gustar. Me ___ los libros.",
+    "reason": "Isole la difficulté avec un autre exemple."
+   },
+   {
+    "label": "return",
+    "day": 17,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il pleut, je vais mettre les chaussettes parce qu’elles me plaisent.",
+    "text": "Si mañana llueve, voy a ponerme los calcetines porque me gustan.",
+    "credit": [
+     "condition",
+     "plan",
+     "pronoun",
+     "[\"los calcetines\",\"les chaussettes\"]",
+     "reason",
+     "number",
+     "recipient"
+    ],
+    "penalty": [],
+    "shown": [],
+    "next": "Dis en espagnol « le pull ».",
+    "reason": "Nouvelle étape du parcours."
+   },
+   {
+    "label": "changed",
+    "day": 17,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il pleut… · le blouson (Espagne)",
+    "text": "Pues, Si mañana llueve, voy a ponerme la cazadora porque me gusta.",
+    "credit": [
+     "condition",
+     "plan",
+     "pronoun",
+     "[\"la cazadora\",\"le blouson (Espagne)\"]",
+     "reason",
+     "number",
+     "recipient"
+    ],
+    "penalty": [],
+    "shown": [],
+    "next": "Hier · yo · comprar",
+    "reason": "Nouvelle étape du parcours."
+   },
+   {
+    "label": "hint",
+    "day": 18,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il pleut… · le chemisier",
+    "text": "Si mañana llueve, voy a ponerme la blusa porque me gusta.",
+    "credit": [],
+    "penalty": [],
+    "shown": [
+     "condition",
+     "plan",
+     "pronoun",
+     "[\"la blusa\",\"le chemisier\"]",
+     "reason",
+     "number",
+     "recipient"
+    ],
+    "next": "S’il fait froid… Si ___ frío…",
+    "reason": "Isole la difficulté avec un autre exemple."
+   },
+   {
+    "label": "unknown",
+    "day": 20,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il pleut… · le foulard",
+    "text": "No sé qué decir.",
+    "credit": [],
+    "penalty": [],
+    "shown": [],
+    "next": "Si demain il pleut, je vais mettre le foulard parce qu’il me plaît.",
+    "reason": "Je ne peux pas vérifier cette réponse. Reformule ou passe."
+   },
+   {
+    "label": "use",
+    "day": 21,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il pleut, je vais mettre les lunettes parce qu’elles me plaisent.",
+    "text": "Pues, Si mañana llueve, voy a ponerme las gafas porque me gustan.",
+    "credit": [
+     "condition",
+     "plan",
+     "pronoun",
+     "[\"las gafas\",\"les lunettes\"]",
+     "reason",
+     "number",
+     "recipient"
+    ],
+    "penalty": [],
+    "shown": [],
+    "next": "Si demain il pleut… · l’écharpe",
+    "reason": "Réutilise ce que tu connais dans une situation."
+   }
+  ],
+  "bytes": 1116105,
+  "turns": 2038
+ },
+ {
+  "source": "discovered",
+  "visible": true,
+  "produced": 75,
+  "unavailable": 13,
+  "unreadable": 0,
+  "input": 1304,
+  "registered": 1297,
+  "skips": {
+   "repeated": 5,
+   "missing": 2
+  },
+  "introduced": 329,
+  "after90": 147,
+  "imported": 181,
+  "short": 88,
+  "delayed": 119,
+  "strict": 70,
+  "local": 153,
+  "repair": 15,
+  "rejoined": 15,
+  "other": 666,
+  "masked": 33,
+  "activities": {
+   "wear": 149,
+   "activity": 28,
+   "eat": 30,
+   "carry": 22,
+   "ride": 13
+  },
+  "months": [
+   [
+    30,
+    81,
+    21,
+    14
+   ],
+   [
+    60,
+    150,
+    69,
+    33
+   ],
+   [
+    90,
+    182,
+    91,
+    38
+   ],
+   [
+    120,
+    237,
+    124,
+    49
+   ],
+   [
+    150,
+    289,
+    149,
+    62
+   ],
+   [
+    180,
+    329,
+    181,
+    70
+   ]
+  ],
+  "examples": [
+   {
+    "label": "miss",
+    "day": 16,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il pleut, je vais mettre les chaussettes parce qu’elles me plaisent.",
+    "text": "Si mañana llueve, voy a ponerme los calcetines porque me gusta.",
+    "credit": [
+     "condition",
+     "plan",
+     "pronoun",
+     "[\"los calcetines\",\"les chaussettes\"]",
+     "reason",
+     "recipient"
+    ],
+    "penalty": [
+     "number"
+    ],
+    "shown": [],
+    "next": "Au présent, complète avec gustar. Me ___ los libros.",
+    "reason": "Isole la difficulté avec un autre exemple."
+   },
+   {
+    "label": "return",
+    "day": 17,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il pleut, je vais mettre les chaussettes parce qu’elles me plaisent.",
+    "text": "Si mañana llueve, voy a ponerme los calcetines porque me gustan.",
+    "credit": [
+     "condition",
+     "plan",
+     "pronoun",
+     "[\"los calcetines\",\"les chaussettes\"]",
+     "reason",
+     "number",
+     "recipient"
+    ],
+    "penalty": [],
+    "shown": [],
+    "next": "Dis en espagnol « le pull ».",
+    "reason": "Nouvelle étape du parcours."
+   },
+   {
+    "label": "changed",
+    "day": 17,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il pleut… · le blouson (Espagne)",
+    "text": "Si mañana llueve, voy a ponerme la cazadora porque me gusta.",
+    "credit": [
+     "condition",
+     "plan",
+     "pronoun",
+     "[\"la cazadora\",\"le blouson (Espagne)\"]",
+     "reason",
+     "number",
+     "recipient"
+    ],
+    "penalty": [],
+    "shown": [],
+    "next": "Hier · yo · comprar",
+    "reason": "Nouvelle étape du parcours."
+   },
+   {
+    "label": "use",
+    "day": 21,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il pleut, je vais mettre les lunettes parce qu’elles me plaisent.",
+    "text": "Pues, Si mañana llueve, voy a ponerme las gafas porque me gustan.",
+    "credit": [
+     "condition",
+     "plan",
+     "pronoun",
+     "[\"las gafas\",\"les lunettes\"]",
+     "reason",
+     "number",
+     "recipient"
+    ],
+    "penalty": [],
+    "shown": [],
+    "next": "Dis en espagnol « la papeterie ».",
+    "reason": "Nouvelle étape du parcours."
+   },
+   {
+    "label": "hint",
+    "day": 22,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il pleut, je vais mettre le chapeau parce qu’il me plaît.",
+    "text": "Si mañana llueve, voy a ponerme el sombrero porque me gusta.",
+    "credit": [],
+    "penalty": [],
+    "shown": [
+     "condition",
+     "plan",
+     "pronoun",
+     "[\"el sombrero\",\"le chapeau\"]",
+     "reason",
+     "number",
+     "recipient"
+    ],
+    "next": "S’il fait froid… Si ___ frío…",
+    "reason": "Isole la difficulté avec un autre exemple."
+   },
+   {
+    "label": "unknown",
+    "day": 30,
+    "opening": "¿Qué ropa eliges? Explica tu elección.",
+    "cue": "Si demain il pleut, je vais mettre le pull parce qu’il me plaît.",
+    "text": "No sé qué decir.",
+    "credit": [],
+    "penalty": [],
+    "shown": [],
+    "next": "Si demain il pleut, je vais mettre le pull parce qu’il me plaît.",
+    "reason": "Je ne peux pas vérifier cette réponse. Reformule ou passe."
+   }
+  ],
+  "bytes": 1107454,
+  "turns": 2038
+ }
+]

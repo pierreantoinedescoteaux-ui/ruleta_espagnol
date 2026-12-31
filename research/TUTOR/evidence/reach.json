@@ -26,7 +26,7 @@
    "gap": 1358,
    "sentence": 1322,
    "reply": 652,
-   "open": 650,
+   "open": 652,
    "permissive": 743,
    "novel": 1340
   },
@@ -36,7 +36,7 @@
    "gap": 141,
    "sentence": 131,
    "reply": 71,
-   "open": 70,
+   "open": 71,
    "permissive": 84,
    "novel": 136
   },
@@ -46,7 +46,7 @@
    "gap": 196,
    "sentence": 189,
    "reply": 93,
-   "open": 92,
+   "open": 93,
    "permissive": 99,
    "novel": 187
   }
@@ -298,7 +298,7 @@
    "gap": 28,
    "sentence": 22,
    "reply": 19,
-   "open": 18,
+   "open": 19,
    "permissive": 26,
    "novel": 28
   },
@@ -398,7 +398,7 @@
    "gap": 20,
    "sentence": 20,
    "reply": 16,
-   "open": 15,
+   "open": 16,
    "permissive": 17,
    "novel": 19
   },
@@ -568,7 +568,7 @@
    "gap": 25,
    "sentence": 25,
    "reply": 14,
-   "open": 13,
+   "open": 14,
    "permissive": 14,
    "novel": 23
   },
@@ -668,7 +668,7 @@
    "gap": 24,
    "sentence": 24,
    "reply": 21,
-   "open": 20,
+   "open": 21,
    "permissive": 21,
    "novel": 23
   },
@@ -690,7 +690,7 @@
    "gap": 1267,
    "sentence": 1226,
    "reply": 1072,
-   "open": 1070,
+   "open": 1072,
    "permissive": 1223,
    "novel": 1256
   },
@@ -720,7 +720,7 @@
    "gap": 304,
    "sentence": 297,
    "reply": 105,
-   "open": 103,
+   "open": 105,
    "permissive": 115,
    "novel": 293
   },

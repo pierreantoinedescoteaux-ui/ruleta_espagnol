@@ -149,7 +149,7 @@
     "day": 12,
     "lane": "due",
     "opening": "¿Qué tienes pensado publicar?",
-    "cue": "Thème · Vêtements et boutiques. Réponds avec tes mots.",
+    "cue": "Parle de ce sujet en espagnol · le cadeau.",
     "context": "rédaction",
     "shown": [],
     "credit": [
@@ -608,7 +608,7 @@
     "day": 10,
     "lane": "transfer",
     "opening": "¿Qué tienes pensado publicar?",
-    "cue": "Thème · Vêtements et boutiques. Réponds avec tes mots.",
+    "cue": "Parle de ce sujet en espagnol · le magasin.",
     "context": "rédaction",
     "shown": [],
     "credit": [
@@ -1071,7 +1071,7 @@
     "day": 10,
     "lane": "transfer",
     "opening": "¿Qué tienes pensado publicar?",
-    "cue": "Thème · Du jardin à la mer. Réponds avec tes mots.",
+    "cue": "Parle de ce sujet en espagnol · la promenade du bord de mer.",
     "context": "rédaction",
     "shown": [],
     "credit": [
@@ -1221,7 +1221,7 @@
      "condition"
     ],
     "penalty": [],
-    "follow": "Thème · La météo. Réponds avec tes mots."
+    "follow": "Parle de ce sujet en espagnol · l’ouragan."
    },
    {
     "day": 120,
@@ -1366,14 +1366,14 @@
   "stagger": true,
   "totals": {
    "attempts": 2028,
-   "exposed": 352,
+   "exposed": 349,
    "open": 103,
-   "delayed": 251,
+   "delayed": 254,
    "novel": 120,
-   "columns": 167,
-   "repairs": 141,
-   "returns": 157,
-   "unknown": 24
+   "columns": 170,
+   "repairs": 142,
+   "returns": 156,
+   "unknown": 22
   },
   "months": [
    {
@@ -1427,41 +1427,41 @@
    {
     "day": 180,
     "attempts": 2028,
-    "exposed": 352,
+    "exposed": 349,
     "open": 103,
-    "delayed": 251,
+    "delayed": 254,
     "novel": 120,
-    "columns": 167,
-    "repairs": 141,
-    "returns": 157,
-    "unknown": 24
+    "columns": 170,
+    "repairs": 142,
+    "returns": 156,
+    "unknown": 22
    }
   ],
   "byStage": {
    "5": {
     "new": 0,
-    "reply": 64,
-    "credit": 124
+    "reply": 69,
+    "credit": 130
    },
    "20": {
     "new": 0,
-    "reply": 169,
-    "credit": 308
+    "reply": 171,
+    "credit": 311
    },
    "51": {
     "new": 0,
-    "reply": 496,
-    "credit": 772
+    "reply": 488,
+    "credit": 763
    },
    "57": {
     "new": 0,
-    "reply": 65,
-    "credit": 79
+    "reply": 64,
+    "credit": 78
    },
    "63": {
     "new": 120,
-    "reply": 103,
-    "credit": 286
+    "reply": 104,
+    "credit": 287
    }
   },
   "events": [
@@ -1527,7 +1527,7 @@
     "day": 11,
     "lane": "transfer",
     "opening": "¿Qué tienes pensado publicar?",
-    "cue": "Thème · Un sentier fermé. Réponds avec tes mots.",
+    "cue": "Parle de ce sujet en espagnol · le sentier.",
     "context": "rédaction",
     "shown": [],
     "credit": [
@@ -1823,14 +1823,14 @@
   "stagger": true,
   "totals": {
    "attempts": 2028,
-   "exposed": 358,
-   "open": 213,
-   "delayed": 251,
+   "exposed": 355,
+   "open": 161,
+   "delayed": 252,
    "novel": 120,
-   "columns": 57,
-   "repairs": 148,
-   "returns": 159,
-   "unknown": 27
+   "columns": 101,
+   "repairs": 145,
+   "returns": 156,
+   "unknown": 24
   },
   "months": [
    {
@@ -1860,65 +1860,65 @@
    {
     "day": 120,
     "attempts": 1308,
-    "exposed": 308,
+    "exposed": 301,
     "open": 126,
     "delayed": 142,
     "novel": 120,
     "columns": 27,
-    "repairs": 82,
-    "returns": 89,
-    "unknown": 18
+    "repairs": 78,
+    "returns": 85,
+    "unknown": 17
    },
    {
     "day": 150,
     "attempts": 1668,
-    "exposed": 333,
-    "open": 162,
-    "delayed": 199,
+    "exposed": 326,
+    "open": 137,
+    "delayed": 201,
     "novel": 120,
-    "columns": 57,
-    "repairs": 115,
-    "returns": 123,
-    "unknown": 22
+    "columns": 71,
+    "repairs": 108,
+    "returns": 117,
+    "unknown": 20
    },
    {
     "day": 180,
     "attempts": 2028,
-    "exposed": 358,
-    "open": 213,
-    "delayed": 251,
+    "exposed": 355,
+    "open": 161,
+    "delayed": 252,
     "novel": 120,
-    "columns": 57,
-    "repairs": 148,
-    "returns": 159,
-    "unknown": 27
+    "columns": 101,
+    "repairs": 145,
+    "returns": 156,
+    "unknown": 24
    }
   ],
   "byStage": {
    "5": {
     "new": 0,
-    "reply": 69,
-    "credit": 124
+    "reply": 67,
+    "credit": 132
    },
    "20": {
     "new": 0,
-    "reply": 163,
-    "credit": 299
+    "reply": 171,
+    "credit": 302
    },
    "51": {
     "new": 0,
-    "reply": 499,
-    "credit": 769
+    "reply": 490,
+    "credit": 773
    },
    "57": {
     "new": 0,
-    "reply": 60,
-    "credit": 76
+    "reply": 66,
+    "credit": 74
    },
    "63": {
     "new": 120,
-    "reply": 111,
-    "credit": 297
+    "reply": 107,
+    "credit": 290
    }
   },
   "events": [
@@ -1983,7 +1983,7 @@
     "day": 10,
     "lane": "transfer",
     "opening": "¿Qué tienes pensado publicar?",
-    "cue": "Thème · Un sentier fermé. Réponds avec tes mots.",
+    "cue": "Parle de ce sujet en espagnol · le sentier.",
     "context": "rédaction",
     "shown": [],
     "credit": [
@@ -2134,7 +2134,7 @@
      "condition"
     ],
     "penalty": [],
-    "follow": "Hier, j’ai aimé le cadeau, mais si demain j’ai le temps, je vais écrire sur le sport parce que j’aime mieux le sport que le cadeau."
+    "follow": "Je porte les chaussures blanches."
    },
    {
     "day": 120,
@@ -2185,7 +2185,7 @@
      "condition"
     ],
     "penalty": [],
-    "follow": "J’aime l’attestation."
+    "follow": "J’aime le chat."
    },
    {
     "day": 150,
@@ -2227,7 +2227,6 @@
     "day": 180,
     "label": "exact",
     "credit": [
-     "number",
      "color",
      "pronoun",
      "plan",
@@ -2236,7 +2235,7 @@
      "condition"
     ],
     "penalty": [],
-    "follow": "Le salon a un canapé."
+    "follow": "Au présent, complète avec gustar. Me ___ los libros."
    },
    {
     "day": 180,
@@ -2256,9 +2255,7 @@
      "past",
      "condition"
     ],
-    "penalty": [
-     "number"
-    ],
+    "penalty": [],
     "follow": "Au présent, complète avec gustar. Me ___ los libros."
    },
    {
@@ -2272,7 +2269,7 @@
      "condition"
     ],
     "penalty": [],
-    "follow": "Au présent, complète avec gustar. Me ___ los libros."
+    "follow": "Je préfère les pommes aux poires. Me gustan más las manzanas ___ las peras."
    }
   ]
  }

@@ -109,7 +109,11 @@ export function openReading(parts,t,answer){
   if(!parts||!t.open||/[¿?"«»:;]/.test(answer))return
   const text=norm(answer)
   if(!text||text.length>280)return
+  if(/(?:^| )(?:perdón|perdona|quise decir|quiero decir|mejor dicho|en realidad|digo|rectifico|o sea)(?: |$)/u.test(text)||
+     (text.match(/(?:^| )gust(?:a|an|aba|aban|aron|ó)(?= |$)/gu)??[]).length>1)return
   if(t.fact){
+    if(/,\s*(?:el|la|las|los|un|una|unos|unas)\s/iu.test(answer)&&
+      /(?:^| )(?:el|la|las|los|un|una|unos|unas) .+,/iu.test(answer))return
     const first=answer.trim().split(/[.!]/u)[0]
     return narrative(parts,t,norm(first))
   }

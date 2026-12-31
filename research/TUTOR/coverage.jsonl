@@ -76,7 +76,7 @@
 {"key":"[\"el precio\",\"le prix\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le prix."}
 {"key":"cafe.efectivo","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’argent liquide."}
 {"key":"cafe.tarjeta","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la carte de paiement."}
-{"key":"[\"costar\",\"coûter\"]","batch":5,"family":"sentence","output":"Combien coûte le petit-déjeuner ?"}
+{"key":"[\"costar\",\"coûter\"]","batch":5,"family":"sentence","output":"Combien coûtent deux cafés ?"}
 {"key":"[\"preferir\",\"préférer\"]","batch":5,"family":"sentence","output":"Je préfère le café."}
 {"key":"[\"querer\",\"vouloir\"]","batch":5,"family":"sentence","output":"Je veux danser."}
 {"key":"[\"un mango\",\"une mangue\"]","batch":5,"family":"sentence","output":"Je voudrais une mangue."}
@@ -97,34 +97,34 @@
 {"key":"[\"quince minutos\",\"quinze minutes\"]","batch":5,"family":"sentence","output":"Il nous reste quinze minutes."}
 {"key":"[\"veinte minutos\",\"vingt minutes\"]","batch":5,"family":"sentence","output":"Je mets vingt minutes à arriver."}
 {"key":"[\"una hora y media\",\"une heure et demie\"]","batch":5,"family":"sentence","output":"Le cours de salsa dure une heure et demie."}
-{"key":"[\"cuánto tiempo\",\"combien de temps\"]","batch":5,"family":"sentence","output":"Combien de temps dure la visite ?"}
+{"key":"[\"cuánto tiempo\",\"combien de temps\"]","batch":5,"family":"sentence","output":"Tu as combien de temps pour manger ?"}
 {"key":"[\"a qué hora\",\"à quelle heure\"]","batch":5,"family":"sentence","output":"À quelle heure arrive le bus ?"}
-{"key":"[\"a la una\",\"à une heure\"]","batch":5,"family":"sentence","output":"On se voit à une heure."}
-{"key":"[\"a las cuatro y media\",\"à quatre heures et demie\"]","batch":5,"family":"sentence","output":"On part à quatre heures et demie."}
-{"key":"[\"al mediodía\",\"à midi\"]","batch":5,"family":"sentence","output":"On mange à midi ?"}
-{"key":"[\"¿Qué hora es?\",\"Quelle heure est-il ?\"]","batch":5,"family":"sentence","output":"Pardon, quelle heure est-il ?"}
-{"key":"[\"es la una\",\"il est une heure\"]","batch":5,"family":"sentence","output":"Il est déjà une heure."}
-{"key":"[\"son las dos en punto\",\"il est deux heures pile\"]","batch":5,"family":"sentence","output":"À Cali, il est deux heures pile."}
-{"key":"[\"son las tres y cuarto\",\"il est trois heures et quart\"]","batch":5,"family":"sentence","output":"Il est déjà trois heures et quart."}
-{"key":"[\"son las cinco y media\",\"il est cinq heures et demie\"]","batch":5,"family":"sentence","output":"Il est cinq heures et demie du matin."}
-{"key":"[\"faltan quince para las seis\",\"il reste quinze minutes avant six heures\"]","batch":5,"family":"sentence","output":"D’après ma montre, il est six heures moins le quart."}
-{"key":"[\"a las ocho y cuarto\",\"à huit heures et quart\"]","batch":5,"family":"sentence","output":"Le bus part à huit heures et quart."}
-{"key":"[\"a medianoche\",\"à minuit\"]","batch":5,"family":"sentence","output":"Le concert se termine à minuit."}
-{"key":"[\"de madrugada\",\"avant l’aube\"]","batch":5,"family":"sentence","output":"On part avant l’aube."}
-{"key":"[\"por la mañana\",\"dans la matinée\"]","batch":5,"family":"sentence","output":"J’étudie le matin."}
-{"key":"[\"por la tarde\",\"dans l’après-midi\"]","batch":5,"family":"sentence","output":"Je vais à la salle l’après-midi."}
-{"key":"[\"por la noche\",\"le soir\"]","batch":5,"family":"sentence","output":"On danse la salsa le soir."}
-{"key":"[\"un día\",\"un jour\"]","batch":5,"family":"sentence","output":"Il nous reste un jour à Cartagena."}
-{"key":"[\"el viernes\",\"vendredi\"]","batch":5,"family":"sentence","output":"On se voit vendredi ?"}
-{"key":"[\"una semana\",\"une semaine\"]","batch":5,"family":"sentence","output":"Je reste une semaine à Cali."}
-{"key":"[\"un mes\",\"un mois\"]","batch":5,"family":"sentence","output":"Je vais voyager un mois en Colombie."}
-{"key":"[\"un año\",\"un an\"]","batch":5,"family":"sentence","output":"J’ai vécu un an à Bogotá."}
-{"key":"[\"el dos de mayo\",\"le deux mai\"]","batch":5,"family":"sentence","output":"La course a lieu le deux mai."}
-{"key":"[\"cada cuánto\",\"à quelle fréquence\"]","batch":5,"family":"sentence","output":"À quelle fréquence vas-tu à la salle ?"}
-{"key":"[\"dos veces por semana\",\"deux fois par semaine\"]","batch":5,"family":"sentence","output":"Je danse deux fois par semaine."}
-{"key":"[\"hace dos días\",\"il y a deux jours\"]","batch":5,"family":"sentence","output":"Je suis arrivé il y a deux jours."}
-{"key":"[\"desde hace un mes\",\"depuis un mois\"]","batch":5,"family":"sentence","output":"Je cours avec le groupe depuis un mois."}
-{"key":"[\"dentro de una semana\",\"dans une semaine\"]","batch":5,"family":"sentence","output":"Je reviens dans une semaine."}
+{"key":"[\"a la una\",\"à une heure\"]","batch":5,"family":"sentence","output":"Le musée ouvre à une heure."}
+{"key":"[\"a las cuatro y media\",\"à quatre heures et demie\"]","batch":5,"family":"sentence","output":"Tu peux venir à quatre heures et demie ?"}
+{"key":"[\"al mediodía\",\"à midi\"]","batch":5,"family":"sentence","output":"Mon cours se termine à midi."}
+{"key":"[\"¿Qué hora es?\",\"Quelle heure est-il ?\"]","batch":5,"family":"sentence","output":"Quelle heure est-il à Bogotá ?"}
+{"key":"[\"es la una\",\"il est une heure\"]","batch":5,"family":"sentence","output":"Ici, il est une heure de l’après-midi."}
+{"key":"[\"son las dos en punto\",\"il est deux heures pile\"]","batch":5,"family":"sentence","output":"D’après ma montre, il est deux heures pile."}
+{"key":"[\"son las tres y cuarto\",\"il est trois heures et quart\"]","batch":5,"family":"sentence","output":"À Medellín, il est trois heures et quart."}
+{"key":"[\"son las cinco y media\",\"il est cinq heures et demie\"]","batch":5,"family":"sentence","output":"Il est déjà cinq heures et demie ?"}
+{"key":"[\"faltan quince para las seis\",\"il reste quinze minutes avant six heures\"]","batch":5,"family":"sentence","output":"Ici, il est six heures moins le quart."}
+{"key":"[\"a las ocho y cuarto\",\"à huit heures et quart\"]","batch":5,"family":"sentence","output":"On se retrouve à huit heures et quart ?"}
+{"key":"[\"a medianoche\",\"à minuit\"]","batch":5,"family":"sentence","output":"On rentre à la maison à minuit."}
+{"key":"[\"de madrugada\",\"avant l’aube\"]","batch":5,"family":"sentence","output":"Le bus arrive avant l’aube."}
+{"key":"[\"por la mañana\",\"dans la matinée\"]","batch":5,"family":"sentence","output":"Tu préfères courir le matin ?"}
+{"key":"[\"por la tarde\",\"dans l’après-midi\"]","batch":5,"family":"sentence","output":"Tu as du temps l’après-midi ?"}
+{"key":"[\"por la noche\",\"le soir\"]","batch":5,"family":"sentence","output":"J’aime lire le soir."}
+{"key":"[\"un día\",\"un jour\"]","batch":5,"family":"sentence","output":"Il me faut un jour de plus."}
+{"key":"[\"el viernes\",\"vendredi\"]","batch":5,"family":"sentence","output":"Vendredi, je pars pour Cali."}
+{"key":"[\"una semana\",\"une semaine\"]","batch":5,"family":"sentence","output":"Le cours dure une semaine."}
+{"key":"[\"un mes\",\"un mois\"]","batch":5,"family":"sentence","output":"Tu restes un mois à Bogotá ?"}
+{"key":"[\"un año\",\"un an\"]","batch":5,"family":"sentence","output":"Ma fille a un an."}
+{"key":"[\"el dos de mayo\",\"le deux mai\"]","batch":5,"family":"sentence","output":"On arrive le deux mai."}
+{"key":"[\"cada cuánto\",\"à quelle fréquence\"]","batch":5,"family":"sentence","output":"À quelle fréquence passe le bus ?"}
+{"key":"[\"dos veces por semana\",\"deux fois par semaine\"]","batch":5,"family":"sentence","output":"On court deux fois par semaine."}
+{"key":"[\"hace dos días\",\"il y a deux jours\"]","batch":5,"family":"sentence","output":"Le cours a commencé il y a deux jours."}
+{"key":"[\"desde hace un mes\",\"depuis un mois\"]","batch":5,"family":"sentence","output":"J’habite ici depuis un mois."}
+{"key":"[\"dentro de una semana\",\"dans une semaine\"]","batch":5,"family":"sentence","output":"On se voit dans une semaine ?"}
 {"key":"[\"frente al estadio\",\"devant le stade\"]","batch":5,"family":"sentence","output":"On se retrouve devant le stade ?"}
 {"key":"[\"cerca del puente\",\"près du pont\"]","batch":5,"family":"gap","output":"On se retrouve près du pont ? · ¿Nos vemos ___?"}
 {"key":"[\"a la salida del metro\",\"à la sortie du métro\"]","batch":5,"family":"sentence","output":"On se retrouve à la sortie du métro ?"}
@@ -212,8 +212,8 @@
 {"key":"[\"la avenida\",\"l’avenue\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’avenue."}
 {"key":"[\"el semáforo\",\"le feu de circulation\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le feu de circulation."}
 {"key":"[\"el horario\",\"l’horaire\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’horaire."}
-{"key":"[\"el autobús\",\"l’autobus (forme longue)\"]","batch":5,"family":"sentence","output":"L’autobus ? Ici, on dit « el bus »."}
-{"key":"[\"el coche\",\"la voiture (terme courant en Espagne)\"]","batch":5,"family":"sentence","output":"La voiture ? En Colombie, on dit « el carro »."}
+{"key":"[\"el autobús\",\"l’autobus (forme longue)\"]","batch":5,"family":"sentence","output":"Je vais en cours en bus."}
+{"key":"[\"el coche\",\"la voiture (terme courant en Espagne)\"]","batch":5,"family":"sentence","output":"Avant de vendre la voiture, je vais la laver."}
 {"key":"[\"el aparcamiento\",\"le parking (terme courant en Espagne)\"]","batch":5,"family":"sentence","output":"Le parking ? Ici, on dit « el parqueadero »."}
 {"key":"[\"el parqueadero\",\"le stationnement (lieu, en Colombie)\"]","batch":5,"family":"sentence","output":"Combien coûte le stationnement par heure ?"}
 {"key":"[\"el tráfico\",\"la circulation routière\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la circulation routière."}
@@ -263,12 +263,12 @@
 {"key":"[\"adivinar\",\"deviner\"]","batch":20,"family":"sentence","output":"Tu peux deviner le mot ?"}
 {"key":"[\"aprobar\",\"réussir un examen\"]","batch":20,"family":"sentence","output":"J’espère réussir l’examen."}
 {"key":"[\"completar\",\"compléter\"]","batch":20,"family":"sentence","output":"Il reste à compléter la phrase."}
-{"key":"[\"contestar\",\"répondre\"]","batch":20,"family":"sentence","output":"Qui veut répondre ?"}
+{"key":"[\"contestar\",\"répondre\"]","batch":20,"family":"sentence","output":"Tu peux répondre au téléphone pendant que je suis en réunion ?"}
 {"key":"[\"suspender\",\"échouer à un examen (Espagne)\"]","batch":20,"family":"recall","output":"Dis en espagnol « échouer à un examen (Espagne) »."}
-{"key":"[\"el colegio\",\"l’école\"]","batch":20,"family":"sentence","output":"L’école est près de chez moi."}
+{"key":"[\"el colegio\",\"l’école\"]","batch":20,"family":"sentence","output":"Mes enfants vont à l’école à pied."}
 {"key":"[\"el alumno\",\"l’élève\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’élève."}
-{"key":"[\"el curso\",\"le cours (formation)\"]","batch":20,"family":"sentence","output":"Le cours de français dure trois mois."}
-{"key":"[\"la matrícula\",\"l’inscription (études)\"]","batch":20,"family":"sentence","output":"Combien coûte l’inscription ?"}
+{"key":"[\"el curso\",\"le cours (formation)\"]","batch":20,"family":"sentence","output":"Lundi, on nous donnera le programme de la formation."}
+{"key":"[\"la matrícula\",\"l’inscription (études)\"]","batch":20,"family":"sentence","output":"Où puis-je payer les frais d’inscription de ma fille ?"}
 {"key":"[\"las matemáticas\",\"les mathématiques\"]","batch":20,"family":"reply","output":"¿Qué tienes pensado publicar? Je vais écrire un article sur les mathématiques."}
 {"key":"[\"la fórmula\",\"la formule\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la formule."}
 {"key":"[\"el diccionario\",\"le dictionnaire\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le dictionnaire."}
@@ -311,7 +311,7 @@
 {"key":"[\"el instituto de secundaria\",\"le collège ou le lycée (Espagne)\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le collège ou le lycée."}
 {"key":"[\"la regla de plástico\",\"la règle en plastique\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la règle en plastique."}
 {"key":"[\"el número más grande\",\"le plus grand nombre\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le plus grand nombre."}
-{"key":"[\"contar hasta diez\",\"compter jusqu’à dix\"]","batch":20,"family":"sentence","output":"En classe, j’ai appris à compter jusqu’à dix."}
+{"key":"[\"contar hasta diez\",\"compter jusqu’à dix\"]","batch":20,"family":"sentence","output":"Tu peux compter jusqu’à dix en espagnol ?"}
 {"key":"[\"ahora\",\"maintenant\"]","batch":20,"family":"sentence","output":"On peut sortir maintenant."}
 {"key":"[\"ahí\",\"là, près de toi\"]","batch":20,"family":"sentence","output":"Tu peux laisser le sac là, à côté de toi."}
 {"key":"[\"allá\",\"là-bas, au loin\"]","batch":20,"family":"sentence","output":"Regarde là-bas, de l’autre côté de la rivière."}
@@ -353,22 +353,22 @@
 {"key":"[\"delante\",\"devant\"]","batch":20,"family":"sentence","output":"Marche devant et je te suis."}
 {"key":"[\"afuera\",\"dehors\"]","batch":20,"family":"sentence","output":"Je t’attends dehors."}
 {"key":"[\"adentro\",\"dedans\"]","batch":20,"family":"sentence","output":"Il fait froid dedans."}
-{"key":"[\"hoy\",\"aujourd’hui\"]","batch":20,"family":"sentence","output":"Tu travailles aujourd’hui ?"}
-{"key":"[\"ayer\",\"hier\"]","batch":20,"family":"sentence","output":"Tu es arrivé hier ?"}
-{"key":"[\"aquí\",\"ici\"]","batch":20,"family":"sentence","output":"On se retrouve ici demain ?"}
-{"key":"[\"cerca\",\"près\"]","batch":20,"family":"sentence","output":"Tu habites près d’ici ?"}
-{"key":"[\"antes\",\"avant (plus tôt)\"]","batch":20,"family":"sentence","output":"Je suis arrivé avant toi."}
-{"key":"[\"después\",\"après (plus tard)\"]","batch":20,"family":"sentence","output":"On se parle après le cours."}
+{"key":"[\"hoy\",\"aujourd’hui\"]","batch":20,"family":"sentence","output":"Aujourd’hui, j’ai cours de salsa."}
+{"key":"[\"ayer\",\"hier\"]","batch":20,"family":"sentence","output":"Hier, je suis allé courir."}
+{"key":"[\"aquí\",\"ici\"]","batch":20,"family":"sentence","output":"Ici, on vend des jus."}
+{"key":"[\"cerca\",\"près\"]","batch":20,"family":"sentence","output":"La station est tout près."}
+{"key":"[\"antes\",\"avant (plus tôt)\"]","batch":20,"family":"sentence","output":"On peut partir plus tôt ?"}
+{"key":"[\"después\",\"après (plus tard)\"]","batch":20,"family":"sentence","output":"Je t’appelle plus tard."}
 {"key":"[\"el momento\",\"le moment\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le moment."}
 {"key":"[\"la vez\",\"la fois\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la fois."}
 {"key":"[\"a menudo\",\"souvent\"]","batch":20,"family":"sentence","output":"Tu viens souvent ?"}
-{"key":"[\"acabo de\",\"je viens de (faire quelque chose)\"]","batch":20,"family":"sentence","output":"Je viens d’arriver à Cali."}
-{"key":"[\"estoy a punto de\",\"je suis sur le point de\"]","batch":20,"family":"sentence","output":"Je suis sur le point de partir."}
-{"key":"[\"de aquí a\",\"d’ici à (échéance)\"]","batch":20,"family":"sentence","output":"Que vas-tu faire d’ici à juin ?"}
+{"key":"[\"acabo de\",\"je viens de (faire quelque chose)\"]","batch":20,"family":"sentence","output":"Je viens de voir ton message."}
+{"key":"[\"estoy a punto de\",\"je suis sur le point de\"]","batch":20,"family":"sentence","output":"Je suis sur le point d’entrer au cinéma."}
+{"key":"[\"de aquí a\",\"d’ici à (échéance)\"]","batch":20,"family":"sentence","output":"D’ici à mai, j’ai deux matchs."}
 {"key":"[\"junto\",\"juste à côté (avec a)\"]","batch":20,"family":"sentence","output":"Le magasin est juste à côté de l’hôtel."}
 {"key":"[\"el lado\",\"le côté\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le côté."}
 {"key":"[\"próximo\",\"prochain (à venir)\"]","batch":20,"family":"sentence","output":"Le mois prochain, je vais voyager."}
-{"key":"[\"llegar tarde\",\"arriver en retard\"]","batch":20,"family":"sentence","output":"Je vais arriver en retard à la réunion."}
+{"key":"[\"llegar tarde\",\"arriver en retard\"]","batch":20,"family":"sentence","output":"Je ne veux pas arriver en retard en cours."}
 {"key":"[\"la persona\",\"la personne\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la personne."}
 {"key":"[\"la gente\",\"les gens\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime les gens."}
 {"key":"[\"el amigo\",\"l’ami\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’ami."}
@@ -378,11 +378,11 @@
 {"key":"[\"el padre\",\"le père\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le père."}
 {"key":"[\"la hermana\",\"la sœur\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la sœur."}
 {"key":"[\"el hermano\",\"le frère\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le frère."}
-{"key":"[\"el niño\",\"le garçon\"]","batch":20,"family":"sentence","output":"Quel âge a le garçon ?"}
+{"key":"[\"el niño\",\"le garçon\"]","batch":20,"family":"sentence","output":"Le garçon joue au parc."}
 {"key":"[\"la niña\",\"la petite fille\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la petite fille."}
 {"key":"[\"el nombre\",\"le nom\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le nom."}
-{"key":"[\"ocupado\",\"occupé\"]","batch":20,"family":"sentence","output":"Aujourd’hui, je suis occupé."}
-{"key":"[\"cansado\",\"fatigué\"]","batch":20,"family":"sentence","output":"Je suis fatigué d’avoir tant marché."}
+{"key":"[\"ocupado\",\"occupé\"]","batch":20,"family":"sentence","output":"Tu es occupé cet après-midi ?"}
+{"key":"[\"cansado\",\"fatigué\"]","batch":20,"family":"sentence","output":"Tu es toujours fatigué ?"}
 {"key":"[\"importante\",\"important\"]","batch":20,"family":"sentence","output":"C’est important pour toi d’habiter à proximité ?"}
 {"key":"[\"la casa\",\"la maison\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la maison."}
 {"key":"[\"la ciudad\",\"la ville\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la ville."}
@@ -390,21 +390,21 @@
 {"key":"[\"el país\",\"le pays\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le pays."}
 {"key":"[\"la calle\",\"la rue\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la rue."}
 {"key":"[\"el parque\",\"le parc\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le parc."}
-{"key":"[\"la escuela\",\"l’école\"]","batch":20,"family":"sentence","output":"L’école est à deux pâtés de maisons."}
+{"key":"[\"la escuela\",\"l’école\"]","batch":20,"family":"sentence","output":"Il y a une école près d’ici ?"}
 {"key":"[\"el trabajo\",\"le travail\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le travail."}
 {"key":"[\"la bicicleta\",\"le vélo\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le vélo."}
 {"key":"[\"el carro\",\"la voiture\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la voiture."}
 {"key":"[\"grande\",\"grand\"]","batch":20,"family":"sentence","output":"Le parc est grand."}
-{"key":"[\"pequeño\",\"petit\"]","batch":20,"family":"sentence","output":"J’habite dans un petit appartement."}
-{"key":"[\"bonito\",\"joli\"]","batch":20,"family":"sentence","output":"Quel joli quartier !"}
-{"key":"[\"nuevo\",\"nouveau\"]","batch":20,"family":"sentence","output":"Il y a un nouveau café dans ma rue."}
-{"key":"[\"bueno\",\"bon\"]","batch":20,"family":"sentence","output":"Le café d’ici est bon ?"}
-{"key":"[\"caro\",\"cher\"]","batch":20,"family":"sentence","output":"Ça coûte cher d’habiter ici ?"}
-{"key":"[\"abierto\",\"ouvert\"]","batch":20,"family":"sentence","output":"Le supermarché est ouvert ?"}
-{"key":"[\"cerrado\",\"fermé\"]","batch":20,"family":"sentence","output":"Le parc est déjà fermé."}
-{"key":"[\"diferente\",\"différent\"]","batch":20,"family":"sentence","output":"Mon quartier est différent la nuit."}
-{"key":"[\"gustar\",\"plaire\"]","batch":20,"family":"sentence","output":"J’aime danser la salsa."}
-{"key":"[\"quedar\",\"se donner rendez-vous\"]","batch":20,"family":"sentence","output":"On se donne rendez-vous au parc ?"}
+{"key":"[\"pequeño\",\"petit\"]","batch":20,"family":"sentence","output":"Mon quartier est petit."}
+{"key":"[\"bonito\",\"joli\"]","batch":20,"family":"sentence","output":"Ce parc est très joli."}
+{"key":"[\"nuevo\",\"nouveau\"]","batch":20,"family":"sentence","output":"Tu connais déjà le nouveau parc ?"}
+{"key":"[\"bueno\",\"bon\"]","batch":20,"family":"sentence","output":"Les transports en commun sont bons."}
+{"key":"[\"caro\",\"cher\"]","batch":20,"family":"sentence","output":"Le loyer est très cher."}
+{"key":"[\"abierto\",\"ouvert\"]","batch":20,"family":"sentence","output":"Le café est encore ouvert."}
+{"key":"[\"cerrado\",\"fermé\"]","batch":20,"family":"sentence","output":"La salle de sport est fermée le dimanche ?"}
+{"key":"[\"diferente\",\"différent\"]","batch":20,"family":"sentence","output":"En quoi ta ville est-elle différente ?"}
+{"key":"[\"gustar\",\"plaire\"]","batch":20,"family":"sentence","output":"J’aime les concerts."}
+{"key":"[\"quedar\",\"se donner rendez-vous\"]","batch":20,"family":"sentence","output":"On peut se donner rendez-vous à cinq heures."}
 {"key":"[\"la estación\",\"la station\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la station."}
 {"key":"[\"el teléfono\",\"le téléphone\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le téléphone."}
 {"key":"[\"el minuto\",\"la minute\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la minute."}
@@ -414,10 +414,10 @@
 {"key":"[\"el tiempo\",\"le temps\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le temps."}
 {"key":"[\"el sol\",\"le soleil\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le soleil."}
 {"key":"[\"la lluvia\",\"la pluie\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la pluie."}
-{"key":"[\"difícil\",\"difficile\"]","batch":20,"family":"sentence","output":"C’est difficile de trouver la station."}
-{"key":"[\"rápido\",\"rapide\"]","batch":20,"family":"sentence","output":"Ce bus est rapide."}
-{"key":"[\"lento\",\"lent\"]","batch":20,"family":"sentence","output":"La circulation est lente."}
-{"key":"[\"igual\",\"pareil\"]","batch":20,"family":"sentence","output":"Le prix est le même."}
+{"key":"[\"difícil\",\"difficile\"]","batch":20,"family":"sentence","output":"C’est difficile d’apprendre la salsa ?"}
+{"key":"[\"rápido\",\"rapide\"]","batch":20,"family":"sentence","output":"Il y a un chemin plus rapide ?"}
+{"key":"[\"lento\",\"lent\"]","batch":20,"family":"sentence","output":"Je préfère un rythme lent."}
+{"key":"[\"igual\",\"pareil\"]","batch":20,"family":"sentence","output":"Mon téléphone est pareil au tien."}
 {"key":"[\"probar\",\"goûter\"]","batch":20,"family":"reply","output":"¿Qué te gustaría hacer? J’ai envie de goûter le café d’ici."}
 {"key":"[\"el café\",\"le café\"]","batch":20,"family":"gap","output":"Complète. ¿Cómo te gusta ___?"}
 {"key":"[\"la comida\",\"la nourriture\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la nourriture."}
@@ -426,36 +426,36 @@
 {"key":"[\"la mesa\",\"la table\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la table."}
 {"key":"[\"la silla\",\"la chaise\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la chaise."}
 {"key":"[\"el dinero\",\"l’argent\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’argent."}
-{"key":"[\"frío\",\"froid\"]","batch":20,"family":"sentence","output":"Je préfère le café froid."}
+{"key":"[\"frío\",\"froid\"]","batch":20,"family":"sentence","output":"Le jus est froid."}
 {"key":"[\"caliente\",\"chaud\"]","batch":20,"family":"sentence","output":"Tu veux quelque chose de chaud ?"}
-{"key":"[\"rico\",\"délicieux\"]","batch":20,"family":"sentence","output":"Qu’est-ce qu’il est bon, ce café !"}
-{"key":"[\"vacío\",\"vide\"]","batch":20,"family":"sentence","output":"Mon verre est vide."}
-{"key":"[\"malo\",\"mauvais\"]","batch":20,"family":"sentence","output":"Le service est mauvais."}
-{"key":"[\"despertar\",\"réveiller\"]","batch":20,"family":"sentence","output":"Je ne veux pas réveiller ma sœur."}
-{"key":"[\"doler\",\"faire mal\"]","batch":20,"family":"sentence","output":"J’ai mal à la tête."}
+{"key":"[\"rico\",\"délicieux\"]","batch":20,"family":"sentence","output":"Le petit-déjeuner est délicieux."}
+{"key":"[\"vacío\",\"vide\"]","batch":20,"family":"sentence","output":"Le restaurant est vide."}
+{"key":"[\"malo\",\"mauvais\"]","batch":20,"family":"sentence","output":"Le café n’est pas mauvais."}
+{"key":"[\"despertar\",\"réveiller\"]","batch":20,"family":"sentence","output":"Le bruit me réveille."}
+{"key":"[\"doler\",\"faire mal\"]","batch":20,"family":"sentence","output":"J’ai mal aux jambes."}
 {"key":"[\"la cabeza\",\"la tête\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la tête."}
 {"key":"[\"el cuerpo\",\"le corps\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le corps."}
 {"key":"[\"la cama\",\"le lit\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le lit."}
-{"key":"[\"el baño\",\"les toilettes\"]","batch":20,"family":"sentence","output":"Où sont les toilettes ?"}
+{"key":"[\"el baño\",\"les toilettes\"]","batch":20,"family":"sentence","output":"Je peux utiliser les toilettes ?"}
 {"key":"[\"la llave\",\"la clé\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la clé."}
 {"key":"[\"la puerta\",\"la porte\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la porte."}
 {"key":"[\"triste\",\"triste\"]","batch":20,"family":"gap","output":"Complète en espagnol. Hoy estoy un poco ___."}
 {"key":"[\"el hombre\",\"l’homme\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’homme."}
 {"key":"[\"la mujer\",\"la femme\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la femme."}
 {"key":"[\"el idioma\",\"la langue\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la langue."}
-{"key":"[\"viejo\",\"vieux\"]","batch":20,"family":"sentence","output":"J’habite dans un vieil immeuble."}
-{"key":"[\"feo\",\"laid\"]","batch":20,"family":"sentence","output":"L’immeuble est laid."}
-{"key":"[\"alto\",\"haut\"]","batch":20,"family":"sentence","output":"Quel est l’immeuble le plus haut ?"}
-{"key":"[\"bajo\",\"bas\"]","batch":20,"family":"sentence","output":"Le plafond est bas."}
+{"key":"[\"viejo\",\"vieux\"]","batch":20,"family":"sentence","output":"Ma voiture est vieille."}
+{"key":"[\"feo\",\"laid\"]","batch":20,"family":"sentence","output":"Je trouve ce pont laid."}
+{"key":"[\"alto\",\"haut\"]","batch":20,"family":"sentence","output":"Cet immeuble est très haut."}
+{"key":"[\"bajo\",\"bas\"]","batch":20,"family":"sentence","output":"Cet immeuble est plus bas."}
 {"key":"[\"el abuelo\",\"le grand-père\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le grand-père."}
 {"key":"[\"la abuela\",\"la grand-mère\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la grand-mère."}
 {"key":"[\"el hijo\",\"le fils\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le fils."}
 {"key":"[\"la hija\",\"la fille de quelqu’un\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la fille de quelqu’un."}
 {"key":"[\"el nieto\",\"le petit-fils\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le petit-fils."}
-{"key":"[\"la nieta\",\"la petite-fille (lien de parenté)\"]","batch":20,"family":"sentence","output":"La petite-fille de Pablo habite ici."}
+{"key":"[\"la nieta\",\"la petite-fille (lien de parenté)\"]","batch":20,"family":"sentence","output":"C’est la petite-fille de Lucía ?"}
 {"key":"[\"el primo\",\"le cousin\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le cousin."}
 {"key":"[\"la prima\",\"la cousine\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la cousine."}
-{"key":"[\"el tío\",\"l’oncle\"]","batch":20,"family":"sentence","output":"L’oncle d’Ana est médecin."}
+{"key":"[\"el tío\",\"l’oncle\"]","batch":20,"family":"sentence","output":"L’oncle de Luis arrive aujourd’hui."}
 {"key":"[\"la tía\",\"la tante\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la tante."}
 {"key":"[\"el sobrino\",\"le neveu\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le neveu."}
 {"key":"[\"la sobrina\",\"la nièce\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la nièce."}
@@ -473,23 +473,23 @@
 {"key":"[\"el cumpleaños\",\"l’anniversaire de naissance\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’anniversaire de naissance."}
 {"key":"[\"la fiesta\",\"la fête\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la fête."}
 {"key":"[\"la invitación\",\"l’invitation\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’invitation."}
-{"key":"[\"el chico\",\"le jeune homme\"]","batch":20,"family":"sentence","output":"Le jeune homme sur la photo est mon cousin."}
+{"key":"[\"el chico\",\"le jeune homme\"]","batch":20,"family":"sentence","output":"Qui est le jeune homme à vélo ?"}
 {"key":"[\"la chica\",\"la jeune fille\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la jeune fille."}
 {"key":"[\"invitar\",\"inviter\"]","batch":20,"family":"reply","output":"¿Qué te gustaría hacer? J’ai envie d’inviter ta sœur."}
-{"key":"[\"regalar\",\"offrir en cadeau\"]","batch":20,"family":"sentence","output":"Je vais offrir un livre à ma mère."}
-{"key":"[\"casado\",\"marié\"]","batch":20,"family":"sentence","output":"Mon frère est marié."}
-{"key":"[\"soltero\",\"célibataire\"]","batch":20,"family":"sentence","output":"Mon cousin est célibataire."}
-{"key":"[\"divorciado\",\"divorcé\"]","batch":20,"family":"sentence","output":"Mon père est divorcé."}
-{"key":"[\"separado\",\"séparé de son conjoint\"]","batch":20,"family":"sentence","output":"Mon oncle est séparé de sa femme."}
-{"key":"[\"viudo\",\"veuf\"]","batch":20,"family":"sentence","output":"Mon grand-père est veuf."}
-{"key":"[\"joven\",\"jeune\"]","batch":20,"family":"sentence","output":"Ma mère est très jeune."}
-{"key":"[\"crecer\",\"grandir\"]","batch":20,"family":"sentence","output":"Mes enfants vont grandir près de leurs grands-parents."}
+{"key":"[\"regalar\",\"offrir en cadeau\"]","batch":20,"family":"sentence","output":"Qu’est-ce que tu veux offrir à ton frère ?"}
+{"key":"[\"casado\",\"marié\"]","batch":20,"family":"sentence","output":"Je suis marié depuis deux ans."}
+{"key":"[\"soltero\",\"célibataire\"]","batch":20,"family":"sentence","output":"Il est marié ou célibataire ?"}
+{"key":"[\"divorciado\",\"divorcé\"]","batch":20,"family":"sentence","output":"Je suis divorcé depuis un an."}
+{"key":"[\"separado\",\"séparé de son conjoint\"]","batch":20,"family":"sentence","output":"Je suis séparé depuis janvier."}
+{"key":"[\"viudo\",\"veuf\"]","batch":20,"family":"sentence","output":"Mon voisin est veuf et vit avec sa fille."}
+{"key":"[\"joven\",\"jeune\"]","batch":20,"family":"sentence","output":"Je suis le plus jeune de la famille."}
+{"key":"[\"crecer\",\"grandir\"]","batch":20,"family":"sentence","output":"C’était comment de grandir à Bogotá ?"}
 {"key":"[\"perder\",\"perdre\"]","batch":20,"family":"sentence","output":"Je perds les clés."}
 {"key":"[\"el pasaporte\",\"le passeport\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le passeport."}
 {"key":"[\"la estación de policía\",\"le poste de police (Colombie)\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le poste de police."}
 {"key":"[\"el número de teléfono\",\"le numéro de téléphone\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le numéro de téléphone."}
 {"key":"[\"el morral\",\"le sac à dos (Colombie)\"]","batch":20,"family":"sentence","output":"Le sac à dos a deux poches."}
-{"key":"[\"la billetera\",\"le portefeuille (Colombie)\"]","batch":20,"family":"sentence","output":"J’ai rangé la carte dans le portefeuille."}
+{"key":"[\"la billetera\",\"le portefeuille (Colombie)\"]","batch":20,"family":"sentence","output":"Pouvez-vous me décrire le portefeuille ?"}
 {"key":"[\"el estuche\",\"l’étui\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’étui."}
 {"key":"[\"el llavero\",\"le porte-clés\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le porte-clés."}
 {"key":"[\"en la sala de espera\",\"dans la salle d’attente\"]","batch":20,"family":"sentence","output":"J’ai laissé mon sac dans la salle d’attente."}
@@ -498,11 +498,11 @@
 {"key":"[\"en el avión\",\"dans l’avion\"]","batch":20,"family":"sentence","output":"Je peux chercher mon livre dans l’avion ?"}
 {"key":"[\"la pérdida\",\"la perte\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la perte."}
 {"key":"[\"el robo\",\"le vol (d’un bien)\"]","batch":20,"family":"sentence","output":"Je veux signaler le vol de ma carte."}
-{"key":"[\"robar\",\"voler (dérober)\"]","batch":20,"family":"sentence","output":"Quelqu’un a essayé de voler ma valise."}
-{"key":"[\"volar\",\"voler (dans les airs)\"]","batch":20,"family":"sentence","output":"Demain, je prends l’avion pour Bogotá."}
+{"key":"[\"robar\",\"voler (dérober)\"]","batch":20,"family":"sentence","output":"Avec cet antivol, il est difficile de voler un vélo."}
+{"key":"[\"volar\",\"voler (dans les airs)\"]","batch":20,"family":"sentence","output":"Les oiseaux peuvent voler au-dessus des montagnes."}
 {"key":"[\"dejar mi número\",\"laisser mon numéro\"]","batch":20,"family":"sentence","output":"Je voudrais laisser mon numéro au cas où on le retrouverait."}
 {"key":"[\"volver mañana\",\"revenir demain\"]","batch":20,"family":"sentence","output":"Je peux revenir demain après-midi ?"}
-{"key":"[\"poner una denuncia\",\"porter plainte\"]","batch":20,"family":"sentence","output":"Je dois porter plainte au poste de police."}
+{"key":"[\"poner una denuncia\",\"porter plainte\"]","batch":20,"family":"sentence","output":"Où peut-on porter plainte ?"}
 {"key":"[\"la oficina de objetos perdidos\",\"le bureau des objets trouvés\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le bureau des objets trouvés."}
 {"key":"[\"el mostrador\",\"le comptoir\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le comptoir."}
 {"key":"[\"sin que me diera cuenta\",\"sans que je m’en rende compte\"]","batch":20,"family":"sentence","output":"On m’a volé mon portefeuille sans que je m’en rende compte."}
@@ -511,8 +511,8 @@
 {"key":"[\"una seña particular\",\"un signe distinctif\"]","batch":20,"family":"sentence","output":"Est-ce qu’il y a un signe distinctif ?"}
 {"key":"[\"la cremallera\",\"la fermeture éclair\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la fermeture éclair."}
 {"key":"[\"a mi nombre\",\"à mon nom\"]","batch":20,"family":"sentence","output":"Il y a quelque chose à mon nom ?"}
-{"key":"[\"¿De dónde eres?\",\"Tu viens d’où ?\"]","batch":20,"family":"sentence","output":"Moi, je viens de Cali. Tu viens d’où ?"}
-{"key":"[\"soy de aquí\",\"je suis d’ici\"]","batch":20,"family":"sentence","output":"Oui, je suis d’ici."}
+{"key":"[\"¿De dónde eres?\",\"Tu viens d’où ?\"]","batch":20,"family":"sentence","output":"Et toi, tu viens d’où ?"}
+{"key":"[\"soy de aquí\",\"je suis d’ici\"]","batch":20,"family":"sentence","output":"Je suis d’ici, mais j’habite à Bogotá."}
 {"key":"[\"la nacionalidad\",\"la nationalité\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la nationalité."}
 {"key":"[\"el extranjero\",\"l’étranger (la personne)\"]","batch":20,"family":"sentence","output":"L’étranger qui habite ici parle français."}
 {"key":"[\"el alemán\",\"l’allemand (langue)\"]","batch":20,"family":"sentence","output":"L’allemand est ma langue maternelle."}
@@ -522,7 +522,7 @@
 {"key":"[\"el japonés\",\"le japonais (langue)\"]","batch":20,"family":"sentence","output":"Le japonais me semble difficile."}
 {"key":"[\"el portugués\",\"le portugais (langue)\"]","batch":20,"family":"sentence","output":"On parle portugais au Brésil."}
 {"key":"[\"México\",\"le Mexique\"]","batch":20,"family":"sentence","output":"Ma sœur habite au Mexique."}
-{"key":"[\"Colombia\",\"la Colombie\"]","batch":20,"family":"sentence","output":"Je veux voyager en Colombie."}
+{"key":"[\"Colombia\",\"la Colombie\"]","batch":20,"family":"sentence","output":"Je viens de Colombie, mais j’habite au Canada."}
 {"key":"[\"Canadá\",\"le Canada\"]","batch":20,"family":"sentence","output":"J’ai grandi au Canada."}
 {"key":"[\"España\",\"l’Espagne\"]","batch":20,"family":"sentence","output":"Tu es déjà allé en Espagne ?"}
 {"key":"[\"Francia\",\"la France\"]","batch":20,"family":"sentence","output":"J’ai une amie en France."}
@@ -650,31 +650,31 @@
 {"key":"[\"la hormiga\",\"la fourmi\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la fourmi."}
 {"key":"[\"el pelo\",\"les cheveux\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime les cheveux."}
 {"key":"[\"nervioso\",\"nerveux\"]","batch":20,"family":"sentence","output":"Je suis nerveux à cause de l’examen."}
-{"key":"[\"enfermo\",\"malade\"]","batch":20,"family":"sentence","output":"Mon fils est malade depuis hier."}
+{"key":"[\"enfermo\",\"malade\"]","batch":20,"family":"sentence","output":"Je ne vais pas travailler parce que je suis malade."}
 {"key":"[\"es alto\",\"il est grand de taille\"]","batch":20,"family":"sentence","output":"Mon frère est grand et porte des lunettes."}
 {"key":"[\"es bajo\",\"il est petit de taille\"]","batch":20,"family":"sentence","output":"Mon père est petit et il a une barbe."}
 {"key":"[\"la barba\",\"la barbe\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la barbe."}
 {"key":"[\"el bigote\",\"la moustache\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la moustache."}
-{"key":"[\"rubio\",\"blond\"]","batch":20,"family":"sentence","output":"Ma sœur a les cheveux blonds."}
+{"key":"[\"rubio\",\"blond\"]","batch":20,"family":"sentence","output":"Mon fils est blond comme sa maman."}
 {"key":"[\"moreno\",\"brun de cheveux\"]","batch":20,"family":"sentence","output":"Le garçon brun est mon cousin."}
 {"key":"[\"castaño\",\"châtain\"]","batch":20,"family":"sentence","output":"Petite, j’avais les cheveux châtains."}
 {"key":"[\"liso\",\"lisse\"]","batch":20,"family":"sentence","output":"Ma grand-mère a les cheveux lisses."}
-{"key":"[\"rizado\",\"bouclé\"]","batch":20,"family":"sentence","output":"Ton ami a les cheveux bouclés ?"}
+{"key":"[\"rizado\",\"bouclé\"]","batch":20,"family":"sentence","output":"Avant, j’avais les cheveux bouclés et maintenant je les ai lisses."}
 {"key":"[\"corto\",\"court\"]","batch":20,"family":"sentence","output":"Maintenant, j’ai les cheveux courts."}
-{"key":"[\"calvo\",\"chauve\"]","batch":20,"family":"sentence","output":"Le monsieur sur la photo est chauve."}
-{"key":"[\"los ojos claros\",\"les yeux clairs\"]","batch":20,"family":"sentence","output":"Ma mère a les yeux clairs."}
+{"key":"[\"calvo\",\"chauve\"]","batch":20,"family":"sentence","output":"Mon grand-père est chauve et porte toujours un chapeau."}
+{"key":"[\"los ojos claros\",\"les yeux clairs\"]","batch":20,"family":"sentence","output":"Mon frère a les yeux clairs comme ma mère."}
 {"key":"[\"los ojos oscuros\",\"les yeux foncés\"]","batch":20,"family":"sentence","output":"C’est la fille aux yeux foncés ?"}
 {"key":"[\"la sonrisa\",\"le sourire\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le sourire."}
-{"key":"[\"delgado\",\"mince\"]","batch":20,"family":"sentence","output":"Mon frère est mince et porte une casquette."}
+{"key":"[\"delgado\",\"mince\"]","batch":20,"family":"sentence","output":"Mon grand-père est mince et porte des lunettes."}
 {"key":"[\"gordo\",\"gros, corpulent\"]","batch":20,"family":"sentence","output":"Enfant, j’étais gros et j’avais les cheveux longs."}
 {"key":"[\"guapo\",\"beau, séduisant\"]","batch":20,"family":"sentence","output":"Tu es très beau avec cette chemise."}
 {"key":"[\"contento\",\"content\"]","batch":20,"family":"sentence","output":"Je suis content de mon nouveau travail."}
 {"key":"[\"enfadado\",\"fâché\"]","batch":20,"family":"sentence","output":"Tu es toujours fâché contre moi ?"}
-{"key":"[\"preocupado\",\"inquiet\"]","batch":20,"family":"sentence","output":"Je suis inquiet pour mon amie."}
+{"key":"[\"preocupado\",\"inquiet\"]","batch":20,"family":"sentence","output":"Tu es inquiet pour l’examen de demain ?"}
 {"key":"[\"tengo calor\",\"j’ai chaud\"]","batch":20,"family":"sentence","output":"On ouvre la fenêtre ? J’ai chaud."}
 {"key":"[\"tengo frío\",\"j’ai froid\"]","batch":20,"family":"sentence","output":"J’ai froid aux mains."}
-{"key":"[\"tengo sueño\",\"j’ai sommeil\"]","batch":20,"family":"sentence","output":"J’ai déjà sommeil, je vais me coucher."}
-{"key":"[\"tengo miedo\",\"j’ai peur\"]","batch":20,"family":"sentence","output":"J’ai peur de rater le bus."}
+{"key":"[\"tengo sueño\",\"j’ai sommeil\"]","batch":20,"family":"sentence","output":"Aujourd’hui, j’ai sommeil parce que j’ai peu dormi."}
+{"key":"[\"tengo miedo\",\"j’ai peur\"]","batch":20,"family":"sentence","output":"Je ne monte pas seul parce que j’ai peur."}
 {"key":"[\"los ojos grandes\",\"les grands yeux\"]","batch":20,"family":"sentence","output":"Ma nièce a de grands yeux noirs."}
 {"key":"[\"el pelo oscuro\",\"les cheveux foncés\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime les cheveux foncés."}
 {"key":"[\"los ojos cafés\",\"les yeux marron (Colombie)\"]","batch":20,"family":"sentence","output":"J’ai les yeux marron, comme mon père."}
@@ -699,31 +699,31 @@
 {"key":"[\"se\",\"lui, devant « lo » dans « je le lui donne »\"]","batch":20,"family":"sentence","output":"Le livre ? Je le donne à Ana."}
 {"key":"[\"para mí\",\"pour moi\"]","batch":20,"family":"sentence","output":"Ce cadeau est pour moi."}
 {"key":"[\"para ti\",\"pour toi\"]","batch":20,"family":"sentence","output":"J’ai une surprise pour toi."}
-{"key":"[\"conmigo\",\"avec moi\"]","batch":20,"family":"sentence","output":"Tu veux danser avec moi ?"}
-{"key":"[\"contigo\",\"avec toi\"]","batch":20,"family":"sentence","output":"Je vais avec toi à la gare."}
-{"key":"[\"sin ti\",\"sans toi\"]","batch":20,"family":"sentence","output":"Je ne veux pas y aller sans toi."}
-{"key":"[\"de mí\",\"de moi\"]","batch":20,"family":"sentence","output":"Que sais-tu de moi ?"}
-{"key":"[\"en ti\",\"en toi\"]","batch":20,"family":"sentence","output":"J’ai confiance en toi."}
-{"key":"[\"a mí\",\"à moi (pour insister)\"]","batch":20,"family":"sentence","output":"Moi, j’aime la salsa."}
-{"key":"[\"a ti\",\"à toi (pour insister)\"]","batch":20,"family":"sentence","output":"Et toi, qu’est-ce que tu aimes ?"}
-{"key":"[\"me lo\",\"me le (un message)\"]","batch":20,"family":"sentence","output":"Le message ? Tu me le renvoies ?"}
+{"key":"[\"conmigo\",\"avec moi\"]","batch":20,"family":"sentence","output":"Tu peux compter sur moi."}
+{"key":"[\"contigo\",\"avec toi\"]","batch":20,"family":"sentence","output":"Je veux te parler un instant."}
+{"key":"[\"sin ti\",\"sans toi\"]","batch":20,"family":"sentence","output":"On ne commence pas sans toi."}
+{"key":"[\"de mí\",\"de moi\"]","batch":20,"family":"sentence","output":"Mes amis parlent de moi."}
+{"key":"[\"en ti\",\"en toi\"]","batch":20,"family":"sentence","output":"Mon équipe croit en toi."}
+{"key":"[\"a mí\",\"à moi (pour insister)\"]","batch":20,"family":"sentence","output":"C’est à moi de payer aujourd’hui."}
+{"key":"[\"a ti\",\"à toi (pour insister)\"]","batch":20,"family":"sentence","output":"C’est à toi de cuisiner ?"}
+{"key":"[\"me lo\",\"me le (un message)\"]","batch":20,"family":"sentence","output":"Le message ? Ana me l’a lu."}
 {"key":"[\"te la\",\"te la (une photo)\"]","batch":20,"family":"sentence","output":"La photo ? Je te l’envoie maintenant."}
-{"key":"[\"se lo\",\"le lui (un livre)\"]","batch":20,"family":"sentence","output":"Le livre ? Je le prête à Ana."}
-{"key":"[\"se las\",\"les lui (des fleurs)\"]","batch":20,"family":"sentence","output":"Les fleurs ? Je les apporte à ma mère."}
-{"key":"[\"nos las\",\"nous les (des clés)\"]","batch":20,"family":"sentence","output":"Les clés ? Tu nous les laisses ici ?"}
-{"key":"[\"rojo\",\"rouge\"]","batch":20,"family":"sentence","output":"Je porte les chaussures rouges."}
-{"key":"[\"azul\",\"bleu\"]","batch":20,"family":"sentence","output":"Je porte les chaussures bleues."}
-{"key":"[\"negro\",\"noir\"]","batch":20,"family":"sentence","output":"Je porte les chaussures noires."}
-{"key":"[\"blanco\",\"blanc\"]","batch":20,"family":"sentence","output":"Je porte les chaussures blanches."}
-{"key":"[\"verde\",\"vert\"]","batch":20,"family":"sentence","output":"Je porte les chaussures vertes."}
-{"key":"[\"amarillo\",\"jaune\"]","batch":20,"family":"sentence","output":"Je porte les chaussures jaunes."}
+{"key":"[\"se lo\",\"le lui (un livre)\"]","batch":20,"family":"sentence","output":"Le livre de mon frère ? Je le lui rends aujourd’hui."}
+{"key":"[\"se las\",\"les lui (des fleurs)\"]","batch":20,"family":"sentence","output":"Les fleurs pour Ana ? Je les lui donne demain."}
+{"key":"[\"nos las\",\"nous les (des clés)\"]","batch":20,"family":"sentence","output":"Les clés ? Le propriétaire nous les a données hier."}
+{"key":"[\"rojo\",\"rouge\"]","batch":20,"family":"sentence","output":"Combien coûte la montre rouge ?"}
+{"key":"[\"azul\",\"bleu\"]","batch":20,"family":"sentence","output":"Combien coûte la montre bleue ?"}
+{"key":"[\"negro\",\"noir\"]","batch":20,"family":"sentence","output":"Combien coûte la montre noire ?"}
+{"key":"[\"blanco\",\"blanc\"]","batch":20,"family":"sentence","output":"Combien coûte la montre blanche ?"}
+{"key":"[\"verde\",\"vert\"]","batch":20,"family":"sentence","output":"Combien coûte la montre verte ?"}
+{"key":"[\"amarillo\",\"jaune\"]","batch":20,"family":"sentence","output":"Combien coûte la montre jaune ?"}
 {"key":"[\"gris\",\"gris\"]","batch":20,"family":"sentence","output":"Je cherche une casquette grise."}
-{"key":"[\"anaranjado\",\"orange\"]","batch":20,"family":"sentence","output":"Je porte les chaussures orange."}
-{"key":"[\"rosado\",\"rose\"]","batch":20,"family":"sentence","output":"Je porte les chaussures roses."}
-{"key":"[\"morado\",\"violet\"]","batch":20,"family":"sentence","output":"Je porte les chaussures violettes."}
-{"key":"[\"marrón\",\"marron\"]","batch":20,"family":"sentence","output":"Je porte les chaussures marron."}
-{"key":"[\"dorado\",\"doré\"]","batch":20,"family":"sentence","output":"Je porte les chaussures dorées."}
-{"key":"[\"plateado\",\"argenté\"]","batch":20,"family":"sentence","output":"Je porte les chaussures argentées."}
+{"key":"[\"anaranjado\",\"orange\"]","batch":20,"family":"sentence","output":"Combien coûte la montre orange ?"}
+{"key":"[\"rosado\",\"rose\"]","batch":20,"family":"sentence","output":"Combien coûte la montre rose ?"}
+{"key":"[\"morado\",\"violet\"]","batch":20,"family":"sentence","output":"Combien coûte la montre violette ?"}
+{"key":"[\"marrón\",\"marron\"]","batch":20,"family":"sentence","output":"Combien coûte la montre marron ?"}
+{"key":"[\"dorado\",\"doré\"]","batch":20,"family":"sentence","output":"Combien coûte la montre dorée ?"}
+{"key":"[\"plateado\",\"argenté\"]","batch":20,"family":"sentence","output":"Combien coûte la montre argentée ?"}
 {"key":"[\"llamarse\",\"s’appeler\"]","batch":20,"family":"sentence","output":"Comment va s’appeler le bébé ?"}
 {"key":"[\"apellidarse\",\"avoir pour nom de famille\"]","batch":20,"family":"sentence","output":"Le bébé aura Pérez pour nom de famille."}
 {"key":"[\"casarse\",\"se marier\"]","batch":20,"family":"sentence","output":"Ils veulent se marier en juin."}
@@ -739,7 +739,7 @@
 {"key":"[\"serio\",\"sérieux\"]","batch":20,"family":"sentence","output":"Mon responsable a toujours l’air sérieux."}
 {"key":"[\"simpático\",\"sympathique\"]","batch":20,"family":"sentence","output":"Ton voisin est très sympathique."}
 {"key":"[\"sociable\",\"sociable\"]","batch":20,"family":"gap","output":"Complète en espagnol. Mi amiga es muy ___."}
-{"key":"[\"trabajador\",\"travailleur\"]","batch":20,"family":"sentence","output":"Mon frère est très travailleur."}
+{"key":"[\"trabajador\",\"travailleur\"]","batch":20,"family":"sentence","output":"Le nouvel employé est très travailleur."}
 {"key":"[\"tímido\",\"timide\"]","batch":20,"family":"sentence","output":"Je suis un peu timide au début."}
 {"key":"[\"agradable\",\"agréable\"]","batch":20,"family":"sentence","output":"On a passé un après-midi agréable."}
 {"key":"[\"amable\",\"gentil, aimable\"]","batch":20,"family":"sentence","output":"C’est très gentil de ta part."}
@@ -752,12 +752,12 @@
 {"key":"[\"encantar\",\"adorer\"]","batch":20,"family":"sentence","output":"Tu vas adorer cette chanson."}
 {"key":"[\"odiar\",\"détester\"]","batch":20,"family":"sentence","output":"Difficile de détester cet endroit."}
 {"key":"[\"el apellido\",\"le nom de famille\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le nom de famille."}
-{"key":"[\"el estado civil\",\"l’état civil (situation familiale)\"]","batch":20,"family":"sentence","output":"Pourquoi ont-ils besoin de connaître la situation familiale ?"}
+{"key":"[\"el estado civil\",\"l’état civil (situation familiale)\"]","batch":20,"family":"sentence","output":"Je dois indiquer ma situation familiale ici ?"}
 {"key":"[\"el adolescente\",\"l’adolescent\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’adolescent."}
 {"key":"[\"mayor\",\"plus âgé\"]","batch":20,"family":"sentence","output":"Mon frère est plus âgé que moi."}
 {"key":"[\"hijo único\",\"fils unique\"]","batch":20,"family":"sentence","output":"Je suis fils unique et je vis avec ma mère."}
 {"key":"[\"los gemelos\",\"les jumeaux\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime les jumeaux."}
-{"key":"[\"te presento a\",\"je te présente\"]","batch":20,"family":"sentence","output":"Ana, je te présente mon frère."}
+{"key":"[\"te presento a\",\"je te présente\"]","batch":20,"family":"sentence","output":"Maman, je te présente mon amie de Cali."}
 {"key":"[\"el exmarido\",\"l’ex-mari\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’ex-mari."}
 {"key":"[\"la fecha de nacimiento\",\"la date de naissance\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la date de naissance."}
 {"key":"[\"el segundo apellido\",\"le deuxième nom de famille\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le deuxième nom de famille."}
@@ -852,7 +852,7 @@
 {"key":"[\"pintar\",\"peindre\"]","batch":51,"family":"sentence","output":"Tu veux peindre un paysage ?"}
 {"key":"[\"el pintor\",\"le peintre\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le peintre."}
 {"key":"[\"la poesía\",\"la poésie\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la poésie."}
-{"key":"[\"interesante\",\"intéressant\"]","batch":51,"family":"sentence","output":"Le livre semble intéressant."}
+{"key":"[\"interesante\",\"intéressant\"]","batch":51,"family":"sentence","output":"Le documentaire sur la Colombie est très intéressant."}
 {"key":"[\"la música clásica\",\"la musique classique\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la musique classique."}
 {"key":"[\"el instrumento\",\"l’instrument\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’instrument."}
 {"key":"[\"la entrada del museo\",\"le billet du musée\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le billet du musée."}
@@ -955,7 +955,7 @@
 {"key":"[\"recoger\",\"aller chercher (un objet)\"]","batch":51,"family":"sentence","output":"Je dois aller chercher un colis."}
 {"key":"[\"sacar\",\"retirer (de l’argent)\"]","batch":51,"family":"reply","output":"¿Qué te gustaría hacer? J’ai envie de retirer de l’argent au distributeur."}
 {"key":"[\"valer\",\"valoir\"]","batch":51,"family":"sentence","output":"Combien peut valoir ce vélo ?"}
-{"key":"[\"medio kilo\",\"un demi-kilo\"]","batch":51,"family":"sentence","output":"Je voudrais un demi-kilo de café."}
+{"key":"[\"medio kilo\",\"un demi-kilo\"]","batch":51,"family":"sentence","output":"Combien coûte un demi-kilo ?"}
 {"key":"[\"la fruta\",\"les fruits (collectif)\"]","batch":51,"family":"sentence","output":"Les fruits sont sur la table."}
 {"key":"[\"la verdura\",\"les légumes (collectif)\"]","batch":51,"family":"sentence","output":"On va laver les légumes."}
 {"key":"[\"el plátano\",\"la banane plantain\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la banane plantain."}
@@ -993,7 +993,7 @@
 {"key":"[\"la caja\",\"la boîte\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la boîte."}
 {"key":"[\"la mermelada\",\"la confiture\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la confiture."}
 {"key":"[\"un litro de leche\",\"un litre de lait\"]","batch":51,"family":"sentence","output":"J’ai besoin d’un litre de lait pour le dessert."}
-{"key":"[\"la lista de compras\",\"la liste de courses\"]","batch":51,"family":"sentence","output":"Tu as la liste de courses ?"}
+{"key":"[\"la lista de compras\",\"la liste de courses\"]","batch":51,"family":"sentence","output":"Avant de partir, on fait la liste de courses."}
 {"key":"[\"el supermercado\",\"le supermarché\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le supermarché."}
 {"key":"[\"el IVA\",\"la TVA\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la TVA."}
 {"key":"[\"la carne de ternera\",\"la viande de veau\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la viande de veau."}
@@ -1287,24 +1287,24 @@
 {"key":"[\"presentar\",\"présenter\"]","batch":51,"family":"sentence","output":"Nous allons présenter le projet lundi."}
 {"key":"[\"proponer\",\"proposer (une idée)\"]","batch":51,"family":"reply","output":"¿Qué te gustaría hacer? J’ai envie de proposer une date pour la réunion."}
 {"key":"[\"realizar\",\"réaliser (une tâche)\"]","batch":51,"family":"sentence","output":"Nous allons réaliser un sondage."}
-{"key":"[\"mucho gusto\",\"enchanté\"]","batch":51,"family":"sentence","output":"Enchanté, moi c’est Dani."}
-{"key":"[\"¿Cómo te llamas?\",\"Comment tu t’appelles ?\"]","batch":51,"family":"sentence","output":"Moi c’est Ana. Comment tu t’appelles ?"}
-{"key":"[\"me llamo\",\"je m’appelle\"]","batch":51,"family":"sentence","output":"Salut, je m’appelle Luis."}
-{"key":"[\"igualmente\",\"moi de même\"]","batch":51,"family":"sentence","output":"Moi de même, quel plaisir de faire ta connaissance !"}
-{"key":"[\"es mi primera vez\",\"c’est ma première fois\"]","batch":51,"family":"sentence","output":"C’est ma première fois à Cali."}
-{"key":"[\"¿Vienes seguido?\",\"Tu viens souvent ?\"]","batch":51,"family":"sentence","output":"J’aime bien cet endroit. Tu viens souvent ?"}
-{"key":"[\"¿Qué te gusta hacer?\",\"Qu’est-ce que tu aimes faire ?\"]","batch":51,"family":"sentence","output":"Et toi, qu’est-ce que tu aimes faire ?"}
-{"key":"[\"me encanta bailar\",\"j’adore danser\"]","batch":51,"family":"sentence","output":"J’adore danser la salsa."}
-{"key":"[\"¿Bailamos?\",\"On danse ?\"]","batch":51,"family":"sentence","output":"Quelle bonne chanson ! On danse ?"}
-{"key":"[\"fue un gusto conocerte\",\"ça m’a fait plaisir de faire ta connaissance\"]","batch":51,"family":"sentence","output":"Ana, ça m’a fait plaisir de faire ta connaissance."}
-{"key":"[\"me tengo que ir\",\"je dois y aller\"]","batch":51,"family":"sentence","output":"Je dois y aller maintenant."}
-{"key":"[\"¡Nos vemos!\",\"À plus !\"]","batch":51,"family":"sentence","output":"À plus, Dani !"}
-{"key":"[\"me gustas\",\"tu me plais\"]","batch":51,"family":"sentence","output":"À vrai dire, tu me plais."}
-{"key":"[\"¿Te gustaría salir conmigo?\",\"Tu aimerais sortir avec moi ?\"]","batch":51,"family":"sentence","output":"Tu me plais. Tu aimerais sortir avec moi ?"}
-{"key":"[\"me encantaría\",\"ça me ferait très plaisir\"]","batch":51,"family":"sentence","output":"Oui, ça me ferait très plaisir !"}
-{"key":"[\"no, gracias\",\"non, merci\"]","batch":51,"family":"sentence","output":"Non, merci. Je préfère rentrer chez moi."}
-{"key":"[\"prefiero que seamos amigos\",\"je préfère qu’on reste amis\"]","batch":51,"family":"sentence","output":"Merci, mais je préfère qu’on reste amis."}
-{"key":"[\"lo entiendo\",\"je comprends\"]","batch":51,"family":"sentence","output":"Bien sûr, je comprends."}
+{"key":"[\"mucho gusto\",\"enchanté\"]","batch":51,"family":"sentence","output":"Bonjour, enchanté."}
+{"key":"[\"¿Cómo te llamas?\",\"Comment tu t’appelles ?\"]","batch":51,"family":"sentence","output":"Pardon, comment tu t’appelles ?"}
+{"key":"[\"me llamo\",\"je m’appelle\"]","batch":51,"family":"sentence","output":"Je m’appelle Ana, et toi ?"}
+{"key":"[\"igualmente\",\"moi de même\"]","batch":51,"family":"sentence","output":"Moi de même, merci."}
+{"key":"[\"es mi primera vez\",\"c’est ma première fois\"]","batch":51,"family":"sentence","output":"C’est ma première fois ici. Et toi ?"}
+{"key":"[\"¿Vienes seguido?\",\"Tu viens souvent ?\"]","batch":51,"family":"sentence","output":"Tu viens souvent danser ?"}
+{"key":"[\"¿Qué te gusta hacer?\",\"Qu’est-ce que tu aimes faire ?\"]","batch":51,"family":"sentence","output":"Qu’est-ce que tu aimes faire le dimanche ?"}
+{"key":"[\"me encanta bailar\",\"j’adore danser\"]","batch":51,"family":"sentence","output":"Moi aussi, j’adore danser."}
+{"key":"[\"¿Bailamos?\",\"On danse ?\"]","batch":51,"family":"sentence","output":"On danse une salsa ?"}
+{"key":"[\"fue un gusto conocerte\",\"ça m’a fait plaisir de faire ta connaissance\"]","batch":51,"family":"sentence","output":"Ça m’a fait plaisir de faire ta connaissance. À bientôt !"}
+{"key":"[\"me tengo que ir\",\"je dois y aller\"]","batch":51,"family":"sentence","output":"Je dois y aller, merci pour la danse !"}
+{"key":"[\"¡Nos vemos!\",\"À plus !\"]","batch":51,"family":"sentence","output":"Merci pour tout ! À plus !"}
+{"key":"[\"me gustas\",\"tu me plais\"]","batch":51,"family":"sentence","output":"Toi aussi, tu me plais."}
+{"key":"[\"¿Te gustaría salir conmigo?\",\"Tu aimerais sortir avec moi ?\"]","batch":51,"family":"sentence","output":"Tu aimerais sortir avec moi samedi ?"}
+{"key":"[\"me encantaría\",\"ça me ferait très plaisir\"]","batch":51,"family":"sentence","output":"Ça me ferait très plaisir de te revoir."}
+{"key":"[\"no, gracias\",\"non, merci\"]","batch":51,"family":"sentence","output":"Non, merci. Passe une bonne soirée."}
+{"key":"[\"prefiero que seamos amigos\",\"je préfère qu’on reste amis\"]","batch":51,"family":"sentence","output":"Je préfère qu’on reste amis. Ça te va ?"}
+{"key":"[\"lo entiendo\",\"je comprends\"]","batch":51,"family":"sentence","output":"Je comprends. Merci de me l’avoir dit."}
 {"key":"[\"la rodilla\",\"le genou\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le genou."}
 {"key":"[\"la pierna\",\"la jambe\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la jambe."}
 {"key":"[\"el pie\",\"le pied\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le pied."}
@@ -1420,14 +1420,14 @@
 {"key":"[\"claro\",\"bien sûr\"]","batch":51,"family":"sentence","output":"Bien sûr, je peux t’aider."}
 {"key":"[\"mal\",\"mal\"]","batch":51,"family":"gap","output":"Complète en espagnol. Creo que entendí ___."}
 {"key":"[\"el comentario\",\"le commentaire\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le commentaire."}
-{"key":"[\"quiero decir\",\"je veux dire\"]","batch":51,"family":"sentence","output":"Je veux dire qu’on peut changer la date."}
-{"key":"[\"o sea\",\"c’est-à-dire (à l’oral)\"]","batch":51,"family":"sentence","output":"On se voit demain, c’est-à-dire jeudi."}
-{"key":"[\"lo que pasa es que\",\"le problème, c’est que\"]","batch":51,"family":"sentence","output":"Le problème, c’est que j’ai perdu les clés."}
-{"key":"[\"cómo se dice\",\"comment dit-on\"]","batch":51,"family":"sentence","output":"Comment dit-on ça en espagnol ?"}
-{"key":"[\"qué significa\",\"que signifie\"]","batch":51,"family":"sentence","output":"Que signifie ce mot ?"}
-{"key":"[\"no me acuerdo\",\"je ne me souviens pas\"]","batch":51,"family":"sentence","output":"Je ne me souviens pas de son nom."}
-{"key":"[\"si entendí bien\",\"si j’ai bien compris\"]","batch":51,"family":"sentence","output":"Si j’ai bien compris, on part à six heures."}
-{"key":"[\"me explicas\",\"tu m’expliques\"]","batch":51,"family":"sentence","output":"Tu m’expliques la différence ?"}
+{"key":"[\"quiero decir\",\"je veux dire\"]","batch":51,"family":"sentence","output":"C’est ce que je veux dire."}
+{"key":"[\"o sea\",\"c’est-à-dire (à l’oral)\"]","batch":51,"family":"sentence","output":"J’arrive dans deux jours, c’est-à-dire vendredi."}
+{"key":"[\"lo que pasa es que\",\"le problème, c’est que\"]","batch":51,"family":"sentence","output":"Le problème, c’est que je n’ai pas de réseau."}
+{"key":"[\"cómo se dice\",\"comment dit-on\"]","batch":51,"family":"sentence","output":"Comment dit-on ça en Colombie ?"}
+{"key":"[\"qué significa\",\"que signifie\"]","batch":51,"family":"sentence","output":"Que signifie ce geste ?"}
+{"key":"[\"no me acuerdo\",\"je ne me souviens pas\"]","batch":51,"family":"sentence","output":"Je ne me souviens pas de la date."}
+{"key":"[\"si entendí bien\",\"si j’ai bien compris\"]","batch":51,"family":"sentence","output":"Si j’ai bien compris, tu paies l’entrée."}
+{"key":"[\"me explicas\",\"tu m’expliques\"]","batch":51,"family":"sentence","output":"Tu m’expliques comment ça marche ?"}
 {"key":"[\"falso\",\"faux\"]","batch":51,"family":"sentence","output":"Ce renseignement est faux."}
 {"key":"[\"el tipo\",\"le type (sorte)\"]","batch":51,"family":"sentence","output":"Le type de musique dépend du public."}
 {"key":"[\"comunicar\",\"communiquer (une nouvelle)\"]","batch":51,"family":"sentence","output":"Je dois communiquer le changement au groupe."}
@@ -1467,17 +1467,17 @@
 {"key":"[\"la excursión\",\"l’excursion\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’excursion."}
 {"key":"[\"la recepción\",\"la réception\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la réception."}
 {"key":"[\"la estancia\",\"le séjour\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le séjour."}
-{"key":"[\"una habitación doble\",\"une chambre double\"]","batch":51,"family":"sentence","output":"Vous avez une chambre double pour cette nuit ?"}
-{"key":"[\"una habitación individual\",\"une chambre simple\"]","batch":51,"family":"sentence","output":"Je cherche une chambre simple avec salle de bain."}
-{"key":"[\"ida y vuelta\",\"aller-retour\"]","batch":51,"family":"sentence","output":"Combien coûte le voyage aller-retour ?"}
+{"key":"[\"una habitación doble\",\"une chambre double\"]","batch":51,"family":"sentence","output":"J’ai réservé une chambre double avec vue sur la mer."}
+{"key":"[\"una habitación individual\",\"une chambre simple\"]","batch":51,"family":"sentence","output":"Y a-t-il une chambre simple avec climatisation ?"}
+{"key":"[\"ida y vuelta\",\"aller-retour\"]","batch":51,"family":"sentence","output":"J’ai acheté un billet aller-retour pour Santa Marta."}
 {"key":"[\"el barco\",\"le bateau\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le bateau."}
 {"key":"[\"el seguro de viaje\",\"l’assurance voyage\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’assurance voyage."}
 {"key":"[\"la moto\",\"la moto\"]","batch":51,"family":"gap","output":"Complète en espagnol. Dejé ___ en el garaje."}
 {"key":"[\"la agencia de viajes\",\"l’agence de voyages\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’agence de voyages."}
-{"key":"[\"la estación de autobuses\",\"la gare routière\"]","batch":51,"family":"sentence","output":"Est-ce que la gare routière est loin ?"}
-{"key":"[\"la licencia de conducir\",\"le permis de conduire (Colombie)\"]","batch":51,"family":"sentence","output":"Puis-je utiliser le permis de conduire de mon pays ?"}
+{"key":"[\"la estación de autobuses\",\"la gare routière\"]","batch":51,"family":"sentence","output":"Je t’attends à la sortie de la gare routière."}
+{"key":"[\"la licencia de conducir\",\"le permis de conduire (Colombie)\"]","batch":51,"family":"sentence","output":"Pour louer une voiture, apporte ton permis de conduire."}
 {"key":"[\"el turismo\",\"le tourisme\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le tourisme."}
-{"key":"[\"reservar una mesa\",\"réserver une table\"]","batch":51,"family":"sentence","output":"Je voudrais réserver une table pour deux."}
+{"key":"[\"reservar una mesa\",\"réserver une table\"]","batch":51,"family":"sentence","output":"Je voudrais réserver une table pour dimanche midi."}
 {"key":"[\"la oficina de turismo\",\"l’office de tourisme\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’office de tourisme."}
 {"key":"[\"la pensión completa\",\"la pension complète\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la pension complète."}
 {"key":"[\"consultar un mapa\",\"consulter une carte\"]","batch":51,"family":"sentence","output":"Avant de partir, on va consulter une carte."}
@@ -1536,15 +1536,15 @@
 {"key":"[\"la ruta larga\",\"l’itinéraire long\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’itinéraire long."}
 {"key":"[\"el cruce\",\"le croisement\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le croisement."}
 {"key":"[\"la señal\",\"le panneau indicateur\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le panneau indicateur."}
-{"key":"[\"el desvío\",\"le détour\"]","batch":51,"family":"sentence","output":"Où commence le détour ?"}
+{"key":"[\"el desvío\",\"le détour\"]","batch":51,"family":"sentence","output":"Combien de temps ça prend par le détour ?"}
 {"key":"[\"el mapa\",\"la carte géographique\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la carte géographique."}
 {"key":"[\"el pueblo\",\"le village\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le village."}
 {"key":"[\"el refugio\",\"le refuge\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le refuge."}
 {"key":"[\"la carretera\",\"la route\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la route."}
 {"key":"[\"la curva\",\"le virage\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le virage."}
-{"key":"[\"a la derecha\",\"à droite\"]","batch":51,"family":"sentence","output":"La cascade est à droite."}
-{"key":"[\"a la izquierda\",\"à gauche\"]","batch":51,"family":"sentence","output":"Suivez le chemin à gauche."}
-{"key":"[\"cruzar\",\"traverser\"]","batch":51,"family":"sentence","output":"Je peux traverser le pont ?"}
+{"key":"[\"a la derecha\",\"à droite\"]","batch":51,"family":"sentence","output":"Au croisement, tournez à droite."}
+{"key":"[\"a la izquierda\",\"à gauche\"]","batch":51,"family":"sentence","output":"Le refuge est à gauche du chemin."}
+{"key":"[\"cruzar\",\"traverser\"]","batch":51,"family":"sentence","output":"Pour arriver au village, il faut traverser la rivière."}
 {"key":"[\"el permiso\",\"l’autorisation\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’autorisation."}
 {"key":"[\"el apartamento\",\"l’appartement\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’appartement."}
 {"key":"[\"el propietario\",\"le propriétaire\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le propriétaire."}
@@ -1572,13 +1572,13 @@
 {"key":"[\"limpio\",\"propre\"]","batch":51,"family":"sentence","output":"La salle de bains est propre."}
 {"key":"[\"sucio\",\"sale\"]","batch":51,"family":"sentence","output":"Le sol est sale."}
 {"key":"[\"el alquiler\",\"le loyer\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le loyer."}
-{"key":"[\"alquilar un apartamento\",\"louer un appartement\"]","batch":51,"family":"sentence","output":"Je cherche à louer un appartement près du travail."}
+{"key":"[\"alquilar un apartamento\",\"louer un appartement\"]","batch":51,"family":"sentence","output":"Nous voulons louer un appartement pour six mois."}
 {"key":"[\"el dormitorio\",\"la chambre à coucher\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la chambre à coucher."}
-{"key":"[\"la sala\",\"le salon\"]","batch":51,"family":"sentence","output":"Le salon a un canapé."}
+{"key":"[\"la sala\",\"le salon\"]","batch":51,"family":"sentence","output":"J’ai laissé les clés dans le salon, à côté du canapé."}
 {"key":"[\"el aire acondicionado\",\"la climatisation\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la climatisation."}
 {"key":"[\"la calefacción\",\"le chauffage\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le chauffage."}
-{"key":"[\"amueblado\",\"meublé\"]","batch":51,"family":"sentence","output":"Je cherche un studio meublé."}
-{"key":"[\"céntrico\",\"central (bien situé)\"]","batch":51,"family":"sentence","output":"Je veux un appartement en centre-ville."}
+{"key":"[\"amueblado\",\"meublé\"]","batch":51,"family":"sentence","output":"L’appartement se loue meublé ?"}
+{"key":"[\"céntrico\",\"central (bien situé)\"]","batch":51,"family":"sentence","output":"L’appartement est en plein centre et il est lumineux."}
 {"key":"[\"la luz\",\"la lumière\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la lumière."}
 {"key":"[\"el gas\",\"le gaz\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le gaz."}
 {"key":"[\"sin amueblar\",\"non meublé\"]","batch":51,"family":"sentence","output":"L’appartement se loue non meublé."}
@@ -1672,10 +1672,10 @@
 {"key":"[\"el gobierno\",\"le gouvernement\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le gouvernement."}
 {"key":"[\"la política\",\"la politique\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la politique."}
 {"key":"[\"el ministro\",\"le ministre\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le ministre."}
-{"key":"[\"la alcaldía\",\"la mairie (Colombie)\"]","batch":51,"family":"sentence","output":"La mairie se trouve sur la place."}
+{"key":"[\"la alcaldía\",\"la mairie (Colombie)\"]","batch":51,"family":"sentence","output":"Je vais à la mairie demander une attestation."}
 {"key":"[\"la mezquita\",\"la mosquée\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la mosquée."}
 {"key":"[\"la sinagoga\",\"la synagogue\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la synagogue."}
-{"key":"[\"la Navidad\",\"Noël\"]","batch":51,"family":"sentence","output":"Nous passons Noël en famille."}
+{"key":"[\"la Navidad\",\"Noël\"]","batch":51,"family":"sentence","output":"Avec qui vas-tu passer Noël cette année ?"}
 {"key":"[\"el Ramadán\",\"le ramadan\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le ramadan."}
 {"key":"[\"el partido político\",\"le parti politique\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le parti politique."}
 {"key":"[\"la reencarnación\",\"la réincarnation\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la réincarnation."}
@@ -1731,12 +1731,12 @@
 {"key":"[\"el protagonista\",\"le personnage principal\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le personnage principal."}
 {"key":"[\"la imaginación\",\"l’imagination\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’imagination."}
 {"key":"[\"la realidad\",\"la réalité\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la réalité."}
-{"key":"[\"sin embargo\",\"cependant\"]","batch":51,"family":"sentence","output":"J’étais fatigué. Cependant, je suis sorti courir."}
-{"key":"[\"a pesar de\",\"malgré\"]","batch":51,"family":"sentence","output":"On est arrivés à l’heure malgré les embouteillages."}
-{"key":"[\"por eso\",\"c’est pour ça que\"]","batch":51,"family":"sentence","output":"J’ai raté le bus et c’est pour ça que je suis arrivé en retard."}
-{"key":"[\"así que\",\"du coup\"]","batch":51,"family":"sentence","output":"Il était tard, du coup on a commandé un taxi."}
-{"key":"[\"resulta que\",\"il se trouve que\"]","batch":51,"family":"sentence","output":"Il se trouve qu’on est voisins."}
-{"key":"[\"desde entonces\",\"depuis ce moment-là\"]","batch":51,"family":"sentence","output":"Depuis ce moment-là, je cours tous les jours."}
+{"key":"[\"sin embargo\",\"cependant\"]","batch":51,"family":"sentence","output":"Il pleuvait. Cependant, le match a continué."}
+{"key":"[\"a pesar de\",\"malgré\"]","batch":51,"family":"sentence","output":"Malgré la pluie, on est sortis."}
+{"key":"[\"por eso\",\"c’est pour ça que\"]","batch":51,"family":"sentence","output":"J’étais malade. C’est pour ça que je n’y suis pas allée."}
+{"key":"[\"así que\",\"du coup\"]","batch":51,"family":"sentence","output":"J’ai faim, du coup je vais cuisiner."}
+{"key":"[\"resulta que\",\"il se trouve que\"]","batch":51,"family":"sentence","output":"Il se trouve qu’elle aussi parle français."}
+{"key":"[\"desde entonces\",\"depuis ce moment-là\"]","batch":51,"family":"sentence","output":"Je ne l’ai pas vu depuis ce moment-là."}
 {"key":"[\"el fin\",\"la fin (terme d’une période)\"]","batch":51,"family":"gap","output":"Complète. Llegó ___ de las vacaciones."}
 {"key":"[\"el sueño\",\"le rêve (en dormant)\"]","batch":51,"family":"sentence","output":"Je me souviens du rêve de cette nuit."}
 {"key":"[\"acabar\",\"terminer (mener à terme)\"]","batch":51,"family":"reply","output":"¿Qué te gustaría hacer? J’ai envie de terminer le devoir avant de sortir."}
@@ -1756,37 +1756,37 @@
 {"key":"[\"cómo\",\"comment\"]","batch":51,"family":"sentence","output":"Comment aller à l’arrêt de bus ?"}
 {"key":"[\"cuánto\",\"combien (prix)\"]","batch":51,"family":"sentence","output":"Combien coûte le billet ?"}
 {"key":"[\"por qué\",\"pourquoi\"]","batch":51,"family":"sentence","output":"Pourquoi es-tu arrivé en retard ?"}
-{"key":"[\"cuántos\",\"combien de (masculin pluriel)\"]","batch":51,"family":"sentence","output":"On commande combien de cafés noirs ?"}
-{"key":"[\"cuántas\",\"combien de (féminin pluriel)\"]","batch":51,"family":"sentence","output":"Combien de séries te reste-t-il ?"}
-{"key":"[\"desde cuándo\",\"depuis quand\"]","batch":51,"family":"sentence","output":"Depuis quand habites-tu à Cali ?"}
-{"key":"[\"con quién\",\"avec qui\"]","batch":51,"family":"sentence","output":"Avec qui vas-tu au concert ?"}
-{"key":"[\"de quién\",\"à qui (propriétaire)\"]","batch":51,"family":"sentence","output":"À qui est ce sac à dos ?"}
-{"key":"[\"para qué\",\"dans quel but\"]","batch":51,"family":"sentence","output":"À quoi sert ce bouton ?"}
-{"key":"[\"por dónde\",\"par où (chemin)\"]","batch":51,"family":"sentence","output":"Par où entre-t-on dans le stade ?"}
-{"key":"[\"a quién\",\"à qui (destinataire d’un message)\"]","batch":51,"family":"sentence","output":"À qui est-ce que j’envoie la photo ?"}
-{"key":"[\"para quién\",\"pour qui\"]","batch":51,"family":"sentence","output":"Pour qui est ce cadeau ?"}
-{"key":"[\"hasta cuándo\",\"jusqu’à quand\"]","batch":51,"family":"sentence","output":"Jusqu’à quand restes-tu à Cali ?"}
-{"key":"[\"hasta dónde\",\"jusqu’où\"]","batch":51,"family":"sentence","output":"Jusqu’où va ce bus ?"}
-{"key":"[\"para cuándo\",\"pour quand\"]","batch":51,"family":"sentence","output":"Pour quand as-tu besoin du rapport ?"}
-{"key":"[\"quiénes\",\"qui (plusieurs personnes)\"]","batch":51,"family":"sentence","output":"Lesquels d’entre vous vont danser ce soir ?"}
-{"key":"[\"cuáles\",\"lesquels / lesquelles\"]","batch":51,"family":"sentence","output":"Lesquels de ces livres as-tu déjà lus ?"}
-{"key":"[\"con qué\",\"avec quoi\"]","batch":51,"family":"sentence","output":"Avec quoi est-ce que j’ouvre cette bouteille ?"}
-{"key":"[\"de qué\",\"de quoi (sujet de conversation)\"]","batch":51,"family":"sentence","output":"De quoi parliez-vous ?"}
-{"key":"[\"en qué\",\"à quoi (avec le verbe penser)\"]","batch":51,"family":"sentence","output":"À quoi penses-tu en ce moment ?"}
-{"key":"[\"qué tipo de\",\"quel type de\"]","batch":51,"family":"sentence","output":"Quel type de musique aimes-tu ?"}
-{"key":"[\"qué tan\",\"à quel point (degré)\"]","batch":51,"family":"sentence","output":"À quel point la montée est-elle difficile ?"}
-{"key":"[\"a cómo\",\"à combien (prix par unité)\"]","batch":51,"family":"sentence","output":"La livre de tomates est à combien ?"}
-{"key":"[\"la mochila\",\"le sac à dos\"]","batch":51,"family":"sentence","output":"J’ai de l’eau dans mon sac à dos."}
-{"key":"[\"¿Cuánto falta?\",\"Il reste combien de chemin ?\"]","batch":51,"family":"sentence","output":"Je vois déjà la rivière. Il reste combien de chemin ?"}
-{"key":"[\"¿Me puedo unir al grupo?\",\"Je peux me joindre au groupe ?\"]","batch":51,"family":"sentence","output":"Salut, je peux me joindre au groupe ?"}
-{"key":"[\"hay cupo\",\"il y a de la place\"]","batch":51,"family":"sentence","output":"Il y a encore de la place pour deux ?"}
-{"key":"[\"sin afán\",\"sans se presser\"]","batch":51,"family":"sentence","output":"On y va sans se presser, d’accord ?"}
-{"key":"[\"¿Paramos un momento?\",\"On s’arrête un instant ?\"]","batch":51,"family":"sentence","output":"J’ai soif. On s’arrête un instant ?"}
-{"key":"[\"de regreso\",\"sur le chemin du retour\"]","batch":51,"family":"sentence","output":"Sur le chemin du retour, on a vu un toucan."}
-{"key":"[\"vi un colibrí\",\"j’ai vu un colibri\"]","batch":51,"family":"sentence","output":"Dans la montée, j’ai vu un colibri."}
-{"key":"[\"¿Lo viste?\",\"Tu l’as vu ?\"]","batch":51,"family":"sentence","output":"Un singe ! Tu l’as vu ?"}
+{"key":"[\"cuántos\",\"combien de (masculin pluriel)\"]","batch":51,"family":"sentence","output":"Combien de kilomètres as-tu couru ?"}
+{"key":"[\"cuántas\",\"combien de (féminin pluriel)\"]","batch":51,"family":"sentence","output":"Combien de personnes viennent ?"}
+{"key":"[\"desde cuándo\",\"depuis quand\"]","batch":51,"family":"sentence","output":"Depuis quand vous connaissez-vous ?"}
+{"key":"[\"con quién\",\"avec qui\"]","batch":51,"family":"sentence","output":"Tu sais avec qui je peux parler ?"}
+{"key":"[\"de quién\",\"à qui (propriétaire)\"]","batch":51,"family":"sentence","output":"À qui sont ces clés ?"}
+{"key":"[\"para qué\",\"dans quel but\"]","batch":51,"family":"sentence","output":"Tu utilises cette application pour quoi faire ?"}
+{"key":"[\"por dónde\",\"par où (chemin)\"]","batch":51,"family":"sentence","output":"Tu sais par où passe le bus ?"}
+{"key":"[\"a quién\",\"à qui (destinataire d’un message)\"]","batch":51,"family":"sentence","output":"À qui as-tu écrit hier ?"}
+{"key":"[\"para quién\",\"pour qui\"]","batch":51,"family":"sentence","output":"Ils sont pour qui, les deux autres cafés noirs ?"}
+{"key":"[\"hasta cuándo\",\"jusqu’à quand\"]","batch":51,"family":"sentence","output":"Jusqu’à quand l’exposition est-elle ouverte ?"}
+{"key":"[\"hasta dónde\",\"jusqu’où\"]","batch":51,"family":"sentence","output":"Jusqu’où va-t-on marcher aujourd’hui ?"}
+{"key":"[\"para cuándo\",\"pour quand\"]","batch":51,"family":"sentence","output":"Le devoir est pour quand ?"}
+{"key":"[\"quiénes\",\"qui (plusieurs personnes)\"]","batch":51,"family":"sentence","output":"Tu sais déjà quelles personnes viennent demain ?"}
+{"key":"[\"cuáles\",\"lesquels / lesquelles\"]","batch":51,"family":"sentence","output":"Lesquelles de ces photos préfères-tu ?"}
+{"key":"[\"con qué\",\"avec quoi\"]","batch":51,"family":"sentence","output":"Avec quoi accompagnes-tu le poisson ?"}
+{"key":"[\"de qué\",\"de quoi (sujet de conversation)\"]","batch":51,"family":"sentence","output":"De quoi veux-tu parler aujourd’hui ?"}
+{"key":"[\"en qué\",\"à quoi (avec le verbe penser)\"]","batch":51,"family":"sentence","output":"À quoi penses-tu quand tu écoutes cette chanson ?"}
+{"key":"[\"qué tipo de\",\"quel type de\"]","batch":51,"family":"sentence","output":"Quel type de chambre cherchez-vous ?"}
+{"key":"[\"qué tan\",\"à quel point (degré)\"]","batch":51,"family":"sentence","output":"Le parc est à quelle distance ?"}
+{"key":"[\"a cómo\",\"à combien (prix par unité)\"]","batch":51,"family":"sentence","output":"Vous les vendez à combien, les mangues ?"}
+{"key":"[\"la mochila\",\"le sac à dos\"]","batch":51,"family":"sentence","output":"Combien pèse ton sac à dos ?"}
+{"key":"[\"¿Cuánto falta?\",\"Il reste combien de chemin ?\"]","batch":51,"family":"sentence","output":"Il reste combien de chemin jusqu’au belvédère ?"}
+{"key":"[\"¿Me puedo unir al grupo?\",\"Je peux me joindre au groupe ?\"]","batch":51,"family":"sentence","output":"Je vais à la rivière. Je peux me joindre au groupe ?"}
+{"key":"[\"hay cupo\",\"il y a de la place\"]","batch":51,"family":"sentence","output":"Oui, il y a de la place dans mon groupe."}
+{"key":"[\"sin afán\",\"sans se presser\"]","batch":51,"family":"sentence","output":"Je préfère monter sans me presser."}
+{"key":"[\"¿Paramos un momento?\",\"On s’arrête un instant ?\"]","batch":51,"family":"sentence","output":"On s’arrête un instant au bord de la rivière ?"}
+{"key":"[\"de regreso\",\"sur le chemin du retour\"]","batch":51,"family":"sentence","output":"On passe par la rivière sur le chemin du retour ?"}
+{"key":"[\"vi un colibrí\",\"j’ai vu un colibri\"]","batch":51,"family":"sentence","output":"J’ai vu un colibri près de la cascade !"}
+{"key":"[\"¿Lo viste?\",\"Tu l’as vu ?\"]","batch":51,"family":"sentence","output":"Le toucan est parti. Tu l’as vu ?"}
 {"key":"[\"las huellas\",\"les empreintes\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime les empreintes."}
-{"key":"[\"en esa rama\",\"sur cette branche-là\"]","batch":51,"family":"sentence","output":"Il y a un perroquet sur cette branche-là."}
+{"key":"[\"en esa rama\",\"sur cette branche-là\"]","batch":51,"family":"sentence","output":"Tu vois le colibri sur cette branche-là ?"}
 {"key":"[\"además\",\"en plus\"]","batch":51,"family":"sentence","output":"C’est pratique et en plus, ça coûte peu."}
 {"key":"[\"también\",\"aussi\"]","batch":51,"family":"sentence","output":"Moi aussi, je veux y aller."}
 {"key":"[\"tampoco\",\"non plus\"]","batch":51,"family":"sentence","output":"Moi non plus, je n’ai pas de voiture."}
@@ -1844,14 +1844,14 @@
 {"key":"[\"mucho\",\"beaucoup (intensité)\"]","batch":51,"family":"sentence","output":"J’aime beaucoup danser."}
 {"key":"[\"poco\",\"peu (degré)\"]","batch":51,"family":"sentence","output":"Je travaille peu le dimanche."}
 {"key":"[\"solo\",\"seulement\"]","batch":51,"family":"sentence","output":"Je veux seulement de l’eau."}
-{"key":"[\"estoy de acuerdo\",\"je suis d’accord\"]","batch":51,"family":"sentence","output":"Je suis d’accord avec toi."}
-{"key":"[\"me parece que\",\"il me semble que\"]","batch":51,"family":"sentence","output":"Il me semble qu’il va pleuvoir."}
-{"key":"[\"creo que\",\"je crois que\"]","batch":51,"family":"sentence","output":"Je crois qu’on peut y aller à pied."}
-{"key":"[\"depende de\",\"ça dépend de\"]","batch":51,"family":"sentence","output":"Ça dépend de l’heure."}
-{"key":"[\"en vez de\",\"au lieu de\"]","batch":51,"family":"sentence","output":"On prend le bus au lieu de marcher."}
-{"key":"[\"por mi parte\",\"pour ma part\"]","batch":51,"family":"sentence","output":"Pour ma part, je préfère attendre."}
-{"key":"[\"no me importa\",\"ça m’est égal\"]","batch":51,"family":"sentence","output":"Ça ne me dérange pas d’attendre un peu."}
-{"key":"[\"me da miedo\",\"ça me fait peur\"]","batch":51,"family":"sentence","output":"Voyager de nuit me fait peur."}
+{"key":"[\"estoy de acuerdo\",\"je suis d’accord\"]","batch":51,"family":"sentence","output":"Je suis d’accord avec le changement."}
+{"key":"[\"me parece que\",\"il me semble que\"]","batch":51,"family":"sentence","output":"Il me semble qu’on est en retard."}
+{"key":"[\"creo que\",\"je crois que\"]","batch":51,"family":"sentence","output":"Je crois que le musée est fermé."}
+{"key":"[\"depende de\",\"ça dépend de\"]","batch":51,"family":"sentence","output":"Ça dépend du prix."}
+{"key":"[\"en vez de\",\"au lieu de\"]","batch":51,"family":"sentence","output":"Tu veux du thé au lieu du café ?"}
+{"key":"[\"por mi parte\",\"pour ma part\"]","batch":51,"family":"sentence","output":"Pour ma part, je peux y aller demain."}
+{"key":"[\"no me importa\",\"ça m’est égal\"]","batch":51,"family":"sentence","output":"Ça m’est égal où on mange."}
+{"key":"[\"me da miedo\",\"ça me fait peur\"]","batch":51,"family":"sentence","output":"Traverser ce pont me fait peur."}
 {"key":"[\"general\",\"général\"]","batch":51,"family":"sentence","output":"C’est un problème général."}
 {"key":"[\"mismo\",\"même (identique)\"]","batch":51,"family":"sentence","output":"Nous avons le même problème."}
 {"key":"[\"seguro\",\"sûr, certain\"]","batch":51,"family":"sentence","output":"Tu es sûr de la date ?"}
@@ -1950,10 +1950,10 @@
 {"key":"[\"la herramienta\",\"l’outil\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’outil."}
 {"key":"[\"el producto\",\"le produit\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le produit."}
 {"key":"[\"la factura\",\"la facture\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la facture."}
-{"key":"[\"el currículum\",\"le CV\"]","batch":51,"family":"sentence","output":"J’ai envoyé mon CV hier."}
-{"key":"[\"jubilado\",\"retraité\"]","batch":51,"family":"sentence","output":"Mon père est retraité."}
-{"key":"[\"sin trabajo\",\"sans emploi\"]","batch":51,"family":"sentence","output":"Je suis sans emploi depuis deux mois."}
-{"key":"[\"¿A qué te dedicas?\",\"Tu fais quoi dans la vie ?\"]","batch":51,"family":"sentence","output":"Moi, j’étudie. Tu fais quoi dans la vie ?"}
+{"key":"[\"el currículum\",\"le CV\"]","batch":51,"family":"sentence","output":"Je viens d’envoyer mon CV à deux entreprises."}
+{"key":"[\"jubilado\",\"retraité\"]","batch":51,"family":"sentence","output":"Mon père est à la retraite depuis mars."}
+{"key":"[\"sin trabajo\",\"sans emploi\"]","batch":51,"family":"sentence","output":"Je suis sans emploi depuis janvier."}
+{"key":"[\"¿A qué te dedicas?\",\"Tu fais quoi dans la vie ?\"]","batch":51,"family":"sentence","output":"Et toi, tu fais quoi dans la vie ?"}
 {"key":"[\"la agenda\",\"l’agenda\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’agenda."}
 {"key":"[\"el maletín\",\"la mallette\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la mallette."}
 {"key":"[\"el socio\",\"l’associé\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’associé."}
@@ -2018,10 +2018,10 @@
 {"key":"[\"la separación\",\"la séparation\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la séparation."}
 {"key":"[\"el divorcio\",\"le divorce\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le divorce."}
 {"key":"[\"el dueño\",\"le propriétaire (qui possède)\"]","batch":51,"family":"sentence","output":"Le propriétaire du café est mon voisin."}
-{"key":"[\"me alegra\",\"ça me fait plaisir de\"]","batch":51,"family":"sentence","output":"Ça me fait plaisir de te revoir."}
-{"key":"[\"me cae bien\",\"je le trouve sympa\"]","batch":51,"family":"sentence","output":"Je trouve ton frère sympa."}
-{"key":"[\"nos llevamos bien\",\"on s’entend bien\"]","batch":51,"family":"sentence","output":"Ma sœur et moi, on s’entend bien."}
-{"key":"[\"hace tiempo que\",\"ça fait longtemps que\"]","batch":51,"family":"sentence","output":"Ça fait longtemps que je n’ai pas vu Ana."}
+{"key":"[\"me alegra\",\"ça me fait plaisir de\"]","batch":51,"family":"sentence","output":"Ça me fait plaisir d’avoir de tes nouvelles."}
+{"key":"[\"me cae bien\",\"je le trouve sympa\"]","batch":51,"family":"sentence","output":"Je trouve ton voisin sympa."}
+{"key":"[\"nos llevamos bien\",\"on s’entend bien\"]","batch":51,"family":"sentence","output":"On s’entend bien depuis le premier jour."}
+{"key":"[\"hace tiempo que\",\"ça fait longtemps que\"]","batch":51,"family":"sentence","output":"Ça fait longtemps qu’on est amis."}
 {"key":"[\"la suerte\",\"la chance\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la chance."}
 {"key":"[\"cansar\",\"fatiguer quelqu’un\"]","batch":51,"family":"sentence","output":"Je ne veux pas fatiguer les enfants."}
 {"key":"[\"casar\",\"marier deux personnes\"]","batch":51,"family":"sentence","output":"La juge va marier mes amis."}
@@ -2035,51 +2035,51 @@
 {"key":"[\"sentar\",\"faire asseoir\"]","batch":51,"family":"reply","output":"¿Qué te gustaría hacer? J’ai envie de faire asseoir l’enfant à côté de moi."}
 {"key":"[\"sorprender\",\"surprendre\"]","batch":51,"family":"sentence","output":"Nous allons surprendre Ana."}
 {"key":"[\"culpabilizar\",\"blâmer (rejeter la faute sur quelqu’un)\"]","batch":51,"family":"sentence","output":"Je ne veux blâmer personne pour cette erreur."}
-{"key":"[\"vivir solo\",\"vivre seul (au masculin)\"]","batch":51,"family":"sentence","output":"Tu préfères vivre seul ?"}
-{"key":"[\"cero\",\"zéro\"]","batch":51,"family":"sentence","output":"Mon numéro finit par zéro."}
-{"key":"[\"uno\",\"un\"]","batch":51,"family":"sentence","output":"Tu en veux un ?"}
-{"key":"[\"dos\",\"deux\"]","batch":51,"family":"sentence","output":"On fait deux séries ?"}
-{"key":"[\"tres\",\"trois\"]","batch":51,"family":"sentence","output":"Une table pour trois, s’il vous plaît."}
-{"key":"[\"cuatro\",\"quatre\"]","batch":51,"family":"sentence","output":"Il nous reste quatre pâtés de maisons à parcourir."}
-{"key":"[\"cinco\",\"cinq\"]","batch":51,"family":"sentence","output":"On commande cinq cafés noirs."}
-{"key":"[\"seis\",\"six\"]","batch":51,"family":"sentence","output":"On fait six séries ?"}
-{"key":"[\"siete\",\"sept\"]","batch":51,"family":"sentence","output":"Une table pour sept, s’il vous plaît."}
-{"key":"[\"ocho\",\"huit\"]","batch":51,"family":"sentence","output":"Il nous reste huit pâtés de maisons à parcourir."}
-{"key":"[\"nueve\",\"neuf\"]","batch":51,"family":"sentence","output":"On commande neuf cafés noirs."}
-{"key":"[\"diez\",\"dix\"]","batch":51,"family":"sentence","output":"On fait dix séries ?"}
-{"key":"[\"once\",\"onze\"]","batch":51,"family":"sentence","output":"Tu peux faire onze répétitions ?"}
-{"key":"[\"doce\",\"douze\"]","batch":51,"family":"sentence","output":"Le bus prend douze minutes."}
-{"key":"[\"trece\",\"treize\"]","batch":51,"family":"sentence","output":"On est treize dans le groupe."}
-{"key":"[\"catorce\",\"quatorze\"]","batch":51,"family":"sentence","output":"Aujourd’hui, j’ai couru quatorze kilomètres."}
-{"key":"[\"quince\",\"quinze\"]","batch":51,"family":"sentence","output":"Tu peux faire quinze répétitions ?"}
-{"key":"[\"dieciséis\",\"seize\"]","batch":51,"family":"sentence","output":"Le bus prend seize minutes."}
-{"key":"[\"diecisiete\",\"dix-sept\"]","batch":51,"family":"sentence","output":"On est dix-sept dans le groupe."}
-{"key":"[\"dieciocho\",\"dix-huit\"]","batch":51,"family":"sentence","output":"Aujourd’hui, j’ai couru dix-huit kilomètres."}
-{"key":"[\"diecinueve\",\"dix-neuf\"]","batch":51,"family":"sentence","output":"Tu peux faire dix-neuf répétitions ?"}
-{"key":"[\"veinte\",\"vingt\"]","batch":51,"family":"sentence","output":"Le bus prend vingt minutes."}
-{"key":"[\"veintidós\",\"vingt-deux\"]","batch":51,"family":"sentence","output":"On est vingt-deux dans le groupe."}
-{"key":"[\"veintitrés\",\"vingt-trois\"]","batch":51,"family":"sentence","output":"Aujourd’hui, j’ai couru vingt-trois kilomètres."}
-{"key":"[\"veintiséis\",\"vingt-six\"]","batch":51,"family":"sentence","output":"Tu peux faire vingt-six répétitions ?"}
-{"key":"[\"veintiuno\",\"vingt et un\"]","batch":51,"family":"sentence","output":"On est combien ? On est vingt et un."}
-{"key":"[\"treinta\",\"trente\"]","batch":51,"family":"sentence","output":"Le cours dure trente minutes."}
-{"key":"[\"cuarenta\",\"quarante\"]","batch":51,"family":"sentence","output":"La salle a quarante chaises."}
-{"key":"[\"cincuenta\",\"cinquante\"]","batch":51,"family":"sentence","output":"Je me repose cinquante secondes entre les séries."}
-{"key":"[\"sesenta\",\"soixante\"]","batch":51,"family":"sentence","output":"Il nous reste soixante kilomètres en bus."}
-{"key":"[\"setenta\",\"soixante-dix\"]","batch":51,"family":"sentence","output":"Le cours dure soixante-dix minutes."}
-{"key":"[\"ochenta\",\"quatre-vingts\"]","batch":51,"family":"sentence","output":"La salle a quatre-vingts chaises."}
-{"key":"[\"noventa\",\"quatre-vingt-dix\"]","batch":51,"family":"sentence","output":"Je me repose quatre-vingt-dix secondes entre les séries."}
-{"key":"[\"treinta y cinco\",\"trente-cinq\"]","batch":51,"family":"sentence","output":"J’ai trente-cinq ans."}
-{"key":"[\"cien\",\"cent\"]","batch":51,"family":"sentence","output":"Il reste cent mètres."}
-{"key":"[\"ciento veinte\",\"cent vingt\"]","batch":51,"family":"sentence","output":"On a parcouru cent vingt kilomètres à vélo."}
-{"key":"[\"mil\",\"mille\"]","batch":51,"family":"sentence","output":"Il me manque mille pesos."}
-{"key":"[\"dos mil\",\"deux mille\"]","batch":51,"family":"sentence","output":"Le pain coûte deux mille pesos."}
-{"key":"[\"cinco mil\",\"cinq mille\"]","batch":51,"family":"sentence","output":"Tu me prêtes cinq mille pesos ?"}
-{"key":"[\"diez mil\",\"dix mille\"]","batch":51,"family":"sentence","output":"Je paie avec un billet de dix mille pesos."}
-{"key":"[\"veinte mil\",\"vingt mille\"]","batch":51,"family":"sentence","output":"Ça fait vingt mille pesos en tout."}
-{"key":"[\"un par de\",\"une paire de\"]","batch":51,"family":"sentence","output":"Il me faut une paire de chaussures de sport."}
-{"key":"[\"la mitad de\",\"la moitié de\"]","batch":51,"family":"sentence","output":"Tu veux la moitié de mon arepa ?"}
-{"key":"[\"un poco de\",\"un peu de\"]","batch":51,"family":"sentence","output":"Tu me donnes un peu d’eau ?"}
-{"key":"[\"una más\",\"une de plus\"]","batch":51,"family":"sentence","output":"On en fait une de plus ?"}
+{"key":"[\"vivir solo\",\"vivre seul (au masculin)\"]","batch":51,"family":"sentence","output":"Mon frère préfère vivre seul."}
+{"key":"[\"cero\",\"zéro\"]","batch":51,"family":"sentence","output":"On va repartir de zéro."}
+{"key":"[\"uno\",\"un\"]","batch":51,"family":"sentence","output":"Il ne m’en reste qu’un."}
+{"key":"[\"dos\",\"deux\"]","batch":51,"family":"sentence","output":"Une table pour deux, s’il vous plaît."}
+{"key":"[\"tres\",\"trois\"]","batch":51,"family":"sentence","output":"Il nous reste trois pâtés de maisons à parcourir."}
+{"key":"[\"cuatro\",\"quatre\"]","batch":51,"family":"sentence","output":"On commande quatre cafés noirs."}
+{"key":"[\"cinco\",\"cinq\"]","batch":51,"family":"sentence","output":"On fait cinq séries ?"}
+{"key":"[\"seis\",\"six\"]","batch":51,"family":"sentence","output":"Une table pour six, s’il vous plaît."}
+{"key":"[\"siete\",\"sept\"]","batch":51,"family":"sentence","output":"Il nous reste sept pâtés de maisons à parcourir."}
+{"key":"[\"ocho\",\"huit\"]","batch":51,"family":"sentence","output":"On commande huit cafés noirs."}
+{"key":"[\"nueve\",\"neuf\"]","batch":51,"family":"sentence","output":"On fait neuf séries ?"}
+{"key":"[\"diez\",\"dix\"]","batch":51,"family":"sentence","output":"Une table pour dix, s’il vous plaît."}
+{"key":"[\"once\",\"onze\"]","batch":51,"family":"sentence","output":"Le bus prend onze minutes."}
+{"key":"[\"doce\",\"douze\"]","batch":51,"family":"sentence","output":"On est douze dans le groupe."}
+{"key":"[\"trece\",\"treize\"]","batch":51,"family":"sentence","output":"Aujourd’hui, j’ai couru treize kilomètres."}
+{"key":"[\"catorce\",\"quatorze\"]","batch":51,"family":"sentence","output":"Tu peux faire quatorze répétitions ?"}
+{"key":"[\"quince\",\"quinze\"]","batch":51,"family":"sentence","output":"Le bus prend quinze minutes."}
+{"key":"[\"dieciséis\",\"seize\"]","batch":51,"family":"sentence","output":"On est seize dans le groupe."}
+{"key":"[\"diecisiete\",\"dix-sept\"]","batch":51,"family":"sentence","output":"Aujourd’hui, j’ai couru dix-sept kilomètres."}
+{"key":"[\"dieciocho\",\"dix-huit\"]","batch":51,"family":"sentence","output":"Tu peux faire dix-huit répétitions ?"}
+{"key":"[\"diecinueve\",\"dix-neuf\"]","batch":51,"family":"sentence","output":"Le bus prend dix-neuf minutes."}
+{"key":"[\"veinte\",\"vingt\"]","batch":51,"family":"sentence","output":"On est vingt dans le groupe."}
+{"key":"[\"veintidós\",\"vingt-deux\"]","batch":51,"family":"sentence","output":"Aujourd’hui, j’ai couru vingt-deux kilomètres."}
+{"key":"[\"veintitrés\",\"vingt-trois\"]","batch":51,"family":"sentence","output":"Tu peux faire vingt-trois répétitions ?"}
+{"key":"[\"veintiséis\",\"vingt-six\"]","batch":51,"family":"sentence","output":"Le bus prend vingt-six minutes."}
+{"key":"[\"veintiuno\",\"vingt et un\"]","batch":51,"family":"sentence","output":"Ma sœur fête ses vingt et un ans aujourd’hui."}
+{"key":"[\"treinta\",\"trente\"]","batch":51,"family":"sentence","output":"La salle a trente chaises."}
+{"key":"[\"cuarenta\",\"quarante\"]","batch":51,"family":"sentence","output":"Je me repose quarante secondes entre les séries."}
+{"key":"[\"cincuenta\",\"cinquante\"]","batch":51,"family":"sentence","output":"Il nous reste cinquante kilomètres en bus."}
+{"key":"[\"sesenta\",\"soixante\"]","batch":51,"family":"sentence","output":"Le cours dure soixante minutes."}
+{"key":"[\"setenta\",\"soixante-dix\"]","batch":51,"family":"sentence","output":"La salle a soixante-dix chaises."}
+{"key":"[\"ochenta\",\"quatre-vingts\"]","batch":51,"family":"sentence","output":"Je me repose quatre-vingts secondes entre les séries."}
+{"key":"[\"noventa\",\"quatre-vingt-dix\"]","batch":51,"family":"sentence","output":"Il nous reste quatre-vingt-dix kilomètres en bus."}
+{"key":"[\"treinta y cinco\",\"trente-cinq\"]","batch":51,"family":"sentence","output":"Trente-cinq personnes arrivent."}
+{"key":"[\"cien\",\"cent\"]","batch":51,"family":"sentence","output":"Il y a cent personnes ?"}
+{"key":"[\"ciento veinte\",\"cent vingt\"]","batch":51,"family":"sentence","output":"Il y a cent vingt billets."}
+{"key":"[\"mil\",\"mille\"]","batch":51,"family":"sentence","output":"Tu as la monnaie sur mille pesos ?"}
+{"key":"[\"dos mil\",\"deux mille\"]","batch":51,"family":"sentence","output":"Je te dois deux mille pesos."}
+{"key":"[\"cinco mil\",\"cinq mille\"]","batch":51,"family":"sentence","output":"Le café noir coûte cinq mille pesos."}
+{"key":"[\"diez mil\",\"dix mille\"]","batch":51,"family":"sentence","output":"L’entrée coûte dix mille pesos."}
+{"key":"[\"veinte mil\",\"vingt mille\"]","batch":51,"family":"sentence","output":"Tu as un billet de vingt mille pesos ?"}
+{"key":"[\"un par de\",\"une paire de\"]","batch":51,"family":"sentence","output":"Tu as une paire de gants ?"}
+{"key":"[\"la mitad de\",\"la moitié de\"]","batch":51,"family":"sentence","output":"J’ai déjà fait la moitié des séries."}
+{"key":"[\"un poco de\",\"un peu de\"]","batch":51,"family":"sentence","output":"J’ai besoin d’un peu de temps."}
+{"key":"[\"una más\",\"une de plus\"]","batch":51,"family":"sentence","output":"J’en prends une de plus."}
 {"key":"cafe.tinto","batch":51,"family":"sentence","output":"Un café noir, s’il vous plaît."}
 {"key":"cafe.leche","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le lait."}
 {"key":"cafe.cuenta","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’addition."}
@@ -2093,8 +2093,8 @@
 {"key":"cafe.vaso","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le verre."}
 {"key":"cafe.arepa","batch":51,"family":"sentence","output":"Je voudrais une galette de maïs au fromage."}
 {"key":"cafe.pan","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le pain."}
-{"key":"[\"tengo hambre\",\"j’ai faim\"]","batch":51,"family":"sentence","output":"J’ai faim, on mange ici ?"}
-{"key":"[\"vegetariano\",\"végétarien\"]","batch":51,"family":"sentence","output":"Je suis végétarien, que me conseillez-vous ?"}
+{"key":"[\"tengo hambre\",\"j’ai faim\"]","batch":51,"family":"sentence","output":"Je n’ai pas encore mangé et j’ai faim."}
+{"key":"[\"vegetariano\",\"végétarien\"]","batch":51,"family":"sentence","output":"Mon père est végétarien et ne mange pas de poisson."}
 {"key":"[\"sin carne\",\"sans viande\"]","batch":51,"family":"sentence","output":"Vous pouvez préparer la soupe sans viande ?"}
 {"key":"[\"el plato del día\",\"le plat du jour\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le plat du jour."}
 {"key":"[\"el primer plato\",\"le premier plat\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le premier plat."}
@@ -2108,14 +2108,14 @@
 {"key":"[\"con gas\",\"gazeux, avec des bulles\"]","batch":51,"family":"sentence","output":"Pour moi, de l’eau gazeuse."}
 {"key":"[\"sin gas\",\"sans bulles\"]","batch":51,"family":"sentence","output":"Vous avez de l’eau plate ?"}
 {"key":"[\"sin hielo\",\"sans glaçons\"]","batch":51,"family":"sentence","output":"Le jus sans glaçons, s’il vous plaît."}
-{"key":"[\"sin alcohol\",\"sans alcool\"]","batch":51,"family":"sentence","output":"Quelles boissons sans alcool avez-vous ?"}
+{"key":"[\"sin alcohol\",\"sans alcool\"]","batch":51,"family":"sentence","output":"Je voudrais une boisson sans alcool pour mon ami."}
 {"key":"[\"la cerveza\",\"la bière\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la bière."}
 {"key":"[\"el vino tinto\",\"le vin rouge\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le vin rouge."}
 {"key":"[\"el vino blanco\",\"le vin blanc\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le vin blanc."}
 {"key":"[\"el té\",\"le thé\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le thé."}
 {"key":"[\"un café solo\",\"un café sans lait\"]","batch":51,"family":"sentence","output":"Je voudrais un café sans lait après le repas."}
 {"key":"[\"un cortado\",\"un café avec un peu de lait\"]","batch":51,"family":"sentence","output":"Vous m’apportez un café avec un peu de lait, s’il vous plaît ?"}
-{"key":"[\"un jugo de naranja\",\"un jus d’orange\"]","batch":51,"family":"sentence","output":"Je voudrais un jus d’orange sans sucre."}
+{"key":"[\"un jugo de naranja\",\"un jus d’orange\"]","batch":51,"family":"sentence","output":"Au petit déjeuner, je prends toujours un jus d’orange."}
 {"key":"[\"el helado\",\"la glace\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la glace."}
 {"key":"[\"la vainilla\",\"la vanille\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la vanille."}
 {"key":"[\"la torta\",\"le gâteau\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le gâteau."}
@@ -2147,15 +2147,15 @@
 {"key":"[\"la cuchara\",\"la cuillère\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la cuillère."}
 {"key":"[\"el mantel\",\"la nappe\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la nappe."}
 {"key":"[\"las especias\",\"les épices\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime les épices."}
-{"key":"[\"a la plancha\",\"à la plancha\"]","batch":51,"family":"sentence","output":"Je voudrais le poisson à la plancha."}
-{"key":"[\"para llevar\",\"à emporter\"]","batch":51,"family":"sentence","output":"Un café noir à emporter, s’il vous plaît."}
-{"key":"[\"qué lleva\",\"qu’y a-t-il dans (ingrédients)\"]","batch":51,"family":"sentence","output":"Qu’y a-t-il dans cette soupe ?"}
+{"key":"[\"a la plancha\",\"à la plancha\"]","batch":51,"family":"sentence","output":"Vous avez du poulet à la plancha ?"}
+{"key":"[\"para llevar\",\"à emporter\"]","batch":51,"family":"sentence","output":"Vous pouvez me l’emballer pour l’emporter ?"}
+{"key":"[\"qué lleva\",\"qu’y a-t-il dans (ingrédients)\"]","batch":51,"family":"sentence","output":"Qu’y a-t-il dans le jus vert ?"}
 {"key":"[\"la farmacia\",\"la pharmacie\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la pharmacie."}
-{"key":"[\"la droguería\",\"la pharmacie (en Colombie)\"]","batch":51,"family":"sentence","output":"En Colombie, j’ai acheté le médicament à la pharmacie."}
+{"key":"[\"la droguería\",\"la pharmacie (en Colombie)\"]","batch":51,"family":"sentence","output":"Il y a un distributeur près de la pharmacie ?"}
 {"key":"[\"el centro de salud\",\"le centre de santé\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le centre de santé."}
 {"key":"[\"el hospital\",\"l’hôpital\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’hôpital."}
-{"key":"[\"desde ayer\",\"depuis hier\"]","batch":51,"family":"sentence","output":"Je tousse depuis hier."}
-{"key":"[\"desde esta mañana\",\"depuis ce matin\"]","batch":51,"family":"sentence","output":"J’ai mal à la gorge depuis ce matin."}
+{"key":"[\"desde ayer\",\"depuis hier\"]","batch":51,"family":"sentence","output":"J’ai mal au poignet depuis hier."}
+{"key":"[\"desde esta mañana\",\"depuis ce matin\"]","batch":51,"family":"sentence","output":"J’ai de la fièvre depuis ce matin."}
 {"key":"[\"el médico\",\"le médecin\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le médecin."}
 {"key":"[\"la receta\",\"l’ordonnance médicale\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’ordonnance médicale."}
 {"key":"[\"el medicamento\",\"le médicament\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le médicament."}
@@ -2177,7 +2177,7 @@
 {"key":"[\"la aspirina\",\"l’aspirine\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’aspirine."}
 {"key":"[\"las gotas\",\"les gouttes (médicament)\"]","batch":51,"family":"sentence","output":"Je cherche les gouttes pour les yeux."}
 {"key":"[\"el doctor\",\"le docteur\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le docteur."}
-{"key":"[\"me duele\",\"j’ai mal à (une partie du corps)\"]","batch":51,"family":"sentence","output":"J’ai mal au dos."}
+{"key":"[\"me duele\",\"j’ai mal à (une partie du corps)\"]","batch":51,"family":"sentence","output":"J’ai mal à la gorge depuis hier."}
 {"key":"[\"el estado\",\"l’état (condition)\"]","batch":51,"family":"sentence","output":"Quel est l’état de santé d’Ana ?"}
 {"key":"[\"la salud\",\"la santé\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la santé."}
 {"key":"[\"el gimnasio\",\"la salle de sport\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la salle de sport."}
@@ -2256,7 +2256,7 @@
 {"key":"[\"internet\",\"Internet\"]","batch":57,"family":"gap","output":"Complète en espagnol. No tengo acceso a ___."}
 {"key":"[\"el archivo\",\"le fichier\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le fichier."}
 {"key":"[\"la pantalla\",\"l’écran\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’écran."}
-{"key":"[\"el computador\",\"l’ordinateur\"]","batch":57,"family":"sentence","output":"J’allume l’ordinateur le matin."}
+{"key":"[\"el computador\",\"l’ordinateur\"]","batch":57,"family":"sentence","output":"Au bureau, on utilise l’ordinateur pour lire les courriels."}
 {"key":"[\"el ordenador\",\"l’ordinateur (en Espagne)\"]","batch":57,"family":"recall","output":"Dis en espagnol « l’ordinateur (en Espagne) »."}
 {"key":"[\"el virus\",\"le virus informatique\"]","batch":57,"family":"gap","output":"Complète. ___ dañó un archivo."}
 {"key":"[\"la tecnología\",\"la technologie\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la technologie."}
@@ -2271,18 +2271,18 @@
 {"key":"[\"la publicidad\",\"la publicité\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la publicité."}
 {"key":"[\"el anuncio\",\"l’annonce publicitaire\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’annonce publicitaire."}
 {"key":"[\"los anuncios\",\"les petites annonces\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime les petites annonces."}
-{"key":"[\"la llamada\",\"l’appel (téléphonique)\"]","batch":57,"family":"sentence","output":"J’attends l’appel de ma sœur."}
+{"key":"[\"la llamada\",\"l’appel (téléphonique)\"]","batch":57,"family":"sentence","output":"J’ai reçu un appel de la clinique."}
 {"key":"[\"la arroba\",\"l’arobase\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’arobase."}
 {"key":"[\"la página web\",\"la page web\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la page web."}
-{"key":"[\"la nota\",\"la note (message)\"]","batch":57,"family":"sentence","output":"Lis la note que j’ai laissée sur la table."}
+{"key":"[\"la nota\",\"la note (message)\"]","batch":57,"family":"sentence","output":"Je t’ai laissé un mot sur le frigo."}
 {"key":"[\"el chat\",\"la discussion en ligne\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la discussion en ligne."}
-{"key":"[\"el portátil\",\"l’ordinateur portable\"]","batch":57,"family":"sentence","output":"J’utilise l’ordinateur portable pour étudier."}
+{"key":"[\"el portátil\",\"l’ordinateur portable\"]","batch":57,"family":"sentence","output":"Je peux envoyer un message électronique depuis ton ordinateur portable ?"}
 {"key":"[\"el teléfono fijo\",\"le téléphone fixe\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le téléphone fixe."}
 {"key":"[\"la televisión\",\"la télévision\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la télévision."}
 {"key":"[\"la revista\",\"le magazine\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le magazine."}
 {"key":"[\"el enlace\",\"le lien\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le lien."}
 {"key":"[\"el guion\",\"le trait d’union\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le trait d’union."}
-{"key":"[\"navegar por internet\",\"naviguer sur Internet\"]","batch":57,"family":"sentence","output":"J’utilise mon téléphone pour naviguer sur Internet."}
+{"key":"[\"navegar por internet\",\"naviguer sur Internet\"]","batch":57,"family":"sentence","output":"Dans le train, je peux naviguer gratuitement sur Internet."}
 {"key":"[\"el guion bajo\",\"le tiret du bas\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le tiret du bas."}
 {"key":"[\"el foro\",\"le forum\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le forum."}
 {"key":"[\"chatear\",\"discuter en ligne\"]","batch":57,"family":"sentence","output":"On peut discuter en ligne après le cours ?"}
@@ -2391,8 +2391,8 @@
 {"key":"[\"ducharse\",\"prendre une douche\"]","batch":63,"family":"sentence","output":"Il faut prendre une douche après la baignade."}
 {"key":"[\"levantarse\",\"se lever\"]","batch":63,"family":"sentence","output":"Luis a du mal à se lever tôt."}
 {"key":"[\"afeitarse\",\"se raser\"]","batch":63,"family":"sentence","output":"Mon frère va se raser."}
-{"key":"[\"lavarse\",\"se laver\"]","batch":63,"family":"sentence","output":"Il faut se laver les mains avant de manger."}
-{"key":"[\"peinarse\",\"se coiffer\"]","batch":63,"family":"sentence","output":"Il lui faut un peigne pour se coiffer."}
+{"key":"[\"lavarse\",\"se laver\"]","batch":63,"family":"sentence","output":"Ma fille sait déjà se laver le visage toute seule."}
+{"key":"[\"peinarse\",\"se coiffer\"]","batch":63,"family":"sentence","output":"Ma sœur met cinq minutes à se coiffer."}
 {"key":"[\"sentarse\",\"s’asseoir\"]","batch":63,"family":"sentence","output":"Vous pouvez vous asseoir ici."}
 {"key":"[\"bañarse\",\"prendre un bain\"]","batch":63,"family":"sentence","output":"Mon fils aime prendre un bain avant de dormir."}
 {"key":"[\"la ducha\",\"la douche\"]","batch":63,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la douche."}
@@ -2409,7 +2409,7 @@
 {"key":"[\"la gripe\",\"la grippe\"]","batch":63,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la grippe."}
 {"key":"[\"la alergia\",\"l’allergie\"]","batch":63,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’allergie."}
 {"key":"[\"la enfermedad\",\"la maladie\"]","batch":63,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la maladie."}
-{"key":"[\"me siento mal\",\"je me sens mal\"]","batch":63,"family":"sentence","output":"Aujourd’hui, je me sens mal et j’ai besoin de repos."}
+{"key":"[\"me siento mal\",\"je me sens mal\"]","batch":63,"family":"sentence","output":"Je me sens mal quand je voyage en bus."}
 {"key":"[\"la vida sana\",\"la vie saine\"]","batch":63,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la vie saine."}
 {"key":"[\"la medicina\",\"la médecine\"]","batch":63,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la médecine."}
 {"key":"[\"cepillarse los dientes\",\"se brosser les dents\"]","batch":63,"family":"sentence","output":"Il faut se brosser les dents avant de dormir."}
@@ -2517,4 +2517,4 @@
 {"key":"[\"observar\",\"observer\"]","batch":63,"family":"sentence","output":"D’ici, on peut observer les oiseaux."}
 {"key":"[\"rodear\",\"faire le tour de\"]","batch":63,"family":"sentence","output":"On peut faire le tour du lac à pied."}
 {"key":"[\"situar\",\"situer\"]","batch":63,"family":"sentence","output":"Tu peux situer Cali sur la carte ?"}
-{"key":"[\"el banco del parque\",\"le banc du parc\"]","batch":63,"family":"sentence","output":"Je t’attends sur le banc du parc."}
+{"key":"[\"el banco del parque\",\"le banc du parc\"]","batch":63,"family":"sentence","output":"Le banc du parc est à l’ombre."}

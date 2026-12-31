@@ -105,7 +105,10 @@ export function interpret(index,t,answer,help=[]){
   if(t.open){
     const keyed=t.fact||t.role
     const key=(t.fact?t.context:t.opening)+'|'+norm(answer)
-    const exact=keyed?index.get(key):undefined
+    const anchored=t.anchor===t.target&&t.fact?.noun&&t.cue.includes(t.fact.fr)
+    // Two senses can share an entire Spanish surface. A specific French
+    // intention resolves only the named one, never its neighbor.
+    const exact=anchored&&observe(t,answer).member>=0?t:keyed?index.get(key):undefined
     const invitation={skills:t.skills,target:t.target,context:t.context,surface:surface(t.models[0])}
     if(!keyed&&observe(t,answer).member>=0)return [{...t,invitation},observe(t,answer,help)]
     const reading=!exact?openReading(index.parts,t,answer):undefined
@@ -118,12 +121,18 @@ export function interpret(index,t,answer,help=[]){
     // Keep that use as supported without inventing a need for remediation.
     const full=help.includes('full')
     const o=reading?{...reading.observation,help:full?disclosed:help}:observe(match,answer,full?disclosed:help)
+    // A bare homonym in an unprompted or redirected reply cannot identify
+    // a vocabulary sense. Preserve exact agreement and request meaning.
+    const grounded=t.target===match.target&&t.anchor===t.target&&
+      t.cue.includes(match.fact?.fr)
+    const unbound=match.fact?.noun&&!grounded?[match.target]:undefined
+    if(unbound&&o.message==='met')o.message='unknown'
     if(full)o.fullModel=true
     if(full)for(const k of match.skills){
       if(!disclosed.includes(k)&&o.evidence[k]==='independent')o.evidence[k]='supported'
     }
     return [{...match,open:true,scope:t.scope,lane:t.lane,supplied:t.supplied,
-      invitation,
+      invitation,unbound,
       redirected:match.target!==t.target?t.target:undefined,
       exposed:[...t.exposed??[],...disclosed]},o]
   }

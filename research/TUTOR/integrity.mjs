@@ -157,3 +157,50 @@ for(const [es,example,translation] of [
   assert.equal(rejoin.opening,open.opening)
   assert.equal(rejoin.lane,'return')
 }
+
+for(const phrase of [
+  'A mí me gustan el perro... perdón, los perros.',
+  'Me gusta el perro. En realidad, me gustan el perro.',
+  'Me gusta la flor… digo, las flores.'
+]){
+  const e=answer(start(),open,1,phrase)
+  assert.deepEqual([e.credit,e.penalty],[[],[]])
+}
+{
+  const cards=[['la vela','la bougie'],['el sello','le timbre'],['el sello','le cachet (marque)']]
+    .map(([es,fr])=>({es,fr,key:fr,topics:['Collection']}))
+  const b=course(cards), idx=indexAnswers(b), s=start()
+  const row=b.byKey.get('le timbre')
+  const q=row.full[0]
+  const shift=b.byKey.get('la bougie').full[0]
+  for(const t of [shift,q]){
+    const [actual,o]=interpret(idx,{...t,open:true,cue:'Réponds avec tes mots.'},q.models[0])
+    const e=submit(s,actual,o,t.target,1)
+    assert.deepEqual(e.credit,['number'])
+    assert.equal(s.memory[q.target].hits,0)
+    assert.equal(next(b,reload(s),1).target,q.target)
+  }
+  const named=request(b,s,q.target,'transfer',10)
+  assert.ok(named.cue.includes('timbre'))
+  const [actual,o]=interpret(idx,named,named.models[0])
+  assert.ok(submit(s,actual,o,'named',10).credit.includes(q.target))
+}
+
+for(const text of ['El perro, el gato, la flor me gustan.','Me gustan la flor, el perro, el gato.']){
+  const e=answer(start(),open,1,text)
+  assert.deepEqual([e.credit,e.penalty],[[],[]])
+}
+{
+  const cards=['le ressort','le quai'].map(fr=>({es:'el muelle',fr,key:fr,topics:['Atelier']}))
+  const b=course(cards), idx=indexAnswers(b)
+  for(const c of cards){
+    const s=start()
+    const q=b.byKey.get('number').basic
+    submit(s,q,observe(q,q.models[0]),'seed',1)
+    const u=request(b,s,c.key,'transfer',9)
+    const [actual,o]=interpret(idx,u,'Me gusta el muelle.')
+    const e=submit(s,actual,o,'test',9)
+    assert.deepEqual(e.credit,[c.key,'number'])
+    assert.ok(!s.memory[cards.find(x=>x!==c).key])
+  }
+}

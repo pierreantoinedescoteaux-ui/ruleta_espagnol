@@ -18,6 +18,7 @@ function result(t,o={}){
     if(help.includes('full')||help.includes(k)||signal==='shown')shown.push(k)
     else if(o.uncertain||o.message==='changed'||o.basis==='inferred'&&!o.checked)pending.push([k,'probe'])
     else if(signal==='independent'&&t.supportedByModel)supported.push(k)
+    else if(signal==='independent'&&t.unbound?.includes(k))pending.push([k,'probe'])
     else if(signal==='independent')credit.push(k)
     else if(signal==='supported')supported.push(k)
     else if(signal==='miss')penalty.push(k)
@@ -105,9 +106,13 @@ function project(s,e){
     if(k&&e.format==='reply'&&!penalty.length&&!pending.length&&!credit.length&&
         !e.diagnostic?.length&&!e.supported?.length&&shown.length<e.skills.length){
       s.follow={kind:'clarify',key:target,context,object:e.object,other:e.other}
+    }else if(e.unbound?.includes(k)&&pending.some(([x])=>x===k)){
+      // The free exchange is over. Ask which meaning was intended;
+      // there was no failed goal to repeat.
+      s.follow={kind:'contrast',key:k}
     }else if(k&&e.format==='reply'){
       s.follow={kind:'contrast',key:k,goal:target,context,object:e.object,other:e.other,
-        invitation:e.invitation}
+        invitation:e.invitation,identity:e.identity}
     }else if(k&&e.new)s.follow={kind:'fade',key:k}
   }
 }
@@ -130,8 +135,8 @@ export function submit(s,t,o,id,day){
   const supportedByModel=o.fullModel||s.reveals?.[invitationId(t)]===day||undefined
   const production=['reply','sentence'].includes(t.format)
   const e={id,day,diagnostic,supportedByModel,redirected:t.redirected,recent:recent.length?recent:undefined,exposed:t.exposed,focusBefore:s.focus?structuredClone(s.focus):undefined,endFocus:s.focus?.targets.at(-1)===t.target,target:t.target,scope:t.scope??'guided',context:t.context,object:t.object,other:t.other,
-    format:t.format,production,lane:t.lane,
-    ...production?{surface:response(t,o),fresh:unseen(s,t,o),member:o.member,invitation:t.invitation}:{},
+    identity:t.identity,format:t.format,production,lane:t.lane,
+    ...production?{surface:response(t,o),fresh:unseen(s,t,o),member:o.member,invitation:t.invitation,unbound:t.unbound}:{},
     returnTo:t.returnTo,new:t.new,position:t.position,message:o.message,delay:o.delay,
     skills:t.skills,supplied,...result({...t,supplied,supportedByModel},o)}
   project(s,e)
@@ -192,7 +197,9 @@ export function revise(s,id,observation){
       later.pending=later.pending.filter(([k])=>!masked.includes(k))
       if(full&&later.invitation&&invitationId(later)===invitationId(event)){
         later.supportedByModel=true
-        later.supported=unique([...later.supported??[],...later.credit])
+        const bare=later.member>=0?later.pending.filter(([k])=>later.unbound?.includes(k)).map(([k])=>k):[]
+        later.supported=unique([...later.supported??[],...later.credit,...bare])
+        later.pending=later.pending.filter(([k])=>!bare.includes(k))
         later.credit=[]
       }
     }
@@ -259,8 +266,17 @@ export function request(bank,s,k,lane,day,{hard=false,soft=false,links}={}){
     const novel=candidates.filter(t=>!m.used.includes(t.context)&&unseen(s,t))
     let t=changed(novel.length?novel:candidates,m)
     if(!t.assisted&&lane!=='focus'&&(lane==='transfer'||t.open&&m.hits||t.fact&&m.productionDay!=null&&day-m.lastDay>=7)){
-      if(t.format==='reply')t={...t,open:true,
-        cue:(t.theme?'Thème · '+t.theme+'. ':'')+'Réponds avec tes mots.'}
+      if(t.registered){
+        // A short intended meaning is enough. Never discard the only
+        // disambiguator on an imported turn.
+        if(t.intention)t={...t,open:true,cue:t.intention}
+      }else if(t.format==='reply'){
+        const fr=t.fact?.noun&&t.fact.fr
+        const anchor=fr&&!bank.exposed(fr).includes(k)
+        t={...t,open:true,anchor:anchor?k:undefined,
+          cue:anchor?'Parle de ce sujet en espagnol · '+fr+'.':
+            (t.theme?'Thème · '+t.theme+'. ':'')+'Réponds avec tes mots.'}
+      }
     }
     return decorate(t,lane,'Réutilise ce que tu connais dans une situation.',extra)
   }
@@ -284,7 +300,7 @@ export function next(bank,s,day,options={}){
   const f=s.follow
   if(f&&byKey.has(f.key)){
     if(f.kind==='return'||f.kind==='clarify'){
-      const r=f.other?column(bank,f.key,f.other):byKey.get(f.key).full.find(t=>t.context===f.context&&t.object===f.object)
+      const r=f.other?column(bank,f.key,f.other):byKey.get(f.key).full.find(t=>t.context===f.context&&t.object===f.object&&(!f.identity||t.identity===f.identity))
       if(r&&f.kind==='clarify')return decorate(r,'return','Je ne peux pas vérifier cette réponse. Reformule ou passe.')
       if(r)return decorate(r,'return','Reprends la conversation.')
       // An open response can demonstrate agreement on a previously
@@ -296,7 +312,7 @@ export function next(bank,s,day,options={}){
       }
     }else{
       const q=request(bank,s,f.key,f.kind,day,options)
-      if(f.goal)q.returnTo={key:f.goal,context:f.context,object:f.object,other:f.other,invitation:f.invitation}
+      if(f.goal)q.returnTo={key:f.goal,context:f.context,object:f.object,other:f.other,invitation:f.invitation,identity:f.identity}
       return q
     }
   }
