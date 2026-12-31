@@ -15,7 +15,7 @@ for(const preference of ['first','last']){
     const stats={}
     for(const card of cards){
       const k=card.key
-      const r=stats[card.stage]??={cards:0,eligible:0,offered:0,elicited:0,changed:0,other:0,unknown:0,absent:0,unsupported:0}
+      const r=stats[card.stage]??={cards:0,eligible:0,offered:0,uttered:0,elicited:0,changed:0,other:0,unknown:0,absent:0,unsupported:0}
       r.cards++
       if(!bank.byKey.get(k)?.full.some(t=>t.fact?.noun))continue
       r.eligible++
@@ -33,6 +33,7 @@ for(const preference of ['first','last']){
       present(bank,s,q,12)
       const answer=speak({opening:q.opening,cue:q.cue})
       if(!answer){r.absent++;continue}
+      if(answer.endsWith(' '+card.es+'.'))r.uttered++
       const [actual,o]=interpret(index,q,answer)
       const e=submit(s,actual,o,'voice',12)
       if(e.credit.includes(k)){
