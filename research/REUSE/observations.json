@@ -1,0 +1,48 @@
+{
+  "boots": {
+    "wearable": true
+  },
+  "clerk": {
+    "wearable": false
+  },
+  "card": {
+    "food": null
+  },
+  "item": {
+    "buys_bread": false,
+    "buys_milk": true
+  },
+  "cut": {
+    "cuts_potatoes": true,
+    "cuts_kitchen": false
+  },
+  "ambiguous": {
+    "commits_to_one": false
+  },
+  "attached": {
+    "parts": [
+      "traer",
+      "me",
+      "las"
+    ]
+  },
+  "reflexive": {
+    "parts": [
+      "levantar",
+      "me"
+    ]
+  },
+  "indirect": {
+    "asserts_reflexive": false
+  },
+  "minutes": {
+    "es": "veintiún minutos"
+  },
+  "arepas": {
+    "es": "veintiuna arepas"
+  },
+  "new-role": {
+    "repairs_bike": true,
+    "repairs_workshop": false
+  }
+}

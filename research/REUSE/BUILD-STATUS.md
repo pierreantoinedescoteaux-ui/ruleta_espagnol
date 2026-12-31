@@ -49,3 +49,9 @@ bash research/REUSE/expand.sh 57 "$REUSE_DATA/b57-new"
 bash research/REUSE/expand.sh 63 "$REUSE_DATA/b63" "$REUSE_DATA/b57-new"
 ```
 Preserve those predictions, then assess unseen material. No 63 vocabulary seen, no per-scene edits or topic signals in discovery.
+
+## B at 63 · partial, before final repair
+
+eae244098b21d9963a65a73877d3cd1f7b431937. 196 new keys, 192 with neither exact surface seen. 18.333 s wall, 31.365 CPU, 1137868 KiB peak. Snapshot ef5d3057d42ee6f54e91ce39515d48761c3d14eafa95bfbb6531630c2e71758f, trace 74dc4da38d4a9c4ba5fce44576d355706042eec13e57c3442f1400f96ff99810. Independent agent labeled all 196 without outputs or topics. 96 role-matched drafts, 26 disagreements, 2 form blocks, 96 missing vs 190 trusted. Removing any earlier content stem left 50 keys, 18 matches and zero disagreements. 69/69 public roles and four rankings, but initial depth flagged unknown food status on a Spanish-only payment card, 1,865 structural candidates, four topics absent. *La crema / la crème* can be food or skin cream even in both languages. A context hint or clarification is necessary. *Ponerse* for application is not identical to dressing. Preserve original judgments and distinguish these uses.
+
+Next rerun `python3 -B research/scale/depth.py REUSE` after fixing short labels, address missing classes, ask a fresh blind reviewer to attack independent examples, repair and retest with new material. Keep both unseen runs separate from later regression measurements.
