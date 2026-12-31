@@ -2,6 +2,8 @@
 
 Build an offline tutor that keeps teaching new Spanish while adapting review, support and difficulty to what the learner demonstrates. Work backward from 2,520 entries across 63 topics and months of use. Prove that new content plugs in cheaply, progress stays honest and repeated Continue works across realistic learner histories.
 
+**First decision.** What would the tutor need to observe and remember to choose a useful next challenge for any learner, for months, while remaining cheap and responsive offline? Before choosing technology or running comparison tests, write your answer and work backward from the learner outcome through the necessary capabilities, biggest cost and riskiest assumption. Make those predictions falsifiable. Then build, test and revise them.
+
 **Before starting, read [the depth and exit checks](../scale/DEPTH.md) and [your regression cases](regressions.json).** The earlier report is a starting point. Run `python3 -B research/scale/depth.py TUTOR` before your final review.
 
 The hardest claim is that the next choice improves when evidence changes. Replay contrasting histories on identical content with and without support, spacing and transfer effects. Try to reverse the recommendation by changing assumptions about memory and challenge. Measure immediate repairs and delayed opportunities together. Require actual decisions on verbs, constructions and combined sentences deep in the curriculum. A larger simulation of an unchanged 32-noun script would miss the goal.
