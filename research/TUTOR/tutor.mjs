@@ -1,0 +1,193 @@
+// Pure request selection over a synthetic event projection. No transcripts or app writes.
+export function start(options={}){
+  return {v:1,options,log:[],seen:{},memory:Object.create(null),turn:0,bookmark:0,
+    scores:[],lastNew:-10,lastDue:0,lastRepair:0}
+}
+export function focus(s,targets,label='focus'){
+  s.focus={targets:[...new Set(targets)],label}
+}
+export function back(s){delete s.focus}
+const unique=a=>[...new Set(a)]
+function result(t,o={}){
+  const credit=[],penalty=[],pending=[],shown=[]
+  const help=[...t.supplied??[],...o.help??[]]
+  for(const k of unique(t.skills)){
+    const signal=o.evidence?.[k]
+    if(help.includes('full')||help.includes(k)||signal==='shown')shown.push(k)
+    else if(o.uncertain||o.message==='changed')pending.push([k,'probe'])
+    else if(signal==='independent')credit.push(k)
+    else if(signal==='miss')penalty.push(k)
+    else if(signal==='probe'||signal==='bypassed')pending.push([k,signal])
+  }
+  return {credit,penalty,pending,shown}
+}
+function project(s,e){
+  s.seen['#'+e.id]=true
+  s.log.push(e)
+  if(e.scope!=='guided'){
+    s.focus?.targets.shift()
+    if(e.endFocus){back(s);s.resume=true}
+  }else{
+    s.turn++
+    if(e.new||e.lane==='fade'){s.lastNew=s.turn;s.resume=false}
+    if(e.lane==='due')s.lastDue=s.turn
+    if(e.lane==='repair')s.lastRepair=s.turn
+    if(e.position!=null)s.bookmark=Math.max(s.bookmark,e.position+1)
+  }
+  const {target,day,context,credit,penalty,shown,pending}=e
+  for(const k of unique([target,...credit,...penalty,...shown,...pending.map(p=>p[0])])){
+    const m=s.memory[k]??={hits:0,misses:0,streak:0,attempts:0,used:[],due:day+1}
+    const hit=credit.includes(k), miss=penalty.includes(k), aided=shown.includes(k)
+    const issue=pending.find(p=>p[0]===k)?.[1]
+    if(aided)m.shownDay=day
+    if(hit){
+      const spaced=m.hitDay!=null&&day-m.hitDay>=7&&day-m.lastDay>=7
+      if(spaced&&e.production&&!m.used.includes(context)&&m.productionDay!=null)m.transfers=(m.transfers??0)+1
+      if(m.hitDay!==day){
+        m.dates=(m.dates??0)+1
+        m.hitDay=day
+        m.due=day+(e.delay??[2,7,14,30,60][Math.min(m.streak,4)])
+        m.streak++
+      }
+      if(e.production)m.productionDay=day
+      m.hits++
+      m.struggle=0
+      delete m.issue
+    }else if(miss||aided||issue||k===target){
+      if(miss){m.misses++;m.streak=0}
+      if(miss||aided)m.struggle=(m.struggle??0)+1
+      m.issue=miss?'miss':aided?'shown':issue??'probe'
+      m.due=Math.min(m.due,day+1)
+    }
+    if((hit||miss)&&e.scope==='guided'&&k===target&&e.format==='recall'){
+      s.scores.push(+hit)
+      if(s.scores.length>12)s.scores.shift()
+    }
+    m.attempts++
+    m.lastDay=day
+    m.lastTurn=s.turn
+    m.lastContext=context
+    if(!m.used.includes(context))m.used.push(context)
+  }
+  if(e.scope!=='guided')return
+  delete s.follow
+  // A bounded detour. Rejoin even if the contrast itself required a hint.
+  if(e.returnTo)s.follow={kind:'return',...e.returnTo}
+  else if(e.lane!=='return'){
+    const k=penalty[0]??pending[0]?.[0]??shown[0]??(!credit.length?target:null)
+    if(k&&e.format==='reply'){
+      s.follow={kind:'contrast',key:k,goal:target,context,object:e.object}
+    }else if(k&&e.new)s.follow={kind:'fade',key:k}
+  }
+}
+export function submit(s,t,o,id,day){
+  if(!t||!id||s.seen['#'+id]||!Number.isSafeInteger(day)||day<0||day<(s.log.at(-1)?.day??0))return
+  if(s.focus&&s.focus.targets[0]!==t.target)return
+  // Mask any same-day echo. A later corrected interpretation cannot remove help.
+  const supplied=unique([...(t.supplied??[]),...(o.help??[]),
+    ...t.skills.filter(k=>s.memory[k]?.shownDay===day)])
+  const e={id,day,endFocus:s.focus?.targets.length===1,target:t.target,scope:t.scope??'guided',context:t.context,object:t.object,
+    format:t.format,production:['reply','sentence'].includes(t.format),lane:t.lane,
+    returnTo:t.returnTo,new:t.new,position:t.position,message:o.message,delay:o.delay,
+    skills:t.skills,supplied,...result({...t,supplied},o)}
+  project(s,e)
+  return e
+}
+export function restore(json){
+  const raw=JSON.parse(json)
+  if(raw.v!==1||!Array.isArray(raw.log))throw Error('Version de profil inconnue')
+  const s=start(raw.options)
+  for(const e of raw.log)if(!s.seen['#'+e.id])project(s,e)
+  s.focus=raw.focus
+  return s
+}
+export const save=s=>JSON.stringify({v:s.v,options:s.options,log:s.log,focus:s.focus})
+export function revise(s,id,observation){
+  const raw=JSON.parse(save(s))
+  const i=raw.log.findIndex(e=>e.id===id)
+  if(i<0)return s
+  if(observation)Object.assign(raw.log[i],result(raw.log[i],observation),{message:observation.message})
+  else raw.log.splice(i,1)
+  return restore(JSON.stringify(raw))
+}
+
+function decorate(t,lane,why,extra={}){
+  return {...t,lane,why,scope:'guided',new:false,help:[],...extra}
+}
+function changed(ts,m){
+  return ts.find(t=>!m.used.includes(t.context))??ts.find(t=>t.context!==m.lastContext)??ts[0]
+}
+export function request(bank,s,k,lane,day,{hard=false,soft=false,links}={}){
+  const row=bank.byKey.get(k)
+  if(!row)return
+  const {basic,gaps,full,tip}=row
+  const m=s.memory[k]??{attempts:0,used:[]}
+  const gap=changed(gaps,m)??basic
+  const teach=lane==='new'&&!m.attempts
+  if(teach){
+    const near=links?.get(k)
+    const related=near&&near!==k&&bank.byKey.has(near)&&s.memory[near]?.hits
+    return decorate(basic,lane,related?'Compare avec un acquis.':'Nouvelle étape du parcours.',
+      {new:true,model:[tip,basic.cue,basic.models[0],row.example].filter(Boolean).join(' · '),
+       bridge:related?near:undefined,supplied:[k],help:[k]})
+  }
+  const offer=m.struggle>=2&&s.options.help!=='off'
+  const extra=offer?{offer:tip}:{}
+  if(lane==='contrast'||soft){
+    const probe=m.issue==='probe'
+    return decorate(gap,lane,probe?'Précise le sens avant de conclure.':
+      m.issue==='bypassed'?'Message compris. Essaie la tournure.':'Isole la difficulté avec un autre exemple.',extra)
+  }
+  if(lane==='fade')return decorate(gap,lane,'Essaie sans le modèle.',extra)
+  const ready=t=>t.skills.every(x=>x===k||s.memory[x]?.hits)
+  const candidates=full.filter(ready)
+  const advanced=hard||lane==='transfer'||(m.hits&&(!m.issue||lane==='due'&&m.struggle<2))
+  if(advanced&&candidates.length){
+    const novel=candidates.filter(t=>!m.used.includes(t.context))
+    let t=changed(novel.length?novel:candidates,m)
+    if(lane==='transfer'||t.open&&m.hits||t.fact&&m.productionDay!=null&&day-m.lastDay>=7){
+      if(t.format==='reply')t={...t,open:true,cue:'Réponds librement. Donne une raison si possible.'}
+    }
+    return decorate(t,lane,'Réutilise ce que tu connais dans une situation.',extra)
+  }
+  const t=m.issue==='miss'||m.issue==='probe'||m.issue==='bypassed'||soft?gap:basic
+  return decorate(t,lane,m.issue?'Vérifie le point resté ouvert.':'Rappelle la réponse sans modèle.',extra)
+}
+
+export function next(bank,s,day,options={}){
+  const {byKey,path}=bank
+  if(s.focus){
+    const k=s.focus.targets[0]
+    const q=request(bank,s,k,'focus',day,options)
+    return q?{...q,scope:s.focus.label,why:'Révision choisie.'}:undefined
+  }
+  let i=s.bookmark
+  while(i<path.length&&(!byKey.has(path[i])||s.memory[path[i]]))i++
+  const fresh=()=>i<path.length?{...request(bank,s,path[i],'new',day,options),position:i}:undefined
+  if(s.resume&&i<path.length)return fresh()
+  const f=s.follow
+  if(f&&byKey.has(f.key)){
+    if(f.kind==='return'){
+      const r=byKey.get(f.key).full.find(t=>t.context===f.context&&t.object===f.object)
+      if(r)return decorate(r,'return','Reprends la conversation.')
+    }else{
+      const q=request(bank,s,f.key,f.kind,day,options)
+      if(f.goal)q.returnTo={key:f.goal,context:f.context,object:f.object}
+      return q
+    }
+  }
+  let due,repair
+  for(const k of Object.keys(s.memory)){
+    const m=s.memory[k]
+    if(!byKey.has(k)||m.lastDay===day)continue
+    if(m.due<=day&&(!due||m.due<s.memory[due].due))due=k
+    if(m.issue&&day-m.lastDay<=2&&(!repair||m.lastDay<s.memory[repair].lastDay))repair=k
+  }
+  const rate=s.scores.length>=10?s.scores.reduce((x,y)=>x+y,0)/s.scores.length:.7
+  const spacing=options.fixed?5:rate>.8?3:rate<.6?7:5
+  if(i<path.length&&(!due||s.turn-s.lastNew>=spacing-1))return fresh()
+  if(repair&&s.turn-s.lastRepair>=3&&s.turn-s.lastDue<3)
+    return request(bank,s,repair,'repair',day,options)
+  if(due)return request(bank,s,due,'due',day,options)
+  return fresh()
+}
