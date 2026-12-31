@@ -112,21 +112,24 @@ const screens = {
     if (r.status === 'unsure') return [bubble(t, false), mine, el('h2', { textContent: 'Là, je ne sais pas te lire' }),
       el('p', { textContent: (r.negative ? 'Ta phrase est à la forme négative, ou dit autre chose que prévu. ' : 'Ta phrase est peut-être bonne, mais je n’ai pas appris à la lire. ') + 'Rien n’est compté contre toi.' }),
       el('div', { className: 'push' }, go('Le dire autrement', () => { const d = text; to('ask'); s.draft = d; save(); draw(true); }), el('div', { className: 'row' }, go('Voir un exemple', giveUp, 'soft')))];
-    const values = Object.values(r.skills), missed = values.includes('miss');
-    const title = r.status === 'shown' ? 'Voici une façon de le dire' : missed ? `On te comprend. ${['', 'Un point', 'Deux points', 'Trois points', 'Quatre points'][values.filter(v => v === 'miss').length]} à reprendre.` : r.missing.length ? 'Bien parti !' : values.includes('other') ? 'Bien dit, autrement' : '¡Eso es!';
+    const values = Object.values(r.skills), missed = values.includes('miss') || !!r.also?.length;
+    const count = values.filter(v => v === 'miss').length + (r.also?.length ?? 0), unread = values.includes('unread');
+    const title = r.status === 'shown' ? 'Voici une façon de le dire' : missed ? `On te comprend. ${['', 'Un point', 'Deux points', 'Trois points', 'Quatre points', 'Cinq points'][count]} à reprendre.` : unread ? 'Il me reste un mot à comprendre' : r.missing.length ? 'Bien parti !' : values.includes('other') ? 'Bien dit, autrement' : '¡Eso es!';
     const rows = Object.entries(r.skills).map(([k, v]) => {
       const [said, right] = r.fixes[k] ?? [];
       const b = el('b'), small = el('small');
-      if (v === 'miss') { b.append(el('s', { textContent: said }), ' → ', right); small.textContent = skills[k].rule; }
+      if (v === 'miss') { b.append(...(said ? [el('s', { textContent: said }), ' → '] : []), right); small.textContent = (said ? '' : 'Il manque ce verbe. ') + skills[k].rule; }
+      else if (v === 'unread') { b.append(`«\u00a0${said}\u00a0» ?`); small.textContent = `Je ne sais pas juger ces mots ici. Une façon sûre : ${right}. Rien n’est compté.`; }
       else { b.textContent = skills[k].name; small.textContent = v === 'other' ? 'Pas utilisé ici. Ta façon marche aussi.' : { solo: 'Trouvé sans aide.', after: 'Juste, après la correction d’aujourd’hui.', model: 'Juste, avec le modèle du jour. À revoir sans.', help: 'Juste, avec l’indice.' }[p[k]]; }
-      return el('li', {}, icon(v === 'ok' ? 'ok' : v), el('div', {}, b, small));
+      return el('li', {}, icon(v === 'unread' ? 'help' : v), el('div', {}, b, small));
     });
+    for (const [said, right, why] of r.also ?? []) rows.push(el('li', {}, icon('miss'), el('div', {}, el('b', {}, el('s', { textContent: said }), ' → ', right), el('small', { textContent: why }))));
     const notes = [...new Set(r.notes)];
     if (r.missing.length) notes.push('Il manquait : ' + r.missing.join(', ') + '.');
     const same = text && text.toLowerCase().replace(/[^\p{L}]/gu, '') === t.model.toLowerCase().replace(/[^\p{L}]/gu, '');
     return [bubble(t, false), mine, el('h2', { textContent: title }), rows.length && el('ul', { className: 'got' }, ...rows),
       notes.length && el('p', { textContent: notes.join(' ') }),
-      !same && el('div', { className: 'model' }, el('span', { textContent: r.status === 'shown' ? 'Modèle' : missed || r.missing.length ? 'La phrase complète' : 'Une autre façon' }), el('p', { textContent: t.model, lang: 'es' })),
+      !same && el('div', { className: 'model' }, el('span', { textContent: r.status === 'shown' ? 'Modèle' : missed || unread || r.missing.length ? 'La phrase complète' : 'Une autre façon' }), el('p', { textContent: t.model, lang: 'es' })),
       r.status === 'shown' && el('p', { className: 'why', textContent: skills[t.tests[0]].rule }),
       t.because && el('p', { className: 'why', textContent: `Andrés a posé cette question exprès : «\u00a0${skills[t.because].name}\u00a0» n’était pas encore solide avec Camila.` }),
       go(detour(r, help, t, s.day) ? 'Un petit détour' : 'Continuer', after, 'go push')];

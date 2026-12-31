@@ -58,7 +58,79 @@ export function read(turn, text) {
     if (!new RegExp(`^(?:${source})$`).test(body)) continue;
     return { status: 'read', skills: Object.fromEntries(skills.map(k => [k, 'other'])), fixes: {}, notes: [], missing: [] };
   }
-  return { status: 'unsure', negative: /\b(no|nunca|tampoco)\b/.test(body), skills: {}, fixes: {}, notes: [], missing: [] };
+  const parts = bySkill(turn, body, all);
+  if (parts) accents(text, parts);
+  return parts ?? { status: 'unsure', negative: negative.test(body), skills: {}, fixes: {}, notes: [], missing: [] };
+}
+
+// ---- second reading, when no whole-sentence pattern fits. It judges each verb
+// and colour on its own, so one broken verb never hides the others.
+// unread: a word stands where the verb should be, and it is not one we know.
+const negative = /\b(no|nunca|tampoco|sin)\b/;
+const someoneElse = /\b(?:ella|camila|andres|tu|usted|(?:mi|tu) (?:mama|amiga|amigo|hermana|hermano)) (?:se|va|le|lo|la|las|tiene|quiere)\b/;
+const helper = /^(?:yo|me|te|se|las|los|la|lo|le|les|voy|va|vas|van|vamos|ir|a|he|ha|han|has|tengo|quiero|pienso|estoy|fui)$/;
+const small = /^(?:y|e|si|que|porque|por|pues|ya|es|muy|mas|mucho|muchisimo|muchos|muchas|tan|super|re|bastante|bien|tambien|entonces|manana|ayer|cuando|de|en|para|con|el|mi|mis|un|una|unas|unos|dos|estas|esas|ellas|ella|ellos|ay|claro)$/;
+const heads = {
+  ponerse: /^(?:pon|pus|pued?ner|lle?v(?!i)|us(?:ar|o|e|a)|vestir|vist[oe]$)/, gustar: /^(?:gust|encant|prefier|prefer)/, quedar: /^qued/,
+  pasado: /^(?:compr|habl)/, provocar: /^provoc/,
+};
+const near = { ponerse: /^(?:botas|guantes|chaqueta|gafas|lentes)$/, gustar: /^(?:mas|porque|jugos|canciones|rojas)$/, quedar: /^bien$/, pasado: /^ayer$/, provocar: /^empanadas$/ };
+const goodPut = new RegExp(`^(?:${PUT}|(?:pienso|quiero|voy a) (?:llevar|usar)|ponerme)$`);
+const weather = /^(?:ll[ou]+[ev]|lluv)/;
+const stem = w => w.replace(/(?:as|os|es|a|o|s)$/, '');
+
+function bySkill(turn, body, all) {
+  if (negative.test(body) || someoneElse.test(all)) return null;
+  if (!turn.whole) body = body.replace(/ que (?:las |los |la )?negr(?:as|os|a|o)$/, '');
+  const w = body.split(' '), model = clean(turn.model).split(' ');
+  const verbs = turn.rules.map(r => heads[r[0]]).filter(Boolean);
+  const isVerb = t => verbs.some(h => h.test(t));
+  const anchors = model.filter(t => (!small.test(t) || t === 'ayer') && !helper.test(t) && !isVerb(t) && !weather.test(t)).map(stem);
+  const known = t => small.test(t) || helper.test(t) || isVerb(t) || weather.test(t) || /^(?:frio|hace|haga|hacer|hacia)$/.test(t) || anchors.includes(stem(t)) || /^(?:botas|rojas|chaqueta|sol)$/.test(t);
+  const strange = w.map((t, i) => known(t) ? -1 : i).filter(i => i >= 0);
+  const found = anchors.filter(a => w.some(t => stem(t) === a)).length;
+  // Something else was said, or too little of this sentence is here.
+  if (strange.length > Math.max(1, w.length / 5) || (anchors.length && found < (turn.whole ? anchors.length / 2 : strange.length ? anchors.length : 0))) return null;
+  if (w.length < 2) return null;
+
+  const out = { status: 'read', loose: true, skills: {}, fixes: {}, notes: [], missing: [], also: [] };
+  for (const [skill, , ok, right0, other] of turn.rules) {
+    if (skill === 'color') {
+      const c = w.find(t => stem(t) === stem(right0));
+      if (c) { out.skills.color = c === right0 ? 'ok' : 'miss'; if (c !== right0) out.fixes.color = [c, right0]; }
+      continue;
+    }
+    const at = w.findIndex(t => heads[skill].test(t)), mark = w.findIndex(t => near[skill].test(t));
+    const around = i => { let a = i, b = i; while (a && helper.test(w[a - 1])) a--; while (b + 1 < w.length && (heads[skill].test(w[b + 1]) || /^(?:voy|me)$/.test(w[b + 1]))) b++; return [a, b]; };
+    let said = '', value = 'miss', right = right0;
+    if (at >= 0) {
+      const [a, b] = around(at);
+      said = w.slice(a, b + 1).join(' ').replace(/^(?:yo |las |los |la |lo )+/, '');
+      if (skill === 'pasado') said = said.replace(/^(?:me |le |les )/, '');
+      if (/encant/.test(said)) right = right.replace('gust', 'encant');
+      if (ok.test(said)) value = 'ok';
+      else if (skill === 'ponerse' ? (other.test(said) || said === 'ponerme' && !w.includes('yo') && !strange.includes(at - 1) && !/^(?:que|es)$/.test(w[at - 1])) && goodPut.test(said) : /^(?:prefiero|me (?:gust|encant|qued)a(?:ro|ba)n)$/.test(said) && (said === 'prefiero' || /n$/.test(right))) value = 'other';
+      // "debo ponerme", "había comprado": maybe right, so never call it wrong.
+      else if (strange.includes(a - 1) || (skill === 'ponerse' && a && /^(?:que|es)$/.test(w[a - 1])) || /^fui a |comprar(?:las|la)$/.test(said)) { value = 'unread'; said = `${w[a - 1]} ${said}`; }
+    } else {
+      if (mark < 0 || /\bde ayer\b/.test(body) && skill === 'pasado') continue;                      // that part of the message is absent
+      const odd = strange.find(i => Math.abs(i - mark) <= 3);
+      const aux = w.findIndex(t => t === 'voy');
+      if (odd !== undefined) { const [a] = around(odd); value = 'unread'; said = w.slice(a, odd + 1).join(' '); }
+      else if (skill === 'ponerse' && aux >= 0) { const [a] = around(aux); said = w.slice(a, aux + (w[aux + 1] === 'a' ? 2 : 1)).join(' '); }
+    }
+    out.skills[skill] = value;
+    if (value === 'miss' || value === 'unread') out.fixes[skill] = [said, right];
+  }
+  const rain = w.findIndex(t => weather.test(t));
+  if (rain >= 0 && turn.whole && !/^(?:llueve|lluvia)$/.test(w[rain]) && !/va a llover/.test(body)) out.also.push([/va|si/.test(w[rain - 1] ?? '') ? `${w[rain - 1] === 'va' ? 'si va' : 'si'} ${w[rain]}` : w[rain], 'si llueve', 'Après si, on garde le présent : si llueve.']);
+  const verbsSeen = Object.keys(out.skills).filter(k => k !== 'color');
+  if (!verbsSeen.length && !turn.rules.every(r => r[0] === 'color')) return null;
+  for (const [name, label] of turn.parts ?? []) {
+    const has = { cond: /\bsi\b|cuando/, rel: /compr|ayer/, why: /porque|por que|ya que|pues/, obj: /\b(?:las|los|la|lo) (?:he |ha )?compr|botas|chaqueta/, and: /qued|bien/ }[name];
+    if (has && !has.test(body)) out.missing.push(label);
+  }
+  return out;
 }
 
 // A missing written accent never costs a success. Show it once.

@@ -9,6 +9,7 @@ export const order = ['gustar', 'ponerse', 'quedar', 'pasado', 'color'];
 export function proof(turn, result, help, log = [], day) {
   const out = {};
   for (const [skill, value] of Object.entries(result.skills)) {
+    if (value === 'unread') continue;             // not understood: no evidence
     if (value === 'miss' || value === 'other') out[skill] = value;
     else out[skill] = help ? 'help' : turn.taught?.includes(skill) ? 'model' :
       log.some(e => e.day === day && ['miss', 'help'].includes(e.proof?.[skill])) ? 'after' : 'solo';
