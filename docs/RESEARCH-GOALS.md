@@ -1,0 +1,66 @@
+# Ruleta research goals
+
+**Start with COMPOSE.** It works alone. Add REUSE in a second chat to look for shortcuts. COURSE and TUTOR can also run independently. Run CONNECT only after the chosen results are accessible in one checkout. Each goal is a separate research assignment. The product direction stays the same across chats.
+
+Use the same starting commit in separate worktrees for simultaneous work. Give each chat the corresponding line below. One chat can work on one goal without any other chat running.
+
+```text
+Run COMPOSE in docs/RESEARCH-GOALS.md as your autonomous Goal. Follow the shared instructions and that section only.
+Run REUSE in docs/RESEARCH-GOALS.md as your autonomous Goal. Follow the shared instructions and that section only.
+Run COURSE in docs/RESEARCH-GOALS.md as your autonomous Goal. Follow the shared instructions and that section only.
+Run TUTOR in docs/RESEARCH-GOALS.md as your autonomous Goal. Follow the shared instructions and that section only.
+Run CONNECT in docs/RESEARCH-GOALS.md as your autonomous Goal. Follow the shared instructions and that section only.
+```
+
+## Shared instructions
+
+Teach new Spanish and help learners combine it with what they know to say something new. Focus on everyday Latin American Spanish, especially Colombia, for French speakers. Read AGENTS.md, docs/RESUME.md, the [north star](LEARNING-DESIGN.md#north-star), [work areas](ARCHITECTURE.md#independent-work-across-ruleta) and relevant parts of [the research record](ENGINE-RESEARCH.md). Use existing evidence and reproduce the baseline relevant to your goal. Keep the other decisions fixed. Use fixtures where another goal would supply an input. Work independently without waiting on other chats.
+
+- **Scope.** Work only under research/GOAL/ in your own checkout, replacing GOAL with your uppercase assignment. Keep working notes, new scripts, fixtures, results and REPORT.md there. Use temporary directories for downloads and installations. Use synthetic data and free, appropriately licensed sources. No production or shared handoff edits, real profiles, credentials, paid APIs, deployment, merging or pushing. Preserve other work. Commit your own research locally if possible and return a commit ID or a portable patch with the files.
+- **Do the work.** Start with a short plan and the observation that would change your mind. Reserve unseen cases before tuning. Produce working code, run it and inspect actual output. Checkpoint after the baseline, first comparison and revision. Save how to resume without this conversation. If blocked, use another permitted method and finish independent work.
+- **Challenge the first result.** Ask an independent reviewer when available to judge unlabeled examples and look for an overlooked failure. Otherwise use a separate blinded pass and disclose the limitation. Correct material failures and rerun regressions plus fresh cases. Stop expanding a weak approach when a decisive failure persists. Move to the strongest alternative. A well-supported decision to stop is useful.
+- **Handoff.** Provide one reproduction command, input versions, denominators, time and manual effort where measurable, examples of success and failure, remaining uncertainty, and a specific adopt, revise or stop decision. Report what is observed, simulated or still unknown. End with the strongest next experiment. A plan, a count of permutations or a green test suite alone is insufficient.
+
+Use a small JSON or JSONL example to show the boundary you own. When relevant, identify the goal, target skill, context, what was supplied, expected meaning, accepted alternatives, observed choices and next action. Reuse stable Ruleta identifiers where possible. Leave unknowns explicit. Avoid building a new framework just to exchange examples.
+
+## COMPOSE
+
+**Goal — Can we teach a transferable pattern in unfamiliar situations with materially less authoring and review effort?** This is the main overnight experiment. Build a runnable offline prototype with a single learner journey and a reproducible comparison. Use the [research protocol](ENGINE-RESEARCH.md#ready-to-use-research-goal) for guidance. Use a fixed course and simple scripted histories so this goal stands alone.
+
+1. Compare the current authored approach, retrieval and constrained generation on the same communicative intentions. Separately measure whether data sources can discover useful relationships, and whether the generator works with verified relationships. Then connect them. Include sources, licensing, rejected candidates, corrections and reviewer time in the comparison.
+2. Hold out a whole topic and a genuinely different construction. Prevent leakage from sibling vocabulary, near duplicates and alternate translations. Vary subjects, actions, time, agreement and context. Preserve unusual but grammatical choices. Test meaning and grammar separately. Include common verbs, pronominal forms, duration, expressions and a personally relevant activity. Check more than one exercise type.
+3. Build on the [GF results](ENGINE-RESEARCH.md#small-reuse-trials). The optional subject in *compro* is solved in the restricted prototype. Try required pronouns and legitimate alternatives such as *me voy a poner las botas* and *voy a ponerme las botas*. Test a reply that changes the intended meaning and a valid paraphrase that bypasses the target. Unsupported answers must remain uncertain.
+4. Show one new idea taught briefly, a targeted contrast, full French-to-Spanish production, a Spanish opening with a French reply cue, and a later changed situation. Replay Continue, focused practice and an exhausted pool. Verify the next round avoids cycling through the same two sentences. Demonstrate how a new relationship or exercise is added and measure the work.
+5. Deliver an inspectable demo, representative bilingual examples and a per-family comparison of accepted uses, false positives, false rejections, coverage and effort against baseline. Decide which pieces deserve integration, where authored material wins and what would falsify the recommendation. Do not claim actual learning from simulation.
+
+## REUSE
+
+**Goal — Find the most valuable existing functionality we can adopt intact.** Run a broad series of small executable comparisons. Begin with the [prior trials](ENGINE-RESEARCH.md#small-reuse-trials) and the [reuse audit](REUSE.md). Prioritize untested maintained projects for semantic relationships, bilingual realization, answer interpretation and dialogue. Consider scheduling if the strongest candidate covers it. Leave the main GF composition demonstration to COMPOSE.
+
+Aim to screen about a dozen credible candidates if available and execute the most promising across several capabilities. Let evidence determine depth. Run original components in isolation, test ordinary examples, valid alternatives, near misses and unsupported cases. For a near miss, try settings, documented extensions or a small adapter. Retest controls and unseen examples. Compare with existing Ruleta behavior. Preserve whole working subsystems whenever practical.
+
+Deliver runnable probes, a ranked adoption table and a working adapter or export for the strongest viable candidate. Distinguish inspected, installed, executed, adapted and integrated. Check licenses for code and data separately, offline suitability, maintenance, accuracy, footprint and review effort on a second use case. Identify work each candidate actually eliminates. Document why any tempting shortcut failed.
+
+## COURSE
+
+**Goal — Determine what to teach and in what order so learners can accomplish useful things sooner.** Keep exercise difficulty, history and generator availability fixed. Reproduce the [placement baseline](CURRICULUM-PLACEMENT.md#comparing-curricula). Check the actual data paths before assigning new levels. Compare the existing order, CEFR and Instituto Cervantes guidance, frequency by part of speech and a combined progression that accounts for prerequisites and reuse.
+
+Use licensed film, TV and spoken sources where feasible, with regional and sense ambiguity checks. Inspect *ir*, *hacer*, *oír*, *afeitarse*, frequent short words, expressions and a running interest. Separate a predictable shared course from personal priority. Compare equal study budgets on held-out everyday intentions, missed prerequisites, useful new vocabulary, topic breadth and missing evidence. Do not infer proficiency from placement.
+
+Deliver a reproducible ranking comparison, proposed early milestones leading toward A1–B2 communicative goals, concrete before-and-after lessons and a separate personal-interest example. Report which changes are robust to different weights, where human judgment matters and where available evidence is inadequate.
+
+## TUTOR
+
+**Goal — Make Continue keep teaching over time while respecting deliberate practice.** Use a fixed course and reviewed tasks. Simulate several weeks of choices for a beginner, a fast learner, a learner with recurring mistakes, someone returning after a break and a learner explicitly reviewing a chosen topic. Compare current behavior, direct evidence alone and bounded suggestions from related knowledge. Isolate pacing, support and exercise choice in separate comparisons.
+
+Test delayed retrieval, hints, valid paraphrases, ambiguous errors, missing pronouns, repeated successes on the same example and a learner who knows one related form but lacks another. Probe likely gaps without awarding unobserved mastery. Use 60–80% as a rough hypothesis about sustained independent challenge. Never manufacture errors to hit it. Check that successful learners reach new targets, struggling learners receive support and focused review returns to the path when complete.
+
+Deliver runnable replays with decisions and reasons, starvation and repetition checks, saved credit through reload and undo, and concrete examples where each policy fails. Assess behavior separately from human learning. Recommend the smallest policy change that survives the comparisons.
+
+## CONNECT
+
+**Goal — Decide what the evidence supports building next.** Start after completed reports and their code are available locally. Locate the branches, artifacts or supplied patches. Record which results are available. Use temporary worktrees or isolated copies to rerun the strongest experiments without changing their source branches. Missing reports remain unknown. Never invent their findings.
+
+Reconcile incompatible assumptions. Connect the best supported components in one experimental offline journey. Test a named unit from the calendar, one-tap Continue, focused verbs, a different context after a delay, Back, saved drafts, correct credit, a depleted pool and a second round. Show the resulting learner experience on a phone-sized viewport alongside the existing flow. If a component is unavailable use a labeled fixture and limit claims accordingly.
+
+Deliver a reproducible demonstration, a short decision memo and a phased integration proposal with rollback points, unresolved risks, learner-visible UI implications and a fair future validation with consenting learners. Keep independent UI defects visible. Leave deployment and migrations for a separate authorization.

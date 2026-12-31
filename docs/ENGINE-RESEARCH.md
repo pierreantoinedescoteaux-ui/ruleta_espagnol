@@ -205,6 +205,8 @@ node scripts/study-transfer.mjs /tmp/ruleta-es-fr.zip --inspect
 
 ## Ready-to-use research Goal
 
+For one overnight run or parallel chats, use the [independent Goal prompts](RESEARCH-GOALS.md). COMPOSE is the standalone starting point. The protocol below describes the broader study.
+
 > Follow the [research order](ARCHITECTURE.md#research-order). Hold other inputs fixed when testing data, composition, assessment, pacing or task difficulty. Keep course ranking a separate comparison. Reconnect the parts in one journey. Start with the [confirmed direction](LEARNING-DESIGN.md#north-star) and [relationship discovery comparison](#next-comparison). Test [new learning, transfer and deliberate review](#comparison-cases) over repeated [Continue](LEARNING-DESIGN.md#what-continue-means) decisions on a stable path with adaptive pacing. Run the [extension test](#extending-the-engine) and [evaluate working upstream components](#working-with-open-source). Determine whether Ruleta can make verified, varied French-to-Spanish production substantially cheaper to author and better targeted across the curriculum. Read this brief and R268–277. Compare alternatives on unseen material, including a new topic and a genuinely new construction. Deliver a reproducible benchmark, an offline prototype using synthetic profiles, inspected successes and failures, a cost table, a reasoned decision and the resulting curriculum and UI changes. A justified decision to stop or narrow scope is a valid result. Do not change production, use private data, spend money, import unlicensed content or migrate scores.
 
 ### How to run it
