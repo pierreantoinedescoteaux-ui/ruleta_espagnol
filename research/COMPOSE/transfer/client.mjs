@@ -57,7 +57,11 @@ function render(){
   }else{
     if(t.opening)append('card','blockquote',t.opening,'es')
     append('card','h1',t.fr||t.body)
-    if(t.referent?.length)append('card','small','À propos de ton choix précédent')
+    if(t.referent?.length){
+      const sense=Object.values(courseData.dictionary).flat().find(x=>x.key===t.referent[0])
+      if(sense)append('card','small','Ton choix · '+sense.fr)
+    }
+    if(t.usage)append('card','small',t.usage)
     if(t.gap)append('card','p',t.gap,'es')
     if(s.help.length)$('model').textContent=t.es
     if(done){
@@ -66,7 +70,11 @@ function render(){
       const message=e.message==='met'?'Le sens est là.':e.message==='changed'?'Le message a changé.':'Lecture incertaine. Pas de pénalité.'
       append('feedback','p',message+' '+(e.help.length?'Avec aide. ':'' )+(issue?(explanations[issue]||'Essaie cette autre façon de le dire.'):''))
       if(e.message!=='met'||issue||!['free','mission'].includes(t.mode))append('feedback','p',t.es,'es')
-      if(e.message==='unknown')append('feedback','p','Compare ton idée avec cet exemple. Tu peux préciser ton intention dans la suite.')
+      if(e.message==='unknown')append('feedback','p','Compare ton idée avec cet exemple. Plusieurs réponses sont possibles.')
+      if(issue&&Object.values(e.evidence).includes('independent')){
+        const ok=Object.entries(e.evidence).filter(([,v])=>v==='independent').map(([k])=>({color:'l’accord de la couleur',pronoun:'le pronom',number:'l’accord de gustar',plan:'le projet avec ir a'})[k]).filter(Boolean)
+        if(ok.length)append('feedback','p','Tu as bien utilisé '+ok.join(' et ')+'.')
+      }
       button('actions',s.focus&&s.cursors[s.focus]===courseData.focus[s.focus].length-1?'Reprendre le parcours':'Continuer',next,true)
     }else{
       const input=append('card','textarea','','es')
@@ -83,7 +91,7 @@ function render(){
       button('actions','Voir un exemple',()=>{s.help=['full'];render()})
     }
   }
-  const generated=t&&!paused?{cue:t.fr||t.body||'',opening:t.opening||'',model:t.es||t.model,context:t.context||t.title,
+  const generated=t&&!paused?{cue:t.fr||t.body||'',opening:t.opening||'',model:t.es||t.model,context:t.context||t.title,usage:t.usage||'',
     keys:t.keys||[],version:versionId,ref:mode+'|'+(t.es||t.title),gap:t.gap||'',slots:t.meaning||t.pool?.[0].meaning||{}}:null
   $('flag').hidden=!generated
   const existing=flags.find(f=>f.ref===generated?.ref)

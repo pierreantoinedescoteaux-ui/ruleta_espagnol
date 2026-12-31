@@ -1,3 +1,4 @@
+import {separate,referent} from './sense.mjs'
 import {controlledFr,needsArgument} from './predicate.mjs'
 import {purpose} from './extend.mjs'
 // Bilingual constituents. The decoder reads alternatives per span, never a list
@@ -17,8 +18,8 @@ const genders = {
   'les vêtements':'m','les œufs':'m','les biscuits':'m'
 }
 export function features({es,fr,gender={}}) {
-  const clean = (fr.match(/comment dire « ([^»]+) »/u)?.[1]??fr)
-    .replace(/ \((?:Colombie|(?:en )?Espagne|pour stationner|téléphonique|message|presse écrite|adresse électronique)\)$/u,'')
+  const clean=separate({fr}).fr
+  if(/^(?:un poco más|una más$)/.test(es))return null
   if(es==='el piso exterior'||/ (?:de|à|a|en)$/.test(es)||/ (?:de|à|en)$| ou | et le /.test(clean))return null
   const sp = /^(el|la|los|las|un|una) (.+)$/u.exec(es)
   const fp = /^(le |la |les |un |une |l[’'])(.+)$/u.exec(clean)
@@ -85,9 +86,9 @@ export const situations = {
   class:['hay clase','on a cours'],market:['abre el mercado','le marché ouvre'],
   restaurant:['hay mesa','une table est libre'],weekend:['tengo tiempo el sábado','j’ai le temps samedi'],
   'after-work':['salgo temprano del trabajo','je sors tôt du travail'],cafe:['vamos al café','on va au café'],
-  interview:['me hacen una entrevista','on me pose des questions en entretien'],
+  interview:['confirman la entrevista','on confirme l’entretien'],
   call:['me llaman','on m’appelle'],team:['tenemos una reunión','on a une réunion'],
-  help:['necesitan ayuda','on a besoin d’aide'],letter:['me escriben','on m’écrit'],
+  help:['me lo piden','on me le demande'],letter:['me escriben','on m’écrit'],
   debate:['hay un debate','il y a un débat'],library:['voy a la biblioteca','je vais à la bibliothèque'],
   tour:['viene el guía','le guide vient']
 }
@@ -124,14 +125,17 @@ export function plan(who,act,climb=false) {
   return part('plan',es(people[who],climb),aller+' '+fr,marks,variants)
 }
 export function reference(n,who,bought) {
+  if(n.uninflected)return part('past','como acordamos ayer,','comme convenu hier,',{past:yes})
   if(!bought) return part('past','que mencionaste ayer','dont tu m’as parlé hier',{past:yes})
   const [,,b,,have]=people[who]
   return part('past','que '+b+' ayer','que '+have+' acheté'+(n.fg==='f'?'e':'')+(n.fp?'s':'')+' hier',
     {past:yes},[choice('que ayer '+b,{past:yes})])
 }
 export const motives={
+  available:['por fin tengo tiempo','j’ai enfin le temps'],
+  necessary:['tengo que hacerlo hoy','je dois le faire aujourd’hui'],
   curiosity:['quiero saber más','je veux en savoir plus'],
-  clarification:['tengo una duda','j’ai une question'],
+  clarification:['quiero aclarar una duda','je veux éclaircir un point'],
   prepare:['quiero prepararme','je veux me préparer'],
   help:['quiero ayudar','je veux aider'],
   interest:['me interesa el tema','le sujet m’intéresse'],
@@ -174,25 +178,28 @@ export function build(s) {
   const {item,role,context='rain',person='je',parts,colors=[],qty,action=role}=s
   const has=k=>parts.includes(k)
   const who=people[person]
-  if(!Array.isArray(parts)||!who || !item?.es || !item?.fr) return {skip:'missing actor or lexeme'}
-  const n=features(item), activity=role==='activity'
+  if(!Array.isArray(parts)||!Object.hasOwn(people,person)||!item?.es || !item?.fr) return {skip:'missing actor or lexeme'}
+  const nominal=['discuss','ask','write','research','mention'].includes(role)
+  const n=features(item) || (nominal?referent(item):null), activity=role==='activity'
   const [color,other]=colors
   const describe=has('description')||has('comparison'), compare=has('comparison'), like=has('preference')||compare
   const wantsAction=has('plan') || has('desire')
-  if(activity&&needsArgument(item))return {skip:'unresolved argument or gloss'}
+  const {fr:surface,usage}=separate(item)
+  if(n?.uninflected&&(like||describe||qty||!has('plan')||has('past')&&s.bought!==false))return {skip:'unresolved noun features'}
+  if(activity&&needsArgument({...item,fr:surface}))return {skip:'unresolved argument or gloss'}
   const verb=activity&&/^([a-zéíóúñ]+[aei]r)se( .+)?$/u.exec(item.es)
-  const predicate=activity?{...item,es:verb?verb[1]+who[0]+(verb[2]||''):item.es,fr:controlledFr(item.fr,person)}:null
+  const predicate=activity?{...item,es:verb?verb[1]+who[0]+(verb[2]||''):item.es,fr:controlledFr(surface,person)}:null
   const act=activity?[verb?verb[1]:item.es,predicate.fr,!!verb]:actions[action]
   if(parts.some(p=>!['description','comparison','preference','plan','desire','condition','past','reason','purpose'].includes(p)))return {skip:'unknown part'}
   if(activity&&(!wantsAction||like||describe||has('past'))||has('desire')&&(has('plan')||like||describe||has('past')))return {skip:'incompatible predicate'}
-  if(has('condition')&&!situations[context]) return {skip:'unknown condition'}
+  if(has('condition')&&!Object.hasOwn(situations,context)) return {skip:'unknown condition'}
   if(!activity&&!n) return {skip:'unparsed determiner or gloss'}
   const genderFree=c=>palette[c]&&palette[c][0]===palette[c][1]
   if((describe||compare)&&(!palette[color]||compare&&(!palette[other]||other===color)||
       !n?.fg&&(!genderFree(color)||compare&&(!n.fp||!genderFree(other))))) return {skip:'need distinct known colors and gender'}
-  if(has('past') && s.bought!==false && !n?.fg) return {skip:'unknown agreement for past'}
+  if(has('past') && s.bought!==false && (wantsAction||describe||like) && !n?.fg) return {skip:'unknown agreement for past'}
   if(qty && (!n?.sp||!n.fp||!qty.es||!qty.fr)) return {skip:'need plural and quantity'}
-  if(wantsAction&&!act) return {skip:'no action'}
+  if(wantsAction&&(!act||!activity&&!Object.hasOwn(actions,action))) return {skip:'no action'}
   const nodes=[], add=(...xs)=>nodes.push(...xs)
   const trigger=has('condition')?condition(context):null
   if(trigger&&!s.tail) add(trigger)
@@ -229,7 +236,7 @@ export function build(s) {
       if(compare) add(...comparison(n,other))
     } else {
       const why=s.motive?motives[s.motive]:[who[0]+' gusta'+(n?.sp?'n':''),people[person][1]==='voy'?'ça me plaît':person==='tu'?'ça te plaît':'ça nous plaît']
-      if(!why)return {skip:'unknown motive'}
+      if(!Array.isArray(why))return {skip:'unknown motive'}
       if(!s.motive && n?.fg){
         add(part('reason','porque','parce qu’',{reason:yes}),liking(n,person,false,true))
       } else if(!s.motive) {
@@ -247,9 +254,9 @@ export function build(s) {
     ...(has('purpose')?{purpose:s.purpose.es}:{}),...(s.place?{place:s.place.es}:{}),
     ...(trigger?{condition:situations[context][0]}:{}),...(describe?{color:compare?colors.join(' vs '):color}:{}),
     ...(qty?{quantity:qty.es}:{}),...(s.time?{time:s.time.es}:{}),
-    ...(has('past')?{reference:s.bought===false?'mentioned':'purchased'}:{}),
+    ...(has('past')?{reference:n.uninflected?'agreed':s.bought===false?'mentioned':'purchased'}:{}),
     ...(has('reason')?{reason:s.motive|| (compare?'comparison':'liking')}:{}),
     ...(s.pastLike?{time:'ayer'}:{})}
   const region=/\(Espagne\)/.test(item.fr)?'ES':undefined
-  return finish({...s,person,context},nodes,meaning,{region})
+  return finish({...s,person,context},nodes,meaning,{region,usage})
 }

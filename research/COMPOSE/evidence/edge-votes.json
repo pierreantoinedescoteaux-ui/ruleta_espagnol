@@ -1,0 +1,386 @@
+[
+  {
+    "id": 1,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Spare underwear can be packed. Braga is regionally marked for a Colombian audience."
+  },
+  {
+    "id": 2,
+    "grammar": true,
+    "meaning": false,
+    "odd": true,
+    "useful": false,
+    "reason": "A vacation is a period of time, not a location one can visit to explore the area. Both versions have the same incompatibility."
+  },
+  {
+    "id": 3,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A library is a plausible stop when exploring a neighborhood."
+  },
+  {
+    "id": 4,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Leaving early makes time for an agreed bike ride."
+  },
+  {
+    "id": 5,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The husband’s relationship is implicit. He is a plausible source of help."
+  },
+  {
+    "id": 6,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A planned singing session after work is possible."
+  },
+  {
+    "id": 7,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A boy could help, for example by giving directions. The kind of problem matters."
+  },
+  {
+    "id": 8,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A particular game board is photographable. Petits chevaux is a familiar cultural approximation of parchís, though the rules can differ."
+  },
+  {
+    "id": 9,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Spices are edible, but eating them alone to satisfy hunger would be an unusual choice."
+  },
+  {
+    "id": 10,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Tomato juice is a plausible drink during a break."
+  },
+  {
+    "id": 11,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Adding salt is possible, though it rarely needs an agreement and extra time off work."
+  },
+  {
+    "id": 12,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Packing spare briefs is practical. The reference to a particular pair discussed yesterday sounds personal."
+  },
+  {
+    "id": 13,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Frying an egg is possible, but the planning and early finish seem excessive for the task."
+  },
+  {
+    "id": 14,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A subway map can help a visitor navigate a city."
+  },
+  {
+    "id": 15,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A horse can be photographed as a souvenir."
+  },
+  {
+    "id": 16,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A bus stop is an unusual souvenir subject, though a significant stop could be worth photographing."
+  },
+  {
+    "id": 17,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Red wine is drinkable, though thirst during a rest stop makes the choice unusual."
+  },
+  {
+    "id": 18,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A local bakery can make a good souvenir photograph."
+  },
+  {
+    "id": 19,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Visiting a theater is a plausible way to explore an area."
+  },
+  {
+    "id": 20,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "An ID contains readable information, though checking details would sound more natural than leisure reading."
+  },
+  {
+    "id": 21,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Extra time after work could help someone finish a book."
+  },
+  {
+    "id": 22,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A mother is a plausible person to ask for help."
+  },
+  {
+    "id": 23,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A library card is portable and may come in handy."
+  },
+  {
+    "id": 24,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A classmate is a plausible person to ask for help."
+  },
+  {
+    "id": 25,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Orange juice fits thirst. A definite article sounds more natural for an earlier recommendation unless one of several juices is meant."
+  },
+  {
+    "id": 26,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A player can be consulted about a problem, for example on a team."
+  },
+  {
+    "id": 27,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A caiman is a plausible wildlife photograph."
+  },
+  {
+    "id": 28,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A record shop can be worth photographing."
+  },
+  {
+    "id": 29,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A museum is a plausible sight to photograph."
+  },
+  {
+    "id": 30,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A snake is a plausible wildlife photograph."
+  },
+  {
+    "id": 31,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Flour is portable, though packing it just in case suggests an unstated cooking plan."
+  },
+  {
+    "id": 32,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A drill can be photographed, though wanting a souvenir of it needs a backstory."
+  },
+  {
+    "id": 33,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Receta can mean a medical prescription, as fixed by the French cue. Fórmula médica is also common in Colombia."
+  },
+  {
+    "id": 34,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "An étui is a portable case, matching estuche."
+  },
+  {
+    "id": 35,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "A diploma might be needed for paperwork, though it is an unusual item to carry just in case."
+  },
+  {
+    "id": 36,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A shopping street is a plausible souvenir photograph."
+  },
+  {
+    "id": 37,
+    "grammar": true,
+    "meaning": false,
+    "odd": true,
+    "useful": false,
+    "reason": "Speaking to a baby is possible, but the stated need for help presents the infant as a conversational source of assistance."
+  },
+  {
+    "id": 38,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Arrival as agreed is grammatical, though the time or destination and the need for spare time are unclear."
+  },
+  {
+    "id": 39,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Choosing an option is possible. The decision and prior agreement are left vague."
+  },
+  {
+    "id": 40,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A direct train is a plausible way to reach a distant city center."
+  },
+  {
+    "id": 41,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "The hat is wearable in rain, though adding a hat alone is a weak way to express changing outfits."
+  },
+  {
+    "id": 42,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Reading information to learn more is coherent."
+  },
+  {
+    "id": 43,
+    "grammar": true,
+    "meaning": true,
+    "odd": true,
+    "useful": true,
+    "reason": "Mango juice is a good fit for thirst. The specific recommendation makes the indefinite article slightly unexpected."
+  },
+  {
+    "id": 44,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Carro expresses the car sense of voiture naturally in Colombian Spanish."
+  },
+  {
+    "id": 45,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "A beach is a place to visit while exploring an area."
+  },
+  {
+    "id": 46,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Carrying an invoice for possible later use is practical."
+  },
+  {
+    "id": 47,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Turning to a neighbor for help is natural."
+  },
+  {
+    "id": 48,
+    "grammar": true,
+    "meaning": true,
+    "odd": false,
+    "useful": true,
+    "reason": "Finishing work early allows time for an agreed basketball game."
+  }
+]

@@ -33,6 +33,6 @@ export function attack(rows) {
   return results
 }
 if(process.argv[1]===new URL(import.meta.url).pathname){
-  const rows=readFileSync(new URL(process.argv[2]||'../evidence/attacks.jsonl',import.meta.url),'utf8').trim().split('\n').map(s=>JSON.parse(s))
+  const rows=readFileSync(new URL(process.argv[2]?.startsWith('/')?'file://'+process.argv[2]:process.argv[2]||'../evidence/attacks.jsonl',import.meta.url),'utf8').trim().split('\n').map(s=>JSON.parse(s))
   console.log(JSON.stringify({sealed:attack(rows.slice(0,96)),explored:attack(rows.slice(96)),both:attack(rows)},null,2))
 }

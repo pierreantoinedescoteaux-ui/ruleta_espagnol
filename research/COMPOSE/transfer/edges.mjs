@@ -14,6 +14,7 @@ export function realize(c,fact,role,mode) {
   const n=features(c)
   const needsNoun=!['activity','duration'].includes(role)
   if(needsNoun&&!n)return {skip:'noun form'}
+  if(role==='visit'&&(/^(las vacaciones|la temporada|la estación (seca|lluviosa))/.test(c.es)))return {skip:'time is not a destination'}
   if(role==='pain')return {skip:'symptom is not an intentional action'}
   if(fact.kind==='topical'&&role==='wear')return {skip:'application needs different predicate'}
   if(role==='photograph'&&fact.kind==='person')return {skip:'personal a'}
@@ -37,10 +38,10 @@ export function realize(c,fact,role,mode) {
     }
   }
   const before=part('condition','si '+cond[0]+',',('si '+cond[1]+',').replace(/^si il /,'s’il '),{condition:'independent'})
-  const after=reason(cause)
+  const after=reason(role==='talk'&&fact.kind==='person'&&/bebé/.test(c.es)?['quiero calmarlo','je veux le calmer']:cause)
   const past=needsNoun?reference(n,'je',false):part('past','como acordamos ayer,','comme convenu hier,',{past:'independent'})
   const nodes=mode==='plan'?[before,...parts,past,after]:[...parts,after]
-  return finish({...spec,target:mode},nodes,{object:c.es,action:role,stance:mode,reason:cause[0],
+  return finish({...spec,target:mode},nodes,{object:c.es,action:role,stance:mode,reason:after.es.slice(7),
     ...(mode==='plan'?{condition:cond[0],reference:needsNoun?'mention':'agreement'}:{})})
 }
 if(process.argv[1]===new URL(import.meta.url).pathname){

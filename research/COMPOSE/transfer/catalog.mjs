@@ -1,3 +1,4 @@
+import {referent} from './sense.mjs'
 import {operators,practice,support} from './functions.mjs'
 import {routine} from './open.mjs'
 import {predicate,modal,connective} from './intent.mjs'
@@ -50,8 +51,9 @@ export function factsFor(c,arm,external={}) {
     }
   }
   if(arm==='hybrid'){
+    if(referent(c)){roles.nominal=true;source.push('closed reference')}
     if(operators(c))roles.operator=operators(c)
-    if(routine(c)){ roles.routine=true;source.push('reflexive predicate') }
+    if(routine(c)&&!/^(llamarse|apellidarse)$/.test(c.es)){ roles.routine=true;source.push('reflexive predicate') }
     if(predicate(c)){ roles.activity=true;source.push('infinitive phrase') }
     if(/^(?:porque|para|pero|aunque)$/.test(c.es))roles.link=true
     if(c.es==='la calabacín')return {roles:{},source:'article conflict'}
@@ -73,7 +75,8 @@ export function discuss(c,context,basis){
     parts:['condition','plan','past','reason'],target:'past'})
 }
 export function physical(c,role,context,basis){
-  return build({...binding(c,basis),role,context,parts:['condition','plan','reason'],
+  const motive=role==='activity'?(context==='weekend'?'available':'necessary'):null
+  return build({...binding(c,basis),role,context,motive,parts:['condition','plan','reason'],
     target:role==='wear'?'pronoun':'plan'})
 }
 // Deterministic balancing. Select a purpose from semantic settings, independently
@@ -104,7 +107,7 @@ export function* offers(c,facts,known=[],bank=null){
     if(role==='activity')yield build({...binding(c,facts.source),role,context:'weekend',
       parts:['desire'],time:{es:'mañana',fr:'demain'},target:'desire'})
   }
-  if(facts.roles.nominal===true&&features(c)){
+  if(facts.roles.nominal===true&&(features(c)||referent(c))){
     const goals=Object.keys(aims)
     const index=hash(c.es)%goals.length
     yield discuss(c,goals[index],facts.source)

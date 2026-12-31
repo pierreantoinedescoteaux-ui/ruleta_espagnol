@@ -1,6 +1,6 @@
 // A course request can target the operator itself. Pick supporting material
 // by a property it actually needs. No lookup by topic, test or row number.
-import {part,finish,condition,features,palette,plan,build,choice} from './parts.mjs'
+import {part,finish,features,palette,plan,build} from './parts.mjs'
 import {controlledFr} from './predicate.mjs'
 const yes='independent'
 const questions={
@@ -10,7 +10,6 @@ const questions={
 const heads={
   'me gustaría':['j’aimerais','je'],'me encantaría':['j’adorerais','je'],
   'deberíamos':['nous devrions','nous'],'deberías':['tu devrais','tu'],
-  'debí haber':null
 }
 const comitatives={'contigo':'avec toi','conmigo':'avec moi','sin ti':'sans toi'}
 const adjectives={
@@ -41,7 +40,7 @@ export function support(cards,allow){
     }
     const n=features(c)
     if(f.roles.wear&&n&&n.fg&&n.sp===n.fp&&!n.head.includes(' ')&&!n.frHead.includes(' '))bank.clothes.push(c)
-    
+
   }
   return bank
 }

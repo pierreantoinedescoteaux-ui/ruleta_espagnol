@@ -27,8 +27,8 @@ function near(c,earlier){
   })
 }
 export function flat(t){
-  const {topic,target,es,fr,meaning,parts,keys,basis,context,skills}=t
-  return {topic,target,es,fr,meaning,parts,keys,basis,context,skills}
+  const {topic,target,es,fr,meaning,parts,keys,basis,context,skills,region,usage}=t
+  return {topic,target,es,fr,meaning,parts,keys,basis,context,skills,region,usage}
 }
 export function batch(stage,out,signals){
   const cards=load(stage)

@@ -18,16 +18,16 @@ export function current(s,c){
   return c.steps[s.at]
 }
 export function enter(s,c,scope){
-  if(scope&&(!c.focus[scope]||s.last===s.turn))return
+  if(scope&&(!c.focus[scope]||s.last===s.turn||s.cursors[scope]>=c.focus[scope].length||!c.focus[scope].length))return
   if(!s.focus&&scope)s.savedHelp=s.help
   s.focus=scope
   s.help=scope?[]:(s.savedHelp||[])
   s.turn++
 }
 export function submit(s,c,id,text) {
-  if(s.turn!==id||s.last===id)return
+  if(s.turn!==id||s.last===id||typeof text!=='string'||!text.trim())return
   const t=current(s,c)
-  if(!t||t.mode==='teach')return
+  if(!t||t.mode==='teach'||t.day>s.day)return
   let result
   const helped=s.help.includes('full')||s.seen.includes(t.es)
   const help=helped?['full']:s.help
@@ -63,7 +63,8 @@ export function advance(s,c){
     return
   }
   if(s.follow){s.follow=null;s.at++;return}
-  const fault=e&&Object.keys(e.evidence).find(k=>c.repairs[k]&&['miss','probe','bypassed'].includes(e.evidence[k]))
+  const fault=e&&(Object.keys(e.evidence).find(k=>c.repairs[k]&&['miss','probe','bypassed'].includes(e.evidence[k]))
+    ||(e.message==='unknown'&&c.repairs[t.target]?t.target:null))
   if(fault&&s.repaired!==s.at){
     s.repair=fault
     s.seen.push(t.es)
