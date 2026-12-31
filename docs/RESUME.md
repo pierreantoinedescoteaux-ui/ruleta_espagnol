@@ -1,5 +1,11 @@
 # Resume Ruleta
 
+**[1.94.3 · R263–264](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Parallel checks](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/52897038349) · [Full report](test-runs/2026-12-31T035728Z-full.md) · [UX16–17](UI-BOARD.md)
+
+Home now separates the eligible missed lesson from today's task. Back restores the originating control. Voir mon plan still opens the agenda. A blind reviewer mistook the old balance for a completed day. Tomorrow now reflects actual assigned slots. A three-session simulation counted down from three to zero. A blocked task lost its shortcut and switching goals cleared it. The first planner test still expected an unsolicited detour after a transcript. Its replacement checks focus, the next eligible task and persistence across reload.
+
+The same keyboard handling now covers nested answer panes, including French comprehension, and keeps the café cue close to the answer. The 1.94.2 upgrade and offline restart retained the synthetic plan, preferences and eight word reviews. Next check actual keyboard panning and overnight suspension on a Pixel. Preserve the distinction between completion and practice dates.
+
 **[1.94.2 · R261](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Parallel checks](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/52895191265) · [Full report](test-runs/2026-12-31T034051Z-full.md) · [Fast review and release instructions](PARALLEL-QA.md). Start with `python3 -B scripts/ui_review.py --issue UX16 --flows` for the keyboard and corrections, or UX17 for the calendar. Use the parallel equivalent for a full release when available. Keep a local visual review and use the serial full run as fallback. Avoid running both full checks for the same build.
 
 The separate Situations → Commande guidée sheet now keeps the answer and Vérifier together. The five-phrase exercise differs from the onboarding choice. Try the keyboard on a real Pixel and confirm the prompt is easy to revisit on short screens. The open checks are [UX16–17](UI-BOARD.md).

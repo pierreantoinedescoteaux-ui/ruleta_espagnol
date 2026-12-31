@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.94.3 · R263–264** · [Phone checks](UI-BOARD.md). Try the catch-up shortcut and the daily lesson separately. Confirm tomorrow’s count after early work. Check a typed answer and the last optional action with the Android keyboard open.
+
 **1.94.2 · Guided café order and faster testing** · [Focused checks and parallel release](PARALLEL-QA.md). Recheck the keyboard and daily rollover on a Pixel.
 
 **1.94.1 · R261–262** · [Keyboard and overnight checks](UI-BOARD.md). Confirm real keyboard insets, tapping Vérifier and a long-suspended calendar on Android. Keep the planned-day badge separate from the practice streak.
