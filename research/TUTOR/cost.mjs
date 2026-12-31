@@ -5,7 +5,7 @@ const file=process.argv[2]
 const rows=readFileSync(file,'utf8').trim().split('\n').map(x=>JSON.parse(x))
 const rates=[5,15,60]
 const cost=[]
-for(const [batch,inspections,repairs] of [[57,33+26+23,4],[63,26+24+6+10+4,5]]){
+for(const [batch,inspections,repairs] of [[57,33+26+23+8+5+6,5],[63,26+24+6+10+4+2+6+7,6]]){
   const added=rows.filter(r=>r.batch===batch)
   const usable=added.filter(r=>r.open&&r.novel&&!r.reason)
   const opportunities=added.filter(r=>r.open&&!r.reason).length

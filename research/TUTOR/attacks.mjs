@@ -181,3 +181,18 @@ const [alternate,raw]=interpret(indexAnswers(session),question,article(cap).mode
 const masked=submit(restore(save(hidden)),alternate,raw,'hidden',3)
 assert.deepEqual(masked.credit,[])
 assert.deepEqual(masked.supported,[cap])
+
+// Different articles can still reveal the answer. Preserve a usable
+// contextual exercise without generating a false production opportunity.
+for(const c of [
+  make('M','el animal','un animal','Faune','Este animal tiene dos colores.','Cet animal a deux couleurs.'),
+  make('N','el robot','le robot','Technique','Necesito el robot azul.','Il me faut le robot bleu.')
+]){
+  const bank=course([c])
+  const q=bank.byKey.get(c.key).basic
+  assert.equal(q.format,'gap')
+  assert.ok(!bank.exposed(q.cue).includes(c.key))
+  const s=start()
+  present(bank,s,q,1)
+  assert.deepEqual(submit(s,q,observe(q,q.models[0]),'recall',1).credit,[c.key])
+}

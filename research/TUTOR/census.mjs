@@ -1,4 +1,5 @@
 import {writeFileSync} from 'node:fs'
+import {present} from './present.mjs'
 import {catalog} from './catalog.mjs'
 import {course,norm,observe} from './tasks.mjs'
 import {infer,conversations,indexAnswers,interpret} from './conversation.mjs'
@@ -23,12 +24,16 @@ for(const c of cards){
     submit(s,q,observe(q,q.models[0]),k,1)
   }
   const q=request(bank,s,key,'new',1)
+  present(bank,s,q,1)
   submit(s,q,observe(q,q.models[0]),'intro',1)
   const recall=request(bank,s,key,'due',2)
+  present(bank,s,recall,2)
   submit(s,recall,observe(recall,recall.models[0]),'check',2)
   const combined=request(bank,s,key,'due',5)
+  present(bank,s,combined,5)
   const e=submit(s,combined,observe(combined,combined.models[0]),'use',5)
   const later=request(bank,s,key,'transfer',14)
+  present(bank,s,later,14)
   const [t,o]=interpret(index,later,later.models[0])
   const delayed=submit(s,t,o,'later',14)
   const near=[c.es,c.fr,c.example].filter(Boolean).map(fold)

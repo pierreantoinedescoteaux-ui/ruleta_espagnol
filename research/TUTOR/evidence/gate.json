@@ -1,0 +1,210 @@
+{
+ "5": {
+  "added": 231,
+  "admitted": 106,
+  "decline": {
+   "surface disagreement": 7,
+   "no two confirmed contexts": 118
+  },
+  "checks": {
+   "singular": [
+    "¿Qué destacarías de esta historia? J’aime le magasin.",
+    "Me gusta la tienda.",
+    "Voy a escribir un artículo sobre la tienda."
+   ],
+   "surface disagreement": [
+    "¿Qué destacarías de esta historia? J’aime le vendeur en magasin.",
+    "Me gusta el dependiente.",
+    "Voy a escribir un artículo sobre el dependiente."
+   ],
+   "no two confirmed contexts": [
+    "Ana veut essayer ce chemisier.",
+    "Ana quiere probarse esta blusa.",
+    "Ana quiere probarse esta blusa."
+   ],
+   "plural": [
+    "¿Qué destacarías de esta historia? J’aime les bottes.",
+    "Me gustan las botas.",
+    "Voy a escribir un artículo sobre las botas."
+   ]
+  },
+  "reviewUnits": 4,
+  "checksPer100": 3.7735849056603774
+ },
+ "20": {
+  "added": 593,
+  "admitted": 251,
+  "decline": {
+   "missing noun features": 14,
+   "no two confirmed contexts": 323,
+   "surface disagreement": 3,
+   "possible overlap": 1,
+   "no independent publication": 1
+  },
+  "checks": {
+   "singular": [
+    "¿Qué destacarías de esta historia? J’aime le cours.",
+    "Me gusta la clase.",
+    "Voy a escribir un artículo sobre la clase."
+   ],
+   "missing noun features": [
+    "¿Qué te gustaría hacer? J’ai envie de comprendre cette phrase.",
+    "Tengo ganas de comprender esta frase.",
+    "Voy a comprender esta frase."
+   ],
+   "no two confirmed contexts": [
+    "Vous pouvez répéter la question ?",
+    "¿Puede repetir la pregunta?",
+    "¿Puede repetir la pregunta?"
+   ],
+   "surface disagreement": [
+    "¿Qué tienes pensado publicar? Je vais écrire un article sur les mathématiques.",
+    "Voy a escribir un artículo sobre las matemáticas.",
+    "Ayer me gustaron las matemáticas."
+   ],
+   "possible overlap": [
+    "¿Qué destacarías de esta historia? J’aime les devoirs.",
+    "Me gustan los deberes.",
+    "Voy a escribir un artículo sobre los deberes."
+   ],
+   "plural": [
+    "¿Qué destacarías de esta historia? J’aime les parents.",
+    "Me gustan los padres.",
+    "Voy a escribir un artículo sobre los padres."
+   ],
+   "no independent publication": [
+    "¿Qué destacarías de esta historia? J’aime le sud.",
+    "Me gusta el sur.",
+    "Ayer me gustó el sur."
+   ]
+  },
+  "reviewUnits": 7,
+  "checksPer100": 2.7888446215139444
+ },
+ "51": {
+  "added": 1358,
+  "admitted": 609,
+  "decline": {
+   "possible overlap": 18,
+   "no two confirmed contexts": 696,
+   "surface disagreement": 18,
+   "missing noun features": 17
+  },
+  "checks": {
+   "possible overlap": [
+    "¿Qué destacarías de esta historia? J’aime le concert.",
+    "Me gusta el concierto.",
+    "Voy a escribir un artículo sobre el concierto."
+   ],
+   "no two confirmed contexts": [
+    "Ma fille a appris à dessiner une maison.",
+    "Mi hija aprendió a dibujar una casa.",
+    "Mi hija aprendió a dibujar una casa."
+   ],
+   "singular": [
+    "¿Qué destacarías de esta historia? J’aime l’acteur.",
+    "Me gusta el actor.",
+    "Voy a escribir un artículo sobre el actor."
+   ],
+   "surface disagreement": [
+    "¿Qué destacarías de esta historia? J’aime la peinture, l’art de peindre.",
+    "Me gusta la pintura.",
+    "Voy a escribir un artículo sobre la pintura."
+   ],
+   "plural": [
+    "¿Qué destacarías de esta historia? J’aime les pompiers.",
+    "Me gustan los bomberos.",
+    "Voy a escribir un artículo sobre los bomberos."
+   ],
+   "missing noun features": [
+    "¿Qué te gustaría hacer? J’ai envie de retirer de l’argent au distributeur.",
+    "Tengo ganas de sacar dinero del cajero.",
+    "Me gusta sacar dinero del cajero."
+   ]
+  },
+  "reviewUnits": 6,
+  "checksPer100": 0.9852216748768473
+ },
+ "57": {
+  "added": 142,
+  "admitted": 60,
+  "decline": {
+   "no two confirmed contexts": 66,
+   "possible overlap": 6,
+   "missing noun features": 10
+  },
+  "checks": {
+   "singular": [
+    "¿Qué destacarías de esta historia? J’aime la salle de sport.",
+    "Me gusta el gimnasio.",
+    "Voy a escribir un artículo sobre el gimnasio."
+   ],
+   "no two confirmed contexts": [
+    "Je vais m’entraîner aujourd’hui.",
+    "Voy a entrenar hoy.",
+    "Voy a entrenar hoy."
+   ],
+   "plural": [
+    "¿Qué destacarías de esta historia? J’aime les poids.",
+    "Me gustan las pesas.",
+    "Voy a escribir un artículo sobre las pesas."
+   ],
+   "possible overlap": [
+    "¿Qué destacarías de esta historia? J’aime le repos.",
+    "Me gusta el descanso.",
+    "Voy a escribir un artículo sobre el descanso."
+   ],
+   "missing noun features": [
+    "¿Qué destacarías de esta historia? J’aime la confirmation.",
+    "Me gusta la confirmación.",
+    "Voy a escribir un artículo sobre la confirmación."
+   ]
+  },
+  "reviewUnits": 5,
+  "checksPer100": 8.333333333333334
+ },
+ "63": {
+  "added": 196,
+  "admitted": 86,
+  "decline": {
+   "no two confirmed contexts": 98,
+   "missing noun features": 2,
+   "possible overlap": 9,
+   "surface disagreement": 1
+  },
+  "checks": {
+   "singular": [
+    "¿Qué destacarías de esta historia? J’aime la date.",
+    "Me gusta la fecha.",
+    "Voy a escribir un artículo sobre la fecha."
+   ],
+   "no two confirmed contexts": [
+    "Garde le billet de bus jusqu’à la fin du voyage.",
+    "Guarda el boleto del bus hasta el final del viaje.",
+    "Guarda el boleto del bus hasta el final del viaje."
+   ],
+   "missing noun features": [
+    "¿Qué te gustaría hacer? J’ai envie de confirmer la visite de demain.",
+    "Tengo ganas de confirmar la visita de mañana.",
+    "Voy a confirmar la visita de mañana."
+   ],
+   "possible overlap": [
+    "¿Qué destacarías de esta historia? J’aime le billet d’entrée.",
+    "Me gusta la entrada.",
+    "Voy a escribir un artículo sobre la entrada."
+   ],
+   "plural": [
+    "¿Qué destacarías de esta historia? J’aime les mains sales.",
+    "Me gustan las manos sucias.",
+    "Voy a escribir un artículo sobre las manos sucias."
+   ],
+   "surface disagreement": [
+    "¿Qué destacarías de esta historia? J’aime la terre, le sol.",
+    "Me gusta la tierra.",
+    "Voy a escribir un artículo sobre la tierra."
+   ]
+  },
+  "reviewUnits": 6,
+  "checksPer100": 6.976744186046512
+ }
+}

@@ -17,7 +17,7 @@
 {"key":"[\"las gafas\",\"les lunettes\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime les lunettes."}
 {"key":"[\"el pijama\",\"le pyjama\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le pyjama."}
 {"key":"[\"los calcetines\",\"les chaussettes\"]","batch":5,"family":"sentence","output":"Les chaussettes sont sèches."}
-{"key":"[\"las medias\",\"les chaussettes (Colombie)\"]","batch":5,"family":"sentence","output":"En Colombie, on dit aussi « medias » pour les chaussettes. Où sont-elles ?"}
+{"key":"[\"las medias\",\"les chaussettes (Colombie)\"]","batch":5,"family":"recall","output":"Dis en espagnol « les chaussettes (Colombie) »."}
 {"key":"[\"el calzoncillo\",\"le slip\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le slip."}
 {"key":"[\"la braga\",\"la culotte (Espagne)\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la culotte."}
 {"key":"[\"el sujetador\",\"le soutien-gorge (Espagne)\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le soutien-gorge."}
@@ -89,7 +89,7 @@
 {"key":"[\"la naranja\",\"l’orange\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’orange."}
 {"key":"[\"la zanahoria\",\"la carotte\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la carotte."}
 {"key":"[\"la lechuga\",\"la laitue\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la laitue."}
-{"key":"[\"el tomate\",\"la tomate\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la tomate."}
+{"key":"[\"el tomate\",\"la tomate\"]","batch":5,"family":"gap","output":"Complète. ___ está maduro."}
 {"key":"[\"la cebolla\",\"l’oignon\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’oignon."}
 {"key":"[\"diez minutos\",\"dix minutes\"]","batch":5,"family":"sentence","output":"Le bus arrive dans dix minutes."}
 {"key":"[\"media hora\",\"une demi-heure\"]","batch":5,"family":"sentence","output":"J’ai une demi-heure de libre."}
@@ -185,7 +185,7 @@
 {"key":"[\"la terminal de transporte\",\"la gare routière\"]","batch":5,"family":"sentence","output":"Comment aller à la gare routière ?"}
 {"key":"[\"la taquilla\",\"le guichet de vente\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le guichet de vente."}
 {"key":"[\"el pasaje\",\"le billet de transport\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le billet de transport."}
-{"key":"[\"el bus\",\"le bus\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le bus."}
+{"key":"[\"el bus\",\"le bus\"]","batch":5,"family":"gap","output":"Complète. ¿Este ___ pasa por el centro?"}
 {"key":"[\"el paradero\",\"l’arrêt de bus\"]","batch":5,"family":"sentence","output":"Où est l’arrêt de bus le plus proche ?"}
 {"key":"[\"el asiento\",\"le siège\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le siège."}
 {"key":"[\"el equipaje\",\"les bagages\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime les bagages."}
@@ -196,7 +196,7 @@
 {"key":"[\"el avión\",\"l’avion\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’avion."}
 {"key":"[\"el metro\",\"le métro\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le métro."}
 {"key":"[\"el tren\",\"le train\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le train."}
-{"key":"[\"el taxi\",\"le taxi\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le taxi."}
+{"key":"[\"el taxi\",\"le taxi\"]","batch":5,"family":"gap","output":"Complète. ___ nos espera afuera."}
 {"key":"[\"el conductor\",\"le conducteur\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le conducteur."}
 {"key":"[\"el taxista\",\"le chauffeur de taxi\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le chauffeur de taxi."}
 {"key":"[\"el vuelo\",\"le vol en avion\"]","batch":5,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le vol en avion."}
@@ -419,7 +419,7 @@
 {"key":"[\"lento\",\"lent\"]","batch":20,"family":"sentence","output":"La circulation est lente."}
 {"key":"[\"igual\",\"pareil\"]","batch":20,"family":"sentence","output":"Le prix est le même."}
 {"key":"[\"probar\",\"goûter\"]","batch":20,"family":"reply","output":"¿Qué te gustaría hacer? J’ai envie de goûter le café d’ici."}
-{"key":"[\"el café\",\"le café\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le café."}
+{"key":"[\"el café\",\"le café\"]","batch":20,"family":"gap","output":"Complète. ¿Cómo te gusta ___?"}
 {"key":"[\"la comida\",\"la nourriture\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la nourriture."}
 {"key":"[\"el desayuno\",\"le petit-déjeuner\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le petit-déjeuner."}
 {"key":"[\"la cena\",\"le repas du soir\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le repas du soir."}
@@ -576,7 +576,7 @@
 {"key":"[\"normalmente\",\"À partir de « normal », comment dire « habituellement » ?\"]","batch":20,"family":"sentence","output":"D’habitude, nous prenons le repas du midi à 13 h."}
 {"key":"[\"posiblemente\",\"À partir de « posible », comment dire « peut-être » (en -mente) ?\"]","batch":20,"family":"sentence","output":"Nous arriverons peut-être demain."}
 {"key":"[\"amablemente\",\"À partir de « amable », comment dire « aimablement » ?\"]","batch":20,"family":"sentence","output":"La dame nous a accueillis aimablement."}
-{"key":"[\"bien\",\"À partir de « bueno », comment dire « bien » (manière) ?\"]","batch":20,"family":"recall","output":"Dis en espagnol « À partir de « bueno », comment dire « bien » (manière) ? »."}
+{"key":"[\"bien\",\"À partir de « bueno », comment dire « bien » (manière) ?\"]","batch":20,"family":"gap","output":"Complète. Ella baila muy ___."}
 {"key":"[\"viajo\",\"je voyage\"]","batch":20,"family":"sentence","output":"Je voyage en bus tous les jours."}
 {"key":"[\"estoy viajando\",\"je suis en train de voyager\"]","batch":20,"family":"sentence","output":"Je suis en train de voyager en Colombie."}
 {"key":"[\"viajé\",\"j’ai voyagé\"]","batch":20,"family":"sentence","output":"J’ai voyagé à Cali samedi."}
@@ -600,7 +600,7 @@
 {"key":"[\"el cóndor\",\"le condor\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le condor."}
 {"key":"[\"el mono\",\"le singe\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le singe."}
 {"key":"[\"el perezoso\",\"le paresseux\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le paresseux."}
-{"key":"[\"el jaguar\",\"le jaguar\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le jaguar."}
+{"key":"[\"el jaguar\",\"le jaguar\"]","batch":20,"family":"gap","output":"Complète. ¿Son huellas de ___?"}
 {"key":"[\"la mariposa\",\"le papillon\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le papillon."}
 {"key":"[\"el animal\",\"l’animal\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’animal."}
 {"key":"[\"el perro\",\"le chien\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le chien."}
@@ -625,7 +625,7 @@
 {"key":"[\"el delfín\",\"le dauphin\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le dauphin."}
 {"key":"[\"el ratón\",\"la souris\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la souris."}
 {"key":"[\"la cabra\",\"la chèvre\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la chèvre."}
-{"key":"[\"el tigre\",\"le tigre\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le tigre."}
+{"key":"[\"el tigre\",\"le tigre\"]","batch":20,"family":"gap","output":"Complète. En el dibujo, ___ tiene rayas negras."}
 {"key":"[\"el lobo\",\"le loup\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le loup."}
 {"key":"[\"el toro\",\"le taureau\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le taureau."}
 {"key":"[\"la ardilla\",\"l’écureuil\"]","batch":20,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’écureuil."}
@@ -687,10 +687,10 @@
 {"key":"[\"cariñoso\",\"affectueux\"]","batch":20,"family":"sentence","output":"Mon grand-père est très affectueux."}
 {"key":"[\"divertido\",\"amusant\"]","batch":20,"family":"sentence","output":"Ton cousin est très amusant."}
 {"key":"[\"responsable\",\"responsable\"]","batch":20,"family":"gap","output":"Complète en espagnol. Es un compañero muy ___."}
-{"key":"[\"me\",\"me, dans « tu me vois »\"]","batch":20,"family":"recall","output":"Dis en espagnol « me, dans « tu me vois » »."}
-{"key":"[\"te\",\"te, dans « je te retrouve »\"]","batch":20,"family":"recall","output":"Dis en espagnol « te, dans « je te retrouve » »."}
+{"key":"[\"me\",\"me, dans « tu me vois »\"]","batch":20,"family":"gap","output":"Complète. ¿___ ves junto a la puerta?"}
+{"key":"[\"te\",\"te, dans « je te retrouve »\"]","batch":20,"family":"gap","output":"Complète. ___ encuentro en la entrada."}
 {"key":"[\"lo\",\"le, pour remplacer le passeport\"]","batch":20,"family":"sentence","output":"Le passeport ? Je l’ai ici."}
-{"key":"[\"la\",\"la, pour remplacer la valise\"]","batch":20,"family":"recall","output":"Dis en espagnol « la, pour remplacer la valise »."}
+{"key":"[\"la\",\"la, pour remplacer la valise\"]","batch":20,"skip":"visible target or unverified span"}
 {"key":"[\"nos\",\"nous, dans « elle nous attend »\"]","batch":20,"family":"sentence","output":"Elle nous attend sur la place."}
 {"key":"[\"los\",\"les, pour remplacer les billets\"]","batch":20,"family":"recall","output":"Dis en espagnol « les, pour remplacer les billets »."}
 {"key":"[\"las\",\"les, pour remplacer les clés\"]","batch":20,"family":"recall","output":"Dis en espagnol « les, pour remplacer les clés »."}
@@ -860,10 +860,10 @@
 {"key":"[\"la cámara\",\"l’appareil photo\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’appareil photo."}
 {"key":"[\"la obra de teatro\",\"la pièce de théâtre\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la pièce de théâtre."}
 {"key":"[\"la discoteca\",\"la boîte de nuit\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la boîte de nuit."}
-{"key":"[\"el ballet\",\"le ballet\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le ballet."}
+{"key":"[\"el ballet\",\"le ballet\"]","batch":51,"family":"gap","output":"Complète. A mi hija le encanta ___."}
 {"key":"[\"el concurso\",\"le concours\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le concours."}
 {"key":"[\"el espectáculo\",\"le spectacle\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le spectacle."}
-{"key":"[\"el festival\",\"le festival\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le festival."}
+{"key":"[\"el festival\",\"le festival\"]","batch":51,"family":"gap","output":"Complète. ___ de cine dura una semana."}
 {"key":"[\"la pintura\",\"la peinture, l’art de peindre\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la peinture, l’art de peindre."}
 {"key":"[\"el poeta\",\"le poète\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le poète."}
 {"key":"[\"el premio\",\"le prix, la récompense\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le prix, la récompense."}
@@ -1033,7 +1033,7 @@
 {"key":"[\"la frambuesa\",\"la framboise\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la framboise."}
 {"key":"[\"la ciruela\",\"la prune\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la prune."}
 {"key":"[\"el melón\",\"le melon\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le melon."}
-{"key":"[\"el coco\",\"la noix de coco\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la noix de coco."}
+{"key":"[\"el coco\",\"la noix de coco\"]","batch":51,"family":"gap","output":"Complète. ¿Cómo abro ___?"}
 {"key":"[\"el apio\",\"le céleri\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le céleri."}
 {"key":"[\"la berenjena\",\"l’aubergine\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’aubergine."}
 {"key":"[\"la coliflor\",\"le chou-fleur\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le chou-fleur."}
@@ -1072,7 +1072,7 @@
 {"key":"[\"visitar el museo\",\"visiter le musée\"]","batch":51,"family":"sentence","output":"Après le café, ça te dirait de visiter le musée ?"}
 {"key":"[\"la salsa\",\"la salsa\"]","batch":51,"family":"gap","output":"Complète en espagnol. ¿Te gusta ___?"}
 {"key":"[\"la cumbia\",\"la cumbia\"]","batch":51,"skip":"ambiguous repeated cue"}
-{"key":"[\"el merengue\",\"le merengue\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le merengue."}
+{"key":"[\"el merengue\",\"le merengue\"]","batch":51,"family":"gap","output":"Complète. ¿Te gusta ___?"}
 {"key":"[\"la bachata\",\"la bachata\"]","batch":51,"skip":"ambiguous repeated cue"}
 {"key":"[\"un chocolate caliente\",\"un chocolat chaud\"]","batch":51,"family":"sentence","output":"Je te commande un chocolat chaud ?"}
 {"key":"[\"un café con leche\",\"un café au lait\"]","batch":51,"family":"sentence","output":"Je te commande un café au lait ?"}
@@ -1097,15 +1097,15 @@
 {"key":"[\"cantar\",\"chanter\"]","batch":51,"family":"sentence","output":"Je chante une chanson."}
 {"key":"[\"bailar\",\"danser\"]","batch":51,"family":"sentence","output":"Je danse la salsa."}
 {"key":"[\"la guitarra\",\"la guitare\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la guitare."}
-{"key":"[\"el piano\",\"le piano\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le piano."}
+{"key":"[\"el piano\",\"le piano\"]","batch":51,"family":"gap","output":"Complète. ¿Sabes tocar ___?"}
 {"key":"[\"el violín\",\"le violon\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le violon."}
 {"key":"[\"el músico\",\"le musicien\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le musicien."}
 {"key":"[\"el cantante\",\"le chanteur\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le chanteur."}
-{"key":"[\"el jazz\",\"le jazz\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le jazz."}
-{"key":"[\"el rock\",\"le rock\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le rock."}
-{"key":"[\"el pop\",\"la musique pop\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la musique pop."}
-{"key":"[\"el tango\",\"le tango\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le tango."}
-{"key":"[\"el flamenco\",\"le flamenco\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le flamenco."}
+{"key":"[\"el jazz\",\"le jazz\"]","batch":51,"family":"gap","output":"Complète. ¿También te gusta ___?"}
+{"key":"[\"el rock\",\"le rock\"]","batch":51,"family":"gap","output":"Complète. A mi hermano le gusta ___."}
+{"key":"[\"el pop\",\"la musique pop\"]","batch":51,"family":"gap","output":"Complète. Prefiero ___ en español."}
+{"key":"[\"el tango\",\"le tango\"]","batch":51,"family":"gap","output":"Complète. Quiero aprender a bailar ___."}
+{"key":"[\"el flamenco\",\"le flamenco\"]","batch":51,"family":"gap","output":"Complète. ___ se canta y se baila."}
 {"key":"[\"la ópera\",\"l’opéra (musique)\"]","batch":51,"family":"sentence","output":"Ma grand-mère adore l’opéra."}
 {"key":"[\"el tambor\",\"le tambour\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le tambour."}
 {"key":"[\"el acordeón\",\"l’accordéon\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’accordéon."}
@@ -1206,7 +1206,7 @@
 {"key":"[\"el zoológico\",\"le zoo\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le zoo."}
 {"key":"[\"el circo\",\"le cirque\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le cirque."}
 {"key":"[\"el centro deportivo\",\"le centre sportif\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le centre sportif."}
-{"key":"[\"el zoo\",\"le zoo (forme courte)\"]","batch":51,"family":"sentence","output":"À Madrid, on a visité le zoo avec mes neveux."}
+{"key":"[\"el zoo\",\"le zoo (forme courte)\"]","batch":51,"family":"gap","output":"Complète. En Madrid visitamos ___ con mis sobrinos."}
 {"key":"[\"hacer ejercicio\",\"faire de l’exercice physique\"]","batch":51,"family":"sentence","output":"Je vais au parc faire de l’exercice avant de travailler."}
 {"key":"[\"jugar al baloncesto\",\"jouer au basket\"]","batch":51,"family":"sentence","output":"Le jeudi, on va sur le terrain pour jouer au basket."}
 {"key":"[\"jugar al tenis\",\"jouer au tennis\"]","batch":51,"family":"sentence","output":"J’ai appris à jouer au tennis à l’école."}
@@ -1217,9 +1217,9 @@
 {"key":"[\"montar en bicicleta\",\"faire du vélo\"]","batch":51,"family":"sentence","output":"Mon grand-père m’a appris à faire du vélo."}
 {"key":"[\"el béisbol\",\"le baseball\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le baseball."}
 {"key":"[\"el boxeo\",\"la boxe\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la boxe."}
-{"key":"[\"el golf\",\"le golf\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le golf."}
+{"key":"[\"el golf\",\"le golf\"]","batch":51,"family":"gap","output":"Complète. A mi papá le gusta ___."}
 {"key":"[\"el esquí\",\"le ski\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le ski."}
-{"key":"[\"el surf\",\"le surf\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le surf."}
+{"key":"[\"el surf\",\"le surf\"]","batch":51,"family":"gap","output":"Complète. Quiero probar ___ en la playa."}
 {"key":"[\"el patinaje\",\"le patinage\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le patinage."}
 {"key":"[\"la equitación\",\"l’équitation\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’équitation."}
 {"key":"[\"el bádminton\",\"le badminton\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le badminton."}
@@ -1241,7 +1241,7 @@
 {"key":"[\"el informe\",\"le rapport\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le rapport."}
 {"key":"[\"la presentación\",\"la présentation\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la présentation."}
 {"key":"[\"el presupuesto\",\"le budget\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le budget."}
-{"key":"[\"el plan\",\"le plan d’action\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le plan d’action."}
+{"key":"[\"el plan\",\"le plan d’action\"]","batch":51,"family":"gap","output":"Complète. ___ tiene tres partes."}
 {"key":"[\"la idea\",\"l’idée\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’idée."}
 {"key":"[\"el problema\",\"le problème\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le problème."}
 {"key":"[\"la ayuda\",\"l’aide\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’aide."}
@@ -1737,7 +1737,7 @@
 {"key":"[\"así que\",\"du coup\"]","batch":51,"family":"sentence","output":"Il était tard, du coup on a commandé un taxi."}
 {"key":"[\"resulta que\",\"il se trouve que\"]","batch":51,"family":"sentence","output":"Il se trouve qu’on est voisins."}
 {"key":"[\"desde entonces\",\"depuis ce moment-là\"]","batch":51,"family":"sentence","output":"Depuis ce moment-là, je cours tous les jours."}
-{"key":"[\"el fin\",\"la fin (terme d’une période)\"]","batch":51,"family":"sentence","output":"La fin des vacances est arrivée."}
+{"key":"[\"el fin\",\"la fin (terme d’une période)\"]","batch":51,"family":"gap","output":"Complète. Llegó ___ de las vacaciones."}
 {"key":"[\"el sueño\",\"le rêve (en dormant)\"]","batch":51,"family":"sentence","output":"Je me souviens du rêve de cette nuit."}
 {"key":"[\"acabar\",\"terminer (mener à terme)\"]","batch":51,"family":"reply","output":"¿Qué te gustaría hacer? J’ai envie de terminer le devoir avant de sortir."}
 {"key":"[\"aparecer\",\"apparaître\"]","batch":51,"family":"sentence","output":"Je ne veux pas apparaître sur cette photo."}
@@ -1794,7 +1794,7 @@
 {"key":"[\"incluso\",\"même, y compris\"]","batch":51,"family":"sentence","output":"Ici, ils ouvrent même le dimanche."}
 {"key":"[\"según\",\"selon\"]","batch":51,"family":"sentence","output":"Selon ma sœur, le trajet est court."}
 {"key":"[\"contra\",\"contre\"]","batch":51,"family":"sentence","output":"Je suis contre cette proposition."}
-{"key":"[\"si\",\"si, à condition que\"]","batch":51,"family":"recall","output":"Dis en espagnol « si, à condition que »."}
+{"key":"[\"si\",\"si, à condition que\"]","batch":51,"family":"gap","output":"Complète. ___ tienes tiempo, ven a cenar."}
 {"key":"[\"o\",\"ou bien\"]","batch":51,"family":"sentence","output":"Tu préfères du thé ou du café ?"}
 {"key":"[\"muy\",\"très\"]","batch":51,"family":"gap","output":"Le café est très chaud. · El café está ___ caliente."}
 {"key":"[\"tan\",\"si, tellement\"]","batch":51,"family":"sentence","output":"Je ne savais pas que c’était si cher."}
@@ -1866,9 +1866,9 @@
 {"key":"[\"posible\",\"possible\"]","batch":51,"family":"sentence","output":"Est-il possible de payer par carte ?"}
 {"key":"[\"organizar\",\"organiser\"]","batch":51,"family":"sentence","output":"Nous allons organiser une sortie."}
 {"key":"[\"el restaurante\",\"le restaurant\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le restaurant."}
-{"key":"[\"el bar\",\"le bar\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le bar."}
+{"key":"[\"el bar\",\"le bar\"]","batch":51,"family":"gap","output":"Complète. ___ cierra a medianoche."}
 {"key":"[\"el camarero\",\"le serveur (Espagne)\"]","batch":51,"family":"sentence","output":"À Madrid, j’ai laissé un pourboire au serveur."}
-{"key":"[\"el chef\",\"le chef de cuisine\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le chef de cuisine."}
+{"key":"[\"el chef\",\"le chef de cuisine\"]","batch":51,"family":"gap","output":"Complète. ___ recomienda el pescado."}
 {"key":"[\"el cocinero\",\"le cuisinier\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le cuisinier."}
 {"key":"[\"desayunar\",\"prendre le petit-déjeuner\"]","batch":51,"family":"sentence","output":"À quelle heure veux-tu prendre le petit-déjeuner ?"}
 {"key":"[\"merendar\",\"prendre un goûter\"]","batch":51,"family":"sentence","output":"On peut prendre un goûter au parc."}
@@ -1892,7 +1892,7 @@
 {"key":"[\"el ron\",\"le rhum\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le rhum."}
 {"key":"[\"la ginebra\",\"le gin\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le gin."}
 {"key":"[\"el champán\",\"le champagne\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le champagne."}
-{"key":"[\"el cava\",\"le cava (vin mousseux espagnol)\"]","batch":51,"family":"sentence","output":"Le cava est un vin mousseux."}
+{"key":"[\"el cava\",\"le cava (vin mousseux espagnol)\"]","batch":51,"family":"gap","output":"Complète. ___ es un vino espumoso."}
 {"key":"[\"la comida china\",\"la cuisine chinoise\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la cuisine chinoise."}
 {"key":"[\"el restaurante italiano\",\"le restaurant italien\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le restaurant italien."}
 {"key":"[\"servir la comida\",\"servir le repas\"]","batch":51,"family":"sentence","output":"On va servir le repas à midi."}
@@ -2138,7 +2138,7 @@
 {"key":"[\"el plato combinado\",\"l’assiette composée (Espagne)\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’assiette composée."}
 {"key":"[\"el menú\",\"le menu du restaurant\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le menu du restaurant."}
 {"key":"[\"la lata de cerveza\",\"la canette de bière\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la canette de bière."}
-{"key":"[\"el chorizo\",\"le chorizo\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le chorizo."}
+{"key":"[\"el chorizo\",\"le chorizo\"]","batch":51,"family":"gap","output":"Complète. ¿___ es picante?"}
 {"key":"[\"los mariscos\",\"les fruits de mer\"]","batch":51,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime les fruits de mer."}
 {"key":"[\"picante\",\"épicé (piquant)\"]","batch":51,"family":"sentence","output":"La sauce est piquante ?"}
 {"key":"[\"salado\",\"salé\"]","batch":51,"family":"sentence","output":"Ce riz est très salé."}
@@ -2210,8 +2210,8 @@
 {"key":"[\"abiertos\",\"ouverts (masculin pluriel)\"]","batch":57,"family":"sentence","output":"Quels cafés sont ouverts aujourd’hui ?"}
 {"key":"[\"cerradas\",\"fermées (féminin pluriel)\"]","batch":57,"family":"sentence","output":"Les boutiques sont fermées."}
 {"key":"[\"lleno\",\"plein (masculin singulier)\"]","batch":57,"family":"sentence","output":"Le bus est plein."}
-{"key":"[\"libre\",\"libre, disponible (singulier)\"]","batch":57,"family":"recall","output":"Dis en espagnol « libre, disponible (singulier) »."}
-{"key":"[\"grandes\",\"grands ou grandes (taille, pluriel)\"]","batch":57,"family":"recall","output":"Dis en espagnol « grands ou grandes (taille, pluriel) »."}
+{"key":"[\"libre\",\"libre, disponible (singulier)\"]","batch":57,"family":"gap","output":"Complète. ¿Está ___ esta mesa?"}
+{"key":"[\"grandes\",\"grands ou grandes (taille, pluriel)\"]","batch":57,"family":"gap","output":"Complète. Llevamos dos maletas ___."}
 {"key":"[\"cansada\",\"fatiguée (féminin singulier)\"]","batch":57,"family":"sentence","output":"Je suis fatiguée après la randonnée."}
 {"key":"[\"ricos\",\"délicieux (masculin pluriel)\"]","batch":57,"family":"sentence","output":"Ces beignets sont délicieux."}
 {"key":"[\"fácil\",\"facile (singulier)\"]","batch":57,"family":"sentence","output":"Le trajet est facile."}
@@ -2250,7 +2250,7 @@
 {"key":"[\"el prefijo\",\"l’indicatif\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’indicatif."}
 {"key":"[\"la extensión\",\"le poste téléphonique\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le poste téléphonique."}
 {"key":"[\"la cabina\",\"la cabine\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la cabine."}
-{"key":"[\"el fax\",\"le fax\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le fax."}
+{"key":"[\"el fax\",\"le fax\"]","batch":57,"family":"gap","output":"Complète. La clínica todavía usa ___."}
 {"key":"[\"el mensaje\",\"le message\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le message."}
 {"key":"[\"el correo electrónico\",\"le courriel\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le courriel."}
 {"key":"[\"internet\",\"Internet\"]","batch":57,"family":"gap","output":"Complète en espagnol. No tengo acceso a ___."}
@@ -2258,7 +2258,7 @@
 {"key":"[\"la pantalla\",\"l’écran\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’écran."}
 {"key":"[\"el computador\",\"l’ordinateur\"]","batch":57,"family":"sentence","output":"J’allume l’ordinateur le matin."}
 {"key":"[\"el ordenador\",\"l’ordinateur (en Espagne)\"]","batch":57,"family":"recall","output":"Dis en espagnol « l’ordinateur (en Espagne) »."}
-{"key":"[\"el virus\",\"le virus informatique\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le virus informatique."}
+{"key":"[\"el virus\",\"le virus informatique\"]","batch":57,"family":"gap","output":"Complète. ___ dañó un archivo."}
 {"key":"[\"la tecnología\",\"la technologie\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la technologie."}
 {"key":"[\"la informática\",\"l’informatique\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’informatique."}
 {"key":"[\"el informático\",\"l’informaticien\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’informaticien."}
@@ -2307,10 +2307,10 @@
 {"key":"[\"mandar un mensaje\",\"envoyer un message\"]","batch":57,"family":"sentence","output":"J’enverrai un message au groupe en arrivant."}
 {"key":"[\"el video\",\"la vidéo (Colombie)\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la vidéo."}
 {"key":"[\"el computador de escritorio\",\"l’ordinateur de bureau (Colombie)\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’ordinateur de bureau."}
-{"key":"[\"el PC\",\"le PC\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le PC."}
+{"key":"[\"el PC\",\"le PC\"]","batch":57,"family":"gap","output":"Complète. ___ de la oficina no tiene cámara."}
 {"key":"[\"el ordenador portátil\",\"l’ordinateur portable (Espagne)\"]","batch":57,"family":"sentence","output":"J’ai rangé l’ordinateur portable dans le sac à dos."}
-{"key":"[\"el CD-ROM\",\"le CD-ROM\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le CD-ROM."}
-{"key":"[\"el DVD\",\"le DVD\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le DVD."}
+{"key":"[\"el CD-ROM\",\"le CD-ROM\"]","batch":57,"family":"gap","output":"Complète. ___ del libro tiene ejercicios de español."}
+{"key":"[\"el DVD\",\"le DVD\"]","batch":57,"family":"gap","output":"Complète. ¿Todavía tienes ___ de la película?"}
 {"key":"[\"el programa informático\",\"le logiciel\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le logiciel."}
 {"key":"[\"el buscador\",\"le moteur de recherche\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le moteur de recherche."}
 {"key":"[\"la papelera\",\"la corbeille\"]","batch":57,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la corbeille."}
@@ -2399,11 +2399,11 @@
 {"key":"[\"la bañera\",\"la baignoire\"]","batch":63,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la baignoire."}
 {"key":"[\"el jabón\",\"le savon\"]","batch":63,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le savon."}
 {"key":"[\"el champú\",\"le shampoing\"]","batch":63,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le shampoing."}
-{"key":"[\"el gel\",\"le gel\"]","batch":63,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le gel."}
+{"key":"[\"el gel\",\"le gel\"]","batch":63,"family":"gap","output":"Complète. Necesito ___ de ducha."}
 {"key":"[\"la colonia\",\"l’eau de Cologne\"]","batch":63,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime l’eau de Cologne."}
 {"key":"[\"la crema\",\"la crème\"]","batch":63,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la crème."}
 {"key":"[\"el desodorante\",\"le déodorant\"]","batch":63,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le déodorant."}
-{"key":"[\"el lavabo\",\"le lavabo\"]","batch":63,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le lavabo."}
+{"key":"[\"el lavabo\",\"le lavabo\"]","batch":63,"family":"gap","output":"Complète. Hay una toalla sobre ___."}
 {"key":"[\"el cepillo de dientes\",\"la brosse à dents\"]","batch":63,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la brosse à dents."}
 {"key":"[\"la pasta de dientes\",\"le dentifrice\"]","batch":63,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime le dentifrice."}
 {"key":"[\"la gripe\",\"la grippe\"]","batch":63,"family":"reply","output":"¿Qué destacarías de esta historia? J’aime la grippe."}

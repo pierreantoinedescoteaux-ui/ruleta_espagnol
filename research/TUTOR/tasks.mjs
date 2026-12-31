@@ -258,7 +258,31 @@ export function course(cards=[],extras=[],discover=infer){
     }
     return [...keys]
   }
-  for(const row of byKey.values())if(row.card)row.incidental=exposed([row.card.es,row.card.example,row.tip].join(' '))
+  for(const row of byKey.values())if(row.card){
+    const {card:c,key}=row
+    row.incidental=exposed([c.es,c.example,row.tip].join(' '))
+    // A bilingual prompt can print the noun even when its article differs.
+    // Remove the translation and verify that the remaining Spanish really
+    // hides the decision. Never turn an exposed form into a recall success.
+    const leaks=t=>exposed([t.opening,t.cue].filter(Boolean).join(' ')).includes(key)
+    const full=row.full.filter(t=>!leaks(t)),gaps=row.gaps.filter(t=>!leaks(t))
+    if(gaps.length===row.gaps.length&&full.length===row.full.length&&!leaks(row.basic))continue
+    let hidden
+    const pairs=[[c.example,c.translation],...c.moreExamples??[]]
+    for(const [i,[example,translation]] of pairs.entries()){
+      if(!example||!translation)continue
+      const p=slot({...c,example,translation},i)
+      if(!p)continue
+      const cue='Complète. '+p.before+'___'+p.after
+      if(exposed(cue).includes(key)||!norm(p.answer))continue
+      hidden=task(key,c.topics[0]+' · contexte',cue,p.answer,{format:'gap',models:[p.answer,example]})
+      break
+    }
+    if(hidden)gaps.unshift(hidden)
+    if(leaks(row.basic)&&gaps.length)row.basic=gaps[0]
+    row.gaps=gaps
+    row.full=full
+  }
   // Stable dispersion only for exactly tied deadlines. Course order itself
   // never changes. Large restored batches shouldn't favor the earliest unit.
   const tie=new Map(path.map((k,i)=>[k,((i+1)*0.6180339887498949)%1]))
