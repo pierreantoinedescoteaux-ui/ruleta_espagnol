@@ -1,9 +1,9 @@
 // Is the new material reached when only Continue controls the order?
 // This is service capacity under cooperative synthetic answers, not learning.
 import {catalog} from '../catalog.mjs'
-import {next,start,save,restore,submit,request} from '../tutor.mjs'
-import {present} from '../present.mjs'
-import {indexAnswers,interpret} from '../conversation.mjs'
+import {next,start,save,restore,request} from '../tutor.mjs'
+import {present,answer as respond} from './session.mjs'
+import {indexAnswers} from '../conversation.mjs'
 import {compile} from './bank.mjs'
 import {deliver,protect,reserve} from './deliver.mjs'
 import {speaker} from './speaker.mjs'
@@ -18,8 +18,7 @@ function run(resume,turns,source,guard=true){
   const log=[]
   function take(q,day,answer){
     present(bank,s,q,day)
-    const [t,o]=interpret(index,q,answer)
-    const e=submit(s,t,o,'e'+s.log.length,day)
+    const e=respond(index,s,q,answer,day)
     assert(e)
     return e
   }

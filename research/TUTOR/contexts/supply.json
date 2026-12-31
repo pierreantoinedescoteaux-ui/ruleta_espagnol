@@ -1,0 +1,310 @@
+[
+ {
+  "topic": "Heure et durée",
+  "items": 34,
+  "one": 12,
+  "two": 6,
+  "declared": [
+   5,
+   5
+  ],
+  "inferred": [
+   7,
+   7
+  ],
+  "hybrid": [
+   13,
+   12
+  ],
+  "missing": [
+   0,
+   0
+  ]
+ },
+ {
+  "topic": "De l’adjectif à l’adverbe",
+  "items": 10,
+  "one": 2,
+  "two": 1,
+  "declared": [
+   0,
+   0
+  ],
+  "inferred": [
+   0,
+   0
+  ],
+  "hybrid": [
+   5,
+   0
+  ],
+  "missing": [
+   0,
+   0
+  ]
+ },
+ {
+  "topic": "Quel temps choisir ?",
+  "items": 7,
+  "one": 2,
+  "two": 2,
+  "declared": [
+   0,
+   0
+  ],
+  "inferred": [
+   0,
+   0
+  ],
+  "hybrid": [
+   7,
+   0
+  ],
+  "missing": [
+   0,
+   0
+  ]
+ },
+ {
+  "topic": "Les pronoms compléments",
+  "items": 24,
+  "one": 13,
+  "two": 11,
+  "declared": [
+   0,
+   0
+  ],
+  "inferred": [
+   0,
+   0
+  ],
+  "hybrid": [
+   3,
+   0
+  ],
+  "missing": [
+   0,
+   0
+  ]
+ },
+ {
+  "topic": "Les couleurs",
+  "items": 13,
+  "one": 5,
+  "two": 2,
+  "declared": [
+   0,
+   0
+  ],
+  "inferred": [
+   0,
+   0
+  ],
+  "hybrid": [
+   6,
+   0
+  ],
+  "missing": [
+   0,
+   0
+  ]
+ },
+ {
+  "topic": "Au café",
+  "items": 35,
+  "one": 15,
+  "two": 8,
+  "declared": [
+   13,
+   13
+  ],
+  "inferred": [
+   13,
+   13
+  ],
+  "hybrid": [
+   20,
+   20
+  ],
+  "missing": [
+   0,
+   0
+  ]
+ },
+ {
+  "topic": "Les verbes de A à Z",
+  "items": 67,
+  "one": 43,
+  "two": 33,
+  "declared": [
+   9,
+   9
+  ],
+  "inferred": [
+   0,
+   0
+  ],
+  "hybrid": [
+   9,
+   9
+  ],
+  "missing": [
+   0,
+   0
+  ]
+ },
+ {
+  "topic": "Faire connaissance à Cali",
+  "items": 18,
+  "one": 1,
+  "two": 0,
+  "declared": [
+   0,
+   0
+  ],
+  "inferred": [
+   0,
+   0
+  ],
+  "hybrid": [
+   1,
+   0
+  ],
+  "missing": [
+   0,
+   0
+  ]
+ },
+ {
+  "topic": "Les pronoms sujets",
+  "items": 10,
+  "one": 5,
+  "two": 3,
+  "declared": [
+   0,
+   0
+  ],
+  "inferred": [
+   0,
+   0
+  ],
+  "hybrid": [
+   4,
+   0
+  ],
+  "missing": [
+   0,
+   0
+  ]
+ },
+ {
+  "topic": "Poser des questions",
+  "items": 30,
+  "one": 11,
+  "two": 9,
+  "declared": [
+   0,
+   0
+  ],
+  "inferred": [
+   0,
+   0
+  ],
+  "hybrid": [
+   5,
+   0
+  ],
+  "missing": [
+   0,
+   0
+  ]
+ },
+ {
+  "topic": "Nombres et quantités",
+  "items": 44,
+  "one": 18,
+  "two": 13,
+  "declared": [
+   0,
+   0
+  ],
+  "inferred": [
+   0,
+   0
+  ],
+  "hybrid": [
+   39,
+   0
+  ],
+  "missing": [
+   0,
+   0
+  ]
+ },
+ {
+  "topic": "Les adjectifs et les accords",
+  "items": 10,
+  "one": 4,
+  "two": 2,
+  "declared": [
+   0,
+   0
+  ],
+  "inferred": [
+   0,
+   0
+  ],
+  "hybrid": [
+   4,
+   0
+  ],
+  "missing": [
+   0,
+   0
+  ]
+ },
+ {
+  "topic": "Would, could et should",
+  "items": 10,
+  "one": 1,
+  "two": 0,
+  "declared": [
+   0,
+   0
+  ],
+  "inferred": [
+   0,
+   0
+  ],
+  "hybrid": [
+   3,
+   0
+  ],
+  "missing": [
+   0,
+   0
+  ]
+ },
+ {
+  "topic": "Relier les idées",
+  "items": 10,
+  "one": 7,
+  "two": 7,
+  "declared": [
+   0,
+   0
+  ],
+  "inferred": [
+   0,
+   0
+  ],
+  "hybrid": [
+   4,
+   0
+  ],
+  "missing": [
+   0,
+   0
+  ]
+ }
+]

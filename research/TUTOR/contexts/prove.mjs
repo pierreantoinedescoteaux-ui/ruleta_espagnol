@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import {catalog} from '../catalog.mjs'
 import {norm,course} from '../tasks.mjs'
-import {next,request,start,save,restore,revise,submit} from '../tutor.mjs'
+import {next,request,start,save,restore,revise} from '../tutor.mjs'
 import {mission} from '../mission.mjs'
-import {interpret,indexAnswers} from '../conversation.mjs'
-import {present} from '../present.mjs'
+import {indexAnswers} from '../conversation.mjs'
+import {present,answer as respond} from './session.mjs'
 import {compile} from './bank.mjs'
 import {group,pairs} from './providers.mjs'
 import {deliver} from './deliver.mjs'
@@ -16,8 +16,7 @@ const absent=compile(cards,{evidence:false})
 assert.equal(absent.choices.size,0)
 function take(s,q,d,answer=q.models[0],help=[]){
   present(bank,s,q,d,help)
-  const [actual,o]=interpret(index,q,answer,help)
-  const e=submit(s,actual,o,'e'+s.log.length,d)
+  const e=respond(index,s,q,answer,d,help)
   assert(e)
   return e
 }
@@ -63,6 +62,11 @@ function trace(k,turns){
   const familiar=restore(save(forgotten))
   take(familiar,later,127)
   assert(!familiar.memory[k].transfers)
+  const abandoned=restore(before)
+  present(bank,abandoned,later,110,['full'])
+  const alternate=restore(save(abandoned))
+  const replay=take(alternate,later,127,later.variants[0].text)
+  assert(replay.credit.includes(k)&&!replay.fresh&&!alternate.memory[k].transfers)
   const free=deliver(bank,requested,{free:true})
   const volunteer=restore(before)
   take(volunteer,free,127)
@@ -118,7 +122,26 @@ const clean=(b,c)=>{
 assert(!cards.some(c=>clean(original,c)&&!clean(bank,c)))
 const removed=facts(original).filter(c=>!bank.byKey.get(c.key).full.some(t=>t.fact))
 const offers=b=>cards.reduce((sum,c)=>sum+b.byKey.get(c.key).full.length,0)
-const summary={cards:cards.length,baseline:facts(original).length,baselineTopics:topics(facts(original)),
+// Challenge every eligible original key again on the supplemented bank.
+// Serve real prerequisite retrieval and exercise the display and observer.
+const allVerified=cards.filter(c=>{
+  const k=c.key
+  if(choices.has(k))return evidence.has(k)
+  const full=bank.byKey.get(k).full.filter(t=>t.fact)
+  if(full.length<2)return false
+  const s=start()
+  for(const x of new Set(full.flatMap(t=>t.skills))){
+    take(s,request(bank,s,x,'due',90),90)
+  }
+  const a=request(bank,s,k,'due',96)
+  if(!a?.fact||!take(s,a,96).credit.includes(k))return false
+  const later=request(bank,s,k,'transfer',112)
+  if(!later?.fact||!later.open||later.context===a.context)return false
+  const e=take(s,later,112)
+  return e.credit.includes(k)&&s.memory[k]?.transfers===1
+})
+assert.equal(topics(allVerified),63)
+const summary={delayedAll:allVerified.length,delayedTopics:topics(allVerified),cards:cards.length,baseline:facts(original).length,baselineTopics:topics(facts(original)),
   originalOffers:offers(original),supplementedOffers:offers(bank),removed:removed.length,
   carriers:withheld.size,hidden:hidden.size,withheldForReview:Object.values(excluded).filter(x=>x==='needs review').length,
   embeddedPlans:[...evidence.values()].filter(x=>x.embedded).length,

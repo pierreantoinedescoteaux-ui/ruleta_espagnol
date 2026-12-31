@@ -2,11 +2,11 @@
 // Continue and all credit decisions use the ordinary TUTOR event loop.
 import {createInterface} from 'node:readline'
 import {catalog} from '../catalog.mjs'
-import {next,start,request,submit} from '../tutor.mjs'
-import {interpret,indexAnswers} from '../conversation.mjs'
-import {present} from '../present.mjs'
+import {next,start,request} from '../tutor.mjs'
+import {indexAnswers} from '../conversation.mjs'
+import {present,answer as respond} from './session.mjs'
 import {compile} from './bank.mjs'
-import {deliver,protect} from './deliver.mjs'
+import {deliver,reserve} from './deliver.mjs'
 const {bank,choices}=compile(catalog(63))
 const index=indexAnswers(bank)
 const word=process.argv[2]??'diez minutos'
@@ -20,7 +20,7 @@ const [first,later]=choices.get(key)
 const s=start()
 let day=1,mode='goal',help=[],free=false
 function pick(){
-  if(mode==='continue'||s.follow)return protect(bank,s,next(bank,s,day),day)
+  if(mode==='continue'||s.follow)return reserve(bank,choices,s,next(bank,s,day),day)
   const performed=t=>s.log.find(e=>e.target===key&&e.object===t.object&&e.credit.includes(key))
   const prior=performed(first)
   const goal=prior?later:first
@@ -67,8 +67,7 @@ for await(const line of createInterface({input:process.stdin})){
     if(a==='/libre')free=!free
     help=[]
   }else if(q&&(q.new||a)){
-    const [actual,o]=interpret(index,q,a,help)
-    const e=submit(s,actual,o,'e'+s.log.length,day)
+    const e=respond(index,s,q,a,day,help)
     if(!q.new)console.log(e.message==='met'?'Message compris.':'Réponse à préciser.',
       e.shown.length?'À reprendre sans aide.':'',e.pending.length?'Une autre tournure reste à pratiquer.':'')
     if(q.fact?.carrier)console.log('Réemplois différés de l’objectif ·',s.memory[key]?.transfers??0)

@@ -1,0 +1,316 @@
+{
+ "delayedAll": 1286,
+ "delayedTopics": 63,
+ "cards": 2520,
+ "baseline": 1199,
+ "baselineTopics": 49,
+ "originalOffers": 6737,
+ "supplementedOffers": 6742,
+ "removed": 0,
+ "carriers": 165,
+ "hidden": 170,
+ "withheldForReview": 0,
+ "embeddedPlans": 10,
+ "pairs": 87,
+ "verified": 87,
+ "total": 1286,
+ "combinedTopics": 63,
+ "missing": 0,
+ "newTopics": 14,
+ "added": [
+  {
+   "topic": "Heure et durée",
+   "eligible": 34,
+   "reached": 3,
+   "sample": {
+    "es": "diez minutos",
+    "guided": [
+     "¿Qué has descubierto hace un momento?",
+     "Dis ce que tu viens de découvrir. Le train arrive dans dix minutes.",
+     "Acabo de descubrir que el tren llega en diez minutos."
+    ],
+    "delayed": [
+     "¿Qué deberían saber tus amigos?",
+     "Information à transmettre · La pièce de théâtre commence dans dix minutes.",
+     "Voy a contarles que la obra de teatro empieza en diez minutos."
+    ],
+    "alternative": "Les contaré que la obra de teatro empieza en diez minutos.",
+    "embedded": false,
+    "afterAlternative": "Tu vas danser. Vas ___ bailar."
+   }
+  },
+  {
+   "topic": "De l’adjectif à l’adverbe",
+   "eligible": 10,
+   "reached": 1,
+   "sample": {
+    "es": "bien",
+    "guided": [
+     "¿Qué has descubierto hace un momento?",
+     "Dis ce que tu viens de découvrir. La robe me va ___. Forme l’adverbe à partir de « bueno ».",
+     "Acabo de descubrir que el vestido me queda bien."
+    ],
+    "delayed": [
+     "¿Qué deberían saber tus amigos?",
+     "Information à transmettre · La grand-mère d’Ana chante très ___. Forme l’adverbe à partir de « bueno ».",
+     "Voy a contarles que la abuela de Ana canta muy bien."
+    ],
+    "alternative": "Les contaré que la abuela de Ana canta muy bien.",
+    "embedded": false,
+    "afterAlternative": "Tu vas danser. Vas ___ bailar."
+   }
+  },
+  {
+   "topic": "Quel temps choisir ?",
+   "eligible": 7,
+   "reached": 2,
+   "sample": {
+    "es": "viajo",
+    "guided": [
+     "¿Qué has descubierto hace un momento?",
+     "Dis ce que tu viens de découvrir. Je voyage fréquemment en train.",
+     "Acabo de descubrir que viajo frecuentemente en tren."
+    ],
+    "delayed": [
+     "¿Qué deberían saber tus amigos?",
+     "Information à transmettre · Je voyage en Colombie.",
+     "Voy a contarles que viajo por Colombia."
+    ],
+    "alternative": "Les contaré que viajo por Colombia.",
+    "embedded": false,
+    "afterAlternative": "Tu vas danser. Vas ___ bailar."
+   }
+  },
+  {
+   "topic": "Les pronoms compléments",
+   "eligible": 24,
+   "reached": 1,
+   "sample": {
+    "es": "contigo",
+    "guided": [
+     "¿Qué has descubierto hace un momento?",
+     "Dis ce que tu viens de découvrir. Je vais être sincère avec toi.",
+     "Acabo de descubrir que voy a ser sincero contigo."
+    ],
+    "delayed": [
+     "¿Qué deberían saber tus amigos?",
+     "Information à transmettre · Je suis d’accord avec toi.",
+     "Voy a contarles que estoy de acuerdo contigo."
+    ],
+    "alternative": "Les contaré que estoy de acuerdo contigo.",
+    "embedded": false,
+    "afterAlternative": "Tu vas danser. Vas ___ bailar."
+   }
+  },
+  {
+   "topic": "Les couleurs",
+   "eligible": 13,
+   "reached": 1,
+   "sample": {
+    "es": "azul",
+    "guided": [
+     "¿Qué has descubierto hace un momento?",
+     "Dis ce que tu viens de découvrir. Combien coûte le chemisier bleu ?",
+     "Acabo de descubrir cuánto cuesta la blusa azul."
+    ],
+    "delayed": [
+     "¿Qué deberían saber tus amigos?",
+     "Information à transmettre · Le ciel est bleu.",
+     "Voy a contarles que el cielo está azul."
+    ],
+    "alternative": "Les contaré que el cielo está azul.",
+    "embedded": false,
+    "afterAlternative": "Tu vas danser. Vas ___ bailar."
+   }
+  },
+  {
+   "topic": "Au café",
+   "eligible": 35,
+   "reached": 5,
+   "sample": {
+    "es": "al fondo",
+    "guided": [
+     "¿Qué has descubierto hace un momento?",
+     "Dis ce que tu viens de découvrir. Les vêtements pour femmes sont au fond du magasin.",
+     "Acabo de descubrir que la ropa de mujer está al fondo de la tienda."
+    ],
+    "delayed": [
+     "¿Qué deberían saber tus amigos?",
+     "Information à transmettre · La salle de classe est au fond.",
+     "Voy a contarles que el aula está al fondo."
+    ],
+    "alternative": "Les contaré que el aula está al fondo.",
+    "embedded": false,
+    "afterAlternative": "Tu vas danser. Vas ___ bailar."
+   }
+  },
+  {
+   "topic": "Les verbes de A à Z",
+   "eligible": 67,
+   "reached": 16,
+   "sample": {
+    "es": "aprender",
+    "guided": [
+     "¿Qué has descubierto hace un momento?",
+     "Dis ce que tu viens de découvrir. Aujourd’hui, on va apprendre une règle de grammaire.",
+     "Acabo de descubrir que hoy vamos a aprender una regla de gramática."
+    ],
+    "delayed": [
+     "¿Qué deberían saber tus amigos?",
+     "Information à transmettre · Je veux apprendre une autre langue.",
+     "Voy a contarles que quiero aprender otro idioma."
+    ],
+    "alternative": "Les contaré que quiero aprender otro idioma.",
+    "embedded": false,
+    "afterAlternative": "Tu vas danser. Vas ___ bailar."
+   }
+  },
+  {
+   "topic": "Faire connaissance à Cali",
+   "eligible": 18,
+   "reached": 1,
+   "sample": {
+    "es": "me encantaría",
+    "guided": [
+     "¿Qué harías con más tiempo libre?",
+     "Si j’avais le temps, ça me ferait très plaisir de cacher le cadeau.",
+     "Si tuviera tiempo, me encantaría esconder el regalo."
+    ],
+    "delayed": [
+     "¿Por qué no vienes?",
+     "Activité · accompagner ma sœur chez le médecin · Réaction · ça me ferait très plaisir · Empêchement · tu vas travailler.",
+     "Me encantaría acompañar a mi hermana al médico, pero voy a trabajar."
+    ],
+    "alternative": "Me encantaría acompañar a mi hermana al médico, pero trabajaré.",
+    "embedded": false,
+    "afterAlternative": "Tu vas danser. Vas ___ bailar."
+   }
+  },
+  {
+   "topic": "Les pronoms sujets",
+   "eligible": 10,
+   "reached": 1,
+   "sample": {
+    "es": "yo",
+    "guided": [
+     "¿Qué has descubierto hace un momento?",
+     "Dis ce que tu viens de découvrir. Moi aussi, je veux y aller.",
+     "Acabo de descubrir que yo también quiero ir."
+    ],
+    "delayed": [
+     "¿Qué deberían saber tus amigos?",
+     "Information à transmettre · Moi, je ferais le voyage en bus.",
+     "Voy a contarles que yo haría el viaje en bus."
+    ],
+    "alternative": "Les contaré que yo haría el viaje en bus.",
+    "embedded": false,
+    "afterAlternative": "Tu vas danser. Vas ___ bailar."
+   }
+  },
+  {
+   "topic": "Poser des questions",
+   "eligible": 30,
+   "reached": 5,
+   "sample": {
+    "es": "quién",
+    "guided": [
+     "¿Qué has descubierto hace un momento?",
+     "Dis ce que tu viens de découvrir. Qui est ton coéquipier ?",
+     "Acabo de descubrir quién es tu compañero de equipo."
+    ],
+    "delayed": [
+     "¿Qué información te falta?",
+     "Question à poser · Qui s’occupe du jardin ?",
+     "Voy a preguntar quién cuida el jardín."
+    ],
+    "alternative": "Preguntaré quién cuida el jardín.",
+    "embedded": false,
+    "afterAlternative": "Tu vas danser. Vas ___ bailar."
+   }
+  },
+  {
+   "topic": "Nombres et quantités",
+   "eligible": 44,
+   "reached": 6,
+   "sample": {
+    "es": "dos",
+    "guided": [
+     "¿Qué has descubierto hace un momento?",
+     "Dis ce que tu viens de découvrir. J’ai acheté deux cahiers à la papeterie du quartier.",
+     "Acabo de descubrir que compré dos cuadernos en la papelería del barrio."
+    ],
+    "delayed": [
+     "¿Qué información te falta?",
+     "Question à poser · Combien coûtent deux cafés ?",
+     "Voy a preguntar cuánto cuestan dos cafés."
+    ],
+    "alternative": "Preguntaré cuánto cuestan dos cafés.",
+    "embedded": false,
+    "afterAlternative": "Tu vas danser. Vas ___ bailar."
+   }
+  },
+  {
+   "topic": "Les adjectifs et les accords",
+   "eligible": 10,
+   "reached": 1,
+   "sample": {
+    "es": "lleno",
+    "guided": [
+     "¿Qué has descubierto hace un momento?",
+     "Dis ce que tu viens de découvrir. Le théâtre est plein ce soir.",
+     "Acabo de descubrir que el teatro está lleno esta noche."
+    ],
+    "delayed": [
+     "¿Qué deberían saber tus amigos?",
+     "Information à transmettre · Le journal intime de ma grand-mère est plein de souvenirs.",
+     "Voy a contarles que el diario de mi abuela está lleno de recuerdos."
+    ],
+    "alternative": "Les contaré que el diario de mi abuela está lleno de recuerdos.",
+    "embedded": false,
+    "afterAlternative": "Tu vas danser. Vas ___ bailar."
+   }
+  },
+  {
+   "topic": "Would, could et should",
+   "eligible": 10,
+   "reached": 1,
+   "sample": {
+    "es": "me gustaría",
+    "guided": [
+     "¿Qué harías con más tiempo libre?",
+     "Si j’avais le temps, j’aimerais découvrir un nouvel endroit.",
+     "Si tuviera tiempo, me gustaría descubrir un lugar nuevo."
+    ],
+    "delayed": [
+     "¿Por qué no vienes?",
+     "Activité · souhaiter bonne chance à l’équipe · Réaction · j’aimerais · Empêchement · tu vas travailler.",
+     "Me gustaría desear buena suerte al equipo, pero voy a trabajar."
+    ],
+    "alternative": "Me gustaría desear buena suerte al equipo, pero trabajaré.",
+    "embedded": false,
+    "afterAlternative": "Tu vas danser. Vas ___ bailar."
+   }
+  },
+  {
+   "topic": "Relier les idées",
+   "eligible": 10,
+   "reached": 3,
+   "sample": {
+    "es": "por",
+    "guided": [
+     "¿Qué has descubierto hace un momento?",
+     "Dis ce que tu viens de découvrir. Je suis nerveux à cause de l’examen.",
+     "Acabo de descubrir que estoy nervioso por el examen."
+    ],
+    "delayed": [
+     "¿Qué deberían saber tus amigos?",
+     "Information à transmettre · Le voyage de retour a été long à cause de la pluie.",
+     "Voy a contarles que el viaje de regreso fue largo por la lluvia."
+    ],
+    "alternative": "Les contaré que el viaje de regreso fue largo por la lluvia.",
+    "embedded": false,
+    "afterAlternative": "Tu vas danser. Vas ___ bailar."
+   }
+  }
+ ]
+}
