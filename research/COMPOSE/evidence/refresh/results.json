@@ -1,0 +1,787 @@
+{
+ "bytes": 702242,
+ "gzipBytes": 114543,
+ "reviews": {
+  "votes51": {
+   "all": {
+    "n": 86,
+    "grammar": 84,
+    "meaning": 81,
+    "odd": 50,
+    "useful": 79,
+    "oddKept": 44,
+    "descriptiveInterval": [
+     0.841,
+     0.96
+    ]
+   },
+   "hybrid": {
+    "n": 18,
+    "grammar": 18,
+    "meaning": 18,
+    "odd": 10,
+    "useful": 18,
+    "oddKept": 10,
+    "descriptiveInterval": [
+     0.824,
+     1.0
+    ]
+   },
+   "inferred": {
+    "n": 10,
+    "grammar": 10,
+    "meaning": 7,
+    "odd": 7,
+    "useful": 7,
+    "oddKept": 4,
+    "descriptiveInterval": [
+     0.397,
+     0.892
+    ]
+   },
+   "local": {
+    "n": 8,
+    "grammar": 8,
+    "meaning": 7,
+    "odd": 0,
+    "useful": 7,
+    "oddKept": 0,
+    "descriptiveInterval": [
+     0.529,
+     0.978
+    ]
+   },
+   "stress": {
+    "n": 40,
+    "grammar": 38,
+    "meaning": 39,
+    "odd": 29,
+    "useful": 37,
+    "oddKept": 26,
+    "descriptiveInterval": [
+     0.801,
+     0.974
+    ]
+   },
+   "wide": {
+    "n": 10,
+    "grammar": 10,
+    "meaning": 10,
+    "odd": 4,
+    "useful": 10,
+    "oddKept": 4,
+    "descriptiveInterval": [
+     0.722,
+     1.0
+    ]
+   }
+  },
+  "votes63": {
+   "all": {
+    "n": 110,
+    "grammar": 110,
+    "meaning": 108,
+    "odd": 55,
+    "useful": 108,
+    "oddKept": 55,
+    "descriptiveInterval": [
+     0.936,
+     0.995
+    ]
+   },
+   "actions": {
+    "n": 18,
+    "grammar": 18,
+    "meaning": 17,
+    "odd": 6,
+    "useful": 17,
+    "oddKept": 6,
+    "descriptiveInterval": [
+     0.742,
+     0.99
+    ]
+   },
+   "expansion": {
+    "n": 22,
+    "grammar": 22,
+    "meaning": 21,
+    "odd": 18,
+    "useful": 21,
+    "oddKept": 18,
+    "descriptiveInterval": [
+     0.782,
+     0.992
+    ]
+   },
+   "first": {
+    "n": 16,
+    "grammar": 16,
+    "meaning": 16,
+    "odd": 10,
+    "useful": 16,
+    "oddKept": 10,
+    "descriptiveInterval": [
+     0.806,
+     1.0
+    ]
+   },
+   "functional": {
+    "n": 20,
+    "grammar": 20,
+    "meaning": 20,
+    "odd": 3,
+    "useful": 20,
+    "oddKept": 3,
+    "descriptiveInterval": [
+     0.839,
+     1.0
+    ]
+   },
+   "local": {
+    "n": 10,
+    "grammar": 10,
+    "meaning": 10,
+    "odd": 0,
+    "useful": 10,
+    "oddKept": 0,
+    "descriptiveInterval": [
+     0.722,
+     1.0
+    ]
+   },
+   "stress": {
+    "n": 24,
+    "grammar": 24,
+    "meaning": 24,
+    "odd": 18,
+    "useful": 24,
+    "oddKept": 18,
+    "descriptiveInterval": [
+     0.862,
+     1.0
+    ]
+   }
+  },
+  "edge-votes": {
+   "all": {
+    "n": 48,
+    "grammar": 48,
+    "meaning": 46,
+    "odd": 21,
+    "useful": 46,
+    "oddKept": 19,
+    "descriptiveInterval": [
+     0.86,
+     0.988
+    ]
+   },
+   "edge": {
+    "n": 48,
+    "grammar": 48,
+    "meaning": 46,
+    "odd": 21,
+    "useful": 46,
+    "oddKept": 19,
+    "descriptiveInterval": [
+     0.86,
+     0.988
+    ]
+   }
+  },
+  "final-lesson-votes": {
+   "all": {
+    "n": 48,
+    "grammar": 48,
+    "meaning": 47,
+    "odd": 22,
+    "useful": 36,
+    "oddKept": 10,
+    "descriptiveInterval": [
+     0.612,
+     0.851
+    ]
+   }
+  },
+  "revised-lesson-votes": {
+   "all": {
+    "n": 48,
+    "grammar": 47,
+    "meaning": 46,
+    "odd": 16,
+    "useful": 42,
+    "oddKept": 11,
+    "descriptiveInterval": [
+     0.753,
+     0.941
+    ]
+   }
+  },
+  "auto": {
+   "n": 16,
+   "changed": 16,
+   "varied": 0,
+   "intact": 16,
+   "intactAndVaried": 0
+  },
+  "manual": {
+   "n": 16,
+   "changed": 14,
+   "varied": 15,
+   "intact": 14,
+   "intactAndVaried": 13
+  },
+  "revised": {
+   "n": 32,
+   "changed": 32,
+   "varied": 32,
+   "intact": 32,
+   "intactAndVaried": 32
+  }
+ },
+ "sensitivity": {
+  "5": {
+   "manualSecondsPer100": 964.3,
+   "compiledSecondsPer100": 500.0,
+   "savedPercent": 48.1
+  },
+  "15": {
+   "manualSecondsPer100": 2107.1,
+   "compiledSecondsPer100": 1500.0,
+   "savedPercent": 28.8
+  },
+  "60": {
+   "manualSecondsPer100": 7250.0,
+   "compiledSecondsPer100": 6000.0,
+   "savedPercent": 17.2
+  }
+ },
+ "perBatch": {
+  "5": {
+   "new": 231,
+   "newMatchedRoles": 314,
+   "reviewedRecordsPer100Roles": 73.6,
+   "checksAtOnePerRolePer100Matched": [
+    2575,
+    7725,
+    30898
+   ]
+  },
+  "20": {
+   "new": 593,
+   "newMatchedRoles": 415,
+   "reviewedRecordsPer100Roles": 142.9,
+   "checksAtOnePerRolePer100Matched": [
+    5001,
+    15004,
+    60014
+   ]
+  },
+  "51": {
+   "new": 1358,
+   "newMatchedRoles": 1338,
+   "reviewedRecordsPer100Roles": 101.5,
+   "checksAtOnePerRolePer100Matched": [
+    3552,
+    10657,
+    42628
+   ]
+  },
+  "57": {
+   "new": 142,
+   "newMatchedRoles": 122,
+   "reviewedRecordsPer100Roles": 116.4,
+   "checksAtOnePerRolePer100Matched": [
+    4074,
+    12221,
+    48885
+   ]
+  },
+  "63": {
+   "new": 196,
+   "newMatchedRoles": 149,
+   "reviewedRecordsPer100Roles": 131.5,
+   "checksAtOnePerRolePer100Matched": [
+    4604,
+    13812,
+    55248
+   ]
+  }
+ },
+ "semanticComparison": {
+  "missing": {
+   "entries": 2520,
+   "positive": 2355,
+   "negative": 15177,
+   "unresolved": 108,
+   "offered": 0,
+   "missed": 2355,
+   "blocked": 0,
+   "wrong": 0,
+   "uncertain": 0,
+   "matched": 0,
+   "servedKeys": 0,
+   "twoSettings": 0
+  },
+  "declared": {
+   "entries": 2520,
+   "positive": 2355,
+   "negative": 15177,
+   "unresolved": 108,
+   "offered": 1329,
+   "missed": 1026,
+   "blocked": 0,
+   "wrong": 0,
+   "uncertain": 0,
+   "matched": 1329,
+   "servedKeys": 1267,
+   "twoSettings": 1329
+  },
+  "inferred": {
+   "entries": 2520,
+   "positive": 2355,
+   "negative": 15177,
+   "unresolved": 108,
+   "offered": 1521,
+   "missed": 891,
+   "blocked": 0,
+   "wrong": 56,
+   "uncertain": 1,
+   "matched": 1464,
+   "servedKeys": 1393,
+   "twoSettings": 1464
+  },
+  "hybrid": {
+   "entries": 2520,
+   "positive": 2355,
+   "negative": 15177,
+   "unresolved": 108,
+   "offered": 1717,
+   "missed": 648,
+   "blocked": 0,
+   "wrong": 4,
+   "uncertain": 6,
+   "matched": 1707,
+   "servedKeys": 1583,
+   "twoSettings": 1707
+  },
+  "wide": {
+   "entries": 2520,
+   "positive": 2355,
+   "negative": 15177,
+   "unresolved": 108,
+   "offered": 1564,
+   "missed": 821,
+   "blocked": 0,
+   "wrong": 26,
+   "uncertain": 4,
+   "matched": 1534,
+   "servedKeys": 1393,
+   "twoSettings": 1534
+  },
+  "shared": {
+   "entries": 2520,
+   "positive": 2355,
+   "negative": 15177,
+   "unresolved": 108,
+   "offered": 1519,
+   "missed": 847,
+   "blocked": 0,
+   "wrong": 7,
+   "uncertain": 4,
+   "matched": 1508,
+   "servedKeys": 1393,
+   "twoSettings": 1508
+  },
+  "combined": {
+   "entries": 2520,
+   "positive": 2355,
+   "negative": 15177,
+   "unresolved": 108,
+   "offered": 1857,
+   "missed": 510,
+   "blocked": 0,
+   "wrong": 5,
+   "uncertain": 7,
+   "matched": 1845,
+   "servedKeys": 1583,
+   "twoSettings": 1845
+  },
+  "sibling": {
+   "entries": 2520,
+   "positive": 2355,
+   "negative": 15177,
+   "unresolved": 108,
+   "offered": 1948,
+   "missed": 457,
+   "blocked": 34,
+   "wrong": 16,
+   "uncertain": 12,
+   "matched": 1886,
+   "servedKeys": 1541,
+   "twoSettings": 1886
+  },
+  "union": {
+   "entries": 2520,
+   "positive": 2355,
+   "negative": 15177,
+   "unresolved": 108,
+   "offered": 1963,
+   "missed": 442,
+   "blocked": 34,
+   "wrong": 16,
+   "uncertain": 12,
+   "matched": 1901,
+   "servedKeys": 1541,
+   "twoSettings": 1901
+  },
+  "agreement": {
+   "entries": 2520,
+   "positive": 2355,
+   "negative": 15177,
+   "unresolved": 108,
+   "offered": 1284,
+   "missed": 1071,
+   "blocked": 0,
+   "wrong": 0,
+   "uncertain": 0,
+   "matched": 1284,
+   "servedKeys": 1241,
+   "twoSettings": 1284
+  },
+  "triaged": {
+   "entries": 2520,
+   "positive": 2355,
+   "negative": 15177,
+   "unresolved": 108,
+   "offered": 2011,
+   "missed": 344,
+   "blocked": 13,
+   "wrong": 0,
+   "uncertain": 0,
+   "matched": 1998,
+   "servedKeys": 1609,
+   "twoSettings": 1998,
+   "checks": 985,
+   "checkedCards": 858,
+   "auditOnly": 182,
+   "recoveredFromSilence": 6
+  },
+  "reviewed": {
+   "entries": 2520,
+   "positive": 2355,
+   "negative": 15177,
+   "unresolved": 108,
+   "offered": 2355,
+   "missed": 0,
+   "blocked": 17,
+   "wrong": 0,
+   "uncertain": 0,
+   "matched": 2338,
+   "servedKeys": 1660,
+   "twoSettings": 2338
+  },
+  "wrong": {
+   "entries": 2520,
+   "positive": 2355,
+   "negative": 15177,
+   "unresolved": 108,
+   "offered": 2520,
+   "missed": 2355,
+   "blocked": 1127,
+   "wrong": 1393,
+   "uncertain": 0,
+   "matched": 0,
+   "servedKeys": 0,
+   "twoSettings": 0
+  }
+ },
+ "diversity": {
+  "stress": {
+   "rows": 1000,
+   "topics": 51,
+   "settings": 8,
+   "objects": 1000,
+   "actions": 4,
+   "actionObject": 1000,
+   "withoutObjectOrSimpleSlots": 15
+  },
+  "physical": {
+   "rows": 683,
+   "topics": 28,
+   "settings": 9,
+   "objects": 231,
+   "actions": 4,
+   "actionObject": 293,
+   "withoutObjectOrSimpleSlots": 11
+  },
+  "desire": {
+   "rows": 154,
+   "topics": 28,
+   "settings": 1,
+   "objects": 154,
+   "actions": 1,
+   "actionObject": 154,
+   "withoutObjectOrSimpleSlots": 1
+  },
+  "combined": {
+   "rows": 3748,
+   "topics": 63,
+   "settings": 24,
+   "objects": 1589,
+   "actions": 172,
+   "actionObject": 3033,
+   "withoutObjectOrSimpleSlots": 406
+  },
+  "hybrid": {
+   "rows": 5596,
+   "topics": 63,
+   "settings": 24,
+   "objects": 1589,
+   "actions": 172,
+   "actionObject": 4525,
+   "withoutObjectOrSimpleSlots": 407
+  },
+  "reviewedLessons": {
+   "rows": 1392,
+   "topics": 51,
+   "settings": 8,
+   "objects": 1387,
+   "actions": 8,
+   "actionObject": 1388,
+   "withoutObjectOrSimpleSlots": 9
+  },
+  "sibling": {
+   "rows": 1000,
+   "topics": 40,
+   "settings": 15,
+   "objects": 786,
+   "actions": 12,
+   "actionObject": 1000,
+   "withoutObjectOrSimpleSlots": 17
+  }
+ },
+ "responses": {
+  "attacks": {
+   "ordinary": {
+    "n": 31,
+    "positive": 23,
+    "met": 23,
+    "negative": 8,
+    "changed": 2,
+    "unknown": 6,
+    "falseAccept": 0,
+    "falseReject": 0,
+    "errors": 7,
+    "identified": 7,
+    "wrongGrammar": 0,
+    "unsafeGrammar": 0,
+    "credit": 14,
+    "falseCredit": 0,
+    "unlicensed": 17,
+    "overreach": 0
+   },
+   "all": {
+    "n": 144,
+    "positive": 84,
+    "met": 62,
+    "negative": 57,
+    "changed": 5,
+    "unknown": 77,
+    "falseAccept": 0,
+    "falseReject": 0,
+    "errors": 20,
+    "identified": 17,
+    "wrongGrammar": 0,
+    "unsafeGrammar": 0,
+    "credit": 38,
+    "falseCredit": 0,
+    "unlicensed": 86,
+    "overreach": 0
+   },
+   "open": {
+    "n": 27,
+    "positive": 17,
+    "met": 8,
+    "negative": 8,
+    "changed": 0,
+    "unknown": 19,
+    "falseAccept": 0,
+    "falseReject": 0,
+    "errors": 1,
+    "identified": 1,
+    "wrongGrammar": 0,
+    "unsafeGrammar": 0,
+    "credit": 6,
+    "falseCredit": 0,
+    "unlicensed": 12,
+    "overreach": 0
+   },
+   "hard": {
+    "n": 113,
+    "positive": 61,
+    "met": 39,
+    "negative": 49,
+    "changed": 3,
+    "unknown": 71,
+    "falseAccept": 0,
+    "falseReject": 0,
+    "errors": 13,
+    "identified": 10,
+    "wrongGrammar": 0,
+    "unsafeGrammar": 0,
+    "credit": 24,
+    "falseCredit": 0,
+    "unlicensed": 69,
+    "overreach": 0
+   }
+  },
+  "fresh": {
+   "ordinary": {
+    "n": 39,
+    "positive": 37,
+    "met": 33,
+    "negative": 1,
+    "changed": 0,
+    "unknown": 6,
+    "falseAccept": 0,
+    "falseReject": 0,
+    "errors": 8,
+    "identified": 8,
+    "wrongGrammar": 0,
+    "unsafeGrammar": 0,
+    "credit": 22,
+    "falseCredit": 0,
+    "unlicensed": 15,
+    "overreach": 0
+   },
+   "all": {
+    "n": 83,
+    "positive": 67,
+    "met": 49,
+    "negative": 8,
+    "changed": 5,
+    "unknown": 29,
+    "falseAccept": 0,
+    "falseReject": 0,
+    "errors": 10,
+    "identified": 10,
+    "wrongGrammar": 0,
+    "unsafeGrammar": 0,
+    "credit": 34,
+    "falseCredit": 0,
+    "unlicensed": 35,
+    "overreach": 0
+   },
+   "open": {
+    "n": 6,
+    "positive": 5,
+    "met": 3,
+    "negative": 0,
+    "changed": 0,
+    "unknown": 3,
+    "falseAccept": 0,
+    "falseReject": 0,
+    "errors": 0,
+    "identified": 0,
+    "wrongGrammar": 0,
+    "unsafeGrammar": 0,
+    "credit": 2,
+    "falseCredit": 0,
+    "unlicensed": 2,
+    "overreach": 0
+   },
+   "hard": {
+    "n": 44,
+    "positive": 30,
+    "met": 16,
+    "negative": 7,
+    "changed": 5,
+    "unknown": 23,
+    "falseAccept": 0,
+    "falseReject": 0,
+    "errors": 2,
+    "identified": 2,
+    "wrongGrammar": 0,
+    "unsafeGrammar": 0,
+    "credit": 12,
+    "falseCredit": 0,
+    "unlicensed": 20,
+    "overreach": 0
+   }
+  },
+  "workshop": {
+   "ordinary": {
+    "n": 18,
+    "positive": 17,
+    "met": 17,
+    "negative": 1,
+    "changed": 0,
+    "unknown": 1,
+    "falseAccept": 0,
+    "falseReject": 0,
+    "errors": 7,
+    "identified": 7,
+    "wrongGrammar": 0,
+    "unsafeGrammar": 0,
+    "credit": 8,
+    "falseCredit": 0,
+    "unlicensed": 10,
+    "overreach": 0
+   },
+   "all": {
+    "n": 34,
+    "positive": 28,
+    "met": 28,
+    "negative": 4,
+    "changed": 3,
+    "unknown": 3,
+    "falseAccept": 0,
+    "falseReject": 0,
+    "errors": 8,
+    "identified": 8,
+    "wrongGrammar": 0,
+    "unsafeGrammar": 0,
+    "credit": 16,
+    "falseCredit": 0,
+    "unlicensed": 18,
+    "overreach": 0
+   },
+   "hard": {
+    "n": 16,
+    "positive": 11,
+    "met": 11,
+    "negative": 3,
+    "changed": 3,
+    "unknown": 2,
+    "falseAccept": 0,
+    "falseReject": 0,
+    "errors": 1,
+    "identified": 1,
+    "wrongGrammar": 0,
+    "unsafeGrammar": 0,
+    "credit": 8,
+    "falseCredit": 0,
+    "unlicensed": 8,
+    "overreach": 0
+   },
+   "open": {
+    "n": 9,
+    "positive": 8,
+    "met": 8,
+    "negative": 0,
+    "changed": 0,
+    "unknown": 1,
+    "falseAccept": 0,
+    "falseReject": 0,
+    "errors": 1,
+    "identified": 1,
+    "wrongGrammar": 0,
+    "unsafeGrammar": 0,
+    "credit": 4,
+    "falseCredit": 0,
+    "unlicensed": 5,
+    "overreach": 0
+   }
+  }
+ }
+}

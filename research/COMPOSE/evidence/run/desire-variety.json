@@ -1,0 +1,46 @@
+{
+ "counts": {
+  "attempts": 154
+ },
+ "distinct_candidates": 154,
+ "after_surface_slot_controls": 154,
+ "topics": {
+  "vêtements et boutiques": 2,
+  "au marché": 1,
+  "course à pied": 4,
+  "en classe": 11,
+  "quand et où": 1,
+  "objets perdus": 1,
+  "se présenter": 2,
+  "arts et sorties": 9,
+  "les services en ville": 7,
+  "faire les courses": 3,
+  "au café": 5,
+  "une soirée salsa à cali": 2,
+  "les verbes de a à z": 9,
+  "sports et jeux": 5,
+  "monter un projet": 16,
+  "se faire comprendre": 5,
+  "vacances et loisirs": 12,
+  "chez moi": 8,
+  "vivre ensemble": 4,
+  "raconter une histoire": 7,
+  "à la carte": 7,
+  "au travail": 1,
+  "parler des autres": 5,
+  "à la salle de sport": 1,
+  "écrans et messages": 11,
+  "émotions": 7,
+  "la toilette et les soins": 4,
+  "décrire un lieu": 4
+ },
+ "topics_per_part": {
+  "desire": 28,
+  "object": 28,
+  "time": 28
+ },
+ "by_target": {
+  "desire": 154
+ },
+ "inspect": "Review meaning slots, implementation reuse, grammar and cost independently."
+}

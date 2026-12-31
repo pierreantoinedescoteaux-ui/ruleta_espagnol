@@ -1,4 +1,15 @@
-# COMPOSE transfer A · partial · R268, R269, R273, R275
+# COMPOSE transfer A · research handoff · R268, R269, R273, R275
+
+## Current decision
+
+**Bounded offline composition and transfer demonstrated. General grading failed. Learning in people untested.** Use the [workshop](Atelier.html) and [evidence report](TRANSFER-RESULTS.md). Clean replay from the repository root with `python3 -B research/COMPOSE/transfer/replay.py --browser`. Omit `--browser` on a host without Playwright and Chromium. The command prints the temporary directory, including a second playable pack of unseen topics. All earlier “next” items below are the chronological experiment log.
+
+- eacebb0 passed a clean replay. All 2,520 keys accounted for, 1,674 with distinct candidate tasks across 63 topics. 1,000 different action/object pairs in each of two stress runs. The primary run still uses only eight settings. Real guided lessons for 51 topics. The separate statement, changed setting and delayed retrieval test completed 1,384 of 1,392 synthetic reviewed starts. Eight ambiguous senses withheld. No mastery claim.
+- In the external pack, 42 lessons from 44 new cards without grammar edits. A printing lesson transferred to beekeeping on an offline browser after reload. In independent letterpress replies the reader recognized 4/16 immediately. Twelve shorter retries succeeded using one recurring structure. Keep clarification available. General free speech remains unsupported.
+- [Pinned comparison](evidence/run/connected-results.json) and [later compatible handoff](evidence/refresh/connect.json) kept separate. The later real chain consumed 1,302/1,304 requests, including 48 repeats. No copied or unresolved control received credit. Two *esperar* skips can be resolved with one reviewed sense. Fixed French *d’être* after the upstream alert and replayed both sibling snapshots. Agent review measured. Human cost and a tenfold all-in saving remain unknown.
+- For the next untouched batch use `node research/COMPOSE/transfer/demo.mjs /tmp/atelier-new.html /tmp/cards.json` with a fresh destination and public cards in the [documented schema](TRANSFER-RESULTS.md). Keep reading and authorship independent. The most informative next measurement is how often a real learner can clarify without seeing an answer. No personal data or participant study in this research branch.
+
+## Checkpoint history
 
 ## Before tests · pinned 281ee2f3a6c89f8a3aacc78cfc525cc1e145f692
 

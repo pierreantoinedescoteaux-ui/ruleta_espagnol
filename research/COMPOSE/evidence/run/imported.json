@@ -1,0 +1,130 @@
+[
+ {
+  "key": "hold-1",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur la presse typographique dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "es": "Si voy a la biblioteca, voy a buscar información sobre la prensa tipográfica que mencionaste ayer porque quiero aprender más.",
+  "foil": "unknown",
+  "message": "met",
+  "selected": [
+   "hold-1"
+  ],
+  "past": "independent"
+ },
+ {
+  "key": "hold-2",
+  "fr": "Si on part en voyage, je vais emporter le composteur du typographe dont tu m’as parlé hier parce que ça peut me servir.",
+  "es": "Si salimos de viaje, voy a llevar el componedor que mencionaste ayer porque me puede servir.",
+  "foil": "unknown",
+  "message": "unknown"
+ },
+ {
+  "key": "hold-3",
+  "fr": "Si on part en voyage, je vais emporter les caractères mobiles dont tu m’as parlé hier parce que ça peut me servir.",
+  "es": "Si salimos de viaje, voy a llevar los tipos móviles que mencionaste ayer porque me pueden servir.",
+  "foil": "unknown",
+  "message": "met",
+  "selected": [
+   "hold-3"
+  ],
+  "past": "independent"
+ },
+ {
+  "key": "hold-4",
+  "fr": "Si on part en voyage, je vais emporter les lettres en plomb dont tu m’as parlé hier parce que ça peut me servir.",
+  "es": "Si salimos de viaje, voy a llevar las letras de plomo que mencionaste ayer porque me pueden servir.",
+  "foil": "unknown",
+  "message": "unknown"
+ },
+ {
+  "key": "hold-5",
+  "fr": "Si on part en voyage, je vais emporter la casse d’imprimerie dont tu m’as parlé hier parce que ça peut me servir.",
+  "es": "Si salimos de viaje, voy a llevar la caja de tipos que mencionaste ayer porque me puede servir.",
+  "foil": "unknown",
+  "message": "met",
+  "selected": [
+   "hold-5"
+  ],
+  "past": "independent"
+ },
+ {
+  "key": "hold-6",
+  "fr": "Si on part en voyage, je vais emporter les rouleaux encreurs dont tu m’as parlé hier parce que ça peut me servir.",
+  "es": "Si salimos de viaje, voy a llevar los rodillos de tinta que mencionaste ayer porque me pueden servir.",
+  "foil": "unknown",
+  "message": "unknown"
+ },
+ {
+  "key": "hold-7",
+  "fr": "Si on part en voyage, je vais emporter le papier artisanal dont tu m’as parlé hier parce que ça peut me servir.",
+  "es": "Si salimos de viaje, voy a llevar el papel artesanal que mencionaste ayer porque me puede servir.",
+  "foil": "unknown",
+  "message": "met",
+  "selected": [
+   "hold-7"
+  ],
+  "past": "independent"
+ },
+ {
+  "key": "hold-8",
+  "fr": "Si on part en voyage, je vais emporter l’encre d’imprimerie dont tu m’as parlé hier parce que ça peut me servir.",
+  "es": "Si salimos de viaje, voy a llevar la tinta de imprenta que mencionaste ayer porque me puede servir.",
+  "foil": "unknown",
+  "message": "unknown"
+ },
+ {
+  "key": "hold-9",
+  "fr": "Si on part en voyage, je vais emporter les épreuves d’imprimerie dont tu m’as parlé hier parce que ça peut me servir.",
+  "es": "Si salimos de viaje, voy a llevar las pruebas de imprenta que mencionaste ayer porque me pueden servir.",
+  "foil": "unknown",
+  "message": "unknown"
+ },
+ {
+  "key": "hold-10",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur la composition manuelle dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "es": "Si voy a la biblioteca, voy a buscar información sobre la composición manual que mencionaste ayer porque quiero aprender más.",
+  "foil": "unknown",
+  "message": "unknown"
+ },
+ {
+  "key": "hold-11",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur l’encrage dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "es": "Si voy a la biblioteca, voy a buscar información sobre el entintado que mencionaste ayer porque quiero aprender más.",
+  "foil": "unknown",
+  "message": "unknown"
+ },
+ {
+  "key": "hold-12",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur les marges latérales dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "es": "Si voy a la biblioteca, voy a buscar información sobre los márgenes laterales que mencionaste ayer porque quiero aprender más.",
+  "foil": "unknown",
+  "message": "unknown"
+ },
+ {
+  "key": "hold-13",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur les coquilles typographiques dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "es": "Si voy a la biblioteca, voy a buscar información sobre las erratas que mencionaste ayer porque quiero aprender más.",
+  "foil": "unknown",
+  "message": "unknown"
+ },
+ {
+  "key": "hold-14",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur l’atelier d’impression dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "es": "Si voy a la biblioteca, voy a buscar información sobre el taller de impresión que mencionaste ayer porque quiero aprender más.",
+  "foil": "unknown",
+  "message": "unknown"
+ },
+ {
+  "key": "hold-15",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur les ornements typographiques dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "es": "Si voy a la biblioteca, voy a buscar información sobre los adornos tipográficos que mencionaste ayer porque quiero aprender más.",
+  "foil": "unknown",
+  "message": "unknown"
+ },
+ {
+  "key": "hold-16",
+  "fr": "Si je vais à la bibliothèque, je vais chercher des renseignements sur les marques de repérage dont tu m’as parlé hier parce que je veux en apprendre davantage.",
+  "es": "Si voy a la biblioteca, voy a buscar información sobre las marcas de registro que mencionaste ayer porque quiero aprender más.",
+  "foil": "unknown",
+  "message": "unknown"
+ }
+]

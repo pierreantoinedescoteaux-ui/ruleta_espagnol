@@ -1,0 +1,65 @@
+{
+ "reference": {
+  "ok": 176,
+  "odd": 57,
+  "meaning": 8,
+  "uncertain": 2,
+  "grammar": 2
+ },
+ "exact": {
+  "ok": 172,
+  "odd": 57,
+  "meaning": 6,
+  "uncertain": 2,
+  "grammar": 1
+ },
+ "retired": {
+  "ok": 4,
+  "meaning": 2,
+  "grammar": 1
+ },
+ "unreviewed": 2098,
+ "problems": [
+  {
+   "es": "Si tengo tiempo, voy a visitar la calefacción central que mencionaste ayer porque quiero conocer la zona.",
+   "fr": "Si j’ai le temps, je vais visiter le chauffage central dont tu m’as parlé hier parce que je veux découvrir le coin.",
+   "label": "meaning"
+  },
+  {
+   "es": "Tengo ganas de visitar el turismo porque quiero conocer la zona.",
+   "fr": "J’ai envie de visiter le tourisme parce que je veux découvrir le coin.",
+   "label": "meaning"
+  },
+  {
+   "es": "Tengo ganas de hablar con el amor porque necesito ayuda.",
+   "fr": "J’ai envie de parler avec l’amour parce que j’ai besoin d’aide.",
+   "label": "meaning"
+  },
+  {
+   "es": "Tengo ganas de ser rico porque tengo tiempo.",
+   "fr": "J’ai envie de être riche parce que j’ai le temps.",
+   "label": "grammar"
+  },
+  {
+   "es": "Si tengo tiempo, voy a visitar el senderismo que mencionaste ayer porque quiero conocer la zona.",
+   "fr": "Si j’ai le temps, je vais visiter la randonnée à pied dont tu m’as parlé hier parce que je veux découvrir le coin.",
+   "label": "meaning"
+  },
+  {
+   "es": "Tengo ganas de hablar con el éxito porque necesito ayuda.",
+   "fr": "J’ai envie de parler avec le succès parce que j’ai besoin d’aide.",
+   "label": "meaning"
+  },
+  {
+   "es": "Si tengo tiempo, voy a visitar la aventura que mencionaste ayer porque quiero conocer la zona.",
+   "fr": "Si j’ai le temps, je vais visiter l’aventure dont tu m’as parlé hier parce que je veux découvrir le coin.",
+   "label": "meaning"
+  }
+ ],
+ "alerts": [
+  [
+   "Tengo ganas de ser rico porque tengo tiempo.",
+   "J’ai envie de être riche parce que j’ai le temps."
+  ]
+ ]
+}

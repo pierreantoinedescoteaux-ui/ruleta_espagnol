@@ -1,0 +1,74 @@
+[
+ {
+  "key": "castelet-gaine",
+  "first": "met",
+  "foil": "unknown",
+  "independent": true
+ },
+ {
+  "key": "castelet-fils",
+  "first": "met",
+  "foil": "unknown",
+  "independent": true
+ },
+ {
+  "key": "castelet-tiges",
+  "first": "met",
+  "foil": "unknown",
+  "independent": true
+ },
+ {
+  "key": "castelet-doigt",
+  "first": "unknown",
+  "foil": "unknown",
+  "retry": "met"
+ },
+ {
+  "key": "castelet-ombres",
+  "first": "met",
+  "foil": "unknown",
+  "independent": true
+ },
+ {
+  "key": "castelet-silhouettes",
+  "first": "unknown",
+  "foil": "unknown",
+  "retry": "met"
+ },
+ {
+  "key": "castelet-aile",
+  "first": "unknown",
+  "foil": "unknown",
+  "retry": "unknown"
+ },
+ {
+  "key": "castelet-scene",
+  "first": "met",
+  "foil": "unknown",
+  "independent": true
+ },
+ {
+  "key": "castelet-manipulation",
+  "first": "unknown",
+  "foil": "unknown",
+  "retry": "met"
+ },
+ {
+  "key": "castelet-marionnettiste",
+  "first": "unknown",
+  "foil": "unknown",
+  "retry": "met"
+ },
+ {
+  "key": "castelet-nylon",
+  "first": "unknown",
+  "foil": "unknown",
+  "retry": "unknown"
+ },
+ {
+  "key": "castelet-art",
+  "first": "unknown",
+  "foil": "unknown",
+  "retry": "met"
+ }
+]

@@ -1,0 +1,257 @@
+{
+  "consumed": 38,
+  "indexBytes": 268126,
+  "cases": [
+    [
+      "information",
+      "Voy a hablar del tucán.",
+      "el tucán"
+    ],
+    [
+      "information",
+      "Pues, voy a escribir sobre el mapa.",
+      "el mapa"
+    ],
+    [
+      "information",
+      "Voy a buscar información sobre el paisaje.",
+      "el paisaje"
+    ],
+    [
+      "information",
+      "Voy a hablar de la televisión.",
+      "la televisión"
+    ],
+    [
+      "information",
+      "Voy a preguntar sobre el cable.",
+      "el cable"
+    ],
+    [
+      "desire",
+      "Tengo ganas de convertir un archivo.",
+      "convertir un archivo"
+    ],
+    [
+      "desire",
+      "Quiero mandar un mensaje mañana.",
+      "mandar un mensaje"
+    ],
+    [
+      "outfit",
+      "Voy a ponerme el vestido.",
+      "el vestido"
+    ],
+    [
+      "food",
+      "Voy a comer la zanahoria.",
+      "la zanahoria"
+    ],
+    [
+      "information",
+      "No voy a escribir sobre el mapa."
+    ],
+    [
+      "information",
+      "Voy a hablar del mapa y de la lluvia."
+    ],
+    [
+      "information",
+      "Me voy a poner el vestido."
+    ],
+    [
+      "food",
+      "Voy a comer la tarjeta."
+    ],
+    [
+      "outfit",
+      "Voy a ponerme el vendedor."
+    ]
+  ],
+  "quick": [
+    {
+      "profile": "beginner",
+      "repairs": 0,
+      "intros": 5,
+      "free": [
+        [
+          4,
+          "pronoun",
+          [
+            "[\"peinarse\",\"se coiffer\"]"
+          ]
+        ],
+        [
+          8,
+          "desire",
+          [
+            "[\"un café solo\",\"un café sans lait\"]"
+          ]
+        ],
+        [
+          12,
+          "plan",
+          [
+            "[\"el tucán\",\"le toucan\"]"
+          ]
+        ],
+        [
+          12,
+          "reason",
+          []
+        ],
+        [
+          15,
+          "desire",
+          [
+            "[\"estudiar derecho\",\"faire des études de droit\"]"
+          ]
+        ],
+        [
+          15,
+          "time",
+          []
+        ]
+      ],
+      "observations": 18
+    },
+    {
+      "profile": "returning",
+      "repairs": 0,
+      "intros": 3,
+      "free": [
+        [
+          4,
+          "pronoun",
+          [
+            "[\"peinarse\",\"se coiffer\"]"
+          ]
+        ],
+        [
+          8,
+          "desire",
+          [
+            "[\"un café solo\",\"un café sans lait\"]"
+          ]
+        ],
+        [
+          12,
+          "plan",
+          [
+            "[\"el tucán\",\"le toucan\"]"
+          ]
+        ],
+        [
+          12,
+          "reason",
+          []
+        ],
+        [
+          15,
+          "desire",
+          [
+            "[\"estudiar derecho\",\"faire des études de droit\"]"
+          ]
+        ],
+        [
+          15,
+          "time",
+          []
+        ]
+      ],
+      "observations": 12
+    },
+    {
+      "profile": "repair",
+      "repairs": 1,
+      "intros": 5,
+      "free": [
+        [
+          4,
+          "pronoun",
+          [
+            "[\"peinarse\",\"se coiffer\"]"
+          ]
+        ],
+        [
+          8,
+          "desire",
+          [
+            "[\"un café solo\",\"un café sans lait\"]"
+          ]
+        ],
+        [
+          12,
+          "plan",
+          [
+            "[\"el tucán\",\"le toucan\"]"
+          ]
+        ],
+        [
+          12,
+          "reason",
+          []
+        ],
+        [
+          15,
+          "desire",
+          [
+            "[\"estudiar derecho\",\"faire des études de droit\"]"
+          ]
+        ],
+        [
+          15,
+          "time",
+          []
+        ]
+      ],
+      "observations": 20
+    },
+    {
+      "profile": "review",
+      "repairs": 0,
+      "intros": 5,
+      "free": [
+        [
+          4,
+          "pronoun",
+          [
+            "[\"peinarse\",\"se coiffer\"]"
+          ]
+        ],
+        [
+          8,
+          "desire",
+          [
+            "[\"un café solo\",\"un café sans lait\"]"
+          ]
+        ],
+        [
+          12,
+          "plan",
+          [
+            "[\"el tucán\",\"le toucan\"]"
+          ]
+        ],
+        [
+          12,
+          "reason",
+          []
+        ],
+        [
+          15,
+          "desire",
+          [
+            "[\"estudiar derecho\",\"faire des études de droit\"]"
+          ]
+        ],
+        [
+          15,
+          "time",
+          []
+        ]
+      ],
+      "observations": 27
+    }
+  ]
+}

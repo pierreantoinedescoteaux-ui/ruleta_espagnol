@@ -1,0 +1,678 @@
+{
+  "byTopic": {
+    "Vêtements et boutiques": {
+      "keys": 73,
+      "served": 68,
+      "candidates": 508,
+      "skips": {
+        "no licensed argument for Verbe": 4,
+        "no licensed argument for Expression": 1
+      }
+    },
+    "Au marché": {
+      "keys": 20,
+      "served": 16,
+      "candidates": 110,
+      "skips": {
+        "no licensed argument for untyped": 3,
+        "no licensed argument for Verbe": 1
+      }
+    },
+    "Heure et durée": {
+      "keys": 34,
+      "served": 13,
+      "candidates": 38,
+      "skips": {
+        "no licensed argument for Expression": 21
+      }
+    },
+    "Course à pied": {
+      "keys": 57,
+      "served": 17,
+      "candidates": 59,
+      "skips": {
+        "no licensed argument for Expression": 26,
+        "no licensed argument for Verbe": 13,
+        "unresolved gloss or article": 1
+      }
+    },
+    "Dans les transports": {
+      "keys": 47,
+      "served": 47,
+      "candidates": 141,
+      "skips": {}
+    },
+    "En classe": {
+      "keys": 83,
+      "served": 68,
+      "candidates": 226,
+      "skips": {
+        "no licensed argument for Verbe": 8,
+        "no licensed argument for Expression": 6,
+        "unresolved gloss or article": 1
+      }
+    },
+    "Quand et où ?": {
+      "keys": 57,
+      "served": 9,
+      "candidates": 29,
+      "skips": {
+        "no licensed argument for Adverbe": 30,
+        "no licensed argument for Expression": 12,
+        "no licensed argument for Préposition": 3,
+        "no licensed argument for Conjonction": 2,
+        "no licensed argument for Adjectif": 1
+      }
+    },
+    "Mon quartier et mes proches": {
+      "keys": 115,
+      "served": 75,
+      "candidates": 225,
+      "skips": {
+        "no licensed argument for Adjectif": 32,
+        "no licensed argument for Verbe": 8
+      }
+    },
+    "Objets perdus": {
+      "keys": 27,
+      "served": 15,
+      "candidates": 47,
+      "skips": {
+        "no licensed argument for untyped": 1,
+        "no licensed argument for Expression": 8,
+        "no licensed argument for Verbe": 3
+      }
+    },
+    "Pays et langues": {
+      "keys": 47,
+      "served": 28,
+      "candidates": 84,
+      "skips": {
+        "no licensed argument for Expression": 5,
+        "no licensed argument for Adjectif": 13,
+        "no licensed argument for Verbe": 1
+      }
+    },
+    "Les faux amis": {
+      "keys": 9,
+      "served": 4,
+      "candidates": 12,
+      "skips": {
+        "no licensed argument for untyped": 5
+      }
+    },
+    "De l’adjectif à l’adverbe": {
+      "keys": 10,
+      "served": 5,
+      "candidates": 10,
+      "skips": {
+        "no licensed argument for untyped": 5
+      }
+    },
+    "Quel temps choisir ?": {
+      "keys": 7,
+      "served": 7,
+      "candidates": 14,
+      "skips": {}
+    },
+    "Qui, quoi ou quel lieu ?": {
+      "keys": 10,
+      "served": 10,
+      "candidates": 30,
+      "skips": {}
+    },
+    "Animaux de Colombie": {
+      "keys": 54,
+      "served": 54,
+      "candidates": 162,
+      "skips": {}
+    },
+    "Décrire une personne": {
+      "keys": 39,
+      "served": 11,
+      "candidates": 33,
+      "skips": {
+        "no licensed argument for Adjectif": 21,
+        "no licensed argument for Expression": 7
+      }
+    },
+    "Les pronoms compléments": {
+      "keys": 24,
+      "served": 3,
+      "candidates": 6,
+      "skips": {
+        "no licensed argument for untyped": 10,
+        "no licensed argument for Expression": 6,
+        "no licensed argument for Pronom": 5
+      }
+    },
+    "Les couleurs": {
+      "keys": 13,
+      "served": 6,
+      "candidates": 12,
+      "skips": {
+        "no licensed argument for Adjectif": 7
+      }
+    },
+    "Se présenter": {
+      "keys": 49,
+      "served": 20,
+      "candidates": 61,
+      "skips": {
+        "no licensed argument for Verbe": 5,
+        "no licensed argument for Adjectif": 17,
+        "no licensed argument for Expression": 7
+      }
+    },
+    "Du jardin à la mer": {
+      "keys": 49,
+      "served": 47,
+      "candidates": 141,
+      "skips": {
+        "no licensed argument for Adjectif": 1,
+        "no licensed argument for Expression": 1
+      }
+    },
+    "Arts et sorties": {
+      "keys": 78,
+      "served": 69,
+      "candidates": 225,
+      "skips": {
+        "no licensed argument for Verbe": 2,
+        "no licensed argument for Adjectif": 3,
+        "unresolved gloss or article": 2,
+        "no licensed argument for Expression": 2
+      }
+    },
+    "Les services en ville": {
+      "keys": 55,
+      "served": 47,
+      "candidates": 155,
+      "skips": {
+        "no licensed argument for Nom": 1,
+        "no licensed argument for Verbe": 5,
+        "no licensed argument for Expression": 2
+      }
+    },
+    "Faire les courses": {
+      "keys": 93,
+      "served": 83,
+      "candidates": 255,
+      "skips": {
+        "no licensed argument for Verbe": 6,
+        "no licensed argument for Expression": 2,
+        "missing role": 1,
+        "no licensed argument for Adjectif": 1
+      }
+    },
+    "Au café": {
+      "keys": 35,
+      "served": 20,
+      "candidates": 70,
+      "skips": {
+        "no licensed argument for Expression": 9,
+        "no licensed argument for Verbe": 2,
+        "no licensed argument for Adjectif": 4
+      }
+    },
+    "Une soirée salsa à Cali": {
+      "keys": 28,
+      "served": 27,
+      "candidates": 85,
+      "skips": {
+        "unresolved gloss or article": 1
+      }
+    },
+    "Les verbes de A à Z": {
+      "keys": 67,
+      "served": 9,
+      "candidates": 45,
+      "skips": {
+        "no licensed argument for untyped": 58
+      }
+    },
+    "Sports et jeux": {
+      "keys": 57,
+      "served": 54,
+      "candidates": 172,
+      "skips": {
+        "no licensed argument for Adjectif": 1,
+        "unresolved gloss or article": 1,
+        "no licensed argument for Verbe": 1
+      }
+    },
+    "Monter un projet": {
+      "keys": 52,
+      "served": 31,
+      "candidates": 125,
+      "skips": {
+        "no licensed argument for Expression": 3,
+        "no licensed argument for Verbe": 18
+      }
+    },
+    "Faire connaissance à Cali": {
+      "keys": 18,
+      "served": 1,
+      "candidates": 2,
+      "skips": {
+        "no licensed argument for Expression": 16,
+        "no licensed argument for Adverbe": 1
+      }
+    },
+    "Le corps en mouvement": {
+      "keys": 40,
+      "served": 40,
+      "candidates": 120,
+      "skips": {}
+    },
+    "La météo": {
+      "keys": 38,
+      "served": 28,
+      "candidates": 84,
+      "skips": {
+        "no licensed argument for Expression": 7,
+        "no licensed argument for Verbe": 2,
+        "no licensed argument for Adjectif": 1
+      }
+    },
+    "Se faire comprendre": {
+      "keys": 54,
+      "served": 16,
+      "candidates": 58,
+      "skips": {
+        "no licensed argument for Expression": 23,
+        "no licensed argument for Adverbe": 6,
+        "no licensed argument for Verbe": 8,
+        "no licensed argument for Adjectif": 1
+      }
+    },
+    "Les pronoms sujets": {
+      "keys": 10,
+      "served": 4,
+      "candidates": 8,
+      "skips": {
+        "no licensed argument for untyped": 6
+      }
+    },
+    "Vacances et loisirs": {
+      "keys": 79,
+      "served": 62,
+      "candidates": 209,
+      "skips": {
+        "no licensed argument for Verbe": 5,
+        "no licensed argument for Expression": 12
+      }
+    },
+    "Un sentier fermé": {
+      "keys": 20,
+      "served": 17,
+      "candidates": 51,
+      "skips": {
+        "no licensed argument for Expression": 2,
+        "no licensed argument for Verbe": 1
+      }
+    },
+    "Chez moi": {
+      "keys": 84,
+      "served": 70,
+      "candidates": 225,
+      "skips": {
+        "no licensed argument for Adjectif": 6,
+        "no licensed argument for Expression": 5,
+        "unresolved gloss or article": 1,
+        "no licensed argument for Verbe": 2
+      }
+    },
+    "Au restaurant": {
+      "keys": 18,
+      "served": 18,
+      "candidates": 54,
+      "skips": {}
+    },
+    "Vivre ensemble": {
+      "keys": 47,
+      "served": 38,
+      "candidates": 122,
+      "skips": {
+        "no licensed argument for Adjectif": 7,
+        "unresolved gloss or article": 1,
+        "no licensed argument for Expression": 1
+      }
+    },
+    "Raconter une histoire": {
+      "keys": 51,
+      "served": 28,
+      "candidates": 98,
+      "skips": {
+        "no licensed argument for Expression": 11,
+        "unresolved gloss or article": 1,
+        "no licensed argument for Adverbe": 1,
+        "no licensed argument for Verbe": 10
+      }
+    },
+    "Poser des questions": {
+      "keys": 30,
+      "served": 5,
+      "candidates": 10,
+      "skips": {
+        "no licensed argument for untyped": 7,
+        "no licensed argument for Expression": 16,
+        "no licensed argument for Pronom": 2
+      }
+    },
+    "Randonnée en groupe": {
+      "keys": 11,
+      "served": 2,
+      "candidates": 6,
+      "skips": {
+        "no licensed argument for Expression": 9
+      }
+    },
+    "Donner son avis": {
+      "keys": 71,
+      "served": 5,
+      "candidates": 15,
+      "skips": {
+        "no licensed argument for Adverbe": 18,
+        "no licensed argument for Conjonction": 3,
+        "no licensed argument for Préposition": 2,
+        "no licensed argument for Adjectif": 28,
+        "no licensed argument for Expression": 13,
+        "no licensed argument for Verbe": 2
+      }
+    },
+    "Du français à l’espagnol": {
+      "keys": 7,
+      "served": 4,
+      "candidates": 12,
+      "skips": {
+        "no licensed argument for untyped": 3
+      }
+    },
+    "À la carte": {
+      "keys": 46,
+      "served": 41,
+      "candidates": 137,
+      "skips": {
+        "no licensed argument for Verbe": 4,
+        "no licensed argument for Expression": 1
+      }
+    },
+    "Paysages et sentiers": {
+      "keys": 11,
+      "served": 11,
+      "candidates": 33,
+      "skips": {}
+    },
+    "Au travail": {
+      "keys": 50,
+      "served": 43,
+      "candidates": 131,
+      "skips": {
+        "no licensed argument for Adjectif": 1,
+        "no licensed argument for Expression": 6
+      }
+    },
+    "Parler des autres": {
+      "keys": 64,
+      "served": 24,
+      "candidates": 82,
+      "skips": {
+        "no licensed argument for Pronom": 7,
+        "no licensed argument for Adjectif": 4,
+        "no licensed argument for Expression": 13,
+        "no licensed argument for Verbe": 16
+      }
+    },
+    "Nombres et quantités": {
+      "keys": 44,
+      "served": 39,
+      "candidates": 78,
+      "skips": {
+        "no licensed argument for Numéral": 1,
+        "unresolved gloss or article": 4
+      }
+    },
+    "Au café à Cartagena": {
+      "keys": 13,
+      "served": 11,
+      "candidates": 33,
+      "skips": {
+        "no licensed argument for untyped": 2
+      }
+    },
+    "Choisir son plat": {
+      "keys": 57,
+      "served": 43,
+      "candidates": 129,
+      "skips": {
+        "no licensed argument for Expression": 11,
+        "no licensed argument for Adjectif": 3
+      }
+    },
+    "À la pharmacie": {
+      "keys": 30,
+      "served": 27,
+      "candidates": 81,
+      "skips": {
+        "no licensed argument for Expression": 3
+      }
+    },
+    "À la salle de sport": {
+      "keys": 25,
+      "served": 15,
+      "candidates": 47,
+      "skips": {
+        "no licensed argument for untyped": 10
+      }
+    },
+    "Les adjectifs et les accords": {
+      "keys": 10,
+      "served": 4,
+      "candidates": 8,
+      "skips": {
+        "no licensed argument for untyped": 6
+      }
+    },
+    "Would, could et should": {
+      "keys": 10,
+      "served": 2,
+      "candidates": 6,
+      "skips": {
+        "no licensed argument for untyped": 7,
+        "duplicate": 1
+      }
+    },
+    "Du verbe au nom": {
+      "keys": 9,
+      "served": 9,
+      "candidates": 27,
+      "skips": {}
+    },
+    "Relier les idées": {
+      "keys": 10,
+      "served": 4,
+      "candidates": 8,
+      "skips": {
+        "no licensed argument for untyped": 6
+      }
+    },
+    "Écrans et messages": {
+      "keys": 78,
+      "served": 73,
+      "candidates": 241,
+      "skips": {
+        "no licensed argument for Verbe": 4,
+        "no licensed argument for Adjectif": 1
+      }
+    },
+    "Visite guidée": {
+      "keys": 24,
+      "served": 18,
+      "candidates": 54,
+      "skips": {
+        "no licensed argument for Verbe": 2,
+        "no licensed argument for Expression": 4
+      }
+    },
+    "Émotions": {
+      "keys": 42,
+      "served": 33,
+      "candidates": 113,
+      "skips": {
+        "no licensed argument for Adjectif": 4,
+        "no licensed argument for Expression": 5
+      }
+    },
+    "La toilette et les soins": {
+      "keys": 40,
+      "served": 35,
+      "candidates": 103,
+      "skips": {
+        "no licensed argument for Expression": 4,
+        "no licensed argument for Verbe": 1
+      }
+    },
+    "Au quotidien en Colombie": {
+      "keys": 28,
+      "served": 7,
+      "candidates": 21,
+      "skips": {
+        "no licensed argument for untyped": 3,
+        "no licensed argument for Expression": 18
+      }
+    },
+    "Dépannage Internet": {
+      "keys": 24,
+      "served": 20,
+      "candidates": 60,
+      "skips": {
+        "no licensed argument for Verbe": 3,
+        "no licensed argument for Expression": 1
+      }
+    },
+    "Décrire un lieu": {
+      "keys": 38,
+      "served": 14,
+      "candidates": 50,
+      "skips": {
+        "unresolved gloss or article": 1,
+        "no licensed argument for Adjectif": 17,
+        "no licensed argument for Expression": 1,
+        "no licensed argument for Verbe": 5
+      }
+    }
+  },
+  "byPart": {
+    "condition": 3687,
+    "plan": 5082,
+    "object": 4806,
+    "past": 2848,
+    "reason": 3516,
+    "preference": 360,
+    "advice": 154,
+    "activity": 324,
+    "proposal": 154,
+    "desire": 154,
+    "time": 169,
+    "question": 12,
+    "manner": 10,
+    "viewpoint": 14,
+    "transport": 14,
+    "partner": 6,
+    "description": 12,
+    "modal": 8,
+    "actor": 8,
+    "duration": 64,
+    "quantity": 78,
+    "unit": 64,
+    "fee": 14,
+    "currency": 14,
+    "copula": 8,
+    "adjective": 8,
+    "intention": 8,
+    "link": 8,
+    "motive": 8
+  },
+  "byPos": {
+    "Nom": {
+      "keys": 1269,
+      "served": 1259
+    },
+    "Verbe": {
+      "keys": 159,
+      "served": 17
+    },
+    "Expression": {
+      "keys": 497,
+      "served": 192
+    },
+    "untyped": {
+      "keys": 293,
+      "served": 159
+    },
+    "Adverbe": {
+      "keys": 56,
+      "served": 0
+    },
+    "Préposition": {
+      "keys": 5,
+      "served": 0
+    },
+    "Conjonction": {
+      "keys": 5,
+      "served": 0
+    },
+    "Adjectif": {
+      "keys": 180,
+      "served": 6
+    },
+    "Pronom": {
+      "keys": 16,
+      "served": 2
+    },
+    "Numéral": {
+      "keys": 40,
+      "served": 39
+    }
+  },
+  "byRole": {
+    "research": 746,
+    "ask": 702,
+    "mention": 1424,
+    "write": 679,
+    "discuss": 721,
+    "wear": 150,
+    "carry": 186,
+    "advice": 154,
+    "condition": 154,
+    "activity": 462,
+    "eat": 24,
+    "question": 12,
+    "manner": 10,
+    "viewpoint": 14,
+    "partner": 6,
+    "color": 12,
+    "routine": 30,
+    "modal": 8,
+    "actor": 8,
+    "quantity": 78,
+    "adjective": 8,
+    "intention": 8
+  },
+  "failures": {
+    "no licensed argument for Verbe": 142,
+    "no licensed argument for Expression": 300,
+    "no licensed argument for untyped": 132,
+    "unresolved gloss or article": 14,
+    "no licensed argument for Adverbe": 56,
+    "no licensed argument for Préposition": 5,
+    "no licensed argument for Conjonction": 5,
+    "no licensed argument for Adjectif": 174,
+    "no licensed argument for Pronom": 14,
+    "no licensed argument for Nom": 1,
+    "missing role": 1,
+    "no licensed argument for Numéral": 1,
+    "duplicate": 1
+  }
+}

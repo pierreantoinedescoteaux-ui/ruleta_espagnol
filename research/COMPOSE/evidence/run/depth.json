@@ -1,0 +1,155 @@
+{
+  "all_keys": 2520,
+  "missing": 0,
+  "distinct_candidates": 1674,
+  "repeated_or_copied": 0,
+  "topics_with_candidates": 63,
+  "new_key_coverage": {
+    "5": [
+      161,
+      231
+    ],
+    "20": [
+      362,
+      593
+    ],
+    "51": [
+      917,
+      1358
+    ],
+    "57": [
+      107,
+      142
+    ],
+    "63": [
+      127,
+      196
+    ]
+  },
+  "families": [
+    [
+      "research",
+      361
+    ],
+    [
+      "discuss",
+      355
+    ],
+    [
+      "ask",
+      336
+    ],
+    [
+      "write",
+      310
+    ],
+    [
+      "advice",
+      154
+    ],
+    [
+      "wear",
+      50
+    ],
+    [
+      "quantity",
+      39
+    ],
+    [
+      "routine",
+      15
+    ],
+    [
+      "carry",
+      12
+    ],
+    [
+      "viewpoint",
+      7
+    ],
+    [
+      "question",
+      6
+    ],
+    [
+      "color",
+      6
+    ],
+    [
+      "manner",
+      5
+    ],
+    [
+      "actor",
+      4
+    ],
+    [
+      "adjective",
+      4
+    ]
+  ],
+  "top_omissions": [
+    [
+      "no licensed argument for expression",
+      300
+    ],
+    [
+      "no licensed argument for adjectif",
+      174
+    ],
+    [
+      "no licensed argument for verbe",
+      142
+    ],
+    [
+      "no licensed argument for untyped",
+      132
+    ],
+    [
+      "no licensed argument for adverbe",
+      56
+    ],
+    [
+      "unresolved gloss or article",
+      14
+    ],
+    [
+      "no licensed argument for pronom",
+      14
+    ],
+    [
+      "no licensed argument for préposition",
+      5
+    ],
+    [
+      "no licensed argument for conjonction",
+      5
+    ],
+    [
+      "no licensed argument for nom",
+      1
+    ]
+  ],
+  "unrepresented_topics": [],
+  "investigate": [],
+  "status": "READY FOR REVIEW",
+  "regressions": {
+    "matched": [
+      "front",
+      "filler",
+      "attached",
+      "actor",
+      "bypass",
+      "negative",
+      "socks-a",
+      "socks-b",
+      "odd",
+      "number",
+      "timing",
+      "loop"
+    ],
+    "unknown": [],
+    "different": [],
+    "missing": []
+  }
+}

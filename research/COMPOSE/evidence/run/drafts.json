@@ -1,0 +1,26 @@
+{
+ "manualReplay": {
+  "n": 16,
+  "model": 13,
+  "alternative": 14,
+  "changed": 2,
+  "acceptedFoil": 0,
+  "unknown": 14
+ },
+ "revised": {
+  "n": 16,
+  "model": 16,
+  "alternative": 16,
+  "changed": 16,
+  "acceptedFoil": 0,
+  "unknown": 0
+ },
+ "broad": {
+  "n": 1371,
+  "model": 1371,
+  "alternative": 1371,
+  "changed": 1371,
+  "acceptedFoil": 0,
+  "unknown": 0
+ }
+}

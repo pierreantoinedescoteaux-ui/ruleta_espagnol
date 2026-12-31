@@ -1,0 +1,98 @@
+[
+ {
+  "key": "hold-1",
+  "first": "met",
+  "foil": "unknown",
+  "independent": true
+ },
+ {
+  "key": "hold-2",
+  "first": "unknown",
+  "foil": "unknown",
+  "retry": "met"
+ },
+ {
+  "key": "hold-3",
+  "first": "met",
+  "foil": "unknown",
+  "independent": true
+ },
+ {
+  "key": "hold-4",
+  "first": "unknown",
+  "foil": "unknown",
+  "retry": "met"
+ },
+ {
+  "key": "hold-5",
+  "first": "met",
+  "foil": "unknown",
+  "independent": true
+ },
+ {
+  "key": "hold-6",
+  "first": "unknown",
+  "foil": "unknown",
+  "retry": "met"
+ },
+ {
+  "key": "hold-7",
+  "first": "met",
+  "foil": "unknown",
+  "independent": true
+ },
+ {
+  "key": "hold-8",
+  "first": "unknown",
+  "foil": "unknown",
+  "retry": "met"
+ },
+ {
+  "key": "hold-9",
+  "first": "unknown",
+  "foil": "unknown",
+  "retry": "met"
+ },
+ {
+  "key": "hold-10",
+  "first": "unknown",
+  "foil": "unknown",
+  "retry": "met"
+ },
+ {
+  "key": "hold-11",
+  "first": "unknown",
+  "foil": "unknown",
+  "retry": "met"
+ },
+ {
+  "key": "hold-12",
+  "first": "unknown",
+  "foil": "unknown",
+  "retry": "met"
+ },
+ {
+  "key": "hold-13",
+  "first": "unknown",
+  "foil": "unknown",
+  "retry": "met"
+ },
+ {
+  "key": "hold-14",
+  "first": "unknown",
+  "foil": "unknown",
+  "retry": "met"
+ },
+ {
+  "key": "hold-15",
+  "first": "unknown",
+  "foil": "unknown",
+  "retry": "met"
+ },
+ {
+  "key": "hold-16",
+  "first": "unknown",
+  "foil": "unknown",
+  "retry": "met"
+ }
+]

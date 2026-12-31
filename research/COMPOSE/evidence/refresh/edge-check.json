@@ -1,0 +1,24 @@
+{
+ "reference": {
+  "ok": 176,
+  "odd": 57,
+  "meaning": 8,
+  "uncertain": 2,
+  "grammar": 2
+ },
+ "exact": {
+  "ok": 169,
+  "odd": 55,
+  "uncertain": 1
+ },
+ "retired": {
+  "meaning": 8,
+  "ok": 7,
+  "odd": 2,
+  "uncertain": 1,
+  "grammar": 2
+ },
+ "unreviewed": 2037,
+ "problems": [],
+ "alerts": []
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "key": "[\"esperar\",\"attendre, espérer\"]",
+  "request": "weekend",
+  "lexeme": {
+   "es": "esperar",
+   "fr": "attendre, espérer"
+  },
+  "missing": {
+   "skip": "no affirmative role"
+  },
+  "ambiguous": {
+   "skip": "unresolved argument or gloss"
+  },
+  "wrong": {
+   "skip": "unverified reading"
+  },
+  "guessed": {
+   "skip": "unverified reading"
+  },
+  "reading": {
+   "role": "activity",
+   "es": "esperar",
+   "fr": "attendre",
+   "source": "controlled sense example",
+   "reviewed": true,
+   "complete": true
+  },
+  "es": "Si tengo tiempo el sábado, voy a esperar porque me gusta.",
+  "fr": "Si j’ai le temps samedi, je vais attendre parce que ça me plaît."
+ },
+ {
+  "key": "[\"esperar\",\"attendre, espérer\"]",
+  "request": "after-work",
+  "lexeme": {
+   "es": "esperar",
+   "fr": "attendre, espérer"
+  },
+  "missing": {
+   "skip": "no affirmative role"
+  },
+  "ambiguous": {
+   "skip": "unresolved argument or gloss"
+  },
+  "wrong": {
+   "skip": "unverified reading"
+  },
+  "guessed": {
+   "skip": "unverified reading"
+  },
+  "reading": {
+   "role": "activity",
+   "es": "esperar",
+   "fr": "attendre",
+   "source": "controlled sense example",
+   "reviewed": true,
+   "complete": true
+  },
+  "es": "Si salgo temprano del trabajo, voy a esperar porque me gusta.",
+  "fr": "Si je sors tôt du travail, je vais attendre parce que ça me plaît."
+ }
+]
