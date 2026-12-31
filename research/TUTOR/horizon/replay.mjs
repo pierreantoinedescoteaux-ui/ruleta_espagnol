@@ -1,3 +1,4 @@
+import {route,read} from "./continue.mjs"
 // Controlled attention experiment. Policy cannot inspect the outcome model.
 // Usage: node replay.mjs STAGE SEED [quick|full] [absolute fsrs folder]
 import {catalog} from '../catalog.mjs'
@@ -6,8 +7,8 @@ import {learner} from '../learner.mjs'
 import {appQueue,fsrsClock} from '../compare.mjs'
 import {next,start,save,restore,focus,submit} from '../tutor.mjs'
 import {present} from '../present.mjs'
-import {indexAnswers,interpret} from '../conversation.mjs'
-import {choose,prepare} from './board.mjs'
+import {indexAnswers} from '../conversation.mjs'
+import {prepare} from './board.mjs'
 import assert from 'node:assert/strict'
 process.env.TZ='UTC'
 const [stage,seedArg,mode,dir]=process.argv.slice(2)
@@ -47,7 +48,7 @@ function replay(profile,policy,budget,world){
     if(s.focus)return next(bank,s,day)
     if(app)return app.pick(s,day)
     if(['protected','hybrid'].includes(policy))return next(bank,s,day,{policy:clock?'reserve':'protect'})
-    return choose(board,s,day,{pair:policy!=='solo',policy})
+    return route(board,s,day,{pair:policy!=='solo',policy})
   }
   for(let day=1;day<=180;day++){
     if((profile==='returning'&&day>40&&day<=75)||(profile==='low'&&day%3!==1))continue
@@ -80,7 +81,7 @@ function replay(profile,policy,budget,world){
         const v=q.variants?.find(v=>Object.values(v.evidence).includes(r.turns%2?'miss':'bypassed'))
         const answer=r.turns%79===38?'No sé todavía.':v&&r.turns%5===1?v.text:q.models.at(-1)
         present(bank,s,q,day,help)
-        ;[actual,o]=interpret(reader,q,answer,help)
+        ;[actual,o]=read(reader,q,answer,help)
       }else{
         o=user.answer(q,day)
         present(bank,s,q,day,o.help)
@@ -170,7 +171,7 @@ const profiles=process.env.PROFILES?.split(',')??(mode==='full'?
   ['strong','persistent','returning','recover','low','assisted','late','typed','typedLate']:['persistent','strong'])
 for(const profile of profiles){
   const worlds=mode==='full'&&['recover','persistent'].includes(profile)?['spacing','flat','local','rapid']:['spacing']
-  const policies=process.env.POLICIES?.split(',')??['protected','solo','joint',...dir&&!profile.startsWith('typed')?['hybrid']:[]]
+  const policies=process.env.POLICIES?.split(',')??['protected','solo','joint','guided',...dir&&!profile.startsWith('typed')?['hybrid']:[]]
   for(const world of worlds)for(const budget of mode==='full'?['turns','time']:['turns'])
     for(const policy of policies)console.log(JSON.stringify(replay(profile,policy,budget,world)))
 }
