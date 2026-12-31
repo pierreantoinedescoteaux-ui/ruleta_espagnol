@@ -28,6 +28,8 @@ For reference the first results are COMPOSE 230fc70b51b831e005789a0ed1913bbdbdd2
 
 ### Finish and resume
 
+Use [the depth and exit checks](DEPTH.md) and your goal’s regression cases. These checks take precedence over earlier experiment stop rules.
+
 Keep a short `research/NAME/BUILD-STATUS.md` with the current claim, command, evidence, counterexample and next high-value action. Update at working baseline, expansion, revision and handoff. Commit locally at useful boundaries. Resume the open action rather than restarting the first study. Deliver runnable code, an inspectable example, a clean replay command, compact measurements, integration boundaries and remaining risks. Distinguish working, promising and unsupported capabilities. Include the cheapest useful configuration, any quality tradeoff and a concrete recommendation.
 
 Complete when the named build runs, its scale and marginal costs have been challenged on fresh data, and the result can be used by a second component. If an objective remains unmet, keep improving the limiting factor while credible paths remain. A demonstrated hard limit must include failed alternatives, a reproducible counterexample and the best useful fallback. If time, permissions or resources interrupt the run, mark it partial and leave the exact resume point. Never invent a win or run the same test indefinitely.

@@ -2,6 +2,10 @@
 
 Build a pipeline that cheaply discovers reusable knowledge about Spanish words, meanings and situations across all 2,520 entries and 63 topics. Work backward from adding a new unit without hand-linking its vocabulary. Combine existing tools and data, prove the quality on untouched topics and measure the human work still required.
 
+**Before starting, read [the depth and exit checks](../scale/DEPTH.md) and [your regression cases](regressions.json).** The earlier report is a starting point. Run `python3 -B research/scale/depth.py REUSE` before your final review.
+
+The hardest claim is useful new situational knowledge. Require a source or model to predict previously unobserved combinations for a new use case, then test a batch that breaks its favorite shortcut. Try a second mechanism and measure a hybrid. Compare against topic membership and lexical overlap. Excellent number spellings and verb splits are worth keeping, but leave the semantic goal open until it is tested at scale. Show how a generator uses actual results without per-item patching.
+
 **Active assignment.** Read [the shared scale and cost instructions](../scale/README.md) and follow them with this brief. They replace the first experiment's scope and stopping rule. Use `python3 -B scripts/areas.py REUSE` for the relevant project context. Write only under `research/REUSE/`. The original REPORT.md remains a baseline. Start with BUILD-STATUS.md if it exists.
 
 ## What has to become cheap
