@@ -104,8 +104,13 @@ export function pairUses(b,task){
       else if(/^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:amos|imos|é|í) /u.test(s)&&
         !/^Aquí /u.test(s)&&!t.id.includes('|pres|')&&
         (/[éí] /u.test(s.split(' ').slice(0,1).join(' ')+' ')||/avons |sommes |hier/i.test(t.cue)))show('debrief','¿Qué pasó?')
-      else if(c?.pos==='Verbe'&&/^(?:J’|Je )/.test(t.cue)&&/^[A-Z][a-záéíóúñ]+o /.test(s))
-        show('routine','¿Qué tienes en mente?')
+      else if(t.pos==='Verbe'&&c){
+        const first=b.tasks.get('unit/'+c.es+'|pres|0')?.model
+        if(first&&s.toLowerCase().startsWith(first+' '))
+          show('story','Tú protagonizas la historia. ¿Qué pasa ahora?')
+        else if(/^(?:J’|Je )/.test(t.cue)&&/^[A-Z][a-záéíóúñ]+o /.test(s))
+          show('routine','¿Qué tienes en mente?')
+      }
     }
     if(t.opening){
       const tokens=x=>' '+x.toLowerCase().replace(/[^\p{L}]+/gu,' ').trim()+' '
