@@ -1,0 +1,9 @@
+# COMPOSE · in progress
+
+Base aa4dee4747dcf163b8a9bc444f534cb70071691d, app 1.94.4. No earlier report in fetched refs or path history. Isolated research for C and A. No live changes.
+
+## Roadmap
+
+1. Baseline reproduced. The five C/A suites pass 30 tests. The learning audit asks both gusta and gustó in 0/10,000 samples. One unaided comimos yields two distinct sentences in 20 draws and zero new in round two. The old composition probe matches 936 variants for 516 cues but excludes a dress in rain. OPUS study confirms 51,981 rows, 7,162 candidates and 10/10 off-target listed variants credited. GF 3.12 with RGL 20260403 confirms 240 statements, 96 speaker switches and 290 excluded controls.
+2. Next compare human-style authored records, retrieval, verified composition, and composition gated by independently mined relations. Use the same 34 intentions. Reserve the entire market from development and add ongoing duration as a separate construction after freezing the core. Known controls include boots and existing lesson cues. Keep complete sibling and translation groups together, label overlap controls. Hold back fresh settings and independent answers for challenge. Blind the language reviewer to provenance.
+3. Revisit after review and new cases, replay the fixed journey and stop. Only recommend further investment for lower total work at equal quality. False credit, unearned penalties or review dominating the savings defeat integration. Time agent work separately from unknown human costs. A supplies reviewed senses, C observations only. D and G would need separate evidence before any real credit.

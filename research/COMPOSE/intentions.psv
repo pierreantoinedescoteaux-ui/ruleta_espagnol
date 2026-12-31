@@ -1,0 +1,35 @@
+id|context|person|verb|argument|modifier|time|opening
+p1|Avant la randonnée|je|ponerse|las botas|-|-|¿Qué vas a ponerte?
+p2|Au vestiaire|tu|quitarse|los guantes|negro|ahora|
+p3|Mariage sous la pluie|je|ponerse|el vestido|blanco|si llueve|¿Y si llueve?
+p4|Essayage en groupe|nous|probarse|los zapatos|rojo|hoy|
+p5|Départ pour Bogotá|tu|ponerse|la chaqueta|rojo|mañana|
+p6|Fin du spectacle|nous|quitarse|el sombrero|-|después|¿Qué van a hacer después?
+g1|Goûts musicaux|je|gustar|la salsa|-|present|
+g2|Club de lecture|je|gustar|los libros|-|present|
+g3|Au retour du festival|nous|gustar|los conciertos|-|ayer|¿Qué les gustó ayer?
+g4|Discussion après la séance|tu|gustar|la película|-|ayer|
+g5|Choix du menu|nous|encantar|las arepas|-|present|¿Qué les encanta?
+g6|Souvenir du voyage|je|encantar|el paseo|-|ayer|
+m1|Premier achat|je|comprar|un mango|-|-|¿Qué vas a comprar?
+m2|Pause de midi|nous|comer|la manzana|rojo|ahora|
+m3|Choix du dessert|tu|comer|una piña|-|mañana|
+m4|Pique-nique|je|comer|una guayaba|-|después|¿Y después?
+m5|Liste de courses|nous|comprar|la cebolla|blanco|hoy|
+m6|À l’étal|tu|comprar|el tomate|rojo|-|
+x1|À la piscine|je|tener ganas de|nadar|-|-|
+x2|En vacances|tu|tener ganas de|viajar|-|hoy|
+x3|Après le travail|nous|tener ganas de|descansar|-|ahora|¿Qué tienen ganas de hacer?
+x4|Chez des amis|je|tener ganas de|cocinar|-|esta noche|
+x5|Dimanche en famille|nous|tener ganas de|bailar|-|mañana|
+x6|Sur la plage|tu|tener ganas de|caminar|-|-|
+d1|Club de course|je|correr|tres meses|-|ongoing|¿Desde cuándo corres?
+d2|Préparation du marathon|nous|entrenar|dos años|-|ongoing|
+d3|Nouveau quartier|tu|vivir aquí|seis semanas|-|ongoing|
+d4|Dans la file|je|esperar|veinte minutos|-|ongoing|¿Cuánto tiempo llevas esperando?
+d5|Université|nous|estudiar español|un año|-|ongoing|
+d6|Nouvel emploi|tu|trabajar aquí|dos meses|-|ongoing|
+c1|Il va faire froid|je|ponerse|el abrigo|negro|si hace frío|¿Qué vas a ponerte si hace frío?
+c2|Après la dégustation|nous|comprar|la naranja|-|mañana|¿Qué van a comprar mañana?
+c3|Au snack|je|comer|una mandarina|-|ahora|¿Qué vas a comer ahora?
+c4|Avant le défilé|je|ponerse|la falda|rojo|hoy|¿Qué vas a ponerte hoy?
