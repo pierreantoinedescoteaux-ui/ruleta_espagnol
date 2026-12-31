@@ -1,0 +1,95 @@
+{
+  "5": {
+    "keys": 231,
+    "reviewed": 14,
+    "emits": 119,
+    "drafts": 380,
+    "related": 0,
+    "distinctPairs": 380,
+    "links": 194,
+    "levels": {
+      "supported": 69,
+      "unknown": 59,
+      "draft": 41,
+      "structural": 62
+    }
+  },
+  "20": {
+    "keys": 593,
+    "reviewed": 39,
+    "emits": 199,
+    "drafts": 486,
+    "related": 9,
+    "distinctPairs": 486,
+    "links": 250,
+    "levels": {
+      "unknown": 182,
+      "draft": 79,
+      "supported": 144,
+      "structural": 188
+    }
+  },
+  "51": {
+    "keys": 1358,
+    "reviewed": 86,
+    "emits": 507,
+    "drafts": 1222,
+    "related": 3,
+    "distinctPairs": 1221,
+    "links": 622,
+    "levels": {
+      "draft": 220,
+      "structural": 434,
+      "supported": 250,
+      "unknown": 454
+    }
+  },
+  "57": {
+    "keys": 142,
+    "reviewed": 142,
+    "emits": 37,
+    "drafts": 82,
+    "related": 9,
+    "distinctPairs": 82,
+    "links": 42,
+    "levels": {
+      "supported": 9,
+      "structural": 59,
+      "unknown": 51,
+      "draft": 23
+    }
+  },
+  "63": {
+    "keys": 196,
+    "reviewed": 196,
+    "emits": 53,
+    "drafts": 142,
+    "related": 0,
+    "distinctPairs": 142,
+    "links": 72,
+    "levels": {
+      "draft": 28,
+      "unknown": 86,
+      "supported": 13,
+      "structural": 69
+    }
+  },
+  "authoring": {
+    "heads": 128,
+    "types": 24,
+    "frames": 13,
+    "special": 5,
+    "colors": 14,
+    "freeVerbs": 61,
+    "reflexive": 14,
+    "subtrees": 91
+  },
+  "runtime": {
+    "bytes": 1734580,
+    "gzipBytes": 161941
+  },
+  "full": {
+    "bytes": 2377017,
+    "gzipBytes": 302452
+  }
+}

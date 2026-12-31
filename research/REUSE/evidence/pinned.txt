@@ -1,0 +1,6 @@
+trusted [('compose', 'je vais mettre les bottes', 2), ('tutor', 'Je vais courir.', 1), ('tutor', 'Je vais mettre les bottes.', 2)]
+lookup [('compose', 'je vais mettre les bottes', 0), ('tutor', 'Je vais courir.', 1), ('tutor', 'Je vais mettre les bottes.', 0)]
+hybrid [('compose', 'je vais mettre les bottes', 2), ('tutor', 'Je vais courir.', 1), ('tutor', 'Je vais mettre les bottes.', 2)]
+missing [('compose', 'je vais mettre les bottes', 0), ('tutor', 'Je vais courir.', 0), ('tutor', 'Je vais mettre les bottes.', 0)]
+corrupt [('compose', 'je vais mettre les bottes', 0), ('tutor', 'Je vais courir.', 0), ('tutor', 'Je vais mettre les bottes.', 0)]
+masked [('compose', 'je vais mettre les bottes', 2), ('tutor', 'Je vais courir.', 1), ('tutor', 'Je vais mettre les bottes.', 2)]

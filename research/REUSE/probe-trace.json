@@ -1,15 +1,15 @@
 {
   "boots": [
     "boots",
-    "specific ancestor@06fc184047b3"
+    "specific ancestor@4e1e1078efa6"
   ],
   "clerk": [
     "person",
-    "graph + ridge@06fc184047b3"
+    "graph + ridge@4e1e1078efa6"
   ],
   "card": [
     "document",
-    "document type@06fc184047b3"
+    "document type@4e1e1078efa6"
   ],
   "item": [
     {

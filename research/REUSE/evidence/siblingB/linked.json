@@ -1,0 +1,38 @@
+{
+  "elisionAlerts": 1,
+  "fixed": {
+    "grammar": 2,
+    "meaning": 8,
+    "odd": 57,
+    "ok": 176,
+    "uncertain": 2
+  },
+  "fresh": {
+    "meaning": 1,
+    "odd": 3,
+    "ok": 16,
+    "uncertain": 1
+  },
+  "freshSurviving": {
+    "odd": 3,
+    "ok": 16
+  },
+  "regenerated": {
+    "grammar": 1,
+    "odd": 58,
+    "ok": 181,
+    "unseen": 1
+  },
+  "removed": {
+    "grammar": 1,
+    "meaning": 8,
+    "odd": 2,
+    "ok": 7,
+    "uncertain": 2
+  },
+  "surviving": {
+    "grammar": 1,
+    "odd": 55,
+    "ok": 169
+  }
+}

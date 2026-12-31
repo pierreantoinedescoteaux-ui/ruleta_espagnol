@@ -1,0 +1,197 @@
+{
+  "reference": {
+    "all": 2520,
+    "assessed": 477,
+    "matchingKeys": 189,
+    "disputedKeys": 0,
+    "eligible": 253,
+    "matching": 242,
+    "disputed": 0,
+    "blocked": 11,
+    "exercises": 484,
+    "unreviewedExercises": 0,
+    "byStage": {
+      "5": {
+        "reviewed": 14,
+        "matched": 5,
+        "disputed": 0
+      },
+      "20": {
+        "reviewed": 39,
+        "matched": 12,
+        "disputed": 0
+      },
+      "51": {
+        "reviewed": 86,
+        "matched": 43,
+        "disputed": 0
+      },
+      "57": {
+        "reviewed": 142,
+        "matched": 58,
+        "disputed": 0
+      },
+      "63": {
+        "reviewed": 196,
+        "matched": 71,
+        "disputed": 0
+      }
+    }
+  },
+  "inferred": {
+    "all": 2520,
+    "assessed": 477,
+    "matchingKeys": 140,
+    "disputedKeys": 4,
+    "eligible": 253,
+    "matching": 173,
+    "disputed": 5,
+    "blocked": 9,
+    "exercises": 2256,
+    "unreviewedExercises": 1900,
+    "byStage": {
+      "5": {
+        "reviewed": 14,
+        "matched": 5,
+        "disputed": 1
+      },
+      "20": {
+        "reviewed": 39,
+        "matched": 11,
+        "disputed": 0
+      },
+      "51": {
+        "reviewed": 86,
+        "matched": 34,
+        "disputed": 1
+      },
+      "57": {
+        "reviewed": 142,
+        "matched": 37,
+        "disputed": 1
+      },
+      "63": {
+        "reviewed": 196,
+        "matched": 53,
+        "disputed": 1
+      }
+    }
+  },
+  "corrupt": {
+    "all": 2520,
+    "assessed": 477,
+    "matchingKeys": 0,
+    "disputedKeys": 253,
+    "eligible": 253,
+    "matching": 0,
+    "disputed": 253,
+    "blocked": 224,
+    "exercises": 2786,
+    "unreviewedExercises": 2280,
+    "byStage": {
+      "5": {
+        "reviewed": 14,
+        "matched": 0,
+        "disputed": 6
+      },
+      "20": {
+        "reviewed": 39,
+        "matched": 0,
+        "disputed": 16
+      },
+      "51": {
+        "reviewed": 86,
+        "matched": 0,
+        "disputed": 47
+      },
+      "57": {
+        "reviewed": 142,
+        "matched": 0,
+        "disputed": 84
+      },
+      "63": {
+        "reviewed": 196,
+        "matched": 0,
+        "disputed": 100
+      }
+    }
+  },
+  "missing": {
+    "all": 2520,
+    "assessed": 477,
+    "matchingKeys": 0,
+    "disputedKeys": 0,
+    "eligible": 253,
+    "matching": 0,
+    "disputed": 0,
+    "blocked": 0,
+    "exercises": 0,
+    "unreviewedExercises": 0,
+    "byStage": {
+      "5": {
+        "reviewed": 14,
+        "matched": 0,
+        "disputed": 0
+      },
+      "20": {
+        "reviewed": 39,
+        "matched": 0,
+        "disputed": 0
+      },
+      "51": {
+        "reviewed": 86,
+        "matched": 0,
+        "disputed": 0
+      },
+      "57": {
+        "reviewed": 142,
+        "matched": 0,
+        "disputed": 0
+      },
+      "63": {
+        "reviewed": 196,
+        "matched": 0,
+        "disputed": 0
+      }
+    }
+  },
+  "masked": {
+    "all": 2520,
+    "assessed": 477,
+    "matchingKeys": 0,
+    "disputedKeys": 0,
+    "eligible": 253,
+    "matching": 0,
+    "disputed": 0,
+    "blocked": 253,
+    "exercises": 0,
+    "unreviewedExercises": 0,
+    "byStage": {
+      "5": {
+        "reviewed": 14,
+        "matched": 0,
+        "disputed": 0
+      },
+      "20": {
+        "reviewed": 39,
+        "matched": 0,
+        "disputed": 0
+      },
+      "51": {
+        "reviewed": 86,
+        "matched": 0,
+        "disputed": 0
+      },
+      "57": {
+        "reviewed": 142,
+        "matched": 0,
+        "disputed": 0
+      },
+      "63": {
+        "reviewed": 196,
+        "matched": 0,
+        "disputed": 0
+      }
+    }
+  }
+}

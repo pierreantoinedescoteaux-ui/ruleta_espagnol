@@ -1,0 +1,118 @@
+{
+  "groups": {
+    "index noun": {
+      "keys": 54,
+      "before": 0,
+      "now": 22,
+      "drafts": 58
+    },
+    "index action": {
+      "keys": 7,
+      "before": 7,
+      "now": 5,
+      "drafts": 10
+    },
+    "index reply": {
+      "keys": 3,
+      "before": 0,
+      "now": 0,
+      "drafts": 0
+    },
+    "index modifier": {
+      "keys": 4,
+      "before": 0,
+      "now": 0,
+      "drafts": 0
+    },
+    "articleindex noun": {
+      "keys": 54,
+      "before": 33,
+      "now": 29,
+      "drafts": 76
+    },
+    "articleindex action": {
+      "keys": 7,
+      "before": 7,
+      "now": 5,
+      "drafts": 10
+    },
+    "articleindex reply": {
+      "keys": 3,
+      "before": 0,
+      "now": 0,
+      "drafts": 0
+    },
+    "articleindex modifier": {
+      "keys": 4,
+      "before": 0,
+      "now": 0,
+      "drafts": 0
+    },
+    "verbindex action": {
+      "keys": 35,
+      "before": 30,
+      "now": 28,
+      "drafts": 56
+    },
+    "n noun": {
+      "keys": 44,
+      "before": 29,
+      "now": 32,
+      "drafts": 90
+    },
+    "n modifier": {
+      "keys": 4,
+      "before": 0,
+      "now": 0,
+      "drafts": 0
+    },
+    "b noun": {
+      "keys": 12,
+      "before": 6,
+      "now": 6,
+      "drafts": 18
+    },
+    "a action": {
+      "keys": 26,
+      "before": 21,
+      "now": 20,
+      "drafts": 40
+    },
+    "a reply": {
+      "keys": 4,
+      "before": 0,
+      "now": 0,
+      "drafts": 0
+    },
+    "after new": {
+      "keys": 24,
+      "before": 0,
+      "now": 16,
+      "drafts": 44
+    }
+  },
+  "hiking": {
+    "rain": [
+      "las botas de montaña",
+      "el anorak",
+      "los guantes de lana"
+    ],
+    "cold": [
+      "el anorak",
+      "los guantes de lana",
+      "las botas de montaña"
+    ],
+    "travel": [
+      "la tarjeta de embarque",
+      "el billete de tren",
+      "la mochila impermeable"
+    ],
+    "navigate": [
+      "la brújula",
+      "el plano del refugio"
+    ],
+    "thirst": [
+      "el chocolate caliente"
+    ]
+  }
+}

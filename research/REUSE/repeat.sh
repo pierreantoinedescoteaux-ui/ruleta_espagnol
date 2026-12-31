@@ -39,3 +39,4 @@ cmp "$p/index" "$run/rebuild"
 # Check that the learner-facing projection works with all model paths absent.
 env -u REUSE_DATA python3 -B research/REUSE/index.py exchange "$run/runtime" entrenar drink thirst
 "$py" -B research/REUSE/history.py
+"$py" -B research/REUSE/first_arms.py

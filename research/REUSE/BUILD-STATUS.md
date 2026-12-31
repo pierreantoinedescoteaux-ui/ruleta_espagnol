@@ -1,6 +1,24 @@
 # R273 · REUSE transfer A
 
-**Partial · feasibility before experiments.** Fresh research/REUSE at b6b0287719aa869d0f89b1873eabd5f441afde07. No results yet. Research only. Next run `node research/scale/catalog.mjs 5 /tmp/start.jsonl`, then the baseline and first consumer. All commands from root.
+**REUSE research build complete for reviewed offline drafting.** [Runbook](README.md) · [results and limits](TRANSFER-RESULTS.md) · [audit tables](evidence/). Base b6b0287719aa869d0f89b1873eabd5f441afde07. Final engine 4d2f784. The closing evidence commit adds the historical control comparison. Isolated under research/REUSE. No release or shared owner changes.
+
+The two original unseen expansions yielded 44 + 96 usable bilingual drafts versus 20 + 42 from contemporaneous lookup and 104 + 190 from trusted inputs. After revisions, the same 338 senses yielded 218 versus 72 lookup and 310 trusted. A simulated 82 sense checks and 14 edits restored 22 more. The ten-check target failed. New-topic cost depends on editorial time and omissions. A cold clean replay ran in 182 seconds and reproduced the full index, common trace and tables byte for byte. 1,923 distinct candidates across 63 topics include morphology and agreement. 597 keys have no supported assertion. Actual compatible COMPOSE and TUTOR bridges ran separately after the frozen comparison. One French elision issue in the richer sibling stream is flagged for C. Human learning and actual editor savings remain untested.
+
+From root on the documented build host
+```sh
+export REUSE_DATA=$(mktemp -d)
+bash research/REUSE/prepare.sh
+run=$(mktemp -d)
+bash research/REUSE/repeat.sh "$run"
+env -u REUSE_DATA python3 -B research/REUSE/index.py exchange "$run/runtime" entrenar drink thirst
+```
+
+For X, compare time to equivalent coverage on the next genuinely new unit with independent human editors. Preserve the role and surface audits separately. C owns *d’être* and observed answers. B and D own next-target selection and progress. No release-readiness or retention claim.
+
+<details>
+<summary>Decision log from before testing through the independent challenges</summary>
+
+**Initial feasibility checkpoint, before experiments.** Fresh research/REUSE at b6b0287719aa869d0f89b1873eabd5f441afde07. No results yet. Research only. Next run `node research/scale/catalog.mjs 5 /tmp/start.jsonl`, then the baseline and first consumer. All commands from root.
 
 ## What must be true
 
@@ -87,3 +105,5 @@ Next clean run with the commands above in new output folders. Check the fixed 24
 ## Last sense check before handoff
 
 The independent challenge continued on 21 fresh sibling outputs. 16 ordinary, three odd, one meaning failure and one uncertain. Both *la Iglesia católica* and *la iglesia* resolve to the same dictionary building. Case had been lost before evaluation. Check raw case in both languages, request review on proper institutions and unresolved French referents. Keep the common building, retest on a university and neighbourhood library. Both read-only sibling pairs now omit the failed institutional use and preserve the legitimate new readings. The known French elision failure remains a COMPOSE handoff. One replacement about a mosque was checked locally, outside the blind totals.
+
+</details>

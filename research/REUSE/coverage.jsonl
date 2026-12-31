@@ -380,7 +380,7 @@
 {"key":"[\"el hermano\",\"le frère\"]","batch":20,"family":"talk","output":"el hermano (le frère) → hablar con · speaker · si hay un problema"}
 {"key":"[\"el niño\",\"le garçon\"]","batch":20,"family":"talk","output":"el niño (le garçon) → hablar con · speaker · si hay un problema"}
 {"key":"[\"la niña\",\"la petite fille\"]","batch":20,"family":"talk","output":"la niña (la petite fille) → hablar con · speaker · si hay un problema"}
-{"key":"[\"el nombre\",\"le nom\"]","batch":20,"family":"talk","output":"el nombre (le nom) → hablar con · speaker · si hay un problema"}
+{"key":"[\"el nombre\",\"le nom\"]","batch":20,"family":"agreement","output":"el nombre (le nom) → agreement ES ms · FR ms"}
 {"key":"[\"ocupado\",\"occupé\"]","batch":20,"skip":"no supported relation or diagnostic"}
 {"key":"[\"cansado\",\"fatigué\"]","batch":20,"skip":"no supported relation or diagnostic"}
 {"key":"[\"importante\",\"important\"]","batch":20,"skip":"no supported relation or diagnostic"}
@@ -514,7 +514,7 @@
 {"key":"[\"¿De dónde eres?\",\"Tu viens d’où ?\"]","batch":20,"skip":"no supported relation or diagnostic"}
 {"key":"[\"soy de aquí\",\"je suis d’ici\"]","batch":20,"skip":"no supported relation or diagnostic"}
 {"key":"[\"la nacionalidad\",\"la nationalité\"]","batch":20,"family":"agreement","output":"la nacionalidad (la nationalité) → agreement ES fs · FR fs"}
-{"key":"[\"el extranjero\",\"l’étranger (la personne)\"]","batch":20,"family":"agreement","output":"el extranjero (l’étranger (la personne)) → agreement ES ms · FR ms"}
+{"key":"[\"el extranjero\",\"l’étranger (la personne)\"]","batch":20,"family":"talk","output":"el extranjero (l’étranger (la personne)) → hablar con · speaker · si hay un problema"}
 {"key":"[\"el alemán\",\"l’allemand (langue)\"]","batch":20,"family":"agreement","output":"el alemán (l’allemand (langue)) → agreement ES ms · FR ms"}
 {"key":"[\"el español\",\"l’espagnol (langue)\"]","batch":20,"family":"agreement","output":"el español (l’espagnol (langue)) → agreement ES ms · FR ms"}
 {"key":"[\"el inglés\",\"l’anglais (langue)\"]","batch":20,"skip":"no supported relation or diagnostic"}
@@ -530,8 +530,8 @@
 {"key":"[\"Alemania\",\"l’Allemagne\"]","batch":20,"skip":"no supported relation or diagnostic"}
 {"key":"[\"Japón\",\"le Japon\"]","batch":20,"skip":"no supported relation or diagnostic"}
 {"key":"[\"Marruecos\",\"le Maroc\"]","batch":20,"skip":"no supported relation or diagnostic"}
-{"key":"[\"la capital\",\"la capitale d’un pays\"]","batch":20,"family":"photograph","output":"la capital (la capitale d’un pays) → fotografiar · visible · si hay luz"}
-{"key":"[\"el mundo\",\"le monde\"]","batch":20,"family":"photograph","output":"el mundo (le monde) → fotografiar · visible · si hay luz"}
+{"key":"[\"la capital\",\"la capitale d’un pays\"]","batch":20,"family":"agreement","output":"la capital (la capitale d’un pays) → agreement ES fs · FR fs"}
+{"key":"[\"el mundo\",\"le monde\"]","batch":20,"family":"agreement","output":"el mundo (le monde) → agreement ES ms · FR ms"}
 {"key":"[\"la región\",\"la région\"]","batch":20,"family":"agreement","output":"la región (la région) → agreement ES fs · FR fs"}
 {"key":"[\"el habitante\",\"l’habitant\"]","batch":20,"family":"talk","output":"el habitante (l’habitant) → hablar con · speaker · si hay un problema"}
 {"key":"[\"el lugar\",\"le lieu\"]","batch":20,"family":"photograph","output":"el lugar (le lieu) → fotografiar · visible · si hay luz"}
@@ -560,7 +560,7 @@
 {"key":"[\"oficial\",\"officiel\"]","batch":20,"skip":"no supported relation or diagnostic"}
 {"key":"[\"embarazada\",\"enceinte\"]","batch":20,"skip":"no supported relation or diagnostic"}
 {"key":"[\"la carpeta\",\"le dossier (documents)\"]","batch":20,"family":"agreement","output":"la carpeta (le dossier (documents)) → agreement ES fs · FR ms"}
-{"key":"[\"el éxito\",\"le succès\"]","batch":20,"family":"talk","output":"el éxito (le succès) → hablar con · speaker · si hay un problema"}
+{"key":"[\"el éxito\",\"le succès\"]","batch":20,"family":"agreement","output":"el éxito (le succès) → agreement ES ms · FR ms"}
 {"key":"[\"asistir a\",\"être présent à\"]","batch":20,"family":"verb morphology","output":"asistir a (être présent à) → asistir · yo asisto (base only)"}
 {"key":"[\"actualmente\",\"en ce moment\"]","batch":20,"family":"derivation","output":"actualmente (en ce moment) → actual + mente"}
 {"key":"[\"largo\",\"long\"]","batch":20,"skip":"no supported relation or diagnostic"}
@@ -607,12 +607,12 @@
 {"key":"[\"el gato\",\"le chat\"]","batch":20,"family":"photograph","output":"el gato (le chat) → fotografiar · visible · si hay luz"}
 {"key":"[\"el caballo\",\"le cheval\"]","batch":20,"family":"photograph","output":"el caballo (le cheval) → fotografiar · visible · si hay luz"}
 {"key":"[\"la vaca\",\"la vache\"]","batch":20,"family":"photograph","output":"la vaca (la vache) → fotografiar · visible · si hay luz"}
-{"key":"[\"el cerdo\",\"le cochon (animal)\"]","batch":20,"family":"agreement","output":"el cerdo (le cochon (animal)) → agreement ES ms · FR ms"}
+{"key":"[\"el cerdo\",\"le cochon (animal)\"]","batch":20,"family":"photograph","output":"el cerdo (le cochon (animal)) → fotografiar · visible · si hay luz"}
 {"key":"[\"el pájaro\",\"l’oiseau\"]","batch":20,"family":"photograph","output":"el pájaro (l’oiseau) → fotografiar · visible · si hay luz"}
 {"key":"[\"la araña\",\"l’araignée\"]","batch":20,"family":"photograph","output":"la araña (l’araignée) → fotografiar · visible · si hay luz"}
 {"key":"[\"la mosca\",\"la mouche\"]","batch":20,"family":"photograph","output":"la mosca (la mouche) → fotografiar · visible · si hay luz"}
 {"key":"[\"el mosquito\",\"le moustique\"]","batch":20,"family":"photograph","output":"el mosquito (le moustique) → fotografiar · visible · si hay luz"}
-{"key":"[\"el pez\",\"le poisson (animal vivant)\"]","batch":20,"family":"agreement","output":"el pez (le poisson (animal vivant)) → agreement ES ms · FR ms"}
+{"key":"[\"el pez\",\"le poisson (animal vivant)\"]","batch":20,"family":"photograph","output":"el pez (le poisson (animal vivant)) → fotografiar · visible · si hay luz"}
 {"key":"[\"la gallina\",\"la poule\"]","batch":20,"family":"photograph","output":"la gallina (la poule) → fotografiar · visible · si hay luz"}
 {"key":"[\"el conejo\",\"le lapin\"]","batch":20,"family":"photograph","output":"el conejo (le lapin) → fotografiar · visible · si hay luz"}
 {"key":"[\"el pato\",\"le canard\"]","batch":20,"family":"photograph","output":"el pato (le canard) → fotografiar · visible · si hay luz"}
@@ -635,7 +635,7 @@
 {"key":"[\"la paloma\",\"le pigeon\"]","batch":20,"family":"photograph","output":"la paloma (le pigeon) → fotografiar · visible · si hay luz"}
 {"key":"[\"el águila\",\"l’aigle\"]","batch":20,"family":"photograph","output":"el águila (l’aigle) → fotografiar · visible · si hay luz"}
 {"key":"[\"el gallo\",\"le coq\"]","batch":20,"family":"photograph","output":"el gallo (le coq) → fotografiar · visible · si hay luz"}
-{"key":"[\"la garza\",\"le héron\"]","batch":20,"family":"talk","output":"la garza (le héron) → hablar con · speaker · si hay un problema"}
+{"key":"[\"la garza\",\"le héron\"]","batch":20,"family":"agreement","output":"la garza (le héron) → agreement ES fs · FR ms"}
 {"key":"[\"la lechuza\",\"la chouette\"]","batch":20,"family":"photograph","output":"la lechuza (la chouette) → fotografiar · visible · si hay luz"}
 {"key":"[\"la gaviota\",\"la mouette\"]","batch":20,"family":"photograph","output":"la gaviota (la mouette) → fotografiar · visible · si hay luz"}
 {"key":"[\"el avestruz\",\"l’autruche\"]","batch":20,"family":"photograph","output":"el avestruz (l’autruche) → fotografiar · visible · si hay luz"}
@@ -724,7 +724,7 @@
 {"key":"[\"marrón\",\"marron\"]","batch":20,"family":"color","output":"marrón (marron) → adjective for a color contrast"}
 {"key":"[\"dorado\",\"doré\"]","batch":20,"family":"color","output":"dorado (doré) → adjective for a color contrast"}
 {"key":"[\"plateado\",\"argenté\"]","batch":20,"family":"color","output":"plateado (argenté) → adjective for a color contrast"}
-{"key":"[\"llamarse\",\"s’appeler\"]","batch":20,"family":"activity","output":"llamarse (s’appeler) → tener ganas de · intentional · si salgo temprano del trabajo"}
+{"key":"[\"llamarse\",\"s’appeler\"]","batch":20,"family":"verb morphology","output":"llamarse (s’appeler) → llamar · yo llamo (base only)"}
 {"key":"[\"apellidarse\",\"avoir pour nom de famille\"]","batch":20,"family":"verb morphology","output":"apellidarse (avoir pour nom de famille) → apellidar · yo apellido (base only)"}
 {"key":"[\"casarse\",\"se marier\"]","batch":20,"family":"activity","output":"casarse (se marier) → tener ganas de · intentional · si salgo temprano del trabajo"}
 {"key":"[\"divorciarse\",\"divorcer\"]","batch":20,"family":"verb morphology","output":"divorciarse (divorcer) → divorciar · yo divorcio (base only)"}
@@ -790,7 +790,7 @@
 {"key":"[\"el pino\",\"le pin\"]","batch":20,"family":"agreement","output":"el pino (le pin) → agreement ES ms · FR ms"}
 {"key":"[\"el planeta\",\"la planète\"]","batch":20,"family":"agreement","output":"el planeta (la planète) → agreement ES ms · FR fs"}
 {"key":"[\"la rosa\",\"la rose\"]","batch":20,"family":"agreement","output":"la rosa (la rose) → agreement ES fs · FR fs"}
-{"key":"[\"la arena\",\"le sable\"]","batch":20,"family":"photograph","output":"la arena (le sable) → fotografiar · visible · si hay luz"}
+{"key":"[\"la arena\",\"le sable\"]","batch":20,"family":"agreement","output":"la arena (le sable) → agreement ES fs · FR ms"}
 {"key":"[\"la semilla\",\"la graine\"]","batch":20,"family":"agreement","output":"la semilla (la graine) → agreement ES fs · FR fs"}
 {"key":"[\"la hierba\",\"l’herbe\"]","batch":20,"family":"eat","output":"la hierba (l’herbe) → comer · food · si paramos aquí"}
 {"key":"[\"la ola\",\"la vague\"]","batch":20,"family":"agreement","output":"la ola (la vague) → agreement ES fs · FR fs"}
@@ -857,7 +857,7 @@
 {"key":"[\"el instrumento\",\"l’instrument\"]","batch":51,"family":"carry","output":"el instrumento (l’instrument) → llevar · portable · si salimos temprano"}
 {"key":"[\"la entrada del museo\",\"le billet du musée\"]","batch":51,"family":"carry","output":"la entrada del museo (le billet du musée) → llevar · portable · si salimos temprano"}
 {"key":"[\"el musical\",\"la comédie musicale\"]","batch":51,"family":"agreement","output":"el musical (la comédie musicale) → agreement ES ms · FR fs"}
-{"key":"[\"la cámara\",\"l’appareil photo\"]","batch":51,"family":"agreement","output":"la cámara (l’appareil photo) → agreement ES fs · FR ms"}
+{"key":"[\"la cámara\",\"l’appareil photo\"]","batch":51,"family":"carry","output":"la cámara (l’appareil photo) → llevar · portable · si salimos temprano"}
 {"key":"[\"la obra de teatro\",\"la pièce de théâtre\"]","batch":51,"family":"agreement","output":"la obra de teatro (la pièce de théâtre) → agreement ES fs · FR fs"}
 {"key":"[\"la discoteca\",\"la boîte de nuit\"]","batch":51,"family":"photograph","output":"la discoteca (la boîte de nuit) → fotografiar · visible · si hay luz"}
 {"key":"[\"el ballet\",\"le ballet\"]","batch":51,"family":"agreement","output":"el ballet (le ballet) → agreement ES ms · FR ms"}
@@ -997,7 +997,7 @@
 {"key":"[\"el supermercado\",\"le supermarché\"]","batch":51,"family":"photograph","output":"el supermercado (le supermarché) → fotografiar · visible · si hay luz"}
 {"key":"[\"el IVA\",\"la TVA\"]","batch":51,"family":"agreement","output":"el IVA (la TVA) → agreement ES ms · FR fs"}
 {"key":"[\"la carne de ternera\",\"la viande de veau\"]","batch":51,"family":"eat","output":"la carne de ternera (la viande de veau) → comer · food · si paramos aquí"}
-{"key":"[\"los filetes de pescado\",\"les filets de poisson\"]","batch":51,"family":"pain","output":"los filetes de pescado (les filets de poisson) → me duele · anatomy · si sigue el dolor"}
+{"key":"[\"los filetes de pescado\",\"les filets de poisson\"]","batch":51,"family":"agreement","output":"los filetes de pescado (les filets de poisson) → agreement ES mp · FR mp"}
 {"key":"[\"la compra\",\"les courses\"]","batch":51,"family":"agreement","output":"la compra (les courses) → agreement ES fs · FR fp"}
 {"key":"[\"la bolsa\",\"le sac de courses\"]","batch":51,"family":"carry","output":"la bolsa (le sac de courses) → llevar · portable · si salimos temprano"}
 {"key":"[\"añadir sal\",\"ajouter du sel\"]","batch":51,"family":"activity","output":"añadir sal (ajouter du sel) → tener ganas de · intentional · si salgo temprano del trabajo"}
@@ -1175,7 +1175,7 @@
 {"key":"[\"venir\",\"venir\"]","batch":51,"family":"verb morphology","output":"venir (venir) → venir · yo vengo (base only)"}
 {"key":"[\"ver\",\"voir\"]","batch":51,"family":"verb morphology","output":"ver (voir) → ver · yo veo (base only)"}
 {"key":"[\"viajar\",\"voyager\"]","batch":51,"family":"activity","output":"viajar (voyager) → tener ganas de · intentional · si salgo temprano del trabajo"}
-{"key":"[\"visitar\",\"visiter\"]","batch":51,"family":"activity","output":"visitar (visiter) → tener ganas de · intentional · si salgo temprano del trabajo"}
+{"key":"[\"visitar\",\"visiter\"]","batch":51,"family":"verb morphology","output":"visitar (visiter) → visitar · yo visito (base only)"}
 {"key":"[\"vivir\",\"vivre\"]","batch":51,"family":"verb morphology","output":"vivir (vivre) → vivir · yo vivo (base only)"}
 {"key":"[\"volver\",\"revenir\"]","batch":51,"family":"activity","output":"volver (revenir) → tener ganas de · intentional · si salgo temprano del trabajo"}
 {"key":"[\"el tiempo libre\",\"le temps libre\"]","batch":51,"family":"agreement","output":"el tiempo libre (le temps libre) → agreement ES ms · FR ms"}
@@ -1494,7 +1494,7 @@
 {"key":"[\"el pasaje de avión\",\"le billet d’avion\"]","batch":51,"family":"carry","output":"el pasaje de avión (le billet d’avion) → llevar · portable · si salimos temprano"}
 {"key":"[\"el pasaje de bus\",\"le billet de bus (Colombie)\"]","batch":51,"family":"carry","output":"el pasaje de bus (le billet de bus (Colombie)) → llevar · portable · si salimos temprano"}
 {"key":"[\"el billete de tren\",\"le billet de train (Espagne)\"]","batch":51,"family":"carry","output":"el billete de tren (le billet de train (Espagne)) → llevar · portable · si salimos temprano"}
-{"key":"[\"el guía turístico\",\"le guide touristique (personne)\"]","batch":51,"family":"agreement","output":"el guía turístico (le guide touristique (personne)) → agreement ES ms · FR ms"}
+{"key":"[\"el guía turístico\",\"le guide touristique (personne)\"]","batch":51,"family":"talk","output":"el guía turístico (le guide touristique (personne)) → hablar con · speaker · si hay un problema"}
 {"key":"[\"el viaje de regreso\",\"le voyage de retour\"]","batch":51,"family":"agreement","output":"el viaje de regreso (le voyage de retour) → agreement ES ms · FR ms"}
 {"key":"[\"ir de viaje\",\"partir en voyage\"]","batch":51,"family":"activity","output":"ir de viaje (partir en voyage) → tener ganas de · intentional · si salgo temprano del trabajo"}
 {"key":"[\"viajar en tren\",\"voyager en train\"]","batch":51,"family":"activity","output":"viajar en tren (voyager en train) → tener ganas de · intentional · si salgo temprano del trabajo"}
@@ -1529,7 +1529,7 @@
 {"key":"[\"el camino\",\"le chemin\"]","batch":51,"family":"photograph","output":"el camino (le chemin) → fotografiar · visible · si hay luz"}
 {"key":"[\"el puente\",\"le pont\"]","batch":51,"family":"photograph","output":"el puente (le pont) → fotografiar · visible · si hay luz"}
 {"key":"[\"el sendero\",\"le sentier\"]","batch":51,"family":"agreement","output":"el sendero (le sentier) → agreement ES ms · FR ms"}
-{"key":"[\"la subida\",\"la montée\"]","batch":51,"family":"photograph","output":"la subida (la montée) → fotografiar · visible · si hay luz"}
+{"key":"[\"la subida\",\"la montée\"]","batch":51,"family":"agreement","output":"la subida (la montée) → agreement ES fs · FR fs"}
 {"key":"[\"la bajada\",\"la descente\"]","batch":51,"family":"agreement","output":"la bajada (la descente) → agreement ES fs · FR fs"}
 {"key":"[\"la cascada\",\"la cascade\"]","batch":51,"family":"photograph","output":"la cascada (la cascade) → fotografiar · visible · si hay luz"}
 {"key":"[\"la ruta corta\",\"l’itinéraire court\"]","batch":51,"family":"consult","output":"la ruta corta (l’itinéraire court) → consultar · orientation · si nos perdemos"}
@@ -1576,14 +1576,14 @@
 {"key":"[\"el dormitorio\",\"la chambre à coucher\"]","batch":51,"family":"photograph","output":"el dormitorio (la chambre à coucher) → fotografiar · visible · si hay luz"}
 {"key":"[\"la sala\",\"le salon\"]","batch":51,"family":"photograph","output":"la sala (le salon) → fotografiar · visible · si hay luz"}
 {"key":"[\"el aire acondicionado\",\"la climatisation\"]","batch":51,"family":"agreement","output":"el aire acondicionado (la climatisation) → agreement ES ms · FR fs"}
-{"key":"[\"la calefacción\",\"le chauffage\"]","batch":51,"family":"photograph","output":"la calefacción (le chauffage) → fotografiar · visible · si hay luz"}
+{"key":"[\"la calefacción\",\"le chauffage\"]","batch":51,"family":"agreement","output":"la calefacción (le chauffage) → agreement ES fs · FR ms"}
 {"key":"[\"amueblado\",\"meublé\"]","batch":51,"skip":"no supported relation or diagnostic"}
 {"key":"[\"céntrico\",\"central (bien situé)\"]","batch":51,"skip":"no supported relation or diagnostic"}
 {"key":"[\"la luz\",\"la lumière\"]","batch":51,"family":"agreement","output":"la luz (la lumière) → agreement ES fs · FR fs"}
 {"key":"[\"el gas\",\"le gaz\"]","batch":51,"family":"agreement","output":"el gas (le gaz) → agreement ES ms · FR ms"}
 {"key":"[\"sin amueblar\",\"non meublé\"]","batch":51,"skip":"no supported relation or diagnostic"}
 {"key":"[\"la cocina eléctrica\",\"la cuisinière électrique\"]","batch":51,"family":"agreement","output":"la cocina eléctrica (la cuisinière électrique) → agreement ES fs · FR fs"}
-{"key":"[\"la calefacción central\",\"le chauffage central\"]","batch":51,"family":"photograph","output":"la calefacción central (le chauffage central) → fotografiar · visible · si hay luz"}
+{"key":"[\"la calefacción central\",\"le chauffage central\"]","batch":51,"family":"agreement","output":"la calefacción central (le chauffage central) → agreement ES fs · FR ms"}
 {"key":"[\"el exterior\",\"l’extérieur\"]","batch":51,"family":"agreement","output":"el exterior (l’extérieur) → agreement ES ms · FR ms"}
 {"key":"[\"acercar la silla\",\"rapprocher la chaise\"]","batch":51,"family":"activity","output":"acercar la silla (rapprocher la chaise) → tener ganas de · intentional · si salgo temprano del trabajo"}
 {"key":"[\"el compañero de piso\",\"le colocataire (Espagne)\"]","batch":51,"family":"agreement","output":"el compañero de piso (le colocataire (Espagne)) → agreement ES ms · FR ms"}
@@ -1600,7 +1600,7 @@
 {"key":"[\"el piso exterior\",\"l’appartement donnant sur la rue (Espagne)\"]","batch":51,"family":"photograph","output":"el piso exterior (l’appartement donnant sur la rue (Espagne)) → fotografiar · visible · si hay luz"}
 {"key":"[\"el piso interior\",\"l’appartement donnant sur cour (Espagne)\"]","batch":51,"family":"agreement","output":"el piso interior (l’appartement donnant sur cour (Espagne)) → agreement ES ms · FR ms"}
 {"key":"[\"mal comunicado\",\"mal desservi par les transports\"]","batch":51,"family":"agreement","output":"mal comunicado (mal desservi par les transports) → agreement ES ms · FR ms"}
-{"key":"[\"la calefacción individual\",\"le chauffage individuel\"]","batch":51,"family":"photograph","output":"la calefacción individual (le chauffage individuel) → fotografiar · visible · si hay luz"}
+{"key":"[\"la calefacción individual\",\"le chauffage individuel\"]","batch":51,"family":"agreement","output":"la calefacción individual (le chauffage individuel) → agreement ES fs · FR ms"}
 {"key":"[\"en buen estado\",\"en bon état\"]","batch":51,"skip":"no supported relation or diagnostic"}
 {"key":"[\"en mal estado\",\"en mauvais état\"]","batch":51,"skip":"no supported relation or diagnostic"}
 {"key":"[\"limpiar la casa\",\"faire le ménage dans la maison\"]","batch":51,"family":"activity","output":"limpiar la casa (faire le ménage dans la maison) → tener ganas de · intentional · si salgo temprano del trabajo"}
@@ -1609,7 +1609,7 @@
 {"key":"[\"la estufa de gas\",\"la cuisinière à gaz (Colombie)\"]","batch":51,"family":"agreement","output":"la estufa de gas (la cuisinière à gaz (Colombie)) → agreement ES fs · FR fs"}
 {"key":"[\"el lavavajillas\",\"le lave-vaisselle\"]","batch":51,"family":"carry","output":"el lavavajillas (le lave-vaisselle) → llevar · portable · si salimos temprano"}
 {"key":"[\"la cuna\",\"le berceau\"]","batch":51,"family":"agreement","output":"la cuna (le berceau) → agreement ES fs · FR ms"}
-{"key":"[\"la lámpara\",\"la lampe\"]","batch":51,"family":"agreement","output":"la lámpara (la lampe) → agreement ES fs · FR fs"}
+{"key":"[\"la lámpara\",\"la lampe\"]","batch":51,"family":"carry","output":"la lámpara (la lampe) → llevar · portable · si salimos temprano"}
 {"key":"[\"la hamaca\",\"le hamac\"]","batch":51,"family":"agreement","output":"la hamaca (le hamac) → agreement ES fs · FR ms"}
 {"key":"[\"el taburete\",\"le tabouret\"]","batch":51,"family":"agreement","output":"el taburete (le tabouret) → agreement ES ms · FR ms"}
 {"key":"[\"la cortina\",\"le rideau\"]","batch":51,"family":"agreement","output":"la cortina (le rideau) → agreement ES fs · FR ms"}
@@ -1617,7 +1617,7 @@
 {"key":"[\"el cajón\",\"le tiroir\"]","batch":51,"family":"agreement","output":"el cajón (le tiroir) → agreement ES ms · FR ms"}
 {"key":"[\"la almohada\",\"l’oreiller\"]","batch":51,"family":"agreement","output":"la almohada (l’oreiller) → agreement ES fs · FR ms"}
 {"key":"[\"la alfombra\",\"le tapis\"]","batch":51,"family":"agreement","output":"la alfombra (le tapis) → agreement ES fs · FR ms"}
-{"key":"[\"la manta\",\"la couverture\"]","batch":51,"family":"agreement","output":"la manta (la couverture) → agreement ES fs · FR fs"}
+{"key":"[\"la manta\",\"la couverture\"]","batch":51,"family":"carry","output":"la manta (la couverture) → llevar · portable · si salimos temprano"}
 {"key":"[\"el martillo\",\"le marteau\"]","batch":51,"family":"agreement","output":"el martillo (le marteau) → agreement ES ms · FR ms"}
 {"key":"[\"la pala\",\"la pelle\"]","batch":51,"family":"agreement","output":"la pala (la pelle) → agreement ES fs · FR fs"}
 {"key":"[\"el taladro\",\"la perceuse\"]","batch":51,"family":"photograph","output":"el taladro (la perceuse) → fotografiar · visible · si hay luz"}
@@ -1668,7 +1668,7 @@
 {"key":"[\"el alcalde\",\"le maire\"]","batch":51,"family":"talk","output":"el alcalde (le maire) → hablar con · speaker · si hay un problema"}
 {"key":"[\"la ley\",\"la loi\"]","batch":51,"family":"read","output":"la ley (la loi) → leer · readable · si tengo un rato"}
 {"key":"[\"el voto\",\"le vote\"]","batch":51,"family":"agreement","output":"el voto (le vote) → agreement ES ms · FR ms"}
-{"key":"[\"la comunidad\",\"la communauté\"]","batch":51,"family":"photograph","output":"la comunidad (la communauté) → fotografiar · visible · si hay luz"}
+{"key":"[\"la comunidad\",\"la communauté\"]","batch":51,"family":"agreement","output":"la comunidad (la communauté) → agreement ES fs · FR fs"}
 {"key":"[\"el gobierno\",\"le gouvernement\"]","batch":51,"family":"agreement","output":"el gobierno (le gouvernement) → agreement ES ms · FR ms"}
 {"key":"[\"la política\",\"la politique\"]","batch":51,"family":"agreement","output":"la política (la politique) → agreement ES fs · FR fs"}
 {"key":"[\"el ministro\",\"le ministre\"]","batch":51,"family":"talk","output":"el ministro (le ministre) → hablar con · speaker · si hay un problema"}
@@ -1687,18 +1687,18 @@
 {"key":"[\"el ayuntamiento\",\"la mairie (Espagne)\"]","batch":51,"family":"agreement","output":"el ayuntamiento (la mairie (Espagne)) → agreement ES ms · FR fs"}
 {"key":"[\"ir a la iglesia\",\"aller à l’église\"]","batch":51,"family":"activity","output":"ir a la iglesia (aller à l’église) → tener ganas de · intentional · si salgo temprano del trabajo"}
 {"key":"[\"ir a la sinagoga\",\"aller à la synagogue\"]","batch":51,"family":"activity","output":"ir a la sinagoga (aller à la synagogue) → tener ganas de · intentional · si salgo temprano del trabajo"}
-{"key":"[\"la Iglesia católica\",\"l’Église catholique\"]","batch":51,"family":"photograph","output":"la Iglesia católica (l’Église catholique) → fotografiar · visible · si hay luz"}
+{"key":"[\"la Iglesia católica\",\"l’Église catholique\"]","batch":51,"family":"agreement","output":"la Iglesia católica (l’Église catholique) → agreement ES fs · FR fs"}
 {"key":"[\"el sabbat\",\"le shabbat\"]","batch":51,"family":"agreement","output":"el sabbat (le shabbat) → agreement ES ms · FR ms"}
 {"key":"[\"creer en Alá\",\"croire en Allah\"]","batch":51,"family":"activity","output":"creer en Alá (croire en Allah) → tener ganas de · intentional · si salgo temprano del trabajo"}
 {"key":"[\"ser rico\",\"être riche\"]","batch":51,"family":"activity","output":"ser rico (être riche) → tener ganas de · intentional · si salgo temprano del trabajo"}
-{"key":"[\"la buena educación\",\"les bonnes manières\"]","batch":51,"family":"talk","output":"la buena educación (les bonnes manières) → hablar con · speaker · si hay un problema"}
+{"key":"[\"la buena educación\",\"les bonnes manières\"]","batch":51,"family":"agreement","output":"la buena educación (les bonnes manières) → agreement ES fs · FR fp"}
 {"key":"[\"el dios\",\"le dieu (divinité)\"]","batch":51,"family":"agreement","output":"el dios (le dieu (divinité)) → agreement ES ms · FR ms"}
 {"key":"[\"político\",\"politique (adjectif)\"]","batch":51,"skip":"no supported relation or diagnostic"}
 {"key":"[\"social\",\"social\"]","batch":51,"skip":"no supported relation or diagnostic"}
 {"key":"[\"contar mi historia\",\"raconter mon histoire\"]","batch":51,"family":"verb morphology","output":"contar mi historia (raconter mon histoire) → contar · yo cuento (base only)"}
 {"key":"[\"la aventura\",\"l’aventure\"]","batch":51,"family":"photograph","output":"la aventura (l’aventure) → fotografiar · visible · si hay luz"}
 {"key":"[\"el capítulo\",\"le chapitre\"]","batch":51,"family":"agreement","output":"el capítulo (le chapitre) → agreement ES ms · FR ms"}
-{"key":"[\"el personaje\",\"le personnage\"]","batch":51,"family":"talk","output":"el personaje (le personnage) → hablar con · speaker · si hay un problema"}
+{"key":"[\"el personaje\",\"le personnage\"]","batch":51,"family":"agreement","output":"el personaje (le personnage) → agreement ES ms · FR ms"}
 {"key":"[\"el detective\",\"le détective\"]","batch":51,"family":"talk","output":"el detective (le détective) → hablar con · speaker · si hay un problema"}
 {"key":"[\"el caso\",\"l’affaire, l’enquête\"]","batch":51,"skip":"no supported relation or diagnostic"}
 {"key":"[\"la verdad\",\"la vérité\"]","batch":51,"family":"agreement","output":"la verdad (la vérité) → agreement ES fs · FR fs"}
@@ -1708,7 +1708,7 @@
 {"key":"[\"el siglo\",\"le siècle\"]","batch":51,"family":"agreement","output":"el siglo (le siècle) → agreement ES ms · FR ms"}
 {"key":"[\"el diario\",\"le journal intime\"]","batch":51,"family":"carry","output":"el diario (le journal intime) → llevar · portable · si salimos temprano"}
 {"key":"[\"la imagen\",\"l’image\"]","batch":51,"family":"agreement","output":"la imagen (l’image) → agreement ES fs · FR fs"}
-{"key":"[\"la voz\",\"la voix\"]","batch":51,"family":"talk","output":"la voz (la voix) → hablar con · speaker · si hay un problema"}
+{"key":"[\"la voz\",\"la voix\"]","batch":51,"family":"agreement","output":"la voz (la voix) → agreement ES fs · FR fs"}
 {"key":"[\"la razón\",\"la raison\"]","batch":51,"family":"agreement","output":"la razón (la raison) → agreement ES fs · FR fs"}
 {"key":"[\"entonces\",\"alors\"]","batch":51,"skip":"no supported relation or diagnostic"}
 {"key":"[\"de repente\",\"soudain\"]","batch":51,"skip":"no supported relation or diagnostic"}
@@ -1989,7 +1989,7 @@
 {"key":"[\"su nombre\",\"son prénom\"]","batch":51,"skip":"no supported relation or diagnostic"}
 {"key":"[\"ese señor\",\"ce monsieur-là\"]","batch":51,"skip":"no supported relation or diagnostic"}
 {"key":"[\"mi propio cuarto\",\"ma propre chambre\"]","batch":51,"skip":"no supported relation or diagnostic"}
-{"key":"[\"el amor\",\"l’amour\"]","batch":51,"family":"talk","output":"el amor (l’amour) → hablar con · speaker · si hay un problema"}
+{"key":"[\"el amor\",\"l’amour\"]","batch":51,"family":"agreement","output":"el amor (l’amour) → agreement ES ms · FR ms"}
 {"key":"[\"el beso\",\"le baiser\"]","batch":51,"family":"agreement","output":"el beso (le baiser) → agreement ES ms · FR ms"}
 {"key":"[\"la relación\",\"la relation\"]","batch":51,"family":"agreement","output":"la relación (la relation) → agreement ES fs · FR fs"}
 {"key":"[\"el muchacho\",\"le jeune homme\"]","batch":51,"family":"talk","output":"el muchacho (le jeune homme) → hablar con · speaker · si hay un problema"}
@@ -2079,7 +2079,7 @@
 {"key":"[\"un par de\",\"une paire de\"]","batch":51,"family":"agreement","output":"un par de (une paire de) → agreement ES ms · FR fs"}
 {"key":"[\"la mitad de\",\"la moitié de\"]","batch":51,"family":"agreement","output":"la mitad de (la moitié de) → agreement ES fs · FR fs"}
 {"key":"[\"un poco de\",\"un peu de\"]","batch":51,"family":"agreement","output":"un poco de (un peu de) → agreement ES ms · FR ms"}
-{"key":"[\"una más\",\"une de plus\"]","batch":51,"family":"photograph","output":"una más (une de plus) → fotografiar · visible · si hay luz"}
+{"key":"[\"una más\",\"une de plus\"]","batch":51,"family":"agreement","output":"una más (une de plus) → agreement ES fs · FR fs"}
 {"key":"cafe.tinto","batch":51,"family":"drink","output":"un tinto (un café noir) → tomar · liquid · si paramos a descansar"}
 {"key":"cafe.leche","batch":51,"family":"drink","output":"la leche (le lait) → tomar · liquid · si paramos a descansar"}
 {"key":"cafe.cuenta","batch":51,"family":"read","output":"la cuenta (l’addition) → leer · readable · si tengo un rato"}
@@ -2324,7 +2324,7 @@
 {"key":"[\"guardar\",\"enregistrer (un fichier)\"]","batch":57,"family":"verb morphology","output":"guardar (enregistrer (un fichier)) → guardar · yo guardo (base only)"}
 {"key":"[\"la fecha\",\"la date\"]","batch":63,"family":"agreement","output":"la fecha (la date) → agreement ES fs · FR fs"}
 {"key":"[\"el grupo\",\"le groupe\"]","batch":63,"family":"agreement","output":"el grupo (le groupe) → agreement ES ms · FR ms"}
-{"key":"[\"el recorrido\",\"le parcours de la visite\"]","batch":63,"family":"photograph","output":"el recorrido (le parcours de la visite) → fotografiar · visible · si hay luz"}
+{"key":"[\"el recorrido\",\"le parcours de la visite\"]","batch":63,"family":"agreement","output":"el recorrido (le parcours de la visite) → agreement ES ms · FR ms"}
 {"key":"[\"el itinerario\",\"l’itinéraire de la visite\"]","batch":63,"family":"consult","output":"el itinerario (l’itinéraire de la visite) → consultar · orientation · si nos perdemos"}
 {"key":"[\"la duración\",\"la durée\"]","batch":63,"family":"agreement","output":"la duración (la durée) → agreement ES fs · FR fs"}
 {"key":"[\"el boleto\",\"le billet de bus\"]","batch":63,"family":"carry","output":"el boleto (le billet de bus) → llevar · portable · si salimos temprano"}
