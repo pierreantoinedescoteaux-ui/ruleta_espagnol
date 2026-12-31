@@ -1,13 +1,13 @@
 // Optional build-time admission for a narrow activity, independent of any
 // particular unit. Compare two providers' grammar and a masked paraphrase,
 // then deliver through the same tutor. Use only reviewed sibling snapshots.
-import {readFileSync} from 'node:fs'
+import {readFileSync,writeFileSync} from 'node:fs'
 import {course,observe} from './tasks.mjs'
 import {catalog} from './catalog.mjs'
 import {present} from './present.mjs'
 import {start,submit,request} from './tutor.mjs'
 import {indexAnswers,interpret} from './conversation.mjs'
-const [samples,trace,compose]=process.argv.slice(2)
+const [samples,trace,compose,details]=process.argv.slice(2)
 const data=JSON.parse(readFileSync(trace)).discovered
 const {build}=await import(compose+'/research/COMPOSE/transfer/parts.mjs')
 const {observe:read}=await import(compose+'/research/COMPOSE/transfer/read.mjs')
@@ -15,7 +15,7 @@ const {observe:read}=await import(compose+'/research/COMPOSE/transfer/read.mjs')
 // Metadata on the frozen samples is used only to *exclude* duplicates.
 const cards=catalog(63).map(({key,es,fr,topics})=>({key,es,fr,topics}))
 const bank=course(cards),index=indexAnswers(bank)
-const passes={}
+const passes={},audit=[]
 for(const row of readFileSync(samples,'utf8').trim().split('\n').map(x=>JSON.parse(x))){
   const {key,batch}=row,slot=passes[batch]??={added:0,admitted:0,decline:{},checks:{}}
   slot.added++
@@ -54,6 +54,7 @@ for(const row of readFileSync(samples,'utf8').trim().split('\n').map(x=>JSON.par
   }
   if(reason)slot.decline[reason]=(slot.decline[reason]??0)+1
   else slot.admitted++
+  if(details)audit.push({key,batch,reason:reason??null,cue:row.output,model:row.model,reply:row.answer})
   // Deterministic small sample by dependency, including abstentions.
   const stratum=reason??(data[key].features.esNumber==='p'?'plural':'singular')
   if(!slot.checks[stratum])slot.checks[stratum]=[row.output,row.model,row.answer]
@@ -62,4 +63,5 @@ for(const batch of Object.values(passes)){
   batch.reviewUnits=Object.keys(batch.checks).length
   batch.checksPer100=100*batch.reviewUnits/batch.admitted
 }
+if(details)writeFileSync(details,audit.map(x=>JSON.stringify(x)).join('\n')+'\n',{flag:'wx'})
 console.log(JSON.stringify(passes,null,1))

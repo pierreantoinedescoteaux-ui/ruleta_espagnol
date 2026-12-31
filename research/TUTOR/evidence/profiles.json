@@ -2,44 +2,46 @@
  {
   "profile": "low",
   "world": "spacing",
-  "policy": "protect",
+  "policy": "targeted",
   "budget": "turns",
   "turns": 240,
-  "new": 34,
-  "seconds": 3558,
-  "miss": 44,
-  "prompt": 12,
-  "delayed": 20,
-  "transfer": 9,
-  "help": 44,
+  "new": 33,
+  "seconds": 3547,
+  "miss": 47,
+  "prompt": 18,
+  "delayed": 19,
+  "transfer": 8,
+  "scaffold": 0,
+  "strictTransfer": 8,
+  "help": 42,
   "columns": 0,
-  "repeats": 4,
+  "repeats": 3,
   "abab": 0,
   "wrongCredit": 0,
   "scopeErrors": 0,
-  "replies": 82,
+  "replies": 80,
   "multi": 17,
   "active": 60,
-  "never": 2516,
-  "reload": 2.409,
-  "bytes": 97298,
+  "never": 2517,
+  "reload": 1.879,
+  "bytes": 102553,
   "afterGap": "contrast",
   "production": 88,
-  "withoutAssistance": 133,
+  "withoutAssistance": 132,
   "attemptedTargets": 33,
-  "noIndependent": 1,
-  "afterHalf": 14,
-  "estimatedMinutesPerMonth": 9.883,
-  "secondsPer100": 1482.5,
-  "delayPerMonth": 3.333,
+  "noIndependent": 0,
+  "afterHalf": 13,
+  "estimatedMinutesPerMonth": 9.853,
+  "secondsPer100": 1477.917,
+  "delayPerMonth": 3.167,
   "decisionsPerMonth": 40,
   "initial": 0,
   "byStage": {
    "5": {
     "available": 231,
-    "reached": 20,
+    "reached": 19,
     "unaided": 18,
-    "untouched": 211
+    "untouched": 212
    },
    "20": {
     "available": 593,
@@ -76,14 +78,14 @@
    "conjugaison": {
     "available": 20,
     "reached": 4,
-    "unaided": 4,
+    "unaided": 3,
     "untouched": 16
    },
    "Nom": {
     "available": 1269,
-    "reached": 17,
+    "reached": 16,
     "unaided": 15,
-    "untouched": 1252
+    "untouched": 1253
    },
    "Verbe": {
     "available": 145,
@@ -141,13 +143,13 @@
    }
   },
   "maxStale": 2,
-  "reached": 34,
-  "unaided": 32,
+  "reached": 33,
+  "unaided": 31,
   "eligible": 2550,
   "probe": {
-   "retained": 18,
-   "demonstrated": 18,
-   "attempted": 34,
+   "retained": 19,
+   "demonstrated": 19,
+   "attempted": 33,
    "total": 2550
   },
   "wait": [
@@ -157,38 +159,38 @@
   ],
   "latency": [
    0.013,
-   0.059,
-   0.471,
-   0.689
+   0.051,
+   0.219,
+   3.004
   ],
   "byType": {
    "construction": {
-    "turns": 93,
+    "turns": 92,
     "new": 10,
     "unaided": 61
    },
    "Nom": {
-    "turns": 111,
-    "new": 17,
-    "unaided": 57
+    "turns": 113,
+    "new": 16,
+    "unaided": 55
    },
    "conjugaison": {
     "turns": 19,
     "new": 4,
-    "unaided": 11
+    "unaided": 9
    },
    "Verbe": {
-    "turns": 17,
+    "turns": 16,
     "new": 3,
-    "unaided": 4
+    "unaided": 7
    }
   },
   "months": [],
   "events": [
    [
-    178,
-    "[\"las medias\",\"les chaussettes (Colombie)\"]",
-    "Dis en espagnol « les chaussettes (Colombie) ».",
+    175,
+    "[\"los calcetines\",\"les chaussettes\"]",
+    "Dis en espagnol « les chaussettes ».",
     "new"
    ]
   ]
@@ -196,50 +198,52 @@
  {
   "profile": "persistent",
   "world": "spacing",
-  "policy": "protect",
+  "policy": "targeted",
   "budget": "turns",
   "turns": 2160,
-  "new": 280,
-  "seconds": 28599,
-  "miss": 594,
+  "new": 279,
+  "seconds": 29372,
+  "miss": 559,
   "prompt": 285,
-  "delayed": 108,
-  "transfer": 82,
-  "help": 411,
-  "columns": 0,
-  "repeats": 6,
+  "delayed": 113,
+  "transfer": 76,
+  "scaffold": 26,
+  "strictTransfer": 60,
+  "help": 442,
+  "columns": 34,
+  "repeats": 11,
   "abab": 0,
   "wrongCredit": 0,
   "scopeErrors": 0,
-  "replies": 405,
-  "multi": 0,
+  "replies": 430,
+  "multi": 52,
   "active": 180,
-  "never": 2270,
-  "reload": 32.886,
-  "bytes": 975359,
+  "never": 2271,
+  "reload": 17.504,
+  "bytes": 1035093,
   "afterGap": "first",
-  "production": 609,
-  "withoutAssistance": 907,
-  "attemptedTargets": 265,
-  "noIndependent": 15,
+  "production": 621,
+  "withoutAssistance": 914,
+  "attemptedTargets": 262,
+  "noIndependent": 17,
   "afterHalf": 118,
-  "estimatedMinutesPerMonth": 79.442,
-  "secondsPer100": 1324.028,
-  "delayPerMonth": 18,
+  "estimatedMinutesPerMonth": 81.589,
+  "secondsPer100": 1359.815,
+  "delayPerMonth": 18.833,
   "decisionsPerMonth": 360,
   "initial": 0,
   "byStage": {
    "5": {
     "available": 231,
     "reached": 231,
-    "unaided": 168,
+    "unaided": 166,
     "untouched": 0
    },
    "20": {
     "available": 593,
-    "reached": 19,
-    "unaided": 9,
-    "untouched": 574
+    "reached": 18,
+    "unaided": 7,
+    "untouched": 575
    },
    "51": {
     "available": 1358,
@@ -275,9 +279,9 @@
    },
    "Nom": {
     "available": 1269,
-    "reached": 149,
-    "unaided": 101,
-    "untouched": 1120
+    "reached": 148,
+    "unaided": 97,
+    "untouched": 1121
    },
    "Verbe": {
     "available": 145,
@@ -335,143 +339,143 @@
    }
   },
   "maxStale": 0,
-  "reached": 280,
-  "unaided": 202,
+  "reached": 279,
+  "unaided": 198,
   "eligible": 2550,
   "probe": {
    "retained": 116,
-   "demonstrated": 110,
-   "attempted": 280,
+   "demonstrated": 109,
+   "attempted": 279,
    "total": 2550
   },
   "wait": [
-   13,
-   35,
+   11,
+   33,
    38
   ],
   "latency": [
-   0.048,
-   0.397,
-   1.252,
-   4.948
+   0.063,
+   0.162,
+   0.399,
+   32.86
   ],
   "byType": {
    "construction": {
-    "turns": 142,
+    "turns": 147,
     "new": 10,
-    "unaided": 86
+    "unaided": 87
    },
    "Nom": {
-    "turns": 1187,
-    "new": 149,
-    "unaided": 516
+    "turns": 1194,
+    "new": 148,
+    "unaided": 527
    },
    "conjugaison": {
     "turns": 177,
     "new": 20,
-    "unaided": 69
+    "unaided": 70
    },
    "Verbe": {
     "turns": 78,
     "new": 11,
-    "unaided": 35
+    "unaided": 36
    },
    "Expression": {
-    "turns": 418,
+    "turns": 405,
     "new": 63,
-    "unaided": 146
+    "unaided": 141
    },
    "lexique": {
-    "turns": 158,
+    "turns": 159,
     "new": 27,
-    "unaided": 55
+    "unaided": 53
    }
   },
   "months": [
    [
     30,
-    72,
-    11,
-    43
+    70,
+    8,
+    45
    ],
    [
     60,
-    121,
-    36,
-    83
+    122,
+    32,
+    81
    ],
    [
     90,
-    162,
-    52,
-    122
+    161,
+    45,
+    130
    ],
    [
     120,
-    201,
-    60,
-    173
+    200,
+    56,
+    176
    ],
    [
     150,
-    241,
-    69,
-    228
+    239,
+    63,
+    233
    ],
    [
     180,
-    280,
-    82,
+    279,
+    76,
     285
    ]
   ],
   "events": [
    [
     175,
+    "[\"la página\",\"la page\"]",
+    "Dis en espagnol « la page ».",
+    "new"
+   ],
+   [
+    176,
     "[\"la actividad\",\"l’activité\"]",
     "Dis en espagnol « l’activité ».",
     "new"
    ],
    [
-    175,
+    176,
     "[\"el ejercicio\",\"l’exercice\"]",
     "Dis en espagnol « l’exercice ».",
     "new"
    ],
    [
-    176,
+    177,
     "[\"la pregunta\",\"la question\"]",
     "Dis en espagnol « la question ».",
     "new"
    ],
    [
-    177,
+    178,
     "[\"el examen\",\"l’examen\"]",
     "Dis en espagnol « l’examen ».",
     "new"
    ],
    [
-    178,
+    179,
     "[\"el certificado\",\"l’attestation\"]",
     "Dis en espagnol « l’attestation ».",
     "new"
    ],
    [
-    178,
+    180,
     "[\"el diploma\",\"le diplôme\"]",
     "Dis en espagnol « le diplôme ».",
     "new"
    ],
    [
-    179,
+    180,
     "[\"el cuaderno\",\"le cahier\"]",
     "Dis en espagnol « le cahier ».",
-    "new"
-   ],
-   [
-    180,
-    "[\"el lápiz\",\"le crayon\"]",
-    "Dis en espagnol « le crayon ».",
     "new"
    ]
   ]
@@ -479,49 +483,51 @@
  {
   "profile": "recover",
   "world": "spacing",
-  "policy": "protect",
+  "policy": "targeted",
   "budget": "turns",
   "turns": 2160,
   "new": 278,
-  "seconds": 31132,
-  "miss": 365,
-  "prompt": 279,
-  "delayed": 164,
-  "transfer": 108,
-  "help": 473,
-  "columns": 42,
-  "repeats": 7,
+  "seconds": 31138,
+  "miss": 390,
+  "prompt": 291,
+  "delayed": 156,
+  "transfer": 97,
+  "scaffold": 2,
+  "strictTransfer": 96,
+  "help": 474,
+  "columns": 47,
+  "repeats": 8,
   "abab": 0,
   "wrongCredit": 0,
   "scopeErrors": 0,
-  "replies": 517,
-  "multi": 57,
+  "replies": 515,
+  "multi": 64,
   "active": 180,
   "never": 2272,
-  "reload": 48.389,
-  "bytes": 977835,
-  "afterGap": "first",
-  "production": 738,
-  "withoutAssistance": 1080,
-  "attemptedTargets": 262,
-  "noIndependent": 16,
-  "afterHalf": 118,
-  "estimatedMinutesPerMonth": 86.478,
-  "secondsPer100": 1441.296,
-  "delayPerMonth": 27.333,
+  "reload": 15.081,
+  "bytes": 1025041,
+  "afterGap": "due",
+  "production": 732,
+  "withoutAssistance": 1070,
+  "attemptedTargets": 261,
+  "noIndependent": 17,
+  "afterHalf": 116,
+  "estimatedMinutesPerMonth": 86.494,
+  "secondsPer100": 1441.574,
+  "delayPerMonth": 26,
   "decisionsPerMonth": 360,
   "initial": 0,
   "byStage": {
    "5": {
     "available": 231,
     "reached": 231,
-    "unaided": 208,
+    "unaided": 205,
     "untouched": 0
    },
    "20": {
     "available": 593,
     "reached": 17,
-    "unaided": 12,
+    "unaided": 11,
     "untouched": 576
    },
    "51": {
@@ -559,7 +565,7 @@
    "Nom": {
     "available": 1269,
     "reached": 147,
-    "unaided": 128,
+    "unaided": 126,
     "untouched": 1122
    },
    "Verbe": {
@@ -571,13 +577,13 @@
    "Expression": {
     "available": 497,
     "reached": 63,
-    "unaided": 60,
+    "unaided": 59,
     "untouched": 434
    },
    "lexique": {
     "available": 307,
     "reached": 27,
-    "unaided": 22,
+    "unaided": 21,
     "untouched": 280
    },
    "Adverbe": {
@@ -619,55 +625,55 @@
   },
   "maxStale": 0,
   "reached": 278,
-  "unaided": 249,
+  "unaided": 245,
   "eligible": 2550,
   "probe": {
-   "retained": 144,
-   "demonstrated": 141,
+   "retained": 136,
+   "demonstrated": 134,
    "attempted": 278,
    "total": 2550
   },
   "wait": [
    10,
-   38,
-   43
+   35,
+   40
   ],
   "latency": [
-   0.042,
-   0.346,
-   1.897,
-   41.371
+   0.062,
+   0.152,
+   0.185,
+   0.388
   ],
   "byType": {
    "construction": {
-    "turns": 176,
+    "turns": 165,
     "new": 10,
-    "unaided": 83
+    "unaided": 81
    },
    "Nom": {
-    "turns": 1216,
+    "turns": 1200,
     "new": 147,
-    "unaided": 664
+    "unaided": 649
    },
    "conjugaison": {
-    "turns": 161,
+    "turns": 169,
     "new": 20,
-    "unaided": 88
+    "unaided": 81
    },
    "Verbe": {
-    "turns": 76,
+    "turns": 78,
     "new": 11,
-    "unaided": 29
+    "unaided": 35
    },
    "Expression": {
-    "turns": 390,
+    "turns": 399,
     "new": 63,
-    "unaided": 161
+    "unaided": 168
    },
    "lexique": {
-    "turns": 141,
+    "turns": 149,
     "new": 27,
-    "unaided": 55
+    "unaided": 56
    }
   },
   "months": [
@@ -679,33 +685,33 @@
    ],
    [
     60,
-    120,
-    27,
-    61
+    123,
+    22,
+    65
    ],
    [
     90,
-    160,
-    53,
-    114
+    162,
+    44,
+    117
    ],
    [
     120,
-    199,
-    78,
-    165
+    201,
+    70,
+    168
    ],
    [
     150,
-    239,
-    88,
-    223
+    240,
+    79,
+    229
    ],
    [
     180,
     278,
-    108,
-    279
+    97,
+    291
    ]
   ],
   "events": [
@@ -716,7 +722,7 @@
     "new"
    ],
    [
-    175,
+    176,
     "[\"la página\",\"la page\"]",
     "Dis en espagnol « la page ».",
     "new"
@@ -740,7 +746,7 @@
     "new"
    ],
    [
-    178,
+    179,
     "[\"el examen\",\"l’examen\"]",
     "Dis en espagnol « l’examen ».",
     "new"
@@ -762,44 +768,46 @@
  {
   "profile": "returning",
   "world": "spacing",
-  "policy": "protect",
+  "policy": "targeted",
   "budget": "turns",
   "turns": 1740,
-  "new": 227,
-  "seconds": 25229,
+  "new": 226,
+  "seconds": 25295,
   "miss": 316,
-  "prompt": 224,
-  "delayed": 124,
-  "transfer": 69,
-  "help": 301,
-  "columns": 24,
+  "prompt": 230,
+  "delayed": 122,
+  "transfer": 71,
+  "scaffold": 1,
+  "strictTransfer": 71,
+  "help": 298,
+  "columns": 27,
   "repeats": 8,
   "abab": 0,
   "wrongCredit": 0,
   "scopeErrors": 0,
-  "replies": 465,
-  "multi": 42,
+  "replies": 473,
+  "multi": 46,
   "active": 145,
-  "never": 2323,
-  "reload": 11.394,
-  "bytes": 786566,
+  "never": 2324,
+  "reload": 33.713,
+  "bytes": 822789,
   "afterGap": "first",
-  "production": 604,
-  "withoutAssistance": 904,
-  "attemptedTargets": 219,
-  "noIndependent": 8,
+  "production": 603,
+  "withoutAssistance": 906,
+  "attemptedTargets": 217,
+  "noIndependent": 9,
   "afterHalf": 117,
-  "estimatedMinutesPerMonth": 70.081,
-  "secondsPer100": 1449.943,
-  "delayPerMonth": 20.667,
+  "estimatedMinutesPerMonth": 70.264,
+  "secondsPer100": 1453.736,
+  "delayPerMonth": 20.333,
   "decisionsPerMonth": 290,
   "initial": 0,
   "byStage": {
    "5": {
     "available": 231,
-    "reached": 197,
+    "reached": 196,
     "unaided": 174,
-    "untouched": 34
+    "untouched": 35
    },
    "20": {
     "available": 593,
@@ -836,14 +844,14 @@
    "conjugaison": {
     "available": 20,
     "reached": 20,
-    "unaided": 19,
+    "unaided": 18,
     "untouched": 0
    },
    "Nom": {
     "available": 1269,
-    "reached": 96,
-    "unaided": 87,
-    "untouched": 1173
+    "reached": 95,
+    "unaided": 88,
+    "untouched": 1174
    },
    "Verbe": {
     "available": 145,
@@ -860,7 +868,7 @@
    "lexique": {
     "available": 307,
     "reached": 27,
-    "unaided": 20,
+    "unaided": 19,
     "untouched": 280
    },
    "Adverbe": {
@@ -901,131 +909,137 @@
    }
   },
   "maxStale": 0,
-  "reached": 227,
-  "unaided": 203,
+  "reached": 226,
+  "unaided": 202,
   "eligible": 2550,
   "probe": {
-   "retained": 120,
-   "demonstrated": 117,
-   "attempted": 227,
+   "retained": 122,
+   "demonstrated": 119,
+   "attempted": 226,
    "total": 2550
   },
   "wait": [
    8,
    27,
-   30
+   29
   ],
   "latency": [
-   0.028,
-   0.114,
-   0.207,
-   3.001
+   0.058,
+   0.531,
+   2.268,
+   10.776
   ],
   "byType": {
    "construction": {
-    "turns": 138,
+    "turns": 136,
     "new": 10,
-    "unaided": 93
+    "unaided": 97
    },
    "Nom": {
-    "turns": 967,
-    "new": 96,
-    "unaided": 545
+    "turns": 965,
+    "new": 95,
+    "unaided": 547
    },
    "conjugaison": {
-    "turns": 149,
+    "turns": 156,
     "new": 20,
-    "unaided": 79
+    "unaided": 77
    },
    "Verbe": {
-    "turns": 63,
+    "turns": 59,
     "new": 11,
-    "unaided": 28
+    "unaided": 27
    },
    "Expression": {
-    "turns": 309,
+    "turns": 310,
     "new": 63,
-    "unaided": 119
+    "unaided": 120
    },
    "lexique": {
     "turns": 114,
     "new": 27,
-    "unaided": 40
+    "unaided": 38
    }
   },
   "months": [
    [
     30,
-    70,
-    10,
-    31
+    71,
+    11,
+    33
    ],
    [
     90,
-    110,
-    23,
-    74
+    109,
+    22,
+    80
    ],
    [
     120,
-    149,
+    148,
     42,
-    120
+    127
    ],
    [
     150,
-    188,
-    61,
-    165
+    187,
+    58,
+    179
    ],
    [
     180,
-    227,
-    69,
-    224
+    226,
+    71,
+    230
    ]
   ],
   "events": [
    [
     175,
+    "[\"el paradero\",\"l’arrêt de bus\"]",
+    "Dis en espagnol « l’arrêt de bus ».",
+    "new"
+   ],
+   [
+    175,
+    "[\"el asiento\",\"le siège\"]",
+    "Dis en espagnol « le siège ».",
+    "new"
+   ],
+   [
+    176,
     "[\"el equipaje\",\"les bagages\"]",
     "Dis en espagnol « les bagages ».",
     "new"
    ],
    [
-    176,
+    177,
     "[\"el transbordo\",\"la correspondance entre deux lignes\"]",
     "Dis en espagnol « la correspondance entre deux lignes ».",
     "new"
    ],
    [
-    177,
+    178,
     "[\"el trancón\",\"le bouchon sur la route\"]",
     "Dis en espagnol « le bouchon sur la route ».",
     "new"
    ],
    [
-    177,
+    178,
     "[\"la tarifa\",\"le tarif de la course\"]",
     "Dis en espagnol « le tarif de la course ».",
     "new"
    ],
    [
-    178,
+    179,
     "[\"el aeropuerto\",\"l’aéroport\"]",
     "Dis en espagnol « l’aéroport ».",
     "new"
    ],
    [
-    179,
+    180,
     "[\"el avión\",\"l’avion\"]",
     "Dis en espagnol « l’avion ».",
-    "new"
-   ],
-   [
-    180,
-    "[\"el metro\",\"le métro\"]",
-    "Dis en espagnol « le métro ».",
     "new"
    ]
   ]
@@ -1033,36 +1047,38 @@
  {
   "profile": "strong",
   "world": "spacing",
-  "policy": "protect",
+  "policy": "targeted",
   "budget": "turns",
   "turns": 2160,
-  "new": 357,
-  "seconds": 34955,
-  "miss": 8,
-  "prompt": 4,
-  "delayed": 294,
-  "transfer": 290,
-  "help": 357,
-  "columns": 81,
-  "repeats": 20,
+  "new": 359,
+  "seconds": 34853,
+  "miss": 10,
+  "prompt": 5,
+  "delayed": 282,
+  "transfer": 280,
+  "scaffold": 0,
+  "strictTransfer": 280,
+  "help": 359,
+  "columns": 86,
+  "repeats": 19,
   "abab": 0,
   "wrongCredit": 0,
   "scopeErrors": 0,
-  "replies": 548,
-  "multi": 90,
+  "replies": 534,
+  "multi": 95,
   "active": 180,
-  "never": 2193,
-  "reload": 18.981,
-  "bytes": 1010463,
-  "afterGap": "first",
-  "production": 996,
-  "withoutAssistance": 1457,
-  "attemptedTargets": 355,
+  "never": 2191,
+  "reload": 111.02,
+  "bytes": 1069664,
+  "afterGap": "due",
+  "production": 984,
+  "withoutAssistance": 1459,
+  "attemptedTargets": 357,
   "noIndependent": 2,
-  "afterHalf": 145,
-  "estimatedMinutesPerMonth": 97.097,
-  "secondsPer100": 1618.287,
-  "delayPerMonth": 49,
+  "afterHalf": 143,
+  "estimatedMinutesPerMonth": 96.814,
+  "secondsPer100": 1613.565,
+  "delayPerMonth": 47,
   "decisionsPerMonth": 360,
   "initial": 0,
   "byStage": {
@@ -1074,9 +1090,9 @@
    },
    "20": {
     "available": 593,
-    "reached": 96,
-    "unaided": 94,
-    "untouched": 497
+    "reached": 98,
+    "unaided": 96,
+    "untouched": 495
    },
    "51": {
     "available": 1358,
@@ -1136,14 +1152,14 @@
    },
    "Adverbe": {
     "available": 56,
-    "reached": 7,
-    "unaided": 6,
-    "untouched": 49
+    "reached": 9,
+    "unaided": 7,
+    "untouched": 47
    },
    "Préposition": {
     "available": 5,
     "reached": 3,
-    "unaided": 2,
+    "unaided": 3,
     "untouched": 2
    },
    "Conjonction": {
@@ -1172,36 +1188,36 @@
    }
   },
   "maxStale": 0,
-  "reached": 357,
-  "unaided": 355,
+  "reached": 359,
+  "unaided": 357,
   "eligible": 2550,
   "probe": {
-   "retained": 355,
-   "demonstrated": 353,
-   "attempted": 357,
+   "retained": 357,
+   "demonstrated": 355,
+   "attempted": 359,
    "total": 2550
   },
   "wait": [
    9,
-   17,
-   19
+   16,
+   17
   ],
   "latency": [
-   0.076,
-   0.21,
-   0.358,
-   3.221
+   0.066,
+   1.042,
+   3.478,
+   12.405
   ],
   "byType": {
    "construction": {
-    "turns": 74,
+    "turns": 64,
     "new": 10,
     "unaided": 44
    },
    "Nom": {
-    "turns": 1164,
+    "turns": 1158,
     "new": 188,
-    "unaided": 790
+    "unaided": 787
    },
    "conjugaison": {
     "turns": 145,
@@ -1209,29 +1225,29 @@
     "unaided": 109
    },
    "Verbe": {
-    "turns": 109,
+    "turns": 111,
     "new": 19,
     "unaided": 74
    },
    "Expression": {
-    "turns": 468,
+    "turns": 475,
     "new": 81,
-    "unaided": 314
+    "unaided": 320
    },
    "lexique": {
     "turns": 167,
     "new": 27,
-    "unaided": 114
+    "unaided": 113
    },
    "Adverbe": {
-    "turns": 19,
-    "new": 7,
-    "unaided": 8
+    "turns": 25,
+    "new": 9,
+    "unaided": 7
    },
    "Préposition": {
-    "turns": 8,
+    "turns": 9,
     "new": 3,
-    "unaided": 2
+    "unaided": 3
    },
    "Conjonction": {
     "turns": 6,
@@ -1243,87 +1259,87 @@
    [
     30,
     83,
-    31,
+    30,
     1
    ],
    [
     60,
     155,
-    91,
+    90,
     1
    ],
    [
     90,
-    212,
-    137,
-    1
+    216,
+    127,
+    2
    ],
    [
     120,
-    261,
-    173,
-    3
+    262,
+    166,
+    4
    ],
    [
     150,
-    315,
-    215,
-    3
+    317,
+    212,
+    4
    ],
    [
     180,
-    357,
-    290,
-    4
+    359,
+    280,
+    5
    ]
   ],
   "events": [
    [
     175,
-    "[\"lejos\",\"loin\"]",
-    "Dis en espagnol « loin ».",
-    "new"
-   ],
-   [
-    176,
-    "[\"entre\",\"entre\"]",
-    "Complète en espagnol. El parque queda ___ dos calles.",
-    "new"
-   ],
-   [
-    177,
     "[\"hacia\",\"en direction de\"]",
     "Dis en espagnol « en direction de ».",
     "new"
    ],
    [
-    177,
+    176,
     "[\"donde\",\"là où\"]",
     "Dis en espagnol « là où ».",
     "new"
    ],
    [
-    178,
+    177,
     "[\"cuando\",\"quand, lorsque\"]",
     "Dis en espagnol « quand, lorsque ».",
     "new"
    ],
    [
-    179,
+    177,
     "[\"mientras\",\"pendant que\"]",
     "Dis en espagnol « pendant que ».",
     "new"
    ],
    [
-    180,
+    178,
     "[\"durante\",\"pendant\"]",
     "Dis en espagnol « pendant ».",
     "new"
    ],
    [
-    180,
+    179,
     "[\"pronto\",\"bientôt\"]",
     "Dis en espagnol « bientôt ».",
+    "new"
+   ],
+   [
+    180,
+    "[\"siempre\",\"toujours\"]",
+    "Dis en espagnol « toujours ».",
+    "new"
+   ],
+   [
+    180,
+    "[\"nunca\",\"jamais\"]",
+    "Dis en espagnol « jamais ».",
     "new"
    ]
   ]
@@ -1331,7 +1347,7 @@
  {
   "profile": "assisted",
   "world": "spacing",
-  "policy": "protect",
+  "policy": "targeted",
   "budget": "turns",
   "turns": 2160,
   "new": 287,
@@ -1340,9 +1356,11 @@
   "prompt": 0,
   "delayed": 0,
   "transfer": 0,
+  "scaffold": 0,
+  "strictTransfer": 0,
   "help": 2160,
   "columns": 0,
-  "repeats": 4,
+  "repeats": 7,
   "abab": 0,
   "wrongCredit": 0,
   "scopeErrors": 0,
@@ -1350,8 +1368,8 @@
   "multi": 0,
   "active": 180,
   "never": 2263,
-  "reload": 15.34,
-  "bytes": 983007,
+  "reload": 14.64,
+  "bytes": 1082544,
   "afterGap": "fade",
   "production": 0,
   "withoutAssistance": 0,
@@ -1485,10 +1503,10 @@
    30
   ],
   "latency": [
-   0.05,
-   0.181,
-   1.365,
-   7.8
+   0.054,
+   0.11,
+   0.142,
+   2.704
   ],
   "byType": {
    "construction": {
@@ -1614,55 +1632,57 @@
  {
   "profile": "late",
   "world": "spacing",
-  "policy": "protect",
+  "policy": "targeted",
   "budget": "turns",
   "turns": 2160,
   "new": 100,
-  "seconds": 40234,
-  "miss": 673,
-  "prompt": 593,
-  "delayed": 243,
-  "transfer": 76,
-  "help": 138,
-  "columns": 213,
+  "seconds": 39933,
+  "miss": 671,
+  "prompt": 601,
+  "delayed": 245,
+  "transfer": 80,
+  "scaffold": 0,
+  "strictTransfer": 80,
+  "help": 136,
+  "columns": 211,
   "repeats": 1,
   "abab": 0,
   "wrongCredit": 0,
   "scopeErrors": 0,
-  "replies": 889,
-  "multi": 225,
+  "replies": 874,
+  "multi": 220,
   "active": 180,
   "never": 0,
-  "reload": 26.04,
-  "bytes": 1958393,
-  "afterGap": "repair",
-  "production": 1230,
-  "withoutAssistance": 1257,
-  "attemptedTargets": 653,
+  "reload": 61.34,
+  "bytes": 1985183,
+  "afterGap": "due",
+  "production": 1211,
+  "withoutAssistance": 1252,
+  "attemptedTargets": 640,
   "noIndependent": 17,
   "afterHalf": 0,
-  "estimatedMinutesPerMonth": 111.761,
-  "secondsPer100": 1862.685,
-  "delayPerMonth": 40.5,
+  "estimatedMinutesPerMonth": 110.925,
+  "secondsPer100": 1848.75,
+  "delayPerMonth": 40.833,
   "decisionsPerMonth": 360,
   "initial": 2450,
   "byStage": {
    "5": {
     "available": 231,
-    "reached": 61,
-    "unaided": 57,
+    "reached": 60,
+    "unaided": 58,
     "untouched": 0
    },
    "20": {
     "available": 593,
-    "reached": 129,
-    "unaided": 118,
+    "reached": 128,
+    "unaided": 120,
     "untouched": 0
    },
    "51": {
     "available": 1358,
-    "reached": 312,
-    "unaided": 273,
+    "reached": 306,
+    "unaided": 266,
     "untouched": 0
    },
    "57": {
@@ -1673,8 +1693,8 @@
    },
    "63": {
     "available": 196,
-    "reached": 127,
-    "unaided": 99,
+    "reached": 126,
+    "unaided": 100,
     "untouched": 0
    }
   },
@@ -1693,26 +1713,26 @@
    },
    "Nom": {
     "available": 1269,
-    "reached": 296,
-    "unaided": 279,
+    "reached": 291,
+    "unaided": 273,
     "untouched": 0
    },
    "Verbe": {
     "available": 145,
-    "reached": 43,
-    "unaided": 36,
+    "reached": 41,
+    "unaided": 35,
     "untouched": 0
    },
    "Expression": {
     "available": 497,
-    "reached": 174,
+    "reached": 173,
     "unaided": 134,
     "untouched": 0
    },
    "lexique": {
     "available": 307,
-    "reached": 74,
-    "unaided": 62,
+    "reached": 73,
+    "unaided": 65,
     "untouched": 0
    },
    "Adverbe": {
@@ -1730,7 +1750,7 @@
    "Conjonction": {
     "available": 5,
     "reached": 2,
-    "unaided": 1,
+    "unaided": 2,
     "untouched": 0
    },
    "Adjectif": {
@@ -1752,77 +1772,77 @@
     "untouched": 0
    }
   },
-  "maxStale": 114,
-  "reached": 670,
-  "unaided": 584,
+  "maxStale": 113,
+  "reached": 661,
+  "unaided": 581,
   "eligible": 2550,
   "probe": {
-   "retained": 621,
-   "demonstrated": 185,
+   "retained": 620,
+   "demonstrated": 183,
    "attempted": 2550,
    "total": 2550
   },
   "wait": [
    85,
-   146,
-   153
+   147,
+   154
   ],
   "latency": [
-   1.402,
-   6.241,
-   11.788,
-   61.25
+   1.236,
+   2.498,
+   4.37,
+   19.114
   ],
   "byType": {
    "Nom": {
-    "turns": 1267,
+    "turns": 1276,
     "new": 35,
-    "unaided": 828
+    "unaided": 824
    },
    "Pronom": {
-    "turns": 19,
+    "turns": 20,
     "new": 0,
-    "unaided": 10
+    "unaided": 11
    },
    "Expression": {
-    "turns": 375,
+    "turns": 379,
     "new": 31,
-    "unaided": 155
+    "unaided": 161
    },
    "Adverbe": {
-    "turns": 42,
-    "new": 0,
-    "unaided": 22
-   },
-   "lexique": {
-    "turns": 225,
-    "new": 8,
-    "unaided": 131
-   },
-   "Verbe": {
-    "turns": 93,
-    "new": 9,
-    "unaided": 41
-   },
-   "construction": {
     "turns": 41,
     "new": 0,
-    "unaided": 34
+    "unaided": 21
+   },
+   "lexique": {
+    "turns": 220,
+    "new": 8,
+    "unaided": 127
+   },
+   "Verbe": {
+    "turns": 92,
+    "new": 9,
+    "unaided": 39
+   },
+   "construction": {
+    "turns": 37,
+    "new": 0,
+    "unaided": 32
    },
    "Adjectif": {
-    "turns": 85,
+    "turns": 83,
     "new": 17,
     "unaided": 30
    },
    "conjugaison": {
-    "turns": 7,
+    "turns": 5,
     "new": 0,
     "unaided": 3
    },
    "Conjonction": {
-    "turns": 3,
+    "turns": 4,
     "new": 0,
-    "unaided": 1
+    "unaided": 2
    },
    "Préposition": {
     "turns": 3,
@@ -1834,38 +1854,38 @@
    [
     30,
     53,
-    11,
-    53
+    13,
+    49
    ],
    [
     60,
     92,
-    28,
-    122
+    32,
+    120
    ],
    [
     90,
     100,
-    39,
-    230
+    45,
+    227
    ],
    [
     120,
     100,
-    55,
-    350
+    63,
+    349
    ],
    [
     150,
     100,
-    68,
-    471
+    71,
+    473
    ],
    [
     180,
     100,
-    76,
-    593
+    80,
+    601
    ]
   ],
   "events": [

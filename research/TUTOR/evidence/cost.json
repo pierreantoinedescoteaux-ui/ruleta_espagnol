@@ -9,41 +9,109 @@
       "batch": 57,
       "keys": 142,
       "opportunities": 70,
-      "usable": 70,
-      "inspections": 101,
+      "previous": 101,
       "repairs": 5,
+      "inspected": 60,
       "policyEditsPerTopic": 0,
-      "checksPer100": 151.42857142857142,
-      "auditSecondsPer100": [
-        757.1428571428571,
-        2271.428571428571,
-        9085.714285714284
-      ],
-      "breakEvenOutputsAt600sSetup": [
-        null,
-        null,
-        null
-      ]
+      "allWorkPerNovelChain": {
+        "outputs": 70,
+        "checks": 171,
+        "checksPer100": 244.28571428571428,
+        "auditSecondsPer100": [
+          1221.4285714285713,
+          3664.285714285714,
+          14657.142857142857
+        ],
+        "breakEvenOutputsAt600sSetup": [
+          null,
+          null,
+          null
+        ]
+      },
+      "allWorkPerInspectedChain": {
+        "outputs": 60,
+        "checks": 171,
+        "checksPer100": 285,
+        "auditSecondsPer100": [
+          1425,
+          4275,
+          17100
+        ],
+        "breakEvenOutputsAt600sSetup": [
+          null,
+          null,
+          null
+        ]
+      },
+      "samplingOnly": {
+        "outputs": 60,
+        "checks": 5,
+        "checksPer100": 8.333333333333334,
+        "auditSecondsPer100": [
+          41.66666666666667,
+          125.00000000000001,
+          500.00000000000006
+        ],
+        "breakEvenOutputsAt600sSetup": [
+          131,
+          160,
+          null
+        ]
+      }
     },
     {
       "batch": 63,
       "keys": 196,
       "opportunities": 92,
-      "usable": 89,
-      "inspections": 85,
+      "previous": 85,
       "repairs": 6,
+      "inspected": 86,
       "policyEditsPerTopic": 0,
-      "checksPer100": 102.24719101123596,
-      "auditSecondsPer100": [
-        511.23595505617976,
-        1533.7078651685392,
-        6134.831460674157
-      ],
-      "breakEvenOutputsAt600sSetup": [
-        null,
-        null,
-        null
-      ]
+      "allWorkPerNovelChain": {
+        "outputs": 89,
+        "checks": 183,
+        "checksPer100": 205.61797752808988,
+        "auditSecondsPer100": [
+          1028.0898876404494,
+          3084.2696629213483,
+          12337.078651685393
+        ],
+        "breakEvenOutputsAt600sSetup": [
+          null,
+          null,
+          null
+        ]
+      },
+      "allWorkPerInspectedChain": {
+        "outputs": 86,
+        "checks": 183,
+        "checksPer100": 212.7906976744186,
+        "auditSecondsPer100": [
+          1063.953488372093,
+          3191.860465116279,
+          12767.441860465116
+        ],
+        "breakEvenOutputsAt600sSetup": [
+          null,
+          null,
+          null
+        ]
+      },
+      "samplingOnly": {
+        "outputs": 86,
+        "checks": 6,
+        "checksPer100": 6.976744186046512,
+        "auditSecondsPer100": [
+          34.883720930232556,
+          104.65116279069767,
+          418.6046511627907
+        ],
+        "breakEvenOutputsAt600sSetup": [
+          129,
+          152,
+          738
+        ]
+      }
     }
   ]
 }

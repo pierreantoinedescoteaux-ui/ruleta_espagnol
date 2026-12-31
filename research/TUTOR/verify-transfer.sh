@@ -24,6 +24,8 @@ done
 cmp "$here/coverage.jsonl" "$out/s63/coverage.jsonl"
 cmp "$here/observations.json" "$out/s63/observations.json"
 cmp "$here/evidence/reach.json" "$out/s63/reach.json"
+node "$here/cost.mjs" "$out/s63/samples.jsonl" >"$out/cost.json"
+cmp "$here/evidence/cost.json" "$out/cost.json"
 cmp "$here/evidence/inputs.json" "$out/inputs.json"
 python3 -B research/scale/depth.py TUTOR
 node "$here/journey.mjs" >"$out/journey.json"
