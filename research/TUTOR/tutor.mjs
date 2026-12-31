@@ -106,7 +106,8 @@ function project(s,e){
         !e.diagnostic?.length&&!e.supported?.length&&shown.length<e.skills.length){
       s.follow={kind:'clarify',key:target,context,object:e.object,other:e.other}
     }else if(k&&e.format==='reply'){
-      s.follow={kind:'contrast',key:k,goal:target,context,object:e.object,other:e.other}
+      s.follow={kind:'contrast',key:k,goal:target,context,object:e.object,other:e.other,
+        invitation:e.invitation}
     }else if(k&&e.new)s.follow={kind:'fade',key:k}
   }
 }
@@ -286,9 +287,16 @@ export function next(bank,s,day,options={}){
       const r=f.other?column(bank,f.key,f.other):byKey.get(f.key).full.find(t=>t.context===f.context&&t.object===f.object)
       if(r&&f.kind==='clarify')return decorate(r,'return','Je ne peux pas vérifier cette réponse. Reformule ou passe.')
       if(r)return decorate(r,'return','Reprends la conversation.')
+      // An open response can demonstrate agreement on a previously
+      // unknown referent. The original invitation still exists.
+      if(f.invitation){
+        const original=byKey.get(f.invitation.target)?.full.find(t=>t.context===f.invitation.context)
+        if(original)return decorate({...original,open:true,cue:'Réponds avec tes mots.'},
+          'return','Reprends la conversation.')
+      }
     }else{
       const q=request(bank,s,f.key,f.kind,day,options)
-      if(f.goal)q.returnTo={key:f.goal,context:f.context,object:f.object,other:f.other}
+      if(f.goal)q.returnTo={key:f.goal,context:f.context,object:f.object,other:f.other,invitation:f.invitation}
       return q
     }
   }

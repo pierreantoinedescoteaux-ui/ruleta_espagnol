@@ -29,7 +29,18 @@ export function indexParts(bank){
   for(const x of ['un minuto','media hora','una hora','un día','un mes','un año'])durations.add(x)
   for(const n of ['dos','tres','cuatro','cinco','seis','diez','quince','veinte','treinta'])
     for(const unit of ['minutos','horas','días','meses','años'])durations.add(n+' '+unit)
-  return {nouns,activities,durations}
+  // A surface plural is evidence about number alone. Never alias this
+  // form to the singular card's lexical memory.
+  const heads=new Map()
+  for(const [label,{plural}] of nouns){
+    const [art,head]=label.split(' ')
+    heads.set(art+' '+head,plural)
+    if(!plural&&/^[a-záéíóúñ]+(?:[aeiou]|[lrnd])$/u.test(head)){
+      const suffix=/[aeiou]$/.test(head)?'s':'es'
+      heads.set((art==='el'?'los':'las')+' '+head+suffix,true)
+    }
+  }
+  return {nouns,heads,activities,durations}
 }
 
 function intent(parts,t,text){
@@ -59,7 +70,7 @@ function narrative(parts,t,text){
   // Accept a single explicit experiencer, including a joint experiencer.
   // Never split a coordinated subject into two independent controls.
   const clause=text.replace(/^(?:pues |bueno |sí |yo )+/u,'')
-    .replace(/^(?:a (?:[a-záéíóúñ]+ ){1,4}(?:y a (?:[a-záéíóúñ]+ ){1,4})?|de (?:[a-záéíóúñ]+ ){1,3})(?=(?:no )?(?:me|te|le|les|nos) gustan? )/u,'')
+    .replace(/^(?:a (?:[a-záéíóúñ]+ ){1,7}(?:y a (?:[a-záéíóúñ]+ ){1,4})?|de (?:[a-záéíóúñ]+ ){1,3})(?=(?:no )?(?:me|te|le|les|nos) gustan? )/u,'')
   if(/\b(?:y|o|ni|sino|excepto|salvo|aunque|pero)\b/.test(clause)||
      (text.match(/\bgust(?:a|an|aba|aban|aron|ó)\b/g)??[]).length>1)return
   const main='(?:no )?(?:me|te|le|les|nos) (gustan?)(?: (?:mucho|muchísimo|bastante|más|nada|especialmente|un montón|sobre todo))?'
@@ -76,7 +87,14 @@ function narrative(parts,t,text){
     if(tail&&!/^(?:(?:de|del|por|que|en|con|para) .+|mucho|muchísimo|bastante)$/.test(tail))continue
     if(parts.nouns.has(head)){match=parts.nouns.get(head);break}
   }
-  if(!match)return
+  if(!match){
+    const head=tokens.slice(0,2).join(' ')
+    // Allow an adjective or modifier. A coordinated subject, competing
+    // clauses and implicit subjects have already been excluded above.
+    const plural=parts.heads.get(head)
+    if(plural===undefined)return
+    match={plural}
+  }
   const verb=after?.[1]??before?.[2]
   const number=alternate?'bypassed':verb.endsWith('n')===match.plural?'independent':'miss'
   const actual=match.task??{...t,target:'number',skills:['number'],object:undefined}

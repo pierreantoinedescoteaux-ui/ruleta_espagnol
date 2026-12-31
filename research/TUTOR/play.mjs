@@ -10,6 +10,10 @@ import {indexAnswers,interpret} from './conversation.mjs'
 import {start,next,focus,back,restore,save,submit,revise} from './tutor.mjs'
 
 const [file,stage='63',addition]=process.argv.slice(2)
+if(file?.startsWith('-')){
+  console.log('node research/TUTOR/play.mjs [profil-fictif.json] [5|20|51|57|63] [ajouts.jsonl]')
+  process.exit(file==='--help'?0:1)
+}
 const base=catalog(stage)
 const extra=addition?extend(base,readFileSync(addition,'utf8')):undefined
 const bank=extra?.bank??course(base),index=indexAnswers(bank)
@@ -75,7 +79,8 @@ for await(const line of createInterface({input:process.stdin})){
     if(!t.new){
       const problem=e.penalty[0]??e.diagnostic[0]
       const feedback=problem?bank.byKey.get(problem)?.tip:
-        e.message==='met'?'Message compris.':'Je ne peux pas vérifier cette réponse.'
+        e.message==='met'?'Message compris.':o.basis==='partial'&&e.credit.includes('number')?
+          'Accord vérifié. Le sens reste à préciser.':'Je ne peux pas vérifier cette réponse.'
       if(problem)disclose(bank,s,day,[problem],feedback)
       console.log(feedback??'Revois la forme.',e.shown.length?'À revoir sans aide.':'')
     }

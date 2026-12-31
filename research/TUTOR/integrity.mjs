@@ -145,3 +145,15 @@ for(const [es,example,translation] of [
   assert.ok(r.full.every(t=>!t.fact))
   assert.ok(r.full.some(t=>t.models.includes(example)))
 }
+
+{
+  const s=start()
+  const e=answer(s,open,1,'Los perros del vecino me gusta mucho.')
+  assert.deepEqual(e.penalty,['number'])
+  const q=next(all,s,1)
+  assert.equal(q.target,'number')
+  answer(s,q,1,q.models[0])
+  const rejoin=next(all,reload(s),1)
+  assert.equal(rejoin.opening,open.opening)
+  assert.equal(rejoin.lane,'return')
+}
