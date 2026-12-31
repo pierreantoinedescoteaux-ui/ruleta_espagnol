@@ -1,3 +1,5 @@
+import {request} from '../tutor.mjs'
+import {unseen} from '../novelty.mjs'
 // Bind to the actual exchange. A relabelled prompt must not manufacture
 // novelty. A partner asking for specific news can accept alternative wording,
 // but unrelated news is appropriate only when the invitation is free.
@@ -33,4 +35,28 @@ export function protect(bank,s,t,day){
   }
   return {...row.basic,scope:t.scope,lane:t.lane,
     why:'Révision courte. Garde la prochaine situation pour plus tard.'}
+}
+
+// Instead of waiting until the next lexical deadline, use an occasional
+// established review slot for a ripe conversation. Never move a new
+// lesson, a focused choice, a repair or a first independent opportunity.
+export function reserve(bank,choices,s,t,day){
+  const ordinary=protect(bank,s,t,day)
+  if(s.focus||s.follow||!t||t.lane!=='due'||t.fact?.carrier||
+     s.memory[t.target]?.issue||!(s.memory[t.target]?.hits>=2)||
+     s.turn-s.lastChallenge<4||s.turn-s.lastDue>=3)return ordinary
+  let best
+  for(const [key,[first,last]] of choices){
+    const m=s.memory[key]
+    if(!m||m.issue||m.productionDay==null||m.redirectDay!=null||
+       !m.used.includes(first.context)||m.used.includes(last.context)||
+       day-m.lastDay<7||day-(s.exposure[key]??-Infinity)<7||
+       last.skills.some(k=>!s.memory[k]?.hits)||!unseen(s,last))continue
+    if(best&&best.day<=m.lastDay)continue
+    if(!s.log.some(e=>e.target===key&&e.object===first.object&&e.credit.includes(key)))continue
+    best={key,day:m.lastDay,last}
+  }
+  if(!best)return ordinary
+  const challenge=request(bank,s,best.key,'transfer',day)
+  return challenge?.object===best.last.object?challenge:ordinary
 }

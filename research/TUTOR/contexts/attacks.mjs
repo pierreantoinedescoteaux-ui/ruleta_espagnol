@@ -57,7 +57,11 @@ assert(smaller.bank.byKey.get(time).basic)
 const say=speaker(cards),index=indexAnswers(bank)
 const failures=[]
 let free=0
-for(const [k,[,t]] of choices){
+for(const [k,[first,t]] of choices){
+  const guided=say(first.opening,first.cue)
+  const [,response]=interpret(index,first,guided)
+  assert.equal(response.evidence[k],'independent',first.cue)
+  assert.equal(say(t.opening,t.cue),t.models[0])
   const q=deliver(bank,{...t,open:true})
   const answer=say(q.opening,q.cue)
   const [,o]=interpret(index,q,answer)

@@ -5,7 +5,7 @@ import {next,start,save,restore,submit,request} from '../tutor.mjs'
 import {present} from '../present.mjs'
 import {indexAnswers,interpret} from '../conversation.mjs'
 import {compile} from './bank.mjs'
-import {deliver,protect} from './deliver.mjs'
+import {deliver,protect,reserve} from './deliver.mjs'
 import {speaker} from './speaker.mjs'
 import assert from 'node:assert/strict'
 const cards=catalog(63),{bank,choices}=compile(cards)
@@ -27,21 +27,23 @@ function run(resume,turns,source,guard=true){
     const q=request(bank,s,k,'due',0)
     take(q,0,q.models[0])
   }
-  let unknown=0,accepted=0
+  let noCredit=0,accepted=0,replaced=0
   const firstAttempt=new Map(),failed=[]
   for(let day=1;day<=180;day++){
     if(day<82||day>94)for(let i=0;i<turns;i++){
       const raw=next(bank,s,day)
       if(!raw)break
-      const q=deliver(bank,guard?protect(bank,s,raw,day):raw)
+      const selected=guard==='reserve'?reserve(bank,choices,s,raw,day):guard?protect(bank,s,raw,day):raw
+      if(selected.target!==raw.target)replaced++
+      const q=deliver(bank,selected)
       const k=q.target
-      const visible=q.constraint&&q.context!=='découverte'&&q.context!=='souhait'&&source==='visible'
+      const visible=q.fact?.carrier&&source==='visible'
       const answer=visible?say(q.opening,q.cue):q.models[0]
       const before=s.memory[k]?.transfers??0
       const e=take(q,day,answer)
       if(visible){
         if(e.credit.includes(k))accepted++
-        else {unknown++;failed.push([day,bank.byKey.get(k).card.es,e.message,e.shown.includes(k)])}
+        else {noCredit++;failed.push([day,bank.byKey.get(k).card.es,e.message,e.shown.includes(k)])}
       }
       if(q.new)all.add(k)
       if(!q.fact?.carrier)continue
@@ -67,11 +69,17 @@ function run(resume,turns,source,guard=true){
     }
   }
   const unresolved=[...served].filter(k=>!chains.has(k)).map(k=>[bank.byKey.get(k).card.es,firstAttempt.get(k)??'waiting'])
-  return {guard,failed,unresolved,resume,turns,source,events:s.log.length,new:all.size,supplement:served.size,
+  const lateBy=Object.values(s.memory).map(m=>Math.max(0,180-m.due)).sort((a,b)=>a-b)
+  const waits=[lateBy[Math.floor(lateBy.length*.95)],lateBy.at(-1)]
+  return {guard,replaced,waits,failed,unresolved,resume,turns,source,events:s.log.length,new:all.size,supplement:served.size,
     secondary:later.size,delayed:earned.size,paired:chains.size,topics:topics(chains),
-    afterDay90:late.size,accepted,unknown,log}
+    afterDay90:late.size,accepted,noCredit,log}
 }
-for(const args of [[false,12,'visible'],[true,48,'visible',false],[true,48,'visible'],[true,48,'key'],[true,37,'visible',false],[true,37,'visible']]){
-  if(process.argv[2]&&args[1]!==Number(process.argv[2]))continue
-  console.log(JSON.stringify(run(...args)))
+for(const turns of [12,48,37,28]){
+  if(process.argv[2]&&turns!==Number(process.argv[2]))continue
+  for(const method of ['plain','protect','reserve']){
+    if(process.argv[3]&&method!==process.argv[3])continue
+    const result=run(turns!==12,turns,'visible',method==='reserve'?method:method==='protect')
+    console.log(JSON.stringify(result))
+  }
 }
