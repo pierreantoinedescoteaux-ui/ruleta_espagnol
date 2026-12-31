@@ -33,6 +33,13 @@ export function index(){
     const group=surfaces.get(word)
     group.push(k)
     echoes.set(k,group)
+    if(kind==='lexical'){
+      const head=word.replace(/^(?:el|la|los|las|un|una) /u,'')
+      if(head!==word){
+        if(!surfaces.has(head))surfaces.set(head,[])
+        surfaces.get(head).push(k)
+      }
+    }
     return add(task('unit/'+k,'study','',cue,model,[k],'recall',{tip}))
   }
   return {echoes,surfaces,tasks,choices,types,order,cards,add,teach}
@@ -52,6 +59,12 @@ export function conversations(b){
   ]
   for(const [k,c,a,tip] of parts)b.teach(k,['boots','run'].includes(k)?'word':'pattern',c,a,tip)
   const reply=(...args)=>b.add(task(...args))
+  // Very short appointments can still isolate inflection. This exercise
+  // can never count as transfer or as an independent sentence.
+  b.add(task('micro/number','market','','Les poires me plaisent. · Me ___ las peras.',
+    'gustan',['number'],'gap',{frame:'Me gustan las peras.',compact:true}))
+  b.add(task('micro/link','park','','Tu as envie de jouer. · Tienes ganas ___ jugar.',
+    'de',['link'],'gap',{frame:'Tienes ganas de jugar.',compact:true}))
   const wear=['condition','plan','pronoun','color','past','reason','number','compare']
   const rain=reply('rain','rain','¿Cómo piensas vestirte mañana en caso de lluvia?',
     'Si demain il pleut, je vais mettre les bottes rouges que j’ai achetées hier parce qu’elles me plaisent plus que les noires.',
@@ -100,6 +113,10 @@ export function conversations(b){
   for(const t of b.choices.get('pronoun')){
     const answer=t.model.replace(/voy a ponerme|me voy a poner/i,m=>
       m.toLowerCase()==='voy a ponerme'?'me voy a poner':'voy a ponerme')
+    for(const v of [...t.variants||[]]){
+      if(v.answer.includes('voy a ponerme'))
+        t.variants.push({...v,answer:v.answer.replace('voy a ponerme','me voy a poner')})
+    }
     if(answer!==t.model&&!t.variants?.some(v=>norm(v.answer)===norm(answer)))
       (t.variants??=[]).push({answer,overrides:{}})
   }
@@ -127,11 +144,14 @@ function verbs(b,n){
 export function course(rows=[],links='inferred'){
   const b=index(), parts=conversations(b), forms=verbs(b,VERBS.length)
   const allow=new Set(rows.map(r=>r.key))
+  if(allow.size!==rows.length)throw Error('duplicate curriculum identity')
+  const sameCue=Map.groupBy(rows,r=>norm(r.fr))
   const byKey=new Map(uniqueCards.map(c=>[keyFor(c),c]).filter(([k])=>allow.has(k)))
   const keys=new Map(), sentences=[]
   for(const row of rows){
     const {key:k,fr}=row
     const raw=byKey.get(k)??row
+    if(!k||!fr||!row.es||raw.es!==row.es||raw.fr!==row.fr)throw Error('missing or inconsistent catalog identity')
     // One reviewed input repair. Preserve the opaque curriculum identity.
     const c=raw.es==='la calabacín'?{...raw,es:'el calabacín',
       example:raw.example?.replace('la calabacín','el calabacín')}:raw
@@ -148,7 +168,7 @@ export function course(rows=[],links='inferred'){
       if(!s)return
       const stem=k+'/'+i
       b.add(task('gap/'+stem,'gap','',f+' · '+s.before+'___'+s.after,s.answer,[k],'gap',{frame:a}))
-      sentences.push(task('say/'+stem,'usage '+i,'',f,a,[k],'production'))
+      sentences.push(task('say/'+stem,'usage '+i,'',f,a,[k],'production',{pos:s.pos}))
     })
   }
   // A second lexical decision needs an unambiguous phrase in both languages.
@@ -171,6 +191,20 @@ export function course(rows=[],links='inferred'){
     b.add(t)
   }
   if(links!=='missing')pairUses(b,task)
+  // A French homonym may need the topic to identify its sense.
+  // Give the cue explicitly. Never penalize an unlisted translation.
+  for(const group of sameCue.values())if(group.length>1){
+    for(const row of group){
+      const topic=row.topics?.[0]
+      for(const t of b.choices.get(row.key)||[]){
+        if(!t.source&&t.format!=='recall'&&!t.pair)continue
+        const context=topic||'sens à préciser'
+        t.cue+=' ('+context+')'
+        t.ambiguous=group.some(other=>other!==row&&other.topics?.[0]===topic)
+        if(t.ambiguous)t.supplied=[...new Set([...(t.supplied||[]),row.key])]
+      }
+    }
+  }
   let f=0,p=0
   for(let i=0;i<rows.length;i++){
     if(i%5===0&&p<parts.length)b.order.push(parts[p++])

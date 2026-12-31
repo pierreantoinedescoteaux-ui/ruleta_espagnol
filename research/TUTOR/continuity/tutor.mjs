@@ -39,7 +39,7 @@ function expose(s,b,r){
     for(let i=0;i<words.length;i++)for(let j=i+1;j<=words.length;j++)
       for(const key of b.surfaces.get(words.slice(i,j).join(' '))||[])put(s.shown,key,r.day)
   }
-  displayed(s,t)
+  if(!r.prompt)displayed(s,t)
 }
 const productive=t=>['reply','production'].includes(t.format)
 const supplied=t=>t.supplied??(/«[^»]+»/.test(t.cue)&&t.format!=='recall'?t.skills:[])
@@ -69,9 +69,16 @@ export function offer(s,b,t,day,reason='chosen',target=mandatory(t)[0],mode='pra
     help:[],optionalHelp:!!(f?.trouble>=2),new:!f,quiet:s.quiet}
   // A quoted Spanish prompt needs a C-supplied span map. Without one
   // defer judgment. Same-date copies remain supported even on another screen.
+  if(t.opening){
+    const visible=[]
+    const tokens=norm(t.opening).split(' ')
+    for(let i=0;i<tokens.length;i++)for(let j=i+1;j<=tokens.length;j++)
+      visible.push(...b.surfaces.get(tokens.slice(i,j).join(' '))||[])
+    if(visible.length)expose(s,b,{id:p.id,task:p.task,keys:[...new Set(visible)],day,prompt:true})
+  }
   const fixed=supplied(t)
   if(fixed.length&&!s.preview)expose(s,b,{id:p.id,task:t.id,keys:fixed,day})
-  p.help=t.skills.filter(k=>get(s.shown,k)===day)
+  p.help=t.skills.filter(k=>get(s.shown,k)===day||fixed.includes(k))
   if(s.focus)p.focusBefore=structuredClone(s.focus)
   if(['introduce','brief'].includes(mode)&&!s.preview)reveal(s,b)
   return p
@@ -91,6 +98,7 @@ function pick(s,b,k,day,{contrast=false,avoid,solo=false,remaining=Infinity}={})
   const options=choices(b,k).filter(t=>t.id!==avoid&&seconds(t,{})<=remaining&&(!solo||mandatory(t).length===1))
   function weight(t){
     const others=mandatory(t).filter(x=>x!==k)
+    if(t.compact)return 0
     if(supplied(t).includes(k)||others.some(x=>get(s.shown,x)===day))return -25
     if(contrast)return (others.length?-8:5)+(t.format==='recall'?2:0)+(f?.task!==t.id?4:0)
     if(t.format==='reply'&&others.some(x=>!independent(s,x)))return -20
@@ -107,7 +115,7 @@ function pick(s,b,k,day,{contrast=false,avoid,solo=false,remaining=Infinity}={})
     const w=weight(t)
     if(w>score){score=w;best=t}
   }
-  return best
+  return score<0?undefined:best
 }
 export function next(s,b,day,policy='economy',remaining=Infinity){
   if(s.pending)return s.pending
@@ -136,8 +144,12 @@ export function next(s,b,day,policy='economy',remaining=Infinity){
   let k,at=s.cursor
   while(at<b.order.length&&get(s.facts,b.order[at]))at++
   for(;at<b.order.length;at++)if(available(b,first(b,b.order[at]))){k=b.order[at];break}
+  // New words may have been inserted before the trailing forms in a
+  // previous revision. An exhausted ordinal is not proof of exposure.
+  if(!k&&s.cursor)k=b.order.slice(0,s.cursor).find(x=>!get(s.facts,x)&&available(b,first(b,x)))
   const due=[],recent=[],total=Object.values(s.facts)
-  if(policy==='economy'&&b.support&&k&&s.intake%5===1&&b.types.get(k)!=='pattern'){
+  if(policy==='economy'&&b.support&&k&&s.intake%5===1&&
+    !b.order.slice(at,at+10).some(x=>b.types.get(x)==='pattern')){
     k=b.support.find(x=>!get(s.facts,x)&&available(b,first(b,x))&&b.order.includes(x))||k
   }
   let soon=0
@@ -182,7 +194,18 @@ export function next(s,b,day,policy='economy',remaining=Infinity){
 // Unknown wording gets a chance to clarify without a deduction.
 export function observe(t,text){
   const v=t.variants?.find(v=>norm(v.answer)===norm(text))
-  if(!v&&norm(t.model)!==norm(text))return {message:'unknown',evidence:{}}
+  if(!v&&norm(t.model)!==norm(text)){
+    if(t.articleSpans){
+      const flips={la:'el',el:'la',los:'las',las:'los'}
+      const hits=t.articleSpans.filter(([,phrase])=>{
+        const alt=phrase.replace(/^(el|la|los|las) /u,(_,art)=>flips[art]+' ')
+        return norm(t.model.replace(phrase,alt))===norm(text)
+      })
+      if(hits.length===1)return {message:'unknown',evidence:Object.fromEntries(
+        mandatory(t).map(k=>[k,k===hits[0][0]?'probe':'independent']))}
+    }
+    return {message:'unknown',evidence:{}}
+  }
   const evidence={...Object.fromEntries(mandatory(t).map(k=>[k,'independent'])),...v?.overrides}
   return {message:Object.values(evidence).some(x=>x==='probe'||x==='miss')?'unknown':'met',evidence}
 }
@@ -190,12 +213,14 @@ const labels=['independent','miss','shown','probe','bypassed','unknown']
 function record(p,t,o){
   const evidence={}
   const help=new Set(p.help)
+  const uncertain=o?.conflict||o?.message==='changed'||
+    (o?.confidence!==undefined&&(!Number.isFinite(o.confidence)||o.confidence<.95||o.confidence>1))
   if(o?.help===true||Array.isArray(o?.help)&&o.help.includes('full'))for(const k of t.skills)help.add(k)
   for(const k of t.skills)if(o?.help?.includes?.(k)||o?.evidence?.[k]==='shown')help.add(k)
   for(const k of t.skills){
     let mark=get(o?.evidence||{},k)
     if(!mark&&t.optional?.includes(k))continue
-    if(!labels.includes(mark)||o?.confidence<.95||o?.conflict||o?.message==='changed')mark='unknown'
+    if(!labels.includes(mark)||uncertain)mark='unknown'
     if(help.has(k))mark='shown'
     put(evidence,k,mark)
   }
@@ -272,7 +297,7 @@ function apply(s,b,e){
 }
 export function submit(s,b,id,o){
   const p=s.pending
-  if(!p||id!==p.id)return {ignored:true}
+  if(!p||id!==p.id||o?.task&&o.task!==p.task)return {ignored:true}
   s.pending=null
   const e=record(p,b.tasks.get(p.task),o)
   if(e.help.length>p.help.length)expose(s,b,{id,task:e.task,day:e.day,keys:e.help,full:e.help.length===b.tasks.get(e.task).skills.length})
@@ -280,7 +305,8 @@ export function submit(s,b,id,o){
 }
 export function revise(s,b,id,replacement){
   const last=s.events.at(-1)
-  if(!s.events.some(e=>e.id===id))return false
+  const original=s.events.find(e=>e.id===id)
+  if(!original||replacement?.task&&replacement.task!==original.task)return false
   const focus=!replacement&&last?.id===id&&last.focusBefore&&(!s.focus||s.focus.session===last.focusBefore.session)?
     structuredClone(last.focusBefore):s.focus
   const z=start(s)

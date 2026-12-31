@@ -35,10 +35,12 @@ report.ambiguous={auto_penalty:!!u.penalty.length,auto_credit:!!u.credit.length}
 s=start()
 run(s,1)
 const bookmark=s.cursor
+const expectedResume=next(restore(save(s)),b,1).target
 choose(s,b,{keys:['abrir|pret|0','comer|pret|1'],scope:'focused-past'})
 const past=run(s,1,'miss')
 exit(s)
 const resume=next(s,b,1)
+assert.equal(resume.target,expectedResume)
 report.focus={focus_respected:get(past.task).tense==='pret',bookmark_restored:s.cursor===bookmark&&resume.target===b.order[bookmark]}
 s=start()
 const saved=run(s,1)

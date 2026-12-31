@@ -32,7 +32,7 @@ export function learner({seed=82,ability=.12,world='spacing',habit='normal'}){
         habit!=='decline'&&p.optionalHelp&&raw>score&&draw(seed,k,m.n,'help')<.65
       const mark=evidence[k]=help?'shown':raw<score?'independent':'miss'
       const spacing=world==='cram'||day===m.at?1:Math.min(2.4,1+(day-m.at)/8)
-      const gain=mark==='shown'?(world==='noHelp'?.05:1.4):mark==='miss'?.55:2.5*spacing
+      const gain=mark==='shown'?(world==='noHelp'?.05:p.mode==='brief'?.7:1.4):mark==='miss'?.55:2.5*spacing
       const cross=context?(world==='specific'?.25:world==='fluent'?2:1):1
       mem.set(k,{at:day,n:m.n+1,stability:Math.max(.1,m.stability*(mark==='miss'?.6:1)+gain*cross)})
     }
