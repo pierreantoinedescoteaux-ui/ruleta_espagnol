@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.94.2 · Guided café order and faster testing** · [Focused checks and parallel release](PARALLEL-QA.md). Recheck the keyboard and daily rollover on a Pixel.
+
 **1.94.1 · R261–262** · [Keyboard and overnight checks](UI-BOARD.md). Confirm real keyboard insets, tapping Vérifier and a long-suspended calendar on Android. Keep the planned-day badge separate from the practice streak.
 
 **1.94.0 · R257–260** · [Independent mobile review and changes](REVIEW-194.md). Check a learner’s first choice, offline guest entry and the return from an optional unit to the right day. Confirm corrections and late or early work on an installed phone before closing UX16–17.

@@ -1,8 +1,12 @@
 # Resume Ruleta
 
+**[1.94.2 · R261](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Parallel checks](https://github.com/pierreantoinedescoteaux-ui/ruleta_espagnol/actions/runs/52895191265) · [Full report](test-runs/2026-12-31T034051Z-full.md) · [Fast review and release instructions](PARALLEL-QA.md). Start with `python3 -B scripts/ui_review.py --issue UX16 --flows` for the keyboard and corrections, or UX17 for the calendar. Use the parallel equivalent for a full release when available. Keep a local visual review and use the serial full run as fallback. Avoid running both full checks for the same build.
+
+The separate Situations → Commande guidée sheet now keeps the answer and Vérifier together. The five-phrase exercise differs from the onboarding choice. Try the keyboard on a real Pixel and confirm the prompt is easy to revisit on short screens. The open checks are [UX16–17](UI-BOARD.md).
+
 **[1.94.1 · R261–262](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [UX16–17](UI-BOARD.md). The 1.94.0 static gallery passed but did not simulate the keyboard covering a button or the calendar staying open as the date changed. Use `python3 -B scripts/smoke.py --only answer_keyboard overnight_plan plan_calendar` to reproduce these transitions. Hardware checks remain separate from scripted mobile Chromium. The [reusable upgrade check](OFFLINE.md#rehearse-a-recent-upgrade-without-a-real-account) preserved the plan, eight reviews, Bronze evidence, the chosen topic and 20-question setting across automatic activation and offline reopening.
 
-[Full run](test-runs/2026-12-31T030829Z-full.md) · 309 passed. Follow-up from parallel testing on a separate copy: the café introduction uses a different sheet with an implicit submit button. Bring it under the same keyboard behavior and test the first “tomo” answer.
+[Full run](test-runs/2026-12-31T030829Z-full.md) · 309 passed. The guided ordering exercise received its own follow-up in 1.94.2.
 
 **[1.94.0 · R257–260](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Independent reviews and retest routes](REVIEW-194.md) · [Open device checks](UI-BOARD.md). Recheck the invitation, first lesson, filtered chooser, unit badge and selected calendar date from a phone. Run `python3 -B scripts/ui_review.py --queue` to pick up work. Keep the earlier action inventory separate from this release’s journey results.
 
