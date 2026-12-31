@@ -1,0 +1,103 @@
+id|answer|message|grammar|target|note
+p1|Voy a ponerme las botas.|y|y|y|Reflexivo unido al infinitivo.
+p1|Me voy poner las botas.|y|n|n|Se entiende el plan pero falta la preposición.
+p1|Las botas.|y|y|n|Respuesta breve suficiente para la pregunta sin perífrasis.
+p2|Los guantes negros te los vas a quitar ahora.|y|y|y|El objeto adelantado se retoma con los.
+p2|Ahora te vas a quitar los guantes negra.|y|n|y|Falla el adjetivo pero la perífrasis pronominal está bien.
+p2|Ahora vas a quitarme los guantes negros.|n|y|n|Le quitas los guantes a quien habla.
+p3|Me voy a poner el vestido blanco si llueve.|y|y|y|La condición va al final.
+p3|Si llueve, me voy a ponerme el vestido blanco.|y|n|n|Sobra una de las dos marcas reflexivas.
+p3|Aunque llueva, voy a ponerme el vestido blanco.|?|y|?|La concesión sugiere que el plan se mantiene con o sin lluvia.
+p4|Hoy vamos a probarnos los zapatos rojos.|y|y|y|Nos concuerda con el sujeto tácito.
+p4|Hoy vamos a probarse los zapatos rojos.|y|n|n|Se no concuerda con nosotros.
+p4|Hoy nos probaremos los zapatos rojos.|y|y|n|El futuro simple expresa el plan sin ir a.
+p5|Tú vas a ponerte mañana la chaqueta roja.|y|y|y|Mañana puede intercalarse antes del objeto.
+p5|Mañana te vas a poner la chaqueta rosada.|n|y|n|Cambia el color de la prenda.
+p5|Mañana vos te vas a poner la chaqueta roja.|y|y|?|El voseo colombiano conserva el destinatario pero se pidió tú.
+p6|Después nos vamos a quitar el sombrero.|y|y|y|El singular puede referirse a uno por persona.
+p6|Después vamos a quitarnos los sombreros.|y|y|y|El plural es natural para un grupo con un sombrero por persona.
+p6|Después vamos a quitar el sombrero.|?|y|n|Podría ser retirar un sombrero de un sitio. Falta el uso pronominal.
+g1|A mí sí me gusta la salsa.|y|y|y|Sí refuerza la afirmación.
+g1|A mi me gusta la salsa.|y|n|y|Falta la tilde del pronombre pero me gusta está bien formado.
+g1|La salsa me gusta cada vez menos.|?|y|?|El gusto disminuye y podría quedar muy poco.
+g2|Los libros me gustan mucho.|y|y|y|El sujeto plural va al principio.
+g2|Me gusta los libros.|y|n|n|El verbo debe concordar con libros.
+g2|Me gusta leer libros.|?|y|?|Gusta concuerda con leer y cambia el objeto del gusto a una actividad.
+g3|Ayer nos gustaron los conciertos.|y|y|y|Pretérito en plural.
+g3|Ayer nos gustó los conciertos.|y|n|n|El sujeto plural exige gustaron.
+g3|Los conciertos de ayer nos gustan.|?|y|n|Ayer fecha los conciertos y el gusto se expresa en presente.
+g4|A ti te gustó la película ayer.|y|y|y|El pronombre tónico refuerza al destinatario.
+g4|Ayer te gusto la película.|y|n|n|Sin tilde no se reconoce el pretérito correcto.
+g4|¿Te gustó la película ayer?|n|y|n|Se pregunta por el gusto en vez de afirmarlo.
+g5|A nosotros nos encantan las arepas.|y|y|y|Encantan concuerda con el sujeto pospuesto.
+g5|Nos encanta las arepas.|y|n|n|Falta el plural verbal.
+g5|Nos gustan muchísimo las arepas.|y|y|n|La intensidad se conserva sin usar encantar.
+g6|El paseo de ayer me encantó.|y|y|y|La fecha se une al paseo y el verbo está en pasado.
+g6|Ayer me encantaron el paseo.|y|n|n|Paseo es singular.
+g6|Ayer casi me encantó el paseo.|n|y|n|Casi indica que no llegó a encantarme.
+m1|Yo voy a comprar un mango.|y|y|y|El sujeto explícito es posible.
+m1|Voy comprar un mango.|y|n|n|Falta a entre los verbos.
+m1|Voy a comprar un mango y dos peras.|y|y|y|La compra adicional es compatible con la pedida.
+m2|Vamos a comernos la manzana roja ahora.|y|y|y|Nos destaca que la comemos entera.
+m2|Ahora vamos a comer la manzana rojo.|y|n|y|La perífrasis funciona pese al error de género.
+m2|Ahora no vamos a comer la manzana roja.|n|y|n|Niega el plan.
+m3|Mañana te vas a comer una piña.|y|y|y|Te es natural con un alimento completo.
+m3|Mañana vas a comer una pina.|y|n|y|Falta la ñ de la fruta y la perífrasis es correcta.
+m3|Mañana voy a comer una piña.|n|y|n|Habla de mí en lugar de ti.
+m4|Después voy a comerme una guayaba.|y|y|y|El pronombre se une a comer.
+m4|Después voy a comer un guayaba.|y|n|y|El artículo falla aunque la perífrasis es correcta.
+m4|Después me como una guayaba.|y|y|n|El presente con valor de futuro comunica el plan.
+m5|La cebolla blanca la vamos a comprar hoy.|y|y|y|El objeto va al principio y se retoma con la.
+m5|Hoy vamos a comprar la cebolla morada.|n|y|n|El color identifica otra cebolla.
+m5|Hoy vamos al mercado a comprar la cebolla blanca.|y|y|n|Ir indica desplazamiento y el infinitivo expresa finalidad.
+m6|Tú vas a comprar el tomate rojo.|y|y|y|Tú identifica claramente a la persona.
+m6|Tu vas a comprar el tomate rojo.|y|n|y|Falta la tilde de tú y la perífrasis está bien.
+m6|El tomate rojo lo va a comprar usted.|y|y|n|Usted se dirige al oyente con una forma verbal distinta de tú.
+x1|Yo sí tengo ganas de nadar.|y|y|y|Énfasis afirmativo.
+x1|Tengo ganas nadar.|y|n|n|Falta de antes del infinitivo.
+x1|Me dieron ganas de nadar.|?|y|n|Se expresa un deseo que surgió antes y podría continuar.
+x2|Tienes muchas ganas de viajar hoy.|y|y|y|Muchas intensifica el deseo.
+x2|Hoy tienes ganas de viajas.|y|n|n|Tras de corresponde el infinitivo.
+x2|Hoy tienes ganas de viajar mañana.|?|y|?|Distingue el día del deseo del día del viaje.
+x3|Ahora mismo tenemos ganas de descansar.|y|y|y|Mismo refuerza el momento pedido.
+x3|Ahora tenemos ganas de descansamos.|y|n|n|El segundo verbo debe quedar en infinitivo.
+x3|De descansar ahora mismo.|y|y|n|El contexto permite la respuesta elíptica sin tener ganas.
+x4|Esta noche tengo ganas de cocinar.|y|y|y|El tiempo va al principio.
+x4|Tengo ganas de cocinar anoche.|n|n|n|Anoche remite a un momento pasado incompatible con el plan.
+x4|Esta noche se me antoja cocinar.|y|y|n|Antojarse comunica el deseo con otra construcción.
+x5|Tenemos ganas de bailar mañana.|y|y|y|Mañana fecha el baile.
+x5|Tenemos ganas a bailar mañana.|y|n|n|Se requiere de en lugar de a.
+x5|Mañana vamos a tener ganas de bailar.|?|y|?|Se predice un deseo futuro que quizá aún no exista.
+x6|Tú tienes ganas de caminar por la playa.|y|y|y|El lugar coincide con el contexto.
+x6|Tú tiene ganas de caminar.|y|n|n|Tú exige tienes.
+x6|Tienes ganas de caminar, ¿cierto?|?|y|?|La coletilla pide confirmar lo afirmado.
+d1|Desde hace tres meses salgo a correr.|y|y|y|Salir a correr describe el hábito sostenido.
+d1|Corro desde tres meses.|y|n|n|Desde solo no introduce la duración en este caso.
+d1|Llevo tres meses corriendo.|y|y|n|Llevar con gerundio expresa continuidad sin desde hace.
+d2|Nosotros entrenamos desde hace dos años.|y|y|y|La duración favorece la lectura presente.
+d2|Desde hacen dos años entrenamos.|y|n|n|Hacer temporal es impersonal.
+d2|Entrenamos durante dos años.|?|y|n|Puede referirse a un periodo terminado.
+d3|Vives aquí desde hace seis semanas.|y|y|y|El presente indica que la residencia continúa.
+d3|Vives aquí desde hace seis semana.|y|n|y|Falta el plural de semana y la construcción temporal está bien.
+d3|Hace seis semanas que vives acá.|y|y|n|Acá es natural y hace que expresa la duración por otra vía.
+d4|Estoy esperando desde hace veinte minutos.|y|y|y|El progresivo indica que sigo en la fila.
+d4|Esperé veinte minutos.|n|y|n|El pretérito presenta la espera como acabada.
+d4|Desde hace 20 minutos.|y|y|?|La pregunta aporta la acción y la respuesta solo muestra el complemento temporal.
+d5|Desde hace un año estamos estudiando español.|y|y|y|El progresivo mantiene la actividad en curso.
+d5|Estudiamos español desde hace un mes.|n|y|n|Un mes es menos que el año pedido.
+d5|Estudiamos español desde hace doce meses.|y|y|y|Doce meses equivalen a un año.
+d6|Desde hace dos meses trabajas aquí.|y|y|y|La duración precede a la acción.
+d6|Trabajas aquí desde hace dos mes.|y|n|y|La unidad requiere plural pero se expresa continuidad.
+d6|Trabajas aquí desde hace más de dos meses.|n|y|n|La duración supera la cantidad pedida.
+c1|Voy a ponerme el abrigo negro si hace frío porque me gusta.|y|y|y|La razón se refiere al abrigo.
+c1|Si hace frío, me voy a poner el abrigo negro porque me gustan.|y|n|n|La referencia singular a abrigo exige gusta.
+c1|Si hace frío, me voy a poner el abrigo negro porque me gusta el frío.|n|y|n|El gusto recae en el frío.
+c2|La naranja la vamos a comprar mañana porque nos gusta.|y|y|y|La retoma el objeto y nos señala a quienes les gusta.
+c2|Mañana vamos a comprar la naranja porque me gusta.|n|y|n|La razón menciona solo a quien habla.
+c2|Mañana vamos a comprar la naranja porque nos encanta.|y|y|n|Encantar expresa un gusto intenso sin usar gustar.
+c3|Ahora voy a comerme una mandarina porque me gusta.|y|y|y|Me puede unirse al infinitivo de la primera parte.
+c3|Ahora voy a comer una mandarina por qué me gusta.|y|n|n|La conjunción causal se escribe porque.
+c3|Ahora voy a comer una mandarina porque me gustan las mandarinas.|y|y|y|El gusto por la fruta en general justifica comer una.
+c4|Hoy me voy a poner la falda roja porque me gusta mucho.|y|y|y|El adverbio intensifica el gusto.
+c4|Hoy voy a poner la falda roja porque me gusta.|?|y|n|Sin me podría hablar de colocar la falda en algún sitio.
+c4|Hoy me voy a poner la falda roja porque a mi hermana le gusta.|n|y|n|La razón es el gusto de otra persona.

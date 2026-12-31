@@ -1,0 +1,569 @@
+[
+ {
+  "es": "la tienda",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el regalo",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el vendedor",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el dependiente",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el probador",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la blusa",
+  "anyES": true,
+  "bilingual": true,
+  "unique": true,
+  "corpus": 0
+ },
+ {
+  "es": "la cazadora",
+  "anyES": true,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "las botas",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la bufanda",
+  "anyES": true,
+  "bilingual": true,
+  "unique": true,
+  "corpus": 0
+ },
+ {
+  "es": "los guantes",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el sombrero",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 2
+ },
+ {
+  "es": "el pañuelo",
+  "anyES": true,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el bolso",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "las gafas",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el pijama",
+  "anyES": true,
+  "bilingual": true,
+  "unique": true,
+  "corpus": 0
+ },
+ {
+  "es": "los calcetines",
+  "anyES": true,
+  "bilingual": true,
+  "unique": true,
+  "corpus": 0
+ },
+ {
+  "es": "las medias",
+  "anyES": true,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el calzoncillo",
+  "anyES": true,
+  "bilingual": true,
+  "unique": true,
+  "corpus": 0
+ },
+ {
+  "es": "la braga",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el sujetador",
+  "anyES": true,
+  "bilingual": true,
+  "unique": true,
+  "corpus": 0
+ },
+ {
+  "es": "el bañador",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el biquini",
+  "anyES": true,
+  "bilingual": true,
+  "unique": true,
+  "corpus": 0
+ },
+ {
+  "es": "el estanco",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la talla",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "los pantalones",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "los jeans",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la falda",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el suéter",
+  "anyES": true,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la camisa",
+  "anyES": true,
+  "bilingual": true,
+  "unique": true,
+  "corpus": 7
+ },
+ {
+  "es": "la camiseta",
+  "anyES": true,
+  "bilingual": true,
+  "unique": true,
+  "corpus": 0
+ },
+ {
+  "es": "el abrigo",
+  "anyES": true,
+  "bilingual": true,
+  "unique": true,
+  "corpus": 2
+ },
+ {
+  "es": "la chaqueta",
+  "anyES": true,
+  "bilingual": true,
+  "unique": true,
+  "corpus": 0
+ },
+ {
+  "es": "los zapatos",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 1
+ },
+ {
+  "es": "el vestido",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 1
+ },
+ {
+  "es": "el gorro",
+  "anyES": true,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la papelería",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la tienda de regalos",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la tienda de deportes",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el bolsillo",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la ropa",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la marca",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la ropa de vestir",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el zapato izquierdo",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el pañuelo de seda",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el centro comercial",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la tienda de ropa",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la tienda de decoración",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la tienda de discos",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "los vaqueros",
+  "anyES": true,
+  "bilingual": true,
+  "unique": true,
+  "corpus": 0
+ },
+ {
+  "es": "el jersey",
+  "anyES": true,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la ropa de hombre",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la ropa de mujer",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la ropa de niño",
+  "anyES": true,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "las medias de nailon",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el cinturón",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el casco",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la máscara",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el chaleco",
+  "anyES": true,
+  "bilingual": true,
+  "unique": true,
+  "corpus": 0
+ },
+ {
+  "es": "el disfraz",
+  "anyES": true,
+  "bilingual": true,
+  "unique": true,
+  "corpus": 0
+ },
+ {
+  "es": "el delantal",
+  "anyES": true,
+  "bilingual": true,
+  "unique": true,
+  "corpus": 0
+ },
+ {
+  "es": "la sudadera",
+  "anyES": true,
+  "bilingual": true,
+  "unique": true,
+  "corpus": 0
+ },
+ {
+  "es": "la capucha",
+  "anyES": true,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la pulsera",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el collar",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el anillo",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 1
+ },
+ {
+  "es": "el zapato",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el precio",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el efectivo",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la tarjeta",
+  "anyES": false,
+  "bilingual": false,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "un mango",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "una piña",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 1
+ },
+ {
+  "es": "una papaya",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "una guayaba",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "una sandía",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "una mandarina",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la manzana",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 5
+ },
+ {
+  "es": "la naranja",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 1
+ },
+ {
+  "es": "la zanahoria",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la lechuga",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "el tomate",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 0
+ },
+ {
+  "es": "la cebolla",
+  "anyES": true,
+  "bilingual": true,
+  "unique": false,
+  "corpus": 0
+ }
+]
