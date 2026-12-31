@@ -1,8 +1,8 @@
 import {scene,initial,controls,groups,candidates} from './studio.mjs'
 import {check} from './engine.mjs'
 const $=id=>document.getElementById(id)
-const names={person:'Qui ?',mode:'Intention',x:'Premier choix',y:'Deuxième choix',z:'Dernier choix',color:'Couleur',other:'Autre couleur',past:'Souvenir',time:'Moment',trigger:'Situation',partner:'Deuxième personne'}
-const questions={contrast:'¿Qué prefieres?',continuity:'¿Qué vas a hacer después?',handoff:'¿Cómo nos organizamos?',alternative:'¿Qué otra opción hay?',change:'¿Qué ha cambiado?',sequence:'¿Qué hacemos primero?'}
+const names={w:'Condition',observer:'Qui décide ?',testMode:'Préalable',person:'Qui ?',mode:'Intention',x:'Premier choix',y:'Deuxième choix',z:'Dernier choix',color:'Couleur',other:'Autre couleur',past:'Souvenir',time:'Moment',trigger:'Situation',partner:'Deuxième personne'}
+const questions={condition:'¿Cuál es el plan?',contrast:'¿Qué prefieres?',continuity:'¿Qué vas a hacer después?',handoff:'¿Cómo nos organizamos?',alternative:'¿Qué otra opción hay?',change:'¿Qué ha cambiado?',sequence:'¿Qué hacemos primero?'}
 const defaults={
  contrast:initial,
  handoff:{x:9,y:15,z:23,trigger:'hike',color:'negro'},
@@ -94,7 +94,20 @@ $('next').onclick=()=>{
   for(let i=0;i<40;i++){
     const s={...state}
     for(const [k,opts] of Object.entries(controls))s[k]=random(Object.keys(opts))
-    for(const k of 'xyz')s[k]=random(candidates(s,k))?.index
+    for(const k of 'xyzw')s[k]=random(candidates(s,k))?.index
+    // Prefer coherent purpose links in auto-play. Manual editing stays open.
+    if(['handoff','condition'].includes(s.recipe)&&s.level>1){
+      const pairs=[]
+      for(const x of candidates(s,'x'))for(const y of candidates(s,'y')){
+        if(x.index===y.index)continue
+        const allowed=x.role==='ride'?['visit','photograph','talk']:
+          x.role==='visit'?['photograph','talk']:x.actions.consult?['visit']:
+          x.enables||[]
+        if(allowed.includes(y.role))pairs.push([x.index,y.index])
+      }
+      const [x,y]=random(pairs)
+      s.x=x;s.y=y
+    }
     const {task}=scene(s)
     if(task&&!task.skip&&!known.has(task.es)){render(s);$('cue').scrollIntoView({block:'center'});return}
   }

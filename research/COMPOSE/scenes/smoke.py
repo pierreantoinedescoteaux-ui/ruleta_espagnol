@@ -21,7 +21,7 @@ with sync_playwright() as p:
     if len(sys.argv)>2:t.screenshot(path=sys.argv[2])
     for w in [320,390,900]:
         t.set_viewport_size({'width':w,'height':780})
-        for i in range(6):
+        for i in range(t.locator('#recipe option').count()):
             t.select_option('#recipe',index=i)
             for j in range(3):
                 t.locator('nav button').nth(j).click()

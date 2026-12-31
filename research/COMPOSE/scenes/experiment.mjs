@@ -7,7 +7,7 @@ const routes=JSON.parse(fs.readFileSync(new URL('intentions.json',import.meta.ur
 const ranks=JSON.parse(fs.readFileSync(scores))
 const examples=[]
 for(const strategy of ['roles','ranked']){
-  const catalog=routes.map(r=>prepare(items,r,strategy==='ranked'?ranks:null))
+  const catalog=routes.map(r=>prepare(items,r,strategy==='ranked'?ranks:null,Number(process.env.LIMIT||10)))
   const unique=new Set(),triples=new Set(),keys=new Set(),topics=new Set()
   let attempts=0, successes=0,cross=0
   for(const [j,pools] of catalog.entries()){
@@ -24,7 +24,7 @@ for(const strategy of ['roles','ranked']){
       unique.add(JSON.stringify(c.task.keys))
       triples.add(JSON.stringify(labels))
       for(const x of vars){keys.add(x.key);topics.add(x.topics[0])}
-      if(shown++<4)examples.push({strategy,j,i,es:c.task.es,fr:c.task.fr})
+      if(i>=Number(process.env.OFFSET||0)&&shown++<4)examples.push({strategy,j,i,es:c.task.es,fr:c.task.fr})
     }
   }
   console.log({strategy,attempts,successes,cross,unique:unique.size,topicTriples:triples.size,keys:keys.size,topics:topics.size})

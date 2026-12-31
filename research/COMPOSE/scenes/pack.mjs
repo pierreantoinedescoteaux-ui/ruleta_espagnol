@@ -13,7 +13,7 @@ const rows=[
   ['Tenues','la chaqueta','la veste','f','wear carry'],
   ['Musique','la guitarra','la guitare','f','carry'],
   ['École','el cuaderno','le cahier','m','carry'],
-  ['Photo','la cámara','l’appareil photo','m','carry'],
+  ['Photo','la cámara','l’appareil photo','m','carry',null,['photograph']],
   ['Trajets','el bus','le bus','m','ride','el autobús'],
   ['Trajets','la bicicleta','le vélo','m','ride'],
   ['Trajets','el tren','le train','m','ride'],
@@ -37,10 +37,10 @@ const rows=[
   ['Boissons','el jugo','le jus','m','drink','el zumo'],
   ['Boissons','el café','le café','m','drink']
 ]
-export const pack=rows.map(([topic,es,fr,fg,roles,alias])=>{
+export const pack=rows.map(([topic,es,fr,fg,roles,alias,enables])=>{
   const key=JSON.stringify([es,fr]), actions={}
   for(const role of roles.split(' ')) actions[role]={verb:verbs[role]}
-  return {key,es,fr,gender:{fr:fg},topics:[topic],actions,reviewed:true,
+  return {key,es,fr,enables,gender:{fr:fg},topics:[topic],actions,reviewed:true,
     visual:!!(actions.wear||actions.carry||actions.ride||topic==='Fruits'),
     aliases:alias?[{es:alias,reviewed:true,forKey:key}]:[]}
 })

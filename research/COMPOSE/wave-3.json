@@ -2,9 +2,11 @@
   "wave": 3,
   "owner": "COMPOSE",
   "base": "8f39d59d08e990c7d143a46a01bee8689474814a",
-  "state": "partial",
+  "state": "candidate",
   "inputs": {},
-  "finding": "Three-slot ranked composition rendered 2945 of 3000 attempts with 2152 distinct binding triples. 5256 controlled paths and 1082 alias realizations round trip. Six UI intentions use one grammar.",
-  "limit": "Only 7/20 ranked chains sounded straightforward on exploratory review. Ranking narrows coverage. The reader is bounded and never grades raw discovery.",
-  "next": "Improve purpose fit in free substitutions, retest the reader and document evidence, reproduction and limits."
+  "finding": "One nested program made 1985 distinct sense triples in 3000 offline draws over 21 topics. The four-slot studio and bounded reader passed 5976 controlled paths and 1278 alternative paths.",
+  "limit": "Recombination held vocabulary to 57 entries. Generated follow-ups can be disconnected. Role discovery remains 889 realizable entries for the two baseline stances. No independent quality or learner benefit estimate.",
+  "next": "Replay scenes/test.mjs or the full scenes/replay.sh. Compare causal follow-ups with untied subgoals on fresh situations and separate bilingual review. No promotion of unreviewed evidence.",
+  "proof": "research/COMPOSE/scenes/RESULTS.md",
+  "replay": "node research/COMPOSE/scenes/test.mjs"
 }
