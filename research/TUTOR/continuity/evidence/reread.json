@@ -1,0 +1,1330 @@
+{
+  "started_utc": "2026-12-31T18:37:40Z",
+  "finished_utc": "2026-12-31T18:38:58+00:00",
+  "scope": "Independent reading of supplied strings. No implementation, answer matching, grading, or live UI tested. Risk notes are candidate tests, not observed verdicts. A shared key means previously reviewed. This is a fresh selection relative to the saved sample, not a claim of unfamiliar vocabulary.",
+  "source_rows": 196,
+  "extra_source_rows": 2520,
+  "extra_source_sha256": "388af1eec8396d9eff4187c7827ff931c15ee58107c51e19abcf7d6105f136fd",
+  "source_sha256": "9a9235bf1c9414f828006470b6eab170978086f907abc0721447ef587d0f51df",
+  "previous_sample_sha256": "d17cc120ee4010915d6d29e8800de1e2e5cea6ba5db5c41d195d2604511f45ce",
+  "method": "Exclude every key from continuity-reader.json across all stages. Keep file order. Within each family review all eligible rows if count <= 6. For larger families take five zero-based offsets floor((2j+1)n/10) for j=0..4. Line numbers are one-based. Finalpin has no separate story or debrief family. All four gaps had been reviewed. For story and debrief only, use finalread instead and exclude prior sample and finalpin sample keys. Apply the same five offsets.",
+  "eligible": {
+    "taste": 23,
+    "read": 25,
+    "report": 25,
+    "routine": 2,
+    "mise en situation": 76,
+    "follow-up": 6,
+    "next action": 5,
+    "gap": 0,
+    "description": 3,
+    "story": 86,
+    "debrief": 22
+  },
+  "selected": {
+    "taste": [
+      3,
+      28,
+      62,
+      133,
+      147
+    ],
+    "read": [
+      17,
+      38,
+      81,
+      140,
+      161
+    ],
+    "report": [
+      10,
+      29,
+      54,
+      104,
+      159
+    ],
+    "routine": [
+      15,
+      16
+    ],
+    "mise en situation": [
+      42,
+      65,
+      106,
+      131,
+      183
+    ],
+    "follow-up": [
+      99,
+      100,
+      148,
+      179,
+      189,
+      195
+    ],
+    "next action": [
+      107,
+      149,
+      150,
+      186,
+      194
+    ],
+    "gap": [],
+    "description": [
+      167,
+      172,
+      177
+    ],
+    "story": [
+      156,
+      1119,
+      1137,
+      1155,
+      1172
+    ],
+    "debrief": [
+      347,
+      526,
+      591,
+      1495,
+      2242
+    ]
+  },
+  "rubric": "Natural means a plausible everyday response, conditional needs an extra context or answers indirectly, strained sounds implausible in the given situation. Correct grammar and matching lexical target do not guarantee good conversation. Visibility checks the full Spanish target in the printed cue and model.",
+  "counts": {
+    "n": 46,
+    "cue": {
+      "clear": 42,
+      "vague": 2,
+      "ambiguous": 2
+    },
+    "grammar": {
+      "correct": 46
+    },
+    "meaning": {
+      "faithful": 45,
+      "underspecified": 1
+    },
+    "target_in_cue": {
+      "hidden": 45,
+      "near-identical": 1
+    },
+    "target_in_model": {
+      "present": 41,
+      "conjugated": 5
+    },
+    "conversation": {
+      "natural": 28,
+      "strained": 5,
+      "conditional": 13
+    }
+  },
+  "by_source": {
+    "finalpin/catalog.jsonl": {
+      "n": 36,
+      "cue": {
+        "clear": 34,
+        "vague": 2
+      },
+      "grammar": {
+        "correct": 36
+      },
+      "meaning": {
+        "faithful": 35,
+        "underspecified": 1
+      },
+      "target_in_cue": {
+        "hidden": 36
+      },
+      "target_in_model": {
+        "present": 36
+      },
+      "conversation": {
+        "natural": 20,
+        "strained": 5,
+        "conditional": 11
+      }
+    },
+    "finalread/catalog.jsonl": {
+      "n": 10,
+      "cue": {
+        "ambiguous": 2,
+        "clear": 8
+      },
+      "grammar": {
+        "correct": 10
+      },
+      "meaning": {
+        "faithful": 10
+      },
+      "target_in_cue": {
+        "hidden": 9,
+        "near-identical": 1
+      },
+      "target_in_model": {
+        "conjugated": 5,
+        "present": 5
+      },
+      "conversation": {
+        "conditional": 2,
+        "natural": 8
+      }
+    }
+  },
+  "by_family": {
+    "taste": {
+      "n": 5,
+      "cue": {
+        "clear": 5
+      },
+      "grammar": {
+        "correct": 5
+      },
+      "meaning": {
+        "faithful": 5
+      },
+      "target_in_cue": {
+        "hidden": 5
+      },
+      "target_in_model": {
+        "present": 5
+      },
+      "conversation": {
+        "natural": 1,
+        "strained": 4
+      }
+    },
+    "read": {
+      "n": 5,
+      "cue": {
+        "clear": 3,
+        "vague": 2
+      },
+      "grammar": {
+        "correct": 5
+      },
+      "meaning": {
+        "faithful": 5
+      },
+      "target_in_cue": {
+        "hidden": 5
+      },
+      "target_in_model": {
+        "present": 5
+      },
+      "conversation": {
+        "conditional": 3,
+        "natural": 1,
+        "strained": 1
+      }
+    },
+    "report": {
+      "n": 5,
+      "cue": {
+        "clear": 5
+      },
+      "grammar": {
+        "correct": 5
+      },
+      "meaning": {
+        "underspecified": 1,
+        "faithful": 4
+      },
+      "target_in_cue": {
+        "hidden": 5
+      },
+      "target_in_model": {
+        "present": 5
+      },
+      "conversation": {
+        "conditional": 3,
+        "natural": 2
+      }
+    },
+    "routine": {
+      "n": 2,
+      "cue": {
+        "clear": 2
+      },
+      "grammar": {
+        "correct": 2
+      },
+      "meaning": {
+        "faithful": 2
+      },
+      "target_in_cue": {
+        "hidden": 2
+      },
+      "target_in_model": {
+        "present": 2
+      },
+      "conversation": {
+        "natural": 1,
+        "conditional": 1
+      }
+    },
+    "mise en situation": {
+      "n": 5,
+      "cue": {
+        "clear": 5
+      },
+      "grammar": {
+        "correct": 5
+      },
+      "meaning": {
+        "faithful": 5
+      },
+      "target_in_cue": {
+        "hidden": 5
+      },
+      "target_in_model": {
+        "present": 5
+      },
+      "conversation": {
+        "natural": 5
+      }
+    },
+    "follow-up": {
+      "n": 6,
+      "cue": {
+        "clear": 6
+      },
+      "grammar": {
+        "correct": 6
+      },
+      "meaning": {
+        "faithful": 6
+      },
+      "target_in_cue": {
+        "hidden": 6
+      },
+      "target_in_model": {
+        "present": 6
+      },
+      "conversation": {
+        "conditional": 1,
+        "natural": 5
+      }
+    },
+    "next action": {
+      "n": 5,
+      "cue": {
+        "clear": 5
+      },
+      "grammar": {
+        "correct": 5
+      },
+      "meaning": {
+        "faithful": 5
+      },
+      "target_in_cue": {
+        "hidden": 5
+      },
+      "target_in_model": {
+        "present": 5
+      },
+      "conversation": {
+        "conditional": 3,
+        "natural": 2
+      }
+    },
+    "gap": {
+      "n": 0,
+      "cue": {},
+      "grammar": {},
+      "meaning": {},
+      "target_in_cue": {},
+      "target_in_model": {},
+      "conversation": {}
+    },
+    "description": {
+      "n": 3,
+      "cue": {
+        "clear": 3
+      },
+      "grammar": {
+        "correct": 3
+      },
+      "meaning": {
+        "faithful": 3
+      },
+      "target_in_cue": {
+        "hidden": 3
+      },
+      "target_in_model": {
+        "present": 3
+      },
+      "conversation": {
+        "natural": 3
+      }
+    },
+    "story": {
+      "n": 5,
+      "cue": {
+        "ambiguous": 2,
+        "clear": 3
+      },
+      "grammar": {
+        "correct": 5
+      },
+      "meaning": {
+        "faithful": 5
+      },
+      "target_in_cue": {
+        "hidden": 5
+      },
+      "target_in_model": {
+        "conjugated": 5
+      },
+      "conversation": {
+        "conditional": 1,
+        "natural": 4
+      }
+    },
+    "debrief": {
+      "n": 5,
+      "cue": {
+        "clear": 5
+      },
+      "grammar": {
+        "correct": 5
+      },
+      "meaning": {
+        "faithful": 5
+      },
+      "target_in_cue": {
+        "hidden": 4,
+        "near-identical": 1
+      },
+      "target_in_model": {
+        "present": 5
+      },
+      "conversation": {
+        "natural": 4,
+        "conditional": 1
+      }
+    }
+  },
+  "rows": [
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 3,
+      "k": "[\"el recorrido\",\"le parcours de la visite\"]",
+      "family": "taste",
+      "observed": true,
+      "cue": "En esta exposición hay de todo. ¿Qué destacarías? — Le parcours de la visite me plaît.",
+      "spanish": "Me gusta el recorrido.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "A visitor can reasonably single out the exhibition route.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 28,
+      "k": "[\"el miedo\",\"la peur\"]",
+      "family": "taste",
+      "observed": true,
+      "cue": "En esta exposición hay de todo. ¿Qué destacarías? — La peur me plaît.",
+      "spanish": "Me gusta el miedo.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "strained",
+        "note": "Fear could be an exhibition theme. Liking fear itself as the highlight sounds odd without naming a work or emotion evoked.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 62,
+      "k": "[\"el cansancio\",\"la fatigue\"]",
+      "family": "taste",
+      "observed": true,
+      "cue": "En esta exposición hay de todo. ¿Qué destacarías? — La fatigue me plaît.",
+      "spanish": "Me gusta el cansancio.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "strained",
+        "note": "Enjoying fatigue is an unlikely highlight. The grammatical reply is retained.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 133,
+      "k": "[\"el señor\",\"le monsieur\"]",
+      "family": "taste",
+      "observed": true,
+      "cue": "En esta exposición hay de todo. ¿Qué destacarías? — Le monsieur me plaît.",
+      "spanish": "Me gusta el señor.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "strained",
+        "note": "An unidentified gentleman as the highlight can sound like an admission of attraction. The exhibit needs a referent.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 147,
+      "k": "[\"la interrupción\",\"l’interruption\"]",
+      "family": "taste",
+      "observed": true,
+      "cue": "En esta exposición hay de todo. ¿Qué destacarías? — L’interruption me plaît.",
+      "spanish": "Me gusta la interrupción.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "strained",
+        "note": "A visitor might enjoy a break but the unqualified interruption makes a bizarre highlight.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 17,
+      "k": "[\"la visita guiada\",\"la visite guidée\"]",
+      "family": "read",
+      "observed": true,
+      "cue": "La biblioteca ya casi cierra. ¿Por qué quieres ir? — Parce que j’ai envie de lire quelque chose sur la visite guidée.",
+      "spanish": "Porque tengo ganas de leer algo sobre la visita guiada.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "conditional",
+        "note": "A desk handout about a specific tour would make this library visit more plausible.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 38,
+      "k": "[\"la culpa\",\"la culpabilité\"]",
+      "family": "read",
+      "observed": true,
+      "cue": "La biblioteca ya casi cierra. ¿Por qué quieres ir? — Parce que j’ai envie de lire quelque chose sur la culpabilité.",
+      "spanish": "Porque tengo ganas de leer algo sobre la culpa.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "Guilt is a plausible topic for library reading.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 81,
+      "k": "[\"el desodorante\",\"le déodorant\"]",
+      "family": "read",
+      "observed": true,
+      "cue": "La biblioteca ya casi cierra. ¿Por qué quieres ir? — Parce que j’ai envie de lire quelque chose sur le déodorant.",
+      "spanish": "Porque tengo ganas de leer algo sobre el desodorante.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "strained",
+        "note": "Hurrying to the library to read about deodorant is unusually contrived.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 140,
+      "k": "[\"la conexión\",\"la connexion\"]",
+      "family": "read",
+      "observed": true,
+      "cue": "La biblioteca ya casi cierra. ¿Por qué quieres ir? — Parce que j’ai envie de lire quelque chose sur la connexion.",
+      "spanish": "Porque tengo ganas de leer algo sobre la conexión.",
+      "judgments": {
+        "cue": "vague",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "conditional",
+        "note": "Neither turn establishes what the connection is.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 161,
+      "k": "[\"el ambiente\",\"l’ambiance\"]",
+      "family": "read",
+      "observed": true,
+      "cue": "La biblioteca ya casi cierra. ¿Por qué quieres ir? — Parce que j’ai envie de lire quelque chose sur l’ambiance.",
+      "spanish": "Porque tengo ganas de leer algo sobre el ambiente.",
+      "judgments": {
+        "cue": "vague",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "conditional",
+        "note": "Ambiance is an abstract topic with no venue or context attached. Ambiente also permits environment.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 10,
+      "k": "[\"la temporada\",\"la saison touristique\"]",
+      "family": "report",
+      "observed": true,
+      "cue": "Estamos preparando una revista. ¿Sobre qué piensas escribir? — Si j’ai le temps, je vais faire un reportage sur la saison touristique.",
+      "spanish": "Si tengo tiempo, voy a hacer un reportaje sobre la temporada.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "underspecified",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "conditional",
+        "note": "The cue explicitly says tourist season. La temporada could equally mean a sports season. The magazine context never specifies tourism.",
+        "grading_risk": "Accept la temporada turística. Assess whether the shorter answer establishes the intended sense."
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 29,
+      "k": "[\"el orgullo\",\"la fierté\"]",
+      "family": "report",
+      "observed": true,
+      "cue": "Estamos preparando una revista. ¿Sobre qué piensas escribir? — Si j’ai le temps, je vais faire un reportage sur la fierté.",
+      "spanish": "Si tengo tiempo, voy a hacer un reportaje sobre el orgullo.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "A magazine story about pride is a coherent answer.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 54,
+      "k": "[\"la visita\",\"la visite\"]",
+      "family": "report",
+      "observed": true,
+      "cue": "Estamos preparando una revista. ¿Sobre qué piensas escribir? — Si j’ai le temps, je vais faire un reportage sur la visite.",
+      "spanish": "Si tengo tiempo, voy a hacer un reportaje sobre la visita.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "conditional",
+        "note": "A particular visit could supply a story but has not been introduced.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 104,
+      "k": "[\"las manos limpias\",\"les mains propres\"]",
+      "family": "report",
+      "observed": true,
+      "cue": "Estamos preparando una revista. ¿Sobre qué piensas escribir? — Si j’ai le temps, je vais faire un reportage sur les mains propres.",
+      "spanish": "Si tengo tiempo, voy a hacer un reportaje sobre las manos limpias.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "conditional",
+        "note": "A public-health magazine could run a story on clean hands. The question leaves the angle open.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 159,
+      "k": "[\"el paisaje\",\"le paysage\"]",
+      "family": "report",
+      "observed": true,
+      "cue": "Estamos preparando una revista. ¿Sobre qué piensas escribir? — Si j’ai le temps, je vais faire un reportage sur le paysage.",
+      "spanish": "Si tengo tiempo, voy a hacer un reportaje sobre el paisaje.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "Landscape is a reasonable topic for a magazine.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 15,
+      "k": "[\"confirmar\",\"confirmer\"]",
+      "family": "routine",
+      "observed": true,
+      "cue": "¿Qué tienes en mente? — Je veux confirmer la visite de demain.",
+      "spanish": "Quiero confirmar la visita de mañana.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "A planned confirmation is a reasonable response to a question about intentions.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 16,
+      "k": "[\"cancelar\",\"annuler\"]",
+      "family": "routine",
+      "observed": true,
+      "cue": "¿Qué tienes en mente? — Je dois annuler la visite à cause de la pluie.",
+      "spanish": "Necesito cancelar la visita por la lluvia.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "conditional",
+        "note": "Cancelling because of weather is intelligible. A question about a change of plans would fit the obligation more closely.",
+        "grading_risk": "Tengo que cancelar and debo cancelar are ordinary translations of je dois annuler."
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 42,
+      "k": "[\"tranquila\",\"calme\"]",
+      "family": "mise en situation",
+      "observed": true,
+      "cue": "Ma sœur se sent calme.",
+      "spanish": "Mi hermana se siente tranquila.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "A natural description of a feeling, with feminine agreement.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 65,
+      "k": "[\"cometer un error\",\"faire une erreur\"]",
+      "family": "mise en situation",
+      "observed": true,
+      "cue": "J’ai peur de faire une erreur.",
+      "spanish": "Me da miedo cometer un error.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "The fear construction fits the activity.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 106,
+      "k": "[\"relajar\",\"détendre\"]",
+      "family": "mise en situation",
+      "observed": true,
+      "cue": "Cet exercice aide à détendre les épaules.",
+      "spanish": "Este ejercicio ayuda a relajar los hombros.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "A useful description of an exercise.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 131,
+      "k": "[\"adiós\",\"au revoir\"]",
+      "family": "mise en situation",
+      "observed": true,
+      "cue": "Au revoir, bonne continuation.",
+      "spanish": "Adiós, que te vaya bien.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "The farewell is idiomatic in both languages.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 183,
+      "k": "[\"un gran parque\",\"un grand parc\"]",
+      "family": "mise en situation",
+      "observed": true,
+      "cue": "Il y a un grand parc près de la rivière.",
+      "spanish": "Hay un gran parque cerca del río.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "The setting supports the size reading of gran.",
+        "grading_risk": "Un parque grande also makes the intended size explicit."
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 99,
+      "k": "[\"ir al hospital\",\"aller à l’hôpital\"]",
+      "family": "follow-up",
+      "observed": true,
+      "cue": "¿Qué más quieres saber? — Tu peux aller à l’hôpital avec ma mère cet après-midi ?",
+      "spanish": "¿Puedes ir al hospital con mi mamá esta tarde?",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "conditional",
+        "note": "The follow-up asks what information is wanted. In context this sounds like a request for a favor, not a request for information.",
+        "grading_risk": "Mi madre is as plausible as mi mamá."
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 100,
+      "k": "[\"tomar la medicina\",\"prendre le médicament\"]",
+      "family": "follow-up",
+      "observed": true,
+      "cue": "¿Qué más quieres saber? — À quelle heure dois-tu prendre ton médicament ?",
+      "spanish": "¿A qué hora te toca tomar la medicina?",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "A medication schedule is a credible follow-up. The definite article can imply the addressee’s medicine.",
+        "grading_risk": "¿A qué hora tienes que tomar tu medicamento? preserves the French naturally. The target phrase remains a separate lexical goal."
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 148,
+      "k": "[\"activar\",\"activer\"]",
+      "family": "follow-up",
+      "observed": true,
+      "cue": "¿Qué más quieres saber? — Comment puis-je activer le service ?",
+      "spanish": "¿Cómo puedo activar el servicio?",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "An activation question naturally follows an explanation of a service.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 179,
+      "k": "[\"típico\",\"typique\"]",
+      "family": "follow-up",
+      "observed": true,
+      "cue": "¿Qué más quieres saber? — Quel est le petit-déjeuner typique d’ici ?",
+      "spanish": "¿Cuál es el desayuno típico de aquí?",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "A traveler can naturally ask about a local breakfast.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 189,
+      "k": "[\"situar en el mapa\",\"situer sur la carte\"]",
+      "family": "follow-up",
+      "observed": true,
+      "cue": "¿Qué más quieres saber? — Tu peux situer la ville de Cali sur la carte ?",
+      "spanish": "¿Puedes situar en el mapa la ciudad de Cali?",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "A request to locate a city can work as a follow-up in a map discussion.",
+        "grading_risk": "¿Puedes situar la ciudad de Cali en el mapa? has the same meaning and uses the same verb. This word order separates situar and en el mapa. Compare #195."
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 195,
+      "k": "[\"situar\",\"situer\"]",
+      "family": "follow-up",
+      "observed": true,
+      "cue": "¿Qué más quieres saber? — Tu peux situer Cali sur la carte ?",
+      "spanish": "¿Puedes situar Cali en el mapa?",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "A request to point out Cali can follow a geography discussion. This row illustrates a natural alternative placement of en el mapa.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 107,
+      "k": "[\"una aromática\",\"une tisane\"]",
+      "family": "next action",
+      "observed": true,
+      "cue": "¿Qué propones? — Je vais commander une infusion aux fruits.",
+      "spanish": "Voy a pedir una aromática de frutas.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "conditional",
+        "note": "The Colombian term is appropriate. A personal drink order responds indirectly to a request for a proposal.",
+        "grading_risk": "Infusión de frutas conveys the drink, though it does not exercise the regional target."
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 149,
+      "k": "[\"reemplazar\",\"remplacer\"]",
+      "family": "next action",
+      "observed": true,
+      "cue": "¿Qué propones? — Je dois remplacer le câble.",
+      "spanish": "Tengo que reemplazar el cable.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "conditional",
+        "note": "Replacing a cable is plausible, but stating an obligation answers a different question from proposing an action.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 150,
+      "k": "[\"desconectar\",\"déconnecter\"]",
+      "family": "next action",
+      "observed": true,
+      "cue": "¿Qué propones? — Je vais déconnecter l’appareil du réseau.",
+      "spanish": "Voy a desconectar el aparato de la red.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "conditional",
+        "note": "Announcing a personal plan can amount to an implicit proposal in troubleshooting.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 186,
+      "k": "[\"rodear el lago\",\"faire le tour du lac\"]",
+      "family": "next action",
+      "observed": true,
+      "cue": "¿Qué propones? — On va faire le tour du lac à pied.",
+      "spanish": "Vamos a rodear el lago a pie.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "A walk around the lake is a clear proposal.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 194,
+      "k": "[\"rodear\",\"faire le tour de\"]",
+      "family": "next action",
+      "observed": true,
+      "cue": "¿Qué propones? — On peut faire le tour du lac à pied.",
+      "spanish": "Podemos rodear el lago a pie.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "Podemos makes the suggested outing explicit.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 167,
+      "k": "[\"antiguo\",\"ancien\"]",
+      "family": "description",
+      "observed": true,
+      "cue": "¿Cómo es ese edificio? — Ce bâtiment est très ancien.",
+      "spanish": "Ese edificio es muy antiguo.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "The adjective answers the question about the building and the intensifier matches.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 172,
+      "k": "[\"hermoso\",\"magnifique\"]",
+      "family": "description",
+      "observed": true,
+      "cue": "¿Cómo es el jardín? — Le jardin est magnifique en avril.",
+      "spanish": "El jardín es hermoso en abril.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "A description of the garden in April directly answers the question.",
+        "grading_risk": "Magnífico and precioso are reasonable alternatives to hermoso if scoring meaning."
+      }
+    },
+    {
+      "stage": "finalpin",
+      "source": "finalpin/catalog.jsonl",
+      "line": 177,
+      "k": "[\"popular\",\"populaire\"]",
+      "family": "description",
+      "observed": true,
+      "cue": "¿Cómo es este mercado? — Ce marché est très populaire.",
+      "spanish": "Este mercado es muy popular.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "Popularity is a plausible characteristic of a market.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalread",
+      "source": "finalread/catalog.jsonl",
+      "line": 156,
+      "k": "[\"traer\",\"apporter ici, vers moi\"]",
+      "family": "story",
+      "observed": true,
+      "cue": "Tú protagonizas la historia. ¿Qué pasa ahora? — J’apporte l’addition.",
+      "spanish": "Traigo la cuenta.",
+      "judgments": {
+        "cue": "ambiguous",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "conjugated",
+        "conversation": "conditional",
+        "note": "Natural for a server narrating events. The direction of motion is missing. Apporter allows more than one Spanish viewpoint.",
+        "grading_risk": "Llevo la cuenta can work when taking the bill to a customer. To elicit traer, supply the destination here."
+      }
+    },
+    {
+      "stage": "finalread",
+      "source": "finalread/catalog.jsonl",
+      "line": 1119,
+      "k": "[\"bajar\",\"descendre\"]",
+      "family": "story",
+      "observed": true,
+      "cue": "Tú protagonizas la historia. ¿Qué pasa ahora? — Je descends du bus.",
+      "spanish": "Bajo del bus.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "conjugated",
+        "conversation": "natural",
+        "note": "Getting off a bus makes a clear first-person event.",
+        "grading_risk": "Me bajo del bus is idiomatic too."
+      }
+    },
+    {
+      "stage": "finalread",
+      "source": "finalread/catalog.jsonl",
+      "line": 1137,
+      "k": "[\"entrar\",\"entrer\"]",
+      "family": "story",
+      "observed": true,
+      "cue": "Tú protagonizas la historia. ¿Qué pasa ahora? — J’entre dans la salle de sport.",
+      "spanish": "Entro al gimnasio.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "conjugated",
+        "conversation": "natural",
+        "note": "The first-person narration works well. Entrar al gimnasio is idiomatic in Latin America.",
+        "grading_risk": "Entro en el gimnasio is also idiomatic."
+      }
+    },
+    {
+      "stage": "finalread",
+      "source": "finalread/catalog.jsonl",
+      "line": 1155,
+      "k": "[\"mirar\",\"regarder\"]",
+      "family": "story",
+      "observed": true,
+      "cue": "Tú protagonizas la historia. ¿Qué pasa ahora? — Je regarde la carte.",
+      "spanish": "Miro el mapa.",
+      "judgments": {
+        "cue": "ambiguous",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "conjugated",
+        "conversation": "natural",
+        "note": "The answer works if carte means map, but this isolated cue can equally describe a menu or a card.",
+        "grading_risk": "Miro la carta means I look at the menu or card. Provide a route-finding context to isolate mapa."
+      }
+    },
+    {
+      "stage": "finalread",
+      "source": "finalread/catalog.jsonl",
+      "line": 1172,
+      "k": "[\"terminar\",\"terminer\"]",
+      "family": "story",
+      "observed": true,
+      "cue": "Tú protagonizas la historia. ¿Qué pasa ahora? — Je termine la séance.",
+      "spanish": "Termino la sesión.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "conjugated",
+        "conversation": "natural",
+        "note": "Ending a session is a plausible story action.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalread",
+      "source": "finalread/catalog.jsonl",
+      "line": 347,
+      "k": "[\"anoche\",\"hier soir\"]",
+      "family": "debrief",
+      "observed": true,
+      "cue": "¿Qué pasó? — Je suis arrivé à la maison hier soir.",
+      "spanish": "Llegué a casa anoche.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "A past arrival is appropriate in a debrief.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalread",
+      "source": "finalread/catalog.jsonl",
+      "line": 526,
+      "k": "[\"Canadá\",\"le Canada\"]",
+      "family": "debrief",
+      "observed": true,
+      "cue": "¿Qué pasó? — J’ai grandi au Canada.",
+      "spanish": "Crecí en Canadá.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "near-identical",
+        "target_in_model": "present",
+        "conversation": "conditional",
+        "note": "Growing up in Canada is biographical background. It answers a question about childhood more naturally than a bare question about an event. The country name differs only by the accent.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalread",
+      "source": "finalread/catalog.jsonl",
+      "line": 591,
+      "k": "[\"el cargador\",\"À partir de « cargar », comment dire « le chargeur » (téléphone) ?\"]",
+      "family": "debrief",
+      "observed": true,
+      "cue": "¿Qué pasó? — J’ai oublié le chargeur de mon téléphone.",
+      "spanish": "Olvidé el cargador del celular.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "Forgetting a phone charger gives a clear reason for a problem. The article in Spanish can express contextual possession.",
+        "grading_risk": "Olvidé el cargador de mi teléfono closely matches the cue."
+      }
+    },
+    {
+      "stage": "finalread",
+      "source": "finalread/catalog.jsonl",
+      "line": 1495,
+      "k": "[\"el pasaje de bus\",\"le billet de bus (Colombie)\"]",
+      "family": "debrief",
+      "observed": true,
+      "cue": "¿Qué pasó? — J’ai réservé en ligne le billet de bus pour Cali.",
+      "spanish": "Reservé el pasaje de bus a Cali por internet.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "A completed booking to Cali is a credible past event. Pasaje de bus works well for Colombia.",
+        "grading_risk": ""
+      }
+    },
+    {
+      "stage": "finalread",
+      "source": "finalread/catalog.jsonl",
+      "line": 2242,
+      "k": "[\"hasta\",\"jusqu’à\"]",
+      "family": "debrief",
+      "observed": true,
+      "cue": "¿Qué pasó? — Nous avons marché jusqu’à la place.",
+      "spanish": "Caminamos hasta la plaza.",
+      "judgments": {
+        "cue": "clear",
+        "grammar": "correct",
+        "meaning": "faithful",
+        "target_in_cue": "hidden",
+        "target_in_model": "present",
+        "conversation": "natural",
+        "note": "The past French cue disambiguates the Spanish form caminamos. The destination is clear.",
+        "grading_risk": ""
+      }
+    }
+  ]
+}

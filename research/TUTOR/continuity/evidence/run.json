@@ -1,5 +1,5 @@
 {
-  "seconds": 79.4,
+  "seconds": 74.04,
   "sessions": 126,
   "fsrs": true,
   "scale": [
@@ -7,11 +7,11 @@
       "stage": 5,
       "total": 231,
       "new": 231,
-      "ms": 239.3,
-      "memoryMiB": 95,
+      "ms": 269.4,
+      "memoryMiB": 94,
       "measures": {
         "catalog": {
-          "build": 52.9,
+          "build": 65.5,
           "exchanges": 303,
           "targets": 101,
           "added": 0,
@@ -21,10 +21,11 @@
           "families": {
             "read": 29,
             "taste": 38,
-            "mise en situation": 68,
+            "mise en situation": 53,
             "report": 33,
             "recall": 3,
             "follow-up": 55,
+            "story": 15,
             "next action": 3,
             "debrief": 2
           },
@@ -34,7 +35,7 @@
           "offers": 4055
         },
         "inferred": {
-          "build": 31.8,
+          "build": 55.7,
           "exchanges": 348,
           "targets": 116,
           "added": 15,
@@ -50,10 +51,11 @@
           "families": {
             "read": 37,
             "taste": 42,
-            "mise en situation": 63,
+            "mise en situation": 48,
             "report": 36,
             "recall": 3,
             "follow-up": 45,
+            "story": 15,
             "next action": 3,
             "debrief": 2
           },
@@ -63,7 +65,7 @@
           "offers": 4130
         },
         "missing": {
-          "build": 16.6,
+          "build": 13.6,
           "exchanges": 0,
           "targets": 0,
           "added": 0,
@@ -85,11 +87,11 @@
       "stage": 20,
       "total": 824,
       "new": 593,
-      "ms": 694.4,
-      "memoryMiB": 124,
+      "ms": 509.8,
+      "memoryMiB": 125,
       "measures": {
         "catalog": {
-          "build": 118.4,
+          "build": 105.4,
           "exchanges": 1071,
           "targets": 357,
           "added": 0,
@@ -99,13 +101,14 @@
           "families": {
             "read": 106,
             "taste": 118,
-            "mise en situation": 295,
+            "mise en situation": 278,
             "report": 132,
             "recall": 4,
             "follow-up": 125,
+            "story": 16,
             "next action": 12,
             "debrief": 12,
-            "routine": 5,
+            "routine": 6,
             "description": 15
           },
           "served": 824,
@@ -114,7 +117,7 @@
           "offers": 7605
         },
         "inferred": {
-          "build": 100.3,
+          "build": 68.2,
           "exchanges": 1164,
           "targets": 388,
           "added": 31,
@@ -130,13 +133,14 @@
           "families": {
             "read": 118,
             "taste": 128,
-            "mise en situation": 281,
+            "mise en situation": 264,
             "report": 141,
             "recall": 4,
             "follow-up": 109,
+            "story": 16,
             "next action": 12,
             "debrief": 11,
-            "routine": 5,
+            "routine": 6,
             "description": 15
           },
           "served": 824,
@@ -145,7 +149,7 @@
           "offers": 7761
         },
         "missing": {
-          "build": 49.2,
+          "build": 32.1,
           "exchanges": 0,
           "targets": 0,
           "added": 0,
@@ -167,11 +171,11 @@
       "stage": 51,
       "total": 2182,
       "new": 1358,
-      "ms": 1695.3,
-      "memoryMiB": 244,
+      "ms": 1604.5,
+      "memoryMiB": 239,
       "measures": {
         "catalog": {
-          "build": 224.9,
+          "build": 230.9,
           "exchanges": 2862,
           "targets": 954,
           "added": 0,
@@ -181,14 +185,15 @@
           "families": {
             "read": 293,
             "taste": 333,
-            "mise en situation": 748,
+            "mise en situation": 660,
             "report": 327,
             "recall": 6,
             "follow-up": 348,
+            "story": 87,
             "next action": 52,
             "debrief": 18,
             "gap": 4,
-            "routine": 17,
+            "routine": 18,
             "description": 36
           },
           "served": 2182,
@@ -197,7 +202,7 @@
           "offers": 15412
         },
         "inferred": {
-          "build": 185.8,
+          "build": 177.4,
           "exchanges": 3111,
           "targets": 1037,
           "added": 83,
@@ -213,14 +218,15 @@
           "families": {
             "read": 322,
             "taste": 365,
-            "mise en situation": 715,
+            "mise en situation": 627,
             "report": 349,
             "recall": 6,
             "follow-up": 299,
+            "story": 87,
             "next action": 52,
             "debrief": 17,
             "gap": 4,
-            "routine": 17,
+            "routine": 18,
             "description": 36
           },
           "served": 2182,
@@ -229,7 +235,7 @@
           "offers": 15828
         },
         "missing": {
-          "build": 197.7,
+          "build": 123.8,
           "exchanges": 0,
           "targets": 0,
           "added": 0,
@@ -252,11 +258,11 @@
       "stage": 57,
       "total": 2324,
       "new": 142,
-      "ms": 1798.3,
-      "memoryMiB": 245,
+      "ms": 1486.5,
+      "memoryMiB": 243,
       "measures": {
         "catalog": {
-          "build": 252.6,
+          "build": 318.9,
           "exchanges": 3018,
           "targets": 1006,
           "added": 0,
@@ -266,14 +272,15 @@
           "families": {
             "read": 312,
             "taste": 350,
-            "mise en situation": 800,
+            "mise en situation": 712,
             "report": 343,
             "recall": 7,
             "follow-up": 367,
+            "story": 87,
             "next action": 59,
             "debrief": 23,
             "gap": 4,
-            "routine": 18,
+            "routine": 19,
             "description": 41
           },
           "served": 2324,
@@ -282,7 +289,7 @@
           "offers": 16149
         },
         "inferred": {
-          "build": 240.7,
+          "build": 169.6,
           "exchanges": 3309,
           "targets": 1103,
           "added": 97,
@@ -298,14 +305,15 @@
           "families": {
             "read": 347,
             "taste": 387,
-            "mise en situation": 759,
+            "mise en situation": 671,
             "report": 368,
             "recall": 7,
             "follow-up": 312,
+            "story": 87,
             "next action": 59,
             "debrief": 22,
             "gap": 4,
-            "routine": 18,
+            "routine": 19,
             "description": 41
           },
           "served": 2324,
@@ -314,7 +322,7 @@
           "offers": 16635
         },
         "missing": {
-          "build": 169.7,
+          "build": 86.3,
           "exchanges": 0,
           "targets": 0,
           "added": 0,
@@ -337,11 +345,11 @@
       "stage": 63,
       "total": 2520,
       "new": 196,
-      "ms": 1572.1,
-      "memoryMiB": 252,
+      "ms": 1641.8,
+      "memoryMiB": 251,
       "measures": {
         "catalog": {
-          "build": 258.2,
+          "build": 301.8,
           "exchanges": 3291,
           "targets": 1097,
           "added": 0,
@@ -351,14 +359,15 @@
           "families": {
             "read": 342,
             "taste": 382,
-            "mise en situation": 882,
+            "mise en situation": 794,
             "report": 372,
             "recall": 7,
             "follow-up": 374,
+            "story": 87,
             "next action": 65,
             "debrief": 23,
             "gap": 9,
-            "routine": 20,
+            "routine": 21,
             "description": 44
           },
           "served": 2520,
@@ -367,7 +376,7 @@
           "offers": 17218
         },
         "inferred": {
-          "build": 193.4,
+          "build": 176.6,
           "exchanges": 3594,
           "targets": 1198,
           "added": 101,
@@ -383,14 +392,15 @@
           "families": {
             "read": 378,
             "taste": 420,
-            "mise en situation": 840,
+            "mise en situation": 752,
             "report": 399,
             "recall": 7,
             "follow-up": 318,
+            "story": 87,
             "next action": 64,
             "debrief": 22,
             "gap": 8,
-            "routine": 20,
+            "routine": 21,
             "description": 44
           },
           "served": 2520,
@@ -399,7 +409,7 @@
           "offers": 17724
         },
         "missing": {
-          "build": 123,
+          "build": 137.3,
           "exchanges": 0,
           "targets": 0,
           "added": 0,
@@ -420,39 +430,39 @@
     }
   ],
   "times": {
-    "fixed-identity": 1.099,
-    "pinned": 0.193,
-    "blind": 0.266,
-    "catalog-5": 0.142,
-    "cost-5": 0.447,
-    "catalog-20": 0.257,
-    "cost-20": 0.89,
-    "catalog-51": 0.143,
-    "cost-51": 1.935,
-    "transfer-51": 0.467,
-    "catalog-57": 0.16,
-    "cost-57": 2.1,
-    "transfer-57": 0.513,
-    "catalog-63": 0.267,
-    "cost-63": 1.811,
-    "transfer-63": 0.536,
-    "history": 0.602,
-    "depth": 0.263,
-    "unseen": 2.977,
-    "crosscheck": 0.985,
-    "unseen-inferred": 3.169,
-    "actions": 0.232,
-    "topics": 6.118,
-    "short-and-late": 2.307,
-    "start": 0.517,
-    "restore": 0.432,
-    "original": 8.765,
-    "app": 2.172,
-    "main": 16.57,
-    "challenge": 13.604,
-    "stress": 3.777,
-    "connected": 4.456,
-    "live": 1.207
+    "fixed-identity": 0.981,
+    "pinned": 0.203,
+    "blind": 0.255,
+    "catalog-5": 0.122,
+    "cost-5": 0.535,
+    "catalog-20": 0.15,
+    "cost-20": 0.735,
+    "catalog-51": 0.177,
+    "cost-51": 1.878,
+    "transfer-51": 0.519,
+    "catalog-57": 0.171,
+    "cost-57": 1.738,
+    "transfer-57": 0.498,
+    "catalog-63": 0.127,
+    "cost-63": 1.851,
+    "transfer-63": 0.476,
+    "history": 0.535,
+    "depth": 0.261,
+    "unseen": 2.523,
+    "crosscheck": 0.904,
+    "unseen-inferred": 2.719,
+    "actions": 0.227,
+    "topics": 6.165,
+    "short-and-late": 2.573,
+    "start": 0.428,
+    "restore": 0.517,
+    "original": 7.318,
+    "app": 2.029,
+    "main": 15.936,
+    "challenge": 14.059,
+    "stress": 2.456,
+    "connected": 4.084,
+    "live": 0.873
   },
   "sources": {
     "blind.json": "9750c270e26024f825a7f7e20905f30503520d6b0704e92d489a64c27bb24654",
@@ -464,7 +474,7 @@
     "bridge.mjs": "9cededc6053085bad09bed4561fe936b00386e996baa7ee8a41a984c1aa73f9d",
     "play.mjs": "6956e7436abf516db0fbbb6952c1be7dead9d99f3a1534b0fa289e281f9da560",
     "tutor.mjs": "dc2822bb9c25544675605d87d7d2f8afe369cb357cc50305504fecb715f06f7e",
-    "enrich.mjs": "225417a63d0106b608921233396bf7b338db27eb87b44b64637c77cc35c7579a",
+    "enrich.mjs": "4583809f8372ed9bb91ec486f6d6eac89a66e70f4ae28cf07c5dd9e7b78db735",
     "unseen.mjs": "3b0128cd4280f48678ccf9fd6dec78043591564920239e8543d31e9662248ea8",
     "frozen.json": "e99d9fa723d89f2b2901ac31cadedc505e0ecb820b30263cf47e5c6982989ff1",
     "expansion.mjs": "9b0fff56dd9ed4b2e521af0895623dbcda05734841dd8ddca002ffb4f2c31ed6",

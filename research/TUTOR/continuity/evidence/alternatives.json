@@ -1,0 +1,50 @@
+[
+  {
+    "key": "[\"situar en el mapa\",\"situer sur la carte\"]",
+    "reply": "¿Puedes situar la ciudad de Cali en el mapa?",
+    "automatic": "unknown",
+    "followup": "situer sur la carte",
+    "conditionalMark": "independent",
+    "conditionalHits": 1
+  },
+  {
+    "key": "[\"tomar la medicina\",\"prendre le médicament\"]",
+    "reply": "¿A qué hora tienes que tomar tu medicamento?",
+    "automatic": "unknown",
+    "followup": "prendre le médicament",
+    "conditionalMark": "bypassed",
+    "conditionalHits": 0
+  },
+  {
+    "key": "[\"mirar\",\"regarder\"]",
+    "reply": "Miro la carta.",
+    "automatic": "unknown",
+    "followup": "regarder",
+    "conditionalMark": "independent",
+    "conditionalHits": 1
+  },
+  {
+    "key": "[\"traer\",\"apporter ici, vers moi\"]",
+    "reply": "Llevo la cuenta.",
+    "automatic": "unknown",
+    "followup": "apporter ici, vers moi",
+    "conditionalMark": "probe",
+    "conditionalHits": 0
+  },
+  {
+    "key": "[\"bajar\",\"descendre\"]",
+    "reply": "Me bajo del bus.",
+    "automatic": "unknown",
+    "followup": "descendre",
+    "conditionalMark": "independent",
+    "conditionalHits": 1
+  },
+  {
+    "key": "[\"entrar\",\"entrer\"]",
+    "reply": "Entro en el gimnasio.",
+    "automatic": "unknown",
+    "followup": "entrer",
+    "conditionalMark": "independent",
+    "conditionalHits": 1
+  }
+]
