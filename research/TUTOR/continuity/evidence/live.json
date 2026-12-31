@@ -1,0 +1,92 @@
+{
+  "stream": {
+    "events": 38,
+    "credits": 154,
+    "blocked": 1
+  },
+  "reference": {
+    "requests": 71,
+    "skipped": 0,
+    "drafts": 0,
+    "recognized": 71,
+    "credit": 447,
+    "inferredLexicalCredit": 0,
+    "noisy": 0,
+    "missing": 0,
+    "unsafe": 0,
+    "disputed": 0,
+    "delayed": 0,
+    "changed": 0
+  },
+  "discovered": {
+    "requests": 1304,
+    "skipped": 2,
+    "drafts": 825,
+    "recognized": 1302,
+    "credit": 8008,
+    "inferredLexicalCredit": 0,
+    "noisy": 0,
+    "missing": 0,
+    "unsafe": 0,
+    "disputed": 0,
+    "delayed": 168,
+    "changed": 168
+  },
+  "open": {
+    "mission": {
+      "goal": "desire",
+      "context": "weekend"
+    },
+    "invitation": "¿Qué te gustaría hacer el fin de semana?",
+    "examples": [
+      {
+        "answer": "Tengo ganas de bailar mañana.",
+        "message": "met",
+        "follow": "¿Cuándo te gustaría hacerlo?",
+        "referent": "[\"bailar\",\"danser\"]",
+        "credit": [
+          "desire"
+        ],
+        "travel": [
+          "desire"
+        ],
+        "followup": "unit/[\"bailar\",\"danser\"]"
+      },
+      {
+        "answer": "Tengo ganas de nadar esta noche.",
+        "message": "met",
+        "follow": "¿Cuándo te gustaría hacerlo?",
+        "referent": "[\"nadar\",\"nager\"]",
+        "credit": [
+          "desire"
+        ],
+        "travel": [
+          "desire"
+        ],
+        "followup": "unit/[\"nadar\",\"nager\"]"
+      },
+      {
+        "answer": "Tengo ganas de viajar mañana.",
+        "message": "met",
+        "follow": "¿Cuándo te gustaría hacerlo?",
+        "referent": "[\"viajar\",\"voyager\"]",
+        "credit": [
+          "desire"
+        ],
+        "travel": [
+          "desire"
+        ],
+        "followup": "unit/[\"viajar\",\"voyager\"]"
+      },
+      {
+        "answer": "Quiero descansar.",
+        "message": "met",
+        "follow": "¿Cuándo te gustaría hacerlo?",
+        "referent": "[\"descansar\",\"se reposer\"]",
+        "credit": [],
+        "travel": [],
+        "followup": "unit/desire"
+      }
+    ]
+  }
+}

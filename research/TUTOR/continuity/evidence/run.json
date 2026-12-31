@@ -1,0 +1,481 @@
+{
+  "seconds": 79.4,
+  "sessions": 126,
+  "fsrs": true,
+  "scale": [
+    {
+      "stage": 5,
+      "total": 231,
+      "new": 231,
+      "ms": 239.3,
+      "memoryMiB": 95,
+      "measures": {
+        "catalog": {
+          "build": 52.9,
+          "exchanges": 303,
+          "targets": 101,
+          "added": 0,
+          "loss": 0,
+          "extras": [],
+          "contexts": 228,
+          "families": {
+            "read": 29,
+            "taste": 38,
+            "mise en situation": 68,
+            "report": 33,
+            "recall": 3,
+            "follow-up": 55,
+            "next action": 3,
+            "debrief": 2
+          },
+          "served": 231,
+          "traveled": 228,
+          "linked": 32,
+          "offers": 4055
+        },
+        "inferred": {
+          "build": 31.8,
+          "exchanges": 348,
+          "targets": 116,
+          "added": 15,
+          "loss": 0,
+          "extras": [
+            "cafe.efectivo",
+            "cafe.tarjeta",
+            "[\"el dos de mayo\",\"le deux mai\"]",
+            "[\"la mitad del recorrido\",\"la moitié du parcours\"]",
+            "[\"los domingos\",\"le dimanche\"]"
+          ],
+          "contexts": 228,
+          "families": {
+            "read": 37,
+            "taste": 42,
+            "mise en situation": 63,
+            "report": 36,
+            "recall": 3,
+            "follow-up": 45,
+            "next action": 3,
+            "debrief": 2
+          },
+          "served": 231,
+          "traveled": 228,
+          "linked": 32,
+          "offers": 4130
+        },
+        "missing": {
+          "build": 16.6,
+          "exchanges": 0,
+          "targets": 0,
+          "added": 0,
+          "loss": 101,
+          "extras": [],
+          "contexts": 228,
+          "families": {
+            "mise en situation": 228,
+            "recall": 3
+          },
+          "served": 231,
+          "traveled": 228,
+          "linked": 0,
+          "offers": 3555
+        }
+      }
+    },
+    {
+      "stage": 20,
+      "total": 824,
+      "new": 593,
+      "ms": 694.4,
+      "memoryMiB": 124,
+      "measures": {
+        "catalog": {
+          "build": 118.4,
+          "exchanges": 1071,
+          "targets": 357,
+          "added": 0,
+          "loss": 0,
+          "extras": [],
+          "contexts": 820,
+          "families": {
+            "read": 106,
+            "taste": 118,
+            "mise en situation": 295,
+            "report": 132,
+            "recall": 4,
+            "follow-up": 125,
+            "next action": 12,
+            "debrief": 12,
+            "routine": 5,
+            "description": 15
+          },
+          "served": 824,
+          "traveled": 820,
+          "linked": 173,
+          "offers": 7605
+        },
+        "inferred": {
+          "build": 100.3,
+          "exchanges": 1164,
+          "targets": 388,
+          "added": 31,
+          "loss": 0,
+          "extras": [
+            "cafe.efectivo",
+            "cafe.tarjeta",
+            "[\"el dos de mayo\",\"le deux mai\"]",
+            "[\"la mitad del recorrido\",\"la moitié du parcours\"]",
+            "[\"los domingos\",\"le dimanche\"]"
+          ],
+          "contexts": 820,
+          "families": {
+            "read": 118,
+            "taste": 128,
+            "mise en situation": 281,
+            "report": 141,
+            "recall": 4,
+            "follow-up": 109,
+            "next action": 12,
+            "debrief": 11,
+            "routine": 5,
+            "description": 15
+          },
+          "served": 824,
+          "traveled": 820,
+          "linked": 173,
+          "offers": 7761
+        },
+        "missing": {
+          "build": 49.2,
+          "exchanges": 0,
+          "targets": 0,
+          "added": 0,
+          "loss": 357,
+          "extras": [],
+          "contexts": 820,
+          "families": {
+            "mise en situation": 820,
+            "recall": 4
+          },
+          "served": 824,
+          "traveled": 820,
+          "linked": 0,
+          "offers": 5828
+        }
+      }
+    },
+    {
+      "stage": 51,
+      "total": 2182,
+      "new": 1358,
+      "ms": 1695.3,
+      "memoryMiB": 244,
+      "measures": {
+        "catalog": {
+          "build": 224.9,
+          "exchanges": 2862,
+          "targets": 954,
+          "added": 0,
+          "loss": 0,
+          "extras": [],
+          "contexts": 2172,
+          "families": {
+            "read": 293,
+            "taste": 333,
+            "mise en situation": 748,
+            "report": 327,
+            "recall": 6,
+            "follow-up": 348,
+            "next action": 52,
+            "debrief": 18,
+            "gap": 4,
+            "routine": 17,
+            "description": 36
+          },
+          "served": 2182,
+          "traveled": 2172,
+          "linked": 688,
+          "offers": 15412
+        },
+        "inferred": {
+          "build": 185.8,
+          "exchanges": 3111,
+          "targets": 1037,
+          "added": 83,
+          "loss": 0,
+          "extras": [
+            "cafe.efectivo",
+            "cafe.tarjeta",
+            "[\"el dos de mayo\",\"le deux mai\"]",
+            "[\"la mitad del recorrido\",\"la moitié du parcours\"]",
+            "[\"los domingos\",\"le dimanche\"]"
+          ],
+          "contexts": 2172,
+          "families": {
+            "read": 322,
+            "taste": 365,
+            "mise en situation": 715,
+            "report": 349,
+            "recall": 6,
+            "follow-up": 299,
+            "next action": 52,
+            "debrief": 17,
+            "gap": 4,
+            "routine": 17,
+            "description": 36
+          },
+          "served": 2182,
+          "traveled": 2172,
+          "linked": 688,
+          "offers": 15828
+        },
+        "missing": {
+          "build": 197.7,
+          "exchanges": 0,
+          "targets": 0,
+          "added": 0,
+          "loss": 954,
+          "extras": [],
+          "contexts": 2171,
+          "families": {
+            "mise en situation": 2171,
+            "recall": 6,
+            "gap": 5
+          },
+          "served": 2182,
+          "traveled": 2171,
+          "linked": 0,
+          "offers": 10654
+        }
+      }
+    },
+    {
+      "stage": 57,
+      "total": 2324,
+      "new": 142,
+      "ms": 1798.3,
+      "memoryMiB": 245,
+      "measures": {
+        "catalog": {
+          "build": 252.6,
+          "exchanges": 3018,
+          "targets": 1006,
+          "added": 0,
+          "loss": 0,
+          "extras": [],
+          "contexts": 2313,
+          "families": {
+            "read": 312,
+            "taste": 350,
+            "mise en situation": 800,
+            "report": 343,
+            "recall": 7,
+            "follow-up": 367,
+            "next action": 59,
+            "debrief": 23,
+            "gap": 4,
+            "routine": 18,
+            "description": 41
+          },
+          "served": 2324,
+          "traveled": 2313,
+          "linked": 754,
+          "offers": 16149
+        },
+        "inferred": {
+          "build": 240.7,
+          "exchanges": 3309,
+          "targets": 1103,
+          "added": 97,
+          "loss": 0,
+          "extras": [
+            "cafe.efectivo",
+            "cafe.tarjeta",
+            "[\"el dos de mayo\",\"le deux mai\"]",
+            "[\"la mitad del recorrido\",\"la moitié du parcours\"]",
+            "[\"los domingos\",\"le dimanche\"]"
+          ],
+          "contexts": 2313,
+          "families": {
+            "read": 347,
+            "taste": 387,
+            "mise en situation": 759,
+            "report": 368,
+            "recall": 7,
+            "follow-up": 312,
+            "next action": 59,
+            "debrief": 22,
+            "gap": 4,
+            "routine": 18,
+            "description": 41
+          },
+          "served": 2324,
+          "traveled": 2313,
+          "linked": 754,
+          "offers": 16635
+        },
+        "missing": {
+          "build": 169.7,
+          "exchanges": 0,
+          "targets": 0,
+          "added": 0,
+          "loss": 1006,
+          "extras": [],
+          "contexts": 2311,
+          "families": {
+            "mise en situation": 2311,
+            "recall": 8,
+            "gap": 5
+          },
+          "served": 2324,
+          "traveled": 2311,
+          "linked": 0,
+          "offers": 11132
+        }
+      }
+    },
+    {
+      "stage": 63,
+      "total": 2520,
+      "new": 196,
+      "ms": 1572.1,
+      "memoryMiB": 252,
+      "measures": {
+        "catalog": {
+          "build": 258.2,
+          "exchanges": 3291,
+          "targets": 1097,
+          "added": 0,
+          "loss": 0,
+          "extras": [],
+          "contexts": 2504,
+          "families": {
+            "read": 342,
+            "taste": 382,
+            "mise en situation": 882,
+            "report": 372,
+            "recall": 7,
+            "follow-up": 374,
+            "next action": 65,
+            "debrief": 23,
+            "gap": 9,
+            "routine": 20,
+            "description": 44
+          },
+          "served": 2520,
+          "traveled": 2504,
+          "linked": 854,
+          "offers": 17218
+        },
+        "inferred": {
+          "build": 193.4,
+          "exchanges": 3594,
+          "targets": 1198,
+          "added": 101,
+          "loss": 0,
+          "extras": [
+            "cafe.efectivo",
+            "cafe.tarjeta",
+            "[\"el dos de mayo\",\"le deux mai\"]",
+            "[\"la mitad del recorrido\",\"la moitié du parcours\"]",
+            "[\"los domingos\",\"le dimanche\"]"
+          ],
+          "contexts": 2505,
+          "families": {
+            "read": 378,
+            "taste": 420,
+            "mise en situation": 840,
+            "report": 399,
+            "recall": 7,
+            "follow-up": 318,
+            "next action": 64,
+            "debrief": 22,
+            "gap": 8,
+            "routine": 20,
+            "description": 44
+          },
+          "served": 2520,
+          "traveled": 2505,
+          "linked": 854,
+          "offers": 17724
+        },
+        "missing": {
+          "build": 123,
+          "exchanges": 0,
+          "targets": 0,
+          "added": 0,
+          "loss": 1097,
+          "extras": [],
+          "contexts": 2499,
+          "families": {
+            "mise en situation": 2499,
+            "recall": 8,
+            "gap": 13
+          },
+          "served": 2520,
+          "traveled": 2499,
+          "linked": 0,
+          "offers": 11746
+        }
+      }
+    }
+  ],
+  "times": {
+    "fixed-identity": 1.099,
+    "pinned": 0.193,
+    "blind": 0.266,
+    "catalog-5": 0.142,
+    "cost-5": 0.447,
+    "catalog-20": 0.257,
+    "cost-20": 0.89,
+    "catalog-51": 0.143,
+    "cost-51": 1.935,
+    "transfer-51": 0.467,
+    "catalog-57": 0.16,
+    "cost-57": 2.1,
+    "transfer-57": 0.513,
+    "catalog-63": 0.267,
+    "cost-63": 1.811,
+    "transfer-63": 0.536,
+    "history": 0.602,
+    "depth": 0.263,
+    "unseen": 2.977,
+    "crosscheck": 0.985,
+    "unseen-inferred": 3.169,
+    "actions": 0.232,
+    "topics": 6.118,
+    "short-and-late": 2.307,
+    "start": 0.517,
+    "restore": 0.432,
+    "original": 8.765,
+    "app": 2.172,
+    "main": 16.57,
+    "challenge": 13.604,
+    "stress": 3.777,
+    "connected": 4.456,
+    "live": 1.207
+  },
+  "sources": {
+    "blind.json": "9750c270e26024f825a7f7e20905f30503520d6b0704e92d489a64c27bb24654",
+    "check.mjs": "1fa32995c3714135a60e38d81298c5db2d0286b9f62d52fbeed029c25461865b",
+    "learner.mjs": "e87d7e4b49b5c260138a91dc6f7e1488e2705e76d43b004e1b32d9460110087d",
+    "comparators.mjs": "ce2b92d7feef64ad4e64c25d991d968cb0cd3382698cb3d46549081b3a21547b",
+    "actions.mjs": "5d46f0c025d27e10a87681e01d6f1a338e28115bf8b85bf5dfc7e25d3bfb60ed",
+    "pinned.mjs": "f72f1acbd7556687b7ef6ce894e897df340c07c97faa4a636b544e652e03cd0d",
+    "bridge.mjs": "9cededc6053085bad09bed4561fe936b00386e996baa7ee8a41a984c1aa73f9d",
+    "play.mjs": "6956e7436abf516db0fbbb6952c1be7dead9d99f3a1534b0fa289e281f9da560",
+    "tutor.mjs": "dc2822bb9c25544675605d87d7d2f8afe369cb357cc50305504fecb715f06f7e",
+    "enrich.mjs": "225417a63d0106b608921233396bf7b338db27eb87b44b64637c77cc35c7579a",
+    "unseen.mjs": "3b0128cd4280f48678ccf9fd6dec78043591564920239e8543d31e9662248ea8",
+    "frozen.json": "e99d9fa723d89f2b2901ac31cadedc505e0ecb820b30263cf47e5c6982989ff1",
+    "expansion.mjs": "9b0fff56dd9ed4b2e521af0895623dbcda05734841dd8ddca002ffb4f2c31ed6",
+    "crosscheck.py": "a71e5101581f3b4a1f2419c9269e7016aeca6684929b45fd754a990eb87e52ef",
+    "live.mjs": "fc18e77619146f1c276d0b2c534717cf89ce22a46e44cceea20005e69b461912",
+    "topics.mjs": "303ed3e450cf6d4ba3374846f4b3ea4501b8fdf0a775eb163d00daebe5c60f1c",
+    "bank.mjs": "9a1fe991ad8644574138d99835281e00172c248ef4607fda176a7137e5e56f07",
+    "attacks.mjs": "e8a4216886554a66eaf9018417f9fa7a9f3fe1005b56d876c5b061cdea111f29",
+    "months.mjs": "3ca0e96f91487539ef5d94be297508de7ff60befd03dd247c1950f87e4b76ee3",
+    "replay.py": "14fc9f3898e2e84f86d7829721b610a1e0da8a014e90f81f8e8e8b5dd1fe874e",
+    "freeze.py": "df3408865f975a6cb9047347ec2c453f211e686b83c010834e73c7a45dfde234",
+    "challenge.mjs": "182d80e61767fa5bb0527e99c4de33e04a17f9b91d9f947b77a33e811d66320b"
+  }
+}
