@@ -16,6 +16,8 @@ fetch(){
 base=https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora
 fetch wordnet.zip "$base/wordnet.zip" cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59
 fetch omw-1.4.zip "$base/omw-1.4.zip" 3b941e664852f3297b6040236626065796a2aaf7d7f9eec8779a3beaa1096c2d
+fetch fr.tsv https://www.lexique.org/databases/Lexique383/Lexique383.tsv 637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b
+if [[ ${REUSE_LIGHT:-0} == 1 ]]; then exit 0; fi
 fetch es-fr.zip https://object.pouta.csc.fi/OPUS-Tatoeba/v2023-04-12/moses/es-fr.txt.zip 4c0f6b7d034ba37dce35b34bc1e81ade975accbddc7ea17d77dceb9da061e95e
 base=https://huggingface.co/Xenova/paraphrase-multilingual-MiniLM-L12-v2/resolve/2c4055b12046f11709e9df2c122e59ffbdc2f900
 fetch tokenizer.json "$base/tokenizer.json" b60b6b43406a48bf3638526314f3d232d97058bc93472ff2de930d43686fa441
@@ -33,7 +35,6 @@ if [[ ${REUSE_LM:-0} == 1 ]]; then
         touch env/lm-ready
     fi
 fi
-fetch fr.tsv https://www.lexique.org/databases/Lexique383/Lexique383.tsv 637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b
 if [[ ${REUSE_NLI:-0} == 1 ]]; then
     base=https://huggingface.co/MoritzLaurer/mDeBERTa-v3-base-mnli-xnli/resolve/8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c
     fetch nli.json "$base/tokenizer.json" 3aca3ce69a0a35aeb144a52c4f1d41c4246b8785f8f398315cc8fb6b24057810

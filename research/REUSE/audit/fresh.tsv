@@ -1,0 +1,90 @@
+n	el refugio de montaña	le refuge de montagne	noun	4	plausible
+n	el sendero señalizado	le sentier balisé	noun	4	plausible
+n	la brújula	la boussole	noun	0	abstain
+n	el plano del refugio	le plan du refuge	noun	4	plausible
+n	el parte meteorológico	le bulletin météo	noun	0	abstain
+n	la linterna frontal	la lampe frontale	noun	0	abstain
+n	los guantes de lana	les gants en laine	noun	4	plausible
+n	la manta térmica	la couverture de survie	noun	0	abstain
+n	el saco de dormir	le sac de couchage	noun	2	plausible
+n	la mochila impermeable	le sac à dos étanche	noun	2	plausible
+n	el cortavientos	le coupe-vent	noun	0	abstain
+n	los bastones de senderismo	les bâtons de randonnée	noun	0	abstain
+n	las botas de montaña	les chaussures de randonnée	noun	4	plausible
+n	el casco de escalada	le casque d’escalade	noun	4	odd
+n	la barrita de cereales	la barre de céréales	noun	2	plausible
+n	el chocolate caliente	le chocolat chaud	noun	2	plausible
+n	la sopa de cebolla	la soupe à l’oignon	noun	2	plausible
+n	la botella de agua	la bouteille d’eau	noun	2	plausible
+n	la botella vacía	la bouteille vide	noun	2	plausible
+n	el agua no potable	l’eau non potable	noun	2	sense
+n	la seta venenosa	le champignon vénéneux	noun	2	sense
+n	la seta comestible	le champignon comestible	noun	0	abstain
+n	el guía de montaña	le guide de montagne	noun	4	grammar
+n	la guarda forestal	la garde forestière	noun	2	plausible
+n	el tobillo izquierdo	la cheville gauche	noun	2	plausible
+n	los dedos de los pies	les orteils	noun	2	plausible
+n	el teleférico	le téléphérique	noun	0	abstain
+n	el billete de tren	le billet de train	noun	4	plausible
+n	el tren de juguete	le train miniature	noun	0	abstain
+n	la estación de esquí	la station de ski	noun	4	plausible
+n	la estación del año	la saison	noun	4	sense
+n	el pico	le sommet	noun	0	abstain
+n	el pico	la pioche	noun	2	plausible
+n	el pico	le bec	noun	0	abstain
+n	la tienda de campaña	la tente	noun	4	odd
+n	la tienda de deportes	le magasin de sport	noun	4	plausible
+n	la fuente de agua potable	la fontaine d’eau potable	noun	0	abstain
+n	la fuente de información	la source d’information	noun	2	plausible
+n	verde	vert	modifier	0	modifier
+n	rojo	rouge	modifier	0	modifier
+n	pesado	lourd	modifier	0	modifier
+n	pequeño	petit	modifier	0	modifier
+n	la cumbre	le sommet	noun	0	abstain
+n	el río helado	la rivière gelée	noun	4	plausible
+n	la tarjeta de embarque	la carte d’embarquement	noun	4	plausible
+n	la cámara de fotos	l’appareil photo	noun	0	abstain
+n	la cámara de aire	la chambre à air	noun	0	abstain
+n	el anorak	l’anorak	noun	4	plausible
+b	bosque	forêt	noun	4	plausible
+b	cascada	cascade	noun	4	plausible
+b	cantimplora	gourde	noun	0	abstain
+b	sombrero	chapeau	noun	4	odd
+b	miel	miel	noun	2	plausible
+b	queso	fromage	noun	2	plausible
+b	limonada	citronnade	noun	0	abstain
+b	autobús	autobus	noun	0	abstain
+b	hombro	épaule	noun	2	plausible
+b	tobillos	chevilles	noun	0	abstain
+b	guardabosques	garde forestier	noun	0	abstain
+b	calcetines	chaussettes	noun	0	abstain
+a	subir a la cumbre	monter au sommet	action	2	plausible
+a	bajar por el sendero	descendre par le sentier	action	2	plausible
+a	montar la tienda	monter la tente	action	2	plausible
+a	hacer una pausa	faire une pause	action	2	plausible
+a	hacer viento	faire du vent	action	0	abstain
+a	nevar	neiger	action	0	abstain
+a	tener vértigo	avoir le vertige	action	2	odd
+a	dolerse de la rodilla	se plaindre du genou	action	0	abstain
+a	no perderse	ne pas se perdre	action	0	abstain
+a	echarse a correr	se mettre à courir	action	2	plausible
+a	parar para descansar	s’arrêter pour se reposer	action	2	plausible
+a	volver a ponerse los guantes	remettre ses gants	action	2	ownership
+a	aprender a orientarse	apprendre à s’orienter	action	2	plausible
+a	buscar dónde refugiarse	chercher où s’abriter	action	0	abstain
+a	quitarse la mochila	enlever son sac à dos	action	2	plausible
+a	seguir las señales	suivre les panneaux	action	2	plausible
+a	ponerse a salvo	se mettre à l’abri	action	2	odd
+a	quedarse sin agua	se retrouver sans eau	action	2	odd
+a	hacerse un esguince	se faire une entorse	action	2	odd
+a	acabar de llegar	venir d’arriver	action	2	sense
+a	hay que darse la vuelta	il faut faire demi-tour	reply	0	abstain
+a	¡Socorro!	Au secours !	reply	0	abstain
+a	¿Falta mucho?	C’est encore loin ?	reply	0	abstain
+a	sí, claro	oui, bien sûr	reply	0	abstain
+a	perder el norte	perdre le nord	action	2	odd
+a	ir de excursión	partir en excursion	action	2	plausible
+a	estar de camino	être en route	action	2	plausible
+a	llamar al servicio de rescate	appeler les secours	action	2	odd
+a	encender una hoguera	allumer un feu de camp	action	2	plausible
+a	dormir al aire libre	dormir à la belle étoile	action	2	plausible
