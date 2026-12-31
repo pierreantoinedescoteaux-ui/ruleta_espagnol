@@ -2,6 +2,8 @@
 
 Build a pipeline that cheaply discovers reusable knowledge about Spanish words, meanings and situations across all 2,520 entries and 63 topics. Work backward from adding a new unit without hand-linking its vocabulary. Combine existing tools and data, prove the quality on untouched topics and measure the human work still required.
 
+**First decision.** What needs to be inferred just once for a new word to become useful in many contexts, and how can we keep errors and review work affordable? Before choosing technology or running comparison tests, write your answer and work backward from the learner outcome through the necessary capabilities, biggest cost and riskiest assumption. Make those predictions falsifiable. Then build, test and revise them.
+
 **Before starting, read [the depth and exit checks](../scale/DEPTH.md) and [your regression cases](regressions.json).** The earlier report is a starting point. Run `python3 -B research/scale/depth.py REUSE` before your final review.
 
 The hardest claim is useful new situational knowledge. Require a source or model to predict previously unobserved combinations for a new use case, then test a batch that breaks its favorite shortcut. Try a second mechanism and measure a hybrid. Compare against topic membership and lexical overlap. Excellent number spellings and verb splits are worth keeping, but leave the semantic goal open until it is tested at scale. Show how a generator uses actual results without per-item patching.
