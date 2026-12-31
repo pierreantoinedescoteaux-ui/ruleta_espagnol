@@ -80,7 +80,7 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
   function lesson(c,back){
     study([c],label(c),back);
   }
-  let selected=[preferred];
+  let selected=[next?.regular || preferred];
   function regularTools(back,card) {
     const area=node('div','regular-tools');
     const pick=node('select','regular-tense');
@@ -94,25 +94,33 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
     const actions=node('div','regular-actions');
     tests.append(node('summary',null,'Test de niveau'),
       node('p','test-note','Les 3 familles · 15 formes. Passe à la suite avec 14 bonnes réponses sans aide.'),actions);
+    const primary=!card && next?.regular;
+    const together=button(primary?'verb-continue':'play-regular','Pratiquer les 3 familles',()=>playRegular(selected));
+    const launch=card?button('play-regular selected-family','Pratiquer '+card.label,()=>playRegular(selected,card.id)):together;
+    const scope=node('span','selected-times');
+    launch.append(scope);
     function render(){
+      const cells=regular[0].cells.filter(c=>selected.includes(c.tense));
+      scope.textContent=cells.length<=2?cells.map(tenseName).join(' · '):cells.length+' temps';
+      // The accessible picker name retains the complete list of selections.
+      picker.button.textContent='Choisir les temps';
       actions.replaceChildren();
-      for(const tense of selected){
-        const cell=regular[0].cells.find(c=>c.tense===tense);
+      for(const cell of cells){
+        const {tense}=cell;
         const test=button('verb-assessment','Tester · '+tenseName(cell),()=>startRegular(tense,back,true));
         test.dataset.assess=tense;
         actions.append(test);
       }
     }
-    const together=button('play-regular','Pratiquer les 3 familles',()=>playRegular(selected));
     const extra=toolsFor(card?'Comparer et tester':'Tableau et test de niveau','regular-options');
+    area.append(launch,pick);
     if(card){
-      area.append(button('play-regular selected-family','Pratiquer '+card.label,()=>playRegular(selected,card.id)),pick);
       together.className='compare-regular';
       extra.append(together);
-    }else area.append(together,pick);
+    }
     extra.append(button('all-regular','Voir le tableau',()=>startRegular(selected,back)),tests);
     host.append(area,extra);
-    multiSelect(pick,selected,next=>{selected=next;render()},document,{direct:true,required:true});
+    const picker=multiSelect(pick,selected,next=>{selected=next;render()},document,{direct:true,required:true});
     render();
   }
   function tileGrid(cards,muted=false) {
@@ -169,7 +177,8 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
   }
   function home() {
     header('Verbes');
-    if(next){
+    if(next?.regular)regularTools(home);
+    else if(next){
       const resume=button('verb-continue',next.label,next.run);
       resume.append(node('span',null,next.detail));
       host.append(resume);
@@ -189,7 +198,7 @@ export function showWall(host,st,board,{title,study,compose,suggested,startRegul
       choices.append(b);
     }
     host.append(options,node('h3',null,'Verbes réguliers'),tileGrid(regular));
-    regularTools(home);
+    if(!next?.regular)regularTools(home);
     host.append(node('h3',null,'Verbes irréguliers'));
     if(active.length)host.append(tileGrid(active.slice(0,6)));
     if(active.length>6){

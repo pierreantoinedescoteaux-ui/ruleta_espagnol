@@ -7,7 +7,7 @@
 - Also inspect · app
 - Suggested checks · R227 R228 R229
 ## units
-- topic-art ← app, bilan, flow-controls, lexicon, map, path-ui, search-index, topic-view, topics, word-home, word-start
+- topic-art ← app, bilan, flow-controls, lexicon, map, path-ui, plan-calendar, search-index, topic-view, topics, word-home, word-start
 - topic-view ← free, topics, voyage
 - unit-path ← app, free, map, topic-view, word-home
 - Also inspect · coach-ui, index.html, journey-ui, rules, search, welcome

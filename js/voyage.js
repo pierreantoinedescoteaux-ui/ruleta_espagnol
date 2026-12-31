@@ -41,9 +41,9 @@ export function mountVoyage(st,save,lesson){
     }
     const n=countMarks(book);
     const fresh=book.fresh.filter(id=>scenes.some(s=>s.id===id)).length;
-    entry.querySelector('span').textContent=fresh?(fresh>1?fresh+' escales':'Nouvelle escale'):'Mon voyage';
+    entry.querySelector('span').textContent=fresh?(fresh>1?fresh+' escales':'Nouvelle escale'):'Mes décors';
     entry.classList.toggle('discovery',fresh>0);
-    entry.setAttribute('aria-label','Mon voyage · '+places[scene.id].title+' · '+n+' / '+scenes.length+
+    entry.setAttribute('aria-label','Mes décors · '+places[scene.id].title+' · '+n+' / '+scenes.length+
       ' tampons'+(fresh?' · Nouvelle escale':''));
     const size=book.earned.includes('mariposa') ? (n===scenes.length?3:n>=2?2:1) : 0;
     const light=book.earned.includes('luciernagas');
@@ -66,9 +66,9 @@ export function mountVoyage(st,save,lesson){
   function open(wanted){
     const book=st.album;
     const panel=add(document.body,'dialog','voyage');
-    panel.setAttribute('aria-label','Mon voyage');
+    panel.setAttribute('aria-label','Mes décors');
     const top=add(panel,'div','voyage-top');
-    add(top,'h2','','Mon voyage');
+    add(top,'h2','','Mes décors');
     const score=add(top,'span','voyage-total');
     button(top,'voyage-close','×',()=>{window.speechSynthesis?.cancel();panel.close()},'Fermer');
     panel.addEventListener('cancel',()=>window.speechSynthesis?.cancel());
@@ -169,7 +169,7 @@ export function mountVoyage(st,save,lesson){
           const eligible=cards.filter(c=>eligibleWord(st,c,'words'));
           if(!eligible.length)return openWordReview(st,save,cards.slice(0,4),place.task,null,back);
           openExpress(eligible.slice(0,Math.max(4,focus.total-focus.count)),'learn',st,save,
-            {title:place.task,back,finish:{label:'Mon voyage',run:back}});
+            {title:place.task,back,finish:{label:'Mes décors',run:back}});
         });
         else button(tools,'voyage-play','Continuer ma leçon',()=>{panel.close();lesson()});
       }else{

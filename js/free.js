@@ -431,7 +431,7 @@ export function openSimilar(group,st,save,back,nextGroup){
 export function openFree(id,st,save,initial='mix',customPack=null,resume=null) {
   const journey=resume?.journey;
   const linear=resume?.linear===true;
-  const remember=(mode,selection,guided)=>rememberTopic(st,pack,mode,selection,guided,linear);
+  const remember=(mode,selection,guided)=>!resume?.previewTier && rememberTopic(st,pack,mode,selection,guided,linear);
   const earned=()=>st.topicProgress?.[id]?.earned || 0;
   let shownMedal=earned(),exchanges=0;
   function celebrate(host){

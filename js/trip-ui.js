@@ -9,7 +9,7 @@ export function tripSummary(row){
   return row.credit+' / '+row.target+' étapes';
 }
 
-export function tripEditor(st,dialog,current,update,start){
+export function tripEditor(st,dialog,current,update,start,links){
   const root=dialog.querySelector('.trip');
   const plan=current?.type==='trip'?current:null;
   const get=sel=>root.querySelector(sel);
@@ -68,13 +68,14 @@ export function tripEditor(st,dialog,current,update,start){
     groups:selection().map(c=>c.group.id),
     notes:controls.filter(c=>c.note.value.trim()).map(c=>({id:c.group.id,text:c.note.value,checked:c.tick.checked}))
   },plan);
-  function render(value,row,dirty){
+  function render(value,row,dirty,agendaOnly){
     const test=get('.trip-test'), headline=get('strong'), caption=get('.trip-today p'), detail=get('small');
     const daily=get('.plan-day');
     get('.trip-date b').textContent=deadline.value?date(deadline.value):'';
-    daily.hidden=!row || dirty;
+    daily.hidden=!agendaOnly || !row || dirty;
     root.classList.toggle('scheduled',!daily.hidden);
-    if(!daily.hidden)drawDay(daily,st,value,row,start);
+    if(!daily.hidden)drawDay(daily,st,value,row,start,links);
+    else daily.replaceChildren();
     test.hidden=true;
     caption.textContent=detail.textContent='';
     get('.trip-scope summary').textContent='Sections · '+selection().length;
@@ -85,7 +86,7 @@ export function tripEditor(st,dialog,current,update,start){
       return;
     }
     const quota=Math.max(0,row.total-row.done);
-    const paused=!row.done && !row.queue.length && !row.finished;
+    const paused=!row.done && !row.queue.length && !row.finished && row.nextDue;
     const waiting=row.agenda?.info.items.some(x=>!x.done) && !quota;
     headline.textContent=row.finished?'Objectif atteint':paused?'Prochain rappel · '+date(row.nextDue):
       quota?'Aujourd’hui · '+quota+' séance'+(quota>1?'s':'')+' ≈ '+quota*value.minutes+' min':waiting?'Suite en attente':'Journée réussie';
@@ -94,7 +95,7 @@ export function tripEditor(st,dialog,current,update,start){
     detail.textContent=(!row.finished && row.readyBy>value.by?'Reporte au moins au '+date(row.readyBy)+' pour laisser le temps aux rappels. ':
       row.agenda?.late.length || row.balance<0?'Rythme ajusté sans retirer de défi. Tu peux changer la date. ':'')+
       (dirty && row.queue.length?'Suite · '+row.queue[0].title:'');
-    if(!dirty && !row.finished && row.exam.length){
+    if(agendaOnly && !dirty && !row.finished && row.exam.length){
       test.hidden=false;
       test.textContent='Mini-bilan · '+row.exam.length+' situation'+(row.exam.length>1?'s':'');
       test.onclick=()=>start(row.exam,true);

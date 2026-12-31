@@ -158,7 +158,8 @@ export function editVerbStart(host,board,{title,back,apply,interrupted,nextFor,t
       note.append(node('b','Acquis enregistrés'),button('Annuler',()=>{
         if(!apply(original))note.firstChild.textContent='Impossible d’annuler';
       }));
-      host.querySelector('.verb-continue').after(note);
+      const start=host.querySelector('.verb-continue');
+      (start.closest('.regular-tools') || start).after(note);
       if(!interrupted){
         const selected=[...regular].filter(([,cells])=>cells.some(c=>draft.has(c.id) && !c.familiar));
         if(selected.length){

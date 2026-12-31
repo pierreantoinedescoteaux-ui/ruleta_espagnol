@@ -1,13 +1,13 @@
 {
-  "app": "e96068e55b56a7c44797",
+  "app": "69182c5092eb8607b86b",
   "browser": "156.0.8078.79",
-  "revision": "2877573",
+  "revision": "1785213",
   "rows": [
     {
       "id": "412-new-first-visit",
       "profile": "new",
       "width": 412,
-      "digest": "7ea3361a2f8cd8a9c8b276737b8f35f2309f93ee272f2c3e4f3165436d63d856",
+      "digest": "d3966981b8702449a7f318c70d9db3bbdc1aafc50707cc1c0adcbb89e440e586",
       "taps": 0,
       "notes": [
         "Two first steps visible",
@@ -19,7 +19,7 @@
       "id": "412-new-trial",
       "profile": "new",
       "width": 412,
-      "digest": "e4f4db1ee757e0498aed24773f13a6bd00dadbc320faed8bba78f5b3736d7c80",
+      "digest": "86f600d35e6671b712df58d50f82727296947ff94b14c59309bf5743d0b4f4db",
       "taps": 1,
       "notes": [],
       "errors": []
@@ -28,7 +28,7 @@
       "id": "412-new-retry",
       "profile": "new",
       "width": 412,
-      "digest": "7c675d3d3c01f76c7590ce4c3a08719ba316e634b9e2ea5a8426209025b0cfd0",
+      "digest": "8ae4e8b0d27913626874baa528db0e93ee88f7d115077e2d59208e25ba1d4436",
       "taps": 2,
       "notes": [],
       "errors": []
@@ -55,16 +55,7 @@
       "id": "412-new-settings",
       "profile": "new",
       "width": 412,
-      "digest": "39de3278d152ae6d926dafb60b5ff5bcfc8f4530935662dcfc90cd9127c1638a",
-      "taps": 1,
-      "notes": [],
-      "errors": []
-    },
-    {
-      "id": "412-new-settings-files",
-      "profile": "new",
-      "width": 412,
-      "digest": "39de3278d152ae6d926dafb60b5ff5bcfc8f4530935662dcfc90cd9127c1638a",
+      "digest": "b726979de5b4d5566493606caf143bbb70600a685075a1b5f28fbfb973166d0d",
       "taps": 1,
       "notes": [],
       "errors": []
@@ -73,17 +64,28 @@
       "id": "412-new-guide-replay",
       "profile": "new",
       "width": 412,
-      "digest": "3c43829bf62c00267153f16918f810877a1eb8bcc3dced2c82f05e7e56ab3e42",
+      "digest": "6f6cdf210e2ad6507726973b7425719a857e46b13863b8a7e319175c90689e13",
       "taps": 2,
       "notes": [],
+      "errors": []
+    },
+    {
+      "id": "412-new-settings-files",
+      "profile": "new",
+      "width": 412,
+      "digest": "ed7101e57739a136f82c13fe072a443f2477e5bb3b9776bc43ec103567aa0de4",
+      "taps": 2,
+      "notes": [
+        "Many visible controls"
+      ],
       "errors": []
     },
     {
       "id": "412-new-account",
       "profile": "new",
       "width": 412,
-      "digest": "0d7113dced6b10a10bda39986fc2b6be5b4f6219230feeb1a4e5a1e6256966ed",
-      "taps": 4,
+      "digest": "ee88c94f05a02d4a785c492ce42855fb8859024f6a09c3c402667eb715417682",
+      "taps": 2,
       "notes": [
         "Sign-in shares the viewport with preferences"
       ],
@@ -93,20 +95,16 @@
       "id": "412-new-shared-link",
       "profile": "new",
       "width": 412,
-      "digest": "2eff463b5c81b174006459a813da1c7033ed2d826c4b6183842a0f1b5144974f",
+      "digest": "c1b4723add0059382914f2e49478ddcf526ed96ab085024918917243498b8a86",
       "taps": 0,
-      "notes": [
-        "Account entry lacks a visible page title",
-        "Sign-in shares the viewport with preferences",
-        "Long page"
-      ],
+      "notes": [],
       "errors": []
     },
     {
       "id": "412-new-local-start",
       "profile": "new",
       "width": 412,
-      "digest": "7ea3361a2f8cd8a9c8b276737b8f35f2309f93ee272f2c3e4f3165436d63d856",
+      "digest": "d3966981b8702449a7f318c70d9db3bbdc1aafc50707cc1c0adcbb89e440e586",
       "taps": 1,
       "notes": [
         "Two first steps visible",
@@ -118,7 +116,7 @@
       "id": "412-returning-home",
       "profile": "returning",
       "width": 412,
-      "digest": "c9fff4f5e9ebaecdba319f01f504a213d21db4c927c82434e88212392f901ff3",
+      "digest": "720d7450e47e810540940bd416c37b3f39e8e98e69e9c5854d39f38e5aa2e4f7",
       "taps": 0,
       "notes": [],
       "errors": []
@@ -136,7 +134,7 @@
       "id": "412-returning-today",
       "profile": "returning",
       "width": 412,
-      "digest": "fb986fd426b7854cfc5a5d52104e3d4c94e03165311ff0ef323a23e49008628a",
+      "digest": "d6e9e2f18e6e601c1af94f0d5432aaaa31fe6629d8ee592b12ab00940fab59dd",
       "taps": 1,
       "notes": [],
       "errors": []
@@ -145,11 +143,9 @@
       "id": "412-returning-calendar",
       "profile": "returning",
       "width": 412,
-      "digest": "842181da9050ceb4c41982749cb9f6d7d1031d173a99db49378a538aedea83e9",
+      "digest": "15c4464c88fd4c9d1614c7e13d022cb62eb1468bd0720a84f6509ee8f3804437",
       "taps": 2,
-      "notes": [
-        "Stacked dialogs"
-      ],
+      "notes": [],
       "errors": []
     },
     {
@@ -165,18 +161,16 @@
       "id": "412-returning-edit",
       "profile": "returning",
       "width": 412,
-      "digest": "786d296225afcccad3d73650ead9e8ea3fddbb3090f8777bae98b8ce78e9feef",
+      "digest": "97816d68dd2673e4b152346aab0af181f395001d1dce5b1a4dea03d69d8c1990",
       "taps": 2,
-      "notes": [
-        "Goal editing and scheduled work share the same screen"
-      ],
+      "notes": [],
       "errors": []
     },
     {
       "id": "412-returning-words",
       "profile": "returning",
       "width": 412,
-      "digest": "9032744b1bb3ba52b7afcd139f4909898f2a8a1abba96af5bab1e075bbcf5606",
+      "digest": "c1adaa1f41f2a2fd062bfabf696e59ebd0af59dd5e7f95ee5b3a72f82ede16c8",
       "taps": 1,
       "notes": [],
       "errors": []
@@ -194,7 +188,7 @@
       "id": "412-returning-choices",
       "profile": "returning",
       "width": 412,
-      "digest": "1257bb860ea465e6cd06b8e36f5f702ae24ab8237554a6cc02dc4e99325fb73c",
+      "digest": "c73ecf6ee1d205ef0f4328b2f625d27aee1642fd66f5bbbdface50a942a27296",
       "taps": 2,
       "notes": [
         "Many visible controls"
@@ -205,12 +199,10 @@
       "id": "412-returning-filtered-list",
       "profile": "returning",
       "width": 412,
-      "digest": "63d7c31bf47e5bda278483e049b09834cd82cf984e63d589c42356bbf98ecb8a",
+      "digest": "4cface7fb5969eaf2f647e9a0eb6517b990627fc70ce73f0d6deb09d178d9735",
       "taps": 3,
       "notes": [
-        "First word starts at 48% of screen height",
-        "Many visible controls",
-        "Long page"
+        "Many visible controls"
       ],
       "errors": []
     },
@@ -227,7 +219,7 @@
       "id": "412-returning-return",
       "profile": "returning",
       "width": 412,
-      "digest": "1da0f1d75a63de67859c0df045feb41e0b4b1ba699be999d0c71bea71f2021e3",
+      "digest": "21ef72ae22cec78f6a3589c2e67cb58b705afd1028890b4811bd6f021e439e73",
       "taps": 3,
       "notes": [],
       "errors": []
@@ -245,10 +237,9 @@
       "id": "412-returning-unit",
       "profile": "returning",
       "width": 412,
-      "digest": "3fff4cff92b9bbdaffc60cb4b293ccfe2cca8e8f58aee7be4a0adb5b57e701bd",
+      "digest": "034312d89ffab8a0ec3e9964f2972b44a06d3cf26fd204ca8518f38a051e99d7",
       "taps": 2,
       "notes": [
-        "All levels selected with a single-level start",
         "Many visible controls"
       ],
       "errors": []
@@ -257,10 +248,9 @@
       "id": "412-returning-custom",
       "profile": "returning",
       "width": 412,
-      "digest": "4112ac0351c1ffef209930f2bcb42458c199690c33ecc5cfbc768809ba02c23f",
+      "digest": "1e9fec8bebd6e1f38f56f718ad146f2ebac9b7bce5989692e633a527c71ec498",
       "taps": 3,
       "notes": [
-        "Competing yellow actions",
         "Stacked dialogs"
       ],
       "errors": []
@@ -278,7 +268,7 @@
       "id": "412-returning-preferences",
       "profile": "returning",
       "width": 412,
-      "digest": "f994a66f6a9404b099f88fb971bea0df27c81b14d3d13bc02f3944850f4229ae",
+      "digest": "c20d3b1c156ffa0f67afaaaad7f9e29a86db858a24e6c14eba80ddc5b1416dd6",
       "taps": 3,
       "notes": [],
       "errors": []
@@ -296,19 +286,16 @@
       "id": "412-intermediate-verbs",
       "profile": "intermediate",
       "width": 412,
-      "digest": "573b1873d1c8c3640d7bf1aaeaf3a74b780c0beb9ec3961e40faf891c1bbabe8",
+      "digest": "5741b4447802f7b98991516713287516d0b1d85cad4dd397eb3b117e5db4a048",
       "taps": 1,
-      "notes": [
-        "Two regular verb starts \u00b7 compare destinations",
-        "Many visible controls"
-      ],
+      "notes": [],
       "errors": []
     },
     {
       "id": "412-intermediate-tense",
       "profile": "intermediate",
       "width": 412,
-      "digest": "c5f1c78406a1ec63fd276c3b799548224f3d943e9b039d22d55e685e6555c3b0",
+      "digest": "4cd776ee4408f631907bb66efd1b4519d63c2b7e41ffb53717d4ba4929769d8b",
       "taps": 2,
       "notes": [
         "Many visible controls"
@@ -319,10 +306,9 @@
       "id": "412-intermediate-speak",
       "profile": "intermediate",
       "width": 412,
-      "digest": "d67e4ef6782006c1b0663e6be05123b61aefd81feef59703961e0bdfd6468229",
+      "digest": "47e87e2e177e5d08e90da9eff4e8348df49990bfd97918a8ed0a8068b182470b",
       "taps": 1,
       "notes": [
-        "Similar actions \u00b7 Poser des questions / Poser une question",
         "Many visible controls"
       ],
       "errors": []
@@ -331,10 +317,9 @@
       "id": "412-intermediate-situations",
       "profile": "intermediate",
       "width": 412,
-      "digest": "b2e1875bf6ae4533f3cfa6b377ef7685a4510aa0489f59aa76478530e75c2e98",
+      "digest": "2c52671e71a0158b44fd4adeb65810d8047f0b93b3d1169424b2e4182e900e4b",
       "taps": 2,
       "notes": [
-        "Check 44 px \u00b7 Caf\u00e9, Bus, Salsa",
         "Many visible controls"
       ],
       "errors": []
@@ -343,7 +328,7 @@
       "id": "412-intermediate-conversation",
       "profile": "intermediate",
       "width": 412,
-      "digest": "b371b66a9eec54f71bc650ee9f56ca76adab124e058dbc60fe52e8c3d707e5a2",
+      "digest": "efd59db938605bb49c48ed6a07cd193a00b349f547762113611717362cad70cd",
       "taps": 2,
       "notes": [
         "Stacked dialogs"
@@ -354,10 +339,10 @@
       "id": "412-intermediate-activities",
       "profile": "intermediate",
       "width": 412,
-      "digest": "c1234d6dd2bf30ec3842d22ba94f9296b6a4803c78b8cb89928f50fba88a3516",
+      "digest": "90a8f39b06fa3e44fcfac014358dad6058f505cc6b97b9617a09801c0e0a4a42",
       "taps": 1,
       "notes": [
-        "Multiple practice starts in the activities menu"
+        "Many visible controls"
       ],
       "errors": []
     },
@@ -365,7 +350,7 @@
       "id": "412-intermediate-rules",
       "profile": "intermediate",
       "width": 412,
-      "digest": "c5c8dc8dd4d47af3bde5a89db0ba4328eeca4d5712b39150a72fe4b5b844f594",
+      "digest": "e3bb2a1b2c499db1b41ea65de28d9c3bab85908c8319a3667926cc333d3aea0d",
       "taps": 2,
       "notes": [],
       "errors": []
@@ -374,7 +359,7 @@
       "id": "412-intermediate-grammar",
       "profile": "intermediate",
       "width": 412,
-      "digest": "88aaf2594a6116f4d49d9ca0dc85476c6e2d1919f0fba01349ed252ea33e0b36",
+      "digest": "6866ff2030a0ebb2d05401d87c67db68ba89007462a03fe55659fa2bc42e8f92",
       "taps": 3,
       "notes": [
         "Many visible controls",
@@ -386,18 +371,16 @@
       "id": "412-intermediate-challenge",
       "profile": "intermediate",
       "width": 412,
-      "digest": "81d7be56a572c7d7fe382a028fdda4b4db25dac907bdf50f32487dfba5c02b77",
-      "taps": 4,
-      "notes": [
-        "Route exceeds 3 taps"
-      ],
+      "digest": "039807fda7decb9bdc5a08b78996899484d8e1f24a1af1e80ae9ddccde1e7843",
+      "taps": 3,
+      "notes": [],
       "errors": []
     },
     {
       "id": "412-mastered-known",
       "profile": "mastered",
       "width": 412,
-      "digest": "61725efae3fb065e76bbb391499c782dbe52c7696e3190947cfe5c331946547e",
+      "digest": "325c1f16703029713202cf8db98ce135444949af2d3645526dc06ed05c8d31f1",
       "taps": 1,
       "notes": [],
       "errors": []
@@ -415,10 +398,9 @@
       "id": "412-mastered-completed-unit",
       "profile": "mastered",
       "width": 412,
-      "digest": "d82f630f898669a3b6a67904037f6cd864a3f99a825aa1a02230037bad2cb83b",
+      "digest": "21ff16f6e3bfc186c84b3c22c87c4d465f5dff4a38b4fe83249110be8ca19b63",
       "taps": 2,
       "notes": [
-        "All levels selected with a single-level start",
         "Many visible controls"
       ],
       "errors": []
@@ -427,10 +409,9 @@
       "id": "412-mastered-long-library",
       "profile": "mastered",
       "width": 412,
-      "digest": "3623f9dd8177de45632e3d3eeecc2dcf629efd1046720d013613587c6753936f",
+      "digest": "fea1fda7831b8fef71ccfac47f725824cfad842ebcc106128f1ef82af7877e48",
       "taps": 2,
       "notes": [
-        "First word starts at 41% of screen height",
         "Many visible controls",
         "Long page"
       ],
@@ -467,7 +448,7 @@
       "id": "412-mistake-review",
       "profile": "mistake",
       "width": 412,
-      "digest": "7b2d21201fb402c823cd2b7acb3ab6a3e9457ace34791036493abfa5bfd7f9a6",
+      "digest": "3ccc8ca885020375a24e8abb9ffffca737078f5723727529ff01d916cfce6dd1",
       "taps": 0,
       "notes": [],
       "errors": []
@@ -476,7 +457,7 @@
       "id": "412-mistake-retry",
       "profile": "mistake",
       "width": 412,
-      "digest": "c0204ece0db8cd1443731f45487b5e9d2d27b4011399b488207055bc12eaafc9",
+      "digest": "c9efe3dc4e9443f632d5a64ec73aec4579d885be435caddf0c17dcc08d1a2783",
       "taps": 1,
       "notes": [],
       "errors": []
@@ -485,7 +466,7 @@
       "id": "412-mistake-subject",
       "profile": "mistake",
       "width": 412,
-      "digest": "10816d3b764a8afde188974a23c36de8974b0c3b5c2aca2e8918c6795846a3a1",
+      "digest": "5662f5d8f6a4ca35cf0b4b33bf3af065eb198b2599230db656759ab4b00ef5c6",
       "taps": 0,
       "notes": [],
       "errors": []
@@ -494,7 +475,7 @@
       "id": "412-behind-late-home",
       "profile": "behind",
       "width": 412,
-      "digest": "abfd0136013f18002a3182aa35512b325a5267d723dfe726b7f73ff9131ed443",
+      "digest": "ce86d8a465df9d99d17c475b683139e10298323c14652764d27c20b100fe1cc0",
       "taps": 0,
       "notes": [],
       "errors": []
@@ -503,7 +484,7 @@
       "id": "412-behind-overdue",
       "profile": "behind",
       "width": 412,
-      "digest": "0a4eebce534043550ee62fd7251cf2dc6e2accfa1a6cd720c2eb3aae42746b97",
+      "digest": "2c03da28f212f484af1e94abd50f1ac923367e8523cd39358ba8d9afcb79ad90",
       "taps": 1,
       "notes": [],
       "errors": []
@@ -530,7 +511,7 @@
       "id": "412-ahead-early-home",
       "profile": "ahead",
       "width": 412,
-      "digest": "71a249643f742ce2103655ec51557d122d580e6137a4fffd9ea4bc2a7a2e4076",
+      "digest": "343fa05a28c81d029d3947bee9e36bb2c06ec0868c423fac2f25a8d33f839967",
       "taps": 0,
       "notes": [],
       "errors": []
@@ -539,45 +520,37 @@
       "id": "412-ahead-early-calendar",
       "profile": "ahead",
       "width": 412,
-      "digest": "7dba5bb1edc0b03cd70d151124a6b328baa9984ffb19a2df615550ae931731a6",
+      "digest": "9a641421de3cebb4c92d6fd35b3191f356bc967262bcfbc1e8df1d02d3090004",
       "taps": 2,
-      "notes": [
-        "Stacked dialogs"
-      ],
+      "notes": [],
       "errors": []
     },
     {
       "id": "412-offline-offline-status",
       "profile": "offline",
       "width": 412,
-      "digest": "c868f19691321756d4f9594a7225f98ef08746dc4e419fcb337f79d84482fab4",
+      "digest": "521d89b1457c5f3a1f26f85d86ebc6e398c5a50169ea689f6c4d9ed6fce3b67a",
       "taps": 2,
-      "notes": [
-        "Long page"
-      ],
+      "notes": [],
       "errors": []
     },
     {
       "id": "412-offline-offline-account",
       "profile": "offline",
       "width": 412,
-      "digest": "7abd3f3fdad4e293ec4670dfaab94d36d40b286ad3a8a970155668aa4bb3839f",
+      "digest": "b680b611262ca998cca7f8a0c3d2f3f3b2d0977d69c34a7fb3afb44ea8447229",
       "taps": 4,
-      "notes": [
-        "Sign-in shares the viewport with preferences",
-        "Sign-in enabled offline \u00b7 inspect the recovery action"
-      ],
+      "notes": [],
       "errors": []
     },
     {
       "id": "412-offline-offline-response",
       "profile": "offline",
       "width": 412,
-      "digest": "7c9150f4a1ecfc63b4b6f09986094d4fa2fb03c915d0bc2d0f67eed25e5fd8ce",
-      "taps": 5,
+      "digest": "ee88c94f05a02d4a785c492ce42855fb8859024f6a09c3c402667eb715417682",
+      "taps": 4,
       "notes": [
-        "Sign-in shares the viewport with preferences",
-        "Sign-in enabled offline \u00b7 inspect the recovery action"
+        "Sign-in shares the viewport with preferences"
       ],
       "errors": []
     },
@@ -585,7 +558,7 @@
       "id": "320-new-first-visit",
       "profile": "new",
       "width": 320,
-      "digest": "56b560889aed5a4ed9175b52beb2a3937e470e04cc931cb6d39244e0e5eb486c",
+      "digest": "f7fae2fd8bdb371dbbd246048d8b7f94c834bc8dd5ecc07c7657cd6221f4513a",
       "taps": 0,
       "notes": [
         "Two first steps visible"
@@ -632,16 +605,7 @@
       "id": "320-new-settings",
       "profile": "new",
       "width": 320,
-      "digest": "a88e9e4f9a52fc97078d4f81270cd864758623033061fba4412872778a700b4e",
-      "taps": 1,
-      "notes": [],
-      "errors": []
-    },
-    {
-      "id": "320-new-settings-files",
-      "profile": "new",
-      "width": 320,
-      "digest": "c69646be4f7ecf8878c5be66943b51ccda12bc8df56a4155180489dae7172bb4",
+      "digest": "a076600c6ae944dec4082233834c302d49c4745f8932a909e86fc384927b8c7b",
       "taps": 1,
       "notes": [],
       "errors": []
@@ -656,11 +620,20 @@
       "errors": []
     },
     {
+      "id": "320-new-settings-files",
+      "profile": "new",
+      "width": 320,
+      "digest": "4e0ce038b6157aa7e91d9983e94c737b7c05254e785339d9b82ed44814399695",
+      "taps": 2,
+      "notes": [],
+      "errors": []
+    },
+    {
       "id": "320-new-account",
       "profile": "new",
       "width": 320,
-      "digest": "2a181c4e33b7bd7f57ba8f00ed07c59211a4d55cc3b62a205b85ae5a0b6e562b",
-      "taps": 4,
+      "digest": "8b20d77698c483cd9fa47bfe5dd884d982750f2a2386e980283765fe3063788f",
+      "taps": 2,
       "notes": [],
       "errors": []
     },
@@ -668,19 +641,16 @@
       "id": "320-new-shared-link",
       "profile": "new",
       "width": 320,
-      "digest": "7cdb1ee285f09b85386245eee899d7c686fcdb82fd394465b1679863f2dfc3ff",
+      "digest": "091d486a4b9c662ed7a4049b203bca62c0fefad4a870b1e17a53485c4806dd84",
       "taps": 0,
-      "notes": [
-        "Account entry lacks a visible page title",
-        "Long page"
-      ],
+      "notes": [],
       "errors": []
     },
     {
       "id": "320-new-local-start",
       "profile": "new",
       "width": 320,
-      "digest": "56b560889aed5a4ed9175b52beb2a3937e470e04cc931cb6d39244e0e5eb486c",
+      "digest": "f7fae2fd8bdb371dbbd246048d8b7f94c834bc8dd5ecc07c7657cd6221f4513a",
       "taps": 1,
       "notes": [
         "Two first steps visible"
@@ -691,7 +661,7 @@
       "id": "320-returning-home",
       "profile": "returning",
       "width": 320,
-      "digest": "5b8badf0007d6df2a46730dd87595af5f5cd0e9195289e1235b1b0f8d70cc3e2",
+      "digest": "ddb490ea92b2003e29d5c498c467042e69c71a2eb5f72a1abc3f8f4c11581595",
       "taps": 0,
       "notes": [],
       "errors": []
@@ -700,7 +670,7 @@
       "id": "320-returning-resume",
       "profile": "returning",
       "width": 320,
-      "digest": "528f89f507db4d0ee24aa34d3dbe5ebe8c5f6444a223c6202cd8a54f7cd6567a",
+      "digest": "9ea11b8dd23a3e71bee5d0bb38830aa6f76b648e1e98ade5eb6da92a261a1e16",
       "taps": 1,
       "notes": [],
       "errors": []
@@ -709,7 +679,7 @@
       "id": "320-returning-today",
       "profile": "returning",
       "width": 320,
-      "digest": "74e34490a21c5f92a3d758ffad3d6e2a2077fd1e1b447c57117b650e5478e7fa",
+      "digest": "0f900aef44dc83561fce800acefbb5b6cbdacfb42f3b293631ae6e53c9364f96",
       "taps": 1,
       "notes": [],
       "errors": []
@@ -718,18 +688,16 @@
       "id": "320-returning-calendar",
       "profile": "returning",
       "width": 320,
-      "digest": "3bdcd76741bfa4c5a6cf48b12470b456560eb51a2479ded496bbf0957ee12f5a",
+      "digest": "0ee290707288dfec684b1180190cd66f5d81d7212619e93a2a0e7a2172b3f2f2",
       "taps": 2,
-      "notes": [
-        "Stacked dialogs"
-      ],
+      "notes": [],
       "errors": []
     },
     {
       "id": "320-returning-scheduled-lesson",
       "profile": "returning",
       "width": 320,
-      "digest": "0d81efa3e355228c6009aeabd7508f480de2ba1116c3c1f8439d0eb76d41ffb7",
+      "digest": "dee56d329cf08fc4c82cf4860c837e415e2a3a075dd7765ec9cfd5b5cdba5959",
       "taps": 3,
       "notes": [],
       "errors": []
@@ -738,18 +706,16 @@
       "id": "320-returning-edit",
       "profile": "returning",
       "width": 320,
-      "digest": "f6eb55a3732d70ce5838fce477e98c0b3d4a3c8cf9703d20913b0de52592d4ba",
+      "digest": "0dafa3b3c1e246afc7f72e35079948d85de1db301d1977a7e9ab603c64e7d1ae",
       "taps": 2,
-      "notes": [
-        "Goal editing and scheduled work share the same screen"
-      ],
+      "notes": [],
       "errors": []
     },
     {
       "id": "320-returning-words",
       "profile": "returning",
       "width": 320,
-      "digest": "00f0010547a938b3b2735bf808d9d6695edc109b7f70dba3fe61d6079ee55b75",
+      "digest": "ad03d06482c1af21e3c833b2e0f8b4e7014bca9a70af4b832059447b504f8996",
       "taps": 1,
       "notes": [],
       "errors": []
@@ -758,7 +724,7 @@
       "id": "320-returning-discover",
       "profile": "returning",
       "width": 320,
-      "digest": "2de109418da203c6e44c0a3cea544887a4ee1c235b1dd3edf944d0f5b46850d1",
+      "digest": "fbc3453dc5987ce0a837cff4429a4a1c9e75ea7d75898e0e5f0b34f99ced7335",
       "taps": 2,
       "notes": [],
       "errors": []
@@ -767,7 +733,7 @@
       "id": "320-returning-choices",
       "profile": "returning",
       "width": 320,
-      "digest": "b40660e065626f8b9b793ede5c7233caa0a2355dc6a945c6f8ddf5f911d2f534",
+      "digest": "40f7ccd748cb4dd037236066264d5faed20657274a5b7a81ce34f340654aa2c7",
       "taps": 2,
       "notes": [],
       "errors": []
@@ -776,12 +742,10 @@
       "id": "320-returning-filtered-list",
       "profile": "returning",
       "width": 320,
-      "digest": "b08a2e8265f1f4f5c3734f1bdd7f1c2cde32d0045aeebb8cf13c8e615263d0df",
+      "digest": "6462da7b8010cc2385a997a88770b6c64ccb563fec48c3f52051ffdcdf375446",
       "taps": 3,
       "notes": [
-        "First word starts at 75% of screen height",
-        "Many visible controls",
-        "Long page"
+        "Many visible controls"
       ],
       "errors": []
     },
@@ -789,7 +753,7 @@
       "id": "320-returning-recall",
       "profile": "returning",
       "width": 320,
-      "digest": "417086a49da4eaddeca63757a284e922086af952a00e03140f382c11ab2596f4",
+      "digest": "738bb07a3201bcee41de8e80b801df09f5670f6f2a7987a9f4c19f90dd389bcd",
       "taps": 2,
       "notes": [],
       "errors": []
@@ -798,7 +762,7 @@
       "id": "320-returning-return",
       "profile": "returning",
       "width": 320,
-      "digest": "1828bfb4e5d268883f2aa771092482e1ed9aabc8e3d6b69c17c3cbe39e1432db",
+      "digest": "db6a4921e581c3bcd10f2c0c7807191f38550228d16b601e150f2f0284442c6d",
       "taps": 3,
       "notes": [],
       "errors": []
@@ -818,10 +782,9 @@
       "id": "320-returning-unit",
       "profile": "returning",
       "width": 320,
-      "digest": "eb11522b80cc11dc40bc43fd5eb26963aab4e0fc3d0cab3d9272133fc694c3fe",
+      "digest": "390dfcba6bef803ea1b35b4804a262af7322b51234e4d445aa83968cd03c1c5d",
       "taps": 2,
       "notes": [
-        "All levels selected with a single-level start",
         "Many visible controls"
       ],
       "errors": []
@@ -830,10 +793,9 @@
       "id": "320-returning-custom",
       "profile": "returning",
       "width": 320,
-      "digest": "230892d6198595797b39f110f403e0d0b8b53e02eb7566e48ee1aaae262dab06",
+      "digest": "4442bdfffaf28b39348f53960c0dbd9f4ac0add4b8791f2f9eb87f8d06c2e6c5",
       "taps": 3,
       "notes": [
-        "Competing yellow actions",
         "Stacked dialogs"
       ],
       "errors": []
@@ -851,7 +813,7 @@
       "id": "320-returning-preferences",
       "profile": "returning",
       "width": 320,
-      "digest": "fab4f36e1aaa8e46d01f553cc4bf01c2fb562d8624b209da81336afa0bce106a",
+      "digest": "c699ff5fb16f402d3cf6564293856575707a72244a9424d1eecae1af20bb0c23",
       "taps": 3,
       "notes": [],
       "errors": []
@@ -860,7 +822,7 @@
       "id": "320-returning-quiz",
       "profile": "returning",
       "width": 320,
-      "digest": "86b3f3ae8feca270f24bc893da8a5136567a45fdcb5505bc07774421bfdef351",
+      "digest": "76c05fd23696d7ebf388cf8851dce69eeb2cbec1425459184e562d66a09d60b7",
       "taps": 4,
       "notes": [],
       "errors": []
@@ -869,18 +831,16 @@
       "id": "320-intermediate-verbs",
       "profile": "intermediate",
       "width": 320,
-      "digest": "219f350efa0f5d9e68ee1d5e0f596d3fc0d333754901ffccc9f9c8654274c7aa",
+      "digest": "a83c2e0fac5357a373fa68ca957e2111a0e1e4d8e418c7dd52fde9e49faa1657",
       "taps": 1,
-      "notes": [
-        "Two regular verb starts \u00b7 compare destinations"
-      ],
+      "notes": [],
       "errors": []
     },
     {
       "id": "320-intermediate-tense",
       "profile": "intermediate",
       "width": 320,
-      "digest": "49c6a2b435d0c0c45140ee2ae0f7a37536be508cf3e111440a45c34afc07e2c2",
+      "digest": "ffed851964b48bc4e4dc3f61843dfd5ea0ae6d92a7783d9dcf1b8f4150708391",
       "taps": 2,
       "notes": [],
       "errors": []
@@ -889,29 +849,25 @@
       "id": "320-intermediate-speak",
       "profile": "intermediate",
       "width": 320,
-      "digest": "e71e5a95488d6e8de9bf49d036eb36d5076e63fa319a8db34f1ff7bc2e509cd6",
+      "digest": "a6427696f303f60fb81ffa2b717029c62336838ea9b29537ab7c2ac9004791f0",
       "taps": 1,
-      "notes": [
-        "Similar actions \u00b7 Poser des questions / Poser une question"
-      ],
+      "notes": [],
       "errors": []
     },
     {
       "id": "320-intermediate-situations",
       "profile": "intermediate",
       "width": 320,
-      "digest": "2a4a5c0d1c2060625d0a5e9d1e6eb80f53212c5b2c9dd6144aa6559c113ff62c",
+      "digest": "c07a066f1e7e661ccd57ad738f352c519151aa41d888e3c572a39d919daf841f",
       "taps": 2,
-      "notes": [
-        "Check 44 px \u00b7 Caf\u00e9, Bus, Salsa"
-      ],
+      "notes": [],
       "errors": []
     },
     {
       "id": "320-intermediate-conversation",
       "profile": "intermediate",
       "width": 320,
-      "digest": "8fbbcb920bd496c191fcc453065585e39fe31553aabd1b6b4e4d6d09754513d3",
+      "digest": "af97bd81b9ca1a3f27cdce1f123c4334b7d4736f1ed55cf3fae5ba68935f52ea",
       "taps": 2,
       "notes": [
         "Stacked dialogs"
@@ -922,18 +878,16 @@
       "id": "320-intermediate-activities",
       "profile": "intermediate",
       "width": 320,
-      "digest": "23dc49c7c60ef0b34e28734ae2f2d5dd13a9f2bb14445b6450a76de864720e28",
+      "digest": "14f35578dda619bb23b8da1535a9495f62d66ba44ff5c021a9f9fdc47de6af1e",
       "taps": 1,
-      "notes": [
-        "Multiple practice starts in the activities menu"
-      ],
+      "notes": [],
       "errors": []
     },
     {
       "id": "320-intermediate-rules",
       "profile": "intermediate",
       "width": 320,
-      "digest": "fd3d63864aac77b5d0ff993fc42b8f057e507ed34557a32bb339dd40385b385b",
+      "digest": "0ebb42cd981984fbc73b200d8a0e5dda691773ef5e091199d9429f9a18e9607b",
       "taps": 2,
       "notes": [],
       "errors": []
@@ -942,7 +896,7 @@
       "id": "320-intermediate-grammar",
       "profile": "intermediate",
       "width": 320,
-      "digest": "8fb0fac41f869847dce28a7ffbb6c9c7c5c19893f9556c490a485c70f94f110f",
+      "digest": "b4ada9ffeb2af6a9cb604f1d6e3792e44a78ced6a60dd5a6861624eb0a73f965",
       "taps": 3,
       "notes": [
         "Long page"
@@ -953,18 +907,16 @@
       "id": "320-intermediate-challenge",
       "profile": "intermediate",
       "width": 320,
-      "digest": "7fb6b750a6a85b66495918c58e56d9812de1e7d4c24088bd40fef54553421ff0",
-      "taps": 4,
-      "notes": [
-        "Route exceeds 3 taps"
-      ],
+      "digest": "dc2b08d12d5599dd1069fe6414f9ecb9761e31793bb132b30e3e10f15aadd4c4",
+      "taps": 3,
+      "notes": [],
       "errors": []
     },
     {
       "id": "320-mastered-known",
       "profile": "mastered",
       "width": 320,
-      "digest": "2e0ca1e91f09b72f041ad5dbd76f340d8acd96c0270852afccc921faee9487f2",
+      "digest": "f4575a0dbd7f5d6b24dc2c94478da128eb2505eb53bfdd6cbf3905ba2c80c4a3",
       "taps": 1,
       "notes": [],
       "errors": []
@@ -982,10 +934,10 @@
       "id": "320-mastered-completed-unit",
       "profile": "mastered",
       "width": 320,
-      "digest": "cdc3083c95e14b5a42ea9e5551245c5421c147b8930fcaa3d933bc3bb1be467a",
+      "digest": "dda9bffdede164587803351fe5eaa9c6dc34f9aaab8ff8676772c43b1cca3c69",
       "taps": 2,
       "notes": [
-        "All levels selected with a single-level start"
+        "Many visible controls"
       ],
       "errors": []
     },
@@ -993,10 +945,9 @@
       "id": "320-mastered-long-library",
       "profile": "mastered",
       "width": 320,
-      "digest": "9e982f7521736a72f972964ffe5b765c6671c58e669826d172f6fe6355f4cc39",
+      "digest": "3bb2d3411d09d2bffbc28c19a4e17e2adba416ecbe4dab92d6b2f729ba6ed847",
       "taps": 2,
       "notes": [
-        "First word starts at 65% of screen height",
         "Many visible controls",
         "Long page"
       ],
@@ -1033,7 +984,7 @@
       "id": "320-mistake-review",
       "profile": "mistake",
       "width": 320,
-      "digest": "e9d982c7683d5eb28a93f64df64d59fceb0d371677f86fc7d51996b454d4f4f4",
+      "digest": "a225b304c030905d86812e0c165e7a0e18b23c1aa24d1e37b9dfad56a0dc5efe",
       "taps": 0,
       "notes": [],
       "errors": []
@@ -1042,7 +993,7 @@
       "id": "320-mistake-retry",
       "profile": "mistake",
       "width": 320,
-      "digest": "af1846b5f7bcc140eb815892435742f5d5071e0b2083430f44c6d8f514556858",
+      "digest": "082cb7bceb96449be9a556554eb6bc4e8b989239f033f3b0185d4dc5c4fe14bd",
       "taps": 1,
       "notes": [],
       "errors": []
@@ -1051,7 +1002,7 @@
       "id": "320-mistake-subject",
       "profile": "mistake",
       "width": 320,
-      "digest": "600b0ae5d95c7aa1ab2cc0504289fdee98c17b69a527ce694136fb03d12d1a17",
+      "digest": "33adaad85a419ea3a27f24b03cd001242c39a1ad28a159bbc4bbbb6357f10934",
       "taps": 0,
       "notes": [],
       "errors": []
@@ -1060,7 +1011,7 @@
       "id": "320-behind-late-home",
       "profile": "behind",
       "width": 320,
-      "digest": "2c0a2d30324dacae32a12051835241f2020d29f1f343586cb22abb0e2c8c217c",
+      "digest": "277327b7f14abbf02957bf535f0c04a5b8ec4751d6d2f3593e9d50999ae2e237",
       "taps": 0,
       "notes": [],
       "errors": []
@@ -1069,7 +1020,7 @@
       "id": "320-behind-overdue",
       "profile": "behind",
       "width": 320,
-      "digest": "0de5a15c4f435c21da82c6b3995be9eb272be15f0008329a13519af0bfe02dcf",
+      "digest": "f3de42c3e1abe1a44c36d8926fa53010b25adf024f9c89ea0f18c109e9f4826c",
       "taps": 1,
       "notes": [],
       "errors": []
@@ -1078,7 +1029,7 @@
       "id": "320-behind-catchup",
       "profile": "behind",
       "width": 320,
-      "digest": "5d4b7fe6d9ac386d040ee7df90ba265e0e82c677640d48c106630cd32840d892",
+      "digest": "a9ca4aaec434fa559fa45f7e82d25f84bff6c350500ccd10be7986b15fedf67b",
       "taps": 2,
       "notes": [],
       "errors": []
@@ -1087,7 +1038,7 @@
       "id": "320-ahead-daily-win",
       "profile": "ahead",
       "width": 320,
-      "digest": "1b019169721781d2f1590767b3f4c32615e30a880ff8149a76d9b34b2d5b6eb8",
+      "digest": "ceb6fb91f57ea9e6846c21908794f7ca19636faf20237a7add401431dacf4993",
       "taps": 4,
       "notes": [],
       "errors": []
@@ -1096,7 +1047,7 @@
       "id": "320-ahead-early-home",
       "profile": "ahead",
       "width": 320,
-      "digest": "595e1906881d565011f2d97626c0385068efecfb3cead4da5516f45446f267f5",
+      "digest": "6e99c7026dd53fe7a339575d2c453b24d1a522e0d8060bc9a5dab3f69d161ebf",
       "taps": 0,
       "notes": [],
       "errors": []
@@ -1105,44 +1056,36 @@
       "id": "320-ahead-early-calendar",
       "profile": "ahead",
       "width": 320,
-      "digest": "d2bec9ed330c713f039d1433c78227ef1ada29018ce1718311332d93d1951d04",
+      "digest": "35df4e28b51da7174e77c8e67bdd91014053ddfceac911e2cb9f860cb3c9aefe",
       "taps": 2,
-      "notes": [
-        "Stacked dialogs"
-      ],
+      "notes": [],
       "errors": []
     },
     {
       "id": "320-offline-offline-status",
       "profile": "offline",
       "width": 320,
-      "digest": "b9b67f545964703048c70a5ffd4314456f3ce5ee66330e084182eea3deaf51b5",
+      "digest": "5189024499d78c9265efdb60132ab8457d099f763bf646c9ba31612730ed5c92",
       "taps": 2,
-      "notes": [
-        "Long page"
-      ],
+      "notes": [],
       "errors": []
     },
     {
       "id": "320-offline-offline-account",
       "profile": "offline",
       "width": 320,
-      "digest": "7d1f1c3a42d3302c4b28e0afcc4b59851a3f3de1a5af807a402cd981090cf4f9",
+      "digest": "e2ad7aa0570f2cc166a6102af13dd611f82bb8db8c3b7a7437037235f1f6985e",
       "taps": 4,
-      "notes": [
-        "Sign-in enabled offline \u00b7 inspect the recovery action"
-      ],
+      "notes": [],
       "errors": []
     },
     {
       "id": "320-offline-offline-response",
       "profile": "offline",
       "width": 320,
-      "digest": "e54dd8f6fcfc46ec95ca5b9d99d761407c73ba3fff4c4d48409652dbeef00aa2",
-      "taps": 5,
-      "notes": [
-        "Sign-in enabled offline \u00b7 inspect the recovery action"
-      ],
+      "digest": "0a555d91bdc11eb5b516afc6feacb7f23f33ecf110635cd6b6439186a71d5a92",
+      "taps": 4,
+      "notes": [],
       "errors": []
     }
   ]

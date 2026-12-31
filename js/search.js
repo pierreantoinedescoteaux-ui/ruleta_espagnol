@@ -79,7 +79,11 @@ export function setupSearch({st,route,tools,startMeeting,startSession,startPath,
     switch (hit.kind) {
       case 'tool': return tools[hit.id]();
       case 'page':
-        if(hit.offline)document.getElementById('offline-kit').open=true;
+        if(hit.offline){
+          document.getElementById('offline-kit').open=true;
+          if(/micro|dict[eé]|voi[xce]|speech/i.test(input.value))
+            document.getElementById('device-speech').open=true;
+        }
         return page(hit.hash,state);
       case 'venue': return page('#situations/'+hit.slug,{...state,round:hit.round});
       case 'mode': {

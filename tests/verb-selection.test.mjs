@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { regularColumns, regularPlan, drillDeck, skillBoard } from '../js/drill.js';
+import { regularColumns, regularPlan, regularShortcut, drillDeck, skillBoard } from '../js/drill.js';
 import { verbPage } from '../js/verb-sheet.js';
 import { TENSES } from '../js/verbs.js';
 import { family } from '../js/conjugate.js';
@@ -63,4 +63,35 @@ test('comparison columns combine complete paradigms and preserve separate progre
   const board=skillBoard(st);
   assert.equal(board.get('-er|pret').score,12);
   assert.equal(board.get('-ir|pret').score,0);
+});
+
+test('only the same complete regular lesson may share the wall start',()=>{
+  for(const tense of tenses){
+    const plan=regularPlan(tense);
+    assert.equal(regularShortcut(plan),tense);
+    for(const change of [{assessment:true},{reviewAll:true},{resume:true},{round:{}},
+      {focusInf:'comer'},{skills:plan.skills.slice(1)},{target:{inf:'comer',f:3}}]){
+      assert.equal(regularShortcut({...plan,...change}),undefined);
+    }
+  }
+  assert.equal(regularShortcut(regularPlan(['pret','impf'])),undefined);
+});
+
+test('every fresh wall skill deals the advertised persons and keeps contrasts separate',()=>{
+  const st=load(),board=skillBoard(st);
+  const before=JSON.stringify(st);
+  for(const cell of board.values()){
+    const rows=cards(drillDeck(st,{skills:[cell.id]}));
+    const expected=new Set(cell.people.map(p=>p.f));
+    assert.deepEqual(new Set(rows.filter(row=>!row.contrast).map(row=>row.subject.f)),expected,cell.id);
+    for(const row of rows){
+      assert.equal(row.tense,cell.tense,cell.id);
+      assert.equal(row.key,[row.v.inf,cell.tense,row.subject.f].join('|'));
+      assert.equal(family(row.v),cell.ending);
+      if(cell.irregular)assert.equal(row.v.inf,cell.inf);
+      if(row.contrast)assert.ok(!expected.has(row.subject.f));
+      else assert.equal(row.skill,cell.id);
+    }
+  }
+  assert.equal(JSON.stringify(st),before);
 });

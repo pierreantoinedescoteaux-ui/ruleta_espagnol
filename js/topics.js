@@ -1,7 +1,7 @@
 import { filterTiles } from './choices.js';
 import { subjectId, collectionId } from './goal-words.js';
 import { dialogueList } from './topic-study.js';
-import { openSubject, unitSwipe } from './topic-view.js';
+import { openSubject, unitSwipe, pickDialogue } from './topic-view.js';
 import { rememberTopic } from './next-step.js';
 import { wordCue } from './word-cue.js';
 import { withLibrary, libraryItems } from './library.js';
@@ -191,6 +191,13 @@ export function openTopic(group,st,save,view='overview') {
   const linked=topicRule(group.title);
   const entry=entryFor(group,st,save);
   const {topic,scene}=entry;
+  // From Parler, browsing a menu must not create a unit visit or change the learner's credit.
+  if(view?.chooser){
+    const pack=scene?{...topic,scene}:topic;
+    return pickDialogue(pack,st,progression(pack,st),
+      def=>openTopic(group,st,save,{dialogue:def.id,preview:def.preview,back:view.back}),
+      ()=>openTopic(group,st,save,'guided'));
+  }
   // Keep the same shelf for everyone. Bring the last three choices within
   // reach next time, with no permanent featured topics.
   const recent=st.settings.recentTopics;

@@ -84,6 +84,15 @@ export function regularPlan(selection,assessment=false,ending='all') {
     title:title+' · '+(selected.length===1 ? focus[tense][0] : selected.length+' temps')};
 }
 
+// Only an ordinary, complete regular round can share the tense picker.
+// A bookmark, a partial placement or a specific verb must keep its own start.
+export function regularShortcut(plan) {
+  if (!plan || plan.round || plan.resume || plan.reviewAll || plan.assessment || plan.focusInf ||
+      plan.irregular || plan.target || plan.ending!=='all' || !tenses.includes(plan.tense)) return;
+  const ids=regularIds(plan.tense);
+  if (plan.skills?.length===ids.length && ids.every(id=>plan.skills.includes(id))) return plan.tense;
+}
+
 // The test can move the learner on without changing what "retained" means.
 // A previous 14/15 remains useful even after a reload or a backup import.
 function unfinished(board,tense){
@@ -654,7 +663,8 @@ export function openDrill(st,start,preset,suggested=[],saved) {
     const review=reviewPlan(st);
     const next=saved?.drill || continueDrill(st,board);
     const options={title,study,compose,suggested,preferred:suggestedTense(board),
-      next:next && {label:saved?.drill?'Reprendre':'Continuer',detail:(next.title || focus[next.tense]?.[0] || 'Verbes')+
+      next:next && {regular:!saved?.drill && regularShortcut(next),
+        label:saved?.drill?'Reprendre':'Séance conseillée',detail:(next.title || focus[next.tense]?.[0] || 'Verbes')+
         (saved?.drill?' · '+saved.n+'/'+saved.len:''),run:()=>{dialog.close();start(next,saved)}},
       editStart:()=>editVerbStart(host,board,{
         title,back:wall,tenseName:t=>focus[t][0],

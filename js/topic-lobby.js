@@ -66,23 +66,19 @@ export function mountLobby(body,{level,tier=0,groups,resume,start,openBook,openM
     medal.textContent=n;
     medal.title=names[n];
     select.prepend(medal);
+    add(select,'span','',names[n]);
   }
 
   const table=add(lobby,'table','lobby-progress');
   table.setAttribute('aria-label','Progression · '+names[tier]);
   const headings=table.createTHead().insertRow();
-  for(const text of ['Carnet','Vus','Maîtrisés'])add(headings,'th','',text).scope='col';
+  for(const text of ['Carnet','Vus','Solides'])add(headings,'th','',text).scope='col';
   const stats=table.createTBody();
   for(const {type,label,total,seen,mastered} of progressRows(groups,tier)) {
+    if(!total)continue;
     const row=stats.insertRow();
     const heading=add(row,'th','');
     heading.scope='row';
-    if(!total){
-      heading.textContent=label;
-      const other=type==='scenarios' ? groups.filter(g=>g.scenarios.length).map(g=>names[g.level]) : [];
-      add(row,'td','lobby-empty',other.length ? other.join(' et ')+' seulement' : 'Indisponible').colSpan=2;
-      continue;
-    }
     const link=button(heading,'type',label,()=>openBook(type,tier));
     link.dataset.type=type;
     link.setAttribute('aria-label',label+' du carnet · '+names[tier]);
@@ -92,9 +88,13 @@ export function mountLobby(body,{level,tier=0,groups,resume,start,openBook,openM
     tally(row,mastered,total);
   }
 
+  if(!stats.rows.length){
+    table.remove();
+    add(lobby,'small','lobby-none','Aucune nouvelle fiche à ce niveau. Tu peux réviser les niveaux précédents.');
+  }
   const main=add(lobby,'div','lobby-main');
   const practice=button(main,'start',resume,start);
-  add(practice,'small','lobby-active',level ? names[level] : 'Libre');
+  add(practice,'small','lobby-active',tier ? names[tier] : 'Libre');
   const book=button(main,'book','',()=>openBook('',tier),'book-open');
   book.title=tier?'Carnet · '+names[tier]:'Tout le vocabulaire';
   book.setAttribute('aria-label',book.title);

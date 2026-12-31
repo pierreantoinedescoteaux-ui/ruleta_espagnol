@@ -211,7 +211,7 @@ function openLibrary({topic:pack,authored},st,save,progress,groups,defs,{launch,
               refresh();
               if(mastery.active())settleMarks(page,()=>{if(row.isConnected)render()});
             };
-            const {entry:row,copy}=bookEntry(box,item.card,st,save,{title:label,weak:progress.weak(item.card) && !secure(item.card),onPlace:update});
+            const {entry:row,copy}=bookEntry(box,item.card,st,save,{title:label,weak:progress.weak(item.card) && !secure(item.card),onPlace:update,draw:refresh});
             const score=node(copy,'small','','word-score');
             function refresh(){
               const linked=knownCombination(st,item.card);
@@ -282,12 +282,12 @@ function connections(body,pack,st,follow){
   if(nav.childElementCount)body.append(nav);
 }
 
-export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0,linear=view?.linear===true}={}){
+export function openSubject(entry,st,save,{advanced,tools,view,visit,tier:requested,linear=view?.linear===true}={}){
   const {topic:pack,authored}=entry;
   const {body,dialog}=shell(pack.title,'subject-home');
   dialog.querySelector('header strong').prepend(miniature(pack.artId || pack.id));
   function restoreHome(plan){
-    const home=openSubject(entry,st,save,{advanced,tools,visit,tier,linear,view:plan?{plan}:undefined});
+    const home=openSubject(entry,st,save,{advanced,tools,visit,tier:requested,linear,view:plan?{plan}:undefined});
     attachTrail(home,trails.get(dialog) || []);
     return home;
   }
@@ -317,11 +317,15 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0,line
     const defs=dialogueList(pack,progress);
     const groups=topicGroups(pack,st,progress,defs);
     const activeLevel=progress.info().level, level=activeLevel || 3;
-    tagFeedback(dialog,{topic:pack.id,level});
+    // An untouched selector follows the path as medals are earned. Exploring
+    // another level only affects this visit and never replaces the saved pass.
+    const tier=requested ?? activeLevel;
+    const visiting=tier!==activeLevel;
+    tagFeedback(dialog,{topic:pack.id,level:tier});
     const goal=st.settings.topicBookmarks?.[pack.id] || st.settings.lastGoal;
     const saved=topicPlan(st,entry,goal?.kind==='topic' && goal.id===pack.id ? goal : undefined);
     const resume=saved && (saved.mode!=='talk'||defs.length) ? saved : null;
-    const label=resume?'Reprendre · '+flowModes[resume.mode].label:'Pratiquer';
+    const label=visiting?'Pratiquer':resume?'Reprendre · '+flowModes[resume.mode].label:'Pratiquer';
     function watch(round,focus){
       if(!round)return;
       unitSwipe(round);
@@ -349,8 +353,9 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0,line
     }
     const talks=defs.length?()=>pickDialogue(pack,st,progress,scenario,learn):null;
     function start(mode,plan=resume){
+      if(!mode && visiting && plan===resume)return play('mix',{manual:true,level:tier,previewTier:true});
       if(mode==='words')return learn(tier);
-      if(mode==='review')return play('mix',{review:true,manual:true,level:tier || activeLevel},'.lobby-review');
+      if(mode==='review')return play('mix',{review:true,manual:true,level:tier},'.lobby-review');
       if(plan?.mode==='talk'){
         // A search can open a short generated exchange without a named scenario.
         if(plan.manual && !defs.length)return play('talk',plan);
@@ -375,7 +380,7 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0,line
       const {body:list,dialog:picker}=shell('Séance sur mesure','subject-modes');
       tagFeedback(picker,{topic:pack.id});
       const launch=fn=>{picker.close();fn()};
-      const level=tier || activeLevel;
+      const level=tier;
       const preview=progression(pack,st);
       preview.explore(level);
       const cards=preview.scope().cards;
@@ -411,21 +416,29 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0,line
       if(talks)button(list,'Choisir un dialogue',()=>launch(talks));
       // Authored and venue packs already have Mix. Their former extra button
       // silently launched that same exercise instead of opening any options.
-      if(!authored && !pack.scene)button(list,'Plus d’options',()=>launch(()=>watch(advanced(),'.lobby-modes')),'quiz-next subject-advanced');
+      if(!authored && !pack.scene)button(list,'Options avancées',()=>launch(()=>watch(advanced(),'.lobby-modes')),'quiz-back subject-advanced');
       unitSwipe(picker);
       picker.showModal();
     }
     mountLobby(body,{groups,level:activeLevel,tier,resume:label,start,openBook:library,openModes:modes,
       openScenarios:talks,chooseLevel(n){
-        tier=n;
+        requested=n===activeLevel?undefined:n;
         draw();
       }});
-    if(activeLevel && (!tier || tier===activeLevel)){
-      const {done,total}=progress.tally(activeLevel);
+    if(tier){
+      const {done,total}=progress.tally(tier);
       if(total){
-        const earned=progress.info().stages.filter(s=>s.earned).length;
-        const note=node(body,'small',(earned?metals[earned]+' obtenu · ':'')+metals[activeLevel]+' · '+done+' / '+total+' acquis','tier-tally');
-        body.querySelector('.lobby-main').before(note);
+        const info=progress.info();
+        const stage=info.stages[tier-1];
+        const help=node(body,'details','','tier-help');
+        const name=metals[tier];
+        const line=stage.earned?name+' obtenu':name+' · '+done+' / '+total+' acquis';
+        node(help,'summary',line,'tier-tally');
+        node(help,'p','Vu = rencontré. Solide = 85 % ou plus pour un mot ou un verbe.');
+        node(help,'p',tier===1
+          ? 'Bronze : travaille toutes les fiches. Pour en valider 80 %, retrouve les mots sans aide ou atteins 60 % sans erreur en attente.'
+          : 'Le compteur suit les nouvelles fiches. Pour la médaille, revois aussi les niveaux précédents et retrouve 85 % des mots sans aide sur plusieurs jours.');
+        body.querySelector('.lobby-main').before(help);
       }
     }
     const rank=st.topicProgress?.[pack.id]?.earned || 0;
@@ -434,7 +447,7 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0,line
       displayed=rank;
     }
     const base=progress.tally(1);
-    if(!tier && (rank || base.total && base.done/base.total>=.7)){
+    if((!tier || !visiting) && (rank || base.total && base.done/base.total>=.7)){
       const {next}=pathOptions(unitPath(st),pack.id);
       if(next){
         const go=button(body,'Suite · '+next.title,()=>{
@@ -464,7 +477,8 @@ export function openSubject(entry,st,save,{advanced,tools,view,visit,tier=0,line
       if(def){
         const i=route.focus,key=def.focusSlot;
         const pinned=Number.isInteger(i) && def.slots?.[key]?.[i] && (!def.allowed || def.allowed.includes(i));
-        scenario(pinned?{...def,forced:{[key]:i}}:def,()=>{dialog.close();route.back()});
+        const choice=route.preview?{...def,preview:route.preview}:def;
+        scenario(pinned?{...choice,forced:{[key]:i}}:choice,()=>{dialog.close();route.back()});
       }
       else talks();
     }else if(route==='talk' && talks)talks();

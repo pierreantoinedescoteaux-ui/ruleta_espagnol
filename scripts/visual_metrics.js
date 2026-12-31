@@ -67,7 +67,7 @@ async () => {
     orient.push('Two first steps visible');
   if (root.id==='v-settings' && document.querySelector('#cloud-panel[open]') &&
       document.querySelector('#cloud-practice:not([hidden])')) {
-    if (!visible(root.querySelector('h1,h2') || root)) orient.push('Account entry lacks a visible page title');
+    if (![...root.querySelectorAll('h1,h2')].some(visible)) orient.push('Account entry lacks a visible page title');
     if (visible(root.querySelector('#cloud-google')) && [...root.querySelectorAll('.pref-toggle')].some(visible)) orient.push('Sign-in shares the viewport with preferences');
   }
   // Advisory evidence only. Similar visible labels can be legitimate.

@@ -13,8 +13,8 @@
 .plan-calendar::backdrop{background:#2b132b9c}
 .plan-calendar button{color:inherit;font:900 16px Nunito,sans-serif;background:none;min-width:44px;min-height:44px;box-shadow:none;border:0;padding:0}
 .calendar-head{background:var(--plum);color:var(--cream);padding:10px 12px 10px 17px}
-.calendar-head strong{font:800 21px 'Baloo 2',sans-serif;margin-right:auto}
-.calendar-head button:first-of-type{font-size:14px}
+.calendar-head strong{font:800 19px 'Baloo 2',sans-serif;margin-right:auto}
+.calendar-head button:first-of-type{font-size:14px;background:#ffffff16;border-radius:12px;padding:0 7px}
 .calendar-head button:last-child,.calendar-month button{font-size:24px;border-radius:50%;background:#ffffff19}
 .calendar-month button{background:var(--card)}
 .calendar-scroll{overflow:auto;padding:10px clamp(3px,calc((100vw - 308px)/2),14px) 16px;overscroll-behavior:contain}
@@ -59,3 +59,25 @@
 .day-review p{margin:4px 0}
 .goals-body button.day-link{background:none;text-decoration:underline;font-size:15px;padding:0 8px}
 .goals-body .day-prize{padding-bottom:5px}
+
+/* The same lesson row in today's plan, catch-up and the selected date.
+   Keep scheduled credit separate from opening the related map unit. */
+.plan-row{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:4px 0}
+.plan-row:last-child{border-bottom:none}
+.plan-row .plan-item,.plan-day .plan-row button.plan-item,.plan-calendar .plan-row button.plan-item{flex:1;min-width:0;gap:6px;border:0;min-height:54px;overflow-wrap:anywhere}
+.plan-row button.plan-item i{font-size:24px}
+.plan-row button.plan-item:active,.plan-row button.plan-unit:active{background:var(--line)}
+.plan-row .plan-item b{display:inline-grid;place-items:center;width:21px;height:21px;flex:none;font-size:18px;border-radius:50%}
+.plan-row[data-state=done] b{background:var(--teal-ink);color:var(--bg);font-size:15px}
+.plan-row[data-state=started] b{background:#ffdb75;color:#674003}
+.plan-row[data-state=late] :is(b,small){color:light-dark(#933658,#ffa3c5)}
+.plan-row[data-state=waiting] b{color:var(--mute)}
+.daily-editor .plan-row .plan-unit,.plan-calendar .plan-row .plan-unit{display:grid;place-content:center;gap:1px;padding:3px 6px;flex:none;min-width:52px;min-height:54px;border-radius:13px;background:light-dark(#dcf3ec,#15453f);color:var(--teal-ink);font:900 12px/1.1 Nunito,sans-serif}
+.plan-row .plan-unit .topic-model{margin:auto;width:32px;height:32px;object-fit:contain}
+.calendar-detail h3{font-size:18px}
+.calendar-detail strong{margin-top:6px}
+.calendar-detail :is(.plan-row,.plan-item){text-wrap:pretty}
+.calendar-scroll{scroll-padding-block:6px}
+.calendar-grid button[aria-current=date] b{text-decoration:none}
+.calendar-grid button[aria-current=date] b:after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;vertical-align:middle;margin-left:3px}
+#v-home #goal-open:has(#goal-trip:not([hidden])) #goal-label{white-space:normal;line-height:1.15;text-wrap:balance}

@@ -114,13 +114,19 @@ class Tour:
             if p.is_visible('.welcome-open'): raise ValueError('Dismissed guide reappeared')
             tap('#tabs [data-v=settings]')
             shot('settings','#welcome-settings','Are cloud and file backup visibly related?')
-            p.locator('#btn-export').scroll_into_view_if_needed()
-            shot('settings-files','#btn-export')
             tap('#welcome-settings')
             shot('guide-replay','#welcome[open]','Is the first useful action visible without reading a manual?',2)
             tap('#welcome .welcome-heading button')
+            self.start()
+            tap('#tabs [data-v=settings]')
+            tap('#backup-files summary')
+            p.locator('#btn-export').scroll_into_view_if_needed()
+            shot('settings-files','#btn-export',budget=2)
+            tap('#backup-files summary')
+            self.start()
+            tap('#tabs [data-v=settings]')
             tap('#cloud-panel summary')
-            shot('account','#cloud-google','Find sign-in, local progress and recovery')
+            shot('account','#cloud-google','Find sign-in, local progress and recovery',budget=2)
             # Test the invitation as a first launch, independently of the guide replay.
             p.evaluate('localStorage.clear()')
             self.start('#compte')
@@ -206,13 +212,17 @@ class Tour:
             tap('.cali-start')
             shot('conversation','.cali')
             self.start()
-            tap('#more-paths summary')
-            p.locator('#more-paths summary').evaluate('el=>el.scrollIntoView()')
+            tap('#more-paths > summary')
+            p.locator('#more-paths > summary').evaluate('el=>el.scrollIntoView()')
             shot('activities','#rules-open')
             tap('#rules-open')
             shot('rules','.rule-room')
             tap('.rule-family[data-group=usage]')
             shot('grammar','[data-drill=duo]')
+            # Measure the direct route from home separately from inspecting the rules catalogue.
+            self.start()
+            tap('#more-paths > summary')
+            tap('#usage-open')
             tap('[data-drill=duo]')
             shot('challenge','.rule-room :text("Je ne sais pas")',budget=3)
         if profile=='mastered':
@@ -231,7 +241,7 @@ class Tour:
             tap('.word-current')
             shot('completed-unit','.lobby-modes','Check progress with previously mastered words',budget=2)
             self.start()
-            tap('#more-paths summary')
+            tap('#more-paths > summary')
             tap('#my-words')
             shot('long-library','.my-words')
         if profile=='mistake':
@@ -266,7 +276,7 @@ class Tour:
             shot('review','#weak-phrases .review-play')
             check_saved()
             if p.is_visible('#review-empty'): raise ValueError('Saved repair missing after reload')
-            if 'Même expression' not in p.inner_text('#weak-phrases'):
+            if not p.is_visible('#linked-reviews') or 'Même expression' not in p.inner_text('#weak-phrases'):
                 raise ValueError('Two reviews appear unrelated')
             tap('#weak-phrases .review-play')
             shot('retry','.recall .repair-meaning')
@@ -327,15 +337,16 @@ class Tour:
         if profile=='offline':
             p.context.set_offline(True)
             tap('#tabs [data-v=settings]')
-            tap('#offline-kit summary')
+            tap('#offline-kit > summary')
             shot('offline-status','#offline-kit[open]','Network lost after launch. Can I identify the next recovery action?')
-            tap('#offline-kit summary')
+            tap('#offline-kit > summary')
             tap('#cloud-panel summary')
             shot('offline-account','#cloud-panel[open]')
-            if p.is_enabled('#cloud-google') and p.is_visible('#cloud-google'):
-                tap('#cloud-google')
-                shot('offline-response','#cloud-status:text("Connexion interrompue")')
-                if not p.is_visible('#cloud-google'): raise ValueError('Missing sign-in retry')
+            if p.is_enabled('#cloud-google') or not p.is_visible('.cloud-offline') or not p.is_visible('#cloud-practice'):
+                raise ValueError('Offline account must offer local use and explain connection loss')
+            p.context.set_offline(False)
+            shot('offline-response','#cloud-google:enabled','Google sign-in returns on reconnection without auto-login')
+            if p.is_visible('.cloud-offline'): raise ValueError('Offline warning survived reconnection')
 
     def contrasts(self):
         # Compare valid one-letter substitutions against genuine misspellings.

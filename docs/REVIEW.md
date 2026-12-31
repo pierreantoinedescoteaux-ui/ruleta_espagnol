@@ -1,6 +1,6 @@
 # Ruleta review log
 
-**[Installed app · Rumbo 1.92.1](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
+**[Installed app · Rumbo 1.94.0](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Product checks](FEATURES.md) · [Latest results](TEST-STATUS.md) · [Replay examples and data](CONNECTIONS.md) · [Roadmap](ROADMAP.md)
 
 Sections below retain their original trial names. R134–148 are included in the 1.57.0 release. Check the version in **Réglages**. Reply with an ID and a verdict, for example **“R07 works”** or **“R07 repeats the same words.”** Only learner sign-off moves an item to Approved. A regression reopens its ID.
 
@@ -491,3 +491,10 @@ Each request counts once. Live means available in the installed release. Preview
 - **R255 · Live · Read today's plan and optional work** — Open a saved plan from home, see the assigned task and calendar, change the deadline through the editor, and return. Check a late task by name, distinguish bonus work after the badge and ensure an early finish earns no future practice streak.
 
 - **R256 · Live · Focused mobile reviews and persistent UI board** — Preview affected journeys before running them. Separate changed pictures from extra taps and new warnings. Record exercised, untried and disabled controls. Keep unresolved items by page and shared system through partial runs. Check duplicate detections, returned issues and an unchanged rerun. See the [UI board](UI-BOARD.md).
+
+## Connected mobile journeys · 1.94.0
+
+- **R257 · Live · First use and recovery** — Try the café, choose a starting level or skip. Reopen the guide without creating credit. Follow a shared account link offline, use the device and reconnect. Keep Google optional, file recovery available and voice diagnostics separate. Test sign-in and installation on a real phone separately.
+- **R258 · Live · Find practice and come back** — Try grammar from activities and through rules. Choose a verb tense and a custom session. From Parler and filtered Situations, close the chooser in one step and preserve the source. Confirm the two exercises for a shared mistake and undo a pace change with an open question.
+- **R259 · Live · Consistent word and unit progress** — Check partial, earned and manually selected medals. Practice another level without replacing the guided bookmark. Keep the word, sense, proficiency, scroll position and selected filters consistent across the library and unit.
+- **R260 · Live · From the day to the unit** — Distinguish the daily plan from scenery and the next action from catch-up work. Open a scheduled item and its related unit. Return to the selected date. Verify that a visit or an early finish never earns a false practice streak.

@@ -53,7 +53,7 @@
 .free-book summary .word-gender{display:inline-grid}
 .words-actions{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
 .my-words.free-book .words-actions button{min-width:44px;padding-inline:7px}
-.my-words.free-book .words-actions .words-sprint{background:var(--plum);color:var(--cream)}
+.my-words.free-book .words-extras .words-sprint{background:var(--plum);color:var(--cream)}
 
 .my-words .words-find{display:flex;gap:8px}
 .my-words .words-toggle{gap:6px;flex:none}
@@ -125,7 +125,7 @@
 .words-filters button.verb-select{min-width:0;width:100%;min-height:44px;font-size:15px;line-height:1.15;padding:7px 9px;overflow-wrap:anywhere}
 .my-words .words-filters {margin:10px 0}
 .my-words .words-filters>select:not([hidden]){width:100%;min-width:0;min-height:44px;background:#fff;border:1px solid #dfcbb8;border-radius:12px;color:var(--plum);font:800 14px Nunito,sans-serif}
-.my-words .words-active:not(:empty){margin-top:8px}
+.my-words .words-active:not(:empty){grid-column:1/-1}
 .my-words.free-book .words-active button[data-excluding=true]{background:#ffe3e4;color:#8c1732}
 .my-words.free-book button.verb-select[data-excluding=true]{background:#ffe3e4;color:#8c1732}
 .my-words .words-edit{z-index:3}
@@ -174,7 +174,21 @@
 #word-placement{width:100%;background:none;display:flex;justify-content:space-between;min-height:46px;border:0;font-weight:800;align-items:center;color:var(--ink);padding:8px 0}
 .word-home .quiz-body .word-placement,:is(.my-words,.tier-book).free-book .quiz-body .word-placement{width:100%;background:#d9f1ec;color:#005d55;min-height:44px;margin:8px 0 0;border-radius:14px;font:900 16px/1.2 Nunito,sans-serif}
 .my-words.lex-quiz[open]>.quiz-body{padding-top:0;overflow-anchor:none}
-.my-words .words-tools{padding-top:10px}
+.my-words .words-tools{padding-block:5px;gap:5px}
+.my-words .words-total{flex-wrap:nowrap;gap:4px;margin-top:4px}
+.my-words .words-count{min-width:0;line-height:1.14}
+.my-words .words-count small{display:block;color:var(--teal);font-size:13px;font-weight:800;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.my-words .words-actions{gap:4px;flex:none}
+.my-words.free-book .words-actions .words-options{background:#d7f2ed;color:#005a51;font-weight:900}
+.my-words.free-book .words-options[aria-expanded=true]{background:var(--teal);color:white}
+.my-words.free-book .words-toggle[data-active=true][aria-expanded=false]{background:#d7f2ed;color:#005a51}
+.my-words .words-extras{padding-bottom:10px;border-bottom:1px solid #e7d6c2}
+.my-words.free-book .words-extras .words-sprint{width:100%;margin-top:8px}
+.my-words .words-note{text-align:center}
+@media(max-width:360px){
+  .my-words.free-book .words-actions .words-select{padding-inline:5px;font-size:14px}
+  .my-words .words-total strong{font-size:15px}
+}
 .word-start .place-bulk button{font-size:14px;padding-inline:2px}
 .word-start .place-line [data-level=retired][aria-pressed=true],.word-start .place-bulk button[data-level=retired]{background:var(--plum);color:var(--cream)}
 .word-start .placement-note{flex-wrap:wrap;justify-content:flex-start;gap:3px 12px;line-height:1.4}

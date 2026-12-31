@@ -30,7 +30,7 @@ function installation(){
   guide.textContent=(ios
     ? 'Sur iPhone ou iPad, ouvre Ruleta dans Safari. Touche Partager → Sur l’écran d’accueil → Ajouter.'
     : 'Dans Chrome, ouvre le menu ⋮ puis « Ajouter à l’écran d’accueil » ou « Installer Ruleta ».')+
-    ' Ouvre l’icône avec Internet. Dans Réglages, connecte-toi si tu veux, puis vérifie « Prêt hors ligne ».';
+    ' Ouvre ensuite Ruleta avec Internet et vérifie « Prêt hors ligne » dans Réglages.';
   window.addEventListener('beforeinstallprompt',event=>{
     event.preventDefault();
     button.hidden=false;
@@ -58,6 +58,8 @@ export function setupOffline(refresh,canReload){
     const ready=state==='ready';
     const downloading=speech.state==='downloading' || speech.state==='installing';
     const pack=canInstall && navigator.onLine;
+    if(downloading && !action.dataset.waiting)document.getElementById('device-speech').open=true;
+    action.dataset.waiting=downloading?'1':'';
     const speechOnly=state==='unsupported';
     const update=state==='update';
     action.hidden=update || (!courseAction && !pack);

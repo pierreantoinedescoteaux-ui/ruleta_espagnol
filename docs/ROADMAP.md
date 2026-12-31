@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**1.94.0 · R257–260** · [Independent mobile review and changes](REVIEW-194.md). Check a learner’s first choice, offline guest entry and the return from an optional unit to the right day. Confirm corrections and late or early work on an installed phone before closing UX16–17.
+
 **UI and UX · [live board](UI-BOARD.md) · [click coverage](UI-ACTIONS.md)** · For an autonomous run, group the highest priority issues by shared system. Reproduce, fix, retest the relevant journeys, record proof, then choose the next open item. Leave ambiguous, device-only or blocked items visible. [Review commands](VISUAL-QA.md).
 
 **1.93.0 · R253–255** · [Second mobile review](REVIEW-ROUND-2.md). Test the changed journeys with a real learner. Keep the distinction between a completed tap sequence and understanding what the app is asking.

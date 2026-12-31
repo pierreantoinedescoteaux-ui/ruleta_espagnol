@@ -40,19 +40,27 @@ export async function mountCloud(restore){
   const el=id=>document.getElementById('cloud-'+id);
   const panel=el('panel'),status=el('status'),note=el('note'),list=el('list');
   panel.hidden=false;
+  function unavailable(detail){
+    status.textContent='Connexion indisponible';
+    note.textContent=detail;
+    el('login').hidden=el('connected').hidden=true;
+    const local=el('practice');
+    local.textContent='Continuer sur cet appareil →';
+    local.hidden=false;
+  }
   let service;
   const gis=el('gis'),google=el('google');
   if(cloudflareConfig){
-    el('intro').textContent='Utilise Gmail ou Google Workspace. Avec ton accord, Ruleta sauvegarde tes progrès, ton carnet et tes réglages sur Cloudflare.';
+    el('intro').textContent='Avec Google, retrouve tes progrès, ton carnet et tes réglages. Tu choisis quand activer la sauvegarde privée sur Cloudflare.';
     el('terms').hidden=false;
-    el('terms').textContent='100 places. Si tout est pris, ton identifiant Google rejoint la liste d’attente. Tu peux jouer sans compte.';
+    el('terms').textContent='100 places. Au-delà, ton identifiant Google rejoint la liste d’attente.';
     google.textContent='Afficher la connexion Google';
   }
   try{
     service=cloudflareConfig
       ? (await import('./cloudflare-provider.js')).provider(cloudflareConfig)
       : (await import('./cloud-provider.js')).provider(firebaseConfig);
-  }catch{status.textContent='Connexion indisponible. Export local disponible.';return}
+  }catch{unavailable('Essaie de nouveau en ligne ou utilise la sauvegarde sur fichier.');return}
   let account,vault,cursor,entries=[],busy=false,paused=false,pending=false,timer,failures=0;
   const settings=document.querySelector('#tabs [data-v=settings]');
   function attention(on){
@@ -89,6 +97,7 @@ export async function mountCloud(restore){
     el('practice').hidden=!cloudflareConfig || !!account && (paused || !cursor);
     el('practice').textContent=account?'Retour à l’accueil →':'Continuer sans compte →';
     el('apple').hidden=!!cloudflareConfig || !appleEnabled;
+    connectivity();
     el('last').textContent=cursor?.at && !status.textContent.startsWith('À jour') && !cursor.restored?'Dernière copie vérifiée sur cet appareil · '+date(cursor.at):'';
   }
   function report(text,detail=''){
@@ -235,8 +244,37 @@ export async function mountCloud(restore){
       }
     }
   }
+  // Keep connectivity separate from consent, conflict and provider errors.
+  const offline=document.createElement('p');
+  offline.className='cloud-offline';
+  offline.setAttribute('role','status');
+  offline.textContent='Hors ligne. Tu peux pratiquer ici. La connexion Google reviendra avec Internet.';
+  el('login').prepend(offline);
+  let interrupted=false;
+  function connectivity(){
+    const down=!navigator.onLine;
+    panel.classList.toggle('disconnected',down);
+    offline.hidden=!down;
+    if(down && !gis.hidden){
+      interrupted=true;
+      gis.hidden=true;
+      gis.replaceChildren();
+      google.hidden=false;
+    }
+    if(!down && interrupted && !account){
+      interrupted=false;
+      report('Sur cet appareil uniquement','Reconnecte-toi avec Google pour continuer.');
+    }
+    if(!busy){
+      google.disabled=el('apple').disabled=el('withdraw').disabled=down;
+    }
+  }
+  window.addEventListener('offline',connectivity);
+  window.addEventListener('online',connectivity);
+  connectivity();
   const withdraw=el('withdraw');
   async function login(apple,leaving=false){
+    if(!navigator.onLine){connectivity();return}
     withdraw.hidden=true;
     function leave(removed){
       gis.hidden=true;gis.replaceChildren();
@@ -267,6 +305,7 @@ export async function mountCloud(restore){
       google.hidden=true;
       gis.hidden=false;
       await service.signIn(gis,fail,leaving?leave:undefined);
+      if(!navigator.onLine){connectivity();return}
       if(!account && !gis.hidden){
         if(leaving){
           el('intro').hidden=el('terms').hidden=true;
@@ -320,7 +359,7 @@ export async function mountCloud(restore){
     controls();
     run('auto');
   })}catch{
-    report('Connexion indisponible',message.local);
+    unavailable(message.local);
     return;
   }
   onProgressSaved(()=>{

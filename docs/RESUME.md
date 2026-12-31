@@ -1,12 +1,17 @@
 # Resume Ruleta
 
+**[1.94.0 · R257–260](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Independent reviews and retest routes](REVIEW-194.md) · [Open device checks](UI-BOARD.md). Recheck the invitation, first lesson, filtered chooser, unit badge and selected calendar date from a phone. Run `python3 -B scripts/ui_review.py --queue` to pick up work. Keep the earlier action inventory separate from this release’s journey results.
+
+[Full run](test-runs/2026-12-31T011052Z-full.md) · [Audit](test-runs/2026-12-31T013717Z-audit.md) · [Final nine checks](test-runs/2026-12-31T014616Z-focused.md). All automated results current after the offline panel retest. The synthetic 1.93 → 1.94 offline update retained saved progress. No real account or device verification is implied.
+
+## Earlier handoffs
+
 **[1.93.0 · R253–255](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · [Second mobile review](REVIEW-ROUND-2.md). Corrections and retry, new words after a partial or exhausted topic, and a task-first agenda. [306 checks passed](test-runs/2026-12-30T222227Z-full.md). The gallery now captures 114 states with independent tap counts. A simulated 1.92.1 upgrade retained seeded evidence on offline reopen. Real Pixel use and learner acceptance remain open.
 
 **R256 · Review tools** · [Board](UI-BOARD.md), [action inventory](UI-ACTIONS.md) and [review loop](VISUAL-QA.md). Start with `python3 -B scripts/ui_review.py --queue`. Preview a focused run by issue ID, then use `--run --sync` to capture and retain findings. Read triage.json before any images. The exact list remains in review.json. No app change for R256. [15 focused checks passed](test-runs/2026-12-30T232122Z-focused.md). In the separate click audit, 114 of 120 browser journeys passed first try. Six hit the 11-second service worker startup limit during concurrent checks. The exact six passed alone with unchanged timeouts. Run the census sequentially. Supplemental checks covered all 63 conversation menus and 18 grammar topics, local files, practice, settings and simulated account controls. Of 79 named HTML controls, only the hidden Apple provider was absent. Start coverage follow-ups at UX19–22. UX18 records a real navigation problem.
 
 **Next UI work** · [First visit, account, progression and calendar gaps](BACKLOG.md). Compare first actions before expanding the interface. Keep the main return action and optional practice visible.
 
-## Earlier handoffs
 
 **[Previous release 1.92.1 · R220](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/)** · App `43522ab`. [Automatic updates](OFFLINE.md) and [online recovery](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/update.html). Verified the published installation, version check and offline relaunch in mobile Chromium. The [full run](test-runs/2026-12-30T181721Z-full.md) passed 301 of 304. Three fresh installs exceeded the browser tests’ 11-second interaction limit. After matching the map’s 90-second installation budget, all 50 [affected checks](test-runs/2026-12-30T182650Z-focused.md) passed on the same build. Confirm the existing icon and learner progress on Pixel. Never advise clearing site storage.
 

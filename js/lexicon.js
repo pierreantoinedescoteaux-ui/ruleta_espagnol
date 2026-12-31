@@ -23,7 +23,7 @@ import { topics, uniqueCards } from './catalog.js';
 import { openTopic, hasTopic, mountRelated } from './topics.js';
 import { sprintAvailability } from './sprint-plan.js';
 import { openSprint } from './sprint.js';
-import { evidenceFor, memoryBand, sprintReady, practiceWords } from './review.js';
+import { evidenceFor, memoryBand, sprintReady, practiceWords, retired, wordStrength } from './review.js';
 import { openRecall } from './recall.js';
 import { openQuiz } from './quiz.js';
 import { hasVoice, speak } from './audio.js';
@@ -207,19 +207,25 @@ function entry(item, expanded, rule, tense) {
   attachWordLinks(details,box,item,progress,saveProgress);
   const linked=wordRule(item.es.replace(/^la /,''));
   if(linked)box.append(ruleButton(progress,saveProgress,linked,'Voir la règle'));
-  details.querySelector('summary').append(eyeButton(progress,saveProgress,item,rule));
+  const mark=eyeButton(progress,saveProgress,item,rule);
+  details.querySelector('summary').append(mark);
   if (!rule) {
     const status=el('small','','word-status');
     details.querySelector('summary > span').append(status);
     function draw(){
       const row=evidenceFor(progress,item);
       const reviewed=progress.wordReview[keyFor(item)];
-      status.dataset.band=row.shown || row.known || reviewed ? memoryBand(progress,item) : '';
-      status.textContent=sprintReady(progress,item)?'✓ Sprint':row.missed || reviewed?.missed?'À revoir':
-        row.synonym?'Variante acceptée':row.context?'Rappelé en phrase':row.recognized?'Reconnu':row.shown || reviewed?'Vu':'';
+      const band=row.shown || row.known || reviewed ? memoryBand(progress,item) : '';
+      status.dataset.band=band;
+      const label=retired(row)?'∞ Sans rappel':band===0?'À revoir':band===3?'Ancré':
+        row.known?'Assez bien':row.synonym?'Variante acceptée':row.context?'Rappelé en phrase':
+          row.recognized?'Reconnu':band===2?'Rappelé':'Vu';
+      status.textContent=band===''?'':wordStrength(progress,item)+' % · '+label+(sprintReady(progress,item)?' · Sprint':'');
     }
     studyEntry(details,progress,saveProgress,item,draw);
     details.updateWord=draw;
+    const paint=mark.onlearningchange;
+    mark.onlearningchange=()=>{paint();draw()};
     draw();
   }
   return details;

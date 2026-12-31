@@ -23,6 +23,11 @@ def more_activities(page):
         page.click('#more-paths > summary')
 
 
+def guided_routes(page):
+    more_activities(page)
+    if not page.locator('#guided-routes').evaluate('el=>el.open'):
+        page.click('#guided-routes > summary')
+
 def practice_filter(page,key,*values,root=''):
     if key in ('words-kind','words-band','words-scope','words-mark','words-gender','words-family') and page.is_visible('.more-filters:not([open])'):
         page.click('.more-filters > summary')
@@ -93,7 +98,7 @@ def adventure(page, url):
         xp:237,course:3,saved:["hola"],cafeBest:4,
         settings:{autoplay:false,sessionMusic:true,autoMic:true}}))""")
     page.reload()
-    more_activities(page)
+    guided_routes(page)
     page.click('#course-book')
     page.click('#course-gate .verb-next')
     assert page.get_attribute('#course-gate', 'data-tense') == 'pret'
@@ -118,7 +123,7 @@ def adventure(page, url):
     page.wait_for_function('navigator.serviceWorker.controller !== null',timeout=90000)
     page.context.set_offline(True)
     page.reload()
-    more_activities(page)
+    guided_routes(page)
     page.click('#place-open')
     page.click('#places a[href="#situations/gym"]')
     page.click('[data-mode=phrases]')
@@ -130,6 +135,7 @@ def adventure(page, url):
     page.fill('#global-query','body parts')
     page.locator('.find-result').first.click()
     assert 'Parties du corps' in page.inner_text('.subject-home header')
+    page.click('.lobby-all')
     page.click('.lobby-book')
     check_body_book(page)
 
@@ -155,7 +161,7 @@ def finish_preview(page, root='.free-round', required=False):
 
 def practice(page, url):
     page.goto(url)
-    more_activities(page)
+    guided_routes(page)
     page.click('#quick-place')
     finish_preview(page,'#v-contexts',required=True)
     page.wait_for_selector('.ctx-choices button')
@@ -400,7 +406,7 @@ def course_jumps(page, url):
     assert page.locator('[data-unit="3"] .pass').count() == 1
     assert page.locator('[data-step="13"].pass').count() == 1
     page.click('#tabs [data-v=home]')
-    more_activities(page)
+    guided_routes(page)
     page.wait_for_selector('#track i.reached:nth-child(2)')
     assert page.locator('#track i.reached').count() == 1
     page.click('#route-open')
@@ -471,7 +477,7 @@ def relief_map(page, url):
         }""",slug)
         page.click('.contexts header a')
     page.click('#tabs [data-v=home]')
-    more_activities(page)
+    guided_routes(page)
     page.wait_for_selector('#place-open img[src="assets/cities/cafe.webp"]')
 
 
@@ -540,7 +546,7 @@ def compact_navigation(page, url):
     for target in [None, '#place-open', '#places a[href="#situations/gym"]',
                    '#tabs [data-v=map]', '#tabs [data-v=errors]', '#tabs [data-v=settings]']:
         if target=='#place-open':
-            more_activities(page)
+            guided_routes(page)
         if target:
             page.click(target)
         page.wait_for_selector('#app-search')
@@ -724,6 +730,7 @@ def search_navigation(page,url):
     page.wait_for_selector('#global-query')
     first('body parts')
     assert 'Parties du corps' in page.inner_text('.subject-home header')
+    page.click('.lobby-all')
     page.click('.lobby-book')
     check_body_book(page)
     page.click('.tier-book header [aria-label=Fermer]')
@@ -739,6 +746,7 @@ def search_navigation(page,url):
     page.wait_for_selector('#global-query')
     first('running')
     assert 'Course à pied' in page.inner_text('.subject-home header')
+    page.click('.lobby-all')
     page.click('.lobby-book')
     assert page.locator('.tier-sections details').count() >= 59
     page.click('.tier-book header [aria-label=Fermer]')
@@ -1127,7 +1135,7 @@ def voice_phrases(page, url):
     page.wait_for_selector('.recall .quiz-panel')
     page.click('.recall header button:not(.quick-gear)')
     page.wait_for_selector('#repair-review',state='hidden')
-    more_activities(page)
+    guided_routes(page)
     page.click('#course-book')
     previous=page.inner_text('.verb-sample span')
     page.click('.verb-next')
@@ -1671,6 +1679,7 @@ def seleccion(page,url):
     practice_filter(page,'words-pos','Nom')
     practice_filter(page,'words-theme','Musculation')
     page.click('.words-toggle')
+    page.click('.words-options')
     assert '5' in page.inner_text('.words-quick')
     page.click('.words-quick')
     assert page.locator('.word-sort').evaluate('el=>el.scrollWidth<=el.clientWidth')
@@ -1694,6 +1703,7 @@ def seleccion(page,url):
     assert page.inner_text('.words-total strong')=='1 mot'
     page.click('.words-active button')
     practice_filter(page,'words-pos','Verbe')
+    page.click('.words-options')
     page.click('.words-quick')
     for i in range(10):
         page.click('.sort-known')
@@ -1919,6 +1929,7 @@ def palabras(page,url):
     page.click('.words-toggle')
     practice_filter(page,'words-band','0')
     assert 'la máquina' in page.inner_text('.words-list')
+    page.click('.words-options')
     assert not page.is_visible('.words-sprint')
     page.click('[aria-label="Pratiquer ces mots"]')
     assert page.inner_text('.free-round h2')=='la machine'
@@ -1951,6 +1962,7 @@ def palabras(page,url):
     page.fill('.words-tools input','tournesol')
     assert 'el girasol' in page.inner_text('.words-list')
     page.fill('.words-tools input','')
+    page.click('.words-options')
     page.click('.words-sprint')
     page.wait_for_selector('.sprint-continuous')
 
@@ -2599,6 +2611,7 @@ def rumbo(page,url):
         page.click('.words-toggle')
         page.click('.words-clear')
         page.click('.words-toggle')
+        page.click('.words-options')
         page.click('.words-sprint')
         assert page.inner_text('.sprint .quiz-next')=='Démarrer · 15 questions'
         assert page.locator('.sprint .quiz-body').evaluate('el=>el.scrollWidth<=el.clientWidth')
@@ -3120,13 +3133,30 @@ def verb_wall(page,url):
     assert page.locator('.verb-next-step').count()==3
     assert page.locator('.verb-next-step:visible').count()==0
     assert 'Présent' in page.inner_text('#drill .verb-continue')
-    assert page.is_visible('#drill .play-regular')
+    # The fresh regular recommendation and the three-family choice are identical.
+    assert page.locator('#drill .verb-continue, #drill .play-regular').count()==1
+    assert '3 familles' in page.inner_text('#drill .verb-continue')
     assert page.is_hidden('#drill .verb-assessment')
     assert page.locator('.verb-tiles:not(.dormant) .verb-ring').count()==3
     assert not page.is_visible('.verb-tile[data-group=tener]')
     assert page.locator('#drill').evaluate('d=>d.scrollWidth<=d.clientWidth')
     page.click('.verb-tile[data-group=er]')
     assert page.locator('#drill .tense-row').count()>=5
+    practice_filter(page,'regular-tense','impf','cond')
+    assert 'Imparfait · Conditionnel' in page.inner_text('#drill .selected-family')
+    page.click('#drill [data-for=regular-tense]')
+    sheet=page.locator('.verb-choice[open]')
+    sheet.locator('.clear').click()
+    assert sheet.locator('.apply').is_disabled()
+    sheet.locator('input[data-option=fut]').check()
+    sheet.locator('.cancel').click()
+    sheet.wait_for(state='detached')
+    assert 'Imparfait · Conditionnel' in page.inner_text('#drill .selected-family')
+    page.click('#drill .regular-options > summary')
+    page.click('#drill .all-regular')
+    assert page.locator('#drill .wall .study-title strong').all_text_contents()==['Imparfait','Conditionnel']
+    page.click('#drill .wall-back')
+    assert 'Imparfait · Conditionnel' in page.inner_text('#drill .selected-family')
     page.click('[data-open-skill="conocer|pres"]')
     assert page.inner_text('.verb-people')=='yo'
     assert 'conozco' in page.inner_text('.conjugation table')
@@ -3245,6 +3275,7 @@ def enlaces(page,url):
     page.goto(url)
     page.click('[data-free=theme-26]')
     assert 'Choisir un itinéraire · 4 fiches' in page.inner_text('[data-relation=categories]')
+    page.click('.lobby-all')
     page.click('.lobby-type[data-type=scenarios]')
     assert page.locator('.tier-book .scenario-entry:not([data-scenario*="-task-use-"])').count()==9
     assert page.locator('.tier-book [data-scenario^=theme-26-task-]:not([data-scenario*="-task-use-"])').count()==6
@@ -3273,6 +3304,7 @@ def enlaces(page,url):
     page.reload()
     page.click('[data-free=run]')
     assert page.locator('.lobby-progress tbody tr').count()==3
+    page.click('.lobby-all')
     page.click('.lobby-book')
     practice_filter(page,'tier-kind','scenarios',root='.tier-book')
     practice_filter(page,'tier-level','2',root='.tier-book')
@@ -3617,7 +3649,21 @@ def guided_retry(page,url):
     assert page.evaluate("id=>!JSON.parse(localStorage['ruleta.v1']).settings.activePasses[id]",topic)
     exit_subject(page)
     page.click('#next-step')
+    question=page.inner_text('.free-round .flow-progress')
     page.click('.free-round .quick-gear')
+    page.click('#quick-settings [aria-controls=prefs-learning]')
+    previous=page.input_value('#learning-mix')
+    page.select_option('#learning-mix','focus' if previous!='focus' else 'explore')
+    page.click('#learning-undo')
+    assert page.input_value('#learning-mix')==previous
+    page.click('#quick-settings .pace-options summary')
+    page.select_option('#pace-low','55')
+    page.select_option('#pace-high','85')
+    assert page.evaluate("JSON.parse(localStorage['ruleta.v1']).settings.paceBand")=='55-85'
+    page.click('#learning-undo')
+    assert page.input_value('#pace-low')=='55' and page.input_value('#pace-high')=='80'
+    assert page.inner_text('.free-round .flow-progress')==question
+    page.click('#quick-settings [aria-controls=prefs-learning]')
     page.click('#quick-settings [aria-controls=prefs-practice]')
     assert '5 questions' in page.inner_text('#pass-length')
     page.select_option('#quick-settings [data-k=spins]','15')
@@ -4175,6 +4221,7 @@ def meaning_map(page,url):
         page.click('#app-search')
         page.fill('#global-query','Objets perdus')
         page.locator('.find-result').first.click()
+        page.click('.lobby-all')
         page.click('.lobby-book')
         row=page.locator('.tier-book details').filter(has=page.locator('summary',has_text=word)).first
         row.locator('summary').click()
@@ -4247,6 +4294,7 @@ def express_words(page,url):
     more_activities(page)
     page.click('#my-words')
     page.click('.words-view [data-view="unseen"]')
+    page.click('.words-options')
     page.click('.word-express .express-open')
     page.click('.word-express .express-words')
     page.wait_for_selector('.express-round .pass-preview')
@@ -4320,6 +4368,7 @@ def category_wave(page,url):
         page.fill('#global-query',title)
         page.locator('.find-result').first.click()
         page.wait_for_selector('.subject-home')
+        page.click('.lobby-all')
         page.click('.lobby-book')
         button=page.locator('.tier-book .category-additions')
         assert button.inner_text().endswith('· '+str(size)),button.inner_text()
@@ -4361,6 +4410,7 @@ def foundation_rounds(page,url):
         assert title in page.locator('dialog[open] header strong').last.inner_text()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         if not lesson:
+            page.click('.lobby-all')
             page.click('.lobby-book')
             page.wait_for_selector('.tier-book')
             assert ('el alquiler' if width==320 else 'hace frío') in page.locator('.tier-book').inner_text()
@@ -4731,9 +4781,41 @@ def shared_mastery(page,url):
     practice_filter(page,'tier-mastery','secure',root='.tier-book')
     assert page.locator('.tier-book summary').filter(has_text='correr').first.is_visible()
     assert '100 %' in page.inner_text('.tier-book .word-score')
+    running=page.locator('.tier-book summary').filter(has=page.get_by_text('correr',exact=True)).first
+    key=running.locator('.place-word').get_attribute('data-known-key')
     practice_filter(page,'tier-mastery','pending',root='.tier-book')
     assert 'correr' not in page.locator('.tier-book summary b').all_text_contents()
     assert page.locator('.tier-book').evaluate('n=>n.scrollWidth<=n.clientWidth')
+
+    # The unit mark must follow its bilingual sense into both other libraries.
+    page.reload()
+    page.click('#tabs [data-v=lexicon]')
+    page.click('.lex-toggle')
+    page.fill('#lex-query','correr')
+    matches=page.locator('.lex-results summary .place-word')
+    index=matches.evaluate_all('(els,key)=>els.findIndex(e=>e.dataset.knownKey===key)',key)
+    assert index>=0
+    mark=matches.nth(index)
+    assert mark.get_attribute('data-level')=='mastered'
+    mark.click()
+    assert 'Sans rappel' in mark.locator('..').inner_text()
+    mark.click()
+    assert mark.get_attribute('data-level')=='none'
+    page.fill('#lex-query','la entrada')
+    meanings=page.locator('.lex-results summary').filter(has=page.get_by_text('la entrada',exact=True)).locator('.place-word')
+    assert len(set(meanings.evaluate_all('els=>els.map(e=>e.dataset.knownKey)')))>=2
+    meanings.first.click()
+    assert meanings.first.get_attribute('data-level')=='known'
+    assert meanings.last.get_attribute('data-level')=='none'
+    cycle_mark(meanings.first,3)
+    assert meanings.first.get_attribute('data-level')=='none'
+    page.click('.lex-toggle')
+    page.click('.lex-owned')
+    page.click('.words-view [data-view=all]')
+    page.fill('.words-find input','correr')
+    same=page.locator('.words-list summary .place-word')
+    index=same.evaluate_all('(els,key)=>els.findIndex(e=>e.dataset.knownKey===key)',key)
+    assert index>=0 and same.nth(index).get_attribute('data-level')=='none'
 
 
 def signed_filters(page,url):
@@ -5306,6 +5388,11 @@ def simple_routes(page,url):
     exit_subject(page)
     page.click('#speaking')
     assert page.locator('.talk-links [data-say]:visible').count()==3
+    page.locator('.talk-links [data-say]').first.click()
+    page.wait_for_selector('.scenario-list[open]')
+    page.keyboard.press('Escape')
+    page.wait_for_selector('.scenario-list',state='detached')
+    assert page.is_visible('#speech-shelf') and not page.is_visible('.subject-home')
     page.click('.talk-links [data-rule=questions]')
     assert 'Qué, cuál' in page.inner_text('.rule-heading')
     page.click('.rule-room header [aria-label=Fermer]')
@@ -5316,6 +5403,11 @@ def simple_routes(page,url):
     assert page.is_visible('.all-talk [data-rule=gustar]')
     page.fill('#talk-search','emotions')
     assert page.is_visible('.all-talk [data-say=feel]')
+    page.click('.all-talk [data-say=feel]')
+    page.click('.scenario-list .shell-back')
+    page.wait_for_selector('.scenario-list',state='detached')
+    assert page.input_value('#talk-search')=='emotions'
+    assert not page.is_visible('.subject-home') and page.is_visible('.all-talk [data-say=feel]')
     page.fill('#talk-search','inconnuuu')
     assert page.is_visible('#talk-empty')
     page.fill('#talk-search','')
@@ -5612,6 +5704,7 @@ def word_scroll(page,url):
     page.reload()
     page.click('#tabs [data-v=lexicon]')
     page.click('.lex-owned')
+    assert page.locator('.words-list details').first.bounding_box()['y']<=.38*page.viewport_size['height']
     page.click('.words-toggle')
     practice_filter(page,'words-score','0','25')
     page.click('.words-toggle')
@@ -5669,6 +5762,7 @@ def lexicon_tiles(page,url):
         page.click('.lex-back')
         page.wait_for_selector('.lex-section')
     page.click('.lex-owned')
+    if not page.is_visible('.my-words .word-placement'):page.click('.words-options')
     page.click('.my-words .word-placement')
     page.click('[data-group="quick|De 0 à 10"]')
     cycle_mark(page.locator('.place-bulk .cycle-group'),1)
@@ -5838,9 +5932,21 @@ def grammar_practice(page,url):
         more_activities(page)
         page.click('#rules-open')
         page.click('.rule-family[data-group=usage]')
-        assert page.locator('.rule-row').count()==18
+        assert page.locator('.rule-row:not([hidden])').count()==18
     grammar()
     room=page.locator('.rule-room')
+    search=room.locator('.rule-filter')
+    for query,lesson in [('por','para'),('ser estar','estar')]:
+        search.fill(query)
+        assert not room.locator('.decision-detail[open]').count()
+        assert room.locator('.grammar-mix').is_hidden()
+        assert room.locator('.rule-row:visible').first.get_attribute('data-lesson')==lesson
+        room.locator(f'[data-lesson={lesson}]').click()
+        room.locator('.rule-return').click()
+        assert search.input_value()==query
+    search.fill('')
+    assert room.locator('.grammar-mix').is_visible()
+    assert room.locator('[data-lesson=estar]').is_hidden()
     room.locator('[data-lesson=lieux]').click()
     assert 'Cali' in room.inner_text()
     room.locator('.rule-start').click()
@@ -5877,7 +5983,10 @@ def grammar_practice(page,url):
     assert sum(r['solo'] for r in rows)==1 and sum(r['guided'] for r in rows)==2
     assert sum(r['misses'] for r in rows)==2
     assert not state['items'] and not state['wordReview']
-    grammar()
+    more_activities(page)
+    page.click('#usage-open')
+    assert room.locator('.rule-filter').is_visible()
+    assert room.locator('.rule-row:not([hidden])').count()==18
     room.locator('.grammar-mix').click()
     assert room.locator('.rule-progress').get_attribute('max')=='8'
     assert room.locator('.rule-work').is_visible()
@@ -6203,12 +6312,20 @@ def unit_finish(page,url):
     assert '19 / 20' in unit.inner_text()
     unit.click()
     assert '19 / 20' in page.inner_text('.tier-tally')
+    assert page.is_visible('.lobby-level[data-level="1"][aria-pressed=true]')
+    page.click('.lobby-level[data-level="3"]')
+    assert 'Or'==page.inner_text('.lobby-start small')
+    page.click('.lobby-start')
+    page.wait_for_selector('.free-round .flow-level[data-flow-level="3"]',state='attached')
+    page.click('.free-round .shell-back')
     page.click('.lobby-level[data-level="1"]')
     page.click('.lobby-book')
     row=page.locator('.tier-book .place-word[aria-pressed=false]').first
     row.click()
     page.click('.tier-book .shell-back')
     page.wait_for_selector('.subject-home .medal-moment[data-medal="1"]')
+    assert page.is_visible('.lobby-level[data-level="2"][aria-pressed=true]')
+    assert 'Argent'==page.inner_text('.lobby-start small')
     assert page.locator('.subject-home').evaluate('e=>e.scrollWidth<=e.clientWidth')
     page.click('.lobby-all')
     page.click('.tier-next')
@@ -6454,19 +6571,26 @@ def offline_speech(page,url):
     page.select_option('#pack-language','fr-CA')
     page.click('#pack-test')
     assert page.evaluate("rec.processLocally && rec.lang==='fr-CA'")
-    page.click('#offline-kit summary')
+    # Closing either disclosure must end the microphone test immediately.
+    page.click('#device-speech > summary')
     page.wait_for_function('!window.rec')
-    page.click('#offline-kit summary')
+    assert page.is_visible('#offline-action')
+    page.click('#device-speech > summary')
+    page.click('#pack-test')
+    page.wait_for_function('!!window.rec')
+    page.click('#offline-kit > summary')
+    page.wait_for_function('!window.rec')
+    page.click('#offline-kit > summary')
     page.select_option('#pack-language','en-US')
     page.wait_for_selector('#dictation-trial')
     page.fill('#dictation-trial','private example')
     assert 'ne confirme pas' in page.inner_text('#pack-status')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-    page.click('#offline-kit summary')
+    page.click('#offline-kit > summary')
     page.wait_for_function("document.getElementById('dictation-trial').value===''")
     assert page.evaluate("localStorage.getItem('ruleta.v1')")==before
     # Offline dictation must also be used in real lessons after a fresh launch.
-    page.click('#offline-kit summary')
+    page.click('#offline-kit > summary')
     page.click('#offline-action')
     page.wait_for_selector('#offline-kit[data-state=ready]',timeout=45000)
     page.context.set_offline(True)
@@ -6501,7 +6625,7 @@ def offline_download(page,url):
       };
     })()""")
     page.goto(url+'#reglages')
-    page.click('#offline-kit summary')
+    page.click('#offline-kit > summary')
     page.wait_for_selector('#offline-action:enabled')
     assert page.evaluate('attempts.length===0')
     assert 'dictée en espagnol' in page.inner_text('#offline-plan')
@@ -6526,7 +6650,10 @@ def offline_download(page,url):
     page.reload()
     page.wait_for_selector(ready)
     page.evaluate("window.state='available'")
-    page.click('#offline-kit summary')
+    page.click('#offline-kit > summary')
+    assert page.is_visible('#device-speech > summary')
+    assert page.is_hidden('#pack-test')
+    page.click('#device-speech > summary')
     page.wait_for_selector('#pack-test')
     page.wait_for_selector('#offline-action:enabled')
     assert 'Vérifier' in page.inner_text('#offline-action')
@@ -6536,7 +6663,10 @@ def offline_download(page,url):
     page.add_init_script("Object.defineProperty(window,'SpeechRecognition',{get:()=>null,configurable:true});Object.defineProperty(window,'webkitSpeechRecognition',{get:()=>null,configurable:true})")
     page.reload()
     page.wait_for_selector(ready)
-    page.click('#offline-kit summary')
+    page.click('#offline-kit > summary')
+    assert page.is_visible('#device-speech > summary')
+    assert page.is_hidden('#keyboard-test')
+    page.click('#device-speech > summary')
     page.wait_for_selector('#keyboard-test')
     assert 'clavier' in page.inner_text('#keyboard-guide')
     assert page.is_hidden('#pack-test')
@@ -6590,6 +6720,12 @@ def trip_planner(page,url):
     assert page.evaluate("document.querySelector('#goal-label').clientWidth >= document.querySelector('#goal-label').scrollWidth")
     page.reload()
     page.click('#goal-open')
+    assert not sheet.locator('.goal-method').is_visible()
+    sheet.locator('.plan-edit').click()
+    assert not sheet.locator('.plan-item').count()
+    assert submit.inner_text()=='Retour au programme'
+    submit.click()
+    sheet.locator('button.plan-item').first.wait_for()
     assert not sheet.locator('.goal-method').is_visible()
     sheet.locator('.plan-edit').click()
     sheet.locator('[value=answers]').click()
@@ -6733,6 +6869,12 @@ def welcome(page,url):
     assert not page.is_visible('#first-visit')
     page.evaluate("localStorage.clear()")
     page.reload()
+    page.click('.welcome-level')
+    page.wait_for_selector('#welcome .welcome-acquired')
+    page.keyboard.press('Escape')
+    page.wait_for_selector('#welcome',state='detached')
+    page.evaluate("localStorage.clear()")
+    page.reload()
     page.click('.welcome-skip')
     page.reload()
     page.wait_for_selector('[data-started]',state='attached')
@@ -6796,6 +6938,26 @@ def plan_calendar(page,url):
     date=lambda i:dialog.locator(f'[data-day="{dates[i]}"]')
     assert date(0).inner_text().endswith('0/1')
     assert dialog.evaluate('e=>e.scrollWidth<=e.clientWidth')
+    assert page.locator('dialog[open]').count()==1
+    assert 'Aujourd’hui' in dialog.locator('.calendar-detail h3').inner_text()
+    assert dialog.locator('.plan-unit img').get_attribute('src')==page.locator('#next-step img').get_attribute('src')
+    dialog.locator('.plan-unit').click()
+    page.wait_for_selector('.subject-home[open]')
+    assert page.get_attribute('.subject-home','aria-label')=='Se présenter'
+    page.click('.subject-home .shell-back')
+    assert date(0).get_attribute('aria-pressed')=='true'
+    if dates[0][:7]!=dates[1][:7]:
+        dialog.locator('.calendar-month button').last.click()
+    date(1).click()
+    dialog.locator('button.plan-item').click()
+    page.wait_for_selector('#objectives .goals-body[data-task="a1-proche"]')
+    page.click('#objectives .shell-back')
+    date(1).wait_for()
+    assert date(1).get_attribute('aria-pressed')=='true'
+    assert date(1).inner_text().endswith('0/1') and not dialog.locator('.practised').count()
+    page.keyboard.press('Escape')
+    page.wait_for_selector('.daily-editor[open]')
+    page.click('.calendar-open')
     dialog.locator('.calendar-month button').last.click()
     dialog.locator('.calendar-head button').first.click()
     dialog.locator('.calendar-detail button.plan-item').click()
@@ -6826,6 +6988,8 @@ def plan_calendar(page,url):
     date(1).click()
     assert 'won' in date(1).get_attribute('class') and 'practised' not in date(1).get_attribute('class')
     assert 'En avance' in dialog.locator('.calendar-detail').inner_text()
+    assert not dialog.locator('.calendar-detail button.plan-item').count()
+    assert dialog.locator('.plan-row[data-state=done] .plan-unit').is_visible()
 
 
 def manual_return(page,url):
@@ -7092,6 +7256,13 @@ def account_link(page,url):
     page.context.route('https://*.workers.dev/**',intercept)
     page.goto(url+'#compte')
     page.wait_for_selector('#cloud-google')
+    assert page.is_visible('#join-intro h2') and not page.is_visible('#welcome-settings')
+    page.context.set_offline(True)
+    page.wait_for_selector('.cloud-offline')
+    assert page.is_disabled('#cloud-google') and page.is_visible('#cloud-practice')
+    page.context.set_offline(False)
+    page.wait_for_selector('#cloud-google:enabled')
+    assert not page.is_visible('.cloud-offline')
     assert '100 places' in page.inner_text('#cloud-terms')
     assert page.is_visible('#join-install #install-guide')
     assert page.is_visible('#cloud-practice') and not page.is_visible('#cloud-apple')
@@ -7104,6 +7275,19 @@ def account_link(page,url):
     page.go_back()
     page.wait_for_selector('#cloud-google')
     assert not requests
+    # Restricted storage and a missing provider must each preserve the local exit.
+    page.add_init_script("indexedDB.open=()=>{throw new Error('Storage blocked')}")
+    for missing in (False,True):
+        if missing:page.route('**/js/cloudflare-provider.js*',lambda route:route.abort())
+        page.reload()
+        page.wait_for_selector('#cloud-status:text("Connexion indisponible")')
+        assert page.is_hidden('#cloud-google') and page.is_visible('#cloud-practice')
+        assert 'Continuer sur cet appareil' in page.inner_text('#cloud-practice')
+        page.click('#cloud-practice')
+        page.wait_for_selector('#v-home')
+        assert not requests
+        page.go_back()
+        page.wait_for_selector('#cloud-practice')
 
 
 def grammar_families(page,url):

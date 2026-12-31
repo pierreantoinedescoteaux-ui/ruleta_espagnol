@@ -70,7 +70,7 @@ export function setupMemory(st,save,conjugate){
     for(const [id,label] of [['seen','Vus'],['unseen','Non vus'],['all','Tous']]){
       const button=add(views,'button',label);
       button.dataset.view=id;
-      button.onclick=()=>{view=id;render()};
+      button.onclick=()=>{view=id;render();body.scrollTop=0};
     }
     const find=add(tools,'div','','words-find');
     const search=add(find,'input');
@@ -86,12 +86,11 @@ export function setupMemory(st,save,conjugate){
     filters.hidden=true;
     toggle.onclick=()=>{
       filters.hidden=!filters.hidden;
+      if(!filters.hidden)showExtras(false);
       dialog.scrollTop=body.scrollTop=0;
       toggle.setAttribute('aria-expanded',String(!filters.hidden));
     };
-    const onboard=add(body,'button','Indiquer mes acquis par groupe  ›','word-placement');
-    onboard.onclick=()=>place(changed=>{if(changed && dialog.open)refreshInventory()});
-    const active=add(body,'div','','words-active');
+    const active=add(filters,'div','','words-active');
     const menus=new Map();
     const extra=toolsFor('Autres filtres','more-filters');
     const secondary=add(extra,'div','','filter-grid');
@@ -154,31 +153,51 @@ export function setupMemory(st,save,conjugate){
       render();
     }
 
-    const launch=add(body,'div','','words-discover');
-    const quick=add(launch,'button','Tri express','words-quick');
-    const source=add(quick,'span');
-    const fast=add(launch,'div','','word-express');
     const head=add(body,'div','','words-total');
-    const total=add(head,'strong');
+    const count=add(head,'div','','words-count');
+    const total=add(count,'strong');
     total.setAttribute('aria-live','polite');
+    const context=add(count,'small');
     const actions=add(head,'div','','words-actions');
-    const selectRows=add(actions,'button','Sélectionner','words-select');
+    const selectRows=add(actions,'button','Modifier','words-select');
+    selectRows.setAttribute('aria-label','Modifier plusieurs mots');
     const practise=add(actions,'button');
     practise.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3v18l16-9z"/></svg>';
     practise.setAttribute('aria-label','Pratiquer ces mots');
-    const sprint=add(actions,'button','♫ Sprint','words-sprint');
+    practise.title='Pratiquer ces mots';
+    const moreTools=add(actions,'button','•••','words-options');
+    moreTools.setAttribute('aria-label','Autres actions sur les mots');
+    const extras=add(body,'div','','words-extras');
+    function showExtras(open){
+      extras.hidden=!open;
+      moreTools.setAttribute('aria-expanded',String(open));
+    }
+    showExtras(false);
+    moreTools.onclick=()=>{
+      if(!filters.hidden)toggle.click();
+      showExtras(extras.hidden);
+    };
+    const onboard=add(extras,'button','Indiquer mes acquis par groupe  ›','word-placement');
+    onboard.onclick=()=>place(changed=>{if(changed && dialog.open)refreshInventory()});
+    const launch=add(extras,'div','','words-discover');
+    const quick=add(launch,'button','Tri express','words-quick');
+    const source=add(quick,'span');
+    const fast=add(launch,'div','','word-express');
+    const sprint=add(extras,'button','♫ Sprint','words-sprint');
     const edit=add(body,'div','','words-edit');
     edit.setAttribute('role','group');
     edit.setAttribute('aria-label','Modifier le niveau des mots');
     const feedback=add(body,'div','','words-result');
     feedback.setAttribute('role','status');
-    const note=add(body,'div','✓ Assez bien · ✓✓ Maîtrisé · ∞ Sans rappel','words-note');
+    const note=add(extras,'div','✓ Assez bien · ✓✓ Maîtrisé · ∞ Sans rappel','words-note');
     const list=add(body,'div','','words-list');
     const more=add(body,'button','Voir plus','words-more');
     function chips(){
       active.replaceChildren();
+      const names=[];
       function chip(label,remove,negative=false){
         const button=add(active,'button',negative?'× Sans '+label:label+' ×');
+        names.push((negative?'Sans ':'')+label);
         button.dataset.excluding=String(negative);
         button.setAttribute('aria-label',(negative?'Réinclure · ':'Retirer · ')+label);
         button.onclick=remove;
@@ -197,6 +216,11 @@ export function setupMemory(st,save,conjugate){
       }
       for(const el of [frequency,sort])if(el.value)chip(el.selectedOptions[0].textContent,()=>{el.value='';el.onchange()});
       clear.disabled=!active.childElementCount && !search.value;
+      // Keep the active scope visible, even when hundreds of chips are selected.
+      const scope=names.filter(label=>label!=='Mots seuls');
+      context.textContent=scope.length>1?scope[0]+' +'+(scope.length-1):scope[0] || names[0] || '';
+      context.title=names.join(' · ');
+      toggle.dataset.active=String(!!scope.length);
     }
     function finishSelection(change){
       if(change?.count && save({staged:true})===false){
@@ -229,7 +253,8 @@ export function setupMemory(st,save,conjugate){
       for(const button of views.children)button.setAttribute('aria-pressed',String(view===button.dataset.view));
       const editing=!!selection;
       if(editing && !filters.hidden)toggle.click();
-      onboard.hidden=tools.hidden=active.hidden=head.hidden=editing;
+      if(editing)showExtras(false);
+      tools.hidden=head.hidden=editing;
       edit.hidden=!editing;
       feedback.hidden=editing;
       const {scope,band,...facets}=Object.fromEntries([...menus].map(([key,{menu}])=>[key,menu.values()]));
@@ -281,7 +306,7 @@ export function setupMemory(st,save,conjugate){
       // and controls, then recompute scores and membership on return.
       function returnToList(){
         const restore={query:search.value,sort:sort.value,frequency:frequency.value,
-          include:{scope,band,...facets},exclude,top:body.scrollTop,limit:cursor};
+          include:{scope,band,...facets},exclude,top:body.scrollTop,limit:cursor,extras:!extras.hidden,filters:!filters.hidden};
         const parent=initial?.back;
         return ()=>openWords({back:parent,shelf,view,restore});
       }
@@ -397,11 +422,15 @@ export function setupMemory(st,save,conjugate){
       do{append()}while(cursor<limit && cursor<shown.length);
     }
     refreshInventory();
+    // Offer group placement on a learner's first visit only. A zero-result
+    // filter should never open or close an unrelated menu under the finger.
+    if(!restore && view==='seen' && !inventory.some(row=>row.seen))showExtras(true);
     if(restore){
       for(const [key,{menu}] of menus)menu.refresh(restore.include[key],restore.exclude[key]);
       search.value=restore.query;
       sort.value=restore.sort;
       render(restore.limit);
+      if(restore.filters)toggle.click();else showExtras(restore.extras);
     }
     dialog.addEventListener('learningchange',()=>{
       const top=body.scrollTop,loaded=list.childElementCount;

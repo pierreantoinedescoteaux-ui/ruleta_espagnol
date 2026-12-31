@@ -115,7 +115,7 @@ export function conversationMenu(host,rows,open){
       button.setAttribute('aria-description','Grammaire en phrase');
     }else button.dataset.say=row.id;
     button.append(image,document.createTextNode(row.title));
-    button.onclick=()=>open(row.id,row.rule);
+    button.onclick=()=>open(row.id,row.rule,button);
     host.append(button);
   }
 }
@@ -174,7 +174,8 @@ export function openWordHome(st,save,memory){
       <button class="word-review">Réviser</button>
     </section>
     <details class="word-more pick-tools">
-      <summary>Autres options</summary>
+      <summary>Modes et lexique</summary>
+      <button class="word-library">Mes mots <span aria-hidden="true">›</span></button>
       <div class="word-routes">
         <button class="word-quiz">Quiz seul</button>
         <button class="word-recall">De mémoire</button>
@@ -184,7 +185,6 @@ export function openWordHome(st,save,memory){
       <button class="word-flags" hidden></button>
       <button class="word-infinitives">Sens des verbes <span aria-hidden="true">›</span></button>
       <button class="word-placement">Indiquer mes acquis <span aria-hidden="true">›</span></button>
-      <button class="word-library">Voir le lexique <span aria-hidden="true">›</span></button>
       <details class="word-chapters"><summary>Progression par chapitre</summary></details>
     </details>
     <div class="word-message" role="status"></div>`;
@@ -298,6 +298,7 @@ export function openWordHome(st,save,memory){
     flags.append('Mots difficiles · '+difficult.length);
     flags.setAttribute('aria-label','De mémoire · '+difficult.length+(difficult.length===1?' mot difficile':' mots difficiles'));
     flags.onclick=open(()=>openFlagged(difficult,st,save,back));
+    get('.word-library').firstChild.textContent=filter.active()?'Mots de la sélection ':'Mes mots ';
     get('.word-library').onclick=open(()=>{
       const shelf=filter.active()?{keys,label:scoped.length===1?pick.title:scoped.length+' thèmes'}:null;
       memory.openWords({back,shelf,view:shelf?'all':'seen'});

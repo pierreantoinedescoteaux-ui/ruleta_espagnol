@@ -325,3 +325,7 @@ R253 learner-decisions precision correction repair-practice @precise_repairs @vi
 R254 learner-decisions word-lesson @mixed_recall @word_learning @manual_return @visual_gallery
 R255 trip-plan plan-days @trip_planner @plan_calendar @learning_goals @visual_gallery
 R256 @visual_gallery !review
+R257 @welcome @guide_routes @account_link @minimal_settings @offline_speech @visual_gallery !review
+R258 verb-selection @verb_wall @simple_routes @guided_retry @grammar_practice @manual_return @precise_repairs @visual_gallery !review
+R259 @unit_finish @word_scroll @shared_mastery @seleccion @manual_return @visual_gallery !review
+R260 plan-links trip-plan plan-days @trip_planner @plan_calendar @learning_goals @visual_gallery !review

@@ -212,10 +212,11 @@ export function openRules(st,save,id,resume,requested,embedded){
     button(body,'‹ Règles','rule-return',hub);
     const filter=add(body,'input','','rule-filter');
     filter.type='search';
-    filter.placeholder='Ex. por, me gusta, accords…';
+    filter.placeholder='Chercher · por, accords…';
     filter.setAttribute('aria-label','Chercher une règle');
     filter.value=query;
     const groups=new Map();
+    const other='Autres règles';
     let searchUses;
     if(family){
       const pending=pendingRules(st.settings);
@@ -227,6 +228,8 @@ export function openRules(st,save,id,resume,requested,embedded){
         ['Noms et accords',['articles','possessifs','accords','comparer']],
         ['Verbes et expressions',['futur','auxiliaires','expressions']]
       ])groups.set(title,ids.map(id=>lessons.find(l=>l.id===id)));
+      const listed=new Set([...groups.values()].flat());
+      groups.set(other,lessons.filter(l=>!listed.has(l)));
     }else for(const l of lessons){
       if(!groups.has(l.group))groups.set(l.group,[]);
       groups.get(l.group).push(l);
@@ -254,14 +257,12 @@ export function openRules(st,save,id,resume,requested,embedded){
     filter.oninput=()=>{
       const sections=new Set();
       for(const {row,l,group,heading} of rows){
-        row.hidden=!ruleMatches(l,filter.value,group);
+        row.hidden=family && group===other && !filter.value.trim() || !ruleMatches(l,filter.value,group);
         if(!row.hidden)sections.add(heading);
       }
       for(const {heading} of rows)heading.hidden=!sections.has(heading);
-      const matches=searchUses?.(filter.value);
+      const matches=searchUses?.(filter.value,sections.size>0);
       empty.hidden=sections.size>0 || !!matches;
-      const mix=body.querySelector('.grammar-mix');
-      if(mix)mix.hidden=!!filter.value.trim();
     };
     filter.oninput();
   }

@@ -7,6 +7,7 @@ import { filterTiles } from './choices.js';
 import { swapNote } from './verb-attribution.js';
 import { updateAlbum } from './postcards.js';
 import { mountVoyage } from './voyage.js';
+import { companionTopic } from './trip-sections.js';
 import { editGoal, drawGoal, progressToday, resumePlan } from './goal-ui.js';
 import { verbTransfer } from './transfer.js';
 import { memoryPack } from './memory.js';
@@ -120,6 +121,7 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
   setupStars(st, persist);
   setupPlayback(st);
   setupAdvance(st);
+  $('usage-open').onclick=()=>openRules(st,persist,null,null,'library');
   $('rules-open').onclick=()=>openRules(st,persist);
   mountTopics($('free-topics'),st,persist);
 
@@ -131,12 +133,12 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const host=document.querySelector(inShelf?'.talk-links':'.all-talk');
     const rows=conversationShelves(st);
     const situations=grammarPath.filter(l=>adaptiveRule(l) && (!inShelf || l.id==='questions'))
-      .map(l=>({rule:l.id,title:l.id==='questions'?'Poser une question':l.title,
-        art:'assets/topics/'+l.art+'.webp',terms:l.aliases.join(' ')}));
-    conversationMenu(host,[...(inShelf?rows.slice(0,3):rows),...situations],(id,rule)=>{
+      .map(l=>({rule:l.id,title:l.id==='questions'?'Grammaire · Questions':l.title,
+        art:'assets/topics/'+l.art+'.webp',terms:[l.title,...l.aliases].join(' ')}));
+    conversationMenu(host,[...(inShelf?rows.slice(0,3):rows),...situations],(id,rule,source)=>{
       if(rule)return openRules(st,persist,rule);
-      if(inShelf)shelf.close();
-      openTopicById(id,st,persist,'talk');
+      // The chooser belongs to the list that launched it. Keep the query and scroll intact.
+      openTopicById(id,st,persist,{chooser:true,back:()=>source.focus({preventScroll:true})});
     });
     if(!inShelf)filterTiles($('talk-search'),host,$('talk-empty'),
       searchDialogues($('talk-matches'),rows,(id,dialogue,back,focus)=>openTopicById(id,st,persist,{dialogue,back,focus})));
@@ -159,6 +161,15 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       host.previousElementSibling.before(button);
     }
   }
+  shelf.querySelector('a[href="#plaza"]').addEventListener('click',()=>{
+    window.addEventListener('hashchange',()=>{
+      if(location.hash==='#plaza'){
+        const input=$('talk-search');
+        input.scrollIntoView({block:'center'});
+        input.focus({preventScroll:true});
+      }
+    },{once:true});
+  });
   $('speaking').onclick=()=>{conversations(true);shelf.showModal();shelf.scrollTop=0};
   shelf.querySelector('header button').onclick=()=>shelf.close();
   const memory=setupMemory(st,persist,verbs=>startGame(false,null,null,null,verbs));
@@ -396,14 +407,11 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     const direct=location.hash==='#compte';
     if(direct)join.append(install);
     else if(join.contains(install))$('device-speech').after(install);
-    join.hidden=!direct;
+    $('v-settings').classList.toggle('join-page',direct);
+    $('join-intro').hidden=$('join-settings').hidden=join.hidden=!direct;
     if(direct){
       show('settings');
-      const panel=$('cloud-panel');
-      if(!panel.hidden){
-        panel.open=true;
-        (install.hidden ? panel : join).scrollIntoView({block:'start'});
-      }
+      $('cloud-panel').open=true;
       return;
     }
     if(location.hash==='#objectif'){
@@ -514,10 +522,10 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
       const [task]=pace.queue;
       if(task){
         action.dataset.trip=task.id;
-        return showGoal(task.title,'assets/topics/meet.webp',()=>resumePlan(st,()=>{
+        return showGoal(task.title,topicArt(companionTopic(task)),()=>resumePlan(st,()=>{
           renderGoal();
           $('goal-open').click();
-        }),pace.agenda?.catchup.includes(task)?'Rattraper':pace.credit?'Reprendre':'Commencer');
+        }),pace.agenda?.catchup.includes(task)?'Rattraper':pace.agenda?.late.length?'Séance du jour':pace.credit?'Reprendre':'Commencer');
       }
     }
     if(goal?.kind==='path'){
@@ -1375,6 +1383,8 @@ import { startPlazaMusic, stopPlazaMusic, configureAudio, startSessionMusic, sto
     // A single turn can leave a short expression and a slot inside it.
     // Name the two exercises only when the highlighted token really overlaps.
     const linked=words.length===1 && repairs.length===1 && sharedExpression(words[0].es,repairs[0]);
+    $('linked-reviews').hidden=!linked;
+    host.classList.toggle('linked-reviews',!!linked);
     group('weak-words',linked?'Traduire l’expression':'Mots et expressions',linked?'De mémoire':'Traduire en espagnol','writing',words,
       items=>openWordReview(st,persist,items),item=>[item.es,item.fr]);
     group('weak-phrases',linked?'Compléter la phrase':'Phrases à compléter',linked?'Même expression en contexte':'Un mot en contexte','link',repairs,

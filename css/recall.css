@@ -83,3 +83,6 @@ form.part-practice p {width:100%;margin:0;overflow-wrap:anywhere;font-weight:800
 form.part-practice p:empty {display:none}
 
 form.part-practice label strong{display:block;margin-top:6px;color:var(--plum);font-size:1.15em;overflow-wrap:anywhere}
+#linked-reviews{font:800 16px/1.3 Nunito,sans-serif;color:var(--teal-ink);margin:16px 0 0}
+#review-groups.linked-reviews{margin-top:10px}
+.linked-reviews :is(#weak-words,#weak-phrases) .review-count{display:none}

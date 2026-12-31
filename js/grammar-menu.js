@@ -35,10 +35,10 @@ export function grammarMenu(st,body,start,pending){
     el(b,'b',familyNames[key]);
     progress(b,summary[key]);
   }
-  launch(box,'duo','Mélanger les deux · 8 défis','quiz-next grammar-mix');
+  const mix=launch(box,'duo','Mélanger les deux · 8 défis','quiz-next grammar-mix');
   const all=launch(box,'all','Mélanger toute la grammaire','quiz-back decision-all');
   const detail=el(box,'details','','rule-more decision-detail');
-  el(detail,'summary','Mes acquis par usage');
+  const heading=el(detail,'summary','Mes acquis par usage');
   const note=el(detail,'p','Chaque usage compte autant. Les choix guidés ne donnent pas de points de maîtrise. Objectif par usage · au moins trois réussites sans aide sur deux jours, sans erreur récente. ↻ À revoir.','rule-caption');
   const list=[];
   for(const [id,stats] of Object.entries(summary)){
@@ -54,7 +54,7 @@ export function grammarMenu(st,body,start,pending){
     }
   }
   let opened;
-  return query=>{
+  return (query,hasLessons)=>{
     const q=fold(query.trim());
     const visible=new Set();
     for(const {row,item,text} of list){
@@ -64,8 +64,10 @@ export function grammarMenu(st,body,start,pending){
     for(const {row} of list)row.hidden=!visible.has(row);
     if(q && opened===undefined)opened=detail.open;
     detail.hidden=!visible.size;
-    note.hidden=pair.hidden=all.hidden=!!q;
-    if(q)detail.open=true;
+    note.hidden=pair.hidden=mix.hidden=all.hidden=!!q;
+    heading.textContent=q?'Exercices ciblés':'Mes acquis par usage';
+    // Keep the lesson in view when the same word matches many drill prompts.
+    if(q)detail.open=!hasLessons;
     else if(opened!==undefined){detail.open=opened;opened=undefined}
     return q && visible.size;
   };

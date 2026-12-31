@@ -1,5 +1,7 @@
 import { dayInfo,slotsFor } from './plan-days.js';
 import { today,taskById } from './goal-calendar.js';
+import { companionTopic } from './trip-sections.js';
+import { miniature } from './topic-art.js';
 import { addDays } from './trip-plan.js';
 
 const node=(tag,text='',cls='')=>{
@@ -19,8 +21,15 @@ const status=(x,day)=>{
   if(x.done)return x.done===x.day?'Réussi':(x.done<x.day?'En avance':'Rattrapé')+' · '+date(x.done);
   return x.day<day?'En retard':x.day===day?'À faire':'Prévu';
 };
-function lesson(x,day,agenda,start){
-  const task=agenda?.slots.includes(x) && agenda.available(x);
+function lesson(x,day,agenda,start,links,st){
+  const current=agenda?.slots.includes(x);
+  const task=current && agenda.available(x);
+  const identity=task || taskById(x.via || x.id);
+  const topic=companionTopic(identity);
+  const unit=topic && links?.topic(topic);
+  const row=node('div','','plan-row');
+  const started=current && identity && !x.done && st.settings.objectives?.[identity.id]?.retry;
+  row.dataset.state=x.done?'done':started?'started':!task?'waiting':x.day<day?'late':'ready';
   const b=task && start?button('',()=>start([task])):node('div');
   b.className='plan-item';
   const name=node('span',title(x));
@@ -28,25 +37,40 @@ function lesson(x,day,agenda,start){
   if(x.done && x.via!==x.id)note+=' · '+taskById(x.via).title;
   else if(!x.done && !task && x.day<=day && agenda?.slots.includes(x))note+=' · '+(x.review?'rappel en attente':'à réessayer plus tard');
   else if(task && task.id!==x.id)note+=' · '+task.title;
-  if(!x.done && agenda && !agenda.slots.includes(x))note='Ancien plan';
+  if(started)note=task?'En cours · '+(x.day<day?'En retard':'à reprendre'):'En cours · à réessayer plus tard';
+  if(!x.done && agenda && !current)note='Ancien plan';
   if(x.original && x.original!==x.id)note+=' · initialement « '+taskById(x.original).title+' »';
   name.append(node('small',note));
-  b.append(node('b',x.done?'✓':x.review?'↻':'•'),name);
-  if(task && start)b.append(node('i','›'));
-  return b;
+  const icon=node('b',x.done?'✓':started?'◐':x.review?'↻':'•');
+  icon.ariaHidden='true';
+  b.append(icon,name);
+  if(task && start){
+    b.append(node('i','›'));
+    b.ariaLabel=(x.day<day?'Rattraper':x.day>day?'Prendre de l’avance':'Commencer')+' · '+title(x)+' · '+note;
+  }
+  row.append(b);
+  if(unit){
+    const related=button('',unit.open,'plan-unit');
+    related.title='Unité liée · '+unit.title+' · entraînement hors programme';
+    related.ariaLabel='Ouvrir l’unité associée · '+unit.title;
+    related.setAttribute('aria-haspopup','dialog');
+    related.append(miniature(topic),node('span','Unité liée'));
+    row.append(related);
+  }
+  return row;
 }
 
-export function drawDay(host,st,plan,pace,start){
+export function drawDay(host,st,plan,pace,start,links){
   const now=today(),agenda=pace.agenda,slots=slotsFor(plan,pace);
   const info=dayInfo(st,slots,now);
   host.replaceChildren();
   const top=node('div','','plan-top');
   const count=info.items.length?' · '+info.done+'/'+info.items.length:'';
-  top.append(node('b','Prévu'+count),button('Calendrier  ›',()=>openCalendar(st,slots,agenda,start),'calendar-open'));
+  top.append(node('b','Prévu'+count),button('Calendrier  ›',()=>links.calendar(slots,agenda,start),'calendar-open'));
   host.append(top);
   const list=node('div','','plan-list');
   if(!info.items.length)list.append(node('p',pace.finished?'Plan terminé.':'Pas de séance attribuée aujourd’hui.'));
-  for(const x of info.items)list.append(lesson(x,now,agenda,start));
+  for(const x of info.items)list.append(lesson(x,now,agenda,start,links,st));
   const extra=agenda?.list.filter(t=>!info.items.some(x=>agenda.available(x)===t)) || [];
   if(extra.length){
     const more=node('div','','plan-extra');
@@ -63,9 +87,9 @@ export function drawDay(host,st,plan,pace,start){
     late.open=agenda.late.length<=2;
     late.append(node('summary','À rattraper · '+agenda.late.length));
     for(const x of agenda.late){
-      const item=lesson(x,now,agenda,start);
+      const item=lesson(x,now,agenda,start,links,st);
       const note=item.querySelector('small');
-      if(item.matches('button'))note.textContent=note.textContent.replace('En retard','Rattraper');
+      if(item.querySelector('button.plan-item'))note.textContent=note.textContent.replace('En retard','Rattraper');
       note.prepend(date(x.day)+' · ');
       late.append(item);
     }
@@ -76,7 +100,7 @@ export function drawDay(host,st,plan,pace,start){
   }
 }
 
-export function openCalendar(st,slots=[],agenda,start){
+export function openCalendar(st,slots=[],agenda,start,links,initialDay){
   const now=today();
   let selected=now;
   const dialog=node('dialog','','plan-calendar');
@@ -126,12 +150,12 @@ export function openCalendar(st,slots=[],agenda,start){
       cell.append(node('b',String(Number(d.slice(-2)))),node('small',caption));
       grid.append(cell);
     }
-    detail.replaceChildren(node('h3',full(day)));
+    detail.replaceChildren(node('h3',(day===now?'Aujourd’hui · ':'')+date(day,{weekday:'short',day:'numeric',month:'long'})));
     const info=dayInfo(st,slots,day);
-    const addTask=start?tasks=>{dialog.close();start(tasks)}:null;
+    const addTask=start?tasks=>{dialog.close();start(tasks,false,selected)}:null;
     if(info.items.length){
       detail.append(node('strong','Programme · '+info.done+' / '+info.items.length));
-      for(const x of info.items)detail.append(lesson(x,now,agenda,addTask));
+      for(const x of info.items)detail.append(lesson(x,now,agenda,addTask,links,st));
     }else detail.append(node('p','Aucune séance enregistrée pour cette date.'));
     if(day<=now){
       const {answers=0,tasks={}}=info.history||{};
@@ -142,10 +166,22 @@ export function openCalendar(st,slots=[],agenda,start){
       }
       if(answers)detail.append(node('p',answers+' réponse'+(answers>1?'s':'')+' en exercice'));
     }
-    if(focus)grid.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+    if(focus){
+      const selectedButton=grid.querySelector('[aria-pressed=true]');
+      selectedButton.focus({preventScroll:true});
+      // On short phones the chosen date's first task can be below the fold.
+      // Keep the date in view while exposing as much of its agenda as fits.
+      const target=detail.querySelector('.plan-row') || detail;
+      const edge=main.getBoundingClientRect();
+      const delta=target.getBoundingClientRect().bottom-edge.bottom+8;
+      if(delta>0)main.scrollTop+=Math.min(delta,Math.max(0,selectedButton.getBoundingClientRect().top-edge.top-5));
+      else if(selectedButton.getBoundingClientRect().top<edge.top)selectedButton.scrollIntoView({block:'nearest'});
+    }
   }
-  draw(now);
+  draw(initialDay || now);
   document.body.append(dialog);
   dialog.onclose=()=>dialog.remove();
   dialog.showModal();
+  if(initialDay)draw(initialDay,true);
+  return dialog;
 }

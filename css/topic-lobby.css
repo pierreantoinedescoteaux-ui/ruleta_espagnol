@@ -107,3 +107,12 @@
   .free-round .pass-preview>div:not(.quiz-label){padding:4px 10px;gap:4px;line-height:1.26}
   .free-round .pass-preview b{font-size:1.1rem}
 }
+
+.topic-lobby .lobby-level span {font:800 13px/1.15 Nunito,sans-serif}
+.topic-lobby .lobby-levels button {min-height:58px}
+.topic-lobby .tier-help summary.tier-tally {display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:0;cursor:pointer;list-style:none;border-radius:12px;background:#e8f5ed;font:900 15px/1.25 Nunito,sans-serif}
+.tier-help .tier-tally::after {content:'⌄'}
+.tier-help[open] .tier-tally::after {content:'⌃'}
+.tier-help .tier-tally::-webkit-details-marker {display:none}
+.topic-lobby .tier-help p,.topic-lobby .lobby-none {font:700 14px/1.35 Nunito,sans-serif;text-align:left;color:#604559;margin:8px 4px}
+.topic-lobby .lobby-start {min-width:0;overflow-wrap:anywhere}

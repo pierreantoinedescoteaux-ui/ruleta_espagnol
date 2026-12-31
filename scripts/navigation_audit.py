@@ -50,11 +50,8 @@ def menus(p,only):
         assert actual and actual==row['ids'],key
         dialog.locator('header [aria-label=Fermer]').click()
         dialog.wait_for(state='detached')
-        # The picker currently sits on the unit lobby. Count and exercise both exits.
-        home=p.locator('.subject-home[open]')
-        assert home.get_attribute('aria-label')==row['title'],key
-        home.locator('.shell-back').click()
-        home.wait_for(state='detached')
+        assert not p.is_visible('.subject-home[open]'),key
+        assert p.is_visible(host) and p.evaluate('document.activeElement.dataset.say')==key,key
     def open_rule(host,key):
         p.click(f'{host} [data-rule="{key}"]')
         assert p.inner_text('.rule-room .rule-heading h2')==expected['rules'][key],key
@@ -66,7 +63,6 @@ def menus(p,only):
     assert shortcuts
     for key in shortcuts:
         open_topic('.talk-links',key)
-        p.click('#speaking')
     open_rule('.talk-links','questions')
     p.click('#speech-shelf a[href="#plaza"]')
     p.wait_for_selector('#talk-search')
@@ -102,7 +98,13 @@ def recovery(p):
     assert p.input_value('#global-query')=='hors ligne'
     p.click('#search-back')
     p.wait_for_selector('#v-home')
-    p.click('#tabs [data-v=settings]')
+    p.evaluate("location.hash='#compte'")
+    p.wait_for_selector('#join-settings')
+    assert p.is_hidden('#backup-files') and p.is_visible('#join-install #offline-install')
+    p.click('#join-settings')
+    p.wait_for_selector('#backup-files summary')
+    assert p.is_hidden('#join-settings') and p.locator('#offline-kit #offline-install').count()==1
+    p.click('#backup-files summary')
     p.click('#btn-copy')
     p.wait_for_function("!!window.syntheticCopy")
     with p.expect_download() as download:p.click('#btn-export')
@@ -115,7 +117,35 @@ def recovery(p):
     p.wait_for_selector('#save-msg:text("Ce fichier")')
     p.set_input_files('#imp',dict(name='test.json',mimeType='application/json',buffer=payload))
     p.wait_for_selector('#save-msg:text("Progression importée")')
-    return dict(resultsBack=1,copy=1,download=1,rejected=1,restored=1)
+    return dict(resultsBack=1,invitationSettings=1,copy=1,download=1,rejected=1,restored=1)
+
+def linked_unit(p):
+    # The daily agenda and month view share a row. Exercise the daily entry
+    # independently of the calendar route in smoke.plan_calendar.
+    p.evaluate("""async()=>{
+      const {load,save}=await import('./js/store.js');
+      const {today}=await import('./js/goal-calendar.js');
+      const {defaultSections}=await import('./js/trip-sections.js');
+      const {addDays,draftTrip}=await import('./js/trip-plan.js');
+      const st=load();
+      st.settings.learningGoal=draftTrip(st,{by:addDays(today(),60),groups:defaultSections});
+      save(st);
+    }""")
+    p.reload()
+    p.click('#goal-open')
+    item=p.locator('.plan-day .plan-item').first
+    initial=item.inner_text()
+    p.locator('.plan-day .plan-unit').first.click()
+    p.wait_for_selector('.subject-home[open]')
+    assert p.get_attribute('.subject-home','aria-label')=='Se présenter'
+    p.click('.tier-help > summary')
+    assert 'Bronze' in p.inner_text('.tier-help[open] p:last-child')
+    p.click('.tier-help > summary')
+    p.click('.subject-home .shell-back')
+    p.wait_for_selector('.daily-editor[open]')
+    assert item.inner_text()==initial
+    assert p.locator('dialog[open]').count()==1
+    return dict(agendaUnit=1,medalExplanation=1)
 
 def lessons(p):
     p.click('#topic-link')
@@ -129,7 +159,7 @@ def lessons(p):
         p.wait_for_selector(dest,state='hidden')
         assert p.is_visible('#talk-search')
     p.click('#tabs [data-v=home]')
-    p.click('#more-paths summary')
+    p.click('#more-paths > summary')
     p.click('#btn-play')
     p.wait_for_selector('#btn-hint:enabled')
     guide=p.locator('#btn-guide')
@@ -236,7 +266,8 @@ def preferences(p):
     p.evaluate('''()=>{window.testSpeech=[];window.speechSynthesis.speak=u=>testSpeech.push(u.text)}''')
     p.click('#btn-test-voice')
     assert 'Hola' in p.evaluate('testSpeech.at(-1)')
-    if not p.is_visible('#pack-language'):p.click('#offline-kit summary')
+    if not p.is_visible('#device-speech'):p.click('#offline-kit > summary')
+    if not p.is_visible('#pack-language'):p.click('#device-speech > summary')
     set_value('#pack-language','ArrowDown')
     assert set_value('#pack-language','ArrowUp')=='es-CO'
     p.evaluate("""()=>{window.dispatchEvent(Object.assign(new Event('beforeinstallprompt'),{
@@ -258,7 +289,7 @@ def main():
         Thread(target=host.serve_forever,daemon=True).start()
         browser=pw.chromium.launch(executable_path=which('chromium'),args=['--enable-unsafe-swiftshader'])
         try:
-            options=[('file_controls',recovery),('lesson_controls',lessons)] if args.extras else [('tabs_and_preferences',tabs),('situation_menus',lambda p:menus(p,args.only))]
+            options=[('file_controls',recovery),('lesson_controls',lessons),('agenda_controls',linked_unit)] if args.extras else [('tabs_and_preferences',tabs),('situation_menus',lambda p:menus(p,args.only))]
             if args.settings:options=[('account_controls',account),('settings_controls',preferences)]
             for name,fn in options:
                 p=browser.new_page(viewport=dict(width=360,height=740),reduced_motion='reduce',
@@ -270,7 +301,7 @@ def main():
                 p.set_default_timeout(15000)
                 p.set_default_navigation_timeout(90000)
                 p.add_init_script("""localStorage['ruleta.guide.v1']='1';
-                  localStorage['ruleta.v1']=JSON.stringify({xp:17,items:{},settings:{mode:'type',sound:false,autoMic:false,autoplay:false,advanceSeconds:0}})""")
+                  if(!localStorage['ruleta.v1'])localStorage['ruleta.v1']=JSON.stringify({xp:17,items:{},settings:{mode:'type',sound:false,autoMic:false,autoplay:false,advanceSeconds:0}})""")
                 if name=='account_controls':
                     p.route('**/js/cloudflare-provider.js*',lambda r:r.fulfill(content_type='text/javascript',body=PROVIDER))
                 p.goto(f'http://127.0.0.1:{host.server_port}/',wait_until='domcontentloaded')

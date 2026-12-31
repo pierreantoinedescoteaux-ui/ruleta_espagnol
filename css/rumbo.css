@@ -80,3 +80,22 @@
 #v-lexicon header:has(.lex-owned) :is(.lex-title,#lex-review){grid-column:1/-1}
 #v-lexicon header .lex-owned,#v-lexicon header:has(.lex-owned) .rule-launch{margin:0;width:100%;min-height:46px}
 #v-lexicon header:has(.lex-owned) .rule-launch{background:light-dark(#ffdfed,#593451);border-radius:14px}
+
+/* Use the same activity shortcuts from the speaking shelf and its directory. */
+#v-home #usage-open,#speech-shelf .quiz-back{display:flex;gap:10px;align-items:center;padding:8px 12px;min-height:48px;border-radius:14px;background:#e8dfff;color:#38213d;font:900 16px/1.2 Nunito,sans-serif;width:100%;margin:10px 0}
+#usage-open img{width:32px;height:32px}
+#usage-open span,#speech-shelf .quiz-back span{margin-left:auto;font-size:22px}
+#speech-shelf .quiz-back{color:#fff;background:#00665d}
+#speech-shelf .talk-links [data-rule],#v-town .all-talk [data-rule]{background:#ebe2ff;color:#412953}
+#v-town .ticket #talk-search{position:sticky;top:0;z-index:3;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 0 var(--bg);min-height:48px;color:var(--ink)}
+#v-town .all-talk button{scroll-margin-top:60px}
+#v-town .home-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+#v-town .all-talk button img,#speech-shelf .talk-links button img{flex:none}
+@media(max-width:365px){
+  #v-town .all-talk button,#speech-shelf .talk-links button{flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:3px;font-size:14px}
+  #v-town .all-talk button img,#speech-shelf .talk-links button img{width:34px;height:32px}
+}
+#guided-routes{border-top:1px solid var(--line);margin-top:16px}
+#guided-routes>summary{color:var(--teal-ink);font-weight:900;cursor:pointer}
+#more-paths[open] #guided-routes:not([open])>summary:after{content:'＋'}
+#more-paths .boarding> :is(#place-open,#route-open){min-height:48px}

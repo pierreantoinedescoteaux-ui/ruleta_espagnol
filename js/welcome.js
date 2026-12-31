@@ -49,6 +49,12 @@ export function setupWelcome(firstVisit,openStop,openMeeting,openVerbs){
     byId('next-step').focus({preventScroll:true});
   };
   invite.querySelector('.welcome-open').onclick=()=>open(0,true);
+  invite.querySelector('.welcome-level').onclick=()=>open(1,true);
+  // A deliberate choice on the home page also ends the invitation.
+  byId('v-home').addEventListener('click',e=>{
+    if(!invite.hidden && !invite.contains(e.target) &&
+        e.target.closest('#next-step,#topic-link,#doors button,#more-paths button,#goal-open'))hide();
+  },true);
   byId('welcome-settings').onclick=()=>open(2);
   function open(index=2,fromInvite=false){
     if(byId('welcome')?.open)return;

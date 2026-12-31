@@ -7,7 +7,7 @@ import { tripEditor, tripSummary } from './trip-ui.js';
 import { today, validPlan, rollDay, taskById } from './goal-calendar.js';
 import { goalWord, alreadyLearned, wordPace, subjectWords } from './goal-words.js';
 import { levelPace } from './independent.js';
-import { mapTopics } from './topics.js';
+import { mapTopics,openTopicById } from './topics.js';
 import { newTargets } from './guided-pass.js';
 import { wordShelves } from './word-home.js';
 import { openExpress, openWordReview } from './free.js';
@@ -62,16 +62,16 @@ export function drawGoal(st){
       left+' séance'+(left>1?'s':'')+' aujourd’hui · ≈ '+left*minutes+' min';
     const late=r.agenda?.late || [];
     const catchup=late.length && r.status.endsWith('à rattraper')
-      ? (late.length===1?'À rattraper':late.length+' à rattraper')+' · '+taskById(late[0].id).title+' ›' : '';
+      ? (late.length===1?'À rattraper':late.length+' à rattraper')+' · '+taskById(late[0].id).title : '';
     const details=[r.finished?'':catchup || r.status,extra && !r.finished?'+'+extra+' min de conversation':''].filter(Boolean);
     byId('goal-open').classList.toggle('day-won',!!won);
     badge.textContent=[work,details.join(' · ')].filter(Boolean).join('\n');
-    byId('goal-label').textContent=r.label.replace(/^\d+\/\d+/,shortDate(st.settings.learningGoal.by).replace(/ \d{4}$/,''))+(r.days && !r.finished?' · '+r.days+' j':'');
+    byId('goal-label').textContent='Mon plan › '+r.label.replace(/^\d+\/\d+/,shortDate(st.settings.learningGoal.by).replace(/ \d{4}$/,''))+(r.days && !r.finished?' · '+r.days+' j':'');
     byId('goal-txt').textContent=r.credit+' / '+r.target;
     const streak=practiceRun(st);
     byId('goal-fire').textContent=byId('st-streak').textContent=streak;
     byId('goal-open').classList.toggle('met',r.finished);
-    byId('goal-open').setAttribute('aria-label',r.description+' · '+r.days+' jours de pratique restants · '+tripSummary(r)+' · '+badge.textContent+' · Série de '+streak+' jours');
+    byId('goal-open').setAttribute('aria-label','Mon programme et calendrier · '+r.description+' · '+r.days+' jours de pratique restants · '+tripSummary(r)+' · '+badge.textContent+' · Série de '+streak+' jours');
     byId('goal-bar').style.width=100*r.credit/r.target+'%';
     byId('goal-value').textContent=r.description;
     byId('done-goal').textContent=tripSummary(r)+' · '+r.status;
@@ -111,7 +111,7 @@ function startWords(st,save,plan){
   else openWordReview(st,save,row.available.slice(0,roundLength(st.settings)),row.title);
 }
 
-export function editGoal(st,save,render,settings=false){
+export function editGoal(st,save,render,settings=false,returnDay){
   const dialog=document.createElement('dialog');
   dialog.className='daily-editor';
   dialog.setAttribute('aria-labelledby','daily-heading');
@@ -158,8 +158,8 @@ export function editGoal(st,save,render,settings=false){
   const submit=get('[type=submit]'),alert=get('[role=alert]');
   const current=st.settings.learningGoal;
   const mode=current?.type || 'answers';
-  get('.activity-history').onclick=()=>openCalendar(st,(mode==='trip'?current:st.settings.savedTrip)?.slots);
-  let type=mode;
+  get('.activity-history').onclick=()=>showCalendar((mode==='trip'?current:st.settings.savedTrip)?.slots);
+  let type=mode,agendaOnly=mode==='trip' && !settings;
   const values={answers:st.settings.goal,words:current?.count || 20};
   const chosen=new Set(current?.themes || []);
   let rows;
@@ -170,13 +170,39 @@ export function editGoal(st,save,render,settings=false){
   level.value=current?.band || 'A2';
   const close=()=>dialog.close();
   get('.daily-head button').onclick=close;
-  dialog.onclose=()=>dialog.remove();
-
-  function launchTrip(tasks,exam=false){
+  let suspended=false;
+  dialog.onclose=()=>{if(!suspended && !dialog.open)dialog.remove()};
+  // Keep the editor and its unsaved draft intact while browsing history.
+  // A launched session reopens a fresh agenda to reflect any earned credit.
+  let catalog;
+  const links={
+    calendar:showCalendar,
+    topic(id){
+      catalog??=new Map(mapTopics(st).map(row=>[row.id,row.title]));
+      const title=catalog.get(id);
+      return title && {title,open:()=>openTopicById(id,st,save)};
+    }
+  };
+  function showCalendar(slots,agenda,start){
+    const origin=document.activeElement;
+    suspended=true;
     close();
-    import('./independent-ui.js').then(m=>m.openObjectives(st,false,null,{tasks,exam,back:()=>editGoal(st,save,render,settings)}));
+    const calendar=openCalendar(st,slots,agenda,start,links,returnDay);
+    returnDay=undefined;
+    calendar.addEventListener('close',()=>{
+      if(!dialog.isConnected)return;
+      suspended=false;
+      dialog.showModal();
+      if(origin && dialog.contains(origin))origin.focus({preventScroll:true});
+    });
   }
-  const trip=tripEditor(st,dialog,current?.type==='trip'?current:st.settings.savedTrip,update,launchTrip);
+
+  function launchTrip(tasks,exam=false,selectedDay){
+    if(suspended)dialog.remove();
+    else close();
+    import('./independent-ui.js').then(m=>m.openObjectives(st,false,null,{tasks,exam,back:()=>editGoal(st,save,render,settings,selectedDay)}));
+  }
+  const trip=tripEditor(st,dialog,current?.type==='trip'?current:st.settings.savedTrip,update,launchTrip,links);
   function choices(){
     if(rows)return;
     rows=mapTopics(st).filter(r=>subjectWords(st,r.id).some(goalWord))
@@ -220,11 +246,12 @@ export function editGoal(st,save,render,settings=false){
       const valid=trip.valid(plan);
       const row=valid?tripPace(st,plan):null;
       const dirty=changed(plan);
-      trip.render(plan,row,dirty);
+      trip.render(plan,row,dirty,agendaOnly);
       submit.disabled=!valid;
-      submit.textContent=dirty?'Enregistrer':!row?.queue.length?'Fermer':
+      submit.textContent=dirty?'Enregistrer':!agendaOnly?(settings?'Fermer':'Retour au programme'):!row?.queue.length?'Fermer':
         row.queue.length===row.exam.length && row.queue.every((t,i)=>t===row.exam[i])?'Mini-bilan · '+row.queue.length:
-        row.queue.length===1?(row.agenda?.catchup.includes(row.queue[0])?'Rattraper':'Commencer')+' · '+row.queue[0].title:
+        row.queue.length===1?(row.agenda?.catchup.includes(row.queue[0])?'Rattraper':'Commencer')+
+          (row.agenda?.late.length || row.agenda?.info.items.length!==1?' · '+row.queue[0].title:''):
         'Commencer · '+row.queue.length+' séances';
       return;
     }
@@ -310,6 +337,11 @@ export function editGoal(st,save,render,settings=false){
       return;
     }
     if(type==='trip'){
+      if(!agendaOnly){
+        if(settings)close();
+        else setAgenda(true);
+        return;
+      }
       const {queue,exam}=tripPace(st,plan);
       if(queue.length)launchTrip(queue,queue.length===exam.length && queue.every((t,i)=>t===exam[i]));
       else close();
@@ -323,20 +355,21 @@ export function editGoal(st,save,render,settings=false){
   };
   rollDay(st);
   choose(mode);
-  if(mode==='trip' && !settings && !get('.plan-day').hidden){
+  function setAgenda(show){
+    if(agendaOnly!==show){
+      agendaOnly=show;
+      update();
+    }
     const edit=get('.plan-edit');
-    const title=get('#daily-heading');
-    dialog.classList.add('agenda-only');
-    title.textContent='Mon programme';
-    edit.hidden=false;
+    dialog.classList.toggle('agenda-only',show);
+    get('#daily-heading').textContent=show?'Mon programme':'Mon objectif';
+    edit.hidden=!show;
     edit.textContent='Modifier le plan · '+shortDate(current.by);
-    edit.onclick=()=>{
-      dialog.classList.remove('agenda-only');
-      edit.hidden=true;
-      title.textContent='Mon objectif';
-      get('.daily-options').scrollTop=0;
-      get('.goal-method [aria-pressed=true]').focus();
-    };
+    edit.onclick=()=>setAgenda(false);
+    get('.daily-options').scrollTop=0;
+    if(dialog.open)get(show?'.calendar-open':'.goal-method [aria-pressed=true]')?.focus({preventScroll:true});
   }
+  if(agendaOnly)setAgenda(!get('.plan-day').hidden);
   dialog.showModal();
+  if(returnDay)get('.calendar-open')?.click();
 }

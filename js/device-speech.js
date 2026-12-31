@@ -207,6 +207,11 @@ export function setupDeviceSpeech(kit,notify){
     trial.value='';
   }
   language.onchange=()=>{leave();refresh();};
+  const details=get('device-speech');
+  details.addEventListener('toggle',()=>{
+    if(details.open)refresh();
+    else{stop();trial.value=''}
+  });
   kit.addEventListener('toggle',()=>kit.open?refresh():leave());
   window.speechSynthesis?.addEventListener?.('voiceschanged',voices);
   for(const event of ['online','offline','pageshow','focus'])window.addEventListener(event,refresh);
