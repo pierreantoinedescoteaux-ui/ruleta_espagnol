@@ -1,5 +1,7 @@
 # Ruleta · Spanish practice for French speakers
 
+**Our [learning north star](docs/LEARNING-DESIGN.md#north-star)** · Help learners combine familiar Spanish in new situations. [Research and open questions](docs/ENGINE-RESEARCH.md#evidence-for-the-north-star)
+
 **[Rumbo 1.79.0 · Offline installation](docs/OFFLINE.md)** · Open the installed icon online once. Look for **Réglages → Hors ligne → ✓ Prêt hors ligne** before travelling. Use the same [app link](https://pierreantoinedescoteaux-ui.github.io/ruleta_espagnol/) for friends.
 
 **[Rumbo 1.78.0 · Conversation choices](docs/DIALOGUE-EXPANSION.md)** · Try different goals within one medal, answer in more ways and explore nearby words. Open Heure et durée → Dialogues to compare all three levels.

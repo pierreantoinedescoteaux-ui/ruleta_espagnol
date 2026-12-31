@@ -18,6 +18,29 @@ def run(*command):
     return result.stdout.strip()
 
 
+def learning_direction(root):
+    """Surface the decision even if the handoff grows. Check links, not pedagogy."""
+    guide = 'LEARNING-DESIGN.md#north-star'
+    evidence = 'ENGINE-RESEARCH.md#evidence-for-the-north-star'
+    for name in ['AGENTS.md', 'docs/RESUME.md', 'docs/ENGINE-RESEARCH.md', 'docs/TESTING.md']:
+        prefix = 'docs/' if name == 'AGENTS.md' else ''
+        text = (root / name).read_text().partition('## Earlier handoffs')[0]
+        targets = [guide] if name == 'docs/ENGINE-RESEARCH.md' else [guide, evidence]
+        for target in targets:
+            if f']({prefix}{target})' not in text:
+                raise SystemExit(f'Restore the learning handoff in {name} → {target}')
+
+    def section_for(target, heading):
+        text = (root / 'docs' / target.split('#')[0]).read_text()
+        section = text.partition(f'\n## {heading}\n')[2].partition('\n## ')[0].strip()
+        if not section:
+            raise SystemExit(f'Missing learning handoff section → {target}')
+        return section
+
+    section_for(evidence, 'Evidence for the north star')
+    return section_for(guide, 'North star').split('\n\n', 1)[0]
+
+
 def verify(check_tests=True):
     # Both tools should send specialists the same brief.
     codex = {p.stem: p for p in (ROOT/'.codex/agents').glob('*.toml')}
@@ -54,6 +77,7 @@ def verify(check_tests=True):
     print(run('node','scripts/metadata.mjs','--check'))
     print(run('node','scripts/audit-replay.mjs'))
     print(run('node','scripts/check-pilots.mjs'))
+    print(run('node','scripts/study-composition.mjs'))
     run(sys.executable,'-B','tests/acceptance_test.py')
     run(sys.executable,'-B','tests/visual_gallery_test.py')
     run(sys.executable,'-B','tests/ui_review_test.py')
@@ -81,6 +105,7 @@ def main():
     parser.add_argument('--mobile',action='store_true',help='also run the local Playwright flows')
     parser.add_argument('--history',action='store_true',help='also print earlier release notes')
     args = parser.parse_args()
+    print('Learning north star ·', learning_direction(ROOT), flush=True)
     print(run('git','status','--short','--branch'))
     print(run('git','log','-2','--oneline'))
     resume=(ROOT/'docs/RESUME.md').read_text()

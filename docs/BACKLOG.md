@@ -1,5 +1,7 @@
 # Ruleta backlog
 
+**R276 · [Direction saved](LEARNING-DESIGN.md#north-star)**. Test relationship discovery and cross-unit composition under R273–275. Keep the [evidence and gaps](ENGINE-RESEARCH.md#evidence-for-the-north-star) separate from this decision.
+
 **R273–275 · [Engine feasibility](ENGINE-RESEARCH.md)**. Follow up on the first scan. Reproduce alternate-answer credit (for example, debo trabajar for tengo que trabajar) and detector ambiguity (hace … que). Measure unseen reach and review cost, compare evidence policies, then check guided production and the next action against the current path. Reassess dependent UI work using those results. Retain R268–271 as checks.
 
 **R268–271 · [Learning trial](LEARNING-DESIGN.md#first-trial)** · Reproduce the mismatched grammar target and exhausted verb handoff with synthetic profiles. Check direct practice, corrections and later independent use before extending the curriculum. See [the evidence](LINGUISTICS.md#ruleta-baseline) for scope and [the review log](REVIEW.md#learning-design-and-practice) for distinct outcomes. Keep the existing daily credit and phone checks separate.

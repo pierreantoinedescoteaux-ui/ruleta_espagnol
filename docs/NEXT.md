@@ -2,7 +2,7 @@
 
 **Historical pilot brief.** See [the current handoff](project.md) and [roadmap](ROADMAP.md) for the implemented version.
 
-The learner's north star is a playful, slightly surreal 3D game that teaches practical Spanish. Judge it by the new things the learner can say tomorrow. The first investment is vocabulary in context. The game gives practice a place, a rhythm and a visible payoff.
+See the current [learning north star](LEARNING-DESIGN.md#north-star). The original pilot envisioned a playful, slightly surreal 3D game that teaches practical Spanish. Judge it by the new things the learner can say tomorrow. The first investment is vocabulary in context. The game gives practice a place, a rhythm and a visible payoff.
 
 The published baseline is v1.4 at f587d34. A separate local prototype includes an additional 92 cards and experimental art, map and sound. Those files are absent from the published baseline. Treat the art and exact palette as pending creative review. [Research, measurements and reuse terms](REUSE.md).
 

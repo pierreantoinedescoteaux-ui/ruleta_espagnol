@@ -6,6 +6,20 @@
 
 This guide applies to lessons, generation, assessment, scheduling and navigation. It supersedes a fixed exercise sequence when the decision calls for a different task. **Status** — design guidance after 1.94.4. The trials, scoring refinements and navigation ideas below are proposals. [Research and current evidence](LINGUISTICS.md) · [Which shortcuts travel](TRANSFER-GUIDE.md) · [Review IDs](REVIEW.md#learning-design-and-practice).
 
+## North star
+
+**Help learners use what they already know to say something new.** Start with an intention in a unit, compose a meaningful situation from reusable patterns and vocabulary, then vary the challenge across units as the learner grows. The engine should do the combining so the learner can concentrate on speaking.
+
+**Learner decision · R276.** This direction survives changes of chat, model, UI and experiment. It supersedes treating the game world, a larger bank of complete sentences or a fixed number of templates as the goal. Keep the curriculum, the world, chosen drills and good authored examples. Use them to support transfer. The [research brief](ENGINE-RESEARCH.md) records what is and is not working.
+
+- **Compose meanings.** A lesson can ask for a weather condition, an intention, a compatible action and object, a description, a past reference and a reason for a preference. Each part should also work on its own or in another unit. A single answer can exercise many skills together. The learner should be able to say it from French, reply to a Spanish partner with a French cue, then try with less support.
+- **Discover relationships once and reuse them.** Identify senses, categories, grammatical behavior, ordinary actions and contextual associations. Let new vocabulary open up existing activities. Test how much of that knowledge can be inferred and checked in batches. Curate exceptions and inspect samples, including omissions. Hand-authored building blocks are welcome. Measure the work to add a new category and a new construction separately.
+- **Separate requirements from preferences.** A color exercise needs a color. Spanish agreement and the intended meaning must hold. Rain can favor boots, but a dress in the rain is possible. A funny, understandable sentence is welcome. Never mark someone wrong for an unlikely choice alone. Changing the action can make the same scene work with an umbrella. Check *llevar un paraguas* as well as *ponerse las botas*.
+- **Adapt complexity to evidence.** For instance, move from *las botas rojas* to *me gustan las botas rojas*, add a comparison, then combine a condition, plan and reason. Vary one dependency to isolate confusion, combine several to practise real use and revisit in another setting. Skip unneeded steps. No fixed ladder, mandatory lecture or universal exercise length follows from this example.
+- **Keep credit honest.** A correct message can bypass a target. Preserve credit for what was demonstrated, respect hints and legitimate alternatives, and probe ambiguity before inferring a rule error. Try a new noun after *me gusta las botas rojas*. The color agreement was right. Keep independent recall separate from a supplied answer.
+
+**Before handing off learning work**, preserve the changed decision, evidence, counterexample, limitation and next useful test in the [research record](ENGINE-RESEARCH.md#evidence-for-the-north-star) or the existing linked study. State what the learner can now do in a fresh situation. A negative finding is useful. If a result covers only mechanics, say so. Use one relevant check for a small change.
+
 ## Before a build
 
 Use these questions in the existing brief or test. A small edit needs only the relevant check.

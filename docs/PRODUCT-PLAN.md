@@ -1,5 +1,7 @@
 # Ruleta · From the plan to real practice
 
+Use the [learning north star](LEARNING-DESIGN.md#north-star) to choose and evaluate each learning delivery. Record the smallest useful test of reuse and what remains uncertain.
+
 **Ordering update** · [Investigate the shared engine](ENGINE-RESEARCH.md) before building dependent navigation or expanding one exercise at a time. Use the earlier first trial as a regression case. Keep the delivery checks and unrelated fixes below.
 
 ## Learning design across every delivery

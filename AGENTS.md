@@ -1,5 +1,7 @@
 # Instructions for AI assistants working on this repo
 
+**On every resume, read the [learning north star](docs/LEARNING-DESIGN.md#north-star).** Help learners combine familiar knowledge in new situations. Before any learning experiment, build or handoff, identify the reusable decision, the change of context and the evidence. Keep grammar and intended meaning distinct from soft preferences. Preserve the finding and its limits in the [research record](docs/ENGINE-RESEARCH.md#evidence-for-the-north-star) before context is lost. Never infer success from sentence counts.
+
 ## Before design or code
 
 Ask what the learner needs, what can be removed or reused, and how to tell it helped. Prefer the smallest effective change, including a better default or no addition. Give new UI a reason to exist. Keep the method flexible.

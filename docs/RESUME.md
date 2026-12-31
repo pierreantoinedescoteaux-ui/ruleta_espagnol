@@ -1,5 +1,7 @@
 # Resume Ruleta
 
+**Start here · R276** · Read the [learning north star](LEARNING-DESIGN.md#north-star) and [evidence](ENGINE-RESEARCH.md#evidence-for-the-north-star) in a fresh chat. The learner approved the direction. The prototype hand-picks compatible objects. Next test whether relationships can be discovered and reused across units with less review. Preserve unusual but valid combinations. No engine rollout or research Goal activation in this handoff.
+
 **Next priority · [Engine research · R272–275](ENGINE-RESEARCH.md)**. A prepared Goal, reproducible corpus scan and offline composition demo are in the brief. Next compare unseen constructions and review costs once requested. It supersedes starting with a narrow lesson trial. Keep the path, manual practice and independent UI fixes. Hold dependent redesigns. Check the actual Goal status separately.
 
 **Learning research · Documentation only, following 1.94.4.** Read [learning design](LEARNING-DESIGN.md) first for practice work. [R267–271](REVIEW.md#learning-design-and-practice) distinguish the brief from future builds. On authorization, compare the named gustar lesson with a new situation and repeat the verb-to-sentence handoff across Continue. Protect manual scope and all existing records. Check [the open decisions](LEARNING-DESIGN.md#first-trial) before expanding. Keep R265 and the UI board open. No learner history or production app changed in this research pass.

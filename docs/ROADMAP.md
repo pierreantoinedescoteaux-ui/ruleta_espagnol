@@ -1,5 +1,7 @@
 # Ruleta roadmap
 
+**Follow the [learning north star](LEARNING-DESIGN.md#north-star) · R276.** The next research priority is automatic discovery of reusable relationships. Compare a new category and a new construction, then check varied difficulty and transfer across units. [What counts as evidence](ENGINE-RESEARCH.md#evidence-for-the-north-star)
+
 **First · [Prove scalable transfer](ENGINE-RESEARCH.md)**. Before reorganizing practice and Home, test how one engine can combine existing knowledge in new French → Spanish replies. Retain the curriculum and targeted drills. Teach useful chunks and register in context. Dedicated listening and pronunciation work comes later. Keep independent reliability work moving.
 
 **Learning direction · R267–271** · [Design and first trial](LEARNING-DESIGN.md) · [Linguistics research](LINGUISTICS.md) · [Transfer shortcuts](TRANSFER-GUIDE.md). Connect teaching, practice and later use across existing modes. Start with a lesson that really tests its promised contrast and a continuation that cannot recycle a tiny pool. Keep direct practice. Proposed work, outside the 1.94.4 release.

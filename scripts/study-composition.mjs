@@ -114,12 +114,26 @@ assert(shoes.answers[0].includes('los zapatos azules que compré ayer porque me 
 assert(build(scenes[2],4,'blanco','verde').fr.includes('la robe blanche que j’ai achetée'));
 assert(build(scenes[3],11,'negro','azul').fr.endsWith('il me plaît plus que le bleu.'));
 assert(!build(scenes[4],8,'azul','rojo'));
-assert(!build(scenes[0],4,'rojo','verde'));
+// This is a limitation of the original hand-picked lists. A plausible outfit
+// is a preference. Never enshrine rejection of a dress in rain as a requirement.
+const rainDress=build(scenes[0],4,'rojo','verde');
 assert(!build(scenes[0],1,'rojo','rojo'));
 assert.equal(new Set(examples.map(r=>r.fr)).size,examples.length);
+// R276. Exercise the same comparison across two actions. Color swaps or
+// repeated prompts alone cannot satisfy this check. This is authored reuse,
+// not evidence that the fixture inferred compatibility or taught a learner.
+function hasContrast(rows){
+  const has=(fr,es)=>rows.some(r=>r.fr.includes(fr)&&r.answers.some(a=>a.includes(es)));
+  return has('mettre les bottes rouges','ponerme las botas rojas que compré ayer porque me gustan más que las negras')
+    && has('mettre le manteau rouge','ponerme el abrigo rojo que compré ayer porque me gusta más que el negro')
+    && has('acheter la pomme rouge','comprar la manzana roja que vi ayer porque me gusta más que la verde');
+}
+assert(hasContrast(examples),'Lost number contrast or reuse in a different situation');
+assert(!hasContrast(examples.filter(r=>r.i===0)),'Color substitutions alone should fail');
 if(process.argv.includes('--demo')){
   const page=readFileSync(new URL('./study-composition.html',import.meta.url),'utf8');
   process.stdout.write(page.replace('/*DATA*/[]',()=>JSON.stringify(examples).replaceAll('<','\\u003c')));
 }else if(process.argv.includes('--json'))console.log(JSON.stringify(examples));
-else console.log({prompts:examples.length,blocked, matches,negatives,abstain,
+else console.log({authoredContrast:hasContrast(examples),
+  dressInRain:rainDress?'generated':'absent from prototype',prompts:examples.length,blocked, matches,negatives,abstain,
   currentDetector:boots.answers.map(es=>decisions(es).map(h=>h.key))});
