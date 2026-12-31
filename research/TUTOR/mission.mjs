@@ -28,6 +28,6 @@ export function mission(bank,s,goal,day,options={}){
     if(changed?.context!==goal.context&&changed?.format==='reply')return changed
   }
   return {...goal,scope:'guided',lane:'mission',help:[],new:false,
-    cue:ready||options.hard?'Explique ton choix.':goal.cue,open:!!(ready||options.hard),
+    cue:ready||options.hard?'Réponds avec tes mots.':goal.cue,open:!!(ready||options.hard),
     why:ready?'À toi de choisir les mots.':'Combine les éléments déjà pratiqués.'}
 }

@@ -246,9 +246,23 @@ export function course(cards=[],extras=[],discover=infer){
       longest=Math.max(longest,span.split(' ').length)
     }
   }
+  // Only disclosure flows across labels. A phrase shown on a vocabulary
+  // card can solve a construction, but recalling that card never credits it.
+  const chunks=[
+    ['desire',/\b(?:tengo|tienes?|tenemos|tienen|tener) ganas de\b/],
+    ['duration',/\bdesde hace\b/],
+    ['plan',/\b(?:voy|vas|va|vamos|van|ir) a [a-záéíóúñ]+(?:ar|er|ir|ír)(?:me|te|se|nos)?\b/u],
+    ['number',/\bgustan?\b/],
+    ['gustar-past',/(?:^| )gust(?:ó|aron)(?: |$)/],
+    ['comparison',/\bmás (?:[^.?!]* )?que\b/],
+    ['past',/(?:^| )compré(?: |$)/],
+    ['pronoun',/\b(?:(?:me|te|se|nos) (?:voy|vas|va|vamos|van) a poner|poner(?:me|te|se|nos))\b/]
+  ]
   function exposed(text){
     const tokens=norm(text).replace(/[«»·]/g,' ').split(/\s+/)
     const keys=new Set()
+    const line=tokens.join(' ')
+    for(const [k,re] of chunks)if(re.test(line))keys.add(k)
     for(let i=0;i<tokens.length;i++){
       let span=''
       for(let j=i;j<Math.min(tokens.length,i+longest);j++){

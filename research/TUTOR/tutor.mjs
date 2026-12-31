@@ -1,4 +1,4 @@
-import {surface,unseen} from './novelty.mjs'
+import {response,unseen} from './novelty.mjs'
 import {combine,column,scaffold} from './conversation.mjs'
 // Pure request selection over a synthetic event projection. No transcripts or app writes.
 export function start(options={}){
@@ -110,6 +110,10 @@ function project(s,e){
     }else if(k&&e.new)s.follow={kind:'fade',key:k}
   }
 }
+function invitationId(t){
+  const source=t.invitation??t
+  return JSON.stringify([source.target,source.context])
+}
 export function submit(s,t,o,id,day){
   if(!t||!id||s.withdrawn['#'+id]||s.seen['#'+id]||!Number.isSafeInteger(day)||day<0||day<Math.max(s.log.at(-1)?.day??0,s.displayDay??0))return
   if(s.focus&&(t.scope!==s.focus.label||!s.focus.targets.includes(t.target)))return
@@ -122,11 +126,11 @@ export function submit(s,t,o,id,day){
   // Help may have been viewed and abandoned. Save its effect on this
   // attempt so a replay cannot turn a near echo into delayed transfer.
   const recent=t.skills.filter(k=>s.exposure[k]!=null&&day-s.exposure[k]<7)
-  const supportedByModel=s.reveals?.[JSON.stringify([t.redirected??t.target,t.context])]===day||undefined
+  const supportedByModel=o.fullModel||s.reveals?.[invitationId(t)]===day||undefined
   const production=['reply','sentence'].includes(t.format)
   const e={id,day,diagnostic,supportedByModel,redirected:t.redirected,recent:recent.length?recent:undefined,exposed:t.exposed,focusBefore:s.focus?structuredClone(s.focus):undefined,endFocus:s.focus?.targets.at(-1)===t.target,target:t.target,scope:t.scope??'guided',context:t.context,object:t.object,other:t.other,
     format:t.format,production,lane:t.lane,
-    ...production?{surface:surface(t.models?.[0]),fresh:unseen(s,t)}:{},
+    ...production?{surface:response(t,o),fresh:unseen(s,t,o),member:o.member,invitation:t.invitation}:{},
     returnTo:t.returnTo,new:t.new,position:t.position,message:o.message,delay:o.delay,
     skills:t.skills,supplied,...result({...t,supplied,supportedByModel},o)}
   project(s,e)
@@ -152,13 +156,32 @@ export function revise(s,id,observation){
   if(i<0)return s
   if(observation){
     const event=raw.log[i]
-    event.supplied=unique([...event.supplied,...event.shown,...observation.help??[]])
+    const full=observation.fullModel||observation.help?.includes('full')
+    const help=full?(event.invitation?.skills??event.skills):(observation.help??[])
+    if(full){
+      event.supportedByModel=true
+      const model=event.invitation?.surface??event.surface
+      if(model)raw.displays[model]=true
+      if(event.invitation){
+        raw.reveals??={}
+        const key=invitationId(event)
+        raw.reveals[key]=Math.max(raw.reveals[key]??0,event.day)
+      }
+    }
+    observation={...observation,help}
+    event.supplied=unique([...event.supplied,...event.shown,...help])
+    event.exposed=unique([...event.exposed??[],...help])
+    // A reinterpretation cannot establish a changed surface on its own.
+    // Ignore uncertain identities for a new transfer claim.
+    if(observation.member!=null&&observation.member!==event.member)event.fresh=false
     delete event.supported
     Object.assign(event,result(event,observation),{message:observation.message,diagnostic:[]})
     // Reproject subsequent same-day echoes if a correction adds a disclosure.
     for(const later of raw.log.slice(i+1)){
-      if(later.day-event.day>=7)break
-      const masked=later.skills.filter(k=>event.shown.includes(k))
+      if(full&&later.surface&&later.surface===(event.invitation?.surface??event.surface))
+        later.fresh=false
+      if(later.day-event.day>=7)continue
+      const masked=later.skills.filter(k=>event.shown.includes(k)||event.exposed.includes(k))
       if(masked.length)later.recent=unique([...(later.recent??[]),...masked])
       if(later.day!==event.day)continue
       later.shown=unique([...later.shown,...masked])
@@ -166,6 +189,11 @@ export function revise(s,id,observation){
       for(const field of ['credit','penalty'])later[field]=later[field].filter(k=>!masked.includes(k))
       if(later.supported)later.supported=later.supported.filter(k=>!masked.includes(k))
       later.pending=later.pending.filter(([k])=>!masked.includes(k))
+      if(full&&later.invitation&&invitationId(later)===invitationId(event)){
+        later.supportedByModel=true
+        later.supported=unique([...later.supported??[],...later.credit])
+        later.credit=[]
+      }
     }
   }
   else {

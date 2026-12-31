@@ -1,3 +1,5 @@
+import {surface} from './novelty.mjs'
+import {indexParts,openReading} from './open.mjs'
 // A low-dependency alternative to themed action selection. Almost any referent
 // can be the subject of an article or a detail someone liked in an illustration.
 import {norm,task,observe} from './contract.mjs'
@@ -93,23 +95,32 @@ export function indexAnswers(bank){
       else if(index.get(label)!==t)index.set(label,null)
     }
   }
+  index.parts=indexParts(bank)
   return index
 }
 export function interpret(index,t,answer,help=[]){
-  if(t.open&&(t.fact||t.role)){
-    const option=index.get((t.fact?t.context:t.opening)+'|'+norm(answer))
-    if(!option)return [t,{message:'unknown',evidence:{},help}]
+  if(t.open){
+    const keyed=t.fact||t.role
+    const key=(t.fact?t.context:t.opening)+'|'+norm(answer)
+    const exact=keyed?index.get(key):undefined
+    const invitation={skills:t.skills,target:t.target,context:t.context,surface:surface(t.models[0])}
+    if(!keyed&&observe(t,answer).member>=0)return [{...t,invitation},observe(t,answer,help)]
+    const reading=!exact?openReading(index.parts,t,answer):undefined
+    const option=exact??reading?.task
+    if(!option)return [{...t,invitation},keyed?{message:'unknown',evidence:{},help}:observe(t,answer,help)]
     const match=t.role&&option.skills.includes(t.target)?{...option,target:t.target}:option
     const disclosed=help.includes('full')?t.skills:help.filter(k=>t.skills.includes(k))
     // A displayed complete answer prevents independent scoring on this
     // turn. A different noun in the learner's response was never shown.
     // Keep that use as supported without inventing a need for remediation.
     const full=help.includes('full')
-    const o=observe(match,answer,full?disclosed:help)
+    const o=reading?{...reading.observation,help:full?disclosed:help}:observe(match,answer,full?disclosed:help)
+    if(full)o.fullModel=true
     if(full)for(const k of match.skills){
       if(!disclosed.includes(k)&&o.evidence[k]==='independent')o.evidence[k]='supported'
     }
     return [{...match,open:true,scope:t.scope,lane:t.lane,supplied:t.supplied,
+      invitation,
       redirected:match.target!==t.target?t.target:undefined,
       exposed:[...t.exposed??[],...disclosed]},o]
   }

@@ -11,7 +11,15 @@ export function surface(text){
   return (id>>>0).toString(36)
 }
 
-export function unseen(s,t){
-  const id=surface(t.models?.[0])
+// An observed alternative can itself be a previously taught example.
+export function response(t,o){
+  if(!t.models?.length)return
+  const i=o?.member
+  if(!Number.isInteger(i))return surface(t.models[0])
+  return surface(t.models[i]??t.variants?.[i-t.models.length]?.text)
+}
+
+export function unseen(s,t,o){
+  const id=response(t,o)
   return !!id&&!s.encountered[id]&&!s.displays[id]
 }

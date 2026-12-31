@@ -1,3 +1,4 @@
+import {unseen} from './novelty.mjs'
 import {writeFileSync} from 'node:fs'
 import {present} from './present.mjs'
 import {catalog} from './catalog.mjs'
@@ -56,7 +57,7 @@ function replay(profile,world,policy,budget){
       if(q.format==='reply')stats.replies++
       if(q.context==='chronique')stats.columns++
       if(q.skills.length>=3)stats.multi++
-      const delayed=m?.productionDay!=null&&day-m.lastDay>=7&&day-(s.exposure[k]??-Infinity)>=7&&!m.used.includes(q.context)&&
+      const delayed=m?.identifiedDay!=null&&unseen(s,q)&&day-m.lastDay>=7&&day-(s.exposure[k]??-Infinity)>=7&&!m.used.includes(q.context)&&
         ['reply','sentence'].includes(q.format)&&!o.help.includes(k)
       if(delayed)stats.delayed++
       const e=submit(s,q,o,'answer'+seq++,day)

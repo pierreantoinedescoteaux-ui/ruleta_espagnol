@@ -6,15 +6,18 @@ export function observe(t,answer,help=[]){
   const same=x=>norm(x)===norm(answer)&&(!/[¿?]/.test(answer)||/[¿?]/.test(x))
   const evidence={}
   let message='unknown'
-  if(t.models.some(same)){
+  const matched=t.models.findIndex(same)
+  let member=matched
+  if(matched!==-1){
     message='met'
     for(const k of t.skills)evidence[k]='independent'
   }else{
     const alt=t.variants?.find(v=>same(v.text))
     if(alt){
+      member=t.models.length+t.variants.indexOf(alt)
       message=alt.message
       Object.assign(evidence,alt.evidence)
     }
   }
-  return {evidence,message,help,basis:'finite'}
+  return {evidence,message,help,basis:'finite',member}
 }
