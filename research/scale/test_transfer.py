@@ -111,6 +111,12 @@ class Transfer(unittest.TestCase):
         self.assertTrue(report['COMPOSE/discovered']['answer_differences'])
         self.assertGreater(report['propagation/discovered']['by_role']['wear']['repeated_surface'],0)
 
+    def test_opaque_keys_and_translations_survive_propagation(self):
+        rows = t.scenes(self.cards,self.facts)
+        water = next(row for row in rows if row['item']=='cafe.agua')
+        self.assertEqual(water['lexeme']['es'],'el agua')
+        self.assertEqual(water['role'],'drink')
+
     def test_process_and_missing_adapter(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

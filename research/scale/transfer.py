@@ -104,15 +104,16 @@ def scenes(cards, facts):
         for context in settings:
             for c in cards:
                 if facts.get(c['key'],{}).get('roles',{}).get(role) is True:
-                    out.append(dict(role=role,context=context,item=c['key']))
+                    out.append(dict(role=role,context=context,item=c['key'],lexeme={'es':c['es'],'fr':c['fr']}))
     return out
 
 
 def public_tasks(cards, facts):
     _, k = controls(cards)
+    lex = {c['key']:{'es':c['es'],'fr':c['fr']} for c in cards}
     def ask(item, role, ctx, parts):
         keys = [k(item),k('rojo'),k('negro')]
-        return dict(role=role, context=ctx, item=keys[0], colors=keys[1:],
+        return dict(role=role, context=ctx, item=keys[0], lexeme=lex[keys[0]], colors=keys[1:],
                     parts=parts, facts={x:facts.get(x,{}) for x in keys})
     ladder = ['description','preference','comparison','plan','condition','past','reason']
     # 'plan' takes over as the main clause. An existing comparison becomes its motive.
@@ -163,7 +164,7 @@ def rendering(reqs, results):
             continue
         if not set(req['parts']).issubset(res.get('parts',[])):
             issues.append([i,'missing requested part'])
-        obj = json.loads(req['item'])[0]
+        obj = req['lexeme']['es']
         a,b,c,d = ANCHORS[obj]
         es,fr = content(res['es']),content(res['fr'])
         if a not in es or c not in fr:
@@ -179,7 +180,7 @@ def rendering(reqs, results):
             issues.append([i,'check condition, past and reason'])
         # Narrow controls for this specified wording. Other valid realizations need inspection.
         if 'reason' in req['parts']:
-            plural = json.loads(req['item'])[0].startswith(('las ','los '))
+            plural = req['lexeme']['es'].startswith(('las ','los '))
             want = 'gustan' if plural else 'gusta'
             words = content(res['es']).split()
             if want not in words or ('gusta' if plural else 'gustan') in words:
