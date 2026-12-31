@@ -1,0 +1,281 @@
+{
+"s:alarm": [
+"réveil et alarmes"
+],
+"s:audio": [
+"volume du son"
+],
+"s:calendar": [
+"agenda et rendez-vous"
+],
+"s:cooking": [
+"cuisine et recettes"
+],
+"s:datetime": [
+"date et heure"
+],
+"s:email": [
+"e-mails"
+],
+"s:general": [
+"conversation générale et blagues"
+],
+"s:iot": [
+"lumières et appareils de la maison"
+],
+"s:lists": [
+"listes de courses et de tâches"
+],
+"s:music": [
+"musique et chansons"
+],
+"s:news": [
+"actualités"
+],
+"s:play": [
+"écouter de la musique, la radio, des livres audio et jouer"
+],
+"s:qa": [
+"questions de culture générale"
+],
+"s:recommendation": [
+"recommandations de sorties, films et restaurants"
+],
+"s:social": [
+"réseaux sociaux"
+],
+"s:takeaway": [
+"commander un repas à emporter"
+],
+"s:transport": [
+"transports, trains, taxis et trafic"
+],
+"s:weather": [
+"météo"
+],
+"v:Problems": [
+"problèmes et demander de l’aide"
+],
+"v:Transport": [
+"prendre le bus et le train"
+],
+"v:Directions": [
+"demander son chemin"
+],
+"v:Taxi": [
+"prendre un taxi"
+],
+"v:Lodging": [
+"réserver une chambre d’hôtel"
+],
+"v:Money": [
+"argent, banque et change"
+],
+"v:Eating": [
+"manger au restaurant"
+],
+"v:Bars": [
+"commander à boire dans un bar"
+],
+"v:Shopping": [
+"faire des achats en magasin"
+],
+"v:Driving": [
+"conduire et louer une voiture"
+],
+"v:Authority": [
+"police et autorités"
+],
+"v:Emergencies": [
+"urgences médicales"
+],
+"t:Animaux de Colombie": [
+"Animaux de Colombie"
+],
+"t:Arts et sorties": [
+"Arts et sorties"
+],
+"t:Au café": [
+"Au café"
+],
+"t:Au café à Cartagena": [
+"Au café à Cartagena"
+],
+"t:Au marché": [
+"Au marché"
+],
+"t:Au quotidien en Colombie": [
+"Au quotidien en Colombie"
+],
+"t:Au restaurant": [
+"Au restaurant"
+],
+"t:Au travail": [
+"Au travail"
+],
+"t:Chez moi": [
+"Chez moi"
+],
+"t:Choisir son plat": [
+"Choisir son plat"
+],
+"t:Course à pied": [
+"Course à pied"
+],
+"t:Dans les transports": [
+"Dans les transports"
+],
+"t:De l’adjectif à l’adverbe": [
+"De l’adjectif à l’adverbe"
+],
+"t:Donner son avis": [
+"Donner son avis"
+],
+"t:Du français à l’espagnol": [
+"Du français à l’espagnol"
+],
+"t:Du jardin à la mer": [
+"Du jardin à la mer"
+],
+"t:Du verbe au nom": [
+"Du verbe au nom"
+],
+"t:Décrire un lieu": [
+"Décrire un lieu"
+],
+"t:Décrire une personne": [
+"Décrire une personne"
+],
+"t:Dépannage Internet": [
+"Dépannage Internet"
+],
+"t:En classe": [
+"En classe"
+],
+"t:Faire connaissance à Cali": [
+"Faire connaissance à Cali"
+],
+"t:Faire les courses": [
+"Faire les courses"
+],
+"t:Heure et durée": [
+"Heure et durée"
+],
+"t:La météo": [
+"La météo"
+],
+"t:La toilette et les soins": [
+"La toilette et les soins"
+],
+"t:Le corps en mouvement": [
+"Le corps en mouvement"
+],
+"t:Les adjectifs et les accords": [
+"Les adjectifs et les accords"
+],
+"t:Les couleurs": [
+"Les couleurs"
+],
+"t:Les faux amis": [
+"Les faux amis"
+],
+"t:Les pronoms compléments": [
+"Les pronoms compléments"
+],
+"t:Les pronoms sujets": [
+"Les pronoms sujets"
+],
+"t:Les services en ville": [
+"Les services en ville"
+],
+"t:Les verbes de A à Z": [
+"Les verbes de A à Z"
+],
+"t:Mon quartier et mes proches": [
+"Mon quartier et mes proches"
+],
+"t:Monter un projet": [
+"Monter un projet"
+],
+"t:Nombres et quantités": [
+"Nombres et quantités"
+],
+"t:Objets perdus": [
+"Objets perdus"
+],
+"t:Parler des autres": [
+"Parler des autres"
+],
+"t:Pays et langues": [
+"Pays et langues"
+],
+"t:Paysages et sentiers": [
+"Paysages et sentiers"
+],
+"t:Poser des questions": [
+"Poser des questions"
+],
+"t:Quand et où ?": [
+"Quand et où ?"
+],
+"t:Quel temps choisir ?": [
+"Quel temps choisir ?"
+],
+"t:Qui, quoi ou quel lieu ?": [
+"Qui, quoi ou quel lieu ?"
+],
+"t:Raconter une histoire": [
+"Raconter une histoire"
+],
+"t:Randonnée en groupe": [
+"Randonnée en groupe"
+],
+"t:Relier les idées": [
+"Relier les idées"
+],
+"t:Se faire comprendre": [
+"Se faire comprendre"
+],
+"t:Se présenter": [
+"Se présenter"
+],
+"t:Sports et jeux": [
+"Sports et jeux"
+],
+"t:Un sentier fermé": [
+"Un sentier fermé"
+],
+"t:Une soirée salsa à Cali": [
+"Une soirée salsa à Cali"
+],
+"t:Vacances et loisirs": [
+"Vacances et loisirs"
+],
+"t:Visite guidée": [
+"Visite guidée"
+],
+"t:Vivre ensemble": [
+"Vivre ensemble"
+],
+"t:Vêtements et boutiques": [
+"Vêtements et boutiques"
+],
+"t:Would, could et should": [
+"Would, could et should"
+],
+"t:À la carte": [
+"À la carte"
+],
+"t:À la pharmacie": [
+"À la pharmacie"
+],
+"t:À la salle de sport": [
+"À la salle de sport"
+],
+"t:Écrans et messages": [
+"Écrans et messages"
+],
+"t:Émotions": [
+"Émotions"
+]
+}
