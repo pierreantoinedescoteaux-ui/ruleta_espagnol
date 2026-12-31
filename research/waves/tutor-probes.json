@@ -1,0 +1,159 @@
+{
+  "incidental": [
+    {
+      "name": "core",
+      "model": "Retiens le sens dans cette situation. · Dis en espagnol « le manteau ». · el abrigo · N’oublie pas le manteau s’il fait froid. → No olvides el abrigo si hace frío.",
+      "cue": "S’il fait froid… Si ___ frío…",
+      "text": "hace",
+      "credit": [
+        "condition"
+      ],
+      "shown": []
+    },
+    {
+      "name": "core",
+      "model": "El reloj rojo · la gorra roja · los tenis rojos · las medias rojas. · Dis en espagnol « rouge ». · rojo · Je porte les chaussures rouges. → Llevo los tenis rojos.",
+      "cue": "Les cahiers rouges · los cuadernos ___",
+      "text": "rojos",
+      "credit": [
+        "color"
+      ],
+      "shown": []
+    },
+    {
+      "name": "topics",
+      "model": "Retiens le sens dans cette situation. · Dis en espagnol « le manteau ». · el abrigo · N’oublie pas le manteau s’il fait froid. → No olvides el abrigo si hace frío.",
+      "cue": "S’il fait froid… Si ___ frío…",
+      "text": "hace",
+      "credit": [
+        "condition"
+      ],
+      "shown": []
+    },
+    {
+      "name": "topics",
+      "model": "El reloj rojo · la gorra roja · los tenis rojos · las medias rojas. · Dis en espagnol « rouge ». · rojo · Je porte les chaussures rouges. → Llevo los tenis rojos.",
+      "cue": "Les cahiers rouges · los cuadernos ___",
+      "text": "rojos",
+      "credit": [
+        "color"
+      ],
+      "shown": []
+    },
+    {
+      "name": "topicsWithBaseDisplay",
+      "model": "Retiens le sens dans cette situation. · Dis en espagnol « le manteau ». · el abrigo · N’oublie pas le manteau s’il fait froid. → No olvides el abrigo si hace frío.",
+      "cue": "S’il fait froid… Si ___ frío…",
+      "text": "hace",
+      "credit": [
+        "condition"
+      ],
+      "shown": []
+    },
+    {
+      "name": "topicsWithBaseDisplay",
+      "model": "El reloj rojo · la gorra roja · los tenis rojos · las medias rojas. · Dis en espagnol « rouge ». · rojo · Je porte les chaussures rouges. → Llevo los tenis rojos.",
+      "cue": "Les cahiers rouges · los cuadernos ___",
+      "text": "rojos",
+      "credit": [
+        "color"
+      ],
+      "shown": []
+    },
+    {
+      "name": "topicsWithHorizonGuard",
+      "model": "Retiens le sens dans cette situation. · Dis en espagnol « le manteau ». · el abrigo · N’oublie pas le manteau s’il fait froid. → No olvides el abrigo si hace frío.",
+      "cue": "S’il fait froid… Si ___ frío…",
+      "text": "hace",
+      "credit": [],
+      "shown": [
+        "condition"
+      ]
+    },
+    {
+      "name": "topicsWithHorizonGuard",
+      "model": "El reloj rojo · la gorra roja · los tenis rojos · las medias rojas. · Dis en espagnol « rouge ». · rojo · Je porte les chaussures rouges. → Llevo los tenis rojos.",
+      "cue": "Les cahiers rouges · los cuadernos ___",
+      "text": "rojos",
+      "credit": [],
+      "shown": [
+        "color"
+      ]
+    },
+    {
+      "name": "topicsWithBoth",
+      "model": "Retiens le sens dans cette situation. · Dis en espagnol « le manteau ». · el abrigo · N’oublie pas le manteau s’il fait froid. → No olvides el abrigo si hace frío.",
+      "cue": "S’il fait froid… Si ___ frío…",
+      "text": "hace",
+      "credit": [],
+      "shown": [
+        "condition"
+      ]
+    },
+    {
+      "name": "topicsWithBoth",
+      "model": "El reloj rojo · la gorra roja · los tenis rojos · las medias rojas. · Dis en espagnol « rouge ». · rojo · Je porte les chaussures rouges. → Llevo los tenis rojos.",
+      "cue": "Les cahiers rouges · los cuadernos ___",
+      "text": "rojos",
+      "credit": [],
+      "shown": [
+        "color"
+      ]
+    }
+  ],
+  "paraphrase": [
+    {
+      "name": "topics",
+      "total": 87,
+      "firstHit": 87,
+      "unassisted": 87,
+      "unassistedTransfer": 87,
+      "afterReveal": 87,
+      "afterRevealTransfer": 0,
+      "firstFailure": null
+    },
+    {
+      "name": "topicsWithBaseDisplay",
+      "total": 87,
+      "firstHit": 87,
+      "unassisted": 87,
+      "unassistedTransfer": 87,
+      "afterReveal": 87,
+      "afterRevealTransfer": 87,
+      "firstFailure": [
+        "Voy a contarles que quiero comprar este producto para mi tienda.",
+        "Les contaré que quiero comprar este producto para mi tienda."
+      ]
+    },
+    {
+      "name": "topicsWithHorizonGuard",
+      "total": 87,
+      "firstHit": 87,
+      "unassisted": 87,
+      "unassistedTransfer": 87,
+      "afterReveal": 87,
+      "afterRevealTransfer": 87,
+      "firstFailure": [
+        "Voy a contarles que quiero comprar este producto para mi tienda.",
+        "Les contaré que quiero comprar este producto para mi tienda."
+      ]
+    },
+    {
+      "name": "topicsWithBoth",
+      "total": 87,
+      "firstHit": 87,
+      "unassisted": 87,
+      "unassistedTransfer": 87,
+      "afterReveal": 87,
+      "afterRevealTransfer": 0,
+      "firstFailure": null
+    }
+  ],
+  "undo": {
+    "originalId": "e0",
+    "retryDay2": null,
+    "retryDay3": null,
+    "explicitNewId": "unique",
+    "events": 1
+  }
+}

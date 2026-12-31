@@ -4,6 +4,8 @@
 
 ## Research wave 3
 
+A fresh assignment begins with the [role reservation](research/waves/README.md#start-or-resume). Confirm role, destination and run ID in chat before research. A duplicate stops before doing work. This also applies to the optional KNOWLEDGE and VALIDATE challengers. Read-only reviews and the coordinator never claim a builder role. Use the [short goals](research/waves/GOALS.md) for new sessions.
+
 For INTEGRATE, REUSE, COMPOSE, TUTOR or a request to continue a wave branch, follow [the current wave](research/waves/README.md) and its role brief. This supersedes old Goal routing and local-only research instructions below for these four assignments. A coordinator uses [the comparison and handoff procedure](research/waves/COORDINATE.md). Read prior failures as evidence, not as architectural constraints.
 
 ## Find the responsible area

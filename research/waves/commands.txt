@@ -1,14 +1,25 @@
-INTEGRATE
-Build the playable offline Ruleta learning loop from Continue through a real correction to later independent reuse. In pierreantoinedescoteaux-ui/ruleta_espagnol fetch research/w3-INTEGRATE and research/waves, use a clean dedicated checkout of research/w3-INTEGRATE, and execute research/waves/INTEGRATE.md and research/waves/README.md as your Goal. Start with the bundled engines now. Challenge the architecture, iterate beyond the first draft, publish checkpoints only on your branch and verify the remote SHA. No production changes.
+REUSE — Make new Spanish words usable in different exercises and situations automatically, with the right meaning and minimal review. Prove how cheaply this scales to unfamiliar topics.
 
-REUSE
-Make unfamiliar bilingual vocabulary unlock useful exercises automatically, preserving the intended sense across topics at low review cost. In pierreantoinedescoteaux-ui/ruleta_espagnol fetch research/w3-REUSE and research/waves, use a clean dedicated checkout of research/w3-REUSE, and execute research/waves/REUSE.md and research/waves/README.md as your Goal. Challenge the architecture, iterate beyond the first draft, publish checkpoints only on your branch and verify the remote SHA. No production changes.
+pierreantoinedescoteaux-ui/ruleta_espagnol · Check out research/w3-REUSE. Follow research/waves/REUSE.md and research/waves/README.md. First run python3 -B research/waves/session.py claim REUSE. Stop on conflict. Choose your method, iterate and publish verified research only.
 
-COMPOSE
-Build reusable French-to-Spanish tasks and guided conversations with real variety, fair grading and targeted follow-ups across new topics. In pierreantoinedescoteaux-ui/ruleta_espagnol fetch research/w3-COMPOSE and research/waves, use a clean dedicated checkout of research/w3-COMPOSE, and execute research/waves/COMPOSE.md and research/waves/README.md as your Goal. Challenge the architecture, iterate beyond the first draft, publish checkpoints only on your branch and verify the remote SHA. No production changes.
+COMPOSE — Build reusable pieces that let learners express new ideas across topics. Vary the challenge, accept valid Spanish and isolate what actually went wrong, even on the next round.
 
-TUTOR
-Make Continue teach new Spanish, repair only the missing skill and test later transfer without losing chosen practice or progress. In pierreantoinedescoteaux-ui/ruleta_espagnol fetch research/w3-TUTOR and research/waves, use a clean dedicated checkout of research/w3-TUTOR, and execute research/waves/TUTOR.md and research/waves/README.md as your Goal. Challenge the architecture, iterate beyond the first draft, publish checkpoints only on your branch and verify the remote SHA. No production changes.
+pierreantoinedescoteaux-ui/ruleta_espagnol · Check out research/w3-COMPOSE. Follow research/waves/COMPOSE.md and research/waves/README.md. First run python3 -B research/waves/session.py claim COMPOSE. Stop on conflict. Choose your method, iterate and publish verified research only.
 
-COORDINATOR · after results arrive
-Review the current Ruleta wave on GitHub. Fetch research/waves in pierreantoinedescoteaux-ui/ruleta_espagnol and follow research/waves/COORDINATE.md from that branch. Pin available commits and independently replay the best alternatives alone and combined. Preserve evidence, unresolved gaps and a runnable fallback. Recommend what to adopt and what to replace. Leave production and active branches untouched.
+INTEGRATE — Make Continue playable offline. Teach something useful, combine it, repair one mistake and show the learner can reuse it later with less help. Prove the whole journey on mobile.
+
+pierreantoinedescoteaux-ui/ruleta_espagnol · Check out research/w3-INTEGRATE. Follow research/waves/INTEGRATE.md and research/waves/README.md. First run python3 -B research/waves/session.py claim INTEGRATE. Stop on conflict. Choose your method, iterate and publish verified research only.
+
+VALIDATE — Independently discover how to recognize what a learner communicated, what they demonstrated and exactly what needs practice, even in surprising answers. Beat a simple baseline on unseen tasks.
+
+pierreantoinedescoteaux-ui/ruleta_espagnol · Start from research/waves and use research/CLAUDE-VALIDATE-A. Follow research/waves/VALIDATE.md and research/waves/README.md. First run python3 -B research/waves/session.py claim VALIDATE. Stop on conflict. Choose your method, iterate and publish verified research only.
+
+KNOWLEDGE — Find the cheapest way for small models to turn unfamiliar vocabulary into trustworthy, reusable knowledge at build time. Demonstrate what a learner can do with it offline.
+
+pierreantoinedescoteaux-ui/ruleta_espagnol · Start from research/waves and use research/CLAUDE-KNOWLEDGE-A. Follow research/waves/KNOWLEDGE.md and research/waves/README.md. First run python3 -B research/waves/session.py claim KNOWLEDGE. Stop on conflict. Choose your method, iterate and publish verified research only.
+
+TUTOR — Combine the strongest existing tutor ideas. Make Continue teach, repair and revisit across months without giving away credit or losing progress. Prove which pieces earn their place.
+
+pierreantoinedescoteaux-ui/ruleta_espagnol · Check out research/w3-TUTOR. Follow research/waves/TUTOR.md and research/waves/README.md. First run python3 -B research/waves/session.py claim TUTOR. Stop on conflict. Choose your method, iterate and publish verified research only.
+
+COORDINATOR — Decide which changes actually help a learner express new ideas independently. In pierreantoinedescoteaux-ui/ruleta_espagnol on research/waves follow research/waves/COORDINATE.md. Independently replay pinned candidates alone and together. Preserve failures and propose the simplest proven combination. No builder claim, merge or deployment.

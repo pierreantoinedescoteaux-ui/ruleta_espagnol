@@ -1,6 +1,6 @@
 # COMPOSE · Make new meanings usable in varied conversation
 
-Own research/COMPOSE/ only. Read [wave rules](README.md), [transfer results](../COMPOSE/TRANSFER-RESULTS.md), [external comparison](EVIDENCE.md) and run `python3 -B scripts/areas.py COMPOSE`.
+Own research/COMPOSE/ only. An optional VALIDATE challenger tests answers independently. Keep your own usable checker. Let the coordinator compare the two after freezing each version. Read [wave rules](README.md), [transfer results](../COMPOSE/TRANSFER-RESULTS.md), [external comparison](EVIDENCE.md) and run `python3 -B scripts/areas.py COMPOSE`.
 
 **Deliver an executable bilingual task generator and answer interpreter that a separate offline client can consume.** Work backwards from a conversation where the learner makes an unscripted choice. Compare a different composition or checking strategy to the existing workshop. Claude can experiment separately with discovery and filtering. Do not wait for it.
 

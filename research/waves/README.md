@@ -6,7 +6,7 @@
 
 ## Start or resume
 
-[Copy a launch prompt](commands.txt) · [Learning principles](../../docs/LEARNING-DESIGN.md#north-star) · [Existing evidence and Claude](EVIDENCE.md) · [Coordinator and next wave](COORDINATE.md)
+[Copy one short goal](GOALS.md) · [Independent TUTOR review](TUTOR-REVIEW.md) · [Learning principles](../../docs/LEARNING-DESIGN.md#north-star) · [Existing evidence and Claude](EVIDENCE.md) · [Coordinator and next wave](COORDINATE.md)
 
 | Goal | Branch, separate checkout per chat | Only write under | Deliver |
 |---|---|---|---|
@@ -15,13 +15,18 @@
 | [COMPOSE](COMPOSE.md) | research/w3-COMPOSE | research/COMPOSE/ | Variable bilingual tasks, quality decisions and fair answer evidence |
 | [TUTOR](TUTOR.md) | research/w3-TUTOR | research/TUTOR/ | Continuous progression, repair and delayed reuse across sessions |
 
-This branch supersedes old local-only, Build 2 and completed assignment instructions for these four goals. Read your linked brief, prior result and relevant area guidance. INTEGRATE is the active builder for coordination area X. CONNECT remains the diagnostic. COURSE is a separate future owner. Never reuse a previous completion as the current goal.
+This branch supersedes old local-only, Build 2 and completed assignment instructions for these four goals. Read your linked brief, prior result and relevant area guidance. INTEGRATE is the active builder for coordination area X. CONNECT remains the diagnostic. COURSE is running independently on research/CLAUDE-COURSE-A. Its existing contract stays intact. Never reuse a previous completion as the current goal.
 
-1. Fetch the named branch and `research/waves` from origin. If in an older checkout, use a separate worktree or clean clone of the named branch. Preserve dirty work, including unpushed checkpoints. Never reset, force push or switch a shared worktree. Use one writer per branch. If another chat is already working there, coordinate or use a separately named proposal.
-2. From the root, run `python3 -B research/waves/session.py start ROLE` with the uppercase name. It checks the remote pointer, ancestry and local checkout. Read `research/ROLE/wave-3.json` if present, inspect the latest diff and rerun the most informative small check. A stopped chat can resume here. Missing network or shallow history means unverified, not permission to start over. Fetch history or continue already verified independent work locally and preserve a patch.
-3. `python3 -B research/waves/session.py board` reads published checkpoints across the four branches. It does not read other chats, execute their code or indicate whether someone is currently typing. No checkpoint means no published result yet. Use a pinned base while other chats work. Read sibling code in detached worktrees, never merge their branches into yours.
+**First minute.** State the role, branch and learner outcome from the actual prompt. If the thread title, active goal or checkout suggests a different role, resolve that conflict before research. The old transfer-A branches are evidence only. The [four TUTOR efforts](TUTOR-REVIEW.md) are inputs for evaluation, never an instruction to switch roles.
+
+1. Verify the origin is `pierreantoinedescoteaux-ui/ruleta_espagnol`. Fetch the named branch and `research/waves`. Use a clean dedicated checkout on the named local branch. Preserve older and unfinished work, including unpublished commits. No resets, force pushes or switching a shared worktree. For optional independent challengers use the branch and folder in their brief.
+2. **New assignment** — before long work run `python3 -B research/waves/session.py claim ROLE` from the root, substituting the uppercase role. This publishes one empty commit. Immediately report the confirmed role, branch and run ID in chat. Only proceed after remote confirmation. If occupied, wrong or unverified, stop this launch and report the conflict. Never copy another run ID to bypass a refusal. A repeated paste must cost seconds, not another experiment.
+3. **Continue the same run** — use `python3 -B research/waves/session.py start ROLE --run ID` with the ID from this assignment. No new claim. Read the last checkpoint and inspect newer local drafts before continuing. A replacement writer needs an explicit handoff after the first writer stops. A lost confirmation can be recovered by matching the attempted commit and ID to the remote history. Never infer abandonment from age. Preserve unpushed work separately if a branch moved.
+4. **Coordinator** — `python3 -B research/waves/session.py board` reads published reservations and checkpoints. A claim signals ownership only. It supplies no learning evidence and does not indicate live activity. IDs are public labels, not credentials. Checks coordinate participating writers, not unrelated chats that ignore this workflow. Pin a baseline while other chats work. Inspect sibling code in detached worktrees.
 
 ## How to decide what to build
+
+The learner outcome and the evidence for it matter. Approach, tools, tests and intermediate designs are yours. Examples illustrate risks. Replace any suggested test with a stronger fair comparison and explain the change. Start from the result a learner needs, make the riskiest assumption executable, and leave a working improvement or a reproducible boundary that changes the next decision.
 
 - Work backwards. Name the learner outcome, what must be true, the riskiest assumption and a result that would change your mind. Pick the shortest runnable experiment that can distinguish plausible approaches. Fix the largest *observed* obstacle to the whole outcome. Keep going after an unsuccessful trial while a materially different route is feasible. Test working libraries, data, hybrid approaches or simpler methods. No attempt quota or reward for runtime.
 - Save first-pass inputs, cost and failures before tuning. All prior catalog stages, published examples and the six external topics are exposed. Use these for regression. After freezing a commit, obtain new whole situations, multiple senses and adversarial replies independently. Keep raw labels apart from the predictor. If true separation is impossible, call it exploratory. Compare on identical targets, constraints, seeds and review budgets. Test a competing mechanism and removal of the supposed improvement. Track overfitting, missing answers, silent fallbacks, rejected valid variants and abstention.
@@ -33,7 +38,7 @@ This branch supersedes old local-only, Build 2 and completed assignment instruct
 
 Work on this research branch only. No release, production data, paid services or secrets. Commit an initial hypothesis and working baseline early, then save at each meaningful milestone, before long runs and before exhausting a budget. No paperwork per edit. A local commit is not a remote checkpoint. If interrupted, the last successful push is recoverable. During long tests work on another independent part when useful. Use the least expensive test capable of changing the decision.
 
-Update one small file, `research/ROLE/wave-3.json`, in each checkpoint commit. Copy the real base hash printed by start. Example for REUSE:
+Update one small file, `wave-3.json` in your assigned folder, in each checkpoint commit. Copy the real base hash printed by claim or start. Example for REUSE:
 
 ```json
 {
@@ -47,6 +52,6 @@ Update one small file, `research/ROLE/wave-3.json`, in each checkpoint commit. C
 
 States are **partial**, **blocked**, **negative** or **candidate**. Use blocked only after advancing all independent work. For negative or candidate add `proof` (path to a new or changed small text report under your folder) and `replay` (the exact reproduction command). Show baseline, strongest alternative, costs, a failure and what changed for a learner. Pin every other wave branch actually consumed in `inputs` by role and full commit SHA. For an INTEGRATE candidate include all three, using the wave base SHA for unchanged engines. Record external inputs and versions in the report. Never invent a missing result. A newer sibling triggers revalidation of the combined claim, not erasure of earlier progress.
 
-Review staged paths and data rights, commit only your files, run `python3 -B research/waves/session.py check ROLE`, push normally to your named branch and compare your local HEAD with `git ls-remote origin refs/heads/research/w3-ROLE`. Run board again. If a dependency advanced, keep the checkpoint with its original pins and reconcile in the next run. If push fails, inspect the divergence, preserve a local patch and report what is still local. Never describe a local patch as published.
+Review staged paths and data rights, commit only your files, run `python3 -B research/waves/session.py check ROLE --run ID`, push normally to your named branch and compare your local HEAD with `git ls-remote origin refs/heads/BRANCH` using its full branch name. Run board again. If a dependency advanced, keep the checkpoint with its original pins and reconcile in the next run. If push fails, inspect the divergence, preserve a local patch and report what is still local. Never describe a local patch as published.
 
 **Finish with** a playable or runnable artifact, what changed vs baseline, the strongest failure, measured cost, exact published commit, remaining dependency and the next best test. A candidate is a proposal. Only a separate coordinator replay can adopt it. If the requested outcome already holds, test the weakest unresolved assumption before adding more machinery.

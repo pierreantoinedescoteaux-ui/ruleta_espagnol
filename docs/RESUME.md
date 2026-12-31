@@ -1,5 +1,7 @@
 # Resume Ruleta
 
+**Research launch** · [One copy block per role](../research/waves/GOALS.md). New writers reserve their role before work. Resume the original run ID after interruption. Check the [TUTOR comparison](../research/waves/TUTOR-REVIEW.md) before adding another scheduler.
+
 **On research wave 3 branches**, resume [your current Goal](../research/waves/README.md) from its GitHub checkpoint. It supersedes the local-only notes below. Earlier claims and exposed tests are indexed in [wave evidence](../research/waves/EVIDENCE.md).
 
 **Area handoff · R84.** Use [A–G](areas/README.md) and `python3 -B scripts/areas.py <Goal or ID>`. The [coordinator](areas/X.md) reconciles cross-area work. R260 navigation and R265 daily credit are distinct. The research Goals still use isolated local folders.

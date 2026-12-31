@@ -1,5 +1,7 @@
 # Coordinator · what actually carries over?
 
+Launch hardening starts from `c276da45bafd82d76e3f7b393400c50cdc99b60c`. The coordinator may fast-forward the still-identical six launch refs together with a single atomic push of the reservation tools and review. Preserve the old commit. Never move a role that has published work. Earlier local drafts must be saved separately before a fresh checkout and selectively replayed by their original writer. The existing Claude course and TUTOR transfer branches stay separate.
+
 The coordinator reconciles outcomes across branches. INTEGRATE builds the experiment. Keep those judgments separate. The coordinator can be a fresh Codex chat. GitHub stores shared memory. A branch cannot schedule a chat, grant it more credits, or notify the others by itself.
 
 ## At the start, on a significant result, or after interruption
@@ -14,7 +16,7 @@ The coordinator reconciles outcomes across branches. INTEGRATE builds the experi
 
 - Keep `research/w3-base` and all four published branches. X alone advances the rolling `research/waves` pointer. Freeze each candidate SHA from the board. If a head moves, review its delta or explicitly defer it. A partial run can be an input for diagnosis while its baseline stays selected. Preserve a stable consumer for a rejected producer. A fork with incompatible fields needs an adapter, version test, partial data fallback and old-save check before adoption.
 - In a fresh coordinator worktree based on the current rolling pointer, merge only reviewed contributions at exact SHAs. Resolve shared changes there. For partial adoption port only the verified piece and cite the source commit. Keep rejected implementations on their branches with a durable link and counterexample in the decision log. Never overwrite a completed evidence file, historical test or first pass to make the new build pass. Keep independent alternatives accessible. Retire old runtime paths only after proving replacement and rollback.
-- Update [evidence](EVIDENCE.md), briefs, previous-wave links and the next unanswered learner outcome. Include the pinned table for all roles even if no adoption. Increment WAVE in session.py and update names, command examples and entry points together. Old JSON checkpoints stay in place. Run the board tests and relevant integration checks from a clean checkout. Review workflow triggers and public safety, then publish a new base plus role branches from the exact same commit. Use a normal fast-forward update of the rolling pointer last, or one atomic push. Never rewrite previous history. An old checker refuses a moved pointer. If publication is interrupted, verify the remote SHAs, recover missing refs only and announce nothing until they agree.
+- Update [evidence](EVIDENCE.md), briefs, previous-wave links and the next unanswered learner outcome. Include the pinned table for all roles even if no adoption. Increment WAVE in session.py and update names, command examples and entry points together. Old JSON checkpoints stay in place. Carry the claim-before-work rule and one copy block per role forward. Refresh challenger names or retire them. Run `python3 -B -m unittest discover -s research/waves` and relevant integration checks from a clean checkout. Review workflow triggers and public safety, then publish a new base plus role branches from the exact same commit. Use a normal fast-forward update of the rolling pointer last, or one atomic push. Never rewrite previous history. An old checker refuses a moved pointer. If publication is interrupted, verify the remote SHAs, recover missing refs only and announce nothing until they agree.
 - Keep a broken wave available for diagnosis. Roll back by a new revert commit and the last working replay, then create a new baseline. The release workflow on main is separate. Research evidence alone grants no release or user sign-off. No real learner IDs, uploaded packages, redistribution-restricted tables or credentials in Git.
 
 ## Essential edge cases
@@ -22,7 +24,9 @@ The coordinator reconciles outcomes across branches. INTEGRATE builds the experi
 | Observation | Action |
 |---|---|
 | Credits end during a long job | Resume the last pushed state, check for newer local artifacts, restore a frozen seed and completed batch IDs. Mark unfinished rows. Never silently reroll a holdout. |
-| Two chats write the same branch | Pause the second writer. Fetch, preserve commits and compare. Non-fast-forward push rejection protects the first writer. |
+| Two chats receive the same goal | The first verified claim owns the role. Stop the second. Keep both drafts if work already exists. Only hand off after confirming the previous writer stopped. No automatic takeover. |
+| Claim without a result | Keep the base input. A checkpoint must show evidence before promotion. Board IDs are public, and a chat that ignores the brief could still write. |
+| Optional external contributor uses a different base | Pin the external SHA in the review. Never silently include it in the four required branches. Check adapters against the current baseline. |
 | One owner stalls or drops out | Pin its base for the next comparison. Allow verified independent improvements to advance. Mark joint claims conditional. |
 | A new agent contradicts the last report | Replay at both pinned commits and keep the smallest reproducer. Use a new blind test if exposed. |
 | Beautiful sample but most attempts skipped | Count all requests including missing, duplicate, wrong-sense and malformed rows. Compare fixed review budgets and worst profiles. |

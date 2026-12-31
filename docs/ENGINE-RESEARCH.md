@@ -122,6 +122,8 @@ Before replacing or rebuilding a capability, check the original survey, the rele
 
 ## Evidence for the north star
 
+**[Independent TUTOR review](../research/waves/TUTOR-REVIEW.md)** · A legitimate delayed recall can refer to a situation already shown. In 87 controlled pairs, combining two guards preserved genuine recalls and excluded all previously revealed situations from novelty credit. Also check incidental clues and retries after undo. Comparison across schedulers and real learners remains open.
+
 **[Wave 3 starting evidence, known failures and runnable comparison](../research/waves/EVIDENCE.md)** supersedes the earlier pilot status below for R273–277. No integrated learner outcome or release has been verified.
 
 Read the [learning north star](LEARNING-DESIGN.md#north-star) first. R276 records the direction. R277 adds the requirement to keep teaching new material. R273–275 and R277 remain open. Track each research claim separately.

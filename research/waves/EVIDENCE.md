@@ -1,5 +1,7 @@
 # What we can build on
 
+**Independent comparison after the original Wave 3 briefing** · [Four TUTOR studies at c5310b9](TUTOR-REVIEW.md). Core and Contexts already run together. Test both disclosure guards and stable retries before accepting any scheduler. The studies remain separate pinned inputs. The earlier table describes the bundled baseline.
+
 **Baseline** — App aa4dee4747dcf163b8a9bc444f534cb70071691d (1.94.4). Combined research commit 0684d0a5a6ec0665ae0b20487ec8cbbc7b3f7334. The identical Build 2 evaluator is retained. All catalog stages, the examples in this file, earlier diagnostics and the six outside topics below have already been inspected. Do not reuse them as unseen proof.
 
 | Study and GitHub commit | Reuse now | What limits it |

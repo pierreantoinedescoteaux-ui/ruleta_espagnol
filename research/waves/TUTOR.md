@@ -1,6 +1,6 @@
 # TUTOR · Make Continue advance a real learning path
 
-Own research/TUTOR/ only. Read [wave rules](README.md), [previous results](../TUTOR/RESULTS-A.md), [curriculum boundary](../../docs/areas/B.md) and run `python3 -B scripts/areas.py TUTOR`.
+Start with the [independent comparison](TUTOR-REVIEW.md). Salvage the strongest pieces and test them together before adding another scheduler. Own research/TUTOR/ only. Read [wave rules](README.md), [previous results](../TUTOR/RESULTS-A.md), [curriculum boundary](../../docs/areas/B.md) and run `python3 -B scripts/areas.py TUTOR`.
 
 **Deliver a persistent offline tutor usable from the integrated client.** Consume actual task and observation records in addition to controlled histories. Expose a minimal start, answer, next, save and restore interface. Keep curriculum order replaceable and fixed across the policy comparison. Separate curriculum eligibility from challenge, language support and evidence.
 

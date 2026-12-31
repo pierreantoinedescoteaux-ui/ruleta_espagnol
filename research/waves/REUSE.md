@@ -1,6 +1,6 @@
 # REUSE · Teach the intended meaning in a new topic
 
-Own research/REUSE/ only. Read [wave rules](README.md), [the baseline](../REUSE/TRANSFER-RESULTS.md), [A](../../docs/areas/A.md) and [the external experiment](EVIDENCE.md). Run `python3 -B scripts/areas.py REUSE`.
+Own research/REUSE/ only. An optional KNOWLEDGE challenger independently explores build-time models. You may use any method. Make the marginal cost per newly usable meaning and the downstream exercise benefit comparable. Read [wave rules](README.md), [the baseline](../REUSE/TRANSFER-RESULTS.md), [A](../../docs/areas/A.md) and [the external experiment](EVIDENCE.md). Run `python3 -B scripts/areas.py REUSE`.
 
 **Deliver a runnable data builder and a small portable output consumed by at least two different exercise types.** Find the cheapest way to infer reliable sense-specific actions, properties and contextual preferences from raw bilingual items without per-word programming. Reuse or replace the current hybrid. The French gloss and topic are separate evidence, sometimes conflicting. Compare Spanish only, bilingual only, topic only and the best combination. Keep the original no-topic bridge control intact. Never infer a hard prohibition from low frequency.
 
