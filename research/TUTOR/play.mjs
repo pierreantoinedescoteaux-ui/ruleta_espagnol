@@ -1,6 +1,7 @@
 // Synthetic profiles only. Never persist a typed answer.
 import {readFileSync,existsSync,writeFileSync,renameSync} from 'node:fs'
 import {createInterface} from 'node:readline'
+import {extend} from './extend.mjs'
 import {catalog} from './catalog.mjs'
 import {course} from './tasks.mjs'
 import {present,disclose} from './present.mjs'
@@ -8,13 +9,19 @@ import {mission} from './mission.mjs'
 import {indexAnswers,interpret} from './conversation.mjs'
 import {start,next,focus,back,restore,save,submit,revise} from './tutor.mjs'
 
-const [file,stage='63']=process.argv.slice(2)
-const bank=course(catalog(stage)),index=indexAnswers(bank)
+const [file,stage='63',addition]=process.argv.slice(2)
+const base=catalog(stage)
+const extra=addition?extend(base,readFileSync(addition,'utf8')):undefined
+const bank=extra?.bank??course(base),index=indexAnswers(bank)
 const loaded=file&&existsSync(file)?JSON.parse(readFileSync(file,'utf8')):null
 let s=loaded?restore(loaded.state):start(),day=loaded?.day??1,seq=loaded?.seq??0
 let active=loaded?.active,help=loaded?.help??[],challenge=loaded?.challenge
 const goals={'/pluie':bank.replies[0],'/envie':bank.byKey.get('desire').full[0],
   '/durée':bank.byKey.get('duration').full[0]}
+if(extra){
+  const first=extra.extras[0]?.full.find(t=>extra.added.some(c=>c.key===t.object))??extra.extras[0]?.full[0]
+  if(first){goals['/atelier']=first;console.log('/atelier · situation ajoutée')}
+}
 function persist(){
   if(!file)return
   writeFileSync(file+'.new',JSON.stringify({state:save(s),day,seq,active,help,challenge}),{flag:'wx'})
@@ -55,8 +62,8 @@ for await(const line of createInterface({input:process.stdin})){
     if(action==='/passé')focus(s,['abrir|pret|0','abrir|pret|1'],'focused-past')
     if(goals[action]||action==='/préparer'){
       back(s)
-      challenge=action==='/préparer'
-      active=challenge?'/pluie':action
+      challenge=action==='/préparer'||action==='/atelier'
+      active=action==='/préparer'?'/pluie':action
     }
     if(action==='/jour')day++
     if(action==='/semaine')day+=7

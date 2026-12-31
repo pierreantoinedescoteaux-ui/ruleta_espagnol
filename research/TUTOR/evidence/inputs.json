@@ -140,12 +140,12 @@
     },
     "absent": {
      "tasks": 0,
-     "offered": "Dis en espagnol « le fax ».",
+     "offered": "Complète. La clínica todavía usa ___.",
      "agreement": false
     },
     "corrupt": {
      "tasks": 0,
-     "offered": "Dis en espagnol « le fax ».",
+     "offered": "Complète. La clínica todavía usa ___.",
      "agreement": false
     }
    }

@@ -16,7 +16,7 @@ function result(t,o={}){
     const signal=o.evidence?.[k]
     if(help.includes('full')||help.includes(k)||signal==='shown')shown.push(k)
     else if(o.uncertain||o.message==='changed'||o.basis==='inferred'&&!o.checked)pending.push([k,'probe'])
-    else if(signal==='independent'&&t.supportedByModel&&k===t.target)supported.push(k)
+    else if(signal==='independent'&&t.supportedByModel)supported.push(k)
     else if(signal==='independent')credit.push(k)
     else if(signal==='supported')supported.push(k)
     else if(signal==='miss')penalty.push(k)
@@ -118,7 +118,7 @@ export function submit(s,t,o,id,day){
   // Help may have been viewed and abandoned. Save its effect on this
   // attempt so a replay cannot turn a near echo into delayed transfer.
   const recent=t.skills.filter(k=>s.exposure[k]!=null&&day-s.exposure[k]<7)
-  const supportedByModel=t.redirected&&s.reveals?.[JSON.stringify([t.redirected,t.context])]===day
+  const supportedByModel=s.reveals?.[JSON.stringify([t.redirected??t.target,t.context])]===day||undefined
   const e={id,day,diagnostic,supportedByModel,redirected:t.redirected,recent:recent.length?recent:undefined,exposed:t.exposed,focusBefore:s.focus?structuredClone(s.focus):undefined,endFocus:s.focus?.targets.at(-1)===t.target,target:t.target,scope:t.scope??'guided',context:t.context,object:t.object,other:t.other,
     format:t.format,production:['reply','sentence'].includes(t.format),lane:t.lane,
     returnTo:t.returnTo,new:t.new,position:t.position,message:o.message,delay:o.delay,

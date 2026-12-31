@@ -1,0 +1,4 @@
+{"kind":"card","topic":"Broderie","es":"bordar","fr":"broder","example":"Voy a bordar una flor.","translation":"Je vais broder une fleur."}
+{"kind":"card","topic":"Menuiserie","es":"lijar","fr":"poncer","example":"Quiero lijar la puerta.","translation":"Je veux poncer la porte."}
+{"kind":"card","topic":"Agriculture","es":"cosechar","fr":"récolter","example":"Vamos a cosechar juntos.","translation":"Nous allons récolter ensemble."}
+{"kind":"infinitive","id":"obligation","tip":"Pour une obligation, conjugue tener et ajoute que avant l’infinitif.","gap":"Je dois réparer la chaise. Tengo ___ reparar la silla.","answer":"que","es":"tengo que","fr":"je dois","alternate":"debo","uses":[["planning","¿Qué te queda por hacer?","",""],["refus","¿Por qué no vienes con nosotros?","No puedo ir porque ","Je ne peux pas venir parce que "]]}
